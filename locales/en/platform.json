@@ -10587,7 +10587,12 @@
       "appProductsAvailableEmpty": "No additional purchase options were listed for this organization right now.",
       "appProductsNextStep": "Open Billing to review your agreement, or Modules to see what can be activated.",
       "appProductsUnavailable": "I could not establish your licensed products from Core for this session. Open Billing to review what you own, or contact customer service if access looks wrong.",
-      "appProductsSourceLabel": "Your agreement and modules"
+      "appProductsSourceLabel": "Your agreement and modules",
+      "suggestionPublicSellerBecome": "How do I become an Aipify Seller?",
+      "suggestionPublicSellerFree": "Is it free to become a seller?",
+      "suggestionPublicSellerProducts": "Which products can I sell?",
+      "suggestionPublicSellerCommission": "How does commission work?",
+      "suggestionPublicSellerTools": "Which sales tools do I get?"
     },
     "hub": {
       "title": "Platform {name}",

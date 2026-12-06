@@ -602,24 +602,35 @@
       "current": "Program sprzedawców Aipify"
     },
     "hero": {
-      "eyebrow": "PROGRAM SPRZEDAWCÓW AIPIFY",
+      "eyebrow": "PROGRAM SPRZEDAŻY AIPIFY",
       "headline": "Zostań sprzedawcą Aipify",
-      "copy": "Pomagaj firmom odkrywać inteligentniejsze rozwiązania cyfrowe, buduj własną działalność sprzedażową i zarabiaj prowizję od kwalifikujących się sprzedaży produktów Aipify.",
-      "freeBadge": "Bezpłatne zostaniem sprzedawcą — bez opłaty rejestracyjnej.",
-      "supportingLine": "Po wymaganym zatwierdzeniu uzyskasz dostęp do narzędzi sprzedażowych, szkoleń i zatwierdzonych materiałów marketingowych.",
+      "copy": "Reprezentuj innowacyjne produkty cyfrowe, pomagaj firmom się rozwijać i twórz własne możliwości zarobku dzięki kwalifikowanym sprzedażom.",
+      "freeBadge": "Bezpłatne dołączenie — bez opłaty rejestracyjnej.",
+      "supportingLine": "",
       "primaryCta": "Zostań sprzedawcą Aipify",
       "secondaryCta": "Zobacz, jak to działa",
       "keyPoints": [
         {
-          "text": "Bezpłatna aplikacja — bez opłaty rejestracyjnej"
+          "text": "Bezpłatne dołączenie — bez opłaty rejestracyjnej."
         },
         {
-          "text": "Prowizja od kwalifikujących się sprzedaży zatwierdzonych produktów"
+          "text": "Twój własny profesjonalny panel sprzedawcy."
         },
         {
-          "text": "Szkolenie, narzędzia sprzedawcy i wsparcie po zatwierdzeniu"
+          "text": "Osobiste linki sprzedażowe i materiały marketingowe."
+        },
+        {
+          "text": "Szkolenie sprzedażowe i certyfikacja."
+        },
+        {
+          "text": "Prowizja od kwalifikowanych sprzedaży."
+        },
+        {
+          "text": "Wsparcie i wskazówki od Aipify."
         }
-      ]
+      ],
+      "secondaryHeadline": "Twój wysiłek. Twoje możliwości.",
+      "brandSignature": "Aipify Works for You."
     },
     "form": {
       "title": "Aplikuj, aby zostać sprzedawcą Aipify",
@@ -739,10 +750,10 @@
       }
     },
     "portalPreview": {
-      "title": "Twój obszar sprzedawcy",
-      "subtitle": "Zatwierdzeni sprzedawcy uzyskują dostęp do linków sprzedażowych, wyników, zasobów i Academy zgodnie z uprawnieniami.",
+      "title": "Twoje miejsce pracy sprzedawcy",
+      "subtitle": "Po zatwierdzeniu uprawnieni sprzedawcy otrzymują narzędzia do aktywności sprzedażowej, produktów, szkoleń i wsparcia — zgodnie ze swoimi uprawnieniami.",
       "chromeLabel": "Panel sprzedawcy",
-      "illustrationCaption": "Układ poglądowy — nie są to żywe dane prywatne.",
+      "illustrationCaption": "Układ ilustracyjny — nie dane prywatne na żywo.",
       "tabs": {
         "leads": "Aktywność",
         "commissions": "Prowizje",
@@ -791,26 +802,73 @@
           "Linki sprzedażowe",
           "Wskazówki wsparcia"
         ]
-      }
+      },
+      "previewNote": "Ilustracja zweryfikowanych funkcji sprzedawcy. Bez sfabrykowanych wyników ani danych prywatnych.",
+      "capabilities": [
+        {
+          "title": "Dashboard i aktywność sprzedaży",
+          "body": "Śledź aktywność sprzedażową i kolejne kroki w jednym miejscu.",
+          "icon": "nav.dashboard"
+        },
+        {
+          "title": "Klienci i leady",
+          "body": "Zarządzaj leadami i klientami, z którymi pracujesz.",
+          "icon": "sales.leads"
+        },
+        {
+          "title": "Osobiste linki sprzedażowe",
+          "body": "Udostępniaj zatwierdzone produkty przez osobiste linki polecające.",
+          "icon": "sales.referral"
+        },
+        {
+          "title": "Katalog produktów",
+          "body": "Przeglądaj produkty, które masz prawo reprezentować.",
+          "icon": "product.generic"
+        },
+        {
+          "title": "Materiały marketingowe",
+          "body": "Korzystaj z zatwierdzonych grafik i zasobów sprzedażowych.",
+          "icon": "comm.marketing"
+        },
+        {
+          "title": "Sales Academy i certyfikacja",
+          "body": "Ukończ wymagane szkolenie i certyfikację.",
+          "icon": "comm.academy"
+        },
+        {
+          "title": "Prowizje i wyniki sprzedaży",
+          "body": "Przeglądaj status prowizji i historię sprzedaży.",
+          "icon": "sales.finance"
+        },
+        {
+          "title": "Wsparcie i komunikacja",
+          "body": "Korzystaj z dostępnych kanałów wsparcia Aipify.",
+          "icon": "comm.support"
+        }
+      ]
     },
     "journey": {
-      "title": "Od wniosku do pierwszej sprzedaży",
+      "title": "Od aplikacji do pierwszej sprzedaży",
       "steps": [
         {
           "title": "Aplikuj za darmo",
-          "description": "Prześlij wniosek z danymi firmy. Nie ma opłaty rejestracyjnej."
+          "description": "Wyślij swoją aplikację.",
+          "icon": "nav.approvals"
         },
         {
-          "title": "Weryfikacja i szkolenie",
-          "description": "Aipify weryfikuje wniosek i rozpoczyna wymagane szkolenie sprzedażowe."
+          "title": "Ucz się z Aipify",
+          "description": "Ukończ wymagane szkolenie sprzedażowe.",
+          "icon": "comm.academy"
         },
         {
           "title": "Uzyskaj zatwierdzenie",
-          "description": "Ukończ certyfikację i uzyskaj prawa sprzedaży po zatwierdzeniu."
+          "description": "Spełnij wymagania certyfikacji i zatwierdzenia.",
+          "icon": "status.verified"
         },
         {
           "title": "Zacznij sprzedawać",
-          "description": "Korzystaj z obszaru sprzedawcy, osobistych linków i zatwierdzonych materiałów."
+          "description": "Korzystaj z narzędzi sprzedażowych i twórz własne możliwości.",
+          "icon": "sales.revenue"
         }
       ]
     },
@@ -867,13 +925,13 @@
       ],
       "disclaimer": "Dochód nie jest gwarantowany. Rzeczywista prowizja zależy od kwalifikujących się sprzedaży i obowiązującej umowy.",
       "calculator": {
-        "title": "Oblicz przykładową prowizję",
-        "salesLabel": "Hipotetyczne kwalifikujące się sprzedaże / miesiąc",
-        "amountLabel": "Hipotetyczna prowizja za sprzedaż (NOK)",
-        "monthlyTotal": "Poglądowa suma miesięczna",
-        "annualTotal": "Poglądowa suma roczna",
-        "computeHint": "Wprowadź własne hipotetyczne liczby. Nie podajemy domyślnej stawki.",
-        "disclaimer": "To obliczenie poglądowe, nie prognoza dochodu. Dochód nie jest gwarantowany. Rzeczywista prowizja zależy od kwalifikujących się sprzedaży i obowiązującej umowy."
+        "title": "Poznaj swoje możliwości",
+        "salesLabel": "Liczba kwalifikowanych sprzedaży miesięcznie",
+        "amountLabel": "Prowizja za sprzedaż",
+        "monthlyTotal": "Przykład miesięczny",
+        "annualTotal": "Przykład roczny",
+        "computeHint": "Wprowadź własne wartości.",
+        "disclaimer": "To przykład obliczeniowy z własnymi liczbami, a nie prognoza zarobków. Faktyczna prowizja wynika z obowiązującej umowy sprzedawcy."
       }
     },
     "requirements": {
@@ -882,15 +940,18 @@
       "cards": [
         {
           "title": "Zarejestrowana firma",
-          "body": "Wymagana jest zarejestrowana firma lub jednoosobowa działalność."
+          "body": "Prowadzisz działalność przez zarejestrowaną firmę i możesz profesjonalnie reprezentować Aipify.",
+          "icon": "product.kompis_business"
         },
         {
-          "title": "Weryfikacja i certyfikacja",
-          "body": "Wnioski są weryfikowane. Wymagane szkolenie musi zostać ukończone przed przyznaniem praw sprzedaży."
+          "title": "Zatwierdzenie i certyfikacja",
+          "body": "Prawa sprzedaży wymagają ukończonego szkolenia, certyfikacji i zatwierdzenia Aipify.",
+          "icon": "status.verified"
         },
         {
           "title": "Profesjonalne postępowanie",
-          "body": "Sprzedawcy przestrzegają obowiązującej umowy sprzedawcy i standardów zawodowych."
+          "body": "Przestrzegasz warunków sprzedawcy Aipify i komunikujesz produkty rzetelnie.",
+          "icon": "nav.security"
         }
       ],
       "checklistTitle": "Przed aplikacją",
@@ -987,10 +1048,11 @@
       ]
     },
     "finalCta": {
-      "title": "Gotowy, aby sprzedawać produkty Aipify?",
-      "subtitle": "Zrób pierwszy krok już dziś. Zostaniem sprzedawcą jest bezpłatne, a możesz aplikować tutaj.",
+      "title": "Twoja kolejna szansa zaczyna się tutaj.",
+      "subtitle": "Dołącz do programu sprzedawców Aipify. Aplikacja jest bezpłatna, a my zapewniamy narzędzia na start.",
       "primary": "Zostań sprzedawcą Aipify",
-      "secondary": "Skontaktuj się ze wsparciem"
+      "secondary": "Skontaktuj się z nami",
+      "brandSignature": "Aipify Works for You."
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
@@ -1008,73 +1070,79 @@
         "Wprowadzenie do zatwierdzonych produktów katalogu"
       ]
     },
-    "footerNote": "Program sprzedawców jest administrowany w ramach istniejącej umowy Growth Partners, gdy jest to prawnie wymagane.",
+    "footerNote": "Aipify Works for You.",
     "benefits": {
       "title": "Wszystko, czego potrzebujesz, aby zacząć",
       "items": [
         {
-          "icon": "commission",
           "title": "Zarabiaj prowizję",
-          "body": "Otrzymuj uzgodnioną jednorazową prowizję od kwalifikujących się sprzedaży zatwierdzonych produktów."
+          "body": "Otrzymuj uzgodnioną prowizję od kwalifikowanych sprzedaży produktów Aipify.",
+          "icon": "commission"
         },
         {
-          "icon": "academy",
-          "title": "Ucz się z Aipify",
-          "body": "Ukończ wymagane szkolenie sprzedażowe i certyfikację."
+          "title": "Aipify Sales Academy",
+          "body": "Buduj wiedzę produktową oraz ukończ wymagane szkolenie i certyfikację.",
+          "icon": "academy"
         },
         {
-          "icon": "dashboard",
-          "title": "Własny panel sprzedawcy",
-          "body": "Śledź aktywność sprzedażową i status prowizji."
+          "title": "Twój panel sprzedawcy",
+          "body": "Śledź klientów, aktywność sprzedażową, prowizje i wyniki.",
+          "icon": "dashboard"
         },
         {
-          "icon": "links",
           "title": "Osobiste linki sprzedażowe",
-          "body": "Udostępniaj zatwierdzone produkty potencjalnym klientom."
+          "body": "Udostępniaj zatwierdzone produkty potencjalnym klientom przez osobiste linki sprzedażowe.",
+          "icon": "links"
         },
         {
-          "icon": "marketing",
           "title": "Materiały marketingowe",
-          "body": "Korzystaj z zatwierdzonych zdjęć produktów i tekstów sprzedażowych."
+          "body": "Korzystaj z zatwierdzonych zdjęć produktów, profesjonalnych tekstów i zasobów sprzedażowych.",
+          "icon": "marketing"
         },
         {
-          "icon": "support",
-          "title": "Pomoc, gdy jej potrzebujesz",
-          "body": "Uzyskaj wskazówki przez dostępne kanały wsparcia Aipify."
+          "title": "Jesteśmy, by pomagać",
+          "body": "Otrzymuj wskazówki i wsparcie Aipify przez dostępne kanały pomocy.",
+          "icon": "support"
         },
         {
-          "icon": "flexible",
-          "title": "Elastyczna działalność sprzedażowa",
-          "body": "Buduj sprzedaż jako niezależną działalność na obowiązujących warunkach."
+          "title": "Elastyczne możliwości",
+          "body": "Rozwijaj własną działalność sprzedażową jako niezależny podmiot.",
+          "icon": "flexible"
         },
         {
-          "icon": "products",
-          "title": "Produkty, które pomagają firmom",
-          "body": "Prezentuj zatwierdzone rozwiązania Aipify dopasowane do potrzeb klientów."
+          "title": "Innowacyjne produkty",
+          "body": "Reprezentuj rozwiązania cyfrowe, które pomagają firmom się rozwijać.",
+          "icon": "products"
         }
       ]
     },
     "products": {
       "title": "Produkty, które możesz reprezentować",
-      "body": "Uprawnieni sprzedawcy mogą reprezentować produkty Aipify opublikowane i zatwierdzone w programie sprzedawców. Dostępność wynika z publicznego katalogu.",
+      "body": "Jako zatwierdzony sprzedawca Aipify otrzymujesz dostęp do produktów, które masz prawo reprezentować, wraz z odpowiednimi informacjami produktowymi i materiałami sprzedażowymi.",
       "items": [
         {
           "name": "Buddy Web",
-          "body": "Asystent witryny odpowiadający na pytania odwiedzających na podstawie zatwierdzonej wiedzy o stronie.",
-          "href": "/#product"
+          "body": "Asystent witryny, który pomaga odwiedzającym dzięki zatwierdzonej wiedzy o stronie i wsparciu — w tym zweryfikowanym bezpłatnym limicie.",
+          "audience": "Firmy, które chcą lepiej pomagać odwiedzającym na swojej stronie.",
+          "benefits": "Zatwierdzona wiedza, wsparcie odwiedzających i zweryfikowane bezpłatne użycie.",
+          "cta": "Poznaj Buddy Web",
+          "href": "/",
+          "imageKey": "buddy-web"
         },
         {
           "name": "Sales Partner",
-          "body": "Produkt, który firmy mogą licencjonować do własnych sieci sprzedawców — odrębny od zostania sprzedawcą Aipify.",
-          "href": "/sales-partner"
-        },
-        {
-          "name": "Pakiety Aipify",
-          "body": "Przeglądaj opublikowane publiczne pakiety produktów i pojemności na stronie cen.",
-          "href": "/#pricing"
+          "body": "Możliwość biznesowa dla firm, które chcą budować i zarządzać własnymi sieciami sprzedaży.",
+          "audience": "Firmy skalujące sprzedaż przez własne sieci.",
+          "benefits": "Zarządzaj sprzedawcami, wynikami i wzrostem w uporządkowanym programie.",
+          "cta": "Poznaj Sales Partner",
+          "href": "/sales-partner",
+          "imageKey": "sales-partner"
         }
       ],
-      "footnote": "Indywidualna dostępność produktów jest potwierdzana po zatwierdzeniu. Ta strona nie wymyśla nieopublikowanych ofert ani cen."
+      "footnote": "",
+      "audienceLabel": "Dla kogo",
+      "benefitsLabel": "Korzyści dla klientów",
+      "learnMoreLabel": "Dowiedz się więcej"
     },
     "support": {
       "title": "Pomożemy Ci zacząć",

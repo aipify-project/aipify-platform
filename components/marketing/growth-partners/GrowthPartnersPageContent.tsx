@@ -7,6 +7,7 @@ import GrowthPartnerJourney from "./GrowthPartnerJourney";
 import GrowthPartnerPortalPreview from "./GrowthPartnerPortalPreview";
 import GrowthPartnerProductsSection from "./GrowthPartnerProductsSection";
 import GrowthPartnerRequirementsSection from "./GrowthPartnerRequirementsSection";
+import NormalizeApplyHash from "./NormalizeApplyHash";
 import type { GrowthPartnersPageContentProps } from "./types";
 
 export type { GrowthPartnersPageRedesignLabels as GrowthPartnersPageLabels } from "./types";
@@ -22,8 +23,9 @@ export default function GrowthPartnersPageContent({
 }: Props) {
   return (
     <div className="text-[#1f2235]">
+      <NormalizeApplyHash />
       <GrowthPartnerHeroWithForm labels={labels} verificationLabels={verificationLabels} />
-      <div className="pb-4">
+      <div className="pb-2">
         <GrowthPartnerBenefitsSection benefits={labels.benefits} />
         <GrowthPartnerProductsSection products={labels.products} />
         <GrowthPartnerJourney journey={labels.journey} />
@@ -36,6 +38,11 @@ export default function GrowthPartnersPageContent({
         />
         <GrowthPartnerFaqAccordion faq={labels.faq} />
         <GrowthPartnerFinalCta finalCta={labels.finalCta} />
+        {labels.footerNote ? (
+          <p className="pb-2 pt-4 text-center text-sm font-semibold tracking-wide text-[#7C3AED]">
+            {labels.footerNote}
+          </p>
+        ) : null}
       </div>
     </div>
   );

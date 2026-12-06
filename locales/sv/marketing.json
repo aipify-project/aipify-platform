@@ -7530,22 +7530,33 @@
     "hero": {
       "eyebrow": "AIPIFY SÄLJARPROGRAM",
       "headline": "Bli säljare för Aipify",
-      "copy": "Hjälp företag att hitta smarta digitala lösningar, bygg din egen säljverksamhet och tjäna provision på kvalificerade försäljningar av Aipifys produkter.",
-      "freeBadge": "Gratis att bli säljare — ingen registreringsavgift.",
-      "supportingLine": "Du får tillgång till säljverktyg, utbildning och godkänt marknadsföringsmaterial efter nödvändigt godkännande.",
+      "copy": "Representera innovativa digitala produkter, hjälp företag att växa och skapa egna intäktsmöjligheter genom kvalificerade försäljningar.",
+      "freeBadge": "Gratis att bli säljare – ingen registreringsavgift.",
+      "supportingLine": "",
       "primaryCta": "Bli säljare för Aipify",
       "secondaryCta": "Se hur det fungerar",
       "keyPoints": [
         {
-          "text": "Gratis ansökan — ingen registreringsavgift"
+          "text": "Gratis att bli säljare – ingen registreringsavgift."
         },
         {
-          "text": "Provision på kvalificerade försäljningar av godkända produkter"
+          "text": "Din egen professionella säljarpanel."
         },
         {
-          "text": "Utbildning, säljverktyg och stöd efter godkännande"
+          "text": "Personliga säljlänkar och marknadsföringsmaterial."
+        },
+        {
+          "text": "Säljutbildning och certifiering."
+        },
+        {
+          "text": "Provision på kvalificerade försäljningar."
+        },
+        {
+          "text": "Vägledning och stöd från Aipify."
         }
-      ]
+      ],
+      "secondaryHeadline": "Din insats. Dina möjligheter.",
+      "brandSignature": "Aipify Works for You."
     },
     "form": {
       "title": "Ansök om att bli Aipify-säljare",
@@ -7666,9 +7677,9 @@
     },
     "portalPreview": {
       "title": "Din säljararbetsyta",
-      "subtitle": "Godkända säljare får tillgång till säljlänkar, resultat, resurser och Academy enligt behörighet.",
-      "chromeLabel": "Säljardashboard",
-      "illustrationCaption": "Illustrerande layout — inte live privata data.",
+      "subtitle": "Efter godkännande får behöriga säljare verktyg för säljaktivitet, produkter, utbildning och support — enligt sina rättigheter.",
+      "chromeLabel": "Säljararbetsyta",
+      "illustrationCaption": "Illustrativ layout — inte live privata data.",
       "tabs": {
         "leads": "Aktivitet",
         "commissions": "Provision",
@@ -7717,26 +7728,73 @@
           "Säljlänkar",
           "Supportvägledning"
         ]
-      }
+      },
+      "previewNote": "Illustration av verifierade säljarfunktioner. Inga fabricerade resultat eller privata data.",
+      "capabilities": [
+        {
+          "title": "Översikt och säljaktivitet",
+          "body": "Följ din säljaktivitet och nästa steg på ett ställe.",
+          "icon": "nav.dashboard"
+        },
+        {
+          "title": "Kunder och leads",
+          "body": "Håll koll på leads och kunder du arbetar med.",
+          "icon": "sales.leads"
+        },
+        {
+          "title": "Personliga säljlänkar",
+          "body": "Dela godkända produkter med personliga hänvisningslänkar.",
+          "icon": "sales.referral"
+        },
+        {
+          "title": "Produktkatalog",
+          "body": "Bläddra bland produkter du har rätt att representera.",
+          "icon": "product.generic"
+        },
+        {
+          "title": "Marknadsföringsmaterial",
+          "body": "Använd godkända bilder och säljresurser.",
+          "icon": "comm.marketing"
+        },
+        {
+          "title": "Sales Academy och certifiering",
+          "body": "Genomför nödvändig utbildning och certifiering.",
+          "icon": "comm.academy"
+        },
+        {
+          "title": "Provision och säljresultat",
+          "body": "Granska provisionsstatus och säljhistorik.",
+          "icon": "sales.finance"
+        },
+        {
+          "title": "Support och kommunikation",
+          "body": "Få vägledning via tillgängliga Aipify-supportkanaler.",
+          "icon": "comm.support"
+        }
+      ]
     },
     "journey": {
-      "title": "Från ansökan till din första försäljning",
+      "title": "Från ansökan till första försäljning",
       "steps": [
         {
           "title": "Ansök gratis",
-          "description": "Skicka in ansökan med företagsinformation. Det finns ingen registreringsavgift."
+          "description": "Skicka in din ansökan.",
+          "icon": "nav.approvals"
         },
         {
-          "title": "Granskning och utbildning",
-          "description": "Aipify granskar din ansökan och nödvändig säljutbildning börjar."
+          "title": "Lär med Aipify",
+          "description": "Genomför nödvändig säljutbildning.",
+          "icon": "comm.academy"
         },
         {
           "title": "Bli godkänd",
-          "description": "Slutför certifiering och få säljrättigheter när du är godkänd."
+          "description": "Slutför kraven för certifiering och godkännande.",
+          "icon": "status.verified"
         },
         {
           "title": "Börja sälja",
-          "description": "Använd säljararbetsytan, personliga länkar och godkänt material."
+          "description": "Använd dina säljverktyg och skapa egna möjligheter.",
+          "icon": "sales.revenue"
         }
       ]
     },
@@ -7793,13 +7851,13 @@
       ],
       "disclaimer": "Inkomst är inte garanterad. Faktisk provision beror på kvalificerade försäljningar och gällande avtal.",
       "calculator": {
-        "title": "Beräkna ett exempel på provision",
-        "salesLabel": "Hypotetiska kvalificerade försäljningar / månad",
-        "amountLabel": "Hypotetisk provision per försäljning (NOK)",
-        "monthlyTotal": "Illustrerande månadstotal",
-        "annualTotal": "Illustrerande års total",
-        "computeHint": "Ange dina egna hypotetiska siffror. Ingen standardsats hävdas.",
-        "disclaimer": "Detta är ett räkneexempel, inte en inkomstprognos. Inkomst är inte garanterad. Faktisk provision beror på kvalificerade försäljningar och gällande avtal."
+        "title": "Se dina möjligheter",
+        "salesLabel": "Antal kvalificerade försäljningar per månad",
+        "amountLabel": "Provision per försäljning",
+        "monthlyTotal": "Exempel per månad",
+        "annualTotal": "Exempel per år",
+        "computeHint": "Ange dina egna siffror.",
+        "disclaimer": "Detta är ett räkneexempel med självvalda siffror, inte en intäktsprognos. Faktisk provision följer gällande säljaravtal."
       }
     },
     "requirements": {
@@ -7808,15 +7866,18 @@
       "cards": [
         {
           "title": "Registrerat företag",
-          "body": "Ett registrerat bolag eller enskild firma krävs."
+          "body": "Du driver genom ett registrerat företag och kan representera Aipify professionellt.",
+          "icon": "product.kompis_business"
         },
         {
-          "title": "Granskning och certifiering",
-          "body": "Ansökningar granskas. Nödvändig utbildning måste slutföras innan säljrättigheter beviljas."
+          "title": "Godkännande och certifiering",
+          "body": "Säljrättigheter kräver slutförd utbildning, certifiering och godkännande från Aipify.",
+          "icon": "status.verified"
         },
         {
           "title": "Professionellt uppträdande",
-          "body": "Säljare följer gällande säljaravtal och professionella standarder."
+          "body": "Du följer Aipifys säljarvillkor och kommunicerar produkter korrekt.",
+          "icon": "nav.security"
         }
       ],
       "checklistTitle": "Innan du ansöker",
@@ -7913,10 +7974,11 @@
       ]
     },
     "finalCta": {
-      "title": "Redo att sälja Aipifys produkter?",
-      "subtitle": "Ta första steget i dag. Det är gratis att bli säljare, och du kan ansöka här.",
+      "title": "Din nästa möjlighet börjar här.",
+      "subtitle": "Bli en del av Aipifys säljarprogram. Det är gratis att ansöka, och vi ger dig verktygen du behöver för att komma igång.",
       "primary": "Bli säljare för Aipify",
-      "secondary": "Kontakta support"
+      "secondary": "Kontakta oss",
+      "brandSignature": "Aipify Works for You."
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
@@ -7934,73 +7996,79 @@
         "Orientering om godkända katalogprodukter"
       ]
     },
-    "footerNote": "Säljarprogrammet administreras under befintligt Growth Partners-avtal där det är juridiskt nödvändigt.",
+    "footerNote": "Aipify Works for You.",
     "benefits": {
       "title": "Allt du behöver för att komma igång",
       "items": [
         {
-          "icon": "commission",
           "title": "Tjäna provision",
-          "body": "Få avtalad engångsprovision på kvalificerade försäljningar av godkända produkter."
+          "body": "Få avtalad provision på kvalificerade försäljningar av Aipifys produkter.",
+          "icon": "commission"
         },
         {
-          "icon": "academy",
-          "title": "Lär dig med Aipify",
-          "body": "Genomför nödvändig säljutbildning och certifiering."
+          "title": "Aipify Sales Academy",
+          "body": "Bygg produktkunskap och genomför nödvändig utbildning och certifiering.",
+          "icon": "academy"
         },
         {
-          "icon": "dashboard",
-          "title": "Din egen säljardashboard",
-          "body": "Följ din säljaktivitet och status för provision."
+          "title": "Din egen säljarpanel",
+          "body": "Följ kunder, säljaktivitet, provisioner och resultat.",
+          "icon": "dashboard"
         },
         {
-          "icon": "links",
           "title": "Personliga säljlänkar",
-          "body": "Dela godkända produkter med potentiella kunder."
+          "body": "Dela godkända produkter med potentiella kunder via dina personliga säljlänkar.",
+          "icon": "links"
         },
         {
-          "icon": "marketing",
-          "title": "Marknadsföringsresurser",
-          "body": "Använd godkända produktbilder och säljtexter."
+          "title": "Marknadsföringsmaterial",
+          "body": "Använd godkända produktbilder, professionella säljtexter och säljresurser.",
+          "icon": "marketing"
         },
         {
-          "icon": "support",
-          "title": "Hjälp när du behöver det",
-          "body": "Få vägledning via Aipifys tillgängliga supportkanaler."
+          "title": "Vi hjälper dig",
+          "body": "Få vägledning och stöd från Aipify via tillgängliga supportkanaler.",
+          "icon": "support"
         },
         {
-          "icon": "flexible",
-          "title": "Flexibel säljverksamhet",
-          "body": "Bygg din säljverksamhet som självständig verksamhet inom gällande villkor."
+          "title": "Flexibla möjligheter",
+          "body": "Utveckla ditt eget säljarbete som självständig verksamhet.",
+          "icon": "flexible"
         },
         {
-          "icon": "products",
-          "title": "Produkter som hjälper företag",
-          "body": "Presentera godkända Aipify-lösningar som passar kundernas behov."
+          "title": "Innovativa produkter",
+          "body": "Representera digitala lösningar som hjälper företag att utvecklas.",
+          "icon": "products"
         }
       ]
     },
     "products": {
       "title": "Produkter du kan representera",
-      "body": "Godkända säljare kan representera Aipify-produkter som är publicerade och godkända för säljarprogrammet. Tillgänglighet följer den publicerade offentliga katalogen.",
+      "body": "Som godkänd Aipify-säljare får du tillgång till produkterna du har rätt att representera, tillsammans med relevant produktinformation och säljmaterial.",
       "items": [
         {
           "name": "Kompis Web",
-          "body": "Webbplatsassistent för besöksfrågor baserad på godkänd sidkunskap.",
-          "href": "/#product"
+          "body": "Webbplatsassistenten som hjälper besökare med godkänd webbplatskunskap och besökarsupport — inklusive den verifierade gratisnivån.",
+          "audience": "Företag som vill ge bättre hjälp på sin webbplats.",
+          "benefits": "Godkänd kunskap, besökarsupport och verifierad gratis användning.",
+          "cta": "Utforska Kompis Web",
+          "href": "/",
+          "imageKey": "kompis-web"
         },
         {
           "name": "Sales Partner",
-          "body": "En produkt företag kan licensiera för egna säljarnätverk — skild från att bli Aipify-säljare.",
-          "href": "/sales-partner"
-        },
-        {
-          "name": "Aipify-paket",
-          "body": "Utforska publicerade offentliga produktpaket och kapacitet på prissidan.",
-          "href": "/#pricing"
+          "body": "Affärsmöjligheten för företag som vill bygga och leda egna säljarnätverk.",
+          "audience": "Företag som vill skala sälj genom egna nätverk.",
+          "benefits": "Hantera säljare, resultat och tillväxt i ett strukturerat program.",
+          "cta": "Utforska Sales Partner",
+          "href": "/sales-partner",
+          "imageKey": "sales-partner"
         }
       ],
-      "footnote": "Individuell produkttillgänglighet bekräftas efter godkännande. Sidan hittar inte på opublicerade erbjudanden eller priser."
+      "footnote": "",
+      "audienceLabel": "För vem",
+      "benefitsLabel": "Kundnytta",
+      "learnMoreLabel": "Läs mer"
     },
     "support": {
       "title": "Vi hjälper dig att komma igång",

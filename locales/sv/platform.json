@@ -10584,7 +10584,12 @@
       "appProductsAvailableEmpty": "Inga ytterligare köpalternativ listas för den här organisationen just nu.",
       "appProductsNextStep": "Öppna Fakturering för att granska avtalet, eller Moduler för att se vad som kan aktiveras.",
       "appProductsUnavailable": "Jag kunde inte hämta licensierade produkter från Core för den här sessionen. Öppna Fakturering för att se vad du äger, eller kontakta kundservice om åtkomsten ser fel ut.",
-      "appProductsSourceLabel": "Ditt avtal och dina moduler"
+      "appProductsSourceLabel": "Ditt avtal och dina moduler",
+      "suggestionPublicSellerBecome": "Hur blir jag säljare för Aipify?",
+      "suggestionPublicSellerFree": "Är det gratis att bli säljare?",
+      "suggestionPublicSellerProducts": "Vilka produkter kan jag sälja?",
+      "suggestionPublicSellerCommission": "Hur fungerar provisionen?",
+      "suggestionPublicSellerTools": "Vilka säljverktyg får jag?"
     },
     "hub": {
       "title": "Plattform {name}",

@@ -63,6 +63,11 @@ export type PlatformKompisAssistantLabels = {
   suggestionPublicPricing: string;
   suggestionPublicStart: string;
   suggestionPublicSalesPartner: string;
+  suggestionPublicSellerBecome: string;
+  suggestionPublicSellerFree: string;
+  suggestionPublicSellerProducts: string;
+  suggestionPublicSellerCommission: string;
+  suggestionPublicSellerTools: string;
   suggestionPublicInstall: string;
   suggestionPublicContact: string;
   suggestionAppWhatCanIDo: string;
@@ -196,6 +201,11 @@ export function buildPlatformKompisAssistantLabels(
     suggestionPublicPricing: t(`${p}.suggestionPublicPricing`),
     suggestionPublicStart: t(`${p}.suggestionPublicStart`),
     suggestionPublicSalesPartner: t(`${p}.suggestionPublicSalesPartner`),
+    suggestionPublicSellerBecome: t(`${p}.suggestionPublicSellerBecome`),
+    suggestionPublicSellerFree: t(`${p}.suggestionPublicSellerFree`),
+    suggestionPublicSellerProducts: t(`${p}.suggestionPublicSellerProducts`),
+    suggestionPublicSellerCommission: t(`${p}.suggestionPublicSellerCommission`),
+    suggestionPublicSellerTools: t(`${p}.suggestionPublicSellerTools`),
     suggestionPublicInstall: t(`${p}.suggestionPublicInstall`),
     suggestionPublicContact: t(`${p}.suggestionPublicContact`),
     suggestionAppWhatCanIDo: t(`${p}.suggestionAppWhatCanIDo`),

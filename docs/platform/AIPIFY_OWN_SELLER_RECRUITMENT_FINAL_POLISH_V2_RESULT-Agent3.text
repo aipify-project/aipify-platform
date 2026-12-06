@@ -1,0 +1,57 @@
+AIPIFY_OWN_SELLER_RECRUITMENT_FINAL_POLISH_V2
+Agent: Agent 3
+Date: 2026-12-06
+
+STATUS: IMPLEMENTATION COMPLETE — pending merge LIVE verification fields below.
+
+SCOPE
+- Final owner visual QA polish for public Aipify Seller recruitment (/growth-partners).
+- Preserved three-step application form, backend, commission contract, onboarding states.
+- No SQL, Stripe, customer Kompis chain, homepage redesign, or Global SEO assignment.
+
+DELIVERED
+1. Hero — stronger hierarchy, secondary headline, green check benefits, brand signature, approved mascot visual lower-left, form width preserved.
+2. Public width — sales shell --sales-content-max 1280px; section spacing py-10/12/14.
+3. Benefit cards — eight cards, purple icon wells, 4-col desktop.
+4. Product presentation — 16:9 Product Center visuals for Kompis/Buddy Web + Sales Partner; commercial copy; customer-facing access note (no developer catalogue text).
+5. Journey — numbered steps + semantic purple icons.
+6. Commission — one premium rules card + calculator with empty defaults and illustrative disclaimer.
+7. Seller workspace — verified capability grid (no fake dashboard / private data).
+8. Eligibility — three icon cards + support route.
+9. FAQ — centered max-w-3xl single-column accordion; no gray 3-col rectangle.
+10. Final CTA — white primary button with explicit purple text; outlined secondary white text.
+11. Anchor — NormalizeApplyHash collapses #apply#apply; Sell alias preserves single #apply.
+12. Public Kompis — existing PublicAipifyKompisMount on kompis-sales layout; growth-partners seller suggested questions (5) in 7 locales.
+13. Locales — EN/NO/SV/DA/PL/UK/ES commercial seller copy completed for touched surfaces.
+14. Slogan preserved: Aipify Works for You.
+
+CONTRACT TESTS
+- lib/marketing/seller-recruitment-conversion.contract.test.ts: ok
+- lib/growth-partner-signup/growth-partners-public-v9.contract.test.ts: ok
+- lib/platform-kompis/public-suggestions.test.ts: PASS
+- validate:global-language-governance: PASS (commercial leftovers 0)
+
+PUBLIC_KOMPIS
+- Mount: app/(kompis-sales)/layout.tsx → PublicAipifyKompisMount (workspace=public / public_aipify).
+- Suggestions: seller-become / free / products / commission / tools on /growth-partners.
+- Retrieval answers: Agent 5 owns public knowledge publication. If Core projection for seller FAQ is unpublished, widget is visible but answer quality remains DEPENDENCY — do not invent answers.
+
+PROTECTED
+- Application form logic unchanged.
+- Commission engine / Stripe / SQL / customer Website Kompis Public Chain untouched.
+
+RESULT MATRIX (fill after LIVE)
+CODE_LIVE=
+VISUAL_QA=
+APPLICATION_FORM_PRESERVED=YES
+FAQ_FIXED=YES
+CTA_CONTRAST_FIXED=YES
+ANCHOR_FIXED=YES
+PRODUCT_PRESENTATION_COMPLETE=YES
+PUBLIC_KOMPIS_VISIBLE=
+PUBLIC_KOMPIS_RETRIEVAL_VERIFIED=DEPENDENCY_AGENT5_PUBLICATION
+ALL_SEVEN_LOCALES=YES
+ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=YES
+OVERALL_COMPLETE=
+
+END

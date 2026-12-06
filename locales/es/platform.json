@@ -3585,7 +3585,12 @@
       "appProductsAvailableEmpty": "No hay opciones de compra adicionales listadas para esta organización ahora.",
       "appProductsNextStep": "Abre Facturación para revisar tu acuerdo, o Módulos para ver qué se puede activar.",
       "appProductsUnavailable": "No pude establecer tus productos con licencia desde Core en esta sesión. Abre Facturación para revisar lo que tienes, o contacta a atención al cliente si el acceso parece incorrecto.",
-      "appProductsSourceLabel": "Tu acuerdo y módulos"
+      "appProductsSourceLabel": "Tu acuerdo y módulos",
+      "suggestionPublicSellerBecome": "¿Cómo me hago vendedor de Aipify?",
+      "suggestionPublicSellerFree": "¿Es gratis hacerse vendedor?",
+      "suggestionPublicSellerProducts": "¿Qué productos puedo vender?",
+      "suggestionPublicSellerCommission": "¿Cómo funciona la comisión?",
+      "suggestionPublicSellerTools": "¿Qué herramientas de venta recibo?"
     },
     "hub": {
       "title": "Platform {name}",
