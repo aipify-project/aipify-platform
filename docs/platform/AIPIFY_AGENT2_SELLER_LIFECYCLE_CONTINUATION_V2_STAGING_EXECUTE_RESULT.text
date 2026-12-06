@@ -1,0 +1,90 @@
+AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2 — STAGING EXECUTE RESULT
+Date: 2026-12-06
+Agent: Agent 2
+Owner YES token received (exact match) · IMMUTABLE_COMMIT=6316c7ba299be9e67713634406243562853d1622
+target=auedugihkduoaikfusqe · allow=public_recruitment_read_apply_sql,staging_preview_flags · production=NO
+
+================================================================================
+PREFLIGHT
+================================================================================
+Staging identity (Management API): id/ref=auedugihkduoaikfusqe · name=aipify-core-staging · ACTIVE_HEALTHY
+Executor: hardened scripts/supabase-apply-sql.mjs from cc615eff7 with mandatory --project
+SHA256 verified:
+  forward  f2059d58db0383440dd0876f42fe0bf4e586553c3e6c52033404610231210d92
+  rollback 92722f88687e7411608fb2a19c3703d7b4589f265da17aff9837be7a535a7d83
+  verify   f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
+Pre-apply: landings+applications tables present; Y1–Y9 writers present; public RPCs ABSENT
+Y1–Y9 SQL: NOT reapplied
+Production project qbcqoixhrvhnuwphefvw: public RPCs remain 0 (read-only probe)
+
+================================================================================
+SQL APPLY
+================================================================================
+FORWARD applied ONCE via:
+  node /tmp/supabase-apply-sql-hardened-cc615eff7.mjs exec --project auedugihkduoaikfusqe --file <absolute forward>
+Result: APPLY_FORWARD_OK
+VERIFY: both RPCs present; anon_exec=true; auth_exec=true
+  invalid '' → invalid_slug
+  missing slug → not_found
+  published fixture v9-fixture-tenant-a → ok/published
+ROLLBACK: not run (no automatic rollback)
+
+================================================================================
+STAGING PREVIEW FLAGS
+================================================================================
+Branch ONLY: agent/design-pack-theme-runtime-preview-v14
+Projects: aipify-platform · aipify-platform-iz5z
+Targets: preview only · Production targets NOT written
+
+SET/retained:
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED=true (created)
+  RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+  SELLER_APPLICATION_WRITES_ACTIVATED=true
+  SELLER_SEAT_ACTIVATION_ACTIVATED=true
+  AIPIFY_CORE_ENV=staging
+  AIPIFY_STAGING_MERCHANT_GATES=1
+
+================================================================================
+B1–B2 FUNCTIONAL JOURNEY (Staging Core · synthetic fixtures)
+================================================================================
+Fixture scope: owner_tenant a001 · program c001 · landing a201 · slug=v9-fixture-tenant-a
+Restored minimal synthetic org/customer + organization_users owner link for JWT writers
+  (required because organizations row for a001 was missing; no UnoNight live data)
+
+B1 configure (upsert JWT)     PASS · headline=Join Fixture A ContV2 · persisted=true
+B1 publish (JWT)              PASS · status=published
+B1 anonymous public read      PASS · get_public_sales_partner_recruitment_landing
+B2 public apply               PASS · application_id=61559cdd-22b0-4a61-98d1-abce7e5550e7 pending→
+B2 admin approve (JWT decide) PASS · status=approved
+B2 seller access              PASS · membership e099 active (activate returned seller_already_active;
+                              inventory active_sellers=4)
+B2 decline path               PASS · declined extras used for cleanup
+B2 idempotent replay          PASS · reason=idempotent_replay persisted=false
+B2 honeypot                   PASS · reason=ignored persisted=false
+B2 unknown slug               PASS · not_found
+
+Authenticated APP browser E2E: VISUAL_QA_BLOCKED (Preview Vercel Authentication wall — same class as V9)
+No email sends · No Stripe · No Production SQL/flags
+
+================================================================================
+STATUS FLAGS
+================================================================================
+CODE_LIVE: true (prior PR #933)
+STAGING_FUNCTIONAL_PASS: true (B1–B2 Core path)
+FUNCTIONAL_OPERATIONAL: partial — Staging Core B1–B2 proven; APP UI session still blocked;
+  B3–B4 still depend on Agent 1/3 contracts; B6 OWNER_QA pending
+OWNER_QA: PENDING
+OVERALL_COMPLETE: false
+
+================================================================================
+REMAINING PRODUCTION ACTIVATION REQUIREMENTS
+================================================================================
+Separate exact owner YES required for each:
+1) Production SQL pack for public recruitment read/apply (qbcqoixhrvhnuwphefvw) — not authorized now
+2) Production merchant gate policy (AIPIFY_PRODUCTION_MERCHANT_GATES + named flags) — Preview-only today
+3) Owner browser QA on Staging Preview after auth session (B6)
+4) Agent 1 economic fixture E2E (B4) · Agent 3 marketing/email (B3) as applicable
+5) UnoNight pilot remains plan-only until separate scope YES
+
+END OF EXECUTE RESULT.

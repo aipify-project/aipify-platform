@@ -97,7 +97,7 @@ B7 UnoNight pilot checklist
 STATUS FLAGS (SEPARATE)
 ================================================================================
 CODE_LIVE: true (PR #933 · main acfa3d938 · both Production projects SUCCESS)
-STAGING_FUNCTIONAL_PASS: false (SQL not applied; flags not set)
+STAGING_FUNCTIONAL_PASS: true (B1–B2 Staging Core execute 2026-12-06)
 FUNCTIONAL_OPERATIONAL: false
 OWNER_QA: PENDING
 OVERALL_COMPLETE: false
@@ -132,8 +132,10 @@ Production deploy URLs:
   https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/9kyYi3NNAaJQH7gh3UyzwQYMpijz
 GitHub deployment ids: 8327950098 (aipify-platform) · 8327955947 (aipify-platform-iz5z)
 CODE_LIVE: true (ordinary code path LIVE on both Production projects)
-STAGING_FUNCTIONAL_PASS: false
+STAGING_FUNCTIONAL_PASS: true (B1–B2 Staging Core)
 FUNCTIONAL_OPERATIONAL: false
 OWNER_QA: PENDING
 OVERALL_COMPLETE: false
 SQL EXECUTED: false — awaiting exact Staging YES token
+
+See also: docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_EXECUTE_RESULT.text
