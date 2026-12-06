@@ -1,0 +1,59 @@
+AIPIFY — RESULT
+TASK: YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1
+ENVIRONMENT: STAGING_ONLY
+TARGET: auedugihkduoaikfusqe (aipify-core-staging)
+DATE: 2026-12-06
+AGENT: 2
+PRODUCTION: NOT_TOUCHED
+IMMUTABLE_COMMIT: f54f093b6e11eae524f4c1fd7fa678372c3d8c7f
+
+## Authority gate
+TOKEN: YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1
+PACK: docs/platform/AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_YES_PACK_V1.text
+FORWARD_SHA256=c91045a8d1fe092ea2724880a6f572b26c0adfce43d9ec54a2882846661c1cc0 → PASS
+ROLLBACK_SHA256=2d72c01882ca687a87c3b29a01baadcf5454f5eeeb0a4c89849812b8fcea10f5 → PASS
+VERIFY_SHA256=525ed865f3b479d78e51bb8f41ffb9265a1be5f079d5e614669feda33466572d → PASS
+Immutable forward blob match at f54f093b6e11eae524f4c1fd7fa678372c3d8c7f → PASS
+
+## Apply
+APPLY: APPLIED_ONCE (forward candidate)
+SEALED_VERIFY: PASS — table platform_kompis_answer_feedback · rpc record_platform_kompis_answer_feedback exists
+POSTGREST_RELOAD: PASS
+ROLLBACK: NOT RUN (forbidden unless owner requests)
+REPLAY: NOT RUN
+
+## Functional matrix (Staging Core RPC)
+UNAUTH_DENIED: PASS
+NON_ADMIN_DENIED: PASS
+POSITIVE_PERSIST (helpful): PASS — recorded=true persistence=enabled; row bound to actor + message_id
+NEGATIVE_PERSIST (not_helpful + incorrect): PASS — row bound with negative_reason
+DUPLICATE_UPSERT: PASS — one row per (actor, message_id); second vote updates type/reason
+ACTOR_ISOLATION: PASS — super_admin + platform_support keep separate rows for same message_id
+ANSWER_ASSOCIATION: PASS — three distinct message_ids remain distinct
+NO_CHAIN_WRITE: PASS — RPC does not reference website_kompis_answer_feedback or companion_answer_feedback
+WEBSITE_TABLE_UNTOUCHED: PASS
+NO_PARALLEL_APP_TABLE: PASS — no app_kompis_answer_feedback
+APP_CORE_COMPANION_RPC: WARN — record_companion_answer_feedback absent on Staging (pre-existing Staging gap); APP path remains code-wired to companion Core on Production/APP (no parallel Platform→APP table created)
+
+## Route wiring (code)
+`app/api/platform-kompis/answer-feedback/route.ts` now calls
+`record_platform_kompis_answer_feedback` when present.
+If RPC missing (Production before YES): honest `persistence=disabled`.
+APP Kompis continues via `/api/aipify/companion/answer-feedback` only.
+
+## Protected scope
+NO Production SQL
+NO website_kompis_answer_feedback modifications
+NO customer Website Kompis public chain changes
+NO public assistant changes
+NO paid API usage
+NO Page Studio / new assignments
+
+## Verdict
+STAGING_FUNCTIONAL: PASS
+PRODUCTION_SQL: NOT_APPLIED
+Next: separate Production YES pack only (below companion artifact).
+
+E2E runner: scripts/staging/platform-kompis-answer-feedback-v1-staging-apply-e2e.mjs
+
+END OF RESULT.

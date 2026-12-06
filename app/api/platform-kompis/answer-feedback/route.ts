@@ -4,6 +4,15 @@ import { isPlatformAdminKompisWorkspace } from "@/lib/platform-kompis/platform-a
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { createClient } from "@/lib/supabase/server";
 
+const NEGATIVE_REASONS = new Set([
+  "incorrect",
+  "incomplete",
+  "outdated",
+  "hard_to_understand",
+  "wrong_language",
+  "other",
+]);
+
 function asWorkspace(value: unknown): PlatformKompisWorkspace {
   switch (value) {
     case "platform":
@@ -18,11 +27,21 @@ function asWorkspace(value: unknown): PlatformKompisWorkspace {
   }
 }
 
+function isMissingRpcError(message: string): boolean {
+  const lower = message.toLowerCase();
+  return (
+    lower.includes("could not find the function") ||
+    lower.includes("function public.record_platform_kompis_answer_feedback") ||
+    lower.includes("schema cache") ||
+    (lower.includes("record_platform_kompis_answer_feedback") && lower.includes("does not exist"))
+  );
+}
+
 /**
- * Platform Admin feedback endpoint.
- * Persistence requires a sealed protected SQL YES pack — until then return an
- * honest disabled state. Never fake successful Core writes. Never accept APP
- * customer workspace feedback on this route.
+ * Platform Admin / Support Kompis feedback endpoint.
+ * Persists via `record_platform_kompis_answer_feedback` when Core SQL is applied.
+ * If the RPC is absent (e.g. Production before YES), returns honest persistence=disabled.
+ * Never accepts APP customer workspace feedback on this route.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -42,8 +61,67 @@ export async function POST(request: NextRequest) {
 
     const messageId = typeof body.messageId === "string" ? body.messageId.trim() : "";
     const feedbackType = body.feedbackType === "not_helpful" ? "not_helpful" : "helpful";
+    const locale = typeof body.locale === "string" ? body.locale.trim() : "en";
+    const pathname =
+      typeof body.pathname === "string"
+        ? body.pathname
+        : typeof body.routeContext === "string"
+          ? body.routeContext
+          : null;
+    const rawReason = typeof body.negativeReason === "string" ? body.negativeReason.trim() : "";
+    const negativeReason =
+      feedbackType === "not_helpful" && NEGATIVE_REASONS.has(rawReason) ? rawReason : null;
+
     if (!messageId) {
       return NextResponse.json({ ok: false, error: "invalid_message" }, { status: 400 });
+    }
+
+    const { data, error } = await supabase.rpc("record_platform_kompis_answer_feedback", {
+      p_workspace: access.workspace,
+      p_locale: locale || "en",
+      p_message_id: messageId,
+      p_feedback_type: feedbackType,
+      p_negative_reason: negativeReason,
+      p_pathname: pathname,
+    });
+
+    if (error) {
+      if (isMissingRpcError(error.message || "")) {
+        return NextResponse.json({
+          ok: true,
+          recorded: false,
+          persistence: "disabled",
+          feedbackType,
+          messageId,
+          reason: "YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1_REQUIRED",
+        });
+      }
+      return NextResponse.json({ ok: false, error: "failed" }, { status: 500 });
+    }
+
+    const result = (data ?? {}) as {
+      ok?: boolean;
+      recorded?: boolean;
+      persistence?: string;
+      id?: string;
+      workspace?: string;
+      error?: string;
+    };
+
+    if (result.ok === true && result.recorded === true && result.persistence === "enabled") {
+      return NextResponse.json({
+        ok: true,
+        recorded: true,
+        persistence: "enabled",
+        feedbackType,
+        messageId,
+        id: result.id ?? null,
+        workspace: result.workspace ?? access.workspace,
+      });
+    }
+
+    if (result.error) {
+      return NextResponse.json({ ok: false, error: result.error }, { status: 400 });
     }
 
     return NextResponse.json({
