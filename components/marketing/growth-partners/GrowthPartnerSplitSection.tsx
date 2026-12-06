@@ -6,6 +6,8 @@ type Props = {
 };
 
 export default function GrowthPartnerSplitSection({ split }: Props) {
+  if (!split) return null;
+
   return (
     <section aria-labelledby="gp-split-title" className={PublicMarketingClasses.section}>
       <div className="w-full">

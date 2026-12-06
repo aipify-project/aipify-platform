@@ -6,6 +6,8 @@ type Props = {
 };
 
 export default function GrowthPartnerBusinessModelSection({ businessModel }: Props) {
+  if (!businessModel) return null;
+
   return (
     <section aria-labelledby="gp-model-title" className={PublicMarketingClasses.section}>
       <div className="w-full">
