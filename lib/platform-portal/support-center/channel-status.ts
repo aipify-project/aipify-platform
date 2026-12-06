@@ -80,8 +80,27 @@ export function listSupportChannelActivations(): SupportChannelActivation[] {
   ];
 }
 
-/** Outbound email reply transport — separate owner gate (Resend/DNS/secrets). */
+/**
+ * Derived Support send readiness — not a standalone inventable env flag.
+ * True only when Support feature gates are on, shared system email transport
+ * allowlist is open, and the existing RESEND_API_KEY is present on process.
+ * Explicit env false still forces closed.
+ */
 export const SUPPORT_EMAIL_SEND_CONFIGURED = (() => {
-  const value = process.env.SUPPORT_EMAIL_SEND_CONFIGURED?.trim().toLowerCase();
-  return value === "1" || value === "true" || value === "yes";
+  const explicit = process.env.SUPPORT_EMAIL_SEND_CONFIGURED?.trim().toLowerCase();
+  if (explicit === "0" || explicit === "false" || explicit === "no") return false;
+  // Lazy import avoided: derive from env pieces already mirrored in transport gates.
+  const transport =
+    process.env.SUPPORT_EMAIL_TRANSPORT_ENABLED?.trim().toLowerCase() === "1" ||
+    process.env.SUPPORT_EMAIL_TRANSPORT_ENABLED?.trim().toLowerCase() === "true" ||
+    process.env.SUPPORT_EMAIL_TRANSPORT_ENABLED?.trim().toLowerCase() === "yes";
+  const delivery =
+    process.env.SUPPORT_EMAIL_DELIVERY_LIVE?.trim().toLowerCase() === "1" ||
+    process.env.SUPPORT_EMAIL_DELIVERY_LIVE?.trim().toLowerCase() === "true" ||
+    process.env.SUPPORT_EMAIL_DELIVERY_LIVE?.trim().toLowerCase() === "yes";
+  const resend = Boolean(process.env.RESEND_API_KEY?.trim());
+  if (explicit === "1" || explicit === "true" || explicit === "yes") {
+    return transport && delivery && resend;
+  }
+  return transport && delivery && resend;
 })();

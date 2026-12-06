@@ -1,7 +1,8 @@
 /**
- * Support email transport — fail-closed integration surface.
- * Gates stay false until exact owner YES. Never claims sent when not sent.
- * Do not reuse CSP/sales marketing sender for support case mail.
+ * Support customer-reply email — reuses the existing Aipify Resend / shared
+ * system-email infrastructure (Email Studio / V22 transport). No parallel
+ * provider account, API key, or domain. Feature gates stay fail-closed until
+ * exact owner YES. Never invents provider success. Internal notes never call this.
  */
 
 import {
@@ -18,11 +19,23 @@ import {
   normalizeSupportRecipientEmail,
   type SupportGuestReplyTokenRecord,
 } from "./guest-reply-token";
+import {
+  AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT,
+  isResendApiKeyConfigured,
+} from "@/lib/communication/activation/resend-preflight";
+import { gateSharedSystemEmailTransport } from "@/lib/communication/activation/transport-allowlist";
+import {
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
+  SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
+  prepareSharedSystemEmailEvent,
+} from "@/lib/communication/shared-system-email-events";
+import { enqueueSystemEmailOutbox } from "@/lib/communication/system-email-outbox";
 
 export type SupportEmailDeliveryStatus =
   | "not_sent"
   | "blocked_gate_off"
   | "blocked_unconfigured"
+  | "held"
   | "queued"
   | "sent"
   | "failed";
@@ -42,35 +55,59 @@ export type SupportEmailSendRequest = {
   includeGuestReplyToken?: boolean;
   /** Expiry hours for guest token (default 72). */
   guestTokenTtlHours?: number;
+  /** Recipient locale for shared event envelope (default en). */
+  locale?: "en" | "no" | "sv" | "da" | "pl" | "uk" | "es";
 };
 
 export type SupportEmailSendResult = {
   ok: boolean;
   deliveryStatus: SupportEmailDeliveryStatus;
-  emailStatus: "not_sent" | "queued" | "sent" | "failed";
+  emailStatus: "not_sent" | "queued" | "sent" | "failed" | "held";
   providerMessageId: string | null;
   guestReplyPath: string | null;
   guestTokenRecord: SupportGuestReplyTokenRecord | null;
   reason: string;
+  /** Shared outbox state when durable intent was created. */
+  outboxState?: string | null;
 };
 
 const RESEND_EMAILS_URL = "https://api.resend.com/emails";
 
+/** Template → shared system event (allowlisted). */
+function sharedEventForTemplate(
+  templateKey: SupportEmailTemplateKey,
+): "support_public_reply" | "support_new_request" | "support_customer_reply" {
+  switch (templateKey) {
+    case "case-created-to-customer":
+    case "new-case-to-support":
+      return "support_new_request";
+    case "new-customer-reply-to-support":
+      return "support_customer_reply";
+    default:
+      return "support_public_reply";
+  }
+}
+
 export const SUPPORT_EMAIL_PROVIDER_REQUIREMENTS = {
   provider: "resend",
-  fromName: SUPPORT_EMAIL_SENDER_IDENTITY.fromName,
+  reuseExisting: true as const,
+  fromIdentity: AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT,
   fromDomain: SUPPORT_EMAIL_SENDER_IDENTITY.fromDomain,
   requiredEnvKeys: [
     "SUPPORT_EMAIL_TRANSPORT_ENABLED",
     "SUPPORT_EMAIL_DELIVERY_LIVE",
-    /** Dedicated support key preferred; never log values. */
-    "SUPPORT_EMAIL_PROVIDER_API_KEY",
-    "SUPPORT_EMAIL_FROM_ADDRESS",
+    /** Existing shared Resend key — never invent a parallel Support-only key. */
+    "RESEND_API_KEY",
   ],
+  sharedGates: {
+    transportAllowed: SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
+    providerSendArmed: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
+    allowlistedEvent: "support_public_reply",
+  },
   forbidden: [
     "mailto:support@",
-    "mailto:partners@",
-    "reuse_csp_sales_crm_sender",
+    "new_resend_account",
+    "parallel_support_api_key",
     "auto_link_guest_by_email",
   ],
   rateLimitNote: "Per-ticket and per-recipient limits required before LIVE.",
@@ -83,20 +120,28 @@ export function getSupportEmailTransportGateState() {
     templates: SUPPORT_EMAIL_TEMPLATE_KEYS,
     sender: SUPPORT_EMAIL_SENDER_IDENTITY,
     provider: SUPPORT_EMAIL_PROVIDER_REQUIREMENTS,
+    resendConfigured: isResendApiKeyConfigured(),
+    sharedTransportAllowed: SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
+    sharedProviderArmed: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
   } as const;
 }
 
-function resolveSupportFromAddress(): string | null {
-  const configured = process.env.SUPPORT_EMAIL_FROM_ADDRESS?.trim();
-  if (configured && configured.includes("@")) return configured;
-  return null;
+/**
+ * Derived readiness — not a separately writable invent-your-own flag.
+ * True only when Support feature gates, shared allowlist gate, and RESEND_API_KEY align.
+ */
+export function isSupportEmailSendConfigured(): boolean {
+  return (
+    SUPPORT_EMAIL_TRANSPORT_ENABLED &&
+    SUPPORT_EMAIL_DELIVERY_LIVE &&
+    SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED &&
+    isResendApiKeyConfigured()
+  );
 }
 
-function resolveSupportProviderApiKey(): string | null {
-  const dedicated = process.env.SUPPORT_EMAIL_PROVIDER_API_KEY?.trim();
-  if (dedicated) return dedicated;
-  // Fail closed: do not silently fall back to Email Studio / CSP Resend key.
-  return null;
+function resolveSharedResendApiKey(): string | null {
+  const key = process.env.RESEND_API_KEY?.trim();
+  return key || null;
 }
 
 function buildSupportEmailSubject(templateKey: SupportEmailTemplateKey, ticketNumber: string): string {
@@ -137,8 +182,9 @@ ${reply}
 }
 
 /**
- * Prepare/send support mail. With gates false this always returns blocked /
- * not_sent — never invents provider success.
+ * Prepare/send support mail via shared Resend identity.
+ * With Support feature gates false this always returns blocked / not_sent.
+ * When gates open but shared provider send is disarmed, durable outbox is held.
  */
 export async function sendSupportTransactionalEmail(
   request: SupportEmailSendRequest,
@@ -154,6 +200,7 @@ export async function sendSupportTransactionalEmail(
       guestReplyPath: null,
       guestTokenRecord: null,
       reason: "invalid_recipient",
+      outboxState: null,
     };
   }
 
@@ -181,22 +228,8 @@ export async function sendSupportTransactionalEmail(
       guestReplyPath,
       guestTokenRecord,
       reason:
-        "SUPPORT_EMAIL_TRANSPORT_ENABLED and SUPPORT_EMAIL_DELIVERY_LIVE are false — inbox remains source of truth.",
-    };
-  }
-
-  const apiKey = resolveSupportProviderApiKey();
-  const from = resolveSupportFromAddress();
-  if (!apiKey || !from) {
-    return {
-      ok: false,
-      deliveryStatus: "blocked_unconfigured",
-      emailStatus: "not_sent",
-      providerMessageId: null,
-      guestReplyPath,
-      guestTokenRecord,
-      reason:
-        "SUPPORT_EMAIL_PROVIDER_API_KEY and SUPPORT_EMAIL_FROM_ADDRESS required — dedicated support sender only.",
+        "SUPPORT_EMAIL_TRANSPORT_ENABLED and SUPPORT_EMAIL_DELIVERY_LIVE are false — inbox remains source of truth; shared Resend identity is ready when activated.",
+      outboxState: null,
     };
   }
 
@@ -209,6 +242,67 @@ export async function sendSupportTransactionalEmail(
       guestReplyPath,
       guestTokenRecord,
       reason: "unknown_template",
+      outboxState: null,
+    };
+  }
+
+  const event = sharedEventForTemplate(request.templateKey);
+  const sharedGate = gateSharedSystemEmailTransport({
+    event,
+    recipientCount: 1,
+  });
+  if (!sharedGate.ok) {
+    return {
+      ok: false,
+      deliveryStatus: "blocked_gate_off",
+      emailStatus: "not_sent",
+      providerMessageId: null,
+      guestReplyPath,
+      guestTokenRecord,
+      reason: `shared_transport:${sharedGate.reason}`,
+      outboxState: null,
+    };
+  }
+
+  const apiKey = resolveSharedResendApiKey();
+  if (!apiKey) {
+    return {
+      ok: false,
+      deliveryStatus: "blocked_unconfigured",
+      emailStatus: "not_sent",
+      providerMessageId: null,
+      guestReplyPath,
+      guestTokenRecord,
+      reason:
+        "RESEND_API_KEY missing on process — reuse existing shared Resend infrastructure (no new Support key).",
+      outboxState: null,
+    };
+  }
+
+  const locale = request.locale ?? "en";
+  const draft = prepareSharedSystemEmailEvent({
+    event,
+    locale,
+    tenantBrandKey: "aipify_platform_support",
+    recipientRef: `ticket:${request.ticketId}`,
+    correlationId: request.idempotencyKey.slice(0, 200),
+  });
+  const outbox = enqueueSystemEmailOutbox(draft);
+
+  // Durable intent recorded. Provider HTTP only when shared provider arm is open.
+  if (!SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED || outbox.state === "held" || outbox.state === "suppressed") {
+    return {
+      ok: false,
+      deliveryStatus: outbox.state === "held" ? "held" : "blocked_gate_off",
+      emailStatus: outbox.state === "held" ? "held" : "not_sent",
+      providerMessageId: null,
+      guestReplyPath,
+      guestTokenRecord,
+      reason:
+        outbox.state === "held"
+          ? "shared_provider_send_disarmed — outbox held awaiting bounded-test / owner YES (reuses existing Resend)."
+          : `outbox_${outbox.state}:${outbox.gateReason ?? outbox.holdReason ?? "blocked"}`,
+      outboxState: outbox.state,
     };
   }
 
@@ -232,7 +326,7 @@ export async function sendSupportTransactionalEmail(
         "Idempotency-Key": request.idempotencyKey.slice(0, 256),
       },
       body: JSON.stringify({
-        from: `${SUPPORT_EMAIL_SENDER_IDENTITY.fromName} <${from}>`,
+        from: AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT,
         to: [email],
         subject,
         html,
@@ -250,6 +344,7 @@ export async function sendSupportTransactionalEmail(
         guestReplyPath,
         guestTokenRecord,
         reason: `provider_rejected:${res.status}`,
+        outboxState: outbox.state,
       };
     }
 
@@ -260,7 +355,8 @@ export async function sendSupportTransactionalEmail(
       providerMessageId: payload.id,
       guestReplyPath,
       guestTokenRecord,
-      reason: "provider_accepted",
+      reason: "provider_accepted_shared_resend",
+      outboxState: "sent",
     };
   } catch {
     return {
@@ -271,6 +367,7 @@ export async function sendSupportTransactionalEmail(
       guestReplyPath,
       guestTokenRecord,
       reason: "provider_network_error",
+      outboxState: outbox.state,
     };
   }
 }

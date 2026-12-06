@@ -9651,5 +9651,19 @@
       "checkout_cancelled": "Kassa avbruten",
       "recovery_required": "Återställning krävs"
     }
+  },
+  "guestReply": {
+    "title": "Svara till Aipify Support",
+    "subtitle": "Skicka ett säkert svar på detta supportärende. Sidan skapar inte ett nytt ärende.",
+    "ticketLabel": "Ärende",
+    "message": "Ditt meddelande",
+    "submit": "Skicka svar",
+    "submitting": "Skickar…",
+    "success": "Ditt svar har registrerats. Support kan fortsätta på samma ärende.",
+    "errorGeneric": "Kunde inte skicka svaret. Försök igen snart.",
+    "errorUnavailable": "Denna säkra svarslänk är inte tillgänglig just nu.",
+    "errorExpired": "Denna säkra svarslänk har gått ut eller återkallats.",
+    "messageTooShort": "Ange minst 10 tecken.",
+    "noteSecureWeb": "Detta är ett säkert webbsvar. Inkommande e-postkoppling är en separat kanal."
   }
 }

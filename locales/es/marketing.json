@@ -1628,5 +1628,19 @@
         }
       }
     }
+  },
+  "guestReply": {
+    "title": "Responder a Aipify Support",
+    "subtitle": "Envía una respuesta segura sobre este ticket. Esta página no crea un ticket nuevo.",
+    "ticketLabel": "Ticket",
+    "message": "Tu mensaje",
+    "submit": "Enviar respuesta",
+    "submitting": "Enviando…",
+    "success": "Tu respuesta quedó registrada. Support puede continuar en el mismo ticket.",
+    "errorGeneric": "No se pudo enviar la respuesta. Inténtalo de nuevo en breve.",
+    "errorUnavailable": "Este enlace seguro de respuesta no está disponible ahora.",
+    "errorExpired": "Este enlace seguro de respuesta caducó o fue revocado.",
+    "messageTooShort": "Escribe al menos 10 caracteres.",
+    "noteSecureWeb": "Esta es una respuesta web segura. La asociación de correo entrante es un canal aparte."
   }
 }

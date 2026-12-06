@@ -161,8 +161,11 @@ export function diagnoseSupportReplyEmailFailure(input: {
   if (input.emailDispatch.deliveryStatus === "blocked_gate_off") {
     roots.push("SUPPORT_EMAIL_TRANSPORT_ENABLED_or_DELIVERY_LIVE_off");
   }
+  if (input.emailDispatch.deliveryStatus === "held") {
+    roots.push("shared_provider_send_disarmed_outbox_held");
+  }
   if (input.emailDispatch.deliveryStatus === "blocked_unconfigured") {
-    roots.push("provider_adapter_or_secrets_missing");
+    roots.push("RESEND_API_KEY_missing_on_process");
   }
   if (input.emailDispatch.deliveryStatus === "failed") {
     roots.push("provider_send_failed");
@@ -181,6 +184,6 @@ export function diagnoseSupportReplyEmailFailure(input: {
     rootCauses: roots.length ? roots : ["unknown"],
     nextOwnerAction: pass
       ? "none"
-      : "YES ACTIVATE SUPPORT_EMAIL_TRANSPORT_ENABLED + SUPPORT_EMAIL_DELIVERY_LIVE after provider/domain/idempotency verify; ensure ticket read exposes guest contact email or reply-recipient RPC.",
+      : "Staging YES: enable Support feature gates on existing shared Resend (RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT / support_public_reply allowlist); then bounded provider-arm YES for one authorized test recipient. No new Resend account/key/domain.",
   };
 }

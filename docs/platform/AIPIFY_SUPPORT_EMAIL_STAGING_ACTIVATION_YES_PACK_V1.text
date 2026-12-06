@@ -1,0 +1,112 @@
+AIPIFY SUPPORT CUSTOMER-REPLY EMAIL — STAGING ACTIVATION YES PACK V1
+Date: 2026-12-06 | Agent 3 | Commercial Readiness continuation
+Scope: Staging only (Core auedugihkduoaikfusqe · Vercel Staging for aipify-platform / aipify-platform-iz5z)
+Production: NOT in scope — requires separate YES after Staging functional PASS
+
+================================================================================
+REUSE EXISTING EMAIL INFRASTRUCTURE (OWNER CORRECTION)
+================================================================================
+- Provider: existing Resend (RESEND_API_KEY already used by Email Studio / partner / system mail)
+- From identity: AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT = Aipify Group AS <partners@aipify.ai>
+- Shared event: support_public_reply (already on SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWLIST)
+- Shared transport master: SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = true (enqueue)
+- Shared provider arm: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED = false until bounded YES
+- DNS / domain: existing aipify.ai + send.aipify.ai Resend setup — do not re-verify
+- Forbidden: new Resend account, new Support-only API key, new sending domain, parallel transport
+
+================================================================================
+GATE SEMANTICS
+================================================================================
+1) SUPPORT_EMAIL_TRANSPORT_ENABLED (env) — Support feature gate; default OFF
+2) SUPPORT_EMAIL_DELIVERY_LIVE (env) — Support delivery gate; default OFF
+3) SUPPORT_EMAIL_SEND_CONFIGURED — DERIVED (transport ∧ delivery ∧ RESEND_API_KEY);
+   not an inventable standalone flag (explicit env false still forces closed)
+4) SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED — compile-time / activation arm for HTTP send
+5) Inbox persist remains authoritative even when email is blocked/held/failed
+
+================================================================================
+MISSING ACTIVATION ONLY (no provider rebuild)
+================================================================================
+A) Staging Vercel env (both projects if Support API runs there):
+   SUPPORT_EMAIL_TRANSPORT_ENABLED=true
+   SUPPORT_EMAIL_DELIVERY_LIVE=true
+   RESEND_API_KEY=<existing shared key — do not create a new one>
+   (Do not set SUPPORT_EMAIL_PROVIDER_API_KEY — removed from requirements)
+
+B) Provider arm for one controlled Staging send:
+   Exact bounded-test YES for support_public_reply to an authorized owner mailbox
+   (see lib/communication/activation/bounded-test-send.ts pattern /
+    YES_V22_BOUNDED_TEST_SEND:<recipient> style — Support uses the same Resend contract)
+
+C) Optional SQL (only if guest token persistence / reply-recipient RPC missing on Staging):
+   Prepare separate candidate + SHA256 + rollback — not authorized by this pack alone.
+   Guest contacts table may already exist (platform_support_guest_contacts).
+
+D) Rollback Staging:
+   SUPPORT_EMAIL_TRANSPORT_ENABLED=false
+   SUPPORT_EMAIL_DELIVERY_LIVE=false
+   Restore SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED = false
+   Inbox history retained; no customer data deleted
+
+================================================================================
+AUTHORIZED TEST PLAN (Staging · one send)
+================================================================================
+Pre:
+- Owner-approved recipient mailbox (exact address in YES token)
+- Existing Platform ticket created via working public intake (do not rebuild)
+- Admin public reply body ready; internal note path verified NOT to dispatch
+
+Steps:
+1. Persist public reply → expect inbox_persisted + emailStatus held|sent|not_sent honest
+2. After feature gates + provider arm YES: exactly one Resend accept (provider message id)
+3. Owner confirms inbox delivery
+4. Secure guest reply page OR inbound association verified separately
+5. Negative: internal note → no email; duplicate idempotency → no second send
+
+Evidence to record (no secrets / no extra PII):
+- ticket id / ticket number
+- message id
+- sanitized recipient domain
+- provider message id
+- emailDeliveryStatus
+- Staging project + env names
+
+================================================================================
+EXACT OWNER YES TOKENS (copy/paste)
+================================================================================
+```text
+YES ACTIVATE SUPPORT EMAIL FEATURE GATES Staging auedugihkduoaikfusqe
+SUPPORT_EMAIL_TRANSPORT_ENABLED=true
+SUPPORT_EMAIL_DELIVERY_LIVE=true
+reuse existing RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT
+event=support_public_reply
+NO new Resend account/key/domain
+NO Production
+```
+
+```text
+YES BOUNDED SUPPORT PUBLIC REPLY TEST SEND Staging
+recipient=<owner-approved-mailbox>
+event=support_public_reply
+from=AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT
+attempts=1
+idempotency_key=support-public-reply-staging-bounded-1
+NO Production · NO bulk
+```
+
+```text
+YES ACTIVATE SUPPORT EMAIL Production qbcqoixhrvhnuwphefvw
+(only after Staging FUNCTIONAL PASS with provider id + inbox proof)
+same reuse rules · named ticket list required · separate packet
+```
+
+================================================================================
+NOT AUTHORIZED BY THIS PACK
+================================================================================
+- Production env flips
+- Real customer mailbox sends
+- SQL apply without separate immutable YES pack
+- New provider credentials
+- Claiming inbound email PASS without association evidence
+
+END

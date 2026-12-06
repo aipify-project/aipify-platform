@@ -1,139 +1,78 @@
-AIPIFY_COMMERCIAL_READINESS_MASTER_V1 — AGENT 3 RESULT
-Marketing / learning / email communication
+AIPIFY_COMMERCIAL_READINESS_MASTER_V1 — AGENT 3 RESULT (CONTINUATION V2)
+Marketing / learning / email communication + Support P0
 Date: 2026-12-06
 Repo: aipify-project/aipify-platform
-Worktree: /Users/veltrix/Development/aipify-commercial-readiness-marketing-learning-email-v1-agent3
 Branch: agent/commercial-readiness-marketing-learning-email-v1-20261206
-PR: https://github.com/aipify-project/aipify-platform/pull/928
-PR state: MERGED into main by Unonight (merge commit 96c962cc3)
-CODE_LIVE: YES — Production aliases serving (browser-verified)
-Production deploy id (apex + www): dpl_2PMjexcKRdZNodWS67kFpFUvFmi3
-Vercel team: unonight-platform-s-projects · projects aipify-platform + aipify-platform-iz5z
-Environments: Staging Core auedugihkduoaikfusqe · Production Core qbcqoixhrvhnuwphefvw
+Worktree: /Users/veltrix/Development/aipify-commercial-readiness-marketing-learning-email-v1-agent3
 
 ================================================================================
-ENVIRONMENT
+CODE_LIVE (prior #928)
 ================================================================================
-- Isolated worktree — PASS
-- Other agent worktrees not reset/cleaned — PASS
-- No aipify.tech / UnoNight production app code — PASS
-- No unauthorized SQL · no Stripe · no real email send · no secret exposure — PASS
+PR #928 MERGED → main 96c962cc3
+Production aliases aipify.ai + www.aipify.ai observed on dpl_2PMjexcKRdZNodWS67kFpFUvFmi3
+(Do not redeploy merely to re-prove; verify commit inclusion when releasing next changes.)
 
-================================================================================
-PR #928 → PRODUCTION
-================================================================================
-- Owner merged PR #928 → main (96c962cc3) — PASS (GitHub UI + origin/main)
-- Preview commit statuses: not re-queried after merge (gh auth token invalid in agent;
-  merge itself is the gate evidence)
-- aipify.ai LIVE — PASS (browser; title Aipify works for you | Buddy Web)
-- www.aipify.ai LIVE — PASS (same dpl_2PMjexcKRdZNodWS67kFpFUvFmi3)
-- Both Production aliases share one deployment id — PASS
+Follow-up commits on Agent 3 branch (NOT yet in #928 / may need new PR):
+  68a5bc3cf — reply dispatch wiring + authentic glyphs + prior RESULT
+  + continuation: shared Resend reuse, guest reply page, Staging YES pack
 
 ================================================================================
-THIS DELIVERY (Agent 3 delta)
+OWNER CORRECTION APPLIED — REUSE EXISTING EMAIL INFRASTRUCTURE
 ================================================================================
-1) Channel cards (Scope 1) — LIVE via #928; follow-up authenticity hardening in working tree
-   - Shared marks under public/branding/shared-marketing-channels/
-   - Follow-up (uncommitted): replaced geometric/letter-style approximations with
-     authentic brand glyph paths (Simple Icons MIT geometry) on official brand-color wells
-   - Website mark remains Aipify Companion Purple globe
-   - Honesty: UI channel identification ≠ paid-ad brand-kit clearance
+Support customer replies now target the EXISTING shared Resend path:
+  RESEND_API_KEY · AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT · support_public_reply allowlist
+  enqueueSystemEmailOutbox · SHARED_SYSTEM_EMAIL_* gates
+NO new Resend account / Support-only API key / parallel domain.
+Dedicated SUPPORT_EMAIL_PROVIDER_API_KEY requirement removed.
 
-2) Banner / material writers (Scope 2–3)
-   - SHARED_MARKETING_* remain fail-closed — upload/publish/withdraw BLOCKED without YES
-   - SQL candidate unchanged / not applied
+Gate semantics:
+  SUPPORT_EMAIL_TRANSPORT_ENABLED / SUPPORT_EMAIL_DELIVERY_LIVE — feature gates (default OFF)
+  SUPPORT_EMAIL_SEND_CONFIGURED — DERIVED (gates ∧ RESEND_API_KEY)
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED — still false until bounded YES
 
-3) Email Studio matrix (Scope 4) — LIVE via #928
-   - commercial-readiness-event-matrix.ts maps events → templates / ownership / gates
-   - Support transactional mail is a SEPARATE transport (must not reuse Email Studio key)
+Inbox persist remains authoritative; email status reported separately (no false delivered).
 
-4) Messages / notifications (Scope 5)
-   - No duplicate delivery writers added
-
-5) Learning — Academy unchanged; merchant learning on existing surfaces
+Staging activation pack (exact YES tokens):
+  docs/platform/AIPIFY_SUPPORT_EMAIL_STAGING_ACTIVATION_YES_PACK_V1.text
 
 ================================================================================
-P0 SUPPORT — CUSTOMER EMAIL DELIVERY FAIL (NEW)
+P0 SUPPORT JOURNEY STATUS
 ================================================================================
-Owner symptoms: contact form PASS · ticket create PASS · admin reply submitted ·
-customer email FAIL.
+Public intake + ticket create: PASS (owner; not rebuilt)
+Admin public reply inbox: PASS (owner)
+Customer email delivery: FAIL until Staging feature-gate + bounded provider-arm YES
+Secure web guest reply page: CODE mounted at /support/guest-reply/[token]
+  Core token store RPC: NOT applied (SUPPORT_GUEST_REPLY_CORE_APPLIED=false) → 503 honest
+Inbound email webhook route: mounted fail-closed (SUPPORT_INBOUND_EMAIL_ENABLED=false)
+  Secure web ≠ inbound email PASS
+Internal notes: never call email dispatch
 
-Diagnosis (no real send): docs/platform/AIPIFY_SUPPORT_REPLY_EMAIL_P0_DIAGNOSIS_V1.text
-
-Root cause (primary):
-  SUPPORT_EMAIL_TRANSPORT_ENABLED=false
-  SUPPORT_EMAIL_DELIVERY_LIVE=false
-  SUPPORT_EMAIL_SEND_CONFIGURED=false
-  → sendSupportTransactionalEmail returns blocked_gate_off / not_sent
-  → inbox remains source of truth (admin reply can PASS while email FAIL)
-
-Code wiring added in this worktree (not yet pushed):
-  - reply-email-dispatch.ts — recipient resolve + post-inbox dispatch + diagnosis helper
-  - write-ops sendPublicSupportReply → dispatch after inbox persist
-  - email-transport accepts bodyText; dedicated Resend path; no Email Studio key fallback
-  - API write route passes ticketNumber / recipientEmail / guest token flag
-  - Index export reply-email-dispatch
-
-Secondary risks:
-  - Recipient RPC get_platform_support_ticket_reply_recipient may be absent → unresolved
-  - Guest inbound portal /support/guest-reply/{token} helpers exist; page route NOT mounted
-  - Template locale picker PASS (code); transactional subject strings still EN defaults
-  - Idempotency-Key + Core p_idempotency_key ready; no provider send without YES
-
-PROTECTED BOUNDARY — cannot flip customer email to PASS without owner YES:
-  YES ACTIVATE SUPPORT_EMAIL_TRANSPORT_ENABLED + SUPPORT_EMAIL_DELIVERY_LIVE
-  (see SUPPORT_NOTIFY_EMAIL_EXACT_APPROVAL_PACK_V2.md)
-  plus dedicated SUPPORT_EMAIL_PROVIDER_API_KEY + SUPPORT_EMAIL_FROM_ADDRESS
-  Staging verify then separate Production YES; named ticket list for any test send.
-  Guest reply portal + token store = separate YES.
-
-================================================================================
-ACCEPTANCE MATRIX
-================================================================================
-C1 banner create→publish→seller view→withdraw
-  CODE: PASS · FUNCTIONAL_OPERATIONAL: BLOCKED (SHARED_MARKETING_* YES)
-
-C2 product/locale/channel + invalid file + unauthorized
-  CODE: PASS · FUNCTIONAL_OPERATIONAL: BLOCKED without storage YES
-
-C3 merchant learning + Academy unchanged
-  CODE: PASS · FUNCTIONAL_OPERATIONAL: BLOCKED / NOT_RUN
-
-C4 email event/template/recipient/locale/transport matrix
-  CODE: PASS · FUNCTIONAL_OPERATIONAL: BLOCKED (fail_closed_until_yes)
-
-C5 messages/notifications no duplicate delivery
-  CODE: PASS · FUNCTIONAL_OPERATIONAL: NOT_RUN
-
-C6 authentic social assets (not geometric replacements)
-  CODE: PASS in working tree (Simple Icons MIT glyphs) · OWNER_VISUAL_QA: PENDING
-  Note: authenticity hardening is post-#928 local delta — needs follow-up PR
-
-C7 Aipify + UnoNight pilot distribution
-  FUNCTIONAL_OPERATIONAL: BLOCKED
-
-P0 Support reply→customer email
-  INTAKE: PASS (do not rebuild)
-  INBOX REPLY: PASS (owner)
-  CUSTOMER EMAIL: FAIL — protected gate OFF (expected until YES)
-  INBOUND GUEST REPLY: BLOCKED (route missing)
-  EMAIL STUDIO: correctly not used for Support
-
-================================================================================
-GATES
-================================================================================
-CODE_LIVE (#928 marketing/email matrix/channel marks): YES (Production aliases)
-FUNCTIONAL_OPERATIONAL (writers / storage / support email send): NO
+FUNCTIONAL_OPERATIONAL (customer email): NO — protected Staging YES required
+STAGING_FUNCTIONAL_PASS: NO — no authorized send executed
 OWNER_QA: PENDING
-OVERALL_COMPLETE: NO — stopped at protected approval boundary for Support email
-  activation and shared marketing publish/storage YES packs
 
-PROTECTED APPROVALS STILL REQUIRED
-1) Shared marketing publish/storage SQL + SHARED_MARKETING_* flags
-2) YES ACTIVATE SUPPORT_EMAIL_TRANSPORT_ENABLED + SUPPORT_EMAIL_DELIVERY_LIVE
-   (+ dedicated provider secrets; Staging then Production)
-3) Guest reply portal / token persistence (for inbound email association)
-4) Authenticated Staging/Production pilot actors for C1/C3/C7
-5) Follow-up PR for authentic logo SVG hardening + reply-email-dispatch wiring
+================================================================================
+MARKETING / LEARNING
+================================================================================
+Authentic channel glyphs: CODE (Simple Icons MIT on brand wells) — OWNER_VISUAL_QA PENDING
+Shared marketing writers/storage: still fail-closed SHARED_MARKETING_* — Staging YES separate
+Email Studio commercial matrix: LIVE via #928; unimplemented events stay honest
+Academy unchanged; Agent 5 knowledge / Agent 2 seller UI ownership preserved
+
+================================================================================
+GATES / NEXT APPROVALS
+================================================================================
+1) YES ACTIVATE SUPPORT EMAIL FEATURE GATES Staging (pack above) — reuse RESEND_API_KEY
+2) YES BOUNDED SUPPORT PUBLIC REPLY TEST SEND Staging — one authorized recipient
+3) Guest reply Core RPC / token store SQL — separate YES if missing on Staging
+4) SUPPORT_INBOUND_EMAIL_ENABLED — separate YES after outbound Staging PASS
+5) SHARED_MARKETING_* publish/storage Staging YES — marketing operational E2E
+6) Production Support email — only after Staging FUNCTIONAL PASS + separate YES
+
+OVERALL_COMPLETE: NO — stopped at genuine protected activation / owner-access boundary
+No SQL apply · no real send · no Production protected writes in this continuation
+
+Compare URL (if gh PR create blocked):
+https://github.com/aipify-project/aipify-platform/compare/main...agent/commercial-readiness-marketing-learning-email-v1-20261206
 
 END

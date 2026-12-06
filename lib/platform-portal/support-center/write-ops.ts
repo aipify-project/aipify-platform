@@ -47,6 +47,8 @@ export type SupportWriteResult =
       to?: string;
       /** Customer email attempt after inbox persist — never invents provider success. */
       emailStatus?: string;
+      /** Provider/gate status distinct from inbox persistence. */
+      emailDeliveryStatus?: string;
       emailReason?: string;
       emailProviderMessageId?: string | null;
     }
@@ -323,21 +325,16 @@ export async function sendPublicSupportReply(input: {
     idempotencyKey: input.idempotencyKey ?? `support-public-reply:${input.ticketId}:${row.id}`,
   });
 
-  // Prefer honest email delivery status when an attempt was made; otherwise inbox.
-  const deliveryStatus =
-    emailDispatch.attempted && emailDispatch.deliveryStatus !== "inbox_only"
-      ? emailDispatch.deliveryStatus === "sent" || emailDispatch.deliveryStatus === "queued"
-        ? emailDispatch.deliveryStatus
-        : inboxStatus
-      : inboxStatus;
-
+  // Inbox persist is authoritative and is never erased by a failed/blocked email send.
+  // Email status is reported separately so UI cannot imply "delivered" when gates block.
   return {
     ok: true,
     live: true,
     id: row.id,
     direction: typeof row.direction === "string" ? row.direction : "outbound",
-    deliveryStatus,
+    deliveryStatus: inboxStatus,
     emailStatus: emailDispatch.emailStatus,
+    emailDeliveryStatus: emailDispatch.deliveryStatus,
     emailReason: `${recipient.source}:${emailDispatch.reason}`,
     emailProviderMessageId: emailDispatch.providerMessageId,
   };
