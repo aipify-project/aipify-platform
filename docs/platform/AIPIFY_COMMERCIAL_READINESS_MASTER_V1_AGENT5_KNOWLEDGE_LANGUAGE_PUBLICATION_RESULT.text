@@ -16,7 +16,7 @@ KNOWLEDGE_RETRIEVAL_OPERATIONAL=partial (draft exclusion + audience contracts re
 ALL_SEVEN_LOCALES=true (en/no/sv/da/pl/uk/es keys added for export + bulk)
 COMMERCIAL_KNOWLEDGE_COVERAGE=true (matrix below; gaps listed; no invented commercial facts)
 ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
-CODE_LIVE=pending_merge
+CODE_LIVE=true
 OWNER_QA=required
 OVERALL_COMPLETE=false
 
@@ -139,4 +139,15 @@ Routes: /platform/knowledge (FAQ + Articles), /platform/language-center
 6. Bulk select shows count; publish buttons disabled with isolation note
 7. Language Center still loads; no regression on nav selector destinations
 
-STOP. Await CODE_LIVE merge verification + owner QA. No new Academy import until E1 repair approved.
+========================================================================
+LIVE
+========================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/925
+Merge SHA: d1f1856ac98e7e5dc907725559bb0badd9ecffd1
+Proven descendant with dual Vercel SUCCESS:
+  tip checked: b4bc440464bf06c0bc094136b1d61db95c952b9b (later main continues beyond)
+  Vercel – aipify-platform: SUCCESS dpl path 7YLnV62sdaFXHK5QBtatrAiBEPjT
+  Vercel – aipify-platform-iz5z: SUCCESS dpl path H88dGHzVfgS9tR7bBgq3UEisKe9t
+Merge-SHA Production deploys were superseded/canceled by later main; descendant SUCCESS covers both projects.
+
+STOP. CODE_LIVE. Owner QA + Academy missing-ID repair import remain. No new Academy import until repair approved.
