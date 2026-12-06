@@ -1,0 +1,51 @@
+AIPIFY_AGENT2_PAGE_STUDIO_RECRUITMENT_OPERATIONAL_MASTER_V1 — P0 RESULT
+2026-12-06 | Agent 2
+
+STATUS
+- CODE_LIVE: pending (PR not yet merged)
+- STAGING_FUNCTIONAL_PASS: retained prior Continuation V2 (9b488a695) — not retested
+- FUNCTIONAL_OPERATIONAL: pending owner browser Save/Publish after LIVE
+- EMAIL_DELIVERY_PASS: not started (Agent 3 transport; separate YES)
+- OWNER_QA: pending
+- OVERALL_COMPLETE: false
+
+P0 ROOT CAUSE (Save/Publish disabled despite Production gates)
+SalesPartnerRecruitmentSettingsPanel.tsx imported RECRUITMENT_LANDING_WRITES_ACTIVATED /
+RECRUITMENT_LANDING_PUBLISH_ACTIVATED as compile-time client constants. Client bundles
+evaluate those env-gated flags as false (fail-closed defaults), so Save/Publish stayed
+disabled even when Production server env had gates activated and GET already returned
+writesActivated/publishActivated from the server.
+
+FIX
+1. Panel drives Save/Publish enablement from GET/PATCH/publish API capability readback only.
+2. Removed client imports of RECRUITMENT_LANDING_*_ACTIVATED from the panel.
+3. Permanent URL: slug input read-only after published; client never sends a changed slug;
+   PATCH forces existing published slug; Core upsert already preserves published slug.
+4. Customer copy: gateDiagnosis no longer names internal env flag tokens; gateReady when
+   storage is authorized. Seven locales (en/no/sv/da/pl/uk/es).
+5. Publish success maps landing from publish API `result.landing`.
+
+CHANGED FILES
+- components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx
+- app/api/app/sales-partner/recruitment/route.ts
+- lib/sales-partner-commercial-product/labels.ts
+- locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json
+- docs/platform/AIPIFY_AGENT2_PAGE_STUDIO_RECRUITMENT_OPERATIONAL_MASTER_V1_P0_RESULT.text
+
+CHECKS
+- staging-activation-gates.test.ts: ok
+- operational-isolation.contract.test.ts: ok
+- locale keys present in all 7 locales
+
+OWNER QA PATH (after CODE_LIVE)
+1. Open APP → Sales Partner → Settings → Recruitment (authorized merchant).
+2. Confirm Save and Publish are enabled (not “draft storage not authorized”).
+3. Save draft → refresh → content retained.
+4. Publish with approved terms/privacy URLs only (do not publish illustrative owner test text).
+5. Open public URL; edit draft; Publish changes → same permanent URL; slug locked.
+6. Confirm no Delete / ordinary Unpublish control.
+
+NOT IN THIS PR
+- Page Studio phase A–C design expansion (follows after P0 LIVE)
+- Applicant acknowledgement email (Agent 3; separate YES)
+- SQL / env / Stripe / Production data mutation

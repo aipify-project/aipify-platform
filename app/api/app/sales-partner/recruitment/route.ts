@@ -76,10 +76,12 @@ export async function GET() {
         landing?: RecruitmentLandingCoreRow | null;
       };
       if (payload.ok !== false && payload.landing) {
+        const landing = mapCoreLanding(payload.landing);
         return NextResponse.json({
-          landing: mapCoreLanding(payload.landing),
+          landing,
           writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
           publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+          slugLocked: landing.status === "published" && Boolean(landing.slugCandidate?.trim()),
           persisted: Boolean(payload.persisted ?? payload.found),
           source: "recruitment_core",
         });
@@ -89,6 +91,7 @@ export async function GET() {
           landing: defaultRecruitmentLandingDraft(null),
           writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
           publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+          slugLocked: false,
           persisted: false,
           source: "recruitment_core",
         });
@@ -129,6 +132,7 @@ export async function GET() {
       landing: draft,
       writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
       publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+      slugLocked: false,
       persisted: false,
       source: "branding_fallback",
     });
@@ -197,9 +201,28 @@ export async function PATCH(request: Request) {
         saved: false,
         persisted: false,
         writesActivated: false,
+        publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
         notice: "recruitment_writer_not_activated",
         draft: validated.value,
       });
+    }
+
+    // Permanent URL: after first publish, ignore client slug changes (Core also preserves).
+    let slugCandidate = validated.value.slugCandidate;
+    let slugLocked = false;
+    {
+      const { data: existingRpc } = await supabase.rpc("get_sales_partner_recruitment_landing", {
+        p_program_key: "tenant_commercial",
+      });
+      const existing = existingRpc as {
+        landing?: { status?: string; slug?: string | null } | null;
+      } | null;
+      const existingSlug =
+        typeof existing?.landing?.slug === "string" ? existing.landing.slug.trim() : "";
+      if (existing?.landing?.status === "published" && existingSlug) {
+        slugLocked = true;
+        slugCandidate = existingSlug;
+      }
     }
 
     const localeVersions =
@@ -219,7 +242,7 @@ export async function PATCH(request: Request) {
       p_terms_url: validated.value.termsUrl,
       p_privacy_url: validated.value.privacyUrl,
       p_logo_path: validated.value.logoPath,
-      p_slug_candidate: validated.value.slugCandidate,
+      p_slug_candidate: slugCandidate,
       p_locale_versions: localeVersions,
       p_idempotency_key:
         typeof body.idempotencyKey === "string" ? body.idempotencyKey : crypto.randomUUID(),
@@ -248,8 +271,10 @@ export async function PATCH(request: Request) {
         saved: false,
         persisted: false,
         writesActivated: true,
+        publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+        slugLocked,
         notice: payload?.reason ?? "recruitment_core_rejected",
-        draft: validated.value,
+        draft: { ...validated.value, slugCandidate },
       });
     }
 
@@ -257,6 +282,8 @@ export async function PATCH(request: Request) {
       saved: true,
       persisted: true,
       writesActivated: true,
+      publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+      slugLocked,
       landing: mapCoreLanding(payload.landing),
     });
   } catch (err) {
@@ -265,7 +292,14 @@ export async function PATCH(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, saved: false, persisted: false },
+      {
+        error: message,
+        access_state,
+        saved: false,
+        persisted: false,
+        writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
+        publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+      },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
