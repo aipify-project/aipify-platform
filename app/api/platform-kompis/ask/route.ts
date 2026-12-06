@@ -58,6 +58,8 @@ export async function POST(request: NextRequest) {
     const customerAppDict = await getCustomerAppDictionaryForSplits(locale, [
       "companion",
       "companionPlatformKnowledge",
+      "portalStructure",
+      "commercialPackages",
     ]);
     const t = createTranslator({ ...dict, customerApp: customerAppDict.customerApp });
 

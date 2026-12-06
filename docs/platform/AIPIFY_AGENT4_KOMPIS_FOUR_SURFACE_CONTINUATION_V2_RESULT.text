@@ -96,13 +96,11 @@ Production aipify-platform-iz5z: 2QuKyaQXizpTB27BPwK1NcU6c3AP (Vercel status SUC
 Aliases: app.aipify.ai / aipify.ai — post-merge public ask smoke 200 pricing+seller retained
 
 ────────────────────────────────────────
-FLAGS
+FLAGS (superseded by OWNER_QA_CORRECTION_V3 below after merge)
 ────────────────────────────────────────
 CODE_LIVE=true (PR #932 merge 933ce7f3 · both Vercel Production SUCCESS)
 FUNCTIONAL_OPERATIONAL=partial
-  — public PASS; seller/APP Design Pack/platform agreements unit+code deltas LIVE
-  — authenticated browser surfaces still OWNER_E2E
-OWNER_QA=OWNER_QA_PENDING (sole authenticated blocker: no agent browser sessions)
+OWNER_QA=OWNER_QA_FAIL_PARTIAL (owner 2026-12-06 observations — see V3)
 OVERALL_COMPLETE=false
 ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
 SHOPIFY_CHECKPOINT_UNTOUCHED=true
@@ -111,6 +109,61 @@ SHOPIFY_CHECKPOINT_UNTOUCHED=true
 PROTECTED APPROVALS
 ────────────────────────────────────────
 None requested.
+
+════════════════════════════════════════
+OWNER_QA_CORRECTION_V3 DELTA — 2026-12-06
+════════════════════════════════════════
+Causal evidence (sanitized):
+A) Platform “Hvilke avtaler har vi med kundene våre?”
+   Cause: intent detector required where/open+licenses; inventory phrasing fell through to long Core search → indefinite spinner until abort.
+   Fix: detect inventory agreements questions; short-circuit to Customer agreements / License registry guidance (live list in panel; no invented rows).
+
+B) APP consecutive “Design Pack” → “Forespørselen ble avbrutt”
+   Cause: new send aborted prior AbortController; superseded catch still set cancelled error.
+   Fix: only surface AbortError / failure when abortRef still equals that controller.
+
+C) APP entitlement Starter / English “Account Subscription” / Design Pack
+   Cause: billing-only package naming; ask route omitted portalStructure+commercialPackages splits (EN fallback labels); no Design Pack activation short-circuit.
+   Fix: also read get_customer_license_center; prefer license plan when Starter+empty modules mismatch; unverified vs empty copy; load portalStructure+commercialPackages; Design Pack activation answer (site-scoped; checkout not confirmed operational).
+
+D) Public home — no visible launcher
+   Browser proof PRE-FIX: https://aipify.ai/ desktop snapshot — Open Buddy in DOM at y≈5049 (below fold), viewport hero only; mascot is marketing art not widget.
+   Cause: PublicAipifyKompisMount used inline launcher in document flow, not fixed FAB.
+   Fix: workspace=public portals fixed bottom-right launcher (z-70), reusing PlatformKompisAssistantShell + ask route.
+
+E) Seller signed-in: NOT_RUN (no authorized seller session). Prior seller unit PASS preserved.
+
+Changed files:
+- components/platform/platform-kompis/PlatformKompisAssistantShell.tsx
+- lib/platform-kompis/platform-admin-answer-policy.ts
+- lib/platform-kompis/app-entitlement-products.ts
+- lib/platform-kompis/ask.ts
+- app/api/platform-kompis/ask/route.ts
+- lib/platform-kompis/functional-final-correction-v3.test.ts
+- locales/{en,no,sv,da,pl,uk,es}/platform.json
+
+Targeted tests: 10/10 PASS (functional-final-correction-v3, platform-admin-answer-policy, seller-workspace-guidance, public-catalog-answers)
+
+Public browser POST-FIX: record after Production deploy (launcher fixed + open/ask/follow-up). Do not treat curl as browser PASS.
+Signed-in Platform/APP: OWNER retest required — no fabricated sessions.
+
+V3 release (fill on merge):
+PR: (open)
+MERGE:
+Production aipify-platform:
+Production aipify-platform-iz5z:
+
+V3 FLAGS
+CODE_LIVE=pending_merge
+FUNCTIONAL_OPERATIONAL=partial (code corrections shipped; public FAB + short-circuits; signed-in OWNER retest open)
+OWNER_QA=OWNER_QA_FAIL_PARTIAL (failed until owner retests A–C; public D pending post-deploy browser; seller E NOT_RUN)
+OVERALL_COMPLETE=false
+
+OWNER RETEST (exact)
+1. Platform Overview NO: “Hvilke avtaler har vi med kundene våre?” → grounded nav to Kundeavtaler (no endless spinner)
+2. APP ready org: “Hvilke produkter kan jeg bruke?” then “Hvordan aktiverer jeg Design Pack?” → owned/available/unverified truthful; Design Pack site-scope; no cancelled on consecutive turn; localized Abonnement action
+3. Public aipify.ai desktop+mobile: fixed launcher visible in viewport → open → pricing ask → follow-up → close
+4. Seller own/merchant when session available
 
 END OF RESULT.
 STOP.

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { isAppEntitlementProductsQuery } from "./app-entitlement-products";
+import {
+  isAppDesignPackActivationQuery,
+  isAppEntitlementProductsQuery,
+} from "./app-entitlement-products";
 import {
   buildPlatformAdminGuidanceAnswer,
   detectPlatformAdminGuidanceIntent,
@@ -9,6 +12,8 @@ import {
 assert.equal(isAppEntitlementProductsQuery("Hvilke produkter kan jeg bruke?"), true);
 assert.equal(isAppEntitlementProductsQuery("Which products can I use?"), true);
 assert.equal(isAppEntitlementProductsQuery("What does Aipify cost?"), false);
+assert.equal(isAppDesignPackActivationQuery("Hvordan aktiverer jeg Design Pack?"), true);
+assert.equal(isAppDesignPackActivationQuery("Hvilke produkter kan jeg bruke?"), false);
 
 assert.equal(
   detectPlatformAdminGuidanceIntent("Where do I open customer agreements and licenses?"),
@@ -16,6 +21,10 @@ assert.equal(
 );
 assert.equal(
   detectPlatformAdminGuidanceIntent("Hvor åpner jeg kundeavtaler og lisenser?"),
+  "customer_agreements_licenses",
+);
+assert.equal(
+  detectPlatformAdminGuidanceIntent("Hvilke avtaler har vi med kundene våre?"),
   "customer_agreements_licenses",
 );
 
@@ -31,6 +40,7 @@ const guidance = buildPlatformAdminGuidanceAnswer({
 });
 assert.match(guidance.answer, /Sales and finance → Customer agreements/);
 assert.match(guidance.answer, /Modules → License registry/);
+assert.match(guidance.answer, /do not invent agreement rows/i);
 assert.deepEqual(guidance.actionKeys, ["platform.subscriptions", "platform.licenses"]);
 assert.equal(guidance.sources.length, 2);
 

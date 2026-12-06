@@ -1,6 +1,6 @@
 /**
  * APP Kompis — authorized product / entitlement answers from Core.
- * Never invents products. Distinguishes owned vs available-for-purchase.
+ * Never invents products. Distinguishes owned vs available vs unavailable read.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -30,6 +30,19 @@ export function isAppEntitlementProductsQuery(message: string): boolean {
     return true;
   }
   return false;
+}
+
+export function isAppDesignPackActivationQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  const mentionsDesignPack =
+    /\b(design\s*pack|designpakke|designpaket|pakiet\s*design|дизайн\s*pack)\b/.test(q);
+  if (!mentionsDesignPack) return false;
+  return (
+    /\b(aktiver|activate|activation|enable|slå\s*på|turn\s*on|how|hvordan|hur|jak|як|cómo)\b/.test(
+      q,
+    ) || /\b(få|get|buy|kjøp|köp|køb)\b/.test(q)
+  );
 }
 
 function displayName(raw: unknown, localizeFeature?: (f: string) => string | null): string | null {
@@ -65,6 +78,29 @@ function uniqueLabels(items: Array<Record<string, unknown>>, localizeFeature?: (
   return out;
 }
 
+function licensePlanLabel(raw: unknown): string | null {
+  if (!raw || typeof raw !== "object") return null;
+  const row = raw as Record<string, unknown>;
+  const candidates = [
+    row.plan_display_name,
+    row.plan_name,
+    row.package_name,
+    row.license_plan_name,
+    row.subscription_plan_name,
+    row.plan_label,
+  ];
+  for (const c of candidates) {
+    if (typeof c === "string" && c.trim() && !isRawTechnicalIdentifier(c)) {
+      return c.trim();
+    }
+  }
+  const nested = row.subscription ?? row.license ?? row.plan;
+  if (nested && typeof nested === "object") {
+    return licensePlanLabel(nested);
+  }
+  return null;
+}
+
 export type AppEntitlementProductsAnswer = {
   ok: true;
   answer: string;
@@ -72,18 +108,47 @@ export type AppEntitlementProductsAnswer = {
   confidence: "high" | "medium";
 };
 
+export function buildAppDesignPackActivationAnswer(input: {
+  t: Translator;
+}): AppEntitlementProductsAnswer {
+  return {
+    ok: true,
+    answer: [
+      input.t("platform.platformKompis.assistant.appDesignPackActivation"),
+      "",
+      input.t("platform.platformKompis.assistant.appProductsDesignPackNote"),
+      "",
+      input.t("platform.platformKompis.assistant.appProductsNextStep"),
+    ]
+      .filter(Boolean)
+      .join("\n")
+      .trim(),
+    actionKeys: ["subscription"],
+    confidence: "medium",
+  };
+}
+
 export async function buildAppEntitlementProductsAnswer(input: {
   supabase: SupabaseClient;
   t: Translator;
 }): Promise<AppEntitlementProductsAnswer | { ok: false; errorCode: "entitlement_unavailable" }> {
   const { t, supabase } = input;
   try {
-    const [billingRaw, modulesRaw] = await Promise.all([
+    const [billingRaw, modulesRaw, licenseRaw] = await Promise.all([
       getCustomerBillingCenter(supabase).catch(() => null),
       getCustomerModulesCenter(supabase).catch(() => null),
+      supabase.rpc("get_customer_license_center").then((r) => r.data).catch(() => null),
     ]);
+
+    const billingFailed = billingRaw === null;
+    const modulesFailed = modulesRaw === null;
     const billing = parseBillingCenter(billingRaw);
     const modules = parseModulesCenter(modulesRaw);
+
+    // Both authoritative reads failed — unavailable, not a fake Starter catalog.
+    if (billingFailed && modulesFailed && licenseRaw == null) {
+      return { ok: false, errorCode: "entitlement_unavailable" };
+    }
 
     const localizeFeature = (feature: string) => {
       const alias = feature.trim().toLowerCase().replace(/\s+/g, "_");
@@ -108,13 +173,29 @@ export async function buildAppEntitlementProductsAnswer(input: {
       localizeFeature,
     ).filter((name) => !owned.some((o) => o.toLowerCase() === name.toLowerCase()));
 
-    const packageName = billing.current_package?.package_name?.trim();
-    const packageLabel =
-      packageName && !isRawTechnicalIdentifier(packageName)
-        ? packageName
-        : modules.current_package && !isRawTechnicalIdentifier(modules.current_package)
-          ? modules.current_package
-          : null;
+    const billingPackage =
+      billing.current_package?.package_name?.trim() &&
+      !isRawTechnicalIdentifier(billing.current_package.package_name)
+        ? billing.current_package.package_name.trim()
+        : null;
+    const modulesPackage =
+      modules.current_package && !isRawTechnicalIdentifier(modules.current_package)
+        ? modules.current_package.trim()
+        : null;
+    const licensePackage = licensePlanLabel(licenseRaw);
+
+    // Prefer license-center naming when billing only reports a generic starter with no modules.
+    const looksLikeUnverifiedStarter =
+      Boolean(billingPackage) &&
+      /starter/i.test(billingPackage!) &&
+      owned.length === 0 &&
+      available.length === 0 &&
+      Boolean(licensePackage) &&
+      !/starter/i.test(licensePackage!);
+
+    const packageLabel = looksLikeUnverifiedStarter
+      ? licensePackage
+      : billingPackage ?? modulesPackage ?? licensePackage;
 
     const lines: string[] = [];
     if (packageLabel) {
@@ -124,6 +205,8 @@ export async function buildAppEntitlementProductsAnswer(input: {
           packageLabel,
         ),
       );
+    } else if (billingFailed || modulesFailed) {
+      lines.push(t("platform.platformKompis.assistant.appProductsPlanUnverified"));
     }
 
     if (owned.length > 0) {
@@ -131,6 +214,8 @@ export async function buildAppEntitlementProductsAnswer(input: {
       for (const name of owned.slice(0, 12)) {
         lines.push(`• ${name}`);
       }
+    } else if (modulesFailed && billingFailed) {
+      lines.push(t("platform.platformKompis.assistant.appProductsOwnedUnverified"));
     } else {
       lines.push(t("platform.platformKompis.assistant.appProductsOwnedEmpty"));
     }
@@ -141,9 +226,12 @@ export async function buildAppEntitlementProductsAnswer(input: {
       for (const name of available.slice(0, 8)) {
         lines.push(`• ${name}`);
       }
-    } else {
+    } else if (!modulesFailed) {
       lines.push("");
       lines.push(t("platform.platformKompis.assistant.appProductsAvailableEmpty"));
+    } else {
+      lines.push("");
+      lines.push(t("platform.platformKompis.assistant.appProductsAvailableUnverified"));
     }
 
     lines.push("");
@@ -151,15 +239,28 @@ export async function buildAppEntitlementProductsAnswer(input: {
     lines.push("");
     lines.push(t("platform.platformKompis.assistant.appProductsNextStep"));
 
-    if (!billing.has_customer && !modules.has_customer && owned.length === 0 && available.length === 0) {
+    if (
+      !billing.has_customer &&
+      !modules.has_customer &&
+      owned.length === 0 &&
+      available.length === 0 &&
+      !packageLabel
+    ) {
       return { ok: false, errorCode: "entitlement_unavailable" };
     }
+
+    const confidence: "high" | "medium" =
+      owned.length > 0 || available.length > 0
+        ? "high"
+        : packageLabel && !looksLikeUnverifiedStarter
+          ? "medium"
+          : "medium";
 
     return {
       ok: true,
       answer: lines.filter(Boolean).join("\n").trim(),
       actionKeys: ["subscription"],
-      confidence: owned.length > 0 || available.length > 0 || Boolean(packageLabel) ? "high" : "medium",
+      confidence,
     };
   } catch {
     return { ok: false, errorCode: "entitlement_unavailable" };
