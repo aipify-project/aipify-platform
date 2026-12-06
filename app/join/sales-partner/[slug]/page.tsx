@@ -1,21 +1,19 @@
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { PublicRecruitmentApplyForm } from "@/components/app/sales-partner-commercial/PublicRecruitmentApplyForm";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import {
-  normalizeRecruitmentSlug,
+  loadPublishedRecruitmentPageFromCore,
   PUBLIC_RECRUITMENT_APPLY_ACTIVATED,
-  resolvePublicRecruitmentPage,
-} from "@/lib/sales-partner-commercial-product/public-recruitment-page";
+} from "@/lib/sales-partner-commercial-product/public-recruitment-core";
+import { normalizeRecruitmentSlug } from "@/lib/sales-partner-commercial-product/public-recruitment-page";
 
 type Props = { params: Promise<{ slug: string }> };
 
 /**
  * Public Aipify-hosted recruitment landing — fixed hero; no draft leak.
- * Feature owner: CUSTOMER APP (public surface) — content from published program only.
- *
- * Public published readback requires an anon-safe Core RPC (Agent 4). Until that
- * contract exists, this page stays fail-closed and never invents a published page.
+ * Feature owner: CUSTOMER APP (Agent 2) — published content from Core anon RPC only.
  */
 export default async function PublicSalesPartnerRecruitmentPage({ params }: Props) {
   const { slug: raw } = await params;
@@ -25,12 +23,7 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
   const t = createTranslator(dict);
   const NS = "customerApp.salesPartnerCommercial.recruitment";
 
-  // Fail-closed: no anon public published-landing RPC is available in Core yet.
-  const resolved = resolvePublicRecruitmentPage({
-    slug: slug ?? "",
-    published: false,
-    snapshot: null,
-  });
+  const resolved = await loadPublishedRecruitmentPageFromCore(slug ?? "");
 
   if (!resolved.ok) {
     return (
@@ -59,6 +52,9 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
         </div>
         <div className="space-y-3 bg-white px-6 py-6">
           <p className="font-semibold">{page.companyDisplayName}</p>
+          {page.programDisplayName ? (
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{page.programDisplayName}</p>
+          ) : null}
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">{page.intro}</p>
           {page.benefitsText ? (
             <p className="whitespace-pre-wrap text-sm text-[color:var(--aipify-text-secondary)]">
@@ -69,13 +65,30 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{page.commissionSummary}</p>
           ) : null}
           <p className="text-xs text-[color:var(--aipify-text-muted)]">{t(`${NS}.noIncomePromise`)}</p>
-          {!PUBLIC_RECRUITMENT_APPLY_ACTIVATED ? (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-              {t(`${NS}.publishBlocked`)}
-            </p>
-          ) : null}
         </div>
       </div>
+
+      <section className="space-y-3" id="apply">
+        <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+          {t(`${NS}.publicApplyTitle`)}
+        </h2>
+        <PublicRecruitmentApplyForm
+          slug={page.slug}
+          applyActivated={PUBLIC_RECRUITMENT_APPLY_ACTIVATED}
+          labels={{
+            fullName: t(`${NS}.publicApplyFullName`),
+            email: t(`${NS}.publicApplyEmail`),
+            company: t(`${NS}.publicApplyCompany`),
+            submit: t(`${NS}.publicApplySubmit`),
+            success: t(`${NS}.publicApplySuccess`),
+            blocked: t(`${NS}.publicApplyBlocked`),
+            invalid: t(`${NS}.publicApplyInvalid`),
+            duplicate: t(`${NS}.publicApplyDuplicate`),
+            retry: t(`${NS}.publicApplyRetry`),
+          }}
+        />
+      </section>
+
       <ProductOfAipifyFooter module="sales_partner" contentKey="public_recruitment" />
     </main>
   );

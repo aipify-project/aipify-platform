@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { SELLER_JOURNEY_ROUTES } from "./seller-journey-routes";
 import { ACTIVE_SELLER_CAPACITY_DEFINITION } from "./active-seller-capacity";
-import { PUBLIC_RECRUITMENT_APPLY_ACTIVATED } from "./public-recruitment-page";
+import { PUBLIC_RECRUITMENT_APPLY_ACTIVATED } from "./public-recruitment-core";
 import { RECRUITMENT_LANDING_WRITES_ACTIVATED } from "./recruitment-landing";
 import { SELLER_APPLICATION_WRITES_ACTIVATED } from "./seller-membership-list";
 

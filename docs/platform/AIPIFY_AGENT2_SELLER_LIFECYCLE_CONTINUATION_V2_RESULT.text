@@ -1,0 +1,123 @@
+AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2 — RESULT
+Date: 2026-12-06
+Agent: Agent 2
+Worktree: /Users/veltrix/Development/aipify-commercial-readiness-seller-lifecycle-agent2-20261206
+Branch: agent/commercial-readiness-seller-lifecycle-continuation-v2-20261206
+Repo: aipify-project/aipify-platform
+Vercel team: unonight-platform-s-projects
+Projects: aipify-platform · aipify-platform-iz5z
+Staging Core: auedugihkduoaikfusqe · Production Core: qbcqoixhrvhnuwphefvw (read-only this pack)
+
+================================================================================
+HISTORICAL CHECKPOINT (RETAINED — DO NOT REAPPLY)
+================================================================================
+- PR #924 CODE_LIVE 4f33f5427 — applications approve/decline UI + decide API + locales + isolation
+- RESULT stamp PR #929
+- Agent 4 Staging Y1–Y9 EXECUTED historically on auedugihkduoaikfusqe
+- Tables/RPCs present: recruitment landings, seller applications, list/decide/capacity writers
+- Prior RESULT: docs/platform/AIPIFY_COMMERCIAL_READINESS_MASTER_V1_AGENT2_SELLER_LIFECYCLE_RESULT.text
+  CODE_LIVE=true · FUNCTIONAL_OPERATIONAL=false · OWNER_QA=PENDING · OVERALL_COMPLETE=false
+
+================================================================================
+CONTINUATION DELTA (this branch)
+================================================================================
+1) Agent 2 owns public recruitment read/apply Core contract (no competing Agent 4 public writer)
+   - Candidate SQL: get_public_sales_partner_recruitment_landing(text)
+   - Candidate SQL: submit_public_sales_partner_seller_application(...)
+   - Published fields only; honeypot + idempotency + duplicate pending guard; no seat grant on apply
+2) APP wiring
+   - lib/sales-partner-commercial-product/public-recruitment-core.ts
+   - /join/sales-partner/[slug] loads Core via anon client (fail-closed if RPC absent)
+   - POST /api/public/sales-partner/recruitment/apply
+   - PublicRecruitmentApplyForm + seven-locale publicApply* keys
+3) Gate: PUBLIC_RECRUITMENT_APPLY_ACTIVATED (compile default false; Staging Preview flag only)
+4) Consolidated Staging YES pack (NOT AUTHORIZATION until exact owner token):
+   docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_YES_PACK.text
+
+NO SQL apply executed · NO Production flags · NO Stripe · NO real email · NO UnoNight live data
+
+================================================================================
+SHA256 (Staging YES pack)
+================================================================================
+FORWARD  20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+  f2059d58db0383440dd0876f42fe0bf4e586553c3e6c52033404610231210d92
+ROLLBACK 20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+  92722f88687e7411608fb2a19c3703d7b4589f265da17aff9837be7a535a7d83
+VERIFY   20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+  f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
+
+CODE_COMMIT (this continuation delivery): 6316c7ba299be9e67713634406243562853d1622
+YES pack:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_YES_PACK.text
+Forward SQL:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+Rollback SQL:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+Verify SQL:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+PR: https://github.com/aipify-project/aipify-platform/pull/933
+PR / deploy IDs: filled after merge LIVE.
+
+================================================================================
+ACCEPTANCE MATRIX (CONTINUATION)
+================================================================================
+B1 configure/save/publish + public safe read
+  CODE: PASS (join page wired to Core loader; unpublished → safe unavailable UI)
+  STAGING_FUNCTIONAL: BLOCKED — SQL + Preview flags require owner YES
+  Evidence: public-recruitment-core.ts · join page · YES pack
+
+B2 application → admin queue → decide → seat/invite → portal
+  CODE: PASS (prior #924 + new public apply path)
+  STAGING_FUNCTIONAL: BLOCKED — apply RPC + PUBLIC_RECRUITMENT_APPLY_ACTIVATED +
+    RECRUITMENT_* / SELLER_* Staging Preview flags + authenticated merchant actor
+  Evidence: apply route · decide API · Applications tab
+
+B3 seller portal products/assets/learning/referral
+  CODE: PASS (prior portal surfaces)
+  STAGING_FUNCTIONAL: DEPENDS Agent 1 catalog + Agent 3 marketing publish contracts
+  FUNCTIONAL_OPERATIONAL: false until those contracts + Staging journey proven
+
+B4 economic ledger readback
+  CODE: PASS (consume Agent 1 ledger contracts; no parallel writers)
+  STAGING_FUNCTIONAL: DEPENDS Agent 1 fixture payments — Agent 2 owns portal readback only
+
+B5 own vs merchant isolation / capacity / roles
+  CODE: PASS (isolation contracts assert public apply gate default false)
+  STAGING_FUNCTIONAL: BLOCKED pending Staging journey negative cases
+
+B6 seven locales + visual
+  CODE: PASS (en/no/sv/da/pl/uk/es publicApply*)
+  OWNER_QA: PENDING (browser/session required; never PASS from code alone)
+
+B7 UnoNight pilot checklist
+  CODE: PASS (plan-only; no live invitations)
+  PILOT_AUTHORIZED: false until separate exact owner scope
+
+================================================================================
+STATUS FLAGS (SEPARATE)
+================================================================================
+CODE_LIVE: pending merge/deploy of this continuation PR (ordinary code)
+STAGING_FUNCTIONAL_PASS: false (SQL not applied; flags not set)
+FUNCTIONAL_OPERATIONAL: false
+OWNER_QA: PENDING
+OVERALL_COMPLETE: false
+
+================================================================================
+OWNER ACTIONS REQUIRED (ONE PACK)
+================================================================================
+Reply with exact token in:
+  docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_YES_PACK.text
+
+After YES:
+1) Apply FORWARD on auedugihkduoaikfusqe → VERIFY
+2) Set Staging Preview flags listed in YES pack (both Vercel projects; not Production)
+3) Agent 2 runs Staging journey B1–B2 with synthetic tenants only
+4) Separate Production pack only after real Staging success
+
+Unresolved dependencies (do not block this pack):
+- Agent 1: economic E2E fixture (B4)
+- Agent 3: real email / marketing asset publish (B3)
+- Agent 4: consume Agent 2 public recruitment contract for Kompis (no competing RPC)
+- Owner browser QA (B6)
+
+END OF RESULT.

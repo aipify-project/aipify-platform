@@ -13,6 +13,7 @@ export type MerchantStagingGateName =
   | "MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED"
   | "PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED"
   | "SELLER_APPLICATION_WRITES_ACTIVATED"
+  | "PUBLIC_RECRUITMENT_APPLY_ACTIVATED"
   | "SELLER_SEAT_ACTIVATION_ACTIVATED"
   | "MERCHANT_SALES_LINK_WRITES_ACTIVATED"
   | "MERCHANT_MATERIALS_WRITES_ACTIVATED"
@@ -53,6 +54,12 @@ export const MERCHANT_STAGING_GATE_META: Record<
     file: "lib/sales-partner-commercial-product/seller-membership-list.ts",
     envKey: "SELLER_APPLICATION_WRITES_ACTIVATED",
     yesToken: "YES_V9_STAGING_SELLER_APPLICATION_FLAG",
+    compileTimeDefault: false,
+  },
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED: {
+    file: "lib/sales-partner-commercial-product/public-recruitment-core.ts",
+    envKey: "PUBLIC_RECRUITMENT_APPLY_ACTIVATED",
+    yesToken: "YES_AGENT2_STAGING_PUBLIC_RECRUITMENT_APPLY_FLAG",
     compileTimeDefault: false,
   },
   SELLER_SEAT_ACTIVATION_ACTIVATED: {
