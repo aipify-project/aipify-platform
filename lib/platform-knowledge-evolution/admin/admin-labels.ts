@@ -43,6 +43,16 @@ export type PlatformKnowledgeAdminExtraLabels = {
   newArticle: string;
   searchArticles: string;
   allArticles: string;
+  articleCountLabel: string;
+  bulkSelectedCount: string;
+  bulkSelectAllFiltered: string;
+  bulkClearSelection: string;
+  bulkPreviewTitle: string;
+  bulkPublish: string;
+  bulkUnpublish: string;
+  bulkArchive: string;
+  bulkDelete: string;
+  bulkRequiresConfirmation: string;
   actionKeysTitle: string;
   actionKeysSearch: string;
   actionKeysEmpty: string;
@@ -127,6 +137,16 @@ export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowle
     newArticle: t(`${p}.newArticle`),
     searchArticles: t(`${p}.searchArticles`),
     allArticles: t(`${p}.allArticles`),
+    articleCountLabel: t(`${p}.articleCountLabel`),
+    bulkSelectedCount: t(`${p}.bulkSelectedCount`),
+    bulkSelectAllFiltered: t(`${p}.bulkSelectAllFiltered`),
+    bulkClearSelection: t(`${p}.bulkClearSelection`),
+    bulkPreviewTitle: t(`${p}.bulkPreviewTitle`),
+    bulkPublish: t(`${p}.bulkPublish`),
+    bulkUnpublish: t(`${p}.bulkUnpublish`),
+    bulkArchive: t(`${p}.bulkArchive`),
+    bulkDelete: t(`${p}.bulkDelete`),
+    bulkRequiresConfirmation: t(`${p}.bulkRequiresConfirmation`),
     actionKeysTitle: t(`${p}.actionKeysTitle`),
     actionKeysSearch: t(`${p}.actionKeysSearch`),
     actionKeysEmpty: t(`${p}.actionKeysEmpty`),

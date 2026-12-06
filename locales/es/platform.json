@@ -3830,7 +3830,17 @@
         "sales_partner": "Sales Partner",
         "growth_partners": "Growth Partners",
         "public": "Sitio web público"
-      }
+      },
+      "bulkSelectedCount": "{count} seleccionados",
+      "bulkSelectAllFiltered": "Seleccionar todos los filtrados",
+      "bulkClearSelection": "Borrar selección",
+      "bulkPreviewTitle": "Vista previa de acciones masivas",
+      "bulkPublish": "Publicar seleccionados",
+      "bulkUnpublish": "Despublicar seleccionados",
+      "bulkArchive": "Archivar seleccionados",
+      "bulkDelete": "Eliminar seleccionados",
+      "bulkRequiresConfirmation": "Los cambios masivos requieren confirmación explícita y permanecen bloqueados hasta que pasen las puertas de aislamiento.",
+      "articleCountLabel": "artículos"
     },
     "nav": {
       "evolutionCenter": "Centro de evolución"
@@ -3871,7 +3881,12 @@
       "validating": "Validando filas…",
       "importing": "Importando borradores por lotes…",
       "progress": "Progreso",
-      "resumeHint": "Si la importación se interrumpe, vuelva a iniciar con los mismos archivos para reanudar de forma segura sin duplicar borradores."
+      "resumeHint": "Si la importación se interrumpe, vuelva a iniciar con los mismos archivos para reanudar de forma segura sin duplicar borradores.",
+      "exportCsv": "Exportar CSV",
+      "exportEmpty": "No hay registros coincidentes para exportar con los filtros actuales.",
+      "wrongContentType": "Tipo de contenido incorrecto para esta pestaña. Use la importación de FAQ para archivos FAQ y la de artículos para archivos de artículos.",
+      "batchFailedStop": "La importación se detuvo porque un lote tuvo fallos. Descargue el informe de errores, corrija o reintente desde el mismo desplazamiento: no se omitieron las filas restantes.",
+      "downloadFailedRows": "Descargar filas fallidas"
     }
   },
   "licensesHub": {

@@ -6029,7 +6029,17 @@
         "sales_partner": "Sales Partner",
         "growth_partners": "Growth Partners",
         "public": "Offentlig nettside"
-      }
+      },
+      "bulkSelectedCount": "{count} valgt",
+      "bulkSelectAllFiltered": "Velg alle filtrerte",
+      "bulkClearSelection": "Fjern valg",
+      "bulkPreviewTitle": "Forhåndsvisning av massehandlinger",
+      "bulkPublish": "Publiser valgte",
+      "bulkUnpublish": "Avpubliser valgte",
+      "bulkArchive": "Arkiver valgte",
+      "bulkDelete": "Slett valgte",
+      "bulkRequiresConfirmation": "Masseendringer krever eksplisitt bekreftelse og forblir blokkert til isolasjonsportene er bestått.",
+      "articleCountLabel": "artikler"
     },
     "csvImport": {
       "downloadTemplate": "Last ned CSV-mal",
@@ -6077,7 +6087,12 @@
       "validating": "Validerer rader…",
       "importing": "Importerer utkast i batcher…",
       "progress": "Fremdrift",
-      "resumeHint": "Hvis importen avbrytes, start på nytt med de samme filene for å fortsette trygt uten å lage duplikate utkast."
+      "resumeHint": "Hvis importen avbrytes, start på nytt med de samme filene for å fortsette trygt uten å lage duplikate utkast.",
+      "exportCsv": "Eksporter CSV",
+      "exportEmpty": "Ingen treffende poster å eksportere for gjeldende filtre.",
+      "wrongContentType": "Feil innholdstype for denne fanen. Bruk FAQ-import for FAQ-filer og Artikkel-import for artikkel-filer.",
+      "batchFailedStop": "Importen stoppet fordi en batch hadde feil. Last ned feilrapporten, rett eller prøv igjen fra samme offset — resterende rader ble ikke hoppet over.",
+      "downloadFailedRows": "Last ned feilede rader"
     }
   },
   "knowledgeEvolutionCenter": {

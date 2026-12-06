@@ -55,6 +55,7 @@ type ImportBatchResponse = {
   done?: boolean;
   note?: string;
   error?: string;
+  failed?: Array<{ external_id?: string; locale?: string; code?: string }>;
 };
 
 type ImportProgress = {
@@ -94,6 +95,7 @@ export function KnowledgeCsvImportDialog({
   const [preview, setPreview] = useState<PreviewResponse | null>(null);
   const [importProgress, setImportProgress] = useState<ImportProgress | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [failedRowsCsv, setFailedRowsCsv] = useState<string | null>(null);
 
   const title = kind === "faq" ? labels.dialogTitleFaq : labels.dialogTitleArticle;
 
@@ -134,6 +136,8 @@ export function KnowledgeCsvImportDialog({
       setPreview(json);
       if (json.totals?.overCapacity) {
         setErrorMessage(labels.overCapacity);
+      } else if (json.errors?.some((entry) => entry.code === "wrong_content_type")) {
+        setErrorMessage(labels.wrongContentType);
       }
     } catch {
       setErrorMessage(labels.previewFailed);
@@ -141,7 +145,14 @@ export function KnowledgeCsvImportDialog({
       setBusy(false);
       setPhase("idle");
     }
-  }, [buildForm, files, labels.noFiles, labels.overCapacity, labels.previewFailed]);
+  }, [
+    buildForm,
+    files,
+    labels.noFiles,
+    labels.overCapacity,
+    labels.previewFailed,
+    labels.wrongContentType,
+  ]);
 
   const runImport = useCallback(async () => {
     if (!files || files.length === 0) {
@@ -171,6 +182,7 @@ export function KnowledgeCsvImportDialog({
     setBusy(true);
     setPhase("importing");
     setErrorMessage(null);
+    setFailedRowsCsv(null);
 
     let savedCount = 0;
     let failedCount = 0;
@@ -180,6 +192,7 @@ export function KnowledgeCsvImportDialog({
     let remaining = totalReady;
     let note: string | undefined;
     let done = false;
+    const failedLines: string[] = ["external_id,locale,code"];
 
     try {
       while (!done) {
@@ -194,7 +207,11 @@ export function KnowledgeCsvImportDialog({
         const json = (await res.json()) as ImportBatchResponse;
         if (!res.ok) {
           setErrorMessage(
-            json.error === "over_capacity" ? labels.overCapacity : labels.importFailed,
+            json.error === "over_capacity"
+              ? labels.overCapacity
+              : json.error === "wrong_content_type"
+                ? labels.wrongContentType
+                : labels.importFailed,
           );
           try {
             window.sessionStorage.setItem(storageKey, JSON.stringify({ offset }));
@@ -204,13 +221,48 @@ export function KnowledgeCsvImportDialog({
           return;
         }
 
+        const batchFailed = json.failedCount ?? 0;
         savedCount += json.savedCount ?? 0;
-        failedCount += json.failedCount ?? 0;
+        failedCount += batchFailed;
         skippedCount = json.skippedCount ?? skippedCount;
         duplicateCount += json.duplicateCount ?? 0;
         totalReady = json.totalReady ?? totalReady;
         remaining = json.remaining ?? Math.max(0, totalReady - (offset + batchSize));
         note = json.note;
+
+        for (const row of json.failed ?? []) {
+          failedLines.push(
+            [
+              JSON.stringify(row.external_id ?? ""),
+              JSON.stringify(row.locale ?? ""),
+              JSON.stringify(row.code ?? ""),
+            ].join(","),
+          );
+        }
+
+        // Never advance past a failing batch — that is how Academy mid-batch rows were skipped.
+        if (batchFailed > 0) {
+          setFailedRowsCsv(`${failedLines.join("\n")}\n`);
+          setErrorMessage(labels.batchFailedStop);
+          setImportProgress({
+            savedCount,
+            failedCount,
+            skippedCount,
+            duplicateCount,
+            processedReady: Math.min(totalReady, offset + (json.savedCount ?? 0)),
+            totalReady,
+            remaining: Math.max(0, totalReady - offset),
+            done: false,
+            note,
+          });
+          try {
+            window.sessionStorage.setItem(storageKey, JSON.stringify({ offset }));
+          } catch {
+            /* ignore */
+          }
+          return;
+        }
+
         done = json.done === true || json.nextOffset == null;
         offset = typeof json.nextOffset === "number" ? json.nextOffset : offset + batchSize;
 
@@ -254,9 +306,11 @@ export function KnowledgeCsvImportDialog({
     fileNames,
     files,
     kind,
+    labels.batchFailedStop,
     labels.importFailed,
     labels.noFiles,
     labels.overCapacity,
+    labels.wrongContentType,
     onImported,
     preview,
   ]);
@@ -336,7 +390,12 @@ export function KnowledgeCsvImportDialog({
             </button>
             <button
               type="button"
-              disabled={busy || readyCount === 0 || overCapacity}
+              disabled={
+                busy ||
+                readyCount === 0 ||
+                overCapacity ||
+                Boolean(preview?.errors?.some((entry) => entry.code === "wrong_content_type"))
+              }
               className="inline-flex h-9 min-h-9 items-center rounded-lg border border-emerald-600 bg-emerald-50 px-3 text-xs font-medium text-emerald-900 outline outline-1 outline-emerald-500 disabled:opacity-50"
               onClick={() => void runImport()}
             >
@@ -368,6 +427,15 @@ export function KnowledgeCsvImportDialog({
         ) : null}
 
         {errorMessage ? <p className="mt-3 text-sm text-rose-700">{errorMessage}</p> : null}
+        {failedRowsCsv ? (
+          <a
+            className="mt-2 inline-flex text-xs font-medium text-rose-800 underline"
+            href={`data:text/csv;charset=utf-8,${encodeURIComponent(failedRowsCsv)}`}
+            download={`aipify-knowledge-${kind}-import-failed-rows.csv`}
+          >
+            {labels.downloadFailedRows}
+          </a>
+        ) : null}
 
         {preview?.totals ? (
           <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">

@@ -29,6 +29,7 @@ import {
   type KnowledgeCategoryNode,
   type KnowledgeCategoryRegistry,
 } from "@/lib/platform-knowledge-evolution/admin/category-registry";
+import { filterArticlesByContentKind } from "@/lib/platform-knowledge-evolution/admin/content-kind";
 import {
   EMPTY_KNOWLEDGE_ADMIN_FILTERS,
   enrichArticleForAdmin,
@@ -37,6 +38,7 @@ import {
   type KnowledgeAdminArticleView,
   type KnowledgeAdminFilters,
 } from "@/lib/platform-knowledge-evolution/admin/filters";
+import { iconForKnowledgeCategoryKey } from "@/lib/platform-knowledge-evolution/admin/category-icons";
 import { buildKnowledgeLocaleFilterOptions } from "@/lib/platform-knowledge-evolution/admin/locale-filters";
 import {
   evaluateTranslationCompleteness,
@@ -131,10 +133,20 @@ export function PlatformKnowledgeAdminPanel({
   const [editorBaseline, setEditorBaseline] = useState(() => editorSnapshot(emptyEditor("")));
   const [csvOpen, setCsvOpen] = useState(false);
   const [categoryBusy, setCategoryBusy] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const abortRef = useRef<AbortController | null>(null);
-  const HelpIcon = AIPIFY_ICONS["comm.support"].component;
   const FolderIcon = AIPIFY_ICONS["nav.knowledge"].component;
   const bulkBlocked = !assertBulkPublicationAllowed().ok;
+  const allCategoryLabel = kind === "article" ? labels.allArticles : labels.categoryAll;
+  const exportHref = useMemo(() => {
+    const params = new URLSearchParams({ kind });
+    if (filters.locale && filters.locale !== "all") params.set("locale", filters.locale);
+    if (filters.categoryKey && filters.categoryKey !== "all") {
+      params.set("category_key", filters.categoryKey);
+    }
+    if (selectedIds.length > 0) params.set("ids", selectedIds.join(","));
+    return `/api/platform-knowledge-evolution/csv-export?${params.toString()}`;
+  }, [filters.categoryKey, filters.locale, kind, selectedIds]);
 
   const reloadCategories = useCallback(async () => {
     try {
@@ -224,15 +236,9 @@ export function PlatformKnowledgeAdminPanel({
         setErrorMessage(labels.errorTitle);
         return;
       }
-      const next = parsed.articles
-        .filter((article) =>
-          kind === "faq"
-            ? article.source === "faq_update" ||
-              article.source === "internal_documentation" ||
-              article.slug.startsWith("pkcsv-faq-")
-            : !article.slug.startsWith("pkcsv-faq-"),
-        )
-        .map(enrichArticleForAdmin);
+      const next = filterArticlesByContentKind(parsed.articles, kind).map(
+        enrichArticleForAdmin,
+      );
       setArticles(next);
     } catch (error) {
       if (controller.signal.aborted) setErrorMessage(labels.timedOut);
@@ -602,12 +608,14 @@ export function PlatformKnowledgeAdminPanel({
             <span className="inline-flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
               <FolderIcon className="size-3.5" aria-hidden />
             </span>
-            {labels.categoryAll}
+            {allCategoryLabel}
             <span className="ml-auto text-xs tabular-nums text-slate-600">{articles.length}</span>
           </button>
           {roots.map((node) => {
             const active = filters.categoryKey === node.key;
             const children = categoryChildren(categoryRegistry, node.key);
+            const CategoryIcon =
+              AIPIFY_ICONS[iconForKnowledgeCategoryKey(node.key)].component;
             return (
               <div key={node.key} className="space-y-1">
                 <button
@@ -629,7 +637,7 @@ export function PlatformKnowledgeAdminPanel({
                   }}
                 >
                   <span className="inline-flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
-                    <HelpIcon className="size-3.5" aria-hidden />
+                    <CategoryIcon className="size-3.5" aria-hidden />
                   </span>
                   <span className="flex-1">{categoryLabel(node.key)}</span>
                   <span className="tabular-nums text-[11px] text-slate-500">
@@ -876,6 +884,12 @@ export function PlatformKnowledgeAdminPanel({
               >
                 {csvImportLabels.downloadTemplate}
               </a>
+              <a
+                href={exportHref}
+                className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-900"
+              >
+                {csvImportLabels.exportCsv}
+              </a>
               <button
                 type="button"
                 className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
@@ -909,12 +923,72 @@ export function PlatformKnowledgeAdminPanel({
             placeholder={kind === "article" ? labels.searchArticles : labels.searchPlaceholder}
             aria-label={kind === "article" ? labels.searchArticles : labels.searchPlaceholder}
           />
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <p className="text-xs font-medium text-slate-800">
+              {labels.bulkSelectedCount.replace("{count}", String(selectedIds.length))}
+            </p>
+            <button
+              type="button"
+              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700"
+              onClick={() => setSelectedIds(filtered.map((article) => article.id))}
+            >
+              {labels.bulkSelectAllFiltered}
+            </button>
+            <button
+              type="button"
+              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700"
+              onClick={() => setSelectedIds([])}
+            >
+              {labels.bulkClearSelection}
+            </button>
+            <span className="text-[11px] text-slate-500">{labels.bulkPreviewTitle}</span>
+            <button
+              type="button"
+              disabled
+              title={labels.bulkRequiresConfirmation}
+              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
+            >
+              {labels.bulkPublish}
+            </button>
+            <button
+              type="button"
+              disabled
+              title={labels.bulkRequiresConfirmation}
+              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
+            >
+              {labels.bulkUnpublish}
+            </button>
+            <button
+              type="button"
+              disabled
+              title={labels.bulkRequiresConfirmation}
+              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
+            >
+              {labels.bulkArchive}
+            </button>
+            <button
+              type="button"
+              disabled
+              title={labels.bulkRequiresConfirmation}
+              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
+            >
+              {labels.bulkDelete}
+            </button>
+            {bulkBlocked ? (
+              <p className="basis-full text-[11px] text-amber-800">{labels.distributionBlocked}</p>
+            ) : (
+              <p className="basis-full text-[11px] text-slate-500">
+                {labels.bulkRequiresConfirmation}
+              </p>
+            )}
+          </div>
           {pageItems.length === 0 ? (
             <p className="text-sm text-slate-500">{labels.emptyList}</p>
           ) : (
             <ul className="divide-y divide-slate-100">
               {pageItems.map((article) => {
                 const active = editor.articleId === article.id;
+                const selected = selectedIds.includes(article.id);
                 const badge = translationBadgeForArticle(article, completeness);
                 const catText = article.categoryKey
                   ? categoryLabel(article.categoryKey)
@@ -923,11 +997,30 @@ export function PlatformKnowledgeAdminPanel({
                   ? categoryLabel(article.subcategoryKey)
                   : "";
                 return (
-                  <li key={article.id}>
+                  <li key={article.id} className="flex items-start gap-2 px-1 py-2">
+                    <input
+                      type="checkbox"
+                      className="mt-3 size-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                      checked={selected}
+                      aria-label={article.title}
+                      onChange={(event) => {
+                        setSelectedIds((prev) =>
+                          event.target.checked
+                            ? prev.includes(article.id)
+                              ? prev
+                              : [...prev, article.id]
+                            : prev.filter((id) => id !== article.id),
+                        );
+                      }}
+                    />
                     <button
                       type="button"
-                      className={`w-full px-2 py-3 text-left ${
-                        active ? "bg-emerald-50/80 outline outline-1 outline-emerald-500" : "hover:bg-slate-50"
+                      className={`min-w-0 flex-1 rounded-lg px-2 py-2 text-left ${
+                        selected
+                          ? "bg-emerald-50 outline outline-1 outline-emerald-500"
+                          : active
+                            ? "bg-emerald-50/80 outline outline-1 outline-emerald-500"
+                            : "hover:bg-slate-50"
                       }`}
                       onClick={() => selectArticle(article)}
                     >

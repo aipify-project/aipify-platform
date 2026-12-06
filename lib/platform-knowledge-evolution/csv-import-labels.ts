@@ -2,6 +2,8 @@ import type { Translator } from "@/lib/i18n/translate";
 
 export type KnowledgeCsvImportLabels = {
   downloadTemplate: string;
+  exportCsv: string;
+  exportEmpty: string;
   importCsv: string;
   dialogTitleFaq: string;
   dialogTitleArticle: string;
@@ -22,10 +24,13 @@ export type KnowledgeCsvImportLabels = {
   totalRows: string;
   remaining: string;
   overCapacity: string;
+  wrongContentType: string;
   validating: string;
   importing: string;
   progress: string;
   resumeHint: string;
+  batchFailedStop: string;
+  downloadFailedRows: string;
   importResult: string;
   saved: string;
   failed: string;
@@ -53,6 +58,8 @@ export function buildKnowledgeCsvImportLabels(t: Translator): KnowledgeCsvImport
   const p = "platform.knowledge.csvImport";
   return {
     downloadTemplate: t(`${p}.downloadTemplate`),
+    exportCsv: t(`${p}.exportCsv`),
+    exportEmpty: t(`${p}.exportEmpty`),
     importCsv: t(`${p}.importCsv`),
     dialogTitleFaq: t(`${p}.dialogTitleFaq`),
     dialogTitleArticle: t(`${p}.dialogTitleArticle`),
@@ -73,10 +80,13 @@ export function buildKnowledgeCsvImportLabels(t: Translator): KnowledgeCsvImport
     totalRows: t(`${p}.totalRows`),
     remaining: t(`${p}.remaining`),
     overCapacity: t(`${p}.overCapacity`),
+    wrongContentType: t(`${p}.wrongContentType`),
     validating: t(`${p}.validating`),
     importing: t(`${p}.importing`),
     progress: t(`${p}.progress`),
     resumeHint: t(`${p}.resumeHint`),
+    batchFailedStop: t(`${p}.batchFailedStop`),
+    downloadFailedRows: t(`${p}.downloadFailedRows`),
     importResult: t(`${p}.importResult`),
     saved: t(`${p}.saved`),
     failed: t(`${p}.failed`),

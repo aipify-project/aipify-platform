@@ -132,6 +132,16 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
+    if (preview.errors.some((error) => error.code === "wrong_content_type")) {
+      return NextResponse.json(
+        {
+          error: "wrong_content_type",
+          previewTotals: preview.totals,
+          note: "FAQ and article CSV contracts are separate. No rows were imported.",
+        },
+        { status: 400 },
+      );
+    }
 
     const readyRows = listReadyImportRows(preview.plans);
     const batchOffset = parseNonNegativeInt(form.get("batch_offset"), 0);
