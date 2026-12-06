@@ -227,7 +227,7 @@
       "contact": "Contacto",
       "home": "Inicio Aipify",
       "tagline": "Aipify works for you",
-      "becomeSeller": "Hazte vendedor"
+      "becomeSeller": "Hazte vendedor de Aipify"
     },
     "start": {
       "metaTitle": "Empezar gratis | Buddy Web",
@@ -263,11 +263,11 @@
       "selectedPlanPro": "Paquete seleccionado: Pro — continúa para crear tu espacio"
     },
     "growthPartners": {
-      "title": "Aipify Growth Partners",
-      "body": "Los partners independientes pueden solicitar, completar formación y certificación, compartir enlaces de venta aprobados y ganar comisión por ventas de producto de pago cualificadas — nunca en planes gratuitos.",
-      "commissionNote": "La comisión depende del producto y se paga solo tras pagos confirmados cualificadores. No es ingreso garantizado, empleo ni comisión vitalicia.",
-      "cta": "Hazte vendedor",
-      "learnMore": "Más información sobre Growth Partners",
+      "title": "Aipify Seller Program",
+      "body": "Become an Aipify Seller for free. Represent approved Aipify products and earn commission on qualifying sales — distinct from the Sales Partner product.",
+      "commissionNote": "Free to apply. No registration fee.",
+      "cta": "Become an Aipify Seller",
+      "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Sales Partner certificado",
       "certifiedPartnerNote": "¿Buscas el programa Certified Sales Partner de Aipify Group AS? Es una vía de reclutamiento distinta — no la solicitud de Growth Partners."
     }
@@ -521,46 +521,35 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Represente productos aprobados de Aipify",
-      "description": "Solicite ser Aipify Growth Partner. Presente productos publicados y aprobados para Growth Partners en el catálogo central de Core, según el acuerdo de partner."
+      "title": "Programa de vendedores Aipify — Conviértete en vendedor de Aipify",
+      "description": "Solicita gratis para convertirte en vendedor de Aipify. Representa productos Aipify aprobados, completa la formación y gana comisión única en ventas cualificadas."
     },
     "breadcrumbs": {
       "home": "Inicio",
-      "current": "Growth Partners"
+      "current": "Programa de vendedores Aipify"
     },
     "hero": {
-      "eyebrow": "AIPIFY GROWTH PARTNER",
-      "headline": "Conviértase en partner de Aipify. Ayude a las empresas con un servicio al cliente más inteligente y conocimiento interno.",
-      "copy": "¿Dirige una empresa o es autónomo? Solicite ser Growth Partner, presente productos publicados y aprobados para Aipify Growth Partners en el catálogo central de Core y obtenga una comisión única por ventas cualificadas según el acuerdo de partner.",
+      "eyebrow": "PROGRAMA DE VENDEDORES AIPIFY",
+      "headline": "Conviértete en vendedor de Aipify",
+      "copy": "Ayuda a las empresas a descubrir soluciones digitales más inteligentes, construye tu propia actividad de ventas y gana comisión por ventas cualificadas de productos Aipify.",
+      "freeBadge": "Gratis para ser vendedor: sin cuota de registro.",
+      "supportingLine": "Obtendrás acceso a herramientas de venta, formación y materiales de marketing aprobados tras la aprobación requerida.",
+      "primaryCta": "Hazte vendedor de Aipify",
+      "secondaryCta": "Ver cómo funciona",
       "keyPoints": [
         {
-          "text": "Represente solo productos publicados y aprobados para Aipify Growth Partners en el catálogo central de Core — no todos los elementos del catálogo ni funciones aún no disponibles."
+          "text": "Solicitud gratuita: sin cuota de registro"
         },
         {
-          "text": "Opere como empresa registrada o autónomo — complete la revisión y la certificación que se requiera antes de obtener derechos de venta."
+          "text": "Comisión por ventas cualificadas de productos aprobados"
         },
         {
-          "text": "Comisión única por ventas cualificadas. Los ingresos no están garantizados. El pago se rige por el acuerdo de partner vigente."
+          "text": "Formación, herramientas de vendedor y soporte tras la aprobación"
         }
-      ],
-      "trustStatus": [
-        "Empresa o autónomo",
-        "Revisión de la solicitud",
-        "Acuerdo de partner",
-        "Comisión por ventas cualificadas"
-      ],
-      "whatHappensNext": {
-        "title": "Qué ocurre a continuación",
-        "steps": [
-          "Envíe su solicitud con los datos de su negocio registrado.",
-          "Aipify revisa su solicitud y confirma los siguientes pasos.",
-          "Complete los módulos de Academy, el examen y la certificación cuando se requieran para los productos que representará.",
-          "Tras la aprobación y la certificación, use enlaces de venta personales y herramientas de partner para los productos aprobados."
-        ]
-      }
+      ]
     },
     "form": {
-      "title": "Solicite ser Growth Partner",
+      "title": "Solicita ser vendedor de Aipify",
       "stepAbout": "Sobre usted",
       "stepBusiness": "Negocio",
       "stepAccount": "Cuenta",
@@ -621,7 +610,7 @@
       "checkboxInfoAccurate": "Confirmo que la información que proporciono es correcta.",
       "checkboxTerms": "Acepto los",
       "termsLinkLabel": "Términos y condiciones de Growth Partner",
-      "submit": "Solicitar ser Growth Partner",
+      "submit": "Solicita ser vendedor de Aipify",
       "submitting": "Enviando su solicitud…",
       "errorGeneric": "Algo salió mal. Inténtelo de nuevo.",
       "errorPasswordMismatch": "Las contraseñas deben coincidir y tener al menos 8 caracteres.",
@@ -638,7 +627,7 @@
         "Use Contactar con soporte si tiene preguntas durante la incorporación."
       ],
       "successContact": "¿Preguntas? Use Contactar con soporte — Aipify responde con pasos claros.",
-      "successPortalCta": "Continuar al espacio de trabajo de Growth Partner",
+      "successPortalCta": "Continuar al espacio de vendedor",
       "errorExistingAccount": "Ya existe una cuenta con este correo electrónico. Inicie sesión con su contraseña para continuar con esta solicitud.",
       "errorEmailConfirmRequired": "Confirme su correo electrónico desde el mensaje que enviamos y luego inicie sesión para finalizar su solicitud de Growth Partner.",
       "errorSignInRequired": "Inicie sesión con su cuenta de Aipify para enviar esta solicitud.",
@@ -650,7 +639,8 @@
         "strong": "Contraseña segura",
         "match": "Las contraseñas coinciden",
         "mismatch": "Las contraseñas no coinciden"
-      }
+      },
+      "intro": "Cuéntanos un poco sobre ti y tu negocio. Revisaremos la solicitud y te informaremos de los siguientes pasos."
     },
     "split": {
       "youBuild": {
@@ -676,117 +666,78 @@
       }
     },
     "portalPreview": {
-      "title": "Espacio de trabajo del partner (ilustración)",
-      "subtitle": "Solo ilustración — no son datos reales del partner. Academy, enlaces de venta, leads, comisiones y materiales reales aparecen tras la aprobación y la concesión de acceso.",
+      "title": "Tu espacio de vendedor",
+      "subtitle": "Los vendedores aprobados obtienen acceso a enlaces de venta, resultados, recursos y Academy según su acceso.",
+      "chromeLabel": "Panel de vendedor",
+      "illustrationCaption": "Diseño ilustrativo: no son datos privados en vivo.",
       "tabs": {
-        "leads": "Leads",
+        "leads": "Actividad",
         "commissions": "Comisiones",
-        "certification": "Certificación",
+        "certification": "Academy",
         "resources": "Recursos"
       },
-      "previewNote": "Ilustración — solo etiquetas de ejemplo. No son métricas reales ni datos de clientes.",
       "leads": {
-        "heading": "Embudo de leads",
+        "heading": "Actividad de ventas",
         "rows": [
           {
-            "label": "Nuevas consultas",
-            "value": "Ilustración"
+            "label": "Enlaces personales",
+            "value": "Disponible tras la aprobación"
           },
           {
-            "label": "En revisión",
-            "value": "Ilustración"
+            "label": "Resultados",
+            "value": "Seguidos en el espacio"
           },
           {
-            "label": "Cualificados",
-            "value": "Ilustración"
-          },
-          {
-            "label": "Clientes atribuidos",
-            "value": "Ilustración"
+            "label": "Estado de la comisión",
+            "value": "Visible cuando está cualificada"
           }
         ]
       },
       "commissions": {
-        "heading": "Resumen de comisiones",
+        "heading": "Comisiones",
         "rows": [
           {
-            "label": "Ventas cualificadas",
-            "value": "Seguimiento tras la aprobación"
-          },
-          {
-            "label": "Comisiones devengadas",
-            "value": "Tras cumplir las reglas de cualificación"
-          },
-          {
-            "label": "Estado del pago",
-            "value": "Manual según el acuerdo"
-          },
-          {
-            "label": "Correcciones",
-            "value": "Reembolsos / contracargos con historial"
+            "label": "Estado",
+            "value": "Según el acuerdo"
           }
         ]
       },
       "certification": {
-        "heading": "Progreso de certificación",
+        "heading": "Academy",
         "modules": [
           {
-            "name": "Fundamentos de los productos aprobados",
-            "status": "Obligatorio cuando se ofrezca"
-          },
-          {
-            "name": "Módulos de Academy y examen",
-            "status": "Obligatorio cuando se ofrezca"
-          },
-          {
-            "name": "Venta responsable y conceptos básicos de seguridad",
-            "status": "Obligatorio cuando se ofrezca"
-          },
-          {
-            "name": "Enlaces de venta y materiales",
-            "status": "Tras la certificación"
+            "name": "Formación requerida",
+            "status": "Obligatoria"
           }
         ]
       },
       "resources": {
-        "heading": "Recursos del partner",
+        "heading": "Recursos",
         "items": [
-          "Resúmenes de productos aprobados del catálogo de Growth Partner",
-          "Módulos de Academy y examen (cuando se ofrezcan)",
-          "Enlaces de venta personales tras la certificación",
-          "Materiales de marketing (cuando se publiquen para partners)",
-          "Resumen de comisiones en el espacio de trabajo del partner",
-          "Resumen del acuerdo de partner"
+          "Materiales de producto aprobados",
+          "Enlaces de venta",
+          "Orientación de soporte"
         ]
-      },
-      "chromeLabel": "Espacio de trabajo de Growth Partner (ilustración)"
+      }
     },
     "journey": {
-      "title": "Cómo funciona la colaboración",
+      "title": "De la solicitud a tu primera venta",
       "steps": [
         {
-          "title": "Solicitar",
-          "description": "Envíe los datos de su empresa o de su actividad como autónomo en la solicitud guiada de esta página."
+          "title": "Solicita gratis",
+          "description": "Envía tu solicitud con los datos del negocio. No hay cuota de registro."
         },
         {
-          "title": "Revisión",
-          "description": "Aipify revisa su solicitud en Platform Admin conforme a los requisitos vigentes para partners."
+          "title": "Revisión y formación",
+          "description": "Aipify revisa tu solicitud y comienza la formación de ventas requerida."
         },
         {
-          "title": "Academy",
-          "description": "Complete los módulos de Academy, el examen y la certificación requeridos para los productos aprobados que representará."
+          "title": "Obtén la aprobación",
+          "description": "Completa la certificación y recibe derechos de venta cuando seas aprobado."
         },
         {
-          "title": "Aprobación",
-          "description": "Los derechos de venta se conceden tras una revisión y certificación satisfactorias — no antes. Esta solicitud no crea una licencia de cliente de pago."
-        },
-        {
-          "title": "Representar",
-          "description": "Presente únicamente productos del catálogo de Core aprobados para Growth Partners, con enlaces de venta personales y materiales aprobados."
-        },
-        {
-          "title": "Ganar",
-          "description": "Comisión única por ventas cualificadas. Sin comisión por renovación. Los ingresos no están garantizados. El pago es manual según el acuerdo de partner."
+          "title": "Empieza a vender",
+          "description": "Usa tu espacio de vendedor, enlaces personales y materiales aprobados."
         }
       ]
     },
@@ -806,77 +757,75 @@
       "note": "La incorporación cubre el posicionamiento de productos aprobados y ya disponibles. Las funciones planificadas o no operativas no deben venderse como disponibles. La certificación no implica autorización pública, gubernamental ni profesional independiente."
     },
     "commission": {
-      "title": "Comisión y atribución",
-      "intro": "La comisión es única por venta cualificada. Las tarifas pueden ser un importe fijo o un porcentaje cuando el producto está configurado así en Core. Los porcentajes se aplican al importe neto realmente pagado, sin IVA y tras descuentos. Esta página no publica tarifas concretas.",
-      "rulesTitle": "Cómo funciona la comisión",
+      "title": "Gana comisión por ventas cualificadas",
+      "intro": "Recibes una comisión única acordada cuando una venta cumple las condiciones. No hay comisión recurrente por renovaciones. Las tarifas y pagos reales siguen el acuerdo de vendedor aplicable.",
+      "rulesTitle": "Cómo funciona la cualificación",
       "rules": [
-        "Comisión única por venta cualificada — sin comisión recurrente por renovación.",
-        "Importe fijo o porcentaje cuando el producto está configurado así en Core.",
-        "Porcentaje del importe neto realmente pagado, sin IVA y tras descuentos.",
-        "Planes mensuales: se registran en la venta; se devengan tras el segundo periodo pagado correctamente.",
-        "Planes anuales: se devengan tras el primer pago anual confirmado.",
-        "Compras únicas: se devengan tras el pago confirmado cuando la venta cualifica.",
-        "Los reembolsos y contracargos corrigen el estado de la comisión; se conserva el historial.",
-        "El pago es manual según el acuerdo de partner vigente — no es automático."
+        "Comisión única por ventas de producto verificadas y cualificadas — no recompensas por reclutamiento.",
+        "Las suscripciones mensuales suelen cualificar tras el segundo periodo de pago correcto.",
+        "Las suscripciones anuales suelen cualificar tras el primer pago anual confirmado.",
+        "Las compras únicas cualifican tras un pago verificable cualificante.",
+        "Los reembolsos y contracargos ajustan el estado de la comisión; se conserva el historial.",
+        "Los pagos son manuales según el acuerdo de vendedor. Los planes gratuitos no generan comisión.",
+        "No hay comisión por reclutar a otros vendedores.",
+        "Los ingresos no están garantizados: el resultado depende de las ventas cualificadas y del acuerdo aplicable."
       ],
       "lifecycleTitle": "De la venta al pago",
       "lifecycleStages": [
-        "Cliente atribuido a su cuenta de partner",
-        "Venta registrada conforme a las reglas de cualificación",
-        "Comisión devengada cuando se cumplen las reglas de pago",
-        "Estado corregido si se produce un reembolso o contracargo",
-        "Revisión manual del pago según el acuerdo de partner",
-        "Pago a su negocio registrado"
+        "Venta cualificante verificada",
+        "Comisión registrada como pendiente o cualificada",
+        "Ajuste tras reembolso si es necesario",
+        "Pago manual según el acuerdo"
       ],
-      "exampleTitle": "Lo que ve en el espacio de trabajo del partner",
+      "exampleTitle": "Ejemplo ilustrativo",
       "exampleRows": [
         {
-          "label": "Estado de atribución",
-          "value": "Visible tras la aprobación"
+          "label": "Ventas cualificadas hipotéticas",
+          "value": "Las introduces tú"
         },
         {
-          "label": "Base de la comisión",
-          "value": "Según la configuración del producto en Core"
+          "label": "Comisión hipotética por venta",
+          "value": "La introduces tú"
         },
         {
-          "label": "Reglas de devengo",
-          "value": "Mensual / anual / única, como se indica arriba"
-        },
-        {
-          "label": "Pago",
-          "value": "Manual — no automático"
+          "label": "Resultado",
+          "value": "Solo ilustrativo"
         }
       ],
-      "disclaimer": "Sin ingresos garantizados. Los importes exactos dependen de la configuración del producto y del acuerdo de partner vigente. Las afirmaciones legales o de pago no verificadas no se publican aquí como definitivas."
+      "disclaimer": "Los ingresos no están garantizados. La comisión real depende de las ventas cualificadas y del acuerdo aplicable.",
+      "calculator": {
+        "title": "Explora un ejemplo de comisión",
+        "salesLabel": "Ventas cualificadas hipotéticas / mes",
+        "amountLabel": "Comisión hipotética por venta (NOK)",
+        "monthlyTotal": "Total mensual ilustrativo",
+        "annualTotal": "Total anual ilustrativo",
+        "computeHint": "Introduce tus propios números hipotéticos. No se afirma una tarifa por defecto.",
+        "disclaimer": "Este es un cálculo ilustrativo, no una previsión de ingresos. Los ingresos no están garantizados. La comisión real depende de las ventas cualificadas y del acuerdo aplicable."
+      }
     },
     "requirements": {
-      "title": "Requisitos",
+      "title": "¿Quién puede convertirse en vendedor?",
+      "copy": "El programa es para empresas registradas y autónomos que quieran representar a Aipify de forma profesional. Las solicitudes se revisan, y la formación y aprobación requeridas deben completarse antes de conceder derechos de venta. Este es un acuerdo independiente basado en comisión, no un empleo.",
       "cards": [
         {
-          "title": "Empresa registrada o autónomo",
-          "body": "Solicite como empresa o como autónomo con datos de registro válidos para su jurisdicción."
+          "title": "Negocio registrado",
+          "body": "Se requiere una empresa registrada o un autónomo."
         },
         {
-          "title": "Certificación obligatoria",
-          "body": "Complete la formación y la certificación de Aipify antes de que se concedan derechos de venta activos."
+          "title": "Revisión y certificación",
+          "body": "Las solicitudes se revisan. La formación requerida debe completarse antes de conceder derechos de venta."
         },
         {
           "title": "Conducta profesional",
-          "body": "Represente a Aipify Group AS de forma profesional y siga las directrices de marca y gobernanza."
-        },
-        {
-          "title": "Informes transparentes",
-          "body": "Mantenga registros precisos para las obligaciones fiscales y de declaración de su negocio independiente."
+          "body": "Los vendedores siguen el acuerdo de vendedor aplicable y los estándares profesionales."
         }
       ],
       "checklistTitle": "Antes de solicitar",
       "checklistItems": [
-        "Empresa o autónomo con datos de registro válidos",
-        "Comprensión de que se requiere aprobación antes de vender",
-        "Compromiso con información precisa y representación profesional",
-        "Aceptación de los Términos y condiciones de Growth Partner"
-      ],
-      "copy": "Se requieren un registro válido y la aprobación antes de obtener derechos de venta. Aipify no garantiza ingresos — las ganancias dependen de su actividad y del acuerdo de partner."
+        "Confirma que operas como empresa registrada o autónomo",
+        "Prepárate para completar la formación requerida",
+        "Revisa el acuerdo de vendedor cuando esté disponible"
+      ]
     },
     "businessModel": {
       "title": "Modelo de negocio independiente",
@@ -915,51 +864,59 @@
       "title": "Preguntas frecuentes",
       "items": [
         {
-          "question": "¿Qué es un Aipify Growth Partner?",
-          "answer": "Una empresa registrada o un autónomo que solicita presentar productos aprobados para Growth Partners en el catálogo de Core y obtener una comisión única por ventas cualificadas según el acuerdo de partner — no es un simple programa de enlaces de afiliados."
+          "question": "¿Es gratis convertirse en vendedor?",
+          "answer": "Sí. No hay cuota de solicitud ni de registro de vendedor. Los costes de terceros fuera de Aipify no están cubiertos."
         },
         {
-          "question": "¿Es un programa de afiliados o de referidos?",
-          "answer": "No. Los Growth Partners operan negocios registrados, completan la revisión y la certificación requeridas y construyen relaciones a largo plazo con los clientes bajo los términos de partner."
+          "question": "¿Necesito un negocio registrado?",
+          "answer": "Sí. Se aplican los requisitos existentes de empresa registrada o autónomo."
         },
         {
-          "question": "¿Cuáles son los requisitos para solicitar?",
-          "answer": "Proporcione datos de registro precisos de una empresa o de un autónomo, acepte los Términos de Growth Partner y complete la revisión y la certificación de Academy que se requiera antes de obtener derechos de venta."
+          "question": "¿Es un empleo?",
+          "answer": "No. Es un acuerdo independiente de vendedor basado en comisión bajo contrato."
         },
         {
-          "question": "¿Qué productos puedo presentar?",
-          "answer": "Solo productos publicados y aprobados para Aipify Growth Partners en el catálogo central de Core. No presente como disponibles funciones aún no lanzadas o no operativas."
+          "question": "¿Qué puedo vender?",
+          "answer": "Solo productos aprobados para el programa de vendedores Aipify. La disponibilidad sigue el catálogo publicado."
         },
         {
           "question": "¿Cuándo puedo empezar a vender?",
-          "answer": "Los derechos de venta se conceden tras la revisión de la solicitud y la certificación que se requiera. Hasta entonces, no debe presentarse como vendedor activo aprobado de Aipify. Esta solicitud no crea una licencia de cliente de pago."
+          "answer": "Tras la revisión de la solicitud y la formación, certificación y aprobación requeridas."
         },
         {
-          "question": "¿Cómo se gestionan las comisiones?",
-          "answer": "Comisión única por venta cualificada. Importe fijo o porcentaje según la configuración del producto; los porcentajes se calculan sobre el neto pagado, sin IVA y tras descuentos. Las reglas de devengo mensuales, anuales y de compra única se describen arriba. Sin comisión por renovación. El pago es manual. Los reembolsos y contracargos corrigen el estado conservando el historial."
+          "question": "¿Cómo gano comisión?",
+          "answer": "Comisión única acordada por ventas de producto verificadas y cualificadas. Sin comisión por reclutamiento ni comisión recurrente por renovaciones."
         },
         {
-          "question": "¿Soy propietario de los clientes que aporto?",
-          "answer": "Las cuentas de clientes se administran en Aipify Platform. Los partners reciben atribución y comisión según el acuerdo de partner."
+          "question": "¿Cuándo se gana la comisión?",
+          "answer": "Los planes mensuales suelen cualificar tras el segundo periodo de pago correcto; anuales tras el primer pago anual confirmado; ventas únicas tras un pago verificable cualificante. El pago es separado y manual según el acuerdo."
         },
         {
-          "question": "¿Qué soporte ofrece Aipify?",
-          "answer": "Orientación del Partner Success Team a través de Contactar con soporte. Academy, enlaces de venta, leads, resumen de comisiones y materiales dependen de lo que se active tras la aprobación."
+          "question": "¿Qué ocurre tras un reembolso?",
+          "answer": "El estado de la comisión se ajusta según las reglas. Se conserva el historial."
         },
         {
-          "question": "¿Pueden solicitar los autónomos?",
-          "answer": "Sí. Las empresas y los autónomos pueden solicitar cuando cumplan los requisitos de registro y de partner."
+          "question": "¿Obtengo herramientas de venta?",
+          "answer": "Los vendedores aprobados reciben el espacio de vendedor disponible, enlaces personales, recursos y formación relevante según el acceso."
         },
         {
-          "question": "¿Cómo empiezo?",
-          "answer": "Complete la solicitud en esta página con la identidad de su cuenta de Aipify. Aipify revisa su envío y confirma los siguientes pasos."
+          "question": "¿Es lo mismo que Sales Partner?",
+          "answer": "No. Los vendedores de Aipify representan productos Aipify. Sales Partner es un producto para empresas que gestionan sus propias redes de vendedores."
+        },
+        {
+          "question": "¿Cómo obtengo ayuda?",
+          "answer": "Usa el canal de soporte autorizado de Aipify y la orientación disponible para vendedores."
+        },
+        {
+          "question": "¿Están garantizados los ingresos?",
+          "answer": "No. Los ingresos dependen de las ventas cualificadas y del acuerdo aplicable."
         }
       ]
     },
     "finalCta": {
-      "title": "¿Listo para ser partner de Aipify?",
-      "subtitle": "Solicite ser Growth Partner para productos aprobados del catálogo de Core. La comisión única se rige por el acuerdo de partner — los ingresos no están garantizados.",
-      "primary": "Solicitar ser Growth Partner",
+      "title": "¿Listo para vender productos Aipify?",
+      "subtitle": "Da el primer paso hoy. Ser vendedor es gratis y puedes solicitar aquí.",
+      "primary": "Hazte vendedor de Aipify",
       "secondary": "Contactar con soporte"
     },
     "partnerAdvisor": {
@@ -978,7 +935,81 @@
         "Orientación sobre los productos aprobados del catálogo"
       ]
     },
-    "footerNote": "Aipify Group AS · Bergen, Noruega"
+    "footerNote": "El programa de vendedores se administra bajo el acuerdo Growth Partners existente cuando es legalmente necesario.",
+    "benefits": {
+      "title": "Todo lo que necesitas para empezar",
+      "items": [
+        {
+          "icon": "commission",
+          "title": "Gana comisión",
+          "body": "Recibe la comisión única acordada por ventas cualificadas de productos aprobados."
+        },
+        {
+          "icon": "academy",
+          "title": "Aprende con Aipify",
+          "body": "Completa la formación de ventas y la certificación requeridas."
+        },
+        {
+          "icon": "dashboard",
+          "title": "Tu propio panel de vendedor",
+          "body": "Sigue tu actividad de ventas y el estado de la comisión."
+        },
+        {
+          "icon": "links",
+          "title": "Enlaces de venta personales",
+          "body": "Comparte productos aprobados con clientes potenciales."
+        },
+        {
+          "icon": "marketing",
+          "title": "Recursos de marketing",
+          "body": "Usa imágenes de producto y textos de venta aprobados."
+        },
+        {
+          "icon": "support",
+          "title": "Ayuda cuando la necesites",
+          "body": "Recibe orientación a través de los canales de soporte disponibles de Aipify."
+        },
+        {
+          "icon": "flexible",
+          "title": "Actividad de ventas flexible",
+          "body": "Construye tu actividad de ventas como negocio independiente bajo los términos aplicables."
+        },
+        {
+          "icon": "products",
+          "title": "Productos que ayudan a las empresas",
+          "body": "Presenta soluciones Aipify aprobadas que se adapten a las necesidades de tus clientes."
+        }
+      ]
+    },
+    "products": {
+      "title": "Productos que puedes representar",
+      "body": "Los vendedores elegibles pueden representar productos Aipify publicados y aprobados para el programa de vendedores. La disponibilidad sigue el catálogo público publicado.",
+      "items": [
+        {
+          "name": "Buddy Web",
+          "body": "Compañero del sitio web para preguntas de visitantes basadas en conocimiento aprobado de la página.",
+          "href": "/#product"
+        },
+        {
+          "name": "Sales Partner",
+          "body": "Un producto que las empresas pueden licenciar para sus propias redes de vendedores — distinto de convertirse en vendedor de Aipify.",
+          "href": "/sales-partner"
+        },
+        {
+          "name": "Paquetes Aipify",
+          "body": "Explora paquetes de productos públicos publicados y capacidades en la página de precios.",
+          "href": "/#pricing"
+        }
+      ],
+      "footnote": "La elegibilidad individual de productos se confirma tras la aprobación. Esta página no inventa ofertas ni precios no publicados."
+    },
+    "support": {
+      "title": "Te ayudamos a empezar",
+      "body": "Las preguntas sobre el programa de vendedores Aipify se pueden enviar a través del soporte de Aipify.",
+      "cta": "Contactar con soporte",
+      "href": "/contact/support"
+    },
+    "distinctFromSalesPartner": "El programa de vendedores Aipify recluta vendedores independientes para productos Aipify. Sales Partner es un producto comercial separado para empresas que construyen sus propias redes de vendedores."
   },
   "publicPlatform": {
     "nav": {
@@ -986,7 +1017,7 @@
       "salesPartner": "Sales Partner",
       "howItWorks": "Cómo funciona",
       "pricing": "Precios",
-      "growthPartners": "Growth Partners",
+      "growthPartners": "Hazte vendedor de Aipify",
       "languageMenu": "Idioma",
       "login": "Iniciar sesión",
       "startFree": "Empezar gratis",

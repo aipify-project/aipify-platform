@@ -29,7 +29,7 @@ assert.equal(labels.hrefs.contact, "/contact/support");
 assert.equal(labels.hrefs.becomeSeller, "/growth-partners#apply");
 assert.equal(labels.hrefs.certifiedSalesPartner, "/certified-sales-partner");
 assert.equal(labels.hrefs.contactMailto, "mailto:hello@aipify.ai");
-assert.equal(labels.footer.becomeSeller, "Become a seller");
+assert.equal(labels.footer.becomeSeller, "Become an Aipify Seller");
 assert.ok(labels.growthPartners.cta.length > 0);
 assert.ok(labels.growthPartners.certifiedPartnerCta.length > 0);
 assert.notEqual(labels.hrefs.becomeSeller, labels.hrefs.certifiedSalesPartner);

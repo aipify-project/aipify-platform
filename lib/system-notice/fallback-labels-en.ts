@@ -7,7 +7,7 @@ export const SYSTEM_NOTICE_LABELS_EN: SystemNoticeLabels = {
   goToHome: "Go to Aipify Home",
   knowledgeCenter: "Visit Knowledge Center",
   contactSupport: "Contact Support",
-  becomeGrowthPartner: "Become a Growth Partner",
+  becomeGrowthPartner: "Become an Aipify Seller",
   registerGrowthPartnerAccount: "Register Growth Partner Account",
   applyCertifiedSalesPartner: "Apply as Certified Sales Partner",
   returnToDashboard: "Return to Dashboard",

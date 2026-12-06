@@ -1,0 +1,66 @@
+AIPIFY_OWN_SELLER_RECRUITMENT_CONVERSION_MASTER_V1 — Agent 3 RESULT
+Date: 2026-12-06
+Branch: agent/own-seller-recruitment-conversion-v1-20261206
+Worktree: aipify-own-seller-recruitment-conversion-v1-agent3
+Baseline: origin/main after PR #898 public layout (733fdc2ff) + later accepted main
+
+OBJECTIVE
+Converted the public Growth Partners recruitment page into the Aipify Seller Program conversion journey while preserving the existing three-step application form and backend.
+
+PUBLIC NAMING / ROUTING
+- Canonical indexable page: /growth-partners (canonical https://aipify.ai/growth-partners)
+- Campaign alias: /sell (robots noindex; client redirect preserves search + single #apply)
+- Historic aliases /become-a-partner, /sell-aipify, /start-selling unchanged → /growth-partners
+- #apply#apply fixed: section keeps id="apply"; form uses id="seller-application-form"; /sell normalizes hash once
+
+FORM PRESERVATION (FORM_CONTRACT)
+- GrowthPartnerApplicationForm three steps, validation, honeypot, draft session key, sign-in/account attach, submit API unchanged
+- Presentation-only: title/intro labels + optional intro paragraph
+- No SQL, Stripe, commission engine, entitlement, or Production application writes
+
+DESIGN / LAYOUT
+- Reused kompis-web-sales-shell / 1280px sales content width
+- Hero two-column desktop; form width 100% / min-w-0
+- Benefits (8 cards), products (public catalog links), journey (4 steps), commission + hypothetical calculator, seller workspace illustration, eligibility + support, FAQ (12), final CTA band
+- Removed gray sectionAlt backgrounds on products/portal/requirements
+- Free-to-apply badge above the fold; Sales Partner distinction copy retained
+
+LOCALIZATION
+- en/no/sv/da/pl/uk/es growthPartnersPageRedesign recruitment copy updated
+- Home/footer becomeSeller / growthPartners CTAs retargeted to Seller Program wording
+- Form field dictionaries preserved per locale; title/intro/submit overlaid
+
+ANALYTICS
+- Reused marketingDataAttr CTA taxonomy (seller_recruitment_*); no new PII events; no Production submissions
+
+TESTS RUN
+- lib/growth-partner-signup/growth-partners-public-v9.contract.test.ts
+- lib/marketing/seller-recruitment-conversion.contract.test.ts
+- lib/marketing/kompis-web-sales/sales-route.test.ts
+- lib/marketing/kompis-web-sales/plans-from-catalog.test.ts
+- lib/marketing/kompis-web-sales/sales-chrome-routes.test.ts
+
+PROTECTED SCOPE
+- Sales Partner product page, checkout, Kompis Core public chain, SQL/Stripe: not modified
+- Growth Partners DB/API/event identities: not renamed
+
+STATUS FIELDS (fill after merge/deploy)
+PR: (pending)
+MERGE_SHA: (pending)
+CODE_LIVE: (pending)
+VISUAL_QA: BLOCKED (owner visual QA separate; no browser evidence claimed)
+FORM_CONTRACT: PASS (source + contract tests; no live Production apply)
+OVERALL_COMPLETE: (pending LIVE alias verification)
+
+CHANGED FILES (primary)
+- app/(kompis-sales)/growth-partners/page.tsx
+- app/(kompis-sales)/sell/page.tsx
+- components/marketing/growth-partners/*
+- lib/marketing/public-redirects.ts
+- lib/marketing/kompis-web-sales/labels.ts (+ focused tests)
+- lib/marketing/parse-marketing.ts
+- lib/system-notice/fallback-labels-en.ts
+- locales/{en,no,sv,da,pl,uk,es}/marketing.json
+- docs/platform/AIPIFY_OWN_SELLER_RECRUITMENT_CONVERSION_MASTER_V1_RESULT-Agent3.text
+
+END OF RESULT
