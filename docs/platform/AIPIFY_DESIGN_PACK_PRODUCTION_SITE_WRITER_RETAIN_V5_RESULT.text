@@ -1,0 +1,44 @@
+AIPIFY DESIGN PACK — PRODUCTION SITE WRITER RETENTION V5
+Agent 1 · 2026-12-06
+
+OWNER DECISION: RETAIN PRODUCTION DESIGN PACK SITE WRITER V5
+Incident status: RESOLVED BY EXPLICIT OWNER RETENTION
+
+Basis: docs/platform/AIPIFY_DESIGN_PACK_PRODUCTION_INCIDENT_RO_IMPACT_V5_RESULT.text
+  (empty entitlement rows; checkout code closed; Kompis Web surface intact)
+
+================================================================================
+RETAINED STATE (NO MUTATION THIS PASS)
+================================================================================
+Production qbcqoixhrvhnuwphefvw:
+  admin_commercial_site_entitlements + provision/revoke/list RPCs + grants RETAINED
+  No rollback · no SQL replay · no duplicate installation
+
+Staging auedugihkduoaikfusqe:
+  Prior Staging site-writer verification PASS preserved
+
+SQL execution safety (must be on main for all agents):
+  Commit cc615eff7 — --project mandatory · allow-list only · no Production default ·
+  unknown ref fail-closed
+
+================================================================================
+NOT AUTHORIZED BY THIS RETENTION
+================================================================================
+Stripe mutations · checkout activation · entitlement grants · other Production writes
+YES_DESIGN_PACK_STRIPE_BIND · YES_DESIGN_PACK_CHECKOUT_LIVE · fixture grants
+
+================================================================================
+NEXT ACTIVATION BOUNDARY (UNRESOLVED)
+================================================================================
+1. Stripe TEST inventory evidence (owner dashboard ABSENT/match) → YES_DESIGN_PACK_STRIPE_BIND
+2. Product Center / Core publish_app for design_pack (separate authorization if required)
+3. Upstash pair/org confirmation → one redeploy (no endless probe)
+4. YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206 after Upstash PASS
+5. YES_DESIGN_PACK_CHECKOUT_LIVE after Staging functional proof
+
+STATUS
+  PRODUCTION_INCIDENT: RESOLVED_RETAIN
+  STAGING_SITE_WRITER_PASS: preserved
+  CODE_LIVE: true (pending merge of safety fix + this seal to main)
+  STAGING_FUNCTIONAL_PASS: false
+  OVERALL_COMPLETE: false
