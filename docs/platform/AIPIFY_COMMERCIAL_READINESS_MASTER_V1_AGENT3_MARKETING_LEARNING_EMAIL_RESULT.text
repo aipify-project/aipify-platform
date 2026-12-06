@@ -5,6 +5,9 @@ Repo: aipify-project/aipify-platform
 Worktree: /Users/veltrix/Development/aipify-commercial-readiness-marketing-learning-email-v1-agent3
 Branch: agent/commercial-readiness-marketing-learning-email-v1-20261206
 Baseline: origin/main @ 6c9a1973d
+PR: https://github.com/aipify-project/aipify-platform/pull/928
+Head commit (post-merge main): see PR head
+CODE_LIVE: PENDING Vercel Preview checks on PR #928
 Vercel team: unonight-platform-s-projects · projects aipify-platform + aipify-platform-iz5z
 Environments: Staging Core auedugihkduoaikfusqe · Production Core qbcqoixhrvhnuwphefvw
 Previous assignment checkpoint: Public page polish CTA LIVE (PR #922 / #927 · dpl_31J3NBRdaQZskvYZ98xopSkVB86T)
