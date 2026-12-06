@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
-const PROJECT_REF = "qbcqoixhrvhnuwphefvw";
+const DEFAULT_PROJECT_REF = "qbcqoixhrvhnuwphefvw";
 const MIGRATIONS_DIR = path.join(ROOT, "supabase", "migrations");
 
 /** Per-request timeout and retry policy for Management API calls. */
@@ -47,6 +47,8 @@ function argValue(flag) {
 
 const fromVersion = argValue("--from") || "0";
 const fileArg = argValue("--file");
+const projectArg = argValue("--project");
+const PROJECT_REF = projectArg || DEFAULT_PROJECT_REF;
 
 function getToken() {
   if (process.env.SUPABASE_ACCESS_TOKEN) {
@@ -322,6 +324,10 @@ async function main() {
     );
     process.exit(1);
   }
+
+  console.log(
+    `Supabase project: ${PROJECT_REF}${projectArg ? "" : " (default Production — pass --project <ref> to override)"}`
+  );
 
   switch (command) {
     case "list":

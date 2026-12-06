@@ -1,0 +1,61 @@
+AIPIFY DESIGN PACK SITE WRITER — STAGING APPLY V5 RESULT
+Agent 1 · 2026-12-06
+Token consumed: VERIFY_SCOPE_ACCEPTED=true · YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+VERIFY_ARTIFACT=AIPIFY_DESIGN_PACK_SITE_WRITER_STAGING_VERIFY_V3.text @ 2cac22709008e12834600adb84061e6c413b8080
+SQL_COMMIT=1e1cddb9e41b12e63666443af1bf7632fdf81904
+FORWARD_SHA256=de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+GRANTS_SHA256=86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+ROLLBACK_SHA256=67e791e2ffcaa81229298f6b495be8fffb533124111aed770385a447fe0c84b6
+
+================================================================================
+STAGING (AUTHORIZED TARGET auedugihkduoaikfusqe = aipify-core-staging)
+================================================================================
+Hash + environment verification: PASS (files match owner SHA256; SQL_COMMIT blobs present)
+Apply method: Management API with explicit project ref auedugihkduoaikfusqe
+  (after discovering npm run supabase:sql:exec ignored --project and hardcoded Production)
+Note: first correct-target Staging probe already showed objects present; forward+grants
+  re-executed idempotently on Staging and verified. Prior “absent” probes used the broken
+  script and were actually Production-absent readings.
+
+Staging post-apply non-mutating verify:
+  P1 table_exists=true · rls_enabled=true · provision/revoke/list RPCs=true
+  P3 EXECUTE authenticated+service_role on provision/revoke/list; helpers service_role only
+  P4 anon EXECUTE absent
+  P6 confirmation_required raised on p_confirmation=false (no row written)
+  P14 product_key CHECK = 'design_pack' only
+  Fixture mutations P7–P13: NOT run (no separate fixture YES)
+
+STAGING_SITE_WRITER_OPERATIONAL: true (schema+grants+permission probes)
+STAGING_FUNCTIONAL_PASS: false (no fixture E2E / purchase path)
+
+================================================================================
+PRODUCTION INCIDENT (UNAUTHORIZED — NO AUTO ROLLBACK)
+================================================================================
+Cause: scripts/supabase-apply-sql.mjs hardcoded PROJECT_REF=qbcqoixhrvhnuwphefvw and
+ignored --project. First apply attempt under this YES therefore mutated Production
+(qbcqoixhrvhnuwphefvw / Aipify Core) with the same forward+grants SQL.
+
+Production now has site entitlement table + RPCs (observed).
+No automatic rollback performed (owner forbid).
+No Stripe / checkout gate changes.
+
+Required separate owner action:
+  YES_PRODUCTION_DESIGN_PACK_SITE_WRITER_ACCIDENTAL_APPLY_ROLLBACK_V5
+  → apply rollback candidate SHA256 67e791e2… to Production ONLY
+  OR explicit retain-on-Production decision.
+
+Safety fix shipped: --project <ref> now honored; default Production logged explicitly.
+
+================================================================================
+NOT DONE (OUT OF SCOPE FOR THIS YES)
+================================================================================
+Stripe bind · checkout gates · fixture entitlements · premium unlock E2E · Production authorize
+
+STATUS
+  CODE_LIVE: true (prior)
+  STAGING_SITE_WRITER_APPLIED: true
+  STAGING_FUNCTIONAL_PASS: false
+  FUNCTIONAL_OPERATIONAL: false
+  OWNER_QA: false
+  OVERALL_COMPLETE: false
+  PRODUCTION_ACCIDENTAL_APPLY: true · AWAITING_OWNER_ROLLBACK_OR_RETAIN_YES
