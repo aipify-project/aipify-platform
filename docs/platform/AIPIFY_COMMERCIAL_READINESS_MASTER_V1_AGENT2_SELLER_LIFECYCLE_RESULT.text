@@ -139,9 +139,15 @@ PROTECTED APPROVALS STILL REQUIRED
 ================================================================================
 STATUS
 ================================================================================
-CODE_LIVE: pending merge/deploy of this PR
+PR: https://github.com/aipify-project/aipify-platform/pull/924
+MERGE_SHA: 4f33f5427b1dbecbde47f011cf6fb0f5c64007ff
+FEATURE_SHA: e6f650dfc
+Production deploy evidence (both projects on merge SHA):
+  - Production – aipify-platform: sha 4f33f5427b1 @ 2026-12-06T14:30:30Z
+  - Production – aipify-platform-iz5z: sha 4f33f5427b1 @ 2026-12-06T14:30:38Z
+CODE_LIVE: YES
 FUNCTIONAL_OPERATIONAL: false (writer gates + public read RPC + auth E2E)
 OWNER_QA: PENDING
 OVERALL_COMPLETE: false
 
-STOP after this consolidated report unless owner authorizes Staging YES / public-read SQL.
+STOP. Staging YES / anon public recruitment read RPC / Agent 1–3 E2E remain separate owner approvals.
