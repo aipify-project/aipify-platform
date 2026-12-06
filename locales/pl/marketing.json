@@ -1172,8 +1172,11 @@
     "moreProducts": {
       "title": "Także od Aipify",
       "salesPartnerTitle": "Sales Partner",
-      "salesPartnerBody": "Sales Partner pomaga sprzedawcom budować własną sieć sprzedawców dla ich produktów — osobno od Growth Partners.",
-      "salesPartnerCta": "Poznaj Sales Partner"
+      "salesPartnerBody": "Dla firm, które chcą rekrutować i zarządzać własną siecią sprzedawców wokół swoich produktów.",
+      "salesPartnerCta": "Poznaj Sales Partner",
+      "sellerTitle": "Zostań sprzedawcą Aipify",
+      "sellerBody": "Aplikuj bezpłatnie, aby reprezentować zatwierdzone produkty Aipify i zarabiać prowizję od kwalifikowanych sprzedaży.",
+      "sellerCta": "Aplikuj, aby zostać sprzedawcą"
     },
     "hero": {
       "eyebrow": "Aipify Buddy Web",
@@ -1197,7 +1200,7 @@
       "companyPlaceholder": "Twoja firma",
       "languageLabel": "Język",
       "submit": "Utwórz darmowe konto",
-      "continueHint": "Przechodzi do prostej rejestracji Buddy Web. Karta nie jest wymagana do darmowego limitu.",
+      "continueHint": "Przechodzi do rejestracji konta Aipify z podanymi danymi. Karta nie jest wymagana w bezpłatnym limicie odpowiedzi.",
       "errorRequired": "Wypełnij wszystkie wymagane pola.",
       "errorEmail": "Podaj prawidłowy służbowy adres e-mail.",
       "errorWebsite": "Podaj prawidłowy adres strony (na przykład example.com)."
@@ -1414,7 +1417,7 @@
       "cta": "Become an Aipify Seller",
       "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Certyfikowany Sales Partner",
-      "certifiedPartnerNote": "Szukasz programu Certified Sales Partner Aipify Group AS? To osobna ścieżka rekrutacji — nie wniosek Growth Partners."
+      "certifiedPartnerNote": "Potrzebujesz ścieżki Certified Aipify Sales Partner dla niezależnych partnerów B2B? To osobny program Aipify Group AS — nie darmowy wniosek Aipify Seller."
     }
   },
   "meta": {
@@ -1452,9 +1455,11 @@
       "eyebrow": "Certified Aipify Sales Partner",
       "title": "Sprzedawaj Aipify z certyfikacją, linkami śledzącymi i uczciwą prowizją",
       "subtitle": "Aplikuj jako niezależny partner B2B Aipify Group AS. Ukończ szkolenie produktowe, udostępniaj zatwierdzone linki i zarabiaj jednorazową prowizję po drugim udanym opłaconym okresie klienta.",
-      "programNote": "To własny program Certified Aipify Sales Partner Aipify Group AS — nie produkt Growth Partners dla klientów.",
-      "cta": "Aplikuj teraz",
-      "secondaryCta": "Jak to działa"
+      "programNote": "To program Certified Aipify Sales Partner Aipify Group AS dla niezależnych partnerów B2B — nie darmowy program Aipify Seller.",
+      "cta": "Aplikuj do Certified Sales Partner",
+      "secondaryCta": "Jak to działa",
+      "sellerProgramAlt": "Szukasz zamiast tego darmowego programu Aipify Seller?",
+      "sellerProgramCta": "Złóż wniosek jako sprzedawca Aipify"
     },
     "aside": {
       "title": "Od wniosku do wypłaty",
@@ -1751,7 +1756,7 @@
       "calculatorExample10": "Example: 10 sellers",
       "calculatorExample50": "Example: 50 sellers",
       "plansTitle": "Pakiety pojemności",
-      "plansSubtitle": "Każdy pakiet ma te same możliwości Sales Partner. Zmienia się pojemność.",
+      "plansSubtitle": "Wszystkie pakiety obejmują rekrutację sprzedawców, linki sprzedażowe, śledzenie prowizji i narzędzia programu. Zmienia się pojemność.",
       "plansBestChoice": "Najlepszy wybór",
       "plansSellers": "{count} sprzedawców",
       "plansInterestCta": "Request this package",
@@ -1777,7 +1782,7 @@
         }
       ],
       "trustTitle": "Privacy and trust",
-      "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
+      "trustBody": "Sales Partner jest zbudowany tak, by dane operacyjne klienta pozostawały w organizacji klienta.",
       "finalTitle": "Ready to build your sales team?",
       "finalBody": "Wybierz pojemność dopasowaną do zespołu. Potwierdzimy dostępność i kolejne kroki.",
       "finalCta": "Contact Aipify",
@@ -1797,11 +1802,17 @@
       "experienceAdminBody": "Zarządzaj pojemnością, brandingiem, produktami, prowizjami i zatwierdzaniem sprzedawców w jednym miejscu.",
       "experienceSellerTitle": "Dla Twoich sprzedawców",
       "experienceSellerBody": "Sprzedawcy otrzymują własne linki, materiały i wyniki dla zatwierdzonych produktów.",
-      "plansFeatureSame": "Te same możliwości Sales Partner",
+      "plansFeatureSame": "Rekrutuj sprzedawców, udostępniaj linki, śledź prowizje i zarządzaj programem",
       "plansFeatureCapacity": "Do {count} aktywnych sprzedawców",
       "wooCommerceStatus": "WooCommerce zależy od zweryfikowanego wsparcia platformy — zapytaj o aktualny status.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "trustPoints": [
+        "Strony publiczne nigdy nie ujawniają prywatnych danych sprzedawców ani klientów.",
+        "Aktywność programu wynika z uprawnień Twojej organizacji.",
+        "Prywatność, regulamin i umowa powierzenia są w stopce.",
+        "Aipify nie wymyśla dostępności, cen ani wyników na tej stronie."
+      ]
     }
   },
   "publicCheckout": {

@@ -68,6 +68,8 @@ export default async function ContactSupportPage() {
       locale={locale}
       showTitle={false}
       contentMaxWidth={720}
+      showFinalPromo
+      finalPromoAnalyticsPrefix="contact_support_final"
     >
       <p className="kompis-web-sales-eyebrow">{appName}</p>
       <div className="mt-4">

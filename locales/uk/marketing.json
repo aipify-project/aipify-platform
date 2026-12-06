@@ -1172,8 +1172,11 @@
     "moreProducts": {
       "title": "Також від Aipify",
       "salesPartnerTitle": "Sales Partner",
-      "salesPartnerBody": "Sales Partner допомагає продавцям будувати власну мережу продавців для своїх товарів — окремо від Growth Partners.",
-      "salesPartnerCta": "Ознайомитися з Sales Partner"
+      "salesPartnerBody": "Для компаній, які хочуть будувати та керувати власною мережею продавців навколо своїх продуктів.",
+      "salesPartnerCta": "Дізнатися про Sales Partner",
+      "sellerTitle": "Стати продавцем Aipify",
+      "sellerBody": "Подайте заявку безоплатно, щоб представляти затверджені продукти Aipify та отримувати комісію з кваліфікованих продажів.",
+      "sellerCta": "Подати заявку продавця"
     },
     "hero": {
       "eyebrow": "Aipify Buddy Web",
@@ -1197,7 +1200,7 @@
       "companyPlaceholder": "Ваша компанія",
       "languageLabel": "Мова",
       "submit": "Створити безкоштовний обліковий запис",
-      "continueHint": "Продовжує до простої реєстрації Buddy Web. Картка не потрібна для безкоштовної квоти.",
+      "continueHint": "Продовжує реєстрацію облікового запису Aipify з введеними даними. Картка не потрібна для безоплатного ліміту відповідей.",
       "errorRequired": "Заповніть усі обов’язкові поля.",
       "errorEmail": "Введіть дійсну робочу електронну адресу.",
       "errorWebsite": "Введіть дійсну адресу сайту (наприклад example.com)."
@@ -1414,7 +1417,7 @@
       "cta": "Become an Aipify Seller",
       "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Сертифікований Sales Partner",
-      "certifiedPartnerNote": "Шукаєте програму Certified Sales Partner від Aipify Group AS? Це окремий шлях набору — не заявка Growth Partners."
+      "certifiedPartnerNote": "Потрібен трек Certified Aipify Sales Partner для незалежних B2B-партнерів? Це окрема програма Aipify Group AS — не безкоштовна заявка Aipify Seller."
     }
   },
   "meta": {
@@ -1452,9 +1455,11 @@
       "eyebrow": "Certified Aipify Sales Partner",
       "title": "Продавайте Aipify із сертифікацією, відстежуваними посиланнями та справедливою комісією",
       "subtitle": "Подайте заявку як незалежний B2B-партнер Aipify Group AS. Пройдіть навчання, діліться схваленими посиланнями та отримуйте одноразову комісію після другого успішно оплаченого періоду клієнта.",
-      "programNote": "Це власна програма Certified Aipify Sales Partner від Aipify Group AS — не клієнтський продукт Growth Partners.",
-      "cta": "Подати заявку",
-      "secondaryCta": "Як це працює"
+      "programNote": "Це програма Certified Aipify Sales Partner від Aipify Group AS для незалежних B2B-партнерів — не безкоштовна програма Aipify Seller.",
+      "cta": "Подати заявку до Certified Sales Partner",
+      "secondaryCta": "Як це працює",
+      "sellerProgramAlt": "Шукаєте натомість безкоштовну програму Aipify Seller?",
+      "sellerProgramCta": "Подати заявку як продавець Aipify"
     },
     "aside": {
       "title": "Від заявки до виплати",
@@ -1751,7 +1756,7 @@
       "calculatorExample10": "Example: 10 sellers",
       "calculatorExample50": "Example: 50 sellers",
       "plansTitle": "Пакети місткості",
-      "plansSubtitle": "Усі пакети мають ті самі можливості Sales Partner. Змінюється місткість.",
+      "plansSubtitle": "Усі пакети включають рекрутинг продавців, особисті посилання, відстеження комісій і інструменти програми. Змінюється місткість.",
       "plansBestChoice": "Найкращий вибір",
       "plansSellers": "{count} продавців",
       "plansInterestCta": "Request this package",
@@ -1777,7 +1782,7 @@
         }
       ],
       "trustTitle": "Privacy and trust",
-      "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
+      "trustBody": "Sales Partner побудовано так, щоб операційні дані клієнта залишалися в організації клієнта.",
       "finalTitle": "Ready to build your sales team?",
       "finalBody": "Оберіть місткість для вашої команди. Ми підтвердимо доступність і наступні кроки.",
       "finalCta": "Contact Aipify",
@@ -1797,11 +1802,17 @@
       "experienceAdminBody": "Керуйте місткістю, брендингом, продуктами, комісіями та схваленням продавців в одному місці.",
       "experienceSellerTitle": "Для ваших продавців",
       "experienceSellerBody": "Продавці отримують власні посилання, матеріали та результати для схвалених продуктів.",
-      "plansFeatureSame": "Ті самі можливості Sales Partner",
+      "plansFeatureSame": "Рекрутуйте продавців, діліться посиланнями, відстежуйте комісії та керуйте програмою",
       "plansFeatureCapacity": "До {count} активних продавців",
       "wooCommerceStatus": "WooCommerce залежить від підтвердженої підтримки платформи — запитайте про поточний статус.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "trustPoints": [
+        "Публічні сторінки ніколи не розкривають приватні дані продавців чи клієнтів.",
+        "Активність програми відповідає правам доступу вашої організації.",
+        "Політика конфіденційності, умови та DPA доступні в підвалі сайту.",
+        "Aipify не вигадує доступність, ціни чи результати на цій сторінці."
+      ]
     }
   },
   "publicCheckout": {

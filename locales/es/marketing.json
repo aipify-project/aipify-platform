@@ -27,8 +27,11 @@
     "moreProducts": {
       "title": "También de Aipify",
       "salesPartnerTitle": "Sales Partner",
-      "salesPartnerBody": "Sales Partner ayuda a los comercios a crear su propia red de vendedores para sus productos — separado de Growth Partners.",
-      "salesPartnerCta": "Explorar Sales Partner"
+      "salesPartnerBody": "Para empresas que quieren reclutar y gestionar su propia red de vendedores alrededor de sus productos.",
+      "salesPartnerCta": "Explorar Sales Partner",
+      "sellerTitle": "Hazte vendedor de Aipify",
+      "sellerBody": "Solicita gratis para representar productos Aipify aprobados y ganar comisión por ventas cualificadas.",
+      "sellerCta": "Solicitar ser vendedor"
     },
     "hero": {
       "eyebrow": "Aipify Buddy Web",
@@ -52,7 +55,7 @@
       "companyPlaceholder": "Tu empresa",
       "languageLabel": "Idioma",
       "submit": "Crear cuenta gratis",
-      "continueHint": "Continúa a un registro sencillo de Buddy Web. No se requiere tarjeta para la cuota gratis.",
+      "continueHint": "Continúa al registro de cuenta Aipify con los datos que introdujiste. No se requiere tarjeta para la cuota gratuita de respuestas.",
       "errorRequired": "Rellena todos los campos obligatorios.",
       "errorEmail": "Introduce un correo de trabajo válido.",
       "errorWebsite": "Introduce una dirección web válida (por ejemplo example.com)."
@@ -269,7 +272,7 @@
       "cta": "Become an Aipify Seller",
       "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Sales Partner certificado",
-      "certifiedPartnerNote": "¿Buscas el programa Certified Sales Partner de Aipify Group AS? Es una vía de reclutamiento distinta — no la solicitud de Growth Partners."
+      "certifiedPartnerNote": "¿Necesitas la vía Certified Aipify Sales Partner para partners B2B independientes? Es un programa aparte de Aipify Group AS — no la solicitud gratuita del programa de vendedores Aipify."
     }
   },
   "meta": {
@@ -307,9 +310,11 @@
       "eyebrow": "Certified Aipify Sales Partner",
       "title": "Vende Aipify con certificación, enlaces rastreables y comisión justa",
       "subtitle": "Solicita ser socio B2B independiente de Aipify Group AS. Completa la formación, comparte enlaces aprobados y gana una comisión única tras el segundo periodo de pago correcto del cliente.",
-      "programNote": "Este es el programa propio Certified Aipify Sales Partner de Aipify Group AS — no el producto Growth Partners para clientes.",
-      "cta": "Solicitar ahora",
-      "secondaryCta": "Cómo funciona"
+      "programNote": "Este es el programa Certified Aipify Sales Partner de Aipify Group AS para partners B2B independientes — no el programa gratuito de vendedores Aipify.",
+      "cta": "Solicitar Certified Sales Partner",
+      "secondaryCta": "Cómo funciona",
+      "sellerProgramAlt": "¿Buscas en su lugar el programa gratuito de vendedores Aipify?",
+      "sellerProgramCta": "Solicita como vendedor Aipify"
     },
     "aside": {
       "title": "De la solicitud al pago",
@@ -1165,7 +1170,7 @@
       "calculatorExample10": "Example: 10 sellers",
       "calculatorExample50": "Example: 50 sellers",
       "plansTitle": "Paquetes de capacidad",
-      "plansSubtitle": "Todos los paquetes incluyen las mismas capacidades de Sales Partner. Cambia la capacidad.",
+      "plansSubtitle": "Todos los paquetes incluyen reclutamiento de vendedores, enlaces personales, seguimiento de comisiones y herramientas del programa. Lo que cambia es la capacidad.",
       "plansBestChoice": "Mejor opción",
       "plansSellers": "{count} vendedores",
       "plansInterestCta": "Request this package",
@@ -1191,7 +1196,7 @@
         }
       ],
       "trustTitle": "Privacy and trust",
-      "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
+      "trustBody": "Sales Partner está diseñado para que los datos operativos del cliente permanezcan en la organización del cliente.",
       "finalTitle": "Ready to build your sales team?",
       "finalBody": "Elige la capacidad que encaje con tu equipo. Confirmaremos disponibilidad y siguientes pasos contigo.",
       "finalCta": "Contact Aipify",
@@ -1211,11 +1216,17 @@
       "experienceAdminBody": "Gestiona capacidad, marca, productos, comisiones y aprobaciones de vendedores en un solo lugar.",
       "experienceSellerTitle": "Para tus vendedores",
       "experienceSellerBody": "Los vendedores reciben enlaces, materiales y resultados propios de los productos que apruebas.",
-      "plansFeatureSame": "Las mismas capacidades de Sales Partner",
+      "plansFeatureSame": "Recluta vendedores, comparte enlaces, sigue comisiones y gestiona tu programa",
       "plansFeatureCapacity": "Hasta {count} vendedores activos",
       "wooCommerceStatus": "WooCommerce depende del soporte verificado de la plataforma — consulta el estado actual.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "trustPoints": [
+        "Las páginas públicas nunca exponen registros privados de vendedores o clientes.",
+        "La actividad del programa sigue los permisos de tu organización.",
+        "Privacidad, términos y DPA están disponibles en el pie de página.",
+        "Aipify no inventa disponibilidad, precios ni resultados en esta página."
+      ]
     }
   },
   "publicCheckout": {
