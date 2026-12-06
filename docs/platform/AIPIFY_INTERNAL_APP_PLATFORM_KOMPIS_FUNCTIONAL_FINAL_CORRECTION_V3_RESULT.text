@@ -1,0 +1,43 @@
+AIPIFY — RESULT
+TASK: AIPIFY_INTERNAL_APP_PLATFORM_KOMPIS_FUNCTIONAL_FINAL_CORRECTION_V3
+DATE: 2026-12-06
+AGENT: 2
+PAGE_STUDIO: queued (not started)
+
+## Root causes addressed
+1. APP “Hvilke produkter kan jeg bruke?”
+   - Product entitlement questions were not short-circuited; ask fell into heavy companion orchestrator without an APP entitlement answer path (and could surface technicalFailure / wrong corpus).
+   - Fix: detect entitlement-product questions → Core `get_customer_billing_center` + `get_customer_modules_center` via authenticated supabase; distinguish owned vs available; never invent names.
+2. Platform “Where do I open customer agreements and licenses?”
+   - Fell through to provider/CRM catalogue corpus instead of Platform navigation guidance.
+   - Fix: `customer_agreements_licenses` guidance intent + localized nav group/item labels + `platform.subscriptions` / `platform.licenses` navigation actions.
+3. Language mix: Platform answer locale now prefers selected UI locale over message-language detection.
+4. Support handoff: sessionStorage draft + `from=assistant` + subject query; create form reads subject/description draft (editable, no auto-submit).
+5. Typography rebalance to owner V3 sizes; Start New Chat + mascot preserved.
+
+## Protected scope
+ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
+No SQL. No website_kompis_answer_feedback. No parallel APP feedback. No Page Studio.
+
+## Verification
+Unit: functional-final-correction-v3, public-suggestions, kompis-navigation, global-language-governance PASS.
+Authenticated Production ask reproduction: NOT run in-agent (no signed-in APP/Platform session in this environment).
+
+## Flags
+APP_ANSWER_OPERATIONAL=false (CODE_FIXED · OWNER_E2E_REQUIRED — reproduce “Hvilke produkter kan jeg bruke?” on LIVE APP)
+PLATFORM_ANSWER_RELEVANCE=false (CODE_FIXED · OWNER_E2E_REQUIRED — reproduce agreements/licenses question on LIVE Platform)
+LANGUAGE_CONSISTENCY=false (CODE_FIXED · OWNER_E2E_REQUIRED across 7 locales)
+SUPPORT_PREFILL_OPERATIONAL=false (CODE_FIXED · OWNER_E2E_REQUIRED)
+FEEDBACK_OPERATIONAL=true (Production SQL + route from prior YES — unchanged)
+ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
+CODE_LIVE=pending_merge_deploy
+OWNER_QA=OWNER_QA_PENDING
+OVERALL_COMPLETE=false
+
+## Exact remaining owner E2E
+1. APP NO: ask “Hvilke produkter kan jeg bruke?” → owned vs available from Core (not technicalFailure).
+2. Platform EN: “Where do I open customer agreements and licenses?” → Sales and finance → Customer agreements; Modules → License registry + two nav buttons.
+3. Locale switch NO↔EN with drawer open — welcome, suggestions, answers, errors, Start New Chat stay in selected locale.
+4. On APP failure path: Open customer service → subject/description prefilled draft, editable, no auto-submit.
+
+END OF RESULT.

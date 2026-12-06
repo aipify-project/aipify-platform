@@ -10576,7 +10576,15 @@
       "suggestionAppSalesPartnerStart": "Як почати роботу з Sales Partner?",
       "suggestionAppSalesPartnerRecruit": "Як залучати продавців?",
       "suggestionAppSalesPartnerCommissions": "Як керувати комісіями?",
-      "suggestionAppSalesPartnerResults": "Де знайти мої результати продажів?"
+      "suggestionAppSalesPartnerResults": "Де знайти мої результати продажів?",
+      "appProductsPlanLine": "Ваша поточна угода включає: {plan}.",
+      "appProductsOwnedIntro": "Продукти та можливості, до яких у вас уже є доступ:",
+      "appProductsOwnedEmpty": "Ще не вдалося підтвердити наявні продукти для цієї організації.",
+      "appProductsAvailableIntro": "Продукти, доступні для купівлі або активації (ще не належать вам):",
+      "appProductsAvailableEmpty": "Зараз немає додаткових варіантів купівлі для цієї організації.",
+      "appProductsNextStep": "Відкрийте Оплату, щоб переглянути угоду, або Модулі, щоб побачити, що можна активувати.",
+      "appProductsUnavailable": "Не вдалося отримати ліцензовані продукти з Core для цього сеансу. Відкрийте Оплату, щоб переглянути наявне, або зверніться до служби підтримки, якщо доступ виглядає неправильно.",
+      "appProductsSourceLabel": "Ваша угода та модулі"
     },
     "hub": {
       "title": "Platform {name}",

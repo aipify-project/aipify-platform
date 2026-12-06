@@ -27,24 +27,38 @@ import type { KompisResolvedNavigationAction } from "@/lib/kompis-navigation";
 import { trackKompisSessionStart } from "@/lib/product-analytics/track";
 import Link from "next/link";
 
-const APP_SUPPORT_HREF = "/app/support/requests?new=1";
+const APP_SUPPORT_HREF = "/app/support/requests?new=1&from=assistant";
 const PLATFORM_SUPPORT_HREF = "/platform/support";
 
 function resolveKompisPageLabel(
   pageId: string,
   labels: PlatformKompisAssistantLabels,
-  titleHint?: string | null,
+  titleKey?: string | null,
 ): string {
-  if (titleHint && titleHint.trim()) return titleHint.trim();
-  if (pageId === "knowledgeCenter") return labels.pageTitleKnowledgeCenter;
-  return pageId
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace(/[_-]+/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+  return labels.resolvePageTitle(titleKey, pageId);
 }
 
 function supportHrefForWorkspace(workspace: PlatformKompisWorkspace): string {
   return workspace === "app" ? APP_SUPPORT_HREF : PLATFORM_SUPPORT_HREF;
+}
+
+function buildSupportPrefillHref(input: {
+  workspace: PlatformKompisWorkspace;
+  question: string;
+  pathname: string;
+  locale: string;
+  failureKind: "technical" | "forbidden" | "insufficient" | null;
+}): string {
+  if (input.workspace !== "app") return PLATFORM_SUPPORT_HREF;
+  const params = new URLSearchParams({
+    new: "1",
+    from: "assistant",
+    locale: input.locale,
+  });
+  if (input.question.trim()) {
+    params.set("subject", input.question.trim().slice(0, 180));
+  }
+  return `/app/support/requests?${params.toString()}`;
 }
 
 function formatVideoDuration(
@@ -168,7 +182,7 @@ export function PlatformKompisAssistantShell({
   const [hydrated, setHydrated] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const titleId = useId();
-  const ASK_TIMEOUT_MS = 25_000;
+  const ASK_TIMEOUT_MS = 45_000;
   const pageContext = resolvePlatformKompisPageContext(pathname);
   const MessageCircle = AIPIFY_ICONS["comm.messages"].component;
   const XIcon = AIPIFY_ICONS["action.close"].component;
@@ -353,7 +367,46 @@ export function PlatformKompisAssistantShell({
         )
       : [];
 
-  const pageLabel = resolveKompisPageLabel(pageContext.pageId, labels);
+  const pageLabel = resolveKompisPageLabel(pageContext.pageId, labels, pageContext.titleKey);
+
+  const openSupportHandoff = () => {
+    if (workspace !== "app" || typeof window === "undefined") return;
+    const question = retryText?.trim() || "";
+    const failure =
+      errorKind === "technical"
+        ? "technical_retrieval_failure"
+        : errorKind === "insufficient"
+          ? "insufficient_evidence"
+          : errorKind === "forbidden"
+            ? "access_forbidden"
+            : "assistant_help";
+    const description = [
+      question ? `Question: ${question}` : null,
+      `Page: ${pathname}`,
+      `Language: ${locale}`,
+      `Issue: ${failure}`,
+      "Source: authenticated APP Kompis",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    try {
+      sessionStorage.setItem(
+        "aipifySupportAssistantContext",
+        JSON.stringify({
+          context: {
+            question_asked: question || "APP Kompis help",
+            article_title: description,
+            related_module: "assistant",
+            locale,
+            pathname,
+            diagnostic_ref: failure,
+          },
+        }),
+      );
+    } catch {
+      // sessionStorage may be unavailable — form still opens for manual entry.
+    }
+  };
   const welcomeTitle =
     workspace === "app" ? labels.welcomeTitleApp : labels.welcomeTitlePlatform;
   const welcomeBody =
@@ -395,14 +448,14 @@ export function PlatformKompisAssistantShell({
                     <h2
                       id={titleId}
                       className={`truncate font-semibold text-slate-900 ${
-                        richChat ? "text-[1.25rem] leading-snug" : "text-base"
+                        richChat ? "text-[1.125rem] leading-snug" : "text-base"
                       }`}
                     >
                       {labels.title}
                     </h2>
                     <p
                       className={`truncate ${
-                        richChat ? "text-[0.875rem] text-slate-600" : "text-xs text-slate-500"
+                        richChat ? "text-[0.8125rem] text-slate-600" : "text-xs text-slate-500"
                       }`}
                     >
                       {richChat ? labels.subtitle : `${labels.pageContext}: ${pageLabel}`}
@@ -438,7 +491,7 @@ export function PlatformKompisAssistantShell({
                 <div className="shrink-0 border-b border-slate-200 px-4 py-2.5">
                   <button
                     type="button"
-                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#7C3AED] px-4 text-[0.9375rem] font-medium text-white transition hover:bg-[#6D28D9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#7C3AED] px-4 text-[0.875rem] font-medium text-white transition hover:bg-[#6D28D9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
                     onClick={resetConversation}
                   >
                     <PlusIcon className="size-4 shrink-0" aria-hidden />
@@ -454,19 +507,21 @@ export function PlatformKompisAssistantShell({
                       <>
                         <PlatformKompisWelcomeMascot alt={labels.mascotAlt} />
                         <div className="space-y-1.5 text-center">
-                          <p className="text-[1.5rem] font-semibold leading-snug text-slate-900">
+                          <p className="text-[1.375rem] font-semibold leading-snug text-slate-900">
                             {welcomeTitle}
                           </p>
-                          <p className="text-base leading-relaxed text-slate-700">{welcomeBody}</p>
+                          <p className="text-[0.9375rem] leading-relaxed text-slate-700">
+                            {welcomeBody}
+                          </p>
                         </div>
-                        <p className="text-[0.875rem] text-slate-600">{welcomeHint}</p>
+                        <p className="text-[0.8125rem] text-slate-600">{welcomeHint}</p>
                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                           {suggestions.map((item) => (
                             <button
                               key={item.id}
                               type="button"
                               disabled={sending}
-                              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-[0.9375rem] font-medium leading-snug text-slate-800 outline-offset-2 hover:border-violet-300 hover:bg-violet-50 disabled:opacity-50 sm:text-base"
+                              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-[0.875rem] font-medium leading-snug text-slate-800 outline-offset-2 hover:border-violet-300 hover:bg-violet-50 disabled:opacity-50"
                               onClick={() => void sendMessage(item.prompt)}
                             >
                               <span className="line-clamp-3 w-full text-left">{item.prompt}</span>
@@ -489,7 +544,7 @@ export function PlatformKompisAssistantShell({
                         <PlatformKompisAssistantAvatar label={labels.assistantSender} />
                       ) : null}
                       <div
-                        className={`max-w-[85%] rounded-2xl px-3 py-2 text-base ${
+                        className={`max-w-[85%] rounded-2xl px-3 py-2 text-[0.9375rem] ${
                           message.role === "user"
                             ? "bg-violet-700 text-white"
                             : "border border-slate-200 bg-white text-slate-800 shadow-sm"
@@ -644,8 +699,15 @@ export function PlatformKompisAssistantShell({
                         errorKind === "forbidden") &&
                       (workspace === "app" || workspace === "platform" || workspace === "support") ? (
                         <Link
-                          href={supportHref}
-                          className="inline-flex h-8 items-center rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700"
+                          href={buildSupportPrefillHref({
+                            workspace,
+                            question: retryText ?? "",
+                            pathname,
+                            locale,
+                            failureKind: errorKind,
+                          })}
+                          className="inline-flex h-8 items-center rounded-lg border border-slate-200 px-3 text-[0.875rem] font-medium text-slate-700"
+                          onClick={openSupportHandoff}
                         >
                           {labels.openSupport}
                         </Link>

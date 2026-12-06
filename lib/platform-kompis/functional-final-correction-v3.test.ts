@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import { isAppEntitlementProductsQuery } from "./app-entitlement-products";
+import {
+  buildPlatformAdminGuidanceAnswer,
+  detectPlatformAdminGuidanceIntent,
+  resolvePlatformAdminAnswerLocale,
+} from "./platform-admin-answer-policy";
+
+assert.equal(isAppEntitlementProductsQuery("Hvilke produkter kan jeg bruke?"), true);
+assert.equal(isAppEntitlementProductsQuery("Which products can I use?"), true);
+assert.equal(isAppEntitlementProductsQuery("What does Aipify cost?"), false);
+
+assert.equal(
+  detectPlatformAdminGuidanceIntent("Where do I open customer agreements and licenses?"),
+  "customer_agreements_licenses",
+);
+assert.equal(
+  detectPlatformAdminGuidanceIntent("Hvor åpner jeg kundeavtaler og lisenser?"),
+  "customer_agreements_licenses",
+);
+
+const guidance = buildPlatformAdminGuidanceAnswer({
+  intent: "customer_agreements_licenses",
+  answerLocale: "en",
+  menuLabels: {
+    salesFinance: "Sales and finance",
+    agreements: "Customer agreements",
+    modules: "Modules",
+    licenses: "License registry",
+  },
+});
+assert.match(guidance.answer, /Sales and finance → Customer agreements/);
+assert.match(guidance.answer, /Modules → License registry/);
+assert.deepEqual(guidance.actionKeys, ["platform.subscriptions", "platform.licenses"]);
+assert.equal(guidance.sources.length, 2);
+
+assert.equal(
+  resolvePlatformAdminAnswerLocale({
+    message: "Where do I open customer agreements and licenses?",
+    uiLocale: "no",
+  }),
+  "no",
+);
+
+console.log("platform-kompis functional-final-correction-v3: PASS");

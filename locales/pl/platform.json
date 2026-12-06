@@ -10576,7 +10576,15 @@
       "suggestionAppSalesPartnerStart": "Jak zacząć korzystać z Sales Partner?",
       "suggestionAppSalesPartnerRecruit": "Jak rekrutować sprzedawców?",
       "suggestionAppSalesPartnerCommissions": "Jak zarządzać prowizjami?",
-      "suggestionAppSalesPartnerResults": "Gdzie znajdę wyniki sprzedaży?"
+      "suggestionAppSalesPartnerResults": "Gdzie znajdę wyniki sprzedaży?",
+      "appProductsPlanLine": "Twoja bieżąca umowa obejmuje: {plan}.",
+      "appProductsOwnedIntro": "Produkty i możliwości, do których masz już dostęp:",
+      "appProductsOwnedEmpty": "Nie udało się jeszcze potwierdzić posiadanych produktów dla tej organizacji.",
+      "appProductsAvailableIntro": "Produkty dostępne do zakupu lub aktywacji (jeszcze nieposiadane):",
+      "appProductsAvailableEmpty": "Brak dodatkowych opcji zakupu dla tej organizacji w tej chwili.",
+      "appProductsNextStep": "Otwórz Rozliczenia, aby sprawdzić umowę, lub Moduły, aby zobaczyć, co można aktywować.",
+      "appProductsUnavailable": "Nie udało się ustalić licencjonowanych produktów z Core w tej sesji. Otwórz Rozliczenia, aby sprawdzić posiadane produkty, lub skontaktuj się z obsługą, jeśli dostęp wygląda nieprawidłowo.",
+      "appProductsSourceLabel": "Twoja umowa i moduły"
     },
     "hub": {
       "title": "Platform {name}",

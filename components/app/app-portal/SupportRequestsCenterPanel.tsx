@@ -113,6 +113,11 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       });
     }
 
+    const subjectParam = (params.get("subject") ?? "").trim();
+    if (subjectParam) {
+      queueMicrotask(() => setFormTitle(subjectParam.slice(0, 180)));
+    }
+
     if (params.get("from") !== "assistant" && params.get("from") !== "companion") return;
     const raw = sessionStorage.getItem(SUPPORT_ASSISTANT_CONTEXT_STORAGE_KEY);
     if (!raw) return;
@@ -122,9 +127,7 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       queueMicrotask(() => {
         if (c?.question_asked) setFormTitle(String(c.question_asked));
         if (c?.article_title) {
-          setFormDescription(
-            `${String(c.article_title)}\n\n${String(c.question_asked ?? "")}`,
-          );
+          setFormDescription(String(c.article_title));
         }
         const mod = c?.related_module ? String(c.related_module) : "";
         if (mod === "billing") setFormCategory("billing");

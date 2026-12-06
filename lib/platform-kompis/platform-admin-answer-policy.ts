@@ -40,7 +40,9 @@ export function detectPlatformAdminMessageLocale(message: string): CoreLocale | 
 }
 
 /**
- * Platform-only answer locale: explicit request → detected message → UI locale → en.
+ * Platform answer locale: selected workspace UI locale is authoritative.
+ * Explicit request still wins; message-language detection must not override UI locale
+ * (prevents mixed-language answers when the operator asks in another language).
  */
 export function resolvePlatformAdminAnswerLocale(input: {
   requestedLocale?: string | null;
@@ -50,16 +52,36 @@ export function resolvePlatformAdminAnswerLocale(input: {
   if (input.requestedLocale && isCoreLocale(input.requestedLocale)) {
     return input.requestedLocale;
   }
+  if (isCoreLocale(input.uiLocale)) return input.uiLocale;
   const detected = detectPlatformAdminMessageLocale(input.message);
   if (detected) return detected;
-  if (isCoreLocale(input.uiLocale)) return input.uiLocale;
   return "en";
 }
 
-export type PlatformAdminGuidanceIntent = "team_roles" | "install_aipify" | null;
+export type PlatformAdminGuidanceIntent =
+  | "team_roles"
+  | "install_aipify"
+  | "customer_agreements_licenses"
+  | null;
 
 export function detectPlatformAdminGuidanceIntent(message: string): PlatformAdminGuidanceIntent {
   const q = message.toLowerCase();
+  if (
+    /\b(agreements?|abonnement|kundeavtal\w*|customer agreements?|subscriptions?)\b/i.test(q) &&
+    /\b(licenses?|lisens\w*|registry|register)\b/i.test(q)
+  ) {
+    return "customer_agreements_licenses";
+  }
+  if (
+    /\b(where|hvor|gdzie|де|var|dónde)\b.+\b(agreements?|licenses?|lisens\w*|kundeavtal\w*|abonnement)\b/i.test(
+      q,
+    ) ||
+    /\b(open|åpner?|öppna|åbne|otworzyć|відкрити|abrir).+\b(agreements?|licenses?|lisens\w*|kundeavtal\w*)\b/i.test(
+      q,
+    )
+  ) {
+    return "customer_agreements_licenses";
+  }
   if (
     /\b(team\s*rolls?|teamrollers?|team\s*roles?|brukerrolls?|user\s*roles?|role\s*access|roller|roles)\b/i.test(
       q,
@@ -125,6 +147,51 @@ const TEAM_ROLES_COPY: Record<string, GuidanceCopy> = {
   },
 };
 
+const AGREEMENTS_LICENSES_COPY: Record<string, GuidanceCopy> = {
+  en: {
+    answer:
+      "You can find customer agreements under Sales and finance → Customer agreements.\n\nTo manage licenses, go to Modules → License registry.",
+    sourceLabel: "Customer agreements",
+    href: "/platform/subscriptions",
+  },
+  no: {
+    answer:
+      "Du finner kundeavtaler under Salg og økonomi → Kundeavtaler.\n\nFor å administrere lisenser, gå til Moduler → Lisensregister.",
+    sourceLabel: "Kundeavtaler",
+    href: "/platform/subscriptions",
+  },
+  sv: {
+    answer:
+      "Du hittar kundavtal under Försäljning och ekonomi → Kundavtal.\n\nFör att hantera licenser, gå till Moduler → Licensregister.",
+    sourceLabel: "Kundavtal",
+    href: "/platform/subscriptions",
+  },
+  da: {
+    answer:
+      "Du finder kundeaftaler under Salg og økonomi → Kundeaftaler.\n\nFor at administrere licenser, gå til Moduler → Licensregister.",
+    sourceLabel: "Kundeaftaler",
+    href: "/platform/subscriptions",
+  },
+  pl: {
+    answer:
+      "Umowy klientów znajdziesz w Sprzedaż i finanse → Umowy klientów.\n\nAby zarządzać licencjami, przejdź do Moduły → Rejestr licencji.",
+    sourceLabel: "Umowy klientów",
+    href: "/platform/subscriptions",
+  },
+  uk: {
+    answer:
+      "Угоди клієнтів можна знайти в Продажі та фінанси → Угоди клієнтів.\n\nЩоб керувати ліцензіями, перейдіть до Модулі → Реєстр ліцензій.",
+    sourceLabel: "Угоди клієнтів",
+    href: "/platform/subscriptions",
+  },
+  es: {
+    answer:
+      "Puedes encontrar los acuerdos de clientes en Ventas y finanzas → Acuerdos de clientes.\n\nPara gestionar licencias, ve a Módulos → Registro de licencias.",
+    sourceLabel: "Acuerdos de clientes",
+    href: "/platform/subscriptions",
+  },
+};
+
 const INSTALL_COPY: Record<string, GuidanceCopy> = {
   en: {
     answer:
@@ -164,6 +231,34 @@ const INSTALL_COPY: Record<string, GuidanceCopy> = {
   },
 };
 
+function formatAgreementsLicensesAnswer(
+  locale: string,
+  labels: {
+    salesFinance: string;
+    agreements: string;
+    modules: string;
+    licenses: string;
+  },
+): string {
+  const { salesFinance, agreements, modules, licenses } = labels;
+  switch (locale) {
+    case "no":
+      return `Du finner kundeavtaler under ${salesFinance} → ${agreements}.\n\nFor å administrere lisenser, gå til ${modules} → ${licenses}.`;
+    case "sv":
+      return `Du hittar kundavtal under ${salesFinance} → ${agreements}.\n\nFör att hantera licenser, gå till ${modules} → ${licenses}.`;
+    case "da":
+      return `Du finder kundeaftaler under ${salesFinance} → ${agreements}.\n\nFor at administrere licenser, gå til ${modules} → ${licenses}.`;
+    case "pl":
+      return `Umowy klientów znajdziesz w ${salesFinance} → ${agreements}.\n\nAby zarządzać licencjami, przejdź do ${modules} → ${licenses}.`;
+    case "uk":
+      return `Угоди клієнтів можна знайти в ${salesFinance} → ${agreements}.\n\nЩоб керувати ліцензіями, перейдіть до ${modules} → ${licenses}.`;
+    case "es":
+      return `Puedes encontrar los acuerdos de clientes en ${salesFinance} → ${agreements}.\n\nPara gestionar licencias, ve a ${modules} → ${licenses}.`;
+    default:
+      return `You can find customer agreements under ${salesFinance} → ${agreements}.\n\nTo manage licenses, go to ${modules} → ${licenses}.`;
+  }
+}
+
 function copyForLocale(
   table: Record<string, GuidanceCopy>,
   locale: string,
@@ -178,10 +273,44 @@ function copyForLocale(
 export function buildPlatformAdminGuidanceAnswer(input: {
   intent: Exclude<PlatformAdminGuidanceIntent, null>;
   answerLocale: string;
+  /** Optional localized menu labels — when provided, replace English defaults. */
+  menuLabels?: {
+    salesFinance: string;
+    agreements: string;
+    modules: string;
+    licenses: string;
+  };
 }): {
   answer: string;
   sources: Array<{ id: string; label: string; kind: string; href?: string }>;
+  actionKeys: string[];
 } {
+  if (input.intent === "customer_agreements_licenses") {
+    const copy = copyForLocale(AGREEMENTS_LICENSES_COPY, input.answerLocale);
+    const labels = input.menuLabels;
+    const answer = labels
+      ? formatAgreementsLicensesAnswer(input.answerLocale, labels)
+      : copy.answer;
+    return {
+      answer,
+      sources: [
+        {
+          id: "/platform/subscriptions",
+          label: labels?.agreements ?? copy.sourceLabel,
+          kind: "platform_route",
+          href: "/platform/subscriptions",
+        },
+        {
+          id: "/platform/licenses",
+          label: labels?.licenses ?? "License registry",
+          kind: "platform_route",
+          href: "/platform/licenses",
+        },
+      ],
+      actionKeys: ["platform.subscriptions", "platform.licenses"],
+    };
+  }
+
   const copy =
     input.intent === "team_roles"
       ? copyForLocale(TEAM_ROLES_COPY, input.answerLocale)
@@ -196,6 +325,10 @@ export function buildPlatformAdminGuidanceAnswer(input: {
         href: copy.href,
       },
     ],
+    actionKeys:
+      input.intent === "team_roles"
+        ? ["platform.superRoleAccess"]
+        : ["platform.installations", "platform.installEngine"],
   };
 }
 

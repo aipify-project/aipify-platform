@@ -33,6 +33,11 @@ import {
   workspaceToNavigationSurface,
   type KompisResolvedNavigationAction,
 } from "@/lib/kompis-navigation";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  buildAppEntitlementProductsAnswer,
+  isAppEntitlementProductsQuery,
+} from "./app-entitlement-products";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -57,6 +62,8 @@ export type PlatformKompisAskInput = {
   task?: PlatformKompisRouteTask;
   allowedProductRefs?: readonly string[];
   allowedPanelRefs?: readonly string[];
+  /** Authenticated Supabase client — required for APP entitlement answers. */
+  supabase?: SupabaseClient;
   /** Staging/unit harness only — never from client body. */
   forceFaqPersistence?: boolean;
   faqEvidenceLoader?: typeof loadAuthorizedFaqEvidenceForAsk;
@@ -227,12 +234,26 @@ export async function askPlatformKompis(
       const guidance = buildPlatformAdminGuidanceAnswer({
         intent: guidanceIntent,
         answerLocale,
+        menuLabels:
+          guidanceIntent === "customer_agreements_licenses"
+            ? {
+                salesFinance: input.t("platform.navGroups.billing"),
+                agreements: input.t("platform.nav.subscriptions"),
+                modules: input.t("platform.navGroups.modules"),
+                licenses: input.t("platform.nav.licenses"),
+              }
+            : undefined,
       });
       return {
         ok: true,
         answer: sanitizeKompisAnswerText(guidance.answer),
         sources: guidance.sources,
-        actions: resolveAskActions({ message, scope: input.scope, t: input.t }),
+        actions: resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: guidance.actionKeys,
+        }),
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
         confidence: "high",
@@ -248,6 +269,75 @@ export async function askPlatformKompis(
     }
   }
 
+  if (input.scope.workspace === "app" && isAppEntitlementProductsQuery(message)) {
+    if (!input.supabase) {
+      return {
+        ok: false,
+        answer: "",
+        sources: [],
+        actions: [],
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: null,
+        usedTool: false,
+        errorCode: "search_failed",
+      };
+    }
+    const entitlement = await buildAppEntitlementProductsAnswer({
+      supabase: input.supabase,
+      t: input.t,
+    });
+    if (entitlement.ok) {
+      return {
+        ok: true,
+        answer: sanitizeKompisAnswerText(entitlement.answer),
+        sources: [
+          {
+            id: "customer-license-center",
+            label: input.t("platform.platformKompis.assistant.appProductsSourceLabel"),
+            kind: "entitlement",
+            href: undefined,
+          },
+        ],
+        actions: resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: entitlement.actionKeys,
+        }),
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: entitlement.confidence,
+        usedTool: true,
+        faqEvidenceCount: 0,
+        videoRecommendations: attachKompisKnowledgeVideosToAsk({
+          scope: input.scope,
+          videos: input.knowledgeVideos ?? [],
+          allowedProductRefs: input.allowedProductRefs,
+          allowedPanelRefs: input.allowedPanelRefs,
+        }),
+      };
+    }
+    return {
+      ok: true,
+      answer: sanitizeKompisAnswerText(
+        input.t("platform.platformKompis.assistant.appProductsUnavailable"),
+      ),
+      sources: [],
+      actions: resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: ["subscription"],
+      }),
+      pageContext: toSafePageContextPayload(pageContext),
+      modelRoute,
+      confidence: "medium",
+      usedTool: false,
+      faqEvidenceCount: 0,
+    };
+  }
+
   const customerApp = input.customerAppDict ?? {};
   const searchOptions: PlatformSearchOptions = {
     t: input.t,
@@ -257,6 +347,7 @@ export async function askPlatformKompis(
       userRole: input.userRole,
     },
     getSearchTermsArray: (key) => getSearchTermsArray(customerApp, key),
+    supabase: input.supabase,
   };
 
   let faqEvidence: FaqEvidenceItem[] = [];
