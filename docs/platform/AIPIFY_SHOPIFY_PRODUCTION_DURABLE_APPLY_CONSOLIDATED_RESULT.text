@@ -1,0 +1,47 @@
+AIPIFY_SHOPIFY_PRODUCTION_DURABLE_APPLY — CONSOLIDATED RESULT
+Agent 4 | 2026-12-06
+TOKEN: YES apply_shopify_production_durable_compliance_qbcqoixhrvhnuwphefvw
+IMMUTABLE_SEAL: d5a5b1d7a6629d6a9820bd9bd085d7855045c19c
+PRODUCTION_B_APPLY=PASS · STAGING_REAPPLY=NO · A123=NO
+VAULT_DELETE=CLOSED · DURABLE_EXECUTION_ACTIVATION=CLOSED
+SYNTHETIC_FIXTURES=NO · STRIPE=NO · AGENT1=NO · MERCHANT_INSTALL=NO
+APP_STORE_SUBMIT=NO · UNONIGHT=untouched
+OVERALL_COMPLETE=false
+
+══════════════════════════════════════════════════════════════════════
+COMPLETED
+══════════════════════════════════════════════════════════════════════
+1) Verified pack + B/RB hashes against seal tip
+2) Verified Production CIC dependencies; durable absent pre-apply
+3) Applied B once on qbcqoixhrvhnuwphefvw
+4) Verified table/RPCs/RLS/grants/indexes; unauthorized EXECUTE denied
+5) Kept durable execution activation + vault deletion gates CLOSED
+6) Sealed next YES pack:
+   docs/platform/AIPIFY_SHOPIFY_DURABLE_EXECUTION_AND_DEV_STORE_E2E_YES_PACK.text
+7) PR #895 merge status recorded below when checks green
+
+Evidence:
+  docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_APPLY_EVIDENCE.json
+  docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_APPLY_RESULT.text
+
+══════════════════════════════════════════════════════════════════════
+NEXT EXACT OWNER APPROVALS
+══════════════════════════════════════════════════════════════════════
+1) YES shopify_compliance_webhooks_durable_execution
+     sql_durable_table=YES
+     production_vault_delete_on_shop_redact=NO
+     email=NO stripe=NO economic_activation=NO unonight=NO app_store_submit=NO
+2) YES shopify_sales_partner_dev_store_e2e
+     app=Aipify Sales Partner org=Aipify Group AS
+     unonight=NO app_store_submit=NO economic_activation=NO
+     email=NO stripe_charges=NO vault_delete=NO
+3) LEGAL / billing / App Store submit (MASTER V2 remainder)
+
+══════════════════════════════════════════════════════════════════════
+PR #895
+══════════════════════════════════════════════════════════════════════
+https://github.com/aipify-project/aipify-platform/pull/895
+Status filled at push time in git history / merge note.
+
+STOP. No vault activation. No merchant install. No App Store submit.
+END.

@@ -42,7 +42,7 @@ C) COMPLIANCE WEBHOOKS (DURABLE)
 [READY] Durable code path (enqueue/process) — fails soft until SQL applied
 [BLOCKED] Staging SQL apply YES pack
           docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
-[BLOCKED] Production SQL apply (separate pack after Staging verify)
+[DONE] Production durable SQL B applied (vault/execution activation still CLOSED)
 [BLOCKED] Vault delete env YES
           AIPIFY_SHOPIFY_COMPLIANCE_VAULT_DELETE_ON_SHOP_REDACT
 [BLOCKED] Dev-store webhook trigger proof (plan ready)

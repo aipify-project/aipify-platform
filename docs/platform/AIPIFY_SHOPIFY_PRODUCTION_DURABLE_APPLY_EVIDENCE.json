@@ -1,0 +1,41 @@
+{
+  "immutable_seal": "d5a5b1d7a6629d6a9820bd9bd085d7855045c19c",
+  "ref": "qbcqoixhrvhnuwphefvw",
+  "staging_reapply": "NO",
+  "a123_reapply": "NO",
+  "vault_delete": "NO",
+  "durable_execution_activation": "CLOSED",
+  "synthetic_fixtures": "NO",
+  "B_SHA": "622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f",
+  "RB_SHA": "b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1",
+  "before": {
+    "db": "postgres",
+    "vault": "app_portal_integration_credential_vault",
+    "enqueue": null,
+    "process": null,
+    "compliance": null,
+    "removed_at": true,
+    "connections": "app_portal_integration_connections",
+    "fingerprint": true
+  },
+  "after": {
+    "rls": true,
+    "enqueue": "enqueue_shopify_compliance_request(text,text,text,text,jsonb,text,text,integer)",
+    "indexes": [
+      "shopify_compliance_requests_idempotency_uidx",
+      "shopify_compliance_requests_pkey",
+      "shopify_compliance_requests_shop_domain_idx",
+      "shopify_compliance_requests_status_due_idx"
+    ],
+    "process": "process_shopify_compliance_request(uuid,boolean)",
+    "compliance": "shopify_compliance_requests",
+    "anon_enqueue": false,
+    "anon_process": false,
+    "auth_enqueue": false,
+    "auth_process": false,
+    "service_enqueue": true,
+    "service_process": true,
+    "table_grants_public_roles": []
+  },
+  "schema_verify": "PASS"
+}

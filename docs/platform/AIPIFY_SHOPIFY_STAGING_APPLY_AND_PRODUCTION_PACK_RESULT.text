@@ -1,0 +1,61 @@
+AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_APPLY + PRODUCTION PACK — CONSOLIDATED RESULT
+Agent 4 | 2026-12-06
+TOKEN EXECUTED: YES apply_shopify_staging_cic_prereq_and_durable_auedugihkduoaikfusqe
+IMMUTABLE_COMMIT (pre-apply seal): d5a5b1d7a6629d6a9820bd9bd085d7855045c19c
+STAGING_SQL_APPLY=YES · STAGING_FUNCTIONAL=PASS
+PRODUCTION_SQL_APPLY=NO · VAULT_DELETE=NO · STRIPE=NO · AGENT1=NO
+MERCHANT_INSTALL=NO · APP_STORE_SUBMIT=NO · UNONIGHT=untouched
+PR #890: MERGED · merge_commit=2135615fa4085e00f71009c994c9c216b01905a6
+OVERALL_COMPLETE=false (Production durable YES pending)
+
+══════════════════════════════════════════════════════════════════════
+1) STAGING APPLY (A1→A2→A3→B) — PASS
+══════════════════════════════════════════════════════════════════════
+Target: auedugihkduoaikfusqe
+Hashes verified against sealed pack + tip before apply
+Evidence: docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_APPLY_EVIDENCE.json
+Detail: docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_APPLY_RESULT.text
+
+══════════════════════════════════════════════════════════════════════
+2) STAGING FUNCTIONAL VERIFICATION — PASS
+══════════════════════════════════════════════════════════════════════
+Evidence: docs/platform/AIPIFY_SHOPIFY_STAGING_DURABLE_FUNCTIONAL_VERIFY_EVIDENCE.json
+Topics: data_request completed · customers/redact completed_no_data ·
+        shop/redact awaiting_vault_delete_yes
+Idempotency / history / retry / unauthorized denial / isolation: PASS
+Vault delete remained CLOSED
+
+══════════════════════════════════════════════════════════════════════
+3) PR #890 + BOTH PRODUCTION DEPLOYMENTS
+══════════════════════════════════════════════════════════════════════
+PR: https://github.com/aipify-project/aipify-platform/pull/890 MERGED
+Vercel – aipify-platform: SUCCESS (Deployment has completed)
+Vercel – aipify-platform-iz5z: SUCCESS (Deployment has completed)
+Protected execution gates on Production Core: CLOSED
+  durable table/RPCs ABSENT · vault_delete CLOSED
+  docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_GATES_CLOSED_OBSERVED.json
+
+══════════════════════════════════════════════════════════════════════
+4) PRODUCTION APPROVAL PACKAGE (SEALED — NOT APPLIED)
+══════════════════════════════════════════════════════════════════════
+docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_COMPLIANCE_YES_PACK.text
+Minimum: B only (CIC already on Production)
+B_SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+RB_SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+Token:
+  YES apply_shopify_production_durable_compliance_qbcqoixhrvhnuwphefvw
+    order=B
+    B_SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+    RB_SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+    staging_reapply=NO vault_delete=NO stripe=NO agent1_checkout=NO
+    merchant_install=NO app_store_submit=NO unonight=NO
+
+══════════════════════════════════════════════════════════════════════
+REMAINING OWNER APPROVALS
+══════════════════════════════════════════════════════════════════════
+1) YES apply_shopify_production_durable_compliance_qbcqoixhrvhnuwphefvw
+2) YES shopify_compliance_webhooks_durable_execution (+ vault YES_OR_NO)
+3) LEGAL / billing / E2E / App Store submit (MASTER V2 remainder)
+
+STOP. No Production SQL apply. No vault deletion. No Stripe/Agent1/install/submit.
+END.
