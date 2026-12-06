@@ -1,0 +1,19 @@
+AIPIFY COMMERCIAL READINESS — NEXT ACTIVATION BOUNDARY (POST-RETAIN)
+Agent 1 · 2026-12-06
+
+Resolved this pass:
+  Production Design Pack site writer RETAINED (owner decision)
+  Staging site writer PASS preserved
+  SQL --project fail-closed shipping via PR #936 / cc615eff7 lineage
+
+Next unresolved boundary (do not invent Stripe objects; inventory first):
+  1) Owner Stripe TEST Dashboard inventory reply: existing prod_/price_ for
+     design_pack one_time 49900 NOK OR ABSENT
+     Pack: AIPIFY_DESIGN_PACK_STRIPE_INVENTORY_AND_BIND_YES_PACK_V4.text
+  2) YES_DESIGN_PACK_STRIPE_BIND (only after inventory; no duplicate)
+  3) Product Center / Core publish_app for design_pack (separate if required)
+  4) Upstash pair/org confirm (aipify.ai) → one redeploy — no endless probe
+  5) YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+  6) YES_DESIGN_PACK_CHECKOUT_LIVE after Staging functional proof
+
+Smallest owner action now: Stripe TEST inventory evidence (no secrets in chat).
