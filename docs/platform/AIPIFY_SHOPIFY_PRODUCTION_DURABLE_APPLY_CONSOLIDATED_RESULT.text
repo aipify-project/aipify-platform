@@ -18,7 +18,8 @@ COMPLETED
 5) Kept durable execution activation + vault deletion gates CLOSED
 6) Sealed next YES pack:
    docs/platform/AIPIFY_SHOPIFY_DURABLE_EXECUTION_AND_DEV_STORE_E2E_YES_PACK.text
-7) PR #895 merge status recorded below when checks green
+7) PR #895 MERGED merge_commit=fc70febe513e671003b597e19ad6fd1b899afbc1
+   Both Vercel Production projects SUCCESS (aipify-platform + aipify-platform-iz5z)
 
 Evidence:
   docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_APPLY_EVIDENCE.json
@@ -41,7 +42,8 @@ NEXT EXACT OWNER APPROVALS
 PR #895
 ══════════════════════════════════════════════════════════════════════
 https://github.com/aipify-project/aipify-platform/pull/895
-Status filled at push time in git history / merge note.
+State: MERGED
+merge_commit: fc70febe513e671003b597e19ad6fd1b899afbc1
 
 STOP. No vault activation. No merchant install. No App Store submit.
 END.
