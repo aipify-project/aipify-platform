@@ -88,5 +88,10 @@ YES Staging Agent2 seller lifecycle continuation V2:
   rollback_sha256=92722f88687e7411608fb2a19c3703d7b4589f265da17aff9837be7a535a7d83
   verify_sha256=f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
 
-COMMIT_SHA / GitHub file links: filled in RESULT after push of this pack.
+COMMIT_SHA: 6316c7ba299be9e67713634406243562853d1622
+GitHub file links (after push to branch agent/commercial-readiness-seller-lifecycle-continuation-v2-20261206):
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_YES_PACK.text
 EXECUTED=false · Do not apply without the exact token above.

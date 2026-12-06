@@ -46,7 +46,16 @@ ROLLBACK 20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.
 VERIFY   20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
   f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
 
-COMMIT_SHA / GitHub file links: filled after push of this RESULT.
+CODE_COMMIT (this continuation delivery): 6316c7ba299be9e67713634406243562853d1622
+YES pack:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_YES_PACK.text
+Forward SQL:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+Rollback SQL:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+Verify SQL:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+PR / deploy IDs: filled after merge.
 
 ================================================================================
 ACCEPTANCE MATRIX (CONTINUATION)
