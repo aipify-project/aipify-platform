@@ -19,6 +19,7 @@ import {
 import {
   PlatformKompisAnswerActions,
   PlatformKompisAssistantAvatar,
+  PlatformKompisWelcomeMascot,
 } from "./PlatformKompisAnswerActions";
 import { KompisActionCard } from "./KompisActionCard";
 import { buildPlatformKompisSuggestedQuestions } from "@/lib/platform-kompis/suggested-questions";
@@ -26,15 +27,24 @@ import type { KompisResolvedNavigationAction } from "@/lib/kompis-navigation";
 import { trackKompisSessionStart } from "@/lib/product-analytics/track";
 import Link from "next/link";
 
+const APP_SUPPORT_HREF = "/app/support/requests?new=1";
+const PLATFORM_SUPPORT_HREF = "/platform/support";
+
 function resolveKompisPageLabel(
   pageId: string,
   labels: PlatformKompisAssistantLabels,
+  titleHint?: string | null,
 ): string {
+  if (titleHint && titleHint.trim()) return titleHint.trim();
   if (pageId === "knowledgeCenter") return labels.pageTitleKnowledgeCenter;
   return pageId
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function supportHrefForWorkspace(workspace: PlatformKompisWorkspace): string {
+  return workspace === "app" ? APP_SUPPORT_HREF : PLATFORM_SUPPORT_HREF;
 }
 
 function formatVideoDuration(
@@ -142,12 +152,18 @@ export function PlatformKompisAssistantShell({
   experience = "default",
 }: PlatformKompisAssistantShellProps) {
   const premium = experience === "platform_premium";
+  const richChat = premium || workspace === "app";
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorKind, setErrorKind] = useState<"technical" | "forbidden" | "insufficient" | null>(
+    null,
+  );
+  const [retryText, setRetryText] = useState<string | null>(null);
+  const [questionCopied, setQuestionCopied] = useState(false);
   const [messages, setMessages] = useState<PlatformKompisChatMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
@@ -158,6 +174,7 @@ export function PlatformKompisAssistantShell({
   const XIcon = AIPIFY_ICONS["action.close"].component;
   const Maximize = AIPIFY_ICONS["action.expand"].component;
   const Minimize = AIPIFY_ICONS["action.collapse"].component;
+  const supportHref = supportHrefForWorkspace(workspace);
 
   useEffect(() => {
     const existing = readPlatformKompisChatSession({
@@ -197,18 +214,23 @@ export function PlatformKompisAssistantShell({
   }, [open, workspace]);
 
   const sendMessage = useCallback(
-    async (rawText: string) => {
+    async (rawText: string, options?: { retry?: boolean }) => {
       const text = rawText.trim();
       if (!text || sending) return;
       setError(null);
-      const userMessage: PlatformKompisChatMessage = {
-        id: `u-${Date.now()}`,
-        role: "user",
-        content: text,
-      };
-      setMessages((prev) => [...prev, userMessage]);
+      setErrorKind(null);
+      setQuestionCopied(false);
+      if (!options?.retry) {
+        const userMessage: PlatformKompisChatMessage = {
+          id: `u-${Date.now()}`,
+          role: "user",
+          content: text,
+        };
+        setMessages((prev) => [...prev, userMessage]);
+      }
       setInput("");
       setSending(true);
+      setRetryText(text);
 
       abortRef.current?.abort();
       const controller = new AbortController();
@@ -235,30 +257,49 @@ export function PlatformKompisAssistantShell({
           videoRecommendations?: PlatformKompisChatVideoRecommendation[];
           error?: string;
         };
-        if (!response.ok || !json.ok) {
-          setInput(text);
-          setError(labels.errorTitle);
+        if (response.status === 401 || response.status === 403) {
+          setError(labels.technicalFailure);
+          setErrorKind("forbidden");
           return;
         }
+        if (!response.ok || !json.ok) {
+          setError(labels.technicalFailure);
+          setErrorKind("technical");
+          return;
+        }
+        const answerText = (json.answer ?? "").trim() || labels.unknown;
+        const insufficient =
+          !answerText ||
+          answerText === labels.unknown ||
+          json.error === "insufficient_evidence";
         setMessages((prev) => [
           ...prev,
           {
             id: `a-${Date.now()}`,
             role: "assistant",
-            content: json.answer ?? labels.unknown,
-            sources: json.sources,
-            actions: Array.isArray(json.actions) ? json.actions : undefined,
-            videoRecommendations: Array.isArray(json.videoRecommendations)
-              ? json.videoRecommendations
-              : undefined,
+            content: insufficient ? labels.insufficientEvidence : answerText,
+            sources: insufficient ? undefined : json.sources,
+            actions: Array.isArray(json.actions) && !insufficient ? json.actions : undefined,
+            videoRecommendations:
+              Array.isArray(json.videoRecommendations) && !insufficient
+                ? json.videoRecommendations
+                : undefined,
           },
         ]);
+        if (insufficient) {
+          setErrorKind("insufficient");
+          setError(null);
+        } else {
+          setRetryText(null);
+          setErrorKind(null);
+        }
       } catch (err) {
-        setInput(text);
         if (err instanceof DOMException && err.name === "AbortError") {
           setError(labels.cancelled);
+          setErrorKind("technical");
         } else {
-          setError(labels.errorTitle);
+          setError(labels.technicalFailure);
+          setErrorKind("technical");
         }
       } finally {
         window.clearTimeout(timeoutId);
@@ -275,7 +316,7 @@ export function PlatformKompisAssistantShell({
   }, [input, sendMessage]);
 
   const suggestions =
-    premium || workspace === "public"
+    richChat || workspace === "public"
       ? buildPlatformKompisSuggestedQuestions(
           pageContext,
           {
@@ -289,12 +330,28 @@ export function PlatformKompisAssistantShell({
             suggestionPublicSalesPartner: labels.suggestionPublicSalesPartner,
             suggestionPublicInstall: labels.suggestionPublicInstall,
             suggestionPublicContact: labels.suggestionPublicContact,
+            suggestionAppWhatCanIDo: labels.suggestionAppWhatCanIDo,
+            suggestionAppProducts: labels.suggestionAppProducts,
+            suggestionAppGetStarted: labels.suggestionAppGetStarted,
+            suggestionAppInvoices: labels.suggestionAppInvoices,
+            suggestionAppSupport: labels.suggestionAppSupport,
+            suggestionAppBilling: labels.suggestionAppBilling,
+            suggestionAppTeam: labels.suggestionAppTeam,
+            suggestionAppSalesPartner: labels.suggestionAppSalesPartner,
+            suggestionPlatformSellers: labels.suggestionPlatformSellers,
+            suggestionPlatformOperations: labels.suggestionPlatformOperations,
           },
           workspace,
         )
       : [];
 
   const pageLabel = resolveKompisPageLabel(pageContext.pageId, labels);
+  const welcomeTitle =
+    workspace === "app" ? labels.welcomeTitleApp : labels.welcomeTitlePlatform;
+  const welcomeBody =
+    workspace === "app" ? labels.welcomeBodyApp : labels.welcomeBodyPlatform;
+  const welcomeHint =
+    workspace === "app" ? labels.welcomeSuggestionsHintApp : labels.welcomeSuggestionsHint;
   const panel =
     open && typeof document !== "undefined"
       ? createPortal(
@@ -315,15 +372,15 @@ export function PlatformKompisAssistantShell({
             >
               <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
                 <div className="flex min-w-0 items-center gap-2">
-                  {premium ? <PlatformKompisAssistantAvatar label={labels.assistantSender} /> : null}
+                  {richChat ? <PlatformKompisAssistantAvatar label={labels.assistantSender} /> : null}
                   <div className="min-w-0">
                     <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
                       {labels.title}
                     </h2>
                     <p className="truncate text-xs text-slate-500">
-                      {premium ? labels.subtitle : `${labels.pageContext}: ${pageLabel}`}
+                      {richChat ? labels.subtitle : `${labels.pageContext}: ${pageLabel}`}
                     </p>
-                    {premium ? (
+                    {richChat ? (
                       <p className="truncate text-[11px] text-slate-400">
                         {labels.pageContext}: {pageLabel}
                       </p>
@@ -353,11 +410,15 @@ export function PlatformKompisAssistantShell({
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
                 {messages.length === 0 ? (
                   <div className="space-y-3">
-                    <p className="text-sm text-slate-600">{labels.emptyHint}</p>
-                    {premium ? (
+                    {richChat ? (
                       <>
-                        <p className="text-xs text-slate-500">{labels.welcomeSuggestionsHint}</p>
-                        <div className="flex flex-wrap gap-2">
+                        <PlatformKompisWelcomeMascot alt={labels.mascotAlt} />
+                        <div className="space-y-1 text-center">
+                          <p className="text-base font-semibold text-slate-900">{welcomeTitle}</p>
+                          <p className="text-sm text-slate-600">{welcomeBody}</p>
+                        </div>
+                        <p className="text-xs text-slate-500">{welcomeHint}</p>
+                        <div className="flex flex-wrap justify-center gap-2">
                           {suggestions.map((item) => (
                             <button
                               key={item.id}
@@ -371,11 +432,13 @@ export function PlatformKompisAssistantShell({
                           ))}
                         </div>
                       </>
-                    ) : null}
+                    ) : (
+                      <p className="text-sm text-slate-600">{labels.emptyHint}</p>
+                    )}
                   </div>
                 ) : null}
                 {messages.map((message) =>
-                  premium ? (
+                  richChat ? (
                     <div
                       key={message.id}
                       className={`flex gap-2 ${message.role === "user" ? "justify-end" : "justify-start"}`}
@@ -499,23 +562,57 @@ export function PlatformKompisAssistantShell({
                   >
                     <span
                       className={`inline-flex size-4 rounded-full bg-violet-500 ${
-                        premium ? "motion-safe:animate-pulse motion-reduce:animate-none" : "animate-pulse"
+                        richChat
+                          ? "motion-safe:animate-pulse motion-reduce:animate-none"
+                          : "animate-pulse"
                       }`}
                       aria-hidden
                     />
                     <span className="sr-only">{labels.loading}</span>
                   </div>
                 ) : null}
-                {error ? (
-                  <div className="space-y-2">
-                    <p className="text-sm text-red-600">{error}</p>
-                    <button
-                      type="button"
-                      className="text-xs font-medium text-violet-700"
-                      onClick={() => setError(null)}
-                    >
-                      {labels.retry}
-                    </button>
+                {error || errorKind === "insufficient" ? (
+                  <div className="space-y-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
+                    {error ? <p className="text-sm text-slate-700">{error}</p> : null}
+                    <div className="flex flex-wrap gap-2">
+                      {errorKind === "technical" && retryText ? (
+                        <button
+                          type="button"
+                          className="inline-flex h-8 items-center rounded-lg bg-violet-700 px-3 text-xs font-medium text-white"
+                          disabled={sending}
+                          onClick={() => void sendMessage(retryText, { retry: true })}
+                        >
+                          {labels.retry}
+                        </button>
+                      ) : null}
+                      {(errorKind === "technical" ||
+                        errorKind === "insufficient" ||
+                        errorKind === "forbidden") &&
+                      (workspace === "app" || workspace === "platform" || workspace === "support") ? (
+                        <Link
+                          href={supportHref}
+                          className="inline-flex h-8 items-center rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700"
+                        >
+                          {labels.openSupport}
+                        </Link>
+                      ) : null}
+                      {retryText ? (
+                        <button
+                          type="button"
+                          className="inline-flex h-8 items-center rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(retryText);
+                              setQuestionCopied(true);
+                            } catch {
+                              setQuestionCopied(false);
+                            }
+                          }}
+                        >
+                          {questionCopied ? labels.questionCopied : labels.copyQuestion}
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
                 ) : null}
               </div>
@@ -555,6 +652,9 @@ export function PlatformKompisAssistantShell({
                     abortRef.current?.abort();
                     setMessages([]);
                     setError(null);
+                    setErrorKind(null);
+                    setRetryText(null);
+                    setQuestionCopied(false);
                     clearPlatformKompisChatSession(workspace);
                   }}
                 >

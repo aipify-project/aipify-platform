@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AipifyCompanionLauncherIcon } from "@/components/branding/AipifyCompanionLauncherIcon";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import type { PlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
 
@@ -29,6 +28,8 @@ export function PlatformKompisAnswerActions({
   workspace: string;
   locale: string;
 }) {
+  const feedbackUnavailableLabel =
+    workspace === "app" ? labels.feedbackUnavailableApp : labels.feedbackUnavailable;
   const [copied, setCopied] = useState(false);
   const [vote, setVote] = useState<"up" | "down" | null>(null);
   const [showReasons, setShowReasons] = useState(false);
@@ -74,13 +75,13 @@ export function PlatformKompisAnswerActions({
         persistence?: string;
       };
       if (!res.ok || !json.ok || json.persistence === "disabled") {
-        setStatus(labels.feedbackUnavailable);
+        setStatus(feedbackUnavailableLabel);
         return;
       }
       setStatus(labels.feedbackThanks);
       setShowReasons(false);
     } catch {
-      setStatus(labels.feedbackUnavailable);
+      setStatus(feedbackUnavailableLabel);
     }
   };
 
@@ -176,13 +177,33 @@ export function PlatformKompisAnswerActions({
   );
 }
 
+const KOMPIS_MASCOT_SRC = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
+
 export function PlatformKompisAssistantAvatar({ label }: { label: string }) {
   return (
     <span
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#F0EAFE] ring-1 ring-violet-100"
+      className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F0EAFE] ring-1 ring-violet-100"
       aria-label={label}
     >
-      <AipifyCompanionLauncherIcon size={20} withRing={false} title={label} ariaLabel={label} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- approved static mascot asset */}
+      <img src={KOMPIS_MASCOT_SRC} alt="" className="size-8 object-contain" aria-hidden />
     </span>
+  );
+}
+
+export function PlatformKompisWelcomeMascot({
+  alt,
+}: {
+  alt: string;
+}) {
+  return (
+    <div className="mx-auto flex w-full max-w-[220px] justify-center px-2 sm:max-w-[200px]">
+      {/* eslint-disable-next-line @next/next/no-img-element -- approved static mascot asset */}
+      <img
+        src={KOMPIS_MASCOT_SRC}
+        alt={alt}
+        className="h-auto w-[min(100%,220px)] max-w-[220px] object-contain sm:max-w-[180px] max-sm:max-w-[150px]"
+      />
+    </div>
   );
 }

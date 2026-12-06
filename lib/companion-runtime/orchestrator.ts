@@ -1471,7 +1471,9 @@ export async function orchestrateCompanionSearch(
   const subscription = parseCustomerLicenseCenter(subscriptionRaw);
   const normalized = normalizeQuery(query);
   const pricingSummary =
-    normalized.includes("kost") || normalized.includes("price") || normalized.includes("pricing")
+    /\b(kost|koster|kostnad|pris|priser|price|prices|pricing|cost|costs|abonnement)\b/i.test(
+      normalized,
+    )
       ? buildPublishedPricingSummary(locale, buildPricingLabels(t))
       : undefined;
   const restrictedNote = t("customerApp.companionPlatformKnowledge.permissions.restrictedAction");

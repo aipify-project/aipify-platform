@@ -49,6 +49,11 @@ export type PlatformKompisAssistantLabels = {
   feedbackSubmit: string;
   feedbackCancel: string;
   welcomeSuggestionsHint: string;
+  welcomeTitleApp: string;
+  welcomeBodyApp: string;
+  welcomeTitlePlatform: string;
+  welcomeBodyPlatform: string;
+  welcomeSuggestionsHintApp: string;
   suggestionThisPage: string;
   suggestionInstallations: string;
   suggestionRoleAccess: string;
@@ -59,6 +64,23 @@ export type PlatformKompisAssistantLabels = {
   suggestionPublicSalesPartner: string;
   suggestionPublicInstall: string;
   suggestionPublicContact: string;
+  suggestionAppWhatCanIDo: string;
+  suggestionAppProducts: string;
+  suggestionAppGetStarted: string;
+  suggestionAppInvoices: string;
+  suggestionAppSupport: string;
+  suggestionAppBilling: string;
+  suggestionAppTeam: string;
+  suggestionAppSalesPartner: string;
+  suggestionPlatformSellers: string;
+  suggestionPlatformOperations: string;
+  insufficientEvidence: string;
+  technicalFailure: string;
+  openSupport: string;
+  copyQuestion: string;
+  questionCopied: string;
+  mascotAlt: string;
+  feedbackUnavailableApp: string;
   openDeepLink: string;
   suggestedActions: string;
   openAction: string;
@@ -151,6 +173,11 @@ export function buildPlatformKompisAssistantLabels(
     feedbackSubmit: t(`${p}.feedbackSubmit`),
     feedbackCancel: t(`${p}.feedbackCancel`),
     welcomeSuggestionsHint: t(`${p}.welcomeSuggestionsHint`),
+    welcomeTitleApp: withName(t(`${p}.welcomeTitleApp`), name),
+    welcomeBodyApp: t(`${p}.welcomeBodyApp`),
+    welcomeTitlePlatform: withName(t(`${p}.welcomeTitlePlatform`), name),
+    welcomeBodyPlatform: t(`${p}.welcomeBodyPlatform`),
+    welcomeSuggestionsHintApp: t(`${p}.welcomeSuggestionsHintApp`),
     suggestionThisPage: t(`${p}.suggestionThisPage`),
     suggestionInstallations: t(`${p}.suggestionInstallations`),
     suggestionRoleAccess: t(`${p}.suggestionRoleAccess`),
@@ -161,6 +188,23 @@ export function buildPlatformKompisAssistantLabels(
     suggestionPublicSalesPartner: t(`${p}.suggestionPublicSalesPartner`),
     suggestionPublicInstall: t(`${p}.suggestionPublicInstall`),
     suggestionPublicContact: t(`${p}.suggestionPublicContact`),
+    suggestionAppWhatCanIDo: t(`${p}.suggestionAppWhatCanIDo`),
+    suggestionAppProducts: t(`${p}.suggestionAppProducts`),
+    suggestionAppGetStarted: t(`${p}.suggestionAppGetStarted`),
+    suggestionAppInvoices: t(`${p}.suggestionAppInvoices`),
+    suggestionAppSupport: t(`${p}.suggestionAppSupport`),
+    suggestionAppBilling: t(`${p}.suggestionAppBilling`),
+    suggestionAppTeam: t(`${p}.suggestionAppTeam`),
+    suggestionAppSalesPartner: t(`${p}.suggestionAppSalesPartner`),
+    suggestionPlatformSellers: t(`${p}.suggestionPlatformSellers`),
+    suggestionPlatformOperations: t(`${p}.suggestionPlatformOperations`),
+    insufficientEvidence: t(`${p}.insufficientEvidence`),
+    technicalFailure: t(`${p}.technicalFailure`),
+    openSupport: t(`${p}.openSupport`),
+    copyQuestion: t(`${p}.copyQuestion`),
+    questionCopied: t(`${p}.questionCopied`),
+    mascotAlt: withName(t(`${p}.mascotAlt`), name),
+    feedbackUnavailableApp: t(`${p}.feedbackUnavailableApp`),
     openDeepLink: t(`${p}.openDeepLink`),
     suggestedActions: t(`${p}.suggestedActions`),
     openAction: t(`${p}.openAction`),

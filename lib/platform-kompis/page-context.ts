@@ -63,12 +63,28 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
 
   if (path.startsWith("/app")) {
     const navId = getCustomerActiveNavId(path);
+    const titleKey =
+      navId === "overview"
+        ? "dashboard.nav.overview"
+        : navId === "billing"
+          ? "dashboard.nav.billing"
+          : navId === "team"
+            ? "dashboard.nav.team"
+            : navId === "support"
+              ? "dashboard.nav.support"
+              : navId === "settings"
+                ? "dashboard.nav.settings"
+                : navId === "install"
+                  ? "dashboard.nav.install"
+                  : path.includes("/sales-partner")
+                    ? "dashboard.nav.overview"
+                    : null;
     return {
       pathname: path,
       pageId: navId ?? "app",
       moduleId: navId,
       surface: "app",
-      titleKey: null,
+      titleKey,
     };
   }
 
