@@ -1,0 +1,49 @@
+AIPIFY DESIGN PACK — STRIPE INVENTORY + BIND YES PACK V4
+Agent 1 · 2026-12-06
+Status: PREPARED · NOT AUTHORIZED (await YES_DESIGN_PACK_STRIPE_BIND)
+Classification: COMMERCIAL_ACTIVATION_PENDING
+
+OWNER PRICE AUTHORITY (already fulfilled for amount/scope):
+  499 NOK excluding VAT · one-time · per website installation · 49900 minor NOK
+  product_key = design_pack
+  metadata must carry installation_id / website scope (no org-wide unlock)
+
+================================================================================
+PHASE A — INVENTORY ONLY (NO CREATE)
+================================================================================
+Goal: reconcile existing Stripe TEST catalog before any create.
+Forbidden: duplicate product, duplicate price, LIVE mode writes, customer charge.
+
+Inventory queries (TEST mode only):
+  1. List Products where metadata.product_key=design_pack OR name/metadata matches Design Pack
+  2. List Prices amount=49900 currency=nok type=one_time active=true
+  3. Record existing prod_ / price_ ids if any match
+  4. If exact match exists → BIND ONLY (no create)
+  5. If none → create only after this YES and inventory proof empty
+
+Local blocker this session: STRIPE_SECRET_KEY / STRIPE_TEST_SECRET_KEY unset in agent shell.
+Owner must authorize TEST key availability (env pull or sealed operator run) for Phase A.
+
+================================================================================
+PHASE B — BIND (AFTER INVENTORY)
+================================================================================
+Token required: YES_DESIGN_PACK_STRIPE_BIND
+
+Exact authorization text (copy for owner YES):
+  YES_DESIGN_PACK_STRIPE_BIND: Agent 1 may bind (or create-if-absent after inventory proof)
+  Stripe TEST one-time price 49900 NOK minor ex VAT for product_key=design_pack only,
+  metadata requires installation_id. No LIVE mode. No customer charge.
+  purchaseCtaAllowed remains false until YES_DESIGN_PACK_CHECKOUT_LIVE.
+  No Agent 2 Stripe API calls. No duplicate product/price if inventory finds a match.
+
+Does NOT authorize:
+  YES_DESIGN_PACK_CHECKOUT_LIVE
+  YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  Production Stripe LIVE catalog changes
+  Financial test charge (YES_DESIGN_PACK_FINANCIAL_TEST)
+
+Prerequisites before bind smoke is meaningful:
+  - Site entitlement writer applied + verified on Staging (or documented deferral)
+  - Product Center / Core publish path ready for design_pack variant mapping
+
+APPLY_STATUS: NOT_APPLIED

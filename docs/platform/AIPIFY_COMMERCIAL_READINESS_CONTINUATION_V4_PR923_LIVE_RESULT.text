@@ -1,0 +1,59 @@
+AIPIFY COMMERCIAL READINESS — CONTINUATION V4 RESULT
+Agent 1 · 2026-12-06
+Classification: COMMERCIAL_ACTIVATION_PENDING (unchanged)
+
+================================================================================
+PR #923 — VERCEL FAILURE → FIX → MERGE → PRODUCTION LIVE
+================================================================================
+Failed Preview (pre-fix):
+  Project: aipify-platform
+  Deployment: dpl_Hf3yzCMDJCE9eEnEaoi3YaeK3KRu
+  Dashboard: https://vercel.com/unonight-platform-s-projects/aipify-platform/Hf3yzCMDJCE9eEnEaoi3YaeK3KRu
+  Commit: 6da43049c8c79a8e15d6382bf1a133204652267e
+  errorCode: lint_or_type_error
+  errorMessage: Command "npm run build" exited with 1
+  First causal error:
+    lib/product-catalog/agent2-card-states.ts(42,32): error TS2367
+    This comparison appears to be unintentional because the types 'false' and 'true' have no overlap.
+  Cause: CatalogCheckoutCta only admitted enabled:false for buy/upgrade, while
+         isPurchasableCta compared enabled === true.
+
+Fix commit: e4b6eeedc2354e00293ac7708dc24652a293dd84
+  File: lib/product-catalog/checkout-readiness.ts
+  Change: admit { kind: "buy"|"upgrade"; enabled: true } variants.
+  Behavior: resolveAppCheckoutCta remains fail-closed (enabled: false / checkout_not_live).
+  Local verify: tsc --noEmit -p tsconfig.json → exit 0 (no TS2367).
+
+Preview green (both projects) on tip e4b6eeedc:
+  aipify-platform      dpl_CE756JssE35wd8BqEtxskDyLjWYb  READY
+  aipify-platform-iz5z dpl_8VAeAHpT3kfaqzJA9pHqhNEkgjuw  READY
+
+PR #923 MERGED → merge commit a010f5e1a430b6b467eaa6dbe73cd10a46b29939
+  URL: https://github.com/aipify-project/aipify-platform/pull/923
+
+Production LIVE (merge SHA a010f5e1a · aliasAssigned=true):
+  aipify-platform      dpl_5ieJG6A5thS3p2o9sbhqnCaRWrbG
+    aliases: app.aipify.ai · aipify-platform.vercel.app · git-main alias
+  aipify-platform-iz5z dpl_2PMjexcKRdZNodWS67kFpFUvFmi3
+    aliases: aipify.ai · www.aipify.ai · super.aipify.ai · git-main alias
+
+Diagnostic path note: local `npx vercel` hit npm ECOMPROMISED; build log retrieved via
+Vercel REST API using existing CLI auth.json (no lockfile rewrite, no cache clear).
+
+================================================================================
+DESIGN PACK — ACTIVATION STATUS (NOT PRODUCT DEVELOPMENT)
+================================================================================
+Still COMMERCIAL_ACTIVATION_PENDING. No Design Studio rebuild. No duplicate SQL/Stripe.
+Price authority: 499 NOK ex VAT · one-time · per website installation (49900 minor).
+
+Remaining gated sequence (unchanged; no protected writes this pass):
+  1. Product Center publication (Core publish_app / variants) — BLOCKED pending Core channel
+  2. APP Product Store presentation — CODE LIVE (#824 + registry); Core publish still required for truth
+  3. Stripe TEST inventory + bind — YES_DESIGN_PACK_STRIPE_BIND (inventory first)
+  4. Site-scoped entitlement writer Staging — YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+     (+ VERIFY_SCOPE_ACCEPTED on V3 verify artifact)
+  5. Checkout activation — YES_DESIGN_PACK_CHECKOUT_LIVE (Upstash pair + webhook destination first)
+  6. E2E purchase → entitledInstallIds → premium theme unlock
+
+STOP this pass: no SQL · no Stripe create/bind · no secret mutation · gates remain closed.
+STAGING_FUNCTIONAL_PASS=false · OVERALL_COMPLETE=false

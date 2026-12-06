@@ -1,0 +1,44 @@
+AIPIFY DESIGN PACK — PRODUCT CENTER / APP STORE PUBLICATION READINESS V4
+Agent 1 · 2026-12-06
+Status: READINESS SEALED · NO CORE WRITE THIS PASS
+Classification: COMMERCIAL_ACTIVATION_PENDING
+
+================================================================================
+CODE ALREADY LIVE (DO NOT REBUILD)
+================================================================================
+- CANONICAL_PRODUCT_REGISTRY entry productKey=design_pack (addons)
+  defaultAppPublished=true · dependsOn Kompis Web · openHref Design Studio
+- APP Product Store presentation (#824) · Agent 2 card states · info_only fail-closed
+- purchaseCtaAllowed=false · stripeBindAllowed=false until YES tokens
+- Merge/LIVE: PR #923 · a010f5e1a on app.aipify.ai / aipify.ai
+
+================================================================================
+CORE TRUTH RULE (merge.ts)
+================================================================================
+When Core APP channel RPC is applied:
+  - APP listing is Core-only via publish_app
+  - Missing design_pack publish_app → not listed (honest empty / hidden)
+  - registry_fallback must NOT invent purchasable APP listing
+
+Therefore Product Center publication = Core publish_app (+ variant/price bind),
+not a second registry product.
+
+================================================================================
+PUBLICATION CHECKLIST (OPERATOR / CORE — AFTER OWNER YES IF REQUIRED)
+================================================================================
+1. Confirm Product Center / Core channel RPC available on Staging
+2. Ensure design_pack row exists with:
+     product_key=design_pack
+     publish_app=true · master_active as required by publication-readiness
+     category/addons · dependency on kompis_web
+3. Variant: one_time · amount_minor=49900 · currency=nok · ex VAT
+4. Bind provider_price_id only after YES_DESIGN_PACK_STRIPE_BIND inventory
+5. APP store filterAppStoreProducts shows design_pack with source=core
+6. Agent 2 card: not purchasable until checkout YES; dependency_required without Kompis Web
+
+Does NOT authorize SQL apply, Stripe create, or checkout gate open.
+
+Related YES tokens remain separate:
+  YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  YES_DESIGN_PACK_STRIPE_BIND
+  YES_DESIGN_PACK_CHECKOUT_LIVE
