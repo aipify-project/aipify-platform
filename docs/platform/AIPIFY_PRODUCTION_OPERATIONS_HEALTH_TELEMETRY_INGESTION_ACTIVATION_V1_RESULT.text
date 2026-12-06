@@ -1,0 +1,59 @@
+AIPIFY — RESULT
+TASK: YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1
+DATE: 2026-12-06
+AGENT: 2
+TARGET: qbcqoixhrvhnuwphefvw
+ACTIVATION_SQL_APPLIED: true
+INGESTION_ENABLED: true
+PRODUCTION_SQL: true
+FUNCTIONAL: PASS_WITH_BLOCKERS
+PAGE_STUDIO: queued
+OVERALL_COMPLETE: false
+
+## Preflight
+- TARGET=qbcqoixhrvhnuwphefvw — PASS
+- IMMUTABLE_COMMIT=0b728e5381dd895e3056d925d4eeaa973c22be6d — PASS
+- FORWARD_SHA256=faa955bbcfbb9f416add7783c79357216ad132ce73b6f8def1cf1d2ab442fb15 — PASS
+- ROLLBACK_SHA256=1a1c1a3ac4c83a970070ed07784737b85b8e209c9e4c44664f79e51a31f81401 — PASS
+- VERIFY_SHA256=a6965d7998ce9a2b79bbc1587e0fa51feb073d16a81a8c4095087602b02931bb — PASS
+
+## Activation
+- Applied once; verify shows ingestion_enabled=true
+- updated_at=2026-12-06 01:15:07.723037+00
+
+## Actual ingestion evidence
+| Lane | Evidence | Result |
+|---|---|---|
+| Deployment | Vercel dpl_G1JDxza4xbkDPvmHD3C42UZz1S1K · git 8e27e70f4 · env production · status successful | Persisted + retrieved via get RPC |
+| Services | 8 observations; Core probe operational signals; unknown where provider gap | Retrieved with checked_at |
+| Uptime | 1 authenticated_health_check sample | platform_uptime_pct=null (insufficient_coverage — not invented) |
+| Incidents | open_incidents=0; critical_alerts=0 | Confirmed zero registered |
+| Core evidence | has_platform_updates=true; has_playbooks=true; failed_jobs_24h=0 | Present on Production |
+| Admin RPC | super_admin d40dfe7c-… JWT impersonation | get + ingest PASS |
+| Unauthorized | get without admin | Not authorized PASS |
+
+Machine evidence: docs/platform/AIPIFY_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1_E2E_LAST.json
+Runner: scripts/production/operations-health-telemetry-ingestion-activation-v1-e2e.mjs
+
+## Functional PASS/FAIL
+FUNCTIONAL=PASS_WITH_BLOCKERS (0 FAIL checks)
+
+## Remaining blockers / missing provider permissions
+1. No authorized integration_provider_status for email_delivery, payment_infrastructure, marketplace_services — left unknown (no paid providers added)
+2. Uptime pct requires ≥50% sample coverage in 24h window — schedule/probe accumulation still required for measured %
+3. Owner visual QA on Production UI / Page Studio queued
+4. No automatic rollback or hotfix performed
+
+## Explicit non-actions
+- No synthetic metrics presented as measured uptime/green
+- No additional paid providers
+- No pilot activation
+- No automatic rollback/hotfix
+- No changes to the original customer Kompis chain
+- No Page Studio in this task
+
+## Assignment close
+Production telemetry assignment closed at activation + sealed verification.
+Continue: AIPIFY_INTERNAL_APP_PLATFORM_KOMPIS_COMPLETE_V1
+
+END OF RESULT.

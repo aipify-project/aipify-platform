@@ -1,0 +1,116 @@
+{
+  "token": "YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1",
+  "target": "qbcqoixhrvhnuwphefvw",
+  "immutable_commit": "0b728e5381dd895e3056d925d4eeaa973c22be6d",
+  "ACTIVATION_SQL_APPLIED": true,
+  "activation_applied_this_run": true,
+  "ingestion_enabled": true,
+  "results": [
+    {
+      "id": "TARGET",
+      "status": "PASS",
+      "detail": "qbcqoixhrvhnuwphefvw"
+    },
+    {
+      "id": "IMMUTABLE_COMMIT",
+      "status": "PASS",
+      "detail": "0b728e5381dd895e3056d925d4eeaa973c22be6d"
+    },
+    {
+      "id": "SHA256_FORWARD",
+      "status": "PASS",
+      "detail": "faa955bbcfbb9f416add7783c79357216ad132ce73b6f8def1cf1d2ab442fb15"
+    },
+    {
+      "id": "SHA256_ROLLBACK",
+      "status": "PASS",
+      "detail": "1a1c1a3ac4c83a970070ed07784737b85b8e209c9e4c44664f79e51a31f81401"
+    },
+    {
+      "id": "SHA256_VERIFY",
+      "status": "PASS",
+      "detail": "a6965d7998ce9a2b79bbc1587e0fa51feb073d16a81a8c4095087602b02931bb"
+    },
+    {
+      "id": "ACTIVATION_APPLY",
+      "status": "PASS",
+      "detail": "applied once"
+    },
+    {
+      "id": "VERIFY_INGESTION_ENABLED",
+      "status": "PASS",
+      "detail": "{\"id\":1,\"ingestion_enabled\":true,\"uptime_window_hours\":24,\"uptime_min_sample_coverage_pct\":\"50.00\",\"updated_at\":\"2026-12-06 01:15:07.723037+00\"}"
+    },
+    {
+      "id": "PLATFORM_ADMIN_LOOKUP",
+      "status": "PASS",
+      "detail": "super_admin:d40dfe7c-a9d0-498f-a448-b0bbc85d4070"
+    },
+    {
+      "id": "CORE_EVIDENCE_READ",
+      "status": "PASS",
+      "detail": "{\"open_incidents\":0,\"open_alerts\":0,\"has_platform_updates\":true,\"has_playbooks\":true,\"failed_jobs_24h\":0}"
+    },
+    {
+      "id": "VERCEL_PROVIDER",
+      "status": "PASS",
+      "detail": "{\"id\":\"dpl_G1JDxza4xbkDPvmHD3C42UZz1S1K\",\"status\":\"successful\",\"git_sha\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\",\"deployed_at\":\"2026-12-05T23:40:04.000Z\",\"project_id\":\"prj_tPgcqwgUAAkGvBy802arVXVYf1fv\",\"environment\":\"production\",\"source\":\"vercel_inspect_authorized\"}"
+    },
+    {
+      "id": "INGEST_DEPLOYMENT",
+      "status": "PASS",
+      "detail": "[{\"result\":{\"id\":\"d152b1e5-7358-4670-bec6-a6bd7a19025f\",\"ok\":true,\"version\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\"}}]"
+    },
+    {
+      "id": "INGEST_SERVICE_OBSERVATIONS",
+      "status": "PASS",
+      "detail": "8 services; unknown_provider_gaps=email_delivery,payment_infrastructure,marketplace_services"
+    },
+    {
+      "id": "INGEST_UPTIME_SAMPLE",
+      "status": "PASS",
+      "detail": "one authenticated_health_check sample"
+    },
+    {
+      "id": "RETRIEVE_DEPLOYMENT",
+      "status": "PASS",
+      "detail": "{\"status\":\"successful\",\"git_sha\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\",\"version\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\",\"initiator\":\"vercel\",\"deployed_at\":\"2026-12-05T23:40:04+00:00\",\"environment\":\"production\",\"previous_version\":null,\"vercel_deployment_id\":\"dpl_G1JDxza4xbkDPvmHD3C42UZz1S1K\"}"
+    },
+    {
+      "id": "RETRIEVE_SERVICES",
+      "status": "PASS",
+      "detail": "checked=8; unknown=6"
+    },
+    {
+      "id": "UPTIME_NULL_UNTIL_COVERAGE",
+      "status": "PASS",
+      "detail": "null; samples=1; availability=insufficient_coverage"
+    },
+    {
+      "id": "INCIDENT_COUNTS",
+      "status": "PASS",
+      "detail": "open_incidents=0; critical_alerts=0"
+    },
+    {
+      "id": "ADMIN_RPC_ACCESS",
+      "status": "PASS",
+      "detail": "ingestion_enabled=true"
+    },
+    {
+      "id": "NO_INVENT_GREEN",
+      "status": "PASS",
+      "detail": "unknown=6"
+    },
+    {
+      "id": "UNAUTH_DENIED",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: Not authorized\\nCONTEXT:  PL/pgSQL function _phoc256_require_platform_health_admin() line 4 at RAISE\\nSQL statement \\\"SELECT public._phoc256_require_platform_health_admin()\\\"\\nPL/pgSQL"
+    }
+  ],
+  "blockers": [
+    "Missing integration_provider_status for: email_delivery, payment_infrastructure, marketplace_services",
+    "Uptime pct awaits scheduled probe coverage — not polled; correctly null"
+  ],
+  "failed_count": 0,
+  "functional": "PASS_WITH_BLOCKERS"
+}
