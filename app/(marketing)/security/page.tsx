@@ -23,7 +23,19 @@ import {
 export async function generateMetadata(): Promise<Metadata> {
   const { marketing } = await getMarketingContext();
   const meta = getSection<{ securityTitle?: string; securityDescription?: string }>(marketing, "meta");
-  return { title: meta.securityTitle, description: meta.securityDescription };
+  return {
+    title: meta.securityTitle,
+    description: meta.securityDescription,
+    robots: { index: true, follow: true },
+    alternates: { canonical: "https://aipify.ai/security" },
+    openGraph: {
+      title: meta.securityTitle,
+      description: meta.securityDescription,
+      url: "https://aipify.ai/security",
+      siteName: "Aipify",
+      type: "website",
+    },
+  };
 }
 
 export default async function SecurityPage() {

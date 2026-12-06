@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 
 /**
- * Public crawl policy for aipify.ai after public website cleanup.
- * Prefer sales home, legal, Growth Partners apply, and honest contact intake.
+ * Public crawl policy for aipify.ai — Global SEO & AI Discovery Master V1.
+ * Authentication remains the security boundary; robots is not security.
+ * Training-crawler consent policy is unchanged.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -13,10 +14,18 @@ export default function robots(): MetadataRoute.Robots {
           "/",
           "/privacy",
           "/terms",
-          "/start",
+          "/cookies",
+          "/dpa",
+          "/sales-partner",
           "/growth-partners",
           "/certified-sales-partner",
           "/contact/support",
+          "/company",
+          "/security",
+          "/how-aipify-works",
+          "/knowledge",
+          "/knowledge/articles/",
+          "/start",
         ],
         disallow: [
           "/api/",
@@ -26,8 +35,10 @@ export default function robots(): MetadataRoute.Robots {
           "/dashboard/",
           "/partners/",
           "/login",
+          "/register",
           "/book-demo",
           "/kompis-web",
+          "/sell",
         ],
       },
     ],

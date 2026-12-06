@@ -7,7 +7,19 @@ import { parseCtaBandLabels } from "@/lib/marketing/parse-marketing";
 export async function generateMetadata(): Promise<Metadata> {
   const { marketing } = await getMarketingContext();
   const page = parseDigitalHeadquartersPageLabels(marketing, "company");
-  return { title: page.meta.title, description: page.meta.description };
+  return {
+    title: page.meta.title,
+    description: page.meta.description,
+    robots: { index: true, follow: true },
+    alternates: { canonical: "https://aipify.ai/company" },
+    openGraph: {
+      title: page.meta.title,
+      description: page.meta.description,
+      url: "https://aipify.ai/company",
+      siteName: "Aipify",
+      type: "website",
+    },
+  };
 }
 
 export default async function CompanyPage() {

@@ -16,8 +16,25 @@ export function recordValues<T>(obj: Record<string, T> | undefined): T[] {
     .map((key) => obj[key]);
 }
 
+/**
+ * Read a marketing dictionary section.
+ * Supports dotted paths (`publicPages.howAipifyWorks`) when no exact top-level key exists.
+ */
 export function getSection<T>(marketing: MarketingDictionary, key: string): T {
-  return (marketing[key] ?? {}) as T;
+  if (Object.prototype.hasOwnProperty.call(marketing, key)) {
+    return (marketing[key] ?? {}) as T;
+  }
+  if (!key.includes(".")) {
+    return {} as T;
+  }
+  let current: unknown = marketing;
+  for (const part of key.split(".")) {
+    if (!current || typeof current !== "object" || !(part in (current as object))) {
+      return {} as T;
+    }
+    current = (current as Record<string, unknown>)[part];
+  }
+  return (current ?? {}) as T;
 }
 
 export function parseDemoSteps(

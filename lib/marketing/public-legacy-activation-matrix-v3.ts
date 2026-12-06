@@ -270,20 +270,20 @@ export const PUBLIC_LEGACY_ACTIVATION_MATRIX_V3: readonly LegacyMatrixRow[] = [
     localeNote: LEGACY_LOCALE_POLICY,
   },
 
-  // Keep noindex until content decision (not blanket-to-home)
+  // Global SEO Master V1 — public knowledge + company are indexable
   {
     source: "/knowledge",
     disposition: {
-      action: "keep_noindex",
-      reason: "KC future undecided — crawlable noindex until YES",
+      action: "keep",
+      reason: "Global SEO Master V1 — public knowledge hub indexable",
     },
     localeNote: LEGACY_LOCALE_POLICY,
   },
   {
     source: "/knowledge/articles/[slug]",
     disposition: {
-      action: "keep_noindex",
-      reason: "KC articles — crawlable noindex until YES",
+      action: "keep",
+      reason: "Global SEO Master V1 — public knowledge articles indexable",
     },
     localeNote: LEGACY_LOCALE_POLICY,
   },
@@ -296,12 +296,11 @@ export const PUBLIC_LEGACY_ACTIVATION_MATRIX_V3: readonly LegacyMatrixRow[] = [
     localeNote: LEGACY_LOCALE_POLICY,
   },
 
-  // Propose 410 for obsolete corporate shells without replacement
   {
     source: "/company",
     disposition: {
-      action: "propose_410",
-      reason: "Obsolete corporate shell — no dedicated replacement",
+      action: "keep",
+      reason: "Global SEO Master V1 — company / about page indexable",
     },
     localeNote: LEGACY_LOCALE_POLICY,
   },

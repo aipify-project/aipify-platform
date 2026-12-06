@@ -137,11 +137,26 @@ export const PUBLIC_PARTNER_PROGRAM_DISTINCTION_V10 = {
 /** Sitemap SoT alignment — must match app/sitemap.ts indexable public set. */
 export const PUBLIC_SITEMAP_PATHS_V10 = [
   "",
+  "/sales-partner",
   "/privacy",
   "/terms",
+  "/cookies",
+  "/dpa",
   "/growth-partners",
   "/certified-sales-partner",
   "/contact/support",
+  "/company",
+  "/security",
+  "/how-aipify-works",
+  "/knowledge",
+  "/knowledge/articles/what-is-aipify",
+  "/knowledge/articles/buddy-web-for-websites",
+  "/knowledge/articles/buddy-business-vs-buddy-web",
+  "/knowledge/articles/sales-partner-seller-network",
+  "/knowledge/articles/become-an-aipify-seller",
+  "/knowledge/articles/aipify-app-workspace",
+  "/knowledge/articles/aipify-trust-and-security",
+  "/knowledge/articles/aipify-common-questions",
 ] as const;
 
 export const PUBLIC_INTENTIONAL_NOINDEX_PATHS_V10 = [
