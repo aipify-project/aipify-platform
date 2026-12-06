@@ -75,6 +75,12 @@ export type GrowthPartnerProductCard = {
   name: string;
   body: string;
   href: string;
+  audience?: string;
+  benefits?: string;
+  cta?: string;
+  imageSrc?: string;
+  imageKey?: string;
+  imageAlt?: string;
 };
 
 export type GrowthPartnersPageRedesignLabels = {
@@ -82,11 +88,13 @@ export type GrowthPartnersPageRedesignLabels = {
   hero: {
     eyebrow: string;
     headline: string;
+    secondaryHeadline?: string;
     copy: string;
     freeBadge: string;
     supportingLine: string;
     primaryCta: string;
     secondaryCta: string;
+    brandSignature?: string;
     keyPoints: GrowthPartnerKeyPoint[];
     trustStatus?: string[];
     whatHappensNext?: { title: string; steps: string[] };
@@ -106,6 +114,9 @@ export type GrowthPartnersPageRedesignLabels = {
     body: string;
     items: GrowthPartnerProductCard[];
     footnote: string;
+    audienceLabel?: string;
+    benefitsLabel?: string;
+    learnMoreLabel?: string;
   };
   portalPreview: {
     title: string;
@@ -114,6 +125,7 @@ export type GrowthPartnersPageRedesignLabels = {
     illustrationCaption: string;
     tabs: { leads: string; commissions: string; certification: string; resources: string };
     previewNote?: string;
+    capabilities?: Array<{ title: string; body: string; icon?: string }>;
     leads: { heading: string; rows: Array<{ label: string; value: string }> };
     commissions: { heading: string; rows: Array<{ label: string; value: string }> };
     certification: { heading: string; modules: Array<{ name: string; status: string }> };
@@ -121,7 +133,7 @@ export type GrowthPartnersPageRedesignLabels = {
   };
   journey: {
     title: string;
-    steps: Array<{ title: string; description: string }>;
+    steps: Array<{ title: string; description: string; icon?: string }>;
   };
   certification?: {
     title: string;
@@ -151,7 +163,7 @@ export type GrowthPartnersPageRedesignLabels = {
   };
   requirements: {
     title: string;
-    cards: Array<{ title: string; body: string }>;
+    cards: Array<{ title: string; body: string; icon?: string }>;
     checklistTitle: string;
     checklistItems: string[];
     copy: string;
@@ -173,6 +185,7 @@ export type GrowthPartnersPageRedesignLabels = {
     subtitle: string;
     primary: string;
     secondary: string;
+    brandSignature?: string;
   };
   partnerAdvisor?: PartnerAdvisorLabels;
   footerNote: string;

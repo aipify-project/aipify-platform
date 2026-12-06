@@ -10584,7 +10584,12 @@
       "appProductsAvailableEmpty": "Зараз немає додаткових варіантів купівлі для цієї організації.",
       "appProductsNextStep": "Відкрийте Оплату, щоб переглянути угоду, або Модулі, щоб побачити, що можна активувати.",
       "appProductsUnavailable": "Не вдалося отримати ліцензовані продукти з Core для цього сеансу. Відкрийте Оплату, щоб переглянути наявне, або зверніться до служби підтримки, якщо доступ виглядає неправильно.",
-      "appProductsSourceLabel": "Ваша угода та модулі"
+      "appProductsSourceLabel": "Ваша угода та модулі",
+      "suggestionPublicSellerBecome": "Як стати продавцем Aipify?",
+      "suggestionPublicSellerFree": "Чи безоплатно ставати продавцем?",
+      "suggestionPublicSellerProducts": "Які продукти я можу продавати?",
+      "suggestionPublicSellerCommission": "Як працює комісія?",
+      "suggestionPublicSellerTools": "Які інструменти продажу я отримую?"
     },
     "hub": {
       "title": "Platform {name}",

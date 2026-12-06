@@ -99,7 +99,11 @@ const identicalLong = Object.entries(enLeaves).filter(
     !key.startsWith("form.countryOptions.") &&
     !key.startsWith("form.passwordStrength.") &&
     !key.includes("Academy") &&
-    !key.includes("Sales Partner"),
+    !key.includes("Sales Partner") &&
+    !key.endsWith("brandSignature") &&
+    !key.endsWith("footerNote") &&
+    !key.endsWith(".icon") &&
+    !key.includes(".icon"),
 );
 assert.equal(
   identicalLong.length,

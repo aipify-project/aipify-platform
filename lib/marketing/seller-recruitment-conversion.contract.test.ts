@@ -41,6 +41,28 @@ assert.match(calculator, /useState\(""\)/);
 assert.match(calculator, /currency:\s*"NOK"/);
 assert.doesNotMatch(calculator, /useState\("500"\)/);
 
+const normalizeHash = readFileSync(
+  join(ROOT, "components/marketing/growth-partners/NormalizeApplyHash.tsx"),
+  "utf8",
+);
+assert.match(normalizeHash, /#apply/);
+assert.match(normalizeHash, /replaceState/);
+
+const finalCta = readFileSync(
+  join(ROOT, "components/marketing/growth-partners/GrowthPartnerFinalCta.tsx"),
+  "utf8",
+);
+assert.match(finalCta, /text-\[#7C3AED\]/);
+assert.match(finalCta, /bg-white/);
+
+const faq = readFileSync(
+  join(ROOT, "components/marketing/growth-partners/GrowthPartnerFaqAccordion.tsx"),
+  "utf8",
+);
+assert.match(faq, /max-w-3xl/);
+assert.match(faq, /text-center/);
+assert.doesNotMatch(faq, /bg-gray|bg-slate-100|bg-neutral-100/);
+
 for (const locale of LOCALES) {
   const raw = JSON.parse(
     readFileSync(join(ROOT, "locales", locale, "marketing.json"), "utf8"),
@@ -49,7 +71,10 @@ for (const locale of LOCALES) {
   const hero = section.hero as { freeBadge?: string; primaryCta?: string };
   const form = section.form as { title?: string; intro?: string };
   const faq = section.faq as { items?: unknown[] };
-  assert.ok(hero.freeBadge && /free|gratis|bezpłat|безкоштов|Gratis/i.test(hero.freeBadge));
+  assert.ok(
+    hero.freeBadge &&
+      /free|gratis|bezpłat|bezpłatne|безкоштов|безоплат|Gratis|darmow/i.test(hero.freeBadge),
+  );
   assert.ok(form.title && form.intro);
   assert.ok(Array.isArray(faq.items) && faq.items.length === 12);
   assert.ok(typeof hero.primaryCta === "string" && hero.primaryCta.length > 0);

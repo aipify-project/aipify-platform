@@ -15,6 +15,11 @@ type SuggestionLabels = {
   suggestionPublicPricing: string;
   suggestionPublicStart: string;
   suggestionPublicSalesPartner: string;
+  suggestionPublicSellerBecome: string;
+  suggestionPublicSellerFree: string;
+  suggestionPublicSellerProducts: string;
+  suggestionPublicSellerCommission: string;
+  suggestionPublicSellerTools: string;
   suggestionPublicInstall: string;
   suggestionPublicContact: string;
   suggestionAppWhatCanIDo: string;
@@ -54,7 +59,16 @@ export function buildPlatformKompisSuggestedQuestions(
       { id: "install", prompt: labels.suggestionPublicInstall },
       { id: "contact", prompt: labels.suggestionPublicContact },
     ];
-    if (path.includes("sales-partner") || path.includes("growth-partner")) {
+    if (path.includes("growth-partner") || path.includes("/sell")) {
+      return [
+        { id: "seller-become", prompt: labels.suggestionPublicSellerBecome },
+        { id: "seller-free", prompt: labels.suggestionPublicSellerFree },
+        { id: "seller-products", prompt: labels.suggestionPublicSellerProducts },
+        { id: "seller-commission", prompt: labels.suggestionPublicSellerCommission },
+        { id: "seller-tools", prompt: labels.suggestionPublicSellerTools },
+      ].slice(0, 5);
+    }
+    if (path.includes("sales-partner")) {
       return [
         { id: "sales-partner", prompt: labels.suggestionPublicSalesPartner },
         ...publicBase,

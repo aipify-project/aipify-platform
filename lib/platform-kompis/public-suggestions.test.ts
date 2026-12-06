@@ -10,6 +10,11 @@ const labels = {
   suggestionPublicPricing: "pricing?",
   suggestionPublicStart: "start free?",
   suggestionPublicSalesPartner: "sales partner?",
+  suggestionPublicSellerBecome: "become seller?",
+  suggestionPublicSellerFree: "free seller?",
+  suggestionPublicSellerProducts: "seller products?",
+  suggestionPublicSellerCommission: "seller commission?",
+  suggestionPublicSellerTools: "seller tools?",
   suggestionPublicInstall: "install?",
   suggestionPublicContact: "contact?",
   suggestionAppWhatCanIDo: "What can I do here?",
@@ -48,6 +53,15 @@ const spQs = buildPlatformKompisSuggestedQuestions(
   "public",
 );
 assert.equal(spQs[0]?.id, "sales-partner");
+
+const sellerQs = buildPlatformKompisSuggestedQuestions(
+  { pageId: "growth-partners", pathname: "/growth-partners", locale: "no" } as never,
+  labels,
+  "public",
+);
+assert.equal(sellerQs.length, 5);
+assert.equal(sellerQs[0]?.id, "seller-become");
+assert.ok(sellerQs.every((q) => q.id.startsWith("seller-")));
 
 const platformQs = buildPlatformKompisSuggestedQuestions(
   { pageId: "dashboard", pathname: "/platform", locale: "en" } as never,

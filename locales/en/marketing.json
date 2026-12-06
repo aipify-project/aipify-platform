@@ -7293,22 +7293,33 @@
     "hero": {
       "eyebrow": "AIPIFY SELLER PROGRAM",
       "headline": "Start Selling Aipify Products",
-      "copy": "Help businesses discover smarter digital solutions, build your own sales activity and earn commission on qualifying sales of Aipify products.",
-      "freeBadge": "Free to become a seller — no registration fee.",
-      "supportingLine": "Get access to sales tools, training and approved marketing resources after the required approval.",
+      "copy": "Represent innovative digital products, help businesses grow and create your own earning opportunities through qualifying sales.",
+      "freeBadge": "Free to become an Aipify Seller — no registration fee.",
+      "supportingLine": "",
       "primaryCta": "Become an Aipify Seller",
       "secondaryCta": "See How It Works",
       "keyPoints": [
         {
-          "text": "Free application — no registration fee"
+          "text": "Free to become an Aipify Seller — no registration fee."
         },
         {
-          "text": "Commission on qualifying sales of approved products"
+          "text": "Your own professional seller dashboard."
         },
         {
-          "text": "Training, seller tools and support after approval"
+          "text": "Personal sales links and marketing materials."
+        },
+        {
+          "text": "Sales training and certification."
+        },
+        {
+          "text": "Commission on qualifying sales."
+        },
+        {
+          "text": "Guidance and support from Aipify."
         }
-      ]
+      ],
+      "secondaryHeadline": "Your Effort. Your Opportunities.",
+      "brandSignature": "Aipify Works for You."
     },
     "form": {
       "title": "Apply to Become an Aipify Seller",
@@ -7428,8 +7439,8 @@
       }
     },
     "portalPreview": {
-      "title": "Your seller workspace",
-      "subtitle": "Approved sellers get access to sales links, results, resources and Academy according to their access.",
+      "title": "Your Seller Workspace",
+      "subtitle": "After approval, eligible sellers access tools for sales activity, products, training and support — according to their rights.",
       "chromeLabel": "Seller workspace",
       "illustrationCaption": "Illustrative layout — not live private data.",
       "tabs": {
@@ -7480,26 +7491,73 @@
           "Sales links",
           "Support guidance"
         ]
-      }
+      },
+      "previewNote": "Illustration of verified seller capabilities. No fabricated results or private data.",
+      "capabilities": [
+        {
+          "title": "Dashboard and sales activity",
+          "body": "Follow your sales activity and next steps in one place.",
+          "icon": "nav.dashboard"
+        },
+        {
+          "title": "Customers and leads",
+          "body": "Keep track of leads and customers you are working with.",
+          "icon": "sales.leads"
+        },
+        {
+          "title": "Personal sales links",
+          "body": "Share approved products with personal referral links.",
+          "icon": "sales.referral"
+        },
+        {
+          "title": "Product catalogue",
+          "body": "Browse products you are authorized to represent.",
+          "icon": "product.generic"
+        },
+        {
+          "title": "Marketing materials",
+          "body": "Use approved images and sales resources.",
+          "icon": "comm.marketing"
+        },
+        {
+          "title": "Sales Academy and certification",
+          "body": "Complete required training and certification.",
+          "icon": "comm.academy"
+        },
+        {
+          "title": "Commission and sales results",
+          "body": "Review commission status and sales history.",
+          "icon": "sales.finance"
+        },
+        {
+          "title": "Support and communication",
+          "body": "Get guidance through available Aipify support channels.",
+          "icon": "comm.support"
+        }
+      ]
     },
     "journey": {
-      "title": "From Application to Your First Sale",
+      "title": "From Application to First Sale",
       "steps": [
         {
           "title": "Apply for Free",
-          "description": "Submit your application with business details. There is no registration fee."
+          "description": "Submit your application.",
+          "icon": "nav.approvals"
         },
         {
-          "title": "Review and Training",
-          "description": "Aipify reviews your application and required sales training begins."
+          "title": "Learn with Aipify",
+          "description": "Complete the required sales training.",
+          "icon": "comm.academy"
         },
         {
           "title": "Get Approved",
-          "description": "Complete certification and receive selling rights when approved."
+          "description": "Finish certification and approval requirements.",
+          "icon": "status.verified"
         },
         {
           "title": "Start Selling",
-          "description": "Use your seller workspace, personal links and approved materials."
+          "description": "Use your sales tools and create your own opportunities.",
+          "icon": "sales.revenue"
         }
       ]
     },
@@ -7556,13 +7614,13 @@
       ],
       "disclaimer": "Income is not guaranteed. Actual commission depends on qualifying sales and the applicable agreement.",
       "calculator": {
-        "title": "Explore a Commission Example",
-        "salesLabel": "Hypothetical qualifying sales / month",
-        "amountLabel": "Hypothetical commission per sale (NOK)",
-        "monthlyTotal": "Illustrative monthly total",
-        "annualTotal": "Illustrative annual total",
-        "computeHint": "Enter your own hypothetical numbers. No default rate is claimed.",
-        "disclaimer": "This is an illustrative calculation, not an income forecast. Income is not guaranteed. Actual commission depends on qualifying sales and the applicable agreement."
+        "title": "Explore Your Opportunities",
+        "salesLabel": "Qualifying Sales per Month",
+        "amountLabel": "Commission per Sale",
+        "monthlyTotal": "Monthly Example",
+        "annualTotal": "Annual Example",
+        "computeHint": "Enter your own figures.",
+        "disclaimer": "This is an illustrative calculation using your own figures, not an earnings forecast. Actual commission follows the applicable seller agreement."
       }
     },
     "requirements": {
@@ -7570,16 +7628,19 @@
       "copy": "The program is for registered businesses and sole proprietors who want to represent Aipify professionally. Applications are reviewed, and required training and approval must be completed before selling rights are granted. This is an independent commission-based arrangement, not employment.",
       "cards": [
         {
-          "title": "Registered business",
-          "body": "A registered company or sole proprietorship is required."
+          "title": "Registered Business",
+          "body": "You operate through a registered business and can represent Aipify professionally.",
+          "icon": "product.kompis_business"
         },
         {
-          "title": "Review and certification",
-          "body": "Applications are reviewed. Required training must be completed before selling rights are granted."
+          "title": "Approval and Certification",
+          "body": "Selling rights require completed training, certification and Aipify approval.",
+          "icon": "status.verified"
         },
         {
-          "title": "Professional conduct",
-          "body": "Sellers follow the applicable seller agreement and professional standards."
+          "title": "Professional Conduct",
+          "body": "You follow Aipify seller terms and communicate products accurately.",
+          "icon": "nav.security"
         }
       ],
       "checklistTitle": "Before you apply",
@@ -7676,10 +7737,11 @@
       ]
     },
     "finalCta": {
-      "title": "Ready to Sell Aipify Products?",
-      "subtitle": "Take the first step today. Becoming a seller is free, and you can apply right here.",
+      "title": "Your Next Opportunity Starts Here.",
+      "subtitle": "Become part of the Aipify Seller Program. Applying is free, and we provide the tools you need to get started.",
       "primary": "Become an Aipify Seller",
-      "secondary": "Contact support"
+      "secondary": "Contact Us",
+      "brandSignature": "Aipify Works for You."
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
@@ -7697,73 +7759,81 @@
         "Orientation for approved catalog products"
       ]
     },
-    "footerNote": "The seller program is administered under the existing Growth Partners agreement framework where legally required.",
+    "footerNote": "Aipify Works for You.",
     "benefits": {
       "title": "Everything You Need to Get Started",
       "items": [
         {
           "icon": "commission",
           "title": "Earn Commission",
-          "body": "Receive the agreed one-time commission on qualifying sales of approved products."
+          "body": "Earn agreed commission on qualifying sales of Aipify products."
         },
         {
           "icon": "academy",
-          "title": "Learn with Aipify",
-          "body": "Complete the required sales training and certification."
+          "title": "Aipify Sales Academy",
+          "body": "Build your product knowledge and complete the required training and certification."
         },
         {
           "icon": "dashboard",
-          "title": "Your Own Seller Dashboard",
-          "body": "Follow your sales activity and commission status."
+          "title": "Your Seller Dashboard",
+          "body": "Track your customers, sales activity, commissions and performance."
         },
         {
           "icon": "links",
           "title": "Personal Sales Links",
-          "body": "Share approved products with potential customers."
+          "body": "Share approved products with potential customers through your personal sales links."
         },
         {
           "icon": "marketing",
-          "title": "Marketing Resources",
-          "body": "Use approved product images and sales copy."
+          "title": "Marketing Materials",
+          "body": "Access approved product images, professional sales copy and marketing resources."
         },
         {
           "icon": "support",
-          "title": "Help When You Need It",
-          "body": "Get guidance through Aipify's available support channels."
+          "title": "We're Here to Help",
+          "body": "Receive guidance and support from Aipify through available support channels."
         },
         {
           "icon": "flexible",
-          "title": "Flexible Sales Activity",
-          "body": "Build your sales activity as an independent business under the applicable terms."
+          "title": "Flexible Opportunities",
+          "body": "Develop your own sales activities as an independent business."
         },
         {
           "icon": "products",
-          "title": "Products That Help Businesses",
-          "body": "Present approved Aipify solutions that fit your customers' needs."
+          "title": "Innovative Products",
+          "body": "Represent digital solutions designed to help businesses grow."
         }
       ]
     },
     "products": {
       "title": "Products You Can Represent",
-      "body": "Eligible sellers may represent Aipify products that are published and approved for the seller program. Availability follows the published public catalog.",
+      "body": "As an approved Aipify Seller, you receive access to the products you are authorized to represent, together with relevant product information and sales materials.",
       "items": [
         {
-          "name": "Kompis Web",
-          "body": "Website companion for visitor questions grounded in approved site knowledge.",
-          "href": "/#product"
+          "name": "Buddy Web",
+          "body": "A digital website assistant that helps visitors find answers from approved website knowledge.",
+          "audience": "Businesses that want always-on visitor help on their public website.",
+          "benefits": "Start free with a verified answer allowance, then grow capacity as needs increase.",
+          "href": "/",
+          "cta": "Explore Buddy Web",
+          "imageKey": "buddy-web",
+          "imageAlt": "Buddy Web product visual"
         },
         {
           "name": "Sales Partner",
-          "body": "A product businesses can license to run their own seller networks — distinct from becoming an Aipify Seller.",
-          "href": "/sales-partner"
-        },
-        {
-          "name": "Aipify packages",
-          "body": "Explore published public product packages and capacities on the pricing page.",
-          "href": "/#pricing"
+          "body": "A business product for companies that want to recruit and manage their own seller networks.",
+          "audience": "Merchants and brands building ambassador or seller networks around their own products.",
+          "benefits": "Own recruitment, seats, commission rules and seller tools under the merchant brand.",
+          "href": "/sales-partner",
+          "cta": "Explore Sales Partner",
+          "imageKey": "sales-partner",
+          "imageAlt": "Sales Partner product visual"
         }
       ],
-      "footnote": "Individual product eligibility is confirmed after approval. This page does not invent unpublished offers or prices."
+      "footnote": "",
+      "audienceLabel": "Who it is for",
+      "benefitsLabel": "Customer benefits",
+      "learnMoreLabel": "Learn more"
     },
     "support": {
       "title": "We Help You Get Started",

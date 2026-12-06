@@ -44,6 +44,7 @@ export default function GrowthPartnerCommissionCalculator({ calculator, locale }
             inputMode="decimal"
             value={sales}
             onChange={(e) => setSales(e.target.value)}
+            placeholder="0"
             className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-2.5 text-base font-normal outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/30"
           />
         </label>
@@ -55,20 +56,21 @@ export default function GrowthPartnerCommissionCalculator({ calculator, locale }
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            placeholder="0"
             className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-2.5 text-base font-normal outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/30"
           />
         </label>
       </div>
       <dl className="mt-5 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl bg-[#F7F6F3] px-4 py-3">
+        <div className="rounded-xl border border-[#EDE9FE] bg-[#F5F3FF] px-4 py-4">
           <dt className="text-xs font-medium text-aipify-text-muted">{calculator.monthlyTotal}</dt>
-          <dd className="mt-1 text-xl font-bold tracking-tight text-aipify-text">
+          <dd className="mt-1 text-2xl font-bold tracking-tight text-[#7C3AED]">
             {formatMoney(totals.monthly, locale)}
           </dd>
         </div>
-        <div className="rounded-xl bg-[#F7F6F3] px-4 py-3">
+        <div className="rounded-xl border border-[#EDE9FE] bg-[#F5F3FF] px-4 py-4">
           <dt className="text-xs font-medium text-aipify-text-muted">{calculator.annualTotal}</dt>
-          <dd className="mt-1 text-xl font-bold tracking-tight text-aipify-text">
+          <dd className="mt-1 text-2xl font-bold tracking-tight text-[#7C3AED]">
             {formatMoney(totals.annual, locale)}
           </dd>
         </div>

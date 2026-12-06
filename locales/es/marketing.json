@@ -530,23 +530,34 @@
     },
     "hero": {
       "eyebrow": "PROGRAMA DE VENDEDORES AIPIFY",
-      "headline": "Conviértete en vendedor de Aipify",
-      "copy": "Ayuda a las empresas a descubrir soluciones digitales más inteligentes, construye tu propia actividad de ventas y gana comisión por ventas cualificadas de productos Aipify.",
-      "freeBadge": "Gratis para ser vendedor: sin cuota de registro.",
-      "supportingLine": "Obtendrás acceso a herramientas de venta, formación y materiales de marketing aprobados tras la aprobación requerida.",
+      "headline": "Empieza a vender productos Aipify",
+      "copy": "Representa productos digitales innovadores, ayuda a las empresas a crecer y crea tus propias oportunidades de ingreso mediante ventas cualificadas.",
+      "freeBadge": "Hazte vendedor gratis — sin cuota de registro.",
+      "supportingLine": "",
       "primaryCta": "Hazte vendedor de Aipify",
       "secondaryCta": "Ver cómo funciona",
       "keyPoints": [
         {
-          "text": "Solicitud gratuita: sin cuota de registro"
+          "text": "Hazte vendedor gratis — sin cuota de registro."
         },
         {
-          "text": "Comisión por ventas cualificadas de productos aprobados"
+          "text": "Tu propio panel profesional de vendedor."
         },
         {
-          "text": "Formación, herramientas de vendedor y soporte tras la aprobación"
+          "text": "Enlaces de venta personales y materiales de marketing."
+        },
+        {
+          "text": "Formación comercial y certificación."
+        },
+        {
+          "text": "Comisión por ventas cualificadas."
+        },
+        {
+          "text": "Orientación y soporte de Aipify."
         }
-      ]
+      ],
+      "secondaryHeadline": "Tu esfuerzo. Tus oportunidades.",
+      "brandSignature": "Aipify Works for You."
     },
     "form": {
       "title": "Solicita ser vendedor de Aipify",
@@ -666,10 +677,10 @@
       }
     },
     "portalPreview": {
-      "title": "Tu espacio de vendedor",
-      "subtitle": "Los vendedores aprobados obtienen acceso a enlaces de venta, resultados, recursos y Academy según su acceso.",
-      "chromeLabel": "Panel de vendedor",
-      "illustrationCaption": "Diseño ilustrativo: no son datos privados en vivo.",
+      "title": "Tu espacio de trabajo de vendedor",
+      "subtitle": "Tras la aprobación, los vendedores elegibles acceden a herramientas de actividad comercial, productos, formación y soporte — según sus derechos.",
+      "chromeLabel": "Espacio del vendedor",
+      "illustrationCaption": "Diseño ilustrativo — no datos privados en vivo.",
       "tabs": {
         "leads": "Actividad",
         "commissions": "Comisiones",
@@ -718,26 +729,73 @@
           "Enlaces de venta",
           "Orientación de soporte"
         ]
-      }
+      },
+      "previewNote": "Ilustración de capacidades verificadas del vendedor. Sin resultados inventados ni datos privados.",
+      "capabilities": [
+        {
+          "title": "Panel y actividad de ventas",
+          "body": "Sigue tu actividad comercial y los siguientes pasos en un solo lugar.",
+          "icon": "nav.dashboard"
+        },
+        {
+          "title": "Clientes y leads",
+          "body": "Haz seguimiento de leads y clientes con los que trabajas.",
+          "icon": "sales.leads"
+        },
+        {
+          "title": "Enlaces de venta personales",
+          "body": "Comparte productos aprobados con enlaces de referidos personales.",
+          "icon": "sales.referral"
+        },
+        {
+          "title": "Catálogo de productos",
+          "body": "Consulta los productos que estás autorizado a representar.",
+          "icon": "product.generic"
+        },
+        {
+          "title": "Materiales de marketing",
+          "body": "Usa imágenes y recursos de venta aprobados.",
+          "icon": "comm.marketing"
+        },
+        {
+          "title": "Sales Academy y certificación",
+          "body": "Completa la formación y certificación requeridas.",
+          "icon": "comm.academy"
+        },
+        {
+          "title": "Comisiones y resultados",
+          "body": "Revisa el estado de comisión y el historial de ventas.",
+          "icon": "sales.finance"
+        },
+        {
+          "title": "Soporte y comunicación",
+          "body": "Recibe orientación a través de los canales de soporte de Aipify.",
+          "icon": "comm.support"
+        }
+      ]
     },
     "journey": {
-      "title": "De la solicitud a tu primera venta",
+      "title": "De la solicitud a la primera venta",
       "steps": [
         {
           "title": "Solicita gratis",
-          "description": "Envía tu solicitud con los datos del negocio. No hay cuota de registro."
+          "description": "Envía tu solicitud.",
+          "icon": "nav.approvals"
         },
         {
-          "title": "Revisión y formación",
-          "description": "Aipify revisa tu solicitud y comienza la formación de ventas requerida."
+          "title": "Aprende con Aipify",
+          "description": "Completa la formación comercial necesaria.",
+          "icon": "comm.academy"
         },
         {
           "title": "Obtén la aprobación",
-          "description": "Completa la certificación y recibe derechos de venta cuando seas aprobado."
+          "description": "Cumple los requisitos de certificación y aprobación.",
+          "icon": "status.verified"
         },
         {
           "title": "Empieza a vender",
-          "description": "Usa tu espacio de vendedor, enlaces personales y materiales aprobados."
+          "description": "Usa tus herramientas de venta y crea tus propias oportunidades.",
+          "icon": "sales.revenue"
         }
       ]
     },
@@ -794,13 +852,13 @@
       ],
       "disclaimer": "Los ingresos no están garantizados. La comisión real depende de las ventas cualificadas y del acuerdo aplicable.",
       "calculator": {
-        "title": "Explora un ejemplo de comisión",
-        "salesLabel": "Ventas cualificadas hipotéticas / mes",
-        "amountLabel": "Comisión hipotética por venta (NOK)",
-        "monthlyTotal": "Total mensual ilustrativo",
-        "annualTotal": "Total anual ilustrativo",
-        "computeHint": "Introduce tus propios números hipotéticos. No se afirma una tarifa por defecto.",
-        "disclaimer": "Este es un cálculo ilustrativo, no una previsión de ingresos. Los ingresos no están garantizados. La comisión real depende de las ventas cualificadas y del acuerdo aplicable."
+        "title": "Explora tus oportunidades",
+        "salesLabel": "Ventas cualificadas por mes",
+        "amountLabel": "Comisión por venta",
+        "monthlyTotal": "Ejemplo mensual",
+        "annualTotal": "Ejemplo anual",
+        "computeHint": "Introduce tus propias cifras.",
+        "disclaimer": "Este es un cálculo ilustrativo con cifras propias, no una previsión de ingresos. La comisión real sigue el acuerdo de vendedor aplicable."
       }
     },
     "requirements": {
@@ -809,15 +867,18 @@
       "cards": [
         {
           "title": "Negocio registrado",
-          "body": "Se requiere una empresa registrada o un autónomo."
+          "body": "Operas a través de un negocio registrado y puedes representar Aipify profesionalmente.",
+          "icon": "product.kompis_business"
         },
         {
-          "title": "Revisión y certificación",
-          "body": "Las solicitudes se revisan. La formación requerida debe completarse antes de conceder derechos de venta."
+          "title": "Aprobación y certificación",
+          "body": "Los derechos de venta requieren formación completada, certificación y aprobación de Aipify.",
+          "icon": "status.verified"
         },
         {
           "title": "Conducta profesional",
-          "body": "Los vendedores siguen el acuerdo de vendedor aplicable y los estándares profesionales."
+          "body": "Cumples los términos de vendedor de Aipify y comunicas los productos con precisión.",
+          "icon": "nav.security"
         }
       ],
       "checklistTitle": "Antes de solicitar",
@@ -914,10 +975,11 @@
       ]
     },
     "finalCta": {
-      "title": "¿Listo para vender productos Aipify?",
-      "subtitle": "Da el primer paso hoy. Ser vendedor es gratis y puedes solicitar aquí.",
+      "title": "Tu próxima oportunidad empieza aquí.",
+      "subtitle": "Únete al programa de vendedores de Aipify. Solicitar es gratis y te damos las herramientas para empezar.",
       "primary": "Hazte vendedor de Aipify",
-      "secondary": "Contactar con soporte"
+      "secondary": "Contáctanos",
+      "brandSignature": "Aipify Works for You."
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
@@ -935,73 +997,79 @@
         "Orientación sobre los productos aprobados del catálogo"
       ]
     },
-    "footerNote": "El programa de vendedores se administra bajo el acuerdo Growth Partners existente cuando es legalmente necesario.",
+    "footerNote": "Aipify Works for You.",
     "benefits": {
       "title": "Todo lo que necesitas para empezar",
       "items": [
         {
-          "icon": "commission",
           "title": "Gana comisión",
-          "body": "Recibe la comisión única acordada por ventas cualificadas de productos aprobados."
+          "body": "Recibe la comisión acordada por ventas cualificadas de productos Aipify.",
+          "icon": "commission"
         },
         {
-          "icon": "academy",
-          "title": "Aprende con Aipify",
-          "body": "Completa la formación de ventas y la certificación requeridas."
+          "title": "Aipify Sales Academy",
+          "body": "Desarrolla conocimiento del producto y completa la formación y certificación necesarias.",
+          "icon": "academy"
         },
         {
-          "icon": "dashboard",
-          "title": "Tu propio panel de vendedor",
-          "body": "Sigue tu actividad de ventas y el estado de la comisión."
+          "title": "Tu panel de vendedor",
+          "body": "Sigue clientes, actividad de ventas, comisiones y resultados.",
+          "icon": "dashboard"
         },
         {
-          "icon": "links",
           "title": "Enlaces de venta personales",
-          "body": "Comparte productos aprobados con clientes potenciales."
+          "body": "Comparte productos aprobados con clientes potenciales mediante tus enlaces personales.",
+          "icon": "links"
         },
         {
-          "icon": "marketing",
-          "title": "Recursos de marketing",
-          "body": "Usa imágenes de producto y textos de venta aprobados."
+          "title": "Materiales de marketing",
+          "body": "Usa imágenes de producto aprobadas, textos comerciales y recursos de venta.",
+          "icon": "marketing"
         },
         {
-          "icon": "support",
-          "title": "Ayuda cuando la necesites",
-          "body": "Recibe orientación a través de los canales de soporte disponibles de Aipify."
+          "title": "Estamos para ayudarte",
+          "body": "Recibe orientación y soporte de Aipify a través de los canales disponibles.",
+          "icon": "support"
         },
         {
-          "icon": "flexible",
-          "title": "Actividad de ventas flexible",
-          "body": "Construye tu actividad de ventas como negocio independiente bajo los términos aplicables."
+          "title": "Oportunidades flexibles",
+          "body": "Desarrolla tu propia actividad comercial como negocio independiente.",
+          "icon": "flexible"
         },
         {
-          "icon": "products",
-          "title": "Productos que ayudan a las empresas",
-          "body": "Presenta soluciones Aipify aprobadas que se adapten a las necesidades de tus clientes."
+          "title": "Productos innovadores",
+          "body": "Representa soluciones digitales diseñadas para ayudar a las empresas a crecer.",
+          "icon": "products"
         }
       ]
     },
     "products": {
       "title": "Productos que puedes representar",
-      "body": "Los vendedores elegibles pueden representar productos Aipify publicados y aprobados para el programa de vendedores. La disponibilidad sigue el catálogo público publicado.",
+      "body": "Como vendedor aprobado de Aipify, recibes acceso a los productos que estás autorizado a representar, junto con información de producto y materiales de venta relevantes.",
       "items": [
         {
           "name": "Buddy Web",
-          "body": "Compañero del sitio web para preguntas de visitantes basadas en conocimiento aprobado de la página.",
-          "href": "/#product"
+          "body": "El asistente del sitio web que ayuda a los visitantes con conocimiento aprobado y asistencia — incluido el cupo gratuito verificado.",
+          "audience": "Empresas que quieren ayudar mejor a los visitantes en su sitio web.",
+          "benefits": "Conocimiento aprobado, asistencia al visitante y uso gratuito verificado.",
+          "cta": "Explorar Buddy Web",
+          "href": "/",
+          "imageKey": "buddy-web"
         },
         {
           "name": "Sales Partner",
-          "body": "Un producto que las empresas pueden licenciar para sus propias redes de vendedores — distinto de convertirse en vendedor de Aipify.",
-          "href": "/sales-partner"
-        },
-        {
-          "name": "Paquetes Aipify",
-          "body": "Explora paquetes de productos públicos publicados y capacidades en la página de precios.",
-          "href": "/#pricing"
+          "body": "La oportunidad de negocio para empresas que quieren crear y gestionar sus propias redes de venta.",
+          "audience": "Empresas que escalan ventas mediante sus propias redes.",
+          "benefits": "Gestiona vendedores, resultados y crecimiento en un programa estructurado.",
+          "cta": "Explorar Sales Partner",
+          "href": "/sales-partner",
+          "imageKey": "sales-partner"
         }
       ],
-      "footnote": "La elegibilidad individual de productos se confirma tras la aprobación. Esta página no inventa ofertas ni precios no publicados."
+      "footnote": "",
+      "audienceLabel": "Para quién",
+      "benefitsLabel": "Beneficios para el cliente",
+      "learnMoreLabel": "Saber más"
     },
     "support": {
       "title": "Te ayudamos a empezar",
