@@ -279,7 +279,16 @@
       "statusInvited": "Запрошений",
       "statusSuspended": "Призупинений",
       "statusInactive": "Неактивний",
-      "statusOther": "Інше"
+      "statusOther": "Інше",
+      "applicationApprove": "Схвалити",
+      "applicationDecline": "Відхилити",
+      "applicationWriterBlocked": "Рішення щодо заявок ще не активовано для цієї організації. Місткість і список і надалі використовують актуальні дані програми.",
+      "applicationApproved": "Заявку схвалено.",
+      "applicationDeclined": "Заявку відхилено.",
+      "applicationCapacityBlocked": "Усі місця продавців зайняті. Звільніть місце або збільште місткість перед схваленням.",
+      "applicationDecideFailed": "Не вдалося оновити цю заявку. Спробуйте ще раз.",
+      "applicationApplicantLabel": "Заявник",
+      "applicationCompanyLabel": "Компанія"
     },
     "marketing": {
       "title": "Маркетинг",

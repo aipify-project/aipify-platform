@@ -1,0 +1,147 @@
+AIPIFY_COMMERCIAL_READINESS_MASTER_V1 — AGENT 2 SELLER LIFECYCLE
+Date: 2026-12-06
+Agent: Agent 2
+Worktree: /Users/veltrix/Development/aipify-commercial-readiness-seller-lifecycle-agent2-20261206
+Branch: agent/commercial-readiness-seller-lifecycle-v1-20261206
+Baseline main: 32d3059ef (PR #919 ancestry)
+Repo: aipify-project/aipify-platform
+Vercel team (required): unonight-platform-s-projects
+Projects: aipify-platform · aipify-platform-iz5z
+Environments: Staging Core auedugihkduoaikfusqe · Production Core qbcqoixhrvhnuwphefvw
+Previous assignment checkpoint: public homepage regression recovery RESULT + PR #918
+
+================================================================================
+ENVIRONMENT CONFIRMATION
+================================================================================
+- Isolated worktree from origin/main — PASS
+- Other agent worktrees not reset/cleaned — PASS
+- No aipify.tech / UnoNight production application code changes — PASS
+- No new product projects / Page Studio / Voice — PASS
+
+================================================================================
+AUDIT SUMMARY (existing implementations preserved)
+================================================================================
+OWN SELLER (Aipify)
+- Public conversion: /growth-partners (+ /sell, /start-selling, /become-a-partner aliases)
+- Platform admin: /platform/sellers/* (partners, products, commissions, settlements, materials, academy, messages)
+- Application form: GrowthPartnerApplicationForm (anti-spam honeypot, draft session, org binding)
+- Distinct from merchant Sales Partner — PASS (route + program isolation)
+
+MERCHANT SALES PARTNER (tenant commercial)
+- APP shell: /app/sales-partner with six owner tabs + seller workspace
+- Recruitment settings/preview UI: /app/sales-partner/settings?tab=recruitment
+- Public join route: /join/sales-partner/[slug] (fail-closed until public Core read exists)
+- Sellers admin: Active / Applications / Invitations / Suspended
+- Sales/commissions/products/settlements under /app/sales-partner/sales
+- Marketing/messages/settings present; writers largely fail-closed behind Agent 4 YES packs
+- Capacity: get_sales_partner_program_license_snapshot + assert_sales_partner_seller_capacity
+  (merchant only; own sellers must not inherit merchant seat limits)
+
+AGENT DEPENDENCIES
+- Agent 1: economic/entitlement/payment — consume, do not duplicate
+- Agent 3: messaging/email events — consume TCM contracts; send remains OFF without YES
+- Agent 4: merchant Core writers / Staging Y1–Y7 applied historically; application decide RPC
+  in candidates; Production writer flags remain OFF in compile defaults
+- Agent 5: locales/global language — seven locales updated for new application strings
+
+================================================================================
+THIS DELIVERY (Agent 2 delta)
+================================================================================
+1) Applications review lifecycle UI
+   - Applications tab lists Core pending applications when
+     list_sales_partner_seller_applications is available (membership fallback otherwise)
+   - Approve / Decline actions with capacity guard and honest blocked notices
+2) Decide API
+   - POST /api/app/sales-partner/sellers/applications/decide
+   - Calls decide_sales_partner_seller_application when SELLER_APPLICATION_WRITES_ACTIVATED
+   - Optional seat activation when SELLER_SEAT_ACTIVATION_ACTIVATED + sellerUserId present
+   - Fail-closed otherwise (no unauthorized live accounts)
+3) Program isolation contract test
+4) Public join page documents missing anon published-read RPC (no invented publish)
+5) Seven locales: en/no/sv/da/pl/uk/es application decision copy
+
+NO SQL apply · NO Stripe · NO env flag flips · NO Production data writes · NO automatic payouts
+
+================================================================================
+ACCEPTANCE MATRIX
+================================================================================
+B1 public recruitment preview/publish/readback + destination
+  CODE: PASS (settings preview UI + publish API exist; public join fail-closed)
+  FUNCTIONAL_OPERATIONAL: BLOCKED
+    - RECRUITMENT_LANDING_WRITES/PUBLISH compile default false (Staging YES required)
+    - No anon-safe Core published-by-slug RPC → /join/[slug] cannot readback published pages
+  Evidence: app/join/sales-partner/[slug]/page.tsx · recruitment settings panel · publish route
+
+B2 application → review → invitation/login → role
+  CODE: PASS (decide API + Applications Approve/Decline UI)
+  FUNCTIONAL_OPERATIONAL: BLOCKED without Staging YES
+    - SELLER_APPLICATION_WRITES_ACTIVATED / SELLER_SEAT_ACTIVATION_ACTIVATED default false
+    - Authenticated Staging actor + owner browser session required
+  Evidence: sellers applications decide route · SalesPartnerSellersAdminPanel
+
+B3 seller receives correct product/material/personal link
+  CODE: PARTIAL (seller products/materials/links panels exist; writers gated)
+  FUNCTIONAL_OPERATIONAL: BLOCKED (shared marketing / sales-link writers OFF; auth E2E)
+
+B4 sale / pending-earned commission / settlement both panels same Core records
+  CODE: PARTIAL (ledger/sales hubs consume Core contracts; Agent 1 economy)
+  FUNCTIONAL_OPERATIONAL: BLOCKED (no authorized test sale this pass; no Stripe YES)
+
+B5 isolation / capacity / duplicate / rejection / permissions
+  CODE: PASS (isolation contract + capacity guards on approve + fail-closed writers)
+  FUNCTIONAL_OPERATIONAL: NOT_RUN (requires Staging fixtures + YES flags)
+
+B6 mobile/desktop + seven locales
+  CODE: PASS (responsive application cards + 7 locale keys added)
+  VISUAL_QA: BLOCKED (no authenticated browser evidence claimed)
+
+B7 owner UnoNight pilot checklist
+  CODE: PASS (checklist below)
+  OWNER_QA: PENDING
+
+================================================================================
+OWNER UNONIGHT PILOT CHECKLIST (APP — no Production application mutation)
+================================================================================
+Keep UnoNight production application untouched. Use Staging first when writers YES.
+
+Merchant Sales Partner (tenant)
+1. Sign in owner → https://app.aipify.ai/app/sales-partner
+2. Settings → Recruitment → configure company identity, logo, localized copy
+   Expected: preview desktop/mobile; Save/Publish show honest blocked title until YES
+3. After Staging YES (RECRUITMENT_LANDING_WRITES + PUBLISH):
+   Publish → note public path /join/{slug}
+4. Open public path → expect published copy (requires Agent 4 public read RPC first)
+5. Sellers → Applications → Approve/Decline
+   Expected without YES: “applicationWriterBlocked”
+   Expected with YES: decision persists; capacity blocks when seats full
+6. Seller login → /login?next=/app/sales-partner
+   Expected: seller workspace (not merchant settings writers)
+7. Seller: products / materials / personal link
+   Expected: published-only materials; no Growth Partners /platform content
+8. Approved test sale (Agent 1 TEST Stripe) → Sales + seller commission/settlement
+   Expected: same Core ledger rows; null ≠ 0; no automatic bank transfer
+
+Aipify own seller journey (distinct)
+1. https://aipify.ai/growth-partners → Seller Program form (#apply)
+2. Platform → /platform/sellers/partners for review (Platform plane)
+3. Do not apply merchant max_active_sellers to own Aipify sellers
+
+================================================================================
+PROTECTED APPROVALS STILL REQUIRED
+================================================================================
+- Staging/Production YES: RECRUITMENT_LANDING_WRITES/PUBLISH, SELLER_APPLICATION_WRITES,
+  SELLER_SEAT_ACTIVATION, sales-link/materials/shared-marketing writers
+- Agent 4: anon-safe get_public_sales_partner_recruitment_landing(slug) (or equivalent)
+- Agent 3: email/notification emission on approve/decline/invite (transport YES separate)
+- Agent 1: authorized test payment / ledger proof
+- Owner YES before any Production pilot writes
+
+================================================================================
+STATUS
+================================================================================
+CODE_LIVE: pending merge/deploy of this PR
+FUNCTIONAL_OPERATIONAL: false (writer gates + public read RPC + auth E2E)
+OWNER_QA: PENDING
+OVERALL_COMPLETE: false
+
+STOP after this consolidated report unless owner authorizes Staging YES / public-read SQL.

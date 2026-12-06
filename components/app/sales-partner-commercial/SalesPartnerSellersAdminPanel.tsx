@@ -14,10 +14,15 @@ type SellerSubTab = "active" | "applications" | "invitations" | "suspended";
 
 type SellerRow = {
   membershipId: string;
+  applicationId?: string | null;
   sellerUserId: string | null;
+  applicantEmail?: string | null;
+  fullName?: string | null;
+  companyName?: string | null;
   role: string;
   status: string;
   updatedAt: string | null;
+  source?: string | null;
 };
 
 type Props = {
@@ -66,6 +71,8 @@ export function SalesPartnerSellersAdminPanel({
   const [rows, setRows] = useState<SellerRow[]>([]);
   const [listLoading, setListLoading] = useState(false);
   const [listNotice, setListNotice] = useState<string | null>(null);
+  const [decisionBusyId, setDecisionBusyId] = useState<string | null>(null);
+  const [decisionNotice, setDecisionNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (!licenseActive) return;
@@ -139,6 +146,71 @@ export function SalesPartnerSellersAdminPanel({
       icon: Ban,
     },
   ];
+
+  async function onApplicationDecision(
+    row: SellerRow,
+    decision: "approved" | "declined",
+  ) {
+    const applicationId = (row.applicationId || row.membershipId || "").trim();
+    if (!applicationId) {
+      setDecisionNotice(labels.sellersApplicationDecideFailed);
+      return;
+    }
+    if (decision === "approved" && atCapacity) {
+      setDecisionNotice(labels.sellersApplicationCapacityBlocked);
+      return;
+    }
+    setDecisionBusyId(applicationId);
+    setDecisionNotice(null);
+    try {
+      const res = await fetch("/api/app/sales-partner/sellers/applications/decide", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          applicationId,
+          decision,
+          confirmation: true,
+          sellerUserId: row.sellerUserId || undefined,
+          idempotencyKey: crypto.randomUUID(),
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        persisted?: boolean;
+        notice?: string;
+        error?: string;
+      } | null;
+      if (
+        res.status === 423 ||
+        data?.notice === "seller_application_writer_not_activated" ||
+        data?.error === "seller_application_writer_not_activated"
+      ) {
+        setDecisionNotice(labels.sellersApplicationWriterBlocked);
+        return;
+      }
+      if (res.status === 409 || data?.error === "capacity_reached") {
+        setDecisionNotice(labels.sellersApplicationCapacityBlocked);
+        return;
+      }
+      if (data?.ok && data?.persisted) {
+        setDecisionNotice(
+          decision === "approved"
+            ? labels.sellersApplicationApproved
+            : labels.sellersApplicationDeclined,
+        );
+        setRows((prev) =>
+          prev.filter((r) => (r.applicationId || r.membershipId) !== applicationId),
+        );
+        return;
+      }
+      setDecisionNotice(labels.sellersApplicationDecideFailed);
+    } catch {
+      setDecisionNotice(labels.retry);
+    } finally {
+      setDecisionBusyId(null);
+    }
+  }
 
   async function onInviteSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -337,20 +409,62 @@ export function SalesPartnerSellersAdminPanel({
           {tab === "applications" ? (
             <>
               <p className="text-sm font-semibold">{labels.sellersTabApplications}</p>
+              {decisionNotice ? (
+                <p className="text-sm text-[color:var(--aipify-text-secondary)]">{decisionNotice}</p>
+              ) : null}
               {rows.length === 0 && !listLoading ? (
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                   {labels.sellersApplicationsEmpty}
                 </p>
               ) : (
                 <ul className="space-y-2">
-                  {rows.map((row) => (
-                    <li
-                      key={row.membershipId}
-                      className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
-                    >
-                      {row.sellerUserId ?? row.membershipId}
-                    </li>
-                  ))}
+                  {rows.map((row) => {
+                    const applicationId = row.applicationId || row.membershipId;
+                    const busy = decisionBusyId === applicationId;
+                    const displayName =
+                      row.fullName?.trim() ||
+                      row.applicantEmail?.trim() ||
+                      row.sellerUserId ||
+                      applicationId;
+                    return (
+                      <li
+                        key={applicationId}
+                        className="flex flex-col gap-3 rounded-xl border border-[color:var(--aipify-border)] px-3 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="min-w-0 space-y-1">
+                          <p className="font-medium">{displayName}</p>
+                          {row.applicantEmail ? (
+                            <p className="text-[color:var(--aipify-text-secondary)]">
+                              {labels.sellersApplicationApplicantLabel}: {row.applicantEmail}
+                            </p>
+                          ) : null}
+                          {row.companyName ? (
+                            <p className="text-[color:var(--aipify-text-secondary)]">
+                              {labels.sellersApplicationCompanyLabel}: {row.companyName}
+                            </p>
+                          ) : null}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            disabled={busy || atCapacity}
+                            onClick={() => void onApplicationDecision(row, "approved")}
+                            className="inline-flex min-h-10 items-center rounded-xl bg-[#7950DF] px-3 text-sm font-semibold text-white disabled:opacity-50"
+                          >
+                            {labels.sellersApplicationApprove}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void onApplicationDecision(row, "declined")}
+                            className="inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-semibold text-[color:var(--aipify-text-primary)] disabled:opacity-50"
+                          >
+                            {labels.sellersApplicationDecline}
+                          </button>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </>

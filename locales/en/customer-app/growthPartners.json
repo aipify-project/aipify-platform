@@ -782,7 +782,16 @@
       "statusInvited": "Invited",
       "statusSuspended": "Suspended",
       "statusInactive": "Inactive",
-      "statusOther": "Other"
+      "statusOther": "Other",
+      "applicationApprove": "Approve",
+      "applicationDecline": "Decline",
+      "applicationWriterBlocked": "Application decisions are not activated for this organization yet. Capacity and roster still use live program records.",
+      "applicationApproved": "Application approved.",
+      "applicationDeclined": "Application declined.",
+      "applicationCapacityBlocked": "All seller seats are in use. Free a seat or upgrade capacity before approving.",
+      "applicationDecideFailed": "Could not update this application. Try again.",
+      "applicationApplicantLabel": "Applicant",
+      "applicationCompanyLabel": "Company"
     },
     "messages": {
       "newCta": "New message",

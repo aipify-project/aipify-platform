@@ -266,7 +266,16 @@
       "statusInvited": "Invitado",
       "statusSuspended": "Suspendido",
       "statusInactive": "Inactivo",
-      "statusOther": "Otro"
+      "statusOther": "Otro",
+      "applicationApprove": "Aprobar",
+      "applicationDecline": "Rechazar",
+      "applicationWriterBlocked": "Las decisiones de solicitud aún no están activadas para esta organización. La capacidad y la lista siguen usando datos del programa en vivo.",
+      "applicationApproved": "Solicitud aprobada.",
+      "applicationDeclined": "Solicitud rechazada.",
+      "applicationCapacityBlocked": "Todos los puestos de vendedor están en uso. Libera un puesto o aumenta la capacidad antes de aprobar.",
+      "applicationDecideFailed": "No se pudo actualizar esta solicitud. Inténtalo de nuevo.",
+      "applicationApplicantLabel": "Solicitante",
+      "applicationCompanyLabel": "Empresa"
     },
     "marketing": {
       "title": "Marketing",

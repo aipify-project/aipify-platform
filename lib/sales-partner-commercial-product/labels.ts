@@ -167,6 +167,15 @@ export type SalesPartnerCommercialLabels = {
   sellersTabInvitations: string;
   sellersTabSuspended: string;
   sellersApplicationsEmpty: string;
+  sellersApplicationApprove: string;
+  sellersApplicationDecline: string;
+  sellersApplicationWriterBlocked: string;
+  sellersApplicationApproved: string;
+  sellersApplicationDeclined: string;
+  sellersApplicationCapacityBlocked: string;
+  sellersApplicationDecideFailed: string;
+  sellersApplicationApplicantLabel: string;
+  sellersApplicationCompanyLabel: string;
   sellersSuspendedEmpty: string;
   marketingTitle: string;
   marketingSubtitle: string;
@@ -970,6 +979,15 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersTabInvitations: t(`${NS}.sellers.tabInvitations`),
     sellersTabSuspended: t(`${NS}.sellers.tabSuspended`),
     sellersApplicationsEmpty: t(`${NS}.sellers.applicationsEmpty`),
+    sellersApplicationApprove: t(`${NS}.sellers.applicationApprove`),
+    sellersApplicationDecline: t(`${NS}.sellers.applicationDecline`),
+    sellersApplicationWriterBlocked: t(`${NS}.sellers.applicationWriterBlocked`),
+    sellersApplicationApproved: t(`${NS}.sellers.applicationApproved`),
+    sellersApplicationDeclined: t(`${NS}.sellers.applicationDeclined`),
+    sellersApplicationCapacityBlocked: t(`${NS}.sellers.applicationCapacityBlocked`),
+    sellersApplicationDecideFailed: t(`${NS}.sellers.applicationDecideFailed`),
+    sellersApplicationApplicantLabel: t(`${NS}.sellers.applicationApplicantLabel`),
+    sellersApplicationCompanyLabel: t(`${NS}.sellers.applicationCompanyLabel`),
     sellersSuspendedEmpty: t(`${NS}.sellers.suspendedEmpty`),
     marketingTitle: t(`${NS}.marketing.title`),
     marketingSubtitle: t(`${NS}.marketing.subtitle`),

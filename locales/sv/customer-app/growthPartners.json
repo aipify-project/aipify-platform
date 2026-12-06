@@ -783,7 +783,16 @@
       "statusInvited": "Inbjuden",
       "statusSuspended": "Avstängd",
       "statusInactive": "Inaktiv",
-      "statusOther": "Övrigt"
+      "statusOther": "Övrigt",
+      "applicationApprove": "Godkänn",
+      "applicationDecline": "Avslå",
+      "applicationWriterBlocked": "Ansökningsbeslut är inte aktiverade för den här organisationen ännu. Kapacitet och lista använder fortfarande live programdata.",
+      "applicationApproved": "Ansökan godkänd.",
+      "applicationDeclined": "Ansökan avslagen.",
+      "applicationCapacityBlocked": "Alla säljarplatser används. Frigör en plats eller uppgradera kapaciteten innan godkännande.",
+      "applicationDecideFailed": "Kunde inte uppdatera den här ansökan. Försök igen.",
+      "applicationApplicantLabel": "Sökande",
+      "applicationCompanyLabel": "Företag"
     },
     "marketing": {
       "title": "Marknadsföring",
