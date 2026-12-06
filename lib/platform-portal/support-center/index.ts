@@ -15,4 +15,5 @@ export * from "./persist-ops";
 export * from "./email-notify-contract";
 export * from "./guest-reply-token";
 export * from "./email-transport";
+export * from "./reply-email-dispatch";
 export * from "./v2";

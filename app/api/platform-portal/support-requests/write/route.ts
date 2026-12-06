@@ -87,6 +87,9 @@ export async function POST(request: NextRequest) {
     }
 
     if (body.action === "send_public_reply") {
+      // Recipient is resolved server-side (explicit body email only if already
+      // verified on the ticket). Never invent addresses. Email delivery stays
+      // fail-closed until SUPPORT_EMAIL_* owner YES.
       const result = await sendPublicSupportReply({
         ticketId,
         body: String(body.body ?? ""),
@@ -99,6 +102,13 @@ export async function POST(request: NextRequest) {
           typeof body.signatureText === "string" ? body.signatureText : null,
         idempotencyKey:
           typeof body.idempotencyKey === "string" ? body.idempotencyKey : null,
+        ticketNumber:
+          typeof body.ticketNumber === "string" ? body.ticketNumber : null,
+        recipientEmail:
+          typeof body.recipientEmail === "string" ? body.recipientEmail : null,
+        recipientName:
+          typeof body.recipientName === "string" ? body.recipientName : null,
+        includeGuestReplyToken: body.includeGuestReplyToken === true,
         rpc: supabase,
       });
       if (!result.ok) {

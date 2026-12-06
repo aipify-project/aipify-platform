@@ -1,0 +1,112 @@
+AIPIFY SUPPORT — P0 CUSTOMER EMAIL DELIVERY DIAGNOSIS V1
+Date: 2026-12-06
+Agent: 3 (commercial readiness / marketing-learning-email)
+Scope: Administrator ticket reply submitted · Customer email delivery FAIL
+Constraint: No unauthorized SQL · no real email sends · no Production protected writes
+
+================================================================================
+OWNER-VERIFIED SYMPTOMS
+================================================================================
+- Public contact form submission: PASS
+- Platform ticket creation: PASS
+- Administrator ticket reply: submitted (inbox path)
+- Customer email delivery: FAIL
+
+================================================================================
+TRANSPORT ARCHITECTURE (existing — not rebuilt)
+================================================================================
+Intake (working — do not rebuild):
+  Public contact → Platform ticket create (already PASS)
+
+Admin public reply path:
+  POST /api/platform-portal/support-requests/write action=send_public_reply
+  → sendPublicSupportReply() (write-ops.ts)
+  → Core RPC platform_support_send_public_reply (inbox_persisted)
+  → resolveSupportReplyRecipientEmail() (reply-email-dispatch.ts)
+  → dispatchSupportReplyCustomerEmail()
+  → sendSupportTransactionalEmail() (email-transport.ts) → Resend
+
+Email Studio:
+  Commercial readiness matrix (Sales Partner templates) is a SEPARATE surface.
+  Support transport deliberately does NOT fall back to Email Studio / CSP Resend key
+  (email-transport.ts resolveSupportProviderApiKey fail-closed).
+
+================================================================================
+ROOT CAUSE (CODE + GATES — verified without sending)
+================================================================================
+1) PRIMARY — feature gates OFF (fail-closed by design)
+   SUPPORT_EMAIL_TRANSPORT_ENABLED = false (lib/support-intake/types.ts)
+   SUPPORT_EMAIL_DELIVERY_LIVE = false (email-notify-contract.ts)
+   SUPPORT_EMAIL_SEND_CONFIGURED = false (channel-status.ts)
+   Observed dispatch result with valid recipient:
+     deliveryStatus=blocked_gate_off · emailStatus=not_sent
+   Diagnosis helper:
+     rootCauses includes SUPPORT_EMAIL_TRANSPORT_ENABLED_or_DELIVERY_LIVE_off
+   Approval pack already documents required YES:
+     docs/platform/SUPPORT_NOTIFY_EMAIL_EXACT_APPROVAL_PACK_V2.md
+     YES ACTIVATE SUPPORT_EMAIL_TRANSPORT_ENABLED + SUPPORT_EMAIL_DELIVERY_LIVE
+
+2) SECONDARY — recipient resolution soft-depends on Core read model
+   Order: explicit email → get_platform_support_ticket_reply_recipient RPC →
+   ticket_item.contact_email|guest_email|requester_email|email|submitter_email
+   If RPC missing and ticket read model omits guest contact → recipient_unresolved
+   → emailStatus=not_attempted · deliveryStatus=inbox_only
+   Inbox still PASS; customer email FAIL honestly.
+
+3) PROVIDER CONFIG (after gates ON)
+   Required dedicated env (never Email Studio key reuse):
+     SUPPORT_EMAIL_PROVIDER_API_KEY
+     SUPPORT_EMAIL_FROM_ADDRESS (@aipify.ai)
+   Missing → blocked_unconfigured (not_sent)
+
+4) INBOUND EMAIL REPLIES / GUEST REPLY-BACK
+   Token helpers exist: guest-reply-token.ts → /support/guest-reply/{token}
+   No app/support/guest-reply route found in this worktree — inbound guest portal
+   page is not yet mounted. Inbound association for guest secure-link replies
+   remains BLOCKED until route + token store RPC + owner YES.
+   Certified Sales Partner inbound webhook is a different product path
+   (/api/certified-sales-partner/email/inbound) — must not be reused for Support.
+
+5) LANGUAGE / APPROVED TEMPLATES
+   SUPPORT_EMAIL_TEMPLATE_KEYS includes public-reply-to-customer (+ 6 others).
+   Platform reply templates: reply-templates.ts + template-locale-selection.ts
+   (recipient locale → en → first active). Composer templates are inbox body;
+   transactional subject lines are English Support defaults until localized
+   email templates are activated with the transport YES.
+
+6) DUPLICATE PROTECTION
+   Idempotency-Key header on Resend send (idempotencyKey /
+   support-public-reply:{ticketId}:{messageId}).
+   Core send RPC also accepts p_idempotency_key.
+   Signature attach replaces rather than duplicates (signature.ts).
+
+================================================================================
+EVENT DISPATCH STATUS
+================================================================================
+| Step                         | Status                                      |
+|------------------------------|---------------------------------------------|
+| Inbox persist after admin reply | PASS (owner verified / Core applied)     |
+| Recipient resolution         | CODE ready; may FAIL if contact missing     |
+| Feature gates                | FAIL (off) — intentional protected boundary |
+| Provider delivery            | NOT_RUN (gates off; no real send)           |
+| Delivery status honesty      | PASS (blocked_gate_off / not_sent)          |
+| Email Studio reuse           | Correctly forbidden                         |
+| Inbound guest reply portal   | BLOCKED (route missing)                     |
+| Template locale picker       | PASS (unit contract)                        |
+| Duplicate / idempotency      | CODE ready                                  |
+
+================================================================================
+PROTECTED APPROVAL BOUNDARY (STOP)
+================================================================================
+Cannot complete customer email delivery without owner YES:
+  YES ACTIVATE SUPPORT_EMAIL_TRANSPORT_ENABLED + SUPPORT_EMAIL_DELIVERY_LIVE
+  after provider/domain/rate-limit/idempotency/reply-token verified on Staging,
+  then separate Production YES. No Production test sends without named ticket list.
+
+Also required for full two-way:
+  Guest reply page + token persistence RPC (separate candidate / YES)
+  Dedicated SUPPORT_EMAIL_PROVIDER_API_KEY + SUPPORT_EMAIL_FROM_ADDRESS on env
+
+No SQL applied. No real email sent in this diagnosis.
+
+END

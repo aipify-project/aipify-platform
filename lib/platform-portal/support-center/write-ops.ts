@@ -45,6 +45,10 @@ export type SupportWriteResult =
       direction?: string;
       from?: string;
       to?: string;
+      /** Customer email attempt after inbox persist — never invents provider success. */
+      emailStatus?: string;
+      emailReason?: string;
+      emailProviderMessageId?: string | null;
     }
   | { ok: false; live: false; code: SupportWriteDenialCode; message: string };
 
@@ -236,7 +240,8 @@ export async function postExternalReply(input: {
 /**
  * Persists a public reply into the customer-visible APP thread.
  * Fail-closed with core_not_applied until platform_support_send_public_reply is applied.
- * Never claims email was sent.
+ * Then attempts customer email via fail-closed transport (gates default OFF).
+ * Never claims email was sent unless the provider accepts the message.
  */
 export async function sendPublicSupportReply(input: {
   ticketId: string;
@@ -247,6 +252,11 @@ export async function sendPublicSupportReply(input: {
   includeSignature: boolean;
   signatureText?: string | null;
   idempotencyKey?: string | null;
+  /** Server-resolved recipient only — never trust browser-only invent. */
+  recipientEmail?: string | null;
+  recipientName?: string | null;
+  ticketNumber?: string | null;
+  includeGuestReplyToken?: boolean;
   rpc?: RpcClient;
 }): Promise<SupportWriteResult> {
   const gated = ensureWriteGates();
@@ -287,15 +297,49 @@ export async function sendPublicSupportReply(input: {
   if (!row || row.ok !== true || typeof row.id !== "string") {
     return deny("unknown", "Send-svar-RPC returnerte ugyldig svar.");
   }
+
+  const inboxStatus =
+    typeof row.delivery_status === "string" ? row.delivery_status : "inbox_persisted";
+
+  const { resolveSupportReplyRecipientEmail, dispatchSupportReplyCustomerEmail } =
+    await import("./reply-email-dispatch");
+
+  const recipient = await resolveSupportReplyRecipientEmail({
+    ticketId: input.ticketId,
+    explicitEmail: input.recipientEmail,
+    rpc: input.rpc,
+  });
+
+  const emailDispatch = await dispatchSupportReplyCustomerEmail({
+    ticketId: input.ticketId,
+    ticketNumber:
+      (typeof input.ticketNumber === "string" && input.ticketNumber.trim()) ||
+      (typeof row.ticket_number === "string" ? row.ticket_number : input.ticketId.slice(0, 8)),
+    messageId: row.id,
+    replyBody: bodyWithOptionalSignature,
+    recipientEmail: recipient.email,
+    recipientName: input.recipientName ?? null,
+    includeGuestReplyToken: input.includeGuestReplyToken ?? Boolean(recipient.email),
+    idempotencyKey: input.idempotencyKey ?? `support-public-reply:${input.ticketId}:${row.id}`,
+  });
+
+  // Prefer honest email delivery status when an attempt was made; otherwise inbox.
+  const deliveryStatus =
+    emailDispatch.attempted && emailDispatch.deliveryStatus !== "inbox_only"
+      ? emailDispatch.deliveryStatus === "sent" || emailDispatch.deliveryStatus === "queued"
+        ? emailDispatch.deliveryStatus
+        : inboxStatus
+      : inboxStatus;
+
   return {
     ok: true,
     live: true,
     id: row.id,
     direction: typeof row.direction === "string" ? row.direction : "outbound",
-    deliveryStatus:
-      typeof row.delivery_status === "string"
-        ? row.delivery_status
-        : "inbox_persisted",
+    deliveryStatus,
+    emailStatus: emailDispatch.emailStatus,
+    emailReason: `${recipient.source}:${emailDispatch.reason}`,
+    emailProviderMessageId: emailDispatch.providerMessageId,
   };
 }
 

@@ -81,4 +81,7 @@ export function listSupportChannelActivations(): SupportChannelActivation[] {
 }
 
 /** Outbound email reply transport — separate owner gate (Resend/DNS/secrets). */
-export const SUPPORT_EMAIL_SEND_CONFIGURED = false as const;
+export const SUPPORT_EMAIL_SEND_CONFIGURED = (() => {
+  const value = process.env.SUPPORT_EMAIL_SEND_CONFIGURED?.trim().toLowerCase();
+  return value === "1" || value === "true" || value === "yes";
+})();

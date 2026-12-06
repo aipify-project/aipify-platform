@@ -59,8 +59,11 @@ export type SupportIntakeResult =
       message: string;
     };
 
-/** Outbound/inbound email transport — separate owner gate. */
-export const SUPPORT_EMAIL_TRANSPORT_ENABLED = false as const;
+/** Outbound/inbound email transport — separate owner gate (env YES; default OFF). */
+export const SUPPORT_EMAIL_TRANSPORT_ENABLED = (() => {
+  const value = process.env.SUPPORT_EMAIL_TRANSPORT_ENABLED?.trim().toLowerCase();
+  return value === "1" || value === "true" || value === "yes";
+})();
 
 /**
  * Unified Platform intake write RPCs (web / partner / guest).
