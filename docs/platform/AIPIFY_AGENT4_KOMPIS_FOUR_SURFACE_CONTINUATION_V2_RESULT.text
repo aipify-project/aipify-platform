@@ -147,16 +147,17 @@ Targeted tests: 10/10 PASS (functional-final-correction-v3, platform-admin-answe
 Public browser POST-FIX: record after Production deploy (launcher fixed + open/ask/follow-up). Do not treat curl as browser PASS.
 Signed-in Platform/APP: OWNER retest required — no fabricated sessions.
 
-V3 release (fill on merge):
-PR: (open)
-MERGE:
-Production aipify-platform:
-Production aipify-platform-iz5z:
+V3 release:
+PR: https://github.com/aipify-project/aipify-platform/pull/937
+MERGE SHA: 291c13fb552d7e85584f0ba71526a7c6e51a4d10
+Production aipify-platform: dpl_7Lffe6e8Gt47t5Zxzn34FpXyUVtx FAILURE
+Production aipify-platform-iz5z: dpl_8kmngBay4bcqZDpT3P8t8GBm8YvS FAILURE
+Hotfix: invalid customer-app split "commercialPackages" → use "settings" (follow-up PR)
 
 V3 FLAGS
-CODE_LIVE=pending_merge
-FUNCTIONAL_OPERATIONAL=partial (code corrections shipped; public FAB + short-circuits; signed-in OWNER retest open)
-OWNER_QA=OWNER_QA_FAIL_PARTIAL (failed until owner retests A–C; public D pending post-deploy browser; seller E NOT_RUN)
+CODE_LIVE=false (merge on main but Production deploy FAILED — aliases still prior LIVE)
+FUNCTIONAL_OPERATIONAL=partial
+OWNER_QA=OWNER_QA_FAIL_PARTIAL
 OVERALL_COMPLETE=false
 
 OWNER RETEST (exact)
