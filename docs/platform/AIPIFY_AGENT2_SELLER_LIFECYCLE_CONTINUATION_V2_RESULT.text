@@ -56,7 +56,7 @@ Rollback SQL:
 Verify SQL:
   https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
 PR: https://github.com/aipify-project/aipify-platform/pull/933
-PR / deploy IDs: filled after merge LIVE.
+PR / deploy IDs: #933 merged acfa3d938 · Production SUCCESS both projects (see CODE_LIVE STAMP).
 
 ================================================================================
 ACCEPTANCE MATRIX (CONTINUATION)
@@ -96,7 +96,7 @@ B7 UnoNight pilot checklist
 ================================================================================
 STATUS FLAGS (SEPARATE)
 ================================================================================
-CODE_LIVE: pending merge/deploy of this continuation PR (ordinary code)
+CODE_LIVE: true (PR #933 · main acfa3d938 · both Production projects SUCCESS)
 STAGING_FUNCTIONAL_PASS: false (SQL not applied; flags not set)
 FUNCTIONAL_OPERATIONAL: false
 OWNER_QA: PENDING
@@ -121,3 +121,19 @@ Unresolved dependencies (do not block this pack):
 - Owner browser QA (B6)
 
 END OF RESULT.
+
+================================================================================
+CODE_LIVE STAMP
+================================================================================
+MERGED: PR #933 → main acfa3d93883277dc3b87cd9579e0669c543d34c0
+GitHub statuses: Vercel – aipify-platform SUCCESS · Vercel – aipify-platform-iz5z SUCCESS
+Production deploy URLs:
+  https://vercel.com/unonight-platform-s-projects/aipify-platform/898e2tb59t88LXt8aCa8eDdBB3gY
+  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/9kyYi3NNAaJQH7gh3UyzwQYMpijz
+GitHub deployment ids: 8327950098 (aipify-platform) · 8327955947 (aipify-platform-iz5z)
+CODE_LIVE: true (ordinary code path LIVE on both Production projects)
+STAGING_FUNCTIONAL_PASS: false
+FUNCTIONAL_OPERATIONAL: false
+OWNER_QA: PENDING
+OVERALL_COMPLETE: false
+SQL EXECUTED: false — awaiting exact Staging YES token
