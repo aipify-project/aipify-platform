@@ -1,0 +1,154 @@
+AIPIFY_COMMERCIAL_READINESS_MASTER_V1 — AGENT 4 RESULT
+Kompis/Buddy four-surface operational
+Date: 2026-12-06
+Agent: 4
+Repo: aipify-project/aipify-platform
+Worktree: wt-agent4-kompis-four-surface-operational-20261206
+Branch: agent4/kompis-four-surface-operational-20261206
+Baseline main at start: 32d3059ef
+Vercel team: unonight-platform-s-projects
+Projects verified LIVE: aipify-platform + aipify-platform-iz5z
+
+────────────────────────────────────────
+SHOPIFY CHECKPOINT (BEFORE THIS ASSIGNMENT)
+────────────────────────────────────────
+SAFE CHECKPOINT documented:
+  docs/platform/AIPIFY_SHOPIFY_E2E_SAFE_CHECKPOINT_BEFORE_KOMPIS_FOUR_SURFACE.text
+Prior Shopify E2E RESULT remains on main; no Shopify submission / live merchant
+install / Unonight / Stripe / vault delete in this assignment.
+
+────────────────────────────────────────
+ARCHITECTURE TRACE (FOUR SURFACES)
+────────────────────────────────────────
+Shared Core mount: PlatformKompisAssistantMount → PlatformKompisAssistantShell
+API: POST /api/platform-kompis/ask
+Access: resolvePlatformKompisAskAccess (server-derived workspace; client hint advisory)
+
+| Surface | Layout mount | Workspace | Auth |
+|---------|--------------|-----------|------|
+| Platform Admin | app/platform/layout.tsx | platform / support | platform_admins + MFA edge (except excluded ask) |
+| Customer APP | app/app/layout.tsx | app | ready org context |
+| Seller panel | app/partners/layout.tsx | growth_partner OR merchant_sales_partner | partners portal access; source-bound |
+| Public aipify.ai | (marketing)+(kompis-sales) layouts via PublicAipifyKompisMount | public | anonymous public_aipify audience |
+
+Isolation: growth ↔ merchant never crossed; public never escalates; APP org from request context; Platform aggregates only for operators.
+Original Website Kompis Public Chain / Kompis Bedrift: NOT modified in this assignment.
+
+────────────────────────────────────────
+CODE SHIPPED (THIS ASSIGNMENT)
+────────────────────────────────────────
+PR #921 MERGED — fix(auth): exclude /api/platform-kompis from /api/platform-* edge guard
+  LIVE Production both projects: 24fd22f11aae (then superseded by later main)
+PR #926 MERGED — fix(kompis): public catalog answers; reject {placeholder} APP templates
+  LIVE Production both projects: b4bc440464bf (success 2026-12-06T14:36Z)
+
+Touched contracts:
+  lib/auth/platform-privileged-request.ts (+ tests)
+  lib/platform-kompis/ask.ts
+  lib/platform-kompis/answer-sanitize.ts
+  lib/platform-kompis/public-catalog-answers.ts (+ tests)
+  Shopify checkpoint RESULT (docs)
+
+NO SQL · NO Stripe · NO secrets · NO Website Kompis Public Chain files · NO Unonight
+
+────────────────────────────────────────
+FUNCTIONAL MATRIX (D1–D7)
+────────────────────────────────────────
+D1 four surfaces open + real allowed questions
+  PUBLIC: PASS (LIVE probes below)
+  PLATFORM / APP / SELLER signed-in asks: NOT_RUN (no authorized browser session in agent)
+  CODE mounts present: PASS (unit platform-kompis.test five workspace mounts)
+
+D2 auth + isolation
+  PUBLIC anonymous ask HTTP 200: PASS
+  PLATFORM anonymous ask HTTP 401 unauthorized: PASS
+  APP anonymous ask HTTP 401: PASS
+  Seller growth↔merchant source binding: CODE_PASS (resolve-ask-access) · OWNER_E2E NOT_RUN
+  Public no private access: PASS (no org id; catalog-only commercial path)
+
+D3 seven locales / labels / suggestions
+  Public suggestions unit: PASS (prior + public-suggestions.test)
+  Catalog answers localized NO/SV/DA + EN fallback for pl/uk/es: PARTIAL (EN fallback for pl/uk/es body)
+  Selected-locale drawer E2E all seven: OWNER_QA NOT_RUN
+
+D4 copy / new chat / retry / feedback / support
+  APP feedback path: CODE reuses /api/aipify/companion/answer-feedback (prior Agent 2)
+  Platform feedback: /api/platform-kompis/answer-feedback (platform/support only)
+  Seller/public feedback: UNAVAILABLE_HONEST — no parallel table; UI shows unavailable when persistence denied
+  Support handoff editable draft: CODE_FIXED prior Agent 2 · OWNER_E2E NOT_RUN
+  Copy/retry/new chat: CODE present in shell · OWNER_QA NOT_RUN
+
+D5 public homepage / sales / legal regression + customer chain
+  Public ask unblocked without touching frozen Website Kompis chain: PASS (diff scope)
+  Full homepage visual regression: VISUAL_QA_BLOCKED (no owner browser session)
+  Customer-install API/widget/runtime: UNCHANGED by this assignment
+
+D6 mobile/desktop owner signed-in QA checklist
+  OWNER_QA_PENDING — exact steps below
+
+D7 no false operational claims
+  PASS for this report: signed-in surfaces not claimed operational; public catalog marks plans as planned / checkout not live
+
+────────────────────────────────────────
+LIVE PUBLIC ASK EVIDENCE (b4bc440464bf)
+────────────────────────────────────────
+1) EN free plan @ aipify.ai → ok=true confidence=high source=kompis-web-sales-catalog
+   Free 150 total · Standard 2500/mo 599 NOK · Pro 10000/mo 1199 NOK · checkout not live
+2) EN become Aipify Seller @ www.aipify.ai → ok=true moderate · /aipify-seller guidance
+3) NO “Hva koster Kompis Web?” → ok=true high · Kompis Web planned prices (NO copy)
+4) Platform workspace anonymous → 401 unauthorized
+
+Pre-fix (24fd22f only): free-plan incorrectly returned APP subscription template with {planLabel} — FIXED in #926.
+
+────────────────────────────────────────
+FLAGS
+────────────────────────────────────────
+CODE_LIVE=true (PRs #921 #926 on Production aipify-platform + iz5z @ b4bc440464bf)
+FUNCTIONAL_OPERATIONAL=partial (public catalog PASS; authenticated surfaces OWNER_E2E)
+OWNER_QA=OWNER_QA_PENDING
+OVERALL_COMPLETE=false
+ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
+KEC_PUBLICATION_DEPENDENCY=Agent 5 (broader FAQ/articles beyond catalog short-circuits)
+APP_PLATFORM_PRIOR_FIXES=Agent 2 V3 RESULT still OWNER_E2E_REQUIRED
+
+────────────────────────────────────────
+OWNER SIGNED-IN QA CHECKLIST (EXACT)
+────────────────────────────────────────
+Platform (platform_admin, AAL2):
+  URL https://app.aipify.ai/platform
+  Ask EN: “Where do I open customer agreements and licenses?”
+  Expect: Sales and finance → Customer agreements; Modules → License registry + nav actions
+  Feedback thumbs; Start New Chat; locale NO↔EN with drawer open
+
+APP (customer owner/admin, ready org — non-Unonight):
+  URL https://app.aipify.ai/app
+  Ask NO: “Hvilke produkter kan jeg bruke?”
+  Expect: owned vs available from Core — not technicalFailure / not invented names
+  Feedback via companion path; support handoff editable draft, no auto-submit
+
+Seller (/partners — growth OR merchant as applicable):
+  URL https://app.aipify.ai/partners
+  Ask about product links / commission / settlement guidance
+  Expect: program-scoped answers only; no cross growth↔merchant; no Platform admin corpus
+  Feedback may show unavailable (honest) until Agent 2/5 seller feedback contract exists
+
+Public (anonymous):
+  URL https://aipify.ai and /kompis-web /aipify-seller
+  Confirm widget mounts; free/pricing/seller chips; Start New Chat
+  Desktop + mobile viewport
+
+────────────────────────────────────────
+BLOCKERS / DEPENDENCIES
+────────────────────────────────────────
+- Agent 5: published audience-specific FAQ/articles for deeper retrieval beyond catalog short-circuits
+- Agent 1: economic contracts already consumed via Kompis Web sales catalog truth
+- Agent 2: seller lifecycle UI / seller feedback authorized contract if required beyond unavailable
+- Signed-in browser sessions unavailable to Agent 4 → OWNER_QA required for D1/D2/D4/D6 authenticated
+
+────────────────────────────────────────
+PROTECTED APPROVALS
+────────────────────────────────────────
+None requested. No SQL / Stripe / email send / vault / production data writes.
+
+END OF RESULT.
+STOP.
