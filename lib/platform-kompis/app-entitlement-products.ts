@@ -137,7 +137,9 @@ export async function buildAppEntitlementProductsAnswer(input: {
     const [billingRaw, modulesRaw, licenseRaw] = await Promise.all([
       getCustomerBillingCenter(supabase).catch(() => null),
       getCustomerModulesCenter(supabase).catch(() => null),
-      supabase.rpc("get_customer_license_center").then((r) => r.data).catch(() => null),
+      Promise.resolve(supabase.rpc("get_customer_license_center"))
+        .then((r) => (r && typeof r === "object" && "data" in r ? (r as { data: unknown }).data : null))
+        .catch(() => null),
     ]);
 
     const billingFailed = billingRaw === null;
