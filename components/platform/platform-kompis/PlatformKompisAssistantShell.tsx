@@ -311,10 +311,14 @@ export function PlatformKompisAssistantShell({
           setErrorKind(null);
         }
       } catch (err) {
+        // Superseded asks (new send / unmount) also abort — only surface cancel for the active controller.
+        const isCurrent = abortRef.current === controller;
         if (err instanceof DOMException && err.name === "AbortError") {
-          setError(labels.cancelled);
-          setErrorKind("technical");
-        } else {
+          if (isCurrent) {
+            setError(labels.cancelled);
+            setErrorKind("technical");
+          }
+        } else if (isCurrent) {
           setError(labels.technicalFailure);
           setErrorKind("technical");
         }
@@ -789,24 +793,50 @@ export function PlatformKompisAssistantShell({
         )
       : null;
 
-  return (
-    <>
-      <button
-        type="button"
-        className={
-          compact
+  const floatingPublicLauncher = workspace === "public" && !compact;
+  const launcherButton = (
+    <button
+      type="button"
+      className={
+        floatingPublicLauncher
+          ? "relative flex h-14 w-14 items-center justify-center rounded-full border border-aipify-border bg-white text-slate-800 shadow-lg transition hover:border-violet-300 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2"
+          : compact
             ? "inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#E8E4F2] bg-white text-[#64748B] transition hover:border-[#7C3AED]/35 hover:text-[#7C3AED] sm:h-12 sm:min-w-12"
             : "inline-flex min-h-11 items-center gap-2 rounded-xl border border-aipify-border bg-white px-3 py-2 text-sm font-medium text-slate-800 transition hover:border-violet-300 hover:bg-violet-50"
-        }
-        aria-expanded={open}
-        aria-controls={titleId}
-        aria-label={open ? labels.close : labels.open}
-        title={open ? labels.close : labels.open}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <AipifyCompanionLauncherIcon size={compact ? 22 : 22} withRing={false} title="" ariaLabel="" />
-        {compact ? null : <span>{open ? labels.close : labels.open}</span>}
-      </button>
+      }
+      aria-expanded={open}
+      aria-controls={titleId}
+      aria-label={open ? labels.close : labels.open}
+      title={open ? labels.close : labels.open}
+      onClick={() => setOpen((value) => !value)}
+    >
+      <AipifyCompanionLauncherIcon
+        size={floatingPublicLauncher ? 40 : 22}
+        withRing={floatingPublicLauncher}
+        title=""
+        ariaLabel=""
+      />
+      {compact || floatingPublicLauncher ? null : (
+        <span>{open ? labels.close : labels.open}</span>
+      )}
+    </button>
+  );
+
+  return (
+    <>
+      {floatingPublicLauncher && hydrated
+        ? createPortal(
+            <div
+              className="pointer-events-none fixed bottom-4 right-4 z-[70] pb-[env(safe-area-inset-bottom)] pr-[env(safe-area-inset-right)] sm:bottom-6 sm:right-6"
+              data-aipify-public-kompis-launcher="true"
+            >
+              <div className="pointer-events-auto">{launcherButton}</div>
+            </div>,
+            document.body,
+          )
+        : floatingPublicLauncher
+          ? null
+          : launcherButton}
       {panel}
     </>
   );

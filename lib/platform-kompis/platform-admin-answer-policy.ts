@@ -72,6 +72,15 @@ export function detectPlatformAdminGuidanceIntent(message: string): PlatformAdmi
   ) {
     return "customer_agreements_licenses";
   }
+  // Inventory-style: "which agreements do we have with our customers?"
+  if (
+    /\b(hvilke|which|what|vilka|hvilke|jakie|які|qué)\b.+\b(avtal\w*|agreements?|abonnement|subscriptions?|kundeavtal\w*)\b/i.test(
+      q,
+    ) &&
+    /\b(kunde\w*|customer\w*|klient\w*|client\w*|tenant\w*)\b/i.test(q)
+  ) {
+    return "customer_agreements_licenses";
+  }
   if (
     /\b(where|hvor|gdzie|де|var|dónde)\b.+\b(agreements?|licenses?|lisens\w*|kundeavtal\w*|abonnement)\b/i.test(
       q,
@@ -150,43 +159,43 @@ const TEAM_ROLES_COPY: Record<string, GuidanceCopy> = {
 const AGREEMENTS_LICENSES_COPY: Record<string, GuidanceCopy> = {
   en: {
     answer:
-      "You can find customer agreements under Sales and finance → Customer agreements.\n\nTo manage licenses, go to Modules → License registry.",
+      "Live customer agreements are listed under Sales and finance → Customer agreements — open that panel for the authorized inventory. I do not invent agreement rows in chat.\n\nTo manage licenses, go to Modules → License registry.",
     sourceLabel: "Customer agreements",
     href: "/platform/subscriptions",
   },
   no: {
     answer:
-      "Du finner kundeavtaler under Salg og økonomi → Kundeavtaler.\n\nFor å administrere lisenser, gå til Moduler → Lisensregister.",
+      "Aktive kundeavtaler ligger under Salg og økonomi → Kundeavtaler — åpne den flaten for den autoriserte oversikten. Jeg lager ikke avtalerader i chatten.\n\nFor å administrere lisenser, gå til Moduler → Lisensregister.",
     sourceLabel: "Kundeavtaler",
     href: "/platform/subscriptions",
   },
   sv: {
     answer:
-      "Du hittar kundavtal under Försäljning och ekonomi → Kundavtal.\n\nFör att hantera licenser, gå till Moduler → Licensregister.",
+      "Aktuella kundavtal finns under Försäljning och ekonomi → Kundavtal — öppna den ytan för den behöriga översikten. Jag hittar inte på avtalsrader i chatten.\n\nFör att hantera licenser, gå till Moduler → Licensregister.",
     sourceLabel: "Kundavtal",
     href: "/platform/subscriptions",
   },
   da: {
     answer:
-      "Du finder kundeaftaler under Salg og økonomi → Kundeaftaler.\n\nFor at administrere licenser, gå til Moduler → Licensregister.",
+      "Aktive kundeaftaler findes under Salg og økonomi → Kundeaftaler — åbn den flade for den autoriserede oversigt. Jeg opfinder ikke aftalerækker i chatten.\n\nFor at administrere licenser, gå til Moduler → Licensregister.",
     sourceLabel: "Kundeaftaler",
     href: "/platform/subscriptions",
   },
   pl: {
     answer:
-      "Umowy klientów znajdziesz w Sprzedaż i finanse → Umowy klientów.\n\nAby zarządzać licencjami, przejdź do Moduły → Rejestr licencji.",
+      "Aktualne umowy klientów są w Sprzedaż i finanse → Umowy klientów — otwórz ten panel, aby zobaczyć autoryzowany wykaz. Nie wymyślam wierszy umów na czacie.\n\nAby zarządzać licencjami, przejdź do Moduły → Rejestr licencji.",
     sourceLabel: "Umowy klientów",
     href: "/platform/subscriptions",
   },
   uk: {
     answer:
-      "Угоди клієнтів можна знайти в Продажі та фінанси → Угоди клієнтів.\n\nЩоб керувати ліцензіями, перейдіть до Модулі → Реєстр ліцензій.",
+      "Актуальні угоди клієнтів — у Продажі та фінанси → Угоди клієнтів. Відкрийте цю панель для авторизованого переліку; я не вигадую рядки угод у чаті.\n\nЩоб керувати ліцензіями, перейдіть до Модулі → Реєстр ліцензій.",
     sourceLabel: "Угоди клієнтів",
     href: "/platform/subscriptions",
   },
   es: {
     answer:
-      "Puedes encontrar los acuerdos de clientes en Ventas y finanzas → Acuerdos de clientes.\n\nPara gestionar licencias, ve a Módulos → Registro de licencias.",
+      "Los acuerdos de clientes en vivo están en Ventas y finanzas → Acuerdos de clientes — abre ese panel para el inventario autorizado. No invento filas de acuerdos en el chat.\n\nPara gestionar licencias, ve a Módulos → Registro de licencias.",
     sourceLabel: "Acuerdos de clientes",
     href: "/platform/subscriptions",
   },
@@ -243,19 +252,19 @@ function formatAgreementsLicensesAnswer(
   const { salesFinance, agreements, modules, licenses } = labels;
   switch (locale) {
     case "no":
-      return `Du finner kundeavtaler under ${salesFinance} → ${agreements}.\n\nFor å administrere lisenser, gå til ${modules} → ${licenses}.`;
+      return `Aktive kundeavtaler ligger under ${salesFinance} → ${agreements} — åpne den flaten for den autoriserte oversikten. Jeg lager ikke avtalerader i chatten.\n\nFor å administrere lisenser, gå til ${modules} → ${licenses}.`;
     case "sv":
-      return `Du hittar kundavtal under ${salesFinance} → ${agreements}.\n\nFör att hantera licenser, gå till ${modules} → ${licenses}.`;
+      return `Aktuella kundavtal finns under ${salesFinance} → ${agreements} — öppna den ytan för den behöriga översikten. Jag hittar inte på avtalsrader i chatten.\n\nFör att hantera licenser, gå till ${modules} → ${licenses}.`;
     case "da":
-      return `Du finder kundeaftaler under ${salesFinance} → ${agreements}.\n\nFor at administrere licenser, gå til ${modules} → ${licenses}.`;
+      return `Aktive kundeaftaler findes under ${salesFinance} → ${agreements} — åbn den flade for den autoriserede oversigt. Jeg opfinder ikke aftalerækker i chatten.\n\nFor at administrere licenser, gå til ${modules} → ${licenses}.`;
     case "pl":
-      return `Umowy klientów znajdziesz w ${salesFinance} → ${agreements}.\n\nAby zarządzać licencjami, przejdź do ${modules} → ${licenses}.`;
+      return `Aktualne umowy klientów są w ${salesFinance} → ${agreements} — otwórz ten panel, aby zobaczyć autoryzowany wykaz. Nie wymyślam wierszy umów na czacie.\n\nAby zarządzać licencjami, przejdź do ${modules} → ${licenses}.`;
     case "uk":
-      return `Угоди клієнтів можна знайти в ${salesFinance} → ${agreements}.\n\nЩоб керувати ліцензіями, перейдіть до ${modules} → ${licenses}.`;
+      return `Актуальні угоди клієнтів — у ${salesFinance} → ${agreements}. Відкрийте цю панель для авторизованого переліку; я не вигадую рядки угод у чаті.\n\nЩоб керувати ліцензіями, перейдіть до ${modules} → ${licenses}.`;
     case "es":
-      return `Puedes encontrar los acuerdos de clientes en ${salesFinance} → ${agreements}.\n\nPara gestionar licencias, ve a ${modules} → ${licenses}.`;
+      return `Los acuerdos de clientes en vivo están en ${salesFinance} → ${agreements} — abre ese panel para el inventario autorizado. No invento filas de acuerdos en el chat.\n\nPara gestionar licencias, ve a ${modules} → ${licenses}.`;
     default:
-      return `You can find customer agreements under ${salesFinance} → ${agreements}.\n\nTo manage licenses, go to ${modules} → ${licenses}.`;
+      return `Live customer agreements are listed under ${salesFinance} → ${agreements} — open that panel for the authorized inventory. I do not invent agreement rows in chat.\n\nTo manage licenses, go to ${modules} → ${licenses}.`;
   }
 }
 

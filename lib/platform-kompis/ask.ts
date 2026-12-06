@@ -35,7 +35,9 @@ import {
 } from "@/lib/kompis-navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  buildAppDesignPackActivationAnswer,
   buildAppEntitlementProductsAnswer,
+  isAppDesignPackActivationQuery,
   isAppEntitlementProductsQuery,
 } from "./app-entitlement-products";
 import { containsUnresolvedTemplatePlaceholders } from "./answer-sanitize";
@@ -393,6 +395,39 @@ export async function askPlatformKompis(
         }),
       };
     }
+  }
+
+  if (input.scope.workspace === "app" && isAppDesignPackActivationQuery(message)) {
+    const designPack = buildAppDesignPackActivationAnswer({ t: input.t });
+    return {
+      ok: true,
+      answer: sanitizeKompisAnswerText(designPack.answer),
+      sources: [
+        {
+          id: "app-design-pack-activation",
+          label: input.t("platform.platformKompis.assistant.appProductsSourceLabel"),
+          kind: "entitlement",
+          href: undefined,
+        },
+      ],
+      actions: resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: designPack.actionKeys,
+      }),
+      pageContext: toSafePageContextPayload(pageContext),
+      modelRoute,
+      confidence: designPack.confidence,
+      usedTool: false,
+      faqEvidenceCount: 0,
+      videoRecommendations: attachKompisKnowledgeVideosToAsk({
+        scope: input.scope,
+        videos: input.knowledgeVideos ?? [],
+        allowedProductRefs: input.allowedProductRefs,
+        allowedPanelRefs: input.allowedPanelRefs,
+      }),
+    };
   }
 
   if (input.scope.workspace === "app" && isAppEntitlementProductsQuery(message)) {
