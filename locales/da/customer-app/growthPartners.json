@@ -824,7 +824,7 @@
       "bannerUploadHint": "Træk og slip eller vælg filer. Originaler bevares; format valideres før publicering.",
       "bannerCreatePackage": "Opret bannerpakke",
       "bannerWritesBlocked": "Upload og publicering af bannere er lukket, indtil Core-writers er aktiveret.",
-      "bannerFormatReadyNote": "Formatklar betyder publiceret og størrelsesvalideret til en placering — ikke annoncegodkendelse eller automatisk posting.",
+      "bannerFormatReadyNote": "Valgte kanaler begrænser anbefalede formater. Formatklar betyder størrelsesvalideret til download/deling — ikke automatisk posting eller annoncegodkendelse.",
       "bannerEmptyCampaigns": "Ingen bannerpakker endnu.",
       "bannerProgramKind": "Program",
       "materialsPreview": "Forhåndsvis",

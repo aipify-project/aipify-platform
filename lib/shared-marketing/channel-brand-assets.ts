@@ -22,5 +22,5 @@ export const SHARED_MARKETING_CHANNEL_BRAND_SRC: Record<SharedMarketingChannelKe
 export const SHARED_MARKETING_CHANNEL_ASSET_GAP = {
   status: "TEMPORARY_FALLBACK" as const,
   note:
-    "Official Meta/TikTok/X/LinkedIn/Pinterest/Snapchat/YouTube brand kits require trademark clearance. Website uses Aipify globe. Replace files when owner supplies authorized assets.",
+    "Geometric channel marks replace letter placeholders for recognition. Official Meta/TikTok/X/LinkedIn/Pinterest/Snapchat/YouTube brand kits still require trademark clearance. Website uses Aipify globe. Replace files when owner supplies authorized assets. Format selection is not automatic posting or ad-network approval.",
 } as const;

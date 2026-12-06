@@ -10492,7 +10492,7 @@
         "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
         "bannerCreatePackage": "Створити пакет банерів",
         "bannerWritesBlocked": "Завантаження та публікація банерів закриті, доки не активовано Core writers.",
-        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerFormatReadyNote": "Вибрані канали звужують рекомендовані формати. Готовність формату означає перевірений розмір для завантаження/спільного доступу — не автоматичну публікацію чи схвалення реклами.",
         "bannerEmptyCampaigns": "Ще немає пакетів банерів.",
         "bannerProgramKind": "Програма"
       }

@@ -307,7 +307,7 @@
       "bannerUploadHint": "Arrastra o elige archivos. Se conservan los originales; el formato se valida antes de publicar.",
       "bannerCreatePackage": "Crear paquete de banners",
       "bannerWritesBlocked": "La carga y publicación de banners permanecen cerradas hasta activar los writers de Core.",
-      "bannerFormatReadyNote": "Listo de formato significa publicado y validado por tamaño — no aprobación publicitaria ni publicación automática.",
+      "bannerFormatReadyNote": "Los canales seleccionados acotan los formatos recomendados. Listo de formato significa tamaño validado para descarga/compartir — no publicación automática ni aprobación publicitaria.",
       "bannerEmptyCampaigns": "Aún no hay paquetes de banners.",
       "bannerProgramKind": "Programa"
     },

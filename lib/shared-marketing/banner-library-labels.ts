@@ -32,7 +32,7 @@ export function buildPlatformBannerLibraryLabels(t: Translator): SharedMarketing
     ),
     formatReadyNote: pick(
       "bannerFormatReadyNote",
-      "Format-ready means published and size-validated — not ad-network approval.",
+      "Selected channels narrow recommended formats. Format-ready means size-validated for download/share — not automatic posting or ad-network approval.",
     ),
     emptyCampaigns: pick("bannerEmptyCampaigns", "No banner packages yet."),
     programKindLabel: pick("bannerProgramKind", "Program"),

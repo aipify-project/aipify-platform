@@ -10250,7 +10250,7 @@
         "bannerUploadHint": "Opplasting er stengt til Core-writers og lagring er aktivert.",
         "bannerCreatePackage": "Opprett bannerpakke",
         "bannerWritesBlocked": "Opplasting og publisering av bannere er stengt til Core-writers er aktivert.",
-        "bannerFormatReadyNote": "Formatklar betyr publisert og størrelsesvalidert — ikke annonsegodkjenning.",
+        "bannerFormatReadyNote": "Valgte kanaler begrenser anbefalte formater. Formatklar betyr størrelsesvalidert for nedlasting/deling — ikke automatisk posting eller annonsegodkjenning.",
         "bannerEmptyCampaigns": "Ingen bannerpakker ennå.",
         "bannerProgramKind": "Program"
       }

@@ -10495,7 +10495,7 @@
         "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
         "bannerCreatePackage": "Create banner package",
         "bannerWritesBlocked": "Banner upload and publish stay closed until Core writers are activated.",
-        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerFormatReadyNote": "Selected channels narrow recommended formats. Format-ready means size-validated for download/share — not automatic posting or ad-network approval.",
         "bannerEmptyCampaigns": "No banner packages yet.",
         "bannerProgramKind": "Program"
       }

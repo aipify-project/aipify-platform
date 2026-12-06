@@ -10492,7 +10492,7 @@
         "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
         "bannerCreatePackage": "Skapa bannerpaket",
         "bannerWritesBlocked": "Uppladdning och publicering av banners är stängd tills Core-writers är aktiverade.",
-        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerFormatReadyNote": "Valda kanaler begränsar rekommenderade format. Formatredo betyder storleksvaliderad för nedladdning/delning — inte automatisk publicering eller annonsgodkännande.",
         "bannerEmptyCampaigns": "Inga bannerpaket ännu.",
         "bannerProgramKind": "Program"
       }

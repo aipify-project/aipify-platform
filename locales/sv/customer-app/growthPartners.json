@@ -824,7 +824,7 @@
       "bannerUploadHint": "Dra och släpp eller välj filer. Originalen behålls; format valideras före publicering.",
       "bannerCreatePackage": "Skapa bannerpaket",
       "bannerWritesBlocked": "Uppladdning och publicering av banners är stängd tills Core-writers är aktiverade.",
-      "bannerFormatReadyNote": "Formatredo betyder publicerad och storleksvaliderad för en placering — inte annonsgodkännande eller automatisk publicering.",
+      "bannerFormatReadyNote": "Valda kanaler begränsar rekommenderade format. Formatredo betyder storleksvaliderad för nedladdning/delning — inte automatisk publicering eller annonsgodkännande.",
       "bannerEmptyCampaigns": "Inga bannerpaket ännu.",
       "bannerProgramKind": "Program",
       "materialsPreview": "Förhandsgranska",

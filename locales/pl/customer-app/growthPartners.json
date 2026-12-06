@@ -320,7 +320,7 @@
       "bannerUploadHint": "Przeciągnij i upuść lub wybierz pliki. Oryginały są zachowane; format jest walidowany przed publikacją.",
       "bannerCreatePackage": "Utwórz pakiet bannerów",
       "bannerWritesBlocked": "Przesyłanie i publikacja bannerów są zamknięte do aktywacji zapisów Core.",
-      "bannerFormatReadyNote": "Gotowość formatu oznacza opublikowany i zweryfikowany rozmiar — nie zatwierdzenie reklam ani automatyczne publikowanie.",
+      "bannerFormatReadyNote": "Wybrane kanały zawężają zalecane formaty. Gotowość formatu oznacza zweryfikowany rozmiar do pobrania/udostępnienia — nie automatyczne publikowanie ani zatwierdzenie reklam.",
       "bannerEmptyCampaigns": "Brak pakietów bannerów.",
       "bannerProgramKind": "Program",
       "materialsPreview": "Podgląd",

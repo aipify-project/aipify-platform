@@ -1,0 +1,104 @@
+AIPIFY_COMMERCIAL_READINESS_MASTER_V1 — AGENT 3 RESULT
+Marketing / learning / email communication
+Date: 2026-12-06
+Repo: aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/aipify-commercial-readiness-marketing-learning-email-v1-agent3
+Branch: agent/commercial-readiness-marketing-learning-email-v1-20261206
+Baseline: origin/main @ 6c9a1973d
+PR: https://github.com/aipify-project/aipify-platform/pull/928
+Head commit (post-merge main): see PR head
+CODE_LIVE: PENDING Vercel Preview checks on PR #928
+Vercel team: unonight-platform-s-projects · projects aipify-platform + aipify-platform-iz5z
+Environments: Staging Core auedugihkduoaikfusqe · Production Core qbcqoixhrvhnuwphefvw
+Previous assignment checkpoint: Public page polish CTA LIVE (PR #922 / #927 · dpl_31J3NBRdaQZskvYZ98xopSkVB86T)
+
+================================================================================
+ENVIRONMENT
+================================================================================
+- Isolated worktree from current main — PASS
+- Other agent worktrees not reset/cleaned — PASS
+- No aipify.tech / UnoNight production app code — PASS
+- No SQL apply · no Stripe · no real email send · no secret exposure — PASS
+
+================================================================================
+THIS DELIVERY (Agent 3 delta)
+================================================================================
+1) Channel cards (Scope 1)
+   - Replaced letter-placeholder SVGs with recognizable geometric channel marks
+     (Facebook, Instagram, TikTok, X, LinkedIn, Pinterest, Snapchat, YouTube, Website)
+   - Compact tiles, single visible name label, green #16A34A selected outline, aria-label
+   - CspSocialPlatformPicker now reuses the same shared marks (no lucide letter-style stand-ins)
+   - Explicit copy: format-ready ≠ automatic posting / ad-network approval (7 locales)
+   - Selected channels narrow recommended format tiles in banner library panel
+
+2) Banner / material writers (Scope 2–3)
+   - Existing SharedMarketingBannerLibraryPanel + private storage contracts preserved
+   - SHARED_MARKETING_WRITES/PUBLISH/STORAGE remain fail-closed (compile default false)
+   - Upload/publish/withdraw E2E remains BLOCKED without owner YES
+   - SQL candidate (unchanged, not applied):
+     supabase/migrations/candidates/20261204190000_shared_marketing_publish_storage_rpcs_v1.sql
+   - No mock upload invented
+
+3) Email Studio matrix (Scope 4)
+   - New contract: lib/email-studio/commercial-readiness-event-matrix.ts (+ test)
+   - Maps brief events → existing templates / ownership / send gates
+   - product_publication: missing template (blocked, not invented)
+   - purchase receipts: Stripe-owned (blocked_external_owner — no duplicate receipts)
+   - Prior partner_application_approved test-send YES is evidence for that event only
+   - No external email send executed in this assignment
+
+4) Messages / notifications (Scope 5)
+   - Reused existing shared-marketing publication notification / Presence adapters
+   - No cross-program writer changes; no duplicate delivery paths added
+
+5) Learning
+   - Merchant learning authoring / seller read remains on existing Sales Partner marketing/learning
+     surfaces and Academy separation (academy_completed unsupported_without_academy_contract)
+   - Aipify Academy exam/certification unchanged
+   - Seller-facing view ownership stays with Agent 2; Agent 5 knowledge not auto-wired
+
+================================================================================
+ACCEPTANCE MATRIX
+================================================================================
+C1 banner create→publish→seller view→withdraw
+  CODE: PASS (UI + contracts)
+  FUNCTIONAL_OPERATIONAL: BLOCKED (SHARED_MARKETING_* gates + publish/storage YES)
+
+C2 product/locale/channel + invalid file + unauthorized
+  CODE: PASS (channel-formats validation + format filter by channel)
+  FUNCTIONAL_OPERATIONAL: BLOCKED without storage YES / Staging actors
+
+C3 merchant learning authoring + seller reading; Academy unchanged
+  CODE: PASS (existing surfaces; Academy template excluded for merchant program)
+  FUNCTIONAL_OPERATIONAL: BLOCKED / NOT_RUN (needs authorized Staging actors + Agent 2)
+
+C4 email event/template/recipient/locale/transport matrix
+  CODE: PASS (matrix module + template library)
+  FUNCTIONAL_OPERATIONAL: BLOCKED (fail_closed_until_yes / missing producer / Stripe external)
+  Evidence: commercial-readiness-event-matrix.test.ts PASS
+
+C5 messages/notifications no duplicate delivery
+  CODE: PASS (no new parallel writers)
+  FUNCTIONAL_OPERATIONAL: NOT_RUN (signed-in browser required)
+
+C6 original social assets, typography, 7 locales, responsive
+  CODE: PASS (marks + compact tiles + locale note strings)
+  OWNER_VISUAL_QA: PENDING
+
+C7 Aipify + UnoNight pilot distribution
+  FUNCTIONAL_OPERATIONAL: BLOCKED (coordinate Agent 2; no Production fixtures)
+
+================================================================================
+GATES
+================================================================================
+CODE_LIVE: PENDING (this PR)
+FUNCTIONAL_OPERATIONAL: NO (writers/storage/email send gated)
+OWNER_QA: PENDING
+OVERALL_COMPLETE: NO — honest checkpoint; operational completion requires protected YES packs
+
+PROTECTED APPROVALS STILL REQUIRED
+1) Shared marketing publish/storage SQL + SHARED_MARKETING_* flags (Staging then Production)
+2) Real email transport sends beyond prior single approved test event
+3) Authenticated Staging/Production pilot actor sessions for C1/C3/C7
+
+END
