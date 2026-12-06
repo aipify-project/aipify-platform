@@ -40,7 +40,7 @@ export default function GrowthPartnerJourney({ journey }: Props) {
                   {index + 1}
                 </span>
                 <span className="mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
-                  <AipifyIcon icon={icon} size={22} />
+                  <AipifyIcon icon={icon} size={24} />
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-aipify-text">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-aipify-text-secondary">{step.description}</p>

@@ -40,7 +40,7 @@ export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }
               {keyPoints.map((point) => (
                 <li key={point.text} className="flex gap-3">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-emerald-50 text-emerald-700">
-                    <AipifyIcon icon={CHECK} size={15} />
+                    <AipifyIcon icon={CHECK} size={16} />
                   </span>
                   <span className="text-base leading-relaxed text-[#4a5163]">{point.text}</span>
                 </li>

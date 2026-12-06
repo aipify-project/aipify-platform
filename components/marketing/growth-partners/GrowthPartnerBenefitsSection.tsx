@@ -44,7 +44,7 @@ export default function GrowthPartnerBenefitsSection({ benefits }: Props) {
                 className="flex h-full min-h-[200px] flex-col gap-3 rounded-2xl border border-aipify-border bg-white p-5 shadow-sm"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
-                  <AipifyIcon icon={icon} size={22} />
+                  <AipifyIcon icon={icon} size={24} />
                 </span>
                 <h3 className="text-base font-semibold tracking-tight text-aipify-text">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-aipify-text-secondary">{item.body}</p>

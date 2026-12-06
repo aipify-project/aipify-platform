@@ -37,7 +37,7 @@ export default function GrowthPartnerCommissionSection({ commission, locale }: P
                 {rules.map((rule) => (
                   <li key={rule} className="flex gap-3 text-sm leading-relaxed text-aipify-text-secondary sm:text-base">
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-emerald-50 text-emerald-700">
-                      <AipifyIcon icon={CHECK} size={14} />
+                      <AipifyIcon icon={CHECK} size={16} />
                     </span>
                     <span>{rule}</span>
                   </li>
