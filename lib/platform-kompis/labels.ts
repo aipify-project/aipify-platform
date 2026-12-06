@@ -16,6 +16,7 @@ export type PlatformKompisAssistantLabels = {
   placeholder: string;
   send: string;
   newConversation: string;
+  startNewChat: string;
   pageContext: string;
   loading: string;
   errorTitle: string;
@@ -72,8 +73,16 @@ export type PlatformKompisAssistantLabels = {
   suggestionAppBilling: string;
   suggestionAppTeam: string;
   suggestionAppSalesPartner: string;
+  suggestionAppSalesPartnerStart: string;
+  suggestionAppSalesPartnerRecruit: string;
+  suggestionAppSalesPartnerCommissions: string;
+  suggestionAppSalesPartnerResults: string;
   suggestionPlatformSellers: string;
   suggestionPlatformOperations: string;
+  suggestionPlatformOrgManage: string;
+  suggestionPlatformOrgSubscriptions: string;
+  suggestionPlatformOrgLicenses: string;
+  suggestionPlatformOrgActivity: string;
   insufficientEvidence: string;
   technicalFailure: string;
   openSupport: string;
@@ -141,6 +150,7 @@ export function buildPlatformKompisAssistantLabels(
     placeholder: t(`${p}.placeholder`),
     send: t(`${p}.send`),
     newConversation: t(`${p}.newConversation`),
+    startNewChat: t(`${p}.startNewChat`),
     pageContext: t(`${p}.pageContext`),
     loading: t(`${p}.loading`),
     errorTitle: t(`${p}.errorTitle`),
@@ -196,8 +206,16 @@ export function buildPlatformKompisAssistantLabels(
     suggestionAppBilling: t(`${p}.suggestionAppBilling`),
     suggestionAppTeam: t(`${p}.suggestionAppTeam`),
     suggestionAppSalesPartner: t(`${p}.suggestionAppSalesPartner`),
+    suggestionAppSalesPartnerStart: t(`${p}.suggestionAppSalesPartnerStart`),
+    suggestionAppSalesPartnerRecruit: t(`${p}.suggestionAppSalesPartnerRecruit`),
+    suggestionAppSalesPartnerCommissions: t(`${p}.suggestionAppSalesPartnerCommissions`),
+    suggestionAppSalesPartnerResults: t(`${p}.suggestionAppSalesPartnerResults`),
     suggestionPlatformSellers: t(`${p}.suggestionPlatformSellers`),
     suggestionPlatformOperations: t(`${p}.suggestionPlatformOperations`),
+    suggestionPlatformOrgManage: t(`${p}.suggestionPlatformOrgManage`),
+    suggestionPlatformOrgSubscriptions: t(`${p}.suggestionPlatformOrgSubscriptions`),
+    suggestionPlatformOrgLicenses: t(`${p}.suggestionPlatformOrgLicenses`),
+    suggestionPlatformOrgActivity: t(`${p}.suggestionPlatformOrgActivity`),
     insufficientEvidence: t(`${p}.insufficientEvidence`),
     technicalFailure: t(`${p}.technicalFailure`),
     openSupport: t(`${p}.openSupport`),

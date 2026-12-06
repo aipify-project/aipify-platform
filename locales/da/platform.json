@@ -10052,8 +10052,8 @@
       "suggestionPublicContact": "Hvordan kontakter jeg Aipify?",
       "welcomeTitleApp": "Hej, jeg hedder {name}!",
       "welcomeBodyApp": "Jeg er her for at hjælpe dig med denne side, dine produkter og næste skridt.",
-      "welcomeTitlePlatform": "Hej, jeg er Platform-{name}.",
-      "welcomeBodyPlatform": "Jeg hjælper med autoriserede administrationsopgaver på denne side.",
+      "welcomeTitlePlatform": "Hej, jeg hedder {name}!",
+      "welcomeBodyPlatform": "Jeg er her for at hjælpe dig med denne side og næste administrative skridt.",
       "welcomeSuggestionsHintApp": "Prøv et spørgsmål om denne side, dine produkter eller næste skridt.",
       "suggestionAppWhatCanIDo": "Hvad kan jeg gøre her?",
       "suggestionAppProducts": "Hvilke produkter kan jeg bruge?",
@@ -10071,7 +10071,16 @@
       "copyQuestion": "Kopiér spørgsmål",
       "questionCopied": "Spørgsmål kopieret",
       "mascotAlt": "Velkommen fra {name}",
-      "feedbackUnavailableApp": "Lagring af feedback er endnu ikke tilgængelig. Kopiering virker stadig."
+      "feedbackUnavailableApp": "Lagring af feedback er endnu ikke tilgængelig. Kopiering virker stadig.",
+      "startNewChat": "Start ny chat",
+      "suggestionPlatformOrgManage": "Hvordan administrerer jeg kundeorganisationer?",
+      "suggestionPlatformOrgSubscriptions": "Hvor kan jeg se kundeabonnementer?",
+      "suggestionPlatformOrgLicenses": "Hvordan administrerer jeg kundelicenser?",
+      "suggestionPlatformOrgActivity": "Hvordan gennemgår jeg kundeaktivitet?",
+      "suggestionAppSalesPartnerStart": "Hvordan kommer jeg i gang med Sales Partner?",
+      "suggestionAppSalesPartnerRecruit": "Hvordan rekrutterer jeg sælgere?",
+      "suggestionAppSalesPartnerCommissions": "Hvordan administrerer jeg provisioner?",
+      "suggestionAppSalesPartnerResults": "Hvor finder jeg mine salgsresultater?"
     },
     "hub": {
       "title": "Platform {name}",

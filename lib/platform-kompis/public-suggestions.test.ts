@@ -20,8 +20,16 @@ const labels = {
   suggestionAppBilling: "How do I manage subscription and payment details?",
   suggestionAppTeam: "How do I invite teammates and manage roles?",
   suggestionAppSalesPartner: "Where do I see sellers, commissions, and results?",
+  suggestionAppSalesPartnerStart: "How do I get started with Sales Partner?",
+  suggestionAppSalesPartnerRecruit: "How do I recruit sellers?",
+  suggestionAppSalesPartnerCommissions: "How do I manage commissions?",
+  suggestionAppSalesPartnerResults: "Where do I find my sales results?",
   suggestionPlatformSellers: "How do I review seller status and qualification?",
   suggestionPlatformOperations: "Where do I see measured health and deployment evidence?",
+  suggestionPlatformOrgManage: "How do I manage customer organizations?",
+  suggestionPlatformOrgSubscriptions: "Where can I see customer subscriptions?",
+  suggestionPlatformOrgLicenses: "How do I manage customer licenses?",
+  suggestionPlatformOrgActivity: "How do I review customer activity?",
 };
 
 const publicQs = buildPlatformKompisSuggestedQuestions(
@@ -47,6 +55,24 @@ const platformQs = buildPlatformKompisSuggestedQuestions(
   "platform",
 );
 assert.ok(platformQs.some((q) => q.id === "page"));
+assert.ok(platformQs.length >= 3);
+
+const orgQs = buildPlatformKompisSuggestedQuestions(
+  {
+    pageId: "organizations",
+    pathname: "/platform/organizations",
+    moduleId: "organizations",
+    surface: "platform",
+    titleKey: null,
+  },
+  labels,
+  "platform",
+);
+assert.equal(orgQs.length, 4);
+assert.deepEqual(
+  orgQs.map((q) => q.id),
+  ["org-manage", "org-subscriptions", "org-licenses", "org-activity"],
+);
 
 const appOverviewQs = buildPlatformKompisSuggestedQuestions(
   {
@@ -59,7 +85,7 @@ const appOverviewQs = buildPlatformKompisSuggestedQuestions(
   labels,
   "app",
 );
-assert.ok(appOverviewQs.length >= 4);
+assert.equal(appOverviewQs.length, 4);
 assert.ok(appOverviewQs.some((q) => q.id === "products"));
 assert.ok(appOverviewQs.every((q) => !/installations|Platform role/i.test(q.prompt)));
 
@@ -76,6 +102,23 @@ const appBillingQs = buildPlatformKompisSuggestedQuestions(
 );
 assert.equal(appBillingQs[0]?.id, "billing");
 
+const appSalesQs = buildPlatformKompisSuggestedQuestions(
+  {
+    pageId: "sales_partner",
+    pathname: "/app/sales-partner",
+    moduleId: "sales_partner",
+    surface: "sales_partner",
+    titleKey: null,
+  },
+  labels,
+  "app",
+);
+assert.equal(appSalesQs.length, 4);
+assert.deepEqual(
+  appSalesQs.map((q) => q.id),
+  ["sales-start", "sales-recruit", "sales-commissions", "sales-results"],
+);
+
 const sellersQs = buildPlatformKompisSuggestedQuestions(
   {
     pageId: "sellers",
@@ -88,5 +131,6 @@ const sellersQs = buildPlatformKompisSuggestedQuestions(
   "platform",
 );
 assert.equal(sellersQs[0]?.id, "sellers");
+assert.equal(sellersQs.length, 4);
 
 console.log("platform-kompis public suggestions: PASS");

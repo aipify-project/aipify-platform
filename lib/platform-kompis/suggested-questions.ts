@@ -25,8 +25,16 @@ type SuggestionLabels = {
   suggestionAppBilling: string;
   suggestionAppTeam: string;
   suggestionAppSalesPartner: string;
+  suggestionAppSalesPartnerStart: string;
+  suggestionAppSalesPartnerRecruit: string;
+  suggestionAppSalesPartnerCommissions: string;
+  suggestionAppSalesPartnerResults: string;
   suggestionPlatformSellers: string;
   suggestionPlatformOperations: string;
+  suggestionPlatformOrgManage: string;
+  suggestionPlatformOrgSubscriptions: string;
+  suggestionPlatformOrgLicenses: string;
+  suggestionPlatformOrgActivity: string;
 };
 
 /**
@@ -66,7 +74,22 @@ export function buildPlatformKompisSuggestedQuestions(
     { id: "page", prompt: labels.suggestionThisPage },
     { id: "install", prompt: labels.suggestionInstallations },
     { id: "roles", prompt: labels.suggestionRoleAccess },
+    { id: "customers", prompt: labels.suggestionCustomers },
   ];
+
+  if (
+    pageId.includes("organization") ||
+    pageId.includes("customer") ||
+    path.includes("/platform/organizations") ||
+    path.includes("/platform/customers")
+  ) {
+    return [
+      { id: "org-manage", prompt: labels.suggestionPlatformOrgManage },
+      { id: "org-subscriptions", prompt: labels.suggestionPlatformOrgSubscriptions },
+      { id: "org-licenses", prompt: labels.suggestionPlatformOrgLicenses },
+      { id: "org-activity", prompt: labels.suggestionPlatformOrgActivity },
+    ];
+  }
 
   if (
     pageId.includes("seller") ||
@@ -77,7 +100,7 @@ export function buildPlatformKompisSuggestedQuestions(
       { id: "sellers", prompt: labels.suggestionPlatformSellers },
       { id: "customers", prompt: labels.suggestionCustomers },
       ...base,
-    ].slice(0, 5);
+    ].slice(0, 4);
   }
 
   if (
@@ -103,14 +126,7 @@ export function buildPlatformKompisSuggestedQuestions(
     ].slice(0, 4);
   }
 
-  if (pageId.includes("customer") || path.includes("/platform/customers")) {
-    return [
-      { id: "customers", prompt: labels.suggestionCustomers },
-      ...base,
-    ].slice(0, 4);
-  }
-
-  return base;
+  return base.slice(0, 4);
 }
 
 function buildAppSuggestedQuestions(
@@ -148,12 +164,12 @@ function buildAppSuggestedQuestions(
 
   if (path.includes("/sales-partner") || path.includes("/growth-partner") || pageId.includes("sales")) {
     return [
-      { id: "sales", prompt: labels.suggestionAppSalesPartner },
-      { id: "what", prompt: labels.suggestionAppWhatCanIDo },
-      { id: "support", prompt: labels.suggestionAppSupport },
-      { id: "products", prompt: labels.suggestionAppProducts },
+      { id: "sales-start", prompt: labels.suggestionAppSalesPartnerStart },
+      { id: "sales-recruit", prompt: labels.suggestionAppSalesPartnerRecruit },
+      { id: "sales-commissions", prompt: labels.suggestionAppSalesPartnerCommissions },
+      { id: "sales-results", prompt: labels.suggestionAppSalesPartnerResults },
     ];
   }
 
-  return general.slice(0, 5);
+  return general.slice(0, 4);
 }

@@ -338,8 +338,16 @@ export function PlatformKompisAssistantShell({
             suggestionAppBilling: labels.suggestionAppBilling,
             suggestionAppTeam: labels.suggestionAppTeam,
             suggestionAppSalesPartner: labels.suggestionAppSalesPartner,
+            suggestionAppSalesPartnerStart: labels.suggestionAppSalesPartnerStart,
+            suggestionAppSalesPartnerRecruit: labels.suggestionAppSalesPartnerRecruit,
+            suggestionAppSalesPartnerCommissions: labels.suggestionAppSalesPartnerCommissions,
+            suggestionAppSalesPartnerResults: labels.suggestionAppSalesPartnerResults,
             suggestionPlatformSellers: labels.suggestionPlatformSellers,
             suggestionPlatformOperations: labels.suggestionPlatformOperations,
+            suggestionPlatformOrgManage: labels.suggestionPlatformOrgManage,
+            suggestionPlatformOrgSubscriptions: labels.suggestionPlatformOrgSubscriptions,
+            suggestionPlatformOrgLicenses: labels.suggestionPlatformOrgLicenses,
+            suggestionPlatformOrgActivity: labels.suggestionPlatformOrgActivity,
           },
           workspace,
         )
@@ -352,6 +360,16 @@ export function PlatformKompisAssistantShell({
     workspace === "app" ? labels.welcomeBodyApp : labels.welcomeBodyPlatform;
   const welcomeHint =
     workspace === "app" ? labels.welcomeSuggestionsHintApp : labels.welcomeSuggestionsHint;
+  const PlusIcon = AIPIFY_ICONS["action.create"].component;
+  const resetConversation = () => {
+    abortRef.current?.abort();
+    setMessages([]);
+    setError(null);
+    setErrorKind(null);
+    setRetryText(null);
+    setQuestionCopied(false);
+    clearPlatformKompisChatSession(workspace);
+  };
   const panel =
     open && typeof document !== "undefined"
       ? createPortal(
@@ -374,14 +392,23 @@ export function PlatformKompisAssistantShell({
                 <div className="flex min-w-0 items-center gap-2">
                   {richChat ? <PlatformKompisAssistantAvatar label={labels.assistantSender} /> : null}
                   <div className="min-w-0">
-                    <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
+                    <h2
+                      id={titleId}
+                      className={`truncate font-semibold text-slate-900 ${
+                        richChat ? "text-[1.25rem] leading-snug" : "text-base"
+                      }`}
+                    >
                       {labels.title}
                     </h2>
-                    <p className="truncate text-xs text-slate-500">
+                    <p
+                      className={`truncate ${
+                        richChat ? "text-[0.875rem] text-slate-600" : "text-xs text-slate-500"
+                      }`}
+                    >
                       {richChat ? labels.subtitle : `${labels.pageContext}: ${pageLabel}`}
                     </p>
                     {richChat ? (
-                      <p className="truncate text-[11px] text-slate-400">
+                      <p className="truncate text-[0.8125rem] text-slate-600">
                         {labels.pageContext}: {pageLabel}
                       </p>
                     ) : null}
@@ -407,27 +434,42 @@ export function PlatformKompisAssistantShell({
                 </div>
               </div>
 
+              {richChat ? (
+                <div className="shrink-0 border-b border-slate-200 px-4 py-2.5">
+                  <button
+                    type="button"
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#7C3AED] px-4 text-[0.9375rem] font-medium text-white transition hover:bg-[#6D28D9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
+                    onClick={resetConversation}
+                  >
+                    <PlusIcon className="size-4 shrink-0" aria-hidden />
+                    {labels.startNewChat}
+                  </button>
+                </div>
+              ) : null}
+
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
                 {messages.length === 0 ? (
                   <div className="space-y-3">
                     {richChat ? (
                       <>
                         <PlatformKompisWelcomeMascot alt={labels.mascotAlt} />
-                        <div className="space-y-1 text-center">
-                          <p className="text-base font-semibold text-slate-900">{welcomeTitle}</p>
-                          <p className="text-sm text-slate-600">{welcomeBody}</p>
+                        <div className="space-y-1.5 text-center">
+                          <p className="text-[1.5rem] font-semibold leading-snug text-slate-900">
+                            {welcomeTitle}
+                          </p>
+                          <p className="text-base leading-relaxed text-slate-700">{welcomeBody}</p>
                         </div>
-                        <p className="text-xs text-slate-500">{welcomeHint}</p>
-                        <div className="flex flex-wrap justify-center gap-2">
+                        <p className="text-[0.875rem] text-slate-600">{welcomeHint}</p>
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                           {suggestions.map((item) => (
                             <button
                               key={item.id}
                               type="button"
                               disabled={sending}
-                              className="inline-flex h-9 max-w-full items-center rounded-lg border border-slate-200 bg-white px-3 text-left text-[11px] font-medium text-slate-700 outline-offset-2 hover:border-violet-300 hover:bg-violet-50 disabled:opacity-50"
+                              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-[0.9375rem] font-medium leading-snug text-slate-800 outline-offset-2 hover:border-violet-300 hover:bg-violet-50 disabled:opacity-50 sm:text-base"
                               onClick={() => void sendMessage(item.prompt)}
                             >
-                              <span className="truncate">{item.prompt}</span>
+                              <span className="line-clamp-3 w-full text-left">{item.prompt}</span>
                             </button>
                           ))}
                         </div>
@@ -447,16 +489,22 @@ export function PlatformKompisAssistantShell({
                         <PlatformKompisAssistantAvatar label={labels.assistantSender} />
                       ) : null}
                       <div
-                        className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
+                        className={`max-w-[85%] rounded-2xl px-3 py-2 text-base ${
                           message.role === "user"
                             ? "bg-violet-700 text-white"
                             : "border border-slate-200 bg-white text-slate-800 shadow-sm"
                         }`}
                       >
-                        <p className="mb-1 text-[11px] font-medium opacity-80">
+                        <p className="mb-1 text-[0.8125rem] font-medium text-inherit opacity-90">
                           {message.role === "user" ? labels.youSender : labels.assistantSender}
                         </p>
-                        <p className="whitespace-pre-wrap">{message.content}</p>
+                        <p
+                          className={`whitespace-pre-wrap ${
+                            message.role === "assistant" ? "leading-[1.6] text-slate-800" : ""
+                          }`}
+                        >
+                          {message.content}
+                        </p>
                         {message.actions && message.actions.length > 0 ? (
                           <div className="mt-3 space-y-2">
                             <p className="text-xs font-medium opacity-90">
@@ -639,33 +687,31 @@ export function PlatformKompisAssistantShell({
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
                     placeholder={labels.placeholder}
-                    className="min-h-11 flex-1 rounded-xl border border-slate-200 px-3 text-sm"
+                    className={`min-h-11 flex-1 rounded-xl border border-slate-200 px-3 ${
+                      richChat ? "text-base text-slate-900" : "text-sm"
+                    }`}
                     disabled={sending}
                   />
                   <button
                     type="submit"
                     disabled={sending || !input.trim()}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-medium text-white disabled:opacity-50"
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-700 px-4 font-medium text-white disabled:opacity-50 ${
+                      richChat ? "text-[0.9375rem]" : "text-sm"
+                    }`}
                   >
                     <MessageCircle className="size-4" />
                     {labels.send}
                   </button>
                 </div>
-                <button
-                  type="button"
-                  className="mt-2 text-xs font-medium text-violet-700"
-                  onClick={() => {
-                    abortRef.current?.abort();
-                    setMessages([]);
-                    setError(null);
-                    setErrorKind(null);
-                    setRetryText(null);
-                    setQuestionCopied(false);
-                    clearPlatformKompisChatSession(workspace);
-                  }}
-                >
-                  {labels.newConversation}
-                </button>
+                {!richChat ? (
+                  <button
+                    type="button"
+                    className="mt-2 text-xs font-medium text-violet-700"
+                    onClick={resetConversation}
+                  >
+                    {labels.newConversation}
+                  </button>
+                ) : null}
               </form>
             </div>
           </>,

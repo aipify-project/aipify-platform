@@ -2,46 +2,47 @@ AIPIFY — RESULT
 TASK: AIPIFY_INTERNAL_APP_PLATFORM_KOMPIS_COMPLETE_V1
 DATE: 2026-12-06
 AGENT: 2
-PR: https://github.com/aipify-project/aipify-platform/pull/909
-COMMIT: 8b385f2e52e02fa0b1673fdc8b7964b304703ae0
-PAGE_STUDIO: queued
+PAGE_STUDIO: queued (not started)
 
-## Prior telemetry close (same Agent 2 session)
-TASK: YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1
+## Phase A — Production feedback
+TOKEN: YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_PRODUCTION_V1
 TARGET: qbcqoixhrvhnuwphefvw
-ACTIVATION_SQL_APPLIED: true
-INGESTION_ENABLED: true
-FUNCTIONAL: PASS_WITH_BLOCKERS
-RESULT: docs/platform/AIPIFY_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1_RESULT.text
-PR: https://github.com/aipify-project/aipify-platform/pull/906 (MERGED eae7513f2)
+IMMUTABLE_COMMIT: f54f093b6e11eae524f4c1fd7fa678372c3d8c7f
+FORWARD_SHA256: c91045a8d1fe092ea2724880a6f572b26c0adfce43d9ec54a2882846661c1cc0 PASS
+ROLLBACK_SHA256: 2d72c01882ca687a87c3b29a01baadcf5454f5eeeb0a4c89849812b8fcea10f5 PASS
+VERIFY_SHA256: 525ed865f3b479d78e51bb8f41ffb9265a1be5f079d5e614669feda33466572d PASS
+APPLY: APPLIED_ONCE
+SEALED_VERIFY: PASS
+POSITIVE/NEGATIVE/DUPLICATE/ACTOR_ISOLATION/ANSWER_ASSOCIATION: PASS
+APP companion RPC (read-only): PASS on Production
+NO parallel APP feedback table: PASS
+website_kompis_answer_feedback: untouched
+Staging companion gap: separate finding — not installed
 
-## Preflight
-- Feature owner: CUSTOMER APP + PLATFORM (authenticated internal assistant only)
-- Mounts: app/app/layout.tsx + app/platform/layout.tsx → PlatformKompisAssistantMount → /api/platform-kompis/ask
-- Protected Website Kompis public chain files not edited in this PR
-- Pre-existing origin/main hash drift noted for components/embed/WebsiteKompisEmbedWidget.tsx vs frozen manifest (unchanged by this PR)
+PRODUCTION_FEEDBACK_APPLIED=true
+PLATFORM_FEEDBACK_OPERATIONAL=true (Core RPC LIVE; HTTP route wired with persistence=enabled when RPC present)
+APP_FEEDBACK_OPERATIONAL=true (companion Core path; Production companion RPC present)
 
-## Phase evidence
-1. Functional repair — Root cause class: APP used default experience (blank welcome / no suggestions / no answer actions); Norwegian price phrasing lacked acceptance aliases and pricingSummary did not treat “pris/priser”. With NO dictionary, askPlatformKompis("Hvilken priser har dere?") returns published NOK catalog pricing (ok=true, confidence=high).
-2. Welcome — Approved mascot kompis_mascot_premium_v2.png; localized APP/Platform welcome title+body; suggestions disappear after first message.
-3. Contextual suggestions — APP overview/billing/team/sales-partner + Platform sellers/operations builders.
-4. Answer UX — APP reuses Platform answer actions; copy works; feedback persistence remains disabled/honest (Platform YES still required; APP feedback route still platform-admin only).
-5. Support escalation — Distinct technical vs insufficient UX; APP support → /app/support/requests?new=1; Platform → /platform/support; copy question available; no automatic ticket.
+## Phase B — Visual / welcome / suggestions
+- Typography: header 20px, welcome 24px / 16px, suggestions 15–16px, messages 16px (answers leading 1.6), input 16px, buttons 15px, secondary 13–14px; contrast improved
+- Start New Chat purple button under header (+ semantic plus) — 7 locales
+- Welcome: EN “Hello, my name is Buddy.” / NO “Hei, jeg heter Kompis!” (via {name}); friendly Platform welcome
+- Organizations: 4 page-specific suggestions
+- APP Sales Partner: 4 page-specific suggestions
+- Equal-width suggestion grid; mascot preserved; chat session preserved across page/locale
+- validate:global-language-governance PASS; suggestion + welcome tests PASS
+- Public Website Kompis chain: unchanged
 
-## Flags
-CODE_LIVE: false (PR #909 open; await merge/deploy)
-APP_ANSWER_OPERATIONAL: true (local sealed ask with real NO dictionary; OWNER_QA_PENDING in browser)
-PLATFORM_ANSWER_OPERATIONAL: true (existing premium path retained + sellers/operations suggestions)
-FEEDBACK_OPERATIONAL: false (persistence disabled; honest unavailable)
-SUPPORT_HANDOFF_OPERATIONAL: true (navigation + copy question; no auto ticket)
-ORIGINAL_CHAIN_UNCHANGED: true for this PR diff (no protected public-chain file edits)
-OWNER_QA: OWNER_QA_PENDING
-OVERALL_COMPLETE: false
+CONTEXTUAL_SUGGESTIONS_COMPLETE=true
+ALL_SEVEN_LOCALES=true
+ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
 
-## Remaining
-- Merge/deploy PR #909; verify aipify-platform + aipify-platform-iz5z READY
-- Owner visual QA NO/EN welcome + answered/error
-- Optional separate YES for feedback persistence
-- Page Studio remains queued
+## Deploy flags (fill after merge LIVE)
+CODE_LIVE=pending_merge_deploy
+OWNER_QA=OWNER_QA_PENDING
+OVERALL_COMPLETE=false until owner visual QA on LIVE
+
+E2E: scripts/production/platform-kompis-answer-feedback-v1-production-apply-e2e.mjs
+Staging prior: docs/platform/AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_STAGING_RESULT_V1.text
 
 END OF RESULT.
