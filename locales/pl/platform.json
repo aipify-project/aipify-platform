@@ -5952,8 +5952,8 @@
     }
   },
   "languageCenter": {
-    "title": "Centrum językowe",
-    "subtitle": "Rozwijaj Aipify globalnie bez udziału programistów — zarządzaj językami centralnie z poziomu Platform Admin.",
+    "title": "Globalne centrum językowe",
+    "subtitle": "Centralne zarządzanie językami dla stron publicznych, APP, Platformy i wspólnych modułów — pokrycie, odchylenia i prezentacja locale.",
     "loading": "Ładowanie Centrum językowego...",
     "empty": "Centrum językowe nie jest jeszcze dostępne.",
     "principle": "Dodanie nowego języka powinno zajmować minuty, a nie miesiące.",
@@ -5983,7 +5983,11 @@
       "published": "Opublikowany",
       "translation_in_progress": "Tłumaczenie w toku",
       "ready_for_review": "Gotowe do przeglądu",
-      "archived": "Zarchiwizowany"
+      "archived": "Zarchiwizowany",
+      "complete": "Kompletne",
+      "deviation": "Odchylenie",
+      "missing": "Brakujące klucze",
+      "partial": "Częściowe"
     },
     "columns": {
       "language": "Język",
@@ -6032,13 +6036,34 @@
       "languages": "Języki",
       "translations": "Tłumaczenia",
       "markets_seo": "Kraje i SEO",
-      "history": "Historia"
+      "history": "Historia",
+      "governance": "Zarządzanie"
     },
     "metrics": {
       "activeLanguages": "Opublikowane języki",
       "draftLanguages": "Szkice języków",
       "publishedMarkets": "Opublikowane rynki",
-      "missingKeys": "Brakujące klucze"
+      "missingKeys": "Brakujące klucze",
+      "surfacesWithDeviation": "Powierzchnie z odchyleniem",
+      "englishLeaks": "Angielskie pozostałości"
+    },
+    "governance": {
+      "title": "Zarządzanie językami",
+      "subtitle": "Monitorowane powierzchnie z rzeczywistym pokryciem i angielskimi pozostałościami. Zweryfikowane zero pokazuje 0.",
+      "surfacesTitle": "Monitorowane powierzchnie",
+      "leaksTitle": "Angielskie pozostałości (próbka)",
+      "noLeaks": "Brak monitorowanych angielskich pozostałości w ścieżkach komercyjnych dla klientów.",
+      "missingKeys": "Brakujące klucze",
+      "englishLeaks": "Angielskie pozostałości",
+      "presentationContract": "Kontrakt prezentacji locale",
+      "surfaces": {
+        "public_marketing": "Marketing publiczny",
+        "public_pricing": "Cennik publiczny",
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "customer_app": "APP klienta",
+        "platform_admin": "Admin Platformy"
+      }
     }
   },
   "updates": {

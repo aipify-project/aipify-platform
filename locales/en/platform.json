@@ -5949,8 +5949,8 @@
     }
   },
   "languageCenter": {
-    "title": "Language Center",
-    "subtitle": "Expand Aipify internationally without developer involvement — manage languages centrally from Platform Admin.",
+    "title": "Global Language Center",
+    "subtitle": "Central language governance for public pages, APP, Platform, and shared modules — coverage, deviations, and locale presentation.",
     "loading": "Loading Language Center...",
     "empty": "Language Center is not available yet.",
     "principle": "Adding a new language should take minutes — not months.",
@@ -5980,7 +5980,11 @@
       "published": "Published",
       "translation_in_progress": "Translation in progress",
       "ready_for_review": "Ready for review",
-      "archived": "Archived"
+      "archived": "Archived",
+      "complete": "Complete",
+      "deviation": "Deviation",
+      "missing": "Missing keys",
+      "partial": "Partial"
     },
     "columns": {
       "language": "Language",
@@ -6029,13 +6033,34 @@
       "languages": "Languages",
       "translations": "Translations",
       "markets_seo": "Countries and SEO",
-      "history": "History"
+      "history": "History",
+      "governance": "Governance"
     },
     "metrics": {
       "activeLanguages": "Published languages",
       "draftLanguages": "Draft languages",
       "publishedMarkets": "Published markets",
-      "missingKeys": "Missing keys"
+      "missingKeys": "Missing keys",
+      "surfacesWithDeviation": "Surfaces with deviation",
+      "englishLeaks": "English leftovers"
+    },
+    "governance": {
+      "title": "Language governance",
+      "subtitle": "Monitored surfaces with real coverage and English-leak findings. Verified zero shows 0.",
+      "surfacesTitle": "Monitored surfaces",
+      "leaksTitle": "English leftovers (sample)",
+      "noLeaks": "No monitored English leftovers in customer-facing commercial paths.",
+      "missingKeys": "Missing keys",
+      "englishLeaks": "English leftovers",
+      "presentationContract": "Locale presentation contract",
+      "surfaces": {
+        "public_marketing": "Public marketing",
+        "public_pricing": "Public pricing",
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "customer_app": "Customer APP",
+        "platform_admin": "Platform Admin"
+      }
     }
   },
   "updates": {

@@ -10,6 +10,7 @@
 import { PRODUCT_PACKAGES, type ProductPackage } from "@/lib/core/plans";
 import type { PlanType } from "@/lib/platform/types";
 import type { Locale } from "@/lib/i18n/config";
+import { formatLocaleMonthlyPrice } from "@/lib/global-language-center/locale-presentation";
 import {
   MARKETING_BUSINESS_PACK_REGISTRY,
   type MarketingBusinessPackCommercialType,
@@ -158,32 +159,14 @@ export function formatPublicPlanPrice(
 ): string {
   if (price.type === "custom") return labels.custom;
 
-  const { amount } = price;
-  const monthLabel = labels.perMonth;
-  const lang = normalizePublicPricingLocale(locale);
-  const formattedEn = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(amount);
-
-  if (lang === "en") {
-    return `NOK ${formattedEn} / ${monthLabel}`;
-  }
-
-  if (lang === "no") {
-    const formattedNo = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 })
-      .format(amount)
-      .replace(/\u00a0/g, " ");
-    return `${formattedNo} kr / ${monthLabel}`;
-  }
-
-  const intlLocale = lang === "sv" ? "sv-SE" : lang === "da" ? "da-DK" : "en-US";
-  const formattedRegional = new Intl.NumberFormat(intlLocale, { maximumFractionDigits: 0 })
-    .format(amount)
-    .replace(/\u00a0/g, " ");
-
-  if (lang === "sv" || lang === "da") {
-    return `NOK ${formattedRegional} / ${monthLabel}`;
-  }
-
-  return `NOK ${formattedEn} / ${monthLabel}`;
+  // Central locale presentation (Global Language Center governance).
+  // Avoid en-US thousand separators on non-English public commercial pages.
+  return formatLocaleMonthlyPrice({
+    amount: price.amount,
+    currency: price.currency,
+    locale: normalizePublicPricingLocale(locale),
+    periodLabel: labels.perMonth,
+  });
 }
 
 export function formatPublicPlanComparisonPrices(

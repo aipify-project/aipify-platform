@@ -2832,7 +2832,7 @@
     },
     "finalCta": {
       "title": "See how Aipify could work inside your organization.",
-      "subtitle": "Book a demo to walk through Command Brief, Business Packs, and governed workflows — or explore packs at your own pace.",
+      "subtitle": "Book en demo for at gennemgå Command Brief, Business Packs og styrede arbejdsgange — eller udforsk pakker i dit eget tempo.",
       "primary": "Book demo",
       "secondary": "Udforsk Business Packs",
       "tertiary": "Anmod om tidlig adgang"
@@ -3861,7 +3861,7 @@
         "Subscription updated",
         "Permissions updated",
         "Features activated",
-        "Continue working"
+        "Fortsæt arbejdet"
       ]
     },
     "upgradePath": {
@@ -4832,7 +4832,7 @@
   },
   "implementationCta": {
     "title": "Ready to begin?",
-    "subtitle": "Book a demo, request early access, or speak with Aipify — implementation questions always have a visible next step.",
+    "subtitle": "Book en demo, anmod om tidlig adgang, eller tal med Aipify — implementeringsspørgsmål har altid et synligt næste skridt.",
     "bookDemo": "Book Demo",
     "earlyAccess": "Request Early Access",
     "speakWithAipify": "Speak With Aipify"
@@ -4877,12 +4877,12 @@
         "description": "How Aipify guides — without overwhelming."
       },
       "pricing": {
-        "label": "View Pricing",
+        "label": "Se priser",
         "href": "/pricing",
         "description": "Plans and modular activation."
       },
       "bookDemo": {
-        "label": "Book a Demo",
+        "label": "Book en demo",
         "href": "/book-demo",
         "description": "See Aipify aligned to your organization."
       },
@@ -7160,7 +7160,7 @@
       },
       "cta": {
         "title": "Ready to see it in your organization?",
-        "subtitle": "Book a demo or start a consultative conversation with the Aipify team.",
+        "subtitle": "Book en demo eller start en rådgivende samtale med Aipify-teamet.",
         "bookDemo": "Book demo",
         "getStarted": "Schedule Demo"
       }
@@ -9078,13 +9078,13 @@
       "emailStudioTitle": "Email Studio",
       "emailStudioBody": "Forbered brandede partnermails i Aipify, før teamet sender dem.",
       "kompisTitle": "Companion assistance",
-      "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
+      "kompisBody": "Aipify Companion kan forklare produkter, kapacitet og næste skridt ud fra offentliggjort offentlig viden.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Følg programaktivitet med klar tilgængelighed, når datakilder er forbundet.",
       "calculatorTitle": "Illustrative turnover calculator",
       "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
       "calculatorSellers": "Sellers",
-      "calculatorSales": "Sales per seller / month",
+      "calculatorSales": "Salg pr. sælger / måned",
       "calculatorAov": "Average order value",
       "calculatorCommission": "Commission % (optional)",
       "calculatorGross": "Illustrative gross turnover",

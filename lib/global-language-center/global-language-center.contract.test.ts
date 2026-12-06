@@ -207,10 +207,19 @@ test("shared Agent 5 contract forbids competing SQL locale registry", () => {
   assert.equal(GLOBAL_LANGUAGE_CENTER_CONTRACT.uiOwner, "agent_3_communication_language");
   assert.deepEqual(GLOBAL_LANGUAGE_CENTER_CONTRACT.tabs, [
     "languages",
+    "governance",
     "translations",
     "markets_seo",
     "history",
   ]);
+});
+
+test("language center bundle includes governance report with real surface rows", () => {
+  const bundle = buildLanguageCenterBundle();
+  assert.ok(bundle.governance);
+  assert.equal(bundle.governance.contractId, "global_language_governance_v1_20261206");
+  assert.ok(bundle.governance.surfaces.some((row) => row.id === "public_pricing"));
+  assert.equal(typeof bundle.governance.totals.englishLeakHits, "number");
 });
 
 test("public routing keeps reserved paths and proposed /dk offline", () => {

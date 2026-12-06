@@ -829,7 +829,7 @@
           "Bez rejestracji karty i bez automatycznego odnawiania",
           "Przejdź na Standard, gdy potrzebujesz miesięcznej pojemności"
         ],
-        "cta": "Start free",
+        "cta": "Zacznij za darmo",
         "quotaUnit": "darmowych odpowiedzi · lifetime na stronę",
         "noCardPill": "Nie wymagamy karty kredytowej"
       },
@@ -839,11 +839,11 @@
         "priceMonthly": "{currency} {amount} / miesiąc",
         "priceAnnual": "{currency} {amount} / rok",
         "features": [
-          "2,500 renewing answers per month per website license",
+          "2500 odnawialnych odpowiedzi miesięcznie na licencję witryny",
           "Same Buddy Web product — more monthly capacity",
           "Create your workspace now with Standard preselected"
         ],
-        "cta": "Continue with Standard",
+        "cta": "Kontynuuj ze Standard",
         "checkoutUnavailable": "Create your workspace with Standard selected. Payment opens in the next step when checkout is available.",
         "tagline": "For growing websites",
         "quotaUnit": "odpowiedzi co miesiąc",
@@ -861,11 +861,11 @@
         "priceAnnual": "{currency} {amount} / rok",
         "priceNote": "Listed price · purchase opens soon",
         "features": [
-          "10,000 renewing answers per month per website license",
+          "10 000 odnawialnych odpowiedzi miesięcznie na licencję witryny",
           "Same Buddy Web product — highest listed monthly capacity",
           "Create your workspace now with Pro preselected"
         ],
-        "cta": "Continue with Pro",
+        "cta": "Kontynuuj z Pro",
         "checkoutUnavailable": "Create your workspace with Pro selected. Payment opens in the next step when checkout is available."
       }
     },
@@ -953,8 +953,8 @@
       "errorRateLimit": "Zbyt wiele prób. Poczekaj i spróbuj ponownie.",
       "errorWebsite": "Podaj prawidłowy adres strony (na przykład example.com).",
       "selectedPlanFree": "Selected package: Free",
-      "selectedPlanStandard": "Selected package: Standard — continue to create your workspace",
-      "selectedPlanPro": "Selected package: Pro — continue to create your workspace"
+      "selectedPlanStandard": "Wybrany pakiet: Standard — kontynuuj, aby utworzyć przestrzeń roboczą",
+      "selectedPlanPro": "Wybrany pakiet: Pro — kontynuuj, aby utworzyć przestrzeń roboczą"
     },
     "growthPartners": {
       "title": "Aipify Growth Partners",
@@ -1285,13 +1285,13 @@
       "emailStudioTitle": "Email Studio",
       "emailStudioBody": "Przygotuj firmowe e-maile partnerskie w Aipify przed wysyłką przez zespół.",
       "kompisTitle": "Companion assistance",
-      "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
+      "kompisBody": "Aipify Companion może wyjaśnić produkty, pojemność i kolejne kroki na podstawie opublikowanej wiedzy publicznej.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Śledź aktywność programu z jasną dostępnością, gdy źródła danych są połączone.",
       "calculatorTitle": "Illustrative turnover calculator",
       "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
       "calculatorSellers": "Sellers",
-      "calculatorSales": "Sales per seller / month",
+      "calculatorSales": "Sprzedaż na sprzedawcę / miesiąc",
       "calculatorAov": "Average order value",
       "calculatorCommission": "Commission % (optional)",
       "calculatorGross": "Illustrative gross turnover",

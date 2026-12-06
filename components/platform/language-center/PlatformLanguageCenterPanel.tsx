@@ -33,10 +33,11 @@ const IDLE_TAB =
 function statusKind(
   status: string,
 ): "completed" | "waiting" | "needs_attention" | "information" | "restricted" {
-  if (status === "published" || status === "active") return "completed";
-  if (status === "draft" || status === "translation_in_progress") return "waiting";
+  if (status === "published" || status === "active" || status === "complete") return "completed";
+  if (status === "draft" || status === "translation_in_progress" || status === "partial") return "waiting";
   if (status === "disabled" || status === "archived") return "restricted";
   if (status === "ready_for_review" || status === "in_review") return "information";
+  if (status === "deviation" || status === "missing") return "needs_attention";
   return "needs_attention";
 }
 
@@ -175,6 +176,7 @@ export function PlatformLanguageCenterPanel({ labels, locale }: Props) {
   const draftCount = bundle.languages.filter((l) => l.status === "draft").length;
   const marketCount = bundle.markets.filter((m) => m.publishStatus === "published").length;
   const missingTotal = bundle.coverage.totalsByLocale.reduce((s, r) => s + r.missingKeys, 0);
+  const governance = bundle.governance;
 
   return (
     <div className={PlatformLayoutClasses.page}>
@@ -193,6 +195,14 @@ export function PlatformLanguageCenterPanel({ labels, locale }: Props) {
           { label: labels.metrics.draftLanguages, value: String(draftCount) },
           { label: labels.metrics.publishedMarkets, value: String(marketCount) },
           { label: labels.metrics.missingKeys, value: String(missingTotal) },
+          {
+            label: labels.metrics.surfacesWithDeviation,
+            value: String(governance.totals.surfacesWithDeviation),
+          },
+          {
+            label: labels.metrics.englishLeaks,
+            value: String(governance.totals.englishLeakHits),
+          },
         ].map((metric) => (
           <section key={metric.label} className={PlatformLayoutClasses.card}>
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
@@ -363,6 +373,73 @@ export function PlatformLanguageCenterPanel({ labels, locale }: Props) {
               </tbody>
             </table>
           </div>
+        </section>
+      ) : null}
+
+      {tab === "governance" ? (
+        <section className={PlatformLayoutClasses.card}>
+          <h2 className="text-lg font-semibold text-slate-900">{labels.governance.title}</h2>
+          <p className="mt-1 text-sm text-slate-600">{labels.governance.subtitle}</p>
+          <p className="mt-2 text-xs text-slate-500">
+            {labels.governance.presentationContract}: {governance.presentationContractId}
+          </p>
+
+          <h3 className="mt-5 text-sm font-semibold text-slate-900">
+            {labels.governance.surfacesTitle}
+          </h3>
+          <div className="mt-3 overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead className="text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th className="px-2 py-2">{labels.columns.coverage}</th>
+                  <th className="px-2 py-2">{labels.columns.status}</th>
+                  <th className="px-2 py-2">{labels.governance.missingKeys}</th>
+                  <th className="px-2 py-2">{labels.governance.englishLeaks}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {governance.surfaces.map((surface) => (
+                  <tr key={surface.id} className="border-t border-slate-100">
+                    <td className="px-2 py-3 font-medium text-slate-900">
+                      {labels.governance.surfaces[surface.id] ?? surface.id}
+                    </td>
+                    <td className="px-2 py-3">
+                      <AipifyStatusBadge
+                        kind={statusKind(surface.status)}
+                        label={statusLabel(labels, surface.status)}
+                      />
+                    </td>
+                    <td className="px-2 py-3 text-slate-700">{surface.missingKeys}</td>
+                    <td className="px-2 py-3 text-slate-700">{surface.englishLeakHits}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="mt-6 text-sm font-semibold text-slate-900">
+            {labels.governance.leaksTitle}
+          </h3>
+          {governance.englishLeaks.length === 0 ? (
+            <p className="mt-2 text-sm text-slate-600">{labels.governance.noLeaks}</p>
+          ) : (
+            <ul className="mt-3 space-y-2">
+              {governance.englishLeaks.slice(0, 20).map((hit) => (
+                <li
+                  key={`${hit.localeId}:${hit.namespace}:${hit.path}`}
+                  className="rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-700"
+                >
+                  <span className="font-medium text-slate-900">
+                    {hit.localeId} · {hit.surfaceId}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-slate-500">
+                    {hit.namespace}.{hit.path}
+                  </span>
+                  <span className="mt-1 block">{hit.sample}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ) : null}
 

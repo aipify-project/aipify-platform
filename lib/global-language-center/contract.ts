@@ -8,7 +8,7 @@ export const GLOBAL_LANGUAGE_CENTER_CONTRACT = {
     legacyStub: "/platform/knowledge/translation-management",
     superAdmin: "/super/language-administration",
   },
-  tabs: ["languages", "translations", "markets_seo", "history"] as const,
+  tabs: ["languages", "governance", "translations", "markets_seo", "history"] as const,
   competingSqlLocaleRegistryForbidden: true,
   paidTranslationRequiresOwnerYes: true,
   gscWritesRequireOwnerYes: true,

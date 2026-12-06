@@ -5952,8 +5952,8 @@
     }
   },
   "languageCenter": {
-    "title": "Språkcenter",
-    "subtitle": "Expandera Aipify internationellt utan utvecklarinvolvering — hantera språk centralt från Platform Admin.",
+    "title": "Globalt språkcenter",
+    "subtitle": "Central språkstyrning för publika sidor, APP, Plattform och delade moduler — täckning, avvikelser och locale-presentation.",
     "loading": "Laddar språkcenter...",
     "empty": "Språkcenter är inte tillgängligt ännu.",
     "principle": "Att lägga till ett nytt språk ska ta minuter — inte månader.",
@@ -5983,7 +5983,11 @@
       "published": "Publicerad",
       "translation_in_progress": "Översättning pågår",
       "ready_for_review": "Klar för granskning",
-      "archived": "Arkiverad"
+      "archived": "Arkiverad",
+      "complete": "Komplett",
+      "deviation": "Avvikelse",
+      "missing": "Saknade nycklar",
+      "partial": "Delvis"
     },
     "columns": {
       "language": "Språk",
@@ -6032,13 +6036,34 @@
       "languages": "Språk",
       "translations": "Översättningar",
       "markets_seo": "Länder och SEO",
-      "history": "Historik"
+      "history": "Historik",
+      "governance": "Styrning"
     },
     "metrics": {
       "activeLanguages": "Publicerade språk",
       "draftLanguages": "Utkastspråk",
       "publishedMarkets": "Publicerade marknader",
-      "missingKeys": "Saknade nycklar"
+      "missingKeys": "Saknade nycklar",
+      "surfacesWithDeviation": "Ytor med avvikelse",
+      "englishLeaks": "Engelska rester"
+    },
+    "governance": {
+      "title": "Språkstyrning",
+      "subtitle": "Övervakade ytor med verklig täckning och engelska rester. Verifierad nolla visar 0.",
+      "surfacesTitle": "Övervakade ytor",
+      "leaksTitle": "Engelska rester (urval)",
+      "noLeaks": "Inga övervakade engelska rester i kundvända kommersiella vägar.",
+      "missingKeys": "Saknade nycklar",
+      "englishLeaks": "Engelska rester",
+      "presentationContract": "Kontrakt för locale-presentation",
+      "surfaces": {
+        "public_marketing": "Publik marknadsföring",
+        "public_pricing": "Publik prissättning",
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "customer_app": "Kund-APP",
+        "platform_admin": "Plattformsadmin"
+      }
     }
   },
   "updates": {

@@ -17,6 +17,7 @@ import type {
   TRANSLATION_PROVIDER_POLICY,
 } from "./translation-provider";
 import type { AGENT5_SHARED_LOCALE_CONTRACT } from "./translation-status";
+import type { LanguageGovernanceReport } from "./governance-report";
 
 export type LanguageCenterBundle = {
   contract: typeof GLOBAL_LANGUAGE_CENTER_CONTRACT;
@@ -27,6 +28,7 @@ export type LanguageCenterBundle = {
   drafts: ReturnType<typeof listDraftLocales>;
   markets: ReturnType<typeof getGlobalMarketDefinitions>;
   coverage: CoverageScanResult;
+  governance: LanguageGovernanceReport;
   seo: ReturnType<typeof buildSeoReadinessReport>;
   seoInventory: ReturnType<typeof buildPublicSeoInventory>;
   gsc: ReturnType<typeof getGscReadOnlyStatus>;

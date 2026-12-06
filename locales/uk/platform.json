@@ -5952,8 +5952,8 @@
     }
   },
   "languageCenter": {
-    "title": "Мовний центр",
-    "subtitle": "Розширюйте Aipify на міжнародному рівні без участі розробників — керуйте мовами централізовано з Platform Admin.",
+    "title": "Глобальний мовний центр",
+    "subtitle": "Центральне керування мовами для публічних сторінок, APP, Платформи та спільних модулів — покриття, відхилення та locale-презентація.",
     "loading": "Завантаження мовного центру...",
     "empty": "Мовний центр ще не доступний.",
     "principle": "Додавання нової мови займає хвилини, а не місяці.",
@@ -5983,7 +5983,11 @@
       "published": "Опубліковано",
       "translation_in_progress": "Переклад триває",
       "ready_for_review": "Готово до перегляду",
-      "archived": "Архівовано"
+      "archived": "Архівовано",
+      "complete": "Повне",
+      "deviation": "Відхилення",
+      "missing": "Відсутні ключі",
+      "partial": "Часткове"
     },
     "columns": {
       "language": "Мова",
@@ -6032,13 +6036,34 @@
       "languages": "Мови",
       "translations": "Переклади",
       "markets_seo": "Країни та SEO",
-      "history": "Історія"
+      "history": "Історія",
+      "governance": "Керування"
     },
     "metrics": {
       "activeLanguages": "Опубліковані мови",
       "draftLanguages": "Чернетки мов",
       "publishedMarkets": "Опубліковані ринки",
-      "missingKeys": "Відсутні ключі"
+      "missingKeys": "Відсутні ключі",
+      "surfacesWithDeviation": "Поверхні з відхиленням",
+      "englishLeaks": "Англійські залишки"
+    },
+    "governance": {
+      "title": "Керування мовами",
+      "subtitle": "Моніторингові поверхні з реальним покриттям і англійськими залишками. Перевірений нуль показує 0.",
+      "surfacesTitle": "Моніторингові поверхні",
+      "leaksTitle": "Англійські залишки (вибірка)",
+      "noLeaks": "Немає моніторингових англійських залишків у клієнтських комерційних шляхах.",
+      "missingKeys": "Відсутні ключі",
+      "englishLeaks": "Англійські залишки",
+      "presentationContract": "Контракт locale-презентації",
+      "surfaces": {
+        "public_marketing": "Публічний маркетинг",
+        "public_pricing": "Публічні ціни",
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "customer_app": "Клієнтський APP",
+        "platform_admin": "Адмін платформи"
+      }
     }
   },
   "updates": {
