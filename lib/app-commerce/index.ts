@@ -78,6 +78,17 @@ export {
   SALES_PARTNER_STARTER_LIVE_BINDING,
 } from "./stripe-retrieve";
 export {
+  STRIPE_LIVE_OWNER_MANIFEST_V1_DATE,
+  STRIPE_LIVE_OWNER_MANIFEST_V1_EXPECTED_COUNT,
+  STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1,
+  summarizeStripeLiveOwnerManifestV1,
+  evaluateStripeLiveManifestPriceProof,
+} from "./stripe-live-owner-price-manifest-v1";
+export type {
+  StripeLiveManifestInterval,
+  StripeLiveOwnerManifestRow,
+} from "./stripe-live-owner-price-manifest-v1";
+export {
   EMBEDDED_CHECKOUT_ACTIVATION,
   isEmbeddedCheckoutLiveEnabled,
 } from "./embedded-checkout-contract";

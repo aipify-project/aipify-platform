@@ -1,0 +1,35 @@
+AIPIFY — Unified checkout follow-up (post #923)
+DATE: 2026-12-08
+AGENT: Agent 1
+
+PR #923: MERGED (acknowledged) — kickoff/catalog only; unified checkout was NOT on main.
+
+## Verification (origin/main d2d882519…)
+- No lib/unified-checkout/* on main before follow-up branch rebase.
+- 4 commits + 1 polish commit rebased onto main on branch tip 950f5f736.
+
+## Follow-up PR (exactly one)
+Create from (if no open PR):
+  https://github.com/aipify-project/aipify-platform/compare/main...agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206?expand=1
+
+Title: Agent 1: Unified checkout design follow-up (post #923)
+Scope: unified checkout + Design Pack TEST bind docs + Finance RLS YES pack docs only.
+
+Branch pushed: agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206 @ 950f5f736 (force-with-lease after rebase).
+
+Agent gh API: unavailable (Invalid Unonight token / proxy 403). Owner or CI may open PR from compare link above; squash merge when green.
+
+## After merge — owner visual QA LIVE URLs
+Public /start (Buddy Web sales):
+  https://aipify.ai/start
+  https://www.aipify.ai/start
+APP (post-login catalog checkout modal — product with purchasable offer):
+  https://app.aipify.ai/app/catalog
+
+PRODUCTION_BOTH_SUCCESS: pending follow-up merge + Vercel main deploy (verify in Vercel: aipify-platform + aipify.ai project aliases per AIPIFY_COMMERCIAL_READINESS_CONTINUATION_V4_PR923_LIVE_RESULT.text).
+
+CODE_LIVE: false until follow-up PR merged to main.
+
+SQL_APPLIED=false (Finance RLS P0 separate YES).
+
+END.

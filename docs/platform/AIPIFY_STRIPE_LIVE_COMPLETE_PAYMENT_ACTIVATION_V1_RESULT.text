@@ -1,0 +1,42 @@
+AIPIFY_STRIPE_LIVE_COMPLETE_PAYMENT_ACTIVATION_V1 — RESULT (in progress)
+DATE: 2026-12-08
+AGENT: Agent 1
+OWNER_BRIEF: AIPIFY_STRIPE_LIVE_COMPLETE_PAYMENT_ACTIVATION_V1.text
+
+## Manifest (code)
+lib/app-commerce/stripe-live-owner-price-manifest-v1.ts
+- 27 rows encoded · 26 explicit LIVE price IDs · 1 missing (sales_partner_starter_month)
+- Unit test: lib/app-commerce/stripe-live-owner-price-manifest-v1.test.ts
+
+## Read-only verification status
+LIVE Stripe retrieve: NOT_RUN (sk_live not authorized in agent shell without separate secret YES).
+Design Pack price_1UkRu5JYPkrdM68VKnLrnxNj: proof evaluator expects type=one_time — API verify pending LIVE read.
+Starter month: owner manifest MISSING; existing code anchor SALES_PARTNER_STARTER_LIVE_BINDING price_1Uh7ejJYPkrdM68VJQBydK4H — reconcile with owner before Production Core bind.
+Buddy Web Pro month: owner note on historical 2500 vs 119900 conflict — reconcile before publish.
+
+## Mapped internal contracts (existing — not duplicated)
+- sales_partner_commercial + license levels → lib/app-commerce/published-catalog + CSP SQL bind candidates
+- kompis_web / kompis_bedrift → product registry + global checkout purchasable-offers
+- design_pack → one-time addon contract + TEST bind on Staging
+
+## Payment enabled flags
+CODE: manifest + evaluators added (ordinary).
+PAYMENT_ENABLED_LIVE: false (YES_PRODUCTION_LIVE_STRIPE_PRICES / scoped LIVE activation pack required).
+CHECKOUT_GATES: CLOSED for real charges.
+
+## Pending YES packs (gated)
+- YES_PRODUCTION_LIVE_STRIPE_PRICES — Production Core CSP catalog bind all manifest prices (SQL)
+- YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208 — Finance RLS (separate)
+- Scoped LIVE checkout activation (paid Production) — not this RESULT
+
+## NEXT_EXISTING_TASK
+1. Merge unified checkout follow-up PR → CODE_LIVE for design surfaces.
+2. Owner LIVE read-only Stripe inventory: 26 explicit IDs + resolve Starter month + verify Design Pack one_time.
+3. Prepare consolidated YES_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1 pack (SQL candidates + SHA256) — no apply until YES.
+4. Commission/seller contracts — continue on existing commercial-readiness master without duplicate UI.
+
+STRIPE_LIVE_NEXT_ACTION: run retrieveStripePriceProof livemode for each explicit manifest ID when sk_live authorized; fill Starter month from inventory; seal YES pack for Production CSP bind.
+
+SQL_APPLIED=false
+
+END.
