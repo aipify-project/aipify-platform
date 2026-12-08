@@ -4,6 +4,8 @@
  * Never log access tokens.
  */
 
+import "server-only";
+
 import { SHOPIFY_API_VERSION_DOCUMENTED } from "./shopify-api";
 import type { CicImportCandidate } from "../import-model";
 import type { CicListProductsPage } from "./types";

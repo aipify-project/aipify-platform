@@ -4,6 +4,8 @@
  * SSRF: public hostname DNS gate before fetch. Never log keys.
  */
 
+import "server-only";
+
 import { assertPublicHostnameAllowed } from "@/lib/customer-website-runtime/ssrf";
 import { WOOCOMMERCE_API_VERSION_DOCUMENTED } from "./woocommerce-api";
 import type { CicImportCandidate } from "../import-model";

@@ -3,6 +3,7 @@
  * Server-only. Never invent credentials or present mock as live.
  */
 
+import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getCicAdapter } from "./adapters";
 import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "./live-oauth-vault-gate";

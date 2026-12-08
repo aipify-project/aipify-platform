@@ -9,14 +9,13 @@ import { verifyHmacSha256Hex } from "../event-inbox";
 import { extractShopifyAttributionOrderSlice } from "../shopify-privacy-minimize";
 import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
-import {
-  fetchShopifyLiveProducts,
-  fetchShopifyShopCurrency,
-  probeShopifyLiveHealth,
-} from "./shopify-live";
-
 import { SHOPIFY_REQUESTED_SCOPES } from "./shopify-scopes";
 import { SHOPIFY_API_VERSION_DOCUMENTED } from "./shopify-api";
+
+/** Live Admin API helpers stay server-only — dynamic import keeps client bundles clean. */
+async function loadShopifyLive() {
+  return import("./shopify-live");
+}
 
 export { SHOPIFY_REQUESTED_SCOPES, SHOPIFY_API_VERSION_DOCUMENTED };
 
@@ -77,11 +76,12 @@ export const shopifyAdapter: CicCommerceAdapter = {
           "shopify_live_list_products_requires_vault_bound_credentials",
         );
       }
-      const currencyProbe = await fetchShopifyShopCurrency(credentials);
+      const live = await loadShopifyLive();
+      const currencyProbe = await live.fetchShopifyShopCurrency(credentials);
       if (!currencyProbe.ok) {
         throw new Error(currencyProbe.detail);
       }
-      const page = await fetchShopifyLiveProducts({
+      const page = await live.fetchShopifyLiveProducts({
         credentials,
         cursor: opts.cursor,
         currency: currencyProbe.currency,
@@ -129,7 +129,8 @@ export const shopifyAdapter: CicCommerceAdapter = {
           detail: "Live Shopify health requires vault-bound merchant credentials.",
         };
       }
-      const probe = await probeShopifyLiveHealth(credentials);
+      const live = await loadShopifyLive();
+      const probe = await live.probeShopifyLiveHealth(credentials);
       return {
         ok: probe.ok,
         evidence: "live",

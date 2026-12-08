@@ -8,13 +8,14 @@
 import { verifyHmacSha256Hex } from "../event-inbox";
 import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
-import {
-  fetchWooCommerceLiveProducts,
-  probeWooCommerceLiveHealth,
-} from "./woocommerce-live";
 import { WOOCOMMERCE_API_VERSION_DOCUMENTED } from "./woocommerce-api";
 
 export { WOOCOMMERCE_API_VERSION_DOCUMENTED };
+
+/** Live REST helpers stay server-only — dynamic import keeps client bundles clean. */
+async function loadWooCommerceLive() {
+  return import("./woocommerce-live");
+}
 
 export const WOOCOMMERCE_REQUESTED_SCOPES = [
   "read_products",
@@ -66,12 +67,13 @@ export const woocommerceAdapter: CicCommerceAdapter = {
           "woocommerce_live_list_products_requires_vault_bound_credentials",
         );
       }
-      const health = await probeWooCommerceLiveHealth(credentials);
+      const live = await loadWooCommerceLive();
+      const health = await live.probeWooCommerceLiveHealth(credentials);
       if (!health.ok) {
         throw new Error(health.detail);
       }
       const currency = health.currency ?? "USD";
-      const page = await fetchWooCommerceLiveProducts({
+      const page = await live.fetchWooCommerceLiveProducts({
         credentials,
         cursor: opts.cursor,
         currency,
@@ -133,7 +135,8 @@ export const woocommerceAdapter: CicCommerceAdapter = {
             "Live WooCommerce health requires vault-bound store credentials.",
         };
       }
-      const probe = await probeWooCommerceLiveHealth(credentials);
+      const live = await loadWooCommerceLive();
+      const probe = await live.probeWooCommerceLiveHealth(credentials);
       return {
         ok: probe.ok,
         evidence: "live",

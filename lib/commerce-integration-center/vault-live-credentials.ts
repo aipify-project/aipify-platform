@@ -3,6 +3,7 @@
  * Server-only. Never log plaintext. Never invent credentials.
  */
 
+import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { decryptIntegrationPortalCredential } from "@/lib/app-portal/integrations/credential-crypto";
 import { CIC_VAULT_PROVIDER_KEYS } from "./live-oauth-vault-gate";
