@@ -56,6 +56,10 @@ import {
 } from "@/lib/platform-kompis-knowledge-video/targeting-register";
 import { assertBulkPublicationAllowed } from "@/lib/platform-knowledge-evolution/csv-import/distribution";
 import type { WorkflowStatus } from "@/lib/platform-knowledge-evolution/constants";
+import {
+  evaluateKnowledgePublishReadiness,
+  type KnowledgePublishBlocker,
+} from "@/lib/platform-knowledge-evolution/admin/publish-readiness";
 
 const OVERVIEW_TIMEOUT_MS = 20_000;
 const PAGE_SIZE = 12;
@@ -376,22 +380,86 @@ export function PlatformKnowledgeAdminPanel({
     [labels],
   );
 
-  const runAction = useCallback(async (payload: Record<string, unknown>) => {
-    setBusy(true);
-    try {
-      const res = await fetch("/api/platform-knowledge-evolution/actions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        const parsed = parseKnowledgeEvolutionCenter(await res.json());
-        if (parsed) setArticles(parsed.articles.map(enrichArticleForAdmin));
+  const publishBlockerMessage = useCallback(
+    (blocker: KnowledgePublishBlocker | "action_failed") => {
+      switch (blocker) {
+        case "not_approved":
+          return labels.publishBlockedNotApproved;
+        case "empty_audiences":
+          return labels.publishBlockedEmptyAudiences;
+        case "pending_classification":
+          return labels.publishBlockedPendingClassification;
+        case "missing_visibility_purpose":
+          return labels.publishBlockedMissingVisibility;
+        default:
+          return labels.actionFailed;
       }
-    } finally {
-      setBusy(false);
-    }
-  }, []);
+    },
+    [labels],
+  );
+
+  const runAction = useCallback(
+    async (
+      payload: Record<string, unknown>,
+    ): Promise<{ ok: true } | { ok: false; error: string }> => {
+      setBusy(true);
+      setErrorMessage(null);
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/actions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          articles?: unknown;
+        };
+        if (!res.ok) {
+          const code = json.error || "action_failed";
+          const mapped =
+            code === "publish_not_approved"
+              ? "not_approved"
+              : code === "publish_empty_audiences"
+                ? "empty_audiences"
+                : code === "publish_pending_classification"
+                  ? "pending_classification"
+                  : code === "publish_missing_visibility"
+                    ? "missing_visibility_purpose"
+                    : "action_failed";
+          const message = publishBlockerMessage(mapped);
+          setErrorMessage(message);
+          return { ok: false, error: message };
+        }
+        const parsed = parseKnowledgeEvolutionCenter(json);
+        if (parsed) {
+          setArticles(parsed.articles.map(enrichArticleForAdmin));
+          return { ok: true };
+        }
+        setErrorMessage(labels.actionFailed);
+        return { ok: false, error: labels.actionFailed };
+      } catch {
+        setErrorMessage(labels.actionFailed);
+        return { ok: false, error: labels.actionFailed };
+      } finally {
+        setBusy(false);
+      }
+    },
+    [labels.actionFailed, publishBlockerMessage],
+  );
+
+  const persistAudiences = useCallback(
+    async (articleId: string) => {
+      if (!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED) return { ok: true as const };
+      return runAction({
+        action: "update_article_audiences",
+        article_id: articleId,
+        audiences: editor.audiences,
+        visibility_purposes:
+          editor.audiences.length > 0 ? ["faq_display", "kompis_retrieval"] : [],
+      });
+    },
+    [editor.audiences, runAction],
+  );
 
   const saveDraft = useCallback(async () => {
     if (!editor.title.trim() || editor.articleId) return;
@@ -415,7 +483,8 @@ export function PlatformKnowledgeAdminPanel({
     if (editor.actionKeys.length > 0) {
       payload.action_keys = editor.actionKeys;
     }
-    await runAction(payload);
+    const result = await runAction(payload);
+    if (!result.ok) return;
     // Preserve true unknown — never invent General after save.
     const next = emptyEditor(editor.categoryKey.trim());
     setEditor(next);
@@ -460,6 +529,14 @@ export function PlatformKnowledgeAdminPanel({
         <p className={`mt-2 ${PlatformLayoutClasses.pageSubtitle}`}>{subtitle}</p>
         <p className="mt-3 text-xs text-slate-500">{labels.noDefaultAll}</p>
       </div>
+      {errorMessage ? (
+        <p
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+        >
+          {errorMessage}
+        </p>
+      ) : null}
 
       <div className="flex flex-wrap gap-2" aria-label={labels.languagesTitle}>
         <button
@@ -989,7 +1066,9 @@ export function PlatformKnowledgeAdminPanel({
               {labels.bulkDelete}
             </button>
             {bulkBlocked ? (
-              <p className="basis-full text-[11px] text-amber-800">{labels.distributionBlocked}</p>
+              <p className="basis-full text-[11px] text-amber-800">
+                {labels.distributionBlocked} {labels.bulkGateActorE2eMissing}
+              </p>
             ) : (
               <p className="basis-full text-[11px] text-slate-500">
                 {labels.bulkRequiresConfirmation}
@@ -1234,7 +1313,7 @@ export function PlatformKnowledgeAdminPanel({
                 className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
                 onClick={() => {
                   void (async () => {
-                    await runAction({
+                    const meta = await runAction({
                       action: "update_article_metadata",
                       article_id: editor.articleId,
                       title: editor.title.trim(),
@@ -1242,6 +1321,9 @@ export function PlatformKnowledgeAdminPanel({
                       category_key: editor.categoryKey.trim().toLowerCase() || null,
                       subcategory_key: editor.subcategoryKey.trim().toLowerCase() || null,
                     });
+                    if (!meta.ok) return;
+                    const audiences = await persistAudiences(editor.articleId!);
+                    if (!audiences.ok) return;
                     setEditorBaseline(editorSnapshot(editor));
                   })();
                 }}
@@ -1286,12 +1368,29 @@ export function PlatformKnowledgeAdminPanel({
                 type="button"
                 disabled={busy}
                 className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
-                onClick={() =>
-                  void runAction({
-                    action: "publish_article",
-                    article_id: editor.articleId,
-                  })
-                }
+                onClick={() => {
+                  void (async () => {
+                    // Persist audiences/purposes first — Core publish requires them.
+                    const audiences = await persistAudiences(editor.articleId!);
+                    if (!audiences.ok) return;
+                    const readiness = evaluateKnowledgePublishReadiness({
+                      workflowStatus: editor.workflowStatus,
+                      audiences: editor.audiences,
+                      visibilityPurposes:
+                        editor.audiences.length > 0
+                          ? ["faq_display", "kompis_retrieval"]
+                          : [],
+                    });
+                    if (!readiness.ok) {
+                      setErrorMessage(publishBlockerMessage(readiness.blockers[0]!));
+                      return;
+                    }
+                    await runAction({
+                      action: "publish_article",
+                      article_id: editor.articleId,
+                    });
+                  })();
+                }}
               >
                 {labels.publish}
               </button>

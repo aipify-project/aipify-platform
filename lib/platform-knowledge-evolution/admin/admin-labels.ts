@@ -53,6 +53,14 @@ export type PlatformKnowledgeAdminExtraLabels = {
   bulkArchive: string;
   bulkDelete: string;
   bulkRequiresConfirmation: string;
+  bulkGateActorE2eMissing: string;
+  publishBlockedNotApproved: string;
+  publishBlockedEmptyAudiences: string;
+  publishBlockedPendingClassification: string;
+  publishBlockedMissingVisibility: string;
+  actionFailed: string;
+  actionSucceededPublish: string;
+  actionSucceededSave: string;
   actionKeysTitle: string;
   actionKeysSearch: string;
   actionKeysEmpty: string;
@@ -147,6 +155,14 @@ export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowle
     bulkArchive: t(`${p}.bulkArchive`),
     bulkDelete: t(`${p}.bulkDelete`),
     bulkRequiresConfirmation: t(`${p}.bulkRequiresConfirmation`),
+    bulkGateActorE2eMissing: t(`${p}.bulkGateActorE2eMissing`),
+    publishBlockedNotApproved: t(`${p}.publishBlockedNotApproved`),
+    publishBlockedEmptyAudiences: t(`${p}.publishBlockedEmptyAudiences`),
+    publishBlockedPendingClassification: t(`${p}.publishBlockedPendingClassification`),
+    publishBlockedMissingVisibility: t(`${p}.publishBlockedMissingVisibility`),
+    actionFailed: t(`${p}.actionFailed`),
+    actionSucceededPublish: t(`${p}.actionSucceededPublish`),
+    actionSucceededSave: t(`${p}.actionSucceededSave`),
     actionKeysTitle: t(`${p}.actionKeysTitle`),
     actionKeysSearch: t(`${p}.actionKeysSearch`),
     actionKeysEmpty: t(`${p}.actionKeysEmpty`),

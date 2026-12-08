@@ -32,7 +32,10 @@ export async function POST(request: NextRequest) {
     });
     if (error) {
       const mapped = knowledgeEvolutionRpcClientError(error, "action");
-      return NextResponse.json({ error: mapped.code }, { status: mapped.status });
+      return NextResponse.json(
+        { error: mapped.code, hint: mapped.hint ?? null },
+        { status: mapped.status },
+      );
     }
 
     const parsed = parseKnowledgeEvolutionCenter(data);

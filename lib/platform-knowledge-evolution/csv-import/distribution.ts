@@ -136,11 +136,13 @@ export function buildCsvImportOwnership(): KnowledgeImportOwnership {
   };
 }
 
+/**
+ * Individual publish audience check — independent of the bulk isolation gate.
+ * Bulk publication remains separately fail-closed via assertBulkPublicationAllowed().
+ */
 export function assertExplicitAudiencesForPublish(
   audiences: readonly PlatformKompisAudience[],
-): { ok: true } | { ok: false; code: "empty_audiences" | "bulk_publication_blocked" } {
-  const bulk = assertBulkPublicationAllowed();
-  if (!bulk.ok) return { ok: false, code: "bulk_publication_blocked" };
+): { ok: true } | { ok: false; code: "empty_audiences" } {
   if (!audiences.length) return { ok: false, code: "empty_audiences" };
   return { ok: true };
 }
