@@ -1,0 +1,43 @@
+AIPIFY_AGENT4_COMMERCE_INTEGRATION_FINAL_COMPLETION_V1 — CONTINUATION RESULT
+Agent 4 | 2026-12-08
+
+Baseline LIVE: PR #952 → 95e926154 · RESULT stamp #957 → 84607223e
+Continuation branch: agent4/commerce-final-completion-continuation-20261208
+
+======================================================================
+VERIFIED FLAGS (no false OPERATIONAL without merchant E2E)
+======================================================================
+SHOPIFY_OPERATIONAL=false
+WOOCOMMERCE_OPERATIONAL=false
+PRODUCT_SYNC_OPERATIONAL=false
+COMMISSION_CONFIGURATION_READY=false
+SELLER_PRODUCT_LIST_CONNECTED=CONTRACT_READY
+ATTRIBUTION_E2E=false
+ORDER_WEBHOOK_E2E=false
+COMMISSION_E2E=false
+COMPANY_ANALYTICS_READY=FAIL_CLOSED
+OPERATIONAL_ALERTS_CONNECTED=ENVELOPE_READY
+TENANT_ISOLATION_PASS=true
+CODE_LIVE=true
+OWNER_ACTION_REQUIRED=true
+OVERALL_COMPLETE=false
+
+Evidence notes:
+- CODE_LIVE from #952 Production SUCCESS (not re-checked this turn).
+- TENANT_ISOLATION_PASS: vault/org scoping + no cross-tenant fallback in CIC paths;
+  unit/contract isolation tests remain fail-closed on writers.
+- SELLER_PRODUCT_LIST_CONNECTED: four-column contract via seller-sales-products +
+  seller-collections share links; Agent 2 UI; no second catalog.
+- COMMISSION_CONFIGURATION_READY: publish-gate + product-commission-register present;
+  Core writes gated OFF (PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=false).
+- COMPANY_ANALYTICS_READY: company-seller-results API fail-closed if RPC missing.
+- OPERATIONAL_ALERTS_CONNECTED: buildCicOperationalEvent → Agent 3 templates;
+  transportAllowed=false (no parallel notifier).
+- Global Analytics Master V1 already CODE_COMPLETE (Agent 5 RESULT); Agent 4 does
+  not start a new analytics system. Dependencies for commerce metrics remain
+  Agent 1 conversion ingest.
+
+OWNER_ACTION pack:
+  docs/platform/AIPIFY_AGENT4_COMMERCE_FINAL_COMPLETION_OWNER_ACTIONS_AND_YES_PACK.text
+
+END.

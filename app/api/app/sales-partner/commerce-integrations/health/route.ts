@@ -8,6 +8,7 @@ import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { CIC_PROVIDER_IDS, type CicProviderId } from "@/lib/commerce-integration-center";
 import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "@/lib/commerce-integration-center/live-oauth-vault-gate";
 import { runCicLiveHealth } from "@/lib/commerce-integration-center/run-live-catalog";
+import { buildCicOperationalEvent } from "@/lib/commerce-integration-center/operational-events";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -100,6 +101,16 @@ export async function POST(request: Request) {
         error_code: result.error,
         technical_reason: result.detail ?? result.error,
       });
+      const operational = buildCicOperationalEvent({
+        kind: "connector_failure",
+        providerId:
+          providerId === "shopify" || providerId === "woocommerce"
+            ? providerId
+            : "unknown",
+        connectionId,
+        organizationId: access.context.organization_id,
+        reasonCode: result.error,
+      });
       return NextResponse.json(
         {
           ok: false,
@@ -107,6 +118,7 @@ export async function POST(request: Request) {
           error: result.error,
           detail: result.detail ?? null,
           evidence: result.evidence ?? "live",
+          operational,
         },
         { status: 400, headers: NO_STORE },
       );
@@ -121,6 +133,17 @@ export async function POST(request: Request) {
       },
     });
 
+    const operational = buildCicOperationalEvent({
+      kind: "connection_verified",
+      providerId:
+        providerId === "shopify" || providerId === "woocommerce"
+          ? providerId
+          : "unknown",
+      connectionId: result.connectionId,
+      organizationId: access.context.organization_id,
+      reasonCode: "health_pass",
+    });
+
     return NextResponse.json(
       {
         ok: true,
@@ -128,6 +151,7 @@ export async function POST(request: Request) {
         evidence: "live",
         detail: result.detail,
         connection_id: result.connectionId,
+        operational,
       },
       { status: 200, headers: NO_STORE },
     );

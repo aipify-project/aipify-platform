@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { expectedVaultProviderKey } from "./vault-live-credentials";
+import { expectedVaultProviderKey } from "./adapters/live-credentials";
 
 assert.equal(expectedVaultProviderKey("shopify"), "shopify");
 assert.equal(expectedVaultProviderKey("woocommerce"), "woocommerce");
