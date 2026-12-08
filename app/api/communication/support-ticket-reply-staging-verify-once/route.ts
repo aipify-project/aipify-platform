@@ -122,6 +122,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "owner_token_mismatch" }, { status: 403 });
   }
   if (idempotencyKey !== IDEMPOTENCY_KEY) {
+    // Also rejects bounded-transport key support-public-reply-staging-bounded-1
     return NextResponse.json({ ok: false, reason: "idempotency_mismatch" }, { status: 403 });
   }
   if (!/^[0-9a-f-]{36}$/i.test(ticketId) || !/^[0-9a-f-]{36}$/i.test(messageId)) {
@@ -129,10 +130,6 @@ export async function POST(request: Request) {
   }
   if (!ticketNumber || ticketNumber.length > 64) {
     return NextResponse.json({ ok: false, reason: "ticket_number_invalid" }, { status: 400 });
-  }
-  // Refuse bounded-transport idempotency reuse
-  if (idempotencyKey === "support-public-reply-staging-bounded-1") {
-    return NextResponse.json({ ok: false, reason: "bounded_key_forbidden" }, { status: 403 });
   }
 
   // Unrelated shared outbox must stay held while global provider arm is false.
