@@ -27,10 +27,10 @@ Rollback / recovery:
   docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1_rollback.sql
   SHA256: 0d8e9574f52024d9738815a1b3303f56b081abd5b8ebb3d3e1940737b2c03542
 
-GitHub commit SHA: (set after push of this pack)
-Direct file links (after push):
-  https://github.com/aipify-project/aipify/blob/<COMMIT>/docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1.sql
-  https://github.com/aipify-project/aipify/blob/<COMMIT>/docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1_rollback.sql
+GitHub commit SHA: 4b96e63d215abb593394780c03a436b509e36af0
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/4b96e63d215abb593394780c03a436b509e36af0/docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/4b96e63d215abb593394780c03a436b509e36af0/docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1_rollback.sql
 
 ═══════════════════════════════════════════════════════════════════════════════
 ENVIRONMENT
