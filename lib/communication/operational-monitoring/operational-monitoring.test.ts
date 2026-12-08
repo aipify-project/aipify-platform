@@ -17,6 +17,7 @@ import {
   applyOperationalAcknowledge,
   applyOperationalResolve,
   hasFailedOperationalDelivery,
+  type OperationalAlertLifecycle,
 } from "./actions";
 import {
   OPERATIONAL_BROWSER_PUSH_SEND_ARMED,
@@ -79,15 +80,15 @@ assert.equal(
   true,
 );
 
-let life = {
+let life: OperationalAlertLifecycle = {
   idempotencyKey: key,
-  status: "open" as const,
+  status: "open",
   acknowledgedAtIso: null,
   resolvedAtIso: null,
   deliveryHistory: [
     {
-      channel: "email" as const,
-      status: "failed" as const,
+      channel: "email",
+      status: "failed",
       attemptedAtIso: new Date().toISOString(),
       providerRef: null,
       failureReason: "provider_rejected",
