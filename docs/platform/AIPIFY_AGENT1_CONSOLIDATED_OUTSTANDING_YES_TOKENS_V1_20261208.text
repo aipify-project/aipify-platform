@@ -1,0 +1,124 @@
+AIPIFY — AGENT 1 CONSOLIDATED OUTSTANDING YES TOKENS
+DATE: 2026-12-08
+FEATURE_OWNER: PLATFORM ADMIN (+ APP commercial surfaces)
+SQL_APPLIED=false (this report authorizes nothing)
+STRIPE_WRITES=NO · PAID_PRODUCTION_CHECKOUT=NO
+PR_MERGED: #948 → MERGE_SHA ddd155305e4fe04ef2fea786e55f1e511fe8843d
+
+PURPOSE
+Collect ALL outstanding protected SQL + Stripe activation approvals for Agent 1
+commercial readiness into ONE report with SEPARATE exact YES tokens.
+Do not conflate tokens. Owner must send each token on its own line when authorizing.
+
+------------------------------------------------------------------------
+1) FINANCE RLS P0 (SEPARATE — Production SQL)
+------------------------------------------------------------------------
+TOKEN:
+YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+
+Environment: Production only qbcqoixhrvhnuwphefvw
+SQL_APPLIED=false until this exact YES
+Pack: docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_YES_PACK.text
+Forward SHA256: 79ab894538d1cbdd049269e2010da12b055331e729da730557f813347d9ab4f1
+Rollback SHA256: e829e89293a22cd1e34de42dd975df2c6d9531f20ad7a79007df1a53c11739e3
+Verify SHA256: 55f91300ec551859233b8f7e40caff98faf0592f235e0adcf0b2d392a72cd7cb
+Seal commit (candidates): bc52f6b9eed4df624f5868af753a1764019d9bab
+Now on main via #948 squash: ddd155305e4fe04ef2fea786e55f1e511fe8843d
+Does NOT authorize Stripe, checkout flags, or other SQL.
+
+------------------------------------------------------------------------
+2) PRODUCTION LIVE STRIPE PRICE / CSP CATALOG BIND
+------------------------------------------------------------------------
+TOKEN:
+YES_PRODUCTION_LIVE_STRIPE_PRICES
+
+Meaning: Bind Production Core CSP / published catalog to LIVE Stripe price IDs
+from owner manifest V1 (lib/app-commerce/stripe-live-owner-price-manifest-v1.ts).
+Prerequisite: read-only LIVE retrieve proof for 26 explicit IDs + resolve
+sales_partner_starter_month (currently null in manifest).
+SQL candidate for Production LIVE bind: NOT YET SEALED (must not reuse Staging
+TEST bind SQL staging_design_pack_commerce_catalog_bind_v1.sql / TEST price IDs).
+Does NOT open paid checkout.
+
+------------------------------------------------------------------------
+3) PRODUCTION CHECKOUT FLAGS (BOTH Vercel Production projects)
+------------------------------------------------------------------------
+TOKEN:
+YES_PRODUCTION_CHECKOUT_FLAGS
+
+Meaning: Set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both
+aipify-platform and aipify-platform-iz5z Production environments.
+Never reuse Preview/TEST flags. Does NOT alone authorize first charge.
+
+------------------------------------------------------------------------
+4) AUTHORIZED CUSTOMER ORG GATE
+------------------------------------------------------------------------
+TOKEN:
+YES_AUTHORIZED_CUSTOMER_ORG
+
+Meaning: Set AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID to the single
+owner-controlled Production organization UUID before first ordinary purchase.
+Pack reference: AIPIFY_COMMERCIAL_PRODUCTION_OWNER_PURCHASE_YES_PACKAGE_V9.md
+
+------------------------------------------------------------------------
+5) FIRST ORDINARY APP PURCHASE (owner-steered)
+------------------------------------------------------------------------
+TOKEN:
+YES_FIRST_ORDINARY_APP_PURCHASE
+
+Meaning: Owner-steered first real APP purchase after Production SQL + LIVE bind
++ checkout flags + authorized org are green. Fail-closed until this YES.
+
+------------------------------------------------------------------------
+6) DESIGN PACK CHECKOUT LIVE (product-scoped)
+------------------------------------------------------------------------
+TOKEN:
+YES_DESIGN_PACK_CHECKOUT_LIVE
+
+Meaning: Open Design Pack purchasable CTA / paid path after Staging TEST bind
+(already applied: YES_DESIGN_PACK_STRIPE_BIND). Separate from global catalog checkout.
+Does NOT imply YES_PRODUCTION_LIVE_STRIPE_PRICES for all products.
+
+------------------------------------------------------------------------
+7) STRIPE LIVE WEBHOOK REMEDIATION (from P0 pack — still outstanding)
+------------------------------------------------------------------------
+TOKEN A:
+YES_STRIPE_LIVE_WEBHOOK_AIPIFY_TECH_DOMAIN_REMAP_TO_APP_PRODUCTION
+
+TOKEN B:
+YES_STRIPE_LIVE_WEBHOOK_DESTINATION_WE_1TQJ8Z_DISABLE_AFTER_CANONICAL_GREEN
+
+TOKEN C:
+YES_STRIPE_LIVE_EVENT_RESEND_BACKLOG_WE_1TQJ8Z_TO_CANONICAL
+
+TOKEN D:
+YES_VERCEL_STRIPE_RUN_TOKEN_NEEDS_ATTENTION_AUDIT
+
+Pack: docs/platform/AIPIFY_STRIPE_LIVE_WEBHOOK_INCIDENT_P0_YES_PACK.text
+Order: A → canonical green → B → C as needed; D audit only.
+
+------------------------------------------------------------------------
+8) OPTIONAL COMMERCIAL POLICY TOKENS (V7 — not required for checkout design LIVE)
+------------------------------------------------------------------------
+YES_DOWNGRADE_WHILE_OVER_CAPACITY
+YES_IMMEDIATE_CANCEL_REVOKE
+YES_ANNUAL_BILLING
+
+Pack: docs/platform/AIPIFY_COMMERCIAL_PAYMENT_SUBSCRIPTION_PRODUCTION_YES_PACKAGE_V7.md
+
+------------------------------------------------------------------------
+ALREADY APPLIED / DO NOT RE-APPROVE
+------------------------------------------------------------------------
+YES_DESIGN_PACK_STRIPE_BIND — Staging TEST bind applied 2026-12-06
+  (prod_VlEKycNRwvXKH8 / price_1UjhsbJYPkrdM68V7BfyVRmm · purchasable=false)
+
+------------------------------------------------------------------------
+AGENT AUTHORITY REMINDER
+------------------------------------------------------------------------
+- SQL_APPLIED=false until exact per-token YES
+- No paid Production checkout without YES_PRODUCTION_CHECKOUT_FLAGS
+  (+ org gate / first-purchase tokens as required)
+- sk_live unset in agent shell this session → LIVE Stripe retrieve = NOT_RUN
+- Unified checkout UI merge (#948) is design/fail-closed only
+
+END.

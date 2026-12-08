@@ -8,6 +8,21 @@ lib/app-commerce/stripe-live-owner-price-manifest-v1.ts
 - 27 rows encoded · 26 explicit LIVE price IDs · 1 missing (sales_partner_starter_month)
 - Unit test: lib/app-commerce/stripe-live-owner-price-manifest-v1.test.ts
 
+## Production merge / LIVE (2026-12-08)
+PR_NUMBER: 948
+MERGE_SHA: ddd155305e4fe04ef2fea786e55f1e511fe8843d
+PRODUCTION_BOTH_SUCCESS: true
+  aipify-platform:     dpl_Bo91EtfjoDv7pZJV2LspL7yr6eVM (app.aipify.ai)
+  aipify-platform-iz5z: dpl_BRS1ZifQNa9XaF1FJNNMZUBfrSRX (aipify.ai / www)
+CODE_LIVE: true (unified-checkout markers on LIVE /start)
+LIVE_URLS:
+  https://aipify.ai/start
+  https://www.aipify.ai/start
+  https://app.aipify.ai/app/catalog
+PAYMENT_ENABLED_LIVE: false
+SQL_APPLIED: false
+CODE_LIVE_CHECKOUT_DESIGN: true
+
 ## Read-only verification status
 LIVE Stripe retrieve: NOT_RUN (sk_live not authorized in agent shell without separate secret YES).
 Design Pack price_1UkRu5JYPkrdM68VKnLrnxNj: proof evaluator expects type=one_time — API verify pending LIVE read.
@@ -30,12 +45,13 @@ CHECKOUT_GATES: CLOSED for real charges.
 - Scoped LIVE checkout activation (paid Production) — not this RESULT
 
 ## NEXT_EXISTING_TASK
-1. Merge unified checkout follow-up PR → CODE_LIVE for design surfaces.
-2. Owner LIVE read-only Stripe inventory: 26 explicit IDs + resolve Starter month + verify Design Pack one_time.
-3. Prepare consolidated YES_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1 pack (SQL candidates + SHA256) — no apply until YES.
-4. Commission/seller contracts — continue on existing commercial-readiness master without duplicate UI.
+1. DONE — #948 squash-merged; CODE_LIVE on /start + catalog hosts.
+2. Owner LIVE read-only Stripe inventory when sk_live authorized: 26 explicit IDs + resolve Starter month + verify Design Pack one_time.
+3. Seal YES_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1 SQL candidates after retrieve proof — no apply until YES_PRODUCTION_LIVE_STRIPE_PRICES.
+4. Keep checkout fail-closed until YES_PRODUCTION_CHECKOUT_FLAGS (+ org / first-purchase tokens).
+5. Continue commission/seller + commercial readiness ordinary code without duplicate jobs.
 
-STRIPE_LIVE_NEXT_ACTION: run retrieveStripePriceProof livemode for each explicit manifest ID when sk_live authorized; fill Starter month from inventory; seal YES pack for Production CSP bind.
+STRIPE_LIVE_NEXT_ACTION: authorize sk_live read-only → retrieveStripePriceProof for each explicit manifest ID; fill sales_partner_starter_month; seal Production CSP bind YES pack; do NOT enable paid checkout.
 
 SQL_APPLIED=false
 
