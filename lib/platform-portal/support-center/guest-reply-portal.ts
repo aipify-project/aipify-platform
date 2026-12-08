@@ -10,9 +10,14 @@ import {
 } from "./guest-reply-token";
 import { stripUnresolvedTemplatePlaceholders } from "@/lib/support-intake/sanitize";
 
+/**
+ * Flip to true only after protected SQL YES applies guest token store + RPCs.
+ * Until then secure association stays honest 503 / core_not_applied.
+ */
 export const SUPPORT_GUEST_REPLY_CORE_APPLIED = false as const;
 export const SUPPORT_GUEST_REPLY_RPC_LOOKUP = "get_platform_support_guest_reply_session" as const;
 export const SUPPORT_GUEST_REPLY_RPC_SUBMIT = "submit_platform_support_guest_reply" as const;
+export const SUPPORT_GUEST_REPLY_RPC_PERSIST = "persist_platform_support_guest_reply_token" as const;
 
 export type SupportGuestReplySession =
   | {
@@ -80,6 +85,40 @@ export function inspectLocalGuestReplyToken(input: {
     expiresAtIso: input.stored.expiresAtIso,
     localeHint: null,
   };
+}
+
+/**
+ * Persist opaque guest-reply token hash after outbound send preparation.
+ * Fail-closed when Core is not applied — never stores plaintext token.
+ */
+export async function persistSupportGuestReplyToken(input: {
+  tokenHash: string;
+  ticketId: string;
+  recipientEmailNormalized: string;
+  expiresAtIso: string;
+  messageId?: string | null;
+  rpc?: RpcClient;
+}): Promise<{ ok: true } | { ok: false; reason: "core_not_applied" | "persist_failed" }> {
+  if (!SUPPORT_GUEST_REPLY_CORE_APPLIED || !input.rpc) {
+    return { ok: false, reason: "core_not_applied" };
+  }
+  try {
+    const { data, error } = await input.rpc.rpc(SUPPORT_GUEST_REPLY_RPC_PERSIST, {
+      p_token_hash: input.tokenHash,
+      p_ticket_id: input.ticketId,
+      p_recipient_email: input.recipientEmailNormalized,
+      p_expires_at: input.expiresAtIso,
+      p_message_id: input.messageId ?? null,
+    });
+    if (error || !data || typeof data !== "object" || Array.isArray(data)) {
+      return { ok: false, reason: "persist_failed" };
+    }
+    const row = data as Record<string, unknown>;
+    if (row.ok === true) return { ok: true };
+    return { ok: false, reason: "persist_failed" };
+  } catch {
+    return { ok: false, reason: "persist_failed" };
+  }
 }
 
 export async function lookupSupportGuestReplySession(input: {

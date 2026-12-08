@@ -1,17 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  SUPPORT_GUEST_REPLY_CORE_APPLIED,
   lookupSupportGuestReplySession,
   submitSupportGuestReply,
 } from "@/lib/platform-portal/support-center/guest-reply-portal";
+import { createClient } from "@/lib/supabase/server";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 const NOINDEX = { ...NO_STORE, "X-Robots-Tag": "noindex, nofollow" } as const;
 
 type Ctx = { params: Promise<{ token: string }> };
 
+async function guestRpc() {
+  if (!SUPPORT_GUEST_REPLY_CORE_APPLIED) return undefined;
+  return createClient();
+}
+
 export async function GET(_request: NextRequest, context: Ctx) {
   const { token } = await context.params;
-  const session = await lookupSupportGuestReplySession({ token });
+  const rpc = await guestRpc();
+  const session = await lookupSupportGuestReplySession({ token, rpc });
   if (!session.ok) {
     const status =
       session.reason === "rate_limited" ? 429 : session.reason === "core_not_applied" ? 503 : 404;
@@ -40,10 +48,12 @@ export async function POST(request: NextRequest, context: Ctx) {
   const idempotencyKey =
     typeof body?.idempotencyKey === "string" ? body.idempotencyKey : null;
 
+  const rpc = await guestRpc();
   const result = await submitSupportGuestReply({
     token,
     body: message,
     idempotencyKey,
+    rpc,
   });
   if (!result.ok) {
     const status =

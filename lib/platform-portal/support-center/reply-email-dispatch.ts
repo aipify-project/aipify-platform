@@ -9,7 +9,13 @@ import {
   type SupportEmailDeliveryStatus,
   type SupportEmailSendResult,
 } from "./email-transport";
+import { persistSupportGuestReplyToken } from "./guest-reply-portal";
 import { normalizeSupportRecipientEmail } from "./guest-reply-token";
+
+type RpcClient = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  rpc: (fn: string, args?: Record<string, unknown>) => any;
+};
 
 export type SupportReplyEmailDispatchInput = {
   ticketId: string;
@@ -22,6 +28,8 @@ export type SupportReplyEmailDispatchInput = {
   /** Guest tickets may include secure reply token. */
   includeGuestReplyToken?: boolean;
   idempotencyKey?: string | null;
+  /** Optional Core client for guest-token persistence (secure association). */
+  rpc?: RpcClient;
 };
 
 export type SupportReplyEmailDispatchResult = {
@@ -31,11 +39,7 @@ export type SupportReplyEmailDispatchResult = {
   providerMessageId: string | null;
   reason: string;
   guestReplyPath: string | null;
-};
-
-type RpcClient = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  rpc: (fn: string, args?: Record<string, unknown>) => any;
+  guestTokenPersist: "persisted" | "core_not_applied" | "persist_failed" | "not_requested";
 };
 
 /**
@@ -116,6 +120,7 @@ export async function dispatchSupportReplyCustomerEmail(
       providerMessageId: null,
       reason: "recipient_unresolved",
       guestReplyPath: null,
+      guestTokenPersist: "not_requested",
     };
   }
 
@@ -132,6 +137,24 @@ export async function dispatchSupportReplyCustomerEmail(
     includeGuestReplyToken: Boolean(input.includeGuestReplyToken),
   });
 
+  let guestTokenPersist: SupportReplyEmailDispatchResult["guestTokenPersist"] =
+    "not_requested";
+  if (result.guestTokenRecord) {
+    const persisted = await persistSupportGuestReplyToken({
+      tokenHash: result.guestTokenRecord.tokenHash,
+      ticketId: result.guestTokenRecord.ticketId,
+      recipientEmailNormalized: result.guestTokenRecord.recipientEmailNormalized,
+      expiresAtIso: result.guestTokenRecord.expiresAtIso,
+      messageId: input.messageId,
+      rpc: input.rpc,
+    });
+    guestTokenPersist = persisted.ok
+      ? "persisted"
+      : persisted.reason === "core_not_applied"
+        ? "core_not_applied"
+        : "persist_failed";
+  }
+
   return {
     attempted: true,
     deliveryStatus: result.deliveryStatus,
@@ -139,6 +162,7 @@ export async function dispatchSupportReplyCustomerEmail(
     providerMessageId: result.providerMessageId,
     reason: result.reason,
     guestReplyPath: result.guestReplyPath,
+    guestTokenPersist,
   };
 }
 
@@ -162,7 +186,7 @@ export function diagnoseSupportReplyEmailFailure(input: {
     roots.push("SUPPORT_EMAIL_TRANSPORT_ENABLED_or_DELIVERY_LIVE_off");
   }
   if (input.emailDispatch.deliveryStatus === "held") {
-    roots.push("shared_provider_send_disarmed_outbox_held");
+    roots.push("support_delivery_held_unexpected");
   }
   if (input.emailDispatch.deliveryStatus === "blocked_unconfigured") {
     roots.push("RESEND_API_KEY_missing_on_process");
@@ -184,6 +208,6 @@ export function diagnoseSupportReplyEmailFailure(input: {
     rootCauses: roots.length ? roots : ["unknown"],
     nextOwnerAction: pass
       ? "none"
-      : "Staging YES: enable Support feature gates on existing shared Resend (RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT / support_public_reply allowlist); then bounded provider-arm YES for one authorized test recipient. No new Resend account/key/domain.",
+      : "Confirm Support feature gates + RESEND_API_KEY on the Platform runtime that serves ticket replies; recipient must resolve from ticket contact. Guest reply Core SQL YES if secure association still core_not_applied. No new Resend account/key/domain.",
   };
 }

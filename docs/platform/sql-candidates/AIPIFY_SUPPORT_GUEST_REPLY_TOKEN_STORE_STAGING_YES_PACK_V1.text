@@ -1,0 +1,61 @@
+AIPIFY_SUPPORT_GUEST_REPLY_TOKEN_STORE_STAGING_YES_PACK_V1
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Purpose: secure web guest-reply association (hash store + RPCs).
+Distinct from inbound email. Reuses existing Resend outbound infra only.
+No SQL apply until owner sends the named token below.
+
+Prerequisites already PASS:
+  Staging Support feature gates Preview ON
+  Bounded transport send + OWNER_INBOX_DELIVERY=PASS
+  providerMessageId=01a24c0e-30f1-721f-aaea-652743871d03
+  Ticket-reply integration code: Support feature gates = Support delivery arm
+    (SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED remains false)
+
+======================================================================
+CANDIDATES (committed)
+======================================================================
+path=docs/platform/sql-candidates/platform_support_guest_reply_token_store_v1.sql
+SHA256=2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae
+
+rollback=
+  docs/platform/sql-candidates/platform_support_guest_reply_token_store_rollback_v1.sql
+  SHA256=4b4930b6b2e9728f5dee3826381fdf657a27e064968b242c9f37817e5364d662
+
+RESULT (code prep):
+  docs/platform/AIPIFY_SUPPORT_PUBLIC_REPLY_STAGING_OWNER_RECEIPT_EVIDENCE.text
+  lib/platform-portal/support-center/guest-reply-portal.ts
+    SUPPORT_GUEST_REPLY_CORE_APPLIED=false until this YES is applied
+  After apply: flip SUPPORT_GUEST_REPLY_CORE_APPLIED=true in ordinary code PR
+
+env=staging:auedugihkduoaikfusqe
+Production: NOT authorized by this pack
+
+Apply rules:
+  1) Verify SHA256 before apply
+  2) Apply candidate once; record schema_migrations key by filename
+  3) Postflight: table exists · three RPCs exist · RLS revoke retained
+  4) Smoke: persist hash → get session → submit inbound guest message → idempotent replay
+  5) Do not enable SUPPORT_INBOUND_EMAIL_ENABLED
+  6) Do not arm SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED
+  7) No Production · no bulk email · no new Resend key/domain
+
+Forbidden:
+  Auto-link guest email to APP accounts
+  Trusting From header for association
+  Claiming inbound email PASS
+
+======================================================================
+OWNER SEND FORMAT
+======================================================================
+YES_APPLY_STAGING_SUPPORT_GUEST_REPLY_TOKEN_STORE_V1
+
+env=staging:auedugihkduoaikfusqe
+
+path=docs/platform/sql-candidates/platform_support_guest_reply_token_store_v1.sql
+SHA256=2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae
+
+rollback_path=docs/platform/sql-candidates/platform_support_guest_reply_token_store_rollback_v1.sql
+rollback_SHA256=4b4930b6b2e9728f5dee3826381fdf657a27e064968b242c9f37817e5364d662
+
+END

@@ -113,6 +113,19 @@ export const SUPPORT_EMAIL_PROVIDER_REQUIREMENTS = {
   rateLimitNote: "Per-ticket and per-recipient limits required before LIVE.",
 } as const;
 
+/**
+ * Support delivery arm — derived from Support feature gates + shared Resend.
+ * Independent of SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED so unrelated outbox stays held.
+ */
+export function isSupportEmailDeliveryArmed(): boolean {
+  return (
+    SUPPORT_EMAIL_TRANSPORT_ENABLED &&
+    SUPPORT_EMAIL_DELIVERY_LIVE &&
+    SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED &&
+    isResendApiKeyConfigured()
+  );
+}
+
 export function getSupportEmailTransportGateState() {
   return {
     transportEnabled: SUPPORT_EMAIL_TRANSPORT_ENABLED,
@@ -123,6 +136,8 @@ export function getSupportEmailTransportGateState() {
     resendConfigured: isResendApiKeyConfigured(),
     sharedTransportAllowed: SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
     sharedProviderArmed: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
+    supportDeliveryArmed: isSupportEmailDeliveryArmed(),
+    note: "Support ticket-reply send uses Support feature gates; global SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED stays false so unrelated outbox cannot drain.",
   } as const;
 }
 
@@ -289,19 +304,20 @@ export async function sendSupportTransactionalEmail(
   });
   const outbox = enqueueSystemEmailOutbox(draft);
 
-  // Durable intent recorded. Provider HTTP only when shared provider arm is open.
-  if (!SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED || outbox.state === "held" || outbox.state === "suppressed") {
+  // Support feature gates are the Support delivery arm for ticket-reply email.
+  // Do NOT require SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED — opening that global arm
+  // would imply releasing unrelated shared outbox events. Support sends only when
+  // SUPPORT_EMAIL_* gates (already verified above) + shared allowlist + Resend are ready.
+  // Outbox may still report "held" for the global arm; that must not block Support.
+  if (outbox.state === "suppressed") {
     return {
       ok: false,
-      deliveryStatus: outbox.state === "held" ? "held" : "blocked_gate_off",
-      emailStatus: outbox.state === "held" ? "held" : "not_sent",
+      deliveryStatus: "blocked_gate_off",
+      emailStatus: "not_sent",
       providerMessageId: null,
       guestReplyPath,
       guestTokenRecord,
-      reason:
-        outbox.state === "held"
-          ? "shared_provider_send_disarmed — outbox held awaiting bounded-test / owner YES (reuses existing Resend)."
-          : `outbox_${outbox.state}:${outbox.gateReason ?? outbox.holdReason ?? "blocked"}`,
+      reason: `outbox_suppressed:${outbox.gateReason ?? outbox.holdReason ?? "blocked"}`,
       outboxState: outbox.state,
     };
   }

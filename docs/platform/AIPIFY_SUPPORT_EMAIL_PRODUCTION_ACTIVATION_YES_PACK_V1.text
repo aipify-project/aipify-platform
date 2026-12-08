@@ -1,0 +1,101 @@
+AIPIFY SUPPORT CUSTOMER-REPLY EMAIL — CONSOLIDATED PRODUCTION ACTIVATION YES PACK V1
+Date: 2026-12-06 | Agent 3 | Commercial Readiness
+PREPARED ONLY — not authorization. No Production activation until owner sends named tokens.
+
+================================================================================
+STAGING PROOF (COMPLETE — DO NOT REPEAT BOUNDED TRANSPORT TEST)
+================================================================================
+Feature gates Preview (aipify-platform):
+  SUPPORT_EMAIL_TRANSPORT_ENABLED=true
+  SUPPORT_EMAIL_DELIVERY_LIVE=true
+  Reused RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT
+  NO new Resend account/key/domain
+
+Bounded transport path (Preview one-shot · not Platform ticket workflow):
+  event=support_public_reply
+  to=svein@bedriftsystem.no
+  idempotency_key=support-public-reply-staging-bounded-1
+  providerMessageId=01a24c0e-30f1-721f-aaea-652743871d03
+  OWNER_EMAIL_RECEIPT_CONFIRMED=true
+  OWNER_INBOX_DELIVERY=PASS (2026-12-06 16:52 local)
+  Evidence:
+    docs/platform/AIPIFY_SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_SEND_EVIDENCE.text
+    docs/platform/AIPIFY_SUPPORT_PUBLIC_REPLY_STAGING_OWNER_RECEIPT_EVIDENCE.text
+
+Path classification:
+  Bounded transport PASS ≠ Platform ticket-reply E2E yet
+  Ticket-reply integration code now uses Support feature gates as Support delivery arm
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED remains false (unrelated outbox cannot drain)
+
+================================================================================
+REMAINING BEFORE PRODUCTION (ORDERED)
+================================================================================
+A) Staging guest-reply Core SQL (secure association)
+   Pack: docs/platform/sql-candidates/AIPIFY_SUPPORT_GUEST_REPLY_TOKEN_STORE_STAGING_YES_PACK_V1.text
+   Candidate SHA256=2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae
+   After apply: flip SUPPORT_GUEST_REPLY_CORE_APPLIED=true (ordinary code)
+   Smoke: persist → guest page session → submit inbound → Platform timeline
+
+B) Staging Platform ticket-reply functional check (ONE existing ticket · no duplicate
+   bounded-transport script; use admin public reply on Staging Preview with gates ON)
+   Expect: inbox_persisted + emailStatus=sent + providerMessageId
+   guestTokenPersist=persisted after (A)
+   Negative: internal note → no email
+
+C) Inbound email association — SEPARATE YES (not this pack)
+   SUPPORT_INBOUND_EMAIL_ENABLED remains false
+   Secure web guest reply ≠ inbound PASS
+
+D) Production env (only after A+B PASS evidence)
+   Project: aipify-platform (+ iz5z if Support API serves there)
+   Core: qbcqoixhrvhnuwphefvw
+   SUPPORT_EMAIL_TRANSPORT_ENABLED=true
+   SUPPORT_EMAIL_DELIVERY_LIVE=true
+   Reuse existing RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT
+   Guest SQL Production apply (same candidate after Staging SQL PASS) — separate named YES
+   Named ticket list required for any Production verify send
+   NO bulk · NO new Resend · NO SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED flip
+
+================================================================================
+EXACT OWNER YES TOKENS
+================================================================================
+```text
+YES_APPLY_STAGING_SUPPORT_GUEST_REPLY_TOKEN_STORE_V1
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/platform_support_guest_reply_token_store_v1.sql
+SHA256=2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae
+rollback_SHA256=4b4930b6b2e9728f5dee3826381fdf657a27e064968b242c9f37817e5364d662
+```
+
+```text
+YES ACTIVATE SUPPORT EMAIL FEATURE GATES Production qbcqoixhrvhnuwphefvw
+SUPPORT_EMAIL_TRANSPORT_ENABLED=true
+SUPPORT_EMAIL_DELIVERY_LIVE=true
+reuse existing RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT
+event=support_public_reply
+NO new Resend account/key/domain
+NO bulk
+named_ticket_list_required=true
+ONLY after Staging ticket-reply functional PASS + guest Core applied
+```
+
+```text
+YES_APPLY_PRODUCTION_SUPPORT_GUEST_REPLY_TOKEN_STORE_V1
+env=production:qbcqoixhrvhnuwphefvw
+(only after Staging guest SQL PASS)
+path=docs/platform/sql-candidates/platform_support_guest_reply_token_store_v1.sql
+SHA256=2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae
+```
+
+================================================================================
+NOT AUTHORIZED BY THIS PACK ALONE
+================================================================================
+- Production env flips
+- Production / Staging SQL apply
+- SUPPORT_INBOUND_EMAIL_ENABLED
+- SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=true
+- Repeat bounded transport test / duplicate test emails
+- New Resend account, key, or domain
+- Unnecessary deployments
+
+END

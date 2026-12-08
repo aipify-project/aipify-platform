@@ -40,16 +40,16 @@ P0 SUPPORT JOURNEY STATUS
 ================================================================================
 Public intake + ticket create: PASS (owner; not rebuilt)
 Admin public reply inbox: PASS (owner)
-Customer email delivery: FAIL until Staging feature-gate + bounded provider-arm YES
+Customer email delivery: BOUNDED_TRANSPORT PASS + OWNER_INBOX_DELIVERY=PASS; Platform ticket-reply path code-integrated (Support gates = delivery arm)
 Secure web guest reply page: CODE mounted at /support/guest-reply/[token]
   Core token store RPC: NOT applied (SUPPORT_GUEST_REPLY_CORE_APPLIED=false) → 503 honest
 Inbound email webhook route: mounted fail-closed (SUPPORT_INBOUND_EMAIL_ENABLED=false)
   Secure web ≠ inbound email PASS
 Internal notes: never call email dispatch
 
-FUNCTIONAL_OPERATIONAL (customer email): NO — protected Staging YES required
-STAGING_FUNCTIONAL_PASS: NO — no authorized send executed
-OWNER_QA: PENDING
+FUNCTIONAL_OPERATIONAL (bounded transport): PASS (owner receipt)
+STAGING_TICKET_REPLY_E2E: PENDING (needs guest Core SQL YES + one admin reply on Staging)
+OWNER_QA: receipt confirmed 2026-12-06 16:52
 
 ================================================================================
 MARKETING / LEARNING
@@ -97,5 +97,28 @@ Bounded send (attempts=1):
   outboxSafety: held before+after · compileTimeProviderArmed=false
   HTTP window SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_HTTP closed after send
   Evidence: docs/platform/AIPIFY_SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_SEND_EVIDENCE.text
-  Owner inbox confirmation: pending
+  Owner inbox confirmation: OWNER_INBOX_DELIVERY=PASS (2026-12-06 16:52)
+
+
+======================================================================
+OWNER RECEIPT + INTEGRATION DELTA (2026-12-06 evening)
+======================================================================
+OWNER_EMAIL_RECEIPT_CONFIRMED=true
+OWNER_INBOX_DELIVERY=PASS
+Path: BOUNDED_TRANSPORT_ONLY (not Platform ticket reply workflow)
+Do not repeat bounded transport test.
+
+Ticket-reply integration:
+  sendSupportTransactionalEmail now sends when Support feature gates + Resend ready
+  Does NOT open SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED (unrelated outbox stays held)
+
+Secure customer reply association:
+  Guest token persist wired (fail-closed until Core)
+  SQL YES pack: docs/platform/sql-candidates/AIPIFY_SUPPORT_GUEST_REPLY_TOKEN_STORE_STAGING_YES_PACK_V1.text
+  SHA256=2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae
+  SUPPORT_GUEST_REPLY_CORE_APPLIED remains false until SQL YES
+  Inbound email remains disabled (separate YES)
+
+Production pack (prepared only):
+  docs/platform/AIPIFY_SUPPORT_EMAIL_PRODUCTION_ACTIVATION_YES_PACK_V1.text
 

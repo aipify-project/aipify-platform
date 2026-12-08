@@ -323,6 +323,7 @@ export async function sendPublicSupportReply(input: {
     recipientName: input.recipientName ?? null,
     includeGuestReplyToken: input.includeGuestReplyToken ?? Boolean(recipient.email),
     idempotencyKey: input.idempotencyKey ?? `support-public-reply:${input.ticketId}:${row.id}`,
+    rpc: input.rpc,
   });
 
   // Inbox persist is authoritative and is never erased by a failed/blocked email send.
