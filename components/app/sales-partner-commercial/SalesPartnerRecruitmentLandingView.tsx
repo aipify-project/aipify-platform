@@ -1,6 +1,11 @@
 "use client";
 
 import { parseRecruitmentBenefitsText } from "@/lib/sales-partner-commercial-product/recruitment-benefits";
+import {
+  defaultPageStudioDesign,
+  ensureReadableHeroText,
+  type PageStudioDesignSettings,
+} from "@/lib/sales-partner-commercial-product/page-studio-design";
 
 export type RecruitmentLandingViewLabels = {
   formPreview: string;
@@ -27,6 +32,7 @@ export type RecruitmentLandingViewModel = {
   privacyUrl?: string | null;
   logoPath?: string | null;
   destinationWebsiteUrl?: string | null;
+  design?: PageStudioDesignSettings | null;
 };
 
 type Props = {
@@ -61,6 +67,21 @@ export function SalesPartnerRecruitmentLandingView({
 }: Props) {
   const sections = parseRecruitmentBenefitsText(model.benefitsText);
   const initials = (model.companyDisplayName || "SP").trim().slice(0, 2).toUpperCase();
+  const design = model.design ?? defaultPageStudioDesign();
+  const heroText = ensureReadableHeroText(design.heroBackground, design.heroText);
+  const radiusClass = design.borderRadius === "sharp" ? "rounded-none" : "rounded-2xl";
+  const logoJustify =
+    design.logoPlacement === "left"
+      ? "justify-start"
+      : design.logoPlacement === "right"
+        ? "justify-end"
+        : "justify-center";
+  const heroAlign =
+    design.logoPlacement === "left"
+      ? "text-left"
+      : design.logoPlacement === "right"
+        ? "text-right"
+        : "text-center";
 
   return (
     <div className={compact ? "space-y-4" : "space-y-6"}>
@@ -73,16 +94,26 @@ export function SalesPartnerRecruitmentLandingView({
         </p>
       ) : null}
 
-      <div className="overflow-hidden rounded-2xl border border-[color:var(--aipify-border)] bg-white shadow-sm">
-        <div className="relative bg-[color:var(--aipify-companion-purple)] px-6 pb-12 pt-8 text-center text-white">
+      <div
+        className={`overflow-hidden border border-[color:var(--aipify-border)] bg-white shadow-sm ${radiusClass}`}
+      >
+        <div
+          className={`relative px-6 pb-12 pt-8 ${heroAlign}`}
+          style={{ backgroundColor: design.heroBackground, color: heroText }}
+        >
           <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
-          <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-white/70 bg-white/15 text-sm font-semibold">
-            {model.logoPath ? (
-              // eslint-disable-next-line @next/next/no-img-element -- merchant logo path from Core; not a static import
-              <img src={model.logoPath} alt="" className="h-full w-full object-cover" />
-            ) : (
-              initials
-            )}
+          <div className={`mt-5 flex ${logoJustify}`}>
+            <div
+              className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 bg-white/15 text-sm font-semibold"
+              style={{ borderColor: `${heroText}B3` }}
+            >
+              {model.logoPath ? (
+                // eslint-disable-next-line @next/next/no-img-element -- merchant logo path from Core; not a static import
+                <img src={model.logoPath} alt="" className="h-full w-full object-contain" />
+              ) : (
+                initials
+              )}
+            </div>
           </div>
           <h1 className="mt-4 text-2xl font-semibold sm:text-3xl">{model.headline}</h1>
           <p className="mt-2 text-sm opacity-90 sm:text-base">{model.programDisplayName}</p>
@@ -184,7 +215,13 @@ export function SalesPartnerRecruitmentLandingView({
             <button
               type="submit"
               disabled
-              className="inline-flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white opacity-50 sm:w-auto"
+              className={`inline-flex min-h-10 w-full items-center justify-center px-4 text-sm font-medium opacity-50 sm:w-auto ${
+                design.borderRadius === "sharp" ? "rounded-none" : "rounded-[10px]"
+              }`}
+              style={{
+                backgroundColor: design.ctaBackground,
+                color: design.ctaText,
+              }}
               title={labels.formSubmitDisabled}
             >
               {labels.formSubmit}

@@ -1,6 +1,7 @@
 /**
- * Fixed Aipify-hosted recruitment landing for tenant_commercial programs.
- * Owner edits content fields only — no customer CSS/colors/page builder.
+ * Aipify-hosted recruitment landing for tenant_commercial programs.
+ * Content fields plus Page Studio design (templates/colors) persisted via
+ * locale_versions `_studio` — no arbitrary customer CSS/JS.
  * Preserves compatibility with sales_partner_program_branding rows.
  */
 

@@ -1,10 +1,10 @@
 AIPIFY_AGENT2_PAGE_STUDIO_RECRUITMENT_OPERATIONAL_MASTER_V1 — P0 RESULT
-2026-12-06 | Agent 2
+2026-12-06 | Agent 2 | updated after CODE_LIVE
 
 STATUS
-- CODE_LIVE: pending (PR not yet merged)
+- CODE_LIVE: true (PR #945 → merge cfff28314 on main; Production READY both projects)
 - STAGING_FUNCTIONAL_PASS: retained prior Continuation V2 (9b488a695) — not retested
-- FUNCTIONAL_OPERATIONAL: pending owner browser Save/Publish after LIVE
+- FUNCTIONAL_OPERATIONAL: pending owner browser Save/Publish confirmation
 - EMAIL_DELIVERY_PASS: not started (Agent 3 transport; separate YES)
 - OWNER_QA: pending
 - OVERALL_COMPLETE: false
@@ -24,6 +24,7 @@ FIX
 4. Customer copy: gateDiagnosis no longer names internal env flag tokens; gateReady when
    storage is authorized. Seven locales (en/no/sv/da/pl/uk/es).
 5. Publish success maps landing from publish API `result.landing`.
+6. Preview typecheck fail on SettingsActionFooter note `null` vs `undefined` fixed (e8b2367a6).
 
 CHANGED FILES
 - components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx
@@ -37,8 +38,14 @@ CHECKS
 - operational-isolation.contract.test.ts: ok
 - locale keys present in all 7 locales
 - Preview #945 first fail dpl_6sJmPFqrrCggAjrpifCAkbPVfTTL: TS2322 note null vs undefined at SettingsActionFooter (panel L629) → fixed e8b2367a6
+- Both Preview SUCCESS → merge #945
 
-OWNER QA PATH (after CODE_LIVE)
+DEPLOYMENTS (P0 merge Production)
+- aipify-platform: dpl_36i8pDA2eDxkxD1M6Rg13S69phNs READY · aliases include https://app.aipify.ai
+- aipify-platform-iz5z: dpl_EMP9R9wSB7jw8pJC1BgbXzQTxtQu READY · aliases include https://aipify.ai · https://www.aipify.ai · https://super.aipify.ai
+- Merge SHA: cfff28314737af46306245e05e4b06da88499f42 (ancestor of current main)
+
+OWNER QA PATH
 1. Open APP → Sales Partner → Settings → Recruitment (authorized merchant).
 2. Confirm Save and Publish are enabled (not “draft storage not authorized”).
 3. Save draft → refresh → content retained.
@@ -46,7 +53,7 @@ OWNER QA PATH (after CODE_LIVE)
 5. Open public URL; edit draft; Publish changes → same permanent URL; slug locked.
 6. Confirm no Delete / ordinary Unpublish control.
 
-NOT IN THIS PR
-- Page Studio phase A–C design expansion (follows after P0 LIVE)
+NOT COMPLETE IN P0
+- Page Studio phase A–C design expansion (next)
 - Applicant acknowledgement email (Agent 3; separate YES)
 - SQL / env / Stripe / Production data mutation
