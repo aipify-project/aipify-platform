@@ -1,0 +1,67 @@
+AIPIFY_AGENT5_KNOWLEDGE_PUBLICATION_AND_RETRIEVAL_P0_20261207_RESULT
+Date: 2026-12-08
+Agent: 5
+Branch: agent/knowledge-publication-retrieval-p0-20261207
+Base: origin/main cfff28314
+
+========================================================================
+GATES (in progress)
+========================================================================
+CODE_LIVE: pending_pr
+FUNCTIONAL_LIVE: false
+OVERALL_COMPLETE: false
+
+========================================================================
+P0.1 ROOT CAUSE
+========================================================================
+Bulk Publish/Unpublish/Archive/Delete disabled:
+  EXPECTED SAFETY GATE — not a missing button wiring bug.
+  Guard: lib/platform-knowledge-evolution/csv-import/distribution.ts
+  isBulkKnowledgePublicationEnabled() requires
+  INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E === "PASS"
+  Current: MISSING
+  YES pack (do not activate without actor evidence):
+  docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
+  Token: YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+
+Individual Publish appears broken for operators:
+  1) UI only shows Publish when workflow_status === "approved" (Send for review otherwise) — expected.
+  2) Core `_kel278_assert_publishable` requires approved + non-empty audiences +
+     visibility_purposes faq_display|kompis_retrieval (+ not pending_classification).
+  3) CODE DEFECT FIXED THIS PR: saving an existing FAQ/Article used
+     update_article_metadata only — audiences/visibility were NOT persisted
+     (create path did; edit path did not). Publish then failed in Core while
+     runAction silently ignored non-OK responses (no operator-facing error).
+
+Prior commercial RESULT already noted Production published count ≈ 0 and bulk fail-closed.
+
+========================================================================
+CHANGES THIS INCREMENT (ordinary code)
+========================================================================
+- Persist audiences + visibility_purposes on existing-record Save via
+  update_article_audiences before/with metadata save
+- Persist audiences immediately before individual Publish
+- Client readiness check mirroring Core publish rules
+- Surface mapped publish/save errors in localized business language (en/no/sv/da/pl/uk/es)
+- Clarify bulk fail-closed copy (actor E2E still required)
+- Decouple assertExplicitAudiencesForPublish from bulk isolation gate
+  (individual publish must not inherit bulk block)
+
+Untouched:
+- Bulk gate remains fail-closed (AUTHENTICATED_ACTOR_E2E=MISSING)
+- No mass publish of inventory
+- No SQL apply / Public Chain / Stripe
+
+========================================================================
+REMAINING QUEUE
+========================================================================
+P0.2 Staging E2E: draft → review → approve → publish → reload (auth session)
+P0.3 Bulk machinery after AUTHENTICATED_ACTOR_E2E YES (preview + confirm + batches)
+P0.4 Retrieval by audience/locale after controlled publish of fixtures
+P0.5 Suspended-account Norwegian regression
+P0.6 Full Staging acceptance matrix
+
+========================================================================
+TESTS
+========================================================================
+npx tsx --test lib/platform-knowledge-evolution/admin/publish-readiness.test.ts → PASS
