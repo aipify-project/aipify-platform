@@ -128,7 +128,7 @@ export function CertifiedSalesPartnerExamPanel({
 }: {
   labels: CspExamLabels;
   locale: string;
-  /** Academy product track — kompis_web (live) · kompis_bedrift / sales_partner (draft until Core publish). */
+  /** Academy product track — kompis_web, kompis_bedrift, or sales_partner. */
   productKey?: "kompis_web" | "kompis_bedrift" | "sales_partner";
   /** Start the first attempt as soon as the panel mounts (right-column exam workspace). */
   autoStart?: boolean;
@@ -494,7 +494,7 @@ export function CertifiedSalesPartnerExamPanel({
                 <span>{labels.certificationRecorded}</span>
               </p>
               <a
-                href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}`}
+                href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(productKey)}`}
                 className="inline-flex rounded-xl border border-[color:var(--aipify-border-strong)] bg-[color:var(--aipify-surface)] px-4 py-2 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
               >
                 {labels.downloadCertificate}
