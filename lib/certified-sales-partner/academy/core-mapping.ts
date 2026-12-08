@@ -3,7 +3,7 @@
  * positions (`csp_academy_questions.position`, 1-based). Core accepts `p_answers` keyed by position.
  * Pure and client-safe — contains no answers.
  */
-const LOCAL_ID_RE = /^kw_q(\d{2,3})$/;
+const LOCAL_ID_RE = /^(?:kw|kb|sp)_q(\d{2,3})$/;
 
 export function localQuestionIdToCorePosition(id: string): number | null {
   const m = LOCAL_ID_RE.exec(id);

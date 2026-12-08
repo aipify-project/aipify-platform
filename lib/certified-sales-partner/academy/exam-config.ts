@@ -3,8 +3,7 @@
  *
  * POLICY (flagged in INVENTORY RESULT — do not activate unpublished courses without owner YES):
  *  - Kompis Web: approved 15-from-25 with retake rotation (PR #356).
- *  - Bedrift + Sales Partner: proposed 20-from-20 (all questions), 80% pass (16/20).
- *    No disjoint retake rotation until bank grows ≥25 or owner picks another model.
+ *  - Bedrift + Sales Partner: 20-from-20 (all questions), 80% pass (16/20), certification live.
  */
 import {
   CSP_KOMPIS_BEDRIFT_COURSE_KEY,
@@ -76,7 +75,7 @@ export const CSP_ACADEMY_EXAM_CONFIGS: Readonly<Record<CspAcademyProductId, CspA
   kompis_bedrift: {
     productId: "kompis_bedrift",
     courseKey: CSP_KOMPIS_BEDRIFT_COURSE_KEY,
-    certificationLive: false,
+    certificationLive: true,
     practiceAllowed: true,
     selectionMode: "all_questions_v1",
     questionsPerAttempt: 20,
@@ -86,12 +85,12 @@ export const CSP_ACADEMY_EXAM_CONFIGS: Readonly<Record<CspAcademyProductId, CspA
     retake: DEFAULT_RETAKE,
     variantIdPrefix: "kb_exam",
     policyNote:
-      "Proposed 20/20 all-questions; no retake rotation of 5 until bank ≥25 or owner YES on alternate model. Draft — no official certificates.",
+      "20/20 all-questions, 80% (16 correct). Retake reshuffles order. Rotation of a 5-question subset waits until the bank grows.",
   },
   sales_partner: {
     productId: "sales_partner",
     courseKey: CSP_SALES_PARTNER_COURSE_KEY,
-    certificationLive: false,
+    certificationLive: true,
     practiceAllowed: true,
     selectionMode: "all_questions_v1",
     questionsPerAttempt: 20,
@@ -101,7 +100,7 @@ export const CSP_ACADEMY_EXAM_CONFIGS: Readonly<Record<CspAcademyProductId, CspA
     retake: DEFAULT_RETAKE,
     variantIdPrefix: "sp_exam",
     policyNote:
-      "Proposed 20/20 all-questions; Core product_key sales_partner missing from csp_sales_products seed — SQL YES required before publish. Draft — no official certificates.",
+      "20/20 all-questions, 80% (16 correct). Product row stays unpublished until a separate commercial publish. Certification uses the shared course record.",
   },
 };
 

@@ -36,7 +36,7 @@ test("Bedrift bank: 20 unique ids, full locale blocks, 20/20 selection", () => {
   assert.equal(new Set(KOMPIS_BEDRIFT_QUESTION_IDS).size, 20);
   const cfg = CSP_ACADEMY_EXAM_CONFIGS.kompis_bedrift;
   assert.equal(cfg.questionsPerAttempt, 20);
-  assert.equal(cfg.certificationLive, false);
+  assert.equal(cfg.certificationLive, true);
   assert.ok(cfg.policyNote);
   for (const q of KOMPIS_BEDRIFT_QUESTION_BANK) {
     assert.equal(q.productId, "kompis_bedrift");
@@ -65,7 +65,7 @@ test("Sales Partner bank: 20 unique ids, full locale blocks, 20/20 selection", (
   assert.equal(new Set(SALES_PARTNER_QUESTION_IDS).size, 20);
   const cfg = CSP_ACADEMY_EXAM_CONFIGS.sales_partner;
   assert.equal(cfg.questionsPerAttempt, 20);
-  assert.equal(cfg.certificationLive, false);
+  assert.equal(cfg.certificationLive, true);
   for (const q of SALES_PARTNER_QUESTION_BANK) {
     assert.equal(q.productId, "sales_partner");
     for (const locale of LOCALES) {
@@ -117,10 +117,11 @@ test("product registry resolves three tracks", () => {
   assert.equal(resolveAcademyProduct("unknown"), null);
 });
 
-test("draft courses force practice mode (no official certificates)", () => {
+test("live courses accept certification mode", () => {
   assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.kompis_web, "certification"), "certification");
-  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.kompis_bedrift, "certification"), "practice");
-  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.sales_partner, "certification"), "practice");
+  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.kompis_bedrift, "certification"), "certification");
+  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.sales_partner, "certification"), "certification");
+  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.kompis_bedrift, "practice"), "practice");
 });
 
 test("option shuffle is deterministic and keeps option ids", () => {
