@@ -6,7 +6,7 @@ Assignment: AIPIFY_AGENT4_COMMERCE_INTEGRATION_FINAL_COMPLETION_V1
 ======================================================================
 VERDICT (honest — no false OVERALL_COMPLETE)
 ======================================================================
-CODE_LIVE=false (pending Preview → merge → Production)
+CODE_LIVE=true
 FUNCTIONAL_OPERATIONAL=false
 OVERALL_COMPLETE=false
 E2E_STATUS=BLOCKED_NO_MERCHANT_INSTALL_SESSION
@@ -51,9 +51,9 @@ WHAT SHIPPED (ordinary code)
 ======================================================================
 REQUIRED FLAGS
 ======================================================================
-PR: (pending push)
-MERGE_SHA: pending
-PRODUCTION_STATUS: pending both aliases after merge
+PR: https://github.com/aipify-project/aipify-platform/pull/952
+MERGE_SHA: 95e92615403a6c671bf55491f89f5abb962276d5
+PRODUCTION_STATUS: SUCCESS both (aipify-platform + aipify-platform-iz5z)
 
 SHOPIFY_CONNECTION=CODE_READY (OAuth+vault+#881; live health/catalog bind shipped;
   live PASS requires merchant re-authorize session)
@@ -82,7 +82,7 @@ OWNER_APPROVAL_REQUIRED=
   - Economic / commission writer activation
   - Stripe / payouts / refunds (out of scope; unchanged)
 
-CODE_LIVE=false
+CODE_LIVE=true
 FUNCTIONAL_OPERATIONAL=false
 OVERALL_COMPLETE=false
 
