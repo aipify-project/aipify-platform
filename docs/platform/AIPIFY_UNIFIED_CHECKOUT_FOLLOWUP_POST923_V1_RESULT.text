@@ -8,16 +8,20 @@ PR #923: MERGED (acknowledged) — kickoff/catalog only; unified checkout was NO
 - No lib/unified-checkout/* on main before follow-up branch rebase.
 - 4 commits + 1 polish commit rebased onto main on branch tip 950f5f736.
 
-## Follow-up PR (exactly one)
-Create from (if no open PR):
-  https://github.com/aipify-project/aipify-platform/compare/main...agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206?expand=1
+## Follow-up PR (exactly one — not #923)
+Compare / open PR:
+  https://github.com/aipify-project/aipify-platform/compare/main...agent1/unified-checkout-followup-20261208?expand=1
 
-Title: Agent 1: Unified checkout design follow-up (post #923)
-Scope: unified checkout + Design Pack TEST bind docs + Finance RLS YES pack docs only.
+Title: Agent 1: Unified checkout + post-#923 commercial delta (follow-up)
 
-Branch pushed: agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206 @ d3981932f (rebased on main + Stripe manifest V1 ordinary code).
+Scope (origin/main..tip only):
+  Unified checkout (/start + APP) · Design Pack TEST bind docs · Finance RLS YES pack (SQL_APPLIED=false) · Stripe LIVE owner manifest V1 ordinary code.
 
-Agent gh API: unavailable (Invalid Unonight token / proxy 403). Owner or CI may open PR from compare link above; squash merge when green.
+Branches pushed (same tip):
+  agent1/unified-checkout-followup-20261208 @ d92ea80be
+  agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206 (sync to same tip after push)
+
+gh pr create: BLOCKED (invalid gh token / API Forbidden). Owner: open from compare link · squash merge when green · OWNER_APPROVED_CHECKOUT_MERGE.
 
 ## After merge — owner visual QA LIVE URLs
 Public /start (Buddy Web sales):
