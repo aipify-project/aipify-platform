@@ -10843,5 +10843,73 @@
     "consequences": "Consequences",
     "requiredPermissions": "Required permissions",
     "working": "Working…"
+  },
+  "operationalMonitoring": {
+    "title": "Operational monitoring",
+    "subtitle": "Mandatory commercial and reliability alerts for authorized Platform operators.",
+    "acknowledge": "Acknowledge",
+    "resolve": "Resolve",
+    "viewRecord": "Open record",
+    "escalate": "Escalate",
+    "deliveryFailed": "Delivery failed",
+    "unread": "Unread operational alerts",
+    "events": {
+      "payment_received_entitlement_missing": {
+        "title": "Payment received without entitlement",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "stripe_core_reconciliation_mismatch": {
+        "title": "Stripe and Core reconciliation mismatch",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "payment_failed": {
+        "title": "Payment failed",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "invoice_or_receipt_missing": {
+        "title": "Invoice or receipt missing",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "seller_attribution_missing": {
+        "title": "Seller attribution missing",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "commission_calculation_missing": {
+        "title": "Commission calculation missing",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "commission_calculation_failed": {
+        "title": "Commission calculation failed",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "commission_ready_manual_payout": {
+        "title": "Commission ready for manual payout",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "integration_failure": {
+        "title": "Integration failure",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "shopify_woocommerce_sync_failure": {
+        "title": "Commerce sync failure",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "unusual_ai_usage_or_cost": {
+        "title": "Unusual AI usage or cost",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "product_activation_failure": {
+        "title": "Product activation failure",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "email_delivery_failed": {
+        "title": "Email delivery failed",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      },
+      "self_healing_unresolved": {
+        "title": "Unresolved self-healing incident",
+        "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
+      }
+    }
   }
 }

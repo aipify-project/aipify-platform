@@ -1,0 +1,98 @@
+AIPIFY_AGENT3_SUPPORT_COMMUNICATION_AUTOMATION_FINAL_COMPLETION_YES_PACK_V1
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Date: 2026-12-08 | Agent 3
+Collects ALL outstanding protected Production approvals for this consolidated job.
+SQL apply and feature activation remain SEPARATE sequential owner YES actions.
+
+======================================================================
+ALREADY COMPLETE (DO NOT REPEAT)
+======================================================================
+- PR #947 merged → main d2d882519
+- Production LIVE:
+  aipify-platform  dpl_F19H2gF4gfutezUjuz13FWQmN2f9 → app.aipify.ai READY
+  aipify-platform-iz5z dpl_E2FTeLS1Nndg29RTjuwVSikjztEL → aipify.ai READY
+- Staging guest SQL applied + verified (SHA256 below)
+- Staging ticket-reply → Resend PASS (not bounded transport)
+- Bounded transport PASS (do not repeat)
+- SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED remains false
+- SUPPORT_INBOUND_EMAIL_ENABLED remains false
+
+Evidence:
+  docs/platform/AIPIFY_SUPPORT_GUEST_REPLY_TOKEN_STORE_STAGING_APPLY_RESULT.text
+  docs/platform/AIPIFY_SUPPORT_TICKET_REPLY_STAGING_VERIFY_RESULT.text
+  docs/platform/AIPIFY_SUPPORT_EMAIL_PRODUCTION_ACTIVATION_YES_PACK_V1.text
+
+======================================================================
+PROTECTED APPROVAL 1 — Production guest-reply Core SQL
+======================================================================
+Token:
+YES_APPLY_PRODUCTION_SUPPORT_GUEST_REPLY_TOKEN_STORE_V1
+
+env=production:qbcqoixhrvhnuwphefvw
+path=docs/platform/sql-candidates/platform_support_guest_reply_token_store_v1.sql
+SHA256=2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae
+rollback_path=docs/platform/sql-candidates/platform_support_guest_reply_token_store_rollback_v1.sql
+rollback_SHA256=4b4930b6b2e9728f5dee3826381fdf657a27e064968b242c9f37817e5364d662
+
+Scope:
+  Create platform_support_guest_reply_tokens + persist/get/submit RPCs only
+  No Production data mutation beyond DDL/functions
+  No inbound email enablement
+  No provider-arm flip
+
+After apply:
+  Set Production env SUPPORT_GUEST_REPLY_CORE_APPLIED=true
+  (ordinary env action — still require activation pack below for Support send gates)
+
+======================================================================
+PROTECTED APPROVAL 2 — Production Support email feature gates
+======================================================================
+Token (exact):
+YES ACTIVATE SUPPORT EMAIL FEATURE GATES Production qbcqoixhrvhnuwphefvw
+SUPPORT_EMAIL_TRANSPORT_ENABLED=true
+SUPPORT_EMAIL_DELIVERY_LIVE=true
+SUPPORT_GUEST_REPLY_CORE_APPLIED=true
+reuse existing RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT
+event=support_public_reply
+NO new Resend account/key/domain
+NO bulk
+named_ticket_list_required=true
+ONLY after Production guest SQL PASS
+
+Projects:
+  aipify-platform (app.aipify.ai) — required
+  aipify-platform-iz5z (aipify.ai) — if Support guest portal serves there
+
+Forbidden by this token alone:
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=true
+  SUPPORT_INBOUND_EMAIL_ENABLED=true
+  Production SQL apply (use Approval 1)
+  Mass send / unnamed recipients
+
+======================================================================
+PROTECTED APPROVAL 3 — Operational owner email/push alerts (future)
+======================================================================
+PREPARED CONTRACT ONLY in this job (code fail-closed).
+When activating owner email/push for operational monitoring:
+
+Token (prepared — not requested until contracts + Core notify writers verified):
+YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+channels=platform,push,email
+recipients=configured_platform_preferences_only
+NO hardcoded owner mailbox
+NO financial amounts in push previews
+SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED remains false unless separate YES
+mandatory_ops_separate_from_marketing=true
+
+======================================================================
+NOT AUTHORIZED / SEPARATE FOREVER UNLESS NAMED
+======================================================================
+- SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=true
+- SUPPORT_INBOUND_EMAIL_ENABLED
+- Parallel finance engines
+- Duplicate Stripe receipts
+- New Resend account/key/domain
+- Hardcoded owner identity/email
+
+END

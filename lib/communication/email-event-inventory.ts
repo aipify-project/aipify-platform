@@ -126,6 +126,33 @@ export const AIPIFY_EMAIL_EVENT_INVENTORY: EmailEventInventoryRow[] = [
     evidence: "lib/partner-communications-email/",
     note: "Aipify Growth Partner plane — separate from merchant sellers.",
   },
+  {
+    eventKey: "customer_lifecycle_catalog",
+    channel: "system",
+    owner: "agent_3_communication",
+    footer: "system_footer_neutral",
+    transportReady: false,
+    evidence: "lib/communication/customer-lifecycle-events.ts",
+    note: "Contractual customer lifecycle; payment-verified gate; no Stripe receipt duplicate.",
+  },
+  {
+    eventKey: "seller_lifecycle_catalog",
+    channel: "seller",
+    owner: "agent_3_communication",
+    footer: "system_footer_neutral",
+    transportReady: false,
+    evidence: "lib/communication/seller-lifecycle-events.ts",
+    note: "Merchant-branded seller lifecycle; coordinates with Agent 4 templates.",
+  },
+  {
+    eventKey: "operational_monitoring_catalog",
+    channel: "system",
+    owner: "agent_3_communication",
+    footer: "system_footer_neutral",
+    transportReady: false,
+    evidence: "lib/communication/operational-monitoring/",
+    note: "Mandatory Platform ops alerts; email/push remain disarmed until separate YES.",
+  },
 ];
 
 export function summarizeEmailEventInventory(): {
