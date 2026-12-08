@@ -59,3 +59,11 @@ rollback_path=docs/platform/sql-candidates/platform_support_guest_reply_token_st
 rollback_SHA256=4b4930b6b2e9728f5dee3826381fdf657a27e064968b242c9f37817e5364d662
 
 END
+
+GitHub commit: 6deefb93a72bcd2cbbd72f229c7b911e0945f9f4
+Links:
+  https://github.com/aipify-project/aipify-platform/blob/6deefb93a72bcd2cbbd72f229c7b911e0945f9f4/docs/platform/sql-candidates/platform_support_guest_reply_token_store_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6deefb93a72bcd2cbbd72f229c7b911e0945f9f4/docs/platform/sql-candidates/platform_support_guest_reply_token_store_rollback_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6deefb93a72bcd2cbbd72f229c7b911e0945f9f4/docs/platform/sql-candidates/AIPIFY_SUPPORT_GUEST_REPLY_TOKEN_STORE_STAGING_YES_PACK_V1.text
+  https://github.com/aipify-project/aipify-platform/blob/6deefb93a72bcd2cbbd72f229c7b911e0945f9f4/docs/platform/sql-candidates/AIPIFY_SUPPORT_GUEST_REPLY_TOKEN_STORE_V1.sha256.txt
+
