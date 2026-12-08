@@ -27,16 +27,16 @@ Hardened supabase-apply-sql (cc615eff7 / #936) with mandatory --project.
 No Staging Y1–Y9 replay. No email/Stripe/env. No automatic Production apply.
 
 GITHUB
-Commit: d985c4964b (branch agent/page-studio-public-design-dto-20261206 · PR #954)
-https://github.com/aipify-project/aipify-platform/commit/d985c4964
-Forward: https://github.com/aipify-project/aipify-platform/blob/d985c4964/supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_v1.sql
-Rollback: https://github.com/aipify-project/aipify-platform/blob/d985c4964/supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_rollback_v1.sql
-Verify: https://github.com/aipify-project/aipify-platform/blob/d985c4964/supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_verify_v1.sql
-YES pack: https://github.com/aipify-project/aipify-platform/blob/d985c4964/docs/platform/AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL_YES_PACK_V1.text
+IMMUTABLE_COMMIT: adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9 (PR #954)
+https://github.com/aipify-project/aipify-platform/commit/adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9
+Forward: https://github.com/aipify-project/aipify-platform/blob/adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9/supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_v1.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9/supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_rollback_v1.sql
+Verify: https://github.com/aipify-project/aipify-platform/blob/adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9/supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_verify_v1.sql
+YES pack: https://github.com/aipify-project/aipify-platform/blob/adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9/docs/platform/AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL_YES_PACK_V1.text
 
 OWNER YES TOKEN FORMAT (example)
 YES AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL Staging auedugihkduoaikfusqe
-IMMUTABLE_COMMIT=<push SHA>
+IMMUTABLE_COMMIT=adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9
 FORWARD_SHA256=f689b6b094802f3226b659f8af9c2c71b22af4edfd04ca520ff219d225b53d9a
 ROLLBACK_SHA256=187d0a8f29d26ffdd813350bdc599607b5223021123ce6d9d4cbd9e868d892d5
 VERIFY_SHA256=124805ce83421ff1ee2c918da0c9b79a418f0ae853e3ebb43fe3357389e767c5
