@@ -136,6 +136,8 @@ export {
   resolveCicLiveOAuthVaultActivated,
 } from "./live-oauth-vault-gate";
 
+export type { CicLiveCredentials } from "./adapters/live-credentials";
+
 export {
   verifyShopifyOAuthCallbackHmac,
   verifyShopifyWebhookHmacBase64,

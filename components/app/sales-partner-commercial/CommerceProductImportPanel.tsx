@@ -17,6 +17,8 @@ import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercia
 type Props = {
   labels: SalesPartnerCommercialLabels;
   providerId: CicProviderId;
+  /** Vault-backed connection after OAuth/health — enables live catalog. */
+  connectionId?: string | null;
 };
 
 function formatMoney(minor: number, currency: string, localeHint: string): string {
@@ -31,7 +33,11 @@ function formatMoney(minor: number, currency: string, localeHint: string): strin
   }
 }
 
-export function CommerceProductImportPanel({ labels, providerId }: Props) {
+export function CommerceProductImportPanel({
+  labels,
+  providerId,
+  connectionId = null,
+}: Props) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [items, setItems] = useState<CicImportCandidate[] | null>(null);
@@ -41,12 +47,45 @@ export function CommerceProductImportPanel({ labels, providerId }: Props) {
   const [importNotice, setImportNotice] = useState<string | null>(null);
 
   const adapter = useMemo(() => getCicAdapter(providerId), [providerId]);
+  const liveReady = Boolean(connectionId);
 
-  async function loadMockCatalog() {
-    if (!adapter) return;
+  async function loadCatalog() {
     setLoading(true);
     setImportNotice(null);
     try {
+      if (liveReady) {
+        const res = await fetch(
+          "/api/app/sales-partner/commerce-integrations/catalog",
+          {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              providerId,
+              mode: "live",
+              connectionId,
+            }),
+          },
+        );
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          items?: CicImportCandidate[];
+          evidence?: "mock" | "live";
+          error?: string;
+        } | null;
+        if (!res.ok || !data?.ok || !Array.isArray(data.items)) {
+          setImportNotice(data?.error ?? labels.cicImportBlocked);
+          setItems(null);
+          setEvidence(null);
+          return;
+        }
+        setItems(data.items);
+        setEvidence(data.evidence === "live" ? "live" : null);
+        setSelected(new Set());
+        return;
+      }
+
+      if (!adapter) return;
       const page = await adapter.listProducts({ cursor: null, mode: "mock" });
       setItems(page.items);
       setEvidence(page.evidence);
@@ -67,7 +106,8 @@ export function CommerceProductImportPanel({ labels, providerId }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           providerId,
-          mode: "mock",
+          mode: liveReady && evidence === "live" ? "live" : "mock",
+          connectionId: liveReady ? connectionId : undefined,
           selectedExternalIds: [...selected],
         }),
       });
@@ -130,18 +170,23 @@ export function CommerceProductImportPanel({ labels, providerId }: Props) {
         </div>
         <button
           type="button"
-          onClick={() => void loadMockCatalog()}
-          disabled={!adapter || loading}
+          onClick={() => void loadCatalog()}
+          disabled={(!adapter && !liveReady) || loading}
           className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[color:var(--aipify-companion-purple)]/40 px-3 text-sm font-medium text-[color:var(--aipify-companion-purple)] disabled:opacity-60"
         >
           <Package className="h-4 w-4" aria-hidden />
-          {labels.cicImportLoadExample}
+          {liveReady ? labels.cicImportTitle : labels.cicImportLoadExample}
         </button>
       </div>
 
       {evidence === "mock" ? (
         <p className="text-xs text-[color:var(--aipify-text-muted)]">
           {labels.cicImportMockNotice}
+        </p>
+      ) : null}
+      {evidence === "live" ? (
+        <p className="text-xs text-[color:var(--aipify-text-muted)]">
+          {labels.cicImportDraftOnlyHint}
         </p>
       ) : null}
 

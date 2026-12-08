@@ -4,7 +4,7 @@
  */
 
 import { createHash, randomBytes } from "node:crypto";
-import { SHOPIFY_REQUESTED_SCOPES } from "./adapters/shopify";
+import { SHOPIFY_REQUESTED_SCOPES } from "./adapters/shopify-scopes";
 import { getShopifyPlatformAppEnv } from "./live-oauth-vault-gate";
 
 const SHOP_DOMAIN_RE = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/i;

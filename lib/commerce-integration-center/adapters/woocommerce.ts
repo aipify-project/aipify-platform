@@ -2,14 +2,15 @@
  * WooCommerce adapter — Phase B parallel vertical.
  * Official docs: https://developer.woocommerce.com/
  * WordPress alone is not WooCommerce.
- * Live REST/API writes require separate owner YES + store credentials.
+ * Live catalog/health runs only via server runCicLiveCatalog (never from client graph).
  */
 
 import { verifyHmacSha256Hex } from "../event-inbox";
 import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
+import { WOOCOMMERCE_API_VERSION_DOCUMENTED } from "./woocommerce-api";
 
-export const WOOCOMMERCE_API_VERSION_DOCUMENTED = "wc/v3" as const;
+export { WOOCOMMERCE_API_VERSION_DOCUMENTED };
 
 export const WOOCOMMERCE_REQUESTED_SCOPES = [
   "read_products",
@@ -56,7 +57,7 @@ export const woocommerceAdapter: CicCommerceAdapter = {
   async listProducts(opts) {
     if (opts.mode === "live") {
       throw new Error(
-        "woocommerce_live_list_products_requires_owner_yes_and_store_credentials",
+        "woocommerce_live_list_products_requires_vault_bound_credentials",
       );
     }
     return WOOCOMMERCE_MOCK_PRODUCTS;
@@ -108,7 +109,7 @@ export const woocommerceAdapter: CicCommerceAdapter = {
         ok: false,
         evidence: "live",
         detail:
-          "Live WooCommerce health requires authorized store credentials.",
+          "Live WooCommerce health requires vault-bound store credentials via server catalog health.",
       };
     }
     return {

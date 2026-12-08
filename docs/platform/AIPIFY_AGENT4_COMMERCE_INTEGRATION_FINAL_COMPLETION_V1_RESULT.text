@@ -1,0 +1,98 @@
+AIPIFY_AGENT4_COMMERCE_INTEGRATION_FINAL_COMPLETION_V1 — RESULT
+Agent 4 | 2026-12-08
+Branch: agent4/commerce-integration-final-completion-v1-20261208
+Assignment: AIPIFY_AGENT4_COMMERCE_INTEGRATION_FINAL_COMPLETION_V1
+
+======================================================================
+VERDICT (honest — no false OVERALL_COMPLETE)
+======================================================================
+CODE_LIVE=false (pending Preview → merge → Production)
+FUNCTIONAL_OPERATIONAL=false
+OVERALL_COMPLETE=false
+E2E_STATUS=BLOCKED_NO_MERCHANT_INSTALL_SESSION
+
+Resume of #852/#881 MERGED baseline: live OAuth/vault env already PRESENT.
+This delta implements vault-backed live catalog credential bind (the prior
+live_catalog_fetch_pending_adapter_credential_bind gap).
+
+======================================================================
+WHAT SHIPPED (ordinary code)
+======================================================================
+1) Vault credential bind
+   - lib/commerce-integration-center/vault-live-credentials.ts
+   - Decrypt via get_app_portal_integration_test_material (Platform→Core→APP)
+   - Shopify: access_token (+ JSON refresh envelope) + access_summary.shop
+   - WooCommerce: storeUrl + consumerKey/Secret JSON; SSRF DNS gate on store host
+
+2) Live adapters
+   - shopify-live.ts — Admin REST shop.json + products.json (API 2024-10)
+   - woocommerce-live.ts — wc/v3 products + system_status/products probe
+   - listProducts/health accept credentials; refuse live without vault bind
+
+3) Routes
+   - POST …/commerce-integrations/health — live probe + record test result
+   - POST …/commerce-integrations/catalog — mock or live vault catalog
+   - POST …/commerce-integrations/import — live path runs runCicLiveCatalog
+     (no longer returns live_catalog_fetch_pending_adapter_credential_bind)
+
+4) Shopify order webhook
+   - POST /api/webhooks/shopify/orders
+   - HMAC base64 verify; attribution-safe normalize; inbox admit; dedupe
+   - ledgerWrite=pending_agent1_ingest (no Core conversion write; no invented tenant)
+
+5) UI
+   - CommerceConnectionWizard → CIC health for Shopify/Woo
+   - CommerceProductImportPanel → live catalog when connectionId present
+
+6) Tests
+   - phase-b / vault-live-credentials / shopify-live / registry / live-oauth-vault-gate
+   - npm run typecheck PASS
+
+======================================================================
+REQUIRED FLAGS
+======================================================================
+PR: (pending push)
+MERGE_SHA: pending
+PRODUCTION_STATUS: pending both aliases after merge
+
+SHOPIFY_CONNECTION=CODE_READY (OAuth+vault+#881; live health/catalog bind shipped;
+  live PASS requires merchant re-authorize session)
+WOOCOMMERCE_CONNECTION=CODE_READY (vault save + live health/catalog bind;
+  live PASS requires merchant keys + health)
+PRODUCT_IMPORT=CODE_READY (mock PASS; live draft import CODE_READY pending merchant)
+PRODUCT_PUBLISH=FAIL_CLOSED (explicit commission+publish gate; no auto-publish;
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED compile default false)
+SELLER_LINK=EXISTING_CONTRACT (Agent 2 UI; Agent 4 seller-collections helpers)
+VERIFIED_ORDER_ATTRIBUTION=PARTIAL (HMAC webhook admit + handoff shape;
+  Core ingest pending Agent 1 + shop→tenant resolve)
+COMMISSION_INTEGRITY=FAIL_CLOSED (no parallel ledger; Agent 1 economics)
+MERCHANT_RESULTS=FAIL_CLOSED_OR_CORE (APP route + v3 contract; SQL candidates
+  require separate owner YES if RPC missing → 503)
+TENANT_ISOLATION=HONORED (org context + vault material scoped; no cross-tenant fallback)
+
+E2E_STATUS=BLOCKED
+BLOCKERS=
+  - Authorized merchant Shopify install / Woo vault keys + APP session for live health
+  - Agent 1 verified payment Core ingest wiring + shop→tenant map
+  - Product commission register writes activation (separate YES) for Core product persist
+  - company_seller_results_v3 SQL apply if RPC not on Production (separate YES pack)
+OWNER_APPROVAL_REQUIRED=
+  - Real merchant install / credentials (not requested in chat)
+  - Protected SQL apply for merchant company seller results if not applied
+  - Economic / commission writer activation
+  - Stripe / payouts / refunds (out of scope; unchanged)
+
+CODE_LIVE=false
+FUNCTIONAL_OPERATIONAL=false
+OVERALL_COMPLETE=false
+
+NEXT_EXISTING_TASK=Global Analytics existing queue (after this PR LIVE + honest flags)
+
+======================================================================
+CONSTRAINTS HONORED
+======================================================================
+No UnoNight hardcoding · No frozen Website Kompis public chain edits
+No protected financial activation · No SQL apply without YES
+No invented numbers / false PASS · Secrets never logged
+
+END.

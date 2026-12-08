@@ -1,7 +1,7 @@
 /**
  * Shopify adapter — Phase B vertical chain.
  * Official docs: https://shopify.dev/docs
- * Live OAuth/API writes require separate owner YES + merchant app credentials.
+ * Live catalog/health runs only via server runCicLiveCatalog (never from client graph).
  * Local mocks are labeled evidence:"mock" — not sandbox PASS.
  */
 
@@ -9,14 +9,10 @@ import { verifyHmacSha256Hex } from "../event-inbox";
 import { extractShopifyAttributionOrderSlice } from "../shopify-privacy-minimize";
 import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
+import { SHOPIFY_REQUESTED_SCOPES } from "./shopify-scopes";
+import { SHOPIFY_API_VERSION_DOCUMENTED } from "./shopify-api";
 
-export const SHOPIFY_API_VERSION_DOCUMENTED = "2024-10" as const;
-
-export const SHOPIFY_REQUESTED_SCOPES = [
-  "read_products",
-  "read_orders",
-  "read_inventory",
-] as const;
+export { SHOPIFY_REQUESTED_SCOPES, SHOPIFY_API_VERSION_DOCUMENTED };
 
 export const shopifyAdapterContract: CicAdapterContract = {
   providerId: "shopify",
@@ -70,7 +66,7 @@ export const shopifyAdapter: CicCommerceAdapter = {
   async listProducts(opts) {
     if (opts.mode === "live") {
       throw new Error(
-        "shopify_live_list_products_requires_owner_yes_and_merchant_credentials",
+        "shopify_live_list_products_requires_vault_bound_credentials",
       );
     }
     return SHOPIFY_MOCK_PRODUCTS;
@@ -108,7 +104,8 @@ export const shopifyAdapter: CicCommerceAdapter = {
       return {
         ok: false,
         evidence: "live",
-        detail: "Live Shopify health requires authorized merchant credentials.",
+        detail:
+          "Live Shopify health requires vault-bound merchant credentials via server catalog health.",
       };
     }
     return {
