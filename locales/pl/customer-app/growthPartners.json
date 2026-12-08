@@ -648,7 +648,7 @@
       "fullPreviewBanner": "Podgląd operatora — ten sam publiczny szablon. Nieopublikowany. Wysyłanie pozostaje wyłączone.",
       "fullPreviewUnavailable": "Podgląd jest niedostępny. Otwórz edytor rekrutacji i wybierz ponownie podgląd pełnej strony.",
       "fullPreviewBack": "Powrót do edytora",
-      "gateDiagnosis": "Zapisz i Opublikuj pozostają zamknięte, dopóki Agent 4 nie aktywuje zapisu szkicu i publikacji dla Twojej organizacji.",
+      "gateDiagnosis": "Zapisz i Opublikuj otwierają się, gdy zapis wersji roboczej rekrutacji jest autoryzowany dla Twojej organizacji. Jeśli nadal są zamknięte po odświeżeniu, skontaktuj się z pomocą Aipify.",
       "sellerPortalTitle": "Logowanie sprzedawcy",
       "sellerPortalBody": "Zatwierdzeni sprzedawcy logują się przez wspólną przestrzeń Aipify — nie przez osobny portal.",
       "sellerPortalCopy": "Kopiuj link logowania",
@@ -663,7 +663,11 @@
       "publicApplyBlocked": "Publiczne wnioski nie są jeszcze otwarte dla tego programu.",
       "publicApplyInvalid": "Podaj prawidłowe imię i nazwisko oraz e-mail.",
       "publicApplyDuplicate": "Wniosek z tym e-mailem już oczekuje.",
-      "publicApplyRetry": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
+      "publicApplyRetry": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie.",
+      "slugLockedHint": "Ten publiczny adres jest trwały po publikacji. Istniejące wnioski i udostępnione linki nadal działają.",
+      "published": "Strona rekrutacyjna została opublikowana. Publiczny link używa tego samego trwałego adresu.",
+      "gateReady": "Zapisywanie wersji roboczej jest dostępne. Zapisz zmiany, a następnie opublikuj, gdy będziesz gotowy.",
+      "publicUrlLabel": "Strona publiczna"
     },
     "overview": {
       "setupRecruitment": "Strona rekrutacyjna",

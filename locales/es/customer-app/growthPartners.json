@@ -620,7 +620,7 @@
       "fullPreviewBanner": "Vista previa del operador — misma plantilla pública. No publicada. El envío permanece desactivado.",
       "fullPreviewUnavailable": "La vista previa no está disponible. Abra el editor de reclutamiento y elija de nuevo la vista previa a página completa.",
       "fullPreviewBack": "Volver al editor",
-      "gateDiagnosis": "Guardar y Publicar permanecen cerrados hasta que el Agente 4 active el guardado de borradores y la publicación para su organización.",
+      "gateDiagnosis": "Guardar y Publicar se abren cuando el almacenamiento de borradores de captación está autorizado para tu organización. Si siguen cerrados tras actualizar, contacta con el soporte de Aipify.",
       "sellerPortalTitle": "Inicio de sesión del vendedor",
       "sellerPortalBody": "Los vendedores aprobados inician sesión en el espacio compartido de Aipify — no en un portal separado.",
       "sellerPortalCopy": "Copiar enlace de acceso",
@@ -635,7 +635,11 @@
       "publicApplyBlocked": "Las solicitudes públicas aún no están abiertas para este programa.",
       "publicApplyInvalid": "Introduce un nombre y un correo válidos.",
       "publicApplyDuplicate": "Ya hay una solicitud pendiente con este correo.",
-      "publicApplyRetry": "Ocurrió algo inesperado. Inténtalo de nuevo."
+      "publicApplyRetry": "Ocurrió algo inesperado. Inténtalo de nuevo.",
+      "slugLockedHint": "Esta dirección pública es permanente tras la publicación. Las solicitudes existentes y los enlaces compartidos siguen funcionando.",
+      "published": "La página de captación está publicada. El enlace público usa la misma dirección permanente.",
+      "gateReady": "El guardado de borradores está disponible. Guarda los cambios y publica cuando estés listo.",
+      "publicUrlLabel": "Página pública"
     },
     "overview": {
       "setupRecruitment": "Página de reclutamiento",

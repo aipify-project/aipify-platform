@@ -1152,7 +1152,7 @@
       "fullPreviewBanner": "Operatörsförhandsvisning — samma offentliga mall. Inte publicerad. Skicka förblir inaktiverat.",
       "fullPreviewUnavailable": "Förhandsvisning är otillgänglig. Öppna rekryteringsredigeraren och välj helsidesförhandsvisning igen.",
       "fullPreviewBack": "Tillbaka till redigeraren",
-      "gateDiagnosis": "Spara och Publicera förblir stängda tills Agent 4 aktiverar utkastlagring och publicering för din organisation.",
+      "gateDiagnosis": "Spara och Publicera öppnas när utkastlagring för rekrytering är auktoriserad för din organisation. Om de förblir stängda efter uppdatering, kontakta Aipify-support.",
       "sellerPortalTitle": "Säljarinloggning",
       "sellerPortalBody": "Godkända säljare loggar in via den delade Aipify-arbetsytan — inte en separat portal.",
       "sellerPortalCopy": "Kopiera inloggningslänk",
@@ -1167,7 +1167,11 @@
       "publicApplyBlocked": "Offentliga ansökningar är inte öppna för det här programmet ännu.",
       "publicApplyInvalid": "Ange ett giltigt namn och e-postadress.",
       "publicApplyDuplicate": "En ansökan med den här e-postadressen väntar redan.",
-      "publicApplyRetry": "Något oväntat hände. Försök igen."
+      "publicApplyRetry": "Något oväntat hände. Försök igen.",
+      "slugLockedHint": "Den här offentliga adressen är permanent efter publicering. Befintliga ansökningar och delade länkar fortsätter att fungera.",
+      "published": "Rekryteringssidan är publicerad. Den offentliga länken använder samma permanenta adress.",
+      "gateReady": "Utkastlagring är tillgänglig. Spara dina ändringar och publicera när du är redo.",
+      "publicUrlLabel": "Offentlig sida"
     },
     "overview": {
       "setupRecruitment": "Rekryteringssida",

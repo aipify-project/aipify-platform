@@ -562,6 +562,10 @@ export type SalesPartnerCommercialLabels = {
   recruitmentIntro: string;
   recruitmentBenefits: string;
   recruitmentSlug: string;
+  recruitmentSlugLockedHint: string;
+  recruitmentPublished: string;
+  recruitmentPublicUrlLabel: string;
+  recruitmentGateReady: string;
   recruitmentStatusDraft: string;
   recruitmentStatusPublished: string;
   recruitmentFixedHeroNote: string;
@@ -1379,6 +1383,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentIntro: t(`${NS}.recruitment.intro`),
     recruitmentBenefits: t(`${NS}.recruitment.benefits`),
     recruitmentSlug: t(`${NS}.recruitment.slug`),
+    recruitmentSlugLockedHint: t(`${NS}.recruitment.slugLockedHint`),
     recruitmentStatusDraft: t(`${NS}.recruitment.statusDraft`),
     recruitmentStatusPublished: t(`${NS}.recruitment.statusPublished`),
     recruitmentFixedHeroNote: t(`${NS}.recruitment.fixedHeroNote`),
@@ -1390,6 +1395,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentPublishBlocked: t(`${NS}.recruitment.publishBlocked`),
     recruitmentValidationFailed: t(`${NS}.recruitment.validationFailed`),
     recruitmentSaved: t(`${NS}.recruitment.saved`),
+    recruitmentPublished: t(`${NS}.recruitment.published`),
     recruitmentSaveBlocked: t(`${NS}.recruitment.saveBlocked`),
     recruitmentLanguagesTitle: t(`${NS}.recruitment.languagesTitle`),
     recruitmentAddLanguage: t(`${NS}.recruitment.addLanguage`),
@@ -1417,6 +1423,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentSellerPortalOpen: t(`${NS}.recruitment.sellerPortalOpen`),
     recruitmentFullPreview: t(`${NS}.recruitment.fullPreview`),
     recruitmentGateDiagnosis: t(`${NS}.recruitment.gateDiagnosis`),
+    recruitmentGateReady: t(`${NS}.recruitment.gateReady`),
+    recruitmentPublicUrlLabel: t(`${NS}.recruitment.publicUrlLabel`),
     recruitmentFormSubmit: t(`${NS}.recruitment.formSubmit`),
     recruitmentFormSubmitDisabled: t(`${NS}.recruitment.formSubmitDisabled`),
     recruitmentBenefitsSectionTitle: t(`${NS}.recruitment.benefitsSectionTitle`),
