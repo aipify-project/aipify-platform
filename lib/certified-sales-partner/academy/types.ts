@@ -26,10 +26,27 @@ export function pickLocale(block: CspLocaleBlock, locale: string): string {
   return typeof value === "string" && value.length > 0 ? value : block.en;
 }
 
-export type CspAcademyProductId = "kompis_web";
+/**
+ * Products with Academy certification tracks.
+ * `sales_partner` = Aipify sellers certifying to sell the merchant Sales Partner product
+ * (not certification of a merchant's own sellers).
+ */
+export type CspAcademyProductId = "kompis_web" | "kompis_bedrift" | "sales_partner";
 
 /** Stable academy course key for the Kompis Web track (Core course ids are UUIDs, resolved separately). */
 export const CSP_KOMPIS_WEB_COURSE_KEY = "kompis_web_v1" as const;
+/** Draft course key — unpublished until owner YES + Core product/course rows. */
+export const CSP_KOMPIS_BEDRIFT_COURSE_KEY = "kompis_bedrift_v1" as const;
+/** Draft course key — unpublished until owner YES + Core product/course rows. */
+export const CSP_SALES_PARTNER_COURSE_KEY = "sales_partner_v1" as const;
+
+export const CSP_ACADEMY_COURSE_KEYS = [
+  CSP_KOMPIS_WEB_COURSE_KEY,
+  CSP_KOMPIS_BEDRIFT_COURSE_KEY,
+  CSP_SALES_PARTNER_COURSE_KEY,
+] as const;
+
+export type CspAcademyCourseKey = (typeof CSP_ACADEMY_COURSE_KEYS)[number];
 
 export const CSP_EXAM_DIFFICULTIES = ["easy", "medium", "hard"] as const;
 export type CspExamDifficulty = (typeof CSP_EXAM_DIFFICULTIES)[number];

@@ -72,17 +72,54 @@ function deterministicShuffle<T>(items: readonly T[], seedKey: string): T[] {
 }
 
 /**
- * Selects the exam variant for an attempt. Pure and deterministic: the same
- * (attemptIndex, bankIds) always yields the same variant and question order.
+ * Selects the exam variant for an attempt (Kompis Web rotation v1). Pure and deterministic:
+ * the same (attemptIndex, bankIds) always yields the same variant and question order.
  *
  * @param attemptIndex 0-based attempt number for this partner/product (non-negative integer).
  * @param bankIds ids of the question bank (order-insensitive; at least 25 unique ids).
  */
 export function selectExamVariant(attemptIndex: number, bankIds: readonly string[]): CspExamVariant {
+  return selectExamVariantForProduct(attemptIndex, bankIds, {
+    mode: "web_rotation_v1",
+    variantIdPrefix: "kw_exam",
+    questionsPerAttempt: CSP_EXAM_QUESTION_COUNT,
+    minBankSize: CSP_EXAM_MIN_BANK_SIZE,
+  });
+}
+
+export type CspExamSelectionOptions = {
+  readonly mode: "web_rotation_v1" | "all_questions_v1";
+  readonly variantIdPrefix: string;
+  readonly questionsPerAttempt: number;
+  readonly minBankSize: number;
+};
+
+/**
+ * Product-aware exam selection. Web keeps approved rotation; draft products use all-questions
+ * until owner YES on a larger bank / alternate rotation (see exam-config.ts policy notes).
+ */
+export function selectExamVariantForProduct(
+  attemptIndex: number,
+  bankIds: readonly string[],
+  options: CspExamSelectionOptions,
+): CspExamVariant {
   if (!Number.isInteger(attemptIndex) || attemptIndex < 0) {
     throw new Error("csp_exam_invalid_attempt_index");
   }
   const ids = Array.from(new Set(bankIds)).sort();
+  if (ids.length < options.minBankSize) {
+    throw new Error("csp_exam_bank_too_small");
+  }
+
+  if (options.mode === "all_questions_v1") {
+    if (ids.length < options.questionsPerAttempt) {
+      throw new Error("csp_exam_bank_too_small");
+    }
+    const variantId = `${options.variantIdPrefix}_v1`;
+    const questionIds = deterministicShuffle(ids.slice(0, options.questionsPerAttempt), `${variantId}:${attemptIndex}`);
+    return { variantId, questionIds };
+  }
+
   if (ids.length < CSP_EXAM_MIN_BANK_SIZE) {
     throw new Error("csp_exam_bank_too_small");
   }
@@ -100,7 +137,7 @@ export function selectExamVariant(attemptIndex: number, bankIds: readonly string
     rotating.push(group[(offset + k) % group.length]);
   }
 
-  const variantId = `kw_exam_v${variantIndex + 1}`;
+  const variantId = `${options.variantIdPrefix}_v${variantIndex + 1}`;
   const questionIds = deterministicShuffle([...core, ...rotating], `${variantId}:${cycle}`);
   return { variantId, questionIds };
 }

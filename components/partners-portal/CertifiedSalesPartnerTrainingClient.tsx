@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Building2, GraduationCap, Mic2 } from "lucide-react";
+import { Building2, GraduationCap, Handshake, Mic2 } from "lucide-react";
 import {
   CertifiedSalesPartnerExamPanel,
   type CspExamLabels,
@@ -20,11 +20,16 @@ export type CspAcademyHubLabels = {
   productTabsLabel: string;
   kompisWeb: string;
   kompisBedrift: string;
+  salesPartner: string;
   bedriftNotPublishedTitle: string;
   bedriftNotPublishedBody: string;
+  salesPartnerDraftTitle: string;
+  salesPartnerDraftBody: string;
   voiceFuture: string;
   voiceFutureBody: string;
 };
+
+type AcademyProductTab = "kompis_web" | "kompis_bedrift" | "sales_partner" | "aipify_voice";
 
 export function CertifiedSalesPartnerTrainingClient({
   locale,
@@ -48,17 +53,17 @@ export function CertifiedSalesPartnerTrainingClient({
   const portal = useCspPortal();
   const [examPhase, setExamPhase] = useState<CspExamPhase>("idle");
   const [examOpen, setExamOpen] = useState(false);
-  const [product, setProduct] = useState("kompis_web");
+  const [product, setProduct] = useState<AcademyProductTab>("kompis_web");
   const examActive = examPhase === "starting" || examPhase === "in_progress" || examPhase === "submitting";
 
   const kompisCert = useMemo(() => {
     const rows = portal?.overview.certifications ?? [];
     const fromCerts = rows.find((c) => c.productKey === "kompis_web") ?? null;
     if (fromCerts) return fromCerts;
-    const product = portal?.overview.products.find((p) => p.productKey === "kompis_web");
-    if (product?.certificationStatus === "passed") {
+    const productRow = portal?.overview.products.find((p) => p.productKey === "kompis_web");
+    if (productRow?.certificationStatus === "passed") {
       return {
-        productId: product.id,
+        productId: productRow.id,
         productKey: "kompis_web",
         status: "passed",
         score: null,
@@ -69,6 +74,44 @@ export function CertifiedSalesPartnerTrainingClient({
   }, [portal]);
 
   const alreadyPassed = kompisCert?.status === "passed";
+
+  function renderExamWorkspace(productKey: "kompis_web" | "kompis_bedrift" | "sales_partner", passed: boolean) {
+    return (
+      <aside
+        id="csp-certification-exam"
+        className="xl:sticky xl:top-4"
+        aria-label={examLabels.title}
+      >
+        {passed || examOpen || examPhase !== "idle" ? (
+          <CertifiedSalesPartnerExamPanel
+            labels={examLabels}
+            locale={locale}
+            productKey={productKey}
+            autoStart={!passed && examOpen}
+            compact
+            alreadyPassed={passed}
+            passedScore={productKey === "kompis_web" ? (kompisCert?.score ?? null) : null}
+            passedAt={productKey === "kompis_web" ? (kompisCert?.passedAt ?? null) : null}
+            onPhaseChange={setExamPhase}
+          />
+        ) : (
+          <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{examLabels.title}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
+              {examLabels.intro}
+            </p>
+            <button
+              type="button"
+              onClick={() => setExamOpen(true)}
+              className="mt-5 inline-flex rounded-xl bg-[#7253EA] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5f42d1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)]"
+            >
+              {lessonsLabels.startExamCta}
+            </button>
+          </section>
+        )}
+      </aside>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -115,7 +158,11 @@ export function CertifiedSalesPartnerTrainingClient({
       <AipifyTabs
         ariaLabel={hubLabels.productTabsLabel}
         activeId={product}
-        onChange={setProduct}
+        onChange={(id) => {
+          setProduct(id as AcademyProductTab);
+          setExamOpen(false);
+          setExamPhase("idle");
+        }}
         items={[
           {
             id: "kompis_web",
@@ -126,6 +173,11 @@ export function CertifiedSalesPartnerTrainingClient({
             id: "kompis_bedrift",
             label: hubLabels.kompisBedrift,
             icon: <Building2 className="h-4 w-4" aria-hidden />,
+          },
+          {
+            id: "sales_partner",
+            label: hubLabels.salesPartner,
+            icon: <Handshake className="h-4 w-4" aria-hidden />,
           },
           {
             id: "aipify_voice",
@@ -153,48 +205,30 @@ export function CertifiedSalesPartnerTrainingClient({
               }
             />
           </div>
-
-          <aside
-            id="csp-certification-exam"
-            className="xl:sticky xl:top-4"
-            aria-label={examLabels.title}
-          >
-            {alreadyPassed || examOpen || examPhase !== "idle" ? (
-              <CertifiedSalesPartnerExamPanel
-                labels={examLabels}
-                locale={locale}
-                autoStart={!alreadyPassed && examOpen}
-                compact
-                alreadyPassed={alreadyPassed}
-                passedScore={kompisCert?.score ?? null}
-                passedAt={kompisCert?.passedAt ?? null}
-                onPhaseChange={setExamPhase}
-              />
-            ) : (
-              <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
-                <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{examLabels.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
-                  {examLabels.intro}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setExamOpen(true)}
-                  className="mt-5 inline-flex rounded-xl bg-[#7253EA] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5f42d1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)]"
-                >
-                  {lessonsLabels.startExamCta}
-                </button>
-              </section>
-            )}
-          </aside>
+          {renderExamWorkspace("kompis_web", alreadyPassed)}
         </div>
       ) : null}
 
       {product === "kompis_bedrift" ? (
-        <AipifyCard>
+        <div className="space-y-4">
           <AipifyAlert tone="info" title={hubLabels.bedriftNotPublishedTitle}>
             {hubLabels.bedriftNotPublishedBody}
           </AipifyAlert>
-        </AipifyCard>
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(22rem,0.85fr)] xl:items-start">
+            {renderExamWorkspace("kompis_bedrift", false)}
+          </div>
+        </div>
+      ) : null}
+
+      {product === "sales_partner" ? (
+        <div className="space-y-4">
+          <AipifyAlert tone="info" title={hubLabels.salesPartnerDraftTitle}>
+            {hubLabels.salesPartnerDraftBody}
+          </AipifyAlert>
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(22rem,0.85fr)] xl:items-start">
+            {renderExamWorkspace("sales_partner", false)}
+          </div>
+        </div>
       ) : null}
 
       {product === "aipify_voice" ? (

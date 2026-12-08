@@ -1,0 +1,82 @@
+AIPIFY_ACADEMY_THREE_CERTIFICATIONS_FINAL_V1 — CODE RESULT
+Agent 5 | 2026-12-08 | branch agent/academy-three-certifications-final-v1
+NO SQL applied · NO bank published · NO entitlement mutation
+
+═══════════════════════════════════════════════════════════════════════════════
+STATUS GATES
+═══════════════════════════════════════════════════════════════════════════════
+
+CODE_COMPLETE ........... PARTIAL — banks + multi-product wire + practice scoring ready
+BANK_READY .............. YES (draft in repo: 20+20 × 7 locales + answer keys + rationales)
+BANK_PUBLISHED .......... NO — blocked (owner YES + Core product/course publish)
+CERTIFICATE_E2E ......... NO — draft products certificationLive=false
+OWNER_QA ................ pending
+SALES_ELIGIBILITY ....... Agent 1 — blocked until Core product row for sales_partner
+LIVE .................... NO — do not claim
+
+Web regression tests: PASS (15/25 rotation, 12/15 pass boundary unchanged)
+
+═══════════════════════════════════════════════════════════════════════════════
+DELIVERED
+═══════════════════════════════════════════════════════════════════════════════
+
+Inventory: docs/platform/AIPIFY_ACADEMY_THREE_CERTIFICATIONS_FINAL_V1_INVENTORY_RESULT.text
+
+Banks (client-safe questions; server-only keys/rationales):
+- lib/certified-sales-partner/academy/kompis-bedrift-question-bank.ts (kb_q01..kb_q20)
+- lib/certified-sales-partner/academy/kompis-bedrift-answer-key.ts
+- lib/certified-sales-partner/academy/kompis-bedrift-rationales.ts
+- lib/certified-sales-partner/academy/sales-partner-question-bank.ts (sp_q01..sp_q20)
+- lib/certified-sales-partner/academy/sales-partner-answer-key.ts
+- lib/certified-sales-partner/academy/sales-partner-rationales.ts
+
+Shared engine:
+- exam-config.ts — per-product settings; Web live; Bedrift/SP draft 20/20
+- product-registry.ts — resolve by product_key / course_key
+- exam-selection.ts — selectExamVariantForProduct (web_rotation_v1 | all_questions_v1)
+- answer-keys.ts + server.ts — multi-product getAnswerKeyForQuestions
+- types.ts — product ids + course keys kompis_bedrift_v1 / sales_partner_v1
+
+API:
+- start/submit accept kompis_web | kompis_bedrift | sales_partner
+- Draft products score locally; certification_persisted only when certificationLive + Core pass
+
+UI:
+- ExamPanel productKey prop
+- Training hub tabs: Web · Bedrift · Sales Partner · Voice(future)
+- Draft banners + practice exam for Bedrift / Sales Partner
+- partnersPortal academyHub i18n en/no/sv/da/pl/uk/es
+
+Tests (21 pass):
+- three-certifications.contract.test.ts
+- exam-selection.test.ts (Web regression)
+- answer-key-access.contract.test.ts
+
+═══════════════════════════════════════════════════════════════════════════════
+POLICY CONFLICTS (owner decision required before activation)
+═══════════════════════════════════════════════════════════════════════════════
+
+P1 Exam length: Web 15/25+rotation vs proposed Bedrift/SP 20/20 (no retake rotation of 5).
+   Code default: all_questions_v1 until YES.
+
+P2 Core seed lacks csp_sales_products.product_key = sales_partner.
+   Need protected SQL YES for product + unpublished courses before BANK_PUBLISHED.
+
+P3 Rationales server-only (practice). Graded certification never returns answer keys.
+
+P4 Passing draft exam does not activate merchant Sales Partner or seller permission.
+
+═══════════════════════════════════════════════════════════════════════════════
+REMAINING
+═══════════════════════════════════════════════════════════════════════════════
+
+- Owner YES on P1 rotation model (keep 20/20 vs expand bank)
+- YES pack: SQL candidate for sales_partner product + course rows (unpublished) + hashes/rollback
+- Agent 1: eligibility semantics for sales_partner certification
+- Agent 2: visual polish if needed beyond product_key / draft banners
+- Bedrift/SP lessons content (optional; Web lessons unchanged)
+- Certificate product labels for non-Web when certification goes live
+- Focused typecheck on touched surfaces before PR
+- Ordinary merge only when checks + both Previews green; no Production bank publish without YES
+
+END.

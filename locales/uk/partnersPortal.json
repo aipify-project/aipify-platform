@@ -1140,10 +1140,13 @@
       "productTabsLabel": "Продукти Academy",
       "kompisWeb": "Buddy Web",
       "kompisBedrift": "Buddy Business",
-      "bedriftNotPublishedTitle": "Навчання ще не опубліковано",
-      "bedriftNotPublishedBody": "Academy для Buddy Business ще недоступна. Ваш прогрес і сертифікат Buddy Web залишаються без змін.",
+      "bedriftNotPublishedTitle": "Сертифікацію ще не активовано",
+      "bedriftNotPublishedBody": "Банк питань Buddy Business доступний для тренувального оцінювання. Офіційна сертифікація та права продавця залишаються заблокованими, доки Aipify не опублікує курс Core. Ваш сертифікат Buddy Web без змін.",
       "voiceFuture": "Aipify Voice",
-      "voiceFutureBody": "Вміст Academy для цього продукту ще не опубліковано."
+      "voiceFutureBody": "Вміст Academy для цього продукту ще не опубліковано.",
+      "salesPartner": "Sales Partner",
+      "salesPartnerDraftTitle": "Сертифікацію ще не активовано",
+      "salesPartnerDraftBody": "Банк питань Sales Partner доступний для тренувального оцінювання. Офіційна сертифікація потребує опублікованого курсу Core і рядка продукту — лише проходження не активує дозволи merchant чи продавця."
     },
     "emailTemplates": {
       "title": "Шаблони електронної пошти",

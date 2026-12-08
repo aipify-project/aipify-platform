@@ -1,0 +1,78 @@
+AIPIFY_ACADEMY_THREE_CERTIFICATIONS_FINAL_V1 — INVENTORY RESULT
+Agent 5 | 2026-12-08 | branch agent/academy-three-certifications-final-v1
+STATUS: CODE authoring in progress. No SQL apply. No bank publish. No entitlement mutation.
+
+═══════════════════════════════════════════════════════════════════════════════
+EXISTING FIRST (PR #356 baseline — preserve)
+═══════════════════════════════════════════════════════════════════════════════
+
+REUSE
+- lib/certified-sales-partner/academy/* — shared exam engine (types, selection, scoring, certificate)
+- KOMPIS_WEB_QUESTION_BANK (25 MCQ, kw_q01..kw_q25) + KOMPIS_WEB_ANSWER_KEY (server-only)
+- Exam rotation: 15/attempt = 10 core + 5 rotating; 3 variants; pass 80% (12/15)
+- Routes: POST /api/certified-sales-partner/academy/{start,submit,certificate,verify}
+- UI: CertifiedSalesPartnerTrainingClient + ExamPanel + LessonsPanel (partners portal / APP seller)
+- Core: csp_academy_courses, csp_academy_questions, csp_record_academy_attempt, product certifications
+- Pass score constant CSP_CERTIFICATION_PASS_SCORE = 80
+- Seeded course row: course_key kompis_web_v1 for product kompis_web (published gated separately)
+
+CONNECT
+- Training hub already tabs kompis_web | kompis_bedrift | aipify_voice
+- Bedrift tab is placeholder “not published” alert — wire when bank + course ready
+- Commercial product id sales_partner exists in APP portfolio (WorkspaceProductId)
+- Merchant Sales Partner contracts under lib/sales-partner-commercial-product/*
+
+EXTEND
+- CspAcademyProductId currently "kompis_web" only → add kompis_bedrift + sales_partner
+- start/submit routes hard-fail non-kompis_web → product registry
+- selectExamVariant hardcodes Web 15/25 math → product exam config
+- Certificate product label hardcoded Buddy Web → product-specific labels
+- getAnswerKeyForQuestions Web-only → multi-bank server entry
+
+MISSING (gated)
+- csp_sales_products row for product_key = sales_partner (seed has kompis_web, kompis_bedrift, aipify_voice only)
+- csp_academy_courses rows: kompis_bedrift_v1, sales_partner_v1 (unpublished until YES)
+- Core question publish / answer-key persistence for new banks (YES pack required)
+- Agent 1: seller eligibility semantics for sales_partner product certification
+- Agent 2: visual polish if ExamPanel needs product-scoped chrome beyond product_key prop
+
+═══════════════════════════════════════════════════════════════════════════════
+POLICY CONFLICT FLAGS (do not activate until owner decision)
+═══════════════════════════════════════════════════════════════════════════════
+
+P1 — EXAM LENGTH / ROTATION
+  Web (approved): bank 25, attempt 15, retake rotates 5, pass 80% (12/15).
+  Proposed Bedrift + Sales Partner: bank 20, attempt 20, pass 80% (16/20).
+  Conflict: with bank=attempt=20 there is NO disjoint retake rotation of 5.
+  Options for owner:
+    A) Keep 20/20 all-questions every attempt (no rotation) until bank grows ≥25.
+    B) Expand each new bank to 25+ and use shared Web rotation math (15/attempt) — conflicts with “20 per attempt”.
+    C) New rotation math for 20-from-N (N≥25) — requires explicit owner YES.
+  Code default until YES: mode=all_questions (20/20), unpublished courses, practice-capable scoring only.
+
+P2 — PRODUCT KEY sales_partner
+  APP commercial catalog uses sales_partner. CSP sales catalog seed does NOT include it.
+  Publishing a Sales Partner academy course requires Core product + course rows (protected SQL YES).
+
+P3 — RATIONALE / PRACTICE DISCLOSURE
+  Web bank has no client-side rationales. Task requires practice-mode explanations after server confirm.
+  Rationales ship SERVER-ONLY; never in start payload or graded certification response.
+
+P4 — NO AUTO ENTITLEMENT
+  Passing exam alone must not activate merchant Sales Partner or seller permission
+  (existing canIssueSalesLink gates remain: approved + published + certified + agreement).
+
+═══════════════════════════════════════════════════════════════════════════════
+ACCEPTANCE TRACKING
+═══════════════════════════════════════════════════════════════════════════════
+
+CODE_COMPLETE ............ in progress (banks + multi-product wire)
+BANK_READY ............... draft banks in repo; not Core-published
+BANK_PUBLISHED ........... BLOCKED (owner YES + SQL)
+CERTIFICATE_E2E .......... BLOCKED until published courses
+OWNER_QA ................. pending
+SALES_ELIGIBILITY ........ Agent 1 coord
+LIVE ..................... not claimed
+
+Web regression: DO NOT modify kw_* questions, answer key, or Web exam settings.
+END INVENTORY.

@@ -37,7 +37,8 @@ export const KOMPIS_WEB_ANSWER_KEY: Readonly<Record<string, CspExamOptionId>> = 
 };
 
 /**
- * Returns the answer key restricted to the questions of one exam variant.
+ * Returns the Web answer key restricted to the questions of one exam variant.
+ * Prefer `getAnswerKeyForQuestions` from `./answer-keys` (or `./server`) for multi-product grading.
  * Pass the result to `scoreExam()` so `total` equals the exam length (15), not the whole bank.
  * Throws if a question id has no key (fail closed).
  */

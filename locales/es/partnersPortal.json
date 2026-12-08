@@ -1114,10 +1114,13 @@
       "productTabsLabel": "Productos de Academy",
       "kompisWeb": "Buddy Web",
       "kompisBedrift": "Buddy Business",
-      "bedriftNotPublishedTitle": "Formación aún no publicada",
-      "bedriftNotPublishedBody": "Academy de Buddy Business aún no está disponible. Tu progreso y certificado de Buddy Web no cambian.",
+      "bedriftNotPublishedTitle": "La certificación aún no está activa",
+      "bedriftNotPublishedBody": "El banco de preguntas de Buddy Business está disponible para puntuación de práctica. La certificación oficial y los derechos de vendedor permanecen bloqueados hasta que Aipify publique el curso Core. Su certificado de Buddy Web no cambia.",
       "voiceFuture": "Aipify Voice",
-      "voiceFutureBody": "El contenido de Academy para este producto aún no está publicado."
+      "voiceFutureBody": "El contenido de Academy para este producto aún no está publicado.",
+      "salesPartner": "Sales Partner",
+      "salesPartnerDraftTitle": "La certificación aún no está activa",
+      "salesPartnerDraftBody": "El banco de preguntas de Sales Partner está disponible para puntuación de práctica. La certificación oficial requiere un curso Core publicado y una fila de producto: aprobar solo no activa permisos de comerciante ni de vendedor."
     },
     "emailTemplates": {
       "title": "Plantillas de correo",

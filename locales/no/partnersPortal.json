@@ -1263,10 +1263,13 @@
       "productTabsLabel": "Academy-produkter",
       "kompisWeb": "Kompis Web",
       "kompisBedrift": "Kompis Bedrift",
-      "bedriftNotPublishedTitle": "Opplæring ikke publisert ennå",
-      "bedriftNotPublishedBody": "Kompis Bedrift Academy er ikke tilgjengelig ennå. Fremgangen din for Kompis Web og sertifikatet er uendret.",
+      "bedriftNotPublishedTitle": "Sertifisering er ikke live ennå",
+      "bedriftNotPublishedBody": "Kompis Bedrift-spørsmålsbanken er tilgjengelig for øving. Offisiell sertifisering og selgerrettigheter forblir låst til Aipify publiserer Core-kurset. Kompis Web-sertifikatet ditt er uendret.",
       "voiceFuture": "Aipify Voice",
-      "voiceFutureBody": "Academy-innhold for dette produktet er ikke publisert ennå."
+      "voiceFutureBody": "Academy-innhold for dette produktet er ikke publisert ennå.",
+      "salesPartner": "Sales Partner",
+      "salesPartnerDraftTitle": "Sertifisering er ikke live ennå",
+      "salesPartnerDraftBody": "Sales Partner-spørsmålsbanken er tilgjengelig for øving. Offisiell sertifisering krever publisert Core-kurs og produktrad — bestått alene aktiverer ikke merchant- eller selgertillatelser."
     },
     "emailTemplates": {
       "title": "E-postmaler",
