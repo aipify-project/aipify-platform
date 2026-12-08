@@ -42,7 +42,19 @@ e829e89293a22cd1e34de42dd975df2c6d9531f20ad7a79007df1a53c11739e3  docs/platform/
   Verify:   docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_verify_readonly.sql
 
 ## Immutable commit + GitHub links
-FILLED_AFTER_PUSH
+Candidate seal commit: bc52f6b9eed4df624f5868af753a1764019d9bab
+  https://github.com/aipify-project/aipify-platform/commit/bc52f6b9eed4df624f5868af753a1764019d9bab
+
+Forward:
+  https://github.com/aipify-project/aipify-platform/blob/bc52f6b9eed4df624f5868af753a1764019d9bab/docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1.sql
+Rollback:
+  https://github.com/aipify-project/aipify-platform/blob/bc52f6b9eed4df624f5868af753a1764019d9bab/docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_rollback.sql
+Verify:
+  https://github.com/aipify-project/aipify-platform/blob/bc52f6b9eed4df624f5868af753a1764019d9bab/docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_verify_readonly.sql
+YES PACK:
+  https://github.com/aipify-project/aipify-platform/blob/bc52f6b9eed4df624f5868af753a1764019d9bab/docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_YES_PACK.text
+RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/bc52f6b9eed4df624f5868af753a1764019d9bab/docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_RESULT.text
 
 ## Explicitly not done
   SQL apply · Stripe · checkout LIVE · commission activation · Production data mutation
