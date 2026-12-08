@@ -1,0 +1,40 @@
+AIPIFY_AGENT2_PAGE_STUDIO_RECRUITMENT_OPERATIONAL_MASTER_V1 — PROGRESS RESULT
+2026-12-08 | Agent 2
+
+STATUS GATES
+- CODE_LIVE: true for P0 Save/Publish (#945 → cfff28314) and Phase A editor branding (#950 → 6bfd0a8a2); public shared renderer (#954 → 9343d1e6f)
+- STAGING_FUNCTIONAL_PASS: retained Continuation V2 (9b488a695) — public design SQL not applied
+- FUNCTIONAL_OPERATIONAL: pending owner browser Save/Publish + publish with approved URLs
+- EMAIL_DELIVERY_PASS: not started (Agent 3; separate YES)
+- OWNER_QA: pending
+- OVERALL_COMPLETE: false
+
+P0 — SAVE/PUBLISH
+Root cause: client panel imported RECRUITMENT_LANDING_*_ACTIVATED (always false in browser).
+Fix: server capability readback; slug lock UI+API; Core already preserves published slug.
+Detail: docs/platform/AIPIFY_AGENT2_PAGE_STUDIO_RECRUITMENT_OPERATIONAL_MASTER_V1_P0_RESULT.text
+Production (P0 merge): dpl_36i8pDA2eDxkxD1M6Rg13S69phNs (app.aipify.ai) · dpl_EMP9R9wSB7jw8pJC1BgbXzQTxtQu (aipify.ai)
+
+PHASE A — BRANDING (editor)
+Six templates, hero/CTA colors, logo placement; design persisted in locale_versions._studio (no SQL).
+Shared LandingView applies design in editor preview.
+PR #950 merge 6bfd0a8a2 LIVE.
+
+PUBLIC DESIGN PARITY — SQL REQUIRED (NOT APPLIED)
+Published public RPC does not yet return design from published_snapshot.
+YES pack ready (do not apply without exact owner YES):
+  docs/platform/AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL_YES_PACK_V1.text
+  Forward SHA256 f689b6b094802f3226b659f8af9c2c71b22af4edfd04ca520ff219d225b53d9a
+  Rollback SHA256 187d0a8f29d26ffdd813350bdc599607b5223021123ce6d9d4cbd9e868d892d5
+  Verify SHA256 124805ce83421ff1ee2c918da0c9b79a418f0ae853e3ebb43fe3357389e767c5
+  IMMUTABLE_COMMIT adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9 (SQL files unchanged through #954 merge 9343d1e6f)
+Until SQL YES: public page uses shared renderer with default Modern design.
+
+OWNER QA (P0)
+APP → Sales Partner → Settings → Recruitment: Save/Publish enabled; save+refresh; publish only with approved terms/privacy; slug locks; no Delete/Unpublish. Do not publish illustrative test text.
+
+NEXT (same assignment)
+1. Owner Staging YES for public design SQL → verify → Production YES
+2. Phase B section library / reorder
+3. Applicant acknowledgement email coordination with Agent 3
+4. Owner UnoNight manual publish + application path
