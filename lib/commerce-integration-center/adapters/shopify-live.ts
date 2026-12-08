@@ -4,10 +4,10 @@
  * Never log access tokens.
  */
 
-import { SHOPIFY_API_VERSION_DOCUMENTED } from "./shopify";
+import { SHOPIFY_API_VERSION_DOCUMENTED } from "./shopify-api";
 import type { CicImportCandidate } from "../import-model";
 import type { CicListProductsPage } from "./types";
-import type { CicShopifyLiveCredentials } from "../vault-live-credentials";
+import type { CicShopifyLiveCredentials } from "./live-credentials";
 
 const FETCH_TIMEOUT_MS = 15_000;
 const PAGE_LIMIT = 50;

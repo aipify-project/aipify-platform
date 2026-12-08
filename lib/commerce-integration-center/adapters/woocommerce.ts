@@ -12,8 +12,9 @@ import {
   fetchWooCommerceLiveProducts,
   probeWooCommerceLiveHealth,
 } from "./woocommerce-live";
+import { WOOCOMMERCE_API_VERSION_DOCUMENTED } from "./woocommerce-api";
 
-export const WOOCOMMERCE_API_VERSION_DOCUMENTED = "wc/v3" as const;
+export { WOOCOMMERCE_API_VERSION_DOCUMENTED };
 
 export const WOOCOMMERCE_REQUESTED_SCOPES = [
   "read_products",

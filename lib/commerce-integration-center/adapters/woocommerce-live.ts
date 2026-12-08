@@ -5,10 +5,10 @@
  */
 
 import { assertPublicHostnameAllowed } from "@/lib/customer-website-runtime/ssrf";
-import { WOOCOMMERCE_API_VERSION_DOCUMENTED } from "./woocommerce";
+import { WOOCOMMERCE_API_VERSION_DOCUMENTED } from "./woocommerce-api";
 import type { CicImportCandidate } from "../import-model";
 import type { CicListProductsPage } from "./types";
-import type { CicWooCommerceLiveCredentials } from "../vault-live-credentials";
+import type { CicWooCommerceLiveCredentials } from "./live-credentials";
 
 const FETCH_TIMEOUT_MS = 15_000;
 const PAGE_LIMIT = 50;

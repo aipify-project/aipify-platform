@@ -5,7 +5,7 @@
 import type { CicAdapterContract, CicProviderId } from "../types";
 import type { CicImportCandidate } from "../import-model";
 import type { CicCanonicalEventType } from "../event-inbox";
-import type { CicLiveCredentials } from "../vault-live-credentials";
+import type { CicLiveCredentials } from "./live-credentials";
 
 export type CicAdapterMethodSupport = CicAdapterContract[
   | "authorize"

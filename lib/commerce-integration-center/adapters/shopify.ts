@@ -15,13 +15,10 @@ import {
   probeShopifyLiveHealth,
 } from "./shopify-live";
 
-export const SHOPIFY_API_VERSION_DOCUMENTED = "2024-10" as const;
+import { SHOPIFY_REQUESTED_SCOPES } from "./shopify-scopes";
+import { SHOPIFY_API_VERSION_DOCUMENTED } from "./shopify-api";
 
-export const SHOPIFY_REQUESTED_SCOPES = [
-  "read_products",
-  "read_orders",
-  "read_inventory",
-] as const;
+export { SHOPIFY_REQUESTED_SCOPES, SHOPIFY_API_VERSION_DOCUMENTED };
 
 export const shopifyAdapterContract: CicAdapterContract = {
   providerId: "shopify",
