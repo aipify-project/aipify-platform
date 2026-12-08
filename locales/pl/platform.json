@@ -10840,5 +10840,73 @@
     "consequences": "Consequences",
     "requiredPermissions": "Required permissions",
     "working": "Working…"
+  },
+  "operationalMonitoring": {
+    "title": "Monitoring operacyjny",
+    "subtitle": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy.",
+    "acknowledge": "Potwierdź",
+    "resolve": "Rozwiąż",
+    "viewRecord": "Otwórz rekord",
+    "escalate": "Eskaluj",
+    "deliveryFailed": "Dostawa nie powiodła się",
+    "unread": "Nieprzeczytane alerty operacyjne",
+    "events": {
+      "payment_received_entitlement_missing": {
+        "title": "Otrzymano płatność bez uprawnienia",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "stripe_core_reconciliation_mismatch": {
+        "title": "Niezgodność Stripe i Core",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "payment_failed": {
+        "title": "Płatność nie powiodła się",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "invoice_or_receipt_missing": {
+        "title": "Brak faktury lub paragonu",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "seller_attribution_missing": {
+        "title": "Brak atrybucji sprzedawcy",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "commission_calculation_missing": {
+        "title": "Brak kalkulacji prowizji",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "commission_calculation_failed": {
+        "title": "Kalkulacja prowizji nie powiodła się",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "commission_ready_manual_payout": {
+        "title": "Prowizja gotowa do wypłaty ręcznej",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "integration_failure": {
+        "title": "Błąd integracji",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "shopify_woocommerce_sync_failure": {
+        "title": "Błąd synchronizacji handlu",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "unusual_ai_usage_or_cost": {
+        "title": "Nietypowe użycie lub koszt AI",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "product_activation_failure": {
+        "title": "Aktywacja produktu nie powiodła się",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "email_delivery_failed": {
+        "title": "Dostarczenie e-maila nie powiodło się",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      },
+      "self_healing_unresolved": {
+        "title": "Nierozwiązany incydent self-healing",
+        "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
+      }
+    }
   }
 }

@@ -10620,5 +10620,73 @@
     "consequences": "Konsekvenser",
     "requiredPermissions": "Nødvendige tillatelser",
     "working": "Arbeider…"
+  },
+  "operationalMonitoring": {
+    "title": "Operasjonell overvåking",
+    "subtitle": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer.",
+    "acknowledge": "Bekreft",
+    "resolve": "Løs",
+    "viewRecord": "Åpne post",
+    "escalate": "Eskaler",
+    "deliveryFailed": "Levering feilet",
+    "unread": "Uleste operasjonelle varsler",
+    "events": {
+      "payment_received_entitlement_missing": {
+        "title": "Betaling mottatt uten rettighet",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "stripe_core_reconciliation_mismatch": {
+        "title": "Avvik mellom Stripe og Core",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "payment_failed": {
+        "title": "Betaling feilet",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "invoice_or_receipt_missing": {
+        "title": "Faktura eller kvittering mangler",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "seller_attribution_missing": {
+        "title": "Selgerattribusjon mangler",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "commission_calculation_missing": {
+        "title": "Provisjonsberegning mangler",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "commission_calculation_failed": {
+        "title": "Provisjonsberegning feilet",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "commission_ready_manual_payout": {
+        "title": "Provisjon klar for manuell utbetaling",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "integration_failure": {
+        "title": "Integrasjonsfeil",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "shopify_woocommerce_sync_failure": {
+        "title": "Handelssynkronisering feilet",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "unusual_ai_usage_or_cost": {
+        "title": "Uvanlig AI-bruk eller kostnad",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "product_activation_failure": {
+        "title": "Produktaktivering feilet",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "email_delivery_failed": {
+        "title": "E-postlevering feilet",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      },
+      "self_healing_unresolved": {
+        "title": "Uløst self-healing-hendelse",
+        "body": "Obligatoriske kommersielle- og pålitelighetsvarsler for autoriserte plattformoperatorer."
+      }
+    }
   }
 }

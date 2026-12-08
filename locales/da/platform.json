@@ -10344,5 +10344,73 @@
     "consequences": "Consequences",
     "requiredPermissions": "Required permissions",
     "working": "Working…"
+  },
+  "operationalMonitoring": {
+    "title": "Operationel overvågning",
+    "subtitle": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører.",
+    "acknowledge": "Bekræft",
+    "resolve": "Løs",
+    "viewRecord": "Åbn post",
+    "escalate": "Eskalér",
+    "deliveryFailed": "Levering mislykkedes",
+    "unread": "Ulæste operationelle advarsler",
+    "events": {
+      "payment_received_entitlement_missing": {
+        "title": "Betaling modtaget uden rettighed",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "stripe_core_reconciliation_mismatch": {
+        "title": "Afvigelse mellem Stripe og Core",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "payment_failed": {
+        "title": "Betaling mislykkedes",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "invoice_or_receipt_missing": {
+        "title": "Faktura eller kvittering mangler",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "seller_attribution_missing": {
+        "title": "Sælgerattribution mangler",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "commission_calculation_missing": {
+        "title": "Provisionsberegning mangler",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "commission_calculation_failed": {
+        "title": "Provisionsberegning mislykkedes",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "commission_ready_manual_payout": {
+        "title": "Provision klar til manuel udbetaling",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "integration_failure": {
+        "title": "Integrationsfejl",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "shopify_woocommerce_sync_failure": {
+        "title": "Handelssynk mislykkedes",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "unusual_ai_usage_or_cost": {
+        "title": "Usædvanligt AI-forbrug eller omkostning",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "product_activation_failure": {
+        "title": "Produktaktivering mislykkedes",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "email_delivery_failed": {
+        "title": "E-maillevering mislykkedes",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      },
+      "self_healing_unresolved": {
+        "title": "Uløst self-healing-hændelse",
+        "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
+      }
+    }
   }
 }

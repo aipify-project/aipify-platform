@@ -4286,5 +4286,73 @@
     "verifiedCashHint": "Usa finance_invoice_register_v1_20261205. Los marcadores EUR no son ingresos confirmados.",
     "receiptLink": "Abrir recibo",
     "placeholderNotCashNote": "Marcador Lifetime manual — documento de derecho, no efectivo Stripe verificado."
+  },
+  "operationalMonitoring": {
+    "title": "Supervisión operativa",
+    "subtitle": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform.",
+    "acknowledge": "Reconocer",
+    "resolve": "Resolver",
+    "viewRecord": "Abrir registro",
+    "escalate": "Escalar",
+    "deliveryFailed": "Entrega fallida",
+    "unread": "Alertas operativas sin leer",
+    "events": {
+      "payment_received_entitlement_missing": {
+        "title": "Pago recibido sin derecho",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "stripe_core_reconciliation_mismatch": {
+        "title": "Desajuste Stripe y Core",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "payment_failed": {
+        "title": "Pago fallido",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "invoice_or_receipt_missing": {
+        "title": "Falta factura o recibo",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "seller_attribution_missing": {
+        "title": "Falta atribución del vendedor",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "commission_calculation_missing": {
+        "title": "Falta cálculo de comisión",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "commission_calculation_failed": {
+        "title": "Falló el cálculo de comisión",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "commission_ready_manual_payout": {
+        "title": "Comisión lista para pago manual",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "integration_failure": {
+        "title": "Fallo de integración",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "shopify_woocommerce_sync_failure": {
+        "title": "Fallo de sincronización comercial",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "unusual_ai_usage_or_cost": {
+        "title": "Uso o coste inusual de AI",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "product_activation_failure": {
+        "title": "Fallo de activación del producto",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "email_delivery_failed": {
+        "title": "Falló la entrega del correo",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      },
+      "self_healing_unresolved": {
+        "title": "Incidente de auto-reparación sin resolver",
+        "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
+      }
+    }
   }
 }

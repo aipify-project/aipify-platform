@@ -10840,5 +10840,73 @@
     "consequences": "Consequences",
     "requiredPermissions": "Required permissions",
     "working": "Working…"
+  },
+  "operationalMonitoring": {
+    "title": "Operativ övervakning",
+    "subtitle": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer.",
+    "acknowledge": "Bekräfta",
+    "resolve": "Lös",
+    "viewRecord": "Öppna post",
+    "escalate": "Eskalera",
+    "deliveryFailed": "Leverans misslyckades",
+    "unread": "Olästa operativa varningar",
+    "events": {
+      "payment_received_entitlement_missing": {
+        "title": "Betalning mottagen utan rättighet",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "stripe_core_reconciliation_mismatch": {
+        "title": "Avvik mellan Stripe och Core",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "payment_failed": {
+        "title": "Betalning misslyckades",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "invoice_or_receipt_missing": {
+        "title": "Faktura eller kvitto saknas",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "seller_attribution_missing": {
+        "title": "Säljarattribution saknas",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "commission_calculation_missing": {
+        "title": "Provisionsberäkning saknas",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "commission_calculation_failed": {
+        "title": "Provisionsberäkning misslyckades",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "commission_ready_manual_payout": {
+        "title": "Provision klar för manuell utbetalning",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "integration_failure": {
+        "title": "Integrationsfel",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "shopify_woocommerce_sync_failure": {
+        "title": "Handelssynk misslyckades",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "unusual_ai_usage_or_cost": {
+        "title": "Ovanlig AI-användning eller kostnad",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "product_activation_failure": {
+        "title": "Produktaktivering misslyckades",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "email_delivery_failed": {
+        "title": "E-postleverans misslyckades",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      },
+      "self_healing_unresolved": {
+        "title": "Olöst self-healing-händelse",
+        "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
+      }
+    }
   }
 }
