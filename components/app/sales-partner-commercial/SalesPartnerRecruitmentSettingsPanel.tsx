@@ -629,7 +629,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
             note={
               notice ??
               (!capabilitiesLoaded
-                ? null
+                ? undefined
                 : !writesActivated
                   ? labels.recruitmentSaveBlocked
                   : draft.publicPath
