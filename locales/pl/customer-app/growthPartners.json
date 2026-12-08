@@ -667,7 +667,22 @@
       "slugLockedHint": "Ten publiczny adres jest trwały po publikacji. Istniejące wnioski i udostępnione linki nadal działają.",
       "published": "Strona rekrutacyjna została opublikowana. Publiczny link używa tego samego trwałego adresu.",
       "gateReady": "Zapisywanie wersji roboczej jest dostępne. Zapisz zmiany, a następnie opublikuj, gdy będziesz gotowy.",
-      "publicUrlLabel": "Strona publiczna"
+      "publicUrlLabel": "Strona publiczna",
+      "pageStudioBrandingTitle": "Wygląd strony",
+      "pageStudioBrandingSubtitle": "Wybierz szablon, dopasuj kolory i położenie logo. Zmiany widać w podglądzie i obowiązują po zapisaniu oraz publikacji.",
+      "pageStudioTemplatesTitle": "Szablony",
+      "pageStudioHeroBackground": "Tło nagłówka",
+      "pageStudioCtaBackground": "Kolor przycisku",
+      "pageStudioLogoPlacement": "Położenie logo",
+      "pageStudioLogoLeft": "Lewo",
+      "pageStudioLogoCenter": "Środek",
+      "pageStudioLogoRight": "Prawo",
+      "pageStudioTemplateCorporate": "Korporacyjny",
+      "pageStudioTemplateModern": "Nowoczesny",
+      "pageStudioTemplateLuxury": "Luksusowy",
+      "pageStudioTemplateNordic": "Nordycki",
+      "pageStudioTemplateCommerce": "Handlowy",
+      "pageStudioTemplateCreative": "Kreatywny"
     },
     "overview": {
       "setupRecruitment": "Strona rekrutacyjna",
