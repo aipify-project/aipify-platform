@@ -1,16 +1,25 @@
 /**
- * Orchestrate vault credential bind → live adapter listProducts / health.
+ * Orchestrate vault credential bind → live Shopify/Woo catalog / health.
  * Server-only. Never invent credentials or present mock as live.
+ * Does not import through client-reachable adapters (Turbopack boundary).
  */
 
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { getCicAdapter } from "./adapters";
 import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "./live-oauth-vault-gate";
 import {
   bindCicVaultLiveCredentials,
   type CicVaultCredentialBindFailure,
 } from "./vault-live-credentials";
+import {
+  fetchShopifyLiveProducts,
+  fetchShopifyShopCurrency,
+  probeShopifyLiveHealth,
+} from "./adapters/shopify-live";
+import {
+  fetchWooCommerceLiveProducts,
+  probeWooCommerceLiveHealth,
+} from "./adapters/woocommerce-live";
 import type { CicListProductsPage } from "./adapters/types";
 import type { CicProviderId } from "./types";
 
@@ -22,7 +31,10 @@ export type CicLiveCatalogResult =
     }
   | {
       ok: false;
-      error: CicVaultCredentialBindFailure | "adapter_unavailable" | "live_fetch_failed";
+      error:
+        | CicVaultCredentialBindFailure
+        | "adapter_unavailable"
+        | "live_fetch_failed";
       detail?: string;
     };
 
@@ -35,7 +47,10 @@ export type CicLiveHealthResult =
     }
   | {
       ok: false;
-      error: CicVaultCredentialBindFailure | "adapter_unavailable" | "health_failed";
+      error:
+        | CicVaultCredentialBindFailure
+        | "adapter_unavailable"
+        | "health_failed";
       detail?: string;
       evidence?: "live";
     };
@@ -50,8 +65,9 @@ export async function runCicLiveCatalog(opts: {
     return { ok: false, error: "live_oauth_not_activated" };
   }
 
-  const adapter = getCicAdapter(opts.providerId);
-  if (!adapter) return { ok: false, error: "adapter_unavailable" };
+  if (opts.providerId !== "shopify" && opts.providerId !== "woocommerce") {
+    return { ok: false, error: "adapter_unavailable" };
+  }
 
   const bound = await bindCicVaultLiveCredentials({
     supabase: opts.supabase,
@@ -61,11 +77,37 @@ export async function runCicLiveCatalog(opts: {
   if (!bound.ok) return { ok: false, error: bound.error };
 
   try {
-    const page = await adapter.listProducts({
-      cursor: opts.cursor ?? null,
-      mode: "live",
-      credentials: bound.credentials,
-    });
+    let page: CicListProductsPage;
+    if (bound.credentials.providerId === "shopify") {
+      const currencyProbe = await fetchShopifyShopCurrency(bound.credentials);
+      if (!currencyProbe.ok) {
+        return { ok: false, error: "live_fetch_failed", detail: currencyProbe.detail };
+      }
+      const fetched = await fetchShopifyLiveProducts({
+        credentials: bound.credentials,
+        cursor: opts.cursor ?? null,
+        currency: currencyProbe.currency,
+      });
+      if ("error" in fetched) {
+        return { ok: false, error: "live_fetch_failed", detail: fetched.error };
+      }
+      page = fetched;
+    } else {
+      const health = await probeWooCommerceLiveHealth(bound.credentials);
+      if (!health.ok) {
+        return { ok: false, error: "live_fetch_failed", detail: health.detail };
+      }
+      const fetched = await fetchWooCommerceLiveProducts({
+        credentials: bound.credentials,
+        cursor: opts.cursor ?? null,
+        currency: health.currency ?? "USD",
+      });
+      if ("error" in fetched) {
+        return { ok: false, error: "live_fetch_failed", detail: fetched.error };
+      }
+      page = fetched;
+    }
+
     if (page.evidence !== "live") {
       return {
         ok: false,
@@ -92,8 +134,9 @@ export async function runCicLiveHealth(opts: {
     return { ok: false, error: "live_oauth_not_activated" };
   }
 
-  const adapter = getCicAdapter(opts.providerId);
-  if (!adapter) return { ok: false, error: "adapter_unavailable" };
+  if (opts.providerId !== "shopify" && opts.providerId !== "woocommerce") {
+    return { ok: false, error: "adapter_unavailable" };
+  }
 
   const bound = await bindCicVaultLiveCredentials({
     supabase: opts.supabase,
@@ -103,22 +146,23 @@ export async function runCicLiveHealth(opts: {
   if (!bound.ok) return { ok: false, error: bound.error };
 
   try {
-    const health = await adapter.health({
-      mode: "live",
-      credentials: bound.credentials,
-    });
-    if (!health.ok || health.evidence !== "live") {
+    const probe =
+      bound.credentials.providerId === "shopify"
+        ? await probeShopifyLiveHealth(bound.credentials)
+        : await probeWooCommerceLiveHealth(bound.credentials);
+
+    if (!probe.ok) {
       return {
         ok: false,
         error: "health_failed",
-        detail: health.detail,
+        detail: probe.detail,
         evidence: "live",
       };
     }
     return {
       ok: true,
       evidence: "live",
-      detail: health.detail,
+      detail: probe.detail,
       connectionId: bound.connectionId,
     };
   } catch (err) {

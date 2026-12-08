@@ -2,7 +2,7 @@
  * WooCommerce adapter — Phase B parallel vertical.
  * Official docs: https://developer.woocommerce.com/
  * WordPress alone is not WooCommerce.
- * Live REST/API writes require separate owner YES + store credentials.
+ * Live catalog/health runs only via server runCicLiveCatalog (never from client graph).
  */
 
 import { verifyHmacSha256Hex } from "../event-inbox";
@@ -11,11 +11,6 @@ import type { CicCommerceAdapter, CicListProductsPage } from "./types";
 import { WOOCOMMERCE_API_VERSION_DOCUMENTED } from "./woocommerce-api";
 
 export { WOOCOMMERCE_API_VERSION_DOCUMENTED };
-
-/** Live REST helpers stay server-only — dynamic import keeps client bundles clean. */
-async function loadWooCommerceLive() {
-  return import("./woocommerce-live");
-}
 
 export const WOOCOMMERCE_REQUESTED_SCOPES = [
   "read_products",
@@ -61,25 +56,9 @@ export const woocommerceAdapter: CicCommerceAdapter = {
   requestedScopes: WOOCOMMERCE_REQUESTED_SCOPES,
   async listProducts(opts) {
     if (opts.mode === "live") {
-      const credentials = opts.credentials;
-      if (!credentials || credentials.providerId !== "woocommerce") {
-        throw new Error(
-          "woocommerce_live_list_products_requires_vault_bound_credentials",
-        );
-      }
-      const live = await loadWooCommerceLive();
-      const health = await live.probeWooCommerceLiveHealth(credentials);
-      if (!health.ok) {
-        throw new Error(health.detail);
-      }
-      const currency = health.currency ?? "USD";
-      const page = await live.fetchWooCommerceLiveProducts({
-        credentials,
-        cursor: opts.cursor,
-        currency,
-      });
-      if ("error" in page) throw new Error(page.error);
-      return page;
+      throw new Error(
+        "woocommerce_live_list_products_requires_vault_bound_credentials",
+      );
     }
     return WOOCOMMERCE_MOCK_PRODUCTS;
   },
@@ -126,21 +105,11 @@ export const woocommerceAdapter: CicCommerceAdapter = {
   },
   async health(opts) {
     if (opts.mode === "live") {
-      const credentials = opts.credentials;
-      if (!credentials || credentials.providerId !== "woocommerce") {
-        return {
-          ok: false,
-          evidence: "live",
-          detail:
-            "Live WooCommerce health requires vault-bound store credentials.",
-        };
-      }
-      const live = await loadWooCommerceLive();
-      const probe = await live.probeWooCommerceLiveHealth(credentials);
       return {
-        ok: probe.ok,
+        ok: false,
         evidence: "live",
-        detail: probe.detail,
+        detail:
+          "Live WooCommerce health requires vault-bound store credentials via server catalog health.",
       };
     }
     return {

@@ -1,7 +1,7 @@
 /**
  * Shopify adapter — Phase B vertical chain.
  * Official docs: https://shopify.dev/docs
- * Live OAuth/API writes require separate owner YES + merchant app credentials.
+ * Live catalog/health runs only via server runCicLiveCatalog (never from client graph).
  * Local mocks are labeled evidence:"mock" — not sandbox PASS.
  */
 
@@ -11,11 +11,6 @@ import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
 import { SHOPIFY_REQUESTED_SCOPES } from "./shopify-scopes";
 import { SHOPIFY_API_VERSION_DOCUMENTED } from "./shopify-api";
-
-/** Live Admin API helpers stay server-only — dynamic import keeps client bundles clean. */
-async function loadShopifyLive() {
-  return import("./shopify-live");
-}
 
 export { SHOPIFY_REQUESTED_SCOPES, SHOPIFY_API_VERSION_DOCUMENTED };
 
@@ -70,24 +65,9 @@ export const shopifyAdapter: CicCommerceAdapter = {
   requestedScopes: SHOPIFY_REQUESTED_SCOPES,
   async listProducts(opts) {
     if (opts.mode === "live") {
-      const credentials = opts.credentials;
-      if (!credentials || credentials.providerId !== "shopify") {
-        throw new Error(
-          "shopify_live_list_products_requires_vault_bound_credentials",
-        );
-      }
-      const live = await loadShopifyLive();
-      const currencyProbe = await live.fetchShopifyShopCurrency(credentials);
-      if (!currencyProbe.ok) {
-        throw new Error(currencyProbe.detail);
-      }
-      const page = await live.fetchShopifyLiveProducts({
-        credentials,
-        cursor: opts.cursor,
-        currency: currencyProbe.currency,
-      });
-      if ("error" in page) throw new Error(page.error);
-      return page;
+      throw new Error(
+        "shopify_live_list_products_requires_vault_bound_credentials",
+      );
     }
     return SHOPIFY_MOCK_PRODUCTS;
   },
@@ -121,20 +101,11 @@ export const shopifyAdapter: CicCommerceAdapter = {
   },
   async health(opts) {
     if (opts.mode === "live") {
-      const credentials = opts.credentials;
-      if (!credentials || credentials.providerId !== "shopify") {
-        return {
-          ok: false,
-          evidence: "live",
-          detail: "Live Shopify health requires vault-bound merchant credentials.",
-        };
-      }
-      const live = await loadShopifyLive();
-      const probe = await live.probeShopifyLiveHealth(credentials);
       return {
-        ok: probe.ok,
+        ok: false,
         evidence: "live",
-        detail: probe.detail,
+        detail:
+          "Live Shopify health requires vault-bound merchant credentials via server catalog health.",
       };
     }
     return {
