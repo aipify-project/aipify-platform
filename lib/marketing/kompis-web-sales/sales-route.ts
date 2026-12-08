@@ -7,10 +7,15 @@ import {
   type KompisWebSalesLabels,
 } from "@/lib/marketing/kompis-web-sales/labels";
 import { resolveKompisWebSalesLocale } from "@/lib/marketing/kompis-web-sales/locale";
+import {
+  buildUnifiedCheckoutLabels,
+  type UnifiedCheckoutLabels,
+} from "@/lib/unified-checkout/labels";
 
 export type KompisWebSalesRouteContext = {
   locale: PublicFooterEnabledLocale;
   labels: KompisWebSalesLabels;
+  checkoutLabels: UnifiedCheckoutLabels;
   appName: string;
 };
 
@@ -23,9 +28,11 @@ export async function loadKompisWebSalesRouteContext(): Promise<KompisWebSalesRo
   const marketing = { ...(dict.marketing as Record<string, unknown>) };
   const common = dict.common as Record<string, string>;
   const labels = parseKompisWebSalesLabels(marketing, locale);
+  const checkoutLabels = buildUnifiedCheckoutLabels(marketing.unifiedCheckout);
   return {
     locale,
     labels,
+    checkoutLabels,
     appName: typeof common.appName === "string" ? common.appName : "Aipify",
   };
 }

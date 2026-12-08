@@ -10,10 +10,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function KompisWebStartRoutePage() {
-  const { labels, locale, appName } = await loadKompisWebSalesRouteContext();
+  const { labels, checkoutLabels, locale, appName } = await loadKompisWebSalesRouteContext();
   return (
     <Suspense fallback={<div className="kompis-web-sales" />}>
-      <KompisWebStartPage labels={labels} locale={locale} appName={appName} />
+      <KompisWebStartPage
+        labels={labels}
+        checkoutLabels={checkoutLabels}
+        locale={locale}
+        appName={appName}
+      />
     </Suspense>
   );
 }
