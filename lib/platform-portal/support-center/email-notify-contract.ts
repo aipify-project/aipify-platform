@@ -4,7 +4,16 @@
  * Do not reuse #383 sales/marketing sender for support case mail.
  */
 
-export const SUPPORT_EMAIL_DELIVERY_LIVE = false as const;
+function envFlagTrue(name: string): boolean {
+  const value = process.env[name]?.trim().toLowerCase();
+  return value === "1" || value === "true" || value === "yes";
+}
+
+/**
+ * Runtime gate — default OFF. Owner YES may set env on Staging/Production
+ * without a code flip. Compile-time callers still see false when unset.
+ */
+export const SUPPORT_EMAIL_DELIVERY_LIVE = envFlagTrue("SUPPORT_EMAIL_DELIVERY_LIVE");
 
 export const SUPPORT_EMAIL_TEMPLATE_KEYS = [
   "case-created-to-customer",

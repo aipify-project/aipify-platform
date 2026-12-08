@@ -1,0 +1,26 @@
+AIPIFY SHARED MARKETING — STAGING ACTIVATION YES PACK V1 (Agent 3)
+Date: 2026-12-06
+Scope: Staging only — remaining writer/storage/publish gates for seller material distribution
+Production: NOT authorized here
+
+Reuse existing contracts — do not invent parallel storage/catalog.
+SQL candidate (existing, not applied by this pack):
+  supabase/migrations/candidates/20261204190000_shared_marketing_publish_storage_rpcs_v1.sql
+
+Flags (fail-closed until YES):
+  SHARED_MARKETING_WRITES_ACTIVATED
+  SHARED_MARKETING_PUBLISH_ACTIVATED
+  SHARED_MARKETING_STORAGE_ACTIVATED
+
+```text
+YES ACTIVATE SHARED MARKETING WRITERS Staging
+SHARED_MARKETING_WRITES_ACTIVATED=true
+SHARED_MARKETING_STORAGE_ACTIVATED=true
+SHARED_MARKETING_PUBLISH_ACTIVATED=true
+after SQL candidate Staging apply + verify
+NO Production · NO UnoNight live tenant mutation without separate approval
+```
+
+Rollback: set three flags false; retain published history rows; no hard delete.
+
+END

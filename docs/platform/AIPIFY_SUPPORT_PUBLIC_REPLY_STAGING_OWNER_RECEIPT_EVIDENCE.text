@@ -1,0 +1,29 @@
+SUPPORT_PUBLIC_REPLY_STAGING_OWNER_RECEIPT_EVIDENCE
+Date recorded: 2026-12-06
+Owner confirmation:
+
+  OWNER_EMAIL_RECEIPT_CONFIRMED=true
+  Staging bounded support_public_reply test email received successfully on 2026-12-06 at 16:52.
+  OWNER_INBOX_DELIVERY=PASS
+
+Linked send evidence:
+  docs/platform/AIPIFY_SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_SEND_EVIDENCE.text
+  providerMessageId=01a24c0e-30f1-721f-aaea-652743871d03
+  sentAtIso=2026-12-06T15:52:10.743Z (UTC) ≈ 16:52 Europe/Oslo
+  to=svein@bedriftsystem.no
+  event=support_public_reply
+  idempotency_key=support-public-reply-staging-bounded-1
+
+PATH CLASSIFICATION (authoritative):
+  BOUNDED_TRANSPORT_PATH_ONLY = true
+  PLATFORM_TICKET_REPLY_WORKFLOW = false
+
+  The Staging send used the Preview one-shot bounded route
+  (/api/communication/support-public-reply-staging-bounded-once) with process-local
+  arm + direct Resend POST. It did NOT traverse Platform admin
+  write-ops → dispatchSupportReplyCustomerEmail → sendSupportTransactionalEmail
+  for a live ticket public reply. No ticket id / message id in send evidence.
+
+Do not repeat this bounded transport test.
+
+END

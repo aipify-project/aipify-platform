@@ -1,0 +1,52 @@
+SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_SEND_EVIDENCE
+Date: 2026-12-06T15:52:10.743Z
+Owner: YES ACTIVATE SUPPORT EMAIL FEATURE GATES Staging + YES BOUNDED SUPPORT PUBLIC REPLY TEST SEND Staging
+
+{
+  "ok": true,
+  "token": "SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_SEND_COMPLETE",
+  "environment": "staging_preview",
+  "coreProject": "auedugihkduoaikfusqe",
+  "event": "support_public_reply",
+  "sentAtIso": "2026-12-06T15:52:10.743Z",
+  "from": "Aipify Group AS <partners@aipify.ai>",
+  "to": "svein@bedriftsystem.no",
+  "subject": "Aipify Support \u2014 Staging bounded public reply test",
+  "idempotencyKey": "support-public-reply-staging-bounded-1",
+  "providerMessageId": "01a24c0e-30f1-721f-aaea-652743871d03",
+  "resend": {
+    "statusOk": false,
+    "lastEvent": null,
+    "createdAt": null,
+    "statusError": "{\"statusCode\":401,\"message\":\"This API key is restricted to only send emails\",\"name\":\"restricted_api_key\"}"
+  },
+  "featureGates": {
+    "SUPPORT_EMAIL_TRANSPORT_ENABLED": true,
+    "SUPPORT_EMAIL_DELIVERY_LIVE": true
+  },
+  "outboxSafety": {
+    "beforeSend": "held",
+    "afterSend": "held",
+    "deliveryAllowed": false,
+    "compileTimeProviderArmed": false
+  },
+  "deployment": {
+    "id": "dpl_5xcjoUMwE8yPYLx9ah7s9oX6LVH1",
+    "url": "https://aipify-platform-27wzebefk-unonight-platform-s-projects.vercel.app",
+    "environment": "preview",
+    "note": "Preview only \u2014 not Production"
+  },
+  "deliveryStatus": {
+    "providerAccepted": true,
+    "providerMessageId": "01a24c0e-30f1-721f-aaea-652743871d03",
+    "resendStatusApi": "restricted_api_key_401_expected_send_only",
+    "inboxConfirmation": "OWNER_INBOX_DELIVERY=PASS",
+    "ownerReceiptAtLocal": "2026-12-06 16:52",
+    "OWNER_EMAIL_RECEIPT_CONFIRMED": true,
+    "pathClass": "bounded_transport_only_not_platform_ticket_workflow",
+    "note": "Same as V22: send-only RESEND_API_KEY cannot read last_event; acceptance id is provider proof. Do not repeat this bounded transport test."
+  },
+  "httpWindowAfter": "SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_HTTP removed; closed Preview redeploy verified http_window_closed"
+}
+
+END

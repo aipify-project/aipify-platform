@@ -1,0 +1,48 @@
+AIPIFY SUPPORT — P0 CUSTOMER EMAIL DELIVERY DIAGNOSIS V1 (UPDATED)
+Date: 2026-12-06
+Agent: 3
+Constraint: No unauthorized SQL · no real email sends · no Production protected writes
+Owner correction: REUSE existing Resend / Email Studio / shared system-email infrastructure.
+
+================================================================================
+OWNER-VERIFIED SYMPTOMS
+================================================================================
+- Public contact form submission: PASS (do not rebuild)
+- Platform ticket creation: PASS (do not rebuild)
+- Administrator ticket reply: submitted (inbox)
+- Customer email delivery: FAIL
+
+================================================================================
+ROOT CAUSE (updated)
+================================================================================
+Support feature gates OFF:
+  SUPPORT_EMAIL_TRANSPORT_ENABLED=false
+  SUPPORT_EMAIL_DELIVERY_LIVE=false
+→ blocked_gate_off / not_sent while inbox can still PASS.
+
+Shared infrastructure already exists and must be reused:
+  RESEND_API_KEY (Email Studio / partner / system mail)
+  AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT = Aipify Group AS <partners@aipify.ai>
+  allowlisted event support_public_reply
+  SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED=true (enqueue)
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false until bounded YES
+
+Do NOT create a new Resend account, Support-only API key, or parallel domain.
+Prior “dedicated SUPPORT_EMAIL_PROVIDER_API_KEY” path is rejected by owner correction.
+
+SUPPORT_EMAIL_SEND_CONFIGURED is DERIVED (feature gates ∧ RESEND_API_KEY), not a
+standalone inventable flag.
+
+================================================================================
+ACTIVATION
+================================================================================
+Exact Staging pack:
+  docs/platform/AIPIFY_SUPPORT_EMAIL_STAGING_ACTIVATION_YES_PACK_V1.text
+
+After feature gates ON + provider arm YES for one authorized recipient:
+  dispatch → shared outbox → existing Resend HTTP → provider message id
+
+Inbound email association is separate from secure web guest reply page and stays
+disabled until its own YES after outbound Staging PASS.
+
+END

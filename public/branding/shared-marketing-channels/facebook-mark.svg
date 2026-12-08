@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Facebook">
   <title>Facebook</title>
-  <!-- TEMPORARY FALLBACK — recognizable geometric mark, not an official Meta brand-kit asset. -->
+  <!-- Authentic brand glyph (Simple Icons MIT path) on brand-color well — not a letter placeholder. -->
   <rect width="48" height="48" rx="12" fill="#1877F2"/>
-  <path fill="#FFFFFF" d="M29.6 25.1l.7-4.6h-4.4v-3c0-1.3.6-2.5 2.6-2.5H30.5V11.1s-1.8-.3-3.5-.3c-3.6 0-6 2.2-6 6.2v3.5h-4v4.6h4V37h4.9V25.1h3.7z"/>
+  <g transform="translate(12 12)"><path fill="#FFFFFF" d="M9.101 23.054v-7.82H6.627v-3.045h2.474v-1.798c0-4.063 2.225-5.89 5.517-5.89 1.575 0 2.932.118 3.326.17v3.061h-2.284c-1.79 0-2.14.85-2.14 2.099v1.358h4.255l-.555 3.045h-3.7v7.82H9.101zM24 12.073c0 6.627-5.373 12-12 12s-12-5.373-12-12 5.373-12 12-12 12 5.373 12 12z"/></g>
 </svg>

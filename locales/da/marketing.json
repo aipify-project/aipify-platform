@@ -9651,5 +9651,19 @@
       "checkout_cancelled": "Kasse annulleret",
       "recovery_required": "Gendannelse påkrævet"
     }
+  },
+  "guestReply": {
+    "title": "Svar til Aipify Support",
+    "subtitle": "Send et sikkert svar på denne supportsag. Siden opretter ikke en ny sag.",
+    "ticketLabel": "Sag",
+    "message": "Din besked",
+    "submit": "Send svar",
+    "submitting": "Sender…",
+    "success": "Dit svar er registreret. Support kan fortsætte på samme sag.",
+    "errorGeneric": "Kunne ikke sende svaret. Prøv igen snart.",
+    "errorUnavailable": "Dette sikre svarlink er ikke tilgængeligt lige nu.",
+    "errorExpired": "Dette sikre svarlink er udløbet eller tilbagekaldt.",
+    "messageTooShort": "Skriv mindst 10 tegn.",
+    "noteSecureWeb": "Dette er et sikkert websvar. Indgående e-mailtilknytning er en separat kanal."
   }
 }
