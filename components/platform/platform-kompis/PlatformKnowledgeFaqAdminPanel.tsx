@@ -6,6 +6,7 @@ import type { PlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-
 import type { KnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
 import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
 import type { PlatformKnowledgeAdminLabels } from "@/lib/platform-knowledge-evolution/admin/admin-labels";
+import type { KnowledgeTranslationLabels } from "@/lib/platform-knowledge-translation/labels";
 
 type PlatformKnowledgeFaqAdminPanelProps = {
   labels: PlatformKnowledgeFaqAdminLabels | PlatformKnowledgeAdminLabels;
@@ -14,6 +15,7 @@ type PlatformKnowledgeFaqAdminPanelProps = {
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
   csvImportLabels: KnowledgeCsvImportLabels;
+  translationLabels: KnowledgeTranslationLabels;
   actionLabels?: Record<string, string>;
 };
 

@@ -12,6 +12,7 @@ import { buildKompisActionLabelCatalog } from "@/lib/kompis-navigation";
 import { getCustomerAppPageDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { buildKnowledgeTranslationLabels } from "@/lib/platform-knowledge-translation/labels";
 
 export default async function PlatformKnowledgeEvolutionCenterPage() {
   const locale = await getLocale();
@@ -31,6 +32,7 @@ export default async function PlatformKnowledgeEvolutionCenterPage() {
         videoLabels={buildKompisKnowledgeVideoAdminLabels(t)}
         faqLabels={buildPlatformKnowledgeAdminLabels(t)}
         csvImportLabels={buildKnowledgeCsvImportLabels(t)}
+        translationLabels={buildKnowledgeTranslationLabels(t)}
         audienceLabels={buildPlatformKompisAudienceLabels(t)}
         audiencesGroupLabel={t("platform.platformKompis.audiencesGroup")}
         audiencesPendingNote={t("platform.platformKompis.audiencesPendingPersistence")}
@@ -44,6 +46,7 @@ export default async function PlatformKnowledgeEvolutionCenterPage() {
           evolution: t("platform.knowledge.centerNav.evolution"),
           classification: t("platform.knowledge.centerNav.classification"),
           history: t("platform.knowledge.centerNav.history"),
+          jobs: t("platform.knowledge.centerNav.jobs"),
         }}
       />
     </PlatformKompisHubShell>
