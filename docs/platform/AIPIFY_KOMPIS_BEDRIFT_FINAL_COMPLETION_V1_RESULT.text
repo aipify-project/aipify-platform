@@ -4,7 +4,8 @@ Repo: aipify-project/aipify-platform
 Branch: agent/kompis-bedrift-final-completion-v1
 Worktree: /Users/veltrix/Development/aipify-agent5-kompis-bedrift-final-completion-v1
 Baseline: origin/main @ ddd155305 (#948 tip at branch create)
-PR: (to be filled on create)
+PR: https://github.com/aipify-project/aipify-platform/pull/955
+HEAD: 6d1e328bc
 Merge SHA / deploy-ID / Production: NOT_CLAIMED
 
 ═══════════════════════════════════════════════════════════════════════════════
