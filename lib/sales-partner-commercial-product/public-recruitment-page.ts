@@ -1,7 +1,9 @@
 /**
- * Public recruitment page contract — fixed Aipify hero; content from published snapshot only.
- * Unpublished / unknown slug → safe response (no draft leak).
+ * Public recruitment page contract — content + optional Page Studio design
+ * from published snapshot only. Unpublished / unknown slug → safe response (no draft leak).
  */
+
+import type { PageStudioDesignSettings } from "./page-studio-design";
 
 export type PublicRecruitmentPageSnapshot = {
   slug: string;
@@ -15,6 +17,7 @@ export type PublicRecruitmentPageSnapshot = {
   privacyUrl: string | null;
   logoPath: string | null;
   commissionSummary: string | null;
+  design?: PageStudioDesignSettings | null;
   howItWorks: readonly ["apply", "share", "earn"];
 };
 

@@ -1,5 +1,6 @@
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { PublicRecruitmentApplyForm } from "@/components/app/sales-partner-commercial/PublicRecruitmentApplyForm";
+import { SalesPartnerRecruitmentLandingView } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentLandingView";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -12,7 +13,7 @@ import { normalizeRecruitmentSlug } from "@/lib/sales-partner-commercial-product
 type Props = { params: Promise<{ slug: string }> };
 
 /**
- * Public Aipify-hosted recruitment landing — fixed hero; no draft leak.
+ * Public Aipify-hosted recruitment landing — shared Page Studio renderer.
  * Feature owner: CUSTOMER APP (Agent 2) — published content from Core anon RPC only.
  */
 export default async function PublicSalesPartnerRecruitmentPage({ params }: Props) {
@@ -22,6 +23,7 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
   const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
   const t = createTranslator(dict);
   const NS = "customerApp.salesPartnerCommercial.recruitment";
+  const FIELDS = "customerApp.salesPartnerCommercial.fields";
 
   const resolved = await loadPublishedRecruitmentPageFromCore(slug ?? "");
 
@@ -44,29 +46,33 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
 
   const page = resolved.page;
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 space-y-6">
-      <div className="overflow-hidden rounded-2xl border border-[color:var(--aipify-border)]">
-        <div className="bg-[color:var(--aipify-companion-purple)] px-6 py-14 text-center text-white">
-          <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
-          <h1 className="mt-3 text-2xl font-semibold">{page.headline}</h1>
-        </div>
-        <div className="space-y-3 bg-white px-6 py-6">
-          <p className="font-semibold">{page.companyDisplayName}</p>
-          {page.programDisplayName ? (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{page.programDisplayName}</p>
-          ) : null}
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{page.intro}</p>
-          {page.benefitsText ? (
-            <p className="whitespace-pre-wrap text-sm text-[color:var(--aipify-text-secondary)]">
-              {page.benefitsText}
-            </p>
-          ) : null}
-          {page.commissionSummary ? (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{page.commissionSummary}</p>
-          ) : null}
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">{t(`${NS}.noIncomePromise`)}</p>
-        </div>
-      </div>
+    <main className="mx-auto max-w-3xl space-y-6 px-4 py-10">
+      <SalesPartnerRecruitmentLandingView
+        model={{
+          companyDisplayName: page.companyDisplayName,
+          programDisplayName: page.programDisplayName,
+          headline: page.headline,
+          intro: page.intro,
+          benefitsText: page.benefitsText,
+          supportContact: page.supportContact,
+          termsUrl: page.termsUrl,
+          privacyUrl: page.privacyUrl,
+          logoPath: page.logoPath,
+          design: page.design,
+        }}
+        labels={{
+          formPreview: t(`${NS}.formPreview`),
+          formSubmit: t(`${NS}.formSubmit`),
+          formSubmitDisabled: t(`${NS}.formSubmitDisabled`),
+          noIncomePromise: t(`${NS}.noIncomePromise`),
+          benefitsTitle: t(`${NS}.benefitsSectionTitle`),
+          criteriaTitle: t(`${NS}.criteriaSectionTitle`),
+          terms: t(`${FIELDS}.terms`),
+          privacy: t(`${FIELDS}.privacy`),
+          applyName: t(`${NS}.applyName`),
+          applyEmail: t(`${NS}.applyEmail`),
+        }}
+      />
 
       <section className="space-y-3" id="apply">
         <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
