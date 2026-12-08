@@ -639,7 +639,22 @@
       "slugLockedHint": "Esta dirección pública es permanente tras la publicación. Las solicitudes existentes y los enlaces compartidos siguen funcionando.",
       "published": "La página de captación está publicada. El enlace público usa la misma dirección permanente.",
       "gateReady": "El guardado de borradores está disponible. Guarda los cambios y publica cuando estés listo.",
-      "publicUrlLabel": "Página pública"
+      "publicUrlLabel": "Página pública",
+      "pageStudioBrandingTitle": "Aspecto de la página",
+      "pageStudioBrandingSubtitle": "Elige una plantilla, ajusta colores y la posición del logotipo. Los cambios se ven en la vista previa y se aplican al guardar y publicar.",
+      "pageStudioTemplatesTitle": "Plantillas",
+      "pageStudioHeroBackground": "Fondo del encabezado",
+      "pageStudioCtaBackground": "Color del botón",
+      "pageStudioLogoPlacement": "Posición del logotipo",
+      "pageStudioLogoLeft": "Izquierda",
+      "pageStudioLogoCenter": "Centro",
+      "pageStudioLogoRight": "Derecha",
+      "pageStudioTemplateCorporate": "Corporativa",
+      "pageStudioTemplateModern": "Moderna",
+      "pageStudioTemplateLuxury": "Lujo",
+      "pageStudioTemplateNordic": "Nórdica",
+      "pageStudioTemplateCommerce": "Comercio",
+      "pageStudioTemplateCreative": "Creativa"
     },
     "overview": {
       "setupRecruitment": "Página de reclutamiento",

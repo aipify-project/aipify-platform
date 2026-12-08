@@ -27,6 +27,15 @@ import {
   type RecruitmentLocaleVersionMap,
 } from "@/lib/sales-partner-commercial-product/recruitment-locale-versions";
 import {
+  PAGE_STUDIO_TEMPLATES,
+  applyPageStudioTemplate,
+  defaultPageStudioDesign,
+  sanitizeHexColor,
+  sanitizePageStudioDesign,
+  type PageStudioDesignSettings,
+  type PageStudioTemplateId,
+} from "@/lib/sales-partner-commercial-product/page-studio-design";
+import {
   RECRUITMENT_PREVIEW_MESSAGE_TYPE,
   writeRecruitmentPreviewToLocalStorage,
 } from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
@@ -86,7 +95,27 @@ export function SalesPartnerRecruitmentSettingsPanel({
   const [writesActivated, setWritesActivated] = useState(false);
   const [publishActivated, setPublishActivated] = useState(false);
   const [capabilitiesLoaded, setCapabilitiesLoaded] = useState(false);
+  const [design, setDesign] = useState<PageStudioDesignSettings>(defaultPageStudioDesign);
   const slugLocked = draft.status === "published" && Boolean(draft.slugCandidate?.trim());
+
+  function templateLabel(id: PageStudioTemplateId): string {
+    switch (id) {
+      case "corporate":
+        return labels.pageStudioTemplateCorporate;
+      case "modern":
+        return labels.pageStudioTemplateModern;
+      case "luxury":
+        return labels.pageStudioTemplateLuxury;
+      case "nordic":
+        return labels.pageStudioTemplateNordic;
+      case "commerce":
+        return labels.pageStudioTemplateCommerce;
+      case "creative":
+        return labels.pageStudioTemplateCreative;
+      default:
+        return id;
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -103,10 +132,14 @@ export function SalesPartnerRecruitmentSettingsPanel({
           contentLocale?: Locale;
           writesActivated?: boolean;
           publishActivated?: boolean;
+          pageStudioDesign?: PageStudioDesignSettings;
         } | null;
         if (cancelled) return;
         setWritesActivated(Boolean(data?.writesActivated));
         setPublishActivated(Boolean(data?.publishActivated));
+        if (data?.pageStudioDesign) {
+          setDesign(sanitizePageStudioDesign(data.pageStudioDesign));
+        }
         setCapabilitiesLoaded(true);
         const base = defaultRecruitmentLandingDraft(
           data?.organizationName ?? organizationName,
@@ -211,6 +244,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
       privacyUrl: draft.privacyUrl,
       logoPath: draft.logoPath,
       destinationWebsiteUrl: draft.destinationWebsiteUrl,
+      design,
     };
     // localStorage is shared across tabs (sessionStorage is not — Safari new-tab bug).
     if (!writeRecruitmentPreviewToLocalStorage(model)) {
@@ -256,6 +290,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
         slugCandidate: slugLocked ? draft.slugCandidate : validated.value.slugCandidate,
         contentLocale,
         localeVersions: nextVersions,
+        pageStudioDesign: design,
       };
       const res = await fetch("/api/app/sales-partner/recruitment", {
         method: "PATCH",
@@ -568,6 +603,110 @@ export function SalesPartnerRecruitmentSettingsPanel({
         </SettingsSectionCard>
 
         <SettingsSectionCard
+          title={labels.pageStudioBrandingTitle}
+          description={labels.pageStudioBrandingSubtitle}
+          icon={LayoutTemplate}
+        >
+          <div className="space-y-4">
+            <div>
+              <p className="mb-2 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.pageStudioTemplatesTitle}
+              </p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {PAGE_STUDIO_TEMPLATES.map((template) => {
+                  const selected = design.templateId === template.id;
+                  return (
+                    <button
+                      key={template.id}
+                      type="button"
+                      onClick={() =>
+                        setDesign((prev) => applyPageStudioTemplate(template.id, prev))
+                      }
+                      className={`overflow-hidden rounded-xl border-2 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${
+                        selected
+                          ? "border-[#16A34A] shadow-sm"
+                          : "border-[color:var(--aipify-border)]"
+                      }`}
+                      aria-pressed={selected}
+                    >
+                      <span
+                        className="block h-12 w-full"
+                        style={{
+                          background: `linear-gradient(135deg, ${template.heroBackground}, ${template.accentColor})`,
+                        }}
+                        aria-hidden
+                      />
+                      <span className="block px-2 py-1.5 text-xs font-medium text-[color:var(--aipify-text-primary)]">
+                        {templateLabel(template.id)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block space-y-1 text-sm">
+                <span className="text-[color:var(--aipify-text-secondary)]">
+                  {labels.pageStudioHeroBackground}
+                </span>
+                <input
+                  type="color"
+                  value={sanitizeHexColor(design.heroBackground, "#7252de")}
+                  onChange={(e) =>
+                    setDesign((prev) => ({
+                      ...prev,
+                      heroBackground: sanitizeHexColor(e.target.value, prev.heroBackground),
+                    }))
+                  }
+                  className="h-10 w-full cursor-pointer rounded-xl border border-[color:var(--aipify-border)] bg-white px-1"
+                />
+              </label>
+              <label className="block space-y-1 text-sm">
+                <span className="text-[color:var(--aipify-text-secondary)]">
+                  {labels.pageStudioCtaBackground}
+                </span>
+                <input
+                  type="color"
+                  value={sanitizeHexColor(design.ctaBackground, "#7252de")}
+                  onChange={(e) =>
+                    setDesign((prev) => ({
+                      ...prev,
+                      ctaBackground: sanitizeHexColor(e.target.value, prev.ctaBackground),
+                    }))
+                  }
+                  className="h-10 w-full cursor-pointer rounded-xl border border-[color:var(--aipify-border)] bg-white px-1"
+                />
+              </label>
+            </div>
+
+            <div>
+              <p className="mb-2 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.pageStudioLogoPlacement}
+              </p>
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    ["left", labels.pageStudioLogoLeft],
+                    ["center", labels.pageStudioLogoCenter],
+                    ["right", labels.pageStudioLogoRight],
+                  ] as const
+                ).map(([value, label]) => (
+                  <CommissionChoiceTile
+                    key={value}
+                    selected={design.logoPlacement === value}
+                    label={label}
+                    onSelect={() =>
+                      setDesign((prev) => ({ ...prev, logoPlacement: value }))
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </SettingsSectionCard>
+
+        <SettingsSectionCard
           title={labels.fieldTerms}
           description={labels.recruitmentEditorTitle}
           icon={Globe2}
@@ -707,6 +846,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 privacyUrl: draft.privacyUrl,
                 logoPath: draft.logoPath,
                 destinationWebsiteUrl: draft.destinationWebsiteUrl,
+                design,
               }}
               labels={{
                 formPreview: labels.recruitmentFormPreview,

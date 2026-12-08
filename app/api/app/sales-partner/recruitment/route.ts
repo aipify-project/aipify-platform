@@ -15,6 +15,11 @@ import {
   type RecruitmentLandingDraft,
 } from "@/lib/sales-partner-commercial-product/recruitment-landing";
 import type { RecruitmentLandingCoreRow } from "@/lib/sales-partner-commercial-product/merchant-writer-core";
+import {
+  embedPageStudioDesignInLocaleVersions,
+  extractPageStudioDesignFromLocaleVersions,
+  sanitizePageStudioDesign,
+} from "@/lib/sales-partner-commercial-product/page-studio-design";
 
 function mapCoreLanding(row: RecruitmentLandingCoreRow | null | undefined): RecruitmentLandingDraft {
   const draft = defaultRecruitmentLandingDraft(null);
@@ -79,6 +84,10 @@ export async function GET() {
         const landing = mapCoreLanding(payload.landing);
         return NextResponse.json({
           landing,
+          pageStudioDesign: extractPageStudioDesignFromLocaleVersions(
+            payload.landing.locale_versions,
+          ),
+          localeVersions: payload.landing.locale_versions ?? {},
           writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
           publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
           slugLocked: landing.status === "published" && Boolean(landing.slugCandidate?.trim()),
@@ -89,6 +98,7 @@ export async function GET() {
       if (payload.ok !== false) {
         return NextResponse.json({
           landing: defaultRecruitmentLandingDraft(null),
+          pageStudioDesign: extractPageStudioDesignFromLocaleVersions({}),
           writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
           publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
           slugLocked: false,
@@ -225,10 +235,15 @@ export async function PATCH(request: Request) {
       }
     }
 
-    const localeVersions =
+    const localeVersionsRaw =
       body.localeVersions && typeof body.localeVersions === "object"
         ? (body.localeVersions as Record<string, unknown>)
         : {};
+    const pageStudioDesign = sanitizePageStudioDesign(body.pageStudioDesign);
+    const localeVersions = embedPageStudioDesignInLocaleVersions(
+      localeVersionsRaw,
+      pageStudioDesign,
+    );
 
     const { data, error } = await supabase.rpc("upsert_sales_partner_recruitment_landing", {
       p_program_key: "tenant_commercial",
@@ -285,6 +300,9 @@ export async function PATCH(request: Request) {
       publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
       slugLocked,
       landing: mapCoreLanding(payload.landing),
+      pageStudioDesign: extractPageStudioDesignFromLocaleVersions(
+        payload.landing?.locale_versions ?? localeVersions,
+      ),
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to save recruitment";

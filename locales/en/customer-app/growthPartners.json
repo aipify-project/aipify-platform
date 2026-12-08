@@ -1190,7 +1190,22 @@
       "slugLockedHint": "This public address is permanent after publishing. Existing applications and shared links keep working.",
       "published": "Recruitment page published. The public link uses the same permanent address.",
       "gateReady": "Draft storage is available. Save your changes, then publish when ready.",
-      "publicUrlLabel": "Public page"
+      "publicUrlLabel": "Public page",
+      "pageStudioBrandingTitle": "Page look",
+      "pageStudioBrandingSubtitle": "Choose a template, adjust colors and logo placement. Changes appear in the live preview and apply when you save and publish.",
+      "pageStudioTemplatesTitle": "Templates",
+      "pageStudioHeroBackground": "Header background",
+      "pageStudioCtaBackground": "Button color",
+      "pageStudioLogoPlacement": "Logo placement",
+      "pageStudioLogoLeft": "Left",
+      "pageStudioLogoCenter": "Center",
+      "pageStudioLogoRight": "Right",
+      "pageStudioTemplateCorporate": "Corporate",
+      "pageStudioTemplateModern": "Modern",
+      "pageStudioTemplateLuxury": "Luxury",
+      "pageStudioTemplateNordic": "Nordic",
+      "pageStudioTemplateCommerce": "Commerce",
+      "pageStudioTemplateCreative": "Creative"
     },
     "overview": {
       "setupRecruitment": "Recruitment page",

@@ -1171,7 +1171,22 @@
       "slugLockedHint": "Denne offentlige adressen er permanent etter publisering. Eksisterende søknader og delte lenker fortsetter å fungere.",
       "published": "Rekrutteringssiden er publisert. Den offentlige lenken bruker samme permanente adresse.",
       "gateReady": "Utkastlagring er tilgjengelig. Lagre endringene, og publiser når du er klar.",
-      "publicUrlLabel": "Offentlig side"
+      "publicUrlLabel": "Offentlig side",
+      "pageStudioBrandingTitle": "Sideuttrykk",
+      "pageStudioBrandingSubtitle": "Velg mal, juster farger og logoplassering. Endringer vises i forhåndsvisningen og gjelder når du lagrer og publiserer.",
+      "pageStudioTemplatesTitle": "Maler",
+      "pageStudioHeroBackground": "Toppbakgrunn",
+      "pageStudioCtaBackground": "Knappfarge",
+      "pageStudioLogoPlacement": "Logoplassering",
+      "pageStudioLogoLeft": "Venstre",
+      "pageStudioLogoCenter": "Sentrert",
+      "pageStudioLogoRight": "Høyre",
+      "pageStudioTemplateCorporate": "Bedrift",
+      "pageStudioTemplateModern": "Moderne",
+      "pageStudioTemplateLuxury": "Eksklusiv",
+      "pageStudioTemplateNordic": "Nordisk",
+      "pageStudioTemplateCommerce": "Handel",
+      "pageStudioTemplateCreative": "Kreativ"
     },
     "overview": {
       "setupRecruitment": "Rekrutteringsside",

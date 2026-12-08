@@ -566,6 +566,21 @@ export type SalesPartnerCommercialLabels = {
   recruitmentPublished: string;
   recruitmentPublicUrlLabel: string;
   recruitmentGateReady: string;
+  pageStudioBrandingTitle: string;
+  pageStudioBrandingSubtitle: string;
+  pageStudioTemplatesTitle: string;
+  pageStudioHeroBackground: string;
+  pageStudioCtaBackground: string;
+  pageStudioLogoPlacement: string;
+  pageStudioLogoLeft: string;
+  pageStudioLogoCenter: string;
+  pageStudioLogoRight: string;
+  pageStudioTemplateCorporate: string;
+  pageStudioTemplateModern: string;
+  pageStudioTemplateLuxury: string;
+  pageStudioTemplateNordic: string;
+  pageStudioTemplateCommerce: string;
+  pageStudioTemplateCreative: string;
   recruitmentStatusDraft: string;
   recruitmentStatusPublished: string;
   recruitmentFixedHeroNote: string;
@@ -1425,6 +1440,21 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentGateDiagnosis: t(`${NS}.recruitment.gateDiagnosis`),
     recruitmentGateReady: t(`${NS}.recruitment.gateReady`),
     recruitmentPublicUrlLabel: t(`${NS}.recruitment.publicUrlLabel`),
+    pageStudioBrandingTitle: t(`${NS}.recruitment.pageStudioBrandingTitle`),
+    pageStudioBrandingSubtitle: t(`${NS}.recruitment.pageStudioBrandingSubtitle`),
+    pageStudioTemplatesTitle: t(`${NS}.recruitment.pageStudioTemplatesTitle`),
+    pageStudioHeroBackground: t(`${NS}.recruitment.pageStudioHeroBackground`),
+    pageStudioCtaBackground: t(`${NS}.recruitment.pageStudioCtaBackground`),
+    pageStudioLogoPlacement: t(`${NS}.recruitment.pageStudioLogoPlacement`),
+    pageStudioLogoLeft: t(`${NS}.recruitment.pageStudioLogoLeft`),
+    pageStudioLogoCenter: t(`${NS}.recruitment.pageStudioLogoCenter`),
+    pageStudioLogoRight: t(`${NS}.recruitment.pageStudioLogoRight`),
+    pageStudioTemplateCorporate: t(`${NS}.recruitment.pageStudioTemplateCorporate`),
+    pageStudioTemplateModern: t(`${NS}.recruitment.pageStudioTemplateModern`),
+    pageStudioTemplateLuxury: t(`${NS}.recruitment.pageStudioTemplateLuxury`),
+    pageStudioTemplateNordic: t(`${NS}.recruitment.pageStudioTemplateNordic`),
+    pageStudioTemplateCommerce: t(`${NS}.recruitment.pageStudioTemplateCommerce`),
+    pageStudioTemplateCreative: t(`${NS}.recruitment.pageStudioTemplateCreative`),
     recruitmentFormSubmit: t(`${NS}.recruitment.formSubmit`),
     recruitmentFormSubmitDisabled: t(`${NS}.recruitment.formSubmitDisabled`),
     recruitmentBenefitsSectionTitle: t(`${NS}.recruitment.benefitsSectionTitle`),

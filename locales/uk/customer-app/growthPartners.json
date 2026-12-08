@@ -667,7 +667,22 @@
       "slugLockedHint": "Ця публічна адреса є постійною після публікації. Наявні заявки та спільні посилання продовжують працювати.",
       "published": "Сторінку рекрутингу опубліковано. Публічне посилання використовує ту саму постійну адресу.",
       "gateReady": "Збереження чернетки доступне. Збережіть зміни, а потім опублікуйте, коли будете готові.",
-      "publicUrlLabel": "Публічна сторінка"
+      "publicUrlLabel": "Публічна сторінка",
+      "pageStudioBrandingTitle": "Вигляд сторінки",
+      "pageStudioBrandingSubtitle": "Оберіть шаблон, налаштуйте кольори та розташування логотипа. Зміни видно в попередньому перегляді й застосовуються після збереження та публікації.",
+      "pageStudioTemplatesTitle": "Шаблони",
+      "pageStudioHeroBackground": "Тло заголовка",
+      "pageStudioCtaBackground": "Колір кнопки",
+      "pageStudioLogoPlacement": "Розташування логотипа",
+      "pageStudioLogoLeft": "Ліворуч",
+      "pageStudioLogoCenter": "По центру",
+      "pageStudioLogoRight": "Праворуч",
+      "pageStudioTemplateCorporate": "Корпоративний",
+      "pageStudioTemplateModern": "Сучасний",
+      "pageStudioTemplateLuxury": "Люкс",
+      "pageStudioTemplateNordic": "Скандинавський",
+      "pageStudioTemplateCommerce": "Комерційний",
+      "pageStudioTemplateCreative": "Креативний"
     },
     "overview": {
       "setupRecruitment": "Сторінка рекрутингу",
