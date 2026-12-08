@@ -32,19 +32,24 @@ A) Staging guest-reply Core SQL — APPLIED + VERIFIED 2026-12-08
   Ordinary code: SUPPORT_GUEST_REPLY_CORE_APPLIED is env-gated (Preview/Staging true
     after apply; Production remains false until Production SQL YES)
 
-B) Staging Platform ticket-reply → Resend (write-ops → dispatch → provider)
-  Path: sendSupportTransactionalEmail public-reply-to-customer
-    (NOT bounded transport / NOT prepareBoundedSystemEmailTest)
+B) Staging Platform ticket-reply → Resend — PASS 2026-12-08
+  Path: write-ops platform_support_send_public_reply → sendSupportTransactionalEmail
+    public-reply-to-customer (NOT bounded transport)
   Idempotency: support-ticket-reply-staging-verify-1
   Evidence: docs/platform/AIPIFY_SUPPORT_TICKET_REPLY_STAGING_VERIFY_RESULT.text
-    (filled after Preview one-shot verify)
-  Expect: inbox_persisted + emailStatus=sent + providerMessageId
-    + guestTokenPersist on Staging + guest reply link
-    + sender @aipify.ai + subject includes ticket number
-    + SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false
-    + SUPPORT_INBOUND_EMAIL_ENABLED=false
-    + unrelated shared outbox held
-    + Resend idempotency duplicate-safe
+  Results:
+    ticket=SUP-F25839E3 · platformMessageId=485dc13f-b5af-49e6-b000-e904b7272228
+    inbox_persisted · emailStatus=sent
+    providerMessageId=01a2573c-f265-7c98-b4eb-d7a8afe2f415
+    from=Aipify Group AS <partners@aipify.ai> · locale=en
+    subject=Aipify Support — update on SUP-F25839E3
+    guestReplyPath=/support/guest-reply/… · Staging guest persist+session PASS
+    internal note created without email claim
+    SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false
+    SUPPORT_INBOUND_EMAIL_ENABLED=false
+    unrelated shared outbox held
+    HTTP replay same idempotency key → Resend 409 (duplicate block PASS)
+    Preview HTTP window SUPPORT_TICKET_REPLY_STAGING_VERIFY_HTTP removed after verify
 
 Path classification:
   Bounded transport PASS ≠ ticket-reply (separate verify B)

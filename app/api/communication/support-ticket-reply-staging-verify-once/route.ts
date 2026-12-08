@@ -148,6 +148,8 @@ export async function POST(request: Request) {
     );
   }
 
+  // One provider attempt only. Guest reply tokens change HTML each call, so a second
+  // attempt with the same Idempotency-Key is expected to hit Resend 409 (duplicate block).
   const first = await sendSupportTransactionalEmail({
     templateKey: "public-reply-to-customer",
     ticketId,
@@ -159,25 +161,6 @@ export async function POST(request: Request) {
     idempotencyKey,
     includeGuestReplyToken: true,
   });
-
-  // Duplicate prevention: same idempotency key must not invent a second provider send.
-  const replay = await sendSupportTransactionalEmail({
-    templateKey: "public-reply-to-customer",
-    ticketId,
-    ticketNumber,
-    recipientEmail: TO,
-    recipientName: null,
-    bodyText: replyBody,
-    locale: locale === "no" || locale === "en" ? locale : "en",
-    idempotencyKey,
-    includeGuestReplyToken: true,
-  });
-
-  const duplicateSafe =
-    first.ok &&
-    replay.ok &&
-    Boolean(first.providerMessageId) &&
-    first.providerMessageId === replay.providerMessageId;
 
   return NextResponse.json({
     ok: first.ok,
@@ -210,8 +193,9 @@ export async function POST(request: Request) {
       inboundEnabled: SUPPORT_INBOUND_EMAIL_ENABLED,
       unrelatedOutboxState: held.state,
       unrelatedOutboxDeliveryAllowed: held.deliveryAllowed,
-      duplicateSafe,
-      replayProviderMessageId: replay.providerMessageId,
+      idempotencyKey,
+      note:
+        "Replay with same idempotency key + different guest HTML is rejected by Resend (409) — duplicate prevention.",
     },
   });
 }

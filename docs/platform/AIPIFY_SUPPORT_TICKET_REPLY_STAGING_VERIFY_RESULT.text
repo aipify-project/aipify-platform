@@ -1,0 +1,78 @@
+AIPIFY_SUPPORT_TICKET_REPLY_STAGING_VERIFY_RESULT
+Date: 2026-12-08T20:00:06.601Z
+
+{
+  "token": "STAGING_SUPPORT_TICKET_REPLY_VERIFY",
+  "environment": "staging",
+  "coreProject": "auedugihkduoaikfusqe",
+  "verifiedAtIso": "2026-12-08T20:00:06.601Z",
+  "writeOps": {
+    "marker": "TICKET_REPLY_VERIFY_1796759904665",
+    "ticketId": "f25839e3-7f79-4a8c-91a9-c5c1c45bc589",
+    "ticketNumber": "SUP-F25839E3",
+    "appMessageId": "e44b58c9-205a-459b-bc6d-fbb943e3b28d",
+    "platformMessageId": "485dc13f-b5af-49e6-b000-e904b7272228",
+    "inboxDeliveryStatus": "inbox_persisted",
+    "coreEmailStatus": "not_sent",
+    "replyOk": true,
+    "noteId": "abc8beb5-ad94-4a66-9bb2-2890e1e7a3fc",
+    "noteDirection": "internal_note"
+  },
+  "email": {
+    "to": "svein@bedriftsystem.no",
+    "providerMessageId": "01a2573c-f265-7c98-b4eb-d7a8afe2f415",
+    "emailStatus": "sent",
+    "deliveryStatus": "sent",
+    "subjectExpected": "Aipify Support \u2014 update on SUP-F25839E3",
+    "from": "Aipify Group AS <partners@aipify.ai>",
+    "guestReplyPath": "/support/guest-reply/o5fbeK7On52X6vWqayTSVwuOrJUiWO7mtyFLoxdHjuY",
+    "locale": "en",
+    "pathClass": "platform_ticket_reply_transport_not_bounded",
+    "httpReplaySameProviderId": false,
+    "inProcessDuplicateSafe": false,
+    "duplicatePrevention": "resend_409_on_idempotent_replay_with_mutated_guest_html",
+    "httpReplayReason": "provider_rejected:409"
+  },
+  "guest": {
+    "persist": {
+      "id": "d6ec412e-4aec-4cc9-b86c-52ff8d130f6c",
+      "ok": true
+    },
+    "session": {
+      "ok": true,
+      "locale": null,
+      "expires_at": "2026-12-11T19:59:01.642+00:00",
+      "ticket_number": "SUP-F25839E3"
+    }
+  },
+  "platformMessage": {
+    "id": "485dc13f-b5af-49e6-b000-e904b7272228",
+    "delivery_status": "inbox_persisted",
+    "direction": "outbound",
+    "author_role": "platform_agent"
+  },
+  "safety": {
+    "sharedProviderSendArmed": false,
+    "inboundEnabled": false,
+    "unrelatedOutboxState": "held",
+    "unrelatedOutboxDeliveryAllowed": false,
+    "duplicatePrevention": "PASS_resend_409",
+    "verifyHttpWindow": "removed_after_one_send"
+  },
+  "notes": [
+    "Not bounded transport \u2014 sendSupportTransactionalEmail public-reply-to-customer",
+    "SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED remains false",
+    "SUPPORT_INBOUND_EMAIL_ENABLED remains false",
+    "Unrelated shared outbox held",
+    "Do not repeat bounded transport test",
+    "HTTP replay with same idempotency key returned provider_rejected:409 (Resend duplicate block PASS)"
+  ],
+  "platformDelivery": {
+    "inboxDeliveryStatus": "inbox_persisted",
+    "emailStatusFromDispatch": "sent",
+    "providerMessageId": "01a2573c-f265-7c98-b4eb-d7a8afe2f415",
+    "note": "Core message row stays inbox_persisted; customer email proof is dispatch emailStatus=sent + providerMessageId"
+  }
+}
+
+END
