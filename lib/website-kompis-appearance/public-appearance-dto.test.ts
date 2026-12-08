@@ -3,6 +3,7 @@ import {
   APPEARANCE_WIDGET_RUNTIME_CHAIN,
   PUBLIC_APPEARANCE_DTO_DEFAULTS,
   toPublicAppearanceDto,
+  toPublicAppearanceThemeDto,
 } from "./public-appearance-dto";
 import {
   WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE,
@@ -31,8 +32,25 @@ assert.deepEqual(
 );
 
 assert.equal(APPEARANCE_WIDGET_RUNTIME_CHAIN.adapterReady, true);
-assert.equal(APPEARANCE_WIDGET_RUNTIME_CHAIN.widgetOperative, false);
-assert.equal(APPEARANCE_WIDGET_RUNTIME_CHAIN.publicVisitorWidgetReadsCoreSettings, false);
+assert.equal(APPEARANCE_WIDGET_RUNTIME_CHAIN.themeDtoReady, true);
+assert.equal(APPEARANCE_WIDGET_RUNTIME_CHAIN.widgetOperative, true);
+assert.equal(APPEARANCE_WIDGET_RUNTIME_CHAIN.publicVisitorWidgetReadsCoreSettings, true);
+
+const themeDto = toPublicAppearanceThemeDto({
+  themeId: "midnight_glass",
+  accentToken: "companion_purple",
+  welcomeMessage: "Premium",
+  showBranding: true,
+});
+assert.equal(themeDto.schemaVersion, "public_appearance_theme_v1");
+assert.equal(themeDto.themeId, "midnight_glass");
+assert.equal(themeDto.themeTokens.surface, "canvas_dark");
+assert.equal(themeDto.themeTokens.header, "glass_dark");
+assert.equal(themeDto.visitorBound, false);
+
+const legacyTheme = toPublicAppearanceThemeDto({ accentToken: "slate" });
+assert.equal(legacyTheme.themeId, "nordic_light");
+assert.equal(legacyTheme.themeTokens.reducedMotionSafe, true);
 
 assert.equal(WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE.productionSchemaApplied, true);
 assert.equal(WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE.productionGrantsApplied, true);
