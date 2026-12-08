@@ -7856,7 +7856,14 @@
         "nextCommsBody": "Читайте або створюйте внутрішні оголошення організації.",
         "nextMeetings": "Переглянути зустрічі",
         "nextMeetingsBody": "Відкрийте внутрішні зустрічі, записані для організації.",
-        "activityDocumentsPending": "{count} документів очікує перевірки"
+        "activityDocumentsPending": "{count} документів очікує перевірки",
+        "blockersTitle": "Що досі блокує комерційну готовність",
+        "blockerCheckoutTitle": "Покупку в застосунку закрито",
+        "blockerCheckoutBody": "Checkout залишається закритим, доки Finance не підтвердить мапінг цін Stripe і активацію оплати. Перегляд Buddy Business не надає ліцензію.",
+        "blockerInviteTitle": "Електронну пошту для запрошень співробітників не підключено",
+        "blockerInviteBody": "Запрошення можуть підготувати посилання налаштування, але вихідна пошта вимкнена до схвалення транспорту. Aipify не стверджує, що лист-запрошення надіслано.",
+        "blockerLicenseTitle": "Buddy Business тут не ліцензовано",
+        "blockerLicenseBody": "Відкрийте підписку для деталей плану. Доступ ніколи не надається лише з redirect checkout."
       },
       "account": {
         "overviewTitle": "Центр облікового запису",

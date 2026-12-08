@@ -8918,7 +8918,14 @@
         "nextCommsBody": "Les eller lag interne kunngjøringer for organisasjonen.",
         "nextMeetings": "Se møter",
         "nextMeetingsBody": "Åpne interne møter registrert for organisasjonen.",
-        "activityDocumentsPending": "{count} dokumenter venter på gjennomgang"
+        "activityDocumentsPending": "{count} dokumenter venter på gjennomgang",
+        "blockersTitle": "Hva som fortsatt blokkerer kommersiell klarhet",
+        "blockerCheckoutTitle": "Kjøp i appen er stengt",
+        "blockerCheckoutBody": "Checkout forblir stengt til Finance bekrefter Stripe-prismapping og betalingsaktivering. Å se Kompis Bedrift gir ikke lisens.",
+        "blockerInviteTitle": "E-post for ansattinvitasjon er ikke koblet",
+        "blockerInviteBody": "Invitasjoner kan forberede en oppsettslenke, men utgående e-post er av til transport er godkjent. Aipify påstår ikke at invitasjons-e-post er sendt.",
+        "blockerLicenseTitle": "Kompis Bedrift er ikke lisensiert her",
+        "blockerLicenseBody": "Åpne abonnement for plandetaljer. Tilgang gis aldri kun fra en checkout-redirect."
       },
       "account": {
         "overviewTitle": "Kontosenter",
