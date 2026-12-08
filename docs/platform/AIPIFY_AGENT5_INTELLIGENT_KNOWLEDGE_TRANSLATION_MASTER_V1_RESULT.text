@@ -7,7 +7,7 @@ Repo: aipify-project/aipify-platform
 ========================================================================
 GATES
 ========================================================================
-CODE_LIVE: pending_pr
+CODE_LIVE: pending_ci
 STAGING_FUNCTIONAL_PASS: false
 PRODUCTION_ACTIVATION: false
 OWNER_QA: false
@@ -134,4 +134,15 @@ Unit evidence:
 ========================================================================
 7. PR / SHA
 ========================================================================
-Filled after push.
+PR: https://github.com/aipify-project/aipify-platform/pull/946
+SHA: fb24eb4b06346ccc5b153ded7669ad5848bdc4f3
+Branch: agent/intelligent-knowledge-translation-v1
+
+SQL candidate:
+https://github.com/aipify-project/aipify-platform/blob/fb24eb4b06346ccc5b153ded7669ad5848bdc4f3/docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
+Rollback:
+https://github.com/aipify-project/aipify-platform/blob/fb24eb4b06346ccc5b153ded7669ad5848bdc4f3/docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_rollback_v1.sql
+YES PACK:
+https://github.com/aipify-project/aipify-platform/blob/fb24eb4b06346ccc5b153ded7669ad5848bdc4f3/docs/platform/AIPIFY_AGENT5_INTELLIGENT_KNOWLEDGE_TRANSLATION_MASTER_V1_YES_PACK.text
+
+Preview/Production aliases: not claimed READY for this SHA yet — await CI + dual-project Preview after merge.
