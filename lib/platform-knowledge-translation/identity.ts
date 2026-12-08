@@ -15,7 +15,7 @@ export function resolveKnowledgeTranslationIdentityKey(article: {
   locale?: string | null;
 }): string {
   const fromSlug = parseKnowledgeIdentityFromSlug(article.slug);
-  if (fromSlug?.kind !== "unknown" && fromSlug.externalId) {
+  if (fromSlug && fromSlug.kind !== "unknown" && fromSlug.externalId) {
     return fromSlug.externalId.trim().toLowerCase();
   }
   const externalId = (article.external_id || "").trim();
