@@ -1,0 +1,48 @@
+AIPIFY — PRODUCTION LIVE STRIPE CATALOG BIND V1 — PREP (NOT SEALED SQL)
+DATE: 2026-12-08
+AGENT: Agent 1
+TOKEN_REQUIRED: YES_PRODUCTION_LIVE_STRIPE_PRICES
+SQL_APPLIED=false
+STRIPE_WRITES=NO · PAID_CHECKOUT=NO
+
+PURPOSE
+Prepare Production Core CSP catalog bind to LIVE Stripe price IDs from
+lib/app-commerce/stripe-live-owner-price-manifest-v1.ts.
+This file is PREP only — forward SQL candidates are NOT sealed until
+read-only LIVE retrieve proof completes.
+
+BLOCKERS (must clear before seal)
+1. sk_live unset in agent shell → retrieveStripePriceProof livemode = NOT_RUN
+2. sales_partner_starter_month stripePriceId = null in owner manifest
+   (resolve via LIVE inventory; candidate code anchor price_1Uh7ej… requires
+   owner reconcile before Production bind)
+3. Buddy Web Pro month historical amount conflict (2500 vs 119900) — reconcile
+4. Must NOT reuse Staging TEST bind SQL
+   (staging_design_pack_commerce_catalog_bind_v1.sql / TEST price IDs)
+
+SCOPE WHEN SEALED (after retrieve)
+- Production Core only: qbcqoixhrvhnuwphefvw
+- Bind csp_product_variant_prices provider_* columns to LIVE price/product IDs
+- Keep purchasable=false / checkout flags closed unless separate YES tokens
+- Preserve existing Sales Partner Starter Production binds unless owner says replace
+- Design Pack LIVE price from manifest (one_time) — separate from YES_DESIGN_PACK_CHECKOUT_LIVE
+
+DOES NOT AUTHORIZE
+- YES_PRODUCTION_CHECKOUT_FLAGS
+- YES_AUTHORIZED_CUSTOMER_ORG / YES_FIRST_ORDINARY_APP_PURCHASE
+- YES_DESIGN_PACK_CHECKOUT_LIVE
+- Finance RLS P0 (separate token)
+- Webhook remap tokens
+
+NEXT
+1. Owner authorizes sk_live read-only for agent OR supplies retrieve proofs
+2. Fill Starter month + verify 26 explicit IDs
+3. Seal sql-candidates + SHA256 + YES PACK + rollback under protected SQL docs rule
+4. Owner sends exact: YES_PRODUCTION_LIVE_STRIPE_PRICES
+
+RELATED
+- Consolidated tokens: AIPIFY_AGENT1_CONSOLIDATED_OUTSTANDING_YES_TOKENS_V1_20261208.text
+- Stripe RESULT: AIPIFY_STRIPE_LIVE_COMPLETE_PAYMENT_ACTIVATION_V1_RESULT.text
+- #948 LIVE verify: AIPIFY_UNIFIED_CHECKOUT_FOLLOWUP_948_PRODUCTION_LIVE_VERIFY.text
+
+END.

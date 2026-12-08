@@ -1,0 +1,31 @@
+AIPIFY — UNIFIED CHECKOUT FOLLOW-UP #948 PRODUCTION LIVE VERIFY
+DATE: 2026-12-08
+AGENT: Agent 1
+
+PR_NUMBER: 948
+MERGE_SHA: ddd155305e4fe04ef2fea786e55f1e511fe8843d
+BRANCH_TIP_PRE_SQUASH: 5d0cc11ba (TIP_ON_MAIN=no — expected after squash)
+
+PRODUCTION_BOTH_SUCCESS: true
+  aipify-platform:      dpl_Bo91EtfjoDv7pZJV2LspL7yr6eVM · commit ddd1553 · serves app.aipify.ai
+  aipify-platform-iz5z: dpl_BRS1ZifQNa9XaF1FJNNMZUBfrSRX · commit ddd1553 · serves aipify.ai / www.aipify.ai
+
+CODE_LIVE: true
+  curl https://aipify.ai/start → HTTP 200 · dpl_BRS1… · unified-checkout markers present
+  curl https://www.aipify.ai/start → HTTP 200 · dpl_BRS1…
+  curl https://app.aipify.ai/app/catalog → 307→/login → 200 · dpl_Bo91…
+
+LIVE_URLS:
+  https://aipify.ai/start
+  https://www.aipify.ai/start
+  https://app.aipify.ai/app/catalog
+
+origin/main: ddd155305e4fe04ef2fea786e55f1e511fe8843d
+lib/unified-checkout/*: PRESENT on origin/main
+
+SQL_APPLIED: false
+PAID_PRODUCTION_CHECKOUT: false (gates closed)
+
+CONSOLIDATED_YES_TOKENS: docs/platform/AIPIFY_AGENT1_CONSOLIDATED_OUTSTANDING_YES_TOKENS_V1_20261208.text
+
+END.
