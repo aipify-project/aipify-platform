@@ -1,0 +1,95 @@
+AIPIFY_SUBSCRIPTION_LICENSE_CENTER_V1 — Agent 2 RELEASE CLOSURE RESULT
+Date: 2026-12-04 | Owner: Aipify Group AS | Agent: 2
+PR: https://github.com/aipify-project/aipify-platform/pull/768
+
+================================================================
+1. BUILD FAILURE — EXACT CAUSE
+================================================================
+Both Vercel projects failed typecheck identically on HEAD a20477b19:
+
+  app/app/account/subscription/page.tsx(125,11): error TS2322:
+  Type 'EnterpriseInvoicingLabels' is not assignable to narrowed
+  invoiceLabels prop on SubscriptionWorkspace.
+
+  Deployment blocked: typecheck failed.
+  Error: [BUILD_UTILS_SPAWN_1] Command "npm run build" exited with 1
+
+Failed preview deploys:
+- aipify-platform:      dpl_BmCcnuLEHUo7MmuKSPWPhnjAk6KF
+- aipify-platform-iz5z: dpl_HNKe9qkVPj5KvytV85vikwmbbBCy
+
+================================================================
+2. CORRECTION
+================================================================
+Minimal fix commit f60c3c65e: restore invoiceLabels: EnterpriseInvoicingLabels.
+Merged origin/main into branch (Agent 5/3 updates). Branch tip 44903c744.
+Merged to main as b644c894f (PR #768).
+
+No Product Store rebuild. No SQL. No Stripe. No license/capacity model change.
+
+================================================================
+3. TESTS
+================================================================
+PASS format-app-money.test.ts
+PASS subscription-tabs.test.ts
+PASS billing-reference-route.test.ts
+PASS both Vercel Production builds after fix (Ready)
+
+================================================================
+4. PR / MERGE / PRODUCTION
+================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/768
+Merge SHA: b644c894f6185737e9020450a5c0eccdd8bd69de
+Branch SHA included: 44903c744b525d262a218c2c13986e144c48e878
+
+aipify-platform (APP)
+  Deploy: dpl_7Pbmow6rAkECqoGoCgY1fbe3PxD6
+  URL: https://aipify-platform-gcsv235yh-unonight-platform-s-projects.vercel.app
+  Status: READY · Production
+  Aliases: app.aipify.ai · aipify-platform.vercel.app ·
+           aipify-platform-unonight-platform-s-projects.vercel.app ·
+           aipify-platform-git-main-unonight-platform-s-projects.vercel.app
+  Meta filter githubCommitSha=b644c894f… → this deploy
+
+aipify-platform-iz5z (marketing/super)
+  Deploy: dpl_BuuA1giifzKrQ3wZuQR5EAvBpjsg
+  URL: https://aipify-platform-iz5z-mkp833hd8-unonight-platform-s-projects.vercel.app
+  Status: READY · Production
+  Aliases: aipify.ai · www.aipify.ai · super.aipify.ai ·
+           aipify-platform-iz5z.vercel.app ·
+           aipify-platform-iz5z-unonight-platform-s-projects.vercel.app ·
+           aipify-platform-iz5z-git-main-unonight-platform-s-projects.vercel.app
+  Meta filter githubCommitSha=b644c894f… → this deploy
+
+CODE_LIVE: true (both Production aliases on merge SHA)
+
+================================================================
+5. CAPACITY 0/10 vs 1/10 — AGENT 4 (NO MODEL CHANGE)
+================================================================
+Sources:
+  lib/sales-partner-commercial-license/types.ts
+  lib/sales-partner-commercial-product/tenant-membership-summary.ts
+  lib/sales-partner-commercial-license/capacity.ts
+
+Definitions (presentation):
+  Program owner / program_admin — NOT seller seats
+  Registered/invited seller — membership status=invited
+  Active seller — role=seller AND status=active
+  Suspended seller — membership inactive/removed, or license suspended
+  Used seller capacity (UI) — activeSellerCount seller-role only
+  Licensed capacity — maxActiveSellers (null = unknown, never invent 0)
+
+Root of 0 vs 1: Core snapshot active_seller_count may include program_owner;
+seller-only membership summary does not. Administrator must not count as
+active seller. No local UI workaround applied; no capacity/enforcement
+change without separate YES. Agent 4 owns shared Core snapshot alignment
+across Subscription Center, Sales Partner Dashboard, and Platform.
+
+================================================================
+6. VISUAL QA / COMPLETE
+================================================================
+VISUAL_QA_BLOCKED — no authenticated owner browser session this run.
+COMPLETE: false (visual QA + Agent 4 Core capacity snapshot alignment open)
+CODE_LIVE: true
+
+END.
