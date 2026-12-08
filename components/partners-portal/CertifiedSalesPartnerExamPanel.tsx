@@ -494,7 +494,7 @@ export function CertifiedSalesPartnerExamPanel({
                 <span>{labels.certificationRecorded}</span>
               </p>
               <a
-                href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}`}
+                href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(productKey)}`}
                 className="inline-flex rounded-xl border border-[color:var(--aipify-border-strong)] bg-[color:var(--aipify-surface)] px-4 py-2 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
               >
                 {labels.downloadCertificate}
