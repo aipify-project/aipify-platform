@@ -15,7 +15,7 @@ Create from (if no open PR):
 Title: Agent 1: Unified checkout design follow-up (post #923)
 Scope: unified checkout + Design Pack TEST bind docs + Finance RLS YES pack docs only.
 
-Branch pushed: agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206 @ 950f5f736 (force-with-lease after rebase).
+Branch pushed: agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206 @ d3981932f (rebased on main + Stripe manifest V1 ordinary code).
 
 Agent gh API: unavailable (Invalid Unonight token / proxy 403). Owner or CI may open PR from compare link above; squash merge when green.
 
