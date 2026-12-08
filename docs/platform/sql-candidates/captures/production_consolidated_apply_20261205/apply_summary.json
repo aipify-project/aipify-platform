@@ -1,0 +1,102 @@
+{
+  "ok": true,
+  "env": "qbcqoixhrvhnuwphefvw",
+  "pack_commit": "c2cb6448fe34b9f57c52157f67ee8277e51f2be3",
+  "results": [
+    {
+      "id": "SHA_ANNOUNCEMENT_V3",
+      "status": "PASS",
+      "detail": "b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd"
+    },
+    {
+      "id": "SHA_MINE_COUNTS_V2_1",
+      "status": "PASS",
+      "detail": "dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1"
+    },
+    {
+      "id": "SHA_SELLER_GROUPS_V1",
+      "status": "PASS",
+      "detail": "8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae"
+    },
+    {
+      "id": "PREFLIGHT_MINE_ALL_MATCH",
+      "status": "PASS",
+      "detail": "e8ec7752048fc3312e8b1f7e31c85b10321708fdcfeda3f91a60e36d86e77492"
+    },
+    {
+      "id": "PREFLIGHT_ANNOUNCEMENT_WRITES_PRESENT",
+      "status": "PASS",
+      "detail": "insert=true update=true"
+    },
+    {
+      "id": "PREFLIGHT_BUILD_ROW_OPEN",
+      "status": "PASS",
+      "detail": "{\"acl\":\"{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}\",\"anon\":true,\"auth\":true,\"pub\":true}"
+    },
+    {
+      "id": "PREFLIGHT_COUNTS",
+      "status": "PASS",
+      "detail": "rows=1 audit=2 announcements=0"
+    },
+    {
+      "id": "PREFLIGHT_SELLER",
+      "status": "PASS",
+      "detail": "table=false rpcs=0 deps={\"mta_app_user_id\":true,\"tcm_is_tenant_admin\":true,\"tcm_require_program\":true}"
+    },
+    {
+      "id": "APPLY_ANNOUNCEMENT_V3",
+      "status": "PASS",
+      "detail": "YES_APPLY_PRODUCTION_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3"
+    },
+    {
+      "id": "APPLY_MINE_COUNTS_V2_1",
+      "status": "PASS",
+      "detail": "YES_APPLY_PRODUCTION_SUPPORT_MINE_SCOPED_COUNTS_V2_1"
+    },
+    {
+      "id": "APPLY_SELLER_GROUPS_V1",
+      "status": "PASS",
+      "detail": "YES_APPLY_PRODUCTION_TCM_SELLER_GROUPS_CORE_V1"
+    },
+    {
+      "id": "VOC_REPLAY",
+      "status": "SKIP",
+      "detail": "forbidden"
+    },
+    {
+      "id": "POST_ANNOUNCEMENT_NO_WRITES",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_DELIVERY_COUNT",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_BUILD_ROW_LEAST_PRIVILEGE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_CENTER_ACL",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_MINE_OVERLOADS",
+      "status": "PASS",
+      "detail": "[{\"acl\":\"{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\",\"identity\":\"get_platform_app_portal_support_request_counts()\"},{\"acl\":\"{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\",\"identity\":\"get_platform_app_portal_support_request_counts(p_assigned_support_owner_id uuid)\"}]"
+    },
+    {
+      "id": "POST_SELLER_TABLE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_DATA_PRESERVED",
+      "status": "PASS",
+      "detail": "announcements 0->0; audit 2->2"
+    }
+  ]
+}
