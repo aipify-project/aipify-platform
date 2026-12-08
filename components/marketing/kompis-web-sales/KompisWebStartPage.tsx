@@ -29,6 +29,9 @@ import {
   writeKompisWebSelectedPlan,
   type KompisWebPublicPlanId,
 } from "@/lib/marketing/kompis-web-sales/plan-cta";
+import { UnifiedCheckoutPanel } from "@/components/shared/unified-checkout";
+import type { UnifiedCheckoutLabels } from "@/lib/unified-checkout/labels";
+import { buildPublicKompisStartCheckoutModel } from "@/lib/unified-checkout/public-kompis-start-model";
 import "./kompis-web-sales.css";
 
 const BRAND_MARK = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
@@ -37,6 +40,7 @@ type Step = "collect" | "account" | "success";
 
 type Props = {
   labels: KompisWebSalesLabels;
+  checkoutLabels: UnifiedCheckoutLabels;
   locale: PublicFooterEnabledLocale;
   appName: string;
 };
@@ -63,7 +67,7 @@ function fromValues(values: SignupCollectValues): InitialCollect {
   return { step: "account", ...values };
 }
 
-export default function KompisWebStartPage({ labels, locale, appName }: Props) {
+export default function KompisWebStartPage({ labels, checkoutLabels, locale, appName }: Props) {
   const router = useRouter();
   const search = useSearchParams();
   const localeOptions = publicFooterLocaleOptions();
@@ -82,6 +86,7 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<KompisWebPublicPlanId | null>(null);
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
 
   useEffect(() => {
     const planFromQuery = search.get("plan");
@@ -143,18 +148,25 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
     [email, start.successBody],
   );
 
-  const selectedPlanNote =
-    selectedPlan === "free"
-      ? start.selectedPlanFree
-      : selectedPlan === "standard"
-        ? start.selectedPlanStandard
-        : selectedPlan === "pro"
-          ? start.selectedPlanPro
-          : null;
+  const checkoutModel = useMemo(
+    () =>
+      buildPublicKompisStartCheckoutModel({
+        plan: selectedPlan,
+        locale: language,
+        labels,
+        checkoutLabels,
+        customerFields: { email, website, company, language },
+        selectedOptionId,
+      }),
+    [selectedPlan, language, labels, checkoutLabels, email, website, company, selectedOptionId],
+  );
 
-  function onCollect(event: FormEvent) {
-    event.preventDefault();
+  function onCollectSubmit() {
     setError(null);
+    if (!checkoutModel.orderEnabled) {
+      setError(checkoutModel.orderDisabledReason ?? checkoutLabels.checkoutClosed);
+      return;
+    }
     const result = validateSignupCollectFields({ email, website, company, language });
     if (!result.ok) {
       if (result.code === "email") setError(start.errorEmail);
@@ -258,91 +270,34 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
         </div>
       </header>
 
-      <main className="kompis-web-sales-shell" style={{ paddingBlock: "48px", maxWidth: 560 }}>
+      <main className="kompis-web-sales-shell" style={{ paddingBlock: "40px", maxWidth: 1280 }}>
         <p className="kompis-web-sales-eyebrow">{labels.hero.eyebrow}</p>
         <Link href={labels.hrefs.home} className="kompis-web-sales-cta-quiet" style={{ display: "inline-flex", marginBottom: 18 }}>
           {start.backHome}
         </Link>
 
         {step === "collect" ? (
-          <form className="kompis-web-sales-panel kompis-web-sales-signup" onSubmit={onCollect} noValidate>
-            <h1 style={{ fontSize: "1.55rem", margin: "0 0 8px" }}>{start.collectTitle}</h1>
-            <p className="kompis-web-sales-hint" style={{ marginTop: 0 }}>
-              {start.collectSubtitle}
-            </p>
-            {selectedPlanNote ? (
-              <p className="kompis-web-sales-plan-nocard" style={{ marginBottom: 16 }}>
-                {selectedPlanNote}
-              </p>
-            ) : null}
-            <div className="kompis-web-sales-field">
-              <label htmlFor="kws-start-email">{labels.signupCard.emailLabel}</label>
-              <input
-                id="kws-start-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={labels.signupCard.emailPlaceholder}
-              />
-            </div>
-            <div className="kompis-web-sales-field">
-              <label htmlFor="kws-start-website">{labels.signupCard.websiteLabel}</label>
-              <input
-                id="kws-start-website"
-                name="website"
-                type="url"
-                autoComplete="url"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-                placeholder={labels.signupCard.websitePlaceholder}
-              />
-            </div>
-            <div className="kompis-web-sales-field">
-              <label htmlFor="kws-start-company">{labels.signupCard.companyLabel}</label>
-              <input
-                id="kws-start-company"
-                name="company"
-                type="text"
-                autoComplete="organization"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder={labels.signupCard.companyPlaceholder}
-              />
-            </div>
-            <div className="kompis-web-sales-field">
-              <label htmlFor="kws-start-language">{labels.signupCard.languageLabel}</label>
-              <select
-                id="kws-start-language"
-                name="language"
-                value={language}
-                onChange={(e) => {
-                  const next = e.target.value;
-                  if (isPublicFooterEnabledLocale(next)) setLanguage(next);
-                }}
-              >
-                {localeOptions.map((opt) => (
-                  <option key={opt.locale} value={opt.locale}>
-                    {opt.nativeLabel}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {error ? (
-              <p className="kompis-web-sales-alert" role="alert">
-                {error}
-              </p>
-            ) : null}
-            <button
-              type="submit"
-              className="kompis-web-sales-primary"
-              style={{ width: "100%" }}
-              {...marketingDataAttr("cta_click", "kompis_web_start_collect_continue")}
-            >
-              {start.continue}
-            </button>
-          </form>
+          <div {...marketingDataAttr("cta_click", "kompis_web_start_collect_continue")}>
+            <UnifiedCheckoutPanel
+              model={checkoutModel}
+              labels={checkoutLabels}
+              languageOptions={localeOptions.map((opt) => ({
+                value: opt.locale,
+                label: opt.nativeLabel,
+              }))}
+              error={error}
+              onSelectOptionId={setSelectedOptionId}
+              onCustomerFieldsChange={(patch) => {
+                if (typeof patch.email === "string") setEmail(patch.email);
+                if (typeof patch.website === "string") setWebsite(patch.website);
+                if (typeof patch.company === "string") setCompany(patch.company);
+                if (typeof patch.language === "string" && isPublicFooterEnabledLocale(patch.language)) {
+                  setLanguage(patch.language);
+                }
+              }}
+              onSubmit={onCollectSubmit}
+            />
+          </div>
         ) : null}
 
         {step === "account" ? (

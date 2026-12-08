@@ -1,14 +1,15 @@
 "use client";
 
 import { CatalogPurchaseButton } from "@/components/app/catalog/CatalogPurchaseButton";
+import { UnifiedCheckoutPanel } from "@/components/shared/unified-checkout";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
 import type { CatalogInterval, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
-import { formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
-import { Check, X } from "lucide-react";
-import Image from "next/image";
+import { buildAppCatalogCheckoutModel } from "@/lib/unified-checkout/app-catalog-checkout-model";
+import { UNIFIED_CHECKOUT_LABELS_EN } from "@/lib/unified-checkout/labels";
+import { X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 type CatalogPurchaseModalProps = {
   open: boolean;
@@ -19,6 +20,7 @@ type CatalogPurchaseModalProps = {
   labels: CustomerCatalogLabels;
   locale: string;
   initialInterval: CatalogInterval | null;
+  organizationName?: string | null;
 };
 
 export function CatalogPurchaseModal({
@@ -30,6 +32,7 @@ export function CatalogPurchaseModal({
   labels,
   locale,
   initialInterval,
+  organizationName = null,
 }: CatalogPurchaseModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -48,8 +51,34 @@ export function CatalogPurchaseModal({
   });
   const [accepted, setAccepted] = useState(false);
 
-  const selected =
-    purchasablePrices.find((price) => price.offerId === selectedOfferId) ?? purchasablePrices[0] ?? null;
+  const checkoutLabels = useMemo(() => {
+    const base = UNIFIED_CHECKOUT_LABELS_EN;
+    return {
+      ...base,
+      orderCta: labels.continueToPayment || base.orderCta,
+      orderPending: labels.purchasePending || base.orderPending,
+      checkoutClosed: labels.purchaseClosed || base.checkoutClosed,
+      priceUnavailable: labels.priceUnavailable || base.priceUnavailable,
+      includedTitle: labels.includedHeading || base.includedTitle,
+      oneTimeTitle: labels.oneTime || base.oneTimeTitle,
+      subscriptionTitle: labels.monthly || base.subscriptionTitle,
+    };
+  }, [labels]);
+
+  const model = useMemo(
+    () =>
+      buildAppCatalogCheckoutModel({
+        product,
+        title,
+        description,
+        labels,
+        checkoutLabels,
+        locale,
+        selectedOfferId: selectedOfferId || null,
+        organizationName,
+      }),
+    [product, title, description, labels, checkoutLabels, locale, selectedOfferId, organizationName],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -74,8 +103,8 @@ export function CatalogPurchaseModal({
     const focusable = () =>
       Array.from(
         root.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
       ).filter((el) => !el.hasAttribute("disabled"));
     const onTab = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
@@ -97,9 +126,8 @@ export function CatalogPurchaseModal({
 
   if (!open) return null;
 
-  const selectedFormatted = selected ? formatCatalogPrice(selected.amount, selected.currency, locale) : null;
-  const tax = selected?.tax === "inclusive" ? labels.taxInclusive : selected?.tax === "exclusive" ? labels.taxExclusive : null;
-  const previewFeatures = product.features.slice(0, 8);
+  const selected =
+    purchasablePrices.find((price) => price.offerId === selectedOfferId) ?? purchasablePrices[0] ?? null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4" role="presentation">
@@ -114,7 +142,7 @@ export function CatalogPurchaseModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 flex max-h-[100dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-card)] shadow-[var(--app-shadow-card)] sm:max-h-[90vh] sm:rounded-[var(--app-radius-lg)]"
+        className="relative z-10 flex max-h-[100dvh] w-full max-w-[1180px] flex-col overflow-hidden rounded-t-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-card)] shadow-[var(--app-shadow-card)] sm:max-h-[92vh] sm:rounded-[var(--app-radius-lg)]"
       >
         <div className="flex items-start justify-between gap-3 border-b border-[var(--app-border)] px-4 py-3 sm:px-5">
           <div className="min-w-0">
@@ -136,138 +164,50 @@ export function CatalogPurchaseModal({
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-4 sm:px-5">
-          <div className="overflow-hidden rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-soft-surface)]">
-            <div className="relative aspect-video w-full">
-              {product.imagePath ? (
-                <Image
-                  src={product.imagePath}
-                  alt={title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 672px) 100vw, 672px"
-                />
-              ) : (
-                <div className="absolute inset-0 bg-[linear-gradient(135deg,var(--app-soft-surface),var(--app-card))]" aria-hidden />
-              )}
-            </div>
-          </div>
-
-          {description ? (
-            <p className="text-sm leading-relaxed text-[var(--app-text-muted)]">{description}</p>
-          ) : null}
-
-          {previewFeatures.length > 0 ? (
-            <div>
-              <p className="text-sm font-medium text-[var(--app-text)]">{labels.includedHeading}</p>
-              <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                {previewFeatures.map((feature) => (
-                  <li key={feature} className="flex gap-2 text-sm text-[var(--app-text-muted)]">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600" aria-hidden strokeWidth={2.5} />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          <div>
-            <p className="text-sm font-medium text-[var(--app-text)]">{labels.selectPlan}</p>
-            <div className="mt-2 grid gap-2" role="radiogroup" aria-label={labels.selectPlan}>
-              {purchasablePrices.map((price) => {
-                const selectedPlan = price.offerId === selected?.offerId;
-                const amount = formatCatalogPrice(price.amount, price.currency, locale);
-                return (
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3 sm:px-4 sm:py-4">
+          <UnifiedCheckoutPanel
+            model={model}
+            labels={checkoutLabels}
+            onSelectOptionId={setSelectedOfferId}
+            onSubmit={() => undefined}
+            submitSlot={
+              <div className="space-y-3">
+                <label className="flex items-start gap-2 text-sm text-[var(--app-text)]">
+                  <input
+                    type="checkbox"
+                    className="mt-1 size-4 rounded border-[var(--app-border)]"
+                    checked={accepted}
+                    onChange={(event) => setAccepted(event.target.checked)}
+                  />
+                  <span>
+                    {labels.acceptTerms}{" "}
+                    <Link
+                      href="/legal/terms"
+                      className="font-medium text-[var(--app-primary)] underline-offset-2 hover:underline"
+                    >
+                      {labels.termsLinkLabel}
+                    </Link>
+                  </span>
+                </label>
+                {selected?.offerId && accepted && model.orderEnabled ? (
+                  <CatalogPurchaseButton
+                    offerId={selected.offerId}
+                    label={labels.continueToPayment}
+                    pendingLabel={labels.purchasePending}
+                    errorLabel={labels.purchaseError}
+                  />
+                ) : (
                   <button
-                    key={price.offerId}
                     type="button"
-                    role="radio"
-                    aria-checked={selectedPlan}
-                    onClick={() => setSelectedOfferId(price.offerId ?? "")}
-                    className={`flex items-center justify-between gap-3 rounded-[var(--app-radius-md)] border px-3 py-3 text-left ${AppPremiumShell.focusRing} ${
-                      selectedPlan
-                        ? "border-emerald-600 bg-emerald-50/60"
-                        : "border-[var(--app-border)] bg-[var(--app-card)] hover:border-[var(--app-primary)]"
-                    }`}
+                    disabled
+                    className="inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#7C3AED,#6366F1)] px-5 text-base font-semibold text-white opacity-50"
                   >
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-[var(--app-text)]">
-                        {price.interval === "one_time"
-                          ? labels.oneTime
-                          : price.interval === "year"
-                            ? labels.yearly
-                            : labels.monthly}
-                      </p>
-                      <p className="text-xs text-[var(--app-text-muted)]">
-                        {tax}
-                        {price.interval === "one_time"
-                          ? ` · ${labels.perWebsite}`
-                          : ` · ${labels.noCommitment}`}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <p className="text-base font-semibold text-[var(--app-text)]">{amount}</p>
-                      {selectedPlan ? (
-                        <Check className="size-4 text-emerald-600" aria-hidden strokeWidth={2.5} />
-                      ) : null}
-                    </div>
+                    {labels.continueToPayment}
                   </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-3 py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
-              {labels.orderSummary}
-            </p>
-            <div className="mt-2 flex items-baseline justify-between gap-3">
-              <p className="text-sm text-[var(--app-text)]">{title}</p>
-              <p className="text-sm font-semibold text-[var(--app-text)]">{selectedFormatted}</p>
-            </div>
-            <p className="mt-1 text-xs text-[var(--app-text-muted)]">
-              {selected?.interval === "one_time"
-                ? `${labels.oneTime} · ${labels.perWebsite}`
-                : selected?.interval === "year"
-                  ? labels.perYear
-                  : labels.perMonth}{" "}
-              {tax ? `· ${tax}` : null}
-            </p>
-          </div>
-
-          <label className="flex items-start gap-2 text-sm text-[var(--app-text)]">
-            <input
-              type="checkbox"
-              className="mt-1 size-4 rounded border-[var(--app-border)]"
-              checked={accepted}
-              onChange={(event) => setAccepted(event.target.checked)}
-            />
-            <span>
-              {labels.acceptTerms}{" "}
-              <Link href="/legal/terms" className="font-medium text-[var(--app-primary)] underline-offset-2 hover:underline">
-                {labels.termsLinkLabel}
-              </Link>
-            </span>
-          </label>
-        </div>
-
-        <div className="border-t border-[var(--app-border)] px-4 py-3 sm:px-5">
-          {selected?.offerId && accepted ? (
-            <CatalogPurchaseButton
-              offerId={selected.offerId}
-              label={labels.continueToPayment}
-              pendingLabel={labels.purchasePending}
-              errorLabel={labels.purchaseError}
-            />
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-[var(--app-radius-md)] bg-[var(--app-primary)] px-4 text-sm font-medium text-white opacity-50"
-            >
-              {labels.continueToPayment}
-            </button>
-          )}
+                )}
+              </div>
+            }
+          />
         </div>
       </div>
     </div>

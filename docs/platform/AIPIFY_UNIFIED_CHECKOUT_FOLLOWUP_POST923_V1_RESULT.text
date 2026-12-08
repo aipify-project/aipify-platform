@@ -1,0 +1,39 @@
+AIPIFY — Unified checkout follow-up (post #923)
+DATE: 2026-12-08
+AGENT: Agent 1
+
+PR #923: MERGED (acknowledged) — kickoff/catalog only; unified checkout was NOT on main.
+
+## Verification (origin/main d2d882519…)
+- No lib/unified-checkout/* on main before follow-up branch rebase.
+- 4 commits + 1 polish commit rebased onto main on branch tip 950f5f736.
+
+## Follow-up PR (exactly one — not #923)
+Compare / open PR:
+  https://github.com/aipify-project/aipify-platform/compare/main...agent1/unified-checkout-followup-20261208?expand=1
+
+Title: Agent 1: Unified checkout + post-#923 commercial delta (follow-up)
+
+Scope (origin/main..tip only):
+  Unified checkout (/start + APP) · Design Pack TEST bind docs · Finance RLS YES pack (SQL_APPLIED=false) · Stripe LIVE owner manifest V1 ordinary code.
+
+Branches pushed (same tip):
+  agent1/unified-checkout-followup-20261208 @ d92ea80be
+  agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206 (sync to same tip after push)
+
+gh pr create: BLOCKED (invalid gh token / API Forbidden). Owner: open from compare link · squash merge when green · OWNER_APPROVED_CHECKOUT_MERGE.
+
+## After merge — owner visual QA LIVE URLs
+Public /start (Buddy Web sales):
+  https://aipify.ai/start
+  https://www.aipify.ai/start
+APP (post-login catalog checkout modal — product with purchasable offer):
+  https://app.aipify.ai/app/catalog
+
+PRODUCTION_BOTH_SUCCESS: pending follow-up merge + Vercel main deploy (verify in Vercel: aipify-platform + aipify.ai project aliases per AIPIFY_COMMERCIAL_READINESS_CONTINUATION_V4_PR923_LIVE_RESULT.text).
+
+CODE_LIVE: false until follow-up PR merged to main.
+
+SQL_APPLIED=false (Finance RLS P0 separate YES).
+
+END.

@@ -1,7 +1,10 @@
 AIPIFY DESIGN PACK — STRIPE INVENTORY + BIND YES PACK V4
 Agent 1 · 2026-12-06
-Status: PREPARED · NOT AUTHORIZED (await YES_DESIGN_PACK_STRIPE_BIND)
-Classification: COMMERCIAL_ACTIVATION_PENDING
+Status: AUTHORIZED + APPLIED (YES_DESIGN_PACK_STRIPE_BIND 2026-12-06)
+Classification: COMMERCIAL_ACTIVATION_PENDING (checkout still closed)
+RESULT: docs/platform/AIPIFY_DESIGN_PACK_STRIPE_BIND_RESULT_V1.text
+Stripe TEST: prod_VlEKycNRwvXKH8 / price_1UjhsbJYPkrdM68V7BfyVRmm
+Staging CSP bind: applied · purchasable=false
 
 OWNER PRICE AUTHORITY (already fulfilled for amount/scope):
   499 NOK excluding VAT · one-time · per website installation · 49900 minor NOK
@@ -46,4 +49,5 @@ Prerequisites before bind smoke is meaningful:
   - Site entitlement writer applied + verified on Staging (or documented deferral)
   - Product Center / Core publish path ready for design_pack variant mapping
 
-APPLY_STATUS: NOT_APPLIED
+APPLY_STATUS: APPLIED_STAGING_CSP_BIND · STRIPE_TEST_CREATED
+CHECKOUT_STATUS: CLOSED (await YES_DESIGN_PACK_CHECKOUT_LIVE)

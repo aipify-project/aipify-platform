@@ -1,0 +1,63 @@
+AIPIFY GLOBAL UNIFIED CHECKOUT DESIGN V1 — RESULT
+Agent 1 · 2026-12-08
+Authority: OWNER_APPROVED_DESIGN (AIPIFY_GLOBAL_UNIFIED_CHECKOUT_DESIGN_V1.text)
+Visual reference: docs/platform/design/AIPIFY_GLOBAL_UNIFIED_CHECKOUT_DESIGN_REFERENCE.png
+Classification: CODE shipped · CHECKOUT_OPERATIONAL=false · DESIGN_MATCH pending browser QA
+
+================================================================================
+WHAT SHIPPED
+================================================================================
+1. Ingested owner work order + PNG into docs/platform (+ design/).
+2. Shared presentation contract:
+   - lib/unified-checkout/view-model.ts
+   - lib/unified-checkout/labels.ts
+   - lib/unified-checkout/public-kompis-start-model.ts
+   - lib/unified-checkout/app-catalog-checkout-model.ts
+3. Shared UI:
+   - components/shared/unified-checkout/UnifiedCheckoutPanel.tsx
+4. Public /start (collect step) uses two-column unified checkout (max ~1180px).
+   Free plan: Bestill → existing account creation (no card).
+   Paid Kompis Standard/Pro: prices from catalog amountMinor; orderEnabled=false
+   (fail-closed; no fake Stripe session; no invented one_time).
+5. APP CatalogPurchaseModal uses same panel; no new customer fields; org summary slot;
+   CatalogPurchaseButton retained behind terms + gates.
+6. i18n: marketing.unifiedCheckout for en/no/sv/da/pl/uk/es (Bestill / Order / …).
+7. Tax honesty: no hardcoded 25% VAT; pending_customer_details until Stripe quote.
+
+================================================================================
+REUSED (NO PARALLEL ENGINE)
+================================================================================
+- /start route + KompisWebStartPage validation/handoff/signup
+- APP CatalogPurchaseModal + /api/app-commerce/checkout
+- lib/global-checkout gates remain closed
+- Product Center / Core price authority; Stripe Tax setup NOT mutated
+- Sales Partner Starter Stripe bind unchanged
+- Design Pack purchasable remains false until YES_DESIGN_PACK_CHECKOUT_LIVE
+
+================================================================================
+GATES STILL CLOSED
+================================================================================
+AIPIFY_PUBLIC_CHECKOUT_ENABLED · APP commerce checkout · purchaseCtaAllowed
+YES_DESIGN_PACK_CHECKOUT_LIVE · Stripe Tax settings/registrations · SQL · LIVE Stripe
+
+================================================================================
+TESTS
+================================================================================
+npx tsx lib/unified-checkout/unified-checkout.view-model.test.ts → ok
+npx tsx lib/marketing/public-brand-shell-correction.test.ts → PASS
+T01–T10 economic/browser matrix: NOT_RUN (checkout closed; VISUAL_QA_BLOCKED this pass)
+
+================================================================================
+STATUS FLAGS
+================================================================================
+CODE_LIVE: pending_pr_merge
+DESIGN_MATCH: VISUAL_QA_BLOCKED (needs Safari/Chrome desktop+mobile screenshots vs PNG)
+STRIPE_TAX_CONFIGURED: unchanged / not claimed
+TAX_QUOTE_E2E: NOT_RUN
+CHECKOUT_OPERATIONAL: false
+OWNER_QA: pending
+OVERALL_COMPLETE: false
+
+Next: Preview green → merge → Production READY both aliases; owner visual QA;
+separate YES for Stripe Tax inventory/action pack and checkout gate open.
+END.
