@@ -1,0 +1,83 @@
+AIPIFY AGENT 4 — COMMERCE FINAL COMPLETION
+CONSOLIDATED OWNER ACTIONS + PROTECTED YES REQUIREMENTS
+2026-12-08 | After #952 LIVE + #957 RESULT stamp
+
+======================================================================
+A) EXACT OWNER ACTIONS (merchant install / authenticated session)
+======================================================================
+
+1) Shopify — re-authorize Demo Store / merchant shop
+   Exact URL (Production APP):
+     https://app.aipify.ai/app/sales-partner/settings?tab=tracking&cic=shopify
+   Required action:
+     - Sign in as company Owner/Admin with settings.manage
+     - Sales Partner → Settings → Tracking → Shopify → Connect
+     - Enter shop domain (e.g. *.myshopify.com) → Authorize
+     - Approve install in Shopify Admin → return with oauth=authorized
+     - Click Test connection (calls /api/app/sales-partner/commerce-integrations/health)
+   Required permissions:
+     - APP: settings.manage on the merchant organization
+     - Shopify scopes: read_products, read_orders, read_inventory
+   Expected confirmation:
+     - URL/query shows oauth=authorized + connection_id + fingerprint
+     - Health JSON: ok=true, success=true, evidence=live
+     - No plaintext token in UI/network response body
+
+2) WooCommerce — vault keys once
+   Exact URL:
+     https://app.aipify.ai/app/sales-partner/settings?tab=tracking&cic=woocommerce
+   Required action:
+     - Create Woo REST key (read products/orders)
+     - Create Woo webhook for orders → delivery
+       https://app.aipify.ai/api/webhooks/woocommerce/orders?connection_id=<CONNECTION_UUID>
+     - In wizard: store URL + consumer key/secret + webhook secret → consent → Save
+     - Test connection → health PASS
+   Required permissions:
+     - APP settings.manage; Woo REST read; webhook secret configured
+   Expected confirmation:
+     - vault save returns stored=true + connection_id (no plaintext)
+     - health ok=true evidence=live
+
+======================================================================
+B) PROTECTED APPROVALS (exact YES — not granted by this file)
+======================================================================
+
+1) SQL — CIC webhook verify material (service_role)
+   Candidate:
+     supabase/migrations/candidates/20261208220000_cic_webhook_verify_material_v1.sql
+   Why: Woo (and future) unauthenticated webhooks cannot call
+     get_app_portal_integration_test_material (requires integrations admin session).
+   SHA256: 7766729c3feae6f9ea3e2099ef9c7c64266e6fc7449f468c3f857830ce8747b9
+   Apply only after owner YES + SHA256 + rollback pack.
+
+2) SQL — merchant_company_seller_results_v3 (if RPC missing on Production)
+   Candidates (existing):
+     supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql
+     + sealed SHA256 in company-seller-results-contract.ts
+   APP already fail-closes (503) when RPC absent.
+
+3) Env / gates — product commission Core writes
+   PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true on Production aliases
+   + Staging merchant gates as required by staging-activation-gates.ts
+   Separate exact YES — compile default remains false.
+
+4) Agent 1 — verified payment Core ingest
+   merchant_verified_payment_handoff_v1 → sales_partner_merchant_conversion_events
+   shop→tenant resolve for Shopify domain / Woo connection_id
+   Separate Agent 1 YES — Agent 4 does not invent ledger writes.
+
+5) Agent 3 — notification delivery for CIC templates M01–M08
+   Envelopes prepared (transportAllowed=false). Delivery YES owned by Agent 3.
+
+6) Real payments / refunds / chargebacks / Stripe / payouts
+   Explicitly NOT in this assignment. Require separate financial YES.
+
+======================================================================
+C) INDEPENDENT CODE CONTINUATION (this branch)
+======================================================================
+- Woo order webhook route + HMAC helper (fail-closed without webhook secret / RPC)
+- CIC disconnect route → deactivate_app_portal_integration_connection
+- Operational event envelopes → Agent 3 template keys
+- Woo vault save accepts optional webhookSecret (encrypted; summary flag only)
+
+END.

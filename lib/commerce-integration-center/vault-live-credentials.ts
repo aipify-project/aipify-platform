@@ -9,10 +9,11 @@ import { decryptIntegrationPortalCredential } from "@/lib/app-portal/integration
 import { CIC_VAULT_PROVIDER_KEYS } from "./live-oauth-vault-gate";
 import { normalizeShopifyShopDomain } from "./shopify-oauth";
 import type { CicProviderId } from "./types";
-import type {
-  CicLiveCredentials,
-  CicShopifyLiveCredentials,
-  CicWooCommerceLiveCredentials,
+import {
+  expectedVaultProviderKey,
+  type CicLiveCredentials,
+  type CicShopifyLiveCredentials,
+  type CicWooCommerceLiveCredentials,
 } from "./adapters/live-credentials";
 
 export type {
@@ -20,6 +21,7 @@ export type {
   CicShopifyLiveCredentials,
   CicWooCommerceLiveCredentials,
 } from "./adapters/live-credentials";
+export { expectedVaultProviderKey } from "./adapters/live-credentials";
 
 export type CicVaultCredentialBindFailure =
   | "live_oauth_not_activated"
@@ -83,12 +85,14 @@ function parseWooMaterial(plaintext: string): {
   storeUrl: string;
   consumerKey: string;
   consumerSecret: string;
+  webhookSecret: string | null;
 } | null {
   try {
     const json = JSON.parse(plaintext) as {
       storeUrl?: unknown;
       consumerKey?: unknown;
       consumerSecret?: unknown;
+      webhookSecret?: unknown;
     };
     const storeUrl = typeof json.storeUrl === "string" ? json.storeUrl.trim() : "";
     const consumerKey =
@@ -96,18 +100,14 @@ function parseWooMaterial(plaintext: string): {
     const consumerSecret =
       typeof json.consumerSecret === "string" ? json.consumerSecret.trim() : "";
     if (!storeUrl || !consumerKey || !consumerSecret) return null;
-    return { storeUrl, consumerKey, consumerSecret };
+    const webhookSecret =
+      typeof json.webhookSecret === "string" && json.webhookSecret.trim()
+        ? json.webhookSecret.trim()
+        : null;
+    return { storeUrl, consumerKey, consumerSecret, webhookSecret };
   } catch {
     return null;
   }
-}
-
-export function expectedVaultProviderKey(
-  providerId: CicProviderId,
-): string | null {
-  if (providerId === "shopify") return CIC_VAULT_PROVIDER_KEYS.shopify;
-  if (providerId === "woocommerce") return CIC_VAULT_PROVIDER_KEYS.woocommerce;
-  return null;
 }
 
 /**
@@ -194,6 +194,7 @@ export async function bindCicVaultLiveCredentials(opts: {
       storeUrl: woo.storeUrl,
       consumerKey: woo.consumerKey,
       consumerSecret: woo.consumerSecret,
+      webhookSecret: woo.webhookSecret,
     },
     accessSummary,
     approvedScopes,

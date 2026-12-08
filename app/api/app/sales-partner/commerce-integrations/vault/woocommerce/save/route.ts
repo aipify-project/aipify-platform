@@ -63,6 +63,8 @@ export async function POST(request: Request) {
       storeUrl?: string;
       consumerKey?: string;
       consumerSecret?: string;
+      /** Optional dedicated Woo webhook secret — never reuse consumer secret for HMAC. */
+      webhookSecret?: string;
       merchant_consent?: boolean;
     } | null;
 
@@ -83,11 +85,14 @@ export async function POST(request: Request) {
       );
     }
 
+    const webhookSecret = (body.webhookSecret ?? "").trim();
+
     // Bundle store URL + keys as one vault secret; never return plaintext after save.
     const material = JSON.stringify({
       storeUrl,
       consumerKey,
       consumerSecret,
+      ...(webhookSecret ? { webhookSecret } : {}),
     });
     const encrypted = encryptIntegrationPortalCredential(material);
 
@@ -103,6 +108,8 @@ export async function POST(request: Request) {
         encryption_key_fingerprint: encrypted.keyFingerprint,
         envelope_version: encrypted.envelopeVersion,
         organization_id: access.context.organization_id,
+        // Fingerprint presence only — never store raw webhook secret in summary.
+        webhook_secret_configured: Boolean(webhookSecret),
       },
     });
 
