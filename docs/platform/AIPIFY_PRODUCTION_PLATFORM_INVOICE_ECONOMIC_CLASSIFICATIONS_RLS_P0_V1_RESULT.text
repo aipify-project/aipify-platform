@@ -1,0 +1,50 @@
+AIPIFY — RESULT
+TASK: Finance RLS P0 — platform_invoice_economic_classifications
+DATE: 2026-12-08
+AGENT: Agent 1
+FEATURE_OWNER: PLATFORM ADMIN
+STATUS: YES_PACK_SEALED · SQL_APPLIED=false · AWAITING_OWNER_YES
+
+## Token
+YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+
+## What was prepared (no apply)
+1. Forward SQL — enable RLS, revoke broad authenticated DML, grant SELECT to
+   service_role + authenticated, SELECT policy using is_platform_admin(),
+   assert placeholder classification row for AIP-INV-000001 remains.
+2. Rollback SQL — nondestructive to rows; restores pre-P0 insecure grant/RLS shape
+   (documented WARNING; prefer re-apply forward).
+3. Read-only verify SQL — table RLS flags, policies, grants, row check, RPC presence.
+4. YES PACK with SHA256 of all three candidates.
+
+## Preflight evidence (Production qbcqoixhrvhnuwphefvw, RO)
+  table present · rls_enabled=false · policies=0 · rows=1
+  authenticated: SELECT/INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER
+  anon/public: no grants
+  Staging auedugihkduoaikfusqe: table absent
+
+## Access contract preserved
+  get_platform_finance_invoice_register(boolean) — SECURITY DEFINER + is_platform_admin()
+  /api/platform/billing/finance-invoice-register — RPC only (no direct table client path)
+
+## SHA256
+```
+79ab894538d1cbdd049269e2010da12b055331e729da730557f813347d9ab4f1  docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1.sql
+e829e89293a22cd1e34de42dd975df2c6d9531f20ad7a79007df1a53c11739e3  docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_rollback.sql
+55f91300ec551859233b8f7e40caff98faf0592f235e0adcf0b2d392a72cd7cb  docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_verify_readonly.sql
+```
+
+## Artifacts
+  YES PACK: docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_YES_PACK.text
+  RESULT:   docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_RESULT.text
+  Forward:  docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1.sql
+  Rollback: docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_rollback.sql
+  Verify:   docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_verify_readonly.sql
+
+## Immutable commit + GitHub links
+FILLED_AFTER_PUSH
+
+## Explicitly not done
+  SQL apply · Stripe · checkout LIVE · commission activation · Production data mutation
+
+END OF RESULT.

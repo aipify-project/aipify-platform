@@ -1,0 +1,60 @@
+AIPIFY — PRODUCTION YES PACK (SEALED — NOT APPLIED)
+TITLE: Finance RLS P0 — platform_invoice_economic_classifications
+EXACT_OWNER_YES_TOKEN: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+ENVIRONMENT: Production only — qbcqoixhrvhnuwphefvw
+STATUS: Awaiting exact owner YES · SQL_APPLIED=false · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO
+FEATURE_OWNER: PLATFORM ADMIN
+STAGING: table absent on auedugihkduoaikfusqe — no Staging apply
+RESULT: docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_RESULT.text
+
+## Purpose
+Enable RLS on public.platform_invoice_economic_classifications to clear Security Advisor
+rls_disabled_in_public. Preserve Finance invoice register read path via security definer
+RPC get_platform_finance_invoice_register(boolean). No classification row mutation.
+No invoice / payment_event / Stripe changes.
+
+## Exact YES token
+YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+
+Optional confirmation fields:
+  environment=production
+  project=qbcqoixhrvhnuwphefvw
+  sha256_forward=79ab894538d1cbdd049269e2010da12b055331e729da730557f813347d9ab4f1
+  sha256_rollback=e829e89293a22cd1e34de42dd975df2c6d9531f20ad7a79007df1a53c11739e3
+  sha256_verify=55f91300ec551859233b8f7e40caff98faf0592f235e0adcf0b2d392a72cd7cb
+  stripe=NO
+  delete=NO
+  financial_mutations=NO
+
+## Preflight (Production RO, 2026-12-08)
+  relrowsecurity=false · policies=0 · row_count=1
+  authenticated held SELECT/INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER
+  expected row: invoice_id=5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf · manual_lifetime_placeholder
+  App path: /api/platform/billing/finance-invoice-register → RPC only
+
+## Candidates (SHA256)
+```
+79ab894538d1cbdd049269e2010da12b055331e729da730557f813347d9ab4f1  docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1.sql
+e829e89293a22cd1e34de42dd975df2c6d9531f20ad7a79007df1a53c11739e3  docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_rollback.sql
+55f91300ec551859233b8f7e40caff98faf0592f235e0adcf0b2d392a72cd7cb  docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_verify_readonly.sql
+```
+
+## Immutable commit + GitHub links
+FILLED_AFTER_PUSH in RESULT + this pack (same seal push).
+
+## Explicit non-authority
+- No apply without the exact YES token above
+- No Staging apply (table absent)
+- No Stripe / checkout / commission / LIVE payment activation
+- No delete of classification or invoice rows
+- No DROP TABLE / DROP FUNCTION
+- Rollback is recovery-only and restores the prior insecure grant shape — prefer re-apply forward
+
+## Apply order when YES received
+1. Run verify_readonly on Production (baseline)
+2. Apply forward SQL on Production only
+3. Re-run verify_readonly (rls_enabled=true · admin SELECT policy · placeholder row intact)
+4. Smoke Finance invoice register API / RPC as platform admin
+5. Confirm Advisor finding cleared for this table
+
+END OF YES PACK.
