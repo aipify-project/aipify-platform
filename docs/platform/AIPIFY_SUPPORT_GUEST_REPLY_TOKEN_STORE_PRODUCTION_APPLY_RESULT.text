@@ -1,0 +1,78 @@
+AIPIFY_SUPPORT_GUEST_REPLY_TOKEN_STORE_PRODUCTION_APPLY_RESULT
+Date: 2026-12-08T21:30:56.370Z
+Owner: YES_APPLY_PRODUCTION_SUPPORT_GUEST_REPLY_TOKEN_STORE_V1
+
+{
+  "token": "YES_APPLY_PRODUCTION_SUPPORT_GUEST_REPLY_TOKEN_STORE_V1",
+  "environment": "production",
+  "coreProject": "qbcqoixhrvhnuwphefvw",
+  "appliedAtIso": "2026-12-08T21:30:56.370Z",
+  "sqlRel": "docs/platform/sql-candidates/platform_support_guest_reply_token_store_v1.sql",
+  "sha256": "2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae",
+  "checks": {
+    "sha256": {
+      "ok": true,
+      "detail": "2151169587104f96a2e5e8729896b8d4119cb8fe3a5d00a92667c98e22d8d8ae"
+    },
+    "preflight_deps": {
+      "ok": true,
+      "detail": "{\"messages_ok\":true,\"tickets_ok\":true,\"already_present\":false}"
+    },
+    "apply": {
+      "ok": true,
+      "detail": "candidate_applied"
+    },
+    "postflight_objects": {
+      "ok": true,
+      "detail": "{\"table_ok\":true,\"rpc_count\":3,\"rls\":true}"
+    },
+    "permissions_revoked": {
+      "ok": true,
+      "detail": "{\"anon_select\":false,\"auth_select\":false}"
+    },
+    "persist": {
+      "ok": true,
+      "detail": "2c49f1e3-a5d0-4ffd-8cba-9ab11543af15"
+    },
+    "session_ok": {
+      "ok": true,
+      "detail": "SUP-C4EB4161"
+    },
+    "session_isolation_token": {
+      "ok": true,
+      "detail": "not_found"
+    },
+    "submit": {
+      "ok": true,
+      "detail": "b13ae479-8d4e-4256-81fe-1e986aad9a99"
+    },
+    "submit_idempotent": {
+      "ok": true,
+      "detail": "duplicate"
+    },
+    "persist_rejects_expired": {
+      "ok": true,
+      "detail": "invalid_expiry"
+    },
+    "session_expired": {
+      "ok": true,
+      "detail": "expired"
+    },
+    "ticket_isolation": {
+      "ok": true,
+      "detail": "token_ticket=c4eb4161 other=4c60a877 number=SUP-C4EB4161"
+    },
+    "cleanup": {
+      "ok": true,
+      "detail": "synth_rows_removed"
+    }
+  },
+  "notes": [
+    "Staging not modified by this script",
+    "No email send",
+    "SUPPORT_INBOUND_EMAIL_ENABLED unchanged",
+    "SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED unchanged"
+  ]
+}
+
+END
