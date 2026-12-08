@@ -36,6 +36,7 @@ CHECKS
 - staging-activation-gates.test.ts: ok
 - operational-isolation.contract.test.ts: ok
 - locale keys present in all 7 locales
+- Preview #945 first fail dpl_6sJmPFqrrCggAjrpifCAkbPVfTTL: TS2322 note null vs undefined at SettingsActionFooter (panel L629) → fixed e8b2367a6
 
 OWNER QA PATH (after CODE_LIVE)
 1. Open APP → Sales Partner → Settings → Recruitment (authorized merchant).
