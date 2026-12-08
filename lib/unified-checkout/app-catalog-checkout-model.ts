@@ -73,7 +73,7 @@ export function buildAppCatalogCheckoutModel(input: {
 
   return {
     context: "app",
-    productKey: product.productKey,
+    productKey: product.id,
     productName: input.title,
     productKindLabel: uc.modulePack,
     description: input.description,

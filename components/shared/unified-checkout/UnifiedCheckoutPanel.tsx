@@ -101,7 +101,7 @@ export function UnifiedCheckoutPanel({
         <div className="min-w-0 space-y-6">
           <header className="space-y-3">
             <div className="flex items-start gap-3">
-              <AipifyIcon icon={productIcon(model.iconKey)} size={44} tone="accent" />
+              <AipifyIcon icon={productIcon(model.iconKey)} size={32} tone="accent" />
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-wide text-[var(--aipify-text-muted,#94A3B8)]">
                   {model.productKindLabel || labels.modulePack}
@@ -308,7 +308,7 @@ export function UnifiedCheckoutPanel({
         <aside className="min-w-0 space-y-4">
           <div className="rounded-2xl border border-[#E9E2FF] bg-[#F7F4FF] p-4 sm:p-5">
             <div className="mb-3 flex items-center gap-2">
-              <AipifyIcon icon={AIPIFY_APP_ICONS["action.next"]} size={28} tone="accent" />
+              <AipifyIcon icon={AIPIFY_APP_ICONS["action.next"]} size={24} tone="accent" />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-[var(--aipify-text-primary,#1E293B)]">
                   {labels.priceOverview}
@@ -370,7 +370,7 @@ export function UnifiedCheckoutPanel({
               disabled={!model.orderEnabled || loading}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#7C3AED,#6366F1)] px-5 text-base font-semibold text-white shadow-sm transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDD6FE] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <AipifyIcon icon={AIPIFY_APP_ICONS["sales.commerce"]} size={18} className="text-white" />
+              <AipifyIcon icon={AIPIFY_APP_ICONS["sales.commerce"]} size={20} className="text-white" />
               {orderLabel}
             </button>
           )}
