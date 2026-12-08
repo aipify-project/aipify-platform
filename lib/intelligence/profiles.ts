@@ -21,6 +21,7 @@ export const DEFAULT_MODEL_PROFILES: ModelProfile[] = [
       "email_draft",
       "installation_guidance",
       "risk_explanation",
+      "knowledge_translation",
     ],
     tier: "balanced",
     provider_key: "managed-balanced",
@@ -28,7 +29,7 @@ export const DEFAULT_MODEL_PROFILES: ModelProfile[] = [
   {
     profile_id: "aipify-reasoning",
     display_name: "Aipify Reasoning",
-    tasks: ["executive_summary", "recommendation", "risk_explanation"],
+    tasks: ["executive_summary", "recommendation", "risk_explanation", "knowledge_translation"],
     tier: "reasoning",
     provider_key: "managed-reasoning",
   },

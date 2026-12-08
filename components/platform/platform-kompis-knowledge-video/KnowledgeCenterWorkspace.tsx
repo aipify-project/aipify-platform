@@ -11,6 +11,8 @@ import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolutio
 import type { PlatformKnowledgeAdminLabels } from "@/lib/platform-knowledge-evolution/admin/admin-labels";
 import type { KompisKnowledgeVideoAdminLabels } from "@/lib/platform-kompis-knowledge-video";
 import { PlatformKnowledgeAdminPanel } from "@/components/platform/platform-knowledge-evolution/PlatformKnowledgeAdminPanel";
+import { KnowledgeTranslationJobsPanel } from "@/components/platform/platform-knowledge-evolution/KnowledgeTranslationJobsPanel";
+import type { KnowledgeTranslationLabels } from "@/lib/platform-knowledge-translation/labels";
 import { AudienceClassificationQueuePanel } from "./AudienceClassificationQueuePanel";
 import { KompisKnowledgeVideoAdminPanel } from "./KompisKnowledgeVideoAdminPanel";
 
@@ -21,13 +23,15 @@ export type KnowledgeCenterTabId =
   | "videos"
   | "evolution"
   | "classification"
-  | "history";
+  | "history"
+  | "jobs";
 
 type KnowledgeCenterWorkspaceProps = {
   evolutionLabels: KnowledgeEvolutionCenterLabels;
   videoLabels: KompisKnowledgeVideoAdminLabels;
   faqLabels: PlatformKnowledgeAdminLabels;
   csvImportLabels: KnowledgeCsvImportLabels;
+  translationLabels: KnowledgeTranslationLabels;
   audienceLabels: Record<PlatformKompisAudience, string>;
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
@@ -43,6 +47,7 @@ export function KnowledgeCenterWorkspace({
   videoLabels,
   faqLabels,
   csvImportLabels,
+  translationLabels,
   audienceLabels,
   audiencesGroupLabel,
   audiencesPendingNote,
@@ -60,6 +65,7 @@ export function KnowledgeCenterWorkspace({
   const EvolutionIcon = AIPIFY_ICONS["sales.analytics"].component;
   const ClassificationIcon = AIPIFY_ICONS["action.filter"].component;
   const HistoryIcon = AIPIFY_ICONS["nav.history"].component;
+  const JobsIcon = AIPIFY_ICONS["nav.language"].component;
 
   const tabs: {
     id: KnowledgeCenterTabId;
@@ -73,6 +79,7 @@ export function KnowledgeCenterWorkspace({
     { id: "evolution", label: centerNavLabels.evolution, icon: EvolutionIcon },
     { id: "classification", label: centerNavLabels.classification, icon: ClassificationIcon },
     { id: "history", label: centerNavLabels.history, icon: HistoryIcon },
+    { id: "jobs", label: centerNavLabels.jobs, icon: JobsIcon },
   ];
 
   return (
@@ -120,6 +127,7 @@ export function KnowledgeCenterWorkspace({
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
           csvImportLabels={csvImportLabels}
+          translationLabels={translationLabels}
           actionLabels={actionLabels}
         />
       ) : null}
@@ -132,6 +140,7 @@ export function KnowledgeCenterWorkspace({
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
           csvImportLabels={csvImportLabels}
+          translationLabels={translationLabels}
           actionLabels={actionLabels}
         />
       ) : null}
@@ -170,6 +179,7 @@ export function KnowledgeCenterWorkspace({
           focus="history"
         />
       ) : null}
+      {tab === "jobs" ? <KnowledgeTranslationJobsPanel labels={translationLabels} /> : null}
     </div>
   );
 }

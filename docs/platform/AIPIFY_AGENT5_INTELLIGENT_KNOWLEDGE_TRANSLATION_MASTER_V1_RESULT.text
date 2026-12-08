@@ -1,0 +1,148 @@
+AIPIFY_AGENT5_INTELLIGENT_KNOWLEDGE_TRANSLATION_MASTER_V1_RESULT
+Date: 2026-12-08
+Agent: 5
+Branch: agent/intelligent-knowledge-translation-v1
+Repo: aipify-project/aipify-platform
+
+========================================================================
+GATES
+========================================================================
+CODE_LIVE: pending_ci
+STAGING_FUNCTIONAL_PASS: false
+PRODUCTION_ACTIVATION: false
+OWNER_QA: false
+OVERALL_COMPLETE: false
+
+Reason COMPLETE=false:
+- Paid model mass translation blocked (pricingAvailable=false by design)
+- Durable Core job store SQL prepared but NOT applied (YES PACK awaiting owner)
+- Live Staging draft persist + retrieval E2E not executed (requires YES + auth session)
+- No Production inventory translation run (forbidden without separate YES)
+
+========================================================================
+1. PREFLIGHT CLASSIFICATION
+========================================================================
+REUSE
+- Knowledge Center workspace tabs + PlatformKnowledgeAdminPanel (articles/FAQ)
+- knowledge_evolution_articles + get_knowledge_evolution_center
+- Locale registry / customer-active locales + flag assets
+- CSV import/export + content-kind (faq vs article) + identity slug parser
+- Intelligence task routing surface (extended with knowledge_translation)
+- Bulk publication gate assertBulkPublicationAllowed (untouched; remains fail-closed)
+
+CONNECT
+- Knowledge Center UI → /api/platform-knowledge-evolution/translation/{plan,start,jobs}
+- Plan builder reads existing articles via evolution center RPC
+- Draft persistence intended via existing import/create article writers after YES worker
+
+EXTEND
+- lib/platform-knowledge-translation/* (plan/identity/cost/quality/mock/job-store/labels)
+- Intelligence tasks/profiles: knowledge_translation
+- Locales platform.knowledge.translation.* + centerNav.jobs (en/no/sv/da/pl/uk/es)
+
+MISSING (YES-gated)
+- Durable Core tables/RPCs (candidate SQL ready)
+- Authoritative knowledge_translation tariff / budget
+- Background worker execution for model calls + draft write
+- Staging fixture paid/mock run with durable store
+
+NOT CREATED
+- Parallel AI engine, parallel knowledge store, Kompis runtime copy
+- Product automation translation_jobs table reuse (wrong domain; tenant product engine)
+
+========================================================================
+2. CODE DELIVERED
+========================================================================
+Lib
+- lib/platform-knowledge-translation/{types,identity,plan,cost,quality,mock-provider,job-store,labels,index}.ts
+- lib/platform-knowledge-translation/knowledge-translation.test.ts (7 passing unit tests)
+- lib/intelligence/tasks.ts + profiles.ts (knowledge_translation)
+
+API
+- app/api/platform-knowledge-evolution/translation/plan/route.ts
+- app/api/platform-knowledge-evolution/translation/start/route.ts
+- app/api/platform-knowledge-evolution/translation/jobs/route.ts
+
+UI
+- KnowledgeTranslationPlanDialog + KnowledgeTranslationJobsPanel
+- Knowledge Center tab "jobs" (Translation jobs)
+- Articles + FAQ: CTA "Translate with Kompis" (language icon + text)
+- Green selected language tiles; icon+text status; compact CTAs
+
+i18n
+- platform.knowledge.translation.* + centerNav.jobs in en/no/sv/da/pl/uk/es
+
+SQL YES artifacts (NOT applied)
+- docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
+  SHA256 201033c919da29b07ce77445d1bff06b543351a1d53daab929ed28e6b8c7bfa0
+- docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_rollback_v1.sql
+  SHA256 fa2264a15ee73267fe9c58751d5efa41432e683c1192c0a450f5e729a9236c65
+- docs/platform/AIPIFY_AGENT5_INTELLIGENT_KNOWLEDGE_TRANSLATION_MASTER_V1_YES_PACK.text
+  Token: YES_STAGING_PLATFORM_KNOWLEDGE_TRANSLATION_JOBS_V1_AUEDUGIH
+
+========================================================================
+3. BEHAVIOUR CONTRACT (implemented)
+========================================================================
+Source locale: no (KNOWLEDGE_TRANSLATION_SOURCE_LOCALE)
+Modes: missing_only | refresh_outdated_as_draft | retry_failed
+Scopes: all/selected articles + all/selected FAQ (+ selected categories articles)
+Default: plan only; start requires explicit confirmation
+Paid start: blocked when pricing unavailable (assertPaidTranslationStartAllowed)
+Job persistence today: memory_dev until Core YES
+Published targets: never silent overwrite (conflict / skip)
+Mock translator: CI-safe deterministic drafts only
+
+========================================================================
+4. ACCEPTANCE T01–T12
+========================================================================
+T01 Inventar: PASS (unit) — identity keys + missing/existing plan units from fixtures.
+    Live Production/Staging locale inventory counts: OWNER_QA (auth + Core read).
+T02 UI: PASS (code) — CTA on articles/FAQ, jobs tab, locale tiles from registry, source no.
+T03 First translation: PARTIAL — mock provider + plan/start gates; durable draft persist blocked pending YES.
+T04 Dedupe: PASS (unit) — skip_existing for present locales; selected scope.
+T05 Resume: PARTIAL — memory job store + pause/cancel statuses modeled; Core durable resume needs YES SQL.
+T06 Updated source: PASS (unit) — outdated draft refresh; published conflict skip.
+T07 Quality: PASS (unit) — empty/copied/truncation/placeholder/number checks.
+T08 Security: PASS (code) — API routes require authenticated user; paid start 403; no secrets in UI.
+T09 Publish/retrieval: BLOCKED — reuses existing publish gate; no new publish path; runtime verification needs Staging after drafts exist.
+T10 Cost: PASS (unit/code) — estimatedTotal null; pricingAvailable false; start blocked; skipped units excluded from cost units.
+T11 Visual QA: BLOCKED — Platform auth wall; do not claim browser PASS.
+T12 Regression: PASS (intent) — CSV import/export and bulk publish gate untouched; translation is additive.
+
+Unit evidence:
+  npx tsx --test lib/platform-knowledge-translation/knowledge-translation.test.ts
+  → 7/7 pass
+
+========================================================================
+5. COST / SAFETY
+========================================================================
+- No paid model calls executed by this agent
+- No Production mass translation
+- No SQL apply
+- No Stripe / env / Public Chain changes
+- Pricing unavailable blocks Confirm-and-start for cost-bearing runs
+
+========================================================================
+6. OWNER NEXT
+========================================================================
+1) Review/merge PR for CODE_LIVE
+2) If durable jobs desired: exact Staging YES token in YES PACK
+3) Separate YES for tariff/budget before any paid Staging fixture run
+4) Separate YES for any Production inventory translation plan + cost cap
+5) Editorial flow remains: Norwegian source → Kompis translate → admin approve/publish
+
+========================================================================
+7. PR / SHA
+========================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/946
+SHA: bdbeede01 (docs links) · feature code fb24eb4b06346ccc5b153ded7669ad5848bdc4f3
+Branch: agent/intelligent-knowledge-translation-v1
+
+SQL candidate:
+https://github.com/aipify-project/aipify-platform/blob/bdbeede01/docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
+Rollback:
+https://github.com/aipify-project/aipify-platform/blob/bdbeede01/docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_rollback_v1.sql
+YES PACK:
+https://github.com/aipify-project/aipify-platform/blob/bdbeede01/docs/platform/AIPIFY_AGENT5_INTELLIGENT_KNOWLEDGE_TRANSLATION_MASTER_V1_YES_PACK.text
+
+Preview/Production aliases: not claimed READY for this SHA yet — await CI + dual-project Preview after merge.

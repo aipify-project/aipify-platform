@@ -16,7 +16,9 @@ import {
 import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
 import type { PlatformKnowledgeCsvKind } from "@/lib/platform-knowledge-evolution/csv-import";
 import { KnowledgeCsvImportDialog } from "@/components/platform/platform-knowledge-evolution/KnowledgeCsvImportDialog";
+import { KnowledgeTranslationPlanDialog } from "@/components/platform/platform-knowledge-evolution/KnowledgeTranslationPlanDialog";
 import type { PlatformKnowledgeAdminLabels } from "@/lib/platform-knowledge-evolution/admin/admin-labels";
+import type { KnowledgeTranslationLabels } from "@/lib/platform-knowledge-translation/labels";
 import {
   archiveCategoryNode,
   categoryChildren,
@@ -66,6 +68,7 @@ type PlatformKnowledgeAdminPanelProps = {
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
   csvImportLabels: KnowledgeCsvImportLabels;
+  translationLabels: KnowledgeTranslationLabels;
   /** Translated Core Action Registry labels (actionKey → display name). */
   actionLabels?: Record<string, string>;
 };
@@ -116,6 +119,7 @@ export function PlatformKnowledgeAdminPanel({
   audiencesGroupLabel,
   audiencesPendingNote,
   csvImportLabels,
+  translationLabels,
   actionLabels,
 }: PlatformKnowledgeAdminPanelProps) {
   const [articles, setArticles] = useState<KnowledgeAdminArticleView[]>([]);
@@ -132,10 +136,12 @@ export function PlatformKnowledgeAdminPanel({
   const [editor, setEditor] = useState<EditorState>(() => emptyEditor(""));
   const [editorBaseline, setEditorBaseline] = useState(() => editorSnapshot(emptyEditor("")));
   const [csvOpen, setCsvOpen] = useState(false);
+  const [translationOpen, setTranslationOpen] = useState(false);
   const [categoryBusy, setCategoryBusy] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const abortRef = useRef<AbortController | null>(null);
   const FolderIcon = AIPIFY_ICONS["nav.knowledge"].component;
+  const LanguageIcon = AIPIFY_ICONS["nav.language"].component;
   const bulkBlocked = !assertBulkPublicationAllowed().ok;
   const allCategoryLabel = kind === "article" ? labels.allArticles : labels.categoryAll;
   const exportHref = useMemo(() => {
@@ -899,6 +905,14 @@ export function PlatformKnowledgeAdminPanel({
               </button>
               <button
                 type="button"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
+                onClick={() => setTranslationOpen(true)}
+              >
+                <LanguageIcon className="size-3.5" aria-hidden />
+                {translationLabels.translateWithKompis}
+              </button>
+              <button
+                type="button"
                 className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
                 onClick={() => {
                   if (!confirmDiscardUnsaved()) return;
@@ -1307,6 +1321,21 @@ export function PlatformKnowledgeAdminPanel({
         open={csvOpen}
         onClose={() => setCsvOpen(false)}
         onImported={() => void load()}
+      />
+      <KnowledgeTranslationPlanDialog
+        open={translationOpen}
+        kind={kind === "faq" ? "faq" : "article"}
+        labels={translationLabels}
+        localeOptions={localeOptions.map((option) => ({
+          id: option.locale,
+          label: option.nativeNameUpper,
+          flagSrc: option.flagSrc,
+        }))}
+        sourceLocaleLabel={
+          localeOptions.find((option) => option.locale === "no")?.nativeNameUpper ?? "NO"
+        }
+        selectedIds={selectedIds}
+        onClose={() => setTranslationOpen(false)}
       />
     </div>
   );

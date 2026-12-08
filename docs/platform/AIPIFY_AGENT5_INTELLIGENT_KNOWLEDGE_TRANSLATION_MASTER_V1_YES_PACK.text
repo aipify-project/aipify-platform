@@ -1,0 +1,53 @@
+AIPIFY_AGENT5_INTELLIGENT_KNOWLEDGE_TRANSLATION_MASTER_V1_YES_PACK
+Date: 2026-12-08
+Agent: 5
+Status: PREPARED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Environment: Staging auedugihkduoaikfusqe FIRST only
+Production: blocked until Staging PASS + separate Production YES
+
+Exact YES token (Staging):
+YES_STAGING_PLATFORM_KNOWLEDGE_TRANSLATION_JOBS_V1_AUEDUGIH
+
+Also require:
+AIPIFY_PLATFORM_KNOWLEDGE_TRANSLATION_JOBS_STAGING_EXECUTE=1
+AIPIFY_PLATFORM_KNOWLEDGE_TRANSLATION_JOBS_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+Apply:
+  docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
+  SHA256: 201033c919da29b07ce77445d1bff06b543351a1d53daab929ed28e6b8c7bfa0
+
+Rollback:
+  docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_rollback_v1.sql
+  SHA256: fa2264a15ee73267fe9c58751d5efa41432e683c1192c0a450f5e729a9236c65
+
+Purpose:
+1) Durable Core tables for Platform Knowledge translation jobs/units
+2) Platform-admin RPCs create_platform_knowledge_translation_job + list_platform_knowledge_translation_jobs
+3) Draft-only contract — no model calls, no publish, no article mutation in this SQL
+
+Out of scope / separate YES required:
+- Authoritative knowledge_translation model tariff / budget cap
+- Worker execution / paid mass translation of Norwegian inventory
+- Production apply
+- Any bulk publish gate change
+
+Preflight:
+- Confirm project ref auedugihkduoaikfusqe
+- Confirm _kel278_require_platform_admin exists
+- Confirm tables do not already exist
+
+Postflight:
+- list_platform_knowledge_translation_jobs(10) returns [] for authorized admin
+- Unauthorized user rejected
+- No rows in knowledge_evolution_articles mutated
+
+Commit SHA: fb24eb4b06346ccc5b153ded7669ad5848bdc4f3
+PR: https://github.com/aipify-project/aipify-platform/pull/946
+
+SQL:
+https://github.com/aipify-project/aipify-platform/blob/fb24eb4b06346ccc5b153ded7669ad5848bdc4f3/docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
+SHA256: 201033c919da29b07ce77445d1bff06b543351a1d53daab929ed28e6b8c7bfa0
+
+Rollback:
+https://github.com/aipify-project/aipify-platform/blob/fb24eb4b06346ccc5b153ded7669ad5848bdc4f3/docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_rollback_v1.sql
+SHA256: fa2264a15ee73267fe9c58751d5efa41432e683c1192c0a450f5e729a9236c65

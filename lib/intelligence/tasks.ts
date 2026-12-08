@@ -4,6 +4,7 @@ export const INTELLIGENCE_TASKS = [
   "support_response",
   "recommendation",
   "knowledge_retrieval",
+  "knowledge_translation",
   "email_draft",
   "presence_briefing",
   "installation_guidance",
