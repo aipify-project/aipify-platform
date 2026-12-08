@@ -137,6 +137,18 @@ export {
 } from "./live-oauth-vault-gate";
 
 export {
+  bindCicVaultLiveCredentials,
+  expectedVaultProviderKey,
+  type CicLiveCredentials,
+  type CicVaultCredentialBindResult,
+} from "./vault-live-credentials";
+
+export {
+  runCicLiveCatalog,
+  runCicLiveHealth,
+} from "./run-live-catalog";
+
+export {
   verifyShopifyOAuthCallbackHmac,
   verifyShopifyWebhookHmacBase64,
 } from "./shopify-hmac";

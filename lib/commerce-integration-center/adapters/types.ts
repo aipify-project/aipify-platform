@@ -5,6 +5,7 @@
 import type { CicAdapterContract, CicProviderId } from "../types";
 import type { CicImportCandidate } from "../import-model";
 import type { CicCanonicalEventType } from "../event-inbox";
+import type { CicLiveCredentials } from "../vault-live-credentials";
 
 export type CicAdapterMethodSupport = CicAdapterContract[
   | "authorize"
@@ -44,6 +45,8 @@ export type CicCommerceAdapter = {
   listProducts(opts: {
     cursor: string | null;
     mode: "mock" | "live";
+    /** Required for mode=live — vault-bound credentials only. */
+    credentials?: CicLiveCredentials;
   }): Promise<CicListProductsPage>;
   verifyEvent(opts: {
     rawBody: string;
@@ -53,7 +56,10 @@ export type CicCommerceAdapter = {
   normalizeEvent(opts: {
     rawBody: string;
   }): CicNormalizedEvent | { error: "invalid_payload" };
-  health(opts: { mode: "mock" | "live" }): Promise<{
+  health(opts: {
+    mode: "mock" | "live";
+    credentials?: CicLiveCredentials;
+  }): Promise<{
     ok: boolean;
     evidence: "mock" | "live";
     detail: string;

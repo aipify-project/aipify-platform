@@ -397,6 +397,7 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
         <CommerceProductImportPanel
           labels={labels}
           providerId={importProvider}
+          connectionId={oauthConnectionId}
         />
       ) : null}
 

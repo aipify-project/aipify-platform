@@ -19,6 +19,8 @@ import {
 import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/product-commission-register";
 import { draftToUpsertRpcArgs } from "@/lib/sales-partner-commercial-product/product-commission-core";
 import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "@/lib/commerce-integration-center/live-oauth-vault-gate";
+import { runCicLiveCatalog } from "@/lib/commerce-integration-center/run-live-catalog";
+import type { CicListProductsPage } from "@/lib/commerce-integration-center/adapters/types";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -88,9 +90,15 @@ export async function POST(request: Request) {
         { status: 403, headers: NO_STORE },
       );
     }
-    if (mode === "live" && CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED) {
-      // Live catalog import requires a vault-backed connection health PASS first.
-      // Without a verified connection_id, refuse — never invent credentials or mock as live.
+
+    const selectedIds = Array.isArray(body?.selectedExternalIds)
+      ? body!.selectedExternalIds.filter((x): x is string => typeof x === "string")
+      : [];
+
+    let page: CicListProductsPage;
+    let sourceConnectionId = `operational:${providerId}`;
+
+    if (mode === "live") {
       const connectionId =
         typeof body?.connectionId === "string" ? body.connectionId.trim() : "";
       if (!connectionId) {
@@ -103,23 +111,31 @@ export async function POST(request: Request) {
           { status: 403, headers: NO_STORE },
         );
       }
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "live_catalog_fetch_pending_adapter_credential_bind",
-          liveOAuth: true,
-          connection_id: connectionId,
-          hint: "Authorize + health PASS first; live listProducts binds vault credentials next.",
-        },
-        { status: 503, headers: NO_STORE },
-      );
+
+      const live = await runCicLiveCatalog({
+        supabase,
+        providerId: providerId as CicProviderId,
+        connectionId,
+        cursor: null,
+      });
+      if (!live.ok) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: live.error,
+            detail: live.detail ?? null,
+            liveOAuth: true,
+            connection_id: connectionId,
+          },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+      page = live.page;
+      sourceConnectionId = live.connectionId;
+    } else {
+      page = await adapter.listProducts({ cursor: null, mode: "mock" });
     }
 
-    const selectedIds = Array.isArray(body?.selectedExternalIds)
-      ? body!.selectedExternalIds.filter((x): x is string => typeof x === "string")
-      : [];
-
-    const page = await adapter.listProducts({ cursor: null, mode: "mock" });
     const selected = page.items.filter((item) =>
       selectedIds.includes(`${item.externalProductId}:${item.externalVariantId}`),
     );
@@ -129,7 +145,7 @@ export async function POST(request: Request) {
     const coreOn = PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED;
     for (const candidate of selected) {
       const decision = planProductImport({
-        connectionId: `operational:${providerId}`,
+        connectionId: sourceConnectionId,
         providerId: providerId as CicProviderId,
         candidate,
         existing: null,
@@ -164,7 +180,7 @@ export async function POST(request: Request) {
           draftToUpsertRpcArgs({
             draft,
             idempotencyKey: `import:${providerId}:${product.externalProductId}:${product.externalVariantId}:${crypto.randomUUID()}`,
-            sourceConnectionId: `operational:${providerId}`,
+            sourceConnectionId,
             sourceProviderId: providerId,
           }),
         );
@@ -196,7 +212,7 @@ export async function POST(request: Request) {
         draft,
         mappingStatus: product.externalVariantId ? "mapped_variant" : "mapped_product",
         sourceProviderId: providerId,
-        sourceConnectionId: `operational:${providerId}`,
+        sourceConnectionId,
       });
       imported.push({
         id: row.id,

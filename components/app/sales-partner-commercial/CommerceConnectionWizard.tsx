@@ -176,16 +176,28 @@ export function CommerceConnectionWizard({
     setTestBusy(true);
     setAuthNotice(null);
     try {
-      const res = await fetch("/api/app-portal/integrations/test", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ connection_id: connectionId }),
-      });
+      const useCicLiveHealth =
+        providerId === "shopify" || providerId === "woocommerce";
+      const res = await fetch(
+        useCicLiveHealth
+          ? "/api/app/sales-partner/commerce-integrations/health"
+          : "/api/app-portal/integrations/test",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(
+            useCicLiveHealth
+              ? { connectionId, providerId }
+              : { connection_id: connectionId },
+          ),
+        },
+      );
       const body = (await res.json().catch(() => null)) as {
         success?: boolean;
+        ok?: boolean;
         error?: string;
       } | null;
-      if (!res.ok || body?.success === false) {
+      if (!res.ok || body?.success === false || body?.ok === false) {
         setAuthNotice(labels.cicWizardTestFailed);
         return;
       }

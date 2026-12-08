@@ -9,6 +9,11 @@ import { verifyHmacSha256Hex } from "../event-inbox";
 import { extractShopifyAttributionOrderSlice } from "../shopify-privacy-minimize";
 import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
+import {
+  fetchShopifyLiveProducts,
+  fetchShopifyShopCurrency,
+  probeShopifyLiveHealth,
+} from "./shopify-live";
 
 export const SHOPIFY_API_VERSION_DOCUMENTED = "2024-10" as const;
 
@@ -69,9 +74,23 @@ export const shopifyAdapter: CicCommerceAdapter = {
   requestedScopes: SHOPIFY_REQUESTED_SCOPES,
   async listProducts(opts) {
     if (opts.mode === "live") {
-      throw new Error(
-        "shopify_live_list_products_requires_owner_yes_and_merchant_credentials",
-      );
+      const credentials = opts.credentials;
+      if (!credentials || credentials.providerId !== "shopify") {
+        throw new Error(
+          "shopify_live_list_products_requires_vault_bound_credentials",
+        );
+      }
+      const currencyProbe = await fetchShopifyShopCurrency(credentials);
+      if (!currencyProbe.ok) {
+        throw new Error(currencyProbe.detail);
+      }
+      const page = await fetchShopifyLiveProducts({
+        credentials,
+        cursor: opts.cursor,
+        currency: currencyProbe.currency,
+      });
+      if ("error" in page) throw new Error(page.error);
+      return page;
     }
     return SHOPIFY_MOCK_PRODUCTS;
   },
@@ -105,10 +124,19 @@ export const shopifyAdapter: CicCommerceAdapter = {
   },
   async health(opts) {
     if (opts.mode === "live") {
+      const credentials = opts.credentials;
+      if (!credentials || credentials.providerId !== "shopify") {
+        return {
+          ok: false,
+          evidence: "live",
+          detail: "Live Shopify health requires vault-bound merchant credentials.",
+        };
+      }
+      const probe = await probeShopifyLiveHealth(credentials);
       return {
-        ok: false,
+        ok: probe.ok,
         evidence: "live",
-        detail: "Live Shopify health requires authorized merchant credentials.",
+        detail: probe.detail,
       };
     }
     return {

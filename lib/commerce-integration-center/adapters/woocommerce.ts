@@ -8,6 +8,10 @@
 import { verifyHmacSha256Hex } from "../event-inbox";
 import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
+import {
+  fetchWooCommerceLiveProducts,
+  probeWooCommerceLiveHealth,
+} from "./woocommerce-live";
 
 export const WOOCOMMERCE_API_VERSION_DOCUMENTED = "wc/v3" as const;
 
@@ -55,9 +59,24 @@ export const woocommerceAdapter: CicCommerceAdapter = {
   requestedScopes: WOOCOMMERCE_REQUESTED_SCOPES,
   async listProducts(opts) {
     if (opts.mode === "live") {
-      throw new Error(
-        "woocommerce_live_list_products_requires_owner_yes_and_store_credentials",
-      );
+      const credentials = opts.credentials;
+      if (!credentials || credentials.providerId !== "woocommerce") {
+        throw new Error(
+          "woocommerce_live_list_products_requires_vault_bound_credentials",
+        );
+      }
+      const health = await probeWooCommerceLiveHealth(credentials);
+      if (!health.ok) {
+        throw new Error(health.detail);
+      }
+      const currency = health.currency ?? "USD";
+      const page = await fetchWooCommerceLiveProducts({
+        credentials,
+        cursor: opts.cursor,
+        currency,
+      });
+      if ("error" in page) throw new Error(page.error);
+      return page;
     }
     return WOOCOMMERCE_MOCK_PRODUCTS;
   },
@@ -104,11 +123,20 @@ export const woocommerceAdapter: CicCommerceAdapter = {
   },
   async health(opts) {
     if (opts.mode === "live") {
+      const credentials = opts.credentials;
+      if (!credentials || credentials.providerId !== "woocommerce") {
+        return {
+          ok: false,
+          evidence: "live",
+          detail:
+            "Live WooCommerce health requires vault-bound store credentials.",
+        };
+      }
+      const probe = await probeWooCommerceLiveHealth(credentials);
       return {
-        ok: false,
+        ok: probe.ok,
         evidence: "live",
-        detail:
-          "Live WooCommerce health requires authorized store credentials.",
+        detail: probe.detail,
       };
     }
     return {

@@ -34,9 +34,12 @@ assert.ok(shopify);
 const mockPage = await shopify.listProducts({ cursor: null, mode: "mock" });
 assert.equal(mockPage.evidence, "mock");
 assert.equal(mockPage.items.length, SHOPIFY_MOCK_PRODUCTS.items.length);
-await assert.rejects(() =>
-  shopify.listProducts({ cursor: null, mode: "live" }),
+await assert.rejects(
+  () => shopify.listProducts({ cursor: null, mode: "live" }),
+  /vault_bound_credentials/,
 );
+const liveHealthBlocked = await shopify.health({ mode: "live" });
+assert.equal(liveHealthBlocked.ok, false);
 
 const woo = getCicAdapter("woocommerce");
 assert.ok(woo);
