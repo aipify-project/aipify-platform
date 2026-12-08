@@ -30,8 +30,11 @@ export default async function PartnersAcademyTrainingPage() {
           productTabsLabel: t(`${hub}.productTabsLabel`),
           kompisWeb: t(`${hub}.kompisWeb`),
           kompisBedrift: t(`${hub}.kompisBedrift`),
+          salesPartner: t(`${hub}.salesPartner`),
           bedriftNotPublishedTitle: t(`${hub}.bedriftNotPublishedTitle`),
           bedriftNotPublishedBody: t(`${hub}.bedriftNotPublishedBody`),
+          salesPartnerDraftTitle: t(`${hub}.salesPartnerDraftTitle`),
+          salesPartnerDraftBody: t(`${hub}.salesPartnerDraftBody`),
           voiceFuture: t(`${hub}.voiceFuture`),
           voiceFutureBody: t(`${hub}.voiceFutureBody`),
         }}

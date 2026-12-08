@@ -137,7 +137,7 @@ function drawGoldSeal(
  * and a decorative gold “Certified” seal. Does not alter certificate validity rules.
  */
 export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise<Uint8Array> {
-  const copy = certificatePdfCopy(meta.locale);
+  const copy = certificatePdfCopy(meta.locale, meta.productId);
   const verifyUrl = buildCertificateVerifyUrl(meta.verifyPath);
   const displayRef = formatCertificateDisplayRef(meta.certificateId);
   const passedLabel = formatExamPassedAtDisplay(meta.passedAt, meta.locale);

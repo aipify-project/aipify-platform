@@ -72,17 +72,54 @@ function deterministicShuffle<T>(items: readonly T[], seedKey: string): T[] {
 }
 
 /**
- * Selects the exam variant for an attempt. Pure and deterministic: the same
- * (attemptIndex, bankIds) always yields the same variant and question order.
+ * Selects the exam variant for an attempt (Kompis Web rotation v1). Pure and deterministic:
+ * the same (attemptIndex, bankIds) always yields the same variant and question order.
  *
  * @param attemptIndex 0-based attempt number for this partner/product (non-negative integer).
  * @param bankIds ids of the question bank (order-insensitive; at least 25 unique ids).
  */
 export function selectExamVariant(attemptIndex: number, bankIds: readonly string[]): CspExamVariant {
+  return selectExamVariantForProduct(attemptIndex, bankIds, {
+    mode: "web_rotation_v1",
+    variantIdPrefix: "kw_exam",
+    questionsPerAttempt: CSP_EXAM_QUESTION_COUNT,
+    minBankSize: CSP_EXAM_MIN_BANK_SIZE,
+  });
+}
+
+export type CspExamSelectionOptions = {
+  readonly mode: "web_rotation_v1" | "all_questions_v1";
+  readonly variantIdPrefix: string;
+  readonly questionsPerAttempt: number;
+  readonly minBankSize: number;
+};
+
+/**
+ * Product-aware exam selection. Web keeps approved rotation; draft products use all-questions
+ * until owner YES on a larger bank / alternate rotation (see exam-config.ts policy notes).
+ */
+export function selectExamVariantForProduct(
+  attemptIndex: number,
+  bankIds: readonly string[],
+  options: CspExamSelectionOptions,
+): CspExamVariant {
   if (!Number.isInteger(attemptIndex) || attemptIndex < 0) {
     throw new Error("csp_exam_invalid_attempt_index");
   }
   const ids = Array.from(new Set(bankIds)).sort();
+  if (ids.length < options.minBankSize) {
+    throw new Error("csp_exam_bank_too_small");
+  }
+
+  if (options.mode === "all_questions_v1") {
+    if (ids.length < options.questionsPerAttempt) {
+      throw new Error("csp_exam_bank_too_small");
+    }
+    const variantId = `${options.variantIdPrefix}_v1`;
+    const questionIds = deterministicShuffle(ids.slice(0, options.questionsPerAttempt), `${variantId}:${attemptIndex}`);
+    return { variantId, questionIds };
+  }
+
   if (ids.length < CSP_EXAM_MIN_BANK_SIZE) {
     throw new Error("csp_exam_bank_too_small");
   }
@@ -100,33 +137,46 @@ export function selectExamVariant(attemptIndex: number, bankIds: readonly string
     rotating.push(group[(offset + k) % group.length]);
   }
 
-  const variantId = `kw_exam_v${variantIndex + 1}`;
+  const variantId = `${options.variantIdPrefix}_v${variantIndex + 1}`;
   const questionIds = deterministicShuffle([...core, ...rotating], `${variantId}:${cycle}`);
   return { variantId, questionIds };
 }
 
+export type BuildPublicExamOptions = {
+  /** When set, option order is deterministically shuffled per question (ids stay stable). */
+  readonly shuffleOptionsSeed?: string | null;
+};
+
 /**
  * Builds the client-facing exam: locale-resolved text only. The result NEVER contains the
  * correct option or any field derived from the answer key. Unknown ids fail closed.
+ * Option ids remain a|b|c|d so server grading stays stable after shuffle.
  */
 export function buildPublicExamQuestions(
   questionIds: readonly string[],
   bank: readonly CspAcademyExamQuestion[],
   locale: string,
+  options: BuildPublicExamOptions = {},
 ): CspPublicExamQuestion[] {
   const byId = new Map(bank.map((question) => [question.id, question] as const));
+  const shuffleSeed = options.shuffleOptionsSeed ?? null;
   return questionIds.map((id) => {
     const source = byId.get(id);
     if (!source) throw new Error(`csp_exam_unknown_question:${id}`);
+    const mapped = source.options.map((option) => ({
+      id: option.id as CspExamOptionId,
+      text: pickLocale(option.text, locale),
+    }));
+    const opts =
+      shuffleSeed && shuffleSeed.length > 0
+        ? deterministicShuffle(mapped, `${shuffleSeed}|opts|${id}`)
+        : mapped;
     return {
       id: source.id,
       difficulty: source.difficulty,
       lessonId: source.lessonId,
       question: pickLocale(source.question, locale),
-      options: source.options.map((option) => ({
-        id: option.id as CspExamOptionId,
-        text: pickLocale(option.text, locale),
-      })),
+      options: opts,
     };
   });
 }

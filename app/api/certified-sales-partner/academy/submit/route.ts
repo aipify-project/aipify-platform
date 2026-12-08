@@ -3,14 +3,12 @@ import {
   assertKompisBlockedDuringExam,
   buildCertificateMeta,
   callCspRpc,
-  CSP_CERTIFICATION_PASS_SCORE,
-  CSP_KOMPIS_WEB_COURSE_KEY,
   deriveCspCertificateId,
-  KOMPIS_WEB_QUESTION_BANK,
-  KOMPIS_WEB_QUESTION_IDS,
   parsePartnerOverview,
+  resolveAcademyExamMode,
+  resolveAcademyProductByCourseKey,
   scoreExam,
-  selectExamVariant,
+  selectExamVariantForProduct,
   type CspExamAnswer,
 } from "@/lib/certified-sales-partner";
 // SERVER-ONLY: the answer key may only be imported by server routes — never by client components.
@@ -24,6 +22,7 @@ import { createClient } from "@/lib/supabase/server";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_ATTEMPT_INDEX = 999;
 const MAX_ANSWERS = 50;
+const DEFAULT_COURSE_KEY = "kompis_web_v1";
 
 type PersistenceStatus = "persisted" | "core_not_ready" | "core_course_unavailable" | "core_score_mismatch";
 
@@ -53,9 +52,11 @@ export async function POST(request: Request) {
     const body = (await request.json().catch(() => null)) as {
       course_key?: unknown;
       course_id?: unknown;
+      product_key?: unknown;
       variant_id?: unknown;
       attempt_index?: unknown;
       locale?: unknown;
+      mode?: unknown;
       answers?: unknown;
       /** Ignored — client scores are never trusted. */
       score_pct?: unknown;
@@ -67,9 +68,26 @@ export async function POST(request: Request) {
     if (body.answers.length > MAX_ANSWERS) {
       return NextResponse.json({ error: "too_many_answers" }, { status: 400 });
     }
-    if (body.course_key !== undefined && body.course_key !== CSP_KOMPIS_WEB_COURSE_KEY) {
+
+    const courseKey =
+      typeof body.course_key === "string" && body.course_key ? body.course_key : DEFAULT_COURSE_KEY;
+    const product = resolveAcademyProductByCourseKey(courseKey);
+    if (!product) {
       return NextResponse.json({ error: "unknown_course_key" }, { status: 400 });
     }
+    if (
+      typeof body.product_key === "string" &&
+      body.product_key &&
+      body.product_key !== product.productId
+    ) {
+      return NextResponse.json({ error: "product_course_mismatch" }, { status: 400 });
+    }
+
+    const examMode = resolveAcademyExamMode(
+      product.config,
+      typeof body.mode === "string" ? body.mode : undefined,
+    );
+
     const attemptIndex = body.attempt_index === undefined ? 0 : body.attempt_index;
     if (
       typeof attemptIndex !== "number" ||
@@ -80,7 +98,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "invalid_attempt_index" }, { status: 400 });
     }
 
-    const variant = selectExamVariant(attemptIndex, KOMPIS_WEB_QUESTION_IDS);
+    const variant = selectExamVariantForProduct(attemptIndex, product.questionIds, {
+      mode: product.config.selectionMode,
+      variantIdPrefix: product.config.variantIdPrefix,
+      questionsPerAttempt: product.config.questionsPerAttempt,
+      minBankSize: product.config.minBankSize,
+    });
     if (body.variant_id !== undefined && body.variant_id !== variant.variantId) {
       return NextResponse.json({ error: "variant_mismatch" }, { status: 400 });
     }
@@ -105,37 +128,38 @@ export async function POST(request: Request) {
 
     const kompis = assertKompisBlockedDuringExam();
     const courseId =
-      (await resolveCoreAcademyCourseId(CSP_KOMPIS_WEB_COURSE_KEY)) ??
+      (await resolveCoreAcademyCourseId(product.config.courseKey)) ??
       (typeof body.course_id === "string" && UUID_PATTERN.test(body.course_id) ? body.course_id : null);
 
     // 1) Server-only local answer key for the exam variant (never Core fasit RPC).
     let answerKey: Record<string, string>;
     try {
-      answerKey = getAnswerKeyForQuestions(variant.questionIds);
+      answerKey = getAnswerKeyForQuestions(variant.questionIds, product.productId);
     } catch {
       return NextResponse.json({ error: "answer_key_unavailable", kompis_help: kompis }, { status: 503 });
     }
 
     // 2) Always server-score against the full exam (unanswered counts wrong).
-    const scored = scoreExam(answers, answerKey);
+    const scored = scoreExam(answers, answerKey, product.config.passScorePct);
 
     // Pedagogical hint: lessons to revisit — never per-question correct answers.
     const lessonsToReview = Array.from(
       new Set(
-        KOMPIS_WEB_QUESTION_BANK.filter(
-          (q) => examIds.has(q.id) && latest.get(q.id) !== answerKey[q.id],
-        ).map((q) => q.lessonId),
+        product.bank
+          .filter((q) => examIds.has(q.id) && latest.get(q.id) !== answerKey[q.id])
+          .map((q) => q.lessonId),
       ),
     ).sort();
 
-    // 3) Persist via Core when a published course id resolves. Core recomputes the score.
+    // 3) Persist via Core only for official certification mode on a live published course.
+    // Practice and draft products never claim certification_persisted.
     let persistenceStatus: PersistenceStatus = courseId ? "core_not_ready" : "core_course_unavailable";
     let backendReady = false;
     let certificationPersisted = false;
     let attemptRecorded = false;
     let attemptId: string | null = null;
 
-    if (courseId) {
+    if (examMode === "certification" && product.config.certificationLive && courseId) {
       const persist = await callCspRpc(supabase, "csp_record_academy_attempt", {
         p_course_id: courseId,
         p_score_pct: scored.scorePct,
@@ -170,7 +194,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // 4) Certificate meta only after a Core-confirmed pass.
+    // 4) Certificate meta only after a Core-confirmed pass on a live certification track.
     let certificate: ReturnType<typeof buildCertificateMeta> | null = null;
     let certificateEmail: string | undefined;
     if (certificationPersisted) {
@@ -191,7 +215,8 @@ export async function POST(request: Request) {
             fullName: displayName,
             passedAt: new Date(),
             locale,
-            certificateId: deriveCspCertificateId(parsed.partnerId, "kompis_web"),
+            productId: product.productId,
+            certificateId: deriveCspCertificateId(parsed.partnerId, product.productId),
           });
         }
         if (user.email && parsed?.partnerId) {
@@ -201,7 +226,7 @@ export async function POST(request: Request) {
               to: user.email,
               locale,
               vars: { name: displayName, emailVerified: Boolean(user.email_confirmed_at) },
-              idempotencyKey: `csp-certificate_awarded-${parsed.partnerId}-kompis_web`,
+              idempotencyKey: `csp-certificate_awarded-${parsed.partnerId}-${product.productId}`,
             })
           ).outcome;
         }
@@ -211,7 +236,9 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({
-      course_key: CSP_KOMPIS_WEB_COURSE_KEY,
+      course_key: product.config.courseKey,
+      product_key: product.productId,
+      mode: examMode,
       variantId: variant.variantId,
       attemptIndex,
       scored,
@@ -219,7 +246,10 @@ export async function POST(request: Request) {
       scorePct: scored.scorePct,
       correct: scored.correct,
       total: scored.total,
-      pass_score_pct: CSP_CERTIFICATION_PASS_SCORE,
+      pass_score_pct: product.config.passScorePct,
+      certification_live: product.config.certificationLive,
+      issues_certificate: certificationPersisted,
+      policy_note: product.config.policyNote,
       feedback: {
         outcome: scored.passed ? "passed" : "not_passed",
         correct: scored.correct,

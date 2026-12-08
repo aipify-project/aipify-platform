@@ -1263,10 +1263,13 @@
       "productTabsLabel": "Academy products",
       "kompisWeb": "Buddy Web",
       "kompisBedrift": "Buddy Business",
-      "bedriftNotPublishedTitle": "Training not published yet",
-      "bedriftNotPublishedBody": "Buddy Business Academy content is not available yet. Your Buddy Web progress and certificate stay unchanged.",
+      "bedriftNotPublishedTitle": "Certification not live yet",
+      "bedriftNotPublishedBody": "Buddy Business question bank is available for practice scoring. Official certification and seller entitlement stay locked until Aipify publishes the Core course. Your Buddy Web certificate is unchanged.",
       "voiceFuture": "Aipify Voice",
-      "voiceFutureBody": "Academy content for this product is not published yet."
+      "voiceFutureBody": "Academy content for this product is not published yet.",
+      "salesPartner": "Sales Partner",
+      "salesPartnerDraftTitle": "Certification not live yet",
+      "salesPartnerDraftBody": "Sales Partner question bank is available for practice scoring. Official certification requires a published Core course and product row — pass alone does not activate merchant or seller permissions."
     },
     "emailTemplates": {
       "title": "Email templates",

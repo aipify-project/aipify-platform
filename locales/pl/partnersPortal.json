@@ -1140,10 +1140,13 @@
       "productTabsLabel": "Produkty Academy",
       "kompisWeb": "Buddy Web",
       "kompisBedrift": "Buddy Business",
-      "bedriftNotPublishedTitle": "Szkolenie jeszcze nieopublikowane",
-      "bedriftNotPublishedBody": "Academy dla Buddy Business nie jest jeszcze dostępna. Postęp i certyfikat Buddy Web pozostają bez zmian.",
+      "bedriftNotPublishedTitle": "Certyfikacja nie jest jeszcze aktywna",
+      "bedriftNotPublishedBody": "Bank pytań Buddy Business jest dostępny do scoringu ćwiczeniowego. Oficjalna certyfikacja i uprawnienia sprzedawcy pozostają zablokowane, dopóki Aipify nie opublikuje kursu Core. Twój certyfikat Buddy Web pozostaje bez zmian.",
       "voiceFuture": "Aipify Voice",
-      "voiceFutureBody": "Treści Academy dla tego produktu nie zostały jeszcze opublikowane."
+      "voiceFutureBody": "Treści Academy dla tego produktu nie zostały jeszcze opublikowane.",
+      "salesPartner": "Sales Partner",
+      "salesPartnerDraftTitle": "Certyfikacja nie jest jeszcze aktywna",
+      "salesPartnerDraftBody": "Bank pytań Sales Partner jest dostępny do scoringu ćwiczeniowego. Oficjalna certyfikacja wymaga opublikowanego kursu Core i wiersza produktu — samo zdanie nie aktywuje uprawnień merchant ani sprzedawcy."
     },
     "emailTemplates": {
       "title": "Szablony e-mail",

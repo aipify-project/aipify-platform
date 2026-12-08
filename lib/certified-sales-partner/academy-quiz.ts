@@ -16,10 +16,13 @@ export type CspExamResult = {
  * Scores an exam against the answer key. `total` is the number of keyed questions;
  * unanswered questions count as wrong, unknown question ids are ignored, and the
  * last answer per question wins. An empty key never passes.
+ *
+ * @param passScorePct optional product threshold (default CSP_CERTIFICATION_PASS_SCORE = 80).
  */
 export function scoreExam(
   answers: readonly CspExamAnswer[],
   answerKey: Record<string, string>,
+  passScorePct: number = CSP_CERTIFICATION_PASS_SCORE,
 ): CspExamResult {
   const keyed = Object.keys(answerKey);
   const total = keyed.length;
@@ -37,8 +40,10 @@ export function scoreExam(
     if (latest.get(questionId) === answerKey[questionId]) correct += 1;
   }
 
+  const threshold =
+    typeof passScorePct === "number" && Number.isFinite(passScorePct) ? passScorePct : CSP_CERTIFICATION_PASS_SCORE;
   const scorePct = Math.round((correct / total) * 10000) / 100;
-  return { scorePct, correct, total, passed: scorePct >= CSP_CERTIFICATION_PASS_SCORE };
+  return { scorePct, correct, total, passed: scorePct >= threshold };
 }
 
 export const CSP_KOMPIS_DISABLED_DURING_EXAM = "kompis_disabled_during_exam" as const;

@@ -1,0 +1,44 @@
+AIPIFY_ACADEMY_THREE_CERTIFICATIONS_FINAL_COMPLETION — RESULT
+Agent 5 | 2026-12-08 | PR #953 | branch agent/academy-three-certifications-final-v1
+NO protected SQL applied · NO official banks published · NO certificationLive flip for Bedrift/SP
+
+═══════════════════════════════════════════════════════════════════════════════
+FINAL REPORT (verified)
+═══════════════════════════════════════════════════════════════════════════════
+
+WEB_REGRESSION_PASS=true
+BEDRIFT_BANK_READY=true
+SALES_PARTNER_BANK_READY=true
+TRAINING_COMPLETE=true
+EXAM_ENGINE_OPERATIONAL=true
+CERTIFICATE_PDF_READY=true
+PUBLIC_VERIFICATION_READY=true
+SELLER_SIGNATURE_INTEGRATED=true
+PRODUCT_ELIGIBILITY_INTEGRATED=true
+ACADEMY_ADMIN_READY=partial
+ALL_LOCALES_READY=true
+CORE_SQL_APPLIED=false
+BANKS_PUBLISHED=false
+CODE_LIVE=false
+OUTSTANDING_OWNER_APPROVALS=YES_SQL_STAGING_CSP_ACADEMY_PRODUCT_COURSES_V1;YES_SQL_PRODUCTION_CSP_ACADEMY_PRODUCT_COURSES_V1;YES_PUBLISH_OFFICIAL_QUESTION_BANKS;YES_ACTIVATE_CERTIFICATION_LIVE
+OVERALL_COMPLETE=false
+
+Notes:
+- WEB_REGRESSION_PASS: exam-selection + three-certifications contracts preserve 25-bank / 15-exam / 80% Web rotation.
+- Banks: 20+20 draft MCQs × en/no/sv/da/pl/uk/es; server-only keys; certificationLive=false → practice only.
+- Training: 20 Bedrift + 20 Sales Partner lessons aligned to kb_obj_* / sp_obj_*; Web lessons unchanged.
+- Exam engine: shared config (passScorePct, selectionMode, shuffleOptions, retake); option shuffle by stable option id.
+- Certificates: single PDF engine; product_key download; public verify routes retained.
+- Signature: multi-product badges from Core certification rows.
+- Eligibility: evaluateAcademySalesEligibility + copy-link certificationHref (no duplicate entitlement engine).
+- Academy Admin: Platform Academy Studio + sellers academy surfaces exist; CSP question-bank CMS for Bedrift/SP still Core-publish gated (partial).
+- YES pack: docs/platform/AIPIFY_ACADEMY_THREE_CERTIFICATIONS_FINAL_COMPLETION_YES_PACK.text
+  SHA256 SQL a5a58d2efe95dc09fa441d84ec1812934c3147cd341910ef3cae338ac4091b60
+  SHA256 rollback 0d8e9574f52024d9738815a1b3303f56b081abd5b8ebb3d3e1940737b2c03542
+
+Focused tests (this completion pass): 34 pass / 0 fail
+  three-certifications.contract.test.ts
+  exam-selection.test.ts
+  answer-key-access.contract.test.ts
+  certificate.test.ts
+  exam-persistence.test.ts

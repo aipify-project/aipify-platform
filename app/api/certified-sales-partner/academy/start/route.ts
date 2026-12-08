@@ -2,11 +2,9 @@ import { NextResponse } from "next/server";
 import {
   assertKompisBlockedDuringExam,
   buildPublicExamQuestions,
-  CSP_EXAM_QUESTION_COUNT,
-  CSP_KOMPIS_WEB_COURSE_KEY,
-  KOMPIS_WEB_QUESTION_BANK,
-  KOMPIS_WEB_QUESTION_IDS,
-  selectExamVariant,
+  resolveAcademyExamMode,
+  resolveAcademyProduct,
+  selectExamVariantForProduct,
 } from "@/lib/certified-sales-partner";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -37,12 +35,20 @@ export async function POST(request: Request) {
       product_key?: unknown;
       locale?: unknown;
       attempt_index?: unknown;
+      mode?: unknown;
     };
 
-    const productKey = typeof body.product_key === "string" && body.product_key ? body.product_key : DEFAULT_PRODUCT_KEY;
-    if (productKey !== DEFAULT_PRODUCT_KEY) {
+    const productKey =
+      typeof body.product_key === "string" && body.product_key ? body.product_key : DEFAULT_PRODUCT_KEY;
+    const product = resolveAcademyProduct(productKey);
+    if (!product) {
       return NextResponse.json({ error: "product_exam_not_available" }, { status: 400 });
     }
+
+    const examMode = resolveAcademyExamMode(
+      product.config,
+      typeof body.mode === "string" ? body.mode : undefined,
+    );
 
     const attemptIndex = body.attempt_index === undefined ? 0 : body.attempt_index;
     if (
@@ -52,6 +58,15 @@ export async function POST(request: Request) {
       attemptIndex > MAX_ATTEMPT_INDEX
     ) {
       return NextResponse.json({ error: "invalid_attempt_index" }, { status: 400 });
+    }
+
+    const maxAttempts = product.config.retake.maxAttempts;
+    if (
+      examMode === "certification" &&
+      typeof maxAttempts === "number" &&
+      attemptIndex >= maxAttempts
+    ) {
+      return NextResponse.json({ error: "max_attempts_exceeded" }, { status: 400 });
     }
 
     let locale: Locale = DEFAULT_LOCALE;
@@ -64,17 +79,32 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "invalid_locale" }, { status: 400 });
     }
 
-    const variant = selectExamVariant(attemptIndex, KOMPIS_WEB_QUESTION_IDS);
-    const questions = buildPublicExamQuestions(variant.questionIds, KOMPIS_WEB_QUESTION_BANK, locale);
+    const variant = selectExamVariantForProduct(attemptIndex, product.questionIds, {
+      mode: product.config.selectionMode,
+      variantIdPrefix: product.config.variantIdPrefix,
+      questionsPerAttempt: product.config.questionsPerAttempt,
+      minBankSize: product.config.minBankSize,
+    });
+    const shuffleSeed = product.config.shuffleOptions
+      ? `${variant.variantId}:${attemptIndex}:${examMode}`
+      : null;
+    const questions = buildPublicExamQuestions(variant.questionIds, product.bank, locale, {
+      shuffleOptionsSeed: shuffleSeed,
+    });
 
     return NextResponse.json({
-      course_key: CSP_KOMPIS_WEB_COURSE_KEY,
-      product_key: productKey,
+      course_key: product.config.courseKey,
+      product_key: product.productId,
+      mode: examMode,
       variantId: variant.variantId,
       attemptIndex,
       locale,
       questions,
-      total: CSP_EXAM_QUESTION_COUNT,
+      total: product.config.questionsPerAttempt,
+      pass_score_pct: product.config.passScorePct,
+      certification_live: product.config.certificationLive,
+      issues_certificate: examMode === "certification" && product.config.certificationLive,
+      policy_note: product.config.policyNote,
       kompis_help: assertKompisBlockedDuringExam(),
     });
   } catch {

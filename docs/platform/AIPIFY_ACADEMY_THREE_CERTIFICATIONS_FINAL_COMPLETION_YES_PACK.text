@@ -1,0 +1,88 @@
+AIPIFY_ACADEMY_THREE_CERTIFICATIONS_FINAL_COMPLETION — CONSOLIDATED YES PACK
+Agent 5 | 2026-12-08 | PR #953 | branch agent/academy-three-certifications-final-v1
+STATUS: PREPARED — NOT APPLIED — WAITING OWNER YES
+
+═══════════════════════════════════════════════════════════════════════════════
+SCOPE
+═══════════════════════════════════════════════════════════════════════════════
+
+1) Exact Core sales_partner product SQL (unpublished product row)
+2) Unpublished course-row SQL (kompis_bedrift_v1 + sales_partner_v1, published=false, pass_score=80)
+3) Environment + SHA256
+4) Official question-bank publication approval (SEPARATE YES — not in this SQL)
+5) Certification activation approval (SEPARATE YES — flip certificationLive + Core published)
+6) Dependencies + rollback
+
+Does NOT: publish question banks · flip APP certificationLive · revoke certificates · mutate entitlements
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTIFACTS (must be on remote before YES)
+═══════════════════════════════════════════════════════════════════════════════
+
+SQL candidate:
+  docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1.sql
+  SHA256: a5a58d2efe95dc09fa441d84ec1812934c3147cd341910ef3cae338ac4091b60
+
+Rollback / recovery:
+  docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1_rollback.sql
+  SHA256: 0d8e9574f52024d9738815a1b3303f56b081abd5b8ebb3d3e1940737b2c03542
+
+GitHub commit SHA: 4b96e63d215abb593394780c03a436b509e36af0
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/4b96e63d215abb593394780c03a436b509e36af0/docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/4b96e63d215abb593394780c03a436b509e36af0/docs/platform/sql-candidates/csp_academy_sales_partner_product_and_courses_v1_rollback.sql
+
+═══════════════════════════════════════════════════════════════════════════════
+ENVIRONMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+Apply order when YES issued:
+  1. Staging Core first
+  2. Verify unpublished courses + sales_partner product_key exist
+  3. Separate Production YES (do not reuse Staging YES for Production)
+
+Supabase project: Aipify Core (Management API / approved apply path only)
+
+═══════════════════════════════════════════════════════════════════════════════
+SQL INTENT (exact candidate body — see file)
+═══════════════════════════════════════════════════════════════════════════════
+
+- INSERT csp_sales_products (product_key='sales_partner', fixed_commission_amount=0, currency='NOK', published=false) if missing
+- INSERT csp_academy_courses for kompis_bedrift_v1 and sales_partner_v1 with published=false, pass_score=80
+- Does not alter kompis_web_v1 published state
+- on conflict do nothing (idempotent)
+
+═══════════════════════════════════════════════════════════════════════════════
+SEPARATE OWNER APPROVALS STILL REQUIRED
+═══════════════════════════════════════════════════════════════════════════════
+
+A) YES_SQL_STAGING_CSP_ACADEMY_PRODUCT_COURSES_V1 — apply candidate above to Staging
+B) YES_SQL_PRODUCTION_CSP_ACADEMY_PRODUCT_COURSES_V1 — apply to Production after Staging verify
+C) YES_PUBLISH_OFFICIAL_QUESTION_BANKS — Core question rows / publish course.published=true for Bedrift + Sales Partner
+D) YES_ACTIVATE_CERTIFICATION_LIVE — APP exam-config certificationLive=true for Bedrift + Sales Partner after C
+
+Official banks remain draft in APP until C+D. Practice mode continues to score without issuing certificates.
+
+═══════════════════════════════════════════════════════════════════════════════
+DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════════════
+
+- CSP Core tables already exist (csp_sales_products, csp_academy_courses) from prior CSP migrations
+- Agent 1/2 eligibility: evaluateAcademySalesEligibility uses same product keys; no duplicate product catalog
+- Web certification operational path unchanged (15/25 @ 80%)
+
+═══════════════════════════════════════════════════════════════════════════════
+ROLLBACK
+═══════════════════════════════════════════════════════════════════════════════
+
+Prefer: set published=false on kompis_bedrift_v1 / sales_partner_v1 (rollback file)
+Optional hard delete only when no attempts/certifications reference those courses
+Never delete kompis_web_v1 or historical attempts/certificates
+Do not delete sales_partner product row if attribution/links exist
+
+═══════════════════════════════════════════════════════════════════════════════
+OWNER ACTION
+═══════════════════════════════════════════════════════════════════════════════
+
+Reply with the exact YES token(s) for Staging (then Production) to authorize apply.
+Until then: CORE_SQL_APPLIED=false · BANKS_PUBLISHED=false

@@ -521,7 +521,9 @@ export function CertifiedSalesPartnerCertificationsPanel({
   });
 
   const anyPassed = rows.some((row) => row.status === "passed");
-  const kompisPassed = rows.some((row) => row.productKey === "kompis_web" && row.status === "passed");
+  const certifiedProductKeys = rows
+    .filter((row) => row.status === "passed" && typeof row.productKey === "string" && row.productKey.length > 0)
+    .map((row) => row.productKey as string);
   const partnerActive = ["approved", "active", "certified"].includes(portal.overview.partnerStatus ?? "");
   const activeLink = portal.links.find((link) => link.active && link.code);
   const salesLink = activeLink?.code
@@ -578,9 +580,9 @@ export function CertifiedSalesPartnerCertificationsPanel({
                       <td className={TD}>{row.score === null ? "—" : `${row.score}%`}</td>
                       <td className={TD}>{formatDate(row.passedAt, locale)}</td>
                       <td className={TD}>
-                        {passed && row.productKey === "kompis_web" ? (
+                        {passed && row.productKey ? (
                           <a
-                            href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}`}
+                            href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(row.productKey)}`}
                             className="text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
                           >
                             {labels.download}
@@ -608,11 +610,13 @@ export function CertifiedSalesPartnerCertificationsPanel({
           missingRequirements: labels.signatureMissing,
           copied: labels.signatureCopied,
         }}
-        certificationActive={kompisPassed}
+        certificationActive={certifiedProductKeys.length > 0}
         partnerActive={partnerActive}
         partnerName={portal.overview.displayName ?? ""}
         companyName={portal.overview.legalBusinessName ?? portal.overview.displayName ?? ""}
         productLabel={names.kompis_web ?? "Buddy Web"}
+        certifiedProductKeys={certifiedProductKeys}
+        locale={locale}
         salesLink={salesLink}
       />
     </div>

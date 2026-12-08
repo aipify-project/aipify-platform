@@ -80,8 +80,6 @@ type StartPayload = {
   total: number;
 };
 
-const COURSE_PRODUCT_KEY = "kompis_web";
-
 function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
 }
@@ -120,6 +118,7 @@ function ShieldIcon() {
 export function CertifiedSalesPartnerExamPanel({
   labels,
   locale,
+  productKey = "kompis_web",
   autoStart = false,
   compact = false,
   onPhaseChange,
@@ -129,6 +128,8 @@ export function CertifiedSalesPartnerExamPanel({
 }: {
   labels: CspExamLabels;
   locale: string;
+  /** Academy product track — kompis_web (live) · kompis_bedrift / sales_partner (draft until Core publish). */
+  productKey?: "kompis_web" | "kompis_bedrift" | "sales_partner";
   /** Start the first attempt as soon as the panel mounts (right-column exam workspace). */
   autoStart?: boolean;
   /** Slightly denser chrome for the desktop exam column. */
@@ -178,7 +179,7 @@ export function CertifiedSalesPartnerExamPanel({
         const res = await fetch("/api/certified-sales-partner/academy/start", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ product_key: COURSE_PRODUCT_KEY, locale, attempt_index: attemptIndex }),
+          body: JSON.stringify({ product_key: productKey, locale, attempt_index: attemptIndex }),
         });
         const data = (await res.json().catch(() => ({}))) as Partial<StartPayload> & {
           backend_ready?: boolean;
@@ -214,7 +215,7 @@ export function CertifiedSalesPartnerExamPanel({
         setPhase("in_progress");
         try {
           const { trackAcademyStarted } = await import("@/lib/product-analytics/track");
-          trackAcademyStarted(COURSE_PRODUCT_KEY);
+          trackAcademyStarted(productKey);
         } catch {
           // Analytics must never block academy start.
         }
@@ -223,7 +224,7 @@ export function CertifiedSalesPartnerExamPanel({
         setPhase("idle");
       }
     },
-    [alreadyPassed, labels.error, labels.failClosed, locale, passedScore],
+    [alreadyPassed, labels.error, labels.failClosed, locale, passedScore, productKey],
   );
 
   useEffect(() => {
@@ -245,6 +246,7 @@ export function CertifiedSalesPartnerExamPanel({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           course_key: exam.course_key,
+          product_key: productKey,
           variant_id: exam.variantId,
           attempt_index: exam.attemptIndex,
           locale,
@@ -261,7 +263,7 @@ export function CertifiedSalesPartnerExamPanel({
       setPhase("result");
       try {
         const { trackAcademyExamCompleted } = await import("@/lib/product-analytics/track");
-        trackAcademyExamCompleted(data.passed === true, COURSE_PRODUCT_KEY);
+        trackAcademyExamCompleted(data.passed === true, productKey);
       } catch {
         // Analytics must never block exam submit.
       }
