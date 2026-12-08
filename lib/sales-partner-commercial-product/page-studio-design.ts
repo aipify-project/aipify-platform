@@ -4,6 +4,9 @@
  * — no new SQL required for Phase A branding.
  */
 
+import type { PageStudioSectionState } from "./page-studio-sections";
+import { sanitizePageStudioSections } from "./page-studio-sections";
+
 export const PAGE_STUDIO_LOCALE_VERSIONS_KEY = "_studio" as const;
 
 export type PageStudioLogoPlacement = "left" | "center" | "right";
@@ -223,16 +226,33 @@ export function extractPageStudioDesignFromLocaleVersions(
   return sanitizePageStudioDesign(design);
 }
 
+export function extractPageStudioSectionsFromLocaleVersions(
+  localeVersions: unknown,
+): PageStudioSectionState[] {
+  if (!localeVersions || typeof localeVersions !== "object") {
+    return sanitizePageStudioSections(null);
+  }
+  const studio = (localeVersions as Record<string, unknown>)[PAGE_STUDIO_LOCALE_VERSIONS_KEY];
+  if (!studio || typeof studio !== "object") return sanitizePageStudioSections(null);
+  return sanitizePageStudioSections((studio as Record<string, unknown>).sections);
+}
+
 export function embedPageStudioDesignInLocaleVersions(
   localeVersions: Record<string, unknown>,
   design: PageStudioDesignSettings,
+  sections?: unknown,
 ): Record<string, unknown> {
   const sanitized = sanitizePageStudioDesign(design);
+  const layout =
+    sections === undefined
+      ? extractPageStudioSectionsFromLocaleVersions(localeVersions)
+      : sanitizePageStudioSections(sections);
   return {
     ...localeVersions,
     [PAGE_STUDIO_LOCALE_VERSIONS_KEY]: {
       design: sanitized,
-      schema: "page_studio_design_v1",
+      sections: layout,
+      schema: "page_studio_v1",
     },
   };
 }

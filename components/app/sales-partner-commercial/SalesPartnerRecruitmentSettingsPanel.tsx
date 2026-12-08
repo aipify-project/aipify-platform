@@ -36,6 +36,16 @@ import {
   type PageStudioTemplateId,
 } from "@/lib/sales-partner-commercial-product/page-studio-design";
 import {
+  defaultPageStudioSections,
+  isDataBlockedPageStudioSection,
+  isRequiredPageStudioSection,
+  movePageStudioSection,
+  sanitizePageStudioSections,
+  setPageStudioSectionVisible,
+  type PageStudioSectionId,
+  type PageStudioSectionState,
+} from "@/lib/sales-partner-commercial-product/page-studio-sections";
+import {
   RECRUITMENT_PREVIEW_MESSAGE_TYPE,
   writeRecruitmentPreviewToLocalStorage,
 } from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
@@ -96,6 +106,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
   const [publishActivated, setPublishActivated] = useState(false);
   const [capabilitiesLoaded, setCapabilitiesLoaded] = useState(false);
   const [design, setDesign] = useState<PageStudioDesignSettings>(defaultPageStudioDesign);
+  const [sections, setSections] = useState<PageStudioSectionState[]>(defaultPageStudioSections);
   const slugLocked = draft.status === "published" && Boolean(draft.slugCandidate?.trim());
 
   function templateLabel(id: PageStudioTemplateId): string {
@@ -117,6 +128,43 @@ export function SalesPartnerRecruitmentSettingsPanel({
     }
   }
 
+  function sectionLabel(id: PageStudioSectionId): string {
+    switch (id) {
+      case "hero":
+        return labels.pageStudioSectionHero;
+      case "about":
+        return labels.pageStudioSectionAbout;
+      case "benefits":
+        return labels.pageStudioSectionBenefits;
+      case "commissions":
+        return labels.pageStudioSectionCommissions;
+      case "products":
+        return labels.pageStudioSectionProducts;
+      case "howItWorks":
+        return labels.pageStudioSectionHowItWorks;
+      case "channels":
+        return labels.pageStudioSectionChannels;
+      case "registration":
+        return labels.pageStudioSectionRegistration;
+      case "faq":
+        return labels.pageStudioSectionFaq;
+      case "imageText":
+        return labels.pageStudioSectionImageText;
+      case "video":
+        return labels.pageStudioSectionVideo;
+      case "stories":
+        return labels.pageStudioSectionStories;
+      case "cta":
+        return labels.pageStudioSectionCta;
+      case "contact":
+        return labels.pageStudioSectionContact;
+      case "footer":
+        return labels.pageStudioSectionFooter;
+      default:
+        return id;
+    }
+  }
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -133,12 +181,16 @@ export function SalesPartnerRecruitmentSettingsPanel({
           writesActivated?: boolean;
           publishActivated?: boolean;
           pageStudioDesign?: PageStudioDesignSettings;
+          pageStudioSections?: PageStudioSectionState[];
         } | null;
         if (cancelled) return;
         setWritesActivated(Boolean(data?.writesActivated));
         setPublishActivated(Boolean(data?.publishActivated));
         if (data?.pageStudioDesign) {
           setDesign(sanitizePageStudioDesign(data.pageStudioDesign));
+        }
+        if (data?.pageStudioSections) {
+          setSections(sanitizePageStudioSections(data.pageStudioSections));
         }
         setCapabilitiesLoaded(true);
         const base = defaultRecruitmentLandingDraft(
@@ -245,6 +297,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
       logoPath: draft.logoPath,
       destinationWebsiteUrl: draft.destinationWebsiteUrl,
       design,
+      sections,
     };
     // localStorage is shared across tabs (sessionStorage is not — Safari new-tab bug).
     if (!writeRecruitmentPreviewToLocalStorage(model)) {
@@ -291,6 +344,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
         contentLocale,
         localeVersions: nextVersions,
         pageStudioDesign: design,
+        pageStudioSections: sections,
       };
       const res = await fetch("/api/app/sales-partner/recruitment", {
         method: "PATCH",
@@ -707,6 +761,79 @@ export function SalesPartnerRecruitmentSettingsPanel({
         </SettingsSectionCard>
 
         <SettingsSectionCard
+          title={labels.pageStudioSectionsTitle}
+          description={labels.pageStudioSectionsSubtitle}
+          icon={LayoutTemplate}
+        >
+          <ul className="space-y-2">
+            {sections.map((section, index) => {
+              const required = isRequiredPageStudioSection(section.id);
+              const blocked = isDataBlockedPageStudioSection(section.id);
+              return (
+                <li
+                  key={section.id}
+                  className={`flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 ${
+                    section.visible
+                      ? "border-[#16A34A] bg-white"
+                      : "border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40"
+                  }`}
+                >
+                  <span className="min-w-0 flex-1 text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                    {sectionLabel(section.id)}
+                  </span>
+                  {required ? (
+                    <span className="text-xs text-[color:var(--aipify-text-muted)]">
+                      {labels.pageStudioSectionLocked}
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="min-h-9 rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-xs font-medium"
+                      onClick={() =>
+                        setSections((prev) =>
+                          setPageStudioSectionVisible(prev, section.id, !section.visible),
+                        )
+                      }
+                    >
+                      {section.visible
+                        ? labels.pageStudioHideSection
+                        : labels.pageStudioShowSection}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="min-h-9 rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-xs font-medium disabled:opacity-40"
+                    disabled={index === 0}
+                    aria-label={labels.pageStudioMoveUp}
+                    onClick={() =>
+                      setSections((prev) => movePageStudioSection(prev, section.id, -1))
+                    }
+                  >
+                    {labels.pageStudioMoveUp}
+                  </button>
+                  <button
+                    type="button"
+                    className="min-h-9 rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-xs font-medium disabled:opacity-40"
+                    disabled={index === sections.length - 1}
+                    aria-label={labels.pageStudioMoveDown}
+                    onClick={() =>
+                      setSections((prev) => movePageStudioSection(prev, section.id, 1))
+                    }
+                  >
+                    {labels.pageStudioMoveDown}
+                  </button>
+                  {blocked ? (
+                    <p className="w-full text-xs text-[color:var(--aipify-text-muted)]">
+                      {labels.pageStudioSectionBlocked}
+                    </p>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </SettingsSectionCard>
+
+        <SettingsSectionCard
           title={labels.fieldTerms}
           description={labels.recruitmentEditorTitle}
           icon={Globe2}
@@ -847,6 +974,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 logoPath: draft.logoPath,
                 destinationWebsiteUrl: draft.destinationWebsiteUrl,
                 design,
+                sections,
               }}
               labels={{
                 formPreview: labels.recruitmentFormPreview,
@@ -859,6 +987,12 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 privacy: labels.fieldPrivacy,
                 applyName: labels.recruitmentApplyName,
                 applyEmail: labels.recruitmentApplyEmail,
+                howItWorksTitle: labels.pageStudioSectionHowItWorks,
+                howStepApply: labels.pageStudioHowApply,
+                howStepShare: labels.pageStudioHowShare,
+                howStepFollowUp: labels.pageStudioHowFollowUp,
+                contactTitle: labels.pageStudioSectionContact,
+                sectionUnavailable: labels.pageStudioSectionBlocked,
               }}
             />
           </div>

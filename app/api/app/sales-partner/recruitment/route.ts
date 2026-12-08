@@ -18,8 +18,10 @@ import type { RecruitmentLandingCoreRow } from "@/lib/sales-partner-commercial-p
 import {
   embedPageStudioDesignInLocaleVersions,
   extractPageStudioDesignFromLocaleVersions,
+  extractPageStudioSectionsFromLocaleVersions,
   sanitizePageStudioDesign,
 } from "@/lib/sales-partner-commercial-product/page-studio-design";
+import { sanitizePageStudioSections } from "@/lib/sales-partner-commercial-product/page-studio-sections";
 
 function mapCoreLanding(row: RecruitmentLandingCoreRow | null | undefined): RecruitmentLandingDraft {
   const draft = defaultRecruitmentLandingDraft(null);
@@ -87,6 +89,9 @@ export async function GET() {
           pageStudioDesign: extractPageStudioDesignFromLocaleVersions(
             payload.landing.locale_versions,
           ),
+          pageStudioSections: extractPageStudioSectionsFromLocaleVersions(
+            payload.landing.locale_versions,
+          ),
           localeVersions: payload.landing.locale_versions ?? {},
           writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
           publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
@@ -99,6 +104,7 @@ export async function GET() {
         return NextResponse.json({
           landing: defaultRecruitmentLandingDraft(null),
           pageStudioDesign: extractPageStudioDesignFromLocaleVersions({}),
+          pageStudioSections: extractPageStudioSectionsFromLocaleVersions({}),
           writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
           publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
           slugLocked: false,
@@ -142,6 +148,7 @@ export async function GET() {
       landing: draft,
       writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
       publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+      pageStudioSections: extractPageStudioSectionsFromLocaleVersions({}),
       slugLocked: false,
       persisted: false,
       source: "branding_fallback",
@@ -240,9 +247,11 @@ export async function PATCH(request: Request) {
         ? (body.localeVersions as Record<string, unknown>)
         : {};
     const pageStudioDesign = sanitizePageStudioDesign(body.pageStudioDesign);
+    const pageStudioSections = sanitizePageStudioSections(body.pageStudioSections);
     const localeVersions = embedPageStudioDesignInLocaleVersions(
       localeVersionsRaw,
       pageStudioDesign,
+      pageStudioSections,
     );
 
     const { data, error } = await supabase.rpc("upsert_sales_partner_recruitment_landing", {
@@ -301,6 +310,9 @@ export async function PATCH(request: Request) {
       slugLocked,
       landing: mapCoreLanding(payload.landing),
       pageStudioDesign: extractPageStudioDesignFromLocaleVersions(
+        payload.landing?.locale_versions ?? localeVersions,
+      ),
+      pageStudioSections: extractPageStudioSectionsFromLocaleVersions(
         payload.landing?.locale_versions ?? localeVersions,
       ),
     });
