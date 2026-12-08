@@ -11,10 +11,17 @@ import {
 import { stripUnresolvedTemplatePlaceholders } from "@/lib/support-intake/sanitize";
 
 /**
- * Flip to true only after protected SQL YES applies guest token store + RPCs.
- * Until then secure association stays honest 503 / core_not_applied.
+ * Runtime Core readiness for guest-reply token RPCs.
+ * Staging: set SUPPORT_GUEST_REPLY_CORE_APPLIED=true after Staging SQL apply.
+ * Production: remains false until separate Production SQL YES + env activation.
+ * Never compile-time-true globally — Production Core may lag Staging.
  */
-export const SUPPORT_GUEST_REPLY_CORE_APPLIED = false as const;
+function envFlagTrue(name: string): boolean {
+  const value = process.env[name]?.trim().toLowerCase();
+  return value === "1" || value === "true" || value === "yes";
+}
+
+export const SUPPORT_GUEST_REPLY_CORE_APPLIED = envFlagTrue("SUPPORT_GUEST_REPLY_CORE_APPLIED");
 export const SUPPORT_GUEST_REPLY_RPC_LOOKUP = "get_platform_support_guest_reply_session" as const;
 export const SUPPORT_GUEST_REPLY_RPC_SUBMIT = "submit_platform_support_guest_reply" as const;
 export const SUPPORT_GUEST_REPLY_RPC_PERSIST = "persist_platform_support_guest_reply_token" as const;
