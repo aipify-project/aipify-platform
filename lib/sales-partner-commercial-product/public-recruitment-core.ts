@@ -9,6 +9,7 @@ import {
   type PublicRecruitmentPageSnapshot,
   type PublicRecruitmentResolveResult,
 } from "./public-recruitment-page";
+import { sanitizePageStudioDesign } from "./page-studio-design";
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
 
 const PUBLIC_RECRUITMENT_APPLY_COMPILE = false;
@@ -22,6 +23,8 @@ export const PUBLIC_RECRUITMENT_CORE_RPCS = {
   submitApplication: "submit_public_sales_partner_seller_application",
   sqlCandidate:
     "supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql",
+  pageStudioDesignSqlCandidate:
+    "supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_v1.sql",
 } as const;
 
 type CorePagePayload = {
@@ -40,6 +43,7 @@ type CorePagePayload = {
     privacy_url?: string | null;
     logo_path?: string | null;
     commission_summary?: string | null;
+    design?: unknown;
   } | null;
 };
 
@@ -95,6 +99,8 @@ export async function loadPublishedRecruitmentPageFromCore(
         payload.page.commission_summary.trim()
           ? payload.page.commission_summary.trim()
           : null,
+      // Present after Page Studio design SQL YES; sanitize always; default when absent.
+      design: sanitizePageStudioDesign(payload.page.design),
     };
 
     if (!snapshot.headline || !snapshot.intro) {

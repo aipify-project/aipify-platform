@@ -1,0 +1,37 @@
+AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL_YES_PACK_V1
+2026-12-08 | Agent 2 | OWNER APPROVAL REQUIRED — do not apply until exact YES
+
+PURPOSE
+Expose sanitized Page Studio design on public recruitment read RPC so published
+pages match editor preview (hero/CTA colors, logo placement, template id).
+No table DDL. Additive REPLACE of get_public_sales_partner_recruitment_landing only.
+Reads published_snapshot.locale_versions._studio.design only — never drafts.
+
+TARGETS
+- Staging: auedugihkduoaikfusqe
+- Production: qbcqoixhrvhnuwphefvw (separate YES after Staging verify)
+
+CANDIDATES (repo paths + SHA256)
+1. Forward
+   supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_v1.sql
+   SHA256 f689b6b094802f3226b659f8af9c2c71b22af4edfd04ca520ff219d225b53d9a
+2. Rollback / recovery (nondestructive restore of prior public DTO without design)
+   supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_rollback_v1.sql
+   SHA256 187d0a8f29d26ffdd813350bdc599607b5223021123ce6d9d4cbd9e868d892d5
+3. Verify
+   supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_verify_v1.sql
+   SHA256 124805ce83421ff1ee2c918da0c9b79a418f0ae853e3ebb43fe3357389e767c5
+
+EXECUTOR
+Hardened supabase-apply-sql (cc615eff7 / #936) with mandatory --project.
+No Staging Y1–Y9 replay. No email/Stripe/env. No automatic Production apply.
+
+GITHUB
+Fill after push: commit SHA + direct file links.
+
+OWNER YES TOKEN FORMAT (example)
+YES AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL Staging auedugihkduoaikfusqe
+IMMUTABLE_COMMIT=<push SHA>
+FORWARD_SHA256=f689b6b094802f3226b659f8af9c2c71b22af4edfd04ca520ff219d225b53d9a
+ROLLBACK_SHA256=187d0a8f29d26ffdd813350bdc599607b5223021123ce6d9d4cbd9e868d892d5
+VERIFY_SHA256=124805ce83421ff1ee2c918da0c9b79a418f0ae853e3ebb43fe3357389e767c5
