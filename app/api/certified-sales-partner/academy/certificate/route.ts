@@ -4,13 +4,15 @@ import {
   callCspRpc,
   deriveCspCertificateId,
   failClosedJson,
+  isAcademyProductId,
   parsePartnerOverview,
+  type CspAcademyProductId,
 } from "@/lib/certified-sales-partner";
 import { buildCertificatePdfText } from "@/lib/certified-sales-partner/academy/certificate-pdf";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 
-const CERTIFIED_PRODUCT_KEY = "kompis_web";
+const DEFAULT_PRODUCT_KEY: CspAcademyProductId = "kompis_web";
 
 function pdfResponse(bytes: Uint8Array, certificateId: string) {
   return new NextResponse(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }), {
@@ -25,7 +27,7 @@ function pdfResponse(bytes: Uint8Array, certificateId: string) {
 }
 
 /**
- * Certificate download — `GET /api/certified-sales-partner/academy/certificate[?id=&locale=]`.
+ * Certificate download — `GET /api/certified-sales-partner/academy/certificate[?id=&locale=&product_key=]`.
  *
  * LIVE ISSUE requires a Core certification row: the partner's name, product and pass date come from
  * `csp_get_partner_overview` (certifications[].status = 'passed'), never from the client. The
@@ -48,6 +50,9 @@ export async function GET(request: Request) {
     const localeParam = url.searchParams.get("locale");
     const locale =
       localeParam && (LOCALES as readonly string[]).includes(localeParam) ? localeParam : DEFAULT_LOCALE;
+    const productParam = url.searchParams.get("product_key");
+    const productKey: CspAcademyProductId =
+      productParam && isAcademyProductId(productParam) ? productParam : DEFAULT_PRODUCT_KEY;
 
     if (url.searchParams.get("preview") === "1") {
       if (process.env.NODE_ENV === "production") {
@@ -57,7 +62,8 @@ export async function GET(request: Request) {
         fullName: url.searchParams.get("name") ?? "Preview Partner",
         passedAt: new Date(),
         locale,
-        derivationSeed: `preview|${user.id}`,
+        productId: productKey,
+        derivationSeed: `preview|${user.id}|${productKey}`,
       });
       return pdfResponse(await buildCertificatePdfText(meta), meta.certificateId);
     }
@@ -69,13 +75,13 @@ export async function GET(request: Request) {
     }
     const parsed = parsePartnerOverview(overview.data);
     const passed = parsed.certifications.find(
-      (c) => c.productKey === CERTIFIED_PRODUCT_KEY && c.status === "passed" && c.passedAt !== null,
+      (c) => c.productKey === productKey && c.status === "passed" && c.passedAt !== null,
     );
     if (!passed || !passed.passedAt || !parsed.partnerId || !parsed.displayName) {
       return NextResponse.json({ error: "certification_not_passed" }, { status: 403 });
     }
 
-    const certificateId = deriveCspCertificateId(parsed.partnerId, CERTIFIED_PRODUCT_KEY);
+    const certificateId = deriveCspCertificateId(parsed.partnerId, productKey);
     if (requestedId !== null && requestedId !== certificateId) {
       return NextResponse.json({ error: "certificate_not_found" }, { status: 404 });
     }
@@ -85,6 +91,7 @@ export async function GET(request: Request) {
       fullName: parsed.displayName,
       passedAt: passed.passedAt,
       locale,
+      productId: productKey,
       certificateId,
     });
     return pdfResponse(await buildCertificatePdfText(meta), meta.certificateId);

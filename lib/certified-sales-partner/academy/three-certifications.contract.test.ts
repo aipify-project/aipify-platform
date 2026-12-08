@@ -5,11 +5,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { LOCALES } from "@/lib/i18n/config";
 import { scoreExam } from "../academy-quiz";
+import { buildCertifiedSellerBadges } from "../signature-badge";
 import { getAnswerKeyForQuestions } from "./answer-keys";
-import { CSP_ACADEMY_EXAM_CONFIGS } from "./exam-config";
+import { buildCertificateMeta } from "./certificate";
+import { evaluateAcademySalesEligibility } from "./eligibility";
+import { CSP_ACADEMY_EXAM_CONFIGS, resolveAcademyExamMode } from "./exam-config";
+import { KOMPIS_BEDRIFT_LESSONS } from "./kompis-bedrift-lessons";
 import { KOMPIS_BEDRIFT_QUESTION_BANK, KOMPIS_BEDRIFT_QUESTION_IDS } from "./kompis-bedrift-question-bank";
 import { KOMPIS_WEB_QUESTION_IDS } from "./kompis-web-question-bank";
 import { resolveAcademyProduct } from "./product-registry";
+import { SALES_PARTNER_LESSONS } from "./sales-partner-lessons";
 import { SALES_PARTNER_QUESTION_BANK, SALES_PARTNER_QUESTION_IDS } from "./sales-partner-question-bank";
 import {
   buildPublicExamQuestions,
@@ -110,4 +115,76 @@ test("product registry resolves three tracks", () => {
   assert.equal(resolveAcademyProduct("kompis_bedrift")?.config.courseKey, "kompis_bedrift_v1");
   assert.equal(resolveAcademyProduct("sales_partner")?.config.courseKey, "sales_partner_v1");
   assert.equal(resolveAcademyProduct("unknown"), null);
+});
+
+test("draft courses force practice mode (no official certificates)", () => {
+  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.kompis_web, "certification"), "certification");
+  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.kompis_bedrift, "certification"), "practice");
+  assert.equal(resolveAcademyExamMode(CSP_ACADEMY_EXAM_CONFIGS.sales_partner, "certification"), "practice");
+});
+
+test("option shuffle is deterministic and keeps option ids", () => {
+  const ids = selectExamVariantForProduct(0, KOMPIS_BEDRIFT_QUESTION_IDS, {
+    mode: "all_questions_v1",
+    variantIdPrefix: "kb_exam",
+    questionsPerAttempt: 20,
+    minBankSize: 20,
+  }).questionIds;
+  const a = buildPublicExamQuestions(ids, KOMPIS_BEDRIFT_QUESTION_BANK, "en", {
+    shuffleOptionsSeed: "seed-a",
+  });
+  const b = buildPublicExamQuestions(ids, KOMPIS_BEDRIFT_QUESTION_BANK, "en", {
+    shuffleOptionsSeed: "seed-a",
+  });
+  const c = buildPublicExamQuestions(ids, KOMPIS_BEDRIFT_QUESTION_BANK, "en", {
+    shuffleOptionsSeed: "seed-b",
+  });
+  assert.deepEqual(a[0].options.map((o) => o.id), b[0].options.map((o) => o.id));
+  assert.equal(new Set(a[0].options.map((o) => o.id)).size, 4);
+  // Different seeds may or may not change order; assert seed-a equals seed-a only.
+  assert.ok(JSON.stringify(a[0].options) === JSON.stringify(b[0].options));
+  void c;
+});
+
+test("multi-product certificate + multi signature badges", () => {
+  const bedrift = buildCertificateMeta({
+    fullName: "Ada Admin",
+    passedAt: "2026-12-08T12:00:00.000Z",
+    locale: "en",
+    productId: "kompis_bedrift",
+    certificateId: "kompis_bedrift-00000000-0000-4000-8000-000000000099",
+  });
+  assert.match(bedrift.productLabel, /Buddy Business/);
+  const badges = buildCertifiedSellerBadges({
+    partnerActive: true,
+    certifiedProductKeys: ["kompis_web", "kompis_bedrift", "sales_partner", "revoked_noise"],
+    locale: "en",
+  });
+  assert.equal(badges.length, 3);
+  assert.ok(badges.every((b) => b.show));
+});
+
+test("eligibility links missing certification to training", () => {
+  const missing = evaluateAcademySalesEligibility({
+    productKey: "kompis_bedrift",
+    certifications: [{ productKey: "kompis_web", status: "passed" }],
+    locale: "en",
+  });
+  assert.equal(missing.eligible, false);
+  assert.equal(missing.reason, "certification_missing");
+  assert.match(missing.certificationHref ?? "", /kompis_bedrift/);
+  const ok = evaluateAcademySalesEligibility({
+    productKey: "kompis_web",
+    certifications: [{ productKey: "kompis_web", status: "passed" }],
+  });
+  assert.equal(ok.eligible, true);
+});
+
+test("draft training lessons exist for Bedrift and Sales Partner", () => {
+  assert.equal(KOMPIS_BEDRIFT_LESSONS.length, 20);
+  assert.equal(SALES_PARTNER_LESSONS.length, 20);
+  assert.equal(KOMPIS_BEDRIFT_LESSONS[0].productId, "kompis_bedrift");
+  assert.equal(SALES_PARTNER_LESSONS[0].productId, "sales_partner");
+  assert.equal(KOMPIS_BEDRIFT_LESSONS[0].id, "kb_obj_01");
+  assert.equal(SALES_PARTNER_LESSONS[19].id, "sp_obj_20");
 });

@@ -5,6 +5,7 @@ import {
   callCspRpc,
   deriveCspCertificateId,
   parsePartnerOverview,
+  resolveAcademyExamMode,
   resolveAcademyProductByCourseKey,
   scoreExam,
   selectExamVariantForProduct,
@@ -55,6 +56,7 @@ export async function POST(request: Request) {
       variant_id?: unknown;
       attempt_index?: unknown;
       locale?: unknown;
+      mode?: unknown;
       answers?: unknown;
       /** Ignored — client scores are never trusted. */
       score_pct?: unknown;
@@ -80,6 +82,11 @@ export async function POST(request: Request) {
     ) {
       return NextResponse.json({ error: "product_course_mismatch" }, { status: 400 });
     }
+
+    const examMode = resolveAcademyExamMode(
+      product.config,
+      typeof body.mode === "string" ? body.mode : undefined,
+    );
 
     const attemptIndex = body.attempt_index === undefined ? 0 : body.attempt_index;
     if (
@@ -133,7 +140,7 @@ export async function POST(request: Request) {
     }
 
     // 2) Always server-score against the full exam (unanswered counts wrong).
-    const scored = scoreExam(answers, answerKey);
+    const scored = scoreExam(answers, answerKey, product.config.passScorePct);
 
     // Pedagogical hint: lessons to revisit — never per-question correct answers.
     const lessonsToReview = Array.from(
@@ -144,15 +151,15 @@ export async function POST(request: Request) {
       ),
     ).sort();
 
-    // 3) Persist via Core only when certification is live AND a published course id resolves.
-    // Draft products (Bedrift / Sales Partner) score in practice mode until owner YES + Core publish.
+    // 3) Persist via Core only for official certification mode on a live published course.
+    // Practice and draft products never claim certification_persisted.
     let persistenceStatus: PersistenceStatus = courseId ? "core_not_ready" : "core_course_unavailable";
     let backendReady = false;
     let certificationPersisted = false;
     let attemptRecorded = false;
     let attemptId: string | null = null;
 
-    if (product.config.certificationLive && courseId) {
+    if (examMode === "certification" && product.config.certificationLive && courseId) {
       const persist = await callCspRpc(supabase, "csp_record_academy_attempt", {
         p_course_id: courseId,
         p_score_pct: scored.scorePct,
@@ -208,6 +215,7 @@ export async function POST(request: Request) {
             fullName: displayName,
             passedAt: new Date(),
             locale,
+            productId: product.productId,
             certificateId: deriveCspCertificateId(parsed.partnerId, product.productId),
           });
         }
@@ -230,6 +238,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       course_key: product.config.courseKey,
       product_key: product.productId,
+      mode: examMode,
       variantId: variant.variantId,
       attemptIndex,
       scored,
@@ -239,6 +248,7 @@ export async function POST(request: Request) {
       total: scored.total,
       pass_score_pct: product.config.passScorePct,
       certification_live: product.config.certificationLive,
+      issues_certificate: certificationPersisted,
       policy_note: product.config.policyNote,
       feedback: {
         outcome: scored.passed ? "passed" : "not_passed",

@@ -142,28 +142,41 @@ export function selectExamVariantForProduct(
   return { variantId, questionIds };
 }
 
+export type BuildPublicExamOptions = {
+  /** When set, option order is deterministically shuffled per question (ids stay stable). */
+  readonly shuffleOptionsSeed?: string | null;
+};
+
 /**
  * Builds the client-facing exam: locale-resolved text only. The result NEVER contains the
  * correct option or any field derived from the answer key. Unknown ids fail closed.
+ * Option ids remain a|b|c|d so server grading stays stable after shuffle.
  */
 export function buildPublicExamQuestions(
   questionIds: readonly string[],
   bank: readonly CspAcademyExamQuestion[],
   locale: string,
+  options: BuildPublicExamOptions = {},
 ): CspPublicExamQuestion[] {
   const byId = new Map(bank.map((question) => [question.id, question] as const));
+  const shuffleSeed = options.shuffleOptionsSeed ?? null;
   return questionIds.map((id) => {
     const source = byId.get(id);
     if (!source) throw new Error(`csp_exam_unknown_question:${id}`);
+    const mapped = source.options.map((option) => ({
+      id: option.id as CspExamOptionId,
+      text: pickLocale(option.text, locale),
+    }));
+    const opts =
+      shuffleSeed && shuffleSeed.length > 0
+        ? deterministicShuffle(mapped, `${shuffleSeed}|opts|${id}`)
+        : mapped;
     return {
       id: source.id,
       difficulty: source.difficulty,
       lessonId: source.lessonId,
       question: pickLocale(source.question, locale),
-      options: source.options.map((option) => ({
-        id: option.id as CspExamOptionId,
-        text: pickLocale(option.text, locale),
-      })),
+      options: opts,
     };
   });
 }

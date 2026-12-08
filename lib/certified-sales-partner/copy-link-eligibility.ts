@@ -12,6 +12,7 @@
  *  4. the partner's certification for that product has passed,
  *  5. the agreement has not been reported as missing by Core.
  */
+import { evaluateAcademySalesEligibility, isAcademyProductId } from "./academy";
 import { resolveCspProductDestination } from "./attribution-policy";
 import { evaluateSalesLinkGates, type CspParsedOverview } from "./partner-overview";
 import { CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
@@ -32,6 +33,8 @@ export type CspCopyLinkEligibility = {
   /** First blocking reason in priority order; `null` when allowed. */
   reason: CspCopyLinkBlockReason | null;
   gates: CspSalesLinkGate;
+  /** Direct training/certification link when certification is missing or revoked. */
+  certificationHref: string | null;
 };
 
 export function evaluateCspCopyLinkEligibility(
@@ -41,6 +44,18 @@ export function evaluateCspCopyLinkEligibility(
   const evaluation = evaluateSalesLinkGates(overview, productKey);
   const catalog = CSP_CATALOG_PRODUCTS.find((p) => p.key === productKey);
 
+  let certificationHref: string | null = null;
+  if (isAcademyProductId(productKey)) {
+    const academy = evaluateAcademySalesEligibility({
+      productKey,
+      certifications: overview.certifications.map((c) => ({
+        productKey: c.productKey ?? "",
+        status: c.status ?? "not_started",
+      })),
+    });
+    certificationHref = academy.certificationHref;
+  }
+
   let reason: CspCopyLinkBlockReason | null = null;
   if (catalog?.future === true || catalog?.sellable === false) reason = "future_product";
   else if (resolveCspProductDestination(productKey) === null) reason = "no_public_page";
@@ -49,5 +64,10 @@ export function evaluateCspCopyLinkEligibility(
   else if (!evaluation.gates.certificationPassed) reason = "not_certified";
   else if (!evaluation.gates.agreementAccepted) reason = "agreement_missing";
 
-  return { allowed: reason === null && evaluation.allowed, reason, gates: evaluation.gates };
+  return {
+    allowed: reason === null && evaluation.allowed,
+    reason,
+    gates: evaluation.gates,
+    certificationHref: reason === "not_certified" ? certificationHref : null,
+  };
 }

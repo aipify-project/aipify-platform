@@ -551,7 +551,12 @@ export function CertifiedSalesPartnerProductCatalogPanel({
                       </p>
                       <p>{labels.noBuy}</p>
                       <Link
-                        href={certPassed ? "/partners/academy/certifications" : "/partners/academy/training"}
+                        href={
+                          certPassed
+                            ? "/partners/academy/certifications"
+                            : eligibility.certificationHref ??
+                              `/partners/academy/training?product=${encodeURIComponent(product.productKey)}`
+                        }
                         className="font-semibold text-[#5538D3]"
                       >
                         {certPassed ? labels.viewCertificate || labels.certPassed : labels.takeTraining}

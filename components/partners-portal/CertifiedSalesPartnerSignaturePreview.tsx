@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   buildCertifiedSellerBadge,
+  buildCertifiedSellerBadges,
   CSP_CERTIFIED_SELLER_BADGE_TEXT,
 } from "@/lib/certified-sales-partner/signature-badge";
 
@@ -40,6 +41,8 @@ export function CertifiedSalesPartnerSignaturePreview({
   partnerName,
   companyName,
   productLabel = "Buddy Web",
+  certifiedProductKeys = null,
+  locale = "en",
   avatarUrl = null,
   salesLink = null,
 }: {
@@ -49,27 +52,42 @@ export function CertifiedSalesPartnerSignaturePreview({
   partnerName: string;
   companyName: string;
   productLabel?: string;
+  /** When set, all valid product certifications appear (same Core records). */
+  certifiedProductKeys?: readonly string[] | null;
+  locale?: string;
   avatarUrl?: string | null;
   salesLink?: string | null;
 }) {
   const [notice, setNotice] = useState<string | null>(null);
-  const badge = buildCertifiedSellerBadge({
-    certificationActive,
-    partnerActive,
-    productLabel,
-  });
-  const canOfferLiveSignature = badge.show && Boolean(salesLink);
+  const badges =
+    certifiedProductKeys && certifiedProductKeys.length > 0
+      ? buildCertifiedSellerBadges({
+          partnerActive,
+          certifiedProductKeys,
+          locale,
+        })
+      : [
+          buildCertifiedSellerBadge({
+            certificationActive,
+            partnerActive,
+            productLabel,
+          }),
+        ].filter((b) => b.show);
+  const primaryBadge = badges[0] ?? null;
+  const canOfferLiveSignature = badges.length > 0 && Boolean(salesLink);
+  const badgeTextBlock = badges.map((b) => b.text || CSP_CERTIFIED_SELLER_BADGE_TEXT).join("\n");
+  const badgeHtmlBlock = badges.map((b) => b.html).filter(Boolean).join("");
 
   const plainText = useMemo(() => {
     const lines = [
       partnerName || "",
-      badge.show ? badge.text || CSP_CERTIFIED_SELLER_BADGE_TEXT : "",
+      ...badgeTextBlock.split("\n").filter(Boolean),
       companyName && companyName !== partnerName ? companyName : "",
       "aipify.ai",
       salesLink || "",
     ].filter(Boolean);
     return lines.join("\n");
-  }, [badge.show, badge.text, companyName, partnerName, salesLink]);
+  }, [badgeTextBlock, companyName, partnerName, salesLink]);
 
   const html = useMemo(() => {
     if (!canOfferLiveSignature) return "";
@@ -84,7 +102,7 @@ export function CertifiedSalesPartnerSignaturePreview({
       (photo ? `<td style="padding-right:14px;vertical-align:top;">${photo}</td>` : "") +
       `<td style="vertical-align:top;">` +
       `<div style="font-weight:700;font-size:15px;">${escapeHtml(partnerName || "")}</div>` +
-      (badge.html ? `<div style="margin-top:6px;">${badge.html}</div>` : "") +
+      (badgeHtmlBlock ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">${badgeHtmlBlock}</div>` : "") +
       (companyName && companyName !== partnerName
         ? `<div style="margin-top:6px;color:#64748B;">${escapeHtml(companyName)}</div>`
         : "") +
@@ -95,7 +113,7 @@ export function CertifiedSalesPartnerSignaturePreview({
         : "") +
       `</td></tr></table>`
     );
-  }, [avatarUrl, badge.html, canOfferLiveSignature, companyName, partnerName, salesLink]);
+  }, [avatarUrl, badgeHtmlBlock, canOfferLiveSignature, companyName, partnerName, salesLink]);
 
   async function copy(value: string, okLabel: string) {
     try {
@@ -137,8 +155,14 @@ export function CertifiedSalesPartnerSignaturePreview({
           )}
           <div className="min-w-0 flex-1">
             <p className="font-semibold">{partnerName || "—"}</p>
-            {badge.show ? (
-              <p className="mt-1 font-semibold text-[#167A53]">{badge.text || CSP_CERTIFIED_SELLER_BADGE_TEXT}</p>
+            {badges.length > 0 ? (
+              <div className="mt-1 space-y-1">
+                {badges.map((b) => (
+                  <p key={b.text} className="font-semibold text-[#167A53]">
+                    {b.text || primaryBadge?.text || CSP_CERTIFIED_SELLER_BADGE_TEXT}
+                  </p>
+                ))}
+              </div>
             ) : (
               <p className="mt-1 text-[color:var(--aipify-text-secondary)]">{labels.badgeInactive}</p>
             )}

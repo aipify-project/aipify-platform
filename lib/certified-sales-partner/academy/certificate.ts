@@ -8,7 +8,14 @@
  */
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
+import {
+  academyCertificateTitle,
+  academyProductDisplayName,
+  isAcademyProductId,
+} from "./product-labels";
+import type { CspAcademyProductId } from "./types";
 
+/** @deprecated Prefer academyCertificateTitle(productId, locale) — kept for Web regression. */
 export const CSP_CERTIFICATE_PRODUCT_LABEL = "Certified Aipify Sales Partner – Buddy Web" as const;
 export const CSP_CERTIFICATE_VERIFY_PATH_PREFIX = "/partners/academy/verify/" as const;
 
@@ -30,7 +37,9 @@ export type CspCertificateIssuerSource = {
 
 export type CspCertificateMeta = {
   fullName: string;
-  productLabel: typeof CSP_CERTIFICATE_PRODUCT_LABEL;
+  productId: CspAcademyProductId;
+  productLabel: string;
+  productName: string;
   certificateId: string;
   /** ISO 8601 (UTC). */
   passedAt: string;
@@ -45,6 +54,8 @@ export type CspCertificateInput = {
   fullName: string;
   passedAt: string | Date;
   locale?: string;
+  /** Academy product track — defaults to kompis_web for legacy callers. */
+  productId?: CspAcademyProductId | string;
   /** Preferred: a server-generated UUID. When omitted, an id is derived deterministically (see below). */
   certificateId?: string;
   /** Extra entropy for derived ids (e.g. partner id + attempt id). Never shown to users. */
@@ -141,16 +152,22 @@ export function buildCertificateMeta(
   const passedAt = passed.toISOString();
 
   const locale = normaliseLocale(input.locale);
+  const productId: CspAcademyProductId =
+    typeof input.productId === "string" && isAcademyProductId(input.productId)
+      ? input.productId
+      : "kompis_web";
 
   const certificateId =
     input.certificateId !== undefined
       ? input.certificateId
-      : deriveCertificateId([fullName, passedAt, locale, input.derivationSeed ?? ""].join("|"));
+      : deriveCertificateId([fullName, passedAt, locale, productId, input.derivationSeed ?? ""].join("|"));
   if (!CERTIFICATE_ID_PATTERN.test(certificateId)) throw new Error(CSP_CERTIFICATE_BLOCKED.invalidCertificateId);
 
   return {
     fullName,
-    productLabel: CSP_CERTIFICATE_PRODUCT_LABEL,
+    productId,
+    productLabel: academyCertificateTitle(productId, locale),
+    productName: academyProductDisplayName(productId, locale),
     certificateId,
     passedAt,
     issuer,
@@ -178,7 +195,11 @@ export type CertificatePdfCopy = {
   certifiedSeal: string;
 };
 
-export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
+export function certificatePdfCopy(
+  locale: Locale,
+  productId: CspAcademyProductId = "kompis_web",
+): CertificatePdfCopy {
+  const productName = academyProductDisplayName(productId, locale);
   switch (locale) {
     case "no":
       return {
@@ -186,7 +207,7 @@ export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
         partnerTitle: "Certified Aipify Sales Partner",
         certifiesThat: "Dette bekrefter at",
         completedAssessment: "har bestått godkjent produktsertifisering for",
-        productName: "Kompis Web",
+        productName,
         certificateId: "Sertifikat-ID",
         datePassed: "Dato",
         issuedBy: "Utstedt av",
@@ -200,7 +221,7 @@ export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
         partnerTitle: "Certified Aipify Sales Partner",
         certifiesThat: "Detta intygar att",
         completedAssessment: "har klarat godkänd produktcertifiering för",
-        productName: "Kompis Web",
+        productName,
         certificateId: "Certifikat-ID",
         datePassed: "Datum",
         issuedBy: "Utfärdat av",
@@ -214,7 +235,7 @@ export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
         partnerTitle: "Certified Aipify Sales Partner",
         certifiesThat: "Dette bekræfter, at",
         completedAssessment: "har bestået godkendt produktcertificering for",
-        productName: "Kompis Web",
+        productName,
         certificateId: "Certifikat-ID",
         datePassed: "Dato",
         issuedBy: "Udstedt af",
@@ -228,7 +249,7 @@ export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
         partnerTitle: "Certified Aipify Sales Partner",
         certifiesThat: "Niniejszym potwierdza się, że",
         completedAssessment: "pomyślnie ukończył(a) certyfikację produktu",
-        productName: "Buddy Web",
+        productName,
         certificateId: "ID certyfikatu",
         datePassed: "Data",
         issuedBy: "Wystawca",
@@ -242,7 +263,7 @@ export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
         partnerTitle: "Certified Aipify Sales Partner",
         certifiesThat: "Цим підтверджується, що",
         completedAssessment: "успішно пройшов(ла) сертифікацію продукту",
-        productName: "Buddy Web",
+        productName,
         certificateId: "ID сертифіката",
         datePassed: "Дата",
         issuedBy: "Видавець",
@@ -256,7 +277,7 @@ export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
         partnerTitle: "Certified Aipify Sales Partner",
         certifiesThat: "Se certifica que",
         completedAssessment: "ha completado con éxito la certificación de producto de",
-        productName: "Buddy Web",
+        productName,
         certificateId: "ID del certificado",
         datePassed: "Fecha",
         issuedBy: "Emitido por",
@@ -270,7 +291,7 @@ export function certificatePdfCopy(locale: Locale): CertificatePdfCopy {
         partnerTitle: "Certified Aipify Sales Partner",
         certifiesThat: "This certifies that",
         completedAssessment: "has successfully completed the product certification assessment for",
-        productName: "Buddy Web",
+        productName,
         certificateId: "Certificate ID",
         datePassed: "Date passed",
         issuedBy: "Issued by",

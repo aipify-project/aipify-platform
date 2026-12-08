@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   assertKompisBlockedDuringExam,
   buildPublicExamQuestions,
+  resolveAcademyExamMode,
   resolveAcademyProduct,
   selectExamVariantForProduct,
 } from "@/lib/certified-sales-partner";
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
       product_key?: unknown;
       locale?: unknown;
       attempt_index?: unknown;
+      mode?: unknown;
     };
 
     const productKey =
@@ -43,6 +45,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "product_exam_not_available" }, { status: 400 });
     }
 
+    const examMode = resolveAcademyExamMode(
+      product.config,
+      typeof body.mode === "string" ? body.mode : undefined,
+    );
+
     const attemptIndex = body.attempt_index === undefined ? 0 : body.attempt_index;
     if (
       typeof attemptIndex !== "number" ||
@@ -51,6 +58,15 @@ export async function POST(request: Request) {
       attemptIndex > MAX_ATTEMPT_INDEX
     ) {
       return NextResponse.json({ error: "invalid_attempt_index" }, { status: 400 });
+    }
+
+    const maxAttempts = product.config.retake.maxAttempts;
+    if (
+      examMode === "certification" &&
+      typeof maxAttempts === "number" &&
+      attemptIndex >= maxAttempts
+    ) {
+      return NextResponse.json({ error: "max_attempts_exceeded" }, { status: 400 });
     }
 
     let locale: Locale = DEFAULT_LOCALE;
@@ -69,17 +85,25 @@ export async function POST(request: Request) {
       questionsPerAttempt: product.config.questionsPerAttempt,
       minBankSize: product.config.minBankSize,
     });
-    const questions = buildPublicExamQuestions(variant.questionIds, product.bank, locale);
+    const shuffleSeed = product.config.shuffleOptions
+      ? `${variant.variantId}:${attemptIndex}:${examMode}`
+      : null;
+    const questions = buildPublicExamQuestions(variant.questionIds, product.bank, locale, {
+      shuffleOptionsSeed: shuffleSeed,
+    });
 
     return NextResponse.json({
       course_key: product.config.courseKey,
       product_key: product.productId,
+      mode: examMode,
       variantId: variant.variantId,
       attemptIndex,
       locale,
       questions,
       total: product.config.questionsPerAttempt,
+      pass_score_pct: product.config.passScorePct,
       certification_live: product.config.certificationLive,
+      issues_certificate: examMode === "certification" && product.config.certificationLive,
       policy_note: product.config.policyNote,
       kompis_help: assertKompisBlockedDuringExam(),
     });
