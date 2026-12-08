@@ -581,6 +581,32 @@ export type SalesPartnerCommercialLabels = {
   pageStudioTemplateNordic: string;
   pageStudioTemplateCommerce: string;
   pageStudioTemplateCreative: string;
+  pageStudioSectionsTitle: string;
+  pageStudioSectionsSubtitle: string;
+  pageStudioMoveUp: string;
+  pageStudioMoveDown: string;
+  pageStudioShowSection: string;
+  pageStudioHideSection: string;
+  pageStudioSectionLocked: string;
+  pageStudioSectionBlocked: string;
+  pageStudioHowApply: string;
+  pageStudioHowShare: string;
+  pageStudioHowFollowUp: string;
+  pageStudioSectionHero: string;
+  pageStudioSectionAbout: string;
+  pageStudioSectionBenefits: string;
+  pageStudioSectionCommissions: string;
+  pageStudioSectionProducts: string;
+  pageStudioSectionHowItWorks: string;
+  pageStudioSectionChannels: string;
+  pageStudioSectionRegistration: string;
+  pageStudioSectionFaq: string;
+  pageStudioSectionImageText: string;
+  pageStudioSectionVideo: string;
+  pageStudioSectionStories: string;
+  pageStudioSectionCta: string;
+  pageStudioSectionContact: string;
+  pageStudioSectionFooter: string;
   recruitmentStatusDraft: string;
   recruitmentStatusPublished: string;
   recruitmentFixedHeroNote: string;
@@ -1455,6 +1481,32 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     pageStudioTemplateNordic: t(`${NS}.recruitment.pageStudioTemplateNordic`),
     pageStudioTemplateCommerce: t(`${NS}.recruitment.pageStudioTemplateCommerce`),
     pageStudioTemplateCreative: t(`${NS}.recruitment.pageStudioTemplateCreative`),
+    pageStudioSectionsTitle: t(`${NS}.recruitment.pageStudioSectionsTitle`),
+    pageStudioSectionsSubtitle: t(`${NS}.recruitment.pageStudioSectionsSubtitle`),
+    pageStudioMoveUp: t(`${NS}.recruitment.pageStudioMoveUp`),
+    pageStudioMoveDown: t(`${NS}.recruitment.pageStudioMoveDown`),
+    pageStudioShowSection: t(`${NS}.recruitment.pageStudioShowSection`),
+    pageStudioHideSection: t(`${NS}.recruitment.pageStudioHideSection`),
+    pageStudioSectionLocked: t(`${NS}.recruitment.pageStudioSectionLocked`),
+    pageStudioSectionBlocked: t(`${NS}.recruitment.pageStudioSectionBlocked`),
+    pageStudioHowApply: t(`${NS}.recruitment.pageStudioHowApply`),
+    pageStudioHowShare: t(`${NS}.recruitment.pageStudioHowShare`),
+    pageStudioHowFollowUp: t(`${NS}.recruitment.pageStudioHowFollowUp`),
+    pageStudioSectionHero: t(`${NS}.recruitment.pageStudioSectionHero`),
+    pageStudioSectionAbout: t(`${NS}.recruitment.pageStudioSectionAbout`),
+    pageStudioSectionBenefits: t(`${NS}.recruitment.pageStudioSectionBenefits`),
+    pageStudioSectionCommissions: t(`${NS}.recruitment.pageStudioSectionCommissions`),
+    pageStudioSectionProducts: t(`${NS}.recruitment.pageStudioSectionProducts`),
+    pageStudioSectionHowItWorks: t(`${NS}.recruitment.pageStudioSectionHowItWorks`),
+    pageStudioSectionChannels: t(`${NS}.recruitment.pageStudioSectionChannels`),
+    pageStudioSectionRegistration: t(`${NS}.recruitment.pageStudioSectionRegistration`),
+    pageStudioSectionFaq: t(`${NS}.recruitment.pageStudioSectionFaq`),
+    pageStudioSectionImageText: t(`${NS}.recruitment.pageStudioSectionImageText`),
+    pageStudioSectionVideo: t(`${NS}.recruitment.pageStudioSectionVideo`),
+    pageStudioSectionStories: t(`${NS}.recruitment.pageStudioSectionStories`),
+    pageStudioSectionCta: t(`${NS}.recruitment.pageStudioSectionCta`),
+    pageStudioSectionContact: t(`${NS}.recruitment.pageStudioSectionContact`),
+    pageStudioSectionFooter: t(`${NS}.recruitment.pageStudioSectionFooter`),
     recruitmentFormSubmit: t(`${NS}.recruitment.formSubmit`),
     recruitmentFormSubmitDisabled: t(`${NS}.recruitment.formSubmitDisabled`),
     recruitmentBenefitsSectionTitle: t(`${NS}.recruitment.benefitsSectionTitle`),
