@@ -1,0 +1,92 @@
+AGENT 5 – AIPIFY_KOMPIS_BEDRIFT_FINAL_COMPLETION_V1
+Date: 2026-12-08
+Repo: aipify-project/aipify-platform
+Branch: agent/kompis-bedrift-final-completion-v1
+Worktree: /Users/veltrix/Development/aipify-agent5-kompis-bedrift-final-completion-v1
+Baseline: origin/main @ ddd155305 (#948 tip at branch create)
+PR: (to be filled on create)
+Merge SHA / deploy-ID / Production: NOT_CLAIMED
+
+═══════════════════════════════════════════════════════════════════════════════
+EXISTING-FIRST CLASSIFICATION (targeted — not a full repo audit)
+═══════════════════════════════════════════════════════════════════════════════
+
+DASHBOARD ............... EXISTING_WORKING (+ honesty blockers this job)
+EMPLOYEES / TEAM ........ EXISTING_WORKING (role/suspend) · invite prepare INTEGRATION_READY
+INVITE EMAIL ............ BLOCKED (TEAM_INVITE_DELIVERY_CONNECTED=false · Agent 3)
+LICENSES / CAPACITY ..... EXISTING_WORKING (null ≠ 0; dash placeholders removed)
+KNOWLEDGE (EKE) ......... EXISTING_WORKING (embedded admin · public FAQ separated)
+DOCUMENTS ............... EXISTING_WORKING (DocumentManagementPanel · loadError)
+COMPANION / CHAT ........ EXISTING_WORKING (employee_knowledge engine · shared Companion)
+COMMUNICATIONS .......... EXISTING_WORKING (APP portal list RPCs)
+MEETINGS ................ EXISTING_WORKING (actions API prior V4)
+PAYMENT / CHECKOUT ...... BLOCKED (purchaseCtaAllowed=false · Agent 1 Stripe)
+PRODUCT CATALOG ......... EXISTING_WORKING (registry · fail-closed CTA)
+I18N / DESIGN ........... EXISTING_WORKING (+ blockers keys 7 locales)
+ACADEMY ................. DEPENDENCY PR #953 (Bedrift bank draft · not published)
+
+Prior masters reused: V3/V4/V5 RESULT docs — do not rebuild hubs.
+
+═══════════════════════════════════════════════════════════════════════════════
+SECTION STATUS (acceptance A–K)
+═══════════════════════════════════════════════════════════════════════════════
+
+CORE_CONTRACTS .......... PASS (reuse existing RPCs · no parallel engines)
+PAYMENT_ACTIVATION ...... BLOCKED (Agent 1 · purchaseCtaAllowed=false)
+LICENSES ................ PARTIAL (reads work · live purchase→entitlement E2E NOT_RUN)
+INVITATIONS ............. PARTIAL (setup_link prepare · email NOT connected)
+KNOWLEDGE ............... PASS (code path · browser E2E NOT_RUN)
+DOCUMENTS ............... PASS (code path · browser E2E NOT_RUN)
+COMPANION ............... PASS (engine wiring · floating UI = Agent 2 shared job)
+COMMUNICATION ........... PASS (code path)
+MEETINGS ................ PASS (code path)
+I18N .................... PASS (blocker + hub keys en/no/sv/da/pl/uk/es)
+DESIGN .................. PASS (1560 shell · no numeric dash capacity)
+ACADEMY_DEPENDENCY ...... PARTIAL (PR #953 draft banks · BANK_PUBLISHED=false)
+
+A Product/price select ...... BLOCKED (no invent prices · checkout closed)
+B Payment→entitlement ....... BLOCKED / NOT_RUN
+C Invite accept journey ..... PARTIAL (prepare only)
+D Knowledge/docs admin ...... PASS code / NOT_RUN owner QA
+E Employee Kompis ask ....... PASS code / NOT_RUN owner QA
+F Comms/meetings ............ PASS code / NOT_RUN owner QA
+G License admin ............. PASS code / NOT_RUN owner QA
+H Invoice/attribution ....... BLOCKED (Finance/Agent 1–2)
+I Seven languages + layout .. PASS (touched keys)
+J Certification/signature ... DEPENDENCY Academy #953
+K Failure honesty ........... PASS (dashboard blockers · inviteEmailNotSent)
+
+═══════════════════════════════════════════════════════════════════════════════
+THIS JOB DELTA
+═══════════════════════════════════════════════════════════════════════════════
+
+- lib/commercial-packages/bedrift-commercial-blockers.ts — honest checkout/invite/license blockers
+- Dashboard shows blockers; capacity formatting never uses "—" for unverified counts
+- i18n blockersTitle + blocker* keys in portalStructure (7 locales)
+- Contract test bedrift-commercial-blockers.test.ts
+- No SQL · no Stripe · no invite delivery flip · no protected Production writes
+
+═══════════════════════════════════════════════════════════════════════════════
+GATES (true values)
+═══════════════════════════════════════════════════════════════════════════════
+
+SQL_APPLIED ............. false
+STRIPE_CHANGED .......... false
+PROTECTED_WRITES ........ false
+OWNER_QA ................ NOT_RUN
+LIVE .................... false (not claimed)
+COMMERCIAL_READY ........ false
+OVERALL_COMPLETE ........ false
+
+═══════════════════════════════════════════════════════════════════════════════
+REMAINING OWNER / AGENT PACKS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Agent 1: Stripe price map + purchaseCtaAllowed / payment→entitlement for kompis_bedrift
+2. Agent 3: TEAM_INVITE_DELIVERY_CONNECTED YES + email template + transport
+3. Owner YES: team member status SQL + appearance snapshot (prior SHA packs still valid)
+4. Owner YES: Staging fixture sessions for Bedrift E2E
+5. Academy #953: owner policy on 20/20 + Core publish for Bedrift course
+6. Agent 2: floating Kompis shared APP component (Sales Partner complete experience job)
+
+END — COMMERCIAL_READY and OVERALL_COMPLETE remain false until A–C commercial path verified.

@@ -8841,7 +8841,14 @@
         "nextCommsBody": "Read or draft internal announcements for your organization.",
         "nextMeetings": "Review meetings",
         "nextMeetingsBody": "Open internal meetings recorded for this organization.",
-        "activityDocumentsPending": "{count} documents pending review"
+        "activityDocumentsPending": "{count} documents pending review",
+        "blockersTitle": "What still blocks commercial readiness",
+        "blockerCheckoutTitle": "In-app purchase is closed",
+        "blockerCheckoutBody": "Checkout stays fail-closed until Finance confirms Stripe price mapping and payment activation. Viewing Buddy Business does not grant a license.",
+        "blockerInviteTitle": "Employee invite email is not connected",
+        "blockerInviteBody": "Invitations can prepare a setup link, but outbound email is off until transport is approved. Aipify will not claim that an invite email was sent.",
+        "blockerLicenseTitle": "Buddy Business is not licensed here",
+        "blockerLicenseBody": "Open subscription for plan details. Access is never granted from a checkout redirect alone."
       },
       "account": {
         "overviewTitle": "Account center",

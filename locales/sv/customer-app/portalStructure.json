@@ -8922,7 +8922,14 @@
         "nextCommsBody": "Läs eller skapa interna meddelanden för organisationen.",
         "nextMeetings": "Granska möten",
         "nextMeetingsBody": "Öppna interna möten registrerade för organisationen.",
-        "activityDocumentsPending": "{count} dokument väntar på granskning"
+        "activityDocumentsPending": "{count} dokument väntar på granskning",
+        "blockersTitle": "Vad som fortfarande blockerar kommersiell beredskap",
+        "blockerCheckoutTitle": "Köp i appen är stängt",
+        "blockerCheckoutBody": "Checkout förblir stängd tills Finance bekräftar Stripe-prismappning och betalningsaktivering. Att visa Kompis Bedrift ger ingen licens.",
+        "blockerInviteTitle": "E-post för medarbetarinvitation är inte ansluten",
+        "blockerInviteBody": "Inbjudningar kan förbereda en installationslänk, men utgående e-post är av tills transporten är godkänd. Aipify påstår inte att inbjudningsmail skickats.",
+        "blockerLicenseTitle": "Kompis Bedrift är inte licensierad här",
+        "blockerLicenseBody": "Öppna prenumeration för plandetaljer. Åtkomst ges aldrig enbart från en checkout-redirect."
       },
       "account": {
         "overviewTitle": "Kontocenter",

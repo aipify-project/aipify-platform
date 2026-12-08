@@ -7561,7 +7561,14 @@
         "nextCommsBody": "Lea o redacte anuncios internos de la organización.",
         "nextMeetings": "Revisar reuniones",
         "nextMeetingsBody": "Abra reuniones internas registradas para la organización.",
-        "activityDocumentsPending": "{count} documentos pendientes de revisión"
+        "activityDocumentsPending": "{count} documentos pendientes de revisión",
+        "blockersTitle": "Qué sigue bloqueando la preparación comercial",
+        "blockerCheckoutTitle": "La compra en la app está cerrada",
+        "blockerCheckoutBody": "El checkout permanece cerrado hasta que Finance confirme el mapeo de precios de Stripe y la activación de pago. Ver Buddy Business no otorga licencia.",
+        "blockerInviteTitle": "El correo de invitación de empleados no está conectado",
+        "blockerInviteBody": "Las invitaciones pueden preparar un enlace de configuración, pero el correo saliente está desactivado hasta aprobar el transporte. Aipify no afirma que se haya enviado el correo de invitación.",
+        "blockerLicenseTitle": "Buddy Business no está licenciado aquí",
+        "blockerLicenseBody": "Abra la suscripción para ver el plan. El acceso nunca se concede solo por una redirección de checkout."
       },
       "account": {
         "overviewTitle": "Centro de cuenta",

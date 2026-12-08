@@ -7856,7 +7856,14 @@
         "nextCommsBody": "Czytaj lub twórz wewnętrzne komunikaty organizacji.",
         "nextMeetings": "Przeglądaj spotkania",
         "nextMeetingsBody": "Otwórz wewnętrzne spotkania zapisane dla organizacji.",
-        "activityDocumentsPending": "{count} dokumentów oczekuje na przegląd"
+        "activityDocumentsPending": "{count} dokumentów oczekuje na przegląd",
+        "blockersTitle": "Co nadal blokuje gotowość komercyjną",
+        "blockerCheckoutTitle": "Zakup w aplikacji jest zamknięty",
+        "blockerCheckoutBody": "Checkout pozostaje zamknięty, dopóki Finance nie potwierdzi mapowania cen Stripe i aktywacji płatności. Podgląd Buddy Business nie przyznaje licencji.",
+        "blockerInviteTitle": "E-mail zaproszenia pracowników nie jest podłączony",
+        "blockerInviteBody": "Zaproszenia mogą przygotować link konfiguracyjny, ale wychodząca poczta jest wyłączona do zatwierdzenia transportu. Aipify nie twierdzi, że e-mail zaproszenia został wysłany.",
+        "blockerLicenseTitle": "Buddy Business nie jest tu licencjonowany",
+        "blockerLicenseBody": "Otwórz subskrypcję, aby zobaczyć szczegóły planu. Dostęp nigdy nie wynika wyłącznie z przekierowania checkout."
       },
       "account": {
         "overviewTitle": "Centrum konta",
