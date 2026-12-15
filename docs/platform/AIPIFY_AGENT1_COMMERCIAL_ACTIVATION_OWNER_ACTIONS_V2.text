@@ -1,0 +1,390 @@
+AIPIFY — AGENT 1 COMMERCIAL ACTIVATION — OWNER ACTIONS V2
+DATE: 2026-12-15
+AGENT: Agent 1
+SQL_APPLIED=false · STRIPE_WRITES=NO · PAID_CHECKOUT=NO · NO_CREDENTIALS_IN_THIS_FILE
+PR: Owner creates manually — do not open a duplicate PR for branch
+  agent1/product-store-stripe-entitlement-e2e-v2 (tip includes commercial-v2 cards)
+
+========================================================================
+0) STRIPE ACCESS — DIAGNOSIS (THIS OPERATOR SHELL)
+========================================================================
+Checked without printing values:
+
+  STRIPE_SECRET_KEY in agent process env ........ ABSENT
+  .env.local / .env.vercel pull file ............ ABSENT
+  vercel CLI token (npx vercel whoami) .......... INVALID
+  vercel env ls Production ...................... NOT ACCESSIBLE (scope/token)
+
+Conclusion: Agent 1 cannot use the existing Production Vercel Stripe configuration
+from this shell. The authorized path still exists — owner must unlock one of the
+three paths below. No credential was exported, logged, or committed.
+
+SUPPORTED PATHS (pick one — preferred order)
+
+PATH A — Prefer existing Production key via owner-side env pull (no chat paste)
+  1. On owner Mac, in the repo worktree:
+       vercel login
+       vercel link   # project aipify-platform (prj_tPgcqwgUAAkGvBy802arVXVYf1fv)
+  2. Pull Production env to a gitignored file only:
+       vercel env pull .env.vercel.production.local --environment=production
+  3. Confirm the file is gitignored (never commit).
+  4. In the same terminal session only:
+       set -a; source .env.vercel.production.local; set +a
+       # Do not echo STRIPE_SECRET_KEY
+  5. Tell Agent 1: "STRIPE_RO_ENV_READY" (no key value).
+  6. Agent 1 runs LIVE RO reconcile against
+       lib/app-commerce/stripe-live-owner-price-manifest-v1.ts
+     and returns a REDACTED proof table only.
+  7. Unset / close the shell; delete or ignore the pulled file when done.
+
+PATH B — Dedicated restricted LIVE read key (recommended for agents)
+  Create in Stripe Dashboard (LIVE mode toggle ON):
+    Developers → API keys → Create secret key / Create restricted key
+    Name: aipify-agent1-live-ro-reconcile-YYYYMMDD
+    Permissions — set ONLY these to Read; all others None:
+      · Products  = Read
+      · Prices    = Read
+    Optional (only if inventory search by list is needed later):
+      · none additional for single-ID retrieve
+    Forbidden on this key: Charges, PaymentIntents, Customers Write,
+      Subscriptions Write, Refunds, Payouts, Webhook endpoints Write.
+  Copy rk_live_… once. Place only in owner shell:
+      export STRIPE_SECRET_KEY='rk_live_…'   # never paste into chat / PR / docs
+  Reply: "STRIPE_RO_ENV_READY"
+  Revoke the key in Dashboard when reconcile is done.
+
+PATH C — Dashboard manual proof (no API key share)
+  For each price_id in the manifest (and Booking/Rental rows below), open LIVE
+  Price → record: price_id · product_id · active · livemode · unit_amount ·
+  currency · type · recurring.interval · tax_behavior
+  Return redacted table to Agent 1. No secret required.
+
+Existing Production sk_live on Vercel (per prior YES packs) is fine for PATH A.
+A separate rk_live is NOT mandatory if PATH A works — it IS preferred for Agent 1.
+
+========================================================================
+1) RECONCILE SCOPE — ALL COMMERCIAL + BOOKING + RENTAL
+========================================================================
+A) Commercial catalog (manifest V1 — 27 rows)
+   File: lib/app-commerce/stripe-live-owner-price-manifest-v1.ts
+   Expected: 27 · Explicit price IDs in repo: 26 · Missing: sales_partner_starter_month=null
+   Families:
+     Sales Partner (Starter/Business/Professional/Enterprise × month/year)
+     Kompis/Buddy Web Standard+Pro (+ extras) × month/year
+     Kompis/Buddy Business packages + extra employee × month/year
+     Design Pack one_time (price_1UkRu5… — must prove type=one_time, recurring=null)
+
+B) Sales Partner Starter month gap
+   Resolve by LIVE inventory match (49900 NOK / month / exclusive) —
+   do NOT invent. Candidate already used in Starter-only bind SQL:
+     price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi
+   Owner must confirm these still match LIVE before YES_PRODUCTION_LIVE_STRIPE_PRICES.
+
+C) Booking + Rental
+   NOT present in STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1 (27 commercial rows).
+   Booking uses Agent 1↔Agent 5 booking-payment-interface
+     (lib/app-commerce/booking-payment-interface.ts) — no sealed LIVE price IDs
+     in Agent 1 commercial manifest.
+   Owner action for Booking/Rental (PATH A/B/C):
+     1. In Stripe LIVE, search Products/Prices for Booking and Rental (or A5
+        published offer keys if already named).
+     2. Send Agent 1 a redacted inventory: product name · price_id · amount ·
+        currency · interval/one_time · active · livemode.
+     3. Agent 1 will add additive manifest rows + bind prep only after that
+        inventory — no guessed price IDs, no duplicate Stripe create.
+   Until inventory exists: Booking/Rental remain OUT OF LIVE BIND SCOPE
+   (honest gap — not claimed verified).
+
+========================================================================
+2) APPROVAL PACKAGES — SEND EACH TOKEN ON ITS OWN LINE
+========================================================================
+Order of operations (do not skip):
+  Finance RLS P0 (optional parallel — no Stripe dependency)
+  → Stripe LIVE RO proofs
+  → YES_PRODUCTION_LIVE_STRIPE_PRICES (bind SQL seal+apply)
+  → YES_PRODUCTION_CHECKOUT_FLAGS
+  → YES_AUTHORIZED_CUSTOMER_ORG
+  → YES_FIRST_ORDINARY_APP_PURCHASE
+  → YES_DESIGN_PACK_CHECKOUT_LIVE (product-scoped; can follow after Design Pack
+     path proven; does not replace catalog bind)
+
+------------------------------------------------------------------------
+TOKEN 1
+YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+------------------------------------------------------------------------
+Status: SEALED YES PACK · SQL_APPLIED=false
+Environment: Production Core ONLY qbcqoixhrvhnuwphefvw
+             Staging auedugihkduoaikfusqe: table absent — do NOT apply Staging
+Feature owner: PLATFORM ADMIN
+Stripe: NO · Financial mutations: NO · Deletes: NO
+
+Prerequisites:
+  - Review sealed candidates at commit bc52f6b9eed4df624f5868af753a1764019d9bab
+  - Confirm SHA256 below match local files (re-verified 2026-12-15)
+
+Full SHA256 (recomputed this session — matches pack):
+  79ab894538d1cbdd049269e2010da12b055331e729da730557f813347d9ab4f1
+    docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1.sql
+  e829e89293a22cd1e34de42dd975df2c6d9531f20ad7a79007df1a53c11739e3
+    docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_rollback.sql
+  55f91300ec551859233b8f7e40caff98faf0592f235e0adcf0b2d392a72cd7cb
+    docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1_verify_readonly.sql
+
+Scope / expected effects:
+  - ENABLE RLS on public.platform_invoice_economic_classifications
+  - Preserve Finance register via security definer RPC
+    get_platform_finance_invoice_register(boolean)
+  - No classification row mutation; no invoice/payment_event/Stripe changes
+  - Clears Security Advisor rls_disabled_in_public for this table
+
+Verification:
+  1. Run verify_readonly SQL (baseline: relrowsecurity false expected pre-apply)
+  2. Apply forward
+  3. Re-run verify_readonly → rls_enabled=true · placeholder row intact
+  4. Smoke /api/platform/billing/finance-invoice-register as platform admin
+
+Rollback / recovery:
+  - Apply rollback SQL (restores prior insecure grant shape — prefer re-apply
+    forward if Advisor reappears)
+  - No DROP TABLE
+
+Pack: docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_YES_PACK.text
+Links (commit tree):
+  https://github.com/aipify-project/aipify-platform/blob/bc52f6b9eed4df624f5868af753a1764019d9bab/docs/platform/sql-candidates/20261208200000_production_platform_invoice_economic_classifications_rls_p0_v1.sql
+
+Exact owner reply when authorizing:
+  YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+
+------------------------------------------------------------------------
+TOKEN 2
+YES_PRODUCTION_LIVE_STRIPE_PRICES
+------------------------------------------------------------------------
+Status: PREP ONLY — full-catalog bind SQL NOT sealed until LIVE RO proofs
+Environment: Production Core qbcqoixhrvhnuwphefvw ONLY
+Stripe writes in Stripe Dashboard: NO (bind Core → existing LIVE prices only)
+Paid checkout: remains CLOSED
+
+Prerequisites (MUST complete first):
+  1. PATH A/B/C Stripe RO access unlocked
+  2. Redacted retrieve proof for all 26 explicit manifest price IDs:
+       livemode=true · active · amount · currency=NOK · interval/one_time ·
+       product_id · tax_behavior where present
+  3. Resolve sales_partner_starter_month (currently null) — confirm or reject
+       candidate price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi
+  4. Reconcile Buddy Web Pro month amount conflict (2500 vs 119900 historical)
+       before bind — do not silent-change catalog amounts to match Stripe
+  5. Booking/Rental: either attach inventory rows OR explicitly defer out of
+       this YES scope in the owner reply
+  6. Do NOT reuse Staging TEST bind SQL / TEST price IDs
+
+Existing Starter-only LIVE bind candidate (narrow — not full catalog):
+  Path: docs/platform/sql-candidates/production_sales_partner_commerce_catalog_live_bind_v1.sql
+  SHA256 (file on branch now): 335130dd5ca5fd7858754e6d20a40a4a5f852cdef5109d12a17ff9aee69619b0
+  Note: V9 pack listed older placeholder hash 5d8e9693… — re-hash after any
+  ID fill; Agent 1 will re-seal SHA256 in YES pack before apply.
+  Related schema chain tokens YES_PROD_SQL_A_SCHEMA_CHAIN / YES_PROD_SQL_B
+  remain prerequisites if Production schema still incomplete (see V9).
+
+Scope when sealed + YES received:
+  - Bind CSP / app_commerce published catalog provider_* columns to verified
+    LIVE price/product IDs for intended variants
+  - Keep purchasable=false / checkout flags closed unless later tokens
+  - Design Pack LIVE price may be mapped; CTA still closed until
+    YES_DESIGN_PACK_CHECKOUT_LIVE
+
+Expected effects:
+  - Core knows LIVE price IDs; checkout still fail-closed
+  - No customer charge; no Stripe product create unless separate create YES
+
+Verification:
+  - Server retrieveStripePriceProof livemode=true for each bound ID
+  - Catalog read shows correct currency/amount/interval; purchase CTAs still closed
+  - No TEST ids in Production rows
+
+Rollback / recovery:
+  - Revert bind SQL / unpublish offers; do not delete audit history
+  - Set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=0 if it was ever opened
+
+Prep: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_PREP.text
+Pack seal: Agent 1 produces forward+rollback+verify+SHA256+YES PACK after RO proofs
+  (protected SQL documentation rule) — then owner sends token.
+
+Exact owner reply when authorizing (after sealed pack + RO proofs):
+  YES_PRODUCTION_LIVE_STRIPE_PRICES
+
+------------------------------------------------------------------------
+TOKEN 3
+YES_PRODUCTION_CHECKOUT_FLAGS
+------------------------------------------------------------------------
+Status: Env flag only — no SQL
+Environment: BOTH Vercel Production projects
+  - aipify-platform (app.aipify.ai)
+  - aipify-platform-iz5z (aipify.ai)
+Never set Preview/TEST checkout flags on Production.
+
+Prerequisites:
+  - YES_PRODUCTION_LIVE_STRIPE_PRICES applied (or owner accepts Starter-only
+    LIVE bind already proven — state which in YES reply)
+  - Webhook signature path Production-ready (STRIPE_WEBHOOK_SECRET present)
+  - STRIPE_SECRET_KEY Production live already on both projects (ops confirm;
+    do not paste)
+
+Owner actions in Vercel Dashboard → each Production project → Environment Variables:
+  Set:
+    AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED = 1
+  Must remain UNSET / not 1 on Production:
+    AIPIFY_APP_COMMERCE_TEST_CHECKOUT
+  Do not change unrelated secrets.
+
+Expected effects:
+  - resolveAppCommerceCheckoutGate production path opens when flag=1
+  - Still gated by org allow-list until YES_AUTHORIZED_CUSTOMER_ORG
+  - No automatic charge by this YES alone
+
+Verification:
+  - Production deploy picks up env (redeploy if required by Vercel)
+  - Gate reason includes production_checkout_owner_yes (code path)
+  - Attempt without allow-listed org still fails closed
+
+Rollback / recovery:
+  - Set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=0 on BOTH Production projects
+  - Redeploy if needed
+
+Exact owner reply:
+  YES_PRODUCTION_CHECKOUT_FLAGS
+
+------------------------------------------------------------------------
+TOKEN 4
+YES_AUTHORIZED_CUSTOMER_ORG
+------------------------------------------------------------------------
+Status: Env gate — single Production organization UUID
+Environment: same both Production Vercel projects
+
+Prerequisites:
+  - YES_PRODUCTION_CHECKOUT_FLAGS set (or set in same owner session after flags)
+  - Owner chooses ONE ordinary Production customer organization UUID
+    (not platform company; not a random fixture)
+
+Owner action:
+  Set on both Production projects:
+    AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID = <uuid>
+  Reply must include the UUID (this is not a Stripe secret).
+
+Expected effects:
+  - Checkout session bind only for that org
+  - All other tenants remain blocked
+
+Verification:
+  - Authorized org can start checkout session create path
+  - Unauthorized org rejected
+
+Rollback / recovery:
+  - Unset or clear AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID
+  - And/or set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=0
+
+Pack ref: docs/platform/AIPIFY_COMMERCIAL_PRODUCTION_OWNER_PURCHASE_YES_PACKAGE_V9.md
+
+Exact owner reply:
+  YES_AUTHORIZED_CUSTOMER_ORG
+  organization_id=<uuid>
+
+------------------------------------------------------------------------
+TOKEN 5
+YES_FIRST_ORDINARY_APP_PURCHASE
+------------------------------------------------------------------------
+Status: Owner-steered real purchase — Agent does NOT pay
+Environment: Production app.aipify.ai · authorized org only
+
+Prerequisites:
+  - Tokens 2–4 complete (LIVE bind + checkout flags + org gate)
+  - Owner Production account with 2FA as configured (no bypass)
+  - Named product for first purchase (default historically: Sales Partner Starter
+    month NOK 49900 ex VAT — confirm amount after RO proof)
+
+Owner actions:
+  1. Sign in on https://app.aipify.ai
+  2. Complete ordinary APP purchase for the approved product
+  3. Do not ask Agent 1 to enter card data
+  4. Provide Agent 1 REDACTED evidence:
+       Stripe payment/invoice id (masked) · entitlement/license row present ·
+       seat/capacity · menu/feature access · no second charge
+
+Expected effects:
+  - Signed webhook → entitlement → permissions → menu (activation order)
+  - Invoice/receipt intent path
+  - Attribution/commission pending rules if seller path
+
+Verification:
+  - livemode payment succeeded once
+  - Exactly one entitlement for purchased rights
+  - Fail-closed cases not granted
+
+Rollback / recovery:
+  - Do not auto-refund; refund only via separate owner YES if needed
+  - Checkout flag=0 to stop further purchases
+  - Keep history; no silent license delete
+
+Exact owner reply before purchase (authorization) OR after with evidence:
+  YES_FIRST_ORDINARY_APP_PURCHASE
+  product=<key> amount_minor=<n> currency=NOK interval=<month|year|one_time>
+
+------------------------------------------------------------------------
+TOKEN 6
+YES_DESIGN_PACK_CHECKOUT_LIVE
+------------------------------------------------------------------------
+Status: Product-scoped open — Staging TEST bind already applied
+  (YES_DESIGN_PACK_STRIPE_BIND 2026-12-06 — do NOT re-approve bind)
+Environment: Production purchase path for design_pack one_time only
+Amount authority: 49900 NOK minor ex VAT · per website installation · one_time
+
+Prerequisites:
+  - Design Pack LIVE price verified (manifest design_pack_one_time)
+  - Prefer YES_PRODUCTION_LIVE_STRIPE_PRICES includes Design Pack mapping
+    OR explicit Design Pack LIVE Core bind proven
+  - Site-scoped entitlement writer ready (or documented deferral)
+  - Checkout flags + org gate if using shared Production checkout
+
+Scope:
+  - Allows purchase CTA / purchasable=true for Design Pack only
+  - Does NOT authorize full catalog checkout for other products
+  - Does NOT authorize YES_PRODUCTION_LIVE_STRIPE_PRICES for all products
+
+Expected effects:
+  - Customer can buy Design Pack once for installation scope
+  - No unintended recurring subscription
+
+Verification:
+  - One-time charge only; no recurring interval on price
+  - Entitlement scoped to installation_id / website — not org-wide unlock
+  - purchasable remains false for unrelated products
+
+Rollback / recovery:
+  - Set Design Pack purchasable=false / remove CTA
+  - Checkout flag=0 if broader risk
+
+Pack refs:
+  docs/platform/AIPIFY_DESIGN_PACK_STRIPE_INVENTORY_AND_BIND_YES_PACK_V4.text
+  docs/platform/AIPIFY_DESIGN_PACK_STRIPE_BIND_RESULT_V1.text
+
+Exact owner reply:
+  YES_DESIGN_PACK_CHECKOUT_LIVE
+
+========================================================================
+3) OWNER CHECKLIST (COPY)
+========================================================================
+[ ] Create PR manually for agent1/product-store-stripe-entitlement-e2e-v2 (no duplicate)
+[ ] Unlock Stripe RO via PATH A (vercel env pull) OR PATH B (rk_live Products+Prices Read)
+    OR PATH C (Dashboard table)
+[ ] Reply: STRIPE_RO_ENV_READY   (or paste redacted PATH C table)
+[ ] Provide Booking/Rental LIVE inventory OR write: BOOKING_RENTAL_DEFER_FROM_THIS_BIND
+[ ] Optionally send: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+[ ] After RO proofs + sealed bind pack: YES_PRODUCTION_LIVE_STRIPE_PRICES
+[ ] YES_PRODUCTION_CHECKOUT_FLAGS
+[ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=
+[ ] YES_FIRST_ORDINARY_APP_PURCHASE + product/amount
+[ ] YES_DESIGN_PACK_CHECKOUT_LIVE when Design Pack path ready
+
+Agent 1 will execute only the exact token received, verify once, and continue.
+No protected step runs without the matching YES line.
+
+END.
