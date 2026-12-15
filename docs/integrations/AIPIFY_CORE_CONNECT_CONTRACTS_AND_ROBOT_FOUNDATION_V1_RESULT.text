@@ -1,0 +1,84 @@
+AIPIFY_CORE_CONNECT_CONTRACTS_AND_ROBOT_FOUNDATION_V1 — RESULT
+Agent 2 — Core / Products / Integrations
+Owner: Aipify Group AS
+Date: 2026-12-15
+
+================================================================================
+BASIS
+================================================================================
+Mapping report: docs/integrations/AIPIFY_CORE_CONNECT_MAPPING_AND_ROBOT_ARCHITECTURE_V1_RESULT.text
+Mapping basis SHA: be3cc00ac (reconciled; no broad re-audit)
+Branch base: origin/main at start of PKG-1
+Owner start-gate amendment: login handled separately — auth not investigated or modified.
+
+================================================================================
+DELIVERED
+================================================================================
+1. Shared provider event envelope — lib/aipify-connect/event-envelope.ts
+   Reuses admitInboxEvent / cicEventDedupeKey / CicInboxEvent (no competing inbox).
+   Tenant derived from authorized CicConnectionRecord only; external tenant claims rejected.
+
+2. Source identity + sync checkpoints — lib/aipify-connect/sync-checkpoint.ts
+   Connection-scoped keys; checkpoint does not advance on failed processing.
+
+3. Robot capability contracts — lib/aipify-connect/robot-capabilities.ts
+   Seven capability labels; shared job contract; lease/retry bounds mirror companion queue
+   constants by reference (companion worker behavior unchanged).
+   CONNECT_ROBOTS_ACTIVATED=false — gateConnectJobExecution always blocks activation.
+
+4. Security contracts — lib/aipify-connect/security.ts
+   Tenant isolation, credential refs only, SSRF HTTPS policy (reuses SSRF helpers),
+   robots policy, imported-content / prompt-injection boundary, retention, consent fail-closed.
+
+5. Persistence fail-closed — lib/aipify-connect/persistence.ts
+   Durable claims blocked until CONNECT_DURABLE_PERSISTENCE_VERIFIED (still false).
+
+6. Downstream requirements — lib/aipify-connect/downstream.ts
+   Shopify/Woo/Universal/Wix/BC/Squarespace/Magento/Knowledge sequencing + blockers.
+   WIX_BILLING_APPROVAL=PENDING (case 3000519850).
+
+7. Additive SQL candidates (NOT APPLIED)
+   docs/platform/sql-candidates/aipify_connect_core_contracts_v1.sql
+   SHA256: 6e43c1575c6bfea854a3ae8d1a64d286cbc0b532f1eeacf8b754272d0298d875
+   Rollback: docs/platform/sql-candidates/aipify_connect_core_contracts_v1_rollback.sql
+   SHA256: e923a630f2f73c609ed81843741efafade063ee0f6578c69618905665ee072b7
+   YES pack: docs/platform/AIPIFY_CONNECT_CORE_CONTRACTS_V1_YES_PACK.text
+
+8. Contract tests — lib/aipify-connect/aipify-connect.contract.test.ts
+   Tenant isolation, dedupe, invalid signature, checkpoint failure/resume, consent,
+   retry bounds, SSRF, durable fail-closed, Wix pending.
+   Evidence: npx tsx --test → 12/12 pass (contract only; not LIVE E2E).
+
+REUSED (not forked)
+- lib/commerce-integration-center/{types,registry,event-inbox,connection-model,attribution-policy,operational-*}
+- lib/app-portal/integrations secret-stream rule / vault RPCs (unchanged)
+- lib/app/companion/chat-queue/worker-config.ts lease/attempt constants (reference only)
+- lib/customer-website-runtime/ssrf.ts
+- Website Kompis / BDE knowledge path (documented reuse; public chain frozen)
+
+NOT DONE (by design)
+- No robot/cron/worker activation
+- No SQL apply
+- No Stripe / checkout / live OAuth
+- No adapter packages PKG-2+
+- No authentication changes
+- Customer-facing Connect activation remains blocked until auth operational (owner note)
+
+================================================================================
+FLAGS
+================================================================================
+CORE_CONTRACTS_SEALED=true
+ROBOT_FOUNDATION_READY=true
+DURABLE_PERSISTENCE_VERIFIED=false
+ROBOTS_ACTIVATED=false
+SQL_APPLIED=false
+STRIPE_CHANGED=false
+WIX_BILLING_APPROVAL=PENDING
+CODE_LIVE=pending_merge_deploy
+OVERALL_COMPLETE=false
+  (contract phase complete; overall Connect readiness requires later packages + SQL YES)
+
+NEXT_RECOMMENDED_JOB=PKG-2 Shopify + WooCommerce Connect LIVE Completion
+  (or owner-sequenced SQL YES for durable stores before Universal webhooks)
+
+BLOCKERS=[Wix 3000519850 billing PENDING; durable SQL not applied; robots not activated; customer activation blocked until authentication operational]
