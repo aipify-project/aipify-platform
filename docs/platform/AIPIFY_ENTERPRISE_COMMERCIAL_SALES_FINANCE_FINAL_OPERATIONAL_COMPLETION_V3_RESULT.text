@@ -103,7 +103,9 @@ REMAINING:
 ========================================================================
 YES pack: docs/platform/AIPIFY_ENTERPRISE_COMMERCIAL_SALES_FINANCE_FINAL_OPERATIONAL_COMPLETION_V3_YES_PACK.text
 Tests: npx tsx lib/app-commerce/commerce-product-activation-policy.test.ts → ok
-Merge: attempt when CI green on branch (ordinary code only)
+Commit: af196b2fd
+PR: https://github.com/aipify-project/aipify-platform/pull/987
+Merge: pending Vercel green (UNSTABLE at seal time — no force merge)
 
 ========================================================================
 EXPLICIT NON-CLAIMS
