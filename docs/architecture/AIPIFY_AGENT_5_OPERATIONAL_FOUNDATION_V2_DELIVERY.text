@@ -1,0 +1,45 @@
+AIPIFY CORE — OPERATIONAL FOUNDATION V2 | AGENT 5 CONSOLIDATED DELIVERY
+2026-12-15 | Aipify Group AS
+
+LANE: Booking / Calendar / Connect (NOT Platform Control Center)
+BASELINE: origin/main @ start of worktree
+BRANCH: agent/operational-foundation-v2-booking-connect-20261215
+
+================================================================================
+ACCEPTANCE
+================================================================================
+[x] Booking Engine lifecycle + availability + DST helpers
+[x] Atomic overlap / capacity protection (fixture boundary) + fail-closed without durable SQL
+[x] Connect PKG-2 Shopify/Woo pipeline reusing CIC/#972 contracts
+[x] A1 booking payment interface integrated (no Stripe writes)
+[x] A2 master registry gates + knowledge handoff (preview contribution only)
+[x] A3 reminder/ops intents disarmed
+[x] F2 fixture PASS (fixture_memory) — RUNTIME_EVIDENCE false
+[x] F3 fixture PASS (fixture_contract) — RUNTIME_EVIDENCE false
+[x] SQL candidate prepared, not applied
+[x] No PCC / inventory UI changes
+[x] No V3, no polling loops, robots off, Wix billing untouched
+
+================================================================================
+SQL CANDIDATE (owner YES required to apply)
+================================================================================
+Forward SHA256:
+  06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+  supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+Rollback SHA256:
+  ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+  supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+SQL_APPLIED=false
+
+================================================================================
+STATUS
+================================================================================
+CODE_COMPLETE: true
+MERGED: (fill after PR)
+DEPLOYMENT: (fill after green merge deploy)
+RUNTIME_EVIDENCE: false
+
+HANDOFF: docs/architecture/AIPIFY_AGENT_5_OPERATIONAL_FOUNDATION_V2_HANDOFF.text
+RESULT:  docs/architecture/AIPIFY_AGENT_5_OPERATIONAL_FOUNDATION_V2_RESULT.text
+
+END.
