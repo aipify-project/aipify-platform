@@ -6,6 +6,8 @@ export * from "./types";
 export * from "./exam-config";
 export * from "./product-registry";
 export * from "./product-labels";
+export * from "./product-presentation";
+export * from "./fill-template";
 export * from "./eligibility";
 export * from "./kompis-web-lessons";
 export * from "./kompis-bedrift-lessons";
