@@ -1,4 +1,15 @@
 AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT
+DATE: 2026-12-15
+AGENT: Agent 1
+MODE: live_readonly
+STRIPE_WRITES=false
+PRODUCTION_CONFIG_CHANGED=false
+DUPLICATE_CREATE=false
+COMMIT: c69fcd3c5
+
+========================================================================
+MACHINE SUMMARY (runner)
+========================================================================
 generatedAt=2026-12-15T16:37:00.165Z
 secretPresent=false secretLiveFormatOk=false
 blocked=true blockReason=secret_missing_in_agent_shell
@@ -6,4 +17,65 @@ commercial=27/27 bookingRental=24/24
 uniquePriceIds=50 overlaps=0
 pass=0 fail=0 missingId=0 retrieveError=0
 stripeWrites=false
----
+
+========================================================================
+VERDICT
+========================================================================
+STATUS: BLOCKED — secret_missing_in_agent_shell
+
+STRIPE_RO_ENV_READY was acknowledged. A restricted LIVE key was created in
+Stripe Dashboard (Products Read + Prices Read). That key is NOT visible to
+this Agent 1 process:
+  - process.env.STRIPE_SECRET_KEY = absent
+  - .env.stripe.ro.local = absent
+  - Vercel CLI cannot env-pull (invalid token)
+
+No LIVE retrieve was performed. No Stripe objects were modified.
+
+Prepared scope (ready to retrieve once key is injected):
+  Commercial V1 ............. 27 rows (26 explicit IDs; sales_partner_starter_month=null)
+  Booking V1 ................ 12 prices (owner registry)
+  Rental V1 ................. 12 prices (owner registry; major NOK → minor ×100)
+  Declared unique price IDs . 50 (Starter month still null)
+  Overlap commercial↔B/R .... none among declared IDs
+
+Runner: scripts/stripe-live-ro-reconcile-v2.mjs
+Manifest: lib/app-commerce/stripe-live-booking-rental-manifest-v1.ts
+
+========================================================================
+EXACT OWNER ACTION TO UNBLOCK (DO NOT PASTE KEY IN CHAT)
+========================================================================
+In Terminal on this worktree:
+
+  cd /Users/veltrix/Development/aipify-unified-support-app-growth-partners-complete-v1-20261127/.worktrees/commercial-readiness-master-v1-agent1-20261206
+
+  printf '%s\n' 'STRIPE_SECRET_KEY=rk_live_YOUR_KEY_HERE' > .env.stripe.ro.local
+  chmod 600 .env.stripe.ro.local
+
+File is covered by .gitignore (.env*). Never commit it.
+
+Then reply in chat (no key value):
+
+  STRIPE_RO_FILE_READY
+
+Agent 1 will run LIVE RO retrieve for all 27 commercial + 24 Booking/Rental
+variants and return the redacted pass/fail matrix plus the next YES pack.
+
+========================================================================
+NEXT ACTIVATION APPROVAL PACKAGE (AFTER SUCCESSFUL RO)
+========================================================================
+Next exact token after RO PASS (+ Starter month resolve + sealed bind SQL):
+
+  YES_PRODUCTION_LIVE_STRIPE_PRICES
+
+Still not authorized by RO alone:
+  YES_PRODUCTION_CHECKOUT_FLAGS
+  YES_AUTHORIZED_CUSTOMER_ORG
+  YES_FIRST_ORDINARY_APP_PURCHASE
+  YES_DESIGN_PACK_CHECKOUT_LIVE
+  YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+
+Owner actions catalog:
+  docs/platform/AIPIFY_AGENT1_COMMERCIAL_ACTIVATION_OWNER_ACTIONS_V2.text
+
+END.
