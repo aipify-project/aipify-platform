@@ -32,6 +32,7 @@ export default async function MarketingLayout({
       <MarketingAnalyticsShell />
       <MarketingNavbar
         appName={common.appName}
+        locale={locale}
         labels={nav as Parameters<typeof MarketingNavbar>[0]["labels"]}
         search={{
           placeholder: searchLabels.placeholder,

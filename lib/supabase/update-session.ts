@@ -1,6 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
+import { LOCALE_COOKIE } from "@/lib/i18n/config";
+import {
+  EXPLICIT_LOCALE_HEADER,
+  getLocaleCookieOptions,
+} from "@/lib/i18n/locale-cookie";
+import { isPublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
 import {
   buildCustomerPortalUrl,
   resolveCustomerPortalLoginUrl,
@@ -23,16 +29,40 @@ function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
-/** Forward pathname for server-side locale resolution (`lib/i18n/get-locale.ts`). */
+function readExplicitLocaleParam(request: NextRequest): string | null {
+  const raw =
+    request.nextUrl.searchParams.get("lang") ??
+    request.nextUrl.searchParams.get("locale");
+  const value = raw?.trim().toLowerCase() ?? "";
+  return isPublicFooterEnabledLocale(value) ? value : null;
+}
+
+function persistExplicitLocaleCookie(
+  response: NextResponse,
+  request: NextRequest,
+  locale: string | null,
+): NextResponse {
+  if (!locale) return response;
+  const host = request.headers.get("host");
+  response.cookies.set(LOCALE_COOKIE, locale, getLocaleCookieOptions(host));
+  return response;
+}
+
+/** Forward pathname + explicit locale for server-side locale resolution. */
 export function withPathnameRequestHeaders(request: NextRequest): Headers {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-pathname", request.nextUrl.pathname);
+  const explicit = readExplicitLocaleParam(request);
+  if (explicit) {
+    requestHeaders.set(EXPLICIT_LOCALE_HEADER, explicit);
+  }
   return requestHeaders;
 }
 
 export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const host = request.headers.get("host");
+  const explicitLocale = readExplicitLocaleParam(request);
 
   if (shouldCanonicalizeToCustomerPortal(host, pathname)) {
     const canonicalUrl = buildCustomerPortalUrl(
@@ -40,7 +70,14 @@ export async function updateSession(request: NextRequest) {
       pathname,
       request.nextUrl.search
     );
-    return NextResponse.redirect(canonicalUrl);
+    if (explicitLocale) {
+      canonicalUrl.searchParams.set("lang", explicitLocale);
+    }
+    return persistExplicitLocaleCookie(
+      NextResponse.redirect(canonicalUrl),
+      request,
+      explicitLocale,
+    );
   }
 
   if (pathname === "/login" || pathname === "/register") {
@@ -50,13 +87,27 @@ export async function updateSession(request: NextRequest) {
       request.nextUrl.searchParams.get("next")
     );
     if (canonicalLogin) {
-      return NextResponse.redirect(canonicalLogin);
+      if (explicitLocale) {
+        canonicalLogin.searchParams.set("lang", explicitLocale);
+      }
+      return persistExplicitLocaleCookie(
+        NextResponse.redirect(canonicalLogin),
+        request,
+        explicitLocale,
+      );
     }
   }
 
   let supabaseResponse = NextResponse.next({
     request: { headers: withPathnameRequestHeaders(request) },
   });
+  if (explicitLocale) {
+    supabaseResponse = persistExplicitLocaleCookie(
+      supabaseResponse,
+      request,
+      explicitLocale,
+    );
+  }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -115,7 +166,16 @@ export async function updateSession(request: NextRequest) {
     const safeNext = sanitizeNextPath(nextCandidate) ?? sanitizeNextPath(pathname);
     loginUrl.search = "";
     loginUrl.searchParams.set("next", safeNext ?? pathname);
-    return finish(NextResponse.redirect(loginUrl));
+    if (explicitLocale) {
+      loginUrl.searchParams.set("lang", explicitLocale);
+    }
+    return finish(
+      persistExplicitLocaleCookie(
+        NextResponse.redirect(loginUrl),
+        request,
+        explicitLocale,
+      ),
+    );
   }
 
   if (user) {

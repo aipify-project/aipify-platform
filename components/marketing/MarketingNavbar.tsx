@@ -41,6 +41,8 @@ export type MarketingNavLabels = {
 type MarketingNavbarProps = {
   appName: string;
   labels: MarketingNavLabels;
+  /** Current public locale — appended to login so auth shells keep the selection. */
+  locale?: string;
   search?: {
     placeholder: string;
     noResults: string;
@@ -62,7 +64,11 @@ function buildNavItems(labels: MarketingNavLabels): NavItem[] {
   ];
 }
 
-export default function MarketingNavbar({ appName, labels, search }: MarketingNavbarProps) {
+export default function MarketingNavbar({ appName, labels, locale, search }: MarketingNavbarProps) {
+  const loginHref =
+    locale && locale.trim()
+      ? `/login?lang=${encodeURIComponent(locale.trim())}`
+      : "/login";
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const items = buildNavItems(labels);
@@ -105,7 +111,7 @@ export default function MarketingNavbar({ appName, labels, search }: MarketingNa
           {search ? (
             <MarketingGlobalSearch placeholder={search.placeholder} noResults={search.noResults} index={search.index} />
           ) : null}
-          <Link href="/login" className={`rounded-lg px-3 py-2 ${AipifyMarketingClasses.navLink}`}>
+          <Link href={loginHref} className={`rounded-lg px-3 py-2 ${AipifyMarketingClasses.navLink}`}>
             {labels.login}
           </Link>
           <Link
@@ -156,7 +162,7 @@ export default function MarketingNavbar({ appName, labels, search }: MarketingNa
               );
             })}
             <hr className="my-3 border-aipify-border" />
-            <Link href="/login" className={`${AipifyShellClasses.secondaryButton} text-center`} onClick={() => setMenuOpen(false)}>
+            <Link href={loginHref} className={`${AipifyShellClasses.secondaryButton} text-center`} onClick={() => setMenuOpen(false)}>
               {labels.login}
             </Link>
             <Link
