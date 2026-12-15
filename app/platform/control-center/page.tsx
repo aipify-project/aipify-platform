@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, Languages, Lock, Mail, Shield } from "lucide-react";
+import { Activity, Bot, Languages, Lock, Mail, Shield } from "lucide-react";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { buildPlatformControlCenterViewModel } from "@/lib/platform/control-center/view-model";
@@ -10,13 +10,15 @@ import { createTranslator } from "@/lib/i18n/translate";
 /**
  * PKG-M1 Platform Control Center — read-only (Agent 3).
  * Engine inventory from sealed master registry. Communication gates visible.
- * No robot activation controls. Kompis tone: calm, helpful, no overclaim.
+ * Robot health and privileged controls are design-only — never start robots.
+ * Kompis tone: calm, helpful, no overclaim.
  */
 export default async function PlatformControlCenterPage() {
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["platform"]);
   const t = createTranslator(dict);
   const vm = buildPlatformControlCenterViewModel();
+  const rh = vm.robotHealth;
 
   return (
     <PlatformPageFrame>
@@ -62,11 +64,71 @@ export default async function PlatformControlCenterPage() {
             </li>
           ))}
         </ul>
-        {!vm.privilegedRobotControlsAvailable ? (
-          <p className="mt-4 text-sm text-slate-600">
-            {t("platform.controlCenter.robotsReadOnly")}
-          </p>
-        ) : null}
+      </section>
+
+      <section className={`${PlatformLayoutClasses.card} mt-8`}>
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+          <Bot className="h-5 w-5 text-[#7C3AED]" aria-hidden="true" />
+          {t("platform.controlCenter.robotHealth.title")}
+        </h2>
+        <p className="mt-2 text-sm text-slate-600">{t("platform.controlCenter.robotHealth.hint")}</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <li className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+            <div className="font-medium text-slate-800">
+              {t("platform.controlCenter.robotHealth.statusLabel")}
+            </div>
+            <div className="mt-1 text-slate-700">
+              {rh.healthClass === "inactive"
+                ? t("platform.controlCenter.robotHealth.statusInactive")
+                : t("platform.controlCenter.robotHealth.statusUnknown")}
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+            <div className="font-medium text-slate-800">
+              {t("platform.controlCenter.robotHealth.lastRunLabel")}
+            </div>
+            <div className="mt-1 text-slate-700">
+              {t("platform.controlCenter.robotHealth.unverified")}
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+            <div className="font-medium text-slate-800">
+              {t("platform.controlCenter.robotHealth.jobCountsLabel")}
+            </div>
+            <div className="mt-1 text-slate-700">
+              {t("platform.controlCenter.robotHealth.unverified")}
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+            <div className="font-medium text-slate-800">
+              {t("platform.controlCenter.robotHealth.deadLetterLabel")}
+            </div>
+            <div className="mt-1 text-slate-700">
+              {rh.deadLetterSupportedInContract
+                ? t("platform.controlCenter.robotHealth.deadLetterContractOnly")
+                : t("platform.controlCenter.robotHealth.unverified")}
+            </div>
+          </li>
+        </ul>
+        <p className="mt-4 text-sm text-slate-600">{t(rh.physicalRoutingNoteKey)}</p>
+        <p className="mt-2 text-sm text-slate-600">
+          {rh.durablePersistenceVerified
+            ? t("platform.controlCenter.robotHealth.durableVerified")
+            : t("platform.controlCenter.robotHealth.durableUnverified")}
+        </p>
+      </section>
+
+      <section className={`${PlatformLayoutClasses.card} mt-8`}>
+        <h2 className="text-lg font-semibold text-slate-900">
+          {t("platform.controlCenter.privileged.title")}
+        </h2>
+        <p className="mt-2 text-sm text-slate-600">{t("platform.controlCenter.privileged.hint")}</p>
+        <ul className="mt-4 space-y-2 text-sm text-slate-700">
+          <li>{t("platform.controlCenter.privileged.confirmation")}</li>
+          <li>{t("platform.controlCenter.privileged.audit")}</li>
+          <li>{t("platform.controlCenter.privileged.roleGate")}</li>
+          <li>{t("platform.controlCenter.privileged.unavailable")}</li>
+        </ul>
       </section>
 
       <section className={`${PlatformLayoutClasses.card} mt-8`}>
@@ -85,6 +147,20 @@ export default async function PlatformControlCenterPage() {
               ) : (
                 <Mail className="h-4 w-4 text-[#7C3AED]" aria-hidden="true" />
               )}
+              {t(link.labelKey)}
+            </Link>
+          ))}
+        </div>
+        <h3 className="mt-6 text-sm font-semibold text-slate-900">
+          {t("platform.controlCenter.opsLinksTitle")}
+        </h3>
+        <div className="mt-3 flex flex-wrap gap-3">
+          {vm.opsHubLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:border-[#7C3AED]/40"
+            >
               {t(link.labelKey)}
             </Link>
           ))}

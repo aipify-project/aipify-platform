@@ -10966,6 +10966,35 @@
       "evidence": "Dowód runtime",
       "health": "Zdrowie",
       "layer": "Warstwa właściciela"
+    },
+    "opsLinksTitle": "Finanse, licencje i operacje",
+    "robotHealth": {
+      "title": "Zdrowie robotów i zadań",
+      "hint": "Workery pozostają wyłączone do osobnej autoryzacji. Liczniki i ostatni przebieg tylko gdy zweryfikowane — nigdy wymyślane.",
+      "statusLabel": "Status robota",
+      "statusInactive": "Nieaktywny",
+      "statusUnknown": "Nieznany",
+      "lastRunLabel": "Ostatni przebieg",
+      "jobCountsLabel": "Liczba zadań",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Niezweryfikowane",
+      "deadLetterContractOnly": "Wsparte w kontrakcie — brak live-liczników",
+      "routingNote": "Routing ponownie używa wzorca companion claim/lease. Durable Connect jobs pozostają prepared-only do autoryzacji.",
+      "durableVerified": "Trwała persystencja Connect jest zweryfikowana.",
+      "durableUnverified": "Trwała persystencja Connect nie jest jeszcze zweryfikowana."
+    },
+    "privileged": {
+      "title": "Uprzywilejowane sterowanie robotami",
+      "hint": "Start, anulowanie i budżet będą wymagać roli, potwierdzenia i audytu. Niedostępne na tej stronie.",
+      "confirmation": "Wymagane będzie jawne potwierdzenie operatora.",
+      "audit": "Każda uprzywilejowana akcja będzie audytowana.",
+      "roleGate": "Zastosowane będą bramy roli i uprawnień.",
+      "unavailable": "Sterowanie niedostępne do późniejszego autoryzowanego pakietu."
+    },
+    "opsLinks": {
+      "finance": "Finanse",
+      "licenses": "Licencje",
+      "operations": "Przegląd operacji"
     }
   }
 }

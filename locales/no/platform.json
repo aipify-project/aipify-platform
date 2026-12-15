@@ -10746,6 +10746,35 @@
       "evidence": "Kjøringsevidens",
       "health": "Helse",
       "layer": "Eierlag"
+    },
+    "opsLinksTitle": "Økonomi, lisenser og drift",
+    "robotHealth": {
+      "title": "Robot- og jobbhelse",
+      "hint": "Arbeidere forblir av til de er særskilt autorisert. Antall og sist kjørt vises bare når de er verifisert — aldri funnet på.",
+      "statusLabel": "Robotstatus",
+      "statusInactive": "Inaktiv",
+      "statusUnknown": "Ukjent",
+      "lastRunLabel": "Sist kjørt",
+      "jobCountsLabel": "Jobbantall",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Uverifisert",
+      "deadLetterContractOnly": "Støttet i kontrakt — ingen live-tall ennå",
+      "routingNote": "Ruting gjenbruker companion claim/lease. Connect durable jobs forblir forberedt til autorisasjon.",
+      "durableVerified": "Varig Connect-persistens er verifisert.",
+      "durableUnverified": "Varig Connect-persistens er ikke verifisert ennå."
+    },
+    "privileged": {
+      "title": "Privilegerte robotkontroller",
+      "hint": "Start, avbryt og budsjettkontroller vil kreve rolle, bekreftelse og revisjon. De er ikke tilgjengelige på denne siden.",
+      "confirmation": "Eksplisitt operatørbekreftelse vil være påkrevd.",
+      "audit": "Hver privilegert handling vil bli revidert.",
+      "roleGate": "Rolle- og rettighetsporter vil gjelde.",
+      "unavailable": "Kontroller er utilgjengelige til en senere autorisert pakke."
+    },
+    "opsLinks": {
+      "finance": "Økonomi",
+      "licenses": "Lisenser",
+      "operations": "Driftsoversikt"
     }
   }
 }

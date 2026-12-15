@@ -4412,6 +4412,35 @@
       "evidence": "Evidencia de ejecución",
       "health": "Salud",
       "layer": "Capa propietaria"
+    },
+    "opsLinksTitle": "Finanzas, licencias y operaciones",
+    "robotHealth": {
+      "title": "Salud de robots y trabajos",
+      "hint": "Los workers permanecen desactivados hasta autorización separada. Conteos y última ejecución solo cuando estén verificados — nunca inventados.",
+      "statusLabel": "Estado del robot",
+      "statusInactive": "Inactivo",
+      "statusUnknown": "Desconocido",
+      "lastRunLabel": "Última ejecución",
+      "jobCountsLabel": "Conteo de trabajos",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "No verificado",
+      "deadLetterContractOnly": "Soportado en el contrato — sin conteos en vivo aún",
+      "routingNote": "El enrutado reutiliza el patrón companion claim/lease. Los trabajos durables de Connect siguen prepared-only hasta autorización.",
+      "durableVerified": "La persistencia durable de Connect está verificada.",
+      "durableUnverified": "La persistencia durable de Connect aún no está verificada."
+    },
+    "privileged": {
+      "title": "Controles privilegiados de robots",
+      "hint": "Inicio, cancelación y presupuesto requerirán rol, confirmación y auditoría. No están disponibles en esta página.",
+      "confirmation": "Se requerirá confirmación explícita del operador.",
+      "audit": "Cada acción privilegiada será auditada.",
+      "roleGate": "Se aplicarán puertas de rol y derechos.",
+      "unavailable": "Los controles no están disponibles hasta un paquete autorizado posterior."
+    },
+    "opsLinks": {
+      "finance": "Finanzas",
+      "licenses": "Licencias",
+      "operations": "Resumen de operaciones"
     }
   }
 }

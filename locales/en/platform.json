@@ -10969,6 +10969,35 @@
       "evidence": "Runtime evidence",
       "health": "Health",
       "layer": "Owner layer"
+    },
+    "opsLinksTitle": "Finance, licenses, and operations",
+    "robotHealth": {
+      "title": "Robot and job health",
+      "hint": "Workers stay off until separately authorized. Counts and last-run times are shown only when verified — never invented.",
+      "statusLabel": "Robot status",
+      "statusInactive": "Inactive",
+      "statusUnknown": "Unknown",
+      "lastRunLabel": "Last run",
+      "jobCountsLabel": "Job counts",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Unverified",
+      "deadLetterContractOnly": "Supported in contract — no live counts yet",
+      "routingNote": "Routing reuses the companion claim and lease pattern. Connect durable jobs stay prepared-only until authorized.",
+      "durableVerified": "Durable Connect persistence is verified.",
+      "durableUnverified": "Durable Connect persistence is not verified yet."
+    },
+    "privileged": {
+      "title": "Privileged robot controls",
+      "hint": "Start, cancel, and budget controls will require role, confirmation, and audit. They are not available on this page.",
+      "confirmation": "Explicit operator confirmation will be required.",
+      "audit": "Every privileged action will be audited.",
+      "roleGate": "Role and entitlement gates will apply.",
+      "unavailable": "Controls are unavailable until a later authorized package."
+    },
+    "opsLinks": {
+      "finance": "Finance",
+      "licenses": "Licenses",
+      "operations": "Operations overview"
     }
   }
 }

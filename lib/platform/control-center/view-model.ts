@@ -5,6 +5,7 @@
 
 import {
   MASTER_REGISTRY_CONTRACT_VERSION,
+  MASTER_ORCHESTRATION_DESIGN,
   buildMasterEngineInventory,
   type MasterEngineInventoryRow,
   type MasterRuntimeOverlay,
@@ -13,7 +14,10 @@ import { SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED } from "@/lib/communication/sha
 import { SUPPORT_GUEST_REPLY_CORE_APPLIED } from "@/lib/platform-portal/support-center/guest-reply-portal";
 import { SUPPORT_EMAIL_DELIVERY_LIVE } from "@/lib/platform-portal/support-center/email-notify-contract";
 import { SUPPORT_EMAIL_TRANSPORT_ENABLED } from "@/lib/support-intake/types";
-import { CONNECT_ROBOTS_ACTIVATED } from "@/lib/aipify-connect/types";
+import {
+  CONNECT_DURABLE_PERSISTENCE_VERIFIED,
+  CONNECT_ROBOTS_ACTIVATED,
+} from "@/lib/aipify-connect/types";
 
 export type PlatformControlCenterGateRow = {
   id: string;
@@ -27,6 +31,29 @@ export type PlatformControlCenterLink = {
   labelKey: string;
 };
 
+export type PlatformControlCenterRobotHealth = {
+  robotsActivated: false;
+  workerActivationAllowed: false;
+  cronActivationAllowed: false;
+  thirdQueueForbidden: true;
+  activeWaitLoopsAllowed: false;
+  deadLetterSupportedInContract: boolean;
+  durablePersistenceVerified: boolean;
+  physicalRoutingNoteKey: string;
+  /** Counts are unverified until LIVE workers — never invent. */
+  lastRunAt: null;
+  jobCountVerified: false;
+  deadLetterCountVerified: false;
+  healthClass: "inactive" | "unknown";
+};
+
+export type PlatformControlCenterPrivilegedDesign = {
+  available: false;
+  confirmationRequired: true;
+  auditRequired: true;
+  roleGateRequired: true;
+};
+
 export type PlatformControlCenterViewModel = {
   contractVersion: typeof MASTER_REGISTRY_CONTRACT_VERSION;
   generatedAtIso: string;
@@ -34,6 +61,9 @@ export type PlatformControlCenterViewModel = {
   engines: MasterEngineInventoryRow[];
   communicationGates: PlatformControlCenterGateRow[];
   quickLinks: PlatformControlCenterLink[];
+  opsHubLinks: PlatformControlCenterLink[];
+  robotHealth: PlatformControlCenterRobotHealth;
+  privilegedControls: PlatformControlCenterPrivilegedDesign;
   /** Privileged robot controls are design-only in M1. */
   privilegedRobotControlsAvailable: false;
 };
@@ -64,6 +94,23 @@ export function buildPlatformControlCenterOverlays(): MasterRuntimeOverlay[] {
       healthClass: "unknown",
     },
   ];
+}
+
+export function buildPlatformControlCenterRobotHealth(): PlatformControlCenterRobotHealth {
+  return {
+    robotsActivated: false,
+    workerActivationAllowed: false,
+    cronActivationAllowed: false,
+    thirdQueueForbidden: true,
+    activeWaitLoopsAllowed: false,
+    deadLetterSupportedInContract: MASTER_ORCHESTRATION_DESIGN.deadLetterSupportedInContract,
+    durablePersistenceVerified: CONNECT_DURABLE_PERSISTENCE_VERIFIED === true,
+    physicalRoutingNoteKey: "platform.controlCenter.robotHealth.routingNote",
+    lastRunAt: null,
+    jobCountVerified: false,
+    deadLetterCountVerified: false,
+    healthClass: CONNECT_ROBOTS_ACTIVATED ? "unknown" : "inactive",
+  };
 }
 
 export function buildPlatformControlCenterViewModel(): PlatformControlCenterViewModel {
@@ -122,6 +169,27 @@ export function buildPlatformControlCenterViewModel(): PlatformControlCenterView
         labelKey: "platform.controlCenter.links.systemStatus",
       },
     ],
+    opsHubLinks: [
+      {
+        href: "/platform/billing",
+        labelKey: "platform.controlCenter.opsLinks.finance",
+      },
+      {
+        href: "/platform/licenses",
+        labelKey: "platform.controlCenter.opsLinks.licenses",
+      },
+      {
+        href: "/platform/operations/overview",
+        labelKey: "platform.controlCenter.opsLinks.operations",
+      },
+    ],
+    robotHealth: buildPlatformControlCenterRobotHealth(),
+    privilegedControls: {
+      available: false,
+      confirmationRequired: true,
+      auditRequired: true,
+      roleGateRequired: true,
+    },
     privilegedRobotControlsAvailable: false,
   };
 }

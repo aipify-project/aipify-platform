@@ -10966,6 +10966,35 @@
       "evidence": "Körningsevidens",
       "health": "Hälsa",
       "layer": "Ägarlager"
+    },
+    "opsLinksTitle": "Ekonomi, licenser och drift",
+    "robotHealth": {
+      "title": "Robot- och jobbhälsa",
+      "hint": "Workers förblir av tills de auktoriseras separat. Antal och senaste körning visas bara när de är verifierade — aldrig påhittade.",
+      "statusLabel": "Robotstatus",
+      "statusInactive": "Inaktiv",
+      "statusUnknown": "Okänd",
+      "lastRunLabel": "Senaste körning",
+      "jobCountsLabel": "Jobbantal",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Overifierad",
+      "deadLetterContractOnly": "Stöds i kontrakt — inga live-tal ännu",
+      "routingNote": "Routing återanvänder companion claim/lease. Connect durable jobs förblir förberedda tills auktorisation.",
+      "durableVerified": "Varaktig Connect-persistens är verifierad.",
+      "durableUnverified": "Varaktig Connect-persistens är inte verifierad ännu."
+    },
+    "privileged": {
+      "title": "Privilegierade robotkontroller",
+      "hint": "Start, avbryt och budgetkontroller kommer att kräva roll, bekräftelse och revision. De finns inte på den här sidan.",
+      "confirmation": "Explicit operatörsbekräftelse kommer att krävas.",
+      "audit": "Varje privilegierad åtgärd kommer att granskas.",
+      "roleGate": "Roll- och behörighetsgrindar kommer att gälla.",
+      "unavailable": "Kontroller är otillgängliga tills ett senare auktoriserat paket."
+    },
+    "opsLinks": {
+      "finance": "Ekonomi",
+      "licenses": "Licenser",
+      "operations": "Driftöversikt"
     }
   }
 }
