@@ -4,9 +4,11 @@ Agent: 5
 Authority: AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_ENTERPRISE_E2E_V4
 Repo: aipify-project/aipify-platform
 Branch: agent/booking-rental-calendar-connect-enterprise-e2e-v4-20261215
+PR: https://github.com/aipify-project/aipify-platform/pull/990
+HEAD: 57207d18c0983de08476ac95aee5212104bcc4cc
 
 OVERALL_COMPLETE=false
-Reason: Independent product code delivered (shared engine + Rental APP + Connect matrix + A1 handoff contracts). Protected SQL not applied. Stripe LIVE RO verification not performed by Agent 5. Purchase/customer activation gated. Runtime evidence remains fixture/code-level — not Production operational.
+Reason: Independent product code delivered (shared engine + Rental APP + Connect matrix + A1 handoff contracts). Protected SQL not applied. Stripe LIVE RO verification not performed by Agent 5. Purchase/customer activation gated. Runtime evidence remains fixture/code-level — not Production operational. Merge/deploy pending Vercel required checks (one-shot PENDING at report time — no polling).
 
 ════════════════════════════════════════════════════════════════════════
 PER-PRODUCT FLAGS
