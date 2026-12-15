@@ -12,6 +12,12 @@ import {
 } from "@/lib/core/master-registry";
 import { buildMasterEngineInventoryViewModel } from "@/lib/platform/master-engine-inventory";
 import { OPERATIONAL_EVENT_CATALOG } from "@/lib/communication/operational-monitoring/events";
+import {
+  DOMAIN_AUTOMATION_HANDLERS,
+  DOMAIN_AUTOMATION_REGISTRY_VERSION,
+  assertAllAutomationHandlersDisarmed,
+  listDomainAutomationHandlers,
+} from "@/lib/communication/domain-automation-registry";
 import { SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED } from "@/lib/communication/shared-system-email-events";
 import { SUPPORT_GUEST_REPLY_CORE_APPLIED } from "@/lib/platform-portal/support-center/guest-reply-portal";
 import { SUPPORT_EMAIL_DELIVERY_LIVE } from "@/lib/platform-portal/support-center/email-notify-contract";
@@ -50,6 +56,12 @@ export type EnterpriseControlCenterBundle = {
     outboundDisarmed: ReturnType<typeof assertLifecycleOutboundDisarmed>;
     commercialJourneyKinds: ReturnType<typeof listCommercialJourneyKindsForControlCenter>;
   };
+  automation: {
+    registryVersion: typeof DOMAIN_AUTOMATION_REGISTRY_VERSION;
+    handlerCount: number;
+    outboundDisarmed: boolean;
+    handlers: ReturnType<typeof listDomainAutomationHandlers>;
+  };
   activity: {
     /** Catalog of known event types — not live counts. */
     operationalEventCatalogSize: number;
@@ -86,6 +98,12 @@ export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBun
       lifecycleIntents: FOUNDATION_LIFECYCLE_INTENTS,
       outboundDisarmed: assertLifecycleOutboundDisarmed(),
       commercialJourneyKinds: listCommercialJourneyKindsForControlCenter(),
+    },
+    automation: {
+      registryVersion: DOMAIN_AUTOMATION_REGISTRY_VERSION,
+      handlerCount: DOMAIN_AUTOMATION_HANDLERS.length,
+      outboundDisarmed: assertAllAutomationHandlersDisarmed(),
+      handlers: listDomainAutomationHandlers(),
     },
     activity: {
       operationalEventCatalogSize: OPERATIONAL_EVENT_CATALOG.length,

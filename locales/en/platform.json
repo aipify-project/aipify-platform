@@ -11043,7 +11043,8 @@
       "emailStudio": "Email Studio",
       "communications": "Communications",
       "support": "Support",
-      "systemStatus": "System status"
+      "systemStatus": "System status",
+      "actionCenter": "Action Center"
     },
     "columns": {
       "engine": "Engine",
@@ -11123,6 +11124,21 @@
       "hint": "Operational event catalog for monitoring. Live counts are not shown without verified telemetry.",
       "catalogSize": "Catalog events",
       "liveCountsUnverified": "Live event counts are unverified."
+    },
+    "engines": {
+      "searchLabel": "Search engines",
+      "searchPlaceholder": "Name, id, or owner layer",
+      "healthFilterLabel": "Health",
+      "healthFilterAll": "All health states",
+      "filterEmpty": "No engines match this search or filter.",
+      "filterCount": "Showing {shown} of {total}",
+      "evidenceFreshness": "Inventory evidence"
+    },
+    "automation": {
+      "title": "Domain automation handlers",
+      "hint": "Mapped A1/A2/A4/A5 events for communication preparation. Outbound send stays disarmed until owner YES.",
+      "handlerCount": "{count} handlers registered",
+      "disarmed": "Outbound send disarmed"
     }
   }
 }

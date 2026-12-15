@@ -14,6 +14,8 @@ assert.ok(bundle.inventory.engines.length >= 10);
 assert.ok(bundle.tabs.includes("engines"));
 assert.ok(bundle.workflows.lifecycleIntents.some((i) => i.flowId === "F5"));
 assert.equal(bundle.workflows.outboundDisarmed.sharedProviderSendArmed, false);
+assert.equal(bundle.automation.outboundDisarmed, true);
+assert.ok(bundle.automation.handlerCount >= 10);
 assert.equal(bundle.orchestration.budgetActualVerified, false);
 assert.equal(bundle.activity.liveEventCountsVerified, false);
 assert.ok(bundle.privilegedControls.every((c) => c.enabled === false));

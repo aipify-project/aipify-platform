@@ -11040,7 +11040,8 @@
       "emailStudio": "E-poststudio",
       "communications": "Kommunikation",
       "support": "Support",
-      "systemStatus": "Systemstatus"
+      "systemStatus": "Systemstatus",
+      "actionCenter": "Åtgärdscenter"
     },
     "columns": {
       "engine": "Motor",
@@ -11120,6 +11121,21 @@
       "hint": "Operativ händelsekatalog för övervakning. Live-antal visas inte utan verifierad telemetri.",
       "catalogSize": "Kataloghändelser",
       "liveCountsUnverified": "Live händelseantal är overifierade."
+    },
+    "engines": {
+      "searchLabel": "Sök motorer",
+      "searchPlaceholder": "Namn, id eller ägarlager",
+      "healthFilterLabel": "Hälsa",
+      "healthFilterAll": "Alla hälsotillstånd",
+      "filterEmpty": "Inga motorer matchar denna sökning eller filter.",
+      "filterCount": "Visar {shown} av {total}",
+      "evidenceFreshness": "Inventariebevis"
+    },
+    "automation": {
+      "title": "Domänautomatisering",
+      "hint": "Kartlagda A1/A2/A4/A5-händelser för kommunikationsförberedelse. Utgående sändning förblir avstängd tills ägar-YES.",
+      "handlerCount": "{count} handlers registrerade",
+      "disarmed": "Utgående sändning avstängd"
     }
   }
 }

@@ -10544,7 +10544,8 @@
       "emailStudio": "E-mailstudie",
       "communications": "Kommunikation",
       "support": "Support",
-      "systemStatus": "Systemstatus"
+      "systemStatus": "Systemstatus",
+      "actionCenter": "Handlingscenter"
     },
     "columns": {
       "engine": "Motor",
@@ -10624,6 +10625,21 @@
       "hint": "Operationel hændelseskatalog til overvågning. Live-tal vises ikke uden verificeret telemetri.",
       "catalogSize": "Kataloghændelser",
       "liveCountsUnverified": "Live hændelsestal er uverificerede."
+    },
+    "engines": {
+      "searchLabel": "Søg motorer",
+      "searchPlaceholder": "Navn, id eller ejerlag",
+      "healthFilterLabel": "Sundhed",
+      "healthFilterAll": "Alle sundhedstilstande",
+      "filterEmpty": "Ingen motorer matcher denne søgning eller filter.",
+      "filterCount": "Viser {shown} af {total}",
+      "evidenceFreshness": "Lagerbevis"
+    },
+    "automation": {
+      "title": "Domæneautomatisering",
+      "hint": "Kortlagte A1/A2/A4/A5-hændelser til kommunikationsforberedelse. Udgående send forbliver afvæbnet indtil ejer-YES.",
+      "handlerCount": "{count} handlere registreret",
+      "disarmed": "Udgående send afvæbnet"
     }
   }
 }

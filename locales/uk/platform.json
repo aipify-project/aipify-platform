@@ -11040,7 +11040,8 @@
       "emailStudio": "Email Studio",
       "communications": "Комунікації",
       "support": "Підтримка",
-      "systemStatus": "Статус системи"
+      "systemStatus": "Статус системи",
+      "actionCenter": "Центр дій"
     },
     "columns": {
       "engine": "Рушій",
@@ -11120,6 +11121,21 @@
       "hint": "Каталог операційних подій. Live-лічильники без перевіреної телеметрії не показуються.",
       "catalogSize": "Події каталогу",
       "liveCountsUnverified": "Live-лічильники подій неперевірені."
+    },
+    "engines": {
+      "searchLabel": "Пошук рушіїв",
+      "searchPlaceholder": "Назва, id або шар власника",
+      "healthFilterLabel": "Стан",
+      "healthFilterAll": "Усі стани",
+      "filterEmpty": "Жоден рушій не відповідає цьому пошуку чи фільтру.",
+      "filterCount": "Показано {shown} з {total}",
+      "evidenceFreshness": "Доказ інвентарю"
+    },
+    "automation": {
+      "title": "Доменна автоматизація",
+      "hint": "Зіставлені події A1/A2/A4/A5 для підготовки комунікації. Вихідна відправка залишається вимкненою до YES власника.",
+      "handlerCount": "{count} обробників зареєстровано",
+      "disarmed": "Вихідну відправку вимкнено"
     }
   }
 }

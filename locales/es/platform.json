@@ -4490,7 +4490,8 @@
       "emailStudio": "Email Studio",
       "communications": "Comunicaciones",
       "support": "Soporte",
-      "systemStatus": "Estado del sistema"
+      "systemStatus": "Estado del sistema",
+      "actionCenter": "Centro de acciones"
     },
     "columns": {
       "engine": "Motor",
@@ -4570,6 +4571,21 @@
       "hint": "Catálogo de eventos operativos. No se muestran conteos en vivo sin telemetría verificada.",
       "catalogSize": "Eventos del catálogo",
       "liveCountsUnverified": "Los conteos de eventos en vivo no están verificados."
+    },
+    "engines": {
+      "searchLabel": "Buscar motores",
+      "searchPlaceholder": "Nombre, id o capa propietaria",
+      "healthFilterLabel": "Estado",
+      "healthFilterAll": "Todos los estados",
+      "filterEmpty": "Ningún motor coincide con esta búsqueda o filtro.",
+      "filterCount": "Mostrando {shown} de {total}",
+      "evidenceFreshness": "Evidencia del inventario"
+    },
+    "automation": {
+      "title": "Automatización de dominio",
+      "hint": "Eventos A1/A2/A4/A5 mapeados para preparación de comunicación. El envío saliente permanece desarmado hasta YES del propietario.",
+      "handlerCount": "{count} controladores registrados",
+      "disarmed": "Envío saliente desarmado"
     }
   }
 }

@@ -10820,7 +10820,8 @@
       "emailStudio": "E-poststudio",
       "communications": "Kommunikasjon",
       "support": "Support",
-      "systemStatus": "Systemstatus"
+      "systemStatus": "Systemstatus",
+      "actionCenter": "Handlingssenter"
     },
     "columns": {
       "engine": "Motor",
@@ -10900,6 +10901,21 @@
       "hint": "Operativ hendelseskatalog for overvåking. Live-tall vises ikke uten verifisert telemetri.",
       "catalogSize": "Kataloghendelser",
       "liveCountsUnverified": "Live hendelsestall er uverifisert."
+    },
+    "engines": {
+      "searchLabel": "Søk i motorer",
+      "searchPlaceholder": "Navn, id eller eierlag",
+      "healthFilterLabel": "Helse",
+      "healthFilterAll": "Alle helsetilstander",
+      "filterEmpty": "Ingen motorer matcher dette søket eller filteret.",
+      "filterCount": "Viser {shown} av {total}",
+      "evidenceFreshness": "Inventarbevis"
+    },
+    "automation": {
+      "title": "Domeneautomatisering",
+      "hint": "Kartlagte A1/A2/A4/A5-hendelser for kommunikasjonsforberedelse. Utgående sending forblir sperret til eier-YES.",
+      "handlerCount": "{count} handlere registrert",
+      "disarmed": "Utgående sending sperret"
     }
   }
 }

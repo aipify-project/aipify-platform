@@ -167,6 +167,10 @@ export function buildPlatformControlCenterViewModel(): PlatformControlCenterView
         labelKey: "platform.controlCenter.links.support",
       },
       {
+        href: "/platform/actions",
+        labelKey: "platform.controlCenter.links.actionCenter",
+      },
+      {
         href: "/platform/system",
         labelKey: "platform.controlCenter.links.systemStatus",
       },

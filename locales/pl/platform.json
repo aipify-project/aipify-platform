@@ -11040,7 +11040,8 @@
       "emailStudio": "Studio e-mail",
       "communications": "Komunikacja",
       "support": "Wsparcie",
-      "systemStatus": "Status systemu"
+      "systemStatus": "Status systemu",
+      "actionCenter": "Centrum działań"
     },
     "columns": {
       "engine": "Silnik",
@@ -11120,6 +11121,21 @@
       "hint": "Katalog zdarzeń operacyjnych. Live-liczniki bez zweryfikowanej telemetrii nie są pokazywane.",
       "catalogSize": "Zdarzenia katalogu",
       "liveCountsUnverified": "Live-liczniki zdarzeń są niezweryfikowane."
+    },
+    "engines": {
+      "searchLabel": "Szukaj silników",
+      "searchPlaceholder": "Nazwa, id lub warstwa właściciela",
+      "healthFilterLabel": "Stan",
+      "healthFilterAll": "Wszystkie stany",
+      "filterEmpty": "Żadne silniki nie pasują do tego wyszukiwania lub filtra.",
+      "filterCount": "Pokazano {shown} z {total}",
+      "evidenceFreshness": "Dowód inwentarza"
+    },
+    "automation": {
+      "title": "Automatyzacja domenowa",
+      "hint": "Zmapowane zdarzenia A1/A2/A4/A5 do przygotowania komunikacji. Wysyłka wychodząca pozostaje wyłączona do YES właściciela.",
+      "handlerCount": "{count} handlery zarejestrowane",
+      "disarmed": "Wysyłka wychodząca wyłączona"
     }
   }
 }

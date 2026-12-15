@@ -52,6 +52,17 @@ export type EnterpriseControlCenterLabels = {
   sourceColumn: string;
   sendGateColumn: string;
   sendDisarmed: string;
+  engineSearchLabel: string;
+  engineSearchPlaceholder: string;
+  engineHealthFilterLabel: string;
+  engineHealthFilterAll: string;
+  engineFilterEmpty: string;
+  engineFilterCount: string;
+  evidenceFreshnessLabel: string;
+  automationTitle: string;
+  automationHint: string;
+  automationHandlerCount: string;
+  automationDisarmed: string;
 };
 
 export function buildEnterpriseControlCenterLabels(t: Translator): EnterpriseControlCenterLabels {
@@ -116,5 +127,16 @@ export function buildEnterpriseControlCenterLabels(t: Translator): EnterpriseCon
     sourceColumn: t(`${p}.workflows.source`),
     sendGateColumn: t(`${p}.workflows.sendGate`),
     sendDisarmed: t(`${p}.workflows.sendDisarmed`),
+    engineSearchLabel: t(`${p}.engines.searchLabel`),
+    engineSearchPlaceholder: t(`${p}.engines.searchPlaceholder`),
+    engineHealthFilterLabel: t(`${p}.engines.healthFilterLabel`),
+    engineHealthFilterAll: t(`${p}.engines.healthFilterAll`),
+    engineFilterEmpty: t(`${p}.engines.filterEmpty`),
+    engineFilterCount: t(`${p}.engines.filterCount`),
+    evidenceFreshnessLabel: t(`${p}.engines.evidenceFreshness`),
+    automationTitle: t(`${p}.automation.title`),
+    automationHint: t(`${p}.automation.hint`),
+    automationHandlerCount: t(`${p}.automation.handlerCount`),
+    automationDisarmed: t(`${p}.automation.disarmed`),
   };
 }
