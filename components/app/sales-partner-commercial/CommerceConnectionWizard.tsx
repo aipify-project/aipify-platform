@@ -63,9 +63,6 @@ function disabledCopy(
   labels: SalesPartnerCommercialLabels,
 ): string | null {
   if (!key) return null;
-  if (key === "cicWizardBlockedAwaitingAuthYes") {
-    return labels.cicWizardBlockedUnavailable;
-  }
   return labels[key];
 }
 
