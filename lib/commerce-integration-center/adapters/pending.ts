@@ -9,7 +9,6 @@ import type { CicCommerceAdapter } from "./types";
 const PENDING_IDS: readonly CicProviderId[] = [
   "bigcommerce",
   "magento",
-  "wix",
   "squarespace",
   "stripe",
   "paypal",

@@ -558,5 +558,21 @@
       "calendarTitle": "Calendario de disponibilidad",
       "calendarDescription": "Muestra disponibilidad pública sin títulos privados de eventos."
     }
+  },
+  "aipifyConnect": {
+    "wixBilling": {
+      "title": "Suscripción de Wix",
+      "cancellationInstructions": "Esta suscripción se factura a través de Wix. Para cancelar, abre tu cuenta de Wix y gestiona allí la suscripción de la app Aipify. Aipify no puede cancelar suscripciones facturadas por Wix en tu nombre.",
+      "cancellationCta": "Abrir suscripciones de Wix",
+      "upgradeViaWix": "Continúa a Wix Checkout para mejorar el plan o añadir capacidad.",
+      "downgradeUnsupported": "Las bajadas de plan no están disponibles en suscripciones de Wix. Contacta con soporte si necesitas otra opción.",
+      "existingStripePreserved": "Tu suscripción existente de Aipify permanece activa. No se creará un cargo duplicado de Wix por el mismo derecho.",
+      "billingProviderLabel": "Proveedor de facturación",
+      "acquisitionSourceLabel": "Fuente de adquisición",
+      "providerWix": "Wix Billing",
+      "providerStripe": "Aipify (Stripe)",
+      "statusCodeReady": "Listo para activación autorizada",
+      "statusGated": "Esperando aprobación de activación"
+    }
   }
 }

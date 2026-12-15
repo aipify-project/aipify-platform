@@ -277,8 +277,11 @@ test("durable claims fail closed until persistence verified", () => {
   if (!robots.ok) assert.equal(robots.reason, "robots_not_activated");
 });
 
-test("Wix billing approval remains PENDING", () => {
-  assert.equal(WIX_BILLING_APPROVAL, "PENDING");
+test("Wix billing rules clarified but live activation gated", () => {
+  assert.equal(WIX_BILLING_APPROVAL.caseId, "3000519850");
+  assert.equal(WIX_BILLING_APPROVAL.clarificationReceived, true);
+  assert.equal(WIX_BILLING_APPROVAL.liveActivationAuthorized, false);
+  assert.equal(WIX_BILLING_APPROVAL.marketplacePublicationAuthorized, false);
 });
 
 console.log("aipify-connect.contract.test: ok");

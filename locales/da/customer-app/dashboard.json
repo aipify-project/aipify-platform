@@ -16869,5 +16869,21 @@
       "calendarTitle": "Tilgængelighedskalender",
       "calendarDescription": "Vis offentlig tilgængelighed uden private begivenhedstitler."
     }
+  },
+  "aipifyConnect": {
+    "wixBilling": {
+      "title": "Wix-abonnement",
+      "cancellationInstructions": "Dette abonnement faktureres via Wix. For at opsige skal du åbne din Wix-konto og administrere Aipify-appabonnementet der. Aipify kan ikke opsige Wix-fakturerede abonnementer på dine vegne.",
+      "cancellationCta": "Åbn Wix-abonnementer",
+      "upgradeViaWix": "Fortsæt til Wix Checkout for opgradering eller ekstra kapacitet.",
+      "downgradeUnsupported": "Nedgraderinger understøttes ikke for Wix-fakturerede abonnementer. Kontakt support, hvis du har brug for en anden plan.",
+      "existingStripePreserved": "Dit eksisterende Aipify-abonnement forbliver aktivt. Der oprettes ingen dobbelt Wix-opkrævning for samme rettighed.",
+      "billingProviderLabel": "Faktureringsudbyder",
+      "acquisitionSourceLabel": "Anskaffelseskilde",
+      "providerWix": "Wix Billing",
+      "providerStripe": "Aipify (Stripe)",
+      "statusCodeReady": "Klar til autoriseret aktivering",
+      "statusGated": "Afventer aktiveringsgodkendelse"
+    }
   }
 }

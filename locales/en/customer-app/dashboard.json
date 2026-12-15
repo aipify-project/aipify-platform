@@ -16822,5 +16822,21 @@
       "calendarTitle": "Availability calendar",
       "calendarDescription": "Show public availability without private event titles."
     }
+  },
+  "aipifyConnect": {
+    "wixBilling": {
+      "title": "Wix subscription",
+      "cancellationInstructions": "This subscription is billed through Wix. To cancel, open your Wix account and manage the Aipify app subscription there. Aipify cannot cancel Wix-billed subscriptions on your behalf.",
+      "cancellationCta": "Open Wix subscriptions",
+      "upgradeViaWix": "Continue to Wix Checkout to upgrade or add capacity.",
+      "downgradeUnsupported": "Downgrades are not supported for Wix-billed subscriptions. Contact support if you need a different plan path.",
+      "existingStripePreserved": "Your existing Aipify subscription remains active. No duplicate Wix charge will be created for the same entitlement.",
+      "billingProviderLabel": "Billing provider",
+      "acquisitionSourceLabel": "Acquisition source",
+      "providerWix": "Wix Billing",
+      "providerStripe": "Aipify (Stripe)",
+      "statusCodeReady": "Ready for authorized activation",
+      "statusGated": "Waiting for activation approval"
+    }
   }
 }

@@ -77,10 +77,36 @@ export {
 
 export {
   CONNECT_DOWNSTREAM_REQUIREMENTS,
-  WIX_BILLING_APPROVAL,
   type ConnectDownstreamReadiness,
   type ConnectDownstreamRequirement,
 } from "./downstream";
+
+export {
+  WIX_BILLING_APPROVAL,
+  WIX_APPROVED_RULES,
+  WIX_CONNECT_BILLING_CONTRACT_ID,
+  WIX_CONNECT_BILLING_CONTRACT_VERSION,
+  WIX_DEVELOPER_CASE_ID,
+  assertWixDowngradeAllowed,
+  admitWixBillingLifecycleEvent,
+  buildTenantBillingBinding,
+  buildWixAgent1CommercialHandoff,
+  buildWixAgent2KompisHandoff,
+  buildWixAgent3CommsHandoff,
+  computeWixRevenueShare,
+  evaluateWixInstallAuthorizeRevoke,
+  preventDuplicateEntitlement,
+  resolveCheckoutRoute,
+  syncEntitlementFromWixPlan,
+  verifyWixWebhookJwt,
+  wixCancellationInstructionsKey,
+  wixConnectBillingMeta,
+  type AcquisitionSource,
+  type BillingProviderId,
+  type TenantBillingBinding,
+  type WixBillingLifecycleEventType,
+  type WixPaymentCycle,
+} from "./wix-billing";
 
 export {
   CONNECT_PKG2_CONTRACT_ID,

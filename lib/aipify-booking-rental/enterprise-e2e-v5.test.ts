@@ -155,9 +155,10 @@ describe("Aipify Booking/Rental Final Operational Completion V5", () => {
       role: "owner",
     });
     assert.ok(health.providers.length > 0);
-    assert.equal(health.wix, "PENDING");
+    assert.equal(health.wix.caseId, "3000519850");
+    assert.equal(health.wix.liveActivationAuthorized, false);
     const wixRow = health.providers.find((p) => p.provider === "wix");
-    assert.equal(wixRow?.status, "blocked");
+    assert.equal(wixRow?.status, "degraded");
 
     const inbound = buildInboundAssistantConnectionHandoff();
     assert.equal(inbound.access.noServiceRoleKeys, true);
