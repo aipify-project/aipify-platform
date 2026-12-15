@@ -1,0 +1,9 @@
+AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT
+generatedAt=2026-12-15T16:37:00.165Z
+secretPresent=false secretLiveFormatOk=false
+blocked=true blockReason=secret_missing_in_agent_shell
+commercial=27/27 bookingRental=24/24
+uniquePriceIds=50 overlaps=0
+pass=0 fail=0 missingId=0 retrieveError=0
+stripeWrites=false
+---
