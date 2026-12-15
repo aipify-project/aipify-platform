@@ -6,19 +6,12 @@ import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { generateIntelligentWebsiteFromIntent } from "@/lib/website-page-studio/intelligent-generation";
 import { persistIntelligentWebsiteDocuments } from "@/lib/website-page-studio/persist";
-import { buildBookingWebsiteEmbedHandoff } from "@/lib/appointment-booking-engine/v2/website-embed-handoff";
+import { resolvePageStudioEntitlements } from "@/lib/website-page-studio/entitlements";
+import { resolvePageStudioCapabilityLinks } from "@/lib/website-page-studio/capability-integration";
 
 export const dynamic = "force-dynamic";
 
 const headers = { "Cache-Control": "no-store" };
-
-function hasKompisWebEntitlement(activeProductKeys: readonly string[] | null): boolean {
-  if (!activeProductKeys) return false;
-  return (
-    activeProductKeys.includes("kompis_web") ||
-    activeProductKeys.includes("website_kompis")
-  );
-}
 
 /** POST — natural-language → plan → persist editable Page Studio drafts. */
 export async function POST(request: Request) {
@@ -76,7 +69,7 @@ export async function POST(request: Request) {
       ? body.locales.filter((l): l is string => typeof l === "string")
       : [defaultLocale];
 
-    let entitlementGranted = false;
+    let entitlements = resolvePageStudioEntitlements(null);
     try {
       const catalog = await loadAppSoftwareCatalog(
         defaultLocale === "no" ||
@@ -88,16 +81,27 @@ export async function POST(request: Request) {
           ? defaultLocale
           : "en",
       );
-      entitlementGranted = hasKompisWebEntitlement([...catalog.activeProductKeys]);
+      entitlements = resolvePageStudioEntitlements(catalog.activeProductKeys);
     } catch {
-      entitlementGranted = false;
+      entitlements = resolvePageStudioEntitlements(null);
     }
 
-    const bookingHandoff = buildBookingWebsiteEmbedHandoff({ organizationId });
-    const bookingPath =
-      bookingHandoff.ok && body.includeBooking === true
-        ? bookingHandoff.handoff.embed.bookingPath
-        : null;
+    const capabilityLinks = resolvePageStudioCapabilityLinks({
+      organizationId,
+      entitlements,
+      overrides: {
+        bookingPath:
+          typeof body.bookingPath === "string" ? body.bookingPath : undefined,
+        productPath:
+          typeof body.productPath === "string" ? body.productPath : undefined,
+        checkoutPath:
+          typeof body.checkoutPath === "string" ? body.checkoutPath : undefined,
+        connectPath:
+          typeof body.connectPath === "string" ? body.connectPath : undefined,
+        rentalPath:
+          typeof body.rentalPath === "string" ? body.rentalPath : undefined,
+      },
+    });
 
     const generated = generateIntelligentWebsiteFromIntent({
       organizationId,
@@ -105,7 +109,7 @@ export async function POST(request: Request) {
       customerIntent,
       defaultLocale,
       locales,
-      entitlementGranted,
+      entitlementGranted: entitlements.entitled,
       publicBrandHints: {
         businessName:
           typeof body.businessName === "string" ? body.businessName : undefined,
@@ -114,19 +118,10 @@ export async function POST(request: Request) {
         toneHint: typeof body.toneHint === "string" ? body.toneHint : undefined,
       },
       capabilityPaths: {
-        bookingPath,
-        productPath:
-          typeof body.productPath === "string" && body.productPath.startsWith("/")
-            ? body.productPath
-            : null,
-        checkoutPath:
-          typeof body.checkoutPath === "string" && body.checkoutPath.startsWith("/")
-            ? body.checkoutPath
-            : null,
-        connectPath:
-          typeof body.connectPath === "string" && body.connectPath.startsWith("/")
-            ? body.connectPath
-            : null,
+        bookingPath: capabilityLinks.bookingPath,
+        productPath: capabilityLinks.productPath,
+        checkoutPath: capabilityLinks.checkoutPath,
+        connectPath: capabilityLinks.connectPath,
       },
     });
 
@@ -171,6 +166,13 @@ export async function POST(request: Request) {
         navigationDraftId: persisted.navigationDraftId,
         studioOpenPath: persisted.studioOpenPath,
         messageKey: generated.messageKey,
+        capabilityLinks,
+        entitlements: {
+          entitled: entitlements.entitled,
+          activeProductKeys: entitlements.activeProductKeys,
+          capabilities: [...entitlements.capabilities],
+          unavailable: entitlements.unavailable,
+        },
         livePublicationArmed: false,
       },
       { headers },

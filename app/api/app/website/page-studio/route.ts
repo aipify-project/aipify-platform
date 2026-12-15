@@ -12,10 +12,17 @@ import {
   updateIntelligentStudioDraft,
 } from "@/lib/website-page-studio/persist";
 import { sanitizeWebsitePageDocument } from "@/lib/website-page-studio/schema";
+import { attachWebsitePageMedia } from "@/lib/website-page-studio/media-attach";
+import {
+  applyWhiteLabelRecruitmentBranding,
+  type WhiteLabelRecruitmentBranding,
+} from "@/lib/website-page-studio/white-label";
+import { resolvePageStudioEntitlements } from "@/lib/website-page-studio/entitlements";
 import {
   WEBSITE_PAGE_LIVE_PUBLICATION_ARMED,
   WEBSITE_PAGE_STUDIO_SCHEMA_VERSION,
   type WebsitePageDocument,
+  type WebsitePageMediaRef,
 } from "@/lib/website-page-studio";
 
 export const dynamic = "force-dynamic";
@@ -228,6 +235,48 @@ export async function PATCH(request: Request) {
         },
         { headers },
       );
+    } else if (action === "attach_media") {
+      if (!entitled) {
+        return NextResponse.json({ ok: false, code: "entitlement_denied" }, { status: 403, headers });
+      }
+      const media = Array.isArray(body.media) ? (body.media as WebsitePageMediaRef[]) : [];
+      const attached = attachWebsitePageMedia({
+        document: loaded.document,
+        media,
+        replace: body.replace === true,
+      });
+      if (!attached.ok) {
+        return NextResponse.json(
+          { ok: false, code: attached.errorCode, detail: attached.detail },
+          { status: 400, headers },
+        );
+      }
+      nextDocument = attached.document;
+      messageKey = "websitePageStudio.draftSaved";
+    } else if (action === "apply_white_label") {
+      const catalog = await loadAppSoftwareCatalog(
+        loaded.document.defaultLocale === "no" ||
+          loaded.document.defaultLocale === "sv" ||
+          loaded.document.defaultLocale === "da" ||
+          loaded.document.defaultLocale === "pl" ||
+          loaded.document.defaultLocale === "uk" ||
+          loaded.document.defaultLocale === "es"
+          ? loaded.document.defaultLocale
+          : "en",
+      ).catch(() => null);
+      const entitlements = resolvePageStudioEntitlements(catalog?.activeProductKeys ?? null);
+      const applied = applyWhiteLabelRecruitmentBranding({
+        document: loaded.document,
+        entitlements,
+        branding: (body.branding && typeof body.branding === "object"
+          ? body.branding
+          : {}) as Partial<WhiteLabelRecruitmentBranding>,
+      });
+      if (!applied.ok) {
+        return NextResponse.json({ ok: false, code: applied.errorCode }, { status: 400, headers });
+      }
+      nextDocument = applied.document;
+      messageKey = "websitePageStudio.draftSaved";
     } else if (body.document) {
       const sanitized = sanitizeWebsitePageDocument(body.document);
       if (!sanitized.ok) {

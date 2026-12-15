@@ -1241,6 +1241,10 @@
     },
     "seoTitle": "Título SEO",
     "seoDescription": "Meta descripción",
-    "unsavedWarning": "Tienes cambios sin guardar. Guarda el borrador antes de salir."
+    "unsavedWarning": "Tienes cambios sin guardar. Guarda el borrador antes de salir.",
+    "prepareCandidate": "Preparar candidato de publicación",
+    "publishYesGated": "La publicación en vivo requiere aprobación del propietario. El borrador y el candidato quedan listos.",
+    "rollbackYesGated": "El rollback en vivo requiere aprobación del propietario. Se conserva el historial.",
+    "mediaAttach": "Adjuntar medios"
   }
 }

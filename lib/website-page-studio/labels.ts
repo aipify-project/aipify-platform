@@ -39,6 +39,10 @@ export type WebsitePageStudioLabels = {
   seoTitle: string;
   seoDescription: string;
   unsavedWarning: string;
+  prepareCandidate: string;
+  publishYesGated: string;
+  rollbackYesGated: string;
+  mediaAttach: string;
   productOfAipify: string;
 };
 
@@ -79,6 +83,10 @@ export function buildWebsitePageStudioLabels(t: Translator): WebsitePageStudioLa
     seoTitle: t(`${p}.seoTitle`),
     seoDescription: t(`${p}.seoDescription`),
     unsavedWarning: t(`${p}.unsavedWarning`),
+    prepareCandidate: t(`${p}.prepareCandidate`),
+    publishYesGated: t(`${p}.publishYesGated`),
+    rollbackYesGated: t(`${p}.rollbackYesGated`),
+    mediaAttach: t(`${p}.mediaAttach`),
     productOfAipify: t("branding.productOfAipify"),
   };
 }

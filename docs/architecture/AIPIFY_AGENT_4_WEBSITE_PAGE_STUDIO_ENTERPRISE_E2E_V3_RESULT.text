@@ -66,4 +66,13 @@ CONTINUATION (post-merge independent):
   SEO title/meta editors · unsaved-change warning · request_publish_approval (disarmed, no LIVE)
   Protected Production publishing remains YES-gated.
 
+POST-#989 CONTINUATION:
+  entitlements.ts — product-specific capability gates
+  capability-integration.ts — booking/rental/commerce/connect links (A5 handoff, no prices)
+  white-label.ts — recruitment branding + locked Aipify footer + seller attribution
+  media-attach.ts — tenant-scoped media attach/replace (no ordinary delete)
+  publish-workflow.ts + /candidate|/publish|/rollback APIs
+    candidate prepare allowed; LIVE publish/rollback return live_publication_yes_gated
+  MERGED #989: 19a1a7068 · Production deploy from main (code deploy ≠ LIVE website publish)
+
 END.

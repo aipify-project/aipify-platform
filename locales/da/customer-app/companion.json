@@ -2377,6 +2377,10 @@
     },
     "seoTitle": "SEO-titel",
     "seoDescription": "Metabeskrivelse",
-    "unsavedWarning": "Du har ikke-gemte ændringer. Gem udkastet, før du forlader siden."
+    "unsavedWarning": "Du har ikke-gemte ændringer. Gem udkastet, før du forlader siden.",
+    "prepareCandidate": "Forbered publiceringskandidat",
+    "publishYesGated": "Live-publicering kræver ejergodkendelse. Udkast og kandidat forbliver klar.",
+    "rollbackYesGated": "Live-tilbageførsel kræver ejergodkendelse. Historik bevares.",
+    "mediaAttach": "Tilføj medie"
   }
 }

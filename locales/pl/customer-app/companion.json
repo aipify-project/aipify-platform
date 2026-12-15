@@ -1570,6 +1570,10 @@
     },
     "seoTitle": "Tytuł SEO",
     "seoDescription": "Meta opis",
-    "unsavedWarning": "Masz niezapisane zmiany. Zapisz szkic przed wyjściem."
+    "unsavedWarning": "Masz niezapisane zmiany. Zapisz szkic przed wyjściem.",
+    "prepareCandidate": "Przygotuj kandydata do publikacji",
+    "publishYesGated": "Publikacja na żywo wymaga zgody właściciela. Szkic i kandydat pozostają gotowe.",
+    "rollbackYesGated": "Rollback na żywo wymaga zgody właściciela. Historia jest zachowana.",
+    "mediaAttach": "Dołącz multimedia"
   }
 }
