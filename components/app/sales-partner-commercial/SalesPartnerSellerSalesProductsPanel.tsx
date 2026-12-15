@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import {
@@ -46,23 +47,22 @@ export function SalesPartnerSellerSalesProductsPanel({
     }
   }
 
-  function rowActions(row: SellerSalesProductRow) {
+  function linkCell(row: SellerSalesProductRow) {
+    if (!row.canPromote) {
+      return (
+        <span className="text-sm text-[color:var(--aipify-text-muted)]">
+          {labels.sellerProductsLinkUnavailable}
+        </span>
+      );
+    }
     return (
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           className="rounded-xl border px-3 py-1.5 text-sm"
           onClick={() => void copyText(row.productLinkPath, row.productId)}
-          disabled={!row.canPromote}
         >
           {labels.sellerProductsCopy}
-        </button>
-        <button
-          type="button"
-          className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-3 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-          disabled={!row.canPromote}
-        >
-          {labels.sellerProductsPromote}
         </button>
         {copied === row.productId ? (
           <span className="text-xs text-[color:var(--aipify-text-muted)]">✓</span>
@@ -111,27 +111,57 @@ export function SalesPartnerSellerSalesProductsPanel({
           </p>
         </section>
       ) : (
-        <div className="space-y-3">
-          {model.rows.map((row) => (
-            <section key={row.productId} className={`${AppLayoutClasses.card} space-y-2`}>
-              <div className="flex flex-wrap items-start gap-3">
-                <div className="min-w-0 flex-1 space-y-1">
-                  <h3 className="font-semibold">{row.name}</h3>
-                  {row.referencePriceLabel ? (
-                    <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                      {row.referencePriceLabel}
+        <section className={`${AppLayoutClasses.card} overflow-x-auto`}>
+          <table className="min-w-full border-collapse text-left text-sm">
+            <caption className="sr-only">{labels.sellerProductsTitle}</caption>
+            <thead>
+              <tr className="border-b border-[color:var(--aipify-border)] text-[color:var(--aipify-text-secondary)]">
+                <th scope="col" className="px-3 py-2 font-medium">
+                  {labels.sellerProductsColName}
+                </th>
+                <th scope="col" className="px-3 py-2 font-medium">
+                  {labels.sellerProductsColPrice}
+                </th>
+                <th scope="col" className="px-3 py-2 font-medium">
+                  {labels.sellerProductsColCommission}
+                </th>
+                <th scope="col" className="px-3 py-2 font-medium">
+                  {labels.sellerProductsColLink}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {model.rows.map((row) => (
+                <tr
+                  key={row.productId}
+                  className="border-t border-[color:var(--aipify-border)] align-top"
+                  data-product-id={row.productId}
+                >
+                  <td className="px-3 py-3">
+                    <Link
+                      href={`/app/sales-partner/products`}
+                      className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
+                    >
+                      {row.name}
+                    </Link>
+                    <p className="mt-0.5 text-xs text-[color:var(--aipify-text-muted)]">
+                      {labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger}
                     </p>
-                  ) : null}
-                  <p className="text-sm">{row.commissionLabel}</p>
-                  <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                    {labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger}
-                  </p>
-                </div>
-              </div>
-              {rowActions(row)}
-            </section>
-          ))}
-        </div>
+                  </td>
+                  <td className="px-3 py-3 text-[color:var(--aipify-text-secondary)]">
+                    {row.referencePriceLabel ?? labels.sellerProductsValueUnavailable}
+                  </td>
+                  <td className="px-3 py-3">
+                    {row.commissionConfigured
+                      ? row.commissionLabel
+                      : labels.sellerProductsValueUnavailable}
+                  </td>
+                  <td className="px-3 py-3">{linkCell(row)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       )}
     </div>
   );

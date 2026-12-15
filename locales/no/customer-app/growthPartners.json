@@ -1381,7 +1381,13 @@
       "promote": "Promoter",
       "trackingUnavailable": "Sporing er ikke verifisert ennå. Lenker kan forberedes, men salg krediteres ikke før tilkoblingen er verifisert.",
       "empty": "Ingen publiserte produkter er tilgjengelige ennå.",
-      "inactive": "Selger­tilgang er ikke aktiv for dette programmet."
+      "inactive": "Selger­tilgang er ikke aktiv for dette programmet.",
+      "colName": "Navn",
+      "colPrice": "Pris",
+      "colCommission": "Provisjon",
+      "colLink": "Lenke",
+      "linkUnavailable": "Sertifisering eller publisering kreves før en salgbar lenke er tilgjengelig.",
+      "valueUnavailable": "Ikke konfigurert"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner er midlertidig utilgjengelig",

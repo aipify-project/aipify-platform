@@ -290,6 +290,37 @@ export function summarizeStripeLiveOwnerManifestV1(): {
   };
 }
 
+/** Display-safe listing of all configured commercial price variants (no secrets). */
+export type StripeLiveOwnerManifestDisplayRow = {
+  manifestKey: string;
+  displayProduct: string;
+  capacityLabel: string;
+  interval: StripeLiveManifestInterval;
+  currency: "NOK";
+  unitAmountMinor: number;
+  hasExplicitPriceId: boolean;
+  /** Masked hint only — never the full secret key. */
+  priceIdHint: string | null;
+  notes: string | null;
+};
+
+export function listConfiguredCommercialPriceVariantsV1(): readonly StripeLiveOwnerManifestDisplayRow[] {
+  return STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.map((row) => {
+    const id = row.stripePriceId;
+    return {
+      manifestKey: row.manifestKey,
+      displayProduct: row.displayProduct,
+      capacityLabel: row.capacityLabel,
+      interval: row.interval,
+      currency: row.currency,
+      unitAmountMinor: row.unitAmountMinor,
+      hasExplicitPriceId: Boolean(id),
+      priceIdHint: id ? `${id.slice(0, 10)}…${id.slice(-4)}` : null,
+      notes: row.notes ?? null,
+    };
+  });
+}
+
 export function evaluateStripeLiveManifestPriceProof(input: {
   row: StripeLiveOwnerManifestRow;
   price: StripePriceProof;

@@ -877,7 +877,13 @@
       "promote": "Promote",
       "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
       "empty": "No published products are available to promote yet.",
-      "inactive": "Seller access is not active for this program."
+      "inactive": "Seller access is not active for this program.",
+      "colName": "Nazwa",
+      "colPrice": "Cena",
+      "colCommission": "Prowizja",
+      "colLink": "Link",
+      "linkUnavailable": "Wymagana jest certyfikacja lub publikacja, zanim będzie dostępny link do sprzedaży.",
+      "valueUnavailable": "Nie skonfigurowano"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner jest tymczasowo niedostępny",

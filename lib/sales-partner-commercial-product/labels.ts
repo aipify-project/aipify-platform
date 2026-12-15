@@ -311,6 +311,12 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsTrackingUnavailable: string;
   sellerProductsEmpty: string;
   sellerProductsInactive: string;
+  sellerProductsColName: string;
+  sellerProductsColPrice: string;
+  sellerProductsColCommission: string;
+  sellerProductsColLink: string;
+  sellerProductsLinkUnavailable: string;
+  sellerProductsValueUnavailable: string;
   commissionRuleTitle: string;
   commissionRuleSubtitle: string;
   commissionRuleFixed: string;
@@ -1174,6 +1180,12 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsTrackingUnavailable: t(`${NS}.sellerProducts.trackingUnavailable`),
     sellerProductsEmpty: t(`${NS}.sellerProducts.empty`),
     sellerProductsInactive: t(`${NS}.sellerProducts.inactive`),
+    sellerProductsColName: t(`${NS}.sellerProducts.colName`),
+    sellerProductsColPrice: t(`${NS}.sellerProducts.colPrice`),
+    sellerProductsColCommission: t(`${NS}.sellerProducts.colCommission`),
+    sellerProductsColLink: t(`${NS}.sellerProducts.colLink`),
+    sellerProductsLinkUnavailable: t(`${NS}.sellerProducts.linkUnavailable`),
+    sellerProductsValueUnavailable: t(`${NS}.sellerProducts.valueUnavailable`),
     commissionRuleTitle: t(`${NS}.commissionRule.title`),
     commissionRuleSubtitle: t(`${NS}.commissionRule.subtitle`),
     commissionRuleFixed: t(`${NS}.commissionRule.fixed`),

@@ -115,6 +115,54 @@ export function defaultProductCommissionDraft(): ProductCommissionRegisterDraft 
   };
 }
 
+/**
+ * Lightweight duplicate-from-template: presentation only.
+ * Fresh draft identity — never copies Stripe/provider mappings, sales links,
+ * commission amounts, or publication/history state.
+ */
+export function duplicateProductCommissionPresentationDraft(
+  source: ProductCommissionRegisterDraft,
+  opts?: { nameSuffix?: string },
+): ProductCommissionRegisterDraft {
+  const base = defaultProductCommissionDraft();
+  const suffix = (opts?.nameSuffix ?? " (copy)").trim() || " (copy)";
+  const name = source.productName.trim();
+  return {
+    ...base,
+    productName: name ? `${name}${suffix}` : suffix.trim(),
+    shortDescription: source.shortDescription,
+    imageUrl: source.imageUrl,
+    currency: source.currency?.trim() ? source.currency.trim().toUpperCase() : base.currency,
+    isSubscriptionProduct: source.isSubscriptionProduct === true,
+    publicationStatus: "draft",
+    providerNamespace: null,
+    externalProductId: null,
+    externalVariantId: null,
+    salesPageUrl: null,
+    fixedAmountMajor: null,
+    percentRate: null,
+    mode: "fixed",
+    referencePriceMajor: null,
+  };
+}
+
+/** Activate for new seller offers (published). Does not mutate Core until writers are on. */
+export function activateProductCommissionDraft(
+  draft: ProductCommissionRegisterDraft,
+): ProductCommissionRegisterDraft {
+  return { ...draft, publicationStatus: "published" };
+}
+
+/**
+ * Deactivate new offers without deleting history.
+ * Archived = stop new promotions; existing attributed sales remain.
+ */
+export function deactivateProductCommissionDraft(
+  draft: ProductCommissionRegisterDraft,
+): ProductCommissionRegisterDraft {
+  return { ...draft, publicationStatus: "archived" };
+}
+
 function isHttpsUrl(value: string): boolean {
   try {
     const u = new URL(value);
