@@ -38,6 +38,11 @@ export {
 } from "./enterprise-bundle";
 
 export {
+  buildOperationalTelemetryBundle,
+  type OperationalTelemetryBundle,
+} from "./operational-telemetry";
+
+export {
   buildPlatformControlCenterViewModel,
   buildPlatformControlCenterOverlays,
   buildPlatformControlCenterRobotHealth,

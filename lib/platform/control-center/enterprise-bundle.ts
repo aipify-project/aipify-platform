@@ -33,6 +33,10 @@ import { CONTROL_CENTER_TABS, type ControlCenterTab } from "./tabs";
 import {
   buildPlatformControlCenterViewModel,
 } from "./view-model";
+import {
+  buildOperationalTelemetryBundle,
+  type OperationalTelemetryBundle,
+} from "./operational-telemetry";
 
 export type EnterpriseControlCenterBundle = {
   contractVersion: typeof MASTER_REGISTRY_CONTRACT_VERSION;
@@ -71,6 +75,7 @@ export type EnterpriseControlCenterBundle = {
   privilegedControls: typeof PRIVILEGED_CONTROL_DESIGNS;
   quickLinks: ReturnType<typeof buildPlatformControlCenterViewModel>["quickLinks"];
   opsHubLinks: ReturnType<typeof buildPlatformControlCenterViewModel>["opsHubLinks"];
+  telemetry: OperationalTelemetryBundle;
   secretsExposed: false;
   crossTenantDataExposed: false;
 };
@@ -113,6 +118,7 @@ export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBun
     privilegedControls: PRIVILEGED_CONTROL_DESIGNS,
     quickLinks: base.quickLinks,
     opsHubLinks: base.opsHubLinks,
+    telemetry: buildOperationalTelemetryBundle(),
     secretsExposed: false,
     crossTenantDataExposed: false,
   };

@@ -422,6 +422,19 @@ export function EnterpriseControlCenterPanel({
               </li>
             ))}
           </ul>
+          <h3 className="mt-6 text-sm font-semibold text-slate-900">{labels.serviceObservationsTitle}</h3>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {bundle.telemetry.services.map((svc) => (
+              <li
+                key={svc.id}
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
+              >
+                <div className="font-medium capitalize text-slate-900">{svc.id}</div>
+                <div className="mt-1 text-slate-700">{svc.observation}</div>
+                <div className="mt-1 text-xs text-slate-500">{svc.note}</div>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 
@@ -439,6 +452,15 @@ export function EnterpriseControlCenterPanel({
               <div className="mt-1 text-slate-700">{labels.unverified}</div>
             </div>
           </div>
+          <p className="mt-4 text-xs text-slate-500">
+            {labels.costSourceLabel}: {bundle.telemetry.costs.source}
+          </p>
+          <p className="mt-2 text-xs text-slate-500">
+            {labels.automationHandlerCount.replace(
+              "{count}",
+              String(bundle.telemetry.automationHandlerCount),
+            )}
+          </p>
         </section>
       ) : null}
 

@@ -8834,6 +8834,11 @@
         "title": "Email Studio",
         "description": "Review Aipify system email events and templates. Merchant brand overrides stay in Sales Partner. Ask Kompis when you need clearer wording — drafts only, never auto-send.",
         "cta": "Open Email Studio"
+      },
+      "newsletter": {
+        "title": "Newsletter",
+        "description": "Twice-monthly product newsletter drafts, audience rules and proposed schedule — send stays gated.",
+        "cta": "Open newsletter"
       }
     }
   },
@@ -10936,7 +10941,44 @@
       "gate": "Send gate",
       "notes": "Notes"
     },
-    "templateUnavailable": "No template mapped yet"
+    "templateUnavailable": "No template mapped yet",
+    "workspace": {
+      "title": "Template workspace",
+      "hint": "Edit drafts, apply Buddy suggestions, preview and approve versions. Sending stays disarmed until owner YES.",
+      "library": "Template library",
+      "editor": "Editor",
+      "preview": "Preview",
+      "locale": "Language",
+      "subject": "Subject",
+      "heading": "Heading",
+      "body": "Body",
+      "kompis": "Buddy suggestions",
+      "applyKompis": "Apply suggestion",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve version",
+      "resetOriginal": "Reset to original",
+      "sendDisarmed": "Outbound send disarmed",
+      "merchantStudio": "Open merchant Email Studio",
+      "translations": "Language Center translations",
+      "generateTranslations": "Generate locale drafts",
+      "noSelection": "Select a template to begin.",
+      "approval": "Approval state"
+    },
+    "newsletter": {
+      "title": "Aipify newsletter",
+      "hint": "Twice-monthly product newsletter. Audience and schedule stay gated until exact owner YES.",
+      "schedule": "Proposed schedule",
+      "audience": "Audience",
+      "products": "Product cards",
+      "intro": "Intro",
+      "preview": "Localized preview",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve draft",
+      "pause": "Emergency pause",
+      "disarmed": "Schedule and send disarmed",
+      "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
+      "nextOccurrence": "Next proposed occurrence"
+    }
   },
   "masterEngineInventory": {
     "title": "Master Engine Inventory",
@@ -11111,13 +11153,15 @@
     },
     "health": {
       "title": "Operational health",
-      "hint": "Communication gates and known gaps. Unknown stays unknown — never false healthy."
+      "hint": "Communication gates and known gaps. Unknown stays unknown — never false healthy.",
+      "serviceObservations": "Service observations"
     },
     "costs": {
       "title": "Usage and costs",
       "hint": "Budget versus actual spend stay separate. Actual spend is unverified until metering is LIVE.",
       "budget": "Budget",
-      "actual": "Actual spend"
+      "actual": "Actual spend",
+      "source": "Cost source"
     },
     "activity": {
       "title": "Activity",

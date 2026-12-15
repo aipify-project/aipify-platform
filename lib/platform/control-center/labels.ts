@@ -63,6 +63,8 @@ export type EnterpriseControlCenterLabels = {
   automationHint: string;
   automationHandlerCount: string;
   automationDisarmed: string;
+  serviceObservationsTitle: string;
+  costSourceLabel: string;
 };
 
 export function buildEnterpriseControlCenterLabels(t: Translator): EnterpriseControlCenterLabels {
@@ -138,5 +140,7 @@ export function buildEnterpriseControlCenterLabels(t: Translator): EnterpriseCon
     automationHint: t(`${p}.automation.hint`),
     automationHandlerCount: t(`${p}.automation.handlerCount`),
     automationDisarmed: t(`${p}.automation.disarmed`),
+    serviceObservationsTitle: t(`${p}.health.serviceObservations`),
+    costSourceLabel: t(`${p}.costs.source`),
   };
 }

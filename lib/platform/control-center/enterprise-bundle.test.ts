@@ -18,6 +18,9 @@ assert.equal(bundle.automation.outboundDisarmed, true);
 assert.ok(bundle.automation.handlerCount >= 10);
 assert.equal(bundle.orchestration.budgetActualVerified, false);
 assert.equal(bundle.activity.liveEventCountsVerified, false);
+assert.equal(bundle.telemetry.liveCountsVerified, false);
+assert.equal(bundle.telemetry.costs.actualSpendVerified, false);
+assert.ok(bundle.telemetry.services.length >= 5);
 assert.ok(bundle.privilegedControls.every((c) => c.enabled === false));
 assert.equal(
   CONTROL_CENTER_CONSOLIDATION.legacyRedirectTarget,

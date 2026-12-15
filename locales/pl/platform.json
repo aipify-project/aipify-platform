@@ -8837,6 +8837,11 @@
         "title": "Studio e-mail",
         "description": "Przeglądaj zdarzenia i szablony e-mail systemu Aipify. Dostosowania marki pozostają w Sales Partner. Buddy pomaga dopracować treść — tylko szkice, bez automatycznego wysyłania.",
         "cta": "Otwórz Studio e-mail"
+      },
+      "newsletter": {
+        "title": "Newsletter",
+        "description": "Dwumiesięczny newsletter produktowy z regułami odbiorców i proponowanym harmonogramem — wysyłka pozostaje wyłączona.",
+        "cta": "Otwórz newsletter"
       }
     }
   },
@@ -10933,7 +10938,44 @@
       "gate": "Brama wysyłki",
       "notes": "Uwagi"
     },
-    "templateUnavailable": "Brak przypisanego szablonu"
+    "templateUnavailable": "Brak przypisanego szablonu",
+    "workspace": {
+      "title": "Przestrzeń szablonów",
+      "hint": "Edit drafts, apply Buddy suggestions, preview and approve versions. Sending stays disarmed until owner YES.",
+      "library": "Template library",
+      "editor": "Editor",
+      "preview": "Preview",
+      "locale": "Language",
+      "subject": "Subject",
+      "heading": "Heading",
+      "body": "Body",
+      "kompis": "Sugestie Buddy",
+      "applyKompis": "Apply suggestion",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve version",
+      "resetOriginal": "Reset to original",
+      "sendDisarmed": "Wysyłka wychodząca wyłączona",
+      "merchantStudio": "Open merchant Email Studio",
+      "translations": "Language Center translations",
+      "generateTranslations": "Generate locale drafts",
+      "noSelection": "Wybierz szablon, aby zacząć.",
+      "approval": "Approval state"
+    },
+    "newsletter": {
+      "title": "Newsletter Aipify",
+      "hint": "Twice-monthly product newsletter. Audience and schedule stay gated until exact owner YES.",
+      "schedule": "Proposed schedule",
+      "audience": "Audience",
+      "products": "Product cards",
+      "intro": "Intro",
+      "preview": "Localized preview",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve draft",
+      "pause": "Awaryjne wstrzymanie",
+      "disarmed": "Harmonogram i wysyłka wyłączone",
+      "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
+      "nextOccurrence": "Next proposed occurrence"
+    }
   },
   "masterEngineInventory": {
     "title": "Inwentarz silników głównych",
@@ -11108,13 +11150,15 @@
     },
     "health": {
       "title": "Zdrowie operacyjne",
-      "hint": "Bramy komunikacji i znane luki. Nieznane pozostaje nieznane — nigdy fałszywe healthy."
+      "hint": "Bramy komunikacji i znane luki. Nieznane pozostaje nieznane — nigdy fałszywe healthy.",
+      "serviceObservations": "Obserwacje usług"
     },
     "costs": {
       "title": "Użycie i koszty",
       "hint": "Budżet i rzeczywiste wydatki osobno. Rzeczywiste wydatki niezweryfikowane do LIVE pomiaru.",
       "budget": "Budżet",
-      "actual": "Rzeczywiste wydatki"
+      "actual": "Rzeczywiste wydatki",
+      "source": "Źródło kosztów"
     },
     "activity": {
       "title": "Aktywność",

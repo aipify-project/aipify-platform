@@ -8837,6 +8837,11 @@
         "title": "E-poststudio",
         "description": "Granska Aipifys systemhändelser och e-postmallar. Företagets anpassningar finns i Sales Partner. Fråga Kompis om hjälp med formuleringar — endast utkast, aldrig autosändning.",
         "cta": "Öppna E-poststudio"
+      },
+      "newsletter": {
+        "title": "Nyhetsbrev",
+        "description": "Produktnyhetsbrev två gånger i månaden med publik och föreslaget schema — sändning förblir avstängd.",
+        "cta": "Öppna nyhetsbrev"
       }
     }
   },
@@ -10933,7 +10938,44 @@
       "gate": "Utskicksspärr",
       "notes": "Anteckningar"
     },
-    "templateUnavailable": "Ingen mall är kopplad ännu"
+    "templateUnavailable": "Ingen mall är kopplad ännu",
+    "workspace": {
+      "title": "Mallarbetsyta",
+      "hint": "Edit drafts, apply Buddy suggestions, preview and approve versions. Sending stays disarmed until owner YES.",
+      "library": "Template library",
+      "editor": "Editor",
+      "preview": "Preview",
+      "locale": "Language",
+      "subject": "Subject",
+      "heading": "Heading",
+      "body": "Body",
+      "kompis": "Buddy-förslag",
+      "applyKompis": "Apply suggestion",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve version",
+      "resetOriginal": "Reset to original",
+      "sendDisarmed": "Utgående sändning avstängd",
+      "merchantStudio": "Open merchant Email Studio",
+      "translations": "Language Center translations",
+      "generateTranslations": "Generate locale drafts",
+      "noSelection": "Välj en mall för att börja.",
+      "approval": "Approval state"
+    },
+    "newsletter": {
+      "title": "Aipify-nyhetsbrev",
+      "hint": "Twice-monthly product newsletter. Audience and schedule stay gated until exact owner YES.",
+      "schedule": "Proposed schedule",
+      "audience": "Audience",
+      "products": "Product cards",
+      "intro": "Intro",
+      "preview": "Localized preview",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve draft",
+      "pause": "Nödstopp",
+      "disarmed": "Schema och sändning avstängda",
+      "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
+      "nextOccurrence": "Next proposed occurrence"
+    }
   },
   "masterEngineInventory": {
     "title": "Inventering av huvudmotorer",
@@ -11108,13 +11150,15 @@
     },
     "health": {
       "title": "Operativ hälsa",
-      "hint": "Kommunikationsgrindar och kända luckor. Okänt förblir okänt — aldrig falskt hälsosamt."
+      "hint": "Kommunikationsgrindar och kända luckor. Okänt förblir okänt — aldrig falskt hälsosamt.",
+      "serviceObservations": "Tjänsteobservationer"
     },
     "costs": {
       "title": "Användning och kostnader",
       "hint": "Budget och faktisk förbrukning hålls åtskilda. Faktisk förbrukning är overifierad tills mätning är LIVE.",
       "budget": "Budget",
-      "actual": "Faktisk förbrukning"
+      "actual": "Faktisk förbrukning",
+      "source": "Kostnadskälla"
     },
     "activity": {
       "title": "Aktivitet",

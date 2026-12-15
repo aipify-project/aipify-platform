@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Megaphone, Mail } from "lucide-react";
+import { Megaphone, Mail, Newspaper } from "lucide-react";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -7,7 +7,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 
 /**
- * Communications landing — announcements and outgoing message drafts.
+ * Communications landing — announcements, Email Studio, newsletter drafts.
  * Not a support ticket inbox (that remains under Customers → Support).
  */
 export default async function PlatformCommunicationsPage() {
@@ -22,6 +22,13 @@ export default async function PlatformCommunicationsPage() {
       description: t("platform.communications.cards.emailStudio.description"),
       cta: t("platform.communications.cards.emailStudio.cta"),
       icon: Mail,
+    },
+    {
+      href: "/platform/communications/email-studio#newsletter",
+      title: t("platform.communications.cards.newsletter.title"),
+      description: t("platform.communications.cards.newsletter.description"),
+      cta: t("platform.communications.cards.newsletter.cta"),
+      icon: Newspaper,
     },
     {
       href: "/platform/communications/announcement-center",

@@ -1,0 +1,304 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { CheckCircle2, Eye, Languages, RotateCcw, Sparkles } from "lucide-react";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import { PlatformLayoutClasses } from "@/lib/design";
+import {
+  EMAIL_STUDIO_KOMPIS_ACTIONS,
+  type EmailStudioKompisAction,
+} from "@/lib/email-studio/kompis-assist";
+import {
+  advancePlatformEmailStudioApproval,
+  applyKompisToPlatformSession,
+  listPlatformEmailStudioLibrary,
+  openPlatformEmailStudioSession,
+  previewPlatformEmailStudioSession,
+  resetPlatformEmailStudioToOriginal,
+  supportedEmailStudioLocales,
+  type PlatformEmailStudioSession,
+} from "@/lib/email-studio/platform-workspace";
+import {
+  applyLocaleVariantToDraft,
+  buildAllLocaleTranslationDrafts,
+  markEmailStudioTranslationReviewed,
+} from "@/lib/email-studio/translation-workflow";
+import type { Locale } from "@/lib/i18n/config";
+
+type Labels = {
+  workspaceTitle: string;
+  workspaceHint: string;
+  libraryTitle: string;
+  editorTitle: string;
+  previewTitle: string;
+  localeLabel: string;
+  subjectLabel: string;
+  headingLabel: string;
+  bodyLabel: string;
+  kompisTitle: string;
+  applyKompis: string;
+  markReviewed: string;
+  markApproved: string;
+  resetOriginal: string;
+  sendDisarmed: string;
+  merchantStudioCta: string;
+  languageCenterCta: string;
+  translationsTitle: string;
+  generateTranslations: string;
+  noSelection: string;
+  approvalLabel: string;
+};
+
+export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
+  const library = useMemo(() => listPlatformEmailStudioLibrary(), []);
+  const locales = useMemo(() => supportedEmailStudioLocales(), []);
+  const [session, setSession] = useState<PlatformEmailStudioSession | null>(null);
+  const [kompisAction, setKompisAction] = useState<EmailStudioKompisAction>("improve_text");
+  const [translationCount, setTranslationCount] = useState(0);
+
+  const preview = session ? previewPlatformEmailStudioSession(session) : null;
+
+  function selectTemplate(templateKey: string, locale: Locale = "en") {
+    const opened = openPlatformEmailStudioSession({ templateKey, locale });
+    if ("ok" in opened && opened.ok === false) return;
+    setSession(opened as PlatformEmailStudioSession);
+    setTranslationCount(0);
+  }
+
+  return (
+    <div className="mt-8 space-y-6">
+      <section className={PlatformLayoutClasses.card}>
+        <h2 className="text-lg font-semibold text-slate-900">{labels.workspaceTitle}</h2>
+        <p className="mt-2 text-sm text-slate-600">{labels.workspaceHint}</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <AipifyStatusBadge kind="restricted" label={labels.sendDisarmed} />
+          <Link
+            href="/platform/language-center"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800"
+          >
+            <Languages className="h-4 w-4 text-[#7C3AED]" aria-hidden="true" />
+            {labels.languageCenterCta}
+          </Link>
+          <Link
+            href="/app/sales-partner/settings?tab=email"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800"
+          >
+            {labels.merchantStudioCta}
+          </Link>
+        </div>
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        <section className={`${PlatformLayoutClasses.card} lg:col-span-4`}>
+          <h3 className="text-sm font-semibold text-slate-900">{labels.libraryTitle}</h3>
+          <ul className="mt-4 max-h-[520px] space-y-2 overflow-y-auto">
+            {library.map((item) => {
+              const active = session?.libraryItem.templateKey === item.templateKey;
+              return (
+                <li key={item.templateKey}>
+                  <button
+                    type="button"
+                    onClick={() => selectTemplate(item.templateKey)}
+                    className={`w-full rounded-xl border px-3 py-3 text-left text-sm transition ${
+                      active
+                        ? "border-green-600 ring-2 ring-green-600/30 bg-white"
+                        : "border-slate-200 bg-white hover:border-[#7C3AED]/40"
+                    }`}
+                  >
+                    <div className="font-medium text-slate-900">{item.briefLabel}</div>
+                    <div className="mt-1 text-xs text-slate-500">{item.templateKey}</div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className={`${PlatformLayoutClasses.card} lg:col-span-4`}>
+          <h3 className="text-sm font-semibold text-slate-900">{labels.editorTitle}</h3>
+          {!session ? (
+            <p className="mt-4 text-sm text-slate-600">{labels.noSelection}</p>
+          ) : (
+            <div className="mt-4 space-y-3">
+              <label className="block text-sm text-slate-700">
+                <span className="font-medium">{labels.localeLabel}</span>
+                <select
+                  className="mt-1 h-11 w-full rounded-lg border border-slate-200 px-3"
+                  value={session.locale}
+                  onChange={(e) => selectTemplate(session.libraryItem.templateKey, e.target.value as Locale)}
+                >
+                  {locales.map((loc) => (
+                    <option key={loc} value={loc}>
+                      {loc}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm text-slate-700">
+                <span className="font-medium">{labels.subjectLabel}</span>
+                <input
+                  className="mt-1 h-11 w-full rounded-lg border border-slate-200 px-3"
+                  value={session.working.subject}
+                  onChange={(e) =>
+                    setSession({
+                      ...session,
+                      working: { ...session.working, subject: e.target.value, versionStatus: "draft" },
+                      approvalState: "draft",
+                    })
+                  }
+                />
+              </label>
+              <label className="block text-sm text-slate-700">
+                <span className="font-medium">{labels.headingLabel}</span>
+                <input
+                  className="mt-1 h-11 w-full rounded-lg border border-slate-200 px-3"
+                  value={session.working.heading}
+                  onChange={(e) =>
+                    setSession({
+                      ...session,
+                      working: { ...session.working, heading: e.target.value, versionStatus: "draft" },
+                      approvalState: "draft",
+                    })
+                  }
+                />
+              </label>
+              <label className="block text-sm text-slate-700">
+                <span className="font-medium">{labels.bodyLabel}</span>
+                <textarea
+                  className="mt-1 min-h-[140px] w-full rounded-lg border border-slate-200 px-3 py-2"
+                  value={session.working.body}
+                  onChange={(e) =>
+                    setSession({
+                      ...session,
+                      working: { ...session.working, body: e.target.value, versionStatus: "draft" },
+                      approvalState: "draft",
+                    })
+                  }
+                />
+              </label>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
+                  <Sparkles className="h-4 w-4 text-[#7C3AED]" aria-hidden="true" />
+                  {labels.kompisTitle}
+                </div>
+                <select
+                  className="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm"
+                  value={kompisAction}
+                  onChange={(e) => setKompisAction(e.target.value as EmailStudioKompisAction)}
+                >
+                  {EMAIL_STUDIO_KOMPIS_ACTIONS.map((action) => (
+                    <option key={action} value={action}>
+                      {action}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="mt-2 inline-flex h-11 items-center gap-2 rounded-lg bg-[#7C3AED] px-3 text-sm font-medium text-white"
+                  onClick={() =>
+                    setSession(
+                      applyKompisToPlatformSession(session, {
+                        action: kompisAction,
+                        field: "body",
+                      }),
+                    )
+                  }
+                >
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  {labels.applyKompis}
+                </button>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm"
+                  onClick={() => {
+                    const next = advancePlatformEmailStudioApproval(session, "reviewed");
+                    if (next.ok) setSession(next.session);
+                  }}
+                >
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  {labels.markReviewed}
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-green-600 bg-white px-3 text-sm text-green-800 ring-1 ring-green-600/20"
+                  onClick={() => {
+                    const next = advancePlatformEmailStudioApproval(session, "approved_inactive");
+                    if (next.ok) setSession(next.session);
+                  }}
+                >
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  {labels.markApproved}
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm"
+                  onClick={() => setSession(resetPlatformEmailStudioToOriginal(session))}
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  {labels.resetOriginal}
+                </button>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 p-3">
+                <div className="text-sm font-medium text-slate-900">{labels.translationsTitle}</div>
+                <button
+                  type="button"
+                  className="mt-2 inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm"
+                  onClick={() => {
+                    const variants = buildAllLocaleTranslationDrafts(session.working);
+                    const no = variants.find((v) => v.locale === "no");
+                    if (!no) return;
+                    const reviewed = markEmailStudioTranslationReviewed(no);
+                    const nextDraft = applyLocaleVariantToDraft(session.working, reviewed);
+                    setSession({
+                      ...session,
+                      working: nextDraft,
+                      locale: reviewed.locale,
+                      approvalState: "draft",
+                    });
+                    setTranslationCount(variants.length);
+                  }}
+                >
+                  <Languages className="h-4 w-4 text-[#7C3AED]" aria-hidden="true" />
+                  {labels.generateTranslations}
+                </button>
+                {translationCount > 0 ? (
+                  <p className="mt-2 text-xs text-slate-600">{translationCount}</p>
+                ) : null}
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className={`${PlatformLayoutClasses.card} lg:col-span-4`}>
+          <h3 className="text-sm font-semibold text-slate-900">{labels.previewTitle}</h3>
+          {!preview || !session ? (
+            <p className="mt-4 text-sm text-slate-600">{labels.noSelection}</p>
+          ) : (
+            <div className="mt-4 space-y-3">
+              <p className="text-sm text-slate-700">
+                {labels.approvalLabel}: {session.approvalState}
+              </p>
+              <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800">
+                <div className="font-semibold">{session.working.subject}</div>
+                <div className="mt-2 whitespace-pre-wrap text-slate-700">{session.working.body}</div>
+              </div>
+              <div
+                className="max-h-[360px] overflow-auto rounded-xl border border-slate-200 bg-[#F7F6F3] p-3 text-xs"
+                dangerouslySetInnerHTML={{ __html: preview.html }}
+              />
+              <p className="text-xs text-slate-500">
+                Diff fields: {preview.diff.fields.filter((f) => f.changed).length}
+              </p>
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}

@@ -1,19 +1,21 @@
 import Link from "next/link";
 import { Languages, Mail } from "lucide-react";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
+import { PlatformEmailStudioWorkspace } from "@/components/platform/communications/PlatformEmailStudioWorkspace";
+import { PlatformNewsletterPanel } from "@/components/platform/communications/PlatformNewsletterPanel";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { COMMERCIAL_READINESS_EMAIL_EVENT_MATRIX } from "@/lib/email-studio/commercial-readiness-event-matrix";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import type { Locale } from "@/lib/i18n/config";
 
 /**
- * Platform Email Studio hub — inventory of existing system events/templates.
- * Does not create a parallel mailer. Merchant overrides remain in Sales Partner.
- * Delivery stays fail-closed; no send from this page.
+ * Platform Email Studio hub — functional workspace + newsletter management.
+ * Merchant overrides remain in Sales Partner. Delivery stays fail-closed.
  */
 export default async function PlatformEmailStudioPage() {
-  const locale = await getLocale();
+  const locale = (await getLocale()) as Locale;
   const dict = await getDictionary(locale, ["platform"]);
   const t = createTranslator(dict);
 
@@ -44,6 +46,51 @@ export default async function PlatformEmailStudioPage() {
           </Link>
         </div>
       </div>
+
+      <PlatformEmailStudioWorkspace
+        labels={{
+          workspaceTitle: t("platform.emailStudio.workspace.title"),
+          workspaceHint: t("platform.emailStudio.workspace.hint"),
+          libraryTitle: t("platform.emailStudio.workspace.library"),
+          editorTitle: t("platform.emailStudio.workspace.editor"),
+          previewTitle: t("platform.emailStudio.workspace.preview"),
+          localeLabel: t("platform.emailStudio.workspace.locale"),
+          subjectLabel: t("platform.emailStudio.workspace.subject"),
+          headingLabel: t("platform.emailStudio.workspace.heading"),
+          bodyLabel: t("platform.emailStudio.workspace.body"),
+          kompisTitle: t("platform.emailStudio.workspace.kompis"),
+          applyKompis: t("platform.emailStudio.workspace.applyKompis"),
+          markReviewed: t("platform.emailStudio.workspace.markReviewed"),
+          markApproved: t("platform.emailStudio.workspace.markApproved"),
+          resetOriginal: t("platform.emailStudio.workspace.resetOriginal"),
+          sendDisarmed: t("platform.emailStudio.workspace.sendDisarmed"),
+          merchantStudioCta: t("platform.emailStudio.workspace.merchantStudio"),
+          languageCenterCta: t("platform.emailStudio.languageCenterCta"),
+          translationsTitle: t("platform.emailStudio.workspace.translations"),
+          generateTranslations: t("platform.emailStudio.workspace.generateTranslations"),
+          noSelection: t("platform.emailStudio.workspace.noSelection"),
+          approvalLabel: t("platform.emailStudio.workspace.approval"),
+        }}
+      />
+
+      <PlatformNewsletterPanel
+        locale={locale}
+        labels={{
+          title: t("platform.emailStudio.newsletter.title"),
+          hint: t("platform.emailStudio.newsletter.hint"),
+          scheduleTitle: t("platform.emailStudio.newsletter.schedule"),
+          audienceTitle: t("platform.emailStudio.newsletter.audience"),
+          productsTitle: t("platform.emailStudio.newsletter.products"),
+          introLabel: t("platform.emailStudio.newsletter.intro"),
+          previewTitle: t("platform.emailStudio.newsletter.preview"),
+          markReviewed: t("platform.emailStudio.newsletter.markReviewed"),
+          markApproved: t("platform.emailStudio.newsletter.markApproved"),
+          pause: t("platform.emailStudio.newsletter.pause"),
+          disarmed: t("platform.emailStudio.newsletter.disarmed"),
+          unverifiedCount: t("platform.emailStudio.newsletter.unverifiedCount"),
+          nextOccurrence: t("platform.emailStudio.newsletter.nextOccurrence"),
+        }}
+      />
 
       <section className={`${PlatformLayoutClasses.card} mt-8`}>
         <h2 className="text-lg font-semibold text-slate-900">
