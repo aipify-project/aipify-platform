@@ -122,6 +122,7 @@ if (prepared.ok) {
   assert.equal(prepared.envelope.deliveryArmed.push, false);
   assert.equal(prepared.envelope.deliveryArmed.platform, true);
   assert.ok(prepared.envelope.channels.platform.recipientUserRefs.includes("user_ops_1"));
+  assert.equal(prepared.envelope.connectMonitorTag, "comm.ops_monitor");
 }
 
 console.log("operational-monitoring.test.ts: ok");
