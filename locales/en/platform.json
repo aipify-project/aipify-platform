@@ -10962,7 +10962,9 @@
       "translations": "Language Center translations",
       "generateTranslations": "Generate locale drafts",
       "noSelection": "Select a template to begin.",
-      "approval": "Approval state"
+      "approval": "Approval state",
+      "sections": "Sections",
+      "history": "Version history"
     },
     "newsletter": {
       "title": "Aipify newsletter",
@@ -10978,6 +10980,33 @@
       "disarmed": "Schedule and send disarmed",
       "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
       "nextOccurrence": "Next proposed occurrence"
+    },
+    "marketing": {
+      "title": "Marketing Center",
+      "hint": "Campaigns, segments, consent and attribution. Send and schedule stay disarmed until owner YES.",
+      "disarmed": "Marketing send disarmed",
+      "create": "New campaign draft",
+      "audience": "Audience preview",
+      "evidence": "Delivery evidence",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve campaign",
+      "pause": "Pause",
+      "kindLabel": "Campaign type",
+      "introLabel": "Introduction",
+      "eligibleSample": "Eligible (sample): {count}",
+      "audienceBreakdown": "Unsubscribed {unsubscribed} · Suppressed {suppressed} · No consent {noConsent} · Merchant-only {merchantOnly} · Duplicates {duplicates}",
+      "localeBreakdown": "Languages: {locales}",
+      "lifecycleLabel": "Lifecycle: {status}",
+      "attributionLabel": "Attribution: {campaign} · {path}",
+      "productsLabel": "Products: {products}",
+      "productsNone": "None selected",
+      "kinds": {
+        "newsletter": "Newsletter",
+        "product_recommendation": "Product recommendation",
+        "upgrade": "Upgrade",
+        "cross_sell": "Cross-sell",
+        "seller_announcement": "Seller announcement"
+      }
     }
   },
   "masterEngineInventory": {
@@ -11154,7 +11183,11 @@
     "health": {
       "title": "Operational health",
       "hint": "Communication gates and known gaps. Unknown stays unknown — never false healthy.",
-      "serviceObservations": "Service observations"
+      "serviceObservations": "Service observations",
+      "remediation": "Remediation",
+      "externalAssistants": "External assistants",
+      "kompisFeedback": "Kompis feedback",
+      "observationLine": "Observation: {observation} · counts unverified"
     },
     "costs": {
       "title": "Usage and costs",

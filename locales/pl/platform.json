@@ -10959,7 +10959,9 @@
       "translations": "Language Center translations",
       "generateTranslations": "Generate locale drafts",
       "noSelection": "Wybierz szablon, aby zacząć.",
-      "approval": "Approval state"
+      "approval": "Approval state",
+      "sections": "Sekcje",
+      "history": "Historia wersji"
     },
     "newsletter": {
       "title": "Newsletter Aipify",
@@ -10975,6 +10977,33 @@
       "disarmed": "Harmonogram i wysyłka wyłączone",
       "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
       "nextOccurrence": "Next proposed occurrence"
+    },
+    "marketing": {
+      "title": "Centrum marketingu",
+      "hint": "Campaigns, segments, consent and attribution. Send and schedule stay disarmed until owner YES.",
+      "disarmed": "Wysyłka marketingowa wyłączona",
+      "create": "New campaign draft",
+      "audience": "Audience preview",
+      "evidence": "Delivery evidence",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve campaign",
+      "pause": "Pause",
+      "kindLabel": "Typ kampanii",
+      "introLabel": "Wstęp",
+      "eligibleSample": "Kwalifikujący się (próbka): {count}",
+      "audienceBreakdown": "Wypisani {unsubscribed} · Zablokowani {suppressed} · Bez zgody {noConsent} · Tylko sprzedawca {merchantOnly} · Duplikaty {duplicates}",
+      "localeBreakdown": "Języki: {locales}",
+      "lifecycleLabel": "Cykl życia: {status}",
+      "attributionLabel": "Atrybucja: {campaign} · {path}",
+      "productsLabel": "Produkty: {products}",
+      "productsNone": "Brak wybranych",
+      "kinds": {
+        "newsletter": "Newsletter",
+        "product_recommendation": "Rekomendacja produktu",
+        "upgrade": "Ulepszenie",
+        "cross_sell": "Sprzedaż krzyżowa",
+        "seller_announcement": "Komunikat dla sprzedawców"
+      }
     }
   },
   "masterEngineInventory": {
@@ -11151,7 +11180,11 @@
     "health": {
       "title": "Zdrowie operacyjne",
       "hint": "Bramy komunikacji i znane luki. Nieznane pozostaje nieznane — nigdy fałszywe healthy.",
-      "serviceObservations": "Obserwacje usług"
+      "serviceObservations": "Obserwacje usług",
+      "remediation": "Działania naprawcze",
+      "externalAssistants": "Zewnętrzni asystenci",
+      "kompisFeedback": "Opinie Buddy",
+      "observationLine": "Obserwacja: {observation} · liczby niezweryfikowane"
     },
     "costs": {
       "title": "Użycie i koszty",

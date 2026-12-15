@@ -1,0 +1,43 @@
+AIPIFY_ENTERPRISE_COMMUNICATION_MARKETING_AUTOMATION_FINAL_COMPLETION_V5_YES_PACK
+Owner: Aipify Group AS | Agent 3 | 2026-12-15
+Extends V4 YES pack. Ordinary V5 code merge does not grant these tokens.
+
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+
+------------------------------------------------------------------------------
+YES_V5_A3_MARKETING_CAMPAIGN_BOUNDED_SEND:<campaignId>:<recipient>
+Scope: Bounded marketing campaign test send only.
+Rollback: Disarm MARKETING_CENTER_SEND; quarantine outbox.
+Verify: provider accepted/delivered + unsubscribe honored.
+
+YES_V5_A3_NEWSLETTER_SCHEDULE_AUDIENCE_V1
+(Same intent as V4 TOKEN 3 — exact schedule 1st/15th Europe/Oslo + audience rules.)
+Rollback: scheduleActivated=false; pause campaign.
+
+YES_V5_A3_SHARED_PROVIDER_SEND_BOUNDED:<recipient>
+Rollback: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false.
+
+YES_V5_A3_EMAIL_STUDIO_TEST_SEND:<org>:<templateKey>:<locale>
+Rollback: EMAIL_STUDIO_TEST_SEND_ACTIVATED=false.
+
+YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+Rollback: disable alert dispatch arm.
+
+YES_V5_A3_PRIVILEGED_ROBOT_CONTROLS_V1
+Rollback: PRIVILEGED_CONTROL_DESIGNS.enabled remain false.
+
+YES_V5_A3_EMAIL_STUDIO_KOMPIS_PAID_STAGING
+Rollback: Staging env flag off.
+
+------------------------------------------------------------------------------
+ROLLBACK / RECOVERY (nondestructive)
+1) Keep all send/schedule flags false.
+2) Do not delete campaign drafts, template versions, or audit history.
+3) Emergency pause via marketing/newsletter lifecycle → paused/cancelled.
+4) Privileged job controls remain fail-closed (attemptPrivilegedControl).
+
+No SQL/DNS/Stripe/auth provider changes in this pack.
+No blanket approval.
+
+END OF YES PACK.

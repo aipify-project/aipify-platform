@@ -21,6 +21,9 @@ assert.equal(bundle.activity.liveEventCountsVerified, false);
 assert.equal(bundle.telemetry.liveCountsVerified, false);
 assert.equal(bundle.telemetry.costs.actualSpendVerified, false);
 assert.ok(bundle.telemetry.services.length >= 5);
+assert.equal(bundle.externalAssistants.parallelMcpForbidden, true);
+assert.equal(bundle.kompisFeedback.aggregate.crossTenantRawForbidden, true);
+assert.ok(bundle.remediation.length >= 1);
 assert.ok(bundle.privilegedControls.every((c) => c.enabled === false));
 assert.equal(
   CONTROL_CENTER_CONSOLIDATION.legacyRedirectTarget,

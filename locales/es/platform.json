@@ -4404,7 +4404,9 @@
       "translations": "Language Center translations",
       "generateTranslations": "Generate locale drafts",
       "noSelection": "Seleccione una plantilla para comenzar.",
-      "approval": "Approval state"
+      "approval": "Approval state",
+      "sections": "Secciones",
+      "history": "Historial de versiones"
     },
     "newsletter": {
       "title": "Boletín de Aipify",
@@ -4420,6 +4422,33 @@
       "disarmed": "Programación y envío desarmados",
       "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
       "nextOccurrence": "Next proposed occurrence"
+    },
+    "marketing": {
+      "title": "Centro de marketing",
+      "hint": "Campaigns, segments, consent and attribution. Send and schedule stay disarmed until owner YES.",
+      "disarmed": "Envío de marketing desarmado",
+      "create": "New campaign draft",
+      "audience": "Audience preview",
+      "evidence": "Delivery evidence",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve campaign",
+      "pause": "Pause",
+      "kindLabel": "Tipo de campaña",
+      "introLabel": "Introducción",
+      "eligibleSample": "Elegibles (muestra): {count}",
+      "audienceBreakdown": "Dados de baja {unsubscribed} · Suprimidos {suppressed} · Sin consentimiento {noConsent} · Solo vendedor {merchantOnly} · Duplicados {duplicates}",
+      "localeBreakdown": "Idiomas: {locales}",
+      "lifecycleLabel": "Ciclo de vida: {status}",
+      "attributionLabel": "Atribución: {campaign} · {path}",
+      "productsLabel": "Productos: {products}",
+      "productsNone": "Ninguno seleccionado",
+      "kinds": {
+        "newsletter": "Boletín",
+        "product_recommendation": "Recomendación de producto",
+        "upgrade": "Mejora",
+        "cross_sell": "Venta cruzada",
+        "seller_announcement": "Anuncio para vendedores"
+      }
     }
   },
   "masterEngineInventory": {
@@ -4601,7 +4630,11 @@
     "health": {
       "title": "Salud operativa",
       "hint": "Puertas de comunicación y brechas conocidas. Lo desconocido permanece desconocido — nunca healthy falso.",
-      "serviceObservations": "Observaciones de servicio"
+      "serviceObservations": "Observaciones de servicio",
+      "remediation": "Remediación",
+      "externalAssistants": "Asistentes externos",
+      "kompisFeedback": "Comentarios de Buddy",
+      "observationLine": "Observación: {observation} · conteos sin verificar"
     },
     "costs": {
       "title": "Uso y costes",

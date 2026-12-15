@@ -10463,7 +10463,9 @@
       "translations": "Language Center translations",
       "generateTranslations": "Generate locale drafts",
       "noSelection": "Vælg en skabelon for at starte.",
-      "approval": "Approval state"
+      "approval": "Approval state",
+      "sections": "Sektioner",
+      "history": "Versionshistorik"
     },
     "newsletter": {
       "title": "Aipify-nyhedsbrev",
@@ -10479,6 +10481,33 @@
       "disarmed": "Plan og send afvæbnet",
       "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
       "nextOccurrence": "Next proposed occurrence"
+    },
+    "marketing": {
+      "title": "Marketingcenter",
+      "hint": "Campaigns, segments, consent and attribution. Send and schedule stay disarmed until owner YES.",
+      "disarmed": "Marketing-send afvæbnet",
+      "create": "New campaign draft",
+      "audience": "Audience preview",
+      "evidence": "Delivery evidence",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve campaign",
+      "pause": "Pause",
+      "kindLabel": "Kampagnetype",
+      "introLabel": "Introduktion",
+      "eligibleSample": "Kvalificerede (stikprøve): {count}",
+      "audienceBreakdown": "Afmeldt {unsubscribed} · Undertrykt {suppressed} · Uden samtykke {noConsent} · Kun sælger {merchantOnly} · Dubletter {duplicates}",
+      "localeBreakdown": "Sprog: {locales}",
+      "lifecycleLabel": "Livscyklus: {status}",
+      "attributionLabel": "Attribution: {campaign} · {path}",
+      "productsLabel": "Produkter: {products}",
+      "productsNone": "Ingen valgt",
+      "kinds": {
+        "newsletter": "Nyhedsbrev",
+        "product_recommendation": "Produktanbefaling",
+        "upgrade": "Opgradering",
+        "cross_sell": "Krydssalg",
+        "seller_announcement": "Sælgermeddelelse"
+      }
     }
   },
   "masterEngineInventory": {
@@ -10655,7 +10684,11 @@
     "health": {
       "title": "Operationel sundhed",
       "hint": "Kommunikationsporte og kendte huller. Ukendt forbliver ukendt — aldrig falsk sund.",
-      "serviceObservations": "Tjenesteobservationer"
+      "serviceObservations": "Tjenesteobservationer",
+      "remediation": "Afhjælpning",
+      "externalAssistants": "Eksterne assistenter",
+      "kompisFeedback": "Buddy-feedback",
+      "observationLine": "Observation: {observation} · antal ikke bekræftet"
     },
     "costs": {
       "title": "Brug og omkostninger",

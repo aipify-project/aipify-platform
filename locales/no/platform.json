@@ -10739,7 +10739,9 @@
       "translations": "Language Center-oversettelser",
       "generateTranslations": "Generer språkutkast",
       "noSelection": "Velg en mal for å starte.",
-      "approval": "Godkjenningsstatus"
+      "approval": "Godkjenningsstatus",
+      "sections": "Seksjoner",
+      "history": "Versjonshistorikk"
     },
     "newsletter": {
       "title": "Aipify-nyhetsbrev",
@@ -10755,6 +10757,33 @@
       "disarmed": "Plan og sending sperret",
       "unverifiedCount": "Antall kvalifiserte mottakere er ikke verifisert uten autoriserte lesinger.",
       "nextOccurrence": "Neste foreslåtte utsendelse"
+    },
+    "marketing": {
+      "title": "Markedsføringssenter",
+      "hint": "Kampanjer, segmenter, samtykke og attribusjon. Sending og plan forblir sperret til eier-YES.",
+      "disarmed": "Markedsføringssending sperret",
+      "create": "Nytt kampanjeutkast",
+      "audience": "Publikumsforhåndsvisning",
+      "evidence": "Leveransebevis",
+      "markReviewed": "Merk som gjennomgått",
+      "markApproved": "Godkjenn kampanje",
+      "pause": "Pause",
+      "kindLabel": "Kampanjetype",
+      "introLabel": "Innledning",
+      "eligibleSample": "Kvalifiserte (utvalg): {count}",
+      "audienceBreakdown": "Avmeldt {unsubscribed} · Undertrykt {suppressed} · Uten samtykke {noConsent} · Kun selger {merchantOnly} · Duplikater {duplicates}",
+      "localeBreakdown": "Språk: {locales}",
+      "lifecycleLabel": "Livssyklus: {status}",
+      "attributionLabel": "Attribusjon: {campaign} · {path}",
+      "productsLabel": "Produkter: {products}",
+      "productsNone": "Ingen valgt",
+      "kinds": {
+        "newsletter": "Nyhetsbrev",
+        "product_recommendation": "Produktanbefaling",
+        "upgrade": "Oppgradering",
+        "cross_sell": "Kryssalg",
+        "seller_announcement": "Selgermelding"
+      }
     }
   },
   "masterEngineInventory": {
@@ -10931,7 +10960,11 @@
     "health": {
       "title": "Operativ helse",
       "hint": "Kommunikasjonsporter og kjente hull. Ukjent forblir ukjent — aldri falsk sunn.",
-      "serviceObservations": "Tjenesteobservasjoner"
+      "serviceObservations": "Tjenesteobservasjoner",
+      "remediation": "Tiltak",
+      "externalAssistants": "Eksterne assistenter",
+      "kompisFeedback": "Kompis-tilbakemelding",
+      "observationLine": "Observasjon: {observation} · antall ikke verifisert"
     },
     "costs": {
       "title": "Bruk og kostnader",
