@@ -112,7 +112,7 @@ Order of operations (do not skip):
 TOKEN 1
 YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
 ------------------------------------------------------------------------
-Status: SEALED YES PACK · SQL_APPLIED=false
+Status: APPLIED · SQL_APPLIED=true · STRIPE_WRITES=false · checkout still CLOSED
 Environment: Production Core ONLY qbcqoixhrvhnuwphefvw
              Staging auedugihkduoaikfusqe: table absent — do NOT apply Staging
 Feature owner: PLATFORM ADMIN
@@ -159,7 +159,7 @@ Exact owner reply when authorizing:
 TOKEN 2
 YES_PRODUCTION_LIVE_STRIPE_PRICES
 ------------------------------------------------------------------------
-Status: SEALED YES PACK · SQL_APPLIED=false
+Status: APPLIED · SQL_APPLIED=true · STRIPE_WRITES=false · checkout still CLOSED
 Environment: Production Core qbcqoixhrvhnuwphefvw ONLY
 Stripe writes in Stripe Dashboard: NO (bind Core → existing LIVE prices only)
 Paid checkout: remains CLOSED
