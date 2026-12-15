@@ -58,8 +58,10 @@ PKG-M0 not restarted · V3 not started
 STATUS SEPARATION
 ======================================================================
 CODE_COMPLETE=true (Agent 3 V2 independent scope)
-MERGED=#973 true · V2 branch pending ordinary PR merge
-DEPLOYMENT=PENDING (Preview/Production after V2 PR — not claimed LIVE)
+MERGED=#973 true · V2 PR #981 OPEN (merge when required checks green — no poll)
+V2_PR=https://github.com/aipify-project/aipify-platform/pull/981
+HEAD=8d8725fc5
+DEPLOYMENT=PENDING (Preview after #981 — not claimed LIVE)
 RUNTIME_EVIDENCE=contract_fixture (F5) · inventory API read-model · NOT production E2E PASS
 OVERALL_COMPLETE=false for gated activations (robots/send/SQL still require YES)
 
