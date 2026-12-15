@@ -1,0 +1,64 @@
+AIPIFY_AGENT_3_PKG_M1_PLATFORM_CONTROL_CENTER_RESULT
+Date: 2026-12-15 | Agent 3 (Platform Control Center & Communication)
+Upstream: PKG-M0 sealed (#969) · Agent 3 M0 handoff consumed · Owner FINAL ownership 2026-12-15
+Owner brief: FOUNDATION_V1 — Agent 3 = Platform Control Center & Communication
+Agent 2 remains owner of shared Core contracts (lib/core/master-registry)
+
+======================================================================
+SCOPE
+======================================================================
+PKG-M1 Platform Control Center read-only v1
+  - Inventory UI from sealed master registry (buildMasterEngineInventory)
+  - Communication / delivery gates visible (fail-closed, honest)
+  - Links: Language Center, Email Studio, Communications, Support, System
+  - Operations nav: Control Center
+  - No robot start / privileged orchestration controls
+  - No remapping of M0; no parallel monitors
+
+======================================================================
+DELIVERED
+======================================================================
+Code:
+  lib/platform/control-center/view-model.ts
+  lib/platform/control-center/view-model.test.ts
+  app/platform/control-center/page.tsx
+  lib/platform/nav-config.ts (controlCenter)
+  lib/platform/nav-groups.ts (operations → controlCenter)
+  lib/platform/nav-master-structure.test.ts
+  locales/{en,no,sv,da,pl,uk,es}/platform.json (nav.controlCenter + controlCenter.*)
+
+Behavior:
+  - Read-only inventory projection; secretsExposed / crossTenantDataExposed always false
+  - Overlays never invent healthy for unverified/partial engines
+  - Gates: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED, SUPPORT_EMAIL_TRANSPORT_ENABLED,
+    SUPPORT_EMAIL_DELIVERY_LIVE, SUPPORT_GUEST_REPLY_CORE_APPLIED, CONNECT_ROBOTS_ACTIVATED
+  - privilegedRobotControlsAvailable=false · robotsActivated=false
+  - Kompis hint: explain status only — never auto-send / never start robots
+
+Tests:
+  npx tsx lib/platform/control-center/view-model.test.ts → ok
+  npx tsx --test lib/platform/nav-master-structure.test.ts → 8 pass
+  npx tsx lib/communication/master-registry-handoff.test.ts → ok (M0 preserved)
+
+======================================================================
+PROTECTED / UNCHANGED
+======================================================================
+PKG-M0 CLOSED — no repeat contribution work
+CONNECT_ROBOTS_ACTIVATED=false
+SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false
+No SQL / Stripe / Production protected writes / ops push-email arming
+Website Kompis Public Chain untouched
+No continuous Preview polling
+
+======================================================================
+STATUS
+======================================================================
+PKG_M1_READ_ONLY_UI=true
+OWNERSHIP=Agent 3 Platform Control Center & Communication
+MASTER_REGISTRY_IMPORT_ONLY=true
+PARALLEL_SYSTEMS=false
+OVERALL_COMPLETE=false (gated activations still require separate YES)
+CODE_LIVE=PENDING_PUSH_AND_PREVIEW
+NOTE=Stop after push if Preview pending — no remapping / no QA poll loops.
+
+END

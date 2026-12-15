@@ -358,7 +358,8 @@
     "publishAndVerify": "Publicering og verificering",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Salg",
-    "emailStudio": "E-mailstudie"
+    "emailStudio": "E-mailstudie",
+    "controlCenter": "Kontrolcenter"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -10435,5 +10436,40 @@
       "notes": "Noter"
     },
     "templateUnavailable": "Ingen skabelon er knyttet endnu"
+  },
+  "controlCenter": {
+    "title": "Platform Control Center",
+    "subtitle": "Skrivebeskyttet oversigt over hovedmotorer, kommunikationsporte og tilhørende Platform-flader. Robotter forbliver slået fra, indtil de er særskilt godkendt.",
+    "kompisHint": "Har du brug for en klarere statusforklaring? Kompis kan hjælpe — denne side starter ikke robotter og sender ikke e-mail.",
+    "contractVersionLabel": "Master registry-kontrakt",
+    "gatesTitle": "Kommunikations- og leveringsporte",
+    "gatesHint": "Fail-closed porte. Armed betyder kun, at et flag er tændt — ikke bevis for live kundelevering.",
+    "gateArmed": "Aktiveret",
+    "gateDisarmed": "Deaktiveret",
+    "robotsReadOnly": "Robotstart og privilegerede orkestreringskontroller er ikke tilgængelige på denne side.",
+    "linksTitle": "Relaterede Platform-flader",
+    "inventoryTitle": "Inventar over hovedmotorer",
+    "inventoryHint": "Projektion fra det forseglede master registry. Ukendt eller delvis evidens vises aldrig som sund.",
+    "gates": {
+      "sharedProviderSend": "Delt system-e-mail (leverandørsendelse)",
+      "supportTransport": "Support e-mailtransport",
+      "supportDeliveryLive": "Support e-maillevering live",
+      "guestReplyCore": "Gæstesvar Core",
+      "connectRobots": "Connect-robotter"
+    },
+    "links": {
+      "languageCenter": "Sprogcenter",
+      "emailStudio": "E-mailstudie",
+      "communications": "Kommunikation",
+      "support": "Support",
+      "systemStatus": "Systemstatus"
+    },
+    "columns": {
+      "engine": "Motor",
+      "readiness": "Katalogklarhed",
+      "evidence": "Kørselsevidens",
+      "health": "Helbred",
+      "layer": "Ejerniveau"
+    }
   }
 }

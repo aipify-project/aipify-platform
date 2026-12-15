@@ -104,7 +104,8 @@ export type PlatformNavId =
   | "skills"
   | "companionMarketplace"
   | "skillGovernancePipeline"
-  | "system";
+  | "system"
+  | "controlCenter";
 
 export type ActionNavId =
   | "pending"
@@ -709,6 +710,11 @@ export const PLATFORM_ADMIN_NAV: PlatformNavItem[] = [
     labelKey: "platform.nav.skillGovernancePipeline",
   },
   {
+    id: "controlCenter",
+    href: "/platform/control-center",
+    labelKey: "platform.nav.controlCenter",
+  },
+  {
     id: "system",
     href: "/platform/system",
     labelKey: "platform.nav.system",
@@ -843,6 +849,7 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   if (pathname.startsWith("/platform/skills/governance")) return "skillGovernancePipeline";
   if (pathname.startsWith("/platform/skills")) return "skills";
   if (pathname.startsWith("/platform/companion-marketplace")) return "companionMarketplace";
+  if (pathname.startsWith("/platform/control-center")) return "controlCenter";
   if (pathname.startsWith("/platform/system")) return "system";
   // Never fall back to Dashboard for unknown /platform/* paths.
   return "operationsOverview";

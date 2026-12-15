@@ -384,7 +384,8 @@
     "publishAndVerify": "Publikacja i weryfikacja",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Sprzedaż",
-    "emailStudio": "Studio e-mail"
+    "emailStudio": "Studio e-mail",
+    "controlCenter": "Centrum sterowania"
   },
   "executive": {
     "title": "Centrum wykonawcze",
@@ -10931,5 +10932,40 @@
       "notes": "Uwagi"
     },
     "templateUnavailable": "Brak przypisanego szablonu"
+  },
+  "controlCenter": {
+    "title": "Centrum sterowania Platformą",
+    "subtitle": "Tylko do odczytu: inventarz silników głównych, bram komunikacji i powiązanych powierzchni Platform. Roboty pozostają wyłączone do osobnej autoryzacji.",
+    "kompisHint": "Potrzebujesz jaśniejszego wyjaśnienia statusu? Buddy pomoże — ta strona nie uruchamia robotów i nie wysyła poczty.",
+    "contractVersionLabel": "Kontrakt master registry",
+    "gatesTitle": "Bramy komunikacji i dostawy",
+    "gatesHint": "Bramy fail-closed. Armed oznacza tylko włączoną flagę — nie dowód live dostawy do klientów.",
+    "gateArmed": "Uzbrojone",
+    "gateDisarmed": "Rozbrojone",
+    "robotsReadOnly": "Uruchamianie robotów i uprzywilejowane sterowanie orkiestracją nie są dostępne na tej stronie.",
+    "linksTitle": "Powiązane powierzchnie Platform",
+    "inventoryTitle": "Inventarz silników głównych",
+    "inventoryHint": "Projekcja z zapieczętowanego master registry. Nieznane lub częściowe dowody nigdy nie pokazują zdrowego stanu.",
+    "gates": {
+      "sharedProviderSend": "Wspólna poczta systemowa (wysyłka dostawcy)",
+      "supportTransport": "Transport e-mail wsparcia",
+      "supportDeliveryLive": "Dostawa e-mail wsparcia na żywo",
+      "guestReplyCore": "Odpowiedź gościa Core",
+      "connectRobots": "Roboty Connect"
+    },
+    "links": {
+      "languageCenter": "Centrum językowe",
+      "emailStudio": "Studio e-mail",
+      "communications": "Komunikacja",
+      "support": "Wsparcie",
+      "systemStatus": "Status systemu"
+    },
+    "columns": {
+      "engine": "Silnik",
+      "readiness": "Gotowość katalogu",
+      "evidence": "Dowód runtime",
+      "health": "Zdrowie",
+      "layer": "Warstwa właściciela"
+    }
   }
 }

@@ -384,7 +384,8 @@
     "publishAndVerify": "Publishing & verification",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Sales",
-    "emailStudio": "Email Studio"
+    "emailStudio": "Email Studio",
+    "controlCenter": "Control Center"
   },
   "executive": {
     "title": "Executive Center",
@@ -10934,5 +10935,40 @@
       "notes": "Notes"
     },
     "templateUnavailable": "No template mapped yet"
+  },
+  "controlCenter": {
+    "title": "Platform Control Center",
+    "subtitle": "Read-only inventory of master engines, communication gates, and related Platform surfaces. Robots stay off until separately authorized.",
+    "kompisHint": "Need a clearer view of what is ready? Buddy can help explain status — this page never starts robots or sends mail.",
+    "contractVersionLabel": "Master registry contract",
+    "gatesTitle": "Communication and delivery gates",
+    "gatesHint": "Fail-closed gates. Armed only means a feature flag is on — not proof of live customer delivery.",
+    "gateArmed": "Armed",
+    "gateDisarmed": "Disarmed",
+    "robotsReadOnly": "Robot start and privileged orchestration controls are not available on this page.",
+    "linksTitle": "Related Platform surfaces",
+    "inventoryTitle": "Master engine inventory",
+    "inventoryHint": "Projection from the sealed master registry. Unknown or partial evidence never shows as healthy.",
+    "gates": {
+      "sharedProviderSend": "Shared system email provider send",
+      "supportTransport": "Support email transport",
+      "supportDeliveryLive": "Support email delivery live",
+      "guestReplyCore": "Guest reply Core",
+      "connectRobots": "Connect robots"
+    },
+    "links": {
+      "languageCenter": "Language Center",
+      "emailStudio": "Email Studio",
+      "communications": "Communications",
+      "support": "Support",
+      "systemStatus": "System status"
+    },
+    "columns": {
+      "engine": "Engine",
+      "readiness": "Catalog readiness",
+      "evidence": "Runtime evidence",
+      "health": "Health",
+      "layer": "Owner layer"
+    }
   }
 }

@@ -365,7 +365,8 @@
     "publishAndVerify": "Publisering og verifisering",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Salg",
-    "emailStudio": "E-poststudio"
+    "emailStudio": "E-poststudio",
+    "controlCenter": "Kontrollsenter"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -10711,5 +10712,40 @@
       "notes": "Merknader"
     },
     "templateUnavailable": "Ingen mal er koblet ennå"
+  },
+  "controlCenter": {
+    "title": "Plattformkontrollsenter",
+    "subtitle": "Skrivebeskyttet oversikt over hovedmotorer, kommunikasjonsporter og tilhørende Platform-flater. Robotene forblir av til de er særskilt autorisert.",
+    "kompisHint": "Trenger du en klarere forklaring av status? Kompis kan hjelpe — denne siden starter ikke roboter og sender ikke e-post.",
+    "contractVersionLabel": "Master registry-kontrakt",
+    "gatesTitle": "Kommunikasjons- og leveringsporter",
+    "gatesHint": "Fail-closed porter. Armed betyr bare at et flagg er på — ikke bevis for live kundeleveranse.",
+    "gateArmed": "Aktivert",
+    "gateDisarmed": "Deaktivert",
+    "robotsReadOnly": "Oppstart av roboter og privilegerte orkestreringskontroller er ikke tilgjengelig på denne siden.",
+    "linksTitle": "Relaterte Platform-flater",
+    "inventoryTitle": "Inventar for hovedmotorer",
+    "inventoryHint": "Projeksjon fra det forseglede master registry. Ukjent eller delvis evidens vises aldri som sunn.",
+    "gates": {
+      "sharedProviderSend": "Delt system-e-post (leverandørsending)",
+      "supportTransport": "Support e-posttransport",
+      "supportDeliveryLive": "Support e-postleveranse live",
+      "guestReplyCore": "Gjestesvar Core",
+      "connectRobots": "Connect-roboter"
+    },
+    "links": {
+      "languageCenter": "Språksenter",
+      "emailStudio": "E-poststudio",
+      "communications": "Kommunikasjon",
+      "support": "Support",
+      "systemStatus": "Systemstatus"
+    },
+    "columns": {
+      "engine": "Motor",
+      "readiness": "Katalogklarhet",
+      "evidence": "Kjøringsevidens",
+      "health": "Helse",
+      "layer": "Eierlag"
+    }
   }
 }

@@ -701,7 +701,8 @@
     "publishAndVerify": "Publicación y verificación",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Ventas",
-    "emailStudio": "Estudio de correo"
+    "emailStudio": "Estudio de correo",
+    "controlCenter": "Centro de control"
   },
   "kompisAi": {
     "title": "Buddy AI",
@@ -4377,5 +4378,40 @@
       "notes": "Notas"
     },
     "templateUnavailable": "Aún no hay plantilla asociada"
+  },
+  "controlCenter": {
+    "title": "Centro de control de Platform",
+    "subtitle": "Inventario de solo lectura de motores maestros, puertas de comunicación y superficies relacionadas de Platform. Los robots permanecen desactivados hasta autorización separada.",
+    "kompisHint": "¿Necesitas una explicación más clara del estado? Buddy puede ayudar — esta página no inicia robots ni envía correo.",
+    "contractVersionLabel": "Contrato del master registry",
+    "gatesTitle": "Puertas de comunicación y entrega",
+    "gatesHint": "Puertas fail-closed. Armed solo significa que un indicador está activo — no es prueba de entrega en vivo al cliente.",
+    "gateArmed": "Armado",
+    "gateDisarmed": "Desarmado",
+    "robotsReadOnly": "El arranque de robots y los controles privilegiados de orquestación no están disponibles en esta página.",
+    "linksTitle": "Superficies relacionadas de Platform",
+    "inventoryTitle": "Inventario de motores maestros",
+    "inventoryHint": "Proyección del master registry sellado. La evidencia desconocida o parcial nunca se muestra como healthy.",
+    "gates": {
+      "sharedProviderSend": "Correo del sistema compartido (envío del proveedor)",
+      "supportTransport": "Transporte de correo de soporte",
+      "supportDeliveryLive": "Entrega de correo de soporte en vivo",
+      "guestReplyCore": "Respuesta de invitado Core",
+      "connectRobots": "Robots Connect"
+    },
+    "links": {
+      "languageCenter": "Centro de idiomas",
+      "emailStudio": "Email Studio",
+      "communications": "Comunicaciones",
+      "support": "Soporte",
+      "systemStatus": "Estado del sistema"
+    },
+    "columns": {
+      "engine": "Motor",
+      "readiness": "Preparación del catálogo",
+      "evidence": "Evidencia de ejecución",
+      "health": "Salud",
+      "layer": "Capa propietaria"
+    }
   }
 }

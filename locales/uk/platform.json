@@ -384,7 +384,8 @@
     "publishAndVerify": "Публікація та перевірка",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Продажі",
-    "emailStudio": "Студія електронної пошти"
+    "emailStudio": "Студія електронної пошти",
+    "controlCenter": "Центр керування"
   },
   "executive": {
     "title": "Виконавчий центр",
@@ -10931,5 +10932,40 @@
       "notes": "Нотатки"
     },
     "templateUnavailable": "Шаблон ще не зіставлено"
+  },
+  "controlCenter": {
+    "title": "Центр керування Platform",
+    "subtitle": "Лише для читання: інвентар головних рушіїв, шлюзів комунікації та пов’язаних поверхонь Platform. Роботи залишаються вимкненими до окремого дозволу.",
+    "kompisHint": "Потрібне ясніше пояснення статусу? Buddy допоможе — ця сторінка не запускає роботів і не надсилає пошту.",
+    "contractVersionLabel": "Контракт master registry",
+    "gatesTitle": "Шлюзи комунікації та доставки",
+    "gatesHint": "Fail-closed шлюзи. Armed означає лише увімкнений прапорець — не доказ live доставки клієнтам.",
+    "gateArmed": "Увімкнено",
+    "gateDisarmed": "Вимкнено",
+    "robotsReadOnly": "Запуск роботів і привілейовані елементи оркестрації на цій сторінці недоступні.",
+    "linksTitle": "Пов’язані поверхні Platform",
+    "inventoryTitle": "Інвентар головних рушіїв",
+    "inventoryHint": "Проєкція із запечатаного master registry. Невідомі або часткові докази ніколи не показують healthy.",
+    "gates": {
+      "sharedProviderSend": "Спільна системна електронна пошта (надсилання провайдера)",
+      "supportTransport": "Транспорт e-mail підтримки",
+      "supportDeliveryLive": "Доставка e-mail підтримки live",
+      "guestReplyCore": "Відповідь гостя Core",
+      "connectRobots": "Роботи Connect"
+    },
+    "links": {
+      "languageCenter": "Мовний центр",
+      "emailStudio": "Email Studio",
+      "communications": "Комунікації",
+      "support": "Підтримка",
+      "systemStatus": "Статус системи"
+    },
+    "columns": {
+      "engine": "Рушій",
+      "readiness": "Готовність каталогу",
+      "evidence": "Доказ runtime",
+      "health": "Стан",
+      "layer": "Шар власника"
+    }
   }
 }
