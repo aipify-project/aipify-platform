@@ -1,0 +1,64 @@
+AIPIFY AGENT 4 — OPERATIONAL FOUNDATION V2 RESULT
+Agent 4 | Website Engine / Page Studio / Design / Media | 2026-12-15
+BASELINE: origin/main at branch start (post #975)
+OWNERSHIP: website-cms + customer-website-runtime + Page Studio generalization
+NO CIC / Shopify / Woo / Connect work in this package (#972 handed to A5)
+
+================================================================================
+CODE_COMPLETE
+================================================================================
+Module: lib/website-page-studio/
+  types.ts       shared page kinds (website_home|landing|product|booking|recruitment)
+  schema.ts      sections/SEO/media refs; CMS forbidden-markup + path validation
+  lifecycle.ts   draft→preview→approval→publish_proof→rollback (LIVE armed=false)
+  kompis-assist.ts  typed assist; warm Kompis/Buddy keys; Level 4 fail-closed
+  contribution.ts   previewMasterRegistryContribution for page.studio + website.cms
+  design-tokens.ts  brand token projection + mobile/tablet/desktop preview widths
+  media.ts          tenant-scoped media path validation (no new store)
+  cms-adapter.ts    Page Studio document → CMS content/SEO draft payloads
+  f1-fixture.ts  F1 contract fixture (not Production LIVE)
+  index.ts
+  website-page-studio.test.ts
+
+Locales: websitePageStudio.kompis.* in companion.json (en no sv da pl uk es)
+Existing recruitment Page Studio + Website CMS publish/preview/rollback preserved.
+Frozen Website Kompis public chain: untouched.
+ProductOfAipify footer: aipifyFooterRequired=true on all documents.
+
+================================================================================
+HANDOFF (domain)
+================================================================================
+Producer: A4
+Consumers: A2 (Kompis/approval/jobs), A1 (product/checkout link refs), A3 (ops event intents), A5 (booking embed path)
+Schema: WEBSITE_PAGE_STUDIO_SCHEMA_VERSION=2.0.0
+Tenant binding: organizationId on document/lifecycle only
+Idempotency: publish/rollback fixture keys
+Risk: assist ≤1; publish requires explicit confirmation; Level 4 prohibited
+Failure: fail_closed; livePublicationArmed=false always in V2
+Evidence: lib/website-page-studio/* · this RESULT
+Dependencies: website.cms · page.studio.sales_partner · trust.action · companion.runtime
+Interface gap (report once): none blocking — A2 may merge contribution preview (page.studio 1.1.0 evidence)
+
+================================================================================
+PROTECTED / GAPS
+================================================================================
+SQL_APPLIED=false — existing CMS RPCs reused; no new migration in this package
+Prior Page Studio design SQL candidates remain prepared (not recreated)
+LIVE publication / HTTP proof / customer activation: YES-gated separately
+#970 / #973 still OPEN at start — independent A4 domain work continued (no polling)
+
+================================================================================
+TESTS
+================================================================================
+npx tsx --test lib/website-page-studio/website-page-studio.test.ts
+F1 fixture: ok · claimedLive=false · status ends rolled_back
+
+================================================================================
+MERGED / DEPLOYMENT / RUNTIME_EVIDENCE
+================================================================================
+MERGED: (fill after PR merge)
+DEPLOYMENT: (fill after Preview/Production READY — never claim preview LIVE)
+RUNTIME_EVIDENCE: contract_fixture only — no authorized non-production browser session claimed
+
+STOP when independent A4 work complete.
+END.

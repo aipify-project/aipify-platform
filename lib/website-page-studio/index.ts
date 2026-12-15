@@ -1,0 +1,82 @@
+/**
+ * Website Page Studio V2 — A4 Operational Foundation.
+ * Generalizes Page Studio building blocks on Website CMS contracts.
+ * Live publication disarmed. Frozen Website Kompis public chain untouched.
+ */
+
+export {
+  WEBSITE_PAGE_STUDIO_SCHEMA_VERSION,
+  WEBSITE_PAGE_KINDS,
+  WEBSITE_PAGE_SECTION_IDS,
+  type WebsitePageKind,
+  type WebsitePageSectionId,
+  type WebsitePageSectionState,
+  type WebsitePageSeo,
+  type WebsitePageMediaRef,
+  type WebsitePageLocaleVariant,
+  type WebsitePageDocument,
+  type WebsitePageLifecycleStatus,
+  type WebsitePageLifecycleRecord,
+  type WebsitePageKompisAssistAction,
+  type WebsitePageKompisAssistRequest,
+  type WebsitePageKompisAssistResult,
+  type WebsitePageStudioHandoff,
+} from "./types";
+
+export {
+  isWebsitePageKind,
+  isWebsitePageSectionId,
+  requiredSectionsForKind,
+  defaultSectionsForKind,
+  sanitizeSectionsForKind,
+  sanitizeMediaRefs,
+  sanitizeWebsitePageDocument,
+  type SanitizeWebsitePageDocumentResult,
+} from "./schema";
+
+export {
+  WEBSITE_PAGE_LIVE_PUBLICATION_ARMED,
+  createWebsitePageDraft,
+  prepareWebsitePagePreview,
+  requestWebsitePagePublishApproval,
+  approveWebsitePagePublish,
+  publishWebsitePageWithProofFixture,
+  rollbackWebsitePageFixture,
+  type LifecycleStepResult,
+} from "./lifecycle";
+
+export {
+  prepareWebsitePageKompisAssist,
+  WEBSITE_PAGE_STUDIO_KOMPIS_TONE_HINTS,
+} from "./kompis-assist";
+
+export {
+  buildWebsitePageStudioContributionProposal,
+  previewWebsitePageStudioContribution,
+} from "./contribution";
+
+export {
+  runWebsitePageStudioF1Fixture,
+  type F1FixtureResult,
+  type F1FixtureStep,
+} from "./f1-fixture";
+
+export {
+  WEBSITE_PAGE_PREVIEW_BREAKPOINTS,
+  projectWebsitePageBrandTokens,
+  resolveWebsitePagePreviewWidth,
+  type WebsitePageBrandTokens,
+  type WebsitePagePreviewBreakpoint,
+} from "./design-tokens";
+
+export {
+  validateWebsitePageMediaForTenant,
+  type WebsitePageMediaValidation,
+} from "./media";
+
+export {
+  adaptWebsitePageDocumentToCmsDrafts,
+  type WebsiteCmsContentBlock,
+  type WebsitePageCmsDraftPayload,
+  type WebsitePageCmsAdapterResult,
+} from "./cms-adapter";

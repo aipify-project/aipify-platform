@@ -1523,5 +1523,15 @@
     "engagementLabel": "залученість",
     "trustLabel": "довіра",
     "strengthLabel": "сила стосунків"
+  },
+  "websitePageStudio": {
+    "kompis": {
+      "draftPrepared": "Buddy підготував чернетку розділу для перегляду.",
+      "editPrepared": "Buddy підготував оновлений текст. Перегляньте перед збереженням.",
+      "seoPrepared": "Buddy підготував пропозиції SEO для цієї сторінки.",
+      "previewReady": "Buddy готовий допомогти з попереднім переглядом.",
+      "approvalNeeded": "Buddy підготував запит на публікацію. Ваше схвалення все ще потрібне.",
+      "helpHint": "Потрібна допомога? Buddy поруч."
+    }
   }
 }
