@@ -1,0 +1,177 @@
+AIPIFY AGENT 5 — BOOKING / RENTAL OVERLAP SAFETY SQL — OWNER YES PACK V5
+Date: 2026-12-15
+Agent: 5
+Authority: AIPIFY_ENTERPRISE_BOOKING_RENTAL_CALENDAR_CONNECT_FINAL_OPERATIONAL_COMPLETION_V5
+Status: PREPARED — DO NOT APPLY until owner replies with the exact YES token below
+EXECUTED=false
+
+This file is NOT authorization. No SQL apply, checkout open, Connect robots,
+outbound communication, or public ChatGPT/MCP activation is included.
+
+════════════════════════════════════════════════════════════════════════
+COPY/PASTE OWNER REPLY (exact token)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V5_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_<OWNER>
+
+After that exact reply, Agent 5 may apply FORWARD once to the target below,
+run VERIFY read-only, and report evidence. ROLLBACK only on separate owner
+instruction after failed verify.
+
+════════════════════════════════════════════════════════════════════════
+EXACT TARGET ENVIRONMENT
+════════════════════════════════════════════════════════════════════════
+
+Supabase Production Core ONLY
+  Project ref / id : qbcqoixhrvhnuwphefvw
+  Name             : Aipify Core
+  Region           : eu-west-1
+
+Do NOT apply to Staging (auedugihkduoaikfusqe).
+Do NOT apply to any Preview / fork project.
+Do NOT open checkout, activate entitlements, arm outbound, or enable Connect robots
+as part of this SQL YES.
+
+Apply command pattern (after YES only):
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file <ABS_PATH>
+
+Order: FORWARD once → VERIFY (read-only) → owner-directed ROLLBACK only if verify fails.
+No false-baseline of candidate filenames into schema_migrations unless separately approved.
+
+════════════════════════════════════════════════════════════════════════
+V4 CANDIDATE UNCHANGED (CONFIRMED)
+════════════════════════════════════════════════════════════════════════
+
+Forward and rollback bytes are identical to the V4 / OF V2 candidate
+(PR #990 merge 2cd0085b8). V5 adds only a read-only VERIFY companion file.
+
+════════════════════════════════════════════════════════════════════════
+FORWARD
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+
+GitHub (feature tip faca04f94; update to merge SHA after #1000 merges):
+https://github.com/aipify-project/aipify-platform/blob/faca04f9445e6e8436b07138913e58a78eb3e821/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+
+Effects (additive only):
+  - CREATE TABLE public.booking_v2_reservations
+  - CREATE INDEX booking_v2_reservations_tenant_staff_time_idx
+  - CREATE INDEX booking_v2_reservations_tenant_resource_time_idx
+  - ENABLE ROW LEVEL SECURITY on booking_v2_reservations
+  - REVOKE ALL on booking_v2_reservations FROM public, anon, authenticated
+  - CREATE OR REPLACE FUNCTION public.booking_v2_staff_overlap_exists(...)
+  - REVOKE ALL on function booking_v2_staff_overlap_exists FROM public, anon, authenticated
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+
+GitHub:
+https://github.com/aipify-project/aipify-platform/blob/faca04f9445e6e8436b07138913e58a78eb3e821/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+
+Effects (V2 objects only — nondestructive to apt610 / legacy reservation tables):
+  - DROP FUNCTION IF EXISTS public.booking_v2_staff_overlap_exists(...)
+  - DROP TABLE IF EXISTS public.booking_v2_reservations
+
+════════════════════════════════════════════════════════════════════════
+VERIFICATION (read-only)
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
+SHA256: dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
+
+GitHub:
+https://github.com/aipify-project/aipify-platform/blob/faca04f9445e6e8436b07138913e58a78eb3e821/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
+
+Expected verify outcomes:
+  1. Table booking_v2_reservations exists; relrowsecurity = true
+  2. Constraints booking_v2_reservations_idempotency_uq + booking_v2_reservations_range_chk present
+  3. Indexes tenant_staff_time + tenant_resource_time present
+  4. Zero role_table_grants to PUBLIC / anon / authenticated
+  5. Function booking_v2_staff_overlap_exists present; anon_exec=false; auth_exec=false; public_exec=false
+  6. apt610* tables still present (preservation probe — no mutation)
+
+════════════════════════════════════════════════════════════════════════
+AFFECTED TABLES / FUNCTIONS / PERMISSIONS
+════════════════════════════════════════════════════════════════════════
+
+Tables created:
+  public.booking_v2_reservations
+
+Indexes created:
+  booking_v2_reservations_tenant_staff_time_idx
+  booking_v2_reservations_tenant_resource_time_idx
+
+Functions created:
+  public.booking_v2_staff_overlap_exists(
+    uuid, text, timestamptz, timestamptz, integer, integer, uuid
+  ) — security definer, search_path=public
+
+Permissions:
+  RLS enabled on booking_v2_reservations
+  REVOKE ALL on table from public, anon, authenticated
+  REVOKE ALL on function from public, anon, authenticated
+  No grants to anon/authenticated in this candidate
+
+Not touched:
+  apt610* booking/phase tables
+  Existing customer operational reservation rows in legacy tables
+  Stripe objects / price bindings
+  Entitlement / purchase / checkout flags
+  Connect robots / credential vault
+  Outbound communication / Website Kompis public chain
+
+════════════════════════════════════════════════════════════════════════
+CUSTOMER DATA / RESERVATIONS PRESERVATION (CONFIRMED BY DESIGN)
+════════════════════════════════════════════════════════════════════════
+
+- Forward SQL is CREATE IF NOT EXISTS / additive only.
+- No DELETE, UPDATE, TRUNCATE, or ALTER of existing customer data tables.
+- Rollback drops only booking_v2_* objects introduced by this candidate.
+- Existing customer bookings/reservations in prior schemas remain intact.
+- Empty new table after apply is expected until durable writers are activated
+  under separate operational acceptance (not this SQL YES alone).
+
+════════════════════════════════════════════════════════════════════════
+EXPECTED OPERATIONAL RESULT (AFTER SQL YES ONLY)
+════════════════════════════════════════════════════════════════════════
+
+PASS criteria for this SQL pack alone:
+  - Durable overlap table + staff overlap helper exist on Production Core
+  - RLS on; client roles cannot SELECT/INSERT/UPDATE/DELETE/EXECUTE directly
+  - Unique (tenant_id, idempotency_key) enforced at database layer
+  - BOOKING_DURABLE_SAFETY_VERIFIED may be flipped only after verify evidence
+    is recorded in a separate RESULT (code constant change is a later commit)
+
+Still FALSE / separately protected after this SQL:
+  - CHECKOUT_OPEN_FOR_BOOKING_RENTAL = false
+  - Purchase / entitlement customer activation
+  - Connect robots / live external credentials
+  - Outbound communication sendArmed
+  - Public ChatGPT app registration / Production MCP
+  - Customer-facing OPERATIONAL=true claim
+
+Post-SQL operational acceptance sequence (coordinate Agents 1–4; checkout remains closed):
+  A1 — commercial entitlement mapping readiness (no checkout open)
+  A2 — Kompis authorized reservation execute against Core (no invented availability)
+  A3 — confirmation/reminder intents remain unarmed until separate YES
+  A4 — Page Studio published components bound to Core availability
+  A5 — durable safety verify evidence + shared calendar/Connect readiness (robots off)
+
+Preserve all 24 LIVE Stripe Booking/Rental price bindings (12+12). No re-reconcile.
+
+════════════════════════════════════════════════════════════════════════
+RELATED ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+
+RESULT: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_FINAL_OPERATIONAL_V5_RESULT.text
+Prior stamp: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V5_SQL_YES_PACK.text
+Code PR: https://github.com/aipify-project/aipify-platform/pull/1000
+Prior merge preserved: PR #990 @ 2cd0085b8
+
+END.
