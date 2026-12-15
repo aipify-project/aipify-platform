@@ -76,32 +76,38 @@ export function classifyPasswordlessVerifyFailure(
     return "rate_limited";
   }
 
-  if (
-    normalized.includes("expired") ||
-    normalized.includes("otp_expired") ||
-    normalized.includes("token has expired")
-  ) {
-    return "expired_code";
-  }
-
   if (normalized.includes("email not confirmed")) {
     return "email_not_confirmed";
   }
 
   if (
     normalized.includes("refresh token") ||
-    normalized.includes("session expired") ||
-    normalized.includes("invalid jwt")
+    normalized.includes("invalid jwt") ||
+    (normalized.includes("session expired") && !normalized.includes("otp"))
   ) {
     return "session_expired";
   }
 
+  // Truncated / wrong-length OTP often surfaces as "expired or invalid".
+  // Prefer invalid_code so the UI asks to re-check digits, not claim expiry.
   if (
     normalized.includes("invalid") ||
-    normalized.includes("token") ||
-    normalized.includes("otp") ||
-    normalized.includes("credentials")
+    normalized.includes("credentials") ||
+    (normalized.includes("otp") && !normalized.includes("otp_expired")) ||
+    (normalized.includes("token") && normalized.includes("invalid"))
   ) {
+    return "invalid_code";
+  }
+
+  if (
+    normalized.includes("otp_expired") ||
+    normalized.includes("token has expired") ||
+    (normalized.includes("expired") && !normalized.includes("invalid"))
+  ) {
+    return "expired_code";
+  }
+
+  if (normalized.includes("token") || normalized.includes("otp")) {
     return "invalid_code";
   }
 
