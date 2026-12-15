@@ -11,6 +11,7 @@ export type PlatformNavId =
   | "reliabilityOperations"
   | "changeOperations"
   | "platformHealth"
+  | "masterEngineInventory"
   | "kompisAi"
   | "publishAndVerify"
   | "deployments"
@@ -214,7 +215,7 @@ export type ProductNavItem = {
   labelKey: string;
 };
 
-export type OperationsNavId = "playbooks" | "platformHealth";
+export type OperationsNavId = "playbooks" | "platformHealth" | "masterEngineInventory";
 
 export type OperationsNavItem = {
   id: OperationsNavId;
@@ -232,6 +233,11 @@ export const OPERATIONS_NAV: OperationsNavItem[] = [
     id: "platformHealth",
     href: "/platform/operations/platform-health",
     labelKey: "platform.operations.nav.platformHealth",
+  },
+  {
+    id: "masterEngineInventory",
+    href: "/platform/operations/master-engines",
+    labelKey: "platform.operations.nav.masterEngineInventory",
   },
 ];
 
@@ -336,6 +342,11 @@ export const PLATFORM_ADMIN_NAV: PlatformNavItem[] = [
     labelKey: "platform.nav.changeOperations",
   },
   { id: "platformHealth", href: "/platform/operations/platform-health", labelKey: "platform.nav.platformHealth" },
+  {
+    id: "masterEngineInventory",
+    href: "/platform/operations/master-engines",
+    labelKey: "platform.nav.masterEngineInventory",
+  },
   { id: "kompisAi", href: "/platform/kompis-ai", labelKey: "platform.nav.kompisAi" },
   {
     id: "publishAndVerify",
@@ -746,6 +757,9 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   ) {
     return "publishAndVerify";
   }
+  if (pathname.startsWith("/platform/operations/master-engines")) {
+    return "masterEngineInventory";
+  }
   if (
     pathname.startsWith("/platform/operations/overview") ||
     pathname.startsWith("/platform/operations/platform-health") ||
@@ -850,6 +864,7 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
 
 export function getOperationsActiveNavId(pathname: string): OperationsNavId {
   if (pathname.startsWith("/platform/operations/platform-health")) return "platformHealth";
+  if (pathname.startsWith("/platform/operations/master-engines")) return "masterEngineInventory";
   return "playbooks";
 }
 

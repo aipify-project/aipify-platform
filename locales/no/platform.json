@@ -365,7 +365,8 @@
     "publishAndVerify": "Publisering og verifisering",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Salg",
-    "emailStudio": "E-poststudio"
+    "emailStudio": "E-poststudio",
+    "masterEngineInventory": "Hovedmotorer"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -6533,7 +6534,8 @@
   "operations": {
     "nav": {
       "playbooks": "Playbooks",
-      "platformHealth": "Plattformhelse"
+      "platformHealth": "Plattformhelse",
+      "masterEngineInventory": "Hovedmotorer"
     }
   },
   "playbookCenter": {
@@ -10711,5 +10713,85 @@
       "notes": "Merknader"
     },
     "templateUnavailable": "Ingen mal er koblet ennå"
+  },
+  "masterEngineInventory": {
+    "title": "Hovedregister for motorer",
+    "subtitle": "Skrivebeskyttet oversikt over Core-motorer og -moduler fra det forseglede hovedregisteret. Status forblir ukjent til kjøretidsbevis er verifisert.",
+    "principle": "Aipify viser det som er kjent — aldri et falskt «sunnt» signal.",
+    "back": "Tilbake til Plattform",
+    "retry": "Prøv igjen",
+    "loadErrorTitle": "Inventaret kunne ikke lastes",
+    "loadErrorMessage": "Noe uventet skjedde. Teamet vårt er varslet. Prøv igjen.",
+    "contractVersion": "Registerkontrakt",
+    "generatedAt": "Sist kontrollert",
+    "readOnlyNote": "Skrivebeskyttet visning. Privilegert robotstyring krever separat bekreftelse og eiergodkjenning.",
+    "robotsInactiveNote": "Connect-roboter forblir inaktive til eksplisitt eier-YES.",
+    "sections": {
+      "inventory": "Motorinventar",
+      "opsLinks": "Relaterte operasjoner",
+      "summary": "Sammendrag"
+    },
+    "summary": {
+      "total": "Motorer",
+      "healthy": "Sunn",
+      "unknown": "Ukjent",
+      "inactive": "Inaktiv",
+      "degraded": "Degradert",
+      "error": "Feil"
+    },
+    "columns": {
+      "engine": "Motor",
+      "kind": "Type",
+      "layer": "Lag",
+      "readiness": "Katalogklarhet",
+      "evidence": "Kjøretidsbevis",
+      "health": "Helse",
+      "cost": "Kostnadsklasse",
+      "dependencies": "Avhengigheter"
+    },
+    "health": {
+      "unknown": "Ukjent",
+      "healthy": "Sunn",
+      "degraded": "Degradert",
+      "paused": "Pauset",
+      "inactive": "Inaktiv",
+      "error": "Feil"
+    },
+    "evidence": {
+      "verified": "Verifisert",
+      "partial": "Delvis",
+      "unverified": "Uverifisert",
+      "unknown": "Ukjent",
+      "off": "Av"
+    },
+    "readiness": {
+      "contract_only": "Kun kontrakt",
+      "configured": "Konfigurert",
+      "enabled": "Aktivert",
+      "paused": "Pauset",
+      "deprecated": "Utfaset",
+      "unknown": "Ukjent"
+    },
+    "cost": {
+      "negligible": "Ubetydelig",
+      "low": "Lav",
+      "moderate": "Moderat",
+      "high": "Høy",
+      "metered_external": "Målt ekstern",
+      "unknown": "Ukjent"
+    },
+    "kind": {
+      "ENGINE": "Motor",
+      "MODULE": "Modul",
+      "FUTURE": "Fremtidig"
+    },
+    "opsLinks": {
+      "languageCenter": "Språksenter",
+      "emailStudio": "E-poststudio",
+      "platformHealth": "Plattformhelse",
+      "communications": "Kommunikasjon"
+    },
+    "emptyTitle": "Ingen motorer registrert",
+    "emptyBody": "Det forseglede hovedregisteret har ingen inventarrader å vise."
   }
 }
