@@ -102,14 +102,18 @@ Order of operations (do not skip):
   Finance RLS P0 (optional parallel — no Stripe dependency)
   → Stripe LIVE RO proofs
   → YES_PRODUCTION_LIVE_STRIPE_PRICES (bind SQL seal+apply)  [DONE 51/51]
-  → YES_AUTHORIZED_CUSTOMER_ORG (UUID on both Prod projects FIRST)
+  → YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 (create ordinary Demo APP org)
+  → YES_AUTHORIZED_CUSTOMER_ORG (Demo UUID on both Prod projects FIRST)
   → YES_PRODUCTION_CHECKOUT_FLAGS (only after org allow-list is live)
   → YES_FIRST_ORDINARY_APP_PURCHASE
   → YES_DESIGN_PACK_CHECKOUT_LIVE (product-scoped; can follow after Design Pack
      path proven; does not replace catalog bind)
   Booking/Rental purchasable remain false until Agent 5 readiness + separate YES
   Pack: docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
+  Demo create: docs/platform/AIPIFY_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_YES_PACK_V1.text
   Bind correction: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_CORRECTION_RECORD.text
+  Product-scoped checkout gate: AIPIFY_PRODUCT_SCOPED_CHECKOUT_SUBSCRIPTION_GATE_RESULT_V1.text
+  (global active_subscription_exists no longer blocks cross-product purchase)
 
 ------------------------------------------------------------------------
 TOKEN 1
@@ -380,12 +384,15 @@ Exact owner reply:
 [x] Booking/Rental 24/24 PASS · starter month resolved (owner confirm + RO)
 [x] YES_PRODUCTION_LIVE_STRIPE_PRICES applied + verified (51/51)
 [x] Corrected forward SQL documented (SHA256 b0475a9c… · rollback compatible)
+[x] Product-scoped checkout gate (cross-product allow; same-product block) — tests PASS
+[ ] YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 (+ orgnr + path P1/P2)
 [ ] Optionally send: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
-[ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=<uuid>   ← FIRST
-[ ] YES_PRODUCTION_CHECKOUT_FLAGS                         ← SECOND (after org env live)
+[ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=<Demo uuid>   ← FIRST after create
+[ ] YES_PRODUCTION_CHECKOUT_FLAGS                              ← SECOND (after org env live)
 [ ] YES_FIRST_ORDINARY_APP_PURCHASE + product/amount
 [ ] YES_DESIGN_PACK_CHECKOUT_LIVE when Design Pack path ready
 [ ] Booking/Rental purchasable: wait Agent 5 operational readiness + separate YES
+[ ] Agent 2: passwordless ready for Demo owner identity (coordinate)
 
 Agent 1 will execute only the exact token received, verify once, and continue.
 No protected step runs without the matching YES line.

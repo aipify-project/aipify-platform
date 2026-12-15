@@ -12,6 +12,11 @@ export { createAppCommerceCheckout } from "./create-commerce-checkout";
 export { buildCommerceInvoiceReadModel } from "./invoices-read";
 export { tenantHasActiveCommercialSalesPartnerLicense } from "./commercial-license-entitlement";
 export {
+  collectActiveBillableProductKeys,
+  evaluateProductSubscriptionCheckoutGate,
+  isBillableCommerceSubscription,
+} from "./product-subscription-gate";
+export {
   listStripeHostedInvoicesForCustomer,
   listStripeSubscriptionBillingForCustomer,
   resolveStripeInvoiceReceiptUrl,

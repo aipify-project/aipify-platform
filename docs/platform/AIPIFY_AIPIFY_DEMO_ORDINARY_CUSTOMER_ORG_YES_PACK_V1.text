@@ -1,0 +1,157 @@
+AIPIFY — YES PACK (PREPARED — NOT EXECUTED)
+TITLE: Ordinary Aipify-controlled APP customer organization — Aipify Demo
+DATE: 2026-12-15
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO CREATE · NO SQL APPLY · NO STRIPE · NO CHECKOUT OPEN
+FEATURE_OWNER: PLATFORM ADMIN (create) + CUSTOMER APP (membership / purchase)
+ENVIRONMENT: Production Core qbcqoixhrvhnuwphefvw + APP app.aipify.ai
+
+Hard exclusions (binding):
+  - Do NOT modify AIP-000002 Aipify Group AS (97a4bbcd-a223-47bd-9a3e-eadab02aaf1c)
+  - Do NOT alter its lifetime / internal non-billable subscription, permissions, or ownership
+  - Do NOT modify external customer organizations (incl. pilot AIP-000001)
+  - Do NOT fabricate subscriptions or grant privileged checkout bypass
+  - Do NOT flip Booking/Rental purchasable
+  - Preserve all 51 verified LIVE Stripe price bindings
+
+RO preflight (2026-12-15):
+  slug aipify-demo available (orgs/customers/companies)
+  AIP-000002 organization_number = null (no orgnr collision from that row)
+  Existing Aipify auth owner candidate: support@aipify.ai
+    user_id=9d8a1971-73b5-4f0b-929c-e9c5a43b7d1b
+    auth_user_id=d40dfe7c-a9d0-498f-a448-b0bbc85d4070
+  Platform company (untouched): 2697c432-… slug=aipify is_platform=true
+
+========================================================================
+PROPOSED IDENTITY
+========================================================================
+Display / legal name:  Aipify Demo
+Slug:                  aipify-demo   (not reserved; not aipify / aipify-group)
+Country:               NO (or owner-chosen ISO-2 if Demo is non-NO)
+Organization number:   OWNER MUST SUPPLY — never invent
+                       (9 digits if country=NO; uniqueness enforced by Core create)
+Environment type:      ordinary customer lifecycle (production commercial path)
+is_platform:           false (new company row — never reuse platform company)
+Account owner:         support@aipify.ai (existing Aipify-controlled auth user)
+                       Alternate (Agent 2 passwordless): demo@aipify.ai once
+                       passwordless APP registration is operational
+
+No internal lifetime entitlement on create.
+No Sales Partner license seed.
+No Stripe customer/subscription seed.
+
+========================================================================
+PREFERRED ONBOARDING PATH (ordinary customer lifecycle)
+========================================================================
+Prefer ordinary APP workspace establishment — not a parallel provisioner.
+
+Path P1 — Ordinary APP registration (preferred when Agent 2 passwordless ready)
+  1) Agent 2 confirms passwordless / register flow operational for owned @aipify.ai
+  2) Owner completes ordinary establish-workspace for Aipify Demo
+     (slug aipify-demo · owner-chosen registration number · country)
+  3) Resulting company.is_platform=false · customer+organization linked
+  4) Owner is organization owner via ordinary membership accept
+  5) No Platform invite stub required
+
+Path P2 — Platform create_platform_portal_customer + owner membership (fallback)
+  1) Platform Admin creates customer via existing create_platform_portal_customer
+     with confirmed payload (name/slug/country/orgnr/verification_source=operator)
+  2) Separate membership attach of support@aipify.ai as organization owner
+     (invite delivery today is fail-closed / stub — requires named membership YES
+      or Agent 2 passwordless accept path; do not invent Auth admin bypass)
+  3) Verify APP context resolves org (is_platform=false)
+
+Agent 2 coordination (required for P1; preferred for P2 membership):
+  - Passwordless login/register for owned Aipify emails
+  - No password paste to agents/chat
+  - Agent 1 consumes Auth readiness only — does not implement passwordless
+
+========================================================================
+EXACT OWNER APPROVAL TOKENS
+========================================================================
+
+TOKEN 1 — Create ordinary Demo customer (choose ONE path)
+
+YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+path=P1_ordinary_app_registration
+organization_number=<OWNER_SUPPLIED>
+country=NO
+slug=aipify-demo
+display_name=Aipify Demo
+owner_email=support@aipify.ai
+OR owner_email=demo@aipify.ai
+agent2_passwordless=ready
+
+— or —
+
+YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+path=P2_platform_create_portal_customer
+organization_number=<OWNER_SUPPLIED>
+country=NO
+slug=aipify-demo
+display_name=Aipify Demo
+legal_name=Aipify Demo
+verification_source=operator
+owner_email=support@aipify.ai
+membership=separate_named_yes_required_if_invite_stub
+
+TOKEN 2 — Owner membership (only if Path P2 and invite/attach not yet connected)
+
+YES_PRODUCTION_AIPIFY_DEMO_OWNER_MEMBERSHIP_V1
+organization_id=<uuid_from_create>
+owner_email=support@aipify.ai
+role=owner
+method=<agent2_passwordless_accept | owner_approved_membership_sql>
+(No Auth admin password set by Agent 1. No AIP-000002 mutation.)
+
+========================================================================
+EXPECTED RECORDS (after create — verify RO)
+========================================================================
+companies:     new row slug=aipify-demo · is_platform=false
+customers:     new row company_name/display Aipify Demo · slug=aipify-demo
+               environment_type ordinary commercial · email owner mailbox
+organizations: id = customer.id · name=Aipify Demo · slug=aipify-demo · status=active
+organization_users: owner membership for support@ / demo@ · status=active
+subscriptions: NONE fabricated (0 billable; 0 aipify_internal_non_billable)
+organization_app_license_state: absent or inactive until paid purchase webhook
+sales partner commercial license: absent until first ordinary purchase
+
+Untouched:
+  AIP-000002 · platform company · pilot · external orgs · 51 LIVE bindings
+
+========================================================================
+VERIFICATION (RO after YES execute)
+========================================================================
+1) company.is_platform=false for Demo company
+2) get_app_organization_context for owner session → organization_id=Demo UUID
+3) No active billable subscription; no internal lifetime on Demo
+4) Checkout still closed until YES_AUTHORIZED_CUSTOMER_ORG + YES_PRODUCTION_CHECKOUT_FLAGS
+5) Product-scoped gate: Demo may later hold multiple products independently
+6) AIP-000002 snapshot unchanged (subscription id b1f1ce00-5b65-… untouched)
+
+========================================================================
+ROLLBACK / RECOVERY
+========================================================================
+Soft (preferred):
+  - Suspend organization_users for Demo owner
+  - Set customers/organizations status inactive/suspended per Core conventions
+  - Leave audit history; never delete Stripe LIVE catalog bindings
+Hard (owner-only, separate YES):
+  - Soft-delete / archive Demo customer+org if no paid Stripe subscription exists
+  - Never cascade into AIP-000002 or platform company
+If a paid Stripe subscription was created later: cancel via Stripe Dashboard /
+  ordinary cancel policy — not this pack.
+
+========================================================================
+CONTINUATION AFTER CREATE (separate YES — see companion pack)
+========================================================================
+1) RO verify Demo eligibility → issue YES_AUTHORIZED_CUSTOMER_ORG with UUID
+2) YES_AUTHORIZED_CUSTOMER_ORG then YES_PRODUCTION_CHECKOUT_FLAGS (order mandatory)
+3) YES_FIRST_ORDINARY_APP_PURCHASE (Sales Partner Starter · 49900 NOK ex VAT)
+4) Verify webhook → license entitlement (not manual grant)
+Booking/Rental remain purchasable=false until Agent 5 readiness.
+
+Companion: docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
+Gate fix: docs/platform/AIPIFY_PRODUCT_SCOPED_CHECKOUT_SUBSCRIPTION_GATE_RESULT_V1.text
+
+END OF YES PACK.

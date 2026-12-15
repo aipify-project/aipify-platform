@@ -1,0 +1,35 @@
+AIPIFY — CONTINUATION PLAN (POST DEMO CREATE — NOT EXECUTED)
+DATE: 2026-12-15
+AGENT: Agent 1
+Prerequisite: YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 executed + verified
+
+Order (do not skip):
+
+1) RO eligibility verify (Demo org)
+   - is_platform=false
+   - owner membership active
+   - no fabricated / internal lifetime subscription
+   - APP context resolves Demo organization_id
+
+2) YES_AUTHORIZED_CUSTOMER_ORG
+   organization_id=<Demo UUID>
+   Set AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID on BOTH Production
+   Vercel projects (aipify-platform + aipify-platform-iz5z)
+   BEFORE checkout flags.
+
+3) YES_PRODUCTION_CHECKOUT_FLAGS
+   AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both Production projects
+   AIPIFY_APP_COMMERCE_TEST_CHECKOUT unset
+   Preserve 51 LIVE price bindings · no Stripe Dashboard writes
+
+4) YES_FIRST_ORDINARY_APP_PURCHASE
+   product=sales_partner_starter_month · amount=49900 NOK ex VAT
+   Owner completes card payment on app.aipify.ai
+   Verify: Stripe LIVE checkout · signed webhook · automatic license
+   No manual grant · no AIP-000002 side effects
+
+Multi-product note (gate corrected):
+  After Starter is active, purchasing a different eligible product must not
+  be blocked by active_subscription_exists globally — product-scoped gate only.
+
+END.

@@ -57,8 +57,8 @@ export async function POST(request: Request) {
       customerEmail: tenant.email,
       successUrl: `${origin}/app/settings/billing?checkout=success`,
       cancelUrl: `${origin}/app/explore?checkout=cancelled`,
-      hasActivePaidSubscription: tenant.hasActivePaidSubscription,
       hasActiveCommercialSalesPartnerLicense,
+      activeBillableProductKeys: tenant.activeBillableProductKeys,
     });
 
     if (!result.ok) {
