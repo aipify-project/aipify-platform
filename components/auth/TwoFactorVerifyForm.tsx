@@ -51,37 +51,46 @@ export default function TwoFactorVerifyForm({
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const submitInFlightRef = useRef(false);
   const autoAttemptedCodeRef = useRef<string | null>(null);
+  const challengeIdRef = useRef<string | null>(null);
+  const labelsRef = useRef(labels);
+  const bootStartedRef = useRef(false);
+
+  labelsRef.current = labels;
 
   const nextPath = searchParams.get("next");
 
-  const labelForError = useCallback(
-    (code: string | null | undefined): string => {
-      const key = mapTwoFactorVerifyClientError(code);
-      switch (key) {
-        case "codeRequired":
-          return labels.codeRequired;
-        case "invalidCode":
-          return labels.invalidCode;
-        case "challengeLocked":
-          return labels.challengeLocked;
-        case "unauthorized":
-          return labels.unauthorized;
-        case "configError":
-          return labels.configError;
-        case "notEnabled":
-          return labels.notEnabled;
-        case "challengeCreateFailed":
-          return labels.challengeCreateFailed;
-        case "challengeNotFound":
-          return labels.challengeNotFound;
-        default:
-          return labels.generic;
-      }
-    },
-    [labels],
-  );
+  const labelForError = useCallback((code: string | null | undefined): string => {
+    const current = labelsRef.current;
+    const key = mapTwoFactorVerifyClientError(code);
+    switch (key) {
+      case "codeRequired":
+        return current.codeRequired;
+      case "invalidCode":
+        return current.invalidCode;
+      case "challengeLocked":
+        return current.challengeLocked;
+      case "unauthorized":
+        return current.unauthorized;
+      case "configError":
+        return current.configError;
+      case "notEnabled":
+        return current.notEnabled;
+      case "challengeCreateFailed":
+        return current.challengeCreateFailed;
+      case "challengeNotFound":
+        return current.challengeNotFound;
+      default:
+        return current.generic;
+    }
+  }, []);
 
-  const createChallenge = useCallback(async () => {
+  const redirectToLogin = useCallback(() => {
+    const loginNext = sanitizeNextPath(nextPath);
+    const q = loginNext ? `?next=${encodeURIComponent(loginNext)}` : "";
+    window.location.assign(`/login${q}`);
+  }, [nextPath]);
+
+  const createChallenge = useCallback(async (): Promise<string | null> => {
     const res = await fetch("/api/auth/2fa/challenge", {
       method: "POST",
       credentials: "same-origin",
@@ -93,19 +102,23 @@ export default function TwoFactorVerifyForm({
     if (!res.ok) {
       setError(labelForError(data.error));
       if (mapTwoFactorVerifyClientError(data.error) === "unauthorized") {
-        const loginNext = sanitizeNextPath(nextPath);
-        const q = loginNext ? `?next=${encodeURIComponent(loginNext)}` : "";
-        window.location.assign(`/login${q}`);
+        redirectToLogin();
       }
-      return;
+      return null;
     }
-    setChallengeId(data.challengeId ?? null);
-    if (!data.challengeId) {
-      setError(labels.challengeCreateFailed);
+    const id = data.challengeId ?? null;
+    challengeIdRef.current = id;
+    setChallengeId(id);
+    if (!id) {
+      setError(labelsRef.current.challengeCreateFailed);
     }
-  }, [labelForError, labels.challengeCreateFailed, nextPath]);
+    return id;
+  }, [labelForError, redirectToLogin]);
 
+  // Create exactly one challenge on mount — do not recreate when labels re-render.
   useEffect(() => {
+    if (bootStartedRef.current) return;
+    bootStartedRef.current = true;
     void createChallenge().finally(() => setBooting(false));
   }, [createChallenge]);
 
@@ -117,14 +130,15 @@ export default function TwoFactorVerifyForm({
 
       setError(null);
 
-      if (!challengeId) {
-        setError(labels.challengeCreateFailed);
-        await createChallenge();
-        return;
+      let activeChallengeId = challengeIdRef.current ?? challengeId;
+      if (!activeChallengeId) {
+        setError(labelsRef.current.challengeCreateFailed);
+        activeChallengeId = await createChallenge();
+        if (!activeChallengeId) return;
       }
 
       if (!code) {
-        setError(labels.codeRequired);
+        setError(labelsRef.current.codeRequired);
         return;
       }
 
@@ -142,7 +156,7 @@ export default function TwoFactorVerifyForm({
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ challengeId, code }),
+          body: JSON.stringify({ challengeId: activeChallengeId, code }),
         });
         const data = (await res.json()) as { error?: string };
 
@@ -150,12 +164,18 @@ export default function TwoFactorVerifyForm({
           const key = mapTwoFactorVerifyClientError(data.error);
           setError(labelForError(data.error));
           if (key === "unauthorized") {
-            const loginNext = sanitizeNextPath(nextPath);
-            const q = loginNext ? `?next=${encodeURIComponent(loginNext)}` : "";
-            window.location.assign(`/login${q}`);
+            redirectToLogin();
             return;
           }
-          if (key === "challengeLocked" || key === "challengeNotFound" || key === "generic") {
+          if (
+            key === "challengeLocked" ||
+            key === "challengeNotFound" ||
+            key === "challengeCreateFailed" ||
+            key === "generic"
+          ) {
+            challengeIdRef.current = null;
+            setChallengeId(null);
+            autoAttemptedCodeRef.current = null;
             await createChallenge();
           }
           return;
@@ -166,7 +186,7 @@ export default function TwoFactorVerifyForm({
         const destination = sanitizeNextPath(nextPath) ?? defaultDestination;
         window.location.assign(destination);
       } catch {
-        setError(labels.generic);
+        setError(labelsRef.current.generic);
       } finally {
         setLoading(false);
         submitInFlightRef.current = false;
@@ -177,12 +197,10 @@ export default function TwoFactorVerifyForm({
       createChallenge,
       defaultDestination,
       labelForError,
-      labels.challengeCreateFailed,
-      labels.codeRequired,
-      labels.generic,
       loading,
       nextPath,
       recoveryMode,
+      redirectToLogin,
     ],
   );
 
