@@ -28,9 +28,10 @@ import type {
 import type { CicConnectionRecord } from "./connection-model";
 import {
   admitInboxEvent,
+  type CicCanonicalEventType,
   type CicInboxEvent,
 } from "./event-inbox";
-import type { CicCanonicalEventType, CicProviderId } from "./types";
+import type { CicProviderId } from "./types";
 
 export const CIC_MASTER_REGISTRY_ENGINE_ID = "commerce.cic" as const;
 
