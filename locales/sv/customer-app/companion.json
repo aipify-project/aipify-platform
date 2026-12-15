@@ -2332,6 +2332,36 @@
     }
   },
   "websitePageStudio": {
+    "title": "Page Studio",
+    "description": "Beskriv webbplatsen du vill ha. Kompis bygger ett redigerbart utkast som du kan förfina, förhandsgranska och publicera med godkännande.",
+    "intentPlaceholder": "Berätta för Kompis vilken webbplats du vill bygga…",
+    "generate": "Bygg webbplatsutkast",
+    "generating": "Bygger…",
+    "revise": "Be Kompis att ändra",
+    "translate": "Lägg till språk",
+    "save": "Spara utkast",
+    "saving": "Sparar…",
+    "preview": "Förhandsvisning",
+    "previewDesktop": "Skrivbord",
+    "previewTablet": "Surfplatta",
+    "previewMobile": "Mobil",
+    "previewFull": "Helsida",
+    "approvalRequired": "Publicering kräver fortfarande ditt uttryckliga godkännande.",
+    "requestPublish": "Begär publiceringsgodkännande",
+    "entitlementRequired": "En aktiv Kompis Web-prenumeration krävs för att bygga webbplatser här.",
+    "emptyTitle": "Inget utkast ännu",
+    "emptyBody": "Beskriv webbplatsen ovan. Kompis skapar redigerbara sidor, navigering och design som du kan öppna i Page Studio.",
+    "generateError": "Kompis kunde inte bygga utkastet. Försök igen eller justera din begäran.",
+    "saveError": "Utkastet kunde inte sparas.",
+    "loadError": "Utkastet kunde inte läsas in.",
+    "draftSaved": "Utkast sparat. Den publicerade webbplatsen förblir oförändrad tills du godkänner publicering.",
+    "footerLocked": "Aipify-sidfoten finns på varje sida och kan inte tas bort.",
+    "sectionsTitle": "Sektioner",
+    "contentTitle": "Sidinnehåll",
+    "designTitle": "Designförhandsvisning",
+    "statusDraft": "Utkast",
+    "publishedRemains": "Publicerad version förblir live medan du redigerar.",
+    "noDelete": "Återställning finns. Vanlig borttagning används inte.",
     "kompis": {
       "draftPrepared": "Kompis har förberett ett sektionsutkast åt dig att granska.",
       "editPrepared": "Kompis har förberett uppdaterad text. Granska innan du sparar.",
@@ -2339,6 +2369,11 @@
       "previewReady": "Kompis är redo att hjälpa dig förhandsgranska sidan.",
       "approvalNeeded": "Kompis har förberett en publiceringsförfrågan. Din godkännande krävs fortfarande.",
       "helpHint": "Behöver du hjälp? Kompis finns här för dig."
+    },
+    "intelligent": {
+      "draftBuilt": "Kompis har byggt ditt webbplatsutkast. Öppna det i Page Studio för att fortsätta.",
+      "revisionPrepared": "Kompis har förberett din ändring. Granska och spara när du är redo.",
+      "translationPrepared": "Kompis har förberett ytterligare språkutkast för granskning."
     }
   }
 }

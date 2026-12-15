@@ -1,0 +1,450 @@
+"use client";
+
+import { useEffect, useState, useTransition } from "react";
+import { LayoutTemplate, Monitor, Smartphone, Tablet, Sparkles } from "lucide-react";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import {
+  WEBSITE_PAGE_PREVIEW_BREAKPOINTS,
+  type WebsitePageDocument,
+} from "@/lib/website-page-studio";
+import type { WebsitePageStudioLabels } from "@/lib/website-page-studio/labels";
+import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+
+type PreviewMode = "desktop" | "tablet" | "mobile" | "full";
+
+type Props = {
+  labels: WebsitePageStudioLabels;
+  entitled: boolean;
+  initialDraftId?: string | null;
+  defaultLocale: string;
+};
+
+type StudioState =
+  | { kind: "idle" }
+  | { kind: "error"; message: string }
+  | {
+      kind: "ready";
+      document: WebsitePageDocument;
+      draftId: string;
+      version: number | null;
+      notice: string | null;
+    };
+
+export function IntelligentPageStudioPanel({
+  labels,
+  entitled,
+  initialDraftId = null,
+  defaultLocale,
+}: Props) {
+  const [intent, setIntent] = useState("");
+  const [reviseIntent, setReviseIntent] = useState("");
+  const [preview, setPreview] = useState<PreviewMode>("desktop");
+  const [state, setState] = useState<StudioState>({ kind: "idle" });
+  const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (!initialDraftId || !entitled) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/app/website/page-studio?draftId=${encodeURIComponent(initialDraftId)}`,
+          { cache: "no-store" },
+        );
+        if (!res.ok) {
+          if (!cancelled) setState({ kind: "error", message: labels.loadError });
+          return;
+        }
+        const json = (await res.json()) as {
+          document?: WebsitePageDocument;
+          draft?: { id?: string; version?: number | null };
+        };
+        if (!json.document || !json.draft?.id) {
+          if (!cancelled) setState({ kind: "error", message: labels.loadError });
+          return;
+        }
+        if (!cancelled) {
+          setState({
+            kind: "ready",
+            document: json.document,
+            draftId: String(json.draft.id),
+            version: json.draft.version ?? null,
+            notice: null,
+          });
+        }
+      } catch {
+        if (!cancelled) setState({ kind: "error", message: labels.loadError });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [initialDraftId, entitled, labels.loadError]);
+
+  const previewWidth =
+    preview === "mobile"
+      ? WEBSITE_PAGE_PREVIEW_BREAKPOINTS.mobile
+      : preview === "tablet"
+        ? WEBSITE_PAGE_PREVIEW_BREAKPOINTS.tablet
+        : preview === "desktop"
+          ? WEBSITE_PAGE_PREVIEW_BREAKPOINTS.desktop
+          : undefined;
+
+  function generate() {
+    if (!entitled) {
+      setState({ kind: "error", message: labels.entitlementRequired });
+      return;
+    }
+    startTransition(async () => {
+      try {
+        const res = await fetch("/api/app/website/page-studio/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customerIntent: intent,
+            defaultLocale,
+            locales: [defaultLocale],
+            includeBooking: /\b(book|booking|appointment)\b/i.test(intent),
+          }),
+        });
+        const json = (await res.json()) as {
+          ok?: boolean;
+          code?: string;
+          documents?: WebsitePageDocument[];
+          drafts?: Array<{ draftId: string; version: number | null }>;
+        };
+        if (!res.ok || !json.ok || !json.documents?.[0] || !json.drafts?.[0]) {
+          setState({
+            kind: "error",
+            message:
+              json.code === "entitlement_denied"
+                ? labels.entitlementRequired
+                : labels.generateError,
+          });
+          return;
+        }
+        setState({
+          kind: "ready",
+          document: json.documents[0],
+          draftId: json.drafts[0].draftId,
+          version: json.drafts[0].version,
+          notice: labels.draftSaved,
+        });
+        const url = new URL(window.location.href);
+        url.searchParams.set("draftId", json.drafts[0].draftId);
+        url.searchParams.set("pageId", json.documents[0].pageId);
+        window.history.replaceState({}, "", url.toString());
+      } catch {
+        setState({ kind: "error", message: labels.generateError });
+      }
+    });
+  }
+
+  function patch(action: "save" | "revise" | "translate", extra?: Record<string, unknown>) {
+    if (state.kind !== "ready" || state.version == null) return;
+    startTransition(async () => {
+      try {
+        const res = await fetch("/api/app/website/page-studio", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action,
+            draftId: state.draftId,
+            expectedVersion: state.version,
+            document: action === "save" ? state.document : undefined,
+            customerIntent: action === "revise" ? reviseIntent : undefined,
+            targetLocales: action === "translate" ? ["no", "sv", "da"] : undefined,
+            ...extra,
+          }),
+        });
+        const json = (await res.json()) as {
+          ok?: boolean;
+          document?: WebsitePageDocument;
+          version?: number | null;
+        };
+        if (!res.ok || !json.ok || !json.document) {
+          setState({ kind: "error", message: labels.saveError });
+          return;
+        }
+        setState({
+          kind: "ready",
+          document: json.document,
+          draftId: state.draftId,
+          version: json.version ?? state.version,
+          notice: labels.draftSaved,
+        });
+      } catch {
+        setState({ kind: "error", message: labels.saveError });
+      }
+    });
+  }
+
+  function updateLocaleField(
+    field: "headline" | "intro" | "bodyText" | "ctaLabel",
+    value: string,
+  ) {
+    if (state.kind !== "ready") return;
+    const locale = state.document.defaultLocale;
+    setState({
+      ...state,
+      document: {
+        ...state.document,
+        locales: state.document.locales.map((v) =>
+          v.locale === locale ? { ...v, [field]: value } : v,
+        ),
+        revision: state.document.revision,
+      },
+      notice: null,
+    });
+  }
+
+  const activeLocale =
+    state.kind === "ready"
+      ? state.document.locales.find((l) => l.locale === state.document.defaultLocale) ??
+        state.document.locales[0]
+      : null;
+
+  return (
+    <div className={`${AppLayoutClasses.sectionGap}`}>
+      <section className={AppLayoutClasses.card} aria-labelledby="ips-kompis-build">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
+            <Sparkles className="h-5 w-5" aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id="ips-kompis-build" className="text-base font-semibold text-slate-900">
+              {labels.title}
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">{labels.description}</p>
+            <p className="mt-2 text-sm text-slate-500">{labels.kompisHelp}</p>
+          </div>
+        </div>
+
+        {!entitled ? (
+          <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            {labels.entitlementRequired}
+          </p>
+        ) : (
+          <div className="mt-4 space-y-3">
+            <label className="block text-sm font-medium text-slate-800" htmlFor="ips-intent">
+              {labels.intentPlaceholder}
+            </label>
+            <textarea
+              id="ips-intent"
+              value={intent}
+              onChange={(e) => setIntent(e.target.value)}
+              rows={4}
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
+              placeholder={labels.intentPlaceholder}
+            />
+            <button
+              type="button"
+              onClick={generate}
+              disabled={pending || !intent.trim()}
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-[#7C3AED] px-5 text-sm font-medium text-white disabled:opacity-50"
+            >
+              {pending ? labels.generating : labels.generate}
+            </button>
+          </div>
+        )}
+      </section>
+
+      {state.kind === "idle" && entitled ? (
+        <section className={AppLayoutClasses.cardMuted}>
+          <h3 className="text-sm font-semibold text-slate-900">{labels.emptyTitle}</h3>
+          <p className="mt-1 text-sm text-slate-600">{labels.emptyBody}</p>
+        </section>
+      ) : null}
+
+      {state.kind === "error" ? (
+        <section
+          className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+          role="alert"
+        >
+          {state.message}
+        </section>
+      ) : null}
+
+      {state.kind === "ready" && activeLocale ? (
+        <>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700">
+              <LayoutTemplate className="h-3.5 w-3.5" aria-hidden />
+              {labels.statusDraft}
+            </span>
+            <span className="text-xs text-slate-500">{labels.publishedRemains}</span>
+            <span className="text-xs text-slate-500">{labels.noDelete}</span>
+          </div>
+
+          {state.notice ? (
+            <p className="text-sm text-emerald-800" role="status">
+              {state.notice}
+            </p>
+          ) : null}
+
+          <div className={AppLayoutClasses.contentGrid}>
+            <section className={`${AppLayoutClasses.card} ${AppLayoutClasses.mainColumn}`}>
+              <h3 className="text-sm font-semibold text-slate-900">{labels.contentTitle}</h3>
+              <div className="mt-4 space-y-3">
+                {(
+                  [
+                    ["headline", activeLocale.headline],
+                    ["intro", activeLocale.intro],
+                    ["bodyText", activeLocale.bodyText],
+                    ["ctaLabel", activeLocale.ctaLabel],
+                  ] as const
+                ).map(([field, value]) => (
+                  <div key={field}>
+                    <label className="block text-xs font-medium uppercase tracking-wide text-slate-500">
+                      {field}
+                    </label>
+                    {field === "bodyText" || field === "intro" ? (
+                      <textarea
+                        className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                        rows={field === "bodyText" ? 6 : 3}
+                        value={value}
+                        onChange={(e) => updateLocaleField(field, e.target.value)}
+                      />
+                    ) : (
+                      <input
+                        className="mt-1 h-12 w-full rounded-xl border border-slate-200 px-3 text-sm"
+                        value={value}
+                        onChange={(e) => updateLocaleField(field, e.target.value)}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="inline-flex h-12 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white disabled:opacity-50"
+                  disabled={pending}
+                  onClick={() => patch("save")}
+                >
+                  {pending ? labels.saving : labels.save}
+                </button>
+              </div>
+
+              <div className="mt-6 space-y-2 border-t border-slate-100 pt-4">
+                <label className="block text-sm font-medium text-slate-800" htmlFor="ips-revise">
+                  {labels.revise}
+                </label>
+                <textarea
+                  id="ips-revise"
+                  rows={2}
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  value={reviseIntent}
+                  onChange={(e) => setReviseIntent(e.target.value)}
+                />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="inline-flex h-12 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800"
+                    disabled={pending || !reviseIntent.trim()}
+                    onClick={() => patch("revise")}
+                  >
+                    {labels.revise}
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-flex h-12 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800"
+                    disabled={pending}
+                    onClick={() => patch("translate")}
+                  >
+                    {labels.translate}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <aside className={`${AppLayoutClasses.card} ${AppLayoutClasses.sideColumn}`}>
+              <h3 className="text-sm font-semibold text-slate-900">{labels.sectionsTitle}</h3>
+              <ul className="mt-3 space-y-2">
+                {state.document.sections
+                  .filter((s) => s.visible)
+                  .map((s) => (
+                    <li
+                      key={s.id}
+                      className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700"
+                    >
+                      {s.id}
+                    </li>
+                  ))}
+              </ul>
+              <p className="mt-4 text-xs text-slate-500">{labels.footerLocked}</p>
+              <p className="mt-4 text-sm font-medium text-slate-800">{labels.approvalRequired}</p>
+            </aside>
+          </div>
+
+          <section className={AppLayoutClasses.card} aria-label={labels.preview}>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="mr-auto text-sm font-semibold text-slate-900">{labels.preview}</h3>
+              {(
+                [
+                  ["desktop", labels.previewDesktop, Monitor],
+                  ["tablet", labels.previewTablet, Tablet],
+                  ["mobile", labels.previewMobile, Smartphone],
+                  ["full", labels.previewFull, LayoutTemplate],
+                ] as const
+              ).map(([mode, label, Icon]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setPreview(mode)}
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium ${
+                    preview === mode
+                      ? "border-green-600 outline outline-2 outline-green-600 outline-offset-0"
+                      : "border-slate-200"
+                  }`}
+                  aria-pressed={preview === mode}
+                >
+                  <Icon className="h-3.5 w-3.5" aria-hidden />
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#F7F6F3] p-4">
+              <div
+                className="mx-auto rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                style={
+                  previewWidth
+                    ? { width: previewWidth, maxWidth: "100%" }
+                    : { width: "100%" }
+                }
+              >
+                <p className="text-xs uppercase tracking-wide text-slate-500">
+                  {labels.designTitle}
+                </p>
+                <h4
+                  className="mt-2 text-2xl font-semibold"
+                  style={{ color: state.document.design.heroText }}
+                >
+                  {activeLocale.headline}
+                </h4>
+                <p className="mt-2 text-sm text-slate-600">{activeLocale.intro}</p>
+                <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700">
+                  {activeLocale.bodyText}
+                </p>
+                <button
+                  type="button"
+                  className="mt-4 inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium"
+                  style={{
+                    background: state.document.design.ctaBackground,
+                    color: state.document.design.ctaText,
+                  }}
+                >
+                  {activeLocale.ctaLabel}
+                </button>
+                <div className="mt-8 border-t border-slate-100 pt-4">
+                  <ProductOfAipifyFooter module="kompis_web" contentKey="page_studio_preview" />
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      ) : null}
+    </div>
+  );
+}

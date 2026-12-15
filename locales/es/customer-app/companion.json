@@ -1196,6 +1196,36 @@
     "privacy": "Los briefings de Companion resumen solo la actividad verificada de los módulos: metadatos, tono calmado y control humano."
   },
   "websitePageStudio": {
+    "title": "Page Studio",
+    "description": "Describe el sitio web que deseas. Buddy crea un borrador editable que puedes refinar, previsualizar y publicar con aprobación.",
+    "intentPlaceholder": "Dile a Buddy qué sitio web crear…",
+    "generate": "Crear borrador del sitio",
+    "generating": "Creando…",
+    "revise": "Pedir a Buddy que revise",
+    "translate": "Añadir idiomas",
+    "save": "Guardar borrador",
+    "saving": "Guardando…",
+    "preview": "Vista previa",
+    "previewDesktop": "Escritorio",
+    "previewTablet": "Tableta",
+    "previewMobile": "Móvil",
+    "previewFull": "Página completa",
+    "approvalRequired": "La publicación sigue requiriendo tu aprobación explícita.",
+    "requestPublish": "Solicitar aprobación de publicación",
+    "entitlementRequired": "Se requiere una suscripción activa de Kompis Web para crear sitios aquí.",
+    "emptyTitle": "Aún no hay borrador",
+    "emptyBody": "Describe tu sitio arriba. Buddy creará páginas editables, navegación y diseño en Page Studio.",
+    "generateError": "Buddy no pudo crear el borrador. Inténtalo de nuevo o ajusta la solicitud.",
+    "saveError": "No se pudo guardar el borrador.",
+    "loadError": "No se pudo cargar el borrador.",
+    "draftSaved": "Borrador guardado. El sitio publicado no cambia hasta que apruebes la publicación.",
+    "footerLocked": "El pie de Aipify permanece en cada página y no se puede quitar.",
+    "sectionsTitle": "Secciones",
+    "contentTitle": "Contenido de la página",
+    "designTitle": "Vista previa del diseño",
+    "statusDraft": "Borrador",
+    "publishedRemains": "La versión publicada sigue activa mientras editas.",
+    "noDelete": "Hay rollback disponible. No se usa el borrado ordinario.",
     "kompis": {
       "draftPrepared": "Buddy ha preparado un borrador de sección para que lo revises.",
       "editPrepared": "Buddy ha preparado texto actualizado. Revísalo antes de guardar.",
@@ -1203,6 +1233,11 @@
       "previewReady": "Buddy está listo para ayudarte a previsualizar esta página.",
       "approvalNeeded": "Buddy ha preparado una solicitud de publicación. Tu aprobación sigue siendo necesaria.",
       "helpHint": "¿Necesitas ayuda? Buddy está aquí para ti."
+    },
+    "intelligent": {
+      "draftBuilt": "Buddy ha creado el borrador del sitio. Ábrelo en Page Studio para continuar.",
+      "revisionPrepared": "Buddy preparó tu revisión. Revísala y guarda cuando estés listo.",
+      "translationPrepared": "Buddy preparó borradores de idiomas adicionales para revisar."
     }
   }
 }
