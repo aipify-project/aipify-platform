@@ -1,0 +1,93 @@
+AIPIFY — PRODUCTION YES PACK (SEALED — NOT APPLIED)
+TITLE: Production LIVE Stripe catalog bind V1 — commercial + Booking + Rental (51)
+EXACT_OWNER_YES_TOKEN: YES_PRODUCTION_LIVE_STRIPE_PRICES
+ENVIRONMENT: Production only — qbcqoixhrvhnuwphefvw
+STATUS: OWNER YES RECEIVED · SQL_APPLIED=true · STRIPE_WRITES=NO · PAID_CHECKOUT=NO
+APPLIED_FORWARD_SHA256: b0475a9c41ce92915059252726ba3ada91586160639c8b4d643f738a8b4b0e83
+APPLIED_COMMIT: 5908022632013b2b97d586ea479f69275119567d
+FEATURE_OWNER: PLATFORM ADMIN (+ APP catalog mapping)
+STAGING: do NOT apply — LIVE price IDs only
+RESULT: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_RESULT.text
+RO_EVIDENCE: docs/platform/AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT.text (VERDICT=PASS · 51/51)
+
+## Purpose
+Bind Core CSP / catalog provider_* columns to owner-verified LIVE Stripe Price IDs for all
+27 commercial + 12 Booking + 12 Rental variants (51). No Stripe Dashboard creates. No
+duplicate products/prices. Preserve existing Sales Partner Starter active subscription.
+Checkout flags remain closed until separate YES tokens.
+
+## Exact YES token
+YES_PRODUCTION_LIVE_STRIPE_PRICES
+
+Optional confirmation fields:
+  environment=production
+  project=qbcqoixhrvhnuwphefvw
+  sha256_forward=b0475a9c41ce92915059252726ba3ada91586160639c8b4d643f738a8b4b0e83
+  sha256_rollback=2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5
+  sha256_verify=5d05b5c93683043953ef51a2b96017cacdfb582904a11d852d245dc16ccd4892
+  stripe_writes=NO
+  checkout_flags=NO
+  preserve_starter_subscription=YES
+
+## Preflight (already completed — do not re-run full 50)
+  - LIVE RO reconcile commercial+Booking+Rental: 50 PASS (prior)
+  - Owner confirmed Sales Partner Starter product prod_ViYmbLiCW9Ziyi
+  - Single LIVE RO retrieve price_1Uh7ejJYPkrdM68VJQBydK4H:
+      product=prod_ViYmbLiCW9Ziyi · name=Sales Partner Starter
+      amount=49900 · currency=NOK · interval=month · active=true
+      livemode=true · tax_behavior=exclusive
+  - Combined evidence VERDICT=PASS · 51/51 · overlaps=0
+  - Rental product IDs filled via RO products list (not Stripe writes)
+
+## Candidates (SHA256)
+```
+b0475a9c41ce92915059252726ba3ada91586160639c8b4d643f738a8b4b0e83  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
+2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_rollback.sql
+5d05b5c93683043953ef51a2b96017cacdfb582904a11d852d245dc16ccd4892  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_verify_readonly.sql
+```
+
+Hash file:
+  docs/platform/sql-candidates/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1.sha256.txt
+
+## Scope / expected effects (on YES apply only)
+  - Snapshot existing csp_product_variant_prices provider_* into
+    aipify_stripe_live_catalog_bind_snapshot_v1
+  - Upsert aipify_stripe_live_price_catalog_bindings_v1 (51 unique LIVE price IDs)
+  - Upsert CSP products/variants/prices for mapped keys including aipify_booking / aipify_rental
+  - Bind provider_price_id (+ provider_product_id when known)
+  - purchasable=false for non-starter binds; preserve existing Starter month purchasable
+  - Starter offer stripe_price_id forced to price_1Uh7ej… without revoking active subscription
+
+## Explicit non-authority
+  - No SQL apply without exact YES_PRODUCTION_LIVE_STRIPE_PRICES
+  - No Stripe product/price create, archive, or update
+  - No YES_PRODUCTION_CHECKOUT_FLAGS / first purchase / Design Pack checkout
+  - No Staging apply
+  - No subscription cancel/refund/customer mutate
+  - No Finance RLS apply (separate sealed token)
+
+## Verification (after YES apply)
+  1. Run verify_readonly SQL (bindings_count=51 · starter_month ok · no TEST ids)
+  2. Confirm Booking/Rental 24 bindings · purchasable=false
+  3. Confirm existing Starter subscription undisturbed in Stripe Dashboard / Core license
+  4. Checkout env flags still closed
+
+## Rollback / recovery
+  - Apply production_live_stripe_catalog_bind_v1_rollback.sql
+  - Restores snapshotted provider_* / purchasable / amounts
+  - Deletes price rows inserted by this bind that were absent from snapshot
+  - Does not delete subscriptions or Stripe objects
+
+## Immutable commit + GitHub links
+Commit: 9ad0841ceb88e784d35fae8db7886c83718215dc
+Repo: https://github.com/aipify-project/aipify-platform
+
+Direct paths (branch agent1/product-store-stripe-entitlement-e2e-v2):
+  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
+  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_rollback.sql
+  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_verify_readonly.sql
+  docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_YES_PACK.text
+  docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_RESULT.text
+  docs/platform/AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT.text
+
+END OF YES PACK.

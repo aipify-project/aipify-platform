@@ -42,8 +42,10 @@ import {
 } from "./app-entitlement-products";
 import { containsUnresolvedTemplatePlaceholders } from "./answer-sanitize";
 import {
+  buildPublicCommercialProductAnswer,
   buildPublicKompisWebPricingAnswer,
   buildPublicSellerProgramAnswer,
+  isPublicCommercialProductQuery,
   isPublicKompisWebPricingQuery,
   isPublicSellerProgramQuery,
 } from "./public-catalog-answers";
@@ -354,6 +356,45 @@ export async function askPlatformKompis(
           pageContext: toSafePageContextPayload(pageContext),
           modelRoute,
           confidence: pricing.confidence,
+          usedTool: false,
+          faqEvidenceCount: 0,
+          videoRecommendations: attachKompisKnowledgeVideosToAsk({
+            scope: input.scope,
+            videos: input.knowledgeVideos ?? [],
+            allowedProductRefs: input.allowedProductRefs,
+            allowedPanelRefs: input.allowedPanelRefs,
+          }),
+        };
+      }
+    }
+
+    if (isPublicCommercialProductQuery(message)) {
+      const commercial = buildPublicCommercialProductAnswer(message, answerLocale);
+      if (commercial) {
+        const actions = resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: commercial.actionKeys,
+          preferActionKeysOnly: true,
+        });
+        return {
+          ok: true,
+          answer: sanitizeKompisAnswerText(commercial.answer),
+          sources: [
+            {
+              id: commercial.sourceId,
+              label: sanitizeKompisSourceLabel(
+                commercial.sourceLabel,
+                input.t("platform.platformKompis.assistant.sources"),
+              ),
+              kind: "catalog",
+            },
+          ],
+          actions,
+          pageContext: toSafePageContextPayload(pageContext),
+          modelRoute,
+          confidence: commercial.confidence,
           usedTool: false,
           faqEvidenceCount: 0,
           videoRecommendations: attachKompisKnowledgeVideosToAsk({

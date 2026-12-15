@@ -901,7 +901,14 @@
       "colCommission": "Комісія",
       "colLink": "Посилання",
       "linkUnavailable": "Потрібна сертифікація або публікація, перш ніж стане доступним посилання для продажу.",
-      "valueUnavailable": "Не налаштовано"
+      "valueUnavailable": "Не налаштовано",
+      "viewLabel": "Вигляд продуктів",
+      "viewCard": "Картки",
+      "viewList": "Список",
+      "openDetails": "Відкрити деталі",
+      "copied": "Скопійовано",
+      "sellerBadge": "Продавець",
+      "kompisHint": "Запитайте Kompis про допомогу, якщо не впевнені, який продукт просувати."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner тимчасово недоступний",

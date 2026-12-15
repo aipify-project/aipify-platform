@@ -5,13 +5,15 @@ import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { SalesPartnerCommercialShell } from "@/components/app/sales-partner-commercial/SalesPartnerCommercialShell";
+import { CspSalesPartnerAppShell } from "@/lib/sales-partner-app-migration/csp-app-shell";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getLocale } from "@/lib/i18n/get-locale";
 
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
+ * Aipify certified sellers (CSP) never require a purchased Sales Partner business subscription.
  * Transient entitlement failures must not present as "license required".
- * Paid tenant_commercial owners get shell without duplicating primary sidebar tabs.
+ * Paid tenant_commercial owners get commercial shell; CSP/growth get seller nav shell with APP-mapped hrefs.
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
   const access = await resolveCommercialPanelAccess({
@@ -75,13 +77,10 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     );
   }
 
+  // CSP / Growth: partner_identity access — full seller nav in APP (no paid SKU).
   return (
     <CspPortalSessionProvider>
-      <div
-        className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}
-      >
-        {children}
-      </div>
+      <CspSalesPartnerAppShell source={access.source}>{children}</CspSalesPartnerAppShell>
     </CspPortalSessionProvider>
   );
 }

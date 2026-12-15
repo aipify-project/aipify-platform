@@ -9,16 +9,21 @@ import {
 
 const summary = summarizeStripeLiveOwnerManifestV1();
 assert.equal(summary.rowCount, STRIPE_LIVE_OWNER_MANIFEST_V1_EXPECTED_COUNT);
-assert.equal(summary.explicitPriceIds, 26);
-assert.equal(summary.missingPriceIds, 1);
-assert.deepEqual(summary.missingKeys, ["sales_partner_starter_month"]);
+assert.equal(summary.explicitPriceIds, 27);
+assert.equal(summary.missingPriceIds, 0);
+assert.deepEqual(summary.missingKeys, []);
 
 const display = listConfiguredCommercialPriceVariantsV1();
 assert.equal(display.length, 27);
-assert.equal(display.filter((r) => r.hasExplicitPriceId).length, 26);
+assert.equal(display.filter((r) => r.hasExplicitPriceId).length, 27);
 assert.equal(
   display.find((r) => r.manifestKey === "sales_partner_starter_month")?.hasExplicitPriceId,
-  false,
+  true,
+);
+assert.equal(
+  STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.find((r) => r.manifestKey === "sales_partner_starter_month")
+    ?.stripePriceId,
+  "price_1Uh7ejJYPkrdM68VJQBydK4H",
 );
 assert.ok(
   display.every((r) => r.priceIdHint == null || !r.priceIdHint.includes("sk_")),
@@ -27,7 +32,7 @@ assert.ok(
 const ids = new Set(
   STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.map((r) => r.stripePriceId).filter(Boolean)
 );
-assert.equal(ids.size, 26, "manifest price IDs must be unique");
+assert.equal(ids.size, 27, "manifest price IDs must be unique");
 
 const design = STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.find((r) => r.manifestKey === "design_pack_one_time");
 assert.ok(design?.stripePriceId?.startsWith("price_"));

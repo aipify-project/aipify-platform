@@ -27,7 +27,10 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 {
   const gp = read("app/(kompis-sales)/growth-partners/page.tsx");
-  assert.match(gp, /showFinalPromo/);
+  // Seller page owns final band via GrowthPartnerFinalCta → shared FinalPromo (no chrome stack).
+  assert.match(gp, /showFinalPromo=\{false\}/);
+  const gpFinal = read("components/marketing/growth-partners/GrowthPartnerFinalCta.tsx");
+  assert.match(gpFinal, /KompisWebSalesFinalPromo/);
   const legal = read("components/marketing/kompis-web-sales/KompisWebLegalShell.tsx");
   assert.match(legal, /showFinalPromo/);
   const start = read("components/marketing/kompis-web-sales/KompisWebStartPage.tsx");

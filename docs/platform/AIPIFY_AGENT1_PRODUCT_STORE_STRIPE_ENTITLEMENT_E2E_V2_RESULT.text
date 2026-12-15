@@ -1,0 +1,132 @@
+AIPIFY_AGENT1_PRODUCT_STORE_STRIPE_ENTITLEMENT_E2E_V2_RESULT
+Owner: Aipify Group AS | Agent 1 | 2026-12-15
+Branch: agent1/product-store-stripe-entitlement-e2e-v2
+Baseline main: 1db044521 (#985 Grow with Aipify — accepted; not reopened)
+Also covers remaining independent scope from AIPIFY_AGENT_1_SALES_PARTNER_COMPLETE_APP_CONSOLIDATION_V1
+(after #985). Does not reopen #983 / #985 completed deltas.
+
+------------------------------------------------------------------------
+STATUS FLAGS (SEPARATE)
+------------------------------------------------------------------------
+CODE_COMPLETE=true (independent presentation + readiness matrix + fail-closed gates)
+COMMIT_SHA=5e6f738ef
+BRANCH_PUSHED=true (origin/agent1/product-store-stripe-entitlement-e2e-v2)
+PR_CREATE=blocked_gh_auth (token invalid — open compare URL in Safari)
+COMPARE_URL=https://github.com/aipify-project/aipify-platform/compare/main...agent1/product-store-stripe-entitlement-e2e-v2?expand=1
+MERGED=false (pending PR green)
+DEPLOYMENT=false
+STRIPE_PRICE_IDS_VERIFIED=false
+STRIPE_MAPPING_COMPLETE=false (26 explicit manifest IDs; sales_partner_starter_month still null; LIVE retrieve not run)
+CHECKOUT_OPERATIONAL=false (fail-closed until YES_PRODUCTION_CHECKOUT_FLAGS)
+ENTITLEMENT_DELIVERY_OPERATIONAL=false (code present; no authorized LIVE purchase proof)
+LICENSE_ACCESS_VERIFIED=false
+RUNTIME_EVIDENCE=false
+OWNER_VISUAL_QA=not_run
+OVERALL_COMPLETE=false
+
+------------------------------------------------------------------------
+WHAT SHIPPED (ORDINARY CODE — THIS DELTA)
+------------------------------------------------------------------------
+1) Shared commercial-v2 product card family
+   - components/shared/commercial-product-card/CommercialProductCard.tsx
+   - lib/app-commerce/commercial-product-card.ts (preference + seller projection)
+   - AppProductStoreCard elevated to Premium Enterprise: rounded-2xl, text-xl price,
+     min-h-12 CTAs, lilac media fallback, data-product-store-card-family=commercial-v2
+   - PremiumProductCatalogCard tagged commercial-v2 family (no public redesign)
+
+2) Seller sales products: card default + four-column list alternate
+   - SalesPartnerSellerSalesProductsPanel: view toggle, localStorage preference
+     aipify.commercial.product_view.v1, commission + copy link on cards
+   - Compact list retained (Name | Price | Commission | Link)
+   - Locales en/no/sv/da/pl/uk/es: viewLabel/viewCard/viewList/openDetails/copied/
+     sellerBadge/kompisHint
+
+3) Stripe LIVE reconcile status helper (no secret required for snapshot)
+   - lib/app-commerce/stripe-live-reconcile-status-v2.ts
+   - Manifest: 27 expected / explicit IDs counted / missingKeys includes
+     sales_partner_starter_month / verifiedAgainstLive always false until RO retrieve
+
+4) Purchase→license readiness matrix (honest fail-closed)
+   - lib/app-commerce/commercial-journey-readiness-v2.ts
+   - Activation order: payment > entitlement > schema_rpc > permissions >
+     validation > smoke > menu
+   - overallComplete always false without LIVE purchase/license proof
+
+5) Targeted test
+   - lib/app-commerce/commercial-product-card.test.ts → ok
+     (node --experimental-strip-types)
+
+------------------------------------------------------------------------
+STRIPE ONE-SHOT
+------------------------------------------------------------------------
+STRIPE_SECRET_KEY: absent in agent shell (.env.local absent; vercel CLI unavailable)
+LIVE RO retrieve: NOT EXECUTED
+Owner action (exact):
+  Place restricted LIVE read key in local shell (never paste in chat), then re-run
+  Agent 1 reconcile with STRIPE_SECRET_KEY set — see
+  docs/platform/AIPIFY_STRIPE_LIVE_READONLY_OWNER_ACCESS_INSTRUCTIONS_V1.text
+Do not invent or bind price IDs without YES_PRODUCTION_LIVE_STRIPE_PRICES after RO proofs.
+
+------------------------------------------------------------------------
+EXACT REMAINING YES TOKENS (do not conflate)
+------------------------------------------------------------------------
+See docs/platform/AIPIFY_AGENT1_CONSOLIDATED_OUTSTANDING_YES_TOKENS_V1_20261208.text
+
+1. YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+   Pack sealed; SQL_APPLIED=false until exact YES + full SHA256 review
+2. YES_PRODUCTION_LIVE_STRIPE_PRICES (after LIVE RO proofs; starter_month resolve)
+3. YES_PRODUCTION_CHECKOUT_FLAGS (AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 both Prod)
+4. YES_AUTHORIZED_CUSTOMER_ORG
+5. YES_FIRST_ORDINARY_APP_PURCHASE
+6. YES_DESIGN_PACK_CHECKOUT_LIVE
+7. Stripe LIVE webhook remap tokens (from prior pack) — separate
+
+------------------------------------------------------------------------
+ACCEPTANCE MATRIX A–I (HONEST)
+------------------------------------------------------------------------
+A Free registration (#983): preserved; not reopened — code on main
+B Monthly APP purchase LIVE: BLOCKED (checkout + Stripe YES)
+C Annual: BLOCKED same
+D Add-on / Design Pack LIVE: BLOCKED (Design Pack separate YES)
+E Seller attribution→commission earn: code/contracts exist; LIVE BLOCKED
+F Fail-closed negative paths: checkout gate + retrieve policy preserved
+G Lifecycle cancel/refund: existing contracts; LIVE BLOCKED
+H Card/list + locales + responsive: CODE ready; OWNER_VISUAL_QA=not_run
+I Production pilot purchase: NOT RUN — OVERALL_COMPLETE=false
+
+------------------------------------------------------------------------
+SALES PARTNER CONSOLIDATION (post-#985 remainder)
+------------------------------------------------------------------------
+Completed earlier on main: Grow with Aipify (#985), direct purchase UnifiedCheckout (#966),
+seller four-column list foundation, free routing (#983).
+This delta: seller elegant card view + preference + shared family with APP store.
+Still gated for operational completeness: Core product register publish (products=[]
+on my-products until YES-applied register data), Stripe bind, checkout flags,
+first purchase proof. Auth/passwordless remains Agent 2.
+
+------------------------------------------------------------------------
+CHANGED PATHS
+------------------------------------------------------------------------
+components/app/catalog/AppProductStoreCard.tsx
+components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx
+components/shared/commercial-product-card/CommercialProductCard.tsx
+components/shared/product-catalog/PremiumProductCatalogCard.tsx
+lib/app-commerce/commercial-product-card.ts
+lib/app-commerce/commercial-product-card.test.ts
+lib/app-commerce/commercial-journey-readiness-v2.ts
+lib/app-commerce/stripe-live-reconcile-status-v2.ts
+lib/app-commerce/index.ts
+lib/sales-partner-commercial-product/labels.ts
+locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json
+docs/platform/AIPIFY_AGENT1_PRODUCT_STORE_STRIPE_ENTITLEMENT_E2E_V2_RESULT.text
+
+------------------------------------------------------------------------
+OWNER NEXT
+------------------------------------------------------------------------
+1) Merge ordinary code when CI green
+2) Provide STRIPE LIVE RO secret locally for Agent 1 one-shot reconcile
+3) Send exact YES tokens line-by-line when authorizing each protected step
+4) After purchase YES: perform or authorize first ordinary APP purchase; agent records
+   redacted Stripe/entitlement/menu proof — only then can OVERALL_COMPLETE become true
+
+END

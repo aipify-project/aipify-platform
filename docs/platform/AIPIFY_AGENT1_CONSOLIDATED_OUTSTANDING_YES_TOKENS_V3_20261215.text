@@ -1,0 +1,24 @@
+AIPIFY — AGENT 1 CONSOLIDATED OUTSTANDING YES TOKENS V3
+DATE: 2026-12-15
+Supersedes outstanding list in V1_20261208 for remaining work.
+SQL_APPLIED=false · STRIPE_WRITES=NO · PAID_CHECKOUT=NO
+
+ALREADY DONE (do not re-approve):
+  YES_PRODUCTION_LIVE_STRIPE_PRICES — 51/51 LIVE bind accepted
+
+REMAINING (exact tokens — order where noted):
+
+1) YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+2) YES_AUTHORIZED_CUSTOMER_ORG organization_id=<uuid>   ← before checkout flags
+3) YES_PRODUCTION_CHECKOUT_FLAGS
+4) YES_FIRST_ORDINARY_APP_PURCHASE …
+5) YES_DESIGN_PACK_CHECKOUT_LIVE
+6) Stripe webhook remap tokens A/B/C (if still outstanding) — separate pack
+7) Settlement / materials publish writers — separate packs when needed
+
+Booking/Rental purchase: NO token in this list until Agent 5 readiness.
+
+Master pack:
+  docs/platform/AIPIFY_ENTERPRISE_COMMERCIAL_SALES_FINANCE_FINAL_OPERATIONAL_COMPLETION_V3_YES_PACK.text
+
+END.

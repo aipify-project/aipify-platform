@@ -1,0 +1,65 @@
+AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT
+VERDICT=PASS
+VERDICT_NOTE=51/51 LIVE price evidence complete. Prior 50 PASS preserved; sales_partner_starter_month resolved by single RO retrieve price_1Uh7ej… + owner confirm. Booking/Rental 24/24. stripeWrites=false
+MANIFEST_SOURCE=V6_embedded_Agent5_E2E_V4+STRIPE_LIVE_OWNER_MANIFEST_V1+stripe-live-booking-rental-manifest-v1
+OVERLAP_MATRIX=51_rows_51_unique_price_ids_0_id_overlaps
+generatedAt=2026-12-15T16:58:33.174Z
+secretPresent=true secretLiveFormatOk=true
+blocked=false blockReason=none
+commercial=27/27 bookingRental=24/24
+uniquePriceIds=51 overlaps=0
+pass=51 fail=0 missingId=0 retrieveError=0
+stripeWrites=false
+STARTER_MONTH=price_1Uh7ejJYPkrdM68VJQBydK4H|prod_ViYmbLiCW9Ziyi|Sales Partner Starter|49900|NOK|month|active|livemode|exclusive|capacity=10
+---
+pass	commercial	sales_partner_starter_month	price_1Uh7…ydK4H	exp=49900/month	ok
+pass	commercial	sales_partner_starter_year	price_1UkR…tdPL	exp=538900/year	ok
+pass	commercial	sales_partner_business_month	price_1UkR…xn0d	exp=149900/month	ok
+pass	commercial	sales_partner_business_year	price_1UkR…tKho	exp=1618900/year	ok
+pass	commercial	sales_partner_professional_month	price_1UkR…GReo	exp=249900/month	ok
+pass	commercial	sales_partner_professional_year	price_1UkR…FPMQ	exp=2698900/year	ok
+pass	commercial	sales_partner_enterprise_month	price_1UkR…fyuA	exp=499900/month	ok
+pass	commercial	sales_partner_enterprise_year	price_1UkR…zs7y	exp=5398900/year	ok
+pass	commercial	buddy_web_standard_month	price_1UkR…sD5n	exp=59900/month	ok
+pass	commercial	buddy_web_standard_year	price_1UkR…BCsH	exp=599000/year	ok
+pass	commercial	buddy_web_pro_month	price_1UkR…dI9j	exp=119900/month	ok
+pass	commercial	buddy_web_pro_year	price_1UkR…VOAU	exp=1199000/year	ok
+pass	commercial	buddy_web_extra_standard_month	price_1UkR…5Sli	exp=35940/month	ok
+pass	commercial	buddy_web_extra_standard_year	price_1UkR…qUjR	exp=359400/year	ok
+pass	commercial	buddy_web_extra_pro_month	price_1UkR…AMWQ	exp=71940/month	ok
+pass	commercial	buddy_web_extra_pro_year	price_1UkR…h8KM	exp=719400/year	ok
+pass	commercial	buddy_business_starter_month	price_1UkS…1KjA	exp=79900/month	ok
+pass	commercial	buddy_business_starter_year	price_1UkS…E7j1	exp=799000/year	ok
+pass	commercial	buddy_business_professional_month	price_1UkS…wArM	exp=199900/month	ok
+pass	commercial	buddy_business_professional_year	price_1UkS…iMXO	exp=1999000/year	ok
+pass	commercial	buddy_business_business_month	price_1UkS…RqtM	exp=599900/month	ok
+pass	commercial	buddy_business_business_year	price_1UkS…0VNx	exp=5999000/year	ok
+pass	commercial	buddy_business_enterprise_month	price_1UkS…yXir	exp=1099900/month	ok
+pass	commercial	buddy_business_enterprise_year	price_1UkS…gKiB	exp=10999000/year	ok
+pass	commercial	buddy_business_extra_employee_month	price_1UkS…FZfK	exp=19900/month	ok
+pass	commercial	buddy_business_extra_employee_year	price_1UkS…DwLw	exp=199000/year	ok
+pass	commercial	design_pack_one_time	price_1UkR…nxNj	exp=49900/one_time	ok
+pass	booking	booking_solo_month	price_1Uky…Ud5L	exp=79900/month	ok
+pass	booking	booking_solo_year	price_1Uky…sb7Q	exp=799000/year	ok
+pass	booking	booking_starter_month	price_1Uky…4HnJ	exp=179900/month	ok
+pass	booking	booking_starter_year	price_1Uky…oBLm	exp=1799000/year	ok
+pass	booking	booking_professional_month	price_1Uky…5w65	exp=399000/month	ok
+pass	booking	booking_professional_year	price_1Uky…cZX7	exp=3990000/year	ok
+pass	booking	booking_business_month	price_1Uky…pTEW	exp=499000/month	ok
+pass	booking	booking_business_year	price_1Uky…jYky	exp=4990000/year	ok
+pass	booking	booking_premium_month	price_1Uky…nS8K	exp=799000/month	ok
+pass	booking	booking_premium_year	price_1Uky…65qi	exp=7990000/year	ok
+pass	booking	booking_enterprise_month	price_1Uky…xq0R	exp=2000000/month	ok
+pass	booking	booking_enterprise_year	price_1Uky…9MPv	exp=20000000/year	ok
+pass	rental	rental_solo_month	price_1Ulk…JrMz	exp=79900/month	ok
+pass	rental	rental_solo_year	price_1Ulk…99R9	exp=799000/year	ok
+pass	rental	rental_starter_month	price_1Ulk…bWJM	exp=179900/month	ok
+pass	rental	rental_starter_year	price_1Ulk…qb5D	exp=1799000/year	ok
+pass	rental	rental_professional_month	price_1Ulk…dqMD	exp=399000/month	ok
+pass	rental	rental_professional_year	price_1Ulk…qLk2	exp=3990000/year	ok
+pass	rental	rental_business_month	price_1Ulk…0h1p	exp=499000/month	ok
+pass	rental	rental_business_year	price_1Ulk…apFV	exp=4990000/year	ok
+pass	rental	rental_premium_month	price_1Ulk…iMFK	exp=799000/month	ok
+pass	rental	rental_premium_year	price_1Ulk…tDXk	exp=7990000/year	ok
+pass	rental	rental_enterprise_month	price_1Ulk…KkXR	exp=2000000/month	ok
+pass	rental	rental_enterprise_year	price_1Ulk…2w3G	exp=20000000/year	ok

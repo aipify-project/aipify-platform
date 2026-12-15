@@ -1,0 +1,126 @@
+AIPIFY — PRODUCTION YES PACK (PREPARED — NOT APPLIED)
+TITLE: Checkout flags + authorized organization gate (post LIVE bind 51/51)
+DATE: 2026-12-15
+AGENT: Agent 1
+STATUS: AWAITING OWNER YES · NO ENV CHANGES · NO SQL · NO STRIPE WRITES
+FEATURE_OWNER: PLATFORM ADMIN / owner ops
+ENVIRONMENT: BOTH Vercel Production projects
+  - aipify-platform (app.aipify.ai)
+  - aipify-platform-iz5z (aipify.ai)
+
+Prerequisite complete:
+  YES_PRODUCTION_LIVE_STRIPE_PRICES applied + verified (51/51)
+  Correction record: AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_CORRECTION_RECORD.text
+
+========================================================================
+MANDATORY ORDER (owner requirement)
+========================================================================
+Authorized organization restriction MUST be in place BEFORE purchase access opens.
+
+1) YES_AUTHORIZED_CUSTOMER_ORG   ← set allow-list UUID first
+2) YES_PRODUCTION_CHECKOUT_FLAGS ← only after org UUID is set on both projects
+
+Code fail-closed notes:
+  - isCommercePurchaseOrganizationAllowed() returns false if allow-list unset
+  - resolveAppCommerceCheckoutGate() stays closed until CHECKOUT_ENABLED=1
+  - createAppCommerceCheckout rejects non-purchasable offers (Booking/Rental)
+
+========================================================================
+TOKEN A — AUTHORIZED ORGANIZATION (FIRST)
+========================================================================
+Exact owner reply:
+
+YES_AUTHORIZED_CUSTOMER_ORG
+organization_id=<uuid>
+
+Scope:
+  Set on BOTH Production Vercel projects:
+    AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID = <uuid>
+  UUID must be one ordinary Production customer organization
+  (not platform company; not a fixture).
+
+Effects:
+  - Checkout session create allowed only for that organization_id
+  - All other tenants remain blocked even if checkout flag later opens
+
+Does NOT:
+  - Open checkout flag
+  - Change Stripe prices/products
+  - Mutate subscriptions
+  - Set Booking/Rental purchasable=true
+
+Verification (after YES + env set; owner/ops):
+  - Env present on both Production projects (value not pasted to chat)
+  - Unauthorized org still cannot purchase
+
+Rollback:
+  - Unset AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID on both projects
+  - And/or keep AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED unset/0
+
+========================================================================
+TOKEN B — CHECKOUT FLAGS (SECOND)
+========================================================================
+Exact owner reply (only after Token A env is live):
+
+YES_PRODUCTION_CHECKOUT_FLAGS
+
+Scope:
+  Set on BOTH Production Vercel projects:
+    AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED = 1
+  Must remain UNSET / not 1 on Production:
+    AIPIFY_APP_COMMERCE_TEST_CHECKOUT
+  Redeploy Production if Vercel requires env pickup.
+
+Effects:
+  - resolveAppCommerceCheckoutGate → production_checkout_owner_yes
+  - Purchase path open ONLY for allow-listed org
+  - Existing subscriptions preserved (no subscription SQL; no Stripe cancel)
+  - Booking (aipify_booking) and Rental (aipify_rental) remain purchasable=false
+    until Agent 5 confirms operational readiness (separate owner action)
+  - Design Pack one_time remains blocked pending YES_DESIGN_PACK_CHECKOUT_LIVE
+  - No automatic charge by this YES alone
+
+Does NOT authorize:
+  - YES_FIRST_ORDINARY_APP_PURCHASE (owner-steered card payment)
+  - Opening Booking/Rental CTAs
+  - Stripe Dashboard writes
+  - Broad multi-org purchase
+
+Verification (after YES + env set):
+  - Gate reason includes production_checkout_owner_yes
+  - Allow-listed org can reach checkout session create for purchasable offers only
+  - Non-allow-listed org rejected
+  - Booking/Rental offers remain offer_not_purchasable
+  - Existing Starter subscription undisturbed
+
+Rollback:
+  - Set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=0 on BOTH Production projects
+  - Redeploy if needed
+
+========================================================================
+PRESERVATION / SAFETY (BINDING)
+========================================================================
+- Preserve all existing subscriptions (no cancel/refund/SQL against sub tables)
+- Booking + Rental: purchasable=false until Agent 5 operational readiness confirm
+- No further Stripe reconciliation
+- No SQL application under these tokens
+- No protected Core writes under these tokens
+
+========================================================================
+NEXT AFTER BOTH TOKENS
+========================================================================
+YES_FIRST_ORDINARY_APP_PURCHASE
+  product=sales_partner_starter_month (default) · amount=49900 NOK ex VAT
+  Owner completes payment; Agent does not enter card data
+
+Optional later:
+  YES_DESIGN_PACK_CHECKOUT_LIVE
+  Agent 5 readiness → separate owner YES to set Booking/Rental purchasable
+
+Pack refs:
+  docs/platform/AIPIFY_COMMERCIAL_PRODUCTION_OWNER_PURCHASE_YES_PACKAGE_V9.md
+  docs/platform/AIPIFY_AGENT1_COMMERCIAL_ACTIVATION_OWNER_ACTIONS_V2.text
+  lib/app-commerce/checkout-policy.ts
+  lib/app-commerce/create-commerce-checkout.ts
+
+END OF YES PACK.

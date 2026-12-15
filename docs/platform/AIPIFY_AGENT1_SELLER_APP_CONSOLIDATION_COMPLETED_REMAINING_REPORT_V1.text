@@ -1,0 +1,107 @@
+AIPIFY — AGENT 1 SELLER APP CONSOLIDATION — COMPLETED / REMAINING REPORT V1
+DATE: 2026-12-15
+AGENT: Agent 1
+BRANCH: agent1/product-store-stripe-entitlement-e2e-v2
+SPECS:
+  - AIPIFY_AGENT_1_SALES_PARTNER_COMPLETE_APP_CONSOLIDATION_V1
+  - AIPIFY_AGENT_1_PRODUCT_STORE_STRIPE_ENTITLEMENT_E2E_V2
+FEATURE_OWNER: CUSTOMER APP (seller surfaces) · PLATFORM oversight only
+SQL_APPLIED: false · PRODUCTION_WRITES: false · STRIPE_BIND_MUTATIONS: none (51 LIVE preserved)
+
+========================================================================
+STATUS SEPARATION
+========================================================================
+CODE_COMPLETE_INDEPENDENT_SELLER_PARITY: YES (this delta)
+AUTHENTICATED_RUNTIME_PROOF: NO (Agent 2 passwordless readiness pending)
+LEGACY_/partners_RETIREMENT: NOT AUTHORIZED (parity + auth proof required first)
+OVERALL_OPERATIONAL_COMPLETE: NO — gated items below remain
+
+========================================================================
+COMPLETED AGAINST ORIGINAL REQUIREMENTS (this + prior sealed work)
+========================================================================
+Seller navigation and dashboard
+  - CSP/Growth APP layout now mounts PartnersPortalShell with APP-mapped hrefs
+    (lib/sales-partner-app-migration/csp-app-shell.tsx + layout.tsx)
+  - Tenant commercial keeps SalesPartnerCommercialShell
+  - Overview hosts CSP dashboard + Grow with Aipify strip
+
+Products, personal links and landing pages
+  - /app/sales-partner/products → CSP product catalog thin-host (no admin panel mismatch)
+  - /app/sales-partner/links → referrals links thin-host (no /partners bounce)
+  - /app/sales-partner/sales-page → personal landing thin-host (retained)
+  - Public /s/* /p/* /join/* unchanged (identities/links preserved)
+
+Customers, leads and sales results
+  - /customers · /leads · /pipeline thin-hosts under APP
+  - Tenant commercial sellers admin retained on /sellers
+
+Commissions, earnings, monthly history and payouts
+  - /commissions thin-hosts settlement panel (history + payout overview)
+  - Bank edit remains on /profile (no duplicate form)
+  - Tenant commercial → /sales?tab=commissions hub
+
+Bank details and seller profile
+  - /profile thin-host retains bank + partner fields
+  - Shared /app/profile remains personal Min profil (not merged)
+
+Academy, certificates and certified seller signature
+  - /academy · /certificates APP hosts retained
+  - Signature surfaces remain on CSP profile/certification panels (no rewrite)
+
+Marketing materials and sales tools
+  - /tools (center) + /materials (library) distinct APP hosts via renderSalesPartnerMarketingHost
+  - /email-templates CSP thin-host
+  - Tenant commercial marketing hub retained
+
+Recruitment and White Label Page Studio
+  - Tenant commercial: /settings?tab=recruitment + Page Studio (retained)
+  - /recruitment/preview retained
+  - CSP sellers: help host (no paid settings hub required)
+
+Role-aware APP access for existing Aipify sellers
+  - partner_identity / freeAipifyPartnerAccessContract — purchaseRequired=false
+  - Layout grants CSP/Growth without tenant_commercial license
+  - Existing licenses, attribution, history, public links not mutated
+
+Grow with Aipify and cross-selling
+  - Owner overview + seller my-products (prior) + CSP overview strip (this delta)
+  - Booking/Design Pack stay coming-soon without fake buy CTAs
+
+Product Store / Stripe / entitlement E2E V2 (prior sealed)
+  - Commercial card family, seller card/list, product-scoped checkout gate
+  - 51 LIVE Stripe bindings preserved — no re-bind in this work
+  - Checkout / authorized org / first purchase remain YES-gated
+
+Tests
+  - npx tsx lib/sales-partner-app-migration/csp-app-parity.test.ts → ok
+
+========================================================================
+REMAINING (NOT CLAIMED COMPLETE — GATED / OUT OF INDEPENDENT SCOPE)
+========================================================================
+1) Agent 2 passwordless readiness + authenticated seller APP session proof
+2) Owner visual QA of CSP APP shell + Grow panel
+3) YES_AUTHORIZED_CUSTOMER_ORG + YES_PRODUCTION_CHECKOUT_FLAGS + first purchase
+4) Finance RLS / commission settlement writers / materials publish storage YES
+5) Core product commission register publish (seller my-products rows)
+6) Legacy /partners retirement — only after (1)+(2) and explicit owner YES
+7) Design Pack / Booking LIVE purchase — Agent 5 / separate YES
+8) Demo org create — separate YES pack (awaiting Agent 2)
+
+========================================================================
+RETIREMENT PREP (DOCUMENT ONLY — NOT EXECUTED)
+========================================================================
+Retirement of /partners authenticated panel requires:
+  - Functional parity under /app/sales-partner (CODE_COMPLETE for CSP thin hosts: YES)
+  - Authenticated access proven for existing Aipify sellers (PENDING Agent 2)
+  - Explicit owner YES for cutover redirects (NOT REQUESTED HERE)
+Until then: /partners remains available; APP hosts are canonical for new navigation.
+
+========================================================================
+HARD PRESERVATIONS
+========================================================================
+- 51 LIVE Stripe price bindings unchanged
+- No protected Production SQL / customer create
+- No parallel seller portal
+- No fabricated commercial license for Aipify CSP sellers
+
+END.

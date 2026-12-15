@@ -873,7 +873,14 @@
       "colCommission": "Comisión",
       "colLink": "Enlace",
       "linkUnavailable": "Se requiere certificación o publicación antes de que haya un enlace de venta disponible.",
-      "valueUnavailable": "No configurado"
+      "valueUnavailable": "No configurado",
+      "viewLabel": "Vista de productos",
+      "viewCard": "Tarjetas",
+      "viewList": "Lista",
+      "openDetails": "Abrir detalles",
+      "copied": "Copiado",
+      "sellerBadge": "Vendedor",
+      "kompisHint": "Pregunta a Kompis si no estás seguro de qué producto promover."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner no está disponible temporalmente",
