@@ -58,7 +58,9 @@ OWNERSHIP=Agent 3 Platform Control Center & Communication
 MASTER_REGISTRY_IMPORT_ONLY=true
 PARALLEL_SYSTEMS=false
 OVERALL_COMPLETE=false (gated activations still require separate YES)
-CODE_LIVE=PENDING_PUSH_AND_PREVIEW
-NOTE=Stop after push if Preview pending — no remapping / no QA poll loops.
+CODE_LIVE=PENDING_PREVIEW
+PR=https://github.com/aipify-project/aipify-platform/pull/973
+HEAD=118b977b2
+NOTE=Pushed. Stop — no Preview poll loop. Merge when checks green.
 
 END
