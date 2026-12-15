@@ -84,8 +84,13 @@ export async function POST(request: Request) {
     );
 
     if (completeError || !completed) {
+      const message = (completeError?.message ?? "").toLowerCase();
+      const code =
+        message.includes("locked")
+          ? "challengeLocked"
+          : "challengeNotFound";
       return NextResponse.json(
-        { error: "challengeLocked" },
+        { error: code },
         { status: 400, headers: NO_STORE },
       );
     }
