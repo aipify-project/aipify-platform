@@ -59,6 +59,9 @@ PROPOSED YES TOKEN (OWNER FILLS / CONFIRMS)
 YES_BOOKING_RENTAL_V5_OVERLAP_SAFETY_SQL_<OWNER>
 (Equivalent scope to V4 token; same candidate bytes.)
 
-GitHub commit SHA + direct file links: filled after this PR merges to main.
+GitHub commit SHA (feature tip): 1cc01a2bf239c1f7ba695ab865ff49efcaf9a50c
+Forward: https://github.com/aipify-project/aipify-platform/blob/1cc01a2bf239c1f7ba695ab865ff49efcaf9a50c/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/1cc01a2bf239c1f7ba695ab865ff49efcaf9a50c/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+Merge SHA + final links: filled after this PR merges to main.
 
 END.
