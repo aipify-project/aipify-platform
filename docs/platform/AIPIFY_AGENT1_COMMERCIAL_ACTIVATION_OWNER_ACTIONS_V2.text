@@ -101,12 +101,15 @@ C) Booking + Rental (IN scope — not deferred)
 Order of operations (do not skip):
   Finance RLS P0 (optional parallel — no Stripe dependency)
   → Stripe LIVE RO proofs
-  → YES_PRODUCTION_LIVE_STRIPE_PRICES (bind SQL seal+apply)
-  → YES_PRODUCTION_CHECKOUT_FLAGS
-  → YES_AUTHORIZED_CUSTOMER_ORG
+  → YES_PRODUCTION_LIVE_STRIPE_PRICES (bind SQL seal+apply)  [DONE 51/51]
+  → YES_AUTHORIZED_CUSTOMER_ORG (UUID on both Prod projects FIRST)
+  → YES_PRODUCTION_CHECKOUT_FLAGS (only after org allow-list is live)
   → YES_FIRST_ORDINARY_APP_PURCHASE
   → YES_DESIGN_PACK_CHECKOUT_LIVE (product-scoped; can follow after Design Pack
      path proven; does not replace catalog bind)
+  Booking/Rental purchasable remain false until Agent 5 readiness + separate YES
+  Pack: docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
+  Bind correction: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_CORRECTION_RECORD.text
 
 ------------------------------------------------------------------------
 TOKEN 1
@@ -209,18 +212,52 @@ Exact owner reply when authorizing (after sealed pack + RO proofs):
   YES_PRODUCTION_LIVE_STRIPE_PRICES
 
 ------------------------------------------------------------------------
-TOKEN 3
-YES_PRODUCTION_CHECKOUT_FLAGS
+TOKEN 3 (FIRST before checkout open)
+YES_AUTHORIZED_CUSTOMER_ORG
 ------------------------------------------------------------------------
-Status: Env flag only — no SQL
+Status: Env gate — single Production organization UUID — REQUIRED BEFORE FLAGS
 Environment: BOTH Vercel Production projects
   - aipify-platform (app.aipify.ai)
   - aipify-platform-iz5z (aipify.ai)
+
+Prerequisites:
+  - YES_PRODUCTION_LIVE_STRIPE_PRICES applied (DONE — 51/51)
+  - Owner chooses ONE ordinary Production customer organization UUID
+    (not platform company; not a fixture)
+
+Owner action:
+  Set on both Production projects:
+    AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID = <uuid>
+  Reply must include the UUID (not a Stripe secret).
+
+Expected effects:
+  - Allow-list ready before purchase flag opens
+  - No checkout open by this token alone
+  - Existing subscriptions unchanged
+  - Booking/Rental remain purchasable=false
+
+Verification:
+  - Env present on both Production projects
+  - Do not enable CHECKOUT_ENABLED until this is set
+
+Rollback / recovery:
+  - Unset AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID on both projects
+
+Exact owner reply:
+  YES_AUTHORIZED_CUSTOMER_ORG
+  organization_id=<uuid>
+
+------------------------------------------------------------------------
+TOKEN 4 (SECOND — only after Token 3 env is live)
+YES_PRODUCTION_CHECKOUT_FLAGS
+------------------------------------------------------------------------
+Status: Env flag only — no SQL · no Stripe writes
+Environment: BOTH Vercel Production projects (same as Token 3)
 Never set Preview/TEST checkout flags on Production.
 
 Prerequisites:
-  - YES_PRODUCTION_LIVE_STRIPE_PRICES applied (or owner accepts Starter-only
-    LIVE bind already proven — state which in YES reply)
+  - YES_AUTHORIZED_CUSTOMER_ORG env live on both Production projects
+  - YES_PRODUCTION_LIVE_STRIPE_PRICES applied (DONE)
   - Webhook signature path Production-ready (STRIPE_WEBHOOK_SECRET present)
   - STRIPE_SECRET_KEY Production live already on both projects (ops confirm;
     do not paste)
@@ -230,59 +267,29 @@ Owner actions in Vercel Dashboard → each Production project → Environment Va
     AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED = 1
   Must remain UNSET / not 1 on Production:
     AIPIFY_APP_COMMERCE_TEST_CHECKOUT
-  Do not change unrelated secrets.
+  Do not change unrelated secrets. Redeploy if required.
 
 Expected effects:
-  - resolveAppCommerceCheckoutGate production path opens when flag=1
-  - Still gated by org allow-list until YES_AUTHORIZED_CUSTOMER_ORG
+  - resolveAppCommerceCheckoutGate → production_checkout_owner_yes
+  - Purchase only for allow-listed org
+  - Preserve all existing subscriptions
+  - Booking/Rental stay purchasable=false until Agent 5 readiness + separate YES
   - No automatic charge by this YES alone
 
 Verification:
-  - Production deploy picks up env (redeploy if required by Vercel)
-  - Gate reason includes production_checkout_owner_yes (code path)
-  - Attempt without allow-listed org still fails closed
+  - Gate reason includes production_checkout_owner_yes
+  - Unauthorized org rejected; Booking/Rental offer_not_purchasable
+  - Existing Starter subscription undisturbed
 
 Rollback / recovery:
   - Set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=0 on BOTH Production projects
   - Redeploy if needed
 
-Exact owner reply:
-  YES_PRODUCTION_CHECKOUT_FLAGS
-
-------------------------------------------------------------------------
-TOKEN 4
-YES_AUTHORIZED_CUSTOMER_ORG
-------------------------------------------------------------------------
-Status: Env gate — single Production organization UUID
-Environment: same both Production Vercel projects
-
-Prerequisites:
-  - YES_PRODUCTION_CHECKOUT_FLAGS set (or set in same owner session after flags)
-  - Owner chooses ONE ordinary Production customer organization UUID
-    (not platform company; not a random fixture)
-
-Owner action:
-  Set on both Production projects:
-    AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID = <uuid>
-  Reply must include the UUID (this is not a Stripe secret).
-
-Expected effects:
-  - Checkout session bind only for that org
-  - All other tenants remain blocked
-
-Verification:
-  - Authorized org can start checkout session create path
-  - Unauthorized org rejected
-
-Rollback / recovery:
-  - Unset or clear AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID
-  - And/or set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=0
-
+Pack: docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
 Pack ref: docs/platform/AIPIFY_COMMERCIAL_PRODUCTION_OWNER_PURCHASE_YES_PACKAGE_V9.md
 
 Exact owner reply:
-  YES_AUTHORIZED_CUSTOMER_ORG
-  organization_id=<uuid>
+  YES_PRODUCTION_CHECKOUT_FLAGS
 
 ------------------------------------------------------------------------
 TOKEN 5
@@ -372,11 +379,13 @@ Exact owner reply:
 [x] Stripe RO ready · LIVE reconcile VERDICT=PASS 51/51
 [x] Booking/Rental 24/24 PASS · starter month resolved (owner confirm + RO)
 [x] YES_PRODUCTION_LIVE_STRIPE_PRICES applied + verified (51/51)
+[x] Corrected forward SQL documented (SHA256 b0475a9c… · rollback compatible)
 [ ] Optionally send: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
-[ ] YES_PRODUCTION_CHECKOUT_FLAGS
-[ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=
+[ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=<uuid>   ← FIRST
+[ ] YES_PRODUCTION_CHECKOUT_FLAGS                         ← SECOND (after org env live)
 [ ] YES_FIRST_ORDINARY_APP_PURCHASE + product/amount
 [ ] YES_DESIGN_PACK_CHECKOUT_LIVE when Design Pack path ready
+[ ] Booking/Rental purchasable: wait Agent 5 operational readiness + separate YES
 
 Agent 1 will execute only the exact token received, verify once, and continue.
 No protected step runs without the matching YES line.

@@ -1,0 +1,81 @@
+AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_CORRECTION_RECORD
+DATE: 2026-12-15
+AGENT: Agent 1
+TOKEN: YES_PRODUCTION_LIVE_STRIPE_PRICES (already applied)
+SQL_REAPPLY: not required — corrected forward already applied
+STRIPE_WRITES=false
+REPEATED_VERIFY: not run (reuse post-apply evidence below)
+
+========================================================================
+1) CORRECTED FORWARD SQL
+========================================================================
+Path: docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
+Applied commit (fix): 5908022632013b2b97d586ea479f69275119567d
+Branch tip documenting apply: f5a11eb1eb09f75ca9b9b33c00b9c581b3b3331d
+
+SHA256 (current forward — applied):
+  b0475a9c41ce92915059252726ba3ada91586160639c8b4d643f738a8b4b0e83
+
+Prior forward (failed apply; superseded):
+  08a6acba6dd64fe5d1677cf4abc10d3d0e1b526f4773bdbf7935458d34a0bea2
+
+Exact change (product_type CASE only):
+  BEFORE (invalid vs Production check constraint):
+    kompis_web%            → 'website'
+    kompis_bedrift%        → 'workspace'
+    aipify_booking/rental  → 'operations'
+    else                   → 'commercial'
+  AFTER (allowed by csp_sales_products_product_type_check):
+    design_pack            → 'addon'
+    sales_partner_commercial → 'sales_growth'
+    kompis_web%            → 'primary'
+    kompis_bedrift%        → 'primary'
+    aipify_booking/rental  → 'primary'
+    else                   → 'other'
+
+Allowed Production values:
+  primary | addon | voice | sales_growth | other
+Constraint source: public.csp_sales_products CHECK (product_type IS NULL OR …)
+
+No other bind logic, price IDs, purchasable rules, or snapshot behavior changed.
+
+========================================================================
+2) ROLLBACK COMPATIBILITY
+========================================================================
+Rollback path (unchanged SHA256):
+  2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5
+  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_rollback.sql
+
+Compatibility:
+  - Rollback restores provider_*/purchasable/amount_minor from
+    aipify_stripe_live_catalog_bind_snapshot_v1 taken at forward apply time
+  - product_type correction does not alter rollback semantics
+  - Rollback does not cancel Stripe subscriptions or delete customer licenses
+  - Booking/Rental price rows absent from snapshot are removed on rollback
+
+Verify path (unchanged SHA256):
+  5d05b5c93683043953ef51a2b96017cacdfb582904a11d852d245dc16ccd4892
+  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_verify_readonly.sql
+
+========================================================================
+3) EXISTING VERIFICATION EVIDENCE (no re-run)
+========================================================================
+Source: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_RESULT.text
+Environment: Production qbcqoixhrvhnuwphefvw
+SQL_APPLIED=true · STRIPE_WRITES=false
+
+Post-apply checks (already recorded):
+  bindings_count=51 ok
+  bindings_unique_prices=51 ok
+  starter_month_csp=
+    price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi / 49900 /
+    purchasable=true / active=true ok
+  forbidden_test_ids=0 ok
+  booking_rental_bound=24 ok
+  booking_rental_purchasable_closed open_count=0 ok
+  csp_prices_bound_51=51 ok
+  snapshot_present ok
+
+Owner acceptance: STRIPE LIVE BIND 51/51 accepted as reported.
+
+END.
