@@ -5,8 +5,8 @@ Authority: AIPIFY_ENTERPRISE_BOOKING_RENTAL_CALENDAR_CONNECT_FINAL_OPERATIONAL_C
 Continues: V4 (PR #990 merged 2cd0085b8)
 Repo: aipify-project/aipify-platform
 Branch: agent/booking-rental-calendar-connect-final-operational-v5-20261215
-HEAD: 1cc01a2bf239c1f7ba695ab865ff49efcaf9a50c
-PR: pending push
+HEAD: d257b87ff
+PR: https://github.com/aipify-project/aipify-platform/pull/1000
 
 OVERALL_COMPLETE=false
 Reason: Independent V5 product orchestration + fixture runtime evidence delivered. Protected SQL not applied. Purchase/customer activation gated. Checkout closed. External Connect robots off. No Production operational claim.
