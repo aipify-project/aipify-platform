@@ -21,6 +21,8 @@ export const SALES_PARTNER_PARTNERS_TO_APP_HREF: Readonly<Record<string, string>
   "/partners": SALES_PARTNER_APP_MODULE_BASE,
   "/partners/marketing/product-catalog": `${SALES_PARTNER_APP_MODULE_BASE}/products`,
   "/partners/referrals/links": `${SALES_PARTNER_APP_MODULE_BASE}/links`,
+  /** Legacy mis-path — keep mapped so old bookmarks stay in APP. */
+  "/partners/tools/links": `${SALES_PARTNER_APP_MODULE_BASE}/links`,
   "/partners/sales-page": `${SALES_PARTNER_APP_MODULE_BASE}/sales-page`,
   "/partners/customers/leads": `${SALES_PARTNER_APP_MODULE_BASE}/leads`,
   "/partners/customers/prospects": `${SALES_PARTNER_APP_MODULE_BASE}/customers`,

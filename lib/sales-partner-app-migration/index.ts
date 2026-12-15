@@ -60,3 +60,8 @@ export {
   SALES_PARTNER_FEEDBACK_AND_SUPPORT_CONTRACT,
   SALES_PARTNER_HELP_SUBPATH_MAP,
 } from "./shared-surfaces-complete";
+
+export {
+  isCspOrGrowthSellerAccess,
+  shouldHostCspPartnersSurface,
+} from "./csp-thin-host";

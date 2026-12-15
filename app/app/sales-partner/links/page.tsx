@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
+/** Personal attribution links — CSP thin-host; commercial uses marketing hub. */
 export default async function SalesPartnerLinksPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
@@ -14,5 +15,7 @@ export default async function SalesPartnerLinksPage() {
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/marketing?tab=links");
   }
-  redirect("/partners/tools/links");
+
+  const PartnersLinks = (await import("@/app/partners/referrals/links/page")).default;
+  return <PartnersLinks />;
 }

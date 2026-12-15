@@ -4,13 +4,17 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { SalesPartnerSalesCommissionHubPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSalesCommissionHubPanel";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 
+/**
+ * Sales / commission hub for tenant commercial.
+ * CSP sellers stay on commissions thin-host (settlement) — no /partners bounce.
+ */
 export default async function SalesPartnerSalesPage() {
   const ctx = await loadCommercialSalesPartnerPage();
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner/sales");
   }
   if (ctx.mode === "csp") {
-    redirect("/partners/settlement");
+    redirect("/app/sales-partner/commissions");
   }
   if (ctx.mode !== "tenant_commercial") {
     return null;
