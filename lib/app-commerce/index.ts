@@ -132,6 +132,30 @@ export type {
   CommercialJourneyReadinessV2,
 } from "./commercial-journey-readiness-v2";
 export {
+  COMMERCE_PRODUCT_ACTIVATION_POLICY_V3,
+  getCommerceActivationRow,
+  listPurchaseBlockedFamilies,
+} from "./commerce-product-activation-policy";
+export type {
+  CommerceActivationState,
+  CommerceProductActivationRow,
+  CommerceProductFamily,
+} from "./commerce-product-activation-policy";
+export {
+  getCommercialProductKnowledge,
+  listCommercialProductKnowledge,
+  buildCommercialPlanComparisonAnswer,
+  formatManifestNokMajor,
+} from "./commercial-product-knowledge";
+export type {
+  CommercialPlanKnowledge,
+  CommercialProductKnowledge,
+} from "./commercial-product-knowledge";
+export {
+  ORDINARY_CUSTOMER_JOURNEY_STEPS_V3,
+  ORDINARY_CUSTOMER_JOURNEY_HARD_RULES_V3,
+} from "./ordinary-customer-journey-contract";
+export {
   EMBEDDED_CHECKOUT_ACTIVATION,
   isEmbeddedCheckoutLiveEnabled,
 } from "./embedded-checkout-contract";

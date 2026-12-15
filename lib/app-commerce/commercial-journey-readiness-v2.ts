@@ -49,30 +49,26 @@ export function getCommercialJourneyReadinessV2(env: NodeJS.ProcessEnv = process
   const summary = summarizeStripeLiveOwnerManifestV1();
   const checkout = resolveAppCommerceCheckoutGate(env);
 
+  // LIVE Stripe catalog bind 51/51 accepted 2026-12-15 — do not re-approve.
   const exactYesTokensRemaining = [
     "YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208",
-    "YES_PRODUCTION_LIVE_STRIPE_PRICES",
-    "YES_PRODUCTION_CHECKOUT_FLAGS",
     "YES_AUTHORIZED_CUSTOMER_ORG",
+    "YES_PRODUCTION_CHECKOUT_FLAGS",
     "YES_FIRST_ORDINARY_APP_PURCHASE",
     "YES_DESIGN_PACK_CHECKOUT_LIVE",
   ];
 
-  const ownerActions: string[] = [];
+  const ownerActions: string[] = [
+    "Review sealed Finance RLS P0 YES pack (full SHA256) before apply.",
+    "YES_AUTHORIZED_CUSTOMER_ORG first (Demo org after ordinary registration) — set allow-list UUID on both Production projects.",
+    "YES_PRODUCTION_CHECKOUT_FLAGS second — AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both Production projects (never TEST flags).",
+    "YES_FIRST_ORDINARY_APP_PURCHASE for named tenant/product/amount — owner may perform purchase; agent records redacted proof.",
+    "YES_DESIGN_PACK_CHECKOUT_LIVE remains a separate one-time gate (Agent 4).",
+    "Booking/Rental stay purchasable=false until Agent 5 readiness + separate YES.",
+  ];
   if (!stripe.stripeSecretPresent) {
     ownerActions.push(stripe.ownerActionIfBlocked);
-  } else {
-    ownerActions.push(
-      "Re-run LIVE RO reconcile with restricted key present; return redacted discrepancy matrix before YES_PRODUCTION_LIVE_STRIPE_PRICES.",
-    );
   }
-  ownerActions.push(
-    "Review sealed Finance RLS P0 YES pack (full SHA256) before apply.",
-    "After Stripe RO proofs: YES_PRODUCTION_LIVE_STRIPE_PRICES with exact verified variants only.",
-    "YES_PRODUCTION_CHECKOUT_FLAGS sets AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both Production projects (never TEST flags).",
-    "YES_AUTHORIZED_CUSTOMER_ORG + YES_FIRST_ORDINARY_APP_PURCHASE for named tenant/product/amount — owner may perform purchase; agent records redacted proof.",
-    "YES_DESIGN_PACK_CHECKOUT_LIVE remains a separate one-time gate.",
-  );
 
   return {
     codePresentationComplete: true,
@@ -101,12 +97,14 @@ export function getCommercialJourneyReadinessV2(env: NodeJS.ProcessEnv = process
     gates: {
       product_cards_shared: "ready_code",
       seller_card_list_toggle: "ready_code",
-      stripe_live_ro_reconcile: stripe.stripeSecretPresent ? "blocked_runtime_proof" : "blocked_secret",
-      stripe_price_bind: "blocked_owner_yes",
+      stripe_live_ro_reconcile: stripe.stripeSecretPresent ? "ready_code" : "blocked_secret",
+      stripe_price_bind: "ready_code",
       checkout_flags: checkout.checkoutEnabled ? "ready_code" : "fail_closed",
       finance_rls_p0: "blocked_owner_yes",
+      authorized_customer_org: "blocked_owner_yes",
       first_ordinary_purchase: "blocked_owner_yes",
       design_pack_live: "blocked_owner_yes",
+      booking_rental_purchase: "fail_closed",
       entitlement_delivery: "fail_closed",
       license_access_proof: "blocked_runtime_proof",
     },
