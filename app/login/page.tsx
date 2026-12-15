@@ -79,6 +79,7 @@ export default async function LoginPage() {
             sessionExpired: t("auth.errors.sessionExpired"),
             rateLimited: t("auth.errors.rateLimited"),
             requiredFields: t("auth.errors.requiredFields"),
+            emailRequired: t("auth.errors.emailRequired"),
             generic: t("auth.errors.generic"),
             networkTitle: t("auth.errors.networkTitle"),
             networkBody: t("auth.errors.networkBody"),
@@ -87,6 +88,25 @@ export default async function LoginPage() {
             networkSupport: t("auth.errors.networkSupport"),
             trustSecurity: t("auth.login.trustSecurity"),
             trustTwoFactor: t("auth.login.trustTwoFactor"),
+            passwordless: {
+              welcomeBack: t("auth.login.passwordless.welcomeBack"),
+              emailAddress: t("auth.login.passwordless.emailAddress"),
+              sendCode: t("auth.login.passwordless.sendCode"),
+              enterCode: t("auth.login.passwordless.enterCode"),
+              verifySignIn: t("auth.login.passwordless.verifySignIn"),
+              sendNewCode: t("auth.login.passwordless.sendNewCode"),
+              changeEmail: t("auth.login.passwordless.changeEmail"),
+              codeSentTo: t("auth.login.passwordless.codeSentTo"),
+              expiryHint: t("auth.login.passwordless.expiryHint"),
+              usePasswordInstead: t("auth.login.passwordless.usePasswordInstead"),
+              useCodeInstead: t("auth.login.passwordless.useCodeInstead"),
+              invalidCode: t("auth.login.passwordless.invalidCode"),
+              expiredCode: t("auth.login.passwordless.expiredCode"),
+              codeRequired: t("auth.login.passwordless.codeRequired"),
+              deliveryFailed: t("auth.login.passwordless.deliveryFailed"),
+              rateLimited: t("auth.login.passwordless.rateLimited"),
+              resendIn: t("auth.login.passwordless.resendIn"),
+            },
           }}
           pwaLabels={buildPwaInstallLabels(t)}
         />
