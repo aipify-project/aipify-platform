@@ -9,6 +9,7 @@ Prior merge: PR #981 → origin/main (9f7970418) including typecheck fix 390876f
 CODE_COMPLETE (ordinary V5 delta): true
 MERGED (#981): true
 V5_BRANCH: agent/agent3-enterprise-communication-v5
+V5_HEAD: 1e78a6be79abbc2c2671f077cfa82ebb411d3af5
 V5_PR: see GitHub after push
 RUNTIME_EVIDENCE: unit/fixture PASS for V5 modules (listed below)
 TRANSPORT_ACTIVATED: false
