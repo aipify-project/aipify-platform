@@ -384,7 +384,8 @@
     "publishAndVerify": "Publicering och verifiering",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Försäljning",
-    "emailStudio": "E-poststudio"
+    "emailStudio": "E-poststudio",
+    "masterEngineInventory": "Huvudmotorer"
   },
   "executive": {
     "title": "Executive Center",
@@ -4566,7 +4567,8 @@
   "operations": {
     "nav": {
       "playbooks": "Playbooks",
-      "platformHealth": "Plattformhälsa"
+      "platformHealth": "Plattformhälsa",
+      "masterEngineInventory": "Huvudmotorer"
     }
   },
   "playbookCenter": {
@@ -10931,5 +10933,85 @@
       "notes": "Anteckningar"
     },
     "templateUnavailable": "Ingen mall är kopplad ännu"
+  },
+  "masterEngineInventory": {
+    "title": "Inventering av huvudmotorer",
+    "subtitle": "Skrivskyddad inventering av Core-motorer och -moduler från det förseglade huvudregistret. Status förblir okänd tills körtidsbevis är verifierat.",
+    "principle": "Aipify visar det som är känt — aldrig en falsk hälsosignal.",
+    "back": "Tillbaka till Plattformen",
+    "retry": "Försök igen",
+    "loadErrorTitle": "Inventeringen kunde inte laddas",
+    "loadErrorMessage": "Något oväntat hände. Vårt team har meddelats. Försök igen.",
+    "contractVersion": "Registerkontrakt",
+    "generatedAt": "Senast kontrollerad",
+    "readOnlyNote": "Skrivskyddad vy. Privilegierad robotstyrning kräver separat bekräftelse och ägargodkännande.",
+    "robotsInactiveNote": "Connect-robotar förblir inaktiva tills ett uttryckligt ägar-YES.",
+    "sections": {
+      "inventory": "Motorinventering",
+      "opsLinks": "Relaterade åtgärder",
+      "summary": "Sammanfattning"
+    },
+    "summary": {
+      "total": "Motorer",
+      "healthy": "Hälsosam",
+      "unknown": "Okänd",
+      "inactive": "Inaktiv",
+      "degraded": "Försämrad",
+      "error": "Fel"
+    },
+    "columns": {
+      "engine": "Motor",
+      "kind": "Typ",
+      "layer": "Lager",
+      "readiness": "Katalogberedskap",
+      "evidence": "Körtidsbevis",
+      "health": "Hälsa",
+      "cost": "Kostnadsklass",
+      "dependencies": "Beroenden"
+    },
+    "health": {
+      "unknown": "Okänd",
+      "healthy": "Hälsosam",
+      "degraded": "Försämrad",
+      "paused": "Pausad",
+      "inactive": "Inaktiv",
+      "error": "Fel"
+    },
+    "evidence": {
+      "verified": "Verifierad",
+      "partial": "Delvis",
+      "unverified": "Overifierad",
+      "unknown": "Okänd",
+      "off": "Av"
+    },
+    "readiness": {
+      "contract_only": "Endast kontrakt",
+      "configured": "Konfigurerad",
+      "enabled": "Aktiverad",
+      "paused": "Pausad",
+      "deprecated": "Utfasad",
+      "unknown": "Okänd"
+    },
+    "cost": {
+      "negligible": "Försumbar",
+      "low": "Låg",
+      "moderate": "Måttlig",
+      "high": "Hög",
+      "metered_external": "Mätt extern",
+      "unknown": "Okänd"
+    },
+    "kind": {
+      "ENGINE": "Motor",
+      "MODULE": "Modul",
+      "FUTURE": "Framtida"
+    },
+    "opsLinks": {
+      "languageCenter": "Språkcenter",
+      "emailStudio": "E-poststudio",
+      "platformHealth": "Plattformshälsa",
+      "communications": "Kommunikation"
+    },
+    "emptyTitle": "Inga motorer registrerade",
+    "emptyBody": "Det förseglade huvudregistret har inga inventeringsrader att visa."
   }
 }

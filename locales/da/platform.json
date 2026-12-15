@@ -358,7 +358,8 @@
     "publishAndVerify": "Publicering og verificering",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Salg",
-    "emailStudio": "E-mailstudie"
+    "emailStudio": "E-mailstudie",
+    "masterEngineInventory": "Hovedmotorer"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -6263,7 +6264,8 @@
   "operations": {
     "nav": {
       "playbooks": "Playbooks",
-      "platformHealth": "Platformsundhed"
+      "platformHealth": "Platformsundhed",
+      "masterEngineInventory": "Hovedmotorer"
     }
   },
   "playbookCenter": {
@@ -10435,5 +10437,85 @@
       "notes": "Noter"
     },
     "templateUnavailable": "Ingen skabelon er knyttet endnu"
+  },
+  "masterEngineInventory": {
+    "title": "Inventar over hovedmotorer",
+    "subtitle": "Skrivebeskyttet inventar over Core-motorer og -moduler fra det forseglede hovedregister. Status forbliver ukendt, indtil kørselsbevis er verificeret.",
+    "principle": "Aipify viser det, der er kendt — aldrig et falsk sundt signal.",
+    "back": "Tilbage til Platformen",
+    "retry": "Prøv igen",
+    "loadErrorTitle": "Inventaret kunne ikke indlæses",
+    "loadErrorMessage": "Noget uventet skete. Vores team er blevet underrettet. Prøv igen.",
+    "contractVersion": "Registerkontrakt",
+    "generatedAt": "Sidst kontrolleret",
+    "readOnlyNote": "Skrivebeskyttet visning. Privilegeret robotstyring kræver separat bekræftelse og ejergodkendelse.",
+    "robotsInactiveNote": "Connect-robotter forbliver inaktive indtil et eksplicit ejer-YES.",
+    "sections": {
+      "inventory": "Motorinventar",
+      "opsLinks": "Relaterede operationer",
+      "summary": "Oversigt"
+    },
+    "summary": {
+      "total": "Motorer",
+      "healthy": "Sund",
+      "unknown": "Ukendt",
+      "inactive": "Inaktiv",
+      "degraded": "Forringet",
+      "error": "Fejl"
+    },
+    "columns": {
+      "engine": "Motor",
+      "kind": "Type",
+      "layer": "Lag",
+      "readiness": "Katalogklarhed",
+      "evidence": "Kørselsbevis",
+      "health": "Sundhed",
+      "cost": "Omkostningsklasse",
+      "dependencies": "Afhængigheder"
+    },
+    "health": {
+      "unknown": "Ukendt",
+      "healthy": "Sund",
+      "degraded": "Forringet",
+      "paused": "Pauset",
+      "inactive": "Inaktiv",
+      "error": "Fejl"
+    },
+    "evidence": {
+      "verified": "Verificeret",
+      "partial": "Delvis",
+      "unverified": "Overificeret",
+      "unknown": "Ukendt",
+      "off": "Fra"
+    },
+    "readiness": {
+      "contract_only": "Kun kontrakt",
+      "configured": "Konfigureret",
+      "enabled": "Aktiveret",
+      "paused": "Pauset",
+      "deprecated": "Udfaset",
+      "unknown": "Ukendt"
+    },
+    "cost": {
+      "negligible": "Ubetydelig",
+      "low": "Lav",
+      "moderate": "Moderat",
+      "high": "Høj",
+      "metered_external": "Målt ekstern",
+      "unknown": "Ukendt"
+    },
+    "kind": {
+      "ENGINE": "Motor",
+      "MODULE": "Modul",
+      "FUTURE": "Fremtidig"
+    },
+    "opsLinks": {
+      "languageCenter": "Sprogcenter",
+      "emailStudio": "E-mail-studie",
+      "platformHealth": "Platformsundhed",
+      "communications": "Kommunikation"
+    },
+    "emptyTitle": "Ingen motorer registreret",
+    "emptyBody": "Det forseglede hovedregister har ingen inventarrækker at vise."
   }
 }

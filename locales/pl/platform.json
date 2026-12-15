@@ -384,7 +384,8 @@
     "publishAndVerify": "Publikacja i weryfikacja",
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Sprzedaż",
-    "emailStudio": "Studio e-mail"
+    "emailStudio": "Studio e-mail",
+    "masterEngineInventory": "Silniki główne"
   },
   "executive": {
     "title": "Centrum wykonawcze",
@@ -4566,7 +4567,8 @@
   "operations": {
     "nav": {
       "playbooks": "Podręczniki operacyjne",
-      "platformHealth": "Kondycja Platformy"
+      "platformHealth": "Kondycja Platformy",
+      "masterEngineInventory": "Silniki główne"
     }
   },
   "playbookCenter": {
@@ -10931,5 +10933,85 @@
       "notes": "Uwagi"
     },
     "templateUnavailable": "Brak przypisanego szablonu"
+  },
+  "masterEngineInventory": {
+    "title": "Inwentarz silników głównych",
+    "subtitle": "Inwentarz tylko do odczytu silników i modułów Core z zapieczętowanego rejestru głównego. Status pozostaje nieznany, dopóki dowody runtime nie zostaną zweryfikowane.",
+    "principle": "Aipify pokazuje to, co jest znane — nigdy fałszywego sygnału zdrowia.",
+    "back": "Powrót do Platformy",
+    "retry": "Spróbuj ponownie",
+    "loadErrorTitle": "Nie udało się wczytać inwentarza",
+    "loadErrorMessage": "Wystąpił nieoczekiwany błąd. Nasz zespół został powiadomiony. Spróbuj ponownie.",
+    "contractVersion": "Kontrakt rejestru",
+    "generatedAt": "Ostatnio sprawdzono",
+    "readOnlyNote": "Widok tylko do odczytu. Uprzywilejowane sterowanie robotami wymaga osobnego potwierdzenia i zgody właściciela.",
+    "robotsInactiveNote": "Roboty Connect pozostają nieaktywne do wyraźnego YES właściciela.",
+    "sections": {
+      "inventory": "Inwentarz silników",
+      "opsLinks": "Powiązane operacje",
+      "summary": "Podsumowanie"
+    },
+    "summary": {
+      "total": "Silniki",
+      "healthy": "Zdrowy",
+      "unknown": "Nieznany",
+      "inactive": "Nieaktywny",
+      "degraded": "Obniżony",
+      "error": "Błąd"
+    },
+    "columns": {
+      "engine": "Silnik",
+      "kind": "Typ",
+      "layer": "Warstwa",
+      "readiness": "Gotowość katalogu",
+      "evidence": "Dowód runtime",
+      "health": "Stan",
+      "cost": "Klasa kosztów",
+      "dependencies": "Zależności"
+    },
+    "health": {
+      "unknown": "Nieznany",
+      "healthy": "Zdrowy",
+      "degraded": "Obniżony",
+      "paused": "Wstrzymany",
+      "inactive": "Nieaktywny",
+      "error": "Błąd"
+    },
+    "evidence": {
+      "verified": "Zweryfikowany",
+      "partial": "Częściowy",
+      "unverified": "Niezweryfikowany",
+      "unknown": "Nieznany",
+      "off": "Wyłączony"
+    },
+    "readiness": {
+      "contract_only": "Tylko kontrakt",
+      "configured": "Skonfigurowany",
+      "enabled": "Włączony",
+      "paused": "Wstrzymany",
+      "deprecated": "Przestarzały",
+      "unknown": "Nieznany"
+    },
+    "cost": {
+      "negligible": "Pomijalny",
+      "low": "Niski",
+      "moderate": "Umiarkowany",
+      "high": "Wysoki",
+      "metered_external": "Mierzony zewnętrzny",
+      "unknown": "Nieznany"
+    },
+    "kind": {
+      "ENGINE": "Silnik",
+      "MODULE": "Moduł",
+      "FUTURE": "Przyszły"
+    },
+    "opsLinks": {
+      "languageCenter": "Centrum językowe",
+      "emailStudio": "Studio e-mail",
+      "platformHealth": "Zdrowie platformy",
+      "communications": "Komunikacja"
+    },
+    "emptyTitle": "Brak zarejestrowanych silników",
+    "emptyBody": "Zapieczętowany rejestr główny nie ma wierszy inwentarza do wyświetlenia."
   }
 }
