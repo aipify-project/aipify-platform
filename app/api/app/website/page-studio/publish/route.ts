@@ -57,8 +57,6 @@ export async function POST(request: Request) {
       confirmation: body.confirmation === true,
       idempotencyKey:
         typeof body.idempotencyKey === "string" ? body.idempotencyKey : undefined,
-      // Never accept owner YES from client body — Production arm stays package/constant gated.
-      ownerYesArmed: false,
     });
 
     if (!result.ok) {
