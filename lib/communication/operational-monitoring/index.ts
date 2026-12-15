@@ -7,3 +7,4 @@ export * from "./browser-push";
 export * from "./dispatch";
 export * from "./presence-writer";
 export * from "./ingest";
+export * from "./rate-limit";

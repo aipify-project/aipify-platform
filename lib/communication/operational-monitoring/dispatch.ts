@@ -22,6 +22,13 @@ import {
   assertOperationalPushSendDisarmed,
   sanitizeOperationalPushPreview,
 } from "./browser-push";
+import {
+  buildOperationalActionableError,
+  evaluateOperationalRateLimit,
+  type OperationalActionableError,
+  type OperationalRateLimitMemory,
+} from "./rate-limit";
+import { getCanonicalCommunicationSource } from "@/lib/communication/canonical-communication-sources";
 
 export type OperationalNotificationEnvelope = {
   eventKey: OperationalEventKey;
@@ -45,6 +52,8 @@ export type OperationalNotificationEnvelope = {
     push: false;
     email: false;
   };
+  /** Future Aipify Connect / robot monitoring tag — same ops plane, no parallel engine. */
+  connectMonitorTag: string;
 };
 
 export function prepareOperationalNotification(input: {
@@ -54,9 +63,11 @@ export function prepareOperationalNotification(input: {
   body: string;
   configuredRecipients: OperationalRecipientPreference[];
   windowBucket?: string;
+  /** Optional process memory for cooldown / rate limits. */
+  rateLimitMemory?: OperationalRateLimitMemory;
 }):
   | { ok: true; envelope: OperationalNotificationEnvelope }
-  | { ok: false; reason: string } {
+  | { ok: false; reason: string; actionable?: OperationalActionableError } {
   assertOperationalPushSendDisarmed();
   if (SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED !== false) {
     return { ok: false, reason: "shared_provider_send_unexpectedly_armed" };
@@ -73,13 +84,53 @@ export function prepareOperationalNotification(input: {
     windowBucket: input.windowBucket,
   });
 
+  if (input.rateLimitMemory) {
+    const limited = evaluateOperationalRateLimit({
+      memory: input.rateLimitMemory,
+      eventKey: input.eventKey,
+      severity: def.severity,
+      idempotencyKey,
+    });
+    if (!limited.ok) {
+      return {
+        ok: false,
+        reason: limited.reason,
+        actionable: buildOperationalActionableError({
+          code: limited.reason,
+          summary:
+            limited.reason === "cooldown_active"
+              ? "Identical operational alert is in cooldown."
+              : "Operational alert rate limit reached for this event window.",
+          nextAction:
+            "Open the Platform record, resolve or acknowledge the existing alert, then retry after the cooldown.",
+          recordHref,
+          severity: def.severity,
+          eventKey: input.eventKey,
+          retryAfterSeconds: limited.retryAfterSeconds,
+        }),
+      };
+    }
+  }
+
   const platformRecipients = resolveOperationalRecipients({
     configured: input.configuredRecipients,
     severity: def.severity,
     channel: "platform",
   });
   if (!platformRecipients.ok) {
-    return { ok: false, reason: platformRecipients.reason };
+    return {
+      ok: false,
+      reason: platformRecipients.reason,
+      actionable: buildOperationalActionableError({
+        code: platformRecipients.reason,
+        summary: "No authorized Platform recipients are configured for this alert.",
+        nextAction:
+          "Configure authorized operational recipients in shared communication settings — never hardcode a mailbox.",
+        recordHref,
+        severity: def.severity,
+        eventKey: input.eventKey,
+      }),
+    };
   }
 
   const pushRecipients = resolveOperationalRecipients({
@@ -137,6 +188,9 @@ export function prepareOperationalNotification(input: {
         push: false,
         email: false,
       },
+      connectMonitorTag:
+        getCanonicalCommunicationSource("operational_monitoring")?.connectMonitorTag ??
+        "comm.ops_monitor",
     },
   };
 }

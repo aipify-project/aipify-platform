@@ -57,6 +57,7 @@ export async function writeOperationalPresenceNotification(input: {
         source: "operational_monitoring",
         severity: input.envelope.severity,
         event_key: input.envelope.eventKey,
+        connect_monitor_tag: input.envelope.connectMonitorTag,
         email: false,
         push: false,
         sound: input.envelope.severity === "critical",
