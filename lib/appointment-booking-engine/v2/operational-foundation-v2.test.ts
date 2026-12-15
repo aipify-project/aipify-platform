@@ -59,7 +59,7 @@ test("A4 website embed handoff is link-only and disarmed", () => {
     bookingPath: "/book",
     document: {
       organizationId: "org_fixture",
-      pageKind: "booking",
+      kind: "booking",
       schemaVersion: WEBSITE_PAGE_STUDIO_SCHEMA_VERSION,
       aipifyFooterRequired: true,
     },

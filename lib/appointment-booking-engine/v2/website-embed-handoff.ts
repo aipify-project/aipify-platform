@@ -98,7 +98,7 @@ export function buildBookingWebsiteEmbedHandoff(input: {
 export function validateBookingPageStudioInterop(input: {
   document: Pick<
     WebsitePageDocument,
-    "organizationId" | "pageKind" | "schemaVersion" | "aipifyFooterRequired"
+    "organizationId" | "kind" | "schemaVersion" | "aipifyFooterRequired"
   >;
   expectedOrganizationId: string;
   bookingPath?: string | null;
@@ -117,7 +117,7 @@ export function validateBookingPageStudioInterop(input: {
   if (input.document.organizationId !== input.expectedOrganizationId) {
     return { ok: false, reason: "tenant_mismatch" };
   }
-  if (input.document.pageKind !== "booking") {
+  if (input.document.kind !== "booking") {
     return { ok: false, reason: "page_kind_not_booking" };
   }
   if (input.document.schemaVersion !== WEBSITE_PAGE_STUDIO_SCHEMA_VERSION) {
