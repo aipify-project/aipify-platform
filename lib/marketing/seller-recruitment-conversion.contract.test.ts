@@ -52,8 +52,14 @@ const finalCta = readFileSync(
   join(ROOT, "components/marketing/growth-partners/GrowthPartnerFinalCta.tsx"),
   "utf8",
 );
-assert.match(finalCta, /text-\[#7C3AED\]/);
-assert.match(finalCta, /bg-white/);
+assert.match(finalCta, /KompisWebSalesFinalPromo/);
+assert.match(finalCta, /#seller-application-form/);
+assert.match(finalCta, /\/contact\/support/);
+assert.match(finalCta, /Aipify works for you\./);
+assert.doesNotMatch(finalCta, /bg-\[#7C3AED\]/);
+
+const gpPage = readFileSync(join(ROOT, "app/(kompis-sales)/growth-partners/page.tsx"), "utf8");
+assert.match(gpPage, /showFinalPromo=\{false\}/);
 
 const faq = readFileSync(
   join(ROOT, "components/marketing/growth-partners/GrowthPartnerFaqAccordion.tsx"),

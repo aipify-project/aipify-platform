@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { PublicMarketingClasses } from "@/lib/design/public-marketing-tokens";
@@ -12,7 +11,6 @@ type Props = GrowthPartnersPageContentProps & {
 };
 
 const CHECK = AIPIFY_ICONS["status.success"];
-const HERO_VISUAL = "/website-kompis/dashboard/kompis_mascot_idea_facing_in.png";
 
 export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }: Props) {
   const { hero, form } = labels;
@@ -20,8 +18,8 @@ export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }
 
   return (
     <section id="apply" className="relative scroll-mt-28">
-      <div className="relative w-full py-8 sm:py-10 lg:py-12">
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 xl:gap-12">
+      <div className="relative w-full py-5 sm:py-6 lg:py-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8 xl:gap-10">
           <div className="relative z-[1] min-w-0">
             <span className={PublicMarketingClasses.eyebrow}>{hero.eyebrow}</span>
             <h1 className="mt-4 text-[2rem] font-bold tracking-tight text-[#1f2235] sm:text-5xl sm:leading-[1.05]">
@@ -62,23 +60,6 @@ export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }
               >
                 {hero.secondaryCta}
               </a>
-            </div>
-
-            {hero.brandSignature ? (
-              <p className="mt-6 text-sm font-semibold tracking-wide text-[#7C3AED]">
-                {hero.brandSignature}
-              </p>
-            ) : null}
-
-            <div className="pointer-events-none mt-8 hidden max-w-[220px] select-none opacity-90 sm:block lg:mt-10">
-              <Image
-                src={HERO_VISUAL}
-                alt=""
-                width={220}
-                height={220}
-                className="h-auto w-full"
-                priority={false}
-              />
             </div>
           </div>
 
