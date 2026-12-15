@@ -312,6 +312,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.equal(portal.portalStructure.accountProfile.title, name);
   assert.ok(portal.portalStructure.accountProfile.companyEmpty);
   assert.ok(portal.portalStructure.accountProfile.tabSecurity);
+  assert.ok(portal.portalStructure.accountProfile.tabPayout);
+  assert.ok(portal.portalStructure.accountProfile.sellerOnlyNote);
   assert.ok(portal.portalStructure.accountProfile.loginEmail);
   assert.ok(portal.portalStructure.accountProfile.organizationLabel);
   assert.ok(portal.portalStructure.accountProfile.companyOrganizationNumber);

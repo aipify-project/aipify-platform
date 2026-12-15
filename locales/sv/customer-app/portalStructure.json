@@ -20,7 +20,9 @@
       "myProducts": "Mina produkter",
       "salesPartner": "Sales Partner",
       "administration": "Administration",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Growth Partners",
+      "sellerPersonal": "Personligt",
+      "sellerCompany": "Företagsarbetsyta"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -153,7 +155,20 @@
       "salesPartnerMessages": "Meddelanden",
       "salesPartnerSettings": "Inställningar",
       "salesPartnerBranding": "Programinställningar",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Säljarpanel",
+      "salesPartnerSellerOverview": "Min översikt",
+      "salesPartnerPartnerMarketplace": "Partner Marketplace",
+      "salesPartnerMyApplications": "Mina ansökningar",
+      "salesPartnerSellerProfile": "Min profil",
+      "salesPartnerSellerNotifications": "Aviseringar",
+      "salesPartnerSellerHelp": "Hjälp och support",
+      "salesPartnerMySalesPage": "Min landningssida",
+      "salesPartnerMyLeads": "Leads",
+      "salesPartnerMyPipeline": "Mina försäljningar",
+      "salesPartnerMyPayouts": "Utbetalningar",
+      "salesPartnerMyCertificates": "Certifieringar",
+      "salesPartnerMyTools": "Säljverktyg",
+      "salesPartnerMyEmailTemplates": "E-postmallar"
     },
     "dashboard": {
       "title": "APP-instrumentpanel",
@@ -9052,7 +9067,23 @@
       "personalFormNote": "Inloggningsmejlen är låst här. Namn, telefon och foto kan uppdateras för ditt konto.",
       "securityLoginBody": "Hantera tvåfaktorsautentisering och inloggningsskydd för ditt konto.",
       "securityPrivacyBody": "Granska integritetsval och hur Aipify hanterar data i arbetsytan.",
-      "securityNotificationsBody": "Välj hur Aipify meddelar dig om viktig aktivitet i arbetsytan."
+      "securityNotificationsBody": "Välj hur Aipify meddelar dig om viktig aktivitet i arbetsytan.",
+      "tabPayout": "Payout information",
+      "payoutTitle": "Payout information",
+      "payoutIntro": "Bank details are stored securely for manual payouts. Full account numbers are never shown after save.",
+      "payoutKompisHint": "Ask Kompis for help if you need guidance — bank details stay private from ordinary support and Kompis answers.",
+      "completionIncomplete": "Profile incomplete",
+      "completionDraft": "Draft saved — continue when ready",
+      "completionComplete": "Ready to submit",
+      "completionLocked": "Verified information is locked",
+      "saveDraft": "Save draft",
+      "submitProfile": "Submit profile",
+      "companyEditableNote": "Complete company details while the profile is unfinished. Verified legal identity locks after submission.",
+      "sellerOnlyNote": "Seller accounts do not require a Business subscription. Missing company details are not a failed plan.",
+      "companyWritePending": "Company contact updates require an approved Core write before they can be saved here. You can still request a change through support.",
+      "relationshipSeller": "Seller",
+      "relationshipCustomer": "Customer organization",
+      "relationshipCombined": "Seller and customer"
     },
     "workspaceDashboard": {
       "eyebrow": "Arbetsyta",
@@ -9124,6 +9155,21 @@
       "loadErrorTitle": "Dashboard kunde inte laddas",
       "loadErrorDescription": "Något oväntat hände när Aipify förberedde arbetsöversikten. Försök igen.",
       "retryLabel": "Försök igen"
+    },
+    "partnerMarketplace": {
+      "title": "Partner Marketplace",
+      "description": "Discover published seller programs from participating companies.",
+      "empty": "Published partner programs appear here when companies opt in. Nothing is listed until Core has an authorized published listing.",
+      "kompisHint": "Need help? Ask Kompis if you are unsure which program fits you.",
+      "openSellAipify": "Open Sell Aipify"
+    },
+    "sellAipify": {
+      "title": "Sell Aipify",
+      "description": "Join Aipify’s seller program with training, certification and tools for qualified sales.",
+      "body": "You get sales tools and a personal panel. Income is never guaranteed — commission follows published rules for qualified sales only.",
+      "kompisHint": "Ask Kompis for help if you want to understand the next step.",
+      "openWorkspace": "Open seller panel",
+      "apply": "Apply to sell Aipify"
     }
   }
 }

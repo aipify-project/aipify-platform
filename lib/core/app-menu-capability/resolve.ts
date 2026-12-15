@@ -149,14 +149,22 @@ function resolveOne(
     }
   }
 
-  // Tenant commercial Sales Partner compact module — not Growth Partners.
+  // Tenant commercial Sales Partner compact module vs seller personal/workspace.
+  // Seller personal + company menus are available to Growth Partners (CSP) and/or commercial.
   if (capabilityId.startsWith("salesPartner")) {
     const commercialOk =
       ctx.salesPartnerCommercialAuthorized === true ||
       // Backward-compatible: older callers only set the combined flag.
       (ctx.salesPartnerCommercialAuthorized === undefined &&
         ctx.salesPartnerAuthorized === true);
-    if (!commercialOk) {
+    const growthOk = ctx.growthPartnersAuthorized === true;
+    const sellerWorkspaceId =
+      capabilityId.startsWith("salesPartnerSeller") ||
+      capabilityId.startsWith("salesPartnerMy") ||
+      capabilityId.startsWith("salesPartnerWorkspace") ||
+      capabilityId === "salesPartnerPartnerMarketplace";
+    const allowed = sellerWorkspaceId ? commercialOk || growthOk : commercialOk;
+    if (!allowed) {
       return {
         capabilityId,
         state: "available",

@@ -9,12 +9,17 @@ import {
   PauseCircle,
   ShieldCheck,
   ShieldEllipsis,
+  Wallet,
 } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ACCOUNT_PROFILE_ROUTE } from "@/lib/app/account-profile";
+import type { AccountProfileCompletionModel } from "@/lib/app/account-profile/completion";
 import type { AccountProfileLabels } from "@/lib/app/account-profile/labels";
-import { ACCOUNT_PROFILE_TABS, type AccountProfileTab } from "@/lib/app/account-profile/tabs";
+import {
+  visibleAccountProfileTabs,
+  type AccountProfileTab,
+} from "@/lib/app/account-profile/tabs";
 import type {
   AccountProfileField,
   AccountProfileLicense,
@@ -26,8 +31,10 @@ import {
   ACCOUNT_PROFILE_LINK_BUTTON_CLASS,
   ACCOUNT_PROFILE_READONLY_VALUE_CLASS,
 } from "@/lib/app/account-profile/form-styles";
+import type { CspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import { AccountPersonalEditor } from "./AccountPersonalEditor";
+import { AccountPayoutPanel } from "./AccountPayoutPanel";
 import { OfficialCustomerNumberValue } from "./OfficialCustomerNumberValue";
 import {
   AccountProfileFormCard,
@@ -86,19 +93,36 @@ const TAB_LABEL: Record<AccountProfileTab, keyof AccountProfileLabels> = {
   personal: "tabPersonal",
   company: "tabCompany",
   relationship: "tabRelationship",
+  payout: "tabPayout",
   security: "tabSecurity",
 };
+
+function completionCopy(
+  completion: AccountProfileCompletionModel,
+  labels: AccountProfileLabels,
+): string {
+  if (completion.status === "locked") return labels.completionLocked;
+  if (completion.status === "complete") return labels.completionComplete;
+  if (completion.status === "draft") return labels.completionDraft;
+  return labels.completionIncomplete;
+}
 
 export function AppCustomerProfilePanel({
   view,
   labels,
   locale,
   activeTab,
+  completion,
+  allowPayout,
+  bankLabels,
 }: {
   view: AccountProfileView;
   labels: AccountProfileLabels;
   locale: string;
   activeTab: AccountProfileTab;
+  completion: AccountProfileCompletionModel;
+  allowPayout: boolean;
+  bankLabels: CspBankPanelLabels | null;
 }) {
   const name = fieldText(view.fullName, labels);
   const roleLabel = view.role ? labels.roles[view.role] : labels.notRegistered;
@@ -177,14 +201,38 @@ export function AppCustomerProfilePanel({
             <p className="mt-1 text-sm text-gray-500">{roleLabel}</p>
           </div>
         </div>
-        <StatusPill label={license.label} icon={license.icon} tone={license.tone} />
+        <div className="flex flex-col items-start gap-2 sm:items-end">
+          <StatusPill label={license.label} icon={license.icon} tone={license.tone} />
+          {completion.relationshipKind === "seller_only" ? (
+            <StatusPill
+              label={labels.relationshipSeller}
+              icon={<CheckCircle2 aria-hidden className="h-3.5 w-3.5" />}
+              tone="ready"
+            />
+          ) : null}
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-[rgba(96,82,176,.12)] bg-[var(--app-soft-surface,#F7F6F3)] px-4 py-3 text-sm text-gray-700">
+        <p className="font-medium text-gray-900">{completionCopy(completion, labels)}</p>
+        {completion.relationshipKind === "seller_only" ? (
+          <p className="mt-1 text-gray-600">{labels.sellerOnlyNote}</p>
+        ) : null}
+        {completion.companyEditable ? (
+          <p className="mt-1 text-gray-600">{labels.companyEditableNote}</p>
+        ) : null}
+        {completion.companyWriteGatePending ? (
+          <p className="mt-1 text-amber-800">{labels.companyWritePending}</p>
+        ) : null}
       </section>
 
       <div className="-mx-1 overflow-x-auto px-1" role="tablist" aria-label={labels.tabsAria}>
         <div className="flex min-w-max gap-2 border-b border-gray-200">
-          {ACCOUNT_PROFILE_TABS.map((tab) => {
+          {visibleAccountProfileTabs(allowPayout).map((tab) => {
             const selected = tab === activeTab;
             const label = labels[TAB_LABEL[tab]];
+            const Icon =
+              tab === "payout" ? Wallet : tab === "company" ? Building2 : tab === "security" ? ShieldCheck : null;
             return (
               <Link
                 key={tab}
@@ -193,12 +241,13 @@ export function AppCustomerProfilePanel({
                 role="tab"
                 aria-selected={selected}
                 aria-controls={`account-panel-${tab}`}
-                className={`inline-flex min-h-11 items-center rounded-t-xl px-4 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-100 ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-t-xl px-4 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-100 ${
                   selected
                     ? "border-b-2 border-[#7C3AED] font-semibold text-[#7C3AED]"
                     : "text-gray-500 hover:text-gray-900"
                 }`}
               >
+                {Icon ? <Icon aria-hidden className="h-4 w-4 shrink-0" /> : null}
                 {typeof label === "string" ? label : tab}
               </Link>
             );
@@ -225,11 +274,17 @@ export function AppCustomerProfilePanel({
           >
             {view.companyName.value || view.hasCompanyDetails ? (
               <div className="space-y-5">
-                <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyOptionalNote}</p>
+                <p className={ACCOUNT_PROFILE_HINT_CLASS}>
+                  {completion.companyEditable
+                    ? labels.companyEditableNote
+                    : labels.companyOptionalNote}
+                </p>
                 <div className={ACCOUNT_PROFILE_FIELD_GRID_CLASS}>
                   <AccountProfileFormField
                     label={labels.companyName}
-                    lockReason={labels.companyLegalNote}
+                    lockReason={
+                      completion.companyEditable ? undefined : labels.companyLegalNote
+                    }
                   >
                     <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
                       {companyValue(view.companyName)}
@@ -237,7 +292,9 @@ export function AppCustomerProfilePanel({
                   </AccountProfileFormField>
                   <AccountProfileFormField
                     label={labels.companyOrganizationNumber}
-                    lockReason={labels.companyLegalNote}
+                    lockReason={
+                      completion.companyEditable ? undefined : labels.companyLegalNote
+                    }
                   >
                     <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
                       {companyValue(view.companyOrganizationNumber)}
@@ -245,7 +302,9 @@ export function AppCustomerProfilePanel({
                   </AccountProfileFormField>
                   <AccountProfileFormField
                     label={labels.companyWebsite}
-                    lockReason={labels.companyLegalNote}
+                    lockReason={
+                      completion.companyEditable ? undefined : labels.companyLegalNote
+                    }
                   >
                     <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
                       {view.companyWebsiteHref && view.companyWebsite.value ? (
@@ -264,7 +323,9 @@ export function AppCustomerProfilePanel({
                   </AccountProfileFormField>
                   <AccountProfileFormField
                     label={labels.companyPhone}
-                    lockReason={labels.companyLegalNote}
+                    lockReason={
+                      completion.companyEditable ? undefined : labels.companyLegalNote
+                    }
                   >
                     <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
                       {companyValue(view.companyPhone)}
@@ -273,7 +334,9 @@ export function AppCustomerProfilePanel({
                 </div>
                 <AccountProfileFormField
                   label={labels.companyAddress}
-                  lockReason={labels.companyLegalNote}
+                  lockReason={
+                    completion.companyEditable ? undefined : labels.companyLegalNote
+                  }
                 >
                   <div className={`${ACCOUNT_PROFILE_READONLY_VALUE_CLASS} whitespace-pre-line`}>
                     {companyValue(view.companyAddress)}
@@ -289,15 +352,30 @@ export function AppCustomerProfilePanel({
                     </div>
                   </AccountProfileFormField>
                 ) : null}
-                <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyLegalNote}</p>
+                <p className={ACCOUNT_PROFILE_HINT_CLASS}>
+                  {completion.companyEditable
+                    ? labels.companyWritePending
+                    : labels.companyLegalNote}
+                </p>
               </div>
             ) : (
               <div className="space-y-2">
                 <p className="text-sm font-semibold text-gray-900">{labels.companyEmpty}</p>
-                <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyEmptyBody}</p>
+                <p className={ACCOUNT_PROFILE_HINT_CLASS}>
+                  {completion.relationshipKind === "seller_only"
+                    ? labels.sellerOnlyNote
+                    : labels.companyEmptyBody}
+                </p>
+                {completion.companyEditable ? (
+                  <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyWritePending}</p>
+                ) : null}
               </div>
             )}
           </AccountProfileFormCard>
+        ) : null}
+
+        {activeTab === "payout" && allowPayout && bankLabels ? (
+          <AccountPayoutPanel labels={labels} bankLabels={bankLabels} />
         ) : null}
 
         {activeTab === "relationship" ? (

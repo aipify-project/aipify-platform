@@ -30,7 +30,30 @@ export type AppPortalNavId =
   | "salesPartnerMessages"
   | "salesPartnerSettings"
   | "salesPartnerBranding"
+  | "salesPartnerSellerOverview"
+  | "salesPartnerPartnerMarketplace"
+  | "salesPartnerMyApplications"
+  | "salesPartnerSellerProfile"
+  | "salesPartnerSellerNotifications"
+  | "salesPartnerSellerHelp"
+  | "salesPartnerWorkspaceOverview"
+  | "salesPartnerMyProducts"
+  | "salesPartnerMyLinks"
+  | "salesPartnerMySalesPage"
+  | "salesPartnerMyLeads"
+  | "salesPartnerMyCustomers"
+  | "salesPartnerMyPipeline"
+  | "salesPartnerMyCommissions"
+  | "salesPartnerMyPayouts"
+  | "salesPartnerMyAcademy"
+  | "salesPartnerMyCertificates"
+  | "salesPartnerMyTools"
+  | "salesPartnerMyMaterials"
+  | "salesPartnerMyEmailTemplates"
+  | "salesPartnerMyMessages"
   | "growthPartnersHome"
+  | "partnerMarketplace"
+  | "sellAipify"
   | "kompisWebDashboard"
   | "kompisWebQa"
   | "kompisWebFaq"
@@ -146,6 +169,8 @@ export type AppPortalNavGroupId =
   | "myProducts"
   | "kompisWeb"
   | "kompisBedrift"
+  | "sellerPersonal"
+  | "sellerCompany"
   | "salesPartner"
   | "growthPartners"
   | "administration"
@@ -443,6 +468,70 @@ export const APP_PORTAL_NAV_GROUPS: AppPortalNavGroup[] = [
     items: KOMPIS_BEDRIFT_MODULE_NAV,
   },
   {
+    id: "sellerPersonal",
+    labelKey: "customerApp.portalStructure.navGroups.sellerPersonal",
+    defaultExpanded: true,
+    items: [
+      {
+        id: "salesPartnerSellerOverview",
+        href: FOUNDATION_NAV_BINDINGS.salesPartnerOverview,
+        labelKey: "customerApp.portalStructure.nav.salesPartnerSellerOverview",
+      },
+      {
+        id: "salesPartnerPartnerMarketplace",
+        href: "/app/partner-marketplace",
+        labelKey: "customerApp.portalStructure.nav.salesPartnerPartnerMarketplace",
+      },
+      {
+        id: "salesPartnerSellerProfile",
+        href: FOUNDATION_NAV_BINDINGS.accountProfile,
+        labelKey: "customerApp.portalStructure.nav.salesPartnerSellerProfile",
+      },
+      {
+        id: "salesPartnerSellerHelp",
+        href: "/app/sales-partner/help",
+        labelKey: "customerApp.portalStructure.nav.salesPartnerSellerHelp",
+      },
+    ],
+  },
+  {
+    id: "sellerCompany",
+    labelKey: "customerApp.portalStructure.navGroups.sellerCompany",
+    defaultExpanded: false,
+    items: [
+      {
+        id: "salesPartnerWorkspaceOverview",
+        href: FOUNDATION_NAV_BINDINGS.salesPartnerOverview,
+        labelKey: "customerApp.portalStructure.nav.salesPartnerOverview",
+      },
+      {
+        id: "salesPartnerMyProducts",
+        href: "/app/sales-partner/my-products",
+        labelKey: "customerApp.portalStructure.nav.salesPartnerProducts",
+      },
+      {
+        id: "salesPartnerMyLinks",
+        href: FOUNDATION_NAV_BINDINGS.salesPartnerLinks,
+        labelKey: "customerApp.portalStructure.nav.salesPartnerLinks",
+      },
+      {
+        id: "salesPartnerMyPipeline",
+        href: "/app/sales-partner/pipeline",
+        labelKey: "customerApp.portalStructure.nav.salesPartnerMyPipeline",
+      },
+      {
+        id: "salesPartnerMyCommissions",
+        href: FOUNDATION_NAV_BINDINGS.salesPartnerCommissions,
+        labelKey: "customerApp.portalStructure.nav.salesPartnerCommissions",
+      },
+      {
+        id: "salesPartnerMyMessages",
+        href: FOUNDATION_NAV_BINDINGS.salesPartnerMessages,
+        labelKey: "customerApp.portalStructure.nav.salesPartnerMessages",
+      },
+    ],
+  },
+  {
     id: "salesPartner",
     labelKey: "customerApp.portalStructure.navGroups.salesPartner",
     defaultExpanded: false,
@@ -455,7 +544,8 @@ export const APP_PORTAL_NAV_GROUPS: AppPortalNavGroup[] = [
     items: [
       {
         id: "growthPartnersHome",
-        href: "/partners",
+        /** Canonical APP seller workspace — /partners remains for compatibility redirects. */
+        href: FOUNDATION_NAV_BINDINGS.salesPartnerOverview,
         labelKey: "customerApp.portalStructure.nav.growthPartnersHome",
       },
     ],

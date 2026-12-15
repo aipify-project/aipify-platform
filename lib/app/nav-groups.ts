@@ -37,6 +37,8 @@ export const APP_NAV_COMPACT_STORAGE_KEY = "aipify.app.nav.compact.v2";
 export const APP_COLLAPSIBLE_GROUPS: AppNavGroupId[] = [
   "kompisWeb",
   "kompisBedrift",
+  "sellerPersonal",
+  "sellerCompany",
   "salesPartner",
   "growthPartners",
   "administration",

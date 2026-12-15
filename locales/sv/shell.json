@@ -3,7 +3,9 @@
     "plan": "Business Plan",
     "workspaceControlCenter": "Workspace Control Center",
     "customerProfile": "Kundrelation",
-    "customerSupport": "Kundtjänst"
+    "customerSupport": "Kundtjänst",
+    "partnerMarketplace": "Marknadsplats",
+    "sellAipify": "Sälj Aipify"
   },
   "topbar": {
     "notifications": "Notifications",

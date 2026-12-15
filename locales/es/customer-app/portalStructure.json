@@ -185,7 +185,20 @@
       "salesPartnerMessages": "Mensajes",
       "salesPartnerSettings": "Configuración",
       "salesPartnerBranding": "Configuración del programa",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Panel de vendedor",
+      "salesPartnerSellerOverview": "Mi resumen",
+      "salesPartnerPartnerMarketplace": "Partner Marketplace",
+      "salesPartnerMyApplications": "Mis solicitudes",
+      "salesPartnerSellerProfile": "Mi perfil",
+      "salesPartnerSellerNotifications": "Notificaciones",
+      "salesPartnerSellerHelp": "Ayuda y soporte",
+      "salesPartnerMySalesPage": "Mi página de aterrizaje",
+      "salesPartnerMyLeads": "Leads",
+      "salesPartnerMyPipeline": "Mis ventas",
+      "salesPartnerMyPayouts": "Pagos",
+      "salesPartnerMyCertificates": "Certificaciones",
+      "salesPartnerMyTools": "Herramientas de venta",
+      "salesPartnerMyEmailTemplates": "Plantillas de correo"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",
@@ -3490,7 +3503,9 @@
       "myProducts": "Mis productos",
       "salesPartner": "Sales Partner",
       "administration": "Administración",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Growth Partners",
+      "sellerPersonal": "Personal",
+      "sellerCompany": "Espacio de empresa"
     },
     "executiveCompanion": {
       "title": "Executive Companion",
@@ -7684,7 +7699,23 @@
       "personalFormNote": "El correo de inicio de sesión permanece bloqueado aquí. Puedes actualizar el nombre, el teléfono y la foto de tu cuenta.",
       "securityLoginBody": "Gestiona la autenticación en dos pasos y la protección de inicio de sesión de tu cuenta.",
       "securityPrivacyBody": "Revisa las opciones de privacidad y cómo Aipify trata los datos de tu espacio de trabajo.",
-      "securityNotificationsBody": "Elige cómo Aipify te notifica sobre la actividad importante del espacio de trabajo."
+      "securityNotificationsBody": "Elige cómo Aipify te notifica sobre la actividad importante del espacio de trabajo.",
+      "tabPayout": "Payout information",
+      "payoutTitle": "Payout information",
+      "payoutIntro": "Bank details are stored securely for manual payouts. Full account numbers are never shown after save.",
+      "payoutKompisHint": "Ask Kompis for help if you need guidance — bank details stay private from ordinary support and Kompis answers.",
+      "completionIncomplete": "Profile incomplete",
+      "completionDraft": "Draft saved — continue when ready",
+      "completionComplete": "Ready to submit",
+      "completionLocked": "Verified information is locked",
+      "saveDraft": "Save draft",
+      "submitProfile": "Submit profile",
+      "companyEditableNote": "Complete company details while the profile is unfinished. Verified legal identity locks after submission.",
+      "sellerOnlyNote": "Seller accounts do not require a Business subscription. Missing company details are not a failed plan.",
+      "companyWritePending": "Company contact updates require an approved Core write before they can be saved here. You can still request a change through support.",
+      "relationshipSeller": "Seller",
+      "relationshipCustomer": "Customer organization",
+      "relationshipCombined": "Seller and customer"
     },
     "workspaceDashboard": {
       "eyebrow": "Espacio de trabajo",
@@ -7756,6 +7787,21 @@
       "loadErrorTitle": "No se pudo cargar el panel",
       "loadErrorDescription": "Ocurrió algo inesperado al preparar el resumen de trabajo. Inténtelo de nuevo.",
       "retryLabel": "Intentar de nuevo"
+    },
+    "partnerMarketplace": {
+      "title": "Partner Marketplace",
+      "description": "Discover published seller programs from participating companies.",
+      "empty": "Published partner programs appear here when companies opt in. Nothing is listed until Core has an authorized published listing.",
+      "kompisHint": "Need help? Ask Kompis if you are unsure which program fits you.",
+      "openSellAipify": "Open Sell Aipify"
+    },
+    "sellAipify": {
+      "title": "Sell Aipify",
+      "description": "Join Aipify’s seller program with training, certification and tools for qualified sales.",
+      "body": "You get sales tools and a personal panel. Income is never guaranteed — commission follows published rules for qualified sales only.",
+      "kompisHint": "Ask Kompis for help if you want to understand the next step.",
+      "openWorkspace": "Open seller panel",
+      "apply": "Apply to sell Aipify"
     }
   }
 }

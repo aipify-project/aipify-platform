@@ -29,7 +29,7 @@ export async function loadAccountCompanyProfile(
     admin
       .from("organization_registration_profiles")
       .select(
-        "business_address, postal_code, city, organization_country, website, owner_phone, organization_number, company_name",
+        "business_address, postal_code, city, organization_country, website, owner_phone, organization_number, company_name, verification_status, updated_at",
       )
       .eq("customer_id", id)
       .maybeSingle(),
@@ -70,6 +70,12 @@ export async function loadAccountCompanyProfile(
     return emptyRead("unavailable");
   }
 
+  const rawVerification = text(registration.data?.verification_status)?.toLowerCase() ?? null;
+  const verificationStatus =
+    rawVerification === "verified" || rawVerification === "rejected" || rawVerification === "pending"
+      ? rawVerification
+      : null;
+
   return {
     readState: "ready",
     legalName: profile.legalName,
@@ -85,6 +91,8 @@ export async function loadAccountCompanyProfile(
     invoiceCity: profile.invoiceAddress.city,
     invoiceCountry: profile.invoiceAddress.country,
     invoiceSameAsCompany: profile.invoiceAddress.sameAsCompany,
+    verificationStatus,
+    updatedAt: text(registration.data?.updated_at),
   };
 }
 
@@ -104,5 +112,7 @@ function emptyRead(readState: "ready" | "unavailable"): AccountCompanyProfileRea
     invoiceCity: null,
     invoiceCountry: null,
     invoiceSameAsCompany: false,
+    verificationStatus: null,
+    updatedAt: null,
   };
 }

@@ -12,6 +12,10 @@ import {
   type AppPortalNavId,
   type AppPortalNavItem,
 } from "@/lib/app-portal/nav-config";
+import {
+  SELLER_COMPANY_WORKSPACE_NAV,
+  SELLER_PERSONAL_NAV,
+} from "@/lib/app-portal/seller-workspace-nav";
 import type { AppProductContextId } from "@/lib/app-portal/product-context/constants";
 import { resolveAppRouteHref } from "@/lib/app-production-experience/route-readiness";
 import type { Translator } from "@/lib/i18n/translate";
@@ -151,7 +155,13 @@ export function presentAppNavFromCapabilities(
   const partnerForce = commercialAuthorized
     ? new Set(SALES_PARTNER_MODULE_NAV.map((i) => i.id))
     : undefined;
-  const growthForce = growthAuthorized ? new Set<string>(["growthPartnersHome"]) : undefined;
+  const sellerForce = growthAuthorized
+    ? new Set([
+        ...SELLER_PERSONAL_NAV.map((i) => i.id),
+        ...SELLER_COMPANY_WORKSPACE_NAV.map((i) => i.id),
+        "growthPartnersHome",
+      ])
+    : undefined;
 
   const productNav: Record<AppProductContextId, AppNavLink[]> = {
     kompisWeb: linksForItems(KOMPIS_WEB_MODULE_NAV, allowed, t),
@@ -171,18 +181,12 @@ export function presentAppNavFromCapabilities(
   const salesPartner = linksForItems(SALES_PARTNER_MODULE_NAV, allowed, t, {
     forceAllowIds: partnerForce,
   });
-  const growthPartners = linksForItems(
-    [
-      {
-        id: "growthPartnersHome",
-        href: "/partners",
-        labelKey: "customerApp.portalStructure.nav.growthPartnersHome",
-      },
-    ],
-    allowed,
-    t,
-    { forceAllowIds: growthForce },
-  );
+  const sellerPersonal = linksForItems(SELLER_PERSONAL_NAV, allowed, t, {
+    forceAllowIds: sellerForce,
+  });
+  const sellerCompany = linksForItems(SELLER_COMPANY_WORKSPACE_NAV, allowed, t, {
+    forceAllowIds: sellerForce,
+  });
 
   const navGroups: AppNavGroupConfig[] = [];
   if (shared.length > 0) {
@@ -206,18 +210,25 @@ export function presentAppNavFromCapabilities(
       items: productNav.kompisBedrift,
     });
   }
+  if (sellerPersonal.length > 0) {
+    navGroups.push({
+      id: "sellerPersonal",
+      label: t("customerApp.portalStructure.navGroups.sellerPersonal"),
+      items: sellerPersonal,
+    });
+  }
+  if (sellerCompany.length > 0) {
+    navGroups.push({
+      id: "sellerCompany",
+      label: t("customerApp.portalStructure.navGroups.sellerCompany"),
+      items: sellerCompany,
+    });
+  }
   if (salesPartner.length > 0) {
     navGroups.push({
       id: "salesPartner",
       label: t("customerApp.portalStructure.navGroups.salesPartner"),
       items: salesPartner,
-    });
-  }
-  if (growthPartners.length > 0) {
-    navGroups.push({
-      id: "growthPartners",
-      label: t("customerApp.portalStructure.navGroups.growthPartners"),
-      items: growthPartners,
     });
   }
   if (administration.length > 0) {

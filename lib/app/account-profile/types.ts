@@ -113,4 +113,8 @@ export type AccountCompanyProfileRead = {
   invoiceCity: string | null;
   invoiceCountry: string | null;
   invoiceSameAsCompany: boolean;
+  /** Core verification_status — pending stays editable; verified locks legal identity. */
+  verificationStatus: "pending" | "verified" | "rejected" | null;
+  /** Optimistic concurrency token for company writes when available. */
+  updatedAt: string | null;
 };

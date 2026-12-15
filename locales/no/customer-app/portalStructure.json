@@ -20,7 +20,9 @@
       "myProducts": "Mine produkter",
       "salesPartner": "Sales Partner",
       "administration": "Administrasjon",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Growth Partners",
+      "sellerPersonal": "Personlig",
+      "sellerCompany": "Bedriftsarbeidsområde"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -153,7 +155,20 @@
       "salesPartnerMessages": "Meldinger",
       "salesPartnerSettings": "Innstillinger",
       "salesPartnerBranding": "Programinnstillinger",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Selgerpanel",
+      "salesPartnerSellerOverview": "Min oversikt",
+      "salesPartnerPartnerMarketplace": "Partner Marketplace",
+      "salesPartnerMyApplications": "Mine søknader",
+      "salesPartnerSellerProfile": "Min profil",
+      "salesPartnerSellerNotifications": "Varsler",
+      "salesPartnerSellerHelp": "Hjelp og support",
+      "salesPartnerMySalesPage": "Min landingsside",
+      "salesPartnerMyLeads": "Leads",
+      "salesPartnerMyPipeline": "Mine salg",
+      "salesPartnerMyPayouts": "Utbetalinger",
+      "salesPartnerMyCertificates": "Sertifiseringer",
+      "salesPartnerMyTools": "Salgsverktøy",
+      "salesPartnerMyEmailTemplates": "E-postmaler"
     },
     "dashboard": {
       "title": "APP-dashbord",
@@ -9048,7 +9063,23 @@
       "personalFormNote": "Innloggings-e-post er låst her. Navn, telefon og bilde kan oppdateres for kontoen din.",
       "securityLoginBody": "Administrer tofaktorautentisering og innloggingsbeskyttelse for kontoen din.",
       "securityPrivacyBody": "Se personvernvalg og hvordan Aipify behandler data i arbeidsområdet.",
-      "securityNotificationsBody": "Velg hvordan Aipify varsler deg om viktig aktivitet i arbeidsområdet."
+      "securityNotificationsBody": "Velg hvordan Aipify varsler deg om viktig aktivitet i arbeidsområdet.",
+      "tabPayout": "Utbetalingsinformasjon",
+      "payoutTitle": "Utbetalingsinformasjon",
+      "payoutIntro": "Bankdetaljer lagres sikkert for manuelle utbetalinger. Fullt kontonummer vises aldri etter lagring.",
+      "payoutKompisHint": "Spør Kompis om hjelp hvis du lurer på noe — bankdetaljer deles ikke med vanlig support eller Kompis-svar.",
+      "completionIncomplete": "Profilen er ufullstendig",
+      "completionDraft": "Utkast lagret — fortsett når du er klar",
+      "completionComplete": "Klar for innsending",
+      "completionLocked": "Verifisert informasjon er låst",
+      "saveDraft": "Lagre utkast",
+      "submitProfile": "Send inn profil",
+      "companyEditableNote": "Fullfør bedriftsopplysninger mens profilen er uferdig. Verifisert juridisk identitet låses etter innsending.",
+      "sellerOnlyNote": "Selgerkontoer krever ikke Business-abonnement. Manglende bedriftsopplysninger er ikke et mislykket abonnement.",
+      "companyWritePending": "Oppdatering av bedriftskontakt krever godkjent Core-skriving før lagring her. Du kan fortsatt be om endring via support.",
+      "relationshipSeller": "Selger",
+      "relationshipCustomer": "Kundeorganisasjon",
+      "relationshipCombined": "Selger og kunde"
     },
     "workspaceDashboard": {
       "eyebrow": "Arbeidsområde",
@@ -9120,6 +9151,21 @@
       "loadErrorTitle": "Dashboard kunne ikke lastes",
       "loadErrorDescription": "Noe uventet skjedde mens Aipify forberedte arbeidsoversikten. Prøv igjen.",
       "retryLabel": "Prøv igjen"
+    },
+    "partnerMarketplace": {
+      "title": "Markedsplass",
+      "description": "Finn publiserte selgerprogrammer fra bedrifter som åpner for samarbeid.",
+      "empty": "Publiserte partnerprogrammer vises her når bedrifter har valgt synlighet. Listen er tom til Core har en autorisert publisert listing.",
+      "kompisHint": "Trenger du hjelp? Spør Kompis om hjelp hvis du lurer på noe.",
+      "openSellAipify": "Åpne Selg Aipify"
+    },
+    "sellAipify": {
+      "title": "Selg Aipify",
+      "description": "Bli med i Aipifys selgerprogram med opplæring, sertifisering og verktøy for kvalifiserte salg.",
+      "body": "Du får salgsverktøy og eget panel. Inntekten er aldri garantert — provisjon følger publiserte regler for kvalifiserte salg.",
+      "kompisHint": "Spør Kompis om hjelp hvis du lurer på neste steg.",
+      "openWorkspace": "Åpne selgerpanel",
+      "apply": "Søk om å selge Aipify"
     }
   }
 }

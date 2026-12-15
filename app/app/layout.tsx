@@ -22,6 +22,7 @@ import { buildAppNavSearchIndex, type AppNavSearchEntry } from "@/lib/app/nav-se
 import { customerNavSourcesFromSearchIndex } from "@/lib/command-bar";
 import {
   buildFailClosedAppMenuCapabilityBundle,
+  isCapabilityAllowed,
   loadAppMenuCapabilityBundle,
 } from "@/lib/core/app-menu-capability";
 import { getDynamicAppNavigation, parseDynamicAppNavigation } from "@/lib/dynamic-navigation";
@@ -212,6 +213,18 @@ export default async function AppLayout({
 
       const presented = presentAppNavFromCapabilities(capabilityBundle, t, {
         activeProduct,
+        salesPartnerCommercialAuthorized: isCapabilityAllowed(
+          capabilityBundle,
+          "salesPartnerOverview",
+        ),
+        growthPartnersAuthorized: isCapabilityAllowed(
+          capabilityBundle,
+          "growthPartnersHome",
+        ),
+        salesPartnerAuthorized:
+          isCapabilityAllowed(capabilityBundle, "salesPartnerOverview") ||
+          isCapabilityAllowed(capabilityBundle, "growthPartnersHome") ||
+          isCapabilityAllowed(capabilityBundle, "salesPartnerSellerOverview"),
       });
       navGroups = presented.navGroups;
       navConfig = presented.navConfig;
@@ -364,6 +377,18 @@ export default async function AppLayout({
             navSources: customerNavSourcesFromSearchIndex(navSearchIndex),
           }}
           pwaLabels={pwaLabels}
+          fixedFooterLinks={[
+            {
+              id: "partnerMarketplace",
+              href: "/app/partner-marketplace",
+              label: t("shell.sidebar.partnerMarketplace"),
+            },
+            {
+              id: "sellAipify",
+              href: "/app/sell-aipify",
+              label: t("shell.sidebar.sellAipify"),
+            },
+          ]}
           customerProfileLink={{
             href: CUSTOMER_PROFILE_ROUTE,
             label: t("shell.sidebar.customerProfile"),

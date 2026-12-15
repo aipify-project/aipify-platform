@@ -1,0 +1,61 @@
+AIPIFY AGENT 2 — CONSOLIDATED PROTECTED APPROVALS
+2026-12-15 | Continue Complete Experience + Page Studio + Marketplace
+No apply until exact owner YES. No duplicate SQL candidates.
+
+================================================================================
+1. PAGE STUDIO — PUBLIC DESIGN DTO (EXISTING YES PACK — DO NOT DUPLICATE)
+================================================================================
+Doc: docs/platform/AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL_YES_PACK_V1.text
+IMMUTABLE_COMMIT: adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9 (PR #954)
+
+Targets
+- Staging: auedugihkduoaikfusqe
+- Production: qbcqoixhrvhnuwphefvw (separate YES after Staging verify)
+
+Candidates + SHA256 (re-verified 2026-12-15)
+1. Forward
+   supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_v1.sql
+   SHA256 f689b6b094802f3226b659f8af9c2c71b22af4edfd04ca520ff219d225b53d9a
+2. Rollback
+   supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_rollback_v1.sql
+   SHA256 187d0a8f29d26ffdd813350bdc599607b5223021123ce6d9d4cbd9e868d892d5
+3. Verify
+   supabase/migrations/candidates/20261208193000_sales_partner_public_recruitment_page_studio_design_verify_v1.sql
+   SHA256 124805ce83421ff1ee2c918da0c9b79a418f0ae853e3ebb43fe3357389e767c5
+
+Effect: public recruitment read returns sanitized Page Studio design + section order
+from published_snapshot only. Permanent slug unchanged. No table DDL.
+
+Owner YES token example
+YES AIPIFY_AGENT2_PAGE_STUDIO_PUBLIC_DESIGN_SQL Staging auedugihkduoaikfusqe
+IMMUTABLE_COMMIT=adac4a5fb647c21f8faa9f4fd2d44d2710a15ea9
+FORWARD_SHA256=f689b6b094802f3226b659f8af9c2c71b22af4edfd04ca520ff219d225b53d9a
+ROLLBACK_SHA256=187d0a8f29d26ffdd813350bdc599607b5223021123ce6d9d4cbd9e868d892d5
+VERIFY_SHA256=124805ce83421ff1ee2c918da0c9b79a418f0ae853e3ebb43fe3357389e767c5
+
+================================================================================
+2. APP COMPANY PROFILE CONTACT WRITE (EXISTING NOT_APPLIED — DO NOT DUPLICATE)
+================================================================================
+File: docs/platform/NOT_APPLIED_company_profile_contact_write_v2.sql
+SHA256 1960f826fed25973a3203b749066a32f3cdbc523092291d5dabcfa3658bfcbe3
+RPC: update_customer_company_profile_contact (website + phone only)
+Legal name / org number / address remain locked or request-change until a broader
+authorized write exists. Seller-only accounts must not be forced into org creation.
+
+Status: NOT APPLIED. APP profile UI fails closed with localized gate message until YES.
+
+================================================================================
+3. NOT IN THIS PACK
+================================================================================
+- Stripe / automatic payouts
+- Email transport / applicant acknowledgement (Agent 3)
+- Academy activation
+- New marketplace listing SQL (continue Marketplace on existing contracts)
+- Production env flag changes
+
+================================================================================
+4. ORDINARY CODE (NO YES REQUIRED)
+================================================================================
+Seller APP navigation, fixed Markedsplass/Selg Aipify footer, profile completion
+lifecycle UI, payout tab reuse of CSP bank panel, four-column product list —
+merge and LIVE when Preview checks are green.

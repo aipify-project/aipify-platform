@@ -111,26 +111,36 @@ export function SalesPartnerSellerSalesProductsPanel({
           </p>
         </section>
       ) : (
-        <div className="space-y-3">
-          {model.rows.map((row) => (
-            <section key={row.productId} className={`${AppLayoutClasses.card} space-y-2`}>
-              <div className="flex flex-wrap items-start gap-3">
-                <div className="min-w-0 flex-1 space-y-1">
-                  <h3 className="font-semibold">{row.name}</h3>
-                  {row.referencePriceLabel ? (
-                    <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                      {row.referencePriceLabel}
-                    </p>
-                  ) : null}
-                  <p className="text-sm">{row.commissionLabel}</p>
-                  <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                    {labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger}
-                  </p>
-                </div>
-              </div>
-              {rowActions(row)}
-            </section>
-          ))}
+        <div className="overflow-x-auto rounded-2xl border border-[color:var(--aipify-border)] bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="border-b border-[color:var(--aipify-border)] bg-[var(--app-soft-surface,#F7F6F3)] text-[color:var(--aipify-text-secondary)]">
+              <tr>
+                <th className="px-4 py-3 font-medium">{labels.sellerProductsColName}</th>
+                <th className="px-4 py-3 font-medium">{labels.sellerProductsColPrice}</th>
+                <th className="px-4 py-3 font-medium">{labels.sellerProductsColCommission}</th>
+                <th className="px-4 py-3 font-medium">{labels.sellerProductsColLink}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {model.rows.map((row) => (
+                <tr key={row.productId} className="border-b border-[color:var(--aipify-border)] last:border-0">
+                  <td className="px-4 py-3 align-top font-medium text-[color:var(--aipify-text-primary)]">
+                    {row.name}
+                  </td>
+                  <td className="px-4 py-3 align-top text-[color:var(--aipify-text-secondary)]">
+                    {row.referencePriceLabel ?? "—"}
+                  </td>
+                  <td className="px-4 py-3 align-top">
+                    <div>{row.commissionLabel}</div>
+                    <div className="text-xs text-[color:var(--aipify-text-muted)]">
+                      {labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger}
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 align-top">{rowActions(row)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

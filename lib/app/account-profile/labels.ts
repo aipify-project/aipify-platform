@@ -15,7 +15,23 @@ export type AccountProfileLabels = {
   tabPersonal: string;
   tabCompany: string;
   tabRelationship: string;
+  tabPayout: string;
   tabSecurity: string;
+  payoutTitle: string;
+  payoutIntro: string;
+  payoutKompisHint: string;
+  completionIncomplete: string;
+  completionDraft: string;
+  completionComplete: string;
+  completionLocked: string;
+  saveDraft: string;
+  submitProfile: string;
+  companyEditableNote: string;
+  sellerOnlyNote: string;
+  companyWritePending: string;
+  relationshipSeller: string;
+  relationshipCustomer: string;
+  relationshipCombined: string;
   fullName: string;
   email: string;
   loginEmail: string;
@@ -100,7 +116,23 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     tabPersonal: t(`${NS}.tabPersonal`),
     tabCompany: t(`${NS}.tabCompany`),
     tabRelationship: t(`${NS}.tabRelationship`),
+    tabPayout: t(`${NS}.tabPayout`),
     tabSecurity: t(`${NS}.tabSecurity`),
+    payoutTitle: t(`${NS}.payoutTitle`),
+    payoutIntro: t(`${NS}.payoutIntro`),
+    payoutKompisHint: t(`${NS}.payoutKompisHint`),
+    completionIncomplete: t(`${NS}.completionIncomplete`),
+    completionDraft: t(`${NS}.completionDraft`),
+    completionComplete: t(`${NS}.completionComplete`),
+    completionLocked: t(`${NS}.completionLocked`),
+    saveDraft: t(`${NS}.saveDraft`),
+    submitProfile: t(`${NS}.submitProfile`),
+    companyEditableNote: t(`${NS}.companyEditableNote`),
+    sellerOnlyNote: t(`${NS}.sellerOnlyNote`),
+    companyWritePending: t(`${NS}.companyWritePending`),
+    relationshipSeller: t(`${NS}.relationshipSeller`),
+    relationshipCustomer: t(`${NS}.relationshipCustomer`),
+    relationshipCombined: t(`${NS}.relationshipCombined`),
     fullName: t(`${NS}.fullName`),
     email: t(`${NS}.email`),
     loginEmail: t(`${NS}.loginEmail`),

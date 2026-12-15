@@ -147,6 +147,12 @@ type DashboardShellProps = {
   voiceOfCustomerLabels?: VocWidgetLabels;
   notificationCenterLabels?: UnifiedNotificationCenterLabels;
   pwaLabels?: PwaInstallLabels;
+  /** Fixed entries above Kundeforhold: Marketplace + Sell Aipify. */
+  fixedFooterLinks?: Array<{
+    id: string;
+    href: string;
+    label: string;
+  }>;
   /** Last customer-menu item, under the product list. Not part of a product menu. */
   customerProfileLink?: {
     href: string;
@@ -205,6 +211,7 @@ export default function DashboardShell({
   voiceOfCustomerLabels,
   notificationCenterLabels,
   pwaLabels,
+  fixedFooterLinks,
   customerProfileLink,
   customerSupportLink,
   supportContactLink,
@@ -251,6 +258,7 @@ export default function DashboardShell({
             shellVariant === "customer" ? languageSelectorLabels : undefined
           }
           pwaLabels={pwaLabels}
+          fixedFooterLinks={fixedFooterLinks}
           customerProfileLink={customerProfileLink}
           customerSupportLink={customerSupportLink}
           supportContactLink={supportContactLink}
@@ -299,6 +307,7 @@ export default function DashboardShell({
       locale={locale}
       languageSelectorLabels={languageSelectorLabels}
       pwaLabels={pwaLabels}
+      fixedFooterLinks={fixedFooterLinks}
       customerProfileLink={customerProfileLink}
       customerSupportLink={customerSupportLink}
       supportContactLink={supportContactLink}
@@ -351,6 +360,7 @@ function DashboardShellFrame({
   voiceOfCustomerLabels,
   notificationCenterLabels,
   pwaLabels,
+  fixedFooterLinks,
   customerProfileLink,
   customerSupportLink,
   supportContactLink,
@@ -552,6 +562,18 @@ function DashboardShellFrame({
         </div>
         {shellVariant === "customer" && licensePanelLabels ? (
           <div className={AipifySidebarLayout.footerRegion}>
+            {(fixedFooterLinks ?? []).map((link) => (
+              <FixedFooterNavLink
+                key={link.id}
+                id={link.id}
+                href={link.href}
+                label={link.label}
+                active={
+                  pathname === link.href ||
+                  (link.href !== "/" && pathname.startsWith(`${link.href}/`))
+                }
+              />
+            ))}
             {customerProfileLink ? (
               <CustomerProfileMenuLink
                 href={customerProfileLink.href}
@@ -670,6 +692,19 @@ function DashboardShellFrame({
             </div>
             {shellVariant === "customer" && licensePanelLabels ? (
               <div className={AipifySidebarLayout.footerRegion}>
+                {(fixedFooterLinks ?? []).map((link) => (
+                  <FixedFooterNavLink
+                    key={`mobile-${link.id}`}
+                    id={link.id}
+                    href={link.href}
+                    label={link.label}
+                    active={
+                      pathname === link.href ||
+                      (link.href !== "/" && pathname.startsWith(`${link.href}/`))
+                    }
+                    onNavigate={() => setSidebarOpen(false)}
+                  />
+                ))}
                 {customerProfileLink ? (
                   <CustomerProfileMenuLink
                     href={customerProfileLink.href}
@@ -842,6 +877,61 @@ function DashboardShellFrame({
     <PresenceProvider surface={shellVariant} labels={presenceLabels} locale={locale}>
       {withUnifiedNotifications}
     </PresenceProvider>
+  );
+}
+
+function FixedFooterNavLink({
+  id,
+  href,
+  label,
+  active,
+  onNavigate,
+}: {
+  id: string;
+  href: string;
+  label: string;
+  active: boolean;
+  onNavigate?: () => void;
+}) {
+  const icon =
+    id === "sellAipify" ? (
+      <svg className="h-[21px] w-[21px]" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M7.5 14.25v2.25m9-2.25v2.25m-9-6.75v2.25m9-2.25v2.25M9 21h6a3 3 0 003-3V6a3 3 0 00-3-3H9a3 3 0 00-3 3v12a3 3 0 003 3z"
+        />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M9 10.5h.008v.008H9V10.5zm6 0h.008v.008H15V10.5zM10.5 15.75c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5"
+        />
+      </svg>
+    ) : (
+      <svg className="h-[21px] w-[21px]" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72l1.189-1.19A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72"
+        />
+      </svg>
+    );
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={`${AipifySidebarTypography.navItemRow} mb-3 ${
+        active
+          ? `${AppVisualClasses.navItemActive} text-[15px] font-semibold leading-snug`
+          : `${AppVisualClasses.navItem} ${AipifySidebarTypography.navigationItem}`
+      } ${AppVisualClasses.focusRing}`}
+    >
+      <span className={AipifySidebarTypography.navIcon} aria-hidden>
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">{label}</span>
+    </Link>
   );
 }
 
