@@ -57,8 +57,13 @@ A1 catalog/entitlement · A5 booking path · A3 ops events via existing contract
 ================================================================================
 MERGED / DEPLOYMENT / RUNTIME_EVIDENCE
 ================================================================================
-MERGED: (fill after PR merge)
-DEPLOYMENT: (fill after Preview SUCCESS — never claim Production LIVE from Preview)
+MERGED: PR #986 · merge 85befc7de · tip 8d5402b5c (Set.has typecheck fix)
+DEPLOYMENT: Production deploy triggered from main after merge — confirm Ready separately; never claim LIVE publish from deploy alone
 RUNTIME_EVIDENCE: unit/contract + persist path wired; authorized browser E2E when tenant available
+BUILD_FIX: activeProductKeys is Set<string> — replaced .includes with .has in page-studio page + PATCH entitlement helper
+
+CONTINUATION (post-merge independent):
+  SEO title/meta editors · unsaved-change warning · request_publish_approval (disarmed, no LIVE)
+  Protected Production publishing remains YES-gated.
 
 END.

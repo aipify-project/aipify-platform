@@ -1567,6 +1567,9 @@
       "draftBuilt": "Buddy utworzył szkic strony. Otwórz go w Page Studio, aby kontynuować.",
       "revisionPrepared": "Buddy przygotował poprawkę. Przejrzyj i zapisz, gdy będziesz gotowy.",
       "translationPrepared": "Buddy przygotował dodatkowe wersje językowe do przeglądu."
-    }
+    },
+    "seoTitle": "Tytuł SEO",
+    "seoDescription": "Meta opis",
+    "unsavedWarning": "Masz niezapisane zmiany. Zapisz szkic przed wyjściem."
   }
 }

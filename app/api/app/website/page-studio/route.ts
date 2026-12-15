@@ -6,12 +6,17 @@ import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { reviseIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-revision";
 import { translateIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-translation";
+import { prepareWebsitePageKompisAssist } from "@/lib/website-page-studio/kompis-assist";
 import {
   loadIntelligentStudioDraft,
   updateIntelligentStudioDraft,
 } from "@/lib/website-page-studio/persist";
 import { sanitizeWebsitePageDocument } from "@/lib/website-page-studio/schema";
-import type { WebsitePageDocument } from "@/lib/website-page-studio/types";
+import {
+  WEBSITE_PAGE_LIVE_PUBLICATION_ARMED,
+  WEBSITE_PAGE_STUDIO_SCHEMA_VERSION,
+  type WebsitePageDocument,
+} from "@/lib/website-page-studio";
 
 export const dynamic = "force-dynamic";
 
@@ -186,6 +191,43 @@ export async function PATCH(request: Request) {
       }
       nextDocument = translated.document;
       messageKey = translated.messageKey;
+    } else if (action === "request_publish_approval") {
+      if (!entitled) {
+        return NextResponse.json(
+          { ok: false, code: "entitlement_denied" },
+          { status: 403, headers },
+        );
+      }
+      const assist = prepareWebsitePageKompisAssist({
+        schemaVersion: WEBSITE_PAGE_STUDIO_SCHEMA_VERSION,
+        action: "request_publish_approval",
+        organizationId,
+        pageId: loaded.document.pageId,
+        locale: loaded.document.defaultLocale,
+        actorId: user.id,
+        customerIntent:
+          typeof body.customerIntent === "string" && body.customerIntent.trim()
+            ? body.customerIntent.trim()
+            : "Request publish approval for Page Studio draft",
+        riskLevel: 3,
+        entitlementGranted: entitled,
+      });
+      if (!assist.ok) {
+        return NextResponse.json({ ok: false, code: assist.reason }, { status: 400, headers });
+      }
+      return NextResponse.json(
+        {
+          ok: true,
+          document: loaded.document,
+          draftId,
+          version: expectedVersion,
+          messageKey: assist.messageKey,
+          status: assist.status,
+          livePublicationArmed: WEBSITE_PAGE_LIVE_PUBLICATION_ARMED,
+          approvalsHref: "/app/approvals",
+        },
+        { headers },
+      );
     } else if (body.document) {
       const sanitized = sanitizeWebsitePageDocument(body.document);
       if (!sanitized.ok) {

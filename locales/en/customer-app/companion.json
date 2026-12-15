@@ -2374,6 +2374,9 @@
       "draftBuilt": "Buddy has built your website draft. Open it in Page Studio to continue.",
       "revisionPrepared": "Buddy prepared your revision. Review and save when ready.",
       "translationPrepared": "Buddy prepared additional language drafts for review."
-    }
+    },
+    "seoTitle": "SEO title",
+    "seoDescription": "Meta description",
+    "unsavedWarning": "You have unsaved changes. Save your draft before leaving."
   }
 }

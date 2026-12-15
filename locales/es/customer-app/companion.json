@@ -1238,6 +1238,9 @@
       "draftBuilt": "Buddy ha creado el borrador del sitio. Ábrelo en Page Studio para continuar.",
       "revisionPrepared": "Buddy preparó tu revisión. Revísala y guarda cuando estés listo.",
       "translationPrepared": "Buddy preparó borradores de idiomas adicionales para revisar."
-    }
+    },
+    "seoTitle": "Título SEO",
+    "seoDescription": "Meta descripción",
+    "unsavedWarning": "Tienes cambios sin guardar. Guarda el borrador antes de salir."
   }
 }
