@@ -1,0 +1,236 @@
+AIPIFY KC P0 — OWNER YES ACTIVATION PACKAGES A / B / C / D
+Date: 2026-12-15 | Agent 2 | COPY/PASTE READY
+env=qbcqoixhrvhnuwphefvw (Aipify Core Production)
+Branch: agent/kc-faq-publication-kompis-p0
+PR: https://github.com/aipify-project/aipify-platform/pull/997
+HEAD (at seal of this doc — update after push if SHA changes): see GitHub HEAD of PR #997
+
+════════════════════════════════════════════════════════════════════════
+PRE-PUBLICATION SAFETY CONFIRMATIONS (explicit)
+════════════════════════════════════════════════════════════════════════
+
+1) Classification does NOT automatically grant public visibility.
+   Pack A only flips audience_classification_status pending→classified.
+   Audiences, workflow_status, and visibility_purposes are unchanged by A.
+
+2) Existing internal knowledge remains internal unless explicitly approved for public_aipify.
+   Pack C publishes ONLY rows that already include audience public_aipify.
+   platform_admin / app_customer-only / partner corpora are out of scope for C.
+
+3) Internal knowledge retrieval is restricted to the correct authorized Aipify context.
+   _platform_kompis_filter_knowledge_internal requires request audiences overlap +
+   classified + published + kompis_retrieval. Empty/wrong audiences return no items.
+
+4) Public Website Kompis receives only approved public knowledge.
+   Customer Website Kompis frozen public ask chain is NOT modified.
+   Platform Evolution public_aipify publication does not bind customer install WK runtime.
+   distribution.ts still forbids auto-distribution to customer_website_kompis / kompis_bedrift.
+
+5) Existing customer knowledge and UnoNight content remain unchanged.
+   Unonight knowledge_faq_items baseline = 3 (org 32d748eb-…) — not in A/B/C/D mutation set.
+   No organization_id / tenant_id reassignment of customer rows in these packs.
+
+6) No cross-tenant retrieval.
+   Filter never expands audiences from client; service_role filter uses server-derived scope only.
+
+7) No duplicate articles or translations.
+   Packs UPDATE status/purpose/workflow/visibility only — no INSERT of article/localization rows.
+
+8) No modification of the frozen Website Kompis answer chain or manifest.
+   Protected paths under docs/integrations/website-kompis-public-chain-frozen-* untouched.
+
+Apply order: A → B → C. Pack D is independent (can run anytime).
+
+════════════════════════════════════════════════════════════════════════
+PACKAGE A — CLASSIFICATION HEAL
+════════════════════════════════════════════════════════════════════════
+
+TOKEN (copy/paste reply):
+YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
+env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_preserve_translations=true
+confirm_no_audience_change=true
+confirm_no_workflow_publish=true
+confirm_no_website_kompis_chain_change=true
+affected_rows=6215
+forward_SHA256=b7fa6f9f93d6e84462329455318cb9cb9a23d143873b7481e52aec3cd47556e3
+rollback_SHA256=089bdd2c2a89857d6d3bfcd71c40c9d21720742e33402289b4c7f489fe129c10
+verify_SHA256=408afc4fb71a88acde02a782ebe74071887530d57d06d867975730e1a644dd2e
+
+FORWARD
+  docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1.sql
+ROLLBACK
+  docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1_rollback.sql
+VERIFY (RO)
+  docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1_verify_readonly.sql
+
+EXPECTED AFTER APPLY
+  pending_with_audiences = 0
+  classified_with_audiences >= 6215
+  backup_rows = 6215
+  workflow_status unchanged · audiences unchanged · visibility_purposes unchanged
+  published_n still 0 until pack C
+
+════════════════════════════════════════════════════════════════════════
+PACKAGE B — KOMPIS RETRIEVAL PURPOSE GRANT
+════════════════════════════════════════════════════════════════════════
+
+TOKEN (copy/paste reply):
+YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_no_publish=true
+confirm_preserve_faq_display=true
+confirm_prereq_A_optional_but_recommended=true
+confirm_no_website_kompis_chain_change=true
+affected_rows=6120
+forward_SHA256=af7082ccdb1e63c6044a1203b78665155983ac36d9be03dc02ff0f8f7e6dac31
+rollback_SHA256=eddda0e9db008c08a9c4ccc19ce057c3329bc506f2b885f00704250f99eb264d
+verify_SHA256=7138a840bb282fe8ae59dd7dc8087c9454473c6b21d0d0edc489d5a4de045672
+
+FORWARD
+  docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1.sql
+ROLLBACK
+  docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_rollback.sql
+VERIFY (RO)
+  docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_verify_readonly.sql
+
+EXPECTED AFTER APPLY
+  missing_kompis_with_faq = 0
+  backup_rows = 6120
+  Adds kompis_retrieval alongside existing faq_display only
+  Does NOT set workflow_status=published
+  Does NOT change audiences (internal stays internal)
+
+════════════════════════════════════════════════════════════════════════
+PACKAGE C — LIVE PUBLISH public_aipify ONLY
+════════════════════════════════════════════════════════════════════════
+
+TOKEN (copy/paste reply):
+YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
+env=qbcqoixhrvhnuwphefvw
+confirm_audience=public_aipify_only
+confirm_prereq_classification_heal=true
+confirm_prereq_kompis_purpose_grant=true
+confirm_no_delete=true
+confirm_no_website_kompis_chain_change=true
+confirm_no_customer_tenant_mutation=true
+affected_rows_projected_after_A_B=674
+forward_SHA256=4aededfcb7504e8e26834ef90eadfd82087bcf83b628a365d7231929fb9aa142
+rollback_SHA256=23499f2e8cf5cd57d6e63b902f48bce264819cf0080287b693dfd29f5ee8214c
+verify_SHA256=6e5467296d43f36c7a5673a8d3bf202ea4166d056bfcf94bdd7ba9c82b375bf2
+
+FORWARD
+  docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
+ROLLBACK
+  docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
+VERIFY (RO)
+  docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
+
+PRE-ACTIVATION COUNTS (Core RO 2026-12-15, projected C set after A+B = 674)
+
+By audience tag set:
+  public_aipify only                          663
+  app_customer + public_aipify                 11
+  TOTAL                                       674
+
+By category (all rows include public_aipify):
+  general           402
+  subscription      110
+  billing            52   (41 public_aipify-only + 11 dual)
+  support            36
+  install            27
+  team               36
+  security           11
+  TOTAL             674
+
+By language (locale column):
+  no                649
+  da                  4
+  en                  4
+  es                  4
+  pl                  4
+  sv                  4
+  uk                  4
+  (null)              1
+  TOTAL             674
+
+Detail (audience | category | locale | n):
+  public_aipify | general | no | 396
+  public_aipify | subscription | no | 110
+  public_aipify | billing | no | 41
+  public_aipify | support | no | 30
+  public_aipify | install | no | 26
+  public_aipify | team | no | 24
+  app_customer,public_aipify | billing | no | 11
+  public_aipify | security | no | 11
+  public_aipify | team | da/en/es/pl/sv/uk | 2 each (12)
+  public_aipify | general | da/en/es/pl/sv/uk | 1 each (6)
+  public_aipify | install | (null) | 1
+  public_aipify | support | da/en/es/pl/sv/uk | 1 each (6)
+
+NOTE: Pre A+B exact C match = 1 (only already-classified). After A+B → 674.
+
+EXPECTED AFTER APPLY
+  published_public_aipify = 674
+  remaining_unpub_public_aipify = 0
+  published_non_public_aipify_should_remain_zero_from_pack_c = 0
+  backup_rows = 674
+  Non-public_aipify corpora remain unpublished by this pack
+
+════════════════════════════════════════════════════════════════════════
+PACKAGE D — GUEST FAQ VISIBILITY REASSIGN (aipify_knowledge_articles)
+════════════════════════════════════════════════════════════════════════
+
+TOKEN (copy/paste reply):
+YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
+env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_visibility_only=true
+confirm_preserve_body=true
+confirm_unonight_unchanged=true
+affected_rows=5
+forward_SHA256=8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
+rollback_SHA256=337f4ce06cc3c910a186d8089f1033722ba549df2a4fa3087f9209b9a2924c32
+verify_SHA256=17399b877202c89a88e14b25b052c07b17d47aac036961a954cf526ed78bf325
+
+FORWARD
+  docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
+ROLLBACK
+  docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
+VERIFY (RO)
+  docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
+
+INTENDED AUDIENCE OF THE FIVE ENTRIES
+  Content type: guest operational hospitality FAQs (check-in, assistance, late checkout,
+  something not working, emergency) — article_type=faq, language=en, is_global=true,
+  tenant_id=null.
+  They are NOT Aipify public marketing Knowledge Center content and must not remain
+  anonymously public on the global aipify_knowledge corpus.
+  Intended post-reassignment audience: authenticated Aipify Knowledge readers only
+  (visibility=authenticated). Not public_aipify Evolution FAQ. Not UnoNight tenant FAQ.
+  Not customer Website Kompis public chain.
+
+IDs:
+  d3f6cead-6a9f-433c-9a21-d152799aa394  how-do-guests-receive-check-in-instructions
+  88ac5d4b-f1bb-410b-a4b9-5199fd6740d4  who-do-guests-contact-for-assistance
+  fd35b131-d1c0-478a-821e-583fb29b8d59  can-guests-request-late-checkout
+  75a16b3f-2d50-4890-9ea8-ab0338444c1b  what-should-guests-do-if-something-not-working
+  4cdad247-0f90-47e2-8ac2-636b8de3086e  what-should-guests-do-during-emergency
+
+EXPECTED AFTER APPLY
+  still_public = 0
+  now_authenticated = 5
+  rows_present = 5
+  unonight_faq_items = 3 (unchanged)
+
+════════════════════════════════════════════════════════════════════════
+OWNER APPLY INSTRUCTIONS
+════════════════════════════════════════════════════════════════════════
+
+Reply with ONE pack token block at a time (A, then B, then C; D anytime).
+Agent applies only after exact token + confirms match SHA256 + env.
+Do not combine packs in one YES unless owner explicitly lists multiple tokens.
+
+END

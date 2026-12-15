@@ -1,0 +1,1 @@
+7138a840bb282fe8ae59dd7dc8087c9454473c6b21d0d0edc489d5a4de045672  20261215221000_kc_kompis_retrieval_purpose_grant_v1_verify_readonly.sql
