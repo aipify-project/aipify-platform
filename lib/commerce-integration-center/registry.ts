@@ -44,7 +44,7 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       status: "TEMPORARY_FALLBACK",
       src: "/branding/commerce-integrations/shopify-mark.svg",
       categoryIcon: "shopping-bag",
-      note: "Temporary local mark — official Shopify kit requires written authorization.",
+      note: "Local presentation mark — official Shopify kit requires written authorization.",
     },
     limitations: [
       "Merchant-authorized app flow required before live claims.",
@@ -71,7 +71,7 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       status: "TEMPORARY_FALLBACK",
       src: "/branding/commerce-integrations/woocommerce-mark.svg",
       categoryIcon: "shopping-bag",
-      note: "Temporary local mark — Woo logos require Automattic trademark license.",
+      note: "Local presentation mark — Woo logos require Automattic trademark license.",
     },
     limitations: [
       "WordPress alone is not WooCommerce.",
@@ -95,10 +95,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "default",
     launchPriority: "established_storefront",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/bigcommerce-mark.svg",
       categoryIcon: "shopping-bag",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official BigCommerce kit pending clearance.",
     },
     limitations: ["Merchant-authorized adapter pending Phase C implementation."],
     regionsNote: "Verify Commerce API and region availability per merchant.",
@@ -119,10 +119,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "default",
     launchPriority: "established_storefront",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/adobe-commerce-mark.svg",
       categoryIcon: "shopping-bag",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Adobe Commerce kit pending clearance.",
     },
     limitations: [
       "Supported editions/versions and hosting/auth variants pending clarification.",
@@ -145,10 +145,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "default",
     launchPriority: "established_storefront",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/wix-mark.svg",
       categoryIcon: "shopping-bag",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Wix kit pending clearance.",
     },
     limitations: [
       "Do not assume a general Wix site has Stores/eCommerce scopes.",
@@ -172,10 +172,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "default",
     launchPriority: "established_storefront",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/squarespace-mark.svg",
       categoryIcon: "shopping-bag",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Squarespace kit pending clearance.",
     },
     limitations: ["Commerce API access, plan, and region must be clarified."],
     regionsNote: "Plan and region dependent.",
@@ -196,10 +196,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "advanced_dormant",
     launchPriority: "payment_dormant",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/stripe-mark.svg",
       categoryIcon: "credit-card",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Stripe kit pending clearance.",
     },
     limitations: [
       "Merchant connection must stay separate from Aipify Group Stripe billing.",
@@ -224,10 +224,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "advanced_dormant",
     launchPriority: "payment_dormant",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/paypal-mark.svg",
       categoryIcon: "credit-card",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official PayPal kit pending clearance.",
     },
     limitations: [
       "Browser redirect alone is not payment proof.",
@@ -251,10 +251,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "advanced_dormant",
     launchPriority: "payment_dormant",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/vipps-mobilepay-mark.svg",
       categoryIcon: "credit-card",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Vipps MobilePay kit pending clearance.",
     },
     limitations: [
       "Do not claim support in all countries.",
@@ -278,10 +278,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "advanced_dormant",
     launchPriority: "payment_dormant",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/klarna-mark.svg",
       categoryIcon: "credit-card",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Klarna kit pending clearance.",
     },
     limitations: [
       "Approved credit is not completed payment — separate capture/settlement.",
@@ -304,10 +304,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "advanced_dormant",
     launchPriority: "payment_dormant",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/square-mark.svg",
       categoryIcon: "credit-card",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Square kit pending clearance.",
     },
     limitations: ["Do not assume Norwegian availability."],
     regionsNote: "Region and merchant authorization dependent.",
@@ -328,10 +328,10 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
     launchVisibility: "advanced_dormant",
     launchPriority: "payment_dormant",
     brand: {
-      status: "CATEGORY_ICON",
-      src: null,
+      status: "TEMPORARY_FALLBACK",
+      src: "/branding/commerce-integrations/mollie-mark.svg",
       categoryIcon: "credit-card",
-      note: "No authorized brand kit installed — category icon only.",
+      note: "Local presentation mark — official Mollie kit pending clearance.",
     },
     limitations: [
       "Verify events via authoritative API when signature is not offered.",

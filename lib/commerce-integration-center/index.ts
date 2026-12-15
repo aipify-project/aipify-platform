@@ -139,6 +139,12 @@ export {
 export type { CicLiveCredentials } from "./adapters/live-credentials";
 
 export {
+  cicScopeLabelKey,
+  mapCicScopesToLabelKeys,
+  type CicScopeLabelKey,
+} from "./scope-labels";
+
+export {
   verifyShopifyOAuthCallbackHmac,
   verifyShopifyWebhookHmacBase64,
 } from "./shopify-hmac";

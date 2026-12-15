@@ -512,10 +512,28 @@ export type SalesPartnerCommercialLabels = {
   cicWizardBlockedNoProvider: string;
   cicWizardBlockedNeedsScopes: string;
   cicWizardBlockedAwaitingAuthYes: string;
+  cicWizardBlockedUnavailable: string;
+  cicWizardBlockedLoading: string;
   cicWizardBlockedNeedsMerchantConsent: string;
   cicWizardBlockedNeedsServerAuth: string;
   cicWizardBlockedNeedsHealth: string;
   cicWizardBlockedNoLicense: string;
+  cicWizardShopifyConnectTitle: string;
+  cicWizardShopifyConnectBody: string;
+  cicWizardShopifyConnectAction: string;
+  cicWizardWooConnectTitle: string;
+  cicWizardWooConnectBody: string;
+  cicWizardWooConnectAction: string;
+  cicWizardScopesIntro: string;
+  cicWizardScopesSecurityNote: string;
+  cicWizardContactSupport: string;
+  cicWizardSetupUnavailable: string;
+  cicWizardShopifyShopInvalid: string;
+  cicScopeProductsVariants: string;
+  cicScopeOrdersSales: string;
+  cicScopeInventory: string;
+  cicScopeWebhooks: string;
+  cicScopeGenericRead: string;
   cicDashboardEmptyTitle: string;
   cicDashboardEmptyBody: string;
   cicDashboardDomainUnavailable: string;
@@ -1380,10 +1398,28 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     cicWizardBlockedNoProvider: t(`${NS}.settings.cicWizardBlockedNoProvider`),
     cicWizardBlockedNeedsScopes: t(`${NS}.settings.cicWizardBlockedNeedsScopes`),
     cicWizardBlockedAwaitingAuthYes: t(`${NS}.settings.cicWizardBlockedAwaitingAuthYes`),
+    cicWizardBlockedUnavailable: t(`${NS}.settings.cicWizardBlockedUnavailable`),
+    cicWizardBlockedLoading: t(`${NS}.settings.cicWizardBlockedLoading`),
     cicWizardBlockedNeedsMerchantConsent: t(`${NS}.settings.cicWizardBlockedNeedsMerchantConsent`),
     cicWizardBlockedNeedsServerAuth: t(`${NS}.settings.cicWizardBlockedNeedsServerAuth`),
     cicWizardBlockedNeedsHealth: t(`${NS}.settings.cicWizardBlockedNeedsHealth`),
     cicWizardBlockedNoLicense: t(`${NS}.settings.cicWizardBlockedNoLicense`),
+    cicWizardShopifyConnectTitle: t(`${NS}.settings.cicWizardShopifyConnectTitle`),
+    cicWizardShopifyConnectBody: t(`${NS}.settings.cicWizardShopifyConnectBody`),
+    cicWizardShopifyConnectAction: t(`${NS}.settings.cicWizardShopifyConnectAction`),
+    cicWizardWooConnectTitle: t(`${NS}.settings.cicWizardWooConnectTitle`),
+    cicWizardWooConnectBody: t(`${NS}.settings.cicWizardWooConnectBody`),
+    cicWizardWooConnectAction: t(`${NS}.settings.cicWizardWooConnectAction`),
+    cicWizardScopesIntro: t(`${NS}.settings.cicWizardScopesIntro`),
+    cicWizardScopesSecurityNote: t(`${NS}.settings.cicWizardScopesSecurityNote`),
+    cicWizardContactSupport: t(`${NS}.settings.cicWizardContactSupport`),
+    cicWizardSetupUnavailable: t(`${NS}.settings.cicWizardSetupUnavailable`),
+    cicWizardShopifyShopInvalid: t(`${NS}.settings.cicWizardShopifyShopInvalid`),
+    cicScopeProductsVariants: t(`${NS}.settings.cicScopeProductsVariants`),
+    cicScopeOrdersSales: t(`${NS}.settings.cicScopeOrdersSales`),
+    cicScopeInventory: t(`${NS}.settings.cicScopeInventory`),
+    cicScopeWebhooks: t(`${NS}.settings.cicScopeWebhooks`),
+    cicScopeGenericRead: t(`${NS}.settings.cicScopeGenericRead`),
     cicDashboardEmptyTitle: t(`${NS}.settings.cicDashboardEmptyTitle`),
     cicDashboardEmptyBody: t(`${NS}.settings.cicDashboardEmptyBody`),
     cicDashboardDomainUnavailable: t(`${NS}.settings.cicDashboardDomainUnavailable`),

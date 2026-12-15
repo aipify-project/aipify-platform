@@ -2,47 +2,19 @@
 
 /**
  * Equal-height Tracking / Commerce Integration card.
- * Brand mark when authorized/local asset exists; otherwise Lucide category icon (no fake logos).
+ * Brand mark from shared IntegrationProviderLogo; Lucide fallback for Aipify surfaces.
  */
 
-import Image from "next/image";
-import type { ComponentType } from "react";
-import {
-  CodeXml,
-  CreditCard,
-  Globe,
-  Link2,
-  Link as LinkIcon,
-  Settings2,
-  ShoppingBag,
-  Webhook,
-} from "lucide-react";
+import { Link2, Settings2 } from "lucide-react";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import type { AipifyStatusKind } from "@/lib/design/status-system";
-import {
-  COMMERCE_INTEGRATION_BRAND_SRC,
-  type CommerceIntegrationBrandId,
-} from "@/lib/sales-partner-commercial-product/commerce-brand-assets";
-import type { CicCategoryIcon } from "@/lib/commerce-integration-center";
-
-const CATEGORY_ICONS: Record<
-  CicCategoryIcon,
-  ComponentType<{ className?: string; "aria-hidden"?: boolean }>
-> = {
-  "shopping-bag": ShoppingBag,
-  "credit-card": CreditCard,
-  globe: Globe,
-  "code-xml": CodeXml,
-  webhook: Webhook,
-  link: LinkIcon,
-};
+import type { CicCategoryIcon, CicProviderId } from "@/lib/commerce-integration-center";
+import { IntegrationProviderLogo } from "./IntegrationProviderLogo";
 
 export type MerchantIntegrationCardProps = {
-  /** Legacy four-card brand ids (Shopify/Woo/WordPress/other). */
-  brandId?: CommerceIntegrationBrandId;
-  /** Explicit local asset path — preferred over brandId when set. */
+  providerId: CicProviderId;
+  /** Explicit local asset path — preferred override. */
   logoSrc?: string | null;
-  /** Shown when no logoSrc / brand mark (honest fallback, not a fake logo). */
   categoryIcon?: CicCategoryIcon;
   title: string;
   body: string;
@@ -58,7 +30,7 @@ export type MerchantIntegrationCardProps = {
 };
 
 export function MerchantIntegrationCard({
-  brandId,
+  providerId,
   logoSrc,
   categoryIcon = "shopping-bag",
   title,
@@ -72,10 +44,7 @@ export function MerchantIntegrationCard({
   onCtaClick,
   selected = false,
 }: MerchantIntegrationCardProps) {
-  const src =
-    logoSrc ?? (brandId ? COMMERCE_INTEGRATION_BRAND_SRC[brandId] : null);
   const CtaIcon = ctaKind === "connect" ? Link2 : Settings2;
-  const FallbackIcon = CATEGORY_ICONS[categoryIcon];
 
   return (
     <article
@@ -86,23 +55,12 @@ export function MerchantIntegrationCard({
       }`}
     >
       <div className="flex h-[88px] items-center justify-center bg-[color:var(--aipify-surface-muted)]/70 px-4">
-        {src ? (
-          <Image
-            src={src}
-            alt=""
-            width={220}
-            height={56}
-            className="h-14 w-auto max-w-full object-contain"
-            unoptimized
-          />
-        ) : (
-          <span
-            className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[color:var(--aipify-companion-purple)]/10 text-[color:var(--aipify-companion-purple)]"
-            aria-hidden
-          >
-            <FallbackIcon className="h-7 w-7" />
-          </span>
-        )}
+        <IntegrationProviderLogo
+          providerId={providerId}
+          src={logoSrc}
+          categoryIcon={categoryIcon}
+          size="md"
+        />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
@@ -126,13 +84,7 @@ export function MerchantIntegrationCard({
           <CtaIcon className="h-4 w-4" aria-hidden />
           {ctaLabel}
         </button>
-        {ctaDisabled ? (
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">{disabledReason}</p>
-        ) : (
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {disabledReason}
-          </p>
-        )}
+        <p className="text-xs text-[color:var(--aipify-text-muted)]">{disabledReason}</p>
       </div>
     </article>
   );

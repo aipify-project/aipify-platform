@@ -283,13 +283,14 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
               </p>
             </div>
           </div>
-          <span
-            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/50 px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]"
+          <a
+            href="/app/assistant"
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/50 px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)] hover:border-[color:var(--aipify-companion-purple)]/40 hover:text-[color:var(--aipify-companion-purple)]"
             title={labels.cicHelpHint}
           >
             <HelpCircle className="h-4 w-4 shrink-0" aria-hidden />
             {labels.cicHelpLabel}
-          </span>
+          </a>
         </div>
 
         <div className="mt-4 flex flex-col gap-3 border-t border-[color:var(--aipify-border)] pt-4 lg:flex-row lg:items-center lg:justify-between">
@@ -359,6 +360,7 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
             return (
               <MerchantIntegrationCard
                 key={row.id}
+                providerId={row.id}
                 logoSrc={row.brand.src}
                 categoryIcon={row.brand.categoryIcon}
                 title={providerTitle(row.id, labels, row.displayName)}
