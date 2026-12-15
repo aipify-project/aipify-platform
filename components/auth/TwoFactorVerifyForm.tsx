@@ -9,11 +9,13 @@ import {
   normalizeTotpDigitsFromPaste,
   shouldAutoSubmitTotpCode,
 } from "@/lib/auth/two-factor-verify-auto-submit";
+import { mapTwoFactorVerifyClientError } from "@/lib/auth/two-factor/verify-form-errors";
 
 type TwoFactorVerifyFormProps = {
   defaultDestination?: string;
   labels: {
     codeLabel: string;
+    authenticatorHint: string;
     verify: string;
     useRecovery: string;
     recoveryTitle: string;
@@ -23,6 +25,11 @@ type TwoFactorVerifyFormProps = {
     codeRequired: string;
     invalidCode: string;
     challengeLocked: string;
+    unauthorized: string;
+    configError: string;
+    notEnabled: string;
+    challengeCreateFailed: string;
+    challengeNotFound: string;
     generic: string;
     verifying: string;
   };
@@ -47,15 +54,56 @@ export default function TwoFactorVerifyForm({
 
   const nextPath = searchParams.get("next");
 
+  const labelForError = useCallback(
+    (code: string | null | undefined): string => {
+      const key = mapTwoFactorVerifyClientError(code);
+      switch (key) {
+        case "codeRequired":
+          return labels.codeRequired;
+        case "invalidCode":
+          return labels.invalidCode;
+        case "challengeLocked":
+          return labels.challengeLocked;
+        case "unauthorized":
+          return labels.unauthorized;
+        case "configError":
+          return labels.configError;
+        case "notEnabled":
+          return labels.notEnabled;
+        case "challengeCreateFailed":
+          return labels.challengeCreateFailed;
+        case "challengeNotFound":
+          return labels.challengeNotFound;
+        default:
+          return labels.generic;
+      }
+    },
+    [labels],
+  );
+
   const createChallenge = useCallback(async () => {
-    const res = await fetch("/api/auth/2fa/challenge", { method: "POST" });
+    const res = await fetch("/api/auth/2fa/challenge", {
+      method: "POST",
+      credentials: "same-origin",
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      challengeId?: string;
+      error?: string;
+    };
     if (!res.ok) {
-      setError(labels.generic);
+      setError(labelForError(data.error));
+      if (mapTwoFactorVerifyClientError(data.error) === "unauthorized") {
+        const loginNext = sanitizeNextPath(nextPath);
+        const q = loginNext ? `?next=${encodeURIComponent(loginNext)}` : "";
+        window.location.assign(`/login${q}`);
+      }
       return;
     }
-    const data = (await res.json()) as { challengeId?: string };
     setChallengeId(data.challengeId ?? null);
-  }, [labels.generic]);
+    if (!data.challengeId) {
+      setError(labels.challengeCreateFailed);
+    }
+  }, [labelForError, labels.challengeCreateFailed, nextPath]);
 
   useEffect(() => {
     void createChallenge().finally(() => setBooting(false));
@@ -70,7 +118,8 @@ export default function TwoFactorVerifyForm({
       setError(null);
 
       if (!challengeId) {
-        setError(labels.generic);
+        setError(labels.challengeCreateFailed);
+        await createChallenge();
         return;
       }
 
@@ -91,21 +140,22 @@ export default function TwoFactorVerifyForm({
           : "/api/auth/2fa/verify";
         const res = await fetch(endpoint, {
           method: "POST",
+          credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ challengeId, code }),
         });
         const data = (await res.json()) as { error?: string };
 
         if (!res.ok) {
-          const key = data.error ?? "generic";
-          setError(
-            key === "invalidCode"
-              ? labels.invalidCode
-              : key === "challengeLocked"
-                ? labels.challengeLocked
-                : labels.generic,
-          );
-          if (key === "challengeLocked" || key === "generic") {
+          const key = mapTwoFactorVerifyClientError(data.error);
+          setError(labelForError(data.error));
+          if (key === "unauthorized") {
+            const loginNext = sanitizeNextPath(nextPath);
+            const q = loginNext ? `?next=${encodeURIComponent(loginNext)}` : "";
+            window.location.assign(`/login${q}`);
+            return;
+          }
+          if (key === "challengeLocked" || key === "challengeNotFound" || key === "generic") {
             await createChallenge();
           }
           return;
@@ -125,13 +175,13 @@ export default function TwoFactorVerifyForm({
     [
       challengeId,
       createChallenge,
-      labels.challengeLocked,
+      defaultDestination,
+      labelForError,
+      labels.challengeCreateFailed,
       labels.codeRequired,
       labels.generic,
-      labels.invalidCode,
       loading,
       nextPath,
-      defaultDestination,
       recoveryMode,
     ],
   );
@@ -226,6 +276,7 @@ export default function TwoFactorVerifyForm({
       ) : (
         <div>
           <p className="text-sm font-medium text-gray-700">{labels.codeLabel}</p>
+          <p className="mt-1 text-sm text-gray-500">{labels.authenticatorHint}</p>
           <div className="mt-3 flex justify-center gap-2 sm:gap-3">
             {digits.map((digit, index) => (
               <input
@@ -246,7 +297,7 @@ export default function TwoFactorVerifyForm({
                   }
                 }}
                 className="h-12 w-10 rounded-xl border border-gray-200 bg-gray-50 text-center text-lg font-semibold text-gray-900 focus:border-violet-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-100 sm:h-14 sm:w-12"
-                aria-label={`Digit ${index + 1}`}
+                aria-label={`Authenticator digit ${index + 1}`}
               />
             ))}
           </div>

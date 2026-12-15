@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
 import { deriveSessionFingerprint } from "@/lib/auth/two-factor";
-import { getClientIpHash } from "@/lib/auth/two-factor/request";
-import { requireAuthenticatedUser } from "@/lib/auth/two-factor/api";
+import {
+  mapTwoFactorError,
+  requireAuthenticatedUser,
+} from "@/lib/auth/two-factor/api";
 import { createClient } from "@/lib/supabase/server";
 
 type Body = {
   challengeId?: string;
   code?: string;
 };
+
+const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 export async function POST(request: Request) {
   try {
@@ -16,16 +20,20 @@ export async function POST(request: Request) {
     const code = body.code?.trim();
 
     if (!challengeId || !code) {
-      return NextResponse.json({ error: "codeRequired" }, { status: 400 });
+      return NextResponse.json(
+        { error: "codeRequired" },
+        { status: 400, headers: NO_STORE },
+      );
     }
 
     const supabase = await createClient();
     const user = await requireAuthenticatedUser(supabase);
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "unauthorized" },
+        { status: 401, headers: NO_STORE },
+      );
     }
-
-    const ipHash = await getClientIpHash();
 
     const { data, error } = await supabase.rpc("verify_two_factor_challenge", {
       p_challenge_id: challengeId,
@@ -34,16 +42,21 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      return NextResponse.json(
+        { error: mapTwoFactorError(error.message) },
+        { status: 400, headers: NO_STORE },
+      );
     }
 
     const result = data as { ok?: boolean; error?: string; locked?: boolean };
     if (!result?.ok) {
       return NextResponse.json(
         {
-          error: result.locked ? "challengeLocked" : result.error ?? "invalidCode",
+          error: result.locked
+            ? "challengeLocked"
+            : mapTwoFactorError(result.error ?? "invalid_code"),
         },
-        { status: 400 }
+        { status: 400, headers: NO_STORE },
       );
     }
 
@@ -57,8 +70,8 @@ export async function POST(request: Request) {
       });
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true }, { headers: NO_STORE });
   } catch {
-    return NextResponse.json({ error: "Verification failed" }, { status: 500 });
+    return NextResponse.json({ error: "generic" }, { status: 500, headers: NO_STORE });
   }
 }
