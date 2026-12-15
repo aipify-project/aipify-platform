@@ -877,7 +877,13 @@
       "promote": "Promote",
       "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
       "empty": "No published products are available to promote yet.",
-      "inactive": "Seller access is not active for this program."
+      "inactive": "Seller access is not active for this program.",
+      "colName": "Назва",
+      "colPrice": "Ціна",
+      "colCommission": "Комісія",
+      "colLink": "Посилання",
+      "linkUnavailable": "Потрібна сертифікація або публікація, перш ніж стане доступним посилання для продажу.",
+      "valueUnavailable": "Не налаштовано"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner тимчасово недоступний",

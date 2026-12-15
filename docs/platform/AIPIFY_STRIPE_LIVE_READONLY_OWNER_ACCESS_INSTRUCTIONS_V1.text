@@ -1,0 +1,44 @@
+AIPIFY — STRIPE LIVE READ-ONLY OWNER ACCESS INSTRUCTIONS V1
+DATE: 2026-12-08
+AGENT: Agent 1
+PURPOSE: Enable Agent 1 to verify 27 LIVE price variants without exposing secrets in chat.
+
+NEVER
+- Paste sk_live / rk_live / whsec into Cursor chat, tickets, RESULT docs, or commits
+- Commit .env files or Vercel dumps containing secrets
+- Create duplicate Stripe products/prices during verification
+
+AUTHORIZED PATHS (owner chooses one)
+1) Owner-side terminal (preferred)
+   - Owner places a restricted LIVE read key only in a local shell env for one session
+   - Example shape (owner machine only): export STRIPE_SECRET_KEY='…'  # never paste here
+   - Run existing retrieve helper against lib/app-commerce/stripe-live-owner-price-manifest-v1.ts
+   - Deliver Agent 1 a redacted proof table: price_id · livemode · active · amount · currency · type · interval · product_id
+   - Unset the key when done
+
+2) Vercel Production env (no chat transfer)
+   - Owner confirms STRIPE_SECRET_KEY (or dedicated rk_live read-restricted key) is present on
+     both Production projects via Vercel dashboard
+   - Owner runs `vercel env pull` locally into a gitignored file
+   - Agent reads only from that gitignored env on the owner machine / approved operator shell
+   - Do not commit the pulled file
+
+3) Stripe Workbench / Dashboard export (no secret share)
+   - Owner opens each price_id in LIVE mode and confirms fields
+   - Owner returns the same redacted proof table as (1)
+
+VERIFY TARGET (27 variants)
+- 26 explicit price IDs in STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1
+- Resolve missing sales_partner_starter_month (currently null)
+- Design Pack price_1UkRu5JYPkrdM68VKnLrnxNj must prove type=one_time and recurring=null
+- Reconcile Buddy Web Pro historical amount conflict before LIVE bind YES
+
+AFTER PROOFS
+- Seal Production LIVE CSP catalog bind SQL YES pack (separate token YES_PRODUCTION_LIVE_STRIPE_PRICES)
+- Paid checkout remains fail-closed until YES_PRODUCTION_CHECKOUT_FLAGS (+ org / first-purchase)
+
+RELATED
+- Manifest: lib/app-commerce/stripe-live-owner-price-manifest-v1.ts
+- Consolidated YES: docs/platform/AIPIFY_AGENT1_CONSOLIDATED_OUTSTANDING_YES_TOKENS_V1_20261208.text
+
+END.

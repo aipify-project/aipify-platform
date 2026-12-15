@@ -3,6 +3,7 @@ import {
   STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1,
   STRIPE_LIVE_OWNER_MANIFEST_V1_EXPECTED_COUNT,
   summarizeStripeLiveOwnerManifestV1,
+  listConfiguredCommercialPriceVariantsV1,
   evaluateStripeLiveManifestPriceProof,
 } from "./stripe-live-owner-price-manifest-v1";
 
@@ -11,6 +12,17 @@ assert.equal(summary.rowCount, STRIPE_LIVE_OWNER_MANIFEST_V1_EXPECTED_COUNT);
 assert.equal(summary.explicitPriceIds, 26);
 assert.equal(summary.missingPriceIds, 1);
 assert.deepEqual(summary.missingKeys, ["sales_partner_starter_month"]);
+
+const display = listConfiguredCommercialPriceVariantsV1();
+assert.equal(display.length, 27);
+assert.equal(display.filter((r) => r.hasExplicitPriceId).length, 26);
+assert.equal(
+  display.find((r) => r.manifestKey === "sales_partner_starter_month")?.hasExplicitPriceId,
+  false,
+);
+assert.ok(
+  display.every((r) => r.priceIdHint == null || !r.priceIdHint.includes("sk_")),
+);
 
 const ids = new Set(
   STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.map((r) => r.stripePriceId).filter(Boolean)

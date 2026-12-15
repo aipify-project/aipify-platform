@@ -1,0 +1,64 @@
+AIPIFY — AGENT 1 COMMERCIAL MASTER COMPLETION CONTINUATION RESULT
+DATE: 2026-12-08
+BRANCH: agent1/commercial-master-completion-gaps-20261208
+
+======================================================================
+CLOSED THIS TURN
+======================================================================
+- Documentation phase: already on main (post948 consolidated YES docs) — CLOSED
+- Stripe LIVE read-only: UNAVAILABLE in agent shell — did not stop job
+- Ordinary-code gaps shipped (this branch):
+  1) Seller four-column list contract + APP panel (Name | Price | Commission | Link)
+  2) Product presentation duplicate + activate/deactivate draft helpers (no Stripe/history copy)
+  3) Secure Stripe LIVE RO owner access instructions (no secrets in chat)
+  4) Locale keys en/no/sv/da/pl/uk/es for seller columns + valueUnavailable
+  5) listConfiguredCommercialPriceVariantsV1() — display-safe 27-variant listing
+  6) Seller promote gated on personal referral token (Core path), not external salesPageUrl
+
+======================================================================
+VERIFIED FLAGS (evidence-only; fail-closed where gated)
+======================================================================
+STRIPE_PRICE_IDS_VERIFIED=false
+STRIPE_MAPPING_COMPLETE=false
+PRODUCT_TEMPLATE_READY=true
+PRODUCT_CATALOG_OPERATIONAL=partial
+CHECKOUT_OPERATIONAL=false
+SELLER_ATTRIBUTION_OPERATIONAL=partial
+COMMISSION_OPERATIONAL=partial
+INVOICE_OPERATIONAL=partial
+RECEIPT_OPERATIONAL=partial
+ENTITLEMENT_ACTIVATION_OPERATIONAL=partial
+FINANCE_RLS_SECURED=false
+OPERATIONAL_MONITORING_CONNECTED=partial
+CODE_LIVE=pending_this_branch_merge
+OUTSTANDING_OWNER_APPROVALS=see consolidated YES pack on main
+OVERALL_COMPLETE=false
+
+Notes:
+- PRODUCT_TEMPLATE_READY: PremiumProductCatalogCard + Agent2 card states exist; shared composition retained
+- PRODUCT_CATALOG_OPERATIONAL: Core catalog/variants present; tenant product writers remain FAIL_CLOSED
+  (SALES_PARTNER_TENANT_PRODUCT_WRITES_ACTIVATED=false; PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=false)
+- CHECKOUT_OPERATIONAL: unified checkout CODE_LIVE via #948; paid path fail-closed
+- COMMISSION_OPERATIONAL: register + presentation + Core persist capability exist; earn/settlement gated;
+  Platform commission-rates UI remains read-only overview with edit-to-product-editor path
+- RECEIPT_OPERATIONAL: Stripe owns receipts — Aipify must not duplicate (existing email ownership contracts)
+- FINANCE_RLS_SECURED: YES pack sealed; SQL_APPLIED=false until exact P0 YES
+- Agent 2/3/4 coordination: seller list contract shared; CIC/ops envelopes owned by Agent 3/4 — no duplicates
+
+======================================================================
+OUTSTANDING OWNER APPROVALS (exact tokens — do not conflate)
+======================================================================
+See: docs/platform/AIPIFY_AGENT1_CONSOLIDATED_OUTSTANDING_YES_TOKENS_V1_20261208.text
+
+Priority:
+1. YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+2. Stripe LIVE RO proofs → then YES_PRODUCTION_LIVE_STRIPE_PRICES
+3. YES_PRODUCTION_CHECKOUT_FLAGS
+4. YES_AUTHORIZED_CUSTOMER_ORG / YES_FIRST_ORDINARY_APP_PURCHASE
+5. YES_DESIGN_PACK_CHECKOUT_LIVE (product-scoped)
+6. Webhook remediation tokens (separate pack)
+
+Stripe RO access path:
+  docs/platform/AIPIFY_STRIPE_LIVE_READONLY_OWNER_ACCESS_INSTRUCTIONS_V1.text
+
+END.

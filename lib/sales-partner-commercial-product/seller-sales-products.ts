@@ -1,6 +1,6 @@
 /**
- * Seller "My sales products" rows — stacked list under merchant program context.
- * Generated from authorized published register; no hardcoded catalog.
+ * Seller "My sales products" — compact four-column list contract for Agent 2.
+ * Columns: Name | Price | Commission | Link. Core-driven; no hardcoded catalog.
  */
 
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
@@ -10,8 +10,11 @@ export type SellerSalesProductRow = {
   productId: string;
   name: string;
   thumbnailUrl: string | null;
+  /** Null when Core has no reference price — never invent or dash-placeholder. */
   referencePriceLabel: string | null;
+  /** Empty when commission is not configured — UI shows localized unavailable. */
   commissionLabel: string;
+  commissionConfigured: boolean;
   earningTrigger: ProductCommissionRegisterDraft["earningTrigger"];
   productLinkPath: string;
   canPromote: boolean;
@@ -22,6 +25,8 @@ export type SellerSalesProductsModel = {
   generalReferralToken: string | null;
   trackingReady: boolean;
   unavailableReason: "no_published_products" | "integration_unverified" | "seller_inactive" | null;
+  /** Compact list columns: Name · Price · Commission · Link */
+  columns: readonly ["name", "price", "commission", "link"];
   rows: SellerSalesProductRow[];
 };
 
@@ -31,12 +36,15 @@ export function buildSellerSalesProductsModel(input: {
   generalReferralToken: string | null;
   products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
 }): SellerSalesProductsModel {
+  const columns = ["name", "price", "commission", "link"] as const;
+
   if (!input.sellerActive) {
     return {
       generalReferralReady: false,
       generalReferralToken: null,
       trackingReady: false,
       unavailableReason: "seller_inactive",
+      columns,
       rows: [],
     };
   }
@@ -48,32 +56,36 @@ export function buildSellerSalesProductsModel(input: {
       generalReferralToken: input.generalReferralToken,
       trackingReady: input.trackingReady,
       unavailableReason: "no_published_products",
+      columns,
       rows: [],
     };
   }
 
   const rows: SellerSalesProductRow[] = published.map((p) => {
     const preview = previewProductCommission(p.draft);
+    void preview;
     const commissionLabel =
       p.draft.mode === "fixed" && p.draft.fixedAmountMajor != null
         ? `${p.draft.fixedAmountMajor} ${p.draft.currency}`
         : p.draft.mode === "percent" && p.draft.percentRate != null
           ? `${p.draft.percentRate}%`
-          : "—";
+          : null;
     const ref =
       p.draft.referencePriceMajor != null
         ? `${p.draft.referencePriceMajor} ${p.draft.currency}`
         : null;
-    void preview;
+    const token = input.generalReferralToken?.trim() || null;
     return {
       productId: p.id,
       name: p.draft.productName,
       thumbnailUrl: p.draft.imageUrl,
       referencePriceLabel: ref,
-      commissionLabel,
+      commissionLabel: commissionLabel ?? "",
+      commissionConfigured: commissionLabel != null,
       earningTrigger: p.draft.earningTrigger,
-      productLinkPath: `/r/${input.generalReferralToken ?? "pending"}/p/${p.id}`,
-      canPromote: Boolean(input.generalReferralToken) && Boolean(p.draft.salesPageUrl),
+      productLinkPath: token ? `/r/${token}/p/${p.id}` : "",
+      // Personal referral path is enough — do not require external salesPageUrl.
+      canPromote: Boolean(token),
     };
   });
 
@@ -82,6 +94,7 @@ export function buildSellerSalesProductsModel(input: {
     generalReferralToken: input.generalReferralToken,
     trackingReady: input.trackingReady,
     unavailableReason: input.trackingReady ? null : "integration_unverified",
+    columns,
     rows,
   };
 }

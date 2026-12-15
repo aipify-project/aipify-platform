@@ -2,11 +2,15 @@ import assert from "node:assert/strict";
 import {
   PRODUCT_COMMISSION_EXAMPLE_FIXTURE,
   PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
+  activateProductCommissionDraft,
+  deactivateProductCommissionDraft,
   defaultProductCommissionDraft,
   detectDuplicateProductMappings,
+  duplicateProductCommissionPresentationDraft,
   previewProductCommission,
   validateProductCommissionDraft,
 } from "./product-commission-register";
+import { buildSellerSalesProductsModel } from "./seller-sales-products";
 import { resolveLineCommissionRule } from "./commission-rule-precedence";
 import { evaluateOrderCommissions, exampleVerifiedFixedCreditMinor } from "./commission-engine-v27";
 import {
@@ -309,5 +313,72 @@ assert.ok(listProviderReadinessMatrixV27().every((p) => p.operational === false 
 assert.ok(
   listProviderReadinessMatrixV27().find((p) => p.provider === "local_fixture")?.operational === false,
 );
+
+// presentation duplicate strips Stripe/commission ledger
+{
+  const source = {
+    ...defaultProductCommissionDraft(),
+    productName: "Kompis Web Standard",
+    shortDescription: "Reference",
+    imageUrl: "https://cdn.example/img.png",
+    currency: "nok",
+    mode: "fixed" as const,
+    fixedAmountMajor: 199,
+    referencePriceMajor: 599,
+    providerNamespace: "stripe",
+    externalProductId: "prod_x",
+    externalVariantId: "price_y",
+    salesPageUrl: "https://example.com/buy",
+    publicationStatus: "published" as const,
+    isSubscriptionProduct: true,
+  };
+  const copy = duplicateProductCommissionPresentationDraft(source);
+  assert.equal(copy.publicationStatus, "draft");
+  assert.match(copy.productName, /copy/i);
+  assert.equal(copy.shortDescription, "Reference");
+  assert.equal(copy.imageUrl, source.imageUrl);
+  assert.equal(copy.currency, "NOK");
+  assert.equal(copy.providerNamespace, null);
+  assert.equal(copy.externalProductId, null);
+  assert.equal(copy.externalVariantId, null);
+  assert.equal(copy.salesPageUrl, null);
+  assert.equal(copy.fixedAmountMajor, null);
+  assert.equal(copy.referencePriceMajor, null);
+  assert.equal(copy.isSubscriptionProduct, true);
+  assert.equal(activateProductCommissionDraft(copy).publicationStatus, "published");
+  assert.equal(deactivateProductCommissionDraft(copy).publicationStatus, "archived");
+}
+
+// seller four-column compact list contract
+{
+  const model = buildSellerSalesProductsModel({
+    sellerActive: true,
+    trackingReady: true,
+    generalReferralToken: "tok_abc",
+    products: [
+      {
+        id: "p1",
+        draft: {
+          ...defaultProductCommissionDraft(),
+          productName: "Widget",
+          publicationStatus: "published",
+          referencePriceMajor: 100,
+          fixedAmountMajor: 20,
+          mode: "fixed",
+          currency: "NOK",
+          salesPageUrl: "https://example.com/w",
+        },
+      },
+    ],
+  });
+  assert.deepEqual([...model.columns], ["name", "price", "commission", "link"]);
+  assert.equal(model.rows.length, 1);
+  assert.equal(model.rows[0]?.name, "Widget");
+  assert.equal(model.rows[0]?.referencePriceLabel, "100 NOK");
+  assert.equal(model.rows[0]?.commissionLabel, "20 NOK");
+  assert.equal(model.rows[0]?.commissionConfigured, true);
+  assert.equal(model.rows[0]?.canPromote, true);
+  assert.equal(model.rows[0]?.productLinkPath, "/r/tok_abc/p/p1");
+}
 
 console.log("product-commission-register.test.ts: ok");
