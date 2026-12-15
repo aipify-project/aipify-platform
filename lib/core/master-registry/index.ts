@@ -134,3 +134,9 @@ export {
   type FixtureFlowId,
   type FixtureFlowReport,
 } from "./cross-domain-fixtures";
+
+export {
+  getKnowledgeSyncActivationNotes,
+  listOperationalDomainHandoffs,
+  type DomainHandoffSummary,
+} from "./domain-handoffs";

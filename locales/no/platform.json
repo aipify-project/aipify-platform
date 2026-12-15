@@ -10784,6 +10784,7 @@
     "kind": {
       "ENGINE": "Motor",
       "MODULE": "Modul",
+      "CAPABILITY": "Kapabilitet",
       "FUTURE": "Fremtidig"
     },
     "opsLinks": {
