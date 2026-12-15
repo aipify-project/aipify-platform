@@ -10581,6 +10581,49 @@
       "finance": "Økonomi",
       "licenses": "Licenser",
       "operations": "Driftsoversigt"
+    },
+    "generatedAtLabel": "Sidst kontrolleret",
+    "refresh": "Opdater inventar",
+    "consolidationNote": "Kontrolcenteret er det ene Platform-ops-hub. Hovedmotorer åbnes her som fanen Motorer.",
+    "telemetryGapsTitle": "Kendte telemetrihuller",
+    "tabs": {
+      "engines": "Motorer",
+      "robots": "Robotter og jobs",
+      "workflows": "Arbejdsflows",
+      "integrations": "Integrationer",
+      "health": "Operationel sundhed",
+      "costs": "Brug og omkostninger",
+      "permissions": "Tilladelser",
+      "activity": "Aktivitet"
+    },
+    "workflows": {
+      "title": "Foundation-arbejdsflows",
+      "hint": "F1–F5 livscyklusintensjoner kortlægges kun til kommunikationsforberedelse. Udsendelse forbliver deaktiveret.",
+      "flow": "Flow",
+      "intent": "Intent",
+      "source": "Kilde",
+      "sendGate": "Afsendelsesport",
+      "sendDisarmed": "Deaktiveret"
+    },
+    "integrations": {
+      "title": "Integrationer",
+      "hint": "Connect- og adapteraktivering forbliver blokeret indtil ejer-YES. Ingen opfundet forbindelseshelbred."
+    },
+    "health": {
+      "title": "Operationel sundhed",
+      "hint": "Kommunikationsporte og kendte huller. Ukendt forbliver ukendt — aldrig falsk sund."
+    },
+    "costs": {
+      "title": "Brug og omkostninger",
+      "hint": "Budget og faktisk forbrug holdes adskilt. Faktisk forbrug er uverificeret, indtil måling er LIVE.",
+      "budget": "Budget",
+      "actual": "Faktisk forbrug"
+    },
+    "activity": {
+      "title": "Aktivitet",
+      "hint": "Operationel hændelseskatalog til overvågning. Live-tal vises ikke uden verificeret telemetri.",
+      "catalogSize": "Kataloghændelser",
+      "liveCountsUnverified": "Live hændelsestal er uverificerede."
     }
   }
 }

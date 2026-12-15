@@ -11080,6 +11080,49 @@
       "finance": "Finance",
       "licenses": "Licenses",
       "operations": "Operations overview"
+    },
+    "generatedAtLabel": "Last checked",
+    "refresh": "Refresh inventory",
+    "consolidationNote": "Control Center is the single Platform ops hub. Master engines opens here as the Engines tab.",
+    "telemetryGapsTitle": "Known telemetry gaps",
+    "tabs": {
+      "engines": "Engines",
+      "robots": "Robots & jobs",
+      "workflows": "Workflows",
+      "integrations": "Integrations",
+      "health": "Operational health",
+      "costs": "Usage & costs",
+      "permissions": "Permissions",
+      "activity": "Activity"
+    },
+    "workflows": {
+      "title": "Foundation workflows",
+      "hint": "F1–F5 lifecycle intents map to communication preparation only. Outbound send stays disarmed.",
+      "flow": "Flow",
+      "intent": "Intent",
+      "source": "Source",
+      "sendGate": "Send gate",
+      "sendDisarmed": "Disarmed"
+    },
+    "integrations": {
+      "title": "Integrations",
+      "hint": "Connect and adapter activation remain blocked until owner YES. No invented connection health."
+    },
+    "health": {
+      "title": "Operational health",
+      "hint": "Communication gates and known gaps. Unknown stays unknown — never false healthy."
+    },
+    "costs": {
+      "title": "Usage and costs",
+      "hint": "Budget versus actual spend stay separate. Actual spend is unverified until metering is LIVE.",
+      "budget": "Budget",
+      "actual": "Actual spend"
+    },
+    "activity": {
+      "title": "Activity",
+      "hint": "Operational event catalog for monitoring. Live counts are not shown without verified telemetry.",
+      "catalogSize": "Catalog events",
+      "liveCountsUnverified": "Live event counts are unverified."
     }
   }
 }

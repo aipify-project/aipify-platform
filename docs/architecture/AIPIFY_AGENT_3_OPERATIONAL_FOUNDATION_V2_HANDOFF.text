@@ -1,0 +1,34 @@
+AIPIFY_AGENT_3_OPERATIONAL_FOUNDATION_V2_HANDOFF
+Date: 2026-12-15 | Agent 3 (Platform Control Center & Communication)
+
+======================================================================
+PRODUCER / CONSUMER
+======================================================================
+Producer: Agent 3 Control Center + Communication
+Consumers: Agent 2 (compatibility matrix) · Platform operators · Presence/ops
+
+Schema/version:
+  MASTER_REGISTRY_CONTRACT_VERSION=1.0.0 (import only; Agent 2 owns)
+  CONTROL_CENTER_LIFECYCLE_INTENTS_VERSION=1.0.0
+  COMMERCIAL_JOURNEY_EVENTS_CONTRACT_ID=agent1.business_commercial.journey_events.v1
+
+Tenant binding: platform-admin read model only; no cross-tenant secrets/PII
+Idempotency: buildOperationalIdempotencyKey for ops alerts; F5 fixture verifies dedupe
+Risk/approval: Trust Action Level 4 prohibited; privileged pause/resume/cancel/replay disabled
+Failure semantics: fail-closed admission when robots off; unknown stays unknown; no send
+Evidence: contract fixtures + inventory API (#974) — not Production LIVE claim
+
+Exact dependencies:
+  @/lib/core/master-registry (sealed)
+  GET /api/platform/master-registry/inventory (#974)
+  lib/communication/operational-monitoring/*
+  lib/app-commerce/commercial-journey-events.ts (Agent 1)
+  Presence / Language Center / Email Studio routes (existing)
+
+Interface gaps (reported once):
+  live_job_history_unverified
+  budget_actual_spend_unverified
+  presence_ops_feed_aggregate_unverified
+  durable Connect SQL / robots remain PREPARED / OFF
+
+END

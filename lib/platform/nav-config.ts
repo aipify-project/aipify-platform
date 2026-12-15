@@ -871,7 +871,8 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
 
 export function getOperationsActiveNavId(pathname: string): OperationsNavId {
   if (pathname.startsWith("/platform/operations/platform-health")) return "platformHealth";
-  if (pathname.startsWith("/platform/operations/master-engines")) return "masterEngineInventory";
+  // Deep-link compatibility: master-engines redirects into Control Center engines tab.
+  if (pathname.startsWith("/platform/operations/master-engines")) return "controlCenter";
   return "playbooks";
 }
 

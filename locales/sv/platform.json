@@ -11077,6 +11077,49 @@
       "finance": "Ekonomi",
       "licenses": "Licenser",
       "operations": "Driftöversikt"
+    },
+    "generatedAtLabel": "Senast kontrollerad",
+    "refresh": "Uppdatera inventering",
+    "consolidationNote": "Kontrollcentret är den enda Platform-ops-hubben. Huvudmotorer öppnas här som fliken Motorer.",
+    "telemetryGapsTitle": "Kända telemetriluckor",
+    "tabs": {
+      "engines": "Motorer",
+      "robots": "Robotar och jobb",
+      "workflows": "Arbetsflöden",
+      "integrations": "Integrationer",
+      "health": "Operativ hälsa",
+      "costs": "Användning och kostnader",
+      "permissions": "Behörigheter",
+      "activity": "Aktivitet"
+    },
+    "workflows": {
+      "title": "Foundation-arbetsflöden",
+      "hint": "F1–F5 livscykelintent mappar endast till kommunikationsförberedelse. Utsändning förblir inaktiverad.",
+      "flow": "Flöde",
+      "intent": "Intent",
+      "source": "Källa",
+      "sendGate": "Sändningsgrind",
+      "sendDisarmed": "Inaktiverad"
+    },
+    "integrations": {
+      "title": "Integrationer",
+      "hint": "Connect- och adapteraktivering förblir blockerad tills ägar-YES. Ingen påhittad anslutningshälsa."
+    },
+    "health": {
+      "title": "Operativ hälsa",
+      "hint": "Kommunikationsgrindar och kända luckor. Okänt förblir okänt — aldrig falskt hälsosamt."
+    },
+    "costs": {
+      "title": "Användning och kostnader",
+      "hint": "Budget och faktisk förbrukning hålls åtskilda. Faktisk förbrukning är overifierad tills mätning är LIVE.",
+      "budget": "Budget",
+      "actual": "Faktisk förbrukning"
+    },
+    "activity": {
+      "title": "Aktivitet",
+      "hint": "Operativ händelsekatalog för övervakning. Live-antal visas inte utan verifierad telemetri.",
+      "catalogSize": "Kataloghändelser",
+      "liveCountsUnverified": "Live händelseantal är overifierade."
     }
   }
 }

@@ -11077,6 +11077,49 @@
       "finance": "Finanse",
       "licenses": "Licencje",
       "operations": "Przegląd operacji"
+    },
+    "generatedAtLabel": "Ostatnio sprawdzono",
+    "refresh": "Odśwież inventarz",
+    "consolidationNote": "Centrum sterowania to jeden hub ops Platform. Silniki główne otwierają się tu jako zakładka Silniki.",
+    "telemetryGapsTitle": "Znane luki telemetrii",
+    "tabs": {
+      "engines": "Silniki",
+      "robots": "Roboty i zadania",
+      "workflows": "Przepływy",
+      "integrations": "Integracje",
+      "health": "Zdrowie operacyjne",
+      "costs": "Użycie i koszty",
+      "permissions": "Uprawnienia",
+      "activity": "Aktywność"
+    },
+    "workflows": {
+      "title": "Przepływy Foundation",
+      "hint": "Intencje cyklu F1–F5 mapują tylko przygotowanie komunikacji. Wysyłka pozostaje rozbrojona.",
+      "flow": "Przepływ",
+      "intent": "Intencja",
+      "source": "Źródło",
+      "sendGate": "Brama wysyłki",
+      "sendDisarmed": "Rozbrojone"
+    },
+    "integrations": {
+      "title": "Integracje",
+      "hint": "Aktywacja Connect i adapterów zablokowana do YES właściciela. Bez wymyślonego zdrowia połączeń."
+    },
+    "health": {
+      "title": "Zdrowie operacyjne",
+      "hint": "Bramy komunikacji i znane luki. Nieznane pozostaje nieznane — nigdy fałszywe healthy."
+    },
+    "costs": {
+      "title": "Użycie i koszty",
+      "hint": "Budżet i rzeczywiste wydatki osobno. Rzeczywiste wydatki niezweryfikowane do LIVE pomiaru.",
+      "budget": "Budżet",
+      "actual": "Rzeczywiste wydatki"
+    },
+    "activity": {
+      "title": "Aktywność",
+      "hint": "Katalog zdarzeń operacyjnych. Live-liczniki bez zweryfikowanej telemetrii nie są pokazywane.",
+      "catalogSize": "Zdarzenia katalogu",
+      "liveCountsUnverified": "Live-liczniki zdarzeń są niezweryfikowane."
     }
   }
 }

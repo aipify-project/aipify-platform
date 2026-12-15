@@ -1,0 +1,116 @@
+/**
+ * Server-side Control Center bundle (Agent 3).
+ * Reuses #974 inventory projection + sealed orchestration/design contracts.
+ * Never invents job counts or healthy status without evidence.
+ */
+
+import {
+  DURABLE_ORCHESTRATION_BOUNDS,
+  getDurableOrchestrationRouting,
+  MASTER_ORCHESTRATION_DESIGN,
+  MASTER_REGISTRY_CONTRACT_VERSION,
+} from "@/lib/core/master-registry";
+import { buildMasterEngineInventoryViewModel } from "@/lib/platform/master-engine-inventory";
+import { OPERATIONAL_EVENT_CATALOG } from "@/lib/communication/operational-monitoring/events";
+import { SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED } from "@/lib/communication/shared-system-email-events";
+import { SUPPORT_GUEST_REPLY_CORE_APPLIED } from "@/lib/platform-portal/support-center/guest-reply-portal";
+import { SUPPORT_EMAIL_DELIVERY_LIVE } from "@/lib/platform-portal/support-center/email-notify-contract";
+import { SUPPORT_EMAIL_TRANSPORT_ENABLED } from "@/lib/support-intake/types";
+import {
+  FOUNDATION_LIFECYCLE_INTENTS,
+  assertLifecycleOutboundDisarmed,
+  listCommercialJourneyKindsForControlCenter,
+} from "./lifecycle-intents";
+import { PRIVILEGED_CONTROL_DESIGNS } from "./privileged-controls";
+import { CONTROL_CENTER_CONSOLIDATION } from "./routes";
+import { CONTROL_CENTER_TABS, type ControlCenterTab } from "./tabs";
+import {
+  buildPlatformControlCenterViewModel,
+} from "./view-model";
+
+export type EnterpriseControlCenterBundle = {
+  contractVersion: typeof MASTER_REGISTRY_CONTRACT_VERSION;
+  generatedAtIso: string;
+  consolidation: typeof CONTROL_CENTER_CONSOLIDATION;
+  tabs: readonly ControlCenterTab[];
+  inventory: ReturnType<typeof buildMasterEngineInventoryViewModel>;
+  communicationGates: ReturnType<typeof buildPlatformControlCenterViewModel>["communicationGates"];
+  robotHealth: ReturnType<typeof buildPlatformControlCenterViewModel>["robotHealth"];
+  orchestration: {
+    design: typeof MASTER_ORCHESTRATION_DESIGN;
+    bounds: typeof DURABLE_ORCHESTRATION_BOUNDS;
+    routing: ReturnType<typeof getDurableOrchestrationRouting>;
+    /** Measured spend unknown until metering LIVE — never invent. */
+    budgetActualVerified: false;
+    budgetUnits: null;
+    actualSpendUnits: null;
+  };
+  workflows: {
+    lifecycleIntents: typeof FOUNDATION_LIFECYCLE_INTENTS;
+    outboundDisarmed: ReturnType<typeof assertLifecycleOutboundDisarmed>;
+    commercialJourneyKinds: ReturnType<typeof listCommercialJourneyKindsForControlCenter>;
+  };
+  activity: {
+    /** Catalog of known event types — not live counts. */
+    operationalEventCatalogSize: number;
+    operationalEventKeys: readonly string[];
+    liveEventCountsVerified: false;
+  };
+  privilegedControls: typeof PRIVILEGED_CONTROL_DESIGNS;
+  quickLinks: ReturnType<typeof buildPlatformControlCenterViewModel>["quickLinks"];
+  opsHubLinks: ReturnType<typeof buildPlatformControlCenterViewModel>["opsHubLinks"];
+  secretsExposed: false;
+  crossTenantDataExposed: false;
+};
+
+export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBundle {
+  const base = buildPlatformControlCenterViewModel();
+  const inventory = buildMasterEngineInventoryViewModel();
+  return {
+    contractVersion: MASTER_REGISTRY_CONTRACT_VERSION,
+    generatedAtIso: new Date().toISOString(),
+    consolidation: CONTROL_CENTER_CONSOLIDATION,
+    tabs: CONTROL_CENTER_TABS,
+    inventory,
+    communicationGates: base.communicationGates,
+    robotHealth: base.robotHealth,
+    orchestration: {
+      design: MASTER_ORCHESTRATION_DESIGN,
+      bounds: DURABLE_ORCHESTRATION_BOUNDS,
+      routing: getDurableOrchestrationRouting(),
+      budgetActualVerified: false,
+      budgetUnits: null,
+      actualSpendUnits: null,
+    },
+    workflows: {
+      lifecycleIntents: FOUNDATION_LIFECYCLE_INTENTS,
+      outboundDisarmed: assertLifecycleOutboundDisarmed(),
+      commercialJourneyKinds: listCommercialJourneyKindsForControlCenter(),
+    },
+    activity: {
+      operationalEventCatalogSize: OPERATIONAL_EVENT_CATALOG.length,
+      operationalEventKeys: OPERATIONAL_EVENT_CATALOG.map((e) => e.key),
+      liveEventCountsVerified: false,
+    },
+    privilegedControls: PRIVILEGED_CONTROL_DESIGNS,
+    quickLinks: base.quickLinks,
+    opsHubLinks: base.opsHubLinks,
+    secretsExposed: false,
+    crossTenantDataExposed: false,
+  };
+}
+
+/** Honest gate snapshot for telemetry gap reporting. */
+export function listControlCenterTelemetryGaps(): readonly string[] {
+  const gaps: string[] = [];
+  if (!SUPPORT_EMAIL_TRANSPORT_ENABLED) gaps.push("support_email_transport_off");
+  if (!SUPPORT_EMAIL_DELIVERY_LIVE) gaps.push("support_email_delivery_not_live");
+  if (!SUPPORT_GUEST_REPLY_CORE_APPLIED) gaps.push("guest_reply_core_flag_off");
+  if (SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED === false) {
+    gaps.push("shared_provider_send_disarmed");
+  }
+  gaps.push("live_job_history_unverified");
+  gaps.push("budget_actual_spend_unverified");
+  gaps.push("presence_ops_feed_aggregate_unverified");
+  return gaps;
+}

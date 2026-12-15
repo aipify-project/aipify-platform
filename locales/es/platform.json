@@ -4527,6 +4527,49 @@
       "finance": "Finanzas",
       "licenses": "Licencias",
       "operations": "Resumen de operaciones"
+    },
+    "generatedAtLabel": "Última comprobación",
+    "refresh": "Actualizar inventario",
+    "consolidationNote": "El Centro de control es el único hub de ops de Platform. Motores principales se abre aquí como la pestaña Motores.",
+    "telemetryGapsTitle": "Brechas de telemetría conocidas",
+    "tabs": {
+      "engines": "Motores",
+      "robots": "Robots y trabajos",
+      "workflows": "Flujos",
+      "integrations": "Integraciones",
+      "health": "Salud operativa",
+      "costs": "Uso y costes",
+      "permissions": "Permisos",
+      "activity": "Actividad"
+    },
+    "workflows": {
+      "title": "Flujos Foundation",
+      "hint": "Las intenciones F1–F5 solo preparan comunicación. El envío permanece desarmado.",
+      "flow": "Flujo",
+      "intent": "Intención",
+      "source": "Fuente",
+      "sendGate": "Puerta de envío",
+      "sendDisarmed": "Desarmado"
+    },
+    "integrations": {
+      "title": "Integraciones",
+      "hint": "La activación de Connect y adaptadores sigue bloqueada hasta YES del propietario. Sin salud de conexión inventada."
+    },
+    "health": {
+      "title": "Salud operativa",
+      "hint": "Puertas de comunicación y brechas conocidas. Lo desconocido permanece desconocido — nunca healthy falso."
+    },
+    "costs": {
+      "title": "Uso y costes",
+      "hint": "Presupuesto y gasto real separados. El gasto real no está verificado hasta medición LIVE.",
+      "budget": "Presupuesto",
+      "actual": "Gasto real"
+    },
+    "activity": {
+      "title": "Actividad",
+      "hint": "Catálogo de eventos operativos. No se muestran conteos en vivo sin telemetría verificada.",
+      "catalogSize": "Eventos del catálogo",
+      "liveCountsUnverified": "Los conteos de eventos en vivo no están verificados."
     }
   }
 }
