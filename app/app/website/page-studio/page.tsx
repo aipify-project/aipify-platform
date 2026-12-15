@@ -49,8 +49,8 @@ export default async function WebsitePageStudioPage({ searchParams }: PageProps)
   try {
     const catalog = await loadAppSoftwareCatalog(catalogLocale);
     entitled =
-      catalog.activeProductKeys.includes("kompis_web") ||
-      catalog.activeProductKeys.includes("website_kompis");
+      catalog.activeProductKeys.has("kompis_web") ||
+      catalog.activeProductKeys.has("website_kompis");
   } catch {
     entitled = false;
   }

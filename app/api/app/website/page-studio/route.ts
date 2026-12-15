@@ -30,8 +30,8 @@ async function entitlementOk(locale: string): Promise<boolean> {
         : "en",
     );
     return (
-      catalog.activeProductKeys.includes("kompis_web") ||
-      catalog.activeProductKeys.includes("website_kompis")
+      catalog.activeProductKeys.has("kompis_web") ||
+      catalog.activeProductKeys.has("website_kompis")
     );
   } catch {
     return false;
