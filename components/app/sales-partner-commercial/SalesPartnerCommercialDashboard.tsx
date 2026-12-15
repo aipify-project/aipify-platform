@@ -18,6 +18,7 @@ import {
   type SalesPartnerDashboardTabId,
 } from "@/lib/sales-partner-commercial-product/dashboard-tabs";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import type { GrowWithAipifyModel } from "@/lib/sales-partner-commercial-product/grow-with-aipify";
 import { SalesPartnerDashboardTabNav } from "@/components/app/sales-partner-commercial/SalesPartnerDashboardTabNav";
 import { SalesPartnerRecruitmentOverviewCard } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentOverviewCard";
 import {
@@ -27,6 +28,7 @@ import {
 import { SalesPartnerSetupStatusSync } from "@/components/app/sales-partner-commercial/SalesPartnerSetupStatusSync";
 import { SalesPartnerDashboardActivityPanel } from "@/components/app/sales-partner-commercial/SalesPartnerDashboardActivityPanel";
 import { SalesPartnerDashboardResultsPanel } from "@/components/app/sales-partner-commercial/SalesPartnerDashboardResultsPanel";
+import { SalesPartnerGrowWithAipifyPanel } from "@/components/app/sales-partner-commercial/SalesPartnerGrowWithAipifyPanel";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -37,6 +39,7 @@ type Props = {
   pendingInvitationCount?: number | null;
   organizationId: string | null;
   initialTab?: SalesPartnerDashboardTabId;
+  growModel?: GrowWithAipifyModel | null;
 };
 
 function KpiIcon({ children }: { children: React.ReactNode }) {
@@ -65,6 +68,7 @@ export function SalesPartnerCommercialDashboard({
   activeSellerCount = null,
   pendingInvitationCount = null,
   initialTab = "overview",
+  growModel = null,
 }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -361,6 +365,9 @@ export function SalesPartnerCommercialDashboard({
               activeSellerCount={active}
               capacityUnavailable={countsUnavailable}
             />
+            {growModel ? (
+              <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
+            ) : null}
           </div>
         ) : null}
 

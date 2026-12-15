@@ -4,6 +4,7 @@ export { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplat
 export { SalesPartnerOnboardingPanel } from "./SalesPartnerOnboardingPanel";
 export { SalesPartnerProductAdminPanel } from "./SalesPartnerProductAdminPanel";
 export { SalesPartnerCommercialDashboard } from "./SalesPartnerCommercialDashboard";
+export { SalesPartnerGrowWithAipifyPanel } from "./SalesPartnerGrowWithAipifyPanel";
 export { SalesPartnerCommercialSurfacePanel } from "./SalesPartnerCommercialSurfacePanel";
 export { SalesPartnerCommercialMessagesPanel } from "./SalesPartnerCommercialMessagesPanel";
 export { SalesPartnerCommercialCommissionPanel } from "./SalesPartnerCommercialCommissionPanel";

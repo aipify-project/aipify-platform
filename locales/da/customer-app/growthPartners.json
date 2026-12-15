@@ -1619,6 +1619,46 @@
       "kompisLocalDraftBadge": "Lokalt kladdeforslag",
       "companyFallback": "Din virksomhed",
       "programFallback": "Sælgerprogram"
+    },
+    "grow": {
+      "slogan": "Aipify works for you.",
+      "titleOwner": "Voks med Aipify",
+      "titleSeller": "Øg salget med Aipify",
+      "leadOwner": "Afslut opsætning for moduler, du allerede ejer, og se klare opgraderinger, når de hjælper dit program.",
+      "leadSeller": "Fokuser på godkendte produkter, materiale og certificering — Aipify forbereder næste skridt; du bestemmer.",
+      "empty": "Ingen vækstforslag lige nu. Fortsæt med dit program.",
+      "comingSoon": "Kommer snart",
+      "actionOpen": "Åbn",
+      "actionLearnMore": "Læs mere",
+      "actionUpgrade": "Se opgraderingsmuligheder",
+      "kompisHint": "Spørg Kompis om hjælp, hvis du er i tvivl.",
+      "items": {
+        "completeRecruitmentTitle": "Finish your recruitment page",
+        "completeRecruitmentBenefit": "A clear public page helps the right sellers apply under your brand.",
+        "capacityTitle": "Seller capacity",
+        "capacityNearBenefit": "You are approaching your active seller limit. Upgrade only if you need more seats.",
+        "capacityFullBenefit": "All seller seats are in use. Upgrade when you are ready to invite more sellers.",
+        "capacityPriceHint": "Transparent plan pricing in the product catalog — no hidden fees.",
+        "kompisWebTitle": "Buddy Web for your website",
+        "kompisWebBenefit": "Add visitor answers from approved content. Start free with 150 answers — no card.",
+        "kompisWebPriceHint": "Free plan available; paid capacity is an explicit choice later.",
+        "kompisWebUpgradeTitle": "More Buddy Web capacity",
+        "kompisWebUpgradeBenefit": "You already have free Buddy Web. Upgrade when your site needs more monthly answers.",
+        "kompisWebUpgradePriceHint": "Standard and Pro remain optional upgrades — never auto-selected.",
+        "kompisBedriftTitle": "Buddy Business",
+        "kompisBedriftBenefit": "Support internal teams with approved business knowledge when you are ready.",
+        "designPackTitle": "Design Pack",
+        "designPackBenefit": "Approved design assets for seller materials when the pack is available for purchase.",
+        "designPackComingSoonBenefit": "Design Pack is planned. It is not offered for purchase here yet.",
+        "bookingTitle": "Booking and Connect",
+        "bookingBenefit": "Offer scheduling when Booking and Connect are licensed for your workspace.",
+        "sellerProductsTitle": "Your sales products",
+        "sellerProductsBenefit": "Share approved product links with attribution intact.",
+        "sellerMaterialsTitle": "Sales materials",
+        "sellerMaterialsBenefit": "Use company-approved copy and assets — never invent claims.",
+        "sellerAcademyTitle": "Academy and certification",
+        "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
+      }
     }
   }
 }
