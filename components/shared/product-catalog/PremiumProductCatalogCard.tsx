@@ -143,6 +143,7 @@ export function PremiumProductCatalogCard({
     <article
       className="flex h-full flex-col overflow-hidden rounded-2xl border border-[color:var(--aipify-border)] bg-white shadow-sm"
       data-catalog-mode={mode}
+      data-product-store-card-family="commercial-v2"
       data-product-key={product.productKey}
       data-variant-key={variant?.variantKey ?? ""}
       data-billing-interval={interval}

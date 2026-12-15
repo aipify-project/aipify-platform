@@ -1405,7 +1405,14 @@
       "colCommission": "Provision",
       "colLink": "Link",
       "linkUnavailable": "Certificering eller offentliggørelse kræves, før et salgbart link er tilgængeligt.",
-      "valueUnavailable": "Ikke konfigureret"
+      "valueUnavailable": "Ikke konfigureret",
+      "viewLabel": "Produktvisning",
+      "viewCard": "Kort",
+      "viewList": "Liste",
+      "openDetails": "Åbn detaljer",
+      "copied": "Kopieret",
+      "sellerBadge": "Sælger",
+      "kompisHint": "Spørg Kompis om hjælp, hvis du er usikker på, hvilket produkt du skal sælge."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner er midlertidigt utilgængelig",

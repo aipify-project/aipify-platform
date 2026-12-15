@@ -1405,7 +1405,14 @@
       "colCommission": "Provision",
       "colLink": "Länk",
       "linkUnavailable": "Certifiering eller publicering krävs innan en säljbar länk finns.",
-      "valueUnavailable": "Inte konfigurerad"
+      "valueUnavailable": "Inte konfigurerad",
+      "viewLabel": "Produktvy",
+      "viewCard": "Kort",
+      "viewList": "Lista",
+      "openDetails": "Öppna detaljer",
+      "copied": "Kopierat",
+      "sellerBadge": "Säljare",
+      "kompisHint": "Fråga Kompis om hjälp om du är osäker på vilken produkt du ska sälja."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner är tillfälligt otillgänglig",

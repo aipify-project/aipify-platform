@@ -11,8 +11,8 @@ import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
 import { AIPIFY_PRODUCT_ICONS, resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
 
-const actionClass = `inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-center text-sm font-semibold ${AppPremiumShell.focusRing}`;
-const primaryClass = `${actionClass} bg-[var(--app-primary)] text-white`;
+const actionClass = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold ${AppPremiumShell.focusRing}`;
+const primaryClass = `${actionClass} bg-[var(--app-primary)] text-white hover:opacity-95`;
 const secondaryClass = `${actionClass} border border-[var(--app-border)] bg-[var(--app-card)] text-[var(--app-text)] hover:bg-[var(--app-soft-surface)]`;
 
 type Props = {
@@ -27,6 +27,11 @@ type Props = {
   pricingHref: string;
 };
 
+/**
+ * Premium Enterprise APP Product Store card.
+ * Shared commercial-v2 family with seller CommercialProductCard — lilac/white,
+ * prominent price, aligned CTAs, Lucide/Aipify icons. Fail-closed purchase CTAs.
+ */
 export function AppProductStoreCard({
   product, title, description, benefits, labels, locale, interval, detailsHref, pricingHref,
 }: Props) {
@@ -44,50 +49,63 @@ export function AppProductStoreCard({
   const showPlans = product.prices.length > 1 || Boolean(product.plans?.length);
 
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-card)] shadow-sm"
-      data-product-store-card="global-v1">
-      <ProductStoreMedia product={product} className="aspect-video max-h-44" />
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+    <article
+      className="flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] shadow-sm"
+      data-product-store-card="global-v1"
+      data-product-store-card-family="commercial-v2"
+      data-commercial-product-card="customer-v2"
+    >
+      <ProductStoreMedia product={product} className="aspect-video max-h-44 bg-gradient-to-br from-[#F6F7FF] via-[#F0EAFE] to-white" />
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <AipifyIconTile icon={icon} size={20} variant="compact" />
           <div className="min-w-0 space-y-1">
-            <h2 className="break-words text-base font-semibold text-[var(--app-text)]">
+            <h2 className="break-words text-base font-semibold tracking-tight text-[var(--app-text)]">
               <Link href={detailsHref} className={`hover:underline ${AppPremiumShell.focusRing}`}>{title}</Link>
             </h2>
             <AipifyStatusBadge {...catalogProductStatus(product, labels)} />
           </div>
         </div>
-        {description ? <p className="mt-3 text-sm leading-relaxed text-[var(--app-text-muted)]">{description}</p> : null}
+        {description ? (
+          <p className="text-sm leading-relaxed text-[var(--app-text-muted)] line-clamp-2">{description}</p>
+        ) : null}
         {benefits.length > 0 ? (
-          <ul className="mt-3 space-y-2">
+          <ul className="space-y-2">
             {[...new Set(benefits)].slice(0, 3).map((benefit) => (
               <li key={benefit} className="flex items-start gap-2 text-sm text-[var(--app-text-muted)]">
-                <AipifyIcon icon={AIPIFY_APP_ICONS["action.select"]} tone="success" size={16} className="mt-0.5" />
+                <AipifyIcon icon={AIPIFY_APP_ICONS["action.select"]} tone="success" size={16} className="mt-0.5 shrink-0" />
                 <span className="min-w-0 break-words">{benefit}</span>
               </li>
             ))}
           </ul>
         ) : null}
         {product.dependsOnProductKeys.length > 0 ? (
-          <p className="mt-3 text-xs text-[var(--app-text-muted)]">
+          <p className="text-xs text-[var(--app-text-muted)]">
             {labels.requiresProduct}: {product.dependsOnProductKeys.map((key) => resolveDependencyProductLabel(key, labels)).join(", ")}
           </p>
         ) : null}
-        <div className="mt-auto space-y-3 pt-4">
-          {lifetime ? <p className="text-sm font-medium">{labels.stateLifetime}</p> :
-            displayedPrice && priceText ? (
-              <div className="break-words">
-                <p className="text-lg font-semibold tabular-nums">
-                  {multiPrice ? `${labels.priceFrom} ${priceText}` : priceText}
-                </p>
-                <p className="text-xs text-[var(--app-text-muted)]">
-                  {catalogIntervalLabel(displayedPrice.interval, labels)}
-                  {displayedPrice.tax === "exclusive" ? ` · ${labels.taxExclusive}` : displayedPrice.tax === "inclusive" ? ` · ${labels.taxInclusive}` : ""}
-                </p>
-              </div>
-            ) : (
-              <p className="text-sm text-[var(--app-text-muted)]">{showPlans ? labels.pricingHeading : labels.priceUnavailable}</p>
-            )}
+        <div className="mt-auto space-y-3 pt-2">
+          {lifetime ? (
+            <p className="text-sm font-medium">{labels.stateLifetime}</p>
+          ) : displayedPrice && priceText ? (
+            <div className="break-words">
+              <p className="text-xl font-semibold tabular-nums text-[var(--app-text)]">
+                {multiPrice ? `${labels.priceFrom} ${priceText}` : priceText}
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--app-text-muted)]">
+                {catalogIntervalLabel(displayedPrice.interval, labels)}
+                {displayedPrice.tax === "exclusive"
+                  ? ` · ${labels.taxExclusive}`
+                  : displayedPrice.tax === "inclusive"
+                    ? ` · ${labels.taxInclusive}`
+                    : ""}
+              </p>
+            </div>
+          ) : (
+            <p className="text-sm text-[var(--app-text-muted)]">
+              {showPlans ? labels.pricingHeading : labels.priceUnavailable}
+            </p>
+          )}
           {product.openHref ? (
             <Link href={product.openHref} className={primaryClass}>
               <AipifyIcon icon={AIPIFY_APP_ICONS["action.manage"]} size={16} />
