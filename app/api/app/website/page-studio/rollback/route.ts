@@ -58,7 +58,6 @@ export async function POST(request: Request) {
       confirmation: body.confirmation === true,
       idempotencyKey:
         typeof body.idempotencyKey === "string" ? body.idempotencyKey : undefined,
-      ownerYesArmed: false,
     });
 
     if (!result.ok) {

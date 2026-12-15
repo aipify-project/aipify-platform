@@ -128,3 +128,9 @@ export {
   attachWebsitePageMedia,
   removeWebsitePageMedia,
 } from "./media-attach";
+
+export {
+  PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED,
+  PAGE_STUDIO_LIVE_PUBLICATION_YES_TOKEN,
+  isPageStudioLivePublicationArmed,
+} from "./live-publication-arm";

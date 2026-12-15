@@ -22,8 +22,14 @@ export type PageStudioEntitlementSnapshot = {
 
 const CAPABILITY_PRODUCTS: Record<PageStudioCapabilityId, readonly string[]> = {
   page_studio: ["kompis_web", "website_kompis"],
-  booking_embed: ["appointment_booking", "booking", "kompis_web", "website_kompis"],
-  rental_booking: ["appointment_booking", "booking", "rental"],
+  booking_embed: [
+    "aipify_booking",
+    "appointment_booking",
+    "booking",
+    "kompis_web",
+    "website_kompis",
+  ],
+  rental_booking: ["aipify_rental", "rental", "appointment_booking", "booking"],
   commerce_products: ["commerce", "app_commerce", "kompis_web"],
   commerce_checkout: ["commerce", "app_commerce"],
   connect_integrations: ["aipify_connect", "connect"],

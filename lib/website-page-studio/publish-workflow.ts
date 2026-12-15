@@ -19,6 +19,7 @@ import {
 } from "@/lib/website-cms/publish";
 import { rollbackWebsiteVersion } from "@/lib/website-cms/rollback";
 import { WEBSITE_PAGE_LIVE_PUBLICATION_ARMED } from "./lifecycle";
+import { isPageStudioLivePublicationArmed } from "./live-publication-arm";
 
 export type PageStudioCandidatePrepareResult =
   | {
@@ -99,8 +100,6 @@ export async function executePageStudioLivePublish(input: {
   internalReason: string;
   confirmation: boolean;
   idempotencyKey?: string;
-  /** Explicit owner YES arm for Production — separate from customer confirmation. */
-  ownerYesArmed?: boolean;
 }): Promise<PageStudioLiveGateResult> {
   if (!input.confirmation) {
     return {
@@ -116,7 +115,10 @@ export async function executePageStudioLivePublish(input: {
       livePublicationArmed: false,
     };
   }
-  if (!WEBSITE_PAGE_LIVE_PUBLICATION_ARMED && input.ownerYesArmed !== true) {
+  if (
+    !WEBSITE_PAGE_LIVE_PUBLICATION_ARMED &&
+    !isPageStudioLivePublicationArmed()
+  ) {
     return {
       ok: false,
       errorCode: "live_publication_yes_gated",
@@ -162,7 +164,6 @@ export async function executePageStudioLiveRollback(input: {
   internalReason: string;
   confirmation: boolean;
   idempotencyKey?: string;
-  ownerYesArmed?: boolean;
 }): Promise<PageStudioLiveGateResult> {
   if (!input.confirmation) {
     return {
@@ -185,7 +186,10 @@ export async function executePageStudioLiveRollback(input: {
       livePublicationArmed: false,
     };
   }
-  if (!WEBSITE_PAGE_LIVE_PUBLICATION_ARMED && input.ownerYesArmed !== true) {
+  if (
+    !WEBSITE_PAGE_LIVE_PUBLICATION_ARMED &&
+    !isPageStudioLivePublicationArmed()
+  ) {
     return {
       ok: false,
       errorCode: "live_publication_yes_gated",

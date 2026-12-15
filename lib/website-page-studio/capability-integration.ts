@@ -8,6 +8,14 @@ import {
   buildBookingWebsiteEmbedHandoff,
   validateBookingPageStudioInterop,
 } from "@/lib/appointment-booking-engine/v2/website-embed-handoff";
+import {
+  AIPIFY_BOOKING_PRODUCT_KEY,
+  AIPIFY_RENTAL_PRODUCT_KEY,
+} from "@/lib/aipify-booking-rental/types";
+import {
+  pageStudioBlocksForProduct,
+  resolvePageStudioMount,
+} from "@/lib/aipify-booking-rental/page-studio";
 import type { WebsitePageDocument } from "./types";
 import {
   isPageStudioCapabilityActive,
@@ -22,11 +30,16 @@ export type PageStudioCapabilityLinks = {
   checkoutPath: string | null;
   connectPath: string | null;
   bookingLiveEmbedArmed: false;
+  /** A5 Page Studio mount paths when entitled — never invent LIVE widgets. */
+  bookingMountPath: string | null;
+  rentalMountPath: string | null;
 };
 
 export function resolvePageStudioCapabilityLinks(input: {
   organizationId: string;
   entitlements: PageStudioEntitlementSnapshot;
+  installationId?: string | null;
+  locale?: string;
   overrides?: Partial<PageStudioCapabilityLinks>;
 }): PageStudioCapabilityLinks {
   const bookingOk = isPageStudioCapabilityActive(input.entitlements, "booking_embed");
@@ -42,13 +55,44 @@ export function resolvePageStudioCapabilityLinks(input: {
       })
     : null;
 
+  const installationId = input.installationId?.trim() || "";
+  const locale = input.locale?.trim() || "en";
+  const bookingMount =
+    bookingOk && installationId
+      ? resolvePageStudioMount({
+          kind: "aipify_booking_widget",
+          organizationId: input.organizationId,
+          installationId,
+          locale,
+          entitlementActive: input.entitlements.activeProductKeys.includes(
+            AIPIFY_BOOKING_PRODUCT_KEY,
+          ),
+        })
+      : null;
+  const rentalMount =
+    rentalOk && installationId
+      ? resolvePageStudioMount({
+          kind: "aipify_rental_inquiry",
+          organizationId: input.organizationId,
+          installationId,
+          locale,
+          entitlementActive: input.entitlements.activeProductKeys.includes(
+            AIPIFY_RENTAL_PRODUCT_KEY,
+          ),
+        })
+      : null;
+
+  // Ensure A5 block catalogs remain discoverable for entitled products.
+  void pageStudioBlocksForProduct(AIPIFY_BOOKING_PRODUCT_KEY);
+  void pageStudioBlocksForProduct(AIPIFY_RENTAL_PRODUCT_KEY);
+
   return {
     bookingPath:
       bookingHandoff?.ok === true ? bookingHandoff.handoff.embed.bookingPath : null,
     rentalPath: rentalOk
       ? input.overrides?.rentalPath?.startsWith("/")
         ? input.overrides.rentalPath
-        : "/app/appointments?mode=rental"
+        : "/app/rental"
       : null,
     productPath: productsOk
       ? input.overrides?.productPath?.startsWith("/")
@@ -66,6 +110,8 @@ export function resolvePageStudioCapabilityLinks(input: {
         : "/app/integration-engine"
       : null,
     bookingLiveEmbedArmed: false,
+    bookingMountPath: bookingMount?.ok === true ? bookingMount.mountPath : null,
+    rentalMountPath: rentalMount?.ok === true ? rentalMount.mountPath : null,
   };
 }
 
