@@ -17,10 +17,10 @@ import {
   previewA5MasterRegistryContributions,
 } from "./index";
 
-test("contract version matches sealed master registry 1.0.0", () => {
+test("contract version matches sealed master registry", () => {
   const vm = buildMasterEngineInventoryViewModel();
   assert.equal(vm.contractVersion, MASTER_REGISTRY_CONTRACT_VERSION);
-  assert.equal(vm.contractVersion, "1.0.0");
+  assert.equal(vm.contractVersion, "1.1.0");
   assert.equal(vm.secretsExposed, false);
   assert.equal(vm.crossTenantDataExposed, false);
   assert.equal(vm.robotsActivated, false);
