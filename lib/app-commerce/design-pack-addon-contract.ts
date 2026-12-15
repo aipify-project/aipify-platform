@@ -20,6 +20,11 @@ export const DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT = {
   approvedPriceNote: DESIGN_PACK_PRODUCT.approvedPriceNote,
   priceApproved: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.pricePolicyApproved,
   siteScope: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.siteScope,
+  /**
+   * Owner LIVE manifest Price ID (mapping reference only).
+   * Must retrieve type=one_time before bind; stripeBindAllowed remains false.
+   */
+  ownerManifestStripePriceId: "price_1UkRu5JYPkrdM68VKnLrnxNj" as const,
   stripeBindAllowed: false,
   purchaseCtaAllowed: false,
   entitlementKey: DESIGN_PACK_PRODUCT_KEY,
