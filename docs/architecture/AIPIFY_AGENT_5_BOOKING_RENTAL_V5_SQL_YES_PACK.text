@@ -1,0 +1,64 @@
+AIPIFY AGENT 5 — BOOKING / RENTAL V5 SQL YES PACK (STAMP)
+Date: 2026-12-15
+Status: PREPARED — NOT REQUESTING APPLY IN THIS PR
+Preserves: V4 SQL package unchanged (PR #990 / OF V2 candidate)
+Environment: Production Core only after exact owner YES token
+No Stripe / purchase / outbound / Connect robot activation in this pack
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+
+Stamp the same additive Booking V2 overlap-safety schema required for
+durable reservation locks shared by Booking + Rental object-capacity engine.
+V5 product orchestration reuses this candidate — does not replace it.
+
+════════════════════════════════════════════════════════════════════════
+FORWARD
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+Verified bytes on V5 branch: 2026-12-15 (unchanged from V4 / OF V2)
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+Verified bytes on V5 branch: 2026-12-15 (unchanged from V4 / OF V2)
+
+════════════════════════════════════════════════════════════════════════
+AFFECTED SCHEMAS
+════════════════════════════════════════════════════════════════════════
+
+- public.booking_v2_reservations (additive)
+- Overlap helper RPC (additive)
+- RLS enabled; revoke from public/anon/authenticated
+- Does not mutate apt610 phase tables
+- BOOKING_DURABLE_SAFETY_VERIFIED stays false until apply + verify evidence
+- Does not grant Booking or Rental product entitlements
+- Does not create Stripe objects or enable checkout
+
+════════════════════════════════════════════════════════════════════════
+VERIFY (AFTER FUTURE YES APPLY)
+════════════════════════════════════════════════════════════════════════
+
+1. Concurrent holds cannot double-book staff buffered ranges
+2. Unique (tenant_id, idempotency_key)
+3. RLS/grants present
+4. Cross-product shared canonical collision still enforced in app engine
+5. V5 fixture runtime still passes; Production smoke separate YES
+6. No customer-facing OPERATIONAL claim without entitlement + smoke
+
+════════════════════════════════════════════════════════════════════════
+PROPOSED YES TOKEN (OWNER FILLS / CONFIRMS)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V5_OVERLAP_SAFETY_SQL_<OWNER>
+(Equivalent scope to V4 token; same candidate bytes.)
+
+GitHub commit SHA + direct file links: filled after this PR merges to main.
+
+END.
