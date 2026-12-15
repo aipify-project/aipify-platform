@@ -9,6 +9,10 @@ Also covers remaining independent scope from AIPIFY_AGENT_1_SALES_PARTNER_COMPLE
 STATUS FLAGS (SEPARATE)
 ------------------------------------------------------------------------
 CODE_COMPLETE=true (independent presentation + readiness matrix + fail-closed gates)
+COMMIT_SHA=5e6f738ef
+BRANCH_PUSHED=true (origin/agent1/product-store-stripe-entitlement-e2e-v2)
+PR_CREATE=blocked_gh_auth (token invalid — open compare URL in Safari)
+COMPARE_URL=https://github.com/aipify-project/aipify-platform/compare/main...agent1/product-store-stripe-entitlement-e2e-v2?expand=1
 MERGED=false (pending PR green)
 DEPLOYMENT=false
 STRIPE_PRICE_IDS_VERIFIED=false
