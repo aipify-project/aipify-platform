@@ -13,14 +13,18 @@ import {
  * Academy certifications are LIVE in Sales Partner / APP but not yet a MasterEngineId.
  * Report the exact type gap; continue PCC inventory without blocking.
  */
+/**
+ * Historical A5 gap report — Agent 2 sealed `academy.certifications` in V2 (1.1.0).
+ * Kept as non-blocking documentation; descriptors empty (already in sealed registry).
+ */
 export const A5_ACADEMY_CONTRACT_GAP_PROPOSAL: MasterRegistryContributionProposal = {
   proposedByAgent: "A5",
   rationale:
-    "Sales Partner Academy (Web / Bedrift / Voice) exam and certificate engine is production-scoped under partners + APP but absent from MasterEngineId union. Register as MODULE for Platform Control Center inventory completeness.",
+    "Sales Partner Academy gap reported in PKG-M1; sealed by Agent 2 Operational Foundation V2 as academy.certifications MODULE.",
   descriptors: [],
   contractGap: {
     exactProposedChange:
-      "Extend MasterEngineId with \"academy.certifications\". Add MODULE descriptor: ownerLayer partners|app, sourcePaths [\"lib/sales-partner-academy/\", \"app/app/sales-partner/academy/\", \"app/partners/\"], dependencies [\"skills.skillos\", \"billing.stripe\", \"trust.action\"], capabilities [\"none\"], maxAutonomousRiskLevel 0, catalogReadiness \"enabled\", runtimeEvidence \"partial\" (Web LIVE; Bedrift/Sales Partner gated; Voice unpublished), healthClassDefault \"unknown\", costClass \"low\". Do not claim healthy until runtimeEvidence verified.",
+      "RESOLVED in Master Registry 1.1.0: academy.certifications MODULE sealed (partners layer). No further MasterEngineId expansion required for this gap. Do not claim healthy until runtimeEvidence verified across Web/Bedrift/Voice.",
     blocking: false,
   },
 };

@@ -14,8 +14,8 @@ import {
 } from "@/lib/core/master-registry";
 
 /**
- * Proposed future engine IDs for Agent 1 commercial domain.
- * Blocked until Agent 2 expands MasterEngineId — reported via contractGap.
+ * Agent 1 commercial engine IDs — sealed by Agent 2 in Master Registry 1.1.0.
+ * Kept for consumer docs; contractGap below records resolution.
  */
 export const AGENT1_PROPOSED_ENGINE_IDS = [
   "commercial.packages",
@@ -95,10 +95,8 @@ export function buildAgent1MasterRegistryContributionProposal(): MasterRegistryC
     contractGap: {
       blocking: false,
       exactProposedChange:
-        "Expand MasterEngineId (and MASTER_ENGINE_DESCRIPTORS) with Agent 1 commercial engines: " +
-        "commercial.packages, product.catalog, sales_partner.commercial, global.checkout. " +
-        "Dependencies should reference billing.stripe, commerce.cic, attribution.tracking, trust.action, master.structure. " +
-        `Contract version remains ${MASTER_REGISTRY_CONTRACT_VERSION} until Agent 2 seals the type expansion.`,
+        `RESOLVED in Master Registry ${MASTER_REGISTRY_CONTRACT_VERSION}: sealed commercial.packages, ` +
+        "product.catalog, sales_partner.commercial, global.checkout. Enrichment evidence below remains preview-only.",
     },
   };
 }

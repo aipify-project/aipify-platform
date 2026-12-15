@@ -1,0 +1,111 @@
+AIPIFY AGENT 2 — OPERATIONAL FOUNDATION V2 RESULT
+Date: 2026-12-15
+Owner lane: Agent 2 (Master Registry / Orchestration / Kompis execution)
+Repository: aipify-project/aipify-platform
+Branch: agent/operational-foundation-v2-orchestration-kompis-20261215
+Baseline: origin/main after #970 squash (feat orchestration foundation + ownership map)
+Contract: MASTER_REGISTRY_CONTRACT_VERSION = 1.1.0 (compatible with 1.0.0 readers)
+
+================================================================================
+STATUS SEPARATION
+================================================================================
+CODE_COMPLETE: YES (this package; targeted tests green)
+MERGED: NO (pending PR merge)
+DEPLOYMENT: NO (not claimed)
+RUNTIME_EVIDENCE: NO LIVE robot / durable queue / Stripe / outbound
+  - Fixture/sandbox F1–F5: contract pass only
+  - productionPass: always false in consolidated matrix
+Preview deployments must NEVER be called LIVE.
+
+================================================================================
+START GATE / INTERFACE GAP (reported once)
+================================================================================
+- #970 Agent 2 orchestration foundation: MERGED (059386284)
+- #973 Agent 3 communication.ops M0 handoff: OPEN / CONFLICTING at start
+  → A3 owns reconcile; Agent 2 continued independent V2 phases (no wait loop)
+- #971 / #972 / #974 / #975 / #976: already on main; consumed for reconcile
+
+================================================================================
+A. REGISTRY RECONCILE (sealed merges)
+================================================================================
+- commerce.cic → version 1.0.1 (+ #972 evidence / authorize-status notes)
+- billing.stripe / attribution / page.studio.sales_partner → #971 evidence enrichment
+- Sealed Agent 1 four IDs as MODULE:
+  commercial.packages · product.catalog · sales_partner.commercial · global.checkout
+- Sealed Agent 5 academy.certifications MODULE (partners layer)
+- Added MASTER_ENGINE_KINDS CAPABILITY (classification support; unused rows OK)
+- Compatible version helper: isCompatibleMasterRegistryContractVersion()
+- A1/A5 gap proposals marked RESOLVED (non-blocking docs)
+
+================================================================================
+B. DISARMED ORCHESTRATION
+================================================================================
+Files:
+  lib/core/master-registry/orchestration-adapters.ts
+  lib/core/master-registry/orchestration-runtime.ts
+Canonical routing (unchanged topology):
+  physicalQueue = companion_claim_lease_retry
+  Connect jobs SQL = PREPARED_ONLY (docs/platform/sql-candidates/aipify_connect_core_contracts_v1.sql)
+  thirdQueueForbidden = true
+  workerActivationAllowed = false
+  cronActivationAllowed = false
+Adapters: enqueue/admission, claim/lease, fencing, idempotency, backoff, cancel,
+dead-letter/replay, deadlines, budget — fixture memory adapter durable=false always.
+Default runtime robotsDisarmed=true; fail closed without entitlement/approval/budget/persistence.
+No idle model calls; no busy loops; billing jobs remain read-only at contract layer.
+
+================================================================================
+C. KOMPIS BEDRIFT CAPABILITY / ACTION BRIDGE
+================================================================================
+File: lib/core/master-registry/kompis-capability-bridge.ts
+- Allowlisted typed domain calls only
+- Tenant / role / entitlement / Trust Action / Vacation Mode / budget / audit
+- Proposal separated from execution (executionAllowed always false in V2)
+- No arbitrary tool/DB, no external send, no frozen public-chain edits
+- Knowledge refresh requires approvedKnowledgeSourceId (BDE pipeline)
+
+================================================================================
+D. CROSS-DOMAIN CONTRACTS + F1–F5
+================================================================================
+Files:
+  lib/core/master-registry/cross-domain-contracts.ts
+  lib/core/master-registry/cross-domain-fixtures.ts
+F1 website propose chain · F2 booking propose · F3 connect+knowledge · F4 entitlement read ·
+F5 job/lease/DLQ + alert intent
+A3 metrics: actual | estimated | unknown via buildOperationalMetric()
+Compatibility matrix: sandboxPass per flow; productionPass always false
+
+================================================================================
+ACTIVATION SEQUENCE (cannot run LIVE until)
+================================================================================
+1. Merge this V2 PR
+2. Domains consume 1.1.0 exports
+3. Owner YES: Connect durable SQL candidate
+4. Apply SQL + claim/complete/dead-letter RPCs; evidence before persistence flag
+5. Separate YES: CONNECT_ROBOTS_ACTIVATED
+6. Separate YES: Stripe LIVE / outbound send / external credentials
+7. Control Center consumes truthful metrics (A3)
+
+Cannot run until: durable SQL applied, robots YES, credentials YES, outbound YES (A3).
+Wix case 3000519850: no billing bypass.
+SQL apply / Stripe / robots: NOT performed in this package.
+
+================================================================================
+TESTS (targeted)
+================================================================================
+npx tsx --test \
+  lib/core/master-registry/*.contract.test.ts \
+  lib/platform/master-engine-inventory/master-engine-inventory.test.ts \
+  lib/commerce-integration-center/master-registry-bridge.test.ts \
+  lib/app-commerce/master-registry-orchestration.test.ts \
+  lib/app-commerce/operational-foundation-v2.fixture.test.ts
+Result: 26 pass / 0 fail (contract/fixture only)
+
+================================================================================
+PROTECTED — NOT DONE
+================================================================================
+No SQL apply · no Stripe changes · no outbound send · no credential activation ·
+no worker/cron activation · no Production writes · no customer activation ·
+Website Kompis public chain untouched.
+
+END OF RESULT.

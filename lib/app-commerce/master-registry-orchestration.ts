@@ -7,6 +7,7 @@
 import {
   MASTER_ORCHESTRATION_DESIGN,
   MASTER_REGISTRY_CONTRACT_VERSION,
+  isCompatibleMasterRegistryContractVersion,
   buildMasterJobMetadata,
   gateMasterActionRequest,
   gateMasterJobExecution,
@@ -37,8 +38,10 @@ export function assertAgent1MasterRegistryContract(): {
   workerActivationInM0: false;
   thirdQueueForbidden: true;
 } {
-  if (MASTER_REGISTRY_CONTRACT_VERSION !== "1.0.0") {
-    throw new Error("Agent 1 requires MASTER_REGISTRY_CONTRACT_VERSION 1.0.0");
+  if (!isCompatibleMasterRegistryContractVersion(MASTER_REGISTRY_CONTRACT_VERSION)) {
+    throw new Error(
+      `Agent 1 requires compatible MASTER_REGISTRY_CONTRACT_VERSION (got ${MASTER_REGISTRY_CONTRACT_VERSION})`,
+    );
   }
   if (MASTER_ORCHESTRATION_DESIGN.workerActivationInM0 !== false) {
     throw new Error("Agent 1 must not activate workers while M0 design forbids it");
