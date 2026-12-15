@@ -43,6 +43,7 @@ assert.equal(sharedGate!.armed, false);
 
 assert.ok(vm.quickLinks.some((l) => l.href === "/platform/language-center"));
 assert.ok(vm.quickLinks.some((l) => l.href === "/platform/communications/email-studio"));
+assert.ok(vm.quickLinks.some((l) => l.href === "/platform/actions"));
 assert.ok(vm.opsHubLinks.some((l) => l.href === "/platform/billing"));
 assert.ok(vm.opsHubLinks.some((l) => l.href === "/platform/licenses"));
 

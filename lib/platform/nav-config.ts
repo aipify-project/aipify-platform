@@ -763,8 +763,9 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   ) {
     return "publishAndVerify";
   }
+  // Deep-link compatibility: master-engines redirects into Control Center engines tab.
   if (pathname.startsWith("/platform/operations/master-engines")) {
-    return "masterEngineInventory";
+    return "controlCenter";
   }
   if (
     pathname.startsWith("/platform/operations/overview") ||
@@ -871,6 +872,7 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
 
 export function getOperationsActiveNavId(pathname: string): OperationsNavId {
   if (pathname.startsWith("/platform/operations/platform-health")) return "platformHealth";
+  // Drift hub child id remains masterEngineInventory; main sidebar uses controlCenter.
   if (pathname.startsWith("/platform/operations/master-engines")) return "masterEngineInventory";
   return "playbooks";
 }

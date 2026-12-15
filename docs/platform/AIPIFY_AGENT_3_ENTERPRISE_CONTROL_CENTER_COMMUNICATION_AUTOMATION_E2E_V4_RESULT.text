@@ -1,0 +1,142 @@
+AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_AUTOMATION_E2E_V4_RESULT
+Owner: Aipify Group AS | Agent 3 | 2026-12-15
+Branch: agent/agent3-operational-foundation-v2
+PR: https://github.com/aipify-project/aipify-platform/pull/981
+Source: AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_AUTOMATION_E2E_V4.text
+        (+ six embedded historical appendices — mandatory minimum)
+
+==============================================================================
+01 LANE STATUS (unknown ≠ true)
+==============================================================================
+CODE_COMPLETE: true (ordinary development for remaining independent scope)
+MERGED: false (#981 open at report time)
+DEPLOYMENT: unknown
+RUNTIME_EVIDENCE: fixture PASS (non-production); Production browser OWNER_QA false
+TRANSPORT_CONFIGURED: false (not mutated by A3)
+TRANSPORT_ACTIVATED: false
+DELIVERY_VERIFIED: false
+OWNER_QA: false (VISUAL_QA_BLOCKED — authenticated session not supplied)
+OVERALL_COMPLETE: false
+
+YES pack: docs/platform/AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_AUTOMATION_E2E_V4_YES_PACK.text
+
+==============================================================================
+02 TRACEABILITY — V4 HEADER + SIX APPENDICES
+==============================================================================
+
+--- §04 Control Center ---
+IMPLEMENTED: Canonical /platform/control-center; master-engines redirect; inventory API;
+  engines search/filter/evidence freshness; Action Center link; workflows + domain automation;
+  operational telemetry services/robots/costs (honest unverified); rate-control metadata;
+  privileged controls disabled.
+REUSED: master-registry, Presence/ops links, F1–F5 lifecycle intents, F5 fixture.
+BLOCKED: live job counts, metered spend, privileged robot execution, owner alerts YES.
+
+--- §05 Communication Center / matrix (V21 appendix) ---
+IMPLEMENTED: Directions A–F matrix + AUTOMATION_BINDINGS; Platform communications landing
+  + Email Studio + newsletter entry; support/VoC paths preserved (no #962 replay).
+REUSED: direct-message-planes, shared-system-email-events, support intake.
+BLOCKED: live bulk composer send; Production inbox E2E this session.
+
+--- §06 Email Studio + Language Center (Email Studio appendix E01–E24 / D01–D15) ---
+IMPLEMENTED (functional, not gap-only):
+  - PlatformEmailStudioWorkspace: library, edit subject/heading/body, locale switch,
+    Buddy/Kompis suggestions, preview HTML, review/approve version, reset to original,
+    Language Center translation draft generation across CORE+EXTENDED locales.
+  - translation-workflow.ts: locale variants draft/reviewed/approved; apply to draft.
+  - Reuses persistence/publish/gates/preview/footer lock/Sales Partner originals.
+  - Merchant full studio remains SalesPartnerEmailTemplatesAdminPanel (APP).
+BLOCKED: test send; paid Kompis Staging unless YES; Production persistence smoke if Core absent.
+
+--- §07 Automation domain events ---
+IMPLEMENTED: Expanded DOMAIN_AUTOMATION_HANDLERS for A1 commercial journey, A5 booking/
+  reschedule/rental handover-return-late-maintenance, Connect status/sync failure,
+  A4 website publish/revision + page_studio.draft_saved, A2 job/auth.
+  booking-intent-consumer suppresses obsolete reminders on cancel/expire.
+  Rate controls cooldown/window.
+BLOCKED: live worker/cron; YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1; outbound.
+
+--- §08 Newsletter / sales / Grow ---
+IMPLEMENTED: newsletter-management.ts — audience snapshot, product catalog cards,
+  cross-sell/upgrade selection (Booking/Rental/Design Pack non-purchasable CTAs),
+  draft→reviewed→approved→paused lifecycle without schedule activation,
+  HTML/plain preview with locked footer path, PlatformNewsletterPanel UI,
+  proposed 1st/15th Europe/Oslo schedule read model.
+REUSED: aipify-newsletter.ts, recruitment /r/email-salepartner, Grow contracts.
+BLOCKED: schedule activation, bulk send, tracking pixels.
+
+--- §09 Enterprise design ---
+IMPLEMENTED: Platform shell, purple wells, green selected outline on library selection,
+  icon+text status (restricted/disarmed), compact controls, honest empty/unverified.
+OWNER_QA: blocked without authenticated screenshots.
+
+--- §10 E2E acceptance ---
+A) Ops event → CC telemetry + rate intent: FIXTURE PASS; delivery NOT_RUN
+B) Matrix directions: CODE PASS bindings; runtime inbox NOT_RUN (support sealed #962)
+C) Email Studio draft→Kompis→preview→approve→locale drafts: FIXTURE PASS; client visual NOT_RUN
+D) A1 purchase/activation notification: handlers mapped; send DISARMED
+E) A5 booking cancel suppresses reminders: FIXTURE PASS
+F) A4 publish/page studio: handlers mapped; A3 no public write
+G) Newsletter draft→approve→preview; schedule DISARMED: FIXTURE PASS
+H) A2 job/auth: handlers mapped; secrets not exposed
+I) Locales en/no/sv/da/pl/uk/es keys for workspace/newsletter/CC: CODE PASS
+J) Idempotency/rate/isolation: FIXTURE PASS unit level
+
+Prior sealed evidence reused (not replayed): #962 support, #973/#974 registry UI/API.
+
+--- Appendices covered ---
+1) COMMUNICATION_EMAIL_INTEGRATION_MASTER_V21 — matrix, footer rules, newsletter, delivery gates
+2) EMAIL_STUDIO_START / V1 — workspace, Kompis, versioning, preview, locked footer
+3) (embedded design/ops requirements in V4 header §§09–11)
+4–6) Remaining embedded historical specs treated as minimum; conflicts fail closed to
+    current ownership (A3 CC/comms; A1 commerce; A2 auth/workers; A4 website; A5 booking)
+
+==============================================================================
+03 ARTIFACTS (this continuation)
+==============================================================================
+NEW
+- lib/email-studio/platform-workspace.ts (+ test)
+- lib/email-studio/translation-workflow.ts
+- lib/communication/newsletter-management.ts (+ test)
+- lib/communication/v4-enterprise-e2e.fixture.test.ts
+- lib/platform/control-center/operational-telemetry.ts
+- components/platform/communications/PlatformEmailStudioWorkspace.tsx
+- components/platform/communications/PlatformNewsletterPanel.tsx
+- docs/platform/AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_AUTOMATION_E2E_V4_YES_PACK.text
+
+UPDATED
+- app/platform/communications/email-studio/page.tsx
+- app/platform/communications/page.tsx
+- components/platform/control-center/EnterpriseControlCenterPanel.tsx
+- lib/platform/control-center/enterprise-bundle.ts (+telemetry)
+- lib/communication/domain-automation-registry.ts (rental/connect/page studio)
+- locales/{en,no,sv,da,pl,uk,es}/platform.json
+
+PRIOR V4 delta (still on branch): domain automation, rate-controls, booking consumer,
+  CC filters, Action Center link, gap inventory (superseded functionally by workspace).
+
+==============================================================================
+04 TESTS RUN (this continuation — no replay of unrelated suites)
+==============================================================================
+npx --yes tsx lib/email-studio/platform-workspace.test.ts → ok
+npx --yes tsx lib/communication/newsletter-management.test.ts → ok
+npx --yes tsx lib/communication/v4-enterprise-e2e.fixture.test.ts → ok
+npx --yes tsx lib/platform/control-center/enterprise-bundle.test.ts → ok
+npx --yes tsx lib/communication/domain-automation-registry.test.ts → ok
+
+==============================================================================
+05 CONTRACTS TO PEERS
+==============================================================================
+A1: commercial journey handlers + newsletter product availability flags (Booking/Rental gated).
+A2: job/auth handlers; metering remains A2 for actual spend; OTP templates A2-only.
+A4: website.publish/revision + page_studio.draft_saved → platform channel; no A3 public write.
+A5: booking/rental/connect handlers + booking-intent-consumer obsolete reminder suppression.
+
+==============================================================================
+06 STOP / HANDOFF
+==============================================================================
+Continue merge of ordinary code when #981 checks green (no polling).
+Do not claim OVERALL_COMPLETE until transport/delivery + owner visual QA + required YES tokens.
+Protected activation requires exact tokens in YES_PACK — no blanket approval.
+
+END OF RESULT.

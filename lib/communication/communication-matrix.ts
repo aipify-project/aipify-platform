@@ -89,3 +89,41 @@ export const COMMUNICATION_MATRIX: CommunicationMatrixRow[] = [
 export function communicationMatrixDirections(): CommunicationMatrixDirection[] {
   return COMMUNICATION_MATRIX.map((r) => r.direction);
 }
+
+/** Cross-link matrix directions to domain automation producers (disarmed). */
+export const COMMUNICATION_MATRIX_AUTOMATION_BINDINGS: readonly {
+  direction: CommunicationMatrixDirection;
+  producers: readonly ("A1" | "A2" | "A3" | "A4" | "A5")[];
+  notes: string;
+}[] = [
+  {
+    direction: "A",
+    producers: ["A1", "A3"],
+    notes: "Platform→APP lifecycle/commercial intents via A3 handlers; send disarmed.",
+  },
+  {
+    direction: "B",
+    producers: ["A3"],
+    notes: "Support/VoC sealed evidence #962 — no replay; contact-form only for public.",
+  },
+  {
+    direction: "C",
+    producers: ["A3"],
+    notes: "Growth Partner plane separate from merchant sellers.",
+  },
+  {
+    direction: "D",
+    producers: ["A1", "A3"],
+    notes: "Seller lifecycle from A1 journey events; TCM scoped to program_id.",
+  },
+  {
+    direction: "E",
+    producers: ["A2", "A3", "A5"],
+    notes: "Shared notifications + booking/ops intents; Presence for ops alerts.",
+  },
+  {
+    direction: "F",
+    producers: ["A3"],
+    notes: "Plane isolation policy — enforced in direct-message-planes.",
+  },
+];

@@ -34,7 +34,6 @@ test("operations owns Drift hubs plus system; modules exclude productManagement 
   const modules = PLATFORM_NAV_GROUPS.find((g) => g.id === "modules");
   assert.deepEqual(operations!.items.map((i) => i.id), [
     "operationsOverview",
-    "masterEngineInventory",
     "publishAndVerify",
     "kompisAi",
     "controlCenter",
@@ -81,6 +80,10 @@ test("dashboard active only on /platform exact path", () => {
   assert.notEqual(getPlatformActiveNavId("/platform/operations/overview"), "overview");
   assert.equal(getPlatformActiveNavId("/platform/installations"), "operationsOverview");
   assert.equal(getPlatformActiveNavId("/platform/control-center"), "controlCenter");
+  assert.equal(
+    getPlatformActiveNavId("/platform/operations/master-engines"),
+    "controlCenter",
+  );
   assert.equal(getPlatformActiveNavId("/platform/system"), "system");
   assert.equal(getPlatformActiveNavId("/platform/website-verification"), "publishAndVerify");
   assert.equal(getPlatformActiveNavId("/platform/operations/deployments"), "publishAndVerify");

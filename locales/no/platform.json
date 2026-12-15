@@ -8566,6 +8566,11 @@
         "title": "E-poststudio",
         "description": "Se Aipifys systemhendelser og e-postmaler. Bedriftens tilpasninger ligger i Sales Partner. Spør Kompis om hjelp hvis du lurer på formuleringer — bare utkast, aldri autosend.",
         "cta": "Åpne E-poststudio"
+      },
+      "newsletter": {
+        "title": "Nyhetsbrev",
+        "description": "Produktnyhetsbrev to ganger i måneden med publikum og foreslått plan — sending forblir sperret.",
+        "cta": "Åpne nyhetsbrev"
       }
     }
   },
@@ -10713,7 +10718,44 @@
       "gate": "Utsendelsesport",
       "notes": "Merknader"
     },
-    "templateUnavailable": "Ingen mal er koblet ennå"
+    "templateUnavailable": "Ingen mal er koblet ennå",
+    "workspace": {
+      "title": "Mal-arbeidsområde",
+      "hint": "Rediger utkast, bruk Kompis-forslag, forhåndsvis og godkjenn versjoner. Utsending forblir sperret til eier-YES.",
+      "library": "Malbibliotek",
+      "editor": "Redigering",
+      "preview": "Forhåndsvisning",
+      "locale": "Språk",
+      "subject": "Emne",
+      "heading": "Overskrift",
+      "body": "Brødtekst",
+      "kompis": "Kompis-forslag",
+      "applyKompis": "Bruk forslag",
+      "markReviewed": "Merk som gjennomgått",
+      "markApproved": "Godkjenn versjon",
+      "resetOriginal": "Tilbakestill til original",
+      "sendDisarmed": "Utgående sending sperret",
+      "merchantStudio": "Åpne merchant Email Studio",
+      "translations": "Language Center-oversettelser",
+      "generateTranslations": "Generer språkutkast",
+      "noSelection": "Velg en mal for å starte.",
+      "approval": "Godkjenningsstatus"
+    },
+    "newsletter": {
+      "title": "Aipify-nyhetsbrev",
+      "hint": "Produktnyhetsbrev to ganger i måneden. Publikum og plan forblir sperret til eksakt eier-YES.",
+      "schedule": "Foreslått plan",
+      "audience": "Publikum",
+      "products": "Produktkort",
+      "intro": "Ingress",
+      "preview": "Lokalisert forhåndsvisning",
+      "markReviewed": "Merk som gjennomgått",
+      "markApproved": "Godkjenn utkast",
+      "pause": "Nødstopp",
+      "disarmed": "Plan og sending sperret",
+      "unverifiedCount": "Antall kvalifiserte mottakere er ikke verifisert uten autoriserte lesinger.",
+      "nextOccurrence": "Neste foreslåtte utsendelse"
+    }
   },
   "masterEngineInventory": {
     "title": "Hovedregister for motorer",
@@ -10820,7 +10862,8 @@
       "emailStudio": "E-poststudio",
       "communications": "Kommunikasjon",
       "support": "Support",
-      "systemStatus": "Systemstatus"
+      "systemStatus": "Systemstatus",
+      "actionCenter": "Handlingssenter"
     },
     "columns": {
       "engine": "Motor",
@@ -10857,6 +10900,66 @@
       "finance": "Økonomi",
       "licenses": "Lisenser",
       "operations": "Driftsoversikt"
+    },
+    "generatedAtLabel": "Sist kontrollert",
+    "refresh": "Oppdater inventar",
+    "consolidationNote": "Kontrollsenteret er det ene Platform-ops-navet. Hovedmotorer åpnes her som fanen Motorer.",
+    "telemetryGapsTitle": "Kjente telemetrihull",
+    "tabs": {
+      "engines": "Motorer",
+      "robots": "Robotter og jobber",
+      "workflows": "Arbeidsflyter",
+      "integrations": "Integrasjoner",
+      "health": "Operativ helse",
+      "costs": "Bruk og kostnader",
+      "permissions": "Tillatelser",
+      "activity": "Aktivitet"
+    },
+    "workflows": {
+      "title": "Foundation-arbeidsflyter",
+      "hint": "F1–F5 livssyklusintensjoner kartlegges kun til kommunikasjonsforberedelse. Utsending forblir deaktivert.",
+      "flow": "Flyt",
+      "intent": "Intensjon",
+      "source": "Kilde",
+      "sendGate": "Sendingsport",
+      "sendDisarmed": "Deaktivert"
+    },
+    "integrations": {
+      "title": "Integrasjoner",
+      "hint": "Connect- og adapteraktivering forblir blokkert til eier-YES. Ingen funnet på tilkoblingshelse."
+    },
+    "health": {
+      "title": "Operativ helse",
+      "hint": "Kommunikasjonsporter og kjente hull. Ukjent forblir ukjent — aldri falsk sunn.",
+      "serviceObservations": "Tjenesteobservasjoner"
+    },
+    "costs": {
+      "title": "Bruk og kostnader",
+      "hint": "Budsjett og faktisk forbruk holdes adskilt. Faktisk forbruk er uverifisert til måling er LIVE.",
+      "budget": "Budsjett",
+      "actual": "Faktisk forbruk",
+      "source": "Kostnadskilde"
+    },
+    "activity": {
+      "title": "Aktivitet",
+      "hint": "Operativ hendelseskatalog for overvåking. Live-tall vises ikke uten verifisert telemetri.",
+      "catalogSize": "Kataloghendelser",
+      "liveCountsUnverified": "Live hendelsestall er uverifisert."
+    },
+    "engines": {
+      "searchLabel": "Søk i motorer",
+      "searchPlaceholder": "Navn, id eller eierlag",
+      "healthFilterLabel": "Helse",
+      "healthFilterAll": "Alle helsetilstander",
+      "filterEmpty": "Ingen motorer matcher dette søket eller filteret.",
+      "filterCount": "Viser {shown} av {total}",
+      "evidenceFreshness": "Inventarbevis"
+    },
+    "automation": {
+      "title": "Domeneautomatisering",
+      "hint": "Kartlagte A1/A2/A4/A5-hendelser for kommunikasjonsforberedelse. Utgående sending forblir sperret til eier-YES.",
+      "handlerCount": "{count} handlere registrert",
+      "disarmed": "Utgående sending sperret"
     }
   }
 }

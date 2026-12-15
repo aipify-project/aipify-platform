@@ -1,0 +1,74 @@
+AIPIFY_AGENT_3_OPERATIONAL_FOUNDATION_V2_COMPLETION_RESULT
+Date: 2026-12-15 | Agent 3 | Aipify Group AS
+
+======================================================================
+PR #973
+======================================================================
+MERGED=true
+mergeCommit=20f440e2409cb0f7c6888a9006eb3437d006c267
+mergedAt=2026-12-15T14:00:10Z
+url=https://github.com/aipify-project/aipify-platform/pull/973
+
+======================================================================
+CONSOLIDATION DECISION
+======================================================================
+Canonical hub: /platform/control-center
+Legacy deep-link: /platform/operations/master-engines → ?tab=engines
+Inventory API preserved: GET /api/platform/master-registry/inventory (#974)
+Duplicate daily nav removed (masterEngineInventory left sidebar; Control Center remains)
+No parallel dashboard / data store
+
+======================================================================
+DELIVERED (V2)
+======================================================================
+A. Enterprise Control Center tabs:
+   Engines · Robots/Jobs · Workflows · Integrations · Operational Health ·
+   Usage & Costs · Permissions · Activity
+   + links to Language / Email / Communications / Support / System / Finance / Licenses / Ops
+B. Lifecycle intents F1–F5 wired to communication map (outbound disarmed)
+   Commercial journey kinds from Agent 1 listed for F4
+C. Privileged pause/resume/cancel/replay: disabled designs + POST endpoints return 403
+F5 fixture: admission fail-closed · budget gate · dead-letter · one deduped ops intent · no send
+
+Code (domain):
+  lib/platform/control-center/* (tabs, routes, lifecycle-intents, privileged-controls,
+    f5-fixture, enterprise-bundle, labels, index)
+  components/platform/control-center/EnterpriseControlCenterPanel.tsx
+  app/platform/control-center/page.tsx
+  app/platform/operations/master-engines/page.tsx (redirect)
+  app/api/platform/control-center/jobs/[action]/route.ts
+  locales en/no/sv/da/pl/uk/es platform.controlCenter.*
+  docs handoff + this RESULT
+
+Tests:
+  f5-fixture.test.ts ok
+  enterprise-bundle.test.ts ok
+  view-model.test.ts ok
+  nav-master-structure 8 pass
+
+======================================================================
+PROTECTED / UNCHANGED
+======================================================================
+No SQL · no Stripe · no robot activation · no outbound sends
+No auth changes · no shared Core type edits (Agent 2 ownership)
+Website Kompis public chain untouched · Booking/Connect lanes untouched
+PKG-M0 not restarted · V3 not started
+
+======================================================================
+STATUS SEPARATION
+======================================================================
+CODE_COMPLETE=true (Agent 3 V2 independent scope)
+MERGED=#973 true · V2 PR #981 OPEN (merge when required checks green — no poll)
+V2_PR=https://github.com/aipify-project/aipify-platform/pull/981
+HEAD=8d8725fc5
+DEPLOYMENT=PENDING (Preview after #981 — not claimed LIVE)
+RUNTIME_EVIDENCE=contract_fixture (F5) · inventory API read-model · NOT production E2E PASS
+OVERALL_COMPLETE=false for gated activations (robots/send/SQL still require YES)
+
+Telemetry gaps (honest):
+  live_job_history_unverified
+  budget_actual_spend_unverified
+  presence_ops_feed_aggregate_unverified
+  support/shared send gates disarmed by design
+
+END

@@ -8837,6 +8837,11 @@
         "title": "Студія електронної пошти",
         "description": "Переглядайте системні події та шаблони Aipify. Налаштування бренду залишаються в Sales Partner. Buddy допомагає з формулюваннями — лише чернетки, без автонадсилання.",
         "cta": "Відкрити студію"
+      },
+      "newsletter": {
+        "title": "Розсилка",
+        "description": "Двічі на місяць продуктова розсилка з правилами аудиторії та запропонованим розкладом — відправка залишається вимкненою.",
+        "cta": "Відкрити розсилку"
       }
     }
   },
@@ -10933,7 +10938,44 @@
       "gate": "Шлюз надсилання",
       "notes": "Нотатки"
     },
-    "templateUnavailable": "Шаблон ще не зіставлено"
+    "templateUnavailable": "Шаблон ще не зіставлено",
+    "workspace": {
+      "title": "Робочий простір шаблонів",
+      "hint": "Edit drafts, apply Buddy suggestions, preview and approve versions. Sending stays disarmed until owner YES.",
+      "library": "Template library",
+      "editor": "Editor",
+      "preview": "Preview",
+      "locale": "Language",
+      "subject": "Subject",
+      "heading": "Heading",
+      "body": "Body",
+      "kompis": "Пропозиції Buddy",
+      "applyKompis": "Apply suggestion",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve version",
+      "resetOriginal": "Reset to original",
+      "sendDisarmed": "Вихідну відправку вимкнено",
+      "merchantStudio": "Open merchant Email Studio",
+      "translations": "Language Center translations",
+      "generateTranslations": "Generate locale drafts",
+      "noSelection": "Виберіть шаблон, щоб почати.",
+      "approval": "Approval state"
+    },
+    "newsletter": {
+      "title": "Розсилка Aipify",
+      "hint": "Twice-monthly product newsletter. Audience and schedule stay gated until exact owner YES.",
+      "schedule": "Proposed schedule",
+      "audience": "Audience",
+      "products": "Product cards",
+      "intro": "Intro",
+      "preview": "Localized preview",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve draft",
+      "pause": "Аварійна пауза",
+      "disarmed": "Розклад і відправку вимкнено",
+      "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
+      "nextOccurrence": "Next proposed occurrence"
+    }
   },
   "masterEngineInventory": {
     "title": "Інвентар основних рушіїв",
@@ -11040,7 +11082,8 @@
       "emailStudio": "Email Studio",
       "communications": "Комунікації",
       "support": "Підтримка",
-      "systemStatus": "Статус системи"
+      "systemStatus": "Статус системи",
+      "actionCenter": "Центр дій"
     },
     "columns": {
       "engine": "Рушій",
@@ -11077,6 +11120,66 @@
       "finance": "Фінанси",
       "licenses": "Ліцензії",
       "operations": "Огляд операцій"
+    },
+    "generatedAtLabel": "Останнє перевірено",
+    "refresh": "Оновити інвентар",
+    "consolidationNote": "Центр керування — єдиний ops-хаб Platform. Основні рушії відкриваються тут як вкладка Рушії.",
+    "telemetryGapsTitle": "Відомі прогалини телеметрії",
+    "tabs": {
+      "engines": "Рушії",
+      "robots": "Роботи та завдання",
+      "workflows": "Робочі процеси",
+      "integrations": "Інтеграції",
+      "health": "Операційний стан",
+      "costs": "Використання та витрати",
+      "permissions": "Дозволи",
+      "activity": "Активність"
+    },
+    "workflows": {
+      "title": "Робочі процеси Foundation",
+      "hint": "Наміри життєвого циклу F1–F5 лише готують комунікацію. Надсилання лишається вимкненим.",
+      "flow": "Потік",
+      "intent": "Намір",
+      "source": "Джерело",
+      "sendGate": "Шлюз надсилання",
+      "sendDisarmed": "Вимкнено"
+    },
+    "integrations": {
+      "title": "Інтеграції",
+      "hint": "Активація Connect і адаптерів заблокована до YES власника. Без вигаданого стану з’єднань."
+    },
+    "health": {
+      "title": "Операційний стан",
+      "hint": "Шлюзи комунікації та відомі прогалини. Невідоме лишається невідомим — ніколи хибне healthy.",
+      "serviceObservations": "Спостереження за сервісами"
+    },
+    "costs": {
+      "title": "Використання та витрати",
+      "hint": "Бюджет і фактичні витрати окремо. Фактичні витрати неперевірені до LIVE вимірювання.",
+      "budget": "Бюджет",
+      "actual": "Фактичні витрати",
+      "source": "Джерело витрат"
+    },
+    "activity": {
+      "title": "Активність",
+      "hint": "Каталог операційних подій. Live-лічильники без перевіреної телеметрії не показуються.",
+      "catalogSize": "Події каталогу",
+      "liveCountsUnverified": "Live-лічильники подій неперевірені."
+    },
+    "engines": {
+      "searchLabel": "Пошук рушіїв",
+      "searchPlaceholder": "Назва, id або шар власника",
+      "healthFilterLabel": "Стан",
+      "healthFilterAll": "Усі стани",
+      "filterEmpty": "Жоден рушій не відповідає цьому пошуку чи фільтру.",
+      "filterCount": "Показано {shown} з {total}",
+      "evidenceFreshness": "Доказ інвентарю"
+    },
+    "automation": {
+      "title": "Доменна автоматизація",
+      "hint": "Зіставлені події A1/A2/A4/A5 для підготовки комунікації. Вихідна відправка залишається вимкненою до YES власника.",
+      "handlerCount": "{count} обробників зареєстровано",
+      "disarmed": "Вихідну відправку вимкнено"
     }
   }
 }

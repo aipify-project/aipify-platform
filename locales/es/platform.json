@@ -1304,6 +1304,11 @@
         "title": "Estudio de correo",
         "description": "Revisa eventos y plantillas del sistema Aipify. Las personalizaciones de marca permanecen en Sales Partner. Buddy ayuda a mejorar el texto — solo borradores, nunca envío automático.",
         "cta": "Abrir estudio"
+      },
+      "newsletter": {
+        "title": "Boletín",
+        "description": "Boletín de producto dos veces al mes con audiencia y programación propuesta — el envío permanece desarmado.",
+        "cta": "Abrir boletín"
       }
     }
   },
@@ -4378,7 +4383,44 @@
       "gate": "Puerta de envío",
       "notes": "Notas"
     },
-    "templateUnavailable": "Aún no hay plantilla asociada"
+    "templateUnavailable": "Aún no hay plantilla asociada",
+    "workspace": {
+      "title": "Espacio de plantillas",
+      "hint": "Edit drafts, apply Buddy suggestions, preview and approve versions. Sending stays disarmed until owner YES.",
+      "library": "Template library",
+      "editor": "Editor",
+      "preview": "Preview",
+      "locale": "Language",
+      "subject": "Subject",
+      "heading": "Heading",
+      "body": "Body",
+      "kompis": "Sugerencias de Buddy",
+      "applyKompis": "Apply suggestion",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve version",
+      "resetOriginal": "Reset to original",
+      "sendDisarmed": "Envío saliente desarmado",
+      "merchantStudio": "Open merchant Email Studio",
+      "translations": "Language Center translations",
+      "generateTranslations": "Generate locale drafts",
+      "noSelection": "Seleccione una plantilla para comenzar.",
+      "approval": "Approval state"
+    },
+    "newsletter": {
+      "title": "Boletín de Aipify",
+      "hint": "Twice-monthly product newsletter. Audience and schedule stay gated until exact owner YES.",
+      "schedule": "Proposed schedule",
+      "audience": "Audience",
+      "products": "Product cards",
+      "intro": "Intro",
+      "preview": "Localized preview",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve draft",
+      "pause": "Pausa de emergencia",
+      "disarmed": "Programación y envío desarmados",
+      "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
+      "nextOccurrence": "Next proposed occurrence"
+    }
   },
   "masterEngineInventory": {
     "title": "Inventario de motores principales",
@@ -4490,7 +4532,8 @@
       "emailStudio": "Email Studio",
       "communications": "Comunicaciones",
       "support": "Soporte",
-      "systemStatus": "Estado del sistema"
+      "systemStatus": "Estado del sistema",
+      "actionCenter": "Centro de acciones"
     },
     "columns": {
       "engine": "Motor",
@@ -4527,6 +4570,66 @@
       "finance": "Finanzas",
       "licenses": "Licencias",
       "operations": "Resumen de operaciones"
+    },
+    "generatedAtLabel": "Última comprobación",
+    "refresh": "Actualizar inventario",
+    "consolidationNote": "El Centro de control es el único hub de ops de Platform. Motores principales se abre aquí como la pestaña Motores.",
+    "telemetryGapsTitle": "Brechas de telemetría conocidas",
+    "tabs": {
+      "engines": "Motores",
+      "robots": "Robots y trabajos",
+      "workflows": "Flujos",
+      "integrations": "Integraciones",
+      "health": "Salud operativa",
+      "costs": "Uso y costes",
+      "permissions": "Permisos",
+      "activity": "Actividad"
+    },
+    "workflows": {
+      "title": "Flujos Foundation",
+      "hint": "Las intenciones F1–F5 solo preparan comunicación. El envío permanece desarmado.",
+      "flow": "Flujo",
+      "intent": "Intención",
+      "source": "Fuente",
+      "sendGate": "Puerta de envío",
+      "sendDisarmed": "Desarmado"
+    },
+    "integrations": {
+      "title": "Integraciones",
+      "hint": "La activación de Connect y adaptadores sigue bloqueada hasta YES del propietario. Sin salud de conexión inventada."
+    },
+    "health": {
+      "title": "Salud operativa",
+      "hint": "Puertas de comunicación y brechas conocidas. Lo desconocido permanece desconocido — nunca healthy falso.",
+      "serviceObservations": "Observaciones de servicio"
+    },
+    "costs": {
+      "title": "Uso y costes",
+      "hint": "Presupuesto y gasto real separados. El gasto real no está verificado hasta medición LIVE.",
+      "budget": "Presupuesto",
+      "actual": "Gasto real",
+      "source": "Fuente de costes"
+    },
+    "activity": {
+      "title": "Actividad",
+      "hint": "Catálogo de eventos operativos. No se muestran conteos en vivo sin telemetría verificada.",
+      "catalogSize": "Eventos del catálogo",
+      "liveCountsUnverified": "Los conteos de eventos en vivo no están verificados."
+    },
+    "engines": {
+      "searchLabel": "Buscar motores",
+      "searchPlaceholder": "Nombre, id o capa propietaria",
+      "healthFilterLabel": "Estado",
+      "healthFilterAll": "Todos los estados",
+      "filterEmpty": "Ningún motor coincide con esta búsqueda o filtro.",
+      "filterCount": "Mostrando {shown} de {total}",
+      "evidenceFreshness": "Evidencia del inventario"
+    },
+    "automation": {
+      "title": "Automatización de dominio",
+      "hint": "Eventos A1/A2/A4/A5 mapeados para preparación de comunicación. El envío saliente permanece desarmado hasta YES del propietario.",
+      "handlerCount": "{count} controladores registrados",
+      "disarmed": "Envío saliente desarmado"
     }
   }
 }
