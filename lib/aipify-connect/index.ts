@@ -81,3 +81,28 @@ export {
   type ConnectDownstreamReadiness,
   type ConnectDownstreamRequirement,
 } from "./downstream";
+
+export {
+  CONNECT_PKG2_CONTRACT_ID,
+  CONNECT_PKG2_CONTRACT_VERSION,
+  admitPkg2Webhook,
+  connectPkg2Meta,
+  evaluateAuthorizeStage,
+  evaluateReadinessStage,
+  evaluateVaultTestStage,
+  importReconcilePage,
+  resolveTenantFromConnection,
+  verifyProviderWebhookSignature,
+  type ConnectPkg2Stage,
+  type ConnectPkg2StageResult,
+} from "./pkg2-shopify-woo";
+
+export {
+  CONNECT_KNOWLEDGE_HANDOFF_ID,
+  CONNECT_KNOWLEDGE_HANDOFF_VERSION,
+  buildApprovedKnowledgeSourceHandoff,
+  type ApprovedKnowledgeSourceProposal,
+  type KnowledgeHandoffResult,
+} from "./knowledge-source-handoff";
+
+/** F3 fixture: import from `@/lib/aipify-connect/f3-fixture` (not barrel) to avoid cycles. */
