@@ -4076,7 +4076,25 @@
       "bulkArchive": "Архівувати вибрані",
       "bulkDelete": "Видалити вибрані",
       "bulkRequiresConfirmation": "Масові зміни потребують явного підтвердження й залишаються заблокованими, доки ізоляційні перевірки не пройдено.",
-      "articleCountLabel": "статті"
+      "articleCountLabel": "статті",
+      "publishReadinessTitle": "Готовність до публікації",
+      "publishReady": "Готово до публікації для вибраних аудиторій.",
+      "publishActionFailed": "Не вдалося завершити публікацію. Перевірте готовність і спробуйте знову.",
+      "classificationStatusLabel": "Класифікація аудиторії",
+      "classificationConfirmHint": "Публікація підтвердить вибрані аудиторії та ввімкне показ FAQ і пошук Kompis.",
+      "classificationStatuses": {
+        "pending_classification": "Очікує підтвердження",
+        "classified": "Підтверджено",
+        "not_applicable": "Не застосовується"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Виберіть принаймні одну аудиторію перед публікацією.",
+        "classification_pending": "Класифікація аудиторії досі очікує підтвердження.",
+        "missing_visibility_purpose": "Потрібна мета показу FAQ або пошуку Kompis.",
+        "not_approved": "Схваліть запис перед публікацією.",
+        "missing_kompis_retrieval": "Пошук Kompis для цього запису ще не ввімкнено.",
+        "merchant_program_scope_required": "Аудиторія Sales Partner потребує області програми."
+      }
     },
     "csvImport": {
       "downloadTemplate": "Завантажити шаблон CSV",

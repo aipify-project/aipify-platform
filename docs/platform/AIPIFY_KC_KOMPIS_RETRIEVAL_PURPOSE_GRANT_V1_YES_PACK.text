@@ -1,0 +1,26 @@
+AIPIFY_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1 YES PACK
+Date: 2026-12-15 | Agent 2 | PREPARED — DO NOT APPLY without exact owner token
+env=qbcqoixhrvhnuwphefvw
+
+Exact YES token:
+YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+
+Also require:
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_publish=true
+confirm_preserve_faq_display=true
+confirm_no_website_kompis_chain_change=true
+
+ACTION
+  Add kompis_retrieval to visibility_purposes where faq_display already present
+  aipify_internal only — does not publish
+
+PREREQUISITE recommended: YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
+
+ARTIFACTS + SHA256
+  SQL: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1.sql
+       SHA256=af7082ccdb1e63c6044a1203b78665155983ac36d9be03dc02ff0f8f7e6dac31
+  Rollback: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_rollback.sql
+       SHA256=eddda0e9db008c08a9c4ccc19ce057c3329bc506f2b885f00704250f99eb264d
+
+END

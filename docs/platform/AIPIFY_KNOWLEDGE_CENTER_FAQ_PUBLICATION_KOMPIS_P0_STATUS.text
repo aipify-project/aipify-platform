@@ -1,0 +1,30 @@
+AIPIFY — KNOWLEDGE CENTER / FAQ PUBLICATION / KOMPIS CONNECTION P0
+Date: 2026-12-15 | Agent 2 | DIAGNOSIS + INDEPENDENT CODE COMPLETE
+
+FROZEN CHAIN
+  Contract: docs/integrations/website-kompis-public-chain-frozen-contract.md
+  Manifest: docs/integrations/website-kompis-public-chain-frozen-manifest.json
+  Action: READ ONLY — no protected runtime file edits
+
+DIAGNOSIS (Core RO qbcqoixhrvhnuwphefvw)
+  See: docs/platform/AIPIFY_KNOWLEDGE_CENTER_FAQ_PUBLICATION_KOMPIS_P0_DIAGNOSIS_RESULT.text
+  Root cause: 6215 rows have audiences but pending_classification → publish blocked
+  published_n=0 · kompis_eligible_n=0 · public_aipify mostly draft+pending
+
+INDEPENDENT CODE (branch agent/kc-faq-publication-kompis-p0)
+  Parse classification/purposes · publish-readiness · publish confirm path · admin blockers i18n
+
+YES PACKS PREPARED (apply only with exact owner tokens — order A→B→C; D independent)
+  A) YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
+  B) YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+  C) YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
+  D) YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
+
+BULK CSV ENABLEMENT
+  Still gated: AUTHENTICATED_ACTOR_E2E=MISSING
+  Existing pack: YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+
+AUTH PARALLEL
+  OTP length-6 APPLIED · OWNER_LOGIN_VERIFIED unknown · OVERALL_COMPLETE=false
+
+END

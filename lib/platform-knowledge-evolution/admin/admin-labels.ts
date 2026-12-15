@@ -71,6 +71,24 @@ export type PlatformKnowledgeAdminExtraLabels = {
     growth_partners: string;
     public: string;
   };
+  publishReadinessTitle: string;
+  publishReady: string;
+  publishActionFailed: string;
+  classificationStatusLabel: string;
+  classificationConfirmHint: string;
+  classificationStatuses: {
+    pending_classification: string;
+    classified: string;
+    not_applicable: string;
+  };
+  publishBlockers: {
+    empty_audiences: string;
+    classification_pending: string;
+    missing_visibility_purpose: string;
+    not_approved: string;
+    missing_kompis_retrieval: string;
+    merchant_program_scope_required: string;
+  };
 };
 
 export type PlatformKnowledgeAdminLabels = PlatformKnowledgeFaqAdminLabels &
@@ -164,6 +182,26 @@ export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowle
       sales_partner: t(`${p}.actionKeyGroups.sales_partner`),
       growth_partners: t(`${p}.actionKeyGroups.growth_partners`),
       public: t(`${p}.actionKeyGroups.public`),
+    },
+    publishReadinessTitle: t(`${p}.publishReadinessTitle`),
+    publishReady: t(`${p}.publishReady`),
+    publishActionFailed: t(`${p}.publishActionFailed`),
+    classificationStatusLabel: t(`${p}.classificationStatusLabel`),
+    classificationConfirmHint: t(`${p}.classificationConfirmHint`),
+    classificationStatuses: {
+      pending_classification: t(`${p}.classificationStatuses.pending_classification`),
+      classified: t(`${p}.classificationStatuses.classified`),
+      not_applicable: t(`${p}.classificationStatuses.not_applicable`),
+    },
+    publishBlockers: {
+      empty_audiences: t(`${p}.publishBlockers.empty_audiences`),
+      classification_pending: t(`${p}.publishBlockers.classification_pending`),
+      missing_visibility_purpose: t(`${p}.publishBlockers.missing_visibility_purpose`),
+      not_approved: t(`${p}.publishBlockers.not_approved`),
+      missing_kompis_retrieval: t(`${p}.publishBlockers.missing_kompis_retrieval`),
+      merchant_program_scope_required: t(
+        `${p}.publishBlockers.merchant_program_scope_required`,
+      ),
     },
   };
 }

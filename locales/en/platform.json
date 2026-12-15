@@ -4073,7 +4073,25 @@
       "bulkArchive": "Archive selected",
       "bulkDelete": "Delete selected",
       "bulkRequiresConfirmation": "Bulk changes require explicit confirmation and remain blocked until isolation gates pass.",
-      "articleCountLabel": "articles"
+      "articleCountLabel": "articles",
+      "publishReadinessTitle": "Publication readiness",
+      "publishReady": "Ready to publish for the selected audiences.",
+      "publishActionFailed": "Publication could not be completed. Review readiness and try again.",
+      "classificationStatusLabel": "Audience classification",
+      "classificationConfirmHint": "Publish will confirm the current audiences and enable FAQ display plus Kompis retrieval.",
+      "classificationStatuses": {
+        "pending_classification": "Pending confirmation",
+        "classified": "Confirmed",
+        "not_applicable": "Not applicable"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Select at least one audience before publishing.",
+        "classification_pending": "Audience classification is still pending confirmation.",
+        "missing_visibility_purpose": "FAQ display or Kompis retrieval purpose is required.",
+        "not_approved": "Approve the entry before publishing.",
+        "missing_kompis_retrieval": "Kompis retrieval is not enabled for this entry yet.",
+        "merchant_program_scope_required": "Sales Partner audience requires a program scope."
+      }
     },
     "csvImport": {
       "downloadTemplate": "Download CSV template",

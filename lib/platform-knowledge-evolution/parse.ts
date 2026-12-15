@@ -113,12 +113,32 @@ function parseArticle(raw: unknown): KnowledgeArticle | null {
     subcategory_key: parseNullableString(row.subcategory_key)?.toLowerCase() ?? null,
     ownership_scope: parseNullableString(row.ownership_scope),
     audiences: parseStringArray(row.audiences),
+    visibility_purposes: parseStringArray(row.visibility_purposes),
     product_refs: parseStringArray(row.product_refs),
     panel_refs: parseStringArray(row.panel_refs),
+    program_scope: parseNullableString(row.program_scope),
+    audience_classification_status: parseAudienceClassificationStatus(
+      row.audience_classification_status,
+    ),
     canonical_url: parseNullableString(row.canonical_url),
     source_ref: parseNullableString(row.source_ref),
     source_content_hash: parseNullableString(row.source_content_hash),
+    action_keys: parseStringArray(row.action_keys),
   };
+}
+
+function parseAudienceClassificationStatus(
+  value: unknown,
+): KnowledgeArticle["audience_classification_status"] {
+  const text = asString(value).trim();
+  if (
+    text === "pending_classification" ||
+    text === "classified" ||
+    text === "not_applicable"
+  ) {
+    return text;
+  }
+  return null;
 }
 
 function parseGap(raw: unknown): KnowledgeGap | null {

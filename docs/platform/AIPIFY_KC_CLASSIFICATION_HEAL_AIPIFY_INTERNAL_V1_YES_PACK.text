@@ -1,0 +1,29 @@
+AIPIFY_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1 YES PACK
+Date: 2026-12-15 | Agent 2 | PREPARED — DO NOT APPLY without exact owner token
+env=qbcqoixhrvhnuwphefvw
+
+Exact YES token:
+YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
+
+Also require:
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_preserve_translations=true
+confirm_no_website_kompis_chain_change=true
+
+ACTION
+  pending_classification → classified where audiences already non-empty
+  Scope: ownership_scope=aipify_internal only (~6215 rows RO estimate)
+
+ARTIFACTS + SHA256
+  SQL: docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1.sql
+       SHA256=b7fa6f9f93d6e84462329455318cb9cb9a23d143873b7481e52aec3cd47556e3
+  Rollback: docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1_rollback.sql
+       SHA256=089bdd2c2a89857d6d3bfcd71c40c9d21720742e33402289b4c7f489fe129c10
+  Diagnosis: docs/platform/AIPIFY_KNOWLEDGE_CENTER_FAQ_PUBLICATION_KOMPIS_P0_DIAGNOSIS_RESULT.text
+       SHA256=778104764e854525b7fd139af707e666912e22770f47baa035d95b79f4d81d22
+
+FORBIDDEN
+  Article/FAQ/translation deletes · frozen Website Kompis chain · SMTP/MFA · new users
+
+END

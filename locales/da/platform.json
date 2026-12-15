@@ -5773,7 +5773,25 @@
       "bulkArchive": "Arkiver valgte",
       "bulkDelete": "Slet valgte",
       "bulkRequiresConfirmation": "Masseændringer kræver eksplicit bekræftelse og forbliver blokeret, indtil isoleringsgates er bestået.",
-      "articleCountLabel": "artikler"
+      "articleCountLabel": "artikler",
+      "publishReadinessTitle": "Publiceringsklarhed",
+      "publishReady": "Klar til at publicere for de valgte målgrupper.",
+      "publishActionFailed": "Publicering kunne ikke fuldføres. Tjek klarheden, og prøv igen.",
+      "classificationStatusLabel": "Målgruppeklassificering",
+      "classificationConfirmHint": "Publicering bekræfter de valgte målgrupper og aktiverer FAQ-visning samt Kompis-hentning.",
+      "classificationStatuses": {
+        "pending_classification": "Afventer bekræftelse",
+        "classified": "Bekræftet",
+        "not_applicable": "Ikke relevant"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Vælg mindst én målgruppe før publicering.",
+        "classification_pending": "Målgruppeklassificering afventer stadig bekræftelse.",
+        "missing_visibility_purpose": "Formål for FAQ-visning eller Kompis-hentning er påkrævet.",
+        "not_approved": "Godkend posten før publicering.",
+        "missing_kompis_retrieval": "Kompis-hentning er endnu ikke aktiveret for denne post.",
+        "merchant_program_scope_required": "Sales Partner-målgruppe kræver programomfang."
+      }
     },
     "csvImport": {
       "downloadTemplate": "Download CSV-skabelon",

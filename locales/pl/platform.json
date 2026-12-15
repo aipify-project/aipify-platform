@@ -4076,7 +4076,25 @@
       "bulkArchive": "Zarchiwizuj wybrane",
       "bulkDelete": "Usuń wybrane",
       "bulkRequiresConfirmation": "Zmiany zbiorcze wymagają wyraźnego potwierdzenia i pozostają zablokowane do czasu przejścia bramek izolacji.",
-      "articleCountLabel": "artykuły"
+      "articleCountLabel": "artykuły",
+      "publishReadinessTitle": "Gotowość publikacji",
+      "publishReady": "Gotowe do publikacji dla wybranych odbiorców.",
+      "publishActionFailed": "Nie udało się opublikować. Sprawdź gotowość i spróbuj ponownie.",
+      "classificationStatusLabel": "Klasyfikacja odbiorców",
+      "classificationConfirmHint": "Publikacja potwierdzi wybrane odbiorców oraz włączy wyświetlanie FAQ i pobieranie Kompis.",
+      "classificationStatuses": {
+        "pending_classification": "Oczekuje na potwierdzenie",
+        "classified": "Potwierdzono",
+        "not_applicable": "Nie dotyczy"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Wybierz co najmniej jedną grupę odbiorców przed publikacją.",
+        "classification_pending": "Klasyfikacja odbiorców nadal oczekuje na potwierdzenie.",
+        "missing_visibility_purpose": "Wymagany jest cel wyświetlania FAQ lub pobierania Kompis.",
+        "not_approved": "Zatwierdź wpis przed publikacją.",
+        "missing_kompis_retrieval": "Pobieranie Kompis nie jest jeszcze włączone dla tego wpisu.",
+        "merchant_program_scope_required": "Odbiorcy Sales Partner wymagają zakresu programu."
+      }
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",
