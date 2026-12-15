@@ -47,3 +47,9 @@ Exact owner reply when authorizing apply:
   YES_PRODUCTION_LIVE_STRIPE_PRICES
 
 END.
+
+GitHub commit: 9ad0841ceb88e784d35fae8db7886c83718215dc
+https://github.com/aipify-project/aipify-platform/blob/9ad0841ceb88e784d35fae8db7886c83718215dc/docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/9ad0841ceb88e784d35fae8db7886c83718215dc/docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/9ad0841ceb88e784d35fae8db7886c83718215dc/docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_verify_readonly.sql
+https://github.com/aipify-project/aipify-platform/blob/9ad0841ceb88e784d35fae8db7886c83718215dc/docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_YES_PACK.text

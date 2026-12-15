@@ -77,7 +77,7 @@ Hash file:
   - Does not delete subscriptions or Stripe objects
 
 ## Immutable commit + GitHub links
-Commit: (filled on push — see RESULT)
+Commit: 9ad0841ceb88e784d35fae8db7886c83718215dc
 Repo: https://github.com/aipify-project/aipify-platform
 
 Direct paths (branch agent1/product-store-stripe-entitlement-e2e-v2):
