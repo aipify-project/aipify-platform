@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Languages, Mail } from "lucide-react";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { PlatformEmailStudioWorkspace } from "@/components/platform/communications/PlatformEmailStudioWorkspace";
+import { PlatformMarketingCenterPanel } from "@/components/platform/communications/PlatformMarketingCenterPanel";
 import { PlatformNewsletterPanel } from "@/components/platform/communications/PlatformNewsletterPanel";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { COMMERCIAL_READINESS_EMAIL_EVENT_MATRIX } from "@/lib/email-studio/commercial-readiness-event-matrix";
@@ -70,6 +71,8 @@ export default async function PlatformEmailStudioPage() {
           generateTranslations: t("platform.emailStudio.workspace.generateTranslations"),
           noSelection: t("platform.emailStudio.workspace.noSelection"),
           approvalLabel: t("platform.emailStudio.workspace.approval"),
+          sectionsTitle: t("platform.emailStudio.workspace.sections"),
+          historyTitle: t("platform.emailStudio.workspace.history"),
         }}
       />
 
@@ -89,6 +92,44 @@ export default async function PlatformEmailStudioPage() {
           disarmed: t("platform.emailStudio.newsletter.disarmed"),
           unverifiedCount: t("platform.emailStudio.newsletter.unverifiedCount"),
           nextOccurrence: t("platform.emailStudio.newsletter.nextOccurrence"),
+        }}
+      />
+
+      <PlatformMarketingCenterPanel
+        locale={locale}
+        labels={{
+          title: t("platform.emailStudio.marketing.title"),
+          hint: t("platform.emailStudio.marketing.hint"),
+          disarmed: t("platform.emailStudio.marketing.disarmed"),
+          create: t("platform.emailStudio.marketing.create"),
+          audience: t("platform.emailStudio.marketing.audience"),
+          evidence: t("platform.emailStudio.marketing.evidence"),
+          markReviewed: t("platform.emailStudio.marketing.markReviewed"),
+          markApproved: t("platform.emailStudio.marketing.markApproved"),
+          pause: t("platform.emailStudio.marketing.pause"),
+          kindLabel: t("platform.emailStudio.marketing.kindLabel"),
+          introLabel: t("platform.emailStudio.marketing.introLabel"),
+          eligibleSample: t("platform.emailStudio.marketing.eligibleSample"),
+          audienceBreakdown: t("platform.emailStudio.marketing.audienceBreakdown"),
+          localeBreakdown: t("platform.emailStudio.marketing.localeBreakdown"),
+          lifecycleLabel: t("platform.emailStudio.marketing.lifecycleLabel"),
+          attributionLabel: t("platform.emailStudio.marketing.attributionLabel"),
+          productsLabel: t("platform.emailStudio.marketing.productsLabel"),
+          productsNone: t("platform.emailStudio.marketing.productsNone"),
+          kinds: {
+            newsletter: t("platform.emailStudio.marketing.kinds.newsletter"),
+            product_recommendation: t(
+              "platform.emailStudio.marketing.kinds.product_recommendation",
+            ),
+            upgrade: t("platform.emailStudio.marketing.kinds.upgrade"),
+            cross_sell: t("platform.emailStudio.marketing.kinds.cross_sell"),
+            seller_announcement: t(
+              "platform.emailStudio.marketing.kinds.seller_announcement",
+            ),
+            onboarding_nurture: t(
+              "platform.emailStudio.marketing.kinds.onboarding_nurture",
+            ),
+          },
         }}
       />
 

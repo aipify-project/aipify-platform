@@ -42,6 +42,10 @@ export {
   type OperationalTelemetryBundle,
 } from "./operational-telemetry";
 
+export { buildExternalAssistantOpsBundle } from "./external-assistant-ops";
+export { buildKompisFeedbackOpsBundle } from "./kompis-feedback-ops";
+export { buildRemediationActions, attemptRemediationControl } from "./remediation";
+
 export {
   buildPlatformControlCenterViewModel,
   buildPlatformControlCenterOverlays,

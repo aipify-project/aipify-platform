@@ -37,6 +37,9 @@ import {
   buildOperationalTelemetryBundle,
   type OperationalTelemetryBundle,
 } from "./operational-telemetry";
+import { buildExternalAssistantOpsBundle } from "./external-assistant-ops";
+import { buildKompisFeedbackOpsBundle } from "./kompis-feedback-ops";
+import { buildRemediationActions } from "./remediation";
 
 export type EnterpriseControlCenterBundle = {
   contractVersion: typeof MASTER_REGISTRY_CONTRACT_VERSION;
@@ -76,6 +79,9 @@ export type EnterpriseControlCenterBundle = {
   quickLinks: ReturnType<typeof buildPlatformControlCenterViewModel>["quickLinks"];
   opsHubLinks: ReturnType<typeof buildPlatformControlCenterViewModel>["opsHubLinks"];
   telemetry: OperationalTelemetryBundle;
+  externalAssistants: ReturnType<typeof buildExternalAssistantOpsBundle>;
+  kompisFeedback: ReturnType<typeof buildKompisFeedbackOpsBundle>;
+  remediation: ReturnType<typeof buildRemediationActions>;
   secretsExposed: false;
   crossTenantDataExposed: false;
 };
@@ -83,6 +89,7 @@ export type EnterpriseControlCenterBundle = {
 export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBundle {
   const base = buildPlatformControlCenterViewModel();
   const inventory = buildMasterEngineInventoryViewModel();
+  const telemetry = buildOperationalTelemetryBundle();
   return {
     contractVersion: MASTER_REGISTRY_CONTRACT_VERSION,
     generatedAtIso: new Date().toISOString(),
@@ -118,7 +125,10 @@ export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBun
     privilegedControls: PRIVILEGED_CONTROL_DESIGNS,
     quickLinks: base.quickLinks,
     opsHubLinks: base.opsHubLinks,
-    telemetry: buildOperationalTelemetryBundle(),
+    telemetry,
+    externalAssistants: buildExternalAssistantOpsBundle(),
+    kompisFeedback: buildKompisFeedbackOpsBundle(),
+    remediation: buildRemediationActions(telemetry.services),
     secretsExposed: false,
     crossTenantDataExposed: false,
   };

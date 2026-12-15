@@ -224,3 +224,47 @@ export function assertPlatformEmailStudioSendDisarmed(
 ): boolean {
   return session.sendArmed === false && SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED === false;
 }
+
+/** In-session version history for Platform workspace (original + working revisions). */
+export type PlatformEmailStudioHistoryEntry = {
+  label: "original" | "working" | "approved_inactive";
+  subject: string;
+  revision: string | null;
+  approvalState: EmailStudioApprovalState;
+};
+
+export function listPlatformEmailStudioHistory(
+  session: PlatformEmailStudioSession,
+): readonly PlatformEmailStudioHistoryEntry[] {
+  return [
+    {
+      label: "original",
+      subject: session.original.subject,
+      revision: session.original.revision,
+      approvalState: "original",
+    },
+    {
+      label: "working",
+      subject: session.working.subject,
+      revision: session.working.revision,
+      approvalState: session.approvalState,
+    },
+  ];
+}
+
+/** Update a visible non-locked section content field. */
+export function updatePlatformEmailStudioSection(
+  session: PlatformEmailStudioSession,
+  sectionId: string,
+  contentPatch: Record<string, string>,
+): PlatformEmailStudioSession {
+  const sections = session.working.sections.map((s) => {
+    if (s.id !== sectionId || s.locked) return s;
+    return { ...s, content: { ...s.content, ...contentPatch } };
+  });
+  return {
+    ...session,
+    working: { ...session.working, sections, versionStatus: "draft" },
+    approvalState: "draft",
+  };
+}
