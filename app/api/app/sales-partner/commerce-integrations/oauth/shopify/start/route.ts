@@ -10,6 +10,7 @@ import {
   CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED,
   getShopifyPlatformAppEnv,
 } from "@/lib/commerce-integration-center/live-oauth-vault-gate";
+import { buildCicOperationalEvent } from "@/lib/commerce-integration-center/operational-events";
 import {
   buildShopifyAuthorizeUrl,
   createShopifyOAuthState,
@@ -23,20 +24,29 @@ const OAUTH_COOKIE = "aipify_cic_shopify_oauth";
 export async function POST(request: Request) {
   try {
     if (!CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED) {
+      const operational = buildCicOperationalEvent({
+        kind: "connector_failure",
+        providerId: "shopify",
+        reasonCode: "live_oauth_not_activated",
+      });
       return NextResponse.json(
-        { ok: false, error: "live_oauth_not_activated", liveOAuth: false },
+        { ok: false, error: "live_oauth_not_activated", operational },
         { status: 403, headers: NO_STORE },
       );
     }
 
     const platform = getShopifyPlatformAppEnv();
     if (!platform) {
+      const operational = buildCicOperationalEvent({
+        kind: "connector_failure",
+        providerId: "shopify",
+        reasonCode: "platform_credentials_not_configured",
+      });
       return NextResponse.json(
         {
           ok: false,
           error: "platform_credentials_not_configured",
-          liveOAuth: true,
-          hint: "AIPIFY_SHOPIFY_APP_CLIENT_ID/SECRET required on Production aliases",
+          operational,
         },
         { status: 503, headers: NO_STORE },
       );

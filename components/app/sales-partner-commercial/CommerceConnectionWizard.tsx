@@ -1,18 +1,18 @@
 "use client";
 
 /**
- * Six-step Commerce Integration connection wizard (Phase B).
- * Authorize/test never simulate success — CTAs stay blocked until server verification.
+ * Six-step Commerce Integration connection wizard.
+ * Live authorize capability comes from server authorize-status — never client env.
  */
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle,
   KeyRound,
   Layers,
-  Plug,
   ShieldCheck,
   Store,
   TestTube2,
@@ -24,21 +24,31 @@ import {
   advanceCicWizardStep,
   createCicWizardSession,
   getCicAdapter,
-  prepareCicAuthorizeFlow,
+  mapCicScopesToLabelKeys,
   refreshWizardDisabledReason,
   retreatCicWizardStep,
   type CicProviderId,
   type CicWizardSession,
 } from "@/lib/commerce-integration-center";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { IntegrationProviderLogo } from "./IntegrationProviderLogo";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
   providerId: CicProviderId;
-  /** Set after OAuth callback redirect — server-verified only. */
   initialAuthorized?: boolean;
   initialConnectionId?: string | null;
   onClose: () => void;
+};
+
+type AuthorizeStatus = {
+  ok: boolean;
+  canAuthorize: boolean;
+  readiness?: "ready" | "unavailable";
+  method: "oauth2" | "api_key" | "not_prepared";
+  startPath: string | null;
+  vaultSavePath: string | null;
+  requestedScopes: string[];
 };
 
 function stepTitle(
@@ -53,6 +63,16 @@ function disabledCopy(
   labels: SalesPartnerCommercialLabels,
 ): string | null {
   if (!key) return null;
+  if (key === "cicWizardBlockedAwaitingAuthYes") {
+    return labels.cicWizardBlockedUnavailable;
+  }
+  return labels[key];
+}
+
+function scopeLabel(
+  key: ReturnType<typeof mapCicScopesToLabelKeys>[number],
+  labels: SalesPartnerCommercialLabels,
+): string {
   return labels[key];
 }
 
@@ -72,11 +92,11 @@ export function CommerceConnectionWizard({
       scopesReviewed: true,
       merchantConsentAck: true,
       authorizedVerified: true,
-      externalAccountLabel: "oauth_callback",
+      liveAuthorizeAvailable: true,
+      externalAccountLabel: "authorized",
     });
   });
   const adapter = useMemo(() => getCicAdapter(providerId), [providerId]);
-  const authorizePrep = useMemo(() => prepareCicAuthorizeFlow(providerId), [providerId]);
   const stepDef = CIC_WIZARD_STEP_DEFS.find((s) => s.id === session.step)!;
   const blocked = disabledCopy(session.disabledReasonKey, labels);
   const [shopDomain, setShopDomain] = useState("");
@@ -91,13 +111,72 @@ export function CommerceConnectionWizard({
     initialConnectionId,
   );
   const [testBusy, setTestBusy] = useState(false);
+  const [authStatus, setAuthStatus] = useState<AuthorizeStatus | null>(null);
+
+  const isShopify = providerId === "shopify";
+  const isWoo = providerId === "woocommerce";
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadStatus() {
+      try {
+        const res = await fetch(
+          `/api/app/sales-partner/commerce-integrations/authorize-status?providerId=${encodeURIComponent(providerId)}`,
+          { credentials: "same-origin" },
+        );
+        const body = (await res.json().catch(() => null)) as AuthorizeStatus | null;
+        if (cancelled) return;
+        if (!res.ok || !body?.ok) {
+          setAuthStatus(null);
+          setSession((prev) =>
+            refreshWizardDisabledReason({
+              ...prev,
+              liveAuthorizeAvailable: false,
+            }),
+          );
+          return;
+        }
+        setAuthStatus(body);
+        setSession((prev) =>
+          refreshWizardDisabledReason({
+            ...prev,
+            liveAuthorizeAvailable: body.canAuthorize === true,
+            environment: "live",
+          }),
+        );
+      } catch {
+        if (cancelled) return;
+        setSession((prev) =>
+          refreshWizardDisabledReason({
+            ...prev,
+            liveAuthorizeAvailable: false,
+          }),
+        );
+      }
+    }
+    void loadStatus();
+    return () => {
+      cancelled = true;
+    };
+  }, [providerId]);
+
+  const scopeKeys = useMemo(() => {
+    const scopes =
+      authStatus?.requestedScopes?.length
+        ? authStatus.requestedScopes
+        : adapter?.requestedScopes ?? [];
+    return mapCicScopesToLabelKeys(scopes);
+  }, [authStatus, adapter]);
 
   async function startShopifyAuthorize() {
-    if (authorizePrep.method !== "oauth2" || !authorizePrep.liveOAuth) return;
+    if (!authStatus?.canAuthorize || authStatus.method !== "oauth2" || !authStatus.startPath) {
+      setAuthNotice(labels.cicWizardBlockedUnavailable);
+      return;
+    }
     setAuthBusy(true);
     setAuthNotice(null);
     try {
-      const res = await fetch(authorizePrep.startPath, {
+      const res = await fetch(authStatus.startPath, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -111,11 +190,13 @@ export function CommerceConnectionWizard({
         error?: string;
       } | null;
       if (!res.ok || !body?.authorize_url) {
-        setAuthNotice(
-          body?.error === "platform_credentials_not_configured"
-            ? labels.cicWizardPlatformCredMissing
-            : labels.cicWizardAuthorizeFailed,
-        );
+        if (body?.error === "platform_credentials_not_configured") {
+          setAuthNotice(labels.cicWizardSetupUnavailable);
+        } else if (body?.error === "invalid_shop_domain") {
+          setAuthNotice(labels.cicWizardShopifyShopInvalid);
+        } else {
+          setAuthNotice(labels.cicWizardAuthorizeFailed);
+        }
         return;
       }
       window.location.assign(body.authorize_url);
@@ -126,12 +207,15 @@ export function CommerceConnectionWizard({
     }
   }
 
-  async function saveWooVault() {
-    if (authorizePrep.method !== "api_key" || !authorizePrep.liveOAuth) return;
+  async function saveWooCredentials() {
+    if (!authStatus?.canAuthorize || authStatus.method !== "api_key" || !authStatus.vaultSavePath) {
+      setAuthNotice(labels.cicWizardBlockedUnavailable);
+      return;
+    }
     setAuthBusy(true);
     setAuthNotice(null);
     try {
-      const res = await fetch(authorizePrep.vaultSavePath, {
+      const res = await fetch(authStatus.vaultSavePath, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -158,6 +242,7 @@ export function CommerceConnectionWizard({
         refreshWizardDisabledReason({
           ...session,
           authorizedVerified: true,
+          liveAuthorizeAvailable: true,
         }),
       );
       setAuthNotice(labels.cicWizardAuthorizeSaved);
@@ -176,26 +261,17 @@ export function CommerceConnectionWizard({
     setTestBusy(true);
     setAuthNotice(null);
     try {
-      const useCicLiveHealth =
-        providerId === "shopify" || providerId === "woocommerce";
       const res = await fetch(
-        useCicLiveHealth
-          ? "/api/app/sales-partner/commerce-integrations/health"
-          : "/api/app-portal/integrations/test",
+        "/api/app/sales-partner/commerce-integrations/health",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(
-            useCicLiveHealth
-              ? { connectionId, providerId }
-              : { connection_id: connectionId },
-          ),
+          body: JSON.stringify({ connectionId, providerId }),
         },
       );
       const body = (await res.json().catch(() => null)) as {
         success?: boolean;
         ok?: boolean;
-        error?: string;
       } | null;
       if (!res.ok || body?.success === false || body?.ok === false) {
         setAuthNotice(labels.cicWizardTestFailed);
@@ -205,6 +281,7 @@ export function CommerceConnectionWizard({
         refreshWizardDisabledReason({
           ...session,
           healthPassed: true,
+          liveAuthorizeAvailable: true,
         }),
       );
       setAuthNotice(labels.cicWizardTestPassed);
@@ -214,6 +291,22 @@ export function CommerceConnectionWizard({
       setTestBusy(false);
     }
   }
+
+  const authorizeTitle = isShopify
+    ? labels.cicWizardShopifyConnectTitle
+    : isWoo
+      ? labels.cicWizardWooConnectTitle
+      : labels.cicWizardAuthorizeHeading;
+  const authorizeBody = isShopify
+    ? labels.cicWizardShopifyConnectBody
+    : isWoo
+      ? labels.cicWizardWooConnectBody
+      : labels.cicWizardAuthorizeBody;
+  const primaryConnectLabel = isShopify
+    ? labels.cicWizardShopifyConnectAction
+    : isWoo
+      ? labels.cicWizardWooConnectAction
+      : labels.cicWizardAuthorizeAction;
 
   return (
     <div
@@ -225,12 +318,14 @@ export function CommerceConnectionWizard({
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[color:var(--aipify-border)] bg-white shadow-lg">
         <header className="flex items-start justify-between gap-3 border-b border-[color:var(--aipify-border)] px-5 py-4">
           <div className="flex gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[color:var(--aipify-companion-purple)]/10 text-[color:var(--aipify-companion-purple)]">
-              <Plug className="h-4 w-4" aria-hidden />
-            </span>
+            <IntegrationProviderLogo providerId={providerId} size="sm" />
             <div>
               <h2 id="cic-wizard-title" className="font-semibold">
-                {labels.cicWizardTitle}
+                {isShopify
+                  ? labels.cicWizardShopifyConnectTitle
+                  : isWoo
+                    ? labels.cicWizardWooConnectTitle
+                    : labels.cicWizardTitle}
               </h2>
               <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.cicWizardSubtitle}
@@ -295,23 +390,23 @@ export function CommerceConnectionWizard({
               <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.cicWizardAccountBody}
               </p>
-              <p className="mt-3 text-sm">
-                <span className="font-medium">{labels.cicWizardEnvironment}: </span>
-                {session.environment === "test"
-                  ? labels.cicWizardEnvTest
-                  : labels.cicWizardEnvLive}
-              </p>
             </div>
           ) : null}
 
           {session.step === "review_permissions" ? (
             <div className="rounded-xl border border-[color:var(--aipify-border)] p-4">
               <p className="text-sm font-medium">{labels.cicWizardScopesHeading}</p>
+              <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.cicWizardScopesIntro}
+              </p>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[color:var(--aipify-text-secondary)]">
-                {(adapter?.requestedScopes ?? []).map((scope) => (
-                  <li key={scope}>{scope}</li>
+                {scopeKeys.map((key) => (
+                  <li key={key}>{scopeLabel(key, labels)}</li>
                 ))}
               </ul>
+              <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.cicWizardScopesSecurityNote}
+              </p>
               <label className="mt-4 flex items-start gap-2 text-sm">
                 <input
                   type="checkbox"
@@ -336,41 +431,34 @@ export function CommerceConnectionWizard({
               <div className="flex gap-2">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-[color:var(--aipify-companion-purple)]" />
                 <div>
-                  <p className="text-sm font-medium">{labels.cicWizardAuthorizeHeading}</p>
+                  <p className="text-sm font-medium">{authorizeTitle}</p>
                   <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-                    {labels.cicWizardAuthorizeBody}
+                    {authorizeBody}
                   </p>
                 </div>
               </div>
-              <div className="rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-3 py-3 text-sm">
-                <p className="font-medium">{labels.cicWizardPlatformCredHeading}</p>
-                <p className="mt-1 text-[color:var(--aipify-text-secondary)]">
-                  {labels.cicWizardPlatformCredBody}
-                </p>
-                <p className="mt-3 font-medium">{labels.cicWizardMerchantAuthHeading}</p>
-                <p className="mt-1 text-[color:var(--aipify-text-secondary)]">
-                  {labels.cicWizardMerchantAuthBody}
-                </p>
-                {authorizePrep.method === "oauth2" ? (
-                  <p className="mt-3 text-[color:var(--aipify-text-muted)]">
-                    {authorizePrep.liveOAuth
-                      ? labels.cicWizardShopifyLiveHint
-                      : labels.cicWizardShopifyPrepHint}
-                  </p>
-                ) : null}
-                {authorizePrep.method === "api_key" ? (
-                  <p className="mt-3 text-[color:var(--aipify-text-muted)]">
-                    {authorizePrep.liveOAuth
-                      ? labels.cicWizardWooLiveHint
-                      : labels.cicWizardWooPrepHint}
-                  </p>
-                ) : null}
-                <p className="mt-3 text-[color:var(--aipify-text-muted)]">
-                  {labels.cicWizardVaultOnlyHint}
-                </p>
-              </div>
 
-              {authorizePrep.liveOAuth ? (
+              {session.liveAuthorizeAvailable === null ? (
+                <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                  {labels.cicWizardBlockedLoading}
+                </p>
+              ) : null}
+
+              {session.liveAuthorizeAvailable === false ? (
+                <div className="space-y-3 rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-3 py-3">
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                    {labels.cicWizardBlockedUnavailable}
+                  </p>
+                  <Link
+                    href="/app/support-ai-engine"
+                    className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
+                  >
+                    {labels.cicWizardContactSupport}
+                  </Link>
+                </div>
+              ) : null}
+
+              {session.liveAuthorizeAvailable === true ? (
                 <div className="space-y-3">
                   <label className="flex items-start gap-2 text-sm">
                     <input
@@ -389,7 +477,7 @@ export function CommerceConnectionWizard({
                     <span>{labels.cicWizardMerchantConsent}</span>
                   </label>
 
-                  {authorizePrep.method === "oauth2" ? (
+                  {isShopify ? (
                     <div className="space-y-2">
                       <label className="block text-sm font-medium" htmlFor="cic-shop-domain">
                         {labels.cicWizardShopifyShopLabel}
@@ -413,17 +501,12 @@ export function CommerceConnectionWizard({
                         onClick={() => void startShopifyAuthorize()}
                         className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        {labels.cicWizardAuthorizeAction}
+                        {primaryConnectLabel}
                       </button>
-                      {!authorizePrep.platformAppConfigured ? (
-                        <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                          {labels.cicWizardPlatformCredMissing}
-                        </p>
-                      ) : null}
                     </div>
                   ) : null}
 
-                  {authorizePrep.method === "api_key" ? (
+                  {isWoo ? (
                     <div className="space-y-2">
                       <label className="block text-sm font-medium" htmlFor="cic-woo-url">
                         {labels.cicWizardWooStoreLabel}
@@ -467,10 +550,10 @@ export function CommerceConnectionWizard({
                           !consumerKey.trim() ||
                           !consumerSecret.trim()
                         }
-                        onClick={() => void saveWooVault()}
+                        onClick={() => void saveWooCredentials()}
                         className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        {labels.cicWizardVaultSaveAction}
+                        {primaryConnectLabel}
                       </button>
                     </div>
                   ) : null}
@@ -489,16 +572,14 @@ export function CommerceConnectionWizard({
               <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.cicWizardTestBody}
               </p>
-              {authorizePrep.liveOAuth ? (
-                <button
-                  type="button"
-                  disabled={testBusy || !session.authorizedVerified}
-                  onClick={() => void runConnectionTest()}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {labels.cicWizardTestAction}
-                </button>
-              ) : null}
+              <button
+                type="button"
+                disabled={testBusy || !session.authorizedVerified}
+                onClick={() => void runConnectionTest()}
+                className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {labels.cicWizardTestAction}
+              </button>
               {authNotice ? (
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]">{authNotice}</p>
               ) : null}
@@ -514,7 +595,12 @@ export function CommerceConnectionWizard({
             </div>
           ) : null}
 
-          {blocked ? (
+          {blocked && session.step !== "authorize" ? (
+            <p className="text-sm text-[color:var(--aipify-text-muted)]">{blocked}</p>
+          ) : null}
+          {blocked &&
+          session.step === "authorize" &&
+          session.disabledReasonKey === "cicWizardBlockedNeedsServerAuth" ? (
             <p className="text-sm text-[color:var(--aipify-text-muted)]">{blocked}</p>
           ) : null}
         </div>
@@ -546,7 +632,7 @@ export function CommerceConnectionWizard({
                   setSession(
                     advanceCicWizardStep({
                       ...session,
-                      externalAccountLabel: "pending_selection",
+                      externalAccountLabel: "selected",
                     }),
                   );
                   return;

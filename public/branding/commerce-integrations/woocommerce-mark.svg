@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-label="WooCommerce">
   <title>WooCommerce</title>
-  <!-- TEMPORARY FALLBACK — not official Woo brand kit. Logos require Automattic trademark license (woocommerce.com/trademark-guidelines). -->
-  <text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#7F54B3" letter-spacing="-0.5">WooCommerce</text>
+  <circle cx="36" cy="40" r="22" fill="#96588A"/>
+  <path d="M28 34c2.2-3.4 6.4-3.4 8.6 0l5.4 8.4c.6.9-.1 2.1-1.2 2.1h-2.4l-2.8-4.6c-.5-.8-1.7-.8-2.2 0L30.6 44.5H28.2c-1.1 0-1.8-1.2-1.2-2.1L28 34z" fill="#fff"/>
+  <text x="70" y="50" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#7F54B3">WooCommerce</text>
 </svg>

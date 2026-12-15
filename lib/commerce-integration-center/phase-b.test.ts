@@ -9,6 +9,7 @@ import {
   isCicPhaseBWizardProvider,
   planProductImport,
   reconcileDualSourceSale,
+  refreshWizardDisabledReason,
   verifyHmacSha256Hex,
 } from "./index";
 import { SHOPIFY_MOCK_PRODUCTS } from "./adapters/shopify";
@@ -25,8 +26,19 @@ assert.equal(session.step, "review_permissions");
 assert.equal(session.disabledReasonKey, "cicWizardBlockedNeedsScopes");
 session = advanceCicWizardStep({ ...session, scopesReviewed: true });
 assert.equal(session.step, "authorize");
-assert.equal(session.disabledReasonKey, "cicWizardBlockedAwaitingAuthYes");
+assert.equal(session.disabledReasonKey, "cicWizardBlockedLoading");
 assert.equal(session.authorizedVerified, false);
+session = refreshWizardDisabledReason({
+  ...session,
+  liveAuthorizeAvailable: true,
+  merchantConsentAck: true,
+});
+assert.equal(session.disabledReasonKey, "cicWizardBlockedNeedsServerAuth");
+session = refreshWizardDisabledReason({
+  ...session,
+  liveAuthorizeAvailable: false,
+});
+assert.equal(session.disabledReasonKey, "cicWizardBlockedUnavailable");
 
 async function main() {
 const shopify = getCicAdapter("shopify");

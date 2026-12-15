@@ -1,0 +1,101 @@
+AIPIFY — COMMERCE AUTHORIZATION P0 + CUSTOMER LANGUAGE + BRAND LOGOS
+Agent 4 | 2026-12-15
+Branch: agent4/cic-auth-p0-customer-language-20261208
+MERCHANT_CONNECTION=PENDING · SQL=NO · UNO_NIGHT_SHOPIFY_APP=UNTOUCHED
+
+────────────────────────────────────────
+1) EXACT AUTHORIZATION BLOCKER (runtime)
+────────────────────────────────────────
+Root cause observed in Production QA:
+
+  Client wizard inferred live authorize from browser-visible env.
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED and AIPIFY_CORE_ENV are
+  server-only. Client evaluation resolved to false → Continue disabled
+  and developer wording (vault / merchant credentials / YES) was shown.
+
+Fix shipped in this job:
+
+  GET /api/app/sales-partner/commerce-integrations/authorize-status
+  returns canAuthorize from server truth only.
+  Wizard sets liveAuthorizeAvailable from that response.
+  Customer responses no longer expose env flags or YES/vault jargon.
+
+Server canAuthorize when ALL of:
+
+  1) AIPIFY_CORE_ENV=production
+  2) CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED=true
+     (both Vercel Production aliases)
+  3) AIPIFY_SHOPIFY_APP_CLIENT_ID + AIPIFY_SHOPIFY_APP_CLIENT_SECRET present
+  4) Organization commercial license ready + mayOperate
+  5) Caller has settings.manage (owner/admin class)
+  6) Shopify OAuth callback allowlisted:
+     https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+
+Prior owner config evidence (docs/platform/AIPIFY_SHOPIFY_OWNER_CONFIGURATION_COMPLETE_RESULT.text):
+  Shopify app client id/secret PRESENT on both Production aliases.
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED PRESENT.
+  Confirm AIPIFY_CORE_ENV=production still set after any redeploy.
+
+────────────────────────────────────────
+2) EXACT OWNER ACTION / PROTECTED YES
+────────────────────────────────────────
+Ordinary code (this PR): merge → LIVE when checks green.
+
+Protected / owner (separate exact YES — do not bypass):
+
+  A. Confirm Production env on BOTH aliases still has:
+       AIPIFY_CORE_ENV=production
+       CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED=true
+       AIPIFY_SHOPIFY_APP_CLIENT_ID / SECRET
+     If missing: YES token historically used —
+       cic_shopify_woocommerce_live_oauth_vault_production
+       (see AIPIFY_SHOPIFY_APP_ENV_CREDENTIALS_YES_PACK.text)
+
+  B. Shopify Partners allowlist must include exact callback above.
+     Install URL:
+       https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install
+
+  C. First merchant authorize in UnoNight APP after LIVE redeploy
+     (no UnoNight.com Shopify app changes; no hardcoding).
+
+  D. Still locked without separate YES:
+       durable compliance redact/export
+       economic activation / payouts
+       App Store submit
+
+No new SQL in this job. Webhook verify SQL candidate remains prior pack
+  20261208220000_cic_webhook_verify_material_v1.sql
+  SHA256 7766729c… (not applied here).
+
+────────────────────────────────────────
+3) CUSTOMER LANGUAGE + KOMPIS
+────────────────────────────────────────
+Removed customer-facing vault / YES / env / RPC / raw scope names.
+Provider-specific Connect to Shopify / WooCommerce copy.
+Human-readable scopes (products, orders, inventory).
+Localized blocked state + Contact support.
+Kompis/Buddy help entry on Integration Center → /app/assistant.
+Locales: en no sv da pl uk es.
+
+────────────────────────────────────────
+4) BRAND LOGOS
+────────────────────────────────────────
+Local SVG presentation marks for all registered external providers.
+WordPress remains OFFICIAL PNG.
+API/Webhooks + Universal Tracking keep Aipify purple Lucide/icons.
+Shared IntegrationProviderLogo + registry brand.src.
+No hotlinks. object-contain · centered · aspect ratio preserved.
+TEMPORARY_FALLBACK until owner supplies authorized brand kits.
+
+────────────────────────────────────────
+5) FLAGS
+────────────────────────────────────────
+OPERATIONAL_AUTHORIZE_UI=prepared (server authorize-status)
+OPERATIONAL_MERCHANT_E2E=false until owner confirms env + Partners + first OAuth
+CUSTOMER_LANGUAGE=updated
+BRAND_LOGOS=local_presentation_marks
+PROTECTED_YES_REQUIRED=confirm Production env + Partners allowlist if drift
+UNO_NIGHT_COM_SHOPIFY=untouched
+
+STOP.
+END.
