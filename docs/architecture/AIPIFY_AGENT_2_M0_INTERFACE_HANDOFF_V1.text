@@ -1,7 +1,22 @@
-AIPIFY AGENT 2 — PKG-M0 INTERFACE HANDOFF (SEALED)
+AIPIFY AGENT 2 — PKG-M0 INTERFACE HANDOFF (SEALED) + OWNERSHIP CORRECTION
 Owner: Agent 2 | Aipify Group AS | 2026-12-15
 Contract version: 1.0.0 (MASTER_REGISTRY_CONTRACT_VERSION)
 Module: lib/core/master-registry/
+PKG-M0 STATUS: CLOSED (merged PR #969 @ 9b133b1f6) — do not repeat M0 work.
+
+================================================================================
+APPROVED FIVE-AGENT OWNERSHIP (owner decision — FINAL)
+================================================================================
+This map SUPERSEDES any temporary A1–A5 swimlane labels in earlier drafts.
+
+Agent 1: Business & Commercial Engines
+Agent 2: Master Registry, Robot Foundation & Orchestration  ← owns shared Core contracts
+Agent 3: Platform Control Center & Communication
+Agent 4: Website & Page Studio
+Agent 5: Booking, Calendar & Connect
+
+Code: FOUNDATION_AGENT_ASSIGNMENTS / getFoundationAgentAssignment()
+      in lib/core/master-registry/agent-ownership.ts
 
 ================================================================================
 OWNERSHIP
@@ -39,40 +54,47 @@ Orchestration adapters (reuse Connect + Trust Action — no new queue):
   admitMasterProviderEvent()
   gateMasterActionRequest()
   MASTER_ORCHESTRATION_DESIGN
-  Types: MasterActionRequest, MasterActionResult, MasterJobMetadata
+  getDurableOrchestrationRouting()
+  decideDeadLetterOrRetry()
+  gateOrchestrationBudget()
+  Types: MasterActionRequest, MasterActionResult, MasterJobMetadata, …
 
 Contribution:
   previewMasterRegistryContribution()
   MasterRegistryContributionProposal
+
+Agent ownership map:
+  FOUNDATION_AGENT_ASSIGNMENTS
+  getFoundationAgentAssignment()
 
 Connect capability tags (reuse, do not fork):
   discovery | knowledge | synchronization | integration | tracking | health | billing
   via lib/aipify-connect (CONNECT_ROBOTS_ACTIVATED=false)
 
 ================================================================================
-EXAMPLES FOR ALL FOUR OTHER AGENTS
+EXAMPLES BY APPROVED AGENT NUMBER
 ================================================================================
-A1 Core/robot orchestration:
-  import { buildMasterJobMetadata, gateMasterJobExecution, MASTER_ORCHESTRATION_DESIGN } from "@/lib/core/master-registry";
-  // physicalRouting = companion_queue_pattern until Connect SQL YES
-  // Never activate workers in M0
+Agent 1 — Business & Commercial:
+  import { getMasterEngineDescriptor } from "@/lib/core/master-registry";
+  getMasterEngineDescriptor("commerce.cic");
+  getMasterEngineDescriptor("billing.stripe");
 
-A2 Website / Page Studio:
-  import { getMasterEngineDescriptor, previewMasterRegistryContribution } from "@/lib/core/master-registry";
-  const page = getMasterEngineDescriptor("page.studio.sales_partner");
-  // Propose FUTURE descriptors via contribution preview; Agent 2 merges later
+Agent 2 — Master Registry & Orchestration (this owner):
+  Shared contracts only; durable design helpers; no silent type forks by others.
 
-A3 Booking / Calendar:
-  const booking = getMasterEngineDescriptor("booking.calendar");
-  // catalogReadiness=contract_only; do not claim LIVE
-
-A4 Connect / adapters:
-  import { admitMasterProviderEvent, gateMasterJobExecution } from "@/lib/core/master-registry";
-  // Same admit/gate as Connect PKG-1; robots remain off
-
-A5 Platform Control Center:
+Agent 3 — Platform Control Center & Communication:
   import { buildMasterEngineInventory, buildMasterInventoryReadModelFixture } from "@/lib/core/master-registry";
-  // Read-only inventory; never display healthy when runtimeEvidence unknown/unverified/off/partial
+  // Never display healthy when runtimeEvidence unknown|unverified|off|partial
+
+Agent 4 — Website & Page Studio:
+  import { getMasterEngineDescriptor, previewMasterRegistryContribution } from "@/lib/core/master-registry";
+  getMasterEngineDescriptor("website.cms");
+  getMasterEngineDescriptor("page.studio.sales_partner");
+  // Frozen Website Kompis public chain — named approval to change
+
+Agent 5 — Booking, Calendar & Connect:
+  import { admitMasterProviderEvent, gateMasterJobExecution, getDurableOrchestrationRouting } from "@/lib/core/master-registry";
+  // Robots remain off until owner YES; booking catalogReadiness=contract_only
 
 ================================================================================
 STATE / EVENT / ACTION
@@ -84,7 +106,8 @@ Unknown health preserved explicitly in inventory fixture
 
 Scheduling policy (design):
   event-driven; bounded retries/backoff; dead-letter in contract; cost caps;
-  NO active wait loops; NO worker/cron activation in M0; NO third queue
+  NO active wait loops; NO worker/cron activation without owner YES; NO third queue
+  Physical routing: companion claim/lease/retry; Connect jobs SQL PREPARED_ONLY
 
 ================================================================================
 FIXTURE
@@ -97,14 +120,15 @@ buildMasterInventoryReadModelFixture() distinguishes:
   unverified forced away from false healthy (billing.stripe)
 
 ================================================================================
-M0 ACCEPTANCE
+M0 ACCEPTANCE (CLOSED)
 ================================================================================
-- Registry completeness for report IDs
-- Unique IDs + dependency validation
-- Fail-closed authorization
-- Unknown state preserved
-- Compatible with Connect PKG-1
-- Tests: lib/core/master-registry/master-registry.contract.test.ts
+- Registry completeness for report IDs — DONE
+- Unique IDs + dependency validation — DONE
+- Fail-closed authorization — DONE
+- Unknown state preserved — DONE
+- Compatible with Connect PKG-1 — DONE
+- Tests: lib/core/master-registry/master-registry.contract.test.ts — DONE
+- Merged: PR #969 @ 9b133b1f6
 
 Later orchestration implementation only within this design + protected YES gates.
 No auth changes. No frozen Website Kompis public chain changes.
