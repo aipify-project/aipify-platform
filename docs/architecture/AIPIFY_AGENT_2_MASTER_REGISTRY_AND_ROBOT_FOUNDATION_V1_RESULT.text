@@ -1,0 +1,25 @@
+AIPIFY_AGENT_2_MASTER_REGISTRY_AND_ROBOT_FOUNDATION_V1 — RESULT
+Agent 2 | PKG-M0 | 2026-12-15
+
+BASELINE: origin/main 81b7166 (#968 Connect PKG-1)
+MODULE: lib/core/master-registry/
+HANDOFF: docs/architecture/AIPIFY_AGENT_2_M0_INTERFACE_HANDOFF_V1.text
+
+PHASE A: Master registry descriptors for all Master Architecture RESULT §2 IDs
+  ENGINE/MODULE classification; FUTURE not invented beyond report IDs
+  Validation: unique IDs, deps, cycles, capabilities, layers, Level 4 ban
+  Platform inventory read model — unknown never healthy
+
+PHASE B: Orchestration adapters over Connect + Trust Action
+  Job metadata, event admit, action gate
+  Queue decision: companion claim/lease pattern; Connect SQL PREPARED_ONLY
+  No worker/cron activation; companion behavior unchanged; no third queue
+
+PHASE C: Sealed handoff for A1–A5 with contribution convention
+
+TESTS: npx tsx --test lib/core/master-registry/master-registry.contract.test.ts
+SQL_APPLIED=false | ROBOTS_ACTIVATED=false | STRIPE_CHANGED=false | AUTH_CHANGED=false
+
+COMPLETED: M0 interface handoff sealed
+BLOCKED_FOR_LATER: durable Connect SQL YES; worker activation YES; customer activation until auth operational
+NEXT: Other agents may consume handoff; Agent 2 does not auto-start M1–M5

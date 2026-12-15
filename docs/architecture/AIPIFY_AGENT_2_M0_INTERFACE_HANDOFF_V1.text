@@ -1,0 +1,112 @@
+AIPIFY AGENT 2 — PKG-M0 INTERFACE HANDOFF (SEALED)
+Owner: Agent 2 | Aipify Group AS | 2026-12-15
+Contract version: 1.0.0 (MASTER_REGISTRY_CONTRACT_VERSION)
+Module: lib/core/master-registry/
+
+================================================================================
+OWNERSHIP
+================================================================================
+Agent 2 owns shared registry / event / action / job contracts under lib/core/master-registry/.
+Other agents MUST:
+  - Import sealed exports from @/lib/core/master-registry (or ./index)
+  - Contribute domain descriptors via previewMasterRegistryContribution() proposals
+  - NEVER edit shared contract types independently
+  - If a contract gap exists: report exactProposedChange to Agent 2; continue domain scope
+
+Domain engines own business rules — not the registry.
+
+================================================================================
+EXPORTED PATHS / TYPES (consume these)
+================================================================================
+Entry: lib/core/master-registry/index.ts
+
+Static registry:
+  MASTER_REGISTRY_CONTRACT_VERSION
+  MASTER_ENGINE_DESCRIPTORS
+  MASTER_REPORT_ENGINE_IDS
+  getMasterEngineDescriptor()
+  validateMasterRegistry()
+  Types: MasterEngineId, MasterEngineDescriptor, MasterEngineKind, …
+
+Platform inventory (read-only, redacted):
+  buildMasterEngineInventory()
+  buildMasterInventoryReadModelFixture()
+  MasterEngineInventoryRow (secretsExposed=false, crossTenantDataExposed=false)
+
+Orchestration adapters (reuse Connect + Trust Action — no new queue):
+  buildMasterJobMetadata()
+  gateMasterJobExecution()
+  admitMasterProviderEvent()
+  gateMasterActionRequest()
+  MASTER_ORCHESTRATION_DESIGN
+  Types: MasterActionRequest, MasterActionResult, MasterJobMetadata
+
+Contribution:
+  previewMasterRegistryContribution()
+  MasterRegistryContributionProposal
+
+Connect capability tags (reuse, do not fork):
+  discovery | knowledge | synchronization | integration | tracking | health | billing
+  via lib/aipify-connect (CONNECT_ROBOTS_ACTIVATED=false)
+
+================================================================================
+EXAMPLES FOR ALL FOUR OTHER AGENTS
+================================================================================
+A1 Core/robot orchestration:
+  import { buildMasterJobMetadata, gateMasterJobExecution, MASTER_ORCHESTRATION_DESIGN } from "@/lib/core/master-registry";
+  // physicalRouting = companion_queue_pattern until Connect SQL YES
+  // Never activate workers in M0
+
+A2 Website / Page Studio:
+  import { getMasterEngineDescriptor, previewMasterRegistryContribution } from "@/lib/core/master-registry";
+  const page = getMasterEngineDescriptor("page.studio.sales_partner");
+  // Propose FUTURE descriptors via contribution preview; Agent 2 merges later
+
+A3 Booking / Calendar:
+  const booking = getMasterEngineDescriptor("booking.calendar");
+  // catalogReadiness=contract_only; do not claim LIVE
+
+A4 Connect / adapters:
+  import { admitMasterProviderEvent, gateMasterJobExecution } from "@/lib/core/master-registry";
+  // Same admit/gate as Connect PKG-1; robots remain off
+
+A5 Platform Control Center:
+  import { buildMasterEngineInventory, buildMasterInventoryReadModelFixture } from "@/lib/core/master-registry";
+  // Read-only inventory; never display healthy when runtimeEvidence unknown/unverified/off/partial
+
+================================================================================
+STATE / EVENT / ACTION
+================================================================================
+Event: admitMasterProviderEvent → ConnectProviderEventEnvelope (tenant from connection only)
+Job: buildMasterJobMetadata → ConnectJobContract + routing metadata
+Action: gateMasterActionRequest — Level 4 prohibited; entitlement required; no arbitrary execution
+Unknown health preserved explicitly in inventory fixture
+
+Scheduling policy (design):
+  event-driven; bounded retries/backoff; dead-letter in contract; cost caps;
+  NO active wait loops; NO worker/cron activation in M0; NO third queue
+
+================================================================================
+FIXTURE
+================================================================================
+buildMasterInventoryReadModelFixture() distinguishes:
+  verified/healthy (master.structure)
+  off/inactive (connect.core)
+  partial/unknown (companion.runtime)
+  unknown (booking.calendar)
+  unverified forced away from false healthy (billing.stripe)
+
+================================================================================
+M0 ACCEPTANCE
+================================================================================
+- Registry completeness for report IDs
+- Unique IDs + dependency validation
+- Fail-closed authorization
+- Unknown state preserved
+- Compatible with Connect PKG-1
+- Tests: lib/core/master-registry/master-registry.contract.test.ts
+
+Later orchestration implementation only within this design + protected YES gates.
+No auth changes. No frozen Website Kompis public chain changes.
+
+END HANDOFF.
