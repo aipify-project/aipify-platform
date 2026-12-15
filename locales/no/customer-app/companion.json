@@ -2377,6 +2377,10 @@
     },
     "seoTitle": "SEO-tittel",
     "seoDescription": "Metabeskrivelse",
-    "unsavedWarning": "Du har ulagrede endringer. Lagre utkastet før du går videre."
+    "unsavedWarning": "Du har ulagrede endringer. Lagre utkastet før du går videre.",
+    "prepareCandidate": "Klargjør publiseringskandidat",
+    "publishYesGated": "Live-publisering krever eiergodkjenning. Utkast og kandidat forblir klare.",
+    "rollbackYesGated": "Live-tilbakerulling krever eiergodkjenning. Historikk bevares.",
+    "mediaAttach": "Legg til media"
   }
 }

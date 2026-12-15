@@ -2377,6 +2377,10 @@
     },
     "seoTitle": "SEO title",
     "seoDescription": "Meta description",
-    "unsavedWarning": "You have unsaved changes. Save your draft before leaving."
+    "unsavedWarning": "You have unsaved changes. Save your draft before leaving.",
+    "prepareCandidate": "Prepare publish candidate",
+    "publishYesGated": "Live publishing requires owner approval. Your draft and candidate stay ready.",
+    "rollbackYesGated": "Live rollback requires owner approval. History is preserved.",
+    "mediaAttach": "Attach media"
   }
 }

@@ -154,7 +154,13 @@ export function IntelligentPageStudioPanel({
   }
 
   function patch(
-    action: "save" | "revise" | "translate" | "request_publish_approval",
+    action:
+      | "save"
+      | "revise"
+      | "translate"
+      | "request_publish_approval"
+      | "attach_media"
+      | "apply_white_label",
     extra?: Record<string, unknown>,
   ) {
     if (state.kind !== "ready" || state.version == null) return;
@@ -413,7 +419,67 @@ export function IntelligentPageStudioPanel({
                 >
                   {labels.requestPublish}
                 </button>
+                <button
+                  type="button"
+                  className="inline-flex h-12 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 disabled:opacity-50"
+                  disabled={pending || dirty || !state.draftId}
+                  onClick={() => {
+                    startTransition(async () => {
+                      try {
+                        const res = await fetch(
+                          "/api/app/website/page-studio/candidate",
+                          {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              draftIds: [state.draftId],
+                              locales: [state.document.defaultLocale],
+                              internalReason:
+                                "Page Studio candidate prepare from Intelligent Page Studio",
+                            }),
+                          },
+                        );
+                        const json = (await res.json()) as {
+                          ok?: boolean;
+                          candidateId?: string;
+                        };
+                        setState({
+                          ...state,
+                          notice: res.ok && json.ok
+                            ? `${labels.prepareCandidate}: ${json.candidateId ?? ""}`
+                            : labels.generateError,
+                        });
+                      } catch {
+                        setState({ kind: "error", message: labels.generateError });
+                      }
+                    });
+                  }}
+                >
+                  {labels.prepareCandidate}
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex h-12 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 disabled:opacity-50"
+                  disabled={pending}
+                  onClick={() => {
+                    const srcPath = window.prompt(labels.mediaAttach);
+                    if (!srcPath || !srcPath.startsWith("/")) return;
+                    patch("attach_media", {
+                      media: [
+                        {
+                          assetId: `asset_${Date.now().toString(36)}`,
+                          srcPath,
+                          altText: "Studio media",
+                        },
+                      ],
+                    });
+                  }}
+                >
+                  {labels.mediaAttach}
+                </button>
               </div>
+              <p className="mt-3 text-xs text-slate-500">{labels.publishYesGated}</p>
+              <p className="text-xs text-slate-500">{labels.rollbackYesGated}</p>
 
               <div className="mt-6 space-y-2 border-t border-slate-100 pt-4">
                 <label className="block text-sm font-medium text-slate-800" htmlFor="ips-revise">

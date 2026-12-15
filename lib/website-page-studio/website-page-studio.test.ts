@@ -9,6 +9,9 @@ import {
   WEBSITE_PAGE_PREVIEW_BREAKPOINTS,
   WEBSITE_PAGE_STUDIO_SCHEMA_VERSION,
   adaptWebsitePageDocumentToCmsDrafts,
+  applyWhiteLabelRecruitmentBranding,
+  assertAipifyFooterLocked,
+  attachWebsitePageMedia,
   createWebsitePageDraft,
   defaultSectionsForKind,
   generateIntelligentWebsiteFromIntent,
@@ -16,6 +19,8 @@ import {
   previewWebsitePageStudioContribution,
   projectWebsitePageBrandTokens,
   requiredSectionsForKind,
+  resolvePageStudioCapabilityLinks,
+  resolvePageStudioEntitlements,
   reviseIntelligentWebsiteDocument,
   runWebsitePageStudioF1Fixture,
   sanitizeWebsitePageDocument,
@@ -231,6 +236,62 @@ test("intelligent generation builds persisted-ready editable documents", () => {
   if (translated.ok) {
     assert.ok(translated.addedLocales.includes("sv"));
   }
+});
+
+test("entitlements gate capabilities and white-label/media attach", () => {
+  const none = resolvePageStudioEntitlements([]);
+  assert.equal(none.entitled, false);
+
+  const entitled = resolvePageStudioEntitlements([
+    "kompis_web",
+    "sales_partner_commercial",
+    "appointment_booking",
+  ]);
+  assert.equal(entitled.entitled, true);
+  assert.ok(entitled.capabilities.has("booking_embed"));
+  assert.ok(entitled.capabilities.has("white_label_recruitment"));
+
+  const links = resolvePageStudioCapabilityLinks({
+    organizationId: "org_a",
+    entitlements: entitled,
+  });
+  assert.ok(links.bookingPath);
+  assert.equal(links.bookingLiveEmbedArmed, false);
+
+  const draft = createWebsitePageDraft({
+    organizationId: "org_a",
+    kind: "recruitment",
+    path: "/join",
+  });
+  assert.equal(draft.ok, true);
+  if (!draft.ok) return;
+  assert.equal(assertAipifyFooterLocked(draft.document).ok, true);
+
+  const branded = applyWhiteLabelRecruitmentBranding({
+    document: draft.document,
+    entitlements: entitled,
+    branding: {
+      programName: "Partner program",
+      companyLogoPath: `/media/org_a/logo.webp`,
+      socialChannels: ["linkedin"],
+      sellerAttributionId: "seller_1",
+      statisticsEnabled: true,
+    },
+  });
+  assert.equal(branded.ok, true);
+
+  const withMedia = attachWebsitePageMedia({
+    document: draft.document,
+    media: [
+      {
+        assetId: "hero",
+        srcPath: "/media/org_a/hero.webp",
+        altText: "Hero",
+      },
+    ],
+  });
+  assert.equal(withMedia.ok, true);
+  assert.equal(WEBSITE_PAGE_LIVE_PUBLICATION_ARMED, false);
 });
 
 console.log("website-page-studio.test: ok");

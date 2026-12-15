@@ -104,3 +104,27 @@ export {
   buildWebsitePageStudioLabels,
   type WebsitePageStudioLabels,
 } from "./labels";
+
+export {
+  resolvePageStudioEntitlements,
+  isPageStudioCapabilityActive,
+  type PageStudioCapabilityId,
+  type PageStudioEntitlementSnapshot,
+} from "./entitlements";
+
+export {
+  resolvePageStudioCapabilityLinks,
+  applyCapabilityLinksToDocument,
+  type PageStudioCapabilityLinks,
+} from "./capability-integration";
+
+export {
+  assertAipifyFooterLocked,
+  applyWhiteLabelRecruitmentBranding,
+  type WhiteLabelRecruitmentBranding,
+} from "./white-label";
+
+export {
+  attachWebsitePageMedia,
+  removeWebsitePageMedia,
+} from "./media-attach";

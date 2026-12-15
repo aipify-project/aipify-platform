@@ -2377,6 +2377,10 @@
     },
     "seoTitle": "SEO-titel",
     "seoDescription": "Metabeskrivning",
-    "unsavedWarning": "Du har osparade ändringar. Spara utkastet innan du lämnar."
+    "unsavedWarning": "Du har osparade ändringar. Spara utkastet innan du lämnar.",
+    "prepareCandidate": "Förbered publiceringskandidat",
+    "publishYesGated": "Live-publicering kräver ägargodkännande. Utkast och kandidat förblir redo.",
+    "rollbackYesGated": "Live-återställning kräver ägargodkännande. Historiken bevaras.",
+    "mediaAttach": "Lägg till media"
   }
 }
