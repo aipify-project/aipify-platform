@@ -1,6 +1,8 @@
 /**
- * Bridges authoritative Core event names → customer/seller lifecycle catalogs.
- * Does not send. Delivery remains gated by Support/shared transport YES.
+ * Bridges authoritative Core event names → customer/seller lifecycle catalogs
+ * and operational monitoring envelopes.
+ * Does not send. Delivery remains gated by Support/shared transport YES
+ * and YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1 for push/email.
  */
 
 import {

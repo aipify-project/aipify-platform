@@ -72,6 +72,15 @@ Date: 2026-12-08T20:00:06.601Z
     "emailStatusFromDispatch": "sent",
     "providerMessageId": "01a2573c-f265-7c98-b4eb-d7a8afe2f415",
     "note": "Core message row stays inbox_persisted; customer email proof is dispatch emailStatus=sent + providerMessageId"
+  },
+  "ownerInboxConfirmation": {
+    "status": "PASS",
+    "OWNER_INBOX_CONFIRMATION": "PASS",
+    "ticketNumber": "SUP-F25839E3",
+    "receivedAt": "2026-12-08 20:59 CET",
+    "senderDisplayName": "Aipify Group AS",
+    "secureReplyLinkPresent": true,
+    "note": "Owner confirmed Staging ticket-reply email received successfully. Do not repeat this successful email delivery test."
   }
 }
 
