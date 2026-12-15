@@ -43,6 +43,7 @@ export default async function NeutralTwoFactorVerifyPage({
           defaultDestination={defaultDestination}
           labels={{
             codeLabel: t(`${p}.codeLabel`),
+            authenticatorHint: t(`${p}.authenticatorHint`),
             verify: t(`${p}.verify`),
             useRecovery: t(`${p}.useRecovery`),
             recoveryTitle: t(`${p}.recoveryTitle`),
@@ -52,6 +53,11 @@ export default async function NeutralTwoFactorVerifyPage({
             codeRequired: t(`${p}.errors.codeRequired`),
             invalidCode: t(`${p}.errors.invalidCode`),
             challengeLocked: t(`${p}.errors.challengeLocked`),
+            unauthorized: t(`${p}.errors.unauthorized`),
+            configError: t(`${p}.errors.configError`),
+            notEnabled: t(`${p}.errors.notEnabled`),
+            challengeCreateFailed: t(`${p}.errors.challengeCreateFailed`),
+            challengeNotFound: t(`${p}.errors.challengeNotFound`),
             generic: t(`${p}.errors.generic`),
             verifying: t(`${p}.verifying`),
           }}

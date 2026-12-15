@@ -13,6 +13,8 @@ type Body = {
   code?: string;
 };
 
+const NO_STORE = { "Cache-Control": "no-store" } as const;
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Body;
@@ -20,27 +22,39 @@ export async function POST(request: Request) {
     const code = body.code?.trim();
 
     if (!challengeId || !code) {
-      return NextResponse.json({ error: "codeRequired" }, { status: 400 });
+      return NextResponse.json(
+        { error: "codeRequired" },
+        { status: 400, headers: NO_STORE },
+      );
     }
 
     const supabase = await createClient();
     const user = await requireAuthenticatedUser(supabase);
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "unauthorized" },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     const { data: encrypted, error: secretError } = await supabase.rpc(
-      "_tfa_get_active_secret_encrypted"
+      "_tfa_get_active_secret_encrypted",
     );
     if (secretError || !encrypted) {
-      return NextResponse.json({ error: "notEnabled" }, { status: 400 });
+      return NextResponse.json(
+        { error: "notEnabled" },
+        { status: 400, headers: NO_STORE },
+      );
     }
 
     let secret: string;
     try {
       secret = decryptTotpSecret(String(encrypted));
     } catch {
-      return NextResponse.json({ error: "configError" }, { status: 503 });
+      return NextResponse.json(
+        { error: "configError" },
+        { status: 503, headers: NO_STORE },
+      );
     }
 
     const ipHash = await getClientIpHash();
@@ -56,7 +70,7 @@ export async function POST(request: Request) {
           error: fail?.locked ? "challengeLocked" : "invalidCode",
           attempts: fail?.attempts,
         },
-        { status: 400 }
+        { status: 400, headers: NO_STORE },
       );
     }
 
@@ -66,11 +80,14 @@ export async function POST(request: Request) {
         p_challenge_id: challengeId,
         p_method: "totp",
         p_ip_hash: ipHash,
-      }
+      },
     );
 
     if (completeError || !completed) {
-      return NextResponse.json({ error: "challengeLocked" }, { status: 400 });
+      return NextResponse.json(
+        { error: "challengeLocked" },
+        { status: 400, headers: NO_STORE },
+      );
     }
 
     const {
@@ -83,8 +100,8 @@ export async function POST(request: Request) {
       });
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true }, { headers: NO_STORE });
   } catch {
-    return NextResponse.json({ error: "Verification failed" }, { status: 500 });
+    return NextResponse.json({ error: "generic" }, { status: 500, headers: NO_STORE });
   }
 }

@@ -64,8 +64,7 @@ export function useTwoFactorSessionGate(options: TwoFactorGateOptions = {}) {
       const opts = optionsRef.current;
 
       if (isTwoFactorExemptPath(currentPath)) {
-        passedRef.current = true;
-        markTwoFactorPassed();
+        // Allow MFA enroll/verify pages to render — never mark AAL2 passed here.
         setReady(true);
         return;
       }

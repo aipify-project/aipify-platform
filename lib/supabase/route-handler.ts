@@ -11,7 +11,11 @@ type RouteHandlerSupabase = {
   applyCookies: (response: NextResponse) => NextResponse;
 };
 
-/** Route Handler Supabase client — persists auth cookies on the HTTP response. */
+/**
+ * Route Handler Supabase client — persists auth cookies on the HTTP response.
+ * Cookie batches from signOut + signIn/verifyOtp must accumulate on one carrier;
+ * replacing the carrier drops Max-Age=0 clears and corrupts chunked session cookies.
+ */
 export async function createRouteHandlerSupabaseClient(): Promise<RouteHandlerSupabase> {
   const cookieStore = await cookies();
   const headerStore = await headers();
@@ -24,7 +28,7 @@ export async function createRouteHandlerSupabaseClient(): Promise<RouteHandlerSu
     throw new Error("Missing Supabase environment variables.");
   }
 
-  let cookieCarrier = NextResponse.next();
+  const cookieCarrier = NextResponse.next();
 
   const supabase = createServerClient(url, anonKey, {
     auth: SERVER_SUPABASE_AUTH_OPTIONS,
@@ -34,11 +38,9 @@ export async function createRouteHandlerSupabaseClient(): Promise<RouteHandlerSu
       },
       setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value, options }) => {
-          cookieStore.set(name, value, mergeAuthCookieOptions(options, host));
-        });
-        cookieCarrier = NextResponse.next();
-        cookiesToSet.forEach(({ name, value, options }) => {
-          cookieCarrier.cookies.set(name, value, mergeAuthCookieOptions(options, host));
+          const merged = mergeAuthCookieOptions(options, host);
+          cookieStore.set(name, value, merged);
+          cookieCarrier.cookies.set(name, value, merged);
         });
       },
     },
