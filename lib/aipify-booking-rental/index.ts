@@ -11,3 +11,4 @@ export * from "./page-studio";
 export * from "./calendar-bridge";
 export * from "./booking-v4-bridge";
 export * from "./connect-readiness";
+export * from "./connect-operational";

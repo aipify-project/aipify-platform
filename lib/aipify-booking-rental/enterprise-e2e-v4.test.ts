@@ -13,6 +13,9 @@ import {
   channelAllows,
   createRentalReservationDraft,
   enableObjectsConcurrently,
+  evaluateBookableConnectOperational,
+  gateBookableConnectAction,
+  independentConnectScopes,
   independentProductStates,
   mapPriceToEntitlement,
   resolvePageStudioMount,
@@ -230,6 +233,52 @@ describe("Aipify Booking/Rental Enterprise E2E V4", () => {
       channelAllows("web_widget", AIPIFY_BOOKING_PRODUCT_KEY, "create_hold"),
       true,
     );
+  });
+
+  it("keeps Connect Direct ready with robots and durable claims off", () => {
+    const booking: ProductEntitlementState = {
+      tenantId: "ten_1",
+      productKey: AIPIFY_BOOKING_PRODUCT_KEY,
+      tier: "solo",
+      active: true,
+      maxObjects: 5,
+      expiresAtIso: null,
+      stripePriceId: null,
+      stripeProductId: null,
+    };
+    const rental: ProductEntitlementState = {
+      ...booking,
+      productKey: AIPIFY_RENTAL_PRODUCT_KEY,
+      active: false,
+    };
+    const scopes = independentConnectScopes({
+      booking,
+      rental,
+      role: "owner",
+    });
+    assert.equal(scopes.bookingDirect.robotsActivated, false);
+    assert.equal(scopes.bookingDirect.durablePersistenceVerified, false);
+    assert.equal(scopes.bookingDirect.stages.readiness.ok, true);
+    assert.equal(scopes.rentalDirect.entitlementActive, false);
+    assert.ok(scopes.rentalDirect.blockedReasons.includes("entitlement_inactive"));
+
+    const hold = gateBookableConnectAction({
+      state: scopes.bookingDirect,
+      channel: "web_widget",
+      capability: "create_hold",
+    });
+    assert.equal(hold.ok, true);
+
+    const shopify = evaluateBookableConnectOperational({
+      mode: "booking_connect",
+      entitlement: booking,
+      role: "owner",
+      credentialRef: null,
+      cicProviderId: "shopify",
+      oauthCompleted: false,
+    });
+    assert.ok(shopify.blockedReasons.includes("credential_missing"));
+    assert.equal(shopify.stages.authorize.ok, false);
   });
 
   it("builds capacity companion insight with action recommendation", () => {

@@ -18,8 +18,8 @@ BOOKING
   CODE_COMPLETE=true (shared V4 engine + existing /app/appointments + V2 bridge)
   MERGED=false (this PR)
   DEPLOYMENT=NOT_RUN
-  STRIPE_VERIFIED=false (owner IDs received; A1 RO verify pending)
-  CATALOG_MAPPING_VERIFIED=false
+  STRIPE_VERIFIED=true (owner: 51 LIVE prices verified+bound in Production Core; no re-reconcile)
+  CATALOG_MAPPING_VERIFIED=true
   SCHEMA_READY=false (candidate only; not applied)
   ENTITLEMENT_READY=false (mapping contracts ready; not activated)
   PURCHASE_ACTIVATED=false
@@ -32,8 +32,8 @@ RENTAL
   CODE_COMPLETE=true (/app/rental + lifecycle + capacity + i18n 7 locales)
   MERGED=false
   DEPLOYMENT=NOT_RUN
-  STRIPE_VERIFIED=false
-  CATALOG_MAPPING_VERIFIED=false
+  STRIPE_VERIFIED=true
+  CATALOG_MAPPING_VERIFIED=true
   SCHEMA_READY=false
   ENTITLEMENT_READY=false
   PURCHASE_ACTIVATED=false
@@ -55,13 +55,13 @@ CALENDAR
   OVERALL_COMPLETE=false
 
 CONNECT
-  CODE_COMPLETE=PARTIAL (channel matrix + readiness inventory + Page Studio mounts)
+  CODE_COMPLETE=true (channel matrix + readiness + Direct/CIC operational bridge; robots off)
   MERGED=false
   DEPLOYMENT=NOT_RUN
   STRIPE_VERIFIED=n/a
   ENTITLEMENT_READY=false
   PURCHASE_ACTIVATED=false
-  RUNTIME_EVIDENCE=declared/code_ready (no verified_runtime provider)
+  RUNTIME_EVIDENCE=declared/code_ready (no verified_runtime external provider; robots off)
   OWNER_QA=NOT_RUN
   OPERATIONAL=false
   OVERALL_COMPLETE=false
