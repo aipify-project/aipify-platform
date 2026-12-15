@@ -40,6 +40,7 @@ export type PlatformNavId =
   | "executiveOperationsCenter"
   | "announcementCenter"
   | "communications"
+  | "emailStudio"
   | "websiteKompisPlans"
   | "feedbackCenter"
   | "productRoadmapCenter"
@@ -391,6 +392,11 @@ export const PLATFORM_ADMIN_NAV: PlatformNavItem[] = [
     id: "communications",
     href: "/platform/communications",
     labelKey: "platform.nav.communications",
+  },
+  {
+    id: "emailStudio",
+    href: "/platform/communications/email-studio",
+    labelKey: "platform.nav.emailStudio",
   },
   {
     id: "announcementCenter",
@@ -787,6 +793,7 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   if (pathname.startsWith("/platform/pilot-operations")) return "growthPartners";
   if (pathname.startsWith("/platform/language-center")) return "languageCenter";
   if (pathname.startsWith("/platform/knowledge/translation-management")) return "languageCenter";
+  if (pathname.startsWith("/platform/communications/email-studio")) return "emailStudio";
   if (pathname.startsWith("/platform/knowledge/documentation")) return "documentation";
   if (pathname.startsWith("/platform/knowledge/evolution-center")) return "knowledgeCenter";
   if (pathname.startsWith("/platform/knowledge")) return "knowledgeCenter";

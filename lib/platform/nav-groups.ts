@@ -103,6 +103,8 @@ export const PLATFORM_NAV_GROUPS: PlatformNavGroup[] = [
     defaultExpanded: false,
     items: [
       { id: "knowledgeCenter", labelKey: "platform.nav.knowledgeCenter" },
+      { id: "languageCenter", labelKey: "platform.nav.languageCenter" },
+      { id: "emailStudio", labelKey: "platform.nav.emailStudio" },
       { id: "communications", labelKey: "platform.nav.communications" },
       // Advanced / Super-adjacent — keep reachable without daily Control group clutter.
       { id: "superRevision", labelKey: "platform.nav.superRevision" },

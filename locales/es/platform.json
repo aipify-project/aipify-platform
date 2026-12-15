@@ -700,7 +700,8 @@
     "sellersSettings": "Seller settings",
     "publishAndVerify": "Publicación y verificación",
     "analyticsProductOfAipify": "Product of Aipify",
-    "sales": "Ventas"
+    "sales": "Ventas",
+    "emailStudio": "Estudio de correo"
   },
   "kompisAi": {
     "title": "Buddy AI",
@@ -1296,6 +1297,11 @@
         "title": "Borradores de mensajes de planes Buddy Web",
         "description": "Vista previa del catálogo de planes previstos y borradores de correo a clientes. Solo vista previa — no se envían mensajes.",
         "cta": "Abrir borradores de mensajes de planes"
+      },
+      "emailStudio": {
+        "title": "Estudio de correo",
+        "description": "Revisa eventos y plantillas del sistema Aipify. Las personalizaciones de marca permanecen en Sales Partner. Buddy ayuda a mejorar el texto — solo borradores, nunca envío automático.",
+        "cta": "Abrir estudio"
       }
     }
   },
@@ -4354,5 +4360,22 @@
         "body": "Alertas comerciales y de fiabilidad obligatorias para operadores autorizados de Platform."
       }
     }
+  },
+  "emailStudio": {
+    "title": "Estudio de correo",
+    "subtitle": "Vista global de los correos del sistema Aipify. La edición de marca permanece en Sales Partner. El envío sigue bloqueado hasta autorización.",
+    "matrixTitle": "Inventario de eventos y plantillas",
+    "matrixHint": "El inventario reutiliza plantillas existentes. No envía correo ni afirma entrega LIVE.",
+    "languageCenterCta": "Abrir Centro global de idiomas",
+    "merchantHint": "¿Necesitas textos de marca para vendedores? Personaliza plantillas en Sales Partner Email Studio.",
+    "kompisHint": "¿Necesitas ayuda? Buddy está aquí — las sugerencias siguen siendo borradores hasta que apruebes.",
+    "columns": {
+      "event": "Evento",
+      "template": "Plantilla",
+      "status": "Estado",
+      "gate": "Puerta de envío",
+      "notes": "Notas"
+    },
+    "templateUnavailable": "Aún no hay plantilla asociada"
   }
 }

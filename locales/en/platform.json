@@ -383,7 +383,8 @@
     "analyticsOverview": "Analytics",
     "publishAndVerify": "Publishing & verification",
     "analyticsProductOfAipify": "Product of Aipify",
-    "sales": "Sales"
+    "sales": "Sales",
+    "emailStudio": "Email Studio"
   },
   "executive": {
     "title": "Executive Center",
@@ -8825,6 +8826,11 @@
         "title": "Buddy Web plan message drafts",
         "description": "Preview planned plan catalog and draft customer emails. Preview only — no messages are sent.",
         "cta": "Open plan message drafts"
+      },
+      "emailStudio": {
+        "title": "Email Studio",
+        "description": "Review Aipify system email events and templates. Merchant brand overrides stay in Sales Partner. Ask Kompis when you need clearer wording — drafts only, never auto-send.",
+        "cta": "Open Email Studio"
       }
     }
   },
@@ -10911,5 +10917,22 @@
         "body": "Mandatory commercial and reliability alerts for authorized Platform operators."
       }
     }
+  },
+  "emailStudio": {
+    "title": "Email Studio",
+    "subtitle": "Global view of Aipify system email events. Merchant editing stays in Sales Partner. Delivery remains gated until authorized.",
+    "matrixTitle": "Event and template inventory",
+    "matrixHint": "This inventory reuses existing templates. It does not send mail and does not claim LIVE delivery.",
+    "languageCenterCta": "Open Global Language Center",
+    "merchantHint": "Need brand-specific wording for your sellers? Customize templates in Sales Partner Email Studio.",
+    "kompisHint": "Need a clearer phrase? Buddy is here to help — suggestions stay drafts until you approve.",
+    "columns": {
+      "event": "Event",
+      "template": "Template",
+      "status": "Status",
+      "gate": "Send gate",
+      "notes": "Notes"
+    },
+    "templateUnavailable": "No template mapped yet"
   }
 }

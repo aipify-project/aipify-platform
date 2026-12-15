@@ -17,6 +17,13 @@ export default async function PlatformCommunicationsPage() {
 
   const cards = [
     {
+      href: "/platform/communications/email-studio",
+      title: t("platform.communications.cards.emailStudio.title"),
+      description: t("platform.communications.cards.emailStudio.description"),
+      cta: t("platform.communications.cards.emailStudio.cta"),
+      icon: Mail,
+    },
+    {
       href: "/platform/communications/announcement-center",
       title: t("platform.communications.cards.announcements.title"),
       description: t("platform.communications.cards.announcements.description"),

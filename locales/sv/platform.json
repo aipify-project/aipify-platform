@@ -383,7 +383,8 @@
     "analyticsOverview": "Analys",
     "publishAndVerify": "Publicering och verifiering",
     "analyticsProductOfAipify": "Product of Aipify",
-    "sales": "Försäljning"
+    "sales": "Försäljning",
+    "emailStudio": "E-poststudio"
   },
   "executive": {
     "title": "Executive Center",
@@ -8828,6 +8829,11 @@
         "title": "Kompis Web planmeddelandeutkast",
         "description": "Förhandsvisa planerad plankatalog och e-postutkast till kunder. Endast förhandsvisning — inga meddelanden skickas.",
         "cta": "Öppna planmeddelandeutkast"
+      },
+      "emailStudio": {
+        "title": "E-poststudio",
+        "description": "Granska Aipifys systemhändelser och e-postmallar. Företagets anpassningar finns i Sales Partner. Fråga Kompis om hjälp med formuleringar — endast utkast, aldrig autosändning.",
+        "cta": "Öppna E-poststudio"
       }
     }
   },
@@ -10908,5 +10914,22 @@
         "body": "Obligatoriska kommersiella och tillförlitlighetsvarningar för behöriga plattformsoperatörer."
       }
     }
+  },
+  "emailStudio": {
+    "title": "E-poststudio",
+    "subtitle": "Global översikt över Aipifys systemmejl. Företagsanpassning sker i Sales Partner. Utskick är spärrat tills det är auktoriserat.",
+    "matrixTitle": "Händelse- och mallöversikt",
+    "matrixHint": "Översikten återanvänder befintliga mallar. Den skickar inte mejl och påstår inte LIVE-leverans.",
+    "languageCenterCta": "Öppna Globalt språkcenter",
+    "merchantHint": "Behöver du varumärkesanpassad text till säljarna? Anpassa mallarna i Sales Partner E-poststudio.",
+    "kompisHint": "Behöver du hjälp? Kompis finns här för dig — förslag förblir utkast tills du godkänner.",
+    "columns": {
+      "event": "Händelse",
+      "template": "Mall",
+      "status": "Status",
+      "gate": "Utskicksspärr",
+      "notes": "Anteckningar"
+    },
+    "templateUnavailable": "Ingen mall är kopplad ännu"
   }
 }

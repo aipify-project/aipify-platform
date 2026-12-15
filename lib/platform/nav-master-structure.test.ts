@@ -52,6 +52,8 @@ test("settings keeps live advanced routes; stubs stay out of daily sidebar", () 
   const allIds = PLATFORM_NAV_GROUPS.flatMap((g) => g.items.map((i) => i.id));
   assert.deepEqual(settings!.items.map((i) => i.id), [
     "knowledgeCenter",
+    "languageCenter",
+    "emailStudio",
     "communications",
     "superRevision",
     "superRoleAccess",
@@ -61,6 +63,14 @@ test("settings keeps live advanced routes; stubs stay out of daily sidebar", () 
   for (const stub of ["documentation", "translationManagement", "activityLogs", "productManagement"]) {
     assert.equal(allIds.includes(stub as never), false, `${stub} must leave daily sidebar`);
   }
+});
+
+test("language center and email studio resolve active nav from Platform settings routes", () => {
+  assert.equal(getPlatformActiveNavId("/platform/language-center"), "languageCenter");
+  assert.equal(
+    getPlatformActiveNavId("/platform/communications/email-studio"),
+    "emailStudio",
+  );
 });
 
 test("dashboard active only on /platform exact path", () => {
