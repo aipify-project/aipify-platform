@@ -105,6 +105,8 @@ export default async function LoginPage() {
               codeRequired: t("auth.login.passwordless.codeRequired"),
               deliveryFailed: t("auth.login.passwordless.deliveryFailed"),
               rateLimited: t("auth.login.passwordless.rateLimited"),
+              rateLimitedWait: t("auth.login.passwordless.rateLimitedWait"),
+              cooldown: t("auth.login.passwordless.cooldown"),
               resendIn: t("auth.login.passwordless.resendIn"),
             },
           }}

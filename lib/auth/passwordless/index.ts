@@ -10,6 +10,7 @@ export {
 export {
   classifyPasswordlessRequestFailure,
   classifyPasswordlessVerifyFailure,
+  PASSWORDLESS_PROVIDER_SEND_RETRY_SECONDS,
   type PasswordlessRequestFailure,
   type PasswordlessVerifyFailure,
 } from "./classify";

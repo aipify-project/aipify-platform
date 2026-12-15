@@ -8,6 +8,7 @@ import {
   readClientIp,
   recordPasswordlessRequest,
   PASSWORDLESS_OTP_EXPIRY_GUIDANCE_MINUTES,
+  PASSWORDLESS_PROVIDER_SEND_RETRY_SECONDS,
   PASSWORDLESS_RESEND_COOLDOWN_SECONDS,
 } from "@/lib/auth/passwordless";
 import { createRouteHandlerSupabaseClient } from "@/lib/supabase/route-handler";
@@ -50,9 +51,10 @@ export async function POST(request: Request) {
     const ip = readClientIp(request);
     const limit = assertPasswordlessRequestAllowed({ email: payload.email, ip });
     if (!limit.ok) {
+      const error = limit.reason === "cooldown" ? "cooldown" : "rate_limited";
       return NextResponse.json(
         {
-          error: "rate_limited",
+          error,
           retryAfterSeconds: limit.retryAfterSeconds,
         },
         {
@@ -74,6 +76,7 @@ export async function POST(request: Request) {
       },
     });
 
+    // Always pace subsequent sends (app cooldown + provider smtp_max_frequency).
     recordPasswordlessRequest({ email: payload.email, ip });
 
     if (error) {
@@ -91,14 +94,28 @@ export async function POST(request: Request) {
         );
       }
 
+      if (classified === "rate_limited") {
+        return NextResponse.json(
+          {
+            error: "rate_limited",
+            retryAfterSeconds: PASSWORDLESS_PROVIDER_SEND_RETRY_SECONDS,
+          },
+          {
+            status: 429,
+            headers: {
+              ...NO_STORE,
+              "Retry-After": String(PASSWORDLESS_PROVIDER_SEND_RETRY_SECONDS),
+            },
+          },
+        );
+      }
+
       const status =
-        classified === "rate_limited"
-          ? 429
-          : classified === "network"
-            ? 503
-            : classified === "delivery_failed"
-              ? 502
-              : 500;
+        classified === "network"
+          ? 503
+          : classified === "delivery_failed"
+            ? 502
+            : 500;
 
       return NextResponse.json(
         { error: classified === "auth_failed" ? "delivery_failed" : classified },

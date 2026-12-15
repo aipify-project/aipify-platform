@@ -2,10 +2,14 @@ import { isFetchNetworkError } from "@/lib/pwa/manifest-audit";
 
 export type PasswordlessRequestFailure =
   | "required_fields"
+  | "cooldown"
   | "rate_limited"
   | "delivery_failed"
   | "network"
   | "auth_failed";
+
+/** Provider / SMTP send pacing — matches Auth smtp_max_frequency default of 60s. */
+export const PASSWORDLESS_PROVIDER_SEND_RETRY_SECONDS = 60;
 
 export type PasswordlessVerifyFailure =
   | "required_fields"
