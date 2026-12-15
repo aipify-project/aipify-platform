@@ -1,0 +1,46 @@
+AIPIFY_AGENT_3_OPERATIONAL_FOUNDATION_V2 — START STOP
+Date: 2026-12-15 | Agent 3 (Platform Control Center & Communication)
+Brief: AIPIFY_AGENT_3_OPERATIONAL_FOUNDATION_V2.text
+Coordination: AIPIFY_CORE_OPERATIONAL_FOUNDATION_V2_COORDINATION.text
+
+======================================================================
+GATE
+======================================================================
+Coordination START rule:
+  Owner confirms #970 and #973 merged with required green checks.
+  Do not poll. Pending build → report STOP.
+
+One-shot check (no poll loop):
+
+  PR #974  MERGED  2026-12-15T11:11:45Z
+  PR #970  OPEN    mergeCommit=null
+  PR #973  OPEN    mergeCommit=null
+                   checks: Vercel Preview Comments SUCCESS;
+                           Vercel deploy conclusions null/pending at check time
+
+Repo: aipify-project/aipify-platform — correct
+Current branch at stop: agent/agent3-master-registry-interface-v1 (PR #973 delivery branch)
+origin/main worktree for V2: NOT created (gate not open)
+
+======================================================================
+STATUS
+======================================================================
+CODE_COMPLETE=n/a (V2 not started)
+MERGED=false (#970, #973 still open)
+DEPLOYMENT=n/a
+RUNTIME_EVIDENCE=n/a
+V2_STARTED=false
+STOP_REASON=Owner dispatch requires #970 and #973 merged + required checks green
+
+No remapping. No SQL. No outbound send. No worker activation.
+No Preview polling / rebuild / retest.
+
+======================================================================
+WHEN GATE OPENS
+======================================================================
+1. Isolated worktree from latest origin/main
+2. Reconcile /platform/control-center (canonical) with merged
+   /platform/operations/master-engines + GET /api/platform/master-registry/inventory
+3. Continue A/B/C + F5 fixture per Agent 3 brief
+
+END STOP
