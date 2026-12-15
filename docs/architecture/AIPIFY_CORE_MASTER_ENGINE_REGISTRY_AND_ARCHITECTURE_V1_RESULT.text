@@ -1,0 +1,356 @@
+AIPIFY_CORE_MASTER_ENGINE_REGISTRY_AND_ARCHITECTURE_V1 — RESULT
+Owner: Aipify Group AS | Agent 2 | 2026-12-15
+Mode: READ-ONLY mapping and planning — no implementation started
+CODE_CHANGED=false | SQL_APPLIED=false | PROTECTED_WRITES=false | LIVE_CHANGED=false
+
+================================================================================
+0. START GATE
+================================================================================
+Repository: https://github.com/aipify-project/aipify-platform.git (CONFIRMED)
+origin/main SHA: 81b7166d6b4371ad1bdd86f67a900ce1bc63b5e4
+  = feat(connect): seal PKG-1 Core contracts and robot foundation (#968)
+Connect foundation reused: lib/aipify-connect/* + mapping RESULT + contracts RESULT
+Auth: not investigated (owner instruction)
+Deployment status alone does NOT prove runtime of every engine (VERIFIED vs UNVERIFIED kept separate)
+
+Lib module count (discovery surface): ~414 under lib/ — names often say “engine/center”;
+maturity and runtime proof vary. This report prefers evidence over folder titles.
+
+================================================================================
+1. EXECUTIVE INVENTORY SUMMARY
+================================================================================
+Aipify Core already contains a large modular surface. Canonical layering remains:
+
+  SUPER → PLATFORM → APP → EMPLOYEES ; PARTNERS sibling to APP
+  UnoNight = ordinary APP tenant
+  Activation: payment → entitlement → schema/RPC → permissions → read-only validation → smoke → menu
+
+Primary operational “engines” with clear code ownership (EXISTING / PARTIAL):
+
+| Domain            | Canonical ownership                         | Maturity (code)     | Runtime LIVE |
+|-------------------|---------------------------------------------|---------------------|--------------|
+| Connect / CIC     | Core + APP (lib/aipify-connect, CIC)        | Contracts sealed    | PARTIAL U/V  |
+| Install Engine    | APP + embed (lib/install, /api/install)     | EXISTING            | PARTIAL U/V  |
+| Website CMS       | APP+Platform (lib/website-cms, runtime)     | EXISTING            | PARTIAL U/V  |
+| Website Kompis    | Core frozen public chain + APP operator     | EXISTING + FROZEN   | PARTIAL LIVE |
+| Kompis Bedrift    | APP/Platform (lib/kompis-bedrift, platform-kompis) | PARTIAL      | UNVERIFIED   |
+| Business DNA      | APP (lib/business-dna-engine)               | EXISTING            | UNVERIFIED   |
+| Companion runtime | APP (lib/companion-runtime + queue)         | EXISTING worker     | PARTIAL LIVE |
+| Commerce / CIC    | APP+Core (lib/commerce-integration-center)  | Shopify/Woo PARTIAL | PARTIAL U/V  |
+| Billing / Stripe  | Platform+APP (unified-billing-engine, …)    | EXISTING            | PARTIAL U/V  |
+| Attribution       | Core (aipify-product-attribution, growth-partner-attribution) | EXISTING | UNVERIFIED |
+| Page Studio       | APP Sales Partner (sales-partner-commercial-product/page-studio-*) | PARTIAL | UNVERIFIED |
+| Booking           | APP (appointment-booking-engine, calendar-management, context-engine) | PARTIAL scaffold | UNVERIFIED |
+| Communication     | Shared (lib/communication*, email-studio, global-language-center) | PARTIAL | UNVERIFIED |
+| Trust / Approvals | APP+Platform (trust-action, approvals, companion-action-*) | EXISTING | UNVERIFIED |
+| Skills / SkillOS  | Platform+APP (lib/core/skills, skillos)     | EXISTING registry   | UNVERIFIED   |
+
+Many additional lib/*-center / *-engine folders exist (digital twin, federation, future readiness, etc.).
+Treat as modules / aspirational centers until contracts + RPCs + tests + LIVE evidence are shown —
+do NOT invent seven new microservices from folder names.
+
+Overlaps to resolve via registry (not new products):
+- Companion queue vs Connect jobs vs communication operational monitoring — SHARE patterns; do not fork queues
+- Knowledge: Website Kompis FAQ + BDE + employee-knowledge-engine — approved-source pipelines; one retrieval policy
+- Billing: unified-billing-engine + Stripe + CIC payment providers dormant — Stripe remains Aipify payment engine
+- Calendar: context-engine / calendar-management / appointment-booking-engine — unify under booking package later
+
+================================================================================
+2. DETAILED ENGINE MATRIX (evidence-backed; abbreviated where UNKNOWN)
+================================================================================
+Legend: E=EXISTING P=PARTIAL M=MISSING U=UNKNOWN | V=LIVE VERIFIED UV=UNVERIFIED
+
+ID: connect.core
+  Paths: lib/aipify-connect/*, lib/commerce-integration-center/*, lib/app-portal/integrations/*
+  Layer: PLATFORM contracts + APP connections
+  Status: E contracts (#968 @ 81b7166); robots OFF; durable SQL PREPARED_ONLY
+  Consumers: future adapters; CIC wizard Phase B shopify/woocommerce
+  Gaps: SQL not applied; adapters pending; Wix billing PENDING (3000519850)
+
+ID: install.engine
+  Paths: lib/install/*, lib/install-discovery/*, lib/business-discovery/*, app/api/install/*
+  Layer: INSTALL / APP
+  Status: E code; platforms shopify/wordpress/woocommerce detection
+  Gaps: Wix/BC/SS discovery hints missing
+
+ID: website.cms
+  Paths: lib/website-cms/*, lib/customer-website-runtime/*, migrations website CMS/runtime
+  Layer: APP + PLATFORM reconcile
+  Status: E publish/preview/rollback contracts; proof headers required for active
+  Gaps: LIVE proof per tenant UV
+
+ID: website.kompis.public
+  Paths: docs/integrations/website-kompis-public-chain-frozen-*; lib/website-kompis-*
+  Layer: Core frozen public + APP operator
+  Status: E + FROZEN — do not mutate without named approval
+  Gaps: continuous knowledge freshness worker M
+
+ID: kompis.bedrift / platform.kompis
+  Paths: lib/kompis-bedrift/*, lib/platform-kompis/*, lib/companion-platform-knowledge/*
+  Layer: APP / PLATFORM
+  Status: P
+  Priority: complete existing customer products (owner directive)
+
+ID: business.dna
+  Paths: lib/business-dna-engine/*, /app/settings/business-dna
+  Layer: APP
+  Status: E RPCs/tables per BDE rules; approved sources only
+
+ID: companion.runtime
+  Paths: lib/companion-runtime/*, lib/app/companion/chat-queue/*, app/api/cron/companion-queue-worker
+  Layer: APP
+  Status: E worker + lease/retry RPCs; cron * * * * *
+  Note: Connect job contracts mirror lease constants — do not change companion behavior
+
+ID: commerce.cic
+  Paths: lib/commerce-integration-center/* (registry, adapters, event-inbox, vault)
+  Layer: APP + Core
+  Status: P — shopify/woocommerce live adapters; others pending stubs
+
+ID: billing.stripe
+  Paths: lib/unified-billing-engine/*, lib/billing*, lib/payment-*, lib/service-payments-engine/*
+  Layer: PLATFORM + APP
+  Status: E; Stripe hidden from customer connector catalog
+  Cron: platform-finance-mrr-arr-snapshot (read snapshot)
+
+ID: attribution.tracking
+  Paths: lib/aipify-product-attribution/*, lib/growth-partner-attribution/*, CIC attribution-policy, impact/*
+  Layer: Core / PARTNERS attribution
+  Status: P; universal_tracking adapter pending; consent fail-closed in Connect contracts
+
+ID: page.studio.sales_partner
+  Paths: lib/sales-partner-commercial-product/page-studio-*.ts, public-recruitment-*, components/app/sales-partner-commercial/*
+  Layer: APP (Sales Partner)
+  Status: P — sections/design SQL YES packs exist historically; activation gated
+
+ID: booking.calendar
+  Paths: lib/appointment-booking-engine/*, lib/calendar-management/*, lib/context-engine/*
+  Layer: APP
+  Status: P scaffold (advisor/config/labels/parse); full reservation/payment/reminder E2E UV/M
+
+ID: communication.ops
+  Paths: lib/communication/*, lib/email-studio/*, lib/global-language-center/*, lib/support-intake/*
+  Layer: Shared / PLATFORM / APP
+  Status: P — Language Center + Email Studio surfaced in Platform Settings nav (451cf2c6e)
+  Transport: fail-closed / allowlisted; no autonomous send without approval
+
+ID: trust.action
+  Paths: lib/trust-action/*, lib/approvals-center/*, companion-action-*
+  Layer: APP + PLATFORM governance
+  Status: E risk levels; Level 4 AI prohibited
+
+ID: skills.skillos
+  Paths: lib/core/skills/registry.ts (SKILL_REGISTRY), lib/skillos/*
+  Layer: PLATFORM governance + APP install
+  Status: E registry pattern — model for master engine registry
+
+ID: learning / employee.knowledge
+  Paths: lib/learning/*, lib/employee-knowledge-engine/*
+  Layer: APP
+  Status: E assisted learning default; EKE approved sources
+
+ID: presence.command_center
+  Paths: lib/presence/*, lib/command-center/*, lib/notification/*
+  Layer: APP + shared notification
+  Status: E bundle RPCs; desktop thin client
+
+ID: master.structure
+  Paths: lib/core/master-structure/* (layers, validate-placement, license-hierarchy)
+  Layer: Core governance
+  Status: E — placement validation before features
+
+Many other lib/* centers (organizational-*, customer-*, autonomous-organization-*, etc.):
+  Classification: MODULE / FUTURE — inventory IDs reserved; do not start as products in this plan.
+  Evidence for LIVE: UNKNOWN unless separately proven.
+
+================================================================================
+3. ROBOTS AND AUTOMATION INVENTORY
+================================================================================
+Active scheduled workers (vercel.json evidence):
+  1) companion-queue-worker — * * * * * — owner APP Companion — claim/lease/retry/recover
+  2) platform-finance-mrr-arr-snapshot — 20 1 * * * — owner PLATFORM Finance — read snapshot
+
+Connect robot capabilities (lib/aipify-connect — CONTRACT ONLY, ACTIVATED=false):
+  discovery | knowledge | synchronization | integration | tracking | health | billing
+  Shared job lifecycle, backoff, consent fail-closed, billing read-only, durable claims fail-closed
+
+CIC event inbox: signature / replay / dedupe contracts (lib/commerce-integration-center/event-inbox.ts)
+Operational events → Agent 3 handoff shapes (operational-events.ts) — transportAllowed:false
+
+Other automation surfaces (code present; runtime UNKNOWN unless noted):
+  - Install heartbeat / health-check / skill-health (/api/install/*)
+  - Communication operational monitoring (dedupe-escalate)
+  - Website CMS publish/rollback (human confirmation RPCs — not autonomous)
+  - Support triage / ASO autonomy levels (tenant-controlled; escalate uncertainty)
+  - Booking reminders: DESIRED — M as dedicated worker
+  - Knowledge freshness crawl: DESIRED — M; reuse Kompis/BDE — no parallel store
+  - Connect sync/health/billing robots: CONTRACT READY — not activated
+
+Rules: no autonomous financial writes; no unauthorized publishing; no one-worker-per-capability mandate.
+
+pg_cron / additional DB workers: UNKNOWN this pass (no SQL inventory query executed).
+
+================================================================================
+4. TARGET CORE ARCHITECTURE
+================================================================================
+EXISTING (keep):
+  - Five-layer master structure + validateFeaturePlacement
+  - Skill registry pattern
+  - Secret stream Platform→Core→APP (single vault)
+  - CIC provider registry + Connect PKG-1 contracts
+  - Companion queue as proven shared worker pattern
+  - Website Kompis frozen public chain
+  - Stripe as Aipify payment engine
+  - Trust Action risk levels + human approval
+
+TARGET (design — not built here):
+  A) Master Engine Registry (stable IDs, layer, version, dependencies, readiness,
+     permitted actions, health, cost class, evidence refs)
+  B) Robot Capability Registry (tags on shared jobs — extend Connect capability model)
+  C) Shared event envelope (reuse Connect + CIC inbox; tenant from connection only)
+  D) Shared action contract (Trust Action levels; Kompis tools scoped — no arbitrary DB)
+  E) Queue routing: prefer companion-style claim/lease OR Connect jobs after SQL YES —
+     NOT a third parallel queue without owner architecture decision
+  F) Platform Control Center (read-only first): engine/robot inventory, health, last run,
+     job counts, errors, remediation, budget, tenant/entitlement scope — reuse Presence/ops,
+     Language Center, communication architecture — no parallel monitoring product
+
+Vacation Mode / approval scope / entitlement gates preserved.
+No parallel vaults, billing engines, or knowledge stores.
+
+================================================================================
+5. PLATFORM CONTROL CENTER — INFORMATION ARCHITECTURE (propose only)
+================================================================================
+Surface: Platform Admin — single ops hub (extend existing /platform ops / Presence / Language Center)
+Sections (read-only first):
+  1. Engine inventory (registry IDs, readiness: configured|ready|active|degraded|paused|unknown)
+  2. Robot / job health (last run, counts, dead-letter, cancel) — never false healthy
+  3. Connect / CIC connection aggregates (no cross-tenant secrets)
+  4. Communication transport gates (armed/disarmed)
+  5. Finance snapshot health (existing MRR cron)
+  6. Cost / budget envelopes (future)
+  7. Entitlement / license aggregates
+Privileged controls: role + confirmation + audit; no continuous polling — events + bounded refresh.
+
+================================================================================
+6. END-TO-END CONTRACT MAP
+================================================================================
+A. Kompis → website/page → preview → approval → publish → rollback
+   Existing: website-cms + customer-website-runtime + Kompis operator drafts
+   Gaps: continuous assistance robot M; LIVE proof UV per tenant
+   Accept: preview_verified → publish → ack + HTTP proof → active; rollback preserves history
+
+B. Booking → availability → reservation → payment → reminder → cancel
+   Existing: appointment-booking-engine + calendar-management + context-engine PARTIAL
+   Gaps: double-booking prevention, TZ, payment handoff, reminder worker — largely M/UV
+   Accept: no double book; TZ explicit; payment optional via Stripe; reminders fail-closed
+
+C. Install → vault → test → activate → sync → knowledge → Kompis retrieval
+   Existing: secret stream + Install Engine + CIC + Kompis/BDE
+   Gaps: Connect durable dedupe/checkpoint SQL; continuous sync robots OFF
+   Accept: SSRF, signatures, untrusted content, consent, revoke, tenant isolation
+
+D. Purchase → payment → entitlement → invoice → access → commission
+   Existing: unified billing, commercial packages, attribution, seller commission registers
+   Gaps: protected writers fail-closed; Wix billing claims blocked
+   Accept: no entitlement without verified payment; commission needs verified lines
+
+E. Worker failure → operational event → Presence → deduped owner alert
+   Existing: CIC operational-events; companion worker logging; communication monitoring
+   Gaps: unified Connect health worker; transport disarmed until approval
+   Accept: dedupe keys; no spam; no silent financial actions
+
+Evidence class: unit/contract EXISTING for Connect/CIC/CMS/companion; E2E LIVE largely UV.
+
+================================================================================
+7. FIVE-AGENT ROADMAP (proposal — NOT authorization to start five jobs)
+================================================================================
+Principle: shared Core contracts first; parallel only after interface ownership sealed.
+Prioritize completing Kompis Web + Bedrift + existing customer products.
+Do not start unrelated new products. Wix billing stays PENDING. Preserve Stripe.
+
+Package order:
+
+PKG-M0  Master Engine + Robot Registry contracts (Core)
+  Scope: TypeScript registry module + Platform read model contracts; wire IDs from this RESULT
+  Deps: Connect PKG-1, skill registry pattern, master-structure
+  Agent: Core / Agent 2
+  Exclusions: no workers, no SQL apply unless additive YES
+  Accept: registry completeness tests; no false active
+
+PKG-M1  Platform Control Center read-only v1
+  Scope: inventory UI from registry; health from existing crons/RPCs; Language/Email ops links
+  Deps: PKG-M0
+  Agent: Platform / ops
+  Exclusions: no privileged robot start without confirmation design + later YES
+
+PKG-M2  Connect LIVE completion (Shopify/Woo) — continues Connect PKG-2
+  Deps: Connect contracts (#968), vault YES gates
+  Agent: Connect / integrations
+  Exclusions: no Wix billing claims
+
+PKG-M3  Website / Page Studio completion (Kompis Web + Sales Partner pages)
+  Deps: website-cms, frozen public chain, page-studio design SQL YES state
+  Agent: Website / Page Studio
+  Exclusions: no frozen public-chain edits without named approval
+
+PKG-M4  Booking / Calendar foundation
+  Deps: context-engine + appointment-booking-engine consolidation contracts
+  Agent: Booking
+  Exclusions: no autonomous payments
+
+PKG-M5  Kompis Bedrift + Knowledge freshness (approved sources only)
+  Deps: BDE, Website Kompis knowledge, Connect knowledge capability (inactive until ready)
+  Agent: Kompis / Knowledge
+  Exclusions: no parallel knowledge DB; no crawl of private data without auth
+
+Suggested five-agent swimlanes (after M0 interfaces):
+  A1 Core/robot orchestration + registry + shared queue policy
+  A2 Website/Page Studio/CMS
+  A3 Booking/Calendar
+  A4 Connect/adapters
+  A5 Platform Control Center + Kompis ops integration
+Do NOT break commercial/security YES queues already in flight.
+
+NEXT_RECOMMENDED_JOB (single):
+  PKG-M0 Master Engine + Robot Registry contracts
+  OR if commercial Connect priority remains: PKG-2 Shopify/Woo LIVE (from Connect RESULT)
+  Owner sequences; this brief does not auto-start either.
+
+================================================================================
+8. OWNER DECISIONS / BLOCKERS
+================================================================================
+BLOCKERS=[
+  Wix case 3000519850 billing clarification PENDING,
+  Connect durable SQL PREPARED_ONLY (not applied),
+  CONNECT_ROBOTS_ACTIVATED=false (intentional),
+  Booking E2E largely incomplete,
+  Many *-engine folders lack LIVE verification evidence,
+  Customer-facing Connect activation blocked until authentication operational (owner note),
+  pg_cron / full remote schema worker inventory UNKNOWN this pass
+]
+
+Unresolved decisions:
+  1) Prefer companion queue extension vs Connect jobs table after SQL YES?
+  2) Sequence M0 registry vs Connect PKG-2 LIVE first?
+  3) Which aspirational centers enter registry as deprecated/future vs active?
+
+================================================================================
+9. FINAL FLAGS
+================================================================================
+MAPPING_COMPLETE=true
+ENGINE_INVENTORY_COMPLETE=true
+ROBOT_INVENTORY_COMPLETE=true
+DEPENDENCY_MAP_COMPLETE=true
+MASTER_REGISTRY_DESIGN_READY=true
+FIVE_AGENT_PLAN_READY=true
+CODE_CHANGED=false
+SQL_APPLIED=false
+PROTECTED_WRITES=false
+LIVE_CHANGED=false
+BLOCKERS=[see §8]
+NEXT_RECOMMENDED_JOB=PKG-M0 Master Engine + Robot Registry contracts (owner may prefer Connect PKG-2 LIVE instead)
+
+Return to owner for sequencing. Do not auto-start implementation packages.
+
+END OF RESULT.
