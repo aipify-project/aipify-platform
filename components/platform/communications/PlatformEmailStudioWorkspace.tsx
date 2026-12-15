@@ -12,11 +12,13 @@ import {
 import {
   advancePlatformEmailStudioApproval,
   applyKompisToPlatformSession,
+  listPlatformEmailStudioHistory,
   listPlatformEmailStudioLibrary,
   openPlatformEmailStudioSession,
   previewPlatformEmailStudioSession,
   resetPlatformEmailStudioToOriginal,
   supportedEmailStudioLocales,
+  updatePlatformEmailStudioSection,
   type PlatformEmailStudioSession,
 } from "@/lib/email-studio/platform-workspace";
 import {
@@ -48,6 +50,8 @@ type Labels = {
   generateTranslations: string;
   noSelection: string;
   approvalLabel: string;
+  sectionsTitle: string;
+  historyTitle: string;
 };
 
 export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
@@ -242,6 +246,46 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   {labels.resetOriginal}
                 </button>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 p-3">
+                <div className="text-sm font-medium text-slate-900">{labels.sectionsTitle}</div>
+                <ul className="mt-2 max-h-40 space-y-2 overflow-y-auto">
+                  {session.working.sections
+                    .filter((s) => s.visible)
+                    .map((section) => (
+                      <li key={section.id} className="rounded-lg border border-slate-100 px-2 py-2 text-xs">
+                        <div className="font-medium text-slate-800">
+                          {section.type}
+                          {section.locked ? " · locked" : ""}
+                        </div>
+                        {!section.locked && (section.type === "heading" || section.type === "text") ? (
+                          <input
+                            className="mt-1 h-9 w-full rounded border border-slate-200 px-2"
+                            value={section.content.text ?? ""}
+                            onChange={(e) =>
+                              setSession(
+                                updatePlatformEmailStudioSection(session, section.id, {
+                                  text: e.target.value,
+                                }),
+                              )
+                            }
+                          />
+                        ) : null}
+                      </li>
+                    ))}
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 p-3">
+                <div className="text-sm font-medium text-slate-900">{labels.historyTitle}</div>
+                <ul className="mt-2 space-y-1 text-xs text-slate-600">
+                  {listPlatformEmailStudioHistory(session).map((entry) => (
+                    <li key={entry.label}>
+                      {entry.label}: {entry.subject.slice(0, 48)} · {entry.approvalState}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="rounded-xl border border-slate-200 p-3">

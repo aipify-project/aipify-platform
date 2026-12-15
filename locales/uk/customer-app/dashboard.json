@@ -1412,5 +1412,21 @@
       "calendarTitle": "Календар доступності",
       "calendarDescription": "Показуйте публічну доступність без приватних назв подій."
     }
+  },
+  "aipifyConnect": {
+    "wixBilling": {
+      "title": "Підписка Wix",
+      "cancellationInstructions": "Цю підписку оплачує Wix. Щоб скасувати, відкрийте обліковий запис Wix і керуйте підпискою додатка Aipify там. Aipify не може скасувати підписки Wix від вашого імені.",
+      "cancellationCta": "Відкрити підписки Wix",
+      "upgradeViaWix": "Перейдіть до Wix Checkout, щоб підвищити план або додати ємність.",
+      "downgradeUnsupported": "Зниження тарифу не підтримується для підписок Wix. Зверніться до підтримки, якщо потрібен інший шлях.",
+      "existingStripePreserved": "Ваша наявна підписка Aipify залишається активною. Подвійного списання Wix за те саме право не буде.",
+      "billingProviderLabel": "Платіжний провайдер",
+      "acquisitionSourceLabel": "Джерело залучення",
+      "providerWix": "Wix Billing",
+      "providerStripe": "Aipify (Stripe)",
+      "statusCodeReady": "Готово до авторизованої активації",
+      "statusGated": "Очікує схвалення активації"
+    }
   }
 }

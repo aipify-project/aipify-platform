@@ -16869,5 +16869,21 @@
       "calendarTitle": "Tilgjengelighetskalender",
       "calendarDescription": "Vis offentlig tilgjengelighet uten private hendelsestitler."
     }
+  },
+  "aipifyConnect": {
+    "wixBilling": {
+      "title": "Wix-abonnement",
+      "cancellationInstructions": "Dette abonnementet faktureres via Wix. For å avslutte, åpne Wix-kontoen din og administrer Aipify-appabonnementet der. Aipify kan ikke avslutte Wix-fakturerte abonnementer på dine vegne.",
+      "cancellationCta": "Åpne Wix-abonnementer",
+      "upgradeViaWix": "Fortsett til Wix Checkout for oppgradering eller ekstra kapasitet.",
+      "downgradeUnsupported": "Nedgraderinger støttes ikke for Wix-fakturerte abonnementer. Kontakt support hvis du trenger en annen plan.",
+      "existingStripePreserved": "Ditt eksisterende Aipify-abonnement forblir aktivt. Det opprettes ingen dobbel Wix-belastning for samme rettighet.",
+      "billingProviderLabel": "Fakturaleverandør",
+      "acquisitionSourceLabel": "Anskaffelseskilde",
+      "providerWix": "Wix Billing",
+      "providerStripe": "Aipify (Stripe)",
+      "statusCodeReady": "Klar for autorisert aktivering",
+      "statusGated": "Venter på aktiveringsgodkjenning"
+    }
   }
 }

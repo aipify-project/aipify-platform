@@ -435,6 +435,49 @@ export function EnterpriseControlCenterPanel({
               </li>
             ))}
           </ul>
+          <h3 className="mt-6 text-sm font-semibold text-slate-900">{labels.remediationTitle}</h3>
+          <ul className="mt-3 space-y-2 text-sm text-slate-700">
+            {bundle.remediation.slice(0, 8).map((action) => (
+              <li
+                key={action.id}
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3"
+              >
+                <div className="font-medium text-slate-900">{action.title}</div>
+                <div className="mt-1 text-xs text-slate-500">
+                  {action.available
+                    ? action.effort
+                    : action.reasonIfBlocked ?? labels.privilegedUnavailable}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-6 text-sm font-semibold text-slate-900">{labels.externalAssistantsTitle}</h3>
+          <ul className="mt-3 space-y-2 text-sm">
+            {bundle.externalAssistants.connections.map((row) => (
+              <li
+                key={row.id}
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3"
+              >
+                <div className="font-medium text-slate-900">{row.id}</div>
+                <div className="mt-1 text-slate-700">
+                  {row.oauthStatus} · {row.owner}
+                </div>
+                <div className="mt-1 text-xs text-slate-500">{row.note}</div>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-6 text-sm font-semibold text-slate-900">{labels.kompisFeedbackTitle}</h3>
+          <p className="mt-2 text-sm text-slate-700">
+            {labels.kompisFeedbackObservation.replace(
+              "{observation}",
+              bundle.kompisFeedback.observation,
+            )}
+          </p>
+          <ul className="mt-2 space-y-1 text-xs text-slate-600">
+            {bundle.kompisFeedback.aggregate.remediation.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

@@ -10977,7 +10977,9 @@
       "translations": "Language Center translations",
       "generateTranslations": "Generate locale drafts",
       "noSelection": "Välj en mall för att börja.",
-      "approval": "Approval state"
+      "approval": "Approval state",
+      "sections": "Sektioner",
+      "history": "Versionshistorik"
     },
     "newsletter": {
       "title": "Aipify-nyhetsbrev",
@@ -10993,6 +10995,34 @@
       "disarmed": "Schema och sändning avstängda",
       "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
       "nextOccurrence": "Next proposed occurrence"
+    },
+    "marketing": {
+      "title": "Marknadsföringscenter",
+      "hint": "Campaigns, segments, consent and attribution. Send and schedule stay disarmed until owner YES.",
+      "disarmed": "Marknadsföringssändning avstängd",
+      "create": "New campaign draft",
+      "audience": "Audience preview",
+      "evidence": "Delivery evidence",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve campaign",
+      "pause": "Pausa",
+      "kindLabel": "Kampanjtyp",
+      "introLabel": "Introduktion",
+      "eligibleSample": "Berättigade (urval): {count}",
+      "audienceBreakdown": "Avprenumererade {unsubscribed} · Undertryckta {suppressed} · Utan samtycke {noConsent} · Endast säljare {merchantOnly} · Dubbletter {duplicates}",
+      "localeBreakdown": "Språk: {locales}",
+      "lifecycleLabel": "Livscykel: {status}",
+      "attributionLabel": "Attribution: {campaign} · {path}",
+      "productsLabel": "Produkter: {products}",
+      "productsNone": "Inga valda",
+      "kinds": {
+        "newsletter": "Nyhetsbrev",
+        "product_recommendation": "Produktrekommendation",
+        "upgrade": "Uppgradering",
+        "cross_sell": "Korsförsäljning",
+        "seller_announcement": "Säljarmeddelande",
+        "onboarding_nurture": "Onboardinguppföljning"
+      }
     }
   },
   "masterEngineInventory": {
@@ -11169,7 +11199,11 @@
     "health": {
       "title": "Operativ hälsa",
       "hint": "Kommunikationsgrindar och kända luckor. Okänt förblir okänt — aldrig falskt hälsosamt.",
-      "serviceObservations": "Tjänsteobservationer"
+      "serviceObservations": "Tjänsteobservationer",
+      "remediation": "Åtgärder",
+      "externalAssistants": "Externa assistenter",
+      "kompisFeedback": "Buddy-feedback",
+      "observationLine": "Observation: {observation} · antal overifierade"
     },
     "costs": {
       "title": "Användning och kostnader",

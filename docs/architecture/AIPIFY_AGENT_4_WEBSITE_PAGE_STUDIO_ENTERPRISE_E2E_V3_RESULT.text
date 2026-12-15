@@ -75,4 +75,12 @@ POST-#989 CONTINUATION:
     candidate prepare allowed; LIVE publish/rollback return live_publication_yes_gated
   MERGED #989: 19a1a7068 · Production deploy from main (code deploy ≠ LIVE website publish)
 
+POST-#994:
+  MERGED #994 → c7d6db310
+  A5 aipify_booking / aipify_rental keys + Page Studio mount paths wired
+  LIVE YES pack prepared (not armed):
+    YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+    docs/platform/yes-packs/YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1.text
+  Frozen public chain: untouched
+
 END.

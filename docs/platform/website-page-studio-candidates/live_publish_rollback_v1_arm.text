@@ -1,0 +1,33 @@
+AIPIFY WEBSITE PAGE STUDIO — LIVE PUBLISH / ROLLBACK V1 ARM PROCEDURE
+PREPARED ONLY — execute only after exact owner YES token.
+
+YES token: YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+
+Exact post-YES code change (single follow-up commit):
+  File: lib/website-page-studio/live-publication-arm.ts
+  Change ONLY:
+    export const PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED = false as const;
+  To:
+    export const PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED = true as const;
+
+Do not change:
+  WEBSITE_PAGE_LIVE_PUBLICATION_ARMED in lifecycle.ts (fixture constant)
+  Frozen Website Kompis public chain paths/manifest
+  CMS RPC definitions
+  Auth / Stripe / Connect / Booking engine schemas
+
+Apply order after YES:
+  1) Confirm this YES pack SHA256 + commit links match remote main
+  2) Confirm Production code deploy already includes Page Studio gates
+  3) Land arm follow-up commit on main
+  4) Deploy Production
+  5) Verify entitled test tenant:
+     - candidate prepare succeeds
+     - publish with confirmation uses CMS RPC (not fixture-only)
+     - active requires db+ack+HTTP proof
+     - rollback restores prior version; history retained
+  6) Record RUNTIME_EVIDENCE (revision IDs, checksums, redacted)
+
+If any verify step fails: execute disarm procedure immediately.
+
+END.

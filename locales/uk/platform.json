@@ -10977,7 +10977,9 @@
       "translations": "Language Center translations",
       "generateTranslations": "Generate locale drafts",
       "noSelection": "Виберіть шаблон, щоб почати.",
-      "approval": "Approval state"
+      "approval": "Approval state",
+      "sections": "Секції",
+      "history": "Історія версій"
     },
     "newsletter": {
       "title": "Розсилка Aipify",
@@ -10993,6 +10995,34 @@
       "disarmed": "Розклад і відправку вимкнено",
       "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
       "nextOccurrence": "Next proposed occurrence"
+    },
+    "marketing": {
+      "title": "Маркетинговий центр",
+      "hint": "Campaigns, segments, consent and attribution. Send and schedule stay disarmed until owner YES.",
+      "disarmed": "Маркетингову відправку вимкнено",
+      "create": "New campaign draft",
+      "audience": "Audience preview",
+      "evidence": "Delivery evidence",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve campaign",
+      "pause": "Pause",
+      "kindLabel": "Тип кампанії",
+      "introLabel": "Вступ",
+      "eligibleSample": "Придатні (вибірка): {count}",
+      "audienceBreakdown": "Відписані {unsubscribed} · Придушені {suppressed} · Без згоди {noConsent} · Лише продавець {merchantOnly} · Дублікати {duplicates}",
+      "localeBreakdown": "Мови: {locales}",
+      "lifecycleLabel": "Життєвий цикл: {status}",
+      "attributionLabel": "Атрибуція: {campaign} · {path}",
+      "productsLabel": "Продукти: {products}",
+      "productsNone": "Нічого не вибрано",
+      "kinds": {
+        "newsletter": "Розсилка",
+        "product_recommendation": "Рекомендація продукту",
+        "upgrade": "Оновлення",
+        "cross_sell": "Перехресний продаж",
+        "seller_announcement": "Оголошення для продавців",
+        "onboarding_nurture": "Супровід онбордингу"
+      }
     }
   },
   "masterEngineInventory": {
@@ -11169,7 +11199,11 @@
     "health": {
       "title": "Операційний стан",
       "hint": "Шлюзи комунікації та відомі прогалини. Невідоме лишається невідомим — ніколи хибне healthy.",
-      "serviceObservations": "Спостереження за сервісами"
+      "serviceObservations": "Спостереження за сервісами",
+      "remediation": "Усунення",
+      "externalAssistants": "Зовнішні асистенти",
+      "kompisFeedback": "Відгуки Buddy",
+      "observationLine": "Спостереження: {observation} · кількості не перевірені"
     },
     "costs": {
       "title": "Використання та витрати",

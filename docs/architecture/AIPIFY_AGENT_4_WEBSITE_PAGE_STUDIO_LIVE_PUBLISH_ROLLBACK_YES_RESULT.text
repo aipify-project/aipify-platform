@@ -1,0 +1,52 @@
+AIPIFY AGENT 4 — WEBSITE PAGE STUDIO LIVE PUBLISH / ROLLBACK YES RESULT
+Agent 4 | 2026-12-15
+Status: YES_PACK_PREPARED — NOT ARMED — awaiting exact owner YES token
+Merge baseline: #994 → c7d6db310 on main (code deploy LIVE ≠ website LIVE publish)
+
+================================================================================
+CODE_COMPLETE (gate remains closed)
+================================================================================
+live-publication-arm.ts
+  PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED=false
+  Token: YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+
+publish-workflow.ts
+  candidate prepare: allowed
+  LIVE publish/rollback: live_publication_yes_gated until arm constant true
+
+APIs:
+  /api/app/website/page-studio/candidate
+  /api/app/website/page-studio/publish
+  /api/app/website/page-studio/rollback
+
+Frozen Website Kompis public chain: untouched (manifest not modified).
+
+================================================================================
+YES PACK ARTIFACTS
+================================================================================
+docs/platform/yes-packs/YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1.text
+docs/platform/website-page-studio-candidates/live_publish_rollback_v1_manifest.text
+docs/platform/website-page-studio-candidates/live_publish_rollback_v1_arm.text
+docs/platform/website-page-studio-candidates/live_publish_rollback_v1_disarm.text
+docs/platform/website-page-studio-candidates/YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1.sha256.txt
+
+SHA256 (pre-push verify locally; re-confirm after merge):
+  manifest  b26ffa46fd02391f5a36d1c50f7e729a8a52e8c73c797c2e6c99e640dc4583a6
+  arm       f1804e322e2844cea28f23f2006c17013fde86c6a251ae0f5b2d64748c66f7e4
+  disarm    f5a2f03be2cab8b906448854f5d12eec764c25f2bedd481227f754512169da1b
+  constant  59cdfd25d1f5b14fc62764a5ba1bcc262ea0d955629dcb13eb478fad2d277f76
+
+================================================================================
+SQL_APPLIED
+================================================================================
+false — reuses existing Website CMS migrations/RPCs; no new SQL in this YES
+
+================================================================================
+MERGED / DEPLOYMENT / RUNTIME_EVIDENCE
+================================================================================
+MERGED: #994 c7d6db310 (Page Studio entitlements/white-label/media/YES-gated publish)
+DEPLOYMENT: Production code deploy from main after #994 — not website LIVE publish
+RUNTIME_EVIDENCE: LIVE website publish/rollback BLOCKED until owner YES + arm commit
+OVERALL_COMPLETE: false until YES apply + entitled tenant smoke with proofs
+
+END.

@@ -1,0 +1,159 @@
+AIPIFY AGENT 5 — BOOKING / RENTAL / CALENDAR / CONNECT FINAL OPERATIONAL COMPLETION V5 RESULT
+Date: 2026-12-15
+Agent: 5
+Authority: AIPIFY_ENTERPRISE_BOOKING_RENTAL_CALENDAR_CONNECT_FINAL_OPERATIONAL_COMPLETION_V5
+Continues: V4 (PR #990 merged 2cd0085b8)
+Repo: aipify-project/aipify-platform
+Branch: agent/booking-rental-calendar-connect-final-operational-v5-20261215
+HEAD: d257b87ff
+PR: https://github.com/aipify-project/aipify-platform/pull/1000
+
+OVERALL_COMPLETE=false
+Reason: Independent V5 product orchestration + fixture runtime evidence delivered. Protected SQL not applied. Purchase/customer activation gated. Checkout closed. External Connect robots off. No Production operational claim.
+
+════════════════════════════════════════════════════════════════════════
+V6 / V4 ACCEPTANCE MATRIX (EVIDENCE)
+════════════════════════════════════════════════════════════════════════
+
+BOOKING COMPLETE PRODUCT
+  Services / appointments / bookable resources     PASS  v5/booking-product.ts + appointment-booking-engine/v2
+  Availability / duration / buffers / capacity     PASS  listAvailabilitySlots + object capacity Solo 5
+  Atomic reservation + conflict prevention         PASS  hold overlap reject (fixture); durable SQL PENDING YES
+  Customer / staff interfaces                      PASS  /app/appointments (V4) + manualStaffBooking path
+  Automatic / manual approval                      PASS  BookingProductPolicy.approvalMode
+  Cancel / reschedule / expired holds              PASS  cancelCustomerBooking + reschedule + hold expiry engine
+  Customer booking history                         PASS  listCustomerBookingHistory
+  Actual calendar entries                          PASS  projectReservationToCalendarEvent
+  Manual ops when Kompis unavailable               PASS  manualStaffBooking (manualOperationsEnabled: true)
+  CODE_COMPLETE=true
+  RUNTIME_EVIDENCE=fixture_memory (runV5NonProductionRuntimeVerification)
+  SCHEMA_READY=false (candidate preserved; not applied)
+  ENTITLEMENT_READY=false (contracts only; inactive until YES)
+  PURCHASE_ACTIVATED=false
+  CHECKOUT_OPEN=false
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+RENTAL COMPLETE PRODUCT
+  Asset inventory                                  PASS  enableRentalAsset + capacity gate
+  Availability / reservation                       PASS  listRentalAvailability + createRentalReservation
+  Periods / extensions                             PASS  extendRentalReservation
+  Handover / return                                PASS  completeHandover + completeReturn
+  Condition reports / authorized photos            PASS  checklist + photoEvidenceCount transitions
+  Maintenance / unavailable assets                 PASS  blocked_maintenance + enter_maintenance
+  Deposit / external payment status only           PASS  setExternalPaymentEvidence; no fund custody
+  Rental history                                   PASS  listRentalHistory
+  Customer communication intents (unarmed)         PASS  a3-comms-handoff sendArmed=false
+  Distinct purchasable product                     PASS  independent entitlement keys
+  CODE_COMPLETE=true
+  RUNTIME_EVIDENCE=fixture_memory
+  SCHEMA_READY=false (shared overlap candidate)
+  ENTITLEMENT_READY=false
+  PURCHASE_ACTIVATED=false
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+CALENDAR
+  Shared day/week/month views                      PASS  buildSharedCalendarView
+  Staff / resource filters                         PASS  filters on SharedCalendarView
+  Appointment change projections                   PASS  booking projections + rental blocks
+  Sync status / time zones / conflicts             PASS  syncStatus + timezone + conflict detection
+  External adapters in approved scope              PASS  google/microsoft/apple_ical not_configured (no invent)
+  No second authoritative calendar                 PASS  projections only onto existing calendar layer
+  CODE_COMPLETE=true
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+KOMPIS DIGITAL RECEPTIONIST (A5 surface → A2 execute)
+  Real availability retrieval                      PASS  kompisSearchBookingAvailability invented=false
+  Prepare booking / cancel / reschedule            PASS  prepare-* executed=false without authorization
+  Rental availability + prepare reservation        PASS  kompisSearchRentalAvailability / prepare
+  No invented availability / false confirmations   PASS  handoff rules + runtime evidence
+  A2 owns inbound MCP authorization                HANDOFF buildKompisReceptionistCapabilityHandoff
+  CODE_COMPLETE=true (contracts)
+  OPERATIONAL=false (A2 execution + tenant activation pending)
+
+PAGE STUDIO (A5 contracts → A4 render)
+  Booking / Rental components bind Core            PASS  pageStudioFetch* + submit* → engines
+  No static demonstration availability             PASS  demoMode=false; entitlement gate
+  HANDOFF buildPageStudioAgent4Handoff
+  CODE_COMPLETE=true (contracts)
+  OPERATIONAL=false (A4 publish + customer entitlement)
+
+CONNECT ENGINE
+  Shopify / WooCommerce pipeline                   PASS  evaluateShopifyWooConnectPipeline (robots=false)
+  WordPress install path                           PASS  evaluateWordpressInstallConnectReadiness
+  API / webhook adapters                           PASS  syncShopifyWooIncremental → admitPkg2Webhook
+  Universal Tracking                               PASS  evaluateUniversalTrackingGate (consent + robots off)
+  Installation / discovery                         PASS  Install Engine reuse notes (WP)
+  Credential vault / tenant binding                PASS  toConnectCredentialReference + CIC
+  Sync / health                                    PASS  connectHealthMatrix
+  Product → knowledge mapping                      PASS  mapProductToApprovedKnowledge
+  Connection revocation                            PASS  revokeConnectConnection soft_tombstone
+  Wix case 3000519850                              PENDING (WIX_BILLING_APPROVAL=PENDING; no billing workaround)
+  BigCommerce / Squarespace / Adobe Commerce       DECLARED only — no invented operational status
+  Inbound assistant OAuth readiness (A5)           PASS  buildInboundAssistantConnectionHandoff
+  CODE_COMPLETE=true (independent scope)
+  ROBOTS_ACTIVATED=false
+  DURABLE_PERSISTENCE_VERIFIED=false
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+COMMERCIAL (coordinate A1)
+  24 verified LIVE Stripe bindings preserved       PASS  12 booking + 12 rental registries
+  Capacity enforcement                             PASS  assertCanEnableObject / Solo 5
+  Entitlement / activation contracts               PASS  activateEntitlementFromVerifiedPrice → active:false
+  Upgrade pathways                                 PASS  listUpgradePathways checkoutOpen=false
+  Checkout closed until operational acceptance     PASS  CHECKOUT_OPEN_FOR_BOOKING_RENTAL=false
+  No Aipify commission / fund custody              PASS  MERCHANT_PAYMENT_POLICY
+
+OPERATIONAL / SQL / COMMS
+  SQL package preserved (V4 hashes)                PASS  see V5 SQL YES PACK stamp
+  A3 confirmations / reminders / failures          HANDOFF unarmed intents only
+  Website Kompis public chain                      UNTOUCHED (frozen)
+  Parallel engines / queues / vaults / calendars   NONE
+  Fixture runtime verification                     PASS  7/7 V5 tests + 11/11 V4 tests (18/18)
+
+════════════════════════════════════════════════════════════════════════
+TESTS
+════════════════════════════════════════════════════════════════════════
+
+Command: npx --yes tsx --test lib/aipify-booking-rental/enterprise-e2e-v{4,5}.test.ts
+Result: 18/18 pass
+Environment: fixture_memory — NOT Production operational evidence
+
+════════════════════════════════════════════════════════════════════════
+PROTECTED APPROVALS REMAINING
+════════════════════════════════════════════════════════════════════════
+
+1. YES — Booking reservation overlap safety SQL apply
+   Forward SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+   Rollback SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+2. YES — Purchase / entitlement activation (checkout open)
+3. YES — Customer Production activation / smoke
+4. YES — Connect robots / live provider credentials
+5. YES — Wix marketplace billing case 3000519850
+6. YES — Outbound communication send (A3 transport arm)
+7. YES — Public ChatGPT app registration / external Production MCP
+8. Agent coordination: A2 Kompis execute · A4 Page Studio publish · A1 commercial open · A3 arm
+
+════════════════════════════════════════════════════════════════════════
+WHAT SHIPPED (V5 DELTA)
+════════════════════════════════════════════════════════════════════════
+
+lib/aipify-booking-rental/v5/
+  booking-product.ts
+  rental-product.ts
+  calendar-views.ts
+  kompis-receptionist.ts
+  page-studio-runtime.ts
+  connect-completion.ts
+  commercial-activation.ts
+  a3-comms-handoff.ts
+  operational-runtime.ts
+  index.ts
+enterprise-e2e-v5.test.ts
+Parent index re-exports ./v5
+Preserves PR #990 functionality and SQL approval packages unchanged.
+
+END.

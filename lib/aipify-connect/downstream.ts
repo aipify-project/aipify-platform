@@ -69,13 +69,18 @@ export const CONNECT_DOWNSTREAM_REQUIREMENTS: readonly ConnectDownstreamRequirem
   },
   {
     providerId: "wix",
-    readiness: "external_billing_blocker",
-    upstreamInterfaces: ["admitConnectProviderEvent", "CIC registry wix", "pending adapter stub"],
-    blockers: [
-      "Wix case 3000519850 Custom Billing/Stripe clarification PENDING",
-      "Do not claim Wix billing; preserve Aipify Stripe",
+    readiness: "contracts_ready_adapter_pending",
+    upstreamInterfaces: [
+      "admitConnectProviderEvent",
+      "lib/aipify-connect/wix-billing",
+      "lib/commerce-integration-center/adapters/wix",
+      "secret-stream vault RPCs",
     ],
-    nextPackage: "PKG-4 Wix Aipify Connect Adapter (billing-gated claims)",
+    blockers: [
+      "Case 3000519850 rules clarified — live credentials / webhooks / marketplace YES still required",
+      "Wix-acquired paid app features must use Wix Checkout (no Stripe bypass)",
+    ],
+    nextPackage: "PKG-4 Wix Connect Billing live activation (owner YES)",
     ownership: "Platform+Core",
   },
   {
@@ -120,4 +125,5 @@ export const CONNECT_DOWNSTREAM_REQUIREMENTS: readonly ConnectDownstreamRequirem
   },
 ] as const;
 
-export const WIX_BILLING_APPROVAL = "PENDING" as const;
+/** @deprecated Prefer import from `./wix-billing` — re-exported for compatibility. */
+export { WIX_BILLING_APPROVAL } from "./wix-billing";

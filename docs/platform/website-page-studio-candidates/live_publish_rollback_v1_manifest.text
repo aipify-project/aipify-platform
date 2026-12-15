@@ -1,0 +1,50 @@
+AIPIFY WEBSITE PAGE STUDIO — LIVE PUBLISH / ROLLBACK V1 MANIFEST
+PREPARED ONLY — not authorization by itself.
+Owner: Aipify Group AS | Agent 4 | 2026-12-15
+
+Purpose:
+  Arm LIVE website publish and rollback for Intelligent Page Studio after
+  explicit owner YES. Uses existing Website CMS RPCs only.
+  Does NOT modify the frozen Website Kompis public answer chain.
+  Does NOT apply SQL. Does NOT enable Stripe, robots, or Connect activation.
+
+Token:
+  YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+
+Arm constant (code):
+  lib/website-page-studio/live-publication-arm.ts
+  PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED = false  (until YES follow-up)
+
+Existing CMS surface (already on Core — reuse, do not recreate):
+  build_customer_website_candidate_from_drafts
+  publish_customer_website_candidate
+  rollback_customer_website_version
+  create_customer_website_version_preview / mark_customer_website_preview_verified
+
+APP routes (YES-gated until arm):
+  POST /api/app/website/page-studio/candidate   (allowed — prepare only)
+  POST /api/app/website/page-studio/publish     (blocked → live_publication_yes_gated)
+  POST /api/app/website/page-studio/rollback    (blocked → live_publication_yes_gated)
+
+Preconditions before LIVE publish after YES:
+  1) Entitled kompis_web / website_kompis
+  2) Persisted Page Studio drafts
+  3) Candidate built
+  4) Preview verified (noindex)
+  5) Explicit customer confirmation
+  6) CORE.APPROVAL binding when required by Kompis operator publish tools
+  7) DB checksum + acknowledgement + HTTP proof for full active
+  8) Permanent public URL preserved; published version stays live while drafts edit
+  9) Rollback restores prior immutable version; history never deleted; no ordinary delete
+
+Forbidden:
+  Website Kompis public-chain file edits
+  Client-supplied ownerYesArmed
+  Fake active without runtime proof
+  UnoNight hardcoding
+  New parallel CMS / renderer
+
+Rollback of this YES:
+  docs/platform/website-page-studio-candidates/live_publish_rollback_v1_disarm.text
+
+END.

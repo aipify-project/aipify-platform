@@ -31,3 +31,4 @@ export * from "./translation-provider";
 export * from "./gsc-readiness";
 export * from "./seo-inventory";
 export * from "./email-studio-locale";
+export * from "./communication-translation-admin";

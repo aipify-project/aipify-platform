@@ -2,6 +2,7 @@ import type { CicProviderId } from "../types";
 import type { CicCommerceAdapter } from "./types";
 import { shopifyAdapter } from "./shopify";
 import { woocommerceAdapter } from "./woocommerce";
+import { wixAdapter } from "./wix";
 import { PENDING_ADAPTERS, listPendingAdapterIds } from "./pending";
 
 export {
@@ -18,6 +19,12 @@ export {
   woocommerceAdapter,
   woocommerceAdapterContract,
 } from "./woocommerce";
+export {
+  WIX_DOCS_URL,
+  WIX_MOCK_PRODUCTS,
+  wixAdapter,
+  wixAdapterContract,
+} from "./wix";
 export { listPendingAdapterIds } from "./pending";
 export type {
   CicCommerceAdapter,
@@ -28,6 +35,7 @@ export type {
 const PHASE_B_ADAPTERS: Partial<Record<CicProviderId, CicCommerceAdapter>> = {
   shopify: shopifyAdapter,
   woocommerce: woocommerceAdapter,
+  wix: wixAdapter,
   ...PENDING_ADAPTERS,
 };
 
