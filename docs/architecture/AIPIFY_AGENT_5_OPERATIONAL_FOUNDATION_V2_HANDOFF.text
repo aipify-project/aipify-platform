@@ -1,0 +1,69 @@
+AIPIFY AGENT 5 — OPERATIONAL FOUNDATION V2 DOMAIN HANDOFF
+Date: 2026-12-15
+Producer: Agent 5 (Booking / Calendar / Connect)
+Contract base: MASTER_REGISTRY_CONTRACT_VERSION 1.0.0
+Baseline: origin/main (post-#970/#973; #980 booking/connect core)
+
+================================================================================
+HANDOFF → AGENT 1 (Payment)
+================================================================================
+Consumer interface (A1-owned): lib/app-commerce/booking-payment-interface.ts
+ID: agent1.booking_payment.interface.v1
+A5 usage: lib/appointment-booking-engine/v2/reservation.ts confirmBooking
+Tenant binding: tenantId on reservation + payment request
+Idempotency: pay:{reservation.idempotencyKey}
+Risk: liveChargeExecuted always false; no Stripe writes from A5
+Failure: unverified_payment · free_cannot_fake_paid · durable_safety_unavailable
+Evidence: F2 fixture optional_verified_payment + unverified_payment_denied
+
+================================================================================
+HANDOFF → AGENT 2 (Orchestration / Master Registry / Knowledge)
+================================================================================
+Booking gate: lib/appointment-booking-engine/v2/orchestration-bridge.ts
+  gateBookingAction → gateMasterActionRequest (engineId booking.calendar)
+Contribution (preview only): A5_BOOKING_READINESS_CONTRIBUTION
+Knowledge: lib/aipify-connect/knowledge-source-handoff.ts
+  ID: agent5.connect.approved_knowledge_source.v1
+  kompisRetrievalArmed=false; SSRF fail-closed; human approval required
+Import only: @/lib/core/master-registry
+
+================================================================================
+HANDOFF → AGENT 3 (Communications / Control Center)
+================================================================================
+Interface: lib/appointment-booking-engine/v2/a3-communication-handoff.ts
+ID: agent5.booking.communication.interface.v1
+Ops events: lib/appointment-booking-engine/v2/ops-events.ts (alertSendArmed=false)
+Reminder intents: BookingReminderIntent.sendArmed=false
+outboundSendArmed=false always from A5
+No Platform Control Center inventory changes in this lane (#974 retained A3)
+
+================================================================================
+HANDOFF → AGENT 4 (Website / Page Studio embed)
+================================================================================
+Interface: lib/appointment-booking-engine/v2/website-embed-handoff.ts
+ID: agent5.booking.website_embed.interface.v1
+Consumes A4 WEBSITE_PAGE_STUDIO_SCHEMA_VERSION booking page kind + embedRefs.bookingPath
+Rules: relative paths only; pricesEmbedded=false; liveEmbedArmed=false
+Calendar projection: lib/appointment-booking-engine/v2/calendar-projection.ts
+  → existing calendar-management CalendarEvent shape (no duplicate store)
+Frozen Website Kompis public chain: untouched
+
+================================================================================
+F2 / F3
+================================================================================
+F2: lib/appointment-booking-engine/v2/f2-fixture.ts — fixture_memory PASS
+F3: lib/aipify-connect/f3-fixture.ts — fixture_contract PASS
+RUNTIME_EVIDENCE: false for both
+
+================================================================================
+PROTECTED BLOCKERS (exact approval dependencies)
+================================================================================
+1) SQL YES — booking_v2 overlap safety candidate (SHA256 in SQL_YES_PACK)
+2) BOOKING_ACTIVATION_ENABLED — auth operational + owner YES
+3) CONNECT live credentials / durable SQL — existing Connect YES packs
+4) Reminder / alert outbound — A3 + owner YES
+5) Kompis retrieval of Connect knowledge — A2 approval + owner path
+6) Website booking LIVE embed — A4 publish YES + booking activation YES
+7) Wix case 3000519850 — no billing assumptions
+
+END HANDOFF.

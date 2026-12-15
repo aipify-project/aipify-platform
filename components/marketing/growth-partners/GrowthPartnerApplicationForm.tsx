@@ -35,8 +35,12 @@ const DRAFT_FIELDS = [
   "experience",
 ] as const;
 
-const INPUT_CLASS =
-  "mt-2 w-full min-h-[48px] rounded-xl border border-aipify-border bg-aipify-surface px-4 py-3 text-sm text-aipify-text placeholder:text-aipify-text-muted focus:border-aipify-companion focus:outline-none focus:ring-2 focus:ring-aipify-focus";
+const CONTROL_CLASS =
+  "mt-2 box-border h-12 w-full rounded-xl border border-aipify-border bg-aipify-surface px-4 text-sm leading-normal text-aipify-text placeholder:text-aipify-text-muted focus:border-aipify-companion focus:outline-none focus:ring-2 focus:ring-aipify-focus";
+const INPUT_CLASS = `${CONTROL_CLASS} py-0`;
+const SELECT_CLASS = `${CONTROL_CLASS} appearance-none bg-[length:16px_16px] bg-[right_14px_center] bg-no-repeat pr-11`;
+const SELECT_CHEVRON =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737B9A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")";
 const LABEL_CLASS = "block text-sm font-medium text-aipify-text-secondary";
 
 type Props = {
@@ -427,6 +431,10 @@ export default function GrowthPartnerApplicationForm({
         <p className="mt-4 rounded-xl border border-aipify-border bg-aipify-surface-muted/60 px-4 py-3 text-sm text-aipify-text-secondary" role="status">
           {labels.signedInHint}
         </p>
+      ) : labels.signedOutHint ? (
+        <p className="mt-4 rounded-xl border border-aipify-border bg-aipify-surface-muted/60 px-4 py-3 text-sm text-aipify-text-secondary" role="note">
+          {labels.signedOutHint}
+        </p>
       ) : null}
 
       <div className={step === 1 ? "mt-6 space-y-5" : "hidden"} aria-hidden={step !== 1}>
@@ -470,7 +478,8 @@ export default function GrowthPartnerApplicationForm({
                 id="gp-dial"
                 value={phoneDial}
                 onChange={(e) => setPhoneDial(e.target.value)}
-                className={INPUT_CLASS}
+                className={SELECT_CLASS}
+                style={{ backgroundImage: SELECT_CHEVRON }}
               >
                 {GROWTH_PARTNER_PHONE_COUNTRIES.map((c) => (
                   <option key={c.dial} value={c.dial} className="bg-aipify-canvas">
@@ -503,7 +512,8 @@ export default function GrowthPartnerApplicationForm({
               name="country"
               value={country}
               onChange={(e) => onCountryChange(e.target.value)}
-              className={INPUT_CLASS}
+              className={SELECT_CLASS}
+              style={{ backgroundImage: SELECT_CHEVRON }}
             >
               {GROWTH_PARTNER_COUNTRY_OPTIONS.map((c) => (
                 <option key={c.code} value={c.code} className="bg-aipify-canvas">

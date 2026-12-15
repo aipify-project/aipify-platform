@@ -127,7 +127,8 @@
       "auditAccountabilityEngine": "Audit trails and accountability records.",
       "securityHub": "Security settings, transparency, and account protection.",
       "governancePolicyEngine": "Governance policies, permissions, and controls.",
-      "signInVerification": "Set up sign-in verification and security requirements."
+      "signInVerification": "Set up sign-in verification and security requirements.",
+      "aipifyRentalEngine": "Rental assets, reservations, handover, and capacity — independent from Booking."
     }
   },
   "nav": {
@@ -644,7 +645,8 @@
     "serviceNetwork": "Service Network",
     "servicePayments": "Service Payments",
     "serviceIntake": "Service Intake",
-    "serviceCommunications": "Service Communications"
+    "serviceCommunications": "Service Communications",
+    "aipifyRentalEngine": "Aipify Rental"
   },
   "voiceOfCustomer": {
     "trigger": "Share Feedback",

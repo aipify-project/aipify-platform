@@ -17,7 +17,11 @@ import {
   type PublicFooterEnabledLocale,
 } from "@/lib/i18n/public-locales";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
-import { kompisWebPlanStartHref } from "@/lib/marketing/kompis-web-sales/plan-cta";
+import {
+  kompisWebFreeRegistrationHref,
+  kompisWebPlanStartHref,
+  writeKompisWebSelectedPlan,
+} from "@/lib/marketing/kompis-web-sales/plan-cta";
 import KompisWebSalesFinalPromo from "./KompisWebSalesFinalPromo";
 import "./kompis-web-sales.css";
 
@@ -94,12 +98,9 @@ export default function KompisWebSalesPage({
 }: Props) {
   const router = useRouter();
   const registrationHref = startHref || labels.hrefs.start;
-  const freePlanHref = kompisWebPlanStartHref("free", registrationHref.split("?")[0] || "/start");
-  const standardPlanHref = kompisWebPlanStartHref(
-    "standard",
-    registrationHref.split("?")[0] || "/start",
-  );
-  const proPlanHref = kompisWebPlanStartHref("pro", registrationHref.split("?")[0] || "/start");
+  const freePlanHref = kompisWebFreeRegistrationHref(registrationHref);
+  const standardPlanHref = kompisWebPlanStartHref("standard", registrationHref);
+  const proPlanHref = kompisWebPlanStartHref("pro", registrationHref);
   const faqHref = localePaths ? "#faq" : labels.hrefs.faq;
   const [pending, startTransition] = useTransition();
   const [langOpen, setLangOpen] = useState(false);
@@ -161,8 +162,10 @@ export default function KompisWebSalesPage({
   function goStart(event?: FormEvent) {
     event?.preventDefault();
     const form = event?.currentTarget;
+    // Free registration only — never inherit a prior Pro/Standard session plan.
+    writeKompisWebSelectedPlan("free");
     if (!(form instanceof HTMLFormElement)) {
-      router.push(registrationHref);
+      router.push(freePlanHref);
       return;
     }
 
@@ -184,7 +187,7 @@ export default function KompisWebSalesPage({
     setSignupError(null);
     setSignupInvalidField(null);
     writeSignupHandoff(result.values);
-    router.push(registrationHref);
+    router.push(freePlanHref);
   }
 
   function switchLocale(next: string) {
@@ -268,7 +271,7 @@ export default function KompisWebSalesPage({
               {labels.nav.login}
             </Link>
             <Link
-              href={registrationHref}
+              href={freePlanHref}
               className="kompis-web-sales-primary"
               {...marketingDataAttr("cta_click", "kompis_web_sales_nav_start_free")}
             >
@@ -309,7 +312,7 @@ export default function KompisWebSalesPage({
             ) : null}
             <div className="kompis-web-sales-cta-row" style={{ marginTop: 4 }}>
               <Link
-                href={registrationHref}
+                href={freePlanHref}
                 className="kompis-web-sales-primary"
                 {...marketingDataAttr("cta_click", "kompis_web_sales_hero_start_free")}
               >
@@ -741,7 +744,7 @@ export default function KompisWebSalesPage({
 
         <KompisWebSalesFinalPromo
           labels={labels.finalCta}
-          primaryHref={registrationHref}
+          primaryHref={freePlanHref}
           secondaryHref={labels.hrefs.contact}
           analyticsPrefix="kompis_web_sales_final"
         />

@@ -707,6 +707,18 @@ export type SalesPartnerCommercialLabels = {
   upgradeOptionalBadge: string;
   upgradePlanChip: string;
   upgradeSeatsUsed: string;
+  growSlogan: string;
+  growTitleOwner: string;
+  growTitleSeller: string;
+  growLeadOwner: string;
+  growLeadSeller: string;
+  growEmpty: string;
+  growComingSoon: string;
+  growActionOpen: string;
+  growActionLearnMore: string;
+  growActionUpgrade: string;
+  growKompisHint: string;
+  growItems: Record<string, string>;
   upgradeCapacityOk: string;
   upgradeCapacityNear: string;
   upgradeCapacityFull: string;
@@ -1597,6 +1609,44 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     upgradeCapacityNear: t(`${NS}.overview.upgradeCapacityNear`),
     upgradeCapacityFull: t(`${NS}.overview.upgradeCapacityFull`),
     upgradeCapacityUnavailable: t(`${NS}.overview.upgradeCapacityUnavailable`),
+    growSlogan: t(`${NS}.grow.slogan`),
+    growTitleOwner: t(`${NS}.grow.titleOwner`),
+    growTitleSeller: t(`${NS}.grow.titleSeller`),
+    growLeadOwner: t(`${NS}.grow.leadOwner`),
+    growLeadSeller: t(`${NS}.grow.leadSeller`),
+    growEmpty: t(`${NS}.grow.empty`),
+    growComingSoon: t(`${NS}.grow.comingSoon`),
+    growActionOpen: t(`${NS}.grow.actionOpen`),
+    growActionLearnMore: t(`${NS}.grow.actionLearnMore`),
+    growActionUpgrade: t(`${NS}.grow.actionUpgrade`),
+    growKompisHint: t(`${NS}.grow.kompisHint`),
+    growItems: {
+      completeRecruitmentTitle: t(`${NS}.grow.items.completeRecruitmentTitle`),
+      completeRecruitmentBenefit: t(`${NS}.grow.items.completeRecruitmentBenefit`),
+      capacityTitle: t(`${NS}.grow.items.capacityTitle`),
+      capacityNearBenefit: t(`${NS}.grow.items.capacityNearBenefit`),
+      capacityFullBenefit: t(`${NS}.grow.items.capacityFullBenefit`),
+      capacityPriceHint: t(`${NS}.grow.items.capacityPriceHint`),
+      kompisWebTitle: t(`${NS}.grow.items.kompisWebTitle`),
+      kompisWebBenefit: t(`${NS}.grow.items.kompisWebBenefit`),
+      kompisWebPriceHint: t(`${NS}.grow.items.kompisWebPriceHint`),
+      kompisWebUpgradeTitle: t(`${NS}.grow.items.kompisWebUpgradeTitle`),
+      kompisWebUpgradeBenefit: t(`${NS}.grow.items.kompisWebUpgradeBenefit`),
+      kompisWebUpgradePriceHint: t(`${NS}.grow.items.kompisWebUpgradePriceHint`),
+      kompisBedriftTitle: t(`${NS}.grow.items.kompisBedriftTitle`),
+      kompisBedriftBenefit: t(`${NS}.grow.items.kompisBedriftBenefit`),
+      designPackTitle: t(`${NS}.grow.items.designPackTitle`),
+      designPackBenefit: t(`${NS}.grow.items.designPackBenefit`),
+      designPackComingSoonBenefit: t(`${NS}.grow.items.designPackComingSoonBenefit`),
+      bookingTitle: t(`${NS}.grow.items.bookingTitle`),
+      bookingBenefit: t(`${NS}.grow.items.bookingBenefit`),
+      sellerProductsTitle: t(`${NS}.grow.items.sellerProductsTitle`),
+      sellerProductsBenefit: t(`${NS}.grow.items.sellerProductsBenefit`),
+      sellerMaterialsTitle: t(`${NS}.grow.items.sellerMaterialsTitle`),
+      sellerMaterialsBenefit: t(`${NS}.grow.items.sellerMaterialsBenefit`),
+      sellerAcademyTitle: t(`${NS}.grow.items.sellerAcademyTitle`),
+      sellerAcademyBenefit: t(`${NS}.grow.items.sellerAcademyBenefit`),
+    },
     activityTitle: t(`${NS}.overview.activityTitle`),
     activitySubtitle: t(`${NS}.overview.activitySubtitle`),
     activityEmpty: t(`${NS}.overview.activityEmpty`),

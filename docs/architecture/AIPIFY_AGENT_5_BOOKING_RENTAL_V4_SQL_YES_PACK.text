@@ -1,0 +1,60 @@
+AIPIFY AGENT 5 — BOOKING / RENTAL V4 SQL YES PACK
+Date: 2026-12-15
+Status: PREPARED — NOT REQUESTING APPLY IN THIS PR
+Environment: Production Core only after exact owner YES token
+No Stripe / purchase / outbound / Connect robot activation in this pack
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+
+Apply additive Booking V2 overlap-safety schema required for durable
+reservation locks shared by Booking + Rental object-capacity engine.
+Does NOT activate purchase, entitlements, or customer runtime alone.
+
+════════════════════════════════════════════════════════════════════════
+FORWARD
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+Verified bytes on V4 branch: 2026-12-15 (matches OF V2 pack)
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+Verified bytes on V4 branch: 2026-12-15
+
+════════════════════════════════════════════════════════════════════════
+IMPACT
+════════════════════════════════════════════════════════════════════════
+
+- Additive table booking_v2_reservations + overlap helper RPC
+- RLS enabled; revoke from public/anon/authenticated
+- Does not mutate apt610 phase tables
+- BOOKING_DURABLE_SAFETY_VERIFIED stays false until apply + verify evidence
+- Does not grant Booking or Rental product entitlements
+- Does not create Stripe objects or enable checkout
+
+════════════════════════════════════════════════════════════════════════
+VERIFY (AFTER FUTURE YES APPLY)
+════════════════════════════════════════════════════════════════════════
+
+1. Concurrent holds cannot double-book staff buffered ranges
+2. Unique (tenant_id, idempotency_key)
+3. RLS/grants present
+4. Cross-product shared canonical collision still enforced in app engine
+5. No customer-facing OPERATIONAL claim without entitlement + smoke
+
+════════════════════════════════════════════════════════════════════════
+PROPOSED YES TOKEN (OWNER FILLS / CONFIRMS)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V4_OVERLAP_SAFETY_SQL_<OWNER>
+
+GitHub commit SHA + direct file links: filled after this PR merges to main.
+
+END.

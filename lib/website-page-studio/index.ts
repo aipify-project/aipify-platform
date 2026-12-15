@@ -80,3 +80,27 @@ export {
   type WebsitePageCmsDraftPayload,
   type WebsitePageCmsAdapterResult,
 } from "./cms-adapter";
+
+export {
+  generateIntelligentWebsiteFromIntent,
+  type IntelligentGenerationInput,
+  type IntelligentGenerationResult,
+  type IntelligentWebsitePlan,
+} from "./intelligent-generation";
+
+export {
+  reviseIntelligentWebsiteDocument,
+  type IntelligentRevisionInput,
+  type IntelligentRevisionResult,
+} from "./intelligent-revision";
+
+export {
+  translateIntelligentWebsiteDocument,
+  type IntelligentTranslationInput,
+  type IntelligentTranslationResult,
+} from "./intelligent-translation";
+
+export {
+  buildWebsitePageStudioLabels,
+  type WebsitePageStudioLabels,
+} from "./labels";

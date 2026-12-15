@@ -92,9 +92,9 @@
   "form.successContact": "Frågor? Kontakta support — Aipify svarar med tydliga nästa steg.",
   "form.successPortalCta": "Fortsätt till Growth Partner-arbetsytan",
   "form.errorExistingAccount": "Det finns redan ett konto med den här e-postadressen. Logga in med ditt lösenord för att fortsätta ansökan.",
-  "form.errorEmailConfirmRequired": "Bekräfta din e-postadress via meddelandet vi skickade och logga sedan in för att slutföra din Growth Partner-ansökan.",
+  "form.errorEmailConfirmRequired": "Bekräfta e-posten från meddelandet vi skickade och logga sedan in för att slutföra din säljaransökan.",
   "form.errorSignInRequired": "Logga in med ditt Aipify-konto för att skicka in ansökan.",
-  "form.signedInHint": "Du är inloggad. Vi kopplar denna Growth Partner-ansökan till ditt befintliga Aipify-konto — inget dubbelt konto skapas.",
+  "form.signedInHint": "Välkommen tillbaka! Din säljaransökan kopplas till ditt befintliga Aipify-konto. Du behöver inte skapa ett nytt konto.",
   "form.passwordStrength.weak": "Svagt lösenord",
   "form.passwordStrength.fair": "Medelstarkt lösenord",
   "form.passwordStrength.good": "Bra lösenord",
@@ -277,5 +277,6 @@
   "partnerAdvisor.services[1]": "Vägledning om ansökan",
   "partnerAdvisor.services[2]": "Academy- och certifieringsprocess",
   "partnerAdvisor.services[3]": "Orientering om godkända katalogprodukter",
-  "footerNote": "Aipify Group AS · Bergen, Norge"
+  "footerNote": "Aipify Group AS · Bergen, Norge",
+  "form.signedOutHint": "Har du redan ett Aipify-konto? Logga in för att koppla din säljaransökan till ditt befintliga konto."
 }

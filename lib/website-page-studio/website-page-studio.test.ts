@@ -11,12 +11,15 @@ import {
   adaptWebsitePageDocumentToCmsDrafts,
   createWebsitePageDraft,
   defaultSectionsForKind,
+  generateIntelligentWebsiteFromIntent,
   prepareWebsitePageKompisAssist,
   previewWebsitePageStudioContribution,
   projectWebsitePageBrandTokens,
   requiredSectionsForKind,
+  reviseIntelligentWebsiteDocument,
   runWebsitePageStudioF1Fixture,
   sanitizeWebsitePageDocument,
+  translateIntelligentWebsiteDocument,
   validateWebsitePageMediaForTenant,
 } from "./index";
 
@@ -181,6 +184,53 @@ test("CMS adapter maps document to CMS drafts without arming live publish", () =
     adapted.drafts[0]?.content.blocks.some((b) => b.type === "heading"),
   );
   assert.equal(WEBSITE_PAGE_LIVE_PUBLICATION_ARMED, false);
+});
+
+test("intelligent generation builds persisted-ready editable documents", () => {
+  const denied = generateIntelligentWebsiteFromIntent({
+    organizationId: "org_a",
+    actorId: "u1",
+    customerIntent: "Build a modern booking site for Aurora Clinic",
+    entitlementGranted: false,
+  });
+  assert.equal(denied.ok, false);
+
+  const generated = generateIntelligentWebsiteFromIntent({
+    organizationId: "org_a",
+    actorId: "u1",
+    customerIntent:
+      "Build a modern booking and product website for Aurora Clinic with calm nordic design",
+    defaultLocale: "en",
+    locales: ["en", "no"],
+    entitlementGranted: true,
+    publicBrandHints: { businessName: "Aurora Clinic", industryHint: "healthcare" },
+    capabilityPaths: { bookingPath: "/app/appointments", productPath: "/products" },
+  });
+  assert.equal(generated.ok, true);
+  if (!generated.ok) return;
+  assert.ok(generated.documents.length >= 2);
+  assert.equal(generated.documents[0]?.aipifyFooterRequired, true);
+  assert.equal(generated.cmsDraftsReady, true);
+  assert.match(generated.studioOpenPath, /\/app\/website\/page-studio/);
+  assert.equal(generated.plan.aipifyFooterRequired, true);
+  assert.equal(WEBSITE_PAGE_LIVE_PUBLICATION_ARMED, false);
+
+  const revised = reviseIntelligentWebsiteDocument({
+    document: generated.documents[0]!,
+    customerIntent: "Update the intro to welcome new patients",
+    entitlementGranted: true,
+  });
+  assert.equal(revised.ok, true);
+
+  const translated = translateIntelligentWebsiteDocument({
+    document: generated.documents[0]!,
+    targetLocales: ["sv", "da"],
+    entitlementGranted: true,
+  });
+  assert.equal(translated.ok, true);
+  if (translated.ok) {
+    assert.ok(translated.addedLocales.includes("sv"));
+  }
 });
 
 console.log("website-page-studio.test: ok");

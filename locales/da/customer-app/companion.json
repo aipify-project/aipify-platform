@@ -2332,6 +2332,36 @@
     }
   },
   "websitePageStudio": {
+    "title": "Page Studio",
+    "description": "Beskriv det website, du ønsker. Kompis bygger et redigerbart udkast, du kan forbedre, forhåndsvise og publicere med godkendelse.",
+    "intentPlaceholder": "Fortæl Kompis, hvilket website du vil bygge…",
+    "generate": "Byg websiteudkast",
+    "generating": "Bygger…",
+    "revise": "Bed Kompis om at ændre",
+    "translate": "Tilføj sprog",
+    "save": "Gem udkast",
+    "saving": "Gemmer…",
+    "preview": "Forhåndsvisning",
+    "previewDesktop": "Desktop",
+    "previewTablet": "Tablet",
+    "previewMobile": "Mobil",
+    "previewFull": "Fuld side",
+    "approvalRequired": "Publicering kræver stadig din udtrykkelige godkendelse.",
+    "requestPublish": "Anmod om publiceringsgodkendelse",
+    "entitlementRequired": "Et aktivt Kompis Web-abonnement er påkrævet for at bygge websites her.",
+    "emptyTitle": "Intet udkast endnu",
+    "emptyBody": "Beskriv dit website ovenfor. Kompis opretter redigerbare sider, navigation og design, du kan åbne i Page Studio.",
+    "generateError": "Kompis kunne ikke bygge udkastet. Prøv igen eller juster din anmodning.",
+    "saveError": "Udkastet kunne ikke gemmes.",
+    "loadError": "Udkastet kunne ikke indlæses.",
+    "draftSaved": "Udkast gemt. Dit publicerede site forbliver uændret, indtil du godkender publicering.",
+    "footerLocked": "Aipify-footeren står på alle sider og kan ikke fjernes.",
+    "sectionsTitle": "Sektioner",
+    "contentTitle": "Sideindhold",
+    "designTitle": "Designforhåndsvisning",
+    "statusDraft": "Udkast",
+    "publishedRemains": "Publiceret version forbliver live, mens du redigerer.",
+    "noDelete": "Tilbageførsel er tilgængelig. Almindelig sletning bruges ikke.",
     "kompis": {
       "draftPrepared": "Kompis har forberedt et sektionsudkast, du kan gennemgå.",
       "editPrepared": "Kompis har forberedt opdateret tekst. Gennemgå den, før du gemmer.",
@@ -2339,6 +2369,14 @@
       "previewReady": "Kompis er klar til at hjælpe dig med forhåndsvisning.",
       "approvalNeeded": "Kompis har forberedt en publiceringsanmodning. Din godkendelse kræves stadig.",
       "helpHint": "Har du brug for hjælp? Kompis er her for dig."
-    }
+    },
+    "intelligent": {
+      "draftBuilt": "Kompis har bygget dit websiteudkast. Åbn det i Page Studio for at fortsætte.",
+      "revisionPrepared": "Kompis har forberedt din ændring. Gennemgå og gem, når du er klar.",
+      "translationPrepared": "Kompis har forberedt flere sprogudkast til gennemgang."
+    },
+    "seoTitle": "SEO-titel",
+    "seoDescription": "Metabeskrivelse",
+    "unsavedWarning": "Du har ikke-gemte ændringer. Gem udkastet, før du forlader siden."
   }
 }

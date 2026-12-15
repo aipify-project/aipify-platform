@@ -7639,9 +7639,9 @@
       "successContact": "Frågor? Kontakta support — Aipify svarar med tydliga nästa steg.",
       "successPortalCta": "Fortsätt till säljararbetsytan",
       "errorExistingAccount": "Det finns redan ett konto med den här e-postadressen. Logga in med ditt lösenord för att fortsätta ansökan.",
-      "errorEmailConfirmRequired": "Bekräfta din e-postadress via meddelandet vi skickade och logga sedan in för att slutföra din Growth Partner-ansökan.",
+      "errorEmailConfirmRequired": "Bekräfta e-posten från meddelandet vi skickade och logga sedan in för att slutföra din säljaransökan.",
       "errorSignInRequired": "Logga in med ditt Aipify-konto för att skicka in ansökan.",
-      "signedInHint": "Du är inloggad. Vi kopplar denna Growth Partner-ansökan till ditt befintliga Aipify-konto — inget dubbelt konto skapas.",
+      "signedInHint": "Välkommen tillbaka! Din säljaransökan kopplas till ditt befintliga Aipify-konto. Du behöver inte skapa ett nytt konto.",
       "passwordStrength": {
         "weak": "Svagt lösenord",
         "fair": "Medelstarkt lösenord",
@@ -7650,7 +7650,8 @@
         "match": "Lösenorden matchar",
         "mismatch": "Lösenorden matchar inte"
       },
-      "intro": "Berätta lite om dig själv och ditt företag. Vi granskar ansökan och meddelar dig om nästa steg."
+      "intro": "Berätta lite om dig själv och ditt företag. Vi granskar ansökan och meddelar dig om nästa steg.",
+      "signedOutHint": "Har du redan ett Aipify-konto? Logga in för att koppla din säljaransökan till ditt befintliga konto."
     },
     "split": {
       "youBuild": {

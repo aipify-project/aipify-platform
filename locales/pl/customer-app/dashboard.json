@@ -1352,5 +1352,65 @@
     "restoreBlocked": "Nie udało się teraz przywrócić dostępu. Dostęp pozostaje zawieszony.",
     "lastOwnerProtected": "Nie można zawiesić ostatniego aktywnego właściciela. Najpierw przypisz innego właściciela.",
     "inviteExpires": "Wygasa"
+  },
+  "aipifyRental": {
+    "title": "Aipify Wynajem",
+    "subtitle": "Wynajmuj zasoby z jasną pojemnością, przekazaniem i zwrotem — Aipify przygotowuje, zespół decyduje.",
+    "loading": "Ładowanie",
+    "empty": "Aipify Wynajem nie jest jeszcze dostępny dla tej organizacji.",
+    "refresh": "Odśwież",
+    "principle": "Aipify Wynajem wspiera operacje — ludzie zatwierdzają wrażliwe kroki i odpowiadają za relacje z klientami.",
+    "privacyNote": "Tylko metadane i status wynajmu — bez surowych danych płatności ani prywatnych rozmów do uczenia.",
+    "merchantPaymentNote": "Płatności klientów za wynajem pozostają u sprzedawcy. Aipify rejestruje tylko status płatności; Aipify Stripe służy licencjonowaniu SaaS.",
+    "noRecords": "Brak rekordów.",
+    "companionRecommendations": "Rekomendacje Companion",
+    "capacityTitle": "Pojemność obiektów",
+    "sections": {
+      "overview": "Przegląd",
+      "calendar": "Kalendarz",
+      "reservations": "Rezerwacje",
+      "assets": "Zasoby",
+      "handover": "Przekazanie",
+      "maintenance": "Konserwacja",
+      "payments": "Płatności",
+      "policies": "Zasady",
+      "reports": "Raporty",
+      "connect": "Połączenia"
+    },
+    "stats": {
+      "activeReservations": "Aktywne rezerwacje",
+      "assets": "Zasoby",
+      "returnDue": "Zwrot wymagany",
+      "maintenance": "Konserwacja",
+      "capacityUsed": "Wykorzystana pojemność"
+    },
+    "status": {
+      "draft": "Szkic",
+      "requested": "Zażądano",
+      "held": "Wstrzymano",
+      "pendingApproval": "Oczekuje na zatwierdzenie",
+      "confirmed": "Potwierdzono",
+      "handoverReady": "Gotowe do przekazania",
+      "inUse": "W użyciu",
+      "returnDue": "Zwrot wymagany",
+      "returned": "Zwrócono",
+      "maintenance": "Konserwacja",
+      "completed": "Zakończono",
+      "cancelled": "Anulowano",
+      "expired": "Wygasło",
+      "extensionConflict": "Konflikt przedłużenia"
+    },
+    "pageStudio": {
+      "rentalTitle": "Zapytanie o wynajem",
+      "rentalDescription": "Pozwól odwiedzającym prosić o wynajem. Zatwierdzenia pozostają w Aipify."
+    }
+  },
+  "aipifyBooking": {
+    "pageStudio": {
+      "bookingTitle": "Widżet rezerwacji",
+      "bookingDescription": "Osadź rezerwację wizyt z przejrzystą pomocą Aipify.",
+      "calendarTitle": "Kalendarz dostępności",
+      "calendarDescription": "Pokazuj publiczną dostępność bez prywatnych tytułów wydarzeń."
+    }
   }
 }

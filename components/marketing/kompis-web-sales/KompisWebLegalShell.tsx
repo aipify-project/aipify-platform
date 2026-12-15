@@ -31,6 +31,8 @@ export default function KompisWebLegalShell({
       title={title}
       subtitle={subtitle}
       contentMaxWidth={760}
+      showFinalPromo
+      finalPromoAnalyticsPrefix="legal_final"
     >
       {children}
     </KompisWebSalesChrome>

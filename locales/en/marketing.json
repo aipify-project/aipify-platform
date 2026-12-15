@@ -7402,9 +7402,9 @@
       "successContact": "Questions? Use Contact support — Aipify responds with clear next steps.",
       "successPortalCta": "Continue to seller workspace",
       "errorExistingAccount": "An account with this email already exists. Sign in with your password to continue this application.",
-      "errorEmailConfirmRequired": "Confirm your email from the message we sent, then sign in to finish your Growth Partner application.",
+      "errorEmailConfirmRequired": "Confirm your email from the message we sent, then sign in to finish your seller application.",
       "errorSignInRequired": "Sign in with your Aipify account to submit this application.",
-      "signedInHint": "You are signed in. We will attach this Growth Partner application to your existing Aipify account — no duplicate account will be created.",
+      "signedInHint": "Welcome back! Your seller application will be linked to your existing Aipify account. You do not need to create a new account.",
       "passwordStrength": {
         "weak": "Weak password",
         "fair": "Fair password",
@@ -7413,7 +7413,8 @@
         "match": "Passwords match",
         "mismatch": "Passwords do not match"
       },
-      "intro": "Tell us a little about yourself and your business. We will review your application and let you know the next steps."
+      "intro": "Tell us a little about yourself and your business. We will review your application and let you know the next steps.",
+      "signedOutHint": "Already have an Aipify account? Sign in to link your seller application to your existing account."
     },
     "split": {
       "youBuild": {

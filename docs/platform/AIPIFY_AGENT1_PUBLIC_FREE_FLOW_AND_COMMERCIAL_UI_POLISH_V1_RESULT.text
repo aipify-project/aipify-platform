@@ -1,0 +1,48 @@
+AIPIFY — AGENT 1 PUBLIC FREE FLOW AND COMMERCIAL UI POLISH V1
+Enterprise Operational Activation V3 (included on free-registration PR)
+
+Feature owner: PUBLIC MARKETING / Business & Commercial (Agent 1)
+Date: 2026-12-15
+Branch: agent1/enterprise-ops-v3-free-registration-routing
+PR: https://github.com/aipify-project/aipify-platform/pull/983
+
+PART A — FREE REGISTRATION ROUTING
+- Header / hero / signup / chrome / final promo → kompisWebFreeRegistrationHref (plan=free)
+- Bare /start defaults to free; never silent Pro
+- Signup handoff preserves email, website, company, language
+- Core free entitlement 150 answers / no card preserved
+- Passwordless (Agent 2) handoff fields unchanged
+
+PART B — SELLER APPLICATION COPY
+- signedInHint → Welcome back / Aipify Seller application linking (en + no/sv/da/pl/uk/es)
+- signedOutHint added; shown only when signed out
+- errorEmailConfirmRequired Growth Partner → seller
+- Duplicate-account prevention / linking preserved
+
+PART C — CONTROL SIZING
+- Seller form: shared h-12 INPUT_CLASS + SELECT_CLASS (appearance-none + chevron)
+- Kompis Web sales fields: fixed 48px height; selects appearance-none
+- UnifiedCheckout public fields: h-12, lilac borders (no beige fill)
+
+PART D — FINAL PROMO REUSE
+- Enabled on growth-partners + legal shell
+- Start collect step mounts KompisWebSalesFinalPromo with free CTA
+- Contact / certified already had showFinalPromo
+- Primary CTA uses free registration href
+
+PART E — SURFACE CONSISTENCY
+- .kompis-web-sales min-height 100vh/100dvh
+- body:has(.kompis-web-sales) lilac document surface
+- UnifiedCheckout panel gradient/borders moved off warm stone/beige
+
+TESTS
+- npx tsx lib/marketing/kompis-web-sales/free-registration-routing.test.ts → ok
+- npx tsx lib/marketing/kompis-web-sales/public-free-flow-ui-polish.test.ts → ok
+- npx tsx lib/growth-partner-signup/growth-partners-public-v9.contract.test.ts → ok
+
+GATED / UNCHANGED
+SQL · Stripe LIVE · paid checkout open · Finance RLS · Agent 2 passwordless auth impl
+
+STATUS
+Ordinary code — push to PR #983; merge when required checks green → Production LIVE.
+END.

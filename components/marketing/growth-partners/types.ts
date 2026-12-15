@@ -47,6 +47,8 @@ export type GrowthPartnerFormLabels = {
   errorEmailConfirmRequired: string;
   errorSignInRequired: string;
   signedInHint: string;
+  /** Shown only when the visitor is not signed in. */
+  signedOutHint?: string;
   passwordStrength: {
     weak: string;
     fair: string;

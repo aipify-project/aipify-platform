@@ -4,6 +4,7 @@ import {
   CircleAlert,
   FileText,
   Gauge,
+  LayoutTemplate,
   Link2,
   MessagesSquare,
   Palette,
@@ -43,7 +44,11 @@ type PageProps = {
 /** Kompis Web product hub. Feature owner: CUSTOMER APP. */
 export default async function WebsiteKompisHubPage({ searchParams }: PageProps) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, [
+    "core",
+    "portalStructure",
+    "companion",
+  ]);
   const t = createTranslator(dict);
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
@@ -225,6 +230,12 @@ export default async function WebsiteKompisHubPage({ searchParams }: PageProps) 
             title: t("customerApp.portalStructure.nav.kompisWebAppearance"),
             description: t("customerApp.portalStructure.webHub.appearanceDescription"),
             icon: Palette,
+          },
+          {
+            href: "/app/website/page-studio",
+            title: t("customerApp.websitePageStudio.title"),
+            description: t("customerApp.websitePageStudio.description"),
+            icon: LayoutTemplate,
           },
           {
             href: FOUNDATION_NAV_BINDINGS.kompisWebModules,

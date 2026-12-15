@@ -11,6 +11,7 @@ import { isPublicFooterEnabledLocale } from "./public-locales";
 export type AppLocale = CustomerActiveLocale;
 
 export type LocaleResolutionSource =
+  | "explicit"
   | "cookie"
   | "user_preference"
   | "organization_default"
@@ -42,10 +43,28 @@ export function parseAcceptLanguageHeader(header: string | null | undefined): Ap
   return null;
 }
 
+/**
+ * Public / auth entry locale policy (aligned with approved homepage):
+ * 1) Explicit selection (`?lang=` / header) wins
+ * 2) Persisted cookie wins
+ * 3) English default — Accept-Language must NOT override an English homepage
+ *    or force Norwegian login when the visitor never chose a language.
+ */
 export function resolvePublicLocale(input: {
+  explicitLocale?: string | null;
   cookieLocale?: string | null;
+  /** Retained for call-site compatibility; ignored for anonymous public resolution. */
   acceptLanguage?: string | null;
 }): ResolvedLocale {
+  const explicit = input.explicitLocale?.trim();
+  if (explicit && isPublicFooterEnabledLocale(explicit)) {
+    return {
+      locale: explicit,
+      appLocale: coerceToCustomerActiveLocale(explicit),
+      source: "explicit",
+    };
+  }
+
   const cookie = input.cookieLocale?.trim();
   if (cookie && isPublicFooterEnabledLocale(cookie)) {
     return {
@@ -53,11 +72,6 @@ export function resolvePublicLocale(input: {
       appLocale: coerceToCustomerActiveLocale(cookie),
       source: "cookie",
     };
-  }
-
-  const browser = parseAcceptLanguageHeader(input.acceptLanguage);
-  if (browser) {
-    return { locale: browser, appLocale: browser, source: "browser" };
   }
 
   return {
@@ -68,11 +82,17 @@ export function resolvePublicLocale(input: {
 }
 
 export function resolveAppUiLocale(input: {
+  explicitLocale?: string | null;
   cookieLocale?: string | null;
   userPreferredLocale?: string | null;
   organizationDefaultLanguage?: string | null;
   acceptLanguage?: string | null;
 }): ResolvedLocale {
+  const explicit = input.explicitLocale?.trim();
+  if (explicit && isCustomerActiveLocale(explicit)) {
+    return { locale: explicit, appLocale: explicit, source: "explicit" };
+  }
+
   const cookie = input.cookieLocale?.trim();
   if (cookie && isCustomerActiveLocale(cookie)) {
     return { locale: cookie, appLocale: cookie, source: "cookie" };

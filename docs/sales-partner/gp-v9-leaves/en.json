@@ -92,9 +92,9 @@
   "form.successContact": "Questions? Use Contact support — Aipify responds with clear next steps.",
   "form.successPortalCta": "Continue to Growth Partner workspace",
   "form.errorExistingAccount": "An account with this email already exists. Sign in with your password to continue this application.",
-  "form.errorEmailConfirmRequired": "Confirm your email from the message we sent, then sign in to finish your Growth Partner application.",
+  "form.errorEmailConfirmRequired": "Confirm your email from the message we sent, then sign in to finish your seller application.",
   "form.errorSignInRequired": "Sign in with your Aipify account to submit this application.",
-  "form.signedInHint": "You are signed in. We will attach this Growth Partner application to your existing Aipify account — no duplicate account will be created.",
+  "form.signedInHint": "Welcome back! Your seller application will be linked to your existing Aipify account. You do not need to create a new account.",
   "form.passwordStrength.weak": "Weak password",
   "form.passwordStrength.fair": "Fair password",
   "form.passwordStrength.good": "Good password",
@@ -277,5 +277,6 @@
   "partnerAdvisor.services[1]": "Application guidance",
   "partnerAdvisor.services[2]": "Academy and certification process",
   "partnerAdvisor.services[3]": "Orientation for approved catalog products",
-  "footerNote": "Aipify Group AS · Bergen, Norway"
+  "footerNote": "Aipify Group AS · Bergen, Norway",
+  "form.signedOutHint": "Already have an Aipify account? Sign in to link your seller application to your existing account."
 }

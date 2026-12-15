@@ -49,6 +49,12 @@
     "companionResourceCapacityEngine": "Centrum Zasobów",
     "servicePayments": "Płatności serwisowe",
     "serviceIntake": "Przyjęcie serwisowe",
-    "serviceCommunications": "Komunikacja serwisowa"
+    "serviceCommunications": "Komunikacja serwisowa",
+    "aipifyRentalEngine": "Aipify Wynajem"
+  },
+  "navGroups": {
+    "searchDescriptions": {
+      "aipifyRentalEngine": "Zasoby wynajmu, rezerwacje, przekazanie i pojemność — niezależnie od Booking."
+    }
   }
 }

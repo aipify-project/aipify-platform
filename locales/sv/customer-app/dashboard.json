@@ -16176,6 +16176,12 @@
       "services": "Tjänster",
       "calendarRevenue": "Kalenderintäkt",
       "activeHolds": "Aktiva hold"
+    },
+    "pageStudio": {
+      "bookingTitle": "Bokningswidget",
+      "bookingDescription": "Bädda in tidsbokning med transparent Aipify-stöd.",
+      "calendarTitle": "Tillgänglighetskalender",
+      "calendarDescription": "Visa offentlig tillgänglighet utan privata händelsetitlar."
     }
   },
   "clientRelationships": {
@@ -16803,5 +16809,65 @@
     "successMetrics": "Success metrics",
     "backToHosts": "Back to Aipify Hosts",
     "exploreKnowledge": "Explore automation guidance"
+  },
+  "aipifyRental": {
+    "title": "Aipify Uthyrning",
+    "subtitle": "Hyr ut tillgångar med tydlig kapacitet, överlämning och retur — Aipify förbereder, teamet beslutar.",
+    "loading": "Laddar",
+    "empty": "Aipify Uthyrning är inte tillgängligt för den här organisationen ännu.",
+    "refresh": "Uppdatera",
+    "principle": "Aipify Uthyrning stöder verksamheten — människor godkänner känsliga steg och äger kundrelationerna.",
+    "privacyNote": "Endast uthyrningsmetadata och status — inga råa betalningsuppgifter eller privata samtal lagras för lärande.",
+    "merchantPaymentNote": "Kundbetalningar för uthyrning stannar hos handlaren. Aipify registrerar endast betalningsstatus; Aipify Stripe är för SaaS-licensiering.",
+    "noRecords": "Inga poster ännu.",
+    "companionRecommendations": "Companion-rekommendationer",
+    "capacityTitle": "Objektkapacitet",
+    "sections": {
+      "overview": "Översikt",
+      "calendar": "Kalender",
+      "reservations": "Reservationer",
+      "assets": "Tillgångar",
+      "handover": "Överlämning",
+      "maintenance": "Underhåll",
+      "payments": "Betalningar",
+      "policies": "Riktlinjer",
+      "reports": "Rapporter",
+      "connect": "Anslut"
+    },
+    "stats": {
+      "activeReservations": "Aktiva reservationer",
+      "assets": "Tillgångar",
+      "returnDue": "Retur förfaller",
+      "maintenance": "Underhåll",
+      "capacityUsed": "Kapacitet använd"
+    },
+    "status": {
+      "draft": "Utkast",
+      "requested": "Begärd",
+      "held": "Hållen",
+      "pendingApproval": "Väntar godkännande",
+      "confirmed": "Bekräftad",
+      "handoverReady": "Klar för överlämning",
+      "inUse": "I bruk",
+      "returnDue": "Retur förfaller",
+      "returned": "Returnerad",
+      "maintenance": "Underhåll",
+      "completed": "Slutförd",
+      "cancelled": "Avbruten",
+      "expired": "Utgången",
+      "extensionConflict": "Förlängningskonflikt"
+    },
+    "pageStudio": {
+      "rentalTitle": "Uthyrningsförfrågan",
+      "rentalDescription": "Låt besökare begära uthyrning. Godkännanden sker i Aipify."
+    }
+  },
+  "aipifyBooking": {
+    "pageStudio": {
+      "bookingTitle": "Bokningswidget",
+      "bookingDescription": "Bädda in tidsbokning med transparent Aipify-stöd.",
+      "calendarTitle": "Tillgänglighetskalender",
+      "calendarDescription": "Visa offentlig tillgänglighet utan privata händelsetitlar."
+    }
   }
 }

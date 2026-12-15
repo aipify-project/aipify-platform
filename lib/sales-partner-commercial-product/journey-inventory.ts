@@ -39,6 +39,13 @@ export const SALES_PARTNER_COMMERCIAL_JOURNEY: readonly JourneyStep[] = [
     notes: "Gated by resolveCommercialPanelAccess (tenant_commercial preferred, CSP fallback)",
   },
   {
+    id: "owner_grow_with_aipify",
+    actor: "owner_admin",
+    href: SALES_PARTNER_COMMERCIAL_SURFACE_BASE,
+    status: "live_ui_thin",
+    notes: "Contextual Grow with Aipify recommendations from catalog/entitlement reads — no fabricated prices or auto-purchase",
+  },
+  {
     id: "owner_sellers",
     actor: "owner_admin",
     href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers`,

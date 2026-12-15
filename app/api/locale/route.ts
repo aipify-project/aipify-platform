@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
 import { isAppLocale, resolveAppLocale } from "@/lib/i18n/app-locales";
+import { getLocaleCookieOptions } from "@/lib/i18n/locale-cookie";
 import { isPublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
 import { createClient } from "@/lib/supabase/server";
 
@@ -49,13 +50,10 @@ export async function POST(request: Request) {
     // Cookie persistence still applies when profile update is unavailable.
   }
 
+  const headerStore = await headers();
+  const host = headerStore.get("host");
   const response = NextResponse.json({ ok: true, locale, scope });
-  response.cookies.set(LOCALE_COOKIE, locale, {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-  });
+  response.cookies.set(LOCALE_COOKIE, locale, getLocaleCookieOptions(host));
   return response;
 }
 

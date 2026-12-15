@@ -1,0 +1,27 @@
+AIPIFY AGENT 5 — BOOKING V2 OVERLAP SAFETY SQL YES PACK (PREPARED — NOT REQUESTING APPLY IN THIS PR)
+Date: 2026-12-15
+
+This pack documents the candidate for a future exact owner YES. This delivery does NOT apply SQL.
+
+FORWARD
+  Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+  SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+
+ROLLBACK
+  Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+  SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+
+IMPACT
+  Additive table booking_v2_reservations + overlap helper RPC
+  RLS enabled; revoke from public/anon/authenticated
+  Does not mutate apt610 phase tables
+  BOOKING_DURABLE_SAFETY_VERIFIED stays false until apply + verify evidence
+
+VERIFY (after future YES apply)
+  Concurrent holds cannot double-book staff buffered ranges
+  Unique (tenant_id, idempotency_key)
+  RLS/grants present
+
+GitHub commit SHA + file links: filled after this PR merges.
+
+END.

@@ -1,0 +1,135 @@
+AIPIFY AGENT 5 — BOOKING / RENTAL / CALENDAR / CONNECT ENTERPRISE E2E V4 RESULT
+Date: 2026-12-15
+Agent: 5
+Authority: AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_ENTERPRISE_E2E_V4
+Repo: aipify-project/aipify-platform
+Branch: agent/booking-rental-calendar-connect-enterprise-e2e-v4-20261215
+PR: https://github.com/aipify-project/aipify-platform/pull/990
+HEAD: 57207d18c0983de08476ac95aee5212104bcc4cc
+
+OVERALL_COMPLETE=false
+Reason: Independent product code delivered (shared engine + Rental APP + Connect matrix + A1 handoff contracts). Protected SQL not applied. Stripe LIVE RO verification not performed by Agent 5. Purchase/customer activation gated. Runtime evidence remains fixture/code-level — not Production operational. Merge/deploy pending Vercel required checks (one-shot PENDING at report time — no polling).
+
+════════════════════════════════════════════════════════════════════════
+PER-PRODUCT FLAGS
+════════════════════════════════════════════════════════════════════════
+
+BOOKING
+  CODE_COMPLETE=true (shared V4 engine + existing /app/appointments + V2 bridge)
+  MERGED=false (this PR)
+  DEPLOYMENT=NOT_RUN
+  STRIPE_VERIFIED=true (owner: 51 LIVE prices verified+bound in Production Core; no re-reconcile)
+  CATALOG_MAPPING_VERIFIED=true
+  SCHEMA_READY=false (candidate only; not applied)
+  ENTITLEMENT_READY=false (mapping contracts ready; not activated)
+  PURCHASE_ACTIVATED=false
+  RUNTIME_EVIDENCE=fixture/code
+  OWNER_QA=NOT_RUN
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+RENTAL
+  CODE_COMPLETE=true (/app/rental + lifecycle + capacity + i18n 7 locales)
+  MERGED=false
+  DEPLOYMENT=NOT_RUN
+  STRIPE_VERIFIED=true
+  CATALOG_MAPPING_VERIFIED=true
+  SCHEMA_READY=false
+  ENTITLEMENT_READY=false
+  PURCHASE_ACTIVATED=false
+  RUNTIME_EVIDENCE=fixture/code
+  OWNER_QA=NOT_RUN
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+CALENDAR
+  CODE_COMPLETE=true (calendar-bridge + cross-product locks + channel matrix)
+  MERGED=false
+  DEPLOYMENT=NOT_RUN
+  STRIPE_VERIFIED=n/a
+  ENTITLEMENT_READY=n/a (calendar layer; product entitlements gate writes)
+  PURCHASE_ACTIVATED=n/a
+  RUNTIME_EVIDENCE=fixture/code
+  OWNER_QA=NOT_RUN
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+CONNECT
+  CODE_COMPLETE=true (channel matrix + readiness + Direct/CIC operational bridge; robots off)
+  MERGED=false
+  DEPLOYMENT=NOT_RUN
+  STRIPE_VERIFIED=n/a
+  ENTITLEMENT_READY=false
+  PURCHASE_ACTIVATED=false
+  RUNTIME_EVIDENCE=declared/code_ready (no verified_runtime external provider; robots off)
+  OWNER_QA=NOT_RUN
+  OPERATIONAL=false
+  OVERALL_COMPLETE=false
+
+SHARED ENGINE
+  CODE_COMPLETE=true (lib/aipify-booking-rental/*)
+  TESTS: 10/10 pass (enterprise-e2e-v4.test.ts)
+
+════════════════════════════════════════════════════════════════════════
+WHAT SHIPPED (INDEPENDENT SCOPE)
+════════════════════════════════════════════════════════════════════════
+
+1. Shared Core engine (object capacity, not listings)
+   - types, capacity (Solo 5→6 deny concurrent), rental lifecycle
+   - cross-product collision locks on shared canonical resources
+   - permissions (independent Booking/Rental scopes)
+   - Kompis tools (prepare-only, never auto-execute sensitive)
+   - Stripe registries (24 prices RO input; annual 10× monthly check)
+   - Agent 1 commercial handoff (no Stripe writes)
+   - Page Studio block mounts (booking/rental/calendar)
+   - Calendar busy-block bridge
+   - Connect channel matrix + provider readiness (fail-closed live claims)
+
+2. APP — Aipify Rental
+   - Routes: /app/rental (+ calendar, reservations, assets, handover,
+     maintenance, payments, policies, reports, connect)
+   - Nav: aipifyRentalEngine
+   - AppLayoutClasses 1560px
+   - Fixture center until entitlement activation
+
+3. i18n — seven locales en/no/sv/da/pl/uk/es
+   - customerApp.aipifyRental.*
+   - customerApp.aipifyBooking.pageStudio.*
+   - navigation.nav.aipifyRentalEngine + searchDescriptions
+
+4. Reused Booking APP (/app/appointments) + V2 OF foundation (#980/#982)
+   - booking-v4-bridge for capacity/entitlement/Page Studio gates
+
+════════════════════════════════════════════════════════════════════════
+PROTECTED GATES (NOT DONE — EXPLICIT)
+════════════════════════════════════════════════════════════════════════
+
+SQL apply: NO (candidate hashes re-verified)
+  forward SHA256 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+  rollback SHA256 ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+  YES pack: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V4_SQL_YES_PACK.text
+
+Stripe LIVE RO verify / catalog map / purchase: Agent 1 + owner YES
+Production customer activation / outbound email / live Connect robots: NO
+Auth #984 activation gate: customer activation still gated
+
+════════════════════════════════════════════════════════════════════════
+BLOCKERS / HANDOFFS
+════════════════════════════════════════════════════════════════════════
+
+- Agent 1: RO verify 24 prices; catalog entitlement mapping; checkout activation
+- Agent 2: durable RPC/worker routing when SQL YES granted
+- Agent 3: reminder/status intents (transport off until YES)
+- Agent 4: public Page Studio published components for booking/rental widgets
+- Owner: SQL YES, Stripe verify YES, purchase activation YES, visual QA
+
+════════════════════════════════════════════════════════════════════════
+UNRESOLVED OWNER DECISIONS (EXPLICIT)
+════════════════════════════════════════════════════════════════════════
+
+- Final assistant allowance / overlap for Rental vs Booking
+- Auxiliary / activity pooled capacity counting semantics
+- Legal/provider availability claims for optional channels
+- Commercial activation timing per product
+
+END.

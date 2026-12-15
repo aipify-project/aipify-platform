@@ -1,0 +1,79 @@
+AIPIFY — AGENT 1 SALES PARTNER COMPLETE APP CONSOLIDATION V1 — RESULT
+
+Feature owner: CUSTOMER APP / Business & Commercial (Agent 1)
+Date: 2026-12-15
+Branch: agent1/sales-partner-complete-app-consolidation-v1
+Baseline: origin/main @ 41065d030 (#983 free-flow polish CLOSED — not reopened)
+
+======================================================================
+STATUS SEPARATION
+======================================================================
+CODE_COMPLETE: YES (independent ordinary-code delta shipped in this PR)
+MERGED: pending required checks
+DEPLOYMENT: pending merge → main Production deploy
+RUNTIME_EVIDENCE: not claimed (no authorized LIVE session in this run)
+OWNER_VISUAL_QA: not claimed
+OVERALL_COMPLETE: NO — full consolidation acceptance (A–H) still has gated items below
+
+======================================================================
+WHAT THIS PR DELIVERS (independent, additive)
+======================================================================
+1) Grow with Aipify (section 8 — NEW)
+   - lib/sales-partner-commercial-product/grow-with-aipify.ts
+   - SalesPartnerGrowWithAipifyPanel on owner overview + seller my-products
+   - Uses loadSubscriptionProductReads + capacity; never invents prices/Stripe IDs
+   - Free Buddy/Kompis Web messaging preserved (150 answers / no card)
+   - Design Pack / Booking stay coming-soon without purchase CTA until available
+   - Slogan: “Aipify works for you.”
+   - Locales: en/no/sv/da/pl/uk/es under salesPartnerCommercial.grow
+
+2) Journey inventory
+   - owner_grow_with_aipify step documented as live_ui_thin
+
+======================================================================
+RETAINED (already on main — not reopened / not rewritten)
+======================================================================
+- /app/sales-partner/* APP hosts + CSP fallback
+- Phase A/B/C partners→APP href map (mapPartnersHrefToAppHost)
+- Four-column seller product list contract
+- Commission/ledger fail-closed writers + Finance RLS YES gate
+- Recruitment / Page Studio adapters (Agent 4 owns CMS)
+- Academy/certificates hosts
+- #983 free registration + public UI polish
+- Operational Foundation V2 booking payment / F4 fixtures
+
+======================================================================
+ROLE / ROUTE PARITY (summary)
+======================================================================
+Owner/admin | /app/sales-partner (+ tabs) | LIVE UI thin + Grow panel
+Seller      | /app/sales-partner/my-products (+ Grow seller strip) | LIVE UI thin
+CSP         | /app/sales-partner → PartnersHome fallback | retained
+Public      | /s/{slug}, /join/*, verify, recruitment | unchanged
+Legacy map  | SALES_PARTNER_PARTNERS_TO_APP_HREF | retained (redirect only after parity)
+
+======================================================================
+TESTS
+======================================================================
+npx tsx lib/sales-partner-commercial-product/grow-with-aipify.test.ts → ok
+
+======================================================================
+INTERFACE HANDOFFS
+======================================================================
+Agent 2: passwordless auth / shared Core contracts — consume only; activation gated until auth operational
+Agent 3: notification/comms intents — no parallel sends
+Agent 4: Page Studio/CMS — consume adapters only
+Agent 5: Booking/Connect — coming_soon until genuinely available
+
+======================================================================
+REMAINING OWNER YES / BLOCKERS (exact)
+======================================================================
+- Finance RLS P0 apply
+- Stripe LIVE RO / price YES / checkout open flags
+- Commission settlement / privileged financial writers
+- Materials publish storage writers
+- Protected recruitment publish if CMS publish gated
+- Full /partners retirement (explicitly not done)
+- Agent 2 auth operational for customer activation
+- Owner visual QA of Grow panel
+
+END
