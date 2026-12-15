@@ -371,8 +371,8 @@ Exact owner reply:
 [ ] Create PR manually for agent1/product-store-stripe-entitlement-e2e-v2 (no duplicate)
 [x] Stripe RO ready · LIVE reconcile VERDICT=PASS 51/51
 [x] Booking/Rental 24/24 PASS · starter month resolved (owner confirm + RO)
+[x] YES_PRODUCTION_LIVE_STRIPE_PRICES applied + verified (51/51)
 [ ] Optionally send: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
-[ ] Send sealed bind: YES_PRODUCTION_LIVE_STRIPE_PRICES
 [ ] YES_PRODUCTION_CHECKOUT_FLAGS
 [ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=
 [ ] YES_FIRST_ORDINARY_APP_PURCHASE + product/amount
