@@ -1,0 +1,157 @@
+AIPIFY CORE — MASTER REGISTRY INTERFACE HANDOFF V1
+CONSOLIDATED DELIVERY REPORT
+Owner: Aipify Group AS | Agent 2 | 2026-12-15
+
+================================================================================
+1. STATUS
+================================================================================
+PKG-M0 DELIVERED AND MERGED.
+
+PR:              https://github.com/aipify-project/aipify-platform/pull/969
+Merge SHA:       9b133b1f6b9f59bfeac2ce51d11fe5bf4d4210b3
+origin/main tip: 9b133b1f6 feat(core): seal PKG-M0 master registry and orchestration contracts (#969)
+Preview checks:  both Vercel projects SUCCESS before merge (owner-confirmed + gh checks)
+
+Handoff source (authoritative):
+  docs/architecture/AIPIFY_AGENT_2_M0_INTERFACE_HANDOFF_V1.text
+
+Contract:
+  MASTER_REGISTRY_CONTRACT_VERSION = "1.0.0"
+  Module: lib/core/master-registry/
+  Import ONLY: @/lib/core/master-registry
+
+================================================================================
+2. MANDATORY SHARED CONTRACT (for all agents)
+================================================================================
+- Import from @/lib/core/master-registry only.
+- Use previewMasterRegistryContribution() for registry contributions.
+- Do NOT modify shared registry types.
+- Agent 2 retains ownership of shared Core contracts.
+- No parallel registries, queues, workers, vaults, knowledge stores, or monitoring systems.
+- Respect engine ownership and cross-agent dependencies.
+- Continue independent work if a protected operation is blocked.
+- Preserve existing customer functionality and security.
+- Customer-facing Kompis copy: approved helpful Kompis tone.
+- SQL / Stripe / robot activation / protected Production writes: explicit owner YES only.
+- Merge ordinary code when required checks are green.
+- No continuous polling, wait loops, repeated mapping, or unnecessary QA cycles.
+
+================================================================================
+3. WHAT SHIPPED (code evidence on main)
+================================================================================
+Paths:
+  lib/core/master-registry/types.ts
+  lib/core/master-registry/descriptors.ts   — all Master Architecture RESULT §2 IDs
+  lib/core/master-registry/validate.ts
+  lib/core/master-registry/inventory.ts     — Platform redacted read model
+  lib/core/master-registry/orchestration.ts — adapters over Connect + Trust Action
+  lib/core/master-registry/contribution.ts
+  lib/core/master-registry/index.ts         — sealed public API
+  lib/core/master-registry/master-registry.contract.test.ts
+
+Docs:
+  docs/architecture/AIPIFY_AGENT_2_M0_INTERFACE_HANDOFF_V1.text
+  docs/architecture/AIPIFY_AGENT_2_MASTER_REGISTRY_AND_ROBOT_FOUNDATION_V1_RESULT.text
+  docs/architecture/AIPIFY_CORE_MASTER_ENGINE_REGISTRY_AND_ARCHITECTURE_V1_RESULT.text
+
+Sealed exports (consume these):
+  Static: MASTER_REGISTRY_CONTRACT_VERSION, MASTER_ENGINE_DESCRIPTORS,
+          MASTER_REPORT_ENGINE_IDS, getMasterEngineDescriptor, validateMasterRegistry
+  Inventory: buildMasterEngineInventory, buildMasterInventoryReadModelFixture
+  Orchestration: buildMasterJobMetadata, gateMasterJobExecution,
+                 admitMasterProviderEvent, gateMasterActionRequest,
+                 MASTER_ORCHESTRATION_DESIGN
+  Contribution: previewMasterRegistryContribution
+
+Connect capability tags (reuse, do not fork):
+  discovery | knowledge | synchronization | integration | tracking | health | billing
+  CONNECT_ROBOTS_ACTIVATED = false (unchanged)
+
+================================================================================
+4. TESTS ACTUALLY RUN
+================================================================================
+Command: npx tsx --test lib/core/master-registry/master-registry.contract.test.ts
+Result:  6/6 pass (contract/unit only)
+Coverage: registry completeness, contribution validation, inventory health fail-closed,
+          Level 4 / entitlement gates, Connect PKG-1 robot-off compatibility
+
+NOT claimed: LIVE Production E2E of every engine; deploy status ≠ runtime verified.
+
+================================================================================
+5. CODE vs RUNTIME EVIDENCE
+================================================================================
+CODE PRESENT:     yes — on origin/main @ 9b133b1f6
+CONFIGURED:       static descriptors sealed
+ENABLED:          registry module importable; robots NOT activated
+RUNTIME VERIFIED: contract tests only; engine LIVE matrices remain per master RESULT
+UNKNOWN:          Production deploy pipeline status after merge (not polled)
+
+================================================================================
+6. PROTECTED / BLOCKED (intentional)
+================================================================================
+SQL_APPLIED=false
+ROBOTS_ACTIVATED=false
+STRIPE_CHANGED=false
+AUTH_CHANGED=false
+PROTECTED_WRITES=false
+Connect durable SQL: PREPARED_ONLY (existing YES pack — not applied in M0)
+Customer-facing Connect activation: blocked until authentication operational (owner note)
+Wix billing case 3000519850: PENDING — no billing claims
+
+================================================================================
+7. INTERFACE HANDOFFS BY AGENT SWIMLANE
+================================================================================
+A1 Core/robot orchestration
+  → buildMasterJobMetadata, gateMasterJobExecution, MASTER_ORCHESTRATION_DESIGN
+  → physicalRouting = companion_queue_pattern until Connect SQL YES
+  → no worker activation without owner YES
+
+A2 Website / Page Studio
+  → getMasterEngineDescriptor("page.studio.sales_partner")
+  → contributions via previewMasterRegistryContribution only
+
+A3 Booking / Calendar
+  → getMasterEngineDescriptor("booking.calendar")
+  → catalogReadiness=contract_only; do not claim LIVE
+
+A4 Connect / adapters
+  → admitMasterProviderEvent, gateMasterJobExecution
+  → same Connect PKG-1 admit/gate; robots remain off
+
+A5 Platform Control Center
+  → buildMasterEngineInventory / buildMasterInventoryReadModelFixture
+  → never show healthy when runtimeEvidence is unknown|unverified|off|partial
+
+Contract gaps: report exactProposedChange to Agent 2; continue domain scope independently.
+
+================================================================================
+8. COMPLETED vs REMAINING
+================================================================================
+COMPLETED:
+  - PKG-M0 master registry + orchestration contracts
+  - Sealed handoff document
+  - PR #969 merged to main
+  - Contract tests green
+
+REMAINING (owner-sequenced; not auto-started):
+  - Production LIVE confirmation of deploy (no polling from this report)
+  - PKG-M1 Platform Control Center read-only UI
+  - Connect PKG-2 Shopify/Woo LIVE
+  - Website/Page Studio / Booking / Kompis Bedrift packages
+  - Connect durable SQL YES (if required) before claiming durable dedupe/queue
+
+================================================================================
+9. FINAL FLAGS
+================================================================================
+HANDOFF_SEALED=true
+CONTRACT_VERSION=1.0.0
+PR_MERGED=true
+MERGE_SHA=9b133b1f6
+TESTS_PASS=true (contract 6/6)
+CODE_LIVE=MERGED_TO_MAIN (Production runtime not re-verified in this report)
+SQL_APPLIED=false
+ROBOTS_ACTIVATED=false
+PARALLEL_SYSTEMS_INTRODUCED=false
+NEXT_RECOMMENDED_JOB=Owner sequences PKG-M1 or Connect PKG-2; agents consume sealed handoff
+
+END OF CONSOLIDATED DELIVERY REPORT.
