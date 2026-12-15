@@ -26,6 +26,7 @@ import { marketingDataAttr } from "@/lib/marketing/analytics";
 import {
   isKompisWebPublicPlanId,
   readKompisWebSelectedPlan,
+  resolveKompisWebStartPlan,
   writeKompisWebSelectedPlan,
   type KompisWebPublicPlanId,
 } from "@/lib/marketing/kompis-web-sales/plan-cta";
@@ -100,12 +101,15 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
     if (productFamily === "sales_partner_commercial" && isSalesPartnerPublicPlanKey(planFromQuery)) {
       setSalesPartnerPlan(planFromQuery);
       setSelectedPlan(null);
-    } else if (isKompisWebPublicPlanId(planFromQuery)) {
-      writeKompisWebSelectedPlan(planFromQuery);
-      setSelectedPlan(planFromQuery);
+    } else if (productFamily === "sales_partner_commercial") {
       setSalesPartnerPlan(null);
+      setSelectedPlan(null);
     } else {
-      setSelectedPlan(readKompisWebSelectedPlan());
+      // Query wins; session next; bare /start defaults to free — never silent Pro.
+      const resolved = resolveKompisWebStartPlan(planFromQuery, readKompisWebSelectedPlan());
+      writeKompisWebSelectedPlan(resolved);
+      setSelectedPlan(resolved);
+      setSalesPartnerPlan(null);
     }
 
     const handoff = readSignupHandoff();

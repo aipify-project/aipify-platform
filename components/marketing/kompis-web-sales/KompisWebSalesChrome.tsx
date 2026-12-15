@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { KompisWebSalesLabels } from "@/lib/marketing/kompis-web-sales/labels";
+import { kompisWebFreeRegistrationHref } from "@/lib/marketing/kompis-web-sales/plan-cta";
 import type { PublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import KompisWebSalesFinalPromo from "./KompisWebSalesFinalPromo";
@@ -75,7 +76,7 @@ export default function KompisWebSalesChrome({
               {labels.nav.login}
             </Link>
             <Link
-              href={labels.hrefs.start}
+              href={kompisWebFreeRegistrationHref(labels.hrefs.start)}
               className="kompis-web-sales-primary"
               {...marketingDataAttr("cta_click", "kompis_web_sales_chrome_start_free")}
             >
@@ -120,7 +121,7 @@ export default function KompisWebSalesChrome({
       {showFinalPromo ? (
         <KompisWebSalesFinalPromo
           labels={labels.finalCta}
-          primaryHref={labels.hrefs.start}
+          primaryHref={kompisWebFreeRegistrationHref(labels.hrefs.start)}
           secondaryHref={labels.hrefs.contact}
           analyticsPrefix={finalPromoAnalyticsPrefix}
         />

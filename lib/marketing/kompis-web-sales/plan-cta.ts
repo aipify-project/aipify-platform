@@ -2,6 +2,7 @@
  * Public Kompis Web pricing CTA destinations.
  * Checkout remains closed (catalog checkoutEnabled=false) — paid plans
  * continue into the short /start registration flow with plan preselected.
+ * Free “Start free” CTAs must always set plan=free — never inherit a prior Pro selection.
  */
 
 export const KOMPIS_WEB_PUBLIC_PLAN_IDS = ["free", "standard", "pro"] as const;
@@ -17,15 +18,27 @@ export function isKompisWebPublicPlanId(value: unknown): value is KompisWebPubli
 /** Session key for plan preselection across /start collect → account. */
 export const KOMPIS_WEB_PLAN_HANDOFF_KEY = "aipify.kompis_web.selected_plan.v1";
 
+/**
+ * Build a plan-scoped registration href.
+ * Preserves existing query params (e.g. personal-sales channel/lang) and forces product+plan.
+ */
 export function kompisWebPlanStartHref(
   plan: KompisWebPublicPlanId,
-  startPath = "/start",
+  startPathOrHref = "/start",
 ): string {
-  const params = new URLSearchParams({
-    product: "kompis_web",
-    plan,
-  });
-  return `${startPath}?${params.toString()}`;
+  const raw = (startPathOrHref || "/start").trim() || "/start";
+  const qIndex = raw.indexOf("?");
+  const path = (qIndex >= 0 ? raw.slice(0, qIndex) : raw) || "/start";
+  const existing = qIndex >= 0 ? raw.slice(qIndex + 1) : "";
+  const params = new URLSearchParams(existing);
+  params.set("product", "kompis_web");
+  params.set("plan", plan);
+  return `${path}?${params.toString()}`;
+}
+
+/** Canonical free Kompis Web registration — 150 answers, no card, never Pro. */
+export function kompisWebFreeRegistrationHref(startPathOrHref = "/start"): string {
+  return kompisWebPlanStartHref("free", startPathOrHref);
 }
 
 export function writeKompisWebSelectedPlan(plan: KompisWebPublicPlanId): void {
@@ -45,6 +58,28 @@ export function readKompisWebSelectedPlan(): KompisWebPublicPlanId | null {
   } catch {
     return null;
   }
+}
+
+export function clearKompisWebSelectedPlan(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(KOMPIS_WEB_PLAN_HANDOFF_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * Resolve plan for /start: query wins; otherwise session.
+ * Bare /start with no session defaults to free — never silently Pro.
+ */
+export function resolveKompisWebStartPlan(
+  planFromQuery: string | null,
+  sessionPlan: KompisWebPublicPlanId | null,
+): KompisWebPublicPlanId {
+  if (isKompisWebPublicPlanId(planFromQuery)) return planFromQuery;
+  if (sessionPlan) return sessionPlan;
+  return "free";
 }
 
 /** Locale-aware thousands for public plan figures (nb: 2 500, en: 2,500). */

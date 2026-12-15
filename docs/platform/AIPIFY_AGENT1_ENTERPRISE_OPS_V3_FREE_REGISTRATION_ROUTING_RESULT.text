@@ -1,0 +1,29 @@
+AIPIFY — AGENT 1 ENTERPRISE OPERATIONAL ACTIVATION V3
+FREE REGISTRATION ROUTING CORRECTION — RESULT
+
+Feature owner: CUSTOMER APP / public marketing (Agent 1 Business & Commercial)
+Date: 2026-12-15
+Branch: agent1/enterprise-ops-v3-free-registration-routing
+
+PROBLEM
+Public “Start free” / “Create free account” CTAs opened bare /start. Session could retain a prior Pro selection, so free CTAs incorrectly entered Kompis Web PRO checkout intent.
+
+FIX
+- kompisWebFreeRegistrationHref() forces product=kompis_web&plan=free while preserving channel/lang/query.
+- Header, hero, final promo, and signup form use freePlanHref / kompisWebFreeRegistrationHref.
+- Signup writes selected plan "free" and preserves email, website, company, language via signup handoff.
+- resolveKompisWebStartPlan: query wins; else session; bare /start with no session → free (never silent Pro).
+- Paid Standard/Pro CTAs and Stripe checkout flows unchanged.
+- Free entitlement remains Core catalog freeAnswerQuota=150, requiresCard=false.
+- No redesign, no new registration system, no new Stripe products.
+- Compatible with Agent 2 passwordless auth (handoff fields unchanged; plan query/session only).
+
+TESTS
+npx tsx lib/marketing/kompis-web-sales/free-registration-routing.test.ts → ok
+
+OUT OF SCOPE (unchanged)
+SQL apply · Stripe LIVE keys · paid checkout open · Finance RLS · passwordless auth implementation (Agent 2)
+
+STATUS
+Ordinary code merge when required checks green → Production LIVE.
+END.
