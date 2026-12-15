@@ -14,8 +14,17 @@
 export const CSP_APPLY_NEXT_PATH = "/certified-sales-partner#apply";
 
 /** Existing partner sign-in entry (`/login` → partner portal card), returning to the apply section. */
-export function buildCspLoginUrl(nextPath: string = CSP_APPLY_NEXT_PATH): string {
-  return `/login?portal=partner&next=${encodeURIComponent(nextPath)}`;
+export function buildCspLoginUrl(
+  nextPath: string = CSP_APPLY_NEXT_PATH,
+  locale?: string | null,
+): string {
+  const params = new URLSearchParams({
+    portal: "partner",
+    next: nextPath,
+  });
+  const lang = locale?.trim().toLowerCase();
+  if (lang) params.set("lang", lang);
+  return `/login?${params.toString()}`;
 }
 
 /** Existing account creation entry. It has no return-path support, so no `next` is attached. */

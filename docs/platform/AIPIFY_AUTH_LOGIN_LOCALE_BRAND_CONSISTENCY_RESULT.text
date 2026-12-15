@@ -1,0 +1,27 @@
+AIPIFY AUTH — LOGIN LOCALE AND BRAND CONSISTENCY RESULT
+Date: 2026-12-15 | Agent 2 | within Passwordless Authentication assignment
+
+ROOT CAUSE
+Approved public homepage uses cookie → English default (ignores Accept-Language).
+Login used cookie → Accept-Language → default, so Nordic browsers opened Norwegian
+login after an English homepage when no cookie was set / cookie was host-scoped.
+
+FIXES (Core locale system only — no parallel system)
+1) resolvePublicLocale: explicit (?lang) → cookie → English default (no browser override)
+2) Locale cookie shared on .aipify.ai in production (same pattern as auth cookies)
+3) Proxy forwards ?lang=/ ?locale= via x-aipify-explicit-locale and persists cookie
+4) Homepage / marketing login hrefs include ?lang=<current>
+5) AuthLayout already uses approved Aipify logo; Kompis atmosphere preserved
+6) Login portal customer copy: Aipify Companion → Kompis (no/sv/da) / Buddy (en/pl/uk)
+7) Sales Partner: buildCspLoginUrl still uses portal=partner; optional lang preserved
+
+AGENT 1 COORDINATION (Sales Partner → APP)
+- Do not remove /login?portal=partner or seller return `next` paths
+- Seller access remains via existing partner portal until Agent 1 migration completes
+- Locale `lang` query is additive only
+
+FLAGS
+  OVERALL_COMPLETE: false (await owner login proof)
+  Homepage design: preserved (no redesign)
+
+END

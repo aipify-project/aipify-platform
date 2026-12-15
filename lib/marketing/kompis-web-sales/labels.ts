@@ -189,14 +189,14 @@ export type KompisWebSalesLabels = {
     errorRateLimit: string;
   };
   hrefs: {
-    start: "/start";
-    login: "/login";
+    start: string;
+    login: string;
     privacy: "/privacy";
     terms: "/terms";
     cookies: "/cookies";
     subscription: "/subscription-refund";
     dpa: "/dpa";
-    contact: "/contact/support";
+    contact: string;
     contactMailto: "mailto:hello@aipify.ai";
     growthPartners: "/growth-partners";
     becomeSeller: "/growth-partners#apply";
@@ -583,14 +583,14 @@ export function parseKompisWebSalesLabels(
       errorRateLimit: asString(start.errorRateLimit, "Too many attempts. Please wait and try again."),
     },
     hrefs: {
-      start: "/start",
-      login: "/login",
+      start: `/start?lang=${encodeURIComponent(locale)}`,
+      login: `/login?lang=${encodeURIComponent(locale)}`,
       privacy: "/privacy",
       terms: "/terms",
       cookies: "/cookies",
       subscription: "/subscription-refund",
       dpa: "/dpa",
-      contact: "/contact/support",
+      contact: `/contact/support?lang=${encodeURIComponent(locale)}`,
       contactMailto: "mailto:hello@aipify.ai",
       growthPartners: "/growth-partners",
       becomeSeller: "/growth-partners#apply",

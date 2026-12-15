@@ -145,6 +145,24 @@ test("resolvePublicLocale keeps marketing locales in cookie", () => {
   assert.equal(resolved.source, "cookie");
 });
 
+test("resolvePublicLocale ignores Accept-Language so English homepage stays English on login", () => {
+  const resolved = resolvePublicLocale({
+    acceptLanguage: "nb-NO,no;q=0.9",
+  });
+  assert.equal(resolved.locale, "en");
+  assert.equal(resolved.source, "default");
+});
+
+test("resolvePublicLocale explicit lang beats cookie and browser", () => {
+  const resolved = resolvePublicLocale({
+    explicitLocale: "en",
+    cookieLocale: "no",
+    acceptLanguage: "nb-NO",
+  });
+  assert.equal(resolved.locale, "en");
+  assert.equal(resolved.source, "explicit");
+});
+
 test("route preservation keeps pathname search and hash", () => {
   const pathname = "/app/support/success-center";
   const search = "?tab=overview";
