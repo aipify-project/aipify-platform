@@ -66,8 +66,11 @@ CANONICAL_COMMUNICATION_SOURCES=VERIFIED
 OPS_ALERTS_PREPARED=true (cooldown+rate+actionable; send disarmed)
 PARALLEL_MONITORING_ENGINE=false
 CONNECT_MONITOR_TAGS=READY
-CODE_LIVE=PENDING_THIS_PR
+CODE_LIVE=PENDING_PR_967_PREVIEW_DEPLOY
+PR=https://github.com/aipify-project/aipify-platform/pull/967
+HEAD=7e8c42ffc
 OVERALL_COMPLETE=false
+NOTE=Preview deploy pending at stop — no continuous polling. Merge when checks green.
 
 Remaining for OVERALL_COMPLETE under full master:
   - Owner ops alert activation YES (if in complete scope)
