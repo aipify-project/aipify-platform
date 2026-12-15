@@ -4,6 +4,7 @@
  * Never invents provider success. Never sends internal notes.
  */
 
+import { ingestEmailDeliveryFailure } from "@/lib/communication/operational-monitoring/ingest";
 import {
   sendSupportTransactionalEmail,
   type SupportEmailDeliveryStatus,
@@ -153,6 +154,15 @@ export async function dispatchSupportReplyCustomerEmail(
       : persisted.reason === "core_not_applied"
         ? "core_not_applied"
         : "persist_failed";
+  }
+
+  // Operational monitoring: record delivery failures (platform channel only; push/email disarmed).
+  if (result.deliveryStatus === "failed" || result.emailStatus === "failed") {
+    await ingestEmailDeliveryFailure({
+      recordRef: input.messageId || input.ticketId,
+      reasonCode: result.reason.slice(0, 200),
+      rpc: input.rpc,
+    }).catch(() => undefined);
   }
 
   return {

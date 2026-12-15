@@ -12,7 +12,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const PRODUCTION = "qbcqoixhrvhnuwphefvw";
-const PLATFORM_AUTH = "23d6ff89-3645-4278-a7d6-cf390a333ee2";
+/** Production active super_admin (platform_admins) — Staging verify auth is not present on Production. */
+const PLATFORM_AUTH = "0ebaaef8-e4f0-49ae-bfd7-13b0d5f8fabe";
 const TO = "svein@bedriftsystem.no";
 const OWNER_TOKEN = `YES_SUPPORT_TICKET_REPLY_PRODUCTION_VERIFY:${TO}`;
 const IDEMPOTENCY_KEY = "support-ticket-reply-production-verify-1";

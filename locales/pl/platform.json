@@ -383,7 +383,8 @@
     "analyticsOverview": "Analityka",
     "publishAndVerify": "Publikacja i weryfikacja",
     "analyticsProductOfAipify": "Product of Aipify",
-    "sales": "Sprzedaż"
+    "sales": "Sprzedaż",
+    "emailStudio": "Studio e-mail"
   },
   "executive": {
     "title": "Centrum wykonawcze",
@@ -8828,6 +8829,11 @@
         "title": "Szkice wiadomości planów Buddy Web",
         "description": "Podgląd planowanego katalogu planów i szkiców e-mail do klientów. Tylko podgląd — wiadomości nie są wysyłane.",
         "cta": "Otwórz szkice wiadomości planów"
+      },
+      "emailStudio": {
+        "title": "Studio e-mail",
+        "description": "Przeglądaj zdarzenia i szablony e-mail systemu Aipify. Dostosowania marki pozostają w Sales Partner. Buddy pomaga dopracować treść — tylko szkice, bez automatycznego wysyłania.",
+        "cta": "Otwórz Studio e-mail"
       }
     }
   },
@@ -10908,5 +10914,22 @@
         "body": "Obowiązkowe alerty handlowe i niezawodnościowe dla uprawnionych operatorów Platformy."
       }
     }
+  },
+  "emailStudio": {
+    "title": "Studio e-mail",
+    "subtitle": "Globalny widok systemowych e-maili Aipify. Edycja marki pozostaje w Sales Partner. Wysyłka jest zablokowana do autoryzacji.",
+    "matrixTitle": "Inwentarz zdarzeń i szablonów",
+    "matrixHint": "Inwentarz korzysta z istniejących szablonów. Nie wysyła poczty i nie twierdzi o dostawie LIVE.",
+    "languageCenterCta": "Otwórz Globalne centrum językowe",
+    "merchantHint": "Potrzebujesz tekstów marki dla sprzedawców? Dostosuj szablony w Sales Partner Studio e-mail.",
+    "kompisHint": "Potrzebujesz pomocy? Buddy jest tu dla Ciebie — propozycje pozostają szkicami do zatwierdzenia.",
+    "columns": {
+      "event": "Zdarzenie",
+      "template": "Szablon",
+      "status": "Status",
+      "gate": "Brama wysyłki",
+      "notes": "Uwagi"
+    },
+    "templateUnavailable": "Brak przypisanego szablonu"
   }
 }

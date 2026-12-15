@@ -1,0 +1,39 @@
+AIPIFY_SUPPORT_TICKET_REPLY_PRODUCTION_VERIFY_RESULT
+Date: 2026-12-08T22:10:45.829Z
+
+{
+  "token": "YES_ACTIVATE_SUPPORT_EMAIL_FEATURE_GATES_PRODUCTION",
+  "environment": "production",
+  "coreProject": "qbcqoixhrvhnuwphefvw",
+  "verifiedAtIso": "2026-12-08T22:10:45.829Z",
+  "namedTicket": {
+    "ticketId": "c4eb4161-c0d6-4b7d-8e72-bcaf84cb7008",
+    "ticketNumber": "SUP-C4EB4161",
+    "platformMessageId": "c2e29ead-3717-4c3a-9da0-0539fdc076f5"
+  },
+  "email": {
+    "to": "svein@bedriftsystem.no",
+    "providerMessageId": "01a257b5-1f9d-735e-acec-c3c8668f0ac1",
+    "emailStatus": "sent",
+    "guestReplyPath": "/support/guest-reply/m4UqA6u3vKHmESCfM053Vq50Of5FYJmdh2UrQ4NZDlQ",
+    "guestTokenPersist": "persisted",
+    "from": "Aipify Group AS <partners@aipify.ai>",
+    "subjectExpected": "Aipify Support — update on SUP-C4EB4161",
+    "duplicateBlocked409": true
+  },
+  "safety": {
+    "sharedProviderSendArmed": false,
+    "inboundEnabled": false,
+    "unrelatedOutboxState": "held",
+    "unrelatedOutboxDeliveryAllowed": false,
+    "idempotencyKey": "support-ticket-reply-production-verify-1"
+  },
+  "guestSession": {
+    "ok": true,
+    "locale": null,
+    "expires_at": "2026-12-11T22:10:17.587+00:00",
+    "ticket_number": "SUP-C4EB4161"
+  }
+}
+
+END

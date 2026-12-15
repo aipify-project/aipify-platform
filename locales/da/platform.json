@@ -357,7 +357,8 @@
     "analyticsOverview": "Analyse",
     "publishAndVerify": "Publicering og verificering",
     "analyticsProductOfAipify": "Product of Aipify",
-    "sales": "Salg"
+    "sales": "Salg",
+    "emailStudio": "E-mailstudie"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -8309,6 +8310,11 @@
         "title": "Kompis Web planbeskedudkast",
         "description": "Forhåndsvis planlagt plankatalog og e-mailudkast til kunder. Kun forhåndsvisning — ingen beskeder sendes.",
         "cta": "Åbn planbeskedudkast"
+      },
+      "emailStudio": {
+        "title": "E-mailstudie",
+        "description": "Se Aipifys systembegivenheder og e-mailskabeloner. Virksomhedens tilpasninger ligger i Sales Partner. Spørg Kompis om hjælp til formuleringer — kun kladder, aldrig autosend.",
+        "cta": "Åbn E-mailstudie"
       }
     }
   },
@@ -10412,5 +10418,22 @@
         "body": "Obligatoriske kommercielle- og pålidelighedsadvarsler for autoriserede platformoperatører."
       }
     }
+  },
+  "emailStudio": {
+    "title": "E-mailstudie",
+    "subtitle": "Globalt overblik over Aipifys systemmails. Virksomhedstilpasning sker i Sales Partner. Afsendelse er spærret, indtil den er autoriseret.",
+    "matrixTitle": "Begivenheds- og skabelonoversigt",
+    "matrixHint": "Oversigten genbruger eksisterende skabeloner. Den sender ikke e-mail og hævder ikke LIVE-levering.",
+    "languageCenterCta": "Åbn Globalt sprogcenter",
+    "merchantHint": "Har du brug for brandtilpasset tekst til sælgerne? Tilpas skabelonerne i Sales Partner E-mailstudie.",
+    "kompisHint": "Har du brug for hjælp? Kompis er her for dig — forslag forbliver kladder, indtil du godkender.",
+    "columns": {
+      "event": "Begivenhed",
+      "template": "Skabelon",
+      "status": "Status",
+      "gate": "Afsendelsesport",
+      "notes": "Noter"
+    },
+    "templateUnavailable": "Ingen skabelon er knyttet endnu"
   }
 }
