@@ -26,4 +26,9 @@ ARTIFACTS + SHA256
 FORBIDDEN
   Article/FAQ/translation deletes · frozen Website Kompis chain · SMTP/MFA · new users
 
+
+GITHUB
+  commit=acc24c84f0740b2bef74905c823947488428c869
+  tree=https://github.com/aipify-project/aipify-platform/blob/acc24c84f0740b2bef74905c823947488428c869/
+
 END

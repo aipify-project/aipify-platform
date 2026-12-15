@@ -23,4 +23,9 @@ ARTIFACTS + SHA256
   Rollback: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_rollback.sql
        SHA256=eddda0e9db008c08a9c4ccc19ce057c3329bc506f2b885f00704250f99eb264d
 
+
+GITHUB
+  commit=acc24c84f0740b2bef74905c823947488428c869
+  tree=https://github.com/aipify-project/aipify-platform/blob/acc24c84f0740b2bef74905c823947488428c869/
+
 END
