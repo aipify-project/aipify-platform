@@ -1619,6 +1619,46 @@
       "dnsInstructions": "DNS-instruksjoner blir tilgjengelige når avsenderdomenet er aktivert for arbeidsområdet ditt. SPF, DKIM og DMARC forblir ukjent til da.",
       "testSendPrepare": "Forbered testsending",
       "logoUploadReady": "Logoopplasting er klar for dette arbeidsområdet."
+    },
+    "grow": {
+      "slogan": "Aipify works for you.",
+      "titleOwner": "Voks med Aipify",
+      "titleSeller": "Øk salget med Aipify",
+      "leadOwner": "Fullfør oppsett for moduler du allerede eier, og se tydelige oppgraderinger når de hjelper programmet ditt.",
+      "leadSeller": "Fokuser på godkjente produkter, materiell og sertifisering — Aipify forbereder neste steg; du bestemmer.",
+      "empty": "Ingen vekstforslag akkurat nå. Fortsett med det du har.",
+      "comingSoon": "Kommer snart",
+      "actionOpen": "Åpne",
+      "actionLearnMore": "Les mer",
+      "actionUpgrade": "Se oppgraderingsvalg",
+      "kompisHint": "Spør Kompis om hjelp hvis du lurer på noe.",
+      "items": {
+        "completeRecruitmentTitle": "Fullfør rekrutteringssiden",
+        "completeRecruitmentBenefit": "En tydelig offentlig side hjelper riktige selgere med å søke under merkevaren din.",
+        "capacityTitle": "Selgerkapasitet",
+        "capacityNearBenefit": "Du nærmer deg grensen for aktive selgere. Oppgrader bare hvis du trenger flere plasser.",
+        "capacityFullBenefit": "Alle selgerplasser er i bruk. Oppgrader når du er klar til å invitere flere.",
+        "capacityPriceHint": "Transparent planpris i produktkatalogen — ingen skjulte gebyrer.",
+        "kompisWebTitle": "Kompis Web for nettstedet",
+        "kompisWebBenefit": "Svar til besøkende fra godkjent innhold. Start gratis med 150 svar — uten kort.",
+        "kompisWebPriceHint": "Gratisplan tilgjengelig; betalt kapasitet er et eksplisitt valg senere.",
+        "kompisWebUpgradeTitle": "Mer Kompis Web-kapasitet",
+        "kompisWebUpgradeBenefit": "Du har allerede gratis Kompis Web. Oppgrader når nettstedet trenger flere månedlige svar.",
+        "kompisWebUpgradePriceHint": "Standard og Pro forblir valgfrie — aldri forhåndsvalgt.",
+        "kompisBedriftTitle": "Kompis Bedrift",
+        "kompisBedriftBenefit": "Støtt interne team med godkjent virksomhetskunnskap når du er klar.",
+        "designPackTitle": "Design Pack",
+        "designPackBenefit": "Godkjente designressurser for selgermateriell når pakken er tilgjengelig.",
+        "designPackComingSoonBenefit": "Design Pack er planlagt. Den tilbys ikke for kjøp her ennå.",
+        "bookingTitle": "Booking og Connect",
+        "bookingBenefit": "Tilby timebestilling når Booking og Connect er lisensiert for arbeidsområdet.",
+        "sellerProductsTitle": "Dine salgsprodukter",
+        "sellerProductsBenefit": "Del godkjente produktlenker med attributt intakt.",
+        "sellerMaterialsTitle": "Salgsmateriell",
+        "sellerMaterialsBenefit": "Bruk selskapsgodkjent tekst og materiell — aldri finn på påstander.",
+        "sellerAcademyTitle": "Academy og sertifisering",
+        "sellerAcademyBenefit": "Fullfør sertifiseringer slik at selgersignaturen forblir gyldig."
+      }
     }
   }
 }

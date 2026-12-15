@@ -4,6 +4,8 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { SalesPartnerCommercialDashboard } from "@/components/app/sales-partner-commercial";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 import { parseSalesPartnerDashboardTab } from "@/lib/sales-partner-commercial-product/dashboard-tabs";
+import { buildGrowWithAipifyModel } from "@/lib/sales-partner-commercial-product/grow-with-aipify";
+import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kompis-product-access";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -26,6 +28,17 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
   const rawTab = typeof params.tab === "string" ? params.tab : null;
   const initialTab = parseSalesPartnerDashboardTab(rawTab);
 
+  const { access } = await loadSubscriptionProductReads();
+  const growModel = buildGrowWithAipifyModel({
+    audience: "owner_admin",
+    access,
+    capacityUsed: ctx.activeSellerCount,
+    capacityMax: ctx.maxActiveSellers,
+    // Booking/Design Pack stay coming-soon until separately activated — never fake buy CTAs.
+    bookingConnectAvailable: false,
+    designPackAvailable: false,
+  });
+
   return (
     <Suspense
       fallback={
@@ -43,6 +56,7 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
         pendingInvitationCount={ctx.pendingInvitationCount}
         organizationId={ctx.organizationId}
         initialTab={initialTab}
+        growModel={growModel}
       />
     </Suspense>
   );

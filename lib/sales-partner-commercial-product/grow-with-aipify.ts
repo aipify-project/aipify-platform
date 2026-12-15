@@ -1,0 +1,267 @@
+/**
+ * Grow with Aipify — contextual cross-sell / adoption recommendations.
+ * Uses existing catalog + entitlement reads only. Never invents prices,
+ * Stripe IDs, or availability for unreleased products.
+ */
+
+import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
+import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
+import type { KompisProductAccessRead } from "@/lib/commercial-packages/portfolio-presentation";
+import { CAPACITY_NEAR_PERCENT } from "./dashboard-tabs";
+import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "./commercial-surfaces";
+
+export type GrowAudience = "owner_admin" | "seller";
+
+export type GrowRecommendationKind =
+  | "complete_owned"
+  | "capacity_upgrade"
+  | "module_upgrade"
+  | "sales_opportunity"
+  | "training"
+  | "coming_soon";
+
+export type GrowRecommendationAction = "open" | "learn_more" | "upgrade" | "none";
+
+export type GrowRecommendation = {
+  id: string;
+  kind: GrowRecommendationKind;
+  /** Stable product key when tied to catalog — never a fabricated SKU. */
+  productKey: string | null;
+  /** Localized title key under salesPartnerCommercial.grow.items.* */
+  titleKey: string;
+  /** Localized benefit key under salesPartnerCommercial.grow.items.* */
+  benefitKey: string;
+  /** Optional transparent price/interval key — omit when unknown. */
+  priceHintKey: string | null;
+  href: string | null;
+  action: GrowRecommendationAction;
+  /** When true, show as planned/coming soon without a purchase CTA. */
+  comingSoon: boolean;
+};
+
+export type GrowWithAipifyModel = {
+  audience: GrowAudience;
+  sloganKey: "slogan";
+  titleKey: "titleOwner" | "titleSeller";
+  leadKey: "leadOwner" | "leadSeller";
+  emptyKey: "empty";
+  recommendations: GrowRecommendation[];
+};
+
+const MAX_ITEMS = 4;
+
+function capacityTone(
+  used: number | null | undefined,
+  max: number | null | undefined,
+): "unknown" | "ok" | "near" | "full" {
+  if (used == null || max == null || max <= 0) return "unknown";
+  if (used >= max) return "full";
+  if ((used / max) * 100 >= CAPACITY_NEAR_PERCENT) return "near";
+  return "ok";
+}
+
+/**
+ * Build compact Grow recommendations. Prioritize finishing owned modules,
+ * then capacity, then eligible upgrades. Never advertise inactive products
+ * as purchasable.
+ */
+export function buildGrowWithAipifyModel(input: {
+  audience: GrowAudience;
+  access: KompisProductAccessRead | null;
+  /** Capacity already loaded for the commercial dashboard — preferred over access.capacity. */
+  capacityUsed?: number | null;
+  capacityMax?: number | null;
+  /** Explicit feature flags for products that must not show a buy CTA yet. */
+  bookingConnectAvailable?: boolean;
+  designPackAvailable?: boolean;
+}): GrowWithAipifyModel {
+  const audience = input.audience;
+  const access = input.access;
+  const used =
+    input.capacityUsed ?? access?.salesPartnerCapacity?.used ?? null;
+  const max = input.capacityMax ?? access?.salesPartnerCapacity?.max ?? null;
+  const tone = capacityTone(used, max);
+
+  const items: GrowRecommendation[] = [];
+
+  if (audience === "owner_admin") {
+    // 1) Complete adoption of owned Sales Partner program surfaces.
+    items.push({
+      id: "complete_recruitment",
+      kind: "complete_owned",
+      productKey: "sales_partner",
+      titleKey: "completeRecruitmentTitle",
+      benefitKey: "completeRecruitmentBenefit",
+      priceHintKey: null,
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/settings?tab=recruitment`,
+      action: "open",
+      comingSoon: false,
+    });
+
+    // 2) Capacity upgrade when near/full — explicit owner choice.
+    if (tone === "near" || tone === "full") {
+      items.push({
+        id: "capacity_upgrade",
+        kind: "capacity_upgrade",
+        productKey: "sales_partner",
+        titleKey: "capacityTitle",
+        benefitKey: tone === "full" ? "capacityFullBenefit" : "capacityNearBenefit",
+        priceHintKey: "capacityPriceHint",
+        href: catalogHref({ product: "sales_partner" }),
+        action: "upgrade",
+        comingSoon: false,
+      });
+    }
+
+    // 3) Kompis Web — only when known not licensed (never guess).
+    if (access?.webKind === "no_module") {
+      items.push({
+        id: "kompis_web",
+        kind: "module_upgrade",
+        productKey: "kompis_web",
+        titleKey: "kompisWebTitle",
+        benefitKey: "kompisWebBenefit",
+        priceHintKey: "kompisWebPriceHint",
+        href: catalogHref({ product: "kompis_web" }),
+        action: "learn_more",
+        comingSoon: false,
+      });
+    } else if (access?.webKind === "known_plan" && access.webPlan === "free") {
+      items.push({
+        id: "kompis_web_capacity",
+        kind: "module_upgrade",
+        productKey: "kompis_web",
+        titleKey: "kompisWebUpgradeTitle",
+        benefitKey: "kompisWebUpgradeBenefit",
+        priceHintKey: "kompisWebUpgradePriceHint",
+        href: FOUNDATION_NAV_BINDINGS.kompisWebDashboard,
+        action: "learn_more",
+        comingSoon: false,
+      });
+    }
+
+    // 4) Kompis Bedrift — only when known not licensed.
+    if (access?.bedrift === "not_licensed") {
+      items.push({
+        id: "kompis_bedrift",
+        kind: "module_upgrade",
+        productKey: "kompis_bedrift",
+        titleKey: "kompisBedriftTitle",
+        benefitKey: "kompisBedriftBenefit",
+        priceHintKey: null,
+        href: catalogHref({ product: "kompis_bedrift" }),
+        action: "learn_more",
+        comingSoon: false,
+      });
+    }
+
+    // 5) Design Pack / Booking — only when genuinely available; else optional coming-soon.
+    if (input.designPackAvailable === true) {
+      items.push({
+        id: "design_pack",
+        kind: "module_upgrade",
+        productKey: "design_pack",
+        titleKey: "designPackTitle",
+        benefitKey: "designPackBenefit",
+        priceHintKey: null,
+        href: catalogHref({}),
+        action: "learn_more",
+        comingSoon: false,
+      });
+    }
+
+    if (input.bookingConnectAvailable === true) {
+      items.push({
+        id: "booking_connect",
+        kind: "module_upgrade",
+        productKey: "booking_connect",
+        titleKey: "bookingTitle",
+        benefitKey: "bookingBenefit",
+        priceHintKey: null,
+        href: catalogHref({}),
+        action: "learn_more",
+        comingSoon: false,
+      });
+    }
+  } else {
+    // Seller: sales opportunities + training — never unauthorized org purchasing.
+    items.push({
+      id: "seller_products",
+      kind: "sales_opportunity",
+      productKey: null,
+      titleKey: "sellerProductsTitle",
+      benefitKey: "sellerProductsBenefit",
+      priceHintKey: null,
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/my-products`,
+      action: "open",
+      comingSoon: false,
+    });
+    items.push({
+      id: "seller_materials",
+      kind: "sales_opportunity",
+      productKey: null,
+      titleKey: "sellerMaterialsTitle",
+      benefitKey: "sellerMaterialsBenefit",
+      priceHintKey: null,
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/marketing?tab=materials`,
+      action: "open",
+      comingSoon: false,
+    });
+    items.push({
+      id: "seller_academy",
+      kind: "training",
+      productKey: null,
+      titleKey: "sellerAcademyTitle",
+      benefitKey: "sellerAcademyBenefit",
+      priceHintKey: null,
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/academy`,
+      action: "open",
+      comingSoon: false,
+    });
+  }
+
+  // Prioritize: complete_owned → capacity → module → sales/training → coming_soon
+  const rank: Record<GrowRecommendationKind, number> = {
+    complete_owned: 0,
+    capacity_upgrade: 1,
+    module_upgrade: 2,
+    sales_opportunity: 3,
+    training: 4,
+    coming_soon: 5,
+  };
+  items.sort((a, b) => rank[a.kind] - rank[b.kind]);
+
+  let recommendations = items.slice(0, MAX_ITEMS);
+
+  // Soft coming-soon only when the list would otherwise be thin (owner path).
+  if (
+    audience === "owner_admin" &&
+    recommendations.length < 3 &&
+    input.designPackAvailable !== true &&
+    !recommendations.some((r) => r.productKey === "design_pack")
+  ) {
+    recommendations = [
+      ...recommendations,
+      {
+        id: "design_pack_soon",
+        kind: "coming_soon" as const,
+        productKey: "design_pack",
+        titleKey: "designPackTitle",
+        benefitKey: "designPackComingSoonBenefit",
+        priceHintKey: null,
+        href: null,
+        action: "none" as const,
+        comingSoon: true,
+      },
+    ].slice(0, MAX_ITEMS);
+  }
+
+  return {
+    audience,
+    sloganKey: "slogan",
+    titleKey: audience === "owner_admin" ? "titleOwner" : "titleSeller",
+    leadKey: audience === "owner_admin" ? "leadOwner" : "leadSeller",
+    emptyKey: "empty",
+    recommendations,
+  };
+}

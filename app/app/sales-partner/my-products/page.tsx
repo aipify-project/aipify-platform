@@ -2,8 +2,12 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { SalesPartnerSellerSalesProductsPanel } from "@/components/app/sales-partner-commercial";
+import {
+  SalesPartnerGrowWithAipifyPanel,
+  SalesPartnerSellerSalesProductsPanel,
+} from "@/components/app/sales-partner-commercial";
 import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { buildGrowWithAipifyModel } from "@/lib/sales-partner-commercial-product/grow-with-aipify";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -26,10 +30,11 @@ export default async function SalesPartnerMyProductsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
   const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
+  const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
 
   return (
     <div className={AppLayoutClasses.pageWidth}>
-      <div className="px-4 sm:px-6 lg:px-8 py-6">
+      <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-6">
         <Suspense
           fallback={
             <div className="flex min-h-[320px] items-center justify-center">
@@ -45,6 +50,7 @@ export default async function SalesPartnerMyProductsPage() {
             products={[]}
           />
         </Suspense>
+        <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
       </div>
     </div>
   );
