@@ -30,6 +30,16 @@ C) Knowledge handoff → A2
   lib/aipify-connect/knowledge-source-handoff.ts
   Provenance, tenant scope, deletion, SSRF, untrusted content, retrieval disarmed
 
+D) A4 Website / Page Studio embed interoperability
+  lib/appointment-booking-engine/v2/website-embed-handoff.ts
+  Relative bookingPath only; pricesEmbedded=false; liveEmbedArmed=false
+  Validates A4 booking pageKind + schema + ProductOfAipify footer
+
+E) A3 communication handoff + calendar projection
+  lib/appointment-booking-engine/v2/a3-communication-handoff.ts
+  lib/appointment-booking-engine/v2/calendar-projection.ts
+  outboundSendArmed=false; no duplicate calendar store
+
 SQL CANDIDATE (PREPARED_ONLY — NOT APPLIED)
   Forward: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
   Rollback: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
@@ -39,14 +49,14 @@ SQL CANDIDATE (PREPARED_ONLY — NOT APPLIED)
 TESTS
   npx tsx --test lib/appointment-booking-engine/v2/operational-foundation-v2.test.ts
                  lib/aipify-connect/operational-foundation-v2.test.ts
-  Result: 5 pass / 0 fail
+  Result: 8 pass / 0 fail (after A3/A4 interop)
 
 ================================================================================
 STATUS GATES (report separately)
 ================================================================================
-CODE_COMPLETE: true (this package)
-MERGED: pending PR
-DEPLOYMENT: pending green checks + merge
+CODE_COMPLETE: true
+MERGED: #980 (core) · A3/A4 interop follow-up PR
+DEPLOYMENT: Preview SUCCESS at #980 · interop pending
 RUNTIME_EVIDENCE: false
 SQL_APPLIED: false
 STRIPE_CHANGED: false

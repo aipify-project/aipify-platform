@@ -2,41 +2,40 @@ AIPIFY CORE — OPERATIONAL FOUNDATION V2 | AGENT 5 CONSOLIDATED DELIVERY
 2026-12-15 | Aipify Group AS
 
 LANE: Booking / Calendar / Connect (NOT Platform Control Center)
-BASELINE: origin/main @ start of worktree
-BRANCH: agent/operational-foundation-v2-booking-connect-20261215
+CORE PACKAGE: PR #980 · merge 9530b1cba
+A4/A3 INTEROP DELTA: (this follow-up PR)
 
 ================================================================================
 ACCEPTANCE
 ================================================================================
-[x] Booking Engine lifecycle + availability + DST helpers
-[x] Atomic overlap / capacity protection (fixture boundary) + fail-closed without durable SQL
-[x] Connect PKG-2 Shopify/Woo pipeline reusing CIC/#972 contracts
-[x] A1 booking payment interface integrated (no Stripe writes)
-[x] A2 master registry gates + knowledge handoff (preview contribution only)
-[x] A3 reminder/ops intents disarmed
-[x] F2 fixture PASS (fixture_memory) — RUNTIME_EVIDENCE false
-[x] F3 fixture PASS (fixture_contract) — RUNTIME_EVIDENCE false
+[x] Booking Engine lifecycle + availability + DST helpers (#980)
+[x] Atomic overlap / capacity protection + fail-closed without durable SQL (#980)
+[x] Connect PKG-2 Shopify/Woo pipeline reusing CIC (#980)
+[x] A1 booking payment interface (#980)
+[x] A2 master registry gates + knowledge handoff (#980)
+[x] A3 communication / ops / reminder handoff (typed, disarmed)
+[x] A4 Website/Page Studio booking embed interoperability (link-only, disarmed)
+[x] Calendar projection onto calendar-management (no duplicate store)
+[x] F2 / F3 fixtures PASS — RUNTIME_EVIDENCE false
 [x] SQL candidate prepared, not applied
-[x] No PCC / inventory UI changes
-[x] No V3, no polling loops, robots off, Wix billing untouched
+[x] No PCC / PKG-M0 redo / V3
+[x] No SQL/Stripe/robot/outbound activation
 
 ================================================================================
-SQL CANDIDATE (owner YES required to apply)
+SQL CANDIDATE (owner YES required to apply) — unchanged from #980
 ================================================================================
 Forward SHA256:
   06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
-  supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
 Rollback SHA256:
   ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
-  supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
 SQL_APPLIED=false
 
 ================================================================================
 STATUS
 ================================================================================
-CODE_COMPLETE: true
-MERGED: (fill after PR)
-DEPLOYMENT: (fill after green merge deploy)
+CODE_COMPLETE: true (core #980 + A3/A4 interop delta)
+MERGED: #980 yes · interop PR pending
+DEPLOYMENT: Preview green at #980 merge · interop pending checks
 RUNTIME_EVIDENCE: false
 
 HANDOFF: docs/architecture/AIPIFY_AGENT_5_OPERATIONAL_FOUNDATION_V2_HANDOFF.text
