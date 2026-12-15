@@ -58,6 +58,7 @@ export type AppNavId =
   | "customerSuccessEngine"
   | "customerSuccessAdoptionCenter"
   | "appointmentBookingEngine"
+  | "aipifyRentalEngine"
   | "clientRelationshipEngine"
   | "timeAttendance"
   | "compensation"
@@ -702,6 +703,11 @@ export const APP_NAV: AppNavItem[] = [
     id: "appointmentBookingEngine",
     href: "/app/appointments",
     labelKey: "navigation.nav.appointmentBookingEngine",
+  },
+  {
+    id: "aipifyRentalEngine",
+    href: "/app/rental",
+    labelKey: "navigation.nav.aipifyRentalEngine",
   },
   {
     id: "clientRelationshipEngine",
@@ -2633,6 +2639,7 @@ export function getAppActiveNavId(pathname: string): AppNavId {
   if (pathname.startsWith("/app/customer-success-engine")) return "customerSuccessEngine";
   if (pathname.startsWith("/app/customer-success")) return "customerSuccessAdoptionCenter";
   if (pathname.startsWith("/app/appointments")) return "appointmentBookingEngine";
+  if (pathname.startsWith("/app/rental")) return "aipifyRentalEngine";
   if (pathname.startsWith("/app/client-relationships")) return "clientRelationshipEngine";
   if (pathname.startsWith("/app/time-attendance")) return "timeAttendance";
   if (pathname.startsWith("/app/compensation")) return "compensation";

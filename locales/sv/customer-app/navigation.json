@@ -541,7 +541,8 @@
     "growthPartnerBusinessPlanning": "Business Planning",
     "quality": "Quality",
     "wisdomEngine": "Wisdom Engine",
-    "aipifyResourceCapacityWorkloadBalanceEngine": "Resource Capacity"
+    "aipifyResourceCapacityWorkloadBalanceEngine": "Resource Capacity",
+    "aipifyRentalEngine": "Aipify Uthyrning"
   },
   "companionPresence": {
     "ariaIndicator": "Aipify companion-närvaro",
@@ -698,7 +699,8 @@
       "auditAccountabilityEngine": "Audit trails and accountability records.",
       "securityHub": "Security settings, transparency, and account protection.",
       "governancePolicyEngine": "Governance policies, permissions, and controls.",
-      "signInVerification": "Set up sign-in verification and security requirements."
+      "signInVerification": "Set up sign-in verification and security requirements.",
+      "aipifyRentalEngine": "Uthyrningstillgångar, reservationer, överlämning och kapacitet — oberoende av Booking."
     }
   }
 }

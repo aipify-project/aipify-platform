@@ -10,6 +10,12 @@
     "companionFollowUpEngine": "Follow-Ups",
     "companionRelationshipIntelligenceEngine": "Relationship Intelligence",
     "companionExecutiveLayer": "Executive Companion",
-    "companionActionApprovalEngine": "Companion Action Center"
+    "companionActionApprovalEngine": "Companion Action Center",
+    "aipifyRentalEngine": "Aipify Alquiler"
+  },
+  "navGroups": {
+    "searchDescriptions": {
+      "aipifyRentalEngine": "Activos de alquiler, reservas, entrega y capacidad — independiente de Booking."
+    }
   }
 }
