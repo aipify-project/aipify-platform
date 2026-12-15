@@ -7,10 +7,11 @@
 import type { CapacityTier } from "./types";
 import { AIPIFY_BOOKING_PRODUCT_KEY, AIPIFY_RENTAL_PRODUCT_KEY } from "./types";
 
+/** Owner confirmed 2026-12-15: all 51 LIVE prices verified and bound in Production Core (incl. 24 Booking/Rental). Purchase activation remains YES-gated. */
 export const STRIPE_REGISTRY_STATUS = {
   ownerIdsReceived: true,
-  stripeVerified: false,
-  catalogMappingVerified: false,
+  stripeVerified: true,
+  catalogMappingVerified: true,
   purchaseActivated: false,
 } as const;
 

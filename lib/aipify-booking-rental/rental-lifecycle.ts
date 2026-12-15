@@ -164,7 +164,7 @@ export function applyRentalTransition(
   }
 
   let nextStatus: RentalLifecycleStatus = reservation.status;
-  let event = transition.type;
+  let event: string = transition.type;
   let maintenanceBlock = reservation.maintenanceBlock;
 
   switch (transition.type) {

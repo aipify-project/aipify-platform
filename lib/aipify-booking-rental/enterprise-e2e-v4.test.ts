@@ -180,7 +180,7 @@ describe("Aipify Booking/Rental Enterprise E2E V4", () => {
     assert.equal(reservation.status, "completed");
   });
 
-  it("maps A1 price handoff without claiming Stripe verified", () => {
+  it("maps A1 price handoff with verified Stripe registry (purchase still gated)", () => {
     const row = RENTAL_STRIPE_LIVE_REGISTRY[0];
     const result = mapPriceToEntitlement({
       tenantId: "ten_1",
@@ -191,13 +191,14 @@ describe("Aipify Booking/Rental Enterprise E2E V4", () => {
     });
     assert.equal(result.ok, true);
     if (result.ok) {
-      assert.equal(result.stripeVerified, false);
+      assert.equal(result.stripeVerified, true);
       assert.equal(result.purchaseActivated, false);
       assert.equal(result.entitlement.maxObjects, 5);
     }
     const handoff = buildAgent1CatalogHandoff();
     assert.equal(handoff.products.length, 2);
-    assert.equal(handoff.stripeRegistryStatus.stripeVerified, false);
+    assert.equal(handoff.stripeRegistryStatus.stripeVerified, true);
+    assert.equal(handoff.stripeRegistryStatus.purchaseActivated, false);
   });
 
   it("gates Page Studio mount on entitlement", () => {

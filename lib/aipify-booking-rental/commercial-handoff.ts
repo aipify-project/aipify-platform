@@ -32,7 +32,7 @@ export type EntitlementHandoffResult =
       ok: true;
       entitlement: ProductEntitlementState;
       registryRow: StripePriceRegistryRow;
-      stripeVerified: false;
+      stripeVerified: true;
       purchaseActivated: false;
       catalogMappingVerified: boolean;
     }
@@ -87,7 +87,7 @@ export function mapPriceToEntitlement(
     ok: true,
     entitlement,
     registryRow: row,
-    stripeVerified: false,
+    stripeVerified: STRIPE_REGISTRY_STATUS.stripeVerified,
     purchaseActivated: false,
     catalogMappingVerified: STRIPE_REGISTRY_STATUS.catalogMappingVerified,
   };
