@@ -24,6 +24,10 @@ npx tsx lib/marketing/kompis-web-sales/free-registration-routing.test.ts → ok
 OUT OF SCOPE (unchanged)
 SQL apply · Stripe LIVE keys · paid checkout open · Finance RLS · passwordless auth implementation (Agent 2)
 
+PR
+https://github.com/aipify-project/aipify-platform/pull/983
+Commit: 779e39214
+
 STATUS
 Ordinary code merge when required checks green → Production LIVE.
 END.
