@@ -105,8 +105,4 @@ export {
   type KnowledgeHandoffResult,
 } from "./knowledge-source-handoff";
 
-export {
-  F3_FIXTURE_ID,
-  runF3ConnectBoundaryFixture,
-  type F3FixtureReport,
-} from "./f3-fixture";
+/** F3 fixture: import from `@/lib/aipify-connect/f3-fixture` (not barrel) to avoid cycles. */

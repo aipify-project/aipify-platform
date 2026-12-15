@@ -5,7 +5,7 @@
  */
 
 import { createHmac } from "node:crypto";
-import { buildCicWebhookConnectionRecord } from "@/lib/commerce-integration-center/master-registry-bridge";
+import type { CicConnectionRecord } from "@/lib/commerce-integration-center/connection-model";
 import { createInitialConnectSyncCheckpoint } from "./sync-checkpoint";
 import { buildApprovedKnowledgeSourceHandoff } from "./knowledge-source-handoff";
 import {
@@ -19,6 +19,30 @@ import {
   verifyProviderWebhookSignature,
 } from "./pkg2-shopify-woo";
 import { CONNECT_ROBOTS_ACTIVATED } from "./types";
+
+/** Local fixture connection — avoid importing master-registry-bridge (circular with connect barrel). */
+function buildFixtureShopifyConnection(nowIso: string): CicConnectionRecord {
+  return {
+    id: "conn_shop_1",
+    tenantId: "tenant_fixture_connect_a",
+    programId: "tenant_commercial",
+    providerId: "shopify",
+    externalAccountId: "shop-fixture.myshopify.com",
+    externalAccountLabel: "shop-fixture.myshopify.com",
+    domain: null,
+    environment: "live",
+    status: "connected",
+    credentialRef: "vault_ref_fixture",
+    scopes: [],
+    verifiedAt: nowIso,
+    lastSuccessAt: null,
+    nextSyncAt: null,
+    errorClass: null,
+    syncCursor: null,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+}
 
 export const F3_FIXTURE_ID = "agent5.f3.connect_boundary.v1" as const;
 
@@ -39,15 +63,7 @@ export function runF3ConnectBoundaryFixture(): F3FixtureReport {
   steps.robots_off = meta.robotsActivated === false && CONNECT_ROBOTS_ACTIVATED === false;
   steps.durable_unverified = meta.durablePersistenceVerified === false;
 
-  const connection = buildCicWebhookConnectionRecord({
-    connectionId: "conn_shop_1",
-    tenantId: "tenant_fixture_connect_a",
-    programId: "tenant_commercial",
-    providerId: "shopify",
-    externalAccountId: "shop-fixture.myshopify.com",
-    nowIso: "2026-03-16T12:00:00.000Z",
-  });
-  connection.credentialRef = "vault_ref_fixture";
+  const connection = buildFixtureShopifyConnection("2026-03-16T12:00:00.000Z");
 
   const tenant = resolveTenantFromConnection({
     connection,

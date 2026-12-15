@@ -4,11 +4,8 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  CONNECT_PKG2_CONTRACT_VERSION,
-  CONNECT_ROBOTS_ACTIVATED,
-  runF3ConnectBoundaryFixture,
-} from "./index";
+import { CONNECT_PKG2_CONTRACT_VERSION, CONNECT_ROBOTS_ACTIVATED } from "./index";
+import { runF3ConnectBoundaryFixture } from "./f3-fixture";
 
 test("Connect PKG-2 meta keeps robots off", () => {
   assert.equal(CONNECT_PKG2_CONTRACT_VERSION, "2.0.0");
