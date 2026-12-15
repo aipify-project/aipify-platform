@@ -25,7 +25,7 @@ type Props = {
   mainClassName?: string;
   /**
    * Mount the shared homepage-style final promo before the footer.
-   * Leave false when the page already renders its own final CTA (home, growth-partners).
+   * Leave false when the page already renders its own final CTA (home, sales-partner landing).
    */
   showFinalPromo?: boolean;
   finalPromoAnalyticsPrefix?: string;

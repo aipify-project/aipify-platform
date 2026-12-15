@@ -92,9 +92,9 @@
   "form.successContact": "¿Preguntas? Use Contactar con soporte — Aipify responde con pasos claros.",
   "form.successPortalCta": "Continuar al espacio de trabajo de Growth Partner",
   "form.errorExistingAccount": "Ya existe una cuenta con este correo electrónico. Inicie sesión con su contraseña para continuar con esta solicitud.",
-  "form.errorEmailConfirmRequired": "Confirme su correo electrónico desde el mensaje que enviamos y luego inicie sesión para finalizar su solicitud de Growth Partner.",
+  "form.errorEmailConfirmRequired": "Confirme el correo del mensaje que le enviamos y, a continuación, inicie sesión para finalizar su solicitud de vendedor.",
   "form.errorSignInRequired": "Inicie sesión con su cuenta de Aipify para enviar esta solicitud.",
-  "form.signedInHint": "Ha iniciado sesión. Asociaremos esta solicitud de Growth Partner a su cuenta de Aipify existente — no se creará ninguna cuenta duplicada.",
+  "form.signedInHint": "¡Bienvenido de nuevo! Su solicitud de vendedor se vinculará a su cuenta de Aipify existente. No necesita crear una cuenta nueva.",
   "form.passwordStrength.weak": "Contraseña débil",
   "form.passwordStrength.fair": "Contraseña aceptable",
   "form.passwordStrength.good": "Contraseña buena",
@@ -277,5 +277,6 @@
   "partnerAdvisor.services[1]": "Orientación sobre la solicitud",
   "partnerAdvisor.services[2]": "Proceso de Academy y certificación",
   "partnerAdvisor.services[3]": "Orientación sobre los productos aprobados del catálogo",
-  "footerNote": "Aipify Group AS · Bergen, Noruega"
+  "footerNote": "Aipify Group AS · Bergen, Noruega",
+  "form.signedOutHint": "¿Ya tiene una cuenta de Aipify? Inicie sesión para vincular su solicitud de vendedor a su cuenta existente."
 }

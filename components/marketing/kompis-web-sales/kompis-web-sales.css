@@ -12,6 +12,7 @@
   --sales-stroke: #e7e8f7;
   --sales-radius-card: 20px;
   --sales-radius-control: 12px;
+  --sales-control-height: 48px;
   --sales-shadow-card: 0 14px 44px rgba(80, 69, 160, 0.09);
   --sales-content-max: 1280px;
   color: var(--sales-ink);
@@ -20,8 +21,15 @@
     radial-gradient(760px 460px at 10% 16%, rgba(87, 92, 245, 0.14), transparent 55%),
     radial-gradient(640px 320px at 50% 100%, rgba(106, 124, 255, 0.08), transparent 60%),
     linear-gradient(150deg, #f9faff 0%, #eef0ff 42%, #fafaff 100%);
-  min-height: 100%;
+  /* Cover full viewport so global warm canvas (#F7F6F3) never peeks as beige bands. */
+  min-height: 100vh;
+  min-height: 100dvh;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* When public sales chrome is mounted, keep the document surface in the lilac family. */
+body:has(.kompis-web-sales) {
+  background: var(--sales-bg-lilac, #f0efff);
 }
 
 .kompis-web-sales *,
@@ -402,12 +410,27 @@ a.kompis-web-sales-cta-quiet:hover {
 
 .kompis-web-sales-field input,
 .kompis-web-sales-field select {
-  min-height: 48px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sales-control-height);
+  min-height: var(--sales-control-height);
   border: 1px solid var(--sales-stroke);
-  border-radius: 12px;
+  border-radius: var(--sales-radius-control);
   padding: 0 14px;
   font: inherit;
-  background: #fff;
+  line-height: 1.25;
+  color: var(--sales-ink);
+  background-color: #fff;
+}
+
+.kompis-web-sales-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737B9A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
 }
 
 .kompis-web-sales-field input:focus-visible,

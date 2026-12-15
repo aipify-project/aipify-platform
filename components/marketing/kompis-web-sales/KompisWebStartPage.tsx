@@ -25,6 +25,7 @@ import { createClient } from "@/lib/supabase/client";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import {
   isKompisWebPublicPlanId,
+  kompisWebFreeRegistrationHref,
   readKompisWebSelectedPlan,
   resolveKompisWebStartPlan,
   writeKompisWebSelectedPlan,
@@ -38,6 +39,7 @@ import {
   isSalesPartnerPublicPlanKey,
   type SalesPartnerPublicPlanKey,
 } from "@/lib/unified-checkout/public-sales-partner-start-model";
+import KompisWebSalesFinalPromo from "./KompisWebSalesFinalPromo";
 import "./kompis-web-sales.css";
 
 const BRAND_MARK = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
@@ -438,6 +440,15 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
           </div>
         ) : null}
       </main>
+
+      {step === "collect" ? (
+        <KompisWebSalesFinalPromo
+          labels={labels.finalCta}
+          primaryHref={kompisWebFreeRegistrationHref(labels.hrefs.start)}
+          secondaryHref={labels.hrefs.contact}
+          analyticsPrefix="start_final"
+        />
+      ) : null}
     </div>
   );
 }
