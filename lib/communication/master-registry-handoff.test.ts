@@ -10,7 +10,7 @@ import {
 } from "./master-registry-handoff";
 
 assert.equal(AGENT3_MASTER_REGISTRY_HANDOFF_VERSION, "1.0.0");
-assert.equal(MASTER_REGISTRY_CONTRACT_VERSION, "1.0.0");
+assert.equal(MASTER_REGISTRY_CONTRACT_VERSION, "1.1.0");
 assert.equal(assertAgent3MasterRegistryContract().ok, true);
 
 const desc = getCommunicationOpsDescriptor();
