@@ -1,0 +1,33 @@
+AIPIFY CONNECT CORE CONTRACTS V1 — YES PACK (SQL PREPARED ONLY)
+Owner: Aipify Group AS
+Status: PREPARED — awaiting explicit owner apply YES
+Date: 2026-12-15
+
+This pack documents additive durable storage candidates for Connect PKG-1.
+Ordinary TypeScript contracts may merge without this YES.
+SQL must NOT be applied until owner YES cites exact paths + SHA256 below.
+
+CANDIDATES
+1) docs/platform/sql-candidates/aipify_connect_core_contracts_v1.sql
+   SHA256: 6e43c1575c6bfea854a3ae8d1a64d286cbc0b532f1eeacf8b754272d0298d875
+2) docs/platform/sql-candidates/aipify_connect_core_contracts_v1_rollback.sql
+   SHA256: e923a630f2f73c609ed81843741efafade063ee0f6578c69618905665ee072b7
+
+SCOPE
+- connect_event_dedupe
+- connect_sync_checkpoints
+- connect_jobs (capability-tagged queue; not activated by DDL)
+- RLS enabled; revoke all from public/anon/authenticated
+- No RPCs in this candidate (future package)
+- No companion_queue mutation
+- No vault / Stripe / auth changes
+
+ROLLBACK
+Nondestructive drop of the three tables via rollback candidate.
+
+APPLY REQUIREMENTS
+1. Owner YES naming both files + full SHA256
+2. Separate Staging YES before Production
+3. Keep CONNECT_ROBOTS_ACTIVATED=false and CONNECT_DURABLE_PERSISTENCE_VERIFIED=false until apply + RPC evidence
+
+GitHub commit SHA and direct links: fill after push of this pack.

@@ -1,0 +1,438 @@
+AIPIFY_CORE_CONNECT_MAPPING_AND_ROBOT_ARCHITECTURE_V1 — RESULT
+Owner: Aipify Group AS
+Status: MAPPING COMPLETE (read-only)
+Date: 2026-12-15
+CODE_CHANGED=false
+SQL_APPLIED=false
+PROTECTED_WRITES=false
+LIVE_CHANGED=false
+
+================================================================================
+0. START GATE / REPOSITORY IDENTITY
+================================================================================
+
+Repository:     https://github.com/aipify-project/aipify-platform.git
+Canonical name: aipify-project/aipify-platform
+Mapping basis:  origin/main HEAD = be3cc00ace6e43a97602a933b845be59e5ef85b0
+Local agent branch (unrelated seller work, not mutated for this brief):
+  agent/seller-app-nav-profile-completion-20261215 @ 5810f3f2a925b78cd02e7c0a3d561a4befa140fb
+
+Identity: CONFIRMED — Aipify Core / platform monorepo.
+Scope: Read-only mapping and architecture planning only.
+No implementation, SQL, Stripe, deploy, credentials, or robot activation performed.
+
+================================================================================
+A. CURRENT-STATE INVENTORY (evidence-backed)
+================================================================================
+
+A1. Integration registry / connection lifecycle (APP + Core)
+-----------------------------------------------------------
+EXISTING — Platform → Core → APP Integration Secret Stream
+
+Paths:
+  lib/app-portal/integrations/
+    canonical-status.ts          — one status contract (rotation_required, verified, active, …)
+    credential-crypto.ts         — Core-owned encrypt/decrypt lifecycle helpers
+    customer-catalog-visibility.ts — hides stripe, canva from “available to connect”
+    onboarding/enums.ts          — onboarding modes, install states, readiness levels
+    onboarding/state-machine.ts  — installation state machine
+    provider-contract/           — provider contract parse/interpolate
+    labels.ts, parse.ts, types.ts, rotation-recovery.ts, hub-actions.ts
+  app/api/app-portal/integrations/
+    save/  test/  activate/  deactivate/  remove/  installation/
+    [providerKey]/  canva/oauth/  microsoft365/oauth/
+  Rule: .cursor/rules/platform-core-app-integration-secret-stream.mdc
+
+Core tables/RPCs (documented in rule; not re-queried LIVE this pass):
+  app_portal_integration_connections
+  app_portal_integration_credential_vault
+  save_app_portal_integration_connection
+  get_app_portal_integration_test_material
+  record_app_portal_integration_test_result
+  activate_app_portal_integration_connection
+
+Evidence class: CODE + CONTRACT (tests present on catalog visibility, canonical status,
+rotation recovery, onboarding state machine). LIVE connection inventory: UNKNOWN this pass
+(no Production/tenant query).
+
+A2. Commerce Integration Center (CIC) — Connect commerce surface
+----------------------------------------------------------------
+EXISTING (Phase A registry + Phase B Shopify/Woo adapters)
+
+Paths:
+  lib/commerce-integration-center/
+    types.ts / registry.ts / canonical.ts / wizard.ts
+    connection-model.ts / status.ts / adapter-status.ts
+    event-inbox.ts / operational-events.ts / operational-register.ts
+    import-model.ts / publish-gate.ts / payment-handoff.ts
+    vault-live-credentials.ts / live-oauth-vault-gate.ts
+    authorize-prep.ts / run-live-catalog.ts
+    dual-source-reconcile.ts / commission-snapshot.ts
+    attribution-policy.ts
+    shopify-oauth*.ts / shopify-hmac.ts / shopify-privacy-minimize.ts
+    shopify-compliance-durable.ts / shopify-billing-core-contract.ts
+    woocommerce-webhook*.ts (tests)
+    adapters/
+      shopify.ts + shopify-live.ts + shopify-api.ts + shopify-scopes.ts
+      woocommerce.ts + woocommerce-live.ts + woocommerce-api.ts
+      pending.ts — explicit pending stubs for remaining CIC_PROVIDER_IDS
+      live-credentials.ts / index.ts / types.ts
+
+CIC_PROVIDER_IDS (types.ts):
+  shopify, woocommerce, bigcommerce, magento, wix, squarespace,
+  stripe, paypal, vipps_mobilepay, klarna, square, mollie,
+  wordpress, api_webhooks, universal_tracking
+
+Live vertical adapters (code present): shopify, woocommerce
+Pending adapters (throw / not authorized): all others in pending.ts
+
+Wizard Phase B providers: shopify, woocommerce only (wizard.ts)
+Registry: all stores phaseAStatus "available" with verified: [] capabilities;
+  payment providers phaseAStatus "unavailable" / advanced_dormant.
+
+Evidence class: CODE + UNIT TESTS. Sandbox/LIVE verified capabilities: NOT claimed
+(registry verified arrays empty; live paths require vault-bound credentials + owner YES gates).
+
+A3. Install Engine / embed / discovery
+-------------------------------------
+EXISTING
+
+Paths:
+  lib/install/platforms.ts — detect shopify / wordpress / woocommerce
+  lib/install/discovery.ts — environment discovery + skill recommendations
+  lib/install/ + lib/install-discovery/ + lib/business-discovery/
+  app/api/install/:
+    begin, connect, detect-platform, discover, select-platform,
+    heartbeat, health-check, verify, version, metric-event,
+    skill-health, escalate, validate-discovery, start, status, …
+
+Evidence class: CODE (Install Engine phases). Platform detection does not include
+Wix/BigCommerce/Squarespace hints today (platforms.ts).
+
+A4. Website Kompis / knowledge / public chain
+---------------------------------------------
+EXISTING — substantial; public visitor chain FROZEN
+
+Paths:
+  docs/integrations/website-kompis-public-chain-frozen-contract.md
+  docs/integrations/website-kompis-public-chain-frozen-manifest.json
+  lib/website-kompis-connection/
+  lib/website-kompis-faq/
+  lib/website-kompis-knowledge/
+  lib/website-kompis-appearance/
+  lib/website-kompis-feedback/
+  lib/website-kompis-plans/
+  lib/website-kompis-site-context/
+  lib/website-cms/ + lib/customer-website-runtime/
+  lib/kompis-bedrift/ (tenant business companion dimensions)
+  lib/business-dna-engine/ (BDE knowledge / support procedures)
+  lib/website-kompis-knowledge/source-inventory.ts
+
+Ownership:
+  Public chain: frozen Core contract — do not mutate without named owner approval.
+  Knowledge/FAQ: APP operator surfaces + Core RPCs; tenant-scoped.
+  BDE: approved sources only; Knowledge Approval Center.
+
+Evidence class: CODE + FROZEN CONTRACT. Ingest/crawler “robots” as separate workers: MISSING
+as dedicated Connect services (see matrix). Knowledge freshness automation: PARTIAL
+(operator import/publish flows exist; continuous crawl workers not found).
+
+A5. Product / billing / entitlements / Stripe boundary
+------------------------------------------------------
+EXISTING (Aipify Stripe remains payment engine)
+
+Paths:
+  lib/unified-billing-engine/
+  lib/billing/ / lib/billing-experience/ / lib/commercial-billing-sales/
+  lib/payment-providers/ / lib/payment-provider-health/ / lib/payment-operations/
+  lib/service-payments-engine/
+  lib/business-pack-activation-gate/
+  lib/commerce-integration-center/shopify-billing-core-contract.ts
+  lib/app-portal/integrations/customer-catalog-visibility.ts
+    — stripe + canva hidden from customer “available to connect” catalog
+
+Activation gate (preserve): payment → entitlement → schema/RPC → permissions →
+  read-only validation → smoke → menu. No bypass designed in this mapping.
+
+Evidence class: CODE. Wix Custom Billing case: no written evidence in repo (see §D).
+
+A6. Tracking / attribution / commission
+---------------------------------------
+PARTIAL
+
+Paths:
+  lib/aipify-product-attribution/   — click contracts, coverage, email track tests
+  lib/growth-partner-attribution/  — partner attribution server/events
+  lib/impact/                      — anonymised impact metrics
+  lib/commerce-integration-center/attribution-policy.ts
+  lib/commerce-integration-center/commission-snapshot.ts
+  CIC provider id universal_tracking — registry available, adapter PENDING
+
+Evidence class: CODE + TESTS for product/partner attribution pieces.
+  Consent-aware universal site tracking as Connect capability: PARTIAL/PENDING adapter.
+  Cross-event dedupe exists in several domains (operational monitoring, pilot, seller messages)
+  but not yet a single Connect event envelope with shared dedupe keys across all providers.
+
+A7. Queues / workers / schedulers
+---------------------------------
+PARTIAL / NARROW
+
+vercel.json crons (only two found):
+  /api/cron/companion-queue-worker          (* * * * *)
+  /api/cron/platform-finance-mrr-arr-snapshot (20 1 * * *)
+
+No dedicated Connect discovery/sync/knowledge/billing-robot cron paths found.
+Companion queue worker is not a Connect platform sync robot.
+
+Evidence class: CONFIG. Additional pg_cron / queue tables: UNKNOWN this pass
+(no SQL inventory query executed — out of write-safe read scope preference; mark UNKNOWN).
+
+A8. Microsoft 365 / Canva
+-------------------------
+PARTIAL (OAuth routes present; catalog policy hides Canva until real contract)
+
+  app/api/app-portal/integrations/microsoft365/oauth/
+  app/api/app-portal/integrations/canva/oauth/
+  Canva: hidden from customer catalog (customer-catalog-visibility.ts)
+
+================================================================================
+B. ROBOT CAPABILITY MATRIX
+================================================================================
+
+Capability labels only — NOT approved as seven separate services or new robot names.
+Prefer shared jobs on existing infrastructure over new daemons.
+
+| Capability      | Status    | Evidence / reuse                                         | Gap |
+|-----------------|-----------|----------------------------------------------------------|-----|
+| Discovery       | PARTIAL   | lib/install/discovery.ts, detect-platform, business-discovery; Website Kompis site context | No authorized continuous website/catalog crawl; no Wix/BC/SS discovery hints; robots.txt/SSRF policy not centralized for Connect |
+| Knowledge       | PARTIAL   | website-kompis-faq/knowledge, BDE, operator import/publish | No Connect-owned continuous ingest/freshness/provenance robot; public chain frozen — extend carefully |
+| Synchronization | PARTIAL   | CIC shopify/woo live catalog + event-inbox contracts; dual-source-reconcile | Incremental sync/checkpoints/delete/retry not generalized beyond Phase B providers |
+| Integration     | EXISTING  | Secret stream + CIC wizard/connection-model + onboarding state machine | Extend adapters; do not fork secret lifecycle |
+| Tracking        | PARTIAL   | aipify-product-attribution, growth-partner-attribution, impact, attribution-policy | universal_tracking adapter pending; consent/dedupe envelope incomplete |
+| Health          | PARTIAL   | install heartbeat/health-check; CIC health() on adapters; payment-provider-health; operational-events | No unified Connect health worker/alerts for all providers |
+| Billing         | PARTIAL   | unified-billing-engine; shopify-billing-core-contract; finance MRR cron (read snapshot) | No Connect billing-reconcile robot; must stay read-only / no autonomous financial writes; Wix billing PENDING |
+
+Overlap / shared jobs (recommended reuse):
+  - Credential vault + test/activate RPCs (Integration)
+  - event-inbox + operational-events (Integration + Sync + Health)
+  - companion-queue-worker pattern (queue ownership) — extend carefully, do not spawn 7 workers
+  - attribution-policy + product attribution (Tracking)
+  - Website Kompis FAQ/knowledge pipelines (Knowledge) — do not duplicate
+
+Trigger types (target): webhook (HMAC), OAuth callback, install heartbeat, scheduled reconcile,
+  operator-initiated sync, entitlement change (read-only billing check).
+
+Failure modes (observed/designed):
+  rotation_required, connection_test_failed, invalid_webhook, needs_attention,
+  pending adapters throw *_not_authorized, compliance redact gates (Shopify).
+
+================================================================================
+C. TARGET ARCHITECTURE (design-only)
+================================================================================
+
+C1. One Aipify Connect engine in Core
+-------------------------------------
+Layer ownership:
+  SUPER ADMIN     — governance only
+  PLATFORM        — provider registry governance, operational visibility, entitlement delivery
+  APP             — connection UX, plan/entitlements consumption, sync status/errors
+  EMPLOYEES       — role-scoped use inside APP
+  PARTNERS        — sibling to APP; attribution only (no customer ownership)
+
+UnoNight / any pilot = ordinary APP tenant. No privileged Core bypass.
+
+C2. Canonical shared contracts (reuse first)
+--------------------------------------------
+Reuse:
+  CicProviderId + CIC registry capability declarations
+  Core provider installation states (onboarding/enums.ts)
+  canonical-status.ts connection status
+  vault credential references (never plaintext after save)
+  CIC event-inbox / operational-events envelopes
+  Install Engine installation_id + company/tenant binding
+  Secret stream activation gate
+
+Design-only additions (schema proposals — NOT to implement from this brief):
+  connect_sync_checkpoint (tenant_id, provider_key, resource, cursor, updated_at)
+  connect_source_identifier (provider_key, external_id, tenant_id, resource_type)
+  connect_event_dedupe_key UNIQUE(tenant_id, provider_key, provider_event_id)
+  Optional shared job table extending companion queue — single worker family, capability tags
+
+C3. Flows
+---------
+Discovery → normalize → authorized ingestion → knowledge retrieval
+  Public discovery ≠ private tenant data. Respect auth, robots where applicable, SSRF,
+  prompt-injection from imported content, retention/deletion.
+
+External events → validate (HMAC/signature) → idempotent process → authorized consumers
+  Webhook replay protection + dedupe keys required before live inbox for new providers.
+
+Installation lifecycle:
+  not_started → credential_required → credential_stored → connection_test_required →
+  verified → activation_required → active → (degraded|suspended|revoke_required|removed)
+
+Reconnect / revocation / uninstall:
+  revoke external access; supersede vault rows; never hard-delete audit;
+  retained data handling per Trust Architecture (metadata-first).
+
+Activation gate (unchanged):
+  payment → entitlement → schema/RPC → permissions → read-only validation → smoke → menu.
+
+C4. Queue / reliability
+-----------------------
+Prefer: extend existing companion queue / cron patterns with capability tags
+  rather than seven robot services.
+Required behaviors: retry/backoff, dedupe, rate limits, dead-letter, observability,
+  cancellation, backfill, recovery.
+Billing jobs: read-only discrepancy detection only — no autonomous financial writes.
+
+C5. Security
+------------
+Tenant isolation; least privilege; SSRF blocks on fetchers; webhook signature + replay;
+credential vault only; no secret logging; imported content treated as untrusted for LLM prompts.
+
+================================================================================
+D. PLATFORM READINESS MATRIX
+================================================================================
+
+Legend: TECH = technical code readiness; EXT = external approvals; BILL = billing boundary
+
+| Platform              | TECH        | Caps (declared)              | Auth/install           | Events/data              | EXT approval        | BILL boundary                         | Next deliverable |
+|-----------------------|-------------|------------------------------|------------------------|--------------------------|---------------------|---------------------------------------|------------------|
+| Shopify               | PARTIAL→ADV | products/orders/payments/webhooks (verified []) | OAuth + vault live API | HMAC, compliance durable, privacy minimize | App review UNKNOWN | Aipify Stripe + shopify-billing-core-contract (design) | Harden live OAuth/vault YES gates; verify LIVE caps |
+| WordPress             | PARTIAL     | website/install path         | Install Engine plugin-style | Discovery/heartbeat      | N/A                 | Aipify Stripe                         | Clarify CIC wordpress vs Install Engine ownership |
+| WooCommerce           | PARTIAL→ADV | products/orders (live adapter) | API key / vault      | webhook signature tests  | N/A                 | Aipify Stripe                         | Same as Shopify Phase B completion |
+| Wix (Aipify Connect)  | PENDING     | declared products/orders/payments/webhooks; adapter pending | oauth2 registry | none live                | App review pending (registry note) | Case 3000519850 Custom Billing/Stripe → WIX_BILLING_APPROVAL=PENDING; preserve Aipify Stripe; do not redirect marketplace billing | Adapter design + OAuth app registration AFTER billing clarification |
+| BigCommerce           | PENDING     | declared store caps; adapter pending | oauth2               | none                     | UNKNOWN             | Aipify Stripe                         | Adapter scaffold after Connect contracts sealed |
+| Squarespace           | PENDING     | declared; adapter pending    | oauth2                 | none                     | UNKNOWN             | Aipify Stripe                         | Clarify Commerce API plan/region first |
+| Adobe Commerce (Magento) | PENDING  | declared; adapter pending    | pending clarification  | none                     | UNKNOWN             | Aipify Stripe                         | Edition/hosting auth clarification |
+| Universal API/Webhooks| PENDING     | api_webhooks + universal_tracking registry | hmac_webhook / pending | signing/replay required before live | N/A            | Aipify Stripe                         | Shared event inbox + HMAC + dedupe |
+
+WIX_BILLING_APPROVAL: PENDING
+  - Brief cites case 3000519850 Custom Billing/Stripe clarification.
+  - Repo search for case id / Wix billing evidence: NO MATCHES.
+  - Written external confirmation: NOT FOUND in repository.
+  - Preserve existing Aipify Stripe architecture. Do not implement Wix billing assumptions
+    or redirect customers to another billing system without verified owner permission.
+
+Payment provider IDs in CIC (stripe, paypal, vipps, klarna, square, mollie):
+  phaseA unavailable / dormant — not customer Connect launch path.
+  Stripe remains Aipify payment engine; hidden from customer connector catalog.
+
+================================================================================
+E. GAPS, DEPENDENCIES, ORDERED IMPLEMENTATION PACKAGES
+================================================================================
+
+Dependency graph (high level):
+  Secret stream + CIC contracts (EXISTING)
+       → Connect shared event/sync contracts (design → SQL YES if needed)
+            → Shopify/Woo LIVE verification
+                 → Universal webhooks + tracking envelope
+                      → Wix adapter (blocked on billing approval for billing claims only;
+                         architecture can proceed independently)
+                           → BigCommerce / Squarespace / Magento adapters
+  Knowledge continuous freshness (optional later) → reuse Website Kompis/BDE; never fork public chain
+
+Ordered packages (do NOT auto-start; owner sequences):
+
+PKG-1  Connect Core Contracts Seal (recommended first)
+  Scope: Document + (if needed) additive SQL candidates for sync checkpoints,
+         source identifiers, event dedupe — design already above.
+  Accept: Shared TypeScript contracts aligned with CicProviderId + secret stream status;
+          no new robot processes; tests for envelope/idempotency.
+  Gates: Protected SQL YES if migrations; no Stripe/LIVE writes.
+  Suggested ownership: Core/Platform agent.
+
+PKG-2  Shopify + WooCommerce Connect LIVE Completion
+  Scope: Close Phase B wizard LIVE path; vault OAuth; verified capability evidence;
+         webhook inbox production readiness.
+  Accept: End-to-end authorize→test→import on non-production tenant; HMAC + dedupe tests;
+          registry verified[] only after evidence.
+  Gates: Credential YES; compliance webhook durable YES if Production redact;
+         no false “connected”.
+  Suggested ownership: APP + Core integrations agent.
+
+PKG-3  Universal API / Webhooks + Tracking Envelope
+  Scope: api_webhooks + universal_tracking adapters; consent-aware event envelope;
+         reuse product/partner attribution.
+  Accept: Signed webhook → idempotent process → attribution consumer; consent fail-closed.
+  Gates: No PII in impact tables; privacy review.
+  Suggested ownership: Core + Tracking.
+
+PKG-4  Wix Aipify Connect Adapter (architecture-ready; billing-gated claims)
+  Scope: OAuth adapter + product/order read sync using shared contracts.
+  Accept: Connection lifecycle without claiming Wix Custom Billing; Stripe remains Aipify.
+  Gates: External app registration; WIX_BILLING written evidence before any billing UX/claims.
+  Suggested ownership: Connect platform agent.
+
+PKG-5  Remaining storefront adapters (BigCommerce, Squarespace, Magento)
+  Scope: One adapter package each after PKG-1 contracts stable.
+  Accept: Same wizard steps; pending→live health evidence.
+  Gates: Per-platform external approvals.
+
+PKG-6  Connect Health + Read-only Billing Reconcile (optional later)
+  Scope: Unified health alerts; read-only entitlement discrepancy detection.
+  Accept: Alerts actionable; zero autonomous financial writes.
+  Gates: Finance owner review.
+
+No duplicate jobs: Discovery/Knowledge must reuse Install Engine + Website Kompis/BDE.
+Do not create parallel secret vaults or parallel billing engines.
+
+================================================================================
+F. END-TO-END VALIDATION PLAN
+================================================================================
+
+Existing test evidence (sample — do not re-run campaign):
+  lib/commerce-integration-center/*.test.ts (phase-b, hmac, oauth pending, vault, webhook, …)
+  lib/app-portal/integrations/*.test.ts (canonical status, catalog visibility, rotation, …)
+  website-kompis-* contract tests; frozen public chain manifest
+
+Proposed validation (future packages — not executed here):
+  1. Tenant isolation: connection for tenant A invisible to tenant B
+  2. Installation: detect → connect → credential save → test → activate
+  3. Sync: list products page; checkpoint advance; delete/reconcile
+  4. Knowledge retrieval: ingested authorized source only; no cross-tenant FAQ leak
+  5. Duplicate events: same provider_event_id processed once
+  6. Credential revocation: rotation_required; external token revoke path
+  7. Entitlement boundaries: unlicensed capability blocked; activation gate order
+  8. Recovery: dead-letter replay; backfill from checkpoint
+  9. Wix: no billing claims until WIX_BILLING_APPROVAL=VERIFIED
+
+Distinguish: unit/contract EXISTING vs LIVE Production E2E = largely UNVERIFIED this pass
+(Vercel/gh CLI verification historically blocked; no LIVE Connect probe performed).
+
+================================================================================
+G. OWNER DECISIONS REQUIRED
+================================================================================
+
+1. Confirm PKG-1 (Connect Core Contracts Seal) as first implementation package.
+2. Provide written evidence for Wix case 3000519850 when available
+   → flips WIX_BILLING_APPROVAL to VERIFIED or documents constrained non-billing Connect scope.
+3. Confirm Shopify/Woo LIVE credential & compliance YES sequencing for PKG-2.
+4. Confirm that “robots” remain capability labels on shared workers (recommended)
+   — not seven separately named production services — unless owner explicitly decides otherwise.
+5. Confirm Website Kompis public chain remains frozen; knowledge automation packages
+   must not mutate frozen manifest paths without named approval.
+
+Recommended first implementation package: PKG-1 Connect Core Contracts Seal.
+
+================================================================================
+9. COMPLETION FLAGS
+================================================================================
+
+MAPPING_COMPLETE=true
+ROBOT_INVENTORY_COMPLETE=true
+TARGET_ARCHITECTURE_COMPLETE=true
+PLATFORM_MATRIX_COMPLETE=true
+IMPLEMENTATION_PLAN_READY=true
+WIX_BILLING_APPROVAL=PENDING
+CODE_CHANGED=false
+SQL_APPLIED=false
+PROTECTED_WRITES=false
+LIVE_CHANGED=false
+BLOCKERS=[Wix case 3000519850 written billing clarification not in repo; LIVE Connect capability verification not performed this pass; Shopify/Woo Production vault YES gates remain for PKG-2]
+NEXT_RECOMMENDED_JOB=PKG-1 Connect Core Contracts Seal (shared sync/event/dedupe contracts; no robot activation; SQL YES only if additive migrations required)
+
+Return to owner for sequencing. Do not automatically start implementation packages from this mapping brief.
+
+END OF RESULT.
