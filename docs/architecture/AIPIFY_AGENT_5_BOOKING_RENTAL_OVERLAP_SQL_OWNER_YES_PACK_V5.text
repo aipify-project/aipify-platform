@@ -52,8 +52,8 @@ FORWARD
 Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
 SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
 
-GitHub (tip at push; update to merge SHA after #1000 merges):
-https://github.com/aipify-project/aipify-platform/blob/573788c36644ef08be8f4e55df84c50f7cea7ca8/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+GitHub (feature tip faca04f94; update to merge SHA after #1000 merges):
+https://github.com/aipify-project/aipify-platform/blob/faca04f9445e6e8436b07138913e58a78eb3e821/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
 
 Effects (additive only):
   - CREATE TABLE public.booking_v2_reservations
@@ -72,7 +72,7 @@ Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_
 SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
 
 GitHub:
-https://github.com/aipify-project/aipify-platform/blob/573788c36644ef08be8f4e55df84c50f7cea7ca8/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/faca04f9445e6e8436b07138913e58a78eb3e821/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
 
 Effects (V2 objects only — nondestructive to apt610 / legacy reservation tables):
   - DROP FUNCTION IF EXISTS public.booking_v2_staff_overlap_exists(...)
@@ -85,8 +85,8 @@ VERIFICATION (read-only)
 Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
 SHA256: dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
 
-GitHub (filled after this pack commit is pushed):
-https://github.com/aipify-project/aipify-platform/blob/HEAD/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
+GitHub:
+https://github.com/aipify-project/aipify-platform/blob/faca04f9445e6e8436b07138913e58a78eb3e821/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
 
 Expected verify outcomes:
   1. Table booking_v2_reservations exists; relrowsecurity = true
