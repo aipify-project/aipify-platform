@@ -276,7 +276,7 @@ export function listBookingCalendarEntries(ctx: BookingProductContext) {
     .map((r) => projectReservationToCalendarEvent(r));
 }
 
-export function bookingCapacitySnapshot(ctx: BookingProductContext) {
+export function bookingProductCapacitySnapshot(ctx: BookingProductContext) {
   return {
     used: countActiveObjects(
       ctx.objects,

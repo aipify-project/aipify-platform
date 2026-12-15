@@ -368,7 +368,7 @@ export function listRentalCalendarBlocks(ctx: RentalProductContext) {
     );
 }
 
-export function rentalCapacitySnapshot(ctx: RentalProductContext) {
+export function rentalProductCapacitySnapshot(ctx: RentalProductContext) {
   return {
     used: countActiveObjects(
       ctx.store.assets,
