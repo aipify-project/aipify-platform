@@ -56,9 +56,9 @@ F1 fixture: ok · claimedLive=false · status ends rolled_back
 ================================================================================
 MERGED / DEPLOYMENT / RUNTIME_EVIDENCE
 ================================================================================
-MERGED: (fill after PR merge)
-DEPLOYMENT: (fill after Preview/Production READY — never claim preview LIVE)
-RUNTIME_EVIDENCE: contract_fixture only — no authorized non-production browser session claimed
+MERGED: PR #977 · merge commit 6f2bdd224 · tip ea5dcfe7e (Design/Media/CMS adapters)
+DEPLOYMENT: Vercel Preview SUCCESS on required checks at merge — never claim Production LIVE from Preview
+RUNTIME_EVIDENCE: contract_fixture only — F1 + design/media/cms adapter tests; no authorized non-production browser session claimed
 
 STOP when independent A4 work complete.
 END.
