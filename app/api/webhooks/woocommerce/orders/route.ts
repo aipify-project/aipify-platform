@@ -4,10 +4,8 @@ import { decryptIntegrationPortalCredential } from "@/lib/app-portal/integration
 import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "@/lib/commerce-integration-center/live-oauth-vault-gate";
 import { verifyWooCommerceWebhookSignature } from "@/lib/commerce-integration-center/woocommerce-webhook";
 import { woocommerceAdapter } from "@/lib/commerce-integration-center/adapters/woocommerce";
-import {
-  admitInboxEvent,
-  cicEventDedupeKey,
-} from "@/lib/commerce-integration-center/event-inbox";
+import { cicEventDedupeKey } from "@/lib/commerce-integration-center/event-inbox";
+import { admitCicWebhookEvent } from "@/lib/commerce-integration-center/master-registry-bridge";
 import { buildAgent1VerifiedPaymentHandoff } from "@/lib/commerce-integration-center/payment-handoff";
 import { buildCicOperationalEvent } from "@/lib/commerce-integration-center/operational-events";
 
@@ -164,9 +162,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 400, headers: NO_STORE });
   }
 
-  const admitted = admitInboxEvent({
+  const tenantId = row.expected_organization_id
+    ? String(row.expected_organization_id)
+    : null;
+  const admitted = admitCicWebhookEvent({
+    tenantId,
     connectionId,
     providerId: "woocommerce",
+    externalAccountId: connectionId,
     providerEventId: normalized.providerEventId,
     canonicalType: normalized.canonicalType,
     occurredAt: normalized.occurredAt,
@@ -184,7 +187,7 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json(
-      { ok: false, reason: admitted.reason },
+      { ok: false, reason: admitted.reason, path: admitted.path },
       { status: 400, headers: NO_STORE },
     );
   }

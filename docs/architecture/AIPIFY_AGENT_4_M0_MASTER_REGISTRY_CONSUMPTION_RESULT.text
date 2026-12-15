@@ -1,0 +1,56 @@
+AIPIFY AGENT 4 — PKG-M0 MASTER REGISTRY INTERFACE CONSUMPTION
+Agent 4 | 2026-12-15
+BASELINE: origin/main PKG-M0 sealed (#969)
+CONTRACT: MASTER_REGISTRY_CONTRACT_VERSION = 1.0.0
+HANDOFF: docs/architecture/AIPIFY_AGENT_2_M0_INTERFACE_HANDOFF_V1.text
+
+================================================================================
+SCOPE
+================================================================================
+Consume sealed Master Registry as Connect / Commerce (A4) owner.
+No edits to lib/core/master-registry shared types.
+No parallel registries, queues, workers, vaults, or monitoring systems.
+SQL / Stripe / robot activation: not in this package.
+
+================================================================================
+DELIVERED
+================================================================================
+1) Bridge: lib/commerce-integration-center/master-registry-bridge.ts
+   - getCicMasterEngineDescriptor() → commerce.cic
+   - admitCicWebhookEvent() → admitMasterProviderEvent when tenant known
+   - inbox-only fallback when shop→tenant unresolved (no invented tenant)
+   - prepareCicSyncJobViaMasterRegistry / gateCicSyncJobViaMasterRegistry
+   - previewCicMasterRegistryContribution() for Agent 2 merge later
+
+2) Webhooks wired through bridge:
+   - app/api/webhooks/woocommerce/orders/route.ts (tenant from Core material)
+   - app/api/webhooks/shopify/orders/route.ts (tenant null → deferred master path)
+
+3) Tests: lib/commerce-integration-center/master-registry-bridge.test.ts
+
+4) Contribution proposal (preview only):
+   - commerce.cic evidence/notes refresh → version 1.0.1 proposed
+   - Sealed registry remains 1.0.0 until Agent 2 merges
+
+================================================================================
+FLAGS
+================================================================================
+MASTER_REGISTRY_CONSUMED=true
+SHARED_TYPES_EDITED=false
+ROBOTS_ACTIVATED=false
+WORKER_CRON_ACTIVATED=false
+SQL_APPLIED=false
+STRIPE_CHANGED=false
+AUTH_CHANGED=false
+WEBSITE_KOMPIS_PUBLIC_CHAIN=untouched
+UNO_NIGHT_COM_SHOPIFY=untouched
+
+================================================================================
+OWNER / AGENT 2 FOLLOW-UPS
+================================================================================
+- Agent 2 may merge A4 contribution preview (commerce.cic 1.0.1 evidence) when ready
+- Shopify shop→tenant durable resolve remains separate (PKG-2 / YES)
+- Connect durable SQL YES still required before physical Connect jobs table
+
+STOP.
+END.

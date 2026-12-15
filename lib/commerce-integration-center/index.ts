@@ -129,6 +129,20 @@ export {
 } from "./authorize-prep";
 
 export {
+  CIC_MASTER_REGISTRY_CONSUMER,
+  CIC_MASTER_REGISTRY_ENGINE_ID,
+  admitCicProviderEventViaMasterRegistry,
+  admitCicWebhookEvent,
+  buildCicMasterRegistryContributionProposal,
+  buildCicWebhookConnectionRecord,
+  gateCicSyncJobViaMasterRegistry,
+  getCicMasterEngineDescriptor,
+  prepareCicSyncJobViaMasterRegistry,
+  previewCicMasterRegistryContribution,
+  type CicWebhookAdmitResult,
+} from "./master-registry-bridge";
+
+export {
   CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED,
   CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ENV,
   CIC_VAULT_PROVIDER_KEYS,
