@@ -9256,7 +9256,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Why sell alone when you can build your own sales team?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Choose a Sales Partner package",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -9304,9 +9304,9 @@
       "plansSubtitle": "All packages include seller recruitment, personal links, commission tracking and program tools. Capacity is what changes.",
       "plansBestChoice": "Best Choice",
       "plansSellers": "{count} sellers",
-      "plansInterestCta": "Request this package",
+      "plansInterestCta": "Continue with this package",
       "plansPriceUnavailable": "Price publishes when purchase is available. Capacity is shown now.",
-      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
+      "plansExVatHint": "excl. VAT",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
         {
@@ -9345,8 +9345,8 @@
       "trustTitle": "Privacy and trust",
       "trustBody": "Sales Partner is built so customer operational data stays with the customer organization.",
       "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Choose the capacity that fits your team. We will confirm availability and next steps with you.",
-      "finalCta": "Contact Aipify",
+      "finalBody": "Choose the capacity that fits your team. Continue to registration — payment opens when checkout is authorized. Need help? Kompis is here for you.",
+      "finalCta": "Choose a package",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Shopify connection is being established. Not yet available in the Shopify App Store.",
       "integrationsTitle": "Integrations",
@@ -9373,7 +9373,8 @@
         "Program activity follows the access rights of your organization.",
         "Privacy, terms and DPA are available from the site footer.",
         "Aipify does not invent availability, pricing or results on this page."
-      ]
+      ],
+      "salesContactCta": "Talk to sales"
     }
   },
   "publicCheckout": {
@@ -9466,6 +9467,7 @@
     "freeOrderHint": "Continue to create your free workspace — no card required.",
     "checkoutClosed": "Ordering is not available yet for this package.",
     "priceUnavailable": "Price unavailable",
-    "requiredMark": "*"
+    "requiredMark": "*",
+    "continueRegistrationCta": "Continue"
   }
 }

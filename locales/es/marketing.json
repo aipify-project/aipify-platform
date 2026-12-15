@@ -1125,7 +1125,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "¿Por qué vender solo cuando puedes construir tu propio equipo de ventas?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Elige un paquete Sales Partner",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -1173,9 +1173,9 @@
       "plansSubtitle": "Todos los paquetes incluyen reclutamiento de vendedores, enlaces personales, seguimiento de comisiones y herramientas del programa. Lo que cambia es la capacidad.",
       "plansBestChoice": "Mejor opción",
       "plansSellers": "{count} vendedores",
-      "plansInterestCta": "Request this package",
+      "plansInterestCta": "Continuar con este paquete",
       "plansPriceUnavailable": "El precio se publica cuando la compra esté disponible. La capacidad se muestra ahora.",
-      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
+      "plansExVatHint": "sin IVA",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
         {
@@ -1198,8 +1198,8 @@
       "trustTitle": "Privacy and trust",
       "trustBody": "Sales Partner está diseñado para que los datos operativos del cliente permanezcan en la organización del cliente.",
       "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Elige la capacidad que encaje con tu equipo. Confirmaremos disponibilidad y siguientes pasos contigo.",
-      "finalCta": "Contact Aipify",
+      "finalBody": "Elige la capacidad que encaje con tu equipo. Continúa al registro: el pago se abre cuando el checkout esté autorizado. ¿Necesitas ayuda? Kompis está aquí para ti.",
+      "finalCta": "Elegir un paquete",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "La conexión con Shopify se está estableciendo. Aún no disponible en Shopify App Store.",
       "integrationsTitle": "Integraciones",
@@ -1226,7 +1226,8 @@
         "La actividad del programa sigue los permisos de tu organización.",
         "Privacidad, términos y DPA están disponibles en el pie de página.",
         "Aipify no inventa disponibilidad, precios ni resultados en esta página."
-      ]
+      ],
+      "salesContactCta": "Hablar con ventas"
     }
   },
   "publicCheckout": {
@@ -1675,6 +1676,7 @@
     "freeOrderHint": "Continúa para crear tu espacio gratuito — no se requiere tarjeta.",
     "checkoutClosed": "El pedido aún no está disponible para este paquete.",
     "priceUnavailable": "Precio no disponible",
-    "requiredMark": "*"
+    "requiredMark": "*",
+    "continueRegistrationCta": "Continuar"
   }
 }

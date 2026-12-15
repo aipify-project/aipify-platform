@@ -1711,7 +1711,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Навіщо продавати самостійно, якщо можна зібрати власну команду продажів?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Оберіть пакет Sales Partner",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -1759,9 +1759,9 @@
       "plansSubtitle": "Усі пакети включають рекрутинг продавців, особисті посилання, відстеження комісій і інструменти програми. Змінюється місткість.",
       "plansBestChoice": "Найкращий вибір",
       "plansSellers": "{count} продавців",
-      "plansInterestCta": "Request this package",
+      "plansInterestCta": "Продовжити з цим пакетом",
       "plansPriceUnavailable": "Ціна з’явиться, коли покупка буде доступна. Місткість показано зараз.",
-      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
+      "plansExVatHint": "без ПДВ",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
         {
@@ -1784,8 +1784,8 @@
       "trustTitle": "Privacy and trust",
       "trustBody": "Sales Partner побудовано так, щоб операційні дані клієнта залишалися в організації клієнта.",
       "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Оберіть місткість для вашої команди. Ми підтвердимо доступність і наступні кроки.",
-      "finalCta": "Contact Aipify",
+      "finalBody": "Оберіть місткість для вашої команди. Продовжіть до реєстрації — оплата відкриється після авторизації. Потрібна допомога? Kompis поруч.",
+      "finalCta": "Обрати пакет",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Підключення Shopify налаштовується. Ще недоступне в Shopify App Store.",
       "integrationsTitle": "Інтеграції",
@@ -1812,7 +1812,8 @@
         "Активність програми відповідає правам доступу вашої організації.",
         "Політика конфіденційності, умови та DPA доступні в підвалі сайту.",
         "Aipify не вигадує доступність, ціни чи результати на цій сторінці."
-      ]
+      ],
+      "salesContactCta": "Зв'язатися з відділом продажів"
     }
   },
   "publicCheckout": {
@@ -1905,6 +1906,7 @@
     "freeOrderHint": "Продовжіть, щоб створити безкоштовний робочий простір — картка не потрібна.",
     "checkoutClosed": "Замовлення ще недоступне для цього пакета.",
     "priceUnavailable": "Ціна недоступна",
-    "requiredMark": "*"
+    "requiredMark": "*",
+    "continueRegistrationCta": "Продовжити"
   }
 }

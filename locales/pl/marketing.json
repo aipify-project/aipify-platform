@@ -1711,7 +1711,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Po co sprzedawać samemu, skoro możesz zbudować własny zespół sprzedaży?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Wybierz pakiet Sales Partner",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -1759,9 +1759,9 @@
       "plansSubtitle": "Wszystkie pakiety obejmują rekrutację sprzedawców, linki sprzedażowe, śledzenie prowizji i narzędzia programu. Zmienia się pojemność.",
       "plansBestChoice": "Najlepszy wybór",
       "plansSellers": "{count} sprzedawców",
-      "plansInterestCta": "Request this package",
+      "plansInterestCta": "Kontynuuj z tym pakietem",
       "plansPriceUnavailable": "Cena pojawi się, gdy zakup będzie dostępny. Pojemność jest widoczna już teraz.",
-      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
+      "plansExVatHint": "bez VAT",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
         {
@@ -1784,8 +1784,8 @@
       "trustTitle": "Privacy and trust",
       "trustBody": "Sales Partner jest zbudowany tak, by dane operacyjne klienta pozostawały w organizacji klienta.",
       "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Wybierz pojemność dopasowaną do zespołu. Potwierdzimy dostępność i kolejne kroki.",
-      "finalCta": "Contact Aipify",
+      "finalBody": "Wybierz pojemność dopasowaną do zespołu. Przejdź do rejestracji — płatność otworzy się po autoryzacji. Potrzebujesz pomocy? Kompis jest tu dla Ciebie.",
+      "finalCta": "Wybierz pakiet",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Połączenie Shopify jest w trakcie uruchamiania. Jeszcze niedostępne w Shopify App Store.",
       "integrationsTitle": "Integracje",
@@ -1812,7 +1812,8 @@
         "Aktywność programu wynika z uprawnień Twojej organizacji.",
         "Prywatność, regulamin i umowa powierzenia są w stopce.",
         "Aipify nie wymyśla dostępności, cen ani wyników na tej stronie."
-      ]
+      ],
+      "salesContactCta": "Porozmawiaj ze sprzedażą"
     }
   },
   "publicCheckout": {
@@ -1905,6 +1906,7 @@
     "freeOrderHint": "Kontynuuj, aby utworzyć bezpłatną przestrzeń — karta nie jest wymagana.",
     "checkoutClosed": "Zamawianie nie jest jeszcze dostępne dla tego pakietu.",
     "priceUnavailable": "Cena niedostępna",
-    "requiredMark": "*"
+    "requiredMark": "*",
+    "continueRegistrationCta": "Kontynuuj"
   }
 }

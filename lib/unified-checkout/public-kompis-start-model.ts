@@ -61,6 +61,7 @@ export function buildPublicKompisStartCheckoutModel(input: {
       organizationSummary: null,
       orderEnabled: true,
       orderDisabledReason: null,
+      allowRegistrationContinue: true,
       stripeRedirectHint: uc.freeOrderHint,
     };
   }
@@ -77,6 +78,10 @@ export function buildPublicKompisStartCheckoutModel(input: {
     plan === "pro" ? input.labels.pricing.pro.quotaUnit : input.labels.pricing.paid.quotaUnit;
   const description =
     plan === "pro" ? input.labels.pricing.pro.tagline : input.labels.pricing.paid.tagline;
+  const checkoutUnavailableHint =
+    plan === "pro"
+      ? input.labels.pricing.pro.checkoutUnavailable
+      : input.labels.pricing.paid.checkoutUnavailable;
 
   const options = [];
   if (monthlyMinor != null) {
@@ -139,9 +144,10 @@ export function buildPublicKompisStartCheckoutModel(input: {
     selectedOptionId,
     customerFields: input.customerFields,
     organizationSummary: null,
-    // Paid public checkout remains fail-closed until owner YES + Stripe price bind.
+    // Paid Stripe charge remains fail-closed until owner YES + Stripe price bind.
     orderEnabled: false,
-    orderDisabledReason: input.labels.pricing.paid.checkoutUnavailable || uc.checkoutClosed,
+    orderDisabledReason: checkoutUnavailableHint || uc.checkoutClosed,
+    allowRegistrationContinue: true,
     stripeRedirectHint: null,
   };
 }

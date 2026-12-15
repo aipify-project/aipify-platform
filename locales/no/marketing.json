@@ -9521,7 +9521,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Hvorfor selge alene når du kan bygge ditt eget salgsteam?",
       "subtitle": "Rekrutter uavhengige selgere, ambassadører og skapere til å promotere produktene dine — med ditt merke, dine regler og tydelig provisjon.",
-      "primaryCta": "Be om Sales Partner-tilgang",
+      "primaryCta": "Velg en Sales Partner-pakke",
       "secondaryCta": "Se hvordan det fungerer",
       "networkTitle": "Ditt nettverk. Dine produkter.",
       "networkBody": "Aipify hjelper bedrifter med et selgerprogram: inviter partnere, godkjenn selgere, del lenker og følg verifiserte salg — uten flernivå-rekruttering.",
@@ -9569,9 +9569,9 @@
       "plansSubtitle": "Alle pakker inkluderer selgerrekruttering, personlige lenker, provisjonssporing og programverktøy. Det som endres er kapasiteten.",
       "plansBestChoice": "Beste valg",
       "plansSellers": "{count} selgere",
-      "plansInterestCta": "Be om denne pakken",
+      "plansInterestCta": "Fortsett med denne pakken",
       "plansPriceUnavailable": "Kapasitet er tilgjengelig nå. Pris publiseres når kjøp åpner.",
-      "plansExVatHint": "Referanse månedsbeløp eks. mva. (når publisert)",
+      "plansExVatHint": "eks. mva",
       "faqTitle": "Ofte stilte spørsmål om Sales Partner",
       "faqs": [
         {
@@ -9594,8 +9594,8 @@
       "trustTitle": "Personvern og tillit",
       "trustBody": "Sales Partner er bygget slik at kundens driftsdata blir hos kundeorganisasjonen.",
       "finalTitle": "Klar til å bygge salgsteamet?",
-      "finalBody": "Velg kapasiteten som passer teamet ditt. Vi bekrefter tilgjengelighet og neste steg sammen med deg.",
-      "finalCta": "Kontakt Aipify",
+      "finalBody": "Velg kapasiteten som passer teamet ditt. Fortsett til registrering — betaling åpner når betaling er autorisert. Trenger du hjelp? Kompis er her for deg.",
+      "finalCta": "Velg en pakke",
       "distinctFromGrowth": "Sales Partner er et bedriftseid selgerprogram. Growth Partners tjener på å henvise Aipify-abonnementer — et separat program.",
       "shopifyStatus": "Shopify-tilkobling er under etablering. Ikke tilgjengelig i Shopify App Store ennå.",
       "integrationsTitle": "Integrasjoner",
@@ -9622,7 +9622,8 @@
         "Programaktivitet følger tilgangsrettighetene i organisasjonen din.",
         "Personvern, vilkår og databehandleravtale finnes i bunnteksten.",
         "Aipify finner ikke på tilgjengelighet, priser eller resultater på denne siden."
-      ]
+      ],
+      "salesContactCta": "Snakk med salg"
     }
   },
   "publicCheckout": {
@@ -9715,6 +9716,7 @@
     "freeOrderHint": "Fortsett for å opprette gratis arbeidsområde — kort kreves ikke.",
     "checkoutClosed": "Bestilling er ikke tilgjengelig for denne pakken ennå.",
     "priceUnavailable": "Pris utilgjengelig",
-    "requiredMark": "*"
+    "requiredMark": "*",
+    "continueRegistrationCta": "Fortsett"
   }
 }

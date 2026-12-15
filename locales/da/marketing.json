@@ -9504,7 +9504,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Hvorfor sælge alene, når du kan bygge dit eget salgsteam?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Vælg en Sales Partner-pakke",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -9552,9 +9552,9 @@
       "plansSubtitle": "Alle pakker inkluderer sælgerrekruttering, personlige links, provisionssporing og programværktøjer. Kapaciteten er det, der ændrer sig.",
       "plansBestChoice": "Bedste valg",
       "plansSellers": "{count} sælgere",
-      "plansInterestCta": "Request this package",
+      "plansInterestCta": "Fortsæt med denne pakke",
       "plansPriceUnavailable": "Pris offentliggøres, når køb er tilgængeligt. Kapacitet vises nu.",
-      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
+      "plansExVatHint": "ekskl. moms",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
         {
@@ -9577,8 +9577,8 @@
       "trustTitle": "Privacy and trust",
       "trustBody": "Sales Partner er bygget, så kundens driftsdata bliver hos kundeorganisationen.",
       "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Vælg den kapacitet, der passer dit team. Vi bekræfter tilgængelighed og næste skridt sammen med dig.",
-      "finalCta": "Contact Aipify",
+      "finalBody": "Vælg kapaciteten der passer dit team. Fortsæt til registrering — betaling åbner, når checkout er godkendt. Har du brug for hjælp? Kompis er her for dig.",
+      "finalCta": "Vælg en pakke",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Shopify-forbindelse er under etablering. Endnu ikke tilgængelig i Shopify App Store.",
       "integrationsTitle": "Integrationer",
@@ -9605,7 +9605,8 @@
         "Programaktivitet følger organisationens adgangsrettigheder.",
         "Privatliv, vilkår og databehandleraftale findes i sidefoden.",
         "Aipify opfinder ikke tilgængelighed, priser eller resultater på denne side."
-      ]
+      ],
+      "salesContactCta": "Tal med salg"
     }
   },
   "publicCheckout": {
@@ -9698,6 +9699,7 @@
     "freeOrderHint": "Fortsæt for at oprette gratis arbejdsområde — kort kræves ikke.",
     "checkoutClosed": "Bestilling er endnu ikke tilgængelig for denne pakke.",
     "priceUnavailable": "Pris utilgængelig",
-    "requiredMark": "*"
+    "requiredMark": "*",
+    "continueRegistrationCta": "Fortsæt"
   }
 }

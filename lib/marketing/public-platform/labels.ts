@@ -100,6 +100,8 @@ export type SalesPartnerLandingLabels = {
   plansInterestCta: string;
   plansPriceUnavailable: string;
   plansExVatHint: string;
+  /** Optional sales conversation — never the primary purchase path. */
+  salesContactCta: string;
   faqTitle: string;
   faqs: Array<{ q: string; a: string }>;
   trustTitle: string;
@@ -226,7 +228,7 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         sp.subtitle,
         "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
       ),
-      primaryCta: str(sp.primaryCta, "Request Sales Partner access"),
+      primaryCta: str(sp.primaryCta, "Choose a Sales Partner package"),
       secondaryCta: str(sp.secondaryCta, "See how it works"),
       networkTitle: str(sp.networkTitle, "Your network. Your products."),
       networkBody: str(
@@ -335,12 +337,13 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         "Recruit sellers, share sales links, track commissions and manage your program",
       ),
       plansFeatureCapacity: str(sp.plansFeatureCapacity, "Up to {count} active sellers"),
-      plansInterestCta: str(sp.plansInterestCta, "Request this package"),
+      plansInterestCta: str(sp.plansInterestCta, "Continue with this package"),
       plansPriceUnavailable: str(
         sp.plansPriceUnavailable,
         "Price publishes when purchase is available. Capacity is shown now.",
       ),
-      plansExVatHint: str(sp.plansExVatHint, "Reference monthly amount excl. VAT (when published)"),
+      plansExVatHint: str(sp.plansExVatHint, "excl. VAT"),
+      salesContactCta: str(sp.salesContactCta, "Talk to sales"),
       faqTitle: str(sp.faqTitle, "Sales Partner FAQ"),
       faqs: faqList(sp.faqs),
       trustTitle: str(sp.trustTitle, "Privacy and trust"),
@@ -359,9 +362,9 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       finalTitle: str(sp.finalTitle, "Ready to build your sales team?"),
       finalBody: str(
         sp.finalBody,
-        "Choose the capacity that fits your team. We will confirm availability and next steps with you.",
+        "Choose the capacity that fits your team. Continue to registration — payment opens when checkout is authorized. Need help? Kompis is here for you.",
       ),
-      finalCta: str(sp.finalCta, "Contact Aipify"),
+      finalCta: str(sp.finalCta, "Choose a package"),
       distinctFromGrowth: str(
         sp.distinctFromGrowth,
         "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",

@@ -6,10 +6,7 @@ import SalesPartnerCalculator from "@/components/marketing/public-platform/Sales
 import type { KompisWebSalesLabels } from "@/lib/marketing/kompis-web-sales/labels";
 import type { PublicPlatformLabels } from "@/lib/marketing/public-platform/labels";
 import type { PublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
-import {
-  buildPublicSalesPartnerPlanCards,
-  publicSalesPartnerInterestHref,
-} from "@/lib/marketing/public-platform/plans";
+import { buildPublicSalesPartnerPlanCards } from "@/lib/marketing/public-platform/plans";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import "@/components/marketing/kompis-web-sales/kompis-web-sales.css";
 import "./sales-partner-landing.css";
@@ -75,7 +72,7 @@ function FaqChevron() {
 
 export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, appName }: Props) {
   const sp = labels.salesPartner;
-  const plans = buildPublicSalesPartnerPlanCards();
+  const plans = buildPublicSalesPartnerPlanCards(locale);
   const segments = [
     { title: sp.segmentEcommerceTitle, body: sp.segmentEcommerce, icon: SEGMENT_ICONS[0] },
     { title: sp.segmentCreatorsTitle, body: sp.segmentCreators, icon: SEGMENT_ICONS[1] },
@@ -109,16 +106,23 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
             {sp.distinctFromGrowth}
           </p>
           <div className="kompis-web-sales-cta-row" style={{ marginTop: 4 }}>
-            <Link
-              href={labels.hrefs.contact}
+            <a
+              href="#plans"
               className="kompis-web-sales-primary"
-              {...marketingDataAttr("cta_click", "sales_partner_hero_interest")}
+              {...marketingDataAttr("cta_click", "sales_partner_hero_plans")}
             >
               {sp.primaryCta}
-            </Link>
+            </a>
             <a href="#how" className="kompis-web-sales-cta-quiet">
               {sp.secondaryCta}
             </a>
+            <Link
+              href={labels.hrefs.contact}
+              className="kompis-web-sales-cta-quiet"
+              {...marketingDataAttr("cta_click", "sales_partner_hero_sales_contact")}
+            >
+              {sp.salesContactCta}
+            </Link>
           </div>
         </div>
 
@@ -287,7 +291,17 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                     {sp.plansSellers.replace("{count}", "").trim() || "sellers"}
                   </span>
                 </p>
-                <p className="kompis-web-sales-hint">{sp.plansPriceUnavailable}</p>
+                {plan.monthlyPriceLabel ? (
+                  <p className="kompis-web-sales-hint">
+                    {plan.monthlyPriceLabel}
+                    {sp.plansExVatHint ? ` · ${sp.plansExVatHint}` : ""}
+                    {plan.annualPriceLabel
+                      ? ` · ${plan.annualPriceLabel}${locale.startsWith("en") ? "/yr" : "/år"}`
+                      : ""}
+                  </p>
+                ) : (
+                  <p className="kompis-web-sales-hint">{sp.plansPriceUnavailable}</p>
+                )}
                 <ul className="kompis-web-sales-plan-features">
                   <li>
                     <PlanCheckIcon />
@@ -299,7 +313,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                   </li>
                 </ul>
                 <Link
-                  href={publicSalesPartnerInterestHref(plan.levelKey)}
+                  href={plan.checkoutHref}
                   className={
                     plan.bestChoice
                       ? "kompis-web-sales-primary kompis-web-sales-plan-cta"
@@ -351,10 +365,10 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           title: sp.finalTitle,
           subtitle: sp.finalBody,
           primary: sp.finalCta,
-          secondary: chromeLabels.finalCta.primary,
+          secondary: sp.salesContactCta,
         }}
-        primaryHref={labels.hrefs.contact}
-        secondaryHref={chromeLabels.hrefs.start}
+        primaryHref="#plans"
+        secondaryHref={labels.hrefs.contact}
         analyticsPrefix="sales_partner_final"
       />
     </KompisWebSalesChrome>
