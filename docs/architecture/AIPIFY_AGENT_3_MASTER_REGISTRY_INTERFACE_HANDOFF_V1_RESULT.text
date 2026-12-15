@@ -47,7 +47,10 @@ HANDOFF_CONSUMED=true
 CONTRIBUTION_PREVIEW_PASS=true
 ORCHESTRATION_ADAPTERS_WIRED=true
 PARALLEL_SYSTEMS=false
-CODE_LIVE=PENDING_THIS_PR
+CODE_LIVE=PENDING_PR_973_PREVIEW_DEPLOY
+PR=https://github.com/aipify-project/aipify-platform/pull/973
+HEAD=ac2544339
 OVERALL_COMPLETE=false (domain contribution awaits Agent 2 merge of preview; robots off)
+NOTE=Preview deploy pending at stop — no continuous polling. Merge when checks green.
 
 END
