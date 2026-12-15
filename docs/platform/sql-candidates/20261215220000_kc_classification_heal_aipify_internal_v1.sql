@@ -48,12 +48,13 @@ insert into public.knowledge_evolution_audit_logs (
 )
 select
   b.id,
-  'classification_heal_v1',
+  'article_updated',
   'Audience classification confirmed for existing non-empty audiences (P0 heal).',
   jsonb_build_object(
     'prior_status', b.audience_classification_status,
     'next_status', 'classified',
-    'pack', 'YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1'
+    'pack', 'YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1',
+    'heal', 'classification_heal_v1'
   ),
   now()
 from public._aipify_kc_classification_heal_v1_backup b;
