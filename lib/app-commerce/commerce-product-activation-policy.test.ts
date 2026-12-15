@@ -52,7 +52,7 @@ import { ORDINARY_CUSTOMER_JOURNEY_HARD_RULES_V3 } from "./ordinary-customer-jou
 }
 
 {
-  const readiness = getCommercialJourneyReadinessV2({});
+  const readiness = getCommercialJourneyReadinessV2();
   assert.equal(readiness.gates.stripe_price_bind, "ready_code");
   assert.ok(!readiness.exactYesTokensRemaining.includes("YES_PRODUCTION_LIVE_STRIPE_PRICES"));
   assert.ok(
