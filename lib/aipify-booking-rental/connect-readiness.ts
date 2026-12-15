@@ -82,10 +82,11 @@ export const CONNECT_PROVIDER_READINESS: readonly ConnectProviderReadiness[] = [
   },
   {
     provider: "wix",
-    products: ["aipify_booking"],
-    state: "declared",
+    products: ["aipify_booking", "aipify_rental"],
+    state: "code_ready",
     liveActivationAuthorized: false,
-    notes: "Case 3000519850 billing clarification pending — no marketplace billing bypass.",
+    notes:
+      "Case 3000519850 clarified — Wix Checkout for Wix-acquired paid features; Stripe for unrelated/direct; live credentials/webhooks/marketplace YES-gated.",
   },
   {
     provider: "bigcommerce",

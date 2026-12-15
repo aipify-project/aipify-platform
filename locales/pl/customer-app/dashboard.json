@@ -1412,5 +1412,21 @@
       "calendarTitle": "Kalendarz dostępności",
       "calendarDescription": "Pokazuj publiczną dostępność bez prywatnych tytułów wydarzeń."
     }
+  },
+  "aipifyConnect": {
+    "wixBilling": {
+      "title": "Subskrypcja Wix",
+      "cancellationInstructions": "Ta subskrypcja jest rozliczana przez Wix. Aby anulować, otwórz konto Wix i zarządzaj subskrypcją aplikacji Aipify tam. Aipify nie może anulować subskrypcji rozliczanych przez Wix w Twoim imieniu.",
+      "cancellationCta": "Otwórz subskrypcje Wix",
+      "upgradeViaWix": "Przejdź do Wix Checkout, aby ulepszyć plan lub dodać pojemność.",
+      "downgradeUnsupported": "Obniżanie planu nie jest obsługiwane dla subskrypcji Wix. Skontaktuj się z pomocą techniczną, jeśli potrzebujesz innej ścieżki.",
+      "existingStripePreserved": "Twoja istniejąca subskrypcja Aipify pozostaje aktywna. Nie powstanie podwójna opłata Wix za to samo uprawnienie.",
+      "billingProviderLabel": "Dostawca rozliczeń",
+      "acquisitionSourceLabel": "Źródło pozyskania",
+      "providerWix": "Wix Billing",
+      "providerStripe": "Aipify (Stripe)",
+      "statusCodeReady": "Gotowe do autoryzowanej aktywacji",
+      "statusGated": "Oczekiwanie na zatwierdzenie aktywacji"
+    }
   }
 }

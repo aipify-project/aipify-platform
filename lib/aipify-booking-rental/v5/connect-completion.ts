@@ -242,7 +242,9 @@ export function connectHealthMatrix(input: {
     provider: p.provider,
     status:
       p.provider === "wix"
-        ? "blocked"
+        ? p.state === "code_ready"
+          ? "degraded"
+          : "blocked"
         : p.state === "code_ready"
           ? "healthy"
           : p.state === "declared"

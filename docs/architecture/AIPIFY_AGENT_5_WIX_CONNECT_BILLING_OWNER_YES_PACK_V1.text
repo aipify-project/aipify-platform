@@ -1,0 +1,72 @@
+AIPIFY AGENT 5 — WIX CONNECT BILLING OWNER YES PACK V1
+Case: 3000519850 (Erel clarification received)
+Status: PREPARED — DO NOT ACTIVATE until exact owner YES token(s) below
+EXECUTED=false
+
+This pack is NOT authorization. No live charges, Production credentials,
+webhook endpoint publication, or Wix App Market publication without YES.
+
+════════════════════════════════════════════════════════════════════════
+CLARIFIED RULES (IMPLEMENTED IN CODE; LIVE GATED)
+════════════════════════════════════════════════════════════════════════
+
+1. Unrelated products do not require Wix Billing (Stripe eligible).
+2. Existing Aipify subscriptions continue — no duplicate Wix charges.
+3. Aipify pricing UI allowed; Wix-acquired paid app features → Wix Checkout.
+4. Monthly, annual, upgrades, additional capacity supported.
+5. Downgrades unsupported (blocked in code).
+6. Cancellation must be through Wix (localized instructions).
+7. Revenue share: year 1 developer 100% / Wix 0%; thereafter 80% / 20%.
+   Stripe commission eligibility must NOT auto-apply to Wix events (A1).
+
+════════════════════════════════════════════════════════════════════════
+TARGET ENVIRONMENT (WHEN AUTHORIZED)
+════════════════════════════════════════════════════════════════════════
+
+Production Core: qbcqoixhrvhnuwphefvw (Aipify Core, eu-west-1)
+Vercel Production: aipify-platform (+ iz5z) — after green merge only
+Wix App Market: separate marketplace publication YES
+
+Do NOT apply credentials to Staging as a substitute for Production YES.
+
+════════════════════════════════════════════════════════════════════════
+SEPARATE YES TOKENS (OWNER FILLS / CONFIRMS)
+════════════════════════════════════════════════════════════════════════
+
+A) Credentials / vault provision
+YES_WIX_CONNECT_CREDENTIALS_PRODUCTION_<OWNER>
+
+B) Live billing + webhook activation
+YES_WIX_CONNECT_BILLING_WEBHOOKS_PRODUCTION_<OWNER>
+
+C) Marketplace publication
+YES_WIX_APP_MARKET_PUBLICATION_<OWNER>
+
+Each token authorizes only its letter. No combined silent expansion.
+
+════════════════════════════════════════════════════════════════════════
+WHAT CODE DELIVERS NOW (WITHOUT YES)
+════════════════════════════════════════════════════════════════════════
+
+- Connect wix-billing contracts + CIC wix adapter (code_ready)
+- Acquisition source + billing provider routing
+- Downgrade prevention, duplicate entitlement prevention
+- Revenue-share calculator (reporting handoff to A1)
+- Localized cancellation copy (en/no/sv/da/pl/uk/es)
+- A1 / A2 / A3 handoffs
+- Fail-closed JWT verify until credentials YES
+
+════════════════════════════════════════════════════════════════════════
+STILL FALSE AFTER CODE MERGE
+════════════════════════════════════════════════════════════════════════
+
+- liveActivationAuthorized
+- liveWebhooksAuthorized
+- marketplacePublicationAuthorized
+- credentialsProvisionAuthorized
+- CHECKOUT_OPEN for Booking/Rental SaaS (unchanged / closed until ops acceptance)
+- Connect robots
+- Outbound communication arm
+- Public ChatGPT / MCP registration
+
+END.

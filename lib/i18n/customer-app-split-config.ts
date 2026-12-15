@@ -85,6 +85,7 @@ const DASHBOARD_MODULE_OVERRIDES = new Set([
   "systemHealth",
   "aipifyRental",
   "aipifyBooking",
+  "aipifyConnect",
 ]);
 
 export function resolveCustomerAppSplit(key: string): CustomerAppSplitName {

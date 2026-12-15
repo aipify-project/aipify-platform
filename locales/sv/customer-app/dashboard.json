@@ -16869,5 +16869,21 @@
       "calendarTitle": "Tillgänglighetskalender",
       "calendarDescription": "Visa offentlig tillgänglighet utan privata händelsetitlar."
     }
+  },
+  "aipifyConnect": {
+    "wixBilling": {
+      "title": "Wix-prenumeration",
+      "cancellationInstructions": "Den här prenumerationen faktureras via Wix. För att avsluta, öppna ditt Wix-konto och hantera Aipify-appens prenumeration där. Aipify kan inte avsluta Wix-fakturerade prenumerationer åt dig.",
+      "cancellationCta": "Öppna Wix-prenumerationer",
+      "upgradeViaWix": "Fortsätt till Wix Checkout för uppgradering eller extra kapacitet.",
+      "downgradeUnsupported": "Nedgraderingar stöds inte för Wix-fakturerade prenumerationer. Kontakta support om du behöver en annan plan.",
+      "existingStripePreserved": "Din befintliga Aipify-prenumeration förblir aktiv. Ingen dubbel Wix-avgift skapas för samma rättighet.",
+      "billingProviderLabel": "Faktureringsleverantör",
+      "acquisitionSourceLabel": "Förvärvskälla",
+      "providerWix": "Wix Billing",
+      "providerStripe": "Aipify (Stripe)",
+      "statusCodeReady": "Redo för godkänd aktivering",
+      "statusGated": "Väntar på aktiveringsgodkännande"
+    }
   }
 }
