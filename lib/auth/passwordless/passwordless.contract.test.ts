@@ -56,6 +56,10 @@ test("anti-enumeration soft classifies unknown user on request", () => {
   );
   assert.equal(classifyPasswordlessVerifyFailure("Token has expired"), "expired_code");
   assert.equal(classifyPasswordlessVerifyFailure("Invalid OTP"), "invalid_code");
+  assert.equal(
+    classifyPasswordlessVerifyFailure("Token has expired or is invalid"),
+    "invalid_code",
+  );
 });
 
 test("origin guard requires matching host", () => {

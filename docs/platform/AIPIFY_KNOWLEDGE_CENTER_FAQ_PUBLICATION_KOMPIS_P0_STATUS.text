@@ -1,0 +1,36 @@
+AIPIFY — KNOWLEDGE CENTER / FAQ PUBLICATION / KOMPIS CONNECTION P0
+Date: 2026-12-15 | Agent 2 | STATUS (auth OTP YES pack parallel)
+
+FROZEN CHAIN
+  Contract: docs/integrations/website-kompis-public-chain-frozen-contract.md
+  Manifest: docs/integrations/website-kompis-public-chain-frozen-manifest.json
+  Baseline PR #146 · 4b7fd0b8 · dpl_EdcvpRZ5wqstwhjRgBcVr5eiRdUG
+  Action this turn: READ ONLY — no protected runtime file edits
+
+INVENTORY (code/schema anchors — not Production content mutation)
+  Tables / RPCs (Core):
+    - public.aipify_knowledge_articles
+    - public.aipify_knowledge_categories
+    - public.aipify_knowledge_settings
+    - public.knowledge_articles (support canonical)
+    - search_knowledge_articles / get_customer_knowledge_center
+  Surfaces:
+    - Platform knowledge evolution / KC admin
+    - Public marketing FAQ / article routes (separate from frozen ask chain)
+    - Platform Kompis / APP Kompis retrieval bindings
+
+BLOCKERS REQUIRING SEPARATE OWNER YES
+  1) Production content ownership audit (which org/tenant holds misplaced FAQ/articles)
+  2) Controlled reassignment SQL (preserve IDs/translations/history; no delete)
+  3) Live public publication arming
+  4) Any frozen-chain change (STOP + dedicated YES if ever required)
+
+INDEPENDENT NEXT (no protected SQL yet)
+  - Map admin publish states vs public route eligibility in Core RPCs
+  - Identify Aipify-owned vs tenant-owned rows via read-only RPCs when available
+  - Prepare YES pack for content reassignment with rollback once ownership proven
+
+AUTH PARALLEL
+  OTP length YES pack sealed — blocks owner login proof until applied
+
+END
