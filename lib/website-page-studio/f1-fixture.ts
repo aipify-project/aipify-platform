@@ -67,6 +67,9 @@ export function runWebsitePageStudioF1Fixture(input?: {
       "lib/website-page-studio/f1-fixture.ts",
       "lib/website-page-studio/lifecycle.ts",
       "lib/website-page-studio/kompis-assist.ts",
+      "lib/website-page-studio/cms-adapter.ts",
+      "lib/website-page-studio/design-tokens.ts",
+      "lib/website-page-studio/media.ts",
     ],
     dependencies: [
       "website.cms",
