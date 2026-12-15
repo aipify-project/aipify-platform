@@ -40,7 +40,18 @@ export function IntelligentPageStudioPanel({
   const [reviseIntent, setReviseIntent] = useState("");
   const [preview, setPreview] = useState<PreviewMode>("desktop");
   const [state, setState] = useState<StudioState>({ kind: "idle" });
+  const [dirty, setDirty] = useState(false);
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (!dirty) return;
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = labels.unsavedWarning;
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [dirty, labels.unsavedWarning]);
 
   useEffect(() => {
     if (!initialDraftId || !entitled) return;
@@ -64,6 +75,7 @@ export function IntelligentPageStudioPanel({
           return;
         }
         if (!cancelled) {
+          setDirty(false);
           setState({
             kind: "ready",
             document: json.document,
@@ -123,6 +135,7 @@ export function IntelligentPageStudioPanel({
           });
           return;
         }
+        setDirty(false);
         setState({
           kind: "ready",
           document: json.documents[0],
@@ -140,7 +153,10 @@ export function IntelligentPageStudioPanel({
     });
   }
 
-  function patch(action: "save" | "revise" | "translate", extra?: Record<string, unknown>) {
+  function patch(
+    action: "save" | "revise" | "translate" | "request_publish_approval",
+    extra?: Record<string, unknown>,
+  ) {
     if (state.kind !== "ready" || state.version == null) return;
     startTransition(async () => {
       try {
@@ -161,17 +177,25 @@ export function IntelligentPageStudioPanel({
           ok?: boolean;
           document?: WebsitePageDocument;
           version?: number | null;
+          messageKey?: string;
+          approvalsHref?: string;
         };
         if (!res.ok || !json.ok || !json.document) {
           setState({ kind: "error", message: labels.saveError });
           return;
+        }
+        if (action === "save" || action === "revise" || action === "translate") {
+          setDirty(false);
         }
         setState({
           kind: "ready",
           document: json.document,
           draftId: state.draftId,
           version: json.version ?? state.version,
-          notice: labels.draftSaved,
+          notice:
+            action === "request_publish_approval"
+              ? labels.approvalRequired
+              : labels.draftSaved,
         });
       } catch {
         setState({ kind: "error", message: labels.saveError });
@@ -185,6 +209,7 @@ export function IntelligentPageStudioPanel({
   ) {
     if (state.kind !== "ready") return;
     const locale = state.document.defaultLocale;
+    setDirty(true);
     setState({
       ...state,
       document: {
@@ -193,6 +218,31 @@ export function IntelligentPageStudioPanel({
           v.locale === locale ? { ...v, [field]: value } : v,
         ),
         revision: state.document.revision,
+      },
+      notice: null,
+    });
+  }
+
+  function updateSeoField(field: "title" | "metaDescription", value: string) {
+    if (state.kind !== "ready") return;
+    const locale = state.document.defaultLocale;
+    setDirty(true);
+    setState({
+      ...state,
+      document: {
+        ...state.document,
+        locales: state.document.locales.map((v) =>
+          v.locale === locale
+            ? {
+                ...v,
+                seo: {
+                  ...v.seo,
+                  [field]: value,
+                  noindex: true,
+                },
+              }
+            : v,
+        ),
       },
       notice: null,
     });
@@ -316,6 +366,36 @@ export function IntelligentPageStudioPanel({
                 ))}
               </div>
 
+              <div className="mt-6 space-y-3 border-t border-slate-100 pt-4">
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wide text-slate-500">
+                    {labels.seoTitle}
+                  </label>
+                  <input
+                    className="mt-1 h-12 w-full rounded-xl border border-slate-200 px-3 text-sm"
+                    value={activeLocale.seo.title}
+                    onChange={(e) => updateSeoField("title", e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wide text-slate-500">
+                    {labels.seoDescription}
+                  </label>
+                  <textarea
+                    className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    rows={2}
+                    value={activeLocale.seo.metaDescription}
+                    onChange={(e) => updateSeoField("metaDescription", e.target.value)}
+                  />
+                </div>
+              </div>
+
+              {dirty ? (
+                <p className="mt-3 text-sm text-amber-800" role="status">
+                  {labels.unsavedWarning}
+                </p>
+              ) : null}
+
               <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -324,6 +404,14 @@ export function IntelligentPageStudioPanel({
                   onClick={() => patch("save")}
                 >
                   {pending ? labels.saving : labels.save}
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex h-12 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 disabled:opacity-50"
+                  disabled={pending || dirty}
+                  onClick={() => patch("request_publish_approval")}
+                >
+                  {labels.requestPublish}
                 </button>
               </div>
 

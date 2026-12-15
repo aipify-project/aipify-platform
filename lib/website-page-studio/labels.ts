@@ -36,6 +36,9 @@ export type WebsitePageStudioLabels = {
   statusDraft: string;
   publishedRemains: string;
   noDelete: string;
+  seoTitle: string;
+  seoDescription: string;
+  unsavedWarning: string;
   productOfAipify: string;
 };
 
@@ -73,6 +76,9 @@ export function buildWebsitePageStudioLabels(t: Translator): WebsitePageStudioLa
     statusDraft: t(`${p}.statusDraft`),
     publishedRemains: t(`${p}.publishedRemains`),
     noDelete: t(`${p}.noDelete`),
+    seoTitle: t(`${p}.seoTitle`),
+    seoDescription: t(`${p}.seoDescription`),
+    unsavedWarning: t(`${p}.unsavedWarning`),
     productOfAipify: t("branding.productOfAipify"),
   };
 }

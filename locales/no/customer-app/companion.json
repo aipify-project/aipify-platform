@@ -2374,6 +2374,9 @@
       "draftBuilt": "Kompis har bygget nettstedutkastet ditt. Åpne det i Page Studio for å fortsette.",
       "revisionPrepared": "Kompis har forberedt endringen. Se gjennom og lagre når du er klar.",
       "translationPrepared": "Kompis har forberedt flere språkutkast til gjennomgang."
-    }
+    },
+    "seoTitle": "SEO-tittel",
+    "seoDescription": "Metabeskrivelse",
+    "unsavedWarning": "Du har ulagrede endringer. Lagre utkastet før du går videre."
   }
 }
