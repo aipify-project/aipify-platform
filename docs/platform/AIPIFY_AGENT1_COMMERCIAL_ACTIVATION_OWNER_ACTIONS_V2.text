@@ -159,54 +159,50 @@ Exact owner reply when authorizing:
 TOKEN 2
 YES_PRODUCTION_LIVE_STRIPE_PRICES
 ------------------------------------------------------------------------
-Status: PREP ONLY — full-catalog bind SQL NOT sealed until LIVE RO proofs
+Status: SEALED YES PACK · SQL_APPLIED=false
 Environment: Production Core qbcqoixhrvhnuwphefvw ONLY
 Stripe writes in Stripe Dashboard: NO (bind Core → existing LIVE prices only)
 Paid checkout: remains CLOSED
 
-Prerequisites (MUST complete first):
-  1. PATH A/B/C Stripe RO access unlocked
-  2. Redacted retrieve proof for all 26 explicit manifest price IDs:
-       livemode=true · active · amount · currency=NOK · interval/one_time ·
-       product_id · tax_behavior where present
-  3. Resolve sales_partner_starter_month (currently null) — confirm or reject
-       candidate price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi
-  4. Reconcile Buddy Web Pro month amount conflict (2500 vs 119900 historical)
-       before bind — do not silent-change catalog amounts to match Stripe
-  5. Include all 24 Booking/Rental manifest price IDs in full-catalog bind prep
-       (same YES scope as commercial 27 — not a separate defer path)
-  6. Do NOT reuse Staging TEST bind SQL / TEST price IDs
+Prerequisites completed:
+  1. Stripe RO unlocked (.env.stripe.ro.local)
+  2. LIVE RO 50/50 prior PASS preserved; starter month single RO retrieve MATCH
+  3. sales_partner_starter_month resolved:
+       price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi
+       Sales Partner Starter · 49900 NOK · month · active · livemode · exclusive
+  4. Booking/Rental 24/24 included — not deferred
+  5. Combined evidence VERDICT=PASS · 51/51 · 0 overlaps
+  6. No Staging TEST IDs in sealed candidates
 
-Existing Starter-only LIVE bind candidate (narrow — not full catalog):
-  Path: docs/platform/sql-candidates/production_sales_partner_commerce_catalog_live_bind_v1.sql
-  SHA256 (file on branch now): 335130dd5ca5fd7858754e6d20a40a4a5f852cdef5109d12a17ff9aee69619b0
-  Note: V9 pack listed older placeholder hash 5d8e9693… — re-hash after any
-  ID fill; Agent 1 will re-seal SHA256 in YES pack before apply.
-  Related schema chain tokens YES_PROD_SQL_A_SCHEMA_CHAIN / YES_PROD_SQL_B
-  remain prerequisites if Production schema still incomplete (see V9).
+Sealed candidates (re-hash before apply if files change):
+  08a6acba6dd64fe5d1677cf4abc10d3d0e1b526f4773bdbf7935458d34a0bea2
+    docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
+  2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5
+    docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_rollback.sql
+  5d05b5c93683043953ef51a2b96017cacdfb582904a11d852d245dc16ccd4892
+    docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_verify_readonly.sql
 
-Scope when sealed + YES received:
-  - Bind CSP / app_commerce published catalog provider_* columns to verified
-    LIVE price/product IDs for intended variants
-  - Keep purchasable=false / checkout flags closed unless later tokens
-  - Design Pack LIVE price may be mapped; CTA still closed until
-    YES_DESIGN_PACK_CHECKOUT_LIVE
+Scope when YES received:
+  - Bind CSP / binding ledger to verified LIVE price/product IDs (51)
+  - Preserve existing Sales Partner Starter subscription + purchasable state
+  - Keep purchasable=false for Booking/Rental and other non-preserved binds
+  - Checkout flags closed unless later tokens
 
 Expected effects:
   - Core knows LIVE price IDs; checkout still fail-closed
-  - No customer charge; no Stripe product create unless separate create YES
+  - No customer charge; no Stripe product/price create
 
 Verification:
-  - Server retrieveStripePriceProof livemode=true for each bound ID
-  - Catalog read shows correct currency/amount/interval; purchase CTAs still closed
-  - No TEST ids in Production rows
+  - Run verify_readonly SQL → bindings_count=51 · starter ok · no TEST ids
+  - Booking/Rental purchasable remain false
+  - Existing Starter subscription undisturbed
 
 Rollback / recovery:
-  - Revert bind SQL / unpublish offers; do not delete audit history
-  - Set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=0 if it was ever opened
+  - Apply production_live_stripe_catalog_bind_v1_rollback.sql
+  - Restores snapshot; does not delete subscriptions
 
-Prep: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_PREP.text
-Pack seal: Agent 1 produces forward+rollback+verify+SHA256+YES PACK after RO proofs
+Pack: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_YES_PACK.text
+RESULT: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_RESULT.text
   (protected SQL documentation rule) — then owner sends token.
 
 Exact owner reply when authorizing (after sealed pack + RO proofs):
@@ -373,13 +369,10 @@ Exact owner reply:
 3) OWNER CHECKLIST (COPY)
 ========================================================================
 [ ] Create PR manually for agent1/product-store-stripe-entitlement-e2e-v2 (no duplicate)
-[ ] Unlock Stripe RO via PATH A (vercel env pull) OR PATH B (rk_live Products+Prices Read)
-    OR PATH C (Dashboard table)
-[ ] Reply: STRIPE_RO_ENV_READY   (or paste redacted PATH C table)
-[ ] Confirm Booking/Rental reconcile PASS in AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT.text
-[ ] Resolve sales_partner_starter_month (null) before full-catalog YES_PRODUCTION_LIVE_STRIPE_PRICES
+[x] Stripe RO ready · LIVE reconcile VERDICT=PASS 51/51
+[x] Booking/Rental 24/24 PASS · starter month resolved (owner confirm + RO)
 [ ] Optionally send: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
-[ ] After RO proofs + sealed bind pack: YES_PRODUCTION_LIVE_STRIPE_PRICES
+[ ] Send sealed bind: YES_PRODUCTION_LIVE_STRIPE_PRICES
 [ ] YES_PRODUCTION_CHECKOUT_FLAGS
 [ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=
 [ ] YES_FIRST_ORDINARY_APP_PURCHASE + product/amount

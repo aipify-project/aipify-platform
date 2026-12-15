@@ -1,0 +1,49 @@
+AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_RESULT
+DATE: 2026-12-15
+AGENT: Agent 1
+TOKEN: YES_PRODUCTION_LIVE_STRIPE_PRICES
+SQL_APPLIED=false
+STRIPE_WRITES=false
+PAID_CHECKOUT=false
+STATUS: SEALED_AWAITING_OWNER_YES
+
+========================================================================
+STARTER MONTH — OWNER CONFIRM + SINGLE LIVE RO RETRIEVE
+========================================================================
+Product name: Sales Partner Starter
+Product ID:   prod_ViYmbLiCW9Ziyi
+Price ID:     price_1Uh7ejJYPkrdM68VJQBydK4H
+Amount:       49900 øre (NOK 499)
+Currency:     NOK
+Interval:     month (interval_count=1)
+Active:       true (price + product)
+Livemode:     true
+Tax behavior: exclusive
+Capacity:     10 active sellers (owner)
+Result:       MATCH — sales_partner_starter_month resolved in owner manifest
+
+Prior 50 successful retrieves: NOT repeated.
+Combined reconcile: VERDICT=PASS · pass=51 · fail=0 · missingId=0 · overlaps=0
+
+========================================================================
+SEALED CANDIDATES (SHA256)
+========================================================================
+08a6acba6dd64fe5d1677cf4abc10d3d0e1b526f4773bdbf7935458d34a0bea2  production_live_stripe_catalog_bind_v1.sql
+2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5  production_live_stripe_catalog_bind_v1_rollback.sql
+5d05b5c93683043953ef51a2b96017cacdfb582904a11d852d245dc16ccd4892  production_live_stripe_catalog_bind_v1_verify_readonly.sql
+
+YES PACK: docs/platform/AIPIFY_PRODUCTION_LIVE_STRIPE_CATALOG_BIND_V1_YES_PACK.text
+
+========================================================================
+PRESERVATION / SAFETY
+========================================================================
+- Existing active Starter monthly subscription: preserved (no subscription SQL)
+- Starter purchasable flag: preserved from pre-apply state
+- Booking/Rental: bound with purchasable=false
+- No Stripe product/price create
+- No checkout flag activation
+
+Exact owner reply when authorizing apply:
+  YES_PRODUCTION_LIVE_STRIPE_PRICES
+
+END.

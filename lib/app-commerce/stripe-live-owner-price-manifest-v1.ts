@@ -30,8 +30,9 @@ export const STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1: readonly StripeLiveOwnerManife
     interval: "month",
     currency: "NOK",
     unitAmountMinor: 49900,
-    stripePriceId: null,
-    notes: "Owner manifest: retrieve existing LIVE default month price read-only before bind.",
+    stripePriceId: "price_1Uh7ejJYPkrdM68VJQBydK4H",
+    notes:
+      "Owner-confirmed 2026-12-15 · LIVE RO verified prod_ViYmbLiCW9Ziyi · 49900 NOK month · active · exclusive.",
   },
   {
     manifestKey: "sales_partner_starter_year",

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T16:47:23.421Z",
-  "mode": "live_readonly",
+  "generatedAt": "2026-12-15T16:58:33.174Z",
+  "mode": "live_readonly_incremental_starter_month",
   "secretPresent": true,
   "secretPrefix": "rk_live_",
   "secretLiveFormatOk": true,
@@ -8,20 +8,32 @@
   "commercialParsed": 27,
   "expectedBookingRental": 24,
   "bookingRentalParsed": 24,
-  "expectedTotalUniquePrices": 50,
+  "expectedTotalUniquePrices": 51,
   "overlaps": [],
   "stripeWrites": false,
   "rows": [
     {
       "family": "commercial",
       "manifestKey": "sales_partner_starter_month",
-      "status": "missing_price_id",
+      "status": "pass",
       "expectedMinor": 49900,
       "expectedInterval": "month",
-      "priceIdHint": null,
-      "failures": [
-        "stripe_price_id_null"
-      ]
+      "priceIdHint": "price_1Uh7…ydK4H",
+      "productIdHint": "prod_ViYmb…Ziyi",
+      "actual": {
+        "livemode": true,
+        "active": true,
+        "currency": "NOK",
+        "unitAmount": 49900,
+        "type": "recurring",
+        "interval": "month",
+        "intervalCount": 1,
+        "taxBehavior": "exclusive",
+        "lookupKey": null
+      },
+      "failures": [],
+      "singleRetrieveAt": "2026-12-15T16:58:33.153Z",
+      "note": "Owner-confirmed candidate; single LIVE RO retrieve only (prior 50 not repeated)."
     },
     {
       "family": "commercial",
@@ -1075,11 +1087,27 @@
     }
   ],
   "summary": {
-    "pass": 50,
+    "pass": 51,
     "fail": 0,
-    "missingId": 1,
+    "missingId": 0,
     "retrieveError": 0,
     "blocked": false,
     "blockReason": null
-  }
+  },
+  "starterMonthResolved": {
+    "priceId": "price_1Uh7ejJYPkrdM68VJQBydK4H",
+    "productId": "prod_ViYmbLiCW9Ziyi",
+    "productName": "Sales Partner Starter",
+    "unitAmountMinor": 49900,
+    "currency": "NOK",
+    "interval": "month",
+    "active": true,
+    "livemode": true,
+    "taxBehavior": "exclusive",
+    "capacity": "10 active sellers",
+    "ownerConfirmed": true,
+    "stripeWrites": false
+  },
+  "priorPassPreserved": 50,
+  "verdict": "PASS"
 }

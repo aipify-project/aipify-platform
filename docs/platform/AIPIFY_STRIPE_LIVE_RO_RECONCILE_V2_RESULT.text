@@ -1,17 +1,18 @@
 AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT
-VERDICT=PARTIAL_PASS
-VERDICT_NOTE=50 LIVE retrieves PASS; 1 missing declared price_id. Booking/Rental 24/24 in bind scope. stripeWrites=false
+VERDICT=PASS
+VERDICT_NOTE=51/51 LIVE price evidence complete. Prior 50 PASS preserved; sales_partner_starter_month resolved by single RO retrieve price_1Uh7ej… + owner confirm. Booking/Rental 24/24. stripeWrites=false
 MANIFEST_SOURCE=V6_embedded_Agent5_E2E_V4+STRIPE_LIVE_OWNER_MANIFEST_V1+stripe-live-booking-rental-manifest-v1
-OVERLAP_MATRIX=51_rows_50_unique_price_ids_0_id_overlaps
-generatedAt=2026-12-15T16:47:23.421Z
+OVERLAP_MATRIX=51_rows_51_unique_price_ids_0_id_overlaps
+generatedAt=2026-12-15T16:58:33.174Z
 secretPresent=true secretLiveFormatOk=true
 blocked=false blockReason=none
 commercial=27/27 bookingRental=24/24
-uniquePriceIds=50 overlaps=0
-pass=50 fail=0 missingId=1 retrieveError=0
+uniquePriceIds=51 overlaps=0
+pass=51 fail=0 missingId=0 retrieveError=0
 stripeWrites=false
+STARTER_MONTH=price_1Uh7ejJYPkrdM68VJQBydK4H|prod_ViYmbLiCW9Ziyi|Sales Partner Starter|49900|NOK|month|active|livemode|exclusive|capacity=10
 ---
-missing_price_id	commercial	sales_partner_starter_month	no_id	exp=49900/month	failures=stripe_price_id_null
+pass	commercial	sales_partner_starter_month	price_1Uh7…ydK4H	exp=49900/month	ok
 pass	commercial	sales_partner_starter_year	price_1UkR…tdPL	exp=538900/year	ok
 pass	commercial	sales_partner_business_month	price_1UkR…xn0d	exp=149900/month	ok
 pass	commercial	sales_partner_business_year	price_1UkR…tKho	exp=1618900/year	ok
