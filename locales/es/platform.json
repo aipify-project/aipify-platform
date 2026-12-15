@@ -4447,7 +4447,8 @@
         "product_recommendation": "Recomendación de producto",
         "upgrade": "Mejora",
         "cross_sell": "Venta cruzada",
-        "seller_announcement": "Anuncio para vendedores"
+        "seller_announcement": "Anuncio para vendedores",
+        "onboarding_nurture": "Nutrición de incorporación"
       }
     }
   },

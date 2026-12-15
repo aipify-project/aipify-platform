@@ -10506,7 +10506,8 @@
         "product_recommendation": "Produktanbefaling",
         "upgrade": "Opgradering",
         "cross_sell": "Krydssalg",
-        "seller_announcement": "Sælgermeddelelse"
+        "seller_announcement": "Sælgermeddelelse",
+        "onboarding_nurture": "Onboarding-opfølgning"
       }
     }
   },

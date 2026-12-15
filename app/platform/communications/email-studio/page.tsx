@@ -126,6 +126,9 @@ export default async function PlatformEmailStudioPage() {
             seller_announcement: t(
               "platform.emailStudio.marketing.kinds.seller_announcement",
             ),
+            onboarding_nurture: t(
+              "platform.emailStudio.marketing.kinds.onboarding_nurture",
+            ),
           },
         }}
       />

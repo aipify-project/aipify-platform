@@ -42,6 +42,7 @@ const KINDS: MarketingCampaignKind[] = [
   "upgrade",
   "cross_sell",
   "seller_announcement",
+  "onboarding_nurture",
 ];
 
 const SEGMENTS: MarketingSegmentId[] = [

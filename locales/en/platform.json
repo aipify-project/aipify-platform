@@ -11005,7 +11005,8 @@
         "product_recommendation": "Product recommendation",
         "upgrade": "Upgrade",
         "cross_sell": "Cross-sell",
-        "seller_announcement": "Seller announcement"
+        "seller_announcement": "Seller announcement",
+        "onboarding_nurture": "Onboarding nurture"
       }
     }
   },

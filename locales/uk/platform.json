@@ -11002,7 +11002,8 @@
         "product_recommendation": "Рекомендація продукту",
         "upgrade": "Оновлення",
         "cross_sell": "Перехресний продаж",
-        "seller_announcement": "Оголошення для продавців"
+        "seller_announcement": "Оголошення для продавців",
+        "onboarding_nurture": "Супровід онбордингу"
       }
     }
   },
