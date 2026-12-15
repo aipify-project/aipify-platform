@@ -20,4 +20,11 @@ export {
   type UnifiedTaxDisplayStatus,
 } from "./view-model";
 export { buildPublicKompisStartCheckoutModel } from "./public-kompis-start-model";
+export {
+  buildPublicSalesPartnerStartCheckoutModel,
+  isSalesPartnerPublicPlanKey,
+  salesPartnerPublicStartHref,
+  SALES_PARTNER_PUBLIC_PLAN_KEYS,
+} from "./public-sales-partner-start-model";
+export type { SalesPartnerPublicPlanKey } from "./public-sales-partner-start-model";
 export { buildAppCatalogCheckoutModel } from "./app-catalog-checkout-model";

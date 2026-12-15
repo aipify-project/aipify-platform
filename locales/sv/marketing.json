@@ -9504,7 +9504,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Varför sälja ensam när du kan bygga ditt eget säljteam?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Välj ett Sales Partner-paket",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -9552,9 +9552,9 @@
       "plansSubtitle": "Alla paket inkluderar säljarrekrytering, personliga länkar, provisionsuppföljning och programverktyg. Kapaciteten är det som ändras.",
       "plansBestChoice": "Bästa valet",
       "plansSellers": "{count} säljare",
-      "plansInterestCta": "Request this package",
+      "plansInterestCta": "Fortsätt med detta paket",
       "plansPriceUnavailable": "Pris publiceras när köp är tillgängligt. Kapacitet visas nu.",
-      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
+      "plansExVatHint": "exkl. moms",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
         {
@@ -9577,8 +9577,8 @@
       "trustTitle": "Privacy and trust",
       "trustBody": "Sales Partner är byggt så att kundens operativa data stannar hos kundorganisationen.",
       "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Välj kapaciteten som passar ditt team. Vi bekräftar tillgänglighet och nästa steg tillsammans.",
-      "finalCta": "Contact Aipify",
+      "finalBody": "Välj kapaciteten som passar ditt team. Fortsätt till registrering — betalning öppnar när kassan är auktoriserad. Behöver du hjälp? Kompis är här för dig.",
+      "finalCta": "Välj ett paket",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Shopify-anslutning etableras. Inte tillgänglig i Shopify App Store ännu.",
       "integrationsTitle": "Integrationer",
@@ -9605,7 +9605,8 @@
         "Programaktivitet följer organisationens behörigheter.",
         "Integritet, villkor och personuppgiftsbiträdesavtal finns i sidfoten.",
         "Aipify hittar inte på tillgänglighet, priser eller resultat på denna sida."
-      ]
+      ],
+      "salesContactCta": "Prata med sälj"
     }
   },
   "publicCheckout": {
@@ -9698,6 +9699,7 @@
     "freeOrderHint": "Fortsätt för att skapa gratis arbetsyta — kort krävs inte.",
     "checkoutClosed": "Beställning är inte tillgänglig för det här paketet ännu.",
     "priceUnavailable": "Pris otillgängligt",
-    "requiredMark": "*"
+    "requiredMark": "*",
+    "continueRegistrationCta": "Fortsätt"
   }
 }

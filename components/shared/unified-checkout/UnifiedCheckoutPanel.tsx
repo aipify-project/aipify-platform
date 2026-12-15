@@ -73,13 +73,20 @@ export function UnifiedCheckoutPanel({
     if (first) onSelectOptionId(first.id);
   }
 
+  const canSubmit =
+    !loading && (model.orderEnabled || model.allowRegistrationContinue === true);
+
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    if (!model.orderEnabled || loading) return;
+    if (!canSubmit) return;
     onSubmit();
   }
 
-  const orderLabel = loading ? labels.orderPending : labels.orderCta;
+  const orderLabel = loading
+    ? labels.orderPending
+    : model.orderEnabled
+      ? labels.orderCta
+      : labels.continueRegistrationCta;
   const hint =
     selected?.purchaseModel === "free"
       ? labels.freeOrderHint
@@ -367,7 +374,7 @@ export function UnifiedCheckoutPanel({
           ) : (
             <button
               type="submit"
-              disabled={!model.orderEnabled || loading}
+              disabled={!canSubmit}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#7C3AED,#6366F1)] px-5 text-base font-semibold text-white shadow-sm transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DDD6FE] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <AipifyIcon icon={AIPIFY_APP_ICONS["sales.commerce"]} size={20} className="text-white" />

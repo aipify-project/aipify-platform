@@ -94,6 +94,7 @@ export function buildAppCatalogCheckoutModel(input: {
     },
     orderEnabled: canOrder,
     orderDisabledReason: canOrder ? null : input.labels.purchaseClosed || uc.checkoutClosed,
+    allowRegistrationContinue: false,
     stripeRedirectHint: canOrder ? uc.stripeRedirectHint : null,
   };
 }

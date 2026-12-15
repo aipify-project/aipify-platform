@@ -32,6 +32,11 @@ import {
 import { UnifiedCheckoutPanel } from "@/components/shared/unified-checkout";
 import type { UnifiedCheckoutLabels } from "@/lib/unified-checkout/labels";
 import { buildPublicKompisStartCheckoutModel } from "@/lib/unified-checkout/public-kompis-start-model";
+import {
+  buildPublicSalesPartnerStartCheckoutModel,
+  isSalesPartnerPublicPlanKey,
+  type SalesPartnerPublicPlanKey,
+} from "@/lib/unified-checkout/public-sales-partner-start-model";
 import "./kompis-web-sales.css";
 
 const BRAND_MARK = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
@@ -86,13 +91,19 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<KompisWebPublicPlanId | null>(null);
+  const [salesPartnerPlan, setSalesPartnerPlan] = useState<SalesPartnerPublicPlanKey | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const productFamily = search.get("product");
 
   useEffect(() => {
     const planFromQuery = search.get("plan");
-    if (isKompisWebPublicPlanId(planFromQuery)) {
+    if (productFamily === "sales_partner_commercial" && isSalesPartnerPublicPlanKey(planFromQuery)) {
+      setSalesPartnerPlan(planFromQuery);
+      setSelectedPlan(null);
+    } else if (isKompisWebPublicPlanId(planFromQuery)) {
       writeKompisWebSelectedPlan(planFromQuery);
       setSelectedPlan(planFromQuery);
+      setSalesPartnerPlan(null);
     } else {
       setSelectedPlan(readKompisWebSelectedPlan());
     }
@@ -141,29 +152,58 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
       // Keep plan in session; clean URL so plan is not lost across refresh.
       router.replace(labels.hrefs.start);
     }
-  }, [labels.hrefs.start, locale, router, search]);
+  }, [labels.hrefs.start, locale, productFamily, router, search]);
 
   const successBody = useMemo(
     () => start.successBody.replace("{email}", email.trim() || "…"),
     [email, start.successBody],
   );
 
-  const checkoutModel = useMemo(
-    () =>
-      buildPublicKompisStartCheckoutModel({
-        plan: selectedPlan,
+  const checkoutModel = useMemo(() => {
+    const fields = { email, website, company, language };
+    if (salesPartnerPlan) {
+      const sellersUnit =
+        language.startsWith("no") || language.startsWith("da") || language.startsWith("sv")
+          ? "selgere"
+          : language.startsWith("pl")
+            ? "sprzedawców"
+            : language.startsWith("uk")
+              ? "продавців"
+              : language.startsWith("es")
+                ? "vendedores"
+                : "sellers";
+      return buildPublicSalesPartnerStartCheckoutModel({
+        plan: salesPartnerPlan,
         locale: language,
-        labels,
         checkoutLabels,
-        customerFields: { email, website, company, language },
+        customerFields: fields,
         selectedOptionId,
-      }),
-    [selectedPlan, language, labels, checkoutLabels, email, website, company, selectedOptionId],
-  );
+        sellersUnitLabel: sellersUnit,
+      });
+    }
+    return buildPublicKompisStartCheckoutModel({
+      plan: selectedPlan,
+      locale: language,
+      labels,
+      checkoutLabels,
+      customerFields: fields,
+      selectedOptionId,
+    });
+  }, [
+    salesPartnerPlan,
+    selectedPlan,
+    language,
+    labels,
+    checkoutLabels,
+    email,
+    website,
+    company,
+    selectedOptionId,
+  ]);
 
   function onCollectSubmit() {
     setError(null);
-    if (!checkoutModel.orderEnabled) {
+    if (!checkoutModel.orderEnabled && !checkoutModel.allowRegistrationContinue) {
       setError(checkoutModel.orderDisabledReason ?? checkoutLabels.checkoutClosed);
       return;
     }

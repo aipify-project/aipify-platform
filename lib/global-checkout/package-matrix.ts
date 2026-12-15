@@ -7,6 +7,7 @@
 import { WEBSITE_KOMPIS_PLAN_CATALOG } from "@/lib/website-kompis-plans/catalog";
 import { SALES_PARTNER_LEVEL_CAPACITY } from "@/lib/app-commerce/subscription-lifecycle";
 import { SALES_PARTNER_STARTER_LIVE_BINDING } from "@/lib/app-commerce/stripe-retrieve";
+import { STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1 } from "@/lib/app-commerce/stripe-live-owner-price-manifest-v1";
 
 export type GlobalCheckoutProductFamily = "kompis_web" | "sales_partner_commercial";
 
@@ -60,6 +61,15 @@ function kompisDisplay(planId: "free" | "standard" | "pro"): PackageDisplayRefer
   };
 }
 
+function salesPartnerYearlyMajor(
+  level: "starter" | "business" | "professional" | "enterprise",
+): number | null {
+  const row = STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.find(
+    (r) => r.manifestKey === `sales_partner_${level}_year`,
+  );
+  return row ? row.unitAmountMinor / 100 : null;
+}
+
 function salesPartnerDisplay(
   level: "starter" | "business" | "professional" | "enterprise"
 ): PackageDisplayReference {
@@ -70,7 +80,7 @@ function salesPartnerDisplay(
     displayReference: {
       maxActiveSellers: cap.maxActiveSellers ?? undefined,
       monthlyNokMajor: cap.monthlyNokExVat,
-      yearlyNokMajor: null,
+      yearlyNokMajor: salesPartnerYearlyMajor(level),
       currency: "NOK",
       vatStatus: "exclusive",
     },
@@ -80,7 +90,7 @@ function salesPartnerDisplay(
       renews: "monthly",
     },
     requiresCard: true,
-    checkoutChannel: level === "starter" ? "closed" : "closed",
+    checkoutChannel: "closed",
     knownLiveStripeOfferId:
       level === "starter" ? SALES_PARTNER_STARTER_LIVE_BINDING.offerId : null,
   };

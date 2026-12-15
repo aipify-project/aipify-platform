@@ -73,6 +73,11 @@ export type UnifiedCheckoutViewModel = {
   organizationSummary: UnifiedCheckoutOrganizationSummary | null;
   orderEnabled: boolean;
   orderDisabledReason: string | null;
+  /**
+   * When paid Stripe checkout is fail-closed, still allow collect → account
+   * registration with the selected package. Never authorizes a charge.
+   */
+  allowRegistrationContinue: boolean;
   stripeRedirectHint: string | null;
 };
 

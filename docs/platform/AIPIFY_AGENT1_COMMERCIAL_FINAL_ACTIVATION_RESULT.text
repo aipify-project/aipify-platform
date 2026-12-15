@@ -1,0 +1,84 @@
+AIPIFY — AGENT 1 COMMERCIAL FINAL ACTIVATION RESULT
+DATE: 2026-12-15
+TASK: AIPIFY_AGENT_1_COMMERCIAL_FINAL_ACTIVATION (+ Sales Partner direct purchase + Kompis CX)
+FEATURE_OWNER: PLATFORM ADMIN (+ public marketing / APP commercial)
+SQL_APPLIED=false · STRIPE_WRITES=NO · PAID_CHECKOUT=fail-closed
+
+======================================================================
+1) FINANCE RLS P0 — FINAL APPROVAL PACKAGE (SEALED, NOT APPLIED)
+======================================================================
+Exact YES token:
+  YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+
+Environment: Production only qbcqoixhrvhnuwphefvw
+Pack (already on main — do not reopen docs phase):
+  docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_YES_PACK.text
+  docs/platform/AIPIFY_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_RESULT.text
+
+SHA256 (re-verified 2026-12-15):
+  forward  79ab894538d1cbdd049269e2010da12b055331e729da730557f813347d9ab4f1
+  rollback e829e89293a22cd1e34de42dd975df2c6d9531f20ad7a79007df1a53c11739e3
+  verify   55f91300ec551859233b8f7e40caff98faf0592f235e0adcf0b2d392a72cd7cb
+
+Security impact:
+  Enables RLS on platform_invoice_economic_classifications; platform admin SELECT policy;
+  preserves get_platform_finance_invoice_register security definer read path;
+  no row mutation, no Stripe, no invoice payment changes.
+
+Validation: verify_readonly before/after · Finance invoice register smoke as platform admin
+Rollback: recovery SQL restores prior grant shape (prefer re-apply forward)
+
+======================================================================
+2) COMPLETED ORDINARY CODE (this activation continuation)
+======================================================================
+- Public /sales-partner package CTAs → unified /start checkout (not support form)
+  Starter / Business / Professional / Enterprise · month+year display · capacity dynamic
+- Sales contact preserved as optional secondary CTA
+- Kompis Web Pro checkout footer no longer uses Standard unavailable copy
+- Registration continue allowed while Stripe Bestill remains fail-closed
+- Owner manifest still includes sales_partner_starter_month (priceId null until RO resolve)
+- Four-column seller list + shared Core presentation preserved (no regression)
+- Kompis CX language applied to Sales Partner public CTAs/final copy (warm help phrasing)
+
+======================================================================
+3) FLAGS
+======================================================================
+STRIPE_PRICE_IDS_VERIFIED=false
+STRIPE_MAPPING_COMPLETE=false
+PRODUCT_TEMPLATE_READY=true
+PRODUCT_CATALOG_OPERATIONAL=partial
+CHECKOUT_OPERATIONAL=false
+SALES_PARTNER_PUBLIC_CHECKOUT_UI=true
+SALES_PARTNER_PAID_CHARGE=false
+COMMISSION_SETTLEMENT=false
+DESIGN_PACK_CHECKOUT=false
+FINANCE_RLS_SECURED=false
+CODE_LIVE=pending_this_pr
+OVERALL_COMPLETE=false
+
+======================================================================
+4) EXACT PENDING OWNER APPROVALS
+======================================================================
+1. YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+2. Stripe LIVE RO proofs (incl. resolve sales_partner_starter_month) → YES_PRODUCTION_LIVE_STRIPE_PRICES
+3. YES_PRODUCTION_CHECKOUT_FLAGS
+4. YES_AUTHORIZED_CUSTOMER_ORG / YES_FIRST_ORDINARY_APP_PURCHASE
+5. YES_DESIGN_PACK_CHECKOUT_LIVE
+6. Commission settlement / privileged writers — separate tokens (not opened here)
+
+======================================================================
+5) REMAINING STRIPE CONFIGURATION
+======================================================================
+- 27 expected variants in STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1
+- 26 explicit LIVE price IDs; sales_partner_starter_month still null (retrieve-only)
+- Do not create duplicate Stripe products/prices
+- Paid checkout / commission settlement / Design Pack charge remain closed
+
+======================================================================
+6) COMMERCIAL ACTIVATION READINESS / BLOCKERS
+======================================================================
+READY (ordinary): public SP unified checkout UI · Pro footer fix · Finance YES pack sealed
+BLOCKED: Stripe LIVE RO access · Finance RLS apply YES · checkout flags · org/first purchase YES
+FAIL_CLOSED: privileged writers · paid Bestill · commission earn/settlement
+
+END.

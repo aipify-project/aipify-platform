@@ -30,6 +30,8 @@ export type UnifiedCheckoutLabels = {
   totalPending: string;
   includedTitle: string;
   orderCta: string;
+  /** Shown when Stripe order is closed but workspace registration may continue. */
+  continueRegistrationCta: string;
   orderPending: string;
   stripeRedirectHint: string;
   freeOrderHint: string;
@@ -65,6 +67,7 @@ const EN: UnifiedCheckoutLabels = {
   totalPending: "Total pending tax confirmation",
   includedTitle: "Included in this package",
   orderCta: "Order",
+  continueRegistrationCta: "Continue",
   orderPending: "Preparing…",
   stripeRedirectHint: "You continue to secure Stripe payment on the next step.",
   freeOrderHint: "Continue to create your free workspace — no card required.",
@@ -107,6 +110,7 @@ export function buildUnifiedCheckoutLabels(section: unknown): UnifiedCheckoutLab
     totalPending: asString(s.totalPending, EN.totalPending),
     includedTitle: asString(s.includedTitle, EN.includedTitle),
     orderCta: asString(s.orderCta, EN.orderCta),
+    continueRegistrationCta: asString(s.continueRegistrationCta, EN.continueRegistrationCta),
     orderPending: asString(s.orderPending, EN.orderPending),
     stripeRedirectHint: asString(s.stripeRedirectHint, EN.stripeRedirectHint),
     freeOrderHint: asString(s.freeOrderHint, EN.freeOrderHint),
