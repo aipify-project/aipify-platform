@@ -95,6 +95,7 @@ export const PLATFORM_NAV_GROUPS: PlatformNavGroup[] = [
       { id: "masterEngineInventory", labelKey: "platform.nav.masterEngineInventory" },
       { id: "publishAndVerify", labelKey: "platform.nav.publishAndVerify" },
       { id: "kompisAi", labelKey: "platform.nav.kompisAi" },
+      { id: "controlCenter", labelKey: "platform.nav.controlCenter" },
       { id: "system", labelKey: "platform.nav.system" },
     ],
   },

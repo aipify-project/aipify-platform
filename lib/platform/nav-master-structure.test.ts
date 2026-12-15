@@ -34,8 +34,10 @@ test("operations owns Drift hubs plus system; modules exclude productManagement 
   const modules = PLATFORM_NAV_GROUPS.find((g) => g.id === "modules");
   assert.deepEqual(operations!.items.map((i) => i.id), [
     "operationsOverview",
+    "masterEngineInventory",
     "publishAndVerify",
     "kompisAi",
+    "controlCenter",
     "system",
   ]);
   assert.deepEqual(modules!.items.map((i) => i.id), [
@@ -78,6 +80,7 @@ test("dashboard active only on /platform exact path", () => {
   assert.equal(getPlatformActiveNavId("/platform/"), "overview");
   assert.notEqual(getPlatformActiveNavId("/platform/operations/overview"), "overview");
   assert.equal(getPlatformActiveNavId("/platform/installations"), "operationsOverview");
+  assert.equal(getPlatformActiveNavId("/platform/control-center"), "controlCenter");
   assert.equal(getPlatformActiveNavId("/platform/system"), "system");
   assert.equal(getPlatformActiveNavId("/platform/website-verification"), "publishAndVerify");
   assert.equal(getPlatformActiveNavId("/platform/operations/deployments"), "publishAndVerify");
@@ -96,6 +99,7 @@ test("locale parity for dashboard and reorganized labels", () => {
     const data = JSON.parse(readFileSync(join(ROOT, `locales/${locale}/platform.json`), "utf8")) as {
       navGroups?: Record<string, string>;
       nav?: Record<string, string>;
+      controlCenter?: { title?: string };
       sellersHub?: { tabsLabel?: string };
     };
     assert.ok(data.navGroups?.dashboard, locale);
@@ -104,12 +108,15 @@ test("locale parity for dashboard and reorganized labels", () => {
     assert.ok(data.navGroups?.billing, locale);
     assert.ok(data.navGroups?.settings, locale);
     assert.ok(data.nav?.overview, locale);
+    assert.ok(data.nav?.controlCenter, locale);
     assert.ok(data.nav?.system, locale);
+    assert.ok(data.controlCenter?.title, locale);
     assert.ok(data.sellersHub?.tabsLabel, locale);
   }
   const no = JSON.parse(readFileSync(join(ROOT, "locales/no/platform.json"), "utf8")) as {
     navGroups: Record<string, string>;
     nav: Record<string, string>;
+    controlCenter: { title: string };
   };
   assert.equal(no.navGroups.dashboard, "Dashboard");
   assert.equal(no.navGroups.support, "Support");
@@ -117,7 +124,9 @@ test("locale parity for dashboard and reorganized labels", () => {
   assert.equal(no.navGroups.billing, "Salg og økonomi");
   assert.equal(no.navGroups.settings, "Innstillinger");
   assert.equal(no.nav.overview, "Dashboard");
+  assert.equal(no.nav.controlCenter, "Kontrollsenter");
   assert.equal(no.nav.system, "Systeminnstillinger");
+  assert.equal(no.controlCenter.title, "Plattformkontrollsenter");
 });
 
 console.log("platform-nav-master-structure: all tests passed");

@@ -385,7 +385,8 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Продажі",
     "emailStudio": "Студія електронної пошти",
-    "masterEngineInventory": "Основні рушії"
+    "masterEngineInventory": "Основні рушії",
+    "controlCenter": "Центр керування"
   },
   "executive": {
     "title": "Виконавчий центр",
@@ -11013,5 +11014,69 @@
     },
     "emptyTitle": "Немає зареєстрованих рушіїв",
     "emptyBody": "Запечатаний головний реєстр не має рядків інвентарю для показу."
+  },
+  "controlCenter": {
+    "title": "Центр керування Platform",
+    "subtitle": "Лише для читання: інвентар головних рушіїв, шлюзів комунікації та пов’язаних поверхонь Platform. Роботи залишаються вимкненими до окремого дозволу.",
+    "kompisHint": "Потрібне ясніше пояснення статусу? Buddy допоможе — ця сторінка не запускає роботів і не надсилає пошту.",
+    "contractVersionLabel": "Контракт master registry",
+    "gatesTitle": "Шлюзи комунікації та доставки",
+    "gatesHint": "Fail-closed шлюзи. Armed означає лише увімкнений прапорець — не доказ live доставки клієнтам.",
+    "gateArmed": "Увімкнено",
+    "gateDisarmed": "Вимкнено",
+    "robotsReadOnly": "Запуск роботів і привілейовані елементи оркестрації на цій сторінці недоступні.",
+    "linksTitle": "Пов’язані поверхні Platform",
+    "inventoryTitle": "Інвентар головних рушіїв",
+    "inventoryHint": "Проєкція із запечатаного master registry. Невідомі або часткові докази ніколи не показують healthy.",
+    "gates": {
+      "sharedProviderSend": "Спільна системна електронна пошта (надсилання провайдера)",
+      "supportTransport": "Транспорт e-mail підтримки",
+      "supportDeliveryLive": "Доставка e-mail підтримки live",
+      "guestReplyCore": "Відповідь гостя Core",
+      "connectRobots": "Роботи Connect"
+    },
+    "links": {
+      "languageCenter": "Мовний центр",
+      "emailStudio": "Email Studio",
+      "communications": "Комунікації",
+      "support": "Підтримка",
+      "systemStatus": "Статус системи"
+    },
+    "columns": {
+      "engine": "Рушій",
+      "readiness": "Готовність каталогу",
+      "evidence": "Доказ runtime",
+      "health": "Стан",
+      "layer": "Шар власника"
+    },
+    "opsLinksTitle": "Фінанси, ліцензії та операції",
+    "robotHealth": {
+      "title": "Стан роботів і завдань",
+      "hint": "Workers залишаються вимкненими до окремого дозволу. Лічильники й останній запуск — лише перевірені, ніколи вигадані.",
+      "statusLabel": "Статус робота",
+      "statusInactive": "Неактивний",
+      "statusUnknown": "Невідомо",
+      "lastRunLabel": "Останній запуск",
+      "jobCountsLabel": "Кількість завдань",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Неперевірено",
+      "deadLetterContractOnly": "Підтримано в контракті — без live-лічильників",
+      "routingNote": "Маршрутизація повторно використовує companion claim/lease. Durable Connect jobs лишаються prepared-only до дозволу.",
+      "durableVerified": "Довговічна персистентність Connect перевірена.",
+      "durableUnverified": "Довговічна персистентність Connect ще не перевірена."
+    },
+    "privileged": {
+      "title": "Привілейоване керування роботами",
+      "hint": "Старт, скасування та бюджет потребуватимуть ролі, підтвердження й аудиту. На цій сторінці недоступні.",
+      "confirmation": "Потрібне буде явне підтвердження оператора.",
+      "audit": "Кожну привілейовану дію буде зааудійовано.",
+      "roleGate": "Застосовуватимуться шлюзи ролі та прав.",
+      "unavailable": "Керування недоступне до пізнішого авторизованого пакета."
+    },
+    "opsLinks": {
+      "finance": "Фінанси",
+      "licenses": "Ліцензії",
+      "operations": "Огляд операцій"
+    }
   }
 }

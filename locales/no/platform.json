@@ -366,7 +366,8 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Salg",
     "emailStudio": "E-poststudio",
-    "masterEngineInventory": "Hovedmotorer"
+    "masterEngineInventory": "Hovedmotorer",
+    "controlCenter": "Kontrollsenter"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -10793,5 +10794,69 @@
     },
     "emptyTitle": "Ingen motorer registrert",
     "emptyBody": "Det forseglede hovedregisteret har ingen inventarrader å vise."
+  },
+  "controlCenter": {
+    "title": "Plattformkontrollsenter",
+    "subtitle": "Skrivebeskyttet oversikt over hovedmotorer, kommunikasjonsporter og tilhørende Platform-flater. Robotene forblir av til de er særskilt autorisert.",
+    "kompisHint": "Trenger du en klarere forklaring av status? Kompis kan hjelpe — denne siden starter ikke roboter og sender ikke e-post.",
+    "contractVersionLabel": "Master registry-kontrakt",
+    "gatesTitle": "Kommunikasjons- og leveringsporter",
+    "gatesHint": "Fail-closed porter. Armed betyr bare at et flagg er på — ikke bevis for live kundeleveranse.",
+    "gateArmed": "Aktivert",
+    "gateDisarmed": "Deaktivert",
+    "robotsReadOnly": "Oppstart av roboter og privilegerte orkestreringskontroller er ikke tilgjengelig på denne siden.",
+    "linksTitle": "Relaterte Platform-flater",
+    "inventoryTitle": "Inventar for hovedmotorer",
+    "inventoryHint": "Projeksjon fra det forseglede master registry. Ukjent eller delvis evidens vises aldri som sunn.",
+    "gates": {
+      "sharedProviderSend": "Delt system-e-post (leverandørsending)",
+      "supportTransport": "Support e-posttransport",
+      "supportDeliveryLive": "Support e-postleveranse live",
+      "guestReplyCore": "Gjestesvar Core",
+      "connectRobots": "Connect-roboter"
+    },
+    "links": {
+      "languageCenter": "Språksenter",
+      "emailStudio": "E-poststudio",
+      "communications": "Kommunikasjon",
+      "support": "Support",
+      "systemStatus": "Systemstatus"
+    },
+    "columns": {
+      "engine": "Motor",
+      "readiness": "Katalogklarhet",
+      "evidence": "Kjøringsevidens",
+      "health": "Helse",
+      "layer": "Eierlag"
+    },
+    "opsLinksTitle": "Økonomi, lisenser og drift",
+    "robotHealth": {
+      "title": "Robot- og jobbhelse",
+      "hint": "Arbeidere forblir av til de er særskilt autorisert. Antall og sist kjørt vises bare når de er verifisert — aldri funnet på.",
+      "statusLabel": "Robotstatus",
+      "statusInactive": "Inaktiv",
+      "statusUnknown": "Ukjent",
+      "lastRunLabel": "Sist kjørt",
+      "jobCountsLabel": "Jobbantall",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Uverifisert",
+      "deadLetterContractOnly": "Støttet i kontrakt — ingen live-tall ennå",
+      "routingNote": "Ruting gjenbruker companion claim/lease. Connect durable jobs forblir forberedt til autorisasjon.",
+      "durableVerified": "Varig Connect-persistens er verifisert.",
+      "durableUnverified": "Varig Connect-persistens er ikke verifisert ennå."
+    },
+    "privileged": {
+      "title": "Privilegerte robotkontroller",
+      "hint": "Start, avbryt og budsjettkontroller vil kreve rolle, bekreftelse og revisjon. De er ikke tilgjengelige på denne siden.",
+      "confirmation": "Eksplisitt operatørbekreftelse vil være påkrevd.",
+      "audit": "Hver privilegert handling vil bli revidert.",
+      "roleGate": "Rolle- og rettighetsporter vil gjelde.",
+      "unavailable": "Kontroller er utilgjengelige til en senere autorisert pakke."
+    },
+    "opsLinks": {
+      "finance": "Økonomi",
+      "licenses": "Lisenser",
+      "operations": "Driftsoversikt"
+    }
   }
 }

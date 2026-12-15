@@ -385,7 +385,8 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Sales",
     "emailStudio": "Email Studio",
-    "masterEngineInventory": "Master engines"
+    "masterEngineInventory": "Master engines",
+    "controlCenter": "Control Center"
   },
   "executive": {
     "title": "Executive Center",
@@ -11016,5 +11017,69 @@
     },
     "emptyTitle": "No engines registered",
     "emptyBody": "The sealed Master Registry has no inventory rows to display."
+  },
+  "controlCenter": {
+    "title": "Platform Control Center",
+    "subtitle": "Read-only inventory of master engines, communication gates, and related Platform surfaces. Robots stay off until separately authorized.",
+    "kompisHint": "Need a clearer view of what is ready? Buddy can help explain status — this page never starts robots or sends mail.",
+    "contractVersionLabel": "Master registry contract",
+    "gatesTitle": "Communication and delivery gates",
+    "gatesHint": "Fail-closed gates. Armed only means a feature flag is on — not proof of live customer delivery.",
+    "gateArmed": "Armed",
+    "gateDisarmed": "Disarmed",
+    "robotsReadOnly": "Robot start and privileged orchestration controls are not available on this page.",
+    "linksTitle": "Related Platform surfaces",
+    "inventoryTitle": "Master engine inventory",
+    "inventoryHint": "Projection from the sealed master registry. Unknown or partial evidence never shows as healthy.",
+    "gates": {
+      "sharedProviderSend": "Shared system email provider send",
+      "supportTransport": "Support email transport",
+      "supportDeliveryLive": "Support email delivery live",
+      "guestReplyCore": "Guest reply Core",
+      "connectRobots": "Connect robots"
+    },
+    "links": {
+      "languageCenter": "Language Center",
+      "emailStudio": "Email Studio",
+      "communications": "Communications",
+      "support": "Support",
+      "systemStatus": "System status"
+    },
+    "columns": {
+      "engine": "Engine",
+      "readiness": "Catalog readiness",
+      "evidence": "Runtime evidence",
+      "health": "Health",
+      "layer": "Owner layer"
+    },
+    "opsLinksTitle": "Finance, licenses, and operations",
+    "robotHealth": {
+      "title": "Robot and job health",
+      "hint": "Workers stay off until separately authorized. Counts and last-run times are shown only when verified — never invented.",
+      "statusLabel": "Robot status",
+      "statusInactive": "Inactive",
+      "statusUnknown": "Unknown",
+      "lastRunLabel": "Last run",
+      "jobCountsLabel": "Job counts",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Unverified",
+      "deadLetterContractOnly": "Supported in contract — no live counts yet",
+      "routingNote": "Routing reuses the companion claim and lease pattern. Connect durable jobs stay prepared-only until authorized.",
+      "durableVerified": "Durable Connect persistence is verified.",
+      "durableUnverified": "Durable Connect persistence is not verified yet."
+    },
+    "privileged": {
+      "title": "Privileged robot controls",
+      "hint": "Start, cancel, and budget controls will require role, confirmation, and audit. They are not available on this page.",
+      "confirmation": "Explicit operator confirmation will be required.",
+      "audit": "Every privileged action will be audited.",
+      "roleGate": "Role and entitlement gates will apply.",
+      "unavailable": "Controls are unavailable until a later authorized package."
+    },
+    "opsLinks": {
+      "finance": "Finance",
+      "licenses": "Licenses",
+      "operations": "Operations overview"
+    }
   }
 }

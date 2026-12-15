@@ -385,7 +385,8 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Försäljning",
     "emailStudio": "E-poststudio",
-    "masterEngineInventory": "Huvudmotorer"
+    "masterEngineInventory": "Huvudmotorer",
+    "controlCenter": "Kontrollcenter"
   },
   "executive": {
     "title": "Executive Center",
@@ -11013,5 +11014,69 @@
     },
     "emptyTitle": "Inga motorer registrerade",
     "emptyBody": "Det förseglade huvudregistret har inga inventeringsrader att visa."
+  },
+  "controlCenter": {
+    "title": "Plattformskontrollcenter",
+    "subtitle": "Skrivskyddad inventering av huvudmotorer, kommunikationsgrindar och relaterade Platform-ytor. Robotar förblir av tills de auktoriseras separat.",
+    "kompisHint": "Behöver du en tydligare statusförklaring? Kompis kan hjälpa — den här sidan startar inte robotar och skickar inte e-post.",
+    "contractVersionLabel": "Master registry-kontrakt",
+    "gatesTitle": "Kommunikations- och leveransgrindar",
+    "gatesHint": "Fail-closed grindar. Armed betyder bara att en flagga är på — inte bevis för live kundleverans.",
+    "gateArmed": "Aktiverad",
+    "gateDisarmed": "Inaktiverad",
+    "robotsReadOnly": "Robotstart och privilegierade orkestreringskontroller finns inte på den här sidan.",
+    "linksTitle": "Relaterade Platform-ytor",
+    "inventoryTitle": "Inventering av huvudmotorer",
+    "inventoryHint": "Projektion från det förseglade master registry. Okänd eller partiell evidens visas aldrig som hälsosam.",
+    "gates": {
+      "sharedProviderSend": "Delad system-e-post (leverantörssändning)",
+      "supportTransport": "Support e-posttransport",
+      "supportDeliveryLive": "Support e-postleverans live",
+      "guestReplyCore": "Gästsvar Core",
+      "connectRobots": "Connect-robotar"
+    },
+    "links": {
+      "languageCenter": "Språkcenter",
+      "emailStudio": "E-poststudio",
+      "communications": "Kommunikation",
+      "support": "Support",
+      "systemStatus": "Systemstatus"
+    },
+    "columns": {
+      "engine": "Motor",
+      "readiness": "Katalogberedskap",
+      "evidence": "Körningsevidens",
+      "health": "Hälsa",
+      "layer": "Ägarlager"
+    },
+    "opsLinksTitle": "Ekonomi, licenser och drift",
+    "robotHealth": {
+      "title": "Robot- och jobbhälsa",
+      "hint": "Workers förblir av tills de auktoriseras separat. Antal och senaste körning visas bara när de är verifierade — aldrig påhittade.",
+      "statusLabel": "Robotstatus",
+      "statusInactive": "Inaktiv",
+      "statusUnknown": "Okänd",
+      "lastRunLabel": "Senaste körning",
+      "jobCountsLabel": "Jobbantal",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Overifierad",
+      "deadLetterContractOnly": "Stöds i kontrakt — inga live-tal ännu",
+      "routingNote": "Routing återanvänder companion claim/lease. Connect durable jobs förblir förberedda tills auktorisation.",
+      "durableVerified": "Varaktig Connect-persistens är verifierad.",
+      "durableUnverified": "Varaktig Connect-persistens är inte verifierad ännu."
+    },
+    "privileged": {
+      "title": "Privilegierade robotkontroller",
+      "hint": "Start, avbryt och budgetkontroller kommer att kräva roll, bekräftelse och revision. De finns inte på den här sidan.",
+      "confirmation": "Explicit operatörsbekräftelse kommer att krävas.",
+      "audit": "Varje privilegierad åtgärd kommer att granskas.",
+      "roleGate": "Roll- och behörighetsgrindar kommer att gälla.",
+      "unavailable": "Kontroller är otillgängliga tills ett senare auktoriserat paket."
+    },
+    "opsLinks": {
+      "finance": "Ekonomi",
+      "licenses": "Licenser",
+      "operations": "Driftöversikt"
+    }
   }
 }

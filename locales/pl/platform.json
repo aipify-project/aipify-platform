@@ -385,7 +385,8 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Sprzedaż",
     "emailStudio": "Studio e-mail",
-    "masterEngineInventory": "Silniki główne"
+    "masterEngineInventory": "Silniki główne",
+    "controlCenter": "Centrum sterowania"
   },
   "executive": {
     "title": "Centrum wykonawcze",
@@ -11013,5 +11014,69 @@
     },
     "emptyTitle": "Brak zarejestrowanych silników",
     "emptyBody": "Zapieczętowany rejestr główny nie ma wierszy inwentarza do wyświetlenia."
+  },
+  "controlCenter": {
+    "title": "Centrum sterowania Platformą",
+    "subtitle": "Tylko do odczytu: inventarz silników głównych, bram komunikacji i powiązanych powierzchni Platform. Roboty pozostają wyłączone do osobnej autoryzacji.",
+    "kompisHint": "Potrzebujesz jaśniejszego wyjaśnienia statusu? Buddy pomoże — ta strona nie uruchamia robotów i nie wysyła poczty.",
+    "contractVersionLabel": "Kontrakt master registry",
+    "gatesTitle": "Bramy komunikacji i dostawy",
+    "gatesHint": "Bramy fail-closed. Armed oznacza tylko włączoną flagę — nie dowód live dostawy do klientów.",
+    "gateArmed": "Uzbrojone",
+    "gateDisarmed": "Rozbrojone",
+    "robotsReadOnly": "Uruchamianie robotów i uprzywilejowane sterowanie orkiestracją nie są dostępne na tej stronie.",
+    "linksTitle": "Powiązane powierzchnie Platform",
+    "inventoryTitle": "Inventarz silników głównych",
+    "inventoryHint": "Projekcja z zapieczętowanego master registry. Nieznane lub częściowe dowody nigdy nie pokazują zdrowego stanu.",
+    "gates": {
+      "sharedProviderSend": "Wspólna poczta systemowa (wysyłka dostawcy)",
+      "supportTransport": "Transport e-mail wsparcia",
+      "supportDeliveryLive": "Dostawa e-mail wsparcia na żywo",
+      "guestReplyCore": "Odpowiedź gościa Core",
+      "connectRobots": "Roboty Connect"
+    },
+    "links": {
+      "languageCenter": "Centrum językowe",
+      "emailStudio": "Studio e-mail",
+      "communications": "Komunikacja",
+      "support": "Wsparcie",
+      "systemStatus": "Status systemu"
+    },
+    "columns": {
+      "engine": "Silnik",
+      "readiness": "Gotowość katalogu",
+      "evidence": "Dowód runtime",
+      "health": "Zdrowie",
+      "layer": "Warstwa właściciela"
+    },
+    "opsLinksTitle": "Finanse, licencje i operacje",
+    "robotHealth": {
+      "title": "Zdrowie robotów i zadań",
+      "hint": "Workery pozostają wyłączone do osobnej autoryzacji. Liczniki i ostatni przebieg tylko gdy zweryfikowane — nigdy wymyślane.",
+      "statusLabel": "Status robota",
+      "statusInactive": "Nieaktywny",
+      "statusUnknown": "Nieznany",
+      "lastRunLabel": "Ostatni przebieg",
+      "jobCountsLabel": "Liczba zadań",
+      "deadLetterLabel": "Dead-letter",
+      "unverified": "Niezweryfikowane",
+      "deadLetterContractOnly": "Wsparte w kontrakcie — brak live-liczników",
+      "routingNote": "Routing ponownie używa wzorca companion claim/lease. Durable Connect jobs pozostają prepared-only do autoryzacji.",
+      "durableVerified": "Trwała persystencja Connect jest zweryfikowana.",
+      "durableUnverified": "Trwała persystencja Connect nie jest jeszcze zweryfikowana."
+    },
+    "privileged": {
+      "title": "Uprzywilejowane sterowanie robotami",
+      "hint": "Start, anulowanie i budżet będą wymagać roli, potwierdzenia i audytu. Niedostępne na tej stronie.",
+      "confirmation": "Wymagane będzie jawne potwierdzenie operatora.",
+      "audit": "Każda uprzywilejowana akcja będzie audytowana.",
+      "roleGate": "Zastosowane będą bramy roli i uprawnień.",
+      "unavailable": "Sterowanie niedostępne do późniejszego autoryzowanego pakietu."
+    },
+    "opsLinks": {
+      "finance": "Finanse",
+      "licenses": "Licencje",
+      "operations": "Przegląd operacji"
+    }
   }
 }

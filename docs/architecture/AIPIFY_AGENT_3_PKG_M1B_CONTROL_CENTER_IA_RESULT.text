@@ -1,0 +1,37 @@
+AIPIFY_AGENT_3_PKG_M1B_CONTROL_CENTER_IA_RESULT
+Date: 2026-12-15 | Agent 3 (Platform Control Center & Communication)
+Upstream: PKG-M1 read-only Control Center · PKG-M0 CLOSED · Owner FINAL ownership
+Agent 2 remains owner of shared Core contracts
+
+======================================================================
+SCOPE
+======================================================================
+Continue FOUNDATION_V1 Control Center IA (read-only):
+  - Robot / job health (honest inactive; no invented counts)
+  - Privileged controls confirmation design (unavailable)
+  - Ops hub links: Finance, Licenses, Operations overview
+No remapping. No robot activation. No M0 repeat. No Preview polling.
+
+======================================================================
+DELIVERED
+======================================================================
+  lib/platform/control-center/view-model.ts (+ robotHealth, privilegedControls, opsHubLinks)
+  lib/platform/control-center/view-model.test.ts
+  app/platform/control-center/page.tsx
+  locales/{en,no,sv,da,pl,uk,es}/platform.json (robotHealth, privileged, opsLinks)
+
+Sources:
+  MASTER_ORCHESTRATION_DESIGN (sealed import)
+  CONNECT_ROBOTS_ACTIVATED=false
+  CONNECT_DURABLE_PERSISTENCE_VERIFIED=false
+
+======================================================================
+STATUS
+======================================================================
+PKG_M1B_IA_READ_ONLY=true
+PARALLEL_SYSTEMS=false
+OVERALL_COMPLETE=false
+PR=https://github.com/aipify-project/aipify-platform/pull/973
+NOTE=Push then stop — Preview pending OK without poll.
+
+END
