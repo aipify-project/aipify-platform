@@ -763,8 +763,9 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   ) {
     return "publishAndVerify";
   }
+  // Deep-link compatibility: master-engines redirects into Control Center engines tab.
   if (pathname.startsWith("/platform/operations/master-engines")) {
-    return "masterEngineInventory";
+    return "controlCenter";
   }
   if (
     pathname.startsWith("/platform/operations/overview") ||
