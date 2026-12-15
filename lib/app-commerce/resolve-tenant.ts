@@ -1,13 +1,23 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
+import {
+  collectActiveBillableProductKeys,
+  isBillableCommerceSubscription,
+} from "./product-subscription-gate";
 
 export type CommerceTenantContext = {
   userId: string;
   email: string | null;
   organizationId: string;
   customerId: string | null;
+  /**
+   * True when any billable (non-internal) active/trialing subscription exists.
+   * Informational only — must not globally block cross-product checkout.
+   */
   hasActivePaidSubscription: boolean;
+  /** Catalog product keys with active billable entitlement on this customer. */
+  activeBillableProductKeys: string[];
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -69,6 +79,7 @@ export async function resolveCommerceTenantContext(
   if (!organizationId) return null;
 
   let hasActivePaidSubscription = false;
+  let activeBillableProductKeys: string[] = [];
 
   if (!customerId) {
     const { data: customer } = await supabase
@@ -95,15 +106,22 @@ export async function resolveCommerceTenantContext(
   }
 
   if (customerId) {
-    const { data: subscription } = await supabase
+    const { data: subscriptions } = await supabase
       .from("subscriptions")
-      .select("status")
-      .eq("customer_id", customerId)
-      .limit(1)
-      .maybeSingle();
-    const status =
-      subscription && typeof subscription.status === "string" ? subscription.status : "";
-    hasActivePaidSubscription = status === "active" || status === "trialing";
+      .select("status, provider, price_amount, product_package_key, plan_key")
+      .eq("customer_id", customerId);
+
+    const rows = Array.isArray(subscriptions) ? subscriptions : [];
+    activeBillableProductKeys = collectActiveBillableProductKeys(rows);
+    hasActivePaidSubscription = rows.some((row) =>
+      isBillableCommerceSubscription({
+        status: typeof row.status === "string" ? row.status : null,
+        provider: typeof row.provider === "string" ? row.provider : null,
+        price_amount: typeof row.price_amount === "number" ? row.price_amount : null,
+        product_package_key:
+          typeof row.product_package_key === "string" ? row.product_package_key : null,
+      }),
+    );
   }
 
   return {
@@ -112,5 +130,6 @@ export async function resolveCommerceTenantContext(
     organizationId,
     customerId,
     hasActivePaidSubscription,
+    activeBillableProductKeys,
   };
 }

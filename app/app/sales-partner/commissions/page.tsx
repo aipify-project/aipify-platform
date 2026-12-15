@@ -2,6 +2,10 @@ import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
+/**
+ * Commission / earnings / monthly history / payouts overview.
+ * Tenant commercial → sales hub. CSP → thin-host settlement (bank edit stays on profile).
+ */
 export default async function SalesPartnerCommissionsPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
@@ -14,5 +18,7 @@ export default async function SalesPartnerCommissionsPage() {
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/sales?tab=commissions");
   }
-  redirect("/partners/settlement");
+
+  const PartnersSettlement = (await import("@/app/partners/settlement/page")).default;
+  return <PartnersSettlement />;
 }

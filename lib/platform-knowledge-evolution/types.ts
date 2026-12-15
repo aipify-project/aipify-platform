@@ -57,8 +57,15 @@ export type KnowledgeArticle = {
   subcategory_key?: string | null;
   ownership_scope?: string | null;
   audiences?: string[];
+  visibility_purposes?: string[];
   product_refs?: string[];
   panel_refs?: string[];
+  program_scope?: string | null;
+  audience_classification_status?:
+    | "pending_classification"
+    | "classified"
+    | "not_applicable"
+    | null;
   canonical_url?: string | null;
   source_ref?: string | null;
   source_content_hash?: string | null;

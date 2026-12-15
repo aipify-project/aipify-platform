@@ -1,0 +1,165 @@
+AIPIFY — YES PACK V1.1 (PREPARED — NOT EXECUTED)
+TITLE: Ordinary Aipify-controlled APP customer organization — Aipify Demo
+DATE: 2026-12-15
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO CREATE · NO SQL APPLY · NO STRIPE · NO CHECKOUT OPEN
+FEATURE_OWNER: CUSTOMER APP (ordinary registration) · PLATFORM ADMIN (oversight only)
+ENVIRONMENT: Production Core qbcqoixhrvhnuwphefvw + APP app.aipify.ai
+
+Hard exclusions (binding):
+  - Do NOT modify AIP-000002 Aipify Group AS (97a4bbcd-a223-47bd-9a3e-eadab02aaf1c)
+  - Do NOT alter its lifetime / aipify_internal_non_billable subscription, permissions, or ownership
+  - Do NOT modify platform company 2697c432-… (slug=aipify, is_platform=true)
+  - Do NOT use support@aipify.ai as Demo owner
+  - Do NOT modify external customer organizations
+  - Do NOT fabricate internal lifetime / non-billable license on Demo
+  - Do NOT grant privileged checkout bypass
+  - Preserve all 51 verified LIVE Stripe price bindings
+
+========================================================================
+OWNER IDENTITY (CONFIRMED)
+========================================================================
+Owner email:  demo@aipify.ai
+RO Production auth.users (2026-12-15): demo@aipify.ai NOT present yet
+  → Treat as designated mailbox / identity for ordinary APP registration
+  → Supabase Auth user is created at passwordless sign-in / register (Agent 2)
+  → Do not invent Auth admin user rows or passwords
+
+========================================================================
+LEGAL ORGANIZATION NUMBER — SEPARATE APP WORKSPACE (VERIFIED CONTRACT)
+========================================================================
+Question: Can Aipify Group AS have a separate ordinary APP workspace under its
+existing legal organization number without duplicating the legal Platform company?
+
+Answer: YES — under current Production Core create / registration contracts.
+
+Evidence:
+  1) Platform company (legal Platform identity) remains one row:
+       2697c432-d03d-44f6-839c-66200fd20b55 · slug=aipify · is_platform=true
+  2) AIP-000002 is platform-linked (is_platform=true), organization_number=null today,
+     lifetime provider=aipify_internal_non_billable (must stay untouched).
+  3) create_platform_portal_customer duplicate orgnr check (global identity migration):
+       - Only against ordinary companies (co.is_platform=false)
+       - Explicitly excludes platform company + AIP-000002 id
+       - Inserts a NEW companies row with is_platform=false
+       → Does NOT clone or mutate the Platform company record
+  4) Ordinary APP path complete_aipify_workspace_registration:
+       - Creates / updates an ordinary company (is_platform=false)
+       - Stores organization_number on the new customer row
+       - No unique DB index on customers.organization_number
+       - Does not require mutating AIP-000002 or platform company
+  5) slug aipify-demo is free (orgs / customers / companies)
+
+Therefore: Demo may use the verified Aipify Group AS legal organization number
+as customer.organization_number on a NEW ordinary APP company+customer+organization
+triple, while Platform company + AIP-000002 lifetime remain untouched.
+
+Owner must still SUPPLY the verified orgnr digits (never invent in chat/agent).
+
+========================================================================
+PROPOSED IDENTITY
+========================================================================
+Display / legal name:  Aipify Demo
+Slug:                  aipify-demo
+Country:               NO (unless owner specifies otherwise)
+Organization number:   OWNER_SUPPLIED verified Aipify Group AS legal orgnr
+Environment:           ordinary APP commercial lifecycle
+is_platform:           false (new ordinary company — never reuse platform company)
+Account owner:         demo@aipify.ai
+No internal lifetime entitlement on create.
+No Sales Partner commercial license seed.
+No Stripe subscription seed beyond ordinary registration trial (see below).
+
+========================================================================
+REQUIRED PATH — ORDINARY APP REGISTRATION (P1 ONLY)
+========================================================================
+Path P2 Platform create is NOT the preferred path for this update.
+Use ordinary APP registration after Agent 2 confirms passwordless readiness.
+
+Sequence:
+  1) Agent 2 confirms passwordless ready for owned @aipify.ai (demo@aipify.ai)
+  2) demo@aipify.ai completes passwordless auth → Production auth.users exists
+  3) Owner completes ordinary establish-workspace / register-workspace
+     (complete_aipify_workspace_registration) with:
+       company_name = Aipify Demo (or owner-approved display)
+       slug target aipify-demo (unique slug helper may suffix if needed — prefer exact)
+       organization_number = OWNER_SUPPLIED verified legal orgnr
+       business_email = demo@aipify.ai (must match auth email)
+       country = NO
+  4) Resulting records: ordinary company is_platform=false · customer · organization
+     · organization_users owner = demo@
+  5) Expected ordinary trial subscription from registration RPC (Starter Trial /
+     status=trialing · price 0) — this is ordinary lifecycle, NOT
+     aipify_internal_non_billable and NOT a fabricated Platform lifetime.
+     Product-scoped checkout gate still allows first Sales Partner Starter purchase.
+  6) AIP-000002 + platform company unchanged
+
+Agent 1 / Agent 2 boundary:
+  - Agent 2 owns passwordless readiness confirmation
+  - Agent 1 does not implement passwordless and does not create Auth users
+  - Agent 1 does not execute create until exact owner YES below
+
+========================================================================
+EXACT OWNER APPROVAL TOKEN
+========================================================================
+
+YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+path=P1_ordinary_app_registration
+organization_number=<OWNER_SUPPLIED_VERIFIED_AIPIFY_GROUP_AS_ORGNR>
+country=NO
+slug=aipify-demo
+display_name=Aipify Demo
+owner_email=demo@aipify.ai
+agent2_passwordless=ready
+preserve_platform_org=AIP-000002
+preserve_lifetime=aipify_internal_non_billable
+
+Do not send YES until Agent 2 has confirmed passwordless readiness for demo@.
+
+========================================================================
+EXPECTED RECORDS (after YES execute — verify RO)
+========================================================================
+companies:     NEW row · slug≈aipify-demo · is_platform=false
+               (platform company 2697c432-… unchanged)
+customers:     NEW row · Aipify Demo · organization_number=<supplied>
+               email=demo@aipify.ai · NOT AIP-000002
+organizations: NEW · name=Aipify Demo · status=active
+organization_users: owner membership for demo@ · status=active
+subscriptions (Demo): ordinary Starter Trial trialing only (if registration RPC
+               still seeds trial) — never aipify_internal_non_billable
+AIP-000002:    subscriptions provider=aipify_internal_non_billable active UNCHANGED
+               organization_users / ownership UNCHANGED
+
+========================================================================
+VERIFICATION (RO after YES execute)
+========================================================================
+1) Demo company.is_platform=false
+2) Demo organization_id ≠ 97a4bbcd-… and ≠ platform company id
+3) get_app_organization_context for demo@ session → Demo organization_id
+4) AIP-000002 lifetime subscription row b1f1ce00-5b65-… untouched
+5) Checkout still closed until YES_AUTHORIZED_CUSTOMER_ORG + CHECKOUT_FLAGS
+6) 51 LIVE price bindings unchanged
+
+========================================================================
+ROLLBACK / RECOVERY
+========================================================================
+Soft: suspend Demo organization_users; mark Demo customer/org inactive
+Never cascade into AIP-000002, platform company, or LIVE Stripe catalog
+If paid Stripe sub exists later: cancel via ordinary Stripe/cancel policy
+
+========================================================================
+CONTINUATION (separate YES — unchanged order)
+========================================================================
+1) RO verify Demo eligibility
+2) YES_AUTHORIZED_CUSTOMER_ORG organization_id=<Demo UUID>
+3) YES_PRODUCTION_CHECKOUT_FLAGS
+4) YES_FIRST_ORDINARY_APP_PURCHASE (Sales Partner Starter)
+
+Refs:
+  docs/platform/AIPIFY_AIPIFY_DEMO_CONTINUATION_AFTER_CREATE_V1.text
+  docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
+  docs/platform/AIPIFY_PRODUCT_SCOPED_CHECKOUT_SUBSCRIPTION_GATE_RESULT_V1.text
+  create_platform_portal_customer orgnr exclusion: AIP-000002 + is_platform
+  complete_aipify_workspace_registration: ordinary company is_platform=false
+
+END OF YES PACK V1.1.

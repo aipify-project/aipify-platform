@@ -12,6 +12,11 @@ export { createAppCommerceCheckout } from "./create-commerce-checkout";
 export { buildCommerceInvoiceReadModel } from "./invoices-read";
 export { tenantHasActiveCommercialSalesPartnerLicense } from "./commercial-license-entitlement";
 export {
+  collectActiveBillableProductKeys,
+  evaluateProductSubscriptionCheckoutGate,
+  isBillableCommerceSubscription,
+} from "./product-subscription-gate";
+export {
   listStripeHostedInvoicesForCustomer,
   listStripeSubscriptionBillingForCustomer,
   resolveStripeInvoiceReceiptUrl,
@@ -90,6 +95,66 @@ export type {
   StripeLiveOwnerManifestRow,
   StripeLiveOwnerManifestDisplayRow,
 } from "./stripe-live-owner-price-manifest-v1";
+export {
+  COMMERCIAL_PRODUCT_VIEW_PREFERENCE_KEY,
+  isCommercialProductViewMode,
+  readCommercialProductViewPreference,
+  writeCommercialProductViewPreference,
+  sellerRowToCommercialProductCard,
+} from "./commercial-product-card";
+export type {
+  CommercialProductCardAudience,
+  CommercialProductCardModel,
+  CommercialProductViewMode,
+} from "./commercial-product-card";
+export { getStripeLiveReconcileStatusV2 } from "./stripe-live-reconcile-status-v2";
+export type { StripeLiveReconcileStatusV2 } from "./stripe-live-reconcile-status-v2";
+export {
+  STRIPE_LIVE_BOOKING_PRICE_MANIFEST_V1,
+  STRIPE_LIVE_RENTAL_PRICE_MANIFEST_V1,
+  STRIPE_LIVE_BOOKING_RENTAL_EXPECTED_COUNT,
+  listStripeLiveBookingRentalRowsV1,
+} from "./stripe-live-booking-rental-manifest-v1";
+export type { StripeLiveBookingRentalRow } from "./stripe-live-booking-rental-manifest-v1";
+export {
+  STRIPE_LIVE_DECLARED_BOOKING_RENTAL_ROW_COUNT,
+  STRIPE_LIVE_DECLARED_COMMERCIAL_ROW_COUNT,
+  STRIPE_LIVE_DECLARED_TOTAL_ROW_COUNT,
+  summarizeDeclaredStripeLivePriceOverlapV1,
+} from "./stripe-live-declared-price-overlap-v1";
+export type {
+  DeclaredStripeLivePriceOverlapRow,
+  SummarizeDeclaredStripeLivePriceOverlapV1,
+} from "./stripe-live-declared-price-overlap-v1";
+export { getCommercialJourneyReadinessV2 } from "./commercial-journey-readiness-v2";
+export type {
+  CommercialJourneyGateStatus,
+  CommercialJourneyReadinessV2,
+} from "./commercial-journey-readiness-v2";
+export {
+  COMMERCE_PRODUCT_ACTIVATION_POLICY_V3,
+  getCommerceActivationRow,
+  listPurchaseBlockedFamilies,
+} from "./commerce-product-activation-policy";
+export type {
+  CommerceActivationState,
+  CommerceProductActivationRow,
+  CommerceProductFamily,
+} from "./commerce-product-activation-policy";
+export {
+  getCommercialProductKnowledge,
+  listCommercialProductKnowledge,
+  buildCommercialPlanComparisonAnswer,
+  formatManifestNokMajor,
+} from "./commercial-product-knowledge";
+export type {
+  CommercialPlanKnowledge,
+  CommercialProductKnowledge,
+} from "./commercial-product-knowledge";
+export {
+  ORDINARY_CUSTOMER_JOURNEY_STEPS_V3,
+  ORDINARY_CUSTOMER_JOURNEY_HARD_RULES_V3,
+} from "./ordinary-customer-journey-contract";
 export {
   EMBEDDED_CHECKOUT_ACTIVATION,
   isEmbeddedCheckoutLiveEnabled,

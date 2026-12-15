@@ -196,7 +196,8 @@ async function main() {
     assert.equal(blockedExternal.reason, "stripe_test_credentials_missing");
   }
 
-  const activeBlock = await createAppCommerceCheckout({
+  // Global hasActivePaidSubscription must NOT block a different product.
+  const crossProductAllowed = await createAppCommerceCheckout({
     catalog: openCatalog,
     offerId: "offer_wk_month_nok",
     customerId: "00000000-0000-4000-8000-000000000001",
@@ -204,10 +205,29 @@ async function main() {
     successUrl: "https://example.com/ok",
     cancelUrl: "https://example.com/cancel",
     hasActivePaidSubscription: true,
-    env: { VERCEL_ENV: "preview", AIPIFY_APP_COMMERCE_TEST_CHECKOUT: "1", STRIPE_SECRET_KEY: "sk_test_x" },
+    hasActiveCommercialSalesPartnerLicense: true,
+    activeBillableProductKeys: ["sales_partner_commercial"],
+    env: { VERCEL_ENV: "preview", AIPIFY_APP_COMMERCE_TEST_CHECKOUT: "1" },
   });
-  assert.equal(activeBlock.ok, false);
-  if (!activeBlock.ok) assert.equal(activeBlock.error, "active_subscription_exists");
+  assert.equal(crossProductAllowed.ok, true);
+  if (crossProductAllowed.ok) {
+    assert.equal(crossProductAllowed.demoMode, true);
+    assert.equal(crossProductAllowed.reason, "stripe_test_credentials_missing");
+  }
+
+  // Same product key → duplicate blocked.
+  const sameProductBlock = await createAppCommerceCheckout({
+    catalog: openCatalog,
+    offerId: "offer_wk_month_nok",
+    customerId: "00000000-0000-4000-8000-000000000001",
+    organizationId: "00000000-0000-4000-8000-000000000099",
+    successUrl: "https://example.com/ok",
+    cancelUrl: "https://example.com/cancel",
+    activeBillableProductKeys: ["website_kompis"],
+    env: { VERCEL_ENV: "preview", AIPIFY_APP_COMMERCE_TEST_CHECKOUT: "1" },
+  });
+  assert.equal(sameProductBlock.ok, false);
+  if (!sameProductBlock.ok) assert.equal(sameProductBlock.error, "active_subscription_exists");
 
   const unauthorizedProd = await createAppCommerceCheckout({
     catalog: openCatalog,

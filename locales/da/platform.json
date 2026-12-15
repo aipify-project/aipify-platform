@@ -5773,7 +5773,25 @@
       "bulkArchive": "Arkiver valgte",
       "bulkDelete": "Slet valgte",
       "bulkRequiresConfirmation": "Masseændringer kræver eksplicit bekræftelse og forbliver blokeret, indtil isoleringsgates er bestået.",
-      "articleCountLabel": "artikler"
+      "articleCountLabel": "artikler",
+      "publishReadinessTitle": "Publiceringsklarhed",
+      "publishReady": "Klar til at publicere for de valgte målgrupper.",
+      "publishActionFailed": "Publicering kunne ikke fuldføres. Tjek klarheden, og prøv igen.",
+      "classificationStatusLabel": "Målgruppeklassificering",
+      "classificationConfirmHint": "Publicering bekræfter de valgte målgrupper og aktiverer FAQ-visning samt Kompis-hentning.",
+      "classificationStatuses": {
+        "pending_classification": "Afventer bekræftelse",
+        "classified": "Bekræftet",
+        "not_applicable": "Ikke relevant"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Vælg mindst én målgruppe før publicering.",
+        "classification_pending": "Målgruppeklassificering afventer stadig bekræftelse.",
+        "missing_visibility_purpose": "Formål for FAQ-visning eller Kompis-hentning er påkrævet.",
+        "not_approved": "Godkend posten før publicering.",
+        "missing_kompis_retrieval": "Kompis-hentning er endnu ikke aktiveret for denne post.",
+        "merchant_program_scope_required": "Sales Partner-målgruppe kræver programomfang."
+      }
     },
     "csvImport": {
       "downloadTemplate": "Download CSV-skabelon",
@@ -8318,6 +8336,11 @@
         "title": "E-mailstudie",
         "description": "Se Aipifys systembegivenheder og e-mailskabeloner. Virksomhedens tilpasninger ligger i Sales Partner. Spørg Kompis om hjælp til formuleringer — kun kladder, aldrig autosend.",
         "cta": "Åbn E-mailstudie"
+      },
+      "newsletter": {
+        "title": "Nyhedsbrev",
+        "description": "Produktnyhedsbrev to gange om måneden med publikum og foreslået plan — send forbliver afvæbnet.",
+        "cta": "Åbn nyhedsbrev"
       }
     }
   },
@@ -10437,7 +10460,44 @@
       "gate": "Afsendelsesport",
       "notes": "Noter"
     },
-    "templateUnavailable": "Ingen skabelon er knyttet endnu"
+    "templateUnavailable": "Ingen skabelon er knyttet endnu",
+    "workspace": {
+      "title": "Skabelonarbejdsområde",
+      "hint": "Edit drafts, apply Buddy suggestions, preview and approve versions. Sending stays disarmed until owner YES.",
+      "library": "Template library",
+      "editor": "Editor",
+      "preview": "Preview",
+      "locale": "Language",
+      "subject": "Subject",
+      "heading": "Heading",
+      "body": "Body",
+      "kompis": "Buddy-forslag",
+      "applyKompis": "Apply suggestion",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve version",
+      "resetOriginal": "Reset to original",
+      "sendDisarmed": "Udgående send afvæbnet",
+      "merchantStudio": "Open merchant Email Studio",
+      "translations": "Language Center translations",
+      "generateTranslations": "Generate locale drafts",
+      "noSelection": "Vælg en skabelon for at starte.",
+      "approval": "Approval state"
+    },
+    "newsletter": {
+      "title": "Aipify-nyhedsbrev",
+      "hint": "Twice-monthly product newsletter. Audience and schedule stay gated until exact owner YES.",
+      "schedule": "Proposed schedule",
+      "audience": "Audience",
+      "products": "Product cards",
+      "intro": "Intro",
+      "preview": "Localized preview",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve draft",
+      "pause": "Nødstop",
+      "disarmed": "Plan og send afvæbnet",
+      "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
+      "nextOccurrence": "Next proposed occurrence"
+    }
   },
   "masterEngineInventory": {
     "title": "Inventar over hovedmotorer",
@@ -10544,7 +10604,8 @@
       "emailStudio": "E-mailstudie",
       "communications": "Kommunikation",
       "support": "Support",
-      "systemStatus": "Systemstatus"
+      "systemStatus": "Systemstatus",
+      "actionCenter": "Handlingscenter"
     },
     "columns": {
       "engine": "Motor",
@@ -10581,6 +10642,66 @@
       "finance": "Økonomi",
       "licenses": "Licenser",
       "operations": "Driftsoversigt"
+    },
+    "generatedAtLabel": "Sidst kontrolleret",
+    "refresh": "Opdater inventar",
+    "consolidationNote": "Kontrolcenteret er det ene Platform-ops-hub. Hovedmotorer åbnes her som fanen Motorer.",
+    "telemetryGapsTitle": "Kendte telemetrihuller",
+    "tabs": {
+      "engines": "Motorer",
+      "robots": "Robotter og jobs",
+      "workflows": "Arbejdsflows",
+      "integrations": "Integrationer",
+      "health": "Operationel sundhed",
+      "costs": "Brug og omkostninger",
+      "permissions": "Tilladelser",
+      "activity": "Aktivitet"
+    },
+    "workflows": {
+      "title": "Foundation-arbejdsflows",
+      "hint": "F1–F5 livscyklusintensjoner kortlægges kun til kommunikationsforberedelse. Udsendelse forbliver deaktiveret.",
+      "flow": "Flow",
+      "intent": "Intent",
+      "source": "Kilde",
+      "sendGate": "Afsendelsesport",
+      "sendDisarmed": "Deaktiveret"
+    },
+    "integrations": {
+      "title": "Integrationer",
+      "hint": "Connect- og adapteraktivering forbliver blokeret indtil ejer-YES. Ingen opfundet forbindelseshelbred."
+    },
+    "health": {
+      "title": "Operationel sundhed",
+      "hint": "Kommunikationsporte og kendte huller. Ukendt forbliver ukendt — aldrig falsk sund.",
+      "serviceObservations": "Tjenesteobservationer"
+    },
+    "costs": {
+      "title": "Brug og omkostninger",
+      "hint": "Budget og faktisk forbrug holdes adskilt. Faktisk forbrug er uverificeret, indtil måling er LIVE.",
+      "budget": "Budget",
+      "actual": "Faktisk forbrug",
+      "source": "Omkostningskilde"
+    },
+    "activity": {
+      "title": "Aktivitet",
+      "hint": "Operationel hændelseskatalog til overvågning. Live-tal vises ikke uden verificeret telemetri.",
+      "catalogSize": "Kataloghændelser",
+      "liveCountsUnverified": "Live hændelsestal er uverificerede."
+    },
+    "engines": {
+      "searchLabel": "Søg motorer",
+      "searchPlaceholder": "Navn, id eller ejerlag",
+      "healthFilterLabel": "Sundhed",
+      "healthFilterAll": "Alle sundhedstilstande",
+      "filterEmpty": "Ingen motorer matcher denne søgning eller filter.",
+      "filterCount": "Viser {shown} af {total}",
+      "evidenceFreshness": "Lagerbevis"
+    },
+    "automation": {
+      "title": "Domæneautomatisering",
+      "hint": "Kortlagte A1/A2/A4/A5-hændelser til kommunikationsforberedelse. Udgående send forbliver afvæbnet indtil ejer-YES.",
+      "handlerCount": "{count} handlere registreret",
+      "disarmed": "Udgående send afvæbnet"
     }
   }
 }

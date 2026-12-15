@@ -1,10 +1,12 @@
 /**
  * Public aipify.ai Kompis — commercial answers from Agent 1 / marketing catalog contracts.
  * Never invents prices. Never uses APP tenant subscription corpus.
- * Checkout remains fail-closed (planned offers).
+ * Checkout remains fail-closed until owner YES.
  */
 
 import { getKompisWebSalesPlanTruth } from "@/lib/marketing/kompis-web-sales/plans-from-catalog";
+import { buildCommercialPlanComparisonAnswer } from "@/lib/app-commerce/commercial-product-knowledge";
+import type { CommerceProductFamily } from "@/lib/app-commerce/commerce-product-activation-policy";
 
 export type PublicCatalogAnswer = {
   ok: true;
@@ -29,6 +31,48 @@ export function isPublicKompisWebPricingQuery(message: string): boolean {
     /\b(free|gratis).+\b(include|included|inklud|quota|answers|svar|plan)\b/.test(q) ||
     /\b(include|included|inklud|what.?s in|hva (er |inngår)).+\b(free|gratis)\b/.test(q);
   return (mentionsProduct && mentionsPrice) || mentionsFreeQuota || /\bhva koster\b/.test(q);
+}
+
+export function isPublicCommercialProductQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  const mentionsPriceOrPlan =
+    /\b(price|prices|pricing|cost|pris|priser|koster|plan|plans|planer|pakke|capacity|kapasitet|features|funksjon)\b/.test(
+      q,
+    );
+  const mentionsProduct =
+    /\b(sales\s*partner|selgerprogram|kompis\s*bedrift|buddy\s*business|design\s*pack|designpakke|booking|rental|utleie)\b/.test(
+      q,
+    );
+  return mentionsProduct && mentionsPriceOrPlan;
+}
+
+function resolveCommercialFamilyFromQuery(message: string): CommerceProductFamily | null {
+  const q = message.trim().toLowerCase();
+  if (/\b(sales\s*partner|selgerprogram)\b/.test(q)) return "sales_partner";
+  if (/\b(kompis\s*bedrift|buddy\s*business)\b/.test(q)) return "kompis_bedrift";
+  if (/\b(design\s*pack|designpakke)\b/.test(q)) return "design_pack";
+  if (/\b(booking)\b/.test(q)) return "aipify_booking";
+  if (/\b(rental|utleie)\b/.test(q)) return "aipify_rental";
+  return null;
+}
+
+export function buildPublicCommercialProductAnswer(
+  message: string,
+  locale: string,
+): PublicCatalogAnswer | null {
+  const family = resolveCommercialFamilyFromQuery(message);
+  if (!family) return null;
+  const comparison = buildCommercialPlanComparisonAnswer(family, locale);
+  if (!comparison) return null;
+  return {
+    ok: true,
+    answer: comparison.answer,
+    confidence: comparison.confidence,
+    sourceId: comparison.sourceId,
+    sourceLabel: family,
+    actionKeys: ["public.start"],
+  };
 }
 
 export function isPublicSellerProgramQuery(message: string): boolean {

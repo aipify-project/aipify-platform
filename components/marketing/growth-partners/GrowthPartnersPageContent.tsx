@@ -25,7 +25,7 @@ export default function GrowthPartnersPageContent({
     <div className="text-[#1f2235]">
       <NormalizeApplyHash />
       <GrowthPartnerHeroWithForm labels={labels} verificationLabels={verificationLabels} />
-      <div className="pb-2">
+      <div className="pb-0">
         <GrowthPartnerBenefitsSection benefits={labels.benefits} />
         <GrowthPartnerProductsSection products={labels.products} />
         <GrowthPartnerJourney journey={labels.journey} />
@@ -38,11 +38,6 @@ export default function GrowthPartnersPageContent({
         />
         <GrowthPartnerFaqAccordion faq={labels.faq} />
         <GrowthPartnerFinalCta finalCta={labels.finalCta} />
-        {labels.footerNote ? (
-          <p className="pb-2 pt-4 text-center text-sm font-semibold tracking-wide text-[#7C3AED]">
-            {labels.footerNote}
-          </p>
-        ) : null}
       </div>
     </div>
   );

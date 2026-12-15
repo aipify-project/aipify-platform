@@ -901,7 +901,14 @@
       "colCommission": "Prowizja",
       "colLink": "Link",
       "linkUnavailable": "Wymagana jest certyfikacja lub publikacja, zanim będzie dostępny link do sprzedaży.",
-      "valueUnavailable": "Nie skonfigurowano"
+      "valueUnavailable": "Nie skonfigurowano",
+      "viewLabel": "Widok produktów",
+      "viewCard": "Karty",
+      "viewList": "Lista",
+      "openDetails": "Otwórz szczegóły",
+      "copied": "Skopiowano",
+      "sellerBadge": "Sprzedawca",
+      "kompisHint": "Zapytaj Kompis o pomoc, jeśli nie wiesz, który produkt promować."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner jest tymczasowo niedostępny",

@@ -4076,7 +4076,25 @@
       "bulkArchive": "Zarchiwizuj wybrane",
       "bulkDelete": "Usuń wybrane",
       "bulkRequiresConfirmation": "Zmiany zbiorcze wymagają wyraźnego potwierdzenia i pozostają zablokowane do czasu przejścia bramek izolacji.",
-      "articleCountLabel": "artykuły"
+      "articleCountLabel": "artykuły",
+      "publishReadinessTitle": "Gotowość publikacji",
+      "publishReady": "Gotowe do publikacji dla wybranych odbiorców.",
+      "publishActionFailed": "Nie udało się opublikować. Sprawdź gotowość i spróbuj ponownie.",
+      "classificationStatusLabel": "Klasyfikacja odbiorców",
+      "classificationConfirmHint": "Publikacja potwierdzi wybrane odbiorców oraz włączy wyświetlanie FAQ i pobieranie Kompis.",
+      "classificationStatuses": {
+        "pending_classification": "Oczekuje na potwierdzenie",
+        "classified": "Potwierdzono",
+        "not_applicable": "Nie dotyczy"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Wybierz co najmniej jedną grupę odbiorców przed publikacją.",
+        "classification_pending": "Klasyfikacja odbiorców nadal oczekuje na potwierdzenie.",
+        "missing_visibility_purpose": "Wymagany jest cel wyświetlania FAQ lub pobierania Kompis.",
+        "not_approved": "Zatwierdź wpis przed publikacją.",
+        "missing_kompis_retrieval": "Pobieranie Kompis nie jest jeszcze włączone dla tego wpisu.",
+        "merchant_program_scope_required": "Odbiorcy Sales Partner wymagają zakresu programu."
+      }
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",
@@ -8837,6 +8855,11 @@
         "title": "Studio e-mail",
         "description": "Przeglądaj zdarzenia i szablony e-mail systemu Aipify. Dostosowania marki pozostają w Sales Partner. Buddy pomaga dopracować treść — tylko szkice, bez automatycznego wysyłania.",
         "cta": "Otwórz Studio e-mail"
+      },
+      "newsletter": {
+        "title": "Newsletter",
+        "description": "Dwumiesięczny newsletter produktowy z regułami odbiorców i proponowanym harmonogramem — wysyłka pozostaje wyłączona.",
+        "cta": "Otwórz newsletter"
       }
     }
   },
@@ -10933,7 +10956,44 @@
       "gate": "Brama wysyłki",
       "notes": "Uwagi"
     },
-    "templateUnavailable": "Brak przypisanego szablonu"
+    "templateUnavailable": "Brak przypisanego szablonu",
+    "workspace": {
+      "title": "Przestrzeń szablonów",
+      "hint": "Edit drafts, apply Buddy suggestions, preview and approve versions. Sending stays disarmed until owner YES.",
+      "library": "Template library",
+      "editor": "Editor",
+      "preview": "Preview",
+      "locale": "Language",
+      "subject": "Subject",
+      "heading": "Heading",
+      "body": "Body",
+      "kompis": "Sugestie Buddy",
+      "applyKompis": "Apply suggestion",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve version",
+      "resetOriginal": "Reset to original",
+      "sendDisarmed": "Wysyłka wychodząca wyłączona",
+      "merchantStudio": "Open merchant Email Studio",
+      "translations": "Language Center translations",
+      "generateTranslations": "Generate locale drafts",
+      "noSelection": "Wybierz szablon, aby zacząć.",
+      "approval": "Approval state"
+    },
+    "newsletter": {
+      "title": "Newsletter Aipify",
+      "hint": "Twice-monthly product newsletter. Audience and schedule stay gated until exact owner YES.",
+      "schedule": "Proposed schedule",
+      "audience": "Audience",
+      "products": "Product cards",
+      "intro": "Intro",
+      "preview": "Localized preview",
+      "markReviewed": "Mark reviewed",
+      "markApproved": "Approve draft",
+      "pause": "Awaryjne wstrzymanie",
+      "disarmed": "Harmonogram i wysyłka wyłączone",
+      "unverifiedCount": "Eligible recipient counts are unverified until authorized reads.",
+      "nextOccurrence": "Next proposed occurrence"
+    }
   },
   "masterEngineInventory": {
     "title": "Inwentarz silników głównych",
@@ -11040,7 +11100,8 @@
       "emailStudio": "Studio e-mail",
       "communications": "Komunikacja",
       "support": "Wsparcie",
-      "systemStatus": "Status systemu"
+      "systemStatus": "Status systemu",
+      "actionCenter": "Centrum działań"
     },
     "columns": {
       "engine": "Silnik",
@@ -11077,6 +11138,66 @@
       "finance": "Finanse",
       "licenses": "Licencje",
       "operations": "Przegląd operacji"
+    },
+    "generatedAtLabel": "Ostatnio sprawdzono",
+    "refresh": "Odśwież inventarz",
+    "consolidationNote": "Centrum sterowania to jeden hub ops Platform. Silniki główne otwierają się tu jako zakładka Silniki.",
+    "telemetryGapsTitle": "Znane luki telemetrii",
+    "tabs": {
+      "engines": "Silniki",
+      "robots": "Roboty i zadania",
+      "workflows": "Przepływy",
+      "integrations": "Integracje",
+      "health": "Zdrowie operacyjne",
+      "costs": "Użycie i koszty",
+      "permissions": "Uprawnienia",
+      "activity": "Aktywność"
+    },
+    "workflows": {
+      "title": "Przepływy Foundation",
+      "hint": "Intencje cyklu F1–F5 mapują tylko przygotowanie komunikacji. Wysyłka pozostaje rozbrojona.",
+      "flow": "Przepływ",
+      "intent": "Intencja",
+      "source": "Źródło",
+      "sendGate": "Brama wysyłki",
+      "sendDisarmed": "Rozbrojone"
+    },
+    "integrations": {
+      "title": "Integracje",
+      "hint": "Aktywacja Connect i adapterów zablokowana do YES właściciela. Bez wymyślonego zdrowia połączeń."
+    },
+    "health": {
+      "title": "Zdrowie operacyjne",
+      "hint": "Bramy komunikacji i znane luki. Nieznane pozostaje nieznane — nigdy fałszywe healthy.",
+      "serviceObservations": "Obserwacje usług"
+    },
+    "costs": {
+      "title": "Użycie i koszty",
+      "hint": "Budżet i rzeczywiste wydatki osobno. Rzeczywiste wydatki niezweryfikowane do LIVE pomiaru.",
+      "budget": "Budżet",
+      "actual": "Rzeczywiste wydatki",
+      "source": "Źródło kosztów"
+    },
+    "activity": {
+      "title": "Aktywność",
+      "hint": "Katalog zdarzeń operacyjnych. Live-liczniki bez zweryfikowanej telemetrii nie są pokazywane.",
+      "catalogSize": "Zdarzenia katalogu",
+      "liveCountsUnverified": "Live-liczniki zdarzeń są niezweryfikowane."
+    },
+    "engines": {
+      "searchLabel": "Szukaj silników",
+      "searchPlaceholder": "Nazwa, id lub warstwa właściciela",
+      "healthFilterLabel": "Stan",
+      "healthFilterAll": "Wszystkie stany",
+      "filterEmpty": "Żadne silniki nie pasują do tego wyszukiwania lub filtra.",
+      "filterCount": "Pokazano {shown} z {total}",
+      "evidenceFreshness": "Dowód inwentarza"
+    },
+    "automation": {
+      "title": "Automatyzacja domenowa",
+      "hint": "Zmapowane zdarzenia A1/A2/A4/A5 do przygotowania komunikacji. Wysyłka wychodząca pozostaje wyłączona do YES właściciela.",
+      "handlerCount": "{count} handlery zarejestrowane",
+      "disarmed": "Wysyłka wychodząca wyłączona"
     }
   }
 }

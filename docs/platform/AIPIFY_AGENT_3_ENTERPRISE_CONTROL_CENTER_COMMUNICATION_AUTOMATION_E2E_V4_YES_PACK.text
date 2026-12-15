@@ -1,0 +1,82 @@
+AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_AUTOMATION_E2E_V4_YES_PACK
+Owner: Aipify Group AS | Agent 3 | 2026-12-15
+Purpose: Consolidated exact owner YES tokens for remaining protected operations.
+Ordinary code on PR #981 does NOT grant any token below.
+
+==============================================================================
+ENVIRONMENTS
+==============================================================================
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+Verify project identity before any protected apply.
+
+==============================================================================
+TOKEN 1 — SHARED PROVIDER SEND (BOUNDED)
+==============================================================================
+Token: YES_V4_A3_SHARED_PROVIDER_SEND_BOUNDED:<recipient>
+Scope: Arm SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED for allowlisted bounded test recipient(s) only.
+Prerequisites: Staging verified; transport allowlist present; no bulk audience.
+Expected impact: Single/bounded test send attempt; delivery status recorded; no newsletter.
+Rollback: Restore SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false; quarantine outbox.
+Verification: Provider accepted/delivered evidence + audit id (redacted).
+
+==============================================================================
+TOKEN 2 — EMAIL STUDIO CONTROLLED TEST SEND
+==============================================================================
+Token: YES_V4_A3_EMAIL_STUDIO_TEST_SEND:<org>:<templateKey>:<locale>
+Scope: EMAIL_STUDIO_TEST_SEND_ACTIVATED for one org/template/locale.
+Prerequisites: Persistence/publish already activated; footer locked; preview verified.
+Expected impact: One controlled test send via existing executor.
+Rollback: Clear test-send flag; no template history delete.
+Verification: Delivery status ≠ fabricated sent.
+
+==============================================================================
+TOKEN 3 — NEWSLETTER SCHEDULE + AUDIENCE
+==============================================================================
+Token: YES_V4_A3_NEWSLETTER_SCHEDULE_AUDIENCE_V1
+Scope: Activate AIPIFY_NEWSLETTER_SCHEDULE_ACTIVATED + approved audience rules + template.
+Prerequisites: Audience eligibility documented; unsubscribe path live; pause verified.
+Expected impact: Proposed 1st/15th 10:00 Europe/Oslo recurrence may queue; no missed-issue auto replay.
+Rollback: Pause campaign; scheduleActivated=false; drain not required for unsent.
+Verification: Occurrence key, recipient counts/exclusions, no merchant-seller broadcast.
+
+==============================================================================
+TOKEN 4 — OPERATIONAL OWNER ALERTS
+==============================================================================
+Token: YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+Scope: Authorized alert route from deduped ops failure → Presence → delivery/recovery.
+Prerequisites: Rate controls live; recipient resolver approved; no financial auto-action.
+Expected impact: Owner operational alerts only; cooldown/rate limits enforced.
+Rollback: Disable alert dispatch arm; keep catalog/contracts.
+Verification: Deduped event → Presence → delivery/recovery evidence.
+
+==============================================================================
+TOKEN 5 — PRIVILEGED ROBOT CONTROLS
+==============================================================================
+Token: YES_V4_A3_PRIVILEGED_ROBOT_CONTROLS_V1
+Scope: Enable start/pause/resume/cancel/replay with role, confirmation, idempotency, audit.
+Prerequisites: A2 shared worker/claim/lease LIVE; dead-letter contract verified.
+Expected impact: Role-scoped job controls in Control Center; never demo-execute.
+Rollback: Re-disable PRIVILEGED_CONTROL_DESIGNS.enabled.
+Verification: Audit row + genuine job state change for authorized scope only.
+
+==============================================================================
+TOKEN 6 — KOMPIS PAID EMAIL STUDIO ASSIST (STAGING)
+==============================================================================
+Token: YES_V4_A3_EMAIL_STUDIO_KOMPIS_PAID_STAGING
+Scope: EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED on Staging only.
+Prerequisites: Intelligence routing + metering contract; cost attribution known.
+Expected impact: Paid draft suggestions; never auto-publish/send.
+Rollback: Env flag off; no chat runtime mutation.
+Verification: Paid call receipt + mock fallback still available.
+
+==============================================================================
+FORBIDDEN WITHOUT NEW EXACT TOKEN
+==============================================================================
+SQL/grants · DNS/sender domain · Stripe · Production synthetic fixtures · bulk marketing ·
+tracking pixel activation · auth provider/OTP template mutation · Public Kompis frozen chain ·
+destructive deletes.
+
+No blanket approval. Each token is independent.
+
+END OF YES PACK.

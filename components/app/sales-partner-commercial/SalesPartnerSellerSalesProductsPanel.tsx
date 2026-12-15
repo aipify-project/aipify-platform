@@ -1,15 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { LayoutGrid, List } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import { CommercialProductCard } from "@/components/shared/commercial-product-card/CommercialProductCard";
 import {
   buildSellerSalesProductsModel,
   type SellerSalesProductRow,
 } from "@/lib/sales-partner-commercial-product/seller-sales-products";
 import type { ProductCommissionRegisterDraft } from "@/lib/sales-partner-commercial-product/product-commission-register";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import {
+  readCommercialProductViewPreference,
+  sellerRowToCommercialProductCard,
+  writeCommercialProductViewPreference,
+  type CommercialProductViewMode,
+} from "@/lib/app-commerce/commercial-product-card";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -37,10 +45,24 @@ export function SalesPartnerSellerSalesProductsPanel({
     [sellerActive, trackingReady, generalReferralToken, products],
   );
   const [copied, setCopied] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<CommercialProductViewMode>("card");
+
+  useEffect(() => {
+    setViewMode(readCommercialProductViewPreference());
+  }, []);
+
+  function setPreferredView(mode: CommercialProductViewMode) {
+    setViewMode(mode);
+    writeCommercialProductViewPreference(mode);
+  }
 
   async function copyText(value: string, key: string) {
     try {
-      await navigator.clipboard.writeText(value);
+      const absolute =
+        typeof window !== "undefined" && value.startsWith("/")
+          ? `${window.location.origin}${value}`
+          : value;
+      await navigator.clipboard.writeText(absolute);
       setCopied(key);
     } catch {
       setCopied(null);
@@ -59,25 +81,75 @@ export function SalesPartnerSellerSalesProductsPanel({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          className="rounded-xl border px-3 py-1.5 text-sm"
+          className="inline-flex min-h-12 items-center rounded-xl border px-3 text-sm font-medium"
           onClick={() => void copyText(row.productLinkPath, row.productId)}
         >
           {labels.sellerProductsCopy}
         </button>
         {copied === row.productId ? (
-          <span className="text-xs text-[color:var(--aipify-text-muted)]">✓</span>
+          <span className="text-xs text-[color:var(--aipify-text-muted)]">
+            {labels.sellerProductsCopied}
+          </span>
         ) : null}
       </div>
     );
   }
 
+  const cardModels = model.rows.map((row) =>
+    sellerRowToCommercialProductCard(row, {
+      detailHref: `/app/sales-partner/products`,
+      featureLines: [
+        labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger,
+      ].filter(Boolean),
+    }),
+  );
+
   return (
-    <div className={`${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold">{labels.sellerProductsTitle}</h1>
-        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.sellerProductsSubtitle}
-        </p>
+    <div className={`${AppLayoutClasses.sectionGap}`} data-seller-products-panel="v2">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-2">
+          <h1 className="text-2xl font-semibold">{labels.sellerProductsTitle}</h1>
+          <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.sellerProductsSubtitle}
+          </p>
+          <p className="max-w-3xl text-sm text-[color:var(--aipify-text-muted)]">
+            {labels.sellerProductsKompisHint}
+          </p>
+        </div>
+        {model.rows.length > 0 ? (
+          <div
+            className="inline-flex rounded-xl border border-[#E7E8F7] bg-white p-1"
+            role="group"
+            aria-label={labels.sellerProductsViewLabel}
+          >
+            <button
+              type="button"
+              className={`inline-flex min-h-12 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${
+                viewMode === "card"
+                  ? "bg-[#7C3AED] text-white"
+                  : "text-[#475569] hover:bg-[#F6F7FF]"
+              }`}
+              aria-pressed={viewMode === "card"}
+              onClick={() => setPreferredView("card")}
+            >
+              <LayoutGrid className="h-4 w-4" aria-hidden />
+              {labels.sellerProductsViewCard}
+            </button>
+            <button
+              type="button"
+              className={`inline-flex min-h-12 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${
+                viewMode === "list"
+                  ? "bg-[#7C3AED] text-white"
+                  : "text-[#475569] hover:bg-[#F6F7FF]"
+              }`}
+              aria-pressed={viewMode === "list"}
+              onClick={() => setPreferredView("list")}
+            >
+              <List className="h-4 w-4" aria-hidden />
+              {labels.sellerProductsViewList}
+            </button>
+          </div>
+        ) : null}
       </header>
 
       {model.unavailableReason === "seller_inactive" ? (
@@ -90,7 +162,7 @@ export function SalesPartnerSellerSalesProductsPanel({
           <code className="block break-all text-sm">{model.generalReferralToken}</code>
           <button
             type="button"
-            className="rounded-xl border px-3 py-1.5 text-sm"
+            className="inline-flex min-h-12 items-center rounded-xl border px-3 text-sm font-medium"
             onClick={() => void copyText(model.generalReferralToken!, "general")}
           >
             {labels.sellerProductsCopy}
@@ -110,8 +182,31 @@ export function SalesPartnerSellerSalesProductsPanel({
             {labels.sellerProductsEmpty}
           </p>
         </section>
+      ) : viewMode === "card" ? (
+        <section
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+          data-seller-products-view="card"
+        >
+          {cardModels.map((card) => (
+            <CommercialProductCard
+              key={card.id}
+              model={card}
+              labels={{
+                priceUnavailable: labels.sellerProductsValueUnavailable,
+                commissionLabel: labels.sellerProductsColCommission,
+                commissionUnavailable: labels.sellerProductsValueUnavailable,
+                copyLink: labels.sellerProductsCopy,
+                openDetails: labels.sellerProductsOpenDetails,
+                copied: labels.sellerProductsCopied,
+                sellerBadge: labels.sellerProductsSellerBadge,
+              }}
+              onCopyLink={(path, id) => void copyText(path, id)}
+              copiedId={copied}
+            />
+          ))}
+        </section>
       ) : (
-        <section className={`${AppLayoutClasses.card} overflow-x-auto`}>
+        <section className={`${AppLayoutClasses.card} overflow-x-auto`} data-seller-products-view="list">
           <table className="min-w-full border-collapse text-left text-sm">
             <caption className="sr-only">{labels.sellerProductsTitle}</caption>
             <thead>

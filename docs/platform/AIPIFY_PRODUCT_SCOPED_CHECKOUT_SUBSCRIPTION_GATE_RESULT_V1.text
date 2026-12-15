@@ -1,0 +1,60 @@
+AIPIFY_PRODUCT_SCOPED_CHECKOUT_SUBSCRIPTION_GATE_RESULT_V1
+DATE: 2026-12-15
+AGENT: Agent 1
+SQL_APPLIED=false · STRIPE_WRITES=false · CHECKOUT_FLAGS_UNCHANGED=true
+NO_MUTATION_OF_AIP000002 · 51 LIVE PRICE BINDINGS PRESERVED
+
+========================================================================
+FINDING
+========================================================================
+createAppCommerceCheckout previously blocked ALL checkout when
+resolveCommerceTenantContext.hasActivePaidSubscription was true
+(any subscriptions.status in active|trialing, including
+aipify_internal_non_billable).
+
+That violated the multi-product commercial contract:
+  different eligible product → independent purchase on same org/customer.
+
+Sales Partner already had a product-scoped gate
+(hasActiveCommercialSalesPartnerLicense). The global gate was incorrect.
+
+========================================================================
+CORRECTION (code — existing app-commerce surface)
+========================================================================
+New: lib/app-commerce/product-subscription-gate.ts
+  - isBillableCommerceSubscription: excludes aipify_internal_non_billable
+  - collectActiveBillableProductKeys from product_package_key
+  - evaluateProductSubscriptionCheckoutGate:
+      same product → active_subscription_exists / active_commercial_license_exists
+      different product → allow
+      SP commercial → commercial license snapshot only
+
+Updated:
+  create-commerce-checkout.ts — removed global hasActivePaidSubscription block;
+    product gate runs after offer match
+  resolve-tenant.ts — loads activeBillableProductKeys; hasActivePaidSubscription
+    is informational (billable only) and no longer used as a global checkout kill
+  app/api/app-commerce/checkout/route.ts — passes activeBillableProductKeys
+
+Upgrade/downgrade for an existing product remains subscription-change-policy
+(Sales Partner lifecycle). Duplicate same-product checkout is refused with an
+upgrade/downgrade message.
+
+========================================================================
+VERIFICATION (once)
+========================================================================
+npx tsx lib/app-commerce/product-subscription-gate.test.ts → PASS
+npx tsx lib/app-commerce/app-commerce-v1.test.ts → ok
+
+Covered:
+  cross-product allow · same-product block · SP commercial duplicate ·
+  internal non-billable does not count as billable
+
+========================================================================
+NON-GOALS THIS CHANGE
+========================================================================
+No checkout env open · no Stripe writes · no SQL · no org create ·
+no AIP-000002 mutation · no Booking/Rental purchasable flip ·
+dependency-purchase-gate live wiring remains later (authoring contract intact)
+
+END.

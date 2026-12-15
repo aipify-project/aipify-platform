@@ -8,6 +8,7 @@ import {
   resolveAppCommerceCheckoutGate,
 } from "./checkout-policy";
 import { assertAgent1MasterRegistryContract } from "./master-registry-orchestration";
+import { evaluateProductSubscriptionCheckoutGate } from "./product-subscription-gate";
 import { findPublishedOffer } from "./published-catalog";
 import { createCommerceStripeCheckoutSession } from "./stripe-commerce-session";
 import {
@@ -33,9 +34,15 @@ export type CommerceCheckoutContext = {
     billingInterval?: "monthly" | "annual";
   } | null;
   env?: Record<string, string | undefined>;
+  /**
+   * @deprecated Global any-active-subscription flag must NOT block cross-product
+   * checkout. Ignored by createAppCommerceCheckout — kept for call-site compat.
+   */
   hasActivePaidSubscription?: boolean;
-  /** Server-resolved paid Sales Partner commercial license — blocks duplicate purchase. */
+  /** Server-resolved paid Sales Partner commercial license — same-product duplicate only. */
   hasActiveCommercialSalesPartnerLicense?: boolean;
+  /** Active billable catalog product keys on this org (excludes internal non-billable). */
+  activeBillableProductKeys?: readonly string[];
 };
 
 export async function createAppCommerceCheckout(
@@ -58,14 +65,6 @@ export async function createAppCommerceCheckout(
       ok: false,
       error: "tenant_unresolved",
       message: "Organization could not be resolved for checkout.",
-    };
-  }
-
-  if (input.hasActivePaidSubscription) {
-    return {
-      ok: false,
-      error: "active_subscription_exists",
-      message: "An active subscription already exists for this organization.",
     };
   }
 
@@ -92,14 +91,18 @@ export async function createAppCommerceCheckout(
       message: "One-time purchase is not open yet.",
     };
   }
-  if (
-    matched.product.productKey === "sales_partner_commercial" &&
-    input.hasActiveCommercialSalesPartnerLicense === true
-  ) {
+
+  // Product-scoped duplicate only — never block a different eligible product.
+  const productGate = evaluateProductSubscriptionCheckoutGate({
+    productKey: matched.product.productKey,
+    hasActiveCommercialSalesPartnerLicense: input.hasActiveCommercialSalesPartnerLicense,
+    activeBillableProductKeys: input.activeBillableProductKeys,
+  });
+  if (!productGate.ok) {
     return {
       ok: false,
-      error: "active_commercial_license_exists",
-      message: "This organization already has an active Sales Partner commercial license.",
+      error: productGate.error,
+      message: productGate.message,
     };
   }
   if (!matched.price.stripePriceId || !matched.price.stripePriceId.startsWith("price_")) {

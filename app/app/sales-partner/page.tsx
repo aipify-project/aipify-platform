@@ -1,11 +1,18 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
-import { SalesPartnerCommercialDashboard } from "@/components/app/sales-partner-commercial";
+import {
+  SalesPartnerCommercialDashboard,
+  SalesPartnerGrowWithAipifyPanel,
+} from "@/components/app/sales-partner-commercial";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 import { parseSalesPartnerDashboardTab } from "@/lib/sales-partner-commercial-product/dashboard-tabs";
 import { buildGrowWithAipifyModel } from "@/lib/sales-partner-commercial-product/grow-with-aipify";
+import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kompis-product-access";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -18,7 +25,16 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
   }
   if (ctx.mode === "csp") {
     const PartnersHome = (await import("@/app/partners/page")).default;
-    return <PartnersHome />;
+    const locale = await getLocale();
+    const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+    const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
+    const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
+    return (
+      <div className="space-y-6">
+        <PartnersHome />
+        <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
+      </div>
+    );
   }
   if (ctx.mode !== "tenant_commercial") {
     return null;
