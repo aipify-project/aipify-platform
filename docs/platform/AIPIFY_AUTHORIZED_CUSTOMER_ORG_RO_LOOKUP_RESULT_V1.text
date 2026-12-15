@@ -1,0 +1,75 @@
+AIPIFY_AUTHORIZED_CUSTOMER_ORG_RO_LOOKUP_RESULT_V1
+DATE: 2026-12-15
+AGENT: Agent 1
+ENVIRONMENT: Production qbcqoixhrvhnuwphefvw
+MODE: READ-ONLY · SQL_APPLIED=false · STRIPE_WRITES=false · CHECKOUT_UNCHANGED=true
+NO_ORG_CREATED · NO_SUBSCRIPTION_MUTATION · NO_PROTECTED_WRITES
+
+========================================================================
+VERDICT
+========================================================================
+NO_ELIGIBLE_AIPIFY_OWNER_CONTROLLED_APP_ORG_FOR_YES_AUTHORIZED_CUSTOMER_ORG
+
+Cannot issue ready-to-copy YES_AUTHORIZED_CUSTOMER_ORG with a verified
+purchase-eligible organization_id.
+
+========================================================================
+EXISTING AIPIFY-OWNED ORG (closest — NOT APP-purchase eligible)
+========================================================================
+Organization name:     Aipify Group AS
+Organization UUID:     97a4bbcd-a223-47bd-9a3e-eadab02aaf1c
+Customer number:       AIP-000002
+Organization slug:     aipify
+Customer slug:         aipify-group
+Customer email:        admin@aipify.ai
+Account owner:         support@aipify.ai (role=owner, status=active)
+                       user_id=9d8a1971-73b5-4f0b-929c-e9c5a43b7d1b
+                       display name: Aipify Support
+Company:               2697c432-d03d-44f6-839c-66200fd20b55 slug=aipify
+                       is_platform=true
+
+Subscriptions / entitlements:
+  - subscriptions: 1 row
+      provider=aipify_internal_non_billable
+      status=active · license_service_status=active
+      plan_key=enterprise · plan_name=Aipify Internal Non-billable
+      price_amount=0 · billing_cycle=lifetime
+      provider_subscription_id=null (not Stripe-billed)
+  - organization_app_license_state: app_license_status=active · license_type=app
+  - No billable Stripe subscription on this customer
+
+Eligibility for first ordinary APP purchase: NOT ELIGIBLE
+Blockers:
+  1) company.is_platform=true — APP tenant gate (get_app_organization_context)
+     requires is_platform=false
+  2) active subscription (any provider) — createAppCommerceCheckout returns
+     active_subscription_exists when status in (active, trialing)
+  3) YES pack requires ordinary customer org — not platform-linked company
+
+========================================================================
+APP-ELIGIBLE INVENTORY (is_platform=false, active, excl. fixture + pilot)
+========================================================================
+active_org_count: 1
+- That single org is an external CSP E2E customer (not Aipify owner-controlled).
+  Not used. Not named here (Core no-customer-names).
+- Pilot AIP-000001 excluded by design (not Aipify owner-controlled purchase target).
+- AIP-000003 Website Staging fixture excluded (forbidden).
+- e2e@aipify.ai: auth user exists; no public.users row; no org memberships.
+
+========================================================================
+YES TOKEN
+========================================================================
+NOT ISSUED — no verified eligible organization_id.
+
+Blocked until owner provisions (separate task; this job forbade create) an
+ordinary Production APP customer organization with:
+  - company.is_platform=false
+  - Aipify owner-controlled account owner
+  - no active/trialing subscription row that trips checkout gate
+  - not Unonight / not AIP-000003 fixture
+
+Then re-run RO lookup and return:
+  YES_AUTHORIZED_CUSTOMER_ORG
+  organization_id=<uuid>
+
+END.
