@@ -16325,6 +16325,12 @@
       "services": "Tjenester",
       "calendarRevenue": "Kalenderinntekt",
       "activeHolds": "Aktive hold"
+    },
+    "pageStudio": {
+      "bookingTitle": "Bestillingswidget",
+      "bookingDescription": "Bygg inn timebestilling med åpen Aipify-assistanse.",
+      "calendarTitle": "Tilgjengelighetskalender",
+      "calendarDescription": "Vis offentlig tilgjengelighet uten private hendelsestitler."
     }
   },
   "clientRelationships": {
@@ -16803,5 +16809,65 @@
     "successMetrics": "Success metrics",
     "backToHosts": "Back to Aipify Hosts",
     "exploreKnowledge": "Explore automation guidance"
+  },
+  "aipifyRental": {
+    "title": "Aipify Utleie",
+    "subtitle": "Lei ut eiendeler med tydelig kapasitet, overlevering og retur — Aipify forbereder, teamet bestemmer.",
+    "loading": "Laster",
+    "empty": "Aipify Utleie er ikke tilgjengelig for denne organisasjonen ennå.",
+    "refresh": "Oppdater",
+    "principle": "Aipify Utleie støtter driften — mennesker godkjenner sensitive steg og eier kunderelasjonene.",
+    "privacyNote": "Kun utleiemetadata og status — ingen rå betalingsopplysninger eller private samtaler lagres for læring.",
+    "merchantPaymentNote": "Kundebetalinger for utleie blir hos handelsmannen. Aipify registrerer kun betalingsstatus; Aipify Stripe er for SaaS-lisensiering.",
+    "noRecords": "Ingen poster ennå.",
+    "companionRecommendations": "Anbefalinger fra Companion",
+    "capacityTitle": "Objektkapasitet",
+    "sections": {
+      "overview": "Oversikt",
+      "calendar": "Kalender",
+      "reservations": "Reservasjoner",
+      "assets": "Eiendeler",
+      "handover": "Overlevering",
+      "maintenance": "Vedlikehold",
+      "payments": "Betalinger",
+      "policies": "Retningslinjer",
+      "reports": "Rapporter",
+      "connect": "Tilkobling"
+    },
+    "stats": {
+      "activeReservations": "Aktive reservasjoner",
+      "assets": "Eiendeler",
+      "returnDue": "Retur forfaller",
+      "maintenance": "Vedlikehold",
+      "capacityUsed": "Kapasitet brukt"
+    },
+    "status": {
+      "draft": "Utkast",
+      "requested": "Forespurt",
+      "held": "Holdt",
+      "pendingApproval": "Venter godkjenning",
+      "confirmed": "Bekreftet",
+      "handoverReady": "Klar for overlevering",
+      "inUse": "I bruk",
+      "returnDue": "Retur forfaller",
+      "returned": "Returnert",
+      "maintenance": "Vedlikehold",
+      "completed": "Fullført",
+      "cancelled": "Avbrutt",
+      "expired": "Utløpt",
+      "extensionConflict": "Forlengelseskonflikt"
+    },
+    "pageStudio": {
+      "rentalTitle": "Utleieforespørsel",
+      "rentalDescription": "La besøkende be om utleie. Godkjenninger skjer i Aipify."
+    }
+  },
+  "aipifyBooking": {
+    "pageStudio": {
+      "bookingTitle": "Bestillingswidget",
+      "bookingDescription": "Bygg inn timebestilling med åpen Aipify-assistanse.",
+      "calendarTitle": "Tilgjengelighetskalender",
+      "calendarDescription": "Vis offentlig tilgjengelighet uten private hendelsestitler."
+    }
   }
 }

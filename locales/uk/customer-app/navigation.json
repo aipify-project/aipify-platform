@@ -49,6 +49,12 @@
     "companionResourceCapacityEngine": "Resource Center",
     "servicePayments": "Сервісні платежі",
     "serviceIntake": "Сервісний intake",
-    "serviceCommunications": "Сервісна комунікація"
+    "serviceCommunications": "Сервісна комунікація",
+    "aipifyRentalEngine": "Aipify Оренда"
+  },
+  "navGroups": {
+    "searchDescriptions": {
+      "aipifyRentalEngine": "Активи оренди, резервації, передача та місткість — незалежно від Booking."
+    }
   }
 }

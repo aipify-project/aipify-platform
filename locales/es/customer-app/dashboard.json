@@ -498,5 +498,65 @@
     "restoreBlocked": "No se pudo completar la restauración ahora. El acceso permanece suspendido.",
     "lastOwnerProtected": "No se puede suspender al último propietario activo. Asigne otro propietario primero.",
     "inviteExpires": "Caduca"
+  },
+  "aipifyRental": {
+    "title": "Aipify Alquiler",
+    "subtitle": "Alquila activos con capacidad clara, entrega y devolución — Aipify prepara, tu equipo decide.",
+    "loading": "Cargando",
+    "empty": "Aipify Alquiler aún no está disponible para esta organización.",
+    "refresh": "Actualizar",
+    "principle": "Aipify Alquiler apoya las operaciones — las personas aprueban pasos sensibles y poseen las relaciones con clientes.",
+    "privacyNote": "Solo metadatos y estado de alquiler — sin credenciales de pago ni comunicaciones privadas para aprendizaje.",
+    "merchantPaymentNote": "Los pagos de alquiler del comercio permanecen con el comercio. Aipify solo registra el estado de pago; Aipify Stripe es para licencias SaaS.",
+    "noRecords": "Aún no hay registros.",
+    "companionRecommendations": "Recomendaciones de Companion",
+    "capacityTitle": "Capacidad de objetos",
+    "sections": {
+      "overview": "Resumen",
+      "calendar": "Calendario",
+      "reservations": "Reservas",
+      "assets": "Activos",
+      "handover": "Entrega",
+      "maintenance": "Mantenimiento",
+      "payments": "Pagos",
+      "policies": "Políticas",
+      "reports": "Informes",
+      "connect": "Conectar"
+    },
+    "stats": {
+      "activeReservations": "Reservas activas",
+      "assets": "Activos",
+      "returnDue": "Devolución pendiente",
+      "maintenance": "Mantenimiento",
+      "capacityUsed": "Capacidad usada"
+    },
+    "status": {
+      "draft": "Borrador",
+      "requested": "Solicitado",
+      "held": "Retenido",
+      "pendingApproval": "Pendiente de aprobación",
+      "confirmed": "Confirmado",
+      "handoverReady": "Listo para entrega",
+      "inUse": "En uso",
+      "returnDue": "Devolución pendiente",
+      "returned": "Devuelto",
+      "maintenance": "Mantenimiento",
+      "completed": "Completado",
+      "cancelled": "Cancelado",
+      "expired": "Caducado",
+      "extensionConflict": "Conflicto de extensión"
+    },
+    "pageStudio": {
+      "rentalTitle": "Consulta de alquiler",
+      "rentalDescription": "Permite a los visitantes solicitar un alquiler. Las aprobaciones permanecen en Aipify."
+    }
+  },
+  "aipifyBooking": {
+    "pageStudio": {
+      "bookingTitle": "Widget de reservas",
+      "bookingDescription": "Incrusta reservas de citas con asistencia transparente de Aipify.",
+      "calendarTitle": "Calendario de disponibilidad",
+      "calendarDescription": "Muestra disponibilidad pública sin títulos privados de eventos."
+    }
   }
 }

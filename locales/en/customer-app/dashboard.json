@@ -16560,6 +16560,12 @@
       "services": "Services",
       "calendarRevenue": "Calendar revenue",
       "activeHolds": "Active holds"
+    },
+    "pageStudio": {
+      "bookingTitle": "Booking widget",
+      "bookingDescription": "Embed appointment booking with transparent Aipify assistance.",
+      "calendarTitle": "Availability calendar",
+      "calendarDescription": "Show public availability without private event titles."
     }
   },
   "clientRelationships": {
@@ -16755,6 +16761,66 @@
       "avgRating": "Average rating",
       "deliverySuccessRate": "Delivery success",
       "rebookingRate": "Rebooking rate"
+    }
+  },
+  "aipifyRental": {
+    "title": "Aipify Rental",
+    "subtitle": "Rent assets with clear capacity, handover, and return workflows — Aipify prepares, your team decides.",
+    "loading": "Loading",
+    "empty": "Aipify Rental is not available for this organization yet.",
+    "refresh": "Refresh",
+    "principle": "Aipify Rental supports operations — humans approve sensitive steps and own customer relationships.",
+    "privacyNote": "Rental metadata and status only — no raw payment credentials or private communications stored for learning.",
+    "merchantPaymentNote": "Merchant rental payments stay with the merchant. Aipify records payment status evidence only; Aipify Stripe is for SaaS licensing.",
+    "noRecords": "No records yet.",
+    "companionRecommendations": "Companion recommendations",
+    "capacityTitle": "Object capacity",
+    "sections": {
+      "overview": "Overview",
+      "calendar": "Calendar",
+      "reservations": "Reservations",
+      "assets": "Assets",
+      "handover": "Handover",
+      "maintenance": "Maintenance",
+      "payments": "Payments",
+      "policies": "Policies",
+      "reports": "Reports",
+      "connect": "Connect"
+    },
+    "stats": {
+      "activeReservations": "Active reservations",
+      "assets": "Assets",
+      "returnDue": "Return due",
+      "maintenance": "Maintenance",
+      "capacityUsed": "Capacity used"
+    },
+    "status": {
+      "draft": "Draft",
+      "requested": "Requested",
+      "held": "Held",
+      "pendingApproval": "Pending approval",
+      "confirmed": "Confirmed",
+      "handoverReady": "Handover ready",
+      "inUse": "In use",
+      "returnDue": "Return due",
+      "returned": "Returned",
+      "maintenance": "Maintenance",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "expired": "Expired",
+      "extensionConflict": "Extension conflict"
+    },
+    "pageStudio": {
+      "rentalTitle": "Rental inquiry",
+      "rentalDescription": "Let visitors request a rental. Approvals stay in Aipify."
+    }
+  },
+  "aipifyBooking": {
+    "pageStudio": {
+      "bookingTitle": "Booking widget",
+      "bookingDescription": "Embed appointment booking with transparent Aipify assistance.",
+      "calendarTitle": "Availability calendar",
+      "calendarDescription": "Show public availability without private event titles."
     }
   }
 }

@@ -16047,6 +16047,12 @@
       "services": "Services",
       "calendarRevenue": "Kalenderindtægt",
       "activeHolds": "Aktive holds"
+    },
+    "pageStudio": {
+      "bookingTitle": "Booking-widget",
+      "bookingDescription": "Indlejr aftalebooking med gennemsigtig Aipify-assistance.",
+      "calendarTitle": "Tilgængelighedskalender",
+      "calendarDescription": "Vis offentlig tilgængelighed uden private begivenhedstitler."
     }
   },
   "clientRelationships": {
@@ -16803,5 +16809,65 @@
     "successMetrics": "Success metrics",
     "backToHosts": "Back to Aipify Hosts",
     "exploreKnowledge": "Explore automation guidance"
+  },
+  "aipifyRental": {
+    "title": "Aipify Udlejning",
+    "subtitle": "Udlej aktiver med klar kapacitet, overdragelse og returnering — Aipify forbereder, teamet beslutter.",
+    "loading": "Indlæser",
+    "empty": "Aipify Udlejning er endnu ikke tilgængelig for denne organisation.",
+    "refresh": "Opdater",
+    "principle": "Aipify Udlejning understøtter driften — mennesker godkender følsomme trin og ejer kunderelationerne.",
+    "privacyNote": "Kun udlejningsmetadata og status — ingen rå betalingsoplysninger eller private samtaler gemmes til læring.",
+    "merchantPaymentNote": "Kundebetalinger for udlejning forbliver hos forhandleren. Aipify registrerer kun betalingsstatus; Aipify Stripe er til SaaS-licensiering.",
+    "noRecords": "Ingen poster endnu.",
+    "companionRecommendations": "Companion-anbefalinger",
+    "capacityTitle": "Objektkapacitet",
+    "sections": {
+      "overview": "Oversigt",
+      "calendar": "Kalender",
+      "reservations": "Reservationer",
+      "assets": "Aktiver",
+      "handover": "Overdragelse",
+      "maintenance": "Vedligeholdelse",
+      "payments": "Betalinger",
+      "policies": "Retningslinjer",
+      "reports": "Rapporter",
+      "connect": "Forbind"
+    },
+    "stats": {
+      "activeReservations": "Aktive reservationer",
+      "assets": "Aktiver",
+      "returnDue": "Returnering forfalder",
+      "maintenance": "Vedligeholdelse",
+      "capacityUsed": "Kapacitet brugt"
+    },
+    "status": {
+      "draft": "Kladde",
+      "requested": "Anmodet",
+      "held": "Holdt",
+      "pendingApproval": "Afventer godkendelse",
+      "confirmed": "Bekræftet",
+      "handoverReady": "Klar til overdragelse",
+      "inUse": "I brug",
+      "returnDue": "Returnering forfalder",
+      "returned": "Returneret",
+      "maintenance": "Vedligeholdelse",
+      "completed": "Fuldført",
+      "cancelled": "Annulleret",
+      "expired": "Udløbet",
+      "extensionConflict": "Forlængelseskonflikt"
+    },
+    "pageStudio": {
+      "rentalTitle": "Udlejningsforespørgsel",
+      "rentalDescription": "Lad besøgende anmode om udlejning. Godkendelser sker i Aipify."
+    }
+  },
+  "aipifyBooking": {
+    "pageStudio": {
+      "bookingTitle": "Booking-widget",
+      "bookingDescription": "Indlejr aftalebooking med gennemsigtig Aipify-assistance.",
+      "calendarTitle": "Tilgængelighedskalender",
+      "calendarDescription": "Vis offentlig tilgængelighed uden private begivenhedstitler."
+    }
   }
 }
