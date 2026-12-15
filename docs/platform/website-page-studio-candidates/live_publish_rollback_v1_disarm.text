@@ -1,0 +1,22 @@
+AIPIFY WEBSITE PAGE STUDIO — LIVE PUBLISH / ROLLBACK V1 DISARM (ROLLBACK)
+Nondestructive recovery — restores YES-gated posture.
+
+Disarm code change:
+  File: lib/website-page-studio/live-publication-arm.ts
+  Set:
+    export const PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED = false as const;
+
+Effects after disarm deploy:
+  - POST /api/app/website/page-studio/publish returns live_publication_yes_gated
+  - POST /api/app/website/page-studio/rollback returns live_publication_yes_gated
+  - Candidate prepare remains available
+  - Existing published website versions and history are NOT deleted
+  - Drafts remain editable; published URL continues serving last verified version
+
+Does not:
+  - Drop CMS tables / RPCs
+  - Touch Website Kompis public chain
+  - Revoke customer entitlements
+  - Delete customer_website_versions / operations history
+
+END.

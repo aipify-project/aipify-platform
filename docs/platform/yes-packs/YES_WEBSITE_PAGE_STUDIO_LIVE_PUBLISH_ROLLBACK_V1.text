@@ -1,0 +1,68 @@
+YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Owner: Aipify Group AS | Prepared by: Agent 4 | 2026-12-15
+Purpose: Arm LIVE website publish + rollback for Intelligent Page Studio
+via existing Website CMS RPCs. No SQL. No Stripe. No robots.
+Frozen Website Kompis public answer chain: untouched.
+
+Prerequisites (code already on main via #977 / #986 / #989 / #994):
+  Page Studio generation, persist, candidate prepare, YES-gated publish/rollback
+  White-label / media / booking+rental entitlement links
+  CMS publish_customer_website_candidate + rollback_customer_website_version
+
+======================================================================
+CANDIDATES (committed) — verify SHA256 before YES
+======================================================================
+path=docs/platform/website-page-studio-candidates/live_publish_rollback_v1_manifest.text
+SHA256=b26ffa46fd02391f5a36d1c50f7e729a8a52e8c73c797c2e6c99e640dc4583a6
+
+path=docs/platform/website-page-studio-candidates/live_publish_rollback_v1_arm.text
+SHA256=f1804e322e2844cea28f23f2006c17013fde86c6a251ae0f5b2d64748c66f7e4
+
+rollback=
+  path=docs/platform/website-page-studio-candidates/live_publish_rollback_v1_disarm.text
+  SHA256=f5a2f03be2cab8b906448854f5d12eec764c25f2bedd481227f754512169da1b
+
+arm_constant=
+  path=lib/website-page-studio/live-publication-arm.ts
+  SHA256=9a76530468f0906b7ceb12ef9d61df10fde601bcadeacda237d73c2189e2c51c
+  current=PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED=false
+
+sha256_index=
+  docs/platform/website-page-studio-candidates/YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1.sha256.txt
+
+RESULT=
+  docs/architecture/AIPIFY_AGENT_4_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_YES_RESULT.text
+
+======================================================================
+EXACT APPLY ACTIONS (after owner YES)
+======================================================================
+1) Confirm SHA256 values match remote main for all candidates above.
+2) Land follow-up commit flipping ONLY:
+     PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED = true
+   in lib/website-page-studio/live-publication-arm.ts
+3) Deploy Production.
+4) On entitled isolated test tenant: candidate → preview → confirm publish →
+   verify proofs → rollback → confirm history retained.
+5) If verify fails: disarm (set constant false) + redeploy.
+
+Forbidden in this YES:
+  SQL apply · Stripe · robot/cron · public-chain edits · client ownerYesArmed ·
+  ordinary delete of versions · claiming LIVE website publish without proofs
+
+======================================================================
+OWNER SEND FORMAT
+======================================================================
+YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+
+env=<production-owner-confirms>
+
+manifest_SHA256=b26ffa46fd02391f5a36d1c50f7e729a8a52e8c73c797c2e6c99e640dc4583a6
+arm_SHA256=f1804e322e2844cea28f23f2006c17013fde86c6a251ae0f5b2d64748c66f7e4
+disarm_SHA256=f5a2f03be2cab8b906448854f5d12eec764c25f2bedd481227f754512169da1b
+arm_constant_SHA256=9a76530468f0906b7ceb12ef9d61df10fde601bcadeacda237d73c2189e2c51c
+
+END
+
+GitHub commit SHA + direct file links: filled after this PR merges to main.
