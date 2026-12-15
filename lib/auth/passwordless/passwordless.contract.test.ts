@@ -84,7 +84,21 @@ test("rate limit cooldown after request", () => {
   recordPasswordlessRequest({ email, ip: "1.2.3.4" });
   const second = assertPasswordlessRequestAllowed({ email, ip: "1.2.3.4" });
   assert.equal(second.ok, false);
-  if (!second.ok) assert.equal(second.reason, "cooldown");
+  if (!second.ok) {
+    assert.equal(second.reason, "cooldown");
+    assert.ok(second.retryAfterSeconds >= 1);
+  }
+});
+
+test("provider rate-limit messages classify distinctly from unknown soft", () => {
+  assert.equal(
+    classifyPasswordlessRequestFailure("email rate limit exceeded"),
+    "rate_limited",
+  );
+  assert.equal(
+    classifyPasswordlessRequestFailure("over_email_send_rate_limit"),
+    "rate_limited",
+  );
 });
 
 test("verify attempt window fails closed after max", () => {

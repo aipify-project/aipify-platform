@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PublicAccessAtmosphere } from "@/components/auth/PublicAccessAtmosphere";
+
+const AIPIFY_LOGO_SRC = "/website-kompis/design-v1/brand/aipify-logo-dark.png";
 
 type AuthLayoutProps = {
   appName: string;
@@ -30,13 +33,19 @@ export default function AuthLayout({
 
       <header className="relative z-10 border-b border-[rgba(96,82,176,.12)] bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5577f2]/38] focus-visible:ring-offset-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#7357e8,#5577f2)] text-sm font-bold text-white shadow-sm">
-              A
-            </span>
-            <span className="text-xl font-bold tracking-tight text-[#1f2235]">
-              {appName}
-            </span>
+          <Link
+            href="/"
+            className="inline-flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5577f2]/38] focus-visible:ring-offset-2"
+            aria-label={appName}
+          >
+            <Image
+              src={AIPIFY_LOGO_SRC}
+              alt={appName}
+              width={120}
+              height={32}
+              className="h-8 w-auto"
+              priority
+            />
           </Link>
         </div>
       </header>

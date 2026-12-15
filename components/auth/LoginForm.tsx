@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { AipifyWebAppInstallAction } from "@/components/pwa/AipifyWebAppInstallAction";
 import {
   normalizeSignInEmail,
@@ -51,12 +51,30 @@ function mapSignInFailure(
 function mapPasswordlessRequestFailure(
   code: PasswordlessRequestFailure | undefined,
   labels: LoginFormProps["labels"],
+  retryAfterSeconds?: number,
 ): { message: string; networkError: boolean } {
   switch (code) {
     case "required_fields":
       return { message: labels.emailRequired, networkError: false };
+    case "cooldown":
+      return {
+        message: labels.passwordless.cooldown.replace(
+          "{seconds}",
+          String(Math.max(1, retryAfterSeconds ?? PASSWORDLESS_RESEND_COOLDOWN_SECONDS)),
+        ),
+        networkError: false,
+      };
     case "rate_limited":
-      return { message: labels.passwordless.rateLimited, networkError: true };
+      return {
+        message:
+          typeof retryAfterSeconds === "number" && retryAfterSeconds > 0
+            ? labels.passwordless.rateLimitedWait.replace(
+                "{seconds}",
+                String(retryAfterSeconds),
+              )
+            : labels.passwordless.rateLimited,
+        networkError: false,
+      };
     case "delivery_failed":
       return { message: labels.passwordless.deliveryFailed, networkError: false };
     case "network":
@@ -69,6 +87,7 @@ function mapPasswordlessRequestFailure(
 function mapPasswordlessVerifyFailure(
   code: PasswordlessVerifyFailure | undefined,
   labels: LoginFormProps["labels"],
+  retryAfterSeconds?: number,
 ): { message: string; networkError: boolean } {
   switch (code) {
     case "required_fields":
@@ -82,7 +101,16 @@ function mapPasswordlessVerifyFailure(
     case "session_expired":
       return { message: labels.sessionExpired, networkError: false };
     case "rate_limited":
-      return { message: labels.passwordless.rateLimited, networkError: true };
+      return {
+        message:
+          typeof retryAfterSeconds === "number" && retryAfterSeconds > 0
+            ? labels.passwordless.rateLimitedWait.replace(
+                "{seconds}",
+                String(retryAfterSeconds),
+              )
+            : labels.passwordless.rateLimited,
+        networkError: false,
+      };
     case "network":
       return { message: labels.networkTitle, networkError: true };
     default:
@@ -190,6 +218,8 @@ type LoginFormProps = {
       codeRequired: string;
       deliveryFailed: string;
       rateLimited: string;
+      rateLimitedWait: string;
+      cooldown: string;
       resendIn: string;
     };
   };
@@ -224,6 +254,7 @@ export default function LoginForm({
   const [error, setError] = useState<string | null>(null);
   const [networkError, setNetworkError] = useState(false);
   const [loading, setLoading] = useState(false);
+  const requestInFlight = useRef(false);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -239,6 +270,8 @@ export default function LoginForm({
 
   async function requestCode(e?: FormEvent) {
     e?.preventDefault();
+    if (requestInFlight.current || loading || cooldown > 0) return;
+
     setError(null);
     setNetworkError(false);
 
@@ -247,6 +280,7 @@ export default function LoginForm({
       return;
     }
 
+    requestInFlight.current = true;
     setLoading(true);
     try {
       const { nextPath, portal } = resolveNextAndPortal();
@@ -281,20 +315,25 @@ export default function LoginForm({
         );
         setStep("code");
         setCode("");
+        setError(null);
         return;
       }
 
-      const mapped = mapPasswordlessRequestFailure(payload?.error, labels);
+      const retryAfter = payload?.retryAfterSeconds;
+      const mapped = mapPasswordlessRequestFailure(payload?.error, labels, retryAfter);
       setNetworkError(mapped.networkError);
       setError(mapped.message);
-      if (payload?.retryAfterSeconds) {
-        setCooldown(payload.retryAfterSeconds);
+      if (typeof retryAfter === "number" && retryAfter > 0) {
+        setCooldown(retryAfter);
+      } else if (payload?.error === "cooldown" || payload?.error === "rate_limited") {
+        setCooldown(PASSWORDLESS_RESEND_COOLDOWN_SECONDS);
       }
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : labels.generic;
       setNetworkError(isFetchNetworkError(message));
       setError(isFetchNetworkError(message) ? labels.networkTitle : labels.generic);
     } finally {
+      requestInFlight.current = false;
       setLoading(false);
     }
   }
@@ -345,11 +384,12 @@ export default function LoginForm({
         return;
       }
 
-      const mapped = mapPasswordlessVerifyFailure(payload?.error, labels);
+      const retryAfter = payload?.retryAfterSeconds;
+      const mapped = mapPasswordlessVerifyFailure(payload?.error, labels, retryAfter);
       setNetworkError(mapped.networkError);
       setError(mapped.message);
-      if (payload?.retryAfterSeconds) {
-        setCooldown(payload.retryAfterSeconds);
+      if (typeof retryAfter === "number" && retryAfter > 0) {
+        setCooldown(retryAfter);
       }
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : labels.generic;
@@ -457,8 +497,16 @@ export default function LoginForm({
               required
             />
           </div>
-          <button type="submit" disabled={loading} className={buttonClass}>
-            {loading ? `${labels.passwordless.sendCode}…` : labels.passwordless.sendCode}
+          <button
+            type="submit"
+            disabled={loading || cooldown > 0}
+            className={buttonClass}
+          >
+            {loading
+              ? `${labels.passwordless.sendCode}…`
+              : cooldown > 0
+                ? labels.passwordless.resendIn.replace("{seconds}", String(cooldown))
+                : labels.passwordless.sendCode}
           </button>
           <button
             type="button"
