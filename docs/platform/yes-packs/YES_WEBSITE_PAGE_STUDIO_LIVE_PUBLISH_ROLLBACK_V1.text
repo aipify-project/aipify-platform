@@ -65,4 +65,12 @@ arm_constant_SHA256=9a76530468f0906b7ceb12ef9d61df10fde601bcadeacda237d73c2189e2
 
 END
 
-GitHub commit SHA + direct file links: filled after this PR merges to main.
+GitHub commit: 64016cc23ef546e36ccf699cc9263fe5b28cbd98
+Links:
+  https://github.com/aipify-project/aipify-platform/blob/64016cc23ef546e36ccf699cc9263fe5b28cbd98/docs/platform/website-page-studio-candidates/live_publish_rollback_v1_manifest.text
+  https://github.com/aipify-project/aipify-platform/blob/64016cc23ef546e36ccf699cc9263fe5b28cbd98/docs/platform/website-page-studio-candidates/live_publish_rollback_v1_arm.text
+  https://github.com/aipify-project/aipify-platform/blob/64016cc23ef546e36ccf699cc9263fe5b28cbd98/docs/platform/website-page-studio-candidates/live_publish_rollback_v1_disarm.text
+  https://github.com/aipify-project/aipify-platform/blob/64016cc23ef546e36ccf699cc9263fe5b28cbd98/lib/website-page-studio/live-publication-arm.ts
+  https://github.com/aipify-project/aipify-platform/blob/64016cc23ef546e36ccf699cc9263fe5b28cbd98/docs/platform/yes-packs/YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1.text
+  https://github.com/aipify-project/aipify-platform/blob/64016cc23ef546e36ccf699cc9263fe5b28cbd98/docs/architecture/AIPIFY_AGENT_4_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_YES_RESULT.text
+
