@@ -4076,7 +4076,25 @@
       "bulkArchive": "Arkivera valda",
       "bulkDelete": "Ta bort valda",
       "bulkRequiresConfirmation": "Massändringar kräver uttrycklig bekräftelse och förblir blockerade tills isoleringsgrindarna är godkända.",
-      "articleCountLabel": "artiklar"
+      "articleCountLabel": "artiklar",
+      "publishReadinessTitle": "Publiceringsberedskap",
+      "publishReady": "Klar att publicera för valda målgrupper.",
+      "publishActionFailed": "Publiceringen kunde inte slutföras. Kontrollera beredskapen och försök igen.",
+      "classificationStatusLabel": "Målgruppsklassificering",
+      "classificationConfirmHint": "Publicering bekräftar valda målgrupper och aktiverar FAQ-visning samt Kompis-hämtning.",
+      "classificationStatuses": {
+        "pending_classification": "Väntar på bekräftelse",
+        "classified": "Bekräftad",
+        "not_applicable": "Ej tillämpligt"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Välj minst en målgrupp före publicering.",
+        "classification_pending": "Målgruppsklassificering väntar fortfarande på bekräftelse.",
+        "missing_visibility_purpose": "Syfte för FAQ-visning eller Kompis-hämtning krävs.",
+        "not_approved": "Godkänn posten före publicering.",
+        "missing_kompis_retrieval": "Kompis-hämtning är inte aktiverad för den här posten ännu.",
+        "merchant_program_scope_required": "Sales Partner-målgrupp kräver programomfattning."
+      }
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",

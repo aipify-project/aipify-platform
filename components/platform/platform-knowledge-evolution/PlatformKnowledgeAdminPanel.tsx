@@ -56,6 +56,11 @@ import {
 } from "@/lib/platform-kompis-knowledge-video/targeting-register";
 import { assertBulkPublicationAllowed } from "@/lib/platform-knowledge-evolution/csv-import/distribution";
 import type { WorkflowStatus } from "@/lib/platform-knowledge-evolution/constants";
+import {
+  DEFAULT_PUBLISH_VISIBILITY_PURPOSES,
+  evaluatePublishReadiness,
+  type PublishBlockerCode,
+} from "@/lib/platform-knowledge-evolution/publish-readiness";
 
 const OVERVIEW_TIMEOUT_MS = 20_000;
 const PAGE_SIZE = 12;
@@ -139,6 +144,7 @@ export function PlatformKnowledgeAdminPanel({
   const [translationOpen, setTranslationOpen] = useState(false);
   const [categoryBusy, setCategoryBusy] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [actionError, setActionError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const FolderIcon = AIPIFY_ICONS["nav.knowledge"].component;
   const LanguageIcon = AIPIFY_ICONS["nav.language"].component;
@@ -376,22 +382,78 @@ export function PlatformKnowledgeAdminPanel({
     [labels],
   );
 
-  const runAction = useCallback(async (payload: Record<string, unknown>) => {
-    setBusy(true);
-    try {
-      const res = await fetch("/api/platform-knowledge-evolution/actions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        const parsed = parseKnowledgeEvolutionCenter(await res.json());
-        if (parsed) setArticles(parsed.articles.map(enrichArticleForAdmin));
+  const labelForActionError = useCallback(
+    (code: string): string => {
+      switch (code) {
+        case "classification_pending":
+          return labels.publishBlockers.classification_pending;
+        case "not_approved":
+          return labels.publishBlockers.not_approved;
+        case "empty_audiences":
+          return labels.publishBlockers.empty_audiences;
+        case "missing_visibility_purpose":
+          return labels.publishBlockers.missing_visibility_purpose;
+        case "merchant_program_scope_required":
+          return labels.publishBlockers.merchant_program_scope_required;
+        case "rpc_unavailable":
+          return labels.errorTitle;
+        default:
+          return labels.publishActionFailed;
       }
-    } finally {
-      setBusy(false);
-    }
-  }, []);
+    },
+    [labels],
+  );
+
+  const runAction = useCallback(
+    async (payload: Record<string, unknown>) => {
+      setBusy(true);
+      setActionError(null);
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/actions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          articles?: unknown;
+        };
+        if (!res.ok) {
+          setActionError(labelForActionError(String(body.error ?? "action_failed")));
+          return;
+        }
+        const parsed = parseKnowledgeEvolutionCenter(body);
+        if (parsed) setArticles(parsed.articles.map(enrichArticleForAdmin));
+      } finally {
+        setBusy(false);
+      }
+    },
+    [labelForActionError],
+  );
+
+  const selectedArticle = useMemo(
+    () => articles.find((article) => article.id === editor.articleId) ?? null,
+    [articles, editor.articleId],
+  );
+
+  const publishReadiness = useMemo(() => {
+    if (!selectedArticle) return null;
+    return evaluatePublishReadiness({
+      workflow_status: selectedArticle.workflow_status,
+      audiences: editor.audiences.length ? editor.audiences : selectedArticle.audiences,
+      visibility_purposes:
+        selectedArticle.visibility_purposes?.length
+          ? selectedArticle.visibility_purposes
+          : [...DEFAULT_PUBLISH_VISIBILITY_PURPOSES],
+      audience_classification_status: selectedArticle.audience_classification_status,
+      program_scope: selectedArticle.program_scope,
+    });
+  }, [editor.audiences, selectedArticle]);
+
+  const labelForBlocker = useCallback(
+    (code: PublishBlockerCode): string => labels.publishBlockers[code],
+    [labels],
+  );
 
   const saveDraft = useCallback(async () => {
     if (!editor.title.trim() || editor.articleId) return;
@@ -1281,15 +1343,46 @@ export function PlatformKnowledgeAdminPanel({
                 {labels.approve}
               </button>
             ) : null}
+            {editor.articleId && publishReadiness ? (
+              <div className="w-full space-y-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
+                <p className="font-medium text-slate-900">{labels.publishReadinessTitle}</p>
+                <p>
+                  {labels.classificationStatusLabel}:{" "}
+                  {labels.classificationStatuses[
+                    (selectedArticle?.audience_classification_status ??
+                      "pending_classification") as keyof typeof labels.classificationStatuses
+                  ] ?? labels.classificationStatuses.pending_classification}
+                </p>
+                {publishReadiness.blockers.length > 0 ? (
+                  <ul className="list-disc space-y-1 pl-4">
+                    {publishReadiness.blockers.map((code) => (
+                      <li key={code}>{labelForBlocker(code)}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{labels.publishReady}</p>
+                )}
+                {publishReadiness.classificationConfirmable ? (
+                  <p>{labels.classificationConfirmHint}</p>
+                ) : null}
+              </div>
+            ) : null}
+            {actionError ? (
+              <p className="w-full text-xs text-red-700" role="alert">
+                {actionError}
+              </p>
+            ) : null}
             {editor.articleId && editor.workflowStatus === "approved" ? (
               <button
                 type="button"
-                disabled={busy}
-                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
+                disabled={busy || editor.audiences.length === 0}
+                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
                 onClick={() =>
                   void runAction({
                     action: "publish_article",
                     article_id: editor.articleId,
+                    audiences: editor.audiences,
+                    visibility_purposes: [...DEFAULT_PUBLISH_VISIBILITY_PURPOSES],
                   })
                 }
               >

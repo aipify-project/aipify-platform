@@ -556,10 +556,20 @@ export function KnowledgeEvolutionCenterPanel({
                     {article.workflow_status === "approved" && (
                       <button
                         type="button"
-                        disabled={busyId === article.id}
+                        disabled={
+                          busyId === article.id || !(article.audiences && article.audiences.length)
+                        }
                         className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
                         onClick={() =>
-                          void handleAction({ action: "publish_article", article_id: article.id })
+                          void handleAction({
+                            action: "publish_article",
+                            article_id: article.id,
+                            audiences: article.audiences ?? [],
+                            visibility_purposes:
+                              article.visibility_purposes?.length
+                                ? article.visibility_purposes
+                                : ["faq_display", "kompis_retrieval"],
+                          })
                         }
                       >
                         {labels.actions.publish}

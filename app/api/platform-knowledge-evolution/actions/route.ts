@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
+import { DEFAULT_PUBLISH_VISIBILITY_PURPOSES } from "@/lib/platform-knowledge-evolution/publish-readiness";
 import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
 
@@ -17,6 +18,37 @@ function withServerSuppliedLocales(payload: Record<string, unknown>): Record<str
   };
 }
 
+function asStringArray(value: unknown): string[] | null {
+  if (!Array.isArray(value)) return null;
+  const out = value.map(String).map((v) => v.trim()).filter(Boolean);
+  return out;
+}
+
+/**
+ * Before publish: confirm audience classification when the client supplies audiences.
+ * Uses existing update_article_audiences (sets classified when audiences non-empty).
+ * Never invents audiences — omit confirm when client did not send them.
+ */
+function buildClassificationConfirmPayload(
+  raw: Record<string, unknown>,
+): Record<string, unknown> | null {
+  if (raw.action !== "publish_article") return null;
+  const articleId = typeof raw.article_id === "string" ? raw.article_id.trim() : "";
+  if (!articleId) return null;
+  const audiences = asStringArray(raw.audiences);
+  if (!audiences || audiences.length === 0) return null;
+
+  const purposes =
+    asStringArray(raw.visibility_purposes) ?? [...DEFAULT_PUBLISH_VISIBILITY_PURPOSES];
+
+  return {
+    action: "update_article_audiences",
+    article_id: articleId,
+    audiences,
+    visibility_purposes: purposes,
+  };
+}
+
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient();
@@ -26,7 +58,25 @@ export async function POST(request: NextRequest) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const raw = (await request.json().catch(() => ({}))) as Record<string, unknown>;
-    const payload = withServerSuppliedLocales(raw);
+    const confirmPayload = buildClassificationConfirmPayload(raw);
+    if (confirmPayload) {
+      const { error: confirmError } = await supabase.rpc("record_knowledge_evolution_action", {
+        p_payload: confirmPayload,
+      });
+      if (confirmError) {
+        const mapped = knowledgeEvolutionRpcClientError(confirmError, "action");
+        return NextResponse.json({ error: mapped.code }, { status: mapped.status });
+      }
+    }
+
+    const payload = withServerSuppliedLocales(
+      raw.action === "publish_article"
+        ? {
+            action: "publish_article",
+            article_id: raw.article_id,
+          }
+        : raw,
+    );
     const { data, error } = await supabase.rpc("record_knowledge_evolution_action", {
       p_payload: payload,
     });

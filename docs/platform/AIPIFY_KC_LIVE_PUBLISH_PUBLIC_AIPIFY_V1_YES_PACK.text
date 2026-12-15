@@ -1,0 +1,36 @@
+AIPIFY_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 YES PACK
+Date: 2026-12-15 | Agent 2 | PREPARED — DO NOT APPLY without exact owner token
+env=qbcqoixhrvhnuwphefvw
+
+Exact YES token:
+YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
+
+Also require:
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_audience=public_aipify_only
+confirm_prereq_classification_heal=true
+confirm_prereq_kompis_purpose_grant=true
+confirm_no_delete=true
+confirm_no_website_kompis_chain_change=true
+
+ACTION
+  workflow_status → published for aipify_internal rows with audience public_aipify
+  that are classified and have faq_display or kompis_retrieval
+  Does NOT publish app_customer / partner / platform_admin corpora
+
+PREREQUISITES (must already be APPLIED)
+  YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
+  YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+
+ARTIFACTS + SHA256
+  SQL: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
+       SHA256=4aededfcb7504e8e26834ef90eadfd82087bcf83b628a365d7231929fb9aa142
+  Rollback: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
+       SHA256=23499f2e8cf5cd57d6e63b902f48bce264819cf0080287b693dfd29f5ee8214c
+
+
+GITHUB
+  commit=acc24c84f0740b2bef74905c823947488428c869
+  tree=https://github.com/aipify-project/aipify-platform/blob/acc24c84f0740b2bef74905c823947488428c869/
+
+END

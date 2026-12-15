@@ -1,0 +1,121 @@
+AIPIFY — KNOWLEDGE CENTER / FAQ / KOMPIS P0 DIAGNOSIS RESULT
+Date: 2026-12-15 | Agent 2 | READ-ONLY Core RO on qbcqoixhrvhnuwphefvw
+Frozen Website Kompis public chain: UNCHANGED (manifest read-only)
+
+════════════════════════════════════════════════════════════════════════
+1. ACTUAL LOCATION AND OWNERSHIP
+════════════════════════════════════════════════════════════════════════
+
+A) Canonical Platform FAQ + articles (primary corpus)
+   Table: public.knowledge_evolution_articles
+   Count: 6221 rows (5965 draft · 207 approved · 49 review_required · 0 published)
+   Ownership: ownership_scope = aipify_internal (all sampled)
+   Translations: knowledge_evolution_localizations = 6227
+     complete: no 4829 · sv 398 · da 288 · en 190 · pl 181 · uk 167 · es 167
+     pending: 1 per locale (7) — content preserved
+   Audience tags present (examples):
+     app_customer 3164 · platform_admin 1188 · public_aipify 674 · growth_partner 470 · …
+   Purpose: almost all faq_display only; kompis_retrieval count = 1
+
+B) Legacy / support Knowledge Center articles
+   Table: public.aipify_knowledge_articles
+   Count: 113 · all tenant_id NULL · is_global true · status published · language en
+   Visibility: authenticated 102 · admin_and_support 6 · public 5
+   Public 5 are guest-host operational FAQs (check-in / emergency) — not marketing KC
+
+C) Tenant FAQ table (pilot)
+   Table: public.knowledge_faq_items
+   Count: 3 · organization_id = Unonight (32d748eb-9a66-4174-a416-18a813610d3e)
+   Visibility: customer / internal — not Aipify public corpus
+
+D) Public marketing Knowledge Center (code/i18n — not Core Evolution)
+   lib/marketing/knowledge/* + locales/*/marketing publicKnowledge.*
+   Separate from Evolution / Platform Kompis retrieval
+
+E) Website Kompis frozen public ask chain
+   docs/integrations/website-kompis-public-chain-frozen-* — out of scope; untouched
+
+════════════════════════════════════════════════════════════════════════
+2. PUBLICATION STATES
+════════════════════════════════════════════════════════════════════════
+
+Evolution workflow_status=published: 0
+audience_classification_status:
+  pending_classification: 6215
+  classified: 6
+Contradiction: pending_with_audiences = 6215 · pending_empty_audiences = 0
+  → audiences already assigned, but classification never confirmed
+
+public_aipify audience breakdown:
+  draft + pending_classification: 665
+  review_required + pending: 8
+  draft + classified: 1
+  approved + public_aipify: 0
+
+aipify_knowledge_articles: 5 visibility=public (guest FAQs) · 102 authenticated
+
+════════════════════════════════════════════════════════════════════════
+3. EXACT REASON PUBLIC PUBLICATION FAILS
+════════════════════════════════════════════════════════════════════════
+
+Core gate _kel278_assert_publishable requires ALL of:
+  1) workflow_status in (approved, published)
+  2) audiences non-empty
+  3) audience_classification_status <> pending_classification
+  4) faq_display OR kompis_retrieval in visibility_purposes
+
+Production fails step 3 for 6215 rows that already have audiences.
+Additionally public_aipify rows are still draft (not approved), so step 1 also fails.
+Result: publish_article cannot succeed for the bulk corpus; published_n remains 0.
+
+════════════════════════════════════════════════════════════════════════
+4. KOMPIS BINDINGS AND RETRIEVAL FAILURES
+════════════════════════════════════════════════════════════════════════
+
+Binding path: Platform Kompis ask → _platform_kompis_filter_knowledge_internal
+Requires ALL of:
+  workflow_status = published
+  audience_classification_status = classified
+  audiences overlap request
+  kompis_retrieval ∈ visibility_purposes
+
+Production kompis_eligible_n = 0
+has_kompis_purpose_n = 1 (still draft)
+Therefore Platform Kompis FAQ evidence load returns empty items (fail-closed).
+
+CSV import intentionally sets visibility_purposes = [faq_display] only on draft create —
+Kompis retrieval purpose must be confirmed at publish (admin create already sets both).
+
+Bulk publication gate AUTHENTICATED_ACTOR_E2E remains MISSING
+  (lib/platform-knowledge-evolution/csv-import/distribution.ts) — intentional fail-closed.
+
+════════════════════════════════════════════════════════════════════════
+5. INDEPENDENT CODE CORRECTIONS COMPLETED (this branch)
+════════════════════════════════════════════════════════════════════════
+
+- Parse audience_classification_status, visibility_purposes, program_scope, action_keys
+- publish-readiness helper + unit tests
+- Publish API: confirm classification via update_article_audiences when audiences supplied
+- Admin UI: readiness panel, blocker labels (en/no/sv/da/pl/uk/es), actionable errors
+- Evolution Center publish passes audiences + purposes
+
+No Website Kompis frozen-chain files modified.
+No content deleted. No duplicate knowledge engine.
+
+════════════════════════════════════════════════════════════════════════
+6. ACCESS / APPROVAL STILL REQUIRED
+════════════════════════════════════════════════════════════════════════
+
+Protected SQL / live content mutation (separate owner YES packs prepared):
+  A) Classification heal SQL (pending → classified where audiences present)
+  B) Optional kompis_retrieval purpose grant for aipify_internal faq_display rows
+  C) Controlled live publication (scoped workflow advance — never silent delete)
+  D) Content reassignment notes for misplaced guest public aipify_knowledge rows
+     (visibility demotion only; preserve IDs/body)
+
+Bulk CSV publish enablement still requires AUTHENTICATED_ACTOR_E2E PASS
+  (existing YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX).
+
+Auth parallel: OTP length-6 APPLIED; OWNER_LOGIN_VERIFIED still unknown.
+
+END

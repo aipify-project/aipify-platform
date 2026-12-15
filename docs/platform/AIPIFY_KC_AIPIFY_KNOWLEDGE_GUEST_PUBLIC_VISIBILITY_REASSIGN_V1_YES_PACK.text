@@ -1,0 +1,34 @@
+AIPIFY_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1 YES PACK
+Date: 2026-12-15 | Agent 2 | PREPARED — DO NOT APPLY without exact owner token
+env=qbcqoixhrvhnuwphefvw
+
+Exact YES token:
+YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
+
+Also require:
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_visibility_only=true
+confirm_preserve_body=true
+
+ACTION
+  On public.aipify_knowledge_articles — five guest FAQ rows currently visibility=public
+  → visibility=authenticated (IDs listed in SQL candidate)
+  Preserves title/body/slug/status/published_at
+
+NOTE
+  Unonight knowledge_faq_items (3 rows) remain correctly tenant-owned — no reassignment
+  Evolution corpus (6221) is already aipify_internal — no org reassignment required
+
+ARTIFACTS + SHA256
+  SQL: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
+       SHA256=8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
+  Rollback: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
+       SHA256=337f4ce06cc3c910a186d8089f1033722ba549df2a4fa3087f9209b9a2924c32
+
+
+GITHUB
+  commit=acc24c84f0740b2bef74905c823947488428c869
+  tree=https://github.com/aipify-project/aipify-platform/blob/acc24c84f0740b2bef74905c823947488428c869/
+
+END

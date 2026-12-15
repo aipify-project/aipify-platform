@@ -3869,7 +3869,25 @@
       "bulkArchive": "Archivar seleccionados",
       "bulkDelete": "Eliminar seleccionados",
       "bulkRequiresConfirmation": "Los cambios masivos requieren confirmación explícita y permanecen bloqueados hasta que pasen las puertas de aislamiento.",
-      "articleCountLabel": "artículos"
+      "articleCountLabel": "artículos",
+      "publishReadinessTitle": "Preparación para publicación",
+      "publishReady": "Listo para publicar para las audiencias seleccionadas.",
+      "publishActionFailed": "No se pudo completar la publicación. Revise la preparación e inténtelo de nuevo.",
+      "classificationStatusLabel": "Clasificación de audiencia",
+      "classificationConfirmHint": "Publicar confirmará las audiencias actuales y habilitará FAQ y recuperación de Kompis.",
+      "classificationStatuses": {
+        "pending_classification": "Pendiente de confirmación",
+        "classified": "Confirmado",
+        "not_applicable": "No aplicable"
+      },
+      "publishBlockers": {
+        "empty_audiences": "Seleccione al menos una audiencia antes de publicar.",
+        "classification_pending": "La clasificación de audiencia aún está pendiente de confirmación.",
+        "missing_visibility_purpose": "Se requiere propósito de FAQ o recuperación de Kompis.",
+        "not_approved": "Apruebe la entrada antes de publicar.",
+        "missing_kompis_retrieval": "La recuperación de Kompis aún no está habilitada para esta entrada.",
+        "merchant_program_scope_required": "La audiencia Sales Partner requiere un alcance de programa."
+      }
     },
     "nav": {
       "evolutionCenter": "Centro de evolución"
