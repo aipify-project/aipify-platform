@@ -34,7 +34,7 @@ SHA256 (pre-push verify locally; re-confirm after merge):
   manifest  b26ffa46fd02391f5a36d1c50f7e729a8a52e8c73c797c2e6c99e640dc4583a6
   arm       f1804e322e2844cea28f23f2006c17013fde86c6a251ae0f5b2d64748c66f7e4
   disarm    f5a2f03be2cab8b906448854f5d12eec764c25f2bedd481227f754512169da1b
-  constant  9a76530468f0906b7ceb12ef9d61df10fde601bcadeacda237d73c2189e2c51c
+  constant  59cdfd25d1f5b14fc62764a5ba1bcc262ea0d955629dcb13eb478fad2d277f76
 
 ================================================================================
 SQL_APPLIED

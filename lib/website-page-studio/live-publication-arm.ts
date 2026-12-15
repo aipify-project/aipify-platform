@@ -6,8 +6,8 @@
  * Does not touch the frozen Website Kompis public answer chain.
  */
 
-/** Package-level LIVE arm — permanently false until owner YES follow-up. */
-export const PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED = false as const;
+/** Package-level LIVE arm — remains false until owner YES follow-up commit. */
+export const PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED: boolean = false;
 
 export const PAGE_STUDIO_LIVE_PUBLICATION_YES_TOKEN =
   "YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1" as const;
