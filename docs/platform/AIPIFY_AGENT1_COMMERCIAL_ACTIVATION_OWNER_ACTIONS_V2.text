@@ -175,7 +175,7 @@ Prerequisites completed:
   6. No Staging TEST IDs in sealed candidates
 
 Sealed candidates (re-hash before apply if files change):
-  08a6acba6dd64fe5d1677cf4abc10d3d0e1b526f4773bdbf7935458d34a0bea2
+  b0475a9c41ce92915059252726ba3ada91586160639c8b4d643f738a8b4b0e83
     docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
   2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5
     docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_rollback.sql

@@ -192,12 +192,12 @@ begin
         else upper(replace(product_key, '_', '-'))
       end as sku,
       case
-        when product_key like 'kompis_web%' then 'website'
-        when product_key like 'kompis_bedrift%' then 'workspace'
         when product_key = 'design_pack' then 'addon'
         when product_key = 'sales_partner_commercial' then 'sales_growth'
-        when product_key in ('aipify_booking','aipify_rental') then 'operations'
-        else 'commercial'
+        when product_key like 'kompis_web%' then 'primary'
+        when product_key like 'kompis_bedrift%' then 'primary'
+        when product_key in ('aipify_booking','aipify_rental') then 'primary'
+        else 'other'
       end as product_type,
       case
         when product_key = 'sales_partner_commercial' then 'sales_growth'

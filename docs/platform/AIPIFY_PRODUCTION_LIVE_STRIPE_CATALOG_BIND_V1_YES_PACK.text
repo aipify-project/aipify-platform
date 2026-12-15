@@ -20,7 +20,7 @@ YES_PRODUCTION_LIVE_STRIPE_PRICES
 Optional confirmation fields:
   environment=production
   project=qbcqoixhrvhnuwphefvw
-  sha256_forward=08a6acba6dd64fe5d1677cf4abc10d3d0e1b526f4773bdbf7935458d34a0bea2
+  sha256_forward=b0475a9c41ce92915059252726ba3ada91586160639c8b4d643f738a8b4b0e83
   sha256_rollback=2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5
   sha256_verify=5d05b5c93683043953ef51a2b96017cacdfb582904a11d852d245dc16ccd4892
   stripe_writes=NO
@@ -39,7 +39,7 @@ Optional confirmation fields:
 
 ## Candidates (SHA256)
 ```
-08a6acba6dd64fe5d1677cf4abc10d3d0e1b526f4773bdbf7935458d34a0bea2  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
+b0475a9c41ce92915059252726ba3ada91586160639c8b4d643f738a8b4b0e83  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1.sql
 2b062b8920af2c16b877143e996a85b579fa3587489d18911b1c06fa86c30bd5  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_rollback.sql
 5d05b5c93683043953ef51a2b96017cacdfb582904a11d852d245dc16ccd4892  docs/platform/sql-candidates/production_live_stripe_catalog_bind_v1_verify_readonly.sql
 ```
