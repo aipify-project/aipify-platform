@@ -52,8 +52,13 @@ for (const locale of LOCALES) {
   assert.equal(typeof commission.rulesTitle, "string");
   assert.equal(typeof portal.chromeLabel, "string");
   assert.equal(typeof form.signedInHint, "string");
+  assert.equal(typeof form.signedOutHint, "string");
+  assert.match(String(form.signedInHint), /Welcome back|Velkommen tilbake|Välkommen tillbaka|Velkommen tilbage|Witamy ponownie|З поверненням|Bienvenido/i);
+  assert.doesNotMatch(String(form.signedInHint), /Growth Partner/i);
+  assert.doesNotMatch(String(form.signedOutHint), /Growth Partner/i);
   assert.equal(typeof form.errorExistingAccount, "string");
   assert.equal(typeof form.errorEmailConfirmRequired, "string");
+  assert.doesNotMatch(String(form.errorEmailConfirmRequired), /Growth Partner/i);
   assert.equal(typeof form.passwordStrength, "object");
   assert.equal(typeof form.intro, "string");
   assert.equal(typeof form.title, "string");

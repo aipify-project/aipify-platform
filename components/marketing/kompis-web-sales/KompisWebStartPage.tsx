@@ -25,7 +25,9 @@ import { createClient } from "@/lib/supabase/client";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import {
   isKompisWebPublicPlanId,
+  kompisWebFreeRegistrationHref,
   readKompisWebSelectedPlan,
+  resolveKompisWebStartPlan,
   writeKompisWebSelectedPlan,
   type KompisWebPublicPlanId,
 } from "@/lib/marketing/kompis-web-sales/plan-cta";
@@ -37,6 +39,7 @@ import {
   isSalesPartnerPublicPlanKey,
   type SalesPartnerPublicPlanKey,
 } from "@/lib/unified-checkout/public-sales-partner-start-model";
+import KompisWebSalesFinalPromo from "./KompisWebSalesFinalPromo";
 import "./kompis-web-sales.css";
 
 const BRAND_MARK = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
@@ -100,12 +103,15 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
     if (productFamily === "sales_partner_commercial" && isSalesPartnerPublicPlanKey(planFromQuery)) {
       setSalesPartnerPlan(planFromQuery);
       setSelectedPlan(null);
-    } else if (isKompisWebPublicPlanId(planFromQuery)) {
-      writeKompisWebSelectedPlan(planFromQuery);
-      setSelectedPlan(planFromQuery);
+    } else if (productFamily === "sales_partner_commercial") {
       setSalesPartnerPlan(null);
+      setSelectedPlan(null);
     } else {
-      setSelectedPlan(readKompisWebSelectedPlan());
+      // Query wins; session next; bare /start defaults to free — never silent Pro.
+      const resolved = resolveKompisWebStartPlan(planFromQuery, readKompisWebSelectedPlan());
+      writeKompisWebSelectedPlan(resolved);
+      setSelectedPlan(resolved);
+      setSalesPartnerPlan(null);
     }
 
     const handoff = readSignupHandoff();
@@ -434,6 +440,15 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
           </div>
         ) : null}
       </main>
+
+      {step === "collect" ? (
+        <KompisWebSalesFinalPromo
+          labels={labels.finalCta}
+          primaryHref={kompisWebFreeRegistrationHref(labels.hrefs.start)}
+          secondaryHref={labels.hrefs.contact}
+          analyticsPrefix="start_final"
+        />
+      ) : null}
     </div>
   );
 }

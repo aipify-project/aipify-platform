@@ -713,9 +713,9 @@
       "successContact": "Pytania? Skontaktuj się z pomocą techniczną — Aipify odpowie z jasnymi kolejnymi krokami.",
       "successPortalCta": "Przejdź do obszaru sprzedawcy",
       "errorExistingAccount": "Konto z tym adresem e-mail już istnieje. Zaloguj się hasłem, aby kontynuować wniosek.",
-      "errorEmailConfirmRequired": "Potwierdź adres e-mail w wysłanej wiadomości, a następnie zaloguj się, aby dokończyć wniosek Growth Partner.",
+      "errorEmailConfirmRequired": "Potwierdź adres e-mail z wiadomości, którą wysłaliśmy, a następnie zaloguj się, aby dokończyć wniosek sprzedawcy.",
       "errorSignInRequired": "Zaloguj się na konto Aipify, aby wysłać ten wniosek.",
-      "signedInHint": "Jesteś zalogowany. Powiążemy ten wniosek Growth Partner z Twoim istniejącym kontem Aipify — nie zostanie utworzone zduplikowane konto.",
+      "signedInHint": "Witamy ponownie! Twój wniosek sprzedawcy zostanie powiązany z istniejącym kontem Aipify. Nie musisz tworzyć nowego konta.",
       "passwordStrength": {
         "weak": "Słabe hasło",
         "fair": "Przeciętne hasło",
@@ -724,7 +724,8 @@
         "match": "Hasła są zgodne",
         "mismatch": "Hasła nie są zgodne"
       },
-      "intro": "Opowiedz nam trochę o sobie i swojej firmie. Przejrzymy wniosek i poinformujemy o kolejnych krokach."
+      "intro": "Opowiedz nam trochę o sobie i swojej firmie. Przejrzymy wniosek i poinformujemy o kolejnych krokach.",
+      "signedOutHint": "Masz już konto Aipify? Zaloguj się, aby powiązać wniosek sprzedawcy z istniejącym kontem."
     },
     "split": {
       "youBuild": {

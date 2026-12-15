@@ -49,6 +49,8 @@ export default async function GrowthPartnersPage() {
       locale={locale}
       showTitle={false}
       mainClassName="kompis-web-sales-shell w-full pb-16 pt-8"
+      showFinalPromo
+      finalPromoAnalyticsPrefix="growth_partners_final"
     >
       <GrowthPartnersPageContent
         labels={section}

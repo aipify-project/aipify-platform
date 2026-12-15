@@ -645,9 +645,9 @@
       "successContact": "¿Preguntas? Use Contactar con soporte — Aipify responde con pasos claros.",
       "successPortalCta": "Continuar al espacio de vendedor",
       "errorExistingAccount": "Ya existe una cuenta con este correo electrónico. Inicie sesión con su contraseña para continuar con esta solicitud.",
-      "errorEmailConfirmRequired": "Confirme su correo electrónico desde el mensaje que enviamos y luego inicie sesión para finalizar su solicitud de Growth Partner.",
+      "errorEmailConfirmRequired": "Confirme el correo del mensaje que le enviamos y, a continuación, inicie sesión para finalizar su solicitud de vendedor.",
       "errorSignInRequired": "Inicie sesión con su cuenta de Aipify para enviar esta solicitud.",
-      "signedInHint": "Ha iniciado sesión. Asociaremos esta solicitud de Growth Partner a su cuenta de Aipify existente — no se creará ninguna cuenta duplicada.",
+      "signedInHint": "¡Bienvenido de nuevo! Su solicitud de vendedor se vinculará a su cuenta de Aipify existente. No necesita crear una cuenta nueva.",
       "passwordStrength": {
         "weak": "Contraseña débil",
         "fair": "Contraseña aceptable",
@@ -656,7 +656,8 @@
         "match": "Las contraseñas coinciden",
         "mismatch": "Las contraseñas no coinciden"
       },
-      "intro": "Cuéntanos un poco sobre ti y tu negocio. Revisaremos la solicitud y te informaremos de los siguientes pasos."
+      "intro": "Cuéntanos un poco sobre ti y tu negocio. Revisaremos la solicitud y te informaremos de los siguientes pasos.",
+      "signedOutHint": "¿Ya tiene una cuenta de Aipify? Inicie sesión para vincular su solicitud de vendedor a su cuenta existente."
     },
     "split": {
       "youBuild": {

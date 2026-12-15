@@ -96,8 +96,8 @@ export function UnifiedCheckoutPanel({
 
   return (
     <form
-      className="mx-auto w-full max-w-[1180px] rounded-3xl border border-[var(--aipify-border,#E7E5E4)] bg-white p-5 shadow-sm sm:p-7 lg:p-8"
-      style={{ backgroundImage: "linear-gradient(180deg, #F6F3FF 0%, #FFFFFF 42%)" }}
+      className="mx-auto w-full max-w-[1180px] rounded-3xl border border-[#E7E8F7] bg-white p-5 shadow-sm sm:p-7 lg:p-8"
+      style={{ backgroundImage: "linear-gradient(180deg, #F6F7FF 0%, #FFFFFF 48%)" }}
       onSubmit={handleSubmit}
       noValidate
       data-unified-checkout
@@ -184,7 +184,7 @@ export function UnifiedCheckoutPanel({
               </div>
             </fieldset>
           ) : selectedModel ? (
-            <div className="rounded-2xl border border-[var(--aipify-border,#E7E5E4)] bg-white px-4 py-3">
+            <div className="rounded-2xl border border-[#E7E8F7] bg-white px-4 py-3">
               <p className="text-sm font-semibold text-[var(--aipify-text-primary,#1E293B)]">
                 {modelTitle(selectedModel, labels)}
               </p>
@@ -247,7 +247,7 @@ export function UnifiedCheckoutPanel({
                     value={model.customerFields.email}
                     onChange={(e) => onCustomerFieldsChange({ email: e.target.value })}
                     placeholder={labels.emailPlaceholder}
-                    className="min-h-11 w-full rounded-xl border border-[var(--aipify-border,#E7E5E4)] bg-[#F8F7F5] px-3 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:bg-white focus:ring-2 focus:ring-[#DDD6FE]"
+                    className="box-border h-12 w-full rounded-xl border border-[#E7E8F7] bg-white px-3 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#DDD6FE]"
                   />
                 </label>
                 <label className="block space-y-1.5 text-sm">
@@ -260,7 +260,7 @@ export function UnifiedCheckoutPanel({
                     value={model.customerFields.website}
                     onChange={(e) => onCustomerFieldsChange({ website: e.target.value })}
                     placeholder={labels.websitePlaceholder}
-                    className="min-h-11 w-full rounded-xl border border-[var(--aipify-border,#E7E5E4)] bg-[#F8F7F5] px-3 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:bg-white focus:ring-2 focus:ring-[#DDD6FE]"
+                    className="box-border h-12 w-full rounded-xl border border-[#E7E8F7] bg-white px-3 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#DDD6FE]"
                   />
                 </label>
                 <label className="block space-y-1.5 text-sm">
@@ -274,7 +274,7 @@ export function UnifiedCheckoutPanel({
                     value={model.customerFields.company}
                     onChange={(e) => onCustomerFieldsChange({ company: e.target.value })}
                     placeholder={labels.companyPlaceholder}
-                    className="min-h-11 w-full rounded-xl border border-[var(--aipify-border,#E7E5E4)] bg-[#F8F7F5] px-3 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:bg-white focus:ring-2 focus:ring-[#DDD6FE]"
+                    className="box-border h-12 w-full rounded-xl border border-[#E7E8F7] bg-white px-3 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#DDD6FE]"
                   />
                 </label>
                 <label className="block space-y-1.5 text-sm">
@@ -284,7 +284,11 @@ export function UnifiedCheckoutPanel({
                   <select
                     value={model.customerFields.language}
                     onChange={(e) => onCustomerFieldsChange({ language: e.target.value })}
-                    className="min-h-11 w-full rounded-xl border border-[var(--aipify-border,#E7E5E4)] bg-[#F8F7F5] px-3 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:bg-white focus:ring-2 focus:ring-[#DDD6FE]"
+                    className="box-border h-12 w-full appearance-none rounded-xl border border-[#E7E8F7] bg-white bg-[length:16px_16px] bg-[right_14px_center] bg-no-repeat px-3 pr-11 text-[var(--aipify-text-primary,#1E293B)] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#DDD6FE]"
+                    style={{
+                      backgroundImage:
+                        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737B9A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")",
+                    }}
                   >
                     {languageOptions.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -298,7 +302,7 @@ export function UnifiedCheckoutPanel({
           ) : null}
 
           {model.context === "app" && model.organizationSummary ? (
-            <p className="rounded-2xl border border-[var(--aipify-border,#E7E5E4)] bg-white px-4 py-3 text-sm text-[var(--aipify-text-secondary,#64748B)]">
+            <p className="rounded-2xl border border-[#E7E8F7] bg-white px-4 py-3 text-sm text-[var(--aipify-text-secondary,#64748B)]">
               {labels.orderForOrganization.replace(
                 "{company}",
                 model.organizationSummary.companyName || model.organizationSummary.workspaceLabel,
@@ -466,7 +470,7 @@ function PriceCard({
         </div>
         <div
           className={`flex items-baseline justify-between gap-3 rounded-xl px-3 py-2 ${
-            selected ? "bg-[#F0EAFE]" : "bg-stone-50"
+            selected ? "bg-[#F0EAFE]" : "bg-[#F6F7FF]"
           }`}
         >
           <span className="font-semibold text-[var(--aipify-text-primary,#1E293B)]">
