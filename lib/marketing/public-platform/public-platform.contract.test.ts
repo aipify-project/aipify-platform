@@ -46,7 +46,11 @@ const root = process.cwd();
   const plans = buildPublicSalesPartnerPlanCards();
   assert.ok(plans.some((p) => p.maxActiveSellers === 50 && p.bestChoice));
   assert.ok(plans.every((p) => p.purchaseUiAllowed === false));
-  assert.ok(plans.every((p) => p.ctaMode === "interest"));
+  assert.ok(plans.every((p) => p.ctaMode === "unified_checkout"));
+  assert.ok(
+    plans.every((p) => p.checkoutHref.includes("/start?product=sales_partner_commercial")),
+  );
+  assert.ok(plans.every((p) => !p.checkoutHref.includes("/contact/support")));
 }
 
 {
@@ -74,7 +78,7 @@ const root = process.cwd();
 
 {
   const layout = readFileSync(join(root, "app/(kompis-sales)/layout.tsx"), "utf8");
-  assert.match(layout, /WebsiteCompanionAssistant/);
+  assert.match(layout, /PublicAipifyKompisMount/);
   assert.match(layout, /Does not fork/);
 
   const home = readFileSync(join(root, "app/(kompis-sales)/page.tsx"), "utf8");
