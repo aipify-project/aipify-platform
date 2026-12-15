@@ -1,6 +1,8 @@
 /**
  * Owner-supplied Booking + Rental LIVE Stripe registries (read-only evidence).
- * Sources: AIPIFY_BOOKING_STRIPE_LIVE_REGISTRY_V1 · AIPIFY_RENTAL_STRIPE_LIVE_REGISTRY_V1
+ * Controlling spec: AIPIFY_BOOKING_RENTAL_COMPLETE_PRODUCT_MASTER_V6 (sections 48–49).
+ * Embedded verbatim in AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_ENTERPRISE_E2E_V4.text.
+ * Declared overlap vs commercial manifest: summarizeDeclaredStripeLivePriceOverlapV1().
  * Not authorization for Stripe writes, bind, or checkout.
  */
 

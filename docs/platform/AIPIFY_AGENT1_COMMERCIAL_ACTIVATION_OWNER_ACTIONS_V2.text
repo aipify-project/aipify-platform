@@ -80,20 +80,20 @@ B) Sales Partner Starter month gap
      price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi
    Owner must confirm these still match LIVE before YES_PRODUCTION_LIVE_STRIPE_PRICES.
 
-C) Booking + Rental
-   NOT present in STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1 (27 commercial rows).
-   Booking uses Agent 1↔Agent 5 booking-payment-interface
-     (lib/app-commerce/booking-payment-interface.ts) — no sealed LIVE price IDs
-     in Agent 1 commercial manifest.
-   Owner action for Booking/Rental (PATH A/B/C):
-     1. In Stripe LIVE, search Products/Prices for Booking and Rental (or A5
-        published offer keys if already named).
-     2. Send Agent 1 a redacted inventory: product name · price_id · amount ·
-        currency · interval/one_time · active · livemode.
-     3. Agent 1 will add additive manifest rows + bind prep only after that
-        inventory — no guessed price IDs, no duplicate Stripe create.
-   Until inventory exists: Booking/Rental remain OUT OF LIVE BIND SCOPE
-   (honest gap — not claimed verified).
+C) Booking + Rental (IN scope — not deferred)
+   Separate manifest (24 rows): lib/app-commerce/stripe-live-booking-rental-manifest-v1.ts
+   Authority: AIPIFY_BOOKING_RENTAL_COMPLETE_PRODUCT_MASTER_V6 (Booking §49 + Rental §48)
+     embedded in AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_ENTERPRISE_E2E_V4.text
+   Composition: 12 Booking + 12 Rental LIVE prices (6 tiers × month/year each);
+     Enterprise Plus quote-only on both products (no fixed Stripe price).
+   Overlap matrix: lib/app-commerce/stripe-live-declared-price-overlap-v1.ts
+     — 51 manifest rows · 50 unique declared price IDs · 0 cross-manifest ID overlaps
+     (Booking/Rental IDs disjoint from commercial 27; parallel NOK tier amounts expected).
+   LIVE RO reconcile (2026-12-15): 24/24 Booking+Rental retrieve PASS;
+     see docs/platform/AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT.text
+   Agent 5 coordination: payment/entitlement interfaces via booking-payment-interface.ts;
+     Stripe bind remains Agent 1 YES_PRODUCTION_LIVE_STRIPE_PRICES scope — no duplicate
+     products/prices in Stripe Dashboard.
 
 ========================================================================
 2) APPROVAL PACKAGES — SEND EACH TOKEN ON ITS OWN LINE
@@ -173,8 +173,8 @@ Prerequisites (MUST complete first):
        candidate price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi
   4. Reconcile Buddy Web Pro month amount conflict (2500 vs 119900 historical)
        before bind — do not silent-change catalog amounts to match Stripe
-  5. Booking/Rental: either attach inventory rows OR explicitly defer out of
-       this YES scope in the owner reply
+  5. Include all 24 Booking/Rental manifest price IDs in full-catalog bind prep
+       (same YES scope as commercial 27 — not a separate defer path)
   6. Do NOT reuse Staging TEST bind SQL / TEST price IDs
 
 Existing Starter-only LIVE bind candidate (narrow — not full catalog):
@@ -376,7 +376,8 @@ Exact owner reply:
 [ ] Unlock Stripe RO via PATH A (vercel env pull) OR PATH B (rk_live Products+Prices Read)
     OR PATH C (Dashboard table)
 [ ] Reply: STRIPE_RO_ENV_READY   (or paste redacted PATH C table)
-[ ] Provide Booking/Rental LIVE inventory OR write: BOOKING_RENTAL_DEFER_FROM_THIS_BIND
+[ ] Confirm Booking/Rental reconcile PASS in AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT.text
+[ ] Resolve sales_partner_starter_month (null) before full-catalog YES_PRODUCTION_LIVE_STRIPE_PRICES
 [ ] Optionally send: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
 [ ] After RO proofs + sealed bind pack: YES_PRODUCTION_LIVE_STRIPE_PRICES
 [ ] YES_PRODUCTION_CHECKOUT_FLAGS

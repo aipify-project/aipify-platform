@@ -290,6 +290,24 @@ async function main() {
 
   const lines = [];
   lines.push("AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT");
+  const verdict =
+    report.summary.blocked
+      ? "BLOCKED"
+      : report.summary.fail > 0 || report.summary.retrieveError > 0
+        ? "FAIL"
+        : report.summary.missingId > 0
+          ? "PARTIAL_PASS"
+          : "PASS";
+  lines.push(`VERDICT=${verdict}`);
+  lines.push(
+    `VERDICT_NOTE=${report.summary.blocked ? report.summary.blockReason : `${report.summary.pass} LIVE retrieves PASS; ${report.summary.missingId ? `${report.summary.missingId} missing declared price_id` : "all declared IDs verified"}. Booking/Rental ${report.bookingRentalParsed}/${report.expectedBookingRental} in bind scope. stripeWrites=false`}`,
+  );
+  lines.push(
+    "MANIFEST_SOURCE=V6_embedded_Agent5_E2E_V4+STRIPE_LIVE_OWNER_MANIFEST_V1+stripe-live-booking-rental-manifest-v1",
+  );
+  lines.push(
+    `OVERLAP_MATRIX=${report.commercialParsed + report.bookingRentalParsed}_rows_${report.expectedTotalUniquePrices}_unique_price_ids_${report.overlaps.length}_id_overlaps`,
+  );
   lines.push(`generatedAt=${report.generatedAt}`);
   lines.push(`secretPresent=${report.secretPresent} secretLiveFormatOk=${report.secretLiveFormatOk}`);
   lines.push(`blocked=${report.summary.blocked} blockReason=${report.summary.blockReason || "none"}`);

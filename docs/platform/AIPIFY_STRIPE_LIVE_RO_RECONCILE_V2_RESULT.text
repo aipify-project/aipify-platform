@@ -1,81 +1,64 @@
 AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT
-DATE: 2026-12-15
-AGENT: Agent 1
-MODE: live_readonly
-STRIPE_WRITES=false
-PRODUCTION_CONFIG_CHANGED=false
-DUPLICATE_CREATE=false
-COMMIT: c69fcd3c5
-
-========================================================================
-MACHINE SUMMARY (runner)
-========================================================================
-generatedAt=2026-12-15T16:37:00.165Z
-secretPresent=false secretLiveFormatOk=false
-blocked=true blockReason=secret_missing_in_agent_shell
+VERDICT=PARTIAL_PASS
+VERDICT_NOTE=50 LIVE retrieves PASS; 1 missing declared price_id. Booking/Rental 24/24 in bind scope. stripeWrites=false
+MANIFEST_SOURCE=V6_embedded_Agent5_E2E_V4+STRIPE_LIVE_OWNER_MANIFEST_V1+stripe-live-booking-rental-manifest-v1
+OVERLAP_MATRIX=51_rows_50_unique_price_ids_0_id_overlaps
+generatedAt=2026-12-15T16:47:23.421Z
+secretPresent=true secretLiveFormatOk=true
+blocked=false blockReason=none
 commercial=27/27 bookingRental=24/24
 uniquePriceIds=50 overlaps=0
-pass=0 fail=0 missingId=0 retrieveError=0
+pass=50 fail=0 missingId=1 retrieveError=0
 stripeWrites=false
-
-========================================================================
-VERDICT
-========================================================================
-STATUS: BLOCKED — secret_missing_in_agent_shell
-
-STRIPE_RO_ENV_READY was acknowledged. A restricted LIVE key was created in
-Stripe Dashboard (Products Read + Prices Read). That key is NOT visible to
-this Agent 1 process:
-  - process.env.STRIPE_SECRET_KEY = absent
-  - .env.stripe.ro.local = absent
-  - Vercel CLI cannot env-pull (invalid token)
-
-No LIVE retrieve was performed. No Stripe objects were modified.
-
-Prepared scope (ready to retrieve once key is injected):
-  Commercial V1 ............. 27 rows (26 explicit IDs; sales_partner_starter_month=null)
-  Booking V1 ................ 12 prices (owner registry)
-  Rental V1 ................. 12 prices (owner registry; major NOK → minor ×100)
-  Declared unique price IDs . 50 (Starter month still null)
-  Overlap commercial↔B/R .... none among declared IDs
-
-Runner: scripts/stripe-live-ro-reconcile-v2.mjs
-Manifest: lib/app-commerce/stripe-live-booking-rental-manifest-v1.ts
-
-========================================================================
-EXACT OWNER ACTION TO UNBLOCK (DO NOT PASTE KEY IN CHAT)
-========================================================================
-In Terminal on this worktree:
-
-  cd /Users/veltrix/Development/aipify-unified-support-app-growth-partners-complete-v1-20261127/.worktrees/commercial-readiness-master-v1-agent1-20261206
-
-  printf '%s\n' 'STRIPE_SECRET_KEY=rk_live_YOUR_KEY_HERE' > .env.stripe.ro.local
-  chmod 600 .env.stripe.ro.local
-
-File is covered by .gitignore (.env*). Never commit it.
-
-Then reply in chat (no key value):
-
-  STRIPE_RO_FILE_READY
-
-Agent 1 will run LIVE RO retrieve for all 27 commercial + 24 Booking/Rental
-variants and return the redacted pass/fail matrix plus the next YES pack.
-
-========================================================================
-NEXT ACTIVATION APPROVAL PACKAGE (AFTER SUCCESSFUL RO)
-========================================================================
-Next exact token after RO PASS (+ Starter month resolve + sealed bind SQL):
-
-  YES_PRODUCTION_LIVE_STRIPE_PRICES
-
-Still not authorized by RO alone:
-  YES_PRODUCTION_CHECKOUT_FLAGS
-  YES_AUTHORIZED_CUSTOMER_ORG
-  YES_FIRST_ORDINARY_APP_PURCHASE
-  YES_DESIGN_PACK_CHECKOUT_LIVE
-  YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
-
-Owner actions catalog:
-  docs/platform/AIPIFY_AGENT1_COMMERCIAL_ACTIVATION_OWNER_ACTIONS_V2.text
-
-END.
+---
+missing_price_id	commercial	sales_partner_starter_month	no_id	exp=49900/month	failures=stripe_price_id_null
+pass	commercial	sales_partner_starter_year	price_1UkR…tdPL	exp=538900/year	ok
+pass	commercial	sales_partner_business_month	price_1UkR…xn0d	exp=149900/month	ok
+pass	commercial	sales_partner_business_year	price_1UkR…tKho	exp=1618900/year	ok
+pass	commercial	sales_partner_professional_month	price_1UkR…GReo	exp=249900/month	ok
+pass	commercial	sales_partner_professional_year	price_1UkR…FPMQ	exp=2698900/year	ok
+pass	commercial	sales_partner_enterprise_month	price_1UkR…fyuA	exp=499900/month	ok
+pass	commercial	sales_partner_enterprise_year	price_1UkR…zs7y	exp=5398900/year	ok
+pass	commercial	buddy_web_standard_month	price_1UkR…sD5n	exp=59900/month	ok
+pass	commercial	buddy_web_standard_year	price_1UkR…BCsH	exp=599000/year	ok
+pass	commercial	buddy_web_pro_month	price_1UkR…dI9j	exp=119900/month	ok
+pass	commercial	buddy_web_pro_year	price_1UkR…VOAU	exp=1199000/year	ok
+pass	commercial	buddy_web_extra_standard_month	price_1UkR…5Sli	exp=35940/month	ok
+pass	commercial	buddy_web_extra_standard_year	price_1UkR…qUjR	exp=359400/year	ok
+pass	commercial	buddy_web_extra_pro_month	price_1UkR…AMWQ	exp=71940/month	ok
+pass	commercial	buddy_web_extra_pro_year	price_1UkR…h8KM	exp=719400/year	ok
+pass	commercial	buddy_business_starter_month	price_1UkS…1KjA	exp=79900/month	ok
+pass	commercial	buddy_business_starter_year	price_1UkS…E7j1	exp=799000/year	ok
+pass	commercial	buddy_business_professional_month	price_1UkS…wArM	exp=199900/month	ok
+pass	commercial	buddy_business_professional_year	price_1UkS…iMXO	exp=1999000/year	ok
+pass	commercial	buddy_business_business_month	price_1UkS…RqtM	exp=599900/month	ok
+pass	commercial	buddy_business_business_year	price_1UkS…0VNx	exp=5999000/year	ok
+pass	commercial	buddy_business_enterprise_month	price_1UkS…yXir	exp=1099900/month	ok
+pass	commercial	buddy_business_enterprise_year	price_1UkS…gKiB	exp=10999000/year	ok
+pass	commercial	buddy_business_extra_employee_month	price_1UkS…FZfK	exp=19900/month	ok
+pass	commercial	buddy_business_extra_employee_year	price_1UkS…DwLw	exp=199000/year	ok
+pass	commercial	design_pack_one_time	price_1UkR…nxNj	exp=49900/one_time	ok
+pass	booking	booking_solo_month	price_1Uky…Ud5L	exp=79900/month	ok
+pass	booking	booking_solo_year	price_1Uky…sb7Q	exp=799000/year	ok
+pass	booking	booking_starter_month	price_1Uky…4HnJ	exp=179900/month	ok
+pass	booking	booking_starter_year	price_1Uky…oBLm	exp=1799000/year	ok
+pass	booking	booking_professional_month	price_1Uky…5w65	exp=399000/month	ok
+pass	booking	booking_professional_year	price_1Uky…cZX7	exp=3990000/year	ok
+pass	booking	booking_business_month	price_1Uky…pTEW	exp=499000/month	ok
+pass	booking	booking_business_year	price_1Uky…jYky	exp=4990000/year	ok
+pass	booking	booking_premium_month	price_1Uky…nS8K	exp=799000/month	ok
+pass	booking	booking_premium_year	price_1Uky…65qi	exp=7990000/year	ok
+pass	booking	booking_enterprise_month	price_1Uky…xq0R	exp=2000000/month	ok
+pass	booking	booking_enterprise_year	price_1Uky…9MPv	exp=20000000/year	ok
+pass	rental	rental_solo_month	price_1Ulk…JrMz	exp=79900/month	ok
+pass	rental	rental_solo_year	price_1Ulk…99R9	exp=799000/year	ok
+pass	rental	rental_starter_month	price_1Ulk…bWJM	exp=179900/month	ok
+pass	rental	rental_starter_year	price_1Ulk…qb5D	exp=1799000/year	ok
+pass	rental	rental_professional_month	price_1Ulk…dqMD	exp=399000/month	ok
+pass	rental	rental_professional_year	price_1Ulk…qLk2	exp=3990000/year	ok
+pass	rental	rental_business_month	price_1Ulk…0h1p	exp=499000/month	ok
+pass	rental	rental_business_year	price_1Ulk…apFV	exp=4990000/year	ok
+pass	rental	rental_premium_month	price_1Ulk…iMFK	exp=799000/month	ok
+pass	rental	rental_premium_year	price_1Ulk…tDXk	exp=7990000/year	ok
+pass	rental	rental_enterprise_month	price_1Ulk…KkXR	exp=2000000/month	ok
+pass	rental	rental_enterprise_year	price_1Ulk…2w3G	exp=20000000/year	ok
