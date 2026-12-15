@@ -1,7 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { KOMPIS_WEB_LESSONS, pickLocale } from "@/lib/certified-sales-partner/academy";
+import { useEffect, useMemo, useState } from "react";
+import {
+  buildAcademyProductPresentation,
+  fillAcademyTemplate,
+  pickLocale,
+  type CspAcademyProductId,
+} from "@/lib/certified-sales-partner/academy";
 
 export type CspLessonsLabels = {
   title: string;
@@ -22,32 +27,51 @@ export type CspLessonsLabels = {
   readingStatus: string;
 };
 
-function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
-}
-
-/** Six Kompis Web lessons with desktop chapter nav and mobile-friendly progress. */
+/** Product-scoped Academy lessons with desktop chapter nav and mobile-friendly progress. */
 export function CertifiedSalesPartnerLessonsPanel({
   labels,
   locale,
+  productId = "kompis_web",
   onStartExam,
   examLocked = false,
   hideHero = false,
 }: {
   labels: CspLessonsLabels;
   locale: string;
+  productId?: CspAcademyProductId;
   onStartExam?: () => void;
   /** When true, hide lesson body/explanations so the exam cannot be used as an open book. */
   examLocked?: boolean;
   /** Hero is rendered by the training shell when true. */
   hideHero?: boolean;
 }) {
-  const lessons = useMemo(
-    () => KOMPIS_WEB_LESSONS.slice().sort((a, b) => a.order - b.order),
-    [],
+  const presentation = useMemo(
+    () => buildAcademyProductPresentation(productId, locale),
+    [locale, productId],
   );
-  const [activeId, setActiveId] = useState(lessons[0]?.id ?? "lesson_01");
-  const [viewed, setViewed] = useState<Record<string, boolean>>({ [lessons[0]?.id ?? "lesson_01"]: true });
+  const lessons = useMemo(
+    () => presentation.lessons.slice().sort((a, b) => a.order - b.order),
+    [presentation.lessons],
+  );
+  const copyValues = useMemo(
+    () => ({
+      product: presentation.productName,
+      total: presentation.questionsPerAttempt,
+      passCorrect: presentation.passCorrect,
+      pass: presentation.passScorePct,
+      chapters: lessons.length,
+    }),
+    [lessons.length, presentation],
+  );
+
+  const [activeId, setActiveId] = useState(lessons[0]?.id ?? "");
+  const [viewed, setViewed] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const first = lessons[0]?.id ?? "";
+    setActiveId(first);
+    setViewed(first ? { [first]: true } : {});
+  }, [productId, lessons]);
 
   const activeIndex = Math.max(
     0,
@@ -77,26 +101,31 @@ export function CertifiedSalesPartnerLessonsPanel({
     >
       {!hideHero ? (
         <div className="border-b border-[color:var(--aipify-border)] bg-[linear-gradient(135deg,rgba(114,83,234,0.08),rgba(64,118,216,0.06))] px-6 py-6 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#7253EA]">{labels.eyebrow}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#7253EA]">
+            {fillAcademyTemplate(labels.eyebrow, copyValues)}
+          </p>
           <h2
             id="csp-lessons-title"
             className="mt-2 text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]"
           >
-            {labels.heroTitle}
+            {fillAcademyTemplate(labels.heroTitle, copyValues)}
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
-            {labels.heroBody}
+            {fillAcademyTemplate(labels.heroBody, copyValues)}
           </p>
         </div>
       ) : (
         <h2 id="csp-lessons-title" className="sr-only">
-          {labels.title}
+          {fillAcademyTemplate(labels.title, copyValues)}
         </h2>
       )}
 
       <div className="border-b border-[color:var(--aipify-border)] px-6 py-4 sm:px-8">
         <p className="text-sm font-medium text-[color:var(--aipify-text-primary)]">
-          {fill(labels.chapterProgress, { viewed: Math.min(viewedCount, lessons.length), total: lessons.length })}
+          {fillAcademyTemplate(labels.chapterProgress, {
+            viewed: Math.min(viewedCount, lessons.length),
+            total: lessons.length,
+          })}
         </p>
         <div
           className="mt-2 h-2 max-w-md overflow-hidden rounded-full bg-[#EEF1F6]"
@@ -107,11 +136,16 @@ export function CertifiedSalesPartnerLessonsPanel({
         >
           <div
             className="h-full rounded-full bg-[#7253EA] transition-all"
-            style={{ width: `${(Math.min(viewedCount, lessons.length) / lessons.length) * 100}%` }}
+            style={{
+              width: `${lessons.length ? (Math.min(viewedCount, lessons.length) / lessons.length) * 100 : 0}%`,
+            }}
           />
         </div>
         {examLocked ? (
-          <p className="mt-3 rounded-xl border border-[#E2E7F0] bg-[#EEF4FF] px-3 py-2 text-sm text-[#245CC5]" role="status">
+          <p
+            className="mt-3 rounded-xl border border-[#E2E7F0] bg-[#EEF4FF] px-3 py-2 text-sm text-[#245CC5]"
+            role="status"
+          >
             {labels.examLockNote}
           </p>
         ) : null}
@@ -119,7 +153,7 @@ export function CertifiedSalesPartnerLessonsPanel({
 
       <div className="grid gap-0 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav
-          aria-label={labels.title}
+          aria-label={fillAcademyTemplate(labels.title, copyValues)}
           className="border-b border-[color:var(--aipify-border)] bg-[#F6F8FC] p-4 lg:border-b-0 lg:border-r"
         >
           <ol className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
@@ -138,7 +172,7 @@ export function CertifiedSalesPartnerLessonsPanel({
                     }`}
                   >
                     <span className="block text-[10px] font-semibold uppercase tracking-wide opacity-80">
-                      {fill(labels.lessonNumber, { number: lesson.order })}
+                      {fillAcademyTemplate(labels.lessonNumber, { number: lesson.order })}
                       {" · "}
                       {selected ? labels.readingStatus : hasViewed ? labels.viewedStatus : "—"}
                     </span>
@@ -156,7 +190,9 @@ export function CertifiedSalesPartnerLessonsPanel({
           {examLocked ? (
             <div className="space-y-3">
               <h3 className="text-lg font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
-                {active ? pickLocale(active.title, locale) : labels.title}
+                {active
+                  ? pickLocale(active.title, locale)
+                  : fillAcademyTemplate(labels.title, copyValues)}
               </h3>
               <p className="text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
                 {labels.examLockNote}
@@ -199,7 +235,9 @@ export function CertifiedSalesPartnerLessonsPanel({
             </>
           ) : null}
           {!examLocked ? (
-            <p className="mt-6 text-xs text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+            <p className="mt-6 text-xs text-[color:var(--aipify-text-secondary)]">
+              {fillAcademyTemplate(labels.intro, copyValues)}
+            </p>
           ) : null}
         </article>
       </div>

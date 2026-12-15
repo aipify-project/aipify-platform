@@ -745,6 +745,8 @@ export function buildCspExamLabels(t: Translator): CspExamLabels {
     start: k("start"),
     starting: k("starting"),
     kompisBlocked: k("kompisBlocked"),
+    officialMode: k("officialMode"),
+    practiceMode: k("practiceMode"),
     progress: k("progress"),
     answered: k("answered"),
     previous: k("previous"),

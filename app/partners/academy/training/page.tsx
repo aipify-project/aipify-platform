@@ -31,12 +31,8 @@ export default async function PartnersAcademyTrainingPage() {
           kompisWeb: t(`${hub}.kompisWeb`),
           kompisBedrift: t(`${hub}.kompisBedrift`),
           salesPartner: t(`${hub}.salesPartner`),
-          bedriftNotPublishedTitle: t(`${hub}.bedriftNotPublishedTitle`),
-          bedriftNotPublishedBody: t(`${hub}.bedriftNotPublishedBody`),
-          salesPartnerDraftTitle: t(`${hub}.salesPartnerDraftTitle`),
-          salesPartnerDraftBody: t(`${hub}.salesPartnerDraftBody`),
-          voiceFuture: t(`${hub}.voiceFuture`),
-          voiceFutureBody: t(`${hub}.voiceFutureBody`),
+          officialCertification: t(`${hub}.officialCertification`),
+          practiceMode: t(`${hub}.practiceMode`),
         }}
         learning={buildAcademyExperience(t)}
       />

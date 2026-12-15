@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  buildAcademyProductPresentation,
+  fillAcademyTemplate,
   isPracticeExamPersistence,
   isRecordedExamAttempt,
-  KOMPIS_WEB_LESSONS,
+  lessonsForAcademyProduct,
   pickLocale,
+  type CspAcademyProductId,
   type CspPublicExamQuestion,
 } from "@/lib/certified-sales-partner/academy";
 import {
@@ -21,11 +24,15 @@ import {
 export type CspExamPhase = "idle" | "starting" | "in_progress" | "submitting" | "result";
 
 export type CspExamLabels = {
+  /** Template with {product}. */
   title: string;
+  /** Template with {product}, {total}, {passCorrect}, {pass}. */
   intro: string;
   start: string;
   starting: string;
   kompisBlocked: string;
+  officialMode: string;
+  practiceMode: string;
   /** Template with {current} and {total}. */
   progress: string;
   /** Template with {count} and {total}. */
@@ -36,9 +43,11 @@ export type CspExamLabels = {
   submitting: string;
   submitDisabledHint: string;
   questionRegion: string;
+  /** Template with {product}. */
   passedTitle: string;
   passedBody: string;
   failedTitle: string;
+  /** Template with {passCorrect}, {total}, {pass}. */
   failedBody: string;
   passedBadge: string;
   failedBadge: string;
@@ -78,11 +87,12 @@ type StartPayload = {
   attemptIndex: number;
   questions: CspPublicExamQuestion[];
   total: number;
+  mode?: string;
+  certification_live?: boolean;
+  issues_certificate?: boolean;
 };
 
-function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
-}
+const fill = fillAcademyTemplate;
 
 function CheckIcon() {
   return (
@@ -129,7 +139,7 @@ export function CertifiedSalesPartnerExamPanel({
   labels: CspExamLabels;
   locale: string;
   /** Academy product track — kompis_web, kompis_bedrift, or sales_partner. */
-  productKey?: "kompis_web" | "kompis_bedrift" | "sales_partner";
+  productKey?: CspAcademyProductId;
   /** Start the first attempt as soon as the panel mounts (right-column exam workspace). */
   autoStart?: boolean;
   /** Slightly denser chrome for the desktop exam column. */
@@ -140,6 +150,19 @@ export function CertifiedSalesPartnerExamPanel({
   passedScore?: number | null;
   passedAt?: string | null;
 }) {
+  const presentation = useMemo(
+    () => buildAcademyProductPresentation(productKey, locale),
+    [locale, productKey],
+  );
+  const copyValues = useMemo(
+    () => ({
+      product: presentation.productName,
+      total: presentation.questionsPerAttempt,
+      passCorrect: presentation.passCorrect,
+      pass: presentation.passScorePct,
+    }),
+    [presentation],
+  );
   const [phase, setPhase] = useState<CspExamPhase>(alreadyPassed ? "result" : "idle");
   const [exam, setExam] = useState<StartPayload | null>(null);
   const [current, setCurrent] = useState(0);
@@ -274,9 +297,14 @@ export function CertifiedSalesPartnerExamPanel({
   }
 
   const question = questions[current];
+  const productLessons = lessonsForAcademyProduct(productKey);
   const lessonsToReview = (result?.feedback?.lessons_to_review ?? [])
-    .map((id) => KOMPIS_WEB_LESSONS.find((lesson) => lesson.id === id))
-    .filter((lesson): lesson is (typeof KOMPIS_WEB_LESSONS)[number] => Boolean(lesson));
+    .map((id) => productLessons.find((lesson) => lesson.id === id))
+    .filter((lesson): lesson is (typeof productLessons)[number] => Boolean(lesson));
+  const examIsOfficial =
+    exam?.issues_certificate === true ||
+    (exam?.certification_live === true && exam?.mode !== "practice") ||
+    (exam == null && presentation.certificationLive);
 
   if (alreadyPassed || (result?.passed && result.certification_persisted !== false && !exam)) {
     return (
@@ -289,7 +317,7 @@ export function CertifiedSalesPartnerExamPanel({
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide">{labels.passedBadge}</p>
             <h2 id="csp-exam-passed-title" className="mt-1 text-lg font-semibold">
-              {labels.passedTitle}
+              {fill(labels.passedTitle, copyValues)}
             </h2>
             <p className="mt-2 text-sm">{labels.passedBody}</p>
             {(() => {
@@ -308,7 +336,7 @@ export function CertifiedSalesPartnerExamPanel({
               </p>
             ) : null}
             <a
-              href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}`}
+              href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(productKey)}`}
               className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 py-2 text-sm font-semibold text-white"
             >
               {labels.downloadCertificate}
@@ -325,8 +353,11 @@ export function CertifiedSalesPartnerExamPanel({
       aria-labelledby="csp-exam-title"
     >
       <h2 id="csp-exam-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-        {labels.title}
+        {fill(labels.title, copyValues)}
       </h2>
+      <p className="mt-2 inline-flex rounded-full border border-[#D8D0F5] bg-[#F6F8FC] px-3 py-1 text-xs font-semibold text-[#5538D3]">
+        {examIsOfficial ? labels.officialMode : labels.practiceMode}
+      </p>
 
       <p
         className="mt-3 flex items-start gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas)] p-3 text-sm text-[color:var(--aipify-text-secondary)]"
@@ -340,7 +371,9 @@ export function CertifiedSalesPartnerExamPanel({
 
       {(phase === "idle" || phase === "starting") && !autoStart ? (
         <div className="mt-4 space-y-4">
-          <p className="max-w-2xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+          <p className="max-w-2xl text-sm text-[color:var(--aipify-text-secondary)]">
+            {fill(labels.intro, copyValues)}
+          </p>
           <button
             type="button"
             onClick={() => void startExam(nextAttempt)}
@@ -464,8 +497,18 @@ export function CertifiedSalesPartnerExamPanel({
               <p className="text-xs font-semibold uppercase tracking-wide">
                 {result.passed ? labels.passedBadge : labels.failedBadge}
               </p>
-              <h3 className="text-base font-semibold">{result.passed ? labels.passedTitle : labels.failedTitle}</h3>
-              <p className="text-sm">{result.passed ? labels.passedBody : labels.failedBody}</p>
+              <h3 className="text-base font-semibold">
+                {result.passed ? fill(labels.passedTitle, copyValues) : labels.failedTitle}
+              </h3>
+              <p className="text-sm">
+                {result.passed
+                  ? labels.passedBody
+                  : fill(labels.failedBody, {
+                      ...copyValues,
+                      total: result.total ?? copyValues.total,
+                      pass: result.pass_score_pct ?? copyValues.pass,
+                    })}
+              </p>
               <p className="text-sm font-medium">
                 {formatExamScoreDisplay({
                   scorePct: result.scorePct,
