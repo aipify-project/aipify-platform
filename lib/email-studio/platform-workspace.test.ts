@@ -20,7 +20,8 @@ let session = opened as Exclude<typeof opened, { ok: false }>;
 
 session = applyKompisToPlatformSession(session, { action: "shorter", field: "body" });
 const preview = previewPlatformEmailStudioSession(session);
-assert.ok(preview.html.length > 0);
+assert.equal(preview.ok, true);
+if (preview.ok) assert.ok(preview.html.length > 0);
 assert.equal(preview.transportDisarmed, true);
 
 const reviewed = advancePlatformEmailStudioApproval(session, "reviewed");

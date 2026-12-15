@@ -199,13 +199,23 @@ export function previewPlatformEmailStudioSession(session: PlatformEmailStudioSe
     programFallback: "PROGRAM",
   });
   const diff = compareEmailStudioDrafts(session.original, session.working);
-  return {
-    ...rendered,
+  const meta = {
     diff,
     previewMode: session.previewMode,
     approvalState: session.approvalState,
     sendArmed: false as const,
     transportDisarmed: true as const,
+  };
+  if (!rendered.ok) {
+    return { ok: false as const, reason: rendered.reason, footerLocked: rendered.footerLocked, ...meta };
+  }
+  return {
+    ok: true as const,
+    html: rendered.html,
+    plainText: rendered.plainText,
+    subject: rendered.subject,
+    footerLocked: rendered.footerLocked,
+    ...meta,
   };
 }
 

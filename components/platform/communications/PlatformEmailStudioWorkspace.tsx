@@ -288,10 +288,14 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
                 <div className="font-semibold">{session.working.subject}</div>
                 <div className="mt-2 whitespace-pre-wrap text-slate-700">{session.working.body}</div>
               </div>
-              <div
-                className="max-h-[360px] overflow-auto rounded-xl border border-slate-200 bg-[#F7F6F3] p-3 text-xs"
-                dangerouslySetInnerHTML={{ __html: preview.html }}
-              />
+              {preview.ok ? (
+                <div
+                  className="max-h-[360px] overflow-auto rounded-xl border border-slate-200 bg-[#F7F6F3] p-3 text-xs"
+                  dangerouslySetInnerHTML={{ __html: preview.html }}
+                />
+              ) : (
+                <p className="text-sm text-amber-800">{preview.reason}</p>
+              )}
               <p className="text-xs text-slate-500">
                 Diff fields: {preview.diff.fields.filter((f) => f.changed).length}
               </p>

@@ -135,7 +135,7 @@ export function buildOperationalTelemetryBundle(): OperationalTelemetryBundle {
       lastRunAt: null,
       jobCountVerified: false,
       deadLetterCountVerified: false,
-      connectDurableVerified: CONNECT_DURABLE_PERSISTENCE_VERIFIED === true,
+      connectDurableVerified: CONNECT_DURABLE_PERSISTENCE_VERIFIED,
     },
     costs: {
       source: "a2_metering_contract_pending_live",

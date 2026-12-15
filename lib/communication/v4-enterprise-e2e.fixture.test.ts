@@ -57,7 +57,8 @@ if (approved.ok) session = approved.session;
 
 assert.equal(assertPlatformEmailStudioSendDisarmed(session), true);
 const preview = previewPlatformEmailStudioSession(session);
-assert.ok(preview.html.includes("<"));
+assert.equal(preview.ok, true);
+if (preview.ok) assert.ok(preview.html.includes("<"));
 assert.equal(preview.sendArmed, false);
 
 const variants = buildAllLocaleTranslationDrafts(session.working);
