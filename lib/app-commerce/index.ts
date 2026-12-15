@@ -115,3 +115,20 @@ export {
   resolveAipifyCustomerIdFromStripeObject,
 } from "./webhook-customer";
 export type * from "./types";
+export {
+  AGENT1_MASTER_ORCHESTRATION_ID,
+  AGENT1_COMMERCIAL_ENGINE_IDS,
+  assertAgent1MasterRegistryContract,
+  resolveAgent1CommercialEngine,
+  prepareAgent1CommercialJob,
+  gateAgent1CommercialAction,
+  prepareAgent1VerifiedPaymentEntitlementAction,
+} from "./master-registry-orchestration";
+export type { Agent1CommercialEngineId } from "./master-registry-orchestration";
+export {
+  AGENT1_PROPOSED_ENGINE_IDS,
+  buildAgent1MasterRegistryContributionProposal,
+  previewAgent1MasterRegistryContribution,
+  reportAgent1MasterRegistryContractGap,
+} from "./master-registry-contribution";
+export type { Agent1ProposedEngineId } from "./master-registry-contribution";
