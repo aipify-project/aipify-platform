@@ -2330,5 +2330,15 @@
       "workerUnavailable": "Aipify kunne ikke starte baggrundsarbejderen for denne besked. Spørgsmålet er gemt — Aipify prøver igen, når arbejderen er tilgængelig, eller du kan prøve igen om lidt.",
       "dispatchStalled": "Beskeden har ventet for længe uden behandling. Aipify prøver igen i baggrunden — du kan også annullere og sende igen."
     }
+  },
+  "websitePageStudio": {
+    "kompis": {
+      "draftPrepared": "Kompis har forberedt et sektionsudkast, du kan gennemgå.",
+      "editPrepared": "Kompis har forberedt opdateret tekst. Gennemgå den, før du gemmer.",
+      "seoPrepared": "Kompis har forberedt SEO-forslag til denne side.",
+      "previewReady": "Kompis er klar til at hjælpe dig med forhåndsvisning.",
+      "approvalNeeded": "Kompis har forberedt en publiceringsanmodning. Din godkendelse kræves stadig.",
+      "helpHint": "Har du brug for hjælp? Kompis er her for dig."
+    }
   }
 }

@@ -2330,5 +2330,15 @@
       "workerUnavailable": "Aipify could not start the background worker for this message. Your question is saved — Aipify will retry when the worker is available, or you can try again shortly.",
       "dispatchStalled": "This message has waited too long without processing. Aipify is retrying in the background — you can also cancel and send again."
     }
+  },
+  "websitePageStudio": {
+    "kompis": {
+      "draftPrepared": "Buddy has prepared a draft section for you to review.",
+      "editPrepared": "Buddy has prepared updated copy. Review it before you save.",
+      "seoPrepared": "Buddy has prepared SEO suggestions for this page.",
+      "previewReady": "Buddy is ready to help you preview this page.",
+      "approvalNeeded": "Buddy has prepared a publish request. Your approval is still required.",
+      "helpHint": "Need help? Buddy is here for you."
+    }
   }
 }

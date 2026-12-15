@@ -2330,5 +2330,15 @@
       "workerUnavailable": "Aipify kunne ikke starte bakgrunnsarbeideren for denne meldingen. Spørsmålet er lagret — Aipify prøver igjen når arbeideren er tilgjengelig, eller du kan prøve på nytt om litt.",
       "dispatchStalled": "Meldingen har ventet for lenge uten behandling. Aipify prøver igjen i bakgrunnen — du kan også avbryte og sende på nytt."
     }
+  },
+  "websitePageStudio": {
+    "kompis": {
+      "draftPrepared": "Kompis har forberedt et utkast til seksjon som du kan gjennomgå.",
+      "editPrepared": "Kompis har forberedt oppdatert tekst. Se gjennom før du lagrer.",
+      "seoPrepared": "Kompis har forberedt SEO-forslag for denne siden.",
+      "previewReady": "Kompis er klar til å hjelpe deg med forhåndsvisning.",
+      "approvalNeeded": "Kompis har forberedt en publiseringsforespørsel. Din godkjenning kreves fortsatt.",
+      "helpHint": "Trenger du hjelp? Kompis er her for deg."
+    }
   }
 }

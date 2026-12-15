@@ -1523,5 +1523,15 @@
     "engagementLabel": "zaangażowanie",
     "trustLabel": "zaufanie",
     "strengthLabel": "siła relacji"
+  },
+  "websitePageStudio": {
+    "kompis": {
+      "draftPrepared": "Buddy przygotował szkic sekcji do przejrzenia.",
+      "editPrepared": "Buddy przygotował zaktualizowany tekst. Przejrzyj go przed zapisaniem.",
+      "seoPrepared": "Buddy przygotował propozycje SEO dla tej strony.",
+      "previewReady": "Buddy jest gotowy, aby pomóc Ci w podglądzie strony.",
+      "approvalNeeded": "Buddy przygotował prośbę o publikację. Twoja zgoda jest nadal wymagana.",
+      "helpHint": "Potrzebujesz pomocy? Buddy jest tu dla Ciebie."
+    }
   }
 }

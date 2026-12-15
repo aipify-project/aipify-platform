@@ -2330,5 +2330,15 @@
       "workerUnavailable": "Aipify kunde inte starta bakgrundsarbetaren för det här meddelandet. Frågan är sparad — Aipify försöker igen när arbetaren är tillgänglig, eller så kan du försöka igen snart.",
       "dispatchStalled": "Meddelandet har väntat för länge utan bearbetning. Aipify försöker igen i bakgrunden — du kan också avbryta och skicka igen."
     }
+  },
+  "websitePageStudio": {
+    "kompis": {
+      "draftPrepared": "Kompis har förberett ett sektionsutkast åt dig att granska.",
+      "editPrepared": "Kompis har förberett uppdaterad text. Granska innan du sparar.",
+      "seoPrepared": "Kompis har förberett SEO-förslag för den här sidan.",
+      "previewReady": "Kompis är redo att hjälpa dig förhandsgranska sidan.",
+      "approvalNeeded": "Kompis har förberett en publiceringsförfrågan. Din godkännande krävs fortfarande.",
+      "helpHint": "Behöver du hjälp? Kompis finns här för dig."
+    }
   }
 }

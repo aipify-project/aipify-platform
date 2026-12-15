@@ -1194,5 +1194,15 @@
     "aipifyNoticed": "Aipify observó",
     "companionNote": "Nota de Companion",
     "privacy": "Los briefings de Companion resumen solo la actividad verificada de los módulos: metadatos, tono calmado y control humano."
+  },
+  "websitePageStudio": {
+    "kompis": {
+      "draftPrepared": "Buddy ha preparado un borrador de sección para que lo revises.",
+      "editPrepared": "Buddy ha preparado texto actualizado. Revísalo antes de guardar.",
+      "seoPrepared": "Buddy ha preparado sugerencias SEO para esta página.",
+      "previewReady": "Buddy está listo para ayudarte a previsualizar esta página.",
+      "approvalNeeded": "Buddy ha preparado una solicitud de publicación. Tu aprobación sigue siendo necesaria.",
+      "helpHint": "¿Necesitas ayuda? Buddy está aquí para ti."
+    }
   }
 }
