@@ -385,6 +385,7 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Sales",
     "emailStudio": "Email Studio",
+    "masterEngineInventory": "Master engines",
     "controlCenter": "Control Center"
   },
   "executive": {
@@ -4564,7 +4565,8 @@
   "operations": {
     "nav": {
       "playbooks": "Playbooks",
-      "platformHealth": "Platform Health"
+      "platformHealth": "Platform Health",
+      "masterEngineInventory": "Master engines"
     }
   },
   "playbookCenter": {
@@ -10935,6 +10937,86 @@
       "notes": "Notes"
     },
     "templateUnavailable": "No template mapped yet"
+  },
+  "masterEngineInventory": {
+    "title": "Master Engine Inventory",
+    "subtitle": "Read-only inventory of Core engines and modules from the sealed Master Registry. Status stays unknown until runtime evidence is verified.",
+    "principle": "Aipify shows what is known — never a false healthy signal.",
+    "back": "Back to Platform",
+    "retry": "Try again",
+    "loadErrorTitle": "Inventory could not be loaded",
+    "loadErrorMessage": "Something unexpected happened. Our team has been notified. Please try again.",
+    "contractVersion": "Registry contract",
+    "generatedAt": "Last checked",
+    "readOnlyNote": "Read-only view. Privileged robot controls require separate confirmation and owner approval.",
+    "robotsInactiveNote": "Connect robots remain inactive until an explicit owner YES.",
+    "sections": {
+      "inventory": "Engine inventory",
+      "opsLinks": "Related operations",
+      "summary": "Summary"
+    },
+    "summary": {
+      "total": "Engines",
+      "healthy": "Healthy",
+      "unknown": "Unknown",
+      "inactive": "Inactive",
+      "degraded": "Degraded",
+      "error": "Error"
+    },
+    "columns": {
+      "engine": "Engine",
+      "kind": "Type",
+      "layer": "Layer",
+      "readiness": "Catalog readiness",
+      "evidence": "Runtime evidence",
+      "health": "Health",
+      "cost": "Cost class",
+      "dependencies": "Dependencies"
+    },
+    "health": {
+      "unknown": "Unknown",
+      "healthy": "Healthy",
+      "degraded": "Degraded",
+      "paused": "Paused",
+      "inactive": "Inactive",
+      "error": "Error"
+    },
+    "evidence": {
+      "verified": "Verified",
+      "partial": "Partial",
+      "unverified": "Unverified",
+      "unknown": "Unknown",
+      "off": "Off"
+    },
+    "readiness": {
+      "contract_only": "Contract only",
+      "configured": "Configured",
+      "enabled": "Enabled",
+      "paused": "Paused",
+      "deprecated": "Deprecated",
+      "unknown": "Unknown"
+    },
+    "cost": {
+      "negligible": "Negligible",
+      "low": "Low",
+      "moderate": "Moderate",
+      "high": "High",
+      "metered_external": "Metered external",
+      "unknown": "Unknown"
+    },
+    "kind": {
+      "ENGINE": "Engine",
+      "MODULE": "Module",
+      "FUTURE": "Future"
+    },
+    "opsLinks": {
+      "languageCenter": "Language Center",
+      "emailStudio": "Email Studio",
+      "platformHealth": "Platform Health",
+      "communications": "Communications"
+    },
+    "emptyTitle": "No engines registered",
+    "emptyBody": "The sealed Master Registry has no inventory rows to display."
   },
   "controlCenter": {
     "title": "Platform Control Center",

@@ -1,0 +1,71 @@
+AIPIFY AGENT 1 — OPERATIONAL FOUNDATION V2 DOMAIN HANDOFF
+Date: 2026-12-15
+Producer: Agent 1 (Business & Commercial Engines)
+Contract base: MASTER_REGISTRY_CONTRACT_VERSION 1.0.0 (PKG-M0 closed)
+#970 / #973: OPEN at dispatch check — A1 continued independent domain work (no poll)
+
+================================================================================
+HANDOFF → AGENT 5 (Booking / Calendar / Connect)
+================================================================================
+Interface: lib/app-commerce/booking-payment-interface.ts
+ID: agent1.booking_payment.interface.v1
+Version: 1.0.0
+Producer: A1 (financial rules)
+Consumer: A5 (reservation state)
+Schema: BookingPaymentRequest · BookingVerifiedPaymentResult · BookingPaymentCancelRefundIntent
+Tenant binding: tenantId on every message; never trust reservation payload alone for money
+Idempotency: request.idempotencyKey / adjustmentIdempotencyKey
+Risk/approval: no live charge (liveChargeExecuted=false); Level 4 prohibited elsewhere
+Failure: unverified_payment · free_cannot_fake_paid · expired · idempotency_replay
+Evidence: lib/app-commerce/operational-foundation-v2.fixture.test.ts (F2 financial)
+Dependencies: none on A5 code; A5 must not invent parallel Stripe clients/vaults
+
+================================================================================
+HANDOFF → AGENT 3 (Control Center / Communications)
+================================================================================
+Interface: lib/app-commerce/commercial-journey-events.ts (+ F4 invoice/receipt intents)
+ID: agent1.business_commercial.journey_events.v1
+Producer: A1 after committed Core state
+Consumer: A3 delivery templates (no send from A1)
+Schema: CommercialJourneyEventEnvelope; F4 ledger invoiceIntents / receiptIntents keys
+Tenant binding: tenantId required
+Idempotency: idempotencyKey; paymentVerified required for purchase/commission kinds
+Risk: outbound send disarmed until A3 + owner YES
+Failure: payment_not_verified · missing_idempotency
+Evidence: operational-foundation-v2.fixture.test.ts + prior #975 journey tests
+Dependencies: A3 owns transport; A1 owns when intent is eligible
+
+================================================================================
+HANDOFF → AGENT 2 (Master Registry / Orchestration)
+================================================================================
+Reuse (do not recreate): lib/app-commerce/master-registry-orchestration.ts
+  + master-registry-contribution.ts (#971)
+Contribution proposals (non-blocking, already reported):
+  commercial.packages · product.catalog · sales_partner.commercial · global.checkout
+Billing discrepancy jobs: read-only through A2 orchestration — A1 provides no second Stripe client
+F4/F5 fixtures: A1 F4 boundary available for A2 compatibility matrix
+Import only: @/lib/core/master-registry
+
+================================================================================
+F4 ACCEPTANCE (CONTRACT FIXTURE)
+================================================================================
+Module: lib/app-commerce/f4-purchase-financial-boundary.ts
+PASS (fixture): unverified denied · duplicate economic key no double entitlement/commission ·
+  refund appends history · access may revoke without deleting entitlement rows ·
+  monthly period-2 accrues · no live charge
+RUNTIME_EVIDENCE: false (no Production / no durable SQL in this package)
+
+================================================================================
+OUTSTANDING YES (exact — do not conflate)
+================================================================================
+YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
+YES_PRODUCTION_LIVE_STRIPE_PRICES (after RO proofs; Starter month still unresolved)
+YES_PRODUCTION_CHECKOUT_FLAGS
+YES_AUTHORIZED_CUSTOMER_ORG
+YES_FIRST_ORDINARY_APP_PURCHASE
+YES_DESIGN_PACK_CHECKOUT_LIVE / YES_DESIGN_PACK_STRIPE_BIND
+Stripe LIVE webhook remediation tokens (separate pack)
+Pack index: docs/platform/AIPIFY_AGENT1_CONSOLIDATED_OUTSTANDING_YES_TOKENS_V1_20261208.text
+Finance RLS pack intact — not recreated.
+
+END HANDOFF.

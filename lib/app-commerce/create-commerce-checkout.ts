@@ -7,6 +7,7 @@ import {
   redactStripeSecrets,
   resolveAppCommerceCheckoutGate,
 } from "./checkout-policy";
+import { assertAgent1MasterRegistryContract } from "./master-registry-orchestration";
 import { findPublishedOffer } from "./published-catalog";
 import { createCommerceStripeCheckoutSession } from "./stripe-commerce-session";
 import {
@@ -40,6 +41,8 @@ export type CommerceCheckoutContext = {
 export async function createAppCommerceCheckout(
   input: CommerceCheckoutContext
 ): Promise<CommerceCheckoutResult> {
+  // PKG-M0: assert sealed Master Registry contract; never activates robots/workers.
+  assertAgent1MasterRegistryContract();
   const env = input.env ?? process.env;
   const gate = resolveAppCommerceCheckoutGate(env);
   if (!gate.checkoutEnabled || !isAppCommerceCheckoutEnabled(env)) {

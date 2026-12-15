@@ -2,10 +2,8 @@ import { NextResponse } from "next/server";
 import { getShopifyPlatformAppEnv } from "@/lib/commerce-integration-center/live-oauth-vault-gate";
 import { verifyShopifyWebhookHmacBase64 } from "@/lib/commerce-integration-center/shopify-hmac";
 import { shopifyAdapter } from "@/lib/commerce-integration-center/adapters/shopify";
-import {
-  admitInboxEvent,
-  cicEventDedupeKey,
-} from "@/lib/commerce-integration-center/event-inbox";
+import { cicEventDedupeKey } from "@/lib/commerce-integration-center/event-inbox";
+import { admitCicWebhookEvent } from "@/lib/commerce-integration-center/master-registry-bridge";
 import { buildAgent1VerifiedPaymentHandoff } from "@/lib/commerce-integration-center/payment-handoff";
 import { extractShopifyAttributionOrderSlice } from "@/lib/commerce-integration-center/shopify-privacy-minimize";
 
@@ -99,9 +97,13 @@ export async function POST(request: Request) {
     ? `shopify:${shopDomain.toLowerCase()}`
     : `shopify:webhook:${webhookId || "unknown"}`;
 
-  const admitted = admitInboxEvent({
+  // Shop→tenant resolve remains separate; do not invent tenant from payload.
+  const admitted = admitCicWebhookEvent({
+    tenantId: null,
     connectionId,
     providerId: "shopify",
+    externalAccountId: shopDomain || connectionId,
+    domain: shopDomain || null,
     providerEventId: normalized.providerEventId,
     canonicalType: normalized.canonicalType,
     occurredAt: normalized.occurredAt,
@@ -119,7 +121,7 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json(
-      { ok: false, reason: admitted.reason },
+      { ok: false, reason: admitted.reason, path: admitted.path },
       { status: 400, headers: NO_STORE },
     );
   }

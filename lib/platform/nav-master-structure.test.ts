@@ -34,6 +34,7 @@ test("operations owns Drift hubs plus system; modules exclude productManagement 
   const modules = PLATFORM_NAV_GROUPS.find((g) => g.id === "modules");
   assert.deepEqual(operations!.items.map((i) => i.id), [
     "operationsOverview",
+    "masterEngineInventory",
     "publishAndVerify",
     "kompisAi",
     "controlCenter",

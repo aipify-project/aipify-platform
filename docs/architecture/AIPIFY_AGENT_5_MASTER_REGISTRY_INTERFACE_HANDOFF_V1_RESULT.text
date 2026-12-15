@@ -1,0 +1,63 @@
+AIPIFY AGENT 5 — MASTER REGISTRY INTERFACE HANDOFF V1 / PKG-M1 RESULT
+Agent 5 | Platform Control Center | 2026-12-15
+
+BASELINE: origin/main 9b133b1f6 (PKG-M0 #969)
+CONTRACT: MASTER_REGISTRY_CONTRACT_VERSION = 1.0.0
+HANDOFF: docs/architecture/AIPIFY_AGENT_2_M0_INTERFACE_HANDOFF_V1.text
+IMPORTS: @/lib/core/master-registry only (no sealed type edits)
+
+================================================================================
+DELIVERED — PKG-M1 Platform Control Center read-only inventory
+================================================================================
+Feature owner: PLATFORM ADMIN
+
+Surface:
+  /platform/operations/master-engines
+  GET /api/platform/master-registry/inventory (platform admin only)
+
+Module:
+  lib/platform/master-engine-inventory/
+  components/platform/master-engine-inventory/
+
+Behavior:
+  - buildMasterEngineInventoryViewModel() → buildMasterEngineInventory()
+  - Fail-closed: never display healthy when runtimeEvidence unknown|unverified|off|partial
+  - secretsExposed=false · crossTenantDataExposed=false · robotsActivated=false
+  - Ops deep links: Language Center · Email Studio · Communications · Platform Health
+  - No continuous polling (single fetch + Retry)
+  - No robot start / privileged controls
+  - Nav: operations group + OPERATIONS_NAV + Drift hub page
+
+i18n: locales/{en,no,sv,da,pl,uk,es}/platform.json → masterEngineInventory.*
+
+Contribution (preview only — Agent 2 merges later):
+  A5_ACADEMY_CONTRACT_GAP_PROPOSAL via previewMasterRegistryContribution()
+  Non-blocking contractGap: add MasterEngineId "academy.certifications"
+  descriptors: [] (cannot invent IDs outside sealed union)
+
+TESTS:
+  npx tsx --test lib/platform/master-engine-inventory/master-engine-inventory.test.ts
+  + master-registry.contract.test.ts
+  Result: 10 pass / 0 fail
+
+GATES:
+  SQL_APPLIED=false
+  STRIPE_CHANGED=false
+  ROBOTS_ACTIVATED=false
+  AUTH_CHANGED=false
+  SHARED_TYPES_EDITED=false
+  PARALLEL_REGISTRY=false
+
+================================================================================
+CONTINUED WITHOUT BLOCK
+================================================================================
+Academy ID gap reported to Agent 2; PCC inventory ships on sealed report §2 IDs.
+
+================================================================================
+NEXT (not in this package)
+================================================================================
+- Agent 2: merge academy.certifications into MasterEngineId when scheduled
+- Runtime overlays from existing crons/RPCs (still fail-closed)
+- Privileged robot controls: confirmation design + owner YES later
+
+END OF RESULT.

@@ -702,6 +702,7 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Ventas",
     "emailStudio": "Estudio de correo",
+    "masterEngineInventory": "Motores principales",
     "controlCenter": "Centro de control"
   },
   "kompisAi": {
@@ -4378,6 +4379,91 @@
       "notes": "Notas"
     },
     "templateUnavailable": "Aún no hay plantilla asociada"
+  },
+  "masterEngineInventory": {
+    "title": "Inventario de motores principales",
+    "subtitle": "Inventario de solo lectura de motores y módulos Core del registro maestro sellado. El estado permanece desconocido hasta verificar evidencia de ejecución.",
+    "principle": "Aipify muestra lo conocido — nunca una señal de salud falsa.",
+    "back": "Volver a la plataforma",
+    "retry": "Intentar de nuevo",
+    "loadErrorTitle": "No se pudo cargar el inventario",
+    "loadErrorMessage": "Ocurrió algo inesperado. Nuestro equipo ha sido notificado. Inténtelo de nuevo.",
+    "contractVersion": "Contrato del registro",
+    "generatedAt": "Última comprobación",
+    "readOnlyNote": "Vista de solo lectura. El control privilegiado de robots requiere confirmación separada y aprobación del propietario.",
+    "robotsInactiveNote": "Los robots de Connect permanecen inactivos hasta un YES explícito del propietario.",
+    "sections": {
+      "inventory": "Inventario de motores",
+      "opsLinks": "Operaciones relacionadas",
+      "summary": "Resumen"
+    },
+    "summary": {
+      "total": "Motores",
+      "healthy": "Saludable",
+      "unknown": "Desconocido",
+      "inactive": "Inactivo",
+      "degraded": "Degradado",
+      "error": "Error"
+    },
+    "columns": {
+      "engine": "Motor",
+      "kind": "Tipo",
+      "layer": "Capa",
+      "readiness": "Preparación del catálogo",
+      "evidence": "Evidencia de ejecución",
+      "health": "Salud",
+      "cost": "Clase de coste",
+      "dependencies": "Dependencias"
+    },
+    "health": {
+      "unknown": "Desconocido",
+      "healthy": "Saludable",
+      "degraded": "Degradado",
+      "paused": "En pausa",
+      "inactive": "Inactivo",
+      "error": "Error"
+    },
+    "evidence": {
+      "verified": "Verificado",
+      "partial": "Parcial",
+      "unverified": "No verificado",
+      "unknown": "Desconocido",
+      "off": "Desactivado"
+    },
+    "readiness": {
+      "contract_only": "Solo contrato",
+      "configured": "Configurado",
+      "enabled": "Habilitado",
+      "paused": "En pausa",
+      "deprecated": "Obsoleto",
+      "unknown": "Desconocido"
+    },
+    "cost": {
+      "negligible": "Despreciable",
+      "low": "Bajo",
+      "moderate": "Moderado",
+      "high": "Alto",
+      "metered_external": "Externo medido",
+      "unknown": "Desconocido"
+    },
+    "kind": {
+      "ENGINE": "Motor",
+      "MODULE": "Módulo",
+      "FUTURE": "Futuro"
+    },
+    "opsLinks": {
+      "languageCenter": "Centro de idiomas",
+      "emailStudio": "Estudio de correo",
+      "platformHealth": "Salud de la plataforma",
+      "communications": "Comunicaciones"
+    },
+    "emptyTitle": "No hay motores registrados",
+    "emptyBody": "El registro maestro sellado no tiene filas de inventario para mostrar."
+  },
+  "operations": {
+    "nav": {
+      "masterEngineInventory": "Motores principales"
+    }
   },
   "controlCenter": {
     "title": "Centro de control de Platform",

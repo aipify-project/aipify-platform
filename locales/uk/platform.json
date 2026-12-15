@@ -385,6 +385,7 @@
     "analyticsProductOfAipify": "Product of Aipify",
     "sales": "Продажі",
     "emailStudio": "Студія електронної пошти",
+    "masterEngineInventory": "Основні рушії",
     "controlCenter": "Центр керування"
   },
   "executive": {
@@ -4567,7 +4568,8 @@
   "operations": {
     "nav": {
       "playbooks": "П'єси",
-      "platformHealth": "Платформа Health"
+      "platformHealth": "Платформа Health",
+      "masterEngineInventory": "Основні рушії"
     }
   },
   "playbookCenter": {
@@ -10932,6 +10934,86 @@
       "notes": "Нотатки"
     },
     "templateUnavailable": "Шаблон ще не зіставлено"
+  },
+  "masterEngineInventory": {
+    "title": "Інвентар основних рушіїв",
+    "subtitle": "Інвентар лише для читання основних рушіїв і модулів Core із запечатаного головного реєстру. Статус лишається невідомим, доки докази runtime не перевірені.",
+    "principle": "Aipify показує лише відоме — ніколи хибного сигналу «здорово».",
+    "back": "Назад до Платформи",
+    "retry": "Спробувати знову",
+    "loadErrorTitle": "Не вдалося завантажити інвентар",
+    "loadErrorMessage": "Сталося щось несподіване. Нашу команду повідомлено. Спробуйте знову.",
+    "contractVersion": "Контракт реєстру",
+    "generatedAt": "Останнє перевірено",
+    "readOnlyNote": "Лише для читання. Привілейоване керування роботами потребує окремого підтвердження та схвалення власника.",
+    "robotsInactiveNote": "Роботи Connect лишаються неактивними до явного YES власника.",
+    "sections": {
+      "inventory": "Інвентар рушіїв",
+      "opsLinks": "Пов’язані операції",
+      "summary": "Підсумок"
+    },
+    "summary": {
+      "total": "Рушії",
+      "healthy": "Здоровий",
+      "unknown": "Невідомо",
+      "inactive": "Неактивний",
+      "degraded": "Погіршений",
+      "error": "Помилка"
+    },
+    "columns": {
+      "engine": "Рушій",
+      "kind": "Тип",
+      "layer": "Шар",
+      "readiness": "Готовність каталогу",
+      "evidence": "Доказ runtime",
+      "health": "Стан",
+      "cost": "Клас вартості",
+      "dependencies": "Залежності"
+    },
+    "health": {
+      "unknown": "Невідомо",
+      "healthy": "Здоровий",
+      "degraded": "Погіршений",
+      "paused": "Призупинено",
+      "inactive": "Неактивний",
+      "error": "Помилка"
+    },
+    "evidence": {
+      "verified": "Перевірено",
+      "partial": "Частковий",
+      "unverified": "Неперевірено",
+      "unknown": "Невідомо",
+      "off": "Вимкнено"
+    },
+    "readiness": {
+      "contract_only": "Лише контракт",
+      "configured": "Налаштовано",
+      "enabled": "Увімкнено",
+      "paused": "Призупинено",
+      "deprecated": "Застарілий",
+      "unknown": "Невідомо"
+    },
+    "cost": {
+      "negligible": "Незначний",
+      "low": "Низький",
+      "moderate": "Помірний",
+      "high": "Високий",
+      "metered_external": "Зовнішній з обліком",
+      "unknown": "Невідомо"
+    },
+    "kind": {
+      "ENGINE": "Рушій",
+      "MODULE": "Модуль",
+      "FUTURE": "Майбутній"
+    },
+    "opsLinks": {
+      "languageCenter": "Мовний центр",
+      "emailStudio": "Студія електронної пошти",
+      "platformHealth": "Стан платформи",
+      "communications": "Комунікації"
+    },
+    "emptyTitle": "Немає зареєстрованих рушіїв",
+    "emptyBody": "Запечатаний головний реєстр не має рядків інвентарю для показу."
   },
   "controlCenter": {
     "title": "Центр керування Platform",

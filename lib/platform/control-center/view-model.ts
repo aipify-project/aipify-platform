@@ -104,7 +104,8 @@ export function buildPlatformControlCenterRobotHealth(): PlatformControlCenterRo
     thirdQueueForbidden: true,
     activeWaitLoopsAllowed: false,
     deadLetterSupportedInContract: MASTER_ORCHESTRATION_DESIGN.deadLetterSupportedInContract,
-    durablePersistenceVerified: CONNECT_DURABLE_PERSISTENCE_VERIFIED === true,
+    // Sealed false const — assign directly (avoid === true which fails typecheck).
+    durablePersistenceVerified: CONNECT_DURABLE_PERSISTENCE_VERIFIED,
     physicalRoutingNoteKey: "platform.controlCenter.robotHealth.routingNote",
     lastRunAt: null,
     jobCountVerified: false,
@@ -123,7 +124,8 @@ export function buildPlatformControlCenterViewModel(): PlatformControlCenterView
     communicationGates: [
       {
         id: "shared_provider_send",
-        armed: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED === true,
+        // Sealed false const — assign directly (avoid === true which fails typecheck).
+        armed: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
         labelKey: "platform.controlCenter.gates.sharedProviderSend",
       },
       {
@@ -143,7 +145,7 @@ export function buildPlatformControlCenterViewModel(): PlatformControlCenterView
       },
       {
         id: "connect_robots",
-        armed: CONNECT_ROBOTS_ACTIVATED === true || envFlagTrue("CONNECT_ROBOTS_ACTIVATED"),
+        armed: CONNECT_ROBOTS_ACTIVATED || envFlagTrue("CONNECT_ROBOTS_ACTIVATED"),
         labelKey: "platform.controlCenter.gates.connectRobots",
       },
     ],

@@ -1,0 +1,18 @@
+AIPIFY AGENT 2 — ORCHESTRATION FOUNDATION CONTINUATION RESULT
+2026-12-15
+
+PKG-M0: CLOSED (#969 @ 9b133b1f6) — not repeated.
+
+Owner final agent ownership applied:
+  Agent 1 Business & Commercial · Agent 2 Registry/Orchestration ·
+  Agent 3 Platform/Communication · Agent 4 Website/Page Studio ·
+  Agent 5 Booking/Calendar/Connect
+
+Delivered:
+  lib/core/master-registry/agent-ownership.ts
+  lib/core/master-registry/durable-orchestration.ts
+  Updated handoff: docs/architecture/AIPIFY_AGENT_2_M0_INTERFACE_HANDOFF_V1.text
+  Tests: orchestration-foundation.contract.test.ts (+ existing M0 tests)
+
+No SQL apply, no robot/cron activation, no third queue, companion unchanged.
+SQL/Stripe/robot YES still required for durable Connect queue activation.
