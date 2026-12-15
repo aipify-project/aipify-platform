@@ -1,0 +1,64 @@
+AIPIFY AGENT 4 — WEBSITE / PAGE STUDIO ENTERPRISE E2E V3 + INTELLIGENT PAGE STUDIO
+Agent 4 | 2026-12-15
+BASELINE: origin/main @ 1db044521 (+ #977 OF V2 adapters)
+OWNERSHIP: Website Engine / Page Studio / Design / Media / CMS
+NO CIC / Connect implementation in this package (A5 interfaces consumed as links only)
+
+================================================================================
+CODE_COMPLETE
+================================================================================
+Intelligent Page Studio (mandatory):
+  lib/website-page-studio/intelligent-generation.ts
+    NL → structured plan → editable WebsitePageDocument[] (kinds, sections, SEO,
+    design tokens, media refs, navigation, capability links)
+  lib/website-page-studio/intelligent-revision.ts
+  lib/website-page-studio/intelligent-translation.ts
+  lib/website-page-studio/persist.ts
+    Persists via create_app_kompis_operator_draft / update (website_page + navigation)
+    Embeds pageStudioDocument in draft body; CMS adapter validates before write
+  app/api/app/website/page-studio/generate/route.ts
+  app/api/app/website/page-studio/route.ts (GET/PATCH)
+  app/app/website/page-studio/page.tsx
+  components/app/website/IntelligentPageStudioPanel.tsx
+  lib/website-page-studio/labels.ts
+  locales/*/customer-app/companion.json websitePageStudio.* (en no sv da pl uk es)
+
+Reused: design-tokens, media, cms-adapter, lifecycle (armed=false), Website CMS APIs,
+Sales Partner page-studio design, A5 booking embed handoff (link-only), product catalog
+entitlement (kompis_web / website_kompis).
+
+Frozen Website Kompis public chain: untouched.
+Design Studio (/app/website-kompis/design-studio): independent widget themes — not modified.
+White-label recruitment Page Studio: preserved.
+ProductOfAipify footer: locked on generated documents + preview.
+
+================================================================================
+ACCEPTANCE NOTES
+================================================================================
+Customer NL request → generated editable documents → persisted operator drafts →
+open /app/website/page-studio?draftId=… → manual + Kompis revise/translate →
+desktop/tablet/mobile/full preview → publish remains approval-gated (CMS + CORE).
+Live Production publish / HTTP proof: YES-gated separately (not claimed here).
+
+================================================================================
+TESTS
+================================================================================
+npx tsx --test lib/website-page-studio/website-page-studio.test.ts
+
+================================================================================
+PROTECTED / GAPS
+================================================================================
+SQL_APPLIED=false — no new migration
+LIVE publish / Production smoke: BLOCKED pending owner YES + auth/runtime tenant
+Runtime E2E against authorized test tenant: BLOCKED if credentials unavailable
+Peer: A2 orchestration/worker executes assist jobs; A4 owns website handlers
+A1 catalog/entitlement · A5 booking path · A3 ops events via existing contracts
+
+================================================================================
+MERGED / DEPLOYMENT / RUNTIME_EVIDENCE
+================================================================================
+MERGED: (fill after PR merge)
+DEPLOYMENT: (fill after Preview SUCCESS — never claim Production LIVE from Preview)
+RUNTIME_EVIDENCE: unit/contract + persist path wired; authorized browser E2E when tenant available
+
+END.

@@ -1,0 +1,240 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
+import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
+import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
+import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
+import { reviseIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-revision";
+import { translateIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-translation";
+import {
+  loadIntelligentStudioDraft,
+  updateIntelligentStudioDraft,
+} from "@/lib/website-page-studio/persist";
+import { sanitizeWebsitePageDocument } from "@/lib/website-page-studio/schema";
+import type { WebsitePageDocument } from "@/lib/website-page-studio/types";
+
+export const dynamic = "force-dynamic";
+
+const headers = { "Cache-Control": "no-store" };
+
+async function entitlementOk(locale: string): Promise<boolean> {
+  try {
+    const catalog = await loadAppSoftwareCatalog(
+      locale === "no" ||
+        locale === "sv" ||
+        locale === "da" ||
+        locale === "pl" ||
+        locale === "uk" ||
+        locale === "es"
+        ? locale
+        : "en",
+    );
+    return (
+      catalog.activeProductKeys.has("kompis_web") ||
+      catalog.activeProductKeys.has("website_kompis")
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** GET ?draftId= — load persisted Intelligent Page Studio draft. */
+export async function GET(request: Request) {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+    }
+    const access = await requireReadyAppPortalContext(supabase);
+    if (!access.ok) return access.response;
+    const organizationId = access.context.organization_id ?? "";
+    const rate = await assertKompisOperatorRateLimit({
+      supabase,
+      userId: user.id,
+      organizationId: organizationId || "unknown",
+      kind: "plan",
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests.", code: "rate_limited" },
+        { status: 429, headers },
+      );
+    }
+
+    const draftId = new URL(request.url).searchParams.get("draftId") ?? "";
+    if (!draftId) {
+      return NextResponse.json({ error: "draftId required", code: "invalid_input" }, { status: 400, headers });
+    }
+    const loaded = await loadIntelligentStudioDraft({
+      supabase,
+      draftId,
+      organizationId,
+    });
+    if (!loaded.ok) {
+      return NextResponse.json({ error: "Draft not found.", code: loaded.errorCode }, { status: 404, headers });
+    }
+    return NextResponse.json(
+      {
+        ok: true,
+        document: loaded.document,
+        draft: {
+          id: loaded.draft.id ?? draftId,
+          version: loaded.draft.version ?? null,
+          status: loaded.draft.status ?? "draft",
+          title: loaded.draft.title ?? null,
+        },
+        livePublicationArmed: false,
+      },
+      { headers },
+    );
+  } catch (error) {
+    const mapped = mapKompisOperatorRpcError(error instanceof Error ? error.message : "");
+    return NextResponse.json(
+      { error: "Unable to load draft.", code: mapped.code },
+      { status: mapped.status, headers },
+    );
+  }
+}
+
+/**
+ * PATCH — save manual edits, or apply Kompis revise/translate against a draft.
+ * Never publishes.
+ */
+export async function PATCH(request: Request) {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+    }
+    const access = await requireReadyAppPortalContext(supabase);
+    if (!access.ok) return access.response;
+    const organizationId = access.context.organization_id ?? "";
+
+    const rate = await assertKompisOperatorRateLimit({
+      supabase,
+      userId: user.id,
+      organizationId: organizationId || "unknown",
+      kind: "plan",
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests.", code: "rate_limited" },
+        { status: 429, headers },
+      );
+    }
+
+    let body: Record<string, unknown> = {};
+    try {
+      body = (await request.json()) as Record<string, unknown>;
+    } catch {
+      body = {};
+    }
+
+    const draftId = typeof body.draftId === "string" ? body.draftId : "";
+    const expectedVersion =
+      typeof body.expectedVersion === "number" ? body.expectedVersion : null;
+    const action = typeof body.action === "string" ? body.action : "save";
+    if (!draftId || expectedVersion == null) {
+      return NextResponse.json(
+        { error: "draftId and expectedVersion required", code: "invalid_input" },
+        { status: 400, headers },
+      );
+    }
+
+    const loaded = await loadIntelligentStudioDraft({
+      supabase,
+      draftId,
+      organizationId,
+    });
+    if (!loaded.ok) {
+      return NextResponse.json({ error: "Draft not found.", code: loaded.errorCode }, { status: 404, headers });
+    }
+
+    const entitled = await entitlementOk(loaded.document.defaultLocale);
+    let nextDocument: WebsitePageDocument = loaded.document;
+    let messageKey = "websitePageStudio.draftSaved";
+
+    if (action === "revise") {
+      const revised = reviseIntelligentWebsiteDocument({
+        document: loaded.document,
+        customerIntent: typeof body.customerIntent === "string" ? body.customerIntent : "",
+        locale: typeof body.locale === "string" ? body.locale : undefined,
+        entitlementGranted: entitled,
+      });
+      if (!revised.ok) {
+        return NextResponse.json({ ok: false, code: revised.reason }, { status: 400, headers });
+      }
+      nextDocument = revised.document;
+      messageKey = revised.messageKey;
+    } else if (action === "translate") {
+      const targets = Array.isArray(body.targetLocales)
+        ? body.targetLocales.filter((l): l is string => typeof l === "string")
+        : [];
+      const translated = translateIntelligentWebsiteDocument({
+        document: loaded.document,
+        targetLocales: targets,
+        entitlementGranted: entitled,
+      });
+      if (!translated.ok) {
+        return NextResponse.json({ ok: false, code: translated.reason }, { status: 400, headers });
+      }
+      nextDocument = translated.document;
+      messageKey = translated.messageKey;
+    } else if (body.document) {
+      const sanitized = sanitizeWebsitePageDocument(body.document);
+      if (!sanitized.ok) {
+        return NextResponse.json(
+          { ok: false, code: sanitized.errorCode },
+          { status: 400, headers },
+        );
+      }
+      if (sanitized.document.organizationId !== organizationId) {
+        return NextResponse.json({ ok: false, code: "tenant_mismatch" }, { status: 403, headers });
+      }
+      nextDocument = sanitized.document;
+    }
+
+    if (!entitled) {
+      return NextResponse.json(
+        { ok: false, code: "entitlement_denied" },
+        { status: 403, headers },
+      );
+    }
+
+    const updated = await updateIntelligentStudioDraft({
+      supabase,
+      draftId,
+      expectedVersion,
+      document: nextDocument,
+      organizationId,
+    });
+    if (!updated.ok) {
+      const status = updated.errorCode === "draft_version_conflict" ? 409 : 500;
+      return NextResponse.json({ ok: false, code: updated.errorCode }, { status, headers });
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        document: nextDocument,
+        draftId: updated.draftId,
+        version: updated.version,
+        messageKey,
+        livePublicationArmed: false,
+      },
+      { headers },
+    );
+  } catch (error) {
+    const mapped = mapKompisOperatorRpcError(error instanceof Error ? error.message : "");
+    return NextResponse.json(
+      { error: "Unable to update draft.", code: mapped.code },
+      { status: mapped.status, headers },
+    );
+  }
+}

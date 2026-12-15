@@ -1525,6 +1525,36 @@
     "strengthLabel": "siła relacji"
   },
   "websitePageStudio": {
+    "title": "Page Studio",
+    "description": "Opisz stronę, której potrzebujesz. Buddy tworzy edytowalny szkic, który możesz dopracować, podglądać i publikować po zatwierdzeniu.",
+    "intentPlaceholder": "Powiedz Buddy, jaką stronę zbudować…",
+    "generate": "Utwórz szkic strony",
+    "generating": "Tworzenie…",
+    "revise": "Poproś Buddy o poprawę",
+    "translate": "Dodaj języki",
+    "save": "Zapisz szkic",
+    "saving": "Zapisywanie…",
+    "preview": "Podgląd",
+    "previewDesktop": "Pulpit",
+    "previewTablet": "Tablet",
+    "previewMobile": "Telefon",
+    "previewFull": "Pełna strona",
+    "approvalRequired": "Publikacja nadal wymaga Twojej wyraźnej zgody.",
+    "requestPublish": "Poproś o zgodę na publikację",
+    "entitlementRequired": "Do tworzenia stron potrzebna jest aktywna subskrypcja Kompis Web.",
+    "emptyTitle": "Brak szkicu",
+    "emptyBody": "Opisz stronę powyżej. Buddy utworzy edytowalne strony, nawigację i wygląd w Page Studio.",
+    "generateError": "Buddy nie mógł utworzyć szkicu. Spróbuj ponownie lub zmień prośbę.",
+    "saveError": "Nie udało się zapisać szkicu.",
+    "loadError": "Nie udało się wczytać szkicu.",
+    "draftSaved": "Szkic zapisany. Opublikowana strona pozostaje bez zmian do zatwierdzenia publikacji.",
+    "footerLocked": "Stopka Aipify pozostaje na każdej stronie i nie można jej usunąć.",
+    "sectionsTitle": "Sekcje",
+    "contentTitle": "Treść strony",
+    "designTitle": "Podgląd wyglądu",
+    "statusDraft": "Szkic",
+    "publishedRemains": "Opublikowana wersja pozostaje aktywna podczas edycji.",
+    "noDelete": "Dostępny jest rollback. Zwykłe usuwanie nie jest używane.",
     "kompis": {
       "draftPrepared": "Buddy przygotował szkic sekcji do przejrzenia.",
       "editPrepared": "Buddy przygotował zaktualizowany tekst. Przejrzyj go przed zapisaniem.",
@@ -1532,6 +1562,11 @@
       "previewReady": "Buddy jest gotowy, aby pomóc Ci w podglądzie strony.",
       "approvalNeeded": "Buddy przygotował prośbę o publikację. Twoja zgoda jest nadal wymagana.",
       "helpHint": "Potrzebujesz pomocy? Buddy jest tu dla Ciebie."
+    },
+    "intelligent": {
+      "draftBuilt": "Buddy utworzył szkic strony. Otwórz go w Page Studio, aby kontynuować.",
+      "revisionPrepared": "Buddy przygotował poprawkę. Przejrzyj i zapisz, gdy będziesz gotowy.",
+      "translationPrepared": "Buddy przygotował dodatkowe wersje językowe do przeglądu."
     }
   }
 }

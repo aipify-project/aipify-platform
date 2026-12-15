@@ -2332,6 +2332,36 @@
     }
   },
   "websitePageStudio": {
+    "title": "Page Studio",
+    "description": "Describe the website you want. Buddy builds an editable draft you can refine, preview and publish with approval.",
+    "intentPlaceholder": "Tell Buddy what website to build…",
+    "generate": "Build website draft",
+    "generating": "Building…",
+    "revise": "Ask Buddy to revise",
+    "translate": "Add languages",
+    "save": "Save draft",
+    "saving": "Saving…",
+    "preview": "Preview",
+    "previewDesktop": "Desktop",
+    "previewTablet": "Tablet",
+    "previewMobile": "Mobile",
+    "previewFull": "Full page",
+    "approvalRequired": "Publishing still requires your explicit approval.",
+    "requestPublish": "Request publish approval",
+    "entitlementRequired": "An active Kompis Web subscription is required to build websites here.",
+    "emptyTitle": "No draft yet",
+    "emptyBody": "Describe your website above. Buddy will create editable pages, navigation and design you can open in Page Studio.",
+    "generateError": "Buddy could not build the draft. Try again or adjust your request.",
+    "saveError": "The draft could not be saved.",
+    "loadError": "The draft could not be loaded.",
+    "draftSaved": "Draft saved. Your published site stays unchanged until you approve publish.",
+    "footerLocked": "The Aipify footer stays on every page and cannot be removed.",
+    "sectionsTitle": "Sections",
+    "contentTitle": "Page content",
+    "designTitle": "Design preview",
+    "statusDraft": "Draft",
+    "publishedRemains": "Published version remains live while you edit.",
+    "noDelete": "Rollback is available. Ordinary delete is not used.",
     "kompis": {
       "draftPrepared": "Buddy has prepared a draft section for you to review.",
       "editPrepared": "Buddy has prepared updated copy. Review it before you save.",
@@ -2339,6 +2369,11 @@
       "previewReady": "Buddy is ready to help you preview this page.",
       "approvalNeeded": "Buddy has prepared a publish request. Your approval is still required.",
       "helpHint": "Need help? Buddy is here for you."
+    },
+    "intelligent": {
+      "draftBuilt": "Buddy has built your website draft. Open it in Page Studio to continue.",
+      "revisionPrepared": "Buddy prepared your revision. Review and save when ready.",
+      "translationPrepared": "Buddy prepared additional language drafts for review."
     }
   }
 }
