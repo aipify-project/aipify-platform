@@ -1,0 +1,37 @@
+AIPIFY_AIPIFY_DEMO_LEGAL_ORGNR_SEPARATION_RO_RESULT_V1
+DATE: 2026-12-15
+AGENT: Agent 1
+MODE: READ-ONLY · SQL_APPLIED=false · NO_CUSTOMER_CREATE
+
+Question:
+  Can Aipify Group AS have a separate ordinary APP workspace under its existing
+  legal organization number without duplicating the legal company record?
+
+Verdict: YES (contract-verified)
+
+Platform / legal identity (preserve):
+  company 2697c432-d03d-44f6-839c-66200fd20b55 slug=aipify is_platform=true
+  customer AIP-000002 97a4bbcd-a223-47bd-9a3e-eadab02aaf1c (platform-linked)
+  organization_number on AIP-000002 today: null
+  lifetime: aipify_internal_non_billable active (id b1f1ce00-5b65-4b11-9011-1de071f10002)
+
+Ordinary Demo workspace (future create — not executed):
+  NEW companies row is_platform=false (operational APP company)
+  NEW customers + organizations rows for Aipify Demo
+  May store the same verified legal organization_number on the Demo customer
+  Does NOT insert a second is_platform=true company
+  Does NOT mutate AIP-000002 or platform company
+
+Why Core allows it:
+  create_platform_portal_customer duplicate check scopes to is_platform=false
+  and explicitly excludes AIP-000002 + platform company ids before insert.
+  Ordinary registration creates is_platform=false company and does not touch
+  the Platform company row.
+
+Owner identity for Demo: demo@aipify.ai
+  Production auth.users: not present yet (2026-12-15 RO) — designated for
+  Agent 2 passwordless ordinary APP registration.
+
+slug aipify-demo: available
+
+END.

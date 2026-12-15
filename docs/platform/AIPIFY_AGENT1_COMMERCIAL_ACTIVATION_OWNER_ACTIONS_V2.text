@@ -385,7 +385,10 @@ Exact owner reply:
 [x] YES_PRODUCTION_LIVE_STRIPE_PRICES applied + verified (51/51)
 [x] Corrected forward SQL documented (SHA256 b0475a9c… · rollback compatible)
 [x] Product-scoped checkout gate (cross-product allow; same-product block) — tests PASS
-[ ] YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 (+ orgnr + path P1/P2)
+[ ] YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+    owner_email=demo@aipify.ai · path=P1_ordinary_app_registration
+    + verified Aipify Group AS orgnr · agent2_passwordless=ready
+    (support@ not used; Platform AIP-000002 lifetime preserved)
 [ ] Optionally send: YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208
 [ ] YES_AUTHORIZED_CUSTOMER_ORG + organization_id=<Demo uuid>   ← FIRST after create
 [ ] YES_PRODUCTION_CHECKOUT_FLAGS                              ← SECOND (after org env live)

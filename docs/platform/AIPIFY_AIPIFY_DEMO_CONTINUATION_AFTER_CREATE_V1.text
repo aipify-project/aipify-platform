@@ -2,13 +2,16 @@ AIPIFY — CONTINUATION PLAN (POST DEMO CREATE — NOT EXECUTED)
 DATE: 2026-12-15
 AGENT: Agent 1
 Prerequisite: YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 executed + verified
+Owner identity: demo@aipify.ai (not support@aipify.ai)
+Path: ordinary APP registration after Agent 2 passwordless ready
 
 Order (do not skip):
 
 1) RO eligibility verify (Demo org)
    - is_platform=false
-   - owner membership active
-   - no fabricated / internal lifetime subscription
+   - owner membership active for demo@aipify.ai
+   - no aipify_internal_non_billable on Demo (ordinary trial only if seeded)
+   - AIP-000002 lifetime untouched
    - APP context resolves Demo organization_id
 
 2) YES_AUTHORIZED_CUSTOMER_ORG
