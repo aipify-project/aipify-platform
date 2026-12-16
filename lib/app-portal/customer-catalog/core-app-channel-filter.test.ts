@@ -83,12 +83,25 @@ const coreWeb: UnifiedCatalogProduct = {
 }
 
 {
-  const untouched = resolveCustomerCatalogAgainstCoreApp({
+  // Core unavailable → fail-closed (no unauthorized sealed products).
+  const failClosed = resolveCustomerCatalogAgainstCoreApp({
     catalog: sealedCatalog,
     coreChannelApplied: false,
     coreAppProducts: [],
   });
-  assert.equal(untouched.products.length, 3);
+  assert.equal(failClosed.products.length, 0);
+}
+
+{
+  // Core unavailable + entitled → entitled only.
+  const entitledOnly = resolveCustomerCatalogAgainstCoreApp({
+    catalog: sealedCatalog,
+    coreChannelApplied: false,
+    coreAppProducts: [],
+    entitledProductKeys: new Set(["kompis_web"]),
+  });
+  assert.equal(entitledOnly.products.length, 1);
+  assert.equal(entitledOnly.products[0]?.id, "website_kompis");
 }
 
 {

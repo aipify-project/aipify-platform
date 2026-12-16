@@ -1,26 +1,28 @@
-AIPIFY — P0 PRODUCT REGISTER · AGENT 2 COORDINATION
+AIPIFY — P0 CANONICAL PRODUCT REGISTER — AGENT 2 NOTE
 DATE: 2026-12-16
 FROM: Agent 1
-TO: Agent 2 (Kompis)
+TO: Agent 2 (Kompis / website consume)
 
-CONTRACT
-  Platform → Core (csp_sales_products + publish_app/publish_sale + locales/media/variants)
-  → APP product store (/app/explore after Core-channel filter)
-  → Seller panel (SALE channel)
-  → Kompis (same Core product facts)
+CONTEXT
+  Owner approved consolidated P0-1…P0-4. Agent 1 prepared hashed Production SQL
+  for register + locale/media + storage Stripe bind + collective APP publish.
+  Apply is BLOCKED until owner final YES on hashes for project qbcqoixhrvhnuwphefvw.
 
-DO
-  - Answer product questions from Core-published content / commercial knowledge only
+AFTER APPLY (Agent 1 will confirm)
+  - Core csp_list_app_store_products is authoritative for the 11 APP-published keys
+  - SALE remains only for existing approved kompis_web + kompis_bedrift channels
+  - Non-sale products: Platform-manageable; APP shows info / «Kommer snart»; checkout fail-closed
+  - On Core failure, APP must not invent unauthorized sealed products
+
+AGENT 2 REQUIRED
+  - Kompis answers/product facts must read the same Core APP/SALE publication + locale copy
+  - No parallel product catalog facts
   - Respect publish channels; "Kommer snart" when present but not checkout-ready
-  - Reuse Agent 1 storefront / unified catalog identities (product_key)
+  - Do not invent prices or Stripe IDs
+  - Coordinate cutover timing with Agent 1 after collective publish verify passes
 
-DO NOT
-  - Invent a parallel Kompis product catalog
-  - Reintroduce sealed-manifest product lists as truth when Core channel is live
-  - Change Stripe prices or create Stripe products
+ARTIFACTS
+  docs/platform/AIPIFY_P0_CANONICAL_PRODUCT_REGISTER_YES_PACK_V1.text
+  docs/platform/sql-candidates/AIPIFY_P0_CANONICAL_REGISTER_EXECUTION_V7.sha256.txt
 
-A1 CODE IN FLIGHT
-  /app/explore filters sealed cards through resolveCustomerCatalogAgainstCoreApp
-  when csp_list_app_store_products succeeds.
-
-END — Aipify works for you.
+END
