@@ -41,6 +41,36 @@ test("overview: optional lists distinguish absent from empty", () => {
   assert.deepEqual(o.partners, []);
   assert.equal(o.products?.[0]?.productKey, "k");
   assert.equal(o.products?.[0]?.published, true);
+  assert.equal(o.products?.[0]?.title, "");
+  assert.equal(o.productsAppPublished, null);
+  assert.equal(o.coreVariantsResolved, false);
+});
+
+test("overview: channel enrichment fields parse without inventing title keys", () => {
+  const o = parseSellersOverview({
+    products_app_published: 11,
+    products: [
+      {
+        id: "1",
+        product_key: "aipify_booking",
+        publish_app: true,
+        publish_sale: false,
+        master_active: true,
+        product_type: "primary",
+        category_id: "booking",
+      },
+    ],
+    core_variants_resolved: true,
+    core_variants_by_key: { aipify_booking: [{ variantKey: "aipify_booking_std" }] },
+  });
+  assert.equal(o.productsAppPublished, 11);
+  assert.equal(o.products?.[0]?.publishApp, true);
+  assert.equal(o.products?.[0]?.publishSale, false);
+  assert.equal(o.products?.[0]?.productType, "primary");
+  assert.equal(o.products?.[0]?.categoryId, "booking");
+  assert.equal(o.products?.[0]?.title, "");
+  assert.equal(o.coreVariantsResolved, true);
+  assert.ok(o.coreVariantsByKey?.aipify_booking);
 });
 
 test("overview: partner rows include country when Core returns it", () => {

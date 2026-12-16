@@ -70,6 +70,10 @@ export type SellersProductRow = {
   publishApp: boolean | null;
   masterActive: boolean | null;
   sku: string | null;
+  productType: string | null;
+  categoryId: string | null;
+  dependsOnProductKeys: string[];
+  updatedAt: string | null;
 };
 
 export type SellersSettlementRow = {
@@ -95,6 +99,8 @@ export type SellersOverview = {
   partnersByStatus: Record<string, number>;
   productsTotal: number | null;
   productsPublished: number | null;
+  /** Core APP channel count when enriched; null when not reported. */
+  productsAppPublished: number | null;
   openSettlementsCount: number | null;
   openSettlementsByCurrency: Record<string, number>;
   unpaidSettlementsCount: number | null;
@@ -104,6 +110,9 @@ export type SellersOverview = {
   academy: SellersAcademySummary | null;
   partners: SellersPartnerRow[] | null;
   products: SellersProductRow[] | null;
+  /** Authoritative Core variants for register price/commission columns. */
+  coreVariantsByKey: Record<string, unknown[]> | null;
+  coreVariantsResolved: boolean;
 };
 
 export function parseSellersOverview(payload: unknown): SellersOverview {
@@ -125,17 +134,29 @@ export function parseSellersOverview(payload: unknown): SellersOverview {
   const partnerList = optionalList(root, "partners");
   const productList = optionalList(root, "products");
 
+  const coreVariantsRaw = root.core_variants_by_key ?? root.coreVariantsByKey;
+  let coreVariantsByKey: Record<string, unknown[]> | null = null;
+  if (coreVariantsRaw && typeof coreVariantsRaw === "object" && !Array.isArray(coreVariantsRaw)) {
+    coreVariantsByKey = {};
+    for (const [key, value] of Object.entries(rec(coreVariantsRaw))) {
+      if (Array.isArray(value)) coreVariantsByKey[key] = value;
+    }
+  }
+
   return {
     partnersTotal: num(root.partners_total),
     partnersByStatus: numberMap(root.partners_by_status),
     productsTotal: num(root.products_total),
     productsPublished: num(root.products_published),
+    productsAppPublished: num(root.products_app_published ?? root.productsAppPublished),
     openSettlementsCount: num(open.count),
     openSettlementsByCurrency: numberMap(open.by_currency),
     unpaidSettlementsCount: num(root.unpaid_settlements_count),
     certifiedPartners: num(root.certified_partners ?? root.certified_partners_count) ?? academy?.certificationsActive ?? null,
     qualifiedSales: num(root.qualified_sales_total ?? root.qualified_sales_count ?? root.sales_total),
     academy,
+    coreVariantsByKey,
+    coreVariantsResolved: root.core_variants_resolved === true || root.coreVariantsResolved === true,
     partners: partnerList
       ? partnerList.flatMap((p) => {
           const id = str(p, "id", "partner_id");
@@ -168,7 +189,8 @@ export function parseSellersOverview(payload: unknown): SellersOverview {
             {
               id,
               productKey,
-              title: str(p, "title") ?? productKey,
+              // Never fall back to productKey — that surfaces technical keys in the register.
+              title: str(p, "title") ?? "",
               currency: str(p, "currency"),
               fixedCommissionAmount: num(p.fixed_commission_amount),
               published: p.published === true,
@@ -191,6 +213,18 @@ export function parseSellersOverview(payload: unknown): SellersOverview {
                     ? p.masterActive
                     : null,
               sku: str(p, "sku"),
+              productType: str(p, "product_type", "productType")?.toLowerCase() ?? null,
+              categoryId: str(p, "category_id", "categoryId", "category")?.toLowerCase() ?? null,
+              dependsOnProductKeys: Array.isArray(p.depends_on_product_keys)
+                ? (p.depends_on_product_keys as unknown[]).filter(
+                    (k): k is string => typeof k === "string" && k.trim() !== "",
+                  )
+                : Array.isArray(p.dependsOnProductKeys)
+                  ? (p.dependsOnProductKeys as unknown[]).filter(
+                      (k): k is string => typeof k === "string" && k.trim() !== "",
+                    )
+                  : [],
+              updatedAt: str(p, "updated_at", "updatedAt"),
             },
           ];
         })

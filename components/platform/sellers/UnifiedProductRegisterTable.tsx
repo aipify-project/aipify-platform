@@ -202,23 +202,57 @@ export function UnifiedProductRegisterTable({
                     : product.app.visibleInStore
                       ? "completed"
                       : "waiting";
+                const variantCommissionParts: string[] = [];
+                for (const variant of product.variants) {
+                  for (const priceRow of [variant.monthlyPrice, variant.yearlyPrice]) {
+                    const rule = priceRow?.commission;
+                    if (!rule || !rule.active) continue;
+                    if (rule.model === "fixed" && rule.amountMajor != null) {
+                      variantCommissionParts.push(
+                        formatMoney(rule.amountMajor, rule.currency || product.customerPrice.currency, locale),
+                      );
+                    } else if (rule.model === "percent" && rule.ratePct != null) {
+                      variantCommissionParts.push(`${rule.ratePct} %`);
+                    }
+                  }
+                }
+                const uniqueCommission = [...new Set(variantCommissionParts)];
                 const commission =
-                  product.commission.kind === "fixed"
-                    ? `${formatMoney(product.commission.amount, product.commission.currency, locale)} · ${labels.percentBlocked}`
-                    : product.commission.kind === "percent"
-                      ? labels.percentBlocked
-                      : `${labels.commissionUnknown} · ${labels.percentBlocked}`;
-                const price =
+                  uniqueCommission.length > 0
+                    ? uniqueCommission.join(" · ")
+                    : product.commission.kind === "fixed"
+                      ? formatMoney(product.commission.amount, product.commission.currency, locale)
+                      : product.commission.kind === "percent"
+                        ? labels.percentBlocked
+                        : labels.commissionUnknown;
+                const monthly =
                   product.customerPrice.fromMonthly != null
-                    ? labels.pricePlanned.replace(
-                        "{price}",
-                        formatMoney(
-                          product.customerPrice.fromMonthly,
-                          product.customerPrice.currency,
-                          locale,
-                        ),
+                    ? formatMoney(
+                        product.customerPrice.fromMonthly,
+                        product.customerPrice.currency,
+                        locale,
                       )
-                    : labels.priceUnavailable;
+                    : null;
+                const yearly =
+                  product.customerPrice.fromYearly != null
+                    ? formatMoney(
+                        product.customerPrice.fromYearly,
+                        product.customerPrice.currency,
+                        locale,
+                      )
+                    : null;
+                const price =
+                  monthly && yearly
+                    ? `${monthly} / ${yearly}`
+                    : monthly
+                      ? labels.pricePlanned.replace("{price}", monthly)
+                      : yearly
+                        ? yearly
+                        : labels.priceUnavailable;
+                const typeLabel =
+                  product.productType === "primary"
+                    ? product.storeCategoryId || product.category
+                    : product.productType || product.storeCategoryId || product.category;
 
                 const appOn = product.app.visibleInStore && product.app.source === "core";
                 const saleOn = product.sale.visibleInStore;
@@ -276,7 +310,7 @@ export function UnifiedProductRegisterTable({
                       )}
                     </td>
                     <td className="px-3 py-3 font-mono text-xs">{product.sku}</td>
-                    <td className="px-3 py-3 capitalize">{product.category}</td>
+                    <td className="px-3 py-3 capitalize">{typeLabel.replace(/_/g, " ")}</td>
                     {labels.colChannels ? (
                       <td className="px-3 py-3">
                         <AipifyStatusBadge

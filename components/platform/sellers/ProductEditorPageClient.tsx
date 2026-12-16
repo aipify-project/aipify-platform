@@ -5,8 +5,17 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { CertifiedSellersActionPanel } from "@/components/platform/sellers/CertifiedSellersActionPanel";
 import type { SellersActionLabels } from "@/components/platform/sellers/CertifiedSellersActionPanel";
 import type { ProductShopifyEditorLabels } from "@/components/platform/sellers/ProductShopifyEditor";
-import type { SellersOverview, SellersProductRow } from "@/lib/certified-sales-partner/platform-sellers-view";
-import { buildUnifiedCatalog, type ProductCatalogLocaleCode } from "@/lib/product-catalog";
+import {
+  parseSellersOverview,
+  type SellersOverview,
+  type SellersProductRow,
+} from "@/lib/certified-sales-partner/platform-sellers-view";
+import {
+  applyAuthoritativeCorePricing,
+  buildUnifiedCatalog,
+  type ProductCatalogLocaleCode,
+  type ProductVariantDefinition,
+} from "@/lib/product-catalog";
 
 export function ProductEditorPageClient({
   mode,
@@ -44,8 +53,8 @@ export function ProductEditorPageClient({
         setOverview(null);
         return;
       }
-      const json = (await res.json()) as SellersOverview;
-      setOverview(json);
+      const json = await res.json();
+      setOverview(parseSellersOverview(json));
     } catch {
       setError(notReadyBody);
       setOverview(null);
@@ -66,22 +75,38 @@ export function ProductEditorPageClient({
   const selected = useMemo(() => {
     if (mode !== "edit" || !productKey || !overview) return null;
     const listFromCore = overview.products !== null;
-    const catalog = buildUnifiedCatalog({
+    const base = buildUnifiedCatalog({
       locale: catalogLocale,
       coreProducts: listFromCore
         ? (overview.products ?? []).map((p: SellersProductRow) => ({
             id: p.id,
             productKey: p.productKey,
-            title: p.title,
+            title: p.title || null,
             currency: p.currency,
             fixedCommissionAmount: p.fixedCommissionAmount,
             published: p.published,
             publishSale: p.publishSale,
             publishApp: p.publishApp,
+            productType: p.productType,
+            categoryId: p.categoryId,
+            dependsOnProductKeys: p.dependsOnProductKeys,
+            updatedAt: p.updatedAt,
           }))
         : null,
       coreChannelApplied: listFromCore,
     });
+    const catalog =
+      overview.coreVariantsResolved && overview.coreVariantsByKey
+        ? applyAuthoritativeCorePricing({
+            products: base,
+            coreVariantsByKey: overview.coreVariantsByKey as Record<
+              string,
+              ProductVariantDefinition[]
+            >,
+            coreVariantsResolved: true,
+            stripCommission: false,
+          })
+        : base;
     return catalog.find((p) => p.productKey === productKey) ?? null;
   }, [catalogLocale, mode, overview, productKey]);
 
@@ -135,10 +160,10 @@ export function ProductEditorPageClient({
       selectedCommission={
         selected?.commission.kind === "fixed" ? selected.commission.amount : null
       }
-      selectedPublishSale={selected ? selected.sale.visibleInStore : null}
-      selectedPublishApp={
-        selected ? selected.app.visibleInStore && selected.app.source === "core" : null
+      selectedPublishSale={
+        coreRow?.publishSale ?? (selected ? selected.sale.visibleInStore : null)
       }
+      selectedPublishApp={coreRow?.publishApp ?? null}
       selectedMasterActive={coreRow?.masterActive ?? null}
       selectedLogoSrc={selected?.logoSrc ?? null}
       selectedHeroImagePath={selected?.heroImagePath ?? null}

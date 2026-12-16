@@ -10,8 +10,15 @@ import {
   type SellersActionLabels,
 } from "@/components/platform/sellers/CertifiedSellersActionPanel";
 import { UnifiedProductRegisterTable } from "@/components/platform/sellers/UnifiedProductRegisterTable";
-import { buildUnifiedCatalog, type ProductCatalogLocaleCode, type UnifiedCatalogProduct } from "@/lib/product-catalog";
 import {
+  applyAuthoritativeCorePricing,
+  buildUnifiedCatalog,
+  type ProductCatalogLocaleCode,
+  type ProductVariantDefinition,
+  type UnifiedCatalogProduct,
+} from "@/lib/product-catalog";
+import {
+  countProductCenterChannels,
   filterProductCenterView,
   parseProductCenterView,
   PRODUCT_CENTER_VIEWS,
@@ -291,6 +298,41 @@ export function CertifiedSellersLivePanel({
     }
     if (!overview) return [];
     if (section === "products") {
+      // Prefer register channel counts over raw Core products_total (may include orphan Stripe rows).
+      const registerProducts = overview.products;
+      if (registerProducts) {
+        const catalogCounts = countProductCenterChannels(
+          buildUnifiedCatalog({
+            locale: "en",
+            coreProducts: registerProducts.map((p) => ({
+              id: p.id,
+              productKey: p.productKey,
+              title: p.title || null,
+              currency: p.currency,
+              fixedCommissionAmount: p.fixedCommissionAmount,
+              published: p.published,
+              publishSale: p.publishSale,
+              publishApp: p.publishApp,
+              productType: p.productType,
+              categoryId: p.categoryId,
+              dependsOnProductKeys: p.dependsOnProductKeys,
+              updatedAt: p.updatedAt,
+            })),
+            coreChannelApplied: true,
+          }),
+        );
+        return [
+          { label: l.productCenterCountTotal ?? l.kpiProductsTotal, value: nf.format(catalogCounts.total) },
+          {
+            label: l.productCenterCountApp ?? l.kpiProductsPublished,
+            value: nf.format(catalogCounts.appPublished),
+          },
+          {
+            label: l.productCenterCountSale ?? l.kpiProductsPublished,
+            value: nf.format(catalogCounts.salePublished),
+          },
+        ];
+      }
       return [
         { label: l.kpiProductsPublished, value: count(overview.productsPublished) },
         { label: l.kpiProductsTotal, value: count(overview.productsTotal) },
@@ -914,25 +956,41 @@ function ProductCenterWorkspace({
     ["en", "no", "sv", "da", "pl", "uk", "es"].includes(locale) ? locale : "en"
   ) as ProductCatalogLocaleCode;
   const listFromCore = overview.products !== null;
-  const catalog: UnifiedCatalogProduct[] = useMemo(
-    () =>
-      buildUnifiedCatalog({
-        locale: catalogLocale,
-        coreProducts: listFromCore
-          ? (overview.products ?? []).map((p: SellersProductRow) => ({
-              id: p.id,
-              productKey: p.productKey,
-              title: p.title,
-              currency: p.currency,
-              fixedCommissionAmount: p.fixedCommissionAmount,
-              published: p.published,
-              publishSale: p.publishSale,
-              publishApp: p.publishApp,
-            }))
-          : null,
-      }),
-    [catalogLocale, listFromCore, overview.products],
-  );
+  const catalog: UnifiedCatalogProduct[] = useMemo(() => {
+    const base = buildUnifiedCatalog({
+      locale: catalogLocale,
+      coreProducts: listFromCore
+        ? (overview.products ?? []).map((p: SellersProductRow) => ({
+            id: p.id,
+            productKey: p.productKey,
+            title: p.title || null,
+            currency: p.currency,
+            fixedCommissionAmount: p.fixedCommissionAmount,
+            published: p.published,
+            publishSale: p.publishSale,
+            publishApp: p.publishApp,
+            productType: p.productType,
+            categoryId: p.categoryId,
+            dependsOnProductKeys: p.dependsOnProductKeys,
+            updatedAt: p.updatedAt,
+          }))
+        : null,
+      coreChannelApplied: listFromCore,
+    });
+    if (!overview.coreVariantsResolved || !overview.coreVariantsByKey) return base;
+    return applyAuthoritativeCorePricing({
+      products: base,
+      coreVariantsByKey: overview.coreVariantsByKey as Record<string, ProductVariantDefinition[]>,
+      coreVariantsResolved: true,
+      stripCommission: false,
+    });
+  }, [
+    catalogLocale,
+    listFromCore,
+    overview.products,
+    overview.coreVariantsByKey,
+    overview.coreVariantsResolved,
+  ]);
   const visible = useMemo(() => filterProductCenterView(catalog, view), [catalog, view]);
 
   const tabLabels: Record<ProductCenterView, string> = {

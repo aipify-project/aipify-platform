@@ -1,4 +1,5 @@
 import { KOMPIS_WEB_PLANNED_CATALOG } from "@/lib/certified-sales-partner/academy/kompis-web-lessons";
+import { resolveStoreCategoryId } from "@/lib/app-portal/customer-catalog/categories";
 import { WEBSITE_KOMPIS_PLAN_CATALOG } from "@/lib/website-kompis-plans/catalog";
 import { PERCENT_COMMISSION_BLOCKED_REASON } from "./percent-commission-contract";
 import { getCanonicalProduct, CANONICAL_PRODUCT_REGISTRY } from "./registry";
@@ -8,6 +9,19 @@ import type {
   UnifiedProductChannelState,
 } from "./types";
 import type { ProductVariantDefinition } from "./variants";
+
+/** Prefer commercial locale copy over technical keys / empty Core titles. */
+function resolveDisplayTitle(
+  productKey: string,
+  coreTitle: string | null | undefined,
+  localeTitle: string,
+): string {
+  const trimmed = typeof coreTitle === "string" ? coreTitle.trim() : "";
+  if (!trimmed) return localeTitle;
+  if (trimmed.toLowerCase() === productKey.toLowerCase()) return localeTitle;
+  if (/^[a-z0-9]+(_[a-z0-9]+)+$/i.test(trimmed)) return localeTitle;
+  return trimmed;
+}
 
 export type CoreSalesProductRow = {
   id: string;
@@ -239,10 +253,13 @@ export function buildUnifiedCatalog(input: {
     const copy = resolveCopy(def, input.locale);
     const entitlement = entitlementByKey.get(def.productKey);
     const coreTitle = typeof core?.title === "string" ? core.title.trim() : "";
-    const storeCategoryId =
-      (typeof core?.categoryId === "string" && core.categoryId.trim() !== ""
-        ? core.categoryId.trim().toLowerCase()
-        : null) ?? def.category;
+    const storeCategoryId = resolveStoreCategoryId({
+      productKey: def.productKey,
+      category:
+        (typeof core?.categoryId === "string" && core.categoryId.trim() !== ""
+          ? core.categoryId.trim()
+          : null) ?? def.category,
+    });
     return {
       productKey: def.productKey,
       sku: def.sku,
@@ -252,8 +269,8 @@ export function buildUnifiedCatalog(input: {
       dependsOnProductKeys: Array.isArray(core?.dependsOnProductKeys)
         ? core!.dependsOnProductKeys
         : [],
-      // Core-published title wins when present; registry copy remains fallback.
-      title: coreTitle || copy.title,
+      // Localized commercial name; ignore Core titles that are empty or technical keys.
+      title: resolveDisplayTitle(def.productKey, coreTitle, copy.title),
       tagline: copy.tagline,
       description: copy.description,
       localeApproved: copy.localeApproved,
