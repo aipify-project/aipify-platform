@@ -1,0 +1,106 @@
+AIPIFY — AGENT 1 RESULT
+TASK: NATIVE_SELLER_APP_V5_OWNER_QA_CORRECTION
+DATE: 2026-12-16
+AGENT: Agent 1
+REPO: aipify-project/aipify-platform
+BRANCH: agent1/native-seller-app-v5-owner-qa-correction
+BASELINE_MAIN: af133ead1
+FEATURE_OWNER: CUSTOMER APP (seller routes / profile / nav / dashboard projection) · Agent 2 (Kompis runtime / shared shell)
+
+STATUS_SEPARATION
+  CODE_COMPLETE (this correction slice): YES (perf + identity + profile/payout + dashboard/settlement/messages copy)
+  MERGED: pending
+  PRODUCTION_DEPLOYED: pending
+  CURRENT_ALIAS_VERIFIED: NOT_RUN
+  PERFORMANCE_VERIFIED: CODE_ROOT_CAUSE_FIXED · runtime measure NOT_RUN (auth session)
+  NATIVE_SELLER_MENU_VERIFIED: prior #1017 · profile leaf removed (canonical /app/profile)
+  SINGLE_PROFILE_VERIFIED: CODE — /app/sales-partner/profile and /partners/account/profile → /app/profile
+  PROFILE_COMPLETION_LOCK_VERIFIED: CODE — address editable until confirm; then lock + correction
+  PAYOUT_PROFILE_RUNTIME_VERIFIED: CODE — payout tab on canonical profile; bank loadError distinct; CTAs → ?tab=payout
+  DASHBOARD_KPI_FIRST: CODE — metrics/actions first; 4-step guidance demoted to <details>
+  COMMISSION_UI_ORDER: CODE — ledger + payout CTA first; rules collapsible
+  MONEY_ZERO_FORMAT: CODE — NOK 0,00 (not NOK 00,00)
+  MESSAGES_COPY: CODE — program-neutral page subtitle (not Aipify-only CSP string)
+  CONTEXTUAL_KOMPIS_RUNTIME_VERIFIED: BLOCKED Agent 2 (POST timeout); A1 handoff below
+  PRODUCT_CATALOG_RUNTIME_VERIFIED: NOT_RUN — estimate shown when variant commission slots unset (Core)
+  ATTRIBUTION_RUNTIME_VERIFIED: NOT_RUN
+  LANDING_DATA_AND_DRAFT_PATH_VERIFIED: NOT_RUN
+  ACADEMY_CERTIFICATION_GATE_VERIFIED: NOT_RUN (preserve existing)
+  MARKETING_ASSETS_AND_TEMPLATES_VERIFIED: NOT_RUN this slice (hub consolidate remaining)
+  MESSAGES_RUNTIME_VERIFIED: NOT_RUN (session provider fix should help spinner)
+  COMMISSION_INTERVAL_RUNTIME_VERIFIED: NOT_RUN — UI still discloses Core second-period-for-all gap; no false COMPLETE
+  TENANT_PROGRAM_ISOLATION_VERIFIED: NOT_RUN
+  CHECKOUT_OPERATIONAL: false (separate YES pack preserved)
+  ENTITLEMENT_MENU_ACCESS_VERIFIED: NOT_RUN
+  FINANCE_RUNTIME_VERIFIED: NOT_RUN
+  OWNER_VISUAL_QA: not_run
+  OVERALL_COMPLETE: false
+
+========================================================================
+P0 PERFORMANCE — ROOT CAUSE
+========================================================================
+  Nested CspPortalSessionProvider in CspSalesPartnerAppShell duplicated the
+  layout provider and re-fetched GET /api/certified-sales-partner/portal on
+  seller navigation (documented already in CspPortalSessionProvider comments).
+  FIX: single provider only in app/app/sales-partner/layout.tsx; shell is chrome only.
+  EXPECTED: warm Selgerpanel navigations reuse portal session (no multi-minute gate).
+  MEASURE: NOT_RUN without authenticated Staging/Production session in this agent.
+
+========================================================================
+P0 HEADER IDENTITY
+========================================================================
+  resolveWorkspaceDisplayName: when company name equals personal name, sidebar
+  and topbar org chrome use companyFallbackName / shell label — personal name
+  remains only on TopbarProfileMenu.
+
+========================================================================
+P0 SINGLE PROFILE + PAYOUT + ADDRESS
+========================================================================
+  - /app/sales-partner/profile → /app/profile (payout deep link → ?tab=payout)
+  - /partners/account/profile maps to /app/profile (query preserved)
+  - Canonical profile gains payout tab with CertifiedSalesPartnerBankPanel
+  - Bank panel load failure uses loadError (not save-failure copy)
+  - Personal address editable via auth user_metadata; complete save locks;
+    request correction unlocks (controlled)
+  - Selgerpanel “Min profil” leaf removed from GROWTH_PARTNERS_SELLER_NAV
+  - Settlement / help commission CTAs → /app/profile?tab=payout
+
+========================================================================
+DASHBOARD / COMMISSION SURFACE
+========================================================================
+  - Overview: status + compact actions + KPI cards first; sales course demoted
+  - Settlement: payout CTA + ledger first; long explainers in <details>
+  - Empty balance display: NOK 0,00
+
+========================================================================
+A2 KOMPIS HANDOFF (seller)
+========================================================================
+  Symptom: seller asks “kan jeg endre adressen min?” → no answer / fetch failure.
+  A2 reported Platform Kompis POST timeout ~60s; do not assume identical root cause.
+  A1 needs after deploy:
+    - route context: /app/sales-partner (and /app/profile)
+    - client POST timing + status for APP Kompis ask endpoint
+    - sanitized request id / correlation if present
+    - whether seller session auth reaches retrieval
+  A1 will verify seller-facing answers once A2 runtime returns bodies.
+
+========================================================================
+PRESERVED
+========================================================================
+  - 51 LIVE Stripe bindings · Finance RLS · commercial activation YES pack
+  - No Email Studio duplicate fix
+  - Website Kompis public chain untouched
+  - No production bank writes / no owner bank entry
+  - No commission interval Core policy rewrite without YES (gap disclosed)
+
+========================================================================
+REMAINING (next slices / peers)
+========================================================================
+  - Measured warm/cold route timings (Staging session)
+  - Product catalog real variant commission slots when Core returns them
+  - Commission interval policy runtime cases (monthly/annual/one-time)
+  - Marketing hub consolidate · tools connect · email template exact gates
+  - Kompis seller context answers (Agent 2 runtime) + A1 verification
+  - Owner visual QA one short session after Production SUCCESS
+
+END — Aipify works for you.

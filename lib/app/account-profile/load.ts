@@ -5,8 +5,13 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { resolveCustomerAvatarPointer } from "./avatar";
 import { loadAccountCompanyProfile } from "./load-company-profile";
+import {
+  formatPersonalAddressLines,
+  parsePersonalAddressMetadata,
+} from "./personal-address";
 import { buildAccountProfileView } from "./view-model";
 import type { AccountProfileView } from "./types";
 
@@ -61,6 +66,22 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
   const metadataPhone =
     typeof metadata.phone === "string" ? metadata.phone.trim() || null : null;
   const phone = (user.phone ?? "").trim() || metadataPhone;
+  const personalAddress = parsePersonalAddressMetadata(metadata);
+  const personalAddressLines = formatPersonalAddressLines(personalAddress);
+  const personalAddressEditable = !personalAddress.confirmedAt;
+
+  let sellerPayoutAvailable = false;
+  try {
+    const access = await resolveCommercialPanelAccess({
+      prefer: "sales_partner_commercial",
+      includeMembershipSummary: false,
+    });
+    sellerPayoutAvailable =
+      access.kind === "allowed" &&
+      (access.source === "csp" || access.source === "growth" || access.source === "tenant_commercial");
+  } catch {
+    sellerPayoutAvailable = false;
+  }
 
   return buildAccountProfileView({
     user: profile?.user ?? null,
@@ -72,5 +93,12 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     company,
     canOpenCompanySettings,
     officialCustomerNumber,
+    personalAddressLines,
+    personalAddressEditable,
+    personalAddressStreet: personalAddress.street || null,
+    personalAddressPostalCode: personalAddress.postalCode || null,
+    personalAddressCity: personalAddress.city || null,
+    personalAddressCountry: personalAddress.country || null,
+    sellerPayoutAvailable,
   });
 }

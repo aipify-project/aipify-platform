@@ -35,7 +35,7 @@ export const SALES_PARTNER_PARTNERS_TO_APP_HREF: Readonly<Record<string, string>
   "/partners/marketing/email-templates": `${SALES_PARTNER_APP_MODULE_BASE}/email-templates`,
   "/partners/account/messages": `${SALES_PARTNER_APP_MODULE_BASE}/messages`,
   "/partners/account/notifications": "/app/notifications",
-  "/partners/account/profile": `${SALES_PARTNER_APP_MODULE_BASE}/profile`,
+  "/partners/account/profile": "/app/profile",
   "/partners/account/settings": `${SALES_PARTNER_APP_MODULE_BASE}/help`,
   "/partners/account/help/getting-started": `${SALES_PARTNER_APP_MODULE_BASE}/help/getting-started`,
   "/partners/account/help/commission": `${SALES_PARTNER_APP_MODULE_BASE}/help/commission`,
@@ -51,8 +51,8 @@ export const SALES_PARTNER_PHASE_C_SHARED_SURFACES = {
   },
   profileApp: {
     href: "/app/profile",
-    parity: "reuse_app_min_profil_csp_payout_cert_on_module",
-    moduleHost: `${SALES_PARTNER_APP_MODULE_BASE}/profile`,
+    parity: "reuse_app_min_profil_csp_payout_on_canonical_profile",
+    moduleHost: "/app/profile",
   },
   supportApp: {
     href: "/app/support",
@@ -74,6 +74,10 @@ export function mapPartnersHrefToAppHost(href: string): string {
   const exact = SALES_PARTNER_PARTNERS_TO_APP_HREF[href];
   if (exact) return exact;
   const [path, query = ""] = href.split("?");
+  const mappedPath = SALES_PARTNER_PARTNERS_TO_APP_HREF[path ?? ""];
+  if (mappedPath) {
+    return query ? `${mappedPath}?${query}` : mappedPath;
+  }
   if (path === "/partners/marketing/assets") {
     const section = new URLSearchParams(query).get("section");
     if (section === "library") return `${SALES_PARTNER_APP_MODULE_BASE}/materials`;

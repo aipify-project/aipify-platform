@@ -780,7 +780,7 @@
     },
     "messages": {
       "title": "Повідомлення",
-      "subtitle": "Повідомлення від Aipify для вас як Certified Sales Partner.",
+      "subtitle": "Повідомлення від вашої торгової програми, пов’язані з вашим статусом продавця.",
       "statusLabel": "Статус",
       "statusNotActive": "Ще не активно",
       "notReadyTitle": "Ваша скринька ще не активна",
@@ -1097,7 +1097,8 @@
         "us_routing_number_required": "Введіть 9-значний routing number.",
         "local_account_number_required": "Введіть місцевий номер рахунку.",
         "swift_bic_required": "Для цієї країни потрібен SWIFT/BIC."
-      }
+      },
+      "loadError": "Не вдалося завантажити банківські реквізити для виплат. Спробуйте ще раз."
     },
     "profilePage": {
       "headerTitle": "Мій профіль",

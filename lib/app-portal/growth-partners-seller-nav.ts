@@ -94,11 +94,7 @@ export const GROWTH_PARTNERS_SELLER_NAV: readonly GrowthPartnersSellerNavItem[] 
     href: `${BASE}/messages`,
     labelKey: "customerApp.portalStructure.nav.growthPartnersMessages",
   },
-  {
-    id: "growthPartnersProfile",
-    href: `${BASE}/profile`,
-    labelKey: "customerApp.portalStructure.nav.growthPartnersProfile",
-  },
+  // Profile leaf removed — canonical /app/profile (+ ?tab=payout). /profile host redirects.
 ];
 
 export const GROWTH_PARTNERS_SELLER_NAV_IDS = GROWTH_PARTNERS_SELLER_NAV.map((i) => i.id);

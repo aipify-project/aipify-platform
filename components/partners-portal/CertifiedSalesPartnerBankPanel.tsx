@@ -215,7 +215,9 @@ export function CertifiedSalesPartnerBankPanel({
 
       {phase === "unavailable" || phase === "error" ? (
         <div className="space-y-3" role="status">
-          <p className="text-sm text-[#64748B]">{phase === "unavailable" ? labels.unavailable : labels.error}</p>
+          <p className="text-sm text-[#64748B]">
+            {phase === "unavailable" ? labels.unavailable : labels.loadError}
+          </p>
           <button
             type="button"
             onClick={() => void load()}

@@ -15,6 +15,7 @@ export type AccountProfileLabels = {
   tabPersonal: string;
   tabCompany: string;
   tabRelationship: string;
+  tabPayout: string;
   tabSecurity: string;
   fullName: string;
   email: string;
@@ -30,6 +31,14 @@ export type AccountProfileLabels = {
   address: string;
   addressUnavailable: string;
   addressBlockedReason: string;
+  addressStreetPlaceholder: string;
+  addressPostalCode: string;
+  addressCity: string;
+  addressCountry: string;
+  requestAddressCorrection: string;
+  payoutTitle: string;
+  payoutBody: string;
+  payoutUnavailable: string;
   role: string;
   organizationLabel: string;
   notRegistered: string;
@@ -100,6 +109,7 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     tabPersonal: t(`${NS}.tabPersonal`),
     tabCompany: t(`${NS}.tabCompany`),
     tabRelationship: t(`${NS}.tabRelationship`),
+    tabPayout: t(`${NS}.tabPayout`),
     tabSecurity: t(`${NS}.tabSecurity`),
     fullName: t(`${NS}.fullName`),
     email: t(`${NS}.email`),
@@ -126,6 +136,14 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     address: t(`${NS}.address`),
     addressUnavailable: t(`${NS}.addressUnavailable`),
     addressBlockedReason: t(`${NS}.addressBlockedReason`),
+    addressStreetPlaceholder: t(`${NS}.addressStreetPlaceholder`),
+    addressPostalCode: t(`${NS}.addressPostalCode`),
+    addressCity: t(`${NS}.addressCity`),
+    addressCountry: t(`${NS}.addressCountry`),
+    requestAddressCorrection: t(`${NS}.requestAddressCorrection`),
+    payoutTitle: t(`${NS}.payoutTitle`),
+    payoutBody: t(`${NS}.payoutBody`),
+    payoutUnavailable: t(`${NS}.payoutUnavailable`),
     role: t(`${NS}.role`),
     organizationLabel: t(`${NS}.organizationLabel`),
     notRegistered: t(`${NS}.notRegistered`),

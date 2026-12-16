@@ -903,7 +903,7 @@
     },
     "messages": {
       "title": "Messages",
-      "subtitle": "Messages from Aipify to you as a Certified Sales Partner.",
+      "subtitle": "Messages from your sales program linked to your seller relationship.",
       "statusLabel": "Status",
       "statusNotActive": "Not active yet",
       "notReadyTitle": "Your inbox is not active yet",
@@ -1220,7 +1220,8 @@
         "us_routing_number_required": "Enter a 9-digit routing number.",
         "local_account_number_required": "Enter the local account number.",
         "swift_bic_required": "SWIFT/BIC is required for this country."
-      }
+      },
+      "loadError": "Payout bank details could not be loaded. Try again."
     },
     "profilePage": {
       "headerTitle": "My profile",

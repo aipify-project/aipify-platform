@@ -19,7 +19,8 @@ import {
 
 const t = (key: string) => key;
 
-assert.ok(GROWTH_PARTNERS_SELLER_NAV.length >= 16);
+assert.ok(GROWTH_PARTNERS_SELLER_NAV.length >= 15);
+assert.equal(GROWTH_PARTNERS_SELLER_NAV_IDS.includes("growthPartnersProfile"), false);
 assert.equal(GROWTH_PARTNERS_SELLER_NAV[0]?.id, "growthPartnersHome");
 assert.equal(GROWTH_PARTNERS_SELLER_NAV[0]?.href, "/app/sales-partner");
 assert.ok(GROWTH_PARTNERS_SELLER_NAV.every((i) => i.href.startsWith("/app/sales-partner")));

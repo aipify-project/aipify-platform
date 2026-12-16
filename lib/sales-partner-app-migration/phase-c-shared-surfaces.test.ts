@@ -68,10 +68,15 @@ test("Phase C shared surfaces reuse APP profile/support; Agent 3 gates untouched
   );
   assert.equal(
     SALES_PARTNER_PHASE_C_SHARED_SURFACES.profileApp.parity,
-    "reuse_app_min_profil_csp_payout_cert_on_module",
+    "reuse_app_min_profil_csp_payout_on_canonical_profile",
   );
   assert.equal(SALES_PARTNER_PHASE_C_SHARED_SURFACES.supportApp.href, "/app/support");
   assert.equal(SALES_PARTNER_PHASE_C_SHARED_SURFACES.profileApp.href, "/app/profile");
+  assert.equal(SALES_PARTNER_PHASE_C_SHARED_SURFACES.profileApp.moduleHost, "/app/profile");
+  assert.equal(
+    mapPartnersHrefToAppHost("/partners/account/profile?tab=payout"),
+    "/app/profile?tab=payout",
+  );
 });
 
 test("Phase C thin hosts exist for profile help; notifications redirects to APP", () => {

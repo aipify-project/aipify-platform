@@ -46,18 +46,30 @@ export function AccountPersonalEditor({ view, labels }: Props) {
   const [fullName, setFullName] = useState(view.fullName.value ?? "");
   const [dial, setDial] = useState(initialPhone.dial);
   const [national, setNational] = useState(initialPhone.national);
+  const [street, setStreet] = useState(view.personalAddressStreet ?? "");
+  const [postalCode, setPostalCode] = useState(view.personalAddressPostalCode ?? "");
+  const [city, setCity] = useState(view.personalAddressCity ?? "");
+  const [country, setCountry] = useState(view.personalAddressCountry ?? "");
   const [avatarUrl, setAvatarUrl] = useState(view.avatarUrl);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
+  const addressEditable = view.address.editable;
   const selectedCountry = useMemo(() => phoneCountryByDial(dial), [dial]);
   const selectedName = labels.phoneCountries[selectedCountry.labelKey] ?? selectedCountry.iso2;
   const composedPhone = composeE164(dial, national);
   const baselineName = view.fullName.value ?? "";
   const baselinePhone = view.phone.value ?? "";
+  const addressDirty =
+    street.trim() !== (view.personalAddressStreet ?? "").trim() ||
+    postalCode.trim() !== (view.personalAddressPostalCode ?? "").trim() ||
+    city.trim() !== (view.personalAddressCity ?? "").trim() ||
+    country.trim().toUpperCase() !== (view.personalAddressCountry ?? "").trim().toUpperCase();
   const dirty =
-    fullName.trim() !== baselineName.trim() || composedPhone !== baselinePhone.trim();
+    fullName.trim() !== baselineName.trim() ||
+    composedPhone !== baselinePhone.trim() ||
+    (addressEditable && addressDirty);
 
   useEffect(() => {
     if (!dirty) return;
@@ -76,6 +88,10 @@ export function AccountPersonalEditor({ view, labels }: Props) {
     const phone = splitStoredPhone(view.phone.value);
     setDial(phone.dial);
     setNational(phone.national);
+    setStreet(view.personalAddressStreet ?? "");
+    setPostalCode(view.personalAddressPostalCode ?? "");
+    setCity(view.personalAddressCity ?? "");
+    setCountry(view.personalAddressCountry ?? "");
     setError(null);
     setStatus("idle");
   }
@@ -88,14 +104,36 @@ export function AccountPersonalEditor({ view, labels }: Props) {
       setError(labels.phoneInvalid);
       return;
     }
+    const addressPayload = addressEditable
+      ? {
+          address: {
+            street: street.trim(),
+            postalCode: postalCode.trim(),
+            city: city.trim(),
+            country: country.trim().toUpperCase(),
+          },
+          confirmAddressComplete: Boolean(
+            street.trim() && postalCode.trim() && city.trim() && country.trim().length === 2,
+          ),
+        }
+      : {};
     const res = await fetch("/api/app/account-profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fullName: fullName.trim(), phone: composedPhone }),
+      body: JSON.stringify({
+        fullName: fullName.trim(),
+        phone: composedPhone,
+        ...addressPayload,
+      }),
     });
     if (!res.ok) {
       setStatus("error");
-      setError(labels.saveError);
+      const body = await res.json().catch(() => null);
+      if (body && body.error === "address_locked") {
+        setError(labels.addressBlockedReason);
+      } else {
+        setError(labels.saveError);
+      }
       return;
     }
     setStatus("saved");
@@ -289,16 +327,79 @@ export function AccountPersonalEditor({ view, labels }: Props) {
           </div>
         </AccountProfileFormField>
 
-        <AccountProfileFormField
-          label={labels.address}
-          lockReason={labels.addressBlockedReason}
-        >
-          <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
-            {view.address.source === "unavailable"
-              ? labels.addressUnavailable
-              : fieldFallback(view.address.value, labels)}
+        {addressEditable ? (
+          <div className="space-y-3 sm:col-span-2">
+            <AccountProfileFormField label={labels.address}>
+              <input
+                value={street}
+                onChange={(e) => setStreet(e.target.value)}
+                autoComplete="street-address"
+                placeholder={labels.addressStreetPlaceholder}
+                className={ACCOUNT_PROFILE_INPUT_CLASS}
+              />
+            </AccountProfileFormField>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <AccountProfileFormField label={labels.addressPostalCode}>
+                <input
+                  value={postalCode}
+                  onChange={(e) => setPostalCode(e.target.value)}
+                  autoComplete="postal-code"
+                  className={ACCOUNT_PROFILE_INPUT_CLASS}
+                />
+              </AccountProfileFormField>
+              <AccountProfileFormField label={labels.addressCity}>
+                <input
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  autoComplete="address-level2"
+                  className={ACCOUNT_PROFILE_INPUT_CLASS}
+                />
+              </AccountProfileFormField>
+              <AccountProfileFormField label={labels.addressCountry}>
+                <input
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value.toUpperCase())}
+                  autoComplete="country"
+                  maxLength={2}
+                  placeholder="NO"
+                  className={ACCOUNT_PROFILE_INPUT_CLASS}
+                />
+              </AccountProfileFormField>
+            </div>
           </div>
-        </AccountProfileFormField>
+        ) : (
+          <AccountProfileFormField
+            label={labels.address}
+            lockReason={labels.addressBlockedReason}
+          >
+            <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
+              {fieldFallback(view.address.value, labels)}
+            </div>
+            <button
+              type="button"
+              className={`${ACCOUNT_PROFILE_SECONDARY_BUTTON_CLASS} mt-3`}
+              disabled={busy}
+              onClick={() =>
+                startTransition(async () => {
+                  setStatus("saving");
+                  const res = await fetch("/api/app/account-profile", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ unlockAddressCorrection: true }),
+                  });
+                  if (!res.ok) {
+                    setStatus("error");
+                    setError(labels.saveError);
+                    return;
+                  }
+                  window.location.reload();
+                })
+              }
+            >
+              {labels.requestAddressCorrection}
+            </button>
+          </AccountProfileFormField>
+        )}
       </div>
 
       <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.personalFormNote}</p>

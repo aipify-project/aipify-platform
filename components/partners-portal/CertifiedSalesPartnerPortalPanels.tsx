@@ -202,9 +202,9 @@ export function formatMoney(amount: number, currency: string, locale: string): s
   }
 }
 
-/** Confirmed empty commission balance — owner-requested exact Norwegian zero form. */
+/** Confirmed empty commission balance — Global Design Standard: NOK 0,00. */
 export function formatEmptyCommissionBalance(currency = "NOK"): string {
-  if (currency === "NOK") return "NOK 00,00";
+  if (currency === "NOK") return "NOK 0,00";
   return formatMoney(0, currency, "nb-NO");
 }
 
@@ -300,7 +300,7 @@ function BalanceText({
   balances: Record<string, number>;
   none: string;
   locale: string;
-  /** When Core returned a ready portal with no ledger rows — show NOK 00,00 as the value. */
+  /** When Core returned a ready portal with no ledger rows — show NOK 0,00 as the value. */
   emptyAsZero?: boolean;
 }) {
   const entries = Object.entries(balances);
@@ -364,74 +364,42 @@ export function CertifiedSalesPartnerOverviewPanel({
         });
 
   const shortcuts = [
-    { href: "/partners/customers/pipeline", label: labels.shortcutSales, icon: ShoppingBag },
-    { href: "/partners/referrals/links", label: labels.shortcutLinks, icon: Link2 },
-    { href: "/partners/academy/certifications", label: labels.shortcutCerts, icon: Award },
-    { href: "/partners/account/profile", label: labels.shortcutProfile, icon: UserRound },
+    { href: "/app/sales-partner/products", label: labels.shortcutSales, icon: ShoppingBag },
+    { href: "/app/sales-partner/links", label: labels.shortcutLinks, icon: Link2 },
+    { href: "/app/sales-partner/certificates", label: labels.shortcutCerts, icon: Award },
+    { href: "/app/profile", label: labels.shortcutProfile, icon: UserRound },
   ] as const;
 
   return (
     <div className="space-y-5">
-      {experience ? (
-        <SalesExperienceHero hero={experience.hero} />
-      ) : (
-        <AipifyCard aria-labelledby="csp-overview-title">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
           <h2 id="csp-overview-title" className="text-xl font-semibold text-[#1E293B]">
             {welcome}
           </h2>
-          <p className="mt-2 text-sm text-[#64748B]">{labels.intro}</p>
-        </AipifyCard>
-      )}
-
-      <div className="flex flex-wrap items-center gap-2">
-        <AipifyStatusBadge tone={approved ? "success" : "info"} label={lookup(labels.partnerStatus, status)} />
-        <span className="text-sm text-[#64748B]">
-          {labels.statusLabel}
-          {experience ? ` · ${welcome}` : ""}
-        </span>
+          <p className="mt-1 text-sm text-[#64748B]">{labels.intro}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <AipifyStatusBadge tone={approved ? "success" : "info"} label={lookup(labels.partnerStatus, status)} />
+          <span className="text-sm text-[#64748B]">{labels.statusLabel}</span>
+        </div>
       </div>
 
-      {experience ? (
-        <>
-          <SalesGuidanceStepper
-            label={experience.stepsLabel}
-            steps={experience.steps}
-            whyLabel={experience.whyLabel}
-            sayLabel={experience.sayLabel}
-            exampleLabel={experience.exampleLabel}
-            notice={experience.notice}
-          />
-          <section aria-labelledby="csp-today-title" className="space-y-3">
-            <div>
-              <h2 id="csp-today-title" className="text-xl font-semibold text-[#1E293B]">
-                {experience.suggestionsTitle}
-              </h2>
-              <p className="mt-1 text-sm text-[#64748B]">{experience.suggestionNotice}</p>
-            </div>
-            <div className="grid gap-3 lg:grid-cols-3">
-              {experience.suggestions.map((item) => (
-                <SalesActionCard key={item.id} title={item.title} body={item.body} action={item.action} />
-              ))}
-            </div>
-          </section>
-        </>
-      ) : (
-        <div className="flex flex-wrap gap-2">
-          {shortcuts.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E8E4F2] bg-white px-3 text-sm font-semibold text-[#1E293B]"
-              >
-                <Icon className="h-4 w-4 text-[#7C3AED]" aria-hidden />
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      )}
+      <div className="flex flex-wrap gap-2">
+        {shortcuts.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E8E4F2] bg-white px-3 text-sm font-semibold text-[#1E293B]"
+            >
+              <Icon className="h-4 w-4 text-[#7C3AED]" aria-hidden />
+              {item.label}
+            </Link>
+          );
+        })}
+      </div>
 
       {experience?.metricsNote ? <p className="text-xs text-[#64748B]">{experience.metricsNote}</p> : null}
       <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -485,6 +453,37 @@ export function CertifiedSalesPartnerOverviewPanel({
           </Link>
         ) : null}
       </AipifyCard>
+
+      {experience ? (
+        <details className="rounded-2xl border border-[#E8E4F2] bg-white p-4 open:pb-5">
+          <summary className="cursor-pointer text-sm font-semibold text-[#1E293B]">
+            {experience.stepsLabel}
+          </summary>
+          <div className="mt-4 space-y-5">
+            <SalesGuidanceStepper
+              label={experience.stepsLabel}
+              steps={experience.steps}
+              whyLabel={experience.whyLabel}
+              sayLabel={experience.sayLabel}
+              exampleLabel={experience.exampleLabel}
+              notice={experience.notice}
+            />
+            <section aria-labelledby="csp-today-title" className="space-y-3">
+              <div>
+                <h2 id="csp-today-title" className="text-lg font-semibold text-[#1E293B]">
+                  {experience.suggestionsTitle}
+                </h2>
+                <p className="mt-1 text-sm text-[#64748B]">{experience.suggestionNotice}</p>
+              </div>
+              <div className="grid gap-3 lg:grid-cols-3">
+                {experience.suggestions.map((item) => (
+                  <SalesActionCard key={item.id} title={item.title} body={item.body} action={item.action} />
+                ))}
+              </div>
+            </section>
+          </div>
+        </details>
+      ) : null}
     </div>
   );
 }

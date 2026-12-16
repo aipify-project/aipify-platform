@@ -18,6 +18,7 @@ export type AccountProfileFieldSource =
   | "organization_registration_profiles"
   | "payment_profiles"
   | "auth.user_metadata.avatar_url"
+  | "auth.user_metadata.personal_address"
   | "unavailable";
 
 export type AccountProfileRole =
@@ -38,8 +39,11 @@ export type AccountProfileLicense =
 export type AccountProfileField = {
   value: string | null;
   source: AccountProfileFieldSource;
-  /** Auth email and platform-owned identity stay locked. */
-  editable: false;
+  /**
+   * Auth email stays locked. Personal address is editable until a confirmed
+   * complete save, then locked pending controlled correction.
+   */
+  editable: boolean;
 };
 
 export type AccountProfileView = {
@@ -47,6 +51,12 @@ export type AccountProfileView = {
   email: AccountProfileField;
   phone: AccountProfileField;
   address: AccountProfileField;
+  personalAddressStreet: string | null;
+  personalAddressPostalCode: string | null;
+  personalAddressCity: string | null;
+  personalAddressCountry: string | null;
+  /** Seller payout bank section on canonical profile. */
+  sellerPayoutAvailable: boolean;
   role: AccountProfileRole | null;
   roleSource: AccountProfileFieldSource;
   avatarUrl: string | null;

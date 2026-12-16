@@ -9067,7 +9067,16 @@
       "personalFormNote": "Inloggningsmejlen är låst här. Namn, telefon och foto kan uppdateras för ditt konto.",
       "securityLoginBody": "Hantera tvåfaktorsautentisering och inloggningsskydd för ditt konto.",
       "securityPrivacyBody": "Granska integritetsval och hur Aipify hanterar data i arbetsytan.",
-      "securityNotificationsBody": "Välj hur Aipify meddelar dig om viktig aktivitet i arbetsytan."
+      "securityNotificationsBody": "Välj hur Aipify meddelar dig om viktig aktivitet i arbetsytan.",
+      "tabPayout": "Utbetalning",
+      "addressStreetPlaceholder": "Gatuadress och nummer",
+      "addressPostalCode": "Postnummer",
+      "addressCity": "Ort",
+      "addressCountry": "Land (ISO)",
+      "requestAddressCorrection": "Begär adresskorrigering",
+      "payoutTitle": "Utbetalningsuppgifter",
+      "payoutBody": "Säkra bankuppgifter för manuella säljarutbetalningar. Fullständigt kontonummer visas aldrig efter sparning.",
+      "payoutUnavailable": "Utbetalningsuppgifter finns för behöriga säljare."
     },
     "workspaceDashboard": {
       "eyebrow": "Arbetsyta",

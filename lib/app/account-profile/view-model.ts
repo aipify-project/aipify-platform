@@ -34,6 +34,15 @@ function locked(
   return { value: text, source, editable: false };
 }
 
+function field(
+  value: string | null,
+  source: AccountProfileField["source"],
+  editable: boolean,
+): AccountProfileField {
+  const text = value?.trim() || null;
+  return { value: text, source, editable };
+}
+
 function readableReference(value: string | null): { value: string | null; hidden: boolean } {
   const text = value?.trim() || null;
   if (!text) return { value: null, hidden: false };
@@ -71,6 +80,14 @@ export function buildAccountProfileView(input: {
   company?: AccountCompanyProfileRead | null;
   canOpenCompanySettings: boolean;
   officialCustomerNumber?: string | null;
+  /** Formatted personal mailing address lines, if any. */
+  personalAddressLines?: string | null;
+  personalAddressEditable?: boolean;
+  personalAddressStreet?: string | null;
+  personalAddressPostalCode?: string | null;
+  personalAddressCity?: string | null;
+  personalAddressCountry?: string | null;
+  sellerPayoutAvailable?: boolean;
 }): AccountProfileView {
   const context = input.context;
   const ready = context?.state === "ready";
@@ -136,10 +153,21 @@ export function buildAccountProfileView(input: {
   const phone = input.phone?.trim() || null;
 
   return {
-    fullName: locked(fullName, "users.full_name"),
+    fullName: field(fullName, "users.full_name", true),
     email: locked(input.loginEmail, "auth.users.email"),
-    phone: locked(phone, phone ? "auth.users.phone" : "unavailable"),
-    address: locked(null, "unavailable"),
+    phone: field(phone, phone ? "auth.users.phone" : "unavailable", true),
+    address: field(
+      input.personalAddressLines ?? null,
+      input.personalAddressLines
+        ? "auth.user_metadata.personal_address"
+        : "auth.user_metadata.personal_address",
+      input.personalAddressEditable !== false,
+    ),
+    personalAddressStreet: input.personalAddressStreet ?? null,
+    personalAddressPostalCode: input.personalAddressPostalCode ?? null,
+    personalAddressCity: input.personalAddressCity ?? null,
+    personalAddressCountry: input.personalAddressCountry ?? null,
+    sellerPayoutAvailable: input.sellerPayoutAvailable === true,
     role: mapAccountProfileRole(input.user?.role ?? context?.user_role ?? null),
     roleSource: input.user?.role ? "users.role" : "unavailable",
     avatarUrl: input.avatarUrl?.trim() || null,
@@ -195,7 +223,7 @@ export function accountProfileDataMapping(): AccountProfileDataMappingRow[] {
     { uiField: "fullName", source: "users.full_name", editable: true },
     { uiField: "email", source: "auth.users.email", editable: false },
     { uiField: "phone", source: "auth.users.phone", editable: true },
-    { uiField: "address", source: "unavailable", editable: false },
+    { uiField: "address", source: "auth.user_metadata.personal_address", editable: true },
     { uiField: "role", source: "users.role", editable: false },
     { uiField: "avatar", source: "auth.user_metadata.avatar_url", editable: true },
     {

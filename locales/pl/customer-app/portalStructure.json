@@ -8001,7 +8001,16 @@
       "personalFormNote": "E-mail logowania jest tu zablokowany. Imię i nazwisko, telefon oraz zdjęcie można zaktualizować dla konta.",
       "securityLoginBody": "Zarządzaj uwierzytelnianiem dwuskładnikowym i ochroną logowania konta.",
       "securityPrivacyBody": "Przejrzyj ustawienia prywatności i sposób, w jaki Aipify przetwarza dane obszaru roboczego.",
-      "securityNotificationsBody": "Wybierz, jak Aipify powiadamia Cię o ważnej aktywności w obszarze roboczym."
+      "securityNotificationsBody": "Wybierz, jak Aipify powiadamia Cię o ważnej aktywności w obszarze roboczym.",
+      "tabPayout": "Wypłata",
+      "addressStreetPlaceholder": "Ulica i numer",
+      "addressPostalCode": "Kod pocztowy",
+      "addressCity": "Miasto",
+      "addressCountry": "Kraj (ISO)",
+      "requestAddressCorrection": "Poproś o korektę adresu",
+      "payoutTitle": "Dane do wypłaty",
+      "payoutBody": "Bezpieczne dane bankowe do ręcznych wypłat dla sprzedawców. Pełny numer konta nie jest pokazywany po zapisaniu.",
+      "payoutUnavailable": "Dane do wypłaty są dostępne dla uprawnionych sprzedawców."
     },
     "workspaceDashboard": {
       "eyebrow": "Obszar roboczy",

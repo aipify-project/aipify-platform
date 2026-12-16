@@ -92,6 +92,7 @@ const readAppPage = (rel: string) =>
   const layout = readAppPage("layout.tsx");
   assert.match(layout, /CspSalesPartnerAppShell/);
   assert.match(layout, /CSP \/ Growth/);
+  assert.match(layout, /CspPortalSessionProvider/);
 }
 
 {
@@ -99,7 +100,13 @@ const readAppPage = (rel: string) =>
     join(root, "lib/sales-partner-app-migration/csp-app-shell.tsx"),
     "utf8",
   );
-  assert.match(shell, /CspPortalSessionProvider/);
+  assert.equal(
+    /(?:import\s*\{[^}]*CspPortalSessionProvider|<CspPortalSessionProvider[\s>])/.test(
+      shell,
+    ),
+    false,
+    "CSP APP shell must not nest a second CspPortalSessionProvider (owner QA perf)",
+  );
   assert.equal(
     /import\s*\{[^}]*PartnersPortalShell/.test(shell) ||
       /<PartnersPortalShell[\s>]/.test(shell),

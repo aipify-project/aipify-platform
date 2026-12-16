@@ -100,11 +100,11 @@ export function deriveCspNextAction(view: CspPortalView): CspNextAction {
     if (status === "rejected" || status === "suspended") return { key: "not_active", href: null };
     return { key: "awaiting_approval", href: null };
   }
-  if (view.passedCertificationCount === 0) return { key: "train", href: "/partners/academy/training" };
+  if (view.passedCertificationCount === 0) return { key: "train", href: "/app/sales-partner/academy" };
   if (view.links.filter((l) => l.active).length === 0) {
-    return { key: "create_link", href: "/partners/marketing/product-catalog" };
+    return { key: "create_link", href: "/app/sales-partner/products" };
   }
-  return { key: "view_sales", href: "/partners/customers/pipeline" };
+  return { key: "view_sales", href: "/app/sales-partner/pipeline" };
 }
 
 /** Product keys for which the partner may currently pick a sales link (published products only). */
