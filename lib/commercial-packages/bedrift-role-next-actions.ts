@@ -4,16 +4,21 @@
  */
 
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
+import { subscriptionTabHref } from "@/lib/commercial-packages/subscription-tabs";
+import type { BedriftCapacityOpportunity } from "@/lib/commercial-packages/bedrift-capacity-opportunity";
 
 export type BedriftNextAction = {
   href: string;
   titleKey: string;
   descriptionKey: string;
+  /** Special client action — opens existing floating Kompis. */
+  action?: "ask_kompis";
 };
 
 export function resolveBedriftNextActions(input: {
   userRole: string | null;
   bedriftAccess: "licensed" | "not_licensed" | "unknown";
+  capacityOpportunity?: BedriftCapacityOpportunity | null;
 }): BedriftNextAction[] {
   if (input.bedriftAccess === "not_licensed") {
     return [
@@ -37,6 +42,12 @@ export function resolveBedriftNextActions(input: {
         titleKey: "bedrift.nextConnection",
         descriptionKey: "bedrift.nextConnectionBody",
       },
+      {
+        href: "#ask-kompis",
+        titleKey: "bedrift.nextAskKompis",
+        descriptionKey: "bedrift.nextAskKompisBody",
+        action: "ask_kompis",
+      },
     ];
   }
 
@@ -47,8 +58,23 @@ export function resolveBedriftNextActions(input: {
     role === "administrator" ||
     role === "organization_owner";
 
+  const actions: BedriftNextAction[] = [];
+
+  if (input.capacityOpportunity) {
+    actions.push({
+      href: input.capacityOpportunity.href,
+      titleKey: "bedrift.nextExtraSeats",
+      descriptionKey: "bedrift.nextExtraSeatsBody",
+    });
+  }
+
   if (isAdmin) {
-    return [
+    actions.push(
+      {
+        href: FOUNDATION_NAV_BINDINGS.kompisBedriftEmployees,
+        titleKey: "bedrift.nextInviteEmployee",
+        descriptionKey: "bedrift.nextInviteEmployeeBody",
+      },
       {
         href: FOUNDATION_NAV_BINDINGS.kompisBedriftEmployees,
         titleKey: "bedrift.nextEmployeesAdmin",
@@ -64,24 +90,46 @@ export function resolveBedriftNextActions(input: {
         titleKey: "bedrift.nextDocuments",
         descriptionKey: "bedrift.nextDocumentsBody",
       },
-    ];
+      {
+        href: FOUNDATION_NAV_BINDINGS.kompisBedriftSettings,
+        titleKey: "bedrift.nextSettings",
+        descriptionKey: "bedrift.nextSettingsBody",
+      },
+      {
+        href: subscriptionTabHref("overview"),
+        titleKey: "bedrift.nextSubscriptionManage",
+        descriptionKey: "bedrift.nextSubscriptionManageBody",
+      },
+    );
+  } else {
+    actions.push(
+      {
+        href: FOUNDATION_NAV_BINDINGS.kompisBedriftFaq,
+        titleKey: "bedrift.nextKnowledgeStaff",
+        descriptionKey: "bedrift.nextKnowledgeStaffBody",
+      },
+      {
+        href: FOUNDATION_NAV_BINDINGS.kompisBedriftComms,
+        titleKey: "bedrift.nextComms",
+        descriptionKey: "bedrift.nextCommsBody",
+      },
+      {
+        href: FOUNDATION_NAV_BINDINGS.kompisBedriftMeetings,
+        titleKey: "bedrift.nextMeetings",
+        descriptionKey: "bedrift.nextMeetingsBody",
+      },
+    );
   }
 
-  return [
-    {
-      href: FOUNDATION_NAV_BINDINGS.kompisBedriftFaq,
-      titleKey: "bedrift.nextKnowledgeStaff",
-      descriptionKey: "bedrift.nextKnowledgeStaffBody",
-    },
-    {
-      href: FOUNDATION_NAV_BINDINGS.kompisBedriftComms,
-      titleKey: "bedrift.nextComms",
-      descriptionKey: "bedrift.nextCommsBody",
-    },
-    {
-      href: FOUNDATION_NAV_BINDINGS.kompisBedriftMeetings,
-      titleKey: "bedrift.nextMeetings",
-      descriptionKey: "bedrift.nextMeetingsBody",
-    },
-  ];
+  const askKompis: BedriftNextAction = {
+    href: "#ask-kompis",
+    titleKey: "bedrift.nextAskKompis",
+    descriptionKey: "bedrift.nextAskKompisBody",
+    action: "ask_kompis",
+  };
+
+  // Keep the dashboard focused — max six actions, always including Ask Kompis.
+  const focused = actions.slice(0, 5);
+  focused.push(askKompis);
+  return focused;
 }

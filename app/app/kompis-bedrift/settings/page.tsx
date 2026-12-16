@@ -52,6 +52,13 @@ export default async function KompisBedriftSettingsPage() {
       icon: "users" as const,
     },
     {
+      href: FOUNDATION_NAV_BINDINGS.accountProfile,
+      title: hubT(t, "bedrift.settingsCompanyCard"),
+      description: hubT(t, "bedrift.settingsCompanyCardBody"),
+      tone: "lavender" as const,
+      icon: "users" as const,
+    },
+    {
       href: FOUNDATION_NAV_BINDINGS.accountIntegrations,
       title: t("customerApp.portalStructure.nav.accountIntegrations"),
       description: hubT(t, "account.integrationsCard"),

@@ -60,6 +60,8 @@ export function formatBedriftCapacityNote(input: {
         kind: "available";
         employeesActive: number | null;
         employeesCapacity: number | null;
+        employeesAvailable?: number | null;
+        pendingInvitations?: number | null;
       }
     | { kind: "unavailable" };
   labels: {
@@ -67,20 +69,46 @@ export function formatBedriftCapacityNote(input: {
     unknown: string;
     line: string;
     activeOnly: string;
+    availableLine?: string;
+    pendingInvitationsLine?: string;
   };
 }): string {
   if (input.capacity.kind === "unavailable") return input.labels.unavailable;
   const active = input.capacity.employeesActive;
   const seats = input.capacity.employeesCapacity;
-  if (active == null && seats == null) return input.labels.unknown;
-  if (typeof active === "number" && seats == null) {
-    return input.labels.activeOnly.replace("{active}", String(active));
-  }
-  if (active == null && typeof seats === "number") {
+  const available = input.capacity.employeesAvailable;
+  const pending = input.capacity.pendingInvitations;
+
+  const parts: string[] = [];
+  if (active == null && seats == null) {
+    parts.push(input.labels.unknown);
+  } else if (typeof active === "number" && seats == null) {
+    parts.push(input.labels.activeOnly.replace("{active}", String(active)));
+  } else if (active == null && typeof seats === "number") {
     // Active count unverified — do not invent 0 or show a numeric dash.
-    return input.labels.unknown;
+    parts.push(input.labels.unknown);
+  } else {
+    parts.push(
+      input.labels.line
+        .replace("{active}", String(active))
+        .replace("{capacity}", String(seats)),
+    );
   }
-  return input.labels.line
-    .replace("{active}", String(active))
-    .replace("{capacity}", String(seats));
+
+  if (
+    typeof available === "number" &&
+    input.labels.availableLine &&
+    seats != null &&
+    active != null
+  ) {
+    parts.push(input.labels.availableLine.replace("{available}", String(available)));
+  }
+
+  if (typeof pending === "number" && input.labels.pendingInvitationsLine) {
+    parts.push(
+      input.labels.pendingInvitationsLine.replace("{count}", String(pending)),
+    );
+  }
+
+  return parts.join(" · ");
 }

@@ -1,5 +1,6 @@
 import { getPlatformActiveNavId } from "@/lib/platform/nav-config";
 import { getCustomerActiveNavId } from "@/lib/dashboard/nav-config";
+import { getAppPortalActiveNavId } from "@/lib/app-portal/nav-config";
 
 export type PlatformKompisPageContext = {
   pathname: string;
@@ -8,6 +9,8 @@ export type PlatformKompisPageContext = {
   surface: "platform" | "app" | "partners" | "sales_partner" | "public" | "unknown";
   /** Localized title is resolved in the UI layer — never send full DOM. */
   titleKey: string | null;
+  /** Active product context when path belongs to a product hub. */
+  productId: "kompisWeb" | "kompisBedrift" | null;
 };
 
 function normalizePath(pathname: string): string {
@@ -27,6 +30,7 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
       moduleId: navId,
       surface: "platform",
       titleKey: navId ? `platform.nav.${navId}` : null,
+      productId: null,
     };
   }
 
@@ -38,6 +42,7 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
       moduleId: segment,
       surface: "partners",
       titleKey: "partnersPortal.certifiedSalesPartner.portal.title",
+      productId: null,
     };
   }
 
@@ -48,6 +53,7 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
       moduleId: "support",
       surface: "platform",
       titleKey: "platform.supportCenter.title",
+      productId: null,
     };
   }
 
@@ -58,33 +64,44 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
       moduleId: path.startsWith("/app/sales-partner") ? "sales_partner" : "growth_partner",
       surface: path.startsWith("/app/sales-partner") ? "sales_partner" : "partners",
       titleKey: null,
+      productId: null,
     };
   }
 
   if (path.startsWith("/app")) {
-    const navId = getCustomerActiveNavId(path);
-    const titleKey =
-      navId === "overview"
+    // Prefer foundation portal nav so Buddy Business / Buddy Web pages are not collapsed to "overview".
+    const portalNavId = getAppPortalActiveNavId(path);
+    const legacyNavId = getCustomerActiveNavId(path);
+    const pageId = portalNavId ?? legacyNavId ?? "app";
+    const productId = path.startsWith("/app/kompis-bedrift")
+      ? ("kompisBedrift" as const)
+      : path.startsWith("/app/website-kompis") || path.startsWith("/app/software")
+        ? ("kompisWeb" as const)
+        : null;
+    const titleKey = portalNavId
+      ? `customerApp.portalStructure.nav.${portalNavId}`
+      : legacyNavId === "overview"
         ? "dashboard.nav.overview"
-        : navId === "billing"
+        : legacyNavId === "billing"
           ? "dashboard.nav.billing"
-          : navId === "team"
+          : legacyNavId === "team"
             ? "dashboard.nav.team"
-            : navId === "support"
+            : legacyNavId === "support"
               ? "dashboard.nav.support"
-              : navId === "settings"
+              : legacyNavId === "settings"
                 ? "dashboard.nav.settings"
-                : navId === "install"
+                : legacyNavId === "install"
                   ? "dashboard.nav.install"
                   : path.includes("/sales-partner")
                     ? "dashboard.nav.overview"
                     : null;
     return {
       pathname: path,
-      pageId: navId ?? "app",
-      moduleId: navId,
+      pageId,
+      moduleId: pageId,
       surface: "app",
       titleKey,
+      productId,
     };
   }
 
@@ -94,6 +111,7 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
     moduleId: null,
     surface: "public",
     titleKey: null,
+    productId: null,
   };
 }
 
@@ -104,5 +122,6 @@ export function toSafePageContextPayload(context: PlatformKompisPageContext) {
     page_id: context.pageId,
     module_id: context.moduleId,
     surface: context.surface,
+    product_id: context.productId,
   };
 }

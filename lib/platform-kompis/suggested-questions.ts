@@ -216,6 +216,19 @@ function buildAppSuggestedQuestions(
     ];
   }
 
+  if (
+    path.includes("/kompis-bedrift") ||
+    pageId.includes("kompisbedrift") ||
+    pageId.includes("bedrift")
+  ) {
+    return [
+      { id: "team", prompt: labels.suggestionAppTeam },
+      { id: "products", prompt: labels.suggestionAppProducts },
+      { id: "what", prompt: labels.suggestionAppWhatCanIDo },
+      { id: "support", prompt: labels.suggestionAppSupport },
+    ];
+  }
+
   if (path.includes("/sales-partner") || path.includes("/growth-partner") || pageId.includes("sales")) {
     return [
       { id: "sales-start", prompt: labels.suggestionAppSalesPartnerStart },
