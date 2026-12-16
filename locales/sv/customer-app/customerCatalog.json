@@ -29,7 +29,7 @@
     "stateActive": "Licensierad · Aktiv",
     "stateNotLicensed": "Inte licensierad",
     "stateUnknown": "Status är inte tillgänglig",
-    "stateComingLater": "Tillgänglig för granskning",
+    "stateComingLater": "Kommer snart",
     "priceUnavailable": "Pris är inte publicerat ännu",
     "purchaseClosed": "Inte öppen för köp ännu",
     "openProduct": "Öppna produkt",
@@ -91,6 +91,18 @@
     "faqSupportA": "Fråga Kompis i Aipify eller kontakta support. Svar följer organisationens godkända kunskap.",
     "askKompis": "Fråga Kompis",
     "priceFrom": "Från",
-    "seeDesignPack": "Visa Design Pack"
+    "seeDesignPack": "Visa Design Pack",
+    "bookingRental": "Bokning och uthyrning",
+    "seePricesAndInfo": "Se priser och produktinfo",
+    "aipifyBookingTitle": "Aipify Booking",
+    "aipifyBookingDescription": "Tider, övernattning och aktiviteter med bokningsbara resurser och kalender.",
+    "aipifyBookingBenefit1": "Bokningsbara resurser med tydliga kapacitetsnivåer",
+    "aipifyBookingBenefit2": "Inbyggd kalender för den dagliga driften",
+    "aipifyBookingBenefit3": "Eget abonnemang, separat från Uthyrning",
+    "aipifyRentalTitle": "Aipify Uthyrning",
+    "aipifyRentalDescription": "Uthyrningsobjekt med tillgänglighet, reservationer, retur och underhåll.",
+    "aipifyRentalBenefit1": "Objekt och tillgänglighet på ett ställe",
+    "aipifyRentalBenefit2": "Reservation och returarbetsflöden",
+    "aipifyRentalBenefit3": "Eget abonnemang, separat från Booking"
   }
 }

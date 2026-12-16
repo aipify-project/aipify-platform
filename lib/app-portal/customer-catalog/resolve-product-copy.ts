@@ -35,6 +35,8 @@ function localizedTitleForKey(
   if (titleKey === "kompisBedrift") return labels.kompisBedriftTitle;
   if (titleKey === "salesPartner") return labels.salesPartnerTitle;
   if (titleKey === "designPack") return labels.designPackTitle;
+  if (titleKey === "aipifyBooking") return labels.aipifyBookingTitle;
+  if (titleKey === "aipifyRental") return labels.aipifyRentalTitle;
   return null;
 }
 
@@ -46,6 +48,8 @@ function localizedFamilyDescription(
   if (product.descriptionKey === "kompisBedrift") return labels.kompisBedriftDescription;
   if (product.descriptionKey === "salesPartner") return labels.salesPartnerDescription;
   if (product.descriptionKey === "designPack") return labels.designPackDescription;
+  if (product.descriptionKey === "aipifyBooking") return labels.aipifyBookingDescription;
+  if (product.descriptionKey === "aipifyRental") return labels.aipifyRentalDescription;
   return null;
 }
 
@@ -57,6 +61,8 @@ function localizedFamilyBenefits(
   if (product.titleKey === "kompisBedrift") return labels.kompisBedriftBenefits;
   if (product.titleKey === "salesPartner") return labels.salesPartnerBenefits;
   if (product.titleKey === "designPack") return labels.designPackBenefits;
+  if (product.titleKey === "aipifyBooking") return labels.aipifyBookingBenefits;
+  if (product.titleKey === "aipifyRental") return labels.aipifyRentalBenefits;
   return [];
 }
 
@@ -85,6 +91,8 @@ export function resolveDependencyProductLabel(
   if (key === "kompis_bedrift") return labels.kompisBedriftTitle;
   if (key === "sales_partner") return labels.salesPartnerTitle;
   if (key === "design_pack") return labels.designPackTitle;
+  if (key === "aipify_booking") return labels.aipifyBookingTitle;
+  if (key === "aipify_rental") return labels.aipifyRentalTitle;
   return productKey;
 }
 

@@ -41,6 +41,7 @@ const categoryIcons = {
   mine: AIPIFY_PRODUCT_ICONS["product.license"],
   kompis: AIPIFY_APP_ICONS["comm.messages"],
   sales_growth: AIPIFY_APP_ICONS["sales.revenue"],
+  booking_rental: AIPIFY_PRODUCT_ICONS["product.generic"],
   addons: AIPIFY_PRODUCT_ICONS["product.modules"],
 } as const;
 

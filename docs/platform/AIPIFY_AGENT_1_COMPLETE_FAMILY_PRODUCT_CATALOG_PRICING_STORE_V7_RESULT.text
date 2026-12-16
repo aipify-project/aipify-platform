@@ -1,0 +1,51 @@
+AIPIFY — AGENT 1 RESULT
+TASK: COMPLETE_FAMILY_PRODUCT_CATALOG_PRICING_STORE_V7
+DATE: 2026-12-16
+AGENT: Agent 1
+REPO: aipify-project/aipify-platform
+BRANCH: agent1/complete-family-catalog-pricing-store-v7
+BASELINE_MAIN: 448c5f820 (#1028 seller V5 owner QA correction merged)
+FEATURE_OWNER: CUSTOMER APP / commercial catalog (Agent 1)
+
+STATUS_SEPARATION
+  CODE_COMPLETE (catalog info slice): YES
+  MERGED: pending
+  PRODUCTION_DEPLOYED: pending
+  CATALOG_COMPLETE: CODE — sealed families Web/Bedrift/Sales Partner/Design Pack/Booking/Rental always present when presentInCatalog
+  ALL_APPROVED_PRICES_VISIBLE: CODE — sealed LIVE manifest fills display prices (no offerId); checkout remains fail-closed
+  PRODUCT_INFO_COMPLETE: PARTIAL — locales for Booking/Rental cards; Storage/FAQ/Product Space packs not yet injected as family cards
+  SHARED_DETAIL_RUNTIME_VERIFIED: NOT_RUN
+  ADD_ON_MATRIX_VISIBLE: NOT_RUN (Storage 12 / Space Pack 4 binding evidence not re-audited)
+  CUSTOMER_SELECTOR_VERIFIED: NOT_RUN
+  SELLER_CARD_AND_LIST_VERIFIED: NOT_RUN this slice
+  SELLER_ATTRIBUTION_VERIFIED: NOT_RUN
+  KOMPIS_CATALOG_RUNTIME_VERIFIED: BLOCKED Agent 2
+  PURCHASE_ENTITLEMENT_FUNCTIONAL_ACCESS_VERIFIED: false (no new checkout open)
+  STORAGE_RUNTIME_VERIFIED: false
+  BOOKING_RUNTIME_VERIFIED: false (info+prices only; Kommer snart)
+  RENTAL_RUNTIME_VERIFIED: false (info+prices only; Kommer snart)
+  PURCHASE_ACTIVATED: false per gated families
+  PRODUCTION_RUNTIME_VERIFIED: NOT_RUN
+  OWNER_VISUAL_QA: not_run
+  OVERALL_COMPLETE: false
+
+WHAT CHANGED
+  - buildCustomerCatalog injects aipify_booking + aipify_rental as coming_later with sealed prices
+  - Empty Platform prices enriched from sealed LIVE manifests (never invent; never attach offerId)
+  - Design Pack empty entitlement → coming_later (not “status unavailable”) + sealed one-time price
+  - Category booking_rental + locales en/no/sv/da/pl/uk/es
+  - Store card CTA: Se priser og produktinfo for coming_later / priced not_licensed
+  - Grow-with-Aipify: owned Web/Bedrift → Open (not re-buy)
+
+PRESERVED
+  - 51 Stripe bindings · checkout gates · Design Pack / Booking / Rental purchasable=false
+  - Commercial activation YES pack · no protected SQL · no Stripe writes
+
+REMAINING
+  - Storage + FAQ/Product Space Pack family cards from approved addendum evidence
+  - Plan comparison Level 3 UI polish for 6-tier Booking/Rental
+  - Seller catalog same sealed projection + commission slots
+  - Runtime T01–T08 with auth session
+  - Owner visual QA after Production SUCCESS
+
+END — Aipify works for you.

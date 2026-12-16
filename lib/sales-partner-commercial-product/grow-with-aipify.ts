@@ -113,8 +113,20 @@ export function buildGrowWithAipifyModel(input: {
       });
     }
 
-    // 3) Kompis Web — only when known not licensed (never guess).
-    if (access?.webKind === "no_module") {
+    // 3) Kompis Web — open when owned; learn/buy only when known not licensed.
+    if (access?.webKind === "known_plan" || access?.webKind === "unknown_plan") {
+      items.push({
+        id: "kompis_web_open",
+        kind: "complete_owned",
+        productKey: "kompis_web",
+        titleKey: access.webPlan === "free" ? "kompisWebUpgradeTitle" : "kompisWebTitle",
+        benefitKey: access.webPlan === "free" ? "kompisWebUpgradeBenefit" : "kompisWebBenefit",
+        priceHintKey: access.webPlan === "free" ? "kompisWebUpgradePriceHint" : null,
+        href: FOUNDATION_NAV_BINDINGS.kompisWebDashboard,
+        action: "open",
+        comingSoon: false,
+      });
+    } else if (access?.webKind === "no_module") {
       items.push({
         id: "kompis_web",
         kind: "module_upgrade",
@@ -126,22 +138,22 @@ export function buildGrowWithAipifyModel(input: {
         action: "learn_more",
         comingSoon: false,
       });
-    } else if (access?.webKind === "known_plan" && access.webPlan === "free") {
-      items.push({
-        id: "kompis_web_capacity",
-        kind: "module_upgrade",
-        productKey: "kompis_web",
-        titleKey: "kompisWebUpgradeTitle",
-        benefitKey: "kompisWebUpgradeBenefit",
-        priceHintKey: "kompisWebUpgradePriceHint",
-        href: FOUNDATION_NAV_BINDINGS.kompisWebDashboard,
-        action: "learn_more",
-        comingSoon: false,
-      });
     }
 
-    // 4) Kompis Bedrift — only when known not licensed.
-    if (access?.bedrift === "not_licensed") {
+    // 4) Kompis Bedrift — open when licensed; catalog when not.
+    if (access?.bedrift === "licensed") {
+      items.push({
+        id: "kompis_bedrift_open",
+        kind: "complete_owned",
+        productKey: "kompis_bedrift",
+        titleKey: "kompisBedriftTitle",
+        benefitKey: "kompisBedriftBenefit",
+        priceHintKey: null,
+        href: FOUNDATION_NAV_BINDINGS.kompisBedriftDashboard,
+        action: "open",
+        comingSoon: false,
+      });
+    } else if (access?.bedrift === "not_licensed") {
       items.push({
         id: "kompis_bedrift",
         kind: "module_upgrade",
@@ -155,7 +167,7 @@ export function buildGrowWithAipifyModel(input: {
       });
     }
 
-    // 5) Design Pack / Booking — only when genuinely available; else optional coming-soon.
+    // 5) Design Pack / Booking — purchase only when genuinely available; else info/coming-soon.
     if (input.designPackAvailable === true) {
       items.push({
         id: "design_pack",
@@ -164,7 +176,7 @@ export function buildGrowWithAipifyModel(input: {
         titleKey: "designPackTitle",
         benefitKey: "designPackBenefit",
         priceHintKey: null,
-        href: catalogHref({}),
+        href: catalogHref({ product: "design_pack" }),
         action: "learn_more",
         comingSoon: false,
       });
@@ -174,11 +186,11 @@ export function buildGrowWithAipifyModel(input: {
       items.push({
         id: "booking_connect",
         kind: "module_upgrade",
-        productKey: "booking_connect",
+        productKey: "aipify_booking",
         titleKey: "bookingTitle",
         benefitKey: "bookingBenefit",
         priceHintKey: null,
-        href: catalogHref({}),
+        href: catalogHref({ product: "aipify_booking" }),
         action: "learn_more",
         comingSoon: false,
       });

@@ -29,7 +29,7 @@
     "stateActive": "Ліцензовано · Активно",
     "stateNotLicensed": "Без ліцензії",
     "stateUnknown": "Статус недоступний",
-    "stateComingLater": "Доступно для перегляду",
+    "stateComingLater": "Незабаром",
     "priceUnavailable": "Ціну ще не опубліковано",
     "purchaseClosed": "Покупку ще не відкрито",
     "openProduct": "Відкрити продукт",
@@ -91,6 +91,18 @@
     "faqSupportA": "Запитайте Buddy в Aipify або зверніться до підтримки. Відповіді базуються на затверджених знаннях організації.",
     "askKompis": "Запитати Buddy",
     "priceFrom": "Від",
-    "seeDesignPack": "Переглянути Design Pack"
+    "seeDesignPack": "Переглянути Design Pack",
+    "bookingRental": "Бронювання та оренда",
+    "seePricesAndInfo": "Переглянути ціни та інформацію про продукт",
+    "aipifyBookingTitle": "Aipify Booking",
+    "aipifyBookingDescription": "Зустрічі, ночівлі та активності з ресурсами для бронювання й календарем.",
+    "aipifyBookingBenefit1": "Ресурси для бронювання з чіткими рівнями місткості",
+    "aipifyBookingBenefit2": "Вбудований календар для щоденної роботи",
+    "aipifyBookingBenefit3": "Окрема ліцензія, незалежна від Оренди",
+    "aipifyRentalTitle": "Aipify Rental",
+    "aipifyRentalDescription": "Об’єкти оренди з доступністю, бронюваннями, поверненням і обслуговуванням.",
+    "aipifyRentalBenefit1": "Об’єкти та доступність в одному місці",
+    "aipifyRentalBenefit2": "Процеси бронювання та повернення",
+    "aipifyRentalBenefit3": "Окрема ліцензія, незалежна від Booking"
   }
 }

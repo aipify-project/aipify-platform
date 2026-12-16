@@ -29,7 +29,7 @@
     "stateActive": "Con licencia · Activo",
     "stateNotLicensed": "Sin licencia",
     "stateUnknown": "Estado no disponible",
-    "stateComingLater": "Disponible para revisión",
+    "stateComingLater": "Próximamente",
     "priceUnavailable": "El precio aún no está publicado",
     "purchaseClosed": "Aún no abierto para compra",
     "openProduct": "Abrir producto",
@@ -91,6 +91,18 @@
     "faqSupportA": "Pregunta a Buddy en Aipify o contacta con soporte. Las respuestas siguen el conocimiento aprobado de tu organización.",
     "askKompis": "Preguntar a Buddy",
     "priceFrom": "Desde",
-    "seeDesignPack": "Ver Design Pack"
+    "seeDesignPack": "Ver Design Pack",
+    "bookingRental": "Reservas y alquiler",
+    "seePricesAndInfo": "Ver precios e información del producto",
+    "aipifyBookingTitle": "Aipify Booking",
+    "aipifyBookingDescription": "Citas, estancias y actividades con recursos reservables y calendario.",
+    "aipifyBookingBenefit1": "Recursos reservables con niveles de capacidad claros",
+    "aipifyBookingBenefit2": "Calendario nativo para la operación diaria",
+    "aipifyBookingBenefit3": "Licencia independiente del Alquiler",
+    "aipifyRentalTitle": "Aipify Rental",
+    "aipifyRentalDescription": "Anuncios de alquiler con disponibilidad, reservas, devolución y mantenimiento.",
+    "aipifyRentalBenefit1": "Anuncios y disponibilidad en un solo lugar",
+    "aipifyRentalBenefit2": "Flujos de reserva y devolución",
+    "aipifyRentalBenefit3": "Licencia independiente de Booking"
   }
 }

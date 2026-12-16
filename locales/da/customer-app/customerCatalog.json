@@ -29,7 +29,7 @@
     "stateActive": "Licenseret · Aktiv",
     "stateNotLicensed": "Ikke licenseret",
     "stateUnknown": "Status er ikke tilgængelig",
-    "stateComingLater": "Tilgængelig til vurdering",
+    "stateComingLater": "Kommer snart",
     "priceUnavailable": "Pris er ikke publiceret endnu",
     "purchaseClosed": "Ikke åbnet for køb endnu",
     "openProduct": "Åbn produkt",
@@ -91,6 +91,18 @@
     "faqSupportA": "Spørg Kompis i Aipify, eller kontakt support. Svar følger organisationens godkendte viden.",
     "askKompis": "Spørg Kompis",
     "priceFrom": "Fra",
-    "seeDesignPack": "Se Design Pack"
+    "seeDesignPack": "Se Design Pack",
+    "bookingRental": "Booking og udlejning",
+    "seePricesAndInfo": "Se priser og produktinfo",
+    "aipifyBookingTitle": "Aipify Booking",
+    "aipifyBookingDescription": "Tider, overnatning og aktiviteter med bookbare ressourcer og kalender.",
+    "aipifyBookingBenefit1": "Bookbare ressourcer med klare kapacitetsniveauer",
+    "aipifyBookingBenefit2": "Indbygget kalender til den daglige drift",
+    "aipifyBookingBenefit3": "Selvstændigt abonnement, separat fra Udlejning",
+    "aipifyRentalTitle": "Aipify Udlejning",
+    "aipifyRentalDescription": "Udlejningsobjekter med tilgængelighed, reservationer, returnering og vedligeholdelse.",
+    "aipifyRentalBenefit1": "Objekter og tilgængelighed samlet",
+    "aipifyRentalBenefit2": "Reservation og returneringsflows",
+    "aipifyRentalBenefit3": "Selvstændigt abonnement, separat fra Booking"
   }
 }

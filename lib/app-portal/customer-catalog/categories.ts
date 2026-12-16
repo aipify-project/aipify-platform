@@ -9,6 +9,7 @@ export const STORE_CATEGORY_ORDER = [
   "mine",
   "kompis",
   "sales_growth",
+  "booking_rental",
   "voice",
   "addons",
   "other",
@@ -21,6 +22,7 @@ export type StoreCategoryLabelKey =
   | "mine"
   | "kompis"
   | "salesGrowth"
+  | "bookingRental"
   | "voice"
   | "addons"
   | null;
@@ -34,6 +36,9 @@ const CATEGORY_ALIASES: Record<string, Exclude<StoreCategoryId, "all" | "mine">>
   partners: "sales_growth",
   sales_partner: "sales_growth",
   growth_partner: "sales_growth",
+  booking_rental: "booking_rental",
+  booking: "booking_rental",
+  rental: "booking_rental",
   voice: "voice",
   aipify_voice: "voice",
   addons: "addons",
@@ -55,6 +60,8 @@ const PRODUCT_KEY_CATEGORY: Record<string, Exclude<StoreCategoryId, "all" | "min
   growth_partner: "sales_growth",
   design_pack: "addons",
   designpakken: "addons",
+  aipify_booking: "booking_rental",
+  aipify_rental: "booking_rental",
 };
 
 /** Prefer Core category; fall back to known product-key families; else other. */
@@ -78,6 +85,7 @@ export function storeCategoryLabelKey(id: string): StoreCategoryLabelKey {
   if (id === "mine") return "mine";
   if (id === "kompis") return "kompis";
   if (id === "sales_growth") return "salesGrowth";
+  if (id === "booking_rental") return "bookingRental";
   if (id === "voice") return "voice";
   if (id === "addons") return "addons";
   return null;

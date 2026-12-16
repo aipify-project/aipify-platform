@@ -24,6 +24,7 @@ export type CustomerCatalogLabels = {
   all: string;
   kompis: string;
   salesGrowth: string;
+  bookingRental: string;
   voice: string;
   addons: string;
   otherCategory: string;
@@ -41,10 +42,17 @@ export type CustomerCatalogLabels = {
   designPackTitle: string;
   designPackDescription: string;
   designPackBenefits: string[];
+  aipifyBookingTitle: string;
+  aipifyBookingDescription: string;
+  aipifyBookingBenefits: string[];
+  aipifyRentalTitle: string;
+  aipifyRentalDescription: string;
+  aipifyRentalBenefits: string[];
   oneTime: string;
   perWebsite: string;
   productInfo: string;
   seeDesignPack: string;
+  seePricesAndInfo: string;
   stateActive: string;
   stateLifetime: string;
   stateNotLicensed: string;
@@ -114,6 +122,7 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     all: pick("all"),
     kompis: pick("kompis"),
     salesGrowth: pick("salesGrowth"),
+    bookingRental: pick("bookingRental"),
     voice: pick("voice"),
     addons: pick("addons"),
     otherCategory: pick("otherCategory"),
@@ -146,10 +155,25 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
       pick("designPackBenefit2"),
       pick("designPackBenefit3"),
     ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyBookingTitle: pick("aipifyBookingTitle"),
+    aipifyBookingDescription: pick("aipifyBookingDescription"),
+    aipifyBookingBenefits: [
+      pick("aipifyBookingBenefit1"),
+      pick("aipifyBookingBenefit2"),
+      pick("aipifyBookingBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyRentalTitle: pick("aipifyRentalTitle"),
+    aipifyRentalDescription: pick("aipifyRentalDescription"),
+    aipifyRentalBenefits: [
+      pick("aipifyRentalBenefit1"),
+      pick("aipifyRentalBenefit2"),
+      pick("aipifyRentalBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
     oneTime: pick("oneTime"),
     perWebsite: pick("perWebsite"),
     productInfo: pick("productInfo"),
     seeDesignPack: pick("seeDesignPack"),
+    seePricesAndInfo: pick("seePricesAndInfo"),
     stateActive: pick("stateActive"),
     stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),
