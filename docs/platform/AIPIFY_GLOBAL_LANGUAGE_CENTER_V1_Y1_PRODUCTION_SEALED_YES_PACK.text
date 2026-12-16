@@ -39,6 +39,13 @@ RESULT / contract:
     → GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
     → AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION
 
+GitHub commit SHA: 71b602e77995bc73a62ee79061ae9358bcc06e17
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_SEALED_YES_PACK.text
+
 Staging peer pack (not this token):
   docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
 
