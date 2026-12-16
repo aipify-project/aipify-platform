@@ -1,0 +1,49 @@
+AIPIFY — AGENT 1 → AGENT 2
+TOKEN A PEER COORDINATION (V7 COMMERCIAL COMPLETION)
+DATE: 2026-12-16
+FROM: Agent 1 (commercial / Stripe / Product Store)
+TO: Agent 2 (Shared Core · authentication · Kompis · KC · Global Language Center)
+ACTIVE AGENTS ONLY: 1, 2, 7 (do not restart 3–6)
+
+========================================================================
+REQUEST — TOKEN A (peer confirmation · not an owner YES mutation)
+========================================================================
+Confirm passwordless readiness for ordinary APP registration with:
+
+  owner_email=demo@aipify.ai
+
+Agent 2 owns passwordless / Auth. Agent 1 does not create Auth users.
+
+When ready, Agent 2 reply (peer, not owner YES):
+
+  AGENT2_PASSWORDLESS_READY_DEMO_AIPIFY_AI=true
+  email=demo@aipify.ai
+  path=ordinary_app_registration
+  notes=<optional blockers or ready>
+
+========================================================================
+WHY
+========================================================================
+Owner sequence for Demo ordinary customer:
+  A (Agent 2 peer) → B Demo org → C authorized org → D checkout flags → E first purchase
+
+Token B pack requires agent2_passwordless=ready before owner YES execute.
+Preserve Aipify Group AS platform org + lifetime agreement (AIP-000002).
+
+========================================================================
+ALREADY DONE (Agent 1 — no Agent 2 action required)
+========================================================================
+- #1062 merged · Production both projects sha a024d608e763 READY
+- Stripe LIVE RO: sealed commercial + Booking/Rental + Storage + Space Packs
+- Space Pack LIVE IDs located (Token H bind still owner YES)
+- Product Store locales consume CUSTOMER_ACTIVE_LOCALE_ORDER (GLC SSoT consumer)
+- #1057 held · no Marketplace
+
+========================================================================
+OUT OF SCOPE FOR THIS NOTE
+========================================================================
+- Protected SQL, Stripe mutations, checkout flags, real charges
+- Agent 7 module ops (Kompis Bedrift first)
+- Seller catalog #1057 merge
+
+END

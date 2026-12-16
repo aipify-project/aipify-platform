@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Stripe LIVE read-only reconcile V2 — commercial (27) + Booking/Rental (24).
+ * Stripe LIVE read-only reconcile V2 —
+ * commercial (27) + Booking/Rental (24) + Storage (12) + Space Packs (4).
  * Loads STRIPE_SECRET_KEY from process env or gitignored .env.stripe.ro.local.
  * Never prints the secret. Never writes to Stripe.
  *
@@ -105,6 +106,52 @@ function parseBookingRental() {
   return rows;
 }
 
+function parseStorage() {
+  const src = readFileSync(join(root, "lib/app-commerce/stripe-live-storage-manifest-v2.ts"), "utf8");
+  const blocks = [...src.matchAll(/\{\s*manifestKey:\s*"([^"]+)"[\s\S]*?stripePriceId:\s*(null|"[^"]+")[\s\S]*?\}/g)];
+  const rows = [];
+  for (const b of blocks) {
+    const body = b[0];
+    const stripePriceId = b[2] === "null" ? null : b[2].slice(1, -1);
+    rows.push({
+      family: "storage",
+      manifestKey: b[1],
+      displayProduct: (body.match(/displayProduct:\s*"([^"]+)"/) || [])[1] || b[1],
+      capacityLabel: (body.match(/capacityLabel:\s*"([^"]+)"/) || [])[1] || "",
+      interval: (body.match(/interval:\s*"([^"]+)"/) || [])[1],
+      currency: "NOK",
+      unitAmountMinor: Number((body.match(/unitAmountMinor:\s*(\d+)/) || [])[1] || NaN),
+      stripeProductId: null,
+      stripePriceId,
+    });
+  }
+  return rows;
+}
+
+function parseSpacePacks() {
+  const src = readFileSync(join(root, "lib/app-commerce/stripe-live-space-pack-manifest-v2.ts"), "utf8");
+  const blocks = [...src.matchAll(/\{\s*manifestKey:\s*"([^"]+)"[\s\S]*?stripePriceId:\s*"([^"]+)"[\s\S]*?\}/g)];
+  const rows = [];
+  for (const b of blocks) {
+    const body = b[0];
+    rows.push({
+      family: "space_pack",
+      manifestKey: b[1],
+      displayProduct: (body.match(/displayProduct:\s*"([^"]+)"/) || [])[1] || b[1],
+      capacityLabel: (body.match(/capacityLabel:\s*"([^"]+)"/) || [])[1] || "",
+      interval: (body.match(/interval:\s*"([^"]+)"/) || [])[1],
+      currency: "NOK",
+      unitAmountMinor: Number((body.match(/unitAmountMinor:\s*(\d+)/) || [])[1] || NaN),
+      stripeProductId: (() => {
+        const m = body.match(/stripeProductId:\s*"([^"]+)"/);
+        return m ? m[1] : null;
+      })(),
+      stripePriceId: b[2],
+    });
+  }
+  return rows;
+}
+
 async function retrievePrice(secret, priceId) {
   const res = await fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(priceId)}`, {
     headers: {
@@ -187,7 +234,9 @@ async function main() {
 
   const commercial = parseCommercialManifest();
   const bookingRental = parseBookingRental();
-  const all = [...commercial, ...bookingRental];
+  const storage = parseStorage();
+  const spacePacks = parseSpacePacks();
+  const all = [...commercial, ...bookingRental, ...storage, ...spacePacks];
   const overlaps = findOverlaps(all);
 
   const report = {
@@ -200,6 +249,10 @@ async function main() {
     commercialParsed: commercial.length,
     expectedBookingRental: 24,
     bookingRentalParsed: bookingRental.length,
+    expectedStorage: 12,
+    storageParsed: storage.length,
+    expectedSpacePack: 4,
+    spacePackParsed: spacePacks.length,
     expectedTotalUniquePrices: null,
     overlaps,
     stripeWrites: false,
@@ -300,19 +353,19 @@ async function main() {
           : "PASS";
   lines.push(`VERDICT=${verdict}`);
   lines.push(
-    `VERDICT_NOTE=${report.summary.blocked ? report.summary.blockReason : `${report.summary.pass} LIVE retrieves PASS; ${report.summary.missingId ? `${report.summary.missingId} missing declared price_id` : "all declared IDs verified"}. Booking/Rental ${report.bookingRentalParsed}/${report.expectedBookingRental} in bind scope. stripeWrites=false`}`,
+    `VERDICT_NOTE=${report.summary.blocked ? report.summary.blockReason : `${report.summary.pass} LIVE retrieves PASS; ${report.summary.missingId ? `${report.summary.missingId} missing declared price_id` : "all declared IDs verified"}. commercial+booking/rental+storage+space_pack. stripeWrites=false`}`,
   );
   lines.push(
-    "MANIFEST_SOURCE=V6_embedded_Agent5_E2E_V4+STRIPE_LIVE_OWNER_MANIFEST_V1+stripe-live-booking-rental-manifest-v1",
+    "MANIFEST_SOURCE=owner_v1+booking_rental_v1+storage_v2+space_pack_v2",
   );
   lines.push(
-    `OVERLAP_MATRIX=${report.commercialParsed + report.bookingRentalParsed}_rows_${report.expectedTotalUniquePrices}_unique_price_ids_${report.overlaps.length}_id_overlaps`,
+    `OVERLAP_MATRIX=${all.length}_rows_${report.expectedTotalUniquePrices}_unique_price_ids_${report.overlaps.length}_id_overlaps`,
   );
   lines.push(`generatedAt=${report.generatedAt}`);
   lines.push(`secretPresent=${report.secretPresent} secretLiveFormatOk=${report.secretLiveFormatOk}`);
   lines.push(`blocked=${report.summary.blocked} blockReason=${report.summary.blockReason || "none"}`);
   lines.push(
-    `commercial=${report.commercialParsed}/${report.expectedCommercial} bookingRental=${report.bookingRentalParsed}/${report.expectedBookingRental}`,
+    `commercial=${report.commercialParsed}/${report.expectedCommercial} bookingRental=${report.bookingRentalParsed}/${report.expectedBookingRental} storage=${report.storageParsed}/${report.expectedStorage} spacePack=${report.spacePackParsed}/${report.expectedSpacePack}`,
   );
   lines.push(
     `uniquePriceIds=${report.expectedTotalUniquePrices} overlaps=${report.overlaps.length}`,
