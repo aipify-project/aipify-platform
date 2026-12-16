@@ -180,6 +180,8 @@
     "orderTotal": "Totalt: {amount}",
     "stateAvailable": "Tilgjengelig",
     "statePaused": "Pauset lisens",
-    "stateExpired": "Utløpt lisens"
+    "stateExpired": "Utløpt lisens",
+    "backToSellerProducts": "Tilbake til produkter du kan selge",
+    "sellerPricingNote": "Priser vises for salg. Kundekjøp er ikke tilgjengelig i selgervisningen."
   }
 }

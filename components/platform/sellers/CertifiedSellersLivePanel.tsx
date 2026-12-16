@@ -1009,6 +1009,41 @@ function ProductCenterWorkspace({
     router.replace(qs ? `?${qs}` : "?", { scroll: false });
   }
 
+  const productActionLabels = {
+    menuAria: l.productActionsMenuAria,
+    edit: l.productCenterEditProduct,
+    commission: l.productActionCommission,
+    stats: l.productActionStats,
+    preview: l.productActionPreview,
+    moveUp: l.productActionMoveUp,
+    moveDown: l.productActionMoveDown,
+    pause: l.productActionPause,
+    activate: l.productActionActivate,
+    archive: l.productActionArchive,
+    delete: l.productActionDelete,
+    moveUnavailable: l.productActionMoveUnavailable,
+    destructiveUnavailable: l.productActionDestructiveUnavailable,
+    channelUnavailable: l.productActionChannelUnavailable,
+  };
+
+  async function onProductAction(productKey: string, action: "pause" | "activate" | string) {
+    if (action !== "pause" && action !== "activate") return;
+    try {
+      const res = await fetch("/api/platform/sellers/products/channels", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product_key: productKey,
+          publish_sale: action === "activate",
+        }),
+      });
+      if (res.ok) onReload();
+    } catch {
+      // Fail closed — leave row unchanged; menu already used permanent channel API.
+    }
+  }
+
   return (
     <>
       <div className="flex flex-wrap gap-2" role="tablist" aria-label={l.productCenterNavLabel ?? "Product center"}>
@@ -1052,6 +1087,9 @@ function ProductCenterWorkspace({
           onEditProduct={(productKey) => {
             router.push(`/platform/sellers/products/${encodeURIComponent(productKey)}`);
           }}
+          actionLabels={productActionLabels}
+          canToggleSaleChannel
+          onProductAction={onProductAction}
           labels={{
             colImage: l.registerColImage,
             colName: l.registerColName,

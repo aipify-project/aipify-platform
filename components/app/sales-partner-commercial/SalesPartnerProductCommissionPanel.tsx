@@ -7,6 +7,11 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
 import { CommissionSplitPreview } from "@/components/app/sales-partner-commercial/CommissionSplitPreview";
+import { ProductAdminActionsMenu } from "@/components/shared/product-admin/ProductAdminActionsMenu";
+import {
+  buildProductAdminActionItems,
+  merchantProductAdminHrefs,
+} from "@/lib/product-catalog/product-admin-actions";
 import {
   PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
   defaultProductCommissionDraft,
@@ -170,10 +175,42 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                 <th className="px-3 py-2 font-medium">{labels.productCommissionColTrigger}</th>
                 <th className="px-3 py-2 font-medium">{labels.productCommissionColMapping}</th>
                 <th className="px-3 py-2 font-medium">{labels.productCommissionColStatus}</th>
+                <th className="px-3 py-2 text-right font-medium">{labels.productCommissionColActions}</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {rows.map((row) => {
+                const productKey =
+                  row.draft.externalProductId?.trim() || row.id;
+                const salePublished = row.draft.publicationStatus === "published";
+                const actionLabels = {
+                  menuAria: labels.productActionsMenuAria,
+                  edit: labels.productActionEdit,
+                  commission: labels.productActionCommission,
+                  stats: labels.productActionStats,
+                  preview: labels.productActionPreview,
+                  moveUp: labels.productActionMoveUp,
+                  moveDown: labels.productActionMoveDown,
+                  pause: labels.productActionPause,
+                  activate: labels.productActionActivate,
+                  archive: labels.productActionArchive,
+                  delete: labels.productActionDelete,
+                  moveUnavailable: labels.productActionMoveUnavailable,
+                  destructiveUnavailable: labels.productActionDestructiveUnavailable,
+                  channelUnavailable: labels.productActionChannelUnavailable,
+                };
+                const items = buildProductAdminActionItems(actionLabels, {
+                  productKey,
+                  salePublished,
+                  canReorder: false,
+                  canToggleSaleChannel: false,
+                  hrefs: merchantProductAdminHrefs(productKey),
+                }).map((item) =>
+                  item.id === "edit" || item.id === "commission"
+                    ? { ...item, href: undefined }
+                    : item,
+                );
+                return (
                 <tr key={row.id} className="border-b last:border-0">
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
@@ -202,8 +239,21 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                   </td>
                   <td className="px-3 py-2">{row.mappingStatus}</td>
                   <td className="px-3 py-2">{row.draft.publicationStatus}</td>
+                  <td className="px-3 py-2 text-right">
+                    <ProductAdminActionsMenu
+                      labels={actionLabels}
+                      items={items}
+                      onAction={(action) => {
+                        if (action === "commission" || action === "edit") {
+                          setDraft(row.draft);
+                          setEditing(true);
+                        }
+                      }}
+                    />
+                  </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

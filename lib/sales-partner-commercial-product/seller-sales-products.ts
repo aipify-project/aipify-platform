@@ -14,6 +14,8 @@ export type SellerCommissionDisplayStatus = "missing" | "zero" | "configured";
 
 export type SellerSalesProductRow = {
   productId: string;
+  /** Canonical product_key (family) for grouping and detail deep-links. */
+  productKey: string;
   name: string;
   thumbnailUrl: string | null;
   /** Null when Core has no reference price — never invent or dash-placeholder. */
@@ -29,6 +31,31 @@ export type SellerSalesProductRow = {
   productLinkPath: string;
   canPromote: boolean;
 };
+
+/** Stable family order for seller compact catalog headings. */
+export const SELLER_CATALOG_FAMILY_ORDER: readonly string[] = [
+  "kompis_web",
+  "website_kompis",
+  "kompis_bedrift",
+  "sales_partner",
+  "sales_partner_commercial",
+  "design_pack",
+  "aipify_design_pack",
+  "aipify_booking",
+  "aipify_rental",
+  "aipify_storage",
+  "faq_space_pack",
+  "product_space_pack",
+  "kompis_web_extra_domain",
+  "extra_domain",
+  "kompis_bedrift_extra_employee",
+  "extra_employee",
+] as const;
+
+export function sellerCatalogFamilySortKey(productKey: string): number {
+  const idx = SELLER_CATALOG_FAMILY_ORDER.indexOf(productKey);
+  return idx >= 0 ? idx : 900 + productKey.charCodeAt(0);
+}
 
 function parseBillingInterval(productId: string): "month" | "year" | "one_time" | null {
   const parts = productId.split("::");
@@ -131,6 +158,7 @@ export function buildSellerSalesProductsModel(input: {
     }
     return {
       productId: p.id,
+      productKey,
       name: p.draft.productName,
       thumbnailUrl: p.draft.imageUrl,
       referencePriceLabel: ref,
@@ -143,6 +171,13 @@ export function buildSellerSalesProductsModel(input: {
       // Core-issued code + certification/publication + public destination — never invent codes.
       canPromote: Boolean(productLinkPath),
     };
+  });
+
+  rows.sort((a, b) => {
+    const fa = sellerCatalogFamilySortKey(a.productKey);
+    const fb = sellerCatalogFamilySortKey(b.productKey);
+    if (fa !== fb) return fa - fb;
+    return a.name.localeCompare(b.name);
   });
 
   return {

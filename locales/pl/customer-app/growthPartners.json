@@ -885,21 +885,22 @@
       "sectionExample": "Ilustracyjne wyliczenie",
       "imagePlaceholder": "Obraz",
       "advancedMapping": "Zaawansowane — mapowanie sklepu",
-      "advancedMappingHint": "Techniczne identyfikatory sklepu są tutaj. Mapowanie nadal jest wymagane do zweryfikowanej atrybucji."
+      "advancedMappingHint": "Techniczne identyfikatory sklepu są tutaj. Mapowanie nadal jest wymagane do zweryfikowanej atrybucji.",
+      "colActions": "Akcje"
     },
     "sellerProducts": {
-      "title": "Moje produkty sprzedażowe",
-      "subtitle": "Your personal referral link and products you can promote for this company program.",
+      "title": "Produkty, które możesz sprzedawać",
+      "subtitle": "Znajdź właściwy produkt dla klienta, zobacz prowizję i udostępnij osobisty link sprzedażowy.",
       "generalLink": "Personal referral link",
       "copy": "Copy link",
       "promote": "Promote",
       "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
       "empty": "No published products are available to promote yet.",
       "inactive": "Seller access is not active for this program.",
-      "colName": "Nazwa",
-      "colPrice": "Cena",
-      "colCommission": "Prowizja",
-      "colLink": "Link",
+      "colName": "Produkt",
+      "colPrice": "Cena dla klienta",
+      "colCommission": "Twoja prowizja",
+      "colLink": "Osobisty link sprzedażowy",
       "linkUnavailable": "Wymagana jest certyfikacja lub publikacja, zanim będzie dostępny link do sprzedaży.",
       "valueUnavailable": "Nie skonfigurowano",
       "viewLabel": "Widok produktów",
@@ -908,11 +909,14 @@
       "openDetails": "Otwórz szczegóły",
       "copied": "Skopiowano",
       "sellerBadge": "Sprzedawca",
-      "kompisHint": "Zapytaj Kompis o pomoc, jeśli nie wiesz, który produkt promować.",
+      "kompisHint": "Poproś Buddy o pomoc, jeśli nie masz pewności, który produkt pasuje do klienta.",
       "commissionZero": "0 (skonfigurowane — brak prowizji dla tego wariantu)",
       "intervalLabel": "Okres rozliczeniowy",
       "intervalMonth": "Miesiąc",
-      "intervalYear": "Rocznie"
+      "intervalYear": "Rocznie",
+      "commissionDataUnavailable": "Dane prowizji są obecnie niedostępne",
+      "oneTime": "Jednorazowo",
+      "academyHint": "Potrzebujesz certyfikacji? Otwórz Academy, aby zobaczyć wymagania i kursy."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner jest tymczasowo niedostępny",
@@ -1172,6 +1176,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Akcje produktu",
+      "edit": "Edytuj",
+      "commission": "Prowizja",
+      "stats": "Statystyki sprzedaży",
+      "preview": "Podgląd",
+      "moveUp": "Przenieś w górę",
+      "moveDown": "Przenieś w dół",
+      "pause": "Wstrzymaj",
+      "activate": "Aktywuj",
+      "archive": "Archiwizuj",
+      "delete": "Usuń",
+      "moveUnavailable": "Sortowanie nie jest jeszcze dostępne dla tej listy.",
+      "destructiveUnavailable": "Archiwizacja lub usunięcie wymaga nieużywanego szkicu i wsparcia serwera.",
+      "channelUnavailable": "Aktualizacja kanału jest teraz niedostępna."
     }
   }
 }

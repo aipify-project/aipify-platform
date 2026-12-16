@@ -180,6 +180,8 @@
     "orderTotal": "Total: {amount}",
     "stateAvailable": "Disponible",
     "statePaused": "Licencia en pausa",
-    "stateExpired": "Licencia caducada"
+    "stateExpired": "Licencia caducada",
+    "backToSellerProducts": "Volver a productos que puedes vender",
+    "sellerPricingNote": "Los precios se muestran para la venta. La compra del cliente no está disponible en la vista de vendedor."
   }
 }

@@ -9348,7 +9348,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Brak"
+      "productCenterChannelsNone": "Brak",
+      "productActionsMenuAria": "Akcje produktu",
+      "productActionCommission": "Prowizja",
+      "productActionStats": "Statystyki sprzedaży",
+      "productActionPreview": "Podgląd",
+      "productActionMoveUp": "Przenieś w górę",
+      "productActionMoveDown": "Przenieś w dół",
+      "productActionPause": "Wstrzymaj",
+      "productActionActivate": "Aktywuj",
+      "productActionArchive": "Archiwizuj",
+      "productActionDelete": "Usuń",
+      "productActionMoveUnavailable": "Sortowanie nie jest jeszcze dostępne dla tej listy.",
+      "productActionDestructiveUnavailable": "Archiwizacja lub usunięcie wymaga nieużywanego szkicu i wsparcia serwera.",
+      "productActionChannelUnavailable": "Aktualizacja kanału jest teraz niedostępna."
     },
     "drawer": {
       "title": "Szczegóły wniosku",

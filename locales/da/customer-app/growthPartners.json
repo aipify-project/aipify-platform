@@ -1389,21 +1389,22 @@
       "sectionExample": "Illustrativ beregning",
       "imagePlaceholder": "Billede",
       "advancedMapping": "Avanceret — butiksmapping",
-      "advancedMappingHint": "Tekniske butiks-id'er ligger her. Mapping kræves stadig for verificeret attribution."
+      "advancedMappingHint": "Tekniske butiks-id'er ligger her. Mapping kræves stadig for verificeret attribution.",
+      "colActions": "Handlinger"
     },
     "sellerProducts": {
-      "title": "Mine salgsprodukter",
-      "subtitle": "Your personal referral link and products you can promote for this company program.",
+      "title": "Produkter du kan sælge",
+      "subtitle": "Find det rigtige produkt til kunden, se din provision og del dit personlige salgslink.",
       "generalLink": "Personal referral link",
       "copy": "Copy link",
       "promote": "Promote",
       "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
       "empty": "No published products are available to promote yet.",
       "inactive": "Seller access is not active for this program.",
-      "colName": "Navn",
-      "colPrice": "Pris",
-      "colCommission": "Provision",
-      "colLink": "Link",
+      "colName": "Produkt",
+      "colPrice": "Kundepris",
+      "colCommission": "Din provision",
+      "colLink": "Personligt salgslink",
       "linkUnavailable": "Certificering eller offentliggørelse kræves, før et salgbart link er tilgængeligt.",
       "valueUnavailable": "Ikke konfigureret",
       "viewLabel": "Produktvisning",
@@ -1412,11 +1413,14 @@
       "openDetails": "Åbn detaljer",
       "copied": "Kopieret",
       "sellerBadge": "Sælger",
-      "kompisHint": "Spørg Kompis om hjælp, hvis du er usikker på, hvilket produkt du skal sælge.",
+      "kompisHint": "Få hjælp af Kompis, hvis du er usikker på hvilket produkt der passer kunden.",
       "commissionZero": "0 (konfigureret — ingen provision på denne variant)",
       "intervalLabel": "Faktureringsperiode",
       "intervalMonth": "Måned",
-      "intervalYear": "Årlig"
+      "intervalYear": "Årlig",
+      "commissionDataUnavailable": "Provisionsdata er ikke tilgængelig lige nu",
+      "oneTime": "Engangskøb",
+      "academyHint": "Har du brug for certificering? Åbn Academy for krav og kurser."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner er midlertidigt utilgængelig",
@@ -1676,6 +1680,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Produkthandlinger",
+      "edit": "Rediger",
+      "commission": "Provision",
+      "stats": "Salgsstatistik",
+      "preview": "Forhåndsvis",
+      "moveUp": "Flyt op",
+      "moveDown": "Flyt ned",
+      "pause": "Sæt på pause",
+      "activate": "Aktivér",
+      "archive": "Arkivér",
+      "delete": "Slet",
+      "moveUnavailable": "Sortering er endnu ikke tilgængelig for denne liste.",
+      "destructiveUnavailable": "Arkivering eller sletning kræver et ubrugt udkast og serverstøtte.",
+      "channelUnavailable": "Kanalopdatering er ikke tilgængelig lige nu."
     }
   }
 }
