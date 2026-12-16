@@ -38,6 +38,7 @@ import {
   type CustomerProductTruthRow,
   type ProductTruthStatus,
 } from "@/lib/platform-portal/customer-product-truth";
+import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import { PlatformPortalAppKompisDeliveryPanel } from "@/components/platform/platform-portal/PlatformPortalAppKompisDeliveryPanel";
 import { CustomerWebsiteRuntimeDeliveryPanel } from "@/components/platform/platform-portal/CustomerWebsiteRuntimeDeliveryPanel";
 import type { CustomerWebsiteRuntimeLabels } from "@/lib/customer-website-runtime/labels";
@@ -179,17 +180,20 @@ function productTruthTitle(
   row: CustomerProductTruthRow,
   labels: PlatformPortalCustomerDetailLabels,
 ): string {
+  if (row.title?.trim()) return row.title.trim();
   switch (row.productKey) {
     case "app_license":
       return labels.truthProductApp;
     case "website_kompis":
+    case "kompis_web":
       return labels.truthProductWebsiteKompis;
     case "kompis_bedrift":
       return labels.truthProductBedrift;
     case "sales_partner":
+    case "sales_partner_commercial":
       return labels.truthProductSalesPartner;
     default:
-      return labels.notAvailable;
+      return row.productKey.replace(/_/g, " ");
   }
 }
 
@@ -202,13 +206,52 @@ function ProductTruthLayersCard({
   detail: PlatformPortalCustomerDetail;
   websiteKompis: PlatformPortalWebsiteKompisStatus | null;
 }) {
-  const bundle = buildCustomerProductTruthBundle({ detail, websiteKompis });
-  const rows = [
-    bundle.appLicense,
-    bundle.websiteKompis,
-    bundle.kompisBedrift,
-    bundle.salesPartner,
-  ];
+  const [bedriftStatus, setBedriftStatus] =
+    useState<import("@/lib/platform-portal/kompis-bedrift-activation").PlatformPortalKompisBedriftStatus | null>(
+      null,
+    );
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadBedrift() {
+      try {
+        const response = await fetch(
+          `/api/platform-portal/customers/${detail.customer.id}/kompis-bedrift`,
+          { cache: "no-store" },
+        );
+        if (!response.ok) return;
+        const body = (await response.json()) as import("@/lib/platform-portal/kompis-bedrift-activation").PlatformPortalKompisBedriftStatus;
+        if (!cancelled && body?.customerId) setBedriftStatus(body);
+      } catch {
+        /* keep prior / null — never invent licensed */
+      }
+    }
+    void loadBedrift();
+    const onLicenseChanged = () => {
+      void loadBedrift();
+    };
+    window.addEventListener("aipify:platform-customer-license-changed", onLicenseChanged);
+    return () => {
+      cancelled = true;
+      window.removeEventListener(
+        "aipify:platform-customer-license-changed",
+        onLicenseChanged,
+      );
+    };
+  }, [detail.customer.id]);
+
+  const registryProducts = CANONICAL_PRODUCT_REGISTRY.map((p) => ({
+    productKey: p.productKey,
+    title: p.copy.en?.title ?? p.productKey,
+    moduleKey: p.moduleKey,
+  }));
+  const bundle = buildCustomerProductTruthBundle({
+    detail,
+    websiteKompis,
+    bedriftStatus,
+    registryProducts,
+  });
+  const rows = bundle.layers;
   const layerEntries: Array<{
     key: keyof NonNullable<CustomerProductTruthRow["layers"]>;
     label: string;
@@ -2310,6 +2353,11 @@ export function PlatformPortalCustomerDetailPanel({
               customerId={customerId}
               labels={commercialEntitlementLabels}
               locale={locale}
+              sites={data.domains.map((d) => ({
+                id: d.id,
+                hostname: d.hostname,
+                installId: d.installId,
+              }))}
             />
           ) : null}
           {activeTab === "technical" ? (

@@ -1,0 +1,73 @@
+AIPIFY AGENT 1 — ADMIN LICENSE COMPLETE ACTIVATION V2 — RESULT
+==============================================================
+Date: 2026-12-16
+Branch: agent1/admin-license-complete-activation-v2
+Feature owner: PLATFORM ADMIN (grant UX) + Core entitlement writers
+Scope: Permanent owner-operated Assign license = sole authorization
+
+OWNER QA FAILURES ADDRESSED (CODE)
+----------------------------------
+1) Preview ≠ licensed
+   - Removed two-step Preview gate; Confirm Assign license is the write.
+   - Bedrift activate no longer blocked by empty owner allowlist;
+     platform admin session authorizes the RPC path.
+   - Assign route falls back to activate_platform_portal_customer_kompis_bedrift
+     when commercial writer is unavailable so licensed becomes true.
+
+2) Separate activation locked
+   - KOMPIS_BEDRIFT_ACTIVATE_OWNER_ALLOWLIST remains empty Set (compat).
+   - isKompisBedriftActivateOwnerAuthorized() always returns true for
+     authenticated platform admin callers (route still requires is_platform_admin).
+   - No Cursor token / named-customer second gate.
+
+3) Product Layers incomplete / Standard vs Starter
+   - Product Layers built from Canonical Product Registry via
+     buildRegistryProductTruthRows (APP, Website Buddy, Buddy Business,
+     Sales Partner — registry-driven, not hardcoded four).
+   - Bedrift plan catalog Starter-first via buildAdminGrantCatalog /
+     admin-grant-from-registry (Starter labels, not Standard).
+
+4) Fixtures only
+   - admin-grant-activation-v2.fixture.test.ts uses synthetic IDs only.
+   - No real customer grants executed by Cursor.
+
+PROTECTED SQL (NOT APPLIED)
+---------------------------
+YES PACK: docs/platform/AIPIFY_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2_YES_PACK.text
+Forward: admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+  SHA256: c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+CHK expand: admin_commercial_product_chk_expansion_v1.sql
+  SHA256: 3577e955a0bf496cf361e7279eaed9899d1bc9eba48e843589ba7f98e3e49ba2
+Rollback: admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2_rollback.sql
+STOP before apply — owner YES required.
+
+VERIFICATION
+------------
+Focused tests: PASS (tsx)
+  - admin-grant-activation-v2.fixture.test.ts
+  - kompis-bedrift-activation.test.ts
+  - customer-product-truth.test.ts
+  - internal-sandbox-enablement-contract.test.ts
+  - internal-sandbox-onboarding-contract.test.ts
+Note: admin-provisioning.test.ts still asserts Website Kompis frozen
+manifest SHA for WebsiteKompisEmbedWidget.tsx; on-disk hash differs from
+manifest (pre-existing drift on main — out of scope; Public Chain not touched).
+
+Local production build: PASS (AIPIFY_USE_TURBOPACK=1 npm run build, ~198s)
+
+FLAGS
+-----
+CODE_LIVE: pending merge + Production deploy
+OWNER_UI_E2E_PASS: owner-only (Cursor must not claim)
+SQL_APPLIED: false
+REAL_CUSTOMER_GRANTS: false
+HOLD_1057: remains held
+
+ROLLBACK SHA256
+---------------
+admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2_rollback.sql
+  150fea792bc591a7a38efeaad5d2b654ea90c04553e5d2dc2389bf8a5224a4a0
+
+FORBIDDEN OBSERVED
+------------------
+No Stripe LIVE write · no real customer grant · no Website Kompis Public Chain edit

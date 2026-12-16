@@ -23,8 +23,8 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     defaultSaleEligible: true,
     moduleKey: "website_kompis",
     openHref: FOUNDATION_NAV_BINDINGS.kompisWebDashboard,
-    logoSrc: "/brand/kompis-web-product-visual.png",
-    heroImagePath: "/brand/kompis-web-product-visual.png",
+    logoSrc: "/brand/kompis-web-product-visual.svg",
+    heroImagePath: "/brand/kompis-web-product-visual.svg",
     accent: "violet",
     letter: "W",
     copy: {
@@ -73,8 +73,8 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     defaultSaleEligible: true,
     moduleKey: "kompis_bedrift",
     openHref: FOUNDATION_NAV_BINDINGS.kompisBedriftDashboard,
-    logoSrc: "/brand/kompis-bedrift-product-visual.png",
-    heroImagePath: "/brand/kompis-bedrift-product-visual.png",
+    logoSrc: "/brand/kompis-bedrift-product-visual.svg",
+    heroImagePath: "/brand/kompis-bedrift-product-visual.svg",
     accent: "indigo",
     letter: "B",
     copy: {
@@ -123,8 +123,8 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     defaultSaleEligible: false,
     moduleKey: "sales_partner_commercial",
     openHref: "/app/store/sales-partner",
-    logoSrc: "/brand/sales-partner-product-visual.png",
-    heroImagePath: "/brand/sales-partner-product-visual.png",
+    logoSrc: "/brand/sales-partner-product-visual.svg",
+    heroImagePath: "/brand/sales-partner-product-visual.svg",
     accent: "emerald",
     letter: "P",
     copy: {
@@ -178,8 +178,8 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     defaultSaleEligible: true,
     moduleKey: "kompis_design_studio",
     openHref: "/app/website-kompis/design-studio",
-    logoSrc: "/brand/design-pack-product-visual.png",
-    heroImagePath: "/brand/design-pack-product-visual.png",
+    logoSrc: "/brand/design-pack-product-visual.svg",
+    heroImagePath: "/brand/design-pack-product-visual.svg",
     accent: "violet",
     letter: "D",
     copy: {

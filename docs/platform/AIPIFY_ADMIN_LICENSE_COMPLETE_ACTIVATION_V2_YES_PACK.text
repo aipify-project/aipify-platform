@@ -1,0 +1,59 @@
+AIPIFY ADMIN LICENSE COMPLETE ACTIVATION V2 — PROTECTED SQL YES PACK
+====================================================================
+Status: READY FOR OWNER YES — DO NOT APPLY WITHOUT EXPLICIT OWNER YES
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Agent: Agent 1
+Date: 2026-12-16
+
+PURPOSE
+-------
+Ensure secure commercial entitlement writer supports Platform Admin
+Assign license with:
+  - licensed = true on tenant_modules (or equivalent entitlement register)
+  - capacity / seats written when provided
+  - expires_at written when provided
+  - audit + idempotency preserved
+  - fail-closed for unauthorized / invalid payloads
+
+This pack does NOT authorize real customer grants by Cursor.
+This pack does NOT apply SQL until owner YES names these exact files.
+
+CANDIDATE FILES (SHA256)
+------------------------
+1) docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+   SHA256: c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+
+2) docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+   SHA256: 3577e955a0bf496cf361e7279eaed9899d1bc9eba48e843589ba7f98e3e49ba2
+   (apply only if product_key CHECK still blocks registry keys)
+
+3) ROLLBACK / RECOVERY
+   docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2_rollback.sql
+   SHA256: 150fea792bc591a7a38efeaad5d2b654ea90c04553e5d2dc2389bf8a5224a4a0
+
+APPLY ORDER (AFTER OWNER YES ONLY)
+----------------------------------
+1. admin_commercial_product_chk_expansion_v1.sql (if CHECK blocks)
+2. admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+3. Verify writer exists; do not seed real customer entitlements
+
+FORBIDDEN WITHOUT SEPARATE YES
+------------------------------
+- Real customer grant writes
+- Stripe LIVE mutations
+- Auth / MFA / DNS / env secret rotation
+- Website Kompis Public Chain edits
+
+OWNER YES MUST NAME
+-------------------
+Exact candidate file paths + SHA256 values above + this YES PACK + RESULT.
+
+GITHUB ARTIFACTS (committed)
+----------------------------
+Commit: a286c9ea1d914e5cb646ff5968a59eedab1366f4
+YES PACK: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/AIPIFY_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2_YES_PACK.text
+RESULT: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/AIPIFY_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2_RESULT.text
+Forward SQL: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+CHK SQL: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2_rollback.sql
+PR: https://github.com/aipify-project/aipify-platform/pull/1067

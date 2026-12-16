@@ -19,6 +19,11 @@ import {
   CANONICAL_PRODUCT_REGISTRY,
   getCanonicalProduct,
 } from "@/lib/product-catalog/registry";
+import {
+  mergeAdminGrantDependencies,
+  resolveAdminGrantProductPolicy,
+  resolveCanonicalProductVisualPath,
+} from "@/lib/product-catalog/admin-grant-policy";
 import type {
   CanonicalProductDefinition,
   ProductCatalogLocaleCode,
@@ -96,15 +101,10 @@ export type AdminGrantCatalog = {
   grantableCount: number;
 };
 
-/**
- * Core `admin_commercial_product_entitlements.product_chk` keys accepted in Production today.
- * This documents Core writer surface — not a UI product list.
- */
-export const CORE_ADMIN_PRODUCT_ENTITLEMENT_KEYS = [
-  "kompis_web",
-  "website_kompis",
-  "kompis_bedrift",
-] as const;
+/** @deprecated Prefer CORE_ADMIN_COMMERCIAL_ENTITLEMENT_PRODUCT_KEYS from admin-grant-policy. */
+export {
+  CORE_ADMIN_COMMERCIAL_ENTITLEMENT_PRODUCT_KEYS as CORE_ADMIN_PRODUCT_ENTITLEMENT_KEYS,
+} from "@/lib/product-catalog/admin-grant-policy";
 
 const FAMILY_BY_PRODUCT: Partial<Record<string, CommerceProductFamily>> = {
   kompis_web: "kompis_web",
@@ -118,7 +118,7 @@ const FAMILY_BY_PRODUCT: Partial<Record<string, CommerceProductFamily>> = {
 
 /**
  * Resolve administrative grant eligibility for one registry product.
- * Checkout / sale publication is intentionally ignored.
+ * Checkout / sale publication is intentionally ignored — shared Core policy only.
  */
 export function resolveAdminGrantEligibility(input: {
   productKey: string;
@@ -127,84 +127,54 @@ export function resolveAdminGrantEligibility(input: {
   category: UnifiedCatalogProduct["category"] | CanonicalProductDefinition["category"];
 }): AdminGrantEligibility {
   const key = input.productKey.trim().toLowerCase();
-  const deps = input.dependsOnProductKeys.map((d) => d.toLowerCase());
+  const policy = resolveAdminGrantProductPolicy(key);
+  const deps = mergeAdminGrantDependencies({
+    productKey: key,
+    coreDependsOnProductKeys: input.dependsOnProductKeys,
+  });
 
-  if (key === "aipify_voice") {
+  if (policy.status === "not_applicable") {
     return {
       status: "not_applicable",
-      plane: "unspecified",
+      plane: policy.plane,
       rpc: null,
       dependsOnProductKeys: deps,
-      scope: "organization",
-      reasonCode: "voice_not_admin_grantable",
+      scope: policy.scope,
+      reasonCode: policy.reasonCode,
     };
   }
 
-  if (key === "design_pack") {
+  if (policy.status === "site_scoped") {
     return {
       status: "site_scoped",
-      plane: "site_scoped_design_pack",
-      rpc: "admin_provision_design_pack_site_entitlement",
-      dependsOnProductKeys: deps.length > 0 ? deps : ["kompis_web"],
-      scope: "installation",
-      reasonCode: "design_pack_site_scope_required",
+      plane: policy.plane,
+      rpc: policy.rpc,
+      dependsOnProductKeys: deps,
+      scope: policy.scope,
+      reasonCode: policy.reasonCode,
     };
   }
 
-  if (key === "sales_partner_commercial") {
+  // Grantable products still surface dependency keys for UI / server validation.
+  // Missing underlying license is enforced at execute time — not a local UI allowlist.
+  if (deps.length > 0 && policy.scope === "quantity_addon") {
     return {
       status: "grantable",
-      plane: "sales_partner_program_licenses",
-      rpc: "admin_provision_commercial_entitlement",
+      plane: policy.plane,
+      rpc: policy.rpc,
       dependsOnProductKeys: deps,
-      scope: "organization",
+      scope: policy.scope,
       reasonCode: null,
-    };
-  }
-
-  if (key === "kompis_web_extra_domain") {
-    return {
-      status: "grantable",
-      plane: "organization_domain_license_pool",
-      rpc: "admin_provision_commercial_entitlement",
-      dependsOnProductKeys: deps.length > 0 ? deps : ["kompis_web"],
-      scope: "quantity_addon",
-      reasonCode: null,
-    };
-  }
-
-  if (
-    (CORE_ADMIN_PRODUCT_ENTITLEMENT_KEYS as readonly string[]).includes(key)
-  ) {
-    return {
-      status: "grantable",
-      plane: "tenant_modules_or_product_access",
-      rpc: "admin_provision_commercial_entitlement",
-      dependsOnProductKeys: deps,
-      scope: "organization",
-      reasonCode: null,
-    };
-  }
-
-  // Registry product present but Core admin writer product_chk / plane not extended yet.
-  if (deps.length > 0) {
-    return {
-      status: "dependency_required",
-      plane: "unspecified",
-      rpc: null,
-      dependsOnProductKeys: deps,
-      scope: "organization",
-      reasonCode: "dependency_and_core_extension",
     };
   }
 
   return {
-    status: "core_extension_required",
-    plane: "unspecified",
-    rpc: null,
+    status: "grantable",
+    plane: policy.plane,
+    rpc: policy.rpc,
     dependsOnProductKeys: deps,
-    scope: "organization",
-    reasonCode: "core_admin_product_chk_extension_required",
+    scope: policy.scope,
+    reasonCode: null,
   };
 }
 
@@ -242,9 +212,42 @@ function capacityUnitForProduct(productKey: string, variantUnit: string | null):
   }
 }
 
+function humanizePlanTierFromKnowledge(
+  family: CommerceProductFamily,
+  locale: string,
+  unit: string,
+): AdminGrantPlanOption[] {
+  const knowledge = getCommercialProductKnowledge(family, locale);
+  const byTier = new Map<string, AdminGrantPlanOption>();
+  for (const plan of knowledge.plans) {
+    const tier =
+      plan.manifestKey
+        .replace(/^buddy_(web|business)_/, "")
+        .replace(/^sales_partner_/, "")
+        .replace(/_(month|year|one_time)$/, "") || plan.manifestKey;
+    if (byTier.has(tier)) continue;
+    const capacity = parseCapacityFromLabel(plan.capacityLabel);
+    // Prefer displayProduct tier ("Starter") — never a generic "Standard" for Buddy Business.
+    const label =
+      plan.displayProduct.replace(/^Buddy (Web|Business)\s*/i, "").trim() ||
+      tier.charAt(0).toUpperCase() + tier.slice(1);
+    byTier.set(tier, {
+      planKey: tier,
+      label,
+      capacity,
+      capacityUnit: unit,
+      capacityEditable: capacity == null,
+      customCapacity: /plus|custom|quote/i.test(tier),
+    });
+  }
+  return [...byTier.values()];
+}
+
 /**
- * Plan options from Core variants when present; otherwise sealed commercial knowledge /
- * Sales Partner level contracts. Never invents a generic "Standard" for every product.
+ * Plan options from sealed commercial knowledge / Sales Partner contracts when
+ * authoritative for the product. Core variants enrich Website Buddy answer quotas
+ * only — Buddy Business always uses Starter/Professional/Business/Enterprise
+ * (5 employees = Starter), never a generic "Standard".
  */
 export function resolveAdminGrantPlans(
   product: UnifiedCatalogProduct,
@@ -252,19 +255,6 @@ export function resolveAdminGrantPlans(
 ): AdminGrantPlanOption[] {
   const key = product.productKey;
   const unit = capacityUnitForProduct(key, null);
-
-  if (product.variants.length > 0) {
-    return product.variants
-      .filter((v) => v.active)
-      .map((v) => ({
-        planKey: v.variantKey || v.adminName,
-        label: v.customerLabel || v.adminName,
-        capacity: v.quotaValue,
-        capacityUnit: capacityUnitForProduct(key, v.quotaUnit),
-        capacityEditable: v.quotaValue == null,
-        customCapacity: v.quotaValue == null,
-      }));
-  }
 
   if (key === "sales_partner_commercial") {
     return Object.entries(SALES_PARTNER_COMMERCIAL_LEVEL_REQUIREMENTS).map(
@@ -277,6 +267,12 @@ export function resolveAdminGrantPlans(
         customCapacity: false,
       }),
     );
+  }
+
+  // Buddy Business — sealed commercial knowledge only (Starter for 5 employees).
+  if (key === "kompis_bedrift") {
+    const fromKnowledge = humanizePlanTierFromKnowledge("kompis_bedrift", locale, unit);
+    if (fromKnowledge.length > 0) return fromKnowledge;
   }
 
   if (key === "kompis_web_extra_domain" || key === "kompis_bedrift_extra_employee") {
@@ -292,28 +288,54 @@ export function resolveAdminGrantPlans(
     ];
   }
 
+  // Website Buddy — Core/planned variants use free/standard/pro ids (Standard is valid here).
+  if (product.variants.length > 0 && (key === "kompis_web" || key === "website_kompis")) {
+    return product.variants
+      .filter((v) => v.active)
+      .map((v) => {
+        const rawKey = (v.adminName || v.variantKey || "standard").replace(
+          /^kompis_web_/,
+          "",
+        );
+        const label =
+          rawKey.charAt(0).toUpperCase() + rawKey.slice(1).replace(/_/g, " ");
+        return {
+          planKey: rawKey,
+          label,
+          capacity: v.quotaValue,
+          capacityUnit: capacityUnitForProduct(key, v.quotaUnit),
+          capacityEditable: v.quotaValue == null,
+          customCapacity: v.quotaValue == null,
+        };
+      });
+  }
+
+  if (product.variants.length > 0) {
+    return product.variants
+      .filter((v) => v.active)
+      .map((v) => {
+        const rawKey = v.variantKey || v.adminName;
+        const rawLabel = (v.customerLabel || v.adminName || rawKey).trim();
+        // Avoid numeric-only quota labels as the plan name when adminName is clearer.
+        const label =
+          /^\d+$/.test(rawLabel) && v.adminName
+            ? v.adminName.charAt(0).toUpperCase() + v.adminName.slice(1)
+            : rawLabel;
+        return {
+          planKey: rawKey,
+          label,
+          capacity: v.quotaValue,
+          capacityUnit: capacityUnitForProduct(key, v.quotaUnit),
+          capacityEditable: v.quotaValue == null,
+          customCapacity: v.quotaValue == null,
+        };
+      });
+  }
+
   const family = FAMILY_BY_PRODUCT[key];
   if (family) {
-    const knowledge = getCommercialProductKnowledge(family, locale);
-    const byTier = new Map<string, AdminGrantPlanOption>();
-    for (const plan of knowledge.plans) {
-      const tier =
-        plan.manifestKey
-          .replace(/^buddy_(web|business)_/, "")
-          .replace(/^sales_partner_/, "")
-          .replace(/_(month|year|one_time)$/, "") || plan.manifestKey;
-      if (byTier.has(tier)) continue;
-      const capacity = parseCapacityFromLabel(plan.capacityLabel);
-      byTier.set(tier, {
-        planKey: tier,
-        label: plan.displayProduct.replace(/^Buddy (Web|Business)\s*/i, "").trim() || tier,
-        capacity,
-        capacityUnit: unit,
-        capacityEditable: capacity == null,
-        customCapacity: /plus|custom|quote/i.test(tier),
-      });
-    }
-    if (byTier.size > 0) return [...byTier.values()];
+    const fromKnowledge = humanizePlanTierFromKnowledge(family, locale, unit);
+    if (fromKnowledge.length > 0) return fromKnowledge;
   }
 
   // Space packs — sealed capacity from owner commercial contracts when Core variants absent.
@@ -382,6 +404,8 @@ export function mapAdminGrantToCoreDispatch(input: {
       capacity: input.capacity,
     };
   }
+  // Module products: Core writer accepts admin_manual | lifetime | trial | subscription.
+  // Canonical plan (e.g. starter) rides in capacity + audit metadata via execute route.
   return {
     coreProductKey: key === "website_kompis" ? "kompis_web" : key,
     licenseType: input.lifetime ? "lifetime" : "admin_manual",
@@ -407,7 +431,7 @@ function toGrantProduct(
     tagline: product.tagline,
     description: product.description,
     localeApproved: product.localeApproved,
-    logoSrc: product.logoSrc,
+    logoSrc: resolveCanonicalProductVisualPath(product.logoSrc) ?? product.logoSrc,
     letter: product.letter,
     accent: product.accent,
     moduleKey: product.moduleKey,

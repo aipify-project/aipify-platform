@@ -109,7 +109,7 @@ export const CSP_CATALOG_PRODUCTS: readonly CspCatalogProduct[] = [
       fromMonthly: KOMPIS_WEB_PLANNED_CATALOG.standard.monthlyPriceNok,
       status: KOMPIS_WEB_PLANNED_CATALOG.status,
     },
-    imagePath: "/brand/kompis-web-product-visual.png",
+    imagePath: "/brand/kompis-web-product-visual.svg",
   },
   {
     key: "kompis_bedrift",

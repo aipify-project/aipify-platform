@@ -1,0 +1,65 @@
+AIPIFY CORE PRODUCT REGISTRY — COMPLETE SYSTEM PROPAGATION — PROTECTED SQL YES PACK
+====================================================================================
+Status: READY FOR OWNER YES — DO NOT APPLY WITHOUT EXPLICIT OWNER YES
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Agent: Agent 1 (continuation of admin license / registry SSoT)
+Date: 2026-12-17
+
+PURPOSE
+-------
+One consolidated Core writer surface so Canonical Product Registry operational
+products can be granted administratively (0 NOK) with capacity/expiry, and
+Design Pack remains site-scoped via its dedicated writer.
+
+Code already consumes shared policy in lib/product-catalog/admin-grant-policy.ts.
+This pack only extends Production Core schema/RPC readiness.
+
+CANDIDATE FILES (SHA256)
+------------------------
+1) docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+   SHA256: 3577e955a0bf496cf361e7279eaed9899d1bc9eba48e843589ba7f98e3e49ba2
+   Expands product_chk + module mapper for booking/rental/storage/FAQ/product
+   space/extra employee (excludes design_pack and aipify_voice).
+
+2) docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+   SHA256: c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+   Secure commercial entitlement writer (licensed + capacity + expiry + audit).
+
+3) docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+   SHA256: de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+   Companion grants: admin_provision_design_pack_site_entitlement_grants_v1.sql
+   SHA256: 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+
+4) ROLLBACK
+   docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2_rollback.sql
+   SHA256: 150fea792bc591a7a38efeaad5d2b654ea90c04553e5d2dc2389bf8a5224a4a0
+   Design Pack: admin_provision_design_pack_site_entitlement_rollback_v1.sql
+   SHA256: 67e791e2ffcaa81229298f6b495be8fffb533124111aed770385a447fe0c84b6
+
+APPLY ORDER (AFTER OWNER YES ONLY)
+----------------------------------
+1. admin_commercial_product_chk_expansion_v1.sql
+2. admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+3. design_pack site entitlement + grants (only if site-scoped Design Pack LIVE required)
+4. Verify writers; do not seed real customer entitlements
+
+FORBIDDEN WITHOUT SEPARATE YES
+------------------------------
+- Real customer grant writes by Cursor
+- Stripe LIVE / checkout / commission activation
+- Website Kompis Public Chain edits
+- Auth / MFA / DNS / env secret rotation
+
+OWNER YES MUST NAME
+-------------------
+Exact candidate paths + SHA256 values above + this YES PACK + RESULT + commit links.
+
+GITHUB ARTIFACTS
+----------------
+Commit: 8c143730a28afb62fef3f36f75b741980e1e7d42
+YES PACK: https://github.com/aipify-project/aipify-platform/blob/8c143730a28afb62fef3f36f75b741980e1e7d42/docs/platform/AIPIFY_CORE_PRODUCT_REGISTRY_PROPAGATION_V1_YES_PACK.text
+RESULT: https://github.com/aipify-project/aipify-platform/blob/8c143730a28afb62fef3f36f75b741980e1e7d42/docs/platform/AIPIFY_CORE_PRODUCT_REGISTRY_PROPAGATION_V1_RESULT.text
+CHK SQL: https://github.com/aipify-project/aipify-platform/blob/8c143730a28afb62fef3f36f75b741980e1e7d42/docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+Secure writer: https://github.com/aipify-project/aipify-platform/blob/8c143730a28afb62fef3f36f75b741980e1e7d42/docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+Design Pack site: https://github.com/aipify-project/aipify-platform/blob/8c143730a28afb62fef3f36f75b741980e1e7d42/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+PR: https://github.com/aipify-project/aipify-platform/pull/1067

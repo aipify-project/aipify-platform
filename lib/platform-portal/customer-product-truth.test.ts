@@ -100,9 +100,48 @@ const emptyDetail: PlatformPortalCustomerDetail = {
   assert.equal(bundle.websiteKompis.status, "not_entitled");
   assert.equal(bundle.kompisBedrift.status, "not_entitled");
   assert.equal(bundle.salesPartner.status, "not_entitled");
+  assert.ok(Array.isArray(bundle.layers));
+  assert.equal(bundle.layers.length, 4);
   assert.equal(bundle.modules.available, false);
   assert.equal(bundle.activatedServices.available, false);
   assert.equal(bundle.activatedServices.verifiedActiveCount, null);
+}
+
+{
+  const bundle = buildCustomerProductTruthBundle({
+    detail: emptyDetail,
+    websiteKompis: null,
+    bedriftStatus: {
+      customerId: "32d748eb-9a66-4174-a416-18a813610d3e",
+      moduleKey: "kompis_bedrift",
+      active: true,
+      eligible: false,
+      displayStatus: "active",
+      reasons: [],
+      subscription: null,
+      existingActivation: {
+        id: "571a7cb7-3cc5-4efe-bcd4-1073190b5e31",
+        status: "enabled",
+        licensed: true,
+        enabled: true,
+        activatedAt: "2026-12-16T00:00:00Z",
+      },
+      notes: {
+        noMembershipDefault: true,
+        noEmployeeKnowledgeAlias: true,
+        grantsOnlyViaPlatformActivate: true,
+      },
+      activateAuthorized: true,
+    },
+    registryProducts: [
+      { productKey: "kompis_bedrift", title: "Buddy Business", moduleKey: "kompis_bedrift" },
+      { productKey: "faq_space_pack", title: "FAQ Space Pack", moduleKey: "faq_space_pack" },
+    ],
+  });
+  assert.equal(bundle.kompisBedrift.status, "active");
+  assert.ok(bundle.layers.some((r) => r.productKey === "kompis_bedrift" && r.status === "active"));
+  assert.ok(bundle.layers.some((r) => r.productKey === "faq_space_pack" && r.status === "not_entitled"));
+  assert.ok(bundle.layers.some((r) => r.productKey === "app_license"));
 }
 
 {
