@@ -1,14 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import type { AipifyRentalLabels } from "@/lib/aipify-rental-engine/labels";
 import type { AipifyRentalSection } from "@/lib/aipify-rental-engine/config";
-import {
-  buildFixtureRentalCenter,
-  type AipifyRentalCenter,
-  type RentalCenterRow,
-} from "@/lib/aipify-rental-engine/fixture-center";
+import type { RentalCenterRow } from "@/lib/aipify-rental-engine/fixture-center";
+import type { AipifyRentalCenterV6 } from "@/lib/aipify-booking-rental/v6/rental-center";
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
@@ -44,7 +42,7 @@ function ItemCard({
   );
 }
 
-function pickRows(center: AipifyRentalCenter, section: AipifyRentalSection): RentalCenterRow[] {
+function pickRows(center: AipifyRentalCenterV6, section: AipifyRentalSection): RentalCenterRow[] {
   switch (section) {
     case "calendar":
       return center.calendarBlocks;
@@ -76,14 +74,62 @@ export function AipifyRentalPanel({
   labels: AipifyRentalLabels;
   activeSection: AipifyRentalSection;
 }) {
-  const center = useMemo(() => buildFixtureRentalCenter(), []);
+  const [center, setCenter] = useState<AipifyRentalCenterV6 | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const res = await fetch(`/api/rental/center?section=${activeSection}`);
+    if (res.ok) {
+      setCenter((await res.json()) as AipifyRentalCenterV6);
+    } else {
+      setCenter(null);
+    }
+    setLoading(false);
+  }, [activeSection]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  if (loading && !center) {
+    return (
+      <div className="flex min-h-[320px] items-center justify-center">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
+  }
+
+  if (!center?.found) {
+    return (
+      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
+        <p className="font-medium">{labels.empty}</p>
+      </div>
+    );
+  }
+
   const rows = pickRows(center, activeSection);
+  const entitlementLabel = center.entitlementActive
+    ? labels.status.confirmed
+    : labels.status.draft;
 
   return (
     <div className={AppLayoutClasses.sectionGap}>
-      <p className="text-sm text-zinc-600">{labels.principle}</p>
-      <p className="text-sm text-zinc-500">{labels.privacyNote}</p>
-      <p className="text-sm text-zinc-500">{labels.merchantPaymentNote}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-sm text-zinc-600">{labels.principle}</p>
+          <p className="mt-1 text-sm text-zinc-500">{labels.privacyNote}</p>
+          <p className="mt-1 text-sm text-zinc-500">{labels.merchantPaymentNote}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="h-12 rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+        >
+          {labels.refresh}
+        </button>
+      </div>
 
       {activeSection === "overview" ? (
         <>
@@ -104,8 +150,7 @@ export function AipifyRentalPanel({
           <section className={AppLayoutClasses.card}>
             <h2 className="text-lg font-semibold text-zinc-900">{labels.capacityTitle}</h2>
             <p className="mt-2 text-sm text-zinc-600">
-              {center.tierLabel} · {center.entitlementActive ? "active" : "inactive"} ·{" "}
-              {center.runtimeMode}
+              {center.tierLabel} · {entitlementLabel} · {center.runtimeMode}
             </p>
           </section>
 
