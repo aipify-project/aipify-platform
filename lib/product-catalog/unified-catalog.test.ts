@@ -18,7 +18,7 @@ assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.productKey === "design_pack")
 assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.sku === "AIP-DESIGN-PACK"));
 const designPack = CANONICAL_PRODUCT_REGISTRY.find((p) => p.productKey === "design_pack");
 assert.equal(designPack?.category, "addons");
-assert.equal(designPack?.heroImagePath, "/brand/design-pack-product-visual.png");
+assert.equal(designPack?.heroImagePath, "/brand/design-pack-product-visual.svg");
 assert.ok(CANONICAL_PRODUCT_REGISTRY.every((p) => p.copy.en && p.copy.no));
 assert.ok(
   designPack &&

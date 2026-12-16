@@ -1,6 +1,10 @@
 import { KOMPIS_WEB_PLANNED_CATALOG } from "@/lib/certified-sales-partner/academy/kompis-web-lessons";
 import { resolveStoreCategoryId } from "@/lib/app-portal/customer-catalog/categories";
 import { WEBSITE_KOMPIS_PLAN_CATALOG } from "@/lib/website-kompis-plans/catalog";
+import {
+  mergeAdminGrantDependencies,
+  resolveCanonicalProductVisualPath,
+} from "./admin-grant-policy";
 import { PERCENT_COMMISSION_BLOCKED_REASON } from "./percent-commission-contract";
 import { getCanonicalProduct, CANONICAL_PRODUCT_REGISTRY } from "./registry";
 import type {
@@ -266,16 +270,20 @@ export function buildUnifiedCatalog(input: {
       category: def.category,
       storeCategoryId,
       productType: core?.productType ?? null,
-      dependsOnProductKeys: Array.isArray(core?.dependsOnProductKeys)
-        ? core!.dependsOnProductKeys
-        : [],
+      dependsOnProductKeys: mergeAdminGrantDependencies({
+        productKey: def.productKey,
+        coreDependsOnProductKeys: Array.isArray(core?.dependsOnProductKeys)
+          ? core!.dependsOnProductKeys
+          : [],
+      }),
       // Localized commercial name; ignore Core titles that are empty or technical keys.
       title: resolveDisplayTitle(def.productKey, coreTitle, copy.title),
       tagline: copy.tagline,
       description: copy.description,
       localeApproved: copy.localeApproved,
-      logoSrc: def.logoSrc,
-      heroImagePath: def.heroImagePath,
+      logoSrc: resolveCanonicalProductVisualPath(def.logoSrc) ?? def.logoSrc,
+      heroImagePath:
+        resolveCanonicalProductVisualPath(def.heroImagePath) ?? def.heroImagePath,
       accent: def.accent,
       letter: def.letter,
       openHref: def.openHref,

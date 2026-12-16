@@ -37,6 +37,7 @@ export async function POST(request: Request) {
       reason?: string;
       idempotencyKey?: string;
       confirmation?: boolean;
+      installationId?: string | null;
     };
 
     let organizationId = (body.organizationId ?? "").trim();
@@ -73,6 +74,8 @@ export async function POST(request: Request) {
       reason: body.reason ?? "",
       idempotencyKey: body.idempotencyKey ?? "",
       confirmation: body.confirmation === true,
+      installationId:
+        typeof body.installationId === "string" ? body.installationId.trim() : null,
     });
 
     if ("ok" in plan && plan.ok === false) {

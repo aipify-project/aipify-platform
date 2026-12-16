@@ -19,6 +19,11 @@ import {
   CANONICAL_PRODUCT_REGISTRY,
   getCanonicalProduct,
 } from "@/lib/product-catalog/registry";
+import {
+  mergeAdminGrantDependencies,
+  resolveAdminGrantProductPolicy,
+  resolveCanonicalProductVisualPath,
+} from "@/lib/product-catalog/admin-grant-policy";
 import type {
   CanonicalProductDefinition,
   ProductCatalogLocaleCode,
@@ -96,15 +101,10 @@ export type AdminGrantCatalog = {
   grantableCount: number;
 };
 
-/**
- * Core `admin_commercial_product_entitlements.product_chk` keys accepted in Production today.
- * This documents Core writer surface — not a UI product list.
- */
-export const CORE_ADMIN_PRODUCT_ENTITLEMENT_KEYS = [
-  "kompis_web",
-  "website_kompis",
-  "kompis_bedrift",
-] as const;
+/** @deprecated Prefer CORE_ADMIN_COMMERCIAL_ENTITLEMENT_PRODUCT_KEYS from admin-grant-policy. */
+export {
+  CORE_ADMIN_COMMERCIAL_ENTITLEMENT_PRODUCT_KEYS as CORE_ADMIN_PRODUCT_ENTITLEMENT_KEYS,
+} from "@/lib/product-catalog/admin-grant-policy";
 
 const FAMILY_BY_PRODUCT: Partial<Record<string, CommerceProductFamily>> = {
   kompis_web: "kompis_web",
@@ -118,7 +118,7 @@ const FAMILY_BY_PRODUCT: Partial<Record<string, CommerceProductFamily>> = {
 
 /**
  * Resolve administrative grant eligibility for one registry product.
- * Checkout / sale publication is intentionally ignored.
+ * Checkout / sale publication is intentionally ignored — shared Core policy only.
  */
 export function resolveAdminGrantEligibility(input: {
   productKey: string;
@@ -127,84 +127,54 @@ export function resolveAdminGrantEligibility(input: {
   category: UnifiedCatalogProduct["category"] | CanonicalProductDefinition["category"];
 }): AdminGrantEligibility {
   const key = input.productKey.trim().toLowerCase();
-  const deps = input.dependsOnProductKeys.map((d) => d.toLowerCase());
+  const policy = resolveAdminGrantProductPolicy(key);
+  const deps = mergeAdminGrantDependencies({
+    productKey: key,
+    coreDependsOnProductKeys: input.dependsOnProductKeys,
+  });
 
-  if (key === "aipify_voice") {
+  if (policy.status === "not_applicable") {
     return {
       status: "not_applicable",
-      plane: "unspecified",
+      plane: policy.plane,
       rpc: null,
       dependsOnProductKeys: deps,
-      scope: "organization",
-      reasonCode: "voice_not_admin_grantable",
+      scope: policy.scope,
+      reasonCode: policy.reasonCode,
     };
   }
 
-  if (key === "design_pack") {
+  if (policy.status === "site_scoped") {
     return {
       status: "site_scoped",
-      plane: "site_scoped_design_pack",
-      rpc: "admin_provision_design_pack_site_entitlement",
-      dependsOnProductKeys: deps.length > 0 ? deps : ["kompis_web"],
-      scope: "installation",
-      reasonCode: "design_pack_site_scope_required",
+      plane: policy.plane,
+      rpc: policy.rpc,
+      dependsOnProductKeys: deps,
+      scope: policy.scope,
+      reasonCode: policy.reasonCode,
     };
   }
 
-  if (key === "sales_partner_commercial") {
+  // Grantable products still surface dependency keys for UI / server validation.
+  // Missing underlying license is enforced at execute time — not a local UI allowlist.
+  if (deps.length > 0 && policy.scope === "quantity_addon") {
     return {
       status: "grantable",
-      plane: "sales_partner_program_licenses",
-      rpc: "admin_provision_commercial_entitlement",
+      plane: policy.plane,
+      rpc: policy.rpc,
       dependsOnProductKeys: deps,
-      scope: "organization",
+      scope: policy.scope,
       reasonCode: null,
-    };
-  }
-
-  if (key === "kompis_web_extra_domain") {
-    return {
-      status: "grantable",
-      plane: "organization_domain_license_pool",
-      rpc: "admin_provision_commercial_entitlement",
-      dependsOnProductKeys: deps.length > 0 ? deps : ["kompis_web"],
-      scope: "quantity_addon",
-      reasonCode: null,
-    };
-  }
-
-  if (
-    (CORE_ADMIN_PRODUCT_ENTITLEMENT_KEYS as readonly string[]).includes(key)
-  ) {
-    return {
-      status: "grantable",
-      plane: "tenant_modules_or_product_access",
-      rpc: "admin_provision_commercial_entitlement",
-      dependsOnProductKeys: deps,
-      scope: "organization",
-      reasonCode: null,
-    };
-  }
-
-  // Registry product present but Core admin writer product_chk / plane not extended yet.
-  if (deps.length > 0) {
-    return {
-      status: "dependency_required",
-      plane: "unspecified",
-      rpc: null,
-      dependsOnProductKeys: deps,
-      scope: "organization",
-      reasonCode: "dependency_and_core_extension",
     };
   }
 
   return {
-    status: "core_extension_required",
-    plane: "unspecified",
-    rpc: null,
+    status: "grantable",
+    plane: policy.plane,
+    rpc: policy.rpc,
     dependsOnProductKeys: deps,
-    scope: "organization",
-    reasonCode: "core_admin_product_chk_extension_required",
+    scope: policy.scope,
+    reasonCode: null,
   };
 }
 
@@ -461,7 +431,7 @@ function toGrantProduct(
     tagline: product.tagline,
     description: product.description,
     localeApproved: product.localeApproved,
-    logoSrc: product.logoSrc,
+    logoSrc: resolveCanonicalProductVisualPath(product.logoSrc) ?? product.logoSrc,
     letter: product.letter,
     accent: product.accent,
     moduleKey: product.moduleKey,

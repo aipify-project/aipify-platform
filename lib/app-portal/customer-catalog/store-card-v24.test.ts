@@ -158,7 +158,7 @@ const withCoreTitle = buildCustomerCatalog({
         name: "Core Web Title",
         description: "Core published description for visitors.",
         features: ["Benefit one", "Benefit two", "Benefit three"],
-        image_path: "/brand/kompis-web-product-visual.png",
+        image_path: "/brand/kompis-web-product-visual.svg",
         price_status: "published",
         monthly: {
           offer_id: "offer_web_month",
@@ -182,7 +182,7 @@ const web = withCoreTitle.products.find((p) => p.id === "website_kompis");
 assert.equal(web?.title, "Core Web Title");
 assert.equal(web?.description, "Core published description for visitors.");
 assert.equal(web?.features.length, 3);
-assert.equal(web?.imagePath, "/brand/kompis-web-product-visual.png");
+assert.equal(web?.imagePath, "/brand/kompis-web-product-visual.svg");
 
 const lifetimeOwned = buildCustomerCatalog({
   billing: { catalog_products: [] },

@@ -51,6 +51,8 @@ export type AdminCommercialProvisionPrepareInput = {
   idempotencyKey: string;
   confirmation: boolean;
   locale?: ProductCatalogLocaleCode;
+  /** Required for site-scoped products (Design Pack). */
+  installationId?: string | null;
 };
 
 export type AdminCommercialProvisionPlaneAction = {
@@ -71,6 +73,7 @@ export type AdminCommercialProvisionPlan = {
   lifetime: boolean;
   reason: string;
   idempotencyKey: string;
+  installationId: string | null;
   catalogProduct: AdminGrantCatalogProduct | null;
   planeAction: AdminCommercialProvisionPlaneAction;
   coreDispatch: {
@@ -101,6 +104,7 @@ export type AdminCommercialProvisionExecuteResult =
       expiresAtIso: string | null;
       reason: string;
       idempotencyKey: string;
+      installationId: string | null;
       createsRevenue: false;
       createsStripeArtifacts: false;
       coreArgs: {
@@ -112,6 +116,9 @@ export type AdminCommercialProvisionExecuteResult =
         p_lifetime: boolean;
         p_reason: string;
         p_idempotency_key: string;
+        p_installation_id?: string;
+        p_source?: string;
+        p_confirmation?: boolean;
       };
     }
   | { ok: false; error: string };
@@ -145,7 +152,8 @@ export function resolvePlaneAction(
   return {
     plane: eligibility.plane,
     rpc: eligibility.rpc,
-    ready: eligibility.status === "grantable",
+    ready:
+      eligibility.status === "grantable" || eligibility.status === "site_scoped",
   };
 }
 
@@ -188,11 +196,20 @@ export function buildAdminCommercialProvisionPlan(
   if (!product) {
     return { ok: false, error: "product_unsupported" };
   }
-  if (product.eligibility.status !== "grantable") {
+  const grantStatuses = new Set(["grantable", "site_scoped"]);
+  if (!grantStatuses.has(product.eligibility.status)) {
     return {
       ok: false,
       error: product.eligibility.reasonCode ?? product.eligibility.status,
     };
+  }
+
+  const installationId =
+    typeof input.installationId === "string" && input.installationId.trim()
+      ? input.installationId.trim()
+      : null;
+  if (product.eligibility.status === "site_scoped" && !installationId) {
+    return { ok: false, error: "installation_required" };
   }
 
   const planOption =
@@ -227,6 +244,9 @@ export function buildAdminCommercialProvisionPlan(
   if (planeAction.rpc == null) {
     blocked.push("product_plane_unspecified");
   }
+  if (product.eligibility.status === "site_scoped" && !installationId) {
+    blocked.push("installation_required");
+  }
 
   return {
     mode: "prepare",
@@ -240,6 +260,7 @@ export function buildAdminCommercialProvisionPlan(
     lifetime: input.lifetime,
     reason: input.reason.trim(),
     idempotencyKey: input.idempotencyKey.trim(),
+    installationId,
     catalogProduct: product,
     planeAction,
     coreDispatch,
@@ -272,6 +293,7 @@ export function adminCommercialProvisionExecute(
   if (plan.planeAction.rpc == null) {
     return { ok: false, error: "product_plane_unspecified" };
   }
+  const isSiteScoped = plan.planeAction.rpc === "admin_provision_design_pack_site_entitlement";
   return {
     ok: true,
     rpc: plan.planeAction.rpc,
@@ -283,18 +305,33 @@ export function adminCommercialProvisionExecute(
     expiresAtIso: plan.expiresAtIso,
     reason: plan.reason,
     idempotencyKey: plan.idempotencyKey,
+    installationId: plan.installationId,
     createsRevenue: false,
     createsStripeArtifacts: false,
-    coreArgs: {
-      p_organization_id: plan.organizationId,
-      p_product_key: plan.coreDispatch.coreProductKey,
-      p_license_type: plan.coreDispatch.licenseType,
-      p_capacity: plan.coreDispatch.capacity,
-      p_expires_at: plan.expiresAtIso,
-      p_lifetime: plan.lifetime,
-      p_reason: plan.reason,
-      p_idempotency_key: plan.idempotencyKey,
-    },
+    coreArgs: isSiteScoped
+      ? {
+          p_organization_id: plan.organizationId,
+          p_product_key: plan.coreDispatch.coreProductKey,
+          p_installation_id: plan.installationId ?? undefined,
+          p_license_type: "admin_manual",
+          p_source: "admin_manual",
+          p_capacity: null,
+          p_expires_at: null,
+          p_lifetime: false,
+          p_reason: plan.reason,
+          p_idempotency_key: plan.idempotencyKey,
+          p_confirmation: true,
+        }
+      : {
+          p_organization_id: plan.organizationId,
+          p_product_key: plan.coreDispatch.coreProductKey,
+          p_license_type: plan.coreDispatch.licenseType,
+          p_capacity: plan.coreDispatch.capacity,
+          p_expires_at: plan.expiresAtIso,
+          p_lifetime: plan.lifetime,
+          p_reason: plan.reason,
+          p_idempotency_key: plan.idempotencyKey,
+        },
   };
 }
 

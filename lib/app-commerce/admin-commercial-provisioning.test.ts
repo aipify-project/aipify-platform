@@ -73,7 +73,20 @@ assert.equal(ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED, true);
   const design = catalog.products.find((p) => p.productKey === "design_pack");
   assert.equal(design?.eligibility.status, "site_scoped");
   const faq = catalog.products.find((p) => p.productKey === "faq_space_pack");
-  assert.equal(faq?.eligibility.status, "core_extension_required");
+  assert.equal(faq?.eligibility.status, "grantable");
+  assert.ok(faq?.dependsOnProductKeys.includes("kompis_web"));
+  for (const key of [
+    "aipify_booking",
+    "aipify_rental",
+    "aipify_storage",
+    "product_space_pack",
+    "kompis_bedrift_extra_employee",
+  ]) {
+    const row = catalog.products.find((p) => p.productKey === key);
+    assert.equal(row?.eligibility.status, "grantable", key);
+  }
+  const voice = catalog.products.find((p) => p.productKey === "aipify_voice");
+  assert.equal(voice?.eligibility.status, "not_applicable");
 }
 
 {
@@ -132,6 +145,28 @@ assert.equal(ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED, true);
     confirmation: true,
   });
   assert.equal("ok" in blocked && blocked.ok === false, true);
+}
+
+{
+  const sitePlan = buildAdminCommercialProvisionPlan({
+    organizationId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+    productKey: "design_pack",
+    planKey: "default",
+    licenseType: "admin_manual",
+    capacity: 1,
+    expiresAtIso: null,
+    lifetime: false,
+    reason: "site scoped design pack grant",
+    idempotencyKey: "idem-design-site-001",
+    confirmation: true,
+    installationId: "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff",
+  });
+  assert.ok(!("ok" in sitePlan));
+  if (!("ok" in sitePlan)) {
+    assert.equal(sitePlan.executeEnabled, true);
+    assert.equal(sitePlan.installationId, "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff");
+    assert.equal(sitePlan.planeAction.rpc, "admin_provision_design_pack_site_entitlement");
+  }
 }
 
 assert.equal(EXTRA_SITE_CHECKOUT_ACTIVATED, false);

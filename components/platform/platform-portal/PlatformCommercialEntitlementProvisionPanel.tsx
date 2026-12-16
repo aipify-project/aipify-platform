@@ -7,10 +7,18 @@ import type { CommercialEntitlementProvisionLabels } from "@/lib/app-commerce/ad
 
 export type { CommercialEntitlementProvisionLabels };
 
+type SiteOption = {
+  id: string;
+  hostname: string;
+  installId: string | null;
+};
+
 type Props = {
   customerId: string;
   labels: CommercialEntitlementProvisionLabels;
   locale?: string;
+  /** Customer websites/installs for Design Pack site-scoped grants. */
+  sites?: SiteOption[];
 };
 
 type DurationKey = "14" | "30" | "90" | "365" | "lifetime";
@@ -80,6 +88,11 @@ function capacityUnitLabel(
       return labels.capacityUnitSeats;
     case "employees":
       return labels.capacityUnitEmployees;
+    case "faq_entries":
+    case "products":
+    case "gb":
+    case "objects":
+      return unit;
     default:
       return unit || labels.capacityUnitGeneric;
   }
@@ -93,6 +106,7 @@ export function PlatformCommercialEntitlementProvisionPanel({
   customerId,
   labels,
   locale = "en",
+  sites = [],
 }: Props) {
   const [products, setProducts] = useState<AdminGrantCatalogProduct[]>([]);
   const [catalogError, setCatalogError] = useState<string | null>(null);
@@ -102,6 +116,7 @@ export function PlatformCommercialEntitlementProvisionPanel({
   const [duration, setDuration] = useState<DurationKey>("30");
   const [capacity, setCapacity] = useState("");
   const [reason, setReason] = useState("");
+  const [installationId, setInstallationId] = useState("");
   const [plan, setPlan] = useState<AdminCommercialProvisionPlan | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -110,6 +125,9 @@ export function PlatformCommercialEntitlementProvisionPanel({
 
   const selected = products.find((p) => p.productKey === productKey) ?? null;
   const grantable = selected?.eligibility.status === "grantable";
+  const siteScoped = selected?.eligibility.status === "site_scoped";
+  const formActive = grantable || siteScoped;
+  const siteOptions = sites.filter((s) => Boolean(s.installId));
   const selectedPlan =
     selected?.plans.find((p) => p.planKey === planKey) ?? selected?.plans[0] ?? null;
 
@@ -192,7 +210,11 @@ export function PlatformCommercialEntitlementProvisionPanel({
    * No separate Preview step and no second activation click.
    */
   async function onAssignLicense() {
-    if (!grantable || reason.trim().length < 8 || !planKey) return;
+    if (!formActive || reason.trim().length < 8 || !planKey) return;
+    if (siteScoped && !installationId) {
+      setError("installation_required");
+      return;
+    }
     setRunning(true);
     setError(null);
     setSuccess(null);
@@ -214,6 +236,7 @@ export function PlatformCommercialEntitlementProvisionPanel({
           reason,
           idempotencyKey: key,
           confirmation: true,
+          installationId: siteScoped ? installationId : null,
         }),
       });
       const prepared = (await prepareResponse.json()) as AdminCommercialProvisionPlan & {
@@ -246,6 +269,7 @@ export function PlatformCommercialEntitlementProvisionPanel({
           reason: prepared.reason,
           idempotencyKey: prepared.idempotencyKey || key,
           confirmation: true,
+          installationId: prepared.installationId ?? (siteScoped ? installationId : null),
         }),
       });
       const executed = (await executeResponse.json()) as {
@@ -276,7 +300,7 @@ export function PlatformCommercialEntitlementProvisionPanel({
   }
 
   async function onRevoke() {
-    if (!grantable || reason.trim().length < 8) return;
+    if (!formActive || reason.trim().length < 8) return;
     setRunning(true);
     setError(null);
     setSuccess(null);
@@ -335,15 +359,22 @@ export function PlatformCommercialEntitlementProvisionPanel({
         <p className="text-sm font-medium text-slate-800">{labels.productsHeading}</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => {
-            const canSelect = product.eligibility.status === "grantable";
+            const canSelect =
+              product.eligibility.status === "grantable" ||
+              product.eligibility.status === "site_scoped";
             const selectedTile = productKey === product.productKey;
             return (
               <button
                 key={product.productKey}
                 type="button"
-                className={tileClass(selectedTile, !canSelect && !selectedTile)}
+                disabled={!canSelect}
+                className={tileClass(selectedTile, !canSelect)}
                 aria-pressed={selectedTile}
-                onClick={() => selectProduct(product)}
+                onClick={() => {
+                  if (!canSelect) return;
+                  selectProduct(product);
+                  setInstallationId("");
+                }}
               >
                 <span className="flex items-start gap-2">
                   {product.logoSrc ? (
@@ -379,15 +410,40 @@ export function PlatformCommercialEntitlementProvisionPanel({
         </div>
       </div>
 
-      {selected && !grantable ? (
+      {selected && !formActive ? (
         <p className="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-sm text-amber-900">
           {eligibilityLabel(selected.eligibility.status, labels)}
           {selected.eligibility.reasonCode ? ` (${selected.eligibility.reasonCode})` : ""}
         </p>
       ) : null}
 
-      {grantable ? (
+      {formActive ? (
         <>
+          {siteScoped ? (
+            <div>
+              <p className="text-sm font-medium text-slate-800">{labels.statusSiteScoped}</p>
+              <p className="mt-1 text-xs text-slate-500">{labels.dependsOn}: kompis_web</p>
+              {siteOptions.length === 0 ? (
+                <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-sm text-amber-900">
+                  {labels.statusSiteScoped}
+                </p>
+              ) : (
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {siteOptions.map((site) => (
+                    <button
+                      key={site.id}
+                      type="button"
+                      className={tileClass(installationId === site.installId)}
+                      aria-pressed={installationId === site.installId}
+                      onClick={() => setInstallationId(site.installId ?? "")}
+                    >
+                      <span className="block truncate">{site.hostname}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : null}
           <div>
             <p className="text-sm font-medium text-slate-800">{labels.planHeading}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -533,7 +589,12 @@ export function PlatformCommercialEntitlementProvisionPanel({
             <button
               type="button"
               className="rounded-md bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-              disabled={running || reason.trim().length < 8 || !planKey}
+              disabled={
+                running ||
+                reason.trim().length < 8 ||
+                !planKey ||
+                (siteScoped && !installationId)
+              }
               onClick={() => void onAssignLicense()}
             >
               {running ? labels.confirming : labels.confirmActivate}

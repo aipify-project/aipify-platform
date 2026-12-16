@@ -66,7 +66,8 @@ export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectur
           : eligibility.status === "site_scoped"
             ? "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql"
             : null,
-      schemaSupportsAdminGrantToday: eligibility.status === "grantable",
+      schemaSupportsAdminGrantToday:
+        eligibility.status === "grantable" || eligibility.status === "site_scoped",
       notes:
         eligibility.reasonCode ??
         (eligibility.status === "grantable"

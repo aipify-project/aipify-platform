@@ -46,7 +46,7 @@ test("buildCspBannerHtml escapes and rejects unsafe URLs", () => {
 test("matchBannerMaterial never invents assets", () => {
   assert.equal(matchBannerMaterial([], CSP_BANNER_FORMATS[0]), null);
   assert.equal(
-    matchBannerMaterial([{ href: "/brand/kompis-web-product-visual.png", category: "product_images" }], CSP_BANNER_FORMATS[0]),
+    matchBannerMaterial([{ href: "/brand/kompis-web-product-visual.svg", category: "product_images" }], CSP_BANNER_FORMATS[0]),
     null,
   );
   assert.deepEqual(

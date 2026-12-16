@@ -10,10 +10,10 @@ type Props = {
 const SECTION = "py-10 sm:py-12 lg:py-14";
 
 const PRODUCT_IMAGES: Record<string, string> = {
-  "kompis-web": "/brand/kompis-web-product-visual.png",
-  "buddy-web": "/brand/kompis-web-product-visual.png",
-  "sales-partner": "/brand/sales-partner-product-visual.png",
-  default: "/brand/design-pack-product-visual.png",
+  "kompis-web": "/brand/kompis-web-product-visual.svg",
+  "buddy-web": "/brand/kompis-web-product-visual.svg",
+  "sales-partner": "/brand/sales-partner-product-visual.svg",
+  default: "/brand/design-pack-product-visual.svg",
 };
 
 function resolveImage(item: GrowthPartnersPageRedesignLabels["products"]["items"][number]): string {

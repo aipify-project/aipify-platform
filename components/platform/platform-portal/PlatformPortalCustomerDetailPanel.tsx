@@ -2353,6 +2353,11 @@ export function PlatformPortalCustomerDetailPanel({
               customerId={customerId}
               labels={commercialEntitlementLabels}
               locale={locale}
+              sites={data.domains.map((d) => ({
+                id: d.id,
+                hostname: d.hostname,
+                installId: d.installId,
+              }))}
             />
           ) : null}
           {activeTab === "technical" ? (

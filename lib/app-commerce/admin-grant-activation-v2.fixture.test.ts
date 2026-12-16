@@ -101,7 +101,8 @@ assert.equal(ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED, true);
   const found = catalog.products.find((p) => p.productKey === syntheticKey);
   assert.ok(found);
   assert.equal(found.synthetic, true);
-  assert.equal(found.eligibility.status, "core_extension_required");
+  // Synthetic keys are not in shared Core admin-grant policy — not grantable.
+  assert.equal(found.eligibility.status, "not_applicable");
 }
 
 {

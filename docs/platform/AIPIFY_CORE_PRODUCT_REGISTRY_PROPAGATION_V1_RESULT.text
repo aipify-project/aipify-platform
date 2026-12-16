@@ -1,0 +1,55 @@
+AIPIFY AGENT 1 — CORE PRODUCT REGISTRY COMPLETE SYSTEM PROPAGATION — RESULT
+===========================================================================
+Date: 2026-12-17
+Branch: agent1/admin-license-complete-activation-v2
+PR: https://github.com/aipify-project/aipify-platform/pull/1067
+Feature owner: PLATFORM ADMIN (grant UX) + shared product-catalog Core contracts
+
+OWNER QA (CONTINUATION)
+-----------------------
+Admin UI listed registry products but several stayed locally disabled vs APP store.
+Product images differed (PNG photo vs purple icon SVG).
+
+ROOT CAUSE
+----------
+1) resolveAdminGrantEligibility hard-limited grantable keys to kompis_web /
+   website_kompis / kompis_bedrift → booking/rental/storage/FAQ/product space /
+   extra employee returned core_extension_required (UI disabled).
+2) Registry logoSrc for Buddy Web / Business / Sales Partner / Design Pack pointed
+   at large PNG assets while operational products used purple SVG icons.
+
+CODE CHANGES
+------------
+- lib/product-catalog/admin-grant-policy.ts — shared Core grant policy SSoT
+  (grantable / site_scoped / not_applicable; default dependencies; visual path).
+- admin-grant-from-registry + admin-commercial-provisioning consume policy;
+  operational products grantable; Voice not_applicable; Design Pack site_scoped
+  with installationId required.
+- merge.ts applies default dependsOn + purple SVG visual resolution.
+- registry.ts logo/hero → /brand/*-product-visual.svg for shared products.
+- Provision panel: selectable grantable + site_scoped; site picker from domains.
+- Local PNG overrides in CSP/marketing/tests aligned to SVG.
+
+PROTECTED SQL
+-------------
+YES PACK: docs/platform/AIPIFY_CORE_PRODUCT_REGISTRY_PROPAGATION_V1_YES_PACK.text
+(+ prior activation V2 YES pack remains valid for secure writer)
+SQL_APPLIED: false — stop until owner YES.
+
+FIXTURES
+--------
+Synthetic only. No real customer grants by Cursor.
+Focused tests: PASS (admin grant / provisioning / registry consistency / product truth).
+
+FLAGS
+-----
+CODE_LIVE: pending merge + Production deploy of this tip
+OWNER_UI_E2E_PASS: owner-only
+SQL_APPLIED: false
+REAL_CUSTOMER_GRANTS: false
+HOLD checkout/demo/commission: unchanged
+HOLD_1057: remains held
+
+FORBIDDEN OBSERVED
+------------------
+No Stripe LIVE · no real customer grant · no Website Kompis Public Chain edit

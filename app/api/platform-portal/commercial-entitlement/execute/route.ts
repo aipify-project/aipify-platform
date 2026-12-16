@@ -111,6 +111,7 @@ export async function POST(request: Request) {
       reason?: string;
       idempotencyKey?: string;
       confirmation?: boolean;
+      installationId?: string | null;
     };
 
     if (body.confirmation !== true) {
@@ -147,6 +148,9 @@ export async function POST(request: Request) {
     const planKey = (body.planKey ?? "").trim() || "default";
     const reasonWithPlan = `${(body.reason ?? "").trim()} [plan:${planKey}]`.slice(0, 2000);
 
+    const installationId =
+      typeof body.installationId === "string" ? body.installationId.trim() : "";
+
     const plan = buildAdminCommercialProvisionPlan({
       organizationId,
       productKey,
@@ -158,6 +162,7 @@ export async function POST(request: Request) {
       reason: reasonWithPlan,
       idempotencyKey: body.idempotencyKey ?? "",
       confirmation: true,
+      installationId: installationId || null,
     });
 
     if ("ok" in plan && plan.ok === false) {
@@ -170,10 +175,39 @@ export async function POST(request: Request) {
     }
 
     let coreResult: Record<string, unknown> = {};
-    let provisionPath: "admin_provision_commercial_entitlement" | "kompis_bedrift_activate" =
-      "admin_provision_commercial_entitlement";
+    let provisionPath:
+      | "admin_provision_commercial_entitlement"
+      | "admin_provision_design_pack_site_entitlement"
+      | "kompis_bedrift_activate" = "admin_provision_commercial_entitlement";
 
-    const { data, error } = await supabase.rpc("admin_provision_commercial_entitlement", execute.coreArgs);
+    const rpcName = execute.rpc;
+    const rpcArgs =
+      rpcName === "admin_provision_design_pack_site_entitlement"
+        ? {
+            p_organization_id: execute.coreArgs.p_organization_id,
+            p_installation_id: execute.coreArgs.p_installation_id,
+            p_license_type: execute.coreArgs.p_license_type,
+            p_source: execute.coreArgs.p_source ?? "admin_manual",
+            p_reason: execute.coreArgs.p_reason,
+            p_idempotency_key: execute.coreArgs.p_idempotency_key,
+            p_confirmation: true,
+          }
+        : {
+            p_organization_id: execute.coreArgs.p_organization_id,
+            p_product_key: execute.coreArgs.p_product_key,
+            p_license_type: execute.coreArgs.p_license_type,
+            p_capacity: execute.coreArgs.p_capacity,
+            p_expires_at: execute.coreArgs.p_expires_at,
+            p_lifetime: execute.coreArgs.p_lifetime,
+            p_reason: execute.coreArgs.p_reason,
+            p_idempotency_key: execute.coreArgs.p_idempotency_key,
+          };
+
+    if (rpcName === "admin_provision_design_pack_site_entitlement") {
+      provisionPath = "admin_provision_design_pack_site_entitlement";
+    }
+
+    const { data, error } = await supabase.rpc(rpcName, rpcArgs);
 
     if (error) {
       const message = error.message || "provision_failed";
