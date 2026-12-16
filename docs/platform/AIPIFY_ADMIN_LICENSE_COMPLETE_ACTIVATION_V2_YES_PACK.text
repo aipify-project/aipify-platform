@@ -50,10 +50,10 @@ Exact candidate file paths + SHA256 values above + this YES PACK + RESULT.
 
 GITHUB ARTIFACTS (committed)
 ----------------------------
-Commit: 922b63a760f53b0d5f597ff8bfd9c97eb10a913e
-YES PACK: https://github.com/aipify-project/aipify-platform/blob/922b63a760f53b0d5f597ff8bfd9c97eb10a913e/docs/platform/AIPIFY_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2_YES_PACK.text
-RESULT: https://github.com/aipify-project/aipify-platform/blob/922b63a760f53b0d5f597ff8bfd9c97eb10a913e/docs/platform/AIPIFY_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2_RESULT.text
-Forward SQL: https://github.com/aipify-project/aipify-platform/blob/922b63a760f53b0d5f597ff8bfd9c97eb10a913e/docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
-CHK SQL: https://github.com/aipify-project/aipify-platform/blob/922b63a760f53b0d5f597ff8bfd9c97eb10a913e/docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
-Rollback: https://github.com/aipify-project/aipify-platform/blob/922b63a760f53b0d5f597ff8bfd9c97eb10a913e/docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2_rollback.sql
+Commit: a286c9ea1d914e5cb646ff5968a59eedab1366f4
+YES PACK: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/AIPIFY_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2_YES_PACK.text
+RESULT: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/AIPIFY_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2_RESULT.text
+Forward SQL: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+CHK SQL: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/a286c9ea1d914e5cb646ff5968a59eedab1366f4/docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2_rollback.sql
 PR: https://github.com/aipify-project/aipify-platform/pull/1067
