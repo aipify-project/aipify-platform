@@ -12,13 +12,13 @@
  * SQL create_article must receive `locales` from the server using this helper.
  * Disabled languages must not be activated by FAQ migrations.
  */
-import { LOCALES, type Locale } from "@/lib/i18n/config";
 import {
   CUSTOMER_ACTIVE_LOCALE_ORDER,
   type CustomerActiveLocale,
 } from "@/lib/i18n/customer-active-locale-registry";
-import { listCustomerActiveGlobalLocales } from "@/lib/global-language-center/locale-registry";
 import { AGENT5_SHARED_LOCALE_CONTRACT } from "@/lib/global-language-center/translation-status";
+import { listKnowledgeActiveLocaleIds } from "@/lib/platform-knowledge-evolution/admin/knowledge-locale-registry";
+import type { LocaleRegistryOptions } from "@/lib/global-language-center/locale-registry";
 
 export const PLATFORM_KOMPIS_LOCALE_CONTRACT = {
   ownerAgents: AGENT5_SHARED_LOCALE_CONTRACT.ownerAgents,
@@ -32,13 +32,16 @@ export const PLATFORM_KOMPIS_LOCALE_CONTRACT = {
   translationStatusField: AGENT5_SHARED_LOCALE_CONTRACT.translationStatusField,
 } as const;
 
-/** Enabled locales for new FAQ localization rows — active registry only. */
-export function listAuthoritativeEnabledLocalesForFaq(): readonly Locale[] {
-  const fromGlobal = listCustomerActiveGlobalLocales().map((row) => row.id);
-  const active = new Set<string>(
-    fromGlobal.length > 0 ? fromGlobal : CUSTOMER_ACTIVE_LOCALE_ORDER,
-  );
-  return LOCALES.filter((locale) => active.has(locale));
+/**
+ * Enabled locales for new FAQ localization rows — Global Language Center only.
+ * Includes newly activated metadata languages; does not hard-filter to bootstrap LOCALES.
+ */
+export function listAuthoritativeEnabledLocalesForFaq(
+  options?: LocaleRegistryOptions,
+): readonly string[] {
+  const fromGlobal = listKnowledgeActiveLocaleIds(options);
+  if (fromGlobal.length > 0) return fromGlobal;
+  return CUSTOMER_ACTIVE_LOCALE_ORDER;
 }
 
 export function assertLocaleAllowedForFaq(locale: string): locale is CustomerActiveLocale {

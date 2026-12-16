@@ -1,0 +1,52 @@
+AIPIFY KC — GLOBAL LANGUAGE CENTER DYNAMIC CONTRACT
+Date: 2026-12-16 | Agent 2 | Owner addendum §8
+Status: CODE_READY on PR #1061 · fixture evidence PASS · no Production language created
+
+════════════════════════════════════════════════════════════════════════
+VERDICT
+════════════════════════════════════════════════════════════════════════
+PRIOR: Partial PASS — filters/translation-status already called
+  listAuthoritativeEnabledLocalesForFaq(), but that helper filtered results
+  through hardcoded LOCALES bootstrap, so metadata activations never appeared.
+
+AFTER: PASS (contract) — Knowledge Center consumes Global Language Center
+  via listKnowledgeActiveLocales / listKnowledgeTranslationTargetLocales.
+  Newly activated published+customerActive metadata locales appear in:
+  - FAQ/Article language filters
+  - Translate with Kompis targets (source excluded dynamically)
+  - Select all / missing calculations (plan uses active target set)
+  - CSV locale validation
+  - FAQ create locales (listAuthoritativeEnabledLocalesForFaq)
+
+Unsupported provider readiness is shown (not silently omitted).
+No auto translation job on language activation.
+No Production language registered.
+No paid translation executed.
+Frozen Website Kompis public chain untouched.
+
+════════════════════════════════════════════════════════════════════════
+FIXTURE EVIDENCE (no Production language)
+════════════════════════════════════════════════════════════════════════
+Test: lib/platform-knowledge-evolution/admin/knowledge-locale-registry.test.ts
+1) upsertDraftLocale fi published+customerActive
+2) listKnowledgeActiveLocaleIds includes fi
+3) listAuthoritativeEnabledLocalesForFaq includes fi
+4) Translate targets include fi with translationReadiness=provider_unsupported
+5) source "no" excluded from targets
+6) deactivate (draft+!customerActive) removes fi; en/no remain
+
+Result: 2/2 registry tests PASS (+ owner-qa-filters still PASS)
+
+════════════════════════════════════════════════════════════════════════
+REMAINING GATES
+════════════════════════════════════════════════════════════════════════
+- Durable Language Center persistence still process-local draft store until
+  separate owner YES (existing GLC gate durablePersistenceRequiresYes).
+- Cross-process / multi-instance Production activation needs that durable YES
+  so all App instances share the same registry (Agent 1/7 coordination).
+- Paid translation batches remain separately gated.
+
+Agent 1 / Agent 7: reuse GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH;
+do not add module-local language arrays.
+
+END

@@ -271,8 +271,58 @@ export function PlatformKnowledgeAdminPanel({
     void reloadCategories();
   }, [reloadCategories]);
 
+  const [registryLocaleOptions, setRegistryLocaleOptions] = useState<
+    Array<{
+      id: string;
+      label: string;
+      flagSrc: string | null;
+      translationReadiness?: "ready" | "provider_unsupported" | "inactive";
+    }>
+  >([]);
   const localeOptions = useMemo(() => buildKnowledgeLocaleFilterOptions(articles), [articles]);
   const completeness = useMemo(() => evaluateTranslationCompleteness(articles), [articles]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          "/api/platform-knowledge-evolution/locales?source=no",
+          { cache: "no-store" },
+        );
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          translation_targets?: Array<{
+            id: string;
+            nativeNameUpper: string;
+            flagSrc: string | null;
+            translationReadiness: "ready" | "provider_unsupported" | "inactive";
+          }>;
+          active?: Array<{
+            id: string;
+            nativeNameUpper: string;
+            flagSrc: string | null;
+            translationReadiness: "ready" | "provider_unsupported" | "inactive";
+          }>;
+        };
+        if (cancelled) return;
+        const rows = json.active?.length ? json.active : json.translation_targets ?? [];
+        setRegistryLocaleOptions(
+          rows.map((row) => ({
+            id: row.id,
+            label: row.nativeNameUpper,
+            flagSrc: row.flagSrc,
+            translationReadiness: row.translationReadiness,
+          })),
+        );
+      } catch {
+        /* keep filter-derived fallback */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const filtered = useMemo(
     () => filterKnowledgeAdminArticles(articles, filters),
     [articles, filters],
@@ -1434,11 +1484,21 @@ export function PlatformKnowledgeAdminPanel({
         open={translationOpen}
         kind={kind === "faq" ? "faq" : "article"}
         labels={translationLabels}
-        localeOptions={localeOptions.map((option) => ({
-          id: option.locale,
-          label: option.nativeNameUpper,
-          flagSrc: option.flagSrc,
-        }))}
+        localeOptions={
+          registryLocaleOptions.length > 0
+            ? registryLocaleOptions
+            : localeOptions.map((option) => ({
+                id: option.locale,
+                label: option.nativeNameUpper,
+                flagSrc: option.flagSrc,
+                translationReadiness: option.translationReadiness as
+                  | "ready"
+                  | "provider_unsupported"
+                  | "inactive"
+                  | undefined,
+              }))
+        }
+        sourceLocale="no"
         sourceLocaleLabel={
           localeOptions.find((option) => option.locale === "no")?.nativeNameUpper ?? "NO"
         }
