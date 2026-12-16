@@ -31,6 +31,8 @@ import {
   PlatformKompisWelcomeMascot,
 } from "./PlatformKompisAnswerActions";
 import { KompisActionCard } from "./KompisActionCard";
+import { KompisProductCard } from "./KompisProductCard";
+import type { PlatformKompisChatProductCard } from "@/lib/platform-kompis/chat-session";
 import { buildPlatformKompisSuggestedQuestions } from "@/lib/platform-kompis/suggested-questions";
 import type { KompisResolvedNavigationAction } from "@/lib/kompis-navigation";
 import { trackKompisSessionStart } from "@/lib/product-analytics/track";
@@ -310,6 +312,7 @@ export function PlatformKompisAssistantShell({
           answer?: string;
           sources?: Array<{ id: string; label: string; href?: string }>;
           actions?: KompisResolvedNavigationAction[];
+          productCards?: PlatformKompisChatProductCard[];
           videoRecommendations?: PlatformKompisChatVideoRecommendation[];
           error?: string;
         };
@@ -338,6 +341,8 @@ export function PlatformKompisAssistantShell({
             content: insufficient ? labels.insufficientEvidence : answerText,
             sources: insufficient ? undefined : json.sources,
             actions: Array.isArray(json.actions) && !insufficient ? json.actions : undefined,
+            productCards:
+              Array.isArray(json.productCards) && !insufficient ? json.productCards : undefined,
             videoRecommendations:
               Array.isArray(json.videoRecommendations) && !insufficient
                 ? json.videoRecommendations
@@ -653,6 +658,28 @@ export function PlatformKompisAssistantShell({
                         >
                           {message.content}
                         </p>
+                        {message.productCards && message.productCards.length > 0 ? (
+                          <div className="mt-3 space-y-2">
+                            {message.productCards.map((card) => (
+                              <KompisProductCard
+                                key={card.id}
+                                card={card}
+                                openLabel={labels.openAction}
+                                stateLabel={
+                                  card.lifetime && card.state === "active"
+                                    ? labels.productStateLifetime
+                                    : card.state === "active"
+                                      ? labels.productStateActive
+                                      : card.state === "coming_later"
+                                        ? labels.productStateComingSoon
+                                        : card.state === "not_licensed"
+                                          ? labels.productStateAvailable
+                                          : labels.productStateUnknown
+                                }
+                              />
+                            ))}
+                          </div>
+                        ) : null}
                         {message.actions && message.actions.length > 0 ? (
                           <div className="mt-3 space-y-2">
                             <p className="text-xs font-medium opacity-90">

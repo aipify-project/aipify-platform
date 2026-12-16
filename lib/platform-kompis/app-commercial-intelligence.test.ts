@@ -5,8 +5,9 @@ import assert from "node:assert/strict";
 import {
   isAppCommercialDiscoveryQuery,
   isAppSellerEligibilityQuery,
-} from "./app-commercial-intelligence";
+} from "./app-commercial-detectors";
 import { isAppEntitlementProductsQuery } from "./app-entitlement-products";
+import { isSellerAddressChangeQuery } from "./seller-workspace-guidance";
 import { resolveKompisNavigationActions } from "@/lib/kompis-navigation";
 
 assert.equal(isAppEntitlementProductsQuery("Hvilke produkter kan jeg bruke?"), true);
@@ -26,17 +27,22 @@ assert.equal(isAppSellerEligibilityQuery("Kan jag sälja Aipify produkter?"), tr
 assert.equal(isAppSellerEligibilityQuery("Kan jeg sælge Aipify produkter?"), true);
 assert.equal(isAppSellerEligibilityQuery("What does Aipify cost?"), false);
 
+assert.equal(isSellerAddressChangeQuery("Kan jeg endre adressen min?"), true);
+assert.equal(isSellerAddressChangeQuery("Can I change my address?"), true);
+assert.equal(isSellerAddressChangeQuery("Hvilke produkter kan jeg bruke?"), false);
+
 const t = (key: string) => key;
 const explore = resolveKompisNavigationActions({
   surface: "app",
   audiences: ["app_customer"],
-  actionKeys: ["appExplore", "salesPartnerProduct", "aipifySellerApply", "subscription"],
+  actionKeys: ["appExplore", "salesPartnerProduct", "aipifySellerApply", "subscription", "sellerProfile"],
   t,
-  limit: 4,
+  limit: 5,
 });
 assert.ok(explore.actions.some((a) => a.actionKey === "appExplore"));
 assert.ok(explore.actions.some((a) => a.actionKey === "salesPartnerProduct"));
 assert.ok(explore.actions.some((a) => a.actionKey === "aipifySellerApply"));
+assert.ok(explore.actions.some((a) => a.actionKey === "sellerProfile"));
 assert.ok(explore.actions.every((a) => a.href.startsWith("/") && !a.href.includes("://")));
 
 console.log("app-commercial-intelligence.test.ts: ok");

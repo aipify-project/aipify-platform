@@ -30,6 +30,38 @@ export function isSellerOperationsQuery(message: string): boolean {
   );
 }
 
+/** Personal address / profile edit in Selgerpanel (Agent 1 canonical /app/profile). */
+export function isSellerAddressChangeQuery(message: string): boolean {
+  const q = message.trim().toLowerCase().replace(/[?!.]+$/g, "");
+  if (!q) return false;
+  return (
+    /\b(adresse\w*|address\w*|adres\w*|адрес\w*|direcci[oó]n)\b/.test(q) &&
+    /\b(endre|change|edit|update|ändra|ændre|zmien|змінити|cambiar|kan jeg|can i|may i)\b/.test(q)
+  );
+}
+
+export function buildSellerAddressGuidanceAnswer(locale: string): SellerGuidanceAnswer {
+  const isNo = locale === "no" || locale === "nb";
+  const isSv = locale === "sv";
+  const isDa = locale === "da";
+  const answer = isNo
+    ? "Ja — du kan endre personlig adresse i Min profil. Åpne Profil, oppdater adressen og lagre. Når adressen er fullstendig lagret, kan den låses; da ber du om retting for å låse opp. Utbetalingsinformasjon ligger under fanen Utbetaling på samme profilside."
+    : isSv
+      ? "Ja — du kan ändra personlig adress i Min profil. Öppna Profil, uppdatera adressen och spara. När adressen är komplett sparad kan den låsas; då begär du rättelse för att låsa upp. Utbetalningsuppgifter finns under fliken Utbetalning på samma profilsida."
+      : isDa
+        ? "Ja — du kan ændre personlig adresse i Min profil. Åbn Profil, opdater adressen og gem. Når adressen er fuldstændigt gemt, kan den låses; så anmoder du om rettelse for at låse op. Udbetalingsoplysninger ligger under fanen Udbetaling på samme profilside."
+        : "Yes — you can change your personal address in My profile. Open Profile, update the address, and save. When the address is fully saved it may lock; then request a correction to unlock. Payout details are under the Payout tab on the same profile page.";
+
+  return {
+    ok: true,
+    answer,
+    confidence: "moderate",
+    sourceId: "seller-profile-address",
+    sourceLabel: "Profile",
+    actionKeys: ["sellerProfile"],
+  };
+}
+
 export function buildSellerWorkspaceGuidanceAnswer(input: {
   workspace: Extract<PlatformKompisWorkspace, "growth_partner" | "merchant_sales_partner">;
   locale: string;

@@ -10758,7 +10758,13 @@
       "appSellerVsSalesPartnerNextStep": "Använd Ansök till Aipify Seller för säljarprogrammet, eller öppna Sales Partner om du vill ha ett säljarnätverk för egen organisation.",
       "actionAppExplore": "Öppna Produktbutiken",
       "actionSalesPartnerProduct": "Öppna Sales Partner-produkt",
-      "appCommercialCatalogUnverifiedIntro": "Publicerad katalog för orientering — ägarskap kunde inte verifieras, så detta är inte köprekommendationer mot en bekräftad tom ägarlista:"
+      "appCommercialCatalogUnverifiedIntro": "Publicerad katalog för orientering — ägarskap kunde inte verifieras, så detta är inte köprekommendationer mot en bekräftad tom ägarlista:",
+      "actionSellerProfile": "Öppna Min profil",
+      "productStateActive": "Licensierad · Aktiv",
+      "productStateLifetime": "Lifetime",
+      "productStateAvailable": "Tillgänglig",
+      "productStateComingSoon": "Kommer snart",
+      "productStateUnknown": "Status otillgänglig"
     },
     "hub": {
       "title": "Plattform {name}",

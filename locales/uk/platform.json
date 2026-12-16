@@ -10758,7 +10758,13 @@
       "appSellerVsSalesPartnerNextStep": "Використайте Подати заявку до Aipify Seller для програми продавця або відкрийте Sales Partner, якщо потрібна мережа продавців для власної організації.",
       "actionAppExplore": "Відкрити Магазин продуктів",
       "actionSalesPartnerProduct": "Відкрити продукт Sales Partner",
-      "appCommercialCatalogUnverifiedIntro": "Опублікований каталог для орієнтації — власність не вдалося перевірити, тож це не рекомендації купівлі щодо підтвердженого порожнього набору:"
+      "appCommercialCatalogUnverifiedIntro": "Опублікований каталог для орієнтації — власність не вдалося перевірити, тож це не рекомендації купівлі щодо підтвердженого порожнього набору:",
+      "actionSellerProfile": "Відкрити Мій профіль",
+      "productStateActive": "Ліцензовано · Активно",
+      "productStateLifetime": "Lifetime",
+      "productStateAvailable": "Доступно",
+      "productStateComingSoon": "Незабаром",
+      "productStateUnknown": "Статус недоступний"
     },
     "hub": {
       "title": "Platform {name}",

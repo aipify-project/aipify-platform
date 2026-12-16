@@ -1,7 +1,9 @@
 import { searchPlatformKnowledge } from "@/lib/companion-platform-knowledge/search";
 import type { PlatformSearchOptions } from "@/lib/companion-platform-knowledge/types";
 import { createEmptyCompanionTenantContext } from "@/lib/companion-runtime/companion-tenant-context";
+import { loadCompanionTenantContextLite } from "@/lib/companion-runtime/tenant-context";
 import { coerceToCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
+import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
 import type { Translator } from "@/lib/i18n/translate";
 import type { UserRole } from "@/lib/tenant/types";
 import {
@@ -31,6 +33,10 @@ import {
   looksLikeAppPortalGuidance,
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
+import {
+  buildSellerAddressGuidanceAnswer,
+  isSellerAddressChangeQuery,
+} from "./seller-workspace-guidance";
 import {
   resolveKompisNavigationActions,
   workspaceToNavigationSurface,
@@ -128,6 +134,8 @@ export type PlatformKompisAskResult = {
   errorCode?: string;
   faqEvidenceCount?: number;
   videoRecommendations?: KompisKnowledgeVideoRecommendation[];
+  /** Agent 1 Product Store cards — authorized hrefs only. */
+  productCards?: KompisCatalogProductCard[];
 };
 
 function resolveAskActions(input: {
@@ -268,12 +276,11 @@ export async function askPlatformKompis(
   }
 
   const platformAdminSurface = isPlatformAdminKompisWorkspace(input.scope.workspace);
-  const answerLocale = platformAdminSurface
-    ? resolvePlatformAdminAnswerLocale({
-        message,
-        uiLocale: input.scope.locale,
-      })
-    : input.scope.locale;
+  // Prefer the language of the customer's question; UI locale is fallback.
+  const answerLocale = resolvePlatformAdminAnswerLocale({
+    message,
+    uiLocale: input.scope.locale,
+  });
 
   const conversationHistory: KompisConversationTurn[] = parseBoundedConversationHistory(
     input.conversationHistory,
@@ -472,6 +479,48 @@ export async function askPlatformKompis(
     }
   }
 
+  // Seller profile address — APP Selgerpanel + Growth/Merchant seller shells.
+  if (
+    isSellerAddressChangeQuery(message) &&
+    (input.scope.workspace === "app" ||
+      input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner")
+  ) {
+    const address = buildSellerAddressGuidanceAnswer(answerLocale);
+    return {
+      ok: true,
+      answer: sanitizeKompisAnswerText(address.answer),
+      sources: [
+        {
+          id: address.sourceId,
+          label: sanitizeKompisSourceLabel(
+            address.sourceLabel,
+            input.t("platform.platformKompis.assistant.sources"),
+          ),
+          kind: "catalog",
+        },
+      ],
+      actions: resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: address.actionKeys,
+        preferActionKeysOnly: true,
+      }),
+      pageContext: toSafePageContextPayload(pageContext),
+      modelRoute,
+      confidence: address.confidence,
+      usedTool: false,
+      faqEvidenceCount: 0,
+      videoRecommendations: attachKompisKnowledgeVideosToAsk({
+        scope: input.scope,
+        videos: input.knowledgeVideos ?? [],
+        allowedProductRefs: input.allowedProductRefs,
+        allowedPanelRefs: input.allowedPanelRefs,
+      }),
+    };
+  }
+
   if (
     input.scope.workspace === "growth_partner" ||
     input.scope.workspace === "merchant_sales_partner"
@@ -553,14 +602,28 @@ export async function askPlatformKompis(
     };
   }
 
-  // APP seller eligibility — short-circuit before Core search (avoids client abort).
+  // APP seller eligibility — catalog-backed (Agent 1 Product Store), not a canned FAQ.
   if (
     input.scope.workspace === "app" &&
     (isAppSellerEligibilityQuery(message) || conversationIntent.kind === "app_seller")
   ) {
+    if (!input.supabase) {
+      return {
+        ok: false,
+        answer: "",
+        sources: [],
+        actions: [],
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: null,
+        usedTool: false,
+        errorCode: "search_failed",
+      };
+    }
     const seller = await buildAppSellerVsSalesPartnerAnswer({
       t: input.t,
       locale: answerLocale,
+      supabase: input.supabase,
     });
     return {
       ok: true,
@@ -584,6 +647,7 @@ export async function askPlatformKompis(
       confidence: seller.confidence,
       usedTool: true,
       faqEvidenceCount: 0,
+      productCards: seller.productCards,
       videoRecommendations: attachKompisKnowledgeVideosToAsk({
         scope: input.scope,
         videos: input.knowledgeVideos ?? [],
@@ -593,11 +657,24 @@ export async function askPlatformKompis(
     };
   }
 
-  // APP module/product order discovery — catalog + entitlements (not unbounded search).
+  // APP module/product order discovery — same Product Store catalog as /app/explore.
   if (
     input.scope.workspace === "app" &&
     (isAppCommercialDiscoveryQuery(message) || conversationIntent.kind === "app_commercial")
   ) {
+    if (!input.supabase) {
+      return {
+        ok: false,
+        answer: "",
+        sources: [],
+        actions: [],
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: null,
+        usedTool: false,
+        errorCode: "search_failed",
+      };
+    }
     const discovery = await buildAppCommercialDiscoveryAnswer({
       t: input.t,
       locale: answerLocale,
@@ -625,6 +702,7 @@ export async function askPlatformKompis(
       confidence: discovery.confidence,
       usedTool: true,
       faqEvidenceCount: 0,
+      productCards: discovery.productCards,
       videoRecommendations: attachKompisKnowledgeVideosToAsk({
         scope: input.scope,
         videos: input.knowledgeVideos ?? [],
@@ -665,7 +743,6 @@ export async function askPlatformKompis(
             id: "customer-license-center",
             label: input.t("platform.platformKompis.assistant.appProductsSourceLabel"),
             kind: "entitlement",
-            href: undefined,
           },
         ],
         actions: resolveAskActions({
@@ -680,6 +757,7 @@ export async function askPlatformKompis(
         confidence: entitlement.confidence,
         usedTool: true,
         faqEvidenceCount: 0,
+        productCards: entitlement.productCards,
         videoRecommendations: attachKompisKnowledgeVideosToAsk({
           scope: input.scope,
           videos: input.knowledgeVideos ?? [],
@@ -731,16 +809,24 @@ export async function askPlatformKompis(
   }
 
   const customerApp = input.customerAppDict ?? {};
-  // Non-APP Platform Kompis shells must not enter APP companion tenant orchestration.
-  // Passing the cookie supabase client without an empty tenantContext causes
-  // orchestrateCompanionSearch → loadCompanionTenantContext to await dozens of
-  // APP RPCs (get_app_organization_context, license hub, pack loaders, …).
-  // Production evidence: wall 20–105s with ~70–190ms CPU (I/O wait), then
-  // search_failed — same pattern marketing public companion already avoids.
-  // APP commercial/entitlement questions are handled above with targeted Core reads.
-  // Unbounded companion tenant orchestration here caused 20–105s I/O waits and client
-  // AbortError ("Forespørselen ble avbrutt"). Use empty tenant for knowledge search;
-  // product/seller/agreement facts stay on the short-circuit paths above.
+  // Platform/public: empty tenant — never run APP pack fan-out on operator shells.
+  // APP / seller: lite tenant (org, license, permissions, discovery, identity, memory)
+  // preserves authorized customer knowledge without the full pack/domain load that
+  // caused 20–105s hangs. Full loadCompanionTenantContext stays for companion surfaces.
+  const customerAskWorkspace =
+    input.scope.workspace === "app" ||
+    input.scope.workspace === "growth_partner" ||
+    input.scope.workspace === "merchant_sales_partner";
+
+  let tenantContext = createEmptyCompanionTenantContext({
+    locale: coerceToCustomerActiveLocale(answerLocale),
+  });
+  if (customerAskWorkspace && input.supabase) {
+    tenantContext = await loadCompanionTenantContextLite(input.supabase, {
+      locale: answerLocale,
+    });
+  }
+
   const searchOptions: PlatformSearchOptions = {
     t: input.t,
     locale: answerLocale,
@@ -749,10 +835,8 @@ export async function askPlatformKompis(
       userRole: input.userRole,
     },
     getSearchTermsArray: (key) => getSearchTermsArray(customerApp, key),
-    supabase: undefined,
-    tenantContext: createEmptyCompanionTenantContext({
-      locale: coerceToCustomerActiveLocale(answerLocale),
-    }),
+    supabase: customerAskWorkspace ? input.supabase : undefined,
+    tenantContext,
     companionSurface: false,
   };
 

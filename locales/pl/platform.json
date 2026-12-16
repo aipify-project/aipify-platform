@@ -10758,7 +10758,13 @@
       "appSellerVsSalesPartnerNextStep": "Użyj Aplikuj do Aipify Seller dla programu sprzedawcy albo otwórz Sales Partner, jeśli chcesz sieć sprzedawców dla własnej organizacji.",
       "actionAppExplore": "Otwórz Sklep produktów",
       "actionSalesPartnerProduct": "Otwórz produkt Sales Partner",
-      "appCommercialCatalogUnverifiedIntro": "Opublikowany katalog orientacyjny — własności nie udało się zweryfikować, więc to nie są rekomendacje zakupu wobec potwierdzonego pustego zestawu:"
+      "appCommercialCatalogUnverifiedIntro": "Opublikowany katalog orientacyjny — własności nie udało się zweryfikować, więc to nie są rekomendacje zakupu wobec potwierdzonego pustego zestawu:",
+      "actionSellerProfile": "Otwórz Mój profil",
+      "productStateActive": "Licencjonowany · Aktywny",
+      "productStateLifetime": "Lifetime",
+      "productStateAvailable": "Dostępny",
+      "productStateComingSoon": "Wkrótce",
+      "productStateUnknown": "Status niedostępny"
     },
     "hub": {
       "title": "Platform {name}",

@@ -561,3 +561,102 @@ export async function loadCompanionTenantContext(
     commandBriefBundle,
   });
 }
+
+/**
+ * Ask-path tenant context for APP / seller shells.
+ * Loads organization, license, permissions, discovery, identity, and memory —
+ * the customer facts Kompis needs — without the full pack/domain fan-out that
+ * caused 20–105s ask hangs. Full `loadCompanionTenantContext` remains for
+ * companion surfaces that need every domain pack.
+ */
+export async function loadCompanionTenantContextLite(
+  supabase: SupabaseClient,
+  options?: { locale?: string },
+): Promise<CompanionTenantContext> {
+  const locale = coerceToCustomerActiveLocale(options?.locale);
+
+  try {
+    const [orgContext, hubResult, permissionsResult, licenseResult] = await Promise.all([
+      resolveAppOrganizationContext(supabase),
+      supabase.rpc("get_app_portal_integrations_hub"),
+      supabase.rpc("get_identity_permissions_dashboard"),
+      supabase.rpc("get_customer_license_center"),
+    ]);
+
+    const subscription = parseCustomerLicenseCenter(licenseResult.data);
+    const planKey =
+      normalizePlanKey(subscription?.planKey) ??
+      normalizePlanKey(orgContext.plan_name?.replace(/\s+/g, "_"));
+    const subscriptionStatus = subscription?.status ?? orgContext.license_status ?? null;
+
+    const permissionsDashboard = permissionsResult.error
+      ? null
+      : parseIdentityPermissionsDashboard(permissionsResult.data);
+    const effectivePermissions = permissionsDashboard?.user_permissions ?? [];
+
+    const { primaryVerifiedProvider, connectedProviders } = parseVerifiedProviders(hubResult.data);
+    const organizationId = orgContext.organization_id;
+
+    const [organizationDefaultLocale, activeBusinessPacks, discovery, identityContext, memoryLoad] =
+      await Promise.all([
+        loadOrganizationDefaultLocale(supabase, organizationId),
+        loadActiveBusinessPacks(supabase),
+        loadCompanionDiscoveryContext(supabase, organizationId),
+        loadCompanionIdentityContext(supabase, locale),
+        loadCompanionMemoryContext(supabase, { locale }),
+      ]);
+
+    const businessPackContext = await loadCompanionBusinessPackContext(supabase, {
+      activeBusinessPacks,
+      subscriptionStatus,
+      effectivePermissions,
+    });
+
+    const schemaContext = loadCompanionSchemaContext({
+      discovery,
+      businessPackContext,
+      connectedProviders,
+      effectivePermissions,
+    });
+
+    const toolRegistry = loadCompanionToolRegistry({
+      discovery,
+      businessPackContext,
+      connectedProviders,
+      entitledCapabilities: businessPackContext.entitledCapabilities,
+      schemaContext,
+      effectivePermissions,
+    });
+
+    return createEmptyCompanionTenantContext({
+      organizationId,
+      companyId: orgContext.company_id,
+      organizationName: orgContext.workspace_name ?? orgContext.licensed_to,
+      organizationRole:
+        (orgContext.organization_role as CompanionTenantContext["organizationRole"]) ?? null,
+      planKey,
+      subscriptionStatus,
+      activeBusinessPacks,
+      verifiedIntegrations: connectedProviders,
+      enabledFeatures: deriveEnabledPortalFeatures(planKey),
+      effectivePermissions,
+      locale,
+      organizationDefaultLocale,
+      primaryVerifiedProvider,
+      connectedProviders,
+      discovery,
+      businessPackContext,
+      entitledCapabilities: businessPackContext.entitledCapabilities,
+      enabledModules: businessPackContext.enabledModules,
+      schemaContext,
+      availableEntities: schemaContext.availableEntities,
+      availableOperations: schemaContext.availableOperations,
+      toolRegistry,
+      identityContext,
+      memoryContext: memoryLoad.memoryContext,
+      confirmedOrganizationKnowledgeAvailable: memoryLoad.confirmedOrganizationKnowledgeAvailable,
+    });
+  } catch {
+    return createEmptyCompanionTenantContext({ locale });
+  }
+}

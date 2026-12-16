@@ -1,289 +1,111 @@
 /**
- * APP Kompis — commercial discovery from Agent 1 catalog + tenant entitlement reads.
- * Never invents owned=0 on failed reads. Never recommends products already owned.
+ * APP Kompis — commercial discovery from Agent 1 Product Store catalog + entitlements.
+ * Same registry as /app/explore, Platform, and seller surfaces — no parallel catalog.
+ * Never invents owned=0 on failed reads. Never recommends owned products.
  * Never offers checkout for families that are not purchase-open.
- * Shared Core path — not a parallel intelligence engine.
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import {
-  buildCommercialPlanComparisonAnswer,
-  formatManifestNokMajor,
-  listCommercialProductKnowledge,
-  type CommercialProductKnowledge,
-} from "@/lib/app-commerce/commercial-product-knowledge";
-import {
-  getCommerceActivationRow,
-  type CommerceProductFamily,
-} from "@/lib/app-commerce/commerce-product-activation-policy";
-import {
-  buildWorkspaceProductCards,
-  type WorkspaceProductCardModel,
-} from "@/lib/commercial-packages/product-hero";
-import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kompis-product-access";
-import {
-  productAccessReadsUnavailable,
-  type KompisProductAccessRead,
-  type WorkspaceLicenseRead,
-} from "@/lib/commercial-packages/portfolio-presentation";
 import type { Translator } from "@/lib/i18n/translate";
+import {
+  loadAppCatalogForKompisAsk,
+  type KompisCatalogProductCard,
+} from "./load-app-catalog-for-ask";
+
+export {
+  isAppCommercialDiscoveryQuery,
+  isAppSellerEligibilityQuery,
+} from "./app-commercial-detectors";
 
 export type AppCommercialAnswer = {
   ok: true;
   answer: string;
   actionKeys: string[];
   confidence: "high" | "medium";
+  productCards: KompisCatalogProductCard[];
 };
 
-function nordicLocale(locale: string): boolean {
-  return locale === "no" || locale === "nb" || locale === "sv" || locale === "da";
+function stateLabel(card: KompisCatalogProductCard, t: Translator): string {
+  if (card.lifetime && card.state === "active") {
+    return t("customerApp.customerCatalog.stateLifetime");
+  }
+  if (card.state === "active") return t("customerApp.customerCatalog.stateActive");
+  if (card.state === "coming_later") return t("customerApp.customerCatalog.stateComingLater");
+  if (card.state === "not_licensed") return t("customerApp.customerCatalog.stateNotLicensed");
+  return t("customerApp.customerCatalog.stateUnknown");
 }
 
-function familyDisplayName(family: CommerceProductFamily, locale: string, t: Translator): string {
-  const key =
-    family === "kompis_web"
-      ? "customerApp.customerCatalog.kompisWebTitle"
-      : family === "kompis_bedrift"
-        ? "customerApp.customerCatalog.kompisBedriftTitle"
-        : family === "sales_partner"
-          ? "customerApp.customerCatalog.salesPartnerTitle"
-          : family === "design_pack"
-            ? "platform.platformKompis.assistant.appCommercialDesignPackName"
-            : family === "aipify_booking"
-              ? "platform.platformKompis.assistant.appCommercialBookingName"
-              : family === "aipify_rental"
-                ? "platform.platformKompis.assistant.appCommercialRentalName"
-                : null;
-  if (key) {
-    const label = t(key);
-    if (label && !label.startsWith("customerApp.") && !label.startsWith("platform.")) {
-      return label;
-    }
-  }
-  if (family === "kompis_web") return nordicLocale(locale) ? "Kompis Web" : "Buddy Web";
-  if (family === "kompis_bedrift") return nordicLocale(locale) ? "Kompis Bedrift" : "Buddy Business";
-  if (family === "sales_partner") return "Sales Partner";
-  if (family === "design_pack") return "Design Pack";
-  if (family === "aipify_booking") return "Aipify Booking";
-  if (family === "aipify_rental") return "Aipify Rental";
-  return family;
-}
-
-/** Modules / products the customer can order, buy, or activate. */
-export function isAppCommercialDiscoveryQuery(message: string): boolean {
-  const q = message.trim().toLowerCase().replace(/[?!.]+$/g, "");
-  if (!q) return false;
-
-  const mentionsCatalog =
-    /\b(moduler?|modules?|produkter?|products?|pakker?|packages?|add[- ]?ons?|tillegg|upgrades?|oppgrader)\b/.test(
-      q,
-    );
-  // Order/buy intent — do not steal pure “what can I use” entitlement questions.
-  const mentionsOrder =
-    /\b(bestille|bestill|order|buy|kjøp|köp|køb|purchase|subscribe|abonnement|kan jeg få|can i (get|order|buy)|what can i (order|buy)|which .+ can i (order|buy))\b/.test(
-      q,
-    );
-
-  if (mentionsCatalog && mentionsOrder) return true;
-
-  if (
-    /^(hvilke?n?\s+moduler?\s+kan\s+jeg\s+bestille|which\s+modules?\s+can\s+i\s+(order|buy)|what\s+modules?\s+can\s+i\s+(order|buy))$/.test(
-      q,
-    )
-  ) {
-    return true;
-  }
-
-  return false;
-}
-
-/** Sell Aipify products / become seller vs buy Sales Partner for own org. */
-export function isAppSellerEligibilityQuery(message: string): boolean {
-  const q = message.trim().toLowerCase().replace(/[?!.]+$/g, "");
-  if (!q) return false;
-
-  if (
-    /\b(kan jeg selge|can i sell|may i sell|kan jag sälja|kan jeg sælge|czy mogę sprzedawać|чи можу я продавати|puedo vender)\b/.test(
-      q,
-    ) &&
-    /\b(aipify|produkter?|products?)\b/.test(q)
-  ) {
-    return true;
-  }
-
-  if (
-    /\b(selge|sell|sälja|sælge|sprzeda|продава)\b/.test(q) &&
-    /\b(aipify)\b/.test(q) &&
-    /\b(produkter?|products?|produkt)\b/.test(q)
-  ) {
-    return true;
-  }
-
-  if (
-    /\b(bli\s+(en\s+)?(aipify\s+)?selger|become\s+(an\s+)?(aipify\s+)?seller|seller program|selgerprogram)\b/.test(
-      q,
-    )
-  ) {
-    return true;
-  }
-
-  if (
-    /\b(sales\s*partner)\b/.test(q) &&
-    /\b(vs|versus|eller|or|forskjell|difference|difference between|skillnad)\b/.test(q)
-  ) {
-    return true;
-  }
-
-  return false;
-}
-
-function cardOwned(card: WorkspaceProductCardModel): boolean {
-  return card.inMyProducts && (card.status === "active" || card.status === "unknown");
-}
-
-function ownedFamiliesFromCards(cards: WorkspaceProductCardModel[]): Set<CommerceProductFamily> {
-  const owned = new Set<CommerceProductFamily>();
-  for (const card of cards) {
-    if (!cardOwned(card)) continue;
-    if (card.id === "kompis_web") owned.add("kompis_web");
-    if (card.id === "kompis_bedrift") owned.add("kompis_bedrift");
-    if (card.id === "sales_partner") owned.add("sales_partner");
-  }
-  return owned;
-}
-
-function ownershipUnverified(access: KompisProductAccessRead): boolean {
-  return productAccessReadsUnavailable(access);
-}
-
-function planSnippet(knowledge: CommercialProductKnowledge, locale: string): string | null {
-  if (knowledge.plans.length === 0) return null;
-  const monthly = knowledge.plans.find((p) => p.interval === "month");
-  const annual = knowledge.plans.find((p) => p.interval === "year");
-  const oneTime = knowledge.plans.find((p) => p.interval === "one_time");
-  const parts: string[] = [];
-  if (monthly) {
-    parts.push(
-      `${formatManifestNokMajor(monthly.unitAmountMinor, locale)}${
-        locale === "no" || locale === "nb"
-          ? "/mnd"
-          : locale === "sv"
-            ? "/mån"
-            : locale === "da"
-              ? "/md."
-              : "/month"
-      }`,
-    );
-  }
-  if (annual) {
-    parts.push(
-      `${formatManifestNokMajor(annual.unitAmountMinor, locale)}${
-        locale === "no" || locale === "nb" || locale === "sv" || locale === "da" ? "/år" : "/year"
-      }`,
-    );
-  }
-  if (oneTime && parts.length === 0) {
-    parts.push(
-      `${formatManifestNokMajor(oneTime.unitAmountMinor, locale)}${
-        locale === "no" || locale === "nb" ? " engangs" : " one-time"
-      }`,
-    );
-  }
-  return parts.length > 0 ? parts.join(" · ") : null;
+function isOwned(card: KompisCatalogProductCard): boolean {
+  return card.state === "active";
 }
 
 /**
- * Build APP commercial discovery: owned vs available vs coming-soon from Core reads + catalog.
+ * Build APP commercial discovery from the shared Product Store catalog.
  */
 export async function buildAppCommercialDiscoveryAnswer(input: {
   t: Translator;
   locale: string;
-  /** Optional — unused for reads today (cookie client); reserved for ask-scoped clients. */
-  supabase?: SupabaseClient;
+  supabase: SupabaseClient;
 }): Promise<AppCommercialAnswer> {
-  const { t, locale } = input;
-  const reads = await loadSubscriptionProductReads();
-  const accessUnavailable = ownershipUnverified(reads.access);
-  const cards = buildWorkspaceProductCards(reads.access);
-  const ownedFamilies = accessUnavailable ? new Set<CommerceProductFamily>() : ownedFamiliesFromCards(cards);
-  const catalog = listCommercialProductKnowledge(locale);
+  const { t, locale, supabase } = input;
+  const read = await loadAppCatalogForKompisAsk({ supabase, t, locale });
 
   const lines: string[] = [];
-  const planName = reads.license.planName?.trim();
-  if (planName) {
+  if (read.planName) {
     lines.push(
-      t("platform.platformKompis.assistant.appProductsPlanLine").replaceAll("{plan}", planName),
+      t("platform.platformKompis.assistant.appProductsPlanLine").replaceAll("{plan}", read.planName),
     );
-  } else if (accessUnavailable) {
+  } else if (read.accessUnavailable || read.billingUnavailable) {
     lines.push(t("platform.platformKompis.assistant.appProductsPlanUnverified"));
   }
 
-  const ownedLabels = cards
-    .filter((c) => !accessUnavailable && cardOwned(c))
-    .map((c) => familyDisplayName(c.id, locale, t));
+  const owned = read.cards.filter(isOwned);
+  const available = read.cards.filter(
+    (c) => !isOwned(c) && c.state !== "coming_later" && c.state !== "unknown",
+  );
+  const comingSoon = read.cards.filter((c) => c.state === "coming_later");
+  const unknown = read.cards.filter((c) => c.state === "unknown");
 
-  if (accessUnavailable) {
+  if (read.accessUnavailable) {
     lines.push(t("platform.platformKompis.assistant.appProductsOwnedUnverified"));
-  } else if (ownedLabels.length > 0) {
+  } else if (owned.length > 0) {
     lines.push(t("platform.platformKompis.assistant.appProductsOwnedIntro"));
-    for (const label of ownedLabels) lines.push(`• ${label}`);
+    for (const card of owned.slice(0, 12)) {
+      lines.push(`• ${card.title} — ${stateLabel(card, t)}`);
+    }
   } else {
     lines.push(t("platform.platformKompis.assistant.appProductsOwnedEmpty"));
   }
 
   lines.push("");
-  // When ownership reads failed, show catalog for orientation but never frame it as
-  // “you do not own these” / purchase recommendations against a fake empty owned set.
-  lines.push(
-    accessUnavailable
-      ? t("platform.platformKompis.assistant.appCommercialCatalogUnverifiedIntro")
-      : t("platform.platformKompis.assistant.appCommercialAvailableIntro"),
-  );
-
-  const recommendable: CommercialProductKnowledge[] = [];
-  const comingSoon: CommercialProductKnowledge[] = [];
-
-  for (const item of catalog) {
-    const activation = getCommerceActivationRow(item.family);
-    if (!activation.presentInCatalog && item.plans.length === 0) continue;
-    if (!accessUnavailable && ownedFamilies.has(item.family)) continue;
-    if (
-      activation.activation === "coming_soon_agent" ||
-      activation.activation === "gated_owner_yes"
-    ) {
-      comingSoon.push(item);
-      continue;
+  if (read.accessUnavailable) {
+    lines.push(t("platform.platformKompis.assistant.appCommercialCatalogUnverifiedIntro"));
+    for (const card of read.cards.slice(0, 10)) {
+      const price = card.priceLabel ? ` — ${card.priceLabel}` : "";
+      lines.push(`• ${card.title}${price}`);
     }
-    if (item.mayOpenPurchase || activation.activation === "operational_catalog") {
-      recommendable.push(item);
-    } else {
-      comingSoon.push(item);
-    }
-  }
-
-  if (recommendable.length === 0 && comingSoon.length === 0) {
-    lines.push(t("platform.platformKompis.assistant.appCommercialAvailableEmpty"));
   } else {
-    for (const item of recommendable) {
-      const name = familyDisplayName(item.family, locale, t);
-      const price = planSnippet(item, locale);
-      if (accessUnavailable) {
-        lines.push(price ? `• ${name} — ${price}` : `• ${name}`);
-        continue;
-      }
-      const purchaseOpen = item.mayOpenPurchase
+    lines.push(t("platform.platformKompis.assistant.appCommercialAvailableIntro"));
+    if (available.length === 0 && comingSoon.length === 0) {
+      lines.push(t("platform.platformKompis.assistant.appCommercialAvailableEmpty"));
+    }
+    for (const card of available.slice(0, 10)) {
+      const price = card.priceLabel ? ` — ${card.priceLabel}` : "";
+      const purchase = card.checkoutEnabled
         ? t("platform.platformKompis.assistant.appCommercialPurchaseOpen")
         : t("platform.platformKompis.assistant.appCommercialPurchaseClosed");
-      lines.push(price ? `• ${name} — ${price}. ${purchaseOpen}` : `• ${name}. ${purchaseOpen}`);
+      lines.push(`• ${card.title}${price}. ${purchase}`);
     }
-  }
-
-  if (comingSoon.length > 0) {
-    lines.push("");
-    lines.push(t("platform.platformKompis.assistant.appCommercialComingSoonIntro"));
-    for (const item of comingSoon) {
-      const name = familyDisplayName(item.family, locale, t);
-      lines.push(`• ${name}`);
+    if (comingSoon.length > 0) {
+      lines.push("");
+      lines.push(t("platform.platformKompis.assistant.appCommercialComingSoonIntro"));
+      for (const card of comingSoon.slice(0, 8)) {
+        lines.push(`• ${card.title}`);
+      }
+    }
+    if (unknown.length > 0 && owned.length === 0 && available.length === 0) {
+      lines.push("");
+      lines.push(t("platform.platformKompis.assistant.appProductsAvailableUnverified"));
     }
   }
 
@@ -291,15 +113,26 @@ export async function buildAppCommercialDiscoveryAnswer(input: {
   lines.push(t("platform.platformKompis.assistant.appCommercialNextStep"));
 
   const actionKeys = ["subscription", "appExplore"];
-  if (!ownedFamilies.has("sales_partner") && !accessUnavailable) {
+  const salesCard = read.cards.find(
+    (c) => c.id === "sales_partner" || c.id.includes("sales_partner"),
+  );
+  if (salesCard && !isOwned(salesCard) && !read.accessUnavailable) {
     actionKeys.push("salesPartnerProduct");
   }
+
+  // Cards for UI: owned first for use-questions handled elsewhere; here prefer available + owned.
+  const productCards = [
+    ...owned,
+    ...available.filter((c) => c.checkoutEnabled || Boolean(c.href)),
+    ...comingSoon,
+  ].slice(0, 6);
 
   return {
     ok: true,
     answer: lines.filter(Boolean).join("\n").trim(),
     actionKeys,
-    confidence: accessUnavailable ? "medium" : "high",
+    confidence: read.accessUnavailable || read.billingUnavailable ? "medium" : "high",
+    productCards,
   };
 }
 
@@ -309,12 +142,14 @@ export async function buildAppCommercialDiscoveryAnswer(input: {
 export async function buildAppSellerVsSalesPartnerAnswer(input: {
   t: Translator;
   locale: string;
+  supabase: SupabaseClient;
 }): Promise<AppCommercialAnswer> {
-  const { t, locale } = input;
-  const reads = await loadSubscriptionProductReads();
-  const cards = buildWorkspaceProductCards(reads.access);
-  const salesOwned = cards.some((c) => c.id === "sales_partner" && cardOwned(c));
-  const accessUnavailable = ownershipUnverified(reads.access);
+  const { t, locale, supabase } = input;
+  const read = await loadAppCatalogForKompisAsk({ supabase, t, locale });
+  const salesCard = read.cards.find(
+    (c) => c.id === "sales_partner" || c.id.includes("sales_partner"),
+  );
+  const salesOwned = salesCard ? isOwned(salesCard) : false;
 
   const lines = [
     t("platform.platformKompis.assistant.appSellerVsSalesPartnerIntro"),
@@ -324,24 +159,28 @@ export async function buildAppSellerVsSalesPartnerAnswer(input: {
     "",
   ];
 
-  if (accessUnavailable) {
+  if (read.accessUnavailable) {
     lines.push(t("platform.platformKompis.assistant.appSalesPartnerOwnershipUnverified"));
   } else if (salesOwned) {
     lines.push(t("platform.platformKompis.assistant.appSalesPartnerAlreadyOwned"));
-  } else {
+  } else if (salesCard) {
     lines.push(t("platform.platformKompis.assistant.appSalesPartnerAvailable"));
-    const comparison = buildCommercialPlanComparisonAnswer("sales_partner", locale);
-    if (comparison) {
-      lines.push("");
-      lines.push(comparison.answer);
+    if (salesCard.priceLabel) {
+      lines.push(`• ${salesCard.title} — ${salesCard.priceLabel}`);
     }
+    if (!salesCard.checkoutEnabled) {
+      lines.push(t("platform.platformKompis.assistant.appCommercialPurchaseClosed"));
+    }
+  } else {
+    // Catalog missing Sales Partner row — do not invent; point to Product Store.
+    lines.push(t("platform.platformKompis.assistant.appCommercialAvailableEmpty"));
   }
 
   lines.push("");
   lines.push(t("platform.platformKompis.assistant.appSellerVsSalesPartnerNextStep"));
 
   const actionKeys = ["aipifySellerApply"];
-  if (!salesOwned && !accessUnavailable) {
+  if (!salesOwned && !read.accessUnavailable) {
     actionKeys.push("salesPartnerProduct");
   }
   actionKeys.push("subscription");
@@ -351,6 +190,7 @@ export async function buildAppSellerVsSalesPartnerAnswer(input: {
     answer: lines.filter(Boolean).join("\n").trim(),
     actionKeys,
     confidence: "high",
+    productCards: salesCard && !salesOwned ? [salesCard] : salesCard && salesOwned ? [salesCard] : [],
   };
 }
 
@@ -358,17 +198,30 @@ export async function buildAppSellerVsSalesPartnerAnswer(input: {
 export async function buildAppEntitlementCommercialAppendix(input: {
   t: Translator;
   locale: string;
-}): Promise<{ appendix: string; actionKeys: string[]; license: WorkspaceLicenseRead }> {
-  const reads = await loadSubscriptionProductReads();
+  supabase: SupabaseClient;
+}): Promise<{
+  appendix: string;
+  actionKeys: string[];
+  productCards: KompisCatalogProductCard[];
+  planName: string | null;
+}> {
   const discovery = await buildAppCommercialDiscoveryAnswer(input);
   const marker = input.t("platform.platformKompis.assistant.appCommercialAvailableIntro");
+  const unverified = input.t("platform.platformKompis.assistant.appCommercialCatalogUnverifiedIntro");
   const parts = discovery.answer.split("\n");
-  const startIdx = parts.findIndex((line) => line.trim() === marker.trim() || line.includes(marker.slice(0, 28)));
+  const startIdx = parts.findIndex(
+    (line) =>
+      line.trim() === marker.trim() ||
+      line.trim() === unverified.trim() ||
+      line.includes(marker.slice(0, 28)) ||
+      line.includes(unverified.slice(0, 28)),
+  );
   const appendix = (startIdx >= 0 ? parts.slice(startIdx) : parts.slice(-8)).join("\n").trim();
 
   return {
     appendix,
     actionKeys: discovery.actionKeys,
-    license: reads.license,
+    productCards: discovery.productCards.filter((c) => !isOwned(c)).slice(0, 4),
+    planName: null,
   };
 }

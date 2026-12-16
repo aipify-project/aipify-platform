@@ -128,6 +128,7 @@ export async function POST(request: NextRequest) {
       answer: result.answer,
       sources: result.sources,
       actions: result.actions ?? [],
+      productCards: result.productCards ?? [],
       pageContext: result.pageContext,
       workspace: access.workspace,
       modelRoute: {
