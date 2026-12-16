@@ -166,7 +166,9 @@
       "growthPartnersMarketing": "Markedsføring",
       "growthPartnersMaterials": "Godkendt salgsmateriale",
       "growthPartnersEmailTemplates": "E-mailskabeloner",
-      "growthPartnersProfile": "Min profil"
+      "growthPartnersProfile": "Min profil",
+      "growthPartnersTools": "Salgsværktøjer",
+      "growthPartnersMessages": "Beskeder"
     },
     "dashboard": {
       "title": "APP-dashboard",

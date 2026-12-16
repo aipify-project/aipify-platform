@@ -166,7 +166,9 @@
       "growthPartnersMarketing": "Marketing",
       "growthPartnersMaterials": "Approved sales materials",
       "growthPartnersEmailTemplates": "Email templates",
-      "growthPartnersProfile": "My profile"
+      "growthPartnersProfile": "My profile",
+      "growthPartnersTools": "Sales tools",
+      "growthPartnersMessages": "Messages"
     },
     "dashboard": {
       "title": "APP Dashboard",

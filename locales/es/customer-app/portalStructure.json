@@ -198,7 +198,9 @@
       "growthPartnersMarketing": "Marketing",
       "growthPartnersMaterials": "Material de ventas aprobado",
       "growthPartnersEmailTemplates": "Plantillas de correo",
-      "growthPartnersProfile": "Mi perfil"
+      "growthPartnersProfile": "Mi perfil",
+      "growthPartnersTools": "Herramientas de venta",
+      "growthPartnersMessages": "Mensajes"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",

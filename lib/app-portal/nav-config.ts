@@ -44,6 +44,8 @@ export type AppPortalNavId =
   | "growthPartnersMarketing"
   | "growthPartnersMaterials"
   | "growthPartnersEmailTemplates"
+  | "growthPartnersTools"
+  | "growthPartnersMessages"
   | "growthPartnersProfile"
   | "kompisWebDashboard"
   | "kompisWebQa"
@@ -607,6 +609,12 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
   if (pathname.startsWith("/app/sales-partner/profile")) {
     return "growthPartnersProfile";
   }
+  if (pathname.startsWith("/app/sales-partner/tools")) {
+    return "growthPartnersTools";
+  }
+  if (pathname.startsWith("/app/sales-partner/messages")) {
+    return "growthPartnersMessages";
+  }
   if (pathname.startsWith("/app/sales-partner/marketing")) {
     return "growthPartnersMarketing";
   }
@@ -624,11 +632,8 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
   ) {
     return "salesPartnerSales";
   }
-  if (
-    pathname.startsWith("/app/sales-partner/messages") ||
-    pathname.startsWith("/partners/account/messages")
-  ) {
-    return "salesPartnerMessages";
+  if (pathname.startsWith("/partners/account/messages")) {
+    return "growthPartnersMessages";
   }
   if (
     pathname.startsWith("/app/sales-partner/settings") ||

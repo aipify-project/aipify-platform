@@ -132,6 +132,15 @@ export type {
   CommercialJourneyReadinessV2,
 } from "./commercial-journey-readiness-v2";
 export {
+  COMMERCIAL_ACTIVATION_STAGES_CONTRACT_ID,
+  buildCommercialActivationStagesV5,
+} from "./commercial-activation-stages-v5";
+export type {
+  CommercialActivationStage,
+  CommercialActivationStageStatus,
+  CommercialActivationStagesV5,
+} from "./commercial-activation-stages-v5";
+export {
   COMMERCE_PRODUCT_ACTIVATION_POLICY_V3,
   getCommerceActivationRow,
   listPurchaseBlockedFamilies,

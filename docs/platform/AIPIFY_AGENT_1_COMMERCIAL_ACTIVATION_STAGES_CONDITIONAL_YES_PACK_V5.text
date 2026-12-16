@@ -1,0 +1,131 @@
+AIPIFY — CONDITIONAL YES PACK V5 (PREPARED — NOT EXECUTED)
+TITLE: Consolidated commercial activation stages (remaining)
+DATE: 2026-12-16
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO ENV · NO SQL APPLY · NO STRIPE WRITES · NO CHARGES
+FEATURE_OWNER: PLATFORM (checkout/org) · CUSTOMER APP (Demo registration / seller) · Agent 5 (Booking/Rental purchase)
+REPO: aipify-project/aipify-platform
+CODE_CONTRACT: lib/app-commerce/commercial-activation-stages-v5.ts
+  SHA-256: 7ebc70f18f9c38dd5a2998073e335671cb54a6c8e9171d10858d5c3ca60c02c3
+THIS_PACK: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_STAGES_CONDITIONAL_YES_PACK_V5.text
+  Exact SHA-256 of this file is recorded in V5 RESULT after push (avoid self-hash drift).
+
+========================================================================
+DO NOT REPEAT (ALREADY DONE)
+========================================================================
+  - YES_PRODUCTION_LIVE_STRIPE_PRICES / sealed 51 LIVE bindings — DONE
+  - Finance RLS P0 Production apply — DONE (service_role DML residual documented separately)
+  - Booking/Rental overlap SQL Production apply (Agent 5) — DONE
+    RESULT SHA-256: eda0bcd9915274b4abe1ca0a376ed2d8e66a5050397676108f39e86011193e43
+    Path: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_OVERLAP_SQL_PRODUCTION_APPLY_RESULT.text
+  - Overlap SQL DONE ≠ purchase open. CHECKOUT_OPEN_FOR_BOOKING_RENTAL remains false.
+
+========================================================================
+MANDATORY ORDER (copy-ready)
+========================================================================
+1) Agent 2 confirms passwordless for demo@aipify.ai
+2) YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 + organization_number=<verified>
+3) RO verify ordinary org UUID · then YES_AUTHORIZED_CUSTOMER_ORG organization_id=<uuid>
+   on BOTH Production projects (aipify-platform + aipify-platform-iz5z)
+4) YES_PRODUCTION_CHECKOUT_FLAGS (both aliases; never TEST)
+5) YES_FIRST_ORDINARY_APP_PURCHASE for named product
+   (default Sales Partner Starter month unless owner names another)
+6) Optional separate stages (not implied by 1–5):
+   - YES_DESIGN_PACK_CHECKOUT_LIVE
+   - YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS
+   - YES_PRODUCTION_SPACE_PACK_LIVE_BIND (after owner-supplied LIVE price IDs)
+   - YES_RETIRE_AUTHENTICATED_PARTNERS_SHELL (after Selgerpanel visual QA)
+
+========================================================================
+ARTIFACT INDEX (committed references)
+========================================================================
+Demo ordinary org pack
+  Path: docs/platform/AIPIFY_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_YES_PACK_V1.text
+  SHA-256: 1ad40d89edc289e5c353b8b929be03c00689c07bf220fc6af5915c862fa1cc8b
+  Token: YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+  Status: ready_awaiting_yes (Agent 2 passwordless prerequisite)
+
+Checkout + authorized org pack
+  Path: docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
+  SHA-256: e2bf903440f9087d6f45b20a48c9795367c3312ea4095cfd0a5994dea9a6191c
+  Tokens: YES_AUTHORIZED_CUSTOMER_ORG → YES_PRODUCTION_CHECKOUT_FLAGS
+  Status: blocked_dependency until Demo org UUID exists
+
+A5 → A1 purchase / entitlement / menu handoff
+  Path: docs/architecture/AIPIFY_AGENT_5_TO_AGENT_1_BOOKING_RENTAL_PURCHASE_ENTITLEMENT_MENU_HANDOFF_V6.text
+  SHA-256: 57870d515e03d39af38a45c71859641d383080f7cbab1914e50c251527523963
+  Code: lib/aipify-booking-rental/v6/a1-purchase-menu-activation.ts
+  Code SHA-256: ebce1359028ed08997f36593cc75374567520a1a9ed534d0036193b79d4b9cac
+  Token: YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS
+  Status: blocked_peer (purchasable=false; preserve 24 LIVE Booking/Rental prices)
+
+Space Pack gap (absent from sealed 51)
+  Path: lib/app-commerce/space-pack-manifest-gap-v4.ts
+  SHA-256: 96bc6b33edb66c51b254344d80b455710862eadd8a1c29f802c1c45704ed3737
+  Token: YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+  Status: ready_awaiting_yes for IDs only — do not invent Stripe price IDs; do not re-bind 51
+
+Partners shell retirement
+  Token: YES_RETIRE_AUTHENTICATED_PARTNERS_SHELL
+  Status: blocked_dependency until owner visual QA of native Selgerpanel
+  Soft-redirect already live; public /partners/academy/verify + /s/{slug} exempt
+
+========================================================================
+EXACT OWNER REPLY TEMPLATES
+========================================================================
+A) Demo org (after Agent 2 passwordless ready):
+
+YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+organization_number=<verified digits>
+owner_email=demo@aipify.ai
+
+B) Authorized org (after Demo UUID known):
+
+YES_AUTHORIZED_CUSTOMER_ORG
+organization_id=<uuid>
+
+C) Checkout flags (only after B env live on both projects):
+
+YES_PRODUCTION_CHECKOUT_FLAGS
+
+D) First ordinary purchase (named):
+
+YES_FIRST_ORDINARY_APP_PURCHASE
+product=<manifest_key or Sales Partner Starter month>
+organization_id=<uuid>
+amount_minor=<n>
+currency=nok
+
+E) Booking/Rental purchase open (separate; Agent 5 readiness required):
+
+YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS
+
+F) Space Pack bind (only with owner-supplied LIVE price IDs):
+
+YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+price_ids=<comma-separated LIVE price_…>
+
+G) Retire authenticated /partners shell (after Selgerpanel QA):
+
+YES_RETIRE_AUTHENTICATED_PARTNERS_SHELL
+
+========================================================================
+ROLLBACK / NONDESTRUCTIVE NOTES
+========================================================================
+  - Unset AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED and/or AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID
+  - Keep CHECKOUT_OPEN_FOR_BOOKING_RENTAL=false until Token E
+  - Never cancel Stripe subscriptions or delete customer orgs as rollback
+  - Soft-redirect remains until Token G; public verify routes never retired by G
+
+========================================================================
+INDEPENDENT WORK CONTINUES WHILE AWAITING YES
+========================================================================
+  - Native Selgerpanel menu parity (tools + messages hosts)
+  - Seller product card/list presentation (shared commercial card)
+  - Finance / invoice / receipt / commission contracts (writers YES-gated)
+  - Agent 5 Booking/Rental coordination without opening purchase
+  - Owner visual QA of Selgerpanel after Production deploy of #1017
+
+OVERALL_COMPLETE: false until purchase→entitlement→menu + seller runtime proven.
+
+END — Aipify works for you.
