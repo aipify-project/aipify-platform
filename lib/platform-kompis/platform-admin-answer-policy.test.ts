@@ -6,6 +6,7 @@ import {
   detectPlatformAdminGuidanceIntent,
   detectPlatformAdminMessageLocale,
   isPlatformAdminKompisWorkspace,
+  looksLikeAppPortalGuidance,
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
 
@@ -17,13 +18,12 @@ test("Platform Admin workspace gate — APP and partners excluded", () => {
   assert.equal(isPlatformAdminKompisWorkspace("public"), false);
 });
 
-test("Swedish team-role question detects sv; UI locale remains authoritative", () => {
+test("Swedish team-role question answers in message language even when UI is Norwegian", () => {
   const message = "Hur hanterar jag teamroller?";
   assert.equal(detectPlatformAdminMessageLocale(message), "sv");
-  // Selected UI language is authoritative — message detection must not override it.
   assert.equal(
     resolvePlatformAdminAnswerLocale({ message, uiLocale: "no" }),
-    "no",
+    "sv",
   );
   assert.equal(
     resolvePlatformAdminAnswerLocale({ message, uiLocale: "sv" }),
@@ -38,6 +38,33 @@ test("Swedish team-role question detects sv; UI locale remains authoritative", (
   assert.equal(guidance.sources[0]?.id, "/platform/governance/role-access");
   assert.doesNotMatch(guidance.answer, /Intelligence-sektionen/i);
   assert.doesNotMatch(guidance.answer, /Aipify Companion/i);
+});
+
+test("Norwegian commission question maps to Platform commission-rates guidance", () => {
+  const message = "Hvor legger jeg inn provisjon?";
+  assert.equal(detectPlatformAdminMessageLocale(message), "no");
+  assert.equal(
+    resolvePlatformAdminAnswerLocale({ message, uiLocale: "en" }),
+    "no",
+  );
+  assert.equal(detectPlatformAdminGuidanceIntent(message), "seller_commission_rates");
+  const guidance = buildPlatformAdminGuidanceAnswer({
+    intent: "seller_commission_rates",
+    answerLocale: "no",
+    menuLabels: {
+      sellers: "Selgere",
+      commissionRates: "Provisjonssatser",
+      commissions: "Provisjoner",
+    },
+  });
+  assert.match(guidance.answer, /Provisjonssatser|commission-rates/i);
+  assert.equal(guidance.sources[0]?.href, "/platform/sellers/commission-rates");
+  assert.deepEqual(guidance.actionKeys, [
+    "platform.sellersCommissionRates",
+    "platform.commissions",
+  ]);
+  assert.doesNotMatch(guidance.answer, /APP portal/i);
+  assert.doesNotMatch(guidance.answer, /invent/i);
 });
 
 test("Norwegian install question maps to Platform installations guidance", () => {
@@ -59,4 +86,14 @@ test("obsolete APP Companion / Intelligence wording adapted for Platform only", 
   assert.doesNotMatch(adapted, /Aipify Companion/);
   assert.doesNotMatch(adapted, /Intelligence-seksjonen/i);
   assert.match(adapted, /Kompis/);
+});
+
+test("APP portal guidance detector catches generic customer-shell answers", () => {
+  assert.equal(looksLikeAppPortalGuidance("Open Billing in the APP portal."), true);
+  assert.equal(
+    looksLikeAppPortalGuidance(
+      "Provisjonssatser konfigureres under Selgere → Provisjonssatser.",
+    ),
+    false,
+  );
 });

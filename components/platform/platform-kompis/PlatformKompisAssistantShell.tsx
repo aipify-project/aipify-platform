@@ -507,12 +507,12 @@ export function PlatformKompisAssistantShell({
                     <div className="min-w-0 flex-1">
                       <h2
                         id={titleId}
-                        className="truncate text-sm font-semibold text-[#62647d]"
+                        className="whitespace-normal break-words text-sm font-semibold leading-snug text-[#62647d]"
                       >
                         {labels.title}
                       </h2>
                       {workspace !== "public" ? (
-                        <p className="truncate text-[11px] text-[#62647d]/80">
+                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#62647d]/80">
                           {labels.pageContext}: {pageLabel}
                         </p>
                       ) : null}
@@ -520,10 +520,13 @@ export function PlatformKompisAssistantShell({
                   </>
                 ) : (
                   <div className="min-w-0 flex-1">
-                    <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
+                    <h2
+                      id={titleId}
+                      className="whitespace-normal break-words text-base font-semibold leading-snug text-slate-900"
+                    >
                       {labels.title}
                     </h2>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-slate-500">
                       {labels.pageContext}: {pageLabel}
                     </p>
                   </div>

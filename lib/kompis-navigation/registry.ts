@@ -6,8 +6,11 @@ import { isSafeKompisInternalHref } from "./unsafe";
 
 function iconForHref(href: string): KompisNavigationActionDefinition["iconId"] {
   const path = href.toLowerCase();
-  if (path.includes("billing") || path.includes("invoice") || path.includes("payment")) {
-    return "nav.settings";
+  if (path.includes("commission")) return "sales.commission";
+  if (path.includes("settlement") || path.includes("attribution")) return "sales.settlement";
+  if (path.includes("invoice")) return "sales.invoice";
+  if (path.includes("billing") || path.includes("payment") || path.includes("finance")) {
+    return "sales.finance";
   }
   if (
     path.includes("subscription") ||
@@ -15,7 +18,7 @@ function iconForHref(href: string): KompisNavigationActionDefinition["iconId"] {
     path.includes("license") ||
     path.includes("/pricing")
   ) {
-    return "nav.settings";
+    return "sales.contract";
   }
   if (path.includes("team") || path.includes("role") || path.includes("employee")) {
     return "nav.team";
@@ -129,6 +132,29 @@ const EXTRA_ALIASES: Record<string, string[]> = {
     "customer licenses",
     "kundelisenser",
     "where do i open licenses",
+  ],
+  sellersCommissionRates: [
+    "commission rates",
+    "provisjon",
+    "provisjonssats",
+    "provisjonssatser",
+    "legger inn provisjon",
+    "legge inn provisjon",
+    "where do i set commission",
+    "set commission",
+    "commission rate",
+    "provision",
+    "provisionsatser",
+    "provisionsats",
+    "gdzie ustawiam prowizję",
+    "де встановити комісію",
+  ],
+  commissions: [
+    "seller commissions",
+    "selgerprovisjon",
+    "provisjonsutbetal",
+    "commission payout",
+    "pending commission",
   ],
   operationsOverview: ["operations", "drift"],
 };

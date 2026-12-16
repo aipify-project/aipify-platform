@@ -105,6 +105,27 @@ test("merchant commission does not resolve Growth Partner settlement for APP", (
   );
 });
 
+test("Platform Norwegian provisjon resolves commission-rates destination", () => {
+  const t = (key: string) => key;
+  const platform = resolveKompisNavigationActions({
+    query: "Hvor legger jeg inn provisjon?",
+    surface: "platform",
+    audiences: ["platform_admin"],
+    t,
+    limit: 3,
+  });
+  assert.ok(
+    platform.actions.some(
+      (action) => action.href === "/platform/sellers/commission-rates",
+    ),
+    "expected /platform/sellers/commission-rates action",
+  );
+  const rates = platform.actions.find(
+    (action) => action.href === "/platform/sellers/commission-rates",
+  );
+  assert.equal(rates?.iconId, "sales.commission");
+});
+
 test("canonical_url enrichment is read-only and distinguishes source vs action", () => {
   const external = suggestActionKeysFromCanonicalUrl("https://docs.example/guide");
   assert.equal(external.suggestedActionKeys.length, 0);

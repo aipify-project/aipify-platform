@@ -28,6 +28,7 @@ import {
   buildPlatformAdminGuidanceAnswer,
   detectPlatformAdminGuidanceIntent,
   isPlatformAdminKompisWorkspace,
+  looksLikeAppPortalGuidance,
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
 import {
@@ -295,7 +296,13 @@ export async function askPlatformKompis(
                 modules: input.t("platform.navGroups.modules"),
                 licenses: input.t("platform.nav.licenses"),
               }
-            : undefined,
+            : guidanceIntent === "seller_commission_rates"
+              ? {
+                  sellers: input.t("platform.navGroups.sellers"),
+                  commissionRates: input.t("platform.nav.sellersCommissionRates"),
+                  commissions: input.t("platform.nav.commissions"),
+                }
+              : undefined,
       });
       const actions = resolveAskActions({
         message,
@@ -707,6 +714,49 @@ export async function askPlatformKompis(
       (containsUnresolvedTemplatePlaceholders(answer) ||
         /\bOpen Billing\b|\bOpen Subscription\b|\{planLabel\}|\{planKey\}/i.test(answer))
     ) {
+      answer = input.t("platform.platformKompis.assistant.unknown");
+    }
+
+    // Platform operators must never receive generic APP-portal guidance.
+    if (platformAdminSurface && looksLikeAppPortalGuidance(answer)) {
+      const navActions = resolveAskActions({ message, scope: input.scope, t: input.t });
+      if (navActions.length > 0) {
+        const primary = navActions[0]!;
+        answer = sanitizeKompisAnswerText(
+          answerLocale === "no"
+            ? `Åpne ${primary.label} i Plattformadmin for denne oppgaven.`
+            : answerLocale === "sv"
+              ? `Öppna ${primary.label} i Plattformsadmin för den här uppgiften.`
+              : `Open ${primary.label} in Platform Admin for this task.`,
+        );
+        return {
+          ok: true,
+          answer,
+          sources: withoutDuplicateSourceHrefs(
+            [
+              {
+                id: primary.href,
+                label: primary.label,
+                kind: "platform_route",
+                href: primary.href,
+              },
+            ],
+            navActions,
+          ),
+          actions: navActions,
+          pageContext: toSafePageContextPayload(pageContext),
+          modelRoute,
+          confidence: "moderate",
+          usedTool: false,
+          faqEvidenceCount: faqEvidence.length,
+          videoRecommendations: attachKompisKnowledgeVideosToAsk({
+            scope: input.scope,
+            videos: input.knowledgeVideos ?? [],
+            allowedProductRefs: input.allowedProductRefs,
+            allowedPanelRefs: input.allowedPanelRefs,
+          }),
+        };
+      }
       answer = input.t("platform.platformKompis.assistant.unknown");
     }
 
