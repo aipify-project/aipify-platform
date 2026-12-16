@@ -128,6 +128,7 @@
     "extraEmployeeDescription": "+1 Kompis Business-medarbejder på nuværende plan.",
     "extraEmployeeBenefit1": "Mere kapacitet uden at skifte niveau",
     "extraEmployeeBenefit2": "Måned eller år",
-    "extraEmployeeBenefit3": "Kræver aktiv Kompis Business"
+    "extraEmployeeBenefit3": "Kræver aktiv Kompis Business",
+    "annualSavings": "Spar {amount} i forhold til månedlig betaling"
   }
 }

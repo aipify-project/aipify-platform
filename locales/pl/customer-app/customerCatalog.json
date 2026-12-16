@@ -128,6 +128,7 @@
     "extraEmployeeDescription": "+1 pracownik Kompis Business w bieżącym planie.",
     "extraEmployeeBenefit1": "Więcej miejsc bez zmiany poziomu",
     "extraEmployeeBenefit2": "Miesiąc lub rok",
-    "extraEmployeeBenefit3": "Wymaga aktywnego Kompis Business"
+    "extraEmployeeBenefit3": "Wymaga aktywnego Kompis Business",
+    "annualSavings": "Oszczędź {amount} względem płatności miesięcznej"
   }
 }

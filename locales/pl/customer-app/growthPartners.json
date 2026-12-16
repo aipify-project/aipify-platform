@@ -908,7 +908,11 @@
       "openDetails": "Otwórz szczegóły",
       "copied": "Skopiowano",
       "sellerBadge": "Sprzedawca",
-      "kompisHint": "Zapytaj Kompis o pomoc, jeśli nie wiesz, który produkt promować."
+      "kompisHint": "Zapytaj Kompis o pomoc, jeśli nie wiesz, który produkt promować.",
+      "commissionZero": "0 (skonfigurowane — brak prowizji dla tego wariantu)",
+      "intervalLabel": "Okres rozliczeniowy",
+      "intervalMonth": "Miesiąc",
+      "intervalYear": "Rocznie"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner jest tymczasowo niedostępny",

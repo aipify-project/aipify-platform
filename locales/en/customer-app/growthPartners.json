@@ -1431,7 +1431,11 @@
       "openDetails": "Open details",
       "copied": "Copied",
       "sellerBadge": "Seller",
-      "kompisHint": "Ask Kompis for help if you are unsure which product to promote."
+      "kompisHint": "Ask Kompis for help if you are unsure which product to promote.",
+      "commissionZero": "0 (configured — no commission on this variant)",
+      "intervalLabel": "Billing period",
+      "intervalMonth": "Month",
+      "intervalYear": "Annual"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner is temporarily unavailable",

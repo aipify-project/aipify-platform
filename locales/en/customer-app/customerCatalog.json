@@ -128,6 +128,7 @@
     "extraEmployeeDescription": "+1 Kompis Bedrift employee seat on your current plan.",
     "extraEmployeeBenefit1": "Add capacity without changing tier",
     "extraEmployeeBenefit2": "Monthly or annual billing",
-    "extraEmployeeBenefit3": "Requires active Kompis Bedrift"
+    "extraEmployeeBenefit3": "Requires active Kompis Bedrift",
+    "annualSavings": "Save {amount} vs paying monthly"
   }
 }

@@ -82,6 +82,8 @@ export type CustomerCatalogLabels = {
   manageProduct: string;
   monthly: string;
   yearly: string;
+  /** Template with `{amount}` — shown on annual plan cards when year &lt; 12× month. */
+  annualSavings: string;
   perMonth: string;
   perYear: string;
   pricingHeading: string;
@@ -238,6 +240,7 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     manageProduct: pick("manageProduct"),
     monthly: pick("monthly"),
     yearly: pick("yearly"),
+    annualSavings: pick("annualSavings"),
     perMonth: pick("perMonth"),
     perYear: pick("perYear"),
     pricingHeading: pick("pricingHeading"),

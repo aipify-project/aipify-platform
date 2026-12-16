@@ -44,7 +44,7 @@ function applySlotToDraft(
     draft.mode = "fixed";
     draft.fixedAmountMajor = slot.amountMajor ?? 0;
     draft.percentRate = null;
-    return slot.status === "fixed";
+    return true;
   }
   return false;
 }

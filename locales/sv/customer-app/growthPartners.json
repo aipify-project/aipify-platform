@@ -1412,7 +1412,11 @@
       "openDetails": "Öppna detaljer",
       "copied": "Kopierat",
       "sellerBadge": "Säljare",
-      "kompisHint": "Fråga Kompis om hjälp om du är osäker på vilken produkt du ska sälja."
+      "kompisHint": "Fråga Kompis om hjälp om du är osäker på vilken produkt du ska sälja.",
+      "commissionZero": "0 (konfigurerad — ingen provision på denna variant)",
+      "intervalLabel": "Faktureringsperiod",
+      "intervalMonth": "Månad",
+      "intervalYear": "Årlig"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner är tillfälligt otillgänglig",

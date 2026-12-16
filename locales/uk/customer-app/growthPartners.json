@@ -908,7 +908,11 @@
       "openDetails": "Відкрити деталі",
       "copied": "Скопійовано",
       "sellerBadge": "Продавець",
-      "kompisHint": "Запитайте Kompis про допомогу, якщо не впевнені, який продукт просувати."
+      "kompisHint": "Запитайте Kompis про допомогу, якщо не впевнені, який продукт просувати.",
+      "commissionZero": "0 (налаштовано — без комісії для цього варіанту)",
+      "intervalLabel": "Період оплати",
+      "intervalMonth": "Місяць",
+      "intervalYear": "Рік"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner тимчасово недоступний",

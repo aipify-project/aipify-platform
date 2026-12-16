@@ -128,6 +128,7 @@
     "extraEmployeeDescription": "+1 співробітник Kompis Business у поточному плані.",
     "extraEmployeeBenefit1": "Більше місць без зміни рівня",
     "extraEmployeeBenefit2": "Місяць або рік",
-    "extraEmployeeBenefit3": "Потрібен активний Kompis Business"
+    "extraEmployeeBenefit3": "Потрібен активний Kompis Business",
+    "annualSavings": "Заощадьте {amount} порівняно з помісячною оплатою"
   }
 }

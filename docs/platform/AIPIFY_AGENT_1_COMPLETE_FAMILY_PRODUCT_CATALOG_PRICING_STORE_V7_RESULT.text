@@ -3,51 +3,50 @@ TASK: COMPLETE_FAMILY_PRODUCT_CATALOG_PRICING_STORE_V7
 DATE: 2026-12-16
 AGENT: Agent 1
 REPO: aipify-project/aipify-platform
-BRANCH: agent1/complete-family-catalog-pricing-store-v7
-HEAD: c6e4e7f34 (fix catalog circular import + sealed addon matrix + CSP seller load)
-PR: #1029
-BASELINE_MAIN: 448c5f820 (#1028 seller V5 owner QA correction merged)
+BRANCH: agent1/complete-family-catalog-pricing-store-v7 (post-merge continuation)
+PR_MERGED: #1029 → main @ 400df02cb26ba7aa5739327f359634b0a886eb99
 FEATURE_OWNER: CUSTOMER APP / commercial catalog (Agent 1)
 
 STATUS_SEPARATION
-  CODE_COMPLETE (catalog info slice): YES — pending Vercel green on #1029
-  MERGED: pending (#1029)
-  PRODUCTION_DEPLOYED: pending
-  CATALOG_COMPLETE: CODE — sealed families + addon matrix (storage tiers, space packs, extra domain/employee) via sealed manifests; no offerId on display-only rows
-  ALL_APPROVED_PRICES_VISIBLE: CODE — LIVE storage Stripe IDs; space packs priced, stripePriceId null until bind YES
-  PRODUCT_INFO_COMPLETE: PARTIAL — plan comparison polish + Product Center parity still open
+  CODE_COMPLETE (catalog info + seller/grow/reconcile slice): YES (continuation commit pending push)
+  MERGED: YES (#1029)
+  PRODUCTION_DEPLOYED: pending verification of main Production deploy
+  CATALOG_COMPLETE: CODE — sealed families + addon matrix; checkout fail-closed
+  ALL_APPROVED_PRICES_VISIBLE: CODE
+  ANNUAL_SAVINGS_VISIBLE: CODE — ProductStorePlans year cards via computeAnnualSavings
+  INTERVAL_TOGGLE: CODE — Produktbutikk (existing) + Seller Panel month/year filter
+  MANIFEST_CORE_RECONCILE: CODE — reconcileSealedCatalogAgainstCanonical (static); Core observed optional
+  SELLER_FOUR_COLUMN: CODE — name/price/commission/link; zero vs missing commission distinguished
+  GROW_CONTEXTUAL: CODE — owned Open, capacity, booking/rental coming-soon, storage
   SHARED_DETAIL_RUNTIME_VERIFIED: NOT_RUN
-  ADD_ON_MATRIX_VISIBLE: CODE_ONLY — 6×2 storage + FAQ/Product space pack rows in Produktbutikk
   CUSTOMER_SELECTOR_VERIFIED: NOT_RUN
-  SELLER_CARD_AND_LIST_VERIFIED: CODE_ONLY — Core variant×interval rows on my-products; attribution copy per variant still partial
   SELLER_ATTRIBUTION_VERIFIED: NOT_RUN
   KOMPIS_CATALOG_RUNTIME_VERIFIED: BLOCKED Agent 2
-  PURCHASE_ENTITLEMENT_FUNCTIONAL_ACCESS_VERIFIED: false (checkout fail-closed)
+  PURCHASE_ENTITLEMENT_FUNCTIONAL_ACCESS_VERIFIED: false
   STORAGE_RUNTIME_VERIFIED: false
-  BOOKING_RUNTIME_VERIFIED: false (info+prices; Kommer snart)
-  RENTAL_RUNTIME_VERIFIED: false (info+prices; Kommer snart)
-  PURCHASE_ACTIVATED: false per gated families
+  BOOKING_RUNTIME_VERIFIED: false
+  RENTAL_RUNTIME_VERIFIED: false
+  PURCHASE_ACTIVATED: false
   PRODUCTION_RUNTIME_VERIFIED: NOT_RUN
   OWNER_VISUAL_QA: not_run
+  T01_T08: BLOCKED (auth session)
   V6_OVERALL_COMPLETE: false
   V7_OVERALL_COMPLETE: false
   OVERALL_COMPLETE: false
 
-WHAT CHANGED (c6e4e7f34)
-  - catalog-types.ts breaks model ↔ sealed-family-display circular import (Vercel/typecheck blocker)
-  - sealed-addon-catalog.ts + storage/space-pack manifests inject add-on cards into buildCustomerCatalog
-  - seller-aipify-catalog-load.ts — CSP SALE channel variants + commission slots → seller panel rows
-  - Grow: booking/rental coming-soon + storage rec; grow.items i18n en + no/sv/da/pl/uk/es
+WHAT CHANGED (post-#1029 continuation)
+  - annual-savings.ts + plan comparison savings on yearly cards
+  - manifest-core-reconcile.ts sealed ↔ knowledge ↔ addon matrix
+  - Seller month/year toggle; commissionStatus missing|zero|configured
+  - Grow + catalog i18n for savings / commission / interval
 
 PRESERVED
-  - 51 Stripe bindings · checkout gates · Design Pack / Booking / Rental purchasable=false
-  - Commercial activation YES pack · no protected SQL · no Stripe writes
+  - No new checkout engine · no Stripe bind · no protected SQL · display-only cards
 
 REMAINING
-  - Green Vercel on #1029 → merge → LIVE smoke
-  - Reconciliation report manifest vs Core (no silent drift)
-  - Seller per-variant referral query params + month/year toggle UX
-  - Runtime T01–T08 with auth session
-  - Owner visual QA after Production SUCCESS
+  - Confirm Production LIVE after #1029
+  - Push continuation PR; green deploy
+  - Runtime T01–T08 with auth
+  - Owner visual QA
 
 END — Aipify works for you.

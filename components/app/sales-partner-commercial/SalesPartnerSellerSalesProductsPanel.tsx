@@ -46,10 +46,23 @@ export function SalesPartnerSellerSalesProductsPanel({
   );
   const [copied, setCopied] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<CommercialProductViewMode>("card");
+  const [billingInterval, setBillingInterval] = useState<"month" | "year">("month");
 
   useEffect(() => {
     setViewMode(readCommercialProductViewPreference());
   }, []);
+
+  const filteredRows = useMemo(() => {
+    const hasIntervalRows = model.rows.some((row) => row.billingInterval === "month" || row.billingInterval === "year");
+    if (!hasIntervalRows) return model.rows;
+    return model.rows.filter(
+      (row) => row.billingInterval === billingInterval || row.billingInterval === "one_time" || row.billingInterval == null,
+    );
+  }, [model.rows, billingInterval]);
+
+  const showSellerIntervalToggle = model.rows.some(
+    (row) => row.billingInterval === "month" || row.billingInterval === "year",
+  );
 
   function setPreferredView(mode: CommercialProductViewMode) {
     setViewMode(mode);
@@ -95,13 +108,30 @@ export function SalesPartnerSellerSalesProductsPanel({
     );
   }
 
-  const cardModels = model.rows.map((row) =>
-    sellerRowToCommercialProductCard(row, {
-      detailHref: `/app/sales-partner/products`,
-      featureLines: [
-        labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger,
-      ].filter(Boolean),
-    }),
+  function commissionCell(row: SellerSalesProductRow) {
+    if (row.commissionStatus === "zero") {
+      return labels.sellerProductsCommissionZero;
+    }
+    if (row.commissionStatus === "configured") {
+      return row.commissionLabel;
+    }
+    return labels.sellerProductsValueUnavailable;
+  }
+
+  const cardModels = filteredRows.map((row) =>
+    sellerRowToCommercialProductCard(
+      {
+        ...row,
+        commissionLabel:
+          row.commissionStatus === "zero" ? labels.sellerProductsCommissionZero : row.commissionLabel,
+      },
+      {
+        detailHref: `/app/sales-partner/products`,
+        featureLines: [
+          labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger,
+        ].filter(Boolean),
+      },
+    ),
   );
 
   return (
@@ -117,6 +147,32 @@ export function SalesPartnerSellerSalesProductsPanel({
           </p>
         </div>
         {model.rows.length > 0 ? (
+          <div className="flex flex-col items-stretch gap-2 sm:items-end">
+          {showSellerIntervalToggle ? (
+            <div
+              className="inline-flex rounded-xl border border-[#E7E8F7] bg-white p-1"
+              role="group"
+              aria-label={labels.sellerProductsIntervalLabel}
+            >
+              {(["month", "year"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={`inline-flex min-h-12 items-center rounded-lg px-3 text-sm font-semibold ${
+                    billingInterval === value
+                      ? "bg-emerald-50 text-emerald-900 ring-1 ring-emerald-600"
+                      : "text-[#475569] hover:bg-[#F6F7FF]"
+                  }`}
+                  aria-pressed={billingInterval === value}
+                  onClick={() => setBillingInterval(value)}
+                >
+                  {value === "month"
+                    ? labels.sellerProductsIntervalMonth
+                    : labels.sellerProductsIntervalYear}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div
             className="inline-flex rounded-xl border border-[#E7E8F7] bg-white p-1"
             role="group"
@@ -148,6 +204,7 @@ export function SalesPartnerSellerSalesProductsPanel({
               <List className="h-4 w-4" aria-hidden />
               {labels.sellerProductsViewList}
             </button>
+          </div>
           </div>
         ) : null}
       </header>
@@ -226,7 +283,7 @@ export function SalesPartnerSellerSalesProductsPanel({
               </tr>
             </thead>
             <tbody>
-              {model.rows.map((row) => (
+              {filteredRows.map((row) => (
                 <tr
                   key={row.productId}
                   className="border-t border-[color:var(--aipify-border)] align-top"
@@ -250,11 +307,7 @@ export function SalesPartnerSellerSalesProductsPanel({
                   <td className="px-3 py-3 text-[color:var(--aipify-text-secondary)]">
                     {row.referencePriceLabel ?? labels.sellerProductsValueUnavailable}
                   </td>
-                  <td className="px-3 py-3">
-                    {row.commissionConfigured
-                      ? row.commissionLabel
-                      : labels.sellerProductsValueUnavailable}
-                  </td>
+                  <td className="px-3 py-3">{commissionCell(row)}</td>
                   <td className="px-3 py-3">{linkCell(row)}</td>
                 </tr>
               ))}

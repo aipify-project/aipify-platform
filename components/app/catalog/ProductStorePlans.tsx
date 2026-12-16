@@ -2,6 +2,7 @@
 
 import type { CatalogDisplayPlan, CatalogInterval, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
+import { computeAnnualSavings } from "@/lib/app-portal/customer-catalog/annual-savings";
 import { catalogIntervalLabel, formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
 import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
@@ -75,6 +76,20 @@ export function ProductStorePlans({ product, title, description, labels, locale,
             const price = plan.prices.find((option) => option.interval === interval);
             if (plan.prices.length && !price) return null;
             const amount = price ? formatCatalogPrice(price.amount, price.currency, locale) : null;
+            const monthAmt = plan.prices.find((p) => p.interval === "month")?.amount;
+            const yearAmt = plan.prices.find((p) => p.interval === "year")?.amount;
+            const savings =
+              interval === "year" && price?.interval === "year"
+                ? computeAnnualSavings(monthAmt, yearAmt)
+                : null;
+            const savingsAmountText =
+              savings && price
+                ? formatCatalogPrice(savings.savingsMajor, price.currency, locale)
+                : null;
+            const savingsText =
+              savingsAmountText
+                ? labels.annualSavings.replace("{amount}", savingsAmountText)
+                : null;
             const picked = selected?.id === plan.id;
             return (
               <label key={plan.id} className={`relative flex min-h-11 min-w-0 cursor-pointer flex-col items-start gap-2 rounded-xl border p-5 transition focus-within:ring-2 focus-within:ring-[var(--app-focus)] ${picked ? "border-emerald-700 bg-emerald-50 ring-1 ring-emerald-700" : "border-[var(--app-border)] bg-[var(--app-card)]"}`}>
@@ -97,6 +112,9 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                     {catalogIntervalLabel(price.interval, labels)}
                     {price.tax === "exclusive" ? ` · ${labels.taxExclusive}` : price.tax === "inclusive" ? ` · ${labels.taxInclusive}` : ""}
                   </span>
+                ) : null}
+                {savingsText ? (
+                  <span className="text-sm font-medium text-emerald-800">{savingsText}</span>
                 ) : null}
               </label>
             );
