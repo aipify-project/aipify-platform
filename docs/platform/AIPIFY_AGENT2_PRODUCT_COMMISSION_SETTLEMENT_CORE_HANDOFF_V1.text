@@ -1,0 +1,101 @@
+AIPIFY AGENT 2 — PRODUCT / COMMISSION / SETTLEMENT SHARED CORE HANDOFF V1
+Status: HANDOFF_READY · A2 Shared Core only
+Date: 2026-12-17
+Agent: 2
+Audience: Agent 1 (lead) · Agent 7 (peer) · A3–A6 paused
+Feature owner: PLATFORM ADMIN (registry / GLC) + APP consumers · finance SQL NOT A2
+
+Does NOT authorize finance SQL, Stripe LIVE, paid translation, GSC, email send,
+or Website Kompis public-chain edits.
+
+======================================================================
+1. A2 SCOPE (BOUND)
+======================================================================
+A2 owns / confirms Shared Core contracts for:
+  · Product identity + canonical registry reads
+  · Locale / media locale order (GLC SoT consumers)
+  · Kompis read/guidance handoff surfaces
+  · Surface → contract → status map for A1/A7
+
+A2 does NOT own:
+  · Finance / settlement ledger SQL or schema
+  · Commission accrual math beyond existing Core gates
+  · New commercial modules
+  · Production money mutations
+
+======================================================================
+2. SURFACE → CONTRACT → STATUS MAP
+======================================================================
+Surface                         Contract / path                                      Status
+------------------------------  ---------------------------------------------------  ----------------------
+Canonical product registry      lib/product-catalog/registry.ts                      LIVE (TS SoT)
+                                CANONICAL_PRODUCT_REGISTRY
+Core sales product merge        lib/product-catalog/merge.ts                         LIVE
+                                + core-products.ts (RPC-backed rows)
+Admin grant eligibility         lib/product-catalog/admin-grant-policy.ts            LIVE (#1067)
+Product content locales         PRODUCT_CONTENT_LOCALES =                            LIVE
+                                CUSTOMER_ACTIVE_LOCALE_ORDER
+                                (locale-media-core.ts → customer-active-locale-
+                                registry.ts → GLC SoT)
+GLC single source of truth      GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH         LIVE
+                                AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_
+                                SYSTEM_PROPAGATION
+                                (lib/global-language-center/contract.ts)
+GLC durable Persistence (Y1)    LANGUAGE_CENTER_RPC + platform_language_* tables     Production APPLIED
+                                candidate SHA 940e1d03…                              2026-12-16
+                                RESULT: AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_
+                                PRODUCTION_APPLY_RESULT.text · PR #1068
+Variant commission persist      VARIANT_COMMISSION_PRODUCTION_PERSIST_ACTIVATION     LIVE=true
+                                lib/product-catalog/variant-commission-core-gate.ts  (owner-activated)
+Fixed commission (CSP)          csp_sales_products / merge resolveCommission         LIVE
+Percent commission              PERCENT_COMMISSION_STATUS = core_blocked             BLOCKED
+                                percent-commission-contract.ts                       (needs Core contract)
+CSP RPC fail-closed             lib/certified-sales-partner/core-rpc.ts              LIVE pattern
+Partner settlements labels      lib/partner-settlements/*                            Labels/types only
+                                (no A2 schema ownership)
+Platform Kompis commission      platform-admin-answer-policy                         LIVE reads
+ guidance                       → /platform/sellers/commission-rates                 (no invent amounts)
+APP commercial intelligence     lib/platform-kompis/app-commercial-intelligence.ts   LIVE reads
+Frozen Website Kompis chain     docs/integrations/website-kompis-public-chain-*      FROZEN
+                                .cursor/rules/website-kompis-public-chain-frozen.mdc
+
+======================================================================
+3. IDENTITY / REGISTRY RULES FOR A1
+======================================================================
+1) Product keys and grant visuals: consume CANONICAL_PRODUCT_REGISTRY +
+   admin-grant-policy — do not hardcode grantable product lists in UI.
+2) Locales for product copy/media: PRODUCT_CONTENT_LOCALES only — never
+   invent module-local active language arrays; never create aipify_locale_registry.
+3) After Y1 Production apply: durable Language Center RPCs exist on
+   qbcqoixhrvhnuwphefvw; locale *enablement* authority remains TS + GLC SoT
+   until explicit locale publish workflows are owner-approved.
+4) Commission display: fixed amounts from Core evidence only; percent remains
+   core_blocked — UI must not store or compute percent.
+5) Settlement / payout ledger: A1/finance owners — A2 provides read contracts
+   and Kompis guidance routes only.
+
+======================================================================
+4. KOMPIS READ / HANDOFF
+======================================================================
+· Platform Admin commission questions → seller_commission_rates guidance
+  (href /platform/sellers/commission-rates) — amounts require Core ledger evidence.
+· APP commercial discovery → app-commercial-intelligence (catalog + entitlement
+  reads; never invent owned=0; never offer closed checkout families).
+· Do not route settlement mutation through Kompis.
+
+======================================================================
+5. OPEN GATES (NOT A2 APPLY)
+======================================================================
+· Percent commission Core contract + settlement basis decision (A1/finance)
+· Packs A–D / bulk / durable translation jobs — separate owner YES
+· Paid OpenAI / GSC / email / FAQ translation_group_id — separate YES
+· HOLD checkout/demo paths unchanged unless A1 owns activation
+
+======================================================================
+6. RECENT SHARED CORE BASELINE
+======================================================================
+origin/main at handoff cut: 0c682fd46 (#1067 Core product registry propagation)
+Y1 Production apply RESULT branch/PR: fix/glc-y1-production-apply · #1068
+  commit tip (RESULT): 42fae393f
+
+END
