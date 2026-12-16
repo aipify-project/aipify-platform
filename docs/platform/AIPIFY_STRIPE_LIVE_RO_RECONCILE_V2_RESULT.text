@@ -1,18 +1,17 @@
 AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT
 VERDICT=PASS
-VERDICT_NOTE=51/51 LIVE price evidence complete. Prior 50 PASS preserved; sales_partner_starter_month resolved by single RO retrieve price_1Uh7ej… + owner confirm. Booking/Rental 24/24. stripeWrites=false
+VERDICT_NOTE=51 LIVE retrieves PASS; all declared IDs verified. Booking/Rental 24/24 in bind scope. stripeWrites=false
 MANIFEST_SOURCE=V6_embedded_Agent5_E2E_V4+STRIPE_LIVE_OWNER_MANIFEST_V1+stripe-live-booking-rental-manifest-v1
 OVERLAP_MATRIX=51_rows_51_unique_price_ids_0_id_overlaps
-generatedAt=2026-12-15T16:58:33.174Z
+generatedAt=2026-12-16T21:40:38.721Z
 secretPresent=true secretLiveFormatOk=true
 blocked=false blockReason=none
 commercial=27/27 bookingRental=24/24
 uniquePriceIds=51 overlaps=0
 pass=51 fail=0 missingId=0 retrieveError=0
 stripeWrites=false
-STARTER_MONTH=price_1Uh7ejJYPkrdM68VJQBydK4H|prod_ViYmbLiCW9Ziyi|Sales Partner Starter|49900|NOK|month|active|livemode|exclusive|capacity=10
 ---
-pass	commercial	sales_partner_starter_month	price_1Uh7…ydK4H	exp=49900/month	ok
+pass	commercial	sales_partner_starter_month	price_1Uh7…dK4H	exp=49900/month	ok
 pass	commercial	sales_partner_starter_year	price_1UkR…tdPL	exp=538900/year	ok
 pass	commercial	sales_partner_business_month	price_1UkR…xn0d	exp=149900/month	ok
 pass	commercial	sales_partner_business_year	price_1UkR…tKho	exp=1618900/year	ok
@@ -63,3 +62,10 @@ pass	rental	rental_premium_month	price_1Ulk…iMFK	exp=799000/month	ok
 pass	rental	rental_premium_year	price_1Ulk…tDXk	exp=7990000/year	ok
 pass	rental	rental_enterprise_month	price_1Ulk…KkXR	exp=2000000/month	ok
 pass	rental	rental_enterprise_year	price_1Ulk…2w3G	exp=20000000/year	ok
+---
+SPACE_PACK_APPENDIX (outside sealed 51 · RO locate 2026-12-16 · stripeWrites=false · no create)
+pass	space_pack	faq_space_pack_month	price_1UklBaJYPkrdM68VF1CsitOu	exp=14900/month	prod_VmJpe46s9atZrI
+pass	space_pack	faq_space_pack_year	price_1UklDcJYPkrdM68VlhcuTnOc	exp=149000/year	prod_VmJpe46s9atZrI
+pass	space_pack	product_space_pack_month	price_1UklGWJYPkrdM68VqcsM1NUt	exp=19900/month	prod_VmJu0hOCmFeoUD
+pass	space_pack	product_space_pack_year	price_1UklGyJYPkrdM68V65wuH8Fl	exp=199000/year	prod_VmJu0hOCmFeoUD
+NOTE=Core/checkout bind still requires YES_PRODUCTION_SPACE_PACK_LIVE_BIND — do not recreate these prices

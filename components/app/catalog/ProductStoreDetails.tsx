@@ -36,8 +36,6 @@ type Props = {
 
 const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${AppPremiumShell.focusRing}`;
 
-const BENEFIT_ICON_FALLBACK: AipifyIconDefinition = AIPIFY_APP_ICONS["nav.knowledge"];
-
 function benefitIconForText(raw: string): AipifyIconDefinition {
   const text = raw.toLowerCase();
   if (/domain|domen|nettsted|website|site|globe/.test(text)) return AIPIFY_APP_ICONS["nav.domains"];
@@ -51,17 +49,25 @@ function benefitIconForText(raw: string): AipifyIconDefinition {
   if (/faq|kunnskap|knowledge|rutine|document|dokument|prosedyre/.test(text)) {
     return AIPIFY_APP_ICONS["nav.knowledge"];
   }
-  if (/lagring|storage|gb/.test(text)) return AIPIFY_APP_ICONS["nav.domains"];
-  if (/bookbar|bookable|reservasjon|reservation|booking/.test(text)) {
-    return AIPIFY_PRODUCT_ICONS["product.booking"];
-  }
-  if (/utleie|rental|lease/.test(text)) {
-    return AIPIFY_PRODUCT_ICONS["product.rental"];
-  }
-  if (/kalender|calendar/.test(text)) {
+  if (/lagring|storage|gb/.test(text)) return AIPIFY_PRODUCT_ICONS["product.storage"] ?? AIPIFY_APP_ICONS["nav.domains"];
+  if (/kalender|calendar|åpningstid|opening hour/.test(text)) {
     return AIPIFY_APP_ICONS["nav.calendar"];
   }
-  return BENEFIT_ICON_FALLBACK;
+  if (/bookbar|bookable|ressurs|resource|kapasitet|capacity band/.test(text)) {
+    return AIPIFY_APP_ICONS["action.select"];
+  }
+  if (/reservasjon|reservation|avtale|appointment|opphold|stay/.test(text)) {
+    return AIPIFY_PRODUCT_ICONS["product.booking"];
+  }
+  if (/booking/.test(text)) return AIPIFY_PRODUCT_ICONS["product.booking"];
+  if (/utleie|rental|lease|objekt/.test(text)) {
+    return AIPIFY_PRODUCT_ICONS["product.rental"];
+  }
+  if (/betaling|payment|commission|transaksjon/.test(text)) {
+    return AIPIFY_APP_ICONS["sales.commission"];
+  }
+  if (/sikker|security|trust|tillit/.test(text)) return AIPIFY_APP_ICONS["nav.security"];
+  return AIPIFY_APP_ICONS["action.select"];
 }
 
 function splitBenefit(raw: string): { title: string; body: string | null } {

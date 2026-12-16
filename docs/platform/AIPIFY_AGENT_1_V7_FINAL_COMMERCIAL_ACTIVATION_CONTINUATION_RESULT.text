@@ -1,0 +1,175 @@
+AIPIFY — AGENT 1
+V7 FINAL COMMERCIAL ACTIVATION CONTINUATION RESULT
+DATE: 2026-12-16
+AGENT: Agent 1
+FEATURE_OWNER: PLATFORM (commerce/Stripe/org) · CUSTOMER APP (Product Store) · Agent 2 (GLC/auth Demo) · Agent 7 (Kompis Bedrift ops)
+BRANCH: agent1/p0-v7-final-commercial-completion
+V7_COMMERCIAL_COMPLETE: false
+
+========================================================================
+PRODUCTION DEPLOYMENT STATUS
+========================================================================
+#1058 MERGED → Production READY both projects (owner-acknowledged).
+Production refs observed (GitHub deployments API):
+  aipify-platform         sha 326c63904603  environment Production
+  aipify-platform-iz5z    sha 326c63904603  environment Production
+Product Store main visual design: APPROVED / FROZEN (no redesign this turn).
+
+Ordinary code delta this continuation (pending PR after push):
+  Space Pack LIVE ID manifest bind (repo record of RO-located prices)
+  Enterprise Plus Booking/Rental 151+ capacity copy
+  Benefit Lucide icon diversification
+  Product content locales → CUSTOMER_ACTIVE_LOCALE_ORDER (GLC SSoT)
+  YES pack Token H updated with exact four LIVE price IDs
+
+========================================================================
+STRIPE LIVE RECONCILIATION (ACTUAL RO — NOT MANIFEST-ONLY)
+========================================================================
+Sealed 51 commercial + booking/rental:
+  docs/platform/AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT.text
+  VERDICT=PASS · pass=51 fail=0 · stripeWrites=false
+  generatedAt=2026-12-16T21:40:38.721Z · secretPresent=true (rk_live_)
+
+Design Pack (within sealed 51 commercial):
+  price_1UkRu5JYPkrdM68VKnLrnxNj · one_time · 49900 NOK · tax exclusive · LIVE active
+  Contract siteScope=per_site_license · purchaseCtaAllowed=false until Token F
+
+Space Pack (outside sealed 51 — located, not created this turn):
+  FAQ Space Pack product prod_VmJpe46s9atZrI
+    month price_1UklBaJYPkrdM68VF1CsitOu · 14900 NOK · +3000 FAQ
+    year  price_1UklDcJYPkrdM68VlhcuTnOc · 149000 NOK · +3000 FAQ
+  Product Space Pack product prod_VmJu0hOCmFeoUD
+    month price_1UklGWJYPkrdM68VqcsM1NUt · 19900 NOK · +50 active products
+    year  price_1UklGyJYPkrdM68V65wuH8Fl · 199000 NOK · +50 active products
+  Repo record: lib/app-commerce/stripe-live-space-pack-manifest-v2.ts
+  Core/checkout bind: STILL REQUIRES Token H (no Stripe create)
+
+No Stripe products or prices were created or mutated this turn.
+
+========================================================================
+ALL 11 PRODUCT BINDING STATUSES
+========================================================================
+Legend: Stripe LIVE = RO retrieve OK · Core bind = SALE/offer mapping · Checkout = mayOpenPurchase path
+
+1) Kompis Web
+   Stripe LIVE: BOUND (4/4 sealed) · Core: sealed matrix · Checkout: CLOSED until Tokens C+D
+2) Kompis Bedrift
+   Stripe LIVE: BOUND (8/8 sealed) · Core: sealed · Checkout: CLOSED until C+D · Ops: Agent 7
+3) Sales Partner
+   Stripe LIVE: BOUND (8/8 sealed) · Core: sealed · Checkout: CLOSED until C+D · First purchase candidate Token E
+4) Aipify Design Pack
+   Stripe LIVE: BOUND price_1UkRu5…nxNj · Core: per-site contract · Checkout: CLOSED until Token F
+5) Aipify Booking
+   Stripe LIVE: BOUND (12/12) · Core: reconciled · Purchase: CLOSED until Agent 7 readiness + Token G
+6) Aipify Rental
+   Stripe LIVE: BOUND (12/12) · Core: reconciled · Purchase: CLOSED until Agent 7 readiness + Token G
+7) Aipify Storage
+   Stripe LIVE: BOUND (12/12 storage manifest) · Checkout: CLOSED until C+D
+8) FAQ Space Pack
+   Stripe LIVE: LOCATED (2/2) · Core/checkout bind: PENDING Token H
+9) Product Space Pack
+   Stripe LIVE: LOCATED (2/2) · Core/checkout bind: PENDING Token H
+10) Extra Domain
+   Stripe LIVE: BOUND (4/4) · Checkout: CLOSED until C+D
+11) Extra Employee
+   Stripe LIVE: BOUND (2/2) · Checkout: CLOSED until C+D
+
+Missing bindings: Space Pack Core SALE/offer + checkout mapping only (Stripe IDs present).
+
+========================================================================
+COMMERCIAL ENGINE VERIFICATION (NO REBUILD)
+========================================================================
+Existing contracts reused (focused tests PASS this turn):
+  commerce-product-activation-policy · stripe-live-owner-price-manifest-v1
+  v4-operational-completion (Space Pack gap now reports 4 located IDs)
+  sealed-family-display · unified-catalog
+Shared chain (not re-proven with live charge):
+  ProductStorePlans → CatalogPurchaseModal → createAppCommerceCheckout
+  → Stripe webhook → Core entitlement/capacity → menu
+  Fail-closed checkout · authorized org gate · idempotent webhook contracts remain
+Product-specific entitlement proof:
+  One ordinary paid purchase proves shared chain only (Token E) — not every product.
+  Design Pack: website-scoped (per_site_license) — not org-wide unlimited.
+  Booking/Rental: Available catalog status does NOT bypass purchase/entitlement guards.
+  Capacity: FAQ +3000 / Product +50 recorded on Space Pack rows; Enterprise Plus 151+ quote capacity on Booking/Rental display.
+
+========================================================================
+DEMO CUSTOMER READINESS
+========================================================================
+Target: demo@aipify.ai ordinary customer journey
+Preserve: Aipify Group AS org + lifetime agreement (no license mutation)
+Token A: coordinate with Agent 2 (passwordless ready) — peer, not Agent 1 mutation
+Tokens B→E: await exact owner YES in approved sequence
+First purchase: ordinary checkout only — no manual license insertion
+
+========================================================================
+EXACT REMAINING OWNER YES TOKENS
+========================================================================
+A  Agent 2 peer confirm passwordless demo@aipify.ai
+B  YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 + organization_number=
+C  YES_AUTHORIZED_CUSTOMER_ORG organization_id=<uuid>
+D  YES_PRODUCTION_CHECKOUT_FLAGS
+E  YES_FIRST_ORDINARY_APP_PURCHASE product=… amount_minor=…
+F  YES_DESIGN_PACK_CHECKOUT_LIVE stripe_price_id=price_1UkRu5JYPkrdM68VKnLrnxNj
+G  YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS (after module readiness)
+H  YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+     faq_space_pack_month=price_1UklBaJYPkrdM68VF1CsitOu
+     faq_space_pack_year=price_1UklDcJYPkrdM68VlhcuTnOc
+     product_space_pack_month=price_1UklGWJYPkrdM68VqcsM1NUt
+     product_space_pack_year=price_1UklGyJYPkrdM68V65wuH8Fl
+     amounts_minor=14900,149000,19900,199000 currency=nok
+I  optional YES_RETIRE_AUTHENTICATED_PARTNERS_SHELL (not required for V7 commercial)
+
+Create-then-bind Space Pack token: NOT REQUIRED (LIVE prices located).
+
+Pack path:
+  docs/platform/AIPIFY_AGENT_1_V7_COMMERCIAL_COMPLETION_CONSOLIDATED_YES_PACK_V2.text
+
+========================================================================
+CHECKOUT READINESS PER PRODUCT
+========================================================================
+Open after C+D (when Core offerId present):
+  Kompis Web · Kompis Bedrift · Sales Partner · Storage · Extra Domain · Extra Employee
+Open after C+D+F:
+  Design Pack (one_time · licensed website)
+Open after H (+ C+D):
+  FAQ Space Pack · Product Space Pack
+Remain closed until G + module readiness:
+  Booking · Rental
+Catalog "Available" ≠ purchase open.
+
+========================================================================
+#1057 READINESS
+========================================================================
+PR #1057 OPEN · held until V7 commercial completion gate
+Both Vercel checks SUCCESS on last observed rollup
+Merge only after V7_COMMERCIAL_COMPLETE and Core catalog reconcile
+No Marketplace · no duplicate catalog/price/commission engine
+
+========================================================================
+ORDINARY STORE CORRECTIONS THIS TURN
+========================================================================
+- Enterprise Plus Booking/Rental capacity: 151+ objects · price On request
+- Benefit icons: diversified Lucide mapping (no repeated generic book fallback)
+- APP top nav duplicate personal name: resolveWorkspaceDisplayName already in DashboardShell
+- Global Language Center: PRODUCT_CONTENT_LOCALES consumes CUSTOMER_ACTIVE_LOCALE_ORDER
+- Preserved: 11 purple product icons · card layout · pale green Available status
+
+========================================================================
+AGENT OWNERSHIP
+========================================================================
+Active: Agents 1, 2, 7 only
+Agent 1: this commercial/Stripe/catalog/Seller gate work
+Agent 2: Shared Core · auth · Kompis · KC · GLC
+Agent 7: Kompis Bedrift first · then next assigned module
+Agents 3–6: not restarted
+
+========================================================================
+VERDICT
+========================================================================
+V7_COMMERCIAL_COMPLETE = false
+Blockers: Tokens A→H (G may defer with purchase closed) · Space Pack Core bind · Demo org · checkout flags · first ordinary purchase · Design Pack checkout open
+Stripe LIVE create: not required for Space Packs
+Ordinary code: ready to merge/deploy when both Vercel green
+Protected SQL / Stripe mutations / real charges: exact YES only
+END

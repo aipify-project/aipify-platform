@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T16:58:33.174Z",
-  "mode": "live_readonly_incremental_starter_month",
+  "generatedAt": "2026-12-16T21:40:38.721Z",
+  "mode": "live_readonly",
   "secretPresent": true,
   "secretPrefix": "rk_live_",
   "secretLiveFormatOk": true,
@@ -18,7 +18,7 @@
       "status": "pass",
       "expectedMinor": 49900,
       "expectedInterval": "month",
-      "priceIdHint": "price_1Uh7…ydK4H",
+      "priceIdHint": "price_1Uh7…dK4H",
       "productIdHint": "prod_ViYmb…Ziyi",
       "actual": {
         "livemode": true,
@@ -31,9 +31,7 @@
         "taxBehavior": "exclusive",
         "lookupKey": null
       },
-      "failures": [],
-      "singleRetrieveAt": "2026-12-15T16:58:33.153Z",
-      "note": "Owner-confirmed candidate; single LIVE RO retrieve only (prior 50 not repeated)."
+      "failures": []
     },
     {
       "family": "commercial",
@@ -1093,21 +1091,5 @@
     "retrieveError": 0,
     "blocked": false,
     "blockReason": null
-  },
-  "starterMonthResolved": {
-    "priceId": "price_1Uh7ejJYPkrdM68VJQBydK4H",
-    "productId": "prod_ViYmbLiCW9Ziyi",
-    "productName": "Sales Partner Starter",
-    "unitAmountMinor": 49900,
-    "currency": "NOK",
-    "interval": "month",
-    "active": true,
-    "livemode": true,
-    "taxBehavior": "exclusive",
-    "capacity": "10 active sellers",
-    "ownerConfirmed": true,
-    "stripeWrites": false
-  },
-  "priorPassPreserved": 50,
-  "verdict": "PASS"
+  }
 }

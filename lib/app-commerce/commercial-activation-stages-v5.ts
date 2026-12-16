@@ -88,7 +88,7 @@ export function buildCommercialActivationStagesV5(
       id: "space_pack_bind",
       token: "YES_PRODUCTION_SPACE_PACK_LIVE_BIND",
       status: spacePack.missingProposalKeys.length > 0 ? "ready_awaiting_yes" : "done",
-      note: `${spacePack.missingProposalKeys.length} Space Pack variants absent from sealed 51. Provide LIVE price IDs then scoped bind — do not invent IDs. Do not re-bind 51.`,
+      note: `Space Packs absent from sealed 51. LIVE IDs located (${spacePack.locatedLivePriceIds.length}/4) via Stripe RO — Core/checkout bind still requires YES_PRODUCTION_SPACE_PACK_LIVE_BIND. Do not recreate Stripe prices. Do not re-bind 51.`,
     },
     {
       id: "partners_retirement",

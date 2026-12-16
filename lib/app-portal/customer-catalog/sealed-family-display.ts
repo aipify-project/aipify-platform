@@ -234,11 +234,18 @@ export function attachSealedFamilyDisplayMatrix(
   });
 
   if (familiesWithQuoteTier(family)) {
+    // Enterprise Plus (quote): Booking/Rental 151+ objects · Sales Partner custom.
+    const quoteQuota =
+      family === "aipify_booking"
+        ? "151+ bookable objects"
+        : family === "aipify_rental"
+          ? "151+ rental objects"
+          : null;
     plans.push({
       id: `${family}_quote`,
       label: "Custom",
-      quota: null,
-      quotaKind: "none",
+      quota: quoteQuota,
+      quotaKind: quoteQuota ? "unit_count" : "none",
       annualRenewsQuotaMonthly: false,
       prices: [],
     });
