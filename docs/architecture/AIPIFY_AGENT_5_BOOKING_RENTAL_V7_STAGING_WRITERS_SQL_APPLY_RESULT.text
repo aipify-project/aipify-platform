@@ -1,0 +1,27 @@
+AIPIFY AGENT 5 — BOOKING V2 DURABLE WRITERS SQL STAGING APPLY RESULT V7
+Date: 2026-12-16T07:18:40Z
+Token: YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_STAGING_CORE_AIPIFY_GROUP_AS
+Target: auedugihkduoaikfusqe (Staging Core ONLY)
+Forward SHA256: 7d6798ecdf00872bc19dac349aa7b23200c23dcfff05bd1fdc8cbfd776d989c6
+Production NOT targeted by this YES
+Checkout/entitlements/robots: NOT included
+
+=== FORWARD APPLY ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[]
+FORWARD_DONE
+
+=== VERIFY ===
+--- verify_1 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"proname":"booking_v2_cancel_reservation","anon_exec":false,"auth_exec":true},{"proname":"booking_v2_confirm_reservation","anon_exec":false,"auth_exec":true},{"proname":"booking_v2_hold_reservation","anon_exec":false,"auth_exec":true},{"proname":"booking_v2_list_reservations","anon_exec":false,"auth_exec":true},{"proname":"booking_v2_resource_overlap_exists","anon_exec":false,"auth_exec":false}]
+--- verify_2 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[]
+--- verify_3 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"booking_v2_table":"booking_v2_reservations","booking_v2_row_count":0}]
+STAGING_WRITERS_SQL_APPLY=PASS
+EXECUTED=true
+CHECKOUT_OPEN=false
+PRODUCTION_WRITERS_APPLIED=false

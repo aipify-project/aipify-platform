@@ -1,0 +1,44 @@
+AIPIFY AGENT 5 → AGENT 1 — FAMILY READINESS HANDOFF V7
+Date: 2026-12-16
+From: Agent 5 | To: Agent 1
+Status: COORDINATION — checkout CLOSED
+Booking may progress before Rental when independently ready.
+
+════════════════════════════════════════════════════════════════════════
+STRIPE
+════════════════════════════════════════════════════════════════════════
+
+Preserve all 24 LIVE Booking/Rental price bindings (12+12). No new prices.
+No Stripe re-reconcile from this lane. purchasable/CHECKOUT_OPEN=false.
+
+════════════════════════════════════════════════════════════════════════
+FAMILY READINESS (ACTUAL)
+════════════════════════════════════════════════════════════════════════
+
+BOOKING
+  Production overlap SQL: APPLIED (V6)
+  Durable writer RPCs: PREPARED (V7 candidate — not applied)
+  Schema/RPC ready for smoke: false until writers YES + staging overlap
+  Entitlement/menu/smoke: false
+  Native routes: /app/appointments · nav appointmentBookingEngine
+
+RENTAL
+  Shared overlap: Production yes / Staging no
+  Rental-specific durable inventory/fulfillment schema: NOT YET (booking_v2 alone insufficient)
+  Entitlement/menu/smoke: false
+  Native routes: /app/rental · nav aipifyRentalEngine
+
+Hotel example: Booking Pro 30 + Rental Starter 15 = separate caps, shared physical locks when explicit.
+
+════════════════════════════════════════════════════════════════════════
+A1 ACTIONS REQUESTED
+════════════════════════════════════════════════════════════════════════
+
+1. Keep 24 bindings; do not open checkout until family readiness + owner purchase YES.
+2. No manual license/role insertion for owner demos.
+3. Coordinate authorized staging Stripe test payment → entitlement → menu per family independently.
+4. Demo pilot org per A1 rules (not AIP-000002) when ready.
+
+Code contract: buildAgent1FamilyReadinessHandoff()
+
+END.

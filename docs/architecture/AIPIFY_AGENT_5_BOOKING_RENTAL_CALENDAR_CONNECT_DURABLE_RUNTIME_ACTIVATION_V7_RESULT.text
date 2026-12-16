@@ -1,0 +1,96 @@
+AIPIFY AGENT 5 — BOOKING / RENTAL / CALENDAR / CONNECT DURABLE RUNTIME ACTIVATION V7 RESULT
+Date: 2026-12-16
+Agent: 5
+Authority: AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_DURABLE_RUNTIME_ACTIVATION_V7
+Repo: aipify-project/aipify-platform
+Branch: agent/booking-rental-calendar-connect-durable-runtime-v7-20261216
+Prior: #1010 merged bff7dc57e (V6 overlap YES honored on Production)
+
+OVERALL_COMPLETE=false
+
+════════════════════════════════════════════════════════════════════════
+FLAGS (SEPARATE FAMILIES)
+════════════════════════════════════════════════════════════════════════
+
+CODE_COMPLETE=true (V7 durable repository + fail-closed APIs + SQL candidates)
+MERGED=pending this PR
+PRODUCTION_DEPLOYED=unknown
+PRODUCTION_OVERLAP_SQL_APPLIED=true (V6; do not reapply)
+STAGING_OVERLAP_SQL_APPLIED=true (Token A honored 2026-12-16 on auedugihkduoaikfusqe)
+BOOKING_DURABLE_RUNTIME_VERIFIED=false (writers not applied)
+RENTAL_DURABLE_RUNTIME_VERIFIED=false (rental schema missing; booking_v2 insufficient alone)
+CALENDAR_RUNTIME_VERIFIED=false
+STRIPE_MAPPING_VERIFIED=true (24 preserved; no re-reconcile)
+ENTITLEMENT_MENU_ACCESS_VERIFIED=false (Booking and Rental each)
+CHECKOUT_ACTIVATED=false
+PUBLIC_WIDGET_VERIFIED=false
+KOMPIS_ACTION_VERIFIED=false
+CONNECT_PROVIDER_RUNTIME_VERIFIED=false
+WIX_BILLING_LIVE=false
+ROBOTS_ACTIVATED=false
+RUNTIME_EVIDENCE=unavailable (writers) / apt610_rpc (appointment center read) / fixture_explicit (rental shell)
+OWNER_VISUAL_QA=NOT_RUN
+
+════════════════════════════════════════════════════════════════════════
+WHAT CHANGED (ORDINARY CODE)
+════════════════════════════════════════════════════════════════════════
+
+- lib/aipify-booking-rental/v7/* durable gates, repository (RPC-only), rental center honesty, A1 family readiness
+- GET/POST /api/booking/v2/reservations — fail-closed 503 until writers YES
+- /api/rental/center — evidenceSource=fixture_explicit, stats forced 0, durable_blocked
+- /api/appointments/center — evidence_source=apt610_rpc + v7_runtime overlay
+- SQL candidates for durable writers (hold/confirm/cancel/list + resource overlap)
+- Staging overlap + writers YES pack (Staging missing booking_v2 table — RO confirmed)
+
+Does NOT: reapply Production overlap, open checkout, invent entitlements, apply writers,
+enable robots/Wix LIVE, write UnoNight, claim operational completion.
+
+════════════════════════════════════════════════════════════════════════
+STAGING / PRODUCTION FACTS
+════════════════════════════════════════════════════════════════════════
+
+Production qbcqoixhrvhnuwphefvw: booking_v2_reservations PRESENT (V6)
+Staging auedugihkduoaikfusqe: booking_v2_reservations PRESENT (Token A PASS)
+  Evidence: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V7_STAGING_OVERLAP_SQL_APPLY_RESULT.text
+
+════════════════════════════════════════════════════════════════════════
+EXACT YES TOKENS REQUIRED NEXT
+════════════════════════════════════════════════════════════════════════
+
+Full pack: docs/architecture/AIPIFY_AGENT_5_BOOKING_V2_WRITERS_STAGING_OVERLAP_OWNER_YES_PACK_V7.text
+
+1) YES_BOOKING_RENTAL_V7_OVERLAP_SAFETY_SQL_STAGING_CORE_AIPIFY_GROUP_AS — HONORED
+
+2) YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_STAGING_CORE_AIPIFY_GROUP_AS
+   writers forward SHA 7d6798ec…
+
+3) YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
+   Production writers only · same writers SHA 7d6798ec…
+
+Isolated staging tenant smoke + purchase YES remain separate.
+
+════════════════════════════════════════════════════════════════════════
+V6 MASTER 40–49 COVERAGE (SUMMARY)
+════════════════════════════════════════════════════════════════════════
+
+40 identities separate — DONE (contracts)
+41 object capacity — DONE (code); LIVE concurrency OPEN until writers+staging
+42 Booking appointments/accommodation — PARTIAL (apt610 read + durable writers prepared)
+43 Rental lifecycle — PARTIAL (shell honest; durable schema OPEN)
+44 commercial 24 prices — DONE preserved
+45 family integration — PARTIAL (A1 V7 handoff)
+46 staged implementation — DONE delta
+47 E2E A–H — BLOCKED (staging SQL + writers + entitlement + A1)
+48–49 Stripe registries — DONE preserved
+
+════════════════════════════════════════════════════════════════════════
+A1 HANDOFF
+════════════════════════════════════════════════════════════════════════
+
+docs/architecture/AIPIFY_AGENT_5_TO_AGENT_1_BOOKING_RENTAL_FAMILY_READINESS_HANDOFF_V7.text
+Booking can progress before Rental. Checkout closed. No manual grants.
+
+Owner review routes (APP OTP): /app/appointments · /app/rental
+Native nav ids: appointmentBookingEngine · aipifyRentalEngine
+
+END.
