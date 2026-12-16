@@ -22,6 +22,11 @@ import type { Translator } from "@/lib/i18n/translate";
 import type { ProductCatalogLocaleCode } from "@/lib/product-catalog";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { applyApprovedStorePresentation } from "@/lib/app-portal/customer-catalog/approved-presentation";
+import { resolveCustomerCatalogAgainstCoreApp } from "@/lib/app-portal/customer-catalog/core-app-channel-filter";
+import { withAsyncTimeout } from "@/lib/core/async-with-timeout";
+
+/** Keep Core catalog reads inside the APP Kompis client ask budget (45s). */
+export const KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS = 12_000;
 
 export type KompisCatalogProductCard = {
   id: string;
@@ -84,6 +89,47 @@ export async function loadAppCatalogForKompisAsk(input: {
   t: Translator;
   locale: string;
 }): Promise<KompisAppCatalogRead> {
+  try {
+    return await withAsyncTimeout(
+      loadAppCatalogForKompisAskUnbounded(input),
+      KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS,
+      "kompis_app_catalog",
+    );
+  } catch {
+    // Soft-fail: never hang the ask. Callers treat empty + unavailable as unverified Core.
+    return {
+      catalog: buildCustomerCatalog({
+        billing: null,
+        access: {
+          webKind: "unavailable",
+          webPlan: null,
+          bedrift: "unknown",
+          salesPartnerCommercial: "unknown",
+          salesPartnerCapacity: {
+            used: null,
+            max: null,
+            state: "unknown",
+            status: null,
+            licenseLevelKey: null,
+          },
+        },
+        license: { planName: null, licenseStatus: null },
+        billingUnavailable: true,
+        commerceCheckoutEnabled: false,
+      }),
+      billingUnavailable: true,
+      accessUnavailable: true,
+      planName: null,
+      cards: [],
+    };
+  }
+}
+
+async function loadAppCatalogForKompisAskUnbounded(input: {
+  supabase: SupabaseClient;
+  t: Translator;
+  locale: string;
+}): Promise<KompisAppCatalogRead> {
   const locale = (input.locale || "en") as ProductCatalogLocaleCode;
   const labels = buildCustomerCatalogLabels(input.t);
   const productReads = await loadSubscriptionProductReads();
@@ -125,12 +171,31 @@ export async function loadAppCatalogForKompisAsk(input: {
     productReads.access.bedrift === "unknown" &&
     productReads.access.salesPartnerCommercial === "unknown";
 
-  const catalog = buildCustomerCatalog({
+  const sealedCatalog = buildCustomerCatalog({
     billing,
     access: productReads.access,
     license: productReads.license,
     billingUnavailable,
     commerceCheckoutEnabled,
+  });
+
+  // Same Agent 1 Core APP channel authority as `/app/explore` — no parallel catalog.
+  const entitledProductKeys = new Set<string>(storefront?.activeProductKeys ?? []);
+  if (
+    productReads.access.webKind === "known_plan" ||
+    productReads.access.webKind === "unknown_plan"
+  ) {
+    entitledProductKeys.add("kompis_web");
+  }
+  if (productReads.access.bedrift === "licensed") {
+    entitledProductKeys.add("kompis_bedrift");
+  }
+
+  const catalog = resolveCustomerCatalogAgainstCoreApp({
+    catalog: sealedCatalog,
+    coreChannelApplied: storefront?.coreChannelApplied === true,
+    coreAppProducts: storefront?.products ?? [],
+    entitledProductKeys,
   });
 
   if (storefront?.coreChannelApplied) {

@@ -181,18 +181,4 @@ export function decryptIntegrationPortalCredential(
   return { ok: false, code: "SECRET_DECRYPTION_FAILED" };
 }
 
-export function isRotationRequiredErrorCode(code: string | null | undefined): boolean {
-  const key = String(code ?? "")
-    .trim()
-    .toLowerCase()
-    .replace(/[\s-]+/g, "_");
-  return (
-    key === "secret_decryption_failed" ||
-    key === "rotation_required" ||
-    key === "credential_unavailable" ||
-    key === "secret_key_version_missing" ||
-    key === "secret_ciphertext_missing" ||
-    key.includes("credentialunavailable") ||
-    key.includes("decrypt")
-  );
-}
+export { isRotationRequiredErrorCode } from "./rotation-error-codes";

@@ -17,8 +17,10 @@ import { buildWorkspaceProductCards } from "@/lib/commercial-packages/product-he
 import {
   productAccessReadsUnavailable,
 } from "@/lib/commercial-packages/portfolio-presentation";
+import { withAsyncTimeout } from "@/lib/core/async-with-timeout";
 import type { Translator } from "@/lib/i18n/translate";
 import { buildAppEntitlementCommercialAppendix } from "./app-commercial-intelligence";
+import { KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS } from "./load-app-catalog-for-ask";
 
 export function isAppEntitlementProductsQuery(message: string): boolean {
   const q = message.trim().toLowerCase().replace(/[?!.]+$/g, "");
@@ -152,14 +154,18 @@ export async function buildAppEntitlementProductsAnswer(input: {
   const { t, supabase } = input;
   const locale = input.locale ?? "en";
   try {
-    const [billingRaw, modulesRaw, licenseRaw, portfolio] = await Promise.all([
-      getCustomerBillingCenter(supabase).catch(() => null),
-      getCustomerModulesCenter(supabase).catch(() => null),
-      Promise.resolve(supabase.rpc("get_customer_license_center"))
-        .then((r) => (r && typeof r === "object" && "data" in r ? (r as { data: unknown }).data : null))
-        .catch(() => null),
-      loadSubscriptionProductReads().catch(() => null),
-    ]);
+    const [billingRaw, modulesRaw, licenseRaw, portfolio] = await withAsyncTimeout(
+      Promise.all([
+        getCustomerBillingCenter(supabase).catch(() => null),
+        getCustomerModulesCenter(supabase).catch(() => null),
+        Promise.resolve(supabase.rpc("get_customer_license_center"))
+          .then((r) => (r && typeof r === "object" && "data" in r ? (r as { data: unknown }).data : null))
+          .catch(() => null),
+        loadSubscriptionProductReads().catch(() => null),
+      ]),
+      KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS,
+      "kompis_app_entitlement_reads",
+    );
 
     const billingFailed = billingRaw === null;
     const modulesFailed = modulesRaw === null;

@@ -2,6 +2,7 @@ import { searchPlatformKnowledge } from "@/lib/companion-platform-knowledge/sear
 import type { PlatformSearchOptions } from "@/lib/companion-platform-knowledge/types";
 import { createEmptyCompanionTenantContext } from "@/lib/companion-runtime/companion-tenant-context";
 import { loadCompanionTenantContextLite } from "@/lib/companion-runtime/tenant-context";
+import { withAsyncTimeout } from "@/lib/core/async-with-timeout";
 import { coerceToCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
 import type { Translator } from "@/lib/i18n/translate";
@@ -822,9 +823,19 @@ export async function askPlatformKompis(
     locale: coerceToCustomerActiveLocale(answerLocale),
   });
   if (customerAskWorkspace && input.supabase) {
-    tenantContext = await loadCompanionTenantContextLite(input.supabase, {
-      locale: answerLocale,
-    });
+    try {
+      tenantContext = await withAsyncTimeout(
+        loadCompanionTenantContextLite(input.supabase, {
+          locale: answerLocale,
+        }),
+        12_000,
+        "kompis_tenant_context_lite",
+      );
+    } catch {
+      tenantContext = createEmptyCompanionTenantContext({
+        locale: coerceToCustomerActiveLocale(answerLocale),
+      });
+    }
   }
 
   const searchOptions: PlatformSearchOptions = {
