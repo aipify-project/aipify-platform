@@ -14,3 +14,4 @@ export * from "./connect-readiness";
 export * from "./connect-operational";
 export * from "./v5";
 export * from "./v6";
+export * from "./v7";

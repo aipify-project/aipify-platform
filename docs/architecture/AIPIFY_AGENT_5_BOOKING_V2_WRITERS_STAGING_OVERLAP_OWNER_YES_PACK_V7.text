@@ -1,0 +1,72 @@
+AIPIFY AGENT 5 — V7 STAGING OVERLAP + DURABLE WRITER SQL — OWNER YES PACK
+Date: 2026-12-16
+Agent: 5
+Authority: AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_DURABLE_RUNTIME_ACTIVATION_V7
+Status: PREPARED — DO NOT APPLY until exact owner YES tokens below
+EXECUTED=false
+
+Production overlap SQL is ALREADY APPLIED (V6). Do not reapply Production overlap.
+Staging currently missing booking_v2_reservations (RO confirmed null on auedugihkduoaikfusqe).
+
+════════════════════════════════════════════════════════════════════════
+TOKEN A — STAGING OVERLAP SAFETY (sealed V6 bytes)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V7_OVERLAP_SAFETY_SQL_STAGING_CORE_AIPIFY_GROUP_AS
+
+Target: Supabase Staging Core ONLY — auedugihkduoaikfusqe
+Do NOT use this token for Production qbcqoixhrvhnuwphefvw.
+
+Forward Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+Rollback SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+Verify SHA256: dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
+
+Order: FORWARD → VERIFY → owner-directed ROLLBACK only if verify fails.
+
+════════════════════════════════════════════════════════════════════════
+TOKEN B — DURABLE WRITER RPCs (Staging and/or Production)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_STAGING_CORE_AIPIFY_GROUP_AS
+YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
+
+Apply writers only where booking_v2_reservations already exists
+(Production: yes after V6; Staging: after Token A).
+
+Forward Path: supabase/migrations/candidates/20261216120000_booking_v2_durable_runtime_writers_v7.sql
+SHA256: 7d6798ecdf00872bc19dac349aa7b23200c23dcfff05bd1fdc8cbfd776d989c6
+Rollback Path: …_v7.rollback.sql
+SHA256: 2374bb9a4958187f967005c11c62072a543bf44abb48ff8a9e022571ab25079c
+Verify Path: …_v7.verify.sql
+SHA256: 6845350aa9bdf7134e9c296b0184d394544252d0f311846d3d9da364c548a22c
+
+Creates (additive):
+  booking_v2_resource_overlap_exists (EXECUTE revoked from public/anon/authenticated)
+  booking_v2_hold_reservation (EXECUTE to authenticated; tenant via _presence_tenant_for_auth)
+  booking_v2_confirm_reservation
+  booking_v2_cancel_reservation
+  booking_v2_list_reservations
+
+Preserves: no table grants on booking_v2_reservations to public/anon/authenticated.
+Does not open checkout, activate entitlements, robots, Wix, or outbound.
+
+════════════════════════════════════════════════════════════════════════
+PREREQUISITES
+════════════════════════════════════════════════════════════════════════
+
+1. Code on branch includes candidates + this pack (push before YES).
+2. SHA256 match before apply.
+3. Token A before Token B on Staging.
+4. Production Token B only — overlap already applied; do not re-run Token A on Production.
+5. Isolated non-UnoNight staging tenant/role for smoke remains separate authorization.
+6. Checkout remains closed; 24 Stripe bindings preserved.
+
+════════════════════════════════════════════════════════════════════════
+NOT INCLUDED
+════════════════════════════════════════════════════════════════════════
+
+Checkout open · customer entitlement activation · rental-specific durable inventory schema
+Connect robots · Wix LIVE · outbound · public ChatGPT/MCP · UnoNight test writes
+
+END.

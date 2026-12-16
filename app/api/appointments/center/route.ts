@@ -6,6 +6,11 @@ import {
 } from "@/lib/appointment-booking-engine/v2/types";
 import { buildV6OperationalSnapshot } from "@/lib/aipify-booking-rental/v6/operational-status";
 import { CHECKOUT_OPEN_FOR_BOOKING_RENTAL } from "@/lib/aipify-booking-rental/v5/commercial-activation";
+import {
+  BOOKING_V2_DURABLE_WRITERS_APPLIED,
+  bookingWritersReady,
+  buildV7RuntimeFlags,
+} from "@/lib/aipify-booking-rental/v7/durable-runtime";
 
 export async function GET(request: Request) {
   try {
@@ -30,11 +35,17 @@ export async function GET(request: Request) {
 
     return NextResponse.json({
       ...(data && typeof data === "object" ? data : { found: true, data }),
+      evidence_source: "apt610_rpc",
       v6_operational: {
         durable_overlap_verified: BOOKING_DURABLE_SAFETY_VERIFIED,
         booking_activation_enabled: BOOKING_ACTIVATION_ENABLED,
         checkout_open: CHECKOUT_OPEN_FOR_BOOKING_RENTAL,
         snapshot: operational,
+      },
+      v7_runtime: {
+        writers_applied: BOOKING_V2_DURABLE_WRITERS_APPLIED,
+        writers_ready: bookingWritersReady(),
+        flags: buildV7RuntimeFlags(),
       },
     });
   } catch {

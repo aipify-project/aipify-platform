@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { buildRentalCenterResponse } from "@/lib/aipify-booking-rental/v6/rental-center";
+import { buildRentalCenterV7Response } from "@/lib/aipify-booking-rental/v7/rental-center";
 import { BOOKING_DURABLE_SAFETY_VERIFIED } from "@/lib/appointment-booking-engine/v2/types";
+import { CHECKOUT_OPEN_FOR_BOOKING_RENTAL } from "@/lib/aipify-booking-rental/v5/commercial-activation";
 
 /**
- * Rental APP center — authenticated, tenant-scoped.
- * Returns honest fixture/durable_blocked status until entitlement + SQL YES.
- * No invented LIVE operational claim.
+ * Rental APP center — authenticated.
+ * V7: labeled fixture shell only; never claims LIVE durable rental state.
  */
 export async function GET(request: Request) {
   try {
@@ -22,17 +22,12 @@ export async function GET(request: Request) {
       return NextResponse.json({ found: false, error: "Unauthorized" }, { status: 401 });
     }
 
-    // Entitlement activation and rental durable RPC are YES-gated.
-    // Do not call a missing RPC or invent active entitlements.
-    const payload = buildRentalCenterResponse({
-      entitlementActive: false,
-      rentalDurableSchemaVerified: false,
-    });
+    const payload = buildRentalCenterV7Response({ entitlementActive: false });
 
     return NextResponse.json({
       ...payload,
       durable_overlap_verified: BOOKING_DURABLE_SAFETY_VERIFIED,
-      checkout_open: false,
+      checkout_open: CHECKOUT_OPEN_FOR_BOOKING_RENTAL,
     });
   } catch {
     return NextResponse.json(
