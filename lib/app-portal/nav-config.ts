@@ -665,6 +665,10 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
   if (pathname.startsWith("/app/website-kompis/connection")) return "kompisWebConnection";
   if (pathname.startsWith("/app/website-kompis/usage")) return "kompisWebUsage";
   if (pathname.startsWith("/app/website-kompis/settings")) return "kompisWebSettings";
+  // Page Studio lives under Kompis Web product IA — keep Web hub nav active (never Command Center).
+  if (pathname.startsWith("/app/website/page-studio")) {
+    return "kompisWebDashboard";
+  }
   if (pathname === "/app/website-kompis" || pathname === "/app/website-kompis/") {
     return "kompisWebDashboard";
   }

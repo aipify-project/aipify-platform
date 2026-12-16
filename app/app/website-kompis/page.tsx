@@ -181,11 +181,17 @@ export default async function WebsiteKompisHubPage({ searchParams }: PageProps) 
         manageConnectionHref={FOUNDATION_NAV_BINDINGS.kompisWebConnection}
         primaryActions={[
           {
+            href: FOUNDATION_NAV_BINDINGS.kompisWebPageStudio,
+            title: t("customerApp.websitePageStudio.title"),
+            description: t("customerApp.websitePageStudio.description"),
+            icon: LayoutTemplate,
+            emphasis: true,
+          },
+          {
             href: FOUNDATION_NAV_BINDINGS.kompisWebQa,
             title: t("customerApp.portalStructure.nav.kompisWebQa"),
             description: t("customerApp.portalStructure.webHub.qaDescription"),
             icon: MessagesSquare,
-            emphasis: true,
           },
           {
             href: FOUNDATION_NAV_BINDINGS.kompisWebFaq,
@@ -232,10 +238,10 @@ export default async function WebsiteKompisHubPage({ searchParams }: PageProps) 
             icon: Palette,
           },
           {
-            href: "/app/website/page-studio",
-            title: t("customerApp.websitePageStudio.title"),
-            description: t("customerApp.websitePageStudio.description"),
-            icon: LayoutTemplate,
+            href: FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio,
+            title: t("customerApp.portalStructure.productHubs.web.designStudioCardTitle"),
+            description: t("customerApp.portalStructure.productHubs.web.designStudioCardBody"),
+            icon: Palette,
           },
           {
             href: FOUNDATION_NAV_BINDINGS.kompisWebModules,
