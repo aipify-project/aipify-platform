@@ -20,9 +20,9 @@ import {
   validateBookingPageStudioInterop,
 } from "./index";
 
-test("booking V2 contracts remain inactive / unverified", () => {
+test("booking V2 durable overlap verified; activation still disabled", () => {
   assert.equal(BOOKING_ENGINE_CONTRACT_VERSION, "2.0.0");
-  assert.equal(BOOKING_DURABLE_SAFETY_VERIFIED, false);
+  assert.equal(BOOKING_DURABLE_SAFETY_VERIFIED, true);
   assert.equal(BOOKING_ACTIVATION_ENABLED, false);
 });
 

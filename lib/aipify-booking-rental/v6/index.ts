@@ -10,7 +10,7 @@ export const V6_OPERATIONAL_COMPLETION_CONTRACT = {
   preservesPr1008: true,
   noParallelEngines: true,
   checkoutOpenDefault: false,
-  productionOverlapSqlApplied: false,
+  productionOverlapSqlApplied: true,
   nonProductionOverlapVerified: true,
 } as const;
 

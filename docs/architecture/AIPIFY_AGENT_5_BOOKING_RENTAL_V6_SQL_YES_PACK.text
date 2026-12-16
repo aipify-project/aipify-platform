@@ -1,8 +1,9 @@
 AIPIFY AGENT 5 — BOOKING / RENTAL OVERLAP SQL YES PACK V6 (STAMP)
 Date: 2026-12-16
-Status: PREPARED — DO NOT APPLY until exact owner YES token
+Status: HONORED — Production FORWARD applied + VERIFY PASS (2026-12-16)
 Preserves V4/V5 candidate bytes unchanged
-EXECUTED=false
+EXECUTED=true
+Evidence: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_OVERLAP_SQL_PRODUCTION_APPLY_RESULT.text
 
 Full pack (prerequisites, security impact, rollback, verification, GitHub links):
 docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_OVERLAP_SQL_OWNER_YES_PACK_V6.text

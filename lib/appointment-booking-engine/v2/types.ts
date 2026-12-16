@@ -9,7 +9,8 @@ export const BOOKING_ENGINE_CONTRACT_ID =
   "agent5.booking_calendar.engine.v2" as const;
 
 /** Explicit durable gate — false until YES pack applied and verified. */
-export const BOOKING_DURABLE_SAFETY_VERIFIED = false as const;
+/** Flipped true after Production overlap SQL apply+verify (V6 YES 2026-12-16). */
+export const BOOKING_DURABLE_SAFETY_VERIFIED = true as const;
 
 /** Activation gate — no customer booking LIVE until auth + approval. */
 export const BOOKING_ACTIVATION_ENABLED = false as const;

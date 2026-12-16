@@ -3,178 +3,81 @@ Date: 2026-12-16
 Agent: 5
 Authority: AIPIFY_AGENT_5_ENTERPRISE_BOOKING_RENTAL_CALENDAR_CONNECT_OPERATIONAL_COMPLETION_V6
 Repo: aipify-project/aipify-platform
-Branch tip: agent/booking-rental-calendar-connect-operational-completion-v6-20261216 (follow-on after #1008)
-Main baseline: c1d6b6644 (PR #1008 merged)
+Main baseline prior: c1d6b6644 (#1008)
+Follow-on PR: https://github.com/aipify-project/aipify-platform/pull/1010
 APP email OTP: owner-verified (Platform MFA remains Agent 2)
 
 OVERALL_COMPLETE=false
 
 ════════════════════════════════════════════════════════════════════════
-LANE FLAGS (SEPARATE — NO GLOBAL OPERATIONAL FROM FIXTURE/MERGE)
+PRODUCTION OVERLAP SQL — EXECUTED
+════════════════════════════════════════════════════════════════════════
+
+Token honored:
+  YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
+
+Target: qbcqoixhrvhnuwphefvw (Production Aipify Core)
+Forward SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+Rollback SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31 (not run)
+Verify SHA256: dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
+
+PRODUCTION_OVERLAP_SQL_APPLY=PASS
+BOOKING_DURABLE_SAFETY_VERIFIED=true (code gate flipped after verify)
+Evidence: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_OVERLAP_SQL_PRODUCTION_APPLY_RESULT.text
+
+Verify summary:
+  table booking_v2_reservations · RLS=true
+  idempotency + range constraints present
+  staff/resource time indexes present
+  zero grants to PUBLIC/anon/authenticated
+  booking_v2_staff_overlap_exists · anon/auth/public EXECUTE=false
+  apt610* preserved
+  booking_v2_row_count=0 (empty until writers/entitlement)
+
+NOT included / still closed:
+  CHECKOUT_OPEN=false
+  customer entitlement activation
+  Connect robots
+  Wix credentials/webhooks/marketplace
+  outbound / public ChatGPT/MCP
+
+════════════════════════════════════════════════════════════════════════
+LANE FLAGS
 ════════════════════════════════════════════════════════════════════════
 
 BOOKING
-  CODE_COMPLETE=true
-  MERGED=true (#1008 @ c1d6b6644; follow-on YES pack / A1 / nonprod evidence pending this push)
-  PRODUCTION_DEPLOYED=unknown (await main deploy observation; READY≠runtime)
-  RUNTIME_EVIDENCE=nonprod_durable_local (Production durable NOT applied)
-  OWNER_VISUAL_QA=NOT_RUN (APP OTP available for owner review)
-  OPERATIONAL=false
-  SCHEMA_READY=false (Production overlap candidate prepared, not applied)
-  ENTITLEMENT_READY=false
-  PURCHASE_ACTIVATED=false
-  OVERALL_COMPLETE=false
+  CODE_COMPLETE=true · MERGED=#1008(+#1010 pending)
+  RUNTIME_EVIDENCE=durable_production (schema/helper) + APP paths still entitlement-gated
+  SCHEMA_READY=true (overlap boundary)
+  ENTITLEMENT_READY=false · PURCHASE_ACTIVATED=false
+  OPERATIONAL=false · OVERALL_COMPLETE=false
+  OWNER_VISUAL_QA=NOT_RUN
 
 RENTAL
   CODE_COMPLETE=true
-  MERGED=true (#1008)
-  PRODUCTION_DEPLOYED=unknown
-  RUNTIME_EVIDENCE=nonprod_shared_overlap_local + APP fixture gateway
-  OWNER_VISUAL_QA=NOT_RUN
-  OPERATIONAL=false
-  SCHEMA_READY=false
-  ENTITLEMENT_READY=false
-  PURCHASE_ACTIVATED=false
-  OVERALL_COMPLETE=false
+  RUNTIME_EVIDENCE=shared_overlap_production + rental writers still fixture-gated
+  SCHEMA_READY=partial (shared overlap yes; rental-specific durable OPEN)
+  ENTITLEMENT_READY=false · PURCHASE_ACTIVATED=false
+  OPERATIONAL=false · OVERALL_COMPLETE=false
 
-CALENDAR
-  CODE_COMPLETE=true
-  OPERATIONAL=false
-  RUNTIME_EVIDENCE=fixture (+ shared projection contracts)
-
-CONNECT
-  CODE_COMPLETE=true (#968/#980/#1000/#1003/#1008)
-  OPERATIONAL=false
-  ROBOTS=false
-  DURABLE_PERSISTENCE_VERIFIED=false
-
-WIX
-  CODE_COMPLETE=true (#1003)
-  OPERATIONAL=false
-  CREDENTIALS/WEBHOOKS/MARKETPLACE=YES-gated
+CALENDAR / CONNECT / WIX / LICENSE / WIDGET / WORKER
+  OPERATIONAL=false (unchanged blockers)
 
 LICENSE / PURCHASE
   STRIPE_24_PRESERVED=true
   CHECKOUT_OPEN=false
-  A1_HANDOFF=docs/architecture/AIPIFY_AGENT_5_TO_AGENT_1_BOOKING_RENTAL_PURCHASE_ENTITLEMENT_MENU_HANDOFF_V6.text
-  OPERATIONAL=false
-
-WIDGET (Page Studio)
-  CODE_COMPLETE=true (contracts)
-  LIVE_EMBED=YES-gated
-  OPERATIONAL=false
-
-WORKER
-  NEW_WORKER=false
-  ROBOTS=false
+  A1_HANDOFF ready — next coordination: purchase YES after A1 pilot readiness
 
 ════════════════════════════════════════════════════════════════════════
-1) PRODUCTION OVERLAP SQL APPROVAL PACKAGE (NOT APPLIED)
+NEXT PROTECTED YES (NOT THIS TOKEN)
 ════════════════════════════════════════════════════════════════════════
 
-Full pack:
-  docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_OVERLAP_SQL_OWNER_YES_PACK_V6.text
-Stamp:
-  docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_SQL_YES_PACK.text
+1. Purchase / checkout open (separate exact token; A1+A5)
+2. Customer entitlement activation
+3. Connect robots / live credentials
+4. Wix credentials / webhooks / marketplace
+5. Page Studio live embed · A3 outbound · public ChatGPT/MCP
 
-Exact owner token (copy/paste — no placeholders):
-  YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
-
-Target: Supabase Production Core qbcqoixhrvhnuwphefvw (Aipify Core, eu-west-1)
-Do not use Staging auedugihkduoaikfusqe as substitute.
-
-Forward  Path supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
-         SHA256 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
-Rollback Path supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
-         SHA256 ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
-Verify   Path supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
-         SHA256 dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
-
-GitHub (main merge tree c1d6b6644):
-  https://github.com/aipify-project/aipify-platform/blob/c1d6b6644bf996315c20e0defa67d205ec9605f6/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
-  https://github.com/aipify-project/aipify-platform/blob/c1d6b6644bf996315c20e0defa67d205ec9605f6/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/c1d6b6644bf996315c20e0defa67d205ec9605f6/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
-
-Prerequisites / security impact / rollback / verification: see full OWNER YES PACK.
-EXECUTED=false — Production apply blocked until exact token above.
-
-════════════════════════════════════════════════════════════════════════
-2) NON-PRODUCTION RUNTIME VERIFICATION (AUTHORIZED — COMPLETE)
-════════════════════════════════════════════════════════════════════════
-
-Environment: ephemeral Docker Postgres 16 (local) — NOT Production, NOT Staging Core
-Evidence: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_NONPROD_OVERLAP_RUNTIME_EVIDENCE.text
-NONPROD_OVERLAP_VERIFY=PASS
-
-Proven against identical candidate bytes:
-  - FORWARD apply creates booking_v2_reservations + overlap helper
-  - VERIFY: RLS on; zero grants to public/anon/authenticated; function EXECUTE revoked
-  - Persisted hold rows survive reload query
-  - Concurrent overlap gate: overlapping staff window → true; clear window → false; buffer conflict → true
-  - Idempotency unique (tenant_id, idempotency_key) rejects duplicate
-  - ROLLBACK drops only booking_v2_* ; table absent after rollback
-
-Does NOT authorize Production apply or checkout open.
-
-════════════════════════════════════════════════════════════════════════
-3) AGENT 1 COORDINATION — PURCHASE → ENTITLEMENT → MENU
-════════════════════════════════════════════════════════════════════════
-
-Handoff:
-  docs/architecture/AIPIFY_AGENT_5_TO_AGENT_1_BOOKING_RENTAL_PURCHASE_ENTITLEMENT_MENU_HANDOFF_V6.text
-Code:
-  lib/aipify-booking-rental/v6/a1-purchase-menu-activation.ts
-  buildAgent1PurchaseMenuActivationContract() · resolveProductMenuAccess()
-
-Preserved: 24 LIVE Stripe bindings (12 Booking + 12 Rental)
-CHECKOUT_OPEN_FOR_BOOKING_RENTAL=false
-Menu surfaces: /app/appointments · /app/rental (setup_locked until entitlement + durable ready)
-Independent product entitlements required
-Purchase open requires separate exact YES (not the SQL token)
-
-════════════════════════════════════════════════════════════════════════
-V6 MASTER COVERAGE SUMMARY (40–49 + prior binding minimum)
-════════════════════════════════════════════════════════════════════════
-
-40 Product identities separate                         DONE
-41 Object capacity not listings                       DONE (code); LIVE capacity gate OPEN
-42 Booking appointments/accommodation                 PARTIAL (nonprod durable OK; Production SQL OPEN)
-43 Rental lifecycle/APP                               PARTIAL
-44 Commercial 6 tiers / 24 prices                     DONE (preserved; purchasable=false)
-45 Family integration                                 PARTIAL (A1/A2/A4 handoffs)
-46 Staged implementation                              DONE
-47 E2E acceptance A–H                                 BLOCKED (Production SQL + purchase YES + staging tenant)
-48–49 Stripe registries                               DONE (preserved; no re-reconcile)
-
-════════════════════════════════════════════════════════════════════════
-PROTECTED YES STILL REQUIRED
-════════════════════════════════════════════════════════════════════════
-
-1. Overlap SQL Production apply — token YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
-2. Purchase / checkout open (separate token after durable Production evidence + A1)
-3. Customer entitlement activation
-4. Connect robots / live provider credentials
-5. Wix credentials / webhooks / marketplace
-6. Page Studio live embed
-7. A3 outbound arm
-8. Public ChatGPT/MCP
-
-════════════════════════════════════════════════════════════════════════
-OWNER REVIEW ROUTES (APP email OTP verified)
-════════════════════════════════════════════════════════════════════════
-
-/app/appointments
-/app/rental
-Platform MFA issues remain Agent 2 — not used as blocker for this lane's independent work.
-
-════════════════════════════════════════════════════════════════════════
-TESTS / BUILD (targeted)
-════════════════════════════════════════════════════════════════════════
-
-operational-completion-v6.test.ts — SQL SHA + gates + A1 menu contract (extended)
-tsc --noEmit — run once before push on this follow-on
-
-Does NOT: apply Production SQL, open checkout, activate entitlements, arm outbound,
-enable robots, or claim Production OPERATIONAL=true.
+Owner review: /app/appointments · /app/rental (APP email OTP)
 
 END.
