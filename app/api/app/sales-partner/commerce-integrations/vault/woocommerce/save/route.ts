@@ -95,6 +95,17 @@ export async function POST(request: Request) {
       ...(webhookSecret ? { webhookSecret } : {}),
     });
     const encrypted = encryptIntegrationPortalCredential(material);
+    if (!encrypted.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "encryption_key_missing",
+          error_code: encrypted.code,
+          stored: false,
+        },
+        { status: 503, headers: NO_STORE },
+      );
+    }
 
     const { data, error } = await supabase.rpc("save_app_portal_integration_connection", {
       p_provider_key: CIC_VAULT_PROVIDER_KEYS.woocommerce,

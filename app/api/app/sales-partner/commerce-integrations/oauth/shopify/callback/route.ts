@@ -147,6 +147,13 @@ export async function GET(request: Request) {
         })
       : exchanged.accessToken;
     const encrypted = encryptIntegrationPortalCredential(vaultMaterial);
+    if (!encrypted.ok) {
+      // Fail-closed: never persist plaintext OAuth material when purpose KEK is missing.
+      return redirectWith(request, {
+        oauth: "denied",
+        reason: "encryption_key_missing",
+      });
+    }
     const fingerprint = fingerprintShopifyToken(exchanged.accessToken);
     const organizationId = session.organization_id ?? null;
     const expiringOffline = Boolean(exchanged.refreshToken);
