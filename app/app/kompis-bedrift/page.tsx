@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AskKompisActionCard } from "@/components/app/kompis-bedrift/AskKompisActionCard";
 import { AppIconActionCard } from "@/components/app/design";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { HubFeatureIcon, type HubFeatureIconKind } from "@/components/app/hubs/HubFeatureIcon";
@@ -8,6 +9,7 @@ import {
   formatHubContextLine,
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
+import { resolveBedriftCapacityOpportunity } from "@/lib/commercial-packages/bedrift-capacity-opportunity";
 import {
   formatBedriftCapacityNote,
   resolveBedriftCommercialBlockers,
@@ -67,12 +69,21 @@ export default async function KompisBedriftDashboardPage() {
       unknown: hubT(t, "bedrift.capacityUnknown"),
       line: hubT(t, "bedrift.capacityLine"),
       activeOnly: hubT(t, "bedrift.capacityActiveOnly"),
+      availableLine: hubT(t, "bedrift.capacityAvailableLine"),
+      pendingInvitationsLine: hubT(t, "bedrift.capacityPendingInvitations"),
     },
   });
+  const packageNote =
+    capacity.kind === "available" && capacity.planName
+      ? hubT(t, "bedrift.packageLine").replace("{package}", capacity.planName)
+      : hubT(t, "bedrift.packageUnknown");
+  const storageNote = hubT(t, "bedrift.storageUnavailable");
   const activityNote = formatActivityNote(t, ops);
+  const capacityOpportunity = resolveBedriftCapacityOpportunity(capacity);
   const nextActions = resolveBedriftNextActions({
     userRole: ctx.userRole,
     bedriftAccess,
+    capacityOpportunity,
   });
   const blockers = resolveBedriftCommercialBlockers({ bedriftAccess });
 
@@ -148,8 +159,36 @@ export default async function KompisBedriftDashboardPage() {
       status={status}
     >
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
-        <p className="text-sm text-[var(--app-text-muted)]">{capacityNote}</p>
-        <p className="text-sm text-[var(--app-text-muted)]">{activityNote}</p>
+        <div className="space-y-2 text-sm text-[var(--app-text-muted)]">
+          <p>{packageNote}</p>
+          <p>{capacityNote}</p>
+          <p>{storageNote}</p>
+          <p>{activityNote}</p>
+        </div>
+        {capacityOpportunity ? (
+          <section
+            className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] px-4 py-4"
+            aria-label={hubT(t, "bedrift.capacityOpportunityTitle")}
+          >
+            <p className="text-sm font-semibold text-[var(--app-text)]">
+              {hubT(t, "bedrift.capacityOpportunityTitle")}
+            </p>
+            <p className="mt-1 text-sm text-[var(--app-text-muted)]">
+              {hubT(t, "bedrift.capacityOpportunityBody")
+                .replace("{active}", String(capacityOpportunity.active))
+                .replace("{capacity}", String(capacityOpportunity.capacity))}
+            </p>
+            <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+              {hubT(t, "bedrift.capacityOpportunityCta")}
+            </p>
+            <Link
+              href={capacityOpportunity.href}
+              className="mt-3 inline-flex min-h-12 items-center rounded-xl bg-[var(--app-primary)] px-4 text-sm font-semibold text-white hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-aipify-focus"
+            >
+              {hubT(t, "bedrift.capacityOpportunityAction")}
+            </Link>
+          </section>
+        ) : null}
         {blockers.length > 0 ? (
           <section className="space-y-3" aria-label={hubT(t, "bedrift.blockersTitle")}>
             <h2 className="text-sm font-semibold text-[var(--app-text)]">
@@ -177,16 +216,25 @@ export default async function KompisBedriftDashboardPage() {
             {hubT(t, "bedrift.nextActionsTitle")}
           </h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {nextActions.map((action) => (
-              <AppIconActionCard
-                key={action.href + action.titleKey}
-                href={action.href}
-                title={hubT(t, action.titleKey)}
-                description={hubT(t, action.descriptionKey)}
-                tone="purple"
-                icon={<HubFeatureIcon kind="qa" />}
-              />
-            ))}
+            {nextActions.map((action) =>
+              action.action === "ask_kompis" ? (
+                <AskKompisActionCard
+                  key={action.titleKey}
+                  title={hubT(t, action.titleKey)}
+                  description={hubT(t, action.descriptionKey)}
+                  icon={<HubFeatureIcon kind="qa" />}
+                />
+              ) : (
+                <AppIconActionCard
+                  key={action.href + action.titleKey}
+                  href={action.href}
+                  title={hubT(t, action.titleKey)}
+                  description={hubT(t, action.descriptionKey)}
+                  tone="purple"
+                  icon={<HubFeatureIcon kind="qa" />}
+                />
+              ),
+            )}
           </div>
         </section>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">

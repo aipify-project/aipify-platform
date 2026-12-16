@@ -55,6 +55,15 @@ test("page context covers app partners and sales surfaces", () => {
   assert.equal(sales.surface, "sales_partner");
 });
 
+test("Buddy Business pages expose product and portal page context", () => {
+  const employees = resolvePlatformKompisPageContext("/app/kompis-bedrift/employees");
+  const knowledge = resolvePlatformKompisPageContext("/app/kompis-bedrift/knowledge");
+  assert.equal(employees.productId, "kompisBedrift");
+  assert.equal(employees.pageId, "kompisBedriftEmployees");
+  assert.equal(knowledge.pageId, "kompisBedriftFaq");
+  assert.notEqual(employees.pageId, "overview");
+});
+
 test("audience persistence enabled with commercial Core isolation", () => {
   const persistence = readFileSync(
     join(process.cwd(), "lib/platform-kompis/persistence.ts"),

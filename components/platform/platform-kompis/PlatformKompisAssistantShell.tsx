@@ -11,6 +11,7 @@ import {
 } from "@/lib/platform-kompis/labels";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisPageContext } from "@/lib/platform-kompis/page-context";
+import { AIPIFY_OPEN_KOMPIS_EVENT } from "@/lib/platform-kompis/open-event";
 import {
   clearPlatformKompisChatSession,
   readPlatformKompisChatSession,
@@ -247,6 +248,12 @@ export function PlatformKompisAssistantShell({
     if (!open) return;
     trackKompisSessionStart(`platform_${workspace}`);
   }, [open, workspace]);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(AIPIFY_OPEN_KOMPIS_EVENT, onOpen);
+    return () => window.removeEventListener(AIPIFY_OPEN_KOMPIS_EVENT, onOpen);
+  }, []);
 
   const messagesRef = useRef(messages);
   messagesRef.current = messages;
