@@ -10,6 +10,7 @@ import {
   shouldAutoSubmitTotpCode,
 } from "@/lib/auth/two-factor-verify-auto-submit";
 import { mapTwoFactorVerifyClientError } from "@/lib/auth/two-factor/verify-form-errors";
+import { createTwoFactorChallengeExclusive } from "@/lib/auth/two-factor/request-challenge";
 
 type TwoFactorVerifyFormProps = {
   defaultDestination?: string;
@@ -44,14 +45,13 @@ export default function TwoFactorVerifyForm({
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState("");
-  const [challengeId, setChallengeId] = useState<string | null>(null);
+  const [challengeReady, setChallengeReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [booting, setBooting] = useState(true);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const submitInFlightRef = useRef(false);
   const autoAttemptedCodeRef = useRef<string | null>(null);
-  const challengeIdRef = useRef<string | null>(null);
   const labelsRef = useRef(labels);
   const bootStartedRef = useRef(false);
 
@@ -91,31 +91,39 @@ export default function TwoFactorVerifyForm({
   }, [nextPath]);
 
   const createChallenge = useCallback(async (): Promise<string | null> => {
-    const res = await fetch("/api/auth/2fa/challenge", {
-      method: "POST",
-      credentials: "same-origin",
+    const result = await createTwoFactorChallengeExclusive(async () => {
+      const res = await fetch("/api/auth/2fa/challenge", {
+        method: "POST",
+        credentials: "same-origin",
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        challengeId?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        return { ok: false, error: data.error };
+      }
+      if (!data.challengeId) {
+        return { ok: false, error: "challengeCreateFailed" };
+      }
+      return { ok: true, challengeId: data.challengeId };
     });
-    const data = (await res.json().catch(() => ({}))) as {
-      challengeId?: string;
-      error?: string;
-    };
-    if (!res.ok) {
-      setError(labelForError(data.error));
-      if (mapTwoFactorVerifyClientError(data.error) === "unauthorized") {
+
+    if (!result.ok) {
+      setError(labelForError(result.error));
+      setChallengeReady(false);
+      if (mapTwoFactorVerifyClientError(result.error) === "unauthorized") {
         redirectToLogin();
       }
       return null;
     }
-    const id = data.challengeId ?? null;
-    challengeIdRef.current = id;
-    setChallengeId(id);
-    if (!id) {
-      setError(labelsRef.current.challengeCreateFailed);
-    }
-    return id;
+
+    setChallengeReady(true);
+    setError(null);
+    return result.challengeId;
   }, [labelForError, redirectToLogin]);
 
-  // Create exactly one challenge on mount — do not recreate when labels re-render.
+  // Warm the challenge path once; remounts share the exclusive latch.
   useEffect(() => {
     if (bootStartedRef.current) return;
     bootStartedRef.current = true;
@@ -130,13 +138,6 @@ export default function TwoFactorVerifyForm({
 
       setError(null);
 
-      let activeChallengeId = challengeIdRef.current ?? challengeId;
-      if (!activeChallengeId) {
-        setError(labelsRef.current.challengeCreateFailed);
-        activeChallengeId = await createChallenge();
-        if (!activeChallengeId) return;
-      }
-
       if (!code) {
         setError(labelsRef.current.codeRequired);
         return;
@@ -149,6 +150,13 @@ export default function TwoFactorVerifyForm({
 
       setLoading(true);
       try {
+        // Always mint a fresh challenge immediately before verify to avoid
+        // remount/expiry races that leave attempts=0 with no audit.
+        const activeChallengeId = await createChallenge();
+        if (!activeChallengeId) {
+          return;
+        }
+
         const endpoint = recoveryMode
           ? "/api/auth/2fa/recovery/verify"
           : "/api/auth/2fa/verify";
@@ -167,17 +175,7 @@ export default function TwoFactorVerifyForm({
             redirectToLogin();
             return;
           }
-          if (
-            key === "challengeLocked" ||
-            key === "challengeNotFound" ||
-            key === "challengeCreateFailed" ||
-            key === "generic"
-          ) {
-            challengeIdRef.current = null;
-            setChallengeId(null);
-            autoAttemptedCodeRef.current = null;
-            await createChallenge();
-          }
+          autoAttemptedCodeRef.current = null;
           return;
         }
 
@@ -193,7 +191,6 @@ export default function TwoFactorVerifyForm({
       }
     },
     [
-      challengeId,
       createChallenge,
       defaultDestination,
       labelForError,
@@ -274,6 +271,10 @@ export default function TwoFactorVerifyForm({
         >
           {error}
         </div>
+      )}
+
+      {!challengeReady && !error && (
+        <p className="text-sm text-gray-500">{labels.verifying}</p>
       )}
 
       {recoveryMode ? (
