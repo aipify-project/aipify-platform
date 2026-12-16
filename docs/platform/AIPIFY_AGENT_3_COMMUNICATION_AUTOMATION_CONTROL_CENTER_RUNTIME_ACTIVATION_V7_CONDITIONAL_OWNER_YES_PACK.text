@@ -1,0 +1,213 @@
+AIPIFY_AGENT_3_COMMUNICATION_AUTOMATION_CONTROL_CENTER_RUNTIME_ACTIVATION_V7
+CONDITIONAL OWNER APPROVAL PACKAGE (ONE CONSOLIDATED)
+Owner: Aipify Group AS | Agent 3 | 2026-12-16
+GitHub merge commit (PR #1019): 5228dcb40da8b22344e7febf6f4631f5e404f4d6
+Code tip: e1757b67d6cd6ed5c0e4c5b798920a8d65a9bba1
+Repo: aipify-project/aipify-platform
+
+Ordinary code merge does NOT grant any token below.
+This pack is CONDITIONAL: owner may approve stages sequentially.
+Agent may execute stage N+1 only after stage N postflight PASSES.
+No outbound transport, scheduling, privileged actions, or robots without the exact scoped token for that stage.
+Do not invent platform company / tenant. Do not resend sealed SUP-F25839E3.
+No DNS / SMTP / Stripe / auth-provider / MFA changes in this pack.
+No blanket YES.
+
+Environments:
+  Staging Core:    auedugihkduoaikfusqe
+  Production Core: qbcqoixhrvhnuwphefvw
+Confirm actual target environment at approval time.
+
+------------------------------------------------------------------------------
+SECURITY BOUNDARIES (ALL STAGES)
+- Tenant / recipient / template / version resolved server-side only.
+- No OTP, secrets, bank details, raw customer records, or PII in alerts/email payloads.
+- Fail closed on unknown template, hostile input, stale version, missing consent (marketing).
+- Published/active template activation is NOT implied by draft persistence.
+- Provider send and newsletter schedule remain disarmed until their own stage YES.
+- Production send ≠ staging send — separate explicit YES each.
+- Agent must stop and report if any preflight fails or hashes drift.
+
+------------------------------------------------------------------------------
+SQL CANDIDATES (hashes verified 2026-12-16; unchanged bytes)
+
+Table apply:
+  Path: supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.sql
+  SHA256: 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/5228dcb40da8b22344e7febf6f4631f5e404f4d6/supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.sql
+Rollback:
+  Path: supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.rollback.sql
+  SHA256: fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/5228dcb40da8b22344e7febf6f4631f5e404f4d6/supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.rollback.sql
+
+RPC apply:
+  Path: supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.sql
+  SHA256: f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/5228dcb40da8b22344e7febf6f4631f5e404f4d6/supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.sql
+Rollback:
+  Path: supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.rollback.sql
+  SHA256: fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/5228dcb40da8b22344e7febf6f4631f5e404f4d6/supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.rollback.sql
+
+Re-hash before apply. If SHA256 ≠ listed → STOP (do not apply).
+
+------------------------------------------------------------------------------
+SEQUENTIAL EXECUTION ORDER
+Approve and run in this order. Skip only with explicit owner note naming the skipped stage.
+Each stage lists: Token · Env · Preconditions · Impact · Preflight · Postflight · Rollback.
+
+STAGE 1 — Email Studio durable table (Staging)
+Token:
+  YES EMAIL_STUDIO_PERSISTENCE_V1 STAGING 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+Env: Staging Core auedugihkduoaikfusqe
+Preconditions: platform company companies.is_platform=true already exists (do not create).
+Impact: creates email_studio_template_versions (+ indexes); no send; no published=true.
+Preflight: SHA256 match; to_regclass missing or idempotent create-safe; no secrets in SQL.
+Postflight PASS:
+  - to_regclass('public.email_studio_template_versions') is not null
+  - indexes present
+Rollback: apply rollback SHA256 fe7a3f40…; UI stays session_only honest.
+
+STAGE 2 — Email Studio Core RPCs (Staging)
+Token:
+  YES EMAIL_STUDIO_CORE_RPCS_V1 STAGING f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+Env: Staging Core auedugihkduoaikfusqe
+Preconditions: STAGE 1 postflight PASS.
+Impact: save/load/history RPCs for drafts/versions only; activation still gated.
+Preflight: table exists; SHA256 match.
+Postflight PASS:
+  - RPCs callable via service role
+  - GET /api/platform/communications/email-studio?diagnose=1 → durableSavePossible=true (or blocker≠core_relation_missing)
+  - Save draft → second signed-in session reload → same revision; published remains false
+  - Negative: unknown template / invalid input fail closed
+Rollback: RPC rollback SHA256 fcb17537…; table may remain (STAGE 1 rollback separate).
+
+STAGE 3 — Email Studio durable table (Production)
+Token:
+  YES EMAIL_STUDIO_PERSISTENCE_V1 PRODUCTION 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+Env: Production Core qbcqoixhrvhnuwphefvw
+Preconditions: STAGE 2 postflight PASS on staging; platform company exists in Production.
+Impact: same as STAGE 1 on Production. No send.
+Preflight / Postflight / Rollback: same pattern as STAGE 1 against Production.
+
+STAGE 4 — Email Studio Core RPCs (Production)
+Token:
+  YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+Env: Production Core qbcqoixhrvhnuwphefvw
+Preconditions: STAGE 3 postflight PASS.
+Impact / Preflight / Postflight / Rollback: same pattern as STAGE 2 against Production.
+Gate after PASS: EMAIL_STUDIO_DURABLE_SAVE_VERIFIED may become true only with cross-session evidence recorded.
+
+STAGE 5 — Owner operational monitoring alerts (ops only)
+Token:
+  YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+Env: confirm Staging and/or Production at approval (separate if both).
+Preconditions: exact owner recipient list, channels, urgency mapping, cooldown/rate caps, redaction rules, disable path confirmed at approval time.
+Impact: owner Presence/ops alerts only — not customer transactional, not marketing.
+Preflight: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false unless STAGE 6 also approved; no OTP/PII in payload template.
+Postflight PASS: one redacted test alert to approved owner recipient; rate/cooldown honored; audit row present; disable works.
+Rollback: disarm alert dispatch; retain audit history.
+Gate: OWNER_ALERTS_ACTIVATED only after postflight PASS.
+
+STAGE 6 — Bounded shared provider test send (optional; explicit recipient)
+Token:
+  YES_V5_A3_SHARED_PROVIDER_SEND_BOUNDED:<recipient>
+Env: Staging first recommended; Production requires separate identical token with Production noted.
+Preconditions: STAGE 4 recommended if template from Core; recipient exact; templateKey+version immutable; transport preflight OK.
+Impact: ONE bounded provider send to named recipient only. Arms SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED only for that scoped execution.
+Preflight: recipient allowlisted; no bulk; version hash recorded; footer locked.
+Postflight PASS: provider accepted (or honest failure); no duplicate on replay of same event ID; arm returned to false after test unless owner extends.
+Rollback: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false; quarantine outbox.
+Gate: OUTBOUND_DELIVERY_VERIFIED only for this bounded case — not mass readiness.
+
+STAGE 7 — Email Studio controlled test send (optional)
+Token:
+  YES_V5_A3_EMAIL_STUDIO_TEST_SEND:<org>:<templateKey>:<locale>
+Env: scoped org + template + locale in token; Staging preferred first.
+Preconditions: durable draft exists for that key/locale when Core path used; STAGE 6 patterns for transport.
+Impact: one Email Studio test send; EMAIL_STUDIO_TEST_SEND_ACTIVATED scoped.
+Postflight PASS: preview bytes/version match send where possible; fixture data marked; provider status recorded.
+Rollback: EMAIL_STUDIO_TEST_SEND_ACTIVATED=false.
+
+STAGE 8 — Newsletter schedule + audience rules (no catch-up blast)
+Token:
+  YES_V5_A3_NEWSLETTER_SCHEDULE_AUDIENCE_V1
+Env: confirm Staging/Production at approval.
+Preconditions: approved draft; audience snapshot rules; DST/immutable occurrence key; consent/suppression reviewed; 1st/15th 10:00 Europe/Oslo confirmed.
+Impact: scheduleActivated may become true for newsletter recurrence only — does NOT authorize immediate mass send.
+Preflight: AIPIFY_NEWSLETTER_SCHEDULE_ACTIVATED currently false; emergency pause path exists.
+Postflight PASS: next occurrence computed; pause/cancel works; no catch-up blast; eligibility re-eval before any future delivery.
+Rollback: scheduleActivated=false; pause campaign; retain drafts/history.
+Gate: NEWSLETTER_SCHEDULE_ACTIVATED only after postflight PASS.
+
+STAGE 9 — Bounded marketing campaign test send (optional)
+Token:
+  YES_V5_A3_MARKETING_CAMPAIGN_BOUNDED_SEND:<campaignId>:<recipient>
+Env: campaignId + recipient in token; Staging first.
+Preconditions: campaign approved_inactive or equivalent; audience snapshot; unsubscribe URL; STAGE 6 transport scope if shared provider used.
+Impact: one bounded marketing send — not global broadcast.
+Postflight PASS: accepted/delivered or honest failure; unsubscribe honored; no recipient list disclosure.
+Rollback: MARKETING_CENTER_SEND disarmed; quarantine outbox; pause campaign.
+
+STAGE 10 — Privileged robot / job controls (A2 coordination)
+Token:
+  YES_V5_A3_PRIVILEGED_ROBOT_CONTROLS_V1
+Env: confirm; A2 owns worker enablement — A3 only allowlisted typed pause/resume/cancel/replay/approve after this YES.
+Preconditions: PRIVILEGED_CONTROL_DESIGNS.enabled all false today; exact action allowlist + audit; no autonomous privileged changes.
+Impact: enables human-gated privileged control attempts only — not silent robot activation.
+Postflight PASS: attemptPrivilegedControl without YES still denied; with YES + human confirmation audited; disable returns to fail-closed.
+Rollback: enabled=false for all privileged designs.
+Gate: ROBOTS_ACTIVATED only if owner also enables specific workers under A2 — this token alone is not mass robot LIVE.
+
+------------------------------------------------------------------------------
+COPY-READY OWNER BLOCK (paste exact lines to approve stages)
+
+# Staging persistence chain
+YES EMAIL_STUDIO_PERSISTENCE_V1 STAGING 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+YES EMAIL_STUDIO_CORE_RPCS_V1 STAGING f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+# Production persistence chain (only after staging PASS)
+YES EMAIL_STUDIO_PERSISTENCE_V1 PRODUCTION 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+# Ops / send / schedule / robots (fill placeholders; separate env note)
+YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+YES_V5_A3_SHARED_PROVIDER_SEND_BOUNDED:<recipient>
+YES_V5_A3_EMAIL_STUDIO_TEST_SEND:<org>:<templateKey>:<locale>
+YES_V5_A3_NEWSLETTER_SCHEDULE_AUDIENCE_V1
+YES_V5_A3_MARKETING_CAMPAIGN_BOUNDED_SEND:<campaignId>:<recipient>
+YES_V5_A3_PRIVILEGED_ROBOT_CONTROLS_V1
+
+Owner may approve a contiguous prefix (e.g. stages 1–4 only). Partial approval is valid.
+Approving a later stage without earlier PASS is invalid unless owner explicitly waives the dependency in writing.
+
+------------------------------------------------------------------------------
+GLOBAL ROLLBACK / RECOVERY
+1) Set all send/schedule/inbound/robot/alert arms false.
+2) Never delete draft versions, campaign drafts, audit, or sealed support evidence.
+3) Emergency pause: marketing/newsletter lifecycle → paused/cancelled.
+4) SQL: apply listed rollback candidates in reverse order (RPC then table) per environment.
+5) Domain-event intent bridge remains prepare-only if transport disarmed.
+6) UI must never claim published/live templates from session_only drafts.
+
+------------------------------------------------------------------------------
+OUT OF SCOPE (needs separate owner task)
+- Creating platform company / entitlements
+- DNS / SPF / DKIM / DMARC / SMTP / secrets rotation
+- Auth OTP template or MFA changes (A2)
+- Financial / Stripe receipt duplication
+- Inbound webhook enablement unless separately YES
+- Mass campaign or mass test matrix
+- Replay of SUP-F25839E3
+
+------------------------------------------------------------------------------
+RESULT FLAGS AFTER FULL CHAIN (only when each stage evidence exists)
+EMAIL_STUDIO_DURABLE_SAVE_VERIFIED · OWNER_ALERTS_ACTIVATED · OUTBOUND_DELIVERY_VERIFIED
+NEWSLETTER_SCHEDULE_ACTIVATED · ROBOTS_ACTIVATED · OVERALL_COMPLETE
+remain false until postflight proof for that flag. Unknown stays unknown.
+
+Related: AIPIFY_AGENT_3_COMMUNICATION_AUTOMATION_CONTROL_CENTER_RUNTIME_ACTIVATION_V7_RESULT.text
+Supersedes informal list in prior V7_YES_PACK for sequential conditional execution;
+SQL hashes unchanged from V1 Email Studio candidates.
+
+END OF CONDITIONAL OWNER YES PACK.
