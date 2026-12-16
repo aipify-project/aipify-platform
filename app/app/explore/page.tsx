@@ -11,6 +11,7 @@ import {
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
 import { applyApprovedStorePresentation } from "@/lib/app-portal/customer-catalog/approved-presentation";
+import { resolveCustomerCatalogAgainstCoreApp } from "@/lib/app-portal/customer-catalog/core-app-channel-filter";
 import { catalogHref, getStoreProductTab } from "@/lib/app-portal/customer-catalog/presentation";
 import { resolveCatalogProductTitle } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
@@ -86,15 +87,34 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
     billingUnavailable = true;
   }
 
-  const catalog = buildCustomerCatalog({
+  const sealedCatalog = buildCustomerCatalog({
     billing,
     access: productReads.access,
     license: productReads.license,
     billingUnavailable,
     commerceCheckoutEnabled,
   });
+  const entitledProductKeys = new Set<string>(storefront?.activeProductKeys ?? []);
+  if (
+    productReads.access.webKind === "known_plan" ||
+    productReads.access.webKind === "unknown_plan"
+  ) {
+    entitledProductKeys.add("kompis_web");
+  }
+  if (productReads.access.bedrift === "licensed") {
+    entitledProductKeys.add("kompis_bedrift");
+  }
+  // Core APP channel is authoritative when RPC answered — sealed cards are fallback only.
+  const catalog = resolveCustomerCatalogAgainstCoreApp({
+    catalog: sealedCatalog,
+    coreChannelApplied: storefront?.coreChannelApplied === true,
+    coreAppProducts: storefront?.products ?? [],
+    entitledProductKeys,
+  });
   if (storefront?.coreChannelApplied) {
-    catalog.products = catalog.products.map((product) => applyApprovedStorePresentation(product, storefront.products, locale));
+    catalog.products = catalog.products.map((product) =>
+      applyApprovedStorePresentation(product, storefront.products, locale),
+    );
   }
   const activeCategory = catalog.categories.find((category) => category.id === params.category)?.id ?? "all";
   const products = selectCatalogProducts(catalog, activeCategory);

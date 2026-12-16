@@ -1,0 +1,69 @@
+AIPIFY — P0 CANONICAL PRODUCT REGISTER YES PACK (PREPARED — NOT APPLIED)
+DATE: 2026-12-16
+AGENT: Agent 1
+FEATURE_OWNER: PLATFORM (register admin) · CUSTOMER APP (consume) · Agent 2 (Kompis consume)
+STATUS: APPLIED false · OWNER_YES required per item
+V7_OVERALL_COMPLETE: false
+
+ROOT CAUSE (CODE — shipping in PR #1038)
+  APP /app/explore built sealed family+addon cards (11) regardless of Core publish_app.
+  Platform register showed 5 rows / APP published 0 / SALE published 2.
+  Platform correctly warned APP can use registry/sealed fallback.
+  Code fix: resolveCustomerCatalogAgainstCoreApp —
+    · Core APP published ≥1 → Core list authoritative (+ entitled opens)
+    · Core APP published =0 → temporary sealed bridge (no empty store during migration)
+  Fallback builders retained until P0-1…P0-4 complete and owner authorizes removal.
+
+ITEM P0-1 — REGISTER ALL ELEVEN PRODUCT IDENTITIES IN CORE
+  What: Ensure csp_sales_products contains rows for:
+    kompis_web
+    kompis_bedrift
+    sales_partner_commercial (Sales Partner)
+    design_pack
+    aipify_booking
+    aipify_rental
+    aipify_storage
+    faq_space_pack
+    product_space_pack
+    kompis_web_extra_domain
+    kompis_bedrift_extra_employee
+  Preserve existing identities including aipify_voice (no delete).
+  How: Prefer Platform Product Center upsert (csp_upsert_sales_product) for each missing key.
+        If bulk seed required → separate SQL candidate with SHA256 (do not invent prices).
+  Publish defaults: publish_app=false, publish_sale=false until owner sets channels.
+  Stripe: DO NOT create new Stripe products/prices. Bind existing owner Stripe IDs only.
+  Ask: YES P0_REGISTER_ELEVEN_PRODUCT_IDENTITIES_CORE
+
+ITEM P0-2 — MIGRATE DISPLAY CONTENT INTO CORE (LOCALES / MEDIA / FAQ / BENEFITS)
+  What: Product names, images, short/long copy, benefits, FAQ, seven locales from sealed/registry
+        into existing Core locale/media writers (no parallel CMS).
+  Depends: existing channel/locale/media RPCs already staged or LIVE.
+  Ask: YES P0_MIGRATE_PRODUCT_CONTENT_TO_CORE_LOCALES_MEDIA
+
+ITEM P0-3 — VARIANT / CAPACITY / PRICE BIND (EXISTING STRIPE ONLY)
+  What: Attach existing Stripe price IDs to Core variants for month/year packages.
+        No new Stripe catalog objects. No price amount changes without separate YES.
+  Ask: YES P0_BIND_EXISTING_STRIPE_PRICES_TO_CORE_VARIANTS
+
+ITEM P0-4 — CHANNEL PUBLISH (APP / SALE) PER PRODUCT
+  What: Owner sets publish_app / publish_sale in Platform after content+prices ready.
+        APP store count must match Platform APP published count after YES.
+        publish_app may present products as info / «Kommer snart» without opening checkout.
+  Ask: YES P0_PUBLISH_APP_SALE_CHANNELS_PER_PRODUCT (list keys in approval reply)
+  Note: After first publish_app rows exist, #1038 stops sealed bridge and consumes Core only.
+
+ITEM P0-5 — CHECKOUT OPEN (SEPARATE)
+  What: Checkout remains fail-closed until existing production checkout YES tracks.
+  Ask: (reuse existing checkout YES — not this pack)
+
+COORDINATION
+  Agent 2: Kompis answers must read same Core APP/SALE publication + knowledge —
+            no parallel product facts. See AIPIFY_P0_CANONICAL_PRODUCT_REGISTER_AGENT2_NOTE.text
+  Agent 5: Booking/Rental runtime entitlement after P0-3/P0-4.
+
+ROLLBACK
+  Channel flags → unpublish_app / unpublish_sale
+  Seeded draft rows → leave as draft (no hard delete of audit history)
+  Code fallback builders remain until owner authorizes removal after Core green
+
+END — Aipify works for you.

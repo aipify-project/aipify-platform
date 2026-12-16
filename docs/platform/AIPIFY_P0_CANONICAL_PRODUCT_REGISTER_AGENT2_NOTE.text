@@ -1,0 +1,26 @@
+AIPIFY — P0 PRODUCT REGISTER · AGENT 2 COORDINATION
+DATE: 2026-12-16
+FROM: Agent 1
+TO: Agent 2 (Kompis)
+
+CONTRACT
+  Platform → Core (csp_sales_products + publish_app/publish_sale + locales/media/variants)
+  → APP product store (/app/explore after Core-channel filter)
+  → Seller panel (SALE channel)
+  → Kompis (same Core product facts)
+
+DO
+  - Answer product questions from Core-published content / commercial knowledge only
+  - Respect publish channels; "Kommer snart" when present but not checkout-ready
+  - Reuse Agent 1 storefront / unified catalog identities (product_key)
+
+DO NOT
+  - Invent a parallel Kompis product catalog
+  - Reintroduce sealed-manifest product lists as truth when Core channel is live
+  - Change Stripe prices or create Stripe products
+
+A1 CODE IN FLIGHT
+  /app/explore filters sealed cards through resolveCustomerCatalogAgainstCoreApp
+  when csp_list_app_store_products succeeds.
+
+END — Aipify works for you.
