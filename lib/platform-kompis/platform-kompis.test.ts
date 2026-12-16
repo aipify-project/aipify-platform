@@ -68,6 +68,9 @@ test("audience persistence enabled with commercial Core isolation", () => {
   assert.match(ask, /workspaceAllowsKecFaqEvidence/);
   assert.match(ask, /workspace === "platform" \|\| workspace === "support"/);
   assert.match(ask, /never merged into APP \/ Growth \/ Sales/);
+  assert.match(ask, /createEmptyCompanionTenantContext/);
+  assert.match(ask, /isAppWorkspace \? input\.supabase : undefined/);
+  assert.match(ask, /Non-APP Platform Kompis shells must not enter APP companion tenant orchestration/);
   const panel = readFileSync(
     join(process.cwd(), "components/platform/platform-knowledge-evolution/KnowledgeEvolutionCenterPanel.tsx"),
     "utf8",
