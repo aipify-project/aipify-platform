@@ -1,0 +1,61 @@
+AIPIFY_AGENT_4_ENTERPRISE_WEBSITE_PAGE_STUDIO_DESIGN_OPERATIONAL_COMPLETION_V4_RESULT
+Agent 4 | 2026-12-16
+BASELINE: origin/main @ 8b468d518 (+ prior #977/#986/#989/#994/#998 Page Studio)
+OWNERSHIP: Website Engine / Intelligent Page Studio / Design / Media / CMS
+NO CIC/Connect ownership. Frozen Website Kompis public chain: untouched.
+LIVE website publish/rollback: still YES-gated (PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED=false).
+
+================================================================================
+REQUIREMENT COVERAGE
+================================================================================
+A — Intelligent Page Studio journey
+  DONE: NL generate → WebsitePageDocument[] → operator draft persist (v4 source)
+  DONE: Manual edit + SEO + dirty/unsaved warning + explicit save
+  DONE: Reload via draftId; draft list from list_app_kompis_operator_drafts
+  DONE: Multi-page siblings from one generate; open/switch pages
+  DONE: Kompis revise/translate; section reorder/toggle; conflict 409 UX
+  DONE: Candidate prepare; request publish approval (disarmed LIVE)
+  BLOCKED: Authorized staging tenant browser E2E + HTTP proof publish
+  BLOCKED: Concurrent multi-user conflict proof on live Core (unit path covered)
+
+B — Design Studio / Design Pack / Media
+  DONE: Brand color editors (hex) persist on document.design; preview uses tokens
+  DONE: Media attach path (tenant-scoped srcPath); footer locked
+  DONE: Desktop/tablet/mobile/full preview same renderer content
+  OPEN: Full Design Pack one-time purchase checkout remains A1 YES after access evidence
+  DEFERRED: Design Studio widget theme surface unchanged (separate product surface)
+
+C — CMS draft → website → rollback
+  DONE: Candidate prepare API; publish/rollback APIs fail-closed without owner YES
+  DONE: YES pack artifacts already on main from #998 (not armed)
+  BLOCKED: Staging runtime HTTP checksum proof until entitled tenant + YES
+
+D — Commercial interop
+  DONE: Entitlement gates (kompis_web / website_kompis); WL branding action; A5 link mounts
+  OPEN: A1 catalog purchase/activation evidence; A5 live booking widget arm
+
+================================================================================
+CODE DELTA (this package)
+================================================================================
+  lib/website-page-studio/section-layout.ts
+  lib/website-page-studio/persist.ts — listIntelligentStudioDrafts; source v4
+  app/api/app/website/page-studio/route.ts — GET list; reorder/toggle/design PATCH
+  components/app/website/IntelligentPageStudioPanel.tsx — list/pages/conflict/design/sections
+  lib/website-page-studio/labels.ts + locales/{en,no,sv,da,pl,uk,es}/customer-app/companion.json
+  lib/website-page-studio/website-page-studio.test.ts — reorder/design tests
+
+================================================================================
+STATUS GATES
+================================================================================
+CODE_COMPLETE: YES (local) — validate:deployment PASS; unit tests 11/11
+MERGED: pending PR
+PRODUCTION_DEPLOYED: pending automatic main deploy after merge
+RUNTIME_EVIDENCE: fixture/unit only until authorized staging tenant
+OWNER_VISUAL_QA: pending owner APP review after A2 login
+OPERATIONAL: OPEN until staging publish/rollback path proven
+OVERALL_COMPLETE: NO — do not claim Intelligent Page Studio 100% without persisted publish path
+
+Owner review URL: /app/website/page-studio
+Protected YES (unchanged): YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+
+END.

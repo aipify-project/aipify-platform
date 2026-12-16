@@ -13,3 +13,4 @@ export * from "./booking-v4-bridge";
 export * from "./connect-readiness";
 export * from "./connect-operational";
 export * from "./v5";
+export * from "./v6";

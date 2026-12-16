@@ -26,6 +26,8 @@ import {
   sanitizeWebsitePageDocument,
   translateIntelligentWebsiteDocument,
   validateWebsitePageMediaForTenant,
+  moveWebsitePageSection,
+  applyWebsitePageDesignPatch,
 } from "./index";
 
 test("schema version and required footer for all kinds", () => {
@@ -292,6 +294,28 @@ test("entitlements gate capabilities and white-label/media attach", () => {
   });
   assert.equal(withMedia.ok, true);
   assert.equal(WEBSITE_PAGE_LIVE_PUBLICATION_ARMED, false);
+});
+
+test("section reorder keeps footer last and design patch accepts hex only", () => {
+  const draft = createWebsitePageDraft({
+    organizationId: "org_a",
+    kind: "website_home",
+    path: "/",
+  });
+  assert.equal(draft.ok, true);
+  if (!draft.ok) return;
+  const moved = moveWebsitePageSection(draft.document.sections, "about", 1);
+  assert.equal(moved[moved.length - 1]?.id, "footer");
+  const blocked = moveWebsitePageSection(draft.document.sections, "footer", -1);
+  assert.equal(blocked[blocked.length - 1]?.id, "footer");
+
+  const patched = applyWebsitePageDesignPatch(draft.document, {
+    accentColor: "#123456",
+    heroBackground: "not-a-color",
+  });
+  assert.equal(patched.design.accentColor, "#123456");
+  assert.equal(patched.design.heroBackground, draft.document.design.heroBackground);
+  assert.equal(patched.aipifyFooterRequired, true);
 });
 
 console.log("website-page-studio.test: ok");

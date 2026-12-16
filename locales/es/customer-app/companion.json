@@ -1245,6 +1245,24 @@
     "prepareCandidate": "Preparar candidato de publicación",
     "publishYesGated": "La publicación en vivo requiere aprobación del propietario. El borrador y el candidato quedan listos.",
     "rollbackYesGated": "El rollback en vivo requiere aprobación del propietario. Se conserva el historial.",
-    "mediaAttach": "Adjuntar medios"
+    "mediaAttach": "Adjuntar medios",
+    "draftListTitle": "Tus borradores del sitio",
+    "openDraft": "Abrir",
+    "conflictError": "Otra persona guardó este borrador. Vuelve a cargar para continuar con la versión más reciente.",
+    "fieldHeadline": "Titular",
+    "fieldIntro": "Introducción",
+    "fieldBody": "Cuerpo",
+    "fieldCta": "Texto del botón",
+    "pagesTitle": "Páginas en esta versión",
+    "moveSectionUp": "Subir",
+    "moveSectionDown": "Bajar",
+    "toggleSection": "Mostrar u ocultar",
+    "designColorsTitle": "Colores de marca",
+    "designHeroBackground": "Fondo del hero",
+    "designAccent": "Acento",
+    "designCtaBackground": "Fondo del botón",
+    "versionLabel": "Versión",
+    "lastUpdatedLabel": "Actualizado",
+    "blockedLivePublish": "La publicación en vivo sigue requiriendo aprobación del propietario"
   }
 }

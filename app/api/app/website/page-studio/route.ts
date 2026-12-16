@@ -8,6 +8,7 @@ import { reviseIntelligentWebsiteDocument } from "@/lib/website-page-studio/inte
 import { translateIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-translation";
 import { prepareWebsitePageKompisAssist } from "@/lib/website-page-studio/kompis-assist";
 import {
+  listIntelligentStudioDrafts,
   loadIntelligentStudioDraft,
   updateIntelligentStudioDraft,
 } from "@/lib/website-page-studio/persist";
@@ -18,6 +19,11 @@ import {
   type WhiteLabelRecruitmentBranding,
 } from "@/lib/website-page-studio/white-label";
 import { resolvePageStudioEntitlements } from "@/lib/website-page-studio/entitlements";
+import {
+  applyWebsitePageDesignPatch,
+  moveWebsitePageSection,
+  setWebsitePageSectionVisible,
+} from "@/lib/website-page-studio/section-layout";
 import {
   WEBSITE_PAGE_LIVE_PUBLICATION_ARMED,
   WEBSITE_PAGE_STUDIO_SCHEMA_VERSION,
@@ -50,7 +56,10 @@ async function entitlementOk(locale: string): Promise<boolean> {
   }
 }
 
-/** GET ?draftId= — load persisted Intelligent Page Studio draft. */
+/**
+ * GET — list Intelligent Page Studio drafts for the tenant,
+ * or load one draft when ?draftId= is provided.
+ */
 export async function GET(request: Request) {
   try {
     const supabase = await createClient();
@@ -78,7 +87,24 @@ export async function GET(request: Request) {
 
     const draftId = new URL(request.url).searchParams.get("draftId") ?? "";
     if (!draftId) {
-      return NextResponse.json({ error: "draftId required", code: "invalid_input" }, { status: 400, headers });
+      const listed = await listIntelligentStudioDrafts({
+        supabase,
+        organizationId,
+      });
+      if (!listed.ok) {
+        return NextResponse.json(
+          { error: "Unable to list drafts.", code: listed.errorCode },
+          { status: 500, headers },
+        );
+      }
+      return NextResponse.json(
+        {
+          ok: true,
+          drafts: listed.drafts,
+          livePublicationArmed: false,
+        },
+        { headers },
+      );
     }
     const loaded = await loadIntelligentStudioDraft({
       supabase,
@@ -276,6 +302,56 @@ export async function PATCH(request: Request) {
         return NextResponse.json({ ok: false, code: applied.errorCode }, { status: 400, headers });
       }
       nextDocument = applied.document;
+      messageKey = "websitePageStudio.draftSaved";
+    } else if (action === "reorder_sections") {
+      const sectionId = typeof body.sectionId === "string" ? body.sectionId : "";
+      const delta = body.delta === -1 || body.delta === 1 ? body.delta : 0;
+      if (!sectionId || delta === 0) {
+        return NextResponse.json({ ok: false, code: "invalid_input" }, { status: 400, headers });
+      }
+      nextDocument = {
+        ...loaded.document,
+        sections: moveWebsitePageSection(loaded.document.sections, sectionId, delta),
+        revision: loaded.document.revision + 1,
+        updatedAtIso: new Date().toISOString(),
+        aipifyFooterRequired: true,
+      };
+      messageKey = "websitePageStudio.draftSaved";
+    } else if (action === "toggle_section") {
+      const sectionId = typeof body.sectionId === "string" ? body.sectionId : "";
+      if (!sectionId) {
+        return NextResponse.json({ ok: false, code: "invalid_input" }, { status: 400, headers });
+      }
+      const current = loaded.document.sections.find((s) => s.id === sectionId);
+      nextDocument = setWebsitePageSectionVisible(
+        loaded.document,
+        sectionId,
+        !(current?.visible ?? false),
+      );
+      messageKey = "websitePageStudio.draftSaved";
+    } else if (action === "update_design") {
+      const designPatch =
+        body.design && typeof body.design === "object"
+          ? (body.design as Record<string, unknown>)
+          : {};
+      nextDocument = applyWebsitePageDesignPatch(loaded.document, {
+        heroBackground:
+          typeof designPatch.heroBackground === "string"
+            ? designPatch.heroBackground
+            : undefined,
+        heroText:
+          typeof designPatch.heroText === "string" ? designPatch.heroText : undefined,
+        accentColor:
+          typeof designPatch.accentColor === "string"
+            ? designPatch.accentColor
+            : undefined,
+        ctaBackground:
+          typeof designPatch.ctaBackground === "string"
+            ? designPatch.ctaBackground
+            : undefined,
+        ctaText:
+          typeof designPatch.ctaText === "string" ? designPatch.ctaText : undefined,
+      });
       messageKey = "websitePageStudio.draftSaved";
     } else if (body.document) {
       const sanitized = sanitizeWebsitePageDocument(body.document);

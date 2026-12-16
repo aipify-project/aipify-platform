@@ -1574,6 +1574,24 @@
     "prepareCandidate": "Підготувати кандидата до публікації",
     "publishYesGated": "Жива публікація потребує схвалення власника. Чернетка й кандидат лишаються готовими.",
     "rollbackYesGated": "Живий відкат потребує схвалення власника. Історію збережено.",
-    "mediaAttach": "Додати медіа"
+    "mediaAttach": "Додати медіа",
+    "draftListTitle": "Ваші чернетки сайту",
+    "openDraft": "Відкрити",
+    "conflictError": "Хтось інший зберіг цю чернетку. Перезавантажте, щоб продовжити з останньою версією.",
+    "fieldHeadline": "Заголовок",
+    "fieldIntro": "Вступ",
+    "fieldBody": "Основний текст",
+    "fieldCta": "Текст кнопки",
+    "pagesTitle": "Сторінки в цій збірці",
+    "moveSectionUp": "Перемістити вгору",
+    "moveSectionDown": "Перемістити вниз",
+    "toggleSection": "Показати або сховати",
+    "designColorsTitle": "Кольори бренду",
+    "designHeroBackground": "Тло hero",
+    "designAccent": "Акцент",
+    "designCtaBackground": "Тло кнопки",
+    "versionLabel": "Версія",
+    "lastUpdatedLabel": "Оновлено",
+    "blockedLivePublish": "Жива публікація все ще потребує схвалення власника"
   }
 }

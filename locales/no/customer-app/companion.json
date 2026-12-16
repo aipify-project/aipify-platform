@@ -2381,6 +2381,24 @@
     "prepareCandidate": "Klargjør publiseringskandidat",
     "publishYesGated": "Live-publisering krever eiergodkjenning. Utkast og kandidat forblir klare.",
     "rollbackYesGated": "Live-tilbakerulling krever eiergodkjenning. Historikk bevares.",
-    "mediaAttach": "Legg til media"
+    "mediaAttach": "Legg til media",
+    "draftListTitle": "Dine nettstedsutkast",
+    "openDraft": "Åpne",
+    "conflictError": "Noen andre har lagret dette utkastet. Last på nytt for å fortsette med siste versjon.",
+    "fieldHeadline": "Overskrift",
+    "fieldIntro": "Ingress",
+    "fieldBody": "Brødtekst",
+    "fieldCta": "Knappetekst",
+    "pagesTitle": "Sider i denne byggingen",
+    "moveSectionUp": "Flytt opp",
+    "moveSectionDown": "Flytt ned",
+    "toggleSection": "Vis eller skjul",
+    "designColorsTitle": "Merkevarefarger",
+    "designHeroBackground": "Hero-bakgrunn",
+    "designAccent": "Aksent",
+    "designCtaBackground": "Knappebakgrunn",
+    "versionLabel": "Versjon",
+    "lastUpdatedLabel": "Oppdatert",
+    "blockedLivePublish": "Live-publisering krever fortsatt eiergodkjenning"
   }
 }

@@ -134,3 +134,9 @@ export {
   PAGE_STUDIO_LIVE_PUBLICATION_YES_TOKEN,
   isPageStudioLivePublicationArmed,
 } from "./live-publication-arm";
+
+export {
+  moveWebsitePageSection,
+  setWebsitePageSectionVisible,
+  applyWebsitePageDesignPatch,
+} from "./section-layout";
