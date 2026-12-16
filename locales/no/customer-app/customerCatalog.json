@@ -172,6 +172,10 @@
     "extraDomainBenefit4": "Tilpasset månedlig eller årlig fakturering",
     "extraDomainBenefit5": "Holder domener isolert for innhold og kapasitet",
     "extraEmployeeBenefit4": "Krever aktiv Kompis Bedrift",
-    "extraEmployeeBenefit5": "Kapasitetsutvidelse uten full planoppgradering"
+    "extraEmployeeBenefit5": "Kapasitetsutvidelse uten full planoppgradering",
+    "quotePlan": "Tilpasset",
+    "quotePrice": "Etter avtale",
+    "contactUsCta": "Kontakt oss",
+    "salesPartnerBenefit9": "Provisjon og oppgjør — tydelig oversikt over kvalifisert inntjening"
   }
 }

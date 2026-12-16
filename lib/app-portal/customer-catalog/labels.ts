@@ -77,6 +77,12 @@ export type CustomerCatalogLabels = {
   stateComingLater: string;
   priceUnavailable: string;
   purchaseClosed: string;
+  /** Display-only quote / custom tier label (e.g. Custom). */
+  quotePlan: string;
+  /** Quote tier price line (e.g. On request / Etter avtale). */
+  quotePrice: string;
+  /** Single CTA for quote tiers. */
+  contactUsCta: string;
   startPurchase: string;
   /** Bestill Nå - År / Order now — yearly */
   orderNowYear: string;
@@ -160,7 +166,7 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     kompisBedriftBenefits: Array.from({ length: 8 }, (_, i) => pick(`kompisBedriftBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     salesPartnerTitle: pick("salesPartnerTitle"),
     salesPartnerDescription: pick("salesPartnerDescription"),
-    salesPartnerBenefits: Array.from({ length: 8 }, (_, i) => pick(`salesPartnerBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    salesPartnerBenefits: Array.from({ length: 9 }, (_, i) => pick(`salesPartnerBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     designPackTitle: pick("designPackTitle"),
     designPackDescription: pick("designPackDescription"),
     designPackBenefits: Array.from({ length: 8 }, (_, i) => pick(`designPackBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
@@ -197,6 +203,9 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     stateComingLater: pick("stateComingLater"),
     priceUnavailable: pick("priceUnavailable"),
     purchaseClosed: pick("purchaseClosed"),
+    quotePlan: pick("quotePlan"),
+    quotePrice: pick("quotePrice"),
+    contactUsCta: pick("contactUsCta"),
     startPurchase: pick("startPurchase"),
     orderNowYear: pick("orderNowYear"),
     orderNowMonth: pick("orderNowMonth"),

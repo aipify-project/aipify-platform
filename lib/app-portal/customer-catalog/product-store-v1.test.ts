@@ -19,23 +19,28 @@ const access = {
 } as const;
 
 test("every unambiguous published offer survives the commerce bridge", () => {
-  const base = { amount: 299.5, currency: "NOK", interval: "month", vat_label: "exclusive" };
+  // Offer amounts must match sealed LIVE matrix to bind offerId onto display rows.
   const catalog = buildAppCommerceCatalog({
     coreCatalog: { products: [{
       product_key: "sales_partner", published: true, prices: [
-        { ...base, offer_id: "test-starter", variant_key: "starter", price_status: "published" },
-        { ...base, offer_id: "test-business", variant_key: "business", price_status: "published" },
-        { ...base, offer_id: "draft", variant_key: "draft", price_status: "draft" },
-        { ...base, offer_id: "unverified", variant_key: "unverified" },
+        { amount: 499, currency: "NOK", interval: "month", vat_label: "exclusive", offer_id: "test-starter", variant_key: "starter", price_status: "published" },
+        { amount: 1499, currency: "NOK", interval: "month", vat_label: "exclusive", offer_id: "test-business", variant_key: "business", price_status: "published" },
+        { amount: 299.5, currency: "NOK", interval: "month", vat_label: "exclusive", offer_id: "draft", variant_key: "draft", price_status: "draft" },
+        { amount: 299.5, currency: "NOK", interval: "month", vat_label: "exclusive", offer_id: "unverified", variant_key: "unverified" },
       ],
     }] },
   });
   const view = buildCustomerCatalog({ access, billing: toBillingCatalogPayload(catalog), billingUnavailable: false });
   const sales = view.products.find((row) => row.id === "sales_partner")!;
-  assert.deepEqual(sales.prices.map((price) => [price.offerId, price.variantKey, price.tax]), [
-    ["test-starter", "starter", "exclusive"],
-    ["test-business", "business", "exclusive"],
-  ]);
+  const bound = sales.prices.filter((price) => price.offerId);
+  assert.deepEqual(
+    bound.map((price) => [price.offerId, price.variantKey, price.amount, price.tax]),
+    [
+      ["test-starter", "starter", 499, "exclusive"],
+      ["test-business", "business", 1499, "exclusive"],
+    ],
+  );
+  assert.ok(sales.prices.every((price) => price.amount !== 299.5), "non-sealed Core amounts stay out of Fra matrix");
   assert.equal(sales.checkoutEnabled, false);
   assert.deepEqual(selectCatalogProducts(view, "mine").map((product) => product.id), ["website_kompis"]);
 });
@@ -100,11 +105,24 @@ test("approved presentation joins only explicit offer variants and never passes 
     ],
   } as UnifiedCatalogProduct;
   const result = applyApprovedStorePresentation(product, [canonical], "no");
-  assert.deepEqual(result.plans?.map((plan) => [plan.id, plan.prices.map((price) => price.amount)]), [
-    ["starter", [499]], ["business", [299.5]],
-  ]);
+  // Sealed LIVE matrix is display authority — editorial 299.5 never becomes a plan amount.
+  assert.ok((result.plans?.length ?? 0) >= 5);
+  assert.deepEqual(
+    result.plans?.filter((plan) => !plan.id.endsWith("_quote")).map((plan) => [
+      plan.id,
+      plan.prices.map((price) => price.amount),
+    ]),
+    [
+      ["sales_partner_starter", [499, 5389]],
+      ["sales_partner_business", [1499, 16189]],
+      ["sales_partner_professional", [2499, 26989]],
+      ["sales_partner_enterprise", [4999, 53989]],
+    ],
+  );
   assert.ok(!JSON.stringify(result.plans).includes("fixture-offer"));
-  assert.equal(applyApprovedStorePresentation(product, [{ ...canonical, app: { ...canonical.app, source: "registry_fallback" } }], "no"), product);
+  assert.ok(!JSON.stringify(result.prices).includes("299.5"));
+  const fallback = applyApprovedStorePresentation(product, [{ ...canonical, app: { ...canonical.app, source: "registry_fallback" } }], "no");
+  assert.ok((fallback.plans?.length ?? 0) >= 5);
 });
 
 test("detail routes, media and currency keep predictable boundaries", () => {
@@ -149,7 +167,8 @@ test("Product Store labels exist in all active locales", () => {
     for (const key of ["mine", "faq", "capacityUsed", "quotaTotal", "quotaMonthly", "backToStore",
       "currentPlan", "taxInclusive", "contactSupport", "retry", "askKompis", "priceFrom",
       "faqIntro", "integrationsBody", "securityBody", "orderNowYear", "orderNowMonth",
-      "featuredPlan", "kompisWebBenefit4", "aipifyBookingBenefit4"] as const) {
+      "featuredPlan", "quotePlan", "quotePrice", "contactUsCta", "salesPartnerBenefit9",
+      "kompisWebBenefit4", "aipifyBookingBenefit4"] as const) {
       assert.ok(dictionary.customerCatalog[key]?.trim(), `${locale}/${key}`);
       if (key in labels) {
         assert.equal(

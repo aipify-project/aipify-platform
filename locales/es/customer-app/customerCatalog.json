@@ -172,6 +172,10 @@
     "extraDomainBenefit4": "Facturación mensual o anual alineada",
     "extraDomainBenefit5": "Mantiene los dominios aislados en contenido y capacidad",
     "extraEmployeeBenefit4": "Requiere Kompis Bedrift activo",
-    "extraEmployeeBenefit5": "Ampliación de capacidad sin una mejora completa de plan"
+    "extraEmployeeBenefit5": "Ampliación de capacidad sin una mejora completa de plan",
+    "quotePlan": "Personalizado",
+    "quotePrice": "Bajo consulta",
+    "contactUsCta": "Contáctenos",
+    "salesPartnerBenefit9": "Comisión y liquidación — visibilidad clara de ingresos cualificados"
   }
 }

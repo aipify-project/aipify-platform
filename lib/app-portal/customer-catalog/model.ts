@@ -12,7 +12,7 @@ import {
 } from "@/lib/app-portal/customer-catalog/categories";
 import { APP_STORE_KNOWN_PRODUCT_HEROES } from "@/lib/app-portal/customer-catalog/brand-assets";
 import {
-  catalogPricesFromSealedFamily,
+  attachSealedFamilyDisplayMatrix,
   commerceFamilyForCatalogId,
   sealedFamilyDisplayState,
 } from "@/lib/app-portal/customer-catalog/sealed-family-display";
@@ -250,15 +250,16 @@ function designPackState(input: CustomerCatalogInput): CatalogProductState {
   return sealedFamilyDisplayState("design_pack", "not_licensed");
 }
 
-/** Fill empty card prices from sealed LIVE manifests — never invent; never add offerId. */
+/**
+ * Authoritative sealed family matrix for display (plans + Fra prices).
+ * Overrides incomplete Core rows and excludes add-on amounts from base packages.
+ * Preserves Core offerId when amounts match; never invents purchaseability.
+ */
 function withSealedDisplayPrices(
   product: CatalogProduct,
   family: CommerceProductFamily,
 ): CatalogProduct {
-  if (product.prices.length > 0) return product;
-  const prices = catalogPricesFromSealedFamily(family);
-  if (prices.length === 0) return product;
-  return { ...product, prices };
+  return attachSealedFamilyDisplayMatrix(product, family);
 }
 
 function isKnownFamilyProductId(id: string): boolean {
@@ -276,25 +277,28 @@ function sealedInfoFamilyCard(
   family: "aipify_booking" | "aipify_rental",
 ): CatalogProduct {
   const titleKey = family === "aipify_booking" ? "aipifyBooking" : "aipifyRental";
-  return {
-    id: family,
-    categoryId: resolveStoreCategoryId({
-      productKey: family,
-      category: "booking_rental",
-    }),
-    titleKey,
-    title: null,
-    descriptionKey: titleKey,
-    description: null,
-    imagePath: Object.hasOwn(KNOWN_IMAGES, family) ? KNOWN_IMAGES[family] : null,
-    state: "not_licensed",
-    lifetime: false,
-    prices: catalogPricesFromSealedFamily(family),
-    features: [],
-    dependsOnProductKeys: [],
-    openHref: null,
-    checkoutEnabled: false,
-  };
+  return attachSealedFamilyDisplayMatrix(
+    {
+      id: family,
+      categoryId: resolveStoreCategoryId({
+        productKey: family,
+        category: "booking_rental",
+      }),
+      titleKey,
+      title: null,
+      descriptionKey: titleKey,
+      description: null,
+      imagePath: Object.hasOwn(KNOWN_IMAGES, family) ? KNOWN_IMAGES[family] : null,
+      state: "not_licensed",
+      lifetime: false,
+      prices: [],
+      features: [],
+      dependsOnProductKeys: [],
+      openHref: null,
+      checkoutEnabled: false,
+    },
+    family,
+  );
 }
 
 function mergeOffer(

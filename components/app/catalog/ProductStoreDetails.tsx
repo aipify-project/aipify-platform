@@ -15,6 +15,7 @@ import {
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
 import { resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
+import type { AipifyIconDefinition } from "@/lib/design/icons/types";
 
 type Props = {
   product: CatalogProduct;
@@ -28,6 +29,32 @@ type Props = {
 
 const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${AppPremiumShell.focusRing}`;
 
+/** Rotate semantic Lucide icons across feature rows — no generic check-everywhere. */
+const BENEFIT_ICONS: AipifyIconDefinition[] = [
+  AIPIFY_APP_ICONS["nav.knowledge"],
+  AIPIFY_APP_ICONS["nav.team"],
+  AIPIFY_APP_ICONS["sales.referral"],
+  AIPIFY_APP_ICONS["sales.commission"],
+  AIPIFY_APP_ICONS["sales.analytics"],
+  AIPIFY_APP_ICONS["sales.leads"],
+  AIPIFY_APP_ICONS["comm.marketing"],
+  AIPIFY_APP_ICONS["comm.messages"],
+  AIPIFY_APP_ICONS["sales.settlement"],
+];
+
+function splitBenefit(raw: string): { title: string; body: string | null } {
+  const value = raw.trim();
+  const em = value.split(/\s+[—–-]\s+/);
+  if (em.length >= 2) {
+    return { title: em[0]!.trim(), body: em.slice(1).join(" — ").trim() || null };
+  }
+  const colon = value.indexOf(": ");
+  if (colon > 0 && colon < 48) {
+    return { title: value.slice(0, colon).trim(), body: value.slice(colon + 2).trim() || null };
+  }
+  return { title: value, body: null };
+}
+
 /**
  * Single professional sales page per product.
  * Hero: name, image, sales intro — no Administrer/Pris dual CTAs.
@@ -36,7 +63,7 @@ const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-
 export function ProductStoreDetails({ product, category, interval, tab, labels, locale }: Props) {
   const title = resolveCatalogProductTitle(product, labels);
   const description = resolveCatalogProductDescription(product, labels, locale);
-  const benefits = [...new Set(resolveCatalogProductBenefits(product, labels, locale))];
+  const benefits = [...new Set(resolveCatalogProductBenefits(product, labels, locale))].slice(0, 9);
   const icon = resolveAipifyProductIcon(resolveAppStoreProductIconId(product));
 
   return (
@@ -69,12 +96,21 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
         <section aria-labelledby="product-benefits-heading" className="space-y-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-6">
           <h2 id="product-benefits-heading" className="text-lg font-semibold">{labels.includedHeading}</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.slice(0, 12).map((benefit) => (
-              <li key={benefit} className="flex min-w-0 items-start gap-2 rounded-xl border border-[var(--app-border)] p-4">
-                <AipifyIcon icon={AIPIFY_APP_ICONS["action.select"]} size={16} tone="success" className="mt-0.5" />
-                <span className="min-w-0 break-words text-sm">{benefit}</span>
-              </li>
-            ))}
+            {benefits.map((benefit, index) => {
+              const parts = splitBenefit(benefit);
+              const benefitIcon = BENEFIT_ICONS[index % BENEFIT_ICONS.length]!;
+              return (
+                <li key={benefit} className="flex min-w-0 items-start gap-3 rounded-xl border border-[var(--app-border)] p-4">
+                  <AipifyIconTile icon={benefitIcon} size={16} variant="compact" />
+                  <div className="min-w-0 space-y-1">
+                    <p className="break-words text-sm font-semibold text-[var(--app-text)]">{parts.title}</p>
+                    {parts.body ? (
+                      <p className="break-words text-sm leading-relaxed text-[var(--app-text-muted)]">{parts.body}</p>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
           {product.dependsOnProductKeys.length > 0 ? (
             <p className="text-sm text-[var(--app-text-muted)]">

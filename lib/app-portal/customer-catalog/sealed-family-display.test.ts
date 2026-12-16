@@ -54,7 +54,20 @@ const access = {
   const bedrift = catalog.products.find((p) => p.id === "kompis_bedrift");
   assert.ok(bedrift);
   assert.ok(bedrift!.prices.some((p) => p.amount === 799));
+  assert.ok(
+    bedrift!.prices.every((p) => p.amount !== 199),
+    "employee add-on 199 must not appear on Bedrift base matrix",
+  );
+  assert.ok((bedrift!.plans?.length ?? 0) >= 4, "Bedrift sealed plan tiers");
+  assert.equal(Math.min(...bedrift!.prices.filter((p) => p.interval === "month").map((p) => p.amount)), 799);
   assert.equal(bedrift!.checkoutEnabled, false);
+
+  const salesPartner = catalog.products.find((p) => p.id === "sales_partner");
+  assert.ok(salesPartner);
+  assert.ok((salesPartner!.plans?.length ?? 0) >= 5, "SP four paid + quote");
+  assert.ok(salesPartner!.plans?.some((p) => p.id.endsWith("_quote")));
+  assert.ok(salesPartner!.prices.some((p) => p.amount === 499));
+  assert.ok(salesPartner!.prices.some((p) => p.amount === 1499));
 
   const booking = catalog.products.find((p) => p.id === "aipify_booking");
   assert.equal(booking?.state, "not_licensed");
