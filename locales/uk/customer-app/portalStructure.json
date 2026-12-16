@@ -308,7 +308,9 @@
       "growthPartnersMarketing": "Маркетинг",
       "growthPartnersMaterials": "Затверджені матеріали для продажів",
       "growthPartnersEmailTemplates": "Шаблони електронної пошти",
-      "growthPartnersProfile": "Мій профіль"
+      "growthPartnersProfile": "Мій профіль",
+      "growthPartnersTools": "Інструменти продажів",
+      "growthPartnersMessages": "Повідомлення"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",

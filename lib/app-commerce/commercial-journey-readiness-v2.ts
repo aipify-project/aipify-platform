@@ -57,16 +57,21 @@ export function getCommercialJourneyReadinessV2(env: NodeJS.ProcessEnv = process
     "YES_PRODUCTION_CHECKOUT_FLAGS",
     "YES_FIRST_ORDINARY_APP_PURCHASE",
     "YES_DESIGN_PACK_CHECKOUT_LIVE",
+    "YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS",
+    "YES_PRODUCTION_SPACE_PACK_LIVE_BIND",
+    "YES_RETIRE_AUTHENTICATED_PARTNERS_SHELL",
   ];
 
   const ownerActions: string[] = [
     "Await Agent 2 passwordless proof, then YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 (validated legal orgnr + demo@aipify.ai).",
     "YES_AUTHORIZED_CUSTOMER_ORG with exact Demo UUID before checkout flags — both Production projects.",
     "YES_PRODUCTION_CHECKOUT_FLAGS — AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both Production aliases (never TEST flags).",
-    "YES_FIRST_ORDINARY_APP_PURCHASE for named tenant/product/amount — owner may perform purchase; agent records redacted proof.",
+    "YES_FIRST_ORDINARY_APP_PURCHASE for named tenant/product/amount — owner may perform purchase; agent records redacted entitlement+menu proof.",
     "YES_DESIGN_PACK_CHECKOUT_LIVE remains a separate one-time gate (Agent 4).",
-    "Booking/Rental stay purchasable=false until Agent 5 readiness + separate YES.",
-    "FAQ/Product Space Pack addons absent from sealed 51 — provide LIVE price IDs then separate bind YES (do not invent IDs).",
+    "Booking/Rental stay purchasable=false until Agent 5 readiness + YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS (overlap SQL already applied).",
+    "FAQ/Product Space Pack addons absent from sealed 51 — provide LIVE price IDs then YES_PRODUCTION_SPACE_PACK_LIVE_BIND (do not invent IDs; do not re-bind 51).",
+    "YES_RETIRE_AUTHENTICATED_PARTNERS_SHELL only after owner visual QA of native Selgerpanel + soft-redirect.",
+    "Consolidated pack: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_STAGES_CONDITIONAL_YES_PACK_V5.text",
   ];
   if (!stripe.stripeSecretPresent) {
     ownerActions.push(stripe.ownerActionIfBlocked);

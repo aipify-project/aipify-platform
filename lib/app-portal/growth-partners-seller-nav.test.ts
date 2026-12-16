@@ -19,12 +19,16 @@ import {
 
 const t = (key: string) => key;
 
-assert.ok(GROWTH_PARTNERS_SELLER_NAV.length >= 12);
+assert.ok(GROWTH_PARTNERS_SELLER_NAV.length >= 16);
 assert.equal(GROWTH_PARTNERS_SELLER_NAV[0]?.id, "growthPartnersHome");
 assert.equal(GROWTH_PARTNERS_SELLER_NAV[0]?.href, "/app/sales-partner");
 assert.ok(GROWTH_PARTNERS_SELLER_NAV.every((i) => i.href.startsWith("/app/sales-partner")));
 assert.ok(!GROWTH_PARTNERS_SELLER_NAV.some((i) => i.href.includes("/partners")));
 assert.equal(GROWTH_PARTNERS_SELLER_NAV_IDS.includes("growthPartnersAcademy"), true);
+assert.equal(GROWTH_PARTNERS_SELLER_NAV_IDS.includes("growthPartnersTools"), true);
+assert.equal(GROWTH_PARTNERS_SELLER_NAV_IDS.includes("growthPartnersMessages"), true);
+assert.equal(getAppPortalActiveNavId("/app/sales-partner/tools"), "growthPartnersTools");
+assert.equal(getAppPortalActiveNavId("/app/sales-partner/messages"), "growthPartnersMessages");
 
 assert.equal(isPartnersPathExemptFromAppRedirect("/partners/academy/verify/abc"), true);
 assert.equal(isPartnersPathExemptFromAppRedirect("/partners/workforce-scheduling"), true);

@@ -308,7 +308,9 @@
       "growthPartnersMarketing": "Marketing",
       "growthPartnersMaterials": "Zatwierdzone materiały sprzedażowe",
       "growthPartnersEmailTemplates": "Szablony e-mail",
-      "growthPartnersProfile": "Mój profil"
+      "growthPartnersProfile": "Mój profil",
+      "growthPartnersTools": "Narzędzia sprzedażowe",
+      "growthPartnersMessages": "Wiadomości"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",

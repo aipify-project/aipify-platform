@@ -85,6 +85,16 @@ export const GROWTH_PARTNERS_SELLER_NAV: readonly GrowthPartnersSellerNavItem[] 
     labelKey: "customerApp.portalStructure.nav.growthPartnersEmailTemplates",
   },
   {
+    id: "growthPartnersTools",
+    href: `${BASE}/tools`,
+    labelKey: "customerApp.portalStructure.nav.growthPartnersTools",
+  },
+  {
+    id: "growthPartnersMessages",
+    href: `${BASE}/messages`,
+    labelKey: "customerApp.portalStructure.nav.growthPartnersMessages",
+  },
+  {
     id: "growthPartnersProfile",
     href: `${BASE}/profile`,
     labelKey: "customerApp.portalStructure.nav.growthPartnersProfile",
