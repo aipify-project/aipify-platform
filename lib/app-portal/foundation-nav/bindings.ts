@@ -32,6 +32,11 @@ export const FOUNDATION_NAV_BINDINGS = {
   kompisWebAppearance: "/app/website-kompis/appearance",
   /** Design Studio — premium themes gated by Design Pack entitlement. */
   kompisWebDesignStudio: "/app/website-kompis/design-studio",
+  /**
+   * Intelligent Page Studio — NL → editable website drafts (CMS).
+   * Entitlement-gated in page/API (kompis_web / website_kompis). Not a parallel shell.
+   */
+  kompisWebPageStudio: "/app/website/page-studio",
   /** Authoritative answer quota / assigned plan read (not checkout). */
   kompisWebUsage: "/app/website-kompis/usage",
   kompisWebModules: "/app/software",

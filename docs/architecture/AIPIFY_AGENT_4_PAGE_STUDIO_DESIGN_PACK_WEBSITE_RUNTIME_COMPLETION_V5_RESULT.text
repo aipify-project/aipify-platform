@@ -1,0 +1,93 @@
+AIPIFY_AGENT_4_PAGE_STUDIO_DESIGN_PACK_WEBSITE_RUNTIME_COMPLETION_V5_RESULT
+Agent 4 | 2026-12-16
+BASELINE: origin/main @ 0c621ab8f (#1009 V4) · commit c3df71bea accepted
+NO redo of V4 editor/CMS adapters. Frozen Website Kompis public chain: untouched.
+LIVE website publish arm: PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED=false
+
+================================================================================
+FLAGS
+================================================================================
+CODE_COMPLETE: YES (this V5 delta) — pending merge evidence below
+MERGED: pending
+PRODUCTION_DEPLOYED: pending automatic main deploy after merge
+NATIVE_APP_ENTRY_VERIFIED: CODE_PATH_VERIFIED (hub + binding + active-nav)
+  — browser staging session NOT run here (auth tenant unavailable to agent)
+ACTUAL_DRAFT_PERSISTENCE_VERIFIED: prior #1009 path (operator drafts) — staging IDs not re-proven this turn
+KOMPIS_BUILD_VERIFIED: DEFERRED to A2 action gateway execution on APP runtime
+DESIGN_PACK_LICENSE_ACCESS_VERIFIED: surface/path verified; LIVE entitlement depends on A1 payment projection
+WHITE_LABEL_APPLICATION_VERIFIED: prior SP recruitment native APP path retained (not retested live)
+BOOKING_RENTAL_EMBED_VERIFIED: A5 contracts consumed / live embed YES-gated (A5 owns)
+PUBLISH_VERIFIED: false
+ROLLBACK_VERIFIED: false
+FROZEN_PUBLIC_CHAIN_PRESERVED: true (no protected public-chain files touched)
+OWNER_VISUAL_QA: pending
+RUNTIME_EVIDENCE: false — isolated non-production tenant/site not available to agent
+OVERALL_COMPLETE: false
+
+================================================================================
+P0 NATIVE ENTRY (this package)
+================================================================================
+Gap closed:
+  FOUNDATION_NAV_BINDINGS.kompisWebPageStudio = /app/website/page-studio
+  getAppPortalActiveNavId(/app/website/page-studio*) → kompisWebDashboard
+    (prevents fallthrough to generic appDashboard / legacy Companion feel)
+  Kompis Web hub: Page Studio primary CTA via binding; Design Studio secondary via binding
+  Surfaces use AppHubShell (page-studio, design-studio, website-kompis) — no nested portal shell
+
+Owner review paths (authenticated APP, entitled org):
+  Kompis Web hub → Page Studio: /app/website-kompis → /app/website/page-studio
+  Design Studio: /app/website-kompis/design-studio (Appearance subnav + hub card)
+  Sales Partner recruitment editor: /app/sales-partner/settings?tab=recruitment
+Denied/unlicensed: Page Studio API/page gates on kompis_web|website_kompis; Design Pack premium themes gate via resolveDesignPackEntitlement
+
+Role path (owner/admin with Kompis Web):
+  APP sidebar Kompis Web → Dashboard → Page Studio card → build/edit drafts
+  Appearance → Design Studio tab for widget themes (Design Pack for premium)
+
+BLOCKER for live entry proof: authorized staging login + entitled tenant session (A2 auth lane). No auth bypass.
+
+================================================================================
+PRIOR REQUIREMENT COVERAGE (summary)
+================================================================================
+Typed documents / CMS persist / editor / SEO / media / tokens / preview / conflict /
+section reorder / locked footer / candidate+YES-gated publish APIs:
+  DONE via #977/#986/#989/#994/#998/#1009 — not reimplemented
+NL→draft with real IDs: DONE code path; KOMPIS_BUILD_VERIFIED needs A2 gateway
+Template library recruitment (Corporate/Modern/…): DONE in SP recruitment Page Studio
+Design Pack checkout LIVE: DEFERRED — separate A1 YES; no charge attempted
+Publish/rollback HTTP proof: BLOCKED — need isolated non-production site pack
+UnoNight: no special-case; do not mutate live customer content
+
+================================================================================
+COPY-READY PROTECTED YES (not approval — owner must send token)
+================================================================================
+Token: YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+Pack: docs/platform/yes-packs/YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1.text
+Arm constant SHA256: 59cdfd25d1f5b14fc62764a5ba1bcc262ea0d955629dcb13eb478fad2d277f76
+  path=lib/website-page-studio/live-publication-arm.ts · current=false
+Manifest SHA256: b26ffa46fd02391f5a36d1c50f7e729a8a52e8c73c797c2e6c99e640dc4583a6
+Arm text SHA256: f1804e322e2844cea28f23f2006c17013fde86c6a251ae0f5b2d64748c66f7e4
+Disarm SHA256: f5a2f03be2cab8b906448854f5d12eec764c25f2bedd481227f754512169da1b
+Prerequisites: entitled isolated non-UnoNight tenant + site + domain ownership proof +
+  candidate revision ID + prior known-good revision ID + role owner/admin
+Blast radius: flips LIVE publish/rollback arm for Page Studio CMS path only
+Verification: candidate → preview noindex → publish → ack → HTTP checksum → rollback history
+Do NOT treat this RESULT as YES. Separate scoped publish and rollback approvals unless
+owner explicitly authorizes both exact revisions in one message.
+
+STAGING SITE PACK REQUEST (if owner grants):
+  env=non-production isolated
+  products=kompis_web (+ optional design_pack, sales_partner, aipify_booking)
+  role=owner
+  data=empty website drafts only; cleanup after smoke
+  forbid=UnoNight / production customer content / DNS / public-chain edits
+
+================================================================================
+PEER HANDOFFS
+================================================================================
+A2: APP login + Kompis action gateway execution for NL→confirm→persist IDs
+A1: Design Pack entitlement projection after verified payment; catalog Open/Buy states
+A3: publish/fail/rollback lifecycle intents remain disarmed
+A5: booking/rental live embed arm + domain credentials
+
+END.
