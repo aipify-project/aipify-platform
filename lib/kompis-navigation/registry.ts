@@ -191,7 +191,7 @@ const CORE_PUBLIC_ACTION_OVERLAY: KompisNavigationActionDefinition[] = [
   },
   {
     actionKey: "public.kompisWeb",
-    href: "/",
+    href: "/kompis-web",
     labelKey: "platform.platformKompis.assistant.actionPublicKompisWeb",
     iconId: "nav.website",
     surfaces: ["public"],
