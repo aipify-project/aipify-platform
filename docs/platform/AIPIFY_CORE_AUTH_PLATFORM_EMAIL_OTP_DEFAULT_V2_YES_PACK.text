@@ -27,15 +27,25 @@ ACTION
   Does NOT delete user_two_factor_settings, recovery codes, or encrypted TOTP secrets.
   Does NOT change TOTP_ENCRYPTION_KEY / provider email OTP templates.
 
-ARTIFACTS + SHA256
+GITHUB COMMIT
+  SHA=1f7f08b14273788910d1823ae15aa98ab72ed9b1
+  Branch=fix/platform-super-email-otp-default
+
+ARTIFACTS + SHA256 + LINKS
   SQL: docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
        SHA256=17fe200bfc8f6fdea8632d974232658aec996588ccfc38141b69e54b763d96cf
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
   Rollback: docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_rollback.sql
        SHA256=e6e2afdbec6be661c5e62bed349d5b258130788213161242cfa7bd0766a94e77
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_rollback.sql
   Verify: docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_verify_readonly.sql
        SHA256=88837e5b580ae484ec95edc424043f50278ef5bdee316fd3e479141b832a1068
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_verify_readonly.sql
   Manifest: docs/platform/sql-candidates/AIPIFY_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2.sha256.txt
   Migration: supabase/migrations/20261942100000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/supabase/migrations/20261942100000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
+  RESULT: docs/platform/AIPIFY_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2_RESULT.text
+  Agent 6 handoff: docs/architecture/AIPIFY_AGENT_2_TO_AGENT_6_AUTH_POLICY_V2_HANDOFF.text
 
 PROVIDER CONFIG
   No new provider YES required for this policy delta.
