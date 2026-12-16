@@ -12,9 +12,10 @@ ROOT CAUSE
   /app/explore only overlaid Core presentation; it did not filter by publish_app.
   /app/software already used loadAppSoftwareCatalog (Core-driven) correctly.
 
-CODE DELIVERED (this PR)
-  - resolveCustomerCatalogAgainstCoreApp: when Core APP channel RPC succeeds,
-    keep only Core APP-published (+ entitled) cards; sealed builders retained as fallback
+CODE DELIVERED (PR #1038)
+  - resolveCustomerCatalogAgainstCoreApp:
+      Core APP published ≥1 → Core authoritative (+ entitled)
+      Core APP published =0 → temporary sealed bridge (no empty store)
   - /app/explore wired to Core-channel filter
   - CANONICAL_PRODUCT_REGISTRY extended with missing identities
     (booking, rental, storage, FAQ/product space packs, extra domain, extra employee)

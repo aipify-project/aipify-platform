@@ -92,23 +92,24 @@ const coreWeb: UnifiedCatalogProduct = {
 }
 
 {
+  // Zero APP-published while Core channel is live → keep sealed (migration bridge).
   const emptyCore = resolveCustomerCatalogAgainstCoreApp({
     catalog: sealedCatalog,
     coreChannelApplied: true,
     coreAppProducts: [],
   });
-  assert.equal(emptyCore.products.length, 0);
+  assert.equal(emptyCore.products.length, 3);
 }
 
 {
-  const entitledOnly = resolveCustomerCatalogAgainstCoreApp({
+  // Entitled-only does not empty sealed when Core has zero APP publications.
+  const entitledBridge = resolveCustomerCatalogAgainstCoreApp({
     catalog: sealedCatalog,
     coreChannelApplied: true,
     coreAppProducts: [],
     entitledProductKeys: new Set(["aipify_storage"]),
   });
-  assert.equal(entitledOnly.products.length, 1);
-  assert.equal(entitledOnly.products[0]?.id, "aipify_storage");
+  assert.equal(entitledBridge.products.length, 3);
 }
 
 console.log("core-app-channel-filter.test.ts: ok");

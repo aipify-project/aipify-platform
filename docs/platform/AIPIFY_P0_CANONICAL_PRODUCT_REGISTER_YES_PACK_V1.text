@@ -5,13 +5,14 @@ FEATURE_OWNER: PLATFORM (register admin) · CUSTOMER APP (consume) · Agent 2 (K
 STATUS: APPLIED false · OWNER_YES required per item
 V7_OVERALL_COMPLETE: false
 
-ROOT CAUSE (CODE — shipping separately)
+ROOT CAUSE (CODE — shipping in PR #1038)
   APP /app/explore built sealed family+addon cards (11) regardless of Core publish_app.
   Platform register showed 5 rows / APP published 0 / SALE published 2.
   Platform correctly warned APP can use registry/sealed fallback.
-  Code fix: resolveCustomerCatalogAgainstCoreApp — when csp_list_app_store_products
-  answers, sealed cards are filtered to Core APP-published (+ entitled opens only).
-  Fallback builders retained until Core register is complete.
+  Code fix: resolveCustomerCatalogAgainstCoreApp —
+    · Core APP published ≥1 → Core list authoritative (+ entitled opens)
+    · Core APP published =0 → temporary sealed bridge (no empty store during migration)
+  Fallback builders retained until P0-1…P0-4 complete and owner authorizes removal.
 
 ITEM P0-1 — REGISTER ALL ELEVEN PRODUCT IDENTITIES IN CORE
   What: Ensure csp_sales_products contains rows for:
@@ -47,7 +48,9 @@ ITEM P0-3 — VARIANT / CAPACITY / PRICE BIND (EXISTING STRIPE ONLY)
 ITEM P0-4 — CHANNEL PUBLISH (APP / SALE) PER PRODUCT
   What: Owner sets publish_app / publish_sale in Platform after content+prices ready.
         APP store count must match Platform APP published count after YES.
+        publish_app may present products as info / «Kommer snart» without opening checkout.
   Ask: YES P0_PUBLISH_APP_SALE_CHANNELS_PER_PRODUCT (list keys in approval reply)
+  Note: After first publish_app rows exist, #1038 stops sealed bridge and consumes Core only.
 
 ITEM P0-5 — CHECKOUT OPEN (SEPARATE)
   What: Checkout remains fail-closed until existing production checkout YES tracks.

@@ -1,8 +1,12 @@
 /**
  * Align sealed/display customer catalog cards with Core APP channel publication.
- * When csp_list_app_store_products answered successfully, sealed manifests must not
- * act as a parallel product store — only Core-published APP rows (+ entitled opens).
- * When Core channel is unavailable, sealed fallback is preserved (temporary, fail-soft).
+ *
+ * Rules:
+ * - Core channel unavailable → keep sealed catalog (temporary fail-soft).
+ * - Core channel live + zero APP-published rows → keep sealed catalog temporarily
+ *   so register migration / publish YES does not leave an empty store.
+ * - Core channel live + one or more APP-published rows → Core APP list is
+ *   authoritative (+ entitled opens). Sealed cards must not invent extras.
  */
 
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog/types";
@@ -48,8 +52,9 @@ function rebuildCategories(products: CatalogProduct[]): CatalogCategory[] {
 }
 
 /**
- * When Core APP channel is live: drop sealed-only cards not in Core APP publication
- * (unless the org already owns the product). Does not delete sealed builders.
+ * Prefer Core APP publication when present. Never empty the store solely because
+ * Core answered with zero publish_app rows during register migration.
+ * Does not delete sealed builders.
  */
 export function resolveCustomerCatalogAgainstCoreApp(
   input: CoreAppChannelFilterInput,
@@ -58,12 +63,19 @@ export function resolveCustomerCatalogAgainstCoreApp(
     return input.catalog;
   }
 
-  const allowed = new Set<string>();
+  const corePublishedKeys = new Set<string>();
   for (const product of input.coreAppProducts) {
     if (product.app.visibleInStore && product.app.source === "core") {
-      allowed.add(product.productKey.trim().toLowerCase());
+      corePublishedKeys.add(product.productKey.trim().toLowerCase());
     }
   }
+
+  // Migration bridge: Core channel live but nothing APP-published yet → keep sealed.
+  if (corePublishedKeys.size === 0) {
+    return input.catalog;
+  }
+
+  const allowed = new Set<string>(corePublishedKeys);
   if (input.entitledProductKeys) {
     for (const key of input.entitledProductKeys) {
       allowed.add(key.trim().toLowerCase());
