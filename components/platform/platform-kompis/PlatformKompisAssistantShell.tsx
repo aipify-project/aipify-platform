@@ -199,7 +199,8 @@ export function PlatformKompisAssistantShell({
   const [hydrated, setHydrated] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const titleId = useId();
-  const ASK_TIMEOUT_MS = 45_000;
+  // Retrieval + Core model reasoning routinely exceeds 45s on cold paths.
+  const ASK_TIMEOUT_MS = 90_000;
   const pageContext = resolvePlatformKompisPageContext(pathname);
   const MessageCircle = AIPIFY_ICONS["comm.messages"].component;
   const XIcon = AIPIFY_ICONS["action.close"].component;

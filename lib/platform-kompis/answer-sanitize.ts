@@ -28,9 +28,44 @@ export function containsUnresolvedTemplatePlaceholders(text: string): boolean {
   return /\{[a-zA-Z][a-zA-Z0-9_]*\}/.test(text);
 }
 
+/** Internal evidence / telemetry keys that must never appear in customer copy. */
+const EVIDENCE_FACT_KEYS = [
+  "agreement_plan",
+  "owned_products",
+  "catalog_listing",
+  "catalog_product",
+  "sales_partner_product",
+  "design_pack",
+  "page_path",
+  "trusted_server_time_utc",
+  "capability_key",
+  "intent_unresolved",
+  "semantic_outcome",
+] as const;
+
+const EVIDENCE_FACT_KEY_ALT = EVIDENCE_FACT_KEYS.join("|");
+const EVIDENCE_FACT_KEY_TEST = new RegExp(`\\b(?:${EVIDENCE_FACT_KEY_ALT})\\s*:`, "i");
+const EVIDENCE_FACT_PREFIX = new RegExp(
+  `^(?:\\s*(?:${EVIDENCE_FACT_KEY_ALT})\\s*:[^\\n]*)+`,
+  "i",
+);
+
+function stripAuthorizedEvidenceDump(text: string): string {
+  // Drop whole paragraphs that are Core evidence dumps (model/retrieval leakage).
+  const blocks = text
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .filter((block) => !EVIDENCE_FACT_KEY_TEST.test(block));
+  let out = blocks.join("\n\n");
+  // Also strip a leading inline key dump on the first remaining paragraph.
+  out = out.replace(EVIDENCE_FACT_PREFIX, "").trim();
+  return out;
+}
+
 export function sanitizeKompisAnswerText(text: string): string {
   if (!text) return text;
-  let out = text
+  let out = stripAuthorizedEvidenceDump(text)
     .replace(RPC_LIKE, "")
     .replace(INTERNAL_FN, "")
     .replace(MULTI_SNAKE, "");
