@@ -172,4 +172,18 @@ confirm_preserve_body=true
 confirm_ownership_guest_ops_authenticated=true
 confirm_no_customer_private_knowledge_exposure=true
 
+════════════════════════════════════════════════════════════════════════
+GITHUB (pushed seal)
+════════════════════════════════════════════════════════════════════════
+commit=758d2224410111f5c659b29e5357329f52a37a82
+branch=agent/v5-platform-auth-operational
+tree=https://github.com/aipify-project/aipify-platform/tree/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates
+C forward=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
+C rollback=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
+C verify=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
+D forward=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
+D rollback=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
+D verify=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
+pack=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
+
 END — Aipify works for you.
