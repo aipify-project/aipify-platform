@@ -45,6 +45,8 @@ type ExplorePageProps = {
     tab?: string | string[];
     /** Alias for features — focuses Design Pack / other catalog product info. */
     product?: string | string[];
+    /** Seller catalog context — shared product presentation without purchase CTAs. */
+    view?: string | string[];
   }>;
 };
 
@@ -52,6 +54,7 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
   const params = await searchParams;
   const focus = params.product ?? params.features;
   const focusedProductId = typeof focus === "string" && /^[a-z0-9_-]{1,64}$/i.test(focus) ? focus : null;
+  const sellerView = params.view === "seller";
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "customerCatalog"]);
   const t = createTranslator(dict);
@@ -149,7 +152,8 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
             <ProductStoreScrollTarget tab={tab} />
             <ProductStoreDetails product={focusedProduct} category={activeCategory} interval={interval}
               tab={tab} labels={labels} locale={locale}
-              licenseStatus={productReads.license.licenseStatus} />
+              licenseStatus={productReads.license.licenseStatus}
+              sellerView={sellerView} />
           </>
         ) : <CustomerProductCatalog
           labels={labels}

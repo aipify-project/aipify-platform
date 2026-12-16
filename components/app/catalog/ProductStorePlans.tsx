@@ -32,6 +32,8 @@ type Props = {
   labels: CustomerCatalogLabels;
   locale: string;
   initialInterval: CatalogInterval | null;
+  /** Seller context — show prices/plans, never customer purchase actions. */
+  sellerView?: boolean;
 };
 
 function resolveOfferForPlan(
@@ -79,6 +81,7 @@ export function ProductStorePlans({
   labels,
   locale,
   initialInterval: _storeInterval,
+  sellerView = false,
 }: Props) {
   void _storeInterval;
   const radioName = useId();
@@ -136,6 +139,7 @@ export function ProductStorePlans({
       : "month";
 
   const startPurchase = () => {
+    if (sellerView) return;
     if (!selected || blockPurchase || selectedIsQuote) return;
     const offer = resolveOfferForPlan(product, selected, activeInterval);
     if (!offer) return;
@@ -432,7 +436,7 @@ export function ProductStorePlans({
         </div>
       ) : null}
 
-      {selected && totalLabel && !selectedIsQuote ? (
+      {selected && totalLabel && !selectedIsQuote && !sellerView ? (
         <div className="space-y-1 text-sm" data-order-total>
           <p className="font-semibold tabular-nums text-[var(--app-text)]">
             {labels.orderTotal.replace("{amount}", totalLabel)}
@@ -449,7 +453,11 @@ export function ProductStorePlans({
         </div>
       ) : null}
 
-      {selected && (blockPurchase || ownership.isCurrentPlan) ? (
+      {sellerView ? (
+        <p className="text-sm text-[var(--app-text-muted)]" data-seller-view-pricing="true">
+          {labels.sellerPricingNote}
+        </p>
+      ) : selected && (blockPurchase || ownership.isCurrentPlan) ? (
         <p className="text-sm text-emerald-900" aria-live="polite">
           {labels.alreadyOwned}
         </p>

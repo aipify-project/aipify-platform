@@ -180,6 +180,8 @@
     "orderTotal": "Разом: {amount}",
     "stateAvailable": "Доступно",
     "statePaused": "Призупинена ліцензія",
-    "stateExpired": "Прострочена ліцензія"
+    "stateExpired": "Прострочена ліцензія",
+    "backToSellerProducts": "Назад до продуктів, які ви можете продавати",
+    "sellerPricingNote": "Ціни показано для продажу. Покупка клієнтом недоступна в режимі продавця."
   }
 }
