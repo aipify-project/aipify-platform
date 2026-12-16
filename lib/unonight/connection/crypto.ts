@@ -5,7 +5,11 @@ import {
 import { maskSecretValue } from "@/lib/payment-providers/crypto";
 
 export function encryptIntegrationCredential(plaintext: string): string {
-  return encryptIntegrationPortalCredential(plaintext).ciphertext;
+  const sealed = encryptIntegrationPortalCredential(plaintext);
+  if (!sealed.ok) {
+    throw new Error(sealed.code);
+  }
+  return sealed.ciphertext;
 }
 
 export function encryptIntegrationCredentialWithMeta(plaintext: string): {
@@ -13,7 +17,15 @@ export function encryptIntegrationCredentialWithMeta(plaintext: string): {
   keyFingerprint: string;
   envelopeVersion: number;
 } {
-  return encryptIntegrationPortalCredential(plaintext);
+  const sealed = encryptIntegrationPortalCredential(plaintext);
+  if (!sealed.ok) {
+    throw new Error(sealed.code);
+  }
+  return {
+    ciphertext: sealed.ciphertext,
+    keyFingerprint: sealed.keyFingerprint,
+    envelopeVersion: sealed.envelopeVersion,
+  };
 }
 
 export function decryptIntegrationCredential(ciphertext: string): string {

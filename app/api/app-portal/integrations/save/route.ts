@@ -59,8 +59,18 @@ export async function POST(request: Request) {
 
     if (apiKey.length > 0) {
       // Encrypt every manual secret server-side before Core persistence.
-      // Never pass plaintext with p_pre_encrypted=true.
+      // Never pass plaintext with p_pre_encrypted=true. Fail-closed if purpose key missing.
       const encrypted = encryptIntegrationPortalCredential(apiKey);
+      if (!encrypted.ok) {
+        return NextResponse.json(
+          {
+            error: "encryption_key_missing",
+            error_code: encrypted.code,
+            stored: false,
+          },
+          { status: 503, headers: NO_STORE },
+        );
+      }
       storedSecret = encrypted.ciphertext;
       keyFingerprint = encrypted.keyFingerprint;
       envelopeVersion = encrypted.envelopeVersion;

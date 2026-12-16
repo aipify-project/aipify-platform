@@ -49,6 +49,7 @@ export type CicVaultCredentialBindResult =
 type TestMaterialRow = {
   provider_key?: string;
   encrypted_payload?: string | null;
+  encryption_key_fingerprint?: string | null;
   access_summary?: Record<string, unknown> | null;
   approved_scopes?: unknown;
   expected_organization_id?: string | null;
@@ -137,7 +138,9 @@ export async function bindCicVaultLiveCredentials(opts: {
     return { ok: false, error: "provider_mismatch" };
   }
 
-  const decrypted = decryptIntegrationPortalCredential(row.encrypted_payload);
+  const decrypted = decryptIntegrationPortalCredential(row.encrypted_payload, {
+    encryptionKeyFingerprint: row.encryption_key_fingerprint ?? null,
+  });
   if (!decrypted.ok) return { ok: false, error: "decrypt_failed" };
 
   const accessSummary =

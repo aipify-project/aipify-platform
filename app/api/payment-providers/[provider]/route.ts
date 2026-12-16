@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformScopeSession } from "@/lib/auth/platform-server-access";
 import {
-  encryptPaymentCredential,
+  encryptPaymentCredentialSecure,
   parseProviderCard,
   PROVIDER_FIELD_DEFINITIONS,
   type PaymentProviderKey,
@@ -28,18 +28,29 @@ export async function POST(request: Request, context: RouteContext) {
     const scope = body.scope === "platform" ? "platform" : "tenant";
     const fieldDefs = PROVIDER_FIELD_DEFINITIONS[provider as PaymentProviderKey];
 
-    const credentialPayload = fieldDefs
-      .map((field) => {
-        const value = body.credentials?.[field.key]?.trim();
-        if (!value) return null;
-        return {
-          key: field.key,
-          category: field.category,
-          value,
-          encrypted_payload: encryptPaymentCredential(value),
-        };
-      })
-      .filter(Boolean);
+    const credentialPayload: Array<{
+      key: string;
+      category: string;
+      value: string;
+      encrypted_payload: string;
+    }> = [];
+    for (const field of fieldDefs) {
+      const value = body.credentials?.[field.key]?.trim();
+      if (!value) continue;
+      const sealed = encryptPaymentCredentialSecure(value);
+      if (!sealed.ok) {
+        return NextResponse.json(
+          { error: "encryption_key_missing", error_code: sealed.code, stored: false },
+          { status: 503 },
+        );
+      }
+      credentialPayload.push({
+        key: field.key,
+        category: field.category,
+        value,
+        encrypted_payload: sealed.ciphertext,
+      });
+    }
 
     const supabase = await createClient();
     const {
