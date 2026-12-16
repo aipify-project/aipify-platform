@@ -1,0 +1,127 @@
+AIPIFY — AGENT 1 RESULT
+TASK: ENTERPRISE_COMMERCIAL_FINANCE_OPERATIONAL_COMPLETION_V4
+DATE: 2026-12-16
+AGENT: Agent 1
+REPO: aipify-project/aipify-platform
+BRANCH: agent1/enterprise-commercial-finance-operational-v4
+BASELINE_MAIN: 69aee9bf8 (synced at start)
+FEATURE_OWNER: PLATFORM ADMIN (finance/customer 360) · CUSTOMER APP (seller/commerce) · Shared Core contracts
+
+STATUS_SEPARATION
+  CODE_COMPLETE (independent V4 delta): YES (this push)
+  MERGED: pending required preview checks
+  PRODUCTION_DEPLOYED: pending merge
+  RUNTIME_EVIDENCE: BLOCKED (Agent 2 auth / Demo org / checkout YES)
+  OWNER_VISUAL_QA: not_run
+  OPERATIONAL: NO
+  OVERALL_COMPLETE: false
+
+HARD_PRESERVATIONS
+  - 51 LIVE Stripe bindings unchanged (no re-reconcile / no re-bind)
+  - Finance RLS P0 already applied Production qbcqoixhrvhnuwphefvw — not re-applied
+  - Seller APP parity c57960ee5 not reopened / not duplicated
+  - Checkout remain fail-closed
+  - AIP-000002 / 97a4bbcd… untouched
+  - No Stripe writes · no customer create · no charges
+
+========================================================================
+A — SELLER & BUSINESS APP
+========================================================================
+DONE
+  - Prior CSP APP shell / thin-hosts / free Aipify seller access (c57960ee5)
+  - Platform Customer 360 new Sales and commissions tab → reuses /platform/sellers,
+    /platform/billing/commissions, settlements section (no cross-tenant invention)
+  - Localized tab/section/CTAs: en no sv da pl uk es
+
+OPEN / BLOCKED
+  - Authenticated seller runtime proof — BLOCKED Agent 2
+  - Owner visual QA of seller APP — OPEN
+  - Legacy /partners retirement — DEFERRED (needs auth proof + separate YES)
+  - Commission register publish / settlement writers — BLOCKED separate YES
+  - Materials publish storage — BLOCKED separate YES
+
+========================================================================
+B — COMMERCIAL ACTIVATION AND CAPACITY
+========================================================================
+DONE
+  - capacityUsageTone green&lt;80 / amber 80–99 / red≥100 on product-capacity-authority
+  - Space Pack gap report vs sealed 51:
+      FAQ Space Pack +3000 (149/1490) — ABSENT · no Stripe price IDs
+      Product Space Pack +50 (199/1990) — ABSENT · no Stripe price IDs
+    missingStripePriceIds=[] — cannot invent; need authorized RO + bind YES
+  - Proposed FAQ 6000 / product parent quotas marked UNCONFIRMED — not enforced
+  - Journey readiness: Finance RLS removed from outstanding YES; Demo org token added
+  - Booking/Rental remain purchasable=false; Design Pack closed
+
+BLOCKED
+  - Demo ordinary org create — Agent 2 + YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+  - YES_AUTHORIZED_CUSTOMER_ORG → CHECKOUT_FLAGS → FIRST_PURCHASE
+  - Space Pack LIVE bind — separate pack after owner price IDs
+
+========================================================================
+C — FINANCE AND CUSTOMER RECOVERY
+========================================================================
+DONE
+  - Payment-required banner contract (billing roles only; ownership-checked hosted URL;
+    stop on verifiedPaid; uses existing 5-day past_due grace — no invented 7-day)
+  - VAT threshold monitor 40k/45k/50k NOK rolling-12 intent (no auto registration;
+    Agent 3 owns sends)
+  - Finance RLS residual risk DOCUMENTED (not silently revoked):
+      Production apply left service_role with broader DML than SELECT-only.
+      Sealed forward SQL did not REVOKE service_role DML before GRANT SELECT.
+      Authenticated is SELECT + platform-admin RLS; anon/public none.
+      Residual: service_role privilege breadth vs RESULT “service_role: SELECT” wording.
+      Do not claim fully locked until optional residual-hardening YES (separate).
+
+OPEN / BLOCKED
+  - Banner UI wire into APP chrome — CODE contract ready; live invoice feed wiring
+    needs authenticated billing session (Agent 2) — BLOCKED runtime
+  - Fiken postings / new credentials — BLOCKED YES
+  - Advisor + admin register smoke after auth — BLOCKED Agent 2
+  - MRR/ARR honesty already in Finance Center prior work — reuse; no new engine
+
+========================================================================
+D — SALES, COMMISSION AND GROWTH
+========================================================================
+DONE
+  - Prior Grow placements / activation policy / commercial knowledge on main (V3)
+  - Customer 360 sales entry points to existing Platform commission surfaces
+
+OPEN
+  - A3 lifecycle event handoffs remain intent-only until Demo/checkout LIVE
+  - Wix revenue share / Booking listing attribution — peer Agent 5 boundaries preserved
+
+========================================================================
+E — FAMILY / VARIANT READINESS (honest)
+========================================================================
+  Sales Partner plans (8)     bind READY · checkout CLOSED · license proof BLOCKED
+  Kompis Web / Bedrift        bind READY · checkout CLOSED · license proof BLOCKED
+  Extra employee addons       bind READY · checkout CLOSED
+  Design Pack one-time        bind READY · purchase CLOSED until A4 YES
+  Booking 12 + Rental 12      bind READY · purchasable=false until A5 + YES
+  FAQ/Product Space Packs     ABSENT from 51 · no IDs · not purchasable
+
+========================================================================
+OUTSTANDING OWNER ACTIONS (current missing only)
+========================================================================
+1) Agent 2 passwordless ready → YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+   (validated legal orgnr · slug aipify-demo · demo@aipify.ai · is_platform=false)
+2) YES_AUTHORIZED_CUSTOMER_ORG with exact Demo UUID (both Production projects)
+3) YES_PRODUCTION_CHECKOUT_FLAGS (both aliases; never TEST flags)
+4) YES_FIRST_ORDINARY_APP_PURCHASE (named plan/price/amount/tax/tenant)
+5) Optional: Space Pack LIVE price IDs + separate bind YES (4 variants)
+6) Optional: Finance RLS service_role residual harden YES (not re-request P0)
+7) YES_DESIGN_PACK_CHECKOUT_LIVE (Agent 4) · Booking/Rental purchase YES (Agent 5)
+8) /partners retirement YES only after authenticated seller parity proof
+
+DO_NOT_RE_REQUEST
+  - Stripe 51 LIVE bind
+  - Finance RLS P0 apply
+
+TESTS
+  - npx tsx lib/app-commerce/v4-operational-completion.test.ts
+  - npx tsx lib/app-commerce/commerce-product-activation-policy.test.ts
+  - npx tsx lib/platform-portal/customer-360-tabs.test.ts
+  - npm run validate:deployment (before push)
+
+END OF RESULT.

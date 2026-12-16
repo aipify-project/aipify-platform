@@ -375,6 +375,7 @@ export type PlatformPortalCustomer360TabLabels = {
   company: string;
   products: string;
   subscription: string;
+  sales: string;
   support: string;
   technical: string;
   aria: string;
@@ -405,12 +406,18 @@ export type PlatformPortalCustomerDetailLabels = {
   tabCompany: string;
   tabProducts: string;
   tabSubscription: string;
+  tabSales: string;
   tabSupport: string;
   tabTechnical: string;
   sectionContact: string;
   sectionCompany: string;
+  sectionSales: string;
   sectionSupport: string;
   sectionTechnical: string;
+  salesCommissionsIntro: string;
+  openSellersHub: string;
+  openCommissionsRegister: string;
+  openSettlements: string;
   loginEmailLabel: string;
   contactEmailLabel: string;
   notRegistered: string;

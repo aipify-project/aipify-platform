@@ -35,3 +35,9 @@ export * from "./types";
 export * from "./parse";
 export { buildFinanceOperationsLabels } from "./labels";
 export type { FinanceOperationsLabels } from "./labels";
+export {
+  VAT_THRESHOLD_MONITOR_CONTRACT_ID,
+  VAT_THRESHOLD_MINOR_NOK,
+  assessVatThresholdRolling12mo,
+} from "./vat-threshold-monitor";
+export type { VatThresholdAssessment, VatThresholdLevel } from "./vat-threshold-monitor";

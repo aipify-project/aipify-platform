@@ -62,6 +62,7 @@ import {
   websiteKompisStatusVariant,
 } from "@/lib/platform-portal/website-kompis-activation";
 import { isCustomer360Tab, type Customer360Tab } from "@/lib/platform-portal/customer-360-tabs";
+import { buildCustomer360SalesCommissionsView } from "@/lib/platform-portal/customer-360-sales-commissions";
 import type { CustomerCompanyProfile } from "@/lib/platform-portal/customer-company-address";
 import type { CurrencyAmount, CustomerInvoiceSummary } from "@/lib/platform-portal/customer-invoice-status";
 import { formatEconomyCount, formatEconomyMoney, moneyText } from "@/lib/platform/economy-display";
@@ -1528,6 +1529,7 @@ export function PlatformPortalCustomerDetailPanel({
             ["company", labels.tabCompany],
             ["products", labels.tabProducts],
             ["subscription", labels.tabSubscription],
+            ["sales", labels.tabSales],
             ["support", labels.tabSupport],
             ["technical", labels.tabTechnical],
           ] as const
@@ -1608,6 +1610,37 @@ export function PlatformPortalCustomerDetailPanel({
               locale={locale}
               onSaved={() => load({ soft: true })}
             />
+          ) : null}
+
+          {activeTab === "sales" ? (
+            <SectionCard title={labels.sectionSales} compact>
+              <p className="text-sm text-slate-600 dark:text-slate-300">{labels.salesCommissionsIntro}</p>
+              {(() => {
+                const sales = buildCustomer360SalesCommissionsView(customerId);
+                return (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link
+                      href={sales.sellersHubHref}
+                      className="inline-flex h-12 items-center rounded-lg bg-violet-600 px-4 text-sm font-medium text-white hover:bg-violet-500"
+                    >
+                      {labels.openSellersHub}
+                    </Link>
+                    <Link
+                      href={sales.commissionsHref}
+                      className="inline-flex h-12 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    >
+                      {labels.openCommissionsRegister}
+                    </Link>
+                    <Link
+                      href={sales.settlementsHref}
+                      className="inline-flex h-12 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    >
+                      {labels.openSettlements}
+                    </Link>
+                  </div>
+                );
+              })()}
+            </SectionCard>
           ) : null}
 
           {activeTab === "subscription" ? (

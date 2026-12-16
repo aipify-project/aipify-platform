@@ -161,6 +161,19 @@ export {
 } from "./embedded-checkout-contract";
 export { decidePaymentRecovery, DEFAULT_PAST_DUE_GRACE_DAYS } from "./payment-recovery";
 export {
+  PAYMENT_REQUIRED_BANNER_CONTRACT_ID,
+  PAYMENT_REQUIRED_BANNER_BILLING_ROLES,
+  decidePaymentRequiredBanner,
+} from "./payment-required-banner";
+export {
+  PROPOSED_SPACE_PACK_ADDONS_V4,
+  PROPOSED_CAPACITY_QUOTAS_UNCONFIRMED_V4,
+  listSealed51ManifestKeys,
+  reportSpacePackGapVsSealed51,
+} from "./space-pack-manifest-gap-v4";
+export { capacityUsageTone } from "./product-capacity-authority";
+export type { CapacityUsageTone } from "./product-capacity-authority";
+export {
   validatePlatformProductDraft,
   planPlatformStripeProductBind,
   resolveCatalogSurfaceActions,
