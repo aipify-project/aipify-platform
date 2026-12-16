@@ -131,21 +131,25 @@ export function SalesPartnerSellerSalesProductsPanel({
     return labels.sellerProductsValueUnavailable;
   }
 
-  const cardModels = filteredRows.map((row) =>
-    sellerRowToCommercialProductCard(
+  const cardModels = filteredRows.map((row) => {
+    const productKey = row.productId.includes("::")
+      ? (row.productId.split("::")[0] ?? row.productId)
+      : row.productId;
+    return sellerRowToCommercialProductCard(
       {
         ...row,
         commissionLabel:
           row.commissionStatus === "zero" ? labels.sellerProductsCommissionZero : row.commissionLabel,
       },
       {
-        detailHref: `/app/sales-partner/products`,
+        // Same canonical APP sales detail as customer store; attribution stays on promote link.
+        detailHref: `/app/explore?product=${encodeURIComponent(productKey)}`,
         featureLines: [
           labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger,
         ].filter(Boolean),
       },
-    ),
-  );
+    );
+  });
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`} data-seller-products-panel="v2">

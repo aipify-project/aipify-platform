@@ -26,24 +26,52 @@ export function evaluateOwnershipPurchaseGuard(input: {
   const current = (input.product.currentPlanId ?? "").trim();
   const isCurrentPlan = Boolean(selected && current && selected === current);
 
+  // Owned workspaces may still select a higher plan (upgrade). Only the
+  // current tier / lifetime ownership must block as “Already Owned”.
   const mayOfferPurchase =
     input.product.checkoutEnabled &&
-    !owned &&
     !lifetime &&
     !isCurrentPlan &&
-    input.product.state === "not_licensed";
+    (input.product.state === "not_licensed" || owned);
 
   return { owned, lifetime, isCurrentPlan, mayOfferPurchase };
 }
 
-/** Prefer featured sealed tiers (e.g. Storage 25 GB) when presenting plan grids. */
-export function sortPlansWithFeaturedFirst(plans: CatalogDisplayPlan[]): CatalogDisplayPlan[] {
+/** Ascending month price — hosting-style package order. */
+export function sortPlansByPriceAscending(plans: CatalogDisplayPlan[]): CatalogDisplayPlan[] {
   return [...plans].sort((a, b) => {
-    const af = a.featured ? 0 : 1;
-    const bf = b.featured ? 0 : 1;
-    if (af !== bf) return af - bf;
-    const am = a.prices.find((p) => p.interval === "month")?.amount ?? Number.POSITIVE_INFINITY;
-    const bm = b.prices.find((p) => p.interval === "month")?.amount ?? Number.POSITIVE_INFINITY;
+    const am = a.prices.find((p) => p.interval === "month")?.amount
+      ?? a.prices.find((p) => p.interval === "year")?.amount
+      ?? a.prices[0]?.amount
+      ?? Number.POSITIVE_INFINITY;
+    const bm = b.prices.find((p) => p.interval === "month")?.amount
+      ?? b.prices.find((p) => p.interval === "year")?.amount
+      ?? b.prices[0]?.amount
+      ?? Number.POSITIVE_INFINITY;
     return am - bm;
   });
+}
+
+/** @deprecated Prefer sortPlansByPriceAscending + resolvePopularPlanId. */
+export function sortPlansWithFeaturedFirst(plans: CatalogDisplayPlan[]): CatalogDisplayPlan[] {
+  const ordered = sortPlansByPriceAscending(plans);
+  const popularId = resolvePopularPlanId(ordered);
+  if (!popularId) return ordered;
+  return [...ordered].sort((a, b) => {
+    if (a.id === popularId) return -1;
+    if (b.id === popularId) return 1;
+    return 0;
+  });
+}
+
+/**
+ * Core recommended/featured wins. Otherwise second actual tier (not first)
+ * when at least two packages exist — launch “Populær” default.
+ */
+export function resolvePopularPlanId(plans: CatalogDisplayPlan[]): string | null {
+  if (plans.length === 0) return null;
+  const featured = plans.find((plan) => plan.featured);
+  if (featured) return featured.id;
+  if (plans.length >= 2) return plans[1]!.id;
+  return plans[0]!.id;
 }

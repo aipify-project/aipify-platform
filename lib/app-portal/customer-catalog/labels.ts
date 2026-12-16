@@ -78,6 +78,10 @@ export type CustomerCatalogLabels = {
   priceUnavailable: string;
   purchaseClosed: string;
   startPurchase: string;
+  /** Bestill Nå - År / Order now — yearly */
+  orderNowYear: string;
+  /** Bestill Nå - Måned / Order now — monthly */
+  orderNowMonth: string;
   purchasePending: string;
   purchaseError: string;
   openProduct: string;
@@ -150,81 +154,37 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     requiresProduct: pick("requiresProduct"),
     kompisWebTitle: pick("kompisWebTitle"),
     kompisWebDescription: pick("kompisWebDescription"),
-    kompisWebBenefits: [
-      pick("kompisWebBenefit1"),
-      pick("kompisWebBenefit2"),
-      pick("kompisWebBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    kompisWebBenefits: Array.from({ length: 8 }, (_, i) => pick(`kompisWebBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     kompisBedriftTitle: pick("kompisBedriftTitle"),
     kompisBedriftDescription: pick("kompisBedriftDescription"),
-    kompisBedriftBenefits: [
-      pick("kompisBedriftBenefit1"),
-      pick("kompisBedriftBenefit2"),
-      pick("kompisBedriftBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    kompisBedriftBenefits: Array.from({ length: 8 }, (_, i) => pick(`kompisBedriftBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     salesPartnerTitle: pick("salesPartnerTitle"),
     salesPartnerDescription: pick("salesPartnerDescription"),
-    salesPartnerBenefits: [
-      pick("salesPartnerBenefit1"),
-      pick("salesPartnerBenefit2"),
-      pick("salesPartnerBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    salesPartnerBenefits: Array.from({ length: 8 }, (_, i) => pick(`salesPartnerBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     designPackTitle: pick("designPackTitle"),
     designPackDescription: pick("designPackDescription"),
-    designPackBenefits: [
-      pick("designPackBenefit1"),
-      pick("designPackBenefit2"),
-      pick("designPackBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    designPackBenefits: Array.from({ length: 8 }, (_, i) => pick(`designPackBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     aipifyBookingTitle: pick("aipifyBookingTitle"),
     aipifyBookingDescription: pick("aipifyBookingDescription"),
-    aipifyBookingBenefits: [
-      pick("aipifyBookingBenefit1"),
-      pick("aipifyBookingBenefit2"),
-      pick("aipifyBookingBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyBookingBenefits: Array.from({ length: 8 }, (_, i) => pick(`aipifyBookingBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     aipifyRentalTitle: pick("aipifyRentalTitle"),
     aipifyRentalDescription: pick("aipifyRentalDescription"),
-    aipifyRentalBenefits: [
-      pick("aipifyRentalBenefit1"),
-      pick("aipifyRentalBenefit2"),
-      pick("aipifyRentalBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyRentalBenefits: Array.from({ length: 8 }, (_, i) => pick(`aipifyRentalBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     aipifyStorageTitle: pick("aipifyStorageTitle"),
     aipifyStorageDescription: pick("aipifyStorageDescription"),
-    aipifyStorageBenefits: [
-      pick("aipifyStorageBenefit1"),
-      pick("aipifyStorageBenefit2"),
-      pick("aipifyStorageBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyStorageBenefits: Array.from({ length: 8 }, (_, i) => pick(`aipifyStorageBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     faqSpacePackTitle: pick("faqSpacePackTitle"),
     faqSpacePackDescription: pick("faqSpacePackDescription"),
-    faqSpacePackBenefits: [
-      pick("faqSpacePackBenefit1"),
-      pick("faqSpacePackBenefit2"),
-      pick("faqSpacePackBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    faqSpacePackBenefits: Array.from({ length: 8 }, (_, i) => pick(`faqSpacePackBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     productSpacePackTitle: pick("productSpacePackTitle"),
     productSpacePackDescription: pick("productSpacePackDescription"),
-    productSpacePackBenefits: [
-      pick("productSpacePackBenefit1"),
-      pick("productSpacePackBenefit2"),
-      pick("productSpacePackBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    productSpacePackBenefits: Array.from({ length: 8 }, (_, i) => pick(`productSpacePackBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     extraDomainTitle: pick("extraDomainTitle"),
     extraDomainDescription: pick("extraDomainDescription"),
-    extraDomainBenefits: [
-      pick("extraDomainBenefit1"),
-      pick("extraDomainBenefit2"),
-      pick("extraDomainBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    extraDomainBenefits: Array.from({ length: 8 }, (_, i) => pick(`extraDomainBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     extraEmployeeTitle: pick("extraEmployeeTitle"),
     extraEmployeeDescription: pick("extraEmployeeDescription"),
-    extraEmployeeBenefits: [
-      pick("extraEmployeeBenefit1"),
-      pick("extraEmployeeBenefit2"),
-      pick("extraEmployeeBenefit3"),
-    ].filter((item) => item && !item.startsWith("customerApp.")),
+    extraEmployeeBenefits: Array.from({ length: 8 }, (_, i) => pick(`extraEmployeeBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
     oneTime: pick("oneTime"),
     perWebsite: pick("perWebsite"),
     productInfo: pick("productInfo"),
@@ -238,6 +198,8 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     priceUnavailable: pick("priceUnavailable"),
     purchaseClosed: pick("purchaseClosed"),
     startPurchase: pick("startPurchase"),
+    orderNowYear: pick("orderNowYear"),
+    orderNowMonth: pick("orderNowMonth"),
     purchasePending: pick("purchasePending"),
     purchaseError: pick("purchaseError"),
     openProduct: pick("openProduct"),

@@ -39,7 +39,7 @@ export type CanonicalProductDefinition = {
   productKey: string;
   /** Internal SKU — reference format, not a payment entitlement by itself. */
   sku: string;
-  category: "kompis" | "voice" | "platform" | "addons";
+  category: "kompis" | "voice" | "platform" | "addons" | "booking_rental";
   /** Default APP panel publication until Core channel flags exist. */
   defaultAppPublished: boolean;
   /** Default SALE panel intent — still gated by Core `published` when a CSP row exists. */

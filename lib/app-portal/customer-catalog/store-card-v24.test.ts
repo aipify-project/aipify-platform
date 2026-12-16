@@ -55,7 +55,54 @@ assert.equal(
   resolveAppStoreProductIconId({ id: "design_pack", titleKey: "designPack" }),
   "product.design_pack",
 );
+assert.equal(
+  resolveAppStoreProductIconId({ id: "aipify_booking", titleKey: "aipifyBooking" }),
+  "product.booking",
+);
+assert.equal(
+  resolveAppStoreProductIconId({ id: "aipify_rental", titleKey: "aipifyRental" }),
+  "product.rental",
+);
+assert.equal(
+  resolveAppStoreProductIconId({ id: "aipify_storage", titleKey: "aipifyStorage" }),
+  "product.storage",
+);
+assert.equal(
+  resolveAppStoreProductIconId({ id: "faq_space_pack", titleKey: "faqSpacePack" }),
+  "product.faq_space",
+);
+assert.equal(
+  resolveAppStoreProductIconId({ id: "product_space_pack", titleKey: "productSpacePack" }),
+  "product.product_space",
+);
+assert.equal(
+  resolveAppStoreProductIconId({ id: "extra_domain", titleKey: "extraDomain" }),
+  "product.extra_domain",
+);
+assert.equal(
+  resolveAppStoreProductIconId({ id: "extra_employee", titleKey: "extraEmployee" }),
+  "product.extra_employee",
+);
 assert.equal(resolveAppStoreProductIconId({ id: "future_widget", titleKey: null }), "product.generic");
+assert.doesNotMatch(detailsSrc, /integrationsBody|FOUNDATION_NAV_BINDINGS/);
+assert.doesNotMatch(detailsSrc, /faqPurchaseQ|labels\.faq\b/);
+assert.doesNotMatch(cardSrc, /labels\.productInfo/);
+assert.match(cardSrc, /One primary CTA/);
+assert.equal(typeof JSON.parse(
+  readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
+).customerCatalog.orderNowYear, "string");
+assert.equal(
+  JSON.parse(
+    readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
+  ).customerCatalog.orderNowYear,
+  "Bestill Nå - År",
+);
+assert.equal(
+  JSON.parse(
+    readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
+  ).customerCatalog.featuredPlan,
+  "Populær",
+);
 
 const locales = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
 for (const locale of locales) {

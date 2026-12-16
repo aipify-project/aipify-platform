@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
 import { callCspRpc, failClosedJson, validateSalesProductInput } from "@/lib/certified-sales-partner";
+import {
+  loadPlatformProductEnrichmentRows,
+  mergeOverviewProductsWithCoreEnrichment,
+} from "@/lib/certified-sales-partner/enrich-platform-products";
+import { loadAuthoritativeVariantsForProducts } from "@/lib/product-catalog/authoritative-pricing";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 /** Platform Admin product catalogue for sale — fail-closed without Core CSP. */
 export async function GET() {
@@ -15,7 +21,50 @@ export async function GET() {
       const closed = failClosedJson(result);
       return NextResponse.json(closed.body, { status: closed.status });
     }
-    return NextResponse.json(result.data);
+
+    const root: Record<string, unknown> =
+      result.data && typeof result.data === "object" && !Array.isArray(result.data)
+        ? { ...(result.data as Record<string, unknown>) }
+        : { found: true };
+
+    // Enrich channel flags from Core when overview body omits publish_app / taxonomy.
+    try {
+      const admin = createServiceRoleClient();
+      const enrichment = await loadPlatformProductEnrichmentRows(admin);
+      if (enrichment.ok) {
+        const products = mergeOverviewProductsWithCoreEnrichment(root.products, enrichment.rows);
+        root.products = products;
+        root.channel_schema = true;
+        root.products_total = products.length;
+        root.products_published = products.filter((p) => p.publish_sale === true).length;
+        root.products_app_published = products.filter((p) => p.publish_app === true).length;
+      }
+    } catch {
+      // Keep overview payload — register stays honest without invented channel flags.
+    }
+
+    // Authoritative variant price + commission ranges for Product Center register.
+    const overviewProducts = Array.isArray(root.products) ? root.products : [];
+    const productKeys = overviewProducts
+      .map((row: unknown) => {
+        if (!row || typeof row !== "object") return null;
+        const key = (row as Record<string, unknown>).product_key;
+        return typeof key === "string" ? key : null;
+      })
+      .filter((key: string | null): key is string => Boolean(key));
+    if (productKeys.length > 0) {
+      const variants = await loadAuthoritativeVariantsForProducts(supabase, productKeys);
+      if (variants.ok) {
+        root.core_variants_by_key = variants.variantsByProductKey;
+        root.core_variants_resolved = true;
+        root.core_variants_failed_keys = variants.failedKeys;
+      } else {
+        root.core_variants_by_key = null;
+        root.core_variants_resolved = false;
+      }
+    }
+
+    return NextResponse.json(root);
   } catch {
     return NextResponse.json({ error: "products_load_failed" }, { status: 500 });
   }

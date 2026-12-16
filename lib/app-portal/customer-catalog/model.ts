@@ -275,7 +275,6 @@ function isKnownFamilyProductId(id: string): boolean {
 function sealedInfoFamilyCard(
   family: "aipify_booking" | "aipify_rental",
 ): CatalogProduct {
-  const activation = getCommerceActivationRow(family);
   const titleKey = family === "aipify_booking" ? "aipifyBooking" : "aipifyRental";
   return {
     id: family,
@@ -288,7 +287,7 @@ function sealedInfoFamilyCard(
     descriptionKey: titleKey,
     description: null,
     imagePath: Object.hasOwn(KNOWN_IMAGES, family) ? KNOWN_IMAGES[family] : null,
-    state: activation.mayOpenPurchase ? "not_licensed" : "coming_later",
+    state: "not_licensed",
     lifetime: false,
     prices: catalogPricesFromSealedFamily(family),
     features: [],
@@ -312,7 +311,8 @@ function mergeOffer(
   const canPurchase =
     commerceCheckoutEnabled &&
     !comingLater &&
-    product.state === "not_licensed" &&
+    !product.lifetime &&
+    (product.state === "not_licensed" || product.state === "active") &&
     mergedPrices.some((price) => Boolean(price.offerId));
   const publishedTitle = humanText(row.name ?? row.title, 120);
   return {
@@ -325,7 +325,11 @@ function mergeOffer(
     features: features.length > 0 ? features : product.features,
     prices: mergedPrices,
     dependsOnProductKeys: dependsOn.length > 0 ? dependsOn : product.dependsOnProductKeys,
-    state: comingLater && product.state !== "active" ? "coming_later" : product.state,
+    // Keep purchase fail-closed when comingLater; do not surface “Kommer snart” on launch cards.
+    state:
+      comingLater && product.state !== "active"
+        ? "not_licensed"
+        : product.state,
     lifetime: product.lifetime,
     checkoutEnabled: canPurchase,
   };
@@ -353,7 +357,7 @@ function dynamicProduct(
     description: humanText(row.description),
     iconId: humanText(row.icon_id, 64),
     imagePath: safeImage(row.image_path ?? row.imagePath, id),
-    state: comingLater ? "coming_later" : "not_licensed",
+    state: "not_licensed",
     lifetime: false,
     prices,
     features: featuresFromRow(row),
@@ -467,12 +471,11 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
   };
   if (salesPartnerOffer) {
     salesPartner = mergeOffer(salesPartner, salesPartnerOffer, commerceCheckoutEnabled);
-    // Entitlement wins over catalog defaults (never show purchase CTA when licensed).
+    // Entitlement preserves manage href; upgrade of other tiers stays guard-gated.
     if (salesPartnerStateValue === "active") {
       salesPartner = {
         ...salesPartner,
         state: "active",
-        checkoutEnabled: false,
         openHref: FOUNDATION_NAV_BINDINGS.salesPartnerOverview,
       };
     } else if (salesPartnerStateValue === "unknown") {
