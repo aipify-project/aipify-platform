@@ -1331,7 +1331,31 @@
         "title": "Actividad de automatización",
         "description": "Eventos conectados frente a preparados con estados de evidencia honestos.",
         "cta": "Abrir centro de control"
+      },
+      "language": {
+        "title": "Centro de idiomas",
+        "description": "Locales activos, revisión de traducciones y política de idioma del destinatario.",
+        "cta": "Abrir centro de idiomas"
       }
+    },
+    "hub": {
+      "navLabel": "Secciones de comunicación",
+      "overview": "Resumen",
+      "overviewHint": "Anuncios, Email Studio, marketing y soporte — rutas existentes.",
+      "inbox": "Bandeja",
+      "inboxHint": "Abre el soporte de plataforma para hilos reales — sin bandeja duplicada.",
+      "sent": "Enviados",
+      "sentHint": "Borradores de anuncios y revisión saliente — entrega bloqueada.",
+      "templates": "Plantillas",
+      "templatesHint": "Email Studio de plataforma con estado de persistencia honesto.",
+      "campaigns": "Campañas",
+      "campaignsHint": "Borradores de marketing — programación y envío desarmados.",
+      "automation": "Automatización",
+      "automationHint": "Centro de control: eventos conectados frente a preparados.",
+      "statistics": "Estadísticas",
+      "statisticsHint": "Costes y telemetría — gasto no verificado permanece desconocido.",
+      "settings": "Ajustes",
+      "settingsHint": "Centro de idiomas global para locales y revisión de traducciones."
     }
   },
   "websiteKompisPlans": {
@@ -4451,7 +4475,13 @@
       "reloadDraft": "Recargar borrador guardado",
       "persistenceCore": "Guardado en Core (empresa de plataforma).",
       "persistenceSession": "Guardado en la sesión del operador (empresa de plataforma Core no disponible o plantilla fuera de la biblioteca Core).",
-      "saveFailed": "No se pudo guardar el borrador. Inténtalo de nuevo."
+      "saveFailed": "No se pudo guardar el borrador. Inténtalo de nuevo.",
+      "persistenceNotPublished": "No publicado. Los borradores de sesión nunca se presentan como plantillas en vivo.",
+      "blockerPlatformCompany": "Contexto de empresa de plataforma no disponible — guardado durable en Core bloqueado.",
+      "blockerCoreRelation": "Falta la relación de plantillas Core — guardado durable bloqueado hasta YES del propietario.",
+      "blockerPersistenceClosed": "Persistencia de plantillas cerrada en este entorno.",
+      "blockerUnknownTemplate": "Clave de plantilla fuera de la biblioteca Core — solo borrador de sesión.",
+      "blockerServiceRole": "Rol de servicio no disponible — no se puede resolver la empresa de plataforma."
     },
     "newsletter": {
       "title": "Boletín de Aipify",

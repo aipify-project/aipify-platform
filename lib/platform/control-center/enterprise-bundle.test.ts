@@ -28,6 +28,11 @@ assert.ok(bundle.remediation.every((r) => typeof r.href === "string" && r.href.s
 assert.equal(bundle.eventWiring.outboundArmed, false);
 assert.ok(bundle.eventWiring.summary.wired >= 1);
 assert.ok(bundle.eventWiring.summary.domainHandlers >= 10);
+assert.equal(bundle.eventDeliveryMatrix.outboundArmed, false);
+assert.equal(bundle.eventDeliveryMatrix.newsletterScheduleActivated, false);
+assert.ok(bundle.eventDeliveryMatrix.summary.total >= 10);
+assert.equal(bundle.domainEventBridge.outboundArmed, false);
+assert.equal(bundle.domainEventBridge.samplePrepareOk, true);
 assert.ok(bundle.privilegedControls.every((c) => c.enabled === false));
 assert.equal(
   CONTROL_CENTER_CONSOLIDATION.legacyRedirectTarget,

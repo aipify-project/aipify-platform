@@ -1,0 +1,115 @@
+AIPIFY_AGENT_3_COMMUNICATION_AUTOMATION_CONTROL_CENTER_RUNTIME_ACTIVATION_V7_RESULT
+Owner: Aipify Group AS | Agent 3 | 2026-12-16
+Baseline: origin/main after #1013 (V6) + peer merges #1015/#1010/#1016 at branch start.
+Branch: agent/agent3-communication-runtime-activation-v7
+
+------------------------------------------------------------------------------
+PURPOSE
+Finish Control Center / Email Studio / Communication / Language / marketing /
+automation as a connected operational product — ordinary code only. No SQL apply,
+no outbound send, no schedule arm, no robot enablement without exact owner YES.
+
+------------------------------------------------------------------------------
+CODE DELIVERED (V7 delta)
+
+1) Email Studio durable path + honesty
+   - lib/email-studio/platform-draft-store.ts v1.1.0
+     resolvePlatformEmailStudioOrganizationId (is_platform company)
+     diagnosePlatformEmailStudioPersistence
+     blocker codes: platform_company_unavailable | core_relation_missing |
+       persistence_closed | unknown_template | service_role_unavailable
+     published always false; session_only never claimed as persisted live
+   - API GET diagnose=1 + blocker/published on load/save/preview
+   - UI shows persistence mode + blocker labels + not-published notice
+
+2) Communications hub
+   - lib/platform/communications-hub.ts — 8 tabs linking existing routes
+   - /platform/communications compact tab nav + Language Center card
+   - No duplicate Support/Email Studio/Control Center/Language UIs
+
+3) Control Center runtime bridge (disarmed)
+   - lib/communication/domain-event-intent-bridge.ts — prepare-only pending intents
+   - lib/communication/event-delivery-matrix.ts — consolidated matrix
+   - enterprise-bundle includes eventDeliveryMatrix + domainEventBridge
+   - outboundArmed=false; newsletterScheduleActivated=false enforced
+
+4) Locales en/no/sv/da/pl/uk/es — hub + Email Studio persistence blockers
+
+5) Tests
+   - event-delivery-matrix.test.ts
+   - communications-hub.test.ts
+   - platform-draft-store.test.ts
+   - enterprise-bundle.test.ts extended
+
+------------------------------------------------------------------------------
+REQUIREMENTS COVERAGE
+
+P0 Email Studio durable + Language
+  DONE — diagnose path, honest session_only, Core prefer when available
+  OPEN — EMAIL_STUDIO_DURABLE_SAVE_VERIFIED until Core YES + cross-session proof
+  BLOCKED — durable save if platform company or Core relation missing (YES pack)
+
+Communication hub / Support threads
+  DONE — hub tabs + links to Support / Sent / Templates / Campaigns / Automation
+  OPEN — INBOX_RUNTIME_VERIFIED for new missing guest/support cases only
+  PRESERVED — SUP-F25839E3 sealed; no resend
+
+Control Center automation
+  DONE — matrix + prepare-only domain-event bridge in bundle
+  OPEN — ACTUAL_DOMAIN_EVENTS_VERIFIED (post-commit producer evidence peer-owned)
+  BLOCKED — OWNER_ALERTS / ROBOTS / OUTBOUND until exact YES tokens
+
+Event/template matrix
+  DONE — buildEventDeliveryMatrix covering lifecycle + seller + commercial + domain + newsletter
+  OPEN — peer_blocked / missing_template rows remain honest
+
+Newsletter / marketing
+  DONE — existing editors remain; scheduleActivated=false
+  BLOCKED — NEWSLETTER_SCHEDULE_ACTIVATED / outbound until YES
+
+------------------------------------------------------------------------------
+STATUS FLAGS
+
+Local verification (2026-12-16):
+  - Targeted tests: event-delivery-matrix, communications-hub, platform-draft-store, enterprise-bundle OK
+  - npm run validate:deployment OK (typecheck + routes + public-chain freeze)
+  - AIPIFY_USE_TURBOPACK=1 npm run build OK (split production build ~184s)
+
+CODE_COMPLETE: true (ordinary code for this PR)
+MERGED: false (pending required preview checks)
+PRODUCTION_DEPLOYED: false
+EMAIL_STUDIO_DURABLE_SAVE_VERIFIED: false
+INBOX_RUNTIME_VERIFIED: false (sealed support proof preserved; new cases not claimed)
+LANGUAGE_FOOTER_VERIFIED: deferred to prior sealed footer acceptance (unchanged)
+ACTUAL_DOMAIN_EVENTS_VERIFIED: false (bridge prepare-only; not live producer proof)
+OWNER_ALERTS_ACTIVATED: false
+OUTBOUND_DELIVERY_VERIFIED: false
+NEWSLETTER_SCHEDULE_ACTIVATED: false
+ROBOTS_ACTIVATED: false
+RUNTIME_EVIDENCE: partial (local tests + fail-closed gates; no live send)
+OWNER_VISUAL_QA: false
+OVERALL_COMPLETE: false
+
+------------------------------------------------------------------------------
+PROTECTED PACKAGES REMAINING
+See AIPIFY_AGENT_3_COMMUNICATION_AUTOMATION_CONTROL_CENTER_RUNTIME_ACTIVATION_V7_YES_PACK.text
+Exact SQL SHA256 for Email Studio table/RPC candidates included.
+Owner alerts / bounded send / newsletter schedule / robots tokens unchanged fail-closed.
+
+------------------------------------------------------------------------------
+OWNER CLICK PATHS (safe, no send)
+1) /platform/communications — hub tabs
+2) /platform/communications/email-studio — save draft; note session_only vs Core + blocker
+3) GET /api/platform/communications/email-studio?diagnose=1 — persistence diagnosis
+4) /platform/control-center?tab=activity — event wiring + matrix in bundle
+5) /platform/language-center — locales (no duplicate translation registry)
+
+------------------------------------------------------------------------------
+HANDOFFS
+A1 — verified product/commission/payment facts for templates
+A2 — Core writer apply, worker/alert activation, auth MFA (no A3 changes)
+A4 — CMS publish outcomes already mapped in domain automation handlers
+A5 — booking/rental/Connect event producers remain peer-owned
+
+Aipify works for you.
+END OF RESULT.

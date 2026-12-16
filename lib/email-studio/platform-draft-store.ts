@@ -1,7 +1,8 @@
 /**
- * Platform Email Studio operator draft store.
- * Prefer Core email_studio_template_versions via platform company;
- * fall back to honest session-only store — never fake "saved/published".
+ * Platform Email Studio operator draft store (V7).
+ * Prefer Core email_studio_template_versions via platform company.
+ * Honest session_only until Core relation + platform company exist —
+ * never present session content as persisted or published.
  */
 
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -17,9 +18,17 @@ import { previewEmailStudioDraft } from "./preview";
 import { EMAIL_STUDIO_TEST_SEND_ACTIVATED } from "./types";
 import { SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED } from "@/lib/communication/shared-system-email-events";
 
-export const PLATFORM_EMAIL_STUDIO_DRAFT_STORE_VERSION = "1.0.0" as const;
+export const PLATFORM_EMAIL_STUDIO_DRAFT_STORE_VERSION = "1.1.0" as const;
 
 export type PlatformDraftPersistenceMode = "core" | "session_only";
+
+export type PlatformDraftBlocker =
+  | "none"
+  | "platform_company_unavailable"
+  | "core_relation_missing"
+  | "persistence_closed"
+  | "unknown_template"
+  | "service_role_unavailable";
 
 type SessionEntry = {
   userId: string;
@@ -38,7 +47,7 @@ export async function resolvePlatformEmailStudioOrganizationId(): Promise<{
   organizationId: string;
 } | {
   ok: false;
-  reason: "platform_company_unavailable";
+  reason: "platform_company_unavailable" | "service_role_unavailable";
 }> {
   try {
     const admin = createServiceRoleClient();
@@ -53,8 +62,55 @@ export async function resolvePlatformEmailStudioOrganizationId(): Promise<{
     }
     return { ok: true, organizationId: String(data.id) };
   } catch {
-    return { ok: false, reason: "platform_company_unavailable" };
+    return { ok: false, reason: "service_role_unavailable" };
   }
+}
+
+function mapPersistenceFailure(reason: string): PlatformDraftBlocker {
+  if (reason === "core_unavailable") return "core_relation_missing";
+  if (reason === "persistence_closed") return "persistence_closed";
+  if (reason === "unknown_template") return "unknown_template";
+  return "core_relation_missing";
+}
+
+export async function diagnosePlatformEmailStudioPersistence(): Promise<{
+  platformCompanyResolved: boolean;
+  organizationId: string | null;
+  blocker: PlatformDraftBlocker;
+  durableSavePossible: boolean;
+  publishedClaimForbidden: true;
+}> {
+  const org = await resolvePlatformEmailStudioOrganizationId();
+  if (!org.ok) {
+    return {
+      platformCompanyResolved: false,
+      organizationId: null,
+      blocker: org.reason,
+      durableSavePossible: false,
+      publishedClaimForbidden: true,
+    };
+  }
+  const probe = await getEmailStudioWorkingVersion({
+    organizationId: org.organizationId,
+    templateKey: "__probe_nonexistent__",
+    locale: "en",
+  });
+  if (!probe.ok) {
+    return {
+      platformCompanyResolved: true,
+      organizationId: org.organizationId,
+      blocker: mapPersistenceFailure(probe.reason),
+      durableSavePossible: false,
+      publishedClaimForbidden: true,
+    };
+  }
+  return {
+    platformCompanyResolved: true,
+    organizationId: org.organizationId,
+    blocker: "none",
+    durableSavePossible: true,
+    publishedClaimForbidden: true,
+  };
 }
 
 export async function loadPlatformEmailStudioDraft(input: {
@@ -64,8 +120,10 @@ export async function loadPlatformEmailStudioDraft(input: {
 }): Promise<{
   ok: true;
   mode: PlatformDraftPersistenceMode;
+  blocker: PlatformDraftBlocker;
   draft: EmailStudioDraft | null;
   history: EmailStudioStoredVersion[];
+  published: false;
 }> {
   const org = await resolvePlatformEmailStudioOrganizationId();
   if (org.ok) {
@@ -84,19 +142,32 @@ export async function loadPlatformEmailStudioDraft(input: {
       return {
         ok: true,
         mode: "core",
+        blocker: "none",
         draft: loaded.value ? storedVersionToDraft(loaded.value) : null,
         history: history.ok ? history.value : [],
+        published: false,
       };
     }
+    const blocker = mapPersistenceFailure(loaded.reason);
+    const key = sessionKey(input.userId, input.templateKey, input.locale);
+    return {
+      ok: true,
+      mode: "session_only",
+      blocker,
+      draft: sessionStore.get(key)?.draft ?? null,
+      history: [],
+      published: false,
+    };
   }
 
   const key = sessionKey(input.userId, input.templateKey, input.locale);
-  const row = sessionStore.get(key);
   return {
     ok: true,
     mode: "session_only",
-    draft: row?.draft ?? null,
+    blocker: org.reason,
+    draft: sessionStore.get(key)?.draft ?? null,
     history: [],
+    published: false,
   };
 }
 
@@ -107,15 +178,24 @@ export async function savePlatformEmailStudioDraft(input: {
 }): Promise<{
   ok: true;
   mode: PlatformDraftPersistenceMode;
+  blocker: PlatformDraftBlocker;
   draft: EmailStudioDraft;
   revision: string | null;
+  published: false;
 } | {
   ok: false;
   reason: string;
+  blocker: PlatformDraftBlocker;
   message?: string;
+  published: false;
 }> {
   if (EMAIL_STUDIO_TEST_SEND_ACTIVATED || SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED) {
-    return { ok: false, reason: "send_unexpectedly_armed" };
+    return {
+      ok: false,
+      reason: "send_unexpectedly_armed",
+      blocker: "none",
+      published: false,
+    };
   }
 
   const org = await resolvePlatformEmailStudioOrganizationId();
@@ -130,20 +210,45 @@ export async function savePlatformEmailStudioDraft(input: {
       return {
         ok: true,
         mode: "core",
+        blocker: "none",
         draft: storedVersionToDraft(saved.value),
         revision: saved.value.revision,
+        published: false,
       };
     }
-    // unknown_template / footer / conflict → surface; Core unavailable → session fallback
     if (
       saved.reason !== "core_unavailable" &&
-      saved.reason !== "persistence_closed"
+      saved.reason !== "persistence_closed" &&
+      saved.reason !== "unknown_template"
     ) {
-      // Still allow session fallback for templates outside Sales Partner library.
-      if (saved.reason !== "unknown_template") {
-        return { ok: false, reason: saved.reason, message: saved.message };
-      }
+      return {
+        ok: false,
+        reason: saved.reason,
+        blocker: mapPersistenceFailure(saved.reason),
+        message: saved.message,
+        published: false,
+      };
     }
+    // Fall through to session_only with explicit blocker.
+    const blocker = mapPersistenceFailure(saved.reason);
+    const next: EmailStudioDraft = {
+      ...input.draft,
+      versionStatus: "draft",
+      revision: input.draft.revision ?? `session-${Date.now()}`,
+    };
+    sessionStore.set(sessionKey(input.userId, next.templateKey, next.locale), {
+      userId: input.userId,
+      draft: next,
+      updatedAt: new Date().toISOString(),
+    });
+    return {
+      ok: true,
+      mode: "session_only",
+      blocker,
+      draft: next,
+      revision: next.revision,
+      published: false,
+    };
   }
 
   const next: EmailStudioDraft = {
@@ -159,8 +264,10 @@ export async function savePlatformEmailStudioDraft(input: {
   return {
     ok: true,
     mode: "session_only",
+    blocker: org.reason,
     draft: next,
     revision: next.revision,
+    published: false,
   };
 }
 

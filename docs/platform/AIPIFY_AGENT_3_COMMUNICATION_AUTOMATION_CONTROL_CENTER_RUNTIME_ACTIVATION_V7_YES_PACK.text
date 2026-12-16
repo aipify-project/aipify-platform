@@ -1,0 +1,71 @@
+AIPIFY_AGENT_3_COMMUNICATION_AUTOMATION_CONTROL_CENTER_RUNTIME_ACTIVATION_V7_YES_PACK
+Owner: Aipify Group AS | Agent 3 | 2026-12-16
+Ordinary V7 code merge does NOT grant these tokens. Extend V4/V5/V6 packs; reseal only if bytes/scope change.
+
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+
+------------------------------------------------------------------------------
+1) EMAIL STUDIO DURABLE PERSISTENCE (Core table + RPCs)
+Candidates (already in repo; hashes verified 2026-12-16):
+
+Table:
+  supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.sql
+  SHA256: 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+Rollback:
+  supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.rollback.sql
+  SHA256: fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957
+
+RPCs:
+  supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.sql
+  SHA256: f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+Rollback:
+  supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.rollback.sql
+  SHA256: fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896
+
+Copy-ready tokens (environment-scoped; separate YES each):
+YES EMAIL_STUDIO_PERSISTENCE_V1 STAGING 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+YES EMAIL_STUDIO_CORE_RPCS_V1 STAGING f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+YES EMAIL_STUDIO_PERSISTENCE_V1 PRODUCTION 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+Preconditions: platform company (companies.is_platform=true) already exists — do NOT invent.
+Impact: durable draft/version rows only; published/active still requires separate activate YES.
+Postflight: diagnose?diagnose=1 → durableSavePossible=true; save→reload across sessions.
+Rollback: apply rollback SQL; UI remains honest session_only.
+
+------------------------------------------------------------------------------
+2) OWNER ALERTS / OUTBOUND / SCHEDULE / ROBOTS (unchanged fail-closed)
+
+YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+Scope: Owner ops Presence alerts only (redacted). Confirm recipients/channels/rate caps at approval.
+Rollback: disarm alert dispatch; retain audit.
+
+YES_V5_A3_SHARED_PROVIDER_SEND_BOUNDED:<recipient>
+Rollback: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false.
+
+YES_V5_A3_EMAIL_STUDIO_TEST_SEND:<org>:<templateKey>:<locale>
+Rollback: EMAIL_STUDIO_TEST_SEND_ACTIVATED=false.
+
+YES_V5_A3_NEWSLETTER_SCHEDULE_AUDIENCE_V1
+Scope: Twice-monthly 1st/15th 10:00 Europe/Oslo + audience rules only.
+Rollback: scheduleActivated=false; pause campaign.
+
+YES_V5_A3_MARKETING_CAMPAIGN_BOUNDED_SEND:<campaignId>:<recipient>
+Rollback: MARKETING_CENTER_SEND disarmed; quarantine outbox.
+
+YES_V5_A3_PRIVILEGED_ROBOT_CONTROLS_V1
+Rollback: PRIVILEGED_CONTROL_DESIGNS.enabled remain false.
+
+------------------------------------------------------------------------------
+ROLLBACK / RECOVERY (nondestructive)
+1) Keep send/schedule/inbound/robot flags false.
+2) Do not delete draft versions, campaign drafts, or audit history.
+3) Emergency pause via marketing/newsletter lifecycle → paused/cancelled.
+4) Domain-event intent bridge remains prepare-only (outboundArmed=false).
+
+No DNS/SMTP/Stripe/auth provider changes in this pack.
+No blanket approval. Production and staging sends require separate explicit YES.
+Do not resend sealed SUP-F25839E3.
+
+END OF YES PACK.

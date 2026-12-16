@@ -8,6 +8,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import type { EmailStudioDraft } from "@/lib/email-studio/types";
 import {
+  diagnosePlatformEmailStudioPersistence,
   loadPlatformEmailStudioDraft,
   previewPlatformEmailStudioDraft,
   savePlatformEmailStudioDraft,
@@ -33,12 +34,20 @@ async function requirePlatformAdmin() {
   return { ok: true as const, supabase, user };
 }
 
-/** GET ?templateKey=&locale=&preview=1 */
+/** GET ?diagnose=1 | ?templateKey=&locale=&preview=1 */
 export async function GET(request: Request) {
   const access = await requirePlatformAdmin();
   if (!access.ok) return access.response;
 
   const url = new URL(request.url);
+  if (url.searchParams.get("diagnose") === "1") {
+    const diagnosis = await diagnosePlatformEmailStudioPersistence();
+    return NextResponse.json(
+      { ok: true, ...diagnosis, sendArmed: false, published: false },
+      { headers: NO_STORE },
+    );
+  }
+
   const templateKey = (url.searchParams.get("templateKey") ?? "").trim();
   const locale = (url.searchParams.get("locale") ?? "en").trim();
   const wantPreview = url.searchParams.get("preview") === "1";
@@ -67,6 +76,8 @@ export async function GET(request: Request) {
       {
         ok: true,
         mode: loaded.mode,
+        blocker: loaded.blocker,
+        published: false,
         sendArmed: false,
         preview: {
           ok: preview.ok,
@@ -84,8 +95,10 @@ export async function GET(request: Request) {
     {
       ok: true,
       mode: loaded.mode,
+      blocker: loaded.blocker,
       draft: working,
       history: loaded.history,
+      published: false,
       sendArmed: false,
     },
     { headers: NO_STORE },
@@ -155,6 +168,7 @@ export async function POST(request: Request) {
     {
       ok: true,
       mode: saved.mode,
+      blocker: saved.blocker,
       draft: saved.draft,
       revision: saved.revision,
       sendArmed: false,
