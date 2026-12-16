@@ -2,6 +2,10 @@ import type { UnifiedCatalogProduct } from "@/lib/product-catalog/types";
 import { formatVariantQuotaLabel } from "@/lib/product-catalog/variants";
 import type { CatalogProduct } from "./model";
 import { offerMatchesVariantKey } from "./match-offer-variant";
+import {
+  attachSealedFamilyDisplayMatrix,
+  commerceFamilyForCatalogId,
+} from "./sealed-family-display";
 
 const canonicalProductKeys: Readonly<Record<string, string>> = {
   website_kompis: "kompis_web",
@@ -17,18 +21,22 @@ export function applyApprovedStorePresentation(
   const canonicalKey = Object.hasOwn(canonicalProductKeys, product.id) ? canonicalProductKeys[product.id] : product.id;
   const source = catalog.find((entry) =>
     entry.productKey === canonicalKey && entry.app.source === "core" && entry.app.visibleInStore);
-  if (!source) return product;
+  if (!source) {
+    const family = commerceFamilyForCatalogId(product.id);
+    return family ? attachSealedFamilyDisplayMatrix(product, family) : product;
+  }
 
   const approvedMedia = source.contentSource === "core" && source.heroImagePath
     ? { src: source.heroImagePath, alt: source.title }
     : product.approvedMedia;
 
-  return {
+  const withCoreCopy: CatalogProduct = {
     ...product,
     title: source.contentSource === "core" ? source.title : product.title,
     description: source.contentSource === "core" ? source.description : product.description,
     features: source.contentSource === "core" && source.benefits?.length ? source.benefits : product.features,
     approvedMedia,
+    // Core variants may be sparse — sealed matrix below is display authority for plan rows.
     plans: source.variants.flatMap((variant) => {
       const label = variant.customerLabel.trim();
       // Reject raw technical codes / i18n keys as customer-facing plan names.
@@ -51,4 +59,7 @@ export function applyApprovedStorePresentation(
       }];
     }),
   };
+
+  const family = commerceFamilyForCatalogId(withCoreCopy.id);
+  return family ? attachSealedFamilyDisplayMatrix(withCoreCopy, family) : withCoreCopy;
 }

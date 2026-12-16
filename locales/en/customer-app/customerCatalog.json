@@ -172,6 +172,10 @@
     "extraDomainBenefit4": "Aligned monthly or annual billing",
     "extraDomainBenefit5": "Keeps domains isolated for content and capacity",
     "extraEmployeeBenefit4": "Requires active Kompis Bedrift",
-    "extraEmployeeBenefit5": "Capacity expansion without a full plan upgrade"
+    "extraEmployeeBenefit5": "Capacity expansion without a full plan upgrade",
+    "quotePlan": "Custom",
+    "quotePrice": "On request",
+    "contactUsCta": "Contact us",
+    "salesPartnerBenefit9": "Commission and settlement — clear earnings visibility for qualifying sales"
   }
 }

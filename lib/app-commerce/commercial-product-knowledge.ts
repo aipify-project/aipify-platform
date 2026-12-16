@@ -81,9 +81,21 @@ function plansForFamily(family: CommerceProductFamily): CommercialPlanKnowledge[
   }
 
   const match = (r: StripeLiveOwnerManifestRow): boolean => {
+    // Family packages only — never fold seat/domain add-ons into base plan matrices
+    // (e.g. buddy_business_extra_employee @ 199 must not become Bedrift “Fra”).
     if (family === "sales_partner") return r.manifestKey.startsWith("sales_partner_");
-    if (family === "kompis_web") return r.manifestKey.startsWith("buddy_web_");
-    if (family === "kompis_bedrift") return r.manifestKey.startsWith("buddy_business_");
+    if (family === "kompis_web") {
+      return (
+        r.manifestKey.startsWith("buddy_web_") &&
+        !r.manifestKey.includes("_extra_")
+      );
+    }
+    if (family === "kompis_bedrift") {
+      return (
+        r.manifestKey.startsWith("buddy_business_") &&
+        !r.manifestKey.includes("_extra_")
+      );
+    }
     if (family === "design_pack") return r.manifestKey.startsWith("design_pack");
     return false;
   };

@@ -11,7 +11,6 @@ import {
 import { catalogIntervalLabel, formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
 import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
-import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
 import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
 import { CatalogPurchaseModal } from "./CatalogPurchaseModal";
 import { useId, useState } from "react";
@@ -38,9 +37,24 @@ function resolveOfferForPlan(
       price.interval === interval &&
       price.amount === selectedPrice.amount &&
       price.currency === selectedPrice.currency &&
-      (product.plans?.length ? price.variantKey === plan.id : price.offerId === plan.id),
+      (product.plans?.length ? price.variantKey === plan.id || !price.variantKey : price.offerId === plan.id),
   );
   return eligible.length === 1 ? eligible[0]! : null;
+}
+
+function isQuotePlan(plan: CatalogDisplayPlan): boolean {
+  return plan.id.endsWith("_quote") || plan.prices.length === 0;
+}
+
+/** Side-by-side at 1560px: N equal columns when N ≤ 7; wrap only below xl. */
+function planGridClass(planCount: number): string {
+  if (planCount <= 1) return "grid gap-3 grid-cols-1";
+  if (planCount === 2) return "grid gap-3 sm:grid-cols-2";
+  if (planCount === 3) return "grid gap-3 sm:grid-cols-2 xl:grid-cols-3";
+  if (planCount === 4) return "grid gap-3 sm:grid-cols-2 xl:grid-cols-4";
+  if (planCount === 5) return "grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5";
+  if (planCount === 6) return "grid gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6";
+  return "grid gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-7";
 }
 
 export function ProductStorePlans({ product, title, description, labels, locale, initialInterval: _storeInterval }: Props) {
@@ -48,7 +62,11 @@ export function ProductStorePlans({ product, title, description, labels, locale,
   const radioName = useId();
   const plans: CatalogDisplayPlan[] = sortPlansByPriceAscending(
     product.plans?.length
-      ? product.plans
+      ? product.plans.map((plan) =>
+          plan.id.endsWith("_quote") || (plan.prices.length === 0 && plan.label === "Custom")
+            ? { ...plan, label: labels.quotePlan }
+            : plan,
+        )
       : product.prices.map((price, index) => ({
           id: price.offerId ?? `price-${index}`,
           label: catalogIntervalLabel(price.interval, labels),
@@ -58,7 +76,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
           prices: [{ ...price, tax: price.tax ?? "unknown" }],
         })),
   );
-  const popularId = resolvePopularPlanId(plans);
+  const popularId = resolvePopularPlanId(plans.filter((p) => !isQuotePlan(p)));
   const [selectedId, setSelectedId] = useState<string | null>(popularId);
   const [purchaseInterval, setPurchaseInterval] = useState<CatalogInterval | null>(null);
   const selected = plans.find((plan) => plan.id === selectedId) ?? null;
@@ -67,15 +85,17 @@ export function ProductStorePlans({ product, title, description, labels, locale,
     selectedPlanId: selected?.id ?? null,
   });
 
-  if (product.lifetime) return <p className="text-sm">{labels.stateLifetime}</p>;
+  // Lifetime: still show public comparison; never offer purchase / never convert.
+  const blockPurchase = product.lifetime || ownership.lifetime;
   if (!plans.length) return <p className="text-sm" role="status">{labels.priceUnavailable}</p>;
 
   const number = new Intl.NumberFormat(locale);
   const capacity = product.capacity;
-  const oneTimeOnly = plans.every((plan) => plan.prices.every((p) => p.interval === "one_time"));
+  const oneTimeOnly = plans.every((plan) => plan.prices.length > 0 && plan.prices.every((p) => p.interval === "one_time"));
+  const selectedIsQuote = selected ? isQuotePlan(selected) : false;
 
   const startPurchase = (interval: CatalogInterval) => {
-    if (!selected) return;
+    if (!selected || blockPurchase || selectedIsQuote) return;
     const offer = resolveOfferForPlan(product, selected, interval);
     if (!offer) return;
     if (!ownership.mayOfferPurchase || ownership.isCurrentPlan) return;
@@ -83,14 +103,25 @@ export function ProductStorePlans({ product, title, description, labels, locale,
   };
 
   const purchaseOffer =
-    selected && purchaseInterval ? resolveOfferForPlan(product, selected, purchaseInterval) : null;
+    selected && purchaseInterval && !blockPurchase
+      ? resolveOfferForPlan(product, selected, purchaseInterval)
+      : null;
   const canBuySelected =
     Boolean(selected) &&
+    !blockPurchase &&
+    !selectedIsQuote &&
     ownership.mayOfferPurchase &&
     !ownership.isCurrentPlan;
+  const yearOfferReady = selected && !selectedIsQuote ? Boolean(resolveOfferForPlan(product, selected, "year")) : false;
+  const monthOfferReady = selected && !selectedIsQuote ? Boolean(resolveOfferForPlan(product, selected, "month")) : false;
+  const oneTimeOfferReady =
+    selected && !selectedIsQuote ? Boolean(resolveOfferForPlan(product, selected, "one_time")) : false;
 
   return (
     <div className="space-y-4" data-product-store-plans>
+      {product.lifetime ? (
+        <p className="text-sm font-medium text-emerald-900">{labels.stateLifetime}</p>
+      ) : null}
       {capacity ? (
         <p className="text-sm text-[var(--app-text-muted)]">
           {labels.capacityUsed.replace("{used}", number.format(capacity.used)).replace("{total}", number.format(capacity.total))}
@@ -98,8 +129,9 @@ export function ProductStorePlans({ product, title, description, labels, locale,
       ) : null}
       <fieldset className="min-w-0 space-y-3">
         <legend className="text-lg font-semibold">{labels.selectPlan}</legend>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className={planGridClass(plans.length)}>
           {plans.map((plan) => {
+            const quote = isQuotePlan(plan);
             const monthPrice = plan.prices.find((p) => p.interval === "month");
             const yearPrice = plan.prices.find((p) => p.interval === "year");
             const oneTimePrice = plan.prices.find((p) => p.interval === "one_time");
@@ -130,19 +162,19 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                   checked={picked}
                   onChange={() => setSelectedId(plan.id)}
                 />
-                <span className="flex w-full items-center justify-between gap-2 bg-[color:var(--app-primary)] px-4 py-3 text-white">
-                  <span className="break-words text-base font-semibold">{plan.label}</span>
+                <span className="flex w-full items-center justify-between gap-2 bg-[color:var(--app-primary)] px-3 py-2.5 text-white xl:px-4 xl:py-3">
+                  <span className="break-words text-sm font-semibold xl:text-base">{plan.label}</span>
                   {isPopular ? (
                     <span className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold">
                       {labels.featuredPlan}
                     </span>
                   ) : null}
                 </span>
-                <span className="flex w-full flex-col gap-2 px-4 pb-4 pt-1">
+                <span className="flex w-full flex-col gap-1.5 px-3 pb-3 pt-1 xl:gap-2 xl:px-4 xl:pb-4">
                   {product.currentPlanId === plan.id ? (
                     <span className="text-xs font-semibold text-emerald-900">{labels.currentPlan}</span>
                   ) : null}
-                  {plan.quota ? <span className="text-lg font-semibold tabular-nums">{plan.quota}</span> : null}
+                  {plan.quota ? <span className="text-base font-semibold tabular-nums xl:text-lg">{plan.quota}</span> : null}
                   {plan.quota && plan.quotaKind === "lifetime_total" ? (
                     <span className="text-sm">{labels.quotaTotal}</span>
                   ) : null}
@@ -150,31 +182,34 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                   (plan.quotaKind === "monthly_renewing" || plan.annualRenewsQuotaMonthly) ? (
                     <span className="text-sm">{labels.quotaMonthly}</span>
                   ) : null}
-                  {monthPrice ? (
-                    <span className="block break-words text-xl font-semibold tabular-nums">
+                  {quote ? (
+                    <span className="block break-words text-lg font-semibold">{labels.quotePrice}</span>
+                  ) : null}
+                  {!quote && monthPrice ? (
+                    <span className="block break-words text-lg font-semibold tabular-nums xl:text-xl">
                       {formatCatalogPrice(monthPrice.amount, monthPrice.currency, locale)}
                       <span className="ml-1 text-sm font-medium text-[var(--app-text-muted)]">
                         {labels.perMonth}
                       </span>
                     </span>
                   ) : null}
-                  {yearPrice ? (
-                    <span className="block break-words text-base font-semibold tabular-nums text-[var(--app-text)]">
+                  {!quote && yearPrice ? (
+                    <span className="block break-words text-sm font-semibold tabular-nums text-[var(--app-text)] xl:text-base">
                       {formatCatalogPrice(yearPrice.amount, yearPrice.currency, locale)}
                       <span className="ml-1 text-sm font-medium text-[var(--app-text-muted)]">
                         {labels.perYear}
                       </span>
                     </span>
                   ) : null}
-                  {oneTimePrice && !monthPrice && !yearPrice ? (
-                    <span className="block break-words text-xl font-semibold tabular-nums">
+                  {!quote && oneTimePrice && !monthPrice && !yearPrice ? (
+                    <span className="block break-words text-lg font-semibold tabular-nums xl:text-xl">
                       {formatCatalogPrice(oneTimePrice.amount, oneTimePrice.currency, locale)}
                       <span className="ml-1 text-sm font-medium text-[var(--app-text-muted)]">
                         {labels.oneTime}
                       </span>
                     </span>
                   ) : null}
-                  {!monthPrice && !yearPrice && !oneTimePrice ? (
+                  {!quote && !monthPrice && !yearPrice && !oneTimePrice ? (
                     <span className="text-sm text-[var(--app-text-muted)]">{labels.priceUnavailable}</span>
                   ) : null}
                   {savingsText ? (
@@ -187,49 +222,62 @@ export function ProductStorePlans({ product, title, description, labels, locale,
         </div>
       </fieldset>
 
-      {selected && (ownership.lifetime || ownership.isCurrentPlan) ? (
+      {selected && (blockPurchase || ownership.isCurrentPlan) ? (
         <p className="text-sm text-emerald-900" aria-live="polite">
           {labels.alreadyOwned}
         </p>
-      ) : selected && canBuySelected ? (
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap" data-product-order-ctas>
-          {oneTimeOnly ? (
-            <button
-              type="button"
-              onClick={() => startPurchase("one_time")}
-              disabled={!resolveOfferForPlan(product, selected, "one_time")}
-              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
-            >
-              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
-              {labels.startPurchase}
-            </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                onClick={() => startPurchase("year")}
-                disabled={!resolveOfferForPlan(product, selected, "year")}
-                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
-              >
-                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
-                {labels.orderNowYear}
-              </button>
-              <button
-                type="button"
-                onClick={() => startPurchase("month")}
-                disabled={!resolveOfferForPlan(product, selected, "month")}
-                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-[var(--app-primary)] bg-transparent px-4 font-semibold text-[var(--app-primary)] disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
-              >
-                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
-                {labels.orderNowMonth}
-              </button>
-            </>
-          )}
+      ) : selected && selectedIsQuote ? (
+        <div className="flex flex-col gap-2 sm:flex-row" data-product-order-ctas>
+          <a
+            href="/app/support"
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white ${AppPremiumShell.focusRing}`}
+          >
+            <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+            {labels.contactUsCta}
+          </a>
         </div>
       ) : selected ? (
-        <p className="text-sm text-[var(--app-text-muted)]" aria-live="polite">
-          {labels.purchaseClosed}
-        </p>
+        <div className="space-y-2" data-product-order-ctas>
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            {oneTimeOnly ? (
+              <button
+                type="button"
+                onClick={() => startPurchase("one_time")}
+                disabled={!canBuySelected || !oneTimeOfferReady}
+                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+              >
+                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                {labels.startPurchase}
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => startPurchase("year")}
+                  disabled={!canBuySelected || !yearOfferReady}
+                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                >
+                  <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                  {labels.orderNowYear}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => startPurchase("month")}
+                  disabled={!canBuySelected || !monthOfferReady}
+                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-[var(--app-primary)] bg-transparent px-4 font-semibold text-[var(--app-primary)] disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                >
+                  <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                  {labels.orderNowMonth}
+                </button>
+              </>
+            )}
+          </div>
+          {!canBuySelected ? (
+            <p className="text-sm text-[var(--app-text-muted)]" aria-live="polite">
+              {labels.purchaseClosed}
+            </p>
+          ) : null}
+        </div>
       ) : null}
 
       {purchaseOffer && purchaseInterval && canBuySelected ? (

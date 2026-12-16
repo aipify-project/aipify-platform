@@ -1,18 +1,24 @@
 /**
  * Display-only catalog prices from sealed LIVE owner manifests.
- * Never invents amounts. Never attaches offerId (no purchase from this path).
+ * Never invents amounts. Purchase offerId is overlaid only when Core already published a matching price.
  */
 
 import {
   formatManifestNokMajor,
   getCommercialProductKnowledge,
+  type CommercialPlanKnowledge,
   type CommercialProductKnowledge,
 } from "@/lib/app-commerce/commercial-product-knowledge";
 import {
   getCommerceActivationRow,
   type CommerceProductFamily,
 } from "@/lib/app-commerce/commerce-product-activation-policy";
-import type { CatalogPrice, CatalogProductState } from "./catalog-types";
+import type {
+  CatalogDisplayPlan,
+  CatalogPrice,
+  CatalogProduct,
+  CatalogProductState,
+} from "./catalog-types";
 
 const SEALED_INFO_FAMILIES = [
   "kompis_web",
@@ -122,4 +128,127 @@ export function formatSealedFromPrice(
   const major = sealedFromMonthlyMajor(family);
   if (major == null) return null;
   return formatManifestNokMajor(Math.round(major * 100), locale);
+}
+
+function tierIdFromManifestKey(manifestKey: string): string {
+  return manifestKey.replace(/_month$|_year$|_one_time$/, "");
+}
+
+function shortPlanLabel(plan: CommercialPlanKnowledge): string {
+  const fromDisplay = plan.displayProduct
+    .replace(/^Sales Partner\s+/i, "")
+    .replace(/^Buddy (Web|Business)\s+/i, "")
+    .replace(/^Aipify (Booking|Rental)\s+/i, "")
+    .replace(/^Design Pack\s*/i, "Design Pack")
+    .trim();
+  return fromDisplay || plan.capacityLabel;
+}
+
+function familiesWithQuoteTier(
+  family: CommerceProductFamily,
+): boolean {
+  return (
+    family === "sales_partner" ||
+    family === "aipify_booking" ||
+    family === "aipify_rental"
+  );
+}
+
+/**
+ * Authoritative sealed plan matrix for store display.
+ * Always replaces incomplete/wrong Core price lists for known families.
+ * Preserves Core offerId/variantKey when amount+interval+currency match.
+ * Adds a display-only quote tier for SP / Booking / Rental (no invented amount).
+ */
+export function attachSealedFamilyDisplayMatrix(
+  product: CatalogProduct,
+  family: CommerceProductFamily,
+): CatalogProduct {
+  const knowledge = getCommercialProductKnowledge(family);
+  if (knowledge.plans.length === 0) return product;
+
+  const coreByKey = new Map<string, CatalogPrice>();
+  for (const price of product.prices) {
+    const key = `${price.interval}:${price.currency}:${price.amount}`;
+    const existing = coreByKey.get(key);
+    if (!existing || (price.offerId && !existing.offerId)) {
+      coreByKey.set(key, price);
+    }
+  }
+
+  const byTier = new Map<
+    string,
+    { label: string; quota: string; prices: CatalogPrice[] }
+  >();
+  for (const plan of knowledge.plans) {
+    if (!Number.isFinite(plan.unitAmountMinor) || plan.unitAmountMinor <= 0) continue;
+    const amount = plan.unitAmountMinor / 100;
+    const tierId = tierIdFromManifestKey(plan.manifestKey);
+    const core = coreByKey.get(`${plan.interval}:${plan.currency}:${amount}`);
+    const price: CatalogPrice = {
+      amount,
+      currency: plan.currency,
+      interval: plan.interval,
+      tax: "exclusive",
+      ...(core?.offerId ? { offerId: core.offerId } : {}),
+      ...(core?.variantKey ? { variantKey: core.variantKey } : {}),
+    };
+    const group = byTier.get(tierId) ?? {
+      label: shortPlanLabel(plan),
+      quota: plan.capacityLabel,
+      prices: [],
+    };
+    group.prices.push(price);
+    byTier.set(tierId, group);
+  }
+
+  const plans: CatalogDisplayPlan[] = [];
+  const flatPrices: CatalogPrice[] = [];
+  for (const [id, group] of byTier) {
+    group.prices.sort((a, b) => {
+      const order = { month: 0, year: 1, one_time: 2 } as const;
+      return order[a.interval] - order[b.interval];
+    });
+    flatPrices.push(...group.prices);
+    plans.push({
+      id,
+      label: group.label,
+      quota: group.quota,
+      quotaKind: "unit_count",
+      annualRenewsQuotaMonthly: false,
+      prices: group.prices.map(({ amount, currency, interval, tax }) => ({
+        amount,
+        currency,
+        interval,
+        tax: tax ?? "exclusive",
+      })),
+    });
+  }
+  plans.sort((a, b) => {
+    const am = a.prices.find((p) => p.interval === "month")?.amount ?? Number.POSITIVE_INFINITY;
+    const bm = b.prices.find((p) => p.interval === "month")?.amount ?? Number.POSITIVE_INFINITY;
+    return am - bm;
+  });
+
+  if (familiesWithQuoteTier(family)) {
+    plans.push({
+      id: `${family}_quote`,
+      label: "Custom",
+      quota: null,
+      quotaKind: "none",
+      annualRenewsQuotaMonthly: false,
+      prices: [],
+    });
+  }
+
+  if (flatPrices.length === 0 && plans.length === 0) return product;
+
+  const hasPurchasableOffer = flatPrices.some((p) => Boolean(p.offerId));
+  return {
+    ...product,
+    prices: flatPrices.length > 0 ? flatPrices : product.prices,
+    plans: plans.length > 0 ? plans : product.plans,
+    // Keep fail-closed: sealed matrix never invents checkoutEnabled.
+    checkoutEnabled: product.checkoutEnabled && hasPurchasableOffer,
+  };
 }

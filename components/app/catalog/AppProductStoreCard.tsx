@@ -13,7 +13,6 @@ import { AIPIFY_PRODUCT_ICONS, resolveAipifyProductIcon } from "@/lib/design/ico
 
 const actionClass = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold ${AppPremiumShell.focusRing}`;
 const primaryClass = `${actionClass} bg-[var(--app-primary)] text-white hover:opacity-95`;
-const secondaryClass = `${actionClass} border border-[var(--app-border)] bg-[var(--app-card)] text-[var(--app-text)] hover:bg-[var(--app-soft-surface)]`;
 
 type Props = {
   product: CatalogProduct;
@@ -24,6 +23,7 @@ type Props = {
   locale: string;
   interval: CatalogInterval | null;
   detailsHref: string;
+  /** Kept for call-site compatibility; sales cards use one primary CTA only. */
   pricingHref: string;
 };
 
@@ -31,23 +31,24 @@ type Props = {
  * Premium Enterprise APP Product Store card.
  * Shared commercial-v2 family — one primary CTA to sales detail.
  * Fail-closed purchase; display prices stay visible when checkout is closed.
+ * Owned management lives in Mine produkter / module nav — not duplicate card CTAs.
  */
 export function AppProductStoreCard({
   product, title, description, benefits, labels, locale, interval, detailsHref, pricingHref,
 }: Props) {
+  void pricingHref;
   const icon = resolveAipifyProductIcon(resolveAppStoreProductIconId(product));
   const preferredInterval = interval ?? "month";
   const priceOptions = product.prices.filter((price) => price.interval === preferredInterval);
   const pool = priceOptions.length > 0 ? priceOptions : product.prices;
   const sorted = [...pool].sort((a, b) => a.amount - b.amount);
   const displayedPrice = sorted[0] ?? null;
-  const multiPrice = sorted.length > 1;
+  const multiPrice = sorted.length > 1 || Boolean(product.plans && product.plans.length > 1);
   const priceText = displayedPrice
     ? formatCatalogPrice(displayedPrice.amount, displayedPrice.currency, locale)
     : null;
   const lifetime = product.state === "active" && product.lifetime;
   const showPlans = product.prices.length > 1 || Boolean(product.plans?.length);
-  const ownedManageHref = product.openHref;
 
   return (
     <article
@@ -107,23 +108,11 @@ export function AppProductStoreCard({
               {showPlans ? labels.pricingHeading : labels.priceUnavailable}
             </p>
           )}
-          {/* One primary CTA → shared sales detail (no duplicate Productinfo). */}
+          {/* One primary CTA → shared sales detail (no duplicate Productinfo / Administrer / Pris). */}
           <Link href={detailsHref} className={primaryClass}>
             <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
             {labels.selectPlan}
           </Link>
-          {ownedManageHref ? (
-            <Link href={ownedManageHref} className={secondaryClass}>
-              <AipifyIcon icon={AIPIFY_APP_ICONS["action.manage"]} size={16} />
-              {labels.manageProduct}
-            </Link>
-          ) : null}
-          {ownedManageHref && showPlans && !lifetime ? (
-            <Link href={pricingHref} className={secondaryClass}>
-              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.upgrade"]} size={16} />
-              {labels.pricingHeading}
-            </Link>
-          ) : null}
         </div>
       </div>
     </article>

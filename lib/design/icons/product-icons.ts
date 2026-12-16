@@ -14,6 +14,7 @@ import {
   Palette,
   Repeat,
   ShoppingBag,
+  ShoppingCart,
   UserPlus,
 } from "lucide-react";
 import type { AipifyIconDefinition } from "./types";
@@ -32,6 +33,7 @@ export const AIPIFY_PRODUCT_ICONS = {
   "product.extra_employee": { glyph: "user-plus", component: UserPlus },
   "product.generic": { glyph: "package", component: Package },
   "product.store": { glyph: "shopping-bag", component: ShoppingBag },
+  "product.cart": { glyph: "shopping-cart", component: ShoppingCart },
   "product.modules": { glyph: "blocks", component: Blocks },
   "product.upgrade": { glyph: "arrow-up-circle", component: ArrowUpCircle },
   "product.subscription": { glyph: "repeat", component: Repeat },

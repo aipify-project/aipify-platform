@@ -172,6 +172,10 @@
     "extraDomainBenefit4": "Dopasowane rozliczenie miesięczne lub roczne",
     "extraDomainBenefit5": "Utrzymuje domeny izolowane pod względem treści i pojemności",
     "extraEmployeeBenefit4": "Wymaga aktywnego Kompis Bedrift",
-    "extraEmployeeBenefit5": "Rozszerzenie pojemności bez pełnej aktualizacji planu"
+    "extraEmployeeBenefit5": "Rozszerzenie pojemności bez pełnej aktualizacji planu",
+    "quotePlan": "Niestandardowy",
+    "quotePrice": "Do uzgodnienia",
+    "contactUsCta": "Skontaktuj się",
+    "salesPartnerBenefit9": "Prowizja i rozliczenia — przejrzysty wgląd w kwalifikowane zarobki"
   }
 }
