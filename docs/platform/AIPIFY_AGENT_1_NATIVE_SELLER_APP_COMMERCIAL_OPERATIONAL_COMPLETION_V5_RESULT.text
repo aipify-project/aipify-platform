@@ -56,7 +56,10 @@ FOLLOW-UP (this push)
 CONSOLIDATED CONDITIONAL YES PACK
 ========================================================================
   Path: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_STAGES_CONDITIONAL_YES_PACK_V5.text
+  Pack SHA-256: 73280bbb89df40318691cd05ad39d4b2add9cf9a5822beea1ec16c0515b06569
   Contract: lib/app-commerce/commercial-activation-stages-v5.ts
+  Contract SHA-256: 7ebc70f18f9c38dd5a2998073e335671cb54a6c8e9171d10858d5c3ca60c02c3
+  Commit: (set after push)
 
   Order:
     1 Demo ordinary org

@@ -7,7 +7,8 @@ FEATURE_OWNER: PLATFORM (checkout/org) · CUSTOMER APP (Demo registration / sell
 REPO: aipify-project/aipify-platform
 CODE_CONTRACT: lib/app-commerce/commercial-activation-stages-v5.ts
   SHA-256: 7ebc70f18f9c38dd5a2998073e335671cb54a6c8e9171d10858d5c3ca60c02c3
-THIS_PACK_SHA256: e25e2117e20f4bca7f62531351f56ecfb488c04915df798aebee78e19000a9a8
+THIS_PACK: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_STAGES_CONDITIONAL_YES_PACK_V5.text
+  Exact SHA-256 of this file is recorded in V5 RESULT after push (avoid self-hash drift).
 
 ========================================================================
 DO NOT REPEAT (ALREADY DONE)
