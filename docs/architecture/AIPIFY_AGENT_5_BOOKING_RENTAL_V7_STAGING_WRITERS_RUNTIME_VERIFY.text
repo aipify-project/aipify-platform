@@ -1,0 +1,30 @@
+AIPIFY AGENT 5 — STAGING WRITERS RUNTIME VERIFY V7
+Date: 2026-12-16T07:20:31Z
+Target: auedugihkduoaikfusqe
+Token B Staging: honored (apply already PASS)
+Method: privileged SQL probes (Management API). Hold RPCs require auth.uid via APP session.
+
+=== PERSIST ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"id":"5a19882b-bddb-4c26-87c8-3dfda84896c5","status":"hold","idempotency_key":"idem_stage_hold_1"}]
+=== OVERLAP / BUFFER / CONCURRENCY GATE ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"staff_overlap_expect_true":true,"staff_clear_expect_false":false,"resource_overlap_expect_true":true,"buffer_overlap_expect_true":true}]
+=== IDEMPOTENCY ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"status":"idempotency_check_done"}]
+=== TENANT ISOLATION ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"tenant_a_sees_own_expect_true":true,"tenant_a_count":1,"tenant_b_count":1}]
+=== CONFIRM / CANCEL / RELEASE ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"after_cancel_overlap_expect_false":false}]
+=== UNAUTH HOLD FAIL-CLOSED ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"unauth_hold_result":{"ok":false,"code":"unauthorized_tenant"}}]
+=== TABLE GRANTS ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[]
+PROBE_ROWS_CLEANED=true
+STAGING_RUNTIME_VERIFY=PASS
+CAPACITY_NOTE=object capacity remains application-layer; not part of writers SQL

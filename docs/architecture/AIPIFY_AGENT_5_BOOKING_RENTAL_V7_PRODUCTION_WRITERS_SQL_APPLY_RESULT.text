@@ -1,0 +1,38 @@
+AIPIFY AGENT 5 — BOOKING V2 DURABLE WRITERS SQL PRODUCTION APPLY RESULT V7
+Date: 2026-12-16T07:20:45Z
+Agent: 5
+Token honored: YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
+Prerequisite: Staging writers apply PASS + Staging runtime VERIFY PASS; sealed SHA unchanged
+Target: qbcqoixhrvhnuwphefvw (Production Core ONLY)
+EXECUTED=true
+PRODUCTION_WRITERS_SQL_APPLY=PASS
+CHECKOUT_OPEN=false
+CUSTOMER_DATA_PRESERVED=true
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACT
+════════════════════════════════════════════════════════════════════════
+
+Forward Path: supabase/migrations/candidates/20261216120000_booking_v2_durable_runtime_writers_v7.sql
+SHA256: 7d6798ecdf00872bc19dac349aa7b23200c23dcfff05bd1fdc8cbfd776d989c6
+Rollback SHA256: 2374bb9a4958187f967005c11c62072a543bf44abb48ff8a9e022571ab25079c (not run)
+Verify SHA256: 6845350aa9bdf7134e9c296b0184d394544252d0f311846d3d9da364c548a22c
+
+════════════════════════════════════════════════════════════════════════
+VERIFY
+════════════════════════════════════════════════════════════════════════
+
+1) Writers present:
+   hold/confirm/cancel/list — anon_exec=false, auth_exec=true
+   resource_overlap_exists — anon_exec=false, auth_exec=false
+2) Table grants PUBLIC/anon/authenticated: []
+3) booking_v2_reservations present; row_count=0; apt610_table_count=4 preserved
+4) idempotency_uq + range_chk present
+
+════════════════════════════════════════════════════════════════════════
+NOT INCLUDED
+════════════════════════════════════════════════════════════════════════
+
+Checkout · Stripe · entitlement grants · robots · customer mutations
+
+END.

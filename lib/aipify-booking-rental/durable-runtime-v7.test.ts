@@ -13,6 +13,7 @@ import {
   BOOKING_STRIPE_LIVE_REGISTRY,
   RENTAL_STRIPE_LIVE_REGISTRY,
 } from "./index";
+// V7_SQL_ARTIFACTS.stagingOverlapApplied set after Staging Token A
 import { BOOKING_DURABLE_SAFETY_VERIFIED } from "@/lib/appointment-booking-engine/v2/types";
 
 function sha256File(relPath: string): string {
@@ -20,12 +21,14 @@ function sha256File(relPath: string): string {
 }
 
 describe("V7 durable runtime activation gates", () => {
-  it("keeps checkout closed and writers unapplied until YES", () => {
+  it("keeps checkout closed after writers applied on Staging+Production", () => {
     assert.equal(CHECKOUT_OPEN_FOR_BOOKING_RENTAL, false);
     assert.equal(BOOKING_DURABLE_SAFETY_VERIFIED, true);
-    assert.equal(BOOKING_V2_DURABLE_WRITERS_APPLIED, false);
-    assert.equal(bookingWritersReady(), false);
+    assert.equal(BOOKING_V2_DURABLE_WRITERS_APPLIED, true);
+    assert.equal(bookingWritersReady(), true);
     assert.equal(V7_SQL_ARTIFACTS.stagingOverlapApplied, true);
+    assert.equal(V7_SQL_ARTIFACTS.stagingWritersApplied, true);
+    assert.equal(V7_SQL_ARTIFACTS.productionWritersApplied, true);
     assert.equal(V7_DURABLE_RUNTIME_CONTRACT.noFixtureAsLive, true);
   });
 
@@ -36,7 +39,7 @@ describe("V7 durable runtime activation gates", () => {
     assert.equal(handoff.stripe.total, 24);
     assert.equal(handoff.bookingCanProgressBeforeRental, true);
     assert.equal(handoff.checkoutOpen, false);
-    assert.ok(handoff.families.booking.blockers.includes("v7_writer_rpcs_not_applied"));
+    assert.ok(!handoff.families.booking.blockers.includes("v7_writer_rpcs_not_applied"));
     assert.ok(handoff.families.rental.blockers.includes("rental_durable_schema_missing"));
   });
 
@@ -47,6 +50,9 @@ describe("V7 durable runtime activation gates", () => {
     assert.equal(center.available, false);
     assert.equal(center.stats.activeReservations, 0);
     assert.equal(center.stats.assets, 0);
+    assert.equal(center.stats.returnDue, 0);
+    assert.equal(center.stats.maintenance, 0);
+    assert.ok(Array.isArray(center.policies));
     assert.ok(center.blockers.includes("rental_durable_schema_missing"));
   });
 

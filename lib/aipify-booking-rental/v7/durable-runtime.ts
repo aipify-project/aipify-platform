@@ -5,8 +5,11 @@
 import { BOOKING_DURABLE_SAFETY_VERIFIED } from "@/lib/appointment-booking-engine/v2/types";
 import { CHECKOUT_OPEN_FOR_BOOKING_RENTAL } from "../v5/commercial-activation";
 
-/** False until V7 writer RPCs applied + verified (separate YES). */
-export const BOOKING_V2_DURABLE_WRITERS_APPLIED = false as const;
+/**
+ * True after Staging+Production writer RPCs applied under V7 Token B sequence.
+ * Checkout/entitlements remain closed.
+ */
+export const BOOKING_V2_DURABLE_WRITERS_APPLIED = true as const;
 
 /** Rental-specific durable inventory/fulfillment schema — not booking_v2 alone. */
 export const RENTAL_DURABLE_SCHEMA_APPLIED = false as const;
@@ -40,6 +43,10 @@ export const V7_SQL_ARTIFACTS = {
   productionOverlapApplied: BOOKING_DURABLE_SAFETY_VERIFIED,
   /** Flipped after Staging Token A apply+verify 2026-12-16. */
   stagingOverlapApplied: true,
+  /** Flipped after Staging Token B writers apply+runtime verify 2026-12-16. */
+  stagingWritersApplied: true,
+  /** Flipped after Production Token B writers apply+verify 2026-12-16. */
+  productionWritersApplied: true,
 } as const;
 
 export type EvidenceSource =
