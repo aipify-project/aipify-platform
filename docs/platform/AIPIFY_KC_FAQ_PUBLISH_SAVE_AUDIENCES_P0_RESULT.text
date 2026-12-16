@@ -1,0 +1,33 @@
+AIPIFY KC — FAQ/Article individual publish Save audiences (#949)
+Date: 2026-12-16 | Agent 2
+
+════════════════════════════════════════════════════════════════════════
+CONFLICT RESOLUTION
+════════════════════════════════════════════════════════════════════════
+Stale branch agent/knowledge-publication-retrieval-p0-20261207 rebased onto
+origin/main (c4715ea53 / #1005).
+
+Preserved (main — newer approved):
+  - lib/platform-knowledge-evolution/publish-readiness.ts
+  - api-client-error codes: classification_pending | not_approved |
+    empty_audiences | missing_visibility_purpose | merchant_program_scope_required
+  - actions/route.ts buildClassificationConfirmPayload before publish_article
+  - Panel publish passes audiences + DEFAULT_PUBLISH_VISIBILITY_PURPOSES
+
+Not reintroduced (superseded #949):
+  - admin/publish-readiness.ts dual module
+  - publish_* client error code aliases
+  - parallel errorMessage publishBlockerMessage mapping
+
+Remaining delta shipped:
+  1) Audience picker enabled for existing articles when persistence ON
+  2) Existing-record Save persists audiences + visibility purposes via
+     update_article_audiences after update_article_metadata
+
+Frozen Website Kompis public chain: untouched
+Auth policy: email OTP SUPER/PLATFORM — untouched
+
+TARGETED CHECKS
+  npx tsx --test lib/platform-knowledge-evolution/publish-readiness.test.ts
+
+END
