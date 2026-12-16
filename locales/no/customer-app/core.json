@@ -7361,6 +7361,8 @@
       "websitePreviewStatusRead": "Hent forhåndsvisningsstatus",
       "websitePageRead": "Hent et sideutkast",
       "websiteNavigationRead": "Hent navigasjonsutkast",
+      "websitePageDraftCreate": "Opprett utkast til nettside",
+      "websiteIntelligentStudioBuild": "Bygg redigerbare Page Studio-utkast fra beskrivelsen din",
       "websitePublishApprovedDraft": "Publiser godkjent utkast",
       "websitePublishRollback": "Tilbakestill til en tidligere versjon",
       "customerProfileRead": "Hent organisasjonsprofil",
@@ -7376,6 +7378,7 @@
     },
     "plans": {
       "planWebsiteOverview": "Nettstedsoversikt",
+      "planWebsiteIntelligentStudioBuild": "Bygg nettsted med Intelligent Page Studio",
       "planKnowledgeSearch": "Søk i autorisert kunnskap",
       "planCreateSupportCase": "Opprett supportsak"
     },

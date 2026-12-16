@@ -1,0 +1,51 @@
+AIPIFY AGENT 4 — PAGE STUDIO / CMS STAGING TENANT SETUP PACK V6
+Date: 2026-12-16
+Purpose: Unblock RUNTIME_EVIDENCE for Intelligent Page Studio + CMS publish/rollback
+Status: REQUEST — A1 commercial + A2 identity + A5 domain/site; A4 consumes
+
+════════════════════════════════════════════════════════════════════════
+ENVIRONMENT
+════════════════════════════════════════════════════════════════════════
+
+Prefer: isolated non-production Staging Core / Preview APP (not Production customer data)
+Forbidden: UnoNight / any live customer content mutation / DNS / public-chain edits
+demo@aipify.ai mailbox alone is NOT an org, entitlement, or authorization
+
+════════════════════════════════════════════════════════════════════════
+MINIMUM ACCOUNT
+════════════════════════════════════════════════════════════════════════
+
+1. Ordinary APP user (email OTP OK) — owner or admin role
+2. Isolated organization (new or known staging tenant), separate from UnoNight
+3. Product entitlement: kompis_web (or website_kompis) active — A1 grant/test license
+   Optional for Design Pack themes: design_pack one-time (no Stripe charge if test grant)
+   Optional for recruitment: sales_partner_commercial
+   Optional for booking blocks: aipify_booking / rental (A5 readiness separate)
+4. Website/site record resolvable for CMS candidate path (A5 install/domain if publish test)
+5. Expiry + cleanup plan after smoke (A1/A2)
+
+════════════════════════════════════════════════════════════════════════
+TEST FLOW (after access)
+════════════════════════════════════════════════════════════════════════
+
+F1a Native: /app/website-kompis → Page Studio CTA → /app/website/page-studio
+    Design Studio: /app/website-kompis/design-studio
+    SP recruitment: /app/sales-partner/settings?tab=recruitment (if entitled)
+F1b Kompis: "Build a professional website for my company with a home page, services, about, contact and booking."
+    → approve plan → persist draftIds + studioOpenPath → edit → save → reload second session
+    (Requires allowlist YES applied for Operator tool; generate API can prove persist earlier)
+F1c Publish: only with YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1 + exact revision IDs
+    on the isolated site — never Production customer
+
+════════════════════════════════════════════════════════════════════════
+OWNER / PEER ACTIONS (dependency order)
+════════════════════════════════════════════════════════════════════════
+
+1. A2: create/confirm ordinary APP login for staging identity
+2. A1: attach kompis_web test entitlement (no live charge)
+3. A5: if publish proof needed — verified staging domain/install for that org only
+4. Owner: send allowlist YES (see AIPIFY_AGENT_4_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_YES_PACK_V6.text)
+5. Owner: after drafts proven, send LIVE publish/rollback YES with exact revision scope
+6. A4: run F1 smoke and update V6 RESULT flags from actual evidence
+
+END.

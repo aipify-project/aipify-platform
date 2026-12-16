@@ -329,6 +329,8 @@ export function buildKompisOperatorLabels(t: Translator): KompisOperatorLabels {
       "websitePreviewStatusRead",
       "websitePageRead",
       "websiteNavigationRead",
+      "websitePageDraftCreate",
+      "websiteIntelligentStudioBuild",
       "websitePublishApprovedDraft",
       "websitePublishRollback",
       "customerProfileRead",
@@ -344,6 +346,7 @@ export function buildKompisOperatorLabels(t: Translator): KompisOperatorLabels {
     ]),
     plans: readNested(t, `${p}.plans`, [
       "planWebsiteOverview",
+      "planWebsiteIntelligentStudioBuild",
       "planKnowledgeSearch",
       "planCreateSupportCase",
     ]),

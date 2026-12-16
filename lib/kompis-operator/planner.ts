@@ -143,6 +143,25 @@ const RULES: IntentRule[] = [
     tools: ["website_locale_coverage_read", "website_pages_read"],
   },
   {
+    intent: "website_intelligent_studio_build",
+    title: "Build website with Intelligent Page Studio",
+    summary:
+      "Build editable multi-page website drafts from your description. Opens Page Studio. Nothing is published until you approve.",
+    patterns: [
+      /build\s+(a\s+)?(professional\s+)?(web)?site/i,
+      /create\s+(a\s+)?(professional\s+)?(web)?site/i,
+      /bygg\s+(et\s+)?(profesjonelt\s+)?nettsted/i,
+      /lag\s+(et\s+)?(profesjonelt\s+)?nettsted/i,
+      /skap[ae]\s+(en\s+)?(professionell\s+)?webbplats/i,
+      /opret\s+(et\s+)?(professionelt\s+)?website/i,
+      /intelligent\s+page\s+studio/i,
+      /page\s+studio.*(build|bygg|create|lag)/i,
+      /(home|hjem).*(services|tjenester).*(contact|kontakt)/i,
+    ],
+    tools: ["website_intelligent_studio_build"],
+    confidence: "high",
+  },
+  {
     intent: "website_page_draft",
     title: "Create website page draft",
     summary: "Create a website page draft without publishing.",
@@ -528,6 +547,13 @@ export function planKompisOperatorRequestDeterministic(rawRequest: string): Komp
       blockedReasonCode: APPROVAL_SCOPE_INCOMPLETE.toLowerCase(),
       plannerSource: "deterministic",
       providerStatus: runtime.providerStatus,
+    };
+  } else if (matched.intent === "website_intelligent_studio_build") {
+    const hints = extractWebsiteContentHints(request);
+    safeInputArg = {
+      customerIntent: request.trim().slice(0, 2000),
+      locale: hints.locale ?? "en",
+      defaultLocale: hints.locale ?? "en",
     };
   } else if (matched.intent === "website_page_draft") {
     const hints = extractWebsiteContentHints(request);

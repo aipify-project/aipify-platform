@@ -569,6 +569,118 @@ async function executeTool(
         data: buildWebsiteLocaleCoverage(listed.pages),
       };
     }
+    case "website_intelligent_studio_build": {
+      const organizationIdStr =
+        typeof organizationId === "string" && organizationId.trim()
+          ? organizationId.trim()
+          : "";
+      if (!organizationIdStr) {
+        return {
+          ok: false,
+          verified: false,
+          summary: "Organization is required to build Page Studio drafts.",
+          errorCode: "organization_required",
+        };
+      }
+      const customerIntent =
+        typeof safeInput.customerIntent === "string"
+          ? safeInput.customerIntent
+          : typeof safeInput.text === "string"
+            ? safeInput.text
+            : "";
+      if (!customerIntent.trim()) {
+        return {
+          ok: false,
+          verified: false,
+          summary: "Describe the website you want Kompis to build.",
+          errorCode: "intent_required",
+        };
+      }
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      const actorId =
+        user?.id?.trim() ||
+        (typeof workspace.user_id === "string" ? workspace.user_id.trim() : "");
+      if (!actorId) {
+        return {
+          ok: false,
+          verified: false,
+          summary: "Signed-in actor is required.",
+          errorCode: "actor_required",
+        };
+      }
+      const defaultLocale =
+        typeof safeInput.defaultLocale === "string" && safeInput.defaultLocale.trim()
+          ? safeInput.defaultLocale.trim()
+          : typeof safeInput.locale === "string" && safeInput.locale.trim()
+            ? safeInput.locale.trim()
+            : "en";
+      const locales = Array.isArray(safeInput.locales)
+        ? safeInput.locales.filter((l): l is string => typeof l === "string" && Boolean(l.trim()))
+        : [defaultLocale];
+
+      let activeProductKeys: string[] | null = null;
+      try {
+        const { loadAppSoftwareCatalog } = await import(
+          "@/lib/product-catalog/load-app-software-catalog"
+        );
+        const catalogLocale =
+          defaultLocale === "no" ||
+          defaultLocale === "sv" ||
+          defaultLocale === "da" ||
+          defaultLocale === "pl" ||
+          defaultLocale === "uk" ||
+          defaultLocale === "es"
+            ? defaultLocale
+            : "en";
+        const catalog = await loadAppSoftwareCatalog(catalogLocale);
+        activeProductKeys = [...catalog.activeProductKeys];
+      } catch {
+        activeProductKeys = null;
+      }
+
+      const { runIntelligentPageStudioBuildFromOperator } = await import(
+        "@/lib/website-page-studio/kompis-operator-bridge"
+      );
+      const built = await runIntelligentPageStudioBuildFromOperator({
+        supabase,
+        organizationId: organizationIdStr,
+        actorId,
+        customerIntent,
+        defaultLocale,
+        locales,
+        activeProductKeys,
+        runId,
+      });
+      if (!built.ok) {
+        return {
+          ok: false,
+          verified: false,
+          summary:
+            built.errorCode === "entitlement_denied"
+              ? "Kompis Web entitlement is required to build website drafts."
+              : "Intelligent Page Studio could not build drafts from this request.",
+          errorCode: built.errorCode,
+          data: { detail: built.detail },
+        };
+      }
+      return {
+        ok: true,
+        verified: built.draftIds.length > 0,
+        changed: true,
+        summary:
+          "Editable Page Studio drafts were created. Open Page Studio to review. Nothing was published.",
+        data: {
+          studioOpenPath: built.studioOpenPath,
+          draftIds: built.draftIds,
+          pageIds: built.pageIds,
+          navigationDraftId: built.navigationDraftId,
+          pageCount: built.pageCount,
+          livePublicationArmed: false,
+        },
+      };
+    }
     case "website_page_draft_create":
     case "website_seo_draft_update":
     case "website_navigation_draft_update":
