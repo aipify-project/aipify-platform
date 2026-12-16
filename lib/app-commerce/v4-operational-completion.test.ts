@@ -33,7 +33,7 @@ import { buildCustomer360SalesCommissionsView } from "../platform-portal/custome
   assert.equal(gap.locatedLivePriceIds.length, 4);
   assert.equal(PROPOSED_SPACE_PACK_ADDONS_V4.every((p) => p.inSealed51Bind === false), true);
   assert.equal(
-    PROPOSED_SPACE_PACK_ADDONS_V4.every((p) => p.status === "live_ids_located_core_bind_pending"),
+    PROPOSED_SPACE_PACK_ADDONS_V4.every((p) => p.status === "core_bound_checkout_closed"),
     true,
   );
   assert.equal(PROPOSED_CAPACITY_QUOTAS_UNCONFIRMED_V4.enforcement, "blocked_until_owner_confirmation");

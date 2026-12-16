@@ -1,0 +1,82 @@
+AIPIFY — PRODUCTION SPACE PACK STRIPE LIVE BIND V1 RESULT
+DATE: 2026-12-16
+AGENT: Agent 1
+TOKEN: YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+ENVIRONMENT: Production Core qbcqoixhrvhnuwphefvw
+SQL_APPLIED: true
+STRIPE_WRITES: false
+CHECKOUT_OPEN: false
+CUSTOMER_CHARGE: false
+CUSTOMER_ENTITLEMENT_MUTATION: false
+V7_COMMERCIAL_COMPLETE: false (Token H done; A–G remain)
+
+========================================================================
+PREFLIGHT (before apply)
+========================================================================
+Sealed package commit: ac2cb38ce1629a379b4c9ae19de173b0b9292696
+SHA-256 forward:  2f5f675a0a9ae1a79b64664786f9d0a98490e3d32b8580a910c27feb33877691
+SHA-256 rollback: f29a0c9a8300e9ac4d241bea1edfb7f7e48d288869e11103b6ff425315d1867f
+SHA-256 verify:   f4a73c9da2e75a1dda55f5cd667ee18d272f725a459e4a6dfa92dc97035c4126
+Stripe LIVE RO 4/4 PASS (amount · interval · product · exclusive · livemode)
+Core products present: faq_space_pack · product_space_pack
+  publish_sale=false · publish_app=true · master_active=true
+No prior provider_price_id rows for these products (empty price set)
+
+========================================================================
+APPLY
+========================================================================
+Command:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw \
+    --file docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1.sql
+Result: do $$ completed · candidate_status returned
+
+========================================================================
+POST-APPLY VERIFICATION (RO — actual Core rows)
+========================================================================
+Binding ledger aipify_stripe_live_space_pack_bindings_v1 (4/4):
+  faq_space_pack_month     price_1UklBaJYPkrdM68VF1CsitOu  14900  +3000 faq_entries
+  faq_space_pack_year      price_1UklDcJYPkrdM68VlhcuTnOc 149000  +3000 faq_entries
+  product_space_pack_month price_1UklGWJYPkrdM68VqcsM1NUt  19900  +50 active_main_products
+  product_space_pack_year  price_1UklGyJYPkrdM68V65wuH8Fl 199000  +50 active_main_products
+
+csp_product_variants:
+  faq_space_pack / plus_3000 · quota_value=3000 · quota_unit=faq_entries · active
+  product_space_pack / plus_50 · quota_value=50 · quota_unit=active_main_products · active
+
+csp_product_variant_prices (4/4):
+  all provider=stripe · purchasable=false · vat_label=exclusive · active=true
+  provider_product_id FAQ=prod_VmJpe46s9atZrI · Product=prod_VmJu0hOCmFeoUD
+
+Counts:
+  space_pack_bound_prices_expected_4 = 4
+  faq_capacity_3000_ok = 1
+  product_capacity_50_ok = 1
+
+publish_sale remains false on both products (checkout not opened).
+
+========================================================================
+NON-EFFECTS (confirmed by scope)
+========================================================================
+- No Stripe API writes
+- No customer licenses / entitlements granted or revoked
+- No checkout flags changed
+- Sealed 51 + Storage 12 binds untouched
+
+========================================================================
+ROLLBACK
+========================================================================
+Available: docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1_rollback.sql
+SHA-256: f29a0c9a8300e9ac4d241bea1edfb7f7e48d288869e11103b6ff425315d1867f
+Restores snapshot; does not delete Stripe objects or customer data.
+
+========================================================================
+GITHUB
+========================================================================
+Package commit: ac2cb38ce1629a379b4c9ae19de173b0b9292696
+Branch: agent1/p0-v7-final-commercial-completion
+YES pack: docs/platform/AIPIFY_PRODUCTION_SPACE_PACK_STRIPE_LIVE_BIND_V1_YES_PACK.text
+Forward:  docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1.sql
+Rollback: docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1_rollback.sql
+Verify:   docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1_verify_readonly.sql
+
+END
