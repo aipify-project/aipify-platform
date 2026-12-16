@@ -2,9 +2,15 @@ AIPIFY — P0 CANONICAL PRODUCT REGISTER RESULT V1
 DATE: 2026-12-16
 AGENT: Agent 1
 BRANCH: agent1/p0-canonical-register-execution-v7
+COMMIT: 2f99aaa9a2771ed2cce59c1b60fde00416951b67
 PRODUCTION_PROJECT: qbcqoixhrvhnuwphefvw
 V7_OVERALL_COMPLETE: false
 STATUS: ARTIFACTS_READY · SQL_NOT_APPLIED · AWAITING_FINAL_HASH_YES
+
+GITHUB
+  https://github.com/aipify-project/aipify-platform/commit/2f99aaa9a2771ed2cce59c1b60fde00416951b67
+  YES pack: https://github.com/aipify-project/aipify-platform/blob/2f99aaa9a2771ed2cce59c1b60fde00416951b67/docs/platform/AIPIFY_P0_CANONICAL_PRODUCT_REGISTER_YES_PACK_V1.text
+  SHA256: https://github.com/aipify-project/aipify-platform/blob/2f99aaa9a2771ed2cce59c1b60fde00416951b67/docs/platform/sql-candidates/AIPIFY_P0_CANONICAL_REGISTER_EXECUTION_V7.sha256.txt
 
 OWNER QA FINDING (prior)
   Platform register incomplete vs sealed APP store (11 sealed / register ~5 / APP published 0).

@@ -4,6 +4,7 @@ AGENT: Agent 1
 FEATURE_OWNER: PLATFORM (register admin) · CUSTOMER APP (consume) · Agent 2 (Kompis consume)
 STATUS: ARTIFACTS_READY · APPLY_BLOCKED_UNTIL_FINAL_OWNER_YES_ON_HASHES
 PRODUCTION_PROJECT: qbcqoixhrvhnuwphefvw
+GITHUB_COMMIT: 2f99aaa9a2771ed2cce59c1b60fde00416951b67
 V7_OVERALL_COMPLETE: false
 
 OWNER CONSOLIDATED YES RECEIVED (scope acknowledgment — apply still gated on this pack hashes):
