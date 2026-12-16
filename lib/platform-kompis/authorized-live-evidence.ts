@@ -1,0 +1,561 @@
+/**
+ * Authorized live Core / sealed-catalog evidence for Platform Kompis asks.
+ * Retrieval aid for the grounded model — never a hardcoded Q&A table.
+ * Does not touch the frozen Website Kompis public visitor chain.
+ */
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
+import {
+  countPendingApplications,
+  parseSellersOverview,
+} from "@/lib/certified-sales-partner/platform-sellers-view";
+import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
+import { getKompisWebSalesPlanTruth } from "@/lib/marketing/kompis-web-sales/plans-from-catalog";
+import {
+  buildCommercialPlanComparisonAnswer,
+  formatManifestNokMajor,
+  getCommercialProductKnowledge,
+} from "@/lib/app-commerce/commercial-product-knowledge";
+import { STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1 } from "@/lib/app-commerce/stripe-live-owner-price-manifest-v1";
+import type { PlatformAuthorizedEvidence } from "@/lib/companion-platform-knowledge/types";
+import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
+
+export type LiveEvidencePack = {
+  facts: string[];
+  naturalDraft: string | null;
+  sourceId: string;
+  sourceLabel: string;
+  actionKeys: string[];
+  productCards: KompisCatalogProductCard[];
+  toAuthorizedEvidence(): PlatformAuthorizedEvidence;
+};
+
+function pack(input: {
+  facts: string[];
+  naturalDraft: string | null;
+  sourceId: string;
+  sourceLabel: string;
+  actionKeys?: string[];
+  productCards?: KompisCatalogProductCard[];
+}): LiveEvidencePack {
+  return {
+    facts: input.facts,
+    naturalDraft: input.naturalDraft,
+    sourceId: input.sourceId,
+    sourceLabel: input.sourceLabel,
+    actionKeys: input.actionKeys ?? [],
+    productCards: input.productCards ?? [],
+    toAuthorizedEvidence() {
+      return {
+        sourceId: input.sourceId,
+        sourceLabel: input.sourceLabel,
+        facts: input.facts,
+      };
+    },
+  };
+}
+
+function isNoFamily(locale: string): boolean {
+  return locale === "no" || locale === "nb" || locale === "nn";
+}
+
+/** Detect Platform seller-count / pending-approval questions. */
+export function isPlatformSellerCountsQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  const mentionsSellers = /\b(selger\w*|seller\w*|partner\w*|csp)\b/.test(q);
+  const mentionsCount =
+    /\b(hvor mange|how many|antall|count|aktive|active|venter|pending|godkjenning|approval|under.?review)\b/.test(
+      q,
+    );
+  return mentionsSellers && mentionsCount;
+}
+
+/** Detect Standard vs Pro price-difference questions. */
+export function isKompisWebPlanDiffQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  const mentionsWeb = /\b(kompis\s*web|buddy\s*web|website\s*kompis)\b/.test(q);
+  const mentionsPlans = /\b(standard|pro|prisforskjell|difference|forskjell|compare|sammenlign)\b/.test(
+    q,
+  );
+  const mentionsPrice = /\b(pris|price|kost|cost|differ|forskjell|mellom|between)\b/.test(q);
+  return (mentionsWeb && mentionsPlans) || (mentionsPlans && mentionsPrice && mentionsWeb);
+}
+
+/** Detect lifetime-license customer lookup. */
+export function isLifetimeLicenseCustomersQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  return (
+    /\b(livstid\w*|lifetime\w*|ubegrenset|unlimited)\b/.test(q) &&
+    /\b(lisens\w*|license\w*|kunde\w*|customer\w*|hvor finner|where|find)\b/.test(q)
+  );
+}
+
+/** Detect extra-domain capacity pricing questions. */
+export function isExtraDomainPricingQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  return (
+    /\b(domene|domain|domains|nettsted|website)\b/.test(q) &&
+    /\b(ekstra|extra|legg til|add|tre|three|3|kost|price|pris|koste)\b/.test(q)
+  );
+}
+
+/** Detect Web vs Bedrift comparison (public or authenticated). */
+export function isWebVsBedriftQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  const web = /\b(kompis\s*web|buddy\s*web|website\s*kompis)\b/.test(q);
+  const bedrift = /\b(kompis\s*bedrift|buddy\s*business|bedrift)\b/.test(q);
+  return (
+    web &&
+    bedrift &&
+    /\b(forskjell|difference|vs|versus|eller|or|sammenlign|compare|mellom|between)\b/.test(q)
+  );
+}
+
+/** Detect ecommerce / nettbutikk help questions for marketing Buddy. */
+export function isEcommerceHelpQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  return (
+    /\b(nettbutikk|e-?handel|ecommerce|e-?commerce|webshop|online\s*store|shopify|woocommerce)\b/.test(
+      q,
+    ) && /\b(hjelp|help|hvordan|how|kan|can|aipify|kompis|buddy)\b/.test(q)
+  );
+}
+
+/** Detect seller sellable-products or commission-calc questions. */
+export function isSellerEligibleProductsQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  return (
+    /\b(hvilke produkter|which products|kan jeg selge|can i sell|sellable|salgsprodukt)\b/.test(q) ||
+    (/\b(selge|sell)\b/.test(q) && /\b(produkt|product)\b/.test(q))
+  );
+}
+
+export function isSellerCommissionCalcQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  return (
+    /\b(tjener|earn|provisjon|commission|provision)\b/.test(q) &&
+    /\b(fem|five|5|årsabonnement|annual|årlig|year|pro)\b/.test(q)
+  );
+}
+
+export function isSellerPayoutTimingQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  return (
+    /\b(utbetal|payout|settlement|oppgjør|når får|when (do|will) i (get|receive))\b/.test(q) &&
+    /\b(provisjon|commission|pengene|money|utbetalt)\b/.test(q)
+  );
+}
+
+export async function loadPlatformSellerCountsEvidence(
+  supabase: SupabaseClient,
+  locale: string,
+): Promise<LiveEvidencePack | null> {
+  const result = await callCspRpc(supabase, "csp_get_platform_overview");
+  if (!result.ready) {
+    const reason = result.error;
+    const draft = isNoFamily(locale)
+      ? `Jeg kunne ikke hente live selgeroversikt fra Core (${reason}). Åpne Selgeroversikt i Plattform for autoriserte tall.`
+      : `I could not load the live seller overview from Core (${reason}). Open Seller overview in Platform for authorized counts.`;
+    return pack({
+      facts: [
+        `platform_sellers_overview: unavailable; reason=${reason}`,
+        "authorized_platform_route: Seller overview; href=/platform/sellers",
+      ],
+      naturalDraft: draft,
+      sourceId: "platform-sellers-overview",
+      sourceLabel: isNoFamily(locale) ? "Selgeroversikt" : "Seller overview",
+      actionKeys: ["platform.sellersOverview"],
+    });
+  }
+
+  const overview = parseSellersOverview(result.data);
+  const pending = countPendingApplications(overview.partnersByStatus);
+  const approved = overview.partnersByStatus.approved ?? 0;
+  const active =
+    (overview.partnersByStatus.active ?? 0) +
+    (overview.partnersByStatus.certified ?? 0) +
+    approved;
+  const total = overview.partnersTotal;
+
+  const facts = [
+    `seller_status_definition: pending_approval = registered + under_review + needs_information`,
+    `seller_status_definition: active_approved = approved (plus active/certified when Core reports them)`,
+    `sellers_pending_approval_count: ${pending}`,
+    `sellers_approved_count: ${approved}`,
+    `sellers_active_estimate_count: ${active}`,
+    total == null ? "sellers_total: unavailable" : `sellers_total: ${total}`,
+    "authorized_platform_route: Seller overview; href=/platform/sellers",
+    `partners_by_status_json: ${JSON.stringify(overview.partnersByStatus)}`,
+  ];
+
+  const draft = isNoFamily(locale)
+    ? `Fra Core selgeroversikt: ${pending} venter på godkjenning (registrert / under vurdering / trenger info). ${approved} er godkjent` +
+      (overview.partnersByStatus.active || overview.partnersByStatus.certified
+        ? ` (aktive/sertifiserte felter rapportert separat i Core).`
+        : ".") +
+      (total == null ? "" : ` Totalt partnere: ${total}.`) +
+      ` Statusdefinisjoner følger Core partners_by_status. Åpne Selgeroversikt for detaljer.`
+    : `From Core seller overview: ${pending} awaiting approval (registered / under review / needs information). ${approved} approved` +
+      (overview.partnersByStatus.active || overview.partnersByStatus.certified
+        ? ` (active/certified fields reported separately when Core provides them).`
+        : ".") +
+      (total == null ? "" : ` Partners total: ${total}.`) +
+      ` Status definitions follow Core partners_by_status. Open Seller overview for detail.`;
+
+  return pack({
+    facts,
+    naturalDraft: draft,
+    sourceId: "platform-sellers-overview",
+    sourceLabel: isNoFamily(locale) ? "Selgeroversikt" : "Seller overview",
+    actionKeys: ["platform.sellersOverview"],
+  });
+}
+
+export function buildKompisWebPlanDiffEvidence(locale: string): LiveEvidencePack {
+  const truth = getKompisWebSalesPlanTruth();
+  const web = getCommercialProductKnowledge("kompis_web", locale);
+  const stdMonth = truth.paid.monthlyPrice!;
+  const proMonth = truth.pro.monthlyPrice!;
+  const stdYear = truth.paid.annualPrice!;
+  const proYear = truth.pro.annualPrice!;
+  const monthDiff = (proMonth.amountMinor - stdMonth.amountMinor) / 100;
+  const yearDiff = (proYear.amountMinor - stdYear.amountMinor) / 100;
+
+  const facts = [
+    `kompis_web_standard_monthly: ${stdMonth.amountDisplay} ${truth.paidCurrency}; quota=${truth.paidAnswerQuota}`,
+    `kompis_web_pro_monthly: ${proMonth.amountDisplay} ${truth.paidCurrency}; quota=${truth.proAnswerQuota}`,
+    `kompis_web_standard_annual: ${stdYear.amountDisplay} ${truth.paidCurrency}`,
+    `kompis_web_pro_annual: ${proYear.amountDisplay} ${truth.paidCurrency}`,
+    `kompis_web_monthly_price_difference: ${monthDiff} ${truth.paidCurrency}`,
+    `kompis_web_annual_price_difference: ${yearDiff} ${truth.paidCurrency}`,
+    `catalog_source: website-kompis-plans + sealed LIVE owner price register (${web.plans.length} plan rows)`,
+  ];
+
+  const draft = isNoFamily(locale)
+    ? `Kompis Web Standard koster ${stdMonth.amountDisplay} NOK/mnd (${stdYear.amountDisplay} NOK/år). Pro koster ${proMonth.amountDisplay} NOK/mnd (${proYear.amountDisplay} NOK/år). Prisforskjell: ${monthDiff} NOK/mnd og ${yearDiff} NOK/år. Kapasitet: Standard ${truth.paidAnswerQuota} svar, Pro ${truth.proAnswerQuota} svar (katalog).`
+    : `Buddy Web Standard is ${stdMonth.amountDisplay} NOK/month (${stdYear.amountDisplay} NOK/year). Pro is ${proMonth.amountDisplay} NOK/month (${proYear.amountDisplay} NOK/year). Difference: ${monthDiff} NOK/month and ${yearDiff} NOK/year. Capacity: Standard ${truth.paidAnswerQuota} answers, Pro ${truth.proAnswerQuota} answers (catalog).`;
+
+  const productCards: KompisCatalogProductCard[] = [
+    {
+      id: "kompis_web_standard",
+      title: isNoFamily(locale) ? "Kompis Web Standard" : "Buddy Web Standard",
+      state: "not_licensed",
+      lifetime: false,
+      priceLabel: `${stdMonth.amountDisplay} NOK/mnd`,
+      href: "/kompis-web",
+      iconId: "product.kompis_web",
+      checkoutEnabled: false,
+    },
+    {
+      id: "kompis_web_pro",
+      title: isNoFamily(locale) ? "Kompis Web Pro" : "Buddy Web Pro",
+      state: "not_licensed",
+      lifetime: false,
+      priceLabel: `${proMonth.amountDisplay} NOK/mnd`,
+      href: "/kompis-web",
+      iconId: "product.kompis_web",
+      checkoutEnabled: false,
+    },
+  ];
+
+  return pack({
+    facts,
+    naturalDraft: draft,
+    sourceId: "kompis-web-plan-diff",
+    sourceLabel: isNoFamily(locale) ? "Kompis Web priser" : "Buddy Web pricing",
+    actionKeys: ["public.kompisWeb", "platform.sellersOverview"],
+    productCards,
+  });
+}
+
+export function buildLifetimeLicenseCustomersEvidence(locale: string): LiveEvidencePack {
+  const facts = [
+    "authorized_platform_route: License registry; href=/platform/licenses",
+    "authorized_platform_route: Customer agreements; href=/platform/subscriptions",
+    "authorized_platform_route: Organizations; href=/platform/customers",
+    "filter_guidance: use License registry / Customer agreements filters for lifetime or unlimited when Core exposes them — never invent a customer list here",
+  ];
+  const draft = isNoFamily(locale)
+    ? "Kunder med livstidslisens finner du i Lisensregisteret (`/platform/licenses`) og via Kundeavtaler (`/platform/subscriptions`). Filtrer på livstid/ubegrenset når filteret er tilgjengelig i Core. Jeg lister ikke kundeidentiteter her uten autorisert treff."
+    : "Customers with a lifetime license are in the License registry (`/platform/licenses`) and Customer agreements (`/platform/subscriptions`). Use the lifetime/unlimited filter when Core exposes it. I will not list customer identities here without an authorized hit.";
+
+  return pack({
+    facts,
+    naturalDraft: draft,
+    sourceId: "platform-lifetime-licenses",
+    sourceLabel: isNoFamily(locale) ? "Lisensregister" : "License registry",
+    actionKeys: ["platform.licenses", "platform.subscriptions"],
+  });
+}
+
+export function buildExtraDomainPricingEvidence(locale: string): LiveEvidencePack {
+  const rows = STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.filter((r) =>
+    r.manifestKey.startsWith("buddy_web_extra_"),
+  );
+  const stdMonth = rows.find((r) => r.manifestKey === "buddy_web_extra_standard_month");
+  const proMonth = rows.find((r) => r.manifestKey === "buddy_web_extra_pro_month");
+  const stdYear = rows.find((r) => r.manifestKey === "buddy_web_extra_standard_year");
+  const proYear = rows.find((r) => r.manifestKey === "buddy_web_extra_pro_year");
+
+  const facts: string[] = [
+    "addon_product: kompis_web_extra_domain",
+    "discount_policy: approved 40% off matching Web tier list price for extra domains",
+    "vat_note: sealed manifest amounts are list prices exclusive of VAT presentation rules in checkout",
+    "quantity: calculate unit × requested domains (e.g. 3)",
+  ];
+  for (const r of rows) {
+    facts.push(
+      `extra_domain_price: ${r.manifestKey}; ${formatManifestNokMajor(r.unitAmountMinor, locale)}; interval=${r.interval}; tier=${r.displayProduct}`,
+    );
+  }
+  if (stdMonth) {
+    facts.push(
+      `example_3_domains_standard_month_ex_vat: ${formatManifestNokMajor(stdMonth.unitAmountMinor * 3, locale)}`,
+    );
+  }
+  if (proMonth) {
+    facts.push(
+      `example_3_domains_pro_month_ex_vat: ${formatManifestNokMajor(proMonth.unitAmountMinor * 3, locale)}`,
+    );
+  }
+
+  const draft = isNoFamily(locale)
+    ? [
+        "Ekstra domener prises etter din Web-nivå med godkjent 40 % rabatt (LIVE-prisregister).",
+        stdMonth
+          ? `Standard mnd: ${formatManifestNokMajor(stdMonth.unitAmountMinor, locale)} per domene → 3 domener = ${formatManifestNokMajor(stdMonth.unitAmountMinor * 3, locale)} (eks. MVA-presentasjon i kasse).`
+          : null,
+        proMonth
+          ? `Pro mnd: ${formatManifestNokMajor(proMonth.unitAmountMinor, locale)} per domene → 3 domener = ${formatManifestNokMajor(proMonth.unitAmountMinor * 3, locale)}.`
+          : null,
+        stdYear && proYear
+          ? `Årlig: Standard ${formatManifestNokMajor(stdYear.unitAmountMinor, locale)} / Pro ${formatManifestNokMajor(proYear.unitAmountMinor, locale)} per domene.`
+          : null,
+        "Hvis jeg ikke kjenner ditt aktive nivå, spør jeg hvilket (Standard eller Pro) og intervall (mnd/år) du har — uten å finne opp binding.",
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : [
+        "Extra domains use your Web tier with the approved 40% discount (LIVE price register).",
+        stdMonth
+          ? `Standard monthly: ${formatManifestNokMajor(stdMonth.unitAmountMinor, locale)} per domain → 3 domains = ${formatManifestNokMajor(stdMonth.unitAmountMinor * 3, locale)} (ex VAT presentation at checkout).`
+          : null,
+        proMonth
+          ? `Pro monthly: ${formatManifestNokMajor(proMonth.unitAmountMinor, locale)} per domain → 3 domains = ${formatManifestNokMajor(proMonth.unitAmountMinor * 3, locale)}.`
+          : null,
+        "If your active tier is unknown, I will ask Standard vs Pro and month vs year — I will not invent a commitment.",
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+  return pack({
+    facts,
+    naturalDraft: draft,
+    sourceId: "extra-domain-sealed-manifest",
+    sourceLabel: isNoFamily(locale) ? "Ekstra domene" : "Extra domain",
+    actionKeys: ["appExplore", "subscription"],
+    productCards: [
+      {
+        id: "kompis_web_extra_domain",
+        title: isNoFamily(locale) ? "Ekstra domene" : "Extra domain",
+        state: "not_licensed",
+        lifetime: false,
+        priceLabel: stdMonth
+          ? formatManifestNokMajor(stdMonth.unitAmountMinor, locale)
+          : null,
+        href: "/app/explore",
+        iconId: "product.extra_domain",
+        checkoutEnabled: true,
+      },
+    ],
+  });
+}
+
+export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
+  const web = buildCommercialPlanComparisonAnswer("kompis_web", locale);
+  const bedrift = buildCommercialPlanComparisonAnswer("kompis_bedrift", locale);
+  const facts = [
+    "product_role: Kompis Web / Buddy Web — website visitor companion on the customer site",
+    "product_role: Kompis Bedrift / Buddy Business — internal employee companion inside the organization",
+    "isolation: never mix APP tenant entitlements into public marketing answers",
+  ];
+  if (web) facts.push(`web_catalog_draft: ${web.answer.split("\n").slice(0, 6).join(" | ")}`);
+  if (bedrift)
+    facts.push(`bedrift_catalog_draft: ${bedrift.answer.split("\n").slice(0, 6).join(" | ")}`);
+
+  const draft = isNoFamily(locale)
+    ? [
+        "Kompis Web hjelper besøkende på nettstedet med svar fra godkjent kunnskap — offentlig/kundeinstallasjon.",
+        "Kompis Bedrift hjelper ansatte internt med rollebasert tilgang — ikke det samme som Web-widgeten.",
+        web?.answer ?? "",
+        bedrift?.answer ?? "",
+        "Velg Web for kundevendt nettstedshjelp, Bedrift for intern arbeidsstøtte. Sales Partner er et eget selgerprogram og må ikke forveksles med Bedrift-abonnement.",
+      ]
+        .filter(Boolean)
+        .join("\n\n")
+    : [
+        "Buddy Web helps website visitors with approved knowledge — public/customer installation.",
+        "Buddy Business helps employees internally with role-based access — not the same as the Web widget.",
+        web?.answer ?? "",
+        bedrift?.answer ?? "",
+        "Choose Web for customer-facing site help, Business for internal work support. Sales Partner is a separate seller program — do not confuse it with a Business subscription.",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+
+  return pack({
+    facts,
+    naturalDraft: draft,
+    sourceId: "web-vs-bedrift-catalog",
+    sourceLabel: isNoFamily(locale) ? "Kompis Web og Bedrift" : "Buddy Web and Business",
+    actionKeys: ["public.kompisWeb", "public.start"],
+  });
+}
+
+export function buildEcommerceHelpEvidence(locale: string): LiveEvidencePack {
+  const web = getCommercialProductKnowledge("kompis_web", locale);
+  const facts = [
+    "use_case: ecommerce storefront visitor support via Kompis Web / Buddy Web",
+    "integrations_note: only mention integrations that are genuinely available in Core — never invent Shopify/Woo wiring",
+    `kompis_web_purchase_open: ${web.mayOpenPurchase}`,
+    "optional: Kompis Bedrift for internal ops; Sales Partner only when the company wants its own seller program",
+  ];
+  const draft = isNoFamily(locale)
+    ? "Driver du nettbutikk, kan Kompis Web hjelpe besøkende med produkt-, frakt- og retursvar fra godkjent kunnskap på nettstedet — uten at de må logge inn i Aipify. Interne ansatte kan bruke Kompis Bedrift når dere trenger rollebasert intern hjelp. Sales Partner er aktuelt bare hvis bedriften skal kjøre eget selgerprogram — det er ikke det samme som Web. Jeg beskriver bare integrasjoner som faktisk er tilgjengelige i Core."
+    : "If you run an online store, Buddy Web can help visitors with product, shipping, and returns answers from approved site knowledge — without logging into Aipify. Internal staff can use Buddy Business for role-based internal help. Sales Partner only applies if the company wants its own seller program — that is not the same as Web. I only describe integrations that are genuinely available in Core.";
+
+  return pack({
+    facts,
+    naturalDraft: draft,
+    sourceId: "public-ecommerce-help",
+    sourceLabel: isNoFamily(locale) ? "Nettbutikk med Aipify" : "Ecommerce with Aipify",
+    actionKeys: ["public.kompisWeb", "public.start", "public.aipifySeller"],
+  });
+}
+
+export async function loadSellerPartnerEvidence(
+  supabase: SupabaseClient,
+  locale: string,
+  message: string,
+): Promise<LiveEvidencePack | null> {
+  const result = await callCspRpc(supabase, "csp_get_partner_overview");
+  if (!result.ready) {
+    const draft = isNoFamily(locale)
+      ? `Jeg kunne ikke hente ditt autoriserte selgerkatalog fra Core (${result.error}). Åpne Produkter i selgerportalen for live provisjon og lenker — jeg finner ikke opp beløp.`
+      : `I could not load your authorized seller catalog from Core (${result.error}). Open Products in the seller portal for live commission and links — I will not invent amounts.`;
+    return pack({
+      facts: [
+        `seller_partner_overview: unavailable; reason=${result.error}`,
+        "rule=never invent commission amounts",
+        "authorized_surfaces=products,sales_links,commission,settlement",
+      ],
+      naturalDraft: draft,
+      sourceId: "seller-partner-overview",
+      sourceLabel: isNoFamily(locale) ? "Selgerprodukter" : "Seller products",
+      actionKeys: [],
+    });
+  }
+
+  const view = parseCspPortalView(result.data);
+  const products = view.overview.products;
+  const facts: string[] = [
+    `seller_partner_status: ${view.overview.partnerStatus ?? "unknown"}`,
+    `seller_published_product_count: ${products.length}`,
+    "rule=commission amounts come from Core fixed_commission_amount — explicit zero vs unset",
+    "rule=Sales Partner company subscription is distinct from individual Aipify seller eligibility",
+  ];
+
+  const productCards: KompisCatalogProductCard[] = [];
+  for (const p of products.slice(0, 12)) {
+    const key = p.productKey ?? p.id ?? "product";
+    const commissionStatus =
+      p.fixedCommissionAmount == null
+        ? "unset"
+        : p.fixedCommissionAmount === 0
+          ? "zero"
+          : "configured";
+    facts.push(
+      `seller_product: key=${key}; certification=${p.certificationStatus ?? "unknown"}; commission_status=${commissionStatus}; commission_amount=${p.fixedCommissionAmount ?? "null"}; currency=${p.currency ?? "NOK"}`,
+    );
+    productCards.push({
+      id: key,
+      title: key.replace(/_/g, " "),
+      state: p.certificationStatus === "passed" ? "active" : "not_licensed",
+      lifetime: false,
+      priceLabel:
+        p.fixedCommissionAmount == null
+          ? null
+          : `${p.fixedCommissionAmount} ${p.currency ?? "NOK"}`,
+      href: "/app/sales-partner/products",
+      iconId: "product.generic",
+      checkoutEnabled: false,
+    });
+  }
+
+  let naturalDraft: string | null = null;
+  if (isSellerCommissionCalcQuery(message)) {
+    const proish = products.find(
+      (p) =>
+        (p.productKey ?? "").toLowerCase().includes("pro") ||
+        (p.productKey ?? "").toLowerCase().includes("kompis_web") ||
+        (p.productKey ?? "").toLowerCase().includes("buddy_web"),
+    );
+    const amount = proish?.fixedCommissionAmount ?? null;
+    if (amount == null) {
+      naturalDraft = isNoFamily(locale)
+        ? "Core har ikke satt en provisjonssats for det etterspurte årsabonnementet i din autoriserte katalog (unset). Jeg gjetter ikke beløp. Åpne Produkter / Provisjon for konfigurert sats."
+        : "Core has no configured commission amount for the requested annual plan in your authorized catalog (unset). I will not guess. Open Products / Commission for the configured rate.";
+      facts.push("commission_calc: unset — no 5x multiplication performed");
+    } else if (amount === 0) {
+      naturalDraft = isNoFamily(locale)
+        ? "Konfigurert provisjon for aktuell variant er eksplisitt 0. Fem salg × 0 = 0. Skille dette fra manglende konfigurasjon."
+        : "Configured commission for the matching variant is explicitly 0. Five sales × 0 = 0. This is distinct from an unset rate.";
+      facts.push("commission_calc: zero; five_sales_total=0");
+    } else {
+      const total = amount * 5;
+      naturalDraft = isNoFamily(locale)
+        ? `Fra din autoriserte Core-katalog: provisjon ${amount} ${proish?.currency ?? "NOK"} (engangs per kvalifisert salg for den produktvarianten). Fem årsabonnement: 5 × ${amount} = ${total} ${proish?.currency ?? "NOK"}. Månedlige planer følger andre opptjeningsregler (etter andre betalte periode). Dette er opptjening — ikke utbetalingsdato.`
+        : `From your authorized Core catalog: commission ${amount} ${proish?.currency ?? "NOK"} (one-time per qualifying sale for that product variant). Five annual subscriptions: 5 × ${amount} = ${total} ${proish?.currency ?? "NOK"}. Monthly plans follow different earning rules (after the second paid period). This is earning — not a payout date.`;
+      facts.push(`commission_calc: unit=${amount}; quantity=5; total=${total}`);
+    }
+  } else if (isSellerEligibleProductsQuery(message)) {
+    naturalDraft = isNoFamily(locale)
+      ? products.length === 0
+        ? "Core viser ingen publiserte salgsprodukter for din selgerkonto akkurat nå (tomt — ikke det samme som null provisjon). Fullfør godkjenning/sertifisering og se Produkter i portalen."
+        : `Du kan selge ${products.length} publiserte produkt(er) fra din autoriserte katalog. Sertifisering og provisjon følger Core per produkt. Sales Partner-abonnement for bedrifter er et annet produkt — ikke forveksle med dine personlige Aipify-selgerrettigheter.`
+      : products.length === 0
+        ? "Core shows no published sale products for your seller account right now (empty — not the same as zero commission). Complete approval/certification and open Products in the portal."
+        : `You can sell ${products.length} published product(s) from your authorized catalog. Certification and commission follow Core per product. A company Sales Partner subscription is a different product — do not confuse it with your individual Aipify seller eligibility.`;
+  } else if (isSellerPayoutTimingQuery(message)) {
+    naturalDraft = isNoFamily(locale)
+      ? "Godkjente Aipify-regler: månedlige planer opptjenes etter andre reelle betalte periode; årlig/engangs etter første bekreftede betaling; fornyelser gir ikke ny provisjon. Utbetaling er manuell via oppgjør — jeg lover ikke dato uten ledger-status. Åpne Provisjon/Oppgjør for pending/earned/settled."
+      : "Approved Aipify rules: monthly plans earn after the second real paid period; annual/one-time after the first confirmed payment; renewals do not create new commission. Payout is manual via settlement — I will not promise a date without ledger status. Open Commission/Settlement for pending/earned/settled.";
+    facts.push(
+      `ledger_by_currency_json: ${JSON.stringify(view.ledgerByCurrency)}`,
+      `sales_by_status_json: ${JSON.stringify(view.salesByStatus)}`,
+    );
+  } else {
+    naturalDraft = isNoFamily(locale)
+      ? `Din selgerstatus er ${view.overview.partnerStatus ?? "ukjent"} med ${products.length} publiserte produkt(er) i Core. Åpne Produkter, Salgslenker og Provisjon for live detaljer.`
+      : `Your seller status is ${view.overview.partnerStatus ?? "unknown"} with ${products.length} published product(s) in Core. Open Products, Sales links, and Commission for live detail.`;
+  }
+
+  return pack({
+    facts,
+    naturalDraft,
+    sourceId: "seller-partner-overview",
+    sourceLabel: isNoFamily(locale) ? "Selgerkatalog" : "Seller catalog",
+    actionKeys: [],
+    productCards,
+  });
+}
