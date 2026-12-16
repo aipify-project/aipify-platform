@@ -34,7 +34,8 @@ function classify(pathname: string, search = "", method = "GET") {
 
 test("inventory covers all known always-privileged prefix families", () => {
   const inventory = listPlatformPrivilegedInventory();
-  assert.ok(inventory.alwaysPrivilegedPrefixes.length >= 14);
+  assert.ok(inventory.alwaysPrivilegedPrefixes.length >= 12);
+  assert.ok(inventory.stepUpPrefixes.length >= 4);
   assert.equal(inventory.platformDashedSlugPrefix, PLATFORM_DASHED_SLUG_PREFIX);
   assert.deepEqual(inventory.conditionalCommandBarPaths, [...CONDITIONAL_COMMAND_BAR_PATHS]);
 });
@@ -50,7 +51,6 @@ test("platform path families classify as platform_session", () => {
     "/api/customer-success-operations/overview",
     "/api/customer-success-operations/actions",
     "/api/compliance-governance-center/overview",
-    "/api/subscription-operations/overview",
     "/api/executive-operations-center/actions",
     "/api/aipify/install/unonight/status",
     "/api/voice-of-the-customer/feedback-center",
@@ -60,6 +60,19 @@ test("platform path families classify as platform_session", () => {
     const result = classify(path);
     assert.equal(result.privileged, true, path);
     assert.equal(result.kind, "platform_session", path);
+  }
+});
+
+test("critical financial paths classify as platform_step_up", () => {
+  for (const path of [
+    "/api/payment-operations/overview",
+    "/api/payment-analytics/summary",
+    "/api/revenue-operations/overview",
+    "/api/subscription-operations/overview",
+  ]) {
+    const result = classify(path);
+    assert.equal(result.privileged, true, path);
+    assert.equal(result.kind, "platform_step_up", path);
   }
 });
 

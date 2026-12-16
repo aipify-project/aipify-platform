@@ -24,6 +24,7 @@ function test(name: string, fn: () => void | Promise<void>) {
 }
 
 type MockTwoFactorStatus = {
+  enabled?: boolean;
   needs_enrollment: boolean;
   needs_verification: boolean;
   session_verified: boolean;
@@ -69,13 +70,31 @@ function buildMockSupabase(options: {
   } as unknown as SupabaseClient;
 }
 
+/** Legacy forced-verify status — Core V2 never returns this for platform/SUPER login. */
 const aal1Status: MockTwoFactorStatus = {
   needs_enrollment: false,
   needs_verification: true,
   session_verified: false,
 };
 
+/** Owner Policy V2: email OTP session — needs_verification false, session_verified may be false. */
+const emailOtpPlatformStatus: MockTwoFactorStatus = {
+  enabled: false,
+  needs_enrollment: false,
+  needs_verification: false,
+  session_verified: false,
+};
+
+/** Enrolled Authenticator but not session-verified — login OK; step-up blocked. */
+const enrolledUnverifiedStatus: MockTwoFactorStatus = {
+  enabled: true,
+  needs_enrollment: false,
+  needs_verification: false,
+  session_verified: false,
+};
+
 const aal2Status: MockTwoFactorStatus = {
+  enabled: true,
   needs_enrollment: false,
   needs_verification: false,
   session_verified: true,
@@ -100,7 +119,7 @@ async function main() {
     assert.equal(body.error, "Forbidden");
   });
 
-  await test("platform superadmin at AAL1 returns 403 mfa_required", async () => {
+  await test("platform superadmin with Core needs_verification still returns 403 mfa_required", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -110,6 +129,16 @@ async function main() {
     assert.equal(response?.status, 403);
     const body = await response?.json();
     assert.equal(body.error, "mfa_required");
+  });
+
+  await test("platform superadmin with email OTP session (no AAL2) is allowed", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: emailOtpPlatformStatus,
+    });
+    const response = await guardPrivilegedPlatformApi(supabase);
+    assert.equal(response, null);
   });
 
   await test("platform superadmin at verified AAL2 is allowed", async () => {
@@ -152,7 +181,17 @@ async function main() {
     assert.equal(response, null);
   });
 
-  await test("platform_admin_if requires AAL2 for platform admins", async () => {
+  await test("platform_admin_if allows email OTP session for platform admins", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: emailOtpPlatformStatus,
+    });
+    const response = await guardPlatformAdminAal2IfApplicable(supabase);
+    assert.equal(response, null);
+  });
+
+  await test("platform_admin_if denies when Core needs_verification", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -162,7 +201,17 @@ async function main() {
     assert.equal(response?.status, 403);
   });
 
-  await test("command-bar platform portal guard denies AAL1 before business logic", async () => {
+  await test("command-bar platform portal guard allows email OTP session", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: emailOtpPlatformStatus,
+    });
+    const guard = await guardPrivilegedPlatformPortalSession(supabase, "platform");
+    assert.equal(guard, null);
+  });
+
+  await test("command-bar platform portal guard denies Core needs_verification before business logic", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -187,28 +236,72 @@ async function main() {
     assert.equal(guard, null);
   });
 
-  await test("skills marketplace platform scope guard denies AAL1", async () => {
+  await test("skills marketplace platform scope guard allows email OTP session", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
-      twoFactor: aal1Status,
+      twoFactor: emailOtpPlatformStatus,
     });
     const guard = await guardPrivilegedPlatformScopeSession(supabase, "platform");
-    assert.equal(guard?.status, 403);
+    assert.equal(guard, null);
   });
 
-  await test("classification platform_session uses full platform guard", async () => {
+  await test("classification platform_session allows email OTP session", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
-      twoFactor: aal1Status,
+      twoFactor: emailOtpPlatformStatus,
     });
     const response = await guardPrivilegedPlatformApiByClassification(supabase, {
       privileged: true,
       kind: "platform_session",
       trigger: "/api/customer-success-operations",
     });
+    assert.equal(response, null);
+  });
+
+  await test("classification platform_step_up allows email OTP when Authenticator not enrolled", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: emailOtpPlatformStatus,
+    });
+    const response = await guardPrivilegedPlatformApiByClassification(supabase, {
+      privileged: true,
+      kind: "platform_step_up",
+      trigger: "/api/payment-operations",
+    });
+    assert.equal(response, null);
+  });
+
+  await test("classification platform_step_up denies enrolled MFA without session_verified", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: enrolledUnverifiedStatus,
+    });
+    const response = await guardPrivilegedPlatformApiByClassification(supabase, {
+      privileged: true,
+      kind: "platform_step_up",
+      trigger: "/api/payment-operations",
+    });
     assert.equal(response?.status, 403);
+    const body = await response?.json();
+    assert.equal(body.error, "mfa_required");
+  });
+
+  await test("classification platform_step_up allows enrolled MFA with session_verified", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: aal2Status,
+    });
+    const response = await guardPrivilegedPlatformApiByClassification(supabase, {
+      privileged: true,
+      kind: "platform_step_up",
+      trigger: "/api/payment-operations",
+    });
+    assert.equal(response, null);
   });
 
   await test("denied customer-success mutation invokes no RPC in handler contract", async () => {

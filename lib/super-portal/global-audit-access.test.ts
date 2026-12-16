@@ -132,13 +132,13 @@ async function main() {
       expected: { allowed: false, reason: "mfa_required" },
     },
     {
-      name: "super_admin without recovery codes",
+      name: "super_admin without recovery codes (optional under Owner Policy V2)",
       options: {
         user: { id: "u1" },
         role: "super_admin",
-        status: baseStatus({ recovery_codes_remaining: 0 }),
+        status: baseStatus({ recovery_codes_remaining: 0, enabled: false, required: false }),
       },
-      expected: { allowed: false, reason: "recovery_required" },
+      expected: { allowed: true },
     },
     {
       name: "authorized super_admin",

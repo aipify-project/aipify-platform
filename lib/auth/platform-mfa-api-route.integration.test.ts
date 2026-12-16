@@ -26,6 +26,8 @@ function buildRouteMockSupabase(options: {
   aal2?: boolean;
 }): MockSupabase {
   const rpcCalls: Array<{ fn: string; params?: Record<string, unknown> }> = [];
+  // aal2=false simulates Core still requiring verification (legacy / APP).
+  // Platform Owner Policy V2 returns needs_verification=false for platform admins.
   const twoFactor = options.aal2
     ? { needs_enrollment: false, needs_verification: false, session_verified: true }
     : { needs_enrollment: false, needs_verification: true, session_verified: false };

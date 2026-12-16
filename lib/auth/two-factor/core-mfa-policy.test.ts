@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import {
+  corePolicyNeedsAuthenticatorStepUp,
   corePolicyNeedsMfaGate,
   corePolicyRequiresMfaEnrollment,
 } from "./core-mfa-policy";
 
 assert.equal(
   corePolicyRequiresMfaEnrollment({ isPlatformOrSuperAdmin: true }),
-  true,
+  false,
 );
 assert.equal(
   corePolicyRequiresMfaEnrollment({ isPlatformOrSuperAdmin: false }),
@@ -49,7 +50,7 @@ const platformNoMfa = corePolicyNeedsMfaGate({
   actor: { isPlatformOrSuperAdmin: true },
 });
 assert.deepEqual(platformNoMfa, {
-  needsEnrollment: true,
+  needsEnrollment: false,
   needsVerification: false,
 });
 
@@ -61,7 +62,35 @@ const platformEnabled = corePolicyNeedsMfaGate({
 });
 assert.deepEqual(platformEnabled, {
   needsEnrollment: false,
-  needsVerification: true,
+  needsVerification: false,
 });
+
+assert.equal(
+  corePolicyNeedsAuthenticatorStepUp({
+    authenticated: true,
+    mfaEnabled: true,
+    sessionVerified: false,
+    actor: { isPlatformOrSuperAdmin: true },
+  }),
+  true,
+);
+assert.equal(
+  corePolicyNeedsAuthenticatorStepUp({
+    authenticated: true,
+    mfaEnabled: true,
+    sessionVerified: true,
+    actor: { isPlatformOrSuperAdmin: true },
+  }),
+  false,
+);
+assert.equal(
+  corePolicyNeedsAuthenticatorStepUp({
+    authenticated: true,
+    mfaEnabled: false,
+    sessionVerified: false,
+    actor: { isPlatformOrSuperAdmin: true },
+  }),
+  false,
+);
 
 console.log("core-mfa-policy.test.ts: all assertions passed");

@@ -1,0 +1,24 @@
+AIPIFY — AGENT 2 → AGENT 6 | AUTH POLICY V2 HANDOFF
+Date: 2026-12-16 | Coordination only — no Agent 6 code required for this P0
+
+OWNER DECISION
+  SUPER / PLATFORM: email OTP default; Authenticator optional (not mandatory).
+  Agent 2 owns Core RPC + Platform/Super gates. Agent 6 owns crypto inventory/policy design.
+
+PRESERVED (do not rotate / delete as part of this change)
+  - TOTP_ENCRYPTION_KEY / MFA AEAD key material (CBOM-SYM-003)
+  - user_two_factor_settings rows and encrypted secrets
+  - recovery code hashes
+  - is_session_two_factor_verified truthfulness (never invent AAL2)
+
+CBOM LABEL UPDATE (Agent 6 inventory when next refreshed)
+  CBOM-AUTH-001: Platform/SUPER login = email OTP (6-digit); Authenticator optional;
+  step-up required for critical financial Platform APIs when Authenticator is enrolled.
+  CBOM-AUTH-002: APP optional MFA — unchanged.
+
+OUT OF SCOPE FOR AGENT 6 ON THIS TASK
+  No MFA policy code changes by Agent 6.
+  No encryption key rotation.
+  No Quantum Phase 2 apply as part of this auth policy delta.
+
+END

@@ -82,11 +82,34 @@ export async function evaluatePlatformPrivilegedAccess(
     return { allowed: false, reason: "needs_enrollment" };
   }
 
-  if (status.needs_verification || !status.session_verified) {
+  // Owner policy V2: Platform/SUPER login uses email OTP. Do not require
+  // session_verified (AAL2) here — that would force Authenticator or fake it.
+  // Core `needs_verification` already encodes actor policy (false for platform).
+  if (status.needs_verification) {
     return { allowed: false, reason: "needs_verification" };
   }
 
   return { allowed: true, status };
+}
+
+/**
+ * Step-up for critical security / financial Platform operations.
+ * When Authenticator is enrolled, require a truthful session_verified mark.
+ * Never invents AAL2. When Authenticator is not enrolled, email OTP session is enough.
+ */
+export async function evaluatePlatformStepUpAccess(
+  supabase: SupabaseClient,
+): Promise<PlatformAccessEvaluation> {
+  const base = await evaluatePlatformPrivilegedAccess(supabase);
+  if (!base.allowed) {
+    return base;
+  }
+
+  if (base.status.enabled && !base.status.session_verified) {
+    return { allowed: false, reason: "needs_verification" };
+  }
+
+  return base;
 }
 
 export async function evaluatePlatformAdminAal2IfApplicable(
@@ -157,6 +180,26 @@ export async function guardPlatformAdminAal2IfApplicable(
   return mapEvaluationToApiResponse(evaluation);
 }
 
+export async function guardPlatformStepUpApi(
+  supabase: SupabaseClient,
+): Promise<NextResponse | null> {
+  let evaluation: PlatformAccessEvaluation;
+  try {
+    evaluation = await evaluatePlatformStepUpAccess(supabase);
+  } catch (error) {
+    if (error instanceof PlatformAuthGuardUnavailableError) {
+      return authGuardUnavailableResponse();
+    }
+    throw error;
+  }
+
+  if (evaluation.allowed) {
+    return null;
+  }
+
+  return mapEvaluationToApiResponse(evaluation);
+}
+
 export async function guardPrivilegedPlatformApiByClassification(
   supabase: SupabaseClient,
   classification: PlatformPrivilegedClassification,
@@ -167,6 +210,10 @@ export async function guardPrivilegedPlatformApiByClassification(
 
   if (classification.kind === "platform_admin_if") {
     return guardPlatformAdminAal2IfApplicable(supabase);
+  }
+
+  if (classification.kind === "platform_step_up") {
+    return guardPlatformStepUpApi(supabase);
   }
 
   return guardPrivilegedPlatformApi(supabase);

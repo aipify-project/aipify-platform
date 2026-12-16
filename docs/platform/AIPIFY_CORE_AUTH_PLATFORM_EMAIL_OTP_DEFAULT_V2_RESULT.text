@@ -1,0 +1,59 @@
+AIPIFY — CORE AUTH PLATFORM/SUPER EMAIL OTP DEFAULT V2 — RESULT
+Date: 2026-12-16 | Agent 2 | P0 Owner Policy Change
+Feature owner: PLATFORM / CORE (auth policy) · APP/EMPLOYEES/sellers unchanged
+
+================================================================================
+STATUS
+================================================================================
+CODE_COMPLETE: YES
+SQL_CANDIDATE: YES
+YES_PACK: YES (YES_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2)
+ROLLBACK: YES
+TESTS: PASS (platform MFA guards, core-mfa-policy, Super portal gates)
+SQL_APPLIED: PENDING (apply after push under owner decision)
+MERGED: PENDING
+DEPLOYMENT: PENDING
+OWNER_LOGIN_VERIFIED: PENDING (owner completes email OTP → /platform)
+
+================================================================================
+POLICY (Owner Decision 2026-12-16)
+================================================================================
+- SUPER / PLATFORM: six-digit email OTP is the default login method.
+- No mandatory Authenticator challenge for SUPER or PLATFORM login/dashboard.
+- Authenticator remains optional additional protection; enrollments + keys preserved.
+- Do not fake AAL2 / session_verified.
+- APP / EMPLOYEES / sellers: unchanged.
+- Critical financial APIs use step-up when Authenticator is enrolled
+  (payment-operations, payment-analytics, revenue-operations, subscription-operations).
+
+================================================================================
+CODE DELTA
+================================================================================
+Core SQL:
+  user_requires_two_factor → platform admins return false
+  get_two_factor_status → platform needs_verification always false (login)
+  session_verified remains truthful
+
+TS:
+  lib/auth/two-factor/core-mfa-policy.ts (V2 mirror + step-up helper)
+  lib/auth/platform-server-access.ts (no forced session_verified for login;
+    evaluatePlatformStepUpAccess for critical ops)
+  lib/auth/platform-privileged-request.ts (platform_step_up kind)
+  PlatformAccessGate / SuperAdminAccessGate (requireEnabled: false)
+  lib/super-portal/dashboard-access.ts (no recovery/Authenticator hard gate)
+
+================================================================================
+AGENT 6
+================================================================================
+Handoff: TOTP_ENCRYPTION_KEY untouched; MFA rows untouched; CBOM-AUTH-001 policy
+text should reflect email OTP default + optional Authenticator step-up.
+
+================================================================================
+NEXT
+================================================================================
+1) Push + open PR
+2) Apply SQL candidate / migration to Production Core
+3) Merge when CI green → Vercel Production
+4) Owner: email OTP login → /platform (and /super if applicable)
+
+END

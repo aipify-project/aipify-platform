@@ -1,0 +1,60 @@
+AIPIFY_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2 YES PACK
+Date: 2026-12-16 | Agent 2 | Owner Policy V2 — Platform/SUPER email OTP default
+env=qbcqoixhrvhnuwphefvw (Production Core)
+
+Exact YES token:
+YES_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2
+
+Owner decision authority (this task):
+  OWNER DECISION — PLATFORM AND SUPER AUTHENTICATION POLICY CHANGE
+  Remove mandatory Authenticator/TOTP for SUPER and PLATFORM.
+  Email OTP (6-digit) is the default login method.
+
+Also require:
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_fake_aal2=true
+confirm_preserve_mfa_enrollments=true
+confirm_preserve_totp_encryption_keys=true
+confirm_app_employees_sellers_unchanged=true
+confirm_no_tenant_isolation_change=true
+confirm_agent6_coordinated=true
+
+ACTION
+  Replace user_requires_two_factor so platform admins return false (optional Authenticator).
+  Replace get_two_factor_status so platform/SUPER never set needs_verification for login
+  even when Authenticator is enrolled. session_verified remains truthful (never faked).
+  APP / EMPLOYEES / sellers: unchanged (enabled MFA still requires verification).
+  Does NOT delete user_two_factor_settings, recovery codes, or encrypted TOTP secrets.
+  Does NOT change TOTP_ENCRYPTION_KEY / provider email OTP templates.
+
+GITHUB COMMIT
+  SHA=1f7f08b14273788910d1823ae15aa98ab72ed9b1
+  Branch=fix/platform-super-email-otp-default
+
+ARTIFACTS + SHA256 + LINKS
+  SQL: docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
+       SHA256=17fe200bfc8f6fdea8632d974232658aec996588ccfc38141b69e54b763d96cf
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
+  Rollback: docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_rollback.sql
+       SHA256=e6e2afdbec6be661c5e62bed349d5b258130788213161242cfa7bd0766a94e77
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_rollback.sql
+  Verify: docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_verify_readonly.sql
+       SHA256=88837e5b580ae484ec95edc424043f50278ef5bdee316fd3e479141b832a1068
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/docs/platform/sql-candidates/20261216124000_core_auth_mfa_policy_platform_email_otp_default_v2_verify_readonly.sql
+  Manifest: docs/platform/sql-candidates/AIPIFY_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2.sha256.txt
+  Migration: supabase/migrations/20261942100000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
+       https://github.com/aipify-project/aipify-platform/blob/1f7f08b14273788910d1823ae15aa98ab72ed9b1/supabase/migrations/20261942100000_core_auth_mfa_policy_platform_email_otp_default_v2.sql
+  RESULT: docs/platform/AIPIFY_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2_RESULT.text
+  Agent 6 handoff: docs/architecture/AIPIFY_AGENT_2_TO_AGENT_6_AUTH_POLICY_V2_HANDOFF.text
+
+PROVIDER CONFIG
+  No new provider YES required for this policy delta.
+  Existing passwordless email OTP (6-digit) + expiry/replay/rate-limit remain in force
+  (YES_AUTH_PASSWORDLESS_PROVIDER_CONFIG_V1 already shipped separately).
+
+AGENT 6 COORDINATION
+  TOTP encryption keys and MFA enrollment rows are preserved.
+  CBOM-AUTH-001 policy label updates to: Platform/SUPER email OTP default; Authenticator optional step-up.
+  Agent 6 must not rotate TOTP_ENCRYPTION_KEY as part of this change.
+
+END
