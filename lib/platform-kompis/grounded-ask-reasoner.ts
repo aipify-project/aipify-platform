@@ -8,7 +8,10 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requestKompisGroundedTextCompletion } from "@/lib/kompis-operator/grounded-completion";
+import { extractGroundedAskAnswerText } from "./grounded-ask-parse";
 import type { PlatformKompisWorkspace } from "./scope";
+
+export { extractGroundedAskAnswerText } from "./grounded-ask-parse";
 
 export type GroundedAskReasonerInput = {
   message: string;
@@ -36,12 +39,14 @@ function buildSystemPrompt(locale: string, workspace: PlatformKompisWorkspace): 
     "You are Aipify Kompis (Buddy in English UI) — a single trusted business companion.",
     "Answer naturally and helpfully from authorized Core evidence and page context.",
     "Never invent products, prices, commissions, licenses, customers, or permissions.",
-    "Never expose internal routing terms (capability keys, semantic outcomes, RPC names).",
+    "Never expose internal routing terms, evidence keys, RPC names, or raw field labels.",
     "Never claim you executed a write unless an approved tool result is present.",
     "If evidence is missing, say so calmly and suggest the next authorized step.",
     `Respond in locale "${locale}" unless the user clearly asks for another language.`,
     `Workspace: ${workspace}.`,
     "Use first person when natural. Be professional, warm, and concise.",
+    'Return JSON only: {"answer":"<customer-facing reply>","covered":true|false}.',
+    "The answer field must be plain natural language — never paste evidence key lines.",
   ].join("\n");
 }
 
@@ -77,6 +82,7 @@ function buildUserPrompt(input: GroundedAskReasonerInput): string {
 /**
  * Invoke the existing Core grounded completion after retrieval.
  * Fail closed to the retrieval draft when the provider is unavailable.
+ * Metering is best-effort: never block model reasoning solely on cost-control RPC failure.
  */
 export async function reasonAuthenticatedKompisAsk(
   input: GroundedAskReasonerInput,
@@ -86,9 +92,9 @@ export async function reasonAuthenticatedKompisAsk(
     user: buildUserPrompt(input),
     supabase: input.supabase,
     organizationId: input.organizationId ?? null,
-    // Meter when we have both a client and an organization; otherwise optional.
-    costControls:
-      input.supabase && input.organizationId ? "required" : "optional",
+    // Prefer metering when org context exists, but stay optional so a Core
+    // metering/circuit RPC miss does not disable general intelligence.
+    costControls: "optional",
   });
 
   if (!completion.ok || !completion.text.trim()) {
@@ -99,9 +105,18 @@ export async function reasonAuthenticatedKompisAsk(
     };
   }
 
+  const text = extractGroundedAskAnswerText(completion.text);
+  if (!text) {
+    return {
+      ok: false,
+      modelInvoked: false,
+      errorCode: "unparseable_completion",
+    };
+  }
+
   return {
     ok: true,
-    text: completion.text.trim(),
+    text,
     modelInvoked: true,
     modelProfile: completion.modelProfile,
   };

@@ -1482,24 +1482,14 @@ export async function orchestrateCompanionSearch(
   const authorizedEvidence = options.authorizedEvidence ?? null;
 
   const mergeAuthorizedEvidence = (result: PlatformSearchResult): PlatformSearchResult => {
+    // Facts are for model grounding only (ask.ts → reasonAuthenticatedKompisAsk).
+    // Never inject raw evidence keys into customer-visible directAnswer.
     const facts = authorizedEvidence?.facts?.filter((line) => line.trim()) ?? [];
     if (!authorizedEvidence || facts.length === 0) return result;
-    const factsBlock = facts.slice(0, 24).join("\n");
-    const prior = result.answer.directAnswer?.trim() ?? "";
-    const weakPrior =
-      !prior ||
-      result.answer.source === "fallback" ||
-      result.answer.confidence === "low";
     return {
       ...result,
       answer: {
         ...result.answer,
-        // Core facts ground synthesis; when prior knowledge is weak, evidence leads.
-        directAnswer: weakPrior
-          ? prior
-            ? `${factsBlock}\n\n${prior}`
-            : factsBlock
-          : `${prior}\n\n${factsBlock}`,
         sources: [
           {
             id: authorizedEvidence.sourceId,
