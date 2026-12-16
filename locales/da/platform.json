@@ -10217,7 +10217,7 @@
       "suggestionAppSalesPartnerResults": "Hvor finder jeg mine salgsresultater?",
       "appProductsPlanLine": "Din nuværende aftale inkluderer: {plan}.",
       "appProductsOwnedIntro": "Produkter og funktioner, du allerede har adgang til:",
-      "appProductsOwnedEmpty": "Jeg kunne ikke bekræfte ejede produkter for denne organisation endnu.",
+      "appProductsOwnedEmpty": "Ingen licenserede produkter er listet for denne organisation lige nu.",
       "appProductsAvailableIntro": "Produkter tilgængelige til køb eller aktivering (ikke ejet endnu):",
       "appProductsAvailableEmpty": "Ingen yderligere købsmuligheder er listet for denne organisation lige nu.",
       "appProductsNextStep": "Åbn Fakturering for at gennemgå aftalen, eller Moduler for at se, hvad der kan aktiveres.",

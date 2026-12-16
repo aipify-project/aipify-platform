@@ -10713,7 +10713,7 @@
       "suggestionAppSalesPartnerResults": "Gdzie znajdę wyniki sprzedaży?",
       "appProductsPlanLine": "Twoja bieżąca umowa obejmuje: {plan}.",
       "appProductsOwnedIntro": "Produkty i możliwości, do których masz już dostęp:",
-      "appProductsOwnedEmpty": "Nie udało się jeszcze potwierdzić posiadanych produktów dla tej organizacji.",
+      "appProductsOwnedEmpty": "Brak licencjonowanych produktów na liście dla tej organizacji w tej chwili.",
       "appProductsAvailableIntro": "Produkty dostępne do zakupu lub aktywacji (jeszcze nieposiadane):",
       "appProductsAvailableEmpty": "Brak dodatkowych opcji zakupu dla tej organizacji w tej chwili.",
       "appProductsNextStep": "Otwórz Rozliczenia, aby sprawdzić umowę, lub Moduły, aby zobaczyć, co można aktywować.",

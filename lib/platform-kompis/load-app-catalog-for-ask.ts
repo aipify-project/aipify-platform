@@ -25,8 +25,12 @@ import { applyApprovedStorePresentation } from "@/lib/app-portal/customer-catalo
 import { resolveCustomerCatalogAgainstCoreApp } from "@/lib/app-portal/customer-catalog/core-app-channel-filter";
 import { withAsyncTimeout } from "@/lib/core/async-with-timeout";
 
-/** Keep Core catalog reads inside the APP Kompis client ask budget (45s). */
-export const KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS = 12_000;
+/**
+ * Keep Core catalog reads inside the APP Kompis client ask budget (45s).
+ * Prefer finishing a real Product Store read over a fast empty soft-fail —
+ * explore and Kompis must share the same ownership evidence.
+ */
+export const KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS = 20_000;
 
 export type KompisCatalogProductCard = {
   id: string;
