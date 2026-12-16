@@ -38,8 +38,8 @@ export const COMPANION_CHAT_SCROLL_VIEWPORT_MODULE =
 /** Companion chat surfaces that must inherit the frozen scroll policy. */
 export const COMPANION_CHAT_SCROLL_SURFACE_PATHS = [
   "components/app/companion-experience/CompanionPanel.tsx",
-  "components/app/desktop/DesktopChatPanel.tsx",
   "components/app/assistant/AssistantChatPanel.tsx",
+  "components/platform/platform-kompis/PlatformKompisAssistantShell.tsx",
 ] as const;
 
 /**
@@ -56,20 +56,26 @@ export const COMPANION_CHAT_SCROLL_ROUTE_CONSUMERS = [
   {
     id: "full_companion_page",
     route: "/app/companion",
-    panel: "CompanionPanel",
+    panel: "CompanionPageClient",
     path: "app/app/companion/page.tsx",
   },
   {
     id: "desktop_companion",
     route: "/app/desktop/companion",
-    panel: "DesktopChatPanel",
-    path: "app/app/desktop/companion/page.tsx",
+    panel: "CompanionUnifiedSurface",
+    path: "components/app/desktop/DesktopChatPanel.tsx",
   },
   {
     id: "assistant_chat",
     route: "/app/assistant",
     panel: "AssistantChatPanel",
     path: "app/app/assistant/page.tsx",
+  },
+  {
+    id: "platform_kompis_shell",
+    route: "/platform/* · /app/* floating Kompis",
+    panel: "useCompanionChatScroll",
+    path: "components/platform/platform-kompis/PlatformKompisAssistantShell.tsx",
   },
 ] as const;
 

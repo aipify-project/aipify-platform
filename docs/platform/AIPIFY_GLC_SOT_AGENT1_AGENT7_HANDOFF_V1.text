@@ -6,8 +6,9 @@ Status: CONTRACT_LIVE in Core · durable Production SQL awaits owner YES
 ════════════════════════════════════════════════════════════════════════
 CONTRACT
 ════════════════════════════════════════════════════════════════════════
-Constant:
+Constants:
   GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
+  AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION
   lib/global-language-center/contract.ts
 
 Consumers must use:

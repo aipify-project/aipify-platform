@@ -10720,6 +10720,8 @@
       "mascotAlt": "Вітання від {name}",
       "feedbackUnavailableApp": "Збереження відгуків ще недоступне. Копіювання працює.",
       "startNewChat": "Почати новий чат",
+      "scrollToLatest": "Перейти до останнього повідомлення",
+      "scrollToLatestAria": "Перейти до останнього повідомлення в цій розмові",
       "suggestionPlatformOrgManage": "Як керувати організаціями клієнтів?",
       "suggestionPlatformOrgSubscriptions": "Де переглянути підписки клієнтів?",
       "suggestionPlatformOrgLicenses": "Як керувати ліцензіями клієнтів?",

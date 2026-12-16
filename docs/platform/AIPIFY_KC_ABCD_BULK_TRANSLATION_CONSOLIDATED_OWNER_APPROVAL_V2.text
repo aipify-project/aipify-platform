@@ -1,0 +1,120 @@
+AIPIFY KC — CONSOLIDATED OWNER APPROVAL V2
+Packs A–D + bulk actor E2E + durable translation jobs
+Date: 2026-12-16 | Agent 2
+Status: APPROVAL_READY · NOT APPLIED · sealed SQL NOT rewritten
+env_production_core = qbcqoixhrvhnuwphefvw
+SQL sealed baseline commit: c4715ea53000029616cb6d24d82d9575648481bb
+SHA256 re-verified 2026-12-16 (match Pack V1)
+
+HARD STOPS
+  No blanket public publication of all inventory.
+  No customer WK / Kompis Business auto-distribution.
+  No frozen Website Kompis public chain changes.
+  No paid translation without scoped YES.
+  No SQL rewrite of sealed candidates.
+
+Contracts:
+  GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
+  AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION
+
+════════════════════════════════════════════════════════════════════════
+EXECUTION ORDER
+════════════════════════════════════════════════════════════════════════
+Recommended protected SQL: A → B → C
+Pack D: independent anytime
+Bulk actor E2E: code gate flip after live evidence (no Pack A–D SQL)
+Durable translation jobs: separate SQL candidate when sealed (reuse existing
+  translation engine — no parallel system)
+
+Audience isolation before C:
+  A classifies only · B adds kompis_retrieval · C publishes public_aipify only
+
+════════════════════════════════════════════════════════════════════════
+PACK A — CLASSIFICATION
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
+forward_SHA256: 118efce83b552ae1cbb246df66f3d1883737293a97804a400cc48bd077a6fc04
+rollback_SHA256: ca856a41321d84c1a087a5677f2371b01f8646de73b22a2d1d2049ca0c94dd86
+verify_SHA256: 408afc4fb71a88acde02a782ebe74071887530d57d06d867975730e1a644dd2e
+FORWARD: docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1.sql
+ROLLBACK: docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1_rollback.sql
+VERIFY: docs/platform/sql-candidates/20261215220000_kc_classification_heal_aipify_internal_v1_verify_readonly.sql
+
+════════════════════════════════════════════════════════════════════════
+PACK B — KOMPIS RETRIEVAL PURPOSE
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+forward_SHA256: 9db2505ca19f4f4273579a084d94108b4bd611ff9f72eed62115871a0b983029
+rollback_SHA256: e5610df6de2c25711c073c184810a2368d7f75e13506c220560014c5a7bcdd8f
+verify_SHA256: 7138a840bb282fe8ae59dd7dc8087c9454473c6b21d0d0edc489d5a4de045672
+FORWARD: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1.sql
+ROLLBACK: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_rollback.sql
+VERIFY: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_verify_readonly.sql
+
+════════════════════════════════════════════════════════════════════════
+PACK C — PUBLICATION (public_aipify ONLY)
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
+forward_SHA256: 9f40d33656c099c17aad70e14ce64290ec6181e38c54a05282e985d52e0033b9
+rollback_SHA256: 4261e4c0fb4eb826c266751af3d20e5c29d2b1e2392a4106b4a56e0caad57ae1
+verify_SHA256: 6e5467296d43f36c7a5673a8d3bf202ea4166d056bfcf94bdd7ba9c82b375bf2
+FORWARD: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
+ROLLBACK: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
+VERIFY: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
+affected_rows_projected_after_A_B: 674
+
+════════════════════════════════════════════════════════════════════════
+PACK D — AUDIENCE / VISIBILITY REASSIGNMENT (independent)
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
+forward_SHA256: 8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
+rollback_SHA256: 337f4ce06cc3c910a186d8089f1033722ba549df2a4fa3087f9209b9a2924c32
+verify_SHA256: 17399b877202c89a88e14b25b052c07b17d47aac036961a954cf526ed78bf325
+FORWARD: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
+ROLLBACK: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
+VERIFY: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
+
+════════════════════════════════════════════════════════════════════════
+BULK — AUTHENTICATED_ACTOR_E2E (code gate · not Pack A–D SQL)
+════════════════════════════════════════════════════════════════════════
+Status: AUTHENTICATED_ACTOR_E2E=MISSING in
+  lib/platform-knowledge-evolution/csv-import/distribution.ts
+TOKEN: YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_blanket_publish_all=true
+confirm_no_customer_wk_distribution=true
+confirm_preview_confirm_audit_required=true
+Until YES: bulk publish/unpublish/archive UI stays disabled; individual
+Save / Approve / Publish remain available.
+
+════════════════════════════════════════════════════════════════════════
+DURABLE TRANSLATION JOB STORAGE / WORKER
+════════════════════════════════════════════════════════════════════════
+Status: process-local today · reuse existing translation engine only
+TOKEN: YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_draft_until_approved=true
+confirm_no_auto_publish=true
+confirm_no_overwrite_approved_without_revision=true
+confirm_no_parallel_translation_engine=true
+Attach sealed SQL candidate SHA256 before execute (not yet prepared as
+executable apply pack — narrative gate only).
+
+Paid translation batches remain separately gated (Y2 / scoped batch YES).
+
+════════════════════════════════════════════════════════════════════════
+RELATED — GLOBAL LANGUAGE CENTER Y1 (separate pack)
+════════════════════════════════════════════════════════════════════════
+docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_SEALED_YES_PACK.text
+forward 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+rollback 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+verify abbec406153b131f712e8374568114fb095e02345b00e23093198eda9fcc091d
+
+Agent 1 / Agent 7: consume SoT contracts; no module-local language arrays.
+Agent 7: Kompis Business invite/checkout/appearance remain A7/A1 owned.
+
+Prior narrative packs (superseded for consolidation presentation; SQL unchanged):
+  docs/platform/AIPIFY_KC_PACKS_ABCD_CONSOLIDATED_OWNER_APPROVAL_V1.text
+  docs/platform/AIPIFY_KC_BULK_ACTOR_E2E_AND_TRANSLATION_JOBS_YES_GATES_V1.text
+
+END

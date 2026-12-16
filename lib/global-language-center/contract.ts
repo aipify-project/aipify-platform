@@ -64,3 +64,29 @@ export const GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH = {
   automaticPublicationForbidden: true,
   frozenWebsiteKompisPublicChainPreserved: true,
 } as const;
+
+/**
+ * Permanent system-propagation contract — authoritative Core data must flow
+ * outward to APP / Platform / Partners consumers. No duplicated parallel truth.
+ * Language registry is one instance of this rule (see GLOBAL_LANGUAGE_CENTER_*).
+ */
+export const AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION = {
+  id: "AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION",
+  permanent: true,
+  featureOwner: "PLATFORM ADMIN",
+  coordinatingAgents: ["agent_1", "agent_2", "agent_7"] as const,
+  languageRegistry: GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.id,
+  rules: [
+    "authoritative_data_lives_in_core_contracts_only",
+    "modules_consume_shared_apis_not_local_copies",
+    "no_module_local_hardcoded_active_language_arrays",
+    "no_competing_sql_enablement_registries",
+    "no_parallel_translation_engines",
+    "frozen_website_kompis_public_chain_preserved",
+  ] as const,
+  forbidden: [
+    "duplicated_authoritative_datasets",
+    "surface_local_language_lists",
+    "bypass_core_locale_registry",
+  ] as const,
+} as const;

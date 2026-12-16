@@ -1,0 +1,78 @@
+AIPIFY GLOBAL LANGUAGE CENTER V1 — Y1 PRODUCTION SEALED YES PACK (COMPLETE)
+Status: READY_FOR_OWNER_YES · SQL_APPLY=NO until exact token
+Date: 2026-12-16
+Agent: 2
+env: qbcqoixhrvhnuwphefvw (Production Core ONLY)
+
+Does NOT authorize paid OpenAI, GSC writes, automatic publication, email send,
+or Website Kompis public-chain changes.
+
+======================================================================
+1. AUTHORIZES
+======================================================================
+Apply durable Language Center persistence tables + SECURITY DEFINER RPCs on
+Production qbcqoixhrvhnuwphefvw. Authoritative locale enablement remains
+TypeScript + GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH /
+AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION.
+FORBIDDEN: competing aipify_locale_registry.
+
+Prerequisite: Staging Y1 apply/postflight preferred (or owner waives).
+
+======================================================================
+2. CANDIDATE FILES + SHA256 (verified 2026-12-16)
+======================================================================
+FORWARD:
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  SHA256: 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+
+ROLLBACK:
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  SHA256: 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+
+VERIFY (read-only):
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1_verify_readonly.sql
+  SHA256: abbec406153b131f712e8374568114fb095e02345b00e23093198eda9fcc091d
+
+RESULT / contract:
+  docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_RESULT.text
+  lib/global-language-center/contract.ts
+    → GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
+    → AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION
+
+GitHub commit SHA: 71b602e77995bc73a62ee79061ae9358bcc06e17
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/71b602e77995bc73a62ee79061ae9358bcc06e17/docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_SEALED_YES_PACK.text
+
+Staging peer pack (not this token):
+  docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
+
+======================================================================
+3. OWNER TOKEN
+======================================================================
+YES LANGUAGE_CENTER_Y1_PRODUCTION_PERSISTENCE_V1 qbcqoixhrvhnuwphefvw 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+
+Also set:
+AIPIFY_LANGUAGE_CENTER_Y1_EXECUTE=1
+AIPIFY_LANGUAGE_CENTER_Y1_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+
+======================================================================
+4. PREFLIGHT / POSTFLIGHT
+======================================================================
+Preflight: run VERIFY SQL — platform_language_definitions expect null;
+  competing_locale_registry_must_be_null expect null.
+Postflight: all five tables non-null; RPCs present; anon/authenticated
+  direct select false; GET /api/platform/language-center durable=true;
+  draft locale survives second App instance; paid/GSC/email gates false;
+  frozen Website Kompis public chain unchanged.
+
+======================================================================
+5. EXPLICITLY NOT AUTHORIZED
+======================================================================
+Paid translation (Y2) · GSC writes (Y3) · canonical URL migration (Y4) ·
+FAQ translation_group_id (Y5) · email send (Y6) · automatic KC publication ·
+any Website Kompis public answer chain edit
+
+END
