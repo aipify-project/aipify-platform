@@ -7,7 +7,9 @@
 export type PlatformPrivilegedKind =
   | "none"
   | "platform_session"
-  | "platform_admin_if";
+  | "platform_admin_if"
+  /** Critical security / financial ops — Authenticator step-up when enrolled. */
+  | "platform_step_up";
 
 export type PlatformPrivilegedClassification = {
   privileged: boolean;
@@ -21,7 +23,10 @@ export type ClassifyPrivilegedPlatformRequestInput = {
   searchParams?: URLSearchParams | Record<string, string | string[] | undefined>;
 };
 
-/** Always require Platform role + verified AAL2 (pathname prefix families). */
+/**
+ * Platform role + authorized email-OTP session (Owner Policy V2).
+ * Does not require Authenticator/AAL2 for ordinary Platform access.
+ */
 export const PLATFORM_SESSION_PREFIXES = [
   "/api/platform/",
   "/api/platform-admin/",
@@ -33,15 +38,22 @@ export const PLATFORM_SESSION_PREFIXES = [
   "/api/customer-lifecycle-center",
   "/api/executive-operations-center",
   "/api/global-announcements",
-  "/api/payment-operations",
   "/api/payment-provider-health",
-  "/api/payment-analytics",
   "/api/product-roadmap",
   "/api/release-center",
-  "/api/revenue-operations",
-  "/api/subscription-operations",
   "/api/voice-of-the-customer",
   "/api/aipify/install/unonight",
+] as const;
+
+/**
+ * Critical security / financial operations — step-up when Authenticator is enrolled.
+ * session_verified must be truthful; never invent AAL2.
+ */
+export const PLATFORM_STEP_UP_PREFIXES = [
+  "/api/payment-operations",
+  "/api/payment-analytics",
+  "/api/revenue-operations",
+  "/api/subscription-operations",
 ] as const;
 
 /** Matches /api/platform-* slugs (not /api/platform/ nested routes). */
@@ -208,6 +220,12 @@ export function classifyPrivilegedPlatformRequest(
     }
   }
 
+  for (const prefix of PLATFORM_STEP_UP_PREFIXES) {
+    if (matchesPrefix(pathname, prefix)) {
+      return { privileged: true, kind: "platform_step_up", trigger: prefix };
+    }
+  }
+
   if (isPlatformDashedSlugRoute(pathname)) {
     return { privileged: true, kind: "platform_session", trigger: PLATFORM_DASHED_SLUG_PREFIX };
   }
@@ -230,6 +248,7 @@ export function isPrivilegedPlatformApiPath(pathname: string): boolean {
 export function listPlatformPrivilegedInventory() {
   return {
     alwaysPrivilegedPrefixes: [...PLATFORM_SESSION_PREFIXES],
+    stepUpPrefixes: [...PLATFORM_STEP_UP_PREFIXES],
     platformDashedSlugPrefix: PLATFORM_DASHED_SLUG_PREFIX,
     platformAdminIfPrefixes: [...PLATFORM_ADMIN_IF_PREFIXES],
     conditionalCommandBarPaths: [...CONDITIONAL_COMMAND_BAR_PATHS],

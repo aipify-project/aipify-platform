@@ -19,8 +19,9 @@ export {
 /**
  * Server-side gate for Super portal privileged read surfaces
  * (dashboard aggregates, global audit / revision log).
- * Matches Super UI: active super_admin + enabled 2FA + ≥1 recovery code + verified session.
- * Fail-closed for platform_support, customers, anonymous, and incomplete MFA.
+ * Owner Policy V2: active super_admin + authorized email-OTP session.
+ * Authenticator / recovery codes remain optional (not mandatory for dashboard).
+ * Fail-closed for platform_support, customers, and anonymous.
  */
 export type SuperPortalDashboardAccessDenyReason =
   | "unauthenticated"
@@ -33,6 +34,10 @@ export type SuperPortalDashboardAccessEvaluation =
   | { allowed: true }
   | { allowed: false; reason: SuperPortalDashboardAccessDenyReason };
 
+/**
+ * @deprecated Owner Policy V2 — Authenticator is optional for Super dashboard.
+ * Retained for callers that still display optional MFA health; not used as a hard gate.
+ */
 export function meetsSuperPortalDashboardTwoFactorPolicy(
   status: Extract<PlatformAccessEvaluation, { allowed: true }>["status"],
 ): boolean {
@@ -67,10 +72,6 @@ export async function evaluateSuperPortalDashboardAccess(
   const profile = await getPlatformProfile(supabase);
   if (!profile || profile.role !== "super_admin") {
     return { allowed: false, reason: "forbidden" };
-  }
-
-  if (!meetsSuperPortalDashboardTwoFactorPolicy(privileged.status)) {
-    return { allowed: false, reason: "recovery_required" };
   }
 
   return { allowed: true };

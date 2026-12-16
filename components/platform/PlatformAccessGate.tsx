@@ -1,8 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
-import { buildMfaEnrollPath } from "@/lib/auth/two-factor/mfa-portal-routing";
 import { useTwoFactorSessionGate } from "@/lib/auth/use-two-factor-session-gate";
 
 const PLATFORM_SESSION_AUDIT_KEY = "aipify-platform-admin-session-audit";
@@ -13,19 +11,20 @@ type PlatformAccessGateProps = {
   children: ReactNode;
 };
 
+/**
+ * Platform shell gate — Owner Policy V2.
+ * Email OTP session is enough; Authenticator is optional (not requireEnabled).
+ * Core `needs_verification` / `needs_enrollment` still redirect via twoFactorRedirectPath.
+ */
 export default function PlatformAccessGate({
   loadingLabel,
   twoFactorRequiredLabel,
   children,
 }: PlatformAccessGateProps) {
-  const router = useRouter();
   const auditSentRef = useRef(false);
 
   const { ready, blockedReason } = useTwoFactorSessionGate({
-    requireEnabled: true,
-    onRequireEnabled: (pathname) => {
-      router.replace(buildMfaEnrollPath(pathname, "platform"));
-    },
+    requireEnabled: false,
   });
 
   useEffect(() => {

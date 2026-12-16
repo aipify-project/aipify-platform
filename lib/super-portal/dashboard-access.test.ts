@@ -119,14 +119,20 @@ async function main() {
   }
 
   {
+    // Owner Policy V2: recovery codes optional — email OTP session is enough.
     const result = await evaluateSuperPortalDashboardAccess(
       buildMockSupabase({
         user: { id: "u1" },
         role: "super_admin",
-        status: baseStatus({ recovery_codes_remaining: 0 }),
+        status: baseStatus({
+          enabled: false,
+          recovery_codes_remaining: 0,
+          required: false,
+          session_verified: false,
+        }),
       }),
     );
-    assert.deepEqual(result, { allowed: false, reason: "recovery_required" });
+    assert.deepEqual(result, { allowed: true });
   }
 
   {

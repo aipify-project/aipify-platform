@@ -279,27 +279,23 @@ async function main() {
     "mfa_required",
   );
 
-  assertDeny(
-    await simulateDashboardGet({
+  // Owner Policy V2: recovery codes / Authenticator optional for Super dashboard.
+  {
+    const result = await simulateDashboardGet({
       user: { id: "super-1" },
       role: "super_admin",
-      status: baseStatus({ recovery_codes_remaining: 0 }),
-      dashboardRpc: "not_called",
-    }),
-    403,
-    "recovery_required",
-  );
-
-  assertDeny(
-    await simulateDashboardGet({
-      user: { id: "super-1" },
-      role: "super_admin",
-      status: baseStatus({ enabled: false }),
-      dashboardRpc: "not_called",
-    }),
-    403,
-    "recovery_required",
-  );
+      status: baseStatus({
+        enabled: false,
+        recovery_codes_remaining: 0,
+        required: false,
+        session_verified: false,
+        needs_enrollment: false,
+        needs_verification: false,
+      }),
+    });
+    assert.equal(result.status, 200);
+    assert.equal(result.dashboardRpcCalled, true);
+  }
 
   {
     const result = await simulateDashboardGet({

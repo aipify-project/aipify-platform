@@ -209,15 +209,6 @@ const DENY_CASES: Array<{
     },
     expectedReason: "mfa_required",
   },
-  {
-    name: "no recovery codes",
-    options: {
-      user: { id: "u1" },
-      role: "super_admin",
-      status: baseStatus({ recovery_codes_remaining: 0 }),
-    },
-    expectedReason: "recovery_required",
-  },
 ];
 
 const ROUTES: Array<{ method: "GET" | "POST"; rpc: RpcName; label: string }> = [

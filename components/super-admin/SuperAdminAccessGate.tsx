@@ -1,8 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { type ReactNode } from "react";
-import { buildMfaEnrollPath } from "@/lib/auth/two-factor/mfa-portal-routing";
 import { useTwoFactorSessionGate } from "@/lib/auth/use-two-factor-session-gate";
 
 type SuperAdminAccessGateProps = {
@@ -11,25 +9,18 @@ type SuperAdminAccessGateProps = {
   children: ReactNode;
 };
 
+/**
+ * Super shell gate — Owner Policy V2.
+ * Email OTP session is enough; Authenticator + recovery codes are optional.
+ * Role enforcement remains server-side (super_admin).
+ */
 export default function SuperAdminAccessGate({
   loadingLabel,
   recoveryRequiredLabel,
   children,
 }: SuperAdminAccessGateProps) {
-  const router = useRouter();
-
   const { ready, blockedReason } = useTwoFactorSessionGate({
-    requireEnabled: true,
-    onRequireEnabled: (pathname) => {
-      router.replace(buildMfaEnrollPath(pathname, "platform"));
-    },
-    validateStatus: (status) =>
-      status.enabled && (status.recovery_codes_remaining ?? 0) >= 1,
-    onBlocked: (reason) => {
-      if (reason === "validation_failed") {
-        router.replace(buildMfaEnrollPath("/super", "platform"));
-      }
-    },
+    requireEnabled: false,
   });
 
   if (blockedReason) {
