@@ -24,3 +24,12 @@ CONSTRAINTS
 
 SUGGESTED OWNER TOKEN
 YES_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1
+
+GITHUB_MERGE_SHA
+3340cbed8d92a60b0f530bef8648e938c611000d
+
+DIRECT LINKS
+https://github.com/aipify-project/aipify-platform/blob/3340cbed8d92a60b0f530bef8648e938c611000d/docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3340cbed8d92a60b0f530bef8648e938c611000d/docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3340cbed8d92a60b0f530bef8648e938c611000d/docs/platform/AIPIFY_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/3340cbed8d92a60b0f530bef8648e938c611000d/docs/platform/AIPIFY_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1_YES_PACK.text
