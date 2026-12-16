@@ -3,6 +3,10 @@
 import type { CatalogDisplayPlan, CatalogInterval, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
 import { computeAnnualSavings } from "@/lib/app-portal/customer-catalog/annual-savings";
+import {
+  evaluateOwnershipPurchaseGuard,
+  sortPlansWithFeaturedFirst,
+} from "@/lib/app-portal/customer-catalog/ownership-purchase-guard";
 import { catalogIntervalLabel, formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
 import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
@@ -24,14 +28,18 @@ const intervals = ["month", "year", "one_time"] as const;
 
 export function ProductStorePlans({ product, title, description, labels, locale, initialInterval }: Props) {
   const radioName = useId();
-  const plans: CatalogDisplayPlan[] = product.plans?.length ? product.plans : product.prices.map((price, index) => ({
-    id: price.offerId ?? `price-${index}`,
-    label: catalogIntervalLabel(price.interval, labels),
-    quota: null,
-    quotaKind: "none",
-    annualRenewsQuotaMonthly: false,
-    prices: [{ ...price, tax: price.tax ?? "unknown" }],
-  }));
+  const plans: CatalogDisplayPlan[] = sortPlansWithFeaturedFirst(
+    product.plans?.length
+      ? product.plans
+      : product.prices.map((price, index) => ({
+          id: price.offerId ?? `price-${index}`,
+          label: catalogIntervalLabel(price.interval, labels),
+          quota: null,
+          quotaKind: "none" as const,
+          annualRenewsQuotaMonthly: false,
+          prices: [{ ...price, tax: price.tax ?? "unknown" }],
+        })),
+  );
   const available = intervals.filter((interval) => plans.some((plan) => plan.prices.some((price) => price.interval === interval)));
   const [chosenInterval, setChosenInterval] = useState<CatalogInterval | null>(initialInterval);
   const interval = chosenInterval && available.includes(chosenInterval) ? chosenInterval : available[0] ?? null;
@@ -44,7 +52,14 @@ export function ProductStorePlans({ product, title, description, labels, locale,
     (product.plans?.length ? price.variantKey === selected?.id : price.offerId === selected?.id),
   ) : [];
   const selectedOffer = eligibleOffers.length === 1 ? eligibleOffers[0] : null;
-  const canBuy = Boolean(selectedOffer) && product.checkoutEnabled && product.state === "not_licensed" && !product.lifetime;
+  const ownership = evaluateOwnershipPurchaseGuard({
+    product,
+    selectedPlanId: selected?.id ?? null,
+  });
+  const canBuy =
+    Boolean(selectedOffer) &&
+    ownership.mayOfferPurchase &&
+    !ownership.isCurrentPlan;
 
   if (product.lifetime) return <p className="text-sm">{labels.stateLifetime}</p>;
   if (!plans.length) return <p className="text-sm" role="status">{labels.priceUnavailable}</p>;
@@ -99,6 +114,9 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                   {picked ? <AipifyIcon icon={AIPIFY_APP_ICONS["action.select"]} tone="success" /> : null}
                 </span>
                 <span className="break-words text-base font-semibold">{plan.label}</span>
+                {plan.featured ? (
+                  <span className="text-xs font-semibold text-[color:var(--app-primary)]">{labels.featuredPlan}</span>
+                ) : null}
                 {product.currentPlanId === plan.id ? <span className="text-xs font-semibold text-emerald-900">{labels.currentPlan}</span> : null}
                 {plan.quota ? <span className="text-lg font-semibold tabular-nums">{plan.quota}</span> : null}
                 {plan.quota && plan.quotaKind === "lifetime_total" ? <span className="text-sm">{labels.quotaTotal}</span> : null}
@@ -126,7 +144,9 @@ export function ProductStorePlans({ product, title, description, labels, locale,
           <p className="text-sm font-semibold">{labels.orderSummary}</p>
           <p className="mt-1 break-words text-sm">{selected.label}</p>
           {selectedPrice ? <p className="tabular-nums text-sm">{formatCatalogPrice(selectedPrice.amount, selectedPrice.currency, locale)}</p> : null}
-          {canBuy ? (
+          {ownership.owned || ownership.lifetime || ownership.isCurrentPlan ? (
+            <p className="mt-2 text-sm text-emerald-900">{labels.alreadyOwned}</p>
+          ) : canBuy ? (
             <button type="button" onClick={() => setPurchase(true)}
               className={`mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white ${AppPremiumShell.focusRing}`}>
               <AipifyIcon icon={AIPIFY_APP_ICONS["action.next"]} size={16} /> {labels.startPurchase}

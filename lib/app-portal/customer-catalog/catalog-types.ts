@@ -36,6 +36,8 @@ export type CatalogDisplayPlan = {
   quotaKind: "lifetime_total" | "monthly_renewing" | "annual_pool" | "unit_count" | "none";
   annualRenewsQuotaMonthly: boolean;
   prices: CatalogPlanPrice[];
+  /** Sealed manifest featured tier (e.g. Storage 25 GB) — display only. */
+  featured?: boolean;
 };
 
 export type CatalogFamilyTitleKey =

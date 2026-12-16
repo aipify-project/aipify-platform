@@ -49,10 +49,11 @@ export default async function SalesPartnerMyProductsPage() {
         >
           <SalesPartnerSellerSalesProductsPanel
             labels={labels}
-            sellerActive
+            sellerActive={catalog.sellerActive}
             trackingReady={catalog.coreReady}
             generalReferralToken={null}
             products={catalog.products}
+            promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
           />
         </Suspense>
         <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />

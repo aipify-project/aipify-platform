@@ -130,5 +130,7 @@
     "extraEmployeeBenefit2": "Mensual o anual",
     "extraEmployeeBenefit3": "Requiere Kompis Business activo",
     "annualSavings": "Ahorra {amount} frente al pago mensual"
-  }
+  },
+  "featuredPlan": "Destacado",
+  "alreadyOwned": "Ya incluido en tu espacio de trabajo — se conserva el acceso existente."
 }

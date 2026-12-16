@@ -29,6 +29,7 @@ type ManifestSlice = {
     interval: CatalogInterval;
     unitAmountMinor: number;
     currency: "NOK";
+    featured?: boolean;
   }>;
 };
 
@@ -39,7 +40,10 @@ function tierIdFromManifestKey(manifestKey: string): string {
 function pricesFromMinorRows(
   rows: ManifestSlice["rows"],
 ): { prices: CatalogPlanPrice[]; plans: CatalogDisplayPlan[] } {
-  const byTier = new Map<string, { label: string; prices: CatalogPlanPrice[] }>();
+  const byTier = new Map<
+    string,
+    { label: string; prices: CatalogPlanPrice[]; featured: boolean }
+  >();
   for (const row of rows) {
     const tierKey = tierIdFromManifestKey(row.manifestKey);
     const amount = row.unitAmountMinor / 100;
@@ -49,11 +53,13 @@ function pricesFromMinorRows(
       interval: row.interval,
       tax: "exclusive",
     };
-  const existing = byTier.get(tierKey) ?? {
+    const existing = byTier.get(tierKey) ?? {
       label: row.capacityLabel,
       prices: [],
+      featured: false,
     };
     existing.prices.push(price);
+    if (row.featured) existing.featured = true;
     byTier.set(tierKey, existing);
   }
 
@@ -69,9 +75,11 @@ function pricesFromMinorRows(
       quotaKind: "unit_count",
       annualRenewsQuotaMonthly: false,
       prices: group.prices,
+      featured: group.featured || undefined,
     });
   }
   plans.sort((a, b) => {
+    if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1;
     const am = a.prices.find((p) => p.interval === "month")?.amount ?? 0;
     const bm = b.prices.find((p) => p.interval === "month")?.amount ?? 0;
     return am - bm;

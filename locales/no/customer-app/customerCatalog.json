@@ -130,5 +130,7 @@
     "extraEmployeeBenefit2": "Måned eller år",
     "extraEmployeeBenefit3": "Krever aktiv Kompis Bedrift",
     "annualSavings": "Spar {amount} sammenlignet med månedlig betaling"
-  }
+  },
+  "featuredPlan": "Anbefalt",
+  "alreadyOwned": "Allerede inkludert i arbeidsområdet — eksisterende tilgang beholdes."
 }

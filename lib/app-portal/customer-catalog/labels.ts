@@ -18,6 +18,8 @@ export type CustomerCatalogLabels = {
   retry: string;
   capacityUsed: string;
   currentPlan: string;
+  featuredPlan: string;
+  alreadyOwned: string;
   quotaTotal: string;
   quotaMonthly: string;
   taxInclusive: string;
@@ -133,6 +135,8 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     retry: pick("retry"),
     capacityUsed: pick("capacityUsed"),
     currentPlan: pick("currentPlan"),
+    featuredPlan: pick("featuredPlan"),
+    alreadyOwned: pick("alreadyOwned"),
     quotaTotal: pick("quotaTotal"),
     quotaMonthly: pick("quotaMonthly"),
     taxInclusive: pick("taxInclusive"),
