@@ -40,7 +40,6 @@ export function buildAgent1FamilyReadinessHandoff() {
     blockers: [
       ...(BOOKING_DURABLE_SAFETY_VERIFIED ? [] : ["production_overlap_missing"]),
       ...(BOOKING_V2_DURABLE_WRITERS_APPLIED ? [] : ["v7_writer_rpcs_not_applied"]),
-      "staging_overlap_missing",
       "entitlement_inactive",
       "checkout_closed",
       "authorized_staging_smoke_pending",

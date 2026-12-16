@@ -16,6 +16,7 @@ CODE_COMPLETE=true (V7 durable repository + fail-closed APIs + SQL candidates)
 MERGED=pending this PR
 PRODUCTION_DEPLOYED=unknown
 PRODUCTION_OVERLAP_SQL_APPLIED=true (V6; do not reapply)
+STAGING_OVERLAP_SQL_APPLIED=true (Token A honored 2026-12-16 on auedugihkduoaikfusqe)
 BOOKING_DURABLE_RUNTIME_VERIFIED=false (writers not applied)
 RENTAL_DURABLE_RUNTIME_VERIFIED=false (rental schema missing; booking_v2 insufficient alone)
 CALENDAR_RUNTIME_VERIFIED=false
@@ -49,7 +50,8 @@ STAGING / PRODUCTION FACTS
 ════════════════════════════════════════════════════════════════════════
 
 Production qbcqoixhrvhnuwphefvw: booking_v2_reservations PRESENT (V6)
-Staging auedugihkduoaikfusqe: booking_v2_reservations NULL — needs Token A before writers
+Staging auedugihkduoaikfusqe: booking_v2_reservations PRESENT (Token A PASS)
+  Evidence: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V7_STAGING_OVERLAP_SQL_APPLY_RESULT.text
 
 ════════════════════════════════════════════════════════════════════════
 EXACT YES TOKENS REQUIRED NEXT
@@ -57,14 +59,13 @@ EXACT YES TOKENS REQUIRED NEXT
 
 Full pack: docs/architecture/AIPIFY_AGENT_5_BOOKING_V2_WRITERS_STAGING_OVERLAP_OWNER_YES_PACK_V7.text
 
-1) YES_BOOKING_RENTAL_V7_OVERLAP_SAFETY_SQL_STAGING_CORE_AIPIFY_GROUP_AS
-   Staging only · sealed V6 forward SHA 06f179fc…
+1) YES_BOOKING_RENTAL_V7_OVERLAP_SAFETY_SQL_STAGING_CORE_AIPIFY_GROUP_AS — HONORED
 
 2) YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_STAGING_CORE_AIPIFY_GROUP_AS
-   After (1) · writers forward SHA 7d6798ec…
+   writers forward SHA 7d6798ec…
 
 3) YES_BOOKING_RENTAL_V7_DURABLE_WRITERS_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
-   Production writers only (overlap already applied) · same writers SHA 7d6798ec…
+   Production writers only · same writers SHA 7d6798ec…
 
 Isolated staging tenant smoke + purchase YES remain separate.
 

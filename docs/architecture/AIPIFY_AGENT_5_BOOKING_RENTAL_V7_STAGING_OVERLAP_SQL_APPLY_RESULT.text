@@ -1,0 +1,39 @@
+AIPIFY AGENT 5 — BOOKING/RENTAL OVERLAP SQL STAGING APPLY RESULT V7
+Date: 2026-12-16T07:15:38Z
+Token: YES_BOOKING_RENTAL_V7_OVERLAP_SAFETY_SQL_STAGING_CORE_AIPIFY_GROUP_AS
+Target: auedugihkduoaikfusqe (Staging Core ONLY)
+Forward SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+Production NOT targeted by this YES
+Writers/checkout/entitlements: NOT included
+
+=== FORWARD APPLY ===
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[]
+FORWARD_DONE
+
+=== VERIFY (individual) ===
+--- verify_1 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"table_name":"booking_v2_reservations","rls_enabled":true}]
+--- verify_2 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"conname":"booking_v2_reservations_idempotency_uq","contype":"u"},{"conname":"booking_v2_reservations_range_chk","contype":"c"}]
+--- verify_3 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"indexname":"booking_v2_reservations_tenant_resource_time_idx"},{"indexname":"booking_v2_reservations_tenant_staff_time_idx"}]
+--- verify_4 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[]
+--- verify_5 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"proname":"booking_v2_staff_overlap_exists","anon_exec":false,"auth_exec":false,"public_exec":false}]
+--- verify_6 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"booking_v2_row_count":0}]
+--- verify_7 ---
+Supabase project: auedugihkduoaikfusqe (explicit --project)
+[{"booking_v2_table":"booking_v2_reservations"}]
+STAGING_OVERLAP_SQL_APPLY=PASS
+EXECUTED=true
+CHECKOUT_OPEN=false
+WRITERS_APPLIED=false

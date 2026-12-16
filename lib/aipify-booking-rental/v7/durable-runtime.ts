@@ -38,7 +38,8 @@ export const V7_SQL_ARTIFACTS = {
     "dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60",
   writersApplied: BOOKING_V2_DURABLE_WRITERS_APPLIED,
   productionOverlapApplied: BOOKING_DURABLE_SAFETY_VERIFIED,
-  stagingOverlapApplied: false,
+  /** Flipped after Staging Token A apply+verify 2026-12-16. */
+  stagingOverlapApplied: true,
 } as const;
 
 export type EvidenceSource =

@@ -25,6 +25,7 @@ describe("V7 durable runtime activation gates", () => {
     assert.equal(BOOKING_DURABLE_SAFETY_VERIFIED, true);
     assert.equal(BOOKING_V2_DURABLE_WRITERS_APPLIED, false);
     assert.equal(bookingWritersReady(), false);
+    assert.equal(V7_SQL_ARTIFACTS.stagingOverlapApplied, true);
     assert.equal(V7_DURABLE_RUNTIME_CONTRACT.noFixtureAsLive, true);
   });
 

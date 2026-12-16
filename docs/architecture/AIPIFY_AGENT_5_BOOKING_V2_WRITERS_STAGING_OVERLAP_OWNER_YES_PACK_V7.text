@@ -2,20 +2,24 @@ AIPIFY AGENT 5 — V7 STAGING OVERLAP + DURABLE WRITER SQL — OWNER YES PACK
 Date: 2026-12-16
 Agent: 5
 Authority: AIPIFY_AGENT_5_BOOKING_RENTAL_CALENDAR_CONNECT_DURABLE_RUNTIME_ACTIVATION_V7
-Status: PREPARED — DO NOT APPLY until exact owner YES tokens below
-EXECUTED=false
+Status: TOKEN A HONORED (Staging overlap) — Tokens B still PREPARED
+EXECUTED_TOKEN_A=true
+EXECUTED_TOKEN_B_STAGING=false
+EXECUTED_TOKEN_B_PRODUCTION=false
+Evidence Token A: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V7_STAGING_OVERLAP_SQL_APPLY_RESULT.text
 
 Production overlap SQL is ALREADY APPLIED (V6). Do not reapply Production overlap.
-Staging currently missing booking_v2_reservations (RO confirmed null on auedugihkduoaikfusqe).
+Staging booking_v2_reservations now PRESENT after Token A (2026-12-16).
 
 ════════════════════════════════════════════════════════════════════════
-TOKEN A — STAGING OVERLAP SAFETY (sealed V6 bytes)
+TOKEN A — STAGING OVERLAP SAFETY (sealed V6 bytes) — HONORED
 ════════════════════════════════════════════════════════════════════════
 
 YES_BOOKING_RENTAL_V7_OVERLAP_SAFETY_SQL_STAGING_CORE_AIPIFY_GROUP_AS
 
 Target: Supabase Staging Core ONLY — auedugihkduoaikfusqe
 Do NOT use this token for Production qbcqoixhrvhnuwphefvw.
+STAGING_OVERLAP_SQL_APPLY=PASS (table+RLS+constraints+indexes; client grants empty; helper EXECUTE revoked).
 
 Forward Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
 SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
