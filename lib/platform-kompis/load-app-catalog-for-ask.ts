@@ -23,6 +23,10 @@ import type { ProductCatalogLocaleCode } from "@/lib/product-catalog";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { applyApprovedStorePresentation } from "@/lib/app-portal/customer-catalog/approved-presentation";
 import { resolveCustomerCatalogAgainstCoreApp } from "@/lib/app-portal/customer-catalog/core-app-channel-filter";
+import { withAsyncTimeout } from "@/lib/core/async-with-timeout";
+
+/** Keep Core catalog reads inside the APP Kompis client ask budget (45s). */
+export const KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS = 12_000;
 
 export type KompisCatalogProductCard = {
   id: string;
@@ -81,6 +85,47 @@ function formatPriceLabel(product: CatalogProduct, locale: string): string | nul
  * Mirrors `/app/explore` — Agent 1 sealed families + Core billing/access.
  */
 export async function loadAppCatalogForKompisAsk(input: {
+  supabase: SupabaseClient;
+  t: Translator;
+  locale: string;
+}): Promise<KompisAppCatalogRead> {
+  try {
+    return await withAsyncTimeout(
+      loadAppCatalogForKompisAskUnbounded(input),
+      KOMPIS_CATALOG_LOOKUP_TIMEOUT_MS,
+      "kompis_app_catalog",
+    );
+  } catch {
+    // Soft-fail: never hang the ask. Callers treat empty + unavailable as unverified Core.
+    return {
+      catalog: buildCustomerCatalog({
+        billing: null,
+        access: {
+          webKind: "unavailable",
+          webPlan: null,
+          bedrift: "unknown",
+          salesPartnerCommercial: "unknown",
+          salesPartnerCapacity: {
+            used: null,
+            max: null,
+            state: "unknown",
+            status: null,
+            licenseLevelKey: null,
+          },
+        },
+        license: { planName: null, licenseStatus: null },
+        billingUnavailable: true,
+        commerceCheckoutEnabled: false,
+      }),
+      billingUnavailable: true,
+      accessUnavailable: true,
+      planName: null,
+      cards: [],
+    };
+  }
+}
+
+async function loadAppCatalogForKompisAskUnbounded(input: {
   supabase: SupabaseClient;
   t: Translator;
   locale: string;
