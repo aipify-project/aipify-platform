@@ -377,8 +377,56 @@ assert.ok(
   assert.equal(model.rows[0]?.referencePriceLabel, "100 NOK");
   assert.equal(model.rows[0]?.commissionLabel, "20 NOK");
   assert.equal(model.rows[0]?.commissionConfigured, true);
+  assert.equal(model.rows[0]?.commissionStatus, "configured");
   assert.equal(model.rows[0]?.canPromote, true);
   assert.equal(model.rows[0]?.productLinkPath, "/r/tok_abc/p/p1");
+}
+
+{
+  const zero = buildSellerSalesProductsModel({
+    sellerActive: true,
+    trackingReady: true,
+    generalReferralToken: "tok",
+    products: [
+      {
+        id: "aipify_booking::solo::month",
+        draft: {
+          ...defaultProductCommissionDraft(),
+          productName: "Booking Solo",
+          publicationStatus: "published",
+          referencePriceMajor: 799,
+          fixedAmountMajor: 0,
+          mode: "fixed",
+          currency: "NOK",
+        },
+      },
+    ],
+  });
+  assert.equal(zero.rows[0]?.commissionStatus, "zero");
+  assert.equal(zero.rows[0]?.commissionConfigured, true);
+  assert.equal(zero.rows[0]?.billingInterval, "month");
+}
+
+{
+  const missing = buildSellerSalesProductsModel({
+    sellerActive: true,
+    trackingReady: true,
+    generalReferralToken: "tok",
+    products: [
+      {
+        id: "p_missing::v::year",
+        draft: {
+          ...defaultProductCommissionDraft(),
+          productName: "Unset",
+          publicationStatus: "published",
+          referencePriceMajor: 100,
+        },
+      },
+    ],
+  });
+  assert.equal(missing.rows[0]?.commissionStatus, "missing");
+  assert.equal(missing.rows[0]?.commissionConfigured, false);
+  assert.equal(missing.rows[0]?.billingInterval, "year");
 }
 
 console.log("product-commission-register.test.ts: ok");

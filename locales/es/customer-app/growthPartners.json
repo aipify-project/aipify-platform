@@ -880,7 +880,11 @@
       "openDetails": "Abrir detalles",
       "copied": "Copiado",
       "sellerBadge": "Vendedor",
-      "kompisHint": "Pregunta a Kompis si no estás seguro de qué producto promover."
+      "kompisHint": "Pregunta a Kompis si no estás seguro de qué producto promover.",
+      "commissionZero": "0 (configurado — sin comisión en esta variante)",
+      "intervalLabel": "Periodo de facturación",
+      "intervalMonth": "Mes",
+      "intervalYear": "Anual"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner no está disponible temporalmente",

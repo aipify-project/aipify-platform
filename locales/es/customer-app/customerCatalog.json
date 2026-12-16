@@ -128,6 +128,7 @@
     "extraEmployeeDescription": "+1 empleado Kompis Business en el plan actual.",
     "extraEmployeeBenefit1": "Más capacidad sin cambiar de nivel",
     "extraEmployeeBenefit2": "Mensual o anual",
-    "extraEmployeeBenefit3": "Requiere Kompis Business activo"
+    "extraEmployeeBenefit3": "Requiere Kompis Business activo",
+    "annualSavings": "Ahorra {amount} frente al pago mensual"
   }
 }

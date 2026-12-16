@@ -128,6 +128,7 @@
     "extraEmployeeDescription": "+1 Kompis Business-anställd på aktuell plan.",
     "extraEmployeeBenefit1": "Mer kapacitet utan att byta nivå",
     "extraEmployeeBenefit2": "Månad eller år",
-    "extraEmployeeBenefit3": "Kräver aktiv Kompis Business"
+    "extraEmployeeBenefit3": "Kräver aktiv Kompis Business",
+    "annualSavings": "Spara {amount} jämfört med månadsbetalning"
   }
 }

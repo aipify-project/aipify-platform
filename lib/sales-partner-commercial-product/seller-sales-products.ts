@@ -6,6 +6,8 @@
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
 import { previewProductCommission } from "./product-commission-register";
 
+export type SellerCommissionDisplayStatus = "missing" | "zero" | "configured";
+
 export type SellerSalesProductRow = {
   productId: string;
   name: string;
@@ -15,10 +17,33 @@ export type SellerSalesProductRow = {
   /** Empty when commission is not configured — UI shows localized unavailable. */
   commissionLabel: string;
   commissionConfigured: boolean;
+  /** Distinguishes configured 0 from missing Core commission configuration. */
+  commissionStatus: SellerCommissionDisplayStatus;
+  /** Billing interval parsed from productId `key::variant::interval` when present. */
+  billingInterval: "month" | "year" | "one_time" | null;
   earningTrigger: ProductCommissionRegisterDraft["earningTrigger"];
   productLinkPath: string;
   canPromote: boolean;
 };
+
+function parseBillingInterval(productId: string): "month" | "year" | "one_time" | null {
+  const parts = productId.split("::");
+  const last = parts[parts.length - 1];
+  if (last === "month" || last === "year" || last === "one_time") return last;
+  return null;
+}
+
+function resolveCommissionStatus(
+  draft: ProductCommissionRegisterDraft,
+): SellerCommissionDisplayStatus {
+  if (draft.mode === "percent" && draft.percentRate != null && Number.isFinite(draft.percentRate)) {
+    return draft.percentRate === 0 ? "zero" : "configured";
+  }
+  if (draft.mode === "fixed" && draft.fixedAmountMajor != null && Number.isFinite(draft.fixedAmountMajor)) {
+    return draft.fixedAmountMajor === 0 ? "zero" : "configured";
+  }
+  return "missing";
+}
 
 export type SellerSalesProductsModel = {
   generalReferralReady: boolean;
@@ -64,12 +89,15 @@ export function buildSellerSalesProductsModel(input: {
   const rows: SellerSalesProductRow[] = published.map((p) => {
     const preview = previewProductCommission(p.draft);
     void preview;
+    const commissionStatus = resolveCommissionStatus(p.draft);
     const commissionLabel =
-      p.draft.mode === "fixed" && p.draft.fixedAmountMajor != null
-        ? `${p.draft.fixedAmountMajor} ${p.draft.currency}`
-        : p.draft.mode === "percent" && p.draft.percentRate != null
-          ? `${p.draft.percentRate}%`
-          : null;
+      commissionStatus === "missing"
+        ? null
+        : p.draft.mode === "fixed" && p.draft.fixedAmountMajor != null
+          ? `${p.draft.fixedAmountMajor} ${p.draft.currency}`
+          : p.draft.mode === "percent" && p.draft.percentRate != null
+            ? `${p.draft.percentRate}%`
+            : null;
     const ref =
       p.draft.referencePriceMajor != null
         ? `${p.draft.referencePriceMajor} ${p.draft.currency}`
@@ -81,7 +109,9 @@ export function buildSellerSalesProductsModel(input: {
       thumbnailUrl: p.draft.imageUrl,
       referencePriceLabel: ref,
       commissionLabel: commissionLabel ?? "",
-      commissionConfigured: commissionLabel != null,
+      commissionConfigured: commissionStatus !== "missing",
+      commissionStatus,
+      billingInterval: parseBillingInterval(p.id),
       earningTrigger: p.draft.earningTrigger,
       productLinkPath: token ? `/r/${token}/p/${p.id}` : "",
       // Personal referral path is enough — do not require external salesPageUrl.
