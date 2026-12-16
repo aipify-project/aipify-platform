@@ -1,0 +1,68 @@
+AIPIFY AGENT 4 — KOMPIS OPERATOR INTELLIGENT STUDIO TOOL ALLOWLIST YES PACK V6
+Date: 2026-12-16
+Status: AWAITING OWNER TOKEN — not applied
+EXECUTED=false
+LIVE publish arm remains false (separate token YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1)
+
+════════════════════════════════════════════════════════════════════════
+COPY/PASTE OWNER TOKEN (exact — no placeholders)
+════════════════════════════════════════════════════════════════════════
+
+YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_PRODUCTION_CORE_AIPIFY_GROUP_AS
+
+════════════════════════════════════════════════════════════════════════
+TARGET
+════════════════════════════════════════════════════════════════════════
+
+Supabase Production Core ONLY — qbcqoixhrvhnuwphefvw (Aipify Core, eu-west-1)
+Do not treat Preview merge or this RESULT as YES.
+Scope: replace public._kompis_operator_tool_allowed IN-list only.
+Apply-side effects = 0 (no drafts, runs, approvals, publishes).
+Does NOT arm LIVE website publish/rollback.
+
+════════════════════════════════════════════════════════════════════════
+FORWARD
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.sql
+SHA256: e2fa4c2602d9c18b254e7c26c5605b628b0849796a4ec7861721bbc19ed1557e
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.rollback.sql
+SHA256: c986439522a47b17e9fb5cd9497039acdaa9d0a483d48e7007c0fff6f302987e
+Restores prior allowlist without website_intelligent_studio_build.
+
+════════════════════════════════════════════════════════════════════════
+VERIFY
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.verify.sql
+SHA256: c6848f5439053d7b813f3b25bd9359a23d36356b922e04d8522bb9b311726f82
+Expect: VERIFY_PASS notice; unknown tool rejected; draft tool not CORE.APPROVAL.
+
+════════════════════════════════════════════════════════════════════════
+WHY
+════════════════════════════════════════════════════════════════════════
+
+TS registry + planner + executor already implement website_intelligent_studio_build
+(NL → Intelligent Page Studio drafts → native editor deep link; never publishes).
+SQL allowlist parity is required before Production create-run accepts the tool key.
+Without this YES, APP generate API still works; Kompis Operator run execution of the
+new tool remains fail-closed at Core allowlist.
+
+════════════════════════════════════════════════════════════════════════
+NOT INCLUDED
+════════════════════════════════════════════════════════════════════════
+
+LIVE publish/rollback arm · Stripe/checkout · entitlement grants · DNS/domain ·
+frozen Website Kompis public chain · auth/MFA · customer/tenant creation
+
+GitHub commit SHA: 98af666b263247a123509b5a085ad784eea00804
+FORWARD: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.sql
+ROLLBACK: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.rollback.sql
+VERIFY: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.verify.sql
+
+END.

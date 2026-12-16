@@ -827,6 +827,8 @@
       "websitePreviewStatusRead": "Read preview status",
       "websitePageRead": "Read a page draft",
       "websiteNavigationRead": "Read navigation drafts",
+      "websitePageDraftCreate": "Utwórz wersję roboczą strony",
+      "websiteIntelligentStudioBuild": "Zbuduj edytowalne wersje robocze Page Studio z Twojego opisu",
       "websitePublishApprovedDraft": "Publish approved draft",
       "websitePublishRollback": "Roll back to a prior version",
       "customerProfileRead": "Read organization profile",
@@ -842,6 +844,7 @@
     },
     "plans": {
       "planWebsiteOverview": "Przegląd witryny",
+      "planWebsiteIntelligentStudioBuild": "Zbuduj witrynę w Intelligent Page Studio",
       "planKnowledgeSearch": "Szukaj w autoryzowanej wiedzy",
       "planCreateSupportCase": "Utwórz zgłoszenie wsparcia"
     },

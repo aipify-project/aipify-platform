@@ -827,6 +827,8 @@
       "websitePreviewStatusRead": "Read preview status",
       "websitePageRead": "Read a page draft",
       "websiteNavigationRead": "Read navigation drafts",
+      "websitePageDraftCreate": "Створити чернетку сторінки сайту",
+      "websiteIntelligentStudioBuild": "Створити редаговані чернетки Page Studio з вашого опису",
       "websitePublishApprovedDraft": "Publish approved draft",
       "websitePublishRollback": "Roll back to a prior version",
       "customerProfileRead": "Read organization profile",
@@ -842,6 +844,7 @@
     },
     "plans": {
       "planWebsiteOverview": "Огляд сайту",
+      "planWebsiteIntelligentStudioBuild": "Створити сайт у Intelligent Page Studio",
       "planKnowledgeSearch": "Пошук в авторизованих знаннях",
       "planCreateSupportCase": "Створити звернення підтримки"
     },

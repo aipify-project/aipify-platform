@@ -453,6 +453,8 @@ export const KOMPIS_TOOL_LABEL_KEYS: Record<string, string> = {
   website_preview_status_read: "websitePreviewStatusRead",
   website_page_read: "websitePageRead",
   website_navigation_read: "websiteNavigationRead",
+  website_page_draft_create: "websitePageDraftCreate",
+  website_intelligent_studio_build: "websiteIntelligentStudioBuild",
   website_publish_approved_draft: "websitePublishApprovedDraft",
   website_publish_rollback: "websitePublishRollback",
   customer_profile_read: "customerProfileRead",
@@ -472,6 +474,8 @@ export const KOMPIS_PLAN_TITLE_KEYS: Record<string, string> = {
   "Search authorized knowledge": "planKnowledgeSearch",
   "Create a support case": "planCreateSupportCase",
   website_overview: "planWebsiteOverview",
+  website_intelligent_studio_build: "planWebsiteIntelligentStudioBuild",
+  "Build website with Intelligent Page Studio": "planWebsiteIntelligentStudioBuild",
   knowledge_search: "planKnowledgeSearch",
   create_support_case: "planCreateSupportCase",
 };

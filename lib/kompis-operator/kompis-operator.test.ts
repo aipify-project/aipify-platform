@@ -194,6 +194,23 @@ async function runKompisWebsiteOperationsV4Tests() {
   assert.equal(pageDraft.riskClass, 1);
   assert.ok(pageDraft.steps.some((step) => step.toolKey === "website_page_draft_create"));
 
+  const intelligentBuild = planKompisOperatorRequestSync(
+    "Build a professional website for my company with a home page, services, about, contact and booking.",
+  );
+  assert.equal(intelligentBuild.intent, "website_intelligent_studio_build");
+  assert.equal(intelligentBuild.riskClass, 1);
+  assert.ok(
+    intelligentBuild.steps.some((step) => step.toolKey === "website_intelligent_studio_build"),
+  );
+  assert.equal(
+    typeof intelligentBuild.steps[0]?.safeInput?.customerIntent,
+    "string",
+  );
+  assert.ok(getKompisOperatorTool("website_intelligent_studio_build")?.available);
+
+  const overviewStillWorks = planKompisOperatorRequestSync("Kontroller nettstedet");
+  assert.equal(overviewStillWorks.intent, "website_overview");
+
   const publish = planKompisOperatorRequestSync("Publiser det godkjente utkastet");
   assert.equal(publish.steps.length, 0);
   assert.equal(publish.blockedReasonCode, "approval_scope_incomplete");

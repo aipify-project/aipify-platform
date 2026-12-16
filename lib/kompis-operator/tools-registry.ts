@@ -26,6 +26,7 @@ export const KOMPIS_OPERATOR_TOOL_KEYS = [
   "website_health_read",
   "website_preview_status_read",
   "website_page_draft_create",
+  "website_intelligent_studio_build",
   "website_page_draft_update",
   "website_seo_draft_update",
   "website_navigation_draft_update",
@@ -105,6 +106,19 @@ export const KOMPIS_OPERATOR_TOOL_REGISTRY: readonly KompisOperatorToolDefinitio
     requiredRoles: [],
     available: true,
     timeoutMs: 8000,
+  },
+  {
+    key: "website_intelligent_studio_build",
+    version: "1",
+    category: "website",
+    description:
+      "Build multi-page Intelligent Page Studio drafts from natural language (never publishes)",
+    riskClass: 1,
+    kind: "write",
+    requiresApproval: true,
+    requiredRoles: [],
+    available: true,
+    timeoutMs: 20000,
   },
   {
     key: "website_page_draft_update",

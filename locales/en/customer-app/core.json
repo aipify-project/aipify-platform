@@ -7350,6 +7350,8 @@
       "websitePreviewStatusRead": "Read preview status",
       "websitePageRead": "Read a page draft",
       "websiteNavigationRead": "Read navigation drafts",
+      "websitePageDraftCreate": "Create a website page draft",
+      "websiteIntelligentStudioBuild": "Build editable Page Studio drafts from your description",
       "websitePublishApprovedDraft": "Publish approved draft",
       "websitePublishRollback": "Roll back to a prior version",
       "customerProfileRead": "Read organization profile",
@@ -7365,6 +7367,7 @@
     },
     "plans": {
       "planWebsiteOverview": "Website overview",
+      "planWebsiteIntelligentStudioBuild": "Build website with Intelligent Page Studio",
       "planKnowledgeSearch": "Search authorized knowledge",
       "planCreateSupportCase": "Create a support case"
     },
