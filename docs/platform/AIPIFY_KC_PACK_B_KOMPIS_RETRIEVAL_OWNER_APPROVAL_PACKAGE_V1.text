@@ -1,0 +1,98 @@
+AIPIFY KC — PACK B CONSOLIDATED OWNER APPROVAL PACKAGE
+Token: YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+Date: 2026-12-16 | Agent 2 | DO NOT APPLY until owner YES
+Status: APPROVAL_READY · NOT APPLIED
+
+════════════════════════════════════════════════════════════════════════
+1. SCOPE
+════════════════════════════════════════════════════════════════════════
+ADD visibility purpose kompis_retrieval to aipify_internal Knowledge Evolution
+articles that already have faq_display and lack kompis_retrieval.
+
+Does NOT:
+  - publish (workflow_status unchanged)
+  - change audiences / ownership_scope / translations / article body
+  - delete rows
+  - modify frozen Website Kompis public answer chain or manifest
+  - touch customer / tenant / Unonight knowledge corpora
+
+Projected affected_rows: 6120 (from sealed YES pack; confirm via verify SQL)
+
+════════════════════════════════════════════════════════════════════════
+2. ENVIRONMENT / TARGETS
+════════════════════════════════════════════════════════════════════════
+env_production_core = qbcqoixhrvhnuwphefvw
+confirm_env must equal qbcqoixhrvhnuwphefvw
+Target table: public.knowledge_evolution_articles
+Backup table: public._aipify_kc_kompis_purpose_grant_v1_backup
+Audit: public.knowledge_evolution_audit_logs event_type=article_updated
+       context.pack = YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+
+Apply order: A → B → C (Pack A recommended first; D independent)
+Pack A token: YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
+
+════════════════════════════════════════════════════════════════════════
+3. ARTIFACTS + SHA256 (verified 2026-12-16 on main c4715ea53)
+════════════════════════════════════════════════════════════════════════
+FORWARD
+  path: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1.sql
+  SHA256: 9db2505ca19f4f4273579a084d94108b4bd611ff9f72eed62115871a0b983029
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/c4715ea53000029616cb6d24d82d9575648481bb/docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1.sql
+
+ROLLBACK
+  path: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_rollback.sql
+  SHA256: e5610df6de2c25711c073c184810a2368d7f75e13506c220560014c5a7bcdd8f
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/c4715ea53000029616cb6d24d82d9575648481bb/docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_rollback.sql
+
+VERIFY (read-only)
+  path: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_verify_readonly.sql
+  SHA256: 7138a840bb282fe8ae59dd7dc8087c9454473c6b21d0d0edc489d5a4de045672
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/c4715ea53000029616cb6d24d82d9575648481bb/docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_verify_readonly.sql
+
+Sealed on main via PR #1005 merge:
+  commit: c4715ea53000029616cb6d24d82d9575648481bb
+  https://github.com/aipify-project/aipify-platform/commit/c4715ea53000029616cb6d24d82d9575648481bb
+
+Companion YES narrative:
+  docs/platform/AIPIFY_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1_YES_PACK.text
+  docs/platform/AIPIFY_KC_P0_OWNER_YES_ACTIVATION_PACKAGES_ABCD.text (Package B section)
+
+════════════════════════════════════════════════════════════════════════
+4. OWNER YES COPY/PASTE
+════════════════════════════════════════════════════════════════════════
+YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_no_publish=true
+confirm_preserve_faq_display=true
+confirm_prereq_A_optional_but_recommended=true
+confirm_no_website_kompis_chain_change=true
+forward_SHA256=9db2505ca19f4f4273579a084d94108b4bd611ff9f72eed62115871a0b983029
+rollback_SHA256=e5610df6de2c25711c073c184810a2368d7f75e13506c220560014c5a7bcdd8f
+verify_SHA256=7138a840bb282fe8ae59dd7dc8087c9454473c6b21d0d0edc489d5a4de045672
+commit_sha=c4715ea53000029616cb6d24d82d9575648481bb
+
+════════════════════════════════════════════════════════════════════════
+5. VERIFICATION (after apply — operator)
+════════════════════════════════════════════════════════════════════════
+Run verify_readonly.sql. Expect:
+  missing_kompis_with_faq = 0
+  backup_rows = 6120 (or live count matching backup)
+  workflow_status / audiences unchanged
+  No published rows introduced by this pack
+
+════════════════════════════════════════════════════════════════════════
+6. ROLLBACK
+════════════════════════════════════════════════════════════════════════
+Apply rollback SQL (restores visibility_purposes from backup table).
+Does not delete audit rows.
+Re-run verify_readonly.sql to confirm missing_kompis_with_faq restored.
+
+════════════════════════════════════════════════════════════════════════
+7. HARD STOP
+════════════════════════════════════════════════════════════════════════
+Do NOT execute this pack without the exact YES token above.
+Do NOT apply to any env other than confirm_env.
+Website Kompis frozen public chain remains untouched.
+
+END

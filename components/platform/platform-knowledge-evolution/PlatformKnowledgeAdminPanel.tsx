@@ -1226,7 +1226,7 @@ export function PlatformKnowledgeAdminPanel({
             selected={editor.audiences}
             onChange={(audiences) => setEditor((prev) => ({ ...prev, audiences }))}
             groupLabel={audiencesGroupLabel}
-            disabled={!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED || Boolean(editor.articleId)}
+            disabled={!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED}
           />
           {!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED && audiencesPendingNote ? (
             <p className="text-xs text-slate-500">{audiencesPendingNote}</p>
@@ -1304,6 +1304,19 @@ export function PlatformKnowledgeAdminPanel({
                       category_key: editor.categoryKey.trim().toLowerCase() || null,
                       subcategory_key: editor.subcategoryKey.trim().toLowerCase() || null,
                     });
+                    // Persist audiences/purposes on Save so individual publish is not silent
+                    // when classification is still pending. Publish path still re-confirms.
+                    if (
+                      PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED &&
+                      editor.audiences.length > 0
+                    ) {
+                      await runAction({
+                        action: "update_article_audiences",
+                        article_id: editor.articleId,
+                        audiences: editor.audiences,
+                        visibility_purposes: [...DEFAULT_PUBLISH_VISIBILITY_PURPOSES],
+                      });
+                    }
                     setEditorBaseline(editorSnapshot(editor));
                   })();
                 }}
