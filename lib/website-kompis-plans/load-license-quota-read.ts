@@ -31,7 +31,13 @@ export async function loadWebsiteKompisLicenseQuotaRead(): Promise<WebsiteKompis
       async readOrganizationContext() {
         const { data, error } = await supabase.rpc("get_app_organization_context");
         if (error) throw new Error("organization_context_unavailable");
-        return parseAppOrganizationContext(data);
+        const parsed = parseAppOrganizationContext(data);
+        return {
+          authenticated: parsed.authenticated,
+          state: parsed.state,
+          customer_id: parsed.customer_id,
+          organization_id: parsed.organization_id,
+        };
       },
       async isTenantModuleEnabled(customerId) {
         const result = await rpcData<boolean>(

@@ -148,7 +148,8 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
           <>
             <ProductStoreScrollTarget tab={tab} />
             <ProductStoreDetails product={focusedProduct} category={activeCategory} interval={interval}
-              tab={tab} labels={labels} locale={locale} />
+              tab={tab} labels={labels} locale={locale}
+              licenseStatus={productReads.license.licenseStatus} />
           </>
         ) : <CustomerProductCatalog
           labels={labels}
@@ -159,6 +160,7 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
           interval={interval}
           showIntervalToggle={showIntervalToggle}
           billingUnavailable={catalog.billingUnavailable}
+          licenseStatus={productReads.license.licenseStatus}
         />}
       </div>
     </AppHubShell>

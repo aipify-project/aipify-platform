@@ -166,6 +166,21 @@ const anon = await run(
 assert.equal(anon.read.kind, "unauthenticated");
 assert.deepEqual(anon.calls, ["get_app_organization_context"]);
 
+// Organization id fallback when customer_id is null (Buddy Web false unavailable).
+const orgOnly = await run(
+  {
+    authenticated: true,
+    state: "ready",
+    customer_id: null,
+    organization_id: CUSTOMER,
+  },
+  ok(false),
+  { plan: "pro" },
+  quota("pro", "2026-10", [10000, 0, 0, 10000]),
+);
+assert.equal(orgOnly.read.kind, "no_module");
+assert.ok(orgOnly.calls.some((c) => c.startsWith(`is_tenant_module_enabled:${CUSTOMER}`)));
+
 const mismatched = mapWebsiteKompisLicenseQuotaRead({
   moduleResult: ok(true),
   licenseResult: ok({ plan: "standard", state: "active" }),

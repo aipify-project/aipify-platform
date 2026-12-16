@@ -152,7 +152,6 @@ async function loadAppCatalogForKompisAskUnbounded(input: {
       }),
     ]);
     billing = billingResult.status === "fulfilled" ? billingResult.value : null;
-    billingUnavailable = billingResult.status === "rejected";
     storefront = storeResult.status === "fulfilled" ? storeResult.value : null;
 
     const commerceCatalog = await loadAppCommerceCatalog({
@@ -166,6 +165,9 @@ async function loadAppCatalogForKompisAskUnbounded(input: {
         ...toBillingCatalogPayload(commerceCatalog),
       };
     }
+    // Match Product Store: invoice RPC failure must not blank sealed catalog prices.
+    billingUnavailable =
+      billingResult.status === "rejected" && commerceCatalog.products.length === 0;
   } catch {
     billingUnavailable = true;
   }

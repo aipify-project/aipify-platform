@@ -73,7 +73,7 @@ function stateLabel(card: KompisCatalogProductCard, t: Translator): string {
   }
   if (card.state === "active") return t("customerApp.customerCatalog.stateActive");
   if (card.state === "coming_later") return t("customerApp.customerCatalog.stateComingLater");
-  if (card.state === "not_licensed") return t("customerApp.customerCatalog.stateNotLicensed");
+  if (card.state === "not_licensed") return t("customerApp.customerCatalog.stateAvailable");
   return t("customerApp.customerCatalog.stateUnknown");
 }
 

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { AipifyIcon, AipifyIconTile } from "@/components/ui/aipify-icon";
-import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import { CatalogAvailabilityBadge } from "./CatalogAvailabilityBadge";
 import { ProductStoreMedia } from "./ProductStoreMedia";
 import { ProductStorePlans } from "./ProductStorePlans";
 import type { CatalogInterval, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
 import {
-  catalogHref, catalogProductStatus, type StoreProductTab,
+  catalogHref, type StoreProductTab,
 } from "@/lib/app-portal/customer-catalog/presentation";
 import { resolveAppStoreProductIconId } from "@/lib/app-portal/customer-catalog/product-card-icons";
 import {
@@ -31,6 +31,7 @@ type Props = {
   tab: StoreProductTab;
   labels: CustomerCatalogLabels;
   locale: string;
+  licenseStatus?: string | null;
 };
 
 const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${AppPremiumShell.focusRing}`;
@@ -107,7 +108,9 @@ function gettingStartedLinks(
  * Single professional sales page per product.
  * Geometry contract: 55/45 hero, 2.15:1 media, 3-col features, equal-width plans.
  */
-export function ProductStoreDetails({ product, category, interval, tab, labels, locale }: Props) {
+export function ProductStoreDetails({
+  product, category, interval, tab, labels, locale, licenseStatus = null,
+}: Props) {
   const title = resolveCatalogProductTitle(product, labels);
   const description = resolveCatalogProductDescription(product, labels, locale);
   const benefits = [...new Set(resolveCatalogProductBenefits(product, labels, locale))].slice(0, 9);
@@ -132,9 +135,18 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
               <h1 className="break-words font-semibold tracking-tight text-[var(--app-text)]" style={{ fontSize: 26 }}>
                 {title}
               </h1>
-              <AipifyStatusBadge {...catalogProductStatus(product, labels)} />
+              <CatalogAvailabilityBadge product={product} labels={labels} licenseStatus={licenseStatus} />
             </div>
           </div>
+          {product.state === "active" && product.openHref ? (
+            <Link
+              href={product.openHref}
+              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--app-primary)] px-4 text-sm font-semibold text-white ${AppPremiumShell.focusRing}`}
+            >
+              <AipifyIcon icon={AIPIFY_APP_ICONS["action.open"]} size={16} />
+              {labels.openProduct}
+            </Link>
+          ) : null}
           {paragraphs.length > 0 ? (
             <div className="max-w-prose space-y-3">
               {paragraphs.slice(0, 2).map((paragraph) => (

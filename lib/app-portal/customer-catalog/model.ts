@@ -281,6 +281,8 @@ function sealedInfoFamilyCard(
   family: "aipify_booking" | "aipify_rental",
 ): CatalogProduct {
   const titleKey = family === "aipify_booking" ? "aipifyBooking" : "aipifyRental";
+  // Published in catalog; purchase stays fail-closed. Display Available (not Coming soon)
+  // while Agent 5 ops + owner YES remain outstanding — restriction via purchaseClosed.
   return attachSealedFamilyDisplayMatrix(
     {
       id: family,
@@ -293,8 +295,7 @@ function sealedInfoFamilyCard(
       descriptionKey: titleKey,
       description: null,
       imagePath: Object.hasOwn(KNOWN_IMAGES, family) ? KNOWN_IMAGES[family] : null,
-      // Owner release gate: show coming soon until purchase is authorized.
-      state: "coming_later",
+      state: sealedFamilyDisplayState(family, "not_licensed"),
       lifetime: false,
       prices: [],
       features: [],
@@ -541,6 +542,15 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
   }
 
   web = withSealedDisplayPrices(web, "kompis_web");
+  // Published catalog: do not leave Buddy Web stuck on “Status unavailable” when
+  // entitlement read is empty/unknown — sealed display maps to Available browse.
+  // True access errors stay unknown only when presentInCatalog is false.
+  if (web.state === "not_licensed" || web.state === "unknown") {
+    web = {
+      ...web,
+      state: sealedFamilyDisplayState("kompis_web", web.state),
+    };
+  }
   bedrift = withSealedDisplayPrices(bedrift, "kompis_bedrift");
   if (bedrift.state === "not_licensed" || bedrift.state === "unknown") {
     bedrift = {
@@ -549,6 +559,12 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     };
   }
   salesPartner = withSealedDisplayPrices(salesPartner, "sales_partner");
+  if (salesPartner.state === "not_licensed" || salesPartner.state === "unknown") {
+    salesPartner = {
+      ...salesPartner,
+      state: sealedFamilyDisplayState("sales_partner", salesPartner.state),
+    };
+  }
   designPack = withSealedDisplayPrices(designPack, "design_pack");
 
   const dynamic = offers

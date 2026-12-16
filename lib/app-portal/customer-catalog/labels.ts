@@ -85,8 +85,11 @@ export type CustomerCatalogLabels = {
   seeDesignPack: string;
   seePricesAndInfo: string;
   stateActive: string;
+  stateAvailable: string;
   stateLifetime: string;
   stateNotLicensed: string;
+  statePaused: string;
+  stateExpired: string;
   stateUnknown: string;
   stateComingLater: string;
   priceUnavailable: string;
@@ -225,8 +228,11 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     seeDesignPack: pick("seeDesignPack"),
     seePricesAndInfo: pick("seePricesAndInfo"),
     stateActive: pick("stateActive"),
+    stateAvailable: pick("stateAvailable"),
     stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),
+    statePaused: pick("statePaused"),
+    stateExpired: pick("stateExpired"),
     stateUnknown: pick("stateUnknown"),
     stateComingLater: pick("stateComingLater"),
     priceUnavailable: pick("priceUnavailable"),

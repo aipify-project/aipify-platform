@@ -1,0 +1,86 @@
+AIPIFY_AGENT_1_V7_PRODUCT_STATUS_ACTIVATION_FINAL_RESULT
+Date: 2026-12-16
+Agent: 1
+Branch: agent1/p0-v7-final-commercial-completion
+PR: #1058 (code) · #1057 HELD
+
+================================================================
+1. STATUS DESIGN (CODE — no YES)
+================================================================
+
+Shared CatalogAvailabilityBadge on catalog cards + product detail:
+- Available (unowned published): NO Tilgjengelig / EN Available
+  Pale green #E8F7EE · text #278052 · Lucide circle-check · compact pill
+- Active owned: NO Aktiv lisens / EN Active license (+ Open product CTA)
+- Paused / expired: accurate when workspace licenseStatus known
+- Unknown: remains Status unavailable (never folded into Available as ownership)
+- Coming soon: only when model state is still coming_later
+
+Locales: en no sv da pl uk es (stateAvailable, stateActive, statePaused, stateExpired)
+
+Booking / Rental: presentInCatalog → not_licensed (Available) with purchaseClosed;
+checkout stays fail-closed until Agent 5 + Token G.
+
+================================================================
+2. SOURCE FIXES (CODE — no YES)
+================================================================
+
+Buddy Web false “Status unavailable”:
+- license-quota-read uses customer_id ?? organization_id (parity with Bedrift)
+- sealedFamilyDisplayState applied to Web / Sales Partner when unknown/not_licensed
+  for published catalog browse (does not invent active ownership)
+
+Billing read banner:
+- explore page already scoped billingUnavailable to invoice fail AND empty commerce
+- load-app-catalog-for-ask now matches the same scoping
+
+================================================================
+3. ELEVEN-PRODUCT MATRIX (bindings reused — no Stripe writes)
+================================================================
+
+Product              Catalog status     Stripe LIVE     Checkout eligibility      Entitlement readiness     Blocker
+-------------------- ------------------ --------------- ------------------------- ------------------------- --------------------------
+Kompis Web           Available/Active   4/4             Flags C+D                 Module + plan read        Demo org + flags
+Kompis Bedrift       Available/Active   8/8             Flags C+D                 Module RPC                Demo org + flags
+Sales Partner        Available/Active   8/8             Flags C+D                 Commercial license        Demo org + flags
+Design Pack          Available          1/1             Token F                   Install entitlement       YES_DESIGN_PACK_CHECKOUT_LIVE
+Booking              Available          12/12           Token G (ops)             Agent 5 ops               Purchase closed (bindings OK)
+Rental               Available          12/12           Token G (ops)             Agent 5 ops               Purchase closed (bindings OK)
+Storage              Available          12/12           Flags C+D                 Capacity bindings         Demo org + flags
+FAQ Space Pack       Available          0/2 null        Token H                   After LIVE bind           Need LIVE price IDs
+Product Space Pack   Available          0/2 null        Token H                   After LIVE bind           Need LIVE price IDs
+Extra Domain         Available          4/4             Flags C+D                 Capacity                  Demo org + flags
+Extra Employee       Available          2/2             Flags C+D                 Capacity                  Demo org + flags
+
+verifiedAgainstLive=false this session (no Stripe RO). Prior manifest evidence reused.
+One ordinary purchase (Token E) proves shared chain only — not every binding.
+
+================================================================
+4. YES SEQUENCE (unchanged tokens A–I)
+================================================================
+
+Authoritative pack:
+docs/platform/AIPIFY_AGENT_1_V7_COMMERCIAL_COMPLETION_CONSOLIDATED_YES_PACK_V2.text
+(see committed SHA on branch; do not approve from truncated hashes)
+
+A → B → C → D → E → F → H · then G after Agent 5 · then merge #1057
+
+No protected mutations in this RESULT.
+No Marketplace. No new products. No Agent 5 restart.
+
+================================================================
+5. VERIFICATION
+================================================================
+
+Targeted tests (pass):
+- presentation-status.test.ts
+- sealed-family-display.test.ts
+- model.test.ts
+- store-card-v24.test.ts
+- commercial-surface-consistency.test.ts
+- product-store-v1.test.ts
+
+Visual: CatalogAvailabilityBadge data-catalog-availability=available|active
+VISUAL_QA_BLOCKED until Preview session after deploy.
+
+END

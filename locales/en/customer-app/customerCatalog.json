@@ -26,7 +26,7 @@
     "kompisWebDescription": "Give visitors fast help directly on your website. Buddy uses your approved business content to answer questions and guide customers onward.\n\nManage knowledge, appearance and websites from Aipify — with clear answer capacity, domains and themes you control.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Make company knowledge easier to find and use. Employees get help with internal routines, documents and procedures through Buddy, within their access rights.\n\nChoose capacity by employee licenses. Role-based access and onboarding stay separate from the website visitor channel.",
-    "stateActive": "Licensed · Active",
+    "stateActive": "Active license",
     "stateNotLicensed": "Not licensed",
     "stateUnknown": "Status unavailable",
     "stateComingLater": "Coming soon",
@@ -177,6 +177,9 @@
     "capacityColumn": "Capacity",
     "priceColumn": "Price",
     "annualSavingsColumn": "Annual savings",
-    "orderTotal": "Total: {amount}"
+    "orderTotal": "Total: {amount}",
+    "stateAvailable": "Available",
+    "statePaused": "Paused license",
+    "stateExpired": "Expired license"
   }
 }

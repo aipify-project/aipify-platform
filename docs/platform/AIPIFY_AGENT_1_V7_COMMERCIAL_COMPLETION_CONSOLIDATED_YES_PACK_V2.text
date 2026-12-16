@@ -321,3 +321,18 @@ END — Aipify works for you.
 
 THIS_PACK_SHA256_AFTER_CONTENT_FREEZE:
   e716bd2bf029a31b879dd7af641a8bd3fd7220115b4eb5e519bec796a80d6d7b
+
+---
+ADDENDUM 2026-12-16 — PRODUCT STATUS ACTIVATION FINAL
+Shared Available / Active license pills shipped in code (CatalogAvailabilityBadge).
+Buddy Web tenant fallback + billingUnavailable scoping fixed at source.
+Booking/Rental catalog Available + purchaseClosed; Token G still required to open checkout.
+Space Pack still Token H. Design Pack still Token F.
+Status RESULT: docs/platform/AIPIFY_AGENT_1_V7_PRODUCT_STATUS_ACTIVATION_FINAL_RESULT.text
+No change to Tokens A–I semantics. No protected mutations authorized by this addendum.
+
+AUTHORITATIVE_COMMITTED_FILE_SHA256 (recompute after commit if needed):
+70691a501b7e56327f333d43b478d7474477d321b0aff72f2d7cde966b771881
+
+STATUS_ACTIVATION_RESULT_SHA256:
+f6e6ccc912d3aaa9c37666e8c6d5b0a064e97d8ef16a18bf4a04f71cdf8f4d2d

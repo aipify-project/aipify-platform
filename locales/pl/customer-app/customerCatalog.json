@@ -26,7 +26,7 @@
     "kompisWebDescription": "Zapewnij odwiedzającym szybką pomoc bezpośrednio na stronie. Buddy korzysta z zatwierdzonych treści firmy, aby odpowiadać na pytania i prowadzić klientów dalej.\n\nZarządzaj wiedzą, wyglądem i witrynami w Aipify — z jasną pojemnością odpowiedzi, domenami i motywami, które kontrolujesz.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Ułatw znajdowanie i używanie wiedzy firmowej. Pracownicy mogą uzyskać pomoc w procedurach, dokumentach i zadaniach przez Buddy w ramach swoich uprawnień.\n\nMiejsca, dostęp ról, procedury i pojemność wdrożenia pozostają oddzielone od kanałów dla odwiedzających.",
-    "stateActive": "Licencjonowany · Aktywny",
+    "stateActive": "Aktywna licencja",
     "stateNotLicensed": "Bez licencji",
     "stateUnknown": "Status jest niedostępny",
     "stateComingLater": "Wkrótce",
@@ -177,6 +177,9 @@
     "capacityColumn": "Pojemność",
     "priceColumn": "Cena",
     "annualSavingsColumn": "Roczna oszczędność",
-    "orderTotal": "Razem: {amount}"
+    "orderTotal": "Razem: {amount}",
+    "stateAvailable": "Dostępne",
+    "statePaused": "Licencja wstrzymana",
+    "stateExpired": "Licencja wygasła"
   }
 }

@@ -26,7 +26,7 @@
     "kompisWebDescription": "Ofrece a los visitantes ayuda rápida directamente en tu sitio. Buddy usa el contenido aprobado de la empresa para responder preguntas y guiar a los clientes.\n\nAdministra conocimiento, apariencia y sitios desde Aipify — con capacidad de respuestas, dominios y temas que controlas.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Haz que el conocimiento de la empresa sea más fácil de encontrar y usar. Los empleados reciben ayuda con rutinas, documentos y tareas a través de Buddy dentro de sus permisos.\n\nAsientos, acceso por rol, procedimientos y capacidad de incorporación se mantienen separados de los canales de visitantes.",
-    "stateActive": "Con licencia · Activo",
+    "stateActive": "Licencia activa",
     "stateNotLicensed": "Sin licencia",
     "stateUnknown": "Estado no disponible",
     "stateComingLater": "Próximamente",
@@ -177,6 +177,9 @@
     "capacityColumn": "Capacidad",
     "priceColumn": "Precio",
     "annualSavingsColumn": "Ahorro anual",
-    "orderTotal": "Total: {amount}"
+    "orderTotal": "Total: {amount}",
+    "stateAvailable": "Disponible",
+    "statePaused": "Licencia en pausa",
+    "stateExpired": "Licencia caducada"
   }
 }

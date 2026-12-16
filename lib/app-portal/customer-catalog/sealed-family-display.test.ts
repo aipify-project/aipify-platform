@@ -70,7 +70,7 @@ const access = {
   assert.ok(salesPartner!.prices.some((p) => p.amount === 1499));
 
   const booking = catalog.products.find((p) => p.id === "aipify_booking");
-  assert.equal(booking?.state, "coming_later");
+  assert.equal(booking?.state, "not_licensed");
   assert.ok((booking?.prices.length ?? 0) > 0);
   assert.equal(booking?.checkoutEnabled, false);
 

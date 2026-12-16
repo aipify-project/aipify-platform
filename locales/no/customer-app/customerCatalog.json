@@ -26,7 +26,7 @@
     "kompisWebDescription": "Gi besøkende rask hjelp direkte på nettstedet ditt. Kompis bruker bedriftens godkjente innhold til å svare på spørsmål og veilede kundene videre.\n\nAdministrer kunnskap, utseende og nettsteder fra Aipify — med tydelig svar-kapasitet, domener og temaer du styrer.",
     "kompisBedriftTitle": "Kompis Bedrift",
     "kompisBedriftDescription": "Gjør bedriftens kunnskap enklere å finne og bruke. Ansatte kan få hjelp med interne rutiner, dokumenter og prosedyrer gjennom Kompis, innenfor sine tilgangsrettigheter.\n\nVelg kapasitet etter antall ansattlisenser. Rollebasert tilgang og onboarding støttes uten å blande inn nettstedets besøkskanal.",
-    "stateActive": "Lisensiert · Aktiv",
+    "stateActive": "Aktiv lisens",
     "stateNotLicensed": "Ikke lisensiert",
     "stateUnknown": "Status er ikke tilgjengelig",
     "stateComingLater": "Kommer snart",
@@ -177,6 +177,9 @@
     "capacityColumn": "Kapasitet",
     "priceColumn": "Pris",
     "annualSavingsColumn": "Årlig besparelse",
-    "orderTotal": "Totalt: {amount}"
+    "orderTotal": "Totalt: {amount}",
+    "stateAvailable": "Tilgjengelig",
+    "statePaused": "Pauset lisens",
+    "stateExpired": "Utløpt lisens"
   }
 }
