@@ -44,6 +44,24 @@ export type WebsitePageStudioLabels = {
   rollbackYesGated: string;
   mediaAttach: string;
   productOfAipify: string;
+  draftListTitle: string;
+  openDraft: string;
+  conflictError: string;
+  fieldHeadline: string;
+  fieldIntro: string;
+  fieldBody: string;
+  fieldCta: string;
+  pagesTitle: string;
+  moveSectionUp: string;
+  moveSectionDown: string;
+  toggleSection: string;
+  designColorsTitle: string;
+  designHeroBackground: string;
+  designAccent: string;
+  designCtaBackground: string;
+  versionLabel: string;
+  lastUpdatedLabel: string;
+  blockedLivePublish: string;
 };
 
 export function buildWebsitePageStudioLabels(t: Translator): WebsitePageStudioLabels {
@@ -88,5 +106,23 @@ export function buildWebsitePageStudioLabels(t: Translator): WebsitePageStudioLa
     rollbackYesGated: t(`${p}.rollbackYesGated`),
     mediaAttach: t(`${p}.mediaAttach`),
     productOfAipify: t("branding.productOfAipify"),
+    draftListTitle: t(`${p}.draftListTitle`),
+    openDraft: t(`${p}.openDraft`),
+    conflictError: t(`${p}.conflictError`),
+    fieldHeadline: t(`${p}.fieldHeadline`),
+    fieldIntro: t(`${p}.fieldIntro`),
+    fieldBody: t(`${p}.fieldBody`),
+    fieldCta: t(`${p}.fieldCta`),
+    pagesTitle: t(`${p}.pagesTitle`),
+    moveSectionUp: t(`${p}.moveSectionUp`),
+    moveSectionDown: t(`${p}.moveSectionDown`),
+    toggleSection: t(`${p}.toggleSection`),
+    designColorsTitle: t(`${p}.designColorsTitle`),
+    designHeroBackground: t(`${p}.designHeroBackground`),
+    designAccent: t(`${p}.designAccent`),
+    designCtaBackground: t(`${p}.designCtaBackground`),
+    versionLabel: t(`${p}.versionLabel`),
+    lastUpdatedLabel: t(`${p}.lastUpdatedLabel`),
+    blockedLivePublish: t(`${p}.blockedLivePublish`),
   };
 }

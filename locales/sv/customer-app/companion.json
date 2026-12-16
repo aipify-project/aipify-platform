@@ -2381,6 +2381,24 @@
     "prepareCandidate": "Förbered publiceringskandidat",
     "publishYesGated": "Live-publicering kräver ägargodkännande. Utkast och kandidat förblir redo.",
     "rollbackYesGated": "Live-återställning kräver ägargodkännande. Historiken bevaras.",
-    "mediaAttach": "Lägg till media"
+    "mediaAttach": "Lägg till media",
+    "draftListTitle": "Dina webbplatsutkast",
+    "openDraft": "Öppna",
+    "conflictError": "Någon annan har sparat det här utkastet. Ladda om för att fortsätta med senaste versionen.",
+    "fieldHeadline": "Rubrik",
+    "fieldIntro": "Ingress",
+    "fieldBody": "Brödtext",
+    "fieldCta": "Knapptext",
+    "pagesTitle": "Sidor i den här versionen",
+    "moveSectionUp": "Flytta upp",
+    "moveSectionDown": "Flytta ner",
+    "toggleSection": "Visa eller dölj",
+    "designColorsTitle": "Varumärkesfärger",
+    "designHeroBackground": "Hero-bakgrund",
+    "designAccent": "Accent",
+    "designCtaBackground": "Knappbakgrund",
+    "versionLabel": "Version",
+    "lastUpdatedLabel": "Uppdaterad",
+    "blockedLivePublish": "Live-publicering kräver fortfarande ägargodkännande"
   }
 }

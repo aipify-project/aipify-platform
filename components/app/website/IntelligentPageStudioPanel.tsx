@@ -19,6 +19,18 @@ type Props = {
   defaultLocale: string;
 };
 
+type DraftListItem = {
+  draftId: string;
+  title: string | null;
+  path: string | null;
+  status: string;
+  version: number | null;
+  updatedAt: string | null;
+  pageId: string | null;
+  kind: string | null;
+  blockedReason: string | null;
+};
+
 type StudioState =
   | { kind: "idle" }
   | { kind: "error"; message: string }
@@ -28,6 +40,7 @@ type StudioState =
       draftId: string;
       version: number | null;
       notice: string | null;
+      siblingDrafts: Array<{ draftId: string; pageId: string; path: string }>;
     };
 
 export function IntelligentPageStudioPanel({
@@ -42,6 +55,7 @@ export function IntelligentPageStudioPanel({
   const [state, setState] = useState<StudioState>({ kind: "idle" });
   const [dirty, setDirty] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [draftList, setDraftList] = useState<DraftListItem[]>([]);
 
   useEffect(() => {
     if (!dirty) return;
@@ -52,6 +66,24 @@ export function IntelligentPageStudioPanel({
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [dirty, labels.unsavedWarning]);
+
+  useEffect(() => {
+    if (!entitled) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/app/website/page-studio", { cache: "no-store" });
+        if (!res.ok) return;
+        const json = (await res.json()) as { drafts?: DraftListItem[] };
+        if (!cancelled && Array.isArray(json.drafts)) setDraftList(json.drafts);
+      } catch {
+        /* list is best-effort */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [entitled, state.kind === "ready" ? state.draftId : null]);
 
   useEffect(() => {
     if (!initialDraftId || !entitled) return;
@@ -82,6 +114,7 @@ export function IntelligentPageStudioPanel({
             draftId: String(json.draft.id),
             version: json.draft.version ?? null,
             notice: null,
+            siblingDrafts: [],
           });
         }
       } catch {
@@ -123,7 +156,12 @@ export function IntelligentPageStudioPanel({
           ok?: boolean;
           code?: string;
           documents?: WebsitePageDocument[];
-          drafts?: Array<{ draftId: string; version: number | null }>;
+          drafts?: Array<{
+            draftId: string;
+            version: number | null;
+            pageId?: string;
+            path?: string;
+          }>;
         };
         if (!res.ok || !json.ok || !json.documents?.[0] || !json.drafts?.[0]) {
           setState({
@@ -135,6 +173,11 @@ export function IntelligentPageStudioPanel({
           });
           return;
         }
+        const siblings = json.drafts.map((d, i) => ({
+          draftId: d.draftId,
+          pageId: d.pageId ?? json.documents?.[i]?.pageId ?? "",
+          path: d.path ?? json.documents?.[i]?.path ?? "",
+        }));
         setDirty(false);
         setState({
           kind: "ready",
@@ -142,6 +185,7 @@ export function IntelligentPageStudioPanel({
           draftId: json.drafts[0].draftId,
           version: json.drafts[0].version,
           notice: labels.draftSaved,
+          siblingDrafts: siblings,
         });
         const url = new URL(window.location.href);
         url.searchParams.set("draftId", json.drafts[0].draftId);
@@ -153,6 +197,13 @@ export function IntelligentPageStudioPanel({
     });
   }
 
+  function openDraft(draftId: string, pageId?: string | null) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("draftId", draftId);
+    if (pageId) url.searchParams.set("pageId", pageId);
+    window.location.assign(url.toString());
+  }
+
   function patch(
     action:
       | "save"
@@ -160,10 +211,14 @@ export function IntelligentPageStudioPanel({
       | "translate"
       | "request_publish_approval"
       | "attach_media"
-      | "apply_white_label",
+      | "apply_white_label"
+      | "reorder_sections"
+      | "toggle_section"
+      | "update_design",
     extra?: Record<string, unknown>,
   ) {
     if (state.kind !== "ready" || state.version == null) return;
+    const siblings = state.siblingDrafts;
     startTransition(async () => {
       try {
         const res = await fetch("/api/app/website/page-studio", {
@@ -181,16 +236,31 @@ export function IntelligentPageStudioPanel({
         });
         const json = (await res.json()) as {
           ok?: boolean;
+          code?: string;
           document?: WebsitePageDocument;
           version?: number | null;
           messageKey?: string;
           approvalsHref?: string;
         };
         if (!res.ok || !json.ok || !json.document) {
-          setState({ kind: "error", message: labels.saveError });
+          setState({
+            kind: "error",
+            message:
+              res.status === 409 || json.code === "draft_version_conflict"
+                ? labels.conflictError
+                : labels.saveError,
+          });
           return;
         }
-        if (action === "save" || action === "revise" || action === "translate") {
+        if (
+          action === "save" ||
+          action === "revise" ||
+          action === "translate" ||
+          action === "reorder_sections" ||
+          action === "toggle_section" ||
+          action === "update_design" ||
+          action === "attach_media"
+        ) {
           setDirty(false);
         }
         setState({
@@ -198,6 +268,7 @@ export function IntelligentPageStudioPanel({
           document: json.document,
           draftId: state.draftId,
           version: json.version ?? state.version,
+          siblingDrafts: siblings,
           notice:
             action === "request_publish_approval"
               ? labels.approvalRequired
@@ -226,6 +297,7 @@ export function IntelligentPageStudioPanel({
         revision: state.document.revision,
       },
       notice: null,
+      siblingDrafts: state.siblingDrafts,
     });
   }
 
@@ -251,8 +323,34 @@ export function IntelligentPageStudioPanel({
         ),
       },
       notice: null,
+      siblingDrafts: state.siblingDrafts,
     });
   }
+
+  function updateDesignField(
+    field: "heroBackground" | "accentColor" | "ctaBackground",
+    value: string,
+  ) {
+    if (state.kind !== "ready") return;
+    setDirty(true);
+    setState({
+      ...state,
+      document: {
+        ...state.document,
+        design: { ...state.document.design, [field]: value },
+        aipifyFooterRequired: true,
+      },
+      notice: null,
+      siblingDrafts: state.siblingDrafts,
+    });
+  }
+
+  const fieldLabels = {
+    headline: labels.fieldHeadline,
+    intro: labels.fieldIntro,
+    bodyText: labels.fieldBody,
+    ctaLabel: labels.fieldCta,
+  } as const;
 
   const activeLocale =
     state.kind === "ready"
@@ -305,6 +403,44 @@ export function IntelligentPageStudioPanel({
         )}
       </section>
 
+      {entitled && draftList.length > 0 ? (
+        <section className={AppLayoutClasses.card} aria-labelledby="ips-draft-list">
+          <h3 id="ips-draft-list" className="text-sm font-semibold text-slate-900">
+            {labels.draftListTitle}
+          </h3>
+          <ul className="mt-3 divide-y divide-slate-100">
+            {draftList.slice(0, 12).map((draft) => (
+              <li
+                key={draft.draftId}
+                className="flex flex-wrap items-center gap-2 py-3 text-sm"
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-slate-900">
+                    {draft.title || draft.path || draft.draftId}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {labels.versionLabel}: {draft.version ?? 0}
+                    {draft.updatedAt
+                      ? ` · ${labels.lastUpdatedLabel}: ${draft.updatedAt}`
+                      : ""}
+                    {draft.blockedReason
+                      ? ` · ${labels.blockedLivePublish}`
+                      : ""}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-800"
+                  onClick={() => openDraft(draft.draftId, draft.pageId)}
+                >
+                  {labels.openDraft}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {state.kind === "idle" && entitled ? (
         <section className={AppLayoutClasses.cardMuted}>
           <h3 className="text-sm font-semibold text-slate-900">{labels.emptyTitle}</h3>
@@ -352,7 +488,7 @@ export function IntelligentPageStudioPanel({
                 ).map(([field, value]) => (
                   <div key={field}>
                     <label className="block text-xs font-medium uppercase tracking-wide text-slate-500">
-                      {field}
+                      {fieldLabels[field]}
                     </label>
                     {field === "bodyText" || field === "intro" ? (
                       <textarea
@@ -444,7 +580,11 @@ export function IntelligentPageStudioPanel({
                           candidateId?: string;
                         };
                         setState({
-                          ...state,
+                          kind: "ready",
+                          document: state.document,
+                          draftId: state.draftId,
+                          version: state.version,
+                          siblingDrafts: state.siblingDrafts,
                           notice: res.ok && json.ok
                             ? `${labels.prepareCandidate}: ${json.candidateId ?? ""}`
                             : labels.generateError,
@@ -514,19 +654,118 @@ export function IntelligentPageStudioPanel({
             </section>
 
             <aside className={`${AppLayoutClasses.card} ${AppLayoutClasses.sideColumn}`}>
+              {state.siblingDrafts.length > 1 ? (
+                <div className="mb-4">
+                  <h3 className="text-sm font-semibold text-slate-900">{labels.pagesTitle}</h3>
+                  <ul className="mt-2 space-y-1">
+                    {state.siblingDrafts.map((page) => (
+                      <li key={page.draftId}>
+                        <button
+                          type="button"
+                          className={`w-full rounded-lg border px-3 py-2 text-left text-sm ${
+                            page.draftId === state.draftId
+                              ? "border-green-600 outline outline-2 outline-green-600"
+                              : "border-slate-200"
+                          }`}
+                          onClick={() => openDraft(page.draftId, page.pageId)}
+                        >
+                          {page.path || page.pageId}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
               <h3 className="text-sm font-semibold text-slate-900">{labels.sectionsTitle}</h3>
               <ul className="mt-3 space-y-2">
-                {state.document.sections
-                  .filter((s) => s.visible)
-                  .map((s) => (
-                    <li
-                      key={s.id}
-                      className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700"
-                    >
-                      {s.id}
-                    </li>
-                  ))}
+                {state.document.sections.map((s) => (
+                  <li
+                    key={s.id}
+                    className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={s.visible ? "" : "text-slate-400 line-through"}>
+                        {s.id}
+                      </span>
+                      <div className="flex flex-wrap gap-1">
+                        {s.id !== "footer" ? (
+                          <>
+                            <button
+                              type="button"
+                              className="rounded border border-slate-200 px-2 py-1 text-[11px]"
+                              aria-label={labels.moveSectionUp}
+                              disabled={pending}
+                              onClick={() =>
+                                patch("reorder_sections", {
+                                  sectionId: s.id,
+                                  delta: -1,
+                                })
+                              }
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              className="rounded border border-slate-200 px-2 py-1 text-[11px]"
+                              aria-label={labels.moveSectionDown}
+                              disabled={pending}
+                              onClick={() =>
+                                patch("reorder_sections", {
+                                  sectionId: s.id,
+                                  delta: 1,
+                                })
+                              }
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              className="rounded border border-slate-200 px-2 py-1 text-[11px]"
+                              aria-label={labels.toggleSection}
+                              disabled={pending}
+                              onClick={() =>
+                                patch("toggle_section", { sectionId: s.id })
+                              }
+                            >
+                              {s.visible ? "−" : "+"}
+                            </button>
+                          </>
+                        ) : null}
+                      </div>
+                    </div>
+                  </li>
+                ))}
               </ul>
+              <div className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                <h4 className="text-sm font-semibold text-slate-900">
+                  {labels.designColorsTitle}
+                </h4>
+                {(
+                  [
+                    ["heroBackground", labels.designHeroBackground],
+                    ["accentColor", labels.designAccent],
+                    ["ctaBackground", labels.designCtaBackground],
+                  ] as const
+                ).map(([field, label]) => (
+                  <label key={field} className="block text-xs text-slate-600">
+                    {label}
+                    <input
+                      type="color"
+                      className="mt-1 h-10 w-full rounded border border-slate-200"
+                      value={state.document.design[field]}
+                      onChange={(e) => {
+                        const next = e.target.value;
+                        updateDesignField(field, next);
+                      }}
+                      onBlur={(e) =>
+                        patch("update_design", {
+                          design: { [field]: e.target.value },
+                        })
+                      }
+                    />
+                  </label>
+                ))}
+              </div>
               <p className="mt-4 text-xs text-slate-500">{labels.footerLocked}</p>
               <p className="mt-4 text-sm font-medium text-slate-800">{labels.approvalRequired}</p>
             </aside>
