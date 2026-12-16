@@ -819,12 +819,14 @@ export async function askPlatformKompis(
 
     // After model reasoning: strip APP-portal copy that leaked into Platform Admin.
     if (platformAdminSurface && looksLikeAppPortalGuidance(answer)) {
-      actions = resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: preferredActionKeys,
-      });
+      actions = dedupeActionsByHref(
+        resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: preferredActionKeys,
+        }),
+      );
       if (actions.length > 0) {
         const primary = actions[0]!;
         answer = sanitizeKompisAnswerText(
@@ -837,6 +839,18 @@ export async function askPlatformKompis(
       } else {
         answer = input.t("platform.platformKompis.assistant.unknown");
       }
+    }
+
+    // Public marketing: if the model invents APP portal / Business Packs boilerplate
+    // while we have authorized catalog natural evidence, prefer that evidence draft.
+    if (
+      input.scope.workspace === "public" &&
+      (liveNaturalAnswer || publicCatalogNaturalAnswer) &&
+      looksLikeAppPortalGuidance(answer)
+    ) {
+      answer = sanitizeKompisAnswerText(
+        (liveNaturalAnswer || publicCatalogNaturalAnswer) as string,
+      );
     }
 
     const liveSource: PlatformKompisAskSource[] = liveEvidencePack
