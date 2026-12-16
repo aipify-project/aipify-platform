@@ -128,6 +128,60 @@ function addonCard(input: {
   };
 }
 
+const ADDON_ID_ALIASES: Readonly<Record<SealedAddonProductKey, readonly string[]>> = {
+  aipify_storage: ["aipify_storage", "storage"],
+  faq_space_pack: ["faq_space_pack"],
+  product_space_pack: ["product_space_pack"],
+  kompis_web_extra_domain: [
+    "kompis_web_extra_domain",
+    "buddy_web_extra_domain",
+    "extra_domain",
+  ],
+  kompis_bedrift_extra_employee: [
+    "kompis_bedrift_extra_employee",
+    "buddy_business_extra_employee",
+    "extra_employee",
+  ],
+};
+
+function addonAlreadyPresent(
+  key: SealedAddonProductKey,
+  existingProductIds: ReadonlySet<string>,
+): boolean {
+  return ADDON_ID_ALIASES[key].some((id) => existingProductIds.has(id));
+}
+
+function sealedAddonByCanonicalKey(
+  key: SealedAddonProductKey,
+): CatalogProduct | null {
+  return buildSealedAddonCatalogProducts(new Set()).find((p) => p.id === key) ?? null;
+}
+
+/**
+ * When Core returns an add-on row without display prices (empty plans → “Etter avtale”),
+ * overlay sealed manifest amounts for display only. Never attaches offerId / checkout.
+ */
+export function overlaySealedAddonDisplayPrices(product: CatalogProduct): CatalogProduct {
+  const canonical = (Object.keys(ADDON_ID_ALIASES) as SealedAddonProductKey[]).find((key) =>
+    ADDON_ID_ALIASES[key].includes(product.id),
+  );
+  if (!canonical) return product;
+  const hasDisplayPrices = product.prices.some((p) => Number.isFinite(p.amount) && p.amount > 0);
+  const hasPricedPlans = (product.plans ?? []).some((plan) =>
+    plan.prices.some((p) => Number.isFinite(p.amount) && p.amount > 0),
+  );
+  if (hasDisplayPrices && hasPricedPlans) return product;
+
+  const sealed = sealedAddonByCanonicalKey(canonical);
+  if (!sealed) return product;
+  return {
+    ...product,
+    prices: sealed.prices,
+    plans: sealed.plans,
+    // Preserve Core checkout/state; sealed overlay is display-only.
+  };
+}
+
 /** Canonical add-on cards not already returned from Core billing offers. */
 export function buildSealedAddonCatalogProducts(
   existingProductIds: ReadonlySet<string>,
@@ -205,7 +259,7 @@ export function buildSealedAddonCatalogProducts(
 
   const out: CatalogProduct[] = [];
   for (const def of defs) {
-    if (existingProductIds.has(def.key)) continue;
+    if (addonAlreadyPresent(def.key, existingProductIds)) continue;
     out.push(def.build());
   }
   return out;

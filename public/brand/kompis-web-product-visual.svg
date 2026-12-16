@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="kompis-web">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F7FF"/>
+      <stop offset="45%" stop-color="#F0EAFE"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F8F5FF" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="160" fill="#7C3AED" fill-opacity="0.08"/>
+  <circle cx="160" cy="560" r="200" fill="#7C3AED" fill-opacity="0.06"/>
+  <rect x="120" y="90" width="960" height="495" rx="36" fill="url(#panel)" stroke="#E8E0F8" stroke-width="2"/>
+  <g transform="translate(420 180)" fill="none" stroke="#7C3AED" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 100h200a40 40 0 0 1 40 40v90a40 40 0 0 1-40 40H160l-60 55v-55H80a40 40 0 0 1-40-40v-90a40 40 0 0 1 40-40z"/>
+    <path d="M120 170h120M120 210h80"/>
+  </g>
+  <rect x="160" y="500" width="280" height="18" rx="9" fill="#7C3AED" fill-opacity="0.25"/>
+  <rect x="160" y="536" width="180" height="14" rx="7" fill="#7C3AED" fill-opacity="0.15"/>
+</svg>

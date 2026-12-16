@@ -37,7 +37,9 @@ export async function loadAppSoftwareCatalog(
     existing?.supabase ?? createClient(),
   ]);
   const access = productReads.access;
-  const webActive = access.webKind === "known_plan" && Boolean(access.webPlan);
+  // Ownership: known plan or owned-but-unassigned plan — never invent not_licensed from unknown.
+  const webActive =
+    access.webKind === "known_plan" || access.webKind === "unknown_plan";
   const bedriftActive = access.bedrift === "licensed";
 
   const coreLoad = await loadAppStoreCoreProducts(supabase);

@@ -79,11 +79,17 @@ export function ProductStorePlans({ product, title, description, labels, locale,
           prices: [{ ...price, tax: price.tax ?? "unknown" }],
         })),
   );
-  const popularId = resolvePopularPlanId(plans.filter((p) => !isQuotePlan(p)));
-  const [selectedId, setSelectedId] = useState<string | null>(popularId);
+  const quantityEnabled = supportsQuantityPurchase(product.id);
+  // Quantity add-ons are unit-priced — do not invent a “Popular” Standard card.
+  const popularId = quantityEnabled
+    ? null
+    : resolvePopularPlanId(plans.filter((p) => !isQuotePlan(p)));
+  const [selectedId, setSelectedId] = useState<string | null>(
+    popularId ?? plans.find((p) => !isQuotePlan(p))?.id ?? plans[0]?.id ?? null,
+  );
   const [purchaseInterval, setPurchaseInterval] = useState<CatalogInterval | null>(null);
   const [quantity, setQuantity] = useState(1);
-  const quantityEnabled = supportsQuantityPurchase(product.id);
+  const [quantityInterval, setQuantityInterval] = useState<CatalogInterval>("month");
   const selected = plans.find((plan) => plan.id === selectedId) ?? null;
   const ownership = evaluateOwnershipPurchaseGuard({
     product,
@@ -231,21 +237,50 @@ export function ProductStorePlans({ product, title, description, labels, locale,
       </fieldset>
 
       {quantityEnabled && selected && !selectedIsQuote ? (
-        <CatalogQuantitySelector
-          quantity={quantity}
-          unitAmount={
-            selected.prices.find((p) => p.interval === "month")?.amount ??
-            selected.prices[0]?.amount ??
-            0
-          }
-          currency={selected.prices[0]?.currency ?? "NOK"}
-          intervalLabel={labels.perMonth}
-          locale={locale}
-          quantityLabel={labels.quantityLabel}
-          subtotalTemplate={labels.quantitySubtotal}
-          taxExclusive={labels.taxExclusive}
-          onChange={setQuantity}
-        />
+        <div className="space-y-3">
+          {selected.prices.some((p) => p.interval === "month") &&
+          selected.prices.some((p) => p.interval === "year") ? (
+            <div className="flex flex-wrap gap-2" role="group" aria-label={labels.intervalLabel}>
+              {(["month", "year"] as const).map((iv) => (
+                <button
+                  key={iv}
+                  type="button"
+                  onClick={() => setQuantityInterval(iv)}
+                  className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-sm font-semibold ${
+                    quantityInterval === iv
+                      ? "border-emerald-700 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-700"
+                      : "border-[var(--app-border)] bg-[var(--app-card)]"
+                  } ${AppPremiumShell.focusRing}`}
+                >
+                  {iv === "month" ? labels.monthly : labels.yearly}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <CatalogQuantitySelector
+            quantity={quantity}
+            unitAmount={
+              selected.prices.find((p) => p.interval === quantityInterval)?.amount ??
+              selected.prices.find((p) => p.interval === "month")?.amount ??
+              selected.prices[0]?.amount ??
+              0
+            }
+            currency={
+              selected.prices.find((p) => p.interval === quantityInterval)?.currency ??
+              selected.prices[0]?.currency ??
+              "NOK"
+            }
+            intervalLabel={quantityInterval === "year" ? labels.perYear : labels.perMonth}
+            locale={locale}
+            quantityLabel={labels.quantityLabel}
+            subtotalTemplate={labels.quantitySubtotal}
+            taxExclusive={labels.taxExclusive}
+            onChange={setQuantity}
+          />
+          {labels.upgradeSuggestion && product.id.includes("employee") ? (
+            <p className="text-sm text-[var(--app-text-muted)]">{labels.upgradeSuggestion}</p>
+          ) : null}
+        </div>
       ) : null}
 
       {selected && (blockPurchase || ownership.isCurrentPlan) ? (

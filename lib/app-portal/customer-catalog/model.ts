@@ -26,7 +26,10 @@ import type {
   CatalogProduct,
   CatalogProductState,
 } from "@/lib/app-portal/customer-catalog/catalog-types";
-import { buildSealedAddonCatalogProducts } from "@/lib/app-portal/customer-catalog/sealed-addon-catalog";
+import {
+  buildSealedAddonCatalogProducts,
+  overlaySealedAddonDisplayPrices,
+} from "@/lib/app-portal/customer-catalog/sealed-addon-catalog";
 
 export type {
   CatalogDisplayPlan,
@@ -226,6 +229,7 @@ function matchesFamily(id: string, family: keyof typeof FAMILY_IDS): boolean {
 
 function webState(access: KompisProductAccessRead): CatalogProductState {
   // Match Mine produkter: module ownership (known or unknown plan) is active.
+  // Do not map unavailable/unauthenticated → not_licensed (would invent a denial).
   if (access.webKind === "known_plan" || access.webKind === "unknown_plan") return "active";
   if (access.webKind === "no_module") return "not_licensed";
   return "unknown";
@@ -289,7 +293,8 @@ function sealedInfoFamilyCard(
       descriptionKey: titleKey,
       description: null,
       imagePath: Object.hasOwn(KNOWN_IMAGES, family) ? KNOWN_IMAGES[family] : null,
-      state: "not_licensed",
+      // Owner release gate: show coming soon until purchase is authorized.
+      state: "coming_later",
       lifetime: false,
       prices: [],
       features: [],
@@ -585,6 +590,10 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     if (!mainIds.has(product.id) && !products.some((p) => p.id === product.id)) {
       products.push(product);
     }
+  }
+  // Display-only sealed overlay when Core add-on rows lack prices (avoids “Etter avtale”).
+  for (let i = 0; i < products.length; i += 1) {
+    products[i] = overlaySealedAddonDisplayPrices(products[i]!);
   }
   const categoryIds = sortStoreCategoryIds(["all", "mine", ...products.map((product) => product.categoryId)]);
   const categories: CatalogCategory[] = categoryIds.map((id) => {
