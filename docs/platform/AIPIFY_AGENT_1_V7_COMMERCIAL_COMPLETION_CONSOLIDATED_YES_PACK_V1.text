@@ -1,0 +1,130 @@
+AIPIFY — ONE CONSOLIDATED OWNER YES PACK
+TITLE: V7 Product Store commercial completion — remaining protected actions
+DATE: 2026-12-16
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO EXECUTION IN THIS PACK
+PR_CODE: https://github.com/aipify-project/aipify-platform/pull/1058
+BRANCH: agent1/p0-v7-final-commercial-completion
+RESULT: docs/platform/AIPIFY_AGENT_1_PRODUCT_STORE_V7_FINAL_COMMERCIAL_COMPLETION_RESULT.text
+PRIOR_PACK (still authoritative for stages): docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_STAGES_CONDITIONAL_YES_PACK_V5.text
+
+========================================================================
+ALREADY DONE — DO NOT RE-APPROVE
+========================================================================
+- Sealed LIVE Stripe catalog bind (51 / owner manifest explicit IDs) — DONE
+- Finance RLS P0 Production — DONE
+- Booking/Rental overlap SQL Production (Agent 5) — DONE
+- V7 Product Store ordinary code (price UX, capacity i18n, Design Pack clip,
+  sealed offerId preservation, billingUnavailable scoping) — PR #1058
+
+========================================================================
+WHAT CODE ALREADY REUSES (NO REBUILD)
+========================================================================
+Checkout: CatalogPurchaseModal → createAppCommerceCheckout → Stripe
+Webhook → Core entitlement RPCs → capacity / menu
+Invoices: get_customer_billing_center + Stripe hosted invoice list
+Stripe IDs: lib/app-commerce/stripe-live-owner-price-manifest-v1.ts (+ booking/rental/storage manifests)
+Activation policy: lib/app-commerce/commerce-product-activation-policy.ts
+Journey gates: lib/app-commerce/commercial-journey-readiness-v2.ts
+
+========================================================================
+MANDATORY ORDER (COPY-READY TOKENS)
+========================================================================
+1) Agent 2: passwordless ready for demo@aipify.ai
+
+2) YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+   organization_number=<verified>
+   owner_email=demo@aipify.ai
+   Pack: docs/platform/AIPIFY_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_YES_PACK_V1.text
+
+3) YES_AUTHORIZED_CUSTOMER_ORG
+   organization_id=<uuid from step 2>
+   Environment: BOTH Production projects
+     - aipify-platform
+     - aipify-platform-iz5z
+   Sets AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID (exact UUID)
+
+4) YES_PRODUCTION_CHECKOUT_FLAGS
+   Environment: BOTH Production projects
+   Sets AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1
+   Never TEST flags. Never open Booking/Rental via this token.
+
+5) YES_FIRST_ORDINARY_APP_PURCHASE
+   product=<default sales_partner_starter_month unless owner names another>
+   organization_id=<uuid>
+   amount_minor=<manifest>
+   currency=nok
+   Owner may perform purchase; Agent 1 records redacted entitlement + menu proof.
+
+OPTIONAL / SEPARATE (not implied by 1–5):
+
+6) YES_DESIGN_PACK_CHECKOUT_LIVE
+   One-time Design Pack only (Agent 4 readiness).
+
+7) YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS
+   Requires Agent 5 operational confirmation.
+   Preserves existing 24 LIVE Booking/Rental prices — no re-create.
+
+8) YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+   Only with owner-supplied LIVE price_… IDs for FAQ/Product Space Pack.
+   Do not invent IDs. Do not re-bind sealed 51.
+
+========================================================================
+PER-PRODUCT CHECKOUT OPEN AFTER STEPS 3–4
+========================================================================
+Open (policy mayOpenPurchase=true) when flags + org green:
+  kompis_web · kompis_bedrift · sales_partner · storage · extra_domain · extra_employee
+  (subject to Core offerId present on selected variant)
+
+Remain closed until separate YES:
+  design_pack → token 6
+  aipify_booking · aipify_rental → token 7
+  faq_space_pack · product_space_pack → token 8
+
+========================================================================
+BILLING / INVOICE
+========================================================================
+Product Store false-positive “Fakturadetaljer kunne ikke leses” fixed in PR #1058
+when commerce catalog prices load.
+
+Subscription/invoice tab still uses get_customer_billing_center + Stripe hosted
+invoices. If that RPC fails for a tenant after checkout is live, treat as
+Core/RLS/Stripe customer-link defect — do not build a second invoice system.
+No invoice SQL in this pack unless a separate defective RPC is identified
+with SHA256 candidate + rollback.
+
+========================================================================
+ENVIRONMENT / TARGETS / ROLLBACK
+========================================================================
+Environment: Production LIVE (both Vercel projects)
+Targets:
+  - Env: AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID
+  - Env: AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1
+  - Optional later: Design Pack / Booking-Rental / Space Pack gates
+
+Rollback (nondestructive):
+  - Unset checkout flag and/or allowed organization ID
+  - Never cancel Stripe subscriptions or delete customer orgs
+  - Keep Booking/Rental purchasable=false until token 7
+
+Verification after each YES:
+  - RO confirm env on both projects
+  - Fail-closed for non-authorized orgs
+  - Named purchase → webhook → entitlement capacity → menu (token 5)
+
+========================================================================
+OUT OF SCOPE (THIS PACK)
+========================================================================
+- Marketplace
+- Seller catalog merge (#1057) — after V7 commercial confirmation only
+- Stripe product/price recreation
+- New checkout engine
+- Real charges without token 5
+
+========================================================================
+OWNER REPLY (MINIMAL PATH TO COMMERCIAL_COMPLETE)
+========================================================================
+Reply with tokens 2 → 3 → 4 → 5 in order (after Agent 2 passwordless).
+Add 6–8 only when those products must open.
+
+END — Aipify works for you.
