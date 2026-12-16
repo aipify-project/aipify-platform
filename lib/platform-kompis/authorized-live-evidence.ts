@@ -413,26 +413,79 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
         .filter(Boolean)
         .join("\n\n");
 
+  const productCards: KompisCatalogProductCard[] = [
+    {
+      id: "kompis_web",
+      title: isNoFamily(locale) ? "Kompis Web" : "Buddy Web",
+      state: "not_licensed",
+      lifetime: false,
+      priceLabel: null,
+      href: "/kompis-web",
+      iconId: "product.kompis_web",
+      checkoutEnabled: false,
+    },
+    {
+      id: "kompis_bedrift",
+      title: isNoFamily(locale) ? "Kompis Bedrift" : "Buddy Business",
+      state: "not_licensed",
+      lifetime: false,
+      priceLabel: null,
+      href: "/kompis-bedrift",
+      iconId: "product.kompis_business",
+      checkoutEnabled: false,
+    },
+  ];
+
   return pack({
     facts,
     naturalDraft: draft,
     sourceId: "web-vs-bedrift-catalog",
     sourceLabel: isNoFamily(locale) ? "Kompis Web og Bedrift" : "Buddy Web and Business",
     actionKeys: ["public.kompisWeb", "public.start"],
+    productCards,
   });
 }
 
 export function buildEcommerceHelpEvidence(locale: string): LiveEvidencePack {
   const web = getCommercialProductKnowledge("kompis_web", locale);
+  const bedrift = getCommercialProductKnowledge("kompis_bedrift", locale);
   const facts = [
     "use_case: ecommerce storefront visitor support via Kompis Web / Buddy Web",
     "integrations_note: only mention integrations that are genuinely available in Core — never invent Shopify/Woo wiring",
     `kompis_web_purchase_open: ${web.mayOpenPurchase}`,
+    `kompis_bedrift_purchase_open: ${bedrift.mayOpenPurchase}`,
     "optional: Kompis Bedrift for internal ops; Sales Partner only when the company wants its own seller program",
   ];
   const draft = isNoFamily(locale)
     ? "Driver du nettbutikk, kan Kompis Web hjelpe besøkende med produkt-, frakt- og retursvar fra godkjent kunnskap på nettstedet — uten at de må logge inn i Aipify. Interne ansatte kan bruke Kompis Bedrift når dere trenger rollebasert intern hjelp. Sales Partner er aktuelt bare hvis bedriften skal kjøre eget selgerprogram — det er ikke det samme som Web. Jeg beskriver bare integrasjoner som faktisk er tilgjengelige i Core."
     : "If you run an online store, Buddy Web can help visitors with product, shipping, and returns answers from approved site knowledge — without logging into Aipify. Internal staff can use Buddy Business for role-based internal help. Sales Partner only applies if the company wants its own seller program — that is not the same as Web. I only describe integrations that are genuinely available in Core.";
+
+  const productCards: KompisCatalogProductCard[] = [
+    {
+      id: "kompis_web",
+      title: isNoFamily(locale) ? "Kompis Web" : "Buddy Web",
+      state: "not_licensed",
+      lifetime: false,
+      priceLabel: web.plans[0]
+        ? formatManifestNokMajor(web.plans[0].unitAmountMinor, locale)
+        : null,
+      href: "/kompis-web",
+      iconId: "product.kompis_web",
+      checkoutEnabled: false,
+    },
+    {
+      id: "kompis_bedrift",
+      title: isNoFamily(locale) ? "Kompis Bedrift" : "Buddy Business",
+      state: "not_licensed",
+      lifetime: false,
+      priceLabel: bedrift.plans[0]
+        ? formatManifestNokMajor(bedrift.plans[0].unitAmountMinor, locale)
+        : null,
+      href: "/kompis-bedrift",
+      iconId: "product.kompis_business",
+      checkoutEnabled: false,
+    },
+  ];
 
   return pack({
     facts,
@@ -440,6 +493,7 @@ export function buildEcommerceHelpEvidence(locale: string): LiveEvidencePack {
     sourceId: "public-ecommerce-help",
     sourceLabel: isNoFamily(locale) ? "Nettbutikk med Aipify" : "Ecommerce with Aipify",
     actionKeys: ["public.kompisWeb", "public.start", "public.aipifySeller"],
+    productCards,
   });
 }
 
