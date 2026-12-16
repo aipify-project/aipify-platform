@@ -1,5 +1,7 @@
 import { searchPlatformKnowledge } from "@/lib/companion-platform-knowledge/search";
 import type { PlatformSearchOptions } from "@/lib/companion-platform-knowledge/types";
+import { createEmptyCompanionTenantContext } from "@/lib/companion-runtime/companion-tenant-context";
+import { coerceToCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import type { Translator } from "@/lib/i18n/translate";
 import type { UserRole } from "@/lib/tenant/types";
 import {
@@ -634,6 +636,13 @@ export async function askPlatformKompis(
   }
 
   const customerApp = input.customerAppDict ?? {};
+  // Non-APP Platform Kompis shells must not enter APP companion tenant orchestration.
+  // Passing the cookie supabase client without an empty tenantContext causes
+  // orchestrateCompanionSearch → loadCompanionTenantContext to await dozens of
+  // APP RPCs (get_app_organization_context, license hub, pack loaders, …).
+  // Production evidence: wall 20–105s with ~70–190ms CPU (I/O wait), then
+  // search_failed — same pattern marketing public companion already avoids.
+  const isAppWorkspace = input.scope.workspace === "app";
   const searchOptions: PlatformSearchOptions = {
     t: input.t,
     locale: answerLocale,
@@ -642,7 +651,13 @@ export async function askPlatformKompis(
       userRole: input.userRole,
     },
     getSearchTermsArray: (key) => getSearchTermsArray(customerApp, key),
-    supabase: input.supabase,
+    supabase: isAppWorkspace ? input.supabase : undefined,
+    tenantContext: isAppWorkspace
+      ? undefined
+      : createEmptyCompanionTenantContext({
+          locale: coerceToCustomerActiveLocale(answerLocale),
+        }),
+    companionSurface: false,
   };
 
   let faqEvidence: FaqEvidenceItem[] = [];
