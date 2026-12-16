@@ -1,5 +1,5 @@
 import type { SemanticBadgeType } from "@/lib/design/semantic-status-system";
-import { isRotationRequiredErrorCode } from "./credential-crypto";
+import { isRotationRequiredErrorCode } from "./rotation-error-codes";
 import type { AppPortalIntegrationConnection } from "./types";
 export type IntegrationCanonicalStatus =
   | "not_configured"

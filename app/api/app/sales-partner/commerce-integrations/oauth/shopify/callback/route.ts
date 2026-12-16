@@ -148,6 +148,7 @@ export async function GET(request: Request) {
       : exchanged.accessToken;
     const encrypted = encryptIntegrationPortalCredential(vaultMaterial);
     if (!encrypted.ok) {
+      // Fail-closed: never persist plaintext OAuth material when purpose KEK is missing.
       console.error("[cic/shopify/oauth/callback]", encrypted.code);
       return redirectWith(request, {
         oauth: "denied",
