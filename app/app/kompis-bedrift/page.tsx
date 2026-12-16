@@ -8,6 +8,10 @@ import {
   formatHubContextLine,
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
+import {
+  formatBedriftCapacityNote,
+  resolveBedriftCommercialBlockers,
+} from "@/lib/commercial-packages/bedrift-commercial-blockers";
 import { resolveBedriftNextActions } from "@/lib/commercial-packages/bedrift-role-next-actions";
 import { loadBedriftCapacityRead } from "@/lib/commercial-packages/load-bedrift-capacity-read";
 import {
@@ -19,29 +23,6 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
-
-function formatCapacityNote(
-  t: ReturnType<typeof createTranslator>,
-  capacity: Awaited<ReturnType<typeof loadBedriftCapacityRead>>,
-): string {
-  if (capacity.kind === "unavailable") {
-    return hubT(t, "bedrift.capacityUnavailable");
-  }
-  const active = capacity.employeesActive;
-  const seats = capacity.employeesCapacity;
-  if (active == null && seats == null) {
-    return hubT(t, "bedrift.capacityUnknown");
-  }
-  if (seats == null) {
-    return hubT(t, "bedrift.capacityActiveOnly").replace(
-      "{active}",
-      active == null ? "—" : String(active),
-    );
-  }
-  return hubT(t, "bedrift.capacityLine")
-    .replace("{active}", active == null ? "—" : String(active))
-    .replace("{capacity}", String(seats));
-}
 
 function formatActivityNote(
   t: ReturnType<typeof createTranslator>,
@@ -79,12 +60,21 @@ export default async function KompisBedriftDashboardPage() {
       : bedriftAccess === "not_licensed"
         ? { label: hubT(t, "bedrift.licenseInactive"), tone: "amber" as const }
         : { label: hubT(t, "bedrift.licenseUnknown"), tone: "slate" as const };
-  const capacityNote = formatCapacityNote(t, capacity);
+  const capacityNote = formatBedriftCapacityNote({
+    capacity,
+    labels: {
+      unavailable: hubT(t, "bedrift.capacityUnavailable"),
+      unknown: hubT(t, "bedrift.capacityUnknown"),
+      line: hubT(t, "bedrift.capacityLine"),
+      activeOnly: hubT(t, "bedrift.capacityActiveOnly"),
+    },
+  });
   const activityNote = formatActivityNote(t, ops);
   const nextActions = resolveBedriftNextActions({
     userRole: ctx.userRole,
     bedriftAccess,
   });
+  const blockers = resolveBedriftCommercialBlockers({ bedriftAccess });
 
   const cards: Array<{
     href: string;
@@ -160,6 +150,28 @@ export default async function KompisBedriftDashboardPage() {
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
         <p className="text-sm text-[var(--app-text-muted)]">{capacityNote}</p>
         <p className="text-sm text-[var(--app-text-muted)]">{activityNote}</p>
+        {blockers.length > 0 ? (
+          <section className="space-y-3" aria-label={hubT(t, "bedrift.blockersTitle")}>
+            <h2 className="text-sm font-semibold text-[var(--app-text)]">
+              {hubT(t, "bedrift.blockersTitle")}
+            </h2>
+            <ul className="space-y-3">
+              {blockers.map((blocker) => (
+                <li
+                  key={blocker.id}
+                  className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] px-4 py-3"
+                >
+                  <p className="text-sm font-medium text-[var(--app-text)]">
+                    {hubT(t, `bedrift.${blocker.titleKey}`)}
+                  </p>
+                  <p className="mt-1 text-sm text-[var(--app-text-muted)]">
+                    {hubT(t, `bedrift.${blocker.bodyKey}`)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-[var(--app-text)]">
             {hubT(t, "bedrift.nextActionsTitle")}
@@ -196,16 +208,22 @@ export default async function KompisBedriftDashboardPage() {
           >
             {t("customerApp.portalStructure.nav.kompisBedriftSettings")}
           </Link>
-          {" — "}
+          <span className="mx-2 text-[var(--app-text-muted)]" aria-hidden>
+            ·
+          </span>
           {hubT(t, "bedrift.settingsHint")}
-          {" · "}
+          <span className="mx-2 text-[var(--app-text-muted)]" aria-hidden>
+            ·
+          </span>
           <Link
             href={FOUNDATION_NAV_BINDINGS.accountSubscription}
             className="rounded font-medium text-aipify-accent hover:text-aipify-companion focus:outline-none focus-visible:ring-2 focus-visible:ring-aipify-focus"
           >
             {t("customerApp.portalStructure.nav.accountSubscription")}
           </Link>
-          {" · "}
+          <span className="mx-2 text-[var(--app-text-muted)]" aria-hidden>
+            ·
+          </span>
           <Link
             href={FOUNDATION_NAV_BINDINGS.supportTickets}
             className="rounded font-medium text-aipify-accent hover:text-aipify-companion focus:outline-none focus-visible:ring-2 focus-visible:ring-aipify-focus"
