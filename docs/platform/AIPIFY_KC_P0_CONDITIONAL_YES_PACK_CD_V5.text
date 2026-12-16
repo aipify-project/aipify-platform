@@ -3,28 +3,82 @@ Agent 2 | 2026-12-16 | env=qbcqoixhrvhnuwphefvw
 STATUS: PREPARED — DO NOT APPLY until exact owner YES tokens below
 Website Kompis public chain: FROZEN — untouched by C and D
 Customer tenant data: no mutations in C; D is visibility-only on 5 platform rows
+UnoNight knowledge: preserved (not in C or D scope)
 
 ════════════════════════════════════════════════════════════════════════
-PREREQUISITES (VERIFIED APPLIED 2026-12-16)
+PREREQUISITES (VERIFIED APPLIED — DO NOT RE-APPLY A/B)
 ════════════════════════════════════════════════════════════════════════
 A YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1 — APPLIED (prior)
-  classified_n=6221 · pending_with_audiences=0 · total=6221
-
-B YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1 — APPLIED this session
-  Pre: b_candidate_rows=6120 · published_n=0
-  Post verify: missing_kompis_with_faq=0 · faq_and_kompis=6121 · backup_rows=6120 · published_n=0
+B YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1 — APPLIED
   Forward SHA256=9db2505ca19f4f4273579a084d94108b4bd611ff9f72eed62115871a0b983029
+
+════════════════════════════════════════════════════════════════════════
+EDITORIAL REVIEW — PACKAGE C (674 CANDIDATES)
+════════════════════════════════════════════════════════════════════════
+Classification alone is NOT editorial approval. Production RO review completed.
+
+Universe: 674 aipify_internal · public_aipify · classified · faq_display|kompis_retrieval
+  · workflow in (draft, review_required, approved)
+
+Checks performed:
+  · Public content / product-fact risk scan on title+summary+source+url
+  · Privacy / secret-like terms (false-positive omfang→mfa filtered)
+  · Security category (11): privacy-safe public guidance — ALLOW
+  · Auth/password guidance that forbids sharing secrets — ALLOW
+  · personnummer hit: guidance to AVOID collecting — ALLOW
+  · Seller commission product FAQs (3 en): public Sales Partner facts — ALLOW
+  · review_required (8): ordinary product guidance — ALLOW in reviewed set
+  · Localizations: all 674 have localization rows; article locale null = 1
+  · Audience boundaries: 11 dual app_customer+public_aipify — QUARANTINE
+  · Null-locale incomplete draft (slug new-article) — QUARANTINE
+
+QUARANTINE SET (12) — remain unpublished; workflow → review_required
+  2d065fed-bb86-484c-9319-a51f3eea8930  null_locale_unverified_draft  slug=new-article
+  d8bdf45b-eddb-4d2a-91ac-8a61879cc1ef  audience_boundary_app_customer_mixed
+  fc3242f8-5da4-4e20-8ff3-c8b48cada9bd  audience_boundary_app_customer_mixed
+  5bd1e7b6-6591-4ac0-b45f-72fbe43b9c75  audience_boundary_app_customer_mixed
+  ea65c149-edda-4b52-b09e-cc2b70dc1f3d  audience_boundary_app_customer_mixed
+  1ef2317c-f4b1-4b86-9f1e-b62140c6ebb6  audience_boundary_app_customer_mixed
+  8f0384ab-ac57-46be-8e77-1acdec8ffe90  audience_boundary_app_customer_mixed
+  5b3a4bc0-b53b-4467-ab2f-310fd587ce37  audience_boundary_app_customer_mixed
+  5ad402db-88dc-461a-9957-e45b84216bdc  audience_boundary_app_customer_mixed
+  0b1033bf-3f2f-411c-9c22-a2254e6f6f26  audience_boundary_app_customer_mixed
+  8a083d30-2d2d-4955-88c2-4b8905182f15  audience_boundary_app_customer_mixed
+  b42c882e-5629-4a32-858c-88b65086aee9  audience_boundary_app_customer_mixed
+
+REVIEWED PUBLISH SET: 662 (= 674 − 12)
+  Bound in forward SQL via backup minus quarantine table (IDs fixed above).
+  Rollback restores full 674 from backup; quarantine + backup tables retained as evidence.
+
+════════════════════════════════════════════════════════════════════════
+PACKAGE D — OWNERSHIP / AUTHENTICATED SCOPE (VERIFIED)
+════════════════════════════════════════════════════════════════════════
+Five aipify_knowledge_articles guest hospitality FAQs (Production RO 2026-12-16):
+  All: tenant_id=NULL · visibility=public · status=published · short generic bodies
+  Bodies are host/guest guidance only (late checkout, check-in, emergency, contact).
+  NOT customer-tenant private knowledge. NOT UnoNight knowledge_faq_items.
+  Intended ownership: platform guest-ops corpus for authenticated Aipify readers.
+  Action: visibility public → authenticated (bodies/slugs/status preserved).
+  Does NOT expose customer-private tenant FAQ content to unrelated users;
+  these rows are already global platform rows (tenant_id null).
+
+IDs:
+  d3f6cead-6a9f-433c-9a21-d152799aa394  how-do-guests-receive-check-in-instructions
+  88ac5d4b-f1bb-410b-a4b9-5199fd6740d4  who-do-guests-contact-for-assistance
+  fd35b131-d1c0-478a-821e-583fb29b8d59  can-guests-request-late-checkout
+  75a16b3f-2d50-4890-9ea8-ab0338444c1b  what-should-guests-do-if-something-not-working
+  4cdad247-0f90-47e2-8ac2-636b8de3086e  what-should-guests-do-during-emergency
 
 ════════════════════════════════════════════════════════════════════════
 EXECUTION ORDER
 ════════════════════════════════════════════════════════════════════════
-1) C — YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1   (after content ownership acceptance)
+1) C — YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
 2) D — YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
    D is independent of C and may run alone if C is deferred.
    Do NOT batch-apply; each token separately; stop if verify fails.
 
 ════════════════════════════════════════════════════════════════════════
-PACKAGE C — LIVE PUBLISH public_aipify ONLY (CONDITIONAL)
+PACKAGE C — LIVE PUBLISH REVIEWED public_aipify SET (CONDITIONAL)
 ════════════════════════════════════════════════════════════════════════
 Exact YES token:
 YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
@@ -38,40 +92,27 @@ confirm_no_delete=true
 confirm_no_website_kompis_chain_change=true
 confirm_no_customer_tenant_mutation=true
 confirm_content_ownership_reviewed=true
+confirm_reviewed_publish_set=662
+confirm_quarantine_set=12
 
 ACTION
-  workflow_status → published for aipify_internal + audience public_aipify
-  classified + (faq_display OR kompis_retrieval) + draft|review_required|approved
-  Audit event_type: publication_completed
-  Does NOT publish app_customer/partner/platform_admin-only corpora
+  Backup full 674-candidate universe
+  Quarantine exact 12 IDs → review_required + audit article_updated
+  Publish exact 662 reviewed IDs → published + audit publication_completed
   Does NOT delete content · Does NOT touch frozen Website Kompis chain
 
-OWNERSHIP / AUDIENCE (Production RO 2026-12-16 post-B)
-  c_candidate_rows=674
-  public_aipify only=663
-  app_customer + public_aipify=11 (still eligible only because public_aipify present)
-  Localizations on C set (knowledge_evolution_localizations):
-    no=650 · en=5 · es=5 · da=5 · pl=5 · sv=5 · uk=5
-  Note: prior projection was 649 no + 4×6 + 1 null; current RO differs slightly — accept current counts.
-  category_key (RO): general=402 · subscription=110 · billing=52 · team=36 ·
-    support=36 · install=27 · security=11 · TOTAL=674
-
-CONTENT REVIEW GATE (required before YES)
-  Quarantine rather than publish if any row shows credentials, internal runbooks,
-  security/private support, customer PII, or invented pricing. A1 owns product facts.
-  Pack C SQL does not open other audiences; dual-tagged 11 rows remain scoped by RPC.
-
-ARTIFACTS + SHA256 (verified on disk 2026-12-16)
+ARTIFACTS + SHA256 (re-sealed after editorial bind 2026-12-16)
   Forward: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
-    SHA256=9f40d33656c099c17aad70e14ce64290ec6181e38c54a05282e985d52e0033b9
+    SHA256=8d8decd1e590f800453f4aef180f16b4f868cc0a91d50204baeb04bf9ce8eb49
   Rollback: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
-    SHA256=4261e4c0fb4eb826c266751af3d20e5c29d2b1e2392a4106b4a56e0caad57ae1
+    SHA256=23455848611de8c5291ab1e65c8422305c9f576cd51e8ee818b7814f46beebcd
   Verify: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
-    SHA256=6e5467296d43f36c7a5673a8d3bf202ea4166d056bfcf94bdd7ba9c82b375bf2
+    SHA256=3dd798b3cdb5cdcf2be2f32b1d89ddbb7e17463671e77a966f16847a4de722dc
   YES pack: docs/platform/AIPIFY_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1_YES_PACK.text
 
 EXPECTED AFTER C APPLY
-  published_public_aipify=674 · remaining_unpub_public_aipify=0 · backup_rows=674
+  reviewed_publish_set_rows=662 · quarantine_rows=12 · backup_rows=674
+  remaining_unpub_public_aipify≥12 (quarantined)
   published_non_public_aipify_should_remain_zero_from_pack_c=0
 
 ════════════════════════════════════════════════════════════════════════
@@ -86,31 +127,15 @@ confirm_no_delete=true
 confirm_visibility_only=true
 confirm_preserve_body=true
 confirm_ownership_guest_ops_authenticated=true
+confirm_no_customer_private_knowledge_exposure=true
 
 ACTION
   public.aipify_knowledge_articles — five guest hospitality FAQ rows
   visibility public → authenticated (IDs fixed in SQL)
   Preserves title/body/slug/status/published_at
-  UnoNight knowledge_faq_items (3 tenant FAQs) NOT in scope
+  UnoNight knowledge_faq_items NOT in scope
 
-OWNERSHIP (Production RO 2026-12-16)
-  All five rows: tenant_id=NULL · visibility=public
-  Slugs:
-    can-guests-request-late-checkout
-    how-do-guests-receive-check-in-instructions
-    what-should-guests-do-during-emergency
-    what-should-guests-do-if-something-not-working
-    who-do-guests-contact-for-assistance
-  Interpretation: platform guest-ops FAQs incorrectly marked public marketing;
-  intended authenticated Aipify readers — not customer-tenant private corpus.
-  IDs:
-    d3f6cead-6a9f-433c-9a21-d152799aa394
-    88ac5d4b-f1bb-410b-a4b9-5199fd6740d4
-    fd35b131-d1c0-478a-821e-583fb29b8d59
-    75a16b3f-2d50-4890-9ea8-ab0338444c1b
-    4cdad247-0f90-47e2-8ac2-636b8de3086e
-
-ARTIFACTS + SHA256 (verified on disk 2026-12-16)
+ARTIFACTS + SHA256 (unchanged; ownership re-verified 2026-12-16)
   Forward: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
     SHA256=8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
   Rollback: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
@@ -135,6 +160,8 @@ confirm_no_delete=true
 confirm_no_website_kompis_chain_change=true
 confirm_no_customer_tenant_mutation=true
 confirm_content_ownership_reviewed=true
+confirm_reviewed_publish_set=662
+confirm_quarantine_set=12
 
 For D:
 YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
@@ -143,5 +170,6 @@ confirm_no_delete=true
 confirm_visibility_only=true
 confirm_preserve_body=true
 confirm_ownership_guest_ops_authenticated=true
+confirm_no_customer_private_knowledge_exposure=true
 
 END — Aipify works for you.

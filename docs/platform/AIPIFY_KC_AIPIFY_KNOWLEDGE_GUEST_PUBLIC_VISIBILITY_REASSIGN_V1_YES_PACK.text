@@ -1,6 +1,7 @@
 AIPIFY_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1 YES PACK
-Date: 2026-12-15 | Agent 2 | PREPARED — DO NOT APPLY without exact owner token
+Date: 2026-12-16 | Agent 2 | Ownership/scope re-verified — PREPARED
 env=qbcqoixhrvhnuwphefvw
+STATUS: CONDITIONAL — DO NOT APPLY without exact owner token + confirms
 
 Exact YES token:
 YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
@@ -10,25 +11,27 @@ confirm_env=qbcqoixhrvhnuwphefvw
 confirm_no_delete=true
 confirm_visibility_only=true
 confirm_preserve_body=true
+confirm_ownership_guest_ops_authenticated=true
+confirm_no_customer_private_knowledge_exposure=true
 
 ACTION
   On public.aipify_knowledge_articles — five guest FAQ rows currently visibility=public
   → visibility=authenticated (IDs listed in SQL candidate)
   Preserves title/body/slug/status/published_at
 
-NOTE
-  Unonight knowledge_faq_items (3 rows) remain correctly tenant-owned — no reassignment
-  Evolution corpus (6221) is already aipify_internal — no org reassignment required
+OWNERSHIP VERIFIED (Production RO)
+  tenant_id=NULL on all five · generic host/guest bodies · not tenant FAQ corpus
+  Intended authenticated Aipify reader scope (not public marketing)
+  Does not reassign or expose customer-private knowledge_faq_items
+  UnoNight knowledge preserved — out of scope
 
 ARTIFACTS + SHA256
   SQL: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
        SHA256=8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
   Rollback: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
        SHA256=337f4ce06cc3c910a186d8089f1033722ba549df2a4fa3087f9209b9a2924c32
-
-
-GITHUB
-  commit=acc24c84f0740b2bef74905c823947488428c869
-  tree=https://github.com/aipify-project/aipify-platform/blob/acc24c84f0740b2bef74905c823947488428c869/
+  Verify: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
+       SHA256=17399b877202c89a88e14b25b052c07b17d47aac036961a954cf526ed78bf325
+  Consolidated: docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
 
 END

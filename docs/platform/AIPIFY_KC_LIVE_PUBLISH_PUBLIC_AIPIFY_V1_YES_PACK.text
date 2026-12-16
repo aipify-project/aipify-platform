@@ -1,6 +1,7 @@
 AIPIFY_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 YES PACK
-Date: 2026-12-15 | Agent 2 | CORRECTED audit event_type (publication_completed) — re-YES required
+Date: 2026-12-16 | Agent 2 | Editorial bind — reviewed set 662 / quarantine 12
 env=qbcqoixhrvhnuwphefvw
+STATUS: CONDITIONAL — DO NOT APPLY without exact owner token + confirms
 
 Exact YES token:
 YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
@@ -12,23 +13,29 @@ confirm_prereq_classification_heal=true
 confirm_prereq_kompis_purpose_grant=true
 confirm_no_delete=true
 confirm_no_website_kompis_chain_change=true
+confirm_no_customer_tenant_mutation=true
+confirm_content_ownership_reviewed=true
+confirm_reviewed_publish_set=662
+confirm_quarantine_set=12
 
 ACTION
-  workflow_status → published for aipify_internal rows with audience public_aipify
-  that are classified and have faq_display or kompis_retrieval
-  Does NOT publish app_customer / partner / platform_admin corpora
-  Audit event_type: publication_completed; pack id in context.heal
+  Backup full 674-candidate universe (rollback evidence)
+  Quarantine exact 12 IDs → review_required (null-locale + app_customer dual audience)
+  Publish exact 662 reviewed public_aipify IDs
+  Audit: article_updated (quarantine) · publication_completed (publish)
+  Does NOT delete content · Does NOT touch Website Kompis frozen chain
 
-PREREQUISITES (must already be APPLIED)
+PREREQUISITES (must already be APPLIED — do not re-apply)
   YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
   YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
 
 ARTIFACTS + SHA256
   SQL: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
-       SHA256=9f40d33656c099c17aad70e14ce64290ec6181e38c54a05282e985d52e0033b9
+       SHA256=8d8decd1e590f800453f4aef180f16b4f868cc0a91d50204baeb04bf9ce8eb49
   Rollback: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
-       SHA256=4261e4c0fb4eb826c266751af3d20e5c29d2b1e2392a4106b4a56e0caad57ae1
+       SHA256=23455848611de8c5291ab1e65c8422305c9f576cd51e8ee818b7814f46beebcd
   Verify: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
-       SHA256=6e5467296d43f36c7a5673a8d3bf202ea4166d056bfcf94bdd7ba9c82b375bf2
+       SHA256=3dd798b3cdb5cdcf2be2f32b1d89ddbb7e17463671e77a966f16847a4de722dc
+  Consolidated: docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
 
 END

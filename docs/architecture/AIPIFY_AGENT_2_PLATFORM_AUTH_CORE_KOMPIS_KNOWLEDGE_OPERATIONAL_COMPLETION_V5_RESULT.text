@@ -54,14 +54,22 @@ B APPLIED 2026-12-16 under YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
   Post: missing_kompis_with_faq=0 · faq_and_kompis=6121 · backup_rows=6120 · published_n=0
   No publish · no frozen Website Kompis chain change · faq_display preserved
 
-C/D CONDITIONAL pack prepared (NOT applied):
+C/D CONDITIONAL pack re-sealed after editorial review (NOT applied):
   docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
-  C scope RO post-B: 674 candidates (663 public_only + 11 dual app_customer)
-  Localizations: no=650 · en/es/da/pl/sv/uk=5 each
-  D: 5 aipify_knowledge_articles guest FAQs visibility=public tenant_id=NULL
-     → proposed authenticated; UnoNight FAQs out of scope
-  Exact C/D SHA256s in conditional pack; separate YES tokens required
-  Frozen public chain: untouched
+  C editorial: 674 reviewed · quarantine 12 · reviewed publish set 662
+    Quarantine: 1 null-locale draft + 11 app_customer+public_aipify dual-audience
+    Bound in forward SQL; backup=674 rollback evidence; A/B not re-applied
+  C SHA256:
+    fwd=8d8decd1e590f800453f4aef180f16b4f868cc0a91d50204baeb04bf9ce8eb49
+    rb=23455848611de8c5291ab1e65c8422305c9f576cd51e8ee818b7814f46beebcd
+    ver=3dd798b3cdb5cdcf2be2f32b1d89ddbb7e17463671e77a966f16847a4de722dc
+  D ownership verified: 5 guest FAQs tenant_id=NULL · generic bodies
+    → authenticated; not customer-private; UnoNight out of scope
+  D SHA256 (unchanged):
+    fwd=8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
+    rb=337f4ce06cc3c910a186d8089f1033722ba549df2a4fa3087f9209b9a2924c32
+    ver=17399b877202c89a88e14b25b052c07b17d47aac036961a954cf526ed78bf325
+  Frozen Website Kompis public chain: untouched
 
 Original ~1M corpus inventory: DEFERRED (no bulk scan this session)
 
@@ -84,7 +92,7 @@ Frozen Website Kompis public chain: preserved
 5. OUTSTANDING OWNER ACTIONS (dependency order)
 ================================================================================
 1) After #1020 Ready: one Platform MFA re-smoke (flags only)
-2) YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 + confirms in CD pack (content review)
+2) YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 + confirms (reviewed 662 / quarantine 12)
 3) YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1 + confirms (independent)
 4) Optional: command-center visual QA after Ready code for that surface
 
