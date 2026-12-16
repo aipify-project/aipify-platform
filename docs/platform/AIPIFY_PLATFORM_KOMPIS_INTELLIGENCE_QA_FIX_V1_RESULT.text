@@ -1,0 +1,27 @@
+AIPIFY PLATFORM KOMPIS INTELLIGENCE QA FIX V1 — RESULT
+Date: 2026-12-16 | Agent 2
+Branch: fix/platform-kompis-intelligence-qa
+
+ROOT CAUSE
+1) resolvePlatformAdminAnswerLocale preferred UI locale over message language → Norwegian
+   questions could answer in English UI locale.
+2) No Platform guidance / nav aliases for commission-rate entry → Core search fell through to
+   generic APP-portal style answers for “Hvor legger jeg inn provisjon?”.
+3) Action icons overused nav.settings; feedback used status icons instead of thumbs.
+4) Title used CSS truncate, clipping “Platform Buddy / Platform Kompis”.
+
+FIX (shared Core architecture — no parallel engine; Website Kompis chain untouched)
+- Message language preferred for Platform answers (UI locale fallback).
+- seller_commission_rates guidance → /platform/sellers/commission-rates + commissions actions.
+- Nav registry aliases for sellersCommissionRates (provisjon, legger inn provisjon, …).
+- Reject APP-portal guidance on Platform workspace; prefer resolved Platform nav actions.
+- Remove “I do not invent agreement rows in chat” from ordinary navigation answers.
+- Contextual Lucide icons (sales.commission, sales.contract, sales.finance, …).
+- ThumbsUp / ThumbsDown feedback icons; title wrap instead of truncate.
+
+TESTS
+platform-admin-answer-policy.test.ts PASS
+functional-final-correction-v3.test.ts PASS
+kompis-navigation.test.ts PASS
+
+END

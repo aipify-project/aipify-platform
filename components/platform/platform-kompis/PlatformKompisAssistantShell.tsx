@@ -191,6 +191,7 @@ export function PlatformKompisAssistantShell({
     null,
   );
   const [retryText, setRetryText] = useState<string | null>(null);
+  const [failedUserMessageId, setFailedUserMessageId] = useState<string | null>(null);
   const [questionCopied, setQuestionCopied] = useState(false);
   const [messages, setMessages] = useState<PlatformKompisChatMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -261,13 +262,26 @@ export function PlatformKompisAssistantShell({
           content: entry.content.slice(0, 500),
         }));
 
+      let activeUserMessageId: string | null = failedUserMessageId;
       if (!options?.retry) {
         const userMessage: PlatformKompisChatMessage = {
           id: `u-${Date.now()}`,
           role: "user",
           content: text,
         };
+        activeUserMessageId = userMessage.id;
+        setFailedUserMessageId(null);
         setMessages((prev) => [...prev, userMessage]);
+      } else if (!activeUserMessageId) {
+        // Retry must stay bound to the failed user turn — find last matching user message.
+        const prior = messagesRef.current;
+        for (let i = prior.length - 1; i >= 0; i -= 1) {
+          const entry = prior[i];
+          if (entry?.role === "user" && entry.content === text) {
+            activeUserMessageId = entry.id;
+            break;
+          }
+        }
       }
       setInput("");
       setSending(true);
@@ -302,11 +316,13 @@ export function PlatformKompisAssistantShell({
         if (response.status === 401 || response.status === 403) {
           setError(labels.technicalFailure);
           setErrorKind("forbidden");
+          setFailedUserMessageId(activeUserMessageId);
           return;
         }
         if (!response.ok || !json.ok) {
           setError(labels.technicalFailure);
           setErrorKind("technical");
+          setFailedUserMessageId(activeUserMessageId);
           return;
         }
         const answerText = (json.answer ?? "").trim() || labels.unknown;
@@ -331,8 +347,10 @@ export function PlatformKompisAssistantShell({
         if (insufficient) {
           setErrorKind("insufficient");
           setError(null);
+          setFailedUserMessageId(activeUserMessageId);
         } else {
           setRetryText(null);
+          setFailedUserMessageId(null);
           setErrorKind(null);
         }
       } catch (err) {
@@ -342,10 +360,12 @@ export function PlatformKompisAssistantShell({
           if (isCurrent) {
             setError(labels.cancelled);
             setErrorKind("technical");
+            setFailedUserMessageId(activeUserMessageId);
           }
         } else if (isCurrent) {
           setError(labels.technicalFailure);
           setErrorKind("technical");
+          setFailedUserMessageId(activeUserMessageId);
         }
       } finally {
         window.clearTimeout(timeoutId);
@@ -354,7 +374,7 @@ export function PlatformKompisAssistantShell({
         }
       }
     },
-    [sending, pathname, workspace, locale, labels],
+    [sending, pathname, workspace, locale, labels, failedUserMessageId],
   );
 
   const send = useCallback(async () => {
@@ -507,12 +527,12 @@ export function PlatformKompisAssistantShell({
                     <div className="min-w-0 flex-1">
                       <h2
                         id={titleId}
-                        className="truncate text-sm font-semibold text-[#62647d]"
+                        className="whitespace-normal break-words text-sm font-semibold leading-snug text-[#62647d]"
                       >
                         {labels.title}
                       </h2>
                       {workspace !== "public" ? (
-                        <p className="truncate text-[11px] text-[#62647d]/80">
+                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#62647d]/80">
                           {labels.pageContext}: {pageLabel}
                         </p>
                       ) : null}
@@ -520,10 +540,13 @@ export function PlatformKompisAssistantShell({
                   </>
                 ) : (
                   <div className="min-w-0 flex-1">
-                    <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
+                    <h2
+                      id={titleId}
+                      className="whitespace-normal break-words text-base font-semibold leading-snug text-slate-900"
+                    >
                       {labels.title}
                     </h2>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-slate-500">
                       {labels.pageContext}: {pageLabel}
                     </p>
                   </div>
@@ -614,7 +637,9 @@ export function PlatformKompisAssistantShell({
                       <div
                         className={`max-w-[85%] rounded-2xl px-3 py-2 text-[0.9375rem] ${
                           message.role === "user"
-                            ? "bg-violet-700 text-white"
+                            ? failedUserMessageId === message.id
+                              ? "bg-violet-700 text-white ring-2 ring-amber-400 ring-offset-2"
+                              : "bg-violet-700 text-white"
                             : "border border-slate-200 bg-white text-slate-800 shadow-sm"
                         }`}
                       >

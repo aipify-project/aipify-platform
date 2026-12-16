@@ -28,6 +28,7 @@ import {
   buildPlatformAdminGuidanceAnswer,
   detectPlatformAdminGuidanceIntent,
   isPlatformAdminKompisWorkspace,
+  looksLikeAppPortalGuidance,
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
 import {
@@ -42,6 +43,12 @@ import {
   isAppDesignPackActivationQuery,
   isAppEntitlementProductsQuery,
 } from "./app-entitlement-products";
+import {
+  buildAppCommercialDiscoveryAnswer,
+  buildAppSellerVsSalesPartnerAnswer,
+  isAppCommercialDiscoveryQuery,
+  isAppSellerEligibilityQuery,
+} from "./app-commercial-intelligence";
 import { containsUnresolvedTemplatePlaceholders } from "./answer-sanitize";
 import {
   buildPublicCommercialProductAnswer,
@@ -295,7 +302,13 @@ export async function askPlatformKompis(
                 modules: input.t("platform.navGroups.modules"),
                 licenses: input.t("platform.nav.licenses"),
               }
-            : undefined,
+            : guidanceIntent === "seller_commission_rates"
+              ? {
+                  sellers: input.t("platform.navGroups.sellers"),
+                  commissionRates: input.t("platform.nav.sellersCommissionRates"),
+                  commissions: input.t("platform.nav.commissions"),
+                }
+              : undefined,
       });
       const actions = resolveAskActions({
         message,
@@ -540,6 +553,87 @@ export async function askPlatformKompis(
     };
   }
 
+  // APP seller eligibility — short-circuit before Core search (avoids client abort).
+  if (
+    input.scope.workspace === "app" &&
+    (isAppSellerEligibilityQuery(message) || conversationIntent.kind === "app_seller")
+  ) {
+    const seller = await buildAppSellerVsSalesPartnerAnswer({
+      t: input.t,
+      locale: answerLocale,
+    });
+    return {
+      ok: true,
+      answer: sanitizeKompisAnswerText(seller.answer),
+      sources: [
+        {
+          id: "app-seller-vs-sales-partner",
+          label: input.t("platform.platformKompis.assistant.appCommercialSourceLabel"),
+          kind: "catalog",
+        },
+      ],
+      actions: resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: seller.actionKeys,
+        preferActionKeysOnly: true,
+      }),
+      pageContext: toSafePageContextPayload(pageContext),
+      modelRoute,
+      confidence: seller.confidence,
+      usedTool: true,
+      faqEvidenceCount: 0,
+      videoRecommendations: attachKompisKnowledgeVideosToAsk({
+        scope: input.scope,
+        videos: input.knowledgeVideos ?? [],
+        allowedProductRefs: input.allowedProductRefs,
+        allowedPanelRefs: input.allowedPanelRefs,
+      }),
+    };
+  }
+
+  // APP module/product order discovery — catalog + entitlements (not unbounded search).
+  if (
+    input.scope.workspace === "app" &&
+    (isAppCommercialDiscoveryQuery(message) || conversationIntent.kind === "app_commercial")
+  ) {
+    const discovery = await buildAppCommercialDiscoveryAnswer({
+      t: input.t,
+      locale: answerLocale,
+      supabase: input.supabase,
+    });
+    return {
+      ok: true,
+      answer: sanitizeKompisAnswerText(discovery.answer),
+      sources: [
+        {
+          id: "app-commercial-catalog",
+          label: input.t("platform.platformKompis.assistant.appCommercialSourceLabel"),
+          kind: "catalog",
+        },
+      ],
+      actions: resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: discovery.actionKeys,
+        preferActionKeysOnly: true,
+      }),
+      pageContext: toSafePageContextPayload(pageContext),
+      modelRoute,
+      confidence: discovery.confidence,
+      usedTool: true,
+      faqEvidenceCount: 0,
+      videoRecommendations: attachKompisKnowledgeVideosToAsk({
+        scope: input.scope,
+        videos: input.knowledgeVideos ?? [],
+        allowedProductRefs: input.allowedProductRefs,
+        allowedPanelRefs: input.allowedPanelRefs,
+      }),
+    };
+  }
+
   if (
     input.scope.workspace === "app" &&
     (isAppEntitlementProductsQuery(message) || conversationIntent.kind === "app_products")
@@ -560,6 +654,7 @@ export async function askPlatformKompis(
     const entitlement = await buildAppEntitlementProductsAnswer({
       supabase: input.supabase,
       t: input.t,
+      locale: answerLocale,
     });
     if (entitlement.ok) {
       return {
@@ -642,7 +737,10 @@ export async function askPlatformKompis(
   // APP RPCs (get_app_organization_context, license hub, pack loaders, …).
   // Production evidence: wall 20–105s with ~70–190ms CPU (I/O wait), then
   // search_failed — same pattern marketing public companion already avoids.
-  const isAppWorkspace = input.scope.workspace === "app";
+  // APP commercial/entitlement questions are handled above with targeted Core reads.
+  // Unbounded companion tenant orchestration here caused 20–105s I/O waits and client
+  // AbortError ("Forespørselen ble avbrutt"). Use empty tenant for knowledge search;
+  // product/seller/agreement facts stay on the short-circuit paths above.
   const searchOptions: PlatformSearchOptions = {
     t: input.t,
     locale: answerLocale,
@@ -651,12 +749,10 @@ export async function askPlatformKompis(
       userRole: input.userRole,
     },
     getSearchTermsArray: (key) => getSearchTermsArray(customerApp, key),
-    supabase: isAppWorkspace ? input.supabase : undefined,
-    tenantContext: isAppWorkspace
-      ? undefined
-      : createEmptyCompanionTenantContext({
-          locale: coerceToCustomerActiveLocale(answerLocale),
-        }),
+    supabase: undefined,
+    tenantContext: createEmptyCompanionTenantContext({
+      locale: coerceToCustomerActiveLocale(answerLocale),
+    }),
     companionSurface: false,
   };
 
@@ -707,6 +803,49 @@ export async function askPlatformKompis(
       (containsUnresolvedTemplatePlaceholders(answer) ||
         /\bOpen Billing\b|\bOpen Subscription\b|\{planLabel\}|\{planKey\}/i.test(answer))
     ) {
+      answer = input.t("platform.platformKompis.assistant.unknown");
+    }
+
+    // Platform operators must never receive generic APP-portal guidance.
+    if (platformAdminSurface && looksLikeAppPortalGuidance(answer)) {
+      const navActions = resolveAskActions({ message, scope: input.scope, t: input.t });
+      if (navActions.length > 0) {
+        const primary = navActions[0]!;
+        answer = sanitizeKompisAnswerText(
+          answerLocale === "no"
+            ? `Åpne ${primary.label} i Plattformadmin for denne oppgaven.`
+            : answerLocale === "sv"
+              ? `Öppna ${primary.label} i Plattformsadmin för den här uppgiften.`
+              : `Open ${primary.label} in Platform Admin for this task.`,
+        );
+        return {
+          ok: true,
+          answer,
+          sources: withoutDuplicateSourceHrefs(
+            [
+              {
+                id: primary.href,
+                label: primary.label,
+                kind: "platform_route",
+                href: primary.href,
+              },
+            ],
+            navActions,
+          ),
+          actions: navActions,
+          pageContext: toSafePageContextPayload(pageContext),
+          modelRoute,
+          confidence: "moderate",
+          usedTool: false,
+          faqEvidenceCount: faqEvidence.length,
+          videoRecommendations: attachKompisKnowledgeVideosToAsk({
+            scope: input.scope,
+            videos: input.knowledgeVideos ?? [],
+            allowedProductRefs: input.allowedProductRefs,
+            allowedPanelRefs: input.allowedPanelRefs,
+          }),
+        };
+      }
       answer = input.t("platform.platformKompis.assistant.unknown");
     }
 

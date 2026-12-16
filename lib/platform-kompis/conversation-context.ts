@@ -14,6 +14,8 @@ export type KompisConversationTopic =
   | "public_pricing"
   | "platform_agreements"
   | "app_products"
+  | "app_commercial"
+  | "app_seller"
   | "app_design_pack";
 
 export const KOMPIS_CONVERSATION_HISTORY_MAX_TURNS = 6;
@@ -63,6 +65,18 @@ export function inferConversationTopic(
     /\b(design\s*pack|designpakke|designpaket|pakiet\s*design)\b/.test(corpus)
   ) {
     return "app_design_pack";
+  }
+  if (
+    /\b(selge|sell|sälja|sælge)\b/.test(corpus) &&
+    /\b(aipify|seller|selger|sales\s*partner)\b/.test(corpus)
+  ) {
+    return "app_seller";
+  }
+  if (
+    /\b(moduler|modules)\b/.test(corpus) &&
+    /\b(bestille|order|buy|kjøp|köp|køb|purchase)\b/.test(corpus)
+  ) {
+    return "app_commercial";
   }
   if (
     /\b(produkter|products|moduler|modules)\b/.test(corpus) &&
@@ -156,6 +170,8 @@ export type ResolvedConversationIntent =
   | { kind: "public_pricing" }
   | { kind: "platform_agreements" }
   | { kind: "app_products" }
+  | { kind: "app_commercial" }
+  | { kind: "app_seller" }
   | { kind: "app_design_pack" }
   | { kind: "none" };
 
@@ -191,6 +207,8 @@ export function resolveConversationIntent(input: {
       return { kind: "none" };
     case "app":
       if (topic === "app_design_pack") return { kind: "app_design_pack" };
+      if (topic === "app_seller") return { kind: "app_seller" };
+      if (topic === "app_commercial") return { kind: "app_commercial" };
       if (topic === "app_products") {
         const q = input.message.toLowerCase();
         // If prior product answer already mentioned Design Pack, route activation/find follow-ups there.

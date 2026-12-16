@@ -78,6 +78,8 @@ import {
   Signature,
   Smartphone,
   Tags,
+  ThumbsDown,
+  ThumbsUp,
   Trash2,
   TrendingUp,
   Undo2,
@@ -197,4 +199,6 @@ export const AIPIFY_APP_ICONS = {
   "action.share": { glyph: "share-2", component: Share2 },
   "action.logout": { glyph: "log-out", component: LogOut },
   "action.login": { glyph: "log-in", component: LogIn },
+  "action.thumbsUp": { glyph: "thumbs-up", component: ThumbsUp },
+  "action.thumbsDown": { glyph: "thumbs-down", component: ThumbsDown },
 } as const satisfies Readonly<Record<`${AipifyAppIconGroup}.${string}`, AipifyIconDefinition>>;

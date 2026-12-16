@@ -40,16 +40,28 @@ const guidance = buildPlatformAdminGuidanceAnswer({
 });
 assert.match(guidance.answer, /Sales and finance → Customer agreements/);
 assert.match(guidance.answer, /Modules → License registry/);
-assert.match(guidance.answer, /do not invent agreement rows/i);
+assert.doesNotMatch(guidance.answer, /invent agreement rows/i);
 assert.deepEqual(guidance.actionKeys, ["platform.subscriptions", "platform.licenses"]);
 assert.equal(guidance.sources.length, 2);
+
+assert.equal(
+  detectPlatformAdminGuidanceIntent("Hvor legger jeg inn provisjon?"),
+  "seller_commission_rates",
+);
+assert.equal(
+  resolvePlatformAdminAnswerLocale({
+    message: "Hvor legger jeg inn provisjon?",
+    uiLocale: "en",
+  }),
+  "no",
+);
 
 assert.equal(
   resolvePlatformAdminAnswerLocale({
     message: "Where do I open customer agreements and licenses?",
     uiLocale: "no",
   }),
-  "no",
+  "en",
 );
 
 console.log("platform-kompis functional-final-correction-v3: PASS");

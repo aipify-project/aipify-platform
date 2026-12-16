@@ -1,0 +1,46 @@
+AIPIFY APP KOMPIS COMMERCIAL INTELLIGENCE QA FIX V1 — RESULT
+Date: 2026-12-16 | Agent 2
+Branch: fix/platform-kompis-intelligence-qa (continues Agent 2 assignment)
+
+ROOT CAUSE (P0 abort)
+1) APP ask fell through to searchPlatformKnowledge → orchestrateCompanionSearch with
+   cookie supabase and no empty tenantContext → loadCompanionTenantContext awaited
+   dozens of APP RPCs (wall 20–105s). Client ASK_TIMEOUT_MS (45s) AbortError surfaced
+   as “Forespørselen ble avbrutt.”
+2) Owner Q2 “Hvilken Moduler kan jeg bestille?” did not match entitlement detectors
+   (hvilken ≠ hvilke; bestille ≠ bruke) → slow search → abort.
+3) Owner Q3 “Kan jeg selge Aipify produkter?” had no APP seller short-circuit
+   (public seller path only) → same abort path.
+
+ROOT CAUSE (P1 intelligence)
+4) Entitlement answer could report Lifetime plan without portfolio product ownership
+   (Kompis Web / Bedrift / Sales Partner) and without catalog recommendations.
+5) Failed entitlement reads could be framed like empty owned products.
+6) No APP wiring to Agent 1 commercial catalog / seller vs Sales Partner distinction.
+
+FIX (shared Core architecture — no parallel engine; Website Kompis public chain untouched)
+- APP knowledge search uses empty companion tenant context (same reliability pattern as
+  Platform/public). Product/seller/agreement facts use targeted Core reads on short-circuits.
+- isAppCommercialDiscoveryQuery + buildAppCommercialDiscoveryAnswer (catalog + portfolio).
+- isAppSellerEligibilityQuery + buildAppSellerVsSalesPartnerAnswer (Seller ≠ Sales Partner).
+- Entitlement detectors: hvilken; exclude bestille/order (commercial path).
+- Portfolio product cards merged into entitlement owned list; commercial appendix for upgrades.
+- Failed ownership reads → unverified copy; never “confirmed zero” or buy-what-you-own.
+- Never offer checkout CTAs for coming-soon / gated families; skip owned products.
+- APP nav actions: appExplore, salesPartnerProduct, aipifySellerApply (+ Lucide icons).
+- Shell: bind cancel/retry to the failed user message id; amber ring on that turn.
+- Locales: en/no/sv/da/pl/uk/es commercial + seller copy.
+
+TESTS
+app-commercial-intelligence.test.ts PASS
+functional-final-correction-v3.test.ts PASS
+platform-admin-answer-policy.test.ts PASS
+kompis-navigation.test.ts PASS
+
+ACCEPTANCE TARGET
+1) “Hvilke produkter kan jeg bruke?” → agreement + owned (or unverified) + catalog next steps
+2) “Hvilken Moduler kan jeg bestille?” → commercial discovery (no abort)
+3) “Kan jeg selge Aipify produkter?” → Seller vs Sales Partner (no abort)
+Equivalent natural phrasing across core locales via shared detectors + i18n.
+
+END

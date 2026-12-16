@@ -42,8 +42,8 @@ export function PlatformKompisAnswerActions({
   const [reason, setReason] = useState<NegativeReason | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const CopyIcon = AIPIFY_ICONS["action.copy"].component;
-  const UpIcon = AIPIFY_ICONS["status.success"].component;
-  const DownIcon = AIPIFY_ICONS["status.error"].component;
+  const UpIcon = AIPIFY_ICONS["action.thumbsUp"].component;
+  const DownIcon = AIPIFY_ICONS["action.thumbsDown"].component;
 
   const reasonLabel = (value: NegativeReason): string => {
     switch (value) {

@@ -19,30 +19,41 @@ export function detectPlatformAdminMessageLocale(message: string): CoreLocale | 
   const text = message.trim();
   if (!text) return null;
 
-  if (/[ąćęłńóśźż]/i.test(text) || /\b(jak|gdzie|proszę|użytkownik|instalacja)\b/i.test(text)) {
+  if (
+    /[ąćęłńóśźż]/i.test(text) ||
+    /\b(jak|gdzie|proszę|użytkownik|instalacja|prowizj\w*)\b/i.test(text)
+  ) {
     return "pl";
   }
-  if (/[іїєґ]/i.test(text) || /\b(як|де|будь ласка|встанов)\b/i.test(text)) {
+  if (/[іїєґ]/i.test(text) || /\b(як|де|будь ласка|встанов|комісі\w*)\b/i.test(text)) {
     return "uk";
   }
   if (
-    /\b(hur|hanterar|jag|roller|installation|installerar|öppna|vägledning)\b/i.test(text) ||
-    /[äöå]/i.test(text)
+    /\b(hur|hanterar|jag|vägledning|öppna|provision|provisionsats)\b/i.test(text) &&
+    !/\b(hvor|jeg|provisjon|åpne|legger)\b/i.test(text)
   ) {
-    // Swedish vs Norwegian/Danish: prefer sv on strong Swedish cues.
-    if (/\b(hur|hanterar|jag|vägledning|öppna|roller)\b/i.test(text)) return "sv";
+    return "sv";
   }
-  if (/\b(hvordan|installerer|jeg|roller|åpne|veiledning)\b/i.test(text)) return "no";
+  if (
+    /\b(hvor|hvordan|jeg|roller|åpne|veiledning|provisjon|legger|legge|inn)\b/i.test(text) ||
+    (/[æøå]/i.test(text) && !/\b(hur|vägledning|öppna)\b/i.test(text))
+  ) {
+    // Danish cue: åbne / vejledning without Norwegian-only forms.
+    if (/\b(åbne|vejledning|aftaler)\b/i.test(text) && !/\b(provisjon|åpne|kundeavtal)\b/i.test(text)) {
+      return "da";
+    }
+    return "no";
+  }
   if (/\b(hvordan|installerer|jeg|roller|åbne|vejledning)\b/i.test(text)) return "da";
-  if (/\b(how|install|team|roles|open|where)\b/i.test(text)) return "en";
+  if (/\b(how|install|team|roles|open|where|commission)\b/i.test(text)) return "en";
 
   return null;
 }
 
 /**
- * Platform answer locale: selected workspace UI locale is authoritative.
- * Explicit request still wins; message-language detection must not override UI locale
- * (prevents mixed-language answers when the operator asks in another language).
+ * Platform answer locale: respond in the language of the user's question.
+ * Explicit requestedLocale still wins; UI locale is fallback when detection is inconclusive.
+ * Conversation language may change turn-to-turn — each message is evaluated independently.
  */
 export function resolvePlatformAdminAnswerLocale(input: {
   requestedLocale?: string | null;
@@ -52,9 +63,9 @@ export function resolvePlatformAdminAnswerLocale(input: {
   if (input.requestedLocale && isCoreLocale(input.requestedLocale)) {
     return input.requestedLocale;
   }
-  if (isCoreLocale(input.uiLocale)) return input.uiLocale;
   const detected = detectPlatformAdminMessageLocale(input.message);
   if (detected) return detected;
+  if (isCoreLocale(input.uiLocale)) return input.uiLocale;
   return "en";
 }
 
@@ -62,10 +73,20 @@ export type PlatformAdminGuidanceIntent =
   | "team_roles"
   | "install_aipify"
   | "customer_agreements_licenses"
+  | "seller_commission_rates"
   | null;
 
 export function detectPlatformAdminGuidanceIntent(message: string): PlatformAdminGuidanceIntent {
   const q = message.toLowerCase();
+  if (
+    /\b(provisjon|provisjonssats\w*|commission\s*rates?|set\s+commission|provision\w*|prowizj\w*|комісі\w*)\b/i.test(
+      q,
+    ) ||
+    /\b(legger?|legge|ange|sätt|set|inn)\b.+\b(provisjon|commission|provision)\b/i.test(q) ||
+    /\b(where|hvor|gdzie|де|var|dónde).+\b(provisjon|commission|provision)\b/i.test(q)
+  ) {
+    return "seller_commission_rates";
+  }
   if (
     /\b(agreements?|abonnement|kundeavtal\w*|customer agreements?|subscriptions?)\b/i.test(q) &&
     /\b(licenses?|lisens\w*|registry|register)\b/i.test(q)
@@ -159,45 +180,90 @@ const TEAM_ROLES_COPY: Record<string, GuidanceCopy> = {
 const AGREEMENTS_LICENSES_COPY: Record<string, GuidanceCopy> = {
   en: {
     answer:
-      "Live customer agreements are listed under Sales and finance → Customer agreements — open that panel for the authorized inventory. I do not invent agreement rows in chat.\n\nTo manage licenses, go to Modules → License registry.",
+      "Customer agreements are under Sales and finance → Customer agreements — open that panel for the live inventory.\n\nLicenses are managed under Modules → License registry.",
     sourceLabel: "Customer agreements",
     href: "/platform/subscriptions",
   },
   no: {
     answer:
-      "Aktive kundeavtaler ligger under Salg og økonomi → Kundeavtaler — åpne den flaten for den autoriserte oversikten. Jeg lager ikke avtalerader i chatten.\n\nFor å administrere lisenser, gå til Moduler → Lisensregister.",
+      "Kundeavtaler finner du under Salg og økonomi → Kundeavtaler — åpne den flaten for den aktive oversikten.\n\nLisenser administreres under Moduler → Lisensregister.",
     sourceLabel: "Kundeavtaler",
     href: "/platform/subscriptions",
   },
   sv: {
     answer:
-      "Aktuella kundavtal finns under Försäljning och ekonomi → Kundavtal — öppna den ytan för den behöriga översikten. Jag hittar inte på avtalsrader i chatten.\n\nFör att hantera licenser, gå till Moduler → Licensregister.",
+      "Kundavtal finns under Försäljning och ekonomi → Kundavtal — öppna den ytan för den aktuella översikten.\n\nLicenser hanteras under Moduler → Licensregister.",
     sourceLabel: "Kundavtal",
     href: "/platform/subscriptions",
   },
   da: {
     answer:
-      "Aktive kundeaftaler findes under Salg og økonomi → Kundeaftaler — åbn den flade for den autoriserede oversigt. Jeg opfinder ikke aftalerækker i chatten.\n\nFor at administrere licenser, gå til Moduler → Licensregister.",
+      "Kundeaftaler findes under Salg og økonomi → Kundeaftaler — åbn den flade for den aktive oversigt.\n\nLicenser administreres under Moduler → Licensregister.",
     sourceLabel: "Kundeaftaler",
     href: "/platform/subscriptions",
   },
   pl: {
     answer:
-      "Aktualne umowy klientów są w Sprzedaż i finanse → Umowy klientów — otwórz ten panel, aby zobaczyć autoryzowany wykaz. Nie wymyślam wierszy umów na czacie.\n\nAby zarządzać licencjami, przejdź do Moduły → Rejestr licencji.",
+      "Umowy klientów są w Sprzedaż i finanse → Umowy klientów — otwórz ten panel, aby zobaczyć aktualny wykaz.\n\nLicencje zarządzasz w Moduły → Rejestr licencji.",
     sourceLabel: "Umowy klientów",
     href: "/platform/subscriptions",
   },
   uk: {
     answer:
-      "Актуальні угоди клієнтів — у Продажі та фінанси → Угоди клієнтів. Відкрийте цю панель для авторизованого переліку; я не вигадую рядки угод у чаті.\n\nЩоб керувати ліцензіями, перейдіть до Модулі → Реєстр ліцензій.",
+      "Угоди клієнтів — у Продажі та фінанси → Угоди клієнтів. Відкрийте цю панель для актуального переліку.\n\nЛіцензіями керуйте в Модулі → Реєстр ліцензій.",
     sourceLabel: "Угоди клієнтів",
     href: "/platform/subscriptions",
   },
   es: {
     answer:
-      "Los acuerdos de clientes en vivo están en Ventas y finanzas → Acuerdos de clientes — abre ese panel para el inventario autorizado. No invento filas de acuerdos en el chat.\n\nPara gestionar licencias, ve a Módulos → Registro de licencias.",
+      "Los acuerdos de clientes están en Ventas y finanzas → Acuerdos de clientes — abre ese panel para el inventario en vivo.\n\nLas licencias se gestionan en Módulos → Registro de licencias.",
     sourceLabel: "Acuerdos de clientes",
     href: "/platform/subscriptions",
+  },
+};
+
+const COMMISSION_RATES_COPY: Record<string, GuidanceCopy> = {
+  en: {
+    answer:
+      "Seller commission rates are configured under Sellers → Commission rates (`/platform/sellers/commission-rates`). Open that Platform panel to enter and maintain rates. Commission payout status is under Sellers → Commissions.",
+    sourceLabel: "Commission rates",
+    href: "/platform/sellers/commission-rates",
+  },
+  no: {
+    answer:
+      "Provisjonssatser for selgere konfigureres under Selgere → Provisjonssatser (`/platform/sellers/commission-rates`). Åpne den Plattform-flaten for å legge inn og vedlikeholde satser. Provisjonsstatus og utbetalinger ligger under Selgere → Provisjoner.",
+    sourceLabel: "Provisjonssatser",
+    href: "/platform/sellers/commission-rates",
+  },
+  sv: {
+    answer:
+      "Säljarprovisions satser konfigureras under Säljare → Provisionssatser (`/platform/sellers/commission-rates`). Öppna den Plattformsytan för att ange och underhålla satser. Provisionsstatus finns under Säljare → Provisioner.",
+    sourceLabel: "Provisionssatser",
+    href: "/platform/sellers/commission-rates",
+  },
+  da: {
+    answer:
+      "Provisionsatser for sælgere konfigureres under Sælgere → Provisionsatser (`/platform/sellers/commission-rates`). Åbn den Platform-flade for at indtaste og vedligeholde satser. Provisionsstatus findes under Sælgere → Provisioner.",
+    sourceLabel: "Provisionsatser",
+    href: "/platform/sellers/commission-rates",
+  },
+  pl: {
+    answer:
+      "Stawki prowizji sprzedawców konfigurujesz w Sprzedawcy → Stawki prowizji (`/platform/sellers/commission-rates`). Otwórz ten panel Platformy, aby wprowadzić i utrzymywać stawki. Status prowizji jest w Sprzedawcy → Prowizje.",
+    sourceLabel: "Stawki prowizji",
+    href: "/platform/sellers/commission-rates",
+  },
+  uk: {
+    answer:
+      "Ставки комісії продавців налаштовуються в Продавці → Ставки комісії (`/platform/sellers/commission-rates`). Відкрийте цю панель Platform, щоб ввести й підтримувати ставки. Статус комісій — у Продавці → Комісії.",
+    sourceLabel: "Ставки комісії",
+    href: "/platform/sellers/commission-rates",
+  },
+  es: {
+    answer:
+      "Las tasas de comisión de vendedores se configuran en Vendedores → Tasas de comisión (`/platform/sellers/commission-rates`). Abre ese panel de Platform para introducir y mantener tasas. El estado de comisiones está en Vendedores → Comisiones.",
+    sourceLabel: "Tasas de comisión",
+    href: "/platform/sellers/commission-rates",
   },
 };
 
@@ -252,19 +318,44 @@ function formatAgreementsLicensesAnswer(
   const { salesFinance, agreements, modules, licenses } = labels;
   switch (locale) {
     case "no":
-      return `Aktive kundeavtaler ligger under ${salesFinance} → ${agreements} — åpne den flaten for den autoriserte oversikten. Jeg lager ikke avtalerader i chatten.\n\nFor å administrere lisenser, gå til ${modules} → ${licenses}.`;
+      return `Kundeavtaler finner du under ${salesFinance} → ${agreements} — åpne den flaten for den aktive oversikten.\n\nLisenser administreres under ${modules} → ${licenses}.`;
     case "sv":
-      return `Aktuella kundavtal finns under ${salesFinance} → ${agreements} — öppna den ytan för den behöriga översikten. Jag hittar inte på avtalsrader i chatten.\n\nFör att hantera licenser, gå till ${modules} → ${licenses}.`;
+      return `Kundavtal finns under ${salesFinance} → ${agreements} — öppna den ytan för den aktuella översikten.\n\nLicenser hanteras under ${modules} → ${licenses}.`;
     case "da":
-      return `Aktive kundeaftaler findes under ${salesFinance} → ${agreements} — åbn den flade for den autoriserede oversigt. Jeg opfinder ikke aftalerækker i chatten.\n\nFor at administrere licenser, gå til ${modules} → ${licenses}.`;
+      return `Kundeaftaler findes under ${salesFinance} → ${agreements} — åbn den flade for den aktive oversigt.\n\nLicenser administreres under ${modules} → ${licenses}.`;
     case "pl":
-      return `Aktualne umowy klientów są w ${salesFinance} → ${agreements} — otwórz ten panel, aby zobaczyć autoryzowany wykaz. Nie wymyślam wierszy umów na czacie.\n\nAby zarządzać licencjami, przejdź do ${modules} → ${licenses}.`;
+      return `Umowy klientów są w ${salesFinance} → ${agreements} — otwórz ten panel, aby zobaczyć aktualny wykaz.\n\nLicencje zarządzasz w ${modules} → ${licenses}.`;
     case "uk":
-      return `Актуальні угоди клієнтів — у ${salesFinance} → ${agreements}. Відкрийте цю панель для авторизованого переліку; я не вигадую рядки угод у чаті.\n\nЩоб керувати ліцензіями, перейдіть до ${modules} → ${licenses}.`;
+      return `Угоди клієнтів — у ${salesFinance} → ${agreements}. Відкрийте цю панель для актуального переліку.\n\nЛіцензіями керуйте в ${modules} → ${licenses}.`;
     case "es":
-      return `Los acuerdos de clientes en vivo están en ${salesFinance} → ${agreements} — abre ese panel para el inventario autorizado. No invento filas de acuerdos en el chat.\n\nPara gestionar licencias, ve a ${modules} → ${licenses}.`;
+      return `Los acuerdos de clientes están en ${salesFinance} → ${agreements} — abre ese panel para el inventario en vivo.\n\nLas licencias se gestionan en ${modules} → ${licenses}.`;
     default:
-      return `Live customer agreements are listed under ${salesFinance} → ${agreements} — open that panel for the authorized inventory. I do not invent agreement rows in chat.\n\nTo manage licenses, go to ${modules} → ${licenses}.`;
+      return `Customer agreements are under ${salesFinance} → ${agreements} — open that panel for the live inventory.\n\nLicenses are managed under ${modules} → ${licenses}.`;
+  }
+}
+
+function formatCommissionRatesAnswer(
+  locale: string,
+  labels?: { sellers: string; commissionRates: string; commissions: string },
+): string {
+  const sellers = labels?.sellers ?? "Sellers";
+  const rates = labels?.commissionRates ?? "Commission rates";
+  const commissions = labels?.commissions ?? "Commissions";
+  switch (locale) {
+    case "no":
+      return `Provisjonssatser konfigureres under ${sellers} → ${rates} (\`/platform/sellers/commission-rates\`). Åpne den flaten for å legge inn og vedlikeholde satser. Provisjonsstatus ligger under ${sellers} → ${commissions}.`;
+    case "sv":
+      return `Provisionssatser konfigureras under ${sellers} → ${rates} (\`/platform/sellers/commission-rates\`). Öppna den ytan för att ange och underhålla satser. Provisionsstatus finns under ${sellers} → ${commissions}.`;
+    case "da":
+      return `Provisionsatser konfigureres under ${sellers} → ${rates} (\`/platform/sellers/commission-rates\`). Åbn den flade for at indtaste og vedligeholde satser. Provisionsstatus findes under ${sellers} → ${commissions}.`;
+    case "pl":
+      return `Stawki prowizji konfigurujesz w ${sellers} → ${rates} (\`/platform/sellers/commission-rates\`). Otwórz ten panel, aby wprowadzić i utrzymywać stawki. Status prowizji jest w ${sellers} → ${commissions}.`;
+    case "uk":
+      return `Ставки комісії налаштовуються в ${sellers} → ${rates} (\`/platform/sellers/commission-rates\`). Відкрийте цю панель, щоб ввести й підтримувати ставки. Статус комісій — у ${sellers} → ${commissions}.`;
+    case "es":
+      return `Las tasas de comisión se configuran en ${sellers} → ${rates} (\`/platform/sellers/commission-rates\`). Abre ese panel para introducir y mantener tasas. El estado de comisiones está en ${sellers} → ${commissions}.`;
+    default:
+      return `Seller commission rates are configured under ${sellers} → ${rates} (\`/platform/sellers/commission-rates\`). Open that panel to enter and maintain rates. Commission payout status is under ${sellers} → ${commissions}.`;
   }
 }
 
@@ -284,10 +375,13 @@ export function buildPlatformAdminGuidanceAnswer(input: {
   answerLocale: string;
   /** Optional localized menu labels — when provided, replace English defaults. */
   menuLabels?: {
-    salesFinance: string;
-    agreements: string;
-    modules: string;
-    licenses: string;
+    salesFinance?: string;
+    agreements?: string;
+    modules?: string;
+    licenses?: string;
+    sellers?: string;
+    commissionRates?: string;
+    commissions?: string;
   };
 }): {
   answer: string;
@@ -297,9 +391,15 @@ export function buildPlatformAdminGuidanceAnswer(input: {
   if (input.intent === "customer_agreements_licenses") {
     const copy = copyForLocale(AGREEMENTS_LICENSES_COPY, input.answerLocale);
     const labels = input.menuLabels;
-    const answer = labels
-      ? formatAgreementsLicensesAnswer(input.answerLocale, labels)
-      : copy.answer;
+    const answer =
+      labels?.salesFinance && labels.agreements && labels.modules && labels.licenses
+        ? formatAgreementsLicensesAnswer(input.answerLocale, {
+            salesFinance: labels.salesFinance,
+            agreements: labels.agreements,
+            modules: labels.modules,
+            licenses: labels.licenses,
+          })
+        : copy.answer;
     return {
       answer,
       sources: [
@@ -317,6 +417,34 @@ export function buildPlatformAdminGuidanceAnswer(input: {
         },
       ],
       actionKeys: ["platform.subscriptions", "platform.licenses"],
+    };
+  }
+
+  if (input.intent === "seller_commission_rates") {
+    const copy = copyForLocale(COMMISSION_RATES_COPY, input.answerLocale);
+    const labels = input.menuLabels;
+    const answer = formatCommissionRatesAnswer(input.answerLocale, {
+      sellers: labels?.sellers ?? "Sellers",
+      commissionRates: labels?.commissionRates ?? copy.sourceLabel,
+      commissions: labels?.commissions ?? "Commissions",
+    });
+    return {
+      answer,
+      sources: [
+        {
+          id: "/platform/sellers/commission-rates",
+          label: labels?.commissionRates ?? copy.sourceLabel,
+          kind: "platform_route",
+          href: "/platform/sellers/commission-rates",
+        },
+        {
+          id: "/platform/sellers/commissions",
+          label: labels?.commissions ?? "Commissions",
+          kind: "platform_route",
+          href: "/platform/sellers/commissions",
+        },
+      ],
+      actionKeys: ["platform.sellersCommissionRates", "platform.commissions"],
     };
   }
 
@@ -339,6 +467,18 @@ export function buildPlatformAdminGuidanceAnswer(input: {
         ? ["platform.superRoleAccess"]
         : ["platform.installations", "platform.installEngine"],
   };
+}
+
+/** Detect APP-portal / customer-shell copy that must not answer Platform questions. */
+export function looksLikeAppPortalGuidance(answer: string): boolean {
+  const text = answer.trim();
+  if (!text) return false;
+  return (
+    /\bOpen Billing\b|\bOpen Subscription\b|\{planLabel\}|\{planKey\}/i.test(text) ||
+    /\bAPP portal\b|\bcustomer APP\b|\b\/app\/(billing|subscription|license)\b/i.test(text) ||
+    /\bAipify Companion from the Intelligence section\b/i.test(text) ||
+    /\bin your (customer )?APP\b/i.test(text)
+  );
 }
 
 /**
