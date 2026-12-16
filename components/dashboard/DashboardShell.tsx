@@ -46,6 +46,7 @@ import type { AppNavGroupConfig, AppNavLink } from "@/lib/app/build-nav";
 import {
   getAppPortalActiveNavId,
   getAppPortalSettingsActiveNavId,
+  resolveActiveNavIdFromPresentedGroups,
 } from "@/lib/app-portal/nav-config";
 import type { AppProductContextId } from "@/lib/app-portal/product-context/constants";
 import { getCustomerActiveNavId } from "@/lib/dashboard/nav-config";
@@ -385,10 +386,11 @@ function DashboardShellFrame({
       ) {
         return getAppPortalSettingsActiveNavId(productContext.activeProduct);
       }
-      return raw;
+      // Prefer presented sidebar ids (Selgerpanel vs commercial Sales Partner).
+      return resolveActiveNavIdFromPresentedGroups(pathname, navGroups, raw);
     }
     return getCustomerActiveNavId(pathname);
-  }, [shellVariant, pathname, productContext?.activeProduct]);
+  }, [shellVariant, pathname, productContext?.activeProduct, navGroups]);
   const customerContext = useOptionalDashboardProfile();
   const platformContext = usePlatformProfile();
   const commandBarContext = useOptionalCommandBar();

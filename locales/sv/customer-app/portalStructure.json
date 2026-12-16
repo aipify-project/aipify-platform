@@ -20,7 +20,7 @@
       "myProducts": "Mina produkter",
       "salesPartner": "Sales Partner",
       "administration": "Administration",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Säljpanel"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -153,7 +153,20 @@
       "salesPartnerMessages": "Meddelanden",
       "salesPartnerSettings": "Inställningar",
       "salesPartnerBranding": "Programinställningar",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Översikt",
+      "growthPartnersProducts": "Produkter",
+      "growthPartnersLinks": "Säljlänkar",
+      "growthPartnersSalesPage": "Min landningssida",
+      "growthPartnersLeads": "Leads",
+      "growthPartnersCustomers": "Mina kunder",
+      "growthPartnersPipeline": "Mina försäljningar",
+      "growthPartnersCommissions": "Provision och utbetalningar",
+      "growthPartnersAcademy": "Aipify Academy",
+      "growthPartnersCertificates": "Certifieringar",
+      "growthPartnersMarketing": "Marknadsföring",
+      "growthPartnersMaterials": "Godkänt säljmaterial",
+      "growthPartnersEmailTemplates": "E-postmallar",
+      "growthPartnersProfile": "Min profil"
     },
     "dashboard": {
       "title": "APP-instrumentpanel",

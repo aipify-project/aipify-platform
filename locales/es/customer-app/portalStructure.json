@@ -185,7 +185,20 @@
       "salesPartnerMessages": "Mensajes",
       "salesPartnerSettings": "Configuración",
       "salesPartnerBranding": "Configuración del programa",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Resumen",
+      "growthPartnersProducts": "Productos",
+      "growthPartnersLinks": "Enlaces de venta",
+      "growthPartnersSalesPage": "Mi página de destino",
+      "growthPartnersLeads": "Leads",
+      "growthPartnersCustomers": "Mis clientes",
+      "growthPartnersPipeline": "Mis ventas",
+      "growthPartnersCommissions": "Comisiones y pagos",
+      "growthPartnersAcademy": "Aipify Academy",
+      "growthPartnersCertificates": "Certificaciones",
+      "growthPartnersMarketing": "Marketing",
+      "growthPartnersMaterials": "Material de ventas aprobado",
+      "growthPartnersEmailTemplates": "Plantillas de correo",
+      "growthPartnersProfile": "Mi perfil"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",
@@ -3490,7 +3503,7 @@
       "myProducts": "Mis productos",
       "salesPartner": "Sales Partner",
       "administration": "Administración",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Panel del vendedor"
     },
     "executiveCompanion": {
       "title": "Executive Companion",

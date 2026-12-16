@@ -295,7 +295,20 @@
       "salesPartnerMessages": "Повідомлення",
       "salesPartnerSettings": "Налаштування",
       "salesPartnerBranding": "Налаштування програми",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Огляд",
+      "growthPartnersProducts": "Продукти",
+      "growthPartnersLinks": "Посилання для продажів",
+      "growthPartnersSalesPage": "Моя посадкова сторінка",
+      "growthPartnersLeads": "Ліди",
+      "growthPartnersCustomers": "Мої клієнти",
+      "growthPartnersPipeline": "Мої продажі",
+      "growthPartnersCommissions": "Комісії та виплати",
+      "growthPartnersAcademy": "Aipify Academy",
+      "growthPartnersCertificates": "Сертифікати",
+      "growthPartnersMarketing": "Маркетинг",
+      "growthPartnersMaterials": "Затверджені матеріали для продажів",
+      "growthPartnersEmailTemplates": "Шаблони електронної пошти",
+      "growthPartnersProfile": "Мій профіль"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",
@@ -3620,7 +3633,7 @@
       "myProducts": "Мої продукти",
       "salesPartner": "Sales Partner",
       "administration": "Адміністрування",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Панель продавця"
     },
     "executiveCompanion": {
       "title": "Executive Companion",

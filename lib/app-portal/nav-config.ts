@@ -1,4 +1,5 @@
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
+import { GROWTH_PARTNERS_SELLER_NAV } from "@/lib/app-portal/growth-partners-seller-nav";
 
 export const APP_PORTAL_HOME_ROUTE = "/app";
 
@@ -31,6 +32,19 @@ export type AppPortalNavId =
   | "salesPartnerSettings"
   | "salesPartnerBranding"
   | "growthPartnersHome"
+  | "growthPartnersProducts"
+  | "growthPartnersLinks"
+  | "growthPartnersSalesPage"
+  | "growthPartnersLeads"
+  | "growthPartnersCustomers"
+  | "growthPartnersPipeline"
+  | "growthPartnersCommissions"
+  | "growthPartnersAcademy"
+  | "growthPartnersCertificates"
+  | "growthPartnersMarketing"
+  | "growthPartnersMaterials"
+  | "growthPartnersEmailTemplates"
+  | "growthPartnersProfile"
   | "kompisWebDashboard"
   | "kompisWebQa"
   | "kompisWebFaq"
@@ -452,13 +466,11 @@ export const APP_PORTAL_NAV_GROUPS: AppPortalNavGroup[] = [
     id: "growthPartners",
     labelKey: "customerApp.portalStructure.navGroups.growthPartners",
     defaultExpanded: false,
-    items: [
-      {
-        id: "growthPartnersHome",
-        href: "/partners",
-        labelKey: "customerApp.portalStructure.nav.growthPartnersHome",
-      },
-    ],
+    items: GROWTH_PARTNERS_SELLER_NAV.map((item) => ({
+      id: item.id as AppPortalNavId,
+      href: item.href,
+      labelKey: item.labelKey,
+    })),
   },
   {
     id: "administration",
@@ -509,12 +521,18 @@ export const APP_SETTINGS_SURFACE_ITEMS: AppPortalNavItem[] = [
 export const APP_PORTAL_NAV: AppPortalNavItem[] = (() => {
   const seen = new Set<string>();
   const items: AppPortalNavItem[] = [];
+  const growthSellerNav: AppPortalNavItem[] = GROWTH_PARTNERS_SELLER_NAV.map((item) => ({
+    id: item.id as AppPortalNavId,
+    href: item.href,
+    labelKey: item.labelKey,
+  }));
   for (const item of [
     ...SHARED_WORKSPACE_NAV,
     ...KOMPIS_WEB_MODULE_NAV,
     ...KOMPIS_BEDRIFT_MODULE_NAV,
     ...SALES_PARTNER_MODULE_NAV,
     ...SALES_PARTNER_SECONDARY_NAV,
+    ...growthSellerNav,
     ...ADMINISTRATION_NAV,
     ACCOUNT_PROFILE_NAV_ITEM,
     ...APP_SETTINGS_SURFACE_ITEMS,
@@ -525,6 +543,27 @@ export const APP_PORTAL_NAV: AppPortalNavItem[] = (() => {
   }
   return items;
 })();
+
+/**
+ * Prefer longest href match against the presented sidebar groups so CSP
+ * Selgerpanel ids highlight correctly when commercial Sales Partner is absent.
+ */
+export function resolveActiveNavIdFromPresentedGroups(
+  pathname: string,
+  groups: ReadonlyArray<{ items: ReadonlyArray<{ id: string; href: string }> }> | undefined,
+  fallback: AppPortalNavId,
+): string {
+  if (!groups?.length) return fallback;
+  const items = groups.flatMap((g) => g.items);
+  const ranked = [...items].sort((a, b) => b.href.length - a.href.length);
+  for (const item of ranked) {
+    if (!item.href || item.href === "/app") continue;
+    if (pathname === item.href || pathname.startsWith(`${item.href}/`)) {
+      return item.id;
+    }
+  }
+  return fallback;
+}
 
 export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
   // Most-specific foundation routes first (canonical hubs + legacy deep links).
@@ -537,24 +576,53 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
   if (pathname.startsWith("/app/support/requests") || pathname.startsWith("/app/support/history")) {
     return "supportTickets";
   }
+  // Personal Selgerpanel surfaces (CSP) — before commercial admin aliases.
+  if (pathname.startsWith("/app/sales-partner/sales-page")) {
+    return "growthPartnersSalesPage";
+  }
+  if (pathname.startsWith("/app/sales-partner/leads")) {
+    return "growthPartnersLeads";
+  }
+  if (pathname.startsWith("/app/sales-partner/pipeline")) {
+    return "growthPartnersPipeline";
+  }
+  if (pathname.startsWith("/app/sales-partner/commissions")) {
+    return "growthPartnersCommissions";
+  }
+  if (pathname.startsWith("/app/sales-partner/certificates")) {
+    return "growthPartnersCertificates";
+  }
+  if (pathname.startsWith("/app/sales-partner/email-templates")) {
+    return "growthPartnersEmailTemplates";
+  }
+  if (pathname.startsWith("/app/sales-partner/materials")) {
+    return "growthPartnersMaterials";
+  }
+  if (pathname.startsWith("/app/sales-partner/links")) {
+    return "growthPartnersLinks";
+  }
+  if (pathname.startsWith("/app/sales-partner/academy")) {
+    return "growthPartnersAcademy";
+  }
+  if (pathname.startsWith("/app/sales-partner/profile")) {
+    return "growthPartnersProfile";
+  }
+  if (pathname.startsWith("/app/sales-partner/marketing")) {
+    return "growthPartnersMarketing";
+  }
+  if (pathname.startsWith("/app/sales-partner/products") || pathname.startsWith("/app/sales-partner/my-products")) {
+    return "growthPartnersProducts";
+  }
+  if (pathname.startsWith("/app/sales-partner/customers")) {
+    return "growthPartnersCustomers";
+  }
+  // Commercial Sales Partner admin surfaces
   if (
     pathname.startsWith("/app/sales-partner/sales") ||
-    pathname.startsWith("/app/sales-partner/commissions") ||
     pathname.startsWith("/partners/settlement") ||
     pathname.startsWith("/partners/business-continuity/commission")
   ) {
     return "salesPartnerSales";
-  }
-  if (
-    pathname.startsWith("/app/sales-partner/marketing") ||
-    pathname.startsWith("/app/sales-partner/materials") ||
-    pathname.startsWith("/app/sales-partner/links") ||
-    pathname.startsWith("/app/sales-partner/academy") ||
-    pathname.startsWith("/partners/academy") ||
-    pathname.startsWith("/partners/marketing/materials") ||
-    pathname.startsWith("/partners/referrals/links")
-  ) {
-    return "salesPartnerMarketing";
   }
   if (
     pathname.startsWith("/app/sales-partner/messages") ||
@@ -574,26 +642,13 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
     return "salesPartnerSellers";
   }
   if (
-    pathname.startsWith("/app/sales-partner/customers") ||
-    pathname.startsWith("/app/sales-partner/leads") ||
-    pathname.startsWith("/app/sales-partner/pipeline") ||
-    pathname.startsWith("/partners/customers")
-  ) {
-    return "salesPartnerCustomers";
-  }
-  if (
-    pathname.startsWith("/app/sales-partner/products") ||
-    pathname.startsWith("/partners/marketing/product-catalog")
-  ) {
-    return "salesPartnerProducts";
-  }
-  if (
     pathname === "/app/sales-partner" ||
     pathname === "/app/sales-partner/" ||
     pathname === "/partners" ||
     pathname === "/partners/"
   ) {
-    return "salesPartnerOverview";
+    // Default to Selgerpanel overview; presented-group resolver remaps when commercial-only.
+    return "growthPartnersHome";
   }
   if (
     pathname === "/app/profile" ||

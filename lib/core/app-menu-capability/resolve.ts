@@ -167,8 +167,8 @@ function resolveOne(
     }
   }
 
-  // Growth Partners (Aipify CSP) — independent program entry.
-  if (capabilityId === "growthPartnersHome") {
+  // Growth Partners / Selgerpanel (Aipify CSP) — independent of commercial license.
+  if (capabilityId.startsWith("growthPartners")) {
     if (ctx.growthPartnersAuthorized !== true) {
       return {
         capabilityId,
