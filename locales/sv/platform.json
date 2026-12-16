@@ -10630,7 +10630,7 @@
       "titleSalesPartner": "{name}",
       "titleSupport": "Support {name}",
       "subtitle": "Authorized Aipify help for this workspace.",
-      "placeholder": "Ask about this page…",
+      "placeholder": "Fråga Kompis …",
       "send": "Send",
       "newConversation": "New conversation",
       "pageContext": "Page",
@@ -10764,7 +10764,8 @@
       "productStateLifetime": "Lifetime",
       "productStateAvailable": "Tillgänglig",
       "productStateComingSoon": "Kommer snart",
-      "productStateUnknown": "Status otillgänglig"
+      "productStateUnknown": "Status otillgänglig",
+      "fullscreen": "Helskärm"
     },
     "hub": {
       "title": "Plattform {name}",

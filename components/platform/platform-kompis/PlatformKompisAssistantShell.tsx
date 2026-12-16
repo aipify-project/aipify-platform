@@ -20,10 +20,13 @@ import {
 } from "@/lib/platform-kompis/chat-session";
 import {
   KOMPIS_ASSISTANT_ASSETS,
-  KOMPIS_FLOATING_PANEL_CLASS,
-  KOMPIS_FLOATING_PANEL_EXPANDED_CLASS,
+  KOMPIS_FLOATING_DOCK_CLASS,
+  KOMPIS_FLOATING_DOCK_INNER_CLASS,
   KOMPIS_LAUNCHER_BUTTON_CLASS,
   KOMPIS_LAUNCHER_RING_CLASS,
+  kompisPanelClassForSize,
+  nextKompisPanelSize,
+  type KompisPanelSize,
 } from "@/lib/platform-kompis/presentation";
 import {
   PlatformKompisAnswerActions,
@@ -185,7 +188,7 @@ export function PlatformKompisAssistantShell({
     workspace === "merchant_sales_partner";
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const [panelSize, setPanelSize] = useState<KompisPanelSize>("compact");
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -509,9 +512,7 @@ export function PlatformKompisAssistantShell({
             <div
               className={
                 richChat
-                  ? expanded
-                    ? KOMPIS_FLOATING_PANEL_EXPANDED_CLASS
-                    : KOMPIS_FLOATING_PANEL_CLASS
+                  ? kompisPanelClassForSize(panelSize)
                   : `${AipifyOverlayClasses.companionPanel} w-full max-w-md`
               }
               role="dialog"
@@ -570,10 +571,27 @@ export function PlatformKompisAssistantShell({
                   <button
                     type="button"
                     className="grid size-11 place-items-center rounded-[10px] text-[#62647d] hover:bg-[#f5f0ff] hover:text-[#7430ef]"
-                    onClick={() => setExpanded((value) => !value)}
-                    aria-label={expanded ? labels.collapse : labels.expand}
+                    onClick={() => setPanelSize((value) => nextKompisPanelSize(value))}
+                    aria-label={
+                      panelSize === "fullscreen"
+                        ? labels.collapse
+                        : panelSize === "expanded"
+                          ? labels.expand
+                          : labels.expand
+                    }
+                    title={
+                      panelSize === "compact"
+                        ? labels.expand
+                        : panelSize === "expanded"
+                          ? labels.expand
+                          : labels.collapse
+                    }
                   >
-                    {expanded ? <Minimize className="size-[22px]" /> : <Maximize className="size-[22px]" />}
+                    {panelSize === "fullscreen" ? (
+                      <Minimize className="size-[22px]" />
+                    ) : (
+                      <Maximize className="size-[22px]" />
+                    )}
                   </button>
                   <button
                     type="button"
@@ -706,7 +724,8 @@ export function PlatformKompisAssistantShell({
                                 .filter(
                                   (source) =>
                                     typeof source.href === "string" &&
-                                    source.href.startsWith("/platform"),
+                                    source.href.startsWith("/") &&
+                                    !source.href.startsWith("//"),
                                 )
                                 .map((source) => (
                                   <Link
@@ -931,16 +950,15 @@ export function PlatformKompisAssistantShell({
         )
       : null;
 
-  const floatingPublicLauncher = workspace === "public" && !compact;
+  /** Dec 12: bottom-centered floating composer for rich APP / Platform / public / seller shells. */
+  const useFloatingDock = richChat && !compact;
   const launcherButton = (
     <button
       type="button"
       className={
-        floatingPublicLauncher
-          ? KOMPIS_LAUNCHER_BUTTON_CLASS
-          : compact
-            ? "relative inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-full border border-[#e6ddf7] bg-white shadow-sm transition hover:shadow-md sm:h-12 sm:min-w-12"
-            : "relative inline-flex h-12 min-h-12 min-w-12 items-center justify-center rounded-full border border-[#e6ddf7] bg-white shadow-sm transition hover:shadow-md"
+        compact
+          ? "relative inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-full border border-[#e6ddf7] bg-white shadow-sm transition hover:shadow-md sm:h-12 sm:min-w-12"
+          : KOMPIS_LAUNCHER_BUTTON_CLASS
       }
       aria-expanded={open}
       aria-controls={titleId}
@@ -948,39 +966,86 @@ export function PlatformKompisAssistantShell({
       title={open ? labels.close : labels.open}
       onClick={() => setOpen((value) => !value)}
     >
-      <span
-        className={
-          floatingPublicLauncher
-            ? KOMPIS_LAUNCHER_RING_CLASS
-            : "absolute inset-0 rounded-full bg-[#F0EAFE] opacity-90"
-        }
-        aria-hidden
-      />
+      <span className={KOMPIS_LAUNCHER_RING_CLASS} aria-hidden />
       {/* eslint-disable-next-line @next/next/no-img-element -- approved Kompis mascot launcher */}
       <img
         src={KOMPIS_ASSISTANT_ASSETS.mascot}
         alt=""
-        className={`relative z-[1] object-contain ${floatingPublicLauncher ? "size-9" : "size-7"}`}
+        className={`relative z-[1] object-contain ${compact ? "size-7" : "size-9"}`}
         aria-hidden
       />
     </button>
   );
 
+  const floatingDock =
+    useFloatingDock && hydrated && !open && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            className={KOMPIS_FLOATING_DOCK_CLASS}
+            data-aipify-kompis-floating-dock="true"
+            data-aipify-public-kompis-launcher={workspace === "public" ? "true" : undefined}
+          >
+            <form
+              className={KOMPIS_FLOATING_DOCK_INNER_CLASS}
+              onSubmit={(event) => {
+                event.preventDefault();
+                const text = input.trim();
+                if (!text) {
+                  setOpen(true);
+                  return;
+                }
+                setOpen(true);
+                void sendMessage(text);
+                setInput("");
+              }}
+            >
+              <button
+                type="button"
+                className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[#e6ddf7] bg-white"
+                aria-label={labels.open}
+                onClick={() => setOpen(true)}
+              >
+                <span className="absolute inset-0 rounded-full bg-[#F0EAFE] opacity-90" aria-hidden />
+                {/* eslint-disable-next-line @next/next/no-img-element -- approved Kompis mascot */}
+                <img
+                  src={KOMPIS_ASSISTANT_ASSETS.mascot}
+                  alt=""
+                  className="relative z-[1] size-7 object-contain"
+                  aria-hidden
+                />
+              </button>
+              <label className="sr-only" htmlFor={`${titleId}-dock-input`}>
+                {labels.placeholder}
+              </label>
+              <input
+                id={`${titleId}-dock-input`}
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                onFocus={() => {
+                  /* keep dock; panel opens on send / open control */
+                }}
+                placeholder={labels.placeholder}
+                className="min-h-11 flex-1 border-0 bg-transparent px-1 text-base text-[#171927] outline-none placeholder:text-[#77788f]"
+                disabled={sending}
+                autoComplete="off"
+              />
+              <button
+                type="submit"
+                disabled={sending}
+                aria-label={input.trim() ? labels.send : labels.open}
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8b48fa] to-[#6928e8] text-white shadow-[0_3px_10px_rgb(104_42_220_/_15%)] disabled:opacity-50"
+              >
+                <SendIcon className="size-5" aria-hidden />
+              </button>
+            </form>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <>
-      {floatingPublicLauncher && hydrated
-        ? createPortal(
-            <div
-              className="pointer-events-none fixed bottom-4 right-4 z-[70] pb-[env(safe-area-inset-bottom)] pr-[env(safe-area-inset-right)] sm:bottom-6 sm:right-6"
-              data-aipify-public-kompis-launcher="true"
-            >
-              <div className="pointer-events-auto">{launcherButton}</div>
-            </div>,
-            document.body,
-          )
-        : floatingPublicLauncher
-          ? null
-          : launcherButton}
+      {useFloatingDock ? floatingDock : launcherButton}
       {panel}
     </>
   );

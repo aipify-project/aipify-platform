@@ -9,6 +9,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requestKompisGroundedTextCompletion } from "@/lib/kompis-operator/grounded-completion";
 import { extractGroundedAskAnswerText } from "./grounded-ask-parse";
+import { formatKompisTrustedLocalClock } from "./trusted-local-clock";
 import type { PlatformKompisWorkspace } from "./scope";
 
 export { extractGroundedAskAnswerText } from "./grounded-ask-parse";
@@ -30,10 +31,6 @@ export type GroundedAskReasonerResult =
   | { ok: true; text: string; modelInvoked: true; modelProfile: string }
   | { ok: false; modelInvoked: false; errorCode: string };
 
-function trustedClockIso(): string {
-  return new Date().toISOString();
-}
-
 function buildSystemPrompt(locale: string, workspace: PlatformKompisWorkspace): string {
   return [
     "You are Aipify Kompis (Buddy in English UI) — a single trusted business companion.",
@@ -44,6 +41,7 @@ function buildSystemPrompt(locale: string, workspace: PlatformKompisWorkspace): 
     "If evidence is missing, say so calmly and suggest the next authorized step.",
     `Respond in locale "${locale}" unless the user clearly asks for another language.`,
     `Workspace: ${workspace}.`,
+    "When stating the current time, use the trusted local clock below — not UTC — unless the user asks for UTC.",
     "Use first person when natural. Be professional, warm, and concise.",
     'Return JSON only: {"answer":"<customer-facing reply>","covered":true|false}.',
     "The answer field must be plain natural language — never paste evidence key lines.",
@@ -51,6 +49,7 @@ function buildSystemPrompt(locale: string, workspace: PlatformKompisWorkspace): 
 }
 
 function buildUserPrompt(input: GroundedAskReasonerInput): string {
+  const clock = formatKompisTrustedLocalClock(input.answerLocale);
   const history = input.conversationHistory
     .slice(-6)
     .map((turn) => `${turn.role}: ${turn.content.slice(0, 500)}`)
@@ -62,7 +61,9 @@ function buildUserPrompt(input: GroundedAskReasonerInput): string {
   const retrieval = input.retrievalAnswer.trim().slice(0, 3500) || "(no retrieval draft)";
 
   return [
-    `Trusted server time (UTC): ${trustedClockIso()}`,
+    `Trusted local clock: ${clock.localDisplay}`,
+    `Trusted timezone: ${clock.timeZone}`,
+    `Trusted server instant (ISO UTC, for reference only): ${clock.isoUtc}`,
     `Current page path: ${input.pathname}`,
     `Current page label: ${input.pageLabel}`,
     "",
