@@ -112,6 +112,17 @@ export function classifyCapacityUsage(used: number, agreedMax: number): Capacity
   };
 }
 
+/** Usage bar: green &lt;80% · amber 80–99% · red ≥100%. Unknown when max missing. */
+export type CapacityUsageTone = "green" | "amber" | "red" | "unknown";
+
+export function capacityUsageTone(used: number, agreedMax: number | null | undefined): CapacityUsageTone {
+  if (agreedMax == null || agreedMax <= 0) return "unknown";
+  const pct = (Math.max(0, used) / agreedMax) * 100;
+  if (pct >= 100) return "red";
+  if (pct >= 80) return "amber";
+  return "green";
+}
+
 /**
  * Resolve display/authority package for capacity meters.
  * Never treat agreementDuration=lifetime as productCapacityPackage=enterprise/unlimited.

@@ -50,8 +50,9 @@ export function getCommercialJourneyReadinessV2(env: NodeJS.ProcessEnv = process
   const checkout = resolveAppCommerceCheckoutGate(env);
 
   // LIVE Stripe catalog bind 51/51 accepted 2026-12-15 — do not re-approve.
+  // Finance RLS P0 applied Production 2026-12-15 under exact YES — do not re-request.
   const exactYesTokensRemaining = [
-    "YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208",
+    "YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1",
     "YES_AUTHORIZED_CUSTOMER_ORG",
     "YES_PRODUCTION_CHECKOUT_FLAGS",
     "YES_FIRST_ORDINARY_APP_PURCHASE",
@@ -59,12 +60,13 @@ export function getCommercialJourneyReadinessV2(env: NodeJS.ProcessEnv = process
   ];
 
   const ownerActions: string[] = [
-    "Review sealed Finance RLS P0 YES pack (full SHA256) before apply.",
-    "YES_AUTHORIZED_CUSTOMER_ORG first (Demo org after ordinary registration) — set allow-list UUID on both Production projects.",
-    "YES_PRODUCTION_CHECKOUT_FLAGS second — AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both Production projects (never TEST flags).",
+    "Await Agent 2 passwordless proof, then YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 (validated legal orgnr + demo@aipify.ai).",
+    "YES_AUTHORIZED_CUSTOMER_ORG with exact Demo UUID before checkout flags — both Production projects.",
+    "YES_PRODUCTION_CHECKOUT_FLAGS — AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both Production aliases (never TEST flags).",
     "YES_FIRST_ORDINARY_APP_PURCHASE for named tenant/product/amount — owner may perform purchase; agent records redacted proof.",
     "YES_DESIGN_PACK_CHECKOUT_LIVE remains a separate one-time gate (Agent 4).",
     "Booking/Rental stay purchasable=false until Agent 5 readiness + separate YES.",
+    "FAQ/Product Space Pack addons absent from sealed 51 — provide LIVE price IDs then separate bind YES (do not invent IDs).",
   ];
   if (!stripe.stripeSecretPresent) {
     ownerActions.push(stripe.ownerActionIfBlocked);
@@ -100,8 +102,9 @@ export function getCommercialJourneyReadinessV2(env: NodeJS.ProcessEnv = process
       stripe_live_ro_reconcile: stripe.stripeSecretPresent ? "ready_code" : "blocked_secret",
       stripe_price_bind: "ready_code",
       checkout_flags: checkout.checkoutEnabled ? "ready_code" : "fail_closed",
-      finance_rls_p0: "blocked_owner_yes",
+      finance_rls_p0: "ready_code",
       authorized_customer_org: "blocked_owner_yes",
+      demo_ordinary_org: "blocked_owner_yes",
       first_ordinary_purchase: "blocked_owner_yes",
       design_pack_live: "blocked_owner_yes",
       booking_rental_purchase: "fail_closed",

@@ -62,9 +62,15 @@ import { ORDINARY_CUSTOMER_JOURNEY_HARD_RULES_V3 } from "./ordinary-customer-jou
   );
   assert.ok(
     readiness.exactYesTokensRemaining.includes(
+      "YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1",
+    ),
+  );
+  assert.ok(
+    !readiness.exactYesTokensRemaining.includes(
       "YES_PRODUCTION_PLATFORM_INVOICE_ECONOMIC_CLASSIFICATIONS_RLS_P0_V1_20261208",
     ),
   );
+  assert.equal(readiness.gates.finance_rls_p0, "ready_code");
   assert.equal(readiness.overallComplete, false);
 }
 
