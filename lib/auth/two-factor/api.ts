@@ -4,22 +4,33 @@ import {
   type TwoFactorStatus,
 } from "@/lib/auth/two-factor";
 
+/**
+ * Prefer getSession for the fingerprint so a preceding getUser refresh cannot
+ * rotate the access token between mark and status read.
+ */
 export async function getTwoFactorStatusForSession(
   supabase: SupabaseClient
 ): Promise<TwoFactorStatus | null> {
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return null;
-
-  const {
     data: { session },
   } = await supabase.auth.getSession();
 
-  if (!session?.access_token) return null;
+  let accessToken = session?.access_token ?? null;
+  let authenticated = Boolean(session?.user);
 
-  const fingerprint = deriveSessionFingerprint(session.access_token);
+  if (!authenticated || !accessToken) {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return null;
+
+    const refreshed = await supabase.auth.getSession();
+    accessToken = refreshed.data.session?.access_token ?? null;
+    if (!accessToken) return null;
+    authenticated = true;
+  }
+
+  const fingerprint = deriveSessionFingerprint(accessToken);
   const { data, error } = await supabase.rpc("get_two_factor_status", {
     p_session_fingerprint: fingerprint,
   });

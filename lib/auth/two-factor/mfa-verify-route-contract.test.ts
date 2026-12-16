@@ -51,5 +51,11 @@ assert.equal(
   false,
   "must not clear auto-attempt latch on verify error",
 );
+assert.match(
+  form,
+  /Reuse boot challenge/,
+  "must not remint challenge on every submit (expires open row)",
+);
+assert.match(form, /invalidateTwoFactorChallengeLatch/);
 
 console.log("mfa-verify-route-contract.test.ts: ok");
