@@ -10713,7 +10713,7 @@
       "suggestionAppSalesPartnerResults": "Var hittar jag mina försäljningsresultat?",
       "appProductsPlanLine": "Ditt nuvarande avtal inkluderar: {plan}.",
       "appProductsOwnedIntro": "Produkter och funktioner du redan har tillgång till:",
-      "appProductsOwnedEmpty": "Jag kunde inte bekräfta ägda produkter för den här organisationen ännu.",
+      "appProductsOwnedEmpty": "Inga licensierade produkter listas för den här organisationen just nu.",
       "appProductsAvailableIntro": "Produkter tillgängliga att köpa eller aktivera (inte ägda ännu):",
       "appProductsAvailableEmpty": "Inga ytterligare köpalternativ listas för den här organisationen just nu.",
       "appProductsNextStep": "Öppna Fakturering för att granska avtalet, eller Moduler för att se vad som kan aktiveras.",
