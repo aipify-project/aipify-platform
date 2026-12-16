@@ -8860,6 +8860,21 @@
         "title": "Nyhetsbrev",
         "description": "Produktnyhetsbrev två gånger i månaden med publik och föreslaget schema — sändning förblir avstängd.",
         "cta": "Öppna nyhetsbrev"
+      },
+      "marketing": {
+        "title": "Marknadsföringscenter",
+        "description": "Kampanjutkast, publik, samtycke och attribution — sändning förblir spärrad.",
+        "cta": "Öppna marknadsföring"
+      },
+      "support": {
+        "title": "Supportinkorg",
+        "description": "Plattformstrådar, säkra svar och förseglad kontaktformulärsbevisning.",
+        "cta": "Öppna support"
+      },
+      "controlCenter": {
+        "title": "Automatiseringsaktivitet",
+        "description": "Kopplade kontra förberedda händelser med ärliga evidensstatusar.",
+        "cta": "Öppna kontrollcenter"
       }
     }
   },
@@ -10979,7 +10994,12 @@
       "noSelection": "Välj en mall för att börja.",
       "approval": "Approval state",
       "sections": "Sektioner",
-      "history": "Versionshistorik"
+      "history": "Versionshistorik",
+      "saveDraft": "Spara utkast",
+      "reloadDraft": "Ladda sparat utkast",
+      "persistenceCore": "Sparad i Core (plattformsföretag).",
+      "persistenceSession": "Sparad för denna operatorsession (Core-plattformsföretag otillgängligt eller mall saknas i Core-bibliotek).",
+      "saveFailed": "Kunde inte spara utkast. Försök igen."
     },
     "newsletter": {
       "title": "Aipify-nyhetsbrev",

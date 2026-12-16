@@ -85,6 +85,7 @@ export function EnterpriseControlCenterPanel({
   const [failed, setFailed] = useState(false);
   const [engineQuery, setEngineQuery] = useState("");
   const [healthFilter, setHealthFilter] = useState<string>("all");
+  const [selectedEngineId, setSelectedEngineId] = useState<string | null>(null);
 
   const loadInventory = useCallback(async () => {
     setLoading(true);
@@ -250,7 +251,13 @@ export function EnterpriseControlCenterPanel({
                   </thead>
                   <tbody>
                     {filteredEngines.map((engine) => (
-                      <tr key={engine.id} className="border-b border-slate-100 align-top">
+                      <tr
+                        key={engine.id}
+                        className={`border-b border-slate-100 align-top cursor-pointer ${
+                          selectedEngineId === engine.id ? "bg-[#F0EAFE]/40" : ""
+                        }`}
+                        onClick={() => setSelectedEngineId(engine.id)}
+                      >
                         <td className="py-3 pr-4">
                           <div className="font-medium text-slate-900">{engine.title}</div>
                           <div className="text-xs text-slate-500">{engine.id}</div>
@@ -280,6 +287,43 @@ export function EnterpriseControlCenterPanel({
                 <p className="mt-1 text-xs text-slate-500">
                   {labels.evidenceFreshnessLabel}: {generatedLabel}
                 </p>
+                {selectedEngineId
+                  ? (() => {
+                      const engine = filteredEngines.find((e) => e.id === selectedEngineId);
+                      if (!engine) return null;
+                      return (
+                        <div className="mt-4 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+                          <div className="font-medium text-slate-900">{engine.title}</div>
+                          <p className="mt-1 text-slate-700">
+                            {engineLabels.evidence[engine.runtimeEvidence]} ·{" "}
+                            {engineLabels.health[engine.healthClass]}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-500">
+                            {engine.runtimeEvidence === "unverified" ||
+                            engine.runtimeEvidence === "unknown" ||
+                            engine.healthClass === "unknown"
+                              ? labels.unverified
+                              : labels.evidenceFreshnessLabel}
+                            : {generatedLabel}
+                          </p>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            <Link
+                              href="/platform/control-center?tab=health"
+                              className="text-xs font-medium text-[#7C3AED]"
+                            >
+                              {labels.healthTitle}
+                            </Link>
+                            <Link
+                              href="/platform/communications"
+                              className="text-xs font-medium text-[#7C3AED]"
+                            >
+                              {labels.linksTitle}
+                            </Link>
+                          </div>
+                        </div>
+                      );
+                    })()
+                  : null}
               </div>
             )
           ) : null}
@@ -448,6 +492,12 @@ export function EnterpriseControlCenterPanel({
                     ? action.effort
                     : action.reasonIfBlocked ?? labels.privilegedUnavailable}
                 </div>
+                <Link
+                  href={action.href}
+                  className="mt-2 inline-block text-xs font-medium text-[#7C3AED]"
+                >
+                  {labels.linksTitle}
+                </Link>
               </li>
             ))}
           </ul>
@@ -533,6 +583,31 @@ export function EnterpriseControlCenterPanel({
             {labels.catalogSize}: {bundle.activity.operationalEventCatalogSize}
           </p>
           <p className="mt-2 text-sm text-slate-600">{labels.liveCountsUnverified}</p>
+          <p className="mt-3 text-sm text-slate-800">
+            {labels.automationTitle}: wired {bundle.eventWiring.summary.wired} · prepared{" "}
+            {bundle.eventWiring.summary.prepared} · peer {bundle.eventWiring.summary.peerOwned}
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            {bundle.eventWiring.outboundArmed
+              ? labels.gateArmed
+              : labels.automationDisarmed}
+          </p>
+          <ul className="mt-4 max-h-64 space-y-2 overflow-y-auto">
+            {bundle.eventWiring.rows.slice(0, 24).map((row) => (
+              <li
+                key={`${row.owner}-${row.eventKey}-${row.class}`}
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700"
+              >
+                <div className="font-medium text-slate-900">
+                  {row.eventKey} · {row.class} · {row.owner}
+                </div>
+                <div className="mt-1 text-slate-500">{row.note}</div>
+                <Link href={row.remediationHref} className="mt-1 inline-block text-[#7C3AED]">
+                  {labels.linksTitle}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {bundle.activity.operationalEventKeys.map((key) => (
               <li

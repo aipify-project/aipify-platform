@@ -8589,6 +8589,21 @@
         "title": "Nyhetsbrev",
         "description": "Produktnyhetsbrev to ganger i måneden med publikum og foreslått plan — sending forblir sperret.",
         "cta": "Åpne nyhetsbrev"
+      },
+      "marketing": {
+        "title": "Markedsføringssenter",
+        "description": "Kampanjeutkast, publikum, samtykke og attribusjon — utsending forblir sperret.",
+        "cta": "Åpne markedsføring"
+      },
+      "support": {
+        "title": "Supportinnboks",
+        "description": "Plattformtråder, sikre svar og forseglet kontaktskjema-bevis.",
+        "cta": "Åpne support"
+      },
+      "controlCenter": {
+        "title": "Automatiseringsaktivitet",
+        "description": "Koblede versus forberedte hendelser med ærlige evidensstatuser.",
+        "cta": "Åpne kontrollsenter"
       }
     }
   },
@@ -10759,7 +10774,12 @@
       "noSelection": "Velg en mal for å starte.",
       "approval": "Godkjenningsstatus",
       "sections": "Seksjoner",
-      "history": "Versjonshistorikk"
+      "history": "Versjonshistorikk",
+      "saveDraft": "Lagre utkast",
+      "reloadDraft": "Last inn lagret utkast",
+      "persistenceCore": "Lagret i Core (plattformselskap).",
+      "persistenceSession": "Lagret for denne operatorøkten (Core plattformselskap utilgjengelig eller mal ikke i Core-bibliotek).",
+      "saveFailed": "Kunne ikke lagre utkast. Prøv igjen."
     },
     "newsletter": {
       "title": "Aipify-nyhetsbrev",

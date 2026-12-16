@@ -1,0 +1,41 @@
+AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_OPERATIONAL_COMPLETION_V6_YES_PACK
+Owner: Aipify Group AS | Agent 3 | 2026-12-16
+Extends V4/V5 YES packs. Ordinary V6 code merge does not grant these tokens.
+
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+
+------------------------------------------------------------------------------
+YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+Scope: Owner ops Presence alerts only (redacted). Exact recipients/channels/rate caps
+must be confirmed at approval time.
+Rollback: disarm alert dispatch; retain audit history.
+Verify: no OTP/secret/PII in payload; rate caps honored.
+
+YES_V5_A3_SHARED_PROVIDER_SEND_BOUNDED:<recipient>
+Rollback: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false.
+
+YES_V5_A3_EMAIL_STUDIO_TEST_SEND:<org>:<templateKey>:<locale>
+Rollback: EMAIL_STUDIO_TEST_SEND_ACTIVATED=false.
+
+YES_V5_A3_NEWSLETTER_SCHEDULE_AUDIENCE_V1
+Scope: Twice-monthly 1st/15th 10:00 Europe/Oslo + audience rules only.
+Rollback: scheduleActivated=false; pause campaign.
+
+YES_V5_A3_MARKETING_CAMPAIGN_BOUNDED_SEND:<campaignId>:<recipient>
+Rollback: MARKETING_CENTER_SEND disarmed; quarantine outbox.
+
+YES_V5_A3_PRIVILEGED_ROBOT_CONTROLS_V1
+Rollback: PRIVILEGED_CONTROL_DESIGNS.enabled remain false.
+
+------------------------------------------------------------------------------
+ROLLBACK / RECOVERY (nondestructive)
+1) Keep send/schedule/inbound/robot flags false.
+2) Do not delete draft versions, campaign drafts, or audit history.
+3) Emergency pause via marketing/newsletter lifecycle → paused/cancelled.
+4) Privileged job controls remain fail-closed (attemptPrivilegedControl).
+
+No SQL/DNS/Stripe/auth provider changes in this pack.
+No blanket approval.
+
+END OF YES PACK.

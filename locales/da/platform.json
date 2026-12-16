@@ -8341,6 +8341,21 @@
         "title": "Nyhedsbrev",
         "description": "Produktnyhedsbrev to gange om måneden med publikum og foreslået plan — send forbliver afvæbnet.",
         "cta": "Åbn nyhedsbrev"
+      },
+      "marketing": {
+        "title": "Marketingcenter",
+        "description": "Kampagneudkast, publikum, samtykke og attribution — afsendelse forbliver spærret.",
+        "cta": "Åbn marketing"
+      },
+      "support": {
+        "title": "Supportindbakke",
+        "description": "Platformstråde, sikre svar og forseglet kontaktformularbevis.",
+        "cta": "Åbn support"
+      },
+      "controlCenter": {
+        "title": "Automatiseringsaktivitet",
+        "description": "Tilknyttede kontra forberedte hændelser med ærlige evidensstatusser.",
+        "cta": "Åbn kontrolcenter"
       }
     }
   },
@@ -10483,7 +10498,12 @@
       "noSelection": "Vælg en skabelon for at starte.",
       "approval": "Approval state",
       "sections": "Sektioner",
-      "history": "Versionshistorik"
+      "history": "Versionshistorik",
+      "saveDraft": "Gem kladde",
+      "reloadDraft": "Genindlæs gemt kladde",
+      "persistenceCore": "Gemt i Core (platformselskab).",
+      "persistenceSession": "Gemt for denne operatorsession (Core-platformselskab utilgængeligt eller skabelon ikke i Core-bibliotek).",
+      "saveFailed": "Kunne ikke gemme kladde. Prøv igen."
     },
     "newsletter": {
       "title": "Aipify-nyhedsbrev",

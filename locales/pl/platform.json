@@ -8860,6 +8860,21 @@
         "title": "Newsletter",
         "description": "Dwumiesięczny newsletter produktowy z regułami odbiorców i proponowanym harmonogramem — wysyłka pozostaje wyłączona.",
         "cta": "Otwórz newsletter"
+      },
+      "marketing": {
+        "title": "Centrum marketingu",
+        "description": "Szkice kampanii, odbiorcy, zgoda i atrybucja — wysyłka pozostaje zablokowana.",
+        "cta": "Otwórz marketing"
+      },
+      "support": {
+        "title": "Skrzynka wsparcia",
+        "description": "Wątki platformy, bezpieczne odpowiedzi i zabezpieczony dowód formularza kontaktowego.",
+        "cta": "Otwórz wsparcie"
+      },
+      "controlCenter": {
+        "title": "Aktywność automatyzacji",
+        "description": "Podłączone kontra przygotowane zdarzenia z uczciwymi stanami dowodów.",
+        "cta": "Otwórz centrum kontroli"
       }
     }
   },
@@ -10979,7 +10994,12 @@
       "noSelection": "Wybierz szablon, aby zacząć.",
       "approval": "Approval state",
       "sections": "Sekcje",
-      "history": "Historia wersji"
+      "history": "Historia wersji",
+      "saveDraft": "Zapisz wersję roboczą",
+      "reloadDraft": "Wczytaj zapisaną wersję",
+      "persistenceCore": "Zapisano w Core (firma platformy).",
+      "persistenceSession": "Zapisano w sesji operatora (firma platformy Core niedostępna lub szablon poza biblioteką Core).",
+      "saveFailed": "Nie udało się zapisać wersji roboczej. Spróbuj ponownie."
     },
     "newsletter": {
       "title": "Newsletter Aipify",

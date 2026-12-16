@@ -20,6 +20,7 @@ export type RemediationAction = {
   privilegedAction: PrivilegedControlAction | null;
   available: boolean;
   reasonIfBlocked: string | null;
+  href: string;
 };
 
 export function buildRemediationActions(
@@ -36,6 +37,12 @@ export function buildRemediationActions(
         privilegedAction: null,
         available: true,
         reasonIfBlocked: null,
+        href:
+          svc.id === "email"
+            ? "/platform/communications/email-studio"
+            : svc.id === "jobs"
+              ? "/platform/control-center?tab=robots"
+              : "/platform/control-center?tab=health",
       });
     }
     if (svc.id === "jobs" || svc.id === "email") {
@@ -48,6 +55,7 @@ export function buildRemediationActions(
           privilegedAction: design.action,
           available: false,
           reasonIfBlocked: design.failureReason,
+          href: "/platform/control-center?tab=permissions",
         });
       }
     }

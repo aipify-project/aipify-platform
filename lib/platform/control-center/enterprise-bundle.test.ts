@@ -24,6 +24,10 @@ assert.ok(bundle.telemetry.services.length >= 5);
 assert.equal(bundle.externalAssistants.parallelMcpForbidden, true);
 assert.equal(bundle.kompisFeedback.aggregate.crossTenantRawForbidden, true);
 assert.ok(bundle.remediation.length >= 1);
+assert.ok(bundle.remediation.every((r) => typeof r.href === "string" && r.href.startsWith("/")));
+assert.equal(bundle.eventWiring.outboundArmed, false);
+assert.ok(bundle.eventWiring.summary.wired >= 1);
+assert.ok(bundle.eventWiring.summary.domainHandlers >= 10);
 assert.ok(bundle.privilegedControls.every((c) => c.enabled === false));
 assert.equal(
   CONTROL_CENTER_CONSOLIDATION.legacyRedirectTarget,
