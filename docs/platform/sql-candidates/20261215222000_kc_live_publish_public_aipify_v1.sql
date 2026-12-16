@@ -58,12 +58,13 @@ insert into public.knowledge_evolution_audit_logs (
 )
 select
   b.id,
-  'live_publish_public_aipify_v1',
+  'publication_completed',
   'Controlled live publication for public_aipify audience (P0).',
   jsonb_build_object(
     'prior_workflow', b.workflow_status,
     'next_workflow', 'published',
-    'pack', 'YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1'
+    'pack', 'YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1',
+    'heal', 'live_publish_public_aipify_v1'
   ),
   now()
 from public._aipify_kc_live_publish_public_aipify_v1_backup b;

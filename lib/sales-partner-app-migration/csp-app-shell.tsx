@@ -1,105 +1,32 @@
 /**
  * CSP / Growth seller chrome for canonical APP hosts (`/app/sales-partner/*`).
- * Reuses PartnersPortalShell + APP-mapped hrefs — no parallel portal nav.
- * Aipify certified sellers use partner_identity access (no paid SP subscription).
+ *
+ * APP layout already provides DashboardShell (sidebar/header/Kompis).
+ * Do NOT nest the standalone partners portal chrome here — that creates
+ * panel-in-panel and duplicate dictionary/Kompis mounts (owner QA).
+ * Primary section navigation belongs in the APP sidebar / module registry.
+ * Keep CspPortalSessionProvider for partner session consumers in module content.
  */
 
 import type { ReactNode } from "react";
-import { PartnersPortalShell } from "@/components/partners-portal";
-import { PartnersPortalTopbarActions } from "@/components/partners-portal/PartnersPortalTopbarActions";
-import { PlatformKompisAssistantMount } from "@/components/platform/platform-kompis/PlatformKompisAssistantMount";
-import { buildPartnersPortalLabels, buildPartnersPortalNavLabels } from "@/lib/partners-portal/labels";
-import { buildPartnersPortalTopbarLabels } from "@/lib/partners-portal/shell-labels";
-import { buildPlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
-import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
-import { coerceToAppLocale } from "@/lib/i18n/app-locales";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { getLocale } from "@/lib/i18n/get-locale";
-import { createTranslator } from "@/lib/i18n/translate";
+import { CspPortalSessionProvider } from "@/components/partners-portal/CspPortalSessionProvider";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 
 export async function CspSalesPartnerAppShell(props: {
   source: "csp" | "growth";
   avatarUrl?: string | null;
   children: ReactNode;
 }) {
-  const locale = await getLocale();
-  const dict = await getDictionary(locale, [
-    "common",
-    "auth",
-    "partnersPortal",
-    "platform",
-  ]);
-  const t = createTranslator(dict);
-  const labels = buildPartnersPortalLabels(t);
-  const legacyNavLabels = buildPartnersPortalNavLabels(t);
-  const topbarLabels = buildPartnersPortalTopbarLabels(t);
-  const appLocale = coerceToAppLocale(locale);
-  const partnerKompisWorkspace: PlatformKompisWorkspace =
-    props.source === "growth" ? "growth_partner" : "merchant_sales_partner";
-  const partnerKompisLabels = buildPlatformKompisAssistantLabels(
-    t,
-    locale,
-    partnerKompisWorkspace,
-  );
-
-  const cspNavLabels: Record<string, string> = {
-    ...legacyNavLabels,
-    home: t("partnersPortal.certifiedSalesPartner.navGroups.home"),
-    sales: t("partnersPortal.certifiedSalesPartner.navGroups.sales"),
-    commission: t("partnersPortal.certifiedSalesPartner.navGroups.commission"),
-    academy: t("partnersPortal.certifiedSalesPartner.navGroups.academy"),
-    marketing: t("partnersPortal.certifiedSalesPartner.navGroups.marketing"),
-    communication: t("partnersPortal.certifiedSalesPartner.navGroups.communication"),
-    account: t("partnersPortal.certifiedSalesPartner.navGroups.account"),
-    menu: t("partnersPortal.certifiedSalesPartner.nav.menu"),
-    menuClose: t("partnersPortal.certifiedSalesPartner.nav.menuClose"),
-    overview: t("partnersPortal.certifiedSalesPartner.nav.home"),
-    productCatalog: t("partnersPortal.certifiedSalesPartner.nav.products"),
-    referralLinks: t("partnersPortal.certifiedSalesPartner.nav.salesLinks"),
-    salesPage: t("partnersPortal.certifiedSalesPartner.nav.salesPage"),
-    leads: t("partnersPortal.certifiedSalesPartner.nav.leads"),
-    prospects: t("partnersPortal.certifiedSalesPartner.nav.customers"),
-    pipeline: t("partnersPortal.certifiedSalesPartner.nav.sales"),
-    settlementPortal: t("partnersPortal.certifiedSalesPartner.nav.commissionPayouts"),
-    trainingPrograms: t("partnersPortal.certifiedSalesPartner.nav.growthAcademy"),
-    certifications: t("partnersPortal.certifiedSalesPartner.nav.certifications"),
-    marketingAssets: t("partnersPortal.certifiedSalesPartner.nav.salesTools"),
-    salesMaterials: t("partnersPortal.certifiedSalesPartner.nav.salesMaterials"),
-    emailTemplates: t("partnersPortal.certifiedSalesPartner.nav.emailTemplates"),
-    messages: t("partnersPortal.certifiedSalesPartner.nav.messages"),
-    notifications: t("partnersPortal.certifiedSalesPartner.nav.notifications"),
-    settings: t("partnersPortal.certifiedSalesPartner.nav.help"),
-    profile: t("partnersPortal.certifiedSalesPartner.nav.profile"),
-    mainNavigation: topbarLabels.mainNavigation,
-  };
+  void props.source;
+  void props.avatarUrl;
 
   return (
-    <PartnersPortalShell
-      portalBadge={t("partnersPortal.certifiedSalesPartner.portal.badge")}
-      portalTitle={t("partnersPortal.certifiedSalesPartner.portal.title")}
-      portalSubtitle={t("partnersPortal.certifiedSalesPartner.portal.subtitle")}
-      signOutLabel={t("auth.logout.signOut")}
-      governanceNote={labels.shell.governanceNote}
-      poweredByLabel={t("partnersPortal.shell.poweredBy")}
-      navLabels={cspNavLabels}
-      certifiedSalesPartnerMode
-      topbarActions={
-        <>
-          <PlatformKompisAssistantMount
-            labels={partnerKompisLabels}
-            workspace={partnerKompisWorkspace}
-            locale={locale}
-            compact
-          />
-          <PartnersPortalTopbarActions
-            locale={appLocale}
-            labels={topbarLabels}
-            avatarUrl={props.avatarUrl ?? null}
-          />
-        </>
-      }
-    >
-      {props.children}
-    </PartnersPortalShell>
+    <CspPortalSessionProvider>
+      <div
+        className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}
+      >
+        <div className="space-y-4">{props.children}</div>
+      </div>
+    </CspPortalSessionProvider>
   );
 }
