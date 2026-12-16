@@ -10224,6 +10224,8 @@
       "mascotAlt": "Velkommen fra {name}",
       "feedbackUnavailableApp": "Lagring af feedback er endnu ikke tilgængelig. Kopiering virker stadig.",
       "startNewChat": "Start ny chat",
+      "scrollToLatest": "Gå til seneste besked",
+      "scrollToLatestAria": "Gå til seneste besked i denne samtale",
       "suggestionPlatformOrgManage": "Hvordan administrerer jeg kundeorganisationer?",
       "suggestionPlatformOrgSubscriptions": "Hvor kan jeg se kundeabonnementer?",
       "suggestionPlatformOrgLicenses": "Hvordan administrerer jeg kundelicenser?",

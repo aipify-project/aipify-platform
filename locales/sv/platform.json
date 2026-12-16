@@ -10720,6 +10720,8 @@
       "mascotAlt": "Välkommen från {name}",
       "feedbackUnavailableApp": "Feedbacklagring är inte tillgänglig ännu. Kopiering fungerar fortfarande.",
       "startNewChat": "Starta ny chatt",
+      "scrollToLatest": "Gå till senaste meddelandet",
+      "scrollToLatestAria": "Gå till senaste meddelandet i den här konversationen",
       "suggestionPlatformOrgManage": "Hur hanterar jag kundorganisationer?",
       "suggestionPlatformOrgSubscriptions": "Var kan jag se kundabonnemang?",
       "suggestionPlatformOrgLicenses": "Hur hanterar jag kundlicenser?",

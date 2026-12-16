@@ -10723,6 +10723,8 @@
       "mascotAlt": "{name} welcome",
       "feedbackUnavailableApp": "Feedback recording is not available yet. Copy still works.",
       "startNewChat": "Start New Chat",
+      "scrollToLatest": "Go to latest message",
+      "scrollToLatestAria": "Go to latest message in this conversation",
       "suggestionPlatformOrgManage": "How do I manage customer organizations?",
       "suggestionPlatformOrgSubscriptions": "Where can I see customer subscriptions?",
       "suggestionPlatformOrgLicenses": "How do I manage customer licenses?",

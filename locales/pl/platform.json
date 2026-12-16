@@ -10720,6 +10720,8 @@
       "mascotAlt": "Powitanie od {name}",
       "feedbackUnavailableApp": "Zapisywanie opinii nie jest jeszcze dostępne. Kopiowanie nadal działa.",
       "startNewChat": "Rozpocznij nowy czat",
+      "scrollToLatest": "Przejdź do najnowszej wiadomości",
+      "scrollToLatestAria": "Przejdź do najnowszej wiadomości w tej rozmowie",
       "suggestionPlatformOrgManage": "Jak zarządzać organizacjami klientów?",
       "suggestionPlatformOrgSubscriptions": "Gdzie mogę zobaczyć subskrypcje klientów?",
       "suggestionPlatformOrgLicenses": "Jak zarządzać licencjami klientów?",

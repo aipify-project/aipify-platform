@@ -10478,6 +10478,8 @@
       "mascotAlt": "Velkommen fra {name}",
       "feedbackUnavailableApp": "Lagring av tilbakemelding er ikke tilgjengelig ennå. Kopiering fungerer fortsatt.",
       "startNewChat": "Start ny chat",
+      "scrollToLatest": "Gå til siste melding",
+      "scrollToLatestAria": "Gå til siste melding i denne samtalen",
       "suggestionPlatformOrgManage": "Hvordan administrerer jeg kundeorganisasjoner?",
       "suggestionPlatformOrgSubscriptions": "Hvor kan jeg se kundeabonnementer?",
       "suggestionPlatformOrgLicenses": "Hvordan administrerer jeg kundelisenser?",

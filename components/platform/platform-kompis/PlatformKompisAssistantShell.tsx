@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
+import { CompanionChatScrollViewport } from "@/components/app/companion-experience/CompanionChatScrollViewport";
+import { useCompanionChatScroll } from "@/lib/app/companion/use-companion-chat-scroll";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { AipifyOverlayClasses } from "@/lib/design/overlay-layer";
 import {
@@ -291,6 +293,29 @@ export function PlatformKompisAssistantShell({
   const messagesRef = useRef(messages);
   messagesRef.current = messages;
 
+  const contentSignature = useMemo(
+    () =>
+      `${messages.length}:${sending}:${errorKind ?? ""}:${messages.map((message) => message.id).join(",")}`,
+    [messages, sending, errorKind],
+  );
+
+  const {
+    scrollContainerRef,
+    chatEndRef,
+    showJumpToLatest,
+    handleScroll,
+    jumpToLatestMessage,
+    notifyUserSentMessage,
+    resetForNewConversation,
+    viewportContentClassName,
+  } = useCompanionChatScroll({
+    messageCount: messages.length,
+    contentSignature,
+    conversationId: `platform-kompis:${workspace}:${organizationKey ?? "default"}:${programScopeId ?? "none"}`,
+    loading: sending,
+    visible: open,
+  });
+
   const sendMessage = useCallback(
     async (rawText: string, options?: { retry?: boolean }) => {
       const text = rawText.trim();
@@ -317,6 +342,7 @@ export function PlatformKompisAssistantShell({
         };
         activeUserMessageId = userMessage.id;
         setFailedUserMessageId(null);
+        notifyUserSentMessage();
         setMessages((prev) => [...prev, userMessage]);
       } else if (!activeUserMessageId) {
         // Retry must stay bound to the failed user turn — find last matching user message.
@@ -423,7 +449,15 @@ export function PlatformKompisAssistantShell({
         }
       }
     },
-    [sending, pathname, workspace, locale, labels, failedUserMessageId],
+    [
+      sending,
+      pathname,
+      workspace,
+      locale,
+      labels,
+      failedUserMessageId,
+      notifyUserSentMessage,
+    ],
   );
 
   const send = useCallback(async () => {
@@ -537,6 +571,7 @@ export function PlatformKompisAssistantShell({
     setRetryText(null);
     setQuestionCopied(false);
     clearPlatformKompisChatSession(workspace);
+    resetForNewConversation();
   };
   const panel =
     open && typeof document !== "undefined"
@@ -643,7 +678,17 @@ export function PlatformKompisAssistantShell({
                 </div>
               </div>
 
-              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
+              <CompanionChatScrollViewport
+                scrollContainerRef={scrollContainerRef}
+                chatEndRef={chatEndRef}
+                onScroll={handleScroll}
+                containerClassName="min-h-0 flex-1 overflow-y-auto px-4 py-4"
+                viewportClassName={`space-y-3 ${viewportContentClassName}`}
+                showJumpToLatest={showJumpToLatest}
+                onJumpToLatest={jumpToLatestMessage}
+                scrollToLatestLabel={labels.scrollToLatest}
+                scrollToLatestAriaLabel={labels.scrollToLatestAria}
+              >
                 {messages.length === 0 ? (
                   <div className="flex min-h-full flex-col items-center justify-center space-y-3 py-2 text-center">
                     {richChat ? (
@@ -920,7 +965,7 @@ export function PlatformKompisAssistantShell({
                     </div>
                   </div>
                 ) : null}
-              </div>
+              </CompanionChatScrollViewport>
 
               <form
                 className="shrink-0 border-t border-[#e5e1ef] bg-white px-3.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-3"

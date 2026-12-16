@@ -3661,6 +3661,8 @@
       "feedbackCancel": "Cancelar",
       "welcomeSuggestionsHint": "Prueba una pregunta sobre esta página, instalaciones o acceso por rol.",
       "startNewChat": "Iniciar nuevo chat",
+      "scrollToLatest": "Ir al último mensaje",
+      "scrollToLatestAria": "Ir al último mensaje de esta conversación",
       "suggestionPlatformOrgManage": "¿Cómo gestiono las organizaciones de clientes?",
       "suggestionPlatformOrgSubscriptions": "¿Dónde puedo ver las suscripciones de clientes?",
       "suggestionPlatformOrgLicenses": "¿Cómo gestiono las licencias de clientes?",

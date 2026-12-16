@@ -17,6 +17,8 @@ export type PlatformKompisAssistantLabels = {
   send: string;
   newConversation: string;
   startNewChat: string;
+  scrollToLatest: string;
+  scrollToLatestAria: string;
   pageContext: string;
   loading: string;
   errorTitle: string;
@@ -168,6 +170,8 @@ export function buildPlatformKompisAssistantLabels(
     send: t(`${p}.send`),
     newConversation: t(`${p}.newConversation`),
     startNewChat: t(`${p}.startNewChat`),
+    scrollToLatest: t(`${p}.scrollToLatest`),
+    scrollToLatestAria: t(`${p}.scrollToLatestAria`),
     pageContext: t(`${p}.pageContext`),
     loading: t(`${p}.loading`),
     errorTitle: t(`${p}.errorTitle`),
