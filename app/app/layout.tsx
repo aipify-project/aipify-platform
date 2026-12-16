@@ -64,20 +64,20 @@ export default async function AppLayout({
   children: React.ReactNode;
 }) {
   const locale = await getLocale();
-  const layoutDict = await getAppLayoutDictionary(locale);
-  const customerAppDict = await getCustomerAppDictionaryForSplits(locale, [
-    "portalStructure",
-    "companion",
+  // Parallelize independent dictionary loads — sequential awaits were a layout waterfall.
+  const [layoutDict, customerAppDict, pwaDict, platformDict, consentDict] = await Promise.all([
+    getAppLayoutDictionary(locale),
+    getCustomerAppDictionaryForSplits(locale, ["portalStructure", "companion"]),
+    getDictionary(locale, ["pwa"]),
+    getDictionary(locale, ["platform"]),
+    getDictionary(locale, ["analyticsConsent"]),
   ]);
   const dict = { ...layoutDict, customerApp: customerAppDict.customerApp };
   const t = createTranslator(dict);
-  const pwaDict = await getDictionary(locale, ["pwa"]);
   const pwaT = createTranslator(pwaDict);
   const pwaLabels = buildPwaInstallLabels(pwaT);
-  const platformDict = await getDictionary(locale, ["platform"]);
   const platformT = createTranslator(platformDict);
   const appKompisLabels = buildPlatformKompisAssistantLabels(platformT, locale, "app");
-  const consentDict = await getDictionary(locale, ["analyticsConsent"]);
   const analyticsConsentLabels = buildAnalyticsConsentLabels(createTranslator(consentDict));
   const failClosedPresented = presentAppNavFromCapabilities(
     buildFailClosedAppMenuCapabilityBundle({

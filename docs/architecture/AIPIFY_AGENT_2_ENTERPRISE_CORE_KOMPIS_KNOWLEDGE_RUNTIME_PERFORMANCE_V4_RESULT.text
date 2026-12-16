@@ -1,0 +1,152 @@
+AIPIFY_AGENT_2_ENTERPRISE_CORE_KOMPIS_KNOWLEDGE_RUNTIME_PERFORMANCE_V4_RESULT
+Owner: Aipify Group AS | AGENT 2 | as-of 2026-12-16
+repo=aipify-project/aipify-platform
+env_production_core=qbcqoixhrvhnuwphefvw
+AUTH_OVERALL_COMPLETE=false
+OVERALL_COMPLETE=false
+
+================================================================================
+0. BASELINE (verified once)
+================================================================================
+origin/main tip at write: e7a3c38ce (Merge #1011) — ancestry includes #1007 69aee9bf8 YES
+MFA SQL Production RO:
+  schema_migrations version=20261942000000
+  name=core_auth_mfa_policy_platform_mandatory_app_optional_v1
+  SQL_APPLIED_MFA_POLICY=true (Production)
+  functions present: user_requires_two_factor, create_two_factor_challenge
+#1007 code on main: yes
+Production alias app.aipify.ai: tracked; #1011 Production deploy was Building after merge
+  (correlate Ready SHA to e7a3c38ce / 1bc727051 before claiming LIVE for shell fix)
+
+================================================================================
+1. P0 AUTH — STATUS
+================================================================================
+AUTH_PROVIDER_CONFIGURED=true (prior)
+OTP length 6 + 600s expiry preserved (prior owner YES)
+Policy LIVE in Core: Platform/SUPER mandatory TOTP; ordinary APP/sellers OTP-only unless MFA opted in
+Code: #1004 cookie-carrier, #1007 fresh challenge at submit — on main
+APP_ORDINARY_OTP_ONLY_VERIFIED=false (owner personal smoke not observed this session)
+PLATFORM_MFA_VERIFIED=false
+OWNER_ACCESS_VERIFIED=false
+AUTH_OVERALL_COMPLETE=false
+
+Owner one-time smoke (no codes in chat / no factor delete):
+  1. https://app.aipify.ai/login as support@aipify.ai
+  2. Email OTP (6 digits)
+  3. Existing authenticator TOTP (or recovery route if needed)
+  4. Confirm APP + Platform, refresh, logout — no second forced loop
+
+No further speculative auth rewrite pending owner evidence.
+
+================================================================================
+2. P0 SHARED APP SHELL / PERFORMANCE
+================================================================================
+DONE — panel-in-panel seller shell:
+  PR #1011 https://github.com/aipify-project/aipify-platform/pull/1011
+  MERGED e7a3c38ce
+  SHA 1bc727051 fix(app): remove nested partners portal shell from CSP APP hosts
+  Change: CspSalesPartnerAppShell keeps CspPortalSessionProvider only;
+           no PartnersPortalShell / no remounted Kompis under DashboardShell
+  Paths: lib/sales-partner-app-migration/csp-app-shell.tsx
+         lib/sales-partner-app-migration/csp-app-parity.test.ts
+         + corrected KC A–C YES SHA packs landed on mainline via same PR
+
+OPEN — dictionary waterfall follow-up (independent code):
+  Branch agent/app-layout-dict-parallel-v4
+  Parallel Promise.all of five layout dictionary loads in app/app/layout.tsx
+  PR opened in same session (see chat / gh)
+
+PERFORMANCE_EVIDENCE:
+  Authenticated Production cold/warm timings: UNKNOWN (no authorized session this agent)
+  Root causes addressed in code: nested partners chrome + sequential dict awaits
+  Before/after owner timings still required for PERFORMANCE_COMPLETE
+
+NATIVE_SHELL_NO_PANEL_IN_PANEL=code_merged (#1011); OWNER_VISUAL_QA=pending after Production Ready
+ROLE_ENTITLEMENT_DYNAMIC_MENU=unchanged (A1 coordinates seller menu metadata)
+
+================================================================================
+3. P0 KNOWLEDGE CENTER — PACKAGES
+================================================================================
+Package A (classification heal): APPLIED prior — DO NOT REAPPLY
+  Production RO 2026-12-16:
+    total_n=6221
+    classified_n=6221
+    pending_n=0
+    pending_with_audiences=0
+    published_n=0
+
+--------------------------------------------------------------------------------
+SEALED PACKAGE B — OWNER YES REQUIRED (NO AUTO-APPLY)
+--------------------------------------------------------------------------------
+Exact YES token:
+  YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+
+Also require:
+  confirm_env=qbcqoixhrvhnuwphefvw
+  confirm_no_publish=true
+  confirm_preserve_faq_display=true
+  confirm_no_website_kompis_chain_change=true
+
+ACTION: add kompis_retrieval where faq_display already present; aipify_internal only; does NOT publish
+Audit event_type: article_updated
+
+ARTIFACTS + SHA256 (repo main / #1011):
+  Forward: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1.sql
+    SHA256=9db2505ca19f4f4273579a084d94108b4bd611ff9f72eed62115871a0b983029
+  Rollback: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_rollback.sql
+    SHA256=e5610df6de2c25711c073c184810a2368d7f75e13506c220560014c5a7bcdd8f
+  Verify: docs/platform/sql-candidates/20261215221000_kc_kompis_retrieval_purpose_grant_v1_verify_readonly.sql
+    SHA256=7138a840bb282fe8ae59dd7dc8087c9454473c6b21d0d0edc489d5a4de045672
+  YES pack: docs/platform/AIPIFY_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1_YES_PACK.text
+
+BASELINE Production RO (pre-B, 2026-12-16):
+  b_candidate_rows=6120
+  faq_and_kompis=1
+  published_n=0
+  total_n=6221
+
+Expected after APPLY: missing_kompis_with_faq=0; backup_rows=6120; published still 0
+
+Package C / D: prepared in ABCD pack; NOT applied; C after B + content review; D separate ownership review
+Website Kompis public chain: FROZEN — untouched
+
+================================================================================
+4–7. KOMPIS / ENGINES / CHATGPT — SESSION SCOPE
+================================================================================
+Kompis Web/Bedrift full operational completion: OPEN (continue after shell LIVE + B)
+Engine/robot durable runtime / F1–F5: DEFERRED to existing registry contracts; no new SQL this session
+Private ChatGPT/MCP pilot: BLOCKED on external credentials / separate YES — not claimed
+
+================================================================================
+8. OUTSTANDING OWNER APPROVALS (dependency order)
+================================================================================
+1) Owner auth smoke APP+Platform (no YES token — personal action)
+2) YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1 + confirms above (exact SHA256s)
+3) After B: content review then YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 (Package C)
+4) Package D guest visibility reassign — after ownership confirmation
+5) Any ChatGPT external registration / paid provider — separate YES
+
+================================================================================
+9. FLAGS
+================================================================================
+CODE_COMPLETE (shell panel-in-panel)=true for #1011 scope
+MERGED (#1011)=true e7a3c38ce
+PRODUCTION_DEPLOYED (#1011)=pending Ready correlation at write
+RUNTIME_EVIDENCE (auth + perf timings)=false
+OWNER_VISUAL_QA=false
+OPERATIONAL=false
+OVERALL_COMPLETE=false
+AUTH_OVERALL_COMPLETE=false
+SQL_APPLIED_MFA_POLICY=true
+APP_ORDINARY_OTP_ONLY_VERIFIED=false
+PLATFORM_MFA_VERIFIED=false
+OWNER_ACCESS_VERIFIED=false
+KC_A_APPLIED=true
+KC_B_APPLIED=false (sealed awaiting YES)
+KC_C_APPLIED=false
+KC_D_APPLIED=false
+
+Peer handoff: A1 seller screens unchanged; consume thin CSP shell under /app/sales-partner/*
+A3/A4/A5: no domain file changes this RESULT
+
+END — Aipify works for you.
