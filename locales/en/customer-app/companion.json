@@ -2381,6 +2381,24 @@
     "prepareCandidate": "Prepare publish candidate",
     "publishYesGated": "Live publishing requires owner approval. Your draft and candidate stay ready.",
     "rollbackYesGated": "Live rollback requires owner approval. History is preserved.",
-    "mediaAttach": "Attach media"
+    "mediaAttach": "Attach media",
+    "draftListTitle": "Your website drafts",
+    "openDraft": "Open",
+    "conflictError": "Someone else saved this draft. Reload to continue with the latest version.",
+    "fieldHeadline": "Headline",
+    "fieldIntro": "Introduction",
+    "fieldBody": "Body",
+    "fieldCta": "Button label",
+    "pagesTitle": "Pages in this build",
+    "moveSectionUp": "Move up",
+    "moveSectionDown": "Move down",
+    "toggleSection": "Show or hide",
+    "designColorsTitle": "Brand colors",
+    "designHeroBackground": "Hero background",
+    "designAccent": "Accent",
+    "designCtaBackground": "Button background",
+    "versionLabel": "Version",
+    "lastUpdatedLabel": "Updated",
+    "blockedLivePublish": "Live publish stays owner-approved"
   }
 }

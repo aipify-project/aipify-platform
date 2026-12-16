@@ -2381,6 +2381,24 @@
     "prepareCandidate": "Forbered publiceringskandidat",
     "publishYesGated": "Live-publicering kræver ejergodkendelse. Udkast og kandidat forbliver klar.",
     "rollbackYesGated": "Live-tilbageførsel kræver ejergodkendelse. Historik bevares.",
-    "mediaAttach": "Tilføj medie"
+    "mediaAttach": "Tilføj medie",
+    "draftListTitle": "Dine website-kladder",
+    "openDraft": "Åbn",
+    "conflictError": "En anden har gemt denne kladde. Genindlæs for at fortsætte med den nyeste version.",
+    "fieldHeadline": "Overskrift",
+    "fieldIntro": "Intro",
+    "fieldBody": "Brødtekst",
+    "fieldCta": "Knaptekst",
+    "pagesTitle": "Sider i denne opbygning",
+    "moveSectionUp": "Flyt op",
+    "moveSectionDown": "Flyt ned",
+    "toggleSection": "Vis eller skjul",
+    "designColorsTitle": "Brandfarver",
+    "designHeroBackground": "Hero-baggrund",
+    "designAccent": "Accent",
+    "designCtaBackground": "Knapbaggrund",
+    "versionLabel": "Version",
+    "lastUpdatedLabel": "Opdateret",
+    "blockedLivePublish": "Live-publicering kræver stadig ejergodkendelse"
   }
 }

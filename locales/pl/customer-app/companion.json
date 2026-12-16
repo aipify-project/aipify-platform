@@ -1574,6 +1574,24 @@
     "prepareCandidate": "Przygotuj kandydata do publikacji",
     "publishYesGated": "Publikacja na żywo wymaga zgody właściciela. Szkic i kandydat pozostają gotowe.",
     "rollbackYesGated": "Rollback na żywo wymaga zgody właściciela. Historia jest zachowana.",
-    "mediaAttach": "Dołącz multimedia"
+    "mediaAttach": "Dołącz multimedia",
+    "draftListTitle": "Twoje wersje robocze witryny",
+    "openDraft": "Otwórz",
+    "conflictError": "Ktoś inny zapisał ten szkic. Odśwież, aby kontynuować z najnowszą wersją.",
+    "fieldHeadline": "Nagłówek",
+    "fieldIntro": "Wstęp",
+    "fieldBody": "Treść",
+    "fieldCta": "Etykieta przycisku",
+    "pagesTitle": "Strony w tej budowie",
+    "moveSectionUp": "Przenieś w górę",
+    "moveSectionDown": "Przenieś w dół",
+    "toggleSection": "Pokaż lub ukryj",
+    "designColorsTitle": "Kolory marki",
+    "designHeroBackground": "Tło sekcji hero",
+    "designAccent": "Akcent",
+    "designCtaBackground": "Tło przycisku",
+    "versionLabel": "Wersja",
+    "lastUpdatedLabel": "Zaktualizowano",
+    "blockedLivePublish": "Publikacja na żywo nadal wymaga zatwierdzenia właściciela"
   }
 }
