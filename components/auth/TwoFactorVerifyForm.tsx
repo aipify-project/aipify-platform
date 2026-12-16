@@ -10,7 +10,10 @@ import {
   shouldAutoSubmitTotpCode,
 } from "@/lib/auth/two-factor-verify-auto-submit";
 import { mapTwoFactorVerifyClientError } from "@/lib/auth/two-factor/verify-form-errors";
-import { createTwoFactorChallengeExclusive } from "@/lib/auth/two-factor/request-challenge";
+import {
+  createTwoFactorChallengeExclusive,
+  invalidateTwoFactorChallengeLatch,
+} from "@/lib/auth/two-factor/request-challenge";
 import { markTwoFactorPassed } from "@/lib/auth/portal-session-bridge";
 
 type TwoFactorVerifyFormProps = {
@@ -91,44 +94,50 @@ export default function TwoFactorVerifyForm({
     window.location.assign(`/login${q}`);
   }, [nextPath]);
 
-  const createChallenge = useCallback(async (): Promise<string | null> => {
-    const result = await createTwoFactorChallengeExclusive(async () => {
-      const res = await fetch("/api/auth/2fa/challenge", {
-        method: "POST",
-        credentials: "same-origin",
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        challengeId?: string;
-        error?: string;
-      };
-      if (!res.ok) {
-        return { ok: false, error: data.error };
-      }
-      if (!data.challengeId) {
-        return { ok: false, error: "challengeCreateFailed" };
-      }
-      return { ok: true, challengeId: data.challengeId };
-    });
+  const createChallenge = useCallback(
+    async (forceNew = false): Promise<string | null> => {
+      const result = await createTwoFactorChallengeExclusive(
+        async () => {
+          const res = await fetch("/api/auth/2fa/challenge", {
+            method: "POST",
+            credentials: "same-origin",
+          });
+          const data = (await res.json().catch(() => ({}))) as {
+            challengeId?: string;
+            error?: string;
+          };
+          if (!res.ok) {
+            return { ok: false, error: data.error };
+          }
+          if (!data.challengeId) {
+            return { ok: false, error: "challengeCreateFailed" };
+          }
+          return { ok: true, challengeId: data.challengeId };
+        },
+        { forceNew },
+      );
 
-    if (!result.ok) {
-      setError(labelForError(result.error));
-      setChallengeReady(false);
-      if (mapTwoFactorVerifyClientError(result.error) === "unauthorized") {
-        redirectToLogin();
+      if (!result.ok) {
+        setError(labelForError(result.error));
+        setChallengeReady(false);
+        if (mapTwoFactorVerifyClientError(result.error) === "unauthorized") {
+          redirectToLogin();
+        }
+        return null;
       }
-      return null;
-    }
 
-    setChallengeReady(true);
-    setError(null);
-    return result.challengeId;
-  }, [labelForError, redirectToLogin]);
+      setChallengeReady(true);
+      setError(null);
+      return result.challengeId;
+    },
+    [labelForError, redirectToLogin],
+  );
 
-  // Warm the challenge path once; remounts share the exclusive latch.
+  // Warm once; module latch reuses the same challenge across remounts.
   useEffect(() => {
     if (bootStartedRef.current) return;
     bootStartedRef.current = true;
-    void createChallenge().finally(() => setBooting(false));
+    void createChallenge(false).finally(() => setBooting(false));
   }, [createChallenge]);
 
   const verifyCode = useCallback(
@@ -152,9 +161,9 @@ export default function TwoFactorVerifyForm({
 
       setLoading(true);
       try {
-        // Always mint a fresh challenge immediately before verify to avoid
-        // remount/expiry races that leave attempts=0 with no audit.
-        const activeChallengeId = await createChallenge();
+        // Reuse boot challenge — minting again expires the open row and causes
+        // TOTP-valid / attempts=0 / challengeNotFound races (Production evidence).
+        let activeChallengeId = await createChallenge(false);
         if (!activeChallengeId) {
           return;
         }
@@ -162,13 +171,33 @@ export default function TwoFactorVerifyForm({
         const endpoint = recoveryMode
           ? "/api/auth/2fa/recovery/verify"
           : "/api/auth/2fa/verify";
-        const res = await fetch(endpoint, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ challengeId: activeChallengeId, code }),
-        });
-        const data = (await res.json()) as { error?: string };
+
+        const postVerify = async (challengeId: string) => {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ challengeId, code }),
+          });
+          const data = (await res.json()) as { error?: string };
+          return { res, data };
+        };
+
+        let { res, data } = await postVerify(activeChallengeId);
+
+        // One bounded recovery mint if the cached challenge was expired.
+        if (
+          !res.ok &&
+          mapTwoFactorVerifyClientError(data.error) === "challengeNotFound" &&
+          !recoveryMode
+        ) {
+          invalidateTwoFactorChallengeLatch();
+          activeChallengeId = await createChallenge(true);
+          if (!activeChallengeId) {
+            return;
+          }
+          ({ res, data } = await postVerify(activeChallengeId));
+        }
 
         if (!res.ok) {
           const key = mapTwoFactorVerifyClientError(data.error);
@@ -177,9 +206,7 @@ export default function TwoFactorVerifyForm({
             redirectToLogin();
             return;
           }
-          // Keep autoAttemptedCodeRef set so the same 6 digits cannot
-          // auto-retry forever (Platform "Verifying…" flash loop).
-          // Digits change (length < 6) clears the latch; manual submit still works.
+          // Keep latch so the same 6 digits cannot auto-retry forever.
           autoAttemptedCodeRef.current = code;
           return;
         }
