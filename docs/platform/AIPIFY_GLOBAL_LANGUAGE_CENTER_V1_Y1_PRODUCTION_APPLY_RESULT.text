@@ -1,0 +1,93 @@
+AIPIFY GLOBAL LANGUAGE CENTER V1 — Y1 PRODUCTION APPLY RESULT
+Status: APPLIED · POSTFLIGHT_PASS
+Date: 2026-12-16 (UTC)
+Agent: 2
+env: qbcqoixhrvhnuwphefvw (Production Core)
+
+======================================================================
+1. OWNER AUTHORIZATION
+======================================================================
+Exact token received:
+YES LANGUAGE_CENTER_Y1_PRODUCTION_PERSISTENCE_V1 qbcqoixhrvhnuwphefvw 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+
+Env for apply:
+AIPIFY_LANGUAGE_CENTER_Y1_EXECUTE=1
+AIPIFY_LANGUAGE_CENTER_Y1_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+
+Sealed YES pack:
+docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_SEALED_YES_PACK.text
+GitHub sealed commit (candidate SHA baseline): 71b602e77995bc73a62ee79061ae9358bcc06e17
+
+======================================================================
+2. CANDIDATE SHA256 (re-verified at apply time)
+======================================================================
+FORWARD:
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  SHA256: 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+  MATCHES owner token: YES
+
+ROLLBACK (not executed):
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  SHA256: 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+
+VERIFY:
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1_verify_readonly.sql
+  SHA256: abbec406153b131f712e8374568114fb095e02345b00e23093198eda9fcc091d
+
+======================================================================
+3. APPLY
+======================================================================
+Method: node scripts/supabase-apply-sql.mjs exec --file <candidate> --project qbcqoixhrvhnuwphefvw
+(apply --file resolves basename under supabase/migrations/ only; candidate path requires exec)
+
+Preflight verify (before apply): RPC presence query returned nulls for get_bundle /
+upsert_language / upsert_unit / publish_version (objects absent).
+
+Forward apply: HTTP success, empty result set (DDL). Applied at ~2026-12-16T23:32Z UTC.
+
+======================================================================
+4. POSTFLIGHT
+======================================================================
+Tables present:
+  platform_language_definitions
+  platform_language_markets
+  platform_translation_units
+  platform_translation_versions
+  platform_language_center_audit
+
+Competing registry:
+  aipify_locale_registry = null (FORBIDDEN object absent)
+
+RPCs present:
+  get_platform_language_center_bundle()
+  upsert_platform_language_definition(jsonb)
+  upsert_platform_translation_unit(jsonb)
+  publish_platform_translation_version(jsonb)
+
+Privileges (verify SQL):
+  anon_select = false, authenticated_select = false for all five tables
+
+Smoke:
+  SELECT get_platform_language_center_bundle() via Management API → P0001 Unauthorized
+  (expected: _plc_require_platform_admin gate; confirms RPC body live)
+
+definition_count = 0 (empty seed; TS SoT remains authoritative for locale enablement)
+
+NOTIFY pgrst, 'reload schema' — executed after apply
+
+======================================================================
+5. OUT OF SCOPE (unchanged / not authorized)
+======================================================================
+Paid OpenAI translation (Y2) · GSC writes (Y3) · canonical URL migration (Y4) ·
+FAQ translation_group_id (Y5) · email send (Y6) · automatic KC publication ·
+Website Kompis public chain · competing aipify_locale_registry
+
+Rollback candidate remains available; not executed.
+
+======================================================================
+6. REPO BASELINE AT APPLY
+======================================================================
+origin/main HEAD observed: 0c682fd46e58ef71abff352a569c522aee03fa6d
+(#1067 merge)
+
+END
