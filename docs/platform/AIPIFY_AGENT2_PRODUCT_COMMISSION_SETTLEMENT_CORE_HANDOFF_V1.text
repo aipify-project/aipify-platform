@@ -1,9 +1,12 @@
 AIPIFY AGENT 2 — PRODUCT / COMMISSION / SETTLEMENT SHARED CORE HANDOFF V1
-Status: HANDOFF_READY · A2 Shared Core only
+Status: HANDOFF_READY · A2 Shared Core only · map+contract tests attached
 Date: 2026-12-17
 Agent: 2
 Audience: Agent 1 (lead) · Agent 7 (peer) · A3–A6 paused
 Feature owner: PLATFORM ADMIN (registry / GLC) + APP consumers · finance SQL NOT A2
+Work order: AIPIFY_AGENT_1_2_7_PRODUCT_COMMISSION_SALES_SETTLEMENT_COMPLETE_E2E_V1
+Full map: AIPIFY_AGENT2_PRODUCT_COMMISSION_SETTLEMENT_IMPLEMENTATION_MAP_V1.text
+Contract test: lib/product-catalog/agent2-e2e-shared-core-contract.test.ts (PASS)
 
 Does NOT authorize finance SQL, Stripe LIVE, paid translation, GSC, email send,
 or Website Kompis public-chain edits.
