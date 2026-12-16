@@ -147,6 +147,12 @@ export async function GET(request: Request) {
         })
       : exchanged.accessToken;
     const encrypted = encryptIntegrationPortalCredential(vaultMaterial);
+    if (!encrypted.ok) {
+      return redirectWith(request, {
+        cic_error: "encryption_key_missing",
+        error_code: encrypted.code,
+      });
+    }
     const fingerprint = fingerprintShopifyToken(exchanged.accessToken);
     const organizationId = session.organization_id ?? null;
     const expiringOffline = Boolean(exchanged.refreshToken);
