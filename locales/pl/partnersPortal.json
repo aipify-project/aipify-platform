@@ -780,7 +780,7 @@
     },
     "messages": {
       "title": "Wiadomości",
-      "subtitle": "Wiadomości od Aipify dla Ciebie jako Certified Sales Partner.",
+      "subtitle": "Wiadomości z programu sprzedażowego powiązane z Twoją relacją sprzedawcy.",
       "statusLabel": "Status",
       "statusNotActive": "Jeszcze nieaktywne",
       "notReadyTitle": "Twoja skrzynka nie jest jeszcze aktywna",
@@ -1097,7 +1097,8 @@
         "us_routing_number_required": "Wpisz 9-cyfrowy numer routingowy.",
         "local_account_number_required": "Wpisz lokalny numer konta.",
         "swift_bic_required": "SWIFT/BIC jest wymagany dla tego kraju."
-      }
+      },
+      "loadError": "Nie udało się wczytać danych do wypłaty. Spróbuj ponownie."
     },
     "profilePage": {
       "headerTitle": "Mój profil",

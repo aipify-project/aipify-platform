@@ -108,6 +108,8 @@ export type CspBankPanelLabels = {
   saving: string;
   saved: string;
   error: string;
+  /** Distinct from save failure — used when GET/load fails before any edit. */
+  loadError: string;
   unavailable: string;
   maskedLabel: string;
   noneSaved: string;
@@ -133,6 +135,7 @@ export function buildCspBankPanelLabels(t: (key: string) => string): CspBankPane
     saving: t(`${p}.saving`),
     saved: t(`${p}.saved`),
     error: t(`${p}.error`),
+    loadError: t(`${p}.loadError`),
     unavailable: t(`${p}.unavailable`),
     maskedLabel: t(`${p}.maskedLabel`),
     noneSaved: t(`${p}.noneSaved`),

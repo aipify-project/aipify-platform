@@ -777,7 +777,7 @@
     },
     "messages": {
       "title": "Mensajes",
-      "subtitle": "Mensajes de Aipify para ti como Certified Sales Partner.",
+      "subtitle": "Mensajes de tu programa de ventas vinculados a tu relación de vendedor.",
       "statusLabel": "Estado",
       "statusNotActive": "Aún no activo",
       "notReadyTitle": "Tu bandeja de entrada aún no está activa",
@@ -1071,7 +1071,8 @@
         "us_routing_number_required": "Introduzca un número de ruta de 9 dígitos.",
         "local_account_number_required": "Introduzca el número de cuenta local.",
         "swift_bic_required": "SWIFT/BIC es obligatorio para este país."
-      }
+      },
+      "loadError": "No se pudieron cargar los datos bancarios de pago. Inténtalo de nuevo."
     },
     "profilePage": {
       "headerTitle": "Mi perfil",

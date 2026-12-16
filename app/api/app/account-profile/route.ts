@@ -1,4 +1,10 @@
 import { NextResponse } from "next/server";
+import {
+  isPersonalAddressComplete,
+  parsePersonalAddressMetadata,
+  personalAddressMetadataPatch,
+  type PersonalAddressDraft,
+} from "@/lib/app/account-profile/personal-address";
 import { isPlausibleE164 } from "@/lib/app/account-profile/phone";
 import { syncCustomerPrimaryContactFromAppUser } from "@/lib/app/account-profile/sync-customer-contact";
 import { createClient } from "@/lib/supabase/server";
@@ -11,6 +17,11 @@ const PHONE_MAX = 40;
 type PatchBody = {
   fullName?: string;
   phone?: string;
+  address?: PersonalAddressDraft;
+  /** When true, lock personal address after a complete save (server readback). */
+  confirmAddressComplete?: boolean;
+  /** Controlled correction — unlocks a confirmed address for editing. */
+  unlockAddressCorrection?: boolean;
 };
 
 function fail(error: string, status: number) {
@@ -41,8 +52,24 @@ export async function PATCH(request: Request) {
       typeof body.fullName === "string" ? body.fullName.trim().slice(0, FULL_NAME_MAX) : undefined;
     const phone =
       typeof body.phone === "string" ? body.phone.trim().slice(0, PHONE_MAX) : undefined;
+    const address =
+      body.address && typeof body.address === "object"
+        ? {
+            street: String(body.address.street ?? "").slice(0, 200),
+            postalCode: String(body.address.postalCode ?? "").slice(0, 32),
+            city: String(body.address.city ?? "").slice(0, 120),
+            country: String(body.address.country ?? "").slice(0, 2),
+          }
+        : undefined;
+    const confirmAddressComplete = body.confirmAddressComplete === true;
+    const unlockAddressCorrection = body.unlockAddressCorrection === true;
 
-    if (fullName === undefined && phone === undefined) {
+    if (
+      fullName === undefined &&
+      phone === undefined &&
+      address === undefined &&
+      !unlockAddressCorrection
+    ) {
       return fail("nothing_to_update", 400);
     }
     if (fullName !== undefined && fullName.length < 1) {
@@ -94,6 +121,51 @@ export async function PATCH(request: Request) {
       }
     }
 
+    if (address !== undefined || unlockAddressCorrection) {
+      const { data: authUser, error: getError } = await admin.auth.admin.getUserById(user.id);
+      if (getError || !authUser?.user) return fail("profile_unavailable", 503);
+      const existingMeta =
+        authUser.user.user_metadata &&
+        typeof authUser.user.user_metadata === "object" &&
+        !Array.isArray(authUser.user.user_metadata)
+          ? (authUser.user.user_metadata as Record<string, unknown>)
+          : {};
+      const existingAddress = parsePersonalAddressMetadata(existingMeta);
+
+      if (existingAddress.confirmedAt && !unlockAddressCorrection && address !== undefined) {
+        return fail("address_locked", 403);
+      }
+
+      let nextMeta: Record<string, unknown> = { ...existingMeta };
+      if (unlockAddressCorrection) {
+        nextMeta = {
+          ...nextMeta,
+          ...personalAddressMetadataPatch(
+            address ?? {
+              street: existingAddress.street,
+              postalCode: existingAddress.postalCode,
+              city: existingAddress.city,
+              country: existingAddress.country,
+            },
+            false,
+          ),
+        };
+      } else if (address) {
+        if (confirmAddressComplete && !isPersonalAddressComplete(address)) {
+          return fail("address_incomplete", 400);
+        }
+        nextMeta = {
+          ...nextMeta,
+          ...personalAddressMetadataPatch(address, confirmAddressComplete),
+        };
+      }
+
+      const { error: metaError } = await admin.auth.admin.updateUserById(user.id, {
+        user_metadata: nextMeta,
+      });
+      if (metaError) return fail("profile_unavailable", 503);
+    }
+
     // Best-effort Platform primary-contact sync (existing columns only).
     // Failure here must not roll back the confirmed APP user save.
     await syncCustomerPrimaryContactFromAppUser({
@@ -108,6 +180,7 @@ export async function PATCH(request: Request) {
         ok: true,
         fullName: fullName ?? null,
         phone: phone ?? null,
+        addressSaved: address !== undefined || unlockAddressCorrection,
       },
       { headers: NO_STORE },
     );

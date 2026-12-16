@@ -7,8 +7,10 @@ import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/binding
 import { hubCommon } from "@/lib/app-portal/hubs/hub-copy";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { buildCspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +33,9 @@ export default async function CustomerProfilePage({
     redirect(`/login?next=${FOUNDATION_NAV_BINDINGS.accountProfile}`);
   }
 
+  const partnersDict = await getDictionary(locale, ["partnersPortal"]);
+  const bankLabels = buildCspBankPanelLabels(createTranslator(partnersDict));
+
   return (
     // Match Kundeservice (`/app/support/requests`): pagePaddingX around pageWidth content.
     <div className={`${AppLayoutClasses.pagePaddingX} pb-10 pt-0`}>
@@ -45,7 +50,13 @@ export default async function CustomerProfilePage({
           title={labels.title}
           description={labels.description}
         >
-          <AppCustomerProfilePanel view={view} labels={labels} locale={locale} activeTab={activeTab} />
+          <AppCustomerProfilePanel
+            view={view}
+            labels={labels}
+            locale={locale}
+            activeTab={activeTab}
+            bankLabels={bankLabels}
+          />
         </AppHubShell>
       </div>
     </div>

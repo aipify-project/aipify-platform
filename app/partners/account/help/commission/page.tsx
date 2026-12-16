@@ -48,19 +48,19 @@ export default async function PartnersCommissionGuidePage() {
 
         <div className="flex flex-wrap gap-2">
           <Link
-            href="/partners/settlement"
+            href="/app/sales-partner/commissions"
             className="inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
           >
             {t(`${p}.toSettlement`)}
           </Link>
           <Link
-            href="/partners/account/profile?tab=payout"
+            href="/app/profile?tab=payout"
             className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
           >
             {t(`${p}.toPayout`)}
           </Link>
           <Link
-            href="/partners/customers/pipeline"
+            href="/app/sales-partner/pipeline"
             className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
           >
             {t(`${p}.toSales`)}

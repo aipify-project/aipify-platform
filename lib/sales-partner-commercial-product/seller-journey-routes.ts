@@ -27,7 +27,7 @@ export const SELLER_JOURNEY_ROUTES = {
   communicationSettings: "/app/sales-partner/settings?tab=communication",
   sellerSignIn: "/login?next=%2Fapp%2Fsales-partner",
   sellerWorkspace: "/app/sales-partner",
-  sellerProfilePayout: "/app/sales-partner/profile",
+  sellerProfilePayout: "/app/profile?tab=payout",
   publicJoinPrefix: "/join/",
   /** Growth Partners plane — Platform Admin only; never merchant APP admin. */
   growthPartnersSellers: "/platform/sellers",

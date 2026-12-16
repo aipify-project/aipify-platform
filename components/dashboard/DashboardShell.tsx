@@ -54,6 +54,7 @@ import { getPlatformActiveNavId } from "@/lib/platform/nav-config";
 import { getNavIcon } from "./nav-icons";
 import { AipifyWebAppInstallAction } from "@/components/pwa/AipifyWebAppInstallAction";
 import { coerceToAppLocale } from "@/lib/i18n/app-locales";
+import { resolveWorkspaceDisplayName } from "@/lib/design/workspace-display-name";
 import type { PwaInstallLabels } from "@/lib/pwa/types";
 
 const SETTINGS_SURFACE_NAV_IDS = new Set([
@@ -424,13 +425,22 @@ function DashboardShellFrame({
       (platformContext.displayName.trim() || null) ??
       profileFallbackName;
 
-  const companyName = isCustomerShell
+  const rawCompanyName = isCustomerShell
     ? companyNameOverride ??
       customerContext?.profile?.company.name ??
       companyFallbackName
     : companyNameOverride ??
       customerContext?.profile?.company.name ??
       companyFallbackName;
+
+  // Personal name only in top-right profile control — never repeat it as workspace chrome.
+  const companyName = isCustomerShell
+    ? resolveWorkspaceDisplayName({
+        companyName: rawCompanyName,
+        profileName,
+        workspaceFallback: companyFallbackName || shellLabel,
+      })
+    : rawCompanyName;
 
   const profileRoleKey = isCustomerShell
     ? customerContext?.profile?.user.role ?? "owner"

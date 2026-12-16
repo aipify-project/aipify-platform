@@ -8986,7 +8986,16 @@
       "personalFormNote": "Login email stays locked here. Name, phone, and photo can be updated for your account.",
       "securityLoginBody": "Manage two-factor authentication and sign-in protection for your account.",
       "securityPrivacyBody": "Review privacy choices and how Aipify handles your workspace data.",
-      "securityNotificationsBody": "Choose how Aipify notifies you about important workspace activity."
+      "securityNotificationsBody": "Choose how Aipify notifies you about important workspace activity.",
+      "tabPayout": "Payout",
+      "addressStreetPlaceholder": "Street and number",
+      "addressPostalCode": "Postal code",
+      "addressCity": "City",
+      "addressCountry": "Country (ISO)",
+      "requestAddressCorrection": "Request address correction",
+      "payoutTitle": "Payout details",
+      "payoutBody": "Secure bank details for manual seller settlements. Full account numbers are never shown after save.",
+      "payoutUnavailable": "Payout details are available for authorized sellers."
     },
     "workspaceDashboard": {
       "eyebrow": "Workspace",

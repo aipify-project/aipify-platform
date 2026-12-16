@@ -27,7 +27,9 @@ import {
   ACCOUNT_PROFILE_READONLY_VALUE_CLASS,
 } from "@/lib/app/account-profile/form-styles";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
+import type { CspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
 import { AccountPersonalEditor } from "./AccountPersonalEditor";
+import { AccountPayoutSection } from "./AccountPayoutSection";
 import { OfficialCustomerNumberValue } from "./OfficialCustomerNumberValue";
 import {
   AccountProfileFormCard,
@@ -86,6 +88,7 @@ const TAB_LABEL: Record<AccountProfileTab, keyof AccountProfileLabels> = {
   personal: "tabPersonal",
   company: "tabCompany",
   relationship: "tabRelationship",
+  payout: "tabPayout",
   security: "tabSecurity",
 };
 
@@ -94,11 +97,13 @@ export function AppCustomerProfilePanel({
   labels,
   locale,
   activeTab,
+  bankLabels,
 }: {
   view: AccountProfileView;
   labels: AccountProfileLabels;
   locale: string;
   activeTab: AccountProfileTab;
+  bankLabels: CspBankPanelLabels;
 }) {
   const name = fieldText(view.fullName, labels);
   const roleLabel = view.role ? labels.roles[view.role] : labels.notRegistered;
@@ -212,6 +217,14 @@ export function AppCustomerProfilePanel({
         aria-labelledby={`account-tab-${activeTab}`}
       >
         {activeTab === "personal" ? <AccountPersonalEditor view={view} labels={labels} /> : null}
+
+        {activeTab === "payout" ? (
+          <AccountPayoutSection
+            labels={labels}
+            bankLabels={bankLabels}
+            available={view.sellerPayoutAvailable}
+          />
+        ) : null}
 
         {activeTab === "company" ? (
           <AccountProfileFormCard

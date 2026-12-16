@@ -903,7 +903,7 @@
     },
     "messages": {
       "title": "Meldinger",
-      "subtitle": "Meldinger fra Aipify til deg som Certified Sales Partner.",
+      "subtitle": "Meldinger fra salgsprogrammet knyttet til selgerforholdet ditt.",
       "statusLabel": "Status",
       "statusNotActive": "Ikke aktiv ennå",
       "notReadyTitle": "Innboksen din er ikke aktiv ennå",
@@ -1220,7 +1220,8 @@
         "us_routing_number_required": "Skriv et routingnummer med 9 siffer.",
         "local_account_number_required": "Skriv det lokale kontonummeret.",
         "swift_bic_required": "SWIFT/BIC kreves for dette landet."
-      }
+      },
+      "loadError": "Utbetalingsdetaljer kunne ikke lastes. Prøv igjen."
     },
     "profilePage": {
       "headerTitle": "Min profil",

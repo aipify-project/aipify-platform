@@ -1,4 +1,10 @@
-export const ACCOUNT_PROFILE_TABS = ["personal", "company", "relationship", "security"] as const;
+export const ACCOUNT_PROFILE_TABS = [
+  "personal",
+  "company",
+  "relationship",
+  "payout",
+  "security",
+] as const;
 
 export type AccountProfileTab = (typeof ACCOUNT_PROFILE_TABS)[number];
 
