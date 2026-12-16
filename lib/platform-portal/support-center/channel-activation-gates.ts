@@ -56,6 +56,19 @@ const GATE_META: Record<
     requiredOwnerYes: [],
     notes: "Shares SUPPORT_INTAKE_* gates with web — not a separate partner mailbox.",
   },
+  merchant: {
+    businessLabel: "Merchant support intake",
+    activationBlocked: true,
+    blockers: [
+      "channel_not_activated",
+      "merchant_intake_gate_not_live",
+    ],
+    requiredOwnerYes: [
+      "YES_SUPPORT_MERCHANT_CHANNEL_ACTIVATION",
+    ],
+    notes:
+      "Distinct from Growth Partners and from Sales Partner module customer support. Fail-closed until merchant intake gate is live.",
+  },
   module: {
     businessLabel: "Sales Partner module — merchant customer support",
     activationBlocked: true,

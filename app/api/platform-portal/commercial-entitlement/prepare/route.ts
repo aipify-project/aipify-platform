@@ -1,9 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  buildAdminCommercialProvisionPlan,
-  type AdminCommercialLicenseType,
-  type AdminCommercialProvisionProductKey,
-} from "@/lib/app-commerce/admin-commercial-provisioning";
+import { buildAdminCommercialProvisionPlan } from "@/lib/app-commerce/admin-commercial-provisioning";
 import { parsePlatformCustomerIdentityPayload } from "@/lib/platform-portal/customer-identity";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,7 +8,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * PLATFORM ADMIN — dry-run commercial entitlement prepare only.
- * Never executes grants. Never creates Stripe artifacts.
+ * Catalog comes from Canonical Product Registry. Never executes grants.
  */
 export async function POST(request: Request) {
   try {
@@ -33,6 +29,7 @@ export async function POST(request: Request) {
       customerId?: string;
       organizationId?: string;
       productKey?: string;
+      planKey?: string;
       licenseType?: string;
       capacity?: number | null;
       expiresAtIso?: string | null;
@@ -67,8 +64,9 @@ export async function POST(request: Request) {
 
     const plan = buildAdminCommercialProvisionPlan({
       organizationId,
-      productKey: (body.productKey ?? "") as AdminCommercialProvisionProductKey,
-      licenseType: (body.licenseType ?? "admin_manual") as AdminCommercialLicenseType,
+      productKey: (body.productKey ?? "").trim(),
+      planKey: (body.planKey ?? "").trim() || "default",
+      licenseType: (body.licenseType ?? "admin_manual").trim(),
       capacity: body.capacity ?? null,
       expiresAtIso: body.expiresAtIso ?? null,
       lifetime: body.lifetime === true,

@@ -8,15 +8,13 @@ export type CommercialEntitlementProvisionLabels = {
   reason: string;
   prepare: string;
   preparing: string;
-  executeLocked: string;
+  confirmActivate: string;
+  confirming: string;
+  revoke: string;
+  revoking: string;
   assignTitle: string;
   productsHeading: string;
   durationHeading: string;
-  productKompisWeb: string;
-  productKompisBedrift: string;
-  productSalesPartner: string;
-  productDesignPack: string;
-  designPackBlocked: string;
   duration14: string;
   duration30: string;
   duration90: string;
@@ -32,12 +30,23 @@ export type CommercialEntitlementProvisionLabels = {
   confirmationAmount: string;
   confirmationAmountZero: string;
   confirmationReason: string;
+  confirmationPlan: string;
   capacityUnitSites: string;
   capacityUnitSeats: string;
+  capacityUnitEmployees: string;
   capacityUnitGeneric: string;
   planHeading: string;
-  planStandard: string;
-  planNotApplicable: string;
+  statusGrantable: string;
+  statusSiteScoped: string;
+  statusDependency: string;
+  statusCoreExtension: string;
+  statusNotApplicable: string;
+  successGranted: string;
+  successRevoked: string;
+  catalogLoading: string;
+  catalogUnavailable: string;
+  selectPlan: string;
+  dependsOn: string;
 };
 
 type Translate = (key: string) => string;
@@ -56,15 +65,13 @@ export function buildCommercialEntitlementProvisionLabels(
     reason: t(`${p}.reason`),
     prepare: t(`${p}.prepare`),
     preparing: t(`${p}.preparing`),
-    executeLocked: t(`${p}.executeLocked`),
+    confirmActivate: t(`${p}.confirmActivate`),
+    confirming: t(`${p}.confirming`),
+    revoke: t(`${p}.revoke`),
+    revoking: t(`${p}.revoking`),
     assignTitle: t(`${p}.assignTitle`),
     productsHeading: t(`${p}.productsHeading`),
     durationHeading: t(`${p}.durationHeading`),
-    productKompisWeb: t(`${p}.productKompisWeb`),
-    productKompisBedrift: t(`${p}.productKompisBedrift`),
-    productSalesPartner: t(`${p}.productSalesPartner`),
-    productDesignPack: t(`${p}.productDesignPack`),
-    designPackBlocked: t(`${p}.designPackBlocked`),
     duration14: t(`${p}.duration14`),
     duration30: t(`${p}.duration30`),
     duration90: t(`${p}.duration90`),
@@ -80,11 +87,22 @@ export function buildCommercialEntitlementProvisionLabels(
     confirmationAmount: t(`${p}.confirmationAmount`),
     confirmationAmountZero: t(`${p}.confirmationAmountZero`),
     confirmationReason: t(`${p}.confirmationReason`),
+    confirmationPlan: t(`${p}.confirmationPlan`),
     capacityUnitSites: t(`${p}.capacityUnitSites`),
     capacityUnitSeats: t(`${p}.capacityUnitSeats`),
+    capacityUnitEmployees: t(`${p}.capacityUnitEmployees`),
     capacityUnitGeneric: t(`${p}.capacityUnitGeneric`),
     planHeading: t(`${p}.planHeading`),
-    planStandard: t(`${p}.planStandard`),
-    planNotApplicable: t(`${p}.planNotApplicable`),
+    statusGrantable: t(`${p}.statusGrantable`),
+    statusSiteScoped: t(`${p}.statusSiteScoped`),
+    statusDependency: t(`${p}.statusDependency`),
+    statusCoreExtension: t(`${p}.statusCoreExtension`),
+    statusNotApplicable: t(`${p}.statusNotApplicable`),
+    successGranted: t(`${p}.successGranted`),
+    successRevoked: t(`${p}.successRevoked`),
+    catalogLoading: t(`${p}.catalogLoading`),
+    catalogUnavailable: t(`${p}.catalogUnavailable`),
+    selectPlan: t(`${p}.selectPlan`),
+    dependsOn: t(`${p}.dependsOn`),
   };
 }

@@ -1,39 +1,48 @@
 /**
- * Unified Platform Admin commercial entitlement provisioning (V25).
- * One shared prepare/execute contract; product-specific Core planes behind the interface.
- * Execute remains fail-closed until owner YES + Core RPCs installed.
+ * Unified Platform Admin commercial entitlement provisioning.
+ * Catalog: Canonical Product Registry (SSoT) via admin-grant-from-registry.
+ * Execute: Core admin_provision_commercial_entitlement (+ revoke).
  * Feature owner: PLATFORM ADMIN. No fake Stripe revenue.
  */
 
 import {
-  ADMIN_PRODUCT_ARCHITECTURE_MATRIX,
-  adminSchemaSupportsProduct,
-  type AdminProductArchitectureRow,
-} from "./admin-product-architecture-matrix";
+  buildAdminGrantCatalog,
+  mapAdminGrantToCoreDispatch,
+  resolveAdminGrantEligibility,
+  type AdminGrantCatalog,
+  type AdminGrantCatalogProduct,
+} from "./admin-grant-from-registry";
 import { ADMIN_COMMERCIAL_LICENSE_RPC } from "./admin-commercial-license-contract";
+import {
+  CANONICAL_PRODUCT_REGISTRY,
+  getCanonicalProduct,
+} from "@/lib/product-catalog/registry";
+import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
 
-export const ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED = false as const;
+/**
+ * Permanent admin grant execute path — authorized Super Admin confirms each
+ * action in Platform UI (not a developer YES token). Server still enforces
+ * platform admin / super_admin on every mutation.
+ */
+export const ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED = true as const;
 
-export const ADMIN_COMMERCIAL_PROVISION_PRODUCTS = [
-  "kompis_web",
-  "kompis_bedrift",
-  "design_pack",
-  "sales_partner_commercial",
-] as const;
-
-export type AdminCommercialProvisionProductKey =
-  (typeof ADMIN_COMMERCIAL_PROVISION_PRODUCTS)[number];
+/** @deprecated Prefer listAdminGrantCatalog() — derived from Canonical Product Registry. */
+export const ADMIN_COMMERCIAL_PROVISION_PRODUCTS = CANONICAL_PRODUCT_REGISTRY.map(
+  (p) => p.productKey,
+) as readonly string[];
 
 export type AdminCommercialLicenseType =
   | "subscription"
   | "lifetime"
   | "trial"
   | "admin_manual"
-  | "extra_site_capacity";
+  | "extra_site_capacity"
+  | string;
 
 export type AdminCommercialProvisionPrepareInput = {
   organizationId: string;
-  productKey: AdminCommercialProvisionProductKey;
+  productKey: string;
+  planKey: string;
   licenseType: AdminCommercialLicenseType;
   capacity: number | null;
   expiresAtIso: string | null;
@@ -41,48 +50,37 @@ export type AdminCommercialProvisionPrepareInput = {
   reason: string;
   idempotencyKey: string;
   confirmation: boolean;
+  locale?: ProductCatalogLocaleCode;
 };
 
-export type AdminCommercialProvisionPlaneAction =
-  | {
-      plane: "sales_partner_program_licenses";
-      rpc: typeof ADMIN_COMMERCIAL_LICENSE_RPC;
-      ready: boolean;
-    }
-  | {
-      plane: "organization_domain_license_pool";
-      rpc: "admin_provision_domain_license_capacity";
-      ready: boolean;
-    }
-  | {
-      plane: "tenant_modules_or_product_access";
-      rpc:
-        | "admin_provision_product_module_access"
-        | "admin_provision_commercial_entitlement";
-      ready: boolean;
-    }
-  | {
-      plane: "unspecified_requires_new_candidate";
-      rpc: null;
-      ready: false;
-    };
+export type AdminCommercialProvisionPlaneAction = {
+  plane: string;
+  rpc: string | null;
+  ready: boolean;
+};
 
 export type AdminCommercialProvisionPlan = {
   mode: "prepare";
   dryRun: true;
   organizationId: string;
-  productKey: AdminCommercialProvisionProductKey;
+  productKey: string;
+  planKey: string;
   licenseType: AdminCommercialLicenseType;
   capacity: number | null;
   expiresAtIso: string | null;
   lifetime: boolean;
   reason: string;
   idempotencyKey: string;
-  architecture: AdminProductArchitectureRow | null;
+  catalogProduct: AdminGrantCatalogProduct | null;
   planeAction: AdminCommercialProvisionPlaneAction;
+  coreDispatch: {
+    coreProductKey: string;
+    licenseType: string;
+    capacity: number | null;
+  };
   createsStripeArtifacts: false;
   createsRevenue: false;
-  executeEnabled: false;
+  executeEnabled: boolean;
   executeBlockedReasons: string[];
   auditFields: {
     actorRequired: true;
@@ -91,45 +89,63 @@ export type AdminCommercialProvisionPlan = {
   };
 };
 
+export type AdminCommercialProvisionExecuteResult =
+  | {
+      ok: true;
+      rpc: string;
+      organizationId: string;
+      productKey: string;
+      planKey: string;
+      capacity: number | null;
+      lifetime: boolean;
+      expiresAtIso: string | null;
+      reason: string;
+      idempotencyKey: string;
+      createsRevenue: false;
+      createsStripeArtifacts: false;
+      coreArgs: {
+        p_organization_id: string;
+        p_product_key: string;
+        p_license_type: string;
+        p_capacity: number | null;
+        p_expires_at: string | null;
+        p_lifetime: boolean;
+        p_reason: string;
+        p_idempotency_key: string;
+      };
+    }
+  | { ok: false; error: string };
+
+export function listAdminGrantCatalog(
+  locale: ProductCatalogLocaleCode = "en",
+): AdminGrantCatalog {
+  return buildAdminGrantCatalog({ locale });
+}
+
 export function resolvePlaneAction(
-  productKey: AdminCommercialProvisionProductKey,
+  productKey: string,
   licenseType: AdminCommercialLicenseType,
 ): AdminCommercialProvisionPlaneAction {
-  if (productKey === "sales_partner_commercial") {
-    return {
-      plane: "sales_partner_program_licenses",
-      rpc: ADMIN_COMMERCIAL_LICENSE_RPC,
-      ready: adminSchemaSupportsProduct("sales_partner_commercial"),
-    };
-  }
+  const def = getCanonicalProduct(productKey);
+  const eligibility = resolveAdminGrantEligibility({
+    productKey,
+    moduleKey: def?.moduleKey ?? null,
+    dependsOnProductKeys: [],
+    category: def?.category ?? "addons",
+  });
+
   if (productKey === "kompis_web" && licenseType === "extra_site_capacity") {
     return {
       plane: "organization_domain_license_pool",
-      rpc: "admin_provision_domain_license_capacity",
-      // Production P4 applied — prepare may mark Core ready; execute stays flag-gated.
+      rpc: "admin_provision_commercial_entitlement",
       ready: true,
     };
   }
-  if (productKey === "design_pack") {
-    return {
-      plane: "tenant_modules_or_product_access",
-      rpc: "admin_provision_commercial_entitlement",
-      // Core product_chk excludes design_pack; site-scoped writer YES still open.
-      ready: false,
-    };
-  }
-  if (productKey === "kompis_web" || productKey === "kompis_bedrift") {
-    return {
-      plane: "tenant_modules_or_product_access",
-      rpc: "admin_provision_commercial_entitlement",
-      // Production P2 applied — prepare may mark Core ready; execute stays flag-gated.
-      ready: true,
-    };
-  }
+
   return {
-    plane: "unspecified_requires_new_candidate",
-    rpc: null,
-    ready: false,
+    plane: eligibility.plane,
+    rpc: eligibility.rpc,
+    ready: eligibility.status === "grantable",
   };
 }
 
@@ -142,10 +158,7 @@ export function buildAdminCommercialProvisionPlan(
   if (!input.organizationId.trim()) {
     return { ok: false, error: "organization_required" };
   }
-  if (!ADMIN_COMMERCIAL_PROVISION_PRODUCTS.includes(input.productKey)) {
-    return { ok: false, error: "product_unsupported" };
-  }
-  if (!input.idempotencyKey.trim()) {
+  if (!input.idempotencyKey.trim() || input.idempotencyKey.trim().length < 8) {
     return { ok: false, error: "idempotency_required" };
   }
   if (!input.reason || input.reason.trim().length < 8) {
@@ -161,9 +174,49 @@ export function buildAdminCommercialProvisionPlan(
     return { ok: false, error: "capacity_invalid" };
   }
 
-  const architecture =
-    ADMIN_PRODUCT_ARCHITECTURE_MATRIX.find((r) => r.productKey === input.productKey) ?? null;
-  const planeAction = resolvePlaneAction(input.productKey, input.licenseType);
+  const catalog = buildAdminGrantCatalog({ locale: input.locale ?? "en" });
+  const catalogProduct =
+    catalog.products.find((p) => p.productKey === input.productKey) ?? null;
+  if (!catalogProduct || catalogProduct.synthetic) {
+    // Unknown / synthetic keys are not Production-grantable.
+    if (!getCanonicalProduct(input.productKey)) {
+      return { ok: false, error: "product_unsupported" };
+    }
+  }
+
+  const product = catalogProduct ?? null;
+  if (!product) {
+    return { ok: false, error: "product_unsupported" };
+  }
+  if (product.eligibility.status !== "grantable") {
+    return {
+      ok: false,
+      error: product.eligibility.reasonCode ?? product.eligibility.status,
+    };
+  }
+
+  const planOption =
+    product.plans.find((p) => p.planKey === input.planKey) ?? product.plans[0] ?? null;
+  const capacity =
+    input.capacity != null
+      ? input.capacity
+      : planOption?.capacity ?? null;
+
+  const coreDispatch = mapAdminGrantToCoreDispatch({
+    productKey: input.productKey,
+    planKey: input.planKey || planOption?.planKey || "default",
+    capacity,
+    lifetime: input.lifetime,
+  });
+
+  const planeAction = resolvePlaneAction(
+    coreDispatch.coreProductKey === "kompis_web" &&
+      coreDispatch.licenseType === "extra_site_capacity"
+      ? "kompis_web"
+      : input.productKey,
+    coreDispatch.licenseType,
+  );
+
   const blocked: string[] = [];
   if (!ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED) {
     blocked.push("execute_flag_disabled");
@@ -180,17 +233,19 @@ export function buildAdminCommercialProvisionPlan(
     dryRun: true,
     organizationId: input.organizationId.trim(),
     productKey: input.productKey,
-    licenseType: input.licenseType,
-    capacity: input.capacity,
+    planKey: input.planKey || planOption?.planKey || "default",
+    licenseType: coreDispatch.licenseType,
+    capacity: coreDispatch.capacity,
     expiresAtIso: input.lifetime ? null : input.expiresAtIso,
     lifetime: input.lifetime,
     reason: input.reason.trim(),
     idempotencyKey: input.idempotencyKey.trim(),
-    architecture,
+    catalogProduct: product,
     planeAction,
+    coreDispatch,
     createsStripeArtifacts: false,
     createsRevenue: false,
-    executeEnabled: false,
+    executeEnabled: blocked.length === 0,
     executeBlockedReasons: blocked,
     auditFields: {
       actorRequired: true,
@@ -200,8 +255,47 @@ export function buildAdminCommercialProvisionPlan(
   };
 }
 
+/**
+ * Builds the authorized execute payload for Core RPC.
+ * Caller must invoke admin_provision_commercial_entitlement with these args
+ * under an authenticated Super Admin / platform admin session.
+ */
 export function adminCommercialProvisionExecute(
-  _plan: AdminCommercialProvisionPlan,
-): { ok: false; error: "execute_disabled" } {
-  return { ok: false, error: "execute_disabled" };
+  plan: AdminCommercialProvisionPlan,
+): AdminCommercialProvisionExecuteResult {
+  if (!ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED) {
+    return { ok: false, error: "execute_disabled" };
+  }
+  if (!plan.executeEnabled || plan.executeBlockedReasons.length > 0) {
+    return { ok: false, error: plan.executeBlockedReasons[0] ?? "execute_blocked" };
+  }
+  if (plan.planeAction.rpc == null) {
+    return { ok: false, error: "product_plane_unspecified" };
+  }
+  return {
+    ok: true,
+    rpc: plan.planeAction.rpc,
+    organizationId: plan.organizationId,
+    productKey: plan.productKey,
+    planKey: plan.planKey,
+    capacity: plan.capacity,
+    lifetime: plan.lifetime,
+    expiresAtIso: plan.expiresAtIso,
+    reason: plan.reason,
+    idempotencyKey: plan.idempotencyKey,
+    createsRevenue: false,
+    createsStripeArtifacts: false,
+    coreArgs: {
+      p_organization_id: plan.organizationId,
+      p_product_key: plan.coreDispatch.coreProductKey,
+      p_license_type: plan.coreDispatch.licenseType,
+      p_capacity: plan.coreDispatch.capacity,
+      p_expires_at: plan.expiresAtIso,
+      p_lifetime: plan.lifetime,
+      p_reason: plan.reason,
+      p_idempotency_key: plan.idempotencyKey,
+    },
+  };
 }
+
+export { ADMIN_COMMERCIAL_LICENSE_RPC };

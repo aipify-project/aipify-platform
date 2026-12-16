@@ -3,7 +3,14 @@ import {
   ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED,
   buildAdminCommercialProvisionPlan,
   adminCommercialProvisionExecute,
+  listAdminGrantCatalog,
 } from "./admin-commercial-provisioning";
+import {
+  buildAdminGrantCatalog,
+  createSyntheticAdminGrantFixtureProduct,
+  adminGrantCatalogIncludesRegistryKey,
+} from "./admin-grant-from-registry";
+import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import {
   CUSTOMER_DOMAIN_LICENSE_PURCHASE_ALLOWED,
   decideDomainCapacityExpansion,
@@ -45,27 +52,86 @@ assert.ok(DOMAIN_LICENSE_PURCHASE_CALLER_AUDIT.length >= 4);
   assert.equal(admin.ok, true);
 }
 
-assert.equal(ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED, false);
+assert.equal(ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED, true);
+
+{
+  const catalog = listAdminGrantCatalog("en");
+  assert.equal(catalog.source, "canonical_product_registry");
+  assert.equal(catalog.registryProductCount, CANONICAL_PRODUCT_REGISTRY.length);
+  assert.ok(catalog.products.length >= CANONICAL_PRODUCT_REGISTRY.length);
+  // No hardcoded four-product UI list — registry drives discovery.
+  assert.ok(catalog.products.length > 4);
+  assert.ok(catalog.products.every((p) => typeof p.title === "string" && p.title.length > 0));
+  assert.ok(catalog.products.some((p) => p.productKey === "kompis_bedrift"));
+  assert.ok(catalog.products.some((p) => p.productKey === "faq_space_pack"));
+  const bedrift = catalog.products.find((p) => p.productKey === "kompis_bedrift");
+  assert.ok(bedrift);
+  assert.equal(bedrift!.eligibility.status, "grantable");
+  assert.ok(bedrift!.plans.length >= 4);
+  assert.ok(bedrift!.plans.some((p) => p.capacity === 5));
+  assert.ok(bedrift!.plans.some((p) => p.capacity === 100));
+  const design = catalog.products.find((p) => p.productKey === "design_pack");
+  assert.equal(design?.eligibility.status, "site_scoped");
+  const faq = catalog.products.find((p) => p.productKey === "faq_space_pack");
+  assert.equal(faq?.eligibility.status, "core_extension_required");
+}
+
+{
+  // Synthetic fixture discovery — never a Production product.
+  const fixture = createSyntheticAdminGrantFixtureProduct();
+  const withSyn = buildAdminGrantCatalog({
+    locale: "en",
+    syntheticProducts: [fixture],
+  });
+  assert.ok(withSyn.products.some((p) => p.productKey === fixture.productKey && p.synthetic));
+  assert.equal(adminGrantCatalogIncludesRegistryKey(fixture.productKey), false);
+  assert.equal(adminGrantCatalogIncludesRegistryKey("kompis_web"), true);
+}
+
 {
   const plan = buildAdminCommercialProvisionPlan({
     organizationId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
     productKey: "sales_partner_commercial",
+    planKey: "starter",
     licenseType: "admin_manual",
     capacity: 10,
     expiresAtIso: null,
     lifetime: false,
     reason: "internal validation plan",
-    idempotencyKey: "idem-1",
+    idempotencyKey: "idem-test-001",
     confirmation: true,
   });
   assert.ok(!("ok" in plan));
   if (!("ok" in plan)) {
     assert.equal(plan.dryRun, true);
-    assert.equal(plan.executeEnabled, false);
+    assert.equal(plan.executeEnabled, true);
     assert.equal(plan.createsRevenue, false);
-    assert.ok(plan.executeBlockedReasons.includes("execute_flag_disabled"));
+    assert.equal(plan.executeBlockedReasons.length, 0);
+    const exec = adminCommercialProvisionExecute(plan);
+    assert.equal(exec.ok, true);
+    if (exec.ok) {
+      assert.equal(exec.createsRevenue, false);
+      assert.equal(exec.coreArgs.p_product_key, "sales_partner_commercial");
+      assert.equal(exec.coreArgs.p_license_type, "starter");
+      assert.equal(exec.coreArgs.p_capacity, 10);
+    }
   }
-  assert.equal(adminCommercialProvisionExecute(plan as never).error, "execute_disabled");
+}
+
+{
+  const blocked = buildAdminCommercialProvisionPlan({
+    organizationId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+    productKey: "design_pack",
+    planKey: "default",
+    licenseType: "admin_manual",
+    capacity: 1,
+    expiresAtIso: null,
+    lifetime: false,
+    reason: "should not grant org-level design pack",
+    idempotencyKey: "idem-design-001",
+    confirmation: true,
+  });
+  assert.equal("ok" in blocked && blocked.ok === false, true);
 }
 
 assert.equal(EXTRA_SITE_CHECKOUT_ACTIVATED, false);
