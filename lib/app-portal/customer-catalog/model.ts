@@ -18,6 +18,26 @@ import {
 } from "@/lib/app-portal/customer-catalog/sealed-family-display";
 import type { CommerceProductFamily } from "@/lib/app-commerce/commerce-product-activation-policy";
 import { getCommerceActivationRow } from "@/lib/app-commerce/commerce-product-activation-policy";
+import type {
+  CatalogDisplayPlan,
+  CatalogInterval,
+  CatalogPlanPrice,
+  CatalogPrice,
+  CatalogProduct,
+  CatalogProductState,
+} from "@/lib/app-portal/customer-catalog/catalog-types";
+import { buildSealedAddonCatalogProducts } from "@/lib/app-portal/customer-catalog/sealed-addon-catalog";
+
+export type {
+  CatalogDisplayPlan,
+  CatalogFamilyTitleKey,
+  CatalogInterval,
+  CatalogPlanPrice,
+  CatalogPrice,
+  CatalogProduct,
+  CatalogProductState,
+  CatalogTaxSemantics,
+} from "@/lib/app-portal/customer-catalog/catalog-types";
 
 /**
  * Customer storefront read model.
@@ -46,85 +66,6 @@ const FAMILY_IDS = {
   aipify_booking: ["aipify_booking", "booking"],
   aipify_rental: ["aipify_rental", "rental"],
 } as const;
-
-export type CatalogInterval = "month" | "year" | "one_time";
-
-export type CatalogProductState =
-  | "active"
-  | "not_licensed"
-  | "unknown"
-  | "coming_later";
-
-export type CatalogPrice = {
-  amount: number;
-  currency: string;
-  interval: CatalogInterval;
-  /** Server-published offer id for commerce checkout. Never a raw Stripe price. */
-  offerId?: string;
-  variantKey?: string;
-  tax?: CatalogPlanPrice["tax"];
-};
-
-export type CatalogPlanPrice = {
-  amount: number;
-  currency: string;
-  interval: CatalogInterval;
-  tax: "unknown" | "inclusive" | "exclusive";
-};
-
-export type CatalogDisplayPlan = {
-  id: string;
-  label: string;
-  quota: string | null;
-  quotaKind: "lifetime_total" | "monthly_renewing" | "annual_pool" | "unit_count" | "none";
-  annualRenewsQuotaMonthly: boolean;
-  prices: CatalogPlanPrice[];
-};
-
-export type CatalogProduct = {
-  id: string;
-  categoryId: string;
-  /** Locale title key. Null when the title comes from Platform text. */
-  titleKey:
-    | "kompisWeb"
-    | "kompisBedrift"
-    | "salesPartner"
-    | "designPack"
-    | "aipifyBooking"
-    | "aipifyRental"
-    | null;
-  title: string | null;
-  descriptionKey:
-    | "kompisWeb"
-    | "kompisBedrift"
-    | "salesPartner"
-    | "designPack"
-    | "aipifyBooking"
-    | "aipifyRental"
-    | null;
-  description: string | null;
-  imagePath: string | null;
-  iconId?: string | null;
-  approvedMedia?: { src: string; alt: string };
-  plans?: CatalogDisplayPlan[];
-  currentPlanId?: string | null;
-  capacity?: { used: number; total: number };
-  state: CatalogProductState;
-  /** True when authoritative workspace license is Lifetime for this product family. */
-  lifetime: boolean;
-  /** Published prices only. Empty means the price is not published. */
-  prices: CatalogPrice[];
-  features: string[];
-  /** Core-declared product keys this add-on depends on. Empty when undeclared. */
-  dependsOnProductKeys: string[];
-  /** Product workspace. Null when the product is not an active entitlement. */
-  openHref: string | null;
-  /**
-   * Purchase CTA for catalog-scoped commerce checkout.
-   * Remains false in Production; TEST requires AIPIFY_APP_COMMERCE_TEST_CHECKOUT=1.
-   */
-  checkoutEnabled: boolean;
-};
 
 export type CatalogCategory = {
   id: string;
@@ -607,7 +548,22 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
       return family ? withSealedDisplayPrices(product, family) : product;
     });
 
-  const products: CatalogProduct[] = [web, bedrift, salesPartner, designPack, ...dynamic];
+  const coreIds = new Set<string>([
+    web.id,
+    bedrift.id,
+    salesPartner.id,
+    designPack.id,
+    ...dynamic.map((p) => p.id),
+  ]);
+  const addonSealed = buildSealedAddonCatalogProducts(coreIds);
+  const products: CatalogProduct[] = [
+    web,
+    bedrift,
+    salesPartner,
+    designPack,
+    ...dynamic,
+    ...addonSealed,
+  ];
 
   for (const family of ["aipify_booking", "aipify_rental"] as const) {
     if (!getCommerceActivationRow(family).presentInCatalog) continue;

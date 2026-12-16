@@ -12,7 +12,7 @@ import {
   getCommerceActivationRow,
   type CommerceProductFamily,
 } from "@/lib/app-commerce/commerce-product-activation-policy";
-import type { CatalogPrice, CatalogProductState } from "./model";
+import type { CatalogPrice, CatalogProductState } from "./catalog-types";
 
 const SEALED_INFO_FAMILIES = [
   "kompis_web",

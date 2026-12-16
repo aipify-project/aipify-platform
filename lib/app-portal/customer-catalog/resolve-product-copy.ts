@@ -37,6 +37,11 @@ function localizedTitleForKey(
   if (titleKey === "designPack") return labels.designPackTitle;
   if (titleKey === "aipifyBooking") return labels.aipifyBookingTitle;
   if (titleKey === "aipifyRental") return labels.aipifyRentalTitle;
+  if (titleKey === "aipifyStorage") return labels.aipifyStorageTitle;
+  if (titleKey === "faqSpacePack") return labels.faqSpacePackTitle;
+  if (titleKey === "productSpacePack") return labels.productSpacePackTitle;
+  if (titleKey === "extraDomain") return labels.extraDomainTitle;
+  if (titleKey === "extraEmployee") return labels.extraEmployeeTitle;
   return null;
 }
 
@@ -50,6 +55,11 @@ function localizedFamilyDescription(
   if (product.descriptionKey === "designPack") return labels.designPackDescription;
   if (product.descriptionKey === "aipifyBooking") return labels.aipifyBookingDescription;
   if (product.descriptionKey === "aipifyRental") return labels.aipifyRentalDescription;
+  if (product.descriptionKey === "aipifyStorage") return labels.aipifyStorageDescription;
+  if (product.descriptionKey === "faqSpacePack") return labels.faqSpacePackDescription;
+  if (product.descriptionKey === "productSpacePack") return labels.productSpacePackDescription;
+  if (product.descriptionKey === "extraDomain") return labels.extraDomainDescription;
+  if (product.descriptionKey === "extraEmployee") return labels.extraEmployeeDescription;
   return null;
 }
 
@@ -63,6 +73,11 @@ function localizedFamilyBenefits(
   if (product.titleKey === "designPack") return labels.designPackBenefits;
   if (product.titleKey === "aipifyBooking") return labels.aipifyBookingBenefits;
   if (product.titleKey === "aipifyRental") return labels.aipifyRentalBenefits;
+  if (product.titleKey === "aipifyStorage") return labels.aipifyStorageBenefits;
+  if (product.titleKey === "faqSpacePack") return labels.faqSpacePackBenefits;
+  if (product.titleKey === "productSpacePack") return labels.productSpacePackBenefits;
+  if (product.titleKey === "extraDomain") return labels.extraDomainBenefits;
+  if (product.titleKey === "extraEmployee") return labels.extraEmployeeBenefits;
   return [];
 }
 

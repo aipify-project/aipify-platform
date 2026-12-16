@@ -15,6 +15,7 @@ const access = {
     used: 0,
     max: 10,
     licenseLevelKey: "starter",
+    status: "active",
   },
 };
 
@@ -46,7 +47,9 @@ const access = {
   assert.ok(ids.includes("design_pack"));
   assert.ok(ids.includes("aipify_booking"));
   assert.ok(ids.includes("aipify_rental"));
-  assert.ok(catalog.products.length >= 6);
+  assert.ok(catalog.products.length >= 11);
+  assert.ok(catalog.products.some((p) => p.id === "aipify_storage"));
+  assert.ok(catalog.products.some((p) => p.id === "faq_space_pack"));
 
   const bedrift = catalog.products.find((p) => p.id === "kompis_bedrift");
   assert.ok(bedrift);

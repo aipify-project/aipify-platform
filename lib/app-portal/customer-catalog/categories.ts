@@ -62,6 +62,13 @@ const PRODUCT_KEY_CATEGORY: Record<string, Exclude<StoreCategoryId, "all" | "min
   designpakken: "addons",
   aipify_booking: "booking_rental",
   aipify_rental: "booking_rental",
+  aipify_storage: "addons",
+  faq_space_pack: "addons",
+  product_space_pack: "addons",
+  kompis_web_extra_domain: "addons",
+  buddy_web_extra_domain: "addons",
+  kompis_bedrift_extra_employee: "addons",
+  buddy_business_extra_employee: "addons",
 };
 
 /** Prefer Core category; fall back to known product-key families; else other. */

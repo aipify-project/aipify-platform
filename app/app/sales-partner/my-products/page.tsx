@@ -12,6 +12,8 @@ import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { createClient } from "@/lib/supabase/server";
+import { loadSellerAipifyCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-aipify-catalog-load";
 
 /**
  * Seller "My sales products" — rows from authorized published register only.
@@ -32,6 +34,9 @@ export default async function SalesPartnerMyProductsPage() {
   const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
   const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
 
+  const supabase = await createClient();
+  const catalog = await loadSellerAipifyCatalogForPanel({ supabase, locale });
+
   return (
     <div className={AppLayoutClasses.pageWidth}>
       <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-6">
@@ -45,9 +50,9 @@ export default async function SalesPartnerMyProductsPage() {
           <SalesPartnerSellerSalesProductsPanel
             labels={labels}
             sellerActive
-            trackingReady={false}
+            trackingReady={catalog.coreReady}
             generalReferralToken={null}
-            products={[]}
+            products={catalog.products}
           />
         </Suspense>
         <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />

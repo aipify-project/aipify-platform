@@ -194,7 +194,42 @@ export function buildGrowWithAipifyModel(input: {
         action: "learn_more",
         comingSoon: false,
       });
+    } else {
+      items.push({
+        id: "booking_info",
+        kind: "coming_soon",
+        productKey: "aipify_booking",
+        titleKey: "bookingTitle",
+        benefitKey: "bookingComingSoonBenefit",
+        priceHintKey: null,
+        href: catalogHref({ product: "aipify_booking" }),
+        action: "learn_more",
+        comingSoon: true,
+      });
+      items.push({
+        id: "rental_info",
+        kind: "coming_soon",
+        productKey: "aipify_rental",
+        titleKey: "rentalTitle",
+        benefitKey: "rentalComingSoonBenefit",
+        priceHintKey: null,
+        href: catalogHref({ product: "aipify_rental" }),
+        action: "learn_more",
+        comingSoon: true,
+      });
     }
+
+    items.push({
+      id: "storage_addon",
+      kind: "module_upgrade",
+      productKey: "aipify_storage",
+      titleKey: "storageTitle",
+      benefitKey: "storageBenefit",
+      priceHintKey: "storagePriceHint",
+      href: catalogHref({ product: "aipify_storage" }),
+      action: "learn_more",
+      comingSoon: true,
+    });
   } else {
     // Seller: sales opportunities + training — never unauthorized org purchasing.
     items.push({

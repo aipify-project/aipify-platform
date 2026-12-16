@@ -6,6 +6,13 @@ const productIcons = {
   kompisBedrift: "product.kompis_business",
   salesPartner: "product.sales_partner",
   designPack: "product.design_pack",
+  aipifyBooking: "product.generic",
+  aipifyRental: "product.generic",
+  aipifyStorage: "product.generic",
+  faqSpacePack: "product.generic",
+  productSpacePack: "product.generic",
+  extraDomain: "product.generic",
+  extraEmployee: "product.generic",
 } satisfies Record<NonNullable<CatalogProduct["titleKey"]>, AipifyProductIconId>;
 
 /** Known cards are identified by the catalog. New products can use their published icon metadata. */

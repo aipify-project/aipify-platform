@@ -48,6 +48,21 @@ export type CustomerCatalogLabels = {
   aipifyRentalTitle: string;
   aipifyRentalDescription: string;
   aipifyRentalBenefits: string[];
+  aipifyStorageTitle: string;
+  aipifyStorageDescription: string;
+  aipifyStorageBenefits: string[];
+  faqSpacePackTitle: string;
+  faqSpacePackDescription: string;
+  faqSpacePackBenefits: string[];
+  productSpacePackTitle: string;
+  productSpacePackDescription: string;
+  productSpacePackBenefits: string[];
+  extraDomainTitle: string;
+  extraDomainDescription: string;
+  extraDomainBenefits: string[];
+  extraEmployeeTitle: string;
+  extraEmployeeDescription: string;
+  extraEmployeeBenefits: string[];
   oneTime: string;
   perWebsite: string;
   productInfo: string;
@@ -168,6 +183,41 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
       pick("aipifyRentalBenefit1"),
       pick("aipifyRentalBenefit2"),
       pick("aipifyRentalBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyStorageTitle: pick("aipifyStorageTitle"),
+    aipifyStorageDescription: pick("aipifyStorageDescription"),
+    aipifyStorageBenefits: [
+      pick("aipifyStorageBenefit1"),
+      pick("aipifyStorageBenefit2"),
+      pick("aipifyStorageBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    faqSpacePackTitle: pick("faqSpacePackTitle"),
+    faqSpacePackDescription: pick("faqSpacePackDescription"),
+    faqSpacePackBenefits: [
+      pick("faqSpacePackBenefit1"),
+      pick("faqSpacePackBenefit2"),
+      pick("faqSpacePackBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    productSpacePackTitle: pick("productSpacePackTitle"),
+    productSpacePackDescription: pick("productSpacePackDescription"),
+    productSpacePackBenefits: [
+      pick("productSpacePackBenefit1"),
+      pick("productSpacePackBenefit2"),
+      pick("productSpacePackBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    extraDomainTitle: pick("extraDomainTitle"),
+    extraDomainDescription: pick("extraDomainDescription"),
+    extraDomainBenefits: [
+      pick("extraDomainBenefit1"),
+      pick("extraDomainBenefit2"),
+      pick("extraDomainBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    extraEmployeeTitle: pick("extraEmployeeTitle"),
+    extraEmployeeDescription: pick("extraEmployeeDescription"),
+    extraEmployeeBenefits: [
+      pick("extraEmployeeBenefit1"),
+      pick("extraEmployeeBenefit2"),
+      pick("extraEmployeeBenefit3"),
     ].filter((item) => item && !item.startsWith("customerApp.")),
     oneTime: pick("oneTime"),
     perWebsite: pick("perWebsite"),
