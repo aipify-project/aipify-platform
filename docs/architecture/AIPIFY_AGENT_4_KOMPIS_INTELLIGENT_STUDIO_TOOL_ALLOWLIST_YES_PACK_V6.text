@@ -60,6 +60,9 @@ NOT INCLUDED
 LIVE publish/rollback arm · Stripe/checkout · entitlement grants · DNS/domain ·
 frozen Website Kompis public chain · auth/MFA · customer/tenant creation
 
-GitHub commit SHA and blob links: fill after push of this pack on the V6 branch/PR.
+GitHub commit SHA: 98af666b263247a123509b5a085ad784eea00804
+FORWARD: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.sql
+ROLLBACK: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.rollback.sql
+VERIFY: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.verify.sql
 
 END.
