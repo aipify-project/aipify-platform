@@ -148,9 +148,10 @@ export async function GET(request: Request) {
       : exchanged.accessToken;
     const encrypted = encryptIntegrationPortalCredential(vaultMaterial);
     if (!encrypted.ok) {
+      // Fail-closed: never persist plaintext OAuth material when purpose KEK is missing.
       return redirectWith(request, {
-        cic_error: "encryption_key_missing",
-        error_code: encrypted.code,
+        oauth: "denied",
+        reason: "encryption_key_missing",
       });
     }
     const fingerprint = fingerprintShopifyToken(exchanged.accessToken);
