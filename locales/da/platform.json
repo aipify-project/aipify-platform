@@ -8363,7 +8363,31 @@
         "title": "Automatiseringsaktivitet",
         "description": "Tilknyttede kontra forberedte hændelser med ærlige evidensstatusser.",
         "cta": "Åbn kontrolcenter"
+      },
+      "language": {
+        "title": "Sprogcenter",
+        "description": "Aktive sprog, oversættelsesgennemgang og modtagersprogpolitik.",
+        "cta": "Åbn sprogcenter"
       }
+    },
+    "hub": {
+      "navLabel": "Kommunikationssektioner",
+      "overview": "Oversigt",
+      "overviewHint": "Meddelelser, e-mailstudio, marketing og support — eksisterende ruter.",
+      "inbox": "Indbakke",
+      "inboxHint": "Åbner platformsupport for rigtige tråde — ikke en dubletindbakke.",
+      "sent": "Sendt",
+      "sentHint": "Meddelelsesudkast og udgående gennemgang — levering er spærret.",
+      "templates": "Skabeloner",
+      "templatesHint": "Platform e-mailstudio med ærlig lagringsstatus.",
+      "campaigns": "Kampagner",
+      "campaignsHint": "Marketingudkast — planlægning og send forbliver deaktiveret.",
+      "automation": "Automatisering",
+      "automationHint": "Kontrolcenter aktivitet: forbundet versus forberedte begivenheder.",
+      "statistics": "Statistik",
+      "statisticsHint": "Kontrolcenter omkostninger og telemetri — ubekræftet forbrug forbliver ukendt.",
+      "settings": "Indstillinger",
+      "settingsHint": "Globalt sprogcenter for sprog og oversættelsesgennemgang."
     }
   },
   "sellers": {
@@ -10510,7 +10534,13 @@
       "reloadDraft": "Genindlæs gemt kladde",
       "persistenceCore": "Gemt i Core (platformselskab).",
       "persistenceSession": "Gemt for denne operatorsession (Core-platformselskab utilgængeligt eller skabelon ikke i Core-bibliotek).",
-      "saveFailed": "Kunne ikke gemme kladde. Prøv igen."
+      "saveFailed": "Kunne ikke gemme kladde. Prøv igen.",
+      "persistenceNotPublished": "Ikke publiceret. Sessionsudkast præsenteres aldrig som live-skabeloner.",
+      "blockerPlatformCompany": "Platformselskab utilgængeligt — varig Core-lagring blokeret.",
+      "blockerCoreRelation": "Core-skabelonrelation mangler — varig lagring blokeret til ejer-YES.",
+      "blockerPersistenceClosed": "Skabelonlagring lukket for dette miljø.",
+      "blockerUnknownTemplate": "Skabelonnøgle ikke i Core-bibliotek — kun sessionsudkast.",
+      "blockerServiceRole": "Tjenesterolle utilgængelig — kan ikke løse platformselskab."
     },
     "newsletter": {
       "title": "Aipify-nyhedsbrev",

@@ -8611,7 +8611,31 @@
         "title": "Automatiseringsaktivitet",
         "description": "Koblede versus forberedte hendelser med ærlige evidensstatuser.",
         "cta": "Åpne kontrollsenter"
+      },
+      "language": {
+        "title": "Språksenter",
+        "description": "Aktive språk, oversettelsesgjennomgang og mottakerspråkpolicy.",
+        "cta": "Åpne språksenter"
       }
+    },
+    "hub": {
+      "navLabel": "Kommunikasjonsseksjoner",
+      "overview": "Oversikt",
+      "overviewHint": "Kunngjøringer, e-poststudio, markedsføring og support — eksisterende ruter.",
+      "inbox": "Innboks",
+      "inboxHint": "Åpner plattformsupport for ekte tråder — ikke en duplikatinnboks.",
+      "sent": "Sendt",
+      "sentHint": "Kunngjøringsutkast og utgående gjennomgang — levering er sperret.",
+      "templates": "Maler",
+      "templatesHint": "Plattform e-poststudio med ærlig lagringstatus.",
+      "campaigns": "Kampanjer",
+      "campaignsHint": "Markedsføringssenter-utkast — planlegging og sending er deaktivert.",
+      "automation": "Automatisering",
+      "automationHint": "Kontrollsenter aktivitet: koblede versus forberedte hendelser.",
+      "statistics": "Statistikk",
+      "statisticsHint": "Kontrollsenter kostnader og telemetri — ubekreftet forbruk forblir ukjent.",
+      "settings": "Innstillinger",
+      "settingsHint": "Globalt språksenter for språk og oversettelsesgjennomgang."
     }
   },
   "sellers": {
@@ -10786,7 +10810,13 @@
       "reloadDraft": "Last inn lagret utkast",
       "persistenceCore": "Lagret i Core (plattformselskap).",
       "persistenceSession": "Lagret for denne operatorøkten (Core plattformselskap utilgjengelig eller mal ikke i Core-bibliotek).",
-      "saveFailed": "Kunne ikke lagre utkast. Prøv igjen."
+      "saveFailed": "Kunne ikke lagre utkast. Prøv igjen.",
+      "persistenceNotPublished": "Ikke publisert. Øktutkast presenteres aldri som live-maler.",
+      "blockerPlatformCompany": "Plattformselskap utilgjengelig — varig Core-lagring blokkert.",
+      "blockerCoreRelation": "Core-malrelasjon mangler — varig lagring blokkert til eier-YES.",
+      "blockerPersistenceClosed": "Mallagring er stengt for dette miljøet.",
+      "blockerUnknownTemplate": "Malnøkkel ikke i Core-bibliotek — kun øktutkast.",
+      "blockerServiceRole": "Tjenesterolle utilgjengelig — kan ikke løse plattformselskap."
     },
     "newsletter": {
       "title": "Aipify-nyhetsbrev",

@@ -8882,7 +8882,31 @@
         "title": "Automatiseringsaktivitet",
         "description": "Kopplade kontra förberedda händelser med ärliga evidensstatusar.",
         "cta": "Öppna kontrollcenter"
+      },
+      "language": {
+        "title": "Språkcenter",
+        "description": "Aktiva språk, översättningsgranskning och mottagarspråkpolicy.",
+        "cta": "Öppna språkcenter"
       }
+    },
+    "hub": {
+      "navLabel": "Kommunikationssektioner",
+      "overview": "Översikt",
+      "overviewHint": "Meddelanden, e-poststudio, marknadsföring och support — befintliga rutter.",
+      "inbox": "Inkorg",
+      "inboxHint": "Öppnar plattformsupport för riktiga trådar — ingen dubblettinkorg.",
+      "sent": "Skickat",
+      "sentHint": "Meddelandeutkast och utgående granskning — leverans är spärrad.",
+      "templates": "Mallar",
+      "templatesHint": "Plattformens e-poststudio med ärlig lagringsstatus.",
+      "campaigns": "Kampanjer",
+      "campaignsHint": "Marknadsföringsutkast — schema och sändning är avstängda.",
+      "automation": "Automatisering",
+      "automationHint": "Kontrollcenter aktivitet: kopplade kontra förberedda händelser.",
+      "statistics": "Statistik",
+      "statisticsHint": "Kontrollcenter kostnader och telemetri — overifierad förbrukning förblir okänd.",
+      "settings": "Inställningar",
+      "settingsHint": "Globalt språkcenter för språk och översättningsgranskning."
     }
   },
   "sellers": {
@@ -11006,7 +11030,13 @@
       "reloadDraft": "Ladda sparat utkast",
       "persistenceCore": "Sparad i Core (plattformsföretag).",
       "persistenceSession": "Sparad för denna operatorsession (Core-plattformsföretag otillgängligt eller mall saknas i Core-bibliotek).",
-      "saveFailed": "Kunde inte spara utkast. Försök igen."
+      "saveFailed": "Kunde inte spara utkast. Försök igen.",
+      "persistenceNotPublished": "Inte publicerad. Sessionsutkast presenteras aldrig som live-mallar.",
+      "blockerPlatformCompany": "Plattformsbolag otillgängligt — beständig Core-lagring blockerad.",
+      "blockerCoreRelation": "Core-mallrelation saknas — beständig lagring blockerad till ägar-YES.",
+      "blockerPersistenceClosed": "Mallagring stängd för denna miljö.",
+      "blockerUnknownTemplate": "Mallnyckel finns inte i Core-biblioteket — endast sessionsutkast.",
+      "blockerServiceRole": "Tjänsteroll otillgänglig — kan inte lösa plattformsbolag."
     },
     "newsletter": {
       "title": "Aipify-nyhetsbrev",

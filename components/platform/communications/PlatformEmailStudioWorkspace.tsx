@@ -56,8 +56,22 @@ type Labels = {
   reloadDraft: string;
   persistenceCore: string;
   persistenceSession: string;
+  persistenceNotPublished: string;
+  blockerPlatformCompany: string;
+  blockerCoreRelation: string;
+  blockerPersistenceClosed: string;
+  blockerUnknownTemplate: string;
+  blockerServiceRole: string;
   saveFailed: string;
 };
+
+type PersistBlocker =
+  | "none"
+  | "platform_company_unavailable"
+  | "core_relation_missing"
+  | "persistence_closed"
+  | "unknown_template"
+  | "service_role_unavailable";
 
 export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
   const library = useMemo(() => listPlatformEmailStudioLibrary(), []);
@@ -66,10 +80,28 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
   const [kompisAction, setKompisAction] = useState<EmailStudioKompisAction>("improve_text");
   const [translationCount, setTranslationCount] = useState(0);
   const [persistMode, setPersistMode] = useState<"core" | "session_only" | null>(null);
+  const [persistBlocker, setPersistBlocker] = useState<PersistBlocker>("none");
   const [persistBusy, setPersistBusy] = useState(false);
   const [persistError, setPersistError] = useState<string | null>(null);
 
   const preview = session ? previewPlatformEmailStudioSession(session) : null;
+
+  function blockerLabel(blocker: PersistBlocker): string | null {
+    switch (blocker) {
+      case "platform_company_unavailable":
+        return labels.blockerPlatformCompany;
+      case "core_relation_missing":
+        return labels.blockerCoreRelation;
+      case "persistence_closed":
+        return labels.blockerPersistenceClosed;
+      case "unknown_template":
+        return labels.blockerUnknownTemplate;
+      case "service_role_unavailable":
+        return labels.blockerServiceRole;
+      default:
+        return null;
+    }
+  }
 
   async function selectTemplate(templateKey: string, locale: Locale = "en") {
     const opened = openPlatformEmailStudioSession({ templateKey, locale });
@@ -79,6 +111,7 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
     setTranslationCount(0);
     setPersistError(null);
     setPersistMode(null);
+    setPersistBlocker("none");
     try {
       const res = await fetch(
         `/api/platform/communications/email-studio?templateKey=${encodeURIComponent(templateKey)}&locale=${encodeURIComponent(locale)}`,
@@ -88,6 +121,8 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
       const json = (await res.json()) as {
         ok?: boolean;
         mode?: "core" | "session_only";
+        blocker?: PersistBlocker;
+        published?: boolean;
         draft?: PlatformEmailStudioSession["working"] | null;
       };
       if (json.ok && json.draft) {
@@ -97,8 +132,10 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
           approvalState: "draft",
         });
         setPersistMode(json.mode ?? "session_only");
+        setPersistBlocker(json.blocker ?? "none");
       } else if (json.ok && json.mode) {
         setPersistMode(json.mode);
+        setPersistBlocker(json.blocker ?? "none");
       }
     } catch {
       /* keep local session */
@@ -122,11 +159,14 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
       const json = (await res.json()) as {
         ok?: boolean;
         mode?: "core" | "session_only";
+        blocker?: PersistBlocker;
+        published?: boolean;
         draft?: PlatformEmailStudioSession["working"];
         reason?: string;
       };
       if (!res.ok || !json.ok || !json.draft) {
         setPersistError(json.reason ?? labels.saveFailed);
+        if (json.blocker) setPersistBlocker(json.blocker);
         return;
       }
       setSession({
@@ -135,6 +175,7 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
         approvalState: "draft",
       });
       setPersistMode(json.mode ?? "session_only");
+      setPersistBlocker(json.blocker ?? "none");
     } catch {
       setPersistError(labels.saveFailed);
     } finally {
@@ -288,9 +329,15 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
               </div>
 
               {persistMode ? (
-                <p className="text-xs text-slate-500">
-                  {persistMode === "core" ? labels.persistenceCore : labels.persistenceSession}
-                </p>
+                <div className="space-y-1 text-xs text-slate-500">
+                  <p>
+                    {persistMode === "core" ? labels.persistenceCore : labels.persistenceSession}
+                  </p>
+                  <p>{labels.persistenceNotPublished}</p>
+                  {blockerLabel(persistBlocker) ? (
+                    <p className="text-amber-800">{blockerLabel(persistBlocker)}</p>
+                  ) : null}
+                </div>
               ) : null}
               {persistError ? (
                 <p className="text-xs text-amber-800">{persistError}</p>

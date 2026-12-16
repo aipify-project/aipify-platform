@@ -23,6 +23,14 @@ import {
   assertOperationalOutboundDisarmed,
   buildOperationalEventWiring,
 } from "@/lib/communication/operational-event-wiring";
+import {
+  assertEventDeliveryOutboundDisarmed,
+  buildEventDeliveryMatrix,
+} from "@/lib/communication/event-delivery-matrix";
+import {
+  DOMAIN_EVENT_INTENT_BRIDGE_VERSION,
+  prepareDomainEventIntent,
+} from "@/lib/communication/domain-event-intent-bridge";
 import { SUPPORT_GUEST_REPLY_CORE_APPLIED } from "@/lib/platform-portal/support-center/guest-reply-portal";
 import { SUPPORT_EMAIL_DELIVERY_LIVE } from "@/lib/platform-portal/support-center/email-notify-contract";
 import { SUPPORT_EMAIL_TRANSPORT_ENABLED } from "@/lib/support-intake/types";
@@ -85,6 +93,13 @@ export type EnterpriseControlCenterBundle = {
   kompisFeedback: ReturnType<typeof buildKompisFeedbackOpsBundle>;
   remediation: ReturnType<typeof buildRemediationActions>;
   eventWiring: ReturnType<typeof buildOperationalEventWiring>;
+  eventDeliveryMatrix: ReturnType<typeof buildEventDeliveryMatrix>;
+  domainEventBridge: {
+    version: typeof DOMAIN_EVENT_INTENT_BRIDGE_VERSION;
+    outboundArmed: false;
+    /** Prepare-only sample — not live provider evidence. */
+    samplePrepareOk: boolean;
+  };
   secretsExposed: false;
   crossTenantDataExposed: false;
 };
@@ -93,9 +108,20 @@ export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBun
   if (!assertOperationalOutboundDisarmed()) {
     throw new Error("operational_outbound_unexpectedly_armed");
   }
+  if (!assertEventDeliveryOutboundDisarmed()) {
+    throw new Error("event_delivery_outbound_unexpectedly_armed");
+  }
   const base = buildPlatformControlCenterViewModel();
   const inventory = buildMasterEngineInventoryViewModel();
   const telemetry = buildOperationalTelemetryBundle();
+  const eventDeliveryMatrix = buildEventDeliveryMatrix();
+  const sampleBridge = prepareDomainEventIntent({
+    eventKind: DOMAIN_AUTOMATION_HANDLERS[0]?.eventKind ?? "unknown",
+    eventId: "bundle-sample-not-live",
+    recipientRef: "platform-operator",
+    channel: "platform",
+    templateVersion: "bundle-sample",
+  });
   return {
     contractVersion: MASTER_REGISTRY_CONTRACT_VERSION,
     generatedAtIso: new Date().toISOString(),
@@ -136,6 +162,12 @@ export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBun
     kompisFeedback: buildKompisFeedbackOpsBundle(),
     remediation: buildRemediationActions(telemetry.services),
     eventWiring: buildOperationalEventWiring(),
+    eventDeliveryMatrix,
+    domainEventBridge: {
+      version: DOMAIN_EVENT_INTENT_BRIDGE_VERSION,
+      outboundArmed: false,
+      samplePrepareOk: sampleBridge.ok === true && sampleBridge.outboundArmed === false,
+    },
     secretsExposed: false,
     crossTenantDataExposed: false,
   };

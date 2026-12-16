@@ -77,6 +77,12 @@ export default async function PlatformEmailStudioPage() {
           reloadDraft: t("platform.emailStudio.workspace.reloadDraft"),
           persistenceCore: t("platform.emailStudio.workspace.persistenceCore"),
           persistenceSession: t("platform.emailStudio.workspace.persistenceSession"),
+          persistenceNotPublished: t("platform.emailStudio.workspace.persistenceNotPublished"),
+          blockerPlatformCompany: t("platform.emailStudio.workspace.blockerPlatformCompany"),
+          blockerCoreRelation: t("platform.emailStudio.workspace.blockerCoreRelation"),
+          blockerPersistenceClosed: t("platform.emailStudio.workspace.blockerPersistenceClosed"),
+          blockerUnknownTemplate: t("platform.emailStudio.workspace.blockerUnknownTemplate"),
+          blockerServiceRole: t("platform.emailStudio.workspace.blockerServiceRole"),
           saveFailed: t("platform.emailStudio.workspace.saveFailed"),
         }}
       />

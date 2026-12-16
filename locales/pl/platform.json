@@ -8882,7 +8882,31 @@
         "title": "Aktywność automatyzacji",
         "description": "Podłączone kontra przygotowane zdarzenia z uczciwymi stanami dowodów.",
         "cta": "Otwórz centrum kontroli"
+      },
+      "language": {
+        "title": "Centrum językowe",
+        "description": "Aktywne locale, przegląd tłumaczeń i polityka języka odbiorcy.",
+        "cta": "Otwórz centrum językowe"
       }
+    },
+    "hub": {
+      "navLabel": "Sekcje komunikacji",
+      "overview": "Przegląd",
+      "overviewHint": "Ogłoszenia, studio e-mail, marketing i wsparcie — istniejące trasy.",
+      "inbox": "Skrzynka",
+      "inboxHint": "Otwiera wsparcie platformy dla prawdziwych wątków — bez duplikatu.",
+      "sent": "Wysłane",
+      "sentHint": "Szkice ogłoszeń i przegląd wychodzących — dostawa zablokowana.",
+      "templates": "Szablony",
+      "templatesHint": "Studio e-mail platformy z uczciwym statusem zapisu.",
+      "campaigns": "Kampanie",
+      "campaignsHint": "Szkice marketingowe — harmonogram i wysyłka pozostają wyłączone.",
+      "automation": "Automatyzacja",
+      "automationHint": "Centrum kontroli: zdarzenia podłączone kontra przygotowane.",
+      "statistics": "Statystyki",
+      "statisticsHint": "Koszty i telemetria — niepotwierdzone wydatki pozostają nieznane.",
+      "settings": "Ustawienia",
+      "settingsHint": "Globalne centrum językowe do lokalizacji i przeglądu tłumaczeń."
     }
   },
   "sellers": {
@@ -11006,7 +11030,13 @@
       "reloadDraft": "Wczytaj zapisaną wersję",
       "persistenceCore": "Zapisano w Core (firma platformy).",
       "persistenceSession": "Zapisano w sesji operatora (firma platformy Core niedostępna lub szablon poza biblioteką Core).",
-      "saveFailed": "Nie udało się zapisać wersji roboczej. Spróbuj ponownie."
+      "saveFailed": "Nie udało się zapisać wersji roboczej. Spróbuj ponownie.",
+      "persistenceNotPublished": "Nieopublikowane. Szkice sesji nigdy nie są prezentowane jako żywe szablony.",
+      "blockerPlatformCompany": "Kontekst firmy platformy niedostępny — trwały zapis Core zablokowany.",
+      "blockerCoreRelation": "Brak relacji szablonów Core — trwały zapis zablokowany do YES właściciela.",
+      "blockerPersistenceClosed": "Trwałość szablonów zamknięta dla tego środowiska.",
+      "blockerUnknownTemplate": "Klucz szablonu poza biblioteką Core — tylko szkic sesji.",
+      "blockerServiceRole": "Rola usługi niedostępna — nie można rozwiązać firmy platformy."
     },
     "newsletter": {
       "title": "Newsletter Aipify",

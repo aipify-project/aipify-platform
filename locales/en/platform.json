@@ -8879,7 +8879,31 @@
         "title": "Automation activity",
         "description": "Wired versus prepared operational events with honest evidence states.",
         "cta": "Open Control Center"
+      },
+      "language": {
+        "title": "Language Center",
+        "description": "Active locales, translation review and recipient language policy.",
+        "cta": "Open Language Center"
       }
+    },
+    "hub": {
+      "navLabel": "Communications sections",
+      "overview": "Overview",
+      "overviewHint": "Announcements, Email Studio, Marketing and Support links — existing routes only.",
+      "inbox": "Inbox",
+      "inboxHint": "Opens Platform Support for real threads — not a duplicate inbox.",
+      "sent": "Sent",
+      "sentHint": "Announcement drafts and outbound review — delivery stays gated.",
+      "templates": "Templates",
+      "templatesHint": "Platform Email Studio workspace with honest persistence status.",
+      "campaigns": "Campaigns",
+      "campaignsHint": "Marketing Center drafts — schedule and send remain disarmed.",
+      "automation": "Automation",
+      "automationHint": "Control Center activity: wired versus prepared events.",
+      "statistics": "Statistics",
+      "statisticsHint": "Control Center costs and telemetry — unverified spend stays unknown.",
+      "settings": "Settings",
+      "settingsHint": "Global Language Center for locales and translation review."
     }
   },
   "sellers": {
@@ -11009,7 +11033,13 @@
       "reloadDraft": "Reload saved draft",
       "persistenceCore": "Saved in Core (platform company).",
       "persistenceSession": "Saved for this operator session (Core platform company unavailable or template not in Core library).",
-      "saveFailed": "Could not save draft. Try again."
+      "saveFailed": "Could not save draft. Try again.",
+      "persistenceNotPublished": "Not published. Session drafts are never presented as live templates.",
+      "blockerPlatformCompany": "Platform company context unavailable — durable Core save blocked.",
+      "blockerCoreRelation": "Core template storage relation missing — durable save blocked until owner YES.",
+      "blockerPersistenceClosed": "Template persistence closed for this environment.",
+      "blockerUnknownTemplate": "Template key not in Core library — session draft only.",
+      "blockerServiceRole": "Service role unavailable — cannot resolve platform company."
     },
     "newsletter": {
       "title": "Aipify newsletter",

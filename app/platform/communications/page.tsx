@@ -1,19 +1,30 @@
 import Link from "next/link";
-import { Activity, Headphones, Megaphone, Mail, Newspaper } from "lucide-react";
+import { Activity, Headphones, Megaphone, Mail, Newspaper, Settings2 } from "lucide-react";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import {
+  COMMUNICATIONS_HUB_LINKS,
+  parseCommunicationsHubTab,
+  type CommunicationsHubTab,
+} from "@/lib/platform/communications-hub";
 
 /**
- * Communications landing — announcements, Email Studio, newsletter drafts.
- * Not a support ticket inbox (that remains under Customers → Support).
+ * Communications hub — Overview + compact tabs linking existing Support /
+ * Email Studio / Control Center / Language Center. Not a duplicate sidebar.
  */
-export default async function PlatformCommunicationsPage() {
+export default async function PlatformCommunicationsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ tab?: string }>;
+}) {
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["platform"]);
   const t = createTranslator(dict);
+  const params = searchParams ? await searchParams : {};
+  const activeTab = parseCommunicationsHubTab(params.tab);
 
   const cards = [
     {
@@ -65,6 +76,13 @@ export default async function PlatformCommunicationsPage() {
       cta: t("platform.communications.cards.controlCenter.cta"),
       icon: Activity,
     },
+    {
+      href: "/platform/language-center",
+      title: t("platform.communications.cards.language.title"),
+      description: t("platform.communications.cards.language.description"),
+      cta: t("platform.communications.cards.language.cta"),
+      icon: Settings2,
+    },
   ] as const;
 
   return (
@@ -78,6 +96,37 @@ export default async function PlatformCommunicationsPage() {
           {t("platform.communications.notSupportInbox")}
         </p>
       </div>
+
+      <nav
+        className="mt-6 flex flex-wrap gap-2"
+        aria-label={t("platform.communications.hub.navLabel")}
+      >
+        {COMMUNICATIONS_HUB_LINKS.map((link) => {
+          const selected = activeTab === link.tab;
+          const href =
+            link.tab === "overview"
+              ? "/platform/communications?tab=overview"
+              : link.href;
+          return (
+            <Link
+              key={link.tab}
+              href={href}
+              className={`inline-flex h-11 items-center rounded-lg border px-3 text-sm font-medium transition ${
+                selected
+                  ? "border-green-600 bg-white text-green-800 ring-2 ring-green-600/30"
+                  : "border-slate-200 bg-white text-slate-800 hover:border-[#7C3AED]/40"
+              }`}
+              aria-current={selected ? "page" : undefined}
+            >
+              {t(link.labelKey)}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <p className="mt-3 text-sm text-slate-600">
+        {hubHint(t, activeTab)}
+      </p>
 
       <div className={`${PlatformLayoutClasses.navCardGrid} mt-8`}>
         {cards.map((card) => {
@@ -102,4 +151,12 @@ export default async function PlatformCommunicationsPage() {
       </div>
     </PlatformPageFrame>
   );
+}
+
+function hubHint(
+  t: (key: string) => string,
+  tab: CommunicationsHubTab,
+): string {
+  const link = COMMUNICATIONS_HUB_LINKS.find((row) => row.tab === tab);
+  return link ? t(link.descriptionKey) : t("platform.communications.hub.overviewHint");
 }
