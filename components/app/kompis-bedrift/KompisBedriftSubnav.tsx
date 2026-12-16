@@ -9,7 +9,7 @@ import {
   LayoutDashboard,
   Link2,
   MessagesSquare,
-  Packages,
+  Package,
   Settings,
   Users,
   type LucideIcon,
@@ -40,7 +40,7 @@ const ITEMS: Array<{
   { key: "knowledge", href: FOUNDATION_NAV_BINDINGS.kompisBedriftFaq, icon: BookOpen },
   { key: "communications", href: FOUNDATION_NAV_BINDINGS.kompisBedriftComms, icon: MessagesSquare },
   { key: "meetings", href: FOUNDATION_NAV_BINDINGS.kompisBedriftMeetings, icon: Calendar },
-  { key: "modules", href: FOUNDATION_NAV_BINDINGS.kompisBedriftModules, icon: Packages },
+  { key: "modules", href: FOUNDATION_NAV_BINDINGS.kompisBedriftModules, icon: Package },
   { key: "connection", href: FOUNDATION_NAV_BINDINGS.kompisBedriftConnection, icon: Link2 },
   { key: "settings", href: FOUNDATION_NAV_BINDINGS.kompisBedriftSettings, icon: Settings },
 ];

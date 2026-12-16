@@ -9,8 +9,8 @@ export type PlatformKompisPageContext = {
   surface: "platform" | "app" | "partners" | "sales_partner" | "public" | "unknown";
   /** Localized title is resolved in the UI layer — never send full DOM. */
   titleKey: string | null;
-  /** Active product context when path belongs to a product hub. */
-  productId: "kompisWeb" | "kompisBedrift" | null;
+  /** Active product context when path belongs to a product hub. Optional for fixture compatibility. */
+  productId?: "kompisWeb" | "kompisBedrift" | null;
 };
 
 function normalizePath(pathname: string): string {
@@ -122,6 +122,6 @@ export function toSafePageContextPayload(context: PlatformKompisPageContext) {
     page_id: context.pageId,
     module_id: context.moduleId,
     surface: context.surface,
-    product_id: context.productId,
+    product_id: context.productId ?? null,
   };
 }

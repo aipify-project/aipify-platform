@@ -103,6 +103,8 @@ assert.match(dash, /storageUnavailable/);
 const subnav = read("components/app/kompis-bedrift/KompisBedriftSubnav.tsx");
 assert.match(subnav, /LayoutDashboard/);
 assert.match(subnav, /Users/);
+assert.match(subnav, /\bPackage\b/);
+assert.doesNotMatch(subnav, /\bPackages\b/);
 assert.match(subnav, /lucide-react/);
 
 const shell = read("components/platform/platform-kompis/PlatformKompisAssistantShell.tsx");
