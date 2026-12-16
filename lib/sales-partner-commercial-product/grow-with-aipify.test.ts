@@ -44,7 +44,10 @@ const baseAccess = (over: Partial<KompisProductAccessRead> = {}): KompisProductA
     capacityMax: 10,
   });
   assert.ok(!model.recommendations.some((r) => r.id === "capacity_upgrade"));
-  assert.ok(model.recommendations.some((r) => r.id === "kompis_web_capacity"));
+  const webOwned = model.recommendations.find((r) => r.id === "kompis_web_open");
+  assert.ok(webOwned);
+  assert.equal(webOwned?.action, "open");
+  assert.ok(model.recommendations.some((r) => r.id === "kompis_bedrift_open" && r.action === "open"));
   assert.ok(!model.recommendations.some((r) => r.action === "upgrade" && r.id === "kompis_web"));
 }
 

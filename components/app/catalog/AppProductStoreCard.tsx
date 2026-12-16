@@ -116,10 +116,20 @@ export function AppProductStoreCard({
               <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
               {labels.selectPlan}
             </Link>
+          ) : product.state === "coming_later" ? (
+            <Link href={pricingHref} className={primaryClass}>
+              <AipifyIcon icon={AIPIFY_APP_ICONS["action.info"]} size={16} />
+              {labels.seePricesAndInfo}
+            </Link>
           ) : product.id === "design_pack" && product.state === "not_licensed" ? (
             <Link href={detailsHref} className={primaryClass}>
               <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.design_pack"]} size={16} />
               {labels.seeDesignPack}
+            </Link>
+          ) : product.state === "not_licensed" && product.prices.length > 0 ? (
+            <Link href={pricingHref} className={primaryClass}>
+              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
+              {labels.pricingHeading}
             </Link>
           ) : product.state === "not_licensed" ? (
             <p className="text-sm text-[var(--app-text-muted)]">{labels.purchaseClosed}</p>

@@ -234,7 +234,11 @@ export function SalesPartnerSellerSalesProductsPanel({
                 >
                   <td className="px-3 py-3">
                     <Link
-                      href={`/app/sales-partner/products`}
+                      href={
+                        row.productId.includes("::")
+                          ? `/app/explore?product=${encodeURIComponent(row.productId.split("::")[0] ?? "")}`
+                          : "/app/explore"
+                      }
                       className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
                     >
                       {row.name}

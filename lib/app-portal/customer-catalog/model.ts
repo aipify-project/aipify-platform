@@ -11,12 +11,40 @@ import {
   storeCategoryLabelKey,
 } from "@/lib/app-portal/customer-catalog/categories";
 import { APP_STORE_KNOWN_PRODUCT_HEROES } from "@/lib/app-portal/customer-catalog/brand-assets";
+import {
+  catalogPricesFromSealedFamily,
+  commerceFamilyForCatalogId,
+  sealedFamilyDisplayState,
+} from "@/lib/app-portal/customer-catalog/sealed-family-display";
+import type { CommerceProductFamily } from "@/lib/app-commerce/commerce-product-activation-policy";
+import { getCommerceActivationRow } from "@/lib/app-commerce/commerce-product-activation-policy";
+import type {
+  CatalogDisplayPlan,
+  CatalogInterval,
+  CatalogPlanPrice,
+  CatalogPrice,
+  CatalogProduct,
+  CatalogProductState,
+} from "@/lib/app-portal/customer-catalog/catalog-types";
+import { buildSealedAddonCatalogProducts } from "@/lib/app-portal/customer-catalog/sealed-addon-catalog";
+
+export type {
+  CatalogDisplayPlan,
+  CatalogFamilyTitleKey,
+  CatalogInterval,
+  CatalogPlanPrice,
+  CatalogPrice,
+  CatalogProduct,
+  CatalogProductState,
+  CatalogTaxSemantics,
+} from "@/lib/app-portal/customer-catalog/catalog-types";
 
 /**
  * Customer storefront read model.
- * Prices and purchase actions come only from a published Platform payload.
+ * Purchase offerIds come only from published Platform/billing payload.
+ * Display prices may also come from sealed LIVE owner manifests (no offerId).
  * Family cards for web/bedrift reflect live entitlement reads — technical keys unchanged.
- * Missing prices stay unpublished. Checkout stays closed unless the commerce gate is on.
+ * Checkout stays closed unless the commerce gate is on and an offerId exists.
  */
 
 export const CUSTOMER_CATALOG_ROUTE = "/app/explore";
@@ -35,72 +63,9 @@ const FAMILY_IDS = {
     "sales_partner_commercial",
   ],
   design_pack: ["design_pack", "design-pack", "aipify_design_pack"],
+  aipify_booking: ["aipify_booking", "booking"],
+  aipify_rental: ["aipify_rental", "rental"],
 } as const;
-
-export type CatalogInterval = "month" | "year" | "one_time";
-
-export type CatalogProductState =
-  | "active"
-  | "not_licensed"
-  | "unknown"
-  | "coming_later";
-
-export type CatalogPrice = {
-  amount: number;
-  currency: string;
-  interval: CatalogInterval;
-  /** Server-published offer id for commerce checkout. Never a raw Stripe price. */
-  offerId?: string;
-  variantKey?: string;
-  tax?: CatalogPlanPrice["tax"];
-};
-
-export type CatalogPlanPrice = {
-  amount: number;
-  currency: string;
-  interval: CatalogInterval;
-  tax: "unknown" | "inclusive" | "exclusive";
-};
-
-export type CatalogDisplayPlan = {
-  id: string;
-  label: string;
-  quota: string | null;
-  quotaKind: "lifetime_total" | "monthly_renewing" | "annual_pool" | "unit_count" | "none";
-  annualRenewsQuotaMonthly: boolean;
-  prices: CatalogPlanPrice[];
-};
-
-export type CatalogProduct = {
-  id: string;
-  categoryId: string;
-  /** Locale title key. Null when the title comes from Platform text. */
-  titleKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | "designPack" | null;
-  title: string | null;
-  descriptionKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | "designPack" | null;
-  description: string | null;
-  imagePath: string | null;
-  iconId?: string | null;
-  approvedMedia?: { src: string; alt: string };
-  plans?: CatalogDisplayPlan[];
-  currentPlanId?: string | null;
-  capacity?: { used: number; total: number };
-  state: CatalogProductState;
-  /** True when authoritative workspace license is Lifetime for this product family. */
-  lifetime: boolean;
-  /** Published prices only. Empty means the price is not published. */
-  prices: CatalogPrice[];
-  features: string[];
-  /** Core-declared product keys this add-on depends on. Empty when undeclared. */
-  dependsOnProductKeys: string[];
-  /** Product workspace. Null when the product is not an active entitlement. */
-  openHref: string | null;
-  /**
-   * Purchase CTA for catalog-scoped commerce checkout.
-   * Remains false in Production; TEST requires AIPIFY_APP_COMMERCE_TEST_CHECKOUT=1.
-   */
-  checkoutEnabled: boolean;
-};
 
 export type CatalogCategory = {
   id: string;
@@ -280,11 +245,57 @@ function salesPartnerState(access: KompisProductAccessRead): CatalogProductState
 
 function designPackState(input: CustomerCatalogInput): CatalogProductState {
   const installs = input.designPackEntitledInstallIds;
-  if (installs === null || installs === undefined) return "unknown";
-  if (installs.length > 0) return "active";
-  // Known empty — not licensed yet (still requires active Web for purchase).
-  if (input.access.webKind === "no_module") return "not_licensed";
-  return "not_licensed";
+  if (installs && installs.length > 0) return "active";
+  // Prefer actionable states over “status unavailable” when entitlement read is empty/unknown.
+  return sealedFamilyDisplayState("design_pack", "not_licensed");
+}
+
+/** Fill empty card prices from sealed LIVE manifests — never invent; never add offerId. */
+function withSealedDisplayPrices(
+  product: CatalogProduct,
+  family: CommerceProductFamily,
+): CatalogProduct {
+  if (product.prices.length > 0) return product;
+  const prices = catalogPricesFromSealedFamily(family);
+  if (prices.length === 0) return product;
+  return { ...product, prices };
+}
+
+function isKnownFamilyProductId(id: string): boolean {
+  return (
+    matchesFamily(id, "website_kompis") ||
+    matchesFamily(id, "kompis_bedrift") ||
+    matchesFamily(id, "sales_partner") ||
+    matchesFamily(id, "design_pack") ||
+    matchesFamily(id, "aipify_booking") ||
+    matchesFamily(id, "aipify_rental")
+  );
+}
+
+function sealedInfoFamilyCard(
+  family: "aipify_booking" | "aipify_rental",
+): CatalogProduct {
+  const activation = getCommerceActivationRow(family);
+  const titleKey = family === "aipify_booking" ? "aipifyBooking" : "aipifyRental";
+  return {
+    id: family,
+    categoryId: resolveStoreCategoryId({
+      productKey: family,
+      category: "booking_rental",
+    }),
+    titleKey,
+    title: null,
+    descriptionKey: titleKey,
+    description: null,
+    imagePath: Object.hasOwn(KNOWN_IMAGES, family) ? KNOWN_IMAGES[family] : null,
+    state: activation.mayOpenPurchase ? "not_licensed" : "coming_later",
+    lifetime: false,
+    prices: catalogPricesFromSealedFamily(family),
+    features: [],
+    dependsOnProductKeys: [],
+    openHref: null,
+    checkoutEnabled: false,
+  };
 }
 
 function mergeOffer(
@@ -326,12 +337,7 @@ function dynamicProduct(
 ): CatalogProduct | null {
   const id = rowId(row);
   if (!id) return null;
-  if (
-    matchesFamily(id, "website_kompis") ||
-    matchesFamily(id, "kompis_bedrift") ||
-    matchesFamily(id, "sales_partner") ||
-    matchesFamily(id, "design_pack")
-  ) {
+  if (isKnownFamilyProductId(id)) {
     return null;
   }
   const title = humanText(row.name ?? row.title);
@@ -513,22 +519,57 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
         checkoutEnabled: false,
         openHref: FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio,
       };
-    } else if (designPackStateValue === "unknown") {
-      designPack = { ...designPack, state: "unknown", checkoutEnabled: false };
     } else {
-      designPack = { ...designPack, state: "not_licensed", checkoutEnabled: false };
+      designPack = {
+        ...designPack,
+        state: designPackStateValue,
+        checkoutEnabled: false,
+      };
     }
   }
+
+  web = withSealedDisplayPrices(web, "kompis_web");
+  bedrift = withSealedDisplayPrices(bedrift, "kompis_bedrift");
+  if (bedrift.state === "not_licensed" || bedrift.state === "unknown") {
+    bedrift = {
+      ...bedrift,
+      state: sealedFamilyDisplayState("kompis_bedrift", bedrift.state),
+    };
+  }
+  salesPartner = withSealedDisplayPrices(salesPartner, "sales_partner");
+  designPack = withSealedDisplayPrices(designPack, "design_pack");
 
   const dynamic = offers
     .map((row) => dynamicProduct(row, commerceCheckoutEnabled))
     .filter((product): product is CatalogProduct => Boolean(product))
-    .filter(
-      (product) =>
-        !matchesFamily(product.id, "sales_partner") && !matchesFamily(product.id, "design_pack"),
-    );
+    .filter((product) => !isKnownFamilyProductId(product.id))
+    .map((product) => {
+      const family = commerceFamilyForCatalogId(product.id);
+      return family ? withSealedDisplayPrices(product, family) : product;
+    });
 
-  const products = [web, bedrift, salesPartner, designPack, ...dynamic];
+  const coreIds = new Set<string>([
+    web.id,
+    bedrift.id,
+    salesPartner.id,
+    designPack.id,
+    ...dynamic.map((p) => p.id),
+  ]);
+  const addonSealed = buildSealedAddonCatalogProducts(coreIds);
+  const products: CatalogProduct[] = [
+    web,
+    bedrift,
+    salesPartner,
+    designPack,
+    ...dynamic,
+    ...addonSealed,
+  ];
+
+  for (const family of ["aipify_booking", "aipify_rental"] as const) {
+    if (!getCommerceActivationRow(family).presentInCatalog) continue;
+    if (products.some((p) => matchesFamily(p.id, family) || p.id === family)) continue;
+    products.push(sealedInfoFamilyCard(family));
+  }
   const categoryIds = sortStoreCategoryIds(["all", "mine", ...products.map((product) => product.categoryId)]);
   const categories: CatalogCategory[] = categoryIds.map((id) => {
     const sample = products.find((product) => product.categoryId === id);

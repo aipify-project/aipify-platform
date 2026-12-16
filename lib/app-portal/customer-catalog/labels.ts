@@ -24,6 +24,7 @@ export type CustomerCatalogLabels = {
   all: string;
   kompis: string;
   salesGrowth: string;
+  bookingRental: string;
   voice: string;
   addons: string;
   otherCategory: string;
@@ -41,10 +42,32 @@ export type CustomerCatalogLabels = {
   designPackTitle: string;
   designPackDescription: string;
   designPackBenefits: string[];
+  aipifyBookingTitle: string;
+  aipifyBookingDescription: string;
+  aipifyBookingBenefits: string[];
+  aipifyRentalTitle: string;
+  aipifyRentalDescription: string;
+  aipifyRentalBenefits: string[];
+  aipifyStorageTitle: string;
+  aipifyStorageDescription: string;
+  aipifyStorageBenefits: string[];
+  faqSpacePackTitle: string;
+  faqSpacePackDescription: string;
+  faqSpacePackBenefits: string[];
+  productSpacePackTitle: string;
+  productSpacePackDescription: string;
+  productSpacePackBenefits: string[];
+  extraDomainTitle: string;
+  extraDomainDescription: string;
+  extraDomainBenefits: string[];
+  extraEmployeeTitle: string;
+  extraEmployeeDescription: string;
+  extraEmployeeBenefits: string[];
   oneTime: string;
   perWebsite: string;
   productInfo: string;
   seeDesignPack: string;
+  seePricesAndInfo: string;
   stateActive: string;
   stateLifetime: string;
   stateNotLicensed: string;
@@ -114,6 +137,7 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     all: pick("all"),
     kompis: pick("kompis"),
     salesGrowth: pick("salesGrowth"),
+    bookingRental: pick("bookingRental"),
     voice: pick("voice"),
     addons: pick("addons"),
     otherCategory: pick("otherCategory"),
@@ -146,10 +170,60 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
       pick("designPackBenefit2"),
       pick("designPackBenefit3"),
     ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyBookingTitle: pick("aipifyBookingTitle"),
+    aipifyBookingDescription: pick("aipifyBookingDescription"),
+    aipifyBookingBenefits: [
+      pick("aipifyBookingBenefit1"),
+      pick("aipifyBookingBenefit2"),
+      pick("aipifyBookingBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyRentalTitle: pick("aipifyRentalTitle"),
+    aipifyRentalDescription: pick("aipifyRentalDescription"),
+    aipifyRentalBenefits: [
+      pick("aipifyRentalBenefit1"),
+      pick("aipifyRentalBenefit2"),
+      pick("aipifyRentalBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyStorageTitle: pick("aipifyStorageTitle"),
+    aipifyStorageDescription: pick("aipifyStorageDescription"),
+    aipifyStorageBenefits: [
+      pick("aipifyStorageBenefit1"),
+      pick("aipifyStorageBenefit2"),
+      pick("aipifyStorageBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    faqSpacePackTitle: pick("faqSpacePackTitle"),
+    faqSpacePackDescription: pick("faqSpacePackDescription"),
+    faqSpacePackBenefits: [
+      pick("faqSpacePackBenefit1"),
+      pick("faqSpacePackBenefit2"),
+      pick("faqSpacePackBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    productSpacePackTitle: pick("productSpacePackTitle"),
+    productSpacePackDescription: pick("productSpacePackDescription"),
+    productSpacePackBenefits: [
+      pick("productSpacePackBenefit1"),
+      pick("productSpacePackBenefit2"),
+      pick("productSpacePackBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    extraDomainTitle: pick("extraDomainTitle"),
+    extraDomainDescription: pick("extraDomainDescription"),
+    extraDomainBenefits: [
+      pick("extraDomainBenefit1"),
+      pick("extraDomainBenefit2"),
+      pick("extraDomainBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    extraEmployeeTitle: pick("extraEmployeeTitle"),
+    extraEmployeeDescription: pick("extraEmployeeDescription"),
+    extraEmployeeBenefits: [
+      pick("extraEmployeeBenefit1"),
+      pick("extraEmployeeBenefit2"),
+      pick("extraEmployeeBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
     oneTime: pick("oneTime"),
     perWebsite: pick("perWebsite"),
     productInfo: pick("productInfo"),
     seeDesignPack: pick("seeDesignPack"),
+    seePricesAndInfo: pick("seePricesAndInfo"),
     stateActive: pick("stateActive"),
     stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),

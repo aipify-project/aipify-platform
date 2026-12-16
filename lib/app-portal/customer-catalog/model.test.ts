@@ -66,13 +66,17 @@ const catalog = buildCustomerCatalog({
 });
 
 assert.equal(catalog.products.find((product) => product.id === "website_kompis")?.state, "active");
-assert.equal(catalog.products.find((product) => product.id === "website_kompis")?.prices.length, 0);
+// Sealed LIVE manifest fills display prices when Platform offers omit them (no offerId).
+assert.ok((catalog.products.find((product) => product.id === "website_kompis")?.prices.length ?? 0) > 0);
 assert.equal(catalog.products.find((product) => product.id === "kompis_bedrift")?.openHref, null);
 const designPack = catalog.products.find((product) => product.id === "design_pack");
 assert.equal(designPack?.titleKey, "designPack");
-assert.equal(designPack?.state, "unknown");
+assert.equal(designPack?.state, "coming_later");
 assert.equal(designPack?.checkoutEnabled, false);
+assert.ok((designPack?.prices.length ?? 0) > 0);
 assert.deepEqual(designPack?.dependsOnProductKeys, ["kompis_web"]);
+assert.ok(catalog.products.some((product) => product.id === "aipify_booking"));
+assert.ok(catalog.products.some((product) => product.id === "aipify_rental"));
 assert.equal(catalog.products.some((product) => product.id === "professional"), false);
 assert.equal(catalog.products.some((product) => product.title === "Voice to Invoice"), true);
 const voice = catalog.products.find((product) => product.id === "aipify_voice");
@@ -146,7 +150,9 @@ const unknown = buildCustomerCatalog({
   billingUnavailable: true,
 });
 assert.equal(unknown.billingUnavailable, true);
-assert.equal(unknown.products.every((product) => product.prices.length === 0), true);
+// Sealed display prices remain available even when billing payload is unavailable.
+assert.ok(unknown.products.some((product) => product.prices.length > 0));
+assert.ok(unknown.products.every((product) => product.checkoutEnabled === false));
 assert.equal(unknown.categories.some((category) => category.id === "voice"), false);
 assert.equal(unknown.products.find((product) => product.id === "website_kompis")?.openHref, null);
 
