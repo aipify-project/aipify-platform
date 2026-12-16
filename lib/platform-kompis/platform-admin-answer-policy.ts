@@ -475,9 +475,14 @@ export function looksLikeAppPortalGuidance(answer: string): boolean {
   if (!text) return false;
   return (
     /\bOpen Billing\b|\bOpen Subscription\b|\{planLabel\}|\{planKey\}/i.test(text) ||
-    /\bAPP portal\b|\bcustomer APP\b|\b\/app\/(billing|subscription|license)\b/i.test(text) ||
+    /\bAPP portal\b|\bAPP-portalen\b|\bcustomer APP\b|\b\/app\/(billing|subscription|license)\b/i.test(
+      text,
+    ) ||
     /\bAipify Companion from the Intelligence section\b/i.test(text) ||
-    /\bin your (customer )?APP\b/i.test(text)
+    /\bin your (customer )?APP\b/i.test(text) ||
+    /\bBusiness Packs\b/i.test(text) ||
+    /\bi APP-portalen\b|\bi kundens APP\b|\bi din APP\b/i.test(text) ||
+    /\bteamstyring, fakturering, sikkerhet og integrasjoner\b/i.test(text)
   );
 }
 
