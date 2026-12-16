@@ -15,11 +15,12 @@ insert into public.knowledge_evolution_audit_logs (
 )
 select
   b.id,
-  'classification_heal_v1_rollback',
+  'article_updated',
   'Restored prior audience_classification_status from P0 heal backup.',
   jsonb_build_object(
     'restored_status', b.audience_classification_status,
-    'pack', 'YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1'
+    'pack', 'YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1',
+    'heal', 'classification_heal_v1_rollback'
   ),
   now()
 from public._aipify_kc_classification_heal_v1_backup b;

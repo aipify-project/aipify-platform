@@ -94,4 +94,23 @@ const readAppPage = (rel: string) =>
   assert.match(layout, /CSP \/ Growth/);
 }
 
+{
+  const shell = readFileSync(
+    join(root, "lib/sales-partner-app-migration/csp-app-shell.tsx"),
+    "utf8",
+  );
+  assert.match(shell, /CspPortalSessionProvider/);
+  assert.equal(
+    /import\s*\{[^}]*PartnersPortalShell/.test(shell) ||
+      /<PartnersPortalShell[\s>]/.test(shell),
+    false,
+    "CSP APP shell must not nest PartnersPortalShell (panel-in-panel)",
+  );
+  assert.equal(
+    /PlatformKompisAssistantMount/.test(shell),
+    false,
+    "CSP APP shell must not remount Kompis — APP layout already mounts it",
+  );
+}
+
 console.log("csp-app-parity.test.ts: ok");

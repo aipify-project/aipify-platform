@@ -45,11 +45,12 @@ insert into public.knowledge_evolution_audit_logs (
 )
 select
   b.id,
-  'kompis_purpose_grant_v1',
+  'article_updated',
   'Added kompis_retrieval visibility purpose alongside existing faq_display.',
   jsonb_build_object(
     'prior_purposes', to_jsonb(b.visibility_purposes),
-    'pack', 'YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1'
+    'pack', 'YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1',
+    'heal', 'kompis_purpose_grant_v1'
   ),
   now()
 from public._aipify_kc_kompis_purpose_grant_v1_backup b;
