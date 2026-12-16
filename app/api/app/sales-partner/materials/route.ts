@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
+import {
+  buildCspPublicLinkPath,
+  callCspRpc,
+  failClosedJson,
+  isCspLinkCode,
+} from "@/lib/certified-sales-partner";
+import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { createClient } from "@/lib/supabase/server";
 import { MERCHANT_MATERIALS_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/merchant-materials-gate";
 
@@ -113,12 +119,27 @@ export async function GET(request: Request) {
       }
     }
 
+    // Core-issued personal sales link only — never invent referral codes.
+    let personalSalesLink: string | null = null;
+    const overview = await callCspRpc(supabase, "csp_get_partner_overview");
+    if (overview.ready) {
+      const view = parseCspPortalView(overview.data);
+      const active = view.links.find((l) => l.active && isCspLinkCode(l.code));
+      if (active?.code) {
+        personalSalesLink = buildCspPublicLinkPath({
+          code: active.code,
+          productKey: productKey && productKey.trim() ? productKey.trim() : "kompis_web",
+          channel: active.channel || "referral_link",
+        });
+      }
+    }
+
     return NextResponse.json(
       {
         ...payload,
         found: true,
         favorite_ids: favoriteIds,
-        personal_sales_link: null,
+        personal_sales_link: personalSalesLink,
         access_source: access.source,
         program_id: access.programId,
         writes_activated: false,
