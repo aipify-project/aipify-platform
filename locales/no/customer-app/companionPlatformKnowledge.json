@@ -1423,8 +1423,8 @@
           "explanation": "Flere capabilities kan matche dette spørsmålet. Presiser medlemmer, modereringskø, rapporter eller et annet område."
         },
         "intent_unresolved": {
-          "lead": "Jeg klarte ikke å knytte dette spørsmålet til en registrert capability ennå.",
-          "explanation": "Prøv å navngi området du vil sjekke — for eksempel medlemmer, modereringskø eller rapporter."
+          "lead": "Jeg trenger litt mer kontekst for å hjelpe deg med det.",
+          "explanation": "Fortell meg hva du vil sjekke eller endre på denne siden, så henter jeg det fra informasjonen jeg har lov til å bruke."
         }
       }
     },

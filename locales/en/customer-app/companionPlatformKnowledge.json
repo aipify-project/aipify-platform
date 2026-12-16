@@ -1506,8 +1506,8 @@
           "explanation": "Several capabilities could match this question. Please specify members, moderation, reports, or another area."
         },
         "intent_unresolved": {
-          "lead": "I could not map this question to a registered capability yet.",
-          "explanation": "Try naming the area you want to check — for example members, moderation queue, or reports."
+          "lead": "I need a bit more context to help with that.",
+          "explanation": "Tell me what you want to check or change on this page, and I will look it up in the information I am allowed to use."
         }
       }
     },

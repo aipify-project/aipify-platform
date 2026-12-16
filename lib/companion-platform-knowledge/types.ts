@@ -257,6 +257,13 @@ export type CustomerSubscriptionContext = {
   renewalDate?: string;
 };
 
+/** Optional Core-backed facts for model synthesis — never a final canned reply. */
+export type PlatformAuthorizedEvidence = {
+  facts: string[];
+  sourceId: string;
+  sourceLabel: string;
+};
+
 export type PlatformSearchOptions = {
   t: Translator;
   locale: string;
@@ -272,6 +279,11 @@ export type PlatformSearchOptions = {
   companionSurface?: boolean;
   /** Active conversation — used for deduplicated playful bell events. */
   conversationId?: string | null;
+  /**
+   * Authorized Core evidence (catalog, entitlements, route facts).
+   * Injected into grounded model context — must not replace orchestration.
+   */
+  authorizedEvidence?: PlatformAuthorizedEvidence | null;
 };
 
 export type PlatformSearchResult = {

@@ -1209,8 +1209,8 @@
           "explanation": "Varias capabilities pueden coincidir con esta pregunta. Precise miembros, cola de moderación, informes u otra área."
         },
         "intent_unresolved": {
-          "lead": "Aún no pude vincular esta pregunta a una capability registrada.",
-          "explanation": "Intente nombrar el área que desea comprobar — por ejemplo miembros, cola de moderación o informes."
+          "lead": "Necesito un poco más de contexto para ayudarte con eso.",
+          "explanation": "Dime qué quieres revisar o cambiar en esta página y lo buscaré en la información que puedo usar."
         }
       }
     },
