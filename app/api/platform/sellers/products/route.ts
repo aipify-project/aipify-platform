@@ -22,7 +22,7 @@ export async function GET() {
       return NextResponse.json(closed.body, { status: closed.status });
     }
 
-    const root =
+    const root: Record<string, unknown> =
       result.data && typeof result.data === "object" && !Array.isArray(result.data)
         ? { ...(result.data as Record<string, unknown>) }
         : { found: true };
@@ -44,15 +44,14 @@ export async function GET() {
     }
 
     // Authoritative variant price + commission ranges for Product Center register.
-    const productKeys = Array.isArray(root.products)
-      ? root.products
-          .map((row) => {
-            if (!row || typeof row !== "object") return null;
-            const key = (row as Record<string, unknown>).product_key;
-            return typeof key === "string" ? key : null;
-          })
-          .filter((key): key is string => Boolean(key))
-      : [];
+    const overviewProducts = Array.isArray(root.products) ? root.products : [];
+    const productKeys = overviewProducts
+      .map((row: unknown) => {
+        if (!row || typeof row !== "object") return null;
+        const key = (row as Record<string, unknown>).product_key;
+        return typeof key === "string" ? key : null;
+      })
+      .filter((key: string | null): key is string => Boolean(key));
     if (productKeys.length > 0) {
       const variants = await loadAuthoritativeVariantsForProducts(supabase, productKeys);
       if (variants.ok) {
