@@ -6,16 +6,16 @@ const productIcons = {
   kompisBedrift: "product.kompis_business",
   salesPartner: "product.sales_partner",
   designPack: "product.design_pack",
-  aipifyBooking: "product.generic",
-  aipifyRental: "product.generic",
-  aipifyStorage: "product.generic",
-  faqSpacePack: "product.generic",
-  productSpacePack: "product.generic",
-  extraDomain: "product.generic",
-  extraEmployee: "product.generic",
+  aipifyBooking: "product.booking",
+  aipifyRental: "product.rental",
+  aipifyStorage: "product.storage",
+  faqSpacePack: "product.faq_space",
+  productSpacePack: "product.product_space",
+  extraDomain: "product.extra_domain",
+  extraEmployee: "product.extra_employee",
 } satisfies Record<NonNullable<CatalogProduct["titleKey"]>, AipifyProductIconId>;
 
-/** Known cards are identified by the catalog. New products can use their published icon metadata. */
+/** Distinct Lucide product icons for all eleven launch catalog entries. */
 export function resolveAppStoreProductIconId(
   product: Pick<CatalogProduct, "id" | "titleKey" | "iconId">,
 ): string {

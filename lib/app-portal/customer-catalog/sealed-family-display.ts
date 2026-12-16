@@ -85,7 +85,9 @@ export function sealedFamilyDisplayState(
   if (ownedState === "active") return "active";
   const activation = getCommerceActivationRow(family);
   if (!activation.presentInCatalog) return ownedState;
-  if (!activation.mayOpenPurchase) return "coming_later";
+  // Launch presentation: closed purchase stays fail-closed via checkoutEnabled,
+  // but cards must not show “Kommer snart” — use not_licensed for informational browse.
+  if (!activation.mayOpenPurchase) return "not_licensed";
   if (ownedState === "unknown") return "not_licensed";
   return ownedState;
 }

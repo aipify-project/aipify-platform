@@ -120,6 +120,22 @@ test("detail routes, media and currency keep predictable boundaries", () => {
     resolveAppStoreHeroSrc({ productId: "sales_partner", imagePath: null }),
     "/brand/sales-partner-product-visual.png",
   );
+  assert.equal(
+    resolveAppStoreHeroSrc({ productId: "aipify_booking", imagePath: null }),
+    "/brand/aipify-booking-product-visual.svg",
+  );
+  assert.equal(
+    resolveAppStoreHeroSrc({ productId: "aipify_storage", imagePath: null }),
+    "/brand/aipify-storage-product-visual.svg",
+  );
+  assert.equal(
+    resolveAppStoreHeroSrc({ productId: "faq_space_pack", imagePath: null }),
+    "/brand/faq-space-pack-product-visual.svg",
+  );
+  assert.equal(
+    resolveAppStoreHeroSrc({ productId: "extra_employee", imagePath: null }),
+    "/brand/extra-employee-product-visual.svg",
+  );
   assert.equal(resolveAppStoreHeroSrc({ productId: "constructor", imagePath: "/brand/../private.png" }), null);
   assert.match(formatCatalogPrice(299.5, "NOK", "no") ?? "", /299,50/);
   assert.equal(formatCatalogPrice(-5, "NOK", "no"), null);
@@ -132,9 +148,18 @@ test("Product Store labels exist in all active locales", () => {
     const labels = buildCustomerCatalogLabels(t);
     for (const key of ["mine", "faq", "capacityUsed", "quotaTotal", "quotaMonthly", "backToStore",
       "currentPlan", "taxInclusive", "contactSupport", "retry", "askKompis", "priceFrom",
-      "faqIntro", "integrationsBody", "securityBody"] as const) {
+      "faqIntro", "integrationsBody", "securityBody", "orderNowYear", "orderNowMonth",
+      "featuredPlan", "kompisWebBenefit4", "aipifyBookingBenefit4"] as const) {
       assert.ok(dictionary.customerCatalog[key]?.trim(), `${locale}/${key}`);
-      assert.equal(labels[key], dictionary.customerCatalog[key], `${locale}/${key}`);
+      if (key in labels) {
+        assert.equal(
+          labels[key as keyof typeof labels],
+          dictionary.customerCatalog[key],
+          `${locale}/${key}`,
+        );
+      }
     }
+    assert.ok(labels.kompisWebBenefits.length >= 6, `${locale} kompisWebBenefits`);
+    assert.ok(labels.aipifyBookingBenefits.length >= 6, `${locale} aipifyBookingBenefits`);
   }
 });

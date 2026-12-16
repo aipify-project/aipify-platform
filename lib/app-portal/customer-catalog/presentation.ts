@@ -57,7 +57,10 @@ export function catalogProductStatus(
   if (product.state === "active") {
     return { status: "status.active", label: product.lifetime ? labels.stateLifetime : labels.stateActive };
   }
-  if (product.state === "not_licensed") return { status: "status.inactive", label: labels.stateNotLicensed };
-  if (product.state === "coming_later") return { status: "status.unavailable", label: labels.stateComingLater };
+  // Launch presentation: never surface "Kommer snart" on published APP cards.
+  // Internal readiness/checkout remains fail-closed separately.
+  if (product.state === "not_licensed" || product.state === "coming_later") {
+    return { status: "status.inactive", label: labels.stateNotLicensed };
+  }
   return { status: "status.unknown", label: labels.stateUnknown };
 }

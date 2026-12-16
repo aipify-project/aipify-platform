@@ -29,8 +29,8 @@ type Props = {
 
 /**
  * Premium Enterprise APP Product Store card.
- * Shared commercial-v2 family with seller CommercialProductCard — lilac/white,
- * prominent price, aligned CTAs, Lucide/Aipify icons. Fail-closed purchase CTAs.
+ * Shared commercial-v2 family — one primary CTA to sales detail.
+ * Fail-closed purchase; display prices stay visible when checkout is closed.
  */
 export function AppProductStoreCard({
   product, title, description, benefits, labels, locale, interval, detailsHref, pricingHref,
@@ -47,6 +47,7 @@ export function AppProductStoreCard({
     : null;
   const lifetime = product.state === "active" && product.lifetime;
   const showPlans = product.prices.length > 1 || Boolean(product.plans?.length);
+  const ownedManageHref = product.openHref;
 
   return (
     <article
@@ -106,44 +107,23 @@ export function AppProductStoreCard({
               {showPlans ? labels.pricingHeading : labels.priceUnavailable}
             </p>
           )}
-          {product.openHref ? (
-            <Link href={product.openHref} className={primaryClass}>
+          {/* One primary CTA → shared sales detail (no duplicate Productinfo). */}
+          <Link href={detailsHref} className={primaryClass}>
+            <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
+            {labels.selectPlan}
+          </Link>
+          {ownedManageHref ? (
+            <Link href={ownedManageHref} className={secondaryClass}>
               <AipifyIcon icon={AIPIFY_APP_ICONS["action.manage"]} size={16} />
               {labels.manageProduct}
             </Link>
-          ) : product.checkoutEnabled && product.prices.some((price) => price.offerId) ? (
-            <Link href={pricingHref} className={primaryClass}>
-              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
-              {labels.selectPlan}
-            </Link>
-          ) : product.state === "coming_later" ? (
-            <Link href={pricingHref} className={primaryClass}>
-              <AipifyIcon icon={AIPIFY_APP_ICONS["action.info"]} size={16} />
-              {labels.seePricesAndInfo}
-            </Link>
-          ) : product.id === "design_pack" && product.state === "not_licensed" ? (
-            <Link href={detailsHref} className={primaryClass}>
-              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.design_pack"]} size={16} />
-              {labels.seeDesignPack}
-            </Link>
-          ) : product.state === "not_licensed" && product.prices.length > 0 ? (
-            <Link href={pricingHref} className={primaryClass}>
-              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
-              {labels.pricingHeading}
-            </Link>
-          ) : product.state === "not_licensed" ? (
-            <p className="text-sm text-[var(--app-text-muted)]">{labels.purchaseClosed}</p>
           ) : null}
-          {product.openHref && showPlans && !lifetime ? (
+          {ownedManageHref && showPlans && !lifetime ? (
             <Link href={pricingHref} className={secondaryClass}>
               <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.upgrade"]} size={16} />
               {labels.pricingHeading}
             </Link>
           ) : null}
-          <Link href={detailsHref} className={secondaryClass}>
-            <AipifyIcon icon={AIPIFY_APP_ICONS["action.info"]} size={16} />
-            {labels.productInfo}
-          </Link>
         </div>
       </div>
     </article>

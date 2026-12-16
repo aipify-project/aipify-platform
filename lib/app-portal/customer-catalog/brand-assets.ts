@@ -19,6 +19,15 @@ export const APP_STORE_KNOWN_PRODUCT_HEROES: Record<string, string> = {
   design_pack: "/brand/design-pack-product-visual.png",
   "design-pack": "/brand/design-pack-product-visual.png",
   aipify_design_pack: "/brand/design-pack-product-visual.png",
+  aipify_booking: "/brand/aipify-booking-product-visual.svg",
+  aipify_rental: "/brand/aipify-rental-product-visual.svg",
+  aipify_storage: "/brand/aipify-storage-product-visual.svg",
+  faq_space_pack: "/brand/faq-space-pack-product-visual.svg",
+  product_space_pack: "/brand/product-space-pack-product-visual.svg",
+  kompis_web_extra_domain: "/brand/extra-domain-product-visual.svg",
+  extra_domain: "/brand/extra-domain-product-visual.svg",
+  kompis_bedrift_extra_employee: "/brand/extra-employee-product-visual.svg",
+  extra_employee: "/brand/extra-employee-product-visual.svg",
 };
 
 export function resolveAppStoreHeroSrc(input: {

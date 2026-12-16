@@ -71,7 +71,7 @@ assert.ok((catalog.products.find((product) => product.id === "website_kompis")?.
 assert.equal(catalog.products.find((product) => product.id === "kompis_bedrift")?.openHref, null);
 const designPack = catalog.products.find((product) => product.id === "design_pack");
 assert.equal(designPack?.titleKey, "designPack");
-assert.equal(designPack?.state, "coming_later");
+assert.equal(designPack?.state, "not_licensed");
 assert.equal(designPack?.checkoutEnabled, false);
 assert.ok((designPack?.prices.length ?? 0) > 0);
 assert.deepEqual(designPack?.dependsOnProductKeys, ["kompis_web"]);
@@ -80,7 +80,7 @@ assert.ok(catalog.products.some((product) => product.id === "aipify_rental"));
 assert.equal(catalog.products.some((product) => product.id === "professional"), false);
 assert.equal(catalog.products.some((product) => product.title === "Voice to Invoice"), true);
 const voice = catalog.products.find((product) => product.id === "aipify_voice");
-assert.equal(voice?.state, "coming_later");
+assert.equal(voice?.state, "not_licensed");
 assert.equal(voice?.prices.length, 0);
 assert.equal(voice?.checkoutEnabled, false);
 const storage = catalog.products.find((product) => product.id === "storage_plus");
@@ -95,7 +95,8 @@ assert.deepEqual(
   catalog.products.find((product) => product.id === "storage_plus")?.dependsOnProductKeys,
   ["website_kompis"]
 );
-assert.equal(selectCatalogProducts(catalog, "addons").length, 2);
+// design_pack + fixture storage_plus + sealed storage/faq/product/domain/employee packs
+assert.ok(selectCatalogProducts(catalog, "addons").length >= 6);
 assert.equal(catalogHasBothIntervals(selectCatalogProducts(catalog, "addons")), true);
 assert.equal(selectCatalogProducts(catalog, "missing").length, catalog.products.length);
 
@@ -175,7 +176,16 @@ assert.match(card, /aspect-video/);
 assert.match(card, /ProductStoreMedia/);
 assert.match(card, /taxExclusive/);
 assert.match(card, /manageProduct/);
-assert.match(card, /purchaseClosed/);
+assert.match(card, /detailsHref/);
+assert.match(card, /selectPlan/);
+assert.doesNotMatch(card, /labels\.productInfo/);
+const plansSrc = readFileSync(
+  join(process.cwd(), "components/app/catalog/ProductStorePlans.tsx"),
+  "utf8",
+);
+assert.match(plansSrc, /purchaseClosed/);
+assert.match(plansSrc, /orderNowYear/);
+assert.match(plansSrc, /orderNowMonth/);
 assert.doesNotMatch(view, /AppWorkspaceHero/);
 assert.doesNotMatch(view, /appSoftwareDetailHref/);
 assert.doesNotMatch(enCatalog.salesPartnerDescription + noCatalog.salesPartnerDescription, /Sell Aipify|Selg Aipify/i);
@@ -246,7 +256,8 @@ const salesPartnerLicensed = buildCustomerCatalog({
 });
 const spCard = salesPartnerLicensed.products.find((product) => product.id === "sales_partner");
 assert.equal(spCard?.state, "active");
-assert.equal(spCard?.checkoutEnabled, false);
+// Owned + published offers keep checkoutEnabled for higher-plan upgrades; current tier is guard-blocked.
+assert.equal(spCard?.checkoutEnabled, true);
 assert.equal(spCard?.openHref, "/app/sales-partner");
 assert.equal(spCard?.titleKey, "salesPartner");
 

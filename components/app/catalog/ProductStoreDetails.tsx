@@ -3,7 +3,6 @@ import { AipifyIcon, AipifyIconTile } from "@/components/ui/aipify-icon";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductStoreMedia } from "./ProductStoreMedia";
 import { ProductStorePlans } from "./ProductStorePlans";
-import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import type { CatalogInterval, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
 import {
@@ -15,7 +14,7 @@ import {
 } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
-import { AIPIFY_PRODUCT_ICONS, resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
+import { resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
 
 type Props = {
   product: CatalogProduct;
@@ -31,18 +30,14 @@ const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-
 
 /**
  * Single professional sales page per product.
- * No sparse multi-tab panels — overview, features, plans, help on one page.
+ * Hero: name, image, sales intro — no Administrer/Pris dual CTAs.
+ * No generic Integrasjoner / Sikkerhet / FAQ blocks.
  */
 export function ProductStoreDetails({ product, category, interval, tab, labels, locale }: Props) {
   const title = resolveCatalogProductTitle(product, labels);
   const description = resolveCatalogProductDescription(product, labels, locale);
   const benefits = [...new Set(resolveCatalogProductBenefits(product, labels, locale))];
   const icon = resolveAipifyProductIcon(resolveAppStoreProductIconId(product));
-  const pricingHref = `${catalogHref({ category, interval, product: product.id })}#plans`;
-  const faqEntries = [
-    { q: labels.faqPurchaseQ, a: labels.faqPurchaseA },
-    { q: labels.faqSupportQ, a: labels.faqSupportA },
-  ].filter((entry) => entry.q.trim() && entry.a.trim());
 
   return (
     <div className="space-y-6" data-product-store-details data-product-store-sales-page="v1">
@@ -66,22 +61,6 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
               {description}
             </p>
           ) : null}
-          <div className="flex flex-wrap gap-2">
-            {product.openHref ? (
-              <Link href={product.openHref} className={`${linkClass} bg-[var(--app-primary)] text-white`}>
-                <AipifyIcon icon={AIPIFY_APP_ICONS["action.manage"]} size={16} /> {labels.manageProduct}
-              </Link>
-            ) : (
-              <a href="#plans" className={`${linkClass} bg-[var(--app-primary)] text-white`}>
-                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} /> {labels.selectPlan}
-              </a>
-            )}
-            {product.openHref ? (
-              <a href="#plans" className={`${linkClass} border border-[var(--app-border)]`}>
-                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.upgrade"]} size={16} /> {labels.pricingHeading}
-              </a>
-            ) : null}
-          </div>
         </div>
         <ProductStoreMedia product={product} className="aspect-video max-h-[280px] rounded-xl" />
       </section>
@@ -90,7 +69,7 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
         <section aria-labelledby="product-benefits-heading" className="space-y-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-6">
           <h2 id="product-benefits-heading" className="text-lg font-semibold">{labels.includedHeading}</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.slice(0, 9).map((benefit) => (
+            {benefits.slice(0, 12).map((benefit) => (
               <li key={benefit} className="flex min-w-0 items-start gap-2 rounded-xl border border-[var(--app-border)] p-4">
                 <AipifyIcon icon={AIPIFY_APP_ICONS["action.select"]} size={16} tone="success" className="mt-0.5" />
                 <span className="min-w-0 break-words text-sm">{benefit}</span>
@@ -122,52 +101,6 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
           locale={locale}
           initialInterval={interval}
         />
-      </section>
-
-      <section className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-5">
-          <h2 className="flex items-center gap-2 text-base font-semibold">
-            <AipifyIcon icon={AIPIFY_APP_ICONS["system.integrations"]} size={16} />
-            {labels.integrations}
-          </h2>
-          <p className="mt-2 text-sm text-[var(--app-text-muted)]">{labels.integrationsBody}</p>
-          <Link href={FOUNDATION_NAV_BINDINGS.accountIntegrations} className={`${linkClass} mt-3 border border-[var(--app-border)]`}>
-            <AipifyIcon icon={AIPIFY_APP_ICONS["system.integrations"]} size={16} /> {labels.integrations}
-          </Link>
-        </div>
-        <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-5">
-          <h2 className="flex items-center gap-2 text-base font-semibold">
-            <AipifyIcon icon={AIPIFY_APP_ICONS["nav.security"]} size={16} />
-            {labels.security}
-          </h2>
-          <p className="mt-2 text-sm text-[var(--app-text-muted)]">{labels.securityBody}</p>
-          <Link href="/security" className={`${linkClass} mt-3 border border-[var(--app-border)]`}>
-            <AipifyIcon icon={AIPIFY_APP_ICONS["nav.security"]} size={16} /> {labels.security}
-          </Link>
-        </div>
-      </section>
-
-      <section aria-labelledby="product-faq-heading" className="space-y-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-6">
-        <h2 id="product-faq-heading" className="text-lg font-semibold">{labels.faq}</h2>
-        <p className="text-sm text-[var(--app-text-muted)]">{labels.faqIntro}</p>
-        {faqEntries.length > 0 ? (
-          <dl className="space-y-3">
-            {faqEntries.map((entry) => (
-              <div key={entry.q} className="rounded-xl border border-[var(--app-border)] p-4">
-                <dt className="text-sm font-semibold">{entry.q}</dt>
-                <dd className="mt-1 text-sm text-[var(--app-text-muted)]">{entry.a}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Link href={FOUNDATION_NAV_BINDINGS.supportTickets} className={`${linkClass} border border-[var(--app-border)]`}>
-            <AipifyIcon icon={AIPIFY_APP_ICONS["comm.support"]} size={16} /> {labels.askKompis}
-          </Link>
-          <Link href={pricingHref} className={`${linkClass} border border-[var(--app-border)]`}>
-            <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} /> {labels.selectPlan}
-          </Link>
-        </div>
       </section>
     </div>
   );

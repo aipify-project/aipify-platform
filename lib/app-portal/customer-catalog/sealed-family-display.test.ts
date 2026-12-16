@@ -26,8 +26,8 @@ const access = {
 }
 
 {
-  assert.equal(sealedFamilyDisplayState("design_pack", "not_licensed"), "coming_later");
-  assert.equal(sealedFamilyDisplayState("aipify_booking", "not_licensed"), "coming_later");
+  assert.equal(sealedFamilyDisplayState("design_pack", "not_licensed"), "not_licensed");
+  assert.equal(sealedFamilyDisplayState("aipify_booking", "not_licensed"), "not_licensed");
   assert.equal(sealedFamilyDisplayState("kompis_web", "active"), "active");
 }
 
@@ -57,12 +57,12 @@ const access = {
   assert.equal(bedrift!.checkoutEnabled, false);
 
   const booking = catalog.products.find((p) => p.id === "aipify_booking");
-  assert.equal(booking?.state, "coming_later");
+  assert.equal(booking?.state, "not_licensed");
   assert.ok((booking?.prices.length ?? 0) > 0);
   assert.equal(booking?.checkoutEnabled, false);
 
   const design = catalog.products.find((p) => p.id === "design_pack");
-  assert.equal(design?.state, "coming_later");
+  assert.equal(design?.state, "not_licensed");
   assert.ok((design?.prices.length ?? 0) > 0);
 
   const bookingCat = catalog.categories.find((c) => c.id === "booking_rental");

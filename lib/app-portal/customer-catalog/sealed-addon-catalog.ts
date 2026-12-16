@@ -118,7 +118,7 @@ function addonCard(input: {
     description: null,
     imagePath: null,
     plans: plans.length > 1 ? plans : plans.length === 1 ? plans : undefined,
-    state: input.state ?? "coming_later",
+    state: input.state ?? "not_licensed",
     lifetime: false,
     prices,
     features: [],
