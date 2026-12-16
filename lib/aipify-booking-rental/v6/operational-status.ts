@@ -70,7 +70,7 @@ export function buildV6OperationalSnapshot(input?: {
 }): {
   snapshotId: "v6_operational_completion";
   checkoutOpen: false;
-  durableOverlapSqlVerified: false;
+  durableOverlapSqlVerified: boolean;
   bookingActivationEnabled: false;
   connectRobotsActivated: false;
   lanes: BookableLaneStatus[];
@@ -100,7 +100,7 @@ export function buildV6OperationalSnapshot(input?: {
   return {
     snapshotId: "v6_operational_completion",
     checkoutOpen: false,
-    durableOverlapSqlVerified: false,
+    durableOverlapSqlVerified: BOOKING_DURABLE_SAFETY_VERIFIED,
     bookingActivationEnabled: false,
     connectRobotsActivated: false,
     lanes: [
@@ -109,7 +109,9 @@ export function buildV6OperationalSnapshot(input?: {
         runtimeMode: bookingMode,
         flags: baseFlags({
           CODE_COMPLETE: true,
-          RUNTIME_EVIDENCE: "fixture",
+          RUNTIME_EVIDENCE: BOOKING_DURABLE_SAFETY_VERIFIED
+            ? "durable_production"
+            : "fixture",
           OPERATIONAL: false,
         }),
         blockers: [
@@ -121,14 +123,16 @@ export function buildV6OperationalSnapshot(input?: {
           ...(CHECKOUT_OPEN_FOR_BOOKING_RENTAL ? [] : ["checkout_closed"]),
         ],
         notes:
-          "Appointment center RPC may return tenant data; V2 overlap durable store remains unverified until SQL YES.",
+          "Production overlap table + helper verified; customer activation and checkout remain separate YES.",
       },
       {
         lane: "rental",
         runtimeMode: rentalMode,
         flags: baseFlags({
           CODE_COMPLETE: true,
-          RUNTIME_EVIDENCE: "fixture",
+          RUNTIME_EVIDENCE: BOOKING_DURABLE_SAFETY_VERIFIED
+            ? "durable_production"
+            : "fixture",
           OPERATIONAL: false,
         }),
         blockers: [
@@ -137,7 +141,8 @@ export function buildV6OperationalSnapshot(input?: {
           ...(rentalEntitlement ? [] : ["entitlement_inactive"]),
           ...(CHECKOUT_OPEN_FOR_BOOKING_RENTAL ? [] : ["checkout_closed"]),
         ],
-        notes: "APP surfaces fixture center until entitlement + durable schema/RPC YES.",
+        notes:
+          "Shared overlap SQL on Production; rental-specific durable writers + entitlement still required.",
       },
       {
         lane: "calendar",
@@ -224,6 +229,13 @@ export const V6_SQL_ARTIFACTS = {
     "supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql",
   verifySha256:
     "dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60",
-  applied: false,
+  applied: true,
   targetWhenAuthorized: "qbcqoixhrvhnuwphefvw",
+  ownerYesToken:
+    "YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS",
+  productionApplyEvidencePath:
+    "docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_OVERLAP_SQL_PRODUCTION_APPLY_RESULT.text",
+  nonProductionVerified: true,
+  nonProductionEvidencePath:
+    "docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_NONPROD_OVERLAP_RUNTIME_EVIDENCE.text",
 } as const;

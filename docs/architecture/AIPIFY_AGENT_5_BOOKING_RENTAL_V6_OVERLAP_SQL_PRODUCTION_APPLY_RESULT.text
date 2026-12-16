@@ -1,0 +1,71 @@
+AIPIFY AGENT 5 — BOOKING/RENTAL OVERLAP SQL PRODUCTION APPLY RESULT V6
+Date: 2026-12-16T05:57:32Z
+Agent: 5
+Token honored: YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
+Target: qbcqoixhrvhnuwphefvw (Production Aipify Core, eu-west-1)
+EXECUTED=true
+PRODUCTION_OVERLAP_SQL_APPLY=PASS
+CHECKOUT_OPEN=false (unchanged — not in this YES)
+ENTITLEMENT_ACTIVATION=false (unchanged)
+CONNECT_ROBOTS=false (unchanged)
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS APPLIED / VERIFIED
+════════════════════════════════════════════════════════════════════════
+
+Forward  Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+         SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+Rollback Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+         SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+         (not executed — verify passed)
+Verify   Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
+         SHA256: dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
+
+Apply command:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file <forward>
+
+════════════════════════════════════════════════════════════════════════
+FORWARD
+════════════════════════════════════════════════════════════════════════
+
+Management API response: [] (DDL success; no result rows)
+Created: public.booking_v2_reservations + indexes + RLS + revoke
+Created: public.booking_v2_staff_overlap_exists + revoke EXECUTE
+
+════════════════════════════════════════════════════════════════════════
+VERIFY (individual read-only queries on Production)
+════════════════════════════════════════════════════════════════════════
+
+1) table + RLS
+   [{"table_name":"booking_v2_reservations","rls_enabled":true,"rls_forced":false}]
+
+2) constraints
+   [{"conname":"booking_v2_reservations_idempotency_uq","contype":"u"},
+    {"conname":"booking_v2_reservations_range_chk","contype":"c"}]
+
+3) indexes
+   [{"indexname":"booking_v2_reservations_tenant_resource_time_idx"},
+    {"indexname":"booking_v2_reservations_tenant_staff_time_idx"}]
+
+4) grants to PUBLIC/anon/authenticated
+   []  (expected empty)
+
+5) function privileges
+   [{"proname":"booking_v2_staff_overlap_exists",
+     "anon_exec":false,"auth_exec":false,"public_exec":false}]
+
+6) apt610 preservation probe
+   apt610_channel_defs · apt610_scope_defs · apt610_section_defs · apt610_status_defs
+   (present; no mutation)
+
+7) empty durable table (writers not yet activated for customers)
+   [{"booking_v2_row_count":0}]
+
+════════════════════════════════════════════════════════════════════════
+POST-APPLY CODE GATE
+════════════════════════════════════════════════════════════════════════
+
+BOOKING_DURABLE_SAFETY_VERIFIED → true (follow-on commit after this evidence)
+Does NOT open checkout or activate entitlements.
+
+END.
