@@ -54,11 +54,14 @@ B APPLIED 2026-12-16 under YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
   Post: missing_kompis_with_faq=0 · faq_and_kompis=6121 · backup_rows=6120 · published_n=0
   No publish · no frozen Website Kompis chain change · faq_display preserved
 
-C/D FINAL CONDITIONAL pack resealed for execution safety (NOT applied):
-  docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
-  Editorial ACCEPTED: 662 approved · 12 quarantined · 5 guest FAQ corrections
-  Safety: exact id+updated_at bind · in-tx assert 662/12 · RLS+revoke on evidence
-    · refuse backup overwrite on rerun · A/B not re-applied
+C/D APPLIED 2026-12-16 under exact owner YES (seal 6e56de2fe) — A/B not re-applied
+  Result: docs/platform/AIPIFY_KC_P0_CD_ACTIVATION_RUNTIME_RESULT_V5.text
+  C verify: reviewed_published=662 · quarantine_review_required=12 · backup=674
+  D verify: still_public=0 · now_authenticated=5 · backup=5
+  Authorized filter runtime: public_filter_n=662 · quarantine_in_public=0 · app_filter_n=0
+  HTTP Platform Kompis ask: TIMEOUT (not verified) → OVERALL_COMPLETE=false
+  Website Kompis public chain: endpoint 200 soft-unavailable; C/D did not edit chain files
+  UnoNight knowledge_faq_items=3 preserved
   C SHA256:
     fwd=f37d909a8fc9aa9bf82fdeed924b904208fadcc0f9ff1a52abbebdef4af749c9
     rb=d02989971ac741373c68fa5d7097be60249035a32efb3a5b1f3da65ad2226d71
@@ -67,7 +70,6 @@ C/D FINAL CONDITIONAL pack resealed for execution safety (NOT applied):
     fwd=d020beb1973fd4346a60d87456297308d2c8e240a831ba0e41eb65ab10b3caf4
     rb=31179f8f0d880a3176e761723ee95302f95008cbfffa51f1f664a8cf6cd99fc2
     ver=c1530eab16f5ee539a68bc65669754088a82492bd1d7dd7f858478e96b0ced65
-  Frozen Website Kompis public chain: untouched · UnoNight preserved
 
 Original ~1M corpus inventory: DEFERRED (no bulk scan this session)
 
@@ -90,9 +92,8 @@ Frozen Website Kompis public chain: preserved
 5. OUTSTANDING OWNER ACTIONS (dependency order)
 ================================================================================
 1) After #1020 Ready: one Platform MFA re-smoke (flags only)
-2) YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 + confirms (reviewed 662 / quarantine 12)
-3) YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1 + confirms (independent)
-4) Optional: command-center visual QA after Ready code for that surface
+2) C/D APPLIED — remaining: one public Platform Kompis HTTP ask success for OVERALL_COMPLETE
+3) Optional: command-center visual QA after Ready code for that surface
 
 ================================================================================
 6. FLAGS
@@ -102,8 +103,10 @@ MERGED (#1020)=false
 PRODUCTION_DEPLOYED (#1020)=false
 KC_A_APPLIED=true
 KC_B_APPLIED=true
-KC_C_APPLIED=false
-KC_D_APPLIED=false
+KC_C_APPLIED=true
+KC_D_APPLIED=true
+KC_AUTHORIZED_FILTER_RUNTIME=true
+PLATFORM_KOMPIS_HTTP_ASK_VERIFIED=false
 RUNTIME_EVIDENCE (Platform MFA)=false
 OWNER_VISUAL_QA=false
 OPERATIONAL=false
