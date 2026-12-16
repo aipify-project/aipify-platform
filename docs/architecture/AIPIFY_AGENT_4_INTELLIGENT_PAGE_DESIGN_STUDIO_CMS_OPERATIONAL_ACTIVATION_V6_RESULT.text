@@ -11,8 +11,10 @@ FLAGS (evidence-only)
 ================================================================================
 CODE_COMPLETE: YES
 MERGED: YES (#1021 → 45894fb1a)
-PRODUCTION_DEPLOYED: pending — Vercel Production Queued for 45894fb1a
-  (aipify-platform + aipify-platform-iz5z · unonight-platform-s-projects)
+PRODUCTION_DEPLOYED: blocked then fixing — 45894fb1a Production Error on shared
+  Email Studio typecheck (role_required missing from persistence reason union;
+  introduced by A3 5be862c70). Minimal A4 unblock: add role_required to
+  EmailStudioPersistenceResult. Redeploy via packs PR #1023 + typefix.
 STAGING_TENANT_READY: false — setup + peer handoffs delivered
 NATIVE_APP_ENTRY_VERIFIED: CODE_PATH_VERIFIED (#1015/#1021)
 KOMPIS_BUILD_VERIFIED: CODE_PATH_VERIFIED — Staging/Production Operator allowlist
