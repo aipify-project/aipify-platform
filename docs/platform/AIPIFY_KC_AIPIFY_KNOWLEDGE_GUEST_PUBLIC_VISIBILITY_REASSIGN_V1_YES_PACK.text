@@ -1,5 +1,5 @@
 AIPIFY_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1 YES PACK
-Date: 2026-12-16 | Agent 2 | Ownership/scope re-verified — PREPARED
+Date: 2026-12-16 | Agent 2 | FINAL execution-safety reseal
 env=qbcqoixhrvhnuwphefvw
 STATUS: CONDITIONAL — DO NOT APPLY without exact owner token + confirms
 
@@ -13,25 +13,24 @@ confirm_visibility_only=true
 confirm_preserve_body=true
 confirm_ownership_guest_ops_authenticated=true
 confirm_no_customer_private_knowledge_exposure=true
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
 
 ACTION
-  On public.aipify_knowledge_articles — five guest FAQ rows currently visibility=public
-  → visibility=authenticated (IDs listed in SQL candidate)
-  Preserves title/body/slug/status/published_at
-
-OWNERSHIP VERIFIED (Production RO)
-  tenant_id=NULL on all five · generic host/guest bodies · not tenant FAQ corpus
-  Intended authenticated Aipify reader scope (not public marketing)
-  Does not reassign or expose customer-private knowledge_faq_items
-  UnoNight knowledge preserved — out of scope
+  Exact five guest FAQ IDs + updated_at + visibility=public + tenant_id null
+  → visibility=authenticated; bodies preserved
+  In-transaction asserts; RLS on backup; refuse overwrite if backup populated
+  UnoNight knowledge out of scope
 
 ARTIFACTS + SHA256
   SQL: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
-       SHA256=8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
+       SHA256=d020beb1973fd4346a60d87456297308d2c8e240a831ba0e41eb65ab10b3caf4
   Rollback: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
-       SHA256=337f4ce06cc3c910a186d8089f1033722ba549df2a4fa3087f9209b9a2924c32
+       SHA256=31179f8f0d880a3176e761723ee95302f95008cbfffa51f1f664a8cf6cd99fc2
   Verify: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
-       SHA256=17399b877202c89a88e14b25b052c07b17d47aac036961a954cf526ed78bf325
+       SHA256=c1530eab16f5ee539a68bc65669754088a82492bd1d7dd7f858478e96b0ced65
   Consolidated: docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
 
 END

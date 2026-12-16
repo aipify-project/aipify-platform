@@ -1,9 +1,16 @@
 -- Rollback: YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
--- Restores workflow_status / published_at for the full backed-up candidate universe
--- (published reviewed set + quarantined rows). Preserves quarantine/backup tables
--- as evidence until a later cleanup YES.
+-- Restores workflow_status / published_at for the sealed 674-row backup universe.
+-- Does NOT delete backup / quarantine / reviewed evidence tables.
 
 begin;
+
+do $guard$
+begin
+  if not exists (select 1 from public._aipify_kc_live_publish_public_aipify_v1_backup) then
+    raise exception 'YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 rollback: backup empty; refusing';
+  end if;
+end
+$guard$;
 
 update public.knowledge_evolution_articles a
 set

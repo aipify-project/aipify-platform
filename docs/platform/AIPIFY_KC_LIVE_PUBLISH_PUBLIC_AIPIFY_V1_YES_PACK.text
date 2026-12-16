@@ -1,5 +1,5 @@
 AIPIFY_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1 YES PACK
-Date: 2026-12-16 | Agent 2 | Editorial bind — reviewed set 662 / quarantine 12
+Date: 2026-12-16 | Agent 2 | FINAL execution-safety reseal
 env=qbcqoixhrvhnuwphefvw
 STATUS: CONDITIONAL — DO NOT APPLY without exact owner token + confirms
 
@@ -17,25 +17,24 @@ confirm_no_customer_tenant_mutation=true
 confirm_content_ownership_reviewed=true
 confirm_reviewed_publish_set=662
 confirm_quarantine_set=12
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
 
 ACTION
-  Backup full 674-candidate universe (rollback evidence)
-  Quarantine exact 12 IDs → review_required (null-locale + app_customer dual audience)
-  Publish exact 662 reviewed public_aipify IDs
-  Audit: article_updated (quarantine) · publication_completed (publish)
-  Does NOT delete content · Does NOT touch Website Kompis frozen chain
-
-PREREQUISITES (must already be APPLIED — do not re-apply)
-  YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1
-  YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+  Exact 662 reviewed IDs + updated_at → published
+  Exact 12 quarantine IDs + updated_at → review_required
+  In-transaction asserts 662/12 before mutation; post asserts; RLS + no backup overwrite
+  Does NOT delete · Does NOT touch Website Kompis frozen chain · no UnoNight mutation
 
 ARTIFACTS + SHA256
   SQL: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
-       SHA256=8d8decd1e590f800453f4aef180f16b4f868cc0a91d50204baeb04bf9ce8eb49
+       SHA256=f37d909a8fc9aa9bf82fdeed924b904208fadcc0f9ff1a52abbebdef4af749c9
   Rollback: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
-       SHA256=23455848611de8c5291ab1e65c8422305c9f576cd51e8ee818b7814f46beebcd
+       SHA256=d02989971ac741373c68fa5d7097be60249035a32efb3a5b1f3da65ad2226d71
   Verify: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
-       SHA256=3dd798b3cdb5cdcf2be2f32b1d89ddbb7e17463671e77a966f16847a4de722dc
+       SHA256=6b86b736f608b18addfe5937d8b51510ba1f56e35d25a1f4faf82eca787502cc
   Consolidated: docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
 
 END

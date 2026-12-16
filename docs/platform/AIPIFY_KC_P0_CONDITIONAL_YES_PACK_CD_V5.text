@@ -1,84 +1,30 @@
-AIPIFY KC P0 — CONDITIONAL OWNER YES PACK C + D (V5)
+AIPIFY KC P0 — FINAL CONDITIONAL OWNER YES PACK C + D (V5)
 Agent 2 | 2026-12-16 | env=qbcqoixhrvhnuwphefvw
 STATUS: PREPARED — DO NOT APPLY until exact owner YES tokens below
-Website Kompis public chain: FROZEN — untouched by C and D
-Customer tenant data: no mutations in C; D is visibility-only on 5 platform rows
-UnoNight knowledge: preserved (not in C or D scope)
+Editorial review: ACCEPTED (662 approved · 12 quarantined · 5 guest FAQ corrections)
+Do NOT repeat editorial review · Do NOT re-apply Packages A/B
+Website Kompis public chain: FROZEN — untouched
+UnoNight knowledge: preserved — out of C/D scope
 
 ════════════════════════════════════════════════════════════════════════
-PREREQUISITES (VERIFIED APPLIED — DO NOT RE-APPLY A/B)
+EXECUTION SAFETY (resealed)
 ════════════════════════════════════════════════════════════════════════
-A YES_KC_CLASSIFICATION_HEAL_AIPIFY_INTERNAL_V1 — APPLIED (prior)
-B YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1 — APPLIED
-  Forward SHA256=9db2505ca19f4f4273579a084d94108b4bd611ff9f72eed62115871a0b983029
-
-════════════════════════════════════════════════════════════════════════
-EDITORIAL REVIEW — PACKAGE C (674 CANDIDATES)
-════════════════════════════════════════════════════════════════════════
-Classification alone is NOT editorial approval. Production RO review completed.
-
-Universe: 674 aipify_internal · public_aipify · classified · faq_display|kompis_retrieval
-  · workflow in (draft, review_required, approved)
-
-Checks performed:
-  · Public content / product-fact risk scan on title+summary+source+url
-  · Privacy / secret-like terms (false-positive omfang→mfa filtered)
-  · Security category (11): privacy-safe public guidance — ALLOW
-  · Auth/password guidance that forbids sharing secrets — ALLOW
-  · personnummer hit: guidance to AVOID collecting — ALLOW
-  · Seller commission product FAQs (3 en): public Sales Partner facts — ALLOW
-  · review_required (8): ordinary product guidance — ALLOW in reviewed set
-  · Localizations: all 674 have localization rows; article locale null = 1
-  · Audience boundaries: 11 dual app_customer+public_aipify — QUARANTINE
-  · Null-locale incomplete draft (slug new-article) — QUARANTINE
-
-QUARANTINE SET (12) — remain unpublished; workflow → review_required
-  2d065fed-bb86-484c-9319-a51f3eea8930  null_locale_unverified_draft  slug=new-article
-  d8bdf45b-eddb-4d2a-91ac-8a61879cc1ef  audience_boundary_app_customer_mixed
-  fc3242f8-5da4-4e20-8ff3-c8b48cada9bd  audience_boundary_app_customer_mixed
-  5bd1e7b6-6591-4ac0-b45f-72fbe43b9c75  audience_boundary_app_customer_mixed
-  ea65c149-edda-4b52-b09e-cc2b70dc1f3d  audience_boundary_app_customer_mixed
-  1ef2317c-f4b1-4b86-9f1e-b62140c6ebb6  audience_boundary_app_customer_mixed
-  8f0384ab-ac57-46be-8e77-1acdec8ffe90  audience_boundary_app_customer_mixed
-  5b3a4bc0-b53b-4467-ab2f-310fd587ce37  audience_boundary_app_customer_mixed
-  5ad402db-88dc-461a-9957-e45b84216bdc  audience_boundary_app_customer_mixed
-  0b1033bf-3f2f-411c-9c22-a2254e6f6f26  audience_boundary_app_customer_mixed
-  8a083d30-2d2d-4955-88c2-4b8905182f15  audience_boundary_app_customer_mixed
-  b42c882e-5629-4a32-858c-88b65086aee9  audience_boundary_app_customer_mixed
-
-REVIEWED PUBLISH SET: 662 (= 674 − 12)
-  Bound in forward SQL via backup minus quarantine table (IDs fixed above).
-  Rollback restores full 674 from backup; quarantine + backup tables retained as evidence.
+C binds exact reviewed article IDs + updated_at versions (662) and quarantine IDs + versions (12)
+In-transaction asserts BEFORE mutation: reviewed=662 · quarantined=12 · version match · no overlap
+Post-mutation asserts: published reviewed=662 · quarantine review_required=12 · backup=674
+C/D backup (+ C quarantine/reviewed) tables: RLS enabled · revoke all from public/anon/authenticated
+Rerun guard: refuse if backup/quarantine/reviewed already populated (no overwrite of rollback evidence)
+D binds exact 5 IDs + updated_at + visibility=public · tenant_id IS NULL · same no-overwrite + RLS
 
 ════════════════════════════════════════════════════════════════════════
-PACKAGE D — OWNERSHIP / AUTHENTICATED SCOPE (VERIFIED)
+EXECUTION ORDER (sequential after exact owner YES — separate tokens)
 ════════════════════════════════════════════════════════════════════════
-Five aipify_knowledge_articles guest hospitality FAQs (Production RO 2026-12-16):
-  All: tenant_id=NULL · visibility=public · status=published · short generic bodies
-  Bodies are host/guest guidance only (late checkout, check-in, emergency, contact).
-  NOT customer-tenant private knowledge. NOT UnoNight knowledge_faq_items.
-  Intended ownership: platform guest-ops corpus for authenticated Aipify readers.
-  Action: visibility public → authenticated (bodies/slugs/status preserved).
-  Does NOT expose customer-private tenant FAQ content to unrelated users;
-  these rows are already global platform rows (tenant_id null).
-
-IDs:
-  d3f6cead-6a9f-433c-9a21-d152799aa394  how-do-guests-receive-check-in-instructions
-  88ac5d4b-f1bb-410b-a4b9-5199fd6740d4  who-do-guests-contact-for-assistance
-  fd35b131-d1c0-478a-821e-583fb29b8d59  can-guests-request-late-checkout
-  75a16b3f-2d50-4890-9ea8-ab0338444c1b  what-should-guests-do-if-something-not-working
-  4cdad247-0f90-47e2-8ac2-636b8de3086e  what-should-guests-do-during-emergency
+1) C — YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1   then run verify
+2) D — YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1   then run verify
+   Stop if either verify fails. Do not batch-apply.
 
 ════════════════════════════════════════════════════════════════════════
-EXECUTION ORDER
-════════════════════════════════════════════════════════════════════════
-1) C — YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
-2) D — YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
-   D is independent of C and may run alone if C is deferred.
-   Do NOT batch-apply; each token separately; stop if verify fails.
-
-════════════════════════════════════════════════════════════════════════
-PACKAGE C — LIVE PUBLISH REVIEWED public_aipify SET (CONDITIONAL)
+PACKAGE C
 ════════════════════════════════════════════════════════════════════════
 Exact YES token:
 YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
@@ -94,29 +40,25 @@ confirm_no_customer_tenant_mutation=true
 confirm_content_ownership_reviewed=true
 confirm_reviewed_publish_set=662
 confirm_quarantine_set=12
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
 
-ACTION
-  Backup full 674-candidate universe
-  Quarantine exact 12 IDs → review_required + audit article_updated
-  Publish exact 662 reviewed IDs → published + audit publication_completed
-  Does NOT delete content · Does NOT touch frozen Website Kompis chain
-
-ARTIFACTS + SHA256 (re-sealed after editorial bind 2026-12-16)
+ARTIFACTS + SHA256
   Forward: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
-    SHA256=8d8decd1e590f800453f4aef180f16b4f868cc0a91d50204baeb04bf9ce8eb49
+    SHA256=f37d909a8fc9aa9bf82fdeed924b904208fadcc0f9ff1a52abbebdef4af749c9
   Rollback: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
-    SHA256=23455848611de8c5291ab1e65c8422305c9f576cd51e8ee818b7814f46beebcd
+    SHA256=d02989971ac741373c68fa5d7097be60249035a32efb3a5b1f3da65ad2226d71
   Verify: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
-    SHA256=3dd798b3cdb5cdcf2be2f32b1d89ddbb7e17463671e77a966f16847a4de722dc
-  YES pack: docs/platform/AIPIFY_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1_YES_PACK.text
+    SHA256=6b86b736f608b18addfe5937d8b51510ba1f56e35d25a1f4faf82eca787502cc
 
-EXPECTED AFTER C APPLY
-  reviewed_publish_set_rows=662 · quarantine_rows=12 · backup_rows=674
-  remaining_unpub_public_aipify≥12 (quarantined)
-  published_non_public_aipify_should_remain_zero_from_pack_c=0
+EXPECTED AFTER C
+  reviewed_published=662 · quarantine_review_required=12
+  backup_rows=674 · reviewed_rows=662 · quarantine_rows=12
 
 ════════════════════════════════════════════════════════════════════════
-PACKAGE D — GUEST FAQ VISIBILITY REASSIGN (CONDITIONAL, INDEPENDENT)
+PACKAGE D
 ════════════════════════════════════════════════════════════════════════
 Exact YES token:
 YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
@@ -128,27 +70,24 @@ confirm_visibility_only=true
 confirm_preserve_body=true
 confirm_ownership_guest_ops_authenticated=true
 confirm_no_customer_private_knowledge_exposure=true
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
 
-ACTION
-  public.aipify_knowledge_articles — five guest hospitality FAQ rows
-  visibility public → authenticated (IDs fixed in SQL)
-  Preserves title/body/slug/status/published_at
-  UnoNight knowledge_faq_items NOT in scope
-
-ARTIFACTS + SHA256 (unchanged; ownership re-verified 2026-12-16)
+ARTIFACTS + SHA256
   Forward: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
-    SHA256=8fb23d388f9642d3b2c2b3d4a1118bfb6df080d0e6f9167efed897407c4bb76d
+    SHA256=d020beb1973fd4346a60d87456297308d2c8e240a831ba0e41eb65ab10b3caf4
   Rollback: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
-    SHA256=337f4ce06cc3c910a186d8089f1033722ba549df2a4fa3087f9209b9a2924c32
+    SHA256=31179f8f0d880a3176e761723ee95302f95008cbfffa51f1f664a8cf6cd99fc2
   Verify: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
-    SHA256=17399b877202c89a88e14b25b052c07b17d47aac036961a954cf526ed78bf325
-  YES pack: docs/platform/AIPIFY_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1_YES_PACK.text
+    SHA256=c1530eab16f5ee539a68bc65669754088a82492bd1d7dd7f858478e96b0ced65
 
-EXPECTED AFTER D APPLY
-  Those five rows visibility=authenticated · bodies unchanged · UnoNight FAQs untouched
+EXPECTED AFTER D
+  still_public=0 · now_authenticated=5 · rows_present=5 · backup_rows=5
 
 ════════════════════════════════════════════════════════════════════════
-COPY/PASTE OWNER REPLIES (SEPARATE)
+COPY/PASTE OWNER REPLIES (SEPARATE — THEN APPLY IN ORDER)
 ════════════════════════════════════════════════════════════════════════
 For C:
 YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
@@ -162,6 +101,10 @@ confirm_no_customer_tenant_mutation=true
 confirm_content_ownership_reviewed=true
 confirm_reviewed_publish_set=662
 confirm_quarantine_set=12
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
 
 For D:
 YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
@@ -171,19 +114,9 @@ confirm_visibility_only=true
 confirm_preserve_body=true
 confirm_ownership_guest_ops_authenticated=true
 confirm_no_customer_private_knowledge_exposure=true
-
-════════════════════════════════════════════════════════════════════════
-GITHUB (pushed seal)
-════════════════════════════════════════════════════════════════════════
-commit=758d2224410111f5c659b29e5357329f52a37a82
-branch=agent/v5-platform-auth-operational
-tree=https://github.com/aipify-project/aipify-platform/tree/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates
-C forward=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
-C rollback=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
-C verify=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
-D forward=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
-D rollback=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
-D verify=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
-pack=https://github.com/aipify-project/aipify-platform/blob/758d2224410111f5c659b29e5357329f52a37a82/docs/platform/AIPIFY_KC_P0_CONDITIONAL_YES_PACK_CD_V5.text
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
 
 END — Aipify works for you.
