@@ -4,47 +4,49 @@ DATE: 2026-12-16
 AGENT: Agent 1
 REPO: aipify-project/aipify-platform
 BRANCH: agent1/complete-family-catalog-pricing-store-v7
+HEAD: c6e4e7f34 (fix catalog circular import + sealed addon matrix + CSP seller load)
+PR: #1029
 BASELINE_MAIN: 448c5f820 (#1028 seller V5 owner QA correction merged)
 FEATURE_OWNER: CUSTOMER APP / commercial catalog (Agent 1)
 
 STATUS_SEPARATION
-  CODE_COMPLETE (catalog info slice): YES
-  MERGED: pending
+  CODE_COMPLETE (catalog info slice): YES — pending Vercel green on #1029
+  MERGED: pending (#1029)
   PRODUCTION_DEPLOYED: pending
-  CATALOG_COMPLETE: CODE — sealed families Web/Bedrift/Sales Partner/Design Pack/Booking/Rental always present when presentInCatalog
-  ALL_APPROVED_PRICES_VISIBLE: CODE — sealed LIVE manifest fills display prices (no offerId); checkout remains fail-closed
-  PRODUCT_INFO_COMPLETE: PARTIAL — locales for Booking/Rental cards; Storage/FAQ/Product Space packs not yet injected as family cards
+  CATALOG_COMPLETE: CODE — sealed families + addon matrix (storage tiers, space packs, extra domain/employee) via sealed manifests; no offerId on display-only rows
+  ALL_APPROVED_PRICES_VISIBLE: CODE — LIVE storage Stripe IDs; space packs priced, stripePriceId null until bind YES
+  PRODUCT_INFO_COMPLETE: PARTIAL — plan comparison polish + Product Center parity still open
   SHARED_DETAIL_RUNTIME_VERIFIED: NOT_RUN
-  ADD_ON_MATRIX_VISIBLE: NOT_RUN (Storage 12 / Space Pack 4 binding evidence not re-audited)
+  ADD_ON_MATRIX_VISIBLE: CODE_ONLY — 6×2 storage + FAQ/Product space pack rows in Produktbutikk
   CUSTOMER_SELECTOR_VERIFIED: NOT_RUN
-  SELLER_CARD_AND_LIST_VERIFIED: NOT_RUN this slice
+  SELLER_CARD_AND_LIST_VERIFIED: CODE_ONLY — Core variant×interval rows on my-products; attribution copy per variant still partial
   SELLER_ATTRIBUTION_VERIFIED: NOT_RUN
   KOMPIS_CATALOG_RUNTIME_VERIFIED: BLOCKED Agent 2
-  PURCHASE_ENTITLEMENT_FUNCTIONAL_ACCESS_VERIFIED: false (no new checkout open)
+  PURCHASE_ENTITLEMENT_FUNCTIONAL_ACCESS_VERIFIED: false (checkout fail-closed)
   STORAGE_RUNTIME_VERIFIED: false
-  BOOKING_RUNTIME_VERIFIED: false (info+prices only; Kommer snart)
-  RENTAL_RUNTIME_VERIFIED: false (info+prices only; Kommer snart)
+  BOOKING_RUNTIME_VERIFIED: false (info+prices; Kommer snart)
+  RENTAL_RUNTIME_VERIFIED: false (info+prices; Kommer snart)
   PURCHASE_ACTIVATED: false per gated families
   PRODUCTION_RUNTIME_VERIFIED: NOT_RUN
   OWNER_VISUAL_QA: not_run
+  V6_OVERALL_COMPLETE: false
+  V7_OVERALL_COMPLETE: false
   OVERALL_COMPLETE: false
 
-WHAT CHANGED
-  - buildCustomerCatalog injects aipify_booking + aipify_rental as coming_later with sealed prices
-  - Empty Platform prices enriched from sealed LIVE manifests (never invent; never attach offerId)
-  - Design Pack empty entitlement → coming_later (not “status unavailable”) + sealed one-time price
-  - Category booking_rental + locales en/no/sv/da/pl/uk/es
-  - Store card CTA: Se priser og produktinfo for coming_later / priced not_licensed
-  - Grow-with-Aipify: owned Web/Bedrift → Open (not re-buy)
+WHAT CHANGED (c6e4e7f34)
+  - catalog-types.ts breaks model ↔ sealed-family-display circular import (Vercel/typecheck blocker)
+  - sealed-addon-catalog.ts + storage/space-pack manifests inject add-on cards into buildCustomerCatalog
+  - seller-aipify-catalog-load.ts — CSP SALE channel variants + commission slots → seller panel rows
+  - Grow: booking/rental coming-soon + storage rec; grow.items i18n en + no/sv/da/pl/uk/es
 
 PRESERVED
   - 51 Stripe bindings · checkout gates · Design Pack / Booking / Rental purchasable=false
   - Commercial activation YES pack · no protected SQL · no Stripe writes
 
 REMAINING
-  - Storage + FAQ/Product Space Pack family cards from approved addendum evidence
-  - Plan comparison Level 3 UI polish for 6-tier Booking/Rental
-  - Seller catalog same sealed projection + commission slots
+  - Green Vercel on #1029 → merge → LIVE smoke
+  - Reconciliation report manifest vs Core (no silent drift)
+  - Seller per-variant referral query params + month/year toggle UX
   - Runtime T01–T08 with auth session
   - Owner visual QA after Production SUCCESS
 
