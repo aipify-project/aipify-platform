@@ -1,0 +1,148 @@
+AIPIFY AGENT 5 — ENTERPRISE BOOKING / RENTAL / CALENDAR / CONNECT OPERATIONAL COMPLETION V6 RESULT
+Date: 2026-12-16
+Agent: 5
+Authority: AIPIFY_AGENT_5_ENTERPRISE_BOOKING_RENTAL_CALENDAR_CONNECT_OPERATIONAL_COMPLETION_V6
+Repo: aipify-project/aipify-platform
+Branch: agent/booking-rental-calendar-connect-operational-completion-v6-20261216
+Baseline main: 69aee9bf8 (includes #1000 V5 6e42896ce, #1003 Wix 121bab189)
+
+OVERALL_COMPLETE=false
+
+════════════════════════════════════════════════════════════════════════
+LANE FLAGS (SEPARATE — NO GLOBAL OPERATIONAL FROM FIXTURE/MERGE)
+════════════════════════════════════════════════════════════════════════
+
+BOOKING
+  CODE_COMPLETE=true (V2 engine + V5 product + apt610 center RPC path + V6 status overlay)
+  MERGED=pending this PR
+  PRODUCTION_DEPLOYED=unknown (await green merge)
+  RUNTIME_EVIDENCE=fixture (+ existing apt610 RPC reads; booking_v2 durable NOT verified)
+  OWNER_VISUAL_QA=NOT_RUN
+  OPERATIONAL=false
+  SCHEMA_READY=false (overlap candidate prepared, not applied)
+  ENTITLEMENT_READY=false
+  PURCHASE_ACTIVATED=false
+  OVERALL_COMPLETE=false
+
+RENTAL
+  CODE_COMPLETE=true (lifecycle + APP pages + /api/rental/center honest fixture gateway)
+  MERGED=pending this PR
+  PRODUCTION_DEPLOYED=unknown
+  RUNTIME_EVIDENCE=fixture (API no longer client-only; still not durable LIVE)
+  OWNER_VISUAL_QA=NOT_RUN
+  OPERATIONAL=false
+  SCHEMA_READY=false
+  ENTITLEMENT_READY=false
+  PURCHASE_ACTIVATED=false
+  OVERALL_COMPLETE=false
+
+CALENDAR
+  CODE_COMPLETE=true (shared projection contracts)
+  OPERATIONAL=false
+  RUNTIME_EVIDENCE=fixture
+
+CONNECT
+  CODE_COMPLETE=true (#968/#980/#1000/#1003)
+  OPERATIONAL=false
+  ROBOTS=false
+  DURABLE_PERSISTENCE_VERIFIED=false
+
+WIX
+  CODE_COMPLETE=true (#1003)
+  OPERATIONAL=false
+  CREDENTIALS/WEBHOOKS/MARKETPLACE=YES-gated
+
+LICENSE / PURCHASE
+  STRIPE_24_PRESERVED=true
+  CHECKOUT_OPEN=false
+  OPERATIONAL=false
+
+WIDGET (Page Studio)
+  CODE_COMPLETE=true (contracts)
+  LIVE_EMBED=YES-gated
+  OPERATIONAL=false
+
+WORKER
+  NEW_WORKER=false
+  ROBOTS=false
+
+════════════════════════════════════════════════════════════════════════
+V6 MASTER COVERAGE (40–49 + prior 01–39 compatible) — SUMMARY
+════════════════════════════════════════════════════════════════════════
+
+40 Product identities separate Booking/Rental     DONE (keys + entitlements contracts)
+41 Object capacity not listings                  DONE (capacity engine; Solo 5 concurrent deny fixture)
+42 Booking appointments/accommodation            PARTIAL (APP+RPC center; durable overlap OPEN)
+43 Rental lifecycle/APP                          PARTIAL (APP+API fixture; durable schema OPEN)
+44 Commercial 6 tiers / 24 prices                DONE (registries; purchasable=false)
+45 Family integration                            PARTIAL (handoffs; live embed/assistant quota A1/A2)
+46 Staged implementation                         DONE (delta on shared engine; no parallel)
+47 E2E acceptance A–H                            BLOCKED (durable staging + SQL YES + purchase YES)
+48–49 Stripe registries                          DONE (preserved; no re-reconcile this lane)
+
+Sections 01–39 compatible requirements: treated as binding minimum already delivered in V4/V5 code where applicable; remaining blockers are protected YES items below — not re-audited as new foundation.
+
+Acceptance cases requiring durable DB + concurrent sessions + owner staging tenant:
+  HOLD_CONFLICT, APPROVE_CONFIRM, CROSS_PRODUCT_LOCK, RENTAL_HANDOVER_RETURN,
+  CONNECT_WRONG_TENANT_REPLAY, WIX_ROUTE_NONDUP, A1_PAYMENT_TO_LICENSE
+  → BLOCKED until overlap SQL YES + entitlement activation + authorized staging.
+
+Fixture evidence retained from V5 (do not re-run unchanged suites as proof of LIVE):
+  enterprise-e2e-v4 / v5 / wix-billing.contract — previously reported green.
+
+New targeted tests this PR: operational-completion-v6.test.ts (SQL SHA + gates).
+Local verification (once, before push):
+  npx tsx --test lib/aipify-booking-rental/operational-completion-v6.test.ts → 4 pass / 0 fail
+  npx tsc --noEmit -p tsconfig.json → exit 0 (0 error TS)
+
+════════════════════════════════════════════════════════════════════════
+SQL ARTIFACTS (VERIFIED BYTES — NOT APPLIED)
+════════════════════════════════════════════════════════════════════════
+
+Forward  Path supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
+         SHA256 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
+Rollback Path supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
+         SHA256 ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
+Verify   Path supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
+         SHA256 dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
+Pack: docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_SQL_YES_PACK.text
+Token: YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_<OWNER>
+Customer data preservation: additive CREATE only; rollback drops booking_v2_* only.
+EXECUTED=false — no Production Core apply in this lane.
+
+════════════════════════════════════════════════════════════════════════
+PROTECTED YES STILL REQUIRED
+════════════════════════════════════════════════════════════════════════
+
+1. Overlap SQL apply (above)
+2. Purchase / checkout open (after operational evidence)
+3. Customer entitlement activation
+4. Connect robots / live provider credentials
+5. Wix credentials / webhooks / marketplace (separate tokens from #1003 pack)
+6. Page Studio live embed
+7. A3 outbound arm
+8. Public ChatGPT/MCP
+
+════════════════════════════════════════════════════════════════════════
+OWNER REVIEW ROUTES
+════════════════════════════════════════════════════════════════════════
+
+/app/appointments (existing center RPC)
+/app/rental (now loads /api/rental/center — fixture status honest)
+Requires A2 login / email OTP per owner policy — no auth bypass in this lane.
+
+════════════════════════════════════════════════════════════════════════
+WHAT THIS PR CHANGES
+════════════════════════════════════════════════════════════════════════
+
+- lib/aipify-booking-rental/v6/* operational status + rental center gateway
+- GET /api/rental/center (auth required)
+- Appointment center overlays v6_operational gates (no fake durable claim)
+- AipifyRentalPanel fetches server center (not client-only fixture import)
+- SQL YES pack V6 + RESULT
+- Targeted V6 gate/SHA tests
+
+Does NOT: apply SQL, open checkout, activate entitlements, arm outbound, enable robots,
+or claim Production operational booking/rental.
+
+END.
