@@ -1,0 +1,40 @@
+AIPIFY APP KOMPIS TENANT INTELLIGENCE RESTORE V1 — RESULT
+Date: 2026-12-16 | Agent 2
+Branch: fix/app-kompis-tenant-intelligence-restore
+
+OWNER CORRECTION (#1037 follow-up)
+Empty tenant must not strip authorized customer knowledge. Abort reliability
+must not replace Core intelligence with canned FAQ.
+
+FIX
+1) loadCompanionTenantContextLite — org, license, permissions, discovery,
+   identity, memory, business-pack summary — WITHOUT full pack/domain fan-out.
+   APP / Growth / Merchant ask paths use lite + supabase; Platform/public stay empty.
+2) Commercial answers load Agent 1 Product Store via loadAppCatalogForKompisAsk
+   (same path as /app/explore: billing + sealed catalog + Core software catalog).
+   No parallel catalog; unavailable reads stay unverified.
+3) Product cards + Lucide/product icons + action buttons in Kompis shell;
+   thumbs feedback preserved; message-language answers for all workspaces.
+4) Seller address: “Kan jeg endre adressen min?” → /app/profile (Agent 1 canonical).
+5) Platform provisjon path from #1037 retained.
+
+TESTS
+app-commercial-intelligence.test.ts PASS
+functional-final-correction-v3.test.ts PASS
+platform-admin-answer-policy.test.ts PASS
+kompis-navigation.test.ts PASS
+seller-workspace-guidance.test.ts PASS
+
+LIVE OWNER QUESTIONS (code routing)
+1) Hvilke produkter kan jeg bruke? → entitlement + Product Store appendix
+2) Hvilke moduler kan jeg bestille? → commercial discovery (catalog)
+3) Kan jeg selge Aipify-produkter? → Seller vs Sales Partner + catalog card
+4) Hvor legger jeg inn provisjon? → Platform commission-rates (unchanged)
+5) Kan jeg endre adressen min? → seller profile address guidance
+
+Website Kompis public chain: untouched.
+Protected SQL/config: none.
+
+AUTHENTICATED RUNTIME QA: pending owner session / Production deploy of this PR.
+
+END

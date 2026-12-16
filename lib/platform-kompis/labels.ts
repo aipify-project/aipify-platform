@@ -101,6 +101,11 @@ export type PlatformKompisAssistantLabels = {
   openDeepLink: string;
   suggestedActions: string;
   openAction: string;
+  productStateActive: string;
+  productStateLifetime: string;
+  productStateAvailable: string;
+  productStateComingSoon: string;
+  productStateUnknown: string;
   poweredByAipify: string;
   quickActionGetStarted: string;
   quickActionFindInfo: string;
@@ -246,6 +251,11 @@ export function buildPlatformKompisAssistantLabels(
     openDeepLink: t(`${p}.openDeepLink`),
     suggestedActions: t(`${p}.suggestedActions`),
     openAction: t(`${p}.openAction`),
+    productStateActive: t(`${p}.productStateActive`),
+    productStateLifetime: t(`${p}.productStateLifetime`),
+    productStateAvailable: t(`${p}.productStateAvailable`),
+    productStateComingSoon: t(`${p}.productStateComingSoon`),
+    productStateUnknown: t(`${p}.productStateUnknown`),
     poweredByAipify: t(`${p}.poweredByAipify`),
     quickActionGetStarted: t(`${p}.quickActionGetStarted`),
     quickActionFindInfo: t(`${p}.quickActionFindInfo`),

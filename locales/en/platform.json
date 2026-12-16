@@ -10761,7 +10761,13 @@
       "appSellerVsSalesPartnerNextStep": "Use Apply to Aipify Seller for the seller program, or open Sales Partner if you want a seller network for your own organization.",
       "actionAppExplore": "Open Product Store",
       "actionSalesPartnerProduct": "Open Sales Partner product",
-      "appCommercialCatalogUnverifiedIntro": "Published catalog for orientation — ownership could not be verified, so these are not purchase recommendations against a confirmed empty owned set:"
+      "appCommercialCatalogUnverifiedIntro": "Published catalog for orientation — ownership could not be verified, so these are not purchase recommendations against a confirmed empty owned set:",
+      "actionSellerProfile": "Open My profile",
+      "productStateActive": "Licensed · Active",
+      "productStateLifetime": "Lifetime",
+      "productStateAvailable": "Available",
+      "productStateComingSoon": "Coming soon",
+      "productStateUnknown": "Status unavailable"
     },
     "hub": {
       "title": "Platform {name}",

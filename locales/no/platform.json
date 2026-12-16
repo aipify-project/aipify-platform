@@ -10516,7 +10516,13 @@
       "appSellerVsSalesPartnerNextStep": "Bruk Søk Aipify Seller for selgerprogrammet, eller åpne Sales Partner hvis du vil ha et selgernettverk for egen organisasjon.",
       "actionAppExplore": "Åpne Produktbutikken",
       "actionSalesPartnerProduct": "Åpne Sales Partner-produkt",
-      "appCommercialCatalogUnverifiedIntro": "Publisert katalog til orientering — eierskap kunne ikke verifiseres, så dette er ikke kjøpsanbefalinger mot et bekreftet tomt eiersett:"
+      "appCommercialCatalogUnverifiedIntro": "Publisert katalog til orientering — eierskap kunne ikke verifiseres, så dette er ikke kjøpsanbefalinger mot et bekreftet tomt eiersett:",
+      "actionSellerProfile": "Åpne Min profil",
+      "productStateActive": "Lisensiert · Aktiv",
+      "productStateLifetime": "Lifetime",
+      "productStateAvailable": "Tilgjengelig",
+      "productStateComingSoon": "Kommer snart",
+      "productStateUnknown": "Status utilgjengelig"
     },
     "hub": {
       "title": "Plattform {name}",

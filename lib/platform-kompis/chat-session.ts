@@ -29,12 +29,24 @@ export type PlatformKompisChatNavigationAction = {
   surface: string;
 };
 
+export type PlatformKompisChatProductCard = {
+  id: string;
+  title: string;
+  href: string | null;
+  iconId: string;
+  state: string;
+  lifetime: boolean;
+  checkoutEnabled: boolean;
+  priceLabel: string | null;
+};
+
 export type PlatformKompisChatMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
   sources?: Array<{ id: string; label: string; href?: string }>;
   actions?: PlatformKompisChatNavigationAction[];
+  productCards?: PlatformKompisChatProductCard[];
   videoRecommendations?: PlatformKompisChatVideoRecommendation[];
 };
 
@@ -120,7 +132,10 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
         if (
           !a.href.startsWith("/app") &&
           !a.href.startsWith("/platform") &&
-          !a.href.startsWith("/partners")
+          !a.href.startsWith("/partners") &&
+          a.href !== "/growth-partners" &&
+          a.href !== "/start" &&
+          a.href !== "/"
         ) {
           continue;
         }
@@ -142,12 +157,39 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
       }
       if (parsedActions.length > 0) actions = parsedActions;
     }
+    let productCards: PlatformKompisChatProductCard[] | undefined;
+    if (Array.isArray(row.productCards)) {
+      const parsedCards: PlatformKompisChatProductCard[] = [];
+      for (const item of row.productCards) {
+        if (!item || typeof item !== "object") continue;
+        const c = item as Record<string, unknown>;
+        if (typeof c.id !== "string" || typeof c.title !== "string") continue;
+        const href =
+          typeof c.href === "string" &&
+          (c.href.startsWith("/app/") || c.href === "/app") &&
+          !c.href.includes("://")
+            ? c.href
+            : null;
+        parsedCards.push({
+          id: c.id,
+          title: c.title,
+          href,
+          iconId: typeof c.iconId === "string" ? c.iconId : "product.generic",
+          state: typeof c.state === "string" ? c.state : "unknown",
+          lifetime: c.lifetime === true,
+          checkoutEnabled: c.checkoutEnabled === true,
+          priceLabel: typeof c.priceLabel === "string" ? c.priceLabel : null,
+        });
+      }
+      if (parsedCards.length > 0) productCards = parsedCards;
+    }
     out.push({
       id: row.id,
       role: row.role,
       content: row.content,
       sources,
       actions,
+      productCards,
       videoRecommendations,
     });
   }

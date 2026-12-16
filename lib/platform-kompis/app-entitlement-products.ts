@@ -129,6 +129,7 @@ export type AppEntitlementProductsAnswer = {
   answer: string;
   actionKeys: string[];
   confidence: "high" | "medium";
+  productCards?: import("./load-app-catalog-for-ask").KompisCatalogProductCard[];
 };
 
 export function buildAppDesignPackActivationAnswer(input: {
@@ -274,7 +275,11 @@ export async function buildAppEntitlementProductsAnswer(input: {
     lines.push("");
     lines.push(t("platform.platformKompis.assistant.appProductsDesignPackNote"));
 
-    const commercial = await buildAppEntitlementCommercialAppendix({ t, locale }).catch(() => null);
+    const commercial = await buildAppEntitlementCommercialAppendix({
+      t,
+      locale,
+      supabase,
+    }).catch(() => null);
     if (commercial?.appendix) {
       lines.push("");
       lines.push(commercial.appendix);
@@ -309,6 +314,7 @@ export async function buildAppEntitlementProductsAnswer(input: {
       answer: lines.filter(Boolean).join("\n").trim(),
       actionKeys,
       confidence,
+      productCards: commercial?.productCards,
     };
   } catch {
     return { ok: false, errorCode: "entitlement_unavailable" };
