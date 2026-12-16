@@ -1,0 +1,86 @@
+AIPIFY AGENT 4 — KOMPIS OPERATOR INTELLIGENT STUDIO TOOL ALLOWLIST
+STAGING YES PACK V6 (APPLY FIRST)
+Date: 2026-12-16
+Status: AWAITING OWNER TOKEN — not applied
+EXECUTED=false
+Same candidate bytes as Production pack; target is Staging Core only.
+LIVE publish arm remains false.
+
+════════════════════════════════════════════════════════════════════════
+COPY/PASTE OWNER TOKEN (exact — no placeholders)
+════════════════════════════════════════════════════════════════════════
+
+YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_STAGING_CORE_AIPIFY_GROUP_AS
+
+════════════════════════════════════════════════════════════════════════
+TARGET
+════════════════════════════════════════════════════════════════════════
+
+Supabase Staging Core ONLY — auedugihkduoaikfusqe
+Do NOT apply to Production (qbcqoixhrvhnuwphefvw) with this token.
+Do not treat merge #1021, Preview Ready, or RESULT as YES.
+Scope: replace public._kompis_operator_tool_allowed IN-list only.
+Apply-side effects = 0 (no drafts, runs, approvals, publishes, entitlements).
+Does NOT arm LIVE website publish/rollback.
+
+════════════════════════════════════════════════════════════════════════
+ALLOWLIST DELTA (verified)
+════════════════════════════════════════════════════════════════════════
+
+Baseline: supabase/migrations/20261936100000_kompis_website_tools_core_approval_v1.sql (41 tools)
+Candidate: 42 tools
+ADDED ONLY: website_intelligent_studio_build
+REMOVED: (none)
+Unknown tools remain rejected. Tool does NOT require CORE.APPROVAL (draft-only).
+
+════════════════════════════════════════════════════════════════════════
+FORWARD
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.sql
+SHA256: e2fa4c2602d9c18b254e7c26c5605b628b0849796a4ec7861721bbc19ed1557e
+https://github.com/aipify-project/aipify-platform/blob/45894fb1a299430f857c68d2b48e17e418177546/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.sql
+
+Apply example (after YES only):
+  node scripts/supabase-apply-sql.mjs exec --project auedugihkduoaikfusqe --file <ABS_FORWARD>
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.rollback.sql
+SHA256: c986439522a47b17e9fb5cd9497039acdaa9d0a483d48e7007c0fff6f302987e
+https://github.com/aipify-project/aipify-platform/blob/45894fb1a299430f857c68d2b48e17e418177546/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.rollback.sql
+
+════════════════════════════════════════════════════════════════════════
+VERIFY
+════════════════════════════════════════════════════════════════════════
+
+Path: supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.verify.sql
+SHA256: c6848f5439053d7b813f3b25bd9359a23d36356b922e04d8522bb9b311726f82
+https://github.com/aipify-project/aipify-platform/blob/45894fb1a299430f857c68d2b48e17e418177546/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.verify.sql
+
+Expect VERIFY_PASS; website_page_draft_create still allowed; unknown tool rejected;
+website_intelligent_studio_build not CORE.APPROVAL.
+
+════════════════════════════════════════════════════════════════════════
+POST-APPLY STAGING SMOKE (A4 — after workspace ready)
+════════════════════════════════════════════════════════════════════════
+
+1) Entitled APP session on Staging → Kompis plan the build-website prompt
+2) Approve → execute → draftIds + studioOpenPath (/app/website/page-studio)
+3) Manual edit + save + reload; Design Studio save/reopen if entitled
+4) Record redacted org/draft/version IDs in V6 RESULT
+5) Only then request Production allowlist YES (separate token)
+
+════════════════════════════════════════════════════════════════════════
+NOT INCLUDED
+════════════════════════════════════════════════════════════════════════
+
+Production allowlist · LIVE publish/rollback arm · Stripe charges · DNS ·
+frozen public chain · UnoNight · live customer mutations · auth/MFA changes
+
+GitHub merge SHA (code on main): 45894fb1a299430f857c68d2b48e17e418177546
+PR: https://github.com/aipify-project/aipify-platform/pull/1021
+
+END.

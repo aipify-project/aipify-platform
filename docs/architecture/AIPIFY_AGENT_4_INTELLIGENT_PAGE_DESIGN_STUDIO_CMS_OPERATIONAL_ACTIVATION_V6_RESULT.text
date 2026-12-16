@@ -1,92 +1,80 @@
 AIPIFY_AGENT_4_INTELLIGENT_PAGE_DESIGN_STUDIO_CMS_OPERATIONAL_ACTIVATION_V6_RESULT
-Agent 4 | 2026-12-16
-BASELINE: origin/main @ a26a672b4 (merged #1015 V5 native hub entry)
-BRANCH: agent4/page-studio-design-cms-operational-activation-v6-20261216
-COMMIT: 98af666b263247a123509b5a085ad784eea00804
-FROZEN Website Kompis public chain: untouched (validate:deployment freeze PASS)
+Agent 4 | 2026-12-16 (post-merge update)
+BASELINE MERGE: PR #1021 → main @ 45894fb1a299430f857c68d2b48e17e418177546
+PRIOR CODE: 682ff86ce (PR head) · allowlist candidates unchanged SHA256
+FROZEN Website Kompis public chain: untouched
 LIVE arm: PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED=false
   arm SHA256: 59cdfd25d1f5b14fc62764a5ba1bcc262ea0d955629dcb13eb478fad2d277f76
 
 ================================================================================
 FLAGS (evidence-only)
 ================================================================================
-CODE_COMPLETE: YES (this V6 delta — local validate:deployment PASS; unit tests PASS)
-MERGED: pending this V6 PR
-PRODUCTION_DEPLOYED: pending automatic main deploy after merge
-STAGING_TENANT_READY: false — setup pack delivered (see below)
-NATIVE_APP_ENTRY_VERIFIED: CODE_PATH_VERIFIED (prior #1015) — browser staging session not run
-KOMPIS_BUILD_VERIFIED: CODE_PATH_VERIFIED (planner+executor+bridge) — Production Operator
-  run blocked until allowlist YES applied; generate API path already present
-ACTUAL_DRAFT_PERSISTENCE_VERIFIED: prior generate/persist path retained; staging IDs not re-proven
-DESIGN_STUDIO_PERSISTENCE_VERIFIED: prior path retained; not retested live this turn
-DESIGN_PACK_LICENSE_ACCESS_VERIFIED: surface/path prior; LIVE entitlement A1
+CODE_COMPLETE: YES
+MERGED: YES (#1021 → 45894fb1a)
+PRODUCTION_DEPLOYED: pending — Vercel Production Queued for 45894fb1a
+  (aipify-platform + aipify-platform-iz5z · unonight-platform-s-projects)
+STAGING_TENANT_READY: false — setup + peer handoffs delivered
+NATIVE_APP_ENTRY_VERIFIED: CODE_PATH_VERIFIED (#1015/#1021)
+KOMPIS_BUILD_VERIFIED: CODE_PATH_VERIFIED — Staging/Production Operator allowlist
+  not applied yet (Staging YES pack prepared first)
+ACTUAL_DRAFT_PERSISTENCE_VERIFIED: false on Staging (await workspace)
+DESIGN_STUDIO_PERSISTENCE_VERIFIED: false on Staging (await workspace)
+DESIGN_PACK_LICENSE_ACCESS_VERIFIED: deferred to A1 test grant
 WEBSITE_RUNTIME_PUBLISH_VERIFIED: false
 ROLLBACK_VERIFIED: false
-WHITE_LABEL_APPLICATION_VERIFIED: prior SP path retained; not retested live
-BOOKING_RENTAL_EMBED_VERIFIED: contracts consumed; live embed A5 YES-gated
+WHITE_LABEL_APPLICATION_VERIFIED: prior path retained
+BOOKING_RENTAL_EMBED_VERIFIED: contracts only
 FROZEN_PUBLIC_CHAIN_PRESERVED: true
 OWNER_VISUAL_QA: pending
-RUNTIME_EVIDENCE: false — isolated entitled staging tenant/site unavailable to agent
-OPERATIONAL: OPEN until staging + allowlist YES (+ publish YES for F1c)
+RUNTIME_EVIDENCE: false
+OPERATIONAL: OPEN
 OVERALL_COMPLETE: false
 
 ================================================================================
-PRIOR-SCOPE MATRIX
+ALLOWLIST DELTA (verified 2026-12-16)
 ================================================================================
-#977/#986/#989/#994/#998/#1009 editor/CMS/persist/SEO/sections: DONE (not rebuilt)
-#1015 native hub/nav/AppHubShell: MERGED a26a672b4
-Kompis NL → multi-page Intelligent Studio via Operator tool: DONE code (this V6)
-SQL allowlist parity for new tool: OPEN — YES pack sealed, not applied
-Staging entitled tenant/site: BLOCKED — setup pack
-Publish/rollback HTTP proof: BLOCKED — staging + LIVE YES
-Design Pack paid checkout: DEFERRED — A1 separate YES
-Frozen public chain edits: DONE preserve (none)
+Baseline tools: 41
+Candidate tools: 42
+ADDED ONLY: website_intelligent_studio_build
+REMOVED: none
+FORWARD SHA256: e2fa4c2602d9c18b254e7c26c5605b628b0849796a4ec7861721bbc19ed1557e
+ROLLBACK SHA256: c986439522a47b17e9fb5cd9497039acdaa9d0a483d48e7007c0fff6f302987e
+VERIFY SHA256: c6848f5439053d7b813f3b25bd9359a23d36356b922e04d8522bb9b311726f82
 
 ================================================================================
-V6 CODE DELTA
+CONDITIONAL APPROVAL PACKAGE (ordered gates)
 ================================================================================
-lib/website-page-studio/kompis-operator-bridge.ts
-  — NL → generateIntelligentWebsiteFromIntent → persistIntelligentWebsiteDocuments
-  — returns studioOpenPath, draftIds, pageIds; livePublicationArmed always false
-lib/kompis-operator/tools-registry.ts — website_intelligent_studio_build
-lib/kompis-operator/planner.ts — intent before website_overview (build website ≠ overview)
-lib/kompis-operator/executor.ts — A4 handler via bridge + catalog entitlements
-lib/kompis-operator/website-presentation.ts + labels.ts + locales en/no/sv/da/pl/uk/es
-supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.{sql,rollback.sql,verify.sql}
-tests: kompis-operator + website-tools-core-approval + website-page-studio 11/11
-validate:deployment: PASS (freeze · routes · tsc · imports)
+Master:
+  docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_CMS_CONDITIONAL_APPROVAL_PACKAGE_V6.text
 
-Prompt covered: "Build a professional website for my company with a home page, services, about, contact and booking."
-→ intent website_intelligent_studio_build → tool website_intelligent_studio_build
+G1 Staging workspace/entitlements — A1/A2/A5 handoffs + setup pack
+G2 Staging allowlist FIRST:
+  Token YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_STAGING_CORE_AIPIFY_GROUP_AS
+  Pack: …_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_STAGING_YES_PACK_V6.text
+  Target: auedugihkduoaikfusqe
+G3 Staging draft + Page/Design Studio persistence proof (A4 after G1–G2)
+G4 Production allowlist ONLY after G3 PASS:
+  Token YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_PRODUCTION_CORE_AIPIFY_GROUP_AS
+  Pack: …_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_YES_PACK_V6.text
+  Target: qbcqoixhrvhnuwphefvw
+G5 Scoped publish/rollback (Staging site + exact revision IDs):
+  Token YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1 (existing sealed)
 
-================================================================================
-OWNER ACTIONS (dependency order)
-================================================================================
-1) Merge this V6 PR when both required Vercel Preview checks green (ordinary code)
-2) Staging setup: docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_STAGING_TENANT_SETUP_PACK_V6.text
-   A2 login · A1 kompis_web test entitlement · A5 site/domain only if publish proof needed
-3) Allowlist YES (Operator tool on Core):
-   docs/architecture/AIPIFY_AGENT_4_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_YES_PACK_V6.text
-   Token: YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_PRODUCTION_CORE_AIPIFY_GROUP_AS
-   FORWARD SHA256: e2fa4c2602d9c18b254e7c26c5605b628b0849796a4ec7861721bbc19ed1557e
-   ROLLBACK SHA256: c986439522a47b17e9fb5cd9497039acdaa9d0a483d48e7007c0fff6f302987e
-   VERIFY SHA256: c6848f5439053d7b813f3b25bd9359a23d36356b922e04d8522bb9b311726f82
-4) After drafts proven on staging, LIVE publish/rollback remains separate:
-   YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1 (existing sealed pack; arm still false)
-
-Do NOT treat merge, Preview Ready, or this RESULT as publish/allowlist YES.
+Peer handoffs:
+  A1: AIPIFY_AGENT_4_TO_AGENT_1_STAGING_ENTITLEMENT_HANDOFF_V6.text
+  A2: AIPIFY_AGENT_4_TO_AGENT_2_STAGING_IDENTITY_HANDOFF_V6.text
+  A5: AIPIFY_AGENT_4_TO_AGENT_5_STAGING_SITE_HANDOFF_V6.text
 
 ================================================================================
-PEER HANDOFFS
+OWNER ACTIONS NOW (dependency order)
 ================================================================================
-A2: staging APP identity; shared action gateway already routes Operator plans — A4 handler wired
-A1: staging kompis_web (and optional design_pack / sales_partner) test entitlement — no charge
-A3: publish lifecycle intents remain disarmed
-A5: staging domain/install only if F1c publish proof required; booking embed arm separate
+1) Confirm Production deploy Ready for 45894fb1a (auto after merge — Queued at report time)
+2) A1/A2/A5 complete shared Staging workspace per handoffs
+3) Send Staging allowlist YES (token above) → FORWARD → VERIFY on Staging
+4) A4 runs F1a/F1b persistence smoke → update this RESULT
+5) Then Production allowlist YES (conditional)
+6) Then publish/rollback YES with exact Staging revision IDs only
 
-Native review paths (entitled APP):
-  /app/website-kompis → /app/website/page-studio
-  /app/website-kompis/design-studio
-  /app/sales-partner/settings?tab=recruitment
+Do NOT treat this RESULT as any YES.
 
 END.

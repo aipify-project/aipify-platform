@@ -1,0 +1,38 @@
+AIPIFY AGENT 4 → AGENT 2
+STAGING IDENTITY / APP SESSION HANDOFF V6
+Date: 2026-12-16
+Purpose: Ordinary APP identity for shared isolated Staging Page Studio workspace
+A4 owns: website/editor/CMS runtime consumption
+A2 owns: APP auth · shell · entitlement read resolution · Kompis Operator gateway
+
+════════════════════════════════════════════════════════════════════════
+REQUEST
+════════════════════════════════════════════════════════════════════════
+
+1) Ordinary APP login ready for Staging-linked identity (email OTP OK)
+   - Prefer dedicated Staging mailbox / known test user — not Platform MFA path
+   - Owner or admin role on the shared Staging org (with A1)
+2) Confirm entitled session can reach native routes:
+   /app/website-kompis · /app/website/page-studio · /app/website-kompis/design-studio
+3) Kompis Operator create-run / approve / execute available for that org
+   (After Staging allowlist YES — tool website_intelligent_studio_build)
+4) No auth bypass · no service-role · no Production customer identity mutation
+
+demo@aipify.ai alone is NOT org/entitlement/authorization — coordinate with A1
+if that mailbox is reused for Staging registration.
+
+Return to A4:
+  auth user present (yes/no) · organization_id · role · APP host URL for Staging/Preview ·
+  any gate blocking Kompis Operator runs
+
+════════════════════════════════════════════════════════════════════════
+RELATED
+════════════════════════════════════════════════════════════════════════
+
+Consolidated pack:
+  docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_CMS_CONDITIONAL_APPROVAL_PACKAGE_V6.text
+Staging allowlist YES (owner):
+  YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_STAGING_CORE_AIPIFY_GROUP_AS
+Code main: 45894fb1a (#1021)
+
+END.

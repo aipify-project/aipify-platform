@@ -1,0 +1,37 @@
+AIPIFY AGENT 4 → AGENT 5
+STAGING SITE / DOMAIN / INSTALL HANDOFF V6
+Date: 2026-12-16
+Purpose: Authorized test website for Page Studio CMS publish/rollback proof (G5)
+A4 owns: Page Studio drafts · CMS candidate · YES-gated publish/rollback consumption
+A5 owns: Connect/Install · domain verification · installation · booking/rental readiness
+
+════════════════════════════════════════════════════════════════════════
+REQUEST (only required for publish/rollback RUNTIME_EVIDENCE)
+════════════════════════════════════════════════════════════════════════
+
+For the shared Staging org (A1/A2):
+  1) Authorized non-production website/site + installation resolvable by CMS RPCs
+  2) Domain ownership proof appropriate for Staging (no Production customer DNS)
+  3) Return: website_id · installation_id · verified host (or Staging host) ·
+     current_version_id if any · delivery readiness notes
+  4) Booking/rental: optional embed readiness for Page Studio blocks — do not arm
+     live widget without separate A5 YES
+
+Do NOT:
+  - Mutate UnoNight or live customer installs
+  - Change frozen Website Kompis public chain
+  - Require A4 to invent site IDs
+
+Draft-only F1a/F1b can proceed without this handoff; G5 publish proof cannot.
+
+════════════════════════════════════════════════════════════════════════
+RELATED
+════════════════════════════════════════════════════════════════════════
+
+Consolidated pack §C:
+  docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_CMS_CONDITIONAL_APPROVAL_PACKAGE_V6.text
+Publish YES (existing, still disarmed until owner):
+  YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+Code main: 45894fb1a (#1021)
+
+END.

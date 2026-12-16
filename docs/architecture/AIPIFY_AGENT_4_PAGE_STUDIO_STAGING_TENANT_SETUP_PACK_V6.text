@@ -7,9 +7,12 @@ Status: REQUEST — A1 commercial + A2 identity + A5 domain/site; A4 consumes
 ENVIRONMENT
 ════════════════════════════════════════════════════════════════════════
 
-Prefer: isolated non-production Staging Core / Preview APP (not Production customer data)
+Staging Core: auedugihkduoaikfusqe (preferred for allowlist + drafts)
+Production Core: qbcqoixhrvhnuwphefvw — do not use for first runtime proof
 Forbidden: UnoNight / any live customer content mutation / DNS / public-chain edits
 demo@aipify.ai mailbox alone is NOT an org, entitlement, or authorization
+Shared workspace: coordinate A1 entitlements · A2 identity · A5 site (publish proof)
+Master gates: docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_CMS_CONDITIONAL_APPROVAL_PACKAGE_V6.text
 
 ════════════════════════════════════════════════════════════════════════
 MINIMUM ACCOUNT
@@ -44,8 +47,13 @@ OWNER / PEER ACTIONS (dependency order)
 1. A2: create/confirm ordinary APP login for staging identity
 2. A1: attach kompis_web test entitlement (no live charge)
 3. A5: if publish proof needed — verified staging domain/install for that org only
-4. Owner: send allowlist YES (see AIPIFY_AGENT_4_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_YES_PACK_V6.text)
-5. Owner: after drafts proven, send LIVE publish/rollback YES with exact revision scope
-6. A4: run F1 smoke and update V6 RESULT flags from actual evidence
+4. Owner: Staging allowlist YES first
+   YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_STAGING_CORE_AIPIFY_GROUP_AS
+   Pack: AIPIFY_AGENT_4_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_STAGING_YES_PACK_V6.text
+5. A4: F1a/F1b smoke on Staging → update V6 RESULT
+6. Owner: Production allowlist YES only after Staging runtime PASS
+   YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_PRODUCTION_CORE_AIPIFY_GROUP_AS
+7. Owner: LIVE publish/rollback YES with exact Staging revision scope only
+8. A4: F1c HTTP proof → update flags
 
 END.
