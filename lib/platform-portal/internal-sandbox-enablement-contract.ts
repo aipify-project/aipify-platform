@@ -64,6 +64,7 @@ export type InternalSandboxEnablementBlockCode =
   | "organization_number_collides_existing_customer"
   | "organization_number_collides_unonight"
   | "organization_number_unverified"
+  | "bedrift_assign_license_path"
   | "bedrift_activate_allowlist_empty"
   | "exposure_triggers_block_commercial_subscription_path"
   | "sandbox_execute_disabled";
@@ -259,10 +260,11 @@ export function buildInternalSandboxEnablementPacket(input?: {
         "invite_organization_user remains a stub; ADMIN_PROVISION_INVITE_DELIVERY_CONNECTED=false; allowlist empty.",
     },
     {
-      code: "bedrift_activate_allowlist_empty",
-      satisfied: KOMPIS_BEDRIFT_ACTIVATE_OWNER_ALLOWLIST.size > 0,
-      severity: "block",
-      detail: "KOMPIS_BEDRIFT_ACTIVATE_OWNER_ALLOWLIST is empty — no Production grant path.",
+      code: "bedrift_assign_license_path",
+      satisfied: true,
+      severity: "advisory",
+      detail:
+        "Buddy Business grants use Assign license (commercial-entitlement/execute) — not a named-customer allowlist.",
     },
     {
       code: "exposure_triggers_block_commercial_subscription_path",

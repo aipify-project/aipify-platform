@@ -187,15 +187,19 @@ export function PlatformCommercialEntitlementProvisionPanel({
     setSuccess(null);
   }
 
-  async function onPrepare() {
+  /**
+   * Single authorization: Assign license validates then persists.
+   * No separate Preview step and no second activation click.
+   */
+  async function onAssignLicense() {
+    if (!grantable || reason.trim().length < 8 || !planKey) return;
     setRunning(true);
     setError(null);
     setSuccess(null);
-    setPlan(null);
     const key = `admin-commercial:${customerId}:${productKey}:${Date.now()}`;
     setIdempotencyKey(key);
     try {
-      const response = await fetch("/api/platform-portal/commercial-entitlement/prepare", {
+      const prepareResponse = await fetch("/api/platform-portal/commercial-entitlement/prepare", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         cache: "no-store",
@@ -212,61 +216,58 @@ export function PlatformCommercialEntitlementProvisionPanel({
           confirmation: true,
         }),
       });
-      const body = (await response.json()) as AdminCommercialProvisionPlan & {
+      const prepared = (await prepareResponse.json()) as AdminCommercialProvisionPlan & {
         error?: string;
         code?: string;
       };
-      if (!response.ok) {
-        setError(body.code || body.error || "prepare_failed");
+      if (!prepareResponse.ok) {
+        setError(prepared.code || prepared.error || "prepare_failed");
         return;
       }
-      if (!body?.dryRun) {
-        setError("invalid_plan");
+      if (!prepared?.dryRun || !prepared.executeEnabled) {
+        setError(prepared.executeBlockedReasons?.[0] || "execute_blocked");
+        setPlan(prepared.dryRun ? prepared : null);
         return;
       }
-      setPlan(body);
-    } catch {
-      setError("prepare_failed");
-    } finally {
-      setRunning(false);
-    }
-  }
+      setPlan(prepared);
 
-  async function onConfirmActivate() {
-    if (!plan?.executeEnabled) return;
-    setRunning(true);
-    setError(null);
-    setSuccess(null);
-    try {
-      const response = await fetch("/api/platform-portal/commercial-entitlement/execute", {
+      const executeResponse = await fetch("/api/platform-portal/commercial-entitlement/execute", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         cache: "no-store",
         body: JSON.stringify({
           customerId,
-          productKey: plan.productKey,
-          planKey: plan.planKey,
-          licenseType: plan.licenseType,
-          capacity: plan.capacity,
-          lifetime: plan.lifetime,
-          expiresAtIso: plan.expiresAtIso,
-          reason: plan.reason,
-          idempotencyKey: plan.idempotencyKey || idempotencyKey,
+          productKey: prepared.productKey,
+          planKey: prepared.planKey,
+          licenseType: prepared.licenseType,
+          capacity: prepared.capacity,
+          lifetime: prepared.lifetime,
+          expiresAtIso: prepared.expiresAtIso,
+          reason: prepared.reason,
+          idempotencyKey: prepared.idempotencyKey || key,
           confirmation: true,
         }),
       });
-      const body = (await response.json()) as {
+      const executed = (await executeResponse.json()) as {
         ok?: boolean;
         code?: string;
         error?: string;
         message?: string;
       };
-      if (!response.ok || body.ok !== true) {
-        setError(body.code || body.error || body.message || "execute_failed");
+      if (!executeResponse.ok || executed.ok !== true) {
+        setError(executed.code || executed.error || executed.message || "execute_failed");
         return;
       }
       setSuccess(labels.successGranted);
       setPlan(null);
+      // Refresh customer detail / Product Layers / Bedrift status from Core.
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("aipify:platform-customer-license-changed", {
+            detail: { customerId, productKey: prepared.productKey },
+          }),
+        );
+      }
     } catch {
       setError("execute_failed");
     } finally {
@@ -469,22 +470,73 @@ export function PlatformCommercialEntitlementProvisionPanel({
             </label>
           </div>
 
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3 text-sm text-slate-800">
+            <p className="font-semibold text-slate-900">{labels.confirmationHeading}</p>
+            <dl className="mt-2 grid gap-1.5 sm:grid-cols-2">
+              <div>
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                  {labels.confirmationProduct}
+                </dt>
+                <dd>{selected?.title ?? productKey}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                  {labels.confirmationPlan}
+                </dt>
+                <dd>{selectedPlan?.label ?? planKey}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                  {labels.confirmationDuration}
+                </dt>
+                <dd>{durationLabel(duration, labels)}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                  {labels.confirmationCapacity}
+                </dt>
+                <dd>
+                  {capacity.trim() ||
+                    (selectedPlan?.capacity != null ? String(selectedPlan.capacity) : "0")}{" "}
+                  {capacityUnitLabel(selectedPlan?.capacityUnit, labels)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                  {labels.confirmationExpiry}
+                </dt>
+                <dd>
+                  {lifetime
+                    ? labels.durationLifetime
+                    : expiresAtIso
+                      ? new Date(expiresAtIso).toISOString().slice(0, 10)
+                      : "—"}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                  {labels.confirmationAmount}
+                </dt>
+                <dd>{labels.confirmationAmountZero}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                  {labels.confirmationReason}
+                </dt>
+                <dd className="whitespace-pre-wrap">{reason.trim() || "—"}</dd>
+              </div>
+            </dl>
+            <p className="mt-2 text-xs text-slate-500">{labels.previewHeading}</p>
+          </div>
+
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               className="rounded-md bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
               disabled={running || reason.trim().length < 8 || !planKey}
-              onClick={() => void onPrepare()}
+              onClick={() => void onAssignLicense()}
             >
-              {running && !plan ? labels.preparing : labels.prepare}
-            </button>
-            <button
-              type="button"
-              className="rounded-md border border-emerald-600 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-900 disabled:opacity-50"
-              disabled={running || !plan?.executeEnabled}
-              onClick={() => void onConfirmActivate()}
-            >
-              {running && plan ? labels.confirming : labels.confirmActivate}
+              {running ? labels.confirming : labels.confirmActivate}
             </button>
             <button
               type="button"
@@ -500,68 +552,6 @@ export function PlatformCommercialEntitlementProvisionPanel({
 
       {error ? <p className="text-sm text-rose-700">{error}</p> : null}
       {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
-
-      {plan ? (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-sm text-slate-800">
-          <p className="font-semibold text-slate-900">{labels.confirmationHeading}</p>
-          <dl className="mt-2 grid gap-1.5 sm:grid-cols-2">
-            <div>
-              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.confirmationProduct}
-              </dt>
-              <dd>{selected?.title ?? productKey}</dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.confirmationPlan}
-              </dt>
-              <dd>{selectedPlan?.label ?? plan.planKey}</dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.confirmationDuration}
-              </dt>
-              <dd>{durationLabel(duration, labels)}</dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.confirmationCapacity}
-              </dt>
-              <dd>
-                {plan.capacity != null
-                  ? String(plan.capacity)
-                  : capacity.trim() || "0"}{" "}
-                {capacityUnitLabel(selectedPlan?.capacityUnit, labels)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.confirmationExpiry}
-              </dt>
-              <dd>
-                {lifetime
-                  ? labels.durationLifetime
-                  : expiresAtIso
-                    ? new Date(expiresAtIso).toISOString().slice(0, 10)
-                    : "—"}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.confirmationAmount}
-              </dt>
-              <dd>{labels.confirmationAmountZero}</dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.confirmationReason}
-              </dt>
-              <dd className="whitespace-pre-wrap">{reason.trim()}</dd>
-            </div>
-          </dl>
-          <p className="mt-2 text-xs text-slate-500">{labels.previewHeading}</p>
-        </div>
-      ) : null}
     </section>
   );
 }

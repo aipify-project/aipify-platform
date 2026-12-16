@@ -8,6 +8,7 @@ import type {
   PlatformPortalCustomerDetail,
   PlatformPortalWebsiteKompisStatus,
 } from "./types";
+import type { PlatformPortalKompisBedriftStatus } from "./kompis-bedrift-activation";
 
 export type ProductDeliveryLayer =
   | "entitlement"
@@ -28,7 +29,10 @@ export type ProductTruthStatus =
   | "unknown";
 
 export type CustomerProductTruthRow = {
-  productKey: "app_license" | "website_kompis" | "kompis_bedrift" | "sales_partner";
+  /** Registry product key or app_license — never a page-local product list. */
+  productKey: string;
+  /** Optional display title from Canonical Product Registry. */
+  title?: string;
   /** Human-facing layer labels stay in i18n — this is the machine status. */
   status: ProductTruthStatus;
   layers: Partial<Record<ProductDeliveryLayer, ProductTruthStatus>>;
@@ -37,6 +41,7 @@ export type CustomerProductTruthRow = {
     | "entitlements"
     | "website_kompis_status_rpc"
     | "kompis_bedrift_status_rpc"
+    | "canonical_product_registry"
     | "commercial"
     | "unavailable";
   lastCheckedAt: string | null;
@@ -173,10 +178,35 @@ export function mapWebsiteKompisStatusToTruth(
 
 /**
  * Kompis Bedrift must never be inferred from APP membership alone.
+ * Prefer Core status RPC (tenant_modules.licensed) when available.
  */
 export function buildKompisBedriftTruthFromDetail(
   detail: PlatformPortalCustomerDetail,
+  bedriftStatus?: PlatformPortalKompisBedriftStatus | null,
 ): CustomerProductTruthRow {
+  if (bedriftStatus) {
+    const licensed = Boolean(
+      bedriftStatus.active || bedriftStatus.existingActivation?.licensed,
+    );
+    const entitled = licensed || bedriftStatus.eligible || hasKompisBedriftEntitlement(detail);
+    let status: ProductTruthStatus = "not_entitled";
+    if (bedriftStatus.active || licensed) status = "active";
+    else if (entitled) status = "entitled";
+    return {
+      productKey: "kompis_bedrift",
+      status,
+      layers: {
+        entitlement: licensed || entitled ? (licensed ? "active" : "entitled") : "not_entitled",
+        subscription: bedriftStatus.subscription?.status
+          ? /active|trialing/i.test(bedriftStatus.subscription.status)
+            ? "active"
+            : "unknown"
+          : undefined,
+      },
+      source: "kompis_bedrift_status_rpc",
+      lastCheckedAt: detail.metadata.generatedAt,
+    };
+  }
   const entitled = hasKompisBedriftEntitlement(detail);
   return {
     productKey: "kompis_bedrift",
@@ -284,24 +314,121 @@ export function buildActivatedServicesMetric(input: {
   };
 }
 
+function entitlementStatusForNeedle(
+  detail: PlatformPortalCustomerDetail,
+  needle: RegExp,
+): ProductTruthStatus {
+  const rows = [
+    ...detail.entitlements.map((e) => ({
+      code: e.code ?? "",
+      name: e.name ?? "",
+      status: (e.status ?? "").toLowerCase(),
+    })),
+    ...detail.licenses.map((l) => ({
+      code: l.productCode ?? "",
+      name: l.productName ?? "",
+      status: (l.status ?? "").toLowerCase(),
+    })),
+  ].filter((r) => needle.test(r.code) || needle.test(r.name));
+  if (rows.length === 0) return "not_entitled";
+  if (rows.some((r) => r.status === "active" || r.status === "licensed")) return "active";
+  if (rows.some((r) => r.status === "trial" || r.status === "pending")) return "entitled";
+  return "entitled";
+}
+
+/**
+ * Registry-driven product layers — every canonical product appears.
+ * Known products reuse specialized status mappers; others use entitlement/license needles.
+ */
+export function buildRegistryProductTruthRows(input: {
+  detail: PlatformPortalCustomerDetail;
+  websiteKompis: PlatformPortalWebsiteKompisStatus | null;
+  bedriftStatus?: PlatformPortalKompisBedriftStatus | null;
+  registryProducts: ReadonlyArray<{ productKey: string; title: string; moduleKey: string | null }>;
+}): CustomerProductTruthRow[] {
+  const checkedAt = input.detail.metadata.generatedAt;
+  const rows: CustomerProductTruthRow[] = [
+    buildAppLicenseTruth(input.detail),
+  ];
+
+  for (const product of input.registryProducts) {
+    const key = product.productKey;
+    if (key === "kompis_web" || key === "website_kompis") {
+      if (rows.some((r) => r.productKey === "website_kompis")) continue;
+      const mapped = mapWebsiteKompisStatusToTruth(input.websiteKompis, input.detail);
+      rows.push({ ...mapped, title: product.title });
+      continue;
+    }
+    if (key === "kompis_bedrift") {
+      const mapped = buildKompisBedriftTruthFromDetail(
+        input.detail,
+        input.bedriftStatus,
+      );
+      rows.push({ ...mapped, title: product.title });
+      continue;
+    }
+    if (key === "sales_partner_commercial") {
+      const mapped = buildSalesPartnerTruthFromDetail(input.detail);
+      rows.push({ ...mapped, title: product.title });
+      continue;
+    }
+
+    const needle = new RegExp(
+      key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/_/g, "[_-]?"),
+      "i",
+    );
+    const status = entitlementStatusForNeedle(input.detail, needle);
+    rows.push({
+      productKey: key,
+      title: product.title,
+      status,
+      layers: { entitlement: status },
+      source: status === "not_entitled" ? "canonical_product_registry" : "entitlements",
+      lastCheckedAt: checkedAt,
+    });
+  }
+
+  return rows;
+}
+
 export function buildCustomerProductTruthBundle(input: {
   detail: PlatformPortalCustomerDetail;
   websiteKompis: PlatformPortalWebsiteKompisStatus | null;
+  bedriftStatus?: PlatformPortalKompisBedriftStatus | null;
+  /** Optional registry snapshot — when omitted, legacy four-product bundle is used. */
+  registryProducts?: ReadonlyArray<{ productKey: string; title: string; moduleKey: string | null }>;
 }): {
   appLicense: CustomerProductTruthRow;
   websiteKompis: CustomerProductTruthRow;
   kompisBedrift: CustomerProductTruthRow;
   salesPartner: CustomerProductTruthRow;
+  /** Full registry-driven layers (includes APP + all registered products). */
+  layers: CustomerProductTruthRow[];
   modules: ModulesTruth;
   activatedServices: ActivatedServicesMetric;
 } {
-  const kompisBedrift = buildKompisBedriftTruthFromDetail(input.detail);
+  const kompisBedrift = buildKompisBedriftTruthFromDetail(
+    input.detail,
+    input.bedriftStatus,
+  );
   const salesPartner = buildSalesPartnerTruthFromDetail(input.detail);
+  const websiteKompis = mapWebsiteKompisStatusToTruth(input.websiteKompis, input.detail);
+  const appLicense = buildAppLicenseTruth(input.detail);
+  const layers =
+    input.registryProducts && input.registryProducts.length > 0
+      ? buildRegistryProductTruthRows({
+          detail: input.detail,
+          websiteKompis: input.websiteKompis,
+          bedriftStatus: input.bedriftStatus,
+          registryProducts: input.registryProducts,
+        })
+      : [appLicense, websiteKompis, kompisBedrift, salesPartner];
   return {
-    appLicense: buildAppLicenseTruth(input.detail),
-    websiteKompis: mapWebsiteKompisStatusToTruth(input.websiteKompis, input.detail),
+    appLicense,
+    websiteKompis,
     kompisBedrift,
     salesPartner,
+    layers,
     modules: buildModulesTruth(input.detail),
     activatedServices: buildActivatedServicesMetric({
       websiteKompis: input.websiteKompis,

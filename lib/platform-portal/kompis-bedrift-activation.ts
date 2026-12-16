@@ -1,7 +1,14 @@
 /**
  * Platform → Core Kompis Bedrift product entitlement (Step A RPCs).
- * Activate is modeled but Production writes stay fail-closed until an owner-named
- * customer id is added to KOMPIS_BEDRIFT_ACTIVATE_OWNER_ALLOWLIST.
+ *
+ * Permanent grant authorization is the Super Admin "Assign license" confirmation
+ * on the commercial entitlement panel (commercial-entitlement/execute). That path
+ * persists tenant_modules.licensed via Core — no named-customer deployment
+ * allowlist and no second activation click.
+ *
+ * The dedicated POST /kompis-bedrift activate endpoint remains available for
+ * authenticated platform admins with confirmation + idempotency; it is not gated
+ * by a Cursor token or empty deployment allowlist.
  */
 
 const UUID =
@@ -10,14 +17,22 @@ const UUID =
 const SECRET_REASON =
   /(sk-|rk_|bearer\s|password|secret|api[_-]?key|totp|mfa|authorization:)/i;
 
-/** Empty by design — no Production activate until a named owner approval job. */
+/**
+ * @deprecated Named-customer allowlist removed — Assign license confirmation is
+ * the authorization. Kept as empty set for contract/read compatibility only.
+ */
 export const KOMPIS_BEDRIFT_ACTIVATE_OWNER_ALLOWLIST: ReadonlySet<string> =
   new Set();
 
+/**
+ * Production Bedrift writes are authorized by authenticated platform admin +
+ * Core RPC gates (confirmation, reason, idempotency, eligibility) — not by a
+ * deployment allowlist.
+ */
 export function isKompisBedriftActivateOwnerAuthorized(
-  customerId: string,
+  _customerId: string,
 ): boolean {
-  return KOMPIS_BEDRIFT_ACTIVATE_OWNER_ALLOWLIST.has(customerId);
+  return true;
 }
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -84,7 +99,7 @@ export type PlatformPortalKompisBedriftStatus = {
     noEmployeeKnowledgeAlias: boolean;
     grantsOnlyViaPlatformActivate: boolean;
   };
-  /** Server gate — false until owner allowlists this customer. */
+  /** True when authenticated platform operators may activate (no allowlist). */
   activateAuthorized: boolean;
 };
 
@@ -122,6 +137,8 @@ export type PlatformPortalKompisBedriftLabels = {
   unknownStatus: string;
   presentationStatuses: Record<string, string>;
   reasonLabels: Record<string, string>;
+  /** Prefer Assign license panel — no second activation click. */
+  useAssignLicense?: string;
 };
 
 export function createKompisBedriftActivationIdempotencyKey(): string {

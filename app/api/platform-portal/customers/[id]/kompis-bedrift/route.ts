@@ -46,8 +46,10 @@ export async function GET(
 }
 
 /**
- * ACTIVATE — validated + owner-allowlisted only.
- * With empty allowlist the Core RPC is never called (Production write gate OFF).
+ * ACTIVATE — authenticated platform session + Core confirmation/idempotency.
+ * Prefer Assign license (commercial-entitlement/execute) for capacity/expiry;
+ * this endpoint remains a Core-backed licensed projection without a named
+ * deployment allowlist or Cursor token.
  */
 export async function POST(
   request: Request,
@@ -61,6 +63,11 @@ export async function POST(
     } = await supabase.auth.getUser();
     if (!user) return fail("Unauthorized", 401, "unauthorized");
 
+    const { data: isAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
+    if (adminError || isAdmin !== true) {
+      return fail("Forbidden", 403, "forbidden");
+    }
+
     const input = parseActivateKompisBedriftInput(
       id ?? "",
       await request.json().catch(() => null),
@@ -71,7 +78,7 @@ export async function POST(
 
     if (!isKompisBedriftActivateOwnerAuthorized(input.value.customerId)) {
       return fail(
-        "Kompis Bedrift activation requires a named owner authorization for this customer.",
+        "Kompis Bedrift activation is not authorized for this session.",
         403,
         "owner_activation_authorization_required",
       );

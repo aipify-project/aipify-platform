@@ -239,28 +239,22 @@ export function PlatformPortalKompisBedriftStatusPanel({
             </ul>
           </div>
 
-          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 dark:border-amber-800/70 dark:bg-amber-950/30">
-            <h3 className="text-sm font-semibold text-amber-950 dark:text-amber-100">
-              {labels.activateLockedTitle}
-            </h3>
-            <p className="mt-1 text-sm text-amber-900/90 dark:text-amber-100/90">
-              {labels.activateLockedBody}
-            </p>
-            <button
-              type="button"
-              disabled
-              className="mt-3 cursor-not-allowed rounded-lg bg-slate-300 px-4 py-2 text-sm font-medium text-slate-600 opacity-80 dark:bg-slate-700 dark:text-slate-300"
-              aria-disabled="true"
-              title={labels.activateUnavailable}
-            >
-              {labels.activateUnavailable}
-            </button>
-            {state.data.active ? (
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+          {state.data.active ? (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 dark:border-emerald-800/70 dark:bg-emerald-950/30">
+              <p className="text-sm font-semibold text-emerald-950 dark:text-emerald-100">
                 {labels.alreadyActive}
               </p>
-            ) : null}
-          </div>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-950/40">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                {labels.activateLockedTitle}
+              </h3>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                {labels.activateLockedBody}
+              </p>
+            </div>
+          )}
         </div>
       ) : null}
     </section>
