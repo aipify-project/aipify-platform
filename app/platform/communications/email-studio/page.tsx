@@ -73,6 +73,11 @@ export default async function PlatformEmailStudioPage() {
           approvalLabel: t("platform.emailStudio.workspace.approval"),
           sectionsTitle: t("platform.emailStudio.workspace.sections"),
           historyTitle: t("platform.emailStudio.workspace.history"),
+          saveDraft: t("platform.emailStudio.workspace.saveDraft"),
+          reloadDraft: t("platform.emailStudio.workspace.reloadDraft"),
+          persistenceCore: t("platform.emailStudio.workspace.persistenceCore"),
+          persistenceSession: t("platform.emailStudio.workspace.persistenceSession"),
+          saveFailed: t("platform.emailStudio.workspace.saveFailed"),
         }}
       />
 

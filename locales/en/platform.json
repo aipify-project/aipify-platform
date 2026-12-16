@@ -8864,6 +8864,21 @@
         "title": "Newsletter",
         "description": "Twice-monthly product newsletter drafts, audience rules and proposed schedule — send stays gated.",
         "cta": "Open newsletter"
+      },
+      "marketing": {
+        "title": "Marketing Center",
+        "description": "Campaign drafts, audience preview, consent and attribution — send remains gated.",
+        "cta": "Open Marketing Center"
+      },
+      "support": {
+        "title": "Support inbox",
+        "description": "Platform support threads, secure replies and sealed contact-form evidence.",
+        "cta": "Open Support"
+      },
+      "controlCenter": {
+        "title": "Automation activity",
+        "description": "Wired versus prepared operational events with honest evidence states.",
+        "cta": "Open Control Center"
       }
     }
   },
@@ -10989,7 +11004,12 @@
       "noSelection": "Select a template to begin.",
       "approval": "Approval state",
       "sections": "Sections",
-      "history": "Version history"
+      "history": "Version history",
+      "saveDraft": "Save draft",
+      "reloadDraft": "Reload saved draft",
+      "persistenceCore": "Saved in Core (platform company).",
+      "persistenceSession": "Saved for this operator session (Core platform company unavailable or template not in Core library).",
+      "saveFailed": "Could not save draft. Try again."
     },
     "newsletter": {
       "title": "Aipify newsletter",

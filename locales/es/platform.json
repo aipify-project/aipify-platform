@@ -1316,6 +1316,21 @@
         "title": "Boletín",
         "description": "Boletín de producto dos veces al mes con audiencia y programación propuesta — el envío permanece desarmado.",
         "cta": "Abrir boletín"
+      },
+      "marketing": {
+        "title": "Centro de marketing",
+        "description": "Borradores de campaña, audiencia, consentimiento y atribución — el envío sigue bloqueado.",
+        "cta": "Abrir marketing"
+      },
+      "support": {
+        "title": "Bandeja de soporte",
+        "description": "Hilos de plataforma, respuestas seguras y evidencia sellada del formulario de contacto.",
+        "cta": "Abrir soporte"
+      },
+      "controlCenter": {
+        "title": "Actividad de automatización",
+        "description": "Eventos conectados frente a preparados con estados de evidencia honestos.",
+        "cta": "Abrir centro de control"
       }
     }
   },
@@ -4431,7 +4446,12 @@
       "noSelection": "Seleccione una plantilla para comenzar.",
       "approval": "Approval state",
       "sections": "Secciones",
-      "history": "Historial de versiones"
+      "history": "Historial de versiones",
+      "saveDraft": "Guardar borrador",
+      "reloadDraft": "Recargar borrador guardado",
+      "persistenceCore": "Guardado en Core (empresa de plataforma).",
+      "persistenceSession": "Guardado en la sesión del operador (empresa de plataforma Core no disponible o plantilla fuera de la biblioteca Core).",
+      "saveFailed": "No se pudo guardar el borrador. Inténtalo de nuevo."
     },
     "newsletter": {
       "title": "Boletín de Aipify",

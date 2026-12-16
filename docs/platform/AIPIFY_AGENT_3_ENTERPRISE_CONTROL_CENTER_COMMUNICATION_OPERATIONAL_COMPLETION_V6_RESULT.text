@@ -1,0 +1,97 @@
+AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_OPERATIONAL_COMPLETION_V6_RESULT
+Owner: Aipify Group AS | Agent 3 | 2026-12-16
+Continues: V4 E2E + V5 (#999 merged 50ac35a8b) operational completion
+
+==============================================================================
+01 STATUS FLAGS
+==============================================================================
+CODE_COMPLETE: true (ordinary V6 delta)
+MERGED: pending required Preview checks
+PRODUCTION_DEPLOYED: pending automatic main deploy after merge
+RUNTIME_EVIDENCE: unit/fixture + local validate:deployment/typecheck/build (see §03)
+OWNER_VISUAL_QA: false (VISUAL_QA_BLOCKED — owner reviews after A2 login)
+OPERATIONAL: partial (admin UI + wiring operational; transport/schedule/robots still gated)
+OVERALL_COMPLETE: false
+
+Protected gates unchanged: provider send, newsletter schedule, inbound, privileged robots,
+owner alerts YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1 — all fail-closed.
+
+YES packs: docs/platform/AIPIFY_AGENT_3_ENTERPRISE_CONTROL_CENTER_COMMUNICATION_OPERATIONAL_COMPLETION_V6_YES_PACK.text
+(extends V4/V5 — no new broad authorization)
+
+==============================================================================
+02 REQUIREMENT COVERAGE
+==============================================================================
+A Control Center
+  DONE — Canonical /platform/control-center tabs; inventory search/filter; engine drill-down
+        evidence (unavailable ≠ healthy/zero); remediation deep links; event wiring on Activity;
+        privileged controls fail-closed; #974 inventory API retained; no second sidebar.
+  OPEN — Live job history / measured spend / Presence aggregate counts (unverified gaps listed).
+  BLOCKED — Privileged pause/resume/cancel/replay until YES + A2 action gate arming.
+
+B Operational events / automation
+  DONE — operational-event-wiring maps A1/A2/A4/A5 + domain handlers + lifecycle catalog;
+        wired vs prepared vs peer_owned; outboundArmed=false; Stripe receipt exceptions preserved.
+  DEFERRED — Owner alert dispatch until YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1.
+  BLOCKED — Any outbound/transport/inbound until exact YES.
+
+C Communication / inbox / support
+  DONE — Communications hub links Email Studio, Marketing, Support inbox, Control Center activity;
+        sealed support path preserved (no resend SUP-F25839E3); public contact-form-only policy.
+  OPEN — Owner visual of thread UI after login.
+  BLOCKED — Auth/MFA policy changes (A2 owns).
+
+D Email Studio
+  DONE — Platform save/reload via /api/platform/communications/email-studio;
+        Core persistence when platform company available, else honest session_only
+        (never fake published); preview HTML/plaintext; Kompis assist; locale drafts;
+        footer locked; send disarmed.
+  OPEN — Full Core save for templates outside Sales Partner library (session_only mode).
+  BLOCKED — Test send / publish activation until YES.
+
+E Growth / newsletter
+  DONE — Marketing Center + newsletter panels retained; schedule proposal 1st/15th Europe/Oslo
+        remains scheduleActivated=false; audience consent/suppression/dedupe; attribution path.
+  BLOCKED — Schedule/audience activation and campaign send until YES.
+
+==============================================================================
+03 TESTS / BUILD (V6 delta only — no sealed suite replay)
+==============================================================================
+npx tsx lib/communication/operational-event-wiring.test.ts
+npx tsx lib/platform/control-center/engine-drilldown.test.ts
+npx tsx lib/platform/control-center/enterprise-bundle.test.ts
+npm run typecheck / validate:deployment / production build — run once before push (§DELIVERY)
+
+==============================================================================
+04 OWNER REVIEW URLS
+==============================================================================
+/platform/control-center?tab=engines
+/platform/control-center?tab=activity
+/platform/control-center?tab=health
+/platform/communications
+/platform/communications/email-studio
+/platform/communications/email-studio#marketing-center
+/platform/communications/email-studio#newsletter
+/platform/language-center
+/platform/support
+
+==============================================================================
+05 RUNTIME vs FIXTURE
+==============================================================================
+Runtime: inventory API, Email Studio Core/session persistence paths, support sealed proof (prior).
+Fixture/contract: F5 Control Center fixture; marketing audience sample; event wiring classes;
+                  cost/job live counts explicitly unverified.
+Actual delivery: none in this lane (transport disarmed).
+Scheduler: not activated.
+Inbox persistence: existing Support Center (not re-proven here).
+
+==============================================================================
+06 EXCLUSIONS
+==============================================================================
+- No new worker/queue/cron/registry/transport.
+- No SQL/Stripe/DNS/credential/robot activation.
+- No Website Kompis public-chain edits.
+- A2 auth/knowledge ownership unchanged; A1 finance mutations untouched; A4 site write untouched;
+  A5 booking writes untouched.
+
+END OF RESULT.

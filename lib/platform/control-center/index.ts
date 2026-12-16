@@ -45,6 +45,7 @@ export {
 export { buildExternalAssistantOpsBundle } from "./external-assistant-ops";
 export { buildKompisFeedbackOpsBundle } from "./kompis-feedback-ops";
 export { buildRemediationActions, attemptRemediationControl } from "./remediation";
+export { buildEngineDrilldown, type EngineDrilldown } from "./engine-drilldown";
 
 export {
   buildPlatformControlCenterViewModel,

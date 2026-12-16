@@ -52,6 +52,11 @@ type Labels = {
   approvalLabel: string;
   sectionsTitle: string;
   historyTitle: string;
+  saveDraft: string;
+  reloadDraft: string;
+  persistenceCore: string;
+  persistenceSession: string;
+  saveFailed: string;
 };
 
 export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
@@ -60,14 +65,81 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
   const [session, setSession] = useState<PlatformEmailStudioSession | null>(null);
   const [kompisAction, setKompisAction] = useState<EmailStudioKompisAction>("improve_text");
   const [translationCount, setTranslationCount] = useState(0);
+  const [persistMode, setPersistMode] = useState<"core" | "session_only" | null>(null);
+  const [persistBusy, setPersistBusy] = useState(false);
+  const [persistError, setPersistError] = useState<string | null>(null);
 
   const preview = session ? previewPlatformEmailStudioSession(session) : null;
 
-  function selectTemplate(templateKey: string, locale: Locale = "en") {
+  async function selectTemplate(templateKey: string, locale: Locale = "en") {
     const opened = openPlatformEmailStudioSession({ templateKey, locale });
     if ("ok" in opened && opened.ok === false) return;
-    setSession(opened as PlatformEmailStudioSession);
+    const next = opened as PlatformEmailStudioSession;
+    setSession(next);
     setTranslationCount(0);
+    setPersistError(null);
+    setPersistMode(null);
+    try {
+      const res = await fetch(
+        `/api/platform/communications/email-studio?templateKey=${encodeURIComponent(templateKey)}&locale=${encodeURIComponent(locale)}`,
+        { cache: "no-store" },
+      );
+      if (!res.ok) return;
+      const json = (await res.json()) as {
+        ok?: boolean;
+        mode?: "core" | "session_only";
+        draft?: PlatformEmailStudioSession["working"] | null;
+      };
+      if (json.ok && json.draft) {
+        setSession({
+          ...next,
+          working: json.draft,
+          approvalState: "draft",
+        });
+        setPersistMode(json.mode ?? "session_only");
+      } else if (json.ok && json.mode) {
+        setPersistMode(json.mode);
+      }
+    } catch {
+      /* keep local session */
+    }
+  }
+
+  async function saveDraft() {
+    if (!session) return;
+    setPersistBusy(true);
+    setPersistError(null);
+    try {
+      const res = await fetch("/api/platform/communications/email-studio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "save",
+          draft: session.working,
+          expectedRevision: session.working.revision,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        mode?: "core" | "session_only";
+        draft?: PlatformEmailStudioSession["working"];
+        reason?: string;
+      };
+      if (!res.ok || !json.ok || !json.draft) {
+        setPersistError(json.reason ?? labels.saveFailed);
+        return;
+      }
+      setSession({
+        ...session,
+        working: json.draft,
+        approvalState: "draft",
+      });
+      setPersistMode(json.mode ?? "session_only");
+    } catch {
+      setPersistError(labels.saveFailed);
+    } finally {
+      setPersistBusy(false);
+    }
   }
 
   return (
@@ -215,7 +287,34 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
                 </button>
               </div>
 
+              {persistMode ? (
+                <p className="text-xs text-slate-500">
+                  {persistMode === "core" ? labels.persistenceCore : labels.persistenceSession}
+                </p>
+              ) : null}
+              {persistError ? (
+                <p className="text-xs text-amber-800">{persistError}</p>
+              ) : null}
+
               <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={persistBusy}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#7C3AED] px-3 text-sm font-medium text-white disabled:opacity-60"
+                  onClick={() => void saveDraft()}
+                >
+                  {labels.saveDraft}
+                </button>
+                <button
+                  type="button"
+                  disabled={persistBusy}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm disabled:opacity-60"
+                  onClick={() =>
+                    void selectTemplate(session.libraryItem.templateKey, session.locale)
+                  }
+                >
+                  {labels.reloadDraft}
+                </button>
                 <button
                   type="button"
                   className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Megaphone, Mail, Newspaper } from "lucide-react";
+import { Activity, Headphones, Megaphone, Mail, Newspaper } from "lucide-react";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -43,6 +43,27 @@ export default async function PlatformCommunicationsPage() {
       description: t("platform.communications.cards.planMessages.description"),
       cta: t("platform.communications.cards.planMessages.cta"),
       icon: Mail,
+    },
+    {
+      href: "/platform/communications/email-studio#marketing-center",
+      title: t("platform.communications.cards.marketing.title"),
+      description: t("platform.communications.cards.marketing.description"),
+      cta: t("platform.communications.cards.marketing.cta"),
+      icon: Megaphone,
+    },
+    {
+      href: "/platform/support",
+      title: t("platform.communications.cards.support.title"),
+      description: t("platform.communications.cards.support.description"),
+      cta: t("platform.communications.cards.support.cta"),
+      icon: Headphones,
+    },
+    {
+      href: "/platform/control-center?tab=activity",
+      title: t("platform.communications.cards.controlCenter.title"),
+      description: t("platform.communications.cards.controlCenter.description"),
+      cta: t("platform.communications.cards.controlCenter.cta"),
+      icon: Activity,
     },
   ] as const;
 

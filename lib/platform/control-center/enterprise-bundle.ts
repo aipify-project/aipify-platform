@@ -19,6 +19,10 @@ import {
   listDomainAutomationHandlers,
 } from "@/lib/communication/domain-automation-registry";
 import { SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED } from "@/lib/communication/shared-system-email-events";
+import {
+  assertOperationalOutboundDisarmed,
+  buildOperationalEventWiring,
+} from "@/lib/communication/operational-event-wiring";
 import { SUPPORT_GUEST_REPLY_CORE_APPLIED } from "@/lib/platform-portal/support-center/guest-reply-portal";
 import { SUPPORT_EMAIL_DELIVERY_LIVE } from "@/lib/platform-portal/support-center/email-notify-contract";
 import { SUPPORT_EMAIL_TRANSPORT_ENABLED } from "@/lib/support-intake/types";
@@ -30,9 +34,7 @@ import {
 import { PRIVILEGED_CONTROL_DESIGNS } from "./privileged-controls";
 import { CONTROL_CENTER_CONSOLIDATION } from "./routes";
 import { CONTROL_CENTER_TABS, type ControlCenterTab } from "./tabs";
-import {
-  buildPlatformControlCenterViewModel,
-} from "./view-model";
+import { buildPlatformControlCenterViewModel } from "./view-model";
 import {
   buildOperationalTelemetryBundle,
   type OperationalTelemetryBundle,
@@ -82,11 +84,15 @@ export type EnterpriseControlCenterBundle = {
   externalAssistants: ReturnType<typeof buildExternalAssistantOpsBundle>;
   kompisFeedback: ReturnType<typeof buildKompisFeedbackOpsBundle>;
   remediation: ReturnType<typeof buildRemediationActions>;
+  eventWiring: ReturnType<typeof buildOperationalEventWiring>;
   secretsExposed: false;
   crossTenantDataExposed: false;
 };
 
 export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBundle {
+  if (!assertOperationalOutboundDisarmed()) {
+    throw new Error("operational_outbound_unexpectedly_armed");
+  }
   const base = buildPlatformControlCenterViewModel();
   const inventory = buildMasterEngineInventoryViewModel();
   const telemetry = buildOperationalTelemetryBundle();
@@ -129,6 +135,7 @@ export function buildEnterpriseControlCenterBundle(): EnterpriseControlCenterBun
     externalAssistants: buildExternalAssistantOpsBundle(),
     kompisFeedback: buildKompisFeedbackOpsBundle(),
     remediation: buildRemediationActions(telemetry.services),
+    eventWiring: buildOperationalEventWiring(),
     secretsExposed: false,
     crossTenantDataExposed: false,
   };
