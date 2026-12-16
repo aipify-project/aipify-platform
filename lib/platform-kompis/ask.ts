@@ -70,6 +70,25 @@ import type { PlatformAuthorizedEvidence } from "@/lib/companion-platform-knowle
 import { reasonAuthenticatedKompisAsk } from "./grounded-ask-reasoner";
 import { resolvePlatformKompisPageTitle } from "./labels";
 import { formatKompisTrustedLocalClock } from "./trusted-local-clock";
+import {
+  buildEcommerceHelpEvidence,
+  buildExtraDomainPricingEvidence,
+  buildKompisWebPlanDiffEvidence,
+  buildLifetimeLicenseCustomersEvidence,
+  buildWebVsBedriftEvidence,
+  isEcommerceHelpQuery,
+  isExtraDomainPricingQuery,
+  isKompisWebPlanDiffQuery,
+  isLifetimeLicenseCustomersQuery,
+  isPlatformSellerCountsQuery,
+  isSellerCommissionCalcQuery,
+  isSellerEligibleProductsQuery,
+  isSellerPayoutTimingQuery,
+  isWebVsBedriftQuery,
+  loadPlatformSellerCountsEvidence,
+  loadSellerPartnerEvidence,
+  type LiveEvidencePack,
+} from "./authorized-live-evidence";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -171,9 +190,50 @@ function withoutDuplicateSourceHrefs(
 function safeInternalHref(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const href = value.trim();
-  if (!href.startsWith("/platform/") && href !== "/platform") return undefined;
-  if (href.includes("://") || href.includes("\\")) return undefined;
+  if (href.includes("://") || href.includes("\\") || href.startsWith("//")) return undefined;
+  const allowed =
+    href === "/platform" ||
+    href.startsWith("/platform/") ||
+    href === "/app" ||
+    href.startsWith("/app/") ||
+    href.startsWith("/partners/") ||
+    href.startsWith("/growth-partners") ||
+    href === "/start" ||
+    href.startsWith("/start/") ||
+    href === "/kompis-web" ||
+    href.startsWith("/kompis-web/") ||
+    href === "/kompis-bedrift" ||
+    href.startsWith("/kompis-bedrift/");
+  if (!allowed) return undefined;
   return href;
+}
+
+function dedupeActionsByHref(
+  actions: KompisResolvedNavigationAction[],
+): KompisResolvedNavigationAction[] {
+  const seen = new Set<string>();
+  const out: KompisResolvedNavigationAction[] = [];
+  for (const action of actions) {
+    const key = `${action.href}::${action.actionKey}`;
+    if (seen.has(key) || seen.has(action.href)) continue;
+    seen.add(key);
+    seen.add(action.href);
+    out.push(action);
+  }
+  return out;
+}
+
+function meaningfulSources(
+  sources: PlatformKompisAskSource[],
+  sourcesLabel: string,
+): PlatformKompisAskSource[] {
+  return sources.filter((source) => {
+    const label = (source.label ?? "").trim();
+    if (!label) return false;
+    if (label === sourcesLabel) return false;
+    if (/^(sources?|kilder?)$/i.test(label)) return false;
+    return true;
+  });
 }
 
 function classifyTask(message: string): PlatformKompisRouteTask {
@@ -402,6 +462,42 @@ export async function askPlatformKompis(
     }
   }
 
+  // Live Core / sealed-catalog evidence packs (retrieval for model — not hardcoded Q&A).
+  let liveEvidencePack: LiveEvidencePack | null = null;
+  let liveNaturalAnswer: string | null = null;
+  let liveProductCards: KompisCatalogProductCard[] = [];
+
+  if (platformAdminSurface && input.supabase && isPlatformSellerCountsQuery(message)) {
+    liveEvidencePack = await loadPlatformSellerCountsEvidence(input.supabase, answerLocale);
+  } else if (
+    (platformAdminSurface || input.scope.workspace === "public") &&
+    isKompisWebPlanDiffQuery(message)
+  ) {
+    liveEvidencePack = buildKompisWebPlanDiffEvidence(answerLocale);
+  } else if (platformAdminSurface && isLifetimeLicenseCustomersQuery(message)) {
+    liveEvidencePack = buildLifetimeLicenseCustomersEvidence(answerLocale);
+  } else if (
+    (input.scope.workspace === "app" || input.scope.workspace === "public") &&
+    isExtraDomainPricingQuery(message)
+  ) {
+    liveEvidencePack = buildExtraDomainPricingEvidence(answerLocale);
+  } else if (
+    (input.scope.workspace === "public" || platformAdminSurface) &&
+    isWebVsBedriftQuery(message)
+  ) {
+    liveEvidencePack = buildWebVsBedriftEvidence(answerLocale);
+  } else if (input.scope.workspace === "public" && isEcommerceHelpQuery(message)) {
+    liveEvidencePack = buildEcommerceHelpEvidence(answerLocale);
+  }
+
+  if (liveEvidencePack) {
+    liveNaturalAnswer = liveEvidencePack.naturalDraft;
+    liveProductCards = liveEvidencePack.productCards;
+    if (liveEvidencePack.actionKeys.length > 0) {
+      preferredActionKeys = liveEvidencePack.actionKeys;
+    }
+  }
+
   // Seller / APP commercial detectors may optimize catalog retrieval — never return canned answers.
   let catalogEvidence: AuthorizedCatalogEvidence | null = null;
   let sellerRouteEvidence: PlatformAuthorizedEvidence | null = null;
@@ -432,6 +528,22 @@ export async function askPlatformKompis(
       ],
     };
     preferredActionKeys = ["sellerProfile"];
+  } else if (
+    input.scope.workspace === "growth_partner" &&
+    input.supabase &&
+    (isSellerOperationsQuery(message) ||
+      isSellerEligibleProductsQuery(message) ||
+      isSellerCommissionCalcQuery(message) ||
+      isSellerPayoutTimingQuery(message))
+  ) {
+    const partnerLive = await loadSellerPartnerEvidence(input.supabase, answerLocale, message);
+    if (partnerLive) {
+      liveEvidencePack = partnerLive;
+      liveNaturalAnswer = partnerLive.naturalDraft;
+      liveProductCards = partnerLive.productCards;
+      sellerRouteEvidence = partnerLive.toAuthorizedEvidence();
+      sellerNaturalAnswer = partnerLive.naturalDraft;
+    }
   } else if (
     (input.scope.workspace === "growth_partner" ||
       input.scope.workspace === "merchant_sales_partner") &&
@@ -473,6 +585,7 @@ export async function askPlatformKompis(
     input.scope.workspace === "app" &&
     input.supabase &&
     (shouldRetrieveCatalogEvidence(message) ||
+      isExtraDomainPricingQuery(message) ||
       conversationIntent.kind === "app_commercial" ||
       conversationIntent.kind === "app_products" ||
       conversationIntent.kind === "app_seller" ||
@@ -522,6 +635,7 @@ export async function askPlatformKompis(
   const trustedClock = formatKompisTrustedLocalClock(answerLocale);
   const mergedEvidenceFacts: string[] = [
     ...(platformGuidanceEvidence?.facts ?? []),
+    ...(liveEvidencePack?.facts ?? []),
     ...(sellerRouteEvidence?.facts ?? []),
     ...(catalogEvidence?.facts ?? []),
     ...(publicCatalogEvidence?.facts ?? []),
@@ -534,12 +648,14 @@ export async function askPlatformKompis(
     mergedEvidenceFacts.length > 0
       ? {
           sourceId:
+            liveEvidencePack?.sourceId ??
             catalogEvidence?.sourceId ??
             sellerRouteEvidence?.sourceId ??
             platformGuidanceEvidence?.sourceId ??
             publicCatalogEvidence?.sourceId ??
             "kompis-runtime-context",
           sourceLabel:
+            liveEvidencePack?.sourceLabel ??
             catalogEvidence?.sourceLabel ??
             sellerRouteEvidence?.sourceLabel ??
             platformGuidanceEvidence?.sourceLabel ??
@@ -640,16 +756,18 @@ export async function askPlatformKompis(
     const retrievalActionKeys = (answerBody.actions ?? [])
       .map((action) => action.routeKey)
       .filter((key): key is string => Boolean(key));
-    let actions = resolveAskActions({
-      message,
-      scope: input.scope,
-      t: input.t,
-      actionKeys:
-        preferredActionKeys && preferredActionKeys.length > 0
-          ? preferredActionKeys
-          : retrievalActionKeys,
-      preferActionKeysOnly: Boolean(preferredActionKeys?.length),
-    });
+    let actions = dedupeActionsByHref(
+      resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys:
+          preferredActionKeys && preferredActionKeys.length > 0
+            ? preferredActionKeys
+            : retrievalActionKeys,
+        preferActionKeysOnly: Boolean(preferredActionKeys?.length),
+      }),
+    );
 
     // Invoke Core grounded model after retrieval for all Platform Kompis shells,
     // including public aipify.ai Buddy. Frozen Website Kompis visitor chain
@@ -664,7 +782,7 @@ export async function askPlatformKompis(
         pageContext.titleKey,
       );
       const authorizedNatural =
-        publicCatalogNaturalAnswer || sellerNaturalAnswer || null;
+        liveNaturalAnswer || publicCatalogNaturalAnswer || sellerNaturalAnswer || null;
       const retrievalForModel =
         authorizedNatural &&
         (answer === unknown ||
@@ -721,18 +839,46 @@ export async function askPlatformKompis(
       }
     }
 
+    const liveSource: PlatformKompisAskSource[] = liveEvidencePack
+      ? [
+          {
+            id: liveEvidencePack.sourceId,
+            label: liveEvidencePack.sourceLabel,
+            kind: "catalog",
+            href: safeInternalHref(
+              actions.find((a) => a.href)?.href ??
+                liveProductCards.find((c) => c.href)?.href ??
+                undefined,
+            ),
+          },
+        ]
+      : [];
+
+    const mergedProductCards = [
+      ...liveProductCards,
+      ...(catalogEvidence?.productCards ?? []),
+    ].filter(
+      (card, index, all) => all.findIndex((other) => other.id === card.id) === index,
+    );
+
     return {
       ok: true,
       answer: answer || unknown,
-      sources: [...faqSources, ...coreSources],
+      sources: meaningfulSources(
+        withoutDuplicateSourceHrefs([...liveSource, ...faqSources, ...coreSources], actions),
+        sourceFallback,
+      ),
       actions,
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: answerBody.confidence ?? (faqEvidence.length > 0 ? "high" : null),
-      usedTool: Boolean(answerBody.liveIntegrationToolUsed) || Boolean(catalogEvidence),
+      usedTool:
+        Boolean(answerBody.liveIntegrationToolUsed) ||
+        Boolean(catalogEvidence) ||
+        Boolean(liveEvidencePack),
       faqEvidenceCount: faqEvidence.length,
       videoRecommendations,
-      productCards: catalogEvidence?.productCards,
+      productCards: mergedProductCards.length > 0 ? mergedProductCards : undefined,
     };
   } catch {
     if (faqEvidence.length > 0) {

@@ -713,11 +713,21 @@ export function PlatformKompisAssistantShell({
                             ))}
                           </div>
                         ) : null}
-                        {message.sources && message.sources.length > 0 ? (
+                        {message.sources &&
+                        message.sources.some((source) => {
+                          const label = (source.label ?? "").trim();
+                          return Boolean(label) && !/^(sources?|kilder?)$/i.test(label);
+                        }) ? (
                           <div className="mt-2 space-y-1.5">
                             <p className="text-xs opacity-80">
                               {labels.sources}:{" "}
-                              {message.sources.map((source) => source.label).join(", ")}
+                              {message.sources
+                                .map((source) => source.label?.trim())
+                                .filter(
+                                  (label): label is string =>
+                                    Boolean(label) && !/^(sources?|kilder?)$/i.test(label),
+                                )
+                                .join(", ")}
                             </p>
                             <div className="flex flex-wrap gap-1.5">
                               {message.sources
