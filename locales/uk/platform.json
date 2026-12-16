@@ -10630,7 +10630,7 @@
       "titleSalesPartner": "{name}",
       "titleSupport": "Support {name}",
       "subtitle": "Authorized Aipify help for this workspace.",
-      "placeholder": "Ask about this page…",
+      "placeholder": "Запитай Buddy …",
       "send": "Send",
       "newConversation": "New conversation",
       "pageContext": "Page",
@@ -10764,7 +10764,8 @@
       "productStateLifetime": "Lifetime",
       "productStateAvailable": "Доступно",
       "productStateComingSoon": "Незабаром",
-      "productStateUnknown": "Статус недоступний"
+      "productStateUnknown": "Статус недоступний",
+      "fullscreen": "На весь екран"
     },
     "hub": {
       "title": "Platform {name}",

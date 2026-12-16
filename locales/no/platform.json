@@ -10388,7 +10388,7 @@
       "titleSalesPartner": "{name}",
       "titleSupport": "Support {name}",
       "subtitle": "Autorisert Aipify-hjelp for dette arbeidsområdet.",
-      "placeholder": "Spør om denne siden…",
+      "placeholder": "Spør Kompis …",
       "send": "Send",
       "newConversation": "Ny samtale",
       "pageContext": "Side",
@@ -10522,7 +10522,8 @@
       "productStateLifetime": "Lifetime",
       "productStateAvailable": "Tilgjengelig",
       "productStateComingSoon": "Kommer snart",
-      "productStateUnknown": "Status utilgjengelig"
+      "productStateUnknown": "Status utilgjengelig",
+      "fullscreen": "Fullskjerm"
     },
     "hub": {
       "title": "Plattform {name}",

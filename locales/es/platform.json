@@ -3556,7 +3556,7 @@
       "titleSalesPartner": "{name}",
       "titleSupport": "Soporte {name}",
       "subtitle": "Authorized Aipify help for this workspace.",
-      "placeholder": "Ask about this page…",
+      "placeholder": "Pregunta a Buddy …",
       "send": "Send",
       "newConversation": "New conversation",
       "pageContext": "Page",
@@ -3690,7 +3690,8 @@
       "productStateLifetime": "Lifetime",
       "productStateAvailable": "Disponible",
       "productStateComingSoon": "Próximamente",
-      "productStateUnknown": "Estado no disponible"
+      "productStateUnknown": "Estado no disponible",
+      "fullscreen": "Pantalla completa"
     },
     "hub": {
       "title": "Platform {name}",

@@ -50,6 +50,8 @@ import {
   isPublicSellerProgramQuery,
 } from "./public-catalog-answers";
 import {
+  buildSellerAddressGuidanceAnswer,
+  buildSellerWorkspaceGuidanceAnswer,
   isSellerAddressChangeQuery,
   isSellerOperationsQuery,
 } from "./seller-workspace-guidance";
@@ -67,6 +69,7 @@ import {
 import type { PlatformAuthorizedEvidence } from "@/lib/companion-platform-knowledge/types";
 import { reasonAuthenticatedKompisAsk } from "./grounded-ask-reasoner";
 import { resolvePlatformKompisPageTitle } from "./labels";
+import { formatKompisTrustedLocalClock } from "./trusted-local-clock";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -329,9 +332,11 @@ export async function askPlatformKompis(
     }
   }
 
-  // Public aipify.ai marketing shell — catalog contracts become retrieval evidence only.
-  // Frozen Website Kompis visitor chain is a separate path and is not modified here.
+  // Public aipify.ai marketing shell — catalog contracts become retrieval evidence +
+  // natural retrievalAnswer for the grounded model. Frozen Website Kompis visitor
+  // chain (/api/marketing/companion/ask) is a separate path and is not modified here.
   let publicCatalogEvidence: PlatformAuthorizedEvidence | null = null;
+  let publicCatalogNaturalAnswer: string | null = null;
   if (input.scope.workspace === "public") {
     const wantPricing =
       isPublicKompisWebPricingQuery(message) || conversationIntent.kind === "public_pricing";
@@ -340,6 +345,7 @@ export async function askPlatformKompis(
     if (wantPricing) {
       const pricing = buildPublicKompisWebPricingAnswer(answerLocale);
       if (pricing) {
+        publicCatalogNaturalAnswer = pricing.answer;
         publicCatalogEvidence = {
           sourceId: pricing.sourceId,
           sourceLabel: pricing.sourceLabel,
@@ -355,6 +361,7 @@ export async function askPlatformKompis(
     } else if (isPublicCommercialProductQuery(message)) {
       const commercial = buildPublicCommercialProductAnswer(message, answerLocale);
       if (commercial) {
+        publicCatalogNaturalAnswer = commercial.answer;
         publicCatalogEvidence = {
           sourceId: commercial.sourceId,
           sourceLabel: commercial.sourceLabel,
@@ -380,6 +387,7 @@ export async function askPlatformKompis(
             sourceLabel: "Aipify Seller",
             actionKeys: followUp.actionKeys,
           };
+      publicCatalogNaturalAnswer = seller.answer;
       publicCatalogEvidence = {
         sourceId: seller.sourceId,
         sourceLabel: seller.sourceLabel,
@@ -397,6 +405,7 @@ export async function askPlatformKompis(
   // Seller / APP commercial detectors may optimize catalog retrieval — never return canned answers.
   let catalogEvidence: AuthorizedCatalogEvidence | null = null;
   let sellerRouteEvidence: PlatformAuthorizedEvidence | null = null;
+  let sellerNaturalAnswer: string | null = null;
 
   const sellerShell =
     input.scope.workspace === "app" ||
@@ -404,6 +413,8 @@ export async function askPlatformKompis(
     input.scope.workspace === "merchant_sales_partner";
 
   if (sellerShell && isSellerAddressChangeQuery(message)) {
+    const addressGuidance = buildSellerAddressGuidanceAnswer(answerLocale);
+    sellerNaturalAnswer = addressGuidance.answer;
     sellerRouteEvidence = {
       sourceId: "seller-profile-address",
       sourceLabel: "Profile",
@@ -412,6 +423,12 @@ export async function askPlatformKompis(
         "href=/app/profile",
         "note=address may lock after complete save; request correction to unlock",
         "note=payout details are under the Payout tab on the same profile page",
+        ...addressGuidance.answer
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .slice(0, 8)
+          .map((line) => `seller_guidance: ${line}`),
       ],
     };
     preferredActionKeys = ["sellerProfile"];
@@ -420,22 +437,36 @@ export async function askPlatformKompis(
       input.scope.workspace === "merchant_sales_partner") &&
     isSellerOperationsQuery(message)
   ) {
-    sellerRouteEvidence = {
-      sourceId:
-        input.scope.workspace === "growth_partner"
-          ? "aipify-own-seller-guidance"
-          : "merchant-sales-partner-guidance",
-      sourceLabel:
-        input.scope.workspace === "growth_partner" ? "Aipify Seller" : "Sales Partner",
-      facts: [
-        input.scope.workspace === "growth_partner"
-          ? "scope=aipify_own_seller_portal"
-          : "scope=tenant_merchant_sales_partner_portal",
-        "rule=commission amounts require Core ledger evidence — never invent balances",
-        "rule=exam answer keys are never shared",
-        "authorized_surfaces=products,sales_links,commission,settlement",
-      ],
-    };
+    const sellerGuidance = buildSellerWorkspaceGuidanceAnswer({
+      workspace: input.scope.workspace,
+      locale: answerLocale,
+      message,
+    });
+    if (sellerGuidance) {
+      sellerNaturalAnswer = sellerGuidance.answer;
+      sellerRouteEvidence = {
+        sourceId: sellerGuidance.sourceId,
+        sourceLabel: sellerGuidance.sourceLabel,
+        facts: [
+          input.scope.workspace === "growth_partner"
+            ? "scope=aipify_own_seller_portal"
+            : "scope=tenant_merchant_sales_partner_portal",
+          "rule=commission amounts and rates require Core ledger / product evidence — never invent balances",
+          "rule=seller may see only their own authorized commission rates and status",
+          "rule=exam answer keys are never shared",
+          "authorized_surfaces=products,sales_links,commission,settlement",
+          ...sellerGuidance.answer
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .slice(0, 12)
+            .map((line) => `seller_guidance: ${line}`),
+        ],
+      };
+      if (sellerGuidance.actionKeys.length > 0) {
+        preferredActionKeys = sellerGuidance.actionKeys;
+      }
+    }
   }
 
   if (
@@ -488,13 +519,16 @@ export async function askPlatformKompis(
     }
   }
 
+  const trustedClock = formatKompisTrustedLocalClock(answerLocale);
   const mergedEvidenceFacts: string[] = [
     ...(platformGuidanceEvidence?.facts ?? []),
     ...(sellerRouteEvidence?.facts ?? []),
     ...(catalogEvidence?.facts ?? []),
     ...(publicCatalogEvidence?.facts ?? []),
     `page_path: ${input.pathname}`,
-    `trusted_server_time_utc: ${new Date().toISOString()}`,
+    `trusted_local_clock: ${trustedClock.localDisplay}`,
+    `trusted_timezone: ${trustedClock.timeZone}`,
+    `trusted_server_instant_utc_reference_only: ${trustedClock.isoUtc}`,
   ];
   const authorizedEvidence: PlatformAuthorizedEvidence | null =
     mergedEvidenceFacts.length > 0
@@ -617,9 +651,10 @@ export async function askPlatformKompis(
       preferActionKeysOnly: Boolean(preferredActionKeys?.length),
     });
 
-    // Authenticated workspaces: invoke Core grounded model after retrieval.
-    // Public Website Kompis visitor chain stays frozen and is not this path.
-    if (input.scope.workspace !== "public") {
+    // Invoke Core grounded model after retrieval for all Platform Kompis shells,
+    // including public aipify.ai Buddy. Frozen Website Kompis visitor chain
+    // (/api/marketing/companion/ask) stays untouched and is not this path.
+    {
       const pageLabel = resolvePlatformKompisPageTitle(
         pageContext.pageId,
         {
@@ -628,13 +663,22 @@ export async function askPlatformKompis(
         },
         pageContext.titleKey,
       );
+      const authorizedNatural =
+        publicCatalogNaturalAnswer || sellerNaturalAnswer || null;
+      const retrievalForModel =
+        authorizedNatural &&
+        (answer === unknown ||
+          !answer.trim() ||
+          containsUnresolvedTemplatePlaceholders(answer))
+          ? authorizedNatural
+          : answer || authorizedNatural || unknown;
       const reasoned = await reasonAuthenticatedKompisAsk({
         message,
         answerLocale,
         workspace: input.scope.workspace,
         pathname: input.pathname,
         pageLabel,
-        retrievalAnswer: answer || unknown,
+        retrievalAnswer: retrievalForModel,
         evidenceFacts: mergedEvidenceFacts,
         conversationHistory,
         supabase: input.supabase,
@@ -646,6 +690,12 @@ export async function askPlatformKompis(
             ? adaptPlatformAdminAnswerTerminology(reasoned.text, answerLocale)
             : reasoned.text,
         );
+      } else if (
+        authorizedNatural &&
+        (answer === unknown || !answer.trim())
+      ) {
+        // Model unavailable: still return natural authorized prose — never raw evidence keys.
+        answer = sanitizeKompisAnswerText(authorizedNatural);
       }
     }
 
