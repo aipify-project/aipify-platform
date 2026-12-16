@@ -5,6 +5,13 @@ Supersedes prior V7 pack SQL hashes (770dde22… / f0ecb9ea… / fe7a3f40… / f
 DO NOT APPLY the previous Email Studio V1 table/RPC hashes.
 
 Repo: aipify-project/aipify-platform
+GitHub commit (this pack + SQL): 5be862c701ce844eaf601365fc568852086e40e3
+Pack file SHA256: cef9aa2147a0ae3c083b3e1204f02714a481ed83247fd17ccda3e322ea888f6f
+GitHub links (candidates):
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121500_email_studio_tenant_template_versions_rls_v1_1.sql
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121500_email_studio_tenant_template_versions_rls_v1_1.recovery.sql
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121600_email_studio_core_rpcs_auth_v1_1.sql
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121600_email_studio_core_rpcs_auth_v1_1.recovery.sql
 Ordinary code merge does NOT grant any token below.
 CONDITIONAL: owner may approve stages sequentially; execute N+1 only after N postflight PASS.
 Stages 5–10 remain DISARMED until their exact operational scope is approved in a separate owner reply.

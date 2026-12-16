@@ -45,17 +45,16 @@ OWNER_VISUAL_QA: false
 OVERALL_COMPLETE: false
 
 ------------------------------------------------------------------------------
-PROTECTED ACTIVATION
-ONE consolidated conditional pack (sequential stages 1–10):
+PROTECTED ACTIVATION (CORRECTED before execution)
   docs/platform/AIPIFY_AGENT_3_COMMUNICATION_AUTOMATION_CONTROL_CENTER_RUNTIME_ACTIVATION_V7_CONDITIONAL_OWNER_YES_PACK.text
-
-SQL SHA256 (unchanged):
-  table  770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
-  rpc    f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
-  rb tbl fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957
-  rb rpc fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896
-
-No outbound / schedule / privileged robots / alerts activated by this merge.
+Prior V1 hashes (770dde22… / f0ecb9ea… / fe7a3f40… / fcb17537…) MUST NOT be applied.
+Resealed V1.1:
+  table+RLS  84d64d80af0b5858be10af0c7db5c4f4a5a59fe3e28df3eea1cb325f43323c85
+  recovery   d920e4932edcee5a5dc2dc16ac68c8d3d0ddfafbfcbf853d6c942f5b611e3aec
+  RPCs+auth  7a2d15d0b0c7f02a1fd192f6a8178624d6a40c163911fb5ea00021c3ff12f74c
+  RPC recover 8ae4ef4e7e7f09116c6ac9efc5bde9e5cabf72fe98778d8670629492fefdcd79
+Destructive DROP TABLE rollback replaced with data-preserving retire/rename.
+Stages 5–10 remain disarmed. No outbound/schedule/robots/alerts.
 
 ------------------------------------------------------------------------------
 OWNER SAFE PATHS (no send)
