@@ -1,0 +1,48 @@
+/**
+ * Shared commercial surface consistency — one sealed knowledge + reconcile path
+ * for Platform / APP / Seller / Grow / Kompis consumers. No parallel pricing engines.
+ */
+
+import {
+  getCommercialProductKnowledge,
+  listCommercialProductKnowledge,
+} from "@/lib/app-commerce/commercial-product-knowledge";
+import type { CommerceProductFamily } from "@/lib/app-commerce/commerce-product-activation-policy";
+import {
+  reconcileSealedCatalogAgainstCanonical,
+  type CatalogReconcileReport,
+} from "./manifest-core-reconcile";
+import { listPresentInCatalogSealedFamilies } from "./sealed-family-display";
+import { buildSealedAddonCatalogProducts } from "./sealed-addon-catalog";
+
+export type CommercialSurfaceConsistencySnapshot = {
+  reconcile: CatalogReconcileReport;
+  families: CommerceProductFamily[];
+  familyPlanCounts: Record<string, number>;
+  addonProductIds: string[];
+  ok: boolean;
+};
+
+/** Read-only snapshot for dashboards / audits — never invents amounts. */
+export function buildCommercialSurfaceConsistencySnapshot(): CommercialSurfaceConsistencySnapshot {
+  const families = listPresentInCatalogSealedFamilies();
+  const familyPlanCounts: Record<string, number> = {};
+  for (const family of families) {
+    familyPlanCounts[family] = getCommercialProductKnowledge(family).plans.length;
+  }
+  const addons = buildSealedAddonCatalogProducts(new Set());
+  const reconcile = reconcileSealedCatalogAgainstCanonical();
+  return {
+    reconcile,
+    families,
+    familyPlanCounts,
+    addonProductIds: addons.map((p) => p.id),
+    ok: reconcile.ok,
+  };
+}
+
+export function listSharedCommercialKnowledgeFamilies(): ReturnType<
+  typeof listCommercialProductKnowledge
+> {
+  return listCommercialProductKnowledge();
+}

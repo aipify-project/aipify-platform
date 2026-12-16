@@ -383,6 +383,60 @@ assert.ok(
 }
 
 {
+  const csp = buildSellerSalesProductsModel({
+    sellerActive: true,
+    trackingReady: true,
+    generalReferralToken: "csp-abcdef012345",
+    referralChannel: "referral_link",
+    promoteAllowedByProductKey: { kompis_web: true },
+    products: [
+      {
+        id: "kompis_web::standard::month",
+        draft: {
+          ...defaultProductCommissionDraft(),
+          productName: "Buddy Web",
+          publicationStatus: "published",
+          referencePriceMajor: 0,
+          fixedAmountMajor: 0,
+          mode: "fixed",
+          currency: "NOK",
+        },
+      },
+    ],
+  });
+  assert.equal(
+    csp.rows[0]?.productLinkPath,
+    "/p/csp-abcdef012345/kompis_web?channel=referral_link",
+  );
+  assert.equal(csp.rows[0]?.canPromote, true);
+}
+
+{
+  const blocked = buildSellerSalesProductsModel({
+    sellerActive: true,
+    trackingReady: true,
+    generalReferralToken: "csp-abcdef012345",
+    promoteAllowedByProductKey: { aipify_booking: false },
+    products: [
+      {
+        id: "aipify_booking::solo::month",
+        draft: {
+          ...defaultProductCommissionDraft(),
+          productName: "Booking",
+          publicationStatus: "published",
+          referencePriceMajor: 799,
+          mode: "fixed",
+          fixedAmountMajor: 50,
+          currency: "NOK",
+        },
+      },
+    ],
+  });
+  assert.equal(blocked.rows[0]?.canPromote, false);
+  assert.equal(blocked.rows[0]?.productLinkPath, "");
+}
+
+{
   const zero = buildSellerSalesProductsModel({
     sellerActive: true,
     trackingReady: true,

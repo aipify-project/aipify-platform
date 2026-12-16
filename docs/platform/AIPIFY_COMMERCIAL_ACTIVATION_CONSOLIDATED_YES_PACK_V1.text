@@ -1,0 +1,63 @@
+AIPIFY — CONSOLIDATED YES PACK (PREPARED — NOT APPLIED)
+TASK: Remaining protected commercial activation for V6/V7 catalog & seller
+DATE: 2026-12-16
+AGENT: Agent 1
+FEATURE_OWNER: CUSTOMER APP / commercial (Agent 1) + Platform (entitlement) + Agent 2 (Kompis)
+
+STATUS
+  APPLIED: false
+  OWNER_YES: required per item below
+  V6_OVERALL_COMPLETE: false
+  V7_OVERALL_COMPLETE: false
+
+ITEMS REQUIRING EXPLICIT OWNER YES (each independently)
+
+1) SPACE_PACK_STRIPE_PRICE_BIND
+   What: Bind FAQ / Product Space Pack stripePriceId on sealed manifest rows
+   Why: Display prices exist; Stripe IDs null until bind
+   Risk: Live price attachment
+   Rollback: Clear stripePriceId; leave display amounts
+
+2) CHECKOUT_OPEN_GATED_FAMILIES
+   What: mayOpenPurchase / checkoutEnabled for Design Pack, Booking, Rental, Storage add-ons
+   Why: Info cards are display-only by design
+   Risk: Customer charges
+   Rollback: Restore purchasable=false / checkoutEnabled=false
+
+3) PUBLIC_DESTINATION_ALLOWLIST_EXPAND
+   What: resolveCspProductDestination entries for sales_partner / booking / rental (etc.)
+   Why: Seller promote currently fail-closed without public destination
+   Risk: Open-redirect / orphan links
+   Rollback: Remove allowlist entries
+
+4) COMMERCIAL_PANEL_ATTRIBUTION_LINK_CREATE
+   What: Allow tenant commercial My products to call csp_create_attribution_link when no Core code exists
+   Why: Today seller panel only READS codes from csp_get_partner_overview.links
+   Risk: Link proliferation; isolation with CSP portal
+   Rollback: Disable create path; keep overview read
+
+5) STORAGE_RUNTIME_ENTITLEMENT
+   What: Core entitlement + capacity enforcement for storage tiers
+   Why: Catalog shows sealed tiers; runtime not verified
+   Risk: Capacity over-grant
+   Depends: Agent 5 / Core entitlement YES tracks
+
+6) BOOKING_RENTAL_RUNTIME
+   What: Purchase + entitlement for Booking / Rental families
+   Why: Prices visible; Kommer snart
+   Depends: Agent 5 runtime YES
+
+NON-YES (already code-complete, fail-closed)
+  - Sealed catalog display + addon matrix
+  - Annual savings + month/year toggles
+  - Manifest reconcile
+  - Ownership / duplicate-purchase guard
+  - Seller certification gates + Core-issued link READ wiring
+  - Grow contextual recommendations
+
+COORDINATION
+  Agent 2: Kompis catalog runtime + owner auth session for T01–T08
+  Agent 3: Support/ops surfaces if commercial messaging touches
+  Agent 5: Booking/Rental/storage runtime writers & entitlement
+
+END — Aipify works for you.

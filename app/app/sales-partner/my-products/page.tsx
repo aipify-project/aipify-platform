@@ -51,7 +51,8 @@ export default async function SalesPartnerMyProductsPage() {
             labels={labels}
             sellerActive={catalog.sellerActive}
             trackingReady={catalog.coreReady}
-            generalReferralToken={null}
+            generalReferralToken={catalog.generalReferralToken}
+            referralChannel={catalog.referralChannel}
             products={catalog.products}
             promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
           />

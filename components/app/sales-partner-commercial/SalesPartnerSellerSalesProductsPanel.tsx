@@ -24,6 +24,7 @@ type Props = {
   sellerActive: boolean;
   trackingReady: boolean;
   generalReferralToken: string | null;
+  referralChannel?: string | null;
   products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
   promoteAllowedByProductKey?: Record<string, boolean>;
 };
@@ -33,6 +34,7 @@ export function SalesPartnerSellerSalesProductsPanel({
   sellerActive,
   trackingReady,
   generalReferralToken,
+  referralChannel,
   products,
   promoteAllowedByProductKey,
 }: Props) {
@@ -42,10 +44,18 @@ export function SalesPartnerSellerSalesProductsPanel({
         sellerActive,
         trackingReady,
         generalReferralToken,
+        referralChannel,
         products,
         promoteAllowedByProductKey,
       }),
-    [sellerActive, trackingReady, generalReferralToken, products, promoteAllowedByProductKey],
+    [
+      sellerActive,
+      trackingReady,
+      generalReferralToken,
+      referralChannel,
+      products,
+      promoteAllowedByProductKey,
+    ],
   );
   const [copied, setCopied] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<CommercialProductViewMode>("card");
