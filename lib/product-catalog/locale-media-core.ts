@@ -5,8 +5,14 @@
  */
 
 import { callCspRpc, type CspRpcClient } from "@/lib/certified-sales-partner/core-rpc";
+import { CUSTOMER_ACTIVE_LOCALE_ORDER } from "@/lib/i18n/customer-active-locale-registry";
 
-export const PRODUCT_CONTENT_LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
+/**
+ * Product Store / Seller Panel content locales — GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.
+ * Consumes customer-active registry (not a module-local hardcoded array).
+ * New activated languages become available when the shared registry advances.
+ */
+export const PRODUCT_CONTENT_LOCALES = CUSTOMER_ACTIVE_LOCALE_ORDER;
 export type ProductContentLocale = (typeof PRODUCT_CONTENT_LOCALES)[number];
 
 export type ProductContentChannel = "app" | "sale";

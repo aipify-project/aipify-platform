@@ -184,6 +184,10 @@ export function localizeCapacityLabel(
   let out = trimmed;
 
   out = out.replace(/\b(\d+)\s*-\s*(\d+)\s+objects?\b/gi, (_m, a, b) => `${a}–${b} ${objects.plural}`);
+  // Enterprise Plus bands: "151+ bookable objects" / "151+ rental objects"
+  out = out.replace(/\b(\d+)\+\s+bookable objects?\b/gi, (_m, n) => `${n}+ ${units.bookableObjects}`);
+  out = out.replace(/\b(\d+)\+\s+rental objects?\b/gi, (_m, n) => `${n}+ ${units.rentalObjects}`);
+  out = out.replace(/\b(\d+)\+\s+objects?\b/gi, (_m, n) => `${n}+ ${objects.plural}`);
   out = out.replace(/\b(\d+)\s+objects?\b/gi, (_m, n) => {
     const count = Number(n);
     return `${n} ${count === 1 ? objects.singular : objects.plural}`;

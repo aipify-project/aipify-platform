@@ -64,10 +64,11 @@ lib/app-commerce/stripe-live-storage-manifest-v2.ts
   SHA-256: 2ade8e26392454786b8294bbf36b072791b41799f8208efb92b41b82eff99975
 
 lib/app-commerce/stripe-live-space-pack-manifest-v2.ts
-  SHA-256: 07c6fc051c8f3fcf1bb8995e5247cc7999f91556a5545f4a73c8115d85733553
+  SHA-256: 2a659670ac7c349d47f4e7123eb3d48b0678bf119536423a38dbdcd5a1e247c6
+  (LIVE IDs located via Stripe RO 2026-12-16 — Core bind still Token H)
 
-lib/app-commerce/space-pack-manifest-gap-v4.ts
-  SHA-256: 96bc6b33edb66c51b254344d80b455710862eadd8a1c29f802c1c45704ed3737
+docs/platform/AIPIFY_AGENT_1_V7_FINAL_COMMERCIAL_ACTIVATION_CONTINUATION_RESULT.text
+  SHA-256: 8c65e8d9e62661680731b4f0cfdfd84504d5329144e839faa47543907e7d1e3b
 
 lib/app-commerce/commerce-product-activation-policy.ts
   SHA-256: 93db0a80a8a8489a3ef8cd126fda23e607cb94f0ec9503ac9aee767489a315f4
@@ -162,17 +163,20 @@ Legend:
    Remaining: C + D (+ E)
 
 8) FAQ Space Pack — REQUIRED for V7 commercial readiness
-   Intervals: month, year
+   Intervals: month, year · Capacity: +3,000 FAQ entries · NOK 149 / 1,490 ex VAT
    Manifest keys: faq_space_pack_{month,year}
-   Stripe LIVE IDs: MISSING (null × 2) — gap module space-pack-manifest-gap-v4
-   Remaining: Token H with owner-supplied LIVE price IDs (or YES to create then bind)
-   Do not invent price IDs. Do not re-bind sealed 51.
+   Stripe LIVE IDs: LOCATED via RO 2026-12-16 (do not recreate)
+     month=price_1UklBaJYPkrdM68VF1CsitOu · year=price_1UklDcJYPkrdM68VlhcuTnOc
+     product=prod_VmJpe46s9atZrI
+   Remaining: Token H Core/checkout bind (no Stripe create)
 
 9) Product Space Pack — REQUIRED for V7 commercial readiness
-   Intervals: month, year
+   Intervals: month, year · Capacity: +50 active main products · NOK 199 / 1,990 ex VAT
    Manifest keys: product_space_pack_{month,year}
-   Stripe LIVE IDs: MISSING (null × 2)
-   Remaining: Token H (same bind action as FAQ Space Pack)
+   Stripe LIVE IDs: LOCATED via RO 2026-12-16 (do not recreate)
+     month=price_1UklGWJYPkrdM68VqcsM1NUt · year=price_1UklGyJYPkrdM68V65wuH8Fl
+     product=prod_VmJu0hOCmFeoUD
+   Remaining: Token H Core/checkout bind (same action as FAQ Space Pack)
 
 10) Extra Domain
     Variants: Standard/Pro · month/year · quantity · 40% discount path in product copy
@@ -269,25 +273,25 @@ YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS
   Do NOT recreate Stripe products/prices
   Until this token: purchase disabled; bindings remain reconciled in manifest
 
-TOKEN H — FAQ + Product Space Pack LIVE bind (REQUIRED for V7 commercial readiness)
-  Exact reply (owner supplies LIVE IDs — Agent 1 does not invent):
+TOKEN H — FAQ + Product Space Pack LIVE Core/checkout bind (REQUIRED for V7)
+  Stripe LIVE prices already exist — DO NOT CREATE / DO NOT RECREATE.
+  Exact reply:
 
 YES_PRODUCTION_SPACE_PACK_LIVE_BIND
-faq_space_pack_month=price_<LIVE>
-faq_space_pack_year=price_<LIVE>
-product_space_pack_month=price_<LIVE>
-product_space_pack_year=price_<LIVE>
+faq_space_pack_month=price_1UklBaJYPkrdM68VF1CsitOu
+faq_space_pack_year=price_1UklDcJYPkrdM68VlhcuTnOc
+product_space_pack_month=price_1UklGWJYPkrdM68VqcsM1NUt
+product_space_pack_year=price_1UklGyJYPkrdM68V65wuH8Fl
+amounts_minor=14900,149000,19900,199000
 currency=nok
+tax=exclusive
+capacity_faq=+3000
+capacity_product=+50
 environment=production_both_projects
 
-  If LIVE prices do not yet exist, owner must first authorize Stripe create
-  under a separate named reply (same pack, explicit):
-
-YES_PRODUCTION_SPACE_PACK_STRIPE_CREATE_THEN_BIND
-amounts_minor=<owner-confirmed four amounts>
-currency=nok
-
-  Then Agent 1 creates LIVE prices once, records IDs, binds via Token H format.
+  Effect: Core SALE offer bind + checkout mapping for the four confirmed LIVE prices.
+  Rollback: leave offers unpublished / unset Space Pack purchase gate; never delete Stripe prices.
+  YES_PRODUCTION_SPACE_PACK_STRIPE_CREATE_THEN_BIND is NOT required (prices located).
   Do not re-bind or recreate the sealed 51 / owner-manifest / booking-rental / storage IDs.
 
 TOKEN I — (optional later) Retire authenticated /partners shell
@@ -300,7 +304,7 @@ MINIMAL SEQUENCE FOR V7 COMMERCIAL_COMPLETE (ALL 11)
 ========================================================================
 A (Agent 2) → B → C → D → E (shared chain)
 → F (Design Pack required)
-→ H (Space Packs required; create-then-bind if IDs missing)
+→ H (Space Packs Core bind — LIVE IDs already located; no Stripe create)
 → G when Agent 5 confirms (Booking/Rental purchase open; bindings already present)
 
 After F+H+C+D+E and G either executed or explicitly deferred with bindings OK:
