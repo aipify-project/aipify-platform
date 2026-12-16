@@ -13,6 +13,8 @@ type LocaleOption = {
   id: string;
   label: string;
   flagSrc: string | null;
+  /** Honest provider readiness — never silently omit unsupported locales. */
+  translationReadiness?: "ready" | "provider_unsupported" | "inactive";
 };
 
 type KnowledgeTranslationPlanDialogProps = {
@@ -20,6 +22,7 @@ type KnowledgeTranslationPlanDialogProps = {
   kind: "article" | "faq";
   labels: KnowledgeTranslationLabels;
   localeOptions: readonly LocaleOption[];
+  sourceLocale: string;
   sourceLocaleLabel: string;
   selectedIds: readonly string[];
   onClose: () => void;
@@ -37,14 +40,23 @@ export function KnowledgeTranslationPlanDialog({
   kind,
   labels,
   localeOptions,
+  sourceLocale,
   sourceLocaleLabel,
   selectedIds,
   onClose,
 }: KnowledgeTranslationPlanDialogProps) {
   const LanguageIcon = AIPIFY_ICONS["nav.language"].component;
+  const source = sourceLocale.trim().toLowerCase() || "no";
+  const targetOptions = useMemo(
+    () => localeOptions.filter((locale) => locale.id !== source),
+    [localeOptions, source],
+  );
   const defaultTargets = useMemo(
-    () => localeOptions.map((locale) => locale.id).filter((id) => id !== "no"),
-    [localeOptions],
+    () =>
+      targetOptions
+        .filter((locale) => locale.translationReadiness !== "inactive")
+        .map((locale) => locale.id),
+    [targetOptions],
   );
   const [targets, setTargets] = useState<string[]>(defaultTargets);
   const [mode, setMode] = useState<KnowledgeTranslationMode>("missing_only");
@@ -189,36 +201,43 @@ export function KnowledgeTranslationPlanDialog({
             </button>
           </div>
           <div className="flex flex-wrap gap-2">
-            {localeOptions
-              .filter((locale) => locale.id !== "no")
-              .map((locale) => {
-                const selected = targets.includes(locale.id);
-                return (
-                  <button
-                    key={locale.id}
-                    type="button"
-                    aria-pressed={selected}
-                    className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ring-1 ${
+            {targetOptions.map((locale) => {
+              const selected = targets.includes(locale.id);
+              const unsupported = locale.translationReadiness === "provider_unsupported";
+              return (
+                <button
+                  key={locale.id}
+                  type="button"
+                  aria-pressed={selected}
+                  title={
+                    unsupported
+                      ? "Listed from Global Language Center — translation provider readiness pending"
+                      : undefined
+                  }
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ring-1 ${
+                    selected
+                      ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                      : "bg-white text-slate-700 ring-slate-200"
+                  }`}
+                  onClick={() =>
+                    setTargets((prev) =>
                       selected
-                        ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
-                        : "bg-white text-slate-700 ring-slate-200"
-                    }`}
-                    onClick={() =>
-                      setTargets((prev) =>
-                        selected
-                          ? prev.filter((id) => id !== locale.id)
-                          : [...prev, locale.id],
-                      )
-                    }
-                  >
-                    {locale.flagSrc ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={locale.flagSrc} alt="" className="h-4 w-6 rounded-sm object-cover" />
-                    ) : null}
-                    {locale.label}
-                  </button>
-                );
-              })}
+                        ? prev.filter((id) => id !== locale.id)
+                        : [...prev, locale.id],
+                    )
+                  }
+                >
+                  {locale.flagSrc ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={locale.flagSrc} alt="" className="h-4 w-6 rounded-sm object-cover" />
+                  ) : null}
+                  {locale.label}
+                  {unsupported ? (
+                    <span className="text-[10px] font-normal text-amber-800">· readiness</span>
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
         </div>
 

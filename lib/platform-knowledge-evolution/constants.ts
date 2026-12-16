@@ -52,11 +52,15 @@ export const APPROVAL_ROLES = ["super_admin", "knowledge_admin", "product_owner"
 
 export type ApprovalRole = (typeof APPROVAL_ROLES)[number];
 
-import { CORE_LOCALES } from "@/lib/i18n/config";
+/**
+ * @deprecated Prefer listKnowledgeActiveLocaleIds() / Global Language Center.
+ * Kept as bootstrap fallback for legacy parse helpers only — not the live selector source.
+ */
+import { LOCALES as BOOTSTRAP_LOCALES } from "@/lib/i18n/config";
 
-export const LOCALES = CORE_LOCALES;
+export const LOCALES = BOOTSTRAP_LOCALES;
 
-export type KnowledgeLocale = (typeof LOCALES)[number];
+export type KnowledgeLocale = string;
 
 export const TRANSLATION_STATUSES = ["complete", "pending", "review_needed"] as const;
 

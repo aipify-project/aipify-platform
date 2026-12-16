@@ -1,4 +1,5 @@
 import { LOCALES, isCoreLocale } from "@/lib/i18n/config";
+import { listKnowledgeActiveLocaleIds } from "@/lib/platform-knowledge-evolution/admin/knowledge-locale-registry";
 import {
   PLATFORM_KOMPIS_AUDIENCES,
   type PlatformKompisAudience,
@@ -97,6 +98,9 @@ export function parseMultiValueField(raw: string): string[] {
 
 export function isAllowedKnowledgeLocale(value: string): boolean {
   const normalized = value.trim().toLowerCase();
+  if (!normalized) return false;
+  // Dynamic Global Language Center active set (includes newly activated languages).
+  if (listKnowledgeActiveLocaleIds().includes(normalized)) return true;
   if (isCoreLocale(normalized)) return true;
   return (LOCALES as readonly string[]).includes(normalized);
 }

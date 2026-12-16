@@ -30,6 +30,14 @@ import {
   type KompisPanelSize,
 } from "@/lib/platform-kompis/presentation";
 import {
+  applyKompisDockClearance,
+  KOMPIS_RIGHT_LAUNCHER_DOCK_CLASS,
+  readKompisDockPlacement,
+  writeKompisDockPlacement,
+  type KompisDockPlacement,
+} from "@/lib/platform-kompis/dock-placement";
+import { PanelRightClose, PanelRightOpen } from "lucide-react";
+import {
   PlatformKompisAnswerActions,
   PlatformKompisAssistantAvatar,
   PlatformKompisWelcomeMascot,
@@ -201,6 +209,7 @@ export function PlatformKompisAssistantShell({
   const [questionCopied, setQuestionCopied] = useState(false);
   const [messages, setMessages] = useState<PlatformKompisChatMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [dockPlacement, setDockPlacement] = useState<KompisDockPlacement>("center");
   const abortRef = useRef<AbortController | null>(null);
   const titleId = useId();
   // Retrieval + Core model reasoning routinely exceeds 45s on cold paths.
@@ -208,6 +217,7 @@ export function PlatformKompisAssistantShell({
   const pageContext = resolvePlatformKompisPageContext(pathname);
   const MessageCircle = AIPIFY_ICONS["comm.messages"].component;
   const XIcon = AIPIFY_ICONS["action.close"].component;
+  const SendIcon = AIPIFY_ICONS["comm.send"].component;
   const Maximize = AIPIFY_ICONS["action.expand"].component;
   const Minimize = AIPIFY_ICONS["action.collapse"].component;
   const supportHref = supportHrefForWorkspace(workspace);
@@ -223,8 +233,31 @@ export function PlatformKompisAssistantShell({
     } else {
       setMessages([]);
     }
+    setDockPlacement(readKompisDockPlacement(workspace));
     setHydrated(true);
   }, [workspace, organizationKey, programScopeId]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    // Bottom clearance only for centered floating composer (not right launcher / open panel).
+    const useFloatingDock =
+      (experience === "platform_premium" ||
+        workspace === "app" ||
+        workspace === "public" ||
+        workspace === "growth_partner" ||
+        workspace === "merchant_sales_partner") &&
+      !compact;
+    applyKompisDockClearance(useFloatingDock && dockPlacement === "center" && !open);
+    return () => applyKompisDockClearance(false);
+  }, [hydrated, dockPlacement, open, workspace, compact, experience]);
+
+  const toggleDockPlacement = useCallback(() => {
+    setDockPlacement((prev) => {
+      const next: KompisDockPlacement = prev === "center" ? "right" : "center";
+      writeKompisDockPlacement(workspace, next);
+      return next;
+    });
+  }, [workspace]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -496,7 +529,6 @@ export function PlatformKompisAssistantShell({
         ? labels.welcomeBodyPublic
         : labels.welcomeBodyPlatform;
   const ChevronIcon = AIPIFY_ICONS["action.next"].component;
-  const SendIcon = AIPIFY_ICONS["comm.send"].component;
   const resetConversation = () => {
     abortRef.current?.abort();
     setMessages([]);
@@ -967,8 +999,21 @@ export function PlatformKompisAssistantShell({
         )
       : null;
 
-  /** Dec 12: bottom-centered floating composer for rich APP / Platform / public / seller shells. */
+  /** Dec 12: floating composer for rich APP / Platform / public / seller shells. */
   const useFloatingDock = richChat && !compact;
+  const dockMoveLabel =
+    dockPlacement === "center"
+      ? locale === "no"
+        ? "Flytt Kompis til høyre"
+        : locale === "sv"
+          ? "Flytta Kompis till höger"
+          : "Move Kompis to the right"
+      : locale === "no"
+        ? "Flytt Kompis til midten"
+        : locale === "sv"
+          ? "Flytta Kompis till mitten"
+          : "Move Kompis to center";
+
   const launcherButton = (
     <button
       type="button"
@@ -997,65 +1042,97 @@ export function PlatformKompisAssistantShell({
   const floatingDock =
     useFloatingDock && hydrated && !open && typeof document !== "undefined"
       ? createPortal(
-          <div
-            className={KOMPIS_FLOATING_DOCK_CLASS}
-            data-aipify-kompis-floating-dock="true"
-            data-aipify-public-kompis-launcher={workspace === "public" ? "true" : undefined}
-          >
-            <form
-              className={KOMPIS_FLOATING_DOCK_INNER_CLASS}
-              onSubmit={(event) => {
-                event.preventDefault();
-                const text = input.trim();
-                if (!text) {
-                  setOpen(true);
-                  return;
-                }
-                setOpen(true);
-                void sendMessage(text);
-                setInput("");
-              }}
+          dockPlacement === "right" ? (
+            <div
+              className={KOMPIS_RIGHT_LAUNCHER_DOCK_CLASS}
+              data-aipify-kompis-floating-dock="true"
+              data-aipify-kompis-dock-placement="right"
+              data-aipify-public-kompis-launcher={workspace === "public" ? "true" : undefined}
             >
-              <button
-                type="button"
-                className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[#e6ddf7] bg-white"
-                aria-label={labels.open}
-                onClick={() => setOpen(true)}
-              >
-                <span className="absolute inset-0 rounded-full bg-[#F0EAFE] opacity-90" aria-hidden />
-                {/* eslint-disable-next-line @next/next/no-img-element -- approved Kompis mascot */}
-                <img
-                  src={KOMPIS_ASSISTANT_ASSETS.mascot}
-                  alt=""
-                  className="relative z-[1] size-7 object-contain"
-                  aria-hidden
-                />
-              </button>
-              <label className="sr-only" htmlFor={`${titleId}-dock-input`}>
-                {labels.placeholder}
-              </label>
-              <input
-                id={`${titleId}-dock-input`}
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
-                onFocus={() => {
-                  /* keep dock; panel opens on send / open control */
+              <div className="pointer-events-auto flex items-end gap-2">
+                <button
+                  type="button"
+                  className="grid size-10 place-items-center rounded-full border border-[#e5e1ef] bg-white/95 text-[#7430ef] shadow-sm"
+                  aria-label={dockMoveLabel}
+                  title={dockMoveLabel}
+                  onClick={toggleDockPlacement}
+                >
+                  <PanelRightClose className="size-5" aria-hidden />
+                </button>
+                {launcherButton}
+              </div>
+            </div>
+          ) : (
+            <div
+              className={KOMPIS_FLOATING_DOCK_CLASS}
+              data-aipify-kompis-floating-dock="true"
+              data-aipify-kompis-dock-placement="center"
+              data-aipify-public-kompis-launcher={workspace === "public" ? "true" : undefined}
+            >
+              <form
+                className={KOMPIS_FLOATING_DOCK_INNER_CLASS}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const text = input.trim();
+                  if (!text) {
+                    setOpen(true);
+                    return;
+                  }
+                  setOpen(true);
+                  void sendMessage(text);
+                  setInput("");
                 }}
-                placeholder={labels.placeholder}
-                className="min-h-11 flex-1 border-0 bg-transparent px-1 text-base text-[#171927] outline-none placeholder:text-[#77788f]"
-                disabled={sending}
-                autoComplete="off"
-              />
-              <button
-                type="submit"
-                disabled={sending}
-                aria-label={input.trim() ? labels.send : labels.open}
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8b48fa] to-[#6928e8] text-white shadow-[0_3px_10px_rgb(104_42_220_/_15%)] disabled:opacity-50"
               >
-                <SendIcon className="size-5" aria-hidden />
-              </button>
-            </form>
-          </div>,
+                <button
+                  type="button"
+                  className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[#e6ddf7] bg-white"
+                  aria-label={labels.open}
+                  onClick={() => setOpen(true)}
+                >
+                  <span className="absolute inset-0 rounded-full bg-[#F0EAFE] opacity-90" aria-hidden />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- approved Kompis mascot */}
+                  <img
+                    src={KOMPIS_ASSISTANT_ASSETS.mascot}
+                    alt=""
+                    className="relative z-[1] size-7 object-contain"
+                    aria-hidden
+                  />
+                </button>
+                <label className="sr-only" htmlFor={`${titleId}-dock-input`}>
+                  {labels.placeholder}
+                </label>
+                <input
+                  id={`${titleId}-dock-input`}
+                  value={input}
+                  onChange={(event) => setInput(event.target.value)}
+                  onFocus={() => {
+                    /* keep dock; panel opens on send / open control */
+                  }}
+                  placeholder={labels.placeholder}
+                  className="min-h-11 flex-1 border-0 bg-transparent px-1 text-base text-[#171927] outline-none placeholder:text-[#77788f]"
+                  disabled={sending}
+                  autoComplete="off"
+                />
+                <button
+                  type="button"
+                  className="grid size-10 shrink-0 place-items-center rounded-full border border-[#e5e1ef] bg-white text-[#7430ef]"
+                  aria-label={dockMoveLabel}
+                  title={dockMoveLabel}
+                  onClick={toggleDockPlacement}
+                >
+                  <PanelRightOpen className="size-5" aria-hidden />
+                </button>
+                <button
+                  type="submit"
+                  disabled={sending}
+                  aria-label={input.trim() ? labels.send : labels.open}
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8b48fa] to-[#6928e8] text-white shadow-[0_3px_10px_rgb(104_42_220_/_15%)] disabled:opacity-50"
+                >
+                  <SendIcon className="size-5" aria-hidden />
+                </button>
+              </form>
+            </div>
+          ),
           document.body,
         )
       : null;

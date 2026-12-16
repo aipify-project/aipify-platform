@@ -1,0 +1,50 @@
+AIPIFY KC — ADDITIONAL PROTECTED GATES (NOT Packs A–D)
+Date: 2026-12-16 | Agent 2 | APPROVAL_READY narrative · no SQL rewrite
+Status: NOT APPLIED
+
+These are separate from Packs A–D. Do not conflate with classification / retrieval /
+publication SQL.
+
+════════════════════════════════════════════════════════════════════════
+1) BULK ADMINISTRATION — AUTHENTICATED_ACTOR_E2E
+════════════════════════════════════════════════════════════════════════
+Code gate: lib/platform-knowledge-evolution/csv-import/distribution.ts
+  INTERNAL_LICENSE_VERIFIED = PASS
+  INSTALLATION_ISOLATION_VERIFIED = PASS
+  KNOWLEDGE_DISTRIBUTION_VERIFIED = PASS
+  AUTHENTICATED_ACTOR_E2E = MISSING  ← blocks bulk publish/unpublish/archive UI
+
+Required before enabling bulk execution:
+  Live authenticated Platform Admin sessions proving isolation across retrieval,
+  FAQ, articles, embeddings/indexes/caches, and learning — Production Core
+  env=qbcqoixhrvhnuwphefvw.
+
+Proposed token (code flip only after evidence pack attached by owner):
+  YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1
+  confirm_env=qbcqoixhrvhnuwphefvw
+  confirm_no_blanket_publish_all=true
+  confirm_no_customer_wk_distribution=true
+  confirm_preview_confirm_audit_required=true
+
+Until YES: bulk buttons remain disabled with operational guidance (not raw
+“fail-closed” jargon). Individual Save / Approve / Publish remain available.
+
+════════════════════════════════════════════════════════════════════════
+2) DURABLE TRANSLATION JOB STORAGE / WORKER
+════════════════════════════════════════════════════════════════════════
+Owner UI: process-local jobs today; durable Core storage requires separate YES.
+Reuse existing translation infrastructure — do not create a parallel engine.
+Do not launch full inventory translation without scoped paid-batch YES.
+
+Token placeholder (attach SQL candidate SHA256 when worker migration is sealed):
+  YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
+  confirm_env=qbcqoixhrvhnuwphefvw
+  confirm_draft_until_approved=true
+  confirm_no_auto_publish=true
+  confirm_no_overwrite_approved_without_revision=true
+
+════════════════════════════════════════════════════════════════════════
+Agent 7 coordination: Kompis Business invite/checkout/appearance remain A7/A1/A3.
+Frozen Website Kompis public chain untouched.
+
+END

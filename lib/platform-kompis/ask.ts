@@ -36,6 +36,10 @@ import {
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
 import {
+  buildPageCapabilityGuidance,
+  detectPageCapabilityIntent,
+} from "./page-capability-guidance";
+import {
   resolveKompisNavigationActions,
   workspaceToNavigationSurface,
   type KompisResolvedNavigationAction,
@@ -467,6 +471,34 @@ export async function askPlatformKompis(
   let liveEvidencePack: LiveEvidencePack | null = null;
   let liveNaturalAnswer: string | null = null;
   let liveProductCards: KompisCatalogProductCard[] = [];
+  let pageCapabilityActive = false;
+
+  // Current-page capabilities (e.g. Knowledge Center) — language of the question.
+  const pageCapabilityIntent = detectPageCapabilityIntent(message, input.pathname);
+  if (pageCapabilityIntent) {
+    const capability = buildPageCapabilityGuidance({
+      intent: pageCapabilityIntent,
+      message,
+      uiLocale: answerLocale,
+    });
+    liveNaturalAnswer = capability.naturalDraft;
+    preferredActionKeys = capability.actionKeys;
+    pageCapabilityActive = true;
+    platformGuidanceEvidence = {
+      sourceId: "page-capability-knowledge-center",
+      sourceLabel: capability.sources[0]?.label ?? "Knowledge Center",
+      facts: [
+        `page_path: ${input.pathname}`,
+        `capability: ${pageCapabilityIntent}`,
+        ...capability.naturalDraft
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .slice(0, 12)
+          .map((line) => `page_capability: ${line}`),
+      ],
+    };
+  }
 
   if (platformAdminSurface && input.supabase && isPlatformSellerCountsQuery(message)) {
     liveEvidencePack = await loadPlatformSellerCountsEvidence(input.supabase, answerLocale);
@@ -492,10 +524,14 @@ export async function askPlatformKompis(
   }
 
   if (liveEvidencePack) {
-    liveNaturalAnswer = liveEvidencePack.naturalDraft;
-    liveProductCards = liveEvidencePack.productCards;
-    if (liveEvidencePack.actionKeys.length > 0) {
-      preferredActionKeys = liveEvidencePack.actionKeys;
+    // Page-capability draft wins over commercial catalog packs on the same turn
+    // when the operator is clearly asking about the current KC page functions.
+    if (!pageCapabilityActive) {
+      liveNaturalAnswer = liveEvidencePack.naturalDraft;
+      liveProductCards = liveEvidencePack.productCards;
+      if (liveEvidencePack.actionKeys.length > 0) {
+        preferredActionKeys = liveEvidencePack.actionKeys;
+      }
     }
   }
 
@@ -882,20 +918,50 @@ export async function askPlatformKompis(
       );
     }
 
-    const liveSource: PlatformKompisAskSource[] = liveEvidencePack
+    // Current-page capability: prefer authorized page guidance over unknown / Support dead-end.
+    if (
+      pageCapabilityActive &&
+      liveNaturalAnswer &&
+      (answer === unknown ||
+        !answer.trim() ||
+        /open a support request|åpne en supportforespørsel|could not find a reliable answer/i.test(
+          answer,
+        ))
+    ) {
+      answer = sanitizeKompisAnswerText(liveNaturalAnswer);
+      actions = dedupeActionsByHref(
+        resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: preferredActionKeys,
+        }),
+      );
+    }
+
+    const liveSource: PlatformKompisAskSource[] = pageCapabilityActive
       ? [
           {
-            id: liveEvidencePack.sourceId,
-            label: liveEvidencePack.sourceLabel,
-            kind: "catalog",
-            href: safeInternalHref(
-              actions.find((a) => a.href)?.href ??
-                liveProductCards.find((c) => c.href)?.href ??
-                undefined,
-            ),
+            id: "page-capability-knowledge-center",
+            label: "Knowledge Center",
+            kind: "platform_route",
+            href: safeInternalHref("/platform/knowledge/evolution-center"),
           },
         ]
-      : [];
+      : liveEvidencePack
+        ? [
+            {
+              id: liveEvidencePack.sourceId,
+              label: liveEvidencePack.sourceLabel,
+              kind: "catalog",
+              href: safeInternalHref(
+                actions.find((a) => a.href)?.href ??
+                  liveProductCards.find((c) => c.href)?.href ??
+                  undefined,
+              ),
+            },
+          ]
+        : [];
 
     const mergedProductCards = [
       ...liveProductCards,

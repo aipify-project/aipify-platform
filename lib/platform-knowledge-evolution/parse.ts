@@ -63,8 +63,15 @@ function parseOverview(raw: unknown): EvolutionOverview {
 function parseLocalization(raw: unknown): ArticleLocalization | null {
   const row = asRecord(raw);
   if (!row || !row.locale) return null;
+  const localeRaw = asString(row.locale).trim().toLowerCase();
+  const locale =
+    localeRaw &&
+    (/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(localeRaw) ||
+      (LOCALES as readonly string[]).includes(localeRaw))
+      ? localeRaw
+      : parseEnum(row.locale, LOCALES, "en");
   return {
-    locale: parseEnum(row.locale, LOCALES, "en"),
+    locale,
     translation_status: parseEnum(row.translation_status, TRANSLATION_STATUSES, "pending"),
     updated_at: asString(row.updated_at),
   };
@@ -257,7 +264,14 @@ export function parseKnowledgeEvolutionCenter(raw: unknown): KnowledgeEvolutionC
       source: filters.source
         ? parseEnum(filters.source, KNOWLEDGE_SOURCES, "internal_documentation")
         : undefined,
-      locale: filters.locale ? parseEnum(filters.locale, LOCALES, "en") : undefined,
+      locale: filters.locale
+        ? (() => {
+            const raw = asString(filters.locale).trim().toLowerCase();
+            return raw && /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(raw)
+              ? raw
+              : parseEnum(filters.locale, LOCALES, "en");
+          })()
+        : undefined,
     },
     overview: parseOverview(row.overview),
     articles: parseArray(row.articles, parseArticle),
