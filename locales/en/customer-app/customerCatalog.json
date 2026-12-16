@@ -171,6 +171,8 @@
     "gettingStartedHeading": "How to get started",
     "quantityLabel": "Quantity",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Compare extra employee licenses with an upgrade to the next plan before you order."
+    "upgradeSuggestion": "Compare extra employee licenses with an upgrade to the next plan before you order.",
+    "backToSellerProducts": "Back to products you can sell",
+    "sellerPricingNote": "Prices are shown for selling. Customer purchase is not available in seller view."
   }
 }

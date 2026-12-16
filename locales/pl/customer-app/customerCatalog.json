@@ -171,6 +171,8 @@
     "gettingStartedHeading": "Jak zacząć",
     "quantityLabel": "Ilość",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Porównaj dodatkowe miejsca z aktualizacją do następnego planu przed zamówieniem."
+    "upgradeSuggestion": "Porównaj dodatkowe miejsca z aktualizacją do następnego planu przed zamówieniem.",
+    "backToSellerProducts": "Wróć do produktów, które możesz sprzedawać",
+    "sellerPricingNote": "Ceny są widoczne na potrzeby sprzedaży. Zakup klienta nie jest dostępny w widoku sprzedawcy."
   }
 }

@@ -68,11 +68,31 @@ function applySlotToDraft(
 
 function customerPriceMajor(
   variant: ProductVariantDefinition,
-  interval: "month" | "year",
+  interval: "month" | "year" | "one_time",
 ): number | null {
-  const price = priceForInterval(variant, interval);
+  const price =
+    interval === "one_time"
+      ? variant.oneTimePrice
+      : priceForInterval(variant, interval);
   if (!price || price.amountMajor == null || !Number.isFinite(price.amountMajor)) return null;
   return price.amountMajor;
+}
+
+function intervalsForVariant(
+  variant: ProductVariantDefinition,
+): Array<"month" | "year" | "one_time"> {
+  const out: Array<"month" | "year" | "one_time"> = [];
+  if (variant.monthlyPrice?.amountMajor != null) out.push("month");
+  if (variant.yearlyPrice?.amountMajor != null) out.push("year");
+  if (variant.oneTimePrice?.amountMajor != null) out.push("one_time");
+  // Free / quote variants may still need a commission slot row with null price.
+  if (out.length === 0) {
+    if (variant.monthlyPrice) out.push("month");
+    else if (variant.yearlyPrice) out.push("year");
+    else if (variant.oneTimePrice) out.push("one_time");
+    else out.push("month", "year");
+  }
+  return out;
 }
 
 export async function loadSellerAipifyCatalogForPanel(input: {
@@ -139,7 +159,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
 
     for (const variant of variants) {
       if (!variant.active) continue;
-      for (const interval of ["month", "year"] as const) {
+      for (const interval of intervalsForVariant(variant)) {
         const slot = slotIndex.get(`${variant.variantKey}::${interval}`);
         const priceMajor = customerPriceMajor(variant, interval);
         const draft: ProductCommissionRegisterDraft = {
@@ -147,9 +167,12 @@ export async function loadSellerAipifyCatalogForPanel(input: {
           productName:
             variant.customerLabel?.trim() || product.title?.trim() || product.productKey,
           publicationStatus: "published",
-          currency: "NOK",
+          currency: variant.monthlyPrice?.currency
+            ?? variant.yearlyPrice?.currency
+            ?? variant.oneTimePrice?.currency
+            ?? "NOK",
           referencePriceMajor: priceMajor,
-          isSubscriptionProduct: true,
+          isSubscriptionProduct: interval !== "one_time",
         };
         applySlotToDraft(draft, slot);
         const id = `${product.productKey}::${variant.variantKey}::${interval}`;

@@ -318,9 +318,13 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsLinkUnavailable: string;
   sellerProductsValueUnavailable: string;
   sellerProductsCommissionZero: string;
+  /** Core commission read unavailable (distinct from not configured). */
+  sellerProductsCommissionDataUnavailable: string;
   sellerProductsIntervalLabel: string;
   sellerProductsIntervalMonth: string;
   sellerProductsIntervalYear: string;
+  sellerProductsOneTime: string;
+  sellerProductsAcademyHint: string;
   sellerProductsViewLabel: string;
   sellerProductsViewCard: string;
   sellerProductsViewList: string;
@@ -1228,9 +1232,12 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsLinkUnavailable: t(`${NS}.sellerProducts.linkUnavailable`),
     sellerProductsValueUnavailable: t(`${NS}.sellerProducts.valueUnavailable`),
     sellerProductsCommissionZero: t(`${NS}.sellerProducts.commissionZero`),
+    sellerProductsCommissionDataUnavailable: t(`${NS}.sellerProducts.commissionDataUnavailable`),
     sellerProductsIntervalLabel: t(`${NS}.sellerProducts.intervalLabel`),
     sellerProductsIntervalMonth: t(`${NS}.sellerProducts.intervalMonth`),
     sellerProductsIntervalYear: t(`${NS}.sellerProducts.intervalYear`),
+    sellerProductsOneTime: t(`${NS}.sellerProducts.oneTime`),
+    sellerProductsAcademyHint: t(`${NS}.sellerProducts.academyHint`),
     sellerProductsViewLabel: t(`${NS}.sellerProducts.viewLabel`),
     sellerProductsViewCard: t(`${NS}.sellerProducts.viewCard`),
     sellerProductsViewList: t(`${NS}.sellerProducts.viewList`),

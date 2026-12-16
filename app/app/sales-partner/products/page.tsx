@@ -4,10 +4,19 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { SALES_PARTNER_OWNER_ROUTE_ALIASES } from "@/lib/sales-partner-commercial-product/owner-module-tabs";
+import { SalesPartnerSellerSalesProductsPanel } from "@/components/app/sales-partner-commercial";
+import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { loadSellerAipifyCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-aipify-catalog-load";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { createClient } from "@/lib/supabase/server";
 
 /**
- * Product catalog for Aipify CSP sellers (no paid SP subscription).
- * Paid tenant commercial owners land on Settings — product admin is not their primary surface.
+ * Canonical seller sellable-products surface for Aipify CSP sellers.
+ * Core SALE + variant commission only — never the legacy partners marketing catalog.
+ * Paid tenant commercial owners are redirected to their owner module.
  */
 export default async function SalesPartnerProductsAdminPage() {
   const access = await resolveCommercialPanelAccess();
@@ -24,19 +33,33 @@ export default async function SalesPartnerProductsAdminPage() {
     );
   }
 
-  const PartnersProductCatalog = (
-    await import("@/app/partners/marketing/product-catalog/page")
-  ).default;
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+  const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
+  const supabase = await createClient();
+  const catalog = await loadSellerAipifyCatalogForPanel({ supabase, locale });
 
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-[320px] items-center justify-center">
-          <AipifyLoader centered />
-        </div>
-      }
-    >
-      <PartnersProductCatalog />
-    </Suspense>
+    <div className={AppLayoutClasses.pageWidth}>
+      <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-6">
+        <Suspense
+          fallback={
+            <div className="flex min-h-[320px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          }
+        >
+          <SalesPartnerSellerSalesProductsPanel
+            labels={labels}
+            sellerActive={catalog.sellerActive}
+            trackingReady={catalog.coreReady}
+            generalReferralToken={catalog.generalReferralToken}
+            referralChannel={catalog.referralChannel}
+            products={catalog.products}
+            promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
+          />
+        </Suspense>
+      </div>
+    </div>
   );
 }

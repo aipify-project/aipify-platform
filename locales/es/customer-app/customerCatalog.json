@@ -171,6 +171,8 @@
     "gettingStartedHeading": "Cómo empezar",
     "quantityLabel": "Cantidad",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Compara asientos extra con una mejora al siguiente plan antes de pedir."
+    "upgradeSuggestion": "Compara asientos extra con una mejora al siguiente plan antes de pedir.",
+    "backToSellerProducts": "Volver a productos que puedes vender",
+    "sellerPricingNote": "Los precios se muestran para la venta. La compra del cliente no está disponible en la vista de vendedor."
   }
 }

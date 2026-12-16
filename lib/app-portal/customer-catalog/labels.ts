@@ -27,6 +27,10 @@ export type CustomerCatalogLabels = {
   security: string;
   faq: string;
   backToStore: string;
+  /** Seller catalog deep-link return — shared product presentation without purchase. */
+  backToSellerProducts: string;
+  /** Seller context pricing note — informational only, no buy CTA. */
+  sellerPricingNote: string;
   unavailableDetails: string;
   contactSupport: string;
   retry: string;
@@ -160,6 +164,8 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     security: pick("security"),
     faq: pick("faq"),
     backToStore: pick("backToStore"),
+    backToSellerProducts: pick("backToSellerProducts"),
+    sellerPricingNote: pick("sellerPricingNote"),
     unavailableDetails: pick("unavailableDetails"),
     contactSupport: pick("contactSupport"),
     retry: pick("retry"),

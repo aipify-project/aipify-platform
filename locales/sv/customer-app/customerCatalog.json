@@ -171,6 +171,8 @@
     "gettingStartedHeading": "Så kommer du igång",
     "quantityLabel": "Antal",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Jämför extra anställdelicenser med en uppgradering till nästa plan innan du beställer."
+    "upgradeSuggestion": "Jämför extra anställdelicenser med en uppgradering till nästa plan innan du beställer.",
+    "backToSellerProducts": "Tillbaka till produkter du kan sälja",
+    "sellerPricingNote": "Priser visas för försäljning. Kundköp är inte tillgängligt i säljarvyn."
   }
 }

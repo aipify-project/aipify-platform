@@ -27,6 +27,8 @@ type Props = {
   labels: CustomerCatalogLabels;
   locale: string;
   initialInterval: CatalogInterval | null;
+  /** Seller context — show prices/plans, never customer purchase actions. */
+  sellerView?: boolean;
 };
 
 function resolveOfferForPlan(
@@ -60,7 +62,15 @@ function supportsQuantityPurchase(productId: string): boolean {
   );
 }
 
-export function ProductStorePlans({ product, title, description, labels, locale, initialInterval: _storeInterval }: Props) {
+export function ProductStorePlans({
+  product,
+  title,
+  description,
+  labels,
+  locale,
+  initialInterval: _storeInterval,
+  sellerView = false,
+}: Props) {
   void _storeInterval;
   const radioName = useId();
   const plans: CatalogDisplayPlan[] = sortPlansByPriceAscending(
@@ -106,6 +116,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
   const selectedIsQuote = selected ? isQuotePlan(selected) : false;
 
   const startPurchase = (interval: CatalogInterval) => {
+    if (sellerView) return;
     if (!selected || blockPurchase || selectedIsQuote) return;
     const offer = resolveOfferForPlan(product, selected, interval);
     if (!offer) return;
@@ -283,7 +294,11 @@ export function ProductStorePlans({ product, title, description, labels, locale,
         </div>
       ) : null}
 
-      {selected && (blockPurchase || ownership.isCurrentPlan) ? (
+      {sellerView ? (
+        <p className="text-sm text-[var(--app-text-muted)]" data-seller-view-pricing="true">
+          {labels.sellerPricingNote}
+        </p>
+      ) : selected && (blockPurchase || ownership.isCurrentPlan) ? (
         <p className="text-sm text-emerald-900" aria-live="polite">
           {labels.alreadyOwned}
         </p>

@@ -171,6 +171,8 @@
     "gettingStartedHeading": "Як почати",
     "quantityLabel": "Кількість",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Порівняйте додаткові місця з оновленням до наступного плану перед замовленням."
+    "upgradeSuggestion": "Порівняйте додаткові місця з оновленням до наступного плану перед замовленням.",
+    "backToSellerProducts": "Назад до продуктів, які ви можете продавати",
+    "sellerPricingNote": "Ціни показано для продажу. Покупка клієнтом недоступна в режимі продавця."
   }
 }

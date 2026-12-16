@@ -379,6 +379,7 @@ assert.ok(
   assert.equal(model.rows[0]?.commissionConfigured, true);
   assert.equal(model.rows[0]?.commissionStatus, "configured");
   assert.equal(model.rows[0]?.canPromote, true);
+  assert.equal(model.rows[0]?.productKey, "p1");
   assert.equal(model.rows[0]?.productLinkPath, "/r/tok_abc/p/p1");
 }
 
