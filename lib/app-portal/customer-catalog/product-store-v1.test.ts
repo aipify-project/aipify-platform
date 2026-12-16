@@ -166,7 +166,8 @@ test("Product Store labels exist in all active locales", () => {
     const labels = buildCustomerCatalogLabels(t);
     for (const key of ["mine", "faq", "capacityUsed", "quotaTotal", "quotaMonthly", "backToStore",
       "currentPlan", "taxInclusive", "contactSupport", "retry", "askKompis", "priceFrom",
-      "faqIntro", "integrationsBody", "securityBody", "orderNowYear", "orderNowMonth",
+      "faqIntro", "integrationsBody", "securityBody", "orderNow", "orderNowYear", "orderNowMonth",
+      "packageColumn", "capacityColumn", "priceColumn", "annualSavingsColumn", "orderTotal",
       "featuredPlan", "quotePlan", "quotePrice", "contactUsCta", "salesPartnerBenefit9",
       "kompisWebBenefit4", "aipifyBookingBenefit4", "seeProductAndPrices",
       "gettingStartedHeading", "quantityLabel", "quantitySubtotal"] as const) {

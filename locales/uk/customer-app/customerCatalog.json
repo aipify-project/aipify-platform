@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Тримає домени ізольованими для вмісту та місткості",
     "extraEmployeeBenefit4": "Потребує активного Kompis Bedrift",
     "extraEmployeeBenefit5": "Розширення місткості без повного оновлення плану",
-    "quotePlan": "Індивідуальний",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "За домовленістю",
     "contactUsCta": "Зв’язатися з нами",
     "salesPartnerBenefit9": "Комісія та розрахунки — чітка видимість кваліфікованого заробітку",
@@ -171,6 +171,12 @@
     "gettingStartedHeading": "Як почати",
     "quantityLabel": "Кількість",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Порівняйте додаткові місця з оновленням до наступного плану перед замовленням."
+    "upgradeSuggestion": "Порівняйте додаткові місця з оновленням до наступного плану перед замовленням.",
+    "orderNow": "Замовити зараз",
+    "packageColumn": "Пакет",
+    "capacityColumn": "Місткість",
+    "priceColumn": "Ціна",
+    "annualSavingsColumn": "Річна економія",
+    "orderTotal": "Разом: {amount}"
   }
 }

@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Holder domæner isolerede for indhold og kapacitet",
     "extraEmployeeBenefit4": "Kræver aktiv Kompis Bedrift",
     "extraEmployeeBenefit5": "Kapacitetsudvidelse uden fuld planopgradering",
-    "quotePlan": "Tilpasset",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "Efter aftale",
     "contactUsCta": "Kontakt os",
     "salesPartnerBenefit9": "Provision og afregning — klart overblik over kvalificeret indtjening",
@@ -171,6 +171,12 @@
     "gettingStartedHeading": "Sådan kommer du i gang",
     "quantityLabel": "Antal",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Sammenlign ekstra medarbejderlicenser med en opgradering til næste plan, før du bestiller."
+    "upgradeSuggestion": "Sammenlign ekstra medarbejderlicenser med en opgradering til næste plan, før du bestiller.",
+    "orderNow": "Bestil nu",
+    "packageColumn": "Pakke",
+    "capacityColumn": "Kapacitet",
+    "priceColumn": "Pris",
+    "annualSavingsColumn": "Årlig besparelse",
+    "orderTotal": "I alt: {amount}"
   }
 }

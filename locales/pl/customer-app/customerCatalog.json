@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Utrzymuje domeny izolowane pod względem treści i pojemności",
     "extraEmployeeBenefit4": "Wymaga aktywnego Kompis Bedrift",
     "extraEmployeeBenefit5": "Rozszerzenie pojemności bez pełnej aktualizacji planu",
-    "quotePlan": "Niestandardowy",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "Do uzgodnienia",
     "contactUsCta": "Skontaktuj się",
     "salesPartnerBenefit9": "Prowizja i rozliczenia — przejrzysty wgląd w kwalifikowane zarobki",
@@ -171,6 +171,12 @@
     "gettingStartedHeading": "Jak zacząć",
     "quantityLabel": "Ilość",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Porównaj dodatkowe miejsca z aktualizacją do następnego planu przed zamówieniem."
+    "upgradeSuggestion": "Porównaj dodatkowe miejsca z aktualizacją do następnego planu przed zamówieniem.",
+    "orderNow": "Zamów teraz",
+    "packageColumn": "Pakiet",
+    "capacityColumn": "Pojemność",
+    "priceColumn": "Cena",
+    "annualSavingsColumn": "Roczna oszczędność",
+    "orderTotal": "Razem: {amount}"
   }
 }

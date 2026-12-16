@@ -31,7 +31,11 @@ export function ProductStoreMedia({
           src={src}
           alt={product.approvedMedia?.alt ?? ""}
           loading="lazy"
-          className="h-full w-full object-cover object-center"
+          className={
+            src.startsWith("/brand/")
+              ? "h-full w-full object-contain object-center p-2"
+              : "h-full w-full object-cover object-center"
+          }
           onError={() => setFailedSource(src)}
         />
       ) : (

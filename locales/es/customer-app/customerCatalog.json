@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Mantiene los dominios aislados en contenido y capacidad",
     "extraEmployeeBenefit4": "Requiere Kompis Bedrift activo",
     "extraEmployeeBenefit5": "Ampliación de capacidad sin una mejora completa de plan",
-    "quotePlan": "Personalizado",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "Bajo consulta",
     "contactUsCta": "Contáctenos",
     "salesPartnerBenefit9": "Comisión y liquidación — visibilidad clara de ingresos cualificados",
@@ -171,6 +171,12 @@
     "gettingStartedHeading": "Cómo empezar",
     "quantityLabel": "Cantidad",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Compara asientos extra con una mejora al siguiente plan antes de pedir."
+    "upgradeSuggestion": "Compara asientos extra con una mejora al siguiente plan antes de pedir.",
+    "orderNow": "Pedir ahora",
+    "packageColumn": "Paquete",
+    "capacityColumn": "Capacidad",
+    "priceColumn": "Precio",
+    "annualSavingsColumn": "Ahorro anual",
+    "orderTotal": "Total: {amount}"
   }
 }

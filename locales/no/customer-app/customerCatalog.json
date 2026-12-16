@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Krever Kompis Web — ekstra domener utvider en aktiv Web-lisens",
     "extraEmployeeBenefit4": "Sammenlign oppgraderinger — høyere Bedrift-plan kan bli billigere for mange lisenser",
     "extraEmployeeBenefit5": "Krever Kompis Bedrift — ansattlisenser gjelder bare med aktiv Bedrift-lisens",
-    "quotePlan": "Tilpasset",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "Etter avtale",
     "contactUsCta": "Kontakt oss",
     "salesPartnerBenefit9": "Provisjon og oppgjør — tydelig innsikt i kvalifiserende inntekter",
@@ -171,6 +171,12 @@
     "gettingStartedHeading": "Slik kommer du i gang",
     "quantityLabel": "Antall",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Sammenlign ekstra ansattlisenser med en oppgradering til neste plan før du bestiller."
+    "upgradeSuggestion": "Sammenlign ekstra ansattlisenser med en oppgradering til neste plan før du bestiller.",
+    "orderNow": "Bestill nå",
+    "packageColumn": "Pakke",
+    "capacityColumn": "Kapasitet",
+    "priceColumn": "Pris",
+    "annualSavingsColumn": "Årlig besparelse",
+    "orderTotal": "Totalt: {amount}"
   }
 }

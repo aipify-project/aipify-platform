@@ -1,0 +1,103 @@
+AIPIFY_AGENT_1_PRODUCT_STORE_V7_FINAL_COMMERCIAL_COMPLETION
+Owner decision: 2026-12-16 | Agent 1
+Branch: agent1/p0-v7-final-commercial-completion
+
+------------------------------------------------------------------------
+STATUS (HONEST — SEPARATE FLAGS)
+------------------------------------------------------------------------
+CODE_COMPLETE=true (price UX + i18n + media + billing-unavailable scoping)
+VISUAL_COMPLETE=false (owner login screenshots not performed this run)
+STRIPE_BINDINGS_COMPLETE=code_reconciled (manifest 27 explicit LIVE IDs; verifiedAgainstLive=false without RO secret)
+ENTITLEMENT_BINDINGS_COMPLETE=code_present (no authorized LIVE purchase proof)
+PURCHASE_CHAIN_VERIFIED=false (checkout flags closed; no authorized ordinary purchase)
+COMMERCIAL_COMPLETE=false
+LIVE=pending (PR merge + both Production deploys)
+OVERALL_COMPLETE=false
+
+Seller catalog PR #1057 held until this assignment is commercially complete.
+
+------------------------------------------------------------------------
+ORDINARY CODE DELIVERED
+------------------------------------------------------------------------
+1) Single monthly/yearly selector + one Bestill nå / Order now CTA
+2) Compact pricing table for many-package families (≥6 plans)
+3) Capacity label i18n: website→nettsted, assets→utleieobjekter, objects→bookbare objekter
+4) Quote tier label → Enterprise Plus (7 locales)
+5) Design Pack hero: object-contain for /brand/ SVGs + tighter palette path (clip fix)
+6) Sealed family display preserves Core offerId/variantKey on plan prices
+7) Product Store no longer shows Fakturadetaljer when commerce catalog prices load
+8) Booking/Rental benefit icons use product.booking / product.rental Lucide bindings
+
+------------------------------------------------------------------------
+"IKKE ÅPNET FOR KJØP ENDA" — ROOT CAUSES (PER FAMILY)
+------------------------------------------------------------------------
+kompis_web / kompis_bedrift / sales_partner:
+  mayOpenPurchase=true in activation policy
+  Blocker: YES_PRODUCTION_CHECKOUT_FLAGS + YES_AUTHORIZED_CUSTOMER_ORG
+  (AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED fail-closed in Production)
+
+design_pack:
+  mayOpenPurchase=false until YES_DESIGN_PACK_CHECKOUT_LIVE (Agent 4)
+
+aipify_booking / aipify_rental:
+  mayOpenPurchase=false until Agent 5 readiness + YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN
+
+faq_space_pack / product_space_pack:
+  Display sealed overlay / knowledge; LIVE bind gap → YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+
+extra_domain / extra_employee / storage:
+  Covered by owner manifest / addon matrices when Core offerId present;
+  still gated by checkout flags
+
+------------------------------------------------------------------------
+STRIPE / CORE READINESS MATRIX (MANIFEST — NO SECRET READ THIS RUN)
+------------------------------------------------------------------------
+Family              Interval   Manifest IDs   Checkout   Operational   Remaining blocker
+kompis_web          m/y        explicit      fail_closed  catalog       CHECKOUT_FLAGS + AUTH_ORG
+kompis_bedrift      m/y        explicit      fail_closed  catalog       CHECKOUT_FLAGS + AUTH_ORG
+sales_partner       m/y        explicit      fail_closed  catalog       CHECKOUT_FLAGS + AUTH_ORG
+design_pack         one_time   explicit      closed       gated         YES_DESIGN_PACK_CHECKOUT_LIVE
+aipify_booking      m/y        51-bind set   closed       coming_soon   Agent 5 + YES
+aipify_rental       m/y        51-bind set   closed       coming_soon   Agent 5 + YES
+aipify_storage      m/y        storage v2    fail_closed  catalog       CHECKOUT_FLAGS
+faq/product space   m/y        gap           closed       incomplete    SPACE_PACK_LIVE_BIND
+extra_domain        m/y        explicit      fail_closed  catalog       CHECKOUT_FLAGS
+extra_employee      m/y        explicit      fail_closed  catalog       CHECKOUT_FLAGS
+
+Sealed overlay: display authority for amounts; purchasability still requires Core offerId.
+Never invents Stripe Price IDs. verifiedAgainstLive remains false until RO retrieve.
+
+------------------------------------------------------------------------
+BILLING / INVOICE ("Fakturadetaljer kunne ikke leses")
+------------------------------------------------------------------------
+Root cause on Product Store: get_customer_billing_center RPC rejection was
+setting billingUnavailable even when commerce catalog prices were available.
+
+Fix: only set billingUnavailable when billing center fails AND commerce
+products length === 0.
+
+Subscription/invoice surfaces still depend on get_customer_billing_center /
+Stripe hosted invoice list — if RPC/RLS fails for a tenant, that remains a
+Core/permission issue (not rebuilt here). No second invoice system.
+
+------------------------------------------------------------------------
+PROTECTED YES STILL REQUIRED (NOT CLAIMED COMPLETE)
+------------------------------------------------------------------------
+YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+YES_AUTHORIZED_CUSTOMER_ORG
+YES_PRODUCTION_CHECKOUT_FLAGS
+YES_FIRST_ORDINARY_APP_PURCHASE
+YES_DESIGN_PACK_CHECKOUT_LIVE
+YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS
+YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+
+No Stripe writes · no protected SQL · no real purchase in this job.
+
+------------------------------------------------------------------------
+PURCHASE CHAIN (EXISTING — NOT REBUILT)
+------------------------------------------------------------------------
+Code path present: ProductStorePlans → CatalogPurchaseModal → createAppCommerceCheckout
+→ Stripe → webhook → entitlement RPCs → menu.
+LIVE proof: NOT RUN (checkout flags closed; no authorized customer org purchase).
+
+END

@@ -20,7 +20,7 @@ import {
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
-import { resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
+import { AIPIFY_PRODUCT_ICONS, resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
 import type { AipifyIconDefinition } from "@/lib/design/icons/types";
 
 type Props = {
@@ -51,7 +51,13 @@ function benefitIconForText(raw: string): AipifyIconDefinition {
     return AIPIFY_APP_ICONS["nav.knowledge"];
   }
   if (/lagring|storage|gb/.test(text)) return AIPIFY_APP_ICONS["nav.domains"];
-  if (/kalender|calendar|booking|reserv|utleie|rental/.test(text)) {
+  if (/bookbar|bookable|reservasjon|reservation|booking/.test(text)) {
+    return AIPIFY_PRODUCT_ICONS["product.booking"];
+  }
+  if (/utleie|rental|lease/.test(text)) {
+    return AIPIFY_PRODUCT_ICONS["product.rental"];
+  }
+  if (/kalender|calendar/.test(text)) {
     return AIPIFY_APP_ICONS["nav.calendar"];
   }
   return BENEFIT_ICON_FALLBACK;

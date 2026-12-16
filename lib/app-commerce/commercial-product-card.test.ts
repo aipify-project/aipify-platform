@@ -48,7 +48,7 @@ assert.match(stripeStatus, /STRIPE_SECRET_KEY/);
 
 const journey = read("lib/app-commerce/commercial-journey-readiness-v2.ts");
 assert.match(journey, /overallComplete: false/);
-assert.match(journey, /YES_PRODUCTION_LIVE_STRIPE_PRICES/);
+assert.match(journey, /YES_PRODUCTION_CHECKOUT_FLAGS/);
 assert.match(journey, /YES_FIRST_ORDINARY_APP_PURCHASE/);
 assert.match(journey, /YES_DESIGN_PACK_CHECKOUT_LIVE/);
 assert.match(journey, /activationOrder/);
