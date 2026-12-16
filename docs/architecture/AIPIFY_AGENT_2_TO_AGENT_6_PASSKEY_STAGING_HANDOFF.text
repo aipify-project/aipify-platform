@@ -1,0 +1,27 @@
+AIPIFY — AGENT 2 → AGENT 6 | PASSKEY AUTHENTICATION — STAGING HANDOFF
+Date: 2026-12-16 | Coordination only
+
+OWNER DECISION
+  Production Platform login recovered via email OTP (OWNER_LOGIN_QA=PASS).
+  Preserve working email OTP flow. No Production auth changes or redeploys for Passkey yet.
+  Passkey must be developed and verified separately in Staging.
+
+SCOPE
+  Feature owner (implementation): Agent 2 (Core/auth) when Staging stream opens.
+  Architecture / crypto / inventory: Agent 6.
+  Environment: Staging Core auedugihkduoaikfusqe ONLY until separate Production YES.
+
+HARD RULES
+  - Do not disrupt Production email OTP login.
+  - Do not rotate TOTP_ENCRYPTION_KEY as part of Passkey work.
+  - Do not fake AAL2.
+  - MFA enrollments remain optional for SUPER/PLATFORM (Owner Policy V2).
+  - APP / EMPLOYEES / sellers policies unchanged unless a separate task says otherwise.
+  - Website Kompis public chain remains FROZEN.
+
+NEXT (when owner opens Staging Passkey stream)
+  1) Agent 6: inventory + threat model note for WebAuthn/Passkey vs email OTP.
+  2) Agent 2: Staging-only candidate + YES pack (no Production apply).
+  3) Staging E2E proof before any Production YES.
+
+END
