@@ -58,43 +58,46 @@ export async function GET(request: Request) {
 
     const programId = commercial.snapshot.program.programId;
     const url = new URL(request.url);
-    const referralToken = url.searchParams.get("referralToken")?.trim() || "pending";
+    // Core-issued referral only — never invent placeholder tokens such as "pending".
+    const referralToken = url.searchParams.get("referralToken")?.trim() || null;
     const sellerMembershipId = url.searchParams.get("sellerMembershipId")?.trim() || user.id;
     const collections = listOperationalCollections(organizationId, programId);
     const published = listPublishedOperationalProducts({ organizationId, programId });
-    const shareTemplates = {
-      general: buildCicGeneralStoreReferralLink({ sellerMembershipId, referralToken }),
-      products: published.slice(0, 20).map((p) =>
-        buildCicProductShareLink({
-          sellerMembershipId,
-          referralToken,
-          productId: p.id,
-        }),
-      ),
-      collections: collections.map((c) =>
-        buildCicCollectionShareLink({
-          sellerMembershipId,
-          referralToken,
-          collectionId: c.collectionId,
-        }),
-      ),
-      merchantBundleExample: buildMerchantCicShareBundle({
-        referralToken,
-        sellerMembershipId,
-        destinationUrl: "https://store.example/",
-        productId: published[0]?.id ?? null,
-        collectionId: collections[0]?.collectionId ?? null,
-        productPath: (() => {
-          const href = published[0]?.draft.salesPageUrl;
-          if (!href) return "";
-          try {
-            return new URL(href).pathname;
-          } catch {
-            return "";
-          }
-        })(),
-      }),
-    };
+    const shareTemplates = referralToken
+      ? {
+          general: buildCicGeneralStoreReferralLink({ sellerMembershipId, referralToken }),
+          products: published.slice(0, 20).map((p) =>
+            buildCicProductShareLink({
+              sellerMembershipId,
+              referralToken,
+              productId: p.id,
+            }),
+          ),
+          collections: collections.map((c) =>
+            buildCicCollectionShareLink({
+              sellerMembershipId,
+              referralToken,
+              collectionId: c.collectionId,
+            }),
+          ),
+          merchantBundleExample: buildMerchantCicShareBundle({
+            referralToken,
+            sellerMembershipId,
+            destinationUrl: "https://store.example/",
+            productId: published[0]?.id ?? null,
+            collectionId: collections[0]?.collectionId ?? null,
+            productPath: (() => {
+              const href = published[0]?.draft.salesPageUrl;
+              if (!href) return "";
+              try {
+                return new URL(href).pathname;
+              } catch {
+                return "";
+              }
+            })(),
+          }),
+        }
+      : null;
 
     if (!MERCHANT_SALES_LINK_WRITES_ACTIVATED) {
       return NextResponse.json({

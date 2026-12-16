@@ -3,6 +3,10 @@
  * Columns: Name | Price | Commission | Link. Core-driven; no hardcoded catalog.
  */
 
+import {
+  buildCspPublicLinkPath,
+  isCspLinkCode,
+} from "@/lib/certified-sales-partner/attribution-policy";
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
 import { previewProductCommission } from "./product-commission-register";
 
@@ -59,6 +63,8 @@ export function buildSellerSalesProductsModel(input: {
   sellerActive: boolean;
   trackingReady: boolean;
   generalReferralToken: string | null;
+  /** Core channel_origin for the issued link — defaults to referral_link. */
+  referralChannel?: string | null;
   products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
   /** When set, overrides canPromote after token check (certification / publication gates). */
   promoteAllowedByProductKey?: Record<string, boolean>;
@@ -110,6 +116,19 @@ export function buildSellerSalesProductsModel(input: {
       input.promoteAllowedByProductKey == null
         ? true
         : Boolean(input.promoteAllowedByProductKey[productKey]);
+    const channel = (input.referralChannel ?? "referral_link").trim() || "referral_link";
+    let productLinkPath = "";
+    if (token && certOk && isCspLinkCode(token)) {
+      productLinkPath =
+        buildCspPublicLinkPath({
+          code: token,
+          productKey,
+          channel,
+        }) ?? "";
+    } else if (token && certOk) {
+      // Non-CSP tokens (if Core ever returns another verified shape) keep /r/ share form.
+      productLinkPath = `/r/${token}/p/${encodeURIComponent(productKey)}`;
+    }
     return {
       productId: p.id,
       name: p.draft.productName,
@@ -120,9 +139,9 @@ export function buildSellerSalesProductsModel(input: {
       commissionStatus,
       billingInterval: parseBillingInterval(p.id),
       earningTrigger: p.draft.earningTrigger,
-      productLinkPath: token ? `/r/${token}/p/${p.id}` : "",
-      // Token + certification/publication gates — never invent a referral code.
-      canPromote: Boolean(token) && certOk,
+      productLinkPath,
+      // Core-issued code + certification/publication + public destination — never invent codes.
+      canPromote: Boolean(productLinkPath),
     };
   });
 

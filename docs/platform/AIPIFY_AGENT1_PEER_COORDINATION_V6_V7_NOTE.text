@@ -1,0 +1,33 @@
+AIPIFY — AGENT 1 PEER COORDINATION NOTE
+DATE: 2026-12-16
+FROM: Agent 1 (commercial catalog / Sales Partner seller)
+TO: Agents 2, 3, 5
+PR: https://github.com/aipify-project/aipify-platform/pull/1034
+
+AGENT 1 SHIPPED / IN FLIGHT
+  - Sealed family+addon catalog, savings toggle, ownership guard, cert gates
+  - Core-issued CSP referral token READ wiring → seller My products + APP materials personal_sales_link
+  - commercial-surface-consistency snapshot (canonical knowledge only)
+  - Consolidated YES pack prepared (not applied): docs/platform/AIPIFY_COMMERCIAL_ACTIVATION_CONSOLIDATED_YES_PACK_V1.text
+  - V6_OVERALL_COMPLETE / V7_OVERALL_COMPLETE remain false
+
+NEED FROM AGENT 2
+  - Owner auth session for T01–T08 (acknowledged in progress)
+  - Kompis catalog runtime answers aligned to sealed commercial knowledge
+  - ChatGPT private pilot / contextual seller answers when ready
+
+NEED FROM AGENT 3
+  - Email master inheritance + bulk locale (224) if SP recruitment/email surfaces blocked
+  - Brand profile inheritance for recruitment Page Studio (with A4)
+
+NEED FROM AGENT 5
+  - Booking / Rental / Storage runtime entitlement writers
+  - Verified sale → commission event chain (Shopify/Woo)
+  - Merchant sales-link Core writers (MERCHANT_SALES_LINK_WRITES_ACTIVATED still false)
+
+BLOCKERS (NOT A1 SOLO)
+  - Public destination allowlist expand beyond kompis_web / kompis_bedrift → YES item 3
+  - Stripe price bind / checkout open → YES items 1–2
+  - Attribution link CREATE from commercial panel when Core has no code → YES item 4
+
+END — Aipify works for you.

@@ -4,12 +4,14 @@
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
+import { evaluateCspCopyLinkEligibility } from "@/lib/certified-sales-partner/copy-link-eligibility";
 import {
   CSP_LINK_ELIGIBLE_PARTNER_STATUSES,
-  evaluateSalesLinkGates,
   parsePartnerOverview,
 } from "@/lib/certified-sales-partner/partner-overview";
+import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { buildPartnerStorefrontViewModel } from "@/lib/product-catalog/partner-storefront-view-model";
 import {
   extractPartnerCommissionSlots,
@@ -29,7 +31,14 @@ export type SellerAipifyCatalogLoadResult = {
   coreReady: boolean;
   /** Partner status allows sales-link issuance (approved / active / certified). */
   sellerActive: boolean;
-  /** productKey → certification + publication gates passed (never invent token). */
+  /**
+   * Core-issued attribution code from `csp_get_partner_overview.links`
+   * (`csp-` + 12 hex). Never invented. Null when Core has no active code.
+   */
+  generalReferralToken: string | null;
+  /** Channel origin for the selected Core link — used when building public paths. */
+  referralChannel: string | null;
+  /** productKey → certification + publication + public destination gates. */
   promoteAllowedByProductKey: Record<string, boolean>;
   products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
   notice: string | null;
@@ -75,16 +84,21 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     return {
       coreReady: false,
       sellerActive: false,
+      generalReferralToken: null,
+      referralChannel: null,
       promoteAllowedByProductKey: {},
       products: [],
       notice: "core_partner_overview_unavailable",
     };
   }
   const overview = parsePartnerOverview(overviewRpc.data);
+  const portal = parseCspPortalView(overviewRpc.data);
   if (!overview.partnerId) {
     return {
       coreReady: false,
       sellerActive: false,
+      generalReferralToken: null,
+      referralChannel: null,
       promoteAllowedByProductKey: {},
       products: [],
       notice: "partner_not_found",
@@ -94,6 +108,12 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   const sellerActive =
     overview.partnerStatus !== null &&
     (CSP_LINK_ELIGIBLE_PARTNER_STATUSES as readonly string[]).includes(overview.partnerStatus);
+
+  const activeCoreLink = portal.links.find(
+    (link) => link.active && isCspLinkCode(link.code),
+  );
+  const generalReferralToken = activeCoreLink?.code ?? null;
+  const referralChannel = activeCoreLink?.channel ?? "referral_link";
 
   const vm = buildPartnerStorefrontViewModel({
     locale: input.locale as "en",
@@ -105,8 +125,8 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   const products: Array<{ id: string; draft: ProductCommissionRegisterDraft }> = [];
 
   for (const product of vm.products) {
-    const gates = evaluateSalesLinkGates(overview, product.productKey);
-    promoteAllowedByProductKey[product.productKey] = gates.allowed;
+    const eligibility = evaluateCspCopyLinkEligibility(overview, product.productKey);
+    promoteAllowedByProductKey[product.productKey] = eligibility.allowed;
 
     const loaded = await loadPartnerProductVariantsBundle(input.supabase, product.productKey);
     const variants = loaded.ok ? loaded.variants : [];
@@ -141,6 +161,8 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   return {
     coreReady: true,
     sellerActive,
+    generalReferralToken,
+    referralChannel,
     promoteAllowedByProductKey,
     products,
     notice: products.length === 0 ? "no_published_sale_variants" : null,
