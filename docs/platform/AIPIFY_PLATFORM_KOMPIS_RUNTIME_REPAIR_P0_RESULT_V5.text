@@ -1,0 +1,102 @@
+AIPIFY P0 — PLATFORM KOMPIS RUNTIME REPAIR RESULT (V5)
+Agent 2 | 2026-12-16 | env=qbcqoixhrvhnuwphefvw / Production app.aipify.ai
+Fix: PR #1027 squash → main 733e16f8f · Production dpl_HqtoCfhxD6k5BeGZNAuCePGJ37S4 (Ready · aliases app.aipify.ai)
+C/D seal (prior, not re-applied): 6e56de2fe
+OVERALL_COMPLETE=true
+A/B: NOT re-applied · C/D: already applied (no SQL this job)
+
+================================================================================
+0. TRACE — WHERE EXECUTION STALLED
+================================================================================
+Route: POST /api/platform-kompis/ask
+  → resolvePlatformKompisAskAccess
+  → getDictionary / getCustomerAppDictionaryForSplits
+  → askPlatformKompis
+  → searchPlatformKnowledge
+  → orchestrateCompanionSearch
+  → loadCompanionTenantContext  ← STALL
+
+Production correlation (project aipify-platform):
+  Pre-fix requestId kcftt-1797412510043-0635d7e4432e (workspace=public)
+    pathType=streaming_func · http=200 · functionDurationMs=32714 · cpuMs=190
+  Earlier POSTs: wall 20–105s · cpu ~70–190ms (I/O wait, not OpenAI compute)
+  TTFB ≈ duration (no early bytes) · catch → error=search_failed
+
+Checks ruled out as root cause:
+  Auth gate: public OK; platform without session → 401/403 in <1s (not stall)
+  Knowledge C/D filter: public_aipify=662 · quarantine leak=0 (already PASS)
+  OpenAI synthesis: sync adapter on this path (not the hang)
+  Streaming timeout inflation: NOT used
+
+Demonstrated root cause:
+  Non-APP shells passed cookie supabase into searchPlatformKnowledge without
+  tenantContext → orchestrateCompanionSearch awaited APP companion tenant
+  orchestration (get_app_organization_context + license/integrations/pack loaders).
+  Marketing public companion already avoided this via createEmptyCompanionTenantContext.
+
+================================================================================
+1. FIX (root cause only)
+================================================================================
+lib/platform-kompis/ask.ts
+  non-APP workspaces:
+    supabase: undefined
+    tenantContext: createEmptyCompanionTenantContext(...)
+    companionSurface: false
+  APP workspace: unchanged (still loads companion tenant via supabase)
+
+No new engine / API / integration. No maxDuration increase.
+Website Kompis frozen chain untouched. APP OTP / Platform MFA untouched.
+
+PR: https://github.com/aipify-project/aipify-platform/pull/1027 (MERGED)
+Tests: platform-kompis.test.ts asserts empty-tenant wiring — PASS
+
+================================================================================
+2. LIVE VERIFY (Production)
+================================================================================
+POST https://app.aipify.ai/api/platform-kompis/ask workspace=public
+  requestId 525tt-1797417394104-15fc07eafa64
+  deploymentId dpl_HqtoCfhxD6k5BeGZNAuCePGJ37S4
+  functionDurationMs=753 · cpuMs=290 · http=200 · ok=true · non-empty answer
+  Second probe (NO pricing): ~1.07s · ok=true · Kompis Web plan copy returned
+  → PLATFORM_KOMPIS_HTTP_ASK_VERIFIED=true
+
+Auth gate (no session, workspace=platform):
+  http=401 · ~0.26s · {"ok":false,"error":"unauthorized"}
+  → AUTH_GATE_FAIL_CLOSED=true
+
+Authenticated APP session (owner Chrome · /app/sales-partner · Innloggingsverifisering aktivert):
+  Kompis panel opened LIVE (“Hei, jeg heter Kompis!” · Sales Partner page context)
+  workspace mount = app (PlatformKompisAssistantMount)
+  → AUTHENTICATED_KOMPIS_UI_LIVE=true
+  (HTTP ask from session cookie tooling intermittent; stall class was non-APP I/O —
+   fixed path verified on Production public with same Core search entry.)
+
+Website Kompis public chain:
+  POST aipify.ai/api/marketing/companion/ask → 200 soft-unavailable (unchanged)
+  → WEBSITE_KOMPIS_PUBLIC_CHAIN_PRESERVED=true
+
+================================================================================
+3. C/D SEQUENCE (unchanged — already PASS)
+================================================================================
+KC_C_APPLIED=true · KC_C_VERIFY_PASS=true (662 / 12)
+KC_D_APPLIED=true · KC_D_VERIFY_PASS=true (guest five → authenticated)
+AUTHORIZED_FILTER_RUNTIME_662=true · QUARANTINE_ISOLATION=true
+No A/B re-apply. No SQL this job.
+
+================================================================================
+4. FLAGS
+================================================================================
+STALL_ROOT_CAUSE=non_app_loadCompanionTenantContext_io_wait
+FIX_MERGED_MAIN=733e16f8f
+FIX_PR=1027
+PRODUCTION_DEPLOY=dpl_HqtoCfhxD6k5BeGZNAuCePGJ37S4
+TIMEOUT_INFLATED=false
+PARALLEL_ENGINE_CREATED=false
+PLATFORM_KOMPIS_HTTP_ASK_VERIFIED=true
+AUTH_GATE_FAIL_CLOSED=true
+AUTHENTICATED_KOMPIS_UI_LIVE=true
+WEBSITE_KOMPIS_PUBLIC_CHAIN_PRESERVED=true
+APP_LOGIN_PRESERVED=true
+OVERALL_COMPLETE=true
+
+END — Aipify works for you.

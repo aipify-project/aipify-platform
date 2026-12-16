@@ -1,0 +1,117 @@
+AIPIFY_AGENT_2_PLATFORM_AUTH_CORE_KOMPIS_KNOWLEDGE_OPERATIONAL_COMPLETION_V5_RESULT
+Owner: Aipify Group AS | AGENT 2 | as-of 2026-12-16
+repo=aipify-project/aipify-platform
+env_production_core=qbcqoixhrvhnuwphefvw
+OVERALL_COMPLETE=false
+AUTH_OVERALL_COMPLETE=false
+
+================================================================================
+0. BASELINE
+================================================================================
+origin/main includes #1016 ec5931112 (Platform MFA mark/latch) Production Ready previously
+MFA policy SQL APPLIED: 20261942000000 core_auth_mfa_policy_platform_mandatory_app_optional_v1
+V5 auth follow-up PR #1020 OPEN (challenge mint race) — merge when green
+#1011 native CSP shell + #1014 dict parallel MERGED earlier
+
+================================================================================
+1. AUTH — PLATFORM MFA
+================================================================================
+Post-#1016 Production RO evidence (blocking diagnosis):
+  last 2h one user: challenges≈209 · attempts=0 · completed=0
+  last success mark/complete: 2026-12-15 ~23:41 UTC
+Root cause: remint-on-submit expired open challenge under verify (TOTP never completed).
+
+Remedy in PR #1020:
+  Reuse latched challenge; one bounded remint on challengeNotFound
+  Stable fingerprint session_id|sid|sub (no raw access-token hash)
+  Status prefers getSession before refresh
+  Preserves APP/seller OTP + Platform/SUPER mandatory MFA
+
+Flags (until owner re-smoke after #1020 LIVE):
+  AUTH_PROVIDER_CONFIGURED=true
+  OTP_DELIVERED=true (prior owner)
+  APP_ORDINARY_OTP_ONLY_VERIFIED=true (owner QA prior)
+  PLATFORM_MFA_VERIFIED=false
+  OWNER_ACCESS_VERIFIED=false
+  MFA_POLICY_SQL_APPLIED=true
+  AUTH_OVERALL_COMPLETE=false
+
+Owner next (ONCE after #1020 Production Ready):
+  https://app.aipify.ai/login → support@ → email OTP → authenticator → /platform
+  Return flags only — no codes in chat.
+
+================================================================================
+2. KNOWLEDGE CENTER
+================================================================================
+A APPLIED (prior): classified=6221 · pending_with_audiences=0 · no re-apply
+
+B APPLIED 2026-12-16 under YES_KC_KOMPIS_RETRIEVAL_PURPOSE_GRANT_V1
+  Hashes verified match sealed pack before apply:
+    forward=9db2505ca19f4f4273579a084d94108b4bd611ff9f72eed62115871a0b983029
+    rollback=e5610df6de2c25711c073c184810a2368d7f75e13506c220560014c5a7bcdd8f
+    verify=7138a840bb282fe8ae59dd7dc8087c9454473c6b21d0d0edc489d5a4de045672
+  Pre: b_candidate_rows=6120 · published_n=0
+  Post: missing_kompis_with_faq=0 · faq_and_kompis=6121 · backup_rows=6120 · published_n=0
+  No publish · no frozen Website Kompis chain change · faq_display preserved
+
+C/D APPLIED 2026-12-16 under exact owner YES (seal 6e56de2fe) — A/B not re-applied
+  Result: docs/platform/AIPIFY_KC_P0_CD_ACTIVATION_RUNTIME_RESULT_V5.text
+  C verify: reviewed_published=662 · quarantine_review_required=12 · backup=674
+  D verify: still_public=0 · now_authenticated=5 · backup=5
+  Authorized filter runtime: public_filter_n=662 · quarantine_in_public=0 · app_filter_n=0
+  HTTP Platform Kompis ask: TIMEOUT (not verified) → OVERALL_COMPLETE=false
+  Website Kompis public chain: endpoint 200 soft-unavailable; C/D did not edit chain files
+  UnoNight knowledge_faq_items=3 preserved
+  C SHA256:
+    fwd=f37d909a8fc9aa9bf82fdeed924b904208fadcc0f9ff1a52abbebdef4af749c9
+    rb=d02989971ac741373c68fa5d7097be60249035a32efb3a5b1f3da65ad2226d71
+    ver=6b86b736f608b18addfe5937d8b51510ba1f56e35d25a1f4faf82eca787502cc
+  D SHA256:
+    fwd=d020beb1973fd4346a60d87456297308d2c8e240a831ba0e41eb65ab10b3caf4
+    rb=31179f8f0d880a3176e761723ee95302f95008cbfffa51f1f664a8cf6cd99fc2
+    ver=c1530eab16f5ee539a68bc65669754088a82492bd1d7dd7f858478e96b0ced65
+
+Original ~1M corpus inventory: DEFERRED (no bulk scan this session)
+
+================================================================================
+3. APP / COMMAND CENTER / PERF
+================================================================================
+Native seller shell #1011 LIVE · dict parallel #1014 MERGED
+/app/command-center legacy Companion/pilot: OPEN (diagnose next; no delete)
+Authenticated timing evidence: UNKNOWN this session
+Package B does not change APP routes
+
+================================================================================
+4. KOMPIS / ENGINES / CHATGPT
+================================================================================
+Web/Bedrift operational journeys: OPEN
+F1–F5 / ChatGPT pilot: BLOCKED or OPEN per prior — no false LIVE
+Frozen Website Kompis public chain: preserved
+
+================================================================================
+5. OUTSTANDING OWNER ACTIONS (dependency order)
+================================================================================
+1) After #1020 Ready: one Platform MFA re-smoke (flags only)
+2) C/D APPLIED — remaining: one public Platform Kompis HTTP ask success for OVERALL_COMPLETE
+3) Optional: command-center visual QA after Ready code for that surface
+
+================================================================================
+6. FLAGS
+================================================================================
+CODE_COMPLETE (#1020 scope)=true pending merge
+MERGED (#1020)=false
+PRODUCTION_DEPLOYED (#1020)=false
+KC_A_APPLIED=true
+KC_B_APPLIED=true
+KC_C_APPLIED=true
+KC_D_APPLIED=true
+KC_AUTHORIZED_FILTER_RUNTIME=true
+PLATFORM_KOMPIS_HTTP_ASK_VERIFIED=false
+RUNTIME_EVIDENCE (Platform MFA)=false
+OWNER_VISUAL_QA=false
+OPERATIONAL=false
+OVERALL_COMPLETE=false
+
+Peer: A1 product facts for C content review; A3/A4/A5 no domain changes this RESULT
+
+END — Aipify works for you.

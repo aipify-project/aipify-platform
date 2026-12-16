@@ -1,0 +1,122 @@
+AIPIFY KC P0 — FINAL CONDITIONAL OWNER YES PACK C + D (V5)
+Agent 2 | 2026-12-16 | env=qbcqoixhrvhnuwphefvw
+STATUS: PREPARED — DO NOT APPLY until exact owner YES tokens below
+Editorial review: ACCEPTED (662 approved · 12 quarantined · 5 guest FAQ corrections)
+Do NOT repeat editorial review · Do NOT re-apply Packages A/B
+Website Kompis public chain: FROZEN — untouched
+UnoNight knowledge: preserved — out of C/D scope
+
+════════════════════════════════════════════════════════════════════════
+EXECUTION SAFETY (resealed)
+════════════════════════════════════════════════════════════════════════
+C binds exact reviewed article IDs + updated_at versions (662) and quarantine IDs + versions (12)
+In-transaction asserts BEFORE mutation: reviewed=662 · quarantined=12 · version match · no overlap
+Post-mutation asserts: published reviewed=662 · quarantine review_required=12 · backup=674
+C/D backup (+ C quarantine/reviewed) tables: RLS enabled · revoke all from public/anon/authenticated
+Rerun guard: refuse if backup/quarantine/reviewed already populated (no overwrite of rollback evidence)
+D binds exact 5 IDs + updated_at + visibility=public · tenant_id IS NULL · same no-overwrite + RLS
+
+════════════════════════════════════════════════════════════════════════
+EXECUTION ORDER (sequential after exact owner YES — separate tokens)
+════════════════════════════════════════════════════════════════════════
+1) C — YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1   then run verify
+2) D — YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1   then run verify
+   Stop if either verify fails. Do not batch-apply.
+
+════════════════════════════════════════════════════════════════════════
+PACKAGE C
+════════════════════════════════════════════════════════════════════════
+Exact YES token:
+YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
+
+Also require (all):
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_audience=public_aipify_only
+confirm_prereq_classification_heal=true
+confirm_prereq_kompis_purpose_grant=true
+confirm_no_delete=true
+confirm_no_website_kompis_chain_change=true
+confirm_no_customer_tenant_mutation=true
+confirm_content_ownership_reviewed=true
+confirm_reviewed_publish_set=662
+confirm_quarantine_set=12
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
+
+ARTIFACTS + SHA256
+  Forward: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1.sql
+    SHA256=f37d909a8fc9aa9bf82fdeed924b904208fadcc0f9ff1a52abbebdef4af749c9
+  Rollback: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_rollback.sql
+    SHA256=d02989971ac741373c68fa5d7097be60249035a32efb3a5b1f3da65ad2226d71
+  Verify: docs/platform/sql-candidates/20261215222000_kc_live_publish_public_aipify_v1_verify_readonly.sql
+    SHA256=6b86b736f608b18addfe5937d8b51510ba1f56e35d25a1f4faf82eca787502cc
+
+EXPECTED AFTER C
+  reviewed_published=662 · quarantine_review_required=12
+  backup_rows=674 · reviewed_rows=662 · quarantine_rows=12
+
+════════════════════════════════════════════════════════════════════════
+PACKAGE D
+════════════════════════════════════════════════════════════════════════
+Exact YES token:
+YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
+
+Also require (all):
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_visibility_only=true
+confirm_preserve_body=true
+confirm_ownership_guest_ops_authenticated=true
+confirm_no_customer_private_knowledge_exposure=true
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
+
+ARTIFACTS + SHA256
+  Forward: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1.sql
+    SHA256=d020beb1973fd4346a60d87456297308d2c8e240a831ba0e41eb65ab10b3caf4
+  Rollback: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_rollback.sql
+    SHA256=31179f8f0d880a3176e761723ee95302f95008cbfffa51f1f664a8cf6cd99fc2
+  Verify: docs/platform/sql-candidates/20261215223000_kc_aipify_knowledge_guest_public_visibility_reassign_v1_verify_readonly.sql
+    SHA256=c1530eab16f5ee539a68bc65669754088a82492bd1d7dd7f858478e96b0ced65
+
+EXPECTED AFTER D
+  still_public=0 · now_authenticated=5 · rows_present=5 · backup_rows=5
+
+════════════════════════════════════════════════════════════════════════
+COPY/PASTE OWNER REPLIES (SEPARATE — THEN APPLY IN ORDER)
+════════════════════════════════════════════════════════════════════════
+For C:
+YES_KC_LIVE_PUBLISH_PUBLIC_AIPIFY_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_audience=public_aipify_only
+confirm_prereq_classification_heal=true
+confirm_prereq_kompis_purpose_grant=true
+confirm_no_delete=true
+confirm_no_website_kompis_chain_change=true
+confirm_no_customer_tenant_mutation=true
+confirm_content_ownership_reviewed=true
+confirm_reviewed_publish_set=662
+confirm_quarantine_set=12
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
+
+For D:
+YES_KC_AIPIFY_KNOWLEDGE_GUEST_PUBLIC_VISIBILITY_REASSIGN_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_delete=true
+confirm_visibility_only=true
+confirm_preserve_body=true
+confirm_ownership_guest_ops_authenticated=true
+confirm_no_customer_private_knowledge_exposure=true
+confirm_bind_exact_ids_and_versions=true
+confirm_assert_before_mutation=true
+confirm_backup_rls_protected=true
+confirm_no_backup_overwrite=true
+
+END — Aipify works for you.
