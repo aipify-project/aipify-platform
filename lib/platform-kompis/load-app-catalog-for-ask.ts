@@ -22,6 +22,7 @@ import type { Translator } from "@/lib/i18n/translate";
 import type { ProductCatalogLocaleCode } from "@/lib/product-catalog";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { applyApprovedStorePresentation } from "@/lib/app-portal/customer-catalog/approved-presentation";
+import { resolveCustomerCatalogAgainstCoreApp } from "@/lib/app-portal/customer-catalog/core-app-channel-filter";
 
 export type KompisCatalogProductCard = {
   id: string;
@@ -125,12 +126,31 @@ export async function loadAppCatalogForKompisAsk(input: {
     productReads.access.bedrift === "unknown" &&
     productReads.access.salesPartnerCommercial === "unknown";
 
-  const catalog = buildCustomerCatalog({
+  const sealedCatalog = buildCustomerCatalog({
     billing,
     access: productReads.access,
     license: productReads.license,
     billingUnavailable,
     commerceCheckoutEnabled,
+  });
+
+  // Same Agent 1 Core APP channel authority as `/app/explore` — no parallel catalog.
+  const entitledProductKeys = new Set<string>(storefront?.activeProductKeys ?? []);
+  if (
+    productReads.access.webKind === "known_plan" ||
+    productReads.access.webKind === "unknown_plan"
+  ) {
+    entitledProductKeys.add("kompis_web");
+  }
+  if (productReads.access.bedrift === "licensed") {
+    entitledProductKeys.add("kompis_bedrift");
+  }
+
+  const catalog = resolveCustomerCatalogAgainstCoreApp({
+    catalog: sealedCatalog,
+    coreChannelApplied: storefront?.coreChannelApplied === true,
+    coreAppProducts: storefront?.products ?? [],
+    entitledProductKeys,
   });
 
   if (storefront?.coreChannelApplied) {
