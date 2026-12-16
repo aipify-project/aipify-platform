@@ -1,0 +1,41 @@
+AIPIFY — AGENT 1 RESULT
+TASK: CATALOG_REFERRAL_TOKEN_OWNERSHIP_CERT_CONSISTENCY_V7 (+ V6 SP continuation)
+DATE: 2026-12-16
+AGENT: Agent 1
+PR: https://github.com/aipify-project/aipify-platform/pull/1034
+BRANCH: agent1/catalog-ownership-featured-cert-gates-v7
+FEATURE_OWNER: CUSTOMER APP / commercial Sales Partner
+
+STATUS_SEPARATION
+  CORE_REFERRAL_TOKEN_WIRING: CODE — seller My products + APP materials personal_sales_link from csp_get_partner_overview (csp- + 12 hex); never invent
+  OWNERSHIP_DUPLICATE_PURCHASE: CODE — evaluateOwnershipPurchaseGuard on ProductStorePlans
+  SELLER_CERT_GATES: CODE — evaluateCspCopyLinkEligibility → promoteAllowedByProductKey
+  SURFACE_CONSISTENCY: CODE — commercial-surface-consistency + sealed reconcile + activation gaps
+  GROW_USES_ACTIVATION_POLICY: CODE — Design/Booking/Rental gated via getCommerceActivationRow
+  SIDE_BY_SIDE_PACKAGE_COMPARISON: PRESERVED
+  MONTH_YEAR_TOGGLE: PRESERVED (store + seller list)
+  COMPACT_FOUR_COLUMN_SELLER_LIST: PRESERVED
+  MERCHANT_SHARE_TEMPLATES: FAIL_CLOSED without Core referralToken (no "pending")
+  YES_PACK_PREPARED: true — AIPIFY_COMMERCIAL_ACTIVATION_CONSOLIDATED_YES_PACK_V1.text (APPLIED false)
+  MERGED_PR_1034: 27e845a36
+  V6_OVERALL_COMPLETE: false
+  V7_OVERALL_COMPLETE: false
+  OVERALL_COMPLETE: false
+
+TESTS (this slice — not re-run of prior sealed suites)
+  typecheck ok
+  product-commission-register.test.ts ok (CSP path + cert block)
+  ownership-purchase-guard.test.ts ok
+  commercial-surface-consistency.test.ts ok
+  grow-with-aipify.test.ts ok
+
+PEER NOTE
+  docs/platform/AIPIFY_AGENT1_PEER_COORDINATION_V6_V7_NOTE.text
+
+REMAINING BLOCKERS
+  Agent 2 owner auth → T01–T08
+  Agent 5 booking/rental/storage runtime + verified sale→commission
+  Owner YES for Stripe bind / checkout open / destination allowlist expand / link CREATE
+  Production LIVE deploy of #1034 (Vercel pending on merge commit)
+
+END — Aipify works for you.
