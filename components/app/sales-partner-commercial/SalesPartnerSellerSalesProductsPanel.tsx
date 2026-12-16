@@ -25,6 +25,7 @@ type Props = {
   trackingReady: boolean;
   generalReferralToken: string | null;
   products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
+  promoteAllowedByProductKey?: Record<string, boolean>;
 };
 
 export function SalesPartnerSellerSalesProductsPanel({
@@ -33,6 +34,7 @@ export function SalesPartnerSellerSalesProductsPanel({
   trackingReady,
   generalReferralToken,
   products,
+  promoteAllowedByProductKey,
 }: Props) {
   const model = useMemo(
     () =>
@@ -41,8 +43,9 @@ export function SalesPartnerSellerSalesProductsPanel({
         trackingReady,
         generalReferralToken,
         products,
+        promoteAllowedByProductKey,
       }),
-    [sellerActive, trackingReady, generalReferralToken, products],
+    [sellerActive, trackingReady, generalReferralToken, products, promoteAllowedByProductKey],
   );
   const [copied, setCopied] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<CommercialProductViewMode>("card");

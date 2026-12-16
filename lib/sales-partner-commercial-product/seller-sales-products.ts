@@ -60,6 +60,8 @@ export function buildSellerSalesProductsModel(input: {
   trackingReady: boolean;
   generalReferralToken: string | null;
   products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
+  /** When set, overrides canPromote after token check (certification / publication gates). */
+  promoteAllowedByProductKey?: Record<string, boolean>;
 }): SellerSalesProductsModel {
   const columns = ["name", "price", "commission", "link"] as const;
 
@@ -103,6 +105,11 @@ export function buildSellerSalesProductsModel(input: {
         ? `${p.draft.referencePriceMajor} ${p.draft.currency}`
         : null;
     const token = input.generalReferralToken?.trim() || null;
+    const productKey = p.id.includes("::") ? p.id.split("::")[0] ?? p.id : p.id;
+    const certOk =
+      input.promoteAllowedByProductKey == null
+        ? true
+        : Boolean(input.promoteAllowedByProductKey[productKey]);
     return {
       productId: p.id,
       name: p.draft.productName,
@@ -114,8 +121,8 @@ export function buildSellerSalesProductsModel(input: {
       billingInterval: parseBillingInterval(p.id),
       earningTrigger: p.draft.earningTrigger,
       productLinkPath: token ? `/r/${token}/p/${p.id}` : "",
-      // Personal referral path is enough — do not require external salesPageUrl.
-      canPromote: Boolean(token),
+      // Token + certification/publication gates — never invent a referral code.
+      canPromote: Boolean(token) && certOk,
     };
   });
 

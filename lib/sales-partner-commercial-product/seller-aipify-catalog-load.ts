@@ -5,7 +5,11 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
-import { parsePartnerOverview } from "@/lib/certified-sales-partner/partner-overview";
+import {
+  CSP_LINK_ELIGIBLE_PARTNER_STATUSES,
+  evaluateSalesLinkGates,
+  parsePartnerOverview,
+} from "@/lib/certified-sales-partner/partner-overview";
 import { buildPartnerStorefrontViewModel } from "@/lib/product-catalog/partner-storefront-view-model";
 import {
   extractPartnerCommissionSlots,
@@ -23,6 +27,10 @@ import {
 
 export type SellerAipifyCatalogLoadResult = {
   coreReady: boolean;
+  /** Partner status allows sales-link issuance (approved / active / certified). */
+  sellerActive: boolean;
+  /** productKey → certification + publication gates passed (never invent token). */
+  promoteAllowedByProductKey: Record<string, boolean>;
   products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
   notice: string | null;
 };
@@ -66,14 +74,26 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   if (!overviewRpc.ready) {
     return {
       coreReady: false,
+      sellerActive: false,
+      promoteAllowedByProductKey: {},
       products: [],
       notice: "core_partner_overview_unavailable",
     };
   }
   const overview = parsePartnerOverview(overviewRpc.data);
   if (!overview.partnerId) {
-    return { coreReady: false, products: [], notice: "partner_not_found" };
+    return {
+      coreReady: false,
+      sellerActive: false,
+      promoteAllowedByProductKey: {},
+      products: [],
+      notice: "partner_not_found",
+    };
   }
+
+  const sellerActive =
+    overview.partnerStatus !== null &&
+    (CSP_LINK_ELIGIBLE_PARTNER_STATUSES as readonly string[]).includes(overview.partnerStatus);
 
   const vm = buildPartnerStorefrontViewModel({
     locale: input.locale as "en",
@@ -81,9 +101,13 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     coreReady: true,
   });
 
+  const promoteAllowedByProductKey: Record<string, boolean> = {};
   const products: Array<{ id: string; draft: ProductCommissionRegisterDraft }> = [];
 
   for (const product of vm.products) {
+    const gates = evaluateSalesLinkGates(overview, product.productKey);
+    promoteAllowedByProductKey[product.productKey] = gates.allowed;
+
     const loaded = await loadPartnerProductVariantsBundle(input.supabase, product.productKey);
     const variants = loaded.ok ? loaded.variants : [];
     if (variants.length === 0) continue;
@@ -116,6 +140,8 @@ export async function loadSellerAipifyCatalogForPanel(input: {
 
   return {
     coreReady: true,
+    sellerActive,
+    promoteAllowedByProductKey,
     products,
     notice: products.length === 0 ? "no_published_sale_variants" : null,
   };

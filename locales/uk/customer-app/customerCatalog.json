@@ -130,5 +130,7 @@
     "extraEmployeeBenefit2": "Місяць або рік",
     "extraEmployeeBenefit3": "Потрібен активний Kompis Business",
     "annualSavings": "Заощадьте {amount} порівняно з помісячною оплатою"
-  }
+  },
+  "featuredPlan": "Рекомендовано",
+  "alreadyOwned": "Вже включено у робочий простір — наявний доступ збережено."
 }

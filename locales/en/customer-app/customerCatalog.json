@@ -130,5 +130,7 @@
     "extraEmployeeBenefit2": "Monthly or annual billing",
     "extraEmployeeBenefit3": "Requires active Kompis Bedrift",
     "annualSavings": "Save {amount} vs paying monthly"
-  }
+  },
+  "featuredPlan": "Featured",
+  "alreadyOwned": "Already included in your workspace — existing access is preserved."
 }

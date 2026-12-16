@@ -130,5 +130,7 @@
     "extraEmployeeBenefit2": "Miesiąc lub rok",
     "extraEmployeeBenefit3": "Wymaga aktywnego Kompis Business",
     "annualSavings": "Oszczędź {amount} względem płatności miesięcznej"
-  }
+  },
+  "featuredPlan": "Polecane",
+  "alreadyOwned": "Już w Twojej przestrzeni roboczej — istniejący dostęp jest zachowany."
 }
