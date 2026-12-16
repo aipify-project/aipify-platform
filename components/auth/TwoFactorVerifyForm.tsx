@@ -11,6 +11,7 @@ import {
 } from "@/lib/auth/two-factor-verify-auto-submit";
 import { mapTwoFactorVerifyClientError } from "@/lib/auth/two-factor/verify-form-errors";
 import { createTwoFactorChallengeExclusive } from "@/lib/auth/two-factor/request-challenge";
+import { markTwoFactorPassed } from "@/lib/auth/portal-session-bridge";
 
 type TwoFactorVerifyFormProps = {
   defaultDestination?: string;
@@ -144,7 +145,8 @@ export default function TwoFactorVerifyForm({
       }
 
       submitInFlightRef.current = true;
-      if (!manual && !recoveryMode) {
+      // Latch before await so remount/auto-submit cannot stack parallel verifies.
+      if (!recoveryMode) {
         autoAttemptedCodeRef.current = code;
       }
 
@@ -175,11 +177,15 @@ export default function TwoFactorVerifyForm({
             redirectToLogin();
             return;
           }
-          autoAttemptedCodeRef.current = null;
+          // Keep autoAttemptedCodeRef set so the same 6 digits cannot
+          // auto-retry forever (Platform "Verifying…" flash loop).
+          // Digits change (length < 6) clears the latch; manual submit still works.
+          autoAttemptedCodeRef.current = code;
           return;
         }
 
         invalidateTwoFactorStatusCache();
+        markTwoFactorPassed();
 
         const destination = sanitizeNextPath(nextPath) ?? defaultDestination;
         window.location.assign(destination);

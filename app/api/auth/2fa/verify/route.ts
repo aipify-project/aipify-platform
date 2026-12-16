@@ -6,7 +6,7 @@ import {
 } from "@/lib/auth/two-factor";
 import { getClientIpHash } from "@/lib/auth/two-factor/request";
 import { requireAuthenticatedUser } from "@/lib/auth/two-factor/api";
-import { createClient } from "@/lib/supabase/server";
+import { createRouteHandlerSupabaseClient } from "@/lib/supabase/route-handler";
 
 type Body = {
   challengeId?: string;
@@ -28,12 +28,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = await createClient();
+    const { supabase, applyCookies } = await createRouteHandlerSupabaseClient();
     const user = await requireAuthenticatedUser(supabase);
     if (!user) {
-      return NextResponse.json(
-        { error: "unauthorized" },
-        { status: 401, headers: NO_STORE },
+      return applyCookies(
+        NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE }),
       );
     }
 
@@ -41,9 +40,8 @@ export async function POST(request: Request) {
       "_tfa_get_active_secret_encrypted",
     );
     if (secretError || !encrypted) {
-      return NextResponse.json(
-        { error: "notEnabled" },
-        { status: 400, headers: NO_STORE },
+      return applyCookies(
+        NextResponse.json({ error: "notEnabled" }, { status: 400, headers: NO_STORE }),
       );
     }
 
@@ -51,9 +49,8 @@ export async function POST(request: Request) {
     try {
       secret = decryptTotpSecret(String(encrypted));
     } catch {
-      return NextResponse.json(
-        { error: "configError" },
-        { status: 503, headers: NO_STORE },
+      return applyCookies(
+        NextResponse.json({ error: "configError" }, { status: 503, headers: NO_STORE }),
       );
     }
 
@@ -65,12 +62,14 @@ export async function POST(request: Request) {
         p_ip_hash: ipHash,
       });
       const fail = failData as { locked?: boolean; attempts?: number } | null;
-      return NextResponse.json(
-        {
-          error: fail?.locked ? "challengeLocked" : "invalidCode",
-          attempts: fail?.attempts,
-        },
-        { status: 400, headers: NO_STORE },
+      return applyCookies(
+        NextResponse.json(
+          {
+            error: fail?.locked ? "challengeLocked" : "invalidCode",
+            attempts: fail?.attempts,
+          },
+          { status: 400, headers: NO_STORE },
+        ),
       );
     }
 
@@ -85,27 +84,36 @@ export async function POST(request: Request) {
 
     if (completeError || !completed) {
       const message = (completeError?.message ?? "").toLowerCase();
-      const code =
-        message.includes("locked")
-          ? "challengeLocked"
-          : "challengeNotFound";
-      return NextResponse.json(
-        { error: code },
-        { status: 400, headers: NO_STORE },
+      const errCode = message.includes("locked") ? "challengeLocked" : "challengeNotFound";
+      return applyCookies(
+        NextResponse.json({ error: errCode }, { status: 400, headers: NO_STORE }),
       );
     }
 
+    // Fail closed: never report ok without a durable session AAL2 mark.
+    // Missing access_token previously returned ok and bounced Platform back to /verify-2fa.
     const {
       data: { session },
     } = await supabase.auth.getSession();
-    if (session?.access_token) {
-      const fingerprint = deriveSessionFingerprint(session.access_token);
-      await supabase.rpc("mark_session_two_factor_verified", {
-        p_session_fingerprint: fingerprint,
-      });
+    const accessToken = session?.access_token;
+    if (!accessToken) {
+      return applyCookies(
+        NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE }),
+      );
     }
 
-    return NextResponse.json({ ok: true }, { headers: NO_STORE });
+    const fingerprint = deriveSessionFingerprint(accessToken);
+    const { data: marked, error: markError } = await supabase.rpc(
+      "mark_session_two_factor_verified",
+      { p_session_fingerprint: fingerprint },
+    );
+    if (markError || marked !== true) {
+      return applyCookies(
+        NextResponse.json({ error: "generic" }, { status: 500, headers: NO_STORE }),
+      );
+    }
+
+    return applyCookies(NextResponse.json({ ok: true }, { headers: NO_STORE }));
   } catch {
     return NextResponse.json({ error: "generic" }, { status: 500, headers: NO_STORE });
   }

@@ -19,6 +19,7 @@ export function shouldAutoSubmitTotpCode(input: {
   }
   if (!isCompleteTotpCode(input.digits)) return false;
   const code = input.digits.join("");
+  // Same completed code must not auto-fire again after a failed verify.
   return input.autoAttemptedCode !== code;
 }
 
