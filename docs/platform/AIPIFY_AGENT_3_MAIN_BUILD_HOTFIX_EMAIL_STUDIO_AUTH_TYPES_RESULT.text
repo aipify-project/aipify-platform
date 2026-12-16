@@ -1,0 +1,32 @@
+AIPIFY AGENT 3 — MAIN BUILD HOTFIX (Email Studio auth types)
+Owner: Aipify Group AS | Agent 3 | 2026-12-16
+P0 Production recovery after #1022 / #1017 deploy failures.
+
+------------------------------------------------------------------------------
+ROOT CAUSE
+Inherited from PR #1022 (1e19488), not #1017.
+Vercel Production typecheck failed:
+
+  lib/email-studio/core-rpc-read.ts / persistence.ts
+  Type '"role_required"' is not assignable to EmailStudioPersistenceResult.reason
+
+#1022 added EmailStudioAuthDenial including role_required, but did not extend
+the persistence result reason union. #1017 and later main deploys failed by
+inheriting the same broken typecheck on main.
+
+Evidence: Vercel deploy 7m2g9KjbujnT26pJdR9c8L3ZG9Ba (commit 1e19488)
+  "Deployment blocked: typecheck failed."
+
+------------------------------------------------------------------------------
+HOTFIX
+Add "role_required" to EmailStudioPersistenceResult.reason.
+No security weakening; auth denials remain fail-closed.
+No revert of Email Studio RLS/auth work.
+Production SQL activation remains SUSPENDED until code is LIVE.
+
+------------------------------------------------------------------------------
+VALIDATION
+Full local AIPIFY_USE_TURBOPACK=1 npm run build required before push.
+Merge when both required Vercel checks green; confirm Production Ready.
+
+END.

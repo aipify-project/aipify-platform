@@ -32,6 +32,9 @@ function statusForReason(reason: string): number {
   switch (reason) {
     case "persistence_closed":
     case "publish_closed":
+    case "role_required":
+    case "tenant_scope_denied":
+    case "program_scope_denied":
       return 403;
     case "conflict":
       return 409;
