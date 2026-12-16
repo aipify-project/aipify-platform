@@ -12,6 +12,12 @@ import { resolveAppStoreProductIconId } from "@/lib/app-portal/customer-catalog/
 import {
   resolveCatalogProductBenefits, resolveCatalogProductDescription, resolveCatalogProductTitle, resolveDependencyProductLabel,
 } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
+import {
+  STORE_DETAIL_HERO_GRID_CLASS,
+  STORE_FEATURE_GRID_CLASS,
+  STORE_MEDIA_ASPECT_CLASS,
+} from "@/lib/app-portal/customer-catalog/store-geometry";
+import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
 import { resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
@@ -29,7 +35,6 @@ type Props = {
 
 const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${AppPremiumShell.focusRing}`;
 
-/** Rotate semantic Lucide icons across feature rows — no generic check-everywhere. */
 const BENEFIT_ICONS: AipifyIconDefinition[] = [
   AIPIFY_APP_ICONS["nav.knowledge"],
   AIPIFY_APP_ICONS["nav.team"],
@@ -55,16 +60,47 @@ function splitBenefit(raw: string): { title: string; body: string | null } {
   return { title: value, body: null };
 }
 
+function gettingStartedLinks(
+  product: CatalogProduct,
+  labels: CustomerCatalogLabels,
+): Array<{ href: string; label: string }> {
+  const id = product.id;
+  const links: Array<{ href: string; label: string }> = [];
+  if (id === "website_kompis" || id === "kompis_web") {
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisWebDashboard, label: labels.kompisWebTitle });
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisWebFaq, label: labels.kompisWebTitle });
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisWebConnection, label: labels.extraDomainTitle });
+  } else if (id === "kompis_bedrift") {
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisBedriftDashboard, label: labels.kompisBedriftTitle });
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisBedriftEmployees, label: labels.extraEmployeeTitle });
+  } else if (id === "sales_partner") {
+    links.push({ href: FOUNDATION_NAV_BINDINGS.salesPartnerOverview, label: labels.salesPartnerTitle });
+  } else if (id === "design_pack") {
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio, label: labels.designPackTitle });
+  } else if (id === "kompis_web_extra_domain" || id === "extra_domain") {
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisWebConnection, label: labels.extraDomainTitle });
+  } else if (id === "kompis_bedrift_extra_employee" || id === "extra_employee") {
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisBedriftEmployees, label: labels.extraEmployeeTitle });
+  } else if (id === "faq_space_pack") {
+    links.push({ href: FOUNDATION_NAV_BINDINGS.kompisWebFaq, label: labels.faqSpacePackTitle });
+  }
+  return links;
+}
+
 /**
  * Single professional sales page per product.
- * Hero: name, image, sales intro — no Administrer/Pris dual CTAs.
- * No generic Integrasjoner / Sikkerhet / FAQ blocks.
+ * Geometry contract: 55/45 hero, 2.15:1 media, 3-col features, equal-width plans.
  */
 export function ProductStoreDetails({ product, category, interval, tab, labels, locale }: Props) {
   const title = resolveCatalogProductTitle(product, labels);
   const description = resolveCatalogProductDescription(product, labels, locale);
   const benefits = [...new Set(resolveCatalogProductBenefits(product, labels, locale))].slice(0, 9);
   const icon = resolveAipifyProductIcon(resolveAppStoreProductIconId(product));
+  const paragraphs = (description ?? "")
+    .split(/\n\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const startLinks = gettingStartedLinks(product, labels);
 
   return (
     <div className="space-y-6" data-product-store-details data-product-store-sales-page="v1">
@@ -72,40 +108,46 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
         <AipifyIcon icon={AIPIFY_APP_ICONS["action.back"]} size={16} /> {labels.backToStore}
       </Link>
 
-      <section className="grid gap-5 overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-6 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+      <section className={STORE_DETAIL_HERO_GRID_CLASS}>
         <div className="min-w-0 space-y-4 self-center">
           <div className="flex flex-wrap items-center gap-3">
             <AipifyIconTile icon={icon} variant="large" size={32} />
             <div className="min-w-0 space-y-1">
-              <h1 className="break-words text-2xl font-semibold tracking-tight text-[var(--app-text)] sm:text-[1.75rem]">
+              <h1 className="break-words font-semibold tracking-tight text-[var(--app-text)]" style={{ fontSize: 26 }}>
                 {title}
               </h1>
               <AipifyStatusBadge {...catalogProductStatus(product, labels)} />
             </div>
           </div>
-          {description ? (
-            <p className="max-w-prose break-words text-base leading-relaxed text-[var(--app-text-muted)]">
-              {description}
-            </p>
+          {paragraphs.length > 0 ? (
+            <div className="max-w-prose space-y-3">
+              {paragraphs.slice(0, 2).map((paragraph) => (
+                <p key={paragraph.slice(0, 48)} className="break-words text-[var(--app-text-muted)]" style={{ fontSize: 16, lineHeight: 1.6 }}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           ) : null}
         </div>
-        <ProductStoreMedia product={product} className="aspect-video max-h-[280px] rounded-xl" />
+        <ProductStoreMedia product={product} className={`${STORE_MEDIA_ASPECT_CLASS} max-h-[320px] rounded-xl`} />
       </section>
 
       {benefits.length > 0 ? (
-        <section aria-labelledby="product-benefits-heading" className="space-y-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-6">
-          <h2 id="product-benefits-heading" className="text-lg font-semibold">{labels.includedHeading}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-labelledby="product-benefits-heading" className="space-y-4 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6">
+          <h2 id="product-benefits-heading" className="font-semibold" style={{ fontSize: 20 }}>{labels.includedHeading}</h2>
+          <ul className={STORE_FEATURE_GRID_CLASS}>
             {benefits.map((benefit, index) => {
               const parts = splitBenefit(benefit);
               const benefitIcon = BENEFIT_ICONS[index % BENEFIT_ICONS.length]!;
               return (
                 <li key={benefit} className="flex min-w-0 items-start gap-3 rounded-xl border border-[var(--app-border)] p-4">
-                  <AipifyIconTile icon={benefitIcon} size={16} variant="compact" />
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE]">
+                    <AipifyIcon icon={benefitIcon} size={16} />
+                  </span>
                   <div className="min-w-0 space-y-1">
-                    <p className="break-words text-sm font-semibold text-[var(--app-text)]">{parts.title}</p>
+                    <p className="break-words font-semibold text-[var(--app-text)]" style={{ fontSize: 15 }}>{parts.title}</p>
                     {parts.body ? (
-                      <p className="break-words text-sm leading-relaxed text-[var(--app-text-muted)]">{parts.body}</p>
+                      <p className="break-words leading-relaxed text-[var(--app-text-muted)]" style={{ fontSize: 14 }}>{parts.body}</p>
                     ) : null}
                   </div>
                 </li>
@@ -124,10 +166,10 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
       <section
         id="plans"
         aria-labelledby="product-plans-heading"
-        className="scroll-mt-24 space-y-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-6"
+        className="scroll-mt-24 space-y-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6"
         data-focus-tab={tab === "pricing" ? "pricing" : undefined}
       >
-        <h2 id="product-plans-heading" className="text-lg font-semibold">{labels.pricingHeading}</h2>
+        <h2 id="product-plans-heading" className="font-semibold" style={{ fontSize: 20 }}>{labels.pricingHeading}</h2>
         <ProductStorePlans
           key={product.id}
           product={product}
@@ -138,6 +180,23 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
           initialInterval={interval}
         />
       </section>
+
+      {startLinks.length > 0 ? (
+        <section aria-labelledby="product-getting-started" className="space-y-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6">
+          <h2 id="product-getting-started" className="font-semibold" style={{ fontSize: 20 }}>
+            {labels.gettingStartedHeading}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {startLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={`${linkClass} border border-[var(--app-border)] bg-[var(--app-soft-surface)]`}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

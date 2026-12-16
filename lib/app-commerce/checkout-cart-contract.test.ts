@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {
   CHECKOUT_CART_CONTRACT_ID,
+  isQuantityPurchaseProductKey,
+  resolveCheckoutQuantity,
   validateCheckoutCart,
 } from "./checkout-cart-contract";
 import {
@@ -136,6 +138,14 @@ import {
   if (ready.ok) {
     assert.equal(ready.envelope.contractId, COMMERCIAL_JOURNEY_EVENTS_CONTRACT_ID);
   }
+}
+
+{
+  assert.equal(isQuantityPurchaseProductKey("kompis_bedrift_extra_employee"), true);
+  assert.equal(isQuantityPurchaseProductKey("kompis_web"), false);
+  assert.equal(resolveCheckoutQuantity("kompis_bedrift_extra_employee", 5), 5);
+  assert.equal(resolveCheckoutQuantity("kompis_web", 5), 1);
+  assert.equal(resolveCheckoutQuantity("extra_domain", 99), 50);
 }
 
 console.log("checkout-cart-contract.test.ts: ok");

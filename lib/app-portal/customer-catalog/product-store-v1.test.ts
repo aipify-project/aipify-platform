@@ -168,7 +168,8 @@ test("Product Store labels exist in all active locales", () => {
       "currentPlan", "taxInclusive", "contactSupport", "retry", "askKompis", "priceFrom",
       "faqIntro", "integrationsBody", "securityBody", "orderNowYear", "orderNowMonth",
       "featuredPlan", "quotePlan", "quotePrice", "contactUsCta", "salesPartnerBenefit9",
-      "kompisWebBenefit4", "aipifyBookingBenefit4"] as const) {
+      "kompisWebBenefit4", "aipifyBookingBenefit4", "seeProductAndPrices",
+      "gettingStartedHeading", "quantityLabel", "quantitySubtotal"] as const) {
       assert.ok(dictionary.customerCatalog[key]?.trim(), `${locale}/${key}`);
       if (key in labels) {
         assert.equal(

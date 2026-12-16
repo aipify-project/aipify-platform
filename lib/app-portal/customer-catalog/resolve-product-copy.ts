@@ -124,6 +124,12 @@ export function resolveCatalogProductDescription(
   const core = product.description?.trim() || null;
   const uiLocale = (locale || "en").toLowerCase().split("-")[0] ?? "en";
 
+  // Prefer approved locale seed when Core still ships one-line stubs.
+  if (localized && (!core || core.length < 160 || !/\n\n/.test(core))) {
+    if (uiLocale !== "en" && looksLikeEnglish(core ?? "")) return localized;
+    if (!core || core.length < (localized.length * 0.55)) return localized;
+  }
+
   if (uiLocale !== "en" && localized) {
     if (!core || looksLikeEnglish(core)) return localized;
     return core;
@@ -145,6 +151,12 @@ export function resolveCatalogProductBenefits(
   const uiLocale = (locale || "en").toLowerCase().split("-")[0] ?? "en";
   const familyBenefits = localizedFamilyBenefits(product, labels);
   const coreFeatures = product.features.filter((item) => item.trim().length > 0);
+
+  // Prefer approved locale package features when Core still ships short 3-line stubs.
+  // Never invent features — locale lists are editorial seeds from approved masters.
+  if (familyBenefits.length >= 6 && coreFeatures.length > 0 && coreFeatures.length < 6) {
+    return familyBenefits;
+  }
 
   if (uiLocale !== "en" && familyBenefits.length > 0) {
     const coreLooksEnglish =

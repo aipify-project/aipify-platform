@@ -169,16 +169,16 @@ assert.match(page, /AppLayoutClasses\.pageWidth/);
 assert.match(modelSource, /checkoutEnabled: false/);
 assert.match(view, /AppProductStoreCard/);
 assert.match(page, /ProductStoreDetails/);
-assert.match(view, /xl:grid-cols-4/);
+assert.match(view, /STORE_CARD_GRID_CLASS/);
 assert.match(page, /getStoreProductTab/);
 assert.match(card, /data-product-store-card="global-v1"/);
-assert.match(card, /aspect-video/);
+assert.match(card, /STORE_MEDIA_ASPECT_CLASS|aspect-\[2\.15\/1\]/);
 assert.match(card, /ProductStoreMedia/);
 assert.match(card, /taxExclusive/);
 assert.doesNotMatch(card, /labels\.manageProduct/);
 assert.match(card, /One primary CTA/);
 assert.match(card, /detailsHref/);
-assert.match(card, /selectPlan/);
+assert.match(card, /seeProductAndPrices|selectPlan/);
 assert.doesNotMatch(card, /labels\.productInfo/);
 const plansSrc = readFileSync(
   join(process.cwd(), "components/app/catalog/ProductStorePlans.tsx"),
@@ -187,7 +187,7 @@ const plansSrc = readFileSync(
 assert.match(plansSrc, /purchaseClosed/);
 assert.match(plansSrc, /orderNowYear/);
 assert.match(plansSrc, /orderNowMonth/);
-assert.match(plansSrc, /xl:grid-cols-5/);
+assert.match(plansSrc, /storePlanGridClass|storePlanColsStyle/);
 assert.match(plansSrc, /product\.cart/);
 assert.match(plansSrc, /stateLifetime/);
 assert.doesNotMatch(plansSrc, /if \(product\.lifetime\) return/);

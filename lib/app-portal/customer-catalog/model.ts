@@ -563,19 +563,28 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     ...dynamic.map((p) => p.id),
   ]);
   const addonSealed = buildSealedAddonCatalogProducts(coreIds);
+  // Launch order: main products first, then add-ons (owner visual contract).
   const products: CatalogProduct[] = [
     web,
     bedrift,
     salesPartner,
     designPack,
-    ...dynamic,
-    ...addonSealed,
   ];
 
   for (const family of ["aipify_booking", "aipify_rental"] as const) {
     if (!getCommerceActivationRow(family).presentInCatalog) continue;
     if (products.some((p) => matchesFamily(p.id, family) || p.id === family)) continue;
     products.push(sealedInfoFamilyCard(family));
+  }
+
+  const mainIds = new Set(products.map((p) => p.id));
+  for (const product of dynamic) {
+    if (!mainIds.has(product.id)) products.push(product);
+  }
+  for (const product of addonSealed) {
+    if (!mainIds.has(product.id) && !products.some((p) => p.id === product.id)) {
+      products.push(product);
+    }
   }
   const categoryIds = sortStoreCategoryIds(["all", "mine", ...products.map((product) => product.categoryId)]);
   const categories: CatalogCategory[] = categoryIds.map((id) => {

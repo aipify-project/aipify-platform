@@ -21,6 +21,7 @@ type CatalogPurchaseModalProps = {
   locale: string;
   initialInterval: CatalogInterval | null;
   organizationName?: string | null;
+  quantity?: number;
 };
 
 export function CatalogPurchaseModal({
@@ -33,6 +34,7 @@ export function CatalogPurchaseModal({
   locale,
   initialInterval,
   organizationName = null,
+  quantity = 1,
 }: CatalogPurchaseModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -195,6 +197,7 @@ export function CatalogPurchaseModal({
                     label={labels.continueToPayment}
                     pendingLabel={labels.purchasePending}
                     errorLabel={labels.purchaseError}
+                    quantity={quantity}
                   />
                 ) : (
                   <button
