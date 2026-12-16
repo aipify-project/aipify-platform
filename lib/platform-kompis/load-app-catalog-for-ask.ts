@@ -184,6 +184,7 @@ async function loadAppCatalogForKompisAskUnbounded(input: {
   });
 
   // Same Agent 1 Core APP channel authority as `/app/explore` — no parallel catalog.
+  // Keys must match catalogProductIdToCoreKey (sales_partner → sales_partner_commercial).
   const entitledProductKeys = new Set<string>(storefront?.activeProductKeys ?? []);
   if (
     productReads.access.webKind === "known_plan" ||
@@ -193,6 +194,10 @@ async function loadAppCatalogForKompisAskUnbounded(input: {
   }
   if (productReads.access.bedrift === "licensed") {
     entitledProductKeys.add("kompis_bedrift");
+  }
+  if (productReads.access.salesPartnerCommercial === "licensed") {
+    entitledProductKeys.add("sales_partner_commercial");
+    entitledProductKeys.add("sales_partner");
   }
 
   const catalog = resolveCustomerCatalogAgainstCoreApp({

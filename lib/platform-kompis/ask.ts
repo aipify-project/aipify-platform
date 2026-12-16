@@ -730,11 +730,16 @@ export async function askPlatformKompis(
         errorCode: "search_failed",
       };
     }
-    const entitlement = await buildAppEntitlementProductsAnswer({
-      supabase: input.supabase,
-      t: input.t,
-      locale: answerLocale,
-    });
+    let entitlement: Awaited<ReturnType<typeof buildAppEntitlementProductsAnswer>>;
+    try {
+      entitlement = await buildAppEntitlementProductsAnswer({
+        supabase: input.supabase,
+        t: input.t,
+        locale: answerLocale,
+      });
+    } catch {
+      entitlement = { ok: false, errorCode: "entitlement_unavailable" };
+    }
     if (entitlement.ok) {
       return {
         ok: true,

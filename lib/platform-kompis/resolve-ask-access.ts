@@ -102,7 +102,13 @@ export async function resolvePlatformKompisAskAccess(input: {
     if (!context.authenticated) {
       return { ok: false, status: 401, error: "unauthorized" };
     }
-    if (context.state !== "ready" || !context.organization_id) {
+    // Paused / inactive license must still reach Kompis for billing, license
+    // recovery, and Product Store guidance — never hard-forbid the assistant.
+    const pauseCompatible =
+      context.state === "ready" ||
+      context.state === "license_inactive" ||
+      context.state === "subscription_inactive";
+    if (!pauseCompatible || !context.organization_id) {
       return { ok: false, status: 403, error: "forbidden" };
     }
     const rawRole = context.organization_role ?? context.user_role ?? "staff";
