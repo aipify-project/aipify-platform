@@ -9,42 +9,31 @@ V7_COMMERCIAL_COMPLETE: false
 ========================================================================
 PRODUCTION DEPLOYMENT STATUS
 ========================================================================
-#1058 MERGED → Production READY both projects (owner-acknowledged).
-Production refs observed (GitHub deployments API):
-  aipify-platform         sha 326c63904603  environment Production
-  aipify-platform-iz5z    sha 326c63904603  environment Production
-Product Store main visual design: APPROVED / FROZEN (no redesign this turn).
-
-Ordinary code delta this continuation (pending PR after push):
-  Space Pack LIVE ID manifest bind (repo record of RO-located prices)
-  Enterprise Plus Booking/Rental 151+ capacity copy
-  Benefit Lucide icon diversification
-  Product content locales → CUSTOMER_ACTIVE_LOCALE_ORDER (GLC SSoT)
-  YES pack Token H updated with exact four LIVE price IDs
+#1058 MERGED → Production READY (prior).
+#1062 MERGED → Production READY both projects (confirmed 2026-12-16):
+  aipify-platform         sha a024d608e763  Vercel state=success · Deployment has completed
+  aipify-platform-iz5z    sha a024d608e763  Vercel state=success · Deployment has completed
+Product Store main visual design: APPROVED / FROZEN (no redesign).
+#1057: HELD OPEN · no Marketplace.
 
 ========================================================================
 STRIPE LIVE RECONCILIATION (ACTUAL RO — NOT MANIFEST-ONLY)
 ========================================================================
-Sealed 51 commercial + booking/rental:
+Full 11-product RO (commercial 27 + booking/rental 24 + storage 12 + space 4):
   docs/platform/AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT.text
-  VERDICT=PASS · pass=51 fail=0 · stripeWrites=false
-  generatedAt=2026-12-16T21:40:38.721Z · secretPresent=true (rk_live_)
+  VERDICT=PASS · pass=67 fail=0 missingId=0 · unique=67 overlaps=0 · stripeWrites=false
+  generatedAt=2026-12-16T21:59:41.030Z · secretPresent=true (rk_live_)
 
-Design Pack (within sealed 51 commercial):
-  price_1UkRu5JYPkrdM68VKnLrnxNj · one_time · 49900 NOK · tax exclusive · LIVE active
-  Contract siteScope=per_site_license · purchaseCtaAllowed=false until Token F
+Design Pack:
+  price_1UkRu5JYPkrdM68VKnLrnxNj · one_time · 49900 NOK · tax exclusive · LIVE
+  Contract siteScope=per_site_license · purchase closed until Token F
 
-Space Pack (outside sealed 51 — located, not created this turn):
-  FAQ Space Pack product prod_VmJpe46s9atZrI
-    month price_1UklBaJYPkrdM68VF1CsitOu · 14900 NOK · +3000 FAQ
-    year  price_1UklDcJYPkrdM68VlhcuTnOc · 149000 NOK · +3000 FAQ
-  Product Space Pack product prod_VmJu0hOCmFeoUD
-    month price_1UklGWJYPkrdM68VqcsM1NUt · 19900 NOK · +50 active products
-    year  price_1UklGyJYPkrdM68V65wuH8Fl · 199000 NOK · +50 active products
-  Repo record: lib/app-commerce/stripe-live-space-pack-manifest-v2.ts
-  Core/checkout bind: STILL REQUIRES Token H (no Stripe create)
+Space Pack (located + RO re-verified · no create):
+  FAQ: price_1UklBaJYPkrdM68VF1CsitOu / price_1UklDcJYPkrdM68VlhcuTnOc · 14900/149000 · +3000
+  Product: price_1UklGWJYPkrdM68VqcsM1NUt / price_1UklGyJYPkrdM68V65wuH8Fl · 19900/199000 · +50
+  Core/checkout bind: STILL REQUIRES Token H
 
-No Stripe products or prices were created or mutated this turn.
+No Stripe products or prices were created or mutated.
 
 ========================================================================
 ALL 11 PRODUCT BINDING STATUSES
@@ -66,9 +55,9 @@ Legend: Stripe LIVE = RO retrieve OK · Core bind = SALE/offer mapping · Checko
 7) Aipify Storage
    Stripe LIVE: BOUND (12/12 storage manifest) · Checkout: CLOSED until C+D
 8) FAQ Space Pack
-   Stripe LIVE: LOCATED (2/2) · Core/checkout bind: PENDING Token H
+   Stripe LIVE: RO PASS (2/2) · Core/checkout bind: PENDING Token H
 9) Product Space Pack
-   Stripe LIVE: LOCATED (2/2) · Core/checkout bind: PENDING Token H
+   Stripe LIVE: RO PASS (2/2) · Core/checkout bind: PENDING Token H
 10) Extra Domain
    Stripe LIVE: BOUND (4/4) · Checkout: CLOSED until C+D
 11) Extra Employee
@@ -94,11 +83,36 @@ Product-specific entitlement proof:
   Capacity: FAQ +3000 / Product +50 recorded on Space Pack rows; Enterprise Plus 151+ quote capacity on Booking/Rental display.
 
 ========================================================================
+PRODUCT-SPECIFIC LICENSE / ENTITLEMENT / CAPACITY (EXISTING CONTRACTS)
+========================================================================
+No engine rebuild. Evidence from sealed contracts + focused tests PASS:
+  commerce-product-activation-policy · checkout-cart-contract
+  commercial-entitlement-presentation · design-pack siteScope
+
+| Product | License / entitlement | Capacity | Purchase gate |
+| Kompis Web | Core package + website | sealed plan quotas | mayOpen after C+D |
+| Kompis Bedrift | Core package + seats | sealed plan quotas | mayOpen after C+D · Agent 7 ops |
+| Sales Partner | commercial license snapshot | max_active_sellers from package | mayOpen after C+D · duplicate same-product blocked |
+| Design Pack | per_site_license · requires Kompis Web | one website installId | closed until F |
+| Booking / Rental | object capacity contracts | Solo…Enterprise + 151+ quote | closed until G + module readiness |
+| Storage | GB tiers from storage manifest | 5–250 GB | mayOpen after C+D |
+| FAQ Space Pack | capacity addon (+3000 FAQ) | +3000 | bind H then C+D |
+| Product Space Pack | capacity addon (+50 parents) | +50 · dependsOn sales_partner | bind H then C+D |
+| Extra Domain | quantity checkout · dependsOn kompis_web | domains | mayOpen after C+D |
+| Extra Employee | quantity checkout · dependsOn kompis_bedrift | seats | mayOpen after C+D |
+
+Shared: fail-closed checkout · authorized org · idempotent checkout keys ·
+product-scoped duplicate subscription gate · cross-tenant isolation via org scope.
+Webhook replay: existing idempotency contracts (no second grant on replay).
+Lifetime AIP-000002: never mutated by Demo / ordinary purchase path.
+
+========================================================================
 DEMO CUSTOMER READINESS
 ========================================================================
 Target: demo@aipify.ai ordinary customer journey
 Preserve: Aipify Group AS org + lifetime agreement (no license mutation)
-Token A: coordinate with Agent 2 (passwordless ready) — peer, not Agent 1 mutation
+Token A: peer request filed → docs/platform/AIPIFY_AGENT1_TOKEN_A_PEER_COORDINATION_AGENT2_V7.text
+  Await: AGENT2_PASSWORDLESS_READY_DEMO_AIPIFY_AI=true
 Tokens B→E: await exact owner YES in approved sequence
 First purchase: ordinary checkout only — no manual license insertion
 

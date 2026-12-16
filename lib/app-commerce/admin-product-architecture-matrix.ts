@@ -1,14 +1,18 @@
 /**
- * Administrative license / entitlement architecture matrix (V24).
- * One commercial system — no parallel licensing engines.
- * Existing SQL candidate admin_assign_sales_partner_commercial_license covers Sales Partner only.
+ * Administrative license / entitlement architecture matrix.
+ * Product identities come from Canonical Product Registry — this matrix only
+ * documents Core plane readiness, never a parallel product catalog.
  */
+
+import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
+import { resolveAdminGrantEligibility } from "./admin-grant-from-registry";
 
 export type AdminProductEntitlementPlane =
   | "sales_partner_program_licenses"
   | "organization_domain_license_pool"
   | "tenant_modules_or_product_access"
   | "commercial_addon_entitlements"
+  | "site_scoped_design_pack"
   | "unspecified_requires_new_candidate";
 
 export type AdminProductArchitectureRow = {
@@ -21,75 +25,55 @@ export type AdminProductArchitectureRow = {
   notes: string;
 };
 
+function planeFromEligibility(
+  plane: ReturnType<typeof resolveAdminGrantEligibility>["plane"],
+): AdminProductEntitlementPlane {
+  switch (plane) {
+    case "sales_partner_program_licenses":
+      return "sales_partner_program_licenses";
+    case "organization_domain_license_pool":
+      return "organization_domain_license_pool";
+    case "tenant_modules_or_product_access":
+      return "tenant_modules_or_product_access";
+    case "site_scoped_design_pack":
+      return "site_scoped_design_pack";
+    default:
+      return "unspecified_requires_new_candidate";
+  }
+}
+
 /**
- * Complete Aipify product families for admin grant readiness.
- * Preview keys ≠ authorization to grant.
+ * Derived from Canonical Product Registry — adding a registry product
+ * automatically extends this matrix without page-local edits.
  */
-export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectureRow[] = [
-  {
-    productKey: "sales_partner_commercial",
-    displayFamily: "Sales Partner (paid commercial)",
-    entitlementPlane: "sales_partner_program_licenses",
-    existingAdminRpc: "admin_assign_sales_partner_commercial_license",
-    sqlCandidatePath: "docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql",
-    schemaSupportsAdminGrantToday: true,
-    notes:
-      "Existing V21/V23/V24 SQL candidate. Distinct from free Growth Partners. Refuses overwrite of paid_subscription.",
-  },
-  {
-    productKey: "kompis_web",
-    displayFamily: "Kompis / Buddy Web",
-    entitlementPlane: "tenant_modules_or_product_access",
-    existingAdminRpc: "admin_provision_commercial_entitlement",
-    sqlCandidatePath:
-      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql",
-    schemaSupportsAdminGrantToday: false,
-    notes:
-      "Uses product/module access + domain capacity pool for sites. Do not route through Sales Partner admin RPC. Extra sites use kompis_web_extra_site quote after Stripe price YES. Execute blocked until secure V25 YES.",
-  },
-  {
-    productKey: "kompis_web_extra_site",
-    displayFamily: "Kompis Web extra website",
-    entitlementPlane: "organization_domain_license_pool",
-    existingAdminRpc: "admin_provision_domain_license_capacity",
-    sqlCandidatePath:
-      "docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25.sql",
-    schemaSupportsAdminGrantToday: false,
-    notes:
-      "Capacity expands only after verified payment (or separate pool-correction YES). Legacy purchase_domain_license had no payment_ref — refused without proof in APP guard.",
-  },
-  {
-    productKey: "kompis_bedrift",
-    displayFamily: "Kompis Business / Bedrift",
-    entitlementPlane: "tenant_modules_or_product_access",
-    existingAdminRpc: "admin_provision_commercial_entitlement",
-    sqlCandidatePath:
-      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql",
-    schemaSupportsAdminGrantToday: false,
-    notes:
-      "Admin grant via shared commercial entitlement dispatcher — not Sales Partner seats. Execute blocked until secure V25 YES.",
-  },
-  {
-    productKey: "design_pack",
-    displayFamily: "Design Pack",
-    entitlementPlane: "tenant_modules_or_product_access",
-    existingAdminRpc: "admin_provision_design_pack_site_entitlement",
-    sqlCandidatePath:
-      "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql",
-    schemaSupportsAdminGrantToday: false,
-    notes:
-      "Site-scoped only (installation_id). Org-level admin_provision_commercial_entitlement stays fail-closed. Paid catalog 49900 NOK minor ex VAT one-time after Stripe YES — never hardcoded in UI.",
-  },
-  {
-    productKey: "future_catalog_product",
-    displayFamily: "Future Product Center products",
-    entitlementPlane: "unspecified_requires_new_candidate",
-    existingAdminRpc: null,
-    sqlCandidatePath: null,
-    schemaSupportsAdminGrantToday: false,
-    notes: "Extend via additive SQL candidate per product plane — never a second licensing system.",
-  },
-] as const;
+export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectureRow[] =
+  CANONICAL_PRODUCT_REGISTRY.map((def) => {
+    const eligibility = resolveAdminGrantEligibility({
+      productKey: def.productKey,
+      moduleKey: def.moduleKey,
+      dependsOnProductKeys: [],
+      category: def.category,
+    });
+    const title = def.copy.en?.title ?? def.productKey;
+    return {
+      productKey: def.productKey,
+      displayFamily: title,
+      entitlementPlane: planeFromEligibility(eligibility.plane),
+      existingAdminRpc: eligibility.rpc,
+      sqlCandidatePath:
+        eligibility.status === "core_extension_required"
+          ? "docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql"
+          : eligibility.status === "site_scoped"
+            ? "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql"
+            : null,
+      schemaSupportsAdminGrantToday: eligibility.status === "grantable",
+      notes:
+        eligibility.reasonCode ??
+        (eligibility.status === "grantable"
+          ? "Core admin grant plane ready."
+          : `Eligibility: ${eligibility.status}`),
+    };
+  });
 
 export function adminSchemaSupportsProduct(productKey: string): boolean {
   const row = ADMIN_PRODUCT_ARCHITECTURE_MATRIX.find((r) => r.productKey === productKey);

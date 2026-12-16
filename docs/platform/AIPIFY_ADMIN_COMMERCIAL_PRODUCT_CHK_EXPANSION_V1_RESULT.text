@@ -1,0 +1,45 @@
+AIPIFY_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1_RESULT
+Date: 2026-12-16
+Agent: 1
+Status: READY_FOR_OWNER_YES — NOT APPLIED
+
+OBJECTIVE
+Extend Core admin_commercial_product_entitlements.product_chk and
+_admin_commercial_module_key so Canonical Product Registry add-ons
+(FAQ/Product Space Pack, Storage, Booking, Rental, Extra Employee) can use
+the existing admin grant plane. Ordinary code already lists these products
+from the registry with status core_extension_required until this YES.
+
+ENVIRONMENT
+- Production Core project: qbcqoixhrvhnuwphefvw
+- No Staging apply requested in this pack
+
+CANDIDATES (SHA256)
+- docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+  SHA256: 3577e955a0bf496cf361e7279eaed9899d1bc9eba48e843589ba7f98e3e49ba2
+- docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1_rollback.sql
+  SHA256: 6bb6b9745d98087260e4ce5297e9e7b37a52b77788292078d6c9ffdec8e2484b
+
+IMPACT
+- Alters CHECK constraint on admin_commercial_product_entitlements.product_key
+- Replaces _admin_commercial_module_key mapping
+- Does NOT grant any customer license
+- Does NOT create Stripe objects or revenue
+- Does NOT change paid checkout gates (#1057 hold unchanged)
+- Follow-on: if Production admin_provision_commercial_entitlement still
+  hard-filters product keys in its IF branch, a second REPLACE of that
+  function body is required in the same YES window (verify before apply)
+
+VERIFICATION (after owner YES apply)
+1. product_chk accepts faq_space_pack / product_space_pack / aipify_storage /
+   aipify_booking / aipify_rental / kompis_bedrift_extra_employee
+2. _admin_commercial_module_key returns non-null for those keys
+3. Platform admin grant UI shows eligibility grantable for extended keys
+4. No real customer grants performed by Cursor
+
+ROLLBACK
+Apply admin_commercial_product_chk_expansion_v1_rollback.sql
+(only safe if no expanded-key entitlement rows exist)
+
+OWNER TOKEN (suggested)
+YES_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1

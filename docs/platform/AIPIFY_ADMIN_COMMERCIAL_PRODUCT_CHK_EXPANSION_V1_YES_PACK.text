@@ -1,0 +1,26 @@
+AIPIFY_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1_YES_PACK
+Protected SQL — owner approval required before apply.
+
+REQUEST
+Apply forward candidate to Production Core qbcqoixhrvhnuwphefvw only after
+hashes and commit links are verified on remote.
+
+FORWARD
+docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
+SHA256: 3577e955a0bf496cf361e7279eaed9899d1bc9eba48e843589ba7f98e3e49ba2
+
+ROLLBACK
+docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1_rollback.sql
+SHA256: 6bb6b9745d98087260e4ce5297e9e7b37a52b77788292078d6c9ffdec8e2484b
+
+RESULT
+docs/platform/AIPIFY_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1_RESULT.text
+
+CONSTRAINTS
+- No customer license grants by Cursor
+- No Stripe / checkout / revenue mutation
+- #1057 commercial hold unchanged
+- Ordinary Platform admin grant UI code ships separately (registry SSoT)
+
+SUGGESTED OWNER TOKEN
+YES_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1

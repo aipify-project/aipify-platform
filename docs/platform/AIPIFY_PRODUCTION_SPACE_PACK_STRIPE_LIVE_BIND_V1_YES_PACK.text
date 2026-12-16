@@ -1,0 +1,67 @@
+AIPIFY — PRODUCTION YES PACK (SEALED)
+TITLE: Space Pack Stripe LIVE Core bind V1 — FAQ + Product (4 prices)
+EXACT_OWNER_YES_TOKEN: YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+ENVIRONMENT: Production only — qbcqoixhrvhnuwphefvw (both Vercel projects consume this Core)
+STATUS: OWNER YES RECEIVED · SQL_APPLIED=true · STRIPE_WRITES=NO · CHECKOUT=NO
+APPLIED_FORWARD_SHA256: 2f5f675a0a9ae1a79b64664786f9d0a98490e3d32b8580a910c27feb33877691
+APPLIED_PACKAGE_COMMIT: ac2cb38ce1629a379b4c9ae19de173b0b9292696
+RESULT: docs/platform/AIPIFY_PRODUCTION_SPACE_PACK_STRIPE_LIVE_BIND_V1_RESULT.text
+FEATURE_OWNER: PLATFORM (Core CSP bind) · CUSTOMER APP (catalog display) · Agent 1
+STRIPE_WRITES: NO
+CHECKOUT_OPEN: NO
+CUSTOMER_CHARGE: NO
+CUSTOMER_ENTITLEMENT_MUTATION: NO
+
+## Exact YES (owner)
+YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+faq_space_pack_month=price_1UklBaJYPkrdM68VF1CsitOu
+faq_space_pack_year=price_1UklDcJYPkrdM68VlhcuTnOc
+product_space_pack_month=price_1UklGWJYPkrdM68VqcsM1NUt
+product_space_pack_year=price_1UklGyJYPkrdM68V65wuH8Fl
+amounts_minor=14900,149000,19900,199000
+currency=nok
+environment=production_both_projects
+
+## Preflight (RO — before apply)
+- Stripe LIVE retrieve 4/4 PASS (livemode · active · NOK · exclusive · amounts/intervals match)
+- Manifest: lib/app-commerce/stripe-live-space-pack-manifest-v2.ts
+- Sealed 51 / Storage binds: NOT re-touched
+- Capacity contracts: FAQ +3000 faq_entries · Product +50 active_main_products
+
+## Candidates (SHA-256)
+```
+2f5f675a0a9ae1a79b64664786f9d0a98490e3d32b8580a910c27feb33877691  docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1.sql
+f29a0c9a8300e9ac4d241bea1edfb7f7e48d288869e11103b6ff425315d1867f  docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1_rollback.sql
+f4a73c9da2e75a1dda55f5cd667ee18d272f725a459e4a6dfa92dc97035c4126  docs/platform/sql-candidates/production_space_pack_stripe_live_bind_v1_verify_readonly.sql
+```
+
+Hash file:
+  docs/platform/sql-candidates/AIPIFY_PRODUCTION_SPACE_PACK_STRIPE_LIVE_BIND_V1.sha256.txt
+
+## Scope / expected effects
+- Upsert aipify_stripe_live_space_pack_bindings_v1 (4 rows)
+- Snapshot prior csp_product_variant_prices for faq/product space packs (once)
+- Upsert CSP variants with quota_value 3000 / 50
+- Upsert CSP prices with provider_price_id = owner YES IDs · purchasable=false
+- Leave publish_sale / publish_app unchanged (checkout closed)
+
+## Explicit non-authority
+- No Stripe product/price create or modify
+- No YES_PRODUCTION_CHECKOUT_FLAGS / first purchase / Design Pack open
+- No customer license or entitlement grant/revoke
+- No Staging apply
+- No re-bind of sealed 51 or Storage 12
+
+## Rollback
+- Apply production_space_pack_stripe_live_bind_v1_rollback.sql
+- Restores snapshotted provider_* / purchasable / amounts
+- Deletes price rows inserted by this bind absent from snapshot
+- Does not delete Stripe objects or customer data
+
+## Verification after apply
+1. verify_readonly SQL: space_pack_bound_prices_expected_4=4
+2. faq_capacity_3000_ok=1 · product_capacity_50_ok=1
+3. purchasable=false on all 4 · publish_sale unchanged
+4. Stripe RO still 4/4 (no Stripe mutation)
+
+END OF YES PACK.

@@ -1,7 +1,7 @@
 /**
  * V4 — Capacity addon Space Pack gap vs sealed LIVE 51-price bind.
- * LIVE price IDs located 2026-12-16 via Stripe RO (see stripe-live-space-pack-manifest-v2).
- * Core/checkout offer bind still requires YES_PRODUCTION_SPACE_PACK_LIVE_BIND — do not invent IDs.
+ * LIVE price IDs located via Stripe RO; Core CSP bind applied 2026-12-16 under
+ * YES_PRODUCTION_SPACE_PACK_LIVE_BIND (purchasable=false · checkout still closed).
  */
 
 import { STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1 } from "./stripe-live-owner-price-manifest-v1";
@@ -22,7 +22,7 @@ export const PROPOSED_SPACE_PACK_ADDONS_V4 = [
       "price_1UklBaJYPkrdM68VF1CsitOu",
       "price_1UklDcJYPkrdM68VlhcuTnOc",
     ] as const,
-    status: "live_ids_located_core_bind_pending" as const,
+    status: "core_bound_checkout_closed" as const,
   },
   {
     proposalKey: "product_space_pack_plus_50_active_parents",
@@ -36,7 +36,7 @@ export const PROPOSED_SPACE_PACK_ADDONS_V4 = [
       "price_1UklGWJYPkrdM68VqcsM1NUt",
       "price_1UklGyJYPkrdM68V65wuH8Fl",
     ] as const,
-    status: "live_ids_located_core_bind_pending" as const,
+    status: "core_bound_checkout_closed" as const,
   },
 ] as const;
 
@@ -80,7 +80,7 @@ export function reportSpacePackGapVsSealed51(): {
     missingStripePriceIds: [],
     note:
       collision.length === 0
-        ? "FAQ/Product Space Pack absent from sealed 51. LIVE price IDs located via Stripe RO 2026-12-16 — Core/checkout bind still requires YES_PRODUCTION_SPACE_PACK_LIVE_BIND (no Stripe create)."
+        ? "FAQ/Product Space Pack absent from sealed 51. LIVE IDs Core-bound under YES_PRODUCTION_SPACE_PACK_LIVE_BIND; purchasable=false until checkout YES (C+D). No Stripe create."
         : "Unexpected space_pack key collision in sealed 51 — investigate before bind.",
   };
 }

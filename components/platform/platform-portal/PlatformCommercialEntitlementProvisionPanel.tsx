@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { AdminCommercialProvisionPlan } from "@/lib/app-commerce/admin-commercial-provisioning";
-import type { AdminCommercialProvisionProductKey } from "@/lib/app-commerce/admin-commercial-provisioning";
+import type { AdminGrantCatalogProduct } from "@/lib/app-commerce/admin-grant-from-registry";
 import type { CommercialEntitlementProvisionLabels } from "@/lib/app-commerce/admin-commercial-provisioning-labels";
 
 export type { CommercialEntitlementProvisionLabels };
@@ -10,22 +10,10 @@ export type { CommercialEntitlementProvisionLabels };
 type Props = {
   customerId: string;
   labels: CommercialEntitlementProvisionLabels;
+  locale?: string;
 };
 
-/** Design Pack remains Agent 2 site-scoped — not selectable for org-level grant. */
-const BLOCKED_PRODUCT_KEYS = new Set<AdminCommercialProvisionProductKey>(["design_pack"]);
-
 type DurationKey = "14" | "30" | "90" | "365" | "lifetime";
-
-const PRODUCT_TILES: {
-  key: AdminCommercialProvisionProductKey;
-  labelKey: keyof CommercialEntitlementProvisionLabels;
-}[] = [
-  { key: "kompis_web", labelKey: "productKompisWeb" },
-  { key: "kompis_bedrift", labelKey: "productKompisBedrift" },
-  { key: "sales_partner_commercial", labelKey: "productSalesPartner" },
-  { key: "design_pack", labelKey: "productDesignPack" },
-];
 
 function expiresAtForDuration(duration: DurationKey): string | null {
   if (duration === "lifetime") return null;
@@ -43,19 +31,6 @@ const tileClass = (selected: boolean, disabled = false) =>
         ? "border-emerald-600 bg-emerald-50/80 text-slate-900 ring-1 ring-emerald-600"
         : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
   }`;
-
-function capacityUnitForProduct(
-  productKey: AdminCommercialProvisionProductKey,
-  labels: CommercialEntitlementProvisionLabels,
-): string {
-  if (productKey === "kompis_web" || productKey === "design_pack") {
-    return labels.capacityUnitSites;
-  }
-  if (productKey === "sales_partner_commercial") {
-    return labels.capacityUnitSeats;
-  }
-  return labels.capacityUnitGeneric;
-}
 
 function durationLabel(
   duration: DurationKey,
@@ -75,44 +50,150 @@ function durationLabel(
   }
 }
 
-function productLabel(
-  productKey: AdminCommercialProvisionProductKey,
+function eligibilityLabel(
+  status: AdminGrantCatalogProduct["eligibility"]["status"],
   labels: CommercialEntitlementProvisionLabels,
 ): string {
-  const tile = PRODUCT_TILES.find((t) => t.key === productKey);
-  return tile ? String(labels[tile.labelKey]) : productKey;
+  switch (status) {
+    case "grantable":
+      return labels.statusGrantable;
+    case "site_scoped":
+      return labels.statusSiteScoped;
+    case "dependency_required":
+      return labels.statusDependency;
+    case "core_extension_required":
+      return labels.statusCoreExtension;
+    case "not_applicable":
+      return labels.statusNotApplicable;
+  }
+}
+
+function capacityUnitLabel(
+  unit: string | null | undefined,
+  labels: CommercialEntitlementProvisionLabels,
+): string {
+  switch (unit) {
+    case "sites":
+      return labels.capacityUnitSites;
+    case "sellers":
+    case "seats":
+      return labels.capacityUnitSeats;
+    case "employees":
+      return labels.capacityUnitEmployees;
+    default:
+      return unit || labels.capacityUnitGeneric;
+  }
 }
 
 /**
- * Shared Platform Admin commercial entitlement prepare UI ("Tildel produktlisens").
- * Execute is intentionally locked — Core RPCs + owner YES required.
- * Free administrative grant = 0 NOK (not Stripe / not revenue).
+ * Shared Platform Admin commercial entitlement UI ("Assign product license").
+ * Products come from Canonical Product Registry via /catalog — no local product array.
  */
 export function PlatformCommercialEntitlementProvisionPanel({
   customerId,
   labels,
+  locale = "en",
 }: Props) {
-  const [productKey, setProductKey] =
-    useState<AdminCommercialProvisionProductKey>("kompis_web");
+  const [products, setProducts] = useState<AdminGrantCatalogProduct[]>([]);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [productKey, setProductKey] = useState<string>("");
+  const [planKey, setPlanKey] = useState<string>("");
   const [duration, setDuration] = useState<DurationKey>("30");
-  const [capacity, setCapacity] = useState("1");
+  const [capacity, setCapacity] = useState("");
   const [reason, setReason] = useState("");
   const [plan, setPlan] = useState<AdminCommercialProvisionPlan | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
+  const [idempotencyKey, setIdempotencyKey] = useState("");
+
+  const selected = products.find((p) => p.productKey === productKey) ?? null;
+  const grantable = selected?.eligibility.status === "grantable";
+  const selectedPlan =
+    selected?.plans.find((p) => p.planKey === planKey) ?? selected?.plans[0] ?? null;
 
   const lifetime = duration === "lifetime";
   const expiresAtIso = useMemo(() => expiresAtForDuration(duration), [duration]);
-  const capacityUnit = capacityUnitForProduct(productKey, labels);
-  const planLabel =
-    productKey === "sales_partner_commercial"
-      ? labels.planNotApplicable
-      : labels.planStandard;
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      setCatalogLoading(true);
+      setCatalogError(null);
+      try {
+        const response = await fetch(
+          `/api/platform-portal/commercial-entitlement/catalog?locale=${encodeURIComponent(locale)}`,
+          { cache: "no-store" },
+        );
+        const body = (await response.json()) as {
+          products?: AdminGrantCatalogProduct[];
+          code?: string;
+          error?: string;
+        };
+        if (!response.ok) {
+          if (!cancelled) setCatalogError(body.code || body.error || "catalog_unavailable");
+          return;
+        }
+        const list = Array.isArray(body.products) ? body.products.filter((p) => !p.synthetic) : [];
+        if (!cancelled) {
+          setProducts(list);
+          const firstGrantable = list.find((p) => p.eligibility.status === "grantable");
+          const initial = firstGrantable ?? list[0] ?? null;
+          if (initial) {
+            setProductKey(initial.productKey);
+            const firstPlan = initial.plans[0];
+            setPlanKey(firstPlan?.planKey ?? "");
+            setCapacity(
+              firstPlan?.capacity != null && !firstPlan.capacityEditable
+                ? String(firstPlan.capacity)
+                : firstPlan?.capacity != null
+                  ? String(firstPlan.capacity)
+                  : "",
+            );
+          }
+        }
+      } catch {
+        if (!cancelled) setCatalogError("catalog_unavailable");
+      } finally {
+        if (!cancelled) setCatalogLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
+  function selectProduct(next: AdminGrantCatalogProduct) {
+    setProductKey(next.productKey);
+    const firstPlan = next.plans[0];
+    setPlanKey(firstPlan?.planKey ?? "");
+    setCapacity(
+      firstPlan?.capacity != null ? String(firstPlan.capacity) : "",
+    );
+    setPlan(null);
+    setSuccess(null);
+    setError(null);
+  }
+
+  function selectPlanOption(nextPlanKey: string) {
+    setPlanKey(nextPlanKey);
+    const opt = selected?.plans.find((p) => p.planKey === nextPlanKey);
+    if (opt?.capacity != null && !opt.capacityEditable) {
+      setCapacity(String(opt.capacity));
+    }
+    setPlan(null);
+    setSuccess(null);
+  }
 
   async function onPrepare() {
     setRunning(true);
     setError(null);
+    setSuccess(null);
     setPlan(null);
+    const key = `admin-commercial:${customerId}:${productKey}:${Date.now()}`;
+    setIdempotencyKey(key);
     try {
       const response = await fetch("/api/platform-portal/commercial-entitlement/prepare", {
         method: "POST",
@@ -121,12 +202,13 @@ export function PlatformCommercialEntitlementProvisionPanel({
         body: JSON.stringify({
           customerId,
           productKey,
+          planKey,
           licenseType: lifetime ? "lifetime" : "admin_manual",
           capacity: capacity.trim() === "" ? null : Number(capacity),
           lifetime,
           expiresAtIso,
           reason,
-          idempotencyKey: `admin-commercial:${customerId}:${productKey}:${Date.now()}`,
+          idempotencyKey: key,
           confirmation: true,
         }),
       });
@@ -150,6 +232,96 @@ export function PlatformCommercialEntitlementProvisionPanel({
     }
   }
 
+  async function onConfirmActivate() {
+    if (!plan?.executeEnabled) return;
+    setRunning(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const response = await fetch("/api/platform-portal/commercial-entitlement/execute", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({
+          customerId,
+          productKey: plan.productKey,
+          planKey: plan.planKey,
+          licenseType: plan.licenseType,
+          capacity: plan.capacity,
+          lifetime: plan.lifetime,
+          expiresAtIso: plan.expiresAtIso,
+          reason: plan.reason,
+          idempotencyKey: plan.idempotencyKey || idempotencyKey,
+          confirmation: true,
+        }),
+      });
+      const body = (await response.json()) as {
+        ok?: boolean;
+        code?: string;
+        error?: string;
+        message?: string;
+      };
+      if (!response.ok || body.ok !== true) {
+        setError(body.code || body.error || body.message || "execute_failed");
+        return;
+      }
+      setSuccess(labels.successGranted);
+      setPlan(null);
+    } catch {
+      setError("execute_failed");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  async function onRevoke() {
+    if (!grantable || reason.trim().length < 8) return;
+    setRunning(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const response = await fetch("/api/platform-portal/commercial-entitlement/revoke", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({
+          customerId,
+          productKey,
+          reason,
+          idempotencyKey: `admin-revoke:${customerId}:${productKey}:${Date.now()}`,
+          confirmation: true,
+        }),
+      });
+      const body = (await response.json()) as { ok?: boolean; code?: string; error?: string };
+      if (!response.ok || body.ok !== true) {
+        setError(body.code || body.error || "revoke_failed");
+        return;
+      }
+      setSuccess(labels.successRevoked);
+      setPlan(null);
+    } catch {
+      setError("revoke_failed");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  if (catalogLoading) {
+    return (
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p className="text-sm text-slate-600">{labels.catalogLoading}</p>
+      </section>
+    );
+  }
+
+  if (catalogError || products.length === 0) {
+    return (
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p className="text-sm text-rose-700">{labels.catalogUnavailable}</p>
+      </section>
+    );
+  }
+
   return (
     <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <header>
@@ -160,120 +332,174 @@ export function PlatformCommercialEntitlementProvisionPanel({
 
       <div>
         <p className="text-sm font-medium text-slate-800">{labels.productsHeading}</p>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {PRODUCT_TILES.map((tile) => {
-            const blocked = BLOCKED_PRODUCT_KEYS.has(tile.key);
-            const selected = !blocked && productKey === tile.key;
+        <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => {
+            const canSelect = product.eligibility.status === "grantable";
+            const selectedTile = productKey === product.productKey;
             return (
               <button
-                key={tile.key}
+                key={product.productKey}
                 type="button"
-                className={tileClass(selected, blocked)}
-                aria-pressed={selected}
-                aria-disabled={blocked}
-                disabled={blocked}
-                title={blocked ? labels.designPackBlocked : undefined}
-                onClick={() => {
-                  if (blocked) return;
-                  setProductKey(tile.key);
-                  setPlan(null);
-                }}
+                className={tileClass(selectedTile, !canSelect && !selectedTile)}
+                aria-pressed={selectedTile}
+                onClick={() => selectProduct(product)}
               >
-                <span
-                  className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#7C3AED]/10 text-[11px] font-semibold text-[#7C3AED]"
-                  aria-hidden
-                >
-                  {selected ? "✓" : "◆"}
-                </span>
-                <span className="align-middle">{labels[tile.labelKey]}</span>
-                {blocked ? (
-                  <span className="mt-1 block text-xs font-normal text-slate-500">
-                    {labels.designPackBlocked}
+                <span className="flex items-start gap-2">
+                  {product.logoSrc ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={product.logoSrc}
+                      alt=""
+                      className="mt-0.5 h-8 w-8 rounded-md object-contain"
+                    />
+                  ) : (
+                    <span
+                      className="mt-0.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#F0EAFE] text-xs font-semibold text-[#7C3AED]"
+                      aria-hidden
+                    >
+                      {product.letter}
+                    </span>
+                  )}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate">{product.title}</span>
+                    <span className="mt-1 block text-xs font-normal text-slate-500">
+                      {eligibilityLabel(product.eligibility.status, labels)}
+                    </span>
+                    {product.dependsOnProductKeys.length > 0 ? (
+                      <span className="mt-0.5 block text-xs font-normal text-slate-400">
+                        {labels.dependsOn}: {product.dependsOnProductKeys.join(", ")}
+                      </span>
+                    ) : null}
                   </span>
-                ) : null}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <div>
-        <p className="text-sm font-medium text-slate-800">{labels.durationHeading}</p>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-          {(
-            [
-              ["14", labels.duration14],
-              ["30", labels.duration30],
-              ["90", labels.duration90],
-              ["365", labels.duration365],
-              ["lifetime", labels.durationLifetime],
-            ] as const
-          ).map(([key, label]) => (
+      {selected && !grantable ? (
+        <p className="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-sm text-amber-900">
+          {eligibilityLabel(selected.eligibility.status, labels)}
+          {selected.eligibility.reasonCode ? ` (${selected.eligibility.reasonCode})` : ""}
+        </p>
+      ) : null}
+
+      {grantable ? (
+        <>
+          <div>
+            <p className="text-sm font-medium text-slate-800">{labels.planHeading}</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {(selected?.plans ?? []).map((opt) => (
+                <button
+                  key={opt.planKey}
+                  type="button"
+                  className={tileClass(planKey === opt.planKey)}
+                  aria-pressed={planKey === opt.planKey}
+                  onClick={() => selectPlanOption(opt.planKey)}
+                >
+                  <span className="block">{opt.label}</span>
+                  {opt.capacity != null ? (
+                    <span className="mt-1 block text-xs font-normal text-slate-500">
+                      {opt.capacity} {capacityUnitLabel(opt.capacityUnit, labels)}
+                    </span>
+                  ) : (
+                    <span className="mt-1 block text-xs font-normal text-slate-500">
+                      {labels.selectPlan}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-sm font-medium text-slate-800">{labels.durationHeading}</p>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {(
+                [
+                  ["14", labels.duration14],
+                  ["30", labels.duration30],
+                  ["90", labels.duration90],
+                  ["365", labels.duration365],
+                  ["lifetime", labels.durationLifetime],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={tileClass(duration === key)}
+                  aria-pressed={duration === key}
+                  onClick={() => {
+                    setDuration(key);
+                    setPlan(null);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="text-sm text-slate-700">
+              {labels.capacity} ({capacityUnitLabel(selectedPlan?.capacityUnit, labels)})
+              <input
+                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 disabled:bg-slate-50"
+                value={capacity}
+                onChange={(e) => {
+                  setCapacity(e.target.value);
+                  setPlan(null);
+                }}
+                inputMode="numeric"
+                disabled={selectedPlan != null && !selectedPlan.capacityEditable && !selectedPlan.customCapacity}
+              />
+            </label>
+            <label className="text-sm text-slate-700 sm:col-span-2">
+              {labels.reason}
+              <textarea
+                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
+                rows={3}
+                value={reason}
+                onChange={(e) => {
+                  setReason(e.target.value);
+                  setPlan(null);
+                }}
+              />
+            </label>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
             <button
-              key={key}
               type="button"
-              className={tileClass(duration === key)}
-              aria-pressed={duration === key}
-              onClick={() => {
-                setDuration(key);
-                setPlan(null);
-              }}
+              className="rounded-md bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              disabled={running || reason.trim().length < 8 || !planKey}
+              onClick={() => void onPrepare()}
             >
-              {label}
+              {running && !plan ? labels.preparing : labels.prepare}
             </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-sm text-slate-700">
-          {labels.planHeading}
-          <input
-            className="mt-1 w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700"
-            value={planLabel}
-            readOnly
-            aria-readonly="true"
-          />
-        </label>
-        <label className="text-sm text-slate-700">
-          {labels.capacity} ({capacityUnit})
-          <input
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            value={capacity}
-            onChange={(e) => {
-              setCapacity(e.target.value);
-              setPlan(null);
-            }}
-            inputMode="numeric"
-          />
-        </label>
-        <label className="text-sm text-slate-700 sm:col-span-2">
-          {labels.reason}
-          <textarea
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-            rows={3}
-            value={reason}
-            onChange={(e) => {
-              setReason(e.target.value);
-              setPlan(null);
-            }}
-          />
-        </label>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          className="rounded-md bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-          disabled={running || reason.trim().length < 8}
-          onClick={() => void onPrepare()}
-        >
-          {running ? labels.preparing : labels.prepare}
-        </button>
-        <p className="text-xs text-amber-800">{labels.executeLocked}</p>
-      </div>
+            <button
+              type="button"
+              className="rounded-md border border-emerald-600 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-900 disabled:opacity-50"
+              disabled={running || !plan?.executeEnabled}
+              onClick={() => void onConfirmActivate()}
+            >
+              {running && plan ? labels.confirming : labels.confirmActivate}
+            </button>
+            <button
+              type="button"
+              className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 disabled:opacity-50"
+              disabled={running || reason.trim().length < 8}
+              onClick={() => void onRevoke()}
+            >
+              {running ? labels.revoking : labels.revoke}
+            </button>
+          </div>
+        </>
+      ) : null}
 
       {error ? <p className="text-sm text-rose-700">{error}</p> : null}
+      {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
 
       {plan ? (
         <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-sm text-slate-800">
@@ -283,13 +509,13 @@ export function PlatformCommercialEntitlementProvisionPanel({
               <dt className="text-[11px] uppercase tracking-wide text-slate-500">
                 {labels.confirmationProduct}
               </dt>
-              <dd>{productLabel(productKey, labels)}</dd>
+              <dd>{selected?.title ?? productKey}</dd>
             </div>
             <div>
               <dt className="text-[11px] uppercase tracking-wide text-slate-500">
-                {labels.planHeading}
+                {labels.confirmationPlan}
               </dt>
-              <dd>{planLabel}</dd>
+              <dd>{selectedPlan?.label ?? plan.planKey}</dd>
             </div>
             <div>
               <dt className="text-[11px] uppercase tracking-wide text-slate-500">
@@ -302,7 +528,10 @@ export function PlatformCommercialEntitlementProvisionPanel({
                 {labels.confirmationCapacity}
               </dt>
               <dd>
-                {capacity.trim() || "—"} {capacityUnit}
+                {plan.capacity != null
+                  ? String(plan.capacity)
+                  : capacity.trim() || "0"}{" "}
+                {capacityUnitLabel(selectedPlan?.capacityUnit, labels)}
               </dd>
             </div>
             <div>

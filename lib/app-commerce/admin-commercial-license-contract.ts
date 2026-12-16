@@ -49,14 +49,12 @@ export const ADMIN_COMMERCIAL_LICENSE_SQL_CANDIDATE =
   "docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql" as const;
 
 /**
- * Products eligible for admin preview — Core catalog remains authoritative.
- * Never treat this list as a grant authorization.
- * Full plane mapping: lib/app-commerce/admin-product-architecture-matrix.ts
- * Only sales_partner_commercial is covered by the existing admin SQL candidate.
+ * @deprecated Prefer buildAdminGrantCatalog() / ADMIN_PRODUCT_ARCHITECTURE_MATRIX
+ * derived from Canonical Product Registry. Kept for import compatibility only.
  */
 export const ADMIN_COMMERCIAL_PREVIEW_PRODUCT_KEYS = [
   "sales_partner_commercial",
-  "website_kompis",
+  "kompis_web",
   "kompis_bedrift",
 ] as const;
 

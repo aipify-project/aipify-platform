@@ -2309,6 +2309,7 @@ export function PlatformPortalCustomerDetailPanel({
             <PlatformCommercialEntitlementProvisionPanel
               customerId={customerId}
               labels={commercialEntitlementLabels}
+              locale={locale}
             />
           ) : null}
           {activeTab === "technical" ? (

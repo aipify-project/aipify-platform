@@ -1,14 +1,14 @@
 AIPIFY_STRIPE_LIVE_RO_RECONCILE_V2_RESULT
 VERDICT=PASS
-VERDICT_NOTE=51 LIVE retrieves PASS; all declared IDs verified. Booking/Rental 24/24 in bind scope. stripeWrites=false
-MANIFEST_SOURCE=V6_embedded_Agent5_E2E_V4+STRIPE_LIVE_OWNER_MANIFEST_V1+stripe-live-booking-rental-manifest-v1
-OVERLAP_MATRIX=51_rows_51_unique_price_ids_0_id_overlaps
-generatedAt=2026-12-16T21:40:38.721Z
+VERDICT_NOTE=67 LIVE retrieves PASS; all declared IDs verified. commercial+booking/rental+storage+space_pack. stripeWrites=false
+MANIFEST_SOURCE=owner_v1+booking_rental_v1+storage_v2+space_pack_v2
+OVERLAP_MATRIX=67_rows_67_unique_price_ids_0_id_overlaps
+generatedAt=2026-12-16T21:59:41.030Z
 secretPresent=true secretLiveFormatOk=true
 blocked=false blockReason=none
-commercial=27/27 bookingRental=24/24
-uniquePriceIds=51 overlaps=0
-pass=51 fail=0 missingId=0 retrieveError=0
+commercial=27/27 bookingRental=24/24 storage=12/12 spacePack=4/4
+uniquePriceIds=67 overlaps=0
+pass=67 fail=0 missingId=0 retrieveError=0
 stripeWrites=false
 ---
 pass	commercial	sales_partner_starter_month	price_1Uh7…dK4H	exp=49900/month	ok
@@ -62,10 +62,19 @@ pass	rental	rental_premium_month	price_1Ulk…iMFK	exp=799000/month	ok
 pass	rental	rental_premium_year	price_1Ulk…tDXk	exp=7990000/year	ok
 pass	rental	rental_enterprise_month	price_1Ulk…KkXR	exp=2000000/month	ok
 pass	rental	rental_enterprise_year	price_1Ulk…2w3G	exp=20000000/year	ok
----
-SPACE_PACK_APPENDIX (outside sealed 51 · RO locate 2026-12-16 · stripeWrites=false · no create)
-pass	space_pack	faq_space_pack_month	price_1UklBaJYPkrdM68VF1CsitOu	exp=14900/month	prod_VmJpe46s9atZrI
-pass	space_pack	faq_space_pack_year	price_1UklDcJYPkrdM68VlhcuTnOc	exp=149000/year	prod_VmJpe46s9atZrI
-pass	space_pack	product_space_pack_month	price_1UklGWJYPkrdM68VqcsM1NUt	exp=19900/month	prod_VmJu0hOCmFeoUD
-pass	space_pack	product_space_pack_year	price_1UklGyJYPkrdM68V65wuH8Fl	exp=199000/year	prod_VmJu0hOCmFeoUD
-NOTE=Core/checkout bind still requires YES_PRODUCTION_SPACE_PACK_LIVE_BIND — do not recreate these prices
+pass	storage	aipify_storage_5gb_month	price_1Ulc…9KFV	exp=4900/month	ok
+pass	storage	aipify_storage_5gb_year	price_1Ulc…IZ6J	exp=49000/year	ok
+pass	storage	aipify_storage_10gb_month	price_1Ulc…PY3w	exp=8900/month	ok
+pass	storage	aipify_storage_10gb_year	price_1Ulc…EG9v	exp=89000/year	ok
+pass	storage	aipify_storage_25gb_month	price_1Ulc…mDjC	exp=17900/month	ok
+pass	storage	aipify_storage_25gb_year	price_1Ulc…XqWU	exp=179000/year	ok
+pass	storage	aipify_storage_50gb_month	price_1Ulc…YuPd	exp=29900/month	ok
+pass	storage	aipify_storage_50gb_year	price_1Ulc…GT08	exp=299000/year	ok
+pass	storage	aipify_storage_100gb_month	price_1Ulc…jtgv	exp=49900/month	ok
+pass	storage	aipify_storage_100gb_year	price_1Ulc…IuMF	exp=499000/year	ok
+pass	storage	aipify_storage_250gb_month	price_1Ulc…2wSG	exp=99900/month	ok
+pass	storage	aipify_storage_250gb_year	price_1Ulc…9HmO	exp=999000/year	ok
+pass	space_pack	faq_space_pack_month	price_1Ukl…itOu	exp=14900/month	ok
+pass	space_pack	faq_space_pack_year	price_1Ukl…TnOc	exp=149000/year	ok
+pass	space_pack	product_space_pack_month	price_1Ukl…1NUt	exp=19900/month	ok
+pass	space_pack	product_space_pack_year	price_1Ukl…H8Fl	exp=199000/year	ok
