@@ -3,6 +3,8 @@ Date: 2026-12-16
 Agent: 5
 Authority: continue existing V7 (Booking writers ACCEPTED) — no new foundation job
 Status: PREPARED — Staging runtime verification required before Production
+GitHub commit: 4368ce8af091b278e1dfbf40c747fdeaec4d99e0
+PR: https://github.com/aipify-project/aipify-platform/pull/1026
 EXECUTED_TOKEN_C_STAGING=false
 EXECUTED_TOKEN_C_PRODUCTION=false
 EXECUTED_CONNECT_ROBOTS=false

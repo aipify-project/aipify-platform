@@ -1,6 +1,8 @@
 AIPIFY AGENT 5 — V7 CONTINUATION RESULT (Rental + Calendar + Peers + YES pack)
 Date: 2026-12-16
 Branch: agent/booking-rental-calendar-connect-durable-runtime-v7-20261216
+Commit: 4368ce8af091b278e1dfbf40c747fdeaec4d99e0
+PR: https://github.com/aipify-project/aipify-platform/pull/1026
 Authority: Accept completed V7 Booking writers; continue V7 without new foundation
 OVERALL_COMPLETE=false
 CHECKOUT_OPEN=false
