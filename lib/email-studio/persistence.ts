@@ -15,6 +15,11 @@ import {
 } from "./types";
 import { assertAipifyFooterLocked } from "./sections";
 import { sanitizeEmailStudioDesign, sanitizeEmailStudioDraftIdentity } from "./design";
+import {
+  assertEmailStudioOrganizationId,
+  assertEmailStudioProgramScope,
+  assertEmailStudioTenantMatch,
+} from "./persistence-auth";
 
 export type EmailStudioVersionStatus = "draft" | "active" | "archived";
 
@@ -74,7 +79,11 @@ export type EmailStudioPersistenceResult<T> =
         | "conflict"
         | "not_found"
         | "core_unavailable"
-        | "invalid_input";
+        | "invalid_input"
+        | "organization_required"
+        | "organization_invalid"
+        | "tenant_scope_denied"
+        | "program_scope_denied";
       message?: string;
     };
 
@@ -172,28 +181,33 @@ export async function getEmailStudioWorkingVersion(input: {
   if (!EMAIL_STUDIO_PERSISTENCE_ACTIVATED) {
     return { ok: false, reason: "persistence_closed" };
   }
+  const org = assertEmailStudioOrganizationId(input.organizationId);
+  if (!org.ok) return { ok: false, reason: org.reason };
   try {
     const admin = createServiceRoleClient();
-    let query = admin
+    const { data, error } = await admin
       .from("email_studio_template_versions")
       .select("*")
-      .eq("organization_id", input.organizationId)
+      .eq("organization_id", org.organizationId)
       .eq("template_key", input.templateKey)
       .eq("locale", input.locale)
-      .in("version_status", ["draft", "active"])
-      .order("version_status", { ascending: false }); // draft before active alphabetically? draft < active? 
-    // Prefer draft explicitly:
-    const { data, error } = await query;
+      .in("version_status", ["draft", "active"]);
     if (error) {
       if (isMissingRelation(error.message)) return { ok: false, reason: "core_unavailable", message: error.message };
       return { ok: false, reason: "core_unavailable", message: error.message };
     }
     const rows = (data ?? []) as DbRow[];
-    const filtered = rows.filter((r) =>
-      input.programId == null || input.programId === ""
-        ? r.program_id == null
-        : r.program_id === input.programId,
-    );
+    const filtered = rows.filter((r) => {
+      const programOk = assertEmailStudioProgramScope({
+        expectedProgramId: input.programId,
+        actualProgramId: r.program_id,
+      }).ok;
+      const tenantOk = assertEmailStudioTenantMatch({
+        expectedOrganizationId: org.organizationId,
+        actualOrganizationId: r.organization_id,
+      }).ok;
+      return programOk && tenantOk;
+    });
     const draft = filtered.find((r) => r.version_status === "draft");
     const active = filtered.find((r) => r.version_status === "active");
     const chosen = draft ?? active ?? null;
@@ -217,12 +231,14 @@ export async function listEmailStudioVersionHistory(input: {
   if (!EMAIL_STUDIO_PERSISTENCE_ACTIVATED) {
     return { ok: false, reason: "persistence_closed" };
   }
+  const org = assertEmailStudioOrganizationId(input.organizationId);
+  if (!org.ok) return { ok: false, reason: org.reason };
   try {
     const admin = createServiceRoleClient();
     const { data, error } = await admin
       .from("email_studio_template_versions")
       .select("*")
-      .eq("organization_id", input.organizationId)
+      .eq("organization_id", org.organizationId)
       .eq("template_key", input.templateKey)
       .eq("locale", input.locale)
       .order("updated_at", { ascending: false })
@@ -231,10 +247,16 @@ export async function listEmailStudioVersionHistory(input: {
       if (isMissingRelation(error.message)) return { ok: false, reason: "core_unavailable", message: error.message };
       return { ok: false, reason: "core_unavailable", message: error.message };
     }
-    const rows = ((data ?? []) as DbRow[]).filter((r) =>
-      input.programId == null || input.programId === ""
-        ? r.program_id == null
-        : r.program_id === input.programId,
+    const rows = ((data ?? []) as DbRow[]).filter(
+      (r) =>
+        assertEmailStudioTenantMatch({
+          expectedOrganizationId: org.organizationId,
+          actualOrganizationId: r.organization_id,
+        }).ok &&
+        assertEmailStudioProgramScope({
+          expectedProgramId: input.programId,
+          actualProgramId: r.program_id,
+        }).ok,
     );
     return { ok: true, value: rows.map(mapRow) };
   } catch (error) {
@@ -255,6 +277,15 @@ export async function saveEmailStudioDraft(input: {
 }): Promise<EmailStudioPersistenceResult<EmailStudioStoredVersion>> {
   const validated = validateDraftInput(input.draft);
   if (!validated.ok) return validated;
+  const org = assertEmailStudioOrganizationId(input.organizationId);
+  if (!org.ok) return { ok: false, reason: org.reason };
+  if (input.programId != null && input.programId !== "") {
+    const program = assertEmailStudioProgramScope({
+      expectedProgramId: input.programId,
+      actualProgramId: input.programId,
+    });
+    if (!program.ok) return { ok: false, reason: program.reason };
+  }
 
   try {
     const admin = createServiceRoleClient();
@@ -263,7 +294,7 @@ export async function saveEmailStudioDraft(input: {
     const { data: existingRows, error: existingError } = await admin
       .from("email_studio_template_versions")
       .select("*")
-      .eq("organization_id", input.organizationId)
+      .eq("organization_id", org.organizationId)
       .eq("template_key", input.draft.templateKey)
       .eq("locale", input.draft.locale)
       .eq("version_status", "draft");
@@ -314,7 +345,7 @@ export async function saveEmailStudioDraft(input: {
         : s,
     );
     const payload = {
-      organization_id: input.organizationId,
+      organization_id: org.organizationId,
       program_id: programId,
       template_key: identitySafe.templateKey,
       locale: identitySafe.locale,
@@ -374,6 +405,8 @@ export async function activateEmailStudioDraft(input: {
 }): Promise<EmailStudioPersistenceResult<EmailStudioStoredVersion>> {
   if (!EMAIL_STUDIO_PERSISTENCE_ACTIVATED) return { ok: false, reason: "persistence_closed" };
   if (!EMAIL_STUDIO_PUBLISH_ACTIVATED) return { ok: false, reason: "publish_closed" };
+  const org = assertEmailStudioOrganizationId(input.organizationId);
+  if (!org.ok) return { ok: false, reason: org.reason };
 
   try {
     const admin = createServiceRoleClient();
@@ -382,7 +415,7 @@ export async function activateEmailStudioDraft(input: {
     const { data: draftRows, error: draftError } = await admin
       .from("email_studio_template_versions")
       .select("*")
-      .eq("organization_id", input.organizationId)
+      .eq("organization_id", org.organizationId)
       .eq("template_key", input.templateKey)
       .eq("locale", input.locale)
       .eq("version_status", "draft");
@@ -404,14 +437,17 @@ export async function activateEmailStudioDraft(input: {
     const { data: activeRows, error: activeError } = await admin
       .from("email_studio_template_versions")
       .select("id, program_id")
-      .eq("organization_id", input.organizationId)
+      .eq("organization_id", org.organizationId)
       .eq("template_key", input.templateKey)
       .eq("locale", input.locale)
       .eq("version_status", "active");
     if (activeError) return { ok: false, reason: "core_unavailable", message: activeError.message };
 
     const actives = ((activeRows ?? []) as Array<{ id: string; program_id: string | null }>).filter((r) =>
-      programId == null ? r.program_id == null : r.program_id === programId,
+      assertEmailStudioProgramScope({
+        expectedProgramId: programId,
+        actualProgramId: r.program_id,
+      }).ok,
     );
     if (actives.length) {
       const { error: archiveError } = await admin
@@ -461,6 +497,8 @@ export async function restoreEmailStudioOriginal(input: {
   locale: string;
 }): Promise<EmailStudioPersistenceResult<{ archivedCount: number }>> {
   if (!EMAIL_STUDIO_PERSISTENCE_ACTIVATED) return { ok: false, reason: "persistence_closed" };
+  const org = assertEmailStudioOrganizationId(input.organizationId);
+  if (!org.ok) return { ok: false, reason: org.reason };
 
   try {
     const admin = createServiceRoleClient();
@@ -468,7 +506,7 @@ export async function restoreEmailStudioOriginal(input: {
     const { data: rows, error } = await admin
       .from("email_studio_template_versions")
       .select("id, program_id, version_status")
-      .eq("organization_id", input.organizationId)
+      .eq("organization_id", org.organizationId)
       .eq("template_key", input.templateKey)
       .eq("locale", input.locale)
       .in("version_status", ["draft", "active"]);
@@ -477,7 +515,12 @@ export async function restoreEmailStudioOriginal(input: {
       return { ok: false, reason: "core_unavailable", message: error.message };
     }
     const ids = ((rows ?? []) as Array<{ id: string; program_id: string | null }>)
-      .filter((r) => (programId == null ? r.program_id == null : r.program_id === programId))
+      .filter((r) =>
+        assertEmailStudioProgramScope({
+          expectedProgramId: programId,
+          actualProgramId: r.program_id,
+        }).ok,
+      )
       .map((r) => r.id);
     if (!ids.length) return { ok: true, value: { archivedCount: 0 } };
     const { error: archiveError } = await admin

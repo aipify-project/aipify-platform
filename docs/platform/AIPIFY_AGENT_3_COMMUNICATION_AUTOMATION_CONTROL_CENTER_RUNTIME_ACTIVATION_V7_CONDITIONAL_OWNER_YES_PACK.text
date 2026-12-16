@@ -1,0 +1,143 @@
+AIPIFY_AGENT_3_COMMUNICATION_AUTOMATION_CONTROL_CENTER_RUNTIME_ACTIVATION_V7
+CONDITIONAL OWNER APPROVAL PACKAGE — CORRECTED (RLS + AUTH + DATA-PRESERVING RECOVERY)
+Owner: Aipify Group AS | Agent 3 | 2026-12-16
+Supersedes prior V7 pack SQL hashes (770dde22… / f0ecb9ea… / fe7a3f40… / fcb17537…).
+DO NOT APPLY the previous Email Studio V1 table/RPC hashes.
+
+Repo: aipify-project/aipify-platform
+GitHub SQL seal commit: 5be862c701ce844eaf601365fc568852086e40e3
+Docs tip (this pack): branch agent/agent3-v7-conditional-yes-pack — verify after push
+GitHub links (candidates @ SQL seal):
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121500_email_studio_tenant_template_versions_rls_v1_1.sql
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121500_email_studio_tenant_template_versions_rls_v1_1.recovery.sql
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121600_email_studio_core_rpcs_auth_v1_1.sql
+  https://github.com/aipify-project/aipify-platform/blob/5be862c701ce844eaf601365fc568852086e40e3/supabase/migrations/candidates/20261216121600_email_studio_core_rpcs_auth_v1_1.recovery.sql
+Ordinary code merge does NOT grant any token below.
+CONDITIONAL: owner may approve stages sequentially; execute N+1 only after N postflight PASS.
+Stages 5–10 remain DISARMED until their exact operational scope is approved in a separate owner reply.
+No outbound transport, scheduling, privileged robots, or owner alerts in stages 1–4.
+Do not invent platform company / tenant. Do not resend SUP-F25839E3.
+No DNS / SMTP / Stripe / auth-provider / MFA changes.
+
+Environments:
+  Staging Core:    auedugihkduoaikfusqe
+  Production Core: qbcqoixhrvhnuwphefvw
+
+------------------------------------------------------------------------------
+SECURITY BOUNDARIES (STAGES 1–4)
+- ENABLE ROW LEVEL SECURITY on email_studio_template_versions; no direct authenticated/anon grants.
+- Least privilege: service_role SELECT/INSERT/UPDATE only (no DELETE/TRUNCATE). Soft-archive via version_status.
+- RPCs: security definer + org context (_presence_tenant_for_auth) + write role (owner/admin or platform admin)
+  + program scope assert; cross-tenant return denied.
+- APP/Platform TypeScript paths re-check organization UUID, tenant match, program match (negative tests).
+- published/active activation is NOT implied by draft persistence.
+- Recovery NEVER drops the table or deletes rows — retire/rename + revoke only.
+
+------------------------------------------------------------------------------
+SQL CANDIDATES (resealed 2026-12-16 — use THESE hashes only)
+
+STAGE table apply:
+  Path: supabase/migrations/candidates/20261216121500_email_studio_tenant_template_versions_rls_v1_1.sql
+  SHA256: 84d64d80af0b5858be10af0c7db5c4f4a5a59fe3e28df3eea1cb325f43323c85
+
+STAGE table recovery (data-preserving):
+  Path: supabase/migrations/candidates/20261216121500_email_studio_tenant_template_versions_rls_v1_1.recovery.sql
+  SHA256: d920e4932edcee5a5dc2dc16ac68c8d3d0ddfafbfcbf853d6c942f5b611e3aec
+
+STAGE RPC apply:
+  Path: supabase/migrations/candidates/20261216121600_email_studio_core_rpcs_auth_v1_1.sql
+  SHA256: 7a2d15d0b0c7f02a1fd192f6a8178624d6a40c163911fb5ea00021c3ff12f74c
+
+STAGE RPC recovery (functions only; rows untouched):
+  Path: supabase/migrations/candidates/20261216121600_email_studio_core_rpcs_auth_v1_1.recovery.sql
+  SHA256: 8ae4ef4e7e7f09116c6ac9efc5bde9e5cabf72fe98778d8670629492fefdcd79
+
+Re-hash before apply. If SHA256 ≠ listed → STOP.
+
+------------------------------------------------------------------------------
+SEQUENTIAL STAGES 1–4 (Staging then Production)
+
+STAGE 1 — Table + RLS (Staging)
+Token:
+YES EMAIL_STUDIO_TABLE_RLS_V1_1 STAGING 84d64d80af0b5858be10af0c7db5c4f4a5a59fe3e28df3eea1cb325f43323c85
+Env: auedugihkduoaikfusqe
+Preconditions: platform company (companies.is_platform=true) already exists — do not create.
+Impact: create-if-missing table; ENABLE RLS; revoke public/anon/authenticated; grant service_role select/insert/update only.
+Preflight: SHA256 match; no secrets in SQL.
+Postflight PASS:
+  - to_regclass('public.email_studio_template_versions') is not null
+  - relrowsecurity = true
+  - authenticated/anon have no table privileges
+  - service_role has select/insert/update only (no delete)
+Recovery: d920e4932edcee5a5dc2dc16ac68c8d3d0ddfafbfcbf853d6c942f5b611e3aec (retire/rename; keep rows)
+
+STAGE 2 — Auth RPCs (Staging)
+Token:
+YES EMAIL_STUDIO_CORE_RPCS_AUTH_V1_1 STAGING 7a2d15d0b0c7f02a1fd192f6a8178624d6a40c163911fb5ea00021c3ff12f74c
+Env: auedugihkduoaikfusqe
+Preconditions: STAGE 1 postflight PASS.
+Impact: get/list/save RPCs with org + write-role + program gates; published remains false; no send.
+Preflight: table+RLS present; SHA256 match.
+Postflight PASS:
+  - RPCs exist; unauthenticated / wrong-tenant / non-admin write denied
+  - program_id foreign to org denied when registry present; null program OK
+  - diagnose durableSavePossible=true (or blocker ≠ core_relation_missing)
+  - save → second session reload; published=false
+Recovery: 8ae4ef4e7e7f09116c6ac9efc5bde9e5cabf72fe98778d8670629492fefdcd79 (drop functions only)
+
+STAGE 3 — Table + RLS (Production)
+Token:
+YES EMAIL_STUDIO_TABLE_RLS_V1_1 PRODUCTION 84d64d80af0b5858be10af0c7db5c4f4a5a59fe3e28df3eea1cb325f43323c85
+Env: qbcqoixhrvhnuwphefvw
+Preconditions: STAGE 2 postflight PASS on Staging; platform company exists in Production.
+Impact / Preflight / Postflight / Recovery: same as STAGE 1 against Production.
+
+STAGE 4 — Auth RPCs (Production)
+Token:
+YES EMAIL_STUDIO_CORE_RPCS_AUTH_V1_1 PRODUCTION 7a2d15d0b0c7f02a1fd192f6a8178624d6a40c163911fb5ea00021c3ff12f74c
+Env: qbcqoixhrvhnuwphefvw
+Preconditions: STAGE 3 postflight PASS.
+Impact / Preflight / Postflight / Recovery: same as STAGE 2 against Production.
+After PASS: EMAIL_STUDIO_DURABLE_SAVE_VERIFIED may become true only with recorded cross-session evidence.
+
+------------------------------------------------------------------------------
+COPY-READY CONDITIONAL APPROVAL BLOCK (STAGES 1–4 ONLY)
+
+# Approve contiguous prefix as needed. Later stage invalid without earlier PASS unless owner waives in writing.
+
+YES EMAIL_STUDIO_TABLE_RLS_V1_1 STAGING 84d64d80af0b5858be10af0c7db5c4f4a5a59fe3e28df3eea1cb325f43323c85
+YES EMAIL_STUDIO_CORE_RPCS_AUTH_V1_1 STAGING 7a2d15d0b0c7f02a1fd192f6a8178624d6a40c163911fb5ea00021c3ff12f74c
+YES EMAIL_STUDIO_TABLE_RLS_V1_1 PRODUCTION 84d64d80af0b5858be10af0c7db5c4f4a5a59fe3e28df3eea1cb325f43323c85
+YES EMAIL_STUDIO_CORE_RPCS_AUTH_V1_1 PRODUCTION 7a2d15d0b0c7f02a1fd192f6a8178624d6a40c163911fb5ea00021c3ff12f74c
+
+Recovery tokens (if needed; not activation):
+YES EMAIL_STUDIO_TABLE_RLS_V1_1_RECOVERY <ENV> d920e4932edcee5a5dc2dc16ac68c8d3d0ddfafbfcbf853d6c942f5b611e3aec
+YES EMAIL_STUDIO_CORE_RPCS_AUTH_V1_1_RECOVERY <ENV> 8ae4ef4e7e7f09116c6ac9efc5bde9e5cabf72fe98778d8670629492fefdcd79
+
+------------------------------------------------------------------------------
+STAGES 5–10 — DISARMED (do not approve via this block)
+YES_ACTIVATE_OPERATIONAL_MONITORING_OWNER_ALERTS_V1
+YES_V5_A3_SHARED_PROVIDER_SEND_BOUNDED:<recipient>
+YES_V5_A3_EMAIL_STUDIO_TEST_SEND:<org>:<templateKey>:<locale>
+YES_V5_A3_NEWSLETTER_SCHEDULE_AUDIENCE_V1
+YES_V5_A3_MARKETING_CAMPAIGN_BOUNDED_SEND:<campaignId>:<recipient>
+YES_V5_A3_PRIVILEGED_ROBOT_CONTROLS_V1
+Require separate exact operational scope approval. Not part of stages 1–4.
+
+------------------------------------------------------------------------------
+NEGATIVE VERIFICATION (required with STAGE 2 / 4 postflight)
+- Empty / invalid organizationId → denied (TS + RPC)
+- Cross-tenant row / org mismatch → tenant_scope_denied
+- Non-null program outside org registry → program denied; null program allowed
+- staff / read_only write role → email_studio_write_role_required
+- anon/authenticated direct table SELECT → denied by RLS + grants
+- Direct table DELETE grant absent
+
+------------------------------------------------------------------------------
+GLOBAL ROLLBACK / RECOVERY
+1) Apply RPC recovery then table recovery (data preserved under *_retired_* name).
+2) Never DROP TABLE with live drafts; never delete audit/history rows.
+3) Keep send/schedule/robot/alert arms false.
+4) UI must not claim published/live templates from session_only drafts.
+
+END OF CORRECTED CONDITIONAL OWNER YES PACK (STAGES 1–4).
