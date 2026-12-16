@@ -1260,8 +1260,8 @@
           "explanation": "Kilka capabilities może pasować do tego pytania. Doprecyzuj członków, kolejkę moderacji, zgłoszenia lub inny obszar."
         },
         "intent_unresolved": {
-          "lead": "Nie udało mi się jeszcze powiązać tego pytania z zarejestrowaną capability.",
-          "explanation": "Spróbuj nazwać obszar, który chcesz sprawdzić — na przykład członków, kolejkę moderacji lub zgłoszenia."
+          "lead": "Potrzebuję trochę więcej kontekstu, żeby w tym pomóc.",
+          "explanation": "Napisz, co chcesz sprawdzić lub zmienić na tej stronie — wyszukam to w informacji, do której mam dostęp."
         }
       }
     },

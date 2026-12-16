@@ -1479,36 +1479,76 @@ export async function orchestrateCompanionSearch(
   const restrictedNote = t("customerApp.companionPlatformKnowledge.permissions.restrictedAction");
   const productConcept = isProductConceptQuery(query);
   const navigationQuery = isAppNavigationQuery(query);
+  const authorizedEvidence = options.authorizedEvidence ?? null;
+
+  const mergeAuthorizedEvidence = (result: PlatformSearchResult): PlatformSearchResult => {
+    const facts = authorizedEvidence?.facts?.filter((line) => line.trim()) ?? [];
+    if (!authorizedEvidence || facts.length === 0) return result;
+    const factsBlock = facts.slice(0, 24).join("\n");
+    const prior = result.answer.directAnswer?.trim() ?? "";
+    const weakPrior =
+      !prior ||
+      result.answer.source === "fallback" ||
+      result.answer.confidence === "low";
+    return {
+      ...result,
+      answer: {
+        ...result.answer,
+        // Core facts ground synthesis; when prior knowledge is weak, evidence leads.
+        directAnswer: weakPrior
+          ? prior
+            ? `${factsBlock}\n\n${prior}`
+            : factsBlock
+          : `${prior}\n\n${factsBlock}`,
+        sources: [
+          {
+            id: authorizedEvidence.sourceId,
+            label: authorizedEvidence.sourceLabel,
+            kind: "customer_context",
+          },
+          ...result.answer.sources,
+        ],
+        confidence:
+          result.answer.confidence === "low" && facts.length > 0
+            ? "moderate"
+            : result.answer.confidence,
+        source:
+          result.answer.source === "fallback" ? "customer_context" : result.answer.source,
+      },
+    };
+  };
+
   const finalize = (
     result: PlatformSearchResult,
-    options?: { liveAnswer?: boolean; skipMemoryEnrichment?: boolean },
+    finalizeOptions?: { liveAnswer?: boolean; skipMemoryEnrichment?: boolean },
   ) => {
+    const withEvidence = mergeAuthorizedEvidence(result);
     const enrichedAnswer =
-      options?.skipMemoryEnrichment
-        ? result.answer
+      finalizeOptions?.skipMemoryEnrichment
+        ? withEvidence.answer
         : enrichAnswerWithMemoryContext(
-            result.answer,
+            withEvidence.answer,
             query,
             resolvedTenantContext.memoryContext,
             t,
-            { liveAnswer: options?.liveAnswer },
+            { liveAnswer: finalizeOptions?.liveAnswer },
           );
 
     return finalizeCompanionSearchResult(
       applyCompanionModelSynthesis({
-        result: { ...result, answer: enrichedAnswer },
+        result: { ...withEvidence, answer: enrichedAnswer },
         query,
         tenantContext: resolvedTenantContext,
         locale: activeLocale,
         t,
-        skipSynthesis: options?.skipMemoryEnrichment,
-        liveAnswer: options?.liveAnswer,
+        skipSynthesis: finalizeOptions?.skipMemoryEnrichment,
+        liveAnswer: finalizeOptions?.liveAnswer,
       }),
       resolvedTenantContext.identityContext,
       {
         locale: activeLocale,
         userName: resolvedTenantContext.identityContext.preferred_name,
-        context: result.answer.source,
+        context: withEvidence.answer.source,
       },
     );
   };

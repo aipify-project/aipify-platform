@@ -35,27 +35,11 @@ import {
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
 import {
-  buildSellerAddressGuidanceAnswer,
-  isSellerAddressChangeQuery,
-} from "./seller-workspace-guidance";
-import {
   resolveKompisNavigationActions,
   workspaceToNavigationSurface,
   type KompisResolvedNavigationAction,
 } from "@/lib/kompis-navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import {
-  buildAppDesignPackActivationAnswer,
-  buildAppEntitlementProductsAnswer,
-  isAppDesignPackActivationQuery,
-  isAppEntitlementProductsQuery,
-} from "./app-entitlement-products";
-import {
-  buildAppCommercialDiscoveryAnswer,
-  buildAppSellerVsSalesPartnerAnswer,
-  isAppCommercialDiscoveryQuery,
-  isAppSellerEligibilityQuery,
-} from "./app-commercial-intelligence";
 import { containsUnresolvedTemplatePlaceholders } from "./answer-sanitize";
 import {
   buildPublicCommercialProductAnswer,
@@ -65,14 +49,24 @@ import {
   isPublicKompisWebPricingQuery,
   isPublicSellerProgramQuery,
 } from "./public-catalog-answers";
-import { buildSellerWorkspaceGuidanceAnswer } from "./seller-workspace-guidance";
+import {
+  isSellerAddressChangeQuery,
+  isSellerOperationsQuery,
+} from "./seller-workspace-guidance";
 import {
   buildPublicSellerFollowUpAnswer,
-  isContextualFollowUpQuery,
   parseBoundedConversationHistory,
   resolveConversationIntent,
   type KompisConversationTurn,
 } from "./conversation-context";
+import {
+  loadAuthorizedCatalogEvidence,
+  shouldRetrieveCatalogEvidence,
+  type AuthorizedCatalogEvidence,
+} from "./authorized-catalog-evidence";
+import type { PlatformAuthorizedEvidence } from "@/lib/companion-platform-knowledge/types";
+import { reasonAuthenticatedKompisAsk } from "./grounded-ask-reasoner";
+import { resolvePlatformKompisPageTitle } from "./labels";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -293,6 +287,11 @@ export async function askPlatformKompis(
     directMatch: null,
   });
 
+  // Preferred navigation actions collected from detectors — never final answers.
+  let preferredActionKeys: string[] | undefined;
+
+  // Platform Admin: detect navigation intents as retrieval hints only — never return canned copy.
+  let platformGuidanceEvidence: PlatformAuthorizedEvidence | null = null;
   if (platformAdminSurface) {
     let guidanceIntent = detectPlatformAdminGuidanceIntent(message);
     if (!guidanceIntent && conversationIntent.kind === "platform_agreements") {
@@ -318,500 +317,146 @@ export async function askPlatformKompis(
                 }
               : undefined,
       });
-      const actions = resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: guidance.actionKeys,
-        preferActionKeysOnly: true,
-      });
-      return {
-        ok: true,
-        answer: sanitizeKompisAnswerText(guidance.answer),
-        sources: withoutDuplicateSourceHrefs(guidance.sources, actions),
-        actions,
-        pageContext: toSafePageContextPayload(pageContext),
-        modelRoute,
-        confidence: "high",
-        usedTool: false,
-        faqEvidenceCount: 0,
-        videoRecommendations: attachKompisKnowledgeVideosToAsk({
-          scope: input.scope,
-          videos: input.knowledgeVideos ?? [],
-          allowedProductRefs: input.allowedProductRefs,
-          allowedPanelRefs: input.allowedPanelRefs,
+      preferredActionKeys = guidance.actionKeys;
+      platformGuidanceEvidence = {
+        sourceId: "platform-admin-authorized-routes",
+        sourceLabel: input.t("platform.platformKompis.assistant.sources"),
+        facts: guidance.sources.map((source) => {
+          const href = typeof source.href === "string" ? source.href : source.id;
+          return `authorized_platform_route: ${source.label}; href=${href}`;
         }),
       };
     }
   }
 
-  // Public aipify.ai — never answer from APP tenant subscription corpus.
+  // Public aipify.ai marketing shell — catalog contracts become retrieval evidence only.
+  // Frozen Website Kompis visitor chain is a separate path and is not modified here.
+  let publicCatalogEvidence: PlatformAuthorizedEvidence | null = null;
   if (input.scope.workspace === "public") {
     const wantPricing =
       isPublicKompisWebPricingQuery(message) || conversationIntent.kind === "public_pricing";
     const wantSeller =
       isPublicSellerProgramQuery(message) || conversationIntent.kind === "public_seller";
-
     if (wantPricing) {
       const pricing = buildPublicKompisWebPricingAnswer(answerLocale);
       if (pricing) {
-        const actions = resolveAskActions({
-          message,
-          scope: input.scope,
-          t: input.t,
-          actionKeys: pricing.actionKeys,
-          preferActionKeysOnly: true,
-        });
-        return {
-          ok: true,
-          answer: sanitizeKompisAnswerText(pricing.answer),
-          sources: [
-            {
-              id: pricing.sourceId,
-              label: sanitizeKompisSourceLabel(
-                pricing.sourceLabel,
-                input.t("platform.platformKompis.assistant.sources"),
-              ),
-              kind: "catalog",
-            },
-          ],
-          actions,
-          pageContext: toSafePageContextPayload(pageContext),
-          modelRoute,
-          confidence: pricing.confidence,
-          usedTool: false,
-          faqEvidenceCount: 0,
-          videoRecommendations: attachKompisKnowledgeVideosToAsk({
-            scope: input.scope,
-            videos: input.knowledgeVideos ?? [],
-            allowedProductRefs: input.allowedProductRefs,
-            allowedPanelRefs: input.allowedPanelRefs,
-          }),
+        publicCatalogEvidence = {
+          sourceId: pricing.sourceId,
+          sourceLabel: pricing.sourceLabel,
+          facts: pricing.answer
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .slice(0, 20)
+            .map((line) => `public_catalog: ${line}`),
         };
+        preferredActionKeys = pricing.actionKeys;
       }
-    }
-
-    if (isPublicCommercialProductQuery(message)) {
+    } else if (isPublicCommercialProductQuery(message)) {
       const commercial = buildPublicCommercialProductAnswer(message, answerLocale);
       if (commercial) {
-        const actions = resolveAskActions({
-          message,
-          scope: input.scope,
-          t: input.t,
-          actionKeys: commercial.actionKeys,
-          preferActionKeysOnly: true,
-        });
-        return {
-          ok: true,
-          answer: sanitizeKompisAnswerText(commercial.answer),
-          sources: [
-            {
-              id: commercial.sourceId,
-              label: sanitizeKompisSourceLabel(
-                commercial.sourceLabel,
-                input.t("platform.platformKompis.assistant.sources"),
-              ),
-              kind: "catalog",
-            },
-          ],
-          actions,
-          pageContext: toSafePageContextPayload(pageContext),
-          modelRoute,
-          confidence: commercial.confidence,
-          usedTool: false,
-          faqEvidenceCount: 0,
-          videoRecommendations: attachKompisKnowledgeVideosToAsk({
-            scope: input.scope,
-            videos: input.knowledgeVideos ?? [],
-            allowedProductRefs: input.allowedProductRefs,
-            allowedPanelRefs: input.allowedPanelRefs,
-          }),
+        publicCatalogEvidence = {
+          sourceId: commercial.sourceId,
+          sourceLabel: commercial.sourceLabel,
+          facts: commercial.answer
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .slice(0, 20)
+            .map((line) => `public_catalog: ${line}`),
         };
+        preferredActionKeys = commercial.actionKeys;
       }
-    }
-    if (wantSeller) {
+    } else if (wantSeller) {
       const sellerDirect = isPublicSellerProgramQuery(message);
+      const followUp = buildPublicSellerFollowUpAnswer(answerLocale);
       const seller = sellerDirect
         ? buildPublicSellerProgramAnswer(answerLocale)
-        : (() => {
-            const followUp = buildPublicSellerFollowUpAnswer(answerLocale);
-            return {
-              ok: true as const,
-              answer: followUp.answer,
-              confidence: "moderate" as const,
-              sourceId: "aipify-seller-public",
-              sourceLabel: "Aipify Seller",
-              actionKeys: followUp.actionKeys,
-            };
-          })();
-      const actions = resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: seller.actionKeys,
-        preferActionKeysOnly: true,
-      });
-      return {
-        ok: true,
-        answer: sanitizeKompisAnswerText(seller.answer),
-        sources: [
-          {
-            id: seller.sourceId,
-            label: sanitizeKompisSourceLabel(
-              seller.sourceLabel,
-              input.t("platform.platformKompis.assistant.sources"),
-            ),
-            kind: "catalog",
-          },
-        ],
-        actions,
-        pageContext: toSafePageContextPayload(pageContext),
-        modelRoute,
-        confidence: seller.confidence,
-        usedTool: false,
-        faqEvidenceCount: 0,
-        videoRecommendations: attachKompisKnowledgeVideosToAsk({
-          scope: input.scope,
-          videos: input.knowledgeVideos ?? [],
-          allowedProductRefs: input.allowedProductRefs,
-          allowedPanelRefs: input.allowedPanelRefs,
-        }),
+        : {
+            ok: true as const,
+            answer: followUp.answer,
+            confidence: "moderate" as const,
+            sourceId: "aipify-seller-public",
+            sourceLabel: "Aipify Seller",
+            actionKeys: followUp.actionKeys,
+          };
+      publicCatalogEvidence = {
+        sourceId: seller.sourceId,
+        sourceLabel: seller.sourceLabel,
+        facts: seller.answer
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .slice(0, 20)
+          .map((line) => `public_seller: ${line}`),
       };
+      preferredActionKeys = seller.actionKeys;
     }
   }
 
-  // Seller profile address — APP Selgerpanel + Growth/Merchant seller shells.
-  if (
-    isSellerAddressChangeQuery(message) &&
-    (input.scope.workspace === "app" ||
-      input.scope.workspace === "growth_partner" ||
-      input.scope.workspace === "merchant_sales_partner")
-  ) {
-    const address = buildSellerAddressGuidanceAnswer(answerLocale);
-    return {
-      ok: true,
-      answer: sanitizeKompisAnswerText(address.answer),
-      sources: [
-        {
-          id: address.sourceId,
-          label: sanitizeKompisSourceLabel(
-            address.sourceLabel,
-            input.t("platform.platformKompis.assistant.sources"),
-          ),
-          kind: "catalog",
-        },
-      ],
-      actions: resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: address.actionKeys,
-        preferActionKeysOnly: true,
-      }),
-      pageContext: toSafePageContextPayload(pageContext),
-      modelRoute,
-      confidence: address.confidence,
-      usedTool: false,
-      faqEvidenceCount: 0,
-      videoRecommendations: attachKompisKnowledgeVideosToAsk({
-        scope: input.scope,
-        videos: input.knowledgeVideos ?? [],
-        allowedProductRefs: input.allowedProductRefs,
-        allowedPanelRefs: input.allowedPanelRefs,
-      }),
-    };
-  }
+  // Seller / APP commercial detectors may optimize catalog retrieval — never return canned answers.
+  let catalogEvidence: AuthorizedCatalogEvidence | null = null;
+  let sellerRouteEvidence: PlatformAuthorizedEvidence | null = null;
 
-  if (
+  const sellerShell =
+    input.scope.workspace === "app" ||
     input.scope.workspace === "growth_partner" ||
-    input.scope.workspace === "merchant_sales_partner"
-  ) {
-    const sellerGuidance = buildSellerWorkspaceGuidanceAnswer({
-      workspace: input.scope.workspace,
-      locale: answerLocale,
-      message,
-    });
-    if (sellerGuidance) {
-      return {
-        ok: true,
-        answer: sanitizeKompisAnswerText(sellerGuidance.answer),
-        sources: [
-          {
-            id: sellerGuidance.sourceId,
-            label: sanitizeKompisSourceLabel(
-              sellerGuidance.sourceLabel,
-              input.t("platform.platformKompis.assistant.sources"),
-            ),
-            kind: "catalog",
-          },
-        ],
-        actions: resolveAskActions({
-          message,
-          scope: input.scope,
-          t: input.t,
-          actionKeys: sellerGuidance.actionKeys,
-        }),
-        pageContext: toSafePageContextPayload(pageContext),
-        modelRoute,
-        confidence: sellerGuidance.confidence,
-        usedTool: false,
-        faqEvidenceCount: 0,
-        videoRecommendations: attachKompisKnowledgeVideosToAsk({
-          scope: input.scope,
-          videos: input.knowledgeVideos ?? [],
-          allowedProductRefs: input.allowedProductRefs,
-          allowedPanelRefs: input.allowedPanelRefs,
-        }),
-      };
-    }
-  }
+    input.scope.workspace === "merchant_sales_partner";
 
-  if (
-    input.scope.workspace === "app" &&
-    (isAppDesignPackActivationQuery(message) || conversationIntent.kind === "app_design_pack")
-  ) {
-    const designPack = buildAppDesignPackActivationAnswer({ t: input.t });
-    return {
-      ok: true,
-      answer: sanitizeKompisAnswerText(designPack.answer),
-      sources: [
-        {
-          id: "app-design-pack-activation",
-          label: input.t("platform.platformKompis.assistant.appProductsSourceLabel"),
-          kind: "entitlement",
-          href: undefined,
-        },
+  if (sellerShell && isSellerAddressChangeQuery(message)) {
+    sellerRouteEvidence = {
+      sourceId: "seller-profile-address",
+      sourceLabel: "Profile",
+      facts: [
+        "authorized_route: My profile / personal address",
+        "href=/app/profile",
+        "note=address may lock after complete save; request correction to unlock",
+        "note=payout details are under the Payout tab on the same profile page",
       ],
-      actions: resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: designPack.actionKeys,
-        preferActionKeysOnly: true,
-      }),
-      pageContext: toSafePageContextPayload(pageContext),
-      modelRoute,
-      confidence: designPack.confidence,
-      usedTool: false,
-      faqEvidenceCount: 0,
-      videoRecommendations: attachKompisKnowledgeVideosToAsk({
-        scope: input.scope,
-        videos: input.knowledgeVideos ?? [],
-        allowedProductRefs: input.allowedProductRefs,
-        allowedPanelRefs: input.allowedPanelRefs,
-      }),
     };
-  }
-
-  // APP seller eligibility — catalog-backed (Agent 1 Product Store), not a canned FAQ.
-  if (
-    input.scope.workspace === "app" &&
-    (isAppSellerEligibilityQuery(message) || conversationIntent.kind === "app_seller")
+    preferredActionKeys = ["sellerProfile"];
+  } else if (
+    (input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner") &&
+    isSellerOperationsQuery(message)
   ) {
-    if (!input.supabase) {
-      return {
-        ok: false,
-        answer: "",
-        sources: [],
-        actions: [],
-        pageContext: toSafePageContextPayload(pageContext),
-        modelRoute,
-        confidence: null,
-        usedTool: false,
-        errorCode: "search_failed",
-      };
-    }
-    const seller = await buildAppSellerVsSalesPartnerAnswer({
-      t: input.t,
-      locale: answerLocale,
-      supabase: input.supabase,
-    });
-    return {
-      ok: true,
-      answer: sanitizeKompisAnswerText(seller.answer),
-      sources: [
-        {
-          id: "app-seller-vs-sales-partner",
-          label: input.t("platform.platformKompis.assistant.appCommercialSourceLabel"),
-          kind: "catalog",
-        },
+    sellerRouteEvidence = {
+      sourceId:
+        input.scope.workspace === "growth_partner"
+          ? "aipify-own-seller-guidance"
+          : "merchant-sales-partner-guidance",
+      sourceLabel:
+        input.scope.workspace === "growth_partner" ? "Aipify Seller" : "Sales Partner",
+      facts: [
+        input.scope.workspace === "growth_partner"
+          ? "scope=aipify_own_seller_portal"
+          : "scope=tenant_merchant_sales_partner_portal",
+        "rule=commission amounts require Core ledger evidence — never invent balances",
+        "rule=exam answer keys are never shared",
+        "authorized_surfaces=products,sales_links,commission,settlement",
       ],
-      actions: resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: seller.actionKeys,
-        preferActionKeysOnly: true,
-      }),
-      pageContext: toSafePageContextPayload(pageContext),
-      modelRoute,
-      confidence: seller.confidence,
-      usedTool: true,
-      faqEvidenceCount: 0,
-      productCards: seller.productCards,
-      videoRecommendations: attachKompisKnowledgeVideosToAsk({
-        scope: input.scope,
-        videos: input.knowledgeVideos ?? [],
-        allowedProductRefs: input.allowedProductRefs,
-        allowedPanelRefs: input.allowedPanelRefs,
-      }),
-    };
-  }
-
-  // APP module/product order discovery — same Product Store catalog as /app/explore.
-  if (
-    input.scope.workspace === "app" &&
-    (isAppCommercialDiscoveryQuery(message) || conversationIntent.kind === "app_commercial")
-  ) {
-    if (!input.supabase) {
-      return {
-        ok: false,
-        answer: "",
-        sources: [],
-        actions: [],
-        pageContext: toSafePageContextPayload(pageContext),
-        modelRoute,
-        confidence: null,
-        usedTool: false,
-        errorCode: "search_failed",
-      };
-    }
-    const discovery = await buildAppCommercialDiscoveryAnswer({
-      t: input.t,
-      locale: answerLocale,
-      supabase: input.supabase,
-    });
-    return {
-      ok: true,
-      answer: sanitizeKompisAnswerText(discovery.answer),
-      sources: [
-        {
-          id: "app-commercial-catalog",
-          label: input.t("platform.platformKompis.assistant.appCommercialSourceLabel"),
-          kind: "catalog",
-        },
-      ],
-      actions: resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: discovery.actionKeys,
-        preferActionKeysOnly: true,
-      }),
-      pageContext: toSafePageContextPayload(pageContext),
-      modelRoute,
-      confidence: discovery.confidence,
-      usedTool: true,
-      faqEvidenceCount: 0,
-      productCards: discovery.productCards,
-      videoRecommendations: attachKompisKnowledgeVideosToAsk({
-        scope: input.scope,
-        videos: input.knowledgeVideos ?? [],
-        allowedProductRefs: input.allowedProductRefs,
-        allowedPanelRefs: input.allowedPanelRefs,
-      }),
     };
   }
 
   if (
     input.scope.workspace === "app" &&
-    (isAppEntitlementProductsQuery(message) || conversationIntent.kind === "app_products")
+    input.supabase &&
+    (shouldRetrieveCatalogEvidence(message) ||
+      conversationIntent.kind === "app_commercial" ||
+      conversationIntent.kind === "app_products" ||
+      conversationIntent.kind === "app_seller" ||
+      conversationIntent.kind === "app_design_pack")
   ) {
-    if (!input.supabase) {
-      return {
-        ok: false,
-        answer: "",
-        sources: [],
-        actions: [],
-        pageContext: toSafePageContextPayload(pageContext),
-        modelRoute,
-        confidence: null,
-        usedTool: false,
-        errorCode: "search_failed",
-      };
-    }
-    let entitlement: Awaited<ReturnType<typeof buildAppEntitlementProductsAnswer>>;
     try {
-      entitlement = await buildAppEntitlementProductsAnswer({
+      catalogEvidence = await loadAuthorizedCatalogEvidence({
         supabase: input.supabase,
         t: input.t,
         locale: answerLocale,
       });
+      preferredActionKeys = catalogEvidence.actionKeys;
     } catch {
-      entitlement = { ok: false, errorCode: "entitlement_unavailable" };
+      catalogEvidence = null;
     }
-    if (entitlement.ok) {
-      return {
-        ok: true,
-        answer: sanitizeKompisAnswerText(entitlement.answer),
-        sources: [
-          {
-            id: "customer-license-center",
-            label: input.t("platform.platformKompis.assistant.appProductsSourceLabel"),
-            kind: "entitlement",
-          },
-        ],
-        actions: resolveAskActions({
-          message,
-          scope: input.scope,
-          t: input.t,
-          actionKeys: entitlement.actionKeys,
-          preferActionKeysOnly: true,
-        }),
-        pageContext: toSafePageContextPayload(pageContext),
-        modelRoute,
-        confidence: entitlement.confidence,
-        usedTool: true,
-        faqEvidenceCount: 0,
-        productCards: entitlement.productCards,
-        videoRecommendations: attachKompisKnowledgeVideosToAsk({
-          scope: input.scope,
-          videos: input.knowledgeVideos ?? [],
-          allowedProductRefs: input.allowedProductRefs,
-          allowedPanelRefs: input.allowedPanelRefs,
-        }),
-      };
-    }
-    return {
-      ok: true,
-      answer: sanitizeKompisAnswerText(
-        input.t("platform.platformKompis.assistant.appProductsUnavailable"),
-      ),
-      sources: [],
-      actions: resolveAskActions({
-        message,
-        scope: input.scope,
-        t: input.t,
-        actionKeys: ["subscription"],
-        preferActionKeysOnly: true,
-      }),
-      pageContext: toSafePageContextPayload(pageContext),
-      modelRoute,
-      confidence: "medium",
-      usedTool: false,
-      faqEvidenceCount: 0,
-    };
-  }
-
-  // Vague follow-ups without a resolvable prior topic must not hang on Core search.
-  if (
-    (input.scope.workspace === "public" ||
-      input.scope.workspace === "app" ||
-      platformAdminSurface) &&
-    isContextualFollowUpQuery(message) &&
-    conversationIntent.kind === "none"
-  ) {
-    return {
-      ok: true,
-      answer: sanitizeKompisAnswerText(input.t("platform.platformKompis.assistant.unknown")),
-      sources: [],
-      actions: [],
-      pageContext: toSafePageContextPayload(pageContext),
-      modelRoute,
-      confidence: "low",
-      usedTool: false,
-      faqEvidenceCount: 0,
-    };
   }
 
   const customerApp = input.customerAppDict ?? {};
@@ -843,6 +488,33 @@ export async function askPlatformKompis(
     }
   }
 
+  const mergedEvidenceFacts: string[] = [
+    ...(platformGuidanceEvidence?.facts ?? []),
+    ...(sellerRouteEvidence?.facts ?? []),
+    ...(catalogEvidence?.facts ?? []),
+    ...(publicCatalogEvidence?.facts ?? []),
+    `page_path: ${input.pathname}`,
+    `trusted_server_time_utc: ${new Date().toISOString()}`,
+  ];
+  const authorizedEvidence: PlatformAuthorizedEvidence | null =
+    mergedEvidenceFacts.length > 0
+      ? {
+          sourceId:
+            catalogEvidence?.sourceId ??
+            sellerRouteEvidence?.sourceId ??
+            platformGuidanceEvidence?.sourceId ??
+            publicCatalogEvidence?.sourceId ??
+            "kompis-runtime-context",
+          sourceLabel:
+            catalogEvidence?.sourceLabel ??
+            sellerRouteEvidence?.sourceLabel ??
+            platformGuidanceEvidence?.sourceLabel ??
+            publicCatalogEvidence?.sourceLabel ??
+            input.t("platform.platformKompis.assistant.sources"),
+          facts: mergedEvidenceFacts,
+        }
+      : null;
+
   const searchOptions: PlatformSearchOptions = {
     t: input.t,
     locale: answerLocale,
@@ -851,9 +523,11 @@ export async function askPlatformKompis(
       userRole: input.userRole,
     },
     getSearchTermsArray: (key) => getSearchTermsArray(customerApp, key),
-    supabase: customerAskWorkspace ? input.supabase : undefined,
+    // Platform Admin / Support also need Core supabase for KC and foundation retrieval.
+    supabase: input.supabase,
     tenantContext,
     companionSurface: false,
+    authorizedEvidence,
   };
 
   let faqEvidence: FaqEvidenceItem[] = [];
@@ -906,49 +580,6 @@ export async function askPlatformKompis(
       answer = input.t("platform.platformKompis.assistant.unknown");
     }
 
-    // Platform operators must never receive generic APP-portal guidance.
-    if (platformAdminSurface && looksLikeAppPortalGuidance(answer)) {
-      const navActions = resolveAskActions({ message, scope: input.scope, t: input.t });
-      if (navActions.length > 0) {
-        const primary = navActions[0]!;
-        answer = sanitizeKompisAnswerText(
-          answerLocale === "no"
-            ? `Åpne ${primary.label} i Plattformadmin for denne oppgaven.`
-            : answerLocale === "sv"
-              ? `Öppna ${primary.label} i Plattformsadmin för den här uppgiften.`
-              : `Open ${primary.label} in Platform Admin for this task.`,
-        );
-        return {
-          ok: true,
-          answer,
-          sources: withoutDuplicateSourceHrefs(
-            [
-              {
-                id: primary.href,
-                label: primary.label,
-                kind: "platform_route",
-                href: primary.href,
-              },
-            ],
-            navActions,
-          ),
-          actions: navActions,
-          pageContext: toSafePageContextPayload(pageContext),
-          modelRoute,
-          confidence: "moderate",
-          usedTool: false,
-          faqEvidenceCount: faqEvidence.length,
-          videoRecommendations: attachKompisKnowledgeVideosToAsk({
-            scope: input.scope,
-            videos: input.knowledgeVideos ?? [],
-            allowedProductRefs: input.allowedProductRefs,
-            allowedPanelRefs: input.allowedPanelRefs,
-          }),
-        };
-      }
-      answer = input.t("platform.platformKompis.assistant.unknown");
-    }
-
     const faqSources: PlatformKompisAskSource[] = faqEvidence.map((item) => ({
       id: item.id,
       label: sanitizeKompisSourceLabel(item.title, sourceFallback),
@@ -972,14 +603,73 @@ export async function askPlatformKompis(
       allowedPanelRefs: input.allowedPanelRefs,
     });
 
-    const actions = resolveAskActions({
+    const retrievalActionKeys = (answerBody.actions ?? [])
+      .map((action) => action.routeKey)
+      .filter((key): key is string => Boolean(key));
+    let actions = resolveAskActions({
       message,
       scope: input.scope,
       t: input.t,
-      actionKeys: (answerBody.actions ?? [])
-        .map((action) => action.routeKey)
-        .filter((key): key is string => Boolean(key)),
+      actionKeys:
+        preferredActionKeys && preferredActionKeys.length > 0
+          ? preferredActionKeys
+          : retrievalActionKeys,
+      preferActionKeysOnly: Boolean(preferredActionKeys?.length),
     });
+
+    // Authenticated workspaces: invoke Core grounded model after retrieval.
+    // Public Website Kompis visitor chain stays frozen and is not this path.
+    if (input.scope.workspace !== "public") {
+      const pageLabel = resolvePlatformKompisPageTitle(
+        pageContext.pageId,
+        {
+          pageTitleKnowledgeCenter: input.t("platform.nav.knowledgeCenter"),
+          pageTitlePublic: input.t("platform.platformKompis.assistant.pageTitlePublic"),
+        },
+        pageContext.titleKey,
+      );
+      const reasoned = await reasonAuthenticatedKompisAsk({
+        message,
+        answerLocale,
+        workspace: input.scope.workspace,
+        pathname: input.pathname,
+        pageLabel,
+        retrievalAnswer: answer || unknown,
+        evidenceFacts: mergedEvidenceFacts,
+        conversationHistory,
+        supabase: input.supabase,
+        organizationId: input.scope.organizationId,
+      });
+      if (reasoned.ok) {
+        answer = sanitizeKompisAnswerText(
+          platformAdminSurface
+            ? adaptPlatformAdminAnswerTerminology(reasoned.text, answerLocale)
+            : reasoned.text,
+        );
+      }
+    }
+
+    // After model reasoning: strip APP-portal copy that leaked into Platform Admin.
+    if (platformAdminSurface && looksLikeAppPortalGuidance(answer)) {
+      actions = resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: preferredActionKeys,
+      });
+      if (actions.length > 0) {
+        const primary = actions[0]!;
+        answer = sanitizeKompisAnswerText(
+          answerLocale === "no"
+            ? `Åpne ${primary.label} i Plattformadmin for denne oppgaven.`
+            : answerLocale === "sv"
+              ? `Öppna ${primary.label} i Plattformsadmin för den här uppgiften.`
+              : `Open ${primary.label} in Platform Admin for this task.`,
+        );
+      } else {
+        answer = input.t("platform.platformKompis.assistant.unknown");
+      }
+    }
 
     return {
       ok: true,
@@ -989,9 +679,10 @@ export async function askPlatformKompis(
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: answerBody.confidence ?? (faqEvidence.length > 0 ? "high" : null),
-      usedTool: Boolean(answerBody.liveIntegrationToolUsed),
+      usedTool: Boolean(answerBody.liveIntegrationToolUsed) || Boolean(catalogEvidence),
       faqEvidenceCount: faqEvidence.length,
       videoRecommendations,
+      productCards: catalogEvidence?.productCards,
     };
   } catch {
     if (faqEvidence.length > 0) {

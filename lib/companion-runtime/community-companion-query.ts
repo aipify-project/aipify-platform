@@ -99,7 +99,13 @@ export function resolveCommunityCompanionQuery(
     preferredProviderKeys: preferredCommunityProviderKeys(tenantContext.communityContext),
   });
 
+  // Ambiguous community intent: do not trap general Platform/APP questions in
+  // community clarification copy. Only clarify when the tenant actually has
+  // community manifests in scope; otherwise continue general intelligence.
   if (resolved.outcome === "intent_ambiguous") {
+    if (tenantManifests.length === 0) {
+      return null;
+    }
     const clarification = buildSemanticOutcomeAnswer(resolved, t);
     if (clarification) {
       return { answer: clarification };
@@ -142,10 +148,18 @@ export function resolveCommunityCompanionQuery(
 
   const match = matchCommunityProviderQuery(query, tenantContext, activeLocale, conversation);
   if (!match) {
-    if (resolved.outcome === "intent_unresolved") {
-      const unresolved = buildSemanticOutcomeAnswer(resolved, t);
-      if (unresolved) return { answer: unresolved };
+    // Semantic routing is retrieval optimization only — never a mandatory gate.
+    // Unresolved / ambiguous / missing provider must fall through to general
+    // Core retrieval + model reasoning (orchestrator continues when null).
+    if (
+      resolved.outcome === "intent_unresolved" ||
+      resolved.outcome === "intent_ambiguous" ||
+      resolved.outcome === "intent_resolved_provider_missing" ||
+      !resolved.capability_key
+    ) {
+      return null;
     }
+    // Concrete community capability resolved but not groundable for this tenant.
     return {
       answer: buildCommunityProviderUnavailableAnswer(t, tenantContext.communityContext),
     };

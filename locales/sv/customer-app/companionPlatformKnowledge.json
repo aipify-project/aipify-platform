@@ -1261,8 +1261,8 @@
           "explanation": "Flera capabilities kan matcha denna fråga. Precisera medlemmar, modereringskö, rapporter eller ett annat område."
         },
         "intent_unresolved": {
-          "lead": "Jag kunde inte koppla denna fråga till en registrerad capability ännu.",
-          "explanation": "Försök namnge området du vill kontrollera — till exempel medlemmar, modereringskö eller rapporter."
+          "lead": "Jag behöver lite mer sammanhang för att hjälpa dig med det.",
+          "explanation": "Berätta vad du vill kontrollera eller ändra på den här sidan, så hämtar jag det från informationen jag får använda."
         }
       }
     },
