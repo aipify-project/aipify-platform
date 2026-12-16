@@ -486,6 +486,21 @@ export function looksLikeAppPortalGuidance(answer: string): boolean {
   );
 }
 
+/** Detect Platform Admin operator copy that must not answer customer APP questions. */
+export function looksLikePlatformAdminGuidance(answer: string): boolean {
+  const text = answer.trim();
+  if (!text) return false;
+  return (
+    /\/platform\/(sellers|subscriptions|governance|customers|installations|impact|updates)\b/i.test(
+      text,
+    ) ||
+    /\bPlatform Admin\b|\bPlattformadmin\b|\bPlattformsadmin\b|\bPlatformadmin\b/i.test(text) ||
+    /\bSelgere\s*→\s*Provisjonssatser\b|\bSellers\s*→\s*Commission rates\b/i.test(text) ||
+    /\bControl and governance\b|\bKontroll og styring\b|\bKundeavtaler\b/i.test(text) ||
+    /\boperator role access\b|\boperatorroller\b/i.test(text)
+  );
+}
+
 /**
  * Rewrite obsolete APP Companion / Intelligence menu language for Platform answers only.
  * Does not mutate shared customerApp corpora.

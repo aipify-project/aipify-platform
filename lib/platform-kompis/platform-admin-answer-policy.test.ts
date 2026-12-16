@@ -7,6 +7,7 @@ import {
   detectPlatformAdminMessageLocale,
   isPlatformAdminKompisWorkspace,
   looksLikeAppPortalGuidance,
+  looksLikePlatformAdminGuidance,
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
 
@@ -94,6 +95,19 @@ test("APP portal guidance detector catches generic customer-shell answers", () =
     looksLikeAppPortalGuidance(
       "Provisjonssatser konfigureres under Selgere → Provisjonssatser.",
     ),
+    false,
+  );
+});
+
+test("Platform Admin guidance detector catches operator routes in APP answers", () => {
+  assert.equal(
+    looksLikePlatformAdminGuidance(
+      "Seller commission rates are under /platform/sellers/commission-rates.",
+    ),
+    true,
+  );
+  assert.equal(
+    looksLikePlatformAdminGuidance("Open Billing in your Aipify APP under Settings."),
     false,
   );
 });

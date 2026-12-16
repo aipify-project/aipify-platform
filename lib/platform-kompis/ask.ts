@@ -32,6 +32,7 @@ import {
   detectPlatformAdminGuidanceIntent,
   isPlatformAdminKompisWorkspace,
   looksLikeAppPortalGuidance,
+  looksLikePlatformAdminGuidance,
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
 import {
@@ -838,6 +839,34 @@ export async function askPlatformKompis(
         );
       } else {
         answer = input.t("platform.platformKompis.assistant.unknown");
+      }
+    }
+
+    // APP customer shell: strip Platform Admin operator copy that leaked across roles.
+    if (input.scope.workspace === "app" && looksLikePlatformAdminGuidance(answer)) {
+      if (liveNaturalAnswer) {
+        answer = sanitizeKompisAnswerText(liveNaturalAnswer);
+      } else {
+        actions = dedupeActionsByHref(
+          resolveAskActions({
+            message,
+            scope: input.scope,
+            t: input.t,
+            actionKeys: preferredActionKeys,
+          }),
+        );
+        if (actions.length > 0) {
+          const primary = actions[0]!;
+          answer = sanitizeKompisAnswerText(
+            answerLocale === "no"
+              ? `Åpne ${primary.label} i din Aipify APP for denne oppgaven.`
+              : answerLocale === "sv"
+                ? `Öppna ${primary.label} i din Aipify APP för den här uppgiften.`
+                : `Open ${primary.label} in your Aipify APP for this task.`,
+          );
+        } else {
+          answer = input.t("platform.platformKompis.assistant.unknown");
+        }
       }
     }
 
