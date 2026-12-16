@@ -20,7 +20,7 @@
       "myProducts": "My products",
       "salesPartner": "Sales Partner",
       "administration": "Administration",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Seller panel"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -153,7 +153,20 @@
       "salesPartnerMessages": "Messages",
       "salesPartnerSettings": "Settings",
       "salesPartnerBranding": "Program settings",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Overview",
+      "growthPartnersProducts": "Products",
+      "growthPartnersLinks": "Sales links",
+      "growthPartnersSalesPage": "My landing page",
+      "growthPartnersLeads": "Leads",
+      "growthPartnersCustomers": "My customers",
+      "growthPartnersPipeline": "My sales",
+      "growthPartnersCommissions": "Commission and payouts",
+      "growthPartnersAcademy": "Aipify Academy",
+      "growthPartnersCertificates": "Certifications",
+      "growthPartnersMarketing": "Marketing",
+      "growthPartnersMaterials": "Approved sales materials",
+      "growthPartnersEmailTemplates": "Email templates",
+      "growthPartnersProfile": "My profile"
     },
     "dashboard": {
       "title": "APP Dashboard",

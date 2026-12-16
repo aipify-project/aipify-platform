@@ -82,6 +82,13 @@ assert.equal(
   false,
 );
 assert.ok(cspPresented.navGroups.some((g) => g.id === "growthPartners"));
+const cspSeller = cspPresented.navGroups.find((g) => g.id === "growthPartners");
+assert.ok((cspSeller?.items.length ?? 0) >= 10, "Selgerpanel must expose full seller destinations");
+assert.ok(cspSeller?.items.every((i) => i.href.startsWith("/app/sales-partner")));
+assert.equal(
+  cspSeller?.items.some((i) => i.href === "/partners" || i.href.startsWith("/partners/")),
+  false,
+);
 
 // Commercial-only: Sales Partner yes, Growth Partners no
 const commercialBundle = resolveAppMenuCapabilityBundle(

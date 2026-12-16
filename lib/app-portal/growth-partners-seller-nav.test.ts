@@ -1,0 +1,80 @@
+/**
+ * V5 — native Selgerpanel destinations + /partners soft-redirect contract.
+ */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  GROWTH_PARTNERS_SELLER_NAV,
+  GROWTH_PARTNERS_SELLER_NAV_IDS,
+  isPartnersPathExemptFromAppRedirect,
+} from "./growth-partners-seller-nav";
+import { mapPartnersHrefToAppHost } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
+import { presentAppNavFromCapabilities } from "@/lib/app-portal/canonical-nav/present-from-capabilities";
+import { resolveAppMenuCapabilityBundle } from "@/lib/core/app-menu-capability/resolve";
+import {
+  getAppPortalActiveNavId,
+  resolveActiveNavIdFromPresentedGroups,
+} from "@/lib/app-portal/nav-config";
+
+const t = (key: string) => key;
+
+assert.ok(GROWTH_PARTNERS_SELLER_NAV.length >= 12);
+assert.equal(GROWTH_PARTNERS_SELLER_NAV[0]?.id, "growthPartnersHome");
+assert.equal(GROWTH_PARTNERS_SELLER_NAV[0]?.href, "/app/sales-partner");
+assert.ok(GROWTH_PARTNERS_SELLER_NAV.every((i) => i.href.startsWith("/app/sales-partner")));
+assert.ok(!GROWTH_PARTNERS_SELLER_NAV.some((i) => i.href.includes("/partners")));
+assert.equal(GROWTH_PARTNERS_SELLER_NAV_IDS.includes("growthPartnersAcademy"), true);
+
+assert.equal(isPartnersPathExemptFromAppRedirect("/partners/academy/verify/abc"), true);
+assert.equal(isPartnersPathExemptFromAppRedirect("/partners/workforce-scheduling"), true);
+assert.equal(isPartnersPathExemptFromAppRedirect("/partners"), false);
+assert.equal(isPartnersPathExemptFromAppRedirect("/partners/academy/training"), false);
+
+assert.equal(mapPartnersHrefToAppHost("/partners"), "/app/sales-partner");
+assert.equal(mapPartnersHrefToAppHost("/partners/academy/training"), "/app/sales-partner/academy");
+
+const layout = readFileSync(join(process.cwd(), "app/partners/layout.tsx"), "utf8");
+assert.match(layout, /mapPartnersHrefToAppHost/);
+assert.match(layout, /isPartnersPathExemptFromAppRedirect/);
+assert.match(layout, /redirect\(appHref\)/);
+
+const cspBundle = resolveAppMenuCapabilityBundle({
+  organizationId: "org-1",
+  userId: "user-1",
+  role: "organization_owner",
+  featureEnabled: new Map(),
+  permissionGranted: new Map(),
+  activePackKeys: new Set(),
+  pendingPackKeys: new Set(),
+  revokedPackKeys: new Set(),
+  activeModuleKeys: new Set(),
+  salesPartnerAuthorized: true,
+  growthPartnersAuthorized: true,
+  salesPartnerCommercialAuthorized: false,
+});
+const presented = presentAppNavFromCapabilities(cspBundle, t, {
+  growthPartnersAuthorized: true,
+  salesPartnerCommercialAuthorized: false,
+});
+const seller = presented.navGroups.find((g) => g.id === "growthPartners");
+assert.ok(seller);
+assert.ok(seller!.items.length >= 10);
+assert.ok(seller!.items.every((i) => i.href.startsWith("/app/sales-partner")));
+assert.equal(
+  presented.navGroups.some((g) => g.id === "salesPartner"),
+  false,
+);
+
+assert.equal(getAppPortalActiveNavId("/app/sales-partner/academy"), "growthPartnersAcademy");
+assert.equal(getAppPortalActiveNavId("/app/sales-partner/links"), "growthPartnersLinks");
+assert.equal(
+  resolveActiveNavIdFromPresentedGroups(
+    "/app/sales-partner",
+    presented.navGroups,
+    "salesPartnerOverview",
+  ),
+  "growthPartnersHome",
+);
+
+console.log("growth-partners-seller-nav.test.ts: ok");

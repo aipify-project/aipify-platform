@@ -8,6 +8,7 @@ import { CspPortalSessionProvider } from "@/components/partners-portal/CspPortal
 import { PartnersPortalTopbarActions } from "@/components/partners-portal/PartnersPortalTopbarActions";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
+import { isPartnersPathExemptFromAppRedirect } from "@/lib/app-portal/growth-partners-seller-nav";
 import {
   buildPartnersPortalLabels,
   buildPartnersPortalNavLabels,
@@ -22,6 +23,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 import { buildPlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
 import { PlatformKompisAssistantMount } from "@/components/platform/platform-kompis/PlatformKompisAssistantMount";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
+import { mapPartnersHrefToAppHost } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
 
 function isPublicCertificateVerifyPath(pathname: string): boolean {
   return pathname === "/partners/academy/verify" || pathname.startsWith("/partners/academy/verify/");
@@ -34,6 +36,7 @@ export default async function PartnersPortalLayout({
 }) {
   const headerStore = await headers();
   const pathname = headerStore.get("x-pathname") ?? "";
+  const search = headerStore.get("x-search") ?? headerStore.get("x-invoke-query") ?? "";
 
   // Public certificate verification must not require partner session or portal shell.
   if (isPublicCertificateVerifyPath(pathname)) {
@@ -47,6 +50,15 @@ export default async function PartnersPortalLayout({
   }
   if (access.kind === "denied") {
     return <AipifySystemNotice status="csp_partner_required" />;
+  }
+
+  // Soft-redirect authenticated CSP entry to native APP hosts (compatibility, not retirement).
+  if (!isPartnersPathExemptFromAppRedirect(pathname)) {
+    const partnersHref = search ? `${pathname}?${search.replace(/^\?/, "")}` : pathname;
+    const appHref = mapPartnersHrefToAppHost(partnersHref || "/partners");
+    if (appHref.startsWith("/app/")) {
+      redirect(appHref);
+    }
   }
 
   const locale = await getLocale();

@@ -1,0 +1,111 @@
+AIPIFY — AGENT 1 RESULT
+TASK: NATIVE_SELLER_APP_COMMERCIAL_OPERATIONAL_COMPLETION_V5
+DATE: 2026-12-16
+AGENT: Agent 1
+REPO: aipify-project/aipify-platform
+BRANCH: agent1/native-seller-app-commercial-operational-v5
+BASELINE_MAIN: c14b2250a (Merge #1012 V4)
+FEATURE_OWNER: CUSTOMER APP (native Selgerpanel nav + /partners soft-redirect) · PLATFORM (commercial/finance independent, blocked runtime)
+
+STATUS_SEPARATION
+  CODE_COMPLETE (P0 native seller menu + soft-redirect): YES (this push)
+  MERGED: pending required preview checks
+  PRODUCTION_DEPLOYED: pending merge
+  NATIVE_SELLER_MENU_VERIFIED: CODE_CONTRACT_YES · OWNER_VISUAL_QA pending
+  SELLER_NO_PAID_PLAN_ACCESS_VERIFIED: CODE_CONTRACT_YES (growthPartnersAuthorized independent of commercial license)
+  SELLER_RUNTIME_VERIFIED: BLOCKED (owner visual QA + authenticated Production proof)
+  LEGACY_PORTAL_RETIREMENT: false (soft-redirect only; /partners not retired; public verify exempt)
+  PRODUCT_STORE_VERIFIED: prior V4 / #987 — no redo
+  CHECKOUT_OPERATIONAL: BLOCKED (Demo org + YES packs)
+  ENTITLEMENT_MENU_ACCESS_VERIFIED: CODE path for seller menu; purchase-to-menu BLOCKED YES
+  BOOKING_RENTAL_ACTIVATION_READY: false (A5 + separate YES)
+  DESIGN_PACK_ACCESS_VERIFIED: prior; no redo
+  FINANCE_RLS_APPLIED: prior Production — not reapplied
+  FINANCE_RUNTIME_VERIFIED: BLOCKED Agent 2 Platform auth
+  COMMISSION_OPERATIONAL: prior contracts; settlement writers YES-gated
+  RUNTIME_EVIDENCE: BLOCKED
+  OWNER_VISUAL_QA: not_run
+  OPERATIONAL: NO
+  OVERALL_COMPLETE: false
+
+HARD_PRESERVATIONS
+  - 51 LIVE Stripe bindings unchanged
+  - Finance RLS P0 not reapplied
+  - V4 contracts retained on main via #1012
+  - Public /partners/academy/verify + /s/{slug} + attribution preserved
+  - No Stripe writes · no customer create · no charges
+  - Agent 2 MFA / shared shell / auth not modified
+
+========================================================================
+P0 — NATIVE SELLER APP NAVIGATION (OWNER QA FAILURE FIX)
+========================================================================
+ROOT_CAUSE
+  presentAppNavFromCapabilities forced only growthPartnersHome → href /partners
+  for CSP sellers without commercial license. Owner saw "Growth Partners" leaf
+  and full legacy Partnerportal at /partners; #1011 nested-shell removal alone
+  did not deliver Selgerpanel in APP main sidebar.
+
+DONE
+  - GROWTH_PARTNERS_SELLER_NAV: 14 APP destinations under /app/sales-partner/*
+    (overview, products, links, sales-page, leads, customers, pipeline,
+     commissions, academy, certificates, marketing, materials, email-templates, profile)
+  - Group label localized Selgerpanel / Seller panel (en no sv da pl uk es)
+  - Internal id growthPartners unchanged; commercial salesPartner admin group unchanged
+  - Capability resolve: all growthPartners* gated by growthPartnersAuthorized only
+  - Soft-redirect authenticated /partners CSP paths → mapPartnersHrefToAppHost APP hosts
+    (exempt: academy/verify, workforce-scheduling, team-time, business-continuity, absence)
+  - Active-nav prefers presented group ids (Selgerpanel vs commercial)
+  - Tests: growth-partners-seller-nav.test.ts · route-matrix CSP assertions updated
+
+OPEN / BLOCKED
+  - Owner visual QA: login → expand Selgerpanel → open each entry
+  - Authenticated Production timing / spinner diagnosis on academy — measure after deploy
+  - Marketplace + Selg Aipify fixed footer entries — preserve existing; not reinvented this push
+  - Messages/notifications reuse shared APP — hosts exist; dual-role polish OPEN
+  - /partners retirement — DEFERRED separate YES after parity proof
+
+========================================================================
+COMMERCIAL / FINANCE / DEMO (independent)
+========================================================================
+DONE_PRIOR
+  - V4 payment-required banner, VAT monitor, Space Pack gap, Customer 360 sales tab (#1012)
+  - Seller free access / thin hosts / no nested PartnersPortalShell (c57960ee5 / #1011)
+
+BLOCKED
+  - YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1 + Agent 2 identity path
+  - YES_AUTHORIZED_CUSTOMER_ORG → CHECKOUT_FLAGS → FIRST_PURCHASE
+  - Space Pack bind YES after owner price IDs
+  - Finance residual service_role DML review YES
+  - Booking/Rental purchasable remains closed until A5 readiness + YES
+
+========================================================================
+CHANGED_PATHS (this V5 push)
+========================================================================
+  lib/app-portal/growth-partners-seller-nav.ts
+  lib/app-portal/growth-partners-seller-nav.test.ts
+  lib/app-portal/nav-config.ts
+  lib/app-portal/canonical-nav/present-from-capabilities.ts
+  lib/app-portal/modular-experience/route-matrix.test.ts
+  lib/core/app-menu-capability/resolve.ts
+  app/partners/layout.tsx
+  components/dashboard/DashboardShell.tsx
+  components/dashboard/nav-icons.tsx
+  locales/{en,no,sv,da,pl,uk,es}/customer-app/portalStructure.json
+  docs/platform/AIPIFY_AGENT_1_NATIVE_SELLER_APP_COMMERCIAL_OPERATIONAL_COMPLETION_V5_RESULT.text
+
+TESTS
+  npx tsx lib/app-portal/growth-partners-seller-nav.test.ts — ok
+  npx tsx lib/app-portal/modular-experience/route-matrix.test.ts — ok
+  npx tsx lib/sales-partner-app-migration/csp-app-parity.test.ts — ok
+  validate:deployment — run before push
+
+OUTSTANDING_YES
+  - YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+  - YES_AUTHORIZED_CUSTOMER_ORG
+  - YES_PRODUCTION_CHECKOUT_FLAGS
+  - YES_FIRST_ORDINARY_APP_PURCHASE
+  - /partners retirement YES (after owner menu QA)
+  - Space Pack LIVE bind YES (IDs)
+  - optional Finance service_role residual harden YES
+
+END — Aipify works for you.

@@ -20,7 +20,7 @@
       "myProducts": "Mine produkter",
       "salesPartner": "Sales Partner",
       "administration": "Administration",
-      "growthPartners": "Growth Partners"
+      "growthPartners": "Sælgerpanel"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -153,7 +153,20 @@
       "salesPartnerMessages": "Beskeder",
       "salesPartnerSettings": "Indstillinger",
       "salesPartnerBranding": "Programindstillinger",
-      "growthPartnersHome": "Growth Partners"
+      "growthPartnersHome": "Oversigt",
+      "growthPartnersProducts": "Produkter",
+      "growthPartnersLinks": "Salgslinks",
+      "growthPartnersSalesPage": "Min landingsside",
+      "growthPartnersLeads": "Leads",
+      "growthPartnersCustomers": "Mine kunder",
+      "growthPartnersPipeline": "Mine salg",
+      "growthPartnersCommissions": "Provision og udbetalinger",
+      "growthPartnersAcademy": "Aipify Academy",
+      "growthPartnersCertificates": "Certificeringer",
+      "growthPartnersMarketing": "Markedsføring",
+      "growthPartnersMaterials": "Godkendt salgsmateriale",
+      "growthPartnersEmailTemplates": "E-mailskabeloner",
+      "growthPartnersProfile": "Min profil"
     },
     "dashboard": {
       "title": "APP-dashboard",

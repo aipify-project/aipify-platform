@@ -12,6 +12,10 @@ import {
   type AppPortalNavId,
   type AppPortalNavItem,
 } from "@/lib/app-portal/nav-config";
+import {
+  GROWTH_PARTNERS_SELLER_NAV,
+  GROWTH_PARTNERS_SELLER_NAV_IDS,
+} from "@/lib/app-portal/growth-partners-seller-nav";
 import type { AppProductContextId } from "@/lib/app-portal/product-context/constants";
 import { resolveAppRouteHref } from "@/lib/app-production-experience/route-readiness";
 import type { Translator } from "@/lib/i18n/translate";
@@ -147,11 +151,13 @@ export function presentAppNavFromCapabilities(
     (options.growthPartnersAuthorized === undefined &&
       options.salesPartnerAuthorized === true &&
       options.salesPartnerCommercialAuthorized !== true);
-  // Partner force-allow is only for explicit test/options override when Core ids are not yet visible.
+  // Partner force-allow when Core capability ids are not yet visible (CSP / commercial).
   const partnerForce = commercialAuthorized
     ? new Set(SALES_PARTNER_MODULE_NAV.map((i) => i.id))
     : undefined;
-  const growthForce = growthAuthorized ? new Set<string>(["growthPartnersHome"]) : undefined;
+  const growthForce = growthAuthorized
+    ? new Set<string>(GROWTH_PARTNERS_SELLER_NAV_IDS)
+    : undefined;
 
   const productNav: Record<AppProductContextId, AppNavLink[]> = {
     kompisWeb: linksForItems(KOMPIS_WEB_MODULE_NAV, allowed, t),
@@ -171,18 +177,14 @@ export function presentAppNavFromCapabilities(
   const salesPartner = linksForItems(SALES_PARTNER_MODULE_NAV, allowed, t, {
     forceAllowIds: partnerForce,
   });
-  const growthPartners = linksForItems(
-    [
-      {
-        id: "growthPartnersHome",
-        href: "/partners",
-        labelKey: "customerApp.portalStructure.nav.growthPartnersHome",
-      },
-    ],
-    allowed,
-    t,
-    { forceAllowIds: growthForce },
-  );
+  const growthSellerItems: AppPortalNavItem[] = GROWTH_PARTNERS_SELLER_NAV.map((item) => ({
+    id: item.id as AppPortalNavId,
+    href: item.href,
+    labelKey: item.labelKey,
+  }));
+  const growthPartners = linksForItems(growthSellerItems, allowed, t, {
+    forceAllowIds: growthForce,
+  });
 
   const navGroups: AppNavGroupConfig[] = [];
   if (shared.length > 0) {
