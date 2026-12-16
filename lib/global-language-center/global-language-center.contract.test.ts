@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   AGENT5_SHARED_LOCALE_CONTRACT,
   GLOBAL_LANGUAGE_CENTER_CONTRACT,
+  GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH,
   buildLocalizedPublicPath,
   buildSourceFingerprint,
   detectTranslationFreshness,
@@ -24,6 +25,34 @@ import {
   upsertDraftLocale,
 } from "./index";
 import { buildLanguageCenterBundle } from "./center-bundle";
+
+test("GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH permanent contract is sealed", () => {
+  assert.equal(
+    GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.id,
+    "GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH",
+  );
+  assert.equal(GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.permanent, true);
+  assert.equal(GLOBAL_LANGUAGE_CENTER_CONTRACT.competingSqlLocaleRegistryForbidden, true);
+  assert.ok(
+    GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.forbidden.includes(
+      "competing_sql_locale_enablement_registry",
+    ),
+  );
+  assert.ok(
+    GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.consumerApis.includes(
+      "listKnowledgeActiveLocales",
+    ),
+  );
+  assert.ok(
+    GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.forbidden.includes(
+      "module_local_hardcoded_active_language_arrays",
+    ),
+  );
+  assert.equal(
+    GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.frozenWebsiteKompisPublicChainPreserved,
+    true,
+  );
+});
 
 test("bootstrap registry exposes seven published customer-active locales", () => {
   const rows = listPublishedGlobalLocales();
