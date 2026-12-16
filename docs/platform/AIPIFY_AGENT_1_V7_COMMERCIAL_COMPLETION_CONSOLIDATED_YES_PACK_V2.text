@@ -331,7 +331,7 @@ Space Pack still Token H. Design Pack still Token F.
 Status RESULT: docs/platform/AIPIFY_AGENT_1_V7_PRODUCT_STATUS_ACTIVATION_FINAL_RESULT.text
 No change to Tokens A–I semantics. No protected mutations authorized by this addendum.
 
-AUTHORITATIVE_COMMITTED_FILE_SHA256 (recompute after commit if needed):
+PACK_BODY_SHA256_CONTENT_FREEZE:
 70691a501b7e56327f333d43b478d7474477d321b0aff72f2d7cde966b771881
 
 STATUS_ACTIVATION_RESULT_SHA256:
