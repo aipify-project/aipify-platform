@@ -13,7 +13,12 @@ import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
 import { CatalogPurchaseModal } from "./CatalogPurchaseModal";
-import { useId, useState } from "react";
+import { CatalogQuantitySelector } from "./CatalogQuantitySelector";
+import {
+  storePlanColsStyle,
+  storePlanGridClass,
+} from "@/lib/app-portal/customer-catalog/store-geometry";
+import { useId, useState, type CSSProperties } from "react";
 
 type Props = {
   product: CatalogProduct;
@@ -46,15 +51,13 @@ function isQuotePlan(plan: CatalogDisplayPlan): boolean {
   return plan.id.endsWith("_quote") || plan.prices.length === 0;
 }
 
-/** Side-by-side at 1560px: N equal columns when N ≤ 7; wrap only below xl. */
-function planGridClass(planCount: number): string {
-  if (planCount <= 1) return "grid gap-3 grid-cols-1";
-  if (planCount === 2) return "grid gap-3 sm:grid-cols-2";
-  if (planCount === 3) return "grid gap-3 sm:grid-cols-2 xl:grid-cols-3";
-  if (planCount === 4) return "grid gap-3 sm:grid-cols-2 xl:grid-cols-4";
-  if (planCount === 5) return "grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5";
-  if (planCount === 6) return "grid gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6";
-  return "grid gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-7";
+function supportsQuantityPurchase(productId: string): boolean {
+  return (
+    productId === "kompis_bedrift_extra_employee" ||
+    productId === "extra_employee" ||
+    productId === "kompis_web_extra_domain" ||
+    productId === "extra_domain"
+  );
 }
 
 export function ProductStorePlans({ product, title, description, labels, locale, initialInterval: _storeInterval }: Props) {
@@ -79,6 +82,8 @@ export function ProductStorePlans({ product, title, description, labels, locale,
   const popularId = resolvePopularPlanId(plans.filter((p) => !isQuotePlan(p)));
   const [selectedId, setSelectedId] = useState<string | null>(popularId);
   const [purchaseInterval, setPurchaseInterval] = useState<CatalogInterval | null>(null);
+  const [quantity, setQuantity] = useState(1);
+  const quantityEnabled = supportsQuantityPurchase(product.id);
   const selected = plans.find((plan) => plan.id === selectedId) ?? null;
   const ownership = evaluateOwnershipPurchaseGuard({
     product,
@@ -128,8 +133,11 @@ export function ProductStorePlans({ product, title, description, labels, locale,
         </p>
       ) : null}
       <fieldset className="min-w-0 space-y-3">
-        <legend className="text-lg font-semibold">{labels.selectPlan}</legend>
-        <div className={planGridClass(plans.length)}>
+        <legend className="text-lg font-semibold" style={{ fontSize: 20 }}>{labels.selectPlan}</legend>
+        <div
+          className={storePlanGridClass(plans.length)}
+          style={storePlanColsStyle(plans.length) as CSSProperties | undefined}
+        >
           {plans.map((plan) => {
             const quote = isQuotePlan(plan);
             const monthPrice = plan.prices.find((p) => p.interval === "month");
@@ -162,7 +170,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                   checked={picked}
                   onChange={() => setSelectedId(plan.id)}
                 />
-                <span className="flex w-full items-center justify-between gap-2 bg-[color:var(--app-primary)] px-3 py-2.5 text-white xl:px-4 xl:py-3">
+                <span className="flex min-h-11 w-full items-center justify-between gap-2 bg-[color:var(--app-primary)] px-4 py-3 text-white">
                   <span className="break-words text-sm font-semibold xl:text-base">{plan.label}</span>
                   {isPopular ? (
                     <span className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold">
@@ -170,7 +178,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                     </span>
                   ) : null}
                 </span>
-                <span className="flex w-full flex-col gap-1.5 px-3 pb-3 pt-1 xl:gap-2 xl:px-4 xl:pb-4">
+                <span className="flex w-full flex-col gap-2 p-4 pt-2">
                   {product.currentPlanId === plan.id ? (
                     <span className="text-xs font-semibold text-emerald-900">{labels.currentPlan}</span>
                   ) : null}
@@ -222,6 +230,24 @@ export function ProductStorePlans({ product, title, description, labels, locale,
         </div>
       </fieldset>
 
+      {quantityEnabled && selected && !selectedIsQuote ? (
+        <CatalogQuantitySelector
+          quantity={quantity}
+          unitAmount={
+            selected.prices.find((p) => p.interval === "month")?.amount ??
+            selected.prices[0]?.amount ??
+            0
+          }
+          currency={selected.prices[0]?.currency ?? "NOK"}
+          intervalLabel={labels.perMonth}
+          locale={locale}
+          quantityLabel={labels.quantityLabel}
+          subtotalTemplate={labels.quantitySubtotal}
+          taxExclusive={labels.taxExclusive}
+          onChange={setQuantity}
+        />
+      ) : null}
+
       {selected && (blockPurchase || ownership.isCurrentPlan) ? (
         <p className="text-sm text-emerald-900" aria-live="polite">
           {labels.alreadyOwned}
@@ -230,7 +256,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
         <div className="flex flex-col gap-2 sm:flex-row" data-product-order-ctas>
           <a
             href="/app/support"
-            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white ${AppPremiumShell.focusRing}`}
+            className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white ${AppPremiumShell.focusRing}`}
           >
             <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
             {labels.contactUsCta}
@@ -244,7 +270,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                 type="button"
                 onClick={() => startPurchase("one_time")}
                 disabled={!canBuySelected || !oneTimeOfferReady}
-                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
               >
                 <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
                 {labels.startPurchase}
@@ -255,7 +281,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                   type="button"
                   onClick={() => startPurchase("year")}
                   disabled={!canBuySelected || !yearOfferReady}
-                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
                 >
                   <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
                   {labels.orderNowYear}
@@ -264,7 +290,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
                   type="button"
                   onClick={() => startPurchase("month")}
                   disabled={!canBuySelected || !monthOfferReady}
-                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-[var(--app-primary)] bg-transparent px-4 font-semibold text-[var(--app-primary)] disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-[var(--app-primary)] bg-transparent px-4 font-semibold text-[var(--app-primary)] disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
                 >
                   <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
                   {labels.orderNowMonth}
@@ -290,6 +316,7 @@ export function ProductStorePlans({ product, title, description, labels, locale,
           labels={labels}
           locale={locale}
           initialInterval={purchaseInterval}
+          quantity={quantityEnabled ? quantity : 1}
         />
       ) : null}
     </div>

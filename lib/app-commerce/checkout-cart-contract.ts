@@ -233,4 +233,53 @@ export const CHECKOUT_QUANTITY_ADDON_FAMILIES = {
     capacityDelta: 1,
     quantityMode: "positive_integer" as const,
   },
+  kompis_bedrift_extra_employee: {
+    productKeyHint: "kompis_bedrift_extra_employee",
+    capacityDelta: 1,
+    quantityMode: "positive_integer" as const,
+  },
+  kompis_web_extra_domain: {
+    productKeyHint: "kompis_web_extra_domain",
+    capacityDelta: 1,
+    quantityMode: "positive_integer" as const,
+  },
+  extra_employee: {
+    productKeyHint: "extra_employee",
+    capacityDelta: 1,
+    quantityMode: "positive_integer" as const,
+  },
+  extra_domain: {
+    productKeyHint: "extra_domain",
+    capacityDelta: 1,
+    quantityMode: "positive_integer" as const,
+  },
 } as const;
+
+const QUANTITY_ADDON_KEY_HINTS: ReadonlySet<string> = new Set(
+  Object.values(CHECKOUT_QUANTITY_ADDON_FAMILIES).map((item) => item.productKeyHint),
+);
+
+/** True when catalog product key may carry integer quantity > 1 at checkout. */
+export function isQuantityPurchaseProductKey(productKey: string): boolean {
+  const key = productKey.trim().toLowerCase();
+  if (QUANTITY_ADDON_KEY_HINTS.has(key)) return true;
+  return (
+    key.endsWith("_extra_employee") ||
+    key.endsWith("_extra_domain") ||
+    key === "extra_employee" ||
+    key === "extra_domain"
+  );
+}
+
+/** Clamp client quantity for authorized add-ons; non-quantity products always return 1. */
+export function resolveCheckoutQuantity(productKey: string, requested: unknown): number {
+  if (!isQuantityPurchaseProductKey(productKey)) return 1;
+  const raw =
+    typeof requested === "number"
+      ? requested
+      : typeof requested === "string"
+        ? Number.parseInt(requested, 10)
+        : 1;
+  if (!Number.isFinite(raw)) return 1;
+  return Math.min(50, Math.max(1, Math.trunc(raw)));
+}

@@ -25,10 +25,10 @@ assert.match(cardSrc, /data-product-store-card="global-v1"/);
 assert.match(cardSrc, /ProductStoreMedia/);
 assert.match(cardSrc, /AipifyIconTile/);
 assert.match(cardSrc, /detailsHref/);
-assert.match(cardSrc, /aspect-video/);
+assert.match(cardSrc, /STORE_MEDIA_ASPECT_CLASS|aspect-\[2\.15\/1\]/);
 assert.doesNotMatch(cardSrc, /Sell Aipify/);
 assert.match(catalogSrc, /AppProductStoreCard/);
-assert.match(catalogSrc, /xl:grid-cols-4/);
+assert.match(catalogSrc, /STORE_CARD_GRID_CLASS/);
 assert.match(catalogSrc, /resolveCatalogProductTitle/);
 assert.match(catalogSrc, /resolveCatalogProductDescription\(product, labels, locale\)/);
 assert.match(catalogSrc, /kompisWebBenefits|resolveCatalogProductBenefits/);
@@ -84,7 +84,8 @@ assert.equal(
   "product.extra_employee",
 );
 assert.equal(resolveAppStoreProductIconId({ id: "future_widget", titleKey: null }), "product.generic");
-assert.doesNotMatch(detailsSrc, /integrationsBody|FOUNDATION_NAV_BINDINGS/);
+assert.doesNotMatch(detailsSrc, /integrationsBody|securityBody|faqIntro/);
+assert.match(detailsSrc, /gettingStartedHeading|FOUNDATION_NAV_BINDINGS/);
 assert.doesNotMatch(detailsSrc, /faqPurchaseQ|labels\.faq\b/);
 assert.doesNotMatch(cardSrc, /labels\.productInfo/);
 assert.match(cardSrc, /One primary CTA/);

@@ -125,6 +125,12 @@ export type CustomerCatalogLabels = {
   faqSupportA: string;
   askKompis: string;
   priceFrom: string;
+  /** Primary store card CTA — “Se produkt og priser”. */
+  seeProductAndPrices: string;
+  gettingStartedHeading: string;
+  quantityLabel: string;
+  quantitySubtotal: string;
+  upgradeSuggestion: string;
 };
 
 export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels {
@@ -245,5 +251,10 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     faqSupportA: pick("faqSupportA"),
     askKompis: pick("askKompis"),
     priceFrom: pick("priceFrom"),
+    seeProductAndPrices: pick("seeProductAndPrices"),
+    gettingStartedHeading: pick("gettingStartedHeading"),
+    quantityLabel: pick("quantityLabel"),
+    quantitySubtotal: pick("quantitySubtotal"),
+    upgradeSuggestion: pick("upgradeSuggestion"),
   };
 }

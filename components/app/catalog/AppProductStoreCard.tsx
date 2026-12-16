@@ -7,6 +7,7 @@ import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/la
 import { resolveAppStoreProductIconId } from "@/lib/app-portal/customer-catalog/product-card-icons";
 import { catalogIntervalLabel, catalogProductStatus, formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
 import { resolveDependencyProductLabel } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
+import { STORE_MEDIA_ASPECT_CLASS } from "@/lib/app-portal/customer-catalog/store-geometry";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
 import { AIPIFY_PRODUCT_ICONS, resolveAipifyProductIcon } from "@/lib/design/icons/product-icons";
@@ -30,8 +31,7 @@ type Props = {
 /**
  * Premium Enterprise APP Product Store card.
  * Shared commercial-v2 family — one primary CTA to sales detail.
- * Fail-closed purchase; display prices stay visible when checkout is closed.
- * Owned management lives in Mine produkter / module nav — not duplicate card CTAs.
+ * Geometry: 2.15:1 media, 16px padding, price + CTA anchored bottom.
  */
 export function AppProductStoreCard({
   product, title, description, benefits, labels, locale, interval, detailsHref, pricingHref,
@@ -49,6 +49,7 @@ export function AppProductStoreCard({
     : null;
   const lifetime = product.state === "active" && product.lifetime;
   const showPlans = product.prices.length > 1 || Boolean(product.plans?.length);
+  const ctaLabel = labels.seeProductAndPrices || labels.selectPlan;
 
   return (
     <article
@@ -57,8 +58,11 @@ export function AppProductStoreCard({
       data-product-store-card-family="commercial-v2"
       data-commercial-product-card="customer-v2"
     >
-      <ProductStoreMedia product={product} className="aspect-video max-h-44 bg-gradient-to-br from-[#F6F7FF] via-[#F0EAFE] to-white" />
-      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+      <ProductStoreMedia
+        product={product}
+        className={`${STORE_MEDIA_ASPECT_CLASS} bg-gradient-to-br from-[#F6F7FF] via-[#F0EAFE] to-white`}
+      />
+      <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
           <AipifyIconTile icon={icon} size={20} variant="compact" />
           <div className="min-w-0 space-y-1">
@@ -69,16 +73,19 @@ export function AppProductStoreCard({
           </div>
         </div>
         {description ? (
-          <p className="text-sm leading-relaxed text-[var(--app-text-muted)] line-clamp-2">{description}</p>
+          <p className="text-sm leading-relaxed text-[var(--app-text-muted)] line-clamp-4">{description}</p>
         ) : null}
         {benefits.length > 0 ? (
           <ul className="space-y-2">
-            {[...new Set(benefits)].slice(0, 3).map((benefit) => (
-              <li key={benefit} className="flex items-start gap-2 text-sm text-[var(--app-text-muted)]">
-                <AipifyIcon icon={AIPIFY_APP_ICONS["action.select"]} tone="success" size={16} className="mt-0.5 shrink-0" />
-                <span className="min-w-0 break-words">{benefit}</span>
-              </li>
-            ))}
+            {[...new Set(benefits)].slice(0, 3).map((benefit) => {
+              const titlePart = benefit.split(/\s+[—–-]\s+/)[0] ?? benefit;
+              return (
+                <li key={benefit} className="flex items-start gap-2 text-sm text-[var(--app-text-muted)]">
+                  <AipifyIcon icon={AIPIFY_APP_ICONS["action.select"]} tone="success" size={16} className="mt-0.5 shrink-0" />
+                  <span className="min-w-0 break-words">{titlePart}</span>
+                </li>
+              );
+            })}
           </ul>
         ) : null}
         {product.dependsOnProductKeys.length > 0 ? (
@@ -111,7 +118,7 @@ export function AppProductStoreCard({
           {/* One primary CTA → shared sales detail (no duplicate Productinfo / Administrer / Pris). */}
           <Link href={detailsHref} className={primaryClass}>
             <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
-            {labels.selectPlan}
+            {ctaLabel}
           </Link>
         </div>
       </div>

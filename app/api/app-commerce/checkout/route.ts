@@ -14,7 +14,11 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: Request) {
   try {
-    const body = (await request.json().catch(() => ({}))) as { offerId?: unknown; offer_id?: unknown };
+    const body = (await request.json().catch(() => ({}))) as {
+      offerId?: unknown;
+      offer_id?: unknown;
+      quantity?: unknown;
+    };
     const offerId =
       typeof body.offerId === "string"
         ? body.offerId.trim()
@@ -59,6 +63,12 @@ export async function POST(request: Request) {
       cancelUrl: `${origin}/app/explore?checkout=cancelled`,
       hasActiveCommercialSalesPartnerLicense,
       activeBillableProductKeys: tenant.activeBillableProductKeys,
+      quantity:
+        typeof body.quantity === "number"
+          ? body.quantity
+          : typeof body.quantity === "string"
+            ? Number.parseInt(body.quantity, 10)
+            : 1,
     });
 
     if (!result.ok) {

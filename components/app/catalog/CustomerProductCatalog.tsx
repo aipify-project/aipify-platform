@@ -14,6 +14,7 @@ import {
   resolveCatalogProductTitle,
   resolveDependencyProductLabel,
 } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
+import { STORE_CARD_GRID_CLASS } from "@/lib/app-portal/customer-catalog/store-geometry";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
 import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
@@ -100,8 +101,7 @@ export function CustomerProductCatalog({
         ) : null}
       </div>
       {products.length ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
-          data-product-store-grid="global-v1">
+        <div className={STORE_CARD_GRID_CLASS} data-product-store-grid="global-v1">
           {products.map((product) => (
             <AppProductStoreCard key={product.id} product={product}
               title={resolveCatalogProductTitle(product, labels)}

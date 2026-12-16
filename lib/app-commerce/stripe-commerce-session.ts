@@ -51,13 +51,16 @@ export async function createCommerceStripeCheckoutSession(options: {
   trialDays: number;
   metadata: Record<string, string>;
   idempotencyKey: string;
+  /** Server-validated line quantity (defaults to 1). */
+  quantity?: number;
 }): Promise<{ url: string | null; sessionId: string }> {
+  const quantity = Math.min(50, Math.max(1, Math.trunc(options.quantity ?? 1)));
   const body: Record<string, string> = {
     mode: "subscription",
     success_url: options.successUrl,
     cancel_url: options.cancelUrl,
     "line_items[0][price]": options.priceId,
-    "line_items[0][quantity]": "1",
+    "line_items[0][quantity]": String(quantity),
     payment_method_collection: "always",
   };
 

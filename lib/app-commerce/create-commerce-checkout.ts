@@ -7,6 +7,7 @@ import {
   redactStripeSecrets,
   resolveAppCommerceCheckoutGate,
 } from "./checkout-policy";
+import { resolveCheckoutQuantity } from "./checkout-cart-contract";
 import { assertAgent1MasterRegistryContract } from "./master-registry-orchestration";
 import { evaluateProductSubscriptionCheckoutGate } from "./product-subscription-gate";
 import { findPublishedOffer } from "./published-catalog";
@@ -43,6 +44,8 @@ export type CommerceCheckoutContext = {
   hasActiveCommercialSalesPartnerLicense?: boolean;
   /** Active billable catalog product keys on this org (excludes internal non-billable). */
   activeBillableProductKeys?: readonly string[];
+  /** Optional quantity for authorized capacity add-ons; ignored (forced to 1) otherwise. */
+  quantity?: number;
 };
 
 export async function createAppCommerceCheckout(
@@ -216,6 +219,8 @@ export async function createAppCommerceCheckout(
     };
   }
 
+  const quantity = resolveCheckoutQuantity(matched.product.productKey, input.quantity);
+
   try {
     const session = await createCommerceStripeCheckoutSession({
       priceId: matched.price.stripePriceId,
@@ -223,6 +228,7 @@ export async function createAppCommerceCheckout(
       successUrl: input.successUrl,
       cancelUrl: input.cancelUrl,
       trialDays: matched.price.trialDays,
+      quantity,
       metadata: {
         aipify_customer_id: input.customerId,
         customer_id: input.customerId,
@@ -239,8 +245,9 @@ export async function createAppCommerceCheckout(
         currency: matched.price.currency,
         amount: String(matched.price.amount),
         market: matched.price.market,
+        quantity: String(quantity),
       },
-      idempotencyKey: `commerce:${input.organizationId}:${matched.price.offerId}`,
+      idempotencyKey: `commerce:${input.organizationId}:${matched.price.offerId}:q${quantity}`,
     });
 
     if (!session.url) {

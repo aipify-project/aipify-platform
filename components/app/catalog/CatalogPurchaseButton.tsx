@@ -8,6 +8,8 @@ type CatalogPurchaseButtonProps = {
   label: string;
   pendingLabel: string;
   errorLabel: string;
+  /** Server-validated for quantity add-ons; ignored otherwise. */
+  quantity?: number;
 };
 
 export function CatalogPurchaseButton({
@@ -15,6 +17,7 @@ export function CatalogPurchaseButton({
   label,
   pendingLabel,
   errorLabel,
+  quantity = 1,
 }: CatalogPurchaseButtonProps) {
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -32,7 +35,7 @@ export function CatalogPurchaseButton({
               const response = await fetch("/api/app-commerce/checkout", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ offerId }),
+                body: JSON.stringify({ offerId, quantity }),
               });
               const payload = (await response.json().catch(() => ({}))) as {
                 checkoutUrl?: string;
