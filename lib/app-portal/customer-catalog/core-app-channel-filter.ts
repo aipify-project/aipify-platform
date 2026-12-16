@@ -2,7 +2,8 @@
  * Align sealed/display customer catalog cards with Core APP channel publication.
  *
  * Rules:
- * - Core channel unavailable → keep sealed catalog (temporary fail-soft).
+ * - Core channel unavailable → fail-closed to entitled products only
+ *   (never present unauthorized sealed catalog / purchase options).
  * - Core channel live + zero APP-published rows → keep sealed catalog temporarily
  *   so register migration / publish YES does not leave an empty store.
  * - Core channel live + one or more APP-published rows → Core APP list is
@@ -59,8 +60,23 @@ function rebuildCategories(products: CatalogProduct[]): CatalogCategory[] {
 export function resolveCustomerCatalogAgainstCoreApp(
   input: CoreAppChannelFilterInput,
 ): CustomerCatalog {
+  const entitled = new Set<string>();
+  if (input.entitledProductKeys) {
+    for (const key of input.entitledProductKeys) {
+      entitled.add(key.trim().toLowerCase());
+    }
+  }
+
+  // Core unavailable → fail-closed (entitled opens only; no unauthorized sealed store).
   if (!input.coreChannelApplied) {
-    return input.catalog;
+    const products = input.catalog.products.filter((product) =>
+      entitled.has(catalogProductIdToCoreKey(product.id)),
+    );
+    return {
+      ...input.catalog,
+      products,
+      categories: rebuildCategories(products),
+    };
   }
 
   const corePublishedKeys = new Set<string>();
@@ -76,11 +92,7 @@ export function resolveCustomerCatalogAgainstCoreApp(
   }
 
   const allowed = new Set<string>(corePublishedKeys);
-  if (input.entitledProductKeys) {
-    for (const key of input.entitledProductKeys) {
-      allowed.add(key.trim().toLowerCase());
-    }
-  }
+  for (const key of entitled) allowed.add(key);
 
   const products = input.catalog.products.filter((product) =>
     allowed.has(catalogProductIdToCoreKey(product.id)),
