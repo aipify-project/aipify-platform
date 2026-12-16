@@ -1,0 +1,39 @@
+AIPIFY GLOBAL LANGUAGE CENTER — SoT + DURABLE YES RESULT V1
+Date: 2026-12-16 | Agent 2
+Status: CODE_READY · SQL_APPLY=NO · no paid translation · WK chain frozen
+
+════════════════════════════════════════════════════════════════════════
+COMPLETED THIS ROUND
+════════════════════════════════════════════════════════════════════════
+1) PR #1061 build fix + merge + Production deploy (both Vercel projects green)
+   Root cause: page-capability-guidance returned CoreLocale while allowing "es"
+   Fix commit: 0ae0b20d1 → merge fce527930
+2) Established permanent Core contract:
+   GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
+   in lib/global-language-center/contract.ts
+3) Prepared exact Production Y1 YES pack (hashes verified):
+   docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_YES_PACK.text
+   Candidate SHA256: 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+   Rollback SHA256: 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+4) Agent 1 / Agent 7 handoff:
+   docs/platform/AIPIFY_GLC_SOT_AGENT1_AGENT7_HANDOFF_V1.text
+5) FAQ locale assert now accepts Global Language Center active set
+
+════════════════════════════════════════════════════════════════════════
+AWAITING OWNER YES (no apply without token)
+════════════════════════════════════════════════════════════════════════
+- Staging: YES LANGUAGE_CENTER_Y1_STAGING_PERSISTENCE_V1 auedugihkduoaikfusqe <sha>
+- Production: YES LANGUAGE_CENTER_Y1_PRODUCTION_PERSISTENCE_V1 qbcqoixhrvhnuwphefvw <sha>
+- Packs A–D consolidated approval (existing sealed hashes; not applied)
+- Bulk AUTHENTICATED_ACTOR_E2E + durable translation jobs (separate gates)
+- Paid translation (Y2) — still forbidden
+
+════════════════════════════════════════════════════════════════════════
+VERIFY AFTER DURABLE YES
+════════════════════════════════════════════════════════════════════════
+Language activation must persist across sessions, deployments, and Production
+App instances via platform_language_definitions + LANGUAGE_CENTER_RPC.
+Translate with Kompis journey continues on existing engine only
+(selection → draft → review → approve → publish) — no parallel systems.
+
+END

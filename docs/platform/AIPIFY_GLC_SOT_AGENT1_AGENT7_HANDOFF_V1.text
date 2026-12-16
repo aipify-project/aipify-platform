@@ -1,0 +1,53 @@
+AIPIFY — GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
+Agent 1 / Agent 7 handoff (Agent 2)
+Date: 2026-12-16
+Status: CONTRACT_LIVE in Core · durable Production SQL awaits owner YES
+
+════════════════════════════════════════════════════════════════════════
+CONTRACT
+════════════════════════════════════════════════════════════════════════
+Constant:
+  GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
+  lib/global-language-center/contract.ts
+
+Consumers must use:
+  getGlobalLocaleDefinitions
+  listPublishedGlobalLocales
+  listKnowledgeActiveLocales / listKnowledgeActiveLocaleIds
+  listKnowledgeTranslationTargetLocales
+  listAuthoritativeEnabledLocalesForFaq
+
+Do NOT:
+  - Hardcode active language arrays in module UI/API
+  - Create competing SQL locale enablement registries
+  - Auto-run paid translation or auto-publish
+  - Touch frozen Website Kompis public answer chain
+
+════════════════════════════════════════════════════════════════════════
+AGENT 1
+════════════════════════════════════════════════════════════════════════
+Reuse the SoT contract for any master registry / product / platform language
+surfaces in your open assignment. Prefer listKnowledgeActiveLocaleIds /
+getGlobalLocaleDefinitions over LOCALES literals for “which languages are
+active” questions. Bootstrap LOCALES remains the code-foundation list only.
+
+════════════════════════════════════════════════════════════════════════
+AGENT 7
+════════════════════════════════════════════════════════════════════════
+Reuse the same SoT for APP / shared language selectors in your assignment.
+Activation that must survive sessions and Production instances depends on
+Y1 durable persistence YES (separate owner token) — until then draft store
+is process-local.
+
+════════════════════════════════════════════════════════════════════════
+DURABLE PERSISTENCE GATE
+════════════════════════════════════════════════════════════════════════
+Staging YES pack:
+  docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
+Production YES pack:
+  docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_YES_PACK.text
+Candidate SHA256:
+  940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+SQL_APPLY=NO until exact owner YES.
+
+END

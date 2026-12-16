@@ -12,10 +12,7 @@
  * SQL create_article must receive `locales` from the server using this helper.
  * Disabled languages must not be activated by FAQ migrations.
  */
-import {
-  CUSTOMER_ACTIVE_LOCALE_ORDER,
-  type CustomerActiveLocale,
-} from "@/lib/i18n/customer-active-locale-registry";
+import { CUSTOMER_ACTIVE_LOCALE_ORDER } from "@/lib/i18n/customer-active-locale-registry";
 import { AGENT5_SHARED_LOCALE_CONTRACT } from "@/lib/global-language-center/translation-status";
 import { listKnowledgeActiveLocaleIds } from "@/lib/platform-knowledge-evolution/admin/knowledge-locale-registry";
 import type { LocaleRegistryOptions } from "@/lib/global-language-center/locale-registry";
@@ -44,8 +41,11 @@ export function listAuthoritativeEnabledLocalesForFaq(
   return CUSTOMER_ACTIVE_LOCALE_ORDER;
 }
 
-export function assertLocaleAllowedForFaq(locale: string): locale is CustomerActiveLocale {
-  return (CUSTOMER_ACTIVE_LOCALE_ORDER as readonly string[]).includes(locale);
+export function assertLocaleAllowedForFaq(locale: string): boolean {
+  const normalized = locale.trim().toLowerCase();
+  if (!normalized) return false;
+  if (listAuthoritativeEnabledLocalesForFaq().includes(normalized)) return true;
+  return (CUSTOMER_ACTIVE_LOCALE_ORDER as readonly string[]).includes(normalized);
 }
 
 /**
