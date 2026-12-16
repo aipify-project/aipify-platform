@@ -1,0 +1,41 @@
+AIPIFY — P0 CANONICAL PRODUCT REGISTER RESULT
+DATE: 2026-12-16
+AGENT: Agent 1
+BRANCH: agent1/p0-canonical-product-register-v7
+
+OWNER QA FINDING
+  Platform Sellers → Products: register total 5 · APP published 0 · SALE published 2 · drafts 3
+  APP product store: 11 products (sealed fallback) — architecture breach
+
+ROOT CAUSE
+  buildCustomerCatalog always injected sealed family + addon cards.
+  /app/explore only overlaid Core presentation; it did not filter by publish_app.
+  /app/software already used loadAppSoftwareCatalog (Core-driven) correctly.
+
+CODE DELIVERED (this PR)
+  - resolveCustomerCatalogAgainstCoreApp: when Core APP channel RPC succeeds,
+    keep only Core APP-published (+ entitled) cards; sealed builders retained as fallback
+  - /app/explore wired to Core-channel filter
+  - CANONICAL_PRODUCT_REGISTRY extended with missing identities
+    (booking, rental, storage, FAQ/product space packs, extra domain, extra employee)
+    defaultAppPublished=false — Platform/Core control publication
+  - Voice identity preserved
+  - YES pack prepared (not applied): AIPIFY_P0_CANONICAL_PRODUCT_REGISTER_YES_PACK_V1.text
+  - Agent 2 note: AIPIFY_P0_CANONICAL_PRODUCT_REGISTER_AGENT2_NOTE.text
+
+TESTS
+  typecheck ok
+  core-app-channel-filter.test.ts ok
+  unified-catalog.test.ts ok
+
+NOT DONE (requires owner YES / peers)
+  - Core rows for all 11 products + content/locale/media migration
+  - Existing Stripe price binds (no new Stripe objects)
+  - publish_app / publish_sale channel decisions
+  - Checkout activation
+  - Removal of sealed fallback builders (only after Core green + entitlement proof)
+
+V7_OVERALL_COMPLETE: false
+OVERALL_COMPLETE: false
+
+END — Aipify works for you.
