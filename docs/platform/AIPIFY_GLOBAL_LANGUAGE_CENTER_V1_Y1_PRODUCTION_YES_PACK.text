@@ -50,13 +50,13 @@ Contract:
   lib/global-language-center/contract.ts
   → GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
 
-GitHub commit SHA: (fill after push — see tip of fix/glc-sot-durable-yes-v1)
-Direct links (replace COMMIT after push):
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_YES_PACK.text
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/lib/global-language-center/contract.ts
+GitHub commit SHA: f724143efe2773774dfff4d809643226c1101131
+Direct links (replace f724143efe2773774dfff4d809643226c1101131 after push):
+  https://github.com/aipify-project/aipify-platform/blob/f724143efe2773774dfff4d809643226c1101131/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/f724143efe2773774dfff4d809643226c1101131/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/f724143efe2773774dfff4d809643226c1101131/docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/f724143efe2773774dfff4d809643226c1101131/docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/f724143efe2773774dfff4d809643226c1101131/lib/global-language-center/contract.ts
 
 ======================================================================
 3. ENVIRONMENT BINDING
