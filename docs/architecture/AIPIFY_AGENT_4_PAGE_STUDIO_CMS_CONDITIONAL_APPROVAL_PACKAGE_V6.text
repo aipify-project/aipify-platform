@@ -1,0 +1,122 @@
+AIPIFY AGENT 4 — PAGE STUDIO / CMS / KOMPIS
+CONSOLIDATED CONDITIONAL APPROVAL PACKAGE V6
+Date: 2026-12-16
+Owner: Aipify Group AS
+Status: PREPARED — not executed · gates are conditional and ordered
+Code on main: PR #1021 merged · SHA 45894fb1a299430f857c68d2b48e17e418177546
+LIVE arm: PAGE_STUDIO_LIVE_PUBLICATION_OWNER_YES_ARMED=false
+Frozen Website Kompis public chain: no changes authorized
+
+Hard exclusions (all gates):
+  - No live customer / UnoNight content mutation
+  - No real Stripe charges
+  - No frozen public-chain edits
+  - No automatic publication
+  - No auth/MFA/DNS/credential vault mutations in A4 lane
+  - Do not treat merge, Preview Ready, or RESULT text as YES
+
+════════════════════════════════════════════════════════════════════════
+GATE ORDER (do not skip)
+════════════════════════════════════════════════════════════════════════
+
+G0  Code merged (#1021) — DONE
+G1  Shared isolated Staging customer workspace + entitlements (A1/A2/A5)
+G2  Staging allowlist apply + VERIFY (this pack §A)
+G3  Staging draft generation + Page Studio / Design Studio persistence proof (A4)
+G4  Production allowlist apply ONLY after G3 PASS (this pack §B)
+G5  Scoped Staging website publish + rollback proof (separate LIVE YES; this pack §C)
+
+════════════════════════════════════════════════════════════════════════
+§A — STAGING WORKSPACE + ENTITLEMENTS + STAGING ALLOWLIST
+════════════════════════════════════════════════════════════════════════
+
+A1 Staging workspace & test entitlements (shared with A1 / A2 / A5)
+  Detail pack: docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_STAGING_TENANT_SETUP_PACK_V6.text
+  Handoffs:
+    docs/architecture/AIPIFY_AGENT_4_TO_AGENT_1_STAGING_ENTITLEMENT_HANDOFF_V6.text
+    docs/architecture/AIPIFY_AGENT_4_TO_AGENT_2_STAGING_IDENTITY_HANDOFF_V6.text
+    docs/architecture/AIPIFY_AGENT_4_TO_AGENT_5_STAGING_SITE_HANDOFF_V6.text
+  Minimum:
+    - Ordinary APP identity (email OTP) — owner/admin — A2
+    - Isolated org ≠ UnoNight — A1/A2
+    - Legitimate test entitlement: kompis_web (or website_kompis) — A1 · no charge
+    - Optional: design_pack (one-time test grant), sales_partner_commercial
+    - Authorized test website/site for CMS candidate path — A5 (needed for §C)
+    - Expiry + cleanup after smoke
+  Conditional owner YES (workspace create / test grant) must come from A1/A2
+  packs — A4 does not create tenants or write entitlements.
+
+A2 Staging allowlist (APPLY FIRST — before Production)
+  Pack: docs/architecture/AIPIFY_AGENT_4_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_STAGING_YES_PACK_V6.text
+  Token:
+    YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_STAGING_CORE_AIPIFY_GROUP_AS
+  Target: Staging Core auedugihkduoaikfusqe ONLY
+  FORWARD SHA256: e2fa4c2602d9c18b254e7c26c5605b628b0849796a4ec7861721bbc19ed1557e
+  ROLLBACK SHA256: c986439522a47b17e9fb5cd9497039acdaa9d0a483d48e7007c0fff6f302987e
+  VERIFY SHA256: c6848f5439053d7b813f3b25bd9359a23d36356b922e04d8522bb9b311726f82
+  Delta verified: ADDED only website_intelligent_studio_build · REMOVED none · 41→42 tools
+
+════════════════════════════════════════════════════════════════════════
+§B — PRODUCTION ALLOWLIST (CONDITIONAL — after Staging runtime PASS)
+════════════════════════════════════════════════════════════════════════
+
+Prerequisite evidence (must be recorded in V6 RESULT before this YES):
+  - Staging allowlist VERIFY_PASS
+  - Entitled Staging APP session executed Kompis build → draftIds + studioOpenPath
+  - Page Studio edit/save/reload persisted
+  - Design Studio save/reopen if design_pack entitled (else N/A)
+  - No LIVE publish performed yet
+
+Pack: docs/architecture/AIPIFY_AGENT_4_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_YES_PACK_V6.text
+Token:
+  YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_PRODUCTION_CORE_AIPIFY_GROUP_AS
+Target: Production Core qbcqoixhrvhnuwphefvw ONLY
+Same candidate SHA256 as Staging (identical bytes)
+Does NOT arm LIVE publish/rollback.
+
+════════════════════════════════════════════════════════════════════════
+§C — SCOPED WEBSITE PUBLICATION + ROLLBACK PROOF (STAGING SITE ONLY)
+════════════════════════════════════════════════════════════════════════
+
+Prerequisite: G1–G3 PASS · Staging site from A5 · candidate revision IDs known
+Existing sealed pack (unchanged hashes — do not re-seal unless bytes change):
+  Token: YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+  Pack: docs/platform/yes-packs/YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1.text
+  Arm: lib/website-page-studio/live-publication-arm.ts · current=false
+  Arm SHA256: 59cdfd25d1f5b14fc62764a5ba1bcc262ea0d955629dcb13eb478fad2d277f76
+
+Owner YES for §C must bind:
+  - Environment: Staging (or explicitly named non-production) ONLY
+  - organization_id / website_id / domain (authorized test site)
+  - candidate_version_id · expected_current_version_id · locale(s)
+  - actor role owner/admin · expiration · idempotency
+  - Success criteria: publish → ack → HTTP checksum → rollback → prior served proof
+  - Failure: prior live version preserved; no customer Production site
+
+Separate YES for publish and rollback unless owner authorizes both exact
+revisions in one message with both IDs named.
+
+════════════════════════════════════════════════════════════════════════
+COPY-READY TOKENS (send only when that gate’s prerequisites are met)
+════════════════════════════════════════════════════════════════════════
+
+1) Staging allowlist (G2):
+   YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_STAGING_CORE_AIPIFY_GROUP_AS
+
+2) Production allowlist (G4 — after G3 PASS):
+   YES_KOMPIS_OPERATOR_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_V6_PRODUCTION_CORE_AIPIFY_GROUP_AS
+
+3) Publish/rollback arm (G5 — after Staging drafts + site ready; exact IDs required):
+   YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1
+   (+ owner message naming exact staging website + revision IDs)
+
+════════════════════════════════════════════════════════════════════════
+A4 INDEPENDENT WORK WHILE GATES PENDING
+════════════════════════════════════════════════════════════════════════
+
+- Keep LIVE arm false
+- Keep generate API + editor paths healthy (no Operator allowlist required for generate)
+- Do not invent staging tenants or fabricate entitlement/publish evidence
+- Update RESULT flags only from actual evidence
+
+END.

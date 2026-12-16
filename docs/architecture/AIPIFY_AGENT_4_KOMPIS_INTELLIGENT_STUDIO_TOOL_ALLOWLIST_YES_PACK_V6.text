@@ -1,7 +1,9 @@
 AIPIFY AGENT 4 — KOMPIS OPERATOR INTELLIGENT STUDIO TOOL ALLOWLIST YES PACK V6
 Date: 2026-12-16
-Status: AWAITING OWNER TOKEN — not applied
+Status: AWAITING OWNER TOKEN — not applied · CONDITIONAL after Staging PASS
 EXECUTED=false
+Prerequisite: Staging allowlist VERIFY + Staging draft persistence recorded in V6 RESULT
+  Staging pack: AIPIFY_AGENT_4_KOMPIS_INTELLIGENT_STUDIO_TOOL_ALLOWLIST_STAGING_YES_PACK_V6.text
 LIVE publish arm remains false (separate token YES_WEBSITE_PAGE_STUDIO_LIVE_PUBLISH_ROLLBACK_V1)
 
 ════════════════════════════════════════════════════════════════════════
@@ -60,9 +62,9 @@ NOT INCLUDED
 LIVE publish/rollback arm · Stripe/checkout · entitlement grants · DNS/domain ·
 frozen Website Kompis public chain · auth/MFA · customer/tenant creation
 
-GitHub commit SHA: 98af666b263247a123509b5a085ad784eea00804
-FORWARD: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.sql
-ROLLBACK: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.rollback.sql
-VERIFY: https://github.com/aipify-project/aipify-platform/blob/98af666b263247a123509b5a085ad784eea00804/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.verify.sql
+GitHub merge SHA: 45894fb1a299430f857c68d2b48e17e418177546 (#1021)
+FORWARD: https://github.com/aipify-project/aipify-platform/blob/45894fb1a299430f857c68d2b48e17e418177546/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.sql
+ROLLBACK: https://github.com/aipify-project/aipify-platform/blob/45894fb1a299430f857c68d2b48e17e418177546/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.rollback.sql
+VERIFY: https://github.com/aipify-project/aipify-platform/blob/45894fb1a299430f857c68d2b48e17e418177546/supabase/migrations/candidates/20261216120000_kompis_operator_intelligent_studio_tool_allowlist_v1.verify.sql
 
 END.

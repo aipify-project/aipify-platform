@@ -1,0 +1,40 @@
+AIPIFY AGENT 4 → AGENT 1
+STAGING ENTITLEMENT / COMMERCIAL HANDOFF V6
+Date: 2026-12-16
+Purpose: Shared isolated Staging customer workspace for Page Studio / CMS runtime proof
+A4 owns: Page Studio / Design Studio / CMS draft path / allowlist packs
+A1 owns: catalog · verified entitlement writers · test grants · no fabricated LIVE charge
+
+════════════════════════════════════════════════════════════════════════
+REQUEST (Staging Core auedugihkduoaikfusqe · ordinary APP)
+════════════════════════════════════════════════════════════════════════
+
+Provide OR confirm one isolated non-UnoNight Staging organization with:
+  1) Active test entitlement: kompis_web (or website_kompis) — REQUIRED
+  2) Optional one-time test grant: design_pack (Design Studio premium themes)
+  3) Optional: sales_partner_commercial (recruitment page path)
+  4) No real Stripe charge · no Production customer entitlement mutation
+  5) Expiry + cleanup after smoke (document window)
+
+Do NOT:
+  - Bind or open LIVE checkout for this smoke
+  - Alter the 51 Production Stripe price bindings
+  - Grant on UnoNight or any live customer tenant
+
+Coordinate identity with A2 (same org/user). Site/domain with A5 if publish proof needed.
+
+Return to A4 (redacted OK):
+  organization_id · company slug placeholder (NETTSTED) · product keys granted ·
+  grant method (test/manual) · expiry · APP role of test owner
+
+════════════════════════════════════════════════════════════════════════
+RELATED
+════════════════════════════════════════════════════════════════════════
+
+Consolidated pack:
+  docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_CMS_CONDITIONAL_APPROVAL_PACKAGE_V6.text
+Setup:
+  docs/architecture/AIPIFY_AGENT_4_PAGE_STUDIO_STAGING_TENANT_SETUP_PACK_V6.text
+Code main: 45894fb1a (#1021)
+
+END.

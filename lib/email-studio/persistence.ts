@@ -83,7 +83,8 @@ export type EmailStudioPersistenceResult<T> =
         | "organization_required"
         | "organization_invalid"
         | "tenant_scope_denied"
-        | "program_scope_denied";
+        | "program_scope_denied"
+        | "role_required";
       message?: string;
     };
 
