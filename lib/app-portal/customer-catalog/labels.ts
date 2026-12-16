@@ -2,6 +2,20 @@ import type { Translator } from "@/lib/i18n/translate";
 
 const NS = "customerApp.customerCatalog";
 
+/** Real benefit strings only — drop missing keys, raw key echoes, and empty filler slots. */
+function collectBenefits(pick: (key: string) => string, prefix: string, max: number): string[] {
+  const out: string[] = [];
+  for (let i = 1; i <= max; i += 1) {
+    const item = pick(`${prefix}${i}`).trim();
+    if (!item) continue;
+    if (item.startsWith("customerApp.")) continue;
+    if (new RegExp(`^${prefix}\\d+$`, "i").test(item)) continue;
+    if (/benefit\s*\d+$/i.test(item)) continue;
+    out.push(item);
+  }
+  return out;
+}
+
 export type CustomerCatalogLabels = {
   eyebrow: string;
   title: string;
@@ -166,37 +180,37 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     requiresProduct: pick("requiresProduct"),
     kompisWebTitle: pick("kompisWebTitle"),
     kompisWebDescription: pick("kompisWebDescription"),
-    kompisWebBenefits: Array.from({ length: 8 }, (_, i) => pick(`kompisWebBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    kompisWebBenefits: collectBenefits(pick, "kompisWebBenefit", 8),
     kompisBedriftTitle: pick("kompisBedriftTitle"),
     kompisBedriftDescription: pick("kompisBedriftDescription"),
-    kompisBedriftBenefits: Array.from({ length: 8 }, (_, i) => pick(`kompisBedriftBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    kompisBedriftBenefits: collectBenefits(pick, "kompisBedriftBenefit", 8),
     salesPartnerTitle: pick("salesPartnerTitle"),
     salesPartnerDescription: pick("salesPartnerDescription"),
-    salesPartnerBenefits: Array.from({ length: 9 }, (_, i) => pick(`salesPartnerBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    salesPartnerBenefits: collectBenefits(pick, "salesPartnerBenefit", 9),
     designPackTitle: pick("designPackTitle"),
     designPackDescription: pick("designPackDescription"),
-    designPackBenefits: Array.from({ length: 8 }, (_, i) => pick(`designPackBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    designPackBenefits: collectBenefits(pick, "designPackBenefit", 8),
     aipifyBookingTitle: pick("aipifyBookingTitle"),
     aipifyBookingDescription: pick("aipifyBookingDescription"),
-    aipifyBookingBenefits: Array.from({ length: 8 }, (_, i) => pick(`aipifyBookingBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyBookingBenefits: collectBenefits(pick, "aipifyBookingBenefit", 8),
     aipifyRentalTitle: pick("aipifyRentalTitle"),
     aipifyRentalDescription: pick("aipifyRentalDescription"),
-    aipifyRentalBenefits: Array.from({ length: 8 }, (_, i) => pick(`aipifyRentalBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyRentalBenefits: collectBenefits(pick, "aipifyRentalBenefit", 8),
     aipifyStorageTitle: pick("aipifyStorageTitle"),
     aipifyStorageDescription: pick("aipifyStorageDescription"),
-    aipifyStorageBenefits: Array.from({ length: 8 }, (_, i) => pick(`aipifyStorageBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    aipifyStorageBenefits: collectBenefits(pick, "aipifyStorageBenefit", 8),
     faqSpacePackTitle: pick("faqSpacePackTitle"),
     faqSpacePackDescription: pick("faqSpacePackDescription"),
-    faqSpacePackBenefits: Array.from({ length: 8 }, (_, i) => pick(`faqSpacePackBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    faqSpacePackBenefits: collectBenefits(pick, "faqSpacePackBenefit", 8),
     productSpacePackTitle: pick("productSpacePackTitle"),
     productSpacePackDescription: pick("productSpacePackDescription"),
-    productSpacePackBenefits: Array.from({ length: 8 }, (_, i) => pick(`productSpacePackBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    productSpacePackBenefits: collectBenefits(pick, "productSpacePackBenefit", 8),
     extraDomainTitle: pick("extraDomainTitle"),
     extraDomainDescription: pick("extraDomainDescription"),
-    extraDomainBenefits: Array.from({ length: 8 }, (_, i) => pick(`extraDomainBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    extraDomainBenefits: collectBenefits(pick, "extraDomainBenefit", 8),
     extraEmployeeTitle: pick("extraEmployeeTitle"),
     extraEmployeeDescription: pick("extraEmployeeDescription"),
-    extraEmployeeBenefits: Array.from({ length: 8 }, (_, i) => pick(`extraEmployeeBenefit${i + 1}`)).filter((item) => item && !item.startsWith("customerApp.")),
+    extraEmployeeBenefits: collectBenefits(pick, "extraEmployeeBenefit", 8),
     oneTime: pick("oneTime"),
     perWebsite: pick("perWebsite"),
     productInfo: pick("productInfo"),

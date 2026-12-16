@@ -132,11 +132,11 @@ test("detail routes, media and currency keep predictable boundaries", () => {
   assert.equal(getStoreProductTab("faq"), "faq");
   assert.equal(
     resolveAppStoreHeroSrc({ productId: "design_pack", imagePath: null }),
-    "/brand/design-pack-product-visual.png",
+    "/brand/design-pack-product-visual.svg",
   );
   assert.equal(
     resolveAppStoreHeroSrc({ productId: "sales_partner", imagePath: null }),
-    "/brand/sales-partner-product-visual.png",
+    "/brand/sales-partner-product-visual.svg",
   );
   assert.equal(
     resolveAppStoreHeroSrc({ productId: "aipify_booking", imagePath: null }),

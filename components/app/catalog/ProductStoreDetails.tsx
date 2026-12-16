@@ -35,17 +35,27 @@ type Props = {
 
 const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${AppPremiumShell.focusRing}`;
 
-const BENEFIT_ICONS: AipifyIconDefinition[] = [
-  AIPIFY_APP_ICONS["nav.knowledge"],
-  AIPIFY_APP_ICONS["nav.team"],
-  AIPIFY_APP_ICONS["sales.referral"],
-  AIPIFY_APP_ICONS["sales.commission"],
-  AIPIFY_APP_ICONS["sales.analytics"],
-  AIPIFY_APP_ICONS["sales.leads"],
-  AIPIFY_APP_ICONS["comm.marketing"],
-  AIPIFY_APP_ICONS["comm.messages"],
-  AIPIFY_APP_ICONS["sales.settlement"],
-];
+const BENEFIT_ICON_FALLBACK: AipifyIconDefinition = AIPIFY_APP_ICONS["nav.knowledge"];
+
+function benefitIconForText(raw: string): AipifyIconDefinition {
+  const text = raw.toLowerCase();
+  if (/domain|domen|nettsted|website|site|globe/.test(text)) return AIPIFY_APP_ICONS["nav.domains"];
+  if (/ansatt|employee|seat|sete|team|rolle|role|onboard/.test(text)) return AIPIFY_APP_ICONS["nav.team"];
+  if (/provisjon|commission|settlement|oppgjør/.test(text)) return AIPIFY_APP_ICONS["sales.commission"];
+  if (/lenke|link|referral|henvisning/.test(text)) return AIPIFY_APP_ICONS["sales.referral"];
+  if (/statistikk|analytics|rapport|report/.test(text)) return AIPIFY_APP_ICONS["sales.analytics"];
+  if (/rekrut|seller|selger|lead/.test(text)) return AIPIFY_APP_ICONS["sales.leads"];
+  if (/marked|marketing|tema|theme|design|merkevare|brand/.test(text)) return AIPIFY_APP_ICONS["comm.marketing"];
+  if (/melding|message|chat|besøk|visitor|svar|answer/.test(text)) return AIPIFY_APP_ICONS["comm.messages"];
+  if (/faq|kunnskap|knowledge|rutine|document|dokument|prosedyre/.test(text)) {
+    return AIPIFY_APP_ICONS["nav.knowledge"];
+  }
+  if (/lagring|storage|gb/.test(text)) return AIPIFY_APP_ICONS["nav.domains"];
+  if (/kalender|calendar|booking|reserv|utleie|rental/.test(text)) {
+    return AIPIFY_APP_ICONS["nav.calendar"];
+  }
+  return BENEFIT_ICON_FALLBACK;
+}
 
 function splitBenefit(raw: string): { title: string; body: string | null } {
   const value = raw.trim();
@@ -136,9 +146,9 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
         <section aria-labelledby="product-benefits-heading" className="space-y-4 rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6">
           <h2 id="product-benefits-heading" className="font-semibold" style={{ fontSize: 20 }}>{labels.includedHeading}</h2>
           <ul className={STORE_FEATURE_GRID_CLASS}>
-            {benefits.map((benefit, index) => {
+            {benefits.map((benefit) => {
               const parts = splitBenefit(benefit);
-              const benefitIcon = BENEFIT_ICONS[index % BENEFIT_ICONS.length]!;
+              const benefitIcon = benefitIconForText(benefit);
               return (
                 <li key={benefit} className="flex min-w-0 items-start gap-3 rounded-xl border border-[var(--app-border)] p-4">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE]">
