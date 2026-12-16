@@ -4,7 +4,7 @@
  * Distinguishes publication workflow from public audience selection.
  */
 
-import type { CoreLocale } from "@/lib/i18n/config";
+import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { detectPlatformAdminMessageLocale } from "./platform-admin-answer-policy";
 
 export type PageCapabilityIntent =
@@ -64,20 +64,10 @@ export function detectPageCapabilityIntent(
 export function resolvePageCapabilityAnswerLocale(input: {
   message: string;
   uiLocale: string;
-}): CoreLocale {
+}): Locale {
   const detected = detectPlatformAdminMessageLocale(input.message);
   if (detected) return detected;
-  if (
-    input.uiLocale === "en" ||
-    input.uiLocale === "no" ||
-    input.uiLocale === "sv" ||
-    input.uiLocale === "da" ||
-    input.uiLocale === "pl" ||
-    input.uiLocale === "uk" ||
-    input.uiLocale === "es"
-  ) {
-    return input.uiLocale;
-  }
+  if (isValidLocale(input.uiLocale)) return input.uiLocale;
   return "en";
 }
 
@@ -92,7 +82,7 @@ const KC_HREF = "/platform/knowledge/evolution-center";
 
 function copyFor(
   intent: Exclude<PageCapabilityIntent, null>,
-  locale: CoreLocale,
+  locale: Locale,
 ): CapabilityCopy {
   if (intent === "kc_audience_public") {
     const byLocale: Record<string, string> = {
