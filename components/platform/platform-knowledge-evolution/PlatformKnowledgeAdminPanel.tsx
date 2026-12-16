@@ -516,7 +516,9 @@ export function PlatformKnowledgeAdminPanel({
   }
 
   return (
-    <div className={`${PlatformLayoutClasses.sectionGap} w-full`}>
+    <div
+      className={`${PlatformLayoutClasses.sectionGap} w-full pb-[max(1.5rem,var(--aipify-kompis-dock-clearance,0px))]`}
+    >
       <div>
         <h2 className="text-xl font-semibold text-slate-900">{heading}</h2>
         <p className={`mt-2 ${PlatformLayoutClasses.pageSubtitle}`}>{subtitle}</p>
