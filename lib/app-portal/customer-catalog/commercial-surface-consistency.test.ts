@@ -10,6 +10,11 @@ assert.ok(Array.isArray(snap.families));
 assert.ok(snap.families.length > 0);
 assert.ok(snap.reconcile != null);
 assert.ok(Array.isArray(snap.addonProductIds));
+assert.ok(Array.isArray(snap.activationGaps));
+assert.equal(snap.activationGaps.length, 0);
+assert.ok(snap.purchaseBlockedFamilies.includes("aipify_booking"));
+assert.ok(snap.purchaseBlockedFamilies.includes("design_pack"));
+assert.equal(snap.ok, true);
 
 const knowledge = listSharedCommercialKnowledgeFamilies();
 assert.ok(knowledge.length > 0);

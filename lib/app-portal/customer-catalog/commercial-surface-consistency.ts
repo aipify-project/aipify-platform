@@ -7,7 +7,10 @@ import {
   getCommercialProductKnowledge,
   listCommercialProductKnowledge,
 } from "@/lib/app-commerce/commercial-product-knowledge";
-import type { CommerceProductFamily } from "@/lib/app-commerce/commerce-product-activation-policy";
+import {
+  COMMERCE_PRODUCT_ACTIVATION_POLICY_V3,
+  type CommerceProductFamily,
+} from "@/lib/app-commerce/commerce-product-activation-policy";
 import {
   reconcileSealedCatalogAgainstCanonical,
   type CatalogReconcileReport,
@@ -20,6 +23,9 @@ export type CommercialSurfaceConsistencySnapshot = {
   families: CommerceProductFamily[];
   familyPlanCounts: Record<string, number>;
   addonProductIds: string[];
+  /** Families present in sealed catalog but missing from activation policy — must be empty. */
+  activationGaps: string[];
+  purchaseBlockedFamilies: CommerceProductFamily[];
   ok: boolean;
 };
 
@@ -32,12 +38,19 @@ export function buildCommercialSurfaceConsistencySnapshot(): CommercialSurfaceCo
   }
   const addons = buildSealedAddonCatalogProducts(new Set());
   const reconcile = reconcileSealedCatalogAgainstCanonical();
+  const policyFamilies = new Set(COMMERCE_PRODUCT_ACTIVATION_POLICY_V3.map((r) => r.family));
+  const activationGaps = families.filter((f) => !policyFamilies.has(f));
+  const purchaseBlockedFamilies = COMMERCE_PRODUCT_ACTIVATION_POLICY_V3.filter(
+    (r) => !r.mayOpenPurchase,
+  ).map((r) => r.family);
   return {
     reconcile,
     families,
     familyPlanCounts,
     addonProductIds: addons.map((p) => p.id),
-    ok: reconcile.ok,
+    activationGaps,
+    purchaseBlockedFamilies,
+    ok: reconcile.ok && activationGaps.length === 0,
   };
 }
 

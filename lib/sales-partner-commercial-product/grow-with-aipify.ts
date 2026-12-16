@@ -6,6 +6,7 @@
 
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
+import { getCommerceActivationRow } from "@/lib/app-commerce/commerce-product-activation-policy";
 import type { KompisProductAccessRead } from "@/lib/commercial-packages/portfolio-presentation";
 import { CAPACITY_NEAR_PERCENT } from "./dashboard-tabs";
 import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "./commercial-surfaces";
@@ -167,45 +168,44 @@ export function buildGrowWithAipifyModel(input: {
       });
     }
 
-    // 5) Design Pack / Booking — purchase only when genuinely available; else info/coming-soon.
-    if (input.designPackAvailable === true) {
+    // 5) Design Pack / Booking / Rental — gated by canonical activation policy (no parallel catalog).
+    const designPack = getCommerceActivationRow("design_pack");
+    const booking = getCommerceActivationRow("aipify_booking");
+    const rental = getCommerceActivationRow("aipify_rental");
+    const designOpen =
+      input.designPackAvailable === true && designPack.presentInCatalog && designPack.mayOpenPurchase;
+    const bookingOpen =
+      input.bookingConnectAvailable === true && booking.presentInCatalog && booking.mayOpenPurchase;
+
+    if (designPack.presentInCatalog) {
       items.push({
-        id: "design_pack",
-        kind: "module_upgrade",
+        id: designOpen ? "design_pack" : "design_pack_info",
+        kind: designOpen ? "module_upgrade" : "coming_soon",
         productKey: "design_pack",
         titleKey: "designPackTitle",
         benefitKey: "designPackBenefit",
         priceHintKey: null,
         href: catalogHref({ product: "design_pack" }),
         action: "learn_more",
-        comingSoon: false,
+        comingSoon: !designOpen,
       });
     }
 
-    if (input.bookingConnectAvailable === true) {
+    if (booking.presentInCatalog) {
       items.push({
-        id: "booking_connect",
-        kind: "module_upgrade",
+        id: bookingOpen ? "booking_connect" : "booking_info",
+        kind: bookingOpen ? "module_upgrade" : "coming_soon",
         productKey: "aipify_booking",
         titleKey: "bookingTitle",
-        benefitKey: "bookingBenefit",
+        benefitKey: bookingOpen ? "bookingBenefit" : "bookingComingSoonBenefit",
         priceHintKey: null,
         href: catalogHref({ product: "aipify_booking" }),
         action: "learn_more",
-        comingSoon: false,
+        comingSoon: !bookingOpen,
       });
-    } else {
-      items.push({
-        id: "booking_info",
-        kind: "coming_soon",
-        productKey: "aipify_booking",
-        titleKey: "bookingTitle",
-        benefitKey: "bookingComingSoonBenefit",
-        priceHintKey: null,
-        href: catalogHref({ product: "aipify_booking" }),
-        action: "learn_more",
-        comingSoon: true,
-      });
+    }
+
+    if (rental.presentInCatalog) {
       items.push({
         id: "rental_info",
         kind: "coming_soon",
@@ -215,7 +215,7 @@ export function buildGrowWithAipifyModel(input: {
         priceHintKey: null,
         href: catalogHref({ product: "aipify_rental" }),
         action: "learn_more",
-        comingSoon: true,
+        comingSoon: !rental.mayOpenPurchase,
       });
     }
 
