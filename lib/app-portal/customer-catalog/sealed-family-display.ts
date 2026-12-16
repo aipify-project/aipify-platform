@@ -216,11 +216,14 @@ export function attachSealedFamilyDisplayMatrix(
       quota: group.quota,
       quotaKind: "unit_count",
       annualRenewsQuotaMonthly: false,
-      prices: group.prices.map(({ amount, currency, interval, tax }) => ({
-        amount,
-        currency,
-        interval,
-        tax: tax ?? "exclusive",
+      prices: group.prices.map((price) => ({
+        amount: price.amount,
+        currency: price.currency,
+        interval: price.interval,
+        tax: price.tax ?? "exclusive",
+        // Preserve Core offer/variant bindings — sealed matrix never invents purchasability.
+        ...(price.offerId ? { offerId: price.offerId } : {}),
+        ...(price.variantKey ? { variantKey: price.variantKey } : {}),
       })),
     });
   }

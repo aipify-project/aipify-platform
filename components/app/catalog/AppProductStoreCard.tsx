@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { AipifyIcon, AipifyIconTile } from "@/components/ui/aipify-icon";
-import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import { CatalogAvailabilityBadge } from "./CatalogAvailabilityBadge";
 import { ProductStoreMedia } from "./ProductStoreMedia";
 import type { CatalogInterval, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
 import { resolveAppStoreProductIconId } from "@/lib/app-portal/customer-catalog/product-card-icons";
-import { catalogIntervalLabel, catalogProductStatus, formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
+import { catalogIntervalLabel, formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
 import { resolveDependencyProductLabel } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 import { STORE_MEDIA_ASPECT_CLASS } from "@/lib/app-portal/customer-catalog/store-geometry";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
@@ -26,6 +26,8 @@ type Props = {
   detailsHref: string;
   /** Kept for call-site compatibility; sales cards use one primary CTA only. */
   pricingHref: string;
+  /** Workspace license service status for paused/expired accuracy. */
+  licenseStatus?: string | null;
 };
 
 /**
@@ -34,7 +36,7 @@ type Props = {
  * Geometry: 2.15:1 media, 16px padding, price + CTA anchored bottom.
  */
 export function AppProductStoreCard({
-  product, title, description, benefits, labels, locale, interval, detailsHref, pricingHref,
+  product, title, description, benefits, labels, locale, interval, detailsHref, pricingHref, licenseStatus = null,
 }: Props) {
   void pricingHref;
   const icon = resolveAipifyProductIcon(resolveAppStoreProductIconId(product));
@@ -69,7 +71,7 @@ export function AppProductStoreCard({
             <h2 className="break-words text-base font-semibold tracking-tight text-[var(--app-text)]">
               <Link href={detailsHref} className={`hover:underline ${AppPremiumShell.focusRing}`}>{title}</Link>
             </h2>
-            <AipifyStatusBadge {...catalogProductStatus(product, labels)} />
+            <CatalogAvailabilityBadge product={product} labels={labels} licenseStatus={licenseStatus} />
           </div>
         </div>
         {description ? (
@@ -115,11 +117,18 @@ export function AppProductStoreCard({
               {showPlans ? labels.pricingHeading : labels.priceUnavailable}
             </p>
           )}
-          {/* One primary CTA → shared sales detail (no duplicate Productinfo / Administrer / Pris). */}
-          <Link href={detailsHref} className={primaryClass}>
-            <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
-            {ctaLabel}
-          </Link>
+          {/* One primary CTA — Open when owned, otherwise sales detail. */}
+          {product.state === "active" && product.openHref ? (
+            <Link href={product.openHref} className={primaryClass}>
+              <AipifyIcon icon={AIPIFY_APP_ICONS["action.open"]} size={16} />
+              {labels.openProduct}
+            </Link>
+          ) : (
+            <Link href={detailsHref} className={primaryClass}>
+              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={16} />
+              {ctaLabel}
+            </Link>
+          )}
         </div>
       </div>
     </article>

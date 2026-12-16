@@ -73,7 +73,6 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
       loadAppSoftwareCatalog(locale, { supabase, productReads }),
     ]);
     billing = billingResult.status === "fulfilled" ? billingResult.value : null;
-    billingUnavailable = billingResult.status === "rejected";
     storefront = storeResult.status === "fulfilled" ? storeResult.value : null;
     const commerceCatalog = await loadAppCommerceCatalog({ supabase, billing });
     commerceCheckoutEnabled = isAppCommerceCheckoutEnabled() && commerceCatalog.checkoutEnabled;
@@ -83,6 +82,10 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
         ...toBillingCatalogPayload(commerceCatalog),
       };
     }
+    // Invoice/RPC billing center failure must not blank sealed catalog prices.
+    // Only mark unavailable when we have neither billing center nor commerce products.
+    billingUnavailable =
+      billingResult.status === "rejected" && commerceCatalog.products.length === 0;
   } catch {
     billingUnavailable = true;
   }
@@ -145,7 +148,8 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
           <>
             <ProductStoreScrollTarget tab={tab} />
             <ProductStoreDetails product={focusedProduct} category={activeCategory} interval={interval}
-              tab={tab} labels={labels} locale={locale} />
+              tab={tab} labels={labels} locale={locale}
+              licenseStatus={productReads.license.licenseStatus} />
           </>
         ) : <CustomerProductCatalog
           labels={labels}
@@ -156,6 +160,7 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
           interval={interval}
           showIntervalToggle={showIntervalToggle}
           billingUnavailable={catalog.billingUnavailable}
+          licenseStatus={productReads.license.licenseStatus}
         />}
       </div>
     </AppHubShell>

@@ -85,8 +85,11 @@ export type CustomerCatalogLabels = {
   seeDesignPack: string;
   seePricesAndInfo: string;
   stateActive: string;
+  stateAvailable: string;
   stateLifetime: string;
   stateNotLicensed: string;
+  statePaused: string;
+  stateExpired: string;
   stateUnknown: string;
   stateComingLater: string;
   priceUnavailable: string;
@@ -98,10 +101,18 @@ export type CustomerCatalogLabels = {
   /** Single CTA for quote tiers. */
   contactUsCta: string;
   startPurchase: string;
-  /** Bestill Nå - År / Order now — yearly */
+  /** Single purchase CTA — Bestill nå / Order now (interval selected separately). */
+  orderNow: string;
+  /** Bestill Nå - År / Order now — yearly (legacy dual-CTA; prefer orderNow). */
   orderNowYear: string;
-  /** Bestill Nå - Måned / Order now — monthly */
+  /** Bestill Nå - Måned / Order now — monthly (legacy dual-CTA; prefer orderNow). */
   orderNowMonth: string;
+  packageColumn: string;
+  capacityColumn: string;
+  priceColumn: string;
+  annualSavingsColumn: string;
+  /** Template with `{amount}` — selected package total before checkout. */
+  orderTotal: string;
   purchasePending: string;
   purchaseError: string;
   openProduct: string;
@@ -217,8 +228,11 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     seeDesignPack: pick("seeDesignPack"),
     seePricesAndInfo: pick("seePricesAndInfo"),
     stateActive: pick("stateActive"),
+    stateAvailable: pick("stateAvailable"),
     stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),
+    statePaused: pick("statePaused"),
+    stateExpired: pick("stateExpired"),
     stateUnknown: pick("stateUnknown"),
     stateComingLater: pick("stateComingLater"),
     priceUnavailable: pick("priceUnavailable"),
@@ -227,8 +241,14 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     quotePrice: pick("quotePrice"),
     contactUsCta: pick("contactUsCta"),
     startPurchase: pick("startPurchase"),
+    orderNow: pick("orderNow"),
     orderNowYear: pick("orderNowYear"),
     orderNowMonth: pick("orderNowMonth"),
+    packageColumn: pick("packageColumn"),
+    capacityColumn: pick("capacityColumn"),
+    priceColumn: pick("priceColumn"),
+    annualSavingsColumn: pick("annualSavingsColumn"),
+    orderTotal: pick("orderTotal"),
     purchasePending: pick("purchasePending"),
     purchaseError: pick("purchaseError"),
     openProduct: pick("openProduct"),

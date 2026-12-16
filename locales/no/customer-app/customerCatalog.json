@@ -26,7 +26,7 @@
     "kompisWebDescription": "Gi besøkende rask hjelp direkte på nettstedet ditt. Kompis bruker bedriftens godkjente innhold til å svare på spørsmål og veilede kundene videre.\n\nAdministrer kunnskap, utseende og nettsteder fra Aipify — med tydelig svar-kapasitet, domener og temaer du styrer.",
     "kompisBedriftTitle": "Kompis Bedrift",
     "kompisBedriftDescription": "Gjør bedriftens kunnskap enklere å finne og bruke. Ansatte kan få hjelp med interne rutiner, dokumenter og prosedyrer gjennom Kompis, innenfor sine tilgangsrettigheter.\n\nVelg kapasitet etter antall ansattlisenser. Rollebasert tilgang og onboarding støttes uten å blande inn nettstedets besøkskanal.",
-    "stateActive": "Lisensiert · Aktiv",
+    "stateActive": "Aktiv lisens",
     "stateNotLicensed": "Ikke lisensiert",
     "stateUnknown": "Status er ikke tilgjengelig",
     "stateComingLater": "Kommer snart",
@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Krever Kompis Web — ekstra domener utvider en aktiv Web-lisens",
     "extraEmployeeBenefit4": "Sammenlign oppgraderinger — høyere Bedrift-plan kan bli billigere for mange lisenser",
     "extraEmployeeBenefit5": "Krever Kompis Bedrift — ansattlisenser gjelder bare med aktiv Bedrift-lisens",
-    "quotePlan": "Tilpasset",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "Etter avtale",
     "contactUsCta": "Kontakt oss",
     "salesPartnerBenefit9": "Provisjon og oppgjør — tydelig innsikt i kvalifiserende inntekter",
@@ -171,6 +171,15 @@
     "gettingStartedHeading": "Slik kommer du i gang",
     "quantityLabel": "Antall",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Sammenlign ekstra ansattlisenser med en oppgradering til neste plan før du bestiller."
+    "upgradeSuggestion": "Sammenlign ekstra ansattlisenser med en oppgradering til neste plan før du bestiller.",
+    "orderNow": "Bestill nå",
+    "packageColumn": "Pakke",
+    "capacityColumn": "Kapasitet",
+    "priceColumn": "Pris",
+    "annualSavingsColumn": "Årlig besparelse",
+    "orderTotal": "Totalt: {amount}",
+    "stateAvailable": "Tilgjengelig",
+    "statePaused": "Pauset lisens",
+    "stateExpired": "Utløpt lisens"
   }
 }

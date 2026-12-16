@@ -26,7 +26,7 @@
     "kompisWebDescription": "Give visitors fast help directly on your website. Buddy uses your approved business content to answer questions and guide customers onward.\n\nManage knowledge, appearance and websites from Aipify — with clear answer capacity, domains and themes you control.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Make company knowledge easier to find and use. Employees get help with internal routines, documents and procedures through Buddy, within their access rights.\n\nChoose capacity by employee licenses. Role-based access and onboarding stay separate from the website visitor channel.",
-    "stateActive": "Licensed · Active",
+    "stateActive": "Active license",
     "stateNotLicensed": "Not licensed",
     "stateUnknown": "Status unavailable",
     "stateComingLater": "Coming soon",
@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Requires Buddy Web — extra domains extend an active Web license",
     "extraEmployeeBenefit4": "Compare upgrades — a higher Bedrift plan may be cheaper for many licenses",
     "extraEmployeeBenefit5": "Requires Buddy Business — employee licenses only apply with an active license",
-    "quotePlan": "Custom",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "On request",
     "contactUsCta": "Contact us",
     "salesPartnerBenefit9": "Commission and settlement — clear earnings visibility for qualifying sales",
@@ -171,6 +171,15 @@
     "gettingStartedHeading": "How to get started",
     "quantityLabel": "Quantity",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Compare extra employee licenses with an upgrade to the next plan before you order."
+    "upgradeSuggestion": "Compare extra employee licenses with an upgrade to the next plan before you order.",
+    "orderNow": "Order now",
+    "packageColumn": "Package",
+    "capacityColumn": "Capacity",
+    "priceColumn": "Price",
+    "annualSavingsColumn": "Annual savings",
+    "orderTotal": "Total: {amount}",
+    "stateAvailable": "Available",
+    "statePaused": "Paused license",
+    "stateExpired": "Expired license"
   }
 }

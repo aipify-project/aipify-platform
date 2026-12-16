@@ -185,9 +185,9 @@ const plansSrc = readFileSync(
   "utf8",
 );
 assert.match(plansSrc, /purchaseClosed/);
-assert.match(plansSrc, /orderNowYear/);
-assert.match(plansSrc, /orderNowMonth/);
-assert.match(plansSrc, /storePlanGridClass|storePlanColsStyle/);
+assert.match(plansSrc, /labels\.orderNow/);
+assert.match(plansSrc, /billingInterval/);
+assert.match(plansSrc, /storePlanGridClass|storePlanColsStyle|compactTable/);
 assert.match(plansSrc, /product\.cart/);
 assert.match(plansSrc, /stateLifetime/);
 assert.doesNotMatch(plansSrc, /if \(product\.lifetime\) return/);

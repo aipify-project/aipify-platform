@@ -3,6 +3,8 @@ export type WebsiteKompisSessionContext = {
   authenticated: boolean;
   state: string;
   customer_id: string | null;
+  /** Fallback tenant key when customer_id is absent (matches Bedrift/module reads). */
+  organization_id?: string | null;
 };
 
 /** Existing Core reads. This adapter does not add SQL, grants, or writers. */
@@ -140,16 +142,24 @@ export async function readWebsiteKompisLicenseQuota(
   if (!context.authenticated || context.state === "unauthenticated") {
     return { kind: "unauthenticated" };
   }
-  if (context.state !== "ready" || !context.customer_id) {
+  // Same tenant resolution as Bedrift: customer_id ?? organization_id.
+  // False “Status unavailable” when org is ready but customer_id is null is a
+  // source defect — never invent ownership when both ids are missing.
+  const tenantId = context.customer_id ?? context.organization_id ?? null;
+  const readableStates = new Set([
+    "ready",
+    "license_inactive",
+    "subscription_inactive",
+  ]);
+  if (!tenantId || !readableStates.has(context.state)) {
     return { kind: "unavailable" };
   }
 
-  const customerId = context.customer_id;
   try {
     const [moduleResult, licenseResult, quotaResult] = await Promise.all([
-      ports.isTenantModuleEnabled(customerId),
-      ports.getLicensePlan(customerId),
-      ports.getAnswerQuota(customerId),
+      ports.isTenantModuleEnabled(tenantId),
+      ports.getLicensePlan(tenantId),
+      ports.getAnswerQuota(tenantId),
     ]);
     return mapWebsiteKompisLicenseQuotaRead({ moduleResult, licenseResult, quotaResult });
   } catch {

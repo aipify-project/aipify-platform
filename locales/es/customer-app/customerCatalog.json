@@ -26,7 +26,7 @@
     "kompisWebDescription": "Ofrece a los visitantes ayuda rápida directamente en tu sitio. Buddy usa el contenido aprobado de la empresa para responder preguntas y guiar a los clientes.\n\nAdministra conocimiento, apariencia y sitios desde Aipify — con capacidad de respuestas, dominios y temas que controlas.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Haz que el conocimiento de la empresa sea más fácil de encontrar y usar. Los empleados reciben ayuda con rutinas, documentos y tareas a través de Buddy dentro de sus permisos.\n\nAsientos, acceso por rol, procedimientos y capacidad de incorporación se mantienen separados de los canales de visitantes.",
-    "stateActive": "Con licencia · Activo",
+    "stateActive": "Licencia activa",
     "stateNotLicensed": "Sin licencia",
     "stateUnknown": "Estado no disponible",
     "stateComingLater": "Próximamente",
@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Mantiene los dominios aislados en contenido y capacidad",
     "extraEmployeeBenefit4": "Requiere Kompis Bedrift activo",
     "extraEmployeeBenefit5": "Ampliación de capacidad sin una mejora completa de plan",
-    "quotePlan": "Personalizado",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "Bajo consulta",
     "contactUsCta": "Contáctenos",
     "salesPartnerBenefit9": "Comisión y liquidación — visibilidad clara de ingresos cualificados",
@@ -171,6 +171,15 @@
     "gettingStartedHeading": "Cómo empezar",
     "quantityLabel": "Cantidad",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Compara asientos extra con una mejora al siguiente plan antes de pedir."
+    "upgradeSuggestion": "Compara asientos extra con una mejora al siguiente plan antes de pedir.",
+    "orderNow": "Pedir ahora",
+    "packageColumn": "Paquete",
+    "capacityColumn": "Capacidad",
+    "priceColumn": "Precio",
+    "annualSavingsColumn": "Ahorro anual",
+    "orderTotal": "Total: {amount}",
+    "stateAvailable": "Disponible",
+    "statePaused": "Licencia en pausa",
+    "stateExpired": "Licencia caducada"
   }
 }

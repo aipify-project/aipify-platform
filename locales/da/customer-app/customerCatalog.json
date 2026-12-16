@@ -26,7 +26,7 @@
     "kompisWebDescription": "Giv besøgende hurtig hjælp direkte på dit website. Kompis bruger virksomhedens godkendte indhold til at besvare spørgsmål og guide kunder videre.\n\nAdministrer viden, udseende og websites fra Aipify — med tydelig svarkapacitet, domæner og temaer, du styrer.",
     "kompisBedriftTitle": "Kompis Bedrift",
     "kompisBedriftDescription": "Gør virksomhedens viden lettere at finde og bruge. Medarbejdere kan få hjælp til interne rutiner, dokumenter og procedurer gennem Kompis, inden for deres adgangsrettigheder.\n\nVælg kapacitet efter antal medarbejderlicenser. Rollebaseret adgang og onboarding holdes adskilt fra webstedets besøgskanal.",
-    "stateActive": "Licenseret · Aktiv",
+    "stateActive": "Aktiv licens",
     "stateNotLicensed": "Ikke licenseret",
     "stateUnknown": "Status er ikke tilgængelig",
     "stateComingLater": "Kommer snart",
@@ -163,7 +163,7 @@
     "extraDomainBenefit5": "Holder domæner isolerede for indhold og kapacitet",
     "extraEmployeeBenefit4": "Kræver aktiv Kompis Bedrift",
     "extraEmployeeBenefit5": "Kapacitetsudvidelse uden fuld planopgradering",
-    "quotePlan": "Tilpasset",
+    "quotePlan": "Enterprise Plus",
     "quotePrice": "Efter aftale",
     "contactUsCta": "Kontakt os",
     "salesPartnerBenefit9": "Provision og afregning — klart overblik over kvalificeret indtjening",
@@ -171,6 +171,15 @@
     "gettingStartedHeading": "Sådan kommer du i gang",
     "quantityLabel": "Antal",
     "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
-    "upgradeSuggestion": "Sammenlign ekstra medarbejderlicenser med en opgradering til næste plan, før du bestiller."
+    "upgradeSuggestion": "Sammenlign ekstra medarbejderlicenser med en opgradering til næste plan, før du bestiller.",
+    "orderNow": "Bestil nu",
+    "packageColumn": "Pakke",
+    "capacityColumn": "Kapacitet",
+    "priceColumn": "Pris",
+    "annualSavingsColumn": "Årlig besparelse",
+    "orderTotal": "I alt: {amount}",
+    "stateAvailable": "Tilgængelig",
+    "statePaused": "Pauset licens",
+    "stateExpired": "Udløbet licens"
   }
 }

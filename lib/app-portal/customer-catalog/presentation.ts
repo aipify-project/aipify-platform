@@ -50,20 +50,59 @@ export function catalogIntervalLabel(interval: CatalogInterval, labels: Customer
   return interval === "year" ? labels.perYear : labels.perMonth;
 }
 
+export type CatalogAvailabilityTone =
+  | "available"
+  | "active"
+  | "coming_later"
+  | "unknown"
+  | "paused"
+  | "expired";
+
+export type CatalogAvailabilityPresentation = {
+  status: AipifyStatusIconId;
+  label: string;
+  tone: CatalogAvailabilityTone;
+};
+
+/**
+ * Catalog publication status — separate from purchase eligibility and workspace license details.
+ * Unowned published products → Available. Owned → Active license (or paused/expired when known).
+ * Never fold unknown into Available (would invent ownership).
+ */
 export function catalogProductStatus(
-  product: Pick<CatalogProduct, "state" | "lifetime">,
+  product: Pick<CatalogProduct, "state" | "lifetime" | "checkoutEnabled">,
   labels: CustomerCatalogLabels,
-): { status: AipifyStatusIconId; label: string } {
+  options?: { licenseStatus?: string | null },
+): CatalogAvailabilityPresentation {
   if (product.state === "active") {
-    return { status: "status.active", label: product.lifetime ? labels.stateLifetime : labels.stateActive };
+    const service = (options?.licenseStatus ?? "").trim().toLowerCase();
+    if (service === "paused" || service === "payment_paused") {
+      return {
+        status: "status.suspended",
+        label: labels.statePaused,
+        tone: "paused",
+      };
+    }
+    if (service === "expired" || service === "cancelled" || service === "canceled") {
+      return {
+        status: "status.expired",
+        label: labels.stateExpired,
+        tone: "expired",
+      };
+    }
+    return {
+      status: "status.active",
+      label: product.lifetime ? labels.stateLifetime : labels.stateActive,
+      tone: "active",
+    };
   }
-  // Booking / Rental and other release-gated cards may honestly say "coming soon".
-  // Never fold unknown into not_licensed — entitlement read failures stay unknown.
+  // Keep Coming soon only when the model still marks coming_later (ops-gated).
   if (product.state === "coming_later") {
-    return { status: "status.inactive", label: labels.stateComingLater };
+    return { status: "status.inactive", label: labels.stateComingLater, tone: "coming_later" };
   }
   if (product.state === "not_licensed") {
-    return { status: "status.inactive", label: labels.stateNotLicensed };
+    // Published / browseable unowned card — Available (checkout may still be restricted).
+    return { status: "status.success", label: labels.stateAvailable, tone: "available" };
   }
-  return { status: "status.unknown", label: labels.stateUnknown };
+  return { status: "status.unknown", label: labels.stateUnknown, tone: "unknown" };
 }

@@ -1,0 +1,338 @@
+AIPIFY — V7 COMMERCIAL COMPLETION — CONSOLIDATED OWNER YES PACK V2
+DATE: 2026-12-16
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO PROTECTED MUTATIONS UNTIL YES
+FEATURE_OWNER: PLATFORM (checkout/org/env) · CUSTOMER APP (store/checkout UI) · Agent 5 (Booking/Rental ops)
+REPO: aipify-project/aipify-platform
+BRANCH: agent1/p0-v7-final-commercial-completion
+CODE_PR: https://github.com/aipify-project/aipify-platform/pull/1058
+SELLER_PR_HELD: https://github.com/aipify-project/aipify-platform/pull/1057 (merge only after V7 commercial confirmation)
+
+THIS_PACK_PATH:
+  docs/platform/AIPIFY_AGENT_1_V7_COMMERCIAL_COMPLETION_CONSOLIDATED_YES_PACK_V2.text
+  (SHA-256 printed after commit/push — see section ARTIFACT HASHES)
+
+========================================================================
+PURPOSE
+========================================================================
+One consolidated approval package for remaining protected actions so V7
+Product Store reaches commercial readiness across ALL 11 products.
+
+Ordinary code (price UX, capacity i18n, Design Pack clip, sealed offerId
+preservation, billingUnavailable scoping) ships via PR #1058 without YES.
+
+This pack does NOT authorize Marketplace, seller-catalog merge, Stripe
+product recreation for already-bound prices, or real charges without the
+named purchase token.
+
+One ordinary purchase validates the shared chain only. Binding readiness
+for every variant/interval is listed per product below.
+
+========================================================================
+ALREADY DONE — DO NOT RE-APPROVE / DO NOT RECREATE
+========================================================================
+- Sealed LIVE Stripe bind for owner manifest + Booking/Rental/Storage rows
+  with explicit price_… IDs (see ARTIFACT HASHES).
+- Finance RLS P0 Production apply.
+- Booking/Rental overlap SQL Production (Agent 5).
+- V7 ordinary Product Store code in PR #1058.
+
+========================================================================
+ARTIFACT HASHES (SHA-256 · full digests)
+========================================================================
+Prior stage packs / contracts (committed on repo):
+
+docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_STAGES_CONDITIONAL_YES_PACK_V5.text
+  SHA-256: 73280bbb89df40318691cd05ad39d4b2add9cf9a5822beea1ec16c0515b06569
+
+docs/platform/AIPIFY_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_YES_PACK_V1.text
+  SHA-256: 1ad40d89edc289e5c353b8b929be03c00689c07bf220fc6af5915c862fa1cc8b
+
+docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
+  SHA-256: e2bf903440f9087d6f45b20a48c9795367c3312ea4095cfd0a5994dea9a6191c
+
+docs/platform/AIPIFY_AGENT_1_PRODUCT_STORE_V7_FINAL_COMMERCIAL_COMPLETION_RESULT.text
+  SHA-256: 0dae13093cdc5dce20296a5689ab1a22aa04798ec954f45f24ddadd77ebe09b8
+
+lib/app-commerce/stripe-live-owner-price-manifest-v1.ts
+  SHA-256: b83339c62f75529d464fdf0443d35576b92b8028c07bd833e25607e57b0d4530
+
+lib/app-commerce/stripe-live-booking-rental-manifest-v1.ts
+  SHA-256: aa44179aceac80d63c51c7ee7711d04dbdca25050c8b7ed5ab1986f3f73e346e
+
+lib/app-commerce/stripe-live-storage-manifest-v2.ts
+  SHA-256: 2ade8e26392454786b8294bbf36b072791b41799f8208efb92b41b82eff99975
+
+lib/app-commerce/stripe-live-space-pack-manifest-v2.ts
+  SHA-256: 07c6fc051c8f3fcf1bb8995e5247cc7999f91556a5545f4a73c8115d85733553
+
+lib/app-commerce/space-pack-manifest-gap-v4.ts
+  SHA-256: 96bc6b33edb66c51b254344d80b455710862eadd8a1c29f802c1c45704ed3737
+
+lib/app-commerce/commerce-product-activation-policy.ts
+  SHA-256: 93db0a80a8a8489a3ef8cd126fda23e607cb94f0ec9503ac9aee767489a315f4
+
+lib/app-commerce/commercial-journey-readiness-v2.ts
+  SHA-256: 1f97d0f375e60a8f9bfa336f704cfb51bb21e6894390ceac48c0d4782427003c
+
+docs/architecture/AIPIFY_AGENT_5_TO_AGENT_1_BOOKING_RENTAL_PURCHASE_ENTITLEMENT_MENU_HANDOFF_V6.text
+  (Booking/Rental purchase-open peer handoff — purchase stays closed until Token G)
+
+========================================================================
+ENVIRONMENT / TARGETS
+========================================================================
+Environment: Production LIVE
+Projects (both required for checkout/org tokens):
+  - aipify-platform
+  - aipify-platform-iz5z
+
+Env targets (protected):
+  - AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID=<uuid>
+  - AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1
+  - Design Pack / Space Pack / Booking-Rental gates per tokens below
+    (existing gate modules — no second checkout)
+
+Rollback (nondestructive):
+  - Unset checkout flag and/or allowed organization ID
+  - Keep Booking/Rental purchasable=false until Token G
+  - Never cancel Stripe subscriptions or delete customer orgs
+  - Never recreate Stripe prices that already have explicit LIVE IDs
+
+========================================================================
+ALL 11 PRODUCTS — BINDING / CHECKOUT READINESS (MANIFEST EVIDENCE)
+========================================================================
+Legend:
+  Stripe ID = explicit LIVE price_… in sealed manifest (repo)
+  LIVE RO retrieve = NOT re-run this session (verifiedAgainstLive=false without secret)
+  Checkout open = may receive purchase CTA after Tokens C+D (and product-specific token)
+
+1) Kompis Web
+   Variants: Standard, Pro · Intervals: month, year
+   Manifest keys: buddy_web_standard_{month,year}, buddy_web_pro_{month,year}
+   Stripe LIVE IDs: PRESENT (4/4)
+   Core offer binding: via sealed matrix + Core offerId when amount matches
+   Entitlement/capacity: website + answers + storage from Core package contracts
+   Checkout after: Tokens C + D
+   Remaining: C + D (+ E for shared-chain proof)
+
+2) Kompis Bedrift
+   Variants: Starter, Professional, Business, Enterprise (+ Enterprise Plus quote)
+   Intervals: month, year
+   Manifest: buddy_business_{starter,professional,business,enterprise}_{month,year}
+   Stripe LIVE IDs: PRESENT (8/8)
+   Quote tier: Enterprise Plus — contact CTA only (no Stripe bind)
+   Checkout after: Tokens C + D
+   Remaining: C + D (+ E)
+
+3) Sales Partner
+   Variants: Starter, Business, Professional, Enterprise (+ Enterprise Plus quote)
+   Intervals: month, year
+   Manifest: sales_partner_{starter,business,professional,enterprise}_{month,year}
+   Stripe LIVE IDs: PRESENT (8/8) including starter_month
+   Checkout after: Tokens C + D
+   Remaining: C + D (+ E). Default first purchase candidate: sales_partner_starter_month
+
+4) Design Pack — REQUIRED for V7 commercial readiness
+   Variant: one_time
+   Manifest: design_pack_one_time
+   Stripe LIVE ID: PRESENT (price_1UkRu5JYPkrdM68VKnLrnxNj)
+   Checkout: CLOSED until Token F (YES_DESIGN_PACK_CHECKOUT_LIVE)
+   Entitlement: website-specific one-time; requires Kompis Web
+   Remaining: Token F (after C+D so shared checkout exists)
+
+5) Booking
+   Variants: Solo…Enterprise · month/year (12 paid) + Enterprise Plus quote
+   Stripe LIVE IDs: PRESENT (12/12) in booking-rental manifest
+   Purchase: DISABLED until Agent 5 ops + Token G
+   Bindings: RECONCILED in manifest — do not recreate
+   Remaining: Agent 5 confirmation + Token G (not required to open purchase
+   for other products; required for Booking commercial open)
+
+6) Rental
+   Variants: Solo…Enterprise · month/year (12 paid) + Enterprise Plus quote
+   Stripe LIVE IDs: PRESENT (12/12)
+   Purchase: DISABLED until Agent 5 ops + Token G
+   Bindings: RECONCILED — do not recreate
+   Remaining: Agent 5 + Token G
+
+7) Storage
+   Variants: 5/10/25/50/100/250 GB · month/year
+   Stripe LIVE IDs: PRESENT (12/12)
+   Checkout after: Tokens C + D
+   Remaining: C + D (+ E)
+
+8) FAQ Space Pack — REQUIRED for V7 commercial readiness
+   Intervals: month, year
+   Manifest keys: faq_space_pack_{month,year}
+   Stripe LIVE IDs: MISSING (null × 2) — gap module space-pack-manifest-gap-v4
+   Remaining: Token H with owner-supplied LIVE price IDs (or YES to create then bind)
+   Do not invent price IDs. Do not re-bind sealed 51.
+
+9) Product Space Pack — REQUIRED for V7 commercial readiness
+   Intervals: month, year
+   Manifest keys: product_space_pack_{month,year}
+   Stripe LIVE IDs: MISSING (null × 2)
+   Remaining: Token H (same bind action as FAQ Space Pack)
+
+10) Extra Domain
+    Variants: Standard/Pro · month/year · quantity · 40% discount path in product copy
+    Manifest: buddy_web_extra_{standard,pro}_{month,year}
+    Stripe LIVE IDs: PRESENT (4/4)
+    Checkout after: Tokens C + D
+    Remaining: C + D (+ E)
+
+11) Extra Employee
+    Intervals: month, year · quantity
+    Manifest: buddy_business_extra_employee_{month,year}
+    Stripe LIVE IDs: PRESENT (2/2)
+    Checkout after: Tokens C + D
+    Remaining: C + D (+ E)
+
+Shared purchase chain (existing — not rebuilt):
+  ProductStorePlans → CatalogPurchaseModal → createAppCommerceCheckout
+  → Stripe → webhook → Core entitlement/capacity → menu
+  Invoice/subscription: get_customer_billing_center + Stripe hosted invoices
+  Product Store false “Fakturadetaljer” when commerce prices exist: fixed in #1058
+
+========================================================================
+INDIVIDUALLY SCOPED APPROVAL TOKENS (MANDATORY ORDER)
+========================================================================
+
+TOKEN A — Agent 2 prerequisite (peer; not Agent 1 mutation)
+  Confirm passwordless ready for demo@aipify.ai
+  No Agent 1 YES text — peer confirmation only
+
+TOKEN B — Demo ordinary customer organization
+  Exact reply:
+
+YES_PRODUCTION_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_V1
+organization_number=<verified digits>
+owner_email=demo@aipify.ai
+
+  Pack SHA-256: 1ad40d89edc289e5c353b8b929be03c00689c07bf220fc6af5915c862fa1cc8b
+  Path: docs/platform/AIPIFY_AIPIFY_DEMO_ORDINARY_CUSTOMER_ORG_YES_PACK_V1.text
+  Effect: create/activate Demo ordinary customer org (not lifetime Platform owner)
+  Verify: RO return organization_id UUID
+
+TOKEN C — Authorized purchase organization (both Production projects)
+  Exact reply:
+
+YES_AUTHORIZED_CUSTOMER_ORG
+organization_id=<uuid from Token B>
+
+  Pack SHA-256: e2bf903440f9087d6f45b20a48c9795367c3312ea4095cfd0a5994dea9a6191c
+  Path: docs/platform/AIPIFY_PRODUCTION_CHECKOUT_AND_AUTHORIZED_ORG_YES_PACK_V1.text
+  Effect: set AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID on BOTH Production projects
+  Verify: non-authorized orgs remain fail-closed
+
+TOKEN D — Production checkout flags (both projects)
+  Exact reply:
+
+YES_PRODUCTION_CHECKOUT_FLAGS
+
+  Effect: AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on BOTH Production projects
+  Never TEST flags. Does NOT open Design Pack, Booking, Rental, or Space Pack alone.
+  Opens purchase CTAs for products with mayOpenPurchase=true and Core offerId:
+    Kompis Web · Kompis Bedrift · Sales Partner · Storage · Extra Domain · Extra Employee
+  Verify: unauthorized org still blocked; Booking/Rental/Design Pack/Space Pack still closed
+
+TOKEN E — Controlled first ordinary purchase (shared chain proof)
+  Exact reply:
+
+YES_FIRST_ORDINARY_APP_PURCHASE
+product=sales_partner_starter_month
+organization_id=<uuid>
+amount_minor=49900
+currency=nok
+
+  (Owner may substitute another named manifest key + matching amount_minor.)
+  Effect: authorize one real charge on Demo org OR owner-performed purchase with
+  Agent 1 redacted entitlement + capacity + menu evidence
+  Does NOT prove Design Pack / Space Pack / Booking / Rental bindings alone
+
+TOKEN F — Design Pack checkout LIVE (REQUIRED for V7 commercial readiness)
+  Exact reply:
+
+YES_DESIGN_PACK_CHECKOUT_LIVE
+organization_id=<uuid>
+stripe_price_id=price_1UkRu5JYPkrdM68VKnLrnxNj
+
+  Effect: open one_time Design Pack purchase using existing LIVE price (no recreate)
+  Verify: requires Kompis Web; entitlement website-scoped; no subscription recurrence
+
+TOKEN G — Booking / Rental purchase open (purchase may stay disabled until Agent 5)
+  Exact reply (only after Agent 5 operational confirmation):
+
+YES_BOOKING_RENTAL_PURCHASE_CHECKOUT_OPEN_AIPIFY_GROUP_AS
+
+  Effect: set purchasable=true for Booking/Rental using existing 24 LIVE prices
+  Do NOT recreate Stripe products/prices
+  Until this token: purchase disabled; bindings remain reconciled in manifest
+
+TOKEN H — FAQ + Product Space Pack LIVE bind (REQUIRED for V7 commercial readiness)
+  Exact reply (owner supplies LIVE IDs — Agent 1 does not invent):
+
+YES_PRODUCTION_SPACE_PACK_LIVE_BIND
+faq_space_pack_month=price_<LIVE>
+faq_space_pack_year=price_<LIVE>
+product_space_pack_month=price_<LIVE>
+product_space_pack_year=price_<LIVE>
+currency=nok
+environment=production_both_projects
+
+  If LIVE prices do not yet exist, owner must first authorize Stripe create
+  under a separate named reply (same pack, explicit):
+
+YES_PRODUCTION_SPACE_PACK_STRIPE_CREATE_THEN_BIND
+amounts_minor=<owner-confirmed four amounts>
+currency=nok
+
+  Then Agent 1 creates LIVE prices once, records IDs, binds via Token H format.
+  Do not re-bind or recreate the sealed 51 / owner-manifest / booking-rental / storage IDs.
+
+TOKEN I — (optional later) Retire authenticated /partners shell
+  YES_RETIRE_AUTHENTICATED_PARTNERS_SHELL
+  Only after native Selgerpanel visual QA — not required for Product Store V7
+  commercial readiness of the 11 products.
+
+========================================================================
+MINIMAL SEQUENCE FOR V7 COMMERCIAL_COMPLETE (ALL 11)
+========================================================================
+A (Agent 2) → B → C → D → E (shared chain)
+→ F (Design Pack required)
+→ H (Space Packs required; create-then-bind if IDs missing)
+→ G when Agent 5 confirms (Booking/Rental purchase open; bindings already present)
+
+After F+H+C+D+E and G either executed or explicitly deferred with bindings OK:
+  CODE_COMPLETE + COMMERCIAL_COMPLETE can be claimed for V7
+  Then merge seller catalog PR #1057 when green
+  Marketplace: not started
+
+========================================================================
+OUT OF SCOPE
+========================================================================
+- Marketplace
+- New products / Aipify Voice
+- Rebuilding checkout, webhook, entitlement, or invoice systems
+- Stripe writes / SQL / env / real charges before exact YES text above
+- Merging #1057 before V7 commercial confirmation
+
+END — Aipify works for you.
+
+THIS_PACK_SHA256_AFTER_CONTENT_FREEZE:
+  e716bd2bf029a31b879dd7af641a8bd3fd7220115b4eb5e519bec796a80d6d7b
+
+---
+ADDENDUM 2026-12-16 — PRODUCT STATUS ACTIVATION FINAL
+Shared Available / Active license pills shipped in code (CatalogAvailabilityBadge).
+Buddy Web tenant fallback + billingUnavailable scoping fixed at source.
+Booking/Rental catalog Available + purchaseClosed; Token G still required to open checkout.
+Space Pack still Token H. Design Pack still Token F.
+Status RESULT: docs/platform/AIPIFY_AGENT_1_V7_PRODUCT_STATUS_ACTIVATION_FINAL_RESULT.text
+No change to Tokens A–I semantics. No protected mutations authorized by this addendum.
+
+PACK_BODY_SHA256_CONTENT_FREEZE:
+70691a501b7e56327f333d43b478d7474477d321b0aff72f2d7cde966b771881
+
+STATUS_ACTIVATION_RESULT_SHA256:
+f6e6ccc912d3aaa9c37666e8c6d5b0a064e97d8ef16a18bf4a04f71cdf8f4d2d

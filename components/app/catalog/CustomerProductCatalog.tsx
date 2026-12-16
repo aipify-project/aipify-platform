@@ -35,6 +35,7 @@ type Props = {
   interval: CatalogInterval | null;
   showIntervalToggle: boolean;
   billingUnavailable: boolean;
+  licenseStatus?: string | null;
 };
 
 const categoryIcons = {
@@ -56,6 +57,7 @@ const unselected = "border-[var(--app-border)] bg-[var(--app-card)] text-[var(--
 
 export function CustomerProductCatalog({
   labels, locale, categories, products, activeCategory, interval, showIntervalToggle, billingUnavailable,
+  licenseStatus = null,
 }: Props) {
   return (
     <div className="min-w-0 space-y-6">
@@ -110,6 +112,7 @@ export function CustomerProductCatalog({
               labels={labels} locale={locale} interval={interval}
               detailsHref={catalogHref({ category: activeCategory, interval, product: product.id })}
               pricingHref={`${catalogHref({ category: activeCategory, interval, product: product.id })}#plans`}
+              licenseStatus={licenseStatus}
             />
           ))}
         </div>
