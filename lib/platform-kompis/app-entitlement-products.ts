@@ -12,21 +12,44 @@ import {
   isRawTechnicalIdentifier,
   resolveCustomerFacingFeatureLabel,
 } from "@/lib/commercial-packages/package-presentation";
+import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kompis-product-access";
+import { buildWorkspaceProductCards } from "@/lib/commercial-packages/product-hero";
+import {
+  productAccessReadsUnavailable,
+} from "@/lib/commercial-packages/portfolio-presentation";
 import type { Translator } from "@/lib/i18n/translate";
+import { buildAppEntitlementCommercialAppendix } from "./app-commercial-intelligence";
 
 export function isAppEntitlementProductsQuery(message: string): boolean {
   const q = message.trim().toLowerCase().replace(/[?!.]+$/g, "");
   if (!q) return false;
+  // Order/buy/bestille belong to commercial discovery — not owned-product entitlement.
+  if (/\b(bestille|bestill|order|buy|kjøp|köp|køb|purchase)\b/.test(q)) {
+    return false;
+  }
+  // Norwegian "hvilken" / "hvilke" both count; modules and products.
   if (
-    /\b(hvilke|which|what)\b.+\b(produkter|products|moduler|modules)\b/.test(q) &&
-    /\b(kan|can|bruke|use|available|tilgjengelig|have|har)\b/.test(q)
+    /\b(hvilke|hvilken|which|what|vilka|jakie|які|qué)\b.+\b(produkter|products|moduler|modules|produkt|moduły|модул)\b/.test(
+      q,
+    ) &&
+    /\b(kan|can|bruke|use|available|tilgjengelig|have|har|använda|bruge|używać|використовувати)\b/.test(
+      q,
+    )
   ) {
     return true;
   }
-  if (/\b(products|produkter)\b.+\b(can i use|kan jeg bruke|available to me|tilgjengelig for meg)\b/.test(q)) {
+  if (
+    /\b(products|produkter)\b.+\b(can i use|kan jeg bruke|available to me|tilgjengelig for meg)\b/.test(
+      q,
+    )
+  ) {
     return true;
   }
-  if (/^(hvilke produkter kan jeg bruke|which products can i use)$/.test(q)) {
+  if (
+    /^(hvilke produkter kan jeg bruke|hvilken produkter kan jeg bruke|which products can i use)$/.test(
+      q,
+    )
+  ) {
     return true;
   }
   return false;
@@ -123,24 +146,29 @@ export function buildAppDesignPackActivationAnswer(input: {
 export async function buildAppEntitlementProductsAnswer(input: {
   supabase: SupabaseClient;
   t: Translator;
+  locale?: string;
 }): Promise<AppEntitlementProductsAnswer | { ok: false; errorCode: "entitlement_unavailable" }> {
   const { t, supabase } = input;
+  const locale = input.locale ?? "en";
   try {
-    const [billingRaw, modulesRaw, licenseRaw] = await Promise.all([
+    const [billingRaw, modulesRaw, licenseRaw, portfolio] = await Promise.all([
       getCustomerBillingCenter(supabase).catch(() => null),
       getCustomerModulesCenter(supabase).catch(() => null),
       Promise.resolve(supabase.rpc("get_customer_license_center"))
         .then((r) => (r && typeof r === "object" && "data" in r ? (r as { data: unknown }).data : null))
         .catch(() => null),
+      loadSubscriptionProductReads().catch(() => null),
     ]);
 
     const billingFailed = billingRaw === null;
     const modulesFailed = modulesRaw === null;
     const billing = parseBillingCenter(billingRaw);
     const modules = parseModulesCenter(modulesRaw);
+    const portfolioUnavailable =
+      !portfolio || productAccessReadsUnavailable(portfolio.access);
 
-    // Both authoritative reads failed — unavailable, not a fake Starter catalog.
-    if (billingFailed && modulesFailed && licenseRaw == null) {
+    // All authoritative reads failed — unavailable, not a fake empty catalog.
+    if (billingFailed && modulesFailed && licenseRaw == null && !portfolio) {
       return { ok: false, errorCode: "entitlement_unavailable" };
     }
 
@@ -160,7 +188,26 @@ export async function buildAppEntitlementProductsAnswer(input: {
       (modules.installed_modules ?? []) as Array<Record<string, unknown>>,
       localizeFeature,
     );
-    const owned = [...new Set([...ownedFromBilling, ...ownedFromModules])];
+
+    const portfolioOwned: string[] = [];
+    if (portfolio && !portfolioUnavailable) {
+      const cards = buildWorkspaceProductCards(portfolio.access);
+      for (const card of cards) {
+        if (!card.inMyProducts) continue;
+        const labelKey =
+          card.id === "kompis_web"
+            ? "customerApp.customerCatalog.kompisWebTitle"
+            : card.id === "kompis_bedrift"
+              ? "customerApp.customerCatalog.kompisBedriftTitle"
+              : "customerApp.customerCatalog.salesPartnerTitle";
+        const label = t(labelKey);
+        if (label && !label.startsWith("customerApp.")) {
+          portfolioOwned.push(label);
+        }
+      }
+    }
+
+    const owned = [...new Set([...ownedFromBilling, ...ownedFromModules, ...portfolioOwned])];
 
     const available = uniqueLabels(
       (modules.available_modules ?? []) as Array<Record<string, unknown>>,
@@ -177,19 +224,20 @@ export async function buildAppEntitlementProductsAnswer(input: {
         ? modules.current_package.trim()
         : null;
     const licensePackage = licensePlanLabel(licenseRaw);
+    const portfolioPlan = portfolio?.license.planName?.trim() || null;
 
-    // Prefer license-center naming when billing only reports a generic starter with no modules.
+    // Prefer license-center / portfolio naming when billing only reports a generic starter with no modules.
     const looksLikeUnverifiedStarter =
       Boolean(billingPackage) &&
       /starter/i.test(billingPackage!) &&
       owned.length === 0 &&
       available.length === 0 &&
-      Boolean(licensePackage) &&
-      !/starter/i.test(licensePackage!);
+      Boolean(licensePackage || portfolioPlan) &&
+      !/starter/i.test((licensePackage ?? portfolioPlan)!);
 
     const packageLabel = looksLikeUnverifiedStarter
-      ? licensePackage
-      : billingPackage ?? modulesPackage ?? licensePackage;
+      ? licensePackage ?? portfolioPlan
+      : billingPackage ?? modulesPackage ?? licensePackage ?? portfolioPlan;
 
     const lines: string[] = [];
     if (packageLabel) {
@@ -199,7 +247,7 @@ export async function buildAppEntitlementProductsAnswer(input: {
           packageLabel,
         ),
       );
-    } else if (billingFailed || modulesFailed) {
+    } else if (billingFailed || modulesFailed || portfolioUnavailable) {
       lines.push(t("platform.platformKompis.assistant.appProductsPlanUnverified"));
     }
 
@@ -208,7 +256,8 @@ export async function buildAppEntitlementProductsAnswer(input: {
       for (const name of owned.slice(0, 12)) {
         lines.push(`• ${name}`);
       }
-    } else if (modulesFailed && billingFailed) {
+    } else if ((modulesFailed && billingFailed) || portfolioUnavailable) {
+      // Failed entitlement read must never be presented as confirmed zero products.
       lines.push(t("platform.platformKompis.assistant.appProductsOwnedUnverified"));
     } else {
       lines.push(t("platform.platformKompis.assistant.appProductsOwnedEmpty"));
@@ -220,40 +269,45 @@ export async function buildAppEntitlementProductsAnswer(input: {
       for (const name of available.slice(0, 8)) {
         lines.push(`• ${name}`);
       }
-    } else if (!modulesFailed) {
-      lines.push("");
-      lines.push(t("platform.platformKompis.assistant.appProductsAvailableEmpty"));
-    } else {
-      lines.push("");
-      lines.push(t("platform.platformKompis.assistant.appProductsAvailableUnverified"));
     }
 
     lines.push("");
     lines.push(t("platform.platformKompis.assistant.appProductsDesignPackNote"));
-    lines.push("");
-    lines.push(t("platform.platformKompis.assistant.appProductsNextStep"));
+
+    const commercial = await buildAppEntitlementCommercialAppendix({ t, locale }).catch(() => null);
+    if (commercial?.appendix) {
+      lines.push("");
+      lines.push(commercial.appendix);
+    } else {
+      lines.push("");
+      lines.push(t("platform.platformKompis.assistant.appProductsNextStep"));
+    }
 
     if (
       !billing.has_customer &&
       !modules.has_customer &&
       owned.length === 0 &&
       available.length === 0 &&
-      !packageLabel
+      !packageLabel &&
+      !portfolio
     ) {
       return { ok: false, errorCode: "entitlement_unavailable" };
     }
 
     const confidence: "high" | "medium" =
-      owned.length > 0 || available.length > 0
+      owned.length > 0 || available.length > 0 || Boolean(commercial?.appendix)
         ? "high"
-        : packageLabel && !looksLikeUnverifiedStarter
-          ? "medium"
-          : "medium";
+        : "medium";
+
+    const actionKeys = [
+      "subscription",
+      ...((commercial?.actionKeys ?? []).filter((k) => k !== "subscription") as string[]),
+    ].slice(0, 3);
 
     return {
       ok: true,
       answer: lines.filter(Boolean).join("\n").trim(),
-      actionKeys: ["subscription"],
+      actionKeys,
       confidence,
     };
   } catch {

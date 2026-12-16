@@ -61,6 +61,8 @@ export async function POST(request: NextRequest) {
       "portalStructure",
       // commercialPackages.* feature labels live under the settings split.
       "settings",
+      // Product store titles for APP commercial / entitlement answers.
+      "customerCatalog",
     ]);
     const t = createTranslator({ ...dict, customerApp: customerAppDict.customerApp });
 
