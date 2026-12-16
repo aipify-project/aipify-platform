@@ -104,12 +104,13 @@ export function ProductStorePlans({ product, title, description, labels, locale,
             const yearPrice = plan.prices.find((p) => p.interval === "year");
             const oneTimePrice = plan.prices.find((p) => p.interval === "one_time");
             const savings = computeAnnualSavings(monthPrice?.amount, yearPrice?.amount);
-            const savingsText =
+            const savingsAmountText =
               savings && yearPrice
-                ? labels.annualSavings.replace(
-                    "{amount}",
-                    formatCatalogPrice(savings.savingsMajor, yearPrice.currency, locale),
-                  )
+                ? formatCatalogPrice(savings.savingsMajor, yearPrice.currency, locale)
+                : null;
+            const savingsText =
+              savingsAmountText
+                ? labels.annualSavings.replace("{amount}", savingsAmountText)
                 : null;
             const picked = selected?.id === plan.id;
             const isPopular = plan.id === popularId;
