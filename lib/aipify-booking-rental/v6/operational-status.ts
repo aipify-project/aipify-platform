@@ -226,4 +226,9 @@ export const V6_SQL_ARTIFACTS = {
     "dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60",
   applied: false,
   targetWhenAuthorized: "qbcqoixhrvhnuwphefvw",
+  ownerYesToken:
+    "YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS",
+  nonProductionVerified: true,
+  nonProductionEvidencePath:
+    "docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_NONPROD_OVERLAP_RUNTIME_EVIDENCE.text",
 } as const;

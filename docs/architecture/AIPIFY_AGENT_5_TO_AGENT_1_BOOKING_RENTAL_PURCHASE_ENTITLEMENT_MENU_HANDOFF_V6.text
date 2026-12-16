@@ -1,0 +1,97 @@
+AIPIFY AGENT 5 → AGENT 1 — BOOKING / RENTAL PURCHASE → ENTITLEMENT → MENU HANDOFF V6
+Date: 2026-12-16
+From: Agent 5 (Booking / Rental / Calendar / Connect)
+To: Agent 1 (Commercial / Stripe / entitlements)
+Status: COORDINATION READY — checkout remains CLOSED
+EXECUTED_PURCHASE=false
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+
+Coordinate purchase → entitlement → APP menu / product access for two independent
+paid products without opening checkout and without mutating the 24 verified LIVE
+Stripe price bindings.
+
+════════════════════════════════════════════════════════════════════════
+PRESERVE (DO NOT RECREATE / REBIND)
+════════════════════════════════════════════════════════════════════════
+
+Booking LIVE Stripe prices: 12 (monthly + yearly × 6 tiers)
+Rental LIVE Stripe prices: 12 (monthly + yearly × 6 tiers)
+Total bindings to preserve: 24
+Registry: lib/aipify-booking-rental/stripe-registries.ts
+purchasable / CHECKOUT_OPEN_FOR_BOOKING_RENTAL: false
+No new Stripe prices, products, or catalog objects from this lane.
+
+════════════════════════════════════════════════════════════════════════
+PRODUCT KEYS (INDEPENDENT)
+════════════════════════════════════════════════════════════════════════
+
+aipify_booking  → APP routes /app/appointments (+ related appointment surfaces)
+                  nav id: appointmentBookingEngine
+
+aipify_rental   → APP route /app/rental
+                  nav id: aipifyRentalEngine
+
+Booking entitlement MUST NOT imply Rental entitlement (and reverse).
+
+Capacity model: unique bookable objects/resources (not listings / SKUs / channels).
+Tiers: solo 1–5 · starter 6–15 · professional 16–30 · business 31–45 ·
+       premium 46–70 · enterprise 71–150 · 151+ quote only.
+
+════════════════════════════════════════════════════════════════════════
+ACTIVATION ORDER (CANONICAL)
+════════════════════════════════════════════════════════════════════════
+
+1. Verified payment evidence (A1 Stripe / Wix-acquired path where applicable)
+2. Tenant entitlement grant for the exact productKey + tier/priceId
+3. Schema / RPC readiness (overlap safety SQL on Production — separate YES)
+4. Permissions / role scope
+5. Read-only validation smoke
+6. Menu visibility / licensed feature access for that product only
+
+Code contracts (Agent 5):
+  - mapPriceToEntitlement() / activateEntitlementFromVerifiedPrice()
+  - buildCommercialAgent1Handoff() / buildAgent1PurchaseMenuActivationContract()
+  - CHECKOUT_OPEN_FOR_BOOKING_RENTAL = false until separate purchase YES after
+    Production durable evidence + A1 pilot readiness
+
+════════════════════════════════════════════════════════════════════════
+AGENT 1 REQUESTED ACTIONS
+════════════════════════════════════════════════════════════════════════
+
+1. Keep all 24 LIVE price IDs bound; read-only reconcile only.
+2. Map catalog entitlements per productKey independently.
+3. Do not create Stripe objects from Agent 5 payloads.
+4. Do not open Booking/Rental checkout until Agent 5 reports Production durable
+   overlap verified AND owner issues exact purchase YES.
+5. When entitled (future YES): expose menu for the entitled product only;
+   show Open/Set up when owned; upgrade pathway only when applicable.
+6. Wix-acquired paid features remain Wix Checkout per case 3000519850
+   (Agent 5 #1003 code present; credentials/webhooks/marketplace still YES-gated).
+
+════════════════════════════════════════════════════════════════════════
+BLOCKERS FOR LIVE PURCHASE ACTIVATION
+════════════════════════════════════════════════════════════════════════
+
+- Production overlap SQL not applied (token below still required)
+- CHECKOUT_OPEN_FOR_BOOKING_RENTAL = false
+- Customer entitlement activation not authorized
+- Platform MFA (Agent 2) separate — APP email OTP owner-verified for review login
+
+Exact Production SQL token (Agent 5 pack; not purchase authorization):
+YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
+
+════════════════════════════════════════════════════════════════════════
+NON-PRODUCTION EVIDENCE (AGENT 5)
+════════════════════════════════════════════════════════════════════════
+
+Local ephemeral Postgres (Docker) applied the same candidate bytes, verified RLS/
+revokes, persisted holds, concurrent overlap gate, idempotency unique, and rollback
+smoke. Evidence file:
+docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_V6_NONPROD_OVERLAP_RUNTIME_EVIDENCE.text
+
+This is NOT Production operational completion and does NOT open checkout.
+
+END.

@@ -1,21 +1,24 @@
-AIPIFY AGENT 5 — BOOKING / RENTAL OVERLAP SQL YES PACK V6
+AIPIFY AGENT 5 — BOOKING / RENTAL OVERLAP SQL YES PACK V6 (STAMP)
 Date: 2026-12-16
 Status: PREPARED — DO NOT APPLY until exact owner YES token
 Preserves V4/V5 candidate bytes unchanged
 EXECUTED=false
 
+Full pack (prerequisites, security impact, rollback, verification, GitHub links):
+docs/architecture/AIPIFY_AGENT_5_BOOKING_RENTAL_OVERLAP_SQL_OWNER_YES_PACK_V6.text
+
 ════════════════════════════════════════════════════════════════════════
-COPY/PASTE OWNER TOKEN
+COPY/PASTE OWNER TOKEN (exact — no placeholders)
 ════════════════════════════════════════════════════════════════════════
 
-YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_<OWNER>
+YES_BOOKING_RENTAL_V6_OVERLAP_SAFETY_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
 
 ════════════════════════════════════════════════════════════════════════
 TARGET
 ════════════════════════════════════════════════════════════════════════
 
 Supabase Production Core ONLY — qbcqoixhrvhnuwphefvw (Aipify Core, eu-west-1)
-Do not apply to Staging as a substitute.
+Do not apply to Staging (auedugihkduoaikfusqe) as a substitute.
 
 Order after YES: FORWARD once → VERIFY read-only → owner-directed ROLLBACK only if verify fails.
 
@@ -25,11 +28,7 @@ FORWARD
 
 Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
 SHA256: 06f179fc8b3e9424e2116acf799d1539419a7731ca99852cc2fe2f9f4cb10a9f
-V4 candidate unchanged: CONFIRMED
-
-Creates: public.booking_v2_reservations (+ indexes, RLS, revoke)
-Function: public.booking_v2_staff_overlap_exists(...)
-Does not touch apt610 tables or customer reservation history.
+https://github.com/aipify-project/aipify-platform/blob/c1d6b6644bf996315c20e0defa67d205ec9605f6/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql
 
 ════════════════════════════════════════════════════════════════════════
 ROLLBACK
@@ -37,8 +36,7 @@ ROLLBACK
 
 Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
 SHA256: ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31
-
-Drops only booking_v2_* objects. Existing customer data preserved.
+https://github.com/aipify-project/aipify-platform/blob/c1d6b6644bf996315c20e0defa67d205ec9605f6/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.rollback.sql
 
 ════════════════════════════════════════════════════════════════════════
 VERIFY
@@ -46,14 +44,13 @@ VERIFY
 
 Path: supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
 SHA256: dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60
-
-Read-only checks: table/RLS/constraints/indexes/grants/function privileges.
+https://github.com/aipify-project/aipify-platform/blob/c1d6b6644bf996315c20e0defa67d205ec9605f6/supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.verify.sql
 
 ════════════════════════════════════════════════════════════════════════
-NOT INCLUDED IN THIS YES
+NOT INCLUDED
 ════════════════════════════════════════════════════════════════════════
 
 Checkout open · entitlement activation · Connect robots · Wix credentials/webhooks/marketplace
-Outbound communication · public ChatGPT/MCP · rental-specific durable schema beyond shared overlap
+Outbound · public ChatGPT/MCP
 
 END.
