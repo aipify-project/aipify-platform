@@ -12,3 +12,4 @@ export {
 
 export { KOMPIS_BEDRIFT_RATIONALES } from "./kompis-bedrift-rationales";
 export { SALES_PARTNER_RATIONALES } from "./sales-partner-rationales";
+export { checkPracticeAnswer } from "./practice-feedback";

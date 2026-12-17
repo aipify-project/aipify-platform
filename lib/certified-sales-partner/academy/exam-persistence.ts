@@ -6,6 +6,7 @@
  */
 
 export const CSP_PRACTICE_PERSISTENCE_STATUSES = [
+  "practice",
   "core_course_unavailable",
   "core_not_ready",
   "core_score_mismatch",

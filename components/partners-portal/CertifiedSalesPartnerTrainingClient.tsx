@@ -124,12 +124,15 @@ export function CertifiedSalesPartnerTrainingClient({
   const portal = useCspPortal();
   const [examPhase, setExamPhase] = useState<CspExamPhase>("idle");
   const [examOpen, setExamOpen] = useState(false);
+  const [examMode, setExamMode] = useState<"practice" | "certification">("certification");
   const [hubTab, setHubTab] = useState<"all" | "mine" | "certificates">("all");
   const [view, setView] = useState<"hub" | "course">(initialProduct ? "course" : "hub");
   const [product, setProduct] = useState<CspAcademyProductId>(initialProduct ?? "kompis_web");
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [catalogCourses, setCatalogCourses] = useState<EligibleAcademyCourse[] | null>(null);
-  const examActive = examPhase === "starting" || examPhase === "in_progress" || examPhase === "submitting";
+  const examActive =
+    examMode === "certification" &&
+    (examPhase === "starting" || examPhase === "in_progress" || examPhase === "submitting");
 
   const blurbs = useMemo(
     () =>
@@ -645,6 +648,7 @@ export function CertifiedSalesPartnerTrainingClient({
           setProduct(id);
           setExamOpen(false);
           setExamPhase("idle");
+          setExamMode("certification");
         }}
         items={tabItems}
       />
@@ -657,10 +661,16 @@ export function CertifiedSalesPartnerTrainingClient({
             productId={product}
             examLocked={examActive}
             hideHero
+            onStartPractice={() => {
+              setExamMode("practice");
+              setExamOpen(true);
+              setExamPhase("idle");
+            }}
             onStartExam={
               alreadyPassed
                 ? undefined
                 : () => {
+                    setExamMode("certification");
                     setExamOpen(true);
                     setExamPhase("idle");
                   }
@@ -678,12 +688,18 @@ export function CertifiedSalesPartnerTrainingClient({
               labels={examLabels}
               locale={locale}
               productKey={product}
-              autoStart={!alreadyPassed && examOpen}
+              autoStart={examOpen && (examMode === "practice" || !alreadyPassed)}
               compact
-              alreadyPassed={alreadyPassed}
+              alreadyPassed={alreadyPassed && examMode !== "practice"}
               passedScore={productCert?.score ?? null}
               passedAt={productCert?.passedAt ?? null}
+              requestedMode={examMode}
               onPhaseChange={setExamPhase}
+              onReturnToCourse={() => {
+                setExamOpen(false);
+                setExamPhase("idle");
+                setExamMode("certification");
+              }}
             />
           ) : (
             <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
@@ -698,13 +714,30 @@ export function CertifiedSalesPartnerTrainingClient({
                   ? hubLabels.officialCertification
                   : hubLabels.practiceMode}
               </p>
-              <button
-                type="button"
-                onClick={() => setExamOpen(true)}
-                className="mt-5 inline-flex rounded-xl bg-[#7253EA] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5f42d1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)]"
-              >
-                {lessonsLabels.startExamCta}
-              </button>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExamMode("practice");
+                    setExamOpen(true);
+                  }}
+                  className="inline-flex min-h-11 rounded-xl border border-[#C4B5FD] bg-white px-4 py-2.5 text-sm font-semibold text-[#7938ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)]"
+                >
+                  {lessonsLabels.startPracticeCta}
+                </button>
+                {!alreadyPassed ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExamMode("certification");
+                      setExamOpen(true);
+                    }}
+                    className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#6D28D9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)]"
+                  >
+                    {lessonsLabels.startExamCta}
+                  </button>
+                ) : null}
+              </div>
             </section>
           )}
         </aside>

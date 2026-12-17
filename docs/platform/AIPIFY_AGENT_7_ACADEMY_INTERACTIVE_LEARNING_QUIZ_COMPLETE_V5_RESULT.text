@@ -1,0 +1,110 @@
+AIPIFY — AGENT 7 — ACADEMY INTERACTIVE LEARNING QUIZ COMPLETE V5 — RESULT
+17 December 2026 | Continuation of V4 (not a parallel engine)
+
+FEATURE OWNER: CUSTOMER APP (seller Academy interactive lesson + practice + exam UI)
+CORE / SQL: unchanged from V4 YES pack — NOT APPLIED (awaiting owner YES)
+IDENTITY / SHARED KOMPIS: Agent 2 — Core exam-session still pending YES
+
+WO: AIPIFY_AGENT_7_ACADEMY_INTERACTIVE_LEARNING_QUIZ_COMPLETE_V5.text
+
+================================================================================
+0. PRIOR REQUIREMENTS RETRIEVED / MISSING
+================================================================================
+RETRIEVED
+  - V4 RESULT + consolidated YES pack (docs/platform/AIPIFY_AGENT_7_ACADEMY_*V4*)
+  - V3 seller panel final closure (Downloads + in-repo design/09_academy)
+  - V2 seller panel complete experience design pack (docs/design/seller-panel-complete-experience-v2)
+  - Three-certifications inventory / completion RESULT docs
+  - Current TrainingClient / LessonsPanel / ExamPanel / Academy Studio (platform)
+  - Exam Kompis lock (APP cookie LIVE; Core session candidate unapplied)
+
+MISSING / NOT FOUND LOCALLY
+  - Explicit “December 8–12 Academy requirements” standalone document (not in Downloads
+    under that title). Covered via V2/V3/V4 + three-certifications docs instead.
+  - Full seller ZIP extracted content beyond the V2 design pack already in-repo.
+
+================================================================================
+1. V4 BASELINE GATE (PR #1096)
+================================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/1096
+Merged: 2026-12-17T20:40:18Z
+Merge commit: 59b7e521aa12a2881a600d20b2606fac7f614cc6
+HEAD before merge (feature): eccf8bc37 (typecheck fix after 8af5b534f fail)
+Vercel Preview (both projects): GREEN on eccf8bc37 before merge
+Production aipify-platform: Building at merge time (verify READY below)
+Production aipify-platform-iz5z: verify READY below
+SQL: NOT APPLIED (tokens YES_STAGING_ACADEMY_V4_* / YES_PRODUCTION_ACADEMY_V4_*)
+
+================================================================================
+2. V5 INTERACTIVE DELTA (this branch)
+================================================================================
+Design (owner-approved Dec 17 visual supersedes conflicting layouts only):
+  - InteractiveLearningShell — lavender #F1EAFF header, max ~880px readable width
+    inside APP 1560 shell, progress bar, footer actions
+  - InteractiveAnswerCards — full-width vertical A/B/C/D cards (replaces 2×2 grid)
+
+Lesson player:
+  - One focused step per body paragraph; outline toggle; explicit Mark complete
+  - Progress persisted in localStorage (cross-device Core progress still BLOCKED —
+    no CSP lesson-progress RPC without YES)
+  - Practice CTA + certification CTA on final lesson
+
+Practice quiz:
+  - mode=practice on start; NO Kompis exam lock; no certificate
+  - Confirm answer → POST /api/.../academy/practice/check → explanation
+  - Bedrift/Sales Partner use existing server rationales; Web uses lesson-linked fallback
+  - Result screen: score only, retry / return to course
+
+Official exam:
+  - Same vertical cards; no green/red/explanations during attempt
+  - Kompis lock only for certification mode (start route fixed)
+  - Thresholds unchanged (Web 15/12; Bedrift/Sales Partner 20 + approved pass %)
+
+Files (primary):
+  components/partners-portal/academy/InteractiveLearningShell.tsx
+  components/partners-portal/academy/InteractiveAnswerCards.tsx
+  components/partners-portal/CertifiedSalesPartnerExamPanel.tsx
+  components/partners-portal/CertifiedSalesPartnerLessonsPanel.tsx
+  components/partners-portal/CertifiedSalesPartnerTrainingClient.tsx
+  app/api/certified-sales-partner/academy/practice/check/route.ts
+  app/api/certified-sales-partner/academy/start/route.ts
+  lib/certified-sales-partner/academy/practice-feedback.ts
+  lib/partners-portal/csp-workspace-labels.ts
+  locales/{en,no,sv,da,pl,uk,es}/partnersPortal.json
+
+================================================================================
+3. COORDINATION (no duplicate Core contracts)
+================================================================================
+Agent 1 — commercial eligibility + csp_list_eligible_academy_courses (YES pack)
+Agent 2 — Core exam session + companion worker after YES
+Agent 7 — UI + APP practice/exam integration (this RESULT)
+No parallel Academy engine, question bank, or certificate service introduced.
+
+================================================================================
+4. TESTS
+================================================================================
+npx tsx --test practice-feedback.test.ts exam-persistence.test.ts → PASS (4)
+
+================================================================================
+5. EVIDENCE FLAGS
+================================================================================
+V4_BASELINE_COMPLETE: PARTIAL (PR merged; Production READY verification in progress; SQL not applied)
+PLATFORM_AUTHOR_PUBLISH_E2E: BLOCKED (Core catalog RPC + Studio→csp_academy_courses write path)
+APP_AUTHOR_PUBLISH_E2E: BLOCKED (same)
+TENANT_ISOLATION_VERIFIED: NOT_RUN
+LESSON_PLAYER_VERIFIED: PARTIAL (code shipped; authenticated UI + screenshots pending)
+PRACTICE_QUIZ_VERIFIED: PARTIAL (unit + API contract; authenticated E2E pending)
+OFFICIAL_EXAM_VERIFIED: PARTIAL (vertical cards + no-reveal; full E2E pending)
+EXAM_KOMPIS_GATE_VERIFIED: PARTIAL (APP LIVE; practice no longer locks; Core session YES pending)
+CERTIFICATE_ISSUER_VERIFIED: TRUE from V4 unit contracts (unchanged)
+CERTIFICATE_PDF_VERIFIED: TRUE from V4 (unchanged)
+LOCALIZATION_VERIFIED: PARTIAL (new keys en/no/sv/da/pl/uk/es; visual long-string QA pending)
+VISUAL_QA_VERIFIED: VISUAL_QA_BLOCKED (no owner session screenshots this turn)
+CODE_LIVE: PARTIAL (V4 merge LIVE when Production Ready; V5 pending push/green)
+OWNER_UI_E2E: false
+OVERALL_COMPLETE: false
+
+Preserve: existing three certifications, historical certificates, progress, V3/V4 surfaces.
+No Production SQL / Stripe / certificate reissue without exact YES.
+
+END OF RESULT.
