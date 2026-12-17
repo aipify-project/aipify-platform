@@ -43,6 +43,13 @@ ROLLBACK
   SHA256: 8454ec29e2a85a44bc777455f943ef2bbc1d940007a4f38d0f896bb2cdb7e02e
   Drops RPCs + additive columns; does not delete csp_academy_courses rows.
 
+GitHub commit (pack + APP soft-wire): 32ecaecb30934de99d32355de072230c64aec199
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/32ecaecb30934de99d32355de072230c64aec199/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/32ecaecb30934de99d32355de072230c64aec199/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/32ecaecb30934de99d32355de072230c64aec199/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_YES_PACK.text
+
+
 ================================================================================
 IMPACT
 ================================================================================
