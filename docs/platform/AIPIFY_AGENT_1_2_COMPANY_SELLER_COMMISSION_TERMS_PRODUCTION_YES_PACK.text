@@ -70,7 +70,11 @@ PRODUCTION_SQL_APPLIED = FALSE
 OVERALL_COMPLETE = FALSE
 
 GITHUB COMMIT
-(pending push — stamped after commit)
+a4e0015b514f197457d8ee752ab4e54629ae101e
 
 FILE LINKS
-(pending push — stamped after commit)
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/AIPIFY_AGENT_1_2_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
