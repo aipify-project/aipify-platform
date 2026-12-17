@@ -78,4 +78,10 @@ PRODUCTION_SQL_APPLIED = FALSE
 OVERALL_COMPLETE = FALSE
 
 GITHUB COMMIT
-COMMIT_SHA_PENDING_AFTER_PUSH
+5c58aac1f1051b39e52a42a1234fc14436b277b3
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/5c58aac1f1051b39e52a42a1234fc14436b277b3/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V5_1_PRODUCTION_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/5c58aac1f1051b39e52a42a1234fc14436b277b3/docs/platform/sql-candidates/csp_commission_recurring_period_settlement_v5_1.sql
+https://github.com/aipify-project/aipify-platform/blob/5c58aac1f1051b39e52a42a1234fc14436b277b3/docs/platform/sql-candidates/admin_commercial_entitlement_v3_privilege_atomic_v5_1.sql
+https://github.com/aipify-project/aipify-platform/blob/5c58aac1f1051b39e52a42a1234fc14436b277b3/docs/platform/sql-candidates/csp_product_lifecycle_safe_delete_atomic_v5_1.sql
