@@ -1,0 +1,84 @@
+AIPIFY — AGENT 7 — ACADEMY V6 PRODUCTION PROTECTED SQL YES REQUEST
+18 December 2026 | CANDIDATE — NOT APPLIED
+After Staging A→B verified (see AIPIFY_AGENT_7_ACADEMY_V6_STAGING_APPLY_AND_E2E_RESULT.text)
+
+================================================================================
+OWNER MUST REPLY WITH EXACT TOKEN
+================================================================================
+YES_PRODUCTION_ACADEMY_V6_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+
+Do not apply Production with YES_STAGING_…
+Do not apply without this token in the same message as scope.
+Legacy alias (same artifacts): YES_PRODUCTION_ACADEMY_V4_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+
+================================================================================
+ENVIRONMENT
+================================================================================
+Production Core project: qbcqoixhrvhnuwphefvw
+Staging already applied: auedugihkduoaikfusqe (A then B) — PASS
+
+================================================================================
+SQL ARTIFACTS (exact same files as Staging / PR #1104 pack)
+================================================================================
+A) FORWARD
+  Path: supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+  SHA256: e04069fd7961d8d6ab2d1070ce7660ca42e5e1f2f8eb6ff560e2a11eea6b7998
+
+A) ROLLBACK
+  Path: supabase/candidates/20261217180000_csp_academy_active_exam_session_v1_rollback.sql
+  SHA256: f22257f5d8a873522380463dc6d9d4593dfbb58e5b98c4252a521ee0a92fcfdf
+
+B) FORWARD
+  Path: supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+  SHA256: 6a713de013fe928dcaebf3cf7aecfe90382484fd546fe92b36455a5d16b5ee58
+
+B) ROLLBACK
+  Path: supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
+  SHA256: 691aecbecb034eeb3b1cd823cbfcb893eeeb37255dcc51e9dced459c3b4855a6
+
+Apply order: A then B via Management API:
+  npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file <candidate>
+
+Pack / links (PR #1104 · pack commit 04a5ee528):
+  https://github.com/aipify-project/aipify-platform/pull/1104
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+
+Consolidated YES pack:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+Staging evidence:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_STAGING_APPLY_AND_E2E_RESULT.text
+
+================================================================================
+STAGING GATES COMPLETED FOR THIS PACK (SQL / Core)
+================================================================================
+A→B objects present · anon/unauth deny · partner list of 3 platform courses ·
+begin/get/end · service_role cross-user get · company course unauthorized hidden ·
+unpublish hides from catalog · certifications count preserved ·
+APP wired to Core exam session RPCs (cookie secondary)
+
+Still open (does not block Production SQL apply of A/B; blocks OVERALL_COMPLETE):
+  - Agent 1: Platform/APP Studio publish write into csp_academy_courses
+  - Agent 1: Production list_seller_authorized_companies (company issuer E2E)
+  - Browser learner practice/exam/cert E2E with live Staging seller session
+
+================================================================================
+POST-APPLY PRODUCTION CHECKLIST (after YES)
+================================================================================
+1. Probe objects (table + begin/end/get + list_eligible + issuer_kind)
+2. Security smoke (unauthorized begin; forbidden foreign get)
+3. Partner list platform courses; company fail-closed
+4. Begin/get/end + service_role get
+5. Confirm APP Preview/Production deploy includes exam-session-core wiring
+6. Do not seed Production data; preserve certifications/attempts
+
+================================================================================
+SCOPE EXCLUSIONS
+================================================================================
+No Stripe · no auth/MFA · no Website Kompis public chain · no parallel Academy
+engine · no competing list_seller_authorized_companies implementation
+
+END OF PRODUCTION YES REQUEST.

@@ -112,6 +112,7 @@ export async function POST(request: Request) {
         productKey: product.productId,
         courseKey: product.config.courseKey,
         mode: examMode,
+        supabase,
       });
       if (!lock.ok) {
         return NextResponse.json(

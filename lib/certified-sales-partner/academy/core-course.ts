@@ -31,3 +31,29 @@ export async function resolveCoreAcademyCourseId(courseKey: string): Promise<str
     return null;
   }
 }
+
+const idToKeyCache = new Map<string, { key: string; at: number }>();
+
+/** Reverse lookup for Core exam-session payloads that only carry course_id. */
+export async function resolveCoreAcademyCourseKey(courseId: string): Promise<string | null> {
+  if (!UUID_PATTERN.test(courseId)) return null;
+  const hit = idToKeyCache.get(courseId);
+  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.key;
+  try {
+    const admin = createServiceRoleClient();
+    const { data, error } = await admin
+      .from("csp_academy_courses")
+      .select("course_key")
+      .eq("id", courseId)
+      .maybeSingle();
+    const key =
+      !error && data && typeof (data as { course_key?: unknown }).course_key === "string"
+        ? (data as { course_key: string }).course_key.trim()
+        : "";
+    if (!key) return null;
+    idToKeyCache.set(courseId, { key, at: Date.now() });
+    return key;
+  } catch {
+    return null;
+  }
+}
