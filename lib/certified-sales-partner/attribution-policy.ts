@@ -106,13 +106,26 @@ export function resolveCspProductDestination(productSlug: string | null | undefi
 /**
  * Public path for a Core-issued link. Core returns the placeholder `/r/<code>`; the APP remaps it to the
  * canonical `/p/{code}/{productKey}` attribution route.
+ * Optional variant + billing interval preserve selected commercial identity in the query string.
  */
 export function buildCspPublicLinkPath(input: {
   code: string;
   productKey: string;
   channel: string;
+  variantKey?: string | null;
+  billingInterval?: "month" | "year" | "one_time" | null;
 }): string | null {
   if (!isCspLinkCode(input.code) || resolveCspProductDestination(input.productKey) === null) return null;
-  const channel = encodeURIComponent(input.channel);
-  return `/p/${input.code}/${input.productKey.trim().toLowerCase().replace(/-/g, "_")}?channel=${channel}`;
+  const params = new URLSearchParams();
+  params.set("channel", input.channel);
+  const variant = input.variantKey?.trim();
+  if (variant) params.set("variant", variant);
+  if (
+    input.billingInterval === "month" ||
+    input.billingInterval === "year" ||
+    input.billingInterval === "one_time"
+  ) {
+    params.set("interval", input.billingInterval);
+  }
+  return `/p/${input.code}/${input.productKey.trim().toLowerCase().replace(/-/g, "_")}?${params.toString()}`;
 }

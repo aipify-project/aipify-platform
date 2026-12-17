@@ -350,6 +350,32 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsSellerBadge: string;
   sellerProductsKompisHint: string;
   sellerProductsCommissionTerms: string;
+  sellerProductsNavAll: string;
+  sellerProductsNavAipify: string;
+  sellerProductsNavOther: string;
+  sellerProductsNavOtherSearch: string;
+  sellerProductsNavOtherEmpty: string;
+  sellerProductsCompanyGroup: string;
+  sellerProductsReferralScopedHint: string;
+  sellerProductsReferralSelectCompany: string;
+  sellerProductsStatusActive: string;
+  sellerProductsStatusNotEnabled: string;
+  sellerProductsStatusCertification: string;
+  sellerProductsStatusCheckoutUnavailable: string;
+  sellerProductsStatusDataUnavailable: string;
+  sellerProductsStatusVariantsUnavailable: string;
+  sellerProductsRecruitTitle: string;
+  sellerProductsRecruitDescription: string;
+  sellerProductsRecruitBenefitProducts: string;
+  sellerProductsRecruitBenefitCommission: string;
+  sellerProductsRecruitBenefitAcademy: string;
+  sellerProductsRecruitBenefitLinks: string;
+  sellerProductsRecruitBenefitOverview: string;
+  sellerProductsRecruitCta: string;
+  sellerProductsApplicationPending: string;
+  sellerProductsApplicationPendingBody: string;
+  sellerProductsApprovedNotCertified: string;
+  sellerProductsSuspended: string;
   commissionRuleTitle: string;
   commissionRuleSubtitle: string;
   commissionRuleFixed: string;
@@ -1281,6 +1307,32 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsSellerBadge: t(`${NS}.sellerProducts.sellerBadge`),
     sellerProductsKompisHint: t(`${NS}.sellerProducts.kompisHint`),
     sellerProductsCommissionTerms: t(`${NS}.sellerProducts.commissionTerms`),
+    sellerProductsNavAll: t(`${NS}.sellerProducts.navAll`),
+    sellerProductsNavAipify: t(`${NS}.sellerProducts.navAipify`),
+    sellerProductsNavOther: t(`${NS}.sellerProducts.navOther`),
+    sellerProductsNavOtherSearch: t(`${NS}.sellerProducts.navOtherSearch`),
+    sellerProductsNavOtherEmpty: t(`${NS}.sellerProducts.navOtherEmpty`),
+    sellerProductsCompanyGroup: t(`${NS}.sellerProducts.companyGroup`),
+    sellerProductsReferralScopedHint: t(`${NS}.sellerProducts.referralScopedHint`),
+    sellerProductsReferralSelectCompany: t(`${NS}.sellerProducts.referralSelectCompany`),
+    sellerProductsStatusActive: t(`${NS}.sellerProducts.statusActive`),
+    sellerProductsStatusNotEnabled: t(`${NS}.sellerProducts.statusNotEnabled`),
+    sellerProductsStatusCertification: t(`${NS}.sellerProducts.statusCertification`),
+    sellerProductsStatusCheckoutUnavailable: t(`${NS}.sellerProducts.statusCheckoutUnavailable`),
+    sellerProductsStatusDataUnavailable: t(`${NS}.sellerProducts.statusDataUnavailable`),
+    sellerProductsStatusVariantsUnavailable: t(`${NS}.sellerProducts.statusVariantsUnavailable`),
+    sellerProductsRecruitTitle: t(`${NS}.sellerProducts.recruitTitle`),
+    sellerProductsRecruitDescription: t(`${NS}.sellerProducts.recruitDescription`),
+    sellerProductsRecruitBenefitProducts: t(`${NS}.sellerProducts.recruitBenefitProducts`),
+    sellerProductsRecruitBenefitCommission: t(`${NS}.sellerProducts.recruitBenefitCommission`),
+    sellerProductsRecruitBenefitAcademy: t(`${NS}.sellerProducts.recruitBenefitAcademy`),
+    sellerProductsRecruitBenefitLinks: t(`${NS}.sellerProducts.recruitBenefitLinks`),
+    sellerProductsRecruitBenefitOverview: t(`${NS}.sellerProducts.recruitBenefitOverview`),
+    sellerProductsRecruitCta: t(`${NS}.sellerProducts.recruitCta`),
+    sellerProductsApplicationPending: t(`${NS}.sellerProducts.applicationPending`),
+    sellerProductsApplicationPendingBody: t(`${NS}.sellerProducts.applicationPendingBody`),
+    sellerProductsApprovedNotCertified: t(`${NS}.sellerProducts.approvedNotCertified`),
+    sellerProductsSuspended: t(`${NS}.sellerProducts.suspended`),
     commissionRuleTitle: t(`${NS}.commissionRule.title`),
     commissionRuleSubtitle: t(`${NS}.commissionRule.subtitle`),
     commissionRuleFixed: t(`${NS}.commissionRule.fixed`),
