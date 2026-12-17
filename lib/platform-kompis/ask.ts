@@ -87,6 +87,7 @@ import {
   isLifetimeLicenseCustomersQuery,
   isPlatformCommercialCatalogQuery,
   isPlatformSellerCountsQuery,
+  isCompanySellerCommissionTermsDraftQuery,
   isSellerCommissionCalcQuery,
   isSellerEligibleProductsQuery,
   isSellerPayoutTimingQuery,
@@ -577,6 +578,29 @@ export async function askPlatformKompis(
       ],
     };
     preferredActionKeys = ["sellerProfile"];
+  } else if (
+    input.scope.workspace === "merchant_sales_partner" &&
+    isCompanySellerCommissionTermsDraftQuery(message)
+  ) {
+    const termsHref = "/app/sales-partner/settings?tab=commission";
+    sellerNaturalAnswer =
+      answerLocale === "no" || answerLocale === "nb" || answerLocale === "nn"
+        ? `Jeg kan hjelpe deg med struktur for Provisjonsvilkår (selgerforhold, provisjon/kvalifisering, oppgjør, refusjoner, markedsføring, oppsigelse). Jeg finner ikke opp bedriftsspesifikke vilkår eller satser — satser settes per produkt/variant. Åpne ${termsHref}, lagre utkast, og publiser før rekruttering. Publiserte vilkår er påkrevd før nye søknader.`
+        : `I can help structure Commission Terms (seller relationship, commission/qualification, settlement, refunds, marketing, termination). I will not invent company-specific conditions or rates — rates stay per product/variant. Open ${termsHref}, save a draft, and publish before recruitment. Published terms are required before new applications.`;
+    sellerRouteEvidence = {
+      sourceId: "company-seller-commission-terms",
+      sourceLabel:
+        answerLocale === "no" || answerLocale === "nb" || answerLocale === "nn"
+          ? "Provisjonsvilkår"
+          : "Commission Terms",
+      facts: [
+        "rule=terms_document_is_not_commission_calculation_engine",
+        "rule=published_terms_required_before_recruitment_applications",
+        `authorized_route: Commission Terms; href=${termsHref}`,
+        "note=no_invented_company_conditions_or_rates",
+      ],
+    };
+    preferredActionKeys = ["salesPartnerSettings"];
   } else if (
     (input.scope.workspace === "growth_partner" ||
       input.scope.workspace === "merchant_sales_partner" ||

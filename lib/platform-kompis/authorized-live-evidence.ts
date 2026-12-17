@@ -170,6 +170,18 @@ export function isSellerCommissionCalcQuery(message: string): boolean {
   );
 }
 
+/** Merchant admin drafting company seller / commission terms (not rate calculation). */
+export function isCompanySellerCommissionTermsDraftQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  return (
+    /\b(provisjonsvilkår|commission\s+terms|seller\s+terms|selger.?vilkår|seller\s+and\s+commission)\b/.test(
+      q,
+    ) &&
+    /\b(utkast|draft|skriv|write|hjelp|help|mal|template|publiser|publish)\b/.test(q)
+  );
+}
+
 export function isSellerPayoutTimingQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;

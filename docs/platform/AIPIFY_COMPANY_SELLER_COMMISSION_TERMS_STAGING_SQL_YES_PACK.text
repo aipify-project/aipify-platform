@@ -1,0 +1,66 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS — STAGING SQL YES PACK
+Agents 1 / 2 / 7 — FINAL INTEGRATION (sealed Staging package)
+Date: 2026-12-17
+
+TOKEN REQUIRED BEFORE LIVE STAGING APPLY / VERIFY
+YES_STAGING_SELLER_COMMISSION_TERMS_SQL
+
+SCOPE
+- Staging Core only (auedugihkduoaikfusqe)
+- NOT Production (qbcqoixhrvhnuwphefvw)
+- No Production SQL without a separate exact owner YES
+
+APPLY ORDER (exact)
+1) sales_partner_seller_commission_terms_v1.sql
+2) sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+3) sales_partner_seller_commission_terms_approval_membership_v1.sql
+4) sales_partner_seller_commission_terms_staging_verify_v1.sql  (verify harness)
+ROLLBACK: sales_partner_seller_commission_terms_v1_rollback.sql
+
+SHA256 (exact)
+e9c21344a3ff14dbe35a96933bc865ba2475c392c0edde33c9cee1ce404701fc  docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412  docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+7e59a24219b18a381e38ca7e20f8141c72a80ea3a34ca09f3538dcd5a83a4ae8  docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+d32deca1c8d2f6587153b89a0534de00abce4aabf9f0b46b2237f3d72c9cb68d  docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+bdc3fc912bae26be9fce22367764384b226df75ae9cbf6f7c9046fcef705c3ad  docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+
+COVERAGE
+1. Trusted APP allowlist HTML tokenizer (seller-commission-terms-sanitize.ts) + SQL defense-in-depth
+2. Application → approval → seller membership (activate_sales_partner_seller_seat) → acceptance bind
+3. Published terms required before recruitment publish + public apply
+4. Reacceptance by version_number only (locale switch within version does NOT force reaccept)
+5. Agent 7 UI aliases wrap Agent 1 Core (get_bundle / upsert_draft) — one data source
+6. Historical agreements / commissions / settlements preserved (nondestructive rollback)
+
+PRIOR PARTIAL STAGING APPLY DISCLOSURE
+Earlier Staging object apply may already include terms_v1 / recruitment_gate objects.
+After this YES: re-apply in order (idempotent CREATE OR REPLACE) then run verify harness.
+Do NOT skip approval_membership_v1 — it completes the decide→membership→acceptance chain.
+
+AGENT 2 AFTER YES
+- Run _sp_seller_commission_terms_staging_verify_v1()
+- Authenticated tenant isolation + translation/reaccept + Kompis published-terms-only cases
+- Do not invent terms conditions in Kompis
+
+AGENT 7
+- Rich editor / reader already on branch; routes map to Agent 1 Core RPCs
+- Preserve approved design; no parallel editor
+
+FLAGS
+STAGING_SQL_APPLIED = FALSE (await YES_STAGING_SELLER_COMMISSION_TERMS_SQL)
+PRODUCTION_SQL_APPLIED = FALSE
+LIVE_STAGING_AUTH_VERIFY = BLOCKED_UNTIL_STAGING_YES
+
+GITHUB COMMIT
+6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+
+NOTE: GITHUB COMMIT above is the package tip after stamp amend; SQL SHA256 hashes are content-exact and independent of this tip SHA.

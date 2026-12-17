@@ -187,6 +187,9 @@ export function PublicRecruitmentApplyForm({
           acceptedTermsVersionId: terms.versionId,
           acceptedTermsVersionNumber: terms.versionNumber,
           acceptedTermsLocale: terms.locale || language,
+          // Agent 1 apply also accepts Agent 7 alias fields; Core resolves version_id.
+          termsVersion: terms.versionNumber,
+          termsLanguage: terms.locale || language,
         }),
       });
       const data = (await res.json().catch(() => null)) as {
