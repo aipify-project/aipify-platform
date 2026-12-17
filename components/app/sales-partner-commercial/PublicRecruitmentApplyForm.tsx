@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { SellerCommissionTermsDocumentCard } from "@/components/app/sales-partner-commercial/SellerCommissionTermsDocumentCard";
-import type { SellerCommissionTermsPublicView } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+import {
+  parseSellerCommissionTermsPublicView,
+  type SellerCommissionTermsPublicView,
+} from "@/lib/sales-partner-commercial-product/seller-commission-terms-ui";
 
 type Labels = {
   fullName: string;
@@ -32,83 +35,6 @@ type Props = {
   applyActivated: boolean;
   language?: string;
 };
-
-function parsePublicView(raw: unknown): SellerCommissionTermsPublicView | null {
-  if (!raw || typeof raw !== "object") return null;
-  const row = raw as Record<string, unknown>;
-  if (typeof row.versionId !== "string" && typeof row.version_id !== "string") return null;
-  return {
-    organizationId:
-      typeof row.organizationId === "string"
-        ? row.organizationId
-        : typeof row.organization_id === "string"
-          ? row.organization_id
-          : "",
-    programId:
-      typeof row.programId === "string"
-        ? row.programId
-        : typeof row.program_id === "string"
-          ? row.program_id
-          : "",
-    companyDisplayName:
-      typeof row.companyDisplayName === "string"
-        ? row.companyDisplayName
-        : typeof row.company_display_name === "string"
-          ? row.company_display_name
-          : "",
-    companyLogoPath:
-      typeof row.companyLogoPath === "string"
-        ? row.companyLogoPath
-        : typeof row.company_logo_path === "string"
-          ? row.company_logo_path
-          : null,
-    versionId:
-      typeof row.versionId === "string"
-        ? row.versionId
-        : typeof row.version_id === "string"
-          ? row.version_id
-          : "",
-    versionNumber:
-      typeof row.versionNumber === "number"
-        ? row.versionNumber
-        : typeof row.version_number === "number"
-          ? row.version_number
-          : 0,
-    locale:
-      typeof row.locale === "string"
-        ? row.locale
-        : typeof row.language === "string"
-          ? row.language
-          : "en",
-    title: typeof row.title === "string" ? row.title : "",
-    bodyHtmlSanitized:
-      typeof row.bodyHtmlSanitized === "string"
-        ? row.bodyHtmlSanitized
-        : typeof row.body_html_sanitized === "string"
-          ? row.body_html_sanitized
-          : typeof row.bodyHtml === "string"
-            ? row.bodyHtml
-            : "",
-    contentHash:
-      typeof row.contentHash === "string"
-        ? row.contentHash
-        : typeof row.content_hash === "string"
-          ? row.content_hash
-          : "",
-    publishedAt:
-      typeof row.publishedAt === "string"
-        ? row.publishedAt
-        : typeof row.published_at === "string"
-          ? row.published_at
-          : "",
-    effectiveAt:
-      typeof row.effectiveAt === "string"
-        ? row.effectiveAt
-        : typeof row.effective_at === "string"
-          ? row.effective_at
-          : "",
-  };
-}
 
 export function PublicRecruitmentApplyForm({
   slug,
@@ -140,7 +66,7 @@ export function PublicRecruitmentApplyForm({
           published?: unknown;
         } | null;
         if (cancelled) return;
-        setTerms(parsePublicView(data?.published));
+        setTerms(parseSellerCommissionTermsPublicView(data?.published));
       } catch {
         if (!cancelled) setTerms(null);
       } finally {

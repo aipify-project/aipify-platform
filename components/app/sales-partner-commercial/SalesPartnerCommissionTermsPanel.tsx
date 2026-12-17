@@ -19,7 +19,7 @@ import {
 import { SellerCommissionTermsDocumentCard } from "@/components/app/sales-partner-commercial/SellerCommissionTermsDocumentCard";
 import { listCustomerActiveGlobalLocales } from "@/lib/global-language-center/locale-registry";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
-import { SELLER_COMMISSION_TERMS_STARTER_SECTION_KEYS } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+import { SELLER_COMMISSION_TERMS_STARTER_SECTION_KEYS } from "@/lib/sales-partner-commercial-product/seller-commission-terms-ui";
 import { sanitizeSellerCommissionTermsHtml } from "@/lib/sales-partner-commercial-product/seller-commission-terms-sanitize";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 
