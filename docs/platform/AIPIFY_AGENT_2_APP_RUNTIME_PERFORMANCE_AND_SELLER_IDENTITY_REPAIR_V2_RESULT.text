@@ -102,12 +102,17 @@ Changed (ordinary code):
 Tests run: commercial-panel-access · commercial-entitlement-state · seller-company-nav
   (partner-access pre-existing /app vs /app/ assert noise — unrelated)
 
+Ship:
+  PR #1089 · merge 1e09c41c37a45cdc10b4da7705816e1d9c101768
+  Commits: 325f9a700 (feature) · 99105aa3d (typecheck)
+  Preview both Vercel: SUCCESS before merge
+
 FLAGS (honest):
-  CODE_LIVE                              PENDING (merge/Vercel)
+  CODE_LIVE                              PENDING (Production alias after merge)
   AUTHENTICATED_RUNTIME_MEASURED         PARTIAL
   PERFORMANCE_IMPROVEMENT_VERIFIED       PENDING (owner perceived QA)
   OWNER_AIPIFY_SELLER_STATE_VERIFIED     TRUE (Core RO — active CSP)
-  SELLER_ACCESS_STABLE                   PENDING (code fix LIVE + owner nav QA)
+  SELLER_ACCESS_STABLE                   PENDING (LIVE + owner nav QA)
   OWNER_UI_QA                            PENDING
   OVERALL_COMPLETE                       FALSE
 
