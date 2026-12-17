@@ -50,6 +50,16 @@ export type ProductCommissionRegisterDraft = {
    */
   percentRate: number | null;
   earningTrigger: ProductEarningTrigger;
+  /**
+   * First paid period that earns under every_qualifying_payment.
+   * Ignored for one-time triggers. Default 1.
+   */
+  recurringStartPeriod: number;
+  /**
+   * Max earning periods under every_qualifying_payment.
+   * null = unlimited. Ignored for one-time triggers.
+   */
+  recurringMaxPeriods: number | null;
   /** Provider namespace required when external IDs are set. */
   providerNamespace: string | null;
   externalProductId: string | null;
@@ -101,6 +111,8 @@ export function defaultProductCommissionDraft(): ProductCommissionRegisterDraft 
     fixedAmountMajor: null,
     percentRate: null,
     earningTrigger: "first_confirmed_payment",
+    recurringStartPeriod: 1,
+    recurringMaxPeriods: null,
     providerNamespace: null,
     externalProductId: null,
     externalVariantId: null,
@@ -251,6 +263,33 @@ export function validateProductCommissionDraft(
       ? input.earningTrigger
       : "first_confirmed_payment";
 
+  const recurringStartPeriod =
+    typeof input.recurringStartPeriod === "number" &&
+    Number.isInteger(input.recurringStartPeriod) &&
+    input.recurringStartPeriod >= 1
+      ? input.recurringStartPeriod
+      : 1;
+  if (
+    input.recurringStartPeriod != null &&
+    (typeof input.recurringStartPeriod !== "number" ||
+      !Number.isInteger(input.recurringStartPeriod) ||
+      input.recurringStartPeriod < 1)
+  ) {
+    issues.push("recurring_start_period_invalid");
+  }
+
+  const recurringMaxPeriods =
+    input.recurringMaxPeriods == null
+      ? null
+      : typeof input.recurringMaxPeriods === "number" &&
+          Number.isInteger(input.recurringMaxPeriods) &&
+          input.recurringMaxPeriods >= 1
+        ? input.recurringMaxPeriods
+        : null;
+  if (input.recurringMaxPeriods != null && recurringMaxPeriods == null) {
+    issues.push("recurring_max_periods_invalid");
+  }
+
   const isSubscriptionProduct = input.isSubscriptionProduct === true;
   if (
     (earningTrigger === "second_distinct_paid_period" ||
@@ -321,6 +360,8 @@ export function validateProductCommissionDraft(
     fixedAmountMajor,
     percentRate,
     earningTrigger,
+    recurringStartPeriod,
+    recurringMaxPeriods,
     providerNamespace,
     externalProductId,
     externalVariantId,

@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SellerCommissionTermsDocumentCard } from "@/components/app/sales-partner-commercial/SellerCommissionTermsDocumentCard";
-import {
-  parseSellerCommissionTermsDocument,
-  validateTermsAcceptancePayload,
-  type SellerCommissionTermsDocument,
-} from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+import type { SellerCommissionTermsPublicView } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
 type Labels = {
   fullName: string;
@@ -37,6 +33,83 @@ type Props = {
   language?: string;
 };
 
+function parsePublicView(raw: unknown): SellerCommissionTermsPublicView | null {
+  if (!raw || typeof raw !== "object") return null;
+  const row = raw as Record<string, unknown>;
+  if (typeof row.versionId !== "string" && typeof row.version_id !== "string") return null;
+  return {
+    organizationId:
+      typeof row.organizationId === "string"
+        ? row.organizationId
+        : typeof row.organization_id === "string"
+          ? row.organization_id
+          : "",
+    programId:
+      typeof row.programId === "string"
+        ? row.programId
+        : typeof row.program_id === "string"
+          ? row.program_id
+          : "",
+    companyDisplayName:
+      typeof row.companyDisplayName === "string"
+        ? row.companyDisplayName
+        : typeof row.company_display_name === "string"
+          ? row.company_display_name
+          : "",
+    companyLogoPath:
+      typeof row.companyLogoPath === "string"
+        ? row.companyLogoPath
+        : typeof row.company_logo_path === "string"
+          ? row.company_logo_path
+          : null,
+    versionId:
+      typeof row.versionId === "string"
+        ? row.versionId
+        : typeof row.version_id === "string"
+          ? row.version_id
+          : "",
+    versionNumber:
+      typeof row.versionNumber === "number"
+        ? row.versionNumber
+        : typeof row.version_number === "number"
+          ? row.version_number
+          : 0,
+    locale:
+      typeof row.locale === "string"
+        ? row.locale
+        : typeof row.language === "string"
+          ? row.language
+          : "en",
+    title: typeof row.title === "string" ? row.title : "",
+    bodyHtmlSanitized:
+      typeof row.bodyHtmlSanitized === "string"
+        ? row.bodyHtmlSanitized
+        : typeof row.body_html_sanitized === "string"
+          ? row.body_html_sanitized
+          : typeof row.bodyHtml === "string"
+            ? row.bodyHtml
+            : "",
+    contentHash:
+      typeof row.contentHash === "string"
+        ? row.contentHash
+        : typeof row.content_hash === "string"
+          ? row.content_hash
+          : "",
+    publishedAt:
+      typeof row.publishedAt === "string"
+        ? row.publishedAt
+        : typeof row.published_at === "string"
+          ? row.published_at
+          : "",
+    effectiveAt:
+      typeof row.effectiveAt === "string"
+        ? row.effectiveAt
+        : typeof row.effective_at === "string"
+          ? row.effective_at
+          : "",
+  };
+}
+
 export function PublicRecruitmentApplyForm({
   slug,
   labels,
@@ -48,7 +121,7 @@ export function PublicRecruitmentApplyForm({
   const [companyName, setCompanyName] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [accepted, setAccepted] = useState(false);
-  const [terms, setTerms] = useState<SellerCommissionTermsDocument | null>(null);
+  const [terms, setTerms] = useState<SellerCommissionTermsPublicView | null>(null);
   const [termsExpanded, setTermsExpanded] = useState(false);
   const [termsLoading, setTermsLoading] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
@@ -67,7 +140,7 @@ export function PublicRecruitmentApplyForm({
           published?: unknown;
         } | null;
         if (cancelled) return;
-        setTerms(parseSellerCommissionTermsDocument(data?.published));
+        setTerms(parsePublicView(data?.published));
       } catch {
         if (!cancelled) setTerms(null);
       } finally {
@@ -86,24 +159,12 @@ export function PublicRecruitmentApplyForm({
       setNotice(labels.blocked);
       return;
     }
-    if (!terms || terms.version == null) {
+    if (!terms?.versionId || !terms.versionNumber) {
       setNotice(labels.termsMissing);
       return;
     }
-    const consent = validateTermsAcceptancePayload({
-      accepted,
-      termsVersion: terms.version,
-      language: terms.language || language,
-      expectedPublishedVersion: terms.version,
-    });
-    if (!consent.ok) {
-      setNotice(
-        consent.reason === "consent_required"
-          ? labels.consentRequired
-          : consent.reason === "stale_terms_version"
-            ? labels.staleVersion
-            : labels.invalid,
-      );
+    if (!accepted) {
+      setNotice(labels.consentRequired);
       return;
     }
     if (!fullName.trim() || !email.trim() || !email.includes("@")) {
@@ -123,8 +184,9 @@ export function PublicRecruitmentApplyForm({
           honeypot,
           idempotencyKey: crypto.randomUUID(),
           termsAccepted: true,
-          termsVersion: consent.termsVersion,
-          termsLanguage: consent.language,
+          acceptedTermsVersionId: terms.versionId,
+          acceptedTermsVersionNumber: terms.versionNumber,
+          acceptedTermsLocale: terms.locale || language,
         }),
       });
       const data = (await res.json().catch(() => null)) as {
@@ -137,11 +199,18 @@ export function PublicRecruitmentApplyForm({
         setNotice(labels.blocked);
         return;
       }
-      if (data?.reason === "missing_published_terms" || data?.reason === "terms_required") {
+      if (
+        data?.reason === "missing_published_terms" ||
+        data?.reason === "terms_required" ||
+        data?.reason === "terms_missing"
+      ) {
         setNotice(labels.termsMissing);
         return;
       }
-      if (data?.reason === "stale_terms_version") {
+      if (
+        data?.reason === "stale_terms_version" ||
+        data?.reason === "stale_or_invalid_version"
+      ) {
         setNotice(labels.staleVersion);
         return;
       }
@@ -171,7 +240,7 @@ export function PublicRecruitmentApplyForm({
 
   const canSubmit =
     applyActivated &&
-    Boolean(terms?.version) &&
+    Boolean(terms?.versionId) &&
     accepted &&
     !submitting &&
     !termsLoading;
@@ -218,11 +287,9 @@ export function PublicRecruitmentApplyForm({
           <span className="text-sm font-medium">{labels.fullName}</span>
           <input
             required
-            name="full_name"
-            autoComplete="name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+            className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
           />
         </label>
         <label className="block space-y-1">
@@ -230,42 +297,41 @@ export function PublicRecruitmentApplyForm({
           <input
             required
             type="email"
-            name="email"
-            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+            className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
           />
         </label>
         <label className="block space-y-1">
           <span className="text-sm font-medium">{labels.company}</span>
           <input
-            name="company_name"
-            autoComplete="organization"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
-            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+            className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
           />
         </label>
 
-        <label className="flex items-start gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted,#F7F6F3)] px-3 py-3">
+        <label className="flex items-start gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted,#F7F6F3)] px-3 py-3 text-sm">
           <input
             type="checkbox"
             checked={accepted}
             onChange={(e) => setAccepted(e.target.checked)}
             className="mt-1 h-4 w-4 rounded border-[color:var(--aipify-border)]"
-            required
+            disabled={!terms}
           />
-          <span className="text-sm text-[color:var(--aipify-text-primary)]">{labels.consentLabel}</span>
+          <span>{labels.consentLabel}</span>
         </label>
 
         {notice ? (
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{notice}</p>
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+            {notice}
+          </p>
         ) : null}
+
         <button
           type="submit"
           disabled={!canSubmit}
-          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7950DF] px-4 text-sm font-semibold text-white disabled:opacity-50"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[color:var(--aipify-brand)] px-4 text-sm font-medium text-white disabled:opacity-50"
         >
           {labels.submit}
         </button>

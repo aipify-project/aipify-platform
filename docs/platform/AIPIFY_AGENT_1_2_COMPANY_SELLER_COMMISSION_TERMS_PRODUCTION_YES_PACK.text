@@ -1,0 +1,80 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS V1
+CONSOLIDATED PRODUCTION YES PACK (Agent 1 + Agent 2 shared SQL contract)
+Date: 2026-12-17
+Agent 7 consumes the same authoritative contracts (no parallel terms engine).
+
+Production: APPLY_BLOCKED_UNTIL_OWNER_YES
+Staging verify harness included (Agent 2 runs live auth isolation cases).
+
+-----------------------------------------------------------------------------
+EXACT PRODUCTION EXECUTION ORDER
+(Reply with the exact token string for each step)
+-----------------------------------------------------------------------------
+
+STEP 1 — Terms Core (sanitize, multilingual versions, seller access)
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+SHA256: a199b3977d4783e2f3291e5fe71ea5b8ec8acce91c0430c0c40071e358ec9325
+Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_V1
+
+STEP 2 — Recruitment + atomic application gate
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+SHA256: 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+Depends on: STEP 1
+
+-----------------------------------------------------------------------------
+ROLLBACK
+-----------------------------------------------------------------------------
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+SHA256: efcc09eb05b60c9cb29412cad146dc99ff9018d7919b1b8cf6fd2eba4bff6481
+Token: YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1
+Restores prior 6-arg public apply + recruitment publish without terms gate.
+Retains tables / acceptance evidence by default (history preservation).
+Destructive table purge requires a separate named owner YES.
+
+-----------------------------------------------------------------------------
+STAGING-ONLY VERIFY (do not run on Production)
+-----------------------------------------------------------------------------
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+SHA256: 82f8fef990e05ae2ae9e20fd51f6fdfc02cbf26649e28f4de376388b91537dca
+RPC: select public._sp_seller_commission_terms_staging_verify_v1();
+
+Agent 2 required live auth cases (Staging users):
+- company A owner save draft + publish
+- company B cannot read company A drafts (direct RPC)
+- direct RPC save with script HTML persists sanitized only + Core hash
+- seller membership can read current + accepted + history
+- anon apply rejects missing consent and stale version
+- concurrent publish rejects stale application acceptance
+
+-----------------------------------------------------------------------------
+CONTRACT GUARANTEES (final correction)
+-----------------------------------------------------------------------------
+1. Server-side HTML sanitize + content hash — never trust client sanitized HTML/hash
+2. Independent draft/published translations per locale of the same version_number
+3. Global Language Center via platform_language_definitions (dynamic; no hardcoded list)
+4. Authorized seller current / accepted / history / reacceptance RPCs
+5. Atomic current-version lock on application submit
+6. Recruitment publish preserves branding + locale_versions; adds terms refs only
+7. Financial separation: terms document ≠ commission calculation engine
+
+-----------------------------------------------------------------------------
+AGENT OWNERSHIP
+-----------------------------------------------------------------------------
+Agent 1: Core persistence, versioning, gates, acceptance evidence, YES pack
+Agent 2: GLC enablement, tenant isolation Staging proof, Kompis draft assist wiring
+Agent 7: Rich text admin, reader/preview, recruitment presentation, seller reopen UX
+
+FLAGS
+PRODUCTION_SQL_APPLIED = FALSE
+OVERALL_COMPLETE = FALSE
+
+GITHUB COMMIT
+a4e0015b514f197457d8ee752ab4e54629ae101e
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/AIPIFY_AGENT_1_2_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql

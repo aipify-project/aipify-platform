@@ -161,6 +161,8 @@ export async function POST(request: Request) {
         fixedAmountMajor: null,
         percentRate: null,
         earningTrigger: "first_confirmed_payment" as const,
+        recurringStartPeriod: 1,
+        recurringMaxPeriods: null,
         providerNamespace: providerId,
         externalProductId: product.externalProductId,
         externalVariantId: product.externalVariantId,

@@ -2,7 +2,17 @@
 
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { sanitizeSellerCommissionTermsHtml } from "@/lib/sales-partner-commercial-product/seller-commission-terms-sanitize";
-import type { SellerCommissionTermsDocument } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+
+/** Readable published terms — accepts PublicView or version snapshot shapes. */
+export type SellerCommissionTermsReadable = {
+  title: string;
+  bodyHtml?: string | null;
+  bodyHtmlSanitized?: string | null;
+  version?: number | null;
+  versionNumber?: number | null;
+  effectiveAt?: string | null;
+  companyDisplayName?: string | null;
+};
 
 export type SellerCommissionTermsDocumentCardLabels = {
   versionLabel: string;
@@ -13,7 +23,7 @@ export type SellerCommissionTermsDocumentCardLabels = {
 };
 
 type Props = {
-  document: SellerCommissionTermsDocument;
+  document: SellerCommissionTermsReadable;
   labels: SellerCommissionTermsDocumentCardLabels;
   /** Compact summary with open control; full expands body. */
   expanded?: boolean;
@@ -34,10 +44,14 @@ export function SellerCommissionTermsDocumentCard({
   showFooter = true,
   className = "",
 }: Props) {
-  const safeHtml = sanitizeSellerCommissionTermsHtml(doc.bodyHtml);
+  const rawHtml = doc.bodyHtmlSanitized ?? doc.bodyHtml ?? "";
+  const safeHtml = sanitizeSellerCommissionTermsHtml(rawHtml);
   const company = doc.companyDisplayName?.trim() || labels.companyFallback;
+  const versionNumber = doc.versionNumber ?? doc.version ?? null;
   const version =
-    doc.version != null ? labels.versionLabel.replace("{version}", String(doc.version)) : null;
+    versionNumber != null
+      ? labels.versionLabel.replace("{version}", String(versionNumber))
+      : null;
   const effective = doc.effectiveAt
     ? labels.effectiveLabel.replace("{date}", formatDate(doc.effectiveAt))
     : null;
@@ -48,52 +62,44 @@ export function SellerCommissionTermsDocumentCard({
     >
       <header className="border-b border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted,#F7F6F3)] px-5 py-4">
         <div className="flex flex-wrap items-center gap-3">
-          {doc.companyLogoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element -- Core-hosted company logo URL
-            <img
-              src={doc.companyLogoUrl}
-              alt=""
-              className="h-10 w-10 rounded-lg object-contain bg-white"
-            />
-          ) : (
-            <div
-              className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F0EAFE] text-sm font-semibold text-[#7C3AED]"
-              aria-hidden
-            >
-              {company.slice(0, 2).toUpperCase()}
-            </div>
-          )}
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
+          {doc.companyDisplayName ? (
+            <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
               {company}
             </p>
-            <h2 className="truncate text-base font-semibold text-[color:var(--aipify-text-primary)]">
-              {doc.title}
-            </h2>
-            <p className="mt-0.5 text-xs text-[color:var(--aipify-text-secondary)]">
-              {[version, effective].filter(Boolean).join(" · ")}
-            </p>
-          </div>
-          {onToggleExpand ? (
-            <button
-              type="button"
-              onClick={onToggleExpand}
-              className="inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium text-[color:var(--aipify-text-primary)]"
-            >
-              {expanded ? labels.closeDocument : labels.openFullDocument}
-            </button>
+          ) : null}
+          {version ? (
+            <span className="rounded-full border border-[color:var(--aipify-border)] bg-white px-2.5 py-0.5 text-xs text-[color:var(--aipify-text-secondary)]">
+              {version}
+            </span>
+          ) : null}
+          {effective ? (
+            <span className="text-xs text-[color:var(--aipify-text-muted)]">{effective}</span>
           ) : null}
         </div>
+        <h2 className="mt-2 text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+          {doc.title}
+        </h2>
+        {onToggleExpand ? (
+          <button
+            type="button"
+            onClick={onToggleExpand}
+            className="mt-3 text-sm font-medium text-[color:var(--aipify-brand)] underline-offset-2 hover:underline"
+          >
+            {expanded ? labels.closeDocument : labels.openFullDocument}
+          </button>
+        ) : null}
       </header>
       {expanded ? (
-        <div
-          className="prose prose-slate max-w-none px-5 py-5 text-sm leading-relaxed text-[color:var(--aipify-text-primary)] prose-headings:text-[color:var(--aipify-text-primary)] prose-a:text-[#6366F1]"
-          dangerouslySetInnerHTML={{ __html: safeHtml }}
-        />
-      ) : null}
-      {showFooter ? (
-        <div className="border-t border-[color:var(--aipify-border)] px-5 py-3">
-          <ProductOfAipifyFooter module="sales_partner" contentKey="seller_commission_terms" />
+        <div className="px-5 py-5">
+          <div
+            className="prose prose-sm max-w-none text-[color:var(--aipify-text-primary)]"
+            dangerouslySetInnerHTML={{ __html: safeHtml || "<p></p>" }}
+          />
+          {showFooter ? (
+            <div className="mt-6 border-t border-[color:var(--aipify-border)] pt-4">
+              <ProductOfAipifyFooter />
+            </div>
+          ) : null}
         </div>
       ) : null}
     </article>
@@ -103,13 +109,9 @@ export function SellerCommissionTermsDocumentCard({
 function formatDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  try {
-    return new Intl.DateTimeFormat(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    }).format(d);
-  } catch {
-    return iso;
-  }
+  return d.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
 }

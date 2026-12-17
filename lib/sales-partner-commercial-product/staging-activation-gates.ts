@@ -108,7 +108,7 @@ export const MERCHANT_STAGING_GATE_META: Record<
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED: {
     file: "lib/sales-partner-commercial-product/seller-commission-terms.ts",
     envKey: "SELLER_COMMISSION_TERMS_WRITES_ACTIVATED",
-    yesToken: "YES_AGENT1_SELLER_COMMISSION_TERMS_WRITES_FLAG",
+    yesToken: "YES_STAGING_SELLER_COMMISSION_TERMS_WRITES_FLAG",
     compileTimeDefault: false,
   },
 };

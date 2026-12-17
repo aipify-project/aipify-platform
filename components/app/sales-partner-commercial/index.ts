@@ -15,6 +15,7 @@ export { SalesPartnerRecruitmentOverviewCard } from "./SalesPartnerRecruitmentOv
 export { SalesPartnerRecruitmentLandingView } from "./SalesPartnerRecruitmentLandingView";
 export { SalesPartnerRecruitmentPreviewClient } from "./SalesPartnerRecruitmentPreviewClient";
 export { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
+export { SalesPartnerCommissionTermsPanel } from "./SalesPartnerCommissionTermsPanel";
 export { SalesPartnerSellerCommissionTermsAdminPanel } from "./SalesPartnerSellerCommissionTermsAdminPanel";
 export { SellerCommissionTermsDocumentCard } from "./SellerCommissionTermsDocumentCard";
 export { SellerCommissionTermsViewerPanel } from "./SellerCommissionTermsViewerPanel";

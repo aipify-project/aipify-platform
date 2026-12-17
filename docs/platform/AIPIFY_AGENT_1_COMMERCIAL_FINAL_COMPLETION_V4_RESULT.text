@@ -1,0 +1,105 @@
+AIPIFY_AGENT_1_COMMERCIAL_FINAL_COMPLETION_V4 — CONSOLIDATED RESULT
+Date: 2026-12-17
+Agent 1 owns this RESULT
+Branch: agent1/product-commission-sales-settlement-complete-v1
+Staging: auedugihkduoaikfusqe · Production SQL: STOPPED (YES pack prepared)
+
+-----------------------------------------------------------------------------
+1) PRESERVED V3 FIXED SETTLEMENT (18/18)
+Harness: _csp_sale_settlement_staging_verify_v3()
+Result: ok=true · passed=18 · failed=0
+qualified_sale_id = 63fcb0a3-461e-4916-8063-7223798a8d6a
+settlement_id     = f38a2ef2-5bc0-4159-9265-15067cdab0fd
+Percent activation did not break product-level fixed snapshot path.
+
+-----------------------------------------------------------------------------
+2) PERCENT COMMISSION E2E — CALCULATED AMOUNTS (12/12)
+Harness: _csp_percent_commission_settlement_staging_verify_v4()
+Activate: csp_percent_commission_settlement_activate_v4.sql
+  SHA256: 3d54f717e5f6a0be33a11ba25a825969debab6618eb28a1eee7887f0c56789e3
+Verify:  csp_percent_commission_settlement_staging_verify_v4.sql
+  SHA256: bbd53a435ffeef427a7c44765165b2ec6e9d200c5494a18e41dc5ab671cce10e
+Result: ok=true · passed=12 · failed=0
+sale_id       = 0bd4410e-7125-4266-9ab6-3b2f1915ed48
+settlement_id = 80e9d5c5-a308-4a49-850f-b94a9e30f032
+partner_id    = 0d3f5d2d-323b-42cf-97cc-b74c545801f2
+
+Calculated evidence (not schema-presence):
+  10% of 1000.00 net → snapshot/ledger 100.00 (monthly period2)
+  10% of 900.00 discounted net → 90.00
+  annual first payment → earned 100.00
+  variant fixed one_time → 250.00
+  refund reversal → -100.00
+  settlement approved/paid total → 100.00 (synthetic payout registration)
+  missing net → missing_net_ex_vat_basis fail-closed
+  versioned future 15% rate does not mutate 10% snapshot
+  renewal → no recurring commission
+  duplicate event → idempotent
+
+Combinations covered across V3+V4:
+  fixed amount / percentage ✓
+  one-time (no renewal earn) / qualification paths ✓
+  first / second confirmed monthly ✓
+  annual first payment ✓
+  discounts (percent basis) / refunds / chargebacks (V3) ✓
+  duplicate payment events ✓
+  versioned commission terms ✓
+
+-----------------------------------------------------------------------------
+3) ENTITLEMENT RECONCILE SECURITY DEFINER FIX (3/3)
+SQL: admin_commercial_entitlement_reconcile_privilege_fix_v4.sql
+  SHA256: 17d2326ff2eb9741a4e6fed44d734348fa0005a664c8862b89374d912b2643bb
+Verify: authenticated lacks EXECUTE; admin_provision still present
+Result: ok=true · passed=3 · failed=0
+
+-----------------------------------------------------------------------------
+4) PRODUCT SAFE DELETE FAIL-CLOSED + LIFECYCLE (6/6)
+SQL: csp_product_lifecycle_safe_delete_fail_closed_v4.sql
+  SHA256: 0781716926df9e867a81907e7de545e0f4adb8cf7c52981570f6b6efd1fbd38f
++ reorder_archive_v1 applied on Staging
+Verify: reorder / pause / activate / archive / block published delete / safe draft delete
+Result: ok=true · passed=6 · failed=0
+Published SALE product blocked with product_not_deletable_draft.
+Missing reference checks fail closed (not zero).
+
+-----------------------------------------------------------------------------
+5) MULTI-COMPANY SELLER PANEL WIRING
+Core: list_seller_authorized_companies_v1.sql
+  SHA256: 1d051c6ce07034e1a532f2acd6b672d9717a87da941938b0be00512f12359e55
+TS: lib/sales-partner-commercial-product/seller-authorized-companies-load.ts
+Page: app/app/sales-partner/products/page.tsx wires authorizedCompanies
+  (no longer hardcodes [])
+Permanent Aipify tab remains Agent 7 UI; never auto-enrolls Aipify.
+Commission privacy: existing stripCommissionForAppCustomer retained.
+Unit test: seller-authorized-companies-load.test.ts → ok
+
+-----------------------------------------------------------------------------
+6) PRODUCTION YES PACK
+docs/platform/AIPIFY_AGENT_1_COMMERCIAL_FINAL_COMPLETION_V4_YES_PACK.text
+Exact order · SHA256 · rollback pointers · Staging-only harnesses marked.
+
+-----------------------------------------------------------------------------
+FLAGS
+COMMISSION_ENGINE_COMPLETE = TRUE (fixed + percent calculated Staging E2E)
+COMMISSION_PERSISTENCE_VERIFIED = TRUE
+PERCENT_COMMISSION_SETTLEMENT_VERIFIED = TRUE
+SALES_ATTRIBUTION_VERIFIED = TRUE
+SETTLEMENT_FLOW_VERIFIED = TRUE
+PRODUCT_LIFECYCLE_STAGING_VERIFIED = TRUE
+ENTITLEMENT_RECONCILE_PRIVILEGE_FIXED = TRUE (Staging)
+MULTI_COMPANY_SELLER_NAV_WIRED = TRUE (Core RPC + page)
+PRODUCTION_READY = FALSE
+OVERALL_COMPLETE = FALSE
+  Remaining: Production YES apply · authenticated multi-surface owner QA ·
+  Agent 7 visual QA · license assignment propagation into customer APP (coord A2)
+
+PROTECTED OPS AWAITING OWNER YES
+See AIPIFY_AGENT_1_COMMERCIAL_FINAL_COMPLETION_V4_YES_PACK.text
+
+GITHUB COMMIT
+Tip: 09e6b9a347ce300eed6425640f457583393a81e1
+https://github.com/aipify-project/aipify-platform/commit/09e6b9a347ce300eed6425640f457583393a81e1
+
+VERCEL PREVIEWS (tip 09e6b9a34)
+- aipify-platform: SUCCESS
+- aipify-platform-iz5z: SUCCESS

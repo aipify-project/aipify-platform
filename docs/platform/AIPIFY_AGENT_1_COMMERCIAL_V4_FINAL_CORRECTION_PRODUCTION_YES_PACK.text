@@ -1,0 +1,121 @@
+AIPIFY — COMMERCIAL V4 FINAL CORRECTION — PRODUCTION YES PACK
+Date: 2026-12-17
+Agent 1 owns this pack (supersedes V4 YES pack STAGING tokens)
+Staging project: auedugihkduoaikfusqe — verified (see RESULT)
+Production project: qbcqoixhrvhnuwphefvw — APPLY_BLOCKED_UNTIL_OWNER_YES
+No real payments / payouts / customer grants in these candidates.
+
+CORRECTION
+- Prior V4 YES pack listed YES_STAGING_* tokens for Production apply. Invalid.
+- This pack uses exact YES_PRODUCTION_* tokens only.
+- Entitlement V3 must apply before (or atomically with) privilege revoke so the
+  insecure authenticated grant cannot remain or reopen.
+- Safe-delete rollback must NEVER restore the insecure delete implementation.
+
+-----------------------------------------------------------------------------
+EXACT PRODUCTION EXECUTION ORDER
+(Only after owner YES naming each token below — reply with the exact token string)
+-----------------------------------------------------------------------------
+
+STEP 0 — Prior base (skip only if Production already has corrected_v2)
+Candidate (separate pack if still open):
+  AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2_YES_PACK
+Do not leave Production on insecure / pre-corrected entitlement writers.
+
+STEP 1 — Entitlement expired re-grant V3 (apply BEFORE privilege fix)
+File: docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3.sql
+SHA256: 9f76394f36763dc58e418c38e5263e82957482046362876f5364fe399b0ec1b5
+Token: YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_EXPIRED_REGRANT_V3
+Rollback: docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3_rollback.sql
+SHA256: 43ab3b54b57d34a31ccb6317243f472cc12dccccdeee193dc034c6da7596a832
+Token (rollback): YES_PRODUCTION_ROLLBACK_ADMIN_COMMERCIAL_ENTITLEMENT_EXPIRED_REGRANT_V3
+
+STEP 2 — Privilege fix (revoke authenticated EXECUTE on reconcile helper)
+File: docs/platform/sql-candidates/admin_commercial_entitlement_reconcile_privilege_fix_v4.sql
+SHA256: 17d2326ff2eb9741a4e6fed44d734348fa0005a664c8862b89374d912b2643bb
+Token: YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_RECONCILE_PRIVILEGE_FIX_V4
+Rollback: FORBIDDEN to re-grant EXECUTE to authenticated.
+  Leave revoked. Forward-only security correction.
+
+STEP 3 — Percent commission settlement activate V4
+File: docs/platform/sql-candidates/csp_percent_commission_settlement_activate_v4.sql
+SHA256: 3d54f717e5f6a0be33a11ba25a825969debab6618eb28a1eee7887f0c56789e3
+Token: YES_PRODUCTION_CSP_PERCENT_COMMISSION_SETTLEMENT_ACTIVATE_V4
+Rollback: docs/platform/sql-candidates/csp_percent_commission_settlement_activate_v4_rollback.sql
+SHA256: c3396df3c8b216dcd2cf0d1ea24a8d804b2c79077ebebd9d68c89ffee1e7dd1c
+  Then re-apply prior apply body per rollback instruction (nondestructive columns retained).
+Token (rollback): YES_PRODUCTION_ROLLBACK_CSP_PERCENT_COMMISSION_SETTLEMENT_ACTIVATE_V4
+
+STEP 4 — Commission TERMS-driven settlement V5 (required — removes hardcoded period-2 / no-recurring)
+File: docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5.sql
+SHA256: d48e706963a1da88db1158ca2ac21587e576cd7f04220487f3d77a2665589ab1
+Token: YES_PRODUCTION_CSP_COMMISSION_TERMS_DRIVEN_SETTLEMENT_V5
+Rollback: docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5_rollback.sql
+SHA256: bc897d8fa9cbecab4eb74423f81d076e52b66ebe34f1d067dc3cc4c6d982af84
+  Executable path: re-apply STEP 3 file (V4 activate SHA above). Additive terms columns retained.
+Token (rollback): YES_PRODUCTION_ROLLBACK_CSP_COMMISSION_TERMS_DRIVEN_SETTLEMENT_V5
+
+STEP 5 — Product lifecycle reorder / archive (if not already on Production)
+File: docs/platform/sql-candidates/csp_product_lifecycle_reorder_archive_v1.sql
+SHA256: 74db8332c5ccd815694a80b6f930f916d800f64be2b761a41cb0c84f46f6e4d0
+Token: YES_PRODUCTION_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1
+
+STEP 6 — Safe delete fail-closed V4
+File: docs/platform/sql-candidates/csp_product_lifecycle_safe_delete_fail_closed_v4.sql
+SHA256: 0781716926df9e867a81907e7de545e0f4adb8cf7c52981570f6b6efd1fbd38f
+Token: YES_PRODUCTION_CSP_PRODUCT_LIFECYCLE_SAFE_DELETE_FAIL_CLOSED_V4
+Rollback: NEVER restore insecure / fail-open delete.
+  Leave fail-closed implementation. Forward-only.
+
+STEP 7 — Seller authorized companies list
+File: docs/platform/sql-candidates/list_seller_authorized_companies_v1.sql
+SHA256: 1d051c6ce07034e1a532f2acd6b672d9717a87da941938b0be00512f12359e55
+Token: YES_PRODUCTION_LIST_SELLER_AUTHORIZED_COMPANIES_V1
+Rollback: DROP FUNCTION public.list_seller_authorized_companies();
+Token (rollback): YES_PRODUCTION_ROLLBACK_LIST_SELLER_AUTHORIZED_COMPANIES_V1
+
+-----------------------------------------------------------------------------
+STAGING-ONLY HARNESSES (do not run mutate harnesses on Production)
+-----------------------------------------------------------------------------
+- csp_sale_settlement_staging_verify_v3.sql → 18/18 PASS
+- csp_percent_commission_settlement_staging_verify_v4.sql
+  SHA256: b1b1e470d6f71d2b0707609a48d86504ae3415ce2771dec79624ed2750ca3fa6 → 12/12 PASS
+- csp_commission_terms_driven_settlement_staging_verify_v5.sql
+  SHA256: 36dc22cd8217d8ceff1d00eec1270ccf581e554c48ec88a18eff9a7f394ea560 → 9/9 PASS
+- csp_product_lifecycle_staging_verify_v4.sql
+- admin_commercial_entitlement_reconcile_privilege_fix_v4_staging_verify.sql
+
+-----------------------------------------------------------------------------
+ATOMIC NOTE — STEPS 1+2
+-----------------------------------------------------------------------------
+If applying in one session: run STEP 1 then STEP 2 without releasing an
+authenticated-callable reconcile window. Privilege fix must land before any
+Production tenant session can call the helper.
+
+-----------------------------------------------------------------------------
+CONSTRAINTS
+-----------------------------------------------------------------------------
+- No Marketplace / new modules
+- No real financial transactions
+- No Production apply without owner YES naming tokens above
+- Agent 2: Core propagation / tenant auth / license / Kompis (coord)
+- Agent 7: product/seller presentation / commission terms UI / lifecycle QA (coord)
+
+FLAGS
+PRODUCTION_SQL_APPLIED = FALSE
+OVERALL_COMPLETE = FALSE
+
+GITHUB COMMIT
+Tip: f43dd7fb318f27786354f11d1e3aa51d0ab3966b
+Artifacts: 341cd390224fcbea9b6916122833e984d82f4b40
+https://github.com/aipify-project/aipify-platform/commit/f43dd7fb318f27786354f11d1e3aa51d0ab3966b
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/admin_commercial_entitlement_reconcile_privilege_fix_v4.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_percent_commission_settlement_activate_v4.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_product_lifecycle_safe_delete_fail_closed_v4.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_PRODUCTION_YES_PACK.text

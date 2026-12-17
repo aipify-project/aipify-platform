@@ -492,10 +492,48 @@ export type SalesPartnerCommercialLabels = {
   settingsIntro: string;
   settingsTabsAria: string;
   settingsTabRecruitment: string;
+  settingsTabCommissionTerms: string;
   settingsTabCommunication: string;
   settingsTabProgram: string;
   settingsTabTracking: string;
   settingsTabSettlement: string;
+  commissionTermsTitle: string;
+  commissionTermsSubtitle: string;
+  commissionTermsDefaultTitle: string;
+  commissionTermsTitleField: string;
+  commissionTermsBodyField: string;
+  commissionTermsEditorHint: string;
+  commissionTermsInsertStarter: string;
+  commissionTermsSaveDraft: string;
+  commissionTermsSaving: string;
+  commissionTermsPublish: string;
+  commissionTermsPublishing: string;
+  commissionTermsPublishNote: string;
+  commissionTermsDraftSaved: string;
+  commissionTermsPublished: string;
+  commissionTermsInvalid: string;
+  commissionTermsSaveBlocked: string;
+  commissionTermsPublishBlocked: string;
+  commissionTermsStatusLabel: string;
+  commissionTermsStatusMissing: string;
+  commissionTermsStatusDraft: string;
+  commissionTermsStatusPublished: string;
+  commissionTermsVersionLabel: string;
+  commissionTermsRecruitmentReady: string;
+  commissionTermsRecruitmentBlocked: string;
+  commissionTermsFinancialSeparationNote: string;
+  commissionTermsProductRatesLink: string;
+  commissionTermsPreviewTitle: string;
+  commissionTermsPreviewSubtitle: string;
+  commissionTermsStarterSections: {
+    seller_relationship: string;
+    commission_and_qualification: string;
+    settlement_and_payouts: string;
+    refunds_and_cancellations: string;
+    marketing_rules: string;
+    termination: string;
+    other_conditions: string;
+  };
   settingsProgramBody: string;
   settingsBadgeReady: string;
   settingsBadgeDraft: string;
@@ -1534,10 +1572,48 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     settingsIntro: t(`${NS}.settings.intro`),
     settingsTabsAria: t(`${NS}.settings.tabsAria`),
     settingsTabRecruitment: t(`${NS}.settings.tabRecruitment`),
+    settingsTabCommissionTerms: t(`${NS}.settings.tabCommissionTerms`),
     settingsTabCommunication: t(`${NS}.settings.tabCommunication`),
     settingsTabProgram: t(`${NS}.settings.tabProgram`),
     settingsTabTracking: t(`${NS}.settings.tabTracking`),
     settingsTabSettlement: t(`${NS}.settings.tabSettlement`),
+    commissionTermsTitle: t(`${NS}.commissionTerms.title`),
+    commissionTermsSubtitle: t(`${NS}.commissionTerms.subtitle`),
+    commissionTermsDefaultTitle: t(`${NS}.commissionTerms.defaultTitle`),
+    commissionTermsTitleField: t(`${NS}.commissionTerms.titleField`),
+    commissionTermsBodyField: t(`${NS}.commissionTerms.bodyField`),
+    commissionTermsEditorHint: t(`${NS}.commissionTerms.editorHint`),
+    commissionTermsInsertStarter: t(`${NS}.commissionTerms.insertStarter`),
+    commissionTermsSaveDraft: t(`${NS}.commissionTerms.saveDraft`),
+    commissionTermsSaving: t(`${NS}.commissionTerms.saving`),
+    commissionTermsPublish: t(`${NS}.commissionTerms.publish`),
+    commissionTermsPublishing: t(`${NS}.commissionTerms.publishing`),
+    commissionTermsPublishNote: t(`${NS}.commissionTerms.publishNote`),
+    commissionTermsDraftSaved: t(`${NS}.commissionTerms.draftSaved`),
+    commissionTermsPublished: t(`${NS}.commissionTerms.published`),
+    commissionTermsInvalid: t(`${NS}.commissionTerms.invalid`),
+    commissionTermsSaveBlocked: t(`${NS}.commissionTerms.saveBlocked`),
+    commissionTermsPublishBlocked: t(`${NS}.commissionTerms.publishBlocked`),
+    commissionTermsStatusLabel: t(`${NS}.commissionTerms.statusLabel`),
+    commissionTermsStatusMissing: t(`${NS}.commissionTerms.statusMissing`),
+    commissionTermsStatusDraft: t(`${NS}.commissionTerms.statusDraft`),
+    commissionTermsStatusPublished: t(`${NS}.commissionTerms.statusPublished`),
+    commissionTermsVersionLabel: t(`${NS}.commissionTerms.versionLabel`),
+    commissionTermsRecruitmentReady: t(`${NS}.commissionTerms.recruitmentReady`),
+    commissionTermsRecruitmentBlocked: t(`${NS}.commissionTerms.recruitmentBlocked`),
+    commissionTermsFinancialSeparationNote: t(`${NS}.commissionTerms.financialSeparationNote`),
+    commissionTermsProductRatesLink: t(`${NS}.commissionTerms.productRatesLink`),
+    commissionTermsPreviewTitle: t(`${NS}.commissionTerms.previewTitle`),
+    commissionTermsPreviewSubtitle: t(`${NS}.commissionTerms.previewSubtitle`),
+    commissionTermsStarterSections: {
+      seller_relationship: t(`${NS}.commissionTerms.starter.sellerRelationship`),
+      commission_and_qualification: t(`${NS}.commissionTerms.starter.commissionAndQualification`),
+      settlement_and_payouts: t(`${NS}.commissionTerms.starter.settlementAndPayouts`),
+      refunds_and_cancellations: t(`${NS}.commissionTerms.starter.refundsAndCancellations`),
+      marketing_rules: t(`${NS}.commissionTerms.starter.marketingRules`),
+      termination: t(`${NS}.commissionTerms.starter.termination`),
+      other_conditions: t(`${NS}.commissionTerms.starter.otherConditions`),
+    },
     settingsProgramBody: t(`${NS}.settings.programBody`),
     settingsBadgeReady: t(`${NS}.settings.badgeReady`),
     settingsBadgeDraft: t(`${NS}.settings.badgeDraft`),

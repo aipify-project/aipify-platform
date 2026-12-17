@@ -7,6 +7,7 @@ import { SALES_PARTNER_OWNER_ROUTE_ALIASES } from "@/lib/sales-partner-commercia
 import { SalesPartnerSellerSalesProductsPanel } from "@/components/app/sales-partner-commercial";
 import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { loadSellerAipifyCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-aipify-catalog-load";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -37,7 +38,10 @@ export default async function SalesPartnerProductsAdminPage() {
   const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
   const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
   const supabase = await createClient();
-  const catalog = await loadSellerAipifyCatalogForPanel({ supabase, locale });
+  const [catalog, authorizedCompanies] = await Promise.all([
+    loadSellerAipifyCatalogForPanel({ supabase, locale }),
+    loadSellerAuthorizedCompaniesForPanel({ supabase }),
+  ]);
 
   return (
     <div className={AppLayoutClasses.pageWidth}>
@@ -58,7 +62,7 @@ export default async function SalesPartnerProductsAdminPage() {
             products={catalog.products}
             promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
             aipifyLifecycle={catalog.aipifyLifecycle}
-            authorizedCompanies={[]}
+            authorizedCompanies={authorizedCompanies}
             locale={locale}
             commissionVisible={
               catalog.aipifyLifecycle === "fully_eligible" ||

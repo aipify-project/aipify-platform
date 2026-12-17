@@ -34,6 +34,9 @@ export function draftToUpsertRpcArgs(input: {
         ? percentToBasisPoints(draft.percentRate)
         : null,
     p_earning_trigger: draft.earningTrigger,
+    // Recurring period terms live on ProductCommissionRegisterDraft for A7 / CSP
+    // rate-version Core (V5.1). Merchant product upsert signature does not accept
+    // p_recurring_* until a separate SQL YES extends that RPC — do not send extras.
     p_sales_page_url: draft.salesPageUrl,
     p_short_description: draft.shortDescription,
     p_image_url: draft.imageUrl,
@@ -79,6 +82,18 @@ export function coreProductRowToApiDraft(row: Record<string, unknown>): {
         row.earning_trigger === "every_qualifying_payment"
           ? row.earning_trigger
           : "first_confirmed_payment",
+      recurringStartPeriod:
+        typeof row.recurring_start_period === "number" &&
+        Number.isInteger(row.recurring_start_period) &&
+        row.recurring_start_period >= 1
+          ? row.recurring_start_period
+          : 1,
+      recurringMaxPeriods:
+        typeof row.recurring_max_periods === "number" &&
+        Number.isInteger(row.recurring_max_periods) &&
+        row.recurring_max_periods >= 1
+          ? row.recurring_max_periods
+          : null,
       providerNamespace:
         typeof mapping?.provider_namespace === "string" ? mapping.provider_namespace : null,
       externalProductId:

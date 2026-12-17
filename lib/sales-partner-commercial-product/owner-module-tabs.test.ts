@@ -37,6 +37,10 @@ assert.equal(
   SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/products"],
   "/app/sales-partner/sales?tab=products",
 );
+assert.equal(
+  SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/sales?tab=rules"],
+  "/app/sales-partner/settings?tab=commission",
+);
 
 const fixed = validateMerchantCommissionRuleDraft({
   mode: "fixed",
@@ -122,7 +126,8 @@ assert.match(moduleNavBlock, /id: "salesPartnerSales"/);
 assert.match(moduleNavBlock, /id: "salesPartnerMarketing"/);
 assert.match(moduleNavBlock, /id: "salesPartnerSettings"/);
 
-assert.equal(resolveMerchantLedgerStatus("sales").kind, "core_writer_pending");
-assert.equal(resolveMerchantLedgerStatus("commissions", { rowCount: 0 }).kind, "core_writer_pending");
+assert.equal(resolveMerchantLedgerStatus("sales").kind, "empty");
+assert.equal(resolveMerchantLedgerStatus("commissions", { rowCount: 0 }).kind, "empty");
+assert.equal(resolveMerchantLedgerStatus("commissions", { rowCount: 3 }).kind, "populated");
 
 console.log("sales-partner-commercial-product/owner-module-tabs.test.ts: ok");

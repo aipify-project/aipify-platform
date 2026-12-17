@@ -47,6 +47,20 @@ function draftFromBody(body: Record<string, unknown>): Partial<ProductCommission
       body.earningTrigger === "every_qualifying_payment"
         ? body.earningTrigger
         : "first_confirmed_payment",
+    recurringStartPeriod:
+      typeof body.recurringStartPeriod === "number" &&
+      Number.isInteger(body.recurringStartPeriod) &&
+      body.recurringStartPeriod >= 1
+        ? body.recurringStartPeriod
+        : 1,
+    recurringMaxPeriods:
+      body.recurringMaxPeriods == null
+        ? null
+        : typeof body.recurringMaxPeriods === "number" &&
+            Number.isInteger(body.recurringMaxPeriods) &&
+            body.recurringMaxPeriods >= 1
+          ? body.recurringMaxPeriods
+          : null,
     providerNamespace: typeof body.providerNamespace === "string" ? body.providerNamespace : null,
     externalProductId: typeof body.externalProductId === "string" ? body.externalProductId : null,
     externalVariantId: typeof body.externalVariantId === "string" ? body.externalVariantId : null,
@@ -511,6 +525,20 @@ export async function POST(request: Request) {
             currency: (partial.currency ?? "NOK").toUpperCase().slice(0, 3),
             mode: partial.mode === "percent" ? "percent" : "fixed",
             earningTrigger: partial.earningTrigger ?? "first_confirmed_payment",
+            recurringStartPeriod:
+              typeof partial.recurringStartPeriod === "number" &&
+              Number.isInteger(partial.recurringStartPeriod) &&
+              partial.recurringStartPeriod >= 1
+                ? partial.recurringStartPeriod
+                : 1,
+            recurringMaxPeriods:
+              partial.recurringMaxPeriods == null
+                ? null
+                : typeof partial.recurringMaxPeriods === "number" &&
+                    Number.isInteger(partial.recurringMaxPeriods) &&
+                    partial.recurringMaxPeriods >= 1
+                  ? partial.recurringMaxPeriods
+                  : null,
             publicationStatus: "draft",
             manualApprovalRequired: partial.manualApprovalRequired !== false,
             isSubscriptionProduct: partial.isSubscriptionProduct === true,

@@ -1,0 +1,55 @@
+AIPIFY_AGENT_1_COMMERCIAL_V5_1 — CONSOLIDATED RESULT
+Date: 2026-12-17
+Agent 1 · Branch agent1/product-commission-sales-settlement-complete-v1
+Staging auedugihkduoaikfusqe · Production SQL STOPPED
+
+-----------------------------------------------------------------------------
+1) PRESERVED PRIOR HARNESSES (39/39)
+V3 fixed settlement: 18/18 PASS
+V4 percent settlement: 12/12 PASS
+V5 terms-driven: 9/9 PASS
+
+-----------------------------------------------------------------------------
+2) RECURRING PERIOD SETTLEMENT V5.1 — 9/9
+SQL: csp_commission_recurring_period_settlement_v5_1.sql
+  SHA256: c45fd52b0d3c2215c365ef8e7ac2f44420b81323db744b127ce97b31c2d1783d
+Harness: _csp_commission_recurring_period_settlement_staging_verify_v5_1()
+Result: ok=true · passed=9 · failed=0
+
+Evidence:
+  recurring_start_period=2 skips period 1
+  start=2 max=2 earns periods 2–3; period 4 → recurring_duration_exhausted
+  three paid periods → two monthly settlements via csp_transition_settlement
+  settlement_lines.period_ordinal enables multi-period lines (unique sale+period)
+  full refund of period 2 → period_reversed; siblings remain; sale stays earned
+  future period 4 still earns after sibling refund
+  snapshot_earning_trigger immutable once set
+  historical/pending NULL triggers backfilled without rewriting set triggers
+
+-----------------------------------------------------------------------------
+3) SNAPSHOT PRESERVATION
+Protect trigger allows one-time null→value backfill only.
+Non-null snapshot_earning_trigger cannot change or clear.
+V3/V4 agreed qualification preserved for existing sales.
+
+-----------------------------------------------------------------------------
+4) PRODUCTION PACK
+docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V5_1_PRODUCTION_YES_PACK.text
+Atomic STEP A: entitlement V3 + privilege revoke
+Atomic STEP E: lifecycle + secure delete
+Exact YES_PRODUCTION_* tokens · executable rollbacks · never restore insecure delete
+
+-----------------------------------------------------------------------------
+5) AGENT 7 COMMISSION EDITOR
+Draft + Core upsert carry recurringStartPeriod / recurringMaxPeriods (defaults).
+Existing earning_trigger-only editor calls remain compatible.
+
+FLAGS
+RECURRING_E2E_VERIFIED = TRUE (Staging)
+SNAPSHOT_TRIGGER_PRESERVED = TRUE
+V3_V4_V5_PRESERVED_39 = TRUE
+PRODUCTION_SQL_APPLIED = FALSE
+OVERALL_COMPLETE = FALSE
+
+GITHUB COMMIT
+5c58aac1f1051b39e52a42a1234fc14436b277b3

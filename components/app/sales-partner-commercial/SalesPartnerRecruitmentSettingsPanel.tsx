@@ -237,15 +237,19 @@ export function SalesPartnerRecruitmentSettingsPanel({
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch(
-          `/api/app/sales-partner/seller-commission-terms?language=${encodeURIComponent(operatorLocale)}`,
-          { credentials: "same-origin", cache: "no-store" },
-        );
+        const res = await fetch("/api/app/sales-partner/commission-terms", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
         const data = (await res.json().catch(() => null)) as {
-          readiness?: { hasPublishedTerms?: boolean; blocksRecruitment?: boolean };
+          recruitmentGate?: { ok?: boolean };
+          readiness?: { hasPublishedTerms?: boolean };
         } | null;
         if (cancelled) return;
-        setTermsReady(data?.readiness?.hasPublishedTerms === true);
+        setTermsReady(
+          data?.recruitmentGate?.ok === true ||
+            data?.readiness?.hasPublishedTerms === true,
+        );
       } catch {
         if (!cancelled) setTermsReady(false);
       }
