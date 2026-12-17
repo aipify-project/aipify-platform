@@ -107,6 +107,8 @@ type Props = {
   selectedTitleFromCore?: string | null;
   channelSchemaAvailable?: boolean;
   previewLocale?: string;
+  /** GLC dynamic product content locales (from listProductContentLocaleIds). */
+  contentLocales?: readonly string[];
   /** Core product keys for dependency picker (same register). */
   dependencyCandidates?: string[];
   /** Shopify-layout editor labels (required when section=products). */
@@ -144,6 +146,7 @@ export function CertifiedSellersActionPanel({
   selectedTitleFromCore = null,
   channelSchemaAvailable = true,
   previewLocale = "en",
+  contentLocales,
   dependencyCandidates = [],
   editorLabels,
   standaloneEditor = false,
@@ -528,6 +531,7 @@ export function CertifiedSellersActionPanel({
           titleFromCore={selectedTitleFromCore}
           channelSchemaAvailable={channelSchemaAvailable}
           previewLocale={previewLocale}
+          contentLocales={contentLocales}
           pending={pending}
           onSubmit={onProducts}
           onDiscard={() => {

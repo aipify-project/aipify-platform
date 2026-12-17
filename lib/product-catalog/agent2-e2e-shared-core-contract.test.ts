@@ -19,6 +19,7 @@ import {
   PRODUCT_CATALOG_FIELD_OWNERSHIP,
   PRODUCT_CONTENT_LOCALES,
   VARIANT_COMMISSION_PRODUCTION_PERSIST_ACTIVATION,
+  listProductContentLocaleIds,
 } from "./index";
 
 const ROOT = join(process.cwd());
@@ -42,6 +43,8 @@ test("A2 E2E: product content locales are GLC customer-active order (no local se
   for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
     assert.ok(PRODUCT_CONTENT_LOCALES.includes(locale), `missing ${locale}`);
   }
+  // Dynamic helper must exist — constant alone is not the runtime SoT.
+  assert.ok(listProductContentLocaleIds().includes("en"));
 });
 
 test("A2 E2E: canonical registry exports identities; grant policy file present", () => {

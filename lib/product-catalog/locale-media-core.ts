@@ -5,15 +5,41 @@
  */
 
 import { callCspRpc, type CspRpcClient } from "@/lib/certified-sales-partner/core-rpc";
+import {
+  listCustomerActiveGlobalLocales,
+  type LocaleRegistryOptions,
+} from "@/lib/global-language-center/locale-registry";
 import { CUSTOMER_ACTIVE_LOCALE_ORDER } from "@/lib/i18n/customer-active-locale-registry";
 
 /**
- * Product Store / Seller Panel content locales — GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH.
- * Consumes customer-active registry (not a module-local hardcoded array).
- * New activated languages become available when the shared registry advances.
+ * Bootstrap product content locales (static fallback).
+ * Runtime product / translation workflows MUST call listProductContentLocaleIds()
+ * so newly activated GLC languages appear without editing this constant.
  */
 export const PRODUCT_CONTENT_LOCALES = CUSTOMER_ACTIVE_LOCALE_ORDER;
 export type ProductContentLocale = (typeof PRODUCT_CONTENT_LOCALES)[number];
+
+/**
+ * Dynamic product-content locale ids from Global Language Center.
+ * Includes bootstrap customer-active published locales plus metadata locales
+ * that are published and customerActive (e.g. Language Center drafts).
+ * Deactivating a locale (statusOverride / customerActive=false) removes it.
+ */
+export function listProductContentLocaleIds(
+  options: LocaleRegistryOptions = {},
+): string[] {
+  return listCustomerActiveGlobalLocales(options).map((row) => row.id);
+}
+
+/** True when id is in the dynamic GLC product-content set for these options. */
+export function isActiveProductContentLocale(
+  value: string,
+  options: LocaleRegistryOptions = {},
+): boolean {
+  const id = value.trim().toLowerCase().split("-")[0] ?? "";
+  if (!id) return false;
+  return listProductContentLocaleIds(options).includes(id);
+}
 
 export type ProductContentChannel = "app" | "sale";
 
@@ -79,6 +105,26 @@ function asBenefits(value: unknown): string[] {
 
 export function isProductContentLocale(value: string): value is ProductContentLocale {
   return (PRODUCT_CONTENT_LOCALES as readonly string[]).includes(value);
+}
+
+/**
+ * Coerce UI locale to a product-content locale using GLC dynamic set when provided,
+ * else bootstrap PRODUCT_CONTENT_LOCALES. Never invents unsupported codes.
+ */
+export function coerceProductContentLocale(
+  value: string | null | undefined,
+  options: LocaleRegistryOptions = {},
+): string {
+  const active = listProductContentLocaleIds(options);
+  if (value) {
+    const normalized = value.toLowerCase().split("-")[0] ?? "";
+    if (active.includes(normalized)) return normalized;
+    if (normalized === "nb" || normalized === "nn") {
+      if (active.includes("no")) return "no";
+    }
+  }
+  if (active.includes("en")) return "en";
+  return active[0] ?? "en";
 }
 
 export function parseApprovedProductContent(raw: unknown): ApprovedProductContent | null {

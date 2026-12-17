@@ -13,9 +13,12 @@ import {
 import {
   applyAuthoritativeCorePricing,
   buildUnifiedCatalog,
-  type ProductCatalogLocaleCode,
   type ProductVariantDefinition,
 } from "@/lib/product-catalog";
+import {
+  coerceProductContentLocale,
+  listProductContentLocaleIds,
+} from "@/lib/product-catalog/locale-media-core";
 
 export function ProductEditorPageClient({
   mode,
@@ -25,6 +28,7 @@ export function ProductEditorPageClient({
   editorLabels,
   notReadyTitle,
   notReadyBody,
+  contentLocales,
 }: {
   mode: "create" | "edit";
   productKey: string | null;
@@ -33,6 +37,8 @@ export function ProductEditorPageClient({
   editorLabels: ProductShopifyEditorLabels;
   notReadyTitle: string;
   notReadyBody: string;
+  /** GLC dynamic locales — when omitted, uses listProductContentLocaleIds(). */
+  contentLocales?: readonly string[];
 }) {
   const [overview, setOverview] = useState<SellersOverview | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -68,9 +74,18 @@ export function ProductEditorPageClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mount load
   }, []);
 
-  const catalogLocale = (
-    ["en", "no", "sv", "da", "pl", "uk", "es"].includes(locale) ? locale : "en"
-  ) as ProductCatalogLocaleCode;
+  const resolvedContentLocales =
+    contentLocales && contentLocales.length > 0
+      ? contentLocales
+      : listProductContentLocaleIds();
+  const catalogLocale = coerceProductContentLocale(locale) as
+    | "en"
+    | "no"
+    | "sv"
+    | "da"
+    | "pl"
+    | "uk"
+    | "es";
 
   const selected = useMemo(() => {
     if (mode !== "edit" || !productKey || !overview) return null;
@@ -174,6 +189,7 @@ export function ProductEditorPageClient({
       selectedTitleFromCore={coreRow?.title ?? null}
       channelSchemaAvailable={overview?.products !== null}
       previewLocale={catalogLocale}
+      contentLocales={resolvedContentLocales}
       dependencyCandidates={(overview?.products ?? []).map((p) => p.productKey)}
       onSuccess={() => void load()}
     />

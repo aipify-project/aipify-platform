@@ -101,12 +101,21 @@ export {
   PARTNER_CONTENT_REUSE_NOTES,
   PRODUCT_CONTENT_LOCALES,
   PRODUCT_LOCALE_MEDIA_RPCS,
+  coerceProductContentLocale,
+  isActiveProductContentLocale,
   isProductContentLocale,
+  listProductContentLocaleIds,
   type ApprovedProductContent,
   type ProductContentChannel,
   type ProductContentLocale,
   type ProductLocaleCopy,
 } from "./locale-media-core";
+export {
+  hasOperationalModule,
+  resolveEffectiveModuleAccess,
+  type EffectiveModuleAccess,
+  type ModuleEntitlementRow,
+} from "./module-entitlement-effective";
 export {
   detectProductMediaMime,
   validateProductMediaBytes,
