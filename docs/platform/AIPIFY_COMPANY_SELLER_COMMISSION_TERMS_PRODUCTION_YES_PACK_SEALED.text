@@ -52,7 +52,17 @@ CONTRACT GUARANTEES
 FLAGS
 PRODUCTION_SQL_APPLIED = FALSE
 PRODUCTION_WRITES_FLAG = FALSE
+PRODUCTION_UNCHANGED = TRUE
 OVERALL_COMPLETE = FALSE until Production YES + apply + verification
 
-STAGING EVIDENCE
+STAGING EVIDENCE (sealed prerequisite)
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_CONSOLIDATED_RESULT.text
 docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_WRITES_AND_JOURNEY_RESULT.text
+Ordinary code on main: fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca (PR #1074)
+Both Vercel Production deploys of that commit: success (aipify-platform · iz5z)
+Staging Preview writes flag: present · Production writes flag: absent
+
+GitHub file links (merge commit):
+https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql

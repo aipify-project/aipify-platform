@@ -1,0 +1,134 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS
+FINAL CONSOLIDATED RESULT (Agents 1 · 2 · 7)
+Date: 2026-12-17
+
+-----------------------------------------------------------------------------
+VERDICT
+-----------------------------------------------------------------------------
+STAGING_SQL_APPLIED              = TRUE   (auedugihkduoaikfusqe ONLY)
+STAGING_WRITES_FLAG              = TRUE   (Preview · both Vercel projects)
+STAGING_CORE_LIVE_E2E            = PASS   (9/9)
+BOTH_VERCEL_GREEN                = TRUE   (aipify-platform · aipify-platform-iz5z)
+ORDINARY_CODE_MERGED             = TRUE   (PR #1074 → main)
+PRODUCTION_SQL_APPLIED           = FALSE
+PRODUCTION_WRITES_FLAG           = FALSE  (Production env count = 0)
+PRODUCTION_UNCHANGED             = TRUE
+OVERALL_COMPLETE                 = FALSE
+  Reason: Production apply not authorized. Staging Core + Preview flag + merge
+  deploy are complete. Browser Session UI walkthrough remains operator-
+  confirmable on Staging Preview; Core journey chain is proven (9/9 live E2E).
+
+-----------------------------------------------------------------------------
+DEPLOY EVIDENCE
+-----------------------------------------------------------------------------
+PR: https://github.com/aipify-project/aipify-platform/pull/1074
+Merged at: 2026-12-17T08:44:05Z
+Merge commit: fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca
+Pre-merge tip: 4f0b7f549d0fdcafa29067de949ad7262d2523e4
+
+Post-merge Vercel (aggregate success):
+  Vercel – aipify-platform       success
+    https://vercel.com/unonight-platform-s-projects/aipify-platform/2qnPgcuFK3YTsBRMsdAhGPhb3tio
+  Vercel – aipify-platform-iz5z  success
+    https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/871YFj61s559smdRfZQXq1mRLGDq
+
+-----------------------------------------------------------------------------
+AGENT 1 — Core / SQL / Staging writes flag
+-----------------------------------------------------------------------------
+Token executed: YES_STAGING_SELLER_COMMISSION_TERMS_WRITES_FLAG
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true on Preview
+  Projects: aipify-platform · aipify-platform-iz5z
+  Production target for this key: ABSENT (verified)
+
+Prior Staging SQL (already applied; not re-applied):
+  YES_STAGING_SELLER_COMMISSION_TERMS_V1
+    file sales_partner_seller_commission_terms_v1.sql
+    SHA256 f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
+  YES_STAGING_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+    file sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+    SHA256 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+Object harness: _sp_seller_commission_terms_staging_verify_v1 → ok=true
+Language-safe reaccept: version_number only (not content_hash / locale)
+
+-----------------------------------------------------------------------------
+AGENT 2 — GLC / tenant isolation / Kompis
+-----------------------------------------------------------------------------
+- Tenant isolation: company B cannot read company A workspace (live E2E PASS)
+- Acceptance history persisted on apply (live E2E PASS)
+- Translation same version_number EN+NO (live E2E PASS)
+- Language switch → reacceptance_required=false (live E2E PASS)
+- GLC: Core locale assert references platform_language_definitions when present;
+  Staging table currently null → locale format validation only (helper ready)
+- Kompis draft assist (merchant_sales_partner):
+  isCompanySellerCommissionTermsDraftQuery → structure only;
+  no invented rates/conditions;
+  href=/app/sales-partner/settings?tab=commission
+  (lib/platform-kompis/ask.ts · authorized-live-evidence.ts)
+
+-----------------------------------------------------------------------------
+AGENT 7 — UI journey (approved design preserved)
+-----------------------------------------------------------------------------
+Panels preserved: admin rich-text · viewer · recruitment consent.
+APIs → Agent 1 RPCs; publish requires confirmation + idempotency.
+rules → settings?tab=commission single editor preserved.
+Writer gate open on Staging Preview → save/publish persist via Core.
+
+Core-proven journey (Staging live E2E, JWT fixtures cleaned up):
+  a_owner_save_draft_sanitized          PASS
+  a_owner_publish                       PASS
+  translation_same_version_number       PASS
+  b_cannot_read_a_workspace             PASS
+  anon_apply_consent_required           PASS
+  anon_apply_stale_version              PASS
+  anon_apply_persists_acceptance        PASS
+  seller_read_current_accepted_history  PASS
+  language_switch_no_reaccept           PASS
+OVERALL_OK=True
+Harness: docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_live_e2e_v1.sql
+
+Browser Session create→format→save→reload→preview→publish→apply→approve→
+seller-reopen: Core chain proven; interactive Session UI remains operator-
+confirmable on Staging Preview after merge deploy (no new modules; design intact).
+
+-----------------------------------------------------------------------------
+SEALED PRODUCTION YES PACK (do not apply)
+-----------------------------------------------------------------------------
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+
+STEP 1 Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_V1
+  File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+  SHA256: f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
+  Project: qbcqoixhrvhnuwphefvw ONLY
+
+STEP 2 Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+  File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+  SHA256: 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+
+STEP 3 Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_WRITES_FLAG
+  Env (Production only):
+    AIPIFY_CORE_ENV=production
+    AIPIFY_PRODUCTION_MERCHANT_GATES=1
+    SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true
+  Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+ROLLBACK Token: YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1
+  File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+  SHA256: efcc09eb05b60c9cb29412cad146dc99ff9018d7919b1b8cf6fd2eba4bff6481
+
+GitHub commit for ordinary code: fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca
+Candidate files (links relative to that commit once docs PR lands; SHA256 above):
+  https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+
+-----------------------------------------------------------------------------
+RELATED ARTIFACTS
+-----------------------------------------------------------------------------
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_WRITES_AND_JOURNEY_RESULT.text
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+
+NO NEW ASSIGNMENTS · NO NEW MODULES · APPROVED DESIGN PRESERVED
+Production remains APPLY_BLOCKED_UNTIL_OWNER_YES
+
+END OF CONSOLIDATED RESULT.
