@@ -1,0 +1,75 @@
+AIPIFY — CORE LOGIN FINAL REPAIR V2
+CONSOLIDATED RESULT (Agent 2 ONLY · P0)
+Date: 2026-12-17
+
+Feature owner: SHARED CORE AUTHENTICATION
+Scope: Restore ordinary APP / seller access blocked by Authenticator after email OTP.
+Out of scope: products, commissions, seller agreements, new modules.
+
+-----------------------------------------------------------------------------
+VERDICT
+-----------------------------------------------------------------------------
+ROOT_CAUSE
+  Production get_two_factor_status (Owner Policy V2 LIVE) still set
+  needs_verification = enabled AND NOT session_verified for non-platform users.
+  Voluntary Authenticator enrollment therefore forced a TOTP challenge on APP /
+  seller login after a successful email OTP — locking the seller panel.
+
+REPAIR
+  1) APP gate (immediate): sessionNeedsTwoFactorGate only challenges when
+     status.required === true (policy-required MFA). Voluntary enrollments no
+     longer redirect to Authenticator. Factors are not removed; AAL2 is not faked.
+  2) Core SQL V3 (Staging applied; Production sealed YES pack):
+     needs_verification = required AND enabled AND NOT session_verified
+     for APP/seller; Platform/SUPER login remains email-OTP default (V2).
+
+RECONCILED PRIORS
+  #984 passwordless email OTP · #991 provider config · #1004/#1007/#1016 MFA
+  cookie/challenge/verify loops · #1065 Token A docs · Policy V2 #1032 LIVE
+
+-----------------------------------------------------------------------------
+FLAGS
+-----------------------------------------------------------------------------
+CODE_COMPLETE              = TRUE
+STAGING_SQL_APPLIED        = TRUE  (auedugihkduoaikfusqe)
+PRODUCTION_SQL_APPLIED     = FALSE (needs YES_PRODUCTION_CORE_LOGIN_FINAL_REPAIR_V2)
+FACTORS_DELETED            = FALSE
+PLATFORM_EMAIL_OTP_DEFAULT = PRESERVED (V2)
+PRIVILEGED_STEP_UP         = PRESERVED (Authenticator when enrolled)
+DESIGN_PRESERVED           = TRUE (approved login UI untouched)
+BOTH_VERCEL_GREEN          = (set after deploy)
+MERGED                     = (set after merge)
+OVERALL_COMPLETE           = FALSE until Production SQL YES optional + owner seller login QA
+
+-----------------------------------------------------------------------------
+TESTS
+-----------------------------------------------------------------------------
+PASS: lib/auth/two-factor/core-mfa-policy.test.ts
+PASS: lib/auth/two-factor-session-gate-regression.test.ts
+      (voluntary enrollment legacy Core → no redirect to /partners or /app)
+PASS: lib/auth/two-factor/mfa-verify-route-contract.test.ts
+PASS: platform MFA guards / passwordless contracts (run in ship)
+
+-----------------------------------------------------------------------------
+SQL ARTIFACTS
+-----------------------------------------------------------------------------
+Candidate: docs/platform/sql-candidates/20261217100000_core_login_final_repair_v2_optional_mfa_no_login_challenge.sql
+  SHA256 a5b6df5111437bcdc31f0eebb99735f4565928df9f0932a307a9f182f78060a8
+Rollback: …_rollback.sql
+  SHA256 39dd2845552d11962d431a20e31a3b30e52e1536bc6a3b81dbf4f1c0d4a14548
+Verify: …_verify_readonly.sql
+  SHA256 0540ca88911be7c0c876ca6b8d603716e4afc299c034773c13128d43dcb5f46a
+Migration: supabase/migrations/20261942200000_core_login_final_repair_v2_optional_mfa_no_login_challenge.sql
+YES PACK: docs/platform/AIPIFY_CORE_LOGIN_FINAL_REPAIR_V2_PRODUCTION_YES_PACK.text
+Token: YES_PRODUCTION_CORE_LOGIN_FINAL_REPAIR_V2
+
+-----------------------------------------------------------------------------
+OWNER QA (after ordinary code deploy)
+-----------------------------------------------------------------------------
+1) Existing seller: logout → close browser → email OTP → seller workspace (no Authenticator)
+2) Existing APP customer: email/password or OTP → /app (no forced Authenticator)
+3) Platform: email OTP still works; privileged financial step-up unchanged
+4) Forgot password recovery still via existing verified identity provider
+5) No duplicate users; commercial data untouched
+
+END

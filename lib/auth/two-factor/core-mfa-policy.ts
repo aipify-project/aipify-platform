@@ -1,12 +1,14 @@
 /**
- * AIPIFY_CORE_AUTHENTICATION_OWNER_POLICY_V2 — application-layer mirror.
+ * AIPIFY_CORE_LOGIN_FINAL_REPAIR_V2 — application-layer mirror.
  * Canonical enforcement remains in Core RPCs `user_requires_two_factor` + `get_two_factor_status`.
  *
- * - SUPER / PLATFORM administrators: email OTP default; Authenticator optional
+ * - SUPER / PLATFORM: email OTP default for login (Owner Policy V2 LIVE); Authenticator optional
  * - APP owners/admins/employees/sellers: email OTP sufficient; TOTP optional
- * - APP: if MFA is enabled, verification remains required
- * - PLATFORM/SUPER: enrolled Authenticator never forces login verification
+ * - Voluntary enrolled Authenticator must NOT force login challenge when not policy-required
+ * - Org-enforced MFA (`required`) still gates enrollment + verification
+ * - Critical Platform financial ops may step-up when Authenticator is enrolled
  * - Never invent session_verified / AAL2 marks
+ * - Never silently delete MFA factors
  */
 
 export type CoreMfaPolicyActor = {
@@ -45,7 +47,8 @@ export function corePolicyNeedsMfaGate(input: {
 
   return {
     needsEnrollment: required && !input.mfaEnabled,
-    needsVerification: input.mfaEnabled && !input.sessionVerified,
+    // Login challenge only when policy requires MFA and a factor is enabled.
+    needsVerification: required && input.mfaEnabled && !input.sessionVerified,
   };
 }
 

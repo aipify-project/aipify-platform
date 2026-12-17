@@ -32,13 +32,29 @@ assert.deepEqual(appOwnerNoMfa, {
   needsVerification: false,
 });
 
-const appOwnerEnabledMfa = corePolicyNeedsMfaGate({
+/** Voluntary enrolled Authenticator must not block ordinary APP/seller login. */
+const appOwnerEnabledMfaOptional = corePolicyNeedsMfaGate({
   authenticated: true,
   mfaEnabled: true,
   sessionVerified: false,
   actor: { isPlatformOrSuperAdmin: false },
 });
-assert.deepEqual(appOwnerEnabledMfa, {
+assert.deepEqual(appOwnerEnabledMfaOptional, {
+  needsEnrollment: false,
+  needsVerification: false,
+});
+
+/** Org-enforced MFA still requires verification when enrolled. */
+const appOwnerOrgEnforced = corePolicyNeedsMfaGate({
+  authenticated: true,
+  mfaEnabled: true,
+  sessionVerified: false,
+  actor: {
+    isPlatformOrSuperAdmin: false,
+    orgEnforcesAllUsers: true,
+  },
+});
+assert.deepEqual(appOwnerOrgEnforced, {
   needsEnrollment: false,
   needsVerification: true,
 });
