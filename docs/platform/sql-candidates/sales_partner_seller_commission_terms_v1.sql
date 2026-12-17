@@ -158,9 +158,10 @@ begin
   );
 
   -- Drop disallowed tags while keeping allowlisted structure markers.
+  -- Postgres ARE: use \y (word boundary). \b is backspace and incorrectly strips allowlisted tags.
   v_html := regexp_replace(
     v_html,
-    '</?(?!(?:h[1-4]|p|br|strong|b|em|i|u|ul|ol|li|a|blockquote|div|span)\b)[a-zA-Z0-9]+[^>]*>',
+    '</?(?!(?:h[1-4]|p|br|strong|b|em|i|u|ul|ol|li|a|blockquote|div|span)\y)[a-zA-Z0-9]+[^>]*>',
     '',
     'gi'
   );

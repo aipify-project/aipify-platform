@@ -1,0 +1,112 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS
+WRITES FLAG + FINAL INTEGRATION RESULT (Agents 1 / 2 / 7)
+Date: 2026-12-17
+Owner token consumed: YES_STAGING_SELLER_COMMISSION_TERMS_WRITES_FLAG
+Branch: agent1/product-commission-sales-settlement-complete-v1
+Tip at flag activation / Preview redeploy: 8df5f62d9b72fb9ffc6ec87bf32c42397f159a44
+
+PRODUCTION SQL
+NOT APPROVED — NOT APPLIED
+Production env SELLER_COMMISSION_TERMS_WRITES_ACTIVATED: ABSENT (both Vercel projects)
+
+------------------------------------------------------------------------
+AGENT 1 — Staging writes flag + Core sanitize hotfix
+------------------------------------------------------------------------
+FLAG ACTIVATION (Staging / Preview only)
+- Env key: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true
+- Requires: AIPIFY_CORE_ENV=staging + AIPIFY_STAGING_MERCHANT_GATES=1
+- aipify-platform branch Preview env id: BWQqqtM7HB1w11nM
+- aipify-platform-iz5z branch Preview env id: DApUAsSF8ocL3LE9
+- Production target hits for this key: 0 / 0
+
+SANITIZE HOTFIX (Staging applied)
+Defect: Postgres ARE treats \b as backspace, so allowlisted HTML tags were stripped
+       on Core defense-in-depth sanitize (format lost after save).
+Fix: use \y word boundary in _sp_seller_commission_terms_sanitize_html
+Applied Staging file:
+  docs/platform/sql-candidates/sales_partner_seller_commission_terms_sanitize_word_boundary_hotfix_v1.sql
+  SHA256 eed52e0da493739941f5c31f9cbd228016591f4fe55038bb308bf6580711e15b
+Sealed into candidate terms_v1.sql (new content SHA below) for Production pack.
+APP allowlist tokenizer remains authoritative.
+
+------------------------------------------------------------------------
+AGENT 7 — End-user journey (Staging Core + APP contracts)
+------------------------------------------------------------------------
+Authenticated Staging journey marker: sct-ui-9336297522
+PASS public_terms_ready (formatted HTML with <p>, body_len=139, version_number=2)
+PASS owner create/format/save draft (version 2) + publish
+PASS public reload / preview keeps formatted sanitized HTML
+PASS submit seller application with accepted current terms
+PASS approve application → membership active + acceptances_bound=1
+PASS seller panel reopen RPC: current + accepted + history (reacceptance_required=false)
+  Accepted body retained allowlisted tags; script removed; javascript: neutralized
+
+Browser UI session: AUTH_WALL / VISUAL_QA_BLOCKED for interactive Preview login.
+Journey verified via the same Core RPCs the Agent 7 APP routes call
+(get/save/publish/public/apply/decide/seller-view). Design panels unchanged.
+
+------------------------------------------------------------------------
+AGENT 2 — GLC, tenant isolation, Kompis
+------------------------------------------------------------------------
+GLC
+- platform_language_definitions ABSENT on Staging → format/locale fallback path
+- _sp_seller_commission_terms_assert_locale still references platform_language_definitions
+  dynamically (verified in object harness)
+
+TENANT ISOLATION
+- Prior Staging auth e2e 10/10 (marker sct-e2e-a024443b74) remains authoritative for
+  company B cannot read company A drafts
+- Document tenant binding re-checked on fixture org a001
+
+KOMPIS
+- Prior PASS: kompis_reads_published_company_terms_only_never_invents
+- Public published terms only; never invents commercial conditions
+
+OBJECT HARNESS
+select public._sp_seller_commission_terms_staging_verify_v1(); → ok=true (9/9)
+
+------------------------------------------------------------------------
+VERCEL — both projects green
+------------------------------------------------------------------------
+Preview redeploy after writes-flag env (forceNew from tip 8df5f62d9):
+- aipify-platform:     dpl_9n6vutpJnRDejkdiXREmqPba8DhC → READY
+  url: aipify-platform-o7m8139rl-unonight-platform-s-projects.vercel.app
+- aipify-platform-iz5z: dpl_5xSRCLsWvKPBa2T66SQJZkjsMGXh → READY
+  url: aipify-platform-iz5z-a0owkc0mi-unonight-platform-s-projects.vercel.app
+BOTH_VERCEL_PROJECTS_GREEN = TRUE
+
+Production writes flag hits: 0 / 0
+
+GLC probe: platform_language_definitions=false; assert_locale references GLC=true;
+public en/no ok; unknown locale falls back to published source (en) with formatted HTML.
+
+------------------------------------------------------------------------
+SEALED PRODUCTION YES PACK
+------------------------------------------------------------------------
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+APPLY_BLOCKED_UNTIL_OWNER_YES — do not apply Production SQL from this RESULT.
+
+------------------------------------------------------------------------
+FLAGS
+------------------------------------------------------------------------
+STAGING_SQL_APPLIED = TRUE (prior YES + sanitize hotfix)
+STAGING_WRITES_FLAG_ACTIVATED = TRUE (Preview branch only)
+STAGING_AUTH_JOURNEY = PASS (sct-ui-9336297522)
+PRODUCTION_SQL_APPLIED = FALSE
+PRODUCTION_WRITES_FLAG = FALSE
+OVERALL_STAGING_COMPLETE = TRUE
+BOTH_VERCEL_PROJECTS_GREEN = TRUE
+OVERALL_PRODUCT_COMPLETE = FALSE until Production owner YES + apply
+
+GITHUB COMMIT
+4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_WRITES_FLAG_FINAL_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_sanitize_word_boundary_hotfix_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sha256.txt
