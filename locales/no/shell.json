@@ -63,7 +63,11 @@
     "notAssigned": "Ikke tildelt",
     "organizationMissing": "Organisasjonskontekst mangler",
     "contextLoading": "Henter organisasjonskontekst …",
-    "contextUnavailable": "Vi kunne ikke hente organisasjonskonteksten akkurat nå. Prøv å laste siden på nytt."
+    "contextUnavailable": "Vi kunne ikke hente organisasjonskonteksten akkurat nå. Prøv å laste siden på nytt.",
+    "sellerProgram": "Salgspartner",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Sertifisert selger",
+    "sellerStatusActive": "Aktiv"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

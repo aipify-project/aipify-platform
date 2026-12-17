@@ -15,6 +15,11 @@ export type OrganizationContextSidebarLabels = {
   /** Core missing-subscription maps to paused — sidebar must not present that as a real pause. */
   statusUnknown: string;
   notConfigured: string;
+  /** Seller/growth workspace — not an APP Business subscription seat. */
+  sellerProgram: string;
+  sellerRoleGrowthPartner: string;
+  sellerRoleCertified: string;
+  sellerStatusActive: string;
 };
 
 export type ProfileOrganizationFallback = {
@@ -154,6 +159,31 @@ export function isPhantomUnsubscribedAppLicense(context: AppOrganizationContext)
   return plan === "business" && context.has_app_access !== true;
 }
 
+function resolveSellerRoleLabel(
+  context: AppOrganizationContext,
+  labels: Pick<
+    OrganizationContextSidebarLabels,
+    "sellerProgram" | "sellerRoleGrowthPartner" | "sellerRoleCertified"
+  >,
+): string {
+  const role = (context.organization_role ?? "").trim().toLowerCase();
+  if (role === "growth_partner" || role === "growth") {
+    return labels.sellerRoleGrowthPartner;
+  }
+  if (role === "csp" || role === "certified_sales_partner") {
+    return labels.sellerRoleCertified;
+  }
+  if (role === "sales_partner") {
+    return labels.sellerProgram;
+  }
+  return labels.sellerProgram;
+}
+
+export function isSellerWorkspaceRole(context: AppOrganizationContext): boolean {
+  const role = (context.organization_role ?? "").trim().toLowerCase();
+  return GROWTH_OR_SELLER_ORG_ROLES.has(role);
+}
+
 export function resolveOrganizationStatusLabel(
   context: AppOrganizationContext,
   labels: Pick<
@@ -164,10 +194,16 @@ export function resolveOrganizationStatusLabel(
     | "statusPaused"
     | "statusUnknown"
     | "notConfigured"
+    | "sellerStatusActive"
   >,
 ): string {
   if (isRealOrganizationMissingState(context.state)) {
     return labels.organizationMissing;
+  }
+
+  // Active seller/growth membership — show seller status, never APP subscription pause.
+  if (isSellerWorkspaceRole(context) && isPhantomUnsubscribedAppLicense(context)) {
+    return labels.sellerStatusActive;
   }
 
   if (isPhantomUnsubscribedAppLicense(context)) {
@@ -195,8 +231,18 @@ export function resolveOrganizationStatusLabel(
 
 export function resolveOrganizationPlanLabel(
   context: AppOrganizationContext,
-  labels: Pick<OrganizationContextSidebarLabels, "notAssigned" | "notConfigured">,
+  labels: Pick<
+    OrganizationContextSidebarLabels,
+    | "notAssigned"
+    | "notConfigured"
+    | "sellerProgram"
+    | "sellerRoleGrowthPartner"
+    | "sellerRoleCertified"
+  >,
 ): string {
+  if (isSellerWorkspaceRole(context) && isPhantomUnsubscribedAppLicense(context)) {
+    return resolveSellerRoleLabel(context, labels);
+  }
   if (isPhantomUnsubscribedAppLicense(context)) {
     return labels.notAssigned;
   }

@@ -50,7 +50,11 @@
     "notAssigned": "Не призначено",
     "organizationMissing": "Відсутній контекст організації",
     "contextLoading": "Завантаження контексту організації…",
-    "contextUnavailable": "Зараз не вдалося отримати контекст організації. Спробуйте оновити сторінку."
+    "contextUnavailable": "Зараз не вдалося отримати контекст організації. Спробуйте оновити сторінку.",
+    "sellerProgram": "Партнер з продажів",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Сертифікований партнер з продажів",
+    "sellerStatusActive": "Активний"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

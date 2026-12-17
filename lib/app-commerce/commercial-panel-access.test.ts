@@ -23,6 +23,9 @@ assert.match(src, /activeSellerCount/);
 assert.match(src, /readTenantCommercialMembershipSummary/);
 assert.match(src, /durable Aipify seller identity/);
 assert.match(src, /TEMPORARILY_UNAVAILABLE/);
+assert.match(src, /COMMERCIAL_SOFT_WAIT_MS/);
+assert.match(src, /prefer=auto: durable seller identity wins/);
+assert.match(src, /buildSellerAllowed/);
 
 const layout = readFileSync(
   join(process.cwd(), "app/app/sales-partner/layout.tsx"),

@@ -105,6 +105,10 @@ type DashboardShellProps = {
     statusUnknown: string;
     notConfigured: string;
     notAssigned: string;
+    sellerProgram: string;
+    sellerRoleGrowthPartner: string;
+    sellerRoleCertified: string;
+    sellerStatusActive: string;
     organizationMissing: string;
     contextLoading: string;
     contextUnavailable: string;
