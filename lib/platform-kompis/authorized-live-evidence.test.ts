@@ -7,6 +7,7 @@ import {
   isExtraDomainPricingQuery,
   isKompisWebPlanDiffQuery,
   isLifetimeLicenseCustomersQuery,
+  isPlatformCommercialCatalogQuery,
   isPlatformSellerCountsQuery,
   isSellerCommissionCalcQuery,
   isWebVsBedriftQuery,
@@ -44,6 +45,17 @@ assert.equal(
   ),
   true,
 );
+assert.equal(
+  isPlatformCommercialCatalogQuery(
+    "Hvilke produkter har konfigurert provisjonssats i Core?",
+  ),
+  true,
+);
+assert.equal(
+  isPlatformCommercialCatalogQuery("Where are seller commission rates configured?"),
+  true,
+);
+assert.equal(isPlatformCommercialCatalogQuery("What is the weather?"), false);
 
 const diff = buildKompisWebPlanDiffEvidence("no");
 assert.match(diff.naturalDraft ?? "", /600/);

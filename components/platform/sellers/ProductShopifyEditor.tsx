@@ -20,6 +20,10 @@ import {
   type ProductPublicationReadinessLabels,
 } from "@/components/platform/sellers/ProductPublicationReadinessPanel";
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog";
+import {
+  PRODUCT_CONTENT_LOCALES,
+  type ProductContentLocale,
+} from "@/lib/product-catalog/locale-media-core";
 import type { ProductVariantDefinition } from "@/lib/product-catalog/variants";
 import { variantHasPaidCustomerPrice } from "@/lib/product-catalog/quota-labels";
 import { canPersistVariantCommissionRules } from "@/lib/product-catalog/variant-commission";
@@ -118,8 +122,9 @@ export type ProductShopifyEditorLabels = SellersActionLabels & {
   mediaLogo?: string;
 };
 
-const CONTENT_LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
-type ContentLocale = (typeof CONTENT_LOCALES)[number];
+/** GLC SoT — advances with CUSTOMER_ACTIVE_LOCALE_ORDER / PRODUCT_CONTENT_LOCALES. */
+const CONTENT_LOCALES = PRODUCT_CONTENT_LOCALES;
+type ContentLocale = ProductContentLocale;
 
 type MasterStatus = "active" | "draft" | "unlisted";
 
