@@ -8925,7 +8925,7 @@
     },
     "commissionRates": {
       "title": "Provisionspriser",
-      "subtitle": "Läs lagrade provisionssatser — fast belopp eller procent — från Core. Noll skiljer sig från ej konfigurerad."
+      "subtitle": "Administrera produktprovisionsvillkor från Core. Öppna Redigera för att konfigurera paket, faktureringsintervall och kvalifikationsregler. Noll är inte samma sak som ej konfigurerat."
     },
     "attribution": {
       "title": "Säljlänkar",
@@ -9364,7 +9364,13 @@
       "productActionChannelUnavailable": "Kanaluppdatering är inte tillgänglig just nu.",
       "productActionCommissionOnce": "Engångsprovision",
       "productActionCommissionNotConfigured": "Inte konfigurerad",
-      "percentUnavailable": "Procentprovision är tillgänglig när den är aktiverad. Spara endast efter att Core bekräftat lagring."
+      "percentUnavailable": "Procentprovision är tillgänglig när den är aktiverad. Spara endast efter att Core bekräftat lagring.",
+      "ratesStatTotal": "Totalt produkter",
+      "ratesStatConfigured": "Konfigurerade produkter",
+      "ratesStatNeedsSetup": "Saknar provisionsinställning",
+      "filterAllStatuses": "Alla statusar",
+      "filterConfigured": "Konfigurerad",
+      "filterNeedsSetup": "Saknar inställning"
     },
     "drawer": {
       "title": "Ansökningsdetaljer",

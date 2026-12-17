@@ -186,6 +186,13 @@ function buildOpsLabels(t: (key: string) => string): SellersOpsLabels {
     ratesPercentOfNet: ops("ratesPercentOfNet"),
     ratesEstimatedAmount: ops("ratesEstimatedAmount"),
     ratesExVatNote: ops("ratesExVatNote"),
+    ratesStatTotal: ops("ratesStatTotal"),
+    ratesStatConfigured: ops("ratesStatConfigured"),
+    ratesStatNeedsSetup: ops("ratesStatNeedsSetup"),
+    filterAllStatuses: ops("filterAllStatuses"),
+    filterConfigured: ops("filterConfigured"),
+    filterNeedsSetup: ops("filterNeedsSetup"),
+    productActionCommission: t("platform.sellers.live.productActionCommission"),
     ratesCommissionDraft: {
       title: t("platform.sellers.actions.editorVariantCommissionTitle"),
       active: t("platform.sellers.actions.editorVariantCommissionActive"),

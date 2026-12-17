@@ -8654,7 +8654,7 @@
     },
     "commissionRates": {
       "title": "Provisjonspriser",
-      "subtitle": "Les lagrede provisjonssatser — fast beløp eller prosent — fra Core. Null er forskjellig fra ikke konfigurert."
+      "subtitle": "Administrer produktprovisjonsvilkår fra Core. Åpne Rediger for å konfigurere pakker, faktureringsintervaller og kvalifiseringsregler. Null er ikke det samme som ikke konfigurert."
     },
     "attribution": {
       "title": "Salgslenker",
@@ -9093,7 +9093,13 @@
       "productActionChannelUnavailable": "Kanaloppdatering er ikke tilgjengelig akkurat nå.",
       "productActionCommissionOnce": "Engangsprovisjon",
       "productActionCommissionNotConfigured": "Ikke konfigurert",
-      "percentUnavailable": "Prosentprovisjon er tilgjengelig når den er aktivert. Lagre bare etter at Core bekrefter lagring."
+      "percentUnavailable": "Prosentprovisjon er tilgjengelig når den er aktivert. Lagre bare etter at Core bekrefter lagring.",
+      "ratesStatTotal": "Totalt produkter",
+      "ratesStatConfigured": "Konfigurerte produkter",
+      "ratesStatNeedsSetup": "Mangler provisjonsoppsett",
+      "filterAllStatuses": "Alle statuser",
+      "filterConfigured": "Konfigurert",
+      "filterNeedsSetup": "Mangler oppsett"
     },
     "drawer": {
       "title": "Søknadsdetaljer",
