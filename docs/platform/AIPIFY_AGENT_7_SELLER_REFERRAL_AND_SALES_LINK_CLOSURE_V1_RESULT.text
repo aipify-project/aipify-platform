@@ -43,12 +43,20 @@ No SQL, Stripe, payouts, grants, Page Studio, or parallel attribution engine.
 ================================================================================
 3. LAYER STATUS
 ================================================================================
-CODE_LIVE: pending merge of this PR
-PUBLIC_LINK_E2E: pre-fix Production 404 proven; post-deploy must re-check /r/csp-… → 200 overview
-ATTRIBUTION_E2E: product /p/ path already captures via existing CSP_CAPTURE_RPC fail-closed;
-  general /r/ sets session cookie when allowed; product click remains authoritative capture
+PR: https://github.com/aipify-project/aipify-platform/pull/1090
+Merge SHA: ba8a20ee306973bf9e533df6714eeb284852db58
+Feature SHA: 0fc44fad56b1dbbb6e8bf9e2948f55987867fa9c
+Both Vercel Preview: GREEN before merge
+
+CODE_LIVE: true (Production deploy dpl_HMWNNjy5fjnd3fJ65aNExsuo2Ts4)
+PUBLIC_LINK_E2E: true
+  Pre-fix: /r/csp-e31836d28c3b?channel=referral_link → 404 (_not-found, dpl_FCnE4mEs9…)
+  Post-fix: same URL → 200 overview (dpl_HMWNNjy5…); HTML includes /p/csp-… product CTAs;
+  public copy "Prices are shown without commission" (no private rates)
+ATTRIBUTION_E2E: product /p/ path remains authoritative capture (307 with csp_* query);
+  general /r overview links into /p/{token}/{productKey}
 AUTHENTICATED_UI_E2E / OWNER_UI_E2E: VISUAL_QA_BLOCKED (no owner Authenticator in agent)
-OVERALL_COMPLETE: false until owner accepts public journey
+OVERALL_COMPLETE: false until owner accepts authenticated seller Open-link UI + journey
 
 Min landingsside: existing /s/{code} LIVE for page shell; CSP named publication = closed
 (unavailable) by contract — not a new builder. Growth Partner published when resolve.found.
@@ -59,10 +67,10 @@ A2: identity not touched.
 ================================================================================
 4. ACCEPTANCE NOTES
 ================================================================================
-- Valid CSP /r/{token} must stop 404 after Production deploy of this SHA
+- Valid CSP /r/{token} stopped 404 on Production after merge ba8a20ee
 - Product links remain /p/… with variant/interval
 - Unset commission still blocks personal product promote (preserved from #1086)
 - No private rates on public overview
-- Both Vercel Preview green required before ordinary merge
+- Both Vercel Preview green before ordinary merge ✓
 
 END OF RESULT.
