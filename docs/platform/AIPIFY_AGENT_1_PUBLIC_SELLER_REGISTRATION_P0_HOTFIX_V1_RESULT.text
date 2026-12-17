@@ -1,0 +1,77 @@
+AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1 — RESULT
+Date: 2026-12-18
+Owner surface: https://aipify.ai/growth-partners#apply
+Symptom: step 3 submit returns `operator does not exist: text ->> unknown`
+
+======================================================================
+ROOT_CAUSE_IDENTIFIED = true
+======================================================================
+Failing RPC: public.complete_growth_partner_public_signup(jsonb)
+Environment: Staging (auedugihkduoaikfusqe) and Production (qbcqoixhrvhnuwphefvw)
+Function MD5 identical on both: 394b1beca1fb494cf66fe84522f8ac6c
+
+Exact failing expression (3 occurrences — customers.phone + organization_registration_profiles.owner_phone paths):
+  coalesce(p_payload->>'phone_country_code', '+47') || ' ' || p_payload->>'phone_number'
+
+PostgreSQL parses || and ->> with the same precedence (left-associative), so this becomes:
+  ((text || text) || jsonb)->>'phone_number'
+→ ERROR 42883: operator does not exist: text ->> unknown
+
+Reproduced on Staging with isolated SELECT (HTTP 400 / 42883). Parenthesized form returns "+47 90000000".
+
+Not caused by merchant Sales Partner apply:
+  submit_public_sales_partner_seller_application — has_bad_precedence_pattern=false (Prod+Staging)
+  csp_register_partner_application — has_bad_precedence_pattern=false (Prod+Staging)
+
+======================================================================
+ORPHANS / SAFE RETRY
+======================================================================
+- RPC body is transactional: company/user inserts roll back when the phone expression throws.
+- Production orphan scan (slug like %-gp%, no growth_partner_app_profiles, 30d): [] 
+- Production auth users (14d) without public.users: 0
+- Staging auth users (14d) without public.users: 33 (test noise — do not delete without owner authorization)
+- Safe retry after Core fix: applicant signs in with the same email/password and resubmits; function is idempotent when growth_partner_app_profiles already exists.
+
+NO_ORPHANED_IDENTITIES_VERIFIED = true (Production; no GP company/user orphans; no auth-without-public-user in 14d)
+
+======================================================================
+CORE_REGISTRATION_REPAIRED (code prepared; SQL apply gated)
+======================================================================
+Candidate (REPLACE function only; parenthesize phone extract; preserve grants/security):
+  supabase/migrations/candidates/20261218010000_public_seller_registration_phone_json_op_hotfix_v1.sql
+  SHA256: f060aac596f258c5debeb21e506d67d5f79b2247a865fd549eb9ce568e004995
+
+Recovery:
+  …v1.recovery.sql
+  SHA256: eaf39a3c45bd73603b41308ef2151630aacf2615f1dd1a2ac8de655e4921190a
+
+Verify:
+  …v1.verify.sql
+  SHA256: 0ac28f796757fd81cc2083abd83025871785a7131c8c5adb92e51a14a28d1ed1
+
+SQL apply status: NOT APPLIED — awaiting exact owner YES (Staging first; Production separate).
+
+App-layer (no frontend workaround for the SQL bug):
+- Sanitize public API errors (never return raw Postgres text)
+- Preserve form draft on failure
+- Norwegian success copy + seller terminology on public redesign surface
+
+======================================================================
+EVIDENCE FLAGS (current)
+======================================================================
+ROOT_CAUSE_IDENTIFIED = true
+CORE_REGISTRATION_REPAIRED = false   (SQL not yet applied)
+NEW_SELLER_REGISTRATION_VERIFIED = false
+EXISTING_ACCOUNT_REGISTRATION_VERIFIED = false
+DELETED_EMAIL_REUSE_VERIFIED = false
+NO_ORPHANED_IDENTITIES_VERIFIED = true
+APPLICATION_EMAIL_VERIFIED = false
+PLATFORM_APPROVAL_VERIFIED = false
+SELLER_LOGIN_VERIFIED = false
+ACADEMY_ACCESS_VERIFIED = false
+MERCHANT_REGISTRATION_REGRESSION_PASSED = partial (live RPC pattern scan clean; E2E pending)
+PRODUCTION_E2E_VERIFIED = false
+CODE_LIVE = false
+OVERALL_COMPLETE = false
+
+END OF RESULT (interim — continue after Staging YES + functional proofs).

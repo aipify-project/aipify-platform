@@ -7634,15 +7634,15 @@
       "checkboxCertification": "Jeg forstår at jeg må fullføre Aipify-opplæring og sertifisering før jeg kan bli aktiv selger.",
       "checkboxInfoAccurate": "Jeg bekrefter at opplysningene jeg oppgir er korrekte.",
       "checkboxTerms": "Jeg godtar",
-      "termsLinkLabel": "vilkårene for Growth Partner",
+      "termsLinkLabel": "vilkårene for Aipify-selger",
       "submit": "Søk om å bli Aipify-selger",
       "submitting": "Sender søknaden din…",
       "errorGeneric": "Noe gikk galt. Prøv igjen.",
       "errorPasswordMismatch": "Passordene må være like og minst 8 tegn.",
       "errorRequired": "Dette feltet er påkrevd.",
       "legalNote": "Ved å registrere deg bekrefter du at du driver selvstendig, selv ansvarer for egne skatte- og rapporteringsplikter, og representerer Aipify Group AS profesjonelt.",
-      "successTitle": "Søknad mottatt",
-      "successBody": "Takk for søknaden. Salgsrettigheter gis først etter vurdering og eventuell påkrevd sertifisering. Denne søknaden oppretter ikke en betalt kundelisens.",
+      "successTitle": "Takk for søknaden din!",
+      "successBody": "Vi har mottatt søknaden din om å bli selger for Aipify. Du vil motta en bekreftelse på e-post. Vi behandler søknaden din og gir deg beskjed om neste steg.",
       "successReferenceLabel": "Referanse",
       "successNextStepsTitle": "Dine neste steg",
       "successNextSteps": [
@@ -7672,7 +7672,7 @@
       "youBuild": {
         "title": "Hva du gjør som partner",
         "items": [
-          "Introduser godkjente produkter fra Growth Partner-katalogen for bedrifter i markedet ditt.",
+          "Introduser godkjente produkter fra Aipify-selger-katalogen for bedrifter i markedet ditt.",
           "Bygg tillitsfulle kunderelasjoner rundt reelle behov.",
           "Veiled kunder gjennom onboarding når det er en del av tjenesten din.",
           "Bruk personlige salgslenker og følg partnervilkårene for korrekt representasjon.",
@@ -7682,7 +7682,7 @@
       "aipifyProvides": {
         "title": "Hva Aipify leverer",
         "items": [
-          "Produkter som er publisert og godkjent for Growth Partners i den sentrale Core-katalogen (for eksempel Kompis Web for hjelp på offentlige nettsteder og Kompis Bedrift for intern kunnskap når disse produktene er godkjent).",
+          "Produkter som er publisert og godkjent for Aipify-selgere i den sentrale Core-katalogen (for eksempel Kompis Web for hjelp på offentlige nettsteder og Kompis Bedrift for intern kunnskap når disse produktene er godkjent).",
           "Aipify Core som felles motor for kunnskap, språk og styring.",
           "Partnersøknad, vurdering i Platform, Academy, eksamen og sertifisering når det kreves.",
           "Personlige salgslenker, lead-sporing, provisjonsoversikt og markedsmateriell når det er aktivert etter godkjenning.",
@@ -7816,7 +7816,7 @@
     },
     "certification": {
       "title": "Opplæring og onboarding",
-      "intro": "Partnere fullfører Academy-moduler, eksamen og sertifisering når det kreves, før de representerer godkjente Growth Partner-produkter. Hvilke moduler som gjelder følger det Aipify til enhver tid tilbyr.",
+      "intro": "Partnere fullfører Academy-moduler, eksamen og sertifisering når det kreves, før de representerer godkjente Aipify-selger-produkter. Hvilke moduler som gjelder følger det Aipify til enhver tid tilbyr.",
       "topics": [
         "Godkjente katalogprodukter",
         "Academy-moduler og eksamen",
@@ -7905,7 +7905,7 @@
     },
     "businessModel": {
       "title": "Selvstendig forretningsmodell",
-      "intro": "Growth Partners er selvstendige, registrerte virksomheter som søker partnerskap og kan presentere produkter som er publisert og godkjent for Growth Partners i den sentrale Core-katalogen mot avtalt engangsprovisjon.",
+      "intro": "Aipify-selgere er selvstendige, registrerte virksomheter som søker partnerskap og kan presentere produkter som er publisert og godkjent for Aipify-selgere i den sentrale Core-katalogen mot avtalt engangsprovisjon.",
       "columns": [
         {
           "title": "Partnerens ansvar",
@@ -8001,12 +8001,12 @@
       "teamName": "Partner Success Team",
       "location": "Bergen, Norge",
       "photoPlaceholder": "Partner Success Team",
-      "role": "Onboarding av Growth Partners",
+      "role": "Onboarding av Aipify-selgere",
       "availability": "Ta kontakt med spørsmål om onboarding",
       "contactLabel": "Kontakt",
       "contactPath": "/contact/support",
       "services": [
-        "Spørsmål om onboarding av Growth Partners",
+        "Spørsmål om onboarding av Aipify-selgere",
         "Veiledning om søknaden",
         "Academy- og sertifiseringsprosess",
         "Orientering om godkjente katalogprodukter"

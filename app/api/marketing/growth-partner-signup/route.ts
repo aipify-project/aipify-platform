@@ -6,8 +6,11 @@ import {
   isCspSellerExistsPayload,
   PARTNERS_PORTAL_REDIRECT,
 } from "@/lib/growth-partner-bridge";
+import { sanitizePublicSellerSignupError } from "@/lib/growth-partner-signup/public-signup-errors";
 import { assertPublicFormSubmission, logSuspiciousSubmission } from "@/lib/public-forms/bot-protection";
 import { createClient } from "@/lib/supabase/server";
+
+const GENERIC_SIGNUP_ERROR = "Something went wrong. Please try again.";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -80,7 +83,12 @@ export async function POST(request: Request) {
       p_payload: payload,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) {
+      return NextResponse.json(
+        { ok: false, error: sanitizePublicSellerSignupError(error.message, GENERIC_SIGNUP_ERROR) },
+        { status: 400 },
+      );
+    }
     if (isCspSellerExistsPayload(data)) {
       return NextResponse.json(
         {
@@ -95,6 +103,6 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to complete Growth Partner registration" }, { status: 500 });
+    return NextResponse.json({ ok: false, error: GENERIC_SIGNUP_ERROR }, { status: 500 });
   }
 }

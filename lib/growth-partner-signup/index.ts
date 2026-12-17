@@ -1,4 +1,5 @@
 export * from "./constants";
+export { sanitizePublicSellerSignupError } from "./public-signup-errors";
 
 export type GrowthPartnerTrainingModule = {
   moduleKey: string;
