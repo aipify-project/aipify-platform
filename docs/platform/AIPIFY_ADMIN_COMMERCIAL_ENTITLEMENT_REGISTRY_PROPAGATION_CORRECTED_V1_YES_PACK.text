@@ -1,0 +1,47 @@
+AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1_YES_PACK
+Protected SQL — owner approval required before Production apply.
+
+STATUS
+- Production SQL APPLY: STOPPED (owner instruction 2026-12-17)
+- Staging Core auedugihkduoaikfusqe: APPLIED + FUNCTIONALLY VERIFIED
+- SUPERSEDES prior pack at commit 8c143730a (self-conflicting CHK expansion +
+  v25_secure three-key recreation). Do NOT apply the old pair.
+
+OWNER CORRECTIONS ADDRESSED
+1. Single forward file expands product_chk once — no follow-on SQL shrinks it
+2. Dispatcher product branch includes full CORE_ADMIN_COMMERCIAL_ENTITLEMENT_PRODUCT_KEYS
+3. Keys aligned with lib/product-catalog/admin-grant-policy.ts (no parallel lists)
+4. Shared-primary add-on (kompis_bedrift_extra_employee) never shortens/disables primary
+5. Nondestructive rollback refuses shrink while expanded-key ACTIVE rows exist
+6. Design Pack Staging: site scope + expiry + revoke verified isolated
+7. Full grant-chain Staging functional harness passed (8/8 + Design Pack 6/6)
+
+FORWARD (Staging applied; Production blocked until owner YES)
+docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1.sql
+SHA256: 359aec66e0db0181e40d8923229a97f59c1312edfab3f87e95ad4bd845aca28a
+
+ROLLBACK (nondestructive)
+docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1_rollback.sql
+SHA256: 6703e1b38c7d2028cbc8f073eb9e50feea6d249b2a98e1c34288fe8661936935
+
+DESIGN PACK EXPIRY / REVOKE (Staging companion; already on Staging)
+docs/platform/sql-candidates/admin_design_pack_site_entitlement_expiry_revoke_staging_v1.sql
+SHA256: c54b765f01347d3e3bb0fc892b4207f94e04295704292e0d1842e36e1fc36d64
+
+STAGING VERIFY HARNESSES (disposable; service_role)
+docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1_staging_verify.sql
+SHA256: 98fc1ffba6ff1f08f467174aedaabfe36736259062cb0cc614e71d2fbbe7b684
+docs/platform/sql-candidates/admin_design_pack_site_entitlement_staging_verify.sql
+SHA256: 54168e8e7af6857cf709d061b637989b919a9f03593e1c8d113fc4c93465b6d5
+
+RESULT
+docs/platform/AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1_RESULT.text
+
+CONSTRAINTS
+- No Production SQL until explicit owner YES naming THIS pack
+- No real customer grants by Cursor
+- Zero revenue / Stripe / checkout mutation
+- Design Pack remains site-scoped (org dispatcher fail-closed)
+
+SUGGESTED OWNER TOKEN (Production only after remote commit links verified)
+YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1
