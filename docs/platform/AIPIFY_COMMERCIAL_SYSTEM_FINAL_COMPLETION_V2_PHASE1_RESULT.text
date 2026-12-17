@@ -3,6 +3,11 @@ Date: 2026-12-17
 Agent 1 lead · Agents 2/7 coordination
 Branch: agent1/product-commission-sales-settlement-complete-v1
 
+VERCEL PREVIEWS (branch)
+- 0d48c2f91 FAILED — TS2367/TS2322 percent-commission activation literals
+- a366baa96 SUCCESS — both aipify-platform + aipify-platform-iz5z GREEN (build fix)
+- c9f4647b4 SUCCESS — both projects GREEN (lifecycle API + Platform menu wire)
+
 RECONCILE
 - Merged origin/main (#1070 + #1071 Agent 7 shared ProductAdminActionsMenu)
 - Dropped duplicate ProductRegisterActionsMenu
