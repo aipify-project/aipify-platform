@@ -418,7 +418,10 @@ export function UnifiedProductRegisterTable({
                             deleteEligible:
                               product.sale.status === "draft" && !product.sale.visibleInStore,
                             hrefs: platformProductAdminHrefs(product.productKey),
-                          })}
+                          }).map((item) =>
+                            // Commission opens the shared modal via onAction — no redirect.
+                            item.id === "commission" ? { ...item, href: undefined } : item,
+                          )}
                           onAction={(action) => onProductAction?.(product.productKey, action)}
                         />
                       </td>

@@ -9,9 +9,14 @@ import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/Cert
 import { CommissionRatesPresentationPanel, type CommissionRatesPresentationLabels } from "@/components/platform/sellers/CommissionRatesPresentationPanel";
 import type { VariantCommissionFieldsLabels } from "@/components/platform/sellers/VariantCommissionFields";
 import {
+  buildProductCommissionAdminModalLabels,
+  ProductCommissionAdminModal,
+} from "@/components/shared/product-admin/ProductCommissionAdminModal";
+import {
   buildCommissionRatesPresentation,
   type CustomerPriceHint,
 } from "@/lib/product-catalog/commission-rates-presentation";
+import { buildCommissionRatesOverviewStats } from "@/lib/product-catalog/commission-admin-terms";
 import type { VariantCommissionListRow } from "@/lib/product-catalog/variant-commission-core";
 import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
 import {
@@ -172,6 +177,13 @@ export type SellersOpsLabels = {
   ratesCommissionMonth: string;
   ratesCommissionYear: string;
   ratesCommissionOneTime: string;
+  ratesStatTotal?: string;
+  ratesStatConfigured?: string;
+  ratesStatNeedsSetup?: string;
+  filterAllStatuses?: string;
+  filterConfigured?: string;
+  filterNeedsSetup?: string;
+  productActionCommission?: string;
   newMessage: string;
   closeCompose: string;
   fromAdmin: string;
@@ -238,6 +250,7 @@ export function CertifiedSellersOpsPanel({
   const [rows, setRows] = useState<Array<Record<string, unknown>>>([]);
   const [variantRateRows, setVariantRateRows] = useState<Array<Record<string, unknown>>>([]);
   const [priceHints, setPriceHints] = useState<Record<string, CustomerPriceHint>>({});
+  const [commissionModalProductKey, setCommissionModalProductKey] = useState<string | null>(null);
   const [variantRatesPersistEnabled, setVariantRatesPersistEnabled] = useState(false);
   const [query, setQuery] = useState("");
   const [partnerFilter, setPartnerFilter] = useState("");
@@ -758,35 +771,64 @@ export function CertifiedSellersOpsPanel({
                       <h3 className="mb-2 text-sm font-semibold text-[color:var(--aipify-text-primary)]">
                         {l.ratesVariantCoreTitle}
                       </h3>
-                      <CommissionRatesPresentationPanel
-                        locale={locale}
-                        sections={buildCommissionRatesPresentation({
+                      {(() => {
+                        const catalogLocale = (
+                          ["en", "no", "sv", "da", "pl", "uk", "es"].includes(locale)
+                            ? locale
+                            : "en"
+                        ) as ProductCatalogLocaleCode;
+                        const sections = buildCommissionRatesPresentation({
                           rows: variantRateRows as unknown as VariantCommissionListRow[],
                           priceHints,
-                          locale: (["en", "no", "sv", "da", "pl", "uk", "es"].includes(locale)
-                            ? locale
-                            : "en") as ProductCatalogLocaleCode,
-                        })}
-                        labels={{
-                          colVariant: l.ratesColVariant,
-                          colCustomerPrice: l.ratesColCustomerPrice,
-                          colCommission: l.ratesColCommission,
-                          colInterval: l.ratesColInterval,
-                          notConfigured: l.ratesNotConfigured,
-                          calculatedAtPayment: l.ratesCalculatedAtPayment,
-                          editProduct: l.ratesEditProduct,
-                          historicalTitle: l.ratesHistoricalTitle,
-                          emptyTitle: l.ratesEmptyTitle,
-                          emptyBody: l.ratesEmptyBody,
-                          intervalMonth: l.ratesIntervalMonth,
-                          intervalYear: l.ratesIntervalYear,
-                          intervalOneTime: l.ratesIntervalOneTime,
-                          fixedZero: l.ratesFixedZero,
-                          percentOfNet: l.ratesPercentOfNet,
-                          estimatedAmount: l.ratesEstimatedAmount,
-                          exVatNote: l.ratesExVatNote,
-                        } satisfies CommissionRatesPresentationLabels}
-                      />
+                          locale: catalogLocale,
+                        });
+                        const knownKeys = [
+                          ...new Set([
+                            ...sections.map((s) => s.productKey),
+                            ...Object.keys(priceHints)
+                              .map((key) => key.split("::")[0] ?? "")
+                              .filter(Boolean),
+                          ]),
+                        ];
+                        const stats = buildCommissionRatesOverviewStats(sections, knownKeys);
+                        return (
+                          <CommissionRatesPresentationPanel
+                            locale={locale}
+                            sections={sections}
+                            stats={stats}
+                            onEditCommission={(productKey) =>
+                              setCommissionModalProductKey(productKey)
+                            }
+                            labels={{
+                              colVariant: l.ratesColVariant,
+                              colCustomerPrice: l.ratesColCustomerPrice,
+                              colCommission: l.ratesColCommission,
+                              colInterval: l.ratesColInterval,
+                              notConfigured: l.ratesNotConfigured,
+                              calculatedAtPayment: l.ratesCalculatedAtPayment,
+                              editProduct: l.ratesEditProduct,
+                              editCommission: l.productActionCommission ?? l.ratesEditProduct,
+                              historicalTitle: l.ratesHistoricalTitle,
+                              emptyTitle: l.ratesEmptyTitle,
+                              emptyBody: l.ratesEmptyBody,
+                              intervalMonth: l.ratesIntervalMonth,
+                              intervalYear: l.ratesIntervalYear,
+                              intervalOneTime: l.ratesIntervalOneTime,
+                              fixedZero: l.ratesFixedZero,
+                              percentOfNet: l.ratesPercentOfNet,
+                              estimatedAmount: l.ratesEstimatedAmount,
+                              exVatNote: l.ratesExVatNote,
+                              searchPlaceholder: l.searchPlaceholder,
+                              filterAllStatuses: l.filterAllStatuses,
+                              filterConfigured: l.filterConfigured,
+                              filterNeedsSetup: l.filterNeedsSetup,
+                              statTotal: l.ratesStatTotal,
+                              statConfigured: l.ratesStatConfigured,
+                              statNeedsSetup: l.ratesStatNeedsSetup,
+                            } satisfies CommissionRatesPresentationLabels}
+                          />
+                        );
+                      })()}
                     </div>
                   ) : null}
                   <details className="mb-2 rounded-xl border border-[color:var(--aipify-border)] bg-white p-3">
@@ -981,6 +1023,35 @@ export function CertifiedSellersOpsPanel({
           />
         ) : null}
       </div>
+
+      {commissionModalProductKey ? (
+        <ProductCommissionAdminModal
+          open
+          onClose={() => setCommissionModalProductKey(null)}
+          productKey={commissionModalProductKey}
+          productTitle={commissionModalProductKey}
+          locale={locale}
+          labels={buildProductCommissionAdminModalLabels({
+            title: l.productActionCommission ?? l.ratesEditProduct,
+            notConfigured: l.ratesNotConfigured,
+            intervalMonth: l.ratesIntervalMonth,
+            intervalYear: l.ratesIntervalYear,
+            intervalOneTime: l.ratesIntervalOneTime,
+            customerPrice: l.ratesColCustomerPrice,
+            exVat: l.ratesExVat,
+            percentBasis: l.ratesPercentOfNet.replace("{rate}", "…"),
+            modelFixed: l.ratesCommissionDraft.modelFixed,
+            modelPercent: l.ratesCommissionDraft.modelPercent,
+            amountFixed: l.ratesCommissionDraft.amountFixed,
+            ratePercent: l.ratesCommissionDraft.ratePercent,
+            preview: l.ratesCommissionDraft.preview,
+            previewInactive: l.ratesCommissionDraft.previewInactive,
+            configure: l.ratesCommissionDraft.configure,
+            clearConfiguration: l.ratesCommissionDraft.clearConfiguration,
+          })}
+          onSaved={() => void load()}
+        />
+      ) : null}
     </>
   );
 }

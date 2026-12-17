@@ -9,6 +9,10 @@ import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/
 import { CommissionSplitPreview } from "@/components/app/sales-partner-commercial/CommissionSplitPreview";
 import { ProductAdminActionsMenu } from "@/components/shared/product-admin/ProductAdminActionsMenu";
 import {
+  buildProductCommissionAdminModalLabels,
+  ProductCommissionAdminModal,
+} from "@/components/shared/product-admin/ProductCommissionAdminModal";
+import {
   buildProductAdminActionItems,
   merchantProductAdminHrefs,
 } from "@/lib/product-catalog/product-admin-actions";
@@ -20,9 +24,14 @@ import {
   type ProductCommissionRegisterDraft,
   type ProductEarningTrigger,
 } from "@/lib/sales-partner-commercial-product/product-commission-register";
+import {
+  merchantDraftToVariantDefinitions,
+  variantDefinitionsToMerchantDraftPatch,
+} from "@/lib/sales-partner-commercial-product/merchant-commission-modal-adapter";
 import { computeCommissionSplitPreview } from "@/lib/sales-partner-commercial-product/commission-split-preview";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isPercentCommissionActivatable } from "@/lib/product-catalog/percent-commission-contract";
+import type { ProductVariantDefinition } from "@/lib/product-catalog/variants";
 
 type ListRow = {
   id: string;
@@ -46,6 +55,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
   const [draft, setDraft] = useState<ProductCommissionRegisterDraft>(defaultProductCommissionDraft());
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [modalRowId, setModalRowId] = useState<string | null>(null);
   const split = useMemo(
     () =>
       computeCommissionSplitPreview({
@@ -257,7 +267,11 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                       labels={actionLabels}
                       items={items}
                       onAction={(action) => {
-                        if (action === "commission" || action === "edit") {
+                        if (action === "commission") {
+                          setModalRowId(row.id);
+                          return;
+                        }
+                        if (action === "edit") {
                           setDraft(row.draft);
                           setEditing(true);
                         }
@@ -271,6 +285,58 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
           </table>
         </div>
       )}
+
+      {modalRowId
+        ? (() => {
+            const row = rows.find((r) => r.id === modalRowId);
+            if (!row) return null;
+            const productKey = row.id;
+            return (
+              <ProductCommissionAdminModal
+                open
+                onClose={() => setModalRowId(null)}
+                productKey={productKey}
+                productTitle={row.draft.productName || productKey}
+                logoSrc={row.draft.imageUrl}
+                locale={locale}
+                labels={buildProductCommissionAdminModalLabels({
+                  title: labels.productActionCommission,
+                })}
+                loadVariants={async () => ({
+                  ok: true,
+                  variants: merchantDraftToVariantDefinitions(productKey, row.draft),
+                })}
+                saveVariants={async (variants: ProductVariantDefinition[]) => {
+                  const patch = variantDefinitionsToMerchantDraftPatch(variants, row.draft);
+                  const nextDraft = { ...row.draft, ...patch };
+                  const validated = validateProductCommissionDraft(nextDraft);
+                  if (!validated.ok) {
+                    return { ok: false, error: validated.issues.join(", ") };
+                  }
+                  const res = await fetch("/api/app/sales-partner/product-commissions", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      ...validated.value,
+                      id: row.id,
+                      idempotencyKey: `merchant-commission-modal:${row.id}:${Date.now()}`,
+                    }),
+                  });
+                  const body = (await res.json().catch(() => null)) as {
+                    ok?: boolean;
+                    error?: string;
+                  } | null;
+                  if (!res.ok || body?.ok === false) {
+                    return { ok: false, error: body?.error ?? labels.retry };
+                  }
+                  return { ok: true };
+                }}
+                onSaved={() => void reload()}
+              />
+            );
+          })()
+        : null}
 
       {!editing ? (
         <button

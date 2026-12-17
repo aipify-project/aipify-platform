@@ -136,6 +136,33 @@ function resolveCommissionStatus(
   return "missing";
 }
 
+/** Seller-facing commission terms — understandable language, never invent amounts. */
+export function formatSellerFacingCommissionLabel(input: {
+  mode: ProductCommissionRegisterDraft["mode"];
+  fixedAmountMajor: number | null;
+  percentRate: number | null;
+  currency: string;
+  earningTrigger: ProductCommissionRegisterDraft["earningTrigger"];
+  locale?: string;
+}): string {
+  const trigger =
+    input.earningTrigger === "second_distinct_paid_period"
+      ? "one-time, after second payment"
+      : input.earningTrigger === "every_qualifying_payment"
+        ? "recurring"
+        : "one-time, after first payment";
+
+  if (input.mode === "fixed" && input.fixedAmountMajor != null) {
+    if (input.fixedAmountMajor === 0) return "No commission";
+    return `${input.fixedAmountMajor} ${input.currency} — ${trigger}`;
+  }
+  if (input.mode === "percent" && input.percentRate != null) {
+    if (input.percentRate === 0) return "No commission";
+    return `${input.percentRate}% — ${trigger}`;
+  }
+  return "Commission not configured";
+}
+
 export type SellerSalesProductInput = {
   id: string;
   draft: ProductCommissionRegisterDraft;
@@ -205,11 +232,13 @@ export function buildSellerSalesProductsModel(input: {
     const commissionLabel =
       !commissionVisible || commissionStatus === "missing"
         ? null
-        : p.draft.mode === "fixed" && p.draft.fixedAmountMajor != null
-          ? `${p.draft.fixedAmountMajor} ${p.draft.currency}`
-          : p.draft.mode === "percent" && p.draft.percentRate != null
-            ? `${p.draft.percentRate}%`
-            : null;
+        : formatSellerFacingCommissionLabel({
+            mode: p.draft.mode,
+            fixedAmountMajor: p.draft.fixedAmountMajor,
+            percentRate: p.draft.percentRate,
+            currency: p.draft.currency,
+            earningTrigger: p.draft.earningTrigger,
+          });
     const ref =
       p.draft.referencePriceMajor != null
         ? `${p.draft.referencePriceMajor} ${p.draft.currency}`
