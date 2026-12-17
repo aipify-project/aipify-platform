@@ -7,7 +7,9 @@ Base main at start: 64751b4c1 (PR #1085 commission UX merge)
 ================================================================================
 1. VERDICT (layers)
 ================================================================================
-CODE_LIVE: pending merge of this PR (implementation complete on branch)
+CODE_LIVE: true — PR #1086 merged `ddbe51355a8c77cf1962eecd9d75372ac014bbee` (2026-12-17)
+  Feature tip: `8f6852afdff9c4c38566d0766e69c2e684b7d6c4`
+  Both Vercel Preview: GREEN before merge
 STAGING_RUNTIME: not re-verified in this pass (no Staging Preview auth session)
 PRODUCTION_ACTIVATION: N/A for A7 UI — no SQL / flag / Stripe / payouts from Agent 7
 AUTHENTICATED_UI_E2E: VISUAL_QA_BLOCKED (no owner Authenticator session in this agent)
