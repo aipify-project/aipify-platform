@@ -76,10 +76,12 @@ TENANT_ISOLATION_VERIFIED=partial_unit
 TENANT_ISOLATION_VERIFIED=false
 
 PRODUCTION_E2E_VERIFIED=false
-CODE_LIVE=false
-  PR: https://github.com/aipify-project/aipify-platform/pull/1102
-  Commit: ca8c84381cfe543675587582b80c482c98f3763a
-  Ordinary code awaiting merge + both Vercel green — update CODE_LIVE after LIVE.
+CODE_LIVE=true
+  PR #1102 MERGED · merge SHA 617605a0927c7d3b36205fc5203e5b7e1269095f
+  Both Production Vercel SUCCESS for merge SHA
+  aipify-platform: https://vercel.com/unonight-platform-s-projects/aipify-platform/6m2tf1MsmzuiZ53WiwLVCMJ1bcpc
+  aipify-platform-iz5z: https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/5woUTJk645PLLPnoUXPb6YjmJD3i
+  Note: CODE_LIVE covers ordinary icon/test/docs only — not Pack E SQL / Kompis ask E2E.
 OVERALL_COMPLETE=false
 
 ════════════════════════════════════════════════════════════════════════
