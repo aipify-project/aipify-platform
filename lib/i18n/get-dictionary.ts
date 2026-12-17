@@ -99,6 +99,18 @@ export async function getCustomerAppDictionaryForSplits(
   return { ...base, customerApp };
 }
 
+/**
+ * Customer App splits only — for APP layout when common/shell already loaded.
+ * Avoids duplicate common.json disk read/parse on the shell critical path.
+ */
+export async function getCustomerAppSplitsOnly(
+  locale: Locale = DEFAULT_LOCALE,
+  splits: CustomerAppSplitName[],
+) {
+  const customerApp = await loadCustomerAppSplitMerged(locale, splits);
+  return { customerApp };
+}
+
 /** Customer App page dict: targeted customerApp splits + root namespaces (e.g. hosts, branding). */
 export async function getCustomerAppPageDictionary(
   locale: Locale = DEFAULT_LOCALE,

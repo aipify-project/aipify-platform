@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { parseCustomerLicenseCenter } from "@/lib/license/types";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { createAccessCorrelationId } from "./correlation";
 import { resolveAccessControlPlaneSnapshot } from "./resolve-snapshot";
 import {
@@ -30,15 +31,20 @@ function mapSubscriptionStatus(raw: string | null | undefined): AccessSubscripti
 }
 
 /**
- * Server loader — session RPCs only. Never trusts client tenant/product ids.
+ * Generic loader (no server-only imports — safe via access-control-plane barrel).
+ * APP layout prefers `loadRequestAccessControlPlaneSnapshot` for request-scoped dedupe.
  */
 export async function loadAccessControlPlaneSnapshot(
   supabase: SupabaseClient
 ): Promise<AccessControlPlaneSnapshot> {
   const correlationId = createAccessCorrelationId();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user = await getAuthenticatedUserFromSession(supabase);
+  if (!user) {
+    const {
+      data: { user: authUser },
+    } = await supabase.auth.getUser();
+    user = authUser;
+  }
 
   if (!user) {
     return resolveAccessControlPlaneSnapshot({

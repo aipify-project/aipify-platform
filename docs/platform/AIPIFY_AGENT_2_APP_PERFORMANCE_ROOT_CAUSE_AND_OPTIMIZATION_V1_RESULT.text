@@ -1,0 +1,104 @@
+AIPIFY — AGENT 2 — APP PERFORMANCE ROOT CAUSE & OPTIMIZATION V1
+RESULT
+Date: 2026-12-17 | Agent 2 | Owner: Svein / Aipify Group AS
+Production APP: https://app.aipify.ai
+Feature owner: SHARED APP SHELL / Core access / GLC / Kompis mount (A2)
+
+-----------------------------------------------------------------------------
+BASELINE PIN
+-----------------------------------------------------------------------------
+origin/main at start: ddbe51355 (Merge #1086 seller certification)
+Both Vercel on that tip: success (aipify-platform · aipify-platform-iz5z)
+Prior: #1014 dictionary parallelization (preserved; not reimplemented)
+Login repair #1081/#1084 LIVE — MFA policy untouched this job
+Seller commission/terms SQL/flags: not reapplied
+Handoff file AIPIFY_COMPLETE_NEW_CHAT_HANDOFF_2026-12-17_V1(1).text: not in repo;
+  used archived A2 V4 performance RESULT + owner brief critical-path notes.
+
+Unauth lab (agent host → app.aipify.ai, 5 samples):
+  /login median ~363 ms (range 272–369) · 54 KB · cache MISS
+  /app → login redirect median ~409 ms (range 398–507)
+Authenticated Production cold/warm usable-content: NOT measured here
+  (no owner session / secrets in chat). Owner final QA required for
+  PRODUCTION_RUNTIME_AUTHENTICATED and OWNER_UI_QA.
+
+-----------------------------------------------------------------------------
+TOP ROOT CAUSES (from code + request graph — verified in source)
+-----------------------------------------------------------------------------
+1. Duplicate get_app_organization_context on every APP navigation
+   Layout used request-scoped helper; access-plane + home + profile each
+   re-called the RPC (access-plane bypassed React cache).
+
+2. Duplicate is_tenant_module_enabled (×2) in capability bundle AND access-plane.
+
+3. Duplicate get_organization_business_pack_activation_gates in layout shell
+   AND capability bundle (parallel start → two RPCs).
+
+4. Repeated auth.getUser() / Auth network hops in capability, access-plane,
+   and getDashboardProfile instead of cookie session read.
+
+5. Layout loaded common.json twice (layout dict + getCustomerAppDictionaryForSplits).
+
+6. Seller products: serial await loadPartnerProductVariantsBundle inside product loop (N+1).
+
+7. Home page: sequential identity loads + redundant org RPC; optional Kompis
+   attention after core identity (kept optional; core now parallel with layout caches).
+
+Not claimed as sole Production wall-clock proof without authenticated traces.
+
+-----------------------------------------------------------------------------
+FIXES SHIPPED (ordinary code — no SQL / no MFA / no infra)
+-----------------------------------------------------------------------------
+- lib/tenant/request-auth-user.ts — request-scoped session user
+- lib/business-pack-activation-gate/request-gates.ts — single-flight gates
+- lib/core/access-control-plane/request-module-enabled.ts — single-flight modules
+- lib/core/access-control-plane/load-snapshot.ts — reuse org context + modules + session user
+- lib/core/app-menu-capability/load-bundle.ts — same
+- app/app/layout.tsx — splits-only customerApp dict; request-scoped gates
+- lib/i18n/get-dictionary.ts — getCustomerAppSplitsOnly()
+- app/app/page.tsx — getRequestAppOrganizationContext + parallel profile/snapshot
+- lib/tenant/get-profile.ts — session user + shared org context (no second RPC)
+- lib/util/map-pool.ts — bounded concurrency
+- seller-aipify-catalog-load.ts + partner-variant-commission-read.ts — concurrency 4
+
+PRESERVED: auth gates, MFA policy, design 1560, nav, Kompis mount, entitlements,
+  seller cert/commission truthfulness, tenant isolation, fail-closed modules.
+
+-----------------------------------------------------------------------------
+EXPECTED REQUEST REDUCTION (same /app navigation, authenticated)
+-----------------------------------------------------------------------------
+Before (approx per navigation into shell+home):
+  org context RPC: 3–4×
+  is_tenant_module_enabled: 4× (2×2)
+  business pack gates: 2×
+  auth.getUser: 2–3×
+  seller products N variants: N serial RPCs
+
+After:
+  org context RPC: 1× (request cache)
+  is_tenant_module_enabled: 2× once (shared)
+  business pack gates: 1×
+  auth: cookie session (no Auth hop) where updated
+  seller variants: ceil(N/4) wave latency instead of N serial
+
+Absolute ms before/after on owner machine: PENDING owner QA table.
+
+-----------------------------------------------------------------------------
+FLAGS
+-----------------------------------------------------------------------------
+CODE_LIVE                     = (set after merge + both Vercel green)
+STAGING_RUNTIME               = N/A (code-only; no Staging apply required)
+PRODUCTION_RUNTIME_AUTHENTICATED = PENDING (owner session)
+OWNER_UI_QA                   = PENDING
+OVERALL_COMPLETE              = FALSE until owner confirms perceived speed
+PROTECTED_SQL_NEEDED          = FALSE for this delta
+  (If later EXPLAIN shows missing indexes: separate A1 YES pack — not opened here)
+
+-----------------------------------------------------------------------------
+TESTS / BUILD
+-----------------------------------------------------------------------------
+Unit: map-pool.test.ts PASS
+Local Production Turbopack build: (recorded at ship)
+Both Vercel: (recorded at ship)
+
+END

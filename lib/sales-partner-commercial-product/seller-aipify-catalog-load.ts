@@ -27,6 +27,7 @@ import {
 } from "@/lib/product-catalog/variants";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import type { ProductCatalogLocaleCode, UnifiedCatalogProduct } from "@/lib/product-catalog/types";
+import { mapPool } from "@/lib/util/map-pool";
 import {
   defaultProductCommissionDraft,
   type ProductCommissionRegisterDraft,
@@ -42,6 +43,9 @@ import type {
   SellerProductAvailabilityStatus,
   SellerSalesProductInput,
 } from "./seller-sales-products";
+
+/** Bound Core variant RPCs — serial N+1 was a seller products critical-path cost. */
+const SELLER_VARIANT_BUNDLE_CONCURRENCY = 4;
 
 export type SellerCatalogProjectionNotice = {
   productKey: string;
@@ -265,7 +269,16 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   const products: SellerSalesProductInput[] = [];
   const notices: SellerCatalogProjectionNotice[] = [];
 
-  for (const product of enrichedProducts) {
+  const variantLoads = await mapPool(
+    enrichedProducts,
+    SELLER_VARIANT_BUNDLE_CONCURRENCY,
+    async (product) => ({
+      product,
+      loaded: await loadPartnerProductVariantsBundle(input.supabase, product.productKey),
+    }),
+  );
+
+  for (const { product, loaded } of variantLoads) {
     const eligibility = evaluateCspCopyLinkEligibility(overview, product.productKey);
     promoteAllowedByProductKey[product.productKey] = eligibility.allowed;
     const familyCertStatus =
@@ -282,7 +295,6 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     const shortDescription =
       media.description?.trim() || media.tagline?.trim() || null;
 
-    const loaded = await loadPartnerProductVariantsBundle(input.supabase, product.productKey);
     if (!loaded.ok) {
       notices.push({ productKey: product.productKey, reason: "variants_read_failed" });
       const draft = shellDraft(product.productKey, input.locale, product.title);

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { parseAppOrganizationContext } from "./resolve-app-organization-context";
 import type { Company, DashboardProfile, AppUser } from "./types";
 
@@ -25,13 +26,18 @@ function resolveCanonicalProfileCompanyName(
 export async function getDashboardProfile(
   supabase: SupabaseClient
 ): Promise<DashboardProfile | null> {
-  const {
-    data: { user: authUser },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !authUser) {
-    return null;
+  // Cookie session first — avoids Auth getUser network hop when session is valid.
+  // Falls back to getUser for clients without a readable local session.
+  let authUser = await getAuthenticatedUserFromSession(supabase);
+  if (!authUser) {
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+    if (authError || !user) {
+      return null;
+    }
+    authUser = user;
   }
 
   let { data: appUser, error: userError } = await supabase
@@ -53,6 +59,8 @@ export async function getDashboardProfile(
     return null;
   }
 
+  // Keep client-safe: do not import server-only request caches here
+  // (DashboardProfileProvider is a Client Component).
   const [{ data: orgContextRaw, error: orgContextError }, companyResult] = await Promise.all([
     supabase.rpc("get_app_organization_context"),
     supabase

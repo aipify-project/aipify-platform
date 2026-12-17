@@ -17,7 +17,7 @@ import { customerFacingPlanLabel } from "@/lib/app/foundation-product-card";
 import { isModuleUsableInSnapshot } from "@/lib/core/access-control-plane";
 import { loadRequestAccessControlPlaneSnapshot } from "@/lib/core/access-control-plane/load-snapshot-request";
 import { loadWebsiteKompisEntitlementForAppTenant } from "@/lib/marketing/website-kompis-licensed-availability-server";
-import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import { isGenericProfileName } from "@/lib/app/profile-display";
 import { loadWebsiteKompisConnectionSummary } from "@/lib/website-kompis-connection/load-summary";
@@ -47,47 +47,42 @@ export default async function AppPortalHomePage() {
 
   try {
     const supabase = await createClient();
-    const [orgResult, profile] = await Promise.all([
-      supabase.rpc("get_app_organization_context"),
+    // Share org context + access snapshot with layout (React cache single-flight).
+    const [{ context }, profile, accessSnapshot] = await Promise.all([
+      getRequestAppOrganizationContext(),
       getDashboardProfile(supabase),
+      loadRequestAccessControlPlaneSnapshot(),
     ]);
 
-    if (orgResult.error) {
+    if (context.state === "database_execution_error") {
       criticalFailure = true;
-    } else {
-      const context = parseAppOrganizationContext(orgResult.data);
-      if (context.state === "ready") {
-        organizationName = context.workspace_name ?? context.licensed_to ?? null;
-        planLabel = context.plan_name ?? null;
-        licenseStatusLabel = presentWorkspaceLicenseStatusLabel(context.license_status, t);
-        licenseStatusTone = workspaceLicenseStatusTone(context.license_status);
-        try {
-          websiteKompisAvailable = await loadWebsiteKompisEntitlementForAppTenant(
-            supabase,
-            context.customer_id
-          );
-        } catch {
-          websiteKompisAvailable = null;
-        }
-        try {
-          const snapshot = await loadRequestAccessControlPlaneSnapshot();
-          kompisBedriftAvailable = isModuleUsableInSnapshot(snapshot, "kompis_bedrift");
-        } catch {
-          kompisBedriftAvailable = null;
-        }
+    } else if (context.state === "ready") {
+      organizationName = context.workspace_name ?? context.licensed_to ?? null;
+      planLabel = context.plan_name ?? null;
+      licenseStatusLabel = presentWorkspaceLicenseStatusLabel(context.license_status, t);
+      licenseStatusTone = workspaceLicenseStatusTone(context.license_status);
+      kompisBedriftAvailable = isModuleUsableInSnapshot(accessSnapshot, "kompis_bedrift");
 
-        if (websiteKompisAvailable === true) {
-          try {
-            const connection = await loadWebsiteKompisConnectionSummary(supabase);
-            if (!connection.accessDenied) {
-              attentionItems = buildWebsiteKompisConnectionAttention(
-                websiteKompisAvailable,
-                connection.summary.aggregate
-              );
-            }
-          } catch {
-            // Attention stays empty when connection summary cannot be read.
+      // Optional attention only — must not block core home identity above.
+      try {
+        websiteKompisAvailable = await loadWebsiteKompisEntitlementForAppTenant(
+          supabase,
+          context.customer_id,
+        );
+      } catch {
+        websiteKompisAvailable = null;
+      }
+      if (websiteKompisAvailable === true) {
+        try {
+          const summary = await loadWebsiteKompisConnectionSummary(supabase);
+          if (!summary.accessDenied) {
+            attentionItems = buildWebsiteKompisConnectionAttention(
+              websiteKompisAvailable,
+              summary.summary.aggregate,
+            );
           }
+        } catch {
+          // Attention stays empty when connection summary cannot be read.
         }
       }
     }
