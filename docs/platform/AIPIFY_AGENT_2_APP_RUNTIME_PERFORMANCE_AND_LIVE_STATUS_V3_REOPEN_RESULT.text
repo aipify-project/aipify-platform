@@ -1,0 +1,119 @@
+AIPIFY — AGENT 2 — APP RUNTIME PERFORMANCE AND LIVE STATUS V3 — REOPEN RESULT
+Date: 17.12.2026 | Owner QA failed 21:34 Europe/Oslo
+Branch: agent2/app-runtime-perf-live-status-v3-reopen
+Baseline: 0079780e2 (V3 CODE_LIVE stamp #1097) · prior merge #1095 b8e0feba4
+Account: OWNER_AIPIFY_SELLER (email redacted)
+
+REQUIRED FLAGS (this reopen):
+  CODE_LIVE = true
+    PR #1098 · merge SHA b1594abb2fc828bb3383f3304f709fc3c5b83850
+    Vercel aipify-platform: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform/wNDFvYS3EeV1bixJZTLw6eC2GWta
+    Vercel aipify-platform-iz5z: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/DMexLbuo2T9vJPhvxG5C7zpKqhS5
+  OWNER_QA_PASSED = false
+  SELLER_ACCESS_STABLE = false (until owner QA after this fix)
+  PERFORMANCE_IMPROVEMENT_VERIFIED = false
+  OVERALL_COMPLETE = false
+
+================================================================================
+1) ROOT CAUSE (exact)
+================================================================================
+
+Owner QA: shell + seller nav visible; overview shows
+"Sales Partner er midlertidig utilgjengelig"; sidebar Plan/Status remapped away
+from Business/Pauset but seller access still broken.
+
+Production RO (qbcqoixhrvhnuwphefvw) 17.12.2026:
+  auth_users=1 · csp_status=active · gp_status=certified · gp_cert=passed
+  → Core seller identity is valid. Failure is APP gate execution, not missing membership.
+
+Dependency chain for /app/sales-partner layout:
+  session cookie
+  → resolveCommercialPanelAccess(prefer=auto)
+     ├─ resolveCommercialLane
+     │    resolveCommerceOrganizationId (get_app_organization_context)
+     │    → readTenantCommercialLicenseForOwner (SoR snapshot)
+     │    [V3] Promise.race 8s → TEMPORARILY_UNAVAILABLE on hang
+     └─ resolvePartnersPortalServerAccess
+          Promise.all( get_growth_portal_access , fetchCspPartnerStatusForAuthUser )
+          [V3] outer Promise.race 8s → unavailable on hang
+
+Exact failure mode:
+  A) get_growth_portal_access can hang; Promise.all blocked CSP status from completing
+     before the outer 8s gate timeout → kind=unavailable (partners_portal_gate_timeout).
+  B) resolveCommercialPanelAccess awaited commercialLane BEFORE using portal result,
+     so prefer=auto sellers still waited on commercial SoR hang/timeout even when CSP
+     was already authorized in Core.
+  C) When both lanes timed out / portal unavailable with no authorizedSources,
+     layout rendered entitlementTemporarilyUnavailable — replacing spinner with a
+     soft error without restoring seller access.
+
+Commercial gate does NOT require an APP Business subscription for CSP/growth sellers
+when portal is allowed — but the timeout path never reached that branch.
+
+Not fixed by: longer timeouts, copy changes, or Core license-default SQL.
+
+================================================================================
+2) FIX IMPLEMENTED
+================================================================================
+
+lib/partners-portal/server-access.ts
+  - Independent budgets: growth 2.5s · CSP status 3s · overview fallback 3s
+  - Growth hang cannot prevent CSP active status from granting access
+  - Removed single outer 8s timeout that failed active CSP sellers
+
+lib/app-commerce/commercial-panel-access.ts
+  - prefer=auto: await portal first; if CSP/growth allowed → allow seller immediately
+  - Commercial SoR only soft-waited 1.2s for dual-identity metadata (not required)
+  - Commercial hard budget reduced to 4s for owner/commercial paths
+
+Sidebar (organization-context-sidebar + locales en/no/sv/da/pl/uk)
+  - Seller/growth phantom APP license → seller role label + sellerStatusActive
+  - Ordinary APP customers still see subscription pause / not configured correctly
+  - license-sidebar cache key v5
+
+Tests: organization-context-sidebar · commercial-panel-access · server-access.gate
+
+================================================================================
+3) TIMINGS
+================================================================================
+
+Unauthenticated Production samples (agent curl) — report separately from targets:
+  /login 0.35 / 0.43 / 0.48 s total · TTFB 0.32 / 0.27 / 0.34 · 200
+
+Authenticated owner cold/warm:
+  BLOCKED for agent (no session). Owner QA required after LIVE.
+
+Code path budgets after fix (worst-case ceilings, not measured owner UX):
+  CSP seller prefer=auto: ~CSP status ≤3s (+ growth try ≤2.5s in parallel)
+  Commercial soft-wait after CSP allow: ≤1.2s
+  Commercial-only path hard budget: ≤4s
+
+Targets (owner): warm nav 0.5–1s · overview/Academy 1–2s · cold 2–3s
+Measured vs targets: PENDING owner QA
+
+================================================================================
+4) FUNCTIONAL VERIFICATION
+================================================================================
+
+Agent: cannot authenticate as owner. RO proves CSP active / GP certified.
+Owner must verify after LIVE: Overview, Products, Links, Landing, Leads,
+Customers, Sales, Payout, Academy — cold, warm, hard refresh, back.
+
+Preserve fail-closed for suspended/unauthorized (CSP non-allowed statuses → denied).
+
+================================================================================
+5) SHIP
+================================================================================
+
+PR #1098 merged b1594abb2 · both Production Vercel READY (see FLAGS).
+Optional Core license-default YES: NOT applied (per owner instruction).
+
+Owner QA after LIVE (required before SELLER_ACCESS_STABLE / OVERALL_COMPLETE):
+  1) Hard refresh https://app.aipify.ai/app/sales-partner — overview must load (not midlertidig utilgjengelig)
+  2) Soft-nav Products, Links, Leads, Customers, Sales, Payout, Academy
+  3) Sidebar Plan ≈ Growth Partner / Sertifisert selger · Status ≈ Aktiv (not Ikke tildelt / Ikke konfigurert)
+  4) Note warm navigation timings vs 0.5–1s target
+
+END OF REOPEN RESULT.

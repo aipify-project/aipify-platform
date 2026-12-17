@@ -50,7 +50,11 @@
     "notAssigned": "Nie przypisano",
     "organizationMissing": "Brakuje kontekstu organizacji",
     "contextLoading": "Pobieranie kontekstu organizacji…",
-    "contextUnavailable": "Nie udało się teraz pobrać kontekstu organizacji. Odśwież stronę."
+    "contextUnavailable": "Nie udało się teraz pobrać kontekstu organizacji. Odśwież stronę.",
+    "sellerProgram": "Partner sprzedaży",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Certyfikowany partner sprzedaży",
+    "sellerStatusActive": "Aktywny"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

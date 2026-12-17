@@ -12,6 +12,14 @@ export type OrganizationContextSidebarLabels = {
   statusActive: string;
   statusGrace: string;
   statusPaused: string;
+  /** Core missing-subscription maps to paused — sidebar must not present that as a real pause. */
+  statusUnknown: string;
+  notConfigured: string;
+  /** Seller/growth workspace — not an APP Business subscription seat. */
+  sellerProgram: string;
+  sellerRoleGrowthPartner: string;
+  sellerRoleCertified: string;
+  sellerStatusActive: string;
 };
 
 export type ProfileOrganizationFallback = {
@@ -118,15 +126,88 @@ export function resolveOrganizationLicensedTo(
   return resolveProfileOrganizationFallback(profileFallback)?.licensedTo ?? null;
 }
 
+const GROWTH_OR_SELLER_ORG_ROLES = new Set([
+  "growth_partner",
+  "growth",
+  "csp",
+  "certified_sales_partner",
+  "sales_partner",
+]);
+
+/**
+ * Core `get_app_organization_context` defaults plan_name to "Business" and
+ * `resolve_license_service_status` returns "paused" when no subscription row exists.
+ * That is not a real billing pause — treat as unconfigured for sidebar display.
+ */
+export function isPhantomUnsubscribedAppLicense(context: AppOrganizationContext): boolean {
+  const plan = (context.plan_name ?? "").trim().toLowerCase();
+  const license = (context.license_status ?? "").trim().toLowerCase();
+  const role = (context.organization_role ?? "").trim().toLowerCase();
+  if (GROWTH_OR_SELLER_ORG_ROLES.has(role)) {
+    // Seller/growth workspaces do not require a paid APP Business seat.
+    if (license === "active" && context.has_app_access === true) return false;
+    return (
+      license === "paused" ||
+      context.state === "subscription_inactive" ||
+      (plan === "business" && context.has_app_access !== true)
+    );
+  }
+  if (context.state !== "subscription_inactive" && license !== "paused") {
+    return false;
+  }
+  // Default SQL plan label with no app access — missing subscription, not a paused Business seat.
+  return plan === "business" && context.has_app_access !== true;
+}
+
+function resolveSellerRoleLabel(
+  context: AppOrganizationContext,
+  labels: Pick<
+    OrganizationContextSidebarLabels,
+    "sellerProgram" | "sellerRoleGrowthPartner" | "sellerRoleCertified"
+  >,
+): string {
+  const role = (context.organization_role ?? "").trim().toLowerCase();
+  if (role === "growth_partner" || role === "growth") {
+    return labels.sellerRoleGrowthPartner;
+  }
+  if (role === "csp" || role === "certified_sales_partner") {
+    return labels.sellerRoleCertified;
+  }
+  if (role === "sales_partner") {
+    return labels.sellerProgram;
+  }
+  return labels.sellerProgram;
+}
+
+export function isSellerWorkspaceRole(context: AppOrganizationContext): boolean {
+  const role = (context.organization_role ?? "").trim().toLowerCase();
+  return GROWTH_OR_SELLER_ORG_ROLES.has(role);
+}
+
 export function resolveOrganizationStatusLabel(
   context: AppOrganizationContext,
   labels: Pick<
     OrganizationContextSidebarLabels,
-    "organizationMissing" | "statusActive" | "statusGrace" | "statusPaused"
+    | "organizationMissing"
+    | "statusActive"
+    | "statusGrace"
+    | "statusPaused"
+    | "statusUnknown"
+    | "notConfigured"
+    | "sellerStatusActive"
   >,
 ): string {
   if (isRealOrganizationMissingState(context.state)) {
     return labels.organizationMissing;
+  }
+
+  // Active seller/growth membership — show seller status, never APP subscription pause.
+  if (isSellerWorkspaceRole(context) && isPhantomUnsubscribedAppLicense(context)) {
+    return labels.sellerStatusActive;
+  }
+
+  if (isPhantomUnsubscribedAppLicense(context)) {
+    return labels.notConfigured;
   }
 
   const licenseStatus = context.license_status?.trim();
@@ -146,6 +227,26 @@ export function resolveOrganizationStatusLabel(
     return labels.statusActive;
   }
   return labels.organizationMissing;
+}
+
+export function resolveOrganizationPlanLabel(
+  context: AppOrganizationContext,
+  labels: Pick<
+    OrganizationContextSidebarLabels,
+    | "notAssigned"
+    | "notConfigured"
+    | "sellerProgram"
+    | "sellerRoleGrowthPartner"
+    | "sellerRoleCertified"
+  >,
+): string {
+  if (isSellerWorkspaceRole(context) && isPhantomUnsubscribedAppLicense(context)) {
+    return resolveSellerRoleLabel(context, labels);
+  }
+  if (isPhantomUnsubscribedAppLicense(context)) {
+    return labels.notAssigned;
+  }
+  return context.plan_name?.trim() || labels.notAssigned;
 }
 
 export function resolveSidebarOrganizationDisplay(input: {
@@ -208,7 +309,7 @@ export function resolveSidebarOrganizationDisplay(input: {
 
   const workspaceName = resolveOrganizationWorkspaceName(context, profileFallback);
   const licensedTo = resolveOrganizationLicensedTo(context, profileFallback);
-  const planName = context.plan_name?.trim() || labels.notAssigned;
+  const planName = resolveOrganizationPlanLabel(context, labels);
 
   return {
     phase: "ready",

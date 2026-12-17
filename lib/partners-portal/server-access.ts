@@ -25,12 +25,32 @@ export type PartnersPortalServerAccess =
       avatarUrl: string | null;
     };
 
+/** Per-dependency budgets — growth must never block CSP status completion. */
+const GROWTH_RPC_BUDGET_MS = 2_500;
+const CSP_STATUS_BUDGET_MS = 3_000;
+const CSP_OVERVIEW_FALLBACK_BUDGET_MS = 3_000;
+
+function withBudget<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((resolve) => {
+      setTimeout(() => resolve(fallback), ms);
+    }),
+  ]);
+}
+
+type GrowthLookup =
+  | { status: "granted" }
+  | { status: "denied" }
+  | { status: "timeout" }
+  | { status: "error" };
+
 /**
  * Server-side seller-portal gate used by the partners layout and APIs.
  * Must match `/api/partners-portal/access` — never trust the browser alone.
  *
- * Growth RPC and CSP status lookup run in parallel after auth so CSP partners
- * are not blocked waiting for a negative growth result first.
+ * Growth RPC and CSP status lookup start together, each with its own budget.
+ * A hanging `get_growth_portal_access` must not mark an active CSP seller unavailable.
  *
  * Wrapped in React `cache()` so layout + page in the same RSC request share one gate.
  */
@@ -43,26 +63,47 @@ export const resolvePartnersPortalServerAccess = cache(async (): Promise<Partner
 
     const avatarUrl = resolvePartnersAvatarPointer(user.user_metadata?.avatar_url);
 
-    const [growthResult, cspStatus] = await Promise.all([
-      supabase.rpc("get_growth_portal_access"),
-      fetchCspPartnerStatusForAuthUser(user.id),
+    const growthPromise: Promise<GrowthLookup> = Promise.resolve(supabase.rpc("get_growth_portal_access"))
+      .then((result) => {
+        if (result.error) return { status: "error" as const };
+        if (isGrowthPortalAccessGranted(result.data)) return { status: "granted" as const };
+        return { status: "denied" as const };
+      })
+      .catch((): GrowthLookup => ({ status: "error" }));
+
+    const cspStatusPromise = fetchCspPartnerStatusForAuthUser(user.id);
+
+    const [growth, cspStatus] = await Promise.all([
+      withBudget(growthPromise, GROWTH_RPC_BUDGET_MS, { status: "timeout" as const }),
+      withBudget(cspStatusPromise, CSP_STATUS_BUDGET_MS, null),
     ]);
 
-    if (!growthResult.error && isGrowthPortalAccessGranted(growthResult.data)) {
+    if (growth.status === "granted") {
       return { kind: "allowed", source: "growth", userId: user.id, supabase, avatarUrl };
     }
 
     if (isCspPartnerPortalStatusAllowed(cspStatus)) {
       return { kind: "allowed", source: "csp", userId: user.id, supabase, avatarUrl };
     }
+
     // Known non-portal status (suspended / rejected / under_review / …) — deny without overview RPC.
     if (cspStatus !== null) {
       return { kind: "denied" };
     }
 
-    // No profile row yet — fall back to overview RPC (rare path).
-    if (await userHasCspPartnerAccess(supabase, user.id)) {
+    // No profile row yet — fall back to overview RPC (rare path), still bounded.
+    const overviewAllowed = await withBudget(
+      userHasCspPartnerAccess(supabase, user.id),
+      CSP_OVERVIEW_FALLBACK_BUDGET_MS,
+      false,
+    );
+    if (overviewAllowed) {
       return { kind: "allowed", source: "csp", userId: user.id, supabase, avatarUrl };
+    }
+
+    // Both growth and CSP status timed out / errored with no decisive row — retryable.
+    if (growth.status === "timeout" || growth.status === "error") {
+      return { kind: "unavailable", reason: "partners_portal_gate_timeout" };
     }
 
     return { kind: "denied" };

@@ -13,7 +13,11 @@
     "statusPaused": "Pauset",
     "statusUnknown": "Ukjent",
     "notConfigured": "Ikke konfigurert",
-    "notAssigned": "Ikke tildelt"
+    "notAssigned": "Ikke tildelt",
+    "sellerProgram": "Salgspartner",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Sertifisert selger",
+    "sellerStatusActive": "Aktiv"
   },
   "center": {
     "title": "Tillits- og lisensenter",

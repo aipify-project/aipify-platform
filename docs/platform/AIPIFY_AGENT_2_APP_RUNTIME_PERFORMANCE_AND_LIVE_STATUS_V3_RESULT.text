@@ -1,0 +1,110 @@
+AIPIFY — AGENT 2 — APP RUNTIME PERFORMANCE AND LIVE STATUS V3 — RESULT
+Date: 17.12.2026 | Owner: Svein / Aipify Group AS
+Branch: agent2/app-runtime-perf-live-status-v3
+Baseline tip: e8f4cfbc1 (#1094 V2 CODE_LIVE stamp) · prior #1087 / #1089 / #1094
+Account under test: OWNER_AIPIFY_SELLER (email redacted)
+
+================================================================================
+1) ROOT CAUSE (owner 16:56 evidence + code/RO)
+================================================================================
+
+A. Academy content spinner with shell already visible (PERF — high)
+   Soft-nav to /app/sales-partner/academy shows app/app/loading.tsx (and now
+   sales-partner/loading.tsx) in the main pane while RSC resolves the page gate.
+   Gate waited on commercial SoR + Growth/CSP Core lookups without a hard bound.
+   Seller identity is CSP/growth — commercial lane often has nothing useful and
+   could stall; portal growth RPC / CSP status could also stall → multi-minute wait.
+   Fix:
+   - commercial lane Promise.race 8s → TEMPORARILY_UNAVAILABLE (never false UNLICENSED)
+   - partners portal server gate Promise.race 8s → unavailable (retryable)
+   - Academy page: bounded unavailable UI instead of null; share prefer=auto cache key
+   - Segment loading.tsx kept honest (spinner only while bounded gate runs)
+
+B. Sidebar Business / Pauset (STATUS — false signal, not seller pause)
+   Production RO (V2, reused): CSP active · GP certified · dual customer membership ·
+   no TCM license · subscriptions / app_license_state empty for seller workspace.
+   Core get_app_organization_context defaults plan_name coalesce → "Business" and
+   resolve_license_service_status(no subscription row) → "paused".
+   That is not a real billing pause and must not be conflated with seller access.
+   Fix (APP mapping, no protected write):
+   - isPhantomUnsubscribedAppLicense + plan/status label remap → Not assigned /
+     Not configured for growth/seller roles and Business+paused+no app access
+   - LicenseSidebarPanel wires statusUnknown / notConfigured
+   - license-sidebar cache key bumped v3→v4 to drop stale Pauset display
+
+C. Authenticated owner timings
+   Agent has no owner session secrets → AUTHENTICATED_RUNTIME_MEASURED = PARTIAL.
+   Unauthenticated Production samples only (below). Owner warm QA required for
+   PERFORMANCE_IMPROVEMENT_VERIFIED.
+
+================================================================================
+2) TIMING TABLE
+================================================================================
+
+Environment: Production https://app.aipify.ai · agent curl · unauthenticated
+Route   Samples (total s)              TTFB (s)                 Notes
+/login  0.45 / 0.41 / 0.33             0.32 / 0.38 / 0.30       HTML 200
+/app    0.13 / 0.11 / 0.13             0.13 / 0.11 / 0.13       307 → login
+
+Authenticated cold/warm (Academy / Overview / Products / Links / …):
+  BLOCKED for agent — minimal owner QA after LIVE:
+  1) Hard refresh /app/sales-partner/academy — content usable or bounded unavailable
+     within ~8–10s worst case (not multi-minute spinner)
+  2) Soft-nav seller menu routes — same bound
+  3) Sidebar plan/status ≠ Business/Pauset for seller workspace without APP seat
+  4) Seller routes remain reachable independent of APP subscription pause mapping
+
+Gate bounds (code): commercial 8s · partners portal 8s · CSP portal client 20s
+
+================================================================================
+3) ACCOUNT / STATUS SOURCE (redacted)
+================================================================================
+
+Identity authority (unchanged from V2 RO):
+  CSP csp_partner_profiles active · growth_partner_app_profiles certified/passed
+  organization_users growth_partner · dual company_users customer owner
+  No sales_partner_program_license / seller_applications (CSP path)
+  list_seller_authorized_companies still missing on Production (A1)
+
+Sidebar display chain:
+  GET /api/app/organization-context ← get_app_organization_context
+  → LicenseSidebarPanel ← resolveSidebarOrganizationDisplay
+  Phantom Business/paused (no seat) → notAssigned / notConfigured (APP)
+  Core durable fix still optional: YES pack below (not applied)
+
+Protected mutation: NOT REQUIRED for LIVE code path.
+Optional Core YES (separate): stop defaulting missing subscription to Business+paused.
+
+================================================================================
+4) SHIP / TESTS / FLAGS
+================================================================================
+
+Changed (ordinary code):
+  lib/app-commerce/commercial-panel-access.ts — commercial lane 8s timeout
+  lib/partners-portal/server-access.ts — portal gate 8s timeout
+  app/app/sales-partner/academy/page.tsx — unavailable UI; prefer=auto cache
+  app/app/sales-partner/loading.tsx — segment loading (bounded by gates)
+  lib/app/organization-context-sidebar.ts(+test) — phantom Business/Pauset mapping
+  components/app/license/LicenseSidebarPanel.tsx — unknown/notConfigured labels
+  lib/polling/policy.ts — LICENSE_SIDEBAR_CACHE_KEY v4
+
+Tests: npx tsx lib/app/organization-context-sidebar.test.ts — pass
+
+FLAGS (honest):
+  CODE_LIVE = true
+    PR #1095 · merge SHA b8e0feba4e5b86d9f824533f2e2ea98136b6fe45
+    Vercel aipify-platform: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform/GyxoGpvqXcDVijitBu4azDmEAwuz
+    Vercel aipify-platform-iz5z: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/2J4bmVNUKNKGrNdqSWdr2tG3uqqR
+  WORKSPACE_STATUS_VERIFIED = true (mapping + RO; Core default still optional)
+  SELLER_ACCESS_STABLE = true (V2 RO + prefer=auto preserved; no identity write)
+  PERFORMANCE_IMPROVEMENT_VERIFIED = false (authenticated owner QA pending)
+  OVERALL_COMPLETE = false until owner warm QA confirms no multi-minute spinner
+
+Optional Core YES pack:
+  docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_LIVE_STATUS_V3_CORE_LICENSE_DEFAULT_YES_PACK.text
+  (candidate SQL + rollback — do not apply without exact owner YES)
+  Token: YES_PRODUCTION_CORE_LICENSE_DEFAULT_NOT_CONFIGURED_V3
+
+END OF RESULT.

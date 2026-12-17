@@ -81,15 +81,27 @@ type CommercialLane = {
   pendingInvitationCount: number | null;
 };
 
-async function resolveCommercialLane(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-): Promise<CommercialLane> {
-  const empty: CommercialLane = {
+/** Bound commercial license SoR so a hanging SoR cannot block CSP sellers. */
+const COMMERCIAL_LANE_TIMEOUT_MS = 4_000;
+/** Soft wait for dual-identity commercial metadata after CSP is already allowed. */
+const COMMERCIAL_SOFT_WAIT_MS = 1_200;
+
+function withBudget<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((resolve) => {
+      setTimeout(() => resolve(fallback), ms);
+    }),
+  ]);
+}
+
+function emptyCommercialLane(reason: string, entitlementState: CommercialEntitlementState = "UNLICENSED"): CommercialLane {
+  return {
     organizationId: null,
-    entitlementState: "UNLICENSED",
+    entitlementState,
     mayOperate: false,
     ready: false,
-    reason: "tenant_required",
+    reason,
     maxActiveSellers: null,
     licenseLevelKey: null,
     programId: null,
@@ -97,54 +109,65 @@ async function resolveCommercialLane(
     activeSellerCount: null,
     pendingInvitationCount: null,
   };
+}
 
-  try {
-    const tenant = await resolveCommerceOrganizationId(supabase);
-    if (!tenant?.organizationId) {
-      return { ...empty, entitlementState: "UNLICENSED", reason: "tenant_required" };
-    }
+async function resolveCommercialLane(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+): Promise<CommercialLane> {
+  const run = async (): Promise<CommercialLane> => {
+    try {
+      const tenant = await resolveCommerceOrganizationId(supabase);
+      if (!tenant?.organizationId) {
+        return emptyCommercialLane("tenant_required");
+      }
 
-    const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
-    if (!commercial.ready) {
+      const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
+      if (!commercial.ready) {
+        const entitlementState = classifyCommercialEntitlementState({
+          ready: false,
+          mayOperate: false,
+          reason: commercial.reason,
+        });
+        return {
+          ...emptyCommercialLane(commercial.reason ?? "commercial_not_ready", entitlementState),
+          organizationId: tenant.organizationId,
+          reason: commercial.reason,
+        };
+      }
+
       const entitlementState = classifyCommercialEntitlementState({
-        ready: false,
-        mayOperate: false,
-        reason: commercial.reason,
+        ready: true,
+        mayOperate: commercial.mayOperate,
+        licenseStatus: commercial.snapshot.status,
       });
+
       return {
-        ...empty,
         organizationId: tenant.organizationId,
         entitlementState,
-        reason: commercial.reason,
+        mayOperate: commercial.mayOperate,
+        ready: true,
+        reason: commercial.mayOperate ? null : commercial.snapshot.status,
+        maxActiveSellers: commercial.snapshot.maxActiveSellers,
+        licenseLevelKey: commercial.snapshot.licenseLevelKey,
+        programId: commercial.snapshot.program.programId,
+        licenseStatus: commercial.snapshot.status,
+        // Authoritative seat consumers from get_sales_partner_program_license_snapshot (Y10A).
+        activeSellerCount: commercial.snapshot.activeSellerCount,
+        pendingInvitationCount: null,
       };
+    } catch {
+      return emptyCommercialLane("panel_access_error", "TEMPORARILY_UNAVAILABLE");
     }
+  };
 
-    const entitlementState = classifyCommercialEntitlementState({
-      ready: true,
-      mayOperate: commercial.mayOperate,
-      licenseStatus: commercial.snapshot.status,
-    });
-
-    return {
-      organizationId: tenant.organizationId,
-      entitlementState,
-      mayOperate: commercial.mayOperate,
-      ready: true,
-      reason: commercial.mayOperate ? null : commercial.snapshot.status,
-      maxActiveSellers: commercial.snapshot.maxActiveSellers,
-      licenseLevelKey: commercial.snapshot.licenseLevelKey,
-      programId: commercial.snapshot.program.programId,
-      licenseStatus: commercial.snapshot.status,
-      // Authoritative seat consumers from get_sales_partner_program_license_snapshot (Y10A).
-      activeSellerCount: commercial.snapshot.activeSellerCount,
-      pendingInvitationCount: null,
-    };
+  try {
+    return await withBudget(
+      run(),
+      COMMERCIAL_LANE_TIMEOUT_MS,
+      emptyCommercialLane("commercial_lane_timeout", "TEMPORARILY_UNAVAILABLE"),
+    );
   } catch {
-    return {
-      ...empty,
-      entitlementState: "TEMPORARILY_UNAVAILABLE",
-      reason: "panel_access_error",
-    };
+    return emptyCommercialLane("panel_access_error", "TEMPORARILY_UNAVAILABLE");
   }
 }
 
@@ -209,9 +232,8 @@ const resolveCommercialPanelAccessCached = cache(
       const user = await getAuthenticatedUserFromSession(supabase);
       if (!user) return { kind: "unauthorized" };
 
-      // Commercial lane first for APP Sales Partner decisioning when licensed.
-      // CSP/growth starts in parallel so dual-identity authorizedSources stay accurate
-      // and licensed commercial owners are not blocked on a negative growth result.
+      // Both lanes start together. For prefer=auto, CSP/growth may decide without
+      // waiting for a hanging commercial SoR (owner QA: timeout → false unavailable).
       const commercialLanePromise = resolveCommercialLane(supabase);
       const portalPromise = resolvePartnersPortalServerAccess().catch(
         (): Awaited<ReturnType<typeof resolvePartnersPortalServerAccess>> => ({
@@ -220,15 +242,12 @@ const resolveCommercialPanelAccessCached = cache(
         }),
       );
 
-      const commercialLane = await commercialLanePromise;
-
-      async function resolveCspSource(): Promise<{
+      function cspMeta(portal: Awaited<ReturnType<typeof resolvePartnersPortalServerAccess>>): {
         cspAllowed: boolean;
         cspUnauthorized: boolean;
         cspUnavailable: boolean;
         cspSource: "csp" | "growth" | null;
-      }> {
-        const portal = await portalPromise;
+      } {
         const cspAllowed = portal.kind === "allowed";
         return {
           cspAllowed,
@@ -242,6 +261,64 @@ const resolveCommercialPanelAccessCached = cache(
         };
       }
 
+      function buildSellerAllowed(
+        userId: string,
+        cspSource: "csp" | "growth",
+        commercialLane: CommercialLane,
+      ): Extract<CommercialPanelAccess, { kind: "allowed" }> {
+        const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = [cspSource];
+        if (commercialLane.mayOperate) authorizedSources.push("tenant_commercial");
+        return {
+          kind: "allowed",
+          source: cspSource,
+          authorizedSources,
+          userId,
+          organizationId: commercialLane.mayOperate ? commercialLane.organizationId : null,
+          maxActiveSellers: commercialLane.mayOperate ? commercialLane.maxActiveSellers : null,
+          activeSellerCount: commercialLane.mayOperate ? commercialLane.activeSellerCount : null,
+          pendingInvitationCount: commercialLane.mayOperate
+            ? commercialLane.pendingInvitationCount
+            : null,
+          licenseLevelKey: commercialLane.mayOperate ? commercialLane.licenseLevelKey : null,
+          programId: commercialLane.mayOperate ? commercialLane.programId : null,
+          programContext: buildAppProgramContextSnapshot({
+            organizationId: commercialLane.organizationId,
+            programs: [
+              buildGrowthPartnersProgram({ authorized: true }),
+              commercialLane.organizationId
+                ? buildSalesPartnerCommercialProgram({
+                    organizationId: commercialLane.organizationId,
+                    mayOperate: commercialLane.mayOperate,
+                    ready: commercialLane.ready,
+                    programId: commercialLane.programId,
+                  })
+                : null,
+            ].filter((p): p is NonNullable<typeof p> => Boolean(p)),
+          }),
+          entitlementState: "ACTIVE",
+        };
+      }
+
+      // prefer=auto: durable seller identity wins — do not wait for commercial SoR hang.
+      if (preferKey === "auto") {
+        const portal = await portalPromise;
+        const { cspAllowed, cspSource } = cspMeta(portal);
+        if (cspAllowed && cspSource) {
+          const commercialLane = await withBudget(
+            commercialLanePromise,
+            COMMERCIAL_SOFT_WAIT_MS,
+            emptyCommercialLane("commercial_soft_wait_skipped"),
+          );
+          return buildSellerAllowed(user.id, cspSource, commercialLane);
+        }
+      }
+
+      const commercialLane = await commercialLanePromise;
+
+      async function resolveCspSource() {
+        return cspMeta(await portalPromise);
+      }
+
       if (
         (preferKey === "sales_partner_commercial" || preferKey === "auto") &&
         commercialLane.mayOperate
@@ -249,33 +326,7 @@ const resolveCommercialPanelAccessCached = cache(
         const { cspSource, cspAllowed } = await resolveCspSource();
         // auto: durable Aipify seller identity wins over merchant-owner shell when both exist.
         if (preferKey === "auto" && cspAllowed && cspSource) {
-          return {
-            kind: "allowed",
-            source: cspSource,
-            authorizedSources: [cspSource, "tenant_commercial"],
-            userId: user.id,
-            organizationId: commercialLane.organizationId,
-            maxActiveSellers: commercialLane.maxActiveSellers,
-            activeSellerCount: commercialLane.activeSellerCount,
-            pendingInvitationCount: commercialLane.pendingInvitationCount,
-            licenseLevelKey: commercialLane.licenseLevelKey,
-            programId: commercialLane.programId,
-            programContext: buildAppProgramContextSnapshot({
-              organizationId: commercialLane.organizationId,
-              programs: [
-                buildGrowthPartnersProgram({ authorized: true }),
-                commercialLane.organizationId
-                  ? buildSalesPartnerCommercialProgram({
-                      organizationId: commercialLane.organizationId,
-                      mayOperate: commercialLane.mayOperate,
-                      ready: commercialLane.ready,
-                      programId: commercialLane.programId,
-                    })
-                  : null,
-              ].filter((p): p is NonNullable<typeof p> => Boolean(p)),
-            }),
-            entitlementState: "ACTIVE",
-          };
+          return buildSellerAllowed(user.id, cspSource, commercialLane);
         }
 
         let activeSellerCount = commercialLane.activeSellerCount;

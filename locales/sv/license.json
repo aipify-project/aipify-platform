@@ -13,7 +13,11 @@
     "statusPaused": "Pausad",
     "statusUnknown": "Okänd",
     "notConfigured": "Inte konfigurerad",
-    "notAssigned": "Inte tilldelad"
+    "notAssigned": "Inte tilldelad",
+    "sellerProgram": "Försäljningspartner",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Certifierad säljpartner",
+    "sellerStatusActive": "Aktiv"
   },
   "center": {
     "title": "Förtroende- och licenscenter",

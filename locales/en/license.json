@@ -13,7 +13,11 @@
     "statusPaused": "Paused",
     "statusUnknown": "Unknown",
     "notConfigured": "Not configured",
-    "notAssigned": "Not assigned"
+    "notAssigned": "Not assigned",
+    "sellerProgram": "Sales Partner",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Certified Sales Partner",
+    "sellerStatusActive": "Active"
   },
   "center": {
     "title": "Trust & License Center",

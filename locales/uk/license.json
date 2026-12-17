@@ -13,7 +13,11 @@
     "statusPaused": "Призупинено",
     "statusUnknown": "Невідомо",
     "notConfigured": "Не налаштовано",
-    "notAssigned": "Не призначено"
+    "notAssigned": "Не призначено",
+    "sellerProgram": "Партнер з продажів",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Сертифікований партнер з продажів",
+    "sellerStatusActive": "Активний"
   },
   "center": {
     "title": "Центр довіри та ліцензій",
