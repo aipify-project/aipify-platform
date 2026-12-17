@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { FileText, Sparkles } from "lucide-react";
+import { FileText, Languages, Sparkles } from "lucide-react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AipifyRichTextEditor } from "@/components/shared/rich-text/AipifyRichTextEditor";
@@ -12,7 +12,11 @@ import {
   SettingsSectionCard,
 } from "@/components/app/sales-partner-commercial/settings/SalesPartnerSettingsChrome";
 import { SellerCommissionTermsDocumentCard } from "@/components/app/sales-partner-commercial/SellerCommissionTermsDocumentCard";
-import { listCustomerActiveGlobalLocales } from "@/lib/global-language-center/locale-registry";
+import {
+  ContentLanguageCombobox,
+  type ContentLanguageOption,
+} from "@/components/app/sales-partner-commercial/ContentLanguageCombobox";
+import { useOptionalCompanionExperience } from "@/components/app/companion-experience";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import {
   buildSellerCommissionTermsStarterHtml,
@@ -23,49 +27,102 @@ import {
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   type SellerCommissionTermsDocument,
   type SellerCommissionTermsReadiness,
-} from "@/lib/sales-partner-commercial-product/seller-commission-terms";
-import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
+} from "@/lib/sales-partner-commercial-product/seller-commission-terms-ui";
+import { sellerCommissionTermsBodyIsEmpty } from "@/lib/sales-partner-commercial-product/seller-commission-terms-sanitize";
+
+type ContentLocaleRow = ContentLanguageOption & {
+  bcp47?: string;
+  source?: string;
+};
+
+type TranslationGate = {
+  paidCallsAllowed: boolean;
+  requiresOwnerYesForProvider: boolean;
+  neverAutoPublish: boolean;
+};
 
 type Props = { labels: SalesPartnerCommercialLabels; locale?: string };
 
 /**
  * Company-owned seller & commission terms administration.
- * Replaces the general numeric commission settings surface.
- * Product rates remain under Sales → Products & commission.
+ * Feature owner: CUSTOMER APP. Mounted from SettingsHub ?tab=commission.
  */
 export function SalesPartnerSellerCommissionTermsAdminPanel({
   labels,
   locale = "en",
 }: Props) {
+  const companion = useOptionalCompanionExperience();
+  const [selectedLanguage, setSelectedLanguage] = useState(() => locale.toLowerCase());
   const [document, setDocument] = useState<SellerCommissionTermsDocument>(
+    emptySellerCommissionTermsDocument(locale),
+  );
+  const [baseline, setBaseline] = useState<SellerCommissionTermsDocument>(
     emptySellerCommissionTermsDocument(locale),
   );
   const [published, setPublished] = useState<SellerCommissionTermsDocument | null>(null);
   const [readiness, setReadiness] = useState<SellerCommissionTermsReadiness | null>(null);
+  const [contentLocales, setContentLocales] = useState<ContentLocaleRow[]>([]);
+  const [contentLocalesSource, setContentLocalesSource] = useState<string>("bootstrap");
+  const [translationGate, setTranslationGate] = useState<TranslationGate>({
+    paidCallsAllowed: false,
+    requiresOwnerYesForProvider: true,
+    neverAutoPublish: true,
+  });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [translateOpen, setTranslateOpen] = useState(false);
+  const [translateTargets, setTranslateTargets] = useState<string[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const [writesActivated, setWritesActivated] = useState(
     SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   );
+  const loadSeq = useRef(0);
 
-  const languageOptions = useMemo(
-    () =>
-      listCustomerActiveGlobalLocales().map((row) => ({
-        id: row.id,
-        label: row.nativeName || row.displayName || row.id,
-      })),
-    [],
-  );
+  const dirty = useMemo(() => {
+    return (
+      document.title !== baseline.title ||
+      document.bodyHtml !== baseline.bodyHtml ||
+      document.language !== baseline.language
+    );
+  }, [document, baseline]);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
+  const languageOptions: ContentLanguageOption[] = useMemo(() => {
+    const rows =
+      contentLocales.length > 0
+        ? contentLocales
+        : [{ id: selectedLanguage || "en", label: selectedLanguage || "en" }];
+    return rows.map((row) => ({
+      id: row.id,
+      label: row.label,
+      flagSrc: row.flagSrc,
+      flagEmoji: row.flagEmoji,
+      statusHint:
+        published?.language === row.id
+          ? labels.sellerCommissionTermsStatusPublished
+          : document.language === row.id && !sellerCommissionTermsBodyIsEmpty(document.bodyHtml)
+            ? labels.sellerCommissionTermsStatusDraft
+            : null,
+    }));
+  }, [
+    contentLocales,
+    selectedLanguage,
+    published?.language,
+    document.language,
+    document.bodyHtml,
+    labels.sellerCommissionTermsStatusPublished,
+    labels.sellerCommissionTermsStatusDraft,
+  ]);
+
+  const loadLanguage = useCallback(
+    async (language: string, opts?: { preserveNotice?: boolean }) => {
+      const seq = ++loadSeq.current;
+      setLoading(true);
+      if (!opts?.preserveNotice) setNotice(null);
       try {
         const res = await fetch(
-          `/api/app/sales-partner/seller-commission-terms?language=${encodeURIComponent(locale)}`,
+          `/api/app/sales-partner/seller-commission-terms?language=${encodeURIComponent(language)}`,
           { credentials: "same-origin", cache: "no-store" },
         );
         const data = (await res.json().catch(() => null)) as {
@@ -73,34 +130,72 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           published?: unknown;
           readiness?: SellerCommissionTermsReadiness;
           writesActivated?: boolean;
+          contentLocales?: ContentLocaleRow[];
+          contentLocalesSource?: string;
+          translation?: TranslationGate;
         } | null;
-        if (cancelled) return;
+        if (seq !== loadSeq.current) return;
         if (typeof data?.writesActivated === "boolean") {
           setWritesActivated(data.writesActivated);
         }
-        const draft = parseSellerCommissionTermsDocument(data?.draft);
+        if (Array.isArray(data?.contentLocales) && data.contentLocales.length > 0) {
+          setContentLocales(data.contentLocales);
+        }
+        if (typeof data?.contentLocalesSource === "string") {
+          setContentLocalesSource(data.contentLocalesSource);
+        }
+        if (data?.translation) {
+          setTranslationGate({
+            paidCallsAllowed: data.translation.paidCallsAllowed === true,
+            requiresOwnerYesForProvider:
+              data.translation.requiresOwnerYesForProvider !== false,
+            neverAutoPublish: data.translation.neverAutoPublish !== false,
+          });
+        }
+        const draft =
+          parseSellerCommissionTermsDocument(data?.draft) ??
+          emptySellerCommissionTermsDocument(language);
         const pub = parseSellerCommissionTermsDocument(data?.published);
-        if (draft) setDocument(draft);
-        else setDocument(emptySellerCommissionTermsDocument(locale));
+        setDocument(draft);
+        setBaseline(draft);
         setPublished(pub);
+        setSelectedLanguage(language);
         setReadiness(
           data?.readiness ??
             evaluateSellerCommissionTermsReadiness(pub, { coreAvailable: true }),
         );
       } catch {
-        if (!cancelled) setNotice(labels.retry);
+        if (seq === loadSeq.current) setNotice(labels.retry);
       } finally {
-        if (!cancelled) setLoading(false);
+        if (seq === loadSeq.current) setLoading(false);
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [labels.retry, locale]);
+    },
+    [labels.retry],
+  );
+
+  useEffect(() => {
+    void loadLanguage(locale.toLowerCase());
+  }, [loadLanguage, locale]);
+
+  function requestLanguageChange(nextLanguage: string) {
+    const normalized = nextLanguage.trim().toLowerCase();
+    if (!normalized || normalized === selectedLanguage) return;
+    if (dirty) {
+      const proceed = window.confirm(labels.sellerCommissionTermsUnsavedSwitchConfirm);
+      if (!proceed) return;
+    }
+    void loadLanguage(normalized);
+  }
 
   function applyStarterTemplate() {
+    const hasBody = !sellerCommissionTermsBodyIsEmpty(document.bodyHtml);
+    if (hasBody) {
+      const proceed = window.confirm(labels.sellerCommissionTermsStarterOverwriteConfirm);
+      if (!proceed) return;
+    }
     setDocument((prev) => ({
       ...prev,
+      language: selectedLanguage,
       title: prev.title.trim() || labels.sellerCommissionTermsDefaultTitle,
       bodyHtml: buildSellerCommissionTermsStarterHtml({
         sellerRelationship: labels.sellerCommissionTermsSectionSellerRelationship,
@@ -116,18 +211,51 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
     setNotice(labels.sellerCommissionTermsStarterApplied);
   }
 
+  function openKompisHelp() {
+    const prompt = labels.sellerCommissionTermsKompisPrompt;
+    if (companion?.openDrawerWithQuery) {
+      companion.openDrawerWithQuery(prompt);
+      setNotice(labels.sellerCommissionTermsKompisOpened);
+      return;
+    }
+    setNotice(labels.sellerCommissionTermsKompisUnavailable);
+  }
+
+  function toggleTranslateTarget(id: string) {
+    setTranslateTargets((prev) =>
+      prev.includes(id) ? prev.filter((row) => row !== id) : [...prev, id],
+    );
+  }
+
+  function onTranslatePrepare() {
+    if (translateTargets.length === 0) {
+      setNotice(labels.sellerCommissionTermsTranslateSelectTargets);
+      return;
+    }
+    if (!translationGate.paidCallsAllowed) {
+      setNotice(labels.sellerCommissionTermsTranslateGated);
+      return;
+    }
+    setNotice(labels.sellerCommissionTermsTranslateGated);
+  }
+
   async function onSaveDraft() {
     const normalized = normalizeSellerCommissionTermsDraft({
       title: document.title,
       bodyHtml: document.bodyHtml,
-      language: document.language,
+      language: selectedLanguage,
     });
     if (!normalized.ok) {
       setNotice(labels.sellerCommissionTermsInvalid);
       return;
     }
+    if (!writesActivated) {
+      setNotice(labels.sellerCommissionTermsSaveBlocked);
+      return;
+    }
     setSaving(true);
     setNotice(null);
+    const previous = document;
     try {
       const res = await fetch("/api/app/sales-partner/seller-commission-terms", {
         method: "PATCH",
@@ -151,11 +279,25 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
       }
       if (data?.persisted === true) {
         const draft = parseSellerCommissionTermsDocument(data.draft);
-        if (draft) setDocument(draft);
+        if (draft) {
+          setDocument(draft);
+          setBaseline(draft);
+        } else {
+          setBaseline({
+            ...previous,
+            title: normalized.title,
+            bodyHtml: normalized.bodyHtml,
+            language: normalized.language,
+          });
+        }
         setNotice(labels.sellerCommissionTermsDraftSaved);
       } else {
+        setDocument(previous);
         setNotice(labels.sellerCommissionTermsSaveBlocked);
       }
+    } catch {
+      setDocument(previous);
+      setNotice(labels.retry);
     } finally {
       setSaving(false);
     }
@@ -165,14 +307,26 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
     const normalized = normalizeSellerCommissionTermsDraft({
       title: document.title,
       bodyHtml: document.bodyHtml,
-      language: document.language,
+      language: selectedLanguage,
     });
     if (!normalized.ok) {
       setNotice(labels.sellerCommissionTermsInvalid);
       return;
     }
+    if (!writesActivated) {
+      setNotice(labels.sellerCommissionTermsPublishBlocked);
+      return;
+    }
+    const confirmed = window.confirm(
+      labels.sellerCommissionTermsPublishConfirm.replace(
+        "{language}",
+        languageOptions.find((row) => row.id === selectedLanguage)?.label ?? selectedLanguage,
+      ),
+    );
+    if (!confirmed) return;
     setPublishing(true);
     setNotice(null);
+    const previous = document;
     try {
       const res = await fetch("/api/app/sales-partner/seller-commission-terms", {
         method: "PATCH",
@@ -200,7 +354,10 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
       if (data?.persisted === true) {
         const draft = parseSellerCommissionTermsDocument(data.draft);
         const pub = parseSellerCommissionTermsDocument(data.published);
-        if (draft) setDocument(draft);
+        if (draft) {
+          setDocument(draft);
+          setBaseline(draft);
+        }
         setPublished(pub);
         setReadiness(
           data.readiness ??
@@ -208,14 +365,18 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
         );
         setNotice(labels.sellerCommissionTermsPublished);
       } else {
+        setDocument(previous);
         setNotice(labels.sellerCommissionTermsPublishBlocked);
       }
+    } catch {
+      setDocument(previous);
+      setNotice(labels.retry);
     } finally {
       setPublishing(false);
     }
   }
 
-  if (loading) {
+  if (loading && !document.bodyHtml && !document.title) {
     return (
       <div className="flex min-h-[160px] items-center justify-center">
         <AipifyLoader centered />
@@ -223,51 +384,78 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
     );
   }
 
+  const draftPresent = !sellerCommissionTermsBodyIsEmpty(document.bodyHtml) || document.title.trim().length > 0;
   const statusKind =
     published?.status === "published"
       ? ("completed" as const)
-      : document.bodyHtml.trim()
+      : draftPresent
         ? ("waiting" as const)
         : ("needs_attention" as const);
   const statusLabel =
     published?.status === "published"
       ? labels.sellerCommissionTermsStatusPublished
-      : document.bodyHtml.trim()
+      : draftPresent
         ? labels.sellerCommissionTermsStatusDraft
         : labels.sellerCommissionTermsStatusMissing;
 
   const previewDoc: SellerCommissionTermsDocument = {
     ...document,
-    status: "published",
-    version: document.version ?? 1,
+    status: "draft",
+    language: selectedLanguage,
+    version: document.version,
     companyDisplayName: document.companyDisplayName ?? labels.sellerCommissionTermsCompanyFallback,
-    effectiveAt: document.effectiveAt ?? new Date().toISOString(),
+    effectiveAt: null,
   };
+
+  const missingTranslateTargets = languageOptions
+    .filter((row) => row.id !== selectedLanguage)
+    .filter((row) => row.id !== published?.language);
 
   return (
     <div className="space-y-6">
-      <SettingsSectionCard
-        title={labels.sellerCommissionTermsTitle}
-        description={labels.sellerCommissionTermsSubtitle}
-        icon={FileText}
-      >
-        <div className="mb-4 flex flex-wrap items-center gap-3">
+      <SettingsSectionCard>
+        <div
+          className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[color:var(--aipify-border)] bg-[#FBF8FF] px-3 py-2.5 text-sm"
+          role="status"
+        >
           <AipifyStatusBadge kind={statusKind} label={statusLabel} />
+          {dirty ? (
+            <span className="text-[color:var(--aipify-text-secondary)]">
+              {labels.sellerCommissionTermsUnsavedChanges}
+            </span>
+          ) : null}
+          <span className="text-[color:var(--aipify-text-secondary)]">
+            {labels.sellerCommissionTermsLanguage}:{" "}
+            <span className="font-medium text-[color:var(--aipify-text-primary)]">
+              {languageOptions.find((row) => row.id === selectedLanguage)?.label ?? selectedLanguage}
+            </span>
+          </span>
+          {published?.version != null ? (
+            <span className="text-[color:var(--aipify-text-secondary)]">
+              {labels.sellerCommissionTermsVersionLabel.replace(
+                "{version}",
+                String(published.version),
+              )}
+              {published.effectiveAt
+                ? ` · ${labels.sellerCommissionTermsEffectiveLabel.replace("{date}", published.effectiveAt)}`
+                : ""}
+            </span>
+          ) : null}
           {readiness?.blocksRecruitment ? (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            <span className="text-[color:var(--aipify-text-secondary)]">
               {labels.sellerCommissionTermsRecruitmentBlocked}
-            </p>
+            </span>
           ) : (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            <span className="text-[color:var(--aipify-text-secondary)]">
               {labels.sellerCommissionTermsRecruitmentReady}
-            </p>
+            </span>
           )}
         </div>
 
         {!writesActivated ? (
           <SettingsGatedCallout
-            title={labels.settingsBadgeRequiresActivation}
-            body={labels.sellerCommissionTermsSaveBlocked}
+            title={labels.sellerCommissionTermsActivationTitle}
+            body={labels.sellerCommissionTermsActivationBody}
             statusLabel={labels.settingsBadgeNotActivated}
           />
         ) : null}
@@ -290,25 +478,25 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
               onChange={(e) => setDocument((prev) => ({ ...prev, title: e.target.value }))}
               className="mt-1 w-full min-h-11 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-2.5 text-sm"
               maxLength={200}
+              disabled={loading}
             />
           </label>
 
-          <label className="block space-y-1">
-            <span className="text-sm font-medium">{labels.sellerCommissionTermsLanguage}</span>
-            <select
-              value={document.language}
-              onChange={(e) =>
-                setDocument((prev) => ({ ...prev, language: e.target.value.toLowerCase() }))
-              }
-              className="mt-1 w-full min-h-11 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-2.5 text-sm"
-            >
-              {languageOptions.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <ContentLanguageCombobox
+            value={selectedLanguage}
+            options={languageOptions}
+            onChange={requestLanguageChange}
+            label={labels.sellerCommissionTermsLanguage}
+            searchLabel={labels.sellerCommissionTermsLanguageSearch}
+            noMatchLabel={labels.sellerCommissionTermsLanguageNoMatch}
+            listLabel={labels.sellerCommissionTermsLanguageList}
+            disabled={loading || saving || publishing}
+          />
+          {contentLocalesSource === "bootstrap" ? (
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {labels.sellerCommissionTermsLocaleFallbackNote}
+            </p>
+          ) : null}
 
           <div className="flex flex-wrap gap-2">
             <button
@@ -318,13 +506,22 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
             >
               {labels.sellerCommissionTermsUseStarter}
             </button>
-            <a
-              href={FOUNDATION_NAV_BINDINGS.kompisOperatorPreserved}
+            <button
+              type="button"
+              onClick={openKompisHelp}
               className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium text-[#7C3AED]"
             >
               <Sparkles className="h-4 w-4" aria-hidden />
               {labels.sellerCommissionTermsKompisHelp}
-            </a>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTranslateOpen((v) => !v)}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium"
+            >
+              <Languages className="h-4 w-4" aria-hidden />
+              {labels.sellerCommissionTermsTranslateWithKompis}
+            </button>
             <button
               type="button"
               onClick={() => setPreviewOpen((v) => !v)}
@@ -335,6 +532,50 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
                 : labels.sellerCommissionTermsShowPreview}
             </button>
           </div>
+
+          {translateOpen ? (
+            <div className="space-y-3 rounded-xl border border-[color:var(--aipify-border)] bg-white p-4">
+              <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                {labels.sellerCommissionTermsTranslateTitle}
+              </p>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.sellerCommissionTermsTranslateBody}
+              </p>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {missingTranslateTargets.map((row) => (
+                  <li key={row.id}>
+                    <label className="flex min-h-10 items-center gap-2 rounded-lg border border-[color:var(--aipify-border)] px-3 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={translateTargets.includes(row.id)}
+                        onChange={() => toggleTranslateTarget(row.id)}
+                      />
+                      <span>{row.label}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                {labels.sellerCommissionTermsTranslateCount.replace(
+                  "{count}",
+                  String(translateTargets.length),
+                )}
+              </p>
+              {!translationGate.paidCallsAllowed ? (
+                <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+                  {labels.sellerCommissionTermsTranslateGated}
+                </p>
+              ) : null}
+              <button
+                type="button"
+                onClick={onTranslatePrepare}
+                className="inline-flex min-h-10 items-center rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 text-sm font-semibold text-white disabled:opacity-50"
+                disabled={translateTargets.length === 0}
+              >
+                {labels.sellerCommissionTermsTranslatePrepare}
+              </button>
+            </div>
+          ) : null}
 
           <AipifyRichTextEditor
             valueHtml={document.bodyHtml}
@@ -360,7 +601,12 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
 
         {previewOpen ? (
           <div className="mt-6 space-y-2">
-            <h3 className="text-sm font-semibold">{labels.sellerCommissionTermsPreviewTitle}</h3>
+            <h3 className="text-sm font-semibold">
+              {labels.sellerCommissionTermsDraftPreviewTitle}
+            </h3>
+            <p className="text-xs text-[color:var(--aipify-text-secondary)]">
+              {labels.sellerCommissionTermsDraftPreviewNote}
+            </p>
             <SellerCommissionTermsDocumentCard
               document={previewDoc}
               labels={{
@@ -375,26 +621,31 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
         ) : null}
 
         {notice ? (
-          <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{notice}</p>
+          <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+            {notice}
+          </p>
         ) : null}
 
         <SettingsActionFooter note={notice ?? undefined}>
           <button
             type="button"
-            disabled={saving || publishing}
+            disabled={saving || publishing || loading || !writesActivated}
             onClick={() => void onSaveDraft()}
             className="inline-flex min-h-9 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)] disabled:opacity-50"
+            title={!writesActivated ? labels.sellerCommissionTermsSaveBlocked : undefined}
           >
-            {labels.sellerCommissionTermsSaveDraft}
+            {saving ? labels.sellerCommissionTermsSaving : labels.sellerCommissionTermsSaveDraft}
           </button>
           <button
             type="button"
-            disabled={saving || publishing || !writesActivated}
+            disabled={saving || publishing || loading || !writesActivated}
             onClick={() => void onPublish()}
             className="inline-flex min-h-9 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50"
             title={!writesActivated ? labels.sellerCommissionTermsPublishBlocked : undefined}
           >
-            {labels.sellerCommissionTermsPublish}
+            {publishing
+              ? labels.sellerCommissionTermsPublishing
+              : labels.sellerCommissionTermsPublish}
           </button>
         </SettingsActionFooter>
       </SettingsSectionCard>

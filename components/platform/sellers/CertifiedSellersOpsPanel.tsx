@@ -646,6 +646,7 @@ export function CertifiedSellersOpsPanel({
 
         {phase === "ready" && endpoint && section !== "materials" && section !== "messages" ? (
           <>
+            {section !== "commissionRates" ? (
             <label className="block max-w-md text-sm">
               <span className="sr-only">{l.searchPlaceholder}</span>
               <input
@@ -655,10 +656,11 @@ export function CertifiedSellersOpsPanel({
                 className="w-full rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2"
               />
             </label>
-            {filtered.length === 0 ? (
+            ) : null}
+            {filtered.length === 0 && section !== "commissionRates" ? (
               <Empty title={l.emptyTitle} body={l.emptyBody} />
             ) : (
-              <div className="overflow-x-auto rounded-2xl border border-[color:var(--aipify-border)] bg-white">
+              <div className={`rounded-2xl border border-[color:var(--aipify-border)] bg-white ${section === "commissionRates" ? "p-4 sm:p-6" : "overflow-x-auto"}`}>
                 {section === "attribution" ? (
                   <Table
                     caption={title}

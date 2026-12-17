@@ -2,12 +2,14 @@
 
 /**
  * Read-only Provisjonspriser presentation — one section per product.
- * Columns: Variant · Customer price ex VAT · Commission. Historical rates collapsible.
- * Never invents prices or applies legacy product rates as variant commission.
+ * Columns: Variant · Billing · Customer price ex VAT · Commission.
+ * Historical rates collapsible. Never invents prices or applies legacy product rates.
  */
 
 import Link from "next/link";
+import Image from "next/image";
 import { useMemo, useState } from "react";
+import { Pencil } from "lucide-react";
 import type { CommissionProductSection } from "@/lib/product-catalog/commission-rates-presentation";
 
 export type CommissionRatesPresentationLabels = {
@@ -37,6 +39,7 @@ export type CommissionRatesPresentationLabels = {
   statTotal?: string;
   statConfigured?: string;
   statNeedsSetup?: string;
+  openProduct?: string;
 };
 
 function intervalLabel(
@@ -108,25 +111,23 @@ export function CommissionRatesPresentationPanel({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sections.filter((section) => {
-      const configured = section.currentRows.length > 0;
-      if (statusFilter === "configured" && !configured) return false;
-      if (statusFilter === "needs_setup" && configured) return false;
+      const configured = section.currentRows.some((row) => row.status !== undefined && (
+        row.status === "fixed" || row.status === "percent" || row.status === "explicit_zero"
+      )) && section.currentRows.length > 0;
+      const needsSetup = !configured;
+      if (statusFilter === "configured" && needsSetup) return false;
+      if (statusFilter === "needs_setup" && !needsSetup) return false;
       if (!q) return true;
       return (
         section.productTitle.toLowerCase().includes(q) ||
-        section.productKey.toLowerCase().includes(q) ||
-        section.currentRows.some(
-          (row) =>
-            row.variantKey.toLowerCase().includes(q) ||
-            row.variantLabel.toLowerCase().includes(q),
-        )
+        section.currentRows.some((row) => row.variantLabel.toLowerCase().includes(q))
       );
     });
   }, [sections, query, statusFilter]);
 
   if (sections.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[color:var(--aipify-border)] bg-white p-5">
+      <div className="rounded-2xl border border-dashed border-[color:var(--aipify-border)] bg-white p-5 sm:p-6">
         <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{labels.emptyTitle}</p>
         <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">{labels.emptyBody}</p>
       </div>
@@ -137,7 +138,7 @@ export function CommissionRatesPresentationPanel({
     <div className="space-y-5">
       {stats ? (
         <div className="grid gap-3 sm:grid-cols-3">
-          <StatCard label={labels.statTotal ?? "Total products"} value={stats.totalProducts} />
+          <StatCard label={labels.statTotal ?? "Products"} value={stats.totalProducts} />
           <StatCard
             label={labels.statConfigured ?? "Configured"}
             value={stats.configuredProducts}
@@ -148,7 +149,7 @@ export function CommissionRatesPresentationPanel({
           />
         </div>
       ) : null}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4 sm:flex-row sm:items-center sm:p-5">
         <input
           type="search"
           value={query}
@@ -167,18 +168,17 @@ export function CommissionRatesPresentationPanel({
           <option value="configured">{labels.filterConfigured ?? "Configured"}</option>
           <option value="needs_setup">{labels.filterNeedsSetup ?? "Needs setup"}</option>
         </select>
+        <p className="text-xs text-[color:var(--aipify-text-secondary)] sm:ml-auto">{labels.exVatNote}</p>
       </div>
-      <p className="text-xs text-[color:var(--aipify-text-secondary)]">{labels.exVatNote}</p>
       {filtered.map((section) => (
         <article
           key={section.productKey}
-          className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4 shadow-sm"
-          data-product-key={section.productKey}
+          className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4 shadow-sm sm:p-5"
         >
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
-              className="min-w-0 flex-1 text-left"
+              className="flex min-w-0 flex-1 items-center gap-3 text-left"
               onClick={() =>
                 setExpanded((prev) => ({
                   ...prev,
@@ -186,26 +186,43 @@ export function CommissionRatesPresentationPanel({
                 }))
               }
             >
-              <h3 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">
-                {section.productTitle}
-              </h3>
-              <p className="font-mono text-xs text-[color:var(--aipify-text-muted)]">{section.productKey}</p>
+              {section.logoSrc ? (
+                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[color:var(--aipify-border)] bg-[#F7F6F3]">
+                  <Image
+                    src={section.logoSrc}
+                    alt=""
+                    fill
+                    className="object-contain p-1"
+                    sizes="40px"
+                  />
+                </span>
+              ) : null}
+              <span className="min-w-0">
+                <Link
+                  href={section.editHref}
+                  onClick={(event) => event.stopPropagation()}
+                  className="text-base font-semibold text-[color:var(--aipify-companion-purple)] underline-offset-2 hover:underline"
+                >
+                  {section.productTitle}
+                </Link>
+              </span>
             </button>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               {onEditCommission ? (
                 <button
                   type="button"
                   onClick={() => onEditCommission(section.productKey)}
-                  className="text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
                 >
+                  <Pencil className="h-4 w-4" aria-hidden />
                   {labels.editCommission ?? labels.editProduct}
                 </button>
               ) : (
                 <Link
                   href={section.editHref}
-                  className="text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+                  className="inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
                 >
-                  {labels.editProduct}
+                  {labels.openProduct ?? labels.editProduct}
                 </Link>
               )}
             </div>
@@ -214,29 +231,34 @@ export function CommissionRatesPresentationPanel({
           {(expanded[section.productKey] ?? true) ? (
             <>
               <div className="overflow-x-auto">
-                <table className="min-w-full text-left text-sm">
+                <table className="min-w-full table-fixed text-left text-sm">
                   <caption className="sr-only">{section.productTitle}</caption>
-                  <thead className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+                  <colgroup>
+                    <col className="w-[28%]" />
+                    <col className="w-[18%]" />
+                    <col className="w-[24%]" />
+                    <col className="w-[30%]" />
+                  </colgroup>
+                  <thead className="text-xs font-semibold text-[color:var(--aipify-text-muted)]">
                     <tr>
-                      <th className="px-3 py-2 font-semibold">{labels.colVariant}</th>
-                      <th className="px-3 py-2 font-semibold">{labels.colInterval}</th>
-                      <th className="px-3 py-2 font-semibold">{labels.colCustomerPrice}</th>
-                      <th className="px-3 py-2 font-semibold">{labels.colCommission}</th>
+                      <th className="px-3 py-2">{labels.colVariant}</th>
+                      <th className="px-3 py-2">{labels.colInterval}</th>
+                      <th className="px-3 py-2 text-right tabular-nums">{labels.colCustomerPrice}</th>
+                      <th className="px-3 py-2 text-right tabular-nums">{labels.colCommission}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {section.currentRows.map((row) => (
                       <tr key={row.id} className="border-t border-[color:var(--aipify-border)]">
-                        <td className="px-3 py-2">
+                        <td className="px-3 py-2.5">
                           <p className="font-medium text-[color:var(--aipify-text-primary)]">
                             {row.variantLabel}
                           </p>
-                          <p className="font-mono text-xs text-[color:var(--aipify-text-muted)]">
-                            {row.variantKey}
-                          </p>
                         </td>
-                        <td className="px-3 py-2">{intervalLabel(row.billingInterval, labels)}</td>
-                        <td className="px-3 py-2">
+                        <td className="px-3 py-2.5 text-[color:var(--aipify-text-secondary)]">
+                          {intervalLabel(row.billingInterval, labels)}
+                        </td>
+                        <td className="px-3 py-2.5 text-right tabular-nums text-[color:var(--aipify-text-primary)]">
                           {row.customerPriceKnown && row.customerPriceMajor != null
                             ? formatMoney(
                                 row.customerPriceMajor,
@@ -245,7 +267,9 @@ export function CommissionRatesPresentationPanel({
                               )
                             : labels.notConfigured}
                         </td>
-                        <td className="px-3 py-2">{commissionCell(row, labels, locale)}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums text-[color:var(--aipify-text-primary)]">
+                          {commissionCell(row, labels, locale)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -253,14 +277,14 @@ export function CommissionRatesPresentationPanel({
               </div>
 
               {section.historicalRows.length > 0 ? (
-                <details className="mt-3 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fafafa)] p-3">
+                <details className="mt-3 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fafafa)] p-3 sm:p-4">
                   <summary className="cursor-pointer text-sm font-semibold text-[color:var(--aipify-text-primary)]">
                     {labels.historicalTitle} ({section.historicalRows.length})
                   </summary>
                   <ul className="mt-2 space-y-2 text-sm text-[color:var(--aipify-text-secondary)]">
                     {section.historicalRows.map((row) => (
-                      <li key={row.id} className="font-mono text-xs">
-                        {row.variantKey} · {row.billingInterval} ·{" "}
+                      <li key={row.id}>
+                        {row.variantLabel} · {intervalLabel(row.billingInterval, labels)} ·{" "}
                         {commissionCell(row, labels, locale)}
                         {row.effectiveFrom ? ` · ${row.effectiveFrom}` : ""}
                       </li>
@@ -278,11 +302,13 @@ export function CommissionRatesPresentationPanel({
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+    <div className="rounded-2xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 shadow-sm sm:px-5">
+      <p className="text-xs font-semibold tracking-wide text-[color:var(--aipify-text-muted)]">
         {label}
       </p>
-      <p className="mt-1 text-2xl font-semibold text-[color:var(--aipify-text-primary)]">{value}</p>
+      <p className="mt-1 text-2xl font-semibold tabular-nums text-[color:var(--aipify-text-primary)]">
+        {value}
+      </p>
     </div>
   );
 }

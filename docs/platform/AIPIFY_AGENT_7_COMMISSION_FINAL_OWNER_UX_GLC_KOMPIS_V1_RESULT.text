@@ -1,0 +1,164 @@
+AIPIFY — AGENT 7 — COMMISSION FINAL OWNER UX, GLC & KOMPIS V1 — RESULT
+17.12.2026 | Owner: Svein | Aipify Group AS
+Feature owner: CUSTOMER APP (terms UX) + PLATFORM ADMIN (rates overview polish)
+Agent 7 owns UI integration and customer journey only.
+
+================================================================================
+1. BASELINE / BRANCH / COMMIT
+================================================================================
+Main baseline at branch start: bb4b4b60e (origin/main tip; includes Agent 2 login repair #1084)
+Working branch: agent7/commission-final-owner-ux-glc-kompis-v1
+PR #1079: left alone (CONFLICTING / redundant parallel lineage) — no re-merge
+Active mount verified on main:
+  SalesPartnerSettingsHubPanel → SalesPartnerSellerCommissionTermsAdminPanel
+  (not the older SalesPartnerCommissionTermsPanel alone)
+
+Commit / Vercel: see section 7 after push.
+
+================================================================================
+2. CHANGED PATHS (ORDINARY CODE)
+================================================================================
+APP terms / settings
+- components/app/sales-partner-commercial/SalesPartnerSettingsHubPanel.tsx
+  Contextual page header per active tab (commission → Selger- og provisjonsvilkår / Seller and Commission Terms)
+- components/app/sales-partner-commercial/SalesPartnerSellerCommissionTermsAdminPanel.tsx
+  Compact status strip; honest activation banner; independent document-language load;
+  unsaved language-switch guard; starter overwrite confirm; draft preview without fake
+  published status/date; in-place Kompis via openDrawerWithQuery (no /app/kompis nav);
+  Translate-with-Kompis UI prepared and honestly gated
+- components/app/sales-partner-commercial/ContentLanguageCombobox.tsx (new)
+  Accessible popover combobox — white/lilac, search, flag/globe, selected indicator
+- components/app/sales-partner-commercial/settings/SalesPartnerSettingsChrome.tsx
+  Optional section title (avoids duplicate H1 with hub header)
+- components/app/sales-partner-commercial/SellerCommissionTermsViewerPanel.tsx
+  Client-safe UI import (no node:crypto in client graph)
+- app/api/app/sales-partner/seller-commission-terms/route.ts
+  Returns contentLocales from listCustomerActiveGlobalLocales({ metadataLocales: listDraftLocales() })
+  + translation gate policy snapshot
+- lib/sales-partner-commercial-product/seller-commission-terms-ui.ts (new)
+  Client-safe helpers for APP panels
+- lib/sales-partner-commercial-product/labels.ts
+- locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json
+
+Platform commission rates overview
+- components/platform/sellers/CommissionRatesPresentationPanel.tsx
+  Padding; one search/filter row; product image + product link; Edit commission button+icon;
+  aligned columns; tabular numeric right-align; removed raw product/variant keys from ordinary UI
+- components/platform/sellers/CertifiedSellersOpsPanel.tsx
+  Removed duplicate outer search on commissionRates; always render rates surface when ready
+- components/platform/sellers/SellersAdminNav.tsx
+  Lucide icons next to localized tab labels; compact wrap/scroll
+- lib/product-catalog/commission-rates-presentation.ts
+  Canonical registry order; logoSrc; month/year adjacency sort
+- locales/{en,no,sv,da,pl,uk,es}/platform.json (Edit commission + human stat labels)
+
+No Production SQL, no Stripe, no activation flag flip, no Agent 1 Core rewrite.
+
+================================================================================
+3. APP TERMS — UX / GLC / KOMPIS
+================================================================================
+Heading
+- Hub header follows active tab. Commission NO: "Selger- og provisjonsvilkår"
+  EN: "Seller and Commission Terms" with owner-requested subtext.
+- Panel no longer repeats the same H1/description card title.
+
+Language
+- GET returns live GLC customer-active locales via listCustomerActiveGlobalLocales + draft-store metadata.
+- contentLocalesSource = glc_metadata_plus_bootstrap | bootstrap (honest fallback note when metadata empty).
+- ContentLanguageCombobox replaces native Safari select.
+- Document language is independent of APP UI locale; fetch uses selected language with load-seq stale protection.
+- Unsaved switch confirm; failed load keeps prior document; empty NEW locale draft when Core has none.
+- Starter template uses selected document language labels; overwrite requires confirm.
+
+Draft / publish honesty
+- Preview labelled draft; status=draft; effectiveAt null (no fake publication date).
+- Activation banner plain language; save/publish disabled when writesActivated=false.
+- Progress labels while saving/publishing; preserve local edits on failed persist.
+- Publish confirm names selected language and reacceptance implication.
+
+Kompis in place
+- "Få hjelp av Kompis" / Buddy help is a button calling useOptionalCompanionExperience().openDrawerWithQuery
+  with contextual terms prompt — stays on /app/sales-partner/settings?tab=commission.
+- No navigation to /app/kompis. Closing Companion returns to same editor state.
+- If Companion provider absent: honest unavailable notice (no redirect shortcut).
+
+Translate with Kompis
+- UI: select target languages, count, prepare action.
+- TRANSLATION_ADAPTER_POLICY.paidCallsAllowed === false → gated message; no paid call; no auto-publish.
+- Narrow A2 handoff if durable paid translation job + cost YES needed later.
+- No new provider, queue, or client secrets.
+
+Evidence class
+- CODE: implemented and typechecked; local Production Turbopack build PASS (~165s).
+- STAGING_RUNTIME / OWNER_UI_E2E: VISUAL_QA_BLOCKED without authenticated owner session in this agent turn.
+- GLC physical Staging table: when draft-store metadata empty, UI reports bootstrap fallback honestly.
+- Synthetic metadata locale: covered by existing GLC registry contract (listCustomerActiveGlobalLocales with metadataLocales); runtime appearance after refresh when Platform GLC upserts draft published+customerActive.
+
+================================================================================
+4. PLATFORM COMMISSION RATES
+================================================================================
+- Existing right-side Edit commission modal preserved (ProductCommissionAdminModal via onEditCommission).
+- Relabelled Edit commission / Endre provisjon with Pencil icon.
+- Product title links to /platform/sellers/products/[productKey]; logo from canonical registry when present.
+- Duplicate search removed; single search+filter row inside presentation panel.
+- Columns aligned (table-fixed); currency/commission right-aligned tabular-nums.
+- Raw productKey / variantKey removed from ordinary table cells.
+- Legacy product-level rates remain in closed-by-default disclosure (unchanged).
+- Top Sellers nav: Lucide icons + localized labels; routes/order/permissions unchanged.
+- No rate values, financial calculations, settlement, or activation changed.
+
+================================================================================
+5. CORE / SECURITY / PRIOR EVIDENCE
+================================================================================
+- Seller acceptance, recruitment gate, semantic version, tenant isolation: untouched (Agent 1 Core).
+- Prior Staging 10/10 and 9/9 evidence remains authoritative for Core contracts.
+- Production writer flag remains OFF until separate owner YES (Agent 1).
+- Agent 1 SQL pack (sanitizer / recruitment / membership): not applied by Agent 7.
+
+================================================================================
+6. NARROW HANDOFFS / OWNER GATES
+================================================================================
+A1 (unchanged domain)
+- Production SQL apply + SELLER_COMMISSION_TERMS_WRITES Production flag — separate YES.
+- Staging writes flag already authorized previously for Staging Preview only.
+
+A2 (narrow, optional)
+- Durable paid translation execution through authorized Kompis/GLC pipeline + cost/approval YES.
+- Contextual dock typed actions beyond openDrawerWithQuery draft seed if richer insert/diff UX required.
+- Do not divert A2 from P0 login repair for a broad new job.
+
+Owner gates required for COMPLETE beyond CODE_LIVE
+- Authenticated OWNER_UI_E2E on APP commission tab + Platform rates (session).
+- Paid translation YES if live translate drafts required.
+- Production activation YES remains separate.
+
+================================================================================
+7. VERIFICATION
+================================================================================
+Local
+- npx tsc --noEmit PASS
+- node --import tsx --test commission-rates-presentation + seller-commission-terms PASS (6/6)
+- AIPIFY_USE_TURBOPACK=1 npm run build PASS (split production build)
+
+Vercel / commit
+- Recorded after push in stamp below.
+
+Truth flags
+- CODE_LIVE: pending push/green verify stamp
+- STAGING_RUNTIME: not re-proven this turn (prior Staging evidence stands for Core)
+- PRODUCTION_SQL_APPLIED: false (this job)
+- PRODUCTION_ACTIVATED: false
+- OWNER_UI_E2E: VISUAL_QA_BLOCKED (auth)
+- OVERALL_COMPLETE: false — awaiting owner functional review + Vercel green stamp
+
+================================================================================
+8. OWNER REVIEW
+================================================================================
+One consolidated functional review of:
+1) /app/sales-partner/settings?tab=commission — header, language combobox, locale switch, Kompis in-place, draft preview, gated translate/activation
+2) /platform/sellers/commission-rates — padding, one search, columns, Edit commission modal, product link, top nav icons, values unchanged
+
+No new orders and no automatic restart of parked jobs after freeze.
+
+Aipify works for you.
+END.

@@ -9,7 +9,7 @@ import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercia
 import {
   parseSellerCommissionTermsDocument,
   type SellerCommissionTermsDocument,
-} from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+} from "@/lib/sales-partner-commercial-product/seller-commission-terms-ui";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
