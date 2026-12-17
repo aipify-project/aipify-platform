@@ -5,7 +5,12 @@ Baseline: 0079780e2 (V3 CODE_LIVE stamp #1097) · prior merge #1095 b8e0feba4
 Account: OWNER_AIPIFY_SELLER (email redacted)
 
 REQUIRED FLAGS (this reopen):
-  CODE_LIVE = pending merge + both Vercel Production READY
+  CODE_LIVE = true
+    PR #1098 · merge SHA b1594abb2fc828bb3383f3304f709fc3c5b83850
+    Vercel aipify-platform: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform/wNDFvYS3EeV1bixJZTLw6eC2GWta
+    Vercel aipify-platform-iz5z: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/DMexLbuo2T9vJPhvxG5C7zpKqhS5
   OWNER_QA_PASSED = false
   SELLER_ACCESS_STABLE = false (until owner QA after this fix)
   PERFORMANCE_IMPROVEMENT_VERIFIED = false
@@ -102,7 +107,13 @@ Preserve fail-closed for suspended/unauthorized (CSP non-allowed statuses → de
 5) SHIP
 ================================================================================
 
-PR / merge SHA / both Vercel: filled on stamp when green.
+PR #1098 merged b1594abb2 · both Production Vercel READY (see FLAGS).
 Optional Core license-default YES: NOT applied (per owner instruction).
+
+Owner QA after LIVE (required before SELLER_ACCESS_STABLE / OVERALL_COMPLETE):
+  1) Hard refresh https://app.aipify.ai/app/sales-partner — overview must load (not midlertidig utilgjengelig)
+  2) Soft-nav Products, Links, Leads, Customers, Sales, Payout, Academy
+  3) Sidebar Plan ≈ Growth Partner / Sertifisert selger · Status ≈ Aktiv (not Ikke tildelt / Ikke konfigurert)
+  4) Note warm navigation timings vs 0.5–1s target
 
 END OF REOPEN RESULT.
