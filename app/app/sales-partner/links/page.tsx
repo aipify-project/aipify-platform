@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 /** Personal attribution links — CSP thin-host; commercial uses marketing hub. */
 export default async function SalesPartnerLinksPage() {
@@ -12,7 +12,7 @@ export default async function SalesPartnerLinksPage() {
     return null;
   }
 
-  if (isTenantCommercialAccess(access)) {
+  if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/marketing?tab=links");
   }
 

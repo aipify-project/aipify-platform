@@ -16,8 +16,10 @@ import { getLocale } from "@/lib/i18n/get-locale";
  * Paid tenant_commercial owners get commercial shell; CSP/growth get seller nav shell with APP-mapped hrefs.
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
+  // auto: CSP/growth seller shell wins when present; paid tenant_commercial otherwise.
+  // Explicit commercial prefer remains on owner-module loaders (sellers invite, etc.).
   const access = await resolveCommercialPanelAccess({
-    prefer: "sales_partner_commercial",
+    prefer: "auto",
     includeMembershipSummary: false,
   });
 

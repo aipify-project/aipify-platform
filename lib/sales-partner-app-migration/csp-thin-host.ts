@@ -4,16 +4,34 @@
  */
 
 import type { CommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  isTenantCommercialAccess,
+  shouldUseTenantCommercialOwnerSurface,
+} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 export function isCspOrGrowthSellerAccess(
   access: Extract<CommercialPanelAccess, { kind: "allowed" }>,
 ): boolean {
-  return access.source === "csp" || access.source === "growth";
+  return (
+    access.source === "csp" ||
+    access.source === "growth" ||
+    access.authorizedSources.includes("csp") ||
+    access.authorizedSources.includes("growth")
+  );
 }
 
 export function shouldHostCspPartnersSurface(
   access: Extract<CommercialPanelAccess, { kind: "allowed" }>,
 ): boolean {
-  return !isTenantCommercialAccess(access) && isCspOrGrowthSellerAccess(access);
+  if (shouldUseTenantCommercialOwnerSurface(access)) return false;
+  return isCspOrGrowthSellerAccess(access);
 }
+
+/** @deprecated Prefer shouldUseTenantCommercialOwnerSurface for redirect gates. */
+export function isExclusiveTenantCommercialAccess(
+  access: CommercialPanelAccess,
+): boolean {
+  return shouldUseTenantCommercialOwnerSurface(access);
+}
+
+export { isTenantCommercialAccess };

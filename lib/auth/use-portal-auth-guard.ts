@@ -34,8 +34,9 @@ export function usePortalAuthGuard(
   const router = useRouter();
   const loginPath = options.loginPath ?? "/login";
   const nextPath = options.nextPath ?? "/app/command-center";
-  const [checking, setChecking] = useState(true);
-  const [authenticated, setAuthenticated] = useState(false);
+  // Seed from tab mark so post-login / soft remount does not start in "checking" limbo.
+  const [checking, setChecking] = useState(() => !hasPortalSessionActive());
+  const [authenticated, setAuthenticated] = useState(() => hasPortalSessionActive());
 
   useEffect(() => {
     const supabase = getBrowserSupabaseClient();
@@ -64,6 +65,7 @@ export function usePortalAuthGuard(
       }
 
       if (probe.status === "transient") {
+        // Keep prior shell state — do not treat transport blips as logout.
         setChecking(false);
         return;
       }

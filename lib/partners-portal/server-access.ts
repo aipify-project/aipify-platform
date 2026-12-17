@@ -14,6 +14,8 @@ import { resolvePartnersAvatarPointer } from "@/lib/partners-portal/avatar";
 export type PartnersPortalServerAccess =
   | { kind: "unauthorized" }
   | { kind: "denied" }
+  /** Transient Core/service failure — never treat as missing seller application. */
+  | { kind: "unavailable"; reason: string }
   | {
       kind: "allowed";
       source: "growth" | "csp";
@@ -65,7 +67,7 @@ export const resolvePartnersPortalServerAccess = cache(async (): Promise<Partner
 
     return { kind: "denied" };
   } catch {
-    return { kind: "denied" };
+    return { kind: "unavailable", reason: "partners_portal_gate_error" };
   }
 });
 
@@ -77,6 +79,15 @@ export async function requirePartnersPortalApiAccess(): Promise<
   const access = await resolvePartnersPortalServerAccess();
   if (access.kind === "unauthorized") {
     return { ok: false, response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  }
+  if (access.kind === "unavailable") {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: "temporarily_unavailable", reason: access.reason },
+        { status: 503 },
+      ),
+    };
   }
   if (access.kind === "denied") {
     return { ok: false, response: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };

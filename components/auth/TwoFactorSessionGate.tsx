@@ -1,7 +1,6 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { AppGlobalLoadingShell } from "@/components/app/AppGlobalLoadingShell";
 import { useTwoFactorSessionGate } from "@/lib/auth/use-two-factor-session-gate";
 
 type TwoFactorSessionGateProps = {
@@ -9,15 +8,15 @@ type TwoFactorSessionGateProps = {
   children: ReactNode;
 };
 
+/**
+ * MFA gate for APP shell.
+ * Do not replace SSR/shell with a full-page loader while status is in flight —
+ * that made #1087 server gains invisible. Redirect when policy requires MFA.
+ */
 export default function TwoFactorSessionGate({
-  loadingLabel,
+  loadingLabel: _loadingLabel,
   children,
 }: TwoFactorSessionGateProps) {
-  const { ready } = useTwoFactorSessionGate();
-
-  if (!ready) {
-    return <AppGlobalLoadingShell message={loadingLabel} />;
-  }
-
+  useTwoFactorSessionGate();
   return children;
 }

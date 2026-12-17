@@ -57,6 +57,7 @@ assert.equal(
 
 assert.equal(resolveSellerAipifyLifecycle({ partnerStatus: null }), "not_applied");
 assert.equal(sellerAipifyShowsRecruitment("not_applied"), true);
+assert.equal(sellerAipifyShowsRecruitment("temporarily_unavailable"), false);
 assert.equal(
   resolveSellerAipifyLifecycle({ partnerStatus: "under_review" }),
   "application_pending",

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { SALES_PARTNER_OWNER_ROUTE_ALIASES } from "@/lib/sales-partner-commercial-product/owner-module-tabs";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 
@@ -15,7 +15,7 @@ export default async function SalesPartnerMyProductsPage() {
   if (access.kind === "unavailable" || access.kind === "denied") {
     return null;
   }
-  if (isTenantCommercialAccess(access)) {
+  if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect(
       SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/products"] ??
         "/app/sales-partner/settings",

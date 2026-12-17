@@ -81,6 +81,9 @@ export async function resolvePlatformKompisAskAccess(input: {
     if (access.kind === "unauthorized") {
       return { ok: false, status: 401, error: "unauthorized" };
     }
+    if (access.kind === "unavailable") {
+      return { ok: false, status: 503, error: "temporarily_unavailable" };
+    }
     if (access.kind === "denied") {
       return { ok: false, status: 403, error: "forbidden" };
     }

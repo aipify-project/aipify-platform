@@ -42,9 +42,9 @@ export function useTwoFactorSessionGate(options: TwoFactorGateOptions = {}) {
   const router = useRouter();
   const pathname = usePathname();
   const pathnameRef = useRef(pathname);
-  const passedRef = useRef(false);
+  const passedRef = useRef(hasTwoFactorPassed());
   const optionsRef = useRef(options);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(() => hasTwoFactorPassed());
   const [blockedReason, setBlockedReason] = useState<string | null>(null);
 
   pathnameRef.current = pathname;

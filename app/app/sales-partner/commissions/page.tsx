@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 /**
  * Commission / earnings / monthly history / payouts overview.
@@ -15,7 +15,7 @@ export default async function SalesPartnerCommissionsPage() {
     return null;
   }
 
-  if (isTenantCommercialAccess(access)) {
+  if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/sales?tab=commissions");
   }
 

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { SALES_PARTNER_OWNER_ROUTE_ALIASES } from "@/lib/sales-partner-commercial-product/owner-module-tabs";
 import { SalesPartnerSellerSalesProductsPanel } from "@/components/app/sales-partner-commercial";
 import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
@@ -27,7 +27,7 @@ export default async function SalesPartnerProductsAdminPage() {
   if (access.kind === "unavailable" || access.kind === "denied") {
     return null;
   }
-  if (isTenantCommercialAccess(access)) {
+  if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect(
       SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/products"] ??
         "/app/sales-partner/settings",

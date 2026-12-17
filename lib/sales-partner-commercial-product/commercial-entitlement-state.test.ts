@@ -73,11 +73,12 @@ assert.match(panel, /includeMembershipSummary/);
 assert.match(panel, /Commercial lane first/);
 assert.match(panel, /buildCommercialAllowed/);
 assert.doesNotMatch(panel, /catch \{\s*return \{ kind: "denied"/);
-// Licensed commercial path must not await Growth/CSP before returning.
-const commercialFirstIdx = panel.indexOf("Commercial lane first");
-const partnersAwaitIdx = panel.indexOf("await resolvePartnersPortalServerAccess");
+// Inside the cached resolver: commercial lane starts before partners portal call.
+const cached = panel.slice(panel.indexOf("resolveCommercialPanelAccessCached"));
+const commercialFirstIdx = cached.indexOf("Commercial lane first");
+const partnersIdx = cached.indexOf("resolvePartnersPortalServerAccess()");
 assert.ok(commercialFirstIdx > 0, "commercial-first comment required");
-assert.ok(partnersAwaitIdx > commercialFirstIdx, "CSP portal await must follow commercial-first short-circuit");
+assert.ok(partnersIdx > commercialFirstIdx, "CSP portal resolve must follow commercial-first comment");
 
 const resolveTenant = readFileSync(
   join(process.cwd(), "lib/app-commerce/resolve-tenant.ts"),

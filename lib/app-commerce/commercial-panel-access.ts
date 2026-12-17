@@ -209,13 +209,75 @@ const resolveCommercialPanelAccessCached = cache(
       const user = await getAuthenticatedUserFromSession(supabase);
       if (!user) return { kind: "unauthorized" };
 
-      // Commercial lane first for APP Sales Partner — do not await Growth/CSP when licensed.
-      const commercialLane = await resolveCommercialLane(supabase);
+      // Commercial lane first for APP Sales Partner decisioning when licensed.
+      // CSP/growth starts in parallel so dual-identity authorizedSources stay accurate
+      // and licensed commercial owners are not blocked on a negative growth result.
+      const commercialLanePromise = resolveCommercialLane(supabase);
+      const portalPromise = resolvePartnersPortalServerAccess().catch(
+        (): Awaited<ReturnType<typeof resolvePartnersPortalServerAccess>> => ({
+          kind: "unavailable",
+          reason: "partners_portal_gate_error",
+        }),
+      );
+
+      const commercialLane = await commercialLanePromise;
+
+      async function resolveCspSource(): Promise<{
+        cspAllowed: boolean;
+        cspUnauthorized: boolean;
+        cspUnavailable: boolean;
+        cspSource: "csp" | "growth" | null;
+      }> {
+        const portal = await portalPromise;
+        const cspAllowed = portal.kind === "allowed";
+        return {
+          cspAllowed,
+          cspUnauthorized: portal.kind === "unauthorized",
+          cspUnavailable: portal.kind === "unavailable",
+          cspSource: cspAllowed
+            ? portal.source === "growth"
+              ? "growth"
+              : "csp"
+            : null,
+        };
+      }
 
       if (
         (preferKey === "sales_partner_commercial" || preferKey === "auto") &&
         commercialLane.mayOperate
       ) {
+        const { cspSource, cspAllowed } = await resolveCspSource();
+        // auto: durable Aipify seller identity wins over merchant-owner shell when both exist.
+        if (preferKey === "auto" && cspAllowed && cspSource) {
+          return {
+            kind: "allowed",
+            source: cspSource,
+            authorizedSources: [cspSource, "tenant_commercial"],
+            userId: user.id,
+            organizationId: commercialLane.organizationId,
+            maxActiveSellers: commercialLane.maxActiveSellers,
+            activeSellerCount: commercialLane.activeSellerCount,
+            pendingInvitationCount: commercialLane.pendingInvitationCount,
+            licenseLevelKey: commercialLane.licenseLevelKey,
+            programId: commercialLane.programId,
+            programContext: buildAppProgramContextSnapshot({
+              organizationId: commercialLane.organizationId,
+              programs: [
+                buildGrowthPartnersProgram({ authorized: true }),
+                commercialLane.organizationId
+                  ? buildSalesPartnerCommercialProgram({
+                      organizationId: commercialLane.organizationId,
+                      mayOperate: commercialLane.mayOperate,
+                      ready: commercialLane.ready,
+                      programId: commercialLane.programId,
+                    })
+                  : null,
+              ].filter((p): p is NonNullable<typeof p> => Boolean(p)),
+            }),
+            entitlementState: "ACTIVE",
+          };
+        }
+
         let activeSellerCount = commercialLane.activeSellerCount;
         let pendingInvitationCount = commercialLane.pendingInvitationCount;
         if (
@@ -240,23 +302,15 @@ const resolveCommercialPanelAccessCached = cache(
           pendingInvitationCount = membership?.pendingInvitationCount ?? 0;
         }
         return buildCommercialAllowed(user.id, commercialLane, {
+          cspSource,
           activeSellerCount,
           pendingInvitationCount,
         });
       }
 
       // Secondary path: Growth/CSP (or commercial failed) — still fail-closed.
-      const portal = await resolvePartnersPortalServerAccess().catch(() => ({
-        kind: "denied" as const,
-      }));
-
-      const cspAllowed = portal.kind === "allowed";
-      const cspUnauthorized = portal.kind === "unauthorized";
-      const cspSource: "csp" | "growth" | null = cspAllowed
-        ? portal.source === "growth"
-          ? "growth"
-          : "csp"
-        : null;
+      const { cspAllowed, cspUnauthorized, cspUnavailable, cspSource } =
+        await resolveCspSource();
 
       let activeSellerCount = commercialLane.activeSellerCount;
       let pendingInvitationCount = commercialLane.pendingInvitationCount;
@@ -299,6 +353,15 @@ const resolveCommercialPanelAccessCached = cache(
 
       if (authorizedSources.length === 0) {
         if (cspUnauthorized && !commercialLane.organizationId) return { kind: "unauthorized" };
+
+        // CSP gate transport failure must not present as "license / application missing".
+        if (cspUnavailable) {
+          return {
+            kind: "unavailable",
+            reason: "partners_portal_temporarily_unavailable",
+            entitlementState: "TEMPORARILY_UNAVAILABLE",
+          };
+        }
 
         if (
           commercialLane.entitlementState === "TEMPORARILY_UNAVAILABLE" ||

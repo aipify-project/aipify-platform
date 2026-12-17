@@ -208,7 +208,23 @@ export async function loadSellerAipifyCatalogForPanel(input: {
 
   const overviewRpc = await callCspRpc(input.supabase, "csp_get_partner_overview");
   if (!overviewRpc.ready) {
-    return empty("core_partner_overview_unavailable");
+    // Transport / auth / Core errors must not look like "never applied".
+    if (overviewRpc.error === "partner_not_found") {
+      return empty("partner_not_found", {
+        coreReady: true,
+        aipifyLifecycle: "not_applied",
+      });
+    }
+    if (overviewRpc.error === "unauthorized") {
+      return empty("session_unavailable", {
+        coreReady: false,
+        aipifyLifecycle: "temporarily_unavailable",
+      });
+    }
+    return empty("core_partner_overview_unavailable", {
+      coreReady: false,
+      aipifyLifecycle: "temporarily_unavailable",
+    });
   }
   const overview = parsePartnerOverview(overviewRpc.data);
   const portal = parseCspPortalView(overviewRpc.data);

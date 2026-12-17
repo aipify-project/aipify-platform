@@ -29,6 +29,7 @@ import {
   SELLER_AIPIFY_APPLY_HREF,
   sellerAipifyShowsPending,
   sellerAipifyShowsRecruitment,
+  sellerAipifyShowsTemporaryUnavailable,
   type SellerAipifyLifecycleState,
 } from "@/lib/sales-partner-commercial-product/seller-aipify-lifecycle";
 import {
@@ -197,10 +198,13 @@ export function SalesPartnerSellerSalesProductsPanel({
     (row) => row.billingInterval === "month" || row.billingInterval === "year",
   );
 
+  const showTemporaryUnavailable = sellerAipifyShowsTemporaryUnavailable(aipifyLifecycle);
   const showRecruitment =
+    !showTemporaryUnavailable &&
     (navTab.kind === "aipify" || navTab.kind === "all") &&
     sellerAipifyShowsRecruitment(aipifyLifecycle);
   const showPending =
+    !showTemporaryUnavailable &&
     (navTab.kind === "aipify" || navTab.kind === "all") &&
     sellerAipifyShowsPending(aipifyLifecycle);
 
@@ -351,7 +355,8 @@ export function SalesPartnerSellerSalesProductsPanel({
     if (
       aipifyLifecycle === "not_applied" ||
       aipifyLifecycle === "application_pending" ||
-      aipifyLifecycle === "suspended_or_revoked"
+      aipifyLifecycle === "suspended_or_revoked" ||
+      aipifyLifecycle === "temporarily_unavailable"
     ) {
       return labels.sellerProductsValueUnavailable;
     }
@@ -661,6 +666,17 @@ export function SalesPartnerSellerSalesProductsPanel({
         </div>
       </nav>
 
+      {showTemporaryUnavailable ? (
+        <section className={`${AppLayoutClasses.card} space-y-2`}>
+          <h2 className="text-xl font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.entitlementTemporarilyUnavailableTitle}
+          </h2>
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.entitlementTemporarilyUnavailableBody}
+          </p>
+        </section>
+      ) : null}
+
       {showRecruitment ? (
         <section
           className={`${AppLayoutClasses.card} space-y-4`}
@@ -727,7 +743,7 @@ export function SalesPartnerSellerSalesProductsPanel({
         <AipifyStatusBadge kind="needs_attention" label={labels.sellerProductsInactive} />
       ) : null}
 
-      {!showRecruitment && !showPending ? (
+      {!showTemporaryUnavailable && !showRecruitment && !showPending ? (
         <section className={`${AppLayoutClasses.card} space-y-2`}>
           <h2 className="font-semibold">{labels.sellerProductsGeneralLink}</h2>
           {referralForScope.ambiguous ? (
