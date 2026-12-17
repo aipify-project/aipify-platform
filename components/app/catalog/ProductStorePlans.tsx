@@ -436,59 +436,63 @@ export function ProductStorePlans({
         </div>
       ) : null}
 
-      {selected && totalLabel && !selectedIsQuote && !sellerView ? (
-        <div className="space-y-1 text-sm" data-order-total>
-          <p className="font-semibold tabular-nums text-[var(--app-text)]">
-            {labels.orderTotal.replace("{amount}", totalLabel)}
-          </p>
-          <p className="text-[var(--app-text-muted)]">{labels.taxExclusive}</p>
-          {effectiveMonthly && activeInterval === "year" ? (
-            <p className="text-[var(--app-text-muted)]">
-              {effectiveMonthly} {labels.perMonth}
-            </p>
-          ) : null}
-          {savingsText && activeInterval === "year" ? (
-            <p className="font-medium text-emerald-800">{savingsText}</p>
-          ) : null}
-        </div>
-      ) : null}
-
       {sellerView ? (
         <p className="text-sm text-[var(--app-text-muted)]" data-seller-view-pricing="true">
           {labels.sellerPricingNote}
         </p>
-      ) : selected && (blockPurchase || ownership.isCurrentPlan) ? (
-        <p className="text-sm text-emerald-900" aria-live="polite">
-          {labels.alreadyOwned}
-        </p>
-      ) : selected && selectedIsQuote ? (
-        <div className="flex flex-col gap-2 sm:flex-row" data-product-order-ctas>
-          <a
-            href="/app/support"
-            className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white ${AppPremiumShell.focusRing}`}
-          >
-            <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
-            {labels.contactUsCta}
-          </a>
-        </div>
-      ) : selected ? (
-        <div className="space-y-2" data-product-order-ctas>
-          <button
-            type="button"
-            onClick={startPurchase}
-            disabled={!canBuySelected || !offerReady}
-            className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
-          >
-            <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
-            {labels.orderNow}
-          </button>
-          {!canBuySelected ? (
-            <p className="text-sm text-[var(--app-text-muted)]" aria-live="polite">
-              {labels.purchaseClosed}
-            </p>
+      ) : (
+        <>
+          {selected && totalLabel && !selectedIsQuote ? (
+            <div className="space-y-1 text-sm" data-order-total>
+              <p className="font-semibold tabular-nums text-[var(--app-text)]">
+                {labels.orderTotal.replace("{amount}", totalLabel)}
+              </p>
+              <p className="text-[var(--app-text-muted)]">{labels.taxExclusive}</p>
+              {effectiveMonthly && activeInterval === "year" ? (
+                <p className="text-[var(--app-text-muted)]">
+                  {effectiveMonthly} {labels.perMonth}
+                </p>
+              ) : null}
+              {savingsText && activeInterval === "year" ? (
+                <p className="font-medium text-emerald-800">{savingsText}</p>
+              ) : null}
+            </div>
           ) : null}
-        </div>
-      ) : null}
+
+          {selected && (blockPurchase || ownership.isCurrentPlan) ? (
+            <p className="text-sm text-emerald-900" aria-live="polite">
+              {labels.alreadyOwned}
+            </p>
+          ) : selected && selectedIsQuote ? (
+            <div className="flex flex-col gap-2 sm:flex-row" data-product-order-ctas>
+              <a
+                href="/app/support"
+                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white ${AppPremiumShell.focusRing}`}
+              >
+                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                {labels.contactUsCta}
+              </a>
+            </div>
+          ) : selected ? (
+            <div className="space-y-2" data-product-order-ctas>
+              <button
+                type="button"
+                onClick={startPurchase}
+                disabled={!canBuySelected || !offerReady}
+                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+              >
+                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                {labels.orderNow}
+              </button>
+              {!canBuySelected ? (
+                <p className="text-sm text-[var(--app-text-muted)]" aria-live="polite">
+                  {labels.purchaseClosed}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </>
+      )}
 
       {purchaseOffer && purchaseInterval && canBuySelected ? (
         <CatalogPurchaseModal

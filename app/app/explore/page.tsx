@@ -150,10 +150,16 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
         {focusedProduct ? (
           <>
             <ProductStoreScrollTarget tab={tab} />
-            <ProductStoreDetails product={focusedProduct} category={activeCategory} interval={interval}
-              tab={tab} labels={labels} locale={locale}
+            <ProductStoreDetails
+              product={focusedProduct}
+              category={activeCategory}
+              interval={interval}
+              tab={tab}
+              labels={labels}
+              locale={locale}
               licenseStatus={productReads.license.licenseStatus}
-              sellerView={sellerView} />
+              sellerView={sellerView}
+            />
           </>
         ) : <CustomerProductCatalog
           labels={labels}

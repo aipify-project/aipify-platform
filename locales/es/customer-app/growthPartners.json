@@ -857,7 +857,10 @@
       "sectionExample": "Cálculo ilustrativo",
       "imagePlaceholder": "Imagen",
       "advancedMapping": "Avanzado — asignación de tienda",
-      "advancedMappingHint": "Los identificadores técnicos de tienda están aquí. La asignación sigue siendo necesaria para la atribución verificada."
+      "advancedMappingHint": "Los identificadores técnicos de tienda están aquí. La asignación sigue siendo necesaria para la atribución verificada.",
+      "colActions": "Acciones",
+      "percentBlocked": "La comisión porcentual permanece cerrada hasta que el contrato de liquidación de Core esté activo. Use un importe fijo de Core.",
+      "billingIntervalHint": "Los productos mensuales califican tras el segundo periodo pagado. Anuales y únicos tras el primer pago confirmado. Las renovaciones no generan comisión adicional."
     },
     "sellerProducts": {
       "title": "Productos que puedes vender",
@@ -887,7 +890,8 @@
       "intervalYear": "Anual",
       "commissionDataUnavailable": "Los datos de comisión no están disponibles ahora",
       "oneTime": "Pago único",
-      "academyHint": "¿Necesitas certificación? Abre Academy para requisitos y cursos."
+      "academyHint": "¿Necesitas certificación? Abre Academy para requisitos y cursos.",
+      "commissionTerms": "Términos de comisión"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner no está disponible temporalmente",
@@ -1124,6 +1128,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Acciones del producto",
+      "edit": "Editar",
+      "commission": "Comisión",
+      "stats": "Estadísticas de ventas",
+      "preview": "Vista previa",
+      "moveUp": "Mover arriba",
+      "moveDown": "Mover abajo",
+      "pause": "Pausar",
+      "activate": "Activar",
+      "archive": "Archivar",
+      "delete": "Eliminar",
+      "moveUnavailable": "El orden del catálogo aún no está disponible para esta lista.",
+      "destructiveUnavailable": "Archivar o eliminar requiere un borrador no usado y soporte del servidor.",
+      "channelUnavailable": "La actualización del canal no está disponible ahora."
     }
   }
 }

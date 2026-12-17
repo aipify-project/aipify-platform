@@ -885,7 +885,10 @@
       "sectionExample": "Ілюстративний розрахунок",
       "imagePlaceholder": "Зображення",
       "advancedMapping": "Додатково — зіставлення магазину",
-      "advancedMappingHint": "Технічні ідентифікатори магазину тут. Зіставлення все ще потрібне для перевіреної атрибуції."
+      "advancedMappingHint": "Технічні ідентифікатори магазину тут. Зіставлення все ще потрібне для перевіреної атрибуції.",
+      "colActions": "Дії",
+      "percentBlocked": "Відсоткова комісія закрита, доки контракт розрахунку Core не активний. Використовуйте фіксовану суму з Core.",
+      "billingIntervalHint": "Щомісячні продукти кваліфікуються після другого оплаченого періоду. Річні та одноразові — після першого підтвердженого платежу. Поновлення не дають додаткової комісії."
     },
     "sellerProducts": {
       "title": "Продукти, які ви можете продавати",
@@ -915,7 +918,8 @@
       "intervalYear": "Рік",
       "commissionDataUnavailable": "Дані про комісію зараз недоступні",
       "oneTime": "Одноразово",
-      "academyHint": "Потрібна сертифікація? Відкрийте Academy для вимог і курсів."
+      "academyHint": "Потрібна сертифікація? Відкрийте Academy для вимог і курсів.",
+      "commissionTerms": "Умови комісії"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner тимчасово недоступний",
@@ -1175,6 +1179,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Дії з продуктом",
+      "edit": "Редагувати",
+      "commission": "Комісія",
+      "stats": "Статистика продажів",
+      "preview": "Перегляд",
+      "moveUp": "Перемістити вгору",
+      "moveDown": "Перемістити вниз",
+      "pause": "Призупинити",
+      "activate": "Активувати",
+      "archive": "Архівувати",
+      "delete": "Видалити",
+      "moveUnavailable": "Сортування ще недоступне для цього списку.",
+      "destructiveUnavailable": "Архівування або видалення потребує невикористаного чернетки та підтримки сервера.",
+      "channelUnavailable": "Оновлення каналу зараз недоступне."
     }
   }
 }

@@ -1389,7 +1389,10 @@
       "sectionExample": "Illustrativ beregning",
       "imagePlaceholder": "Billede",
       "advancedMapping": "Avanceret — butiksmapping",
-      "advancedMappingHint": "Tekniske butiks-id'er ligger her. Mapping kræves stadig for verificeret attribution."
+      "advancedMappingHint": "Tekniske butiks-id'er ligger her. Mapping kræves stadig for verificeret attribution.",
+      "colActions": "Handlinger",
+      "percentBlocked": "Procentprovision er lukket, indtil Core-afregningskontrakten er aktiv. Brug et fast beløb fra Core.",
+      "billingIntervalHint": "Månedsprodukter kvalificerer efter den anden betalte periode. Årlige og engangsprodukter efter første bekræftede betaling. Fornyelser giver ikke ekstra provision."
     },
     "sellerProducts": {
       "title": "Produkter du kan sælge",
@@ -1419,7 +1422,8 @@
       "intervalYear": "Årlig",
       "commissionDataUnavailable": "Provisionsdata er ikke tilgængelig lige nu",
       "oneTime": "Engangskøb",
-      "academyHint": "Har du brug for certificering? Åbn Academy for krav og kurser."
+      "academyHint": "Har du brug for certificering? Åbn Academy for krav og kurser.",
+      "commissionTerms": "Provisionsvilkår"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner er midlertidigt utilgængelig",
@@ -1679,6 +1683,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Produkthandlinger",
+      "edit": "Rediger",
+      "commission": "Provision",
+      "stats": "Salgsstatistik",
+      "preview": "Forhåndsvis",
+      "moveUp": "Flyt op",
+      "moveDown": "Flyt ned",
+      "pause": "Sæt på pause",
+      "activate": "Aktivér",
+      "archive": "Arkivér",
+      "delete": "Slet",
+      "moveUnavailable": "Sortering er endnu ikke tilgængelig for denne liste.",
+      "destructiveUnavailable": "Arkivering eller sletning kræver et ubrugt udkast og serverstøtte.",
+      "channelUnavailable": "Kanalopdatering er ikke tilgængelig lige nu."
     }
   }
 }

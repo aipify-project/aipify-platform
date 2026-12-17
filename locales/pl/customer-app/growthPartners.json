@@ -885,7 +885,10 @@
       "sectionExample": "Ilustracyjne wyliczenie",
       "imagePlaceholder": "Obraz",
       "advancedMapping": "Zaawansowane — mapowanie sklepu",
-      "advancedMappingHint": "Techniczne identyfikatory sklepu są tutaj. Mapowanie nadal jest wymagane do zweryfikowanej atrybucji."
+      "advancedMappingHint": "Techniczne identyfikatory sklepu są tutaj. Mapowanie nadal jest wymagane do zweryfikowanej atrybucji.",
+      "colActions": "Akcje",
+      "percentBlocked": "Prowizja procentowa pozostaje zamknięta do czasu aktywacji kontraktu rozliczeniowego Core. Użyj stałej kwoty z Core.",
+      "billingIntervalHint": "Produkty miesięczne kwalifikują się po drugim opłaconym okresie. Rocznie i jednorazowo — po pierwszej potwierdzonej płatności. Odnowienia nie dają dodatkowej prowizji."
     },
     "sellerProducts": {
       "title": "Produkty, które możesz sprzedawać",
@@ -915,7 +918,8 @@
       "intervalYear": "Rocznie",
       "commissionDataUnavailable": "Dane prowizji są obecnie niedostępne",
       "oneTime": "Jednorazowo",
-      "academyHint": "Potrzebujesz certyfikacji? Otwórz Academy, aby zobaczyć wymagania i kursy."
+      "academyHint": "Potrzebujesz certyfikacji? Otwórz Academy, aby zobaczyć wymagania i kursy.",
+      "commissionTerms": "Warunki prowizji"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner jest tymczasowo niedostępny",
@@ -1175,6 +1179,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Akcje produktu",
+      "edit": "Edytuj",
+      "commission": "Prowizja",
+      "stats": "Statystyki sprzedaży",
+      "preview": "Podgląd",
+      "moveUp": "Przenieś w górę",
+      "moveDown": "Przenieś w dół",
+      "pause": "Wstrzymaj",
+      "activate": "Aktywuj",
+      "archive": "Archiwizuj",
+      "delete": "Usuń",
+      "moveUnavailable": "Sortowanie nie jest jeszcze dostępne dla tej listy.",
+      "destructiveUnavailable": "Archiwizacja lub usunięcie wymaga nieużywanego szkicu i wsparcia serwera.",
+      "channelUnavailable": "Aktualizacja kanału jest teraz niedostępna."
     }
   }
 }

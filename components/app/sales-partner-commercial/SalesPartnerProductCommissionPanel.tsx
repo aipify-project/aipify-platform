@@ -7,6 +7,11 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
 import { CommissionSplitPreview } from "@/components/app/sales-partner-commercial/CommissionSplitPreview";
+import { ProductAdminActionsMenu } from "@/components/shared/product-admin/ProductAdminActionsMenu";
+import {
+  buildProductAdminActionItems,
+  merchantProductAdminHrefs,
+} from "@/lib/product-catalog/product-admin-actions";
 import {
   PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
   defaultProductCommissionDraft,
@@ -17,6 +22,10 @@ import {
 } from "@/lib/sales-partner-commercial-product/product-commission-register";
 import { computeCommissionSplitPreview } from "@/lib/sales-partner-commercial-product/commission-split-preview";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import {
+  PERCENT_COMMISSION_STATUS,
+  isPercentCommissionActivatable,
+} from "@/lib/product-catalog/percent-commission-contract";
 
 type ListRow = {
   id: string;
@@ -71,7 +80,14 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
     void reload();
   }, []);
 
+  const percentActivatable = isPercentCommissionActivatable();
+
   function selectMode(mode: ProductCommissionMode) {
+    if (mode === "percent" && !percentActivatable) {
+      setNotice(labels.productCommissionPercentBlocked);
+      setDraft((prev) => ({ ...prev, mode: "fixed", percentRate: null }));
+      return;
+    }
     setDraft((prev) => ({ ...prev, mode }));
   }
 
@@ -85,6 +101,10 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
   }
 
   async function onSave() {
+    if (draft.mode === "percent" && !percentActivatable) {
+      setNotice(labels.productCommissionPercentBlocked);
+      return;
+    }
     const validated = validateProductCommissionDraft(draft);
     if (!validated.ok) {
       setNotice(labels.productCommissionInvalid);
@@ -106,6 +126,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         error?: string;
         issues?: string[];
       } | null;
+      // Never treat blocked/false persistence as success.
       if (data?.persisted === true || data?.operationalSaved === true) {
         setNotice(labels.productCommissionSaved);
         setEditing(false);
@@ -170,10 +191,42 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                 <th className="px-3 py-2 font-medium">{labels.productCommissionColTrigger}</th>
                 <th className="px-3 py-2 font-medium">{labels.productCommissionColMapping}</th>
                 <th className="px-3 py-2 font-medium">{labels.productCommissionColStatus}</th>
+                <th className="px-3 py-2 text-right font-medium">{labels.productCommissionColActions}</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {rows.map((row) => {
+                const productKey =
+                  row.draft.externalProductId?.trim() || row.id;
+                const salePublished = row.draft.publicationStatus === "published";
+                const actionLabels = {
+                  menuAria: labels.productActionsMenuAria,
+                  edit: labels.productActionEdit,
+                  commission: labels.productActionCommission,
+                  stats: labels.productActionStats,
+                  preview: labels.productActionPreview,
+                  moveUp: labels.productActionMoveUp,
+                  moveDown: labels.productActionMoveDown,
+                  pause: labels.productActionPause,
+                  activate: labels.productActionActivate,
+                  archive: labels.productActionArchive,
+                  delete: labels.productActionDelete,
+                  moveUnavailable: labels.productActionMoveUnavailable,
+                  destructiveUnavailable: labels.productActionDestructiveUnavailable,
+                  channelUnavailable: labels.productActionChannelUnavailable,
+                };
+                const items = buildProductAdminActionItems(actionLabels, {
+                  productKey,
+                  salePublished,
+                  canReorder: false,
+                  canToggleSaleChannel: false,
+                  hrefs: merchantProductAdminHrefs(productKey),
+                }).map((item) =>
+                  item.id === "edit" || item.id === "commission"
+                    ? { ...item, href: undefined }
+                    : item,
+                );
+                return (
                 <tr key={row.id} className="border-b last:border-0">
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
@@ -202,8 +255,21 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                   </td>
                   <td className="px-3 py-2">{row.mappingStatus}</td>
                   <td className="px-3 py-2">{row.draft.publicationStatus}</td>
+                  <td className="px-3 py-2 text-right">
+                    <ProductAdminActionsMenu
+                      labels={actionLabels}
+                      items={items}
+                      onAction={(action) => {
+                        if (action === "commission" || action === "edit") {
+                          setDraft(row.draft);
+                          setEditing(true);
+                        }
+                      }}
+                    />
+                  </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -287,14 +353,25 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                 <CommissionChoiceTile
                   key={mode}
                   selected={draft.mode === mode}
+                  disabled={mode === "percent" && !percentActivatable}
                   label={
                     mode === "fixed" ? labels.commissionRuleFixed : labels.commissionRulePercent
+                  }
+                  description={
+                    mode === "percent" && !percentActivatable
+                      ? labels.productCommissionPercentBlocked
+                      : undefined
                   }
                   onSelect={() => selectMode(mode)}
                 />
               ))}
             </div>
-            {draft.mode === "fixed" ? (
+            {PERCENT_COMMISSION_STATUS === "core_blocked" ? (
+              <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
+                {labels.productCommissionPercentBlocked}
+              </p>
+            ) : null}
+            {draft.mode === "fixed" || !percentActivatable ? (
               <label className="block max-w-xs space-y-1 text-sm">
                 <span>{labels.commissionRuleAmount}</span>
                 <input
@@ -305,7 +382,9 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                   onChange={(e) =>
                     setDraft((p) => ({
                       ...p,
+                      mode: "fixed",
                       fixedAmountMajor: e.target.value === "" ? null : Number(e.target.value),
+                      percentRate: null,
                     }))
                   }
                   className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
@@ -330,9 +409,12 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                 />
               </label>
             )}
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionBillingIntervalHint}
+            </p>
           </div>
 
-          {/* Earning trigger */}
+          {/* Earning trigger — first / second successful payment / recurring */}
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
               {labels.productCommissionColTrigger}
@@ -346,6 +428,29 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                   onSelect={() => selectTrigger(trigger)}
                 />
               ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <CommissionChoiceTile
+                selected={!draft.isSubscriptionProduct}
+                label={labels.commissionSplitBillingOneTime}
+                onSelect={() =>
+                  setDraft((prev) => ({
+                    ...prev,
+                    isSubscriptionProduct: false,
+                    earningTrigger: "first_confirmed_payment",
+                  }))
+                }
+              />
+              <CommissionChoiceTile
+                selected={draft.isSubscriptionProduct}
+                label={labels.commissionSplitBillingSubscription}
+                onSelect={() =>
+                  setDraft((prev) => ({
+                    ...prev,
+                    isSubscriptionProduct: true,
+                  }))
+                }
+              />
             </div>
           </div>
 

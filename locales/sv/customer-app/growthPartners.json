@@ -1389,7 +1389,10 @@
       "sectionExample": "Illustrativ beräkning",
       "imagePlaceholder": "Bild",
       "advancedMapping": "Avancerat — butiksmappning",
-      "advancedMappingHint": "Tekniska butiks-ID:n finns här. Mappning krävs fortfarande för verifierad attribuering."
+      "advancedMappingHint": "Tekniska butiks-ID:n finns här. Mappning krävs fortfarande för verifierad attribuering.",
+      "colActions": "Åtgärder",
+      "percentBlocked": "Procentprovision är stängd tills Core-avräkningskontraktet är aktivt. Använd ett fast belopp från Core.",
+      "billingIntervalHint": "Månadsprodukter kvalificeras efter den andra betalda perioden. Års- och engångsprodukter efter första bekräftade betalningen. Förnyelser ger ingen extra provision."
     },
     "sellerProducts": {
       "title": "Produkter du kan sälja",
@@ -1419,7 +1422,8 @@
       "intervalYear": "Årlig",
       "commissionDataUnavailable": "Provisionsdata är inte tillgänglig just nu",
       "oneTime": "Engångsköp",
-      "academyHint": "Behöver du certifiering? Öppna Academy för krav och kurser."
+      "academyHint": "Behöver du certifiering? Öppna Academy för krav och kurser.",
+      "commissionTerms": "Provisionsvillkor"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner är tillfälligt otillgänglig",
@@ -1679,6 +1683,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Produkthandlingar",
+      "edit": "Redigera",
+      "commission": "Provision",
+      "stats": "Försäljningsstatistik",
+      "preview": "Förhandsgranska",
+      "moveUp": "Flytta upp",
+      "moveDown": "Flytta ner",
+      "pause": "Pausa",
+      "activate": "Aktivera",
+      "archive": "Arkivera",
+      "delete": "Ta bort",
+      "moveUnavailable": "Sortering är inte tillgänglig för den här listan ännu.",
+      "destructiveUnavailable": "Arkivering eller borttagning kräver ett oanvänt utkast och serverstöd.",
+      "channelUnavailable": "Kanaluppdatering är inte tillgänglig just nu."
     }
   }
 }

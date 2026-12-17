@@ -303,6 +303,23 @@ export type SalesPartnerCommercialLabels = {
   productCommissionAdvancedMapping: string;
   productCommissionAdvancedMappingHint: string;
   productCommissionTriggers: Record<string, string>;
+  productActionsMenuAria: string;
+  productActionEdit: string;
+  productActionCommission: string;
+  productActionStats: string;
+  productActionPreview: string;
+  productActionMoveUp: string;
+  productActionMoveDown: string;
+  productActionPause: string;
+  productActionActivate: string;
+  productActionArchive: string;
+  productActionDelete: string;
+  productActionMoveUnavailable: string;
+  productActionDestructiveUnavailable: string;
+  productActionChannelUnavailable: string;
+  productCommissionColActions: string;
+  productCommissionPercentBlocked: string;
+  productCommissionBillingIntervalHint: string;
   sellerProductsTitle: string;
   sellerProductsSubtitle: string;
   sellerProductsGeneralLink: string;
@@ -332,6 +349,7 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsCopied: string;
   sellerProductsSellerBadge: string;
   sellerProductsKompisHint: string;
+  sellerProductsCommissionTerms: string;
   commissionRuleTitle: string;
   commissionRuleSubtitle: string;
   commissionRuleFixed: string;
@@ -1217,6 +1235,23 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       ),
       every_qualifying_payment: t(`${NS}.productCommission.triggers.every_qualifying_payment`),
     },
+    productActionsMenuAria: t(`${NS}.productActions.menuAria`),
+    productActionEdit: t(`${NS}.productActions.edit`),
+    productActionCommission: t(`${NS}.productActions.commission`),
+    productActionStats: t(`${NS}.productActions.stats`),
+    productActionPreview: t(`${NS}.productActions.preview`),
+    productActionMoveUp: t(`${NS}.productActions.moveUp`),
+    productActionMoveDown: t(`${NS}.productActions.moveDown`),
+    productActionPause: t(`${NS}.productActions.pause`),
+    productActionActivate: t(`${NS}.productActions.activate`),
+    productActionArchive: t(`${NS}.productActions.archive`),
+    productActionDelete: t(`${NS}.productActions.delete`),
+    productActionMoveUnavailable: t(`${NS}.productActions.moveUnavailable`),
+    productActionDestructiveUnavailable: t(`${NS}.productActions.destructiveUnavailable`),
+    productActionChannelUnavailable: t(`${NS}.productActions.channelUnavailable`),
+    productCommissionColActions: t(`${NS}.productCommission.colActions`),
+    productCommissionPercentBlocked: t(`${NS}.productCommission.percentBlocked`),
+    productCommissionBillingIntervalHint: t(`${NS}.productCommission.billingIntervalHint`),
     sellerProductsTitle: t(`${NS}.sellerProducts.title`),
     sellerProductsSubtitle: t(`${NS}.sellerProducts.subtitle`),
     sellerProductsGeneralLink: t(`${NS}.sellerProducts.generalLink`),
@@ -1245,6 +1280,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsCopied: t(`${NS}.sellerProducts.copied`),
     sellerProductsSellerBadge: t(`${NS}.sellerProducts.sellerBadge`),
     sellerProductsKompisHint: t(`${NS}.sellerProducts.kompisHint`),
+    sellerProductsCommissionTerms: t(`${NS}.sellerProducts.commissionTerms`),
     commissionRuleTitle: t(`${NS}.commissionRule.title`),
     commissionRuleSubtitle: t(`${NS}.commissionRule.subtitle`),
     commissionRuleFixed: t(`${NS}.commissionRule.fixed`),

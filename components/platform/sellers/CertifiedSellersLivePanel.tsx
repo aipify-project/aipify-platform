@@ -10,7 +10,6 @@ import {
   type SellersActionLabels,
 } from "@/components/platform/sellers/CertifiedSellersActionPanel";
 import { UnifiedProductRegisterTable } from "@/components/platform/sellers/UnifiedProductRegisterTable";
-import type { ProductRegisterActionId } from "@/components/platform/sellers/ProductRegisterActionsMenu";
 import {
   applyAuthoritativeCorePricing,
   buildUnifiedCatalog,
@@ -1010,6 +1009,41 @@ function ProductCenterWorkspace({
     router.replace(qs ? `?${qs}` : "?", { scroll: false });
   }
 
+  const productActionLabels = {
+    menuAria: l.productActionsMenuAria,
+    edit: l.productCenterEditProduct,
+    commission: l.productActionCommission,
+    stats: l.productActionStats,
+    preview: l.productActionPreview,
+    moveUp: l.productActionMoveUp,
+    moveDown: l.productActionMoveDown,
+    pause: l.productActionPause,
+    activate: l.productActionActivate,
+    archive: l.productActionArchive,
+    delete: l.productActionDelete,
+    moveUnavailable: l.productActionMoveUnavailable,
+    destructiveUnavailable: l.productActionDestructiveUnavailable,
+    channelUnavailable: l.productActionChannelUnavailable,
+  };
+
+  async function onProductAction(productKey: string, action: "pause" | "activate" | string) {
+    if (action !== "pause" && action !== "activate") return;
+    try {
+      const res = await fetch("/api/platform/sellers/products/channels", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product_key: productKey,
+          publish_sale: action === "activate",
+        }),
+      });
+      if (res.ok) onReload();
+    } catch {
+      // Fail closed — leave row unchanged; menu already used permanent channel API.
+    }
+  }
+
   return (
     <>
       <div className="flex flex-wrap gap-2" role="tablist" aria-label={l.productCenterNavLabel ?? "Product center"}>
@@ -1053,44 +1087,9 @@ function ProductCenterWorkspace({
           onEditProduct={(productKey) => {
             router.push(`/platform/sellers/products/${encodeURIComponent(productKey)}`);
           }}
-          onProductAction={async (action: ProductRegisterActionId, productKey: string) => {
-            if (action === "edit") {
-              router.push(`/platform/sellers/products/${encodeURIComponent(productKey)}`);
-              return;
-            }
-            if (action === "commission") {
-              router.push(
-                `/platform/sellers/commission-rates?product=${encodeURIComponent(productKey)}`,
-              );
-              return;
-            }
-            if (action === "stats") {
-              router.push(
-                `/platform/sellers/commissions?product=${encodeURIComponent(productKey)}`,
-              );
-              return;
-            }
-            if (action === "preview") {
-              router.push(`/app/explore?product=${encodeURIComponent(productKey)}`);
-              return;
-            }
-            if (action === "pause" || action === "activate" || action === "archive") {
-              const body =
-                action === "archive"
-                  ? { product_key: productKey, master_active: false, publish_sale: false }
-                  : action === "pause"
-                    ? { product_key: productKey, publish_sale: false }
-                    : { product_key: productKey, publish_sale: true, master_active: true };
-              const res = await fetch("/api/platform/sellers/products/channels", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(body),
-              });
-              if (res.ok) router.refresh();
-              return;
-            }
-            // moveUp/moveDown/delete: disabled in menu until Core product rank / safe delete exist
-          }}
+          actionLabels={productActionLabels}
+          canToggleSaleChannel
+          onProductAction={onProductAction}
           labels={{
             colImage: l.registerColImage,
             colName: l.registerColName,
@@ -1116,8 +1115,6 @@ function ProductCenterWorkspace({
             pricePlanned: l.registerPricePlanned,
             priceUnavailable: actionLabels.priceNotPublished,
             commissionUnknown: l.notReported,
-            commissionNotConfigured: l.productCenterCommissionNotConfigured,
-            commissionOnceSummary: l.productCenterCommissionOnce,
             percentBlocked: actionLabels.percentUnavailable,
             empty: l.productsEmptyBody,
             channelNote: l.registerChannelNote,
@@ -1129,21 +1126,6 @@ function ProductCenterWorkspace({
             countSale: l.productCenterCountSale,
             countDraft: l.productCenterCountDraft,
             listPendingNote: listFromCore ? undefined : l.productsListMissingBody,
-            actionsMenu: {
-              openMenu: l.productCenterColActions,
-              edit: l.productCenterEditProduct,
-              commission: l.productCenterActionCommission,
-              stats: l.productCenterActionStats,
-              preview: l.productCenterActionPreview,
-              moveUp: l.productCenterActionMoveUp,
-              moveDown: l.productCenterActionMoveDown,
-              pause: l.productCenterActionPause,
-              activate: l.productCenterActionActivate,
-              archive: l.productCenterActionArchive,
-              delete: l.productCenterActionDelete,
-              orderingUnavailable: l.productCenterOrderingUnavailable,
-              deleteBlocked: l.productCenterDeleteBlocked,
-            },
           }}
         />
       ) : null}
