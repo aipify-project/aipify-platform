@@ -83,6 +83,12 @@ export function SalesPartnerSalesCommissionHubPanel({
     tab === "sales" || tab === "commissions" || tab === "settlements" ? tab : null;
 
   useEffect(() => {
+    if (params.get("tab") === "rules") {
+      router.replace("/app/sales-partner/settings?tab=commission");
+    }
+  }, [params, router]);
+
+  useEffect(() => {
     if (!licenseActive || !ledgerSurface) {
       setLedgerKind(null);
       return;

@@ -1,10 +1,14 @@
 /**
- * Server-safe rich text sanitizer for seller commission terms.
- * Allowlist only — strips scripts, event handlers, and unsafe URLs.
- * Feature owner: CUSTOMER APP (Agent 7) · Core persistence: Agent 1.
+ * Server-side allowlist sanitization for company seller commission terms HTML.
+ * Documents are not a calculation engine — strip scripts, event handlers, and
+ * unsafe URLs. Safe for Core persistence and public published reads.
  */
 
 const ALLOWED_TAGS = new Set([
+  "h1",
+  "h2",
+  "h3",
+  "h4",
   "p",
   "br",
   "strong",
@@ -15,158 +19,112 @@ const ALLOWED_TAGS = new Set([
   "ul",
   "ol",
   "li",
-  "h1",
-  "h2",
-  "h3",
-  "h4",
   "a",
+  "blockquote",
   "div",
   "span",
 ]);
 
-const ALLOWED_ATTRS: Record<string, Set<string>> = {
-  a: new Set(["href", "title", "rel", "target"]),
-  div: new Set(["style"]),
-  p: new Set(["style"]),
-  h1: new Set(["style"]),
-  h2: new Set(["style"]),
-  h3: new Set(["style"]),
-  h4: new Set(["style"]),
-  span: new Set(["style"]),
-};
+const ALLOWED_ATTRS = new Set(["href", "target", "rel", "style", "class"]);
 
-const ALLOWED_STYLE_PROPS = new Set(["text-align"]);
+const SAFE_STYLE =
+  /^(?:text-align\s*:\s*(?:left|right|center|justify)\s*;?\s*)+$/i;
 
-function isSafeHref(href: string): boolean {
-  const value = href.trim().toLowerCase();
-  if (!value) return false;
-  if (value.startsWith("#")) return true;
-  if (value.startsWith("/")) return !value.startsWith("//");
-  return value.startsWith("https://") || value.startsWith("mailto:");
+function decodeEntities(value: string): string {
+  return value
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&amp;/gi, "&");
 }
 
-function sanitizeStyle(raw: string | null): string | null {
-  if (!raw) return null;
-  const parts: string[] = [];
-  for (const decl of raw.split(";")) {
-    const [propRaw, ...rest] = decl.split(":");
-    if (!propRaw || rest.length === 0) continue;
-    const prop = propRaw.trim().toLowerCase();
-    const val = rest.join(":").trim().toLowerCase();
-    if (!ALLOWED_STYLE_PROPS.has(prop)) continue;
-    if (prop === "text-align" && ["left", "center", "right", "justify"].includes(val)) {
-      parts.push(`text-align:${val}`);
-    }
-  }
-  return parts.length ? parts.join(";") : null;
+function isSafeHref(href: string): boolean {
+  const trimmed = href.trim();
+  if (!trimmed) return false;
+  const lower = trimmed.toLowerCase();
+  if (lower.startsWith("https://")) return true;
+  if (lower.startsWith("mailto:") && !lower.includes("javascript:")) return true;
+  if (lower.startsWith("/") && !lower.startsWith("//")) return true;
+  return false;
+}
+
+function sanitizeStyle(value: string): string | null {
+  const cleaned = value.replace(/\s+/g, " ").trim();
+  if (!cleaned) return null;
+  return SAFE_STYLE.test(cleaned) ? cleaned : null;
 }
 
 /**
- * Sanitize HTML for seller commission terms.
- * Prefer DOMParser in browser / jsdom environments; Node API routes use a
- * conservative regex fallback that still strips scripts and event handlers.
+ * Sanitize rich-text HTML for seller/commission terms.
+ * Returns empty string when input is empty after strip.
  */
-export function sanitizeSellerCommissionTermsHtml(input: string): string {
-  const raw = typeof input === "string" ? input : "";
-  if (!raw.trim()) return "";
+export function sanitizeSellerCommissionTermsHtml(raw: string | null | undefined): string {
+  if (raw == null) return "";
+  const input = String(raw);
+  if (!input.trim()) return "";
 
-  if (typeof DOMParser !== "undefined") {
-    return sanitizeWithDomParser(raw);
-  }
-  return sanitizeWithRegexFallback(raw);
-}
+  // Remove dangerous blocks first.
+  let html = input
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<\/?(?:iframe|object|embed|form|input|button|svg|math|link|meta)[^>]*>/gi, "");
 
-function sanitizeWithDomParser(raw: string): string {
-  const doc = new DOMParser().parseFromString(`<div id="root">${raw}</div>`, "text/html");
-  const root = doc.getElementById("root");
-  if (!root) return "";
-  walk(root);
-  return root.innerHTML;
-}
-
-function walk(node: Element): void {
-  const children = [...node.children];
-  for (const child of children) {
-    const tag = child.tagName.toLowerCase();
-    if (!ALLOWED_TAGS.has(tag)) {
-      child.replaceWith(...Array.from(child.childNodes));
-      continue;
-    }
-    const allowed = ALLOWED_ATTRS[tag] ?? new Set<string>();
-    for (const attr of [...child.attributes]) {
-      const name = attr.name.toLowerCase();
-      if (name.startsWith("on") || name === "srcdoc") {
-        child.removeAttribute(attr.name);
-        continue;
-      }
-      if (!allowed.has(name)) {
-        child.removeAttribute(attr.name);
-        continue;
-      }
-      if (name === "href" && !isSafeHref(attr.value)) {
-        child.removeAttribute(attr.name);
-        continue;
-      }
-      if (name === "target" && attr.value !== "_blank") {
-        child.removeAttribute(attr.name);
-        continue;
-      }
-      if (name === "rel") {
-        child.setAttribute("rel", "noopener noreferrer");
-      }
-      if (name === "style") {
-        const cleaned = sanitizeStyle(attr.value);
-        if (cleaned) child.setAttribute("style", cleaned);
-        else child.removeAttribute("style");
-      }
-    }
-    if (tag === "a" && child.getAttribute("target") === "_blank") {
-      child.setAttribute("rel", "noopener noreferrer");
-    }
-    walk(child);
-  }
-}
-
-function sanitizeWithRegexFallback(raw: string): string {
-  let html = raw
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, "")
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/javascript:/gi, "");
-
-  html = html.replace(/<\/?([a-z0-9]+)([^>]*)>/gi, (full, tagRaw: string, attrsRaw: string) => {
-    const tag = tagRaw.toLowerCase();
-    const closing = full.startsWith("</");
+  html = html.replace(/<\/?([a-z0-9]+)([^>]*)>/gi, (_full, tagName: string, attrs: string) => {
+    const tag = tagName.toLowerCase();
+    const closing = _full.startsWith("</");
     if (!ALLOWED_TAGS.has(tag)) return "";
     if (closing) return `</${tag}>`;
-    if (tag === "br") return "<br />";
 
-    const allowed = ALLOWED_ATTRS[tag] ?? new Set<string>();
-    const kept: string[] = [];
-    const attrRe = /([a-zA-Z_:.-]+)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/g;
+    const safeAttrs: string[] = [];
+    const attrRe = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
     let match: RegExpExecArray | null;
-    while ((match = attrRe.exec(attrsRaw))) {
+    while ((match = attrRe.exec(attrs)) != null) {
       const name = match[1].toLowerCase();
-      const value = match[3] ?? match[4] ?? match[5] ?? "";
-      if (!allowed.has(name)) continue;
-      if (name === "href" && !isSafeHref(value)) continue;
-      if (name === "style") {
-        const cleaned = sanitizeStyle(value);
-        if (cleaned) kept.push(`style="${cleaned}"`);
+      if (name.startsWith("on")) continue;
+      if (!ALLOWED_ATTRS.has(name)) continue;
+      const value = decodeEntities(match[2] ?? match[3] ?? match[4] ?? "").trim();
+      if (name === "href") {
+        if (!isSafeHref(value)) continue;
+        safeAttrs.push(`href="${value.replace(/"/g, "&quot;")}"`);
+        safeAttrs.push('rel="noopener noreferrer"');
+        if (!safeAttrs.some((a) => a.startsWith("target="))) {
+          safeAttrs.push('target="_blank"');
+        }
         continue;
       }
-      if (name === "target" && value !== "_blank") continue;
+      if (name === "target") {
+        if (value === "_blank") safeAttrs.push('target="_blank"');
+        continue;
+      }
       if (name === "rel") {
-        kept.push('rel="noopener noreferrer"');
+        // Always force noopener via href path.
         continue;
       }
-      kept.push(`${name}="${value.replace(/"/g, "&quot;")}"`);
+      if (name === "style") {
+        const style = sanitizeStyle(value);
+        if (style) safeAttrs.push(`style="${style}"`);
+        continue;
+      }
+      if (name === "class") {
+        const cls = value.replace(/[^a-zA-Z0-9_\-\s]/g, "").trim();
+        if (cls) safeAttrs.push(`class="${cls}"`);
+      }
     }
-    if (tag === "a" && kept.some((k) => k.startsWith("target="))) {
-      if (!kept.some((k) => k.startsWith("rel="))) kept.push('rel="noopener noreferrer"');
-    }
-    return kept.length ? `<${tag} ${kept.join(" ")}>` : `<${tag}>`;
+
+    return safeAttrs.length ? `<${tag} ${safeAttrs.join(" ")}>` : `<${tag}>`;
   });
 
-  return html;
+  return html.trim();
+}
+
+/** Plain-text emptiness check after sanitize (ignores tags/whitespace). */
+export function sellerCommissionTermsBodyIsEmpty(sanitizedHtml: string): boolean {
+  const text = sanitizedHtml
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length === 0;
 }

@@ -1118,7 +1118,8 @@
       "cicScopeOrdersSales": "Ordrer og salgsinformation",
       "cicScopeInventory": "Lager",
       "cicScopeWebhooks": "Butiksbegivenheder",
-      "cicScopeGenericRead": "Læseadgang, der kræves til denne forbindelse"
+      "cicScopeGenericRead": "Læseadgang, der kræves til denne forbindelse",
+      "tabCommissionTerms": "Provisionsvilkår"
     },
     "recruitment": {
       "title": "Rekrutteringsside",

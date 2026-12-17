@@ -5,12 +5,11 @@ import {
   PUBLIC_RECRUITMENT_CORE_RPCS,
 } from "@/lib/sales-partner-commercial-product/public-recruitment-core";
 import { normalizeRecruitmentSlug } from "@/lib/sales-partner-commercial-product/public-recruitment-page";
-import { validateTermsAcceptancePayload } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
 /**
  * Public merchant recruitment application — fail-closed until Staging/Production YES.
- * Feature owner: CUSTOMER APP (Agent 2). No private data returned.
- * Seller commission terms consent is mandatory (Agent 7 UX + Agent 1 Core gate).
+ * Feature owner: CUSTOMER APP (Agent 2 apply UX + Agent 1 terms gate).
+ * Consent checkbox must never be preselected; Core rejects missing/stale terms.
  */
 export async function POST(request: Request) {
   try {
@@ -22,8 +21,10 @@ export async function POST(request: Request) {
       honeypot?: unknown;
       idempotencyKey?: unknown;
       termsAccepted?: unknown;
-      termsVersion?: unknown;
-      termsLanguage?: unknown;
+      acceptedTermsVersionId?: unknown;
+      acceptedTermsVersionNumber?: unknown;
+      acceptedTermsLocale?: unknown;
+      acceptedTermsContentHash?: unknown;
     } | null;
 
     const slug = normalizeRecruitmentSlug(
@@ -38,6 +39,24 @@ export async function POST(request: Request) {
       typeof body?.idempotencyKey === "string" && body.idempotencyKey.trim()
         ? body.idempotencyKey.trim()
         : crypto.randomUUID();
+    const termsAccepted = body?.termsAccepted === true;
+    const acceptedTermsVersionId =
+      typeof body?.acceptedTermsVersionId === "string"
+        ? body.acceptedTermsVersionId.trim()
+        : "";
+    const acceptedTermsVersionNumber =
+      typeof body?.acceptedTermsVersionNumber === "number" &&
+      Number.isInteger(body.acceptedTermsVersionNumber)
+        ? body.acceptedTermsVersionNumber
+        : null;
+    const acceptedTermsLocale =
+      typeof body?.acceptedTermsLocale === "string"
+        ? body.acceptedTermsLocale.trim().toLowerCase()
+        : "";
+    const acceptedTermsContentHash =
+      typeof body?.acceptedTermsContentHash === "string"
+        ? body.acceptedTermsContentHash.trim().toLowerCase()
+        : "";
 
     if (!slug) {
       return NextResponse.json({ ok: false, error: "invalid_slug" }, { status: 400 });
@@ -48,15 +67,20 @@ export async function POST(request: Request) {
     if (!fullName) {
       return NextResponse.json({ ok: false, error: "invalid_name" }, { status: 400 });
     }
-
-    const consent = validateTermsAcceptancePayload({
-      accepted: body?.termsAccepted === true,
-      termsVersion: body?.termsVersion,
-      language: body?.termsLanguage,
-    });
-    if (!consent.ok) {
+    if (!termsAccepted) {
       return NextResponse.json(
-        { ok: false, persisted: false, reason: consent.reason },
+        { ok: false, persisted: false, error: "consent_required" },
+        { status: 400 },
+      );
+    }
+    if (
+      !acceptedTermsVersionId ||
+      acceptedTermsVersionNumber == null ||
+      !acceptedTermsLocale ||
+      !/^[a-f0-9]{64}$/.test(acceptedTermsContentHash)
+    ) {
+      return NextResponse.json(
+        { ok: false, persisted: false, error: "stale_or_invalid_version" },
         { status: 400 },
       );
     }
@@ -80,8 +104,10 @@ export async function POST(request: Request) {
         p_honeypot: honeypot,
         p_idempotency_key: idempotencyKey,
         p_terms_accepted: true,
-        p_terms_version: consent.termsVersion,
-        p_terms_language: consent.language,
+        p_accepted_terms_version_id: acceptedTermsVersionId,
+        p_accepted_terms_version_number: acceptedTermsVersionNumber,
+        p_accepted_terms_locale: acceptedTermsLocale,
+        p_accepted_terms_content_hash: acceptedTermsContentHash,
       },
     );
 
