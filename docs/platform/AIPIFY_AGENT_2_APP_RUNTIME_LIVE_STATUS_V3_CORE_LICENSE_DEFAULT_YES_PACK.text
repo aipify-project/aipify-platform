@@ -40,7 +40,12 @@ Impact:
   Callers that treat any non-active as paused may need to accept not_configured
   (APP sidebar already maps unknown/not configured). No Stripe/auth/MFA changes.
 
-GitHub commit SHA + file links: filled in stamp commit after push.
+GitHub commit SHA: 1650e69d03569aaeb213d98aab93a57b5ae19869
+Direct links (branch agent2/app-runtime-perf-live-status-v3):
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/candidates/20261217_resolve_license_service_status_not_configured_v3.sql
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/candidates/20261217_resolve_license_service_status_not_configured_v3_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_LIVE_STATUS_V3_CORE_LICENSE_DEFAULT_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_PERFORMANCE_AND_LIVE_STATUS_V3_RESULT.text
 
 Required YES token (exact):
   YES_PRODUCTION_CORE_LICENSE_DEFAULT_NOT_CONFIGURED_V3
