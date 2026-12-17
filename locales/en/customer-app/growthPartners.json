@@ -912,7 +912,7 @@
       "ctaSettlements": "Settlements",
       "reportsTitle": "Reports",
       "reportsBody": "Export and summary reports use the same filters as the registers above.",
-      "reportsNotReady": "Report download opens when sales reporting is available for your organisation.",
+      "reportsNotReady": "Download CSV for the selected report. Empty periods include headers and verified zero totals.",
       "reportSales": "Sales report",
       "reportCommissions": "Commission report",
       "reportSettlements": "Settlement report",

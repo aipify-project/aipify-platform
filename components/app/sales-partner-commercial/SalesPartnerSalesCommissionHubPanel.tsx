@@ -550,24 +550,28 @@ export function SalesPartnerSalesCommissionHubPanel({
           <h2 className="text-base font-semibold text-[#172033]">{labels.salesHubReportsTitle}</h2>
           <p className="mt-2 text-sm text-[#64748B]">{labels.salesHubReportsBody}</p>
           <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {[
-              labels.salesHubReportSales,
-              labels.salesHubReportCommissions,
-              labels.salesHubReportSettlements,
-              labels.salesHubReportSellers,
-              labels.salesHubReportProducts,
-              labels.salesHubReportRefunds,
-            ].map((name) => (
-              <li
-                key={name}
-                className="flex min-h-12 items-center gap-2 rounded-xl border border-[#E1E5EB] px-3 text-sm text-[#172033]"
-              >
-                <FileSpreadsheet className="h-4 w-4 text-[#7950DF]" aria-hidden />
-                {name}
+            {(
+              [
+                { type: "sales", name: labels.salesHubReportSales },
+                { type: "commissions", name: labels.salesHubReportCommissions },
+                { type: "settlements", name: labels.salesHubReportSettlements },
+                { type: "sellers", name: labels.salesHubReportSellers },
+                { type: "products", name: labels.salesHubReportProducts },
+                { type: "refunds", name: labels.salesHubReportRefunds },
+              ] as const
+            ).map((report) => (
+              <li key={report.type}>
+                <a
+                  href={`/api/app/sales-partner/reports?type=${report.type}`}
+                  className="flex min-h-12 items-center gap-2 rounded-xl border border-[#E1E5EB] px-3 text-sm font-medium text-[#172033] transition hover:border-[#7950DF]/40 hover:bg-[#F0EAFE]/40"
+                >
+                  <FileSpreadsheet className="h-4 w-4 text-[#7950DF]" aria-hidden />
+                  {report.name}
+                </a>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-[#64748B]">{labels.salesHubReportsNotReady}</p>
+          <p className="mt-3 text-xs text-[#64748B]">{labels.salesHubReportsBody}</p>
         </section>
       ) : null}
 

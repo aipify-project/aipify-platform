@@ -893,7 +893,7 @@
       "ctaSettlements": "Settlements",
       "reportsTitle": "Reports",
       "reportsBody": "Export och sammanfattningsrapporter använder samma filter som registren ovan.",
-      "reportsNotReady": "Rapportnedladdning öppnas när försäljningsrapportering finns för organisationen.",
+      "reportsNotReady": "Ladda ner CSV för vald rapport. Tomma perioder inkluderar rubriker och verifierade nollsummer.",
       "reportSales": "Sales report",
       "reportCommissions": "Commission report",
       "reportSettlements": "Settlement report",

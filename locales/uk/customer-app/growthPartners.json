@@ -389,7 +389,7 @@
       "ctaSettlements": "Settlements",
       "reportsTitle": "Reports",
       "reportsBody": "Експорт і підсумкові звіти використовують ті самі фільтри, що й реєстри вище.",
-      "reportsNotReady": "Завантаження звітів відкривається, коли звітність про продажі доступна для організації.",
+      "reportsNotReady": "Завантажте CSV для вибраного звіту. Порожні періоди містять заголовки та перевірені нульові підсумки.",
       "reportSales": "Sales report",
       "reportCommissions": "Commission report",
       "reportSettlements": "Settlement report",

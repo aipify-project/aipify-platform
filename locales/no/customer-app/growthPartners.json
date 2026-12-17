@@ -893,7 +893,7 @@
       "ctaSettlements": "Oppgjør",
       "reportsTitle": "Rapporter",
       "reportsBody": "Eksport og sammendragsrapporter bruker samme filtre som registrene over.",
-      "reportsNotReady": "Nedlasting av rapporter åpner når salgsrapportering er tilgjengelig for organisasjonen.",
+      "reportsNotReady": "Last ned CSV for valgt rapport. Tomme perioder inkluderer overskrifter og bekreftede nullsummer.",
       "reportSales": "Salgsrapport",
       "reportCommissions": "Provisjonsrapport",
       "reportSettlements": "Oppgjørsrapport",

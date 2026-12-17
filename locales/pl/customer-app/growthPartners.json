@@ -389,7 +389,7 @@
       "ctaSettlements": "Settlements",
       "reportsTitle": "Reports",
       "reportsBody": "Eksport i raporty podsumowujące używają tych samych filtrów co rejestry powyżej.",
-      "reportsNotReady": "Pobieranie raportów otwiera się, gdy raportowanie sprzedaży jest dostępne dla organizacji.",
+      "reportsNotReady": "Pobierz CSV dla wybranego raportu. Puste okresy zawierają nagłówki i zweryfikowane sumy zerowe.",
       "reportSales": "Sales report",
       "reportCommissions": "Commission report",
       "reportSettlements": "Settlement report",
