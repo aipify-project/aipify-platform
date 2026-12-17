@@ -76,13 +76,13 @@ PRODUCTION_SQL_APPLIED = FALSE
 OVERALL_COMPLETE = FALSE
 
 GITHUB COMMIT
-857eaf8fb965fbc4a484b58a773e48a636efecb4
+b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93
 
 FILE LINKS
-https://github.com/aipify-project/aipify-platform/blob/857eaf8fb965fbc4a484b58a773e48a636efecb4/docs/platform/AIPIFY_AGENT_1_2_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK.text
-https://github.com/aipify-project/aipify-platform/blob/857eaf8fb965fbc4a484b58a773e48a636efecb4/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
-https://github.com/aipify-project/aipify-platform/blob/857eaf8fb965fbc4a484b58a773e48a636efecb4/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/857eaf8fb965fbc4a484b58a773e48a636efecb4/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/857eaf8fb965fbc4a484b58a773e48a636efecb4/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/857eaf8fb965fbc4a484b58a773e48a636efecb4/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/857eaf8fb965fbc4a484b58a773e48a636efecb4/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93/docs/platform/AIPIFY_AGENT_1_2_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql

@@ -93,7 +93,7 @@ AGENT 2 — GLC / isolation / Kompis
 PR / VERCEL
 ================================================================================
 PR #1079: https://github.com/aipify-project/aipify-platform/pull/1079
-Tip: 857eaf8fb965fbc4a484b58a773e48a636efecb4
+Tip: b85fbe96c5fdfa67bc10aa7801b53bd0f8cfdd93
 Vercel – aipify-platform: SUCCESS
 Vercel – aipify-platform-iz5z: SUCCESS
 Preview redeploys after flag/URL activation remain target=null (not Production)
