@@ -106,6 +106,7 @@ Ship:
   PR #1089 · merge 1e09c41c37a45cdc10b4da7705816e1d9c101768
   Commits: 325f9a700 (feature) · 99105aa3d (typecheck)
   Preview both Vercel: SUCCESS before merge
+<<<<<<< HEAD
 
 FLAGS (honest):
   CODE_LIVE                              PENDING (Production alias after merge)
@@ -113,6 +114,19 @@ FLAGS (honest):
   PERFORMANCE_IMPROVEMENT_VERIFIED       PENDING (owner perceived QA)
   OWNER_AIPIFY_SELLER_STATE_VERIFIED     TRUE (Core RO — active CSP)
   SELLER_ACCESS_STABLE                   PENDING (LIVE + owner nav QA)
+=======
+  Production READY: aipify-platform dpl_9CimyBHUBaFSPVJvzHheJot9274T
+    alias https://app.aipify.ai
+  Production READY: aipify-platform-iz5z xl0wc4w6y (both projects green)
+  On origin/main (ancestor of tip e608db876)
+
+FLAGS (honest):
+  CODE_LIVE                              TRUE
+  AUTHENTICATED_RUNTIME_MEASURED         PARTIAL
+  PERFORMANCE_IMPROVEMENT_VERIFIED       PENDING (owner perceived QA)
+  OWNER_AIPIFY_SELLER_STATE_VERIFIED     TRUE (Core RO — active CSP)
+  SELLER_ACCESS_STABLE                   PENDING (owner nav QA on LIVE)
+>>>>>>> f1af17d33 (docs(app): mark V2 CODE_LIVE after Production READY aliases)
   OWNER_UI_QA                            PENDING
   OVERALL_COMPLETE                       FALSE
 
