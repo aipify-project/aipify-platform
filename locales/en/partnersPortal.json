@@ -545,7 +545,15 @@
       "copyLink": "Copy link",
       "copyLinkOk": "Link copied.",
       "copyLinkNeedProduct": "Choose a product below before copying a public link.",
-      "statusDeactivated": "Deactivated"
+      "statusDeactivated": "Deactivated",
+      "openLink": "Open",
+      "tabMine": "My sales links",
+      "tabCreate": "Create sales link",
+      "tabHelp": "How it works",
+      "actionsCol": "Actions",
+      "productCol": "Product",
+      "allProducts": "All products",
+      "deactivateConfirm": "Deactivate this sales link? Historic records are kept."
     },
     "exam": {
       "title": "Product certification · {product}",
@@ -647,14 +655,14 @@
     },
     "overview": {
       "title": "Your partner overview",
-      "statusLabel": "Partner status",
+      "statusLabel": "Seller status",
       "partnerStatus": {
         "registered": "Registered",
         "under_review": "Under review",
         "needs_information": "More information needed",
-        "approved": "Approved",
-        "active": "Active",
-        "certified": "Certified",
+        "approved": "Active seller",
+        "active": "Active seller",
+        "certified": "Active seller",
         "in_academy": "In the Academy",
         "rejected": "Not approved",
         "suspended": "Suspended",
@@ -666,7 +674,7 @@
       "linksLabel": "Active sales links",
       "salesLabel": "Registered sales",
       "salesNone": "No sales yet",
-      "balanceLabel": "Commission balance",
+      "balanceLabel": "Earned commission",
       "balanceNone": "No commission recorded yet",
       "nextTitle": "Recommended next step",
       "nextBody": {
@@ -678,17 +686,29 @@
         "view_sales": "Your sales links are active. Follow your registered sales and their progress under My sales."
       },
       "nextCta": {
-        "train": "Go to Aipify Academy",
+        "train": "Open Academy",
         "create_link": "Create a sales link",
         "view_sales": "View my sales"
       },
       "welcome": "Welcome, {name}",
       "welcomeFallback": "Welcome",
-      "intro": "Your Certified Sales Partner workspace — certifications, sales links, and commission in one place.",
+      "intro": "Here is an overview of your sales activity.",
       "shortcutSales": "My sales",
       "shortcutLinks": "Sales links",
       "shortcutCerts": "Certifications",
-      "shortcutProfile": "My profile"
+      "shortcutProfile": "My profile",
+      "customersLabel": "My customers",
+      "customersUnavailable": "Customer count is not available yet.",
+      "awaitingEarningLabel": "Awaiting earning",
+      "earnedCommissionLabel": "Earned commission",
+      "paidCommissionLabel": "Paid commission",
+      "financialUnavailable": "Not available",
+      "shortcutProducts": "Products",
+      "shortcutMaterials": "Sales materials",
+      "shortcutAcademy": "Academy",
+      "openShortcut": "Open",
+      "kompisTitle": "Grow sales with Kompis",
+      "kompisBody": "Kompis helps you with product knowledge, sales arguments, and new customers."
     },
     "certifications": {
       "title": "Certification status by product",
@@ -1092,7 +1112,7 @@
     },
     "customers": {
       "title": "Your attributed customers",
-      "intro": "Customers whose paid subscription is linked to you. Invoices and payment methods are never shown.",
+      "intro": "Attributed demo, trial and paid customers linked to you. Invoices and payment methods are never shown.",
       "searchPlaceholder": "Search by product or status",
       "emptyTitle": "No customers yet",
       "emptyBody": "When a customer you referred starts a paid subscription, they appear here with their commission status.",
@@ -1192,7 +1212,7 @@
     },
     "bank": {
       "title": "Payout bank details",
-      "intro": "Aipify Group AS pays settlements manually. Store bank details so Finance can pay you securely.",
+      "intro": "Payout of earned commission is handled by the company you sell products for, according to that company's current commission and payout terms. Keep your bank details accurate and up to date.",
       "accountHolder": "Account holder",
       "country": "Country (ISO)",
       "currency": "Currency",
@@ -1206,7 +1226,7 @@
       "maskedLabel": "Saved (masked)",
       "noneSaved": "No payout bank details saved yet.",
       "retry": "Try again",
-      "manualPayoutNote": "There are no automatic bank payouts or Stripe Connect in this program.",
+      "manualPayoutNote": "Your bank details are handled securely. Manual payouts follow each company's payout terms — there is no automatic Stripe Connect payout in this program.",
       "cancel": "Cancel",
       "unsaved": "You have unsaved payout details. Leave only if you want to discard them.",
       "fieldErrors": {
@@ -1221,7 +1241,8 @@
         "local_account_number_required": "Enter the local account number.",
         "swift_bic_required": "SWIFT/BIC is required for this country."
       },
-      "loadError": "Payout bank details could not be loaded. Try again."
+      "loadError": "Payout bank details could not be loaded. Try again.",
+      "secureNote": "Your bank details are handled securely."
     },
     "profilePage": {
       "headerTitle": "My profile",
@@ -1268,7 +1289,34 @@
       "kompisBedrift": "Buddy Business",
       "salesPartner": "Sales Partner",
       "officialCertification": "Official certification",
-      "practiceMode": "Practice mode"
+      "practiceMode": "Practice mode",
+      "brandEyebrow": "Aipify Academy",
+      "heroTitle": "Knowledge that creates results.",
+      "heroBody": "Develop your competence, get certified, and create new sales opportunities.",
+      "tagline": "AIPIFY WORKS FOR YOU.",
+      "certificationsMetric": "My certifications",
+      "coursesMetric": "Available courses",
+      "completedMetric": "Completed certifications",
+      "tabAll": "All courses",
+      "tabMine": "My courses",
+      "tabCertificates": "My certificates",
+      "sectionTitle": "Get certified",
+      "statusCertified": "Certified",
+      "statusAvailable": "Available",
+      "chaptersLabel": "chapters · Certification",
+      "examQuestionsLabel": "exam questions",
+      "startCourse": "Start course",
+      "continueCourse": "Continue course",
+      "openCourse": "Open course",
+      "viewCertificate": "View certificate",
+      "certificatesTitle": "My certificates",
+      "certificatesBody": "Download, share and verify your certifications.",
+      "helpTitle": "Need help with the course?",
+      "helpBody": "Kompis helps you understand the course content.",
+      "backToHub": "Back to Academy",
+      "kompisWebBlurb": "Product knowledge and professional sales.",
+      "kompisBedriftBlurb": "Understand company needs.",
+      "salesPartnerBlurb": "Build a professional sales network."
     },
     "emailTemplates": {
       "title": "Email templates",
@@ -1666,7 +1714,7 @@
         "title": "How commission works",
         "subtitle": "Clear rules for monthly, yearly and one-time sales.",
         "intro": "Commission is earned from confirmed paid customer payments according to the rules below. Settlement stays manual.",
-        "percentNotLive": "Percent commission is prepared in product policy but is not live in settlement until Core is approved and tested.",
+        "percentNotLive": "",
         "illustrationNote": "Any amounts mentioned elsewhere are illustrations — not your live offer prices.",
         "toSettlement": "Open commission overview",
         "toPayout": "Edit payout details",

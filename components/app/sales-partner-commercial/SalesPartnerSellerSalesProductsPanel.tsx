@@ -353,8 +353,8 @@ export function SalesPartnerSellerSalesProductsPanel({
           {labels.sellerProductsCopy}
         </button>
         {copied === row.productId ? (
-          <span className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.sellerProductsCopied}
+          <span className="ml-3 text-xs font-medium text-[#15803D]" role="status" aria-live="polite">
+            ✓ {labels.sellerProductsCopied}
           </span>
         ) : null}
       </div>
@@ -786,8 +786,8 @@ export function SalesPartnerSellerSalesProductsPanel({
                   {labels.sellerProductsCopy}
                 </button>
                 {copied === "general" ? (
-                  <span className="text-xs text-[color:var(--aipify-text-muted)]">
-                    {labels.sellerProductsCopied}
+                  <span className="ml-3 text-xs font-medium text-[#15803D]" role="status" aria-live="polite">
+                    ✓ {labels.sellerProductsCopied}
                   </span>
                 ) : null}
               </div>

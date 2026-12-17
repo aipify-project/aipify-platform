@@ -545,7 +545,15 @@
       "copyLink": "Kopiér link",
       "copyLinkOk": "Link kopieret.",
       "copyLinkNeedProduct": "Vælg et produkt nedenfor, før du kopierer et offentligt link.",
-      "statusDeactivated": "Deaktiveret"
+      "statusDeactivated": "Deaktiveret",
+      "openLink": "Åbn",
+      "tabMine": "Mine salgslinks",
+      "tabCreate": "Opret salgslink",
+      "tabHelp": "Sådan fungerer det",
+      "actionsCol": "Handlinger",
+      "productCol": "Produkt",
+      "allProducts": "Alle produkter",
+      "deactivateConfirm": "Deaktiver dette salgslink? Historik bevares."
     },
     "exam": {
       "title": "Produktcertificering · {product}",
@@ -647,14 +655,14 @@
     },
     "overview": {
       "title": "Din partneroversigt",
-      "statusLabel": "Partnerstatus",
+      "statusLabel": "Sælgerstatus",
       "partnerStatus": {
         "registered": "Registreret",
         "under_review": "Under vurdering",
         "needs_information": "Mere information påkrævet",
-        "approved": "Godkendt",
-        "active": "Aktiv",
-        "certified": "Certificeret",
+        "approved": "Aktiv sælger",
+        "active": "Aktiv sælger",
+        "certified": "Aktiv sælger",
         "in_academy": "I akademiet",
         "rejected": "Ikke godkendt",
         "suspended": "Suspenderet",
@@ -666,7 +674,7 @@
       "linksLabel": "Aktive salgslinks",
       "salesLabel": "Registrerede salg",
       "salesNone": "Ingen salg endnu",
-      "balanceLabel": "Provisionssaldo",
+      "balanceLabel": "Optjent provision",
       "balanceNone": "Ingen provision registreret endnu",
       "nextTitle": "Anbefalet næste skridt",
       "nextBody": {
@@ -678,17 +686,29 @@
         "view_sales": "Dine salgslinks er aktive. Følg dine registrerede salg og deres fremdrift under Mit salg."
       },
       "nextCta": {
-        "train": "Gå til Aipify Academy",
+        "train": "Åbn Academy",
         "create_link": "Opret et salgslink",
         "view_sales": "Se mit salg"
       },
       "welcome": "Velkommen, {name}",
       "welcomeFallback": "Velkommen",
-      "intro": "Dit Certified Sales Partner-arbejdsområde — certificeringer, salgslinks og provision samlet.",
+      "intro": "Her er oversigten over din salgsvirksomhed.",
       "shortcutSales": "Mine salg",
       "shortcutLinks": "Salgslinks",
       "shortcutCerts": "Certificeringer",
-      "shortcutProfile": "Min profil"
+      "shortcutProfile": "Min profil",
+      "customersLabel": "Mine kunder",
+      "customersUnavailable": "Kundeantal er ikke tilgængeligt endnu.",
+      "awaitingEarningLabel": "Afventer optjening",
+      "earnedCommissionLabel": "Optjent provision",
+      "paidCommissionLabel": "Udbetalt provision",
+      "financialUnavailable": "Ikke tilgængelig",
+      "shortcutProducts": "Produkter",
+      "shortcutMaterials": "Salgsmateriale",
+      "shortcutAcademy": "Academy",
+      "openShortcut": "Åbn",
+      "kompisTitle": "Øg salget med Kompis",
+      "kompisBody": "Kompis hjælper dig med produktviden, salgsargumenter og nye kunder."
     },
     "certifications": {
       "title": "Certificeringsstatus pr. produkt",
@@ -1092,7 +1112,7 @@
     },
     "customers": {
       "title": "Dine attribuerede kunder",
-      "intro": "Kunder, hvis betalte abonnement er knyttet til dig. Fakturaer og betalingsmetoder vises aldrig.",
+      "intro": "Tilknyttede demo-, prøve- og betalende kunder knyttet til dig. Fakturaer og betalingsmetoder vises aldrig.",
       "searchPlaceholder": "Søg på produkt eller status",
       "emptyTitle": "Ingen kunder endnu",
       "emptyBody": "Når en kunde, du har henvist, starter et betalt abonnement, vises kunden her med provisionsstatus.",
@@ -1192,7 +1212,7 @@
     },
     "bank": {
       "title": "Bankoplysninger til udbetaling",
-      "intro": "Aipify Group AS betaler afregninger manuelt. Gem bankoplysninger, så Finance kan udbetale sikkert.",
+      "intro": "Udbetaling af optjent provision håndteres af selskabet, du sælger produkter for, i henhold til selskabets gældende provisions- og udbetalingsvilkår. Sørg for, at dine bankoplysninger er korrekte og opdaterede.",
       "accountHolder": "Kontoindehaver",
       "country": "Land (ISO)",
       "currency": "Valuta",
@@ -1206,7 +1226,7 @@
       "maskedLabel": "Gemt (maskeret)",
       "noneSaved": "Ingen bankoplysninger til udbetaling er gemt endnu.",
       "retry": "Prøv igen",
-      "manualPayoutNote": "Der er ingen automatiske bankudbetalinger eller Stripe Connect i dette program.",
+      "manualPayoutNote": "Dine bankoplysninger behandles sikkert. Udbetalinger følger hvert selskabs vilkår — der er ingen automatisk Stripe Connect-udbetaling i dette program.",
       "cancel": "Annuller",
       "unsaved": "Du har ikke-gemte udbetalingsoplysninger. Forlad kun siden, hvis du vil kassere dem.",
       "fieldErrors": {
@@ -1221,7 +1241,8 @@
         "local_account_number_required": "Angiv det lokale kontonummer.",
         "swift_bic_required": "SWIFT/BIC kræves for dette land."
       },
-      "loadError": "Udbetalingsoplysninger kunne ikke indlæses. Prøv igen."
+      "loadError": "Udbetalingsoplysninger kunne ikke indlæses. Prøv igen.",
+      "secureNote": "Dine bankoplysninger behandles sikkert."
     },
     "profilePage": {
       "headerTitle": "Min profil",
@@ -1268,7 +1289,34 @@
       "kompisBedrift": "Kompis Bedrift",
       "salesPartner": "Sales Partner",
       "officialCertification": "Officiel certificering",
-      "practiceMode": "Øvelsestilstand"
+      "practiceMode": "Øvelsestilstand",
+      "brandEyebrow": "Aipify Academy",
+      "heroTitle": "Viden der skaber resultater.",
+      "heroBody": "Udvikl din kompetence, bliv certificeret og skab nye salgsmuligheder.",
+      "tagline": "AIPIFY WORKS FOR YOU.",
+      "certificationsMetric": "Mine certificeringer",
+      "coursesMetric": "Tilgængelige kurser",
+      "completedMetric": "Fuldførte certificeringer",
+      "tabAll": "Alle kurser",
+      "tabMine": "Mine kurser",
+      "tabCertificates": "Mine certifikater",
+      "sectionTitle": "Bliv certificeret",
+      "statusCertified": "Certificeret",
+      "statusAvailable": "Tilgængelig",
+      "chaptersLabel": "kapitler · Certificering",
+      "examQuestionsLabel": "eksamen spørgsmål",
+      "startCourse": "Start kursus",
+      "continueCourse": "Fortsæt kursus",
+      "openCourse": "Åbn kursus",
+      "viewCertificate": "Se certifikat",
+      "certificatesTitle": "Mine certifikater",
+      "certificatesBody": "Download, del og verificer dine certificeringer.",
+      "helpTitle": "Har du brug for hjælp til kurset?",
+      "helpBody": "Kompis hjælper dig med at forstå kursindholdet.",
+      "backToHub": "Tilbage til Academy",
+      "kompisWebBlurb": "Produktviden og professionelt salg.",
+      "kompisBedriftBlurb": "Forstå virksomhedens behov.",
+      "salesPartnerBlurb": "Byg et professionelt sælgernetværk."
     },
     "emailTemplates": {
       "title": "E-mailskabeloner",
@@ -1666,7 +1714,7 @@
         "title": "Sådan fungerer provision",
         "subtitle": "Tydelige regler for månedlige, årlige og engangssalg.",
         "intro": "Provision tjenes fra bekræftede betalte kundebetalinger efter reglerne nedenfor. Afregning forbliver manuel.",
-        "percentNotLive": "Procentprovision er forberedt i produktpolitikken, men er ikke live i afregning, før Core er godkendt og testet.",
+        "percentNotLive": "",
         "illustrationNote": "Eventuelle beløb andre steder er illustrationer — ikke dine gældende tilbudspriser.",
         "toSettlement": "Åbn provisionsoversigt",
         "toPayout": "Ændr udbetalingsoplysninger",

@@ -421,7 +421,15 @@
       "copyLink": "Kopiuj link",
       "copyLinkOk": "Skopiowano link.",
       "copyLinkNeedProduct": "Wybierz produkt poniżej, zanim skopiujesz publiczny link.",
-      "statusDeactivated": "Dezaktywowany"
+      "statusDeactivated": "Dezaktywowany",
+      "openLink": "Otwórz",
+      "tabMine": "Moje linki sprzedażowe",
+      "tabCreate": "Utwórz link sprzedażowy",
+      "tabHelp": "Jak to działa",
+      "actionsCol": "Działania",
+      "productCol": "Produkt",
+      "allProducts": "Wszystkie produkty",
+      "deactivateConfirm": "Dezaktywować ten link sprzedażowy? Historia zostanie zachowana."
     },
     "exam": {
       "title": "Certyfikacja produktu · {product}",
@@ -523,14 +531,14 @@
     },
     "overview": {
       "title": "Twój przegląd partnera",
-      "statusLabel": "Status partnera",
+      "statusLabel": "Status sprzedawcy",
       "partnerStatus": {
         "registered": "Zarejestrowany",
         "under_review": "W trakcie oceny",
         "needs_information": "Potrzebne dodatkowe informacje",
-        "approved": "Zatwierdzony",
-        "active": "Aktywny",
-        "certified": "Certyfikowany",
+        "approved": "Aktywny sprzedawca",
+        "active": "Aktywny sprzedawca",
+        "certified": "Aktywny sprzedawca",
         "in_academy": "W Akademii",
         "rejected": "Niezatwierdzony",
         "suspended": "Zawieszony",
@@ -542,7 +550,7 @@
       "linksLabel": "Aktywne linki sprzedażowe",
       "salesLabel": "Zarejestrowana sprzedaż",
       "salesNone": "Brak sprzedaży",
-      "balanceLabel": "Saldo prowizji",
+      "balanceLabel": "Naliczona prowizja",
       "balanceNone": "Brak zarejestrowanej prowizji",
       "nextTitle": "Zalecany następny krok",
       "nextBody": {
@@ -554,17 +562,29 @@
         "view_sales": "Twoje linki sprzedażowe są aktywne. Śledź zarejestrowaną sprzedaż i jej postęp w sekcji Moja sprzedaż."
       },
       "nextCta": {
-        "train": "Przejdź do Aipify Academy",
+        "train": "Otwórz Academy",
         "create_link": "Utwórz link sprzedażowy",
         "view_sales": "Zobacz moją sprzedaż"
       },
       "welcome": "Witaj, {name}",
       "welcomeFallback": "Witaj",
-      "intro": "Przestrzeń Certified Sales Partner — certyfikaty, linki sprzedażowe i prowizje w jednym miejscu.",
+      "intro": "Oto przegląd Twojej działalności sprzedażowej.",
       "shortcutSales": "Moja sprzedaż",
       "shortcutLinks": "Linki sprzedażowe",
       "shortcutCerts": "Certyfikaty",
-      "shortcutProfile": "Mój profil"
+      "shortcutProfile": "Mój profil",
+      "customersLabel": "Moi klienci",
+      "customersUnavailable": "Liczba klientów nie jest jeszcze dostępna.",
+      "awaitingEarningLabel": "Oczekuje na naliczenie",
+      "earnedCommissionLabel": "Naliczona prowizja",
+      "paidCommissionLabel": "Wypłacona prowizja",
+      "financialUnavailable": "Niedostępne",
+      "shortcutProducts": "Produkty",
+      "shortcutMaterials": "Materiały sprzedażowe",
+      "shortcutAcademy": "Academy",
+      "openShortcut": "Otwórz",
+      "kompisTitle": "Zwiększ sprzedaż z Kompis",
+      "kompisBody": "Kompis pomaga w wiedzy o produktach, argumentach sprzedażowych i nowych klientach."
     },
     "certifications": {
       "title": "Status certyfikatu według produktu",
@@ -969,7 +989,7 @@
     },
     "customers": {
       "title": "Twoi przypisani klienci",
-      "intro": "Klienci, których płatna subskrypcja jest powiązana z Tobą. Faktury i metody płatności nigdy nie są pokazywane.",
+      "intro": "Przypisani klienci demo, trial i płatni powiązani z Tobą. Faktury i metody płatności nigdy nie są pokazywane.",
       "searchPlaceholder": "Szukaj według produktu lub statusu",
       "emptyTitle": "Brak klientów",
       "emptyBody": "Gdy polecony przez Ciebie klient rozpocznie płatną subskrypcję, pojawi się tutaj ze statusem prowizji.",
@@ -1069,7 +1089,7 @@
     },
     "bank": {
       "title": "Dane bankowe do wypłat",
-      "intro": "Aipify Group AS wypłaca rozliczenia ręcznie. Zapisz dane bankowe, aby Finance mogło wypłacić bezpiecznie.",
+      "intro": "Wypłatę naliczonej prowizji obsługuje firma, dla której sprzedajesz produkty, zgodnie z jej aktualnymi warunkami prowizji i wypłat. Upewnij się, że dane bankowe są poprawne i aktualne.",
       "accountHolder": "Właściciel konta",
       "country": "Kraj (ISO)",
       "currency": "Waluta",
@@ -1083,7 +1103,7 @@
       "maskedLabel": "Zapisano (zamaskowane)",
       "noneSaved": "Brak zapisanych danych bankowych do wypłat.",
       "retry": "Spróbuj ponownie",
-      "manualPayoutNote": "W tym programie nie ma automatycznych wypłat bankowych ani Stripe Connect.",
+      "manualPayoutNote": "Twoje dane bankowe są przetwarzane bezpiecznie. Wypłaty następują według warunków każdej firmy — w tym programie nie ma automatycznej wypłaty Stripe Connect.",
       "cancel": "Anuluj",
       "unsaved": "Masz niezapisane dane wypłaty. Opuść stronę tylko wtedy, gdy chcesz je odrzucić.",
       "fieldErrors": {
@@ -1098,7 +1118,8 @@
         "local_account_number_required": "Wpisz lokalny numer konta.",
         "swift_bic_required": "SWIFT/BIC jest wymagany dla tego kraju."
       },
-      "loadError": "Nie udało się wczytać danych do wypłaty. Spróbuj ponownie."
+      "loadError": "Nie udało się wczytać danych do wypłaty. Spróbuj ponownie.",
+      "secureNote": "Twoje dane bankowe są przetwarzane bezpiecznie."
     },
     "profilePage": {
       "headerTitle": "Mój profil",
@@ -1145,7 +1166,34 @@
       "kompisBedrift": "Buddy Business",
       "salesPartner": "Sales Partner",
       "officialCertification": "Oficjalna certyfikacja",
-      "practiceMode": "Tryb ćwiczeń"
+      "practiceMode": "Tryb ćwiczeń",
+      "brandEyebrow": "Aipify Academy",
+      "heroTitle": "Wiedza, która tworzy wyniki.",
+      "heroBody": "Rozwijaj kompetencje, zdobądź certyfikat i twórz nowe możliwości sprzedaży.",
+      "tagline": "AIPIFY WORKS FOR YOU.",
+      "certificationsMetric": "Moje certyfikaty",
+      "coursesMetric": "Dostępne kursy",
+      "completedMetric": "Ukończone certyfikaty",
+      "tabAll": "Wszystkie kursy",
+      "tabMine": "Moje kursy",
+      "tabCertificates": "Moje certyfikaty",
+      "sectionTitle": "Uzyskaj certyfikat",
+      "statusCertified": "Certyfikowany",
+      "statusAvailable": "Dostępny",
+      "chaptersLabel": "rozdziały · Certyfikacja",
+      "examQuestionsLabel": "pytań egzaminacyjnych",
+      "startCourse": "Rozpocznij kurs",
+      "continueCourse": "Kontynuuj kurs",
+      "openCourse": "Otwórz kurs",
+      "viewCertificate": "Zobacz certyfikat",
+      "certificatesTitle": "Moje certyfikaty",
+      "certificatesBody": "Pobieraj, udostępniaj i weryfikuj swoje certyfikaty.",
+      "helpTitle": "Potrzebujesz pomocy z kursem?",
+      "helpBody": "Kompis pomaga zrozumieć treść kursu.",
+      "backToHub": "Wróć do Academy",
+      "kompisWebBlurb": "Wiedza o produkcie i profesjonalna sprzedaż.",
+      "kompisBedriftBlurb": "Zrozum potrzeby firmy.",
+      "salesPartnerBlurb": "Zbuduj profesjonalną sieć sprzedawców."
     },
     "emailTemplates": {
       "title": "Szablony e-mail",
@@ -1543,7 +1591,7 @@
         "title": "Jak działa prowizja",
         "subtitle": "Jasne zasady dla sprzedaży miesięcznej, rocznej i jednorazowej.",
         "intro": "Prowizja powstaje z potwierdzonych płatności klientów według reguł poniżej. Rozliczenie pozostaje ręczne.",
-        "percentNotLive": "Prowizja procentowa jest przygotowana w polityce produktu, ale nie jest aktywna w rozliczeniach, dopóki Core nie zostanie zatwierdzone i przetestowane.",
+        "percentNotLive": "",
         "illustrationNote": "Kwoty gdzie indziej są ilustracjami — nie Twoimi bieżącymi cenami oferty.",
         "toSettlement": "Otwórz przegląd prowizji",
         "toPayout": "Zmień dane do wypłaty",

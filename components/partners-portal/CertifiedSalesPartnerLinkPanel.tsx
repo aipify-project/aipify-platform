@@ -60,6 +60,14 @@ export type CspLinkLabels = {
   copyLink: string;
   copyLinkOk: string;
   copyLinkNeedProduct: string;
+  openLink: string;
+  tabMine: string;
+  tabCreate: string;
+  tabHelp: string;
+  actionsCol: string;
+  productCol: string;
+  allProducts: string;
+  deactivateConfirm: string;
   social: CspSocialPickerLabels;
 };
 
@@ -105,6 +113,7 @@ export function CertifiedSalesPartnerLinkPanel({
   const [social, setSocial] = useState<CspSocialPlatform[]>([]);
   const [otherChannel, setOtherChannel] = useState<string>("referral_link");
   const [productKey, setProductKey] = useState("");
+  const [tab, setTab] = useState<"mine" | "create" | "help">("mine");
 
   const options = useMemo(() => {
     if (!portal) return [];
@@ -209,10 +218,52 @@ export function CertifiedSalesPartnerLinkPanel({
     }
   }
 
+  function openExisting(code: string, channel: string | null) {
+    const key = productKey || options.find((o) => o.certified)?.key || "";
+    const productUrl = key
+      ? buildCspLinkUrl(window.location.origin, { code, channel }, key)
+      : null;
+    const url =
+      productUrl ??
+      `${window.location.origin}/r/${encodeURIComponent(code)}${
+        channel ? `?channel=${encodeURIComponent(channel)}` : "?channel=referral_link"
+      }`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   return (
     <div className="w-full space-y-6">
       {guide ? <SalesExperienceHero hero={guide} /> : null}
-      {attribution ? (
+      <div
+        className="flex flex-wrap gap-4 border-b border-[#E3E5EF] pb-3 text-sm font-semibold"
+        role="tablist"
+        aria-label={labels.title}
+      >
+        {(
+          [
+            ["mine", labels.tabMine],
+            ["create", labels.tabCreate],
+            ["help", labels.tabHelp],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            onClick={() => setTab(id)}
+            className={
+              tab === id
+                ? "text-[#7C3AED] underline decoration-2 underline-offset-8"
+                : "text-[#667085]"
+            }
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "help" && attribution ? (
         <section className="rounded-2xl border border-[#E8E4F2] bg-white p-5">
           <h2 className="text-xl font-semibold text-[#1E293B]">{attribution.title}</h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#475569]">{attribution.body}</p>
@@ -231,6 +282,8 @@ export function CertifiedSalesPartnerLinkPanel({
           <p className="mt-1 text-sm leading-relaxed text-[#475569]">{attribution.flowBody}</p>
         </section>
       ) : null}
+
+      {tab === "mine" ? (
       <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
         <h2 className="text-lg font-semibold">{labels.existingTitle}</h2>
         {linksState.phase === "unavailable" ? (
@@ -244,18 +297,17 @@ export function CertifiedSalesPartnerLinkPanel({
             <table className="min-w-full text-left text-sm">
               <thead className="text-[color:var(--aipify-text-secondary)]">
                 <tr>
-                  <th className="px-3 py-2 font-medium">{labels.codeCol}</th>
+                  <th className="px-3 py-2 font-medium">{labels.productCol}</th>
                   <th className="px-3 py-2 font-medium">{labels.channel}</th>
                   <th className="px-3 py-2 font-medium">{labels.visitsCol}</th>
                   <th className="px-3 py-2 font-medium">{labels.statusActive}</th>
-                  <th className="px-3 py-2 font-medium">{labels.copyLink}</th>
-                  <th className="px-3 py-2 font-medium">{labels.deactivate}</th>
+                  <th className="px-3 py-2 font-medium">{labels.actionsCol}</th>
                 </tr>
               </thead>
               <tbody>
                 {linksState.links.map((link) => (
                   <tr key={link.code} className="border-t border-[color:var(--aipify-border)]">
-                    <td className="px-3 py-2 font-mono">{link.code}</td>
+                    <td className="px-3 py-2">{labels.allProducts}</td>
                     <td className="px-3 py-2">
                       {link.channel
                         ? labels.channels[link.channel] ??
@@ -275,28 +327,37 @@ export function CertifiedSalesPartnerLinkPanel({
                     </td>
                     <td className="px-3 py-2">
                       {link.active ? (
-                        <button
-                          type="button"
-                          disabled={pending}
-                          onClick={() => void copyExisting(link.code, link.channel)}
-                          className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
-                        >
-                          {labels.copyLink}
-                        </button>
-                      ) : (
-                        <span className="text-xs text-[color:var(--aipify-text-secondary)]">—</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2">
-                      {link.active ? (
-                        <button
-                          type="button"
-                          disabled={deactivatingCode === link.code || pending}
-                          onClick={() => void onDeactivate(link.code)}
-                          className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
-                        >
-                          {labels.deactivate}
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            disabled={pending}
+                            onClick={() => void copyExisting(link.code, link.channel)}
+                            className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
+                          >
+                            {labels.copyLink}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={pending}
+                            onClick={() => openExisting(link.code, link.channel)}
+                            className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
+                          >
+                            {labels.openLink}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={deactivatingCode === link.code || pending}
+                            onClick={() => {
+                              if (window.confirm(labels.deactivateConfirm)) {
+                                void onDeactivate(link.code);
+                              }
+                            }}
+                            className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
+                            aria-label={labels.deactivate}
+                          >
+                            ⋯
+                          </button>
+                        </div>
                       ) : (
                         <span className="text-xs text-[color:var(--aipify-text-secondary)]">—</span>
                       )}
@@ -308,7 +369,9 @@ export function CertifiedSalesPartnerLinkPanel({
           </div>
         ) : null}
       </section>
+      ) : null}
 
+      {tab === "create" ? (
       <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
         <h2 className="text-lg font-semibold">{labels.title}</h2>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.howItWorks}</p>
@@ -390,17 +453,28 @@ export function CertifiedSalesPartnerLinkPanel({
           >
             <p className="break-all">{message.text}</p>
             {createdUrl ? (
-              <button
-                type="button"
-                onClick={() => void copy()}
-                className="mt-2 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
-              >
-                {copied ? labels.copied : labels.copy}
-              </button>
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => void copy()}
+                  className="text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+                >
+                  {copied ? labels.copied : labels.copy}
+                </button>
+                <a
+                  href={createdUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+                >
+                  {labels.openLink}
+                </a>
+              </div>
             ) : null}
           </div>
         ) : null}
       </section>
+      ) : null}
     </div>
   );
 }

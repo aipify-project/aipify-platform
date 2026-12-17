@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Building2, GraduationCap, Handshake } from "lucide-react";
+import { ArrowLeft, Building2, GraduationCap, Handshake } from "lucide-react";
 import {
   CertifiedSalesPartnerExamPanel,
   type CspExamLabels,
@@ -30,6 +30,40 @@ export type CspAcademyHubLabels = {
   salesPartner: string;
   officialCertification: string;
   practiceMode: string;
+  /** Portal-first hero */
+  brandEyebrow: string;
+  heroTitle: string;
+  heroBody: string;
+  tagline: string;
+  certificationsMetric: string;
+  coursesMetric: string;
+  completedMetric: string;
+  tabAll: string;
+  tabMine: string;
+  tabCertificates: string;
+  sectionTitle: string;
+  statusCertified: string;
+  statusAvailable: string;
+  chaptersLabel: string;
+  examQuestionsLabel: string;
+  startCourse: string;
+  continueCourse: string;
+  openCourse: string;
+  viewCertificate: string;
+  certificatesTitle: string;
+  certificatesBody: string;
+  helpTitle: string;
+  helpBody: string;
+  backToHub: string;
+  kompisWebBlurb: string;
+  kompisBedriftBlurb: string;
+  salesPartnerBlurb: string;
+};
+
+const COURSE_ART: Record<CspAcademyProductId, string> = {
+  kompis_web: "/brand/academy/kompis_web.svg",
+  kompis_bedrift: "/brand/academy/kompis_bedrift.svg",
+  sales_partner: "/brand/academy/sales_partner.svg",
 };
 
 export function CertifiedSalesPartnerTrainingClient({
@@ -38,6 +72,7 @@ export function CertifiedSalesPartnerTrainingClient({
   examLabels,
   hubLabels,
   learning,
+  initialProduct,
 }: {
   locale: string;
   lessonsLabels: CspLessonsLabels;
@@ -50,12 +85,25 @@ export function CertifiedSalesPartnerTrainingClient({
     passedStatus: string;
     notPassedStatus: string;
   };
+  /** Deep-link into a course (product CTA). Hub remains the default entry. */
+  initialProduct?: CspAcademyProductId | null;
 }) {
   const portal = useCspPortal();
   const [examPhase, setExamPhase] = useState<CspExamPhase>("idle");
   const [examOpen, setExamOpen] = useState(false);
-  const [product, setProduct] = useState<CspAcademyProductId>("kompis_web");
+  const [hubTab, setHubTab] = useState<"all" | "mine" | "certificates">("all");
+  const [view, setView] = useState<"hub" | "course">(initialProduct ? "course" : "hub");
+  const [product, setProduct] = useState<CspAcademyProductId>(initialProduct ?? "kompis_web");
   const examActive = examPhase === "starting" || examPhase === "in_progress" || examPhase === "submitting";
+
+  const presentations = useMemo(
+    () =>
+      ACADEMY_VISIBLE_PRODUCT_TABS.map((id) => ({
+        id,
+        presentation: buildAcademyProductPresentation(id, locale),
+      })),
+    [locale],
+  );
 
   const presentation = useMemo(
     () => buildAcademyProductPresentation(product, locale),
@@ -88,6 +136,15 @@ export function CertifiedSalesPartnerTrainingClient({
     chapters: presentation.lessons.length,
   };
 
+  const passedCount = presentations.filter(({ id }) => {
+    const cert = portal?.overview.certifications.find((c) => c.productKey === id);
+    const row = portal?.overview.products.find((p) => p.productKey === id);
+    return cert?.status === "passed" || row?.certificationStatus === "passed";
+  }).length;
+  const courseCount = presentations.length;
+  const completedPct =
+    courseCount === 0 ? 0 : Math.round((passedCount / courseCount) * 100);
+
   const tabItems = ACADEMY_VISIBLE_PRODUCT_TABS.map((id) => {
     const label =
       id === "kompis_web"
@@ -106,8 +163,190 @@ export function CertifiedSalesPartnerTrainingClient({
     return { id, label, icon };
   });
 
+  function openCourse(id: CspAcademyProductId) {
+    setProduct(id);
+    setExamOpen(false);
+    setExamPhase("idle");
+    setView("course");
+  }
+
+  function isPassed(id: CspAcademyProductId): boolean {
+    const cert = portal?.overview.certifications.find((c) => c.productKey === id);
+    const row = portal?.overview.products.find((p) => p.productKey === id);
+    return cert?.status === "passed" || row?.certificationStatus === "passed";
+  }
+
+  const visibleCourses = presentations.filter(({ id }) => {
+    if (hubTab === "all") return true;
+    if (hubTab === "mine") return true;
+    if (hubTab === "certificates") return isPassed(id);
+    return true;
+  });
+
+  if (view === "hub") {
+    return (
+      <div className="space-y-6">
+        <header className="overflow-hidden rounded-2xl border border-[#E3E5EF] bg-[#F0EAFE] px-6 py-8 sm:px-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#7C3AED]">
+            {hubLabels.brandEyebrow}
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#20283A] sm:text-3xl">
+            {hubLabels.heroTitle}
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#667085]">{hubLabels.heroBody}</p>
+          <p className="mt-3 text-sm font-bold uppercase tracking-wide text-[#7C3AED]">
+            {hubLabels.tagline}
+          </p>
+        </header>
+
+        <dl className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm">
+            <dt className="text-xs font-medium text-[#667085]">{hubLabels.certificationsMetric}</dt>
+            <dd className="mt-2 text-3xl font-bold text-[#20283A]">{passedCount}</dd>
+          </div>
+          <div className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm">
+            <dt className="text-xs font-medium text-[#667085]">{hubLabels.coursesMetric}</dt>
+            <dd className="mt-2 text-3xl font-bold text-[#20283A]">{courseCount}</dd>
+          </div>
+          <div className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm">
+            <dt className="text-xs font-medium text-[#667085]">{hubLabels.completedMetric}</dt>
+            <dd className="mt-2 text-3xl font-bold text-[#20283A]">{completedPct} %</dd>
+          </div>
+        </dl>
+
+        <div
+          className="flex flex-wrap gap-4 border-b border-[#E3E5EF] pb-3 text-sm font-semibold"
+          role="tablist"
+          aria-label={hubLabels.productTabsLabel}
+        >
+          {(
+            [
+              ["all", hubLabels.tabAll],
+              ["mine", hubLabels.tabMine],
+              ["certificates", hubLabels.tabCertificates],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={hubTab === id}
+              onClick={() => setHubTab(id)}
+              className={
+                hubTab === id
+                  ? "text-[#7C3AED] underline decoration-2 underline-offset-8"
+                  : "text-[#667085]"
+              }
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {hubTab !== "certificates" ? (
+          <section className="space-y-4">
+            <h2 className="text-xl font-semibold text-[#20283A]">{hubLabels.sectionTitle}</h2>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {visibleCourses.map(({ id, presentation: course }) => {
+                const passed = isPassed(id);
+                const cta = passed
+                  ? hubLabels.viewCertificate
+                  : hubLabels.startCourse;
+                return (
+                  <article
+                    key={id}
+                    className="flex flex-col rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- local SVG course art */}
+                    <img
+                      src={COURSE_ART[id]}
+                      alt=""
+                      width={960}
+                      height={540}
+                      className="aspect-video w-full rounded-[10px] object-cover"
+                    />
+                    <p
+                      className={`mt-3 text-sm font-semibold ${
+                        passed ? "text-[#15803D]" : "text-[#7C3AED]"
+                      }`}
+                    >
+                      {passed ? hubLabels.statusCertified : hubLabels.statusAvailable}
+                    </p>
+                    <h3 className="mt-1 text-xl font-semibold text-[#20283A]">
+                      {course.productName}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#667085]">
+                      {id === "kompis_web"
+                        ? hubLabels.kompisWebBlurb
+                        : id === "kompis_bedrift"
+                          ? hubLabels.kompisBedriftBlurb
+                          : hubLabels.salesPartnerBlurb}
+                    </p>
+                    <p className="mt-2 text-sm text-[#667085]">
+                      {id === "kompis_web"
+                        ? `${course.lessons.length} ${hubLabels.chaptersLabel}`
+                        : `${course.questionsPerAttempt} ${hubLabels.examQuestionsLabel}`}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openCourse(id)}
+                      className="mt-4 inline-flex min-h-11 w-fit items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
+                    >
+                      {cta}
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ) : (
+          <section className="rounded-2xl border border-[#E3E5EF] bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-[#20283A]">{hubLabels.certificatesTitle}</h2>
+            <p className="mt-2 text-sm text-[#667085]">{hubLabels.certificatesBody}</p>
+            <ul className="mt-4 space-y-3">
+              {presentations
+                .filter(({ id }) => isPassed(id))
+                .map(({ id, presentation: course }) => (
+                  <li
+                    key={id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E3E5EF] px-4 py-3"
+                  >
+                    <span className="font-semibold text-[#20283A]">{course.productName}</span>
+                    <a
+                      href={`/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(id)}`}
+                      className="text-sm font-semibold text-[#7C3AED]"
+                    >
+                      {hubLabels.viewCertificate}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-[#7C3AED]">{hubLabels.helpTitle}</h2>
+          <p className="mt-1 text-sm text-[#667085]">{hubLabels.helpBody}</p>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
+      <button
+        type="button"
+        onClick={() => {
+          setView("hub");
+          setExamOpen(false);
+          setExamPhase("idle");
+        }}
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#7C3AED]"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        {hubLabels.backToHub}
+      </button>
+
       {learning ? (
         <LearningPath
           title={learning.title}

@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Award, GraduationCap, Link2, ShoppingBag, UserRound, Wallet } from "lucide-react";
+import {
+  BookOpen,
+  GraduationCap,
+  Link2,
+  Package,
+  ShoppingBag,
+  Sparkles,
+  Users,
+  Wallet,
+} from "lucide-react";
 import { GuidedEmptyState, LearningPath, SalesActionCard, SalesExperienceHero, SalesGuidanceStepper } from "./sales-experience";
 import type { EmptyStateModel, GuidanceStepModel, LearningStageModel, SalesHeroModel, SuggestionModel } from "./sales-experience";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -22,6 +31,10 @@ import {
   cspSocialPlatformSupportsWebShare,
   type CspSocialPlatform,
 } from "@/lib/certified-sales-partner/social-share";
+import {
+  parseCspCustomerRows,
+  type CspCustomerRow,
+} from "@/lib/certified-sales-partner/partner-leads-customers";
 import {
   deriveCspNextAction,
   parseCspSaleRows,
@@ -50,6 +63,10 @@ export type CspOverviewLabels = {
   shortcutLinks: string;
   shortcutCerts: string;
   shortcutProfile: string;
+  shortcutProducts: string;
+  shortcutMaterials: string;
+  shortcutAcademy: string;
+  openShortcut: string;
   statusLabel: string;
   partnerStatus: CspStatusLabels;
   certificationsLabel: string;
@@ -59,8 +76,16 @@ export type CspOverviewLabels = {
   linksLabel: string;
   salesLabel: string;
   salesNone: string;
+  customersLabel: string;
+  customersUnavailable: string;
+  awaitingEarningLabel: string;
+  earnedCommissionLabel: string;
+  paidCommissionLabel: string;
+  financialUnavailable: string;
   balanceLabel: string;
   balanceNone: string;
+  kompisTitle: string;
+  kompisBody: string;
   nextTitle: string;
   nextBody: CspStatusLabels;
   nextCta: CspStatusLabels;
@@ -334,6 +359,11 @@ export type CspHomeExperience = {
   metricsNote: string;
 };
 
+const AWAITING_SALE_STATUSES = new Set([
+  "registered_awaiting_second_payment",
+  "pending_possible",
+]);
+
 /** Partner dashboard — real metrics from the Core portal bundle; absent data is never faked. */
 export function CertifiedSalesPartnerOverviewPanel({
   labels,
@@ -345,6 +375,11 @@ export function CertifiedSalesPartnerOverviewPanel({
   experience?: CspHomeExperience;
 }) {
   const portal = useCspPortal();
+  const { state: customersState } = useCspList<CspCustomerRow>(
+    "/api/certified-sales-partner/customers",
+    parseCspCustomerRows,
+    portal !== null,
+  );
   if (!portal) return null;
 
   const next = deriveCspNextAction(portal);
@@ -363,45 +398,45 @@ export function CertifiedSalesPartnerOverviewPanel({
           total: portal.publishedProductCount,
         });
 
-  const shortcuts = [
-    { href: "/app/sales-partner/products", label: labels.shortcutSales, icon: ShoppingBag },
-    { href: "/app/sales-partner/links", label: labels.shortcutLinks, icon: Link2 },
-    { href: "/app/sales-partner/certificates", label: labels.shortcutCerts, icon: Award },
-    { href: "/app/profile", label: labels.shortcutProfile, icon: UserRound },
+  const awaitingSaleCount = Object.entries(portal.salesByStatus).reduce(
+    (sum, [key, count]) => (AWAITING_SALE_STATUSES.has(key) ? sum + count : sum),
+    0,
+  );
+  const paidSaleCount = portal.salesByStatus.paid ?? 0;
+  const ledgerEntries = Object.entries(portal.ledgerByCurrency);
+  const ledgerEmpty = ledgerEntries.length === 0 || ledgerEntries.every(([, amount]) => amount === 0);
+
+  const customersValue =
+    customersState.phase === "ready"
+      ? customersState.rows.length
+      : customersState.phase === "error"
+        ? labels.customersUnavailable
+        : "…";
+
+  const navCards = [
+    { href: "/app/sales-partner/products", label: labels.shortcutProducts, icon: Package },
+    { href: "/app/sales-partner/materials", label: labels.shortcutMaterials, icon: BookOpen },
+    { href: "/app/sales-partner/academy", label: labels.shortcutAcademy, icon: GraduationCap },
   ] as const;
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="csp-overview-title" className="text-xl font-semibold text-[#1E293B]">
+          <h2 id="csp-overview-title" className="text-2xl font-semibold tracking-tight text-[#20283A]">
             {welcome}
           </h2>
-          <p className="mt-1 text-sm text-[#64748B]">{labels.intro}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <AipifyStatusBadge tone={approved ? "success" : "info"} label={lookup(labels.partnerStatus, status)} />
-          <span className="text-sm text-[#64748B]">{labels.statusLabel}</span>
+          <p className="mt-1 text-sm text-[#667085]">
+            {labels.intro}
+            <span className="mx-2 text-[#E3E5EF]" aria-hidden>
+              ·
+            </span>
+            <span className="sr-only">{labels.statusLabel}: </span>
+            <AipifyStatusBadge tone={approved ? "success" : "info"} label={lookup(labels.partnerStatus, status)} />
+          </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {shortcuts.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E8E4F2] bg-white px-3 text-sm font-semibold text-[#1E293B]"
-            >
-              <Icon className="h-4 w-4 text-[#7C3AED]" aria-hidden />
-              {item.label}
-            </Link>
-          );
-        })}
-      </div>
-
-      {experience?.metricsNote ? <p className="text-xs text-[#64748B]">{experience.metricsNote}</p> : null}
       <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <AipifyStatCard
           label={labels.certificationsLabel}
@@ -420,7 +455,24 @@ export function CertifiedSalesPartnerOverviewPanel({
           icon={<ShoppingBag className="h-5 w-5" aria-hidden />}
         />
         <AipifyStatCard
-          label={labels.balanceLabel}
+          label={labels.customersLabel}
+          value={customersValue}
+          icon={<Users className="h-5 w-5" aria-hidden />}
+        />
+      </dl>
+
+      <dl className="grid gap-3 sm:grid-cols-3">
+        <AipifyStatCard
+          label={labels.awaitingEarningLabel}
+          value={
+            awaitingSaleCount === 0
+              ? formatEmptyCommissionBalance("NOK")
+              : labels.financialUnavailable
+          }
+          icon={<Wallet className="h-5 w-5" aria-hidden />}
+        />
+        <AipifyStatCard
+          label={labels.earnedCommissionLabel}
           value={
             <BalanceText
               balances={portal.ledgerByCurrency}
@@ -429,21 +481,23 @@ export function CertifiedSalesPartnerOverviewPanel({
               emptyAsZero
             />
           }
-          hint={
-            Object.keys(portal.ledgerByCurrency).length === 0 ||
-            Object.values(portal.ledgerByCurrency).every((amount) => amount === 0)
-              ? labels.balanceNone
-              : undefined
+          hint={ledgerEmpty ? labels.balanceNone : undefined}
+          icon={<Wallet className="h-5 w-5" aria-hidden />}
+        />
+        <AipifyStatCard
+          label={labels.paidCommissionLabel}
+          value={
+            paidSaleCount === 0 ? formatEmptyCommissionBalance("NOK") : labels.financialUnavailable
           }
           icon={<Wallet className="h-5 w-5" aria-hidden />}
         />
       </dl>
 
       <AipifyCard aria-labelledby="csp-next-title">
-        <h2 id="csp-next-title" className="text-lg font-semibold text-[#1E293B]">
+        <h2 id="csp-next-title" className="text-lg font-semibold text-[#20283A]">
           {labels.nextTitle}
         </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#64748B]">{labels.nextBody[next.key]}</p>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#667085]">{labels.nextBody[next.key]}</p>
         {next.href && labels.nextCta[next.key] ? (
           <Link
             href={next.href}
@@ -453,6 +507,48 @@ export function CertifiedSalesPartnerOverviewPanel({
           </Link>
         ) : null}
       </AipifyCard>
+
+      <section
+        className="rounded-2xl border border-[#E3E5EF] bg-[#F0EAFE] p-5 sm:p-6"
+        aria-labelledby="csp-kompis-title"
+      >
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7C3AED]">
+            <Sparkles className="h-4 w-4" aria-hidden />
+          </span>
+          <div>
+            <h2 id="csp-kompis-title" className="text-lg font-semibold text-[#7C3AED]">
+              {labels.kompisTitle}
+            </h2>
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#667085]">{labels.kompisBody}</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        {navCards.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm transition hover:border-[#C4B5FD]"
+            >
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold text-[#20283A]">{item.label}</h3>
+                  <p className="mt-0.5 text-sm font-semibold text-[#7C3AED]">
+                    {labels.openShortcut} ↗
+                  </p>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
 
       {experience ? (
         <details className="rounded-2xl border border-[#E8E4F2] bg-white p-4 open:pb-5">

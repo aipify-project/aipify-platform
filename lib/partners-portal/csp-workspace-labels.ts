@@ -768,6 +768,45 @@ export function buildSellersPartnerDrawerLabels(t: Translator): PartnerDetailsDr
 
 const CSP_NS = "partnersPortal.certifiedSalesPartner";
 
+export function buildCspAcademyHubLabels(t: Translator): import("@/components/partners-portal/CertifiedSalesPartnerTrainingClient").CspAcademyHubLabels {
+  const k = (key: string) => t(`${CSP_NS}.academyHub.${key}`);
+  return {
+    productTabsLabel: k("productTabsLabel"),
+    kompisWeb: k("kompisWeb"),
+    kompisBedrift: k("kompisBedrift"),
+    salesPartner: k("salesPartner"),
+    officialCertification: k("officialCertification"),
+    practiceMode: k("practiceMode"),
+    brandEyebrow: k("brandEyebrow"),
+    heroTitle: k("heroTitle"),
+    heroBody: k("heroBody"),
+    tagline: k("tagline"),
+    certificationsMetric: k("certificationsMetric"),
+    coursesMetric: k("coursesMetric"),
+    completedMetric: k("completedMetric"),
+    tabAll: k("tabAll"),
+    tabMine: k("tabMine"),
+    tabCertificates: k("tabCertificates"),
+    sectionTitle: k("sectionTitle"),
+    statusCertified: k("statusCertified"),
+    statusAvailable: k("statusAvailable"),
+    chaptersLabel: k("chaptersLabel"),
+    examQuestionsLabel: k("examQuestionsLabel"),
+    startCourse: k("startCourse"),
+    continueCourse: k("continueCourse"),
+    openCourse: k("openCourse"),
+    viewCertificate: k("viewCertificate"),
+    certificatesTitle: k("certificatesTitle"),
+    certificatesBody: k("certificatesBody"),
+    helpTitle: k("helpTitle"),
+    helpBody: k("helpBody"),
+    backToHub: k("backToHub"),
+    kompisWebBlurb: k("kompisWebBlurb"),
+    kompisBedriftBlurb: k("kompisBedriftBlurb"),
+    salesPartnerBlurb: k("salesPartnerBlurb"),
+  };
+}
+
 export function buildCspExamLabels(t: Translator): CspExamLabels {
   const k = (key: string) => t(`${CSP_NS}.exam.${key}`);
   return {
@@ -946,6 +985,10 @@ export function buildCspOverviewLabels(t: Translator): CspOverviewLabels {
     shortcutLinks: k("shortcutLinks"),
     shortcutCerts: k("shortcutCerts"),
     shortcutProfile: k("shortcutProfile"),
+    shortcutProducts: k("shortcutProducts"),
+    shortcutMaterials: k("shortcutMaterials"),
+    shortcutAcademy: k("shortcutAcademy"),
+    openShortcut: k("openShortcut"),
     statusLabel: k("statusLabel"),
     partnerStatus: group(t, `${CSP_NS}.overview.partnerStatus`, PARTNER_STATUS_KEYS),
     certificationsLabel: k("certificationsLabel"),
@@ -954,8 +997,16 @@ export function buildCspOverviewLabels(t: Translator): CspOverviewLabels {
     linksLabel: k("linksLabel"),
     salesLabel: k("salesLabel"),
     salesNone: k("salesNone"),
+    customersLabel: k("customersLabel"),
+    customersUnavailable: k("customersUnavailable"),
+    awaitingEarningLabel: k("awaitingEarningLabel"),
+    earnedCommissionLabel: k("earnedCommissionLabel"),
+    paidCommissionLabel: k("paidCommissionLabel"),
+    financialUnavailable: k("financialUnavailable"),
     balanceLabel: k("balanceLabel"),
     balanceNone: k("balanceNone"),
+    kompisTitle: k("kompisTitle"),
+    kompisBody: k("kompisBody"),
     nextTitle: k("nextTitle"),
     nextBody: group(t, `${CSP_NS}.overview.nextBody`, NEXT_ACTION_KEYS),
     nextCta: group(t, `${CSP_NS}.overview.nextCta`, ["train", "create_link", "view_sales"]),
@@ -1152,6 +1203,14 @@ export function buildCspLinkLabels(t: Translator): CspLinkLabels {
     copyLink: k("copyLink"),
     copyLinkOk: k("copyLinkOk"),
     copyLinkNeedProduct: k("copyLinkNeedProduct"),
+    openLink: k("openLink"),
+    tabMine: k("tabMine"),
+    tabCreate: k("tabCreate"),
+    tabHelp: k("tabHelp"),
+    actionsCol: k("actionsCol"),
+    productCol: k("productCol"),
+    allProducts: k("allProducts"),
+    deactivateConfirm: k("deactivateConfirm"),
     social: {
       legend: s("legend"),
       hint: s("hint"),

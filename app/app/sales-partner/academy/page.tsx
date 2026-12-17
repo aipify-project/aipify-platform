@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import { CertifiedSalesPartnerTrainingClient } from "@/components/partners-portal/CertifiedSalesPartnerTrainingClient";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { isAcademyProductTab } from "@/lib/certified-sales-partner/academy";
 import {
+  buildCspAcademyHubLabels,
   buildCspExamLabels,
   buildCspLessonsLabels,
 } from "@/lib/partners-portal/csp-workspace-labels";
@@ -11,11 +13,15 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 
+type PageProps = {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+};
+
 /**
- * APP seller panel Academy — same shared training/exam surface as partners portal.
+ * APP seller panel Academy — portal hub first; deep-link ?product= opens the course.
  * Tenant merchant Sales Partner learning stays on marketing; CSP sellers train here.
  */
-export default async function SalesPartnerAcademyPage() {
+export default async function SalesPartnerAcademyPage({ searchParams }: PageProps) {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/academy");
@@ -31,23 +37,19 @@ export default async function SalesPartnerAcademyPage() {
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["partnersPortal"]);
   const t = createTranslator(dict);
-  const hub = "partnersPortal.certifiedSalesPartner.academyHub";
+  const params = (await searchParams) ?? {};
+  const rawProduct = typeof params.product === "string" ? params.product : null;
+  const initialProduct = rawProduct && isAcademyProductTab(rawProduct) ? rawProduct : null;
 
   return (
-    <div className="mx-auto w-full max-w-[1560px] px-4 py-6 sm:px-6">
+    <div className="mx-auto w-full max-w-[1560px] px-4 py-6 sm:px-6 lg:px-8">
       <CertifiedSalesPartnerTrainingClient
         locale={locale}
         lessonsLabels={buildCspLessonsLabels(t)}
         examLabels={buildCspExamLabels(t)}
-        hubLabels={{
-          productTabsLabel: t(`${hub}.productTabsLabel`),
-          kompisWeb: t(`${hub}.kompisWeb`),
-          kompisBedrift: t(`${hub}.kompisBedrift`),
-          salesPartner: t(`${hub}.salesPartner`),
-          officialCertification: t(`${hub}.officialCertification`),
-          practiceMode: t(`${hub}.practiceMode`),
-        }}
+        hubLabels={buildCspAcademyHubLabels(t)}
         learning={buildAcademyExperience(t)}
+        initialProduct={initialProduct}
       />
     </div>
   );
