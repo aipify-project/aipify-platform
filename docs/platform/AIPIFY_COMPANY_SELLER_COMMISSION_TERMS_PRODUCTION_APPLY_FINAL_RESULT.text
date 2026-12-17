@@ -89,7 +89,13 @@ STAGING_SQL_APPLIED = TRUE (prior)
 STAGING_WRITES_FLAG = TRUE (prior Preview)
 
 GITHUB COMMIT
-(filled after push)
+78fc9b9f73f907982a5cc026adb503deecc0b778
 
 FILE LINKS
-(filled after push)
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_APPLY_FINAL_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+
