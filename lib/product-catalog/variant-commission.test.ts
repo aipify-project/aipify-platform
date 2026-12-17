@@ -98,5 +98,12 @@ test("contract: interval qualification helpers remain available (UI job does not
     }).action,
     "accrue",
   );
-  assert.equal(qualifyPercentCommission().action, "no_commission");
+  assert.equal(
+    qualifyPercentCommission({
+      interval: "year",
+      event: "first_confirmed_payment",
+      paymentCaptured: true,
+    }).action,
+    "accrue",
+  );
 });

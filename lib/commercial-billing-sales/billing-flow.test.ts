@@ -234,7 +234,8 @@ test("E: failed payment → grace (operate yes, expand no); expires after grace;
   const inGrace = new Date((P2_START + 2 * DAY) * 1000);
   assert.equal(resolveEffectiveEntitlement(ent, inGrace).mayOperate, true);
   assert.equal(resolveEffectiveEntitlement(ent, inGrace).mayExpand, false);
-  assert.equal(resolveEffectiveEntitlement(ent, new Date((P2_START + 4 * DAY) * 1000)).mayOperate, false);
+  // COMMERCIAL_PAYMENT_GRACE_DAYS = 5 — operate remains true through day 5.
+  assert.equal(resolveEffectiveEntitlement(ent, new Date((P2_START + 6 * DAY) * 1000)).mayOperate, false);
   assert.ok(r.steps[1].effects.some((e) => e.type === "payment_failed"));
 
   const recovered = run(r.state, [month2(intent)]);
@@ -471,15 +472,23 @@ test("G: rule null = NOT configured (never defaulted); explicit 0 is a valid con
   assert.deepEqual(canEnterManualSettlement(z), { ok: true });
 });
 
-test("G: percent is CORE_BLOCKED — recorded as blocked, never earned; parity math exists but is not wired", () => {
-  assert.equal(percentCommissionIsActivatable(), false);
-  assert.deepEqual(resolveCommissionRuleSnapshot(fixedRule(null, { model: "percent", ratePct: 10 }), "NOK"), { configured: false, reason: "percent_core_blocked" });
+test("G: percent is activated — earns on net ex VAT after discount with same qualification timeline", () => {
+  assert.equal(percentCommissionIsActivatable(), true);
+  const snap = resolveCommissionRuleSnapshot(fixedRule(null, { model: "percent", ratePct: 10 }), "NOK");
+  assert.equal(snap.configured, true);
+  if (snap.configured) {
+    assert.equal(snap.model, "percent");
+    assert.equal(snap.model === "percent" ? snap.rateBp : null, 1000);
+  }
   const intent = attributedIntent({ interval: "year", idempotencyKey: "y" });
   const y1 = invoiceEvent({ eventId: "y1", intent, invoiceId: "in_y1", reason: "subscription_create", start: P1_START, end: P1_START + 365 * DAY });
   const r = run(stateWith(intent), [y1], billingCtx(fixedRule(null, { model: "percent", ratePct: 10 })));
-  assert.equal(sale(r.state).status, "registered");
-  assert.equal(sale(r.state).rule.configured, false);
-  assert.equal(r.state.commission.entries.filter((e) => e.type === "earned").length, 0);
+  const s = sale(r.state);
+  assert.equal(s.status, "earned");
+  assert.equal(s.rule.configured, true);
+  // yearly net 599000 × 10% = 59900
+  assert.equal(s.earnedAmountMinor, 59900);
+  assert.equal(r.state.commission.entries.filter((e) => e.type === "earned").length, 1);
   // net ex VAT after discount 53910 × 10% = 5391
   assert.equal(computePercentCommissionMinorForParityOnly(53910, 1000), 5391);
   assert.equal(computePercentCommissionMinorForParityOnly(5, 1000), 1); // 0.5 rounds half up

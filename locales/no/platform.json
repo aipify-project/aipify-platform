@@ -9090,7 +9090,9 @@
       "productActionDelete": "Slett",
       "productActionMoveUnavailable": "Sortering er ikke tilgjengelig for denne listen ennå.",
       "productActionDestructiveUnavailable": "Arkivering eller sletting krever et ubrukt utkast og serverstøtte.",
-      "productActionChannelUnavailable": "Kanaloppdatering er ikke tilgjengelig akkurat nå."
+      "productActionChannelUnavailable": "Kanaloppdatering er ikke tilgjengelig akkurat nå.",
+      "productActionCommissionOnce": "Engangsprovisjon",
+      "productActionCommissionNotConfigured": "Ikke konfigurert"
     },
     "drawer": {
       "title": "Søknadsdetaljer",

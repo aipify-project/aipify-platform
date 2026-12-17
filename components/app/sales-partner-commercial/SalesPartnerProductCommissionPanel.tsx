@@ -366,7 +366,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                 />
               ))}
             </div>
-            {PERCENT_COMMISSION_STATUS === "core_blocked" ? (
+            {!percentActivatable || PERCENT_COMMISSION_STATUS !== "activated" ? (
               <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
                 {labels.productCommissionPercentBlocked}
               </p>
