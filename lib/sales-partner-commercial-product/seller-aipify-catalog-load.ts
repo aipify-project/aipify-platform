@@ -67,6 +67,8 @@ export type SellerAipifyCatalogLoadResult = {
   referralChannel: string | null;
   /** productKey → certification + publication + public destination gates. */
   promoteAllowedByProductKey: Record<string, boolean>;
+  /** productKey → raw Core certification status for family-level course CTA. */
+  certificationStatusByProductKey: Record<string, string | null>;
   products: SellerSalesProductInput[];
   notices: SellerCatalogProjectionNotice[];
   notice: string | null;
@@ -193,6 +195,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     generalReferralToken: null,
     referralChannel: null,
     promoteAllowedByProductKey: {},
+    certificationStatusByProductKey: {},
     products: [],
     notices: [],
     notice,
@@ -245,12 +248,32 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   );
 
   const promoteAllowedByProductKey: Record<string, boolean> = {};
+  const certificationStatusByProductKey: Record<string, string | null> = {};
+  for (const cert of overview.certifications) {
+    if (cert.productKey) {
+      certificationStatusByProductKey[cert.productKey] = cert.status;
+    }
+  }
+  for (const published of overview.products) {
+    if (published.productKey && published.certificationStatus) {
+      certificationStatusByProductKey[published.productKey] =
+        certificationStatusByProductKey[published.productKey] ??
+        published.certificationStatus;
+    }
+  }
+
   const products: SellerSalesProductInput[] = [];
   const notices: SellerCatalogProjectionNotice[] = [];
 
   for (const product of enrichedProducts) {
     const eligibility = evaluateCspCopyLinkEligibility(overview, product.productKey);
     promoteAllowedByProductKey[product.productKey] = eligibility.allowed;
+    const familyCertStatus =
+      certificationStatusByProductKey[product.productKey] ??
+      (eligibility.reason === "not_certified" ? "not_started" : null);
+    if (familyCertStatus != null) {
+      certificationStatusByProductKey[product.productKey] = familyCertStatus;
+    }
     const media = mediaByProductKey.get(product.productKey) ?? product;
     const imageUrl = resolveAuthoritativeProductImageUrl({
       logoSrc: media.logoSrc,
@@ -273,6 +296,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
         commissionAuthoritative: false,
         earningTriggerAuthoritative: false,
         availabilityStatus: "variants_unavailable",
+        certificationStatus: familyCertStatus,
       });
       continue;
     }
@@ -291,6 +315,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
         commissionAuthoritative: false,
         earningTriggerAuthoritative: false,
         availabilityStatus: "data_unavailable",
+        certificationStatus: familyCertStatus,
       });
       continue;
     }
@@ -339,6 +364,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
           earningTriggerAuthoritative:
             applied.commissionOk && applied.triggerAuthoritative,
           availabilityStatus,
+          certificationStatus: familyCertStatus,
         });
       }
     }
@@ -371,6 +397,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     generalReferralToken,
     referralChannel,
     promoteAllowedByProductKey,
+    certificationStatusByProductKey,
     products,
     notices,
     notice:

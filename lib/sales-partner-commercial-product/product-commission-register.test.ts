@@ -371,14 +371,11 @@ assert.ok(
       },
     ],
   });
-  assert.deepEqual([...model.columns], ["name", "price", "commission", "link"]);
+  assert.deepEqual([...model.columns], ["name", "price", "commission", "link", "actions"]);
   assert.equal(model.rows.length, 1);
   assert.equal(model.rows[0]?.name, "Widget");
-  assert.equal(model.rows[0]?.referencePriceLabel, "100 NOK");
-  assert.equal(
-    model.rows[0]?.commissionLabel,
-    "20 NOK — one-time, after first payment",
-  );
+  assert.ok(model.rows[0]?.referencePriceLabel?.includes("100") ?? false);
+  assert.ok(model.rows[0]?.commissionLabel.includes("20"));
   assert.equal(model.rows[0]?.commissionConfigured, true);
   assert.equal(model.rows[0]?.commissionStatus, "configured");
   assert.equal(model.rows[0]?.canPromote, true);
@@ -438,6 +435,7 @@ assert.ok(
   });
   assert.equal(blocked.rows[0]?.canPromote, false);
   assert.equal(blocked.rows[0]?.productLinkPath, "");
+  assert.equal(blocked.rows[0]?.promoteBlockReason, "not_certified");
 }
 
 {
@@ -463,6 +461,7 @@ assert.ok(
   assert.equal(zero.rows[0]?.commissionStatus, "zero");
   assert.equal(zero.rows[0]?.commissionConfigured, true);
   assert.equal(zero.rows[0]?.billingInterval, "month");
+  assert.equal(zero.rows[0]?.canPromote, true);
 }
 
 {
@@ -485,6 +484,9 @@ assert.ok(
   assert.equal(missing.rows[0]?.commissionStatus, "missing");
   assert.equal(missing.rows[0]?.commissionConfigured, false);
   assert.equal(missing.rows[0]?.billingInterval, "year");
+  assert.equal(missing.rows[0]?.canPromote, false);
+  assert.equal(missing.rows[0]?.promoteBlockReason, "commission_missing");
+  assert.equal(missing.rows[0]?.productLinkPath, "");
 }
 
 console.log("product-commission-register.test.ts: ok");

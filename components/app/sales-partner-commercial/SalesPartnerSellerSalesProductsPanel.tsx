@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, GraduationCap } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AipifyIconTile } from "@/components/ui/aipify-icon";
+import { useOptionalCompanionExperience } from "@/components/app/companion-experience";
 import {
   buildSellerSalesProductsModel,
   filterSellerSalesRowsByCompanyNav,
@@ -34,7 +36,14 @@ import {
   type SellerProductActionId,
   type SellerProductActionLabels,
 } from "@/lib/sales-partner-commercial-product/seller-product-actions";
+import {
+  parseSellerProductFamilyGroupKey,
+  resolveSellerProductCourseCta,
+  sellerProductFamilyGroupKey,
+  type SellerProductCourseCtaKind,
+} from "@/lib/sales-partner-commercial-product/seller-product-certification-cta";
 import { SellerProductActionsMenu } from "@/components/shared/product-admin/SellerProductActionsMenu";
+import { isCspLinkCode as isCoreCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -47,6 +56,7 @@ type Props = {
     SellerSalesProductInput | { id: string; draft: ProductCommissionRegisterDraft }
   >;
   promoteAllowedByProductKey?: Record<string, boolean>;
+  certificationStatusByProductKey?: Record<string, string | null>;
   aipifyLifecycle?: SellerAipifyLifecycleState;
   authorizedCompanies?: SellerAuthorizedCompany[];
   locale?: string;
@@ -82,6 +92,18 @@ function navButtonClass(selected: boolean): string {
     : "inline-flex min-h-11 items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium text-[color:var(--aipify-text-secondary)] hover:bg-[#F6F7FF]";
 }
 
+/** Canonical company general referral — never hardcode a product landing as “general”. */
+function buildGeneralReferralPath(token: string, channel: string | null): string {
+  const code = token.trim();
+  if (!code) return "";
+  if (isCoreCspLinkCode(code)) {
+    const params = new URLSearchParams();
+    params.set("channel", (channel ?? "referral_link").trim() || "referral_link");
+    return `/r/${code}?${params.toString()}`;
+  }
+  return `/r/${encodeURIComponent(code)}`;
+}
+
 export function SalesPartnerSellerSalesProductsPanel({
   labels,
   sellerActive,
@@ -90,11 +112,13 @@ export function SalesPartnerSellerSalesProductsPanel({
   referralChannel,
   products,
   promoteAllowedByProductKey,
+  certificationStatusByProductKey = {},
   aipifyLifecycle = "fully_eligible",
   authorizedCompanies = [],
   locale = "en",
   commissionVisible = true,
 }: Props) {
+  const companion = useOptionalCompanionExperience();
   const companyNav = useMemo(
     () => buildSellerCompanyNavModel(authorizedCompanies),
     [authorizedCompanies],
@@ -115,6 +139,10 @@ export function SalesPartnerSellerSalesProductsPanel({
         referralChannel,
         products,
         promoteAllowedByProductKey,
+        certificationStatusByProductKey,
+        locale,
+        pricePerMonthSuffix: labels.sellerProductsPricePerMonthSuffix,
+        pricePerYearSuffix: labels.sellerProductsPricePerYearSuffix,
         commissionVisible:
           commissionVisible &&
           aipifyLifecycle !== "not_applied" &&
@@ -128,8 +156,12 @@ export function SalesPartnerSellerSalesProductsPanel({
       referralChannel,
       products,
       promoteAllowedByProductKey,
+      certificationStatusByProductKey,
       aipifyLifecycle,
       commissionVisible,
+      locale,
+      labels.sellerProductsPricePerMonthSuffix,
+      labels.sellerProductsPricePerYearSuffix,
     ],
   );
 
@@ -153,9 +185,10 @@ export function SalesPartnerSellerSalesProductsPanel({
   const familyGroups = useMemo(() => {
     const map = new Map<string, SellerSalesProductRow[]>();
     for (const row of filteredRows) {
-      const list = map.get(row.productKey) ?? [];
+      const key = sellerProductFamilyGroupKey(row.companyId, row.productKey);
+      const list = map.get(key) ?? [];
       list.push(row);
-      map.set(row.productKey, list);
+      map.set(key, list);
     }
     return [...map.entries()];
   }, [filteredRows]);
@@ -177,22 +210,58 @@ export function SalesPartnerSellerSalesProductsPanel({
       : null;
 
   const referralForScope = useMemo(() => {
-    if (navTab.kind === "all") {
-      return { token: null as string | null, channel: null as string | null, ambiguous: true };
-    }
     if (navTab.kind === "aipify") {
       return {
         token: model.generalReferralToken,
         channel: referralChannel ?? null,
         ambiguous: false,
+        label: labels.sellerProductsNavAipify,
+      };
+    }
+    if (navTab.kind === "other") {
+      return {
+        token: selectedCompany?.referralToken ?? null,
+        channel: selectedCompany?.referralChannel ?? null,
+        ambiguous: false,
+        label: selectedCompany?.displayName ?? null,
+      };
+    }
+    // Alle produkter: single unambiguous company with a real link → show it.
+    const aipifyToken = model.generalReferralToken?.trim() || null;
+    const othersWithToken = companyNav.otherCompanies.filter((c) =>
+      Boolean(c.referralToken?.trim()),
+    );
+    if (aipifyToken && othersWithToken.length === 0) {
+      return {
+        token: aipifyToken,
+        channel: referralChannel ?? null,
+        ambiguous: false,
+        label: labels.sellerProductsNavAipify,
+      };
+    }
+    if (!aipifyToken && othersWithToken.length === 1) {
+      const only = othersWithToken[0]!;
+      return {
+        token: only.referralToken,
+        channel: only.referralChannel,
+        ambiguous: false,
+        label: only.displayName,
       };
     }
     return {
-      token: selectedCompany?.referralToken ?? null,
-      channel: selectedCompany?.referralChannel ?? null,
-      ambiguous: false,
+      token: null as string | null,
+      channel: null as string | null,
+      ambiguous: true,
+      label: null as string | null,
     };
-  }, [navTab, model.generalReferralToken, referralChannel, selectedCompany]);
+  }, [
+    navTab,
+    model.generalReferralToken,
+    referralChannel,
+    selectedCompany,
+    companyNav.otherCompanies,
+    labels.sellerProductsNavAipify,
+  ]);
 
   const filteredOtherCompanies = useMemo(() => {
     const q = otherSearch.trim().toLowerCase();
@@ -223,6 +292,8 @@ export function SalesPartnerSellerSalesProductsPanel({
         return labels.sellerProductsStatusNotEnabled;
       case "certification_required":
         return labels.sellerProductsStatusCertification;
+      case "commission_not_configured":
+        return labels.sellerProductsStatusCommissionMissing;
       case "checkout_unavailable":
         return labels.sellerProductsStatusCheckoutUnavailable;
       case "variants_unavailable":
@@ -236,7 +307,11 @@ export function SalesPartnerSellerSalesProductsPanel({
     status: SellerProductAvailabilityStatus,
   ): "completed" | "needs_attention" | "information" {
     if (status === "active_for_seller_sales") return "completed";
-    if (status === "certification_required" || status === "not_enabled_for_seller_sales") {
+    if (
+      status === "certification_required" ||
+      status === "not_enabled_for_seller_sales" ||
+      status === "commission_not_configured"
+    ) {
       return "needs_attention";
     }
     return "information";
@@ -244,17 +319,21 @@ export function SalesPartnerSellerSalesProductsPanel({
 
   function linkCell(row: SellerSalesProductRow) {
     if (!row.canPromote) {
+      const reason =
+        row.promoteBlockReason === "commission_missing"
+          ? labels.sellerProductsCommissionMustConfigure
+          : row.promoteBlockReason === "not_certified"
+            ? labels.sellerProductsStatusCertification
+            : labels.sellerProductsLinkUnavailable;
       return (
-        <span className="text-sm text-[color:var(--aipify-text-muted)]">
-          {labels.sellerProductsLinkUnavailable}
-        </span>
+        <span className="text-sm text-[color:var(--aipify-text-muted)]">{reason}</span>
       );
     }
     return (
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          className="inline-flex min-h-12 items-center rounded-xl border px-3 text-sm font-medium"
+          className="inline-flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
           onClick={() => void copyText(row.productLinkPath, row.productId)}
         >
           {labels.sellerProductsCopy}
@@ -280,10 +359,34 @@ export function SalesPartnerSellerSalesProductsPanel({
       return labels.sellerProductsCommissionDataUnavailable;
     }
     if (row.commissionStatus === "zero") {
-      return labels.sellerProductsCommissionZero;
+      return (
+        <div className="space-y-0.5">
+          <p className="font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.sellerProductsCommissionZero}
+          </p>
+        </div>
+      );
     }
     if (row.commissionStatus === "configured") {
-      return row.commissionLabel;
+      return (
+        <div className="space-y-0.5">
+          <p className="font-semibold text-[color:var(--aipify-text-primary)]">
+            {row.commissionLabel}
+          </p>
+          {row.commissionFrequencyKey ? (
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {row.commissionFrequencyKey === "recurring"
+                ? labels.sellerProductsCommissionFrequencyRecurring
+                : labels.sellerProductsCommissionFrequencyOneTime}
+            </p>
+          ) : null}
+          {row.earningTrigger ? (
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger}
+            </p>
+          ) : null}
+        </div>
+      );
     }
     return labels.sellerProductsValueUnavailable;
   }
@@ -303,8 +406,25 @@ export function SalesPartnerSellerSalesProductsPanel({
     linkUnavailable: labels.sellerProductsLinkUnavailable,
     descriptionUnavailable: labels.sellerProductsActionDescriptionUnavailable,
     imageUnavailable: labels.sellerProductsActionImageUnavailable,
-    commissionUnavailable: labels.sellerProductsValueUnavailable,
+    commissionUnavailable: labels.sellerProductsCommissionMustConfigure,
+    certificationRequired: labels.sellerProductsActionCertificationRequired,
   };
+
+  function openKompisForRow(row: SellerSalesProductRow) {
+    const prompt = [
+      labels.sellerProductsActionKompisHelp,
+      row.name,
+      row.productKey,
+      row.variantKey ? `variant=${row.variantKey}` : null,
+      row.billingInterval ? `interval=${row.billingInterval}` : null,
+      `company=${row.companyId}`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    if (companion?.openDrawerWithQuery) {
+      companion.openDrawerWithQuery(prompt);
+    }
+  }
 
   async function onSellerAction(row: SellerSalesProductRow, id: SellerProductActionId) {
     if (id === "copy_sales_link" && row.productLinkPath) {
@@ -313,6 +433,10 @@ export function SalesPartnerSellerSalesProductsPanel({
     }
     if (id === "copy_sales_description" && row.approvedSalesDescription) {
       await copyText(row.approvedSalesDescription, `menu-desc-${row.productId}`);
+      return;
+    }
+    if (id === "kompis_help") {
+      openKompisForRow(row);
     }
   }
 
@@ -330,6 +454,75 @@ export function SalesPartnerSellerSalesProductsPanel({
       />
     );
   }
+
+  function courseCtaLabel(kind: SellerProductCourseCtaKind): string {
+    switch (kind) {
+      case "continue_course":
+        return labels.sellerProductsCourseCtaContinue;
+      case "take_test":
+        return labels.sellerProductsCourseCtaTakeTest;
+      case "retake_test":
+        return labels.sellerProductsCourseCtaRetake;
+      case "certified":
+        return labels.sellerProductsCourseCtaCertified;
+      case "unavailable":
+        return labels.sellerProductsCourseCtaUnavailable;
+      default:
+        return labels.sellerProductsCourseCtaStart;
+    }
+  }
+
+  function familyCourseCta(rows: SellerSalesProductRow[]) {
+    const first = rows[0];
+    if (!first) return null;
+    const status =
+      first.certificationStatus ??
+      certificationStatusByProductKey[first.productKey] ??
+      null;
+    const cta = resolveSellerProductCourseCta({
+      productKey: first.productKey,
+      certificationStatus: status,
+    });
+    if (cta.kind === "certified") {
+      return (
+        <AipifyStatusBadge
+          kind="completed"
+          label={labels.sellerProductsCourseCtaCertified}
+        />
+      );
+    }
+    if (!cta.href || cta.kind === "unavailable") {
+      return (
+        <span className="text-xs text-[color:var(--aipify-text-muted)]">
+          {labels.sellerProductsCourseCtaUnavailable}
+        </span>
+      );
+    }
+    const returnParams = new URLSearchParams();
+    returnParams.set("product", first.productKey);
+    returnParams.set(
+      "returnTo",
+      `/app/sales-partner/products?interval=${billingInterval}&tab=${navTab.kind}`,
+    );
+    const href = cta.href.includes("?")
+      ? `${cta.href}&${returnParams.toString()}`
+      : `${cta.href}?${returnParams.toString()}`;
+    return (
+      <Link
+        href={href}
+        className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#C4B5FD] bg-white px-3 text-sm font-semibold text-[#7C3AED] shadow-sm hover:bg-[#F5F3FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]"
+      >
+        <GraduationCap className="h-4 w-4 shrink-0" aria-hidden />
+        <span>{courseCtaLabel(cta.kind)}</span>
+        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+      </Link>
+    );
+  }
+
+  const generalReferralPath =
+    referralForScope.token != null
+      ? buildGeneralReferralPath(referralForScope.token, referralForScope.channel)
+      : "";
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`} data-seller-products-panel="compact-v1">
@@ -369,7 +562,6 @@ export function SalesPartnerSellerSalesProductsPanel({
         ) : null}
       </header>
 
-      {/* Horizontal company navigation — inside panel, above referral */}
       <nav
         className="flex flex-wrap items-center gap-2"
         aria-label={labels.sellerProductsCompanyGroup}
@@ -535,7 +727,6 @@ export function SalesPartnerSellerSalesProductsPanel({
         <AipifyStatusBadge kind="needs_attention" label={labels.sellerProductsInactive} />
       ) : null}
 
-      {/* Personal referral — company-scoped; never one ambiguous link in All mode */}
       {!showRecruitment && !showPending ? (
         <section className={`${AppLayoutClasses.card} space-y-2`}>
           <h2 className="font-semibold">{labels.sellerProductsGeneralLink}</h2>
@@ -543,23 +734,17 @@ export function SalesPartnerSellerSalesProductsPanel({
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">
               {labels.sellerProductsReferralSelectCompany}
             </p>
-          ) : referralForScope.token ? (
+          ) : generalReferralPath ? (
             <>
               <p className="text-xs text-[color:var(--aipify-text-muted)]">
                 {labels.sellerProductsReferralScopedHint}
+                {referralForScope.label ? ` · ${referralForScope.label}` : null}
               </p>
-              <code className="block break-all text-sm">
-                {`/p/${referralForScope.token}/kompis_web?channel=${encodeURIComponent(referralForScope.channel ?? "referral_link")}`}
-              </code>
+              <code className="block break-all text-sm">{generalReferralPath}</code>
               <button
                 type="button"
                 className="inline-flex min-h-12 items-center rounded-xl border px-3 text-sm font-medium"
-                onClick={() =>
-                  void copyText(
-                    `/p/${referralForScope.token}/kompis_web?channel=${encodeURIComponent(referralForScope.channel ?? "referral_link")}`,
-                    "general",
-                  )
-                }
+                onClick={() => void copyText(generalReferralPath, "general")}
               >
                 {labels.sellerProductsCopy}
               </button>
@@ -593,16 +778,37 @@ export function SalesPartnerSellerSalesProductsPanel({
 
       {!showRecruitment && filteredRows.length > 0 ? (
         <div className="space-y-6" data-seller-products-view="compact-list">
-          {familyGroups.map(([productKey, rows]) => {
+          {familyGroups.map(([groupKey, rows]) => {
+            const { companyId, productKey } = parseSellerProductFamilyGroupKey(groupKey);
             const icon = resolveAipifyProductIcon(
               SELLER_FAMILY_ICON[productKey] ?? "product.generic",
             );
             const familyHeading = resolveSellerFamilyTitle(productKey, locale);
+            const companyLabel =
+              companyId !== "aipify"
+                ? companyNav.otherCompanies.find((c) => c.companyId === companyId)
+                    ?.displayName
+                : null;
             return (
-              <section key={productKey} className="space-y-3" data-seller-family={productKey}>
-                <div className="flex items-center gap-3">
-                  <AipifyIconTile icon={icon} size={20} variant="compact" />
-                  <h2 className="text-lg font-semibold text-[#7C3AED]">{familyHeading}</h2>
+              <section
+                key={groupKey}
+                className="space-y-3"
+                data-seller-family={productKey}
+                data-seller-company={companyId}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <AipifyIconTile icon={icon} size={20} variant="compact" />
+                    <div className="min-w-0">
+                      <h2 className="text-lg font-semibold text-[#7C3AED]">{familyHeading}</h2>
+                      {companyLabel ? (
+                        <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                          {companyLabel}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                  {familyCourseCta(rows)}
                 </div>
                 <div className="space-y-3 md:hidden">
                   {rows.map((row) => (
@@ -639,14 +845,6 @@ export function SalesPartnerSellerSalesProductsPanel({
                           {row.billingInterval === "one_time" ? (
                             <p className="text-xs font-medium text-[#7C3AED]">
                               {labels.sellerProductsOneTime}
-                            </p>
-                          ) : row.earningTrigger ? (
-                            <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                              <span className="sr-only">
-                                {labels.sellerProductsCommissionTerms}:{" "}
-                              </span>
-                              {labels.productCommissionTriggers[row.earningTrigger] ??
-                                row.earningTrigger}
                             </p>
                           ) : null}
                         </div>
@@ -729,14 +927,6 @@ export function SalesPartnerSellerSalesProductsPanel({
                                 {row.billingInterval === "one_time" ? (
                                   <p className="text-xs font-medium text-[#7C3AED]">
                                     {labels.sellerProductsOneTime}
-                                  </p>
-                                ) : row.earningTrigger ? (
-                                  <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                                    <span className="sr-only">
-                                      {labels.sellerProductsCommissionTerms}:{" "}
-                                    </span>
-                                    {labels.productCommissionTriggers[row.earningTrigger] ??
-                                      row.earningTrigger}
                                   </p>
                                 ) : null}
                               </div>

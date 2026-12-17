@@ -335,9 +335,22 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsColActions: string;
   sellerProductsLinkUnavailable: string;
   sellerProductsValueUnavailable: string;
+  sellerProductsCommissionMustConfigure: string;
   sellerProductsCommissionZero: string;
   /** Core commission read unavailable (distinct from not configured). */
   sellerProductsCommissionDataUnavailable: string;
+  sellerProductsCommissionFrequencyOneTime: string;
+  sellerProductsCommissionFrequencyRecurring: string;
+  sellerProductsPricePerMonthSuffix: string;
+  sellerProductsPricePerYearSuffix: string;
+  sellerProductsCourseCtaStart: string;
+  sellerProductsCourseCtaContinue: string;
+  sellerProductsCourseCtaTakeTest: string;
+  sellerProductsCourseCtaRetake: string;
+  sellerProductsCourseCtaCertified: string;
+  sellerProductsCourseCtaUnavailable: string;
+  sellerProductsActionCertificationRequired: string;
+  sellerProductsStatusCommissionMissing: string;
   sellerProductsActionsMenuAria: string;
   sellerProductsActionViewProduct: string;
   sellerProductsActionOpenSalesLink: string;
@@ -1434,8 +1447,27 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsColActions: t(`${NS}.sellerProducts.colActions`),
     sellerProductsLinkUnavailable: t(`${NS}.sellerProducts.linkUnavailable`),
     sellerProductsValueUnavailable: t(`${NS}.sellerProducts.valueUnavailable`),
+    sellerProductsCommissionMustConfigure: t(`${NS}.sellerProducts.commissionMustConfigure`),
     sellerProductsCommissionZero: t(`${NS}.sellerProducts.commissionZero`),
     sellerProductsCommissionDataUnavailable: t(`${NS}.sellerProducts.commissionDataUnavailable`),
+    sellerProductsCommissionFrequencyOneTime: t(
+      `${NS}.sellerProducts.commissionFrequencyOneTime`,
+    ),
+    sellerProductsCommissionFrequencyRecurring: t(
+      `${NS}.sellerProducts.commissionFrequencyRecurring`,
+    ),
+    sellerProductsPricePerMonthSuffix: t(`${NS}.sellerProducts.pricePerMonthSuffix`),
+    sellerProductsPricePerYearSuffix: t(`${NS}.sellerProducts.pricePerYearSuffix`),
+    sellerProductsCourseCtaStart: t(`${NS}.sellerProducts.courseCtaStart`),
+    sellerProductsCourseCtaContinue: t(`${NS}.sellerProducts.courseCtaContinue`),
+    sellerProductsCourseCtaTakeTest: t(`${NS}.sellerProducts.courseCtaTakeTest`),
+    sellerProductsCourseCtaRetake: t(`${NS}.sellerProducts.courseCtaRetake`),
+    sellerProductsCourseCtaCertified: t(`${NS}.sellerProducts.courseCtaCertified`),
+    sellerProductsCourseCtaUnavailable: t(`${NS}.sellerProducts.courseCtaUnavailable`),
+    sellerProductsActionCertificationRequired: t(
+      `${NS}.sellerProducts.actionCertificationRequired`,
+    ),
+    sellerProductsStatusCommissionMissing: t(`${NS}.sellerProducts.statusCommissionMissing`),
     sellerProductsActionsMenuAria: t(`${NS}.sellerProducts.actionsMenuAria`),
     sellerProductsActionViewProduct: t(`${NS}.sellerProducts.actionViewProduct`),
     sellerProductsActionOpenSalesLink: t(`${NS}.sellerProducts.actionOpenSalesLink`),
