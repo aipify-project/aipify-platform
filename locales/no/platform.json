@@ -9077,7 +9077,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Ingen"
+      "productCenterChannelsNone": "Ingen",
+      "productActionsMenuAria": "Produkthandlinger",
+      "productActionCommission": "Provisjon",
+      "productActionStats": "Salgsstatistikk",
+      "productActionPreview": "Forhåndsvis",
+      "productActionMoveUp": "Flytt opp",
+      "productActionMoveDown": "Flytt ned",
+      "productActionPause": "Pause",
+      "productActionActivate": "Aktiver",
+      "productActionArchive": "Arkiver",
+      "productActionDelete": "Slett",
+      "productActionMoveUnavailable": "Sortering er ikke tilgjengelig for denne listen ennå.",
+      "productActionDestructiveUnavailable": "Arkivering eller sletting krever et ubrukt utkast og serverstøtte.",
+      "productActionChannelUnavailable": "Kanaloppdatering er ikke tilgjengelig akkurat nå."
     },
     "drawer": {
       "title": "Søknadsdetaljer",

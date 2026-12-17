@@ -180,6 +180,8 @@
     "orderTotal": "Total: {amount}",
     "stateAvailable": "Available",
     "statePaused": "Paused license",
-    "stateExpired": "Expired license"
+    "stateExpired": "Expired license",
+    "backToSellerProducts": "Back to products you can sell",
+    "sellerPricingNote": "Prices are shown for selling. Customer purchase is not available in seller view."
   }
 }

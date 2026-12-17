@@ -1389,21 +1389,22 @@
       "sectionExample": "Illustrativ beräkning",
       "imagePlaceholder": "Bild",
       "advancedMapping": "Avancerat — butiksmappning",
-      "advancedMappingHint": "Tekniska butiks-ID:n finns här. Mappning krävs fortfarande för verifierad attribuering."
+      "advancedMappingHint": "Tekniska butiks-ID:n finns här. Mappning krävs fortfarande för verifierad attribuering.",
+      "colActions": "Åtgärder"
     },
     "sellerProducts": {
-      "title": "Mina försäljningsprodukter",
-      "subtitle": "Your personal referral link and products you can promote for this company program.",
+      "title": "Produkter du kan sälja",
+      "subtitle": "Hitta rätt produkt till kunden, se din provision och dela din personliga säljlänk.",
       "generalLink": "Personal referral link",
       "copy": "Copy link",
       "promote": "Promote",
       "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
       "empty": "No published products are available to promote yet.",
       "inactive": "Seller access is not active for this program.",
-      "colName": "Namn",
-      "colPrice": "Pris",
-      "colCommission": "Provision",
-      "colLink": "Länk",
+      "colName": "Produkt",
+      "colPrice": "Kundpris",
+      "colCommission": "Din provision",
+      "colLink": "Personlig säljlänk",
       "linkUnavailable": "Certifiering eller publicering krävs innan en säljbar länk finns.",
       "valueUnavailable": "Inte konfigurerad",
       "viewLabel": "Produktvy",
@@ -1412,11 +1413,14 @@
       "openDetails": "Öppna detaljer",
       "copied": "Kopierat",
       "sellerBadge": "Säljare",
-      "kompisHint": "Fråga Kompis om hjälp om du är osäker på vilken produkt du ska sälja.",
+      "kompisHint": "Få hjälp av Kompis om du är osäker på vilken produkt som passar kunden.",
       "commissionZero": "0 (konfigurerad — ingen provision på denna variant)",
       "intervalLabel": "Faktureringsperiod",
       "intervalMonth": "Månad",
-      "intervalYear": "Årlig"
+      "intervalYear": "Årlig",
+      "commissionDataUnavailable": "Provisionsdata är inte tillgänglig just nu",
+      "oneTime": "Engångsköp",
+      "academyHint": "Behöver du certifiering? Öppna Academy för krav och kurser."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner är tillfälligt otillgänglig",
@@ -1676,6 +1680,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Produkthandlingar",
+      "edit": "Redigera",
+      "commission": "Provision",
+      "stats": "Försäljningsstatistik",
+      "preview": "Förhandsgranska",
+      "moveUp": "Flytta upp",
+      "moveDown": "Flytta ner",
+      "pause": "Pausa",
+      "activate": "Aktivera",
+      "archive": "Arkivera",
+      "delete": "Ta bort",
+      "moveUnavailable": "Sortering är inte tillgänglig för den här listan ännu.",
+      "destructiveUnavailable": "Arkivering eller borttagning kräver ett oanvänt utkast och serverstöd.",
+      "channelUnavailable": "Kanaluppdatering är inte tillgänglig just nu."
     }
   }
 }

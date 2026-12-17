@@ -8829,7 +8829,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Ingen"
+      "productCenterChannelsNone": "Ingen",
+      "productActionsMenuAria": "Produkthandlinger",
+      "productActionCommission": "Provision",
+      "productActionStats": "Salgsstatistik",
+      "productActionPreview": "Forhåndsvis",
+      "productActionMoveUp": "Flyt op",
+      "productActionMoveDown": "Flyt ned",
+      "productActionPause": "Sæt på pause",
+      "productActionActivate": "Aktivér",
+      "productActionArchive": "Arkivér",
+      "productActionDelete": "Slet",
+      "productActionMoveUnavailable": "Sortering er endnu ikke tilgængelig for denne liste.",
+      "productActionDestructiveUnavailable": "Arkivering eller sletning kræver et ubrugt udkast og serverstøtte.",
+      "productActionChannelUnavailable": "Kanalopdatering er ikke tilgængelig lige nu."
     },
     "drawer": {
       "title": "Ansøgningsdetaljer",

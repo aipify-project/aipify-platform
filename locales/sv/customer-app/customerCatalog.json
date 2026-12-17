@@ -180,6 +180,8 @@
     "orderTotal": "Totalt: {amount}",
     "stateAvailable": "Tillgänglig",
     "statePaused": "Pausad licens",
-    "stateExpired": "Utgången licens"
+    "stateExpired": "Utgången licens",
+    "backToSellerProducts": "Tillbaka till produkter du kan sälja",
+    "sellerPricingNote": "Priser visas för försäljning. Kundköp är inte tillgängligt i säljarvyn."
   }
 }

@@ -32,6 +32,8 @@ type Props = {
   labels: CustomerCatalogLabels;
   locale: string;
   licenseStatus?: string | null;
+  /** Seller catalog context — shared presentation without customer purchase CTAs. */
+  sellerView?: boolean;
 };
 
 const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${AppPremiumShell.focusRing}`;
@@ -115,7 +117,14 @@ function gettingStartedLinks(
  * Geometry contract: 55/45 hero, 2.15:1 media, 3-col features, equal-width plans.
  */
 export function ProductStoreDetails({
-  product, category, interval, tab, labels, locale, licenseStatus = null,
+  product,
+  category,
+  interval,
+  tab,
+  labels,
+  locale,
+  licenseStatus = null,
+  sellerView = false,
 }: Props) {
   const title = resolveCatalogProductTitle(product, labels);
   const description = resolveCatalogProductDescription(product, labels, locale);
@@ -125,12 +134,21 @@ export function ProductStoreDetails({
     .split(/\n\n+/)
     .map((part) => part.trim())
     .filter(Boolean);
-  const startLinks = gettingStartedLinks(product, labels);
+  const startLinks = sellerView ? [] : gettingStartedLinks(product, labels);
+  const backHref = sellerView
+    ? "/app/sales-partner/products"
+    : catalogHref({ category, interval });
+  const backLabel = sellerView ? labels.backToSellerProducts : labels.backToStore;
 
   return (
-    <div className="space-y-6" data-product-store-details data-product-store-sales-page="v1">
-      <Link href={catalogHref({ category, interval })} className={`${linkClass} -ml-3 text-[var(--app-primary)]`}>
-        <AipifyIcon icon={AIPIFY_APP_ICONS["action.back"]} size={16} /> {labels.backToStore}
+    <div
+      className="space-y-6"
+      data-product-store-details
+      data-product-store-sales-page="v1"
+      data-seller-view={sellerView ? "true" : undefined}
+    >
+      <Link href={backHref} className={`${linkClass} -ml-3 text-[var(--app-primary)]`}>
+        <AipifyIcon icon={AIPIFY_APP_ICONS["action.back"]} size={16} /> {backLabel}
       </Link>
 
       <section className={STORE_DETAIL_HERO_GRID_CLASS}>
@@ -212,6 +230,7 @@ export function ProductStoreDetails({
           labels={labels}
           locale={locale}
           initialInterval={interval}
+          sellerView={sellerView}
         />
       </section>
 
