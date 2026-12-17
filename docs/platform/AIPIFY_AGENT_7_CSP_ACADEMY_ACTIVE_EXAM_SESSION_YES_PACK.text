@@ -1,0 +1,24 @@
+AIPIFY — YES PACK (CANDIDATE — NOT APPLIED)
+Agent 7 Seller Panel Final Closure V3 · Core Academy active exam session
+17 December 2026
+
+PURPOSE
+Add Core-authoritative in-progress Academy exam sessions so Kompis pause
+survives cookie clear / multi-device. Complements APP HMAC cookie already shipped.
+
+SQL CANDIDATE
+File: supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+SHA256: 2ac48cad1b5be6de7c21b60b21c60a48d20d067c07ebd6547ecdd3844acc2a7d
+
+ROLLBACK
+DROP FUNCTION IF EXISTS public.csp_begin_academy_exam_session(...);
+DROP FUNCTION IF EXISTS public.csp_end_academy_exam_session(...);
+DROP FUNCTION IF EXISTS public.csp_get_academy_exam_session_for_auth(...);
+DROP TABLE IF EXISTS public.csp_academy_active_exam_sessions;
+(Nondestructive to csp_academy_attempts / certifications.)
+
+SCOPE
+Staging first. Production only after separate exact owner YES.
+Agent 1 owns apply + full RPC bodies. Agent 7 consumes via companion gate.
+
+DO NOT APPLY from this Agent 7 job without owner YES token naming this pack.

@@ -11,7 +11,6 @@ import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-comme
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
-import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -44,34 +43,30 @@ export default async function SalesPartnerProductsAdminPage() {
   ]);
 
   return (
-    <div className={AppLayoutClasses.pageWidth}>
-      <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-6">
-        <Suspense
-          fallback={
-            <div className="flex min-h-[320px] items-center justify-center">
-              <AipifyLoader centered />
-            </div>
-          }
-        >
-          <SalesPartnerSellerSalesProductsPanel
-            labels={labels}
-            sellerActive={catalog.sellerActive}
-            trackingReady={catalog.coreReady}
-            generalReferralToken={catalog.generalReferralToken}
-            referralChannel={catalog.referralChannel}
-            products={catalog.products}
-            promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
-            certificationStatusByProductKey={catalog.certificationStatusByProductKey}
-            aipifyLifecycle={catalog.aipifyLifecycle}
-            authorizedCompanies={authorizedCompanies}
-            locale={locale}
-            commissionVisible={
-              catalog.aipifyLifecycle === "fully_eligible" ||
-              catalog.aipifyLifecycle === "approved_not_certified"
-            }
-          />
-        </Suspense>
-      </div>
-    </div>
+    <Suspense
+      fallback={
+        <div className="flex min-h-[320px] items-center justify-center">
+          <AipifyLoader centered />
+        </div>
+      }
+    >
+      <SalesPartnerSellerSalesProductsPanel
+        labels={labels}
+        sellerActive={catalog.sellerActive}
+        trackingReady={catalog.coreReady}
+        generalReferralToken={catalog.generalReferralToken}
+        referralChannel={catalog.referralChannel}
+        products={catalog.products}
+        promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
+        certificationStatusByProductKey={catalog.certificationStatusByProductKey}
+        aipifyLifecycle={catalog.aipifyLifecycle}
+        authorizedCompanies={authorizedCompanies}
+        locale={locale}
+        commissionVisible={
+          catalog.aipifyLifecycle === "fully_eligible" ||
+          catalog.aipifyLifecycle === "approved_not_certified"
+        }
+      />
+    </Suspense>
   );
 }

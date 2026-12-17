@@ -1,0 +1,103 @@
+AIPIFY — AGENT 7 — SELLER PANEL FINAL CLOSURE V3 — RESULT
+17 December 2026 | Continuation of V2 (#1090 / #1091 / #1093)
+
+FEATURE OWNER: CUSTOMER APP (seller experience) + shared Companion ask gate
+CORE / SQL: Agent 1 candidate only (not applied)
+IDENTITY / SHARED KOMPIS API: Agent 2 coordination noted for Core session RPC
+
+================================================================================
+P0 — CERTIFICATION INTEGRITY (EXAM KOMPIS PAUSE)
+================================================================================
+ROOT CAUSE: Academy start returned kompis_help.allowed=false as UI copy only.
+assertKompisBlockedDuringExam() was a constant; Companion enqueue never checked
+attempt state. Owner evidence: active Bedrift exam + UI “paused” while Kompis
+answered the question.
+
+FIXED (APP server-authoritative gate — no Production SQL):
+1. HMAC-signed httpOnly cookie lock bound to auth user id on exam start
+   (practice + certification). Fail closed on tamper / secret missing with
+   cookie present / user mismatch.
+2. Companion POST /api/aipify/companion/chat/enqueue rejects with HTTP 423
+   + reason kompis_disabled_during_exam BEFORE retrieval/model/enqueue
+   (including direct datetime path).
+3. Best-effort cancel of waiting/processing companion_message_queue rows for
+   the candidate via service role on exam start.
+4. Submit clears lock; POST exam-lock action=abandon clears lock; TTL 4h expiry.
+5. GET /api/certified-sales-partner/academy/exam-lock for client sync.
+6. CompanionShell CompanionExamKompisLockSync closes drawer, polls lock;
+   openDrawer / toggle / openWithQuery gated on lock.
+7. Exam panel dispatches client events on start/submit.
+8. Localized pause copy (NO exact WO wording + EN/SV/DA/PL/UK/ES).
+
+Core in-progress sessions (cross-device, cookie-delete resistant):
+  CANDIDATE SQL (NOT APPLIED — needs owner YES / Agent 1):
+  supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+  SHA256: 2ac48cad1b5be6de7c21b60b21c60a48d20d067c07ebd6547ecdd3844acc2a7d
+  Until applied + companion worker also reads Core session, EXAM_SERVER_GUARD_E2E
+  for multi-device / cookie-cleared bypass remains OPEN. Same-browser refresh,
+  new tab, direct API, and concurrent enqueue are covered by the APP cookie gate.
+
+TESTS:
+- lib/certified-sales-partner/academy/exam-kompis-lock.contract.test.ts — PASS 5
+- HMAC seal/read/tamper/expiry — PASS (esbuild bundle smoke)
+
+================================================================================
+REMAINING V2 ACCEPTANCE (numbered)
+================================================================================
+1. Shared 1560 layout — FIXED_LIVE: removed nested pageWidth + double horizontal
+   padding on products/messages/help/contact and commercial surface wrappers so
+   layout shell (pageWidth + px-4 sm:px-6 lg:px-8) is single source.
+   ALREADY_VERIFIED: CspSalesPartnerAppShell + tenant_commercial layout use
+   AppLayoutClasses 1560.
+
+2. Products — ALREADY_VERIFIED from #1086/#1090 (family CTA, commission gate,
+   /r/{token}, Copy/Open). Variant retrieval / authorized-companies RPC remains
+   A1 if Core RPC absent — BLOCKED on A1 for Production RPC activation only.
+
+3. Links — ALREADY_VERIFIED V2 hub tabs; social assets from approved library in
+   prior V2. Partnerkode redemption: report if unsupported — no new engine.
+   AUTHENTICATED_UI_E2E pending owner.
+
+4. Min landingsside — ALREADY_VERIFIED honest unavailable for CSP named page
+   (publication closed); /s Kompis-Web shell preserved. Page Studio = A4.
+   BLOCKED for true named-page publish without A4 YES.
+
+5–8. Leads / Customers / Sales / Commission ledger — ALREADY_VERIFIED UI shells
+   from V2; data truth A1 ledger. No synthetic Production data. Missing ≠ zero
+   patterns preserved. OWNER_UI_E2E pending.
+
+9. International bank — ALREADY_VERIFIED encrypted bank profile path from prior
+   CSP work; corridor completeness A1/Finance. No Stripe Connect activation.
+
+10. Commission help — ALREADY_VERIFIED V2 help cards + company terms link surface;
+    policy content A1 when missing → honest unavailable.
+
+11. Academy — ALREADY_VERIFIED hub/art/?product= from #1093; exam rules unchanged.
+    P0 Kompis pause FIXED_LIVE (APP gate). Certificate PDF = A4.
+
+12. Overview — ALREADY_VERIFIED #1093 KPI/Selgerstatus/shortcuts.
+
+================================================================================
+EVIDENCE FLAGS
+================================================================================
+CODE_LIVE: false (pending merge + Production deploy)
+PUBLIC_LINK_E2E: reuse #1090 /r proof — not re-run this job
+ATTRIBUTION_E2E: A1 / prior — not re-run
+EXAM_SERVER_GUARD_E2E: PARTIAL — APP cookie+enqueue guard shipped; Core session
+  candidate not applied; multi-device cookie-clear bypass OPEN until A1 YES
+AUTHENTICATED_UI_E2E: VISUAL_QA_BLOCKED (no owner session in this agent)
+OWNER_UI_E2E: pending owner acceptance
+OVERALL_COMPLETE: false
+
+================================================================================
+DEPENDENCIES / STOP
+================================================================================
+- Agent 1: apply/activate csp_academy_active_exam_session candidate + RPCs; wire
+  companion worker to Core session when YES issued.
+- Agent 2: shared Kompis ownership acknowledgment for enqueue gate (shipped in
+  APP companion path).
+- Agent 4: Page Studio named landing; certificate PDF polish.
+- No Stripe / payments / Production SQL / account writes in this job.
+- Stop after this assignment.
+
+END OF RESULT.

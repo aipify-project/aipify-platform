@@ -90,6 +90,7 @@ type StartPayload = {
   mode?: string;
   certification_live?: boolean;
   issues_certificate?: boolean;
+  exam_kompis_lock?: { active?: boolean; expires_at?: number };
 };
 
 const fill = fillAcademyTemplate;
@@ -208,6 +209,7 @@ export function CertifiedSalesPartnerExamPanel({
           backend_ready?: boolean;
           already_passed?: boolean;
           error?: string;
+          exam_kompis_lock?: { active?: boolean; expires_at?: number };
         };
         if (res.status === 503 || data.backend_ready === false) {
           setMessage(labels.failClosed);
@@ -236,6 +238,23 @@ export function CertifiedSalesPartnerExamPanel({
         setCurrent(0);
         setNextAttempt(attemptIndex + 1);
         setPhase("in_progress");
+        try {
+          const { dispatchExamKompisLockEvent } = await import(
+            "@/lib/certified-sales-partner/academy/exam-kompis-lock-client"
+          );
+          dispatchExamKompisLockEvent({
+            active: true,
+            reason: "kompis_disabled_during_exam",
+            product_key: productKey,
+            course_key: typeof data.course_key === "string" ? data.course_key : undefined,
+            expires_at:
+              typeof data.exam_kompis_lock?.expires_at === "number"
+                ? data.exam_kompis_lock.expires_at
+                : undefined,
+          });
+        } catch {
+          // Lock event is best-effort; server cookie is authoritative.
+        }
         try {
           const { trackAcademyStarted } = await import("@/lib/product-analytics/track");
           trackAcademyStarted(productKey);
@@ -284,6 +303,14 @@ export function CertifiedSalesPartnerExamPanel({
       }
       setResult(data as ExamResultPayload);
       setPhase("result");
+      try {
+        const { dispatchExamKompisLockEvent } = await import(
+          "@/lib/certified-sales-partner/academy/exam-kompis-lock-client"
+        );
+        dispatchExamKompisLockEvent({ active: false, reason: null });
+      } catch {
+        // Unlock event is best-effort; submit clears the server cookie.
+      }
       try {
         const { trackAcademyExamCompleted } = await import("@/lib/product-analytics/track");
         trackAcademyExamCompleted(data.passed === true, productKey);

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getMerchantSupportIntakeGateState } from "@/lib/support-intake/merchant-intake";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -19,8 +18,8 @@ export default async function SalesPartnerMerchantHelpContactPage() {
   const ns = "customerApp.salesPartnerCommercial.helpContact";
 
   return (
-    <div className={AppLayoutClasses.pageWidth}>
-      <section className="mx-auto max-w-3xl space-y-6 py-8">
+    <div>
+      <section className="mx-auto max-w-3xl space-y-6 py-2">
         <header className="space-y-2">
           <h1 className="text-2xl font-semibold text-slate-900">{t(`${ns}.title`)}</h1>
           <p className="text-sm text-slate-600">{t(`${ns}.intro`)}</p>

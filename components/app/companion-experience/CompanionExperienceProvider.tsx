@@ -20,7 +20,13 @@ import {
   logCompanionFocusSnapshot,
   traceCompanionMount,
 } from "@/lib/app/companion/companion-mount-trace";
+import { fetchExamKompisLockState } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-client";
 import { useCompanionUIState } from "./hooks/useCompanionUIState";
+
+async function assertCompanionOpenAllowed(): Promise<boolean> {
+  const lock = await fetchExamKompisLockState();
+  return !lock.active;
+}
 
 type CompanionExperienceContextValue = {
   open: boolean;
@@ -105,39 +111,73 @@ export function CompanionExperienceProvider({
     );
   }, [open, organizationKey, pathname, drawerConversationId]);
 
+  const gatedOpenDrawerCompact = useCallback(() => {
+    void assertCompanionOpenAllowed().then((allowed) => {
+      if (!allowed) {
+        closeDrawer();
+        return;
+      }
+      openDrawerCompact();
+    });
+  }, [closeDrawer, openDrawerCompact]);
+
+  const gatedOpenDrawer = useCallback(() => {
+    gatedOpenDrawerCompact();
+  }, [gatedOpenDrawerCompact]);
+
+  const gatedToggleDrawer = useCallback(() => {
+    if (open) {
+      closeDrawer();
+      return;
+    }
+    gatedOpenDrawerCompact();
+  }, [open, closeDrawer, gatedOpenDrawerCompact]);
+
   const openDrawerWithQuery = useCallback(
     (query: string) => {
       const trimmed = query.trim();
       if (!trimmed) return;
-      const session = readCompanionUiSession(organizationKey);
-      setDrawerQuery(trimmed);
-      setDrawerConversationId(session?.activeConversationId ?? null);
-      openDrawerCompact();
-      patchCompanionUiSession(
-        {
-          panelOpen: true,
+      void assertCompanionOpenAllowed().then((allowed) => {
+        if (!allowed) {
+          closeDrawer();
+          return;
+        }
+        const session = readCompanionUiSession(organizationKey);
+        setDrawerQuery(trimmed);
+        setDrawerConversationId(session?.activeConversationId ?? null);
+        openDrawerCompact();
+        patchCompanionUiSession(
+          {
+            panelOpen: true,
+            organizationKey,
+            pathname,
+            activeConversationId: session?.activeConversationId ?? undefined,
+          },
           organizationKey,
-          pathname,
-          activeConversationId: session?.activeConversationId ?? undefined,
-        },
-        organizationKey,
-      );
+        );
+      });
     },
-    [organizationKey, pathname, openDrawerCompact],
+    [organizationKey, pathname, openDrawerCompact, closeDrawer],
   );
 
   const openDrawerWithConversation = useCallback(
     (conversationId: string) => {
       const trimmed = conversationId.trim();
-      setDrawerConversationId(trimmed);
-      setDrawerQuery(null);
-      openDrawerCompact();
-      patchCompanionUiSession(
-        { panelOpen: true, organizationKey, pathname, activeConversationId: trimmed },
-        organizationKey,
-      );
+      void assertCompanionOpenAllowed().then((allowed) => {
+        if (!allowed) {
+          closeDrawer();
+          return;
+        }
+        setDrawerConversationId(trimmed);
+        setDrawerQuery(null);
+        openDrawerCompact();
+        patchCompanionUiSession(
+          { panelOpen: true, organizationKey, pathname, activeConversationId: trimmed },
+          organizationKey,
+        );
+      });
     },
-    [organizationKey, pathname, openDrawerCompact],
+    [organizationKey, pathname, openDrawerCompact, closeDrawer],
   );
 
   const clearDrawerQuery = useCallback(() => {
@@ -152,15 +192,15 @@ export function CompanionExperienceProvider({
       mode: "drawer" as const,
       labels,
       locale,
-      openDrawer,
-      openDrawerCompact,
+      openDrawer: gatedOpenDrawer,
+      openDrawerCompact: gatedOpenDrawerCompact,
       openDrawerWithQuery,
       openDrawerWithConversation,
       clearDrawerQuery,
       drawerQuery,
       drawerConversationId,
       closeDrawer,
-      toggleDrawer,
+      toggleDrawer: gatedToggleDrawer,
       toggleDrawerExpanded,
       pathname,
       organizationKey,
@@ -171,15 +211,15 @@ export function CompanionExperienceProvider({
       panelEverOpened,
       labels,
       locale,
-      openDrawer,
-      openDrawerCompact,
+      gatedOpenDrawer,
+      gatedOpenDrawerCompact,
       openDrawerWithQuery,
       openDrawerWithConversation,
       clearDrawerQuery,
       drawerQuery,
       drawerConversationId,
       closeDrawer,
-      toggleDrawer,
+      gatedToggleDrawer,
       toggleDrawerExpanded,
       pathname,
       organizationKey,

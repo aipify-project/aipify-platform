@@ -98,6 +98,31 @@ export async function POST(request: Request) {
     stageTimings.auth_ms = Date.now() - authStarted;
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+    // CSP Academy integrity: reject before retrieval / model / enqueue while exam lock is active.
+    const { assertCompanionAllowedDuringExam } = await import(
+      "@/lib/certified-sales-partner/academy/exam-kompis-lock-server"
+    );
+    const examGate = await assertCompanionAllowedDuringExam(user.id);
+    if (!examGate.allowed) {
+      stageTimings.total_ms = Date.now() - requestStarted;
+      return NextResponse.json(
+        {
+          ok: false,
+          error: examGate.reason,
+          reason: examGate.reason,
+          exam_kompis_lock: {
+            active: true,
+            product_key: examGate.payload.productKey,
+            course_key: examGate.payload.courseKey,
+            expires_at: examGate.payload.expiresAt,
+          },
+          request_id: requestId,
+          duration_ms: stageTimings.total_ms,
+        },
+        { status: examGate.status },
+      );
+    }
+
     if (datetimeKind && !hasAttachments && !hasActiveArtifact) {
       stageTimings.classification_ms = 0;
       stageTimings.organization_context_ms = 0;

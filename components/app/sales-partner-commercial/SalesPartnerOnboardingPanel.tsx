@@ -25,7 +25,7 @@ export function SalesPartnerOnboardingPanel({ labels, licenseActive = false }: P
   const model = buildSalesPartnerOnboardingModel({ licenseActive });
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={AppLayoutClasses.sectionGap}>
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold">{labels.onboardingTitle}</h1>
         <p className="text-sm text-[color:var(--aipify-text-secondary)]">

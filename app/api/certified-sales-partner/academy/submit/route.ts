@@ -15,6 +15,9 @@ import {
 import { getAnswerKeyForQuestions } from "@/lib/certified-sales-partner/academy/server";
 import { resolveCoreAcademyCourseId } from "@/lib/certified-sales-partner/academy/core-course";
 import { toCoreAnswersByPosition } from "@/lib/certified-sales-partner/academy/core-mapping";
+import { clearExamKompisLock } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
+import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
+import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import { createClient } from "@/lib/supabase/server";
@@ -201,23 +204,33 @@ export async function POST(request: Request) {
       try {
         const overview = await callCspRpc(supabase, "csp_get_partner_overview");
         const parsed = overview.ready ? parsePartnerOverview(overview.data) : null;
-        const metadata = rec(user.user_metadata);
-        const displayName =
-          parsed?.displayName ??
-          (typeof metadata.full_name === "string" ? metadata.full_name : null) ??
-          (typeof metadata.name === "string" ? metadata.name : null);
+        const displayName = await resolveCertificateRecipientForUser({
+          supabase,
+          user,
+          partnerDisplayName: parsed?.displayName ?? null,
+        });
         const locale =
           typeof body.locale === "string" && (LOCALES as readonly string[]).includes(body.locale)
             ? body.locale
             : DEFAULT_LOCALE;
         if (displayName && parsed?.partnerId) {
-          certificate = buildCertificateMeta({
-            fullName: displayName,
-            passedAt: new Date(),
-            locale,
-            productId: product.productId,
-            certificateId: deriveCspCertificateId(parsed.partnerId, product.productId),
-          });
+          const issuer = resolveCertificateIssuer({ productKey: product.productId });
+          if (issuer) {
+            certificate = buildCertificateMeta(
+              {
+                fullName: displayName,
+                passedAt: new Date(),
+                locale,
+                productId: product.productId,
+                certificateId: deriveCspCertificateId(parsed.partnerId, product.productId),
+              },
+              {
+                company: issuer,
+                issuerKind: issuer.kind,
+                logoAssetName: issuer.logoAssetName,
+              },
+            );
+          }
         }
         if (user.email && parsed?.partnerId) {
           certificateEmail = (
@@ -234,6 +247,9 @@ export async function POST(request: Request) {
         certificate = null;
       }
     }
+
+    // Formal submission ends the exam attempt — restore Kompis for this candidate.
+    await clearExamKompisLock();
 
     return NextResponse.json({
       course_key: product.config.courseKey,
@@ -263,7 +279,8 @@ export async function POST(request: Request) {
       certification_persisted: certificationPersisted,
       certificate,
       ...(certificateEmail ? { certificate_email: certificateEmail } : {}),
-      kompis_help: kompis,
+      kompis_help: { allowed: true, reason: null },
+      exam_kompis_lock: { active: false },
     });
   } catch {
     return NextResponse.json({ error: "exam_submit_failed" }, { status: 500 });

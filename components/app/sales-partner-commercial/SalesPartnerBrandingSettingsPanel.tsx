@@ -166,7 +166,7 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
   }
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={AppLayoutClasses.sectionGap}>
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold">{labels.brandingTitle}</h1>
         <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.brandingSubtitle}</p>

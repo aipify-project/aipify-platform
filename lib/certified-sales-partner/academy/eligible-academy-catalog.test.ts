@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { COMPANY_CONFIG } from "@/lib/company/company.config";
+import { buildEligibleAcademyCatalog } from "./eligible-academy-catalog";
+
+const blurbs = {
+  kompis_web: "Web",
+  kompis_bedrift: "Bedrift",
+  sales_partner: "SP",
+} as const;
+
+test("fallback catalog exposes three Aipify tracks with platform issuer", () => {
+  const catalog = buildEligibleAcademyCatalog({ locale: "en", blurbs });
+  assert.equal(catalog.usingFallback, true);
+  assert.equal(catalog.courses.length, 3);
+  assert.ok(catalog.courses.every((c) => c.issuer.kind === "platform"));
+  assert.ok(catalog.courses.every((c) => c.issuer.legalName === COMPANY_CONFIG.legalCompanyName));
+  assert.ok(catalog.courses.every((c) => c.contentAvailable));
+});
+
+test("Core RPC payload maps company issuer without Aipify branding", () => {
+  const catalog = buildEligibleAcademyCatalog({
+    locale: "en",
+    blurbs,
+    corePayload: {
+      courses: [
+        {
+          course_key: "acme_sales_v1",
+          product_key: "acme_widget",
+          title: "Acme Widget Certification",
+          summary: "Sell Acme",
+          chapter_count: 4,
+          exam_question_count: 20,
+          pass_correct: 16,
+          content_available: true,
+          issuer: {
+            kind: "company",
+            legal_name: "Acme Merchant AS",
+            organization_number: "999999999",
+            country: "Norway",
+          },
+        },
+        {
+          course_key: "evil_aipify",
+          product_key: "evil",
+          title: "Should drop",
+          issuer: {
+            kind: "company",
+            legal_name: COMPANY_CONFIG.legalCompanyName,
+            organization_number: COMPANY_CONFIG.organizationNumber,
+            country: COMPANY_CONFIG.country,
+          },
+        },
+      ],
+    },
+  });
+  assert.equal(catalog.usingFallback, false);
+  assert.equal(catalog.courses.length, 1);
+  assert.equal(catalog.courses[0]?.issuer.legalName, "Acme Merchant AS");
+  assert.equal(catalog.courses[0]?.issuer.kind, "company");
+});

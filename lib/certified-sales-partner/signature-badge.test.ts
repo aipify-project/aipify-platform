@@ -29,4 +29,17 @@ describe("certified seller badge", () => {
       false,
     );
   });
+
+  it("company issuer never claims Certified Aipify Sales Partner", () => {
+    const badge = buildCertifiedSellerBadge({
+      certificationActive: true,
+      partnerActive: true,
+      productLabel: "Widget Pro",
+      issuerKind: "company",
+      issuerName: "Example Merchant AS",
+    });
+    assert.equal(badge.show, true);
+    assert.match(badge.text, /Certified – Widget Pro · Example Merchant AS/);
+    assert.equal(badge.text.includes(CSP_CERTIFIED_SELLER_BADGE_TEXT), false);
+  });
 });

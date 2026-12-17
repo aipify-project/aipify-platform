@@ -6,6 +6,10 @@ import {
   resolveAcademyProduct,
   selectExamVariantForProduct,
 } from "@/lib/certified-sales-partner";
+import {
+  activateExamKompisLock,
+  cancelPendingCompanionQueueForExamUser,
+} from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
@@ -92,6 +96,21 @@ export async function POST(request: Request) {
       shuffleOptionsSeed: shuffleSeed,
     });
 
+    // Authoritative Kompis pause for the authenticated candidate (server cookie + companion gate).
+    const lock = await activateExamKompisLock({
+      userId: user.id,
+      productKey: product.productId,
+      courseKey: product.config.courseKey,
+      mode: examMode,
+    });
+    if (!lock.ok) {
+      return NextResponse.json(
+        { error: "exam_lock_unavailable", kompis_help: assertKompisBlockedDuringExam() },
+        { status: 503 },
+      );
+    }
+    void cancelPendingCompanionQueueForExamUser(supabase, user.id);
+
     return NextResponse.json({
       course_key: product.config.courseKey,
       product_key: product.productId,
@@ -106,6 +125,11 @@ export async function POST(request: Request) {
       issues_certificate: examMode === "certification" && product.config.certificationLive,
       policy_note: product.config.policyNote,
       kompis_help: assertKompisBlockedDuringExam(),
+      exam_kompis_lock: {
+        active: true,
+        reason: "kompis_disabled_during_exam",
+        expires_at: lock.payload.expiresAt,
+      },
     });
   } catch {
     return NextResponse.json({ error: "exam_start_failed" }, { status: 500 });
