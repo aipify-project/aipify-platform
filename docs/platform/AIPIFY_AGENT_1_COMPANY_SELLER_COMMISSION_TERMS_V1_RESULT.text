@@ -52,6 +52,20 @@ https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752
 https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
 https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
 
+GITHUB COMMIT
+2053fcc75014bdf5a6db922c3f69a623fc36d270
+
+SQL SHA256
+sales_partner_seller_commission_terms_v1.sql
+  d042fb031290111e784d36425d814e6b265121065379b158a103655a5f1ea02f
+sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+  e1c22e5d5142aedbe97fd0ffbed132e256d91b5bf0721567fc98d8a42f3e4fb4
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/2053fcc75014bdf5a6db922c3f69a623fc36d270/docs/platform/AIPIFY_AGENT_1_COMPANY_SELLER_COMMISSION_TERMS_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/2053fcc75014bdf5a6db922c3f69a623fc36d270/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/2053fcc75014bdf5a6db922c3f69a623fc36d270/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+
 PRESERVED
 - Product/variant/interval commission amounts
 - Existing merchant commission rule records + financial history
