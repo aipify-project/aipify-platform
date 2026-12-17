@@ -63,8 +63,7 @@ export const resolvePartnersPortalServerAccess = cache(async (): Promise<Partner
 
     const avatarUrl = resolvePartnersAvatarPointer(user.user_metadata?.avatar_url);
 
-    const growthPromise: Promise<GrowthLookup> = supabase
-      .rpc("get_growth_portal_access")
+    const growthPromise: Promise<GrowthLookup> = Promise.resolve(supabase.rpc("get_growth_portal_access"))
       .then((result) => {
         if (result.error) return { status: "error" as const };
         if (isGrowthPortalAccessGranted(result.data)) return { status: "granted" as const };
