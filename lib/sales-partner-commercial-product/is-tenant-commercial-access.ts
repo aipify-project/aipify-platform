@@ -1,9 +1,12 @@
 import type { CommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 
+type AllowedCommercialAccess = Extract<CommercialPanelAccess, { kind: "allowed" }>;
+type TenantCommercialAccess = AllowedCommercialAccess & { source: "tenant_commercial" };
+
 /** Narrow commercial-panel access to paid tenant_commercial (type-safe). */
 export function isTenantCommercialAccess(
   access: CommercialPanelAccess,
-): access is Extract<CommercialPanelAccess, { kind: "allowed"; source: "tenant_commercial" }> {
+): access is TenantCommercialAccess {
   return access.kind === "allowed" && access.source === "tenant_commercial";
 }
 
