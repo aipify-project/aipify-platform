@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import {
+  buildCspPublicReferralProductCards,
+  classifyPublicReferralToken,
+  remapReferralProductPath,
+} from "./public-referral-overview";
+
+assert.equal(classifyPublicReferralToken("csp-e31836d28c3b"), "csp");
+assert.equal(classifyPublicReferralToken("north-studio"), "growth_partner");
+assert.equal(classifyPublicReferralToken("email-salepartner"), "invalid");
+assert.equal(classifyPublicReferralToken("../evil"), "invalid");
+
+{
+  const cards = buildCspPublicReferralProductCards({
+    code: "csp-e31836d28c3b",
+    channel: "referral_link",
+    locale: "en",
+  });
+  assert.ok(cards.length >= 1);
+  assert.ok(cards.every((c) => c.href.startsWith("/p/csp-e31836d28c3b/")));
+  assert.ok(cards.every((c) => !("commission" in c)));
+  assert.equal(
+    buildCspPublicReferralProductCards({ code: "bad-token" }).length,
+    0,
+  );
+}
+
+{
+  const remapped = remapReferralProductPath({
+    token: "csp-abcdef012345",
+    productKey: "kompis_web",
+    searchParams: new URLSearchParams("channel=referral_link&variant=pro&interval=month"),
+  });
+  assert.equal(
+    remapped,
+    "/p/csp-abcdef012345/kompis_web?channel=referral_link&variant=pro&interval=month",
+  );
+  assert.equal(
+    remapReferralProductPath({
+      token: "csp-abcdef012345",
+      productKey: "aipify_voice",
+      searchParams: new URLSearchParams(),
+    }),
+    null,
+  );
+}
+
+console.log("public-referral-overview.test.ts: ok");

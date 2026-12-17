@@ -1477,7 +1477,8 @@
       "courseCtaCertified": "Certifierad",
       "courseCtaUnavailable": "Kurs otillgänglig",
       "actionCertificationRequired": "Klara säljkursen först",
-      "statusCommissionMissing": "Provision inte konfigurerad"
+      "statusCommissionMissing": "Provision inte konfigurerad",
+      "openLink": "Öppna länk"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner är tillfälligt otillgänglig",
@@ -1844,6 +1845,14 @@
       "translateSelectTargets": "Välj minst ett målspråk.",
       "translatePrepare": "Förbered översättning",
       "translateGated": "Betald översättning är inte auktoriserad ännu. Omfattning, kostnad och godkännande krävs innan Kompis kan skapa översättningsutkast."
+    },
+    "publicReferral": {
+      "title": "Produkter från Aipify",
+      "subtitle": "Välj produkten som passar. Priser visas utan provision.",
+      "chooseProduct": "Tillgängliga produkter",
+      "unavailableTitle": "Länken är inte tillgänglig",
+      "unavailableBody": "Denna personliga hänvisningslänk är ogiltig eller inte längre aktiv.",
+      "openProduct": "Visa produkt"
     }
   }
 }

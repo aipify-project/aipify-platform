@@ -1477,7 +1477,8 @@
       "courseCtaCertified": "Sertifisert",
       "courseCtaUnavailable": "Kurs utilgjengelig",
       "actionCertificationRequired": "Bestå salgskurset først",
-      "statusCommissionMissing": "Provisjon ikke konfigurert"
+      "statusCommissionMissing": "Provisjon ikke konfigurert",
+      "openLink": "Åpne lenke"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner er midlertidig utilgjengelig",
@@ -1844,6 +1845,14 @@
       "translateSelectTargets": "Velg minst ett målspråk.",
       "translatePrepare": "Forbered oversettelse",
       "translateGated": "Betalt oversettelse er ikke autorisert ennå. Omfang, kostnad og godkjenning kreves før Kompis kan lage oversettelsesutkast."
+    },
+    "publicReferral": {
+      "title": "Produkter fra Aipify",
+      "subtitle": "Velg produktet som passer. Priser vises uten provisjon.",
+      "chooseProduct": "Tilgjengelige produkter",
+      "unavailableTitle": "Lenken er ikke tilgjengelig",
+      "unavailableBody": "Denne personlige henvisningslenken er ugyldig eller ikke lenger aktiv.",
+      "openProduct": "Se produkt"
     }
   }
 }

@@ -973,7 +973,8 @@
       "courseCtaCertified": "Сертифіковано",
       "courseCtaUnavailable": "Курс недоступний",
       "actionCertificationRequired": "Спочатку пройдіть курс продажів",
-      "statusCommissionMissing": "Комісію не налаштовано"
+      "statusCommissionMissing": "Комісію не налаштовано",
+      "openLink": "Відкрити посилання"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner тимчасово недоступний",
@@ -1340,6 +1341,14 @@
       "translateSelectTargets": "Виберіть принаймні одну цільову мову.",
       "translatePrepare": "Підготувати переклад",
       "translateGated": "Платний переклад ще не авторизовано. Обсяг, вартість і схвалення потрібні, перш ніж Buddy зможе створювати чернетки перекладів."
+    },
+    "publicReferral": {
+      "title": "Продукти від Aipify",
+      "subtitle": "Оберіть відповідний продукт. Ціни показуються без комісії.",
+      "chooseProduct": "Доступні продукти",
+      "unavailableTitle": "Посилання недоступне",
+      "unavailableBody": "Це особисте реферальне посилання недійсне або більше не активне.",
+      "openProduct": "Переглянути продукт"
     }
   }
 }
