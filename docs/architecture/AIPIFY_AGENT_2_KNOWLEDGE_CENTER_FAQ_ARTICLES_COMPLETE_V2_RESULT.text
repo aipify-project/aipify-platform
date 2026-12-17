@@ -77,7 +77,9 @@ TENANT_ISOLATION_VERIFIED=false
 
 PRODUCTION_E2E_VERIFIED=false
 CODE_LIVE=false
-  Ordinary code not yet merged/deployed at RESULT write time — update after PR green.
+  PR: https://github.com/aipify-project/aipify-platform/pull/1102
+  Commit: ca8c84381cfe543675587582b80c482c98f3763a
+  Ordinary code awaiting merge + both Vercel green — update CODE_LIVE after LIVE.
 OVERALL_COMPLETE=false
 
 ════════════════════════════════════════════════════════════════════════

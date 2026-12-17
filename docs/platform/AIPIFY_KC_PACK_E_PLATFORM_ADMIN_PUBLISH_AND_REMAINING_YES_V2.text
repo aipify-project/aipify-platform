@@ -3,6 +3,11 @@ Date: 2026-12-17 | Agent 2
 Status: APPROVAL_READY · NOT APPLIED
 env_production_core = qbcqoixhrvhnuwphefvw
 env_staging_core = auedugihkduoaikfusqe
+GitHub commit (candidates + this pack): ca8c84381cfe543675587582b80c482c98f3763a
+PR: https://github.com/aipify-project/aipify-platform/pull/1102
+Forward: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_rollback.sql
+Verify: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_verify_readonly.sql
 
 HARD STOPS
   No blanket publish of platform_admin drafts (1283 drafts remain draft).
