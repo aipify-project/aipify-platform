@@ -23,21 +23,18 @@ export default async function PartnersCommissionGuidePage() {
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
             {t(`${p}.intro`)}
           </p>
-          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
-            {t(`${p}.percentNotLive`)}
-          </p>
         </header>
 
         <div className="grid gap-4 md:grid-cols-2">
           {TOPICS.map((id) => (
             <section
               key={id}
-              className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-5 shadow-sm"
+              className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm"
             >
-              <h2 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">
+              <h2 className="text-base font-semibold text-[#20283A]">
                 {t(`${p}.topics.${id}.title`)}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
+              <p className="mt-2 text-sm leading-relaxed text-[#667085]">
                 {t(`${p}.topics.${id}.body`)}
               </p>
             </section>

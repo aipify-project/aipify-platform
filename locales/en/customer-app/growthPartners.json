@@ -1471,7 +1471,7 @@
       "statusCertification": "Certification required",
       "statusCheckoutUnavailable": "Checkout unavailable",
       "statusDataUnavailable": "Product data unavailable",
-      "statusVariantsUnavailable": "Could not load product variants",
+      "statusVariantsUnavailable": "Product variants are temporarily unavailable. Published products remain listed; prices and commission stay hidden until Core responds.",
       "recruitTitle": "Become an Aipify seller",
       "recruitDescription": "Expand your sales opportunities. Help businesses find the right digital solutions from Aipify and earn commission on approved sales.",
       "recruitBenefitProducts": "Access to Aipify products that are available to sell.",

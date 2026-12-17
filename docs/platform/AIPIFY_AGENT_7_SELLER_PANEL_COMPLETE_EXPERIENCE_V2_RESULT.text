@@ -1,0 +1,61 @@
+AIPIFY — AGENT 7 — SELLER PANEL COMPLETE EXPERIENCE V2 — RESULT
+17.12.2026 | Agent 7 | Continues #1086 / #1090 referral LIVE
+Repository: https://github.com/aipify-project/aipify-platform
+Branch: agent7/seller-panel-complete-experience-v2
+Design pack: docs/design/seller-panel-complete-experience-v2/
+
+================================================================================
+1. SCOPE DELIVERED (UI / journey — no new engines)
+================================================================================
+01 Overview
+  - Selgerstatus (locale) replaces Partnerstatus on seller overview
+  - Four ops cards: certifications, active links, registered sales, customers (Core list count)
+  - Three financial cards: awaiting / earned (ledger) / paid — amounts never invented;
+    unavailable when Core has status counts without currency split; 0,00 when verified empty
+  - Next step, Kompis banner, three equal cards Products / Materials / Academy
+
+04–05 Sales links
+  - Tabs: Mine salgslenker · Opprett · Slik fungerer det
+  - Copy + Open + deactivate-with-confirm; long channel help moved to Help tab
+
+09 Mine kunder
+  - Intro updated: demo/trial/paid attributed customers (not paid-only contradiction)
+
+10 Payout bank copy
+  - Removed generic Aipify Group AS / Stripe Connect automation tone from seller bank intro;
+    company-handled payout wording per WO; secure handling note
+
+11–12 Commission help
+  - Removed developer percentNotLive amber banner; card grid retained
+
+13 Academy
+  - Portal hub first (hero, metrics, Alle/Mine/Sertifikater, course cards + SVG art)
+  - Deep-link ?product= still opens course; back to hub
+  - Assets: public/brand/academy/{kompis_web,kompis_bedrift,sales_partner}.{svg,png}
+
+02 Products
+  - Kopiert check ≥12px from buttons + live region; softer variants-unavailable copy
+  - Preserves #1086/#1090 Open link + /r/{token} general referral
+
+Public /r/{token}: already CODE_LIVE via #1090 (ba8a20ee) — not reopened.
+
+================================================================================
+2. NOT IN THIS DIFF (honest handoff)
+================================================================================
+- A1: authorized-companies RPC activation, ledger amount splits, payout corridors schema
+- A2: identity repair svein@… (#1087 follow-up)
+- A4: Page Studio / landing publication builder
+- Full Min landingsside two-column redesign (existing /s page preserved; Open already on products)
+- Partnerkode redemption engine (not built; creation option not newly invented)
+- SQL / Stripe / Production protected writes
+
+================================================================================
+3. LAYER STATUS
+================================================================================
+CODE_LIVE: pending merge of this PR
+PUBLIC_LINK_E2E: true (prior #1090 Production /r 200)
+ATTRIBUTION_E2E: unchanged Core path
+AUTHENTICATED_UI_E2E / OWNER_UI_E2E: VISUAL_QA_BLOCKED (no owner Authenticator)
+OVERALL_COMPLETE: false until owner accepts authenticated seller surfaces
+
+END OF RESULT.

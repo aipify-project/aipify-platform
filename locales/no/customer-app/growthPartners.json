@@ -1452,7 +1452,7 @@
       "statusCertification": "Sertifisering kreves",
       "statusCheckoutUnavailable": "Betaling er utilgjengelig",
       "statusDataUnavailable": "Produktdata utilgjengelig",
-      "statusVariantsUnavailable": "Kunne ikke hente produktvarianter",
+      "statusVariantsUnavailable": "Produktvarianter er midlertidig utilgjengelige. Publiserte produkter vises fortsatt; pris og provisjon skjules til Core svarer.",
       "recruitTitle": "Bli Aipify-selger",
       "recruitDescription": "Utvid dine salgsmuligheter. Hjelp bedrifter med å finne riktige digitale løsninger fra Aipify og tjen provisjon på godkjente salg.",
       "recruitBenefitProducts": "Tilgang til Aipifys salgbare produkter.",

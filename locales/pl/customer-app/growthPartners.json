@@ -948,7 +948,7 @@
       "statusCertification": "Wymagana certyfikacja",
       "statusCheckoutUnavailable": "Checkout niedostępny",
       "statusDataUnavailable": "Dane produktu niedostępne",
-      "statusVariantsUnavailable": "Nie udało się wczytać wariantów produktu",
+      "statusVariantsUnavailable": "Warianty produktów są tymczasowo niedostępne. Opublikowane produkty nadal są widoczne; cena i prowizja pozostają ukryte, dopóki Core nie odpowie.",
       "recruitTitle": "Zostań sprzedawcą Aipify",
       "recruitDescription": "Rozszerz możliwości sprzedaży. Pomagaj firmom znaleźć właściwe rozwiązania cyfrowe Aipify i zarabiaj prowizję od zatwierdzonych sprzedaży.",
       "recruitBenefitProducts": "Dostęp do produktów Aipify dostępnych do sprzedaży.",

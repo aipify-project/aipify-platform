@@ -1452,7 +1452,7 @@
       "statusCertification": "Certifiering krävs",
       "statusCheckoutUnavailable": "Checkout otillgänglig",
       "statusDataUnavailable": "Produktdata otillgänglig",
-      "statusVariantsUnavailable": "Kunde inte hämta produktvarianter",
+      "statusVariantsUnavailable": "Produktvarianter är tillfälligt otillgängliga. Publicerade produkter visas fortfarande; pris och provision döljs tills Core svarar.",
       "recruitTitle": "Bli Aipify-säljare",
       "recruitDescription": "Utöka dina säljmöjligheter. Hjälp företag att hitta rätt digitala lösningar från Aipify och tjäna provision på godkända försäljningar.",
       "recruitBenefitProducts": "Tillgång till Aipifys säljbara produkter.",

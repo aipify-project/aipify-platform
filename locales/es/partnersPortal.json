@@ -421,7 +421,15 @@
       "copyLink": "Copiar enlace",
       "copyLinkOk": "Enlace copiado.",
       "copyLinkNeedProduct": "Elija un producto abajo antes de copiar un enlace público.",
-      "statusDeactivated": "Desactivado"
+      "statusDeactivated": "Desactivado",
+      "openLink": "Abrir",
+      "tabMine": "Mis enlaces de venta",
+      "tabCreate": "Crear enlace de venta",
+      "tabHelp": "Cómo funciona",
+      "actionsCol": "Acciones",
+      "productCol": "Producto",
+      "allProducts": "Todos los productos",
+      "deactivateConfirm": "¿Desactivar este enlace de venta? Se conserva el historial."
     },
     "exam": {
       "title": "Certificación de producto · {product}",
@@ -523,14 +531,14 @@
     },
     "overview": {
       "title": "Tu resumen de socio",
-      "statusLabel": "Estado del socio",
+      "statusLabel": "Estado del vendedor",
       "partnerStatus": {
         "registered": "Registrado",
         "under_review": "En revisión",
         "needs_information": "Se necesita más información",
-        "approved": "Aprobado",
-        "active": "Activo",
-        "certified": "Certificado",
+        "approved": "Vendedor activo",
+        "active": "Vendedor activo",
+        "certified": "Vendedor activo",
         "in_academy": "En la Academia",
         "rejected": "No aprobado",
         "suspended": "Suspendido",
@@ -542,7 +550,7 @@
       "linksLabel": "Enlaces de venta activos",
       "salesLabel": "Ventas registradas",
       "salesNone": "Aún no hay ventas",
-      "balanceLabel": "Saldo de comisión",
+      "balanceLabel": "Comisión ganada",
       "balanceNone": "Aún no hay comisión registrada",
       "nextTitle": "Siguiente paso recomendado",
       "nextBody": {
@@ -554,17 +562,29 @@
         "view_sales": "Tus enlaces de venta están activos. Sigue tus ventas registradas y su progreso en Mis ventas."
       },
       "nextCta": {
-        "train": "Ir a Aipify Academy",
+        "train": "Abrir Academy",
         "create_link": "Crear un enlace de venta",
         "view_sales": "Ver mis ventas"
       },
       "welcome": "Bienvenido/a, {name}",
       "welcomeFallback": "Bienvenido/a",
-      "intro": "Tu espacio de Certified Sales Partner: certificaciones, enlaces de venta y comisión en un solo lugar.",
+      "intro": "Aquí tienes el resumen de tu actividad de ventas.",
       "shortcutSales": "Mis ventas",
       "shortcutLinks": "Enlaces de venta",
       "shortcutCerts": "Certificaciones",
-      "shortcutProfile": "Mi perfil"
+      "shortcutProfile": "Mi perfil",
+      "customersLabel": "Mis clientes",
+      "customersUnavailable": "El número de clientes aún no está disponible.",
+      "awaitingEarningLabel": "Pendiente de acumulación",
+      "earnedCommissionLabel": "Comisión ganada",
+      "paidCommissionLabel": "Comisión pagada",
+      "financialUnavailable": "No disponible",
+      "shortcutProducts": "Productos",
+      "shortcutMaterials": "Material de ventas",
+      "shortcutAcademy": "Academy",
+      "openShortcut": "Abrir",
+      "kompisTitle": "Aumenta las ventas con Kompis",
+      "kompisBody": "Kompis te ayuda con conocimiento del producto, argumentos de venta y nuevos clientes."
     },
     "certifications": {
       "title": "Estado de certificación por producto",
@@ -943,7 +963,7 @@
     },
     "customers": {
       "title": "Tus clientes atribuidos",
-      "intro": "Clientes cuya suscripción de pago está vinculada a ti. Nunca se muestran facturas ni métodos de pago.",
+      "intro": "Clientes de demostración, prueba y de pago atribuidos a ti. Las facturas y métodos de pago nunca se muestran.",
       "searchPlaceholder": "Busca por producto o estado",
       "emptyTitle": "Aún no hay clientes",
       "emptyBody": "Cuando un cliente que hayas recomendado inicie una suscripción de pago, aparecerá aquí con su estado de comisión.",
@@ -1043,7 +1063,7 @@
     },
     "bank": {
       "title": "Datos bancarios para pagos",
-      "intro": "Aipify Group AS paga las liquidaciones manualmente. Guarde los datos bancarios para que Finance pueda pagarle de forma segura.",
+      "intro": "El pago de la comisión ganada lo gestiona la empresa para la que vendes productos, según sus condiciones vigentes de comisión y pago. Mantén tus datos bancarios correctos y actualizados.",
       "accountHolder": "Titular de la cuenta",
       "country": "País (ISO)",
       "currency": "Moneda",
@@ -1057,7 +1077,7 @@
       "maskedLabel": "Guardado (enmascarado)",
       "noneSaved": "Aún no hay datos bancarios de pago guardados.",
       "retry": "Reintentar",
-      "manualPayoutNote": "No hay pagos bancarios automáticos ni Stripe Connect en este programa.",
+      "manualPayoutNote": "Tus datos bancarios se tratan de forma segura. Los pagos siguen las condiciones de cada empresa: no hay pago automático con Stripe Connect en este programa.",
       "cancel": "Cancelar",
       "unsaved": "Hay datos de pago sin guardar. Salga solo si quiere descartarlos.",
       "fieldErrors": {
@@ -1072,7 +1092,8 @@
         "local_account_number_required": "Introduzca el número de cuenta local.",
         "swift_bic_required": "SWIFT/BIC es obligatorio para este país."
       },
-      "loadError": "No se pudieron cargar los datos bancarios de pago. Inténtalo de nuevo."
+      "loadError": "No se pudieron cargar los datos bancarios de pago. Inténtalo de nuevo.",
+      "secureNote": "Tus datos bancarios se tratan de forma segura."
     },
     "profilePage": {
       "headerTitle": "Mi perfil",
@@ -1119,7 +1140,34 @@
       "kompisBedrift": "Buddy Business",
       "salesPartner": "Sales Partner",
       "officialCertification": "Certificación oficial",
-      "practiceMode": "Modo práctica"
+      "practiceMode": "Modo práctica",
+      "brandEyebrow": "Aipify Academy",
+      "heroTitle": "Conocimiento que crea resultados.",
+      "heroBody": "Desarrolla tu competencia, certifícate y crea nuevas oportunidades de venta.",
+      "tagline": "AIPIFY WORKS FOR YOU.",
+      "certificationsMetric": "Mis certificaciones",
+      "coursesMetric": "Cursos disponibles",
+      "completedMetric": "Certificaciones completadas",
+      "tabAll": "Todos los cursos",
+      "tabMine": "Mis cursos",
+      "tabCertificates": "Mis certificados",
+      "sectionTitle": "Certifícate",
+      "statusCertified": "Certificado",
+      "statusAvailable": "Disponible",
+      "chaptersLabel": "capítulos · Certificación",
+      "examQuestionsLabel": "preguntas de examen",
+      "startCourse": "Empezar curso",
+      "continueCourse": "Continuar curso",
+      "openCourse": "Abrir curso",
+      "viewCertificate": "Ver certificado",
+      "certificatesTitle": "Mis certificados",
+      "certificatesBody": "Descarga, comparte y verifica tus certificaciones.",
+      "helpTitle": "¿Necesitas ayuda con el curso?",
+      "helpBody": "Kompis te ayuda a entender el contenido del curso.",
+      "backToHub": "Volver a Academy",
+      "kompisWebBlurb": "Conocimiento del producto y ventas profesionales.",
+      "kompisBedriftBlurb": "Comprende las necesidades de la empresa.",
+      "salesPartnerBlurb": "Construye una red profesional de vendedores."
     },
     "emailTemplates": {
       "title": "Plantillas de correo",
@@ -1517,7 +1565,7 @@
         "title": "Cómo funciona la comisión",
         "subtitle": "Reglas claras para ventas mensuales, anuales y únicas.",
         "intro": "La comisión se genera a partir de pagos confirmados del cliente según las reglas siguientes. La liquidación sigue siendo manual.",
-        "percentNotLive": "La comisión porcentual está preparada en la política del producto, pero no está activa en liquidación hasta que Core esté aprobado y probado.",
+        "percentNotLive": "",
         "illustrationNote": "Cualquier importe en otros lugares es ilustrativo — no tus precios de oferta vigentes.",
         "toSettlement": "Abrir resumen de comisiones",
         "toPayout": "Editar datos de cobro",
