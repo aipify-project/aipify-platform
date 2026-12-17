@@ -67,6 +67,8 @@ export const SALES_PARTNER_OWNER_ROUTE_ALIASES: Readonly<Record<string, string>>
   /** Legacy Settings tabs consolidated — capacity via license snapshot; settlement under Sales. */
   "/app/sales-partner/settings?tab=program": `${SALES_PARTNER_OWNER_MODULE_BASE}/settings?tab=recruitment`,
   "/app/sales-partner/settings?tab=settlement": `${SALES_PARTNER_OWNER_MODULE_BASE}/sales?tab=settlements`,
+  /** Legacy general commission rules editor → canonical company terms administration. */
+  "/app/sales-partner/sales?tab=rules": `${SALES_PARTNER_OWNER_MODULE_BASE}/settings?tab=commission`,
 };
 
 export function resolveSalesPartnerOwnerTab(pathname: string): SalesPartnerOwnerTabId {

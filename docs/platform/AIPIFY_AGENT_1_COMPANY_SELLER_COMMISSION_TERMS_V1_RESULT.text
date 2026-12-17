@@ -1,0 +1,42 @@
+AIPIFY — AGENT 1 COMPANY SELLER COMMISSION TERMS V1 — RESULT
+Date: 2026-12-17
+Branch: agent1/product-commission-sales-settlement-complete-v1
+
+SCOPE (Agent 1)
+- Canonical terms persistence + versioning contract
+- Recruitment publication + application gates
+- Acceptance evidence shape
+- Financial separation from product commission engine
+- Single settings surface: /app/sales-partner/settings?tab=commission
+- Legacy /app/sales-partner/sales?tab=rules → same surface
+
+ORDINARY CODE SHIPPED
+- lib/sales-partner-commercial-product/seller-commission-terms.ts
+- lib/sales-partner-commercial-product/seller-commission-terms-sanitize.ts
+- lib/sales-partner-commercial-product/seller-commission-terms.test.ts
+- app/api/app/sales-partner/commission-terms/route.ts
+- components/.../SalesPartnerCommissionTermsPanel.tsx (mount for Agent 7 rich editor)
+- Public apply route requires explicit consent + version/hash/locale
+- Settings hub tab renamed to Commission Terms / Provisjonsvilkår (i18n en/no/sv/da/pl/uk)
+- General numeric CommissionRulesPanel removed from settings + products nested editor
+- Product-level commission panel retained under Sales → Products
+
+PROTECTED SQL (NOT APPLIED — OWNER YES REQUIRED)
+1) docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+2) docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+
+Writer gate: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED (compile-time false)
+
+AGENT COORDINATION
+- Agent 7: rich-text editor, document reader/preview, recruitment presentation, seller reopen UX
+- Agent 2: Global Language Center wiring, tenant isolation, Kompis draft assist
+- Agent 1: Core contract + gates + acceptance evidence (this pack)
+
+FLAGS
+PRODUCTION_SQL_APPLIED = FALSE
+OVERALL_COMPLETE = FALSE (await Agent 7/2 surfaces + SQL YES + Vercel green)
+
+PRESERVED
+- Product/variant/interval commission amounts
+- Existing merchant commission rule records + financial history
+- V5.1 settlement / recurring period Core (prior pack)

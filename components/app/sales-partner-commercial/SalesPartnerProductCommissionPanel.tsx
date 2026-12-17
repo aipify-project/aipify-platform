@@ -158,7 +158,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         <p className="text-xs text-[color:var(--aipify-text-muted)]">
           {labels.productCommissionGeneralLinkHint}{" "}
           <Link
-            href="/app/sales-partner/sales?tab=rules"
+            href="/app/sales-partner/settings?tab=commission"
             className="underline text-[color:var(--aipify-link)]"
           >
             {labels.salesHubTabRules}

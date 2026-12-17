@@ -346,7 +346,7 @@
       "tabSales": "Sprzedaż",
       "tabCommissions": "Prowizje",
       "tabSettlements": "Rozliczenia",
-      "tabRules": "Zasady prowizji",
+      "tabRules": "Warunki prowizji",
       "tabProducts": "Produkty",
       "tabReports": "Raporty",
       "emptyBody": "Attributed sales and commissions appear when verified merchant orders are connected for your program.",
@@ -614,7 +614,8 @@
       "cicScopeOrdersSales": "Zamówienia i informacje o sprzedaży",
       "cicScopeInventory": "Magazyn",
       "cicScopeWebhooks": "Powiadomienia ze sklepu",
-      "cicScopeGenericRead": "Dostęp do odczytu wymagany dla tego połączenia"
+      "cicScopeGenericRead": "Dostęp do odczytu wymagany dla tego połączenia",
+      "tabCommissionTerms": "Warunki prowizji"
     },
     "recruitment": {
       "title": "Strona rekrutacji",
@@ -1221,6 +1222,45 @@
       "moveUnavailable": "Sortowanie nie jest jeszcze dostępne dla tej listy.",
       "destructiveUnavailable": "Archiwizacja lub usunięcie wymaga nieużywanego szkicu i wsparcia serwera.",
       "channelUnavailable": "Aktualizacja kanału jest teraz niedostępna."
+    },
+    "commissionTerms": {
+      "title": "Warunki sprzedawcy i prowizji",
+      "subtitle": "Opublikuj warunki, które sprzedawcy muszą zaakceptować przed dołączeniem. Stawki produktów pozostają w Produkty i prowizja.",
+      "defaultTitle": "Warunki sprzedawcy i prowizji",
+      "titleField": "Tytuł dokumentu",
+      "bodyField": "Treść warunków",
+      "editorHint": "Edytor rich text będzie podłączony do wspólnego edytora. Zapisz wersję roboczą przed publikacją.",
+      "insertStarter": "Wstaw szablon startowy",
+      "saveDraft": "Zapisz wersję roboczą",
+      "saving": "Zapisywanie…",
+      "publish": "Opublikuj warunki",
+      "publishing": "Publikowanie…",
+      "publishNote": "Publikacja tworzy niezmienną wersję. Istniejący sprzedawcy zachowują wcześniejsze akceptacje do czasu ponownej akceptacji.",
+      "draftSaved": "Wersja robocza zapisana.",
+      "published": "Warunki opublikowane.",
+      "invalid": "Dodaj tytuł i treść przed zapisaniem.",
+      "saveBlocked": "Zapisywanie otworzy się, gdy magazyn warunków Core będzie autoryzowany dla organizacji.",
+      "publishBlocked": "Publikacja wymaga zapisanej wersji roboczej i autoryzacji Core.",
+      "statusLabel": "Status",
+      "statusMissing": "Nie utworzono",
+      "statusDraft": "Wersja robocza",
+      "statusPublished": "Opublikowano",
+      "versionLabel": "Wersja {version}",
+      "recruitmentReady": "Rekrutacja gotowa",
+      "recruitmentBlocked": "Rekrutacja zablokowana do publikacji",
+      "financialSeparationNote": "Te warunki nie obliczają prowizji. Stawki, wyzwalacze i wypłaty pozostają ustawieniami produktu i rozliczeń.",
+      "productRatesLink": "Skonfiguruj prowizje produktów",
+      "previewTitle": "Podgląd dokumentu",
+      "previewSubtitle": "Jak opublikowane warunki będą wyglądać dla sprzedawców.",
+      "starter": {
+        "sellerRelationship": "Relacja ze sprzedawcą",
+        "commissionAndQualification": "Prowizja i kwalifikacja",
+        "settlementAndPayouts": "Rozliczenia i wypłaty",
+        "refundsAndCancellations": "Zwroty i anulowania",
+        "marketingRules": "Zasady marketingu",
+        "termination": "Rozwiązanie",
+        "otherConditions": "Inne warunki firmowe"
+      }
     }
   }
 }

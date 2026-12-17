@@ -850,7 +850,7 @@
       "tabSales": "Försäljning",
       "tabCommissions": "Provisioner",
       "tabSettlements": "Utbetalningar",
-      "tabRules": "Provisionsregler",
+      "tabRules": "Provisionsvillkor",
       "tabProducts": "Produkter",
       "tabReports": "Rapporter",
       "emptyBody": "Attributed sales and commissions appear when verified merchant orders are connected for your program.",
@@ -1118,7 +1118,8 @@
       "cicScopeOrdersSales": "Ordrar och försäljningsinformation",
       "cicScopeInventory": "Lager",
       "cicScopeWebhooks": "Butikshändelser",
-      "cicScopeGenericRead": "Läsåtkomst som krävs för den här anslutningen"
+      "cicScopeGenericRead": "Läsåtkomst som krävs för den här anslutningen",
+      "tabCommissionTerms": "Provisionsvillkor"
     },
     "recruitment": {
       "title": "Rekryteringssida",
@@ -1725,6 +1726,45 @@
       "moveUnavailable": "Sortering är inte tillgänglig för den här listan ännu.",
       "destructiveUnavailable": "Arkivering eller borttagning kräver ett oanvänt utkast och serverstöd.",
       "channelUnavailable": "Kanaluppdatering är inte tillgänglig just nu."
+    },
+    "commissionTerms": {
+      "title": "Säljar- och provisionsvillkor",
+      "subtitle": "Publicera villkoren säljare måste godkänna innan de går med. Produktsatser ställs under Produkter och provision.",
+      "defaultTitle": "Säljar- och provisionsvillkor",
+      "titleField": "Dokumenttitel",
+      "bodyField": "Villkorstext",
+      "editorHint": "Rich text förbereds för den delade redigeraren. Spara utkast före publicering.",
+      "insertStarter": "Infoga startmall",
+      "saveDraft": "Spara utkast",
+      "saving": "Sparar…",
+      "publish": "Publicera villkor",
+      "publishing": "Publicerar…",
+      "publishNote": "Publicering skapar en oföränderlig version. Befintliga säljare behåller tidigare godkännanden tills nytt godkännande krävs.",
+      "draftSaved": "Utkast sparat.",
+      "published": "Villkor publicerade.",
+      "invalid": "Lägg till titel och innehåll före sparning.",
+      "saveBlocked": "Sparande öppnas när Core-lagring för villkor är auktoriserad för organisationen.",
+      "publishBlocked": "Publicering kräver sparat utkast och Core-auktorisation.",
+      "statusLabel": "Status",
+      "statusMissing": "Ej skapad",
+      "statusDraft": "Utkast",
+      "statusPublished": "Publicerad",
+      "versionLabel": "Version {version}",
+      "recruitmentReady": "Rekrytering klar",
+      "recruitmentBlocked": "Rekrytering blockerad tills publicering",
+      "financialSeparationNote": "Dessa villkor beräknar inte provision. Satser, triggers och utbetalningar förblir produkt- och avräkningsinställningar.",
+      "productRatesLink": "Konfigurera produktprovision",
+      "previewTitle": "Dokumentförhandsvisning",
+      "previewSubtitle": "Så här läses publicerade villkor för säljare.",
+      "starter": {
+        "sellerRelationship": "Säljarrelation",
+        "commissionAndQualification": "Provision och kvalificering",
+        "settlementAndPayouts": "Avräkning och utbetalningar",
+        "refundsAndCancellations": "Återbetalningar och avbokningar",
+        "marketingRules": "Marknadsföringsregler",
+        "termination": "Uppsägning",
+        "otherConditions": "Övriga företagsvillkor"
+      }
     }
   }
 }

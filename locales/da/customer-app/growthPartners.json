@@ -850,7 +850,7 @@
       "tabSales": "Salg",
       "tabCommissions": "Provisioner",
       "tabSettlements": "Afregning",
-      "tabRules": "Provisionsregler",
+      "tabRules": "Provisionsvilkår",
       "tabProducts": "Produkter",
       "tabReports": "Rapporter",
       "emptyBody": "Attributed sales and commissions appear when verified merchant orders are connected for your program.",
@@ -1118,7 +1118,8 @@
       "cicScopeOrdersSales": "Ordrer og salgsinformation",
       "cicScopeInventory": "Lager",
       "cicScopeWebhooks": "Butiksbegivenheder",
-      "cicScopeGenericRead": "Læseadgang, der kræves til denne forbindelse"
+      "cicScopeGenericRead": "Læseadgang, der kræves til denne forbindelse",
+      "tabCommissionTerms": "Provisionsvilkår"
     },
     "recruitment": {
       "title": "Rekrutteringsside",
@@ -1725,6 +1726,45 @@
       "moveUnavailable": "Sortering er endnu ikke tilgængelig for denne liste.",
       "destructiveUnavailable": "Arkivering eller sletning kræver et ubrugt udkast og serverstøtte.",
       "channelUnavailable": "Kanalopdatering er ikke tilgængelig lige nu."
+    },
+    "commissionTerms": {
+      "title": "Sælger- og provisionsvilkår",
+      "subtitle": "Publicér vilkårene sælgere skal acceptere før tilmelding. Produktsatser sættes under Produkter og provision.",
+      "defaultTitle": "Sælger- og provisionsvilkår",
+      "titleField": "Dokumenttitel",
+      "bodyField": "Vilkårstekst",
+      "editorHint": "Rich text forberedes til den delte editor. Gem kladde før publicering.",
+      "insertStarter": "Indsæt startskabelon",
+      "saveDraft": "Gem kladde",
+      "saving": "Gemmer…",
+      "publish": "Publicér vilkår",
+      "publishing": "Publicerer…",
+      "publishNote": "Publicering opretter en uforanderlig version. Eksisterende sælgere beholder tidligere accept, indtil ny accept kræves.",
+      "draftSaved": "Kladde gemt.",
+      "published": "Vilkår publiceret.",
+      "invalid": "Tilføj titel og indhold før lagring.",
+      "saveBlocked": "Lagring åbnes, når Core-lagring for vilkår er autoriseret for organisationen.",
+      "publishBlocked": "Publicering kræver gemt kladde og Core-autorisation.",
+      "statusLabel": "Status",
+      "statusMissing": "Ikke oprettet",
+      "statusDraft": "Kladde",
+      "statusPublished": "Publiceret",
+      "versionLabel": "Version {version}",
+      "recruitmentReady": "Rekruttering klar",
+      "recruitmentBlocked": "Rekruttering blokeret indtil publicering",
+      "financialSeparationNote": "Disse vilkår beregner ikke provision. Satser, triggere og udbetalinger forbliver produkt- og afregningsindstillinger.",
+      "productRatesLink": "Konfigurer produktprovision",
+      "previewTitle": "Dokumentforhåndsvisning",
+      "previewSubtitle": "Sådan læses publicerede vilkår for sælgere.",
+      "starter": {
+        "sellerRelationship": "Sælgerforhold",
+        "commissionAndQualification": "Provision og kvalifikation",
+        "settlementAndPayouts": "Afregning og udbetalinger",
+        "refundsAndCancellations": "Refusioner og aflysninger",
+        "marketingRules": "Markedsføringsregler",
+        "termination": "Opsigelse",
+        "otherConditions": "Øvrige virksomhedsvilkår"
+      }
     }
   }
 }

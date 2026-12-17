@@ -346,7 +346,7 @@
       "tabSales": "Продажі",
       "tabCommissions": "Комісії",
       "tabSettlements": "Виплати",
-      "tabRules": "Правила комісій",
+      "tabRules": "Умови комісії",
       "tabProducts": "Продукти",
       "tabReports": "Звіти",
       "emptyBody": "Attributed sales and commissions appear when verified merchant orders are connected for your program.",
@@ -614,7 +614,8 @@
       "cicScopeOrdersSales": "Замовлення та інформація про продажі",
       "cicScopeInventory": "Склад",
       "cicScopeWebhooks": "Сповіщення магазину",
-      "cicScopeGenericRead": "Доступ для читання, потрібний для цього підключення"
+      "cicScopeGenericRead": "Доступ для читання, потрібний для цього підключення",
+      "tabCommissionTerms": "Умови комісії"
     },
     "recruitment": {
       "title": "Сторінка рекрутингу",
@@ -1221,6 +1222,45 @@
       "moveUnavailable": "Сортування ще недоступне для цього списку.",
       "destructiveUnavailable": "Архівування або видалення потребує невикористаного чернетки та підтримки сервера.",
       "channelUnavailable": "Оновлення каналу зараз недоступне."
+    },
+    "commissionTerms": {
+      "title": "Умови продавця та комісії",
+      "subtitle": "Опублікуйте умови, які продавці мають прийняти перед приєднанням. Ставки продуктів залишаються в Продукти та комісія.",
+      "defaultTitle": "Умови продавця та комісії",
+      "titleField": "Назва документа",
+      "bodyField": "Текст умов",
+      "editorHint": "Розширений редактор буде підключено до спільного редактора. Збережіть чернетку перед публікацією.",
+      "insertStarter": "Вставити стартовий шаблон",
+      "saveDraft": "Зберегти чернетку",
+      "saving": "Збереження…",
+      "publish": "Опублікувати умови",
+      "publishing": "Публікація…",
+      "publishNote": "Публікація створює незмінну версію. Існуючі продавці зберігають попередні прийняття доки не потрібне нове прийняття.",
+      "draftSaved": "Чернетку збережено.",
+      "published": "Умови опубліковано.",
+      "invalid": "Додайте назву та зміст перед збереженням.",
+      "saveBlocked": "Збереження відкриється, коли сховище умов Core буде авторизовано для організації.",
+      "publishBlocked": "Публікація потребує збереженої чернетки та авторизації Core.",
+      "statusLabel": "Статус",
+      "statusMissing": "Не створено",
+      "statusDraft": "Чернетка",
+      "statusPublished": "Опубліковано",
+      "versionLabel": "Версія {version}",
+      "recruitmentReady": "Рекрутинг готовий",
+      "recruitmentBlocked": "Рекрутинг заблоковано до публікації",
+      "financialSeparationNote": "Ці умови не обчислюють комісію. Ставки, тригери та виплати залишаються налаштуваннями продукту та розрахунків.",
+      "productRatesLink": "Налаштувати комісії продуктів",
+      "previewTitle": "Перегляд документа",
+      "previewSubtitle": "Як опубліковані умови виглядатимуть для продавців.",
+      "starter": {
+        "sellerRelationship": "Відносини з продавцем",
+        "commissionAndQualification": "Комісія та кваліфікація",
+        "settlementAndPayouts": "Розрахунки та виплати",
+        "refundsAndCancellations": "Повернення та скасування",
+        "marketingRules": "Правила маркетингу",
+        "termination": "Припинення",
+        "otherConditions": "Інші умови компанії"
+      }
     }
   }
 }

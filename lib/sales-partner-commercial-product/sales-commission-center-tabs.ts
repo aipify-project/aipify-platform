@@ -20,7 +20,8 @@ export function parseSalesCommissionCenterTab(
   raw: string | null | undefined,
 ): SalesCommissionCenterTab {
   const v = (raw ?? "").trim().toLowerCase();
-  if (v === "rules") return "products";
+  // Legacy: general rules editor moved to Settings → Commission Terms.
+  if (v === "rules") return "overview";
   if ((SALES_COMMISSION_CENTER_TABS as readonly string[]).includes(v)) {
     return v as SalesCommissionCenterTab;
   }

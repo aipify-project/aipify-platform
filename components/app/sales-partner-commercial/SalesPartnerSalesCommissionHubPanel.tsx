@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   Wallet,
@@ -20,7 +20,6 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
-import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 import { SalesPartnerProductCommissionPanel } from "./SalesPartnerProductCommissionPanel";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { MerchantLedgerStatusKind } from "@/lib/sales-partner-commercial-product/merchant-ledger-status";
@@ -58,6 +57,7 @@ export function SalesPartnerSalesCommissionHubPanel({
   locale = "en",
 }: Props) {
   const params = useSearchParams();
+  const router = useRouter();
   const tab = useMemo(
     (): SalesCommissionCenterTab => parseSalesCommissionCenterTab(params.get("tab")),
     [params],
@@ -71,6 +71,12 @@ export function SalesPartnerSalesCommissionHubPanel({
 
   const ledgerSurface =
     tab === "sales" || tab === "commissions" || tab === "settlements" ? tab : null;
+
+  useEffect(() => {
+    if (params.get("tab") === "rules") {
+      router.replace("/app/sales-partner/settings?tab=commission");
+    }
+  }, [params, router]);
 
   useEffect(() => {
     if (!licenseActive || !ledgerSurface) {
@@ -517,14 +523,14 @@ export function SalesPartnerSalesCommissionHubPanel({
       {licenseActive && tab === "products" ? (
         <div className="space-y-4">
           <SalesPartnerProductCommissionPanel labels={labels} locale={locale} />
-          <details className="rounded-xl border border-[#E1E5EB] bg-white p-4 shadow-sm">
-            <summary className="cursor-pointer text-sm font-semibold text-[#172033]">
-              {labels.salesHubTabRules}
-            </summary>
-            <div className="mt-4">
-              <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
-            </div>
-          </details>
+          <p className="text-sm text-[#64748B]">
+            <Link
+              href="/app/sales-partner/settings?tab=commission"
+              className="font-medium text-[#7950DF] underline-offset-2 hover:underline"
+            >
+              {labels.settingsTabCommissionTerms}
+            </Link>
+          </p>
         </div>
       ) : null}
 

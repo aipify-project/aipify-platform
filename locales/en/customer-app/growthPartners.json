@@ -869,7 +869,7 @@
       "tabSales": "Sales",
       "tabCommissions": "Commissions",
       "tabSettlements": "Settlements",
-      "tabRules": "Commission rules",
+      "tabRules": "Commission Terms",
       "tabProducts": "Products",
       "tabReports": "Reports",
       "emptyBody": "Attributed sales and commissions appear when verified merchant orders are connected for your program.",
@@ -1137,7 +1137,8 @@
       "cicScopeOrdersSales": "Orders and sales information",
       "cicScopeInventory": "Inventory",
       "cicScopeWebhooks": "Store event notifications",
-      "cicScopeGenericRead": "Read access required for this connection"
+      "cicScopeGenericRead": "Read access required for this connection",
+      "tabCommissionTerms": "Commission Terms"
     },
     "recruitment": {
       "title": "Recruitment landing page",
@@ -1724,6 +1725,45 @@
       "moveUnavailable": "Catalog ordering is not available for this list yet.",
       "destructiveUnavailable": "Archive or delete requires an eligible unused draft and server support.",
       "channelUnavailable": "Channel update is not available right now."
+    },
+    "commissionTerms": {
+      "title": "Seller and commission terms",
+      "subtitle": "Publish the company terms sellers must accept before joining. Product rates stay under Products & commission.",
+      "defaultTitle": "Seller and commission terms",
+      "titleField": "Document title",
+      "bodyField": "Terms content",
+      "editorHint": "Rich text editing is prepared for the shared editor. Save draft before publish.",
+      "insertStarter": "Insert starter outline",
+      "saveDraft": "Save draft",
+      "saving": "Saving…",
+      "publish": "Publish terms",
+      "publishing": "Publishing…",
+      "publishNote": "Publishing creates an immutable version. Existing sellers keep prior acceptances until reacceptance is required.",
+      "draftSaved": "Draft saved.",
+      "published": "Terms published.",
+      "invalid": "Add a title and document content before saving.",
+      "saveBlocked": "Saving terms opens when Core terms storage is authorized for your organization.",
+      "publishBlocked": "Publish requires a saved draft and Core authorization.",
+      "statusLabel": "Status",
+      "statusMissing": "Not created",
+      "statusDraft": "Draft",
+      "statusPublished": "Published",
+      "versionLabel": "Version {version}",
+      "recruitmentReady": "Recruitment eligible",
+      "recruitmentBlocked": "Recruitment blocked until published",
+      "financialSeparationNote": "These terms do not calculate commission. Rates, triggers and payouts remain product-level and settlement settings.",
+      "productRatesLink": "Configure product commission amounts",
+      "previewTitle": "Document preview",
+      "previewSubtitle": "How the published terms will read for sellers.",
+      "starter": {
+        "sellerRelationship": "Seller relationship",
+        "commissionAndQualification": "Commission and qualification",
+        "settlementAndPayouts": "Settlement and payouts",
+        "refundsAndCancellations": "Refunds and cancellations",
+        "marketingRules": "Marketing rules",
+        "termination": "Termination",
+        "otherConditions": "Other company-specific conditions"
+      }
     }
   }
 }

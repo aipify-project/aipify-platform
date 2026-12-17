@@ -850,7 +850,7 @@
       "tabSales": "Salg",
       "tabCommissions": "Provisjoner",
       "tabSettlements": "Oppgjør",
-      "tabRules": "Provisjonsregler",
+      "tabRules": "Provisjonsvilkår",
       "tabProducts": "Produkter",
       "tabReports": "Rapporter",
       "emptyBody": "Attribuerte salg og provisjoner vises når verifiserte handelsordrer er koblet til programmet ditt.",
@@ -1118,7 +1118,8 @@
       "cicScopeOrdersSales": "Ordrer og salgsinformasjon",
       "cicScopeInventory": "Lager",
       "cicScopeWebhooks": "Butikkvarsler",
-      "cicScopeGenericRead": "Lesetilgang som trengs for denne tilkoblingen"
+      "cicScopeGenericRead": "Lesetilgang som trengs for denne tilkoblingen",
+      "tabCommissionTerms": "Provisjonsvilkår"
     },
     "recruitment": {
       "title": "Rekrutteringsside",
@@ -1725,6 +1726,45 @@
       "moveUnavailable": "Sortering er ikke tilgjengelig for denne listen ennå.",
       "destructiveUnavailable": "Arkivering eller sletting krever et ubrukt utkast og serverstøtte.",
       "channelUnavailable": "Kanaloppdatering er ikke tilgjengelig akkurat nå."
+    },
+    "commissionTerms": {
+      "title": "Selger- og provisjonsvilkår",
+      "subtitle": "Publiser vilkårene selgere må godta før de kan bli med. Produktprovisjon settes under Produkter og provisjon.",
+      "defaultTitle": "Selger- og provisjonsvilkår",
+      "titleField": "Dokumenttittel",
+      "bodyField": "Vilkårstekst",
+      "editorHint": "Riktekstredigering forberedes for den delte editoren. Lagre utkast før publisering.",
+      "insertStarter": "Sett inn startmal",
+      "saveDraft": "Lagre utkast",
+      "saving": "Lagrer…",
+      "publish": "Publiser vilkår",
+      "publishing": "Publiserer…",
+      "publishNote": "Publisering lager en uforanderlig versjon. Eksisterende selgere beholder tidligere aksept til ny aksept kreves.",
+      "draftSaved": "Utkast lagret.",
+      "published": "Vilkår publisert.",
+      "invalid": "Legg til tittel og innhold før lagring.",
+      "saveBlocked": "Lagring åpnes når Core-lagring for vilkår er autorisert for organisasjonen.",
+      "publishBlocked": "Publisering krever lagret utkast og Core-autorisasjon.",
+      "statusLabel": "Status",
+      "statusMissing": "Ikke opprettet",
+      "statusDraft": "Utkast",
+      "statusPublished": "Publisert",
+      "versionLabel": "Versjon {version}",
+      "recruitmentReady": "Rekruttering klar",
+      "recruitmentBlocked": "Rekruttering blokkert til publisering",
+      "financialSeparationNote": "Disse vilkårene beregner ikke provisjon. Satser, triggere og utbetalinger forblir produkt- og oppgjørsinnstillinger.",
+      "productRatesLink": "Konfigurer produktprovisjon",
+      "previewTitle": "Dokumentforhåndsvisning",
+      "previewSubtitle": "Slik vil publiserte vilkår leses for selgere.",
+      "starter": {
+        "sellerRelationship": "Selgerforhold",
+        "commissionAndQualification": "Provisjon og kvalifisering",
+        "settlementAndPayouts": "Oppgjør og utbetalinger",
+        "refundsAndCancellations": "Refusjoner og kanselleringer",
+        "marketingRules": "Markedsføringsregler",
+        "termination": "Oppsigelse",
+        "otherConditions": "Øvrige selskapsvilkår"
+      }
     }
   }
 }
