@@ -37,6 +37,8 @@ export type PartnerVariantCommissionSlot = {
   amountMajor: number | null;
   ratePct: number | null;
   currency: string | null;
+  /** Core commission notes — may encode admin terms (frequency / qualification). */
+  notes: string | null;
 };
 
 export function partnerCommissionLookupKey(
@@ -55,6 +57,10 @@ export function slotFromIntervalRule(input: {
   rule: VariantIntervalCommissionRule | null | undefined;
 }): PartnerVariantCommissionSlot {
   const { productKey, variantKey, billingInterval, rule } = input;
+  const notes =
+    typeof rule?.adminNotes === "string" && rule.adminNotes.trim()
+      ? rule.adminNotes.trim()
+      : null;
   if (!isConfiguredVariantCommissionRule(rule) || rule.active === false) {
     return {
       productKey,
@@ -64,6 +70,7 @@ export function slotFromIntervalRule(input: {
       amountMajor: null,
       ratePct: null,
       currency: null,
+      notes: null,
     };
   }
   if (rule.model === "percent") {
@@ -75,6 +82,7 @@ export function slotFromIntervalRule(input: {
       amountMajor: null,
       ratePct: rule.ratePct,
       currency: rule.currency,
+      notes,
     };
   }
   const amount = rule.amountMajor != null && Number.isFinite(rule.amountMajor) ? rule.amountMajor : null;
@@ -87,6 +95,7 @@ export function slotFromIntervalRule(input: {
       amountMajor: 0,
       ratePct: null,
       currency: rule.currency,
+      notes,
     };
   }
   return {
@@ -97,6 +106,7 @@ export function slotFromIntervalRule(input: {
     amountMajor: amount,
     ratePct: null,
     currency: rule.currency,
+    notes,
   };
 }
 

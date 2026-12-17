@@ -29,6 +29,12 @@ import {
   sellerAipifyShowsRecruitment,
   type SellerAipifyLifecycleState,
 } from "@/lib/sales-partner-commercial-product/seller-aipify-lifecycle";
+import {
+  buildSellerProductActionItems,
+  type SellerProductActionId,
+  type SellerProductActionLabels,
+} from "@/lib/sales-partner-commercial-product/seller-product-actions";
+import { SellerProductActionsMenu } from "@/components/shared/product-admin/SellerProductActionsMenu";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -280,6 +286,49 @@ export function SalesPartnerSellerSalesProductsPanel({
       return row.commissionLabel;
     }
     return labels.sellerProductsValueUnavailable;
+  }
+
+  const sellerActionLabels: SellerProductActionLabels = {
+    menuAria: labels.sellerProductsActionsMenuAria,
+    viewProduct: labels.sellerProductsActionViewProduct,
+    openSalesLink: labels.sellerProductsActionOpenSalesLink,
+    copySalesLink: labels.sellerProductsActionCopySalesLink,
+    viewCommissionTerms: labels.sellerProductsActionViewCommissionTerms,
+    marketingMaterials: labels.sellerProductsActionMarketingMaterials,
+    downloadImages: labels.sellerProductsActionDownloadImages,
+    copySalesDescription: labels.sellerProductsActionCopySalesDescription,
+    productSalesStats: labels.sellerProductsActionProductSalesStats,
+    productTraining: labels.sellerProductsActionProductTraining,
+    kompisHelp: labels.sellerProductsActionKompisHelp,
+    linkUnavailable: labels.sellerProductsLinkUnavailable,
+    descriptionUnavailable: labels.sellerProductsActionDescriptionUnavailable,
+    imageUnavailable: labels.sellerProductsActionImageUnavailable,
+    commissionUnavailable: labels.sellerProductsValueUnavailable,
+  };
+
+  async function onSellerAction(row: SellerSalesProductRow, id: SellerProductActionId) {
+    if (id === "copy_sales_link" && row.productLinkPath) {
+      await copyText(row.productLinkPath, `menu-link-${row.productId}`);
+      return;
+    }
+    if (id === "copy_sales_description" && row.approvedSalesDescription) {
+      await copyText(row.approvedSalesDescription, `menu-desc-${row.productId}`);
+    }
+  }
+
+  function actionsCell(row: SellerSalesProductRow) {
+    const items = buildSellerProductActionItems({
+      row,
+      labels: sellerActionLabels,
+      approvedSalesDescription: row.approvedSalesDescription,
+    });
+    return (
+      <SellerProductActionsMenu
+        labels={sellerActionLabels}
+        items={items}
+        onAction={(id) => onSellerAction(row, id)}
+      />
+    );
   }
 
   return (
@@ -573,13 +622,16 @@ export function SalesPartnerSellerSalesProductsPanel({
                         ) : (
                           <AipifyIconTile icon={icon} size={20} variant="compact" />
                         )}
-                        <div className="min-w-0 space-y-1">
-                          <Link
-                            href={sellerDetailHref(row.productKey)}
-                            className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
-                          >
-                            {row.name}
-                          </Link>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <Link
+                              href={sellerDetailHref(row.productKey)}
+                              className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
+                            >
+                              {row.name}
+                            </Link>
+                            {actionsCell(row)}
+                          </div>
                           <AipifyStatusBadge
                             kind={availabilityKind(row.availabilityStatus)}
                             label={availabilityLabel(row.availabilityStatus)}
@@ -641,6 +693,9 @@ export function SalesPartnerSellerSalesProductsPanel({
                         <th scope="col" className="px-3 py-2 font-medium">
                           {labels.sellerProductsColLink}
                         </th>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                          <span className="sr-only">{labels.sellerProductsColActions}</span>
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -692,6 +747,7 @@ export function SalesPartnerSellerSalesProductsPanel({
                           </td>
                           <td className="px-3 py-3">{commissionCell(row)}</td>
                           <td className="px-3 py-3">{linkCell(row)}</td>
+                          <td className="px-3 py-3 text-right">{actionsCell(row)}</td>
                         </tr>
                       ))}
                     </tbody>

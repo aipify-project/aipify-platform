@@ -13,21 +13,24 @@ import {
   parsePartnerOverview,
 } from "@/lib/certified-sales-partner/partner-overview";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
+import { enrichCatalogProductsWithApprovedMedia } from "@/lib/product-catalog/content-media-enrich";
 import { buildPartnerStorefrontViewModel } from "@/lib/product-catalog/partner-storefront-view-model";
 import {
   extractPartnerCommissionSlots,
   loadPartnerProductVariantsBundle,
   type PartnerVariantCommissionSlot,
 } from "@/lib/product-catalog/partner-variant-commission-read";
+import { decodeCommissionAdminTermsNotes } from "@/lib/product-catalog/commission-admin-terms";
 import {
   priceForInterval,
   type ProductVariantDefinition,
 } from "@/lib/product-catalog/variants";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
-import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
+import type { ProductCatalogLocaleCode, UnifiedCatalogProduct } from "@/lib/product-catalog/types";
 import {
   defaultProductCommissionDraft,
   type ProductCommissionRegisterDraft,
+  type ProductEarningTrigger,
 } from "./product-commission-register";
 import { SELLER_COMPANY_NAV_AIPIFY_ID } from "./seller-company-nav";
 import {
@@ -69,26 +72,57 @@ export type SellerAipifyCatalogLoadResult = {
   notice: string | null;
 };
 
+function earningTriggerFromSlotNotes(
+  slot: PartnerVariantCommissionSlot,
+): { trigger: ProductEarningTrigger; authoritative: boolean } {
+  // Core-encoded terms when present; otherwise same interval defaults as Platform modal.
+  const terms = decodeCommissionAdminTermsNotes(slot.notes, slot.billingInterval);
+  let trigger: ProductEarningTrigger = "first_confirmed_payment";
+  if (terms.frequency === "recurring") {
+    trigger = "every_qualifying_payment";
+  } else if (terms.qualification === "second_confirmed_paid_period") {
+    trigger = "second_distinct_paid_period";
+  }
+  return {
+    trigger,
+    // Configured slots always expose trigger/frequency (notes or interval defaults).
+    authoritative: true,
+  };
+}
+
 function applySlotToDraft(
   draft: ProductCommissionRegisterDraft,
   slot: PartnerVariantCommissionSlot | undefined,
-): boolean {
+): { commissionOk: boolean; triggerAuthoritative: boolean } {
   if (!slot || slot.status === "not_configured" || slot.status === "free_variant") {
-    return false;
+    return { commissionOk: false, triggerAuthoritative: false };
   }
+  const trigger = earningTriggerFromSlotNotes(slot);
+  draft.earningTrigger = trigger.trigger;
   if (slot.status === "percent" && slot.ratePct != null) {
     draft.mode = "percent";
     draft.percentRate = slot.ratePct;
     draft.fixedAmountMajor = null;
-    return true;
+    return { commissionOk: true, triggerAuthoritative: trigger.authoritative };
   }
   if (slot.status === "fixed" || slot.status === "explicit_zero") {
     draft.mode = "fixed";
     draft.fixedAmountMajor = slot.amountMajor ?? 0;
     draft.percentRate = null;
-    return true;
+    return { commissionOk: true, triggerAuthoritative: trigger.authoritative };
   }
-  return false;
+  return { commissionOk: false, triggerAuthoritative: false };
+}
+
+/** Prefer signed Core media, then public registry visual — never invent URLs. */
+export function resolveAuthoritativeProductImageUrl(input: {
+  logoSrc?: string | null;
+  heroImagePath?: string | null;
+}): string | null {
+  const logo = input.logoSrc?.trim() || null;
+  if (logo) return logo;
+  const hero = input.heroImagePath?.trim() || null;
+  return hero || null;
 }
 
 function customerPriceMajor(
@@ -194,20 +228,46 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     coreReady: true,
   });
 
+  // Shared Core media projection — same enrich path as APP Product Store / Platform.
+  let enrichedProducts: UnifiedCatalogProduct[] = vm.products;
+  try {
+    enrichedProducts = await enrichCatalogProductsWithApprovedMedia(input.supabase, {
+      products: vm.products,
+      locale: input.locale,
+      channel: "sale",
+    });
+  } catch {
+    // Soft-fail: registry presentation only (never invent signed URLs).
+    enrichedProducts = vm.products;
+  }
+  const mediaByProductKey = new Map(
+    enrichedProducts.map((row) => [row.productKey, row] as const),
+  );
+
   const promoteAllowedByProductKey: Record<string, boolean> = {};
   const products: SellerSalesProductInput[] = [];
   const notices: SellerCatalogProjectionNotice[] = [];
 
-  for (const product of vm.products) {
+  for (const product of enrichedProducts) {
     const eligibility = evaluateCspCopyLinkEligibility(overview, product.productKey);
     promoteAllowedByProductKey[product.productKey] = eligibility.allowed;
+    const media = mediaByProductKey.get(product.productKey) ?? product;
+    const imageUrl = resolveAuthoritativeProductImageUrl({
+      logoSrc: media.logoSrc,
+      heroImagePath: media.heroImagePath,
+    });
+    const shortDescription =
+      media.description?.trim() || media.tagline?.trim() || null;
 
     const loaded = await loadPartnerProductVariantsBundle(input.supabase, product.productKey);
     if (!loaded.ok) {
       notices.push({ productKey: product.productKey, reason: "variants_read_failed" });
+      const draft = shellDraft(product.productKey, input.locale, product.title);
+      draft.imageUrl = imageUrl;
+      draft.shortDescription = shortDescription;
       products.push({
         id: `${product.productKey}::unavailable::month`,
-        draft: shellDraft(product.productKey, input.locale, product.title),
+        draft,
         companyId: SELLER_COMPANY_NAV_AIPIFY_ID,
         sortOrder: 0,
         commissionAuthoritative: false,
@@ -220,9 +280,12 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     const variants = loaded.variants.filter((v) => v.active);
     if (variants.length === 0) {
       notices.push({ productKey: product.productKey, reason: "no_active_variants" });
+      const draft = shellDraft(product.productKey, input.locale, product.title);
+      draft.imageUrl = imageUrl;
+      draft.shortDescription = shortDescription;
       products.push({
         id: `${product.productKey}::no_variant::month`,
-        draft: shellDraft(product.productKey, input.locale, product.title),
+        draft,
         companyId: SELLER_COMPANY_NAV_AIPIFY_ID,
         sortOrder: 0,
         commissionAuthoritative: false,
@@ -254,11 +317,14 @@ export async function loadSellerAipifyCatalogForPanel(input: {
             "NOK",
           referencePriceMajor: priceMajor,
           isSubscriptionProduct: interval !== "one_time",
-          // Reset default trigger — only show when Core commission rule exists.
+          // Canonical product media from shared Core enrich (variant media N/A → product).
+          imageUrl,
+          shortDescription,
+          // Reset default amounts — only show when Core commission rule exists.
           fixedAmountMajor: null,
           percentRate: null,
         };
-        const commissionOk = applySlotToDraft(draft, slot);
+        const applied = applySlotToDraft(draft, slot);
         let availabilityStatus: SellerProductAvailabilityStatus = "active_for_seller_sales";
         if (!eligibility.allowed) {
           availabilityStatus = "certification_required";
@@ -269,8 +335,9 @@ export async function loadSellerAipifyCatalogForPanel(input: {
           draft,
           companyId: SELLER_COMPANY_NAV_AIPIFY_ID,
           sortOrder: variant.sortOrder,
-          commissionAuthoritative: commissionOk,
-          earningTriggerAuthoritative: false,
+          commissionAuthoritative: applied.commissionOk,
+          earningTriggerAuthoritative:
+            applied.commissionOk && applied.triggerAuthoritative,
           availabilityStatus,
         });
       }

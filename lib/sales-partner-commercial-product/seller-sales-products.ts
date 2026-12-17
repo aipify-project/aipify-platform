@@ -35,6 +35,8 @@ export type SellerSalesProductRow = {
   companyId: string;
   name: string;
   thumbnailUrl: string | null;
+  /** Approved Core sales description — null when missing (never invent). */
+  approvedSalesDescription: string | null;
   /** Null when Core has no reference price — never invent or dash-placeholder. */
   referencePriceLabel: string | null;
   /** Empty when commission is not configured — UI shows localized unavailable. */
@@ -180,8 +182,8 @@ export type SellerSalesProductsModel = {
   generalReferralToken: string | null;
   trackingReady: boolean;
   unavailableReason: "no_published_products" | "integration_unverified" | "seller_inactive" | null;
-  /** Compact list columns: Name · Price · Commission · Link */
-  columns: readonly ["name", "price", "commission", "link"];
+  /** Compact list columns: Name · Price · Commission · Link · Actions */
+  columns: readonly ["name", "price", "commission", "link", "actions"];
   rows: SellerSalesProductRow[];
 };
 
@@ -197,7 +199,7 @@ export function buildSellerSalesProductsModel(input: {
   /** When false, strip commission labels even if Core slots exist (unauthorized viewer). */
   commissionVisible?: boolean;
 }): SellerSalesProductsModel {
-  const columns = ["name", "price", "commission", "link"] as const;
+  const columns = ["name", "price", "commission", "link", "actions"] as const;
   const commissionVisible = input.commissionVisible !== false;
 
   if (!input.sellerActive) {
@@ -292,6 +294,7 @@ export function buildSellerSalesProductsModel(input: {
       companyId: p.companyId?.trim() || SELLER_COMPANY_NAV_AIPIFY_ID,
       name: p.draft.productName,
       thumbnailUrl: resolveSellerCanonicalThumbnail(productKey, p.draft.imageUrl),
+      approvedSalesDescription: p.draft.shortDescription?.trim() || null,
       referencePriceLabel: ref,
       commissionLabel: commissionLabel ?? "",
       commissionConfigured: commissionStatus !== "missing",

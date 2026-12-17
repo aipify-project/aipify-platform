@@ -288,7 +288,11 @@ export function ProductCommissionAdminModal({
         ? labels.statusPartial
         : labels.statusNeedsSetup;
   const statusKind =
-    status === "configured" ? "success" : status === "partial" ? "warning" : "neutral";
+    status === "configured"
+      ? "completed"
+      : status === "partial"
+        ? "needs_attention"
+        : "information";
 
   const dialog = (
     <div

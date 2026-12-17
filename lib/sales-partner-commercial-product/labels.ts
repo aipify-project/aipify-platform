@@ -332,11 +332,25 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsColPrice: string;
   sellerProductsColCommission: string;
   sellerProductsColLink: string;
+  sellerProductsColActions: string;
   sellerProductsLinkUnavailable: string;
   sellerProductsValueUnavailable: string;
   sellerProductsCommissionZero: string;
   /** Core commission read unavailable (distinct from not configured). */
   sellerProductsCommissionDataUnavailable: string;
+  sellerProductsActionsMenuAria: string;
+  sellerProductsActionViewProduct: string;
+  sellerProductsActionOpenSalesLink: string;
+  sellerProductsActionCopySalesLink: string;
+  sellerProductsActionViewCommissionTerms: string;
+  sellerProductsActionMarketingMaterials: string;
+  sellerProductsActionDownloadImages: string;
+  sellerProductsActionCopySalesDescription: string;
+  sellerProductsActionProductSalesStats: string;
+  sellerProductsActionProductTraining: string;
+  sellerProductsActionKompisHelp: string;
+  sellerProductsActionDescriptionUnavailable: string;
+  sellerProductsActionImageUnavailable: string;
   sellerProductsIntervalLabel: string;
   sellerProductsIntervalMonth: string;
   sellerProductsIntervalYear: string;
@@ -1290,10 +1304,26 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsColPrice: t(`${NS}.sellerProducts.colPrice`),
     sellerProductsColCommission: t(`${NS}.sellerProducts.colCommission`),
     sellerProductsColLink: t(`${NS}.sellerProducts.colLink`),
+    sellerProductsColActions: t(`${NS}.sellerProducts.colActions`),
     sellerProductsLinkUnavailable: t(`${NS}.sellerProducts.linkUnavailable`),
     sellerProductsValueUnavailable: t(`${NS}.sellerProducts.valueUnavailable`),
     sellerProductsCommissionZero: t(`${NS}.sellerProducts.commissionZero`),
     sellerProductsCommissionDataUnavailable: t(`${NS}.sellerProducts.commissionDataUnavailable`),
+    sellerProductsActionsMenuAria: t(`${NS}.sellerProducts.actionsMenuAria`),
+    sellerProductsActionViewProduct: t(`${NS}.sellerProducts.actionViewProduct`),
+    sellerProductsActionOpenSalesLink: t(`${NS}.sellerProducts.actionOpenSalesLink`),
+    sellerProductsActionCopySalesLink: t(`${NS}.sellerProducts.actionCopySalesLink`),
+    sellerProductsActionViewCommissionTerms: t(`${NS}.sellerProducts.actionViewCommissionTerms`),
+    sellerProductsActionMarketingMaterials: t(`${NS}.sellerProducts.actionMarketingMaterials`),
+    sellerProductsActionDownloadImages: t(`${NS}.sellerProducts.actionDownloadImages`),
+    sellerProductsActionCopySalesDescription: t(`${NS}.sellerProducts.actionCopySalesDescription`),
+    sellerProductsActionProductSalesStats: t(`${NS}.sellerProducts.actionProductSalesStats`),
+    sellerProductsActionProductTraining: t(`${NS}.sellerProducts.actionProductTraining`),
+    sellerProductsActionKompisHelp: t(`${NS}.sellerProducts.actionKompisHelp`),
+    sellerProductsActionDescriptionUnavailable: t(
+      `${NS}.sellerProducts.actionDescriptionUnavailable`,
+    ),
+    sellerProductsActionImageUnavailable: t(`${NS}.sellerProducts.actionImageUnavailable`),
     sellerProductsIntervalLabel: t(`${NS}.sellerProducts.intervalLabel`),
     sellerProductsIntervalMonth: t(`${NS}.sellerProducts.intervalMonth`),
     sellerProductsIntervalYear: t(`${NS}.sellerProducts.intervalYear`),
