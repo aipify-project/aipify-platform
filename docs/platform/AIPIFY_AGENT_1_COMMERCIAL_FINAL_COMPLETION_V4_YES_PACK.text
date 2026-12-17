@@ -1,58 +1,19 @@
 AIPIFY — COMMERCIAL FINAL COMPLETION V4 — PRODUCTION YES PACK
 Date: 2026-12-17
 Agent 1 owns this pack
-Staging project: auedugihkduoaikfusqe
-Production project: qbcqoixhrvhnuwphefvw — APPLY_BLOCKED_UNTIL_OWNER_YES
-No real payments / payouts / customer grants in these candidates.
 
------------------------------------------------------------------------------
-EXACT EXECUTION ORDER (Production — only after owner YES naming each token)
------------------------------------------------------------------------------
+*** SUPERSEDED FOR PRODUCTION APPLY ***
 
-1) csp_percent_commission_settlement_activate_v4.sql
-   SHA256: 3d54f717e5f6a0be33a11ba25a825969debab6618eb28a1eee7887f0c56789e3
-   Token: YES_STAGING_CSP_PERCENT_COMMISSION_SETTLEMENT_ACTIVATE_V4
-   (Staging already applied + verified)
+Do not use YES_STAGING_* tokens for Production qbcqoixhrvhnuwphefvw.
 
-2) admin_commercial_entitlement_reconcile_privilege_fix_v4.sql
-   SHA256: 17d2326ff2eb9741a4e6fed44d734348fa0005a664c8862b89374d912b2643bb
-   Token: YES_STAGING_ADMIN_COMMERCIAL_ENTITLEMENT_RECONCILE_PRIVILEGE_FIX_V4
-   (Staging already applied + verified)
+Authoritative Production pack (exact YES_PRODUCTION_* tokens, entitlement V3
+before privilege fix, terms-driven V5, executable rollback):
 
-3) csp_product_lifecycle_reorder_archive_v1.sql
-   (apply if not already on Production — adds display_rank / lifecycle RPCs)
-   Token: YES_STAGING_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1
+  docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_PRODUCTION_YES_PACK.text
 
-4) csp_product_lifecycle_safe_delete_fail_closed_v4.sql
-   SHA256: 0781716926df9e867a81907e7de545e0f4adb8cf7c52981570f6b6efd1fbd38f
-   Token: YES_STAGING_CSP_PRODUCT_LIFECYCLE_SAFE_DELETE_FAIL_CLOSED_V4
-   (Staging already applied + verified)
+Staging evidence RESULT:
 
-5) list_seller_authorized_companies_v1.sql
-   SHA256: 1d051c6ce07034e1a532f2acd6b672d9717a87da941938b0be00512f12359e55
-   Token: YES_STAGING_LIST_SELLER_AUTHORIZED_COMPANIES_V1
-   (Staging already applied)
-
-READ-ONLY / HARNESS (Staging only — do not run mutate harnesses on Production)
-- csp_sale_settlement_staging_verify_v3.sql (recheck 18/18)
-- csp_percent_commission_settlement_staging_verify_v4.sql
-  SHA256: bbd53a435ffeef427a7c44765165b2ec6e9d200c5494a18e41dc5ab671cce10e
-- csp_product_lifecycle_staging_verify_v4.sql
-  SHA256: 28051e990baefe491bec6613ae1bd2d32fedbdcb180a5f5654db8a8eb9e2314d
-- admin_commercial_entitlement_reconcile_privilege_fix_v4_staging_verify.sql
-  SHA256: 7d92c57b3aa2a745b2d9ab61aea02cfced086039cf729cd239b97019ee22e94f
-
-ROLLBACK
-- csp_percent_commission_settlement_activate_v4_rollback.sql
-  (restore prior csp_apply_paid_period_event; keep additive snapshot columns)
-- Privilege fix rollback: re-grant EXECUTE to authenticated is FORBIDDEN —
-  leave revoked; only roll forward if needed.
-- Safe delete: re-apply prior admin_delete from csp_product_lifecycle_reorder_archive_v1.sql
-- list_seller_authorized_companies: DROP FUNCTION public.list_seller_authorized_companies();
-
-PRIOR OPEN PACKS (still require separate owner YES if not applied)
-- See AIPIFY_AGENT_1_COMMERCIAL_ENGINE_FINAL_CONTINUATION_V3_YES_PACK.text
-  (entitlement expired regrant v3, etc.)
+  docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_RESULT.text
 
 FLAGS
 PRODUCTION_SQL_APPLIED = FALSE

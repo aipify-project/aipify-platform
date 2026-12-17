@@ -71,42 +71,46 @@ begin
   )
   on conflict (product_key, variant_key) do nothing;
 
-  -- Version 1: 10% effective yesterday
+  -- Version 1: 10% effective yesterday (one-time earn after 2nd monthly / 1st annual)
   insert into public.csp_variant_commission_rate_versions (
     product_id, variant_key, billing_interval, model, amount, rate_pct, currency,
-    percent_basis, active, effective_from
+    percent_basis, active, effective_from, earning_trigger
   ) values (
     v_prod, 'starter', 'month', 'percent', null, 10.0000, 'NOK',
-    'net_ex_vat_after_discount', true, now() - interval '2 days'
+    'net_ex_vat_after_discount', true, now() - interval '2 days',
+    'second_distinct_paid_period'
   )
   returning id into v_rate_id;
 
-  -- Annual percent rule (same rate)
+  -- Annual percent rule (first confirmed — terms-driven, not interval hardcode)
   insert into public.csp_variant_commission_rate_versions (
     product_id, variant_key, billing_interval, model, amount, rate_pct, currency,
-    percent_basis, active, effective_from
+    percent_basis, active, effective_from, earning_trigger
   ) values (
     v_prod, 'starter', 'year', 'percent', null, 10.0000, 'NOK',
-    'net_ex_vat_after_discount', true, now() - interval '2 days'
+    'net_ex_vat_after_discount', true, now() - interval '2 days',
+    'first_confirmed_payment'
   );
 
   -- Variant fixed rule for alternate path
   insert into public.csp_variant_commission_rate_versions (
     product_id, variant_key, billing_interval, model, amount, rate_pct, currency,
-    percent_basis, active, effective_from
+    percent_basis, active, effective_from, earning_trigger
   ) values (
     v_prod, 'starter', 'one_time', 'fixed', 250.00, null, 'NOK',
-    null, true, now() - interval '2 days'
+    null, true, now() - interval '2 days',
+    'first_confirmed_payment'
   )
   returning id into v_fixed_rate_id;
 
   -- Later percent version (15%) — must NOT affect sales already snapshotted at 10%
   insert into public.csp_variant_commission_rate_versions (
     product_id, variant_key, billing_interval, model, amount, rate_pct, currency,
-    percent_basis, active, effective_from, supersedes_id
+    percent_basis, active, effective_from, supersedes_id, earning_trigger
   ) values (
     v_prod, 'starter', 'month', 'percent', null, 15.0000, 'NOK',
-    'net_ex_vat_after_discount', true, now() + interval '30 days', v_rate_id
+    'net_ex_vat_after_discount', true, now() + interval '30 days', v_rate_id,
+    'second_distinct_paid_period'
   )
   returning id into v_rate_id_v2;
 

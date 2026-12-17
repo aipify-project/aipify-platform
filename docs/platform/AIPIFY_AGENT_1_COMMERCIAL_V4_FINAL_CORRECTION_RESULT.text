@@ -1,0 +1,82 @@
+AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION — CONSOLIDATED RESULT
+Date: 2026-12-17
+Agent 1 owns this RESULT
+Branch: agent1/product-commission-sales-settlement-complete-v1
+Staging: auedugihkduoaikfusqe · Production SQL: STOPPED (corrected YES pack prepared)
+
+-----------------------------------------------------------------------------
+1) TERMS-DRIVEN COMMISSION ENGINE (V5) — Staging verified 9/9
+SQL: csp_commission_terms_driven_settlement_v5.sql
+  SHA256: d48e706963a1da88db1158ca2ac21587e576cd7f04220487f3d77a2665589ab1
+Harness: _csp_commission_terms_driven_settlement_staging_verify_v5()
+Result: ok=true · passed=9 · failed=0
+
+Evidence:
+  first_confirmed_payment on monthly → earns period 1
+  second_distinct_paid_period on annual → awaits P1, earns P2
+  every_qualifying_payment → recurring ledger 3 periods (sum 280)
+  earning_trigger=none → commission_disabled_by_terms
+  partial refund → partial_refund_review (no automatic full reversal)
+  settlement open→approved→closed→paid via csp_transition_settlement (operational RPC)
+
+Hardcoded monthly period-2 / no-recurring policy removed from shared engine.
+Saved earning_trigger controls qualification. Legacy NULL product-level trigger
+keeps deprecated interval fallback so V3 fixtures remain green.
+
+-----------------------------------------------------------------------------
+2) PRESERVED V3 FIXED SETTLEMENT — 18/18
+Harness: _csp_sale_settlement_staging_verify_v3()
+Result: ok=true · passed=18 · failed=0
+After V5 apply + V4 harness earning_trigger fixture fix.
+
+-----------------------------------------------------------------------------
+3) PRESERVED V4 PERCENT SETTLEMENT — 12/12
+Harness: _csp_percent_commission_settlement_staging_verify_v4()
+Verify SHA256: b1b1e470d6f71d2b0707609a48d86504ae3415ce2771dec79624ed2750ca3fa6
+Result: ok=true · passed=12 · failed=0
+Fixtures updated to set earning_trigger (required after V5).
+Calculated amounts unchanged (100 / 90 / 250 / -100).
+
+-----------------------------------------------------------------------------
+4) REAL COMMERCIAL FLOW (Staging disposable)
+Platform product terms → Core rate versions (earning_trigger) →
+seller catalog / personal link attribution → payment event →
+csp_apply_paid_period_event → ledger → csp_transition_settlement →
+payout registration → partner/platform statistics (V3 harness).
+Partial refunds + recurring covered in V5 harness.
+No direct status updates substituted for settlement E2E.
+
+-----------------------------------------------------------------------------
+5) PRODUCTION YES PACK CORRECTION
+File: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_PRODUCTION_YES_PACK.text
+- Exact YES_PRODUCTION_* tokens (not STAGING)
+- Entitlement V3 before privilege fix
+- Prior unapplied migrations listed
+- Executable nondestructive rollback (V5→re-apply V4 activate)
+- Never restore insecure delete / authenticated reconcile EXECUTE
+
+Prior pack AIPIFY_AGENT_1_COMMERCIAL_FINAL_COMPLETION_V4_YES_PACK.text
+is SUPERSEDED for Production apply (STAGING tokens invalid for Production).
+
+-----------------------------------------------------------------------------
+6) COORDINATION
+Agent 2: Core propagation, tenant authorization, license activation, Kompis access
+Agent 7: Product/seller panel presentation, commission terms UI, lifecycle, integration QA
+No new modules · No Marketplace · No real financial transactions
+
+-----------------------------------------------------------------------------
+FLAGS
+COMMISSION_TERMS_DRIVE_ENGINE = TRUE (Staging)
+RECURRING_COMMISSION_VERIFIED = TRUE (Staging)
+PARTIAL_REFUND_REVIEW_VERIFIED = TRUE (Staging)
+V3_SETTLEMENT_PRESERVED = TRUE (18/18)
+V4_PERCENT_PRESERVED = TRUE (12/12)
+PRODUCTION_SQL_APPLIED = FALSE
+PRODUCTION_READY = FALSE
+OVERALL_COMPLETE = FALSE
+
+PROTECTED OPS AWAITING OWNER YES
+See AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_PRODUCTION_YES_PACK.text
+
+GITHUB COMMIT
+COMMIT_SHA_PENDING_AFTER_PUSH
