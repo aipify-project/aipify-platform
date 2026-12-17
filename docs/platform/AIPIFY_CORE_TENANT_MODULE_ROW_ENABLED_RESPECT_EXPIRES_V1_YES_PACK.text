@@ -20,5 +20,9 @@ RELATED CODE
 lib/commercial-packages/load-kompis-product-access.ts — module tenant id prefers
 organization_id (admin grant plane) then customer_id.
 
+GITHUB COMMIT
+SHA: eb58ab766107c043cb8cb95df4fd093878558321
+https://github.com/aipify-project/aipify-platform/commit/eb58ab766107c043cb8cb95df4fd093878558321
+
 SUGGESTED OWNER TOKEN
 YES_PRODUCTION_CORE_TENANT_MODULE_ROW_ENABLED_RESPECT_EXPIRES_V1
