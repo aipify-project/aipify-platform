@@ -1,0 +1,93 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS — STAGING APPLY + E2E RESULT
+Agents 1 / 2 / 7 — ONE consolidated RESULT
+Date: 2026-12-17
+
+OWNER TOKEN
+YES_STAGING_SELLER_COMMISSION_TERMS_SQL (approved Staging only)
+Sealed package tip referenced: ca5ecf2ab
+Executor: Agent 1 exclusive
+
+PRODUCTION SQL
+NOT APPROVED — NOT APPLIED
+
+------------------------------------------------------------------------
+STAGING SQL APPLY (auedugihkduoaikfusqe)
+------------------------------------------------------------------------
+Order executed:
+1) sales_partner_seller_commission_terms_v1.sql
+   SHA256 e9c21344a3ff14dbe35a96933bc865ba2475c392c0edde33c9cee1ce404701fc
+2) sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+   SHA256 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+3) sales_partner_seller_commission_terms_approval_membership_v1.sql
+   SHA256 7e59a24219b18a381e38ca7e20f8141c72a80ea3a34ca09f3538dcd5a83a4ae8
+4) sales_partner_seller_commission_terms_staging_verify_v1.sql
+   SHA256 bdc3fc912bae26be9fce22367764384b226df75ae9cbf6f7c9046fcef705c3ad
+
+STAGING_SQL_APPLIED = TRUE
+This package supersedes all previous Seller Commission Terms Staging SQL packages.
+
+Object verify harness:
+select public._sp_seller_commission_terms_staging_verify_v1();
+→ ok=true (9/9 checks)
+
+------------------------------------------------------------------------
+AUTHENTICATED END-TO-END (Staging)
+------------------------------------------------------------------------
+Fixture: published recruitment slug v9-fixture-tenant-a (org A)
+Ephemeral org B + seller identities created and cleaned after run
+Marker: sct-e2e-a024443b74
+Overall: ok=true (10/10)
+
+PASS direct_rpc_save_with_script_html_persists_sanitized_only
+PASS authenticated_company_a_owner_save_draft_publish
+PASS anon_apply_rejects_missing_consent
+PASS anon_apply_rejects_stale_version
+PASS anon_apply_accepts_current_published_terms
+PASS authenticated_company_b_cannot_read_company_a_drafts
+PASS approve_application_creates_membership_and_binds_acceptance
+PASS seller_membership_can_read_current_and_accepted
+PASS locale_switch_same_version_number_does_not_require_reaccept
+PASS kompis_reads_published_company_terms_only_never_invents
+
+Journey covered:
+publish terms → public apply with consent → approve → seller membership
+→ acceptance history readable → locale translation rules → public terms only
+
+------------------------------------------------------------------------
+AGENT COORDINATION
+------------------------------------------------------------------------
+Agent 1: Core SQL applied + e2e executor
+Agent 2 / Agent 7: must use this integrated version only (ca5ecf2ab lineage)
+- Agent 7 UI routes already mapped to Agent 1 Core RPCs
+- Agent 2 GLC: platform_language_definitions absent on Staging → format fallback;
+  helper still references GLC dynamically when table exists
+- Writer flag SELLER_COMMISSION_TERMS_WRITES_ACTIVATED still fail-closed in APP
+  until separate YES_STAGING_SELLER_COMMISSION_TERMS_WRITES_FLAG (if needed for UI writes)
+
+------------------------------------------------------------------------
+REMAINING / NOT CLAIMED
+------------------------------------------------------------------------
+- Production SQL: blocked
+- Both Vercel projects green: not verified in this apply step (ordinary deploy gate)
+- APP write flag activation: separate token if UI live writes required on Staging hosts
+- Disposable auth e2e function dropped after run (no permanent Staging harness left)
+
+------------------------------------------------------------------------
+FLAGS
+------------------------------------------------------------------------
+STAGING_SQL_APPLIED = TRUE
+STAGING_OBJECT_VERIFY = PASS
+STAGING_AUTH_E2E = PASS (10/10)
+PRODUCTION_SQL_APPLIED = FALSE
+OVERALL_COMPLETE_FOR_STAGING_CORE = TRUE
+OVERALL_PRODUCT_COMPLETE = FALSE (Vercel + optional writes flag + Production YES remain)
+
+GITHUB COMMIT
+573892a222903def98facd44a7e5fb31e08544df
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/573892a222903def98facd44a7e5fb31e08544df/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_APPLY_E2E_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/573892a222903def98facd44a7e5fb31e08544df/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/573892a222903def98facd44a7e5fb31e08544df/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/573892a222903def98facd44a7e5fb31e08544df/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/573892a222903def98facd44a7e5fb31e08544df/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql

@@ -97,7 +97,10 @@ export function SellerCommissionTermsDocumentCard({
           />
           {showFooter ? (
             <div className="mt-6 border-t border-[color:var(--aipify-border)] pt-4">
-              <ProductOfAipifyFooter />
+              <ProductOfAipifyFooter
+                module="sales_partner"
+                contentKey="commission_terms_document"
+              />
             </div>
           ) : null}
         </div>
