@@ -1,0 +1,51 @@
+AIPIFY — AGENT 7 → AGENT 1 COORDINATION
+Academy V6 company-issuer eligibility — list_seller_authorized_companies
+18 December 2026
+
+================================================================================
+OWNERSHIP
+================================================================================
+Agent 1 owns list_seller_authorized_companies (merchant Sales Partner experience).
+Agent 7 consumes it via _csp_partner_authorized_for_org inside
+csp_list_eligible_academy_courses. Agent 7 will NOT create a competing RPC.
+
+================================================================================
+CURRENT STATE
+================================================================================
+Staging (auedugihkduoaikfusqe): PRESENT
+  args: (none)
+  returns: jsonb
+  security: definer
+  prosrc SHA256: 94ac7cba45f09f399fe29daea9916b62ddb1d4aaf081409b84ee53a4186ce0fd
+
+Production (qbcqoixhrvhnuwphefvw): ABSENT
+  (probed after Academy V6 A/B Production apply 18 Dec 2026)
+
+================================================================================
+CONTRACT EXPECTED BY ACADEMY CATALOG
+================================================================================
+Payload shape (ok=true):
+  companies: array of objects with company_id and/or organization_id (uuid text)
+  matching csp_academy_courses.issuer_organization_id
+
+Staging definition projects:
+  company_id = sales_partner_programs.owner_tenant_id
+  for active seller memberships (role=seller, status=active, kind=tenant_commercial)
+
+================================================================================
+REQUESTED AGENT 1 ACTION
+================================================================================
+1. Promote Staging list_seller_authorized_companies (or equivalent approved
+   definition) to Production with Agent 1 YES pack / process.
+2. Confirm merchant membership tables exist on Production
+   (sales_partner_program_memberships, sales_partner_programs, branding, links).
+3. Notify Agent 7 when Production probe returns true so company course
+   eligibility + certificate issuer branding E2E can finish.
+
+================================================================================
+ACADEMY DEPENDENCY STATUS
+================================================================================
+Company courses on Production: fail-closed (hidden) until this RPC lands.
+Platform Aipify courses: not blocked by this dependency.
+
+END OF COORDINATION NOTE.

@@ -1,0 +1,83 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy Studio → Seller Catalog Sync V1
+18 December 2026 | CANDIDATE — NOT APPLIED
+
+Follows Production A/B apply of Academy V6 exam-session + eligible-catalog.
+Required so Platform Studio publish and APP company publish write into
+csp_academy_courses (eligible seller catalog) without parallel engines.
+
+================================================================================
+APPROVAL TOKENS (owner must quote exactly)
+================================================================================
+Staging (apply first):
+  YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+
+Production (only after Staging gates pass):
+  YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+
+Do not apply Production with a Staging token.
+
+================================================================================
+PURPOSE
+================================================================================
+1) Platform Academy Studio publish_course → upsert csp_academy_courses
+   (issuer_kind=platform, audience=aipify_sellers|both)
+2) APP company publish → upsert csp_academy_courses
+   (issuer_kind=company, org issuer never Aipify Group AS)
+3) Unpublish hides from eligible catalog; attempts/certs preserved
+
+Does NOT create or replace list_seller_authorized_companies (Agent 1 ownership).
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+  SHA256: b8320b7c1dd6b347c19f7f1bcc639368c8832be36e663b29a6ad6a77343b9dec
+  Objects: additive columns on academy_studio_courses (csp_*);
+    RPC csp_sync_academy_studio_to_seller_catalog(...);
+    RPC csp_unpublish_seller_catalog_course(p_course_key)
+
+ROLLBACK
+  Path: supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1_rollback.sql
+  SHA256: 8454ec29e2a85a44bc777455f943ef2bbc1d940007a4f38d0f896bb2cdb7e02e
+  Drops RPCs + additive columns; does not delete csp_academy_courses rows.
+
+================================================================================
+IMPACT
+================================================================================
+- Seller eligible catalog can gain new platform/company courses from Studio/APP
+  without redeploy once RPC applied + APP wire (already soft-calls RPC).
+- Company courses remain fail-closed until Agent 1 Production
+  list_seller_authorized_companies is present.
+- No Stripe / auth / Kompis public-chain changes.
+
+================================================================================
+VERIFICATION (Staging after apply)
+================================================================================
+1. Probe RPCs + columns exist
+2. Platform admin sync of a studio course → appears in csp_list_eligible_academy_courses
+3. Company sync without authorization → hidden for unauthorized seller
+4. Unpublish → disappears from list; certs/attempts unchanged
+5. Unauthorized caller rejected
+
+================================================================================
+AGENT 1 COORDINATION (separate — do not apply under this pack)
+================================================================================
+Production missing: list_seller_authorized_companies()
+Staging present (src SHA256 94ac7cba45f09f399fe29daea9916b62ddb1d4aaf081409b84ee53a4186ce0fd)
+Agent 7 will not create a competing RPC. Agent 1 must promote Staging definition
+(or equivalent) to Production for company-issuer eligibility E2E.
+
+See: docs/platform/AIPIFY_AGENT_7_ACADEMY_AGENT1_AUTHORIZED_COMPANIES_COORDINATION.text
+
+================================================================================
+APPLY ORDER
+================================================================================
+1. Owner YES_STAGING_…
+2. Staging exec --file FORWARD
+3. Verification gates above
+4. Owner YES_PRODUCTION_…
+5. Production exec --file FORWARD
+
+END OF YES PACK.
