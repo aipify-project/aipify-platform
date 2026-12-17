@@ -1,0 +1,102 @@
+AIPIFY_AGENT_1_COMMERCIAL_ENGINE_FINAL_CONTINUATION_V3 — CONSOLIDATED E2E RESULT
+Date: 2026-12-17
+Agent 1 owns this RESULT
+Branch: agent1/product-commission-sales-settlement-complete-v1
+Staging: auedugihkduoaikfusqe · Production SQL: STOPPED
+
+-----------------------------------------------------------------------------
+1) COMMISSION → SETTLEMENT E2E (persisted Staging records)
+Harness: docs/platform/sql-candidates/csp_sale_settlement_staging_verify_v3.sql
+SHA256: 8ed82001fe15f2cde7f58fd96450419e994148b79d873c3b6627efafb78e4b55
+Run: select public._csp_sale_settlement_staging_verify_v3();
+Result: ok=true · passed=18 · failed=0
+Status: AIPIFY_CSP_SALE_SETTLEMENT_STAGING_VERIFY_V3
+real_charge=false · real_payout=false
+
+Persisted evidence (latest run):
+  qualified_sale_id = b7bc987e-66da-40af-8c70-968b3c45cc52
+  settlement_id     = 84fe0135-310e-4ee3-b5f4-585952a33134
+  partner_id        = cd788d86-5bf4-4712-af1d-a008783ed97d
+
+Scenario map:
+  fixed_first_payment_awaiting          PASS (monthly period1)
+  fixed_second_payment_earned_ledger    PASS (monthly period2 → earned + ledger)
+  duplicate_payment_event               PASS
+  one_time_commission_renewal_no_new    PASS (period3 renewal_no_commission)
+  settlement_approved                   PASS
+  settlement_closed_payout_prep         PASS
+  authorized_payout_recording           PASS (synthetic ref STAGING-SYNTH-PAYOUT-SSV3)
+  refund_reversal_ledger                PASS
+  chargeback_reversal_ledger            PASS
+  failed_payment_no_attribution         PASS
+  zero_configured_commission            PASS
+  unconfigured_commission_fail_closed   PASS
+  annual_first_payment_earned           PASS (billing_interval=annual, earn_at=1)
+  discount_ignored_fixed_snapshot       PASS
+  historical_commission_rule_preserved  PASS
+  percent_commission_core_contract_present PASS (variant Core; settlement fixed snapshot)
+  financial_statistics_partner_overview PASS
+  financial_statistics_platform_overview PASS
+
+Prior Phase1 variant fixed+percent upsert PASS retained.
+
+-----------------------------------------------------------------------------
+2) COMMERCIAL DATA PRIVACY
+- lib/product-catalog/commission-privacy.ts
+- stripCommissionForAppCustomer / List on APP catalog loader
+- toAppStorefrontProduct defense-in-depth scrub
+- Exported from lib/product-catalog/index.ts
+- Unit test: commission-privacy.test.ts → ok
+- Audience: Platform admin + authorized sellers allowed; APP customers forbidden
+
+-----------------------------------------------------------------------------
+3) AGENT 7 LIFECYCLE HANDOFF
+docs/platform/AIPIFY_AGENT7_PRODUCT_LIFECYCLE_STAGING_RPC_HANDOFF_V1.text
+RPCs: admin_reorder_csp_sales_product · admin_set_csp_sales_product_lifecycle ·
+      admin_delete_csp_sales_product_if_safe
+API: POST /api/platform/sellers/products/lifecycle
+Staging-testable without Production YES. History / Stripe preserved.
+
+-----------------------------------------------------------------------------
+4) ENTITLEMENT V2 REMAINING — EXPIRED TRIAL RE-GRANT
+Forward: admin_commercial_entitlement_expired_regrant_v3.sql
+Verify:  _admin_commercial_expired_regrant_v3_staging_verify → ok passed=3 failed=0
+  T12_initial_trial_grant PASS
+  T13_regrant_after_stale_active_expired PASS
+    first=1b4633b4-aa1d-4b73-a213-8328a445bd0d
+    second=5ae6a408-ea30-4066-9f44-4e74e72b766f
+  T14_history_preserved PASS
+Prior corrected_v2 Staging: T09–T11 PASS (disabled NULL expiry, addon block, paid/lifetime)
+
+-----------------------------------------------------------------------------
+5) INTEGRATION
+- Merged origin/main including #1072 (c11da9014)
+- ONE shared ProductAdminActionsMenu
+- ONE commission engine
+- ONE canonical product register
+- Preview GREEN baseline retained at e88b8d400 (no re-troubleshoot)
+
+-----------------------------------------------------------------------------
+FLAGS
+COMMISSION_ENGINE_COMPLETE = TRUE (Staging persisted sale→ledger→settlement→payout record)
+COMMISSION_PERSISTENCE_VERIFIED = TRUE
+SALES_ATTRIBUTION_VERIFIED = TRUE (synthetic Staging attribution + paid_period)
+SETTLEMENT_FLOW_VERIFIED = TRUE (Staging Core transitions; no real payout)
+PRODUCT_REGISTER_COMPLETE = PARTIAL (Agent 7 Staging handoff ready; Production lifecycle YES open)
+ADMIN_LICENSE_ACTIVATION_COMPLETE = PARTIAL (Staging re-grant PASS; Production YES open)
+ENTITLEMENT_PROPAGATION_VERIFIED = PARTIAL (Staging v2+v3 PASS; Production not applied)
+PRODUCTION_READY = FALSE
+OVERALL_COMPLETE = FALSE (Production YES packs + authenticated multi-surface UI QA remain)
+
+PROTECTED OPS AWAITING OWNER YES
+See: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ENGINE_FINAL_CONTINUATION_V3_YES_PACK.text
+
+GITHUB COMMIT
+Feature: 903debd2050e85182a0f18bf63c6debb37cd4aa3
+Tip:     98b2a9e3c7995bbf2d0f4e6bf8d5d8cf6fbc69d4
+https://github.com/aipify-project/aipify-platform/commit/98b2a9e3c7995bbf2d0f4e6bf8d5d8cf6fbc69d4
+
+VERCEL PREVIEWS (tip 98b2a9e3c)
+- aipify-platform: SUCCESS
+- aipify-platform-iz5z: SUCCESS
+(Do not re-troubleshoot; both green.)

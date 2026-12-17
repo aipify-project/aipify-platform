@@ -16,6 +16,7 @@ import {
   applyAuthoritativeCorePricing,
   loadAuthoritativeVariantsForProducts,
 } from "@/lib/product-catalog/authoritative-pricing";
+import { stripCommissionForAppCustomerList } from "@/lib/product-catalog/commission-privacy";
 import { enrichCatalogProductsWithApprovedMedia } from "@/lib/product-catalog/content-media-enrich";
 
 export type AppSoftwareCatalogLoad = {
@@ -99,6 +100,9 @@ export async function loadAppSoftwareCatalog(
       // Soft-fail: registry presentation only.
     }
   }
+
+  // Ordinary APP customers never receive seller commission rules.
+  products = stripCommissionForAppCustomerList(products);
 
   const activeProductKeys = new Set(
     products.filter((p) => p.entitlementActive).map((p) => p.productKey),

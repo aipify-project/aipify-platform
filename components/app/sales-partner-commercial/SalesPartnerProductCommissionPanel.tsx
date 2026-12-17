@@ -22,10 +22,7 @@ import {
 } from "@/lib/sales-partner-commercial-product/product-commission-register";
 import { computeCommissionSplitPreview } from "@/lib/sales-partner-commercial-product/commission-split-preview";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
-import {
-  PERCENT_COMMISSION_STATUS,
-  isPercentCommissionActivatable,
-} from "@/lib/product-catalog/percent-commission-contract";
+import { isPercentCommissionActivatable } from "@/lib/product-catalog/percent-commission-contract";
 
 type ListRow = {
   id: string;
@@ -366,7 +363,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                 />
               ))}
             </div>
-            {!percentActivatable || PERCENT_COMMISSION_STATUS !== "activated" ? (
+            {!percentActivatable ? (
               <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
                 {labels.productCommissionPercentBlocked}
               </p>

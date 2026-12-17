@@ -10,6 +10,8 @@
  */
 
 import { resolveStoreCategoryId, sortStoreCategoryIds } from "@/lib/app-portal/customer-catalog/categories";
+import { stripVariantCommission } from "./authoritative-pricing";
+import { stripCommissionForAppCustomer } from "./commission-privacy";
 import type { UnifiedCatalogProduct } from "./types";
 import { resolveAppCheckoutCta, type CatalogCheckoutCta } from "./checkout-readiness";
 
@@ -47,8 +49,16 @@ export type AppStorefrontViewModel = {
 export function toAppStorefrontProduct(
   product: UnifiedCatalogProduct,
 ): AppStorefrontProduct {
-  const variants = product.variants.filter((v) => v.active).sort((a, b) => a.sortOrder - b.sortOrder);
+  // Defense in depth — never trust callers to have stripped commission already.
+  const scrubbed = stripCommissionForAppCustomer(product);
+  const safeVariants = stripVariantCommission(scrubbed.variants);
+  const variants = safeVariants.filter((v) => v.active).sort((a, b) => a.sortOrder - b.sortOrder);
   const recommended = variants.find((v) => v.recommended) ?? variants[0] ?? null;
+  const safeProduct: UnifiedCatalogProduct = {
+    ...scrubbed,
+    commission: { kind: "unknown" },
+    variants: safeVariants,
+  };
   return {
     productKey: product.productKey,
     title: product.title,
@@ -67,10 +77,10 @@ export function toAppStorefrontProduct(
     entitlementActive: product.entitlementActive,
     purchaseReadiness: product.purchaseReadiness,
     customerPrice: product.customerPrice,
-    variants: product.variants,
+    variants: safeVariants,
     openHref: product.openHref,
     checkoutCta: resolveAppCheckoutCta({
-      product,
+      product: safeProduct,
       variant: recommended,
       interval: "month",
     }),

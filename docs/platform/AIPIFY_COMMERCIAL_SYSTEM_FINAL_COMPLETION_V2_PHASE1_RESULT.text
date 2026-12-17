@@ -1,0 +1,67 @@
+AIPIFY_COMMERCIAL_SYSTEM_FINAL_COMPLETION_V2 — PHASE 1 STATUS
+Date: 2026-12-17
+Agent 1 lead · Agents 2/7 coordination
+Branch: agent1/product-commission-sales-settlement-complete-v1
+
+VERCEL PREVIEWS (branch)
+- 0d48c2f91 FAILED — TS2367/TS2322 percent-commission activation literals
+- a366baa96 SUCCESS — both aipify-platform + aipify-platform-iz5z GREEN (build fix)
+- c9f4647b4 SUCCESS — both projects GREEN (lifecycle API + Platform menu wire)
+
+RECONCILE
+- Merged origin/main (#1070 + #1071 Agent 7 shared ProductAdminActionsMenu)
+- Dropped duplicate ProductRegisterActionsMenu
+- ONE shared menu: components/shared/product-admin/ProductAdminActionsMenu.tsx
+- #1057 still OPEN on GitHub but seller catalog UX landed via #1070
+- #1069 Agent 2 handoff docs OPEN (absorb; no parallel engine)
+
+PRODUCTION SQL
+STOPPED — no Production entitlement apply.
+
+PHASE 1 EVIDENCE (Staging auedugihkduoaikfusqe)
+
+| Scenario | Env | Result | Evidence | Blocker |
+|---|---|---|---|---|
+| Fixed+percent commission upsert/reload/idempotent/version history | Staging | PASS | _csp_variant_commission_staging_verify → AIPIFY_VARIANT_COMMISSION_STAGING_VERIFY_PASS | — |
+| Grant chain dispatcher expanded keys + addon safety | Staging | PASS | v1 verify 8/8 | — |
+| Trial expiry onto disabled NULL module | Staging | PASS | v2 T09 | — |
+| Addon blocked when primary expired | Staging | PASS | v2 T10 | — |
+| Paid lifetime NULL not overwritten | Staging | PASS | v2 T11 | — |
+| Design Pack site/expiry/revoke | Staging | PASS | prior 6/6 | — |
+| Full synthetic sale→settlement E2E across Seller/APP/Platform UI | — | NOT RUN | — | Authenticated multi-surface session + owner Demo hold |
+| Production entitlement apply | Production | BLOCKED | — | Owner YES on corrected_v2 pack |
+
+FLAGS (honest)
+COMMISSION_ENGINE_COMPLETE = PARTIAL (calc+Core persist Staging PASS; sale→settlement UI chain pending)
+COMMISSION_PERSISTENCE_VERIFIED = TRUE (Staging Core upsert/get_effective/list)
+SALES_ATTRIBUTION_VERIFIED = FALSE (needs authenticated synthetic sale E2E)
+SETTLEMENT_FLOW_VERIFIED = FALSE (manual settlement UI not re-proven this round)
+PRODUCT_REGISTER_COMPLETE = PARTIAL (Agent 7 menu live; reorder/archive Core Staging applied; Platform UI wired to lifecycle API)
+APP_PRODUCT_STORE_COMPLETE = PARTIAL (preserve design; not re-audited this round)
+SELLER_PRODUCT_CATALOG_COMPLETE = PARTIAL (#1070 merged)
+SHARED_PRODUCT_ACTIONS_COMPLETE = PARTIAL (menu shared; Platform move/archive/delete → /api/platform/sellers/products/lifecycle; delete stays gated on deleteEligible)
+ADMIN_LICENSE_ACTIVATION_COMPLETE = FALSE (APP nav gap remains; wait Production YES + Phase 3)
+ENTITLEMENT_PROPAGATION_VERIFIED = PARTIAL (Staging writers v2 PASS; Production not applied; APP nav defect open)
+GLOBAL_LANGUAGE_PROPAGATION_VERIFIED = FALSE (Agent 2)
+KOMPIS_COMMERCIAL_INTEGRATION_VERIFIED = FALSE (Agent 2)
+AUTHENTICATED_VISUAL_QA_COMPLETE = FALSE (Agent 7 + consolidated owner QA)
+PRODUCTION_READY = FALSE
+OVERALL_COMPLETE = FALSE
+
+PROTECTED PACKS AWAITING OWNER YES (Production)
+1. AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2_YES_PACK
+2. AIPIFY_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1_YES_PACK
+3. AIPIFY_CORE_TENANT_MODULE_ROW_ENABLED_RESPECT_EXPIRES_V1_YES_PACK
+(Prior corrected_v1 also required if Production never received base expansion.)
+
+PHASE 3 ROOT CAUSE (APP missing Bedrift despite Platform licensed)
+- APP gates via is_tenant_module_enabled → _core_tenant_module_row_enabled
+- Prior Core helper ignored expires_at (expired trials stayed true) — Staging fixed
+- APP loader now prefers organization_id (grant plane) then customer_id
+- Production still needs YES packs + authenticated org E2E (no real customer grants)
+
+NEXT (continue without waiting)
+- Agent 1: synthetic sale→qualification→ledger Staging harness; consolidate owner QA
+- Agent 2: GLC dynamic locale + Kompis commercial reads
+- Agent 7: authenticated visual QA on Platform product menu reorder/archive
+- Production YES packs remain blocked (no Production SQL)

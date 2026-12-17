@@ -1,0 +1,85 @@
+AIPIFY AGENT 1/2/7 — PRODUCT · COMMISSION · SALES · SETTLEMENT
+COMPLETE INTEGRATED ENTERPRISE DELIVERY V1 — IMPLEMENTATION MAP
+================================================================
+Date: 2026-12-17
+Lead: Agent 1 · Shared Core: Agent 2 · Product UX: Agent 7
+Baseline: origin/main 0c682fd46 (#1067) · both Production Vercel SUCCESS
+Integration branch: agent1/product-commission-sales-settlement-complete-v1
+Status: CODING HANDOFF (not COMPLETE) · no protected SQL authorized by work order
+
+----------------------------------------------------------------------
+0. RECONCILE
+----------------------------------------------------------------------
+- Production tip = merge #1067 (admin license + registry propagation). CODE_LIVE.
+- Admin grant / Product Layers / purple SVG: LIVE; Core CHK/writer YES still SQL_APPLIED=false.
+- Open peer: PR #1069 Agent 2 Core handoff (docs) — absorb contracts, do not fork.
+- Open hold: PR #1057 seller catalog — supersede/reconcile into this integration (safe RO UI).
+- GLC Y1: PR #1068 docs RESULT (A2 reported Production applied) — verify RO, do not re-apply.
+- A3–A6 paused; Booking/Rental/Marketplace out of scope.
+
+----------------------------------------------------------------------
+1. SURFACE → COMPONENT/API/RPC → OWNER → STATUS
+----------------------------------------------------------------------
+Surface                         Path / contract                                      Owner   Status
+------------------------------  ---------------------------------------------------  ------  ----------------------
+Canonical product registry      lib/product-catalog/registry.ts + merge.ts           A2/A1   WORKS (LIVE)
+Admin grant / Product Layers    admin-grant-policy + Platform provision panel        A1      WORKS (LIVE); SQL YES pending for full Core writer keys
+Platform products               /platform/sellers/products                           A1+A7   WORKS list; MISSING shared ellipsis menu actions
+Platform commission rates       /platform/sellers/commission-rates                   A1      WORKS fixed persist (VARIANT_COMMISSION_PRODUCTION_PERSIST_ACTIVATION=true); BLOCKED percent (PERCENT_COMMISSION_STATUS=core_blocked) — owner supersedes: finish percent on same engine
+Variant commission UI           VariantCommissionFields / CommissionRates*           A1+A7   WORKS fixed; needs shared editor + % + frequency/N
+Platform commissions ledger UI  /platform/sellers/commissions                        A1      EXISTS route; verify same ledger join
+Platform settlements            /platform/sellers/settlements                        A1      EXISTS; complete prepare/record paid (no auto bank)
+APP seller products             /app/sales-partner/products                          A7+A1   PARTIAL — currently redirects tenant owners; CSP sellers load partners catalog; #1057 four-column Core list to integrate
+APP seller commissions          /app/sales-partner/commissions                       A1+A7   EXISTS; join ledger
+APP SP owner products/settings  sales-partner commercial owner tabs                  A7+A1   Locate real merchant product admin (not invent)
+Referral links                  /r/{token}/… (existing CSP)                          A1      WORKS pattern; wire seller personal link column
+Stripe checkout / webhook       existing commercial activation + provider webhooks   A1      V7 RO 67/67 reported; checkout HOLD until owner Demo YES
+Import Shopify/Woo              Commerce Integration Center / Connect                A7+A1   EXISTS; join commission row + no overwrite rates
+Kompis commercial guidance      platform-admin-answer-policy + app-commercial-intel  A2      WORKS reads; no invent amounts; frozen public WK chain
+Finance / Platform stats        Finance Center + seller stats                        A1      EXISTS; must reconcile same sale/commission IDs
+GLC locales                     CUSTOMER_ACTIVE_LOCALE_ORDER / PRODUCT_CONTENT_LOCALES A2    WORKS; no module-local language arrays
+
+----------------------------------------------------------------------
+2. AUTHORITATIVE DIMENSIONS (DO NOT COLLAPSE)
+----------------------------------------------------------------------
+master active ≠ APP publish ≠ SALE publish ≠ purchasable ≠ module operational ≠
+tenant entitlement ≠ seller certification ≠ commission configured.
+
+----------------------------------------------------------------------
+3. LEGACY / FALLBACK TO RETIRE SAFELY
+----------------------------------------------------------------------
+- Sealed catalog as independent sale source where Core CSP row authoritative.
+- Local PNG product image overrides (mostly retired in #1067; finish stragglers).
+- Percent blocked flag — replace with Core-backed percent contract (owner decision §07).
+- #1057 circular hold vs V7 — this assignment supersedes; integrate RO seller catalog.
+
+----------------------------------------------------------------------
+4. PHASE ORDER (A1)
+----------------------------------------------------------------------
+I   Admin license + registry LIVE reconciled; #1057 seller catalog merge prep.
+II  Shared product ellipsis menu + shared commission editor contract (A1 engine, A7 UX).
+III Payment → entitlement → attribution → ledger → stats → settlement join.
+IV  Combined tests + both Vercel → LIVE ordinary code; YES pack only if SQL missing.
+V   Owner configures real rates in UI (agent does not invent amounts).
+VI  Demo only after explicit owner readiness — NOT NOW.
+
+----------------------------------------------------------------------
+5. OPEN GATES (PROTECTED / OWNER)
+----------------------------------------------------------------------
+- Percent commission Core schema/RPC if missing (A1 YES pack when exact delta known).
+- Admin commercial product_chk expansion + secure writer (prior YES packs; not re-apply if already applied).
+- Design Pack site entitlement SQL (prior YES; site-scoped grants).
+- Checkout allowlist / Demo / live purchase / real payout / email — separate YES.
+- Token H space packs — verify RO only; do not re-bind.
+- CSP bank encryption key gate — separate scoped YES if needed (do not weaken).
+
+----------------------------------------------------------------------
+6. FILE OWNERSHIP (BEFORE PARALLEL EDITS)
+----------------------------------------------------------------------
+A1: lib/product-catalog/*commission*, lib/app-commerce/*, platform sellers commission/
+    settlements/commissions APIs, finance join, protected SQL YES, integration branch, RESULT.
+A2: registry/GLC/Kompis read contracts, handoff updates (#1069), no finance SQL.
+A7: shared product-list ellipsis UX, seller four-column presentation, import list wiring,
+    rendered QA — uses A1 editors/actions; no rate math ownership.
+
+END MAP

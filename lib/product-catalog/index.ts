@@ -59,6 +59,14 @@ export {
   AUTHORITATIVE_PRICING_RPC,
 } from "./authoritative-pricing";
 export {
+  COMMISSION_PRIVACY_AUDIENCE,
+  assertAppCustomerPayloadHasNoCommission,
+  productCommissionIsConfigured,
+  stripCommissionForAppCustomer,
+  stripCommissionForAppCustomerList,
+  variantPricesContainCommission,
+} from "./commission-privacy";
+export {
   buildCommissionRatesPresentation,
   buildCustomerPriceHints,
   isConfiguredBillingPeriodPrice,

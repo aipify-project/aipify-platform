@@ -1,0 +1,160 @@
+AIPIFY AGENT 7 — PRODUCT LIFECYCLE STAGING RPC HANDOFF V1
+Agent 1 Core contracts · Agent 7 ProductAdminActionsMenu
+Date: 2026-12-17
+Branch: agent1/product-commission-sales-settlement-complete-v1
+
+PURPOSE
+Exact Staging Core RPC contracts so Agent 7 can implement and test
+move up / move down / archive / restore / safe delete without waiting
+for Production SQL approval.
+
+ENVIRONMENT
+Staging Core ONLY: auedugihkduoaikfusqe
+Production apply: BLOCKED until owner YES on lifecycle pack.
+
+SQL CANDIDATE
+docs/platform/sql-candidates/csp_product_lifecycle_reorder_archive_v1.sql
+Token (Staging): YES_STAGING_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1
+Token (Production): YES_PRODUCTION_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1
+
+CODE ANCHORS
+- Core helpers: lib/product-catalog/product-lifecycle-core.ts
+- Platform API: POST /api/platform/sellers/products/lifecycle
+- Shared menu: components/shared/product-admin/ProductAdminActionsMenu.tsx
+- ONE menu — do not recreate ProductRegisterActionsMenu
+
+AUTHORIZATION (all RPCs)
+- auth.role() = authenticated
+- is_platform_admin() = true
+- Otherwise: raise exception 'forbidden' (API maps via callCspRpc fail-closed)
+
+-----------------------------------------------------------------------------
+1) MOVE UP / MOVE DOWN
+RPC: admin_reorder_csp_sales_product(p_product_key text, p_direction text, p_idempotency_key text)
+→ jsonb
+
+Request (API body)
+{
+  "action": "reorder",
+  "product_key": "kompis_web",
+  "direction": "up" | "down",
+  "idempotency_key": "≥8 chars"
+}
+
+Core args
+  p_product_key      text  (lower trimmed)
+  p_direction        text  'up' | 'down'
+  p_idempotency_key  text  length ≥ 8
+
+Success
+  { "ok": true, "product_key": "...", "display_rank": <int>, "swapped_with": <uuid> }
+  or boundary: { "ok": true, "unchanged": true, "product_key": "...", "display_rank": <int> }
+
+Errors
+  raise: forbidden | invalid_reorder_args | idempotency_required
+  return: { "ok": false, "error": "product_not_found" }
+
+Behaviour
+  Swaps display_rank with nearest non-archived neighbour.
+  Archived products are skipped in neighbour search.
+  Never deletes financial / Stripe / commission history.
+
+-----------------------------------------------------------------------------
+2) ARCHIVE / PAUSE / RESTORE (active)
+RPC: admin_set_csp_sales_product_lifecycle(
+  p_product_key text, p_lifecycle_status text, p_reason text, p_idempotency_key text
+)
+→ jsonb
+
+Request (API body)
+{
+  "action": "set_lifecycle",
+  "product_key": "kompis_web",
+  "lifecycle_status": "active" | "paused" | "archived",
+  "reason": "≥8 chars",
+  "idempotency_key": "≥8 chars"
+}
+
+Core args
+  p_lifecycle_status  'active' | 'paused' | 'archived'
+  p_reason            length ≥ 8
+  p_idempotency_key   length ≥ 8
+
+Success
+  {
+    "ok": true,
+    "product_key": "...",
+    "lifecycle_status": "archived|paused|active",
+    "publish_sale": <bool>
+  }
+
+Errors
+  raise: forbidden | lifecycle_unsupported | reason_required | idempotency_required
+  return: { "ok": false, "error": "product_not_found" }
+
+Behaviour
+  archived / paused → publish_sale forced false
+  archived → master_active forced false
+  restore = set lifecycle_status back to 'active' (does not auto re-open SALE;
+            Agent 7 / Platform may re-enable publish_sale via existing channel toggles)
+  Preserves product row, variants, commission rates, entitlements, Stripe IDs.
+
+-----------------------------------------------------------------------------
+3) SAFE DELETE
+RPC: admin_delete_csp_sales_product_if_safe(
+  p_product_key text, p_reason text, p_idempotency_key text, p_confirmation boolean
+)
+→ jsonb
+
+Request (API body)
+{
+  "action": "delete",
+  "product_key": "...",
+  "reason": "≥8 chars",
+  "idempotency_key": "≥8 chars",
+  "confirmation": true
+}
+
+Success
+  { "ok": true, "deleted": true, "product_key": "...", "stripe_untouched": true }
+
+Blocked (history preserved)
+  { "ok": false, "error": "has_financial_references", "refs": N }
+  { "ok": false, "error": "has_commission_history", "refs": N }
+  { "ok": false, "error": "has_entitlement_history", "refs": N }
+
+Errors
+  raise: confirmation_required | forbidden | reason_required | idempotency_required
+  return: { "ok": false, "error": "product_not_found" }
+
+Behaviour
+  Hard delete only unused draft products with zero financial / commission /
+  entitlement references. Never deletes Stripe products/prices.
+  Prefer archive for any product that has ever sold or been licensed.
+
+-----------------------------------------------------------------------------
+4) PLATFORM API ERROR HANDLING
+- Missing Core RPC / not ready → failClosedJson (HTTP 503-class fail-closed body)
+- Auth denied → guardPrivilegedPlatformApi response
+- Invalid JSON / missing fields → 400 with stable error codes:
+    action_required | product_required | idempotency_required |
+    direction_required | lifecycle_status_required | reason_required |
+    confirmation_required
+- Unexpected → 500 { "error": "lifecycle_update_failed" }
+
+-----------------------------------------------------------------------------
+5) STAGING TEST PLAN (Agent 7 — no Production SQL)
+1. Platform admin session on Staging Preview.
+2. Open shared ProductAdminActionsMenu on product register.
+3. Move up / move down — assert display order changes; reload persists.
+4. Archive — product leaves sale channels; history still listed when filter shows archived.
+5. Restore (set_lifecycle active) — product returns to active lifecycle.
+6. Delete on a product with sales/entitlements — expect has_*_references (not deleted).
+7. Delete only on disposable unused draft — optional; prefer archive.
+
+CONSTRAINTS
+- ONE shared product menu
+- ONE commission engine
+- ONE canonical product register
+- No Marketplace / Website Builder / new modules
+- No Production SQL without explicit YES

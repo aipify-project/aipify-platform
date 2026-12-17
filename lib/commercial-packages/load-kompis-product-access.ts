@@ -46,8 +46,12 @@ export async function loadSubscriptionProductReads(): Promise<SubscriptionProduc
     license.planName = context.plan_name;
     license.licenseStatus = context.license_status;
 
-    const moduleTenantId = context.customer_id ?? context.organization_id;
-    if (!moduleTenantId && !context.organization_id) return { license, access };
+    // tenant_modules + is_tenant_module_enabled are keyed by the APP customer
+    // tenant id. Admin grants write organization_id; organizations.id references
+    // customers.id so these are the same UUID when provisioned correctly.
+    // Prefer organization_id (grant plane) then customer_id (auth plane).
+    const moduleTenantId = context.organization_id ?? context.customer_id;
+    if (!moduleTenantId) return { license, access };
 
     if (moduleTenantId) {
       const moduleResult = await supabase.rpc("is_tenant_module_enabled", {

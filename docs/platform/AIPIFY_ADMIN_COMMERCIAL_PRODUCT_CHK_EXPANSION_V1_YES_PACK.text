@@ -1,4 +1,9 @@
 AIPIFY_ADMIN_COMMERCIAL_PRODUCT_CHK_EXPANSION_V1_YES_PACK
+*** SUPERSEDED 2026-12-17 ***
+Do NOT apply this pack. Self-conflict: CHK expansion is undone by
+admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql.
+Use instead:
+  AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1_YES_PACK
 Protected SQL — owner approval required before apply.
 
 REQUEST

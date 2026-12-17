@@ -1,0 +1,65 @@
+AIPIFY_AGENT_1_COMMERCIAL_ENGINE_FINAL_CONTINUATION_V3_YES_PACK
+Consolidated owner approval — remaining protected operations.
+Date: 2026-12-17
+Agent 1 · Staging evidence complete · Production APPLY STOPPED until YES
+
+STATUS
+- Staging auedugihkduoaikfusqe: sale→settlement E2E PASS 18/18
+- Staging: expired-trial re-grant v3 PASS 3/3 (T12–T14)
+- Commission privacy: APP customer strip + unit tests PASS
+- Agent 7 lifecycle Staging RPC handoff published
+- Production SQL: NOT APPLIED (awaiting tokens below)
+- Branch: agent1/product-commission-sales-settlement-complete-v1
+- Reconciled: origin/main including #1072 (ONE menu / ONE engine / ONE register)
+
+-----------------------------------------------------------------------------
+A) STAGING — already executed (no further YES required for Staging re-run)
+1. csp_sale_settlement_staging_verify_v3.sql + run
+   SHA256: 8ed82001fe15f2cde7f58fd96450419e994148b79d873c3b6627efafb78e4b55
+2. admin_commercial_entitlement_expired_regrant_v3.sql + staging_verify
+   Forward SHA256: 9f76394f36763dc58e418c38e5263e82957482046362876f5364fe399b0ec1b5
+   Verify SHA256: 1bef4ceb34385d6581a8fad9483cb48b33186ab4e8eebd9e466c36453e416091
+   Rollback SHA256: 43ab3b54b57d34a31ccb6317243f472cc12dccccdeee193dc034c6da7596a832
+
+-----------------------------------------------------------------------------
+B) PRODUCTION — blocked until owner YES naming THIS pack (or named sub-token)
+
+1) Entitlement expired re-grant + prior corrected_v2 chain
+   Candidate: docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3.sql
+   SHA256: 9f76394f36763dc58e418c38e5263e82957482046362876f5364fe399b0ec1b5
+   Rollback: docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3_rollback.sql
+   SHA256: 43ab3b54b57d34a31ccb6317243f472cc12dccccdeee193dc034c6da7596a832
+   Also required if Production never received base:
+     AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2_YES_PACK
+   Suggested token:
+     YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_EXPIRED_REGRANT_V3
+
+2) Product lifecycle reorder / archive / safe delete
+   Candidate: docs/platform/sql-candidates/csp_product_lifecycle_reorder_archive_v1.sql
+   SHA256: 74db8332c5ccd815694a80b6f930f916d800f64be2b761a41cb0c84f46f6e4d0
+   Agent 7 handoff: docs/platform/AIPIFY_AGENT7_PRODUCT_LIFECYCLE_STAGING_RPC_HANDOFF_V1.text
+   Suggested token:
+     YES_PRODUCTION_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1
+
+3) Prior open Production packs (unchanged — still required)
+   - AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2_YES_PACK
+   - AIPIFY_CORE_TENANT_MODULE_ROW_ENABLED_RESPECT_EXPIRES_V1_YES_PACK
+     (if Production still lacks expires-aware module helper)
+
+CONSTRAINTS
+- No real customer grants / repairs
+- No real charges or payouts
+- Sale settlement harness is Staging disposable only
+- Nondestructive rollback; history retained
+
+GITHUB COMMIT
+SHA: 903debd2050e85182a0f18bf63c6debb37cd4aa3
+https://github.com/aipify-project/aipify-platform/commit/903debd2050e85182a0f18bf63c6debb37cd4aa3
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/csp_sale_settlement_staging_verify_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/csp_product_lifecycle_reorder_archive_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/AIPIFY_AGENT7_PRODUCT_LIFECYCLE_STAGING_RPC_HANDOFF_V1.text
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ENGINE_FINAL_CONTINUATION_V3_RESULT.text

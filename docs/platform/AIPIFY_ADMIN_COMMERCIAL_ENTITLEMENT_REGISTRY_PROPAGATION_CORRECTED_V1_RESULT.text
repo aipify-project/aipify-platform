@@ -1,0 +1,78 @@
+AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1_RESULT
+Date: 2026-12-17
+Agent: 1
+Branch: agent1/product-commission-sales-settlement-complete-v1
+
+PRODUCTION SQL
+STOPPED — no Production apply. Owner must approve THIS corrected pack first.
+
+ROOT CAUSE (prior pack @ 8c143730a)
+1. admin_commercial_product_chk_expansion_v1.sql expanded product_chk
+2. admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+   recreated product_chk + module_key for only three keys and left the
+   dispatcher product branch on those three keys only
+→ CHK expansion was self-undone; expanded products remained unreachable.
+
+CORRECTED PACK (single forward + nondestructive rollback)
+Forward SHA256:
+  359aec66e0db0181e40d8923229a97f59c1312edfab3f87e95ad4bd845aca28a
+  docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1.sql
+Rollback SHA256:
+  6703e1b38c7d2028cbc8f073eb9e50feea6d249b2a98e1c34288fe8661936935
+  docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1_rollback.sql
+Design Pack expiry companion SHA256:
+  c54b765f01347d3e3bb0fc892b4207f94e04295704292e0d1842e36e1fc36d64
+  docs/platform/sql-candidates/admin_design_pack_site_entitlement_expiry_revoke_staging_v1.sql
+Commercial verify harness SHA256:
+  98fc1ffba6ff1f08f467174aedaabfe36736259062cb0cc614e71d2fbbe7b684
+  docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1_staging_verify.sql
+Design Pack verify harness SHA256:
+  54168e8e7af6857cf709d061b637989b919a9f03593e1c8d113fc4c93465b6d5
+  docs/platform/sql-candidates/admin_design_pack_site_entitlement_staging_verify.sql
+
+STAGING ENVIRONMENT
+Project: auedugihkduoaikfusqe
+Applied: corrected forward + Design Pack expiry companion
+Rollback proof: applied rollback → CHK restored to three keys → re-applied forward
+
+STAGING FUNCTIONAL EVIDENCE
+Commercial grant chain (_admin_commercial_registry_propagation_staging_verify):
+  ok=true fail=0 pass=8
+  T01_module_map PASS
+  T02_non_admin_forbidden PASS
+  T03_design_pack_org_failclosed PASS
+  T04_primary_bedrift PASS
+  T05_addon_no_shorten PASS
+  T06_addon_revoke_keeps_primary PASS
+  T07_storage_dispatcher PASS
+  T08_booking_dispatcher PASS
+
+Design Pack isolated (_admin_design_pack_site_staging_verify):
+  ok=true fail=0 pass=6
+  DP01_requires_kompis_web PASS
+  DP02_kompis_web_dep PASS
+  DP03_site_scope_foreign PASS
+  DP04_grant_with_expiry PASS
+  DP05_expiry PASS (expired_count=1)
+  DP06_revoke PASS (history rows retained)
+
+POLICY ALIGNMENT
+Core product keys match lib/product-catalog/admin-grant-policy.ts
+  CORE_ADMIN_COMMERCIAL_ENTITLEMENT_PRODUCT_KEYS
+design_pack remains site-scoped (org path raises design_pack_site_scope_required)
+_design_pack_org_has_active_kompis_web fixed to use tenant_modules.tenant_id
+
+ADD-ON SAFETY
+kompis_bedrift_extra_employee annotates tenant_modules metadata only —
+never overwrites expires_at / licensed / enabled on primary kompis_bedrift.
+Revoke of add-on annotates only — primary stays licensed.
+
+GITHUB COMMIT
+SHA: 3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e
+https://github.com/aipify-project/aipify-platform/commit/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e
+
+OWNER NEXT STEP
+Review YES pack + remote commit SHA/file links above.
+Token for Production (only when ready):
+  YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1
+Until then: Production Core qbcqoixhrvhnuwphefvw remains untouched.
