@@ -515,7 +515,10 @@ export function CertifiedSalesPartnerTrainingClient({
                             {canOpen ? (
                               <button
                                 type="button"
-                                onClick={() => openCourse(course.productKey)}
+                                onClick={() => {
+                                  if (!isAcademyProductTab(course.productKey)) return;
+                                  openCourse(course.productKey);
+                                }}
                                 className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 text-sm font-semibold text-white"
                               >
                                 <Award className="h-4 w-4" aria-hidden />
