@@ -34,8 +34,9 @@ export function draftToUpsertRpcArgs(input: {
         ? percentToBasisPoints(draft.percentRate)
         : null,
     p_earning_trigger: draft.earningTrigger,
-    p_recurring_start_period: draft.recurringStartPeriod,
-    p_recurring_max_periods: draft.recurringMaxPeriods,
+    // Recurring period terms live on ProductCommissionRegisterDraft for A7 / CSP
+    // rate-version Core (V5.1). Merchant product upsert signature does not accept
+    // p_recurring_* until a separate SQL YES extends that RPC — do not send extras.
     p_sales_page_url: draft.salesPageUrl,
     p_short_description: draft.shortDescription,
     p_image_url: draft.imageUrl,
