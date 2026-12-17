@@ -126,10 +126,24 @@ test("draft and archived articles are never used for model input", () => {
       article({ id: "live", audiences: ["platform_admin"] }),
       article({ id: "draft", audiences: ["platform_admin"], workflow_status: "draft" }),
       article({ id: "archived", audiences: ["platform_admin"], workflow_status: "archived" }),
+      article({ id: "approved-only", audiences: ["platform_admin"], workflow_status: "approved" }),
     ],
     { scope },
   );
   assert.deepEqual(items.map((item) => item.id), ["live"]);
+});
+
+test("platform_admin Evolution knowledge never enters public or APP model input", () => {
+  const platformArticle = article({ id: "plat", audiences: ["platform_admin"] });
+  for (const workspace of ["public", "app"] as const) {
+    const scope = buildPlatformKompisScope({
+      workspace,
+      locale: "en",
+      organizationId: workspace === "app" ? "org-a" : undefined,
+    });
+    const items = filterKompisKnowledgeForModelInput([platformArticle], { scope });
+    assert.deepEqual(items, []);
+  }
 });
 
 test("empty audiences rejected for publish and retrieval", () => {

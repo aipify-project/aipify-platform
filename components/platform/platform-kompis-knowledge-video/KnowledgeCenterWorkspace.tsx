@@ -59,8 +59,8 @@ export function KnowledgeCenterWorkspace({
 }: KnowledgeCenterWorkspaceProps) {
   const [tab, setTab] = useState<KnowledgeCenterTabId>("overview");
   const OverviewIcon = AIPIFY_ICONS["nav.dashboard"].component;
-  const FaqIcon = AIPIFY_ICONS["comm.support"].component;
-  const ArticlesIcon = AIPIFY_ICONS["nav.knowledge"].component;
+  const FaqIcon = AIPIFY_ICONS["comm.faq"].component;
+  const ArticlesIcon = AIPIFY_ICONS["nav.documents"].component;
   const MediaIcon = AIPIFY_ICONS["comm.media"].component;
   const EvolutionIcon = AIPIFY_ICONS["sales.analytics"].component;
   const ClassificationIcon = AIPIFY_ICONS["action.filter"].component;

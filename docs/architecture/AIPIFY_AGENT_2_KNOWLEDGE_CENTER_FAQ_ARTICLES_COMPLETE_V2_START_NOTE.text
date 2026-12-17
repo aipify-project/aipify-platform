@@ -1,0 +1,39 @@
+AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2 — START NOTE
+Agent 2 | 2026-12-17
+branch: agent2/kc-faq-articles-complete-v2
+origin/main tip at start: ef51b3842bd5cefe9a529dd75c7deec13cd6943e
+repo: aipify-project/aipify-platform
+
+RECOVERED BASELINE
+  PRs (leads): #949 · #1059 · #1061 (Dec 15–16 KC work)
+  Packs A–D YES: docs/platform/AIPIFY_KC_ABCD_BULK_TRANSLATION_CONSOLIDATED_OWNER_APPROVAL_V2.text
+  Hub route: /platform/knowledge/evolution-center → KnowledgeCenterWorkspace
+  FAQ panel: PlatformKnowledgeFaqAdminPanel
+  Articles panel: PlatformKnowledgeAdminPanel kind=article
+  Evolution lifecycle: KnowledgeEvolutionCenterPanel
+  Retrieval: evaluateKompisKnowledgeEligibility + Core _platform_kompis_filter_knowledge_internal
+  GLC: listKnowledgeActiveLocales (dynamic; bootstrap LOCALES only for provider readiness)
+  CSV: csv-import + csv-export APIs; bulk gated AUTHENTICATED_ACTOR_E2E=MISSING
+  Translation jobs: memory_dev until YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
+  Preserve: APP access repair #1098 (owner QA not claimed) · Website Kompis public chain frozen
+
+PRODUCTION RO (qbcqoixhrvhnuwphefvw)
+  Packs A–D effect present: published≈664 · public_aipify filter=662 · pending_classification=0
+  Platform Kompis gap: platform_admin published=0 → filter item_count=0
+  platform_admin approved ready to publish without drafts: 2
+
+STAGING RO (auedugihkduoaikfusqe)
+  public_aipify filter=0 · platform_admin published=1
+
+MISSING / BLOCKED (not inferred as approved)
+  1. Pack E platform_admin approved publish (Staging then Production) — new YES pack
+  2. AUTHENTICATED_ACTOR_E2E for bulk actions
+  3. Durable translation job Core storage
+  4. Authenticated Platform UI + Kompis ask E2E (session/screenshots)
+  5. Staging isolated fact freshness/archive proof
+  6. Version restore UX vs knowledge_evolution (legacy aipify_knowledge_article_versions only)
+
+SAFE INDEPENDENT DELTA THIS ROUND
+  MessageSquare FAQ / FileText articles icons · Pack E SQL+YES · isolation test · RESULT honesty
+
+END

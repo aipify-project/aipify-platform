@@ -20,7 +20,7 @@ test("all semantic IDs resolve to the declared Lucide export", () => {
     assert.equal(icon.component, lucide[exportName], id);
   }
   assert.deepEqual(Object.fromEntries(groups), {
-    product: 10, nav: 23, sales: 16, comm: 15, system: 12, action: 29, status: 20,
+    product: 18, nav: 23, sales: 16, comm: 16, system: 12, action: 31, status: 20,
   });
 });
 

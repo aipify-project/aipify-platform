@@ -1,0 +1,76 @@
+AIPIFY KC V2 — PACK E + REMAINING YES GATES
+Date: 2026-12-17 | Agent 2
+Status: APPROVAL_READY · NOT APPLIED
+env_production_core = qbcqoixhrvhnuwphefvw
+env_staging_core = auedugihkduoaikfusqe
+GitHub tip commit (this pack stamp): 5861c08167ce422cd48a22d333952e86d7e3965d
+SQL candidate commit: ca8c84381cfe543675587582b80c482c98f3763a
+PR: https://github.com/aipify-project/aipify-platform/pull/1102
+Forward: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_rollback.sql
+Verify: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_verify_readonly.sql
+
+HARD STOPS
+  No blanket publish of platform_admin drafts (1283 drafts remain draft).
+  No customer WK / Kompis Business auto-distribution.
+  No frozen Website Kompis public chain changes.
+  No Pack A–D re-apply (Production RO shows already applied effect).
+  Staging first for Pack E; Production only under separate exact YES.
+
+════════════════════════════════════════════════════════════════════════
+PRODUCTION RO BASELINE (2026-12-17 Agent 2)
+════════════════════════════════════════════════════════════════════════
+  articles_n ≈ 6221 · published_n ≈ 664 · pending_classification = 0
+  published audiences: public_aipify=662 · app_customer=2 · platform_admin=0
+  Core filter public_aipify item_count = 662
+  Core filter platform_admin item_count = 0  ← Platform Kompis gap
+  platform_admin classified+kompis_retrieval: draft=1283 · review=4 · approved=2 · published=0
+  Staging: public_aipify filter=0 · platform_admin published=1 (isolated corpus)
+
+════════════════════════════════════════════════════════════════════════
+PACK E — PLATFORM ADMIN APPROVED PUBLICATION
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_LIVE_PUBLISH_PLATFORM_ADMIN_APPROVED_V1
+confirm_env_first=auedugihkduoaikfusqe
+confirm_env_production_separate=qbcqoixhrvhnuwphefvw
+confirm_approved_only=true
+confirm_no_draft_publish=true
+confirm_no_public_aipify_touch=true
+confirm_no_website_kompis_chain=true
+projected_production_rows=2
+
+forward_SHA256: 3503ae7404462d29e9178868df10f97daf59b79046f39f44b1bbeaedcf03c4c9
+rollback_SHA256: 3115119907b0212e6ce9f68ef00414b14228040e42c0ab38c8ccfa0b6dab8991
+verify_SHA256: 9101b150b2c9b41a7dda98b6c748e56267f1aa28eb5a719fb9cf99d4c3240fa4
+FORWARD: docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1.sql
+ROLLBACK: docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_rollback.sql
+VERIFY: docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_verify_readonly.sql
+
+Post-apply verification (required before EVOLUTION_CENTER_RETRIEVAL_VERIFIED):
+  1. RO verify SQL: platform_admin_filter_item_count > 0
+  2. Staging isolated unique fact → Platform Kompis ask + paraphrase
+  3. Freshness update → re-ask; archive → removal from retrieval
+  4. Negative: draft / public user / wrong audience remain denied
+
+════════════════════════════════════════════════════════════════════════
+STILL OPEN (from consolidated V2 — not Pack E)
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1
+  Until YES: bulk publish/unpublish/archive UI stays disabled.
+
+TOKEN: YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
+  Until YES: translation jobs remain process-local memory_dev.
+
+Paid translation batches: separate scoped YES (Y2).
+
+Staging Packs A–D (public_aipify): Staging filter currently 0 — apply or
+mirror Production publication on Staging only under explicit YES if Staging
+public retrieval E2E is required.
+
+════════════════════════════════════════════════════════════════════════
+RELATED
+════════════════════════════════════════════════════════════════════════
+docs/platform/AIPIFY_KC_ABCD_BULK_TRANSLATION_CONSOLIDATED_OWNER_APPROVAL_V2.text
+docs/architecture/AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_RESULT.text
+
+END
