@@ -11,7 +11,10 @@ Branch: agent7/seller-panel-final-closure-v3
 Baseline merge onto branch: 6cb5d7efbb86f284d2497aabad8e6d51dadb1020 (sync main)
 V6 UI commit: 6dce2f271 (pushed)
 RESULT stamp: 33cf7bbd8
-PR: https://github.com/aipify-project/aipify-platform/pull/1101
+PR: https://github.com/aipify-project/aipify-platform/pull/1101 (MERGED 2026-12-17T22:16:07Z)
+Merge SHA: d5f37137b7e01ad8694a1d3bc9b1eab8a057d3e1
+Production aipify-platform: READY ASLHWKkF7hUqXVd4hCqVYDbBPPcp
+Production aipify-platform-iz5z: READY HZyL4f3XUPnSNZHgoTtAHPAk9UCH
 Repo: aipify-project/aipify-platform
 
 ================================================================================
@@ -99,7 +102,7 @@ CERTIFICATE_ISSUER_VERIFIED   = false
 SELLER_UNLOCK_VERIFIED        = false
 HISTORICAL_DATA_PRESERVED     = true  (no migration; IDs/progress storage keys unchanged)
 GLC_VERIFIED                  = false (keys added to existing partnersPortal locales only)
-CODE_LIVE                     = false (pending merge + both Vercel Production READY)
+CODE_LIVE                     = true  (merge d5f37137b; both Production READY above)
 PRODUCTION_E2E_VERIFIED       = false
 OWNER_QA_PASSED               = false
 OVERALL_COMPLETE              = false
@@ -107,11 +110,10 @@ OVERALL_COMPLETE              = false
 ================================================================================
 5. REMAINING BLOCKERS / NEXT ACTION
 ================================================================================
-1. Commit + push this V6 UI delta; open/merge PR when Vercel green.
-2. Owner visual/functional review on Preview/Production (hub → lesson → practice → exam).
-3. Separate owner YES still required for V4 protected SQL (Staging then Production).
-4. Agent 2: sidebar plan/status incorrectness — out of Academy UI scope.
-5. Publisher A/B E2E + exam Core lock cross-tab proof before OVERALL_COMPLETE.
+1. Owner visual/functional review on Production (hub → lesson → practice → exam).
+2. Separate owner YES still required for V4 protected SQL (Staging then Production).
+3. Agent 2: sidebar plan/status incorrectness — out of Academy UI scope.
+4. Publisher A/B E2E + exam Core lock cross-tab proof before OVERALL_COMPLETE.
 
-Exact next action: ship V6 code PR → wait both Production READY → owner QA.
+Exact next action: owner QA on Production merge SHA d5f37137b.
 END
