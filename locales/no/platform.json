@@ -8654,7 +8654,7 @@
     },
     "commissionRates": {
       "title": "Provisjonspriser",
-      "subtitle": "Les de lagrede faste provisjonssatsene. Prosentprovisjon er ikke aktiv."
+      "subtitle": "Les lagrede provisjonssatser — fast beløp eller prosent — fra Core. Null er forskjellig fra ikke konfigurert."
     },
     "attribution": {
       "title": "Salgslenker",
@@ -8942,7 +8942,7 @@
       "colApplied": "Søkt",
       "colAction": "Handling",
       "colProduct": "Produkt",
-      "colCommission": "Fast provisjon",
+      "colCommission": "Provisjon",
       "colPeriod": "Periode",
       "colTotal": "Totalt",
       "colLines": "Salgslinjer",
@@ -9088,11 +9088,12 @@
       "productActionActivate": "Aktiver",
       "productActionArchive": "Arkiver",
       "productActionDelete": "Slett",
-      "productActionMoveUnavailable": "Sortering er ikke tilgjengelig for denne listen ennå.",
-      "productActionDestructiveUnavailable": "Arkivering eller sletting krever et ubrukt utkast og serverstøtte.",
+      "productActionMoveUnavailable": "Katalogrekkefølge er utilgjengelig til Core-produktsortering er klar for denne listen.",
+      "productActionDestructiveUnavailable": "Arkivering eller sletting krever Core-livssykluskvalifisering. Økonomi- og lisenshistorikk bevares.",
       "productActionChannelUnavailable": "Kanaloppdatering er ikke tilgjengelig akkurat nå.",
       "productActionCommissionOnce": "Engangsprovisjon",
-      "productActionCommissionNotConfigured": "Ikke konfigurert"
+      "productActionCommissionNotConfigured": "Ikke konfigurert",
+      "percentUnavailable": "Prosentprovisjon er tilgjengelig når den er aktivert. Lagre bare etter at Core bekrefter lagring."
     },
     "drawer": {
       "title": "Søknadsdetaljer",

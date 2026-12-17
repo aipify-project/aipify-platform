@@ -125,22 +125,25 @@ export function PremiumProductCatalogCard({
   const cta = resolveAppCheckoutCta({ product, variant, interval });
 
   const selectedIsPaid = variant ? variantHasPaidCustomerPrice(variant) : false;
+  // Ordinary APP customers must never see seller commission — SALE mode only.
   const commissionText =
-    mode === "sale" && resolveSaleCommission
-      ? resolveSaleCommission({ variant, interval })
-      : !selectedIsPaid
-        ? labels.commissionNone || labels.commissionPending
-        : product.commission.kind === "fixed"
-          ? labels.commissionFixed
-              .replace("{amount}", String(product.commission.amount))
-              .replace("{currency}", product.commission.currency)
-          : product.commission.kind === "percent" &&
-              typeof product.commission.ratePct === "number"
-            ? (labels.commissionPercent ?? labels.commissionPercentBlocked)
-                .replace("{rate}", String(product.commission.ratePct))
-            : product.commission.kind === "percent"
-              ? labels.commissionPercentBlocked
-              : labels.commissionPending;
+    mode !== "sale"
+      ? null
+      : resolveSaleCommission
+        ? resolveSaleCommission({ variant, interval })
+        : !selectedIsPaid
+          ? labels.commissionNone || labels.commissionPending
+          : product.commission.kind === "fixed"
+            ? labels.commissionFixed
+                .replace("{amount}", String(product.commission.amount))
+                .replace("{currency}", product.commission.currency)
+            : product.commission.kind === "percent" &&
+                typeof product.commission.ratePct === "number"
+              ? (labels.commissionPercent ?? labels.commissionPercentBlocked)
+                  .replace("{rate}", String(product.commission.ratePct))
+              : product.commission.kind === "percent"
+                ? labels.commissionPercentBlocked
+                : labels.commissionPending;
 
   const image = heroSrc ?? product.heroImagePath ?? product.logoSrc;
   const showHero = Boolean(image) && !heroFailed;

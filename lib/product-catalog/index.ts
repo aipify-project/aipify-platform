@@ -28,6 +28,13 @@ export {
   qualifyPercentCommission,
 } from "./commission-rules";
 export {
+  PRODUCT_LIFECYCLE_CORE_RPCS,
+  PRODUCT_LIFECYCLE_SQL_CANDIDATE,
+  productLifecycleArchiveReady,
+  productLifecycleDeleteReady,
+  productLifecycleReorderReady,
+} from "./product-lifecycle-core";
+export {
   isVariantIntervalPurchasable,
   resolveAppCheckoutCta,
 } from "./checkout-readiness";

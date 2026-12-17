@@ -113,6 +113,7 @@ export function UnifiedProductRegisterTable({
   onEditProduct,
   actionLabels,
   canToggleSaleChannel = true,
+  canReorder = false,
   canArchive = false,
   onProductAction,
 }: {
@@ -126,7 +127,9 @@ export function UnifiedProductRegisterTable({
   /** Shared ellipsis menu labels — when set, replaces the single Edit button. */
   actionLabels?: ProductAdminActionLabels;
   canToggleSaleChannel?: boolean;
-  /** Archive via Core channel flags (master_active + publish_sale). */
+  /** True when Core reorder RPC is available (Staging applied / Production after YES). */
+  canReorder?: boolean;
+  /** True when Core lifecycle archive RPC is available. */
   canArchive?: boolean;
   onProductAction?: (
     productKey: string,
@@ -213,7 +216,9 @@ export function UnifiedProductRegisterTable({
                     ? labels.salePublished
                     : product.sale.status === "not_configured"
                       ? labels.saleNotConfigured
-                      : labels.saleDraft;
+                      : product.sale.status === "draft"
+                        ? labels.saleDraft
+                        : labels.saleNotConfigured;
                 const appLabel =
                   product.app.source === "registry_fallback" || product.app.status === "blocked_needs_sql"
                     ? labels.appRegistryFallback
@@ -228,7 +233,11 @@ export function UnifiedProductRegisterTable({
                       : "waiting";
                 const variantCommissionParts: string[] = [];
                 for (const variant of product.variants) {
-                  for (const priceRow of [variant.monthlyPrice, variant.yearlyPrice]) {
+                  for (const priceRow of [
+                    variant.monthlyPrice,
+                    variant.yearlyPrice,
+                    variant.oneTimePrice,
+                  ]) {
                     const rule = priceRow?.commission;
                     if (!rule || !rule.active) continue;
                     if (rule.model === "fixed" && rule.amountMajor != null) {
@@ -283,6 +292,14 @@ export function UnifiedProductRegisterTable({
                         locale,
                       )
                     : null;
+                const oneTime =
+                  product.customerPrice.fromOneTime != null
+                    ? formatMoney(
+                        product.customerPrice.fromOneTime,
+                        product.customerPrice.currency,
+                        locale,
+                      )
+                    : null;
                 const price =
                   monthly && yearly
                     ? `${monthly} / ${yearly}`
@@ -290,7 +307,9 @@ export function UnifiedProductRegisterTable({
                       ? labels.pricePlanned.replace("{price}", monthly)
                       : yearly
                         ? yearly
-                        : labels.priceUnavailable;
+                        : oneTime
+                          ? oneTime
+                          : labels.priceUnavailable;
                 const typeLabel =
                   product.productType === "primary"
                     ? product.storeCategoryId || product.category
@@ -393,9 +412,11 @@ export function UnifiedProductRegisterTable({
                           items={buildProductAdminActionItems(actionLabels, {
                             productKey: product.productKey,
                             salePublished: product.sale.visibleInStore,
-                            canReorder: false,
+                            canReorder: canReorder && listFromCore,
                             canToggleSaleChannel,
-                            canArchive,
+                            canArchive: canArchive && listFromCore,
+                            deleteEligible:
+                              product.sale.status === "draft" && !product.sale.visibleInStore,
                             hrefs: platformProductAdminHrefs(product.productKey),
                           })}
                           onAction={(action) => onProductAction?.(product.productKey, action)}

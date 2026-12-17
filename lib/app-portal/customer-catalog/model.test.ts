@@ -185,6 +185,8 @@ const plansSrc = readFileSync(
   "utf8",
 );
 assert.match(plansSrc, /purchaseClosed/);
+assert.match(plansSrc, /labels\.orderNowMonth/);
+assert.match(plansSrc, /labels\.orderNowYear/);
 assert.match(plansSrc, /labels\.orderNow/);
 assert.match(plansSrc, /billingInterval/);
 assert.match(plansSrc, /storePlanGridClass|storePlanColsStyle|compactTable/);

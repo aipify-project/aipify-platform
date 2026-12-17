@@ -39,7 +39,8 @@ export function countProductCenterChannels(
   for (const product of products) {
     if (product.app.visibleInStore) appPublished += 1;
     if (product.sale.visibleInStore) salePublished += 1;
-    if (product.sale.status === "draft" || product.sale.status === "not_configured") draft += 1;
+    // Draft ≠ unpublished seller channel. Only explicit draft rows count.
+    if (product.sale.status === "draft") draft += 1;
   }
   return {
     total: products.length,

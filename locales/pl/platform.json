@@ -8925,7 +8925,7 @@
     },
     "commissionRates": {
       "title": "Stawki prowizji",
-      "subtitle": "Odczytaj zapisane stałe stawki prowizji. Prowizja procentowa nie jest aktywna."
+      "subtitle": "Odczytaj zapisane stawki prowizji — kwota stała lub procent — z Core. Zero różni się od braku konfiguracji."
     },
     "attribution": {
       "title": "Linki sprzedażowe",
@@ -9213,7 +9213,7 @@
       "colApplied": "Zgłoszono",
       "colAction": "Akcja",
       "colProduct": "Produkt",
-      "colCommission": "Stała prowizja",
+      "colCommission": "Prowizja",
       "colPeriod": "Okres",
       "colTotal": "Razem",
       "colLines": "Pozycje sprzedaży",
@@ -9359,11 +9359,12 @@
       "productActionActivate": "Aktywuj",
       "productActionArchive": "Archiwizuj",
       "productActionDelete": "Usuń",
-      "productActionMoveUnavailable": "Sortowanie nie jest jeszcze dostępne dla tej listy.",
-      "productActionDestructiveUnavailable": "Archiwizacja lub usunięcie wymaga nieużywanego szkicu i wsparcia serwera.",
+      "productActionMoveUnavailable": "Kolejność katalogu niedostępna, dopóki ranking produktów Core nie będzie gotowy dla tej listy.",
+      "productActionDestructiveUnavailable": "Archiwizacja lub usunięcie wymaga uprawnień cyklu życia Core. Historia finansowa i licencyjna jest zachowana.",
       "productActionChannelUnavailable": "Aktualizacja kanału jest teraz niedostępna.",
       "productActionCommissionOnce": "Prowizja jednorazowa",
-      "productActionCommissionNotConfigured": "Nie skonfigurowano"
+      "productActionCommissionNotConfigured": "Nie skonfigurowano",
+      "percentUnavailable": "Prowizja procentowa jest dostępna po aktywacji. Zapisuj tylko po potwierdzeniu przez Core."
     },
     "drawer": {
       "title": "Szczegóły wniosku",

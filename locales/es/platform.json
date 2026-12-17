@@ -1532,7 +1532,7 @@
     },
     "commissionRates": {
       "title": "Commission rates",
-      "subtitle": "Lea las tasas fijas de comisión guardadas. La comisión porcentual no está activa."
+      "subtitle": "Consulta las tasas de comisión almacenadas — importe fijo o porcentaje — desde Core. Cero es distinto de no configurado."
     },
     "attribution": {
       "title": "Enlaces de venta",
@@ -1824,7 +1824,7 @@
       "colApplied": "Solicitado",
       "colAction": "Acción",
       "colProduct": "Producto",
-      "colCommission": "Comisión fija",
+      "colCommission": "Comisión",
       "colPeriod": "Periodo",
       "colTotal": "Total",
       "colLines": "Líneas de venta",
@@ -1952,11 +1952,12 @@
       "productActionActivate": "Activar",
       "productActionArchive": "Archivar",
       "productActionDelete": "Eliminar",
-      "productActionMoveUnavailable": "El orden del catálogo aún no está disponible para esta lista.",
-      "productActionDestructiveUnavailable": "Archivar o eliminar requiere un borrador no usado y soporte del servidor.",
+      "productActionMoveUnavailable": "El orden del catálogo no está disponible hasta que la clasificación Core esté lista para esta lista.",
+      "productActionDestructiveUnavailable": "Archivar o eliminar requiere elegibilidad de ciclo de vida Core. Se conserva el historial financiero y de licencias.",
       "productActionChannelUnavailable": "La actualización del canal no está disponible ahora.",
       "productActionCommissionOnce": "Comisión única",
-      "productActionCommissionNotConfigured": "No configurado"
+      "productActionCommissionNotConfigured": "No configurado",
+      "percentUnavailable": "La comisión porcentual está disponible cuando está activada. Guarde solo tras confirmación de Core."
     },
     "drawer": {
       "title": "Detalles de la solicitud",
