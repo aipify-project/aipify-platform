@@ -83,6 +83,8 @@ export default function LicenseSidebarPanel({ labels }: LicenseSidebarPanelProps
       statusActive: labels.statusActive,
       statusGrace: labels.statusGrace,
       statusPaused: labels.statusPaused,
+      statusUnknown: labels.statusUnknown,
+      notConfigured: labels.notConfigured,
     }),
     [labels],
   );

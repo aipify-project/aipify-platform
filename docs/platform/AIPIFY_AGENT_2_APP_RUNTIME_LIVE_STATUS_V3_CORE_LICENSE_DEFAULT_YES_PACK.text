@@ -1,0 +1,53 @@
+AIPIFY — AGENT 2 V3 — OPTIONAL CORE LICENSE DEFAULT YES PACK
+Date: 17.12.2026
+Status: PENDING OWNER YES — do not apply until exact token
+Scope: Production Core only after Staging verification if requested
+Related RESULT: docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_PERFORMANCE_AND_LIVE_STATUS_V3_RESULT.text
+
+NOTE: Ordinary APP code already remaps phantom Business/Pauset in the sidebar.
+This pack is optional Core durability so get_app_organization_context no longer
+returns license_status=paused when no subscription row exists.
+
+================================================================================
+CURRENT STATE
+================================================================================
+resolve_license_service_status(p_customer_id):
+  no subscriptions row → returns 'paused'
+get_app_organization_context:
+  plan_name coalesce default 'business' → display "Business"
+Seller / unsubscribed workspaces therefore show Business / Pauset incorrectly.
+
+================================================================================
+INTENDED STATE
+================================================================================
+resolve_license_service_status:
+  no subscriptions row → 'not_configured'
+Real paused/cancelled/past_due-after-grace subscriptions still → 'paused'
+APP sidebar already treats not_configured / phantom Business+paused as Not configured.
+
+================================================================================
+EXACT OPERATION
+================================================================================
+Apply candidate (function replace only; zero row writes):
+  docs/platform/candidates/20261217_resolve_license_service_status_not_configured_v3.sql
+  SHA256: a4d4add4640959e49cc1439a4ea8289e55e582b223f33d1fcc7d4bf2e799418f
+
+Rollback:
+  docs/platform/candidates/20261217_resolve_license_service_status_not_configured_v3_rollback.sql
+  SHA256: 1335acb0f979630d5cce37cd036c555a8b3377cbf5f6d03a7269ba74aeac7bfa
+
+Impact:
+  Callers that treat any non-active as paused may need to accept not_configured
+  (APP sidebar already maps unknown/not configured). No Stripe/auth/MFA changes.
+
+GitHub commit SHA: 1650e69d03569aaeb213d98aab93a57b5ae19869
+Direct links (branch agent2/app-runtime-perf-live-status-v3):
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/candidates/20261217_resolve_license_service_status_not_configured_v3.sql
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/candidates/20261217_resolve_license_service_status_not_configured_v3_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_LIVE_STATUS_V3_CORE_LICENSE_DEFAULT_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1650e69d03569aaeb213d98aab93a57b5ae19869/docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_PERFORMANCE_AND_LIVE_STATUS_V3_RESULT.text
+
+Required YES token (exact):
+  YES_PRODUCTION_CORE_LICENSE_DEFAULT_NOT_CONFIGURED_V3
+
+END OF YES PACK.

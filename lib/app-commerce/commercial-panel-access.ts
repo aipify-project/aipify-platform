@@ -81,6 +81,9 @@ type CommercialLane = {
   pendingInvitationCount: number | null;
 };
 
+/** Bound commercial license SoR so CSP seller routes cannot hang for minutes. */
+const COMMERCIAL_LANE_TIMEOUT_MS = 8_000;
+
 async function resolveCommercialLane(
   supabase: Awaited<ReturnType<typeof createClient>>,
 ): Promise<CommercialLane> {
@@ -98,47 +101,70 @@ async function resolveCommercialLane(
     pendingInvitationCount: null,
   };
 
-  try {
-    const tenant = await resolveCommerceOrganizationId(supabase);
-    if (!tenant?.organizationId) {
-      return { ...empty, entitlementState: "UNLICENSED", reason: "tenant_required" };
-    }
+  const run = async (): Promise<CommercialLane> => {
+    try {
+      const tenant = await resolveCommerceOrganizationId(supabase);
+      if (!tenant?.organizationId) {
+        return { ...empty, entitlementState: "UNLICENSED", reason: "tenant_required" };
+      }
 
-    const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
-    if (!commercial.ready) {
+      const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
+      if (!commercial.ready) {
+        const entitlementState = classifyCommercialEntitlementState({
+          ready: false,
+          mayOperate: false,
+          reason: commercial.reason,
+        });
+        return {
+          ...empty,
+          organizationId: tenant.organizationId,
+          entitlementState,
+          reason: commercial.reason,
+        };
+      }
+
       const entitlementState = classifyCommercialEntitlementState({
-        ready: false,
-        mayOperate: false,
-        reason: commercial.reason,
+        ready: true,
+        mayOperate: commercial.mayOperate,
+        licenseStatus: commercial.snapshot.status,
       });
+
       return {
-        ...empty,
         organizationId: tenant.organizationId,
         entitlementState,
-        reason: commercial.reason,
+        mayOperate: commercial.mayOperate,
+        ready: true,
+        reason: commercial.mayOperate ? null : commercial.snapshot.status,
+        maxActiveSellers: commercial.snapshot.maxActiveSellers,
+        licenseLevelKey: commercial.snapshot.licenseLevelKey,
+        programId: commercial.snapshot.program.programId,
+        licenseStatus: commercial.snapshot.status,
+        // Authoritative seat consumers from get_sales_partner_program_license_snapshot (Y10A).
+        activeSellerCount: commercial.snapshot.activeSellerCount,
+        pendingInvitationCount: null,
+      };
+    } catch {
+      return {
+        ...empty,
+        entitlementState: "TEMPORARILY_UNAVAILABLE",
+        reason: "panel_access_error",
       };
     }
+  };
 
-    const entitlementState = classifyCommercialEntitlementState({
-      ready: true,
-      mayOperate: commercial.mayOperate,
-      licenseStatus: commercial.snapshot.status,
-    });
-
-    return {
-      organizationId: tenant.organizationId,
-      entitlementState,
-      mayOperate: commercial.mayOperate,
-      ready: true,
-      reason: commercial.mayOperate ? null : commercial.snapshot.status,
-      maxActiveSellers: commercial.snapshot.maxActiveSellers,
-      licenseLevelKey: commercial.snapshot.licenseLevelKey,
-      programId: commercial.snapshot.program.programId,
-      licenseStatus: commercial.snapshot.status,
-      // Authoritative seat consumers from get_sales_partner_program_license_snapshot (Y10A).
-      activeSellerCount: commercial.snapshot.activeSellerCount,
-      pendingInvitationCount: null,
-    };
+  try {
+    return await Promise.race([
+      run(),
+      new Promise<CommercialLane>((resolve) => {
+        setTimeout(() => {
+          resolve({
+            ...empty,
+            entitlementState: "TEMPORARILY_UNAVAILABLE",
+            reason: "commercial_lane_timeout",
+          });
+        }, COMMERCIAL_LANE_TIMEOUT_MS);
+      }),
+    ]);
   } catch {
     return {
       ...empty,
