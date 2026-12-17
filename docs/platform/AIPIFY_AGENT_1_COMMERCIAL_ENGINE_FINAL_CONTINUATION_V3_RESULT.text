@@ -92,5 +92,11 @@ PROTECTED OPS AWAITING OWNER YES
 See: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ENGINE_FINAL_CONTINUATION_V3_YES_PACK.text
 
 GITHUB COMMIT
-SHA: 903debd2050e85182a0f18bf63c6debb37cd4aa3
-https://github.com/aipify-project/aipify-platform/commit/903debd2050e85182a0f18bf63c6debb37cd4aa3
+Feature: 903debd2050e85182a0f18bf63c6debb37cd4aa3
+Tip:     98b2a9e3c7995bbf2d0f4e6bf8d5d8cf6fbc69d4
+https://github.com/aipify-project/aipify-platform/commit/98b2a9e3c7995bbf2d0f4e6bf8d5d8cf6fbc69d4
+
+VERCEL PREVIEWS (tip 98b2a9e3c)
+- aipify-platform: SUCCESS
+- aipify-platform-iz5z: SUCCESS
+(Do not re-troubleshoot; both green.)
