@@ -1,40 +1,51 @@
-AIPIFY — AGENT 1 COMPANY SELLER COMMISSION TERMS V1 — RESULT
+AIPIFY — COMPANY SELLER COMMISSION TERMS V1 — AGENT 1 RESULT
+FINAL SQL CORRECTION (shared Agent 1 + Agent 2 contract)
 Date: 2026-12-17
-Branch: agent1/product-commission-sales-settlement-complete-v1
 
-SCOPE (Agent 1)
-- Canonical terms persistence + versioning contract
-- Recruitment publication + application gates
-- Acceptance evidence shape
-- Financial separation from product commission engine
-- Single settings surface: /app/sales-partner/settings?tab=commission
-- Legacy /app/sales-partner/sales?tab=rules → same surface
-
-ORDINARY CODE SHIPPED
+ORDINARY CODE
 - lib/sales-partner-commercial-product/seller-commission-terms.ts
 - lib/sales-partner-commercial-product/seller-commission-terms-sanitize.ts
 - lib/sales-partner-commercial-product/seller-commission-terms.test.ts
-- app/api/app/sales-partner/commission-terms/route.ts
-- components/.../SalesPartnerCommissionTermsPanel.tsx (mount for Agent 7 rich editor)
-- Public apply route requires explicit consent + version/hash/locale
-- Settings hub tab renamed to Commission Terms / Provisjonsvilkår (i18n en/no/sv/da/pl/uk)
-- General numeric CommissionRulesPanel removed from settings + products nested editor
-- Product-level commission panel retained under Sales → Products
+- app/api/app/sales-partner/commission-terms/route.ts (passes raw HTML; Core hashes)
+- app/api/public/sales-partner/recruitment/apply/route.ts (no client content hash)
+- Settings tab Commission Terms / Provisjonsvilkår; sales?tab=rules aliases
+- Contract tests: ok
 
-PROTECTED SQL (NOT APPLIED — OWNER YES REQUIRED)
-1) docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-2) docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+PROTECTED SQL (NOT APPLIED)
+1) sales_partner_seller_commission_terms_v1.sql
+   SHA256 a199b3977d4783e2f3291e5fe71ea5b8ec8acce91c0430c0c40071e358ec9325
+2) sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+   SHA256 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+3) Rollback: sales_partner_seller_commission_terms_v1_rollback.sql
+   SHA256 efcc09eb05b60c9cb29412cad146dc99ff9018d7919b1b8cf6fd2eba4bff6481
+4) Staging verify: sales_partner_seller_commission_terms_staging_verify_v1.sql
+   SHA256 82f8fef990e05ae2ae9e20fd51f6fdfc02cbf26649e28f4de376388b91537dca
 
-Writer gate: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED (compile-time false)
+CONSOLIDATED YES PACK
+docs/platform/AIPIFY_AGENT_1_2_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK.text
 
-AGENT COORDINATION
-- Agent 7: rich-text editor, document reader/preview, recruitment presentation, seller reopen UX
-- Agent 2: Global Language Center wiring, tenant isolation, Kompis draft assist
-- Agent 1: Core contract + gates + acceptance evidence (this pack)
+FINAL CORRECTION COVERAGE
+1. Server-side sanitize + authoritative hash (RPC cannot bypass)
+2. Independent per-locale draft/published translations
+3. GLC via platform_language_definitions (dynamic)
+4. Seller current / accepted / history / reacceptance RPCs
+5. Atomic current-version lock on application submit
+6. Recruitment publish preserves branding + locale_versions
+7. Financial separation preserved
+
+AGENT 2 OPEN
+- Staging live auth isolation cases listed in YES pack / verify harness
+- Kompis draft assist wiring on Agent 7 surface
+
+AGENT 7 OPEN
+- Rich text editor / reader / consent UX / seller reopen (consumes same RPCs)
 
 FLAGS
 PRODUCTION_SQL_APPLIED = FALSE
-OVERALL_COMPLETE = FALSE (await Agent 7/2 surfaces + SQL YES + Vercel green)
+OVERALL_COMPLETE = FALSE
+
+GITHUB COMMIT
+(pending push — stamped after commit)
 
 PRESERVED
 - Product/variant/interval commission amounts

@@ -26,8 +26,16 @@ export const SELLER_COMMISSION_TERMS_CORE_RPCS = {
   saveDraft: "save_sales_partner_seller_commission_terms_draft",
   publish: "publish_sales_partner_seller_commission_terms",
   getPublishedPublic: "get_public_sales_partner_seller_commission_terms",
+  getSellerAccess: "get_seller_sales_partner_commission_terms",
+  reaccept: "reaccept_seller_sales_partner_commission_terms",
   sqlCandidate:
     "docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql",
+  recruitmentGateSqlCandidate:
+    "docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql",
+  rollbackSqlCandidate:
+    "docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql",
+  stagingVerifySqlCandidate:
+    "docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql",
 } as const;
 
 const WRITES_COMPILE = false;
@@ -44,11 +52,17 @@ export type SellerCommissionTermsPublicationStatus =
 
 export type SellerCommissionTermsDraftInput = {
   title: string;
-  /** Source locale for this draft body (Global Language Center codes). */
+  /** Locale for this draft body (Global Language Center codes). */
   locale: string;
-  /** Raw rich-text HTML from the editor — sanitized before Core write. */
+  /**
+   * Raw rich-text HTML from the editor.
+   * APP may pre-sanitize for UX, but Core re-sanitizes and computes the
+   * authoritative content hash — never trust client hash/sanitized HTML alone.
+   */
   bodyHtml: string;
   idempotencyKey: string;
+  /** Optional: draft a translation of an already-published version number. */
+  targetVersionNumber?: number | null;
 };
 
 export type SellerCommissionTermsVersionSnapshot = {

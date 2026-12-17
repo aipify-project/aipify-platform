@@ -24,7 +24,6 @@ export async function POST(request: Request) {
       acceptedTermsVersionId?: unknown;
       acceptedTermsVersionNumber?: unknown;
       acceptedTermsLocale?: unknown;
-      acceptedTermsContentHash?: unknown;
     } | null;
 
     const slug = normalizeRecruitmentSlug(
@@ -53,10 +52,6 @@ export async function POST(request: Request) {
       typeof body?.acceptedTermsLocale === "string"
         ? body.acceptedTermsLocale.trim().toLowerCase()
         : "";
-    const acceptedTermsContentHash =
-      typeof body?.acceptedTermsContentHash === "string"
-        ? body.acceptedTermsContentHash.trim().toLowerCase()
-        : "";
 
     if (!slug) {
       return NextResponse.json({ ok: false, error: "invalid_slug" }, { status: 400 });
@@ -73,11 +68,11 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+    // Content hash is Core-authoritative — never trust client hash for persistence.
     if (
       !acceptedTermsVersionId ||
       acceptedTermsVersionNumber == null ||
-      !acceptedTermsLocale ||
-      !/^[a-f0-9]{64}$/.test(acceptedTermsContentHash)
+      !acceptedTermsLocale
     ) {
       return NextResponse.json(
         { ok: false, persisted: false, error: "stale_or_invalid_version" },
@@ -107,7 +102,6 @@ export async function POST(request: Request) {
         p_accepted_terms_version_id: acceptedTermsVersionId,
         p_accepted_terms_version_number: acceptedTermsVersionNumber,
         p_accepted_terms_locale: acceptedTermsLocale,
-        p_accepted_terms_content_hash: acceptedTermsContentHash,
       },
     );
 

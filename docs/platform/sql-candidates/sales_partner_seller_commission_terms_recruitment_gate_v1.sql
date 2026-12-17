@@ -1,17 +1,21 @@
 -- =============================================================================
 -- SELLER COMMISSION TERMS — RECRUITMENT + APPLICATION GATE (PROTECTED SQL)
+-- FINAL CORRECTION — shared Agent 1 + Agent 2 Core contract
 -- =============================================================================
 -- Depends on: sales_partner_seller_commission_terms_v1.sql
 -- NOT APPLIED without separate owner YES.
 --
--- Extends public apply to require explicit acceptance of the published terms
--- version. Does not suspend existing sellers or alter commission history.
+-- Atomic current-version enforcement on application submit (rejects stale /
+-- concurrent publish). Preserves existing recruitment landing publish fields
+-- (branding, locale_versions, notifications behavior) while adding terms gate.
+-- Does not suspend existing sellers or alter commission history.
 -- =============================================================================
 
 begin;
 
--- Replace submit signature to include acceptance evidence.
+-- Replace prior 6-arg and interim 11-arg signatures.
 drop function if exists public.submit_public_sales_partner_seller_application(text, text, text, text, text, text);
+drop function if exists public.submit_public_sales_partner_seller_application(text, text, text, text, text, text, boolean, uuid, integer, text, text);
 
 create or replace function public.submit_public_sales_partner_seller_application(
   p_slug text,
@@ -23,8 +27,7 @@ create or replace function public.submit_public_sales_partner_seller_application
   p_terms_accepted boolean default false,
   p_accepted_terms_version_id uuid default null,
   p_accepted_terms_version_number integer default null,
-  p_accepted_terms_locale text default null,
-  p_accepted_terms_content_hash text default null
+  p_accepted_terms_locale text default null
 )
 returns jsonb
 language plpgsql
@@ -40,10 +43,11 @@ declare
   v_landing public.sales_partner_recruitment_landings%rowtype;
   v_existing public.sales_partner_seller_applications%rowtype;
   v_row public.sales_partner_seller_applications%rowtype;
+  v_doc public.sales_partner_seller_commission_terms_documents%rowtype;
   v_terms public.sales_partner_seller_commission_terms_versions%rowtype;
   v_locale text;
-  v_hash text;
 begin
+  -- Anti-spam: filled honeypot looks like success without persisting.
   if nullif(trim(coalesce(p_honeypot, '')), '') is not null then
     return jsonb_build_object('ok', true, 'persisted', false, 'reason', 'ignored');
   end if;
@@ -78,26 +82,56 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'not_found', 'persisted', false);
   end if;
 
-  -- Mandatory published terms + explicit consent.
+  -- Mandatory explicit consent (never preselected).
   if p_terms_accepted is not true then
     return jsonb_build_object('ok', false, 'reason', 'consent_required', 'persisted', false);
   end if;
 
-  v_terms := public._sp_seller_commission_terms_published(
-    v_landing.owner_tenant_id,
-    v_landing.program_id
-  );
-  if v_terms.id is null then
+  -- Atomic current-version lock: concurrent publish cannot race acceptance.
+  select * into v_doc
+  from public.sales_partner_seller_commission_terms_documents d
+  where d.organization_id = v_landing.owner_tenant_id
+    and d.program_id = v_landing.program_id
+    and d.document_key = 'seller_commission_terms'
+  for update;
+
+  if not found
+     or v_doc.status <> 'published'
+     or v_doc.current_published_version_number is null then
     return jsonb_build_object('ok', false, 'reason', 'terms_missing', 'persisted', false);
   end if;
 
   v_locale := lower(trim(coalesce(p_accepted_terms_locale, '')));
-  v_hash := lower(trim(coalesce(p_accepted_terms_content_hash, '')));
+  if v_locale = '' then
+    return jsonb_build_object('ok', false, 'reason', 'locale_required', 'persisted', false);
+  end if;
 
+  select * into v_terms
+  from public.sales_partner_seller_commission_terms_versions v
+  where v.document_id = v_doc.id
+    and v.version_number = v_doc.current_published_version_number
+    and v.locale = v_locale
+    and v.status = 'published'
+  for share;
+
+  if not found then
+    -- Fall back to source / any published locale of the locked current version.
+    v_terms := public._sp_seller_commission_terms_published(
+      v_landing.owner_tenant_id,
+      v_landing.program_id,
+      v_locale
+    );
+  end if;
+
+  if v_terms.id is null
+     or v_terms.version_number is distinct from v_doc.current_published_version_number then
+    return jsonb_build_object('ok', false, 'reason', 'terms_missing', 'persisted', false);
+  end if;
+
+  -- Client may only claim version id + number + locale; hash is Core-authoritative.
   if p_accepted_terms_version_id is distinct from v_terms.id
      or p_accepted_terms_version_number is distinct from v_terms.version_number
-     or v_locale is distinct from v_terms.locale
-     or v_hash is distinct from v_terms.content_hash then
+     or v_locale is distinct from v_terms.locale then
     return jsonb_build_object('ok', false, 'reason', 'stale_or_invalid_version', 'persisted', false);
   end if;
 
@@ -193,20 +227,23 @@ begin
     'application_id', v_row.id,
     'status', v_row.status,
     'accepted_terms_version_id', v_terms.id,
-    'accepted_terms_version_number', v_terms.version_number
+    'accepted_terms_version_number', v_terms.version_number,
+    'accepted_terms_content_hash', v_terms.content_hash,
+    'accepted_terms_locale', v_terms.locale
   );
 end;
 $function$;
 
 revoke all on function public.submit_public_sales_partner_seller_application(
-  text, text, text, text, text, text, boolean, uuid, integer, text, text
+  text, text, text, text, text, text, boolean, uuid, integer, text
 ) from public, anon, authenticated;
 
 grant execute on function public.submit_public_sales_partner_seller_application(
-  text, text, text, text, text, text, boolean, uuid, integer, text, text
+  text, text, text, text, text, text, boolean, uuid, integer, text
 ) to anon, authenticated;
 
 -- Gate recruitment publish on published company seller terms.
+-- Preserves existing branding / locale_versions / snapshot shape; adds terms refs.
 create or replace function public.publish_sales_partner_recruitment_landing(
   p_program_key text,
   p_confirmation boolean,
@@ -241,7 +278,7 @@ begin
   perform public._sp_branding_assert_write_actor(v_org);
   v_program := public._sp_merchant_resolve_tenant_commercial_program(v_org);
 
-  v_terms := public._sp_seller_commission_terms_published(v_org, v_program);
+  v_terms := public._sp_seller_commission_terms_published(v_org, v_program, null);
   if v_terms.id is null then
     return jsonb_build_object('ok', false, 'reason', 'terms_missing', 'persisted', false);
   end if;
@@ -278,7 +315,9 @@ begin
       'published_by', auth.uid(),
       'published_at', now(),
       'seller_terms_version_id', v_terms.id,
-      'seller_terms_version_number', v_terms.version_number
+      'seller_terms_version_number', v_terms.version_number,
+      'seller_terms_locale', v_terms.locale,
+      'seller_terms_content_hash', v_terms.content_hash
     ),
     published_at = now(),
     updated_at = now()
@@ -295,7 +334,8 @@ begin
       'status', v_row.status,
       'public_path', '/join/' || v_row.slug,
       'published_at', v_row.published_at,
-      'seller_terms_version_id', v_terms.id
+      'seller_terms_version_id', v_terms.id,
+      'seller_terms_version_number', v_terms.version_number
     )
   );
 end;

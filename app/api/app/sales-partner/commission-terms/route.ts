@@ -178,10 +178,15 @@ export async function PATCH(request: Request) {
         typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()
           ? body.idempotencyKey.trim()
           : crypto.randomUUID();
+      const locale =
+        typeof body.locale === "string" && body.locale.trim()
+          ? body.locale.trim().toLowerCase()
+          : null;
       const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.publish, {
         p_idempotency_key: idempotencyKey,
         p_confirmation: body.confirmation === true,
         p_program_key: "tenant_commercial",
+        p_locale: locale,
       });
       if (error) {
         return NextResponse.json(
@@ -217,13 +222,20 @@ export async function PATCH(request: Request) {
       );
     }
 
+    // Pass raw HTML — Core re-sanitizes and computes authoritative content_hash.
+    const targetVersionNumber =
+      typeof body.targetVersionNumber === "number" &&
+      Number.isInteger(body.targetVersionNumber) &&
+      body.targetVersionNumber >= 1
+        ? body.targetVersionNumber
+        : null;
     const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.saveDraft, {
       p_title: validated.value.title,
       p_locale: validated.value.locale,
-      p_body_html_sanitized: validated.value.bodyHtmlSanitized,
-      p_content_hash: validated.value.contentHash,
+      p_body_html: typeof body.bodyHtml === "string" ? body.bodyHtml : validated.value.bodyHtmlSanitized,
       p_idempotency_key: validated.value.idempotencyKey,
       p_program_key: "tenant_commercial",
+      p_target_version_number: targetVersionNumber,
     });
     if (error) {
       return NextResponse.json(
@@ -237,6 +249,8 @@ export async function PATCH(request: Request) {
       reason?: string;
       version_id?: string;
       version_number?: number;
+      content_hash?: string;
+      locale?: string;
     };
     return NextResponse.json(
       {
@@ -245,7 +259,8 @@ export async function PATCH(request: Request) {
         reason: payload.reason ?? null,
         versionId: payload.version_id ?? null,
         versionNumber: payload.version_number ?? null,
-        contentHash: validated.value.contentHash,
+        locale: payload.locale ?? validated.value.locale,
+        contentHash: payload.content_hash ?? null,
         writesActivated: true,
       },
       { headers: NO_STORE },
