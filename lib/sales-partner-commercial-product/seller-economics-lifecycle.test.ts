@@ -65,13 +65,22 @@ const refund = qualifyFixedCommission({
 });
 assert.equal(refund.action, "reclassify");
 
-// Own program percent remains blocked without separate Core approval.
-assert.equal(qualifyPercentCommission().action, "no_commission");
+// Own program percent shares Aipify qualification timeline (owner-activated).
 assert.equal(
-  qualifyPercentCommission().action === "no_commission"
-    ? qualifyPercentCommission().reason
-    : null,
-  "percent_core_blocked",
+  qualifyPercentCommission({
+    interval: "one_time",
+    event: "first_confirmed_payment",
+    paymentCaptured: true,
+  }).action,
+  "accrue",
+);
+assert.equal(
+  qualifyPercentCommission({
+    interval: "month",
+    event: "renewal",
+    paymentCaptured: true,
+  }).action,
+  "no_commission",
 );
 
 // --- Merchant program (tenant Sales Partner) — net-paid basis ---

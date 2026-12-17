@@ -55,11 +55,19 @@ export function checkVariantPriceCommissionParity(variant: ProductVariantDefinit
         currency_invalid: "commission_currency_mismatch",
         amount_missing: "commission_not_configured",
         amount_invalid: "commission_amount_invalid",
+        rate_missing: "commission_not_configured",
+        rate_invalid: "commission_amount_invalid",
       };
       issues.push(map[snap.reason] ?? "commission_not_configured");
-    } else if (priceMinor && priceMinor.ok && snap.amountMinor > priceMinor.value) {
+    } else if (
+      snap.model === "fixed" &&
+      priceMinor &&
+      priceMinor.ok &&
+      snap.amountMinor > priceMinor.value
+    ) {
       issues.push("commission_exceeds_price");
     }
+    // Percent of net is always ≤ price basis when rate ≤ 100%; no exceeds_price check.
     rows.push({ interval, issues });
   }
   return rows;
@@ -153,7 +161,7 @@ export function buildCommercialOverview(input: CommercialOverviewInput = {}): Co
       checkoutLiveEnabled: COMMERCIAL_BILLING_SALES_MASTER.switches.liveCheckoutSessionCreationEnabled,
       realPaymentsEnabled: COMMERCIAL_BILLING_SALES_MASTER.switches.realPaymentsEnabled,
       payoutActivationEnabled: COMMISSION_SETTLEMENT_POLICY.payoutActivation,
-      percentCommissionActivatable: percentCommissionIsActivatable() as false,
+      percentCommissionActivatable: percentCommissionIsActivatable(),
       settlementManualOnly: COMMISSION_SETTLEMENT_POLICY.manualOnly,
       foundationSqlStagingApplied: metric(input.stagingFoundationApplied),
       foundationSqlProductionApplied: metric(input.productionFoundationApplied),

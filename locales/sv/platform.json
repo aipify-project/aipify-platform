@@ -9348,7 +9348,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Inga"
+      "productCenterChannelsNone": "Inga",
+      "productCenterActionCommission": "Provision",
+      "productCenterActionStats": "Försäljningsstatistik",
+      "productCenterActionPreview": "Förhandsgranska",
+      "productCenterActionMoveUp": "Flytta upp",
+      "productCenterActionMoveDown": "Flytta ner",
+      "productCenterActionPause": "Pausa",
+      "productCenterActionActivate": "Aktivera",
+      "productCenterActionArchive": "Arkivera",
+      "productCenterActionDelete": "Ta bort",
+      "productCenterOrderingUnavailable": "Produktordning finns inte i Core ännu.",
+      "productCenterDeleteBlocked": "Endast oanvända utkast kan raderas. Arkivera i stället.",
+      "productCenterCommissionOnce": "Engångsprovision",
+      "productCenterCommissionNotConfigured": "Inte konfigurerad"
     },
     "drawer": {
       "title": "Ansökningsdetaljer",

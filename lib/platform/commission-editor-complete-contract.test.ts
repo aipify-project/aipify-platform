@@ -36,7 +36,7 @@ test("privileged variants API validates then persists; never false success", () 
   assert.doesNotMatch(api, /settlement_activated:\s*true/);
 });
 
-test("qualification contract: monthly 2nd period; annual/one-time first; no renewals; percent settlement blocked", () => {
+test("qualification contract: monthly 2nd period; annual/one-time first; no renewals; percent shares timeline", () => {
   assert.equal(
     qualifyFixedCommission({
       interval: "month",
@@ -77,15 +77,22 @@ test("qualification contract: monthly 2nd period; annual/one-time first; no rene
     }).action,
     "no_commission",
   );
-  assert.equal(qualifyPercentCommission().action, "no_commission");
+  assert.equal(
+    qualifyPercentCommission({
+      interval: "year",
+      event: "first_confirmed_payment",
+      paymentCaptured: true,
+    }).action,
+    "accrue",
+  );
   assert.equal(VARIANT_COMMISSION_PERCENT_BASIS, "net_ex_vat_after_discount");
 });
 
 test("APP strips commission; SALE keeps configured commission; #525 overlay preserved", () => {
-  const software = read("app/app/software/page.tsx");
+  const softwareLoader = read("lib/product-catalog/load-app-software-catalog.ts");
   const partner = read("lib/product-catalog/partner-storefront-view-model.ts");
-  assert.match(software, /applyAuthoritativeCorePricing/);
-  assert.match(software, /stripCommission: true/);
+  assert.match(softwareLoader, /applyAuthoritativeCorePricing/);
+  assert.match(softwareLoader, /stripCommission: true/);
   assert.match(partner, /applyAuthoritativeCorePricing/);
   assert.match(partner, /stripCommission: false/);
 

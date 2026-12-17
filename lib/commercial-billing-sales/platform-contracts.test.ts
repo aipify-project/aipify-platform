@@ -48,13 +48,13 @@ test("H: overview with no inputs reports everything unavailable — no fictional
   assert.equal(o.mutationsAvailable, false);
 });
 
-test("H: overview readiness flags are fixed — live, payments, payout, percent all off; settlement manual", () => {
+test("H: overview readiness flags — live/payments/payout off; percent activated; settlement manual", () => {
   const r = buildCommercialOverview().readiness;
   assert.equal(r.stripeLiveEnabled, false);
   assert.equal(r.checkoutLiveEnabled, false);
   assert.equal(r.realPaymentsEnabled, false);
   assert.equal(r.payoutActivationEnabled, false);
-  assert.equal(r.percentCommissionActivatable, false);
+  assert.equal(r.percentCommissionActivatable, true);
   assert.equal(r.settlementManualOnly, true);
   assert.equal(r.snapshotReadSqlStatus, "STAGING_APPLIED_PRODUCTION_NOT_APPLIED");
   assert.equal(r.productCenterAndCommissionEditorPreserved, true);
@@ -89,7 +89,7 @@ test("H: price ↔ commission parity per variant/interval — null vs 0 vs perce
   });
   assert.deepEqual(checkVariantPriceCommissionParity(bad), [
     { interval: "month", issues: ["commission_not_configured"] },
-    { interval: "year", issues: ["commission_percent_blocked"] },
+    { interval: "year", issues: [] },
     { interval: "one_time", issues: ["commission_exceeds_price"] },
   ]);
   const cur = variant({ monthlyPrice: price("month", 599, { commission: fixedRule(10, { currency: "SEK" }) }), yearlyPrice: null });
@@ -101,7 +101,7 @@ test("H: price ↔ commission parity per variant/interval — null vs 0 vs perce
   assert.equal(o.priceCommissionParity.available, true);
   if (o.priceCommissionParity.available) {
     assert.equal(o.priceCommissionParity.value.variantsChecked, 2);
-    assert.equal(o.priceCommissionParity.value.issueCount, 3);
+    assert.equal(o.priceCommissionParity.value.issueCount, 2);
   }
 });
 
@@ -116,7 +116,7 @@ test("master switches are all off and live adapters are disabled", () => {
   assert.equal(COMMERCIAL_BILLING_SALES_MASTER.commission.legacyRatesAutoIntroduced, false);
   assert.equal(COMMERCIAL_BILLING_SALES_MASTER.freeAipifyPartner.purchaseRequired, false);
   assert.equal(COMMERCIAL_PAYMENT_GRACE_DAYS, 5);
-  assert.equal(percentCommissionIsActivatable(), false);
+  assert.equal(percentCommissionIsActivatable(), true);
   assert.equal(isLiveStripeMappingEnabled(), false);
   assert.ok(LIVE_PRICE_ADAPTER_DISABLED);
   assert.ok(LIVE_CHECKOUT_ADAPTER_DISABLED);

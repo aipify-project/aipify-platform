@@ -67,8 +67,12 @@ kompis_bedrift_extra_employee annotates tenant_modules metadata only —
 never overwrites expires_at / licensed / enabled on primary kompis_bedrift.
 Revoke of add-on annotates only — primary stays licensed.
 
+GITHUB COMMIT
+SHA: 3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e
+https://github.com/aipify-project/aipify-platform/commit/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e
+
 OWNER NEXT STEP
-Review YES pack + remote commit SHA/file links.
+Review YES pack + remote commit SHA/file links above.
 Token for Production (only when ready):
   YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1
 Until then: Production Core qbcqoixhrvhnuwphefvw remains untouched.

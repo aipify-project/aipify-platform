@@ -9345,7 +9345,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "None"
+      "productCenterChannelsNone": "None",
+      "productCenterActionCommission": "Commission",
+      "productCenterActionStats": "Sales statistics",
+      "productCenterActionPreview": "Preview",
+      "productCenterActionMoveUp": "Move up",
+      "productCenterActionMoveDown": "Move down",
+      "productCenterActionPause": "Pause",
+      "productCenterActionActivate": "Activate",
+      "productCenterActionArchive": "Archive",
+      "productCenterActionDelete": "Delete",
+      "productCenterOrderingUnavailable": "Product ranking is not available in Core yet.",
+      "productCenterDeleteBlocked": "Only unused drafts can be deleted. Archive instead.",
+      "productCenterCommissionOnce": "One-time commission",
+      "productCenterCommissionNotConfigured": "Not configured"
     },
     "drawer": {
       "title": "Application details",

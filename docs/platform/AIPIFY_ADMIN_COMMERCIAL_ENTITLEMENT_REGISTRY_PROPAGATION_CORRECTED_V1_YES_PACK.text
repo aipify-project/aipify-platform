@@ -43,5 +43,16 @@ CONSTRAINTS
 - Zero revenue / Stripe / checkout mutation
 - Design Pack remains site-scoped (org dispatcher fail-closed)
 
+GITHUB COMMIT (already pushed)
+SHA: 3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e
+https://github.com/aipify-project/aipify-platform/commit/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e/docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e/docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e/docs/platform/sql-candidates/admin_design_pack_site_entitlement_expiry_revoke_staging_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e/docs/platform/AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/3c7d0d1c9edada9fbfb3a4ef6bf44959656ed86e/docs/platform/AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1_YES_PACK.text
+
 SUGGESTED OWNER TOKEN (Production only after remote commit links verified)
 YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V1

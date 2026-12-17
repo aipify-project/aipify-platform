@@ -9077,7 +9077,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Ingen"
+      "productCenterChannelsNone": "Ingen",
+      "productCenterActionCommission": "Provisjon",
+      "productCenterActionStats": "Salgsstatistikk",
+      "productCenterActionPreview": "Forhåndsvis",
+      "productCenterActionMoveUp": "Flytt opp",
+      "productCenterActionMoveDown": "Flytt ned",
+      "productCenterActionPause": "Pause",
+      "productCenterActionActivate": "Aktiver",
+      "productCenterActionArchive": "Arkiver",
+      "productCenterActionDelete": "Slett",
+      "productCenterOrderingUnavailable": "Produktrangering er ikke tilgjengelig i Core ennå.",
+      "productCenterDeleteBlocked": "Bare ubrukte utkast kan slettes. Arkiver i stedet.",
+      "productCenterCommissionOnce": "Engangsprovisjon",
+      "productCenterCommissionNotConfigured": "Ikke konfigurert"
     },
     "drawer": {
       "title": "Søknadsdetaljer",

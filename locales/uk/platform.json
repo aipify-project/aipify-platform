@@ -9348,7 +9348,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Немає"
+      "productCenterChannelsNone": "Немає",
+      "productCenterActionCommission": "Комісія",
+      "productCenterActionStats": "Статистика продажів",
+      "productCenterActionPreview": "Перегляд",
+      "productCenterActionMoveUp": "Перемістити вгору",
+      "productCenterActionMoveDown": "Перемістити вниз",
+      "productCenterActionPause": "Призупинити",
+      "productCenterActionActivate": "Активувати",
+      "productCenterActionArchive": "Архівувати",
+      "productCenterActionDelete": "Видалити",
+      "productCenterOrderingUnavailable": "Порядок продуктів ще недоступний у Core.",
+      "productCenterDeleteBlocked": "Можна видаляти лише невикористані чернетки. Натомість архівуйте.",
+      "productCenterCommissionOnce": "Одноразова комісія",
+      "productCenterCommissionNotConfigured": "Не налаштовано"
     },
     "drawer": {
       "title": "Деталі заявки",

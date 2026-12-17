@@ -9348,7 +9348,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Brak"
+      "productCenterChannelsNone": "Brak",
+      "productCenterActionCommission": "Prowizja",
+      "productCenterActionStats": "Statystyki sprzedaży",
+      "productCenterActionPreview": "Podgląd",
+      "productCenterActionMoveUp": "Przenieś w górę",
+      "productCenterActionMoveDown": "Przenieś w dół",
+      "productCenterActionPause": "Wstrzymaj",
+      "productCenterActionActivate": "Aktywuj",
+      "productCenterActionArchive": "Archiwizuj",
+      "productCenterActionDelete": "Usuń",
+      "productCenterOrderingUnavailable": "Kolejność produktów nie jest jeszcze dostępna w Core.",
+      "productCenterDeleteBlocked": "Można usuwać tylko nieużywane szkice. Zamiast tego archiwizuj.",
+      "productCenterCommissionOnce": "Prowizja jednorazowa",
+      "productCenterCommissionNotConfigured": "Nie skonfigurowano"
     },
     "drawer": {
       "title": "Szczegóły wniosku",

@@ -8829,7 +8829,20 @@
       "productCenterChannelsBoth": "APP · SALE PARTNER",
       "productCenterChannelsAppOnly": "APP",
       "productCenterChannelsSaleOnly": "SALE PARTNER",
-      "productCenterChannelsNone": "Ingen"
+      "productCenterChannelsNone": "Ingen",
+      "productCenterActionCommission": "Provision",
+      "productCenterActionStats": "Salgsstatistik",
+      "productCenterActionPreview": "Forhåndsvis",
+      "productCenterActionMoveUp": "Flyt op",
+      "productCenterActionMoveDown": "Flyt ned",
+      "productCenterActionPause": "Pause",
+      "productCenterActionActivate": "Aktiver",
+      "productCenterActionArchive": "Arkiver",
+      "productCenterActionDelete": "Slet",
+      "productCenterOrderingUnavailable": "Produktrangering er ikke tilgængelig i Core endnu.",
+      "productCenterDeleteBlocked": "Kun ubrugte kladder kan slettes. Arkiver i stedet.",
+      "productCenterCommissionOnce": "Engangsprovision",
+      "productCenterCommissionNotConfigured": "Ikke konfigureret"
     },
     "drawer": {
       "title": "Ansøgningsdetaljer",

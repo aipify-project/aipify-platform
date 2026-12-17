@@ -8,6 +8,12 @@ import {
   type ProductCenterCounts,
 } from "@/lib/platform/product-center-views";
 import { formatPlatformDateTimeClock } from "@/lib/platform-presentation-quality/date-time";
+import {
+  buildDefaultProductRegisterActions,
+  ProductRegisterActionsMenu,
+  type ProductRegisterActionId,
+  type ProductRegisterActionsMenuLabels,
+} from "@/components/platform/sellers/ProductRegisterActionsMenu";
 
 export type UnifiedProductRegisterLabels = {
   colImage: string;
@@ -46,6 +52,10 @@ export type UnifiedProductRegisterLabels = {
   countSale?: string;
   countDraft?: string;
   listPendingNote?: string;
+  /** Ellipsis menu copy — when set with onProductAction, replaces the single Edit link. */
+  actionsMenu?: ProductRegisterActionsMenuLabels;
+  commissionOnceSummary?: string;
+  commissionNotConfigured?: string;
 };
 
 function formatMoney(amount: number, currency: string, locale: string): string {
@@ -100,6 +110,7 @@ export function UnifiedProductRegisterTable({
   listFromCore = true,
   onNewProduct,
   onEditProduct,
+  onProductAction,
 }: {
   products: UnifiedCatalogProduct[];
   labels: UnifiedProductRegisterLabels;
@@ -108,6 +119,7 @@ export function UnifiedProductRegisterTable({
   listFromCore?: boolean;
   onNewProduct?: () => void;
   onEditProduct?: (productKey: string) => void;
+  onProductAction?: (action: ProductRegisterActionId, productKey: string) => void;
 }) {
   const [query, setQuery] = useState("");
   const counts = useMemo(() => countProductCenterChannels(products), [products]);
@@ -177,8 +189,8 @@ export function UnifiedProductRegisterTable({
                 <th className="px-3 py-3">{labels.colCustomerPrice}</th>
                 <th className="px-3 py-3">{labels.colCommission}</th>
                 {labels.colUpdated ? <th className="px-3 py-3">{labels.colUpdated}</th> : null}
-                {onEditProduct && labels.colActions ? (
-                  <th className="px-3 py-3">{labels.colActions}</th>
+                {(onProductAction && labels.actionsMenu) || (onEditProduct && labels.colActions) ? (
+                  <th className="px-3 py-3 text-right">{labels.colActions ?? labels.actionsMenu?.openMenu}</th>
                 ) : null}
               </tr>
             </thead>
@@ -217,14 +229,31 @@ export function UnifiedProductRegisterTable({
                   }
                 }
                 const uniqueCommission = [...new Set(variantCommissionParts)];
-                const commission =
+                const onceSuffix = labels.commissionOnceSummary
+                  ? ` · ${labels.commissionOnceSummary}`
+                  : "";
+                const commissionBase =
                   uniqueCommission.length > 0
                     ? uniqueCommission.join(" · ")
                     : product.commission.kind === "fixed"
                       ? formatMoney(product.commission.amount, product.commission.currency, locale)
-                      : product.commission.kind === "percent"
-                        ? labels.percentBlocked
-                        : labels.commissionUnknown;
+                      : product.commission.kind === "percent" &&
+                          "ratePct" in product.commission &&
+                          typeof (product.commission as { ratePct?: number }).ratePct === "number"
+                        ? `${(product.commission as { ratePct: number }).ratePct} %`
+                        : product.commission.kind === "percent"
+                          ? labels.percentBlocked
+                          : labels.commissionNotConfigured ?? labels.commissionUnknown;
+                const commissionConfigured =
+                  uniqueCommission.length > 0 ||
+                  product.commission.kind === "fixed" ||
+                  (product.commission.kind === "percent" &&
+                    "ratePct" in product.commission &&
+                    typeof (product.commission as { ratePct?: number }).ratePct === "number");
+                const commission =
+                  commissionConfigured && commissionBase !== labels.percentBlocked
+                    ? `${commissionBase}${onceSuffix}`
+                    : commissionBase;
                 const monthly =
                   product.customerPrice.fromMonthly != null
                     ? formatMoney(
@@ -344,7 +373,24 @@ export function UnifiedProductRegisterTable({
                           : "—"}
                       </td>
                     ) : null}
-                    {onEditProduct && labels.editProduct ? (
+                    {onProductAction && labels.actionsMenu ? (
+                      <td className="px-3 py-3 text-right">
+                        <ProductRegisterActionsMenu
+                          productKey={product.productKey}
+                          labels={labels.actionsMenu}
+                          items={buildDefaultProductRegisterActions({
+                            labels: labels.actionsMenu,
+                            salePublished: product.sale.visibleInStore,
+                            masterActive: product.app.visibleInStore || product.sale.visibleInStore,
+                            canHardDelete: false,
+                            canReorder: false,
+                            isFirstInGroup: false,
+                            isLastInGroup: false,
+                          })}
+                          onAction={onProductAction}
+                        />
+                      </td>
+                    ) : onEditProduct && labels.editProduct ? (
                       <td className="px-3 py-3">
                         <button
                           type="button"

@@ -88,7 +88,14 @@ assert.equal(
   }).action,
   "no_commission",
 );
-assert.equal(qualifyPercentCommission().reason, "percent_core_blocked");
+assert.equal(
+  qualifyPercentCommission({
+    interval: "one_time",
+    event: "first_confirmed_payment",
+    paymentCaptured: true,
+  }).action,
+  "accrue",
+);
 
 const sql = readFileSync(
   join(process.cwd(), "docs/platform/sql-candidates/csp_product_variants_billing_v1.sql"),
