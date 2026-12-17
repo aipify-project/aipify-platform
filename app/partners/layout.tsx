@@ -48,6 +48,10 @@ export default async function PartnersPortalLayout({
   if (access.kind === "unauthorized") {
     redirect("/login?portal=partner&next=/partners");
   }
+  if (access.kind === "unavailable") {
+    // Never present transport failure as missing partner — APP sales-partner shows retry copy.
+    redirect("/app/sales-partner");
+  }
   if (access.kind === "denied") {
     return <AipifySystemNotice status="csp_partner_required" />;
   }

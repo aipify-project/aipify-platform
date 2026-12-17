@@ -1,7 +1,6 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { AppGlobalLoadingShell } from "@/components/app/AppGlobalLoadingShell";
 import { usePortalAuthGuard } from "@/lib/auth/use-portal-auth-guard";
 
 type CustomerPortalGuardProps = {
@@ -9,8 +8,14 @@ type CustomerPortalGuardProps = {
   children: ReactNode;
 };
 
+/**
+ * Client session guard for Customer APP.
+ * Server layout already authenticated the request — never blank the SSR shell with a
+ * full-page loader while `/api/auth/session` probes (cold tab / after login).
+ * Redirect only when the probe proves unauthenticated.
+ */
 export default function CustomerPortalGuard({
-  loadingLabel,
+  loadingLabel: _loadingLabel,
   children,
 }: CustomerPortalGuardProps) {
   const { checking, authenticated } = usePortalAuthGuard({
@@ -18,11 +23,8 @@ export default function CustomerPortalGuard({
     nextPath: "/app/command-center",
   });
 
-  if (checking) {
-    return <AppGlobalLoadingShell message={loadingLabel} />;
-  }
-
-  if (!authenticated) {
+  // Confirmed unauthenticated → redirect in progress (hook). Avoid empty flash of loader.
+  if (!checking && !authenticated) {
     return null;
   }
 

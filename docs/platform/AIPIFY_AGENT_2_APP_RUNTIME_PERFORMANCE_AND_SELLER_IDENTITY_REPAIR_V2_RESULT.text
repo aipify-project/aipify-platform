@@ -1,0 +1,122 @@
+AIPIFY — AGENT 2 — APP RUNTIME PERFORMANCE AND SELLER IDENTITY REPAIR V2 — RESULT
+Date: 17.12.2026 | Owner: Svein / Aipify Group AS
+Branch: agent2/app-runtime-perf-seller-identity-repair-v2
+Baseline tip (pre-merge): 58b76502c (APP perf V1 stamp #1088) · prior code #1087 1eaab4e42
+Account under test: OWNER_AIPIFY_SELLER (email redacted)
+
+================================================================================
+1) ROOT CAUSE RANKING (measured + verified)
+================================================================================
+
+A. Client auth/MFA gates blanked SSR shell (PERF — high perceived impact)
+   - CustomerPortalGuard / TwoFactorSessionGate replaced SSR with full-page loaders
+     while /api/auth/session and 2FA status probed → #1087 server gains invisible.
+   - Fix: seed portal/2FA marks from sessionStorage; LoginForm marks before navigate;
+     never blank SSR on checking; redirect only when unauthenticated is confirmed.
+   - Verified in code; owner UI QA still required for perceived speed.
+
+B. Seller “application missing” intermittency (IDENTITY — high)
+   Production RO (qbcqoixhrvhnuwphefvw) for OWNER_AIPIFY_SELLER:
+   - auth found, email confirmed, MFA factors = 0
+   - csp_partner_profiles: status=active (canonical Aipify CSP)
+   - growth_partner_app_profiles: partner_status=certified, certification=passed
+   - organization_users: growth_partner active
+   - company_users: ordinary customer owner (“My Company”) — dual identity
+   - sales_partner_program_memberships / seller_applications: none (CSP path, not TCM)
+   - sales_partner_program_licenses on linked orgs: none
+   - list_seller_authorized_companies RPC: NOT present on Production (A1 owns)
+   Data is already correctly active — no protected membership write required.
+
+   Resolver bugs that made an active seller look “not applied”:
+   1) callCspRpc / catalog transport failures mapped to aipifyLifecycle=not_applied
+      → recruitment / “apply” UI (false missing application).
+   2) resolvePartnersPortalServerAccess catch → denied (same false denial).
+   3) sales-partner layout prefer=sales_partner_commercial + thin-host redirects
+      hid CSP shell when dual/commercial short-circuit dropped CSP from sources.
+   Fixes: temporarily_unavailable lifecycle; portal unavailable kind; parallel CSP
+   with commercial; layout prefer=auto (CSP wins when present); dual-aware redirect
+   helper shouldUseTenantCommercialOwnerSurface.
+
+C. Remaining perf contributors (partially open)
+   - Authenticated cold/warm owner-machine timings: BLOCKED for agent (no owner
+     session / secrets). Unauthenticated Production samples only (below).
+   - Menu capability still fans out has_organization_permission per key (small set).
+   - Seller products still bound by Core variant concurrency (V1 mapPool=4) + media.
+   - list_seller_authorized_companies missing → empty merchant company tabs (A1).
+
+Data authority map (APP reads):
+  Surface              Authority                         Chain
+  identity/session     Supabase Auth cookies             layout → request-auth-user
+  org context          get_app_organization_context      request-organization-context
+  CSP seller           csp_partner_profiles +            csp_get_partner_overview /
+                       csp_get_partner_overview          service-role status lookup
+  commercial owner     sales_partner_program_licenses    get_sales_partner_program_
+                                                         license_snapshot (service)
+  nav entitlements     has_organization_permission +     load-bundle (request-cached)
+                       tenant modules / business packs
+  No SUPER/Platform hop on ordinary APP seller reads.
+
+================================================================================
+2) TIMING TABLE (same conditions where available)
+================================================================================
+
+Environment: Production https://app.aipify.ai · agent curl · unauthenticated
+Route          Samples (total s)     TTFB (s)        Notes
+/login         0.51 / 0.52 / 0.30    0.38 / 0.37 / 0.28   HTML 200
+/app           0.11 / 0.11 / 0.11    0.11 / 0.11 / 0.11   307 → login
+
+Authenticated owner cold/warm (APP, Dashboard, seller products, nav):
+  AUTHENTICATED_RUNTIME_MEASURED = PARTIAL (agent unauth only; owner QA required)
+  Before/after usable-ms delta on owner machine: PENDING owner QA
+  V1 #1087 baseline remains valid for server RPC dedupe; V2 targets perceived shell.
+
+================================================================================
+3) ACCOUNT BEFORE / AFTER (OWNER_AIPIFY_SELLER)
+================================================================================
+
+Before (Core RO):
+  CSP active · GP certified/passed · dual customer membership · no TCM license
+  APP intermittency from resolver/transport → recruitment / denied / blank shell
+  MFA optional (0 factors) — login repair #1081/#1084 preserved
+
+After (code — pending LIVE + owner QA):
+  Transport/session failures → temporarily_unavailable (retry), never not_applied
+  Dual identity: CSP seller shell preferred on /app/sales-partner when CSP present
+  Commercial owner surfaces still available via prefer=sales_partner_commercial
+  No Core data rewrite; no false cert/terms; history/token untouched
+  A1 follow-up: list_seller_authorized_companies Production activation (merchant tabs)
+
+Protected mutation pack: NOT REQUIRED for identity (data already correct).
+
+================================================================================
+4) SHIP / TESTS / FLAGS
+================================================================================
+
+Changed (ordinary code):
+  Client gates: CustomerPortalGuard, TwoFactorSessionGate, LoginForm, portal hooks
+  Access: commercial-panel-access, partners server-access, csp-thin-host,
+          is-tenant-commercial-access, sales-partner layout + CSP thin pages
+  Catalog/lifecycle: seller-aipify-catalog-load, seller-aipify-lifecycle, products panel
+  Kompis ask-access + partners layout unavailable handling
+
+Tests run: commercial-panel-access · commercial-entitlement-state · seller-company-nav
+  (partner-access pre-existing /app vs /app/ assert noise — unrelated)
+
+FLAGS (honest):
+  CODE_LIVE                              PENDING (merge/Vercel)
+  AUTHENTICATED_RUNTIME_MEASURED         PARTIAL
+  PERFORMANCE_IMPROVEMENT_VERIFIED       PENDING (owner perceived QA)
+  OWNER_AIPIFY_SELLER_STATE_VERIFIED     TRUE (Core RO — active CSP)
+  SELLER_ACCESS_STABLE                   PENDING (code fix LIVE + owner nav QA)
+  OWNER_UI_QA                            PENDING
+  OVERALL_COMPLETE                       FALSE
+
+Owner practical QA (one pass):
+  1) Email OTP login → usable /app without full-page loader flash
+  2) /app/sales-partner/products shows Aipify seller catalog (not recruitment)
+  3) Refresh / back-forward / org switch / logout-login — no “missing application”
+  4) Subjective shell speed vs prior LIVE tip
+
+Commission freeze / A7 UX: unchanged. A1 list_seller_authorized_companies: separate.
+
+END OF RESULT.

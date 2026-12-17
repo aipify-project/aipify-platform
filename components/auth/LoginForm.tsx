@@ -167,6 +167,12 @@ async function signInViaServerRoute(
 }
 
 async function completePostLogin(destination: string) {
+  const { markPortalSessionActive, markTwoFactorPassed } = await import(
+    "@/lib/auth/portal-session-bridge"
+  );
+  // Mark before navigation so APP shell does not flash a full-page loader on first paint.
+  markPortalSessionActive();
+
   const statusRes = await fetch("/api/auth/2fa/status", { credentials: "same-origin" });
   if (statusRes.ok) {
     const status = (await statusRes.json()) as TwoFactorStatus;
@@ -175,6 +181,10 @@ async function completePostLogin(destination: string) {
       window.location.assign(gatePath);
       return;
     }
+    markTwoFactorPassed();
+  } else {
+    // Fail open to destination only for status transport errors — gate still re-checks.
+    markTwoFactorPassed();
   }
   window.location.assign(destination);
 }

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 /** Customers / prospects — CSP thin-host; commercial owners use sellers admin. */
 export default async function SalesPartnerCustomersPage() {
@@ -12,7 +12,7 @@ export default async function SalesPartnerCustomersPage() {
     return null;
   }
 
-  if (isTenantCommercialAccess(access)) {
+  if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/sellers?tab=applications");
   }
 

@@ -7,20 +7,22 @@ const src = readFileSync(
   "utf8",
 );
 
-const body = src.slice(src.indexOf("export const resolveCommercialPanelAccess"));
-const commercialIdx = body.indexOf("await readTenantCommercialLicenseForOwner");
-const portalIdx = body.indexOf("await resolvePartnersPortalServerAccess");
-assert.ok(commercialIdx > 0, "must read commercial license");
-assert.ok(portalIdx > 0, "must keep CSP/growth fallback");
+const cached = src.slice(src.indexOf("resolveCommercialPanelAccessCached"));
+const commercialCallIdx = cached.indexOf("resolveCommercialLane(supabase)");
+const portalCallIdx = cached.indexOf("resolvePartnersPortalServerAccess()");
+assert.ok(commercialCallIdx > 0, "must read commercial license lane");
+assert.ok(portalCallIdx > 0, "must keep CSP/growth fallback");
 assert.ok(
-  commercialIdx < portalIdx,
-  "commercial license SoR must be evaluated before partners portal gate",
+  commercialCallIdx < portalCallIdx,
+  "commercial license SoR must be started before partners portal gate",
 );
+assert.match(src, /authorizedSources/);
+assert.match(src, /partners_portal_temporarily_unavailable/);
 assert.match(src, /commercial_license_not_operational/);
 assert.match(src, /activeSellerCount/);
 assert.match(src, /readTenantCommercialMembershipSummary/);
-assert.match(src, /Paid license present but not operational/);
-assert.match(src, /Paid APP owners must never be trapped/);
+assert.match(src, /durable Aipify seller identity/);
+assert.match(src, /TEMPORARILY_UNAVAILABLE/);
 
 const layout = readFileSync(
   join(process.cwd(), "app/app/sales-partner/layout.tsx"),

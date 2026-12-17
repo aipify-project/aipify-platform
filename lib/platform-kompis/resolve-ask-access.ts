@@ -16,7 +16,11 @@ export type PlatformKompisAskAccess =
       userRole: UserRole;
       isPlatformOperator: boolean;
     }
-  | { ok: false; status: 401 | 403; error: "unauthorized" | "forbidden" | "workspace_mismatch" };
+  | {
+      ok: false;
+      status: 401 | 403 | 503;
+      error: "unauthorized" | "forbidden" | "workspace_mismatch" | "temporarily_unavailable";
+    };
 
 /**
  * Server-derived workspace access. Client workspace hint is advisory only —
@@ -80,6 +84,9 @@ export async function resolvePlatformKompisAskAccess(input: {
     const access = await resolvePartnersPortalServerAccess();
     if (access.kind === "unauthorized") {
       return { ok: false, status: 401, error: "unauthorized" };
+    }
+    if (access.kind === "unavailable") {
+      return { ok: false, status: 503, error: "temporarily_unavailable" };
     }
     if (access.kind === "denied") {
       return { ok: false, status: 403, error: "forbidden" };

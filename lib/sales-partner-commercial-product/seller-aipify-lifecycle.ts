@@ -12,7 +12,9 @@ export type SellerAipifyLifecycleState =
   | "application_pending"
   | "approved_not_certified"
   | "fully_eligible"
-  | "suspended_or_revoked";
+  | "suspended_or_revoked"
+  /** Core/session transport failure — never present as missing application. */
+  | "temporarily_unavailable";
 
 const PENDING_STATUSES = new Set([
   "registered",
@@ -62,6 +64,12 @@ export function sellerAipifyShowsPending(
   state: SellerAipifyLifecycleState,
 ): boolean {
   return state === "application_pending";
+}
+
+export function sellerAipifyShowsTemporaryUnavailable(
+  state: SellerAipifyLifecycleState,
+): boolean {
+  return state === "temporarily_unavailable";
 }
 
 export function sellerAipifyCanShowCommission(
