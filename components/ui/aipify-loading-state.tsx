@@ -52,37 +52,49 @@ export function AipifyLoadingState({
   const hasVisibleMessage = Boolean(message?.trim());
   const a11yMessage = accessibilityLabel?.trim() || resolvedMessage;
 
+  const inline = size === "xs";
   const containerClasses = [
-    "w-full bg-transparent",
-    fullPage ? "min-h-[calc(100vh-10rem)]" : "min-h-[240px]",
-    centered ? "flex flex-col items-center justify-center text-center" : "",
-    "py-12",
+    "bg-transparent",
+    inline ? "inline-flex items-center justify-center" : "w-full",
+    fullPage
+      ? "min-h-[calc(100vh-10rem)]"
+      : inline
+        ? "min-h-0"
+        : "min-h-[240px]",
+    !inline && centered ? "flex flex-col items-center justify-center text-center" : "",
+    inline ? "py-0" : "py-12",
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
+  const ringPad = inline ? 4 : 32;
+
   return (
     <div className={containerClasses} role="status" aria-live="polite" aria-busy="true">
       <div
         className="relative flex shrink-0 items-center justify-center motion-reduce:animate-none"
-        style={{ width: dimension + 32, height: dimension + 32 }}
+        style={{ width: dimension + ringPad, height: dimension + ringPad }}
         aria-hidden="true"
       >
-        <span
-          className="pointer-events-none absolute inset-0 rounded-full border border-violet-300/45 motion-safe:animate-[aipify-presence-ring_2.8s_ease-in-out_infinite]"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute inset-3 rounded-full bg-violet-400/15 motion-safe:animate-[aipify-loader-glow_2.4s_ease-in-out_infinite]"
-          aria-hidden="true"
-        />
-        {showActivePulse ? (
-          <span
-            className="pointer-events-none absolute inset-1 rounded-full motion-safe:animate-[aipify-verify-flash_3.2s_ease-in-out_infinite]"
-            aria-hidden="true"
-          />
-        ) : null}
+        {inline ? null : (
+          <>
+            <span
+              className="pointer-events-none absolute inset-0 rounded-full border border-violet-300/45 motion-safe:animate-[aipify-presence-ring_2.8s_ease-in-out_infinite]"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute inset-3 rounded-full bg-violet-400/15 motion-safe:animate-[aipify-loader-glow_2.4s_ease-in-out_infinite]"
+              aria-hidden="true"
+            />
+            {showActivePulse ? (
+              <span
+                className="pointer-events-none absolute inset-1 rounded-full motion-safe:animate-[aipify-verify-flash_3.2s_ease-in-out_infinite]"
+                aria-hidden="true"
+              />
+            ) : null}
+          </>
+        )}
         <AipifyPulse
           size={dimension}
           variant="gradient"

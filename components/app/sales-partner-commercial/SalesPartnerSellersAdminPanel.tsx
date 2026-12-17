@@ -66,6 +66,9 @@ export function SalesPartnerSellersAdminPanel({
   const available = max == null ? null : Math.max(0, max - active);
   const atCapacity = max != null && available === 0;
   const [email, setEmail] = useState("");
+  const [inviteName, setInviteName] = useState("");
+  const [inviteMessage, setInviteMessage] = useState("");
+  const [companyDisplayName, setCompanyDisplayName] = useState("company");
   const [inviteNotice, setInviteNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [rows, setRows] = useState<SellerRow[]>([]);
@@ -73,6 +76,32 @@ export function SalesPartnerSellersAdminPanel({
   const [listNotice, setListNotice] = useState<string | null>(null);
   const [decisionBusyId, setDecisionBusyId] = useState<string | null>(null);
   const [decisionNotice, setDecisionNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/app/sales-partner/branding", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          branding?: { programName?: string | null; companyName?: string | null };
+        } | null;
+        if (cancelled) return;
+        const name =
+          data?.branding?.programName?.trim() ||
+          data?.branding?.companyName?.trim() ||
+          null;
+        if (name) setCompanyDisplayName(name);
+      } catch {
+        /* keep fallback company label */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!licenseActive) return;
@@ -230,7 +259,11 @@ export function SalesPartnerSellersAdminPanel({
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: trimmed }),
+        body: JSON.stringify({
+          email: trimmed,
+          full_name: inviteName.trim() || undefined,
+          personal_message: inviteMessage.trim() || undefined,
+        }),
       });
       const data = (await res.json().catch(() => null)) as {
         persisted?: boolean;
@@ -241,9 +274,13 @@ export function SalesPartnerSellersAdminPanel({
       if (data?.persisted === true && data?.delivered === true) {
         setInviteNotice(labels.sellersInviteSent);
         setEmail("");
+        setInviteName("");
+        setInviteMessage("");
       } else if (data?.persisted === true) {
         setInviteNotice(labels.sellersInviteRecordedNotSent);
         setEmail("");
+        setInviteName("");
+        setInviteMessage("");
       } else if (
         res.status === 423 ||
         data?.notice === "seller_invite_writer_not_activated" ||
@@ -473,42 +510,87 @@ export function SalesPartnerSellersAdminPanel({
           {tab === "invitations" ? (
             <>
               <p className="text-sm font-semibold">{labels.sellersTabInvitations}</p>
-              <div className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas,#F7F6F3)] px-3 py-3 space-y-1 max-w-xl">
-                <p className="text-sm font-semibold">{labels.sellersInvitePreviewTitle}</p>
-                <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                  {labels.sellersInvitePreviewBody}
-                </p>
-              </div>
-              <form onSubmit={(e) => void onInviteSubmit(e)} className="space-y-3 max-w-md">
-                <label className="block space-y-1">
-                  <span className="text-sm font-medium">{labels.sellersInviteEmailLabel}</span>
-                  <input
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(ev) => setEmail(ev.target.value)}
-                    placeholder={labels.sellersInviteEmailPlaceholder}
-                    className="w-full rounded-xl border px-3 py-2 text-sm"
+              <div className="grid gap-4 lg:grid-cols-2">
+                <form onSubmit={(e) => void onInviteSubmit(e)} className="space-y-3 max-w-md">
+                  <label className="block space-y-1">
+                    <span className="text-sm font-medium">{labels.sellersInviteNameLabel}</span>
+                    <input
+                      type="text"
+                      autoComplete="name"
+                      value={inviteName}
+                      onChange={(ev) => setInviteName(ev.target.value)}
+                      placeholder={labels.sellersInviteNamePlaceholder}
+                      className="w-full rounded-xl border px-3 py-2 text-sm"
+                      disabled={submitting || atCapacity}
+                      maxLength={120}
+                    />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-sm font-medium">{labels.sellersInviteEmailLabel}</span>
+                    <input
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(ev) => setEmail(ev.target.value)}
+                      placeholder={labels.sellersInviteEmailPlaceholder}
+                      className="w-full rounded-xl border px-3 py-2 text-sm"
+                      disabled={submitting || atCapacity}
+                    />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-sm font-medium">{labels.sellersInviteMessageLabel}</span>
+                    <textarea
+                      value={inviteMessage}
+                      onChange={(ev) => setInviteMessage(ev.target.value)}
+                      placeholder={labels.sellersInviteMessagePlaceholder}
+                      className="min-h-[88px] w-full rounded-xl border px-3 py-2 text-sm"
+                      disabled={submitting || atCapacity}
+                      maxLength={500}
+                    />
+                  </label>
+                  <button
+                    type="submit"
                     disabled={submitting || atCapacity}
-                  />
-                </label>
-                <button
-                  type="submit"
-                  disabled={submitting || atCapacity}
-                  className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-                >
-                  {labels.sellersInviteCta}
-                </button>
-                {inviteNotice ? (
-                  <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
-                    {inviteNotice}
+                    className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                  >
+                    {labels.sellersInviteCta}
+                  </button>
+                  {inviteNotice ? (
+                    <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+                      {inviteNotice}
+                    </p>
+                  ) : (
+                    <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                      {labels.sellersInviteBlocked}
+                    </p>
+                  )}
+                </form>
+                <div className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas,#F7F6F3)] px-4 py-4 space-y-3 max-w-xl">
+                  <p className="text-sm font-semibold">{labels.sellersInvitePreviewTitle}</p>
+                  <div className="space-y-2 rounded-lg border border-[color:var(--aipify-border)] bg-white px-3 py-3 text-sm">
+                    <p className="font-medium text-[color:var(--aipify-text-primary)]">
+                      {labels.sellersInvitePreviewSubject.replaceAll("{company}", companyDisplayName)}
+                    </p>
+                    <p className="text-[color:var(--aipify-text-secondary)]">
+                      {labels.sellersInvitePreviewBodyLead.replaceAll("{company}", companyDisplayName)}
+                    </p>
+                    {inviteMessage.trim() ? (
+                      <p className="whitespace-pre-wrap text-[color:var(--aipify-text-primary)]">
+                        {inviteMessage.trim()}
+                      </p>
+                    ) : null}
+                    <p className="text-[color:var(--aipify-text-secondary)]">
+                      {labels.sellersInvitePreviewBodySteps}
+                    </p>
+                    <p className="whitespace-pre-wrap text-[color:var(--aipify-text-primary)]">
+                      {labels.sellersInvitePreviewSignature.replaceAll("{company}", companyDisplayName)}
+                    </p>
+                  </div>
+                  <p className="text-xs text-[color:var(--aipify-text-secondary)]">
+                    {labels.sellersInvitePreviewBody}
                   </p>
-                ) : (
-                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                    {labels.sellersInviteBlocked}
-                  </p>
-                )}
-              </form>
+                </div>
+              </div>
             </>
           ) : null}
 

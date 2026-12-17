@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -47,7 +47,7 @@ type KpiCard = {
   id: string;
   label: string;
   href: string;
-  value: string;
+  value: ReactNode;
   hint: string | null;
   icon: typeof Wallet;
 };
@@ -171,15 +171,18 @@ export function SalesPartnerSalesCommissionHubPanel({
     summary && Object.keys(summary.paidSettlementMinorByCurrency).find((c) => /^[A-Z]{3}$/.test(c));
   const moneyCurrency = currency ?? earnedCurrency ?? paidCurrency ?? null;
 
-  function moneyValue(amount: number | null): { value: string; hint: string | null } {
-    if (overviewLoading) return { value: "…", hint: null };
+  function moneyValue(amount: number | null): { value: ReactNode; hint: string | null } {
+    if (overviewLoading) {
+      return {
+        value: (
+          <span className="inline-flex h-8 min-h-8 items-center" aria-busy="true">
+            <AipifyLoader size="xs" centered={false} showActivePulse={false} />
+          </span>
+        ),
+        hint: null,
+      };
+    }
     if (unavailable) {
-      if (moneyCurrency) {
-        return {
-          value: ledgerNumericText(formatLedgerMoneyMinor(0, moneyCurrency, displayLocale), unverified),
-          hint: labels.salesHubKpiPlaceholderNote,
-        };
-      }
       return { value: unverified, hint: labels.salesHubKpiUnavailableHint };
     }
     return {
@@ -191,10 +194,19 @@ export function SalesPartnerSalesCommissionHubPanel({
     };
   }
 
-  function countValue(amount: number | null): { value: string; hint: string | null } {
-    if (overviewLoading) return { value: "…", hint: null };
+  function countValue(amount: number | null): { value: ReactNode; hint: string | null } {
+    if (overviewLoading) {
+      return {
+        value: (
+          <span className="inline-flex h-8 min-h-8 items-center" aria-busy="true">
+            <AipifyLoader size="xs" centered={false} showActivePulse={false} />
+          </span>
+        ),
+        hint: null,
+      };
+    }
     if (unavailable) {
-      return { value: "0", hint: labels.salesHubKpiPlaceholderNote };
+      return { value: unverified, hint: labels.salesHubKpiUnavailableHint };
     }
     return {
       value: ledgerNumericText(formatLedgerCount(emptyVerified ? 0 : amount), unverified),
@@ -323,8 +335,8 @@ export function SalesPartnerSalesCommissionHubPanel({
   function ledgerBody(surface: "sales" | "commissions" | "settlements") {
     if (ledgerLoading || ledgerKind == null) {
       return (
-        <div className="flex min-h-[120px] items-center justify-center">
-          <AipifyLoader centered />
+        <div className="flex min-h-[72px] items-center justify-center">
+          <AipifyLoader size="sm" centered showActivePulse={false} />
         </div>
       );
     }
@@ -360,7 +372,6 @@ export function SalesPartnerSalesCommissionHubPanel({
         <div className="space-y-2">
           <AipifyStatusBadge kind="needs_attention" label={labels.salesHubNotReadyTitle} />
           <p className="text-sm text-[#64748B]">{labels.salesHubNotReadyBody}</p>
-          <p className="text-xs text-[#64748B]">{labels.salesHubMerchantOnly}</p>
           {emptyCtas(surface)}
         </div>
       );
@@ -382,7 +393,6 @@ export function SalesPartnerSalesCommissionHubPanel({
         <div className="space-y-2">
           <AipifyStatusBadge kind="completed" label={title} />
           <p className="text-sm text-[#64748B]">{body}</p>
-          <p className="text-xs text-[#64748B]">{labels.salesHubMerchantOnly}</p>
           {emptyCtas(surface)}
         </div>
       );
@@ -478,7 +488,7 @@ export function SalesPartnerSalesCommissionHubPanel({
               </h2>
               <p className="mt-2 text-sm text-[#64748B]">{labels.salesHubChartEmpty}</p>
               <div
-                className="mt-4 flex h-[300px] items-center justify-center rounded-xl border border-dashed border-[#E1E5EB] bg-[#F7F6F3]"
+                className="mt-4 flex h-[300px] items-center justify-center rounded-xl border border-dashed border-[#DDD6FE] bg-[#F0EAFE]"
                 role="img"
                 aria-label={labels.salesHubChartEmpty}
               >
@@ -517,7 +527,6 @@ export function SalesPartnerSalesCommissionHubPanel({
               </div>
             </section>
           </div>
-          <p className="text-xs text-[#64748B]">{labels.salesHubMerchantOnly}</p>
         </div>
       ) : null}
 

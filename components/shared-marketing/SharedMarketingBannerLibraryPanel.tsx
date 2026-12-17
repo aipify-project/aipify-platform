@@ -113,7 +113,8 @@ export function SharedMarketingBannerLibraryPanel({ labels, programKind }: Props
           />
         </div>
         <p className="text-xs text-[color:var(--aipify-text-muted)]">
-          {labels.programKindLabel}: {programKind}
+          {labels.programKindLabel}
+          <span className="sr-only"> ({programKind})</span>
         </p>
       </header>
 

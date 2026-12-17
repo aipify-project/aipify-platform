@@ -178,8 +178,8 @@ export function SalesPartnerCommercialDashboard({
   function kpiValue(value: number | null): React.ReactNode {
     if (countsLoading) {
       return (
-        <span className="inline-flex h-8 items-center">
-          <AipifyLoader />
+        <span className="inline-flex h-8 min-h-8 items-center" aria-busy="true">
+          <AipifyLoader size="xs" centered={false} showActivePulse={false} />
         </span>
       );
     }
