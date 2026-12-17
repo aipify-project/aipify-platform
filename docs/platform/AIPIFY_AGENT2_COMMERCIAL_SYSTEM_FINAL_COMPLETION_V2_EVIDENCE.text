@@ -1,0 +1,49 @@
+AIPIFY AGENT 2 — COMMERCIAL SYSTEM FINAL COMPLETION V2 EVIDENCE
+Date: 2026-12-17
+Agent: 2 · Shared Core / propagation / GLC / Kompis / entitlement consumption
+Work order: COMMERCIAL SYSTEM FINAL COMPLETION V2
+A1 owns finance/settlement/consolidated RESULT · A7 owns UX
+
+======================================================================
+RECONCILE
+======================================================================
+origin/main: c995fe1cd (#1071 merged)
+#1070 MERGED · #1071 MERGED · #1069 OPEN (this branch) · #1057 OPEN (A1)
+8af086807 percent commission · NOT on main (A1 branch)
+3c7d0d1c9 corrected entitlement SQL · NOT on main · Production apply STOPPED
+A2 does not reintroduce superseded packs; does not rebuild A1 commission engine.
+
+======================================================================
+A2 DELIVERED THIS PASS
+======================================================================
+1) Dynamic GLC product locales
+   listProductContentLocaleIds(options) / isActiveProductContentLocale /
+   coerceProductContentLocale
+   Product editor + create/edit pages pass GLC draft metadata locales
+   Activation/deactivation covered by locale-media-dynamic.test.ts
+
+2) Effective module entitlement helper (APP consumption)
+   resolveEffectiveModuleAccess / hasOperationalModule
+   Expiry wins over stored status=active (addresses owner Bedrift defect class)
+   A1 still owns SQL pack apply; A2 provides consumption contract
+
+3) Prior: Platform/seller Kompis Core commercial evidence (#1069)
+   loadPlatformCommercialCatalogEvidence · merchant/APP seller Core reads
+
+4) No parallel registries · no finance SQL · WK public chain untouched
+
+======================================================================
+FLAGS FOR A1 CONSOLIDATED RESULT (A2 slice)
+======================================================================
+GLOBAL_LANGUAGE_PROPAGATION_VERIFIED=PARTIAL
+  Dynamic list VERIFIED in code/tests; durable multi-instance + owner QA BLOCKED
+KOMPIS_COMMERCIAL_INTEGRATION_VERIFIED=PARTIAL
+  Core-wired; authenticated Production ask BLOCKED
+ENTITLEMENT_PROPAGATION_VERIFIED=PARTIAL
+  Effective helper VERIFIED; full grant→nav E2E needs A1 SQL + owner session
+AUTHENTICATED_VISUAL_QA_COMPLETE=BLOCKED (A7/owner)
+COMMISSION_* / SETTLEMENT_* = A1
+PRODUCT_* / SHARED_PRODUCT_ACTIONS = A7 (+ A1 contracts)
+OVERALL_COMPLETE=NO
+
+END

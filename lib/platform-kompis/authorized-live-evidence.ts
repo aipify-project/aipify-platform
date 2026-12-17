@@ -19,6 +19,8 @@ import {
 } from "@/lib/app-commerce/commercial-product-knowledge";
 import { STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1 } from "@/lib/app-commerce/stripe-live-owner-price-manifest-v1";
 import type { PlatformAuthorizedEvidence } from "@/lib/companion-platform-knowledge/types";
+import { parsePlatformOverviewProducts } from "@/lib/product-catalog/core-products";
+import { getCanonicalProduct } from "@/lib/product-catalog/registry";
 import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
 
 export type LiveEvidencePack = {
@@ -60,6 +62,27 @@ function isNoFamily(locale: string): boolean {
   return locale === "no" || locale === "nb" || locale === "nn";
 }
 
+/**
+ * Platform Admin questions about sale products / configured commission amounts.
+ * Loads Core overview products — never invents rates.
+ */
+export function isPlatformCommercialCatalogQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  const productCue =
+    /\b(produkt\w*|products?|katalog|catalog|variant\w*|tilbud|offers?)\b/.test(q);
+  const commissionCue =
+    /\b(provisjon\w*|commission\s*rates?|commission|provision\w*|sats\w*|rates?)\b/.test(q);
+  const salePublishCue =
+    /\b(sale\s*publish|publish_sale|salgskanal|sales?\s+channel|publisert\s+for\s+salg)\b/.test(q);
+  return (
+    (productCue && commissionCue) ||
+    (commissionCue && /\b(hvilke|which|what|list|vis|show|configured|konfigurert)\b/.test(q)) ||
+    (productCue && salePublishCue) ||
+    /\b(provisjonssats\w*|commission-rates|commission rates)\b/.test(q)
+  );
+}
+
 /** Detect Platform seller-count / pending-approval questions. */
 export function isPlatformSellerCountsQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
@@ -99,8 +122,8 @@ export function isExtraDomainPricingQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
   return (
-    /\b(domene|domain|domains|nettsted|website)\b/.test(q) &&
-    /\b(ekstra|extra|legg til|add|tre|three|3|kost|price|pris|koste)\b/.test(q)
+    /\b(domen\w*|domain|domains|nettsted|website)\b/.test(q) &&
+    /\b(ekstra|extra|legg\s*til|add|tre|three|3|kost\w*|price|pris\w*)\b/.test(q)
   );
 }
 
@@ -610,6 +633,109 @@ export async function loadSellerPartnerEvidence(
     sourceId: "seller-partner-overview",
     sourceLabel: isNoFamily(locale) ? "Selgerkatalog" : "Seller catalog",
     actionKeys: [],
+    productCards,
+  });
+}
+
+/**
+ * Platform Admin — Core sale-catalog + fixed commission evidence.
+ * Same overview RPC as seller counts; products[] only for authorized Platform Admin.
+ * Never invents percent commission; never exposes tenant private sales.
+ */
+export async function loadPlatformCommercialCatalogEvidence(
+  supabase: SupabaseClient,
+  locale: string,
+): Promise<LiveEvidencePack | null> {
+  const result = await callCspRpc(supabase, "csp_get_platform_overview");
+  if (!result.ready) {
+    const draft = isNoFamily(locale)
+      ? `Jeg kunne ikke hente produkt-/provisjonskatalog fra Core (${result.error}). Åpne Provisjonssatser (\`/platform/sellers/commission-rates\`) for autoriserte satser — jeg finner ikke opp beløp.`
+      : `I could not load the product/commission catalog from Core (${result.error}). Open Commission rates (\`/platform/sellers/commission-rates\`) for authorized rates — I will not invent amounts.`;
+    return pack({
+      facts: [
+        `platform_commercial_catalog: unavailable; reason=${result.error}`,
+        "authorized_platform_route: Commission rates; href=/platform/sellers/commission-rates",
+        "rule=never invent commission amounts or percent rates",
+      ],
+      naturalDraft: draft,
+      sourceId: "platform-commercial-catalog",
+      sourceLabel: isNoFamily(locale) ? "Produktprovisjon" : "Product commission",
+      actionKeys: ["platform.sellersCommissionRates", "platform.sellersOverview"],
+    });
+  }
+
+  const products = parsePlatformOverviewProducts(result.data);
+  const facts: string[] = [
+    `platform_sale_product_count: ${products.length}`,
+    "rule=fixed_commission_amount from Core — explicit zero vs unset",
+    "rule=percent commission remains core_blocked until A1 settlement contract",
+    "rule=tenant private sales/earnings are never listed here",
+    "authorized_platform_route: Commission rates; href=/platform/sellers/commission-rates",
+  ];
+
+  const productCards: KompisCatalogProductCard[] = [];
+  let configured = 0;
+  let unset = 0;
+  let zero = 0;
+  let salePublished = 0;
+
+  for (const p of products.slice(0, 24)) {
+    const canonical = getCanonicalProduct(p.productKey);
+    const title =
+      canonical?.copy?.en?.title ??
+      canonical?.copy?.no?.title ??
+      p.title ??
+      p.productKey.replace(/_/g, " ");
+    const commissionStatus =
+      p.fixedCommissionAmount == null
+        ? "unset"
+        : p.fixedCommissionAmount === 0
+          ? "zero"
+          : "configured";
+    if (commissionStatus === "configured") configured += 1;
+    else if (commissionStatus === "zero") zero += 1;
+    else unset += 1;
+    if (p.publishSale === true || p.published === true) salePublished += 1;
+
+    facts.push(
+      `platform_product: key=${p.productKey}; title=${title}; publish_sale=${p.publishSale ?? p.published ?? "unknown"}; commission_status=${commissionStatus}; commission_amount=${p.fixedCommissionAmount ?? "null"}; currency=${p.currency ?? "NOK"}`,
+    );
+    productCards.push({
+      id: p.productKey,
+      title,
+      state: p.publishSale === true || p.published === true ? "active" : "not_licensed",
+      lifetime: false,
+      priceLabel:
+        p.fixedCommissionAmount == null
+          ? null
+          : `${p.fixedCommissionAmount} ${p.currency ?? "NOK"}`,
+      href: "/platform/sellers/commission-rates",
+      iconId: "product.generic",
+      checkoutEnabled: false,
+    });
+  }
+
+  facts.push(
+    `commission_configured_count: ${configured}`,
+    `commission_zero_count: ${zero}`,
+    `commission_unset_count: ${unset}`,
+    `sale_published_count: ${salePublished}`,
+  );
+
+  const naturalDraft = isNoFamily(locale)
+    ? products.length === 0
+      ? "Core viser ingen salgsprodukter i plattformoversikten akkurat nå. Åpne Produktregister / Provisjonssatser for å konfigurere."
+      : `Fra Core plattformoversikt: ${products.length} salgsprodukt(er); ${salePublished} publisert for salg; provisjon konfigurert=${configured}, eksplisitt 0=${zero}, ikke satt=${unset}. Beløp kommer fra fixed_commission_amount — ikke prosent (prosent er blokkert til eierkontrakt). Åpne Provisjonssatser for permanent lagring.`
+    : products.length === 0
+      ? "Core shows no sale products in the platform overview right now. Open Product register / Commission rates to configure."
+      : `From Core platform overview: ${products.length} sale product(s); ${salePublished} sale-published; commission configured=${configured}, explicit zero=${zero}, unset=${unset}. Amounts come from fixed_commission_amount — not percent (percent remains blocked until owner contract). Open Commission rates for permanent saves.`;
+
+  return pack({
+    facts,
+    naturalDraft,
+    sourceId: "platform-commercial-catalog",
+    sourceLabel: isNoFamily(locale) ? "Produktprovisjon" : "Product commission",
+    actionKeys: ["platform.sellersCommissionRates", "platform.sellersOverview"],
     productCards,
   });
 }
