@@ -53,9 +53,14 @@ B) Eligible catalog — ROLLBACK
    Path: supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
    SHA256: 691aecbecb034eeb3b1cd823cbfcb893eeeb37255dcc51e9dced459c3b4855a6
 
-GitHub (update after push of this pack):
-  https://github.com/aipify-project/aipify-platform/blob/HEAD/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/HEAD/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+Git commit (YES pack + full RPCs): f67c6457aaccc3917026aa8378749966c0c07f08
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/f67c6457aaccc3917026aa8378749966c0c07f08/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/f67c6457aaccc3917026aa8378749966c0c07f08/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/f67c6457aaccc3917026aa8378749966c0c07f08/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/f67c6457aaccc3917026aa8378749966c0c07f08/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/f67c6457aaccc3917026aa8378749966c0c07f08/docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+PR: https://github.com/aipify-project/aipify-platform/pull/1096
 
 ================================================================================
 SECURITY / RLS VALIDATION
