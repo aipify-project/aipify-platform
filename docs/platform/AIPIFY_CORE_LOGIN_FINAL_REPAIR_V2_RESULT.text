@@ -37,9 +37,12 @@ FACTORS_DELETED            = FALSE
 PLATFORM_EMAIL_OTP_DEFAULT = PRESERVED (V2)
 PRIVILEGED_STEP_UP         = PRESERVED (Authenticator when enrolled)
 DESIGN_PRESERVED           = TRUE (approved login UI untouched)
-BOTH_VERCEL_GREEN          = (set after deploy)
-MERGED                     = (set after merge)
-OVERALL_COMPLETE           = FALSE until Production SQL YES optional + owner seller login QA
+BOTH_VERCEL_GREEN          = TRUE (aipify-platform · aipify-platform-iz5z)
+MERGED                     = TRUE (PR #1081 → 9cb2f80f79bc974f3d1b61ea369f3b0244e999ce)
+ORDINARY_CODE_DEPLOYED     = TRUE (post-merge Vercel success)
+OVERALL_COMPLETE           = FALSE until owner seller login QA
+  (Production Core SQL optional — APP gate already unblocks; seal token
+   YES_PRODUCTION_CORE_LOGIN_FINAL_REPAIR_V2 aligns Core RPC)
 
 -----------------------------------------------------------------------------
 TESTS

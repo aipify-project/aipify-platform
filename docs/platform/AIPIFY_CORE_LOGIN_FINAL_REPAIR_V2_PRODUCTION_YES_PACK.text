@@ -35,5 +35,12 @@ STAGING_SQL_APPLIED = TRUE (auedugihkduoaikfusqe)
 PRODUCTION_SQL_APPLIED = FALSE
 FACTORS_DELETED = FALSE
 AAL2_INVENTED = FALSE
+ORDINARY_CODE_ON_MAIN = 9cb2f80f79bc974f3d1b61ea369f3b0244e999ce (PR #1081)
+BOTH_VERCEL_GREEN = TRUE
+
+GitHub links (merge commit):
+https://github.com/aipify-project/aipify-platform/blob/9cb2f80f79bc974f3d1b61ea369f3b0244e999ce/docs/platform/sql-candidates/20261217100000_core_login_final_repair_v2_optional_mfa_no_login_challenge.sql
+https://github.com/aipify-project/aipify-platform/blob/9cb2f80f79bc974f3d1b61ea369f3b0244e999ce/docs/platform/sql-candidates/20261217100000_core_login_final_repair_v2_optional_mfa_no_login_challenge_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/9cb2f80f79bc974f3d1b61ea369f3b0244e999ce/docs/platform/sql-candidates/20261217100000_core_login_final_repair_v2_optional_mfa_no_login_challenge_verify_readonly.sql
 
 No product / commission / seller-agreement changes in this pack.
