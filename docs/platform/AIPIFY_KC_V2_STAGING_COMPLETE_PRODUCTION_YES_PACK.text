@@ -3,6 +3,9 @@ Date: 2026-12-18 | Agent 2
 Status: STAGING_GATES_PASS · PRODUCTION_NOT_APPLIED
 Staging Core: auedugihkduoaikfusqe
 Production Core: qbcqoixhrvhnuwphefvw (separate YES required per package)
+GitHub tip: 18fb15fdd (PR https://github.com/aipify-project/aipify-platform/pull/1106)
+Pack E SQL commit (unchanged): ca8c84381cfe543675587582b80c482c98f3763a
+Durable TX SQL path: docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
 
 HARD STOPS
   No Production SQL / protected writes without exact token below.
