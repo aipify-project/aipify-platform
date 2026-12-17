@@ -114,7 +114,15 @@ UI_CORE_FROM_PR_1074 = PRESERVED
 OVERALL_COMPLETE = FALSE until Production owner YES + apply + verification
 
 GITHUB COMMIT
-(filled after push)
+1a26b549db2dbe9a9b7e4473034108b291b33e72
 
 FILE LINKS
-(filled after push)
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_PACK_MAIN_INTEGRATION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_sanitize_word_boundary_hotfix_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sha256.txt
+
