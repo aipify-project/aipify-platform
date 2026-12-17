@@ -37,6 +37,10 @@ assert.equal(
   items.find((i) => i.id === "commission")?.href,
   "/platform/sellers/commission-rates?product=kompis_web",
 );
+assert.equal(
+  items.find((i) => i.id === "stats")?.href,
+  "/platform/sellers/commissions?product=kompis_web",
+);
 assert.equal(items.find((i) => i.id === "pause")?.availability.kind, "enabled");
 assert.equal(items.find((i) => i.id === "moveUp")?.availability.kind, "disabled");
 assert.equal(items.find((i) => i.id === "delete")?.availability.kind, "disabled");

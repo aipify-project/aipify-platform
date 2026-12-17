@@ -30,6 +30,8 @@ export type PremiumCatalogCardLabels = {
   seeDetails: string;
   annualQuotaNote: string;
   commissionFixed: string;
+  /** Activated percent display — `{rate}` replaced with ratePct. */
+  commissionPercent?: string;
   commissionPercentBlocked: string;
   commissionPending: string;
   /** Shown when the selected variant has no paid customer price (e.g. free 150). */
@@ -132,9 +134,13 @@ export function PremiumProductCatalogCard({
           ? labels.commissionFixed
               .replace("{amount}", String(product.commission.amount))
               .replace("{currency}", product.commission.currency)
-          : product.commission.kind === "percent"
-            ? labels.commissionPercentBlocked
-            : labels.commissionPending;
+          : product.commission.kind === "percent" &&
+              typeof product.commission.ratePct === "number"
+            ? (labels.commissionPercent ?? labels.commissionPercentBlocked)
+                .replace("{rate}", String(product.commission.ratePct))
+            : product.commission.kind === "percent"
+              ? labels.commissionPercentBlocked
+              : labels.commissionPending;
 
   const image = heroSrc ?? product.heroImagePath ?? product.logoSrc;
   const showHero = Boolean(image) && !heroFailed;

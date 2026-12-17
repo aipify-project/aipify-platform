@@ -58,12 +58,12 @@ test("A2 E2E: canonical registry exports identities; grant policy file present",
   assert.match(grantPolicy, /resolveAdminGrantEligibility|grantable/);
 });
 
-test("A2 E2E: field ownership keeps percent/checkout blocked; fixed commission Core-owned", () => {
-  assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.percentCommission, "blocked_needs_owner_contract");
+test("A2 E2E: field ownership — percent Core-owned when activated; checkout still gated", () => {
+  assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.percentCommission, "core_csp_sales_products");
   assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.checkoutLive, "blocked_needs_owner_contract");
   assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.fixedCommissionAmount, "core_csp_sales_products");
   assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.productKey, "canonical_registry");
-  assert.equal(PERCENT_COMMISSION_STATUS, "core_blocked");
+  assert.equal(PERCENT_COMMISSION_STATUS, "activated");
 });
 
 test("A2 E2E: variant commission Production persist gate is owner-activated true", () => {

@@ -9361,7 +9361,9 @@
       "productActionDelete": "Usuń",
       "productActionMoveUnavailable": "Sortowanie nie jest jeszcze dostępne dla tej listy.",
       "productActionDestructiveUnavailable": "Archiwizacja lub usunięcie wymaga nieużywanego szkicu i wsparcia serwera.",
-      "productActionChannelUnavailable": "Aktualizacja kanału jest teraz niedostępna."
+      "productActionChannelUnavailable": "Aktualizacja kanału jest teraz niedostępna.",
+      "productActionCommissionOnce": "Prowizja jednorazowa",
+      "productActionCommissionNotConfigured": "Nie skonfigurowano"
     },
     "drawer": {
       "title": "Szczegóły wniosku",

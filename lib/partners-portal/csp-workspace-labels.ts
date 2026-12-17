@@ -520,6 +520,8 @@ const SELLERS_LIVE_TEXT_KEYS = [
   "productActionMoveUnavailable",
   "productActionDestructiveUnavailable",
   "productActionChannelUnavailable",
+  "productActionCommissionOnce",
+  "productActionCommissionNotConfigured",
   "settlementsEmptyTitle",
   "settlementsEmptyBody",
   "settlementsNoFurtherSteps",

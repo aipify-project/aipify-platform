@@ -45,5 +45,6 @@ export const PRODUCT_CATALOG_FIELD_OWNERSHIP = {
   variants: "planned_catalog_reference",
   variantPrices: "planned_catalog_reference",
   checkoutLive: "blocked_needs_owner_contract",
-  percentCommission: "blocked_needs_owner_contract",
+  /** Percent settlement activated 2026-12-17 — rates persist via Core variant commission RPCs. */
+  percentCommission: "core_csp_sales_products",
 } as const satisfies Record<string, ProductCatalogFieldOwner>;

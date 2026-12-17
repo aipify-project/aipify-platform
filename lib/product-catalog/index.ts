@@ -1,6 +1,7 @@
 export {
   assertChannelIsolation,
   blockedPercentCommission,
+  percentCommissionModel,
   buildUnifiedCatalog,
   filterAppStoreProducts,
   filterSalesCatalogProducts,
@@ -16,6 +17,7 @@ export {
 } from "./core-products";
 export { PRODUCT_CATALOG_FIELD_OWNERSHIP } from "./field-ownership";
 export {
+  PERCENT_COMMISSION_ACTIVE_BASIS,
   PERCENT_COMMISSION_CONTRACT_PROPOSAL,
   PERCENT_COMMISSION_STATUS,
   isPercentCommissionActivatable,

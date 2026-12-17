@@ -1026,22 +1026,45 @@ function ProductCenterWorkspace({
     channelUnavailable: l.productActionChannelUnavailable,
   };
 
-  async function onProductAction(productKey: string, action: "pause" | "activate" | string) {
-    if (action !== "pause" && action !== "activate") return;
-    try {
-      const res = await fetch("/api/platform/sellers/products/channels", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          product_key: productKey,
-          publish_sale: action === "activate",
-        }),
-      });
-      if (res.ok) onReload();
-    } catch {
-      // Fail closed — leave row unchanged; menu already used permanent channel API.
+  async function onProductAction(productKey: string, action: string) {
+    const key = encodeURIComponent(productKey);
+    if (action === "edit") {
+      router.push(`/platform/sellers/products/${key}`);
+      return;
     }
+    if (action === "commission") {
+      router.push(`/platform/sellers/commission-rates?product=${key}`);
+      return;
+    }
+    if (action === "stats") {
+      router.push(`/platform/sellers/commissions?product=${key}`);
+      return;
+    }
+    if (action === "preview") {
+      router.push(`/app/explore?product=${key}`);
+      return;
+    }
+    if (action === "pause" || action === "activate" || action === "archive") {
+      const body =
+        action === "archive"
+          ? { product_key: productKey, master_active: false, publish_sale: false }
+          : action === "pause"
+            ? { product_key: productKey, publish_sale: false }
+            : { product_key: productKey, publish_sale: true, master_active: true };
+      try {
+        const res = await fetch("/api/platform/sellers/products/channels", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        if (res.ok) onReload();
+      } catch {
+        // Fail closed — leave row unchanged; menu already used permanent channel API.
+      }
+      return;
+    }
+    // moveUp/moveDown/delete: stay disabled until Core product rank / safe delete exist.
   }
 
   return (
@@ -1089,6 +1112,7 @@ function ProductCenterWorkspace({
           }}
           actionLabels={productActionLabels}
           canToggleSaleChannel
+          canArchive
           onProductAction={onProductAction}
           labels={{
             colImage: l.registerColImage,
@@ -1115,6 +1139,8 @@ function ProductCenterWorkspace({
             pricePlanned: l.registerPricePlanned,
             priceUnavailable: actionLabels.priceNotPublished,
             commissionUnknown: l.notReported,
+            commissionNotConfigured: l.productActionCommissionNotConfigured,
+            commissionOnceSummary: l.productActionCommissionOnce,
             percentBlocked: actionLabels.percentUnavailable,
             empty: l.productsEmptyBody,
             channelNote: l.registerChannelNote,

@@ -77,7 +77,7 @@ export function validatePlatformProductDraft(input: PlatformProductDraftInput): 
       }
     }
     if (v.commissionModel === "percent_blocked") {
-      // Percent stays CORE_BLOCKED — allowed as draft marker, not earnable.
+      // Legacy draft marker — percent settlement is activated; treat as configured percent.
     }
     if (
       v.commissionAmountMinor != null &&

@@ -8,8 +8,9 @@
  *   - Customer entitlement state (tenant_modules / license registry)
  *
  * Must stay aligned with protected SQL candidate
- * docs/platform/sql-candidates/admin_commercial_product_chk_expansion_v1.sql
- * and sales-partner / domain-pool writers. Never invent a parallel product list in UI.
+ * docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v1.sql
+ * (supersedes admin_commercial_product_chk_expansion_v1.sql) and sales-partner /
+ * domain-pool writers. Never invent a parallel product list in UI.
  */
 
 export type AdminGrantPolicyStatus =
