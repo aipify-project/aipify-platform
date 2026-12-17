@@ -1,0 +1,152 @@
+AIPIFY AGENT 2 — IMPLEMENTATION MAP
+Work order: AIPIFY_AGENT_1_2_7_PRODUCT_COMMISSION_SALES_SETTLEMENT_COMPLETE_E2E_V1
+Status: A2_MAP_READY · coding handoff for A1/A7 · no finance SQL
+Date: 2026-12-17
+Agent: 2
+Baseline: origin/main 0c682fd46 (Vercel success) · Y1 RESULT PR #1068 · this branch #1069
+A3–A6: paused
+
+Format: surface → current path → owner → status → agent
+
+======================================================================
+RECONCILE (A2 evidence)
+======================================================================
+Repo: aipify-project/aipify-platform
+Production tip observed: 0c682fd46 · Vercel aipify-platform + iz5z = success
+Open commercial-related: #1057 seller catalog (A1) · #1068 Y1 RESULT · #1069 A2 handoff
+Historical paths verified present unless marked MISS→relocated.
+
+======================================================================
+IDENTITY / REGISTRY / PROPAGATION
+======================================================================
+Canonical product identity
+  → lib/product-catalog/registry.ts (CANONICAL_PRODUCT_REGISTRY)
+  → owner: Shared Core / A2 confirm · A1 writes via Platform admin
+  → LIVE · A2
+Field ownership matrix
+  → lib/product-catalog/field-ownership.ts (PRODUCT_CATALOG_FIELD_OWNERSHIP)
+  → LIVE · A2 confirm (percent/checkout still blocked_needs_owner_contract)
+Unified merge (registry + Core rows)
+  → lib/product-catalog/merge.ts + core-products.ts
+  → LIVE · A1/A2
+Admin grant / Product Layers eligibility
+  → lib/product-catalog/admin-grant-policy.ts (#1067)
+  → LIVE · A1 lead · A2 contract
+APP storefront / journey
+  → app-storefront-view-model.ts · app-customer-journey.ts
+  → LIVE reads · A1/A7 UI · A2 contracts
+Publication readiness
+  → publication-readiness.ts
+  → LIVE checklist · A1
+
+======================================================================
+LOCALES / MEDIA / GLC
+======================================================================
+Product content locales
+  → PRODUCT_CONTENT_LOCALES = CUSTOMER_ACTIVE_LOCALE_ORDER
+    (locale-media-core.ts → customer-active-locale-registry.ts)
+  → LIVE · must stay GLC-aligned · A2
+GLC SoT + system propagation
+  → lib/global-language-center/contract.ts
+    GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH
+    AIPIFY_GLOBAL_SINGLE_SOURCE_OF_TRUTH_AND_SYSTEM_PROPAGATION
+  → LIVE · A2
+GLC durable Persistence Y1
+  → LANGUAGE_CENTER_RPC · Production qbcqoixhrvhnuwphefvw APPLIED
+  → RESULT AIPIFY_GLOBAL_LANGUAGE_CENTER_V1_Y1_PRODUCTION_APPLY_RESULT.text
+  → locale enablement still TS SoT until publish workflows owner-approved · A2
+Media / approved content
+  → product-media-* · content-media-* · PRODUCT_LOCALE_MEDIA_RPCS
+  → LIVE with upload gates · A1/A2
+Forbidden
+  → aipify_locale_registry · module-local active language arrays
+
+======================================================================
+COMMISSION (SHARED READ / GATES — NOT A2 FINANCE ENGINE)
+======================================================================
+Platform commission rates UI
+  → /platform/sellers/commission-rates
+  → CommissionRatesPresentationPanel · VariantCommissionFields
+  → A1 write/persist · A7 UX · A2 gate contracts
+Variant persist gate
+  → VARIANT_COMMISSION_PRODUCTION_PERSIST_ACTIVATION=true
+    variant-commission-core-gate.ts · variant-commission-core.ts
+  → persist capability LIVE when Core-bound · does NOT earn/settle · A1
+API variants
+  → app/api/platform/sellers/products/variants/route.ts
+  → A1
+Fixed commission from Core
+  → merge resolveCommission · csp_sales_products
+  → LIVE · A1
+Percent commission
+  → percent-commission-contract.ts · PERCENT_COMMISSION_STATUS=core_blocked
+  → BLOCKED until A1 settlement basis contract · A1
+Commission rules / qualification helpers
+  → commission-rules.ts (fixed/percent qualify helpers)
+  → A1 owns activation · A2 confirms exports
+Partner sale commission read
+  → partner-variant-commission-read.ts · partner-storefront-view-model.ts
+  → LIVE fail-closed reads · A1/A7
+
+======================================================================
+SELLER / MERCHANT / IMPORT (PATHS FOR A7 — A2 CONTRACTS ONLY)
+======================================================================
+Native seller products
+  → /app/sales-partner/products · /app/sales-partner/my-products
+  → A7 UI · A1 actions
+Seller Aipify catalog load (relocated)
+  → lib/sales-partner-commercial-product/seller-aipify-catalog-load.ts
+    (NOT under certified-sales-partner/)
+  → LIVE Core SALE + variant commission reads · A1/A7 · A2 confirm
+Grow with Aipify
+  → lib/sales-partner-commercial-product/grow-with-aipify.ts
+  → components/.../SalesPartnerGrowWithAipifyPanel.tsx
+  → A7/A1
+Shared explore detail
+  → /app/explore?product=... · app-customer-journey helpers
+  → A7/A1
+CSP RPC fail-closed
+  → lib/certified-sales-partner/core-rpc.ts
+  → LIVE pattern · A2 confirm
+Import / merchant catalog
+  → A1/A7 own wiring · A2: no second Aipify registry for imports
+
+======================================================================
+KOMPIS (SCOPED READS — NO PRIVATE FINANCE DUMP)
+======================================================================
+Platform Admin commission guidance
+  → platform-admin-answer-policy.ts → /platform/sellers/commission-rates
+  → LIVE · never invent amounts · A2
+APP commercial discovery
+  → app-commercial-intelligence.ts
+  → LIVE catalog+entitlement reads · A2
+Website Kompis public chain
+  → FROZEN · do not touch
+
+======================================================================
+SETTLEMENT / LEDGER / STATS
+======================================================================
+Finance / settlement / payout / reconciliation
+  → A1 only · lib/partner-settlements labels/types are presentation helpers
+  → A2: NO schema, NO SQL apply, NO payout execution
+
+======================================================================
+LEGACY / RETIRE SAFELY (COORDINATE WITH A1)
+======================================================================
+Sealed catalog as independent sale source → retire where Core authoritative
+Hardcoded grantable product lists in UI → use admin-grant-policy
+Module-local locale arrays for product editors → PRODUCT_CONTENT_LOCALES / GLC
+seller-aipify-catalog-load under certified-sales-partner → already relocated
+
+======================================================================
+A2 DELIVERABLES THIS PASS
+======================================================================
+1) Work order persisted in repo
+2) This implementation map (coding handoff)
+3) Prior handoff summary
+   docs/platform/AIPIFY_AGENT2_PRODUCT_COMMISSION_SETTLEMENT_CORE_HANDOFF_V1.text
+4) Targeted contract test
+   lib/product-catalog/agent2-e2e-shared-core-contract.test.ts
+5) No finance SQL · no competing contracts · no WK public chain edits
+
+A1 integrates; A7 consumes paths above. END

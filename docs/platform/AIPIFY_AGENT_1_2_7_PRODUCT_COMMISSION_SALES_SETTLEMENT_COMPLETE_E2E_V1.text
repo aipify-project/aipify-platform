@@ -1,0 +1,682 @@
+AIPIFY — PRODUCT ADMINISTRATION, COMMISSION, SALES AND SETTLEMENT
+COMPLETE INTEGRATED ENTERPRISE DELIVERY V1
+Owner direction: 2026-12-17 | Repository: aipify-project/aipify-platform
+Lead: Agent 1 | Shared Core: Agent 2 | Product/merchant/seller UX: Agent 7
+One assignment, one integrated release and one accountable result. Agents 3–6 remain paused.
+STATUS: OWNER WORK ORDER — no protected execution authorization in this document.
+
+======================================================================
+01. THE RESULT WE ARE BUYING — NOT THREE SEPARATE PROJECTS
+======================================================================
+Finish the existing commercial system so an authorized owner can administer every product,
+set commission terms, a seller can sell using a real attributed link, and a verified sale
+automatically appears in the seller's earnings, the merchant's sales/commission views and
+the authorized Platform statistics. The commission is correctly earned, can be prepared
+for payout, and the final payment can be reconciled. All these views use the same records.
+
+The owner must be able to operate the UI permanently without Cursor changing SQL, rates,
+individual customers or product status for routine authorized actions. Protected system
+deployment is a distinct approval, not an extra owner-approval step on every routine
+authorized operation. Do not replace runtime authorization with an unconditional flag.
+
+The customer journey is equally essential: correct offer -> checkout -> actual payment ->
+correct license/entitlement/capacity -> permissions -> operational module/menu -> receipt.
+No fake sales or licenses. Preserve the customer store that the owner has now approved.
+No new product, marketplace, checkout engine, catalog, accounting ledger, commission engine,
+robot, payout processor, email platform or additional workstream. Improve and connect what
+is already deployed. No new module work for Agent 7 until this bounded joint assignment ends.
+
+Success is the connected workflow, not a new UI page, passing TypeScript, an isolated unit
+test, a report or two green Vercel badges.
+
+======================================================================
+02. START FROM THE ACTUAL WORK ALREADY DONE
+======================================================================
+Start from current origin/main, reconcile active branches/PRs and actual deployed SHA on
+both aipify-platform and aipify-platform-iz5z. Stop on wrong repository/environment or
+overlapping changes until owners coordinate. A1 owns integration. Targeted path discovery
+only; no weeks of rediscovery, broad audit or repeated YES packs for previously applied
+unchanged work.
+
+Read and use the existing assignments/RESULT files, particularly:
+- AIPIFY_AGENT1_FINANCE_COMPLETE_MASTER_V1 (incl. Product Catalog Commission Sales Flow).
+- AIPIFY_VARIANT_COMMISSION_PRODUCTION_PERSISTENCE_ACTIVATION_V1 and E2E_V1.
+- AIPIFY_AGENT_1_NATIVE_SELLER_APP_COMMERCIAL_OPERATIONAL_COMPLETION_V5 and V6.
+- AIPIFY_AGENT_1_COMPLETE_FAMILY_PRODUCT_CATALOG_PRICING_STORE_V7 and latest corrections.
+- AIPIFY_AGENT_1_SELLER_PRODUCT_CATALOG_PLATFORM_COMPLETE_V1.
+- AIPIFY_AGENT_1_ADMIN_LICENSE_COMPLETE_ACTIVATION_V2.
+- Commercial activation policy, reconciliation, actual provider webhook and payout code;
+  Core master-registry contract and Global Language Center contract.
+Historical commission persistence gate:
+  VARIANT_COMMISSION_PRODUCTION_PERSIST_ACTIVATION
+Historical route: /platform/sellers/commission-rates; native seller:
+  /app/sales-partner/products; shared detail: /app/explore?product=...
+Locate actual routes for merchant products/import, company commissions and Finance instead
+of creating new routes just because a familiar name cannot be found.
+Prior components e.g. VariantCommissionFields, seller-aipify-catalog-load.ts,
+seller-sales-products.ts, grow-with-aipify.ts are starting points; verify current paths.
+
+Prior reports (not newly independently attested by this work order):
+- PR #500 and old variant-rate persistence activation/test work exists; percent on a
+  one-time variant was already specified, zero vs null and versioning addressed.
+- #1029/#1031/#1034/#1036 catalog/referral and publication work; #1041 canonical Core seed,
+  #1047 product-register corrections; #1049/#1054/#1058 store polish; #1062 LIVE.
+- Core 11 managed product identities + existing Voice preserved; original 51 price binding,
+  Storage 12 and Space Packs 4; latest agent reported 67/67 Stripe LIVE RO PASS.
+  H (four space pack bindings) was reported applied, 3000 FAQ entries / 50 active products,
+  no charge, checkout or sales publication opened by H. Never reapply those unchanged binds.
+- #1057 seller catalog was held pending V7 commercial readiness. This assignment supersedes
+  that circular ordering: reconcile #1057 and any superseding code; safe read-only seller
+  catalog/commission UI must be integrated before Demo, if required checks pass and existing
+  registry/readiness constraints hold. This is NOT checkout/purchase authorization.
+- V7 commercial completion is not proven; Demo intentionally deferred by owner.
+- Recent owner QA found administrative grant and Product Layers inconsistencies. Existing
+  A1 license assignment must be completed/reconciled first on those paths; do not re-open
+  unrelated license engine. No customer assignment by Cursor; grants must work permanently
+  via the UI. Product available != licensed for a particular company.
+
+Produce one short implementation map before changing files:
+  surface -> current component/API/RPC/table or domain event -> authoritative owner ->
+  already works / missing / blocked -> assigned agent.
+Use actual repo evidence, no invented tables, credentials, prices, endpoints or file names.
+Identify exact legacy/fallback paths to retire safely. This map is a coding handoff, not
+a new standalone discovery project or reason to stop implementation.
+
+======================================================================
+03. PARALLEL OWNERSHIP — ONE CONTRACT, ONE DELIVERY
+======================================================================
+AGENT 1 — commercial lead, final integration, finance authority.
+- Own product administration business writes, Aipify and merchant commission policy/rules,
+  rule versioning, shared calculation/qualification engine, attribution, sale transitions,
+  Stripe/external payment adapters already contracted, ledger, settlement, reconciliation,
+  Finance/statistics read models and financial UI.
+- Own Platform commission administration and company financial views; coordinate shared
+  editor component interfaces with A7. Own protected changes/YES package, integration
+  branch, conflict resolution, final E2E and single consolidated RESULT.
+- Complete prior admin/license and V7 prerequisites; no parallel recreation.
+
+AGENT 2 — limited shared Core assistance, not independent financial implementation.
+- Confirm authoritative product/variant identity, provider scope, lifecycle/channel/order
+  state, media/content, cache/event invalidation, shared permission/read contracts, Global
+  Language Center dynamic locale registry. Coordinate exact existing RPC/contract extension
+  with A1; A1 is the owner of any commercial schema and financial transitions.
+- Link scoped Kompis retrieval/navigation to canonical commercial read results. No hardcoded
+  owner questions or separate FAQ answers; no raw evidence dump or private financial data.
+- Supply A1/A7 a short contract handoff and targeted tests. Preserve ongoing Kompis work
+  and public frozen Website Kompis chain. No duplicate Core gateway or independent SQL apply.
+
+AGENT 7 — one bounded product-administration UI/integration module for this assignment.
+- After current Kompis Bedrift task is safely closed, own shared product-list actions and
+  editing UX, ordering, import product list/settings integration, app/merchant and seller
+  product read presentation incl. shared product detail and exact commission display.
+- Use A1 editor and server actions and A2 contracts; do not own financial calculation,
+  rates persistence, ledger, payout or external connector provisioning.
+- Implement consistent Platform product-list and merchant APP product-list components in
+  coordination with A1; use existing UI/routes and preserve the approved product store.
+- Handle UX, accessibility, all dynamic languages and actual rendered verification.
+  No Booking/Rental module build or Marketplace work.
+
+All three: one shared integration agreement (actual types, IDs, permissions, save/readback,
+status/invalidations, error mapping, tests). Assign unique file owners before coding.
+Use coordinated branches/PRs only where needed for safe parallel work. A1 integrates
+dependent changes and runs combined checks; no isolated partially wired UI merged as
+"complete", no competing contract edits, no duplicated protected SQL requests. A1 may
+merge backward-compatible prerequisites when safe/green. A2/A7 send evidence to A1, not
+separate customer-facing closure claims. A1 owns end-to-end delivery. Do not restart A3–6.
+
+======================================================================
+04. GLOBAL SINGLE SOURCE OF TRUTH AND PROPAGATION — NON-NEGOTIABLE
+======================================================================
+Aipify is a BOS. Core owns product identities, variants, terms, approved content/media,
+provider ownership, catalog lifecycle, channel publication, ordering, capacity, price
+references, commercial rule configuration and canonical domain records. Stripe/authorized
+external commerce providers are authoritative for actual external payment evidence.
+Represent these boundaries accurately; no parallel local storefront products or money
+calculations. For imported merchant products use the existing tenant catalog with source
+references, not a second hardcoded Aipify product registry.
+
+One update to a canonical product propagates automatically to relevant authorized:
+  Platform product register / Product Layers / licenses / commission editor /
+  APP product store and product detail / merchant catalog and import / seller product list /
+  product selection and referral link / Grow / Kompis / applicable public offer pages.
+Do not confuse product availability with tenant license status or sales/purchase eligibility.
+Keep the independent dimensions:
+  master active/deactivated; APP channel publish; SALE channel publish; offer purchasable;
+  relevant module operational; user's valid entitlement; seller relationship/certification;
+  commission configured and effective.
+A published offer may be visible while purchase is closed; a licensed product can be
+opened even when new sales paused. Available = pale-green badge when true; licensed/
+active = truthful tenant status; paused/unavailable distinct. No misleading green checkout.
+Display correct Norwegian terms, not generic "Standard" if actual variant Starter.
+
+Use canonical approved purple icon-images (existing good icons preserved), media links,
+titles, descriptions/benefits, variant price/capacity/interval/quantity and applicable
+tax label across all views. Do not override images inside individual panels. New product
+created through authorized registry becomes available in relevant administrative selectors
+and, on publication, relevant APP/seller views automatically with NO new frontend row or
+language list. Not automatically purchasable/commission-bearing without proper settings.
+Changes persist after full reload, relogin and across instances; use existing cache mutation/
+revalidation mechanism, version conflicts handled and stale/error states truthful.
+Retire sealed catalog fallback as an independent sale source where canonical Core is
+authoritative. On read failures keep eligible existing opens safely, no invented products,
+prices, zero figures, links or purchase availability. Existing trusted manifests remain
+reconciliation evidence, not a second editable catalog.
+
+GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH: all locale choices, translation targets,
+terms translations, product editors, filters and any assistant language logic use active
+authoritative registry (current languages + new configured languages without code changes).
+No local seven-language arrays or fake translations; preserve actual provider availability
+and unsupported/missing/draft state. Existing GLC persistence activation remains protected;
+do not falsely claim multi-instance persistence until verified. No paid translation here.
+
+======================================================================
+05. PROFESSIONAL SHARED PRODUCT LIST AND THREE-DOT MENU
+======================================================================
+In Platform Products and APP Sales Partner > Salg og provisjon > Produkter, including
+imported products, use existing responsive list/table with product thumbnail/name,
+category/type, customer price/interval, relevant visibility/status, commission summary
+and right-aligned ellipsis (vertical "..." icon). Reuse existing columns where sensible.
+Do not create a new page or a huge set of inline buttons. Search, filters, pagination,
+compact row height, aligned numbers, tooltips for icon-only actions, real loading/errors.
+Use existing design tokens/typography/Lucide icons, low-contrast neutral separators,
+Aipify purple accents and pale-green active badges; avoid raw IDs/technical badges.
+APP_CONTENT_MAX_WIDTH_PX=1560; px-4 sm:px-6 lg:px-8. Follow existing Platform layout.
+Mobile uses accessible overflow/list layout; keyboard/tab/Escape/outside click, focus
+returns to ellipsis, no clipped menu or floating Kompis collision.
+
+Menu for AUTHORIZED company/platform product managers only (not individual seller):
+  Rediger                Pencil             open existing editor on selected product
+  Provisjon              Percent            open same shared commission editor scoped
+                                             to this product, all actual variants/periods
+  Salgsstatistikk        Chart              scope existing stats to this product
+  Forhåndsvis            Eye                open real shared product presentation
+  Flytt opp              Arrow up           persist rank, disable at actual group boundary
+  Flytt ned              Arrow down         persist rank, disable at actual group boundary
+  Pause / Aktiver        Pause / Play       truthful lifecycle, confirmation as appropriate
+  Arkiver                Archive            remove from active sales, preserve history
+  Slett                  Trash, destructive only safe eligible unused drafts, confirm
+Group related actions with separators; destructive group last, red; state-specific labels.
+Menu must execute real canonical operations, not navigate to unimplemented placeholders.
+If role/dependency prohibits an action, show meaningful reason rather than fake success.
+
+Ordering: existing Core sort/rank field if available, one persisted default order in owned
+catalog/category, consumed by relevant published views, with only existing/explicitly
+configured central channel-specific override if needed. No client-array reorder, no
+per-page local preference masquerading as catalog order. Flytt opp/ned changes relative
+position within intended canonical group even across pagination; filters and alternate
+sort cannot silently reorder wrong neighbors (disable and explain if ambiguous).
+Atomic rank update, conflict handling, stable tie break, reload and second session proof.
+Optional drag handle only if already supported with the same write path; arrows required.
+No change to order in the external Shopify/Woo store by this action.
+
+Pause stops NEW offers/links/checkout according to existing lifecycle, does not revoke
+already paid licenses, active contractual subscriptions, settled history or earned
+commission. Existing in-flight transactions and already attributed customers follow
+contractual eligibility, not silently cancelled. Activate checks data/readiness/role;
+publication channels remain independently editable. Archive keeps historical resolution.
+Delete must not remove anything referenced by prices/subscriptions/orders/referrals/
+commission/settlements/entitlements or audit. Used product -> archive, not hard delete.
+No automatic Stripe deletion, external store deletion or historical cascade. Actual
+Production destructive schema/data mutation by agent is prohibited. An owner UI deletion
+of truly unused draft uses existing approved authorization and clear confirmation;
+otherwise keep safe archive and explicit blocker. Imported source identity must not
+reappear by surprise on resync (respect existing import exclude/tombstone mechanism).
+
+Also expose the same commission editor from existing Platform Provisjonspriser and
+merchant settings/default policy; a shortcut, not three versions of the form.
+After save, server readback of effective rule/version and displayed commission, no cache
+only success. Product row should say e.g. "20 % · Engangsprovisjon" or "Ikke konfigurert".
+New rates configured by Svein himself; agent must not invent or populate actual amounts.
+
+======================================================================
+06. IMPORT PRODUCTS — MAKE THE REAL MERCHANT FLOW WORK
+======================================================================
+Existing Commerce Integration Center / Connect and merchant product import (Shopify
+first, WooCommerce where implemented/authorized) must join the above canonical flow.
+Do not create another integration client, OAuth vault, tracking system or webhook.
+Use existing verified connection and source product/variant identity scoped to merchant/
+connection. Source price/currency/tax/availability update according to existing mapping.
+Map once with stable IDs, no duplicates on retry/reimport. Imported product enters
+draft/merchant register, configurable commission on the import product row immediately
+via the three dots (or existing edit step using same canonical editor), with clear missing
+mapping/pricing state and no sale eligibility until actual approvals/prerequisites.
+Saved commission/order/local publication survive repeated imports, price sync and source
+changes; surface conflict/removed source truthfully. Source-owned product facts vs
+merchant program-owned commission/terms/order are distinct. The sync should never
+overwrite a merchant commission or publish a draft by accident. External removal must
+not erase history or create commission from a click. Don't assume a Shopify purchase is
+paid merely because webhook delivered; verify signed/qualified payment.
+
+Publish through existing program catalog so approved seller sees exactly correct product,
+variant, price/period and commission, and uses established source-specific attribution.
+One external order mapped to same canonical sales/commission read models. External
+merchant owns payment/seller commission liability, not Aipify revenue.
+Use one existing real integration in isolated authorized Staging for vertical proof.
+If no authorized connector/test store, exercise supported adapter in isolated fixtures
+and report provider E2E BLOCKED, not PASS. No live connection, credential changes, real
+customer store/sync or outbound test charge without specific authorization; do not touch
+UnoNight production Shopify. Do not restart prior Agent 5 to expand scope.
+
+======================================================================
+07. SHARED COMMISSION EDITOR — PROFESSIONAL, USEFUL, PERSISTENT
+======================================================================
+Existing /platform/sellers/commission-rates and merchant Sales Partner settings must
+operate the same variant editor and canonical persistence. Group per product and plan/
+variant. Real pricing (currency/tax treatment) shown per billing interval. Do not let a
+single product-level rate silently overwrite all variants or year vs month.
+A compact grid/rows for existing registered plans, columns:
+  Pakke | Pris per måned | Provisjon måned | Pris per år | Provisjon år.
+One-time or other real intervals appear explicitly in their own rows; no fake interval.
+Open selected variant/period's detailed editor drawer/modal, not separate page. Use roomy
+two-column fields where appropriate, concise help, clear validation and save/cancel.
+Show effective rule and source (program default or product/variant override); explicit
+inherit/reset confirmation. Product menu opens focused product variant table. Global
+program settings use the same term model and calculation, not a duplicated engine.
+Keep internal rule IDs/version visible only in audit/detail if useful to admin.
+
+Separate independent settings:
+ A. Amount model: fixed monetary amount | percentage (%) | no commission.
+    Currency follows canonical offer/policy; explicit zero valid, unset/inherit distinct
+    from zero/disabled and read failure. Never coerce blank to 0. Invalid values rejected
+    by server (negative or nonfinite, percent outside allowed 0–100, invalid currency/
+    precision, invalid period, conflicting or unsupported configuration).
+ B. Frequency: Engangsprovisjon (once) | Gjentakende (each qualifying period).
+    One-off orders cannot be recurring; no hidden inherited invalid recurring rule.
+ C. First qualifying payment: first paid period / second paid period / supported positive
+    configurable N for subscriptions where policy allows. Annual, monthly and one-time
+    independent. One-time purchase qualifies only on confirmed payment where enabled.
+    For recurring: duration e.g. fixed number of qualifying commissions or while active
+    according to supported/approved policy; show start, end and effective terms.
+ D. Terms: qualification requirements, waiting/approval delay if configured, refund/
+    chargeback/cancellation handling, add-on/quantity eligibility and payout cadence
+    (reuse existing approved settings; do not invent merchant payout policies).
+ E. Version/status: draft vs saved effective rule, effective date, audit, actor, source;
+    variant-level override and inheritance with preview, explicit scope before activation.
+
+Show a live illustrative example via the same canonical calculation, not a client-only
+formula or earned amount. For example fixture price 1,000 NOK excluding VAT, 20% = 200 NOK;
+at actual eligible net after discount 800 NOK, 20% = 160 NOK. Fixed example 300 NOK =
+300 NOK for a qualifying sale when fixed per sale is selected. Illustrations are not
+Aipify real rates; do not seed them in Production. Distinguish fixed per sale vs per
+quantity/line in supported add-on rules. No silent multiplication.
+
+AIPIFY GROUP AS PROGRAM — OWNER DECISION:
+ - Engangsprovisjon only, not renewal commissions.
+ - Monthly subscription: qualifies at second distinct genuine successful paid billing
+   period; first successful month is registered/pending, no payable earnings.
+ - Annual subscription: qualifies on first genuine successful paid annual period.
+ - One-time paid offer: only if explicitly eligible and configured.
+ - Both fixed amount and percentage now supported for Aipify; owner decides per product,
+   variant and period. This supersedes older "fixed only/no percent" wording.
+ - Trial/free/admin license grants, unpaid invoices, failed payments and clicks never
+   generate commission or count as qualifying paid periods.
+OTHER MERCHANTS:
+ - Choose fixed/%/none and one-time/recurring with first/second/configurable supported N,
+   independently by variant and available period. Can use program default or valid override.
+ - No Aipify-specific earning logic hardcoded for other businesses. No recurring commission
+   activation for Aipify just because engine supports other programs.
+ - If a desired policy is not currently implemented, finish it on the one canonical engine,
+   isolate/test it and gate protected production activation. Do not present a fake toggle.
+
+Rate resolution deterministic within authorized program: exact offer/variant+period
+override -> configured product/default where supported and compatible -> program default;
+explicit none/zero stops inheritance; unresolved or unavailable stops miscalculation.
+Map existing legacy/product defaults without implicit data changes. No individual seller
+custom-rate feature unless already supported/approved; if existing, preserve and document
+precedence, validate no cross-program override.
+
+======================================================================
+08. COMMISSION TERMS AND CALCULATION CONTRACT
+======================================================================
+Seller sees the actual commercial terms before sharing/sale and can open corresponding
+terms from product row/details and commission ledger. Use existing program terms/document
+version infrastructure. Terms and executable policy must match permanently. Use clear
+localized summary of fixed/% basis, payout frequency, qualification start and duration;
+terms changes apply prospectively with effective timestamp/version and any existing
+required seller acceptance. Preserve prior acceptances. Do not silently replace a signed
+agreement or implement new legal language/acceptance policy without owner review. Flag
+owner/legal decisions rather than inventing them. No retroactive recalculation of historical
+commissions simply because rate changes. Record applied rule and terms version snapshot
+on attributed sale using existing contractual effective point; for monthly Aipify record
+it when sale/subscription attribution is established under applicable terms, then qualify
+against snapshot. If existing terms semantics differ, surface concrete conflict first.
+
+One server-side calculation using actual verified eligible paid net excluding VAT after
+discounts/refunds (consistent with established commission policy). Exclude unrelated
+lines/fees/shipping unless expressly covered by existing policy. Percent uses exact
+eligible amount with currency-appropriate minor units and deterministic rounding,
+not list price, client float, whole order including tax, fake FX or full subscription
+annualization. Fixed uses explicit unit/line/order semantics from rule. For multi-line
+orders, allocate discounts/refunds consistently across actual eligible lines; do not
+double-count. No combining currencies without an approved conversion rule. Store source
+money values/currency, economic line/order/subscription/period key, provider/tenant/
+seller/program/variant/interval, eligibility, rule ID/version, attributable quantity,
+net basis, commission minor units and timestamps; follow existing storage contracts.
+
+For one-time subscriptions, count distinct genuine paid billing periods for that valid
+subscription/offer under established policy; webhook duplicates, failed attempt then
+successful retry, zero/trial, proration-only, invoice replay or multiple events for a single
+period do not inflate count. Out-of-order payment events reconcile without early
+qualification or duplicate award. Second month is NOT 30 days after signup. First annual
+not 12 monthly payments. Recurring starts at configured N, each eligible period once,
+ends with configured duration/contract cancellation. Refund/chargeback or correction
+before/after qualification/payout is a traceable adjustment/reversal with rules for partial
+refund and retry; never erase historical rows. Unclear policy (e.g. refunded paid period,
+replacement during plan upgrade, first vs renewal discounts/seat changes) resolved via
+existing explicit policy and tested; if not defined, do not invent a financial obligation.
+Require owner decision, hold ambiguous qualification, show actionable reason.
+
+======================================================================
+09. SELLER CATALOG AND PERSONAL REFERRAL
+======================================================================
+Complete the queued #1057/native seller catalog work within this assignment. Individual
+Aipify Selgerpanel under APP and merchant authorized program seller roles are distinct
+from customer license/Sales Partner program admin. A seller need not buy a Business
+subscription or Sales Partner just to access authorized own seller functions.
+Use approved compact four columns, grouped by actual product/provider/category:
+  Produkt | Kundepris | Din provisjon | Personlig salgslenke.
+Monthly/year switch, one-time distinct, quote-only separate, proper prices and interval.
+Product name opens existing complete APP product detail in seller context using shared
+canonical approved image, benefits, package cards/capacity, price and conditions. No
+obscure info popup, oversized duplicate store, duplicate CTA or confusing customer buy
+action when acting as seller. Use approved product layout, no redesign of agreed store.
+Product commission displays configured fixed NOK or percent with qualifying terms,
+e.g. "20 % · Engangsbeløp etter andre betalte måned"; percentage example from actual
+canonical listed eligible basis only if explicitly labeled illustrative, not guaranteed.
+"No commission", zero, not configured, unavailable, certification required and inactive
+must be distinct. Never fabricate estimated rates or silently show 0 on failed reads.
+Only published SALE and seller-eligible offers show actionable sales controls. Keep
+authorization at server; approved product detail/Academy links for needed certification.
+Personal link with actual Core-issued token, stable exact product/variant/interval;
+reuse current /r/{token}/p/{productKey::variant::interval} or verified equivalent. Copy/
+share real URL, no fabricated tokens, no links for closed/unauthorized offer. No external
+send triggered just by copy. Preserve seller identity and attribution across registration,
+trial, login, checkout, verified payment; no client-trusted seller metadata, no silent
+reassignment of an existing customer or cross-merchant sale. Respect actual referral
+policy, consent and attribution window. No forced upsell/purchase for seller.
+
+======================================================================
+10. VERIFIED SALE -> ENTITLEMENT -> COMMISSION -> ALL READ VIEWS
+======================================================================
+Aipify own SaaS chain:
+  seller selects published offer -> verified personal URL -> ordinary customer journey
+  -> trusted checkout server selects matching Core Stripe price -> provider confirms
+  actual payment -> idempotent processing -> correct product/plan/interval/quantity
+  -> entitlement + capacity -> schema/RPC/permissions/validation/smoke -> module/menu
+  -> linked receipt/invoice -> attributed sale record -> qualification snapshot/ledger
+  -> approved payout preparation -> verified payment record -> reconciliation/report.
+
+Merchant chain:
+  approved company product or verified imported source offer -> authorized seller link
+  -> actual merchant checkout/order -> signed provider verification and tenant/connection
+  mapping -> deduped actual sale/line and applied policy -> commission ledger -> same
+  company and own-seller read projections -> authorized merchant settlement.
+Merchant checkout/payment does not create Aipify module license or Aipify SaaS revenue.
+Clicks/leads and pending checkouts separate from verified purchases.
+
+Reuse existing finance/commerce/orchestration contracts and idempotent event handlers.
+Store durable canonical sale/payment/commission identifiers; replay/duplicate events
+cannot create duplicate sale, license, receipt, commission, settlement or notifications.
+Handle webhook lag, payment with failed activation, missing mapping, rule unavailable,
+reconciliation backlog. Use established incident/retry paths and existing notifications
+where scoped/operational; no false sent state, no new workers/transport or actual sends
+without approval. Ordinary permissions and existing license/role/FInance RLS unchanged
+unless a demonstrated scoped gap requires authorized fix. No public Website Kompis chain
+edits. Existing admin grants remain administrative zero payments and never earn commission.
+
+Views that MUST be joined to same ledger and same domain definitions:
+  1. Aipify Platform Sellers -> product commission editor / individual seller/sale history.
+  2. APP individual seller -> My products, Salg og provisjon, earnings and payout history.
+  3. APP merchant Sales Partner -> Oversikt, Salg, Provisjoner, Produkter, Oppgjør, Rapporter.
+  4. Platform sales/product/seller statistics and existing Finance/Analytics: actual
+     Aipify revenue, actual attributed sales, eligible/pending commission, outstanding,
+     paid, reversals, etc. Third-party merchant operational aggregates only where already
+     authorized by Core, separately labeled; never count merchant turnover or payout
+     liabilities as Aipify revenue, never expose private merchant/seller bank information.
+  5. Customer -> actual order/subscription/receipt/license/capacity and permitted module.
+All relevant reads filter by authorized provider/program, seller, product/variant, period,
+currency and status; same date/timezone and inclusion rules, clear distinction sale date,
+earn date and payment date; drill-down to underlying records and export using identical
+source. No hardcoded charts, demo KPI values, sums across currencies or zero on unknown.
+Gross vs net/tax/refund and commissions clearly separated. Preserve lawful financial/
+accounting source, no duplicate invoice/Fiken posting. Existing KPI definitions used
+consistently; no duplicate sale counts on variants/refund/retry.
+
+Statuses use existing canonical state machine mapped to understandable Norwegian:
+ Registrert / Avventer kvalifisering (e.g. first paid month)
+ Provisjon opptjent (qualifying event satisfied)
+ Godkjent / Klar til utbetaling (as actual approval/payout policy permits)
+ Under oppgjør (reserved/being processed)
+ Utbetalt (only when actual payment evidence recorded)
+ Justert / Reversert (traceable refunds/disputes/corrections)
+Do not substitute display labels for persisted states. Preserve existing manual-review
+and approval requirements; eligible vs payable distinct. Show amount and reason/date
+on seller and company details. Keep pending estimates separate from earned totals.
+
+======================================================================
+11. PAYOUT / OPPGJØR AND FINANCIAL RECONCILIATION
+======================================================================
+Complete and verify the existing settlement feature. The company owner/authorized
+finance role can filter period, seller and currency, see eligible unpaid commissions,
+generate settlement statement (oppgjørsbilag/utbetalingsgrunnlag) for selected eligible
+items, review totals and approve/prepare under existing policy. Seller sees own
+earned amount and payout status/history/proof permitted by role, not other sellers.
+Aipify pays manually via company-approved method; no automatic bank transfer, Stripe
+Connect transfer or new payment processor. Merchant is payer for own program, same
+existing reusable settlement contract scoped to merchant. Do not assume a payout method
+or settlement threshold/date not configured. Use existing secure profile and bank
+masking, IBAN/BIC where applicable, fail closed on missing permission/key/data;
+do not expose banking details in ordinary tables, exports, logs, Kompis or test reports.
+Known CSP bank encryption/key gate may remain unresolved; if needed, use separate scoped
+protected approval, no weakened storage, key reuse or secret reads. Do not restart A6.
+
+Preparation reserves eligible ledger items atomically for a single scoped settlement.
+Do not include unearned, blocked/disputed, reversed or already settled items; prevent
+duplicate payouts under concurrent operators and retries. Review seller, currency,
+covered sales/commission, reversals, payout eligibility, amount and settlement reference.
+Generate durable unique reference and downloadable current approved settlement statement
+via existing renderer if present; clear document type (statement is not proof of bank
+payment and not automatically a tax invoice). Existing accountant/accounting conventions
+and protected approvals apply to accounting export/self-billing if supported; do not
+claim legal/tax compliance or create duplicate invoices. Localize via GLC.
+Once real external manual payment is made and authorized finance operator records actual
+evidence/reference/date, transition exactly once to paid and reflect in ledger, seller,
+merchant/Platform totals and history. No fake payment proof. Cancellation/release/
+failure/crash/partial settlement recovery, later reversals and adjustments audited.
+Use real linked records, masked details and deterministic totals. Reconcile eligible,
+reserved, paid and adjusted balance. Actual payouts, marking real payout paid by agent,
+financial corrections, emails and any bank integration require separate exact owner YES.
+
+======================================================================
+12. KOMPIS — CONNECT, DO NOT PROGRAM INDIVIDUAL QUESTIONS
+======================================================================
+Agent 2 supports this narrow existing capability. Authorized contextual Kompis in
+Platform, APP merchant and Selgerpanel can retrieve published eligible product info,
+current scoped rates/terms, own seller sales/earnings/payout status and explain how to
+configure or administer via actual allowed capability and real links. Ground answers
+in the existing Core data, not hardcoded question/answer pairs. Cannot read unrelated
+tenant or private bank data; not configured/unverified stated honestly; do not promise
+income or create fake statistics. Explain example vs actual. Få hjelp av Kompis;
+natural language matching the question, dynamic locales, meaningful links and contextual
+actions. Any proposed rule is a draft, owner confirms actual authorized save through A1
+writer. No autonomous commission changes, publication, payouts, payment or financial
+actions; no paid translation/model activation. Preserve already approved floating dock
+and existing layout; if touching chat scroll, use existing shared auto-follow behavior
+and preserve user manual scroll, not module-specific hack. No expansion of wider
+Kompis assignment here; use existing shared orchestration and cached scoped data.
+
+======================================================================
+13. CONTROLLED DELIVERY AND PROTECTED ACTIONS
+======================================================================
+Proceed in this order (parallel A2/A7 after contract alignment):
+  I   Current A1 admin license/product status and V7 prerequisites reconciled.
+  II  Existing canonical rules/terms/identity/read-write contract + shared menu/editor.
+      A1 engine / A2 scope+registry / A7 product UI+import+seller catalog in parallel.
+  III Connect verified payment, entitlement, attribution, ledger, statistics, settlement.
+      Complete shared screens and safe isolated vertical journeys. Fix failures at source.
+  IV  Combined acceptance, current HEAD CI + both Vercel, merge safe code LIVE;
+      report remaining concrete protected prerequisites and exact consolidated scope.
+  V   Owner configures actual Aipify rate values in ordinary UI, checks all products/
+      variants/month/year and terms, seller list and product/merchant admin flow.
+      Agent supports verification only; no guessing actual rates.
+  VI  Only AFTER owner explicitly confirms readiness for Demo, use existing commercial
+      activation sequence and scoped authorization for ordinary test. Owner wants to see
+      real sale/commission with Demo. Do not demand Demo now, assign a real customer
+      trial/grant, create account or execute live purchase, or close job based on that
+      future test. Preserve prior planned roles, approved seller and ordinary org
+      isolation; never use seller-only membership as paid customer entitlement.
+
+Use existing V7 known approvals/results; no duplicate SQL or Stripe creation. The checkout
+allowlist, flags, first purchase, Design Pack, Booking/Rental readiness and any remaining
+protected activation remain independently scoped. Token H was reported applied; verify
+read-only, do not re-apply. Current production project qbcqoixhrvhnuwphefvw and staging
+auedugihkduoaikfusqe are prior reports; verify actual binding/environment before action.
+Staging preview must demonstrably isolated; no synthetic traffic on Production.
+No keys/Stripe/SQL/protected Production config or data writes without exact scoped owner
+YES (target, commit, hashes, expected delta, forward/rollback/verify, no unauthorized
+customer changes). No live real purchase, refund, payout, external email, integration,
+commission rate data changes or grants by Cursor on behalf of owner. Existing previously
+authorized ordinary protected gates not rerun casually. A1 consolidates only truly
+missing actions per environment/sequence; independent safe implementation continues.
+Routine authorized owner-operated UI after approved deployment should work without
+agent intervention, respecting server roles, CSRF/replay, tenant isolation and audit.
+Never disable permissions/certification/readiness or fake success just to make UI green.
+
+Ordinary code: targeted tests, relevant integrations and TypeScript/production build,
+both Vercel checks for actual current commit green -> auto merge/deploy LIVE under
+standing rule. Do not ask repeated approval for ordinary code. No excessive redundant
+documentation, preview cycles, unrelated redesigns or reopening completed work.
+One coordinated integration branch/release plan; if necessary safe backward-compatible
+small prerequisites may ship without claiming complete. Verify actual Production deploy,
+runtime where previously authorized, no secrets in outputs. Do not merge failing changes.
+
+======================================================================
+14. END-TO-END ACCEPTANCE — MANDATORY, NOT A CHECKLIST OF MOCKS
+======================================================================
+Use existing safe isolated Staging/sandbox, deterministic fixtures and authorized
+test actor roles on actual UI/API/Core reads and writes. Unit tests complement, not
+replace, vertically connected tests. No real customers or money. Do not print credentials,
+bank details or private customer data. Evidence includes anonymized durable IDs or
+correlation refs, actual routes, state transitions and before/after/readback for test
+scope; screenshots of rendered UI and actual source, not mockups, when auth available.
+For blocked provider/owner access report exact NOT_RUN/BLOCKED and why. Test new product,
+rate, order and locale through shared system, not by writing parallel fake projections.
+
+T01 REGISTRY: create a synthetic isolated product with media/variant/interval/capacity;
+    appears in correct admin selectors/Product Layers/editor automatically. Publish
+    permitted channels independently; APP, seller and other authorized projections
+    pick up same name/image/content/rank/price/availability; no local overrides.
+    Change canonical media/status and read after reload/second instance. Preserve license.
+T02 MENU: every enabled ellipsis action goes to correct real entity; edit/readback, scope
+    stats and preview, pause/resume stops/permits correct NEW actions, archive history,
+    guarded delete (unused draft only), wrong-role/tenant denied. Move up/down persists,
+    filtered/edge/concurrent cases correct; no external delete or reorder.
+T03 IMPORT: authorized isolated Shopify/other existing adapter imports product + variants,
+    owner sets commission using same row menu, save/readback, rerun import no duplicates,
+    retains rate/order and correct IDs. Publish and seller shows correct data.
+T04 EDITOR: Platform and merchant share rate editor and persistent Core version. Per
+    actual month/year/one-time, fixed, percentage, none, explicit 0, unset/inherit,
+    unavailable, invalid fields and conflict/save failure. Reload; no false success.
+T05 TERMS: independent month/year/one-time settings; Aipify one-time, merchant alternatives,
+    publisher/read visibility, prospective version change, old sale keeps snapshot.
+    Test approved eligibility, term compatibility, valid duration/beginning and audit.
+T06 SELLER: real four-column compact list, grouped dynamic rows, same approved icon/detail,
+    monthly/year switch, actual commission/terms, no duplicate UI, seller-only role works;
+    certified eligible seller receives exact link, suspended/unauthorized/closed/uncertified
+    blocked appropriately. No cross-seller token leakage; referral preserved to checkout.
+T07 AIPIFY MONTHLY: isolated verified first paid monthly period produces sale, correct
+    entitlement/capacity/menu/receipt, seller/Platform registered and no earned payout.
+    Failed/zero/trial/duplicate/retry cannot prematurely qualify. Distinct paid second
+    period makes exactly one correctly calculated commission; third -> no renewal award.
+T08 AIPIFY YEARLY + ONE-OFF: first genuine annual qualifies once under annual rate;
+    one-off only configured. No fabricated price; correct license/entitlement result for
+    enrolled variant in safe test. Reconcile known 67 Stripe price bindings read-only;
+    verify supported products/variant policy/capacity mappings, not recreate them.
+T09 MERCHANT FIRST PAYMENT: verified actual eligible source sale/event on approved
+    isolated connector, fixed/percentage first period case earns only configured amount;
+    no Aipify revenue/entitlement granted. Verified seller/program/tenant/variant line.
+T10 MERCHANT RECURRING: first/second/N start + finite/while-active where configured; only
+    eligible unique paid periods. Cancellation, expired duration, failed payment and
+    duplicate/out-of-order event cannot create wrong award. Same shared engine as T07.
+T11 CALCULATION: net ex VAT, discounts, partial returns, multi-line, quantity and precision
+    cases. Fixed, percentage, zero/unset, currency precision/unsupported cross FX; same
+    formula for server preview and financial records. Example 800 NOK * 20% -> 160 NOK;
+    test calculated values only in isolated fixtures.
+T12 REFUND/DISPUTE: refund/chargeback before earned, after earned and after paid; correct
+    correction/adjustment with historical ledger and balances, no deletion or duplicate.
+T13 STATS: same traceable sale + rule + ledger IDs and amounts visible in seller, merchant
+    (where own scope) and authorized Platform/Finance. Filters/exports/drill down match,
+    no merchant revenue mixing, verified zero vs missing, no mixed-currency sum.
+T14 OPPGJØR: prepared payment statement reflects eligible amount; reserve once, concurrent
+    and retry safe; failure/cancel/release audited; synthetic test payment-evidence
+    recording transitions exactly once to paid; own seller history/admin totals agree.
+    No actual payout/money movement; report real payment NOT_RUN unless later authorized.
+T15 PERMISSIONS: two tenants, two sellers, provider-scoped queries/writes/exports,
+    disallowed unsafe actor/unauthorized product/variant/financial fields denied. Test
+    server paths and UI; no payment callback trusting client or unauthorized metadata.
+T16 ADMIN LICENSE REGRESSION: authorized owner test grant uses same real path and
+    expires per policy, no second approval click, no actual paid sale/commission/Stripe,
+    preserve customer rights and correct Product Layers/menu; no real customer assignment.
+T17 LANGUAGE: newly enabled synthetic locale dynamically appears in all applicable
+    selectors, product/terms translation targets and filters, source excluded from
+    target list. Deactivate removed according to policy, honest unsupported state.
+    Render current active locale set and professional NO labels; no module-local arrays.
+T18 KOMPIS: ask varied unseen paraphrases about available products, commission rates,
+    qualification, own status and where to edit; source/practical links reflect current
+    scoped data, not hardcoded answers, false amounts or private tenant/bank exposure.
+T19 RENDERED QA: Platform product list with opened menu and commission editor, company
+    imported row/commission editor, seller list/details, sales/commission/settlement
+    views on desktop and representative mobile. Check accessible keyboard, focus,
+    floating dock clearance, price/status alignment and actual interaction.
+T20 RELEASE & RECOVERY: combined current code checks, both deploys READY, realistic error/
+    retry and mapping/activation incidents truthful; no production mutations without YES.
+    Preserve approved app store, lifetime licenses, Finance RLS and public Kompis chain.
+T21 OWNER DEMO (deferred): after owner sets real approved rates and independently agrees
+    ready, authorized Demo ordinary flow shows actual product rights, sale, pending or
+    earned commission as terms permit, correct balances. Second genuine month cannot
+    be faked to accelerate real LIVE proof. Use approved isolated test evidence for
+    renewal logic; do not turn clock / fake payments in Production. Do not execute now.
+
+======================================================================
+15. ONE FINAL RESULT — NO MORE HALF-JOBS
+======================================================================
+A1 collects A2/A7 evidence and reports ONE consolidated RESULT:
+AIPIFY_AGENT_1_2_7_PRODUCT_COMMISSION_SALES_SETTLEMENT_COMPLETE_E2E_V1_RESULT.text
+Use short implementation diff/path map, current commit/PR/merge and both Production
+statuses, source/contract IDs, end-to-end test table T01–T21 with PASS/FAIL/BLOCKED/
+NOT_RUN and links/screenshots where meaningful, exact remaining blockers and owner
+actions. No repetitive artifacts for each individual action. Include operational root
+causes fixed, what was reused vs genuinely required extension, and protected scope
+if necessary. Do not claim "completed" solely from code merge or preview.
+
+Report, independently:
+CANONICAL_PRODUCT_PROPAGATION_PASS=
+SHARED_PRODUCT_ACTIONS_RUNTIME_PASS=
+IMPORT_TO_SELLER_RUNTIME_PASS=
+COMMISSION_CONFIG_PERSISTENCE_PASS=
+COMMISSION_TERMS_VERSIONING_PASS=
+ATTRIBUTION_PAYMENT_ENTITLEMENT_PASS=
+AIPIFY_ONETIME_QUALIFICATION_PASS=
+MERCHANT_CONFIGURABLE_RECURRING_PASS=
+REFUND_REVERSAL_IDEMPOTENCY_PASS=
+CROSS_PANEL_STATS_RECONCILED=
+SETTLEMENT_PREPARATION_AND_RECORDING_PASS=
+GLOBAL_LANGUAGE_CENTER_CONTRACT_PASS=
+TENANT_AND_SELLER_ISOLATION_PASS=
+AUTHENTICATED_RENDERED_QA_PASS=
+CODE_COMPLETE= ; PRODUCTION_LIVE= ; FUNCTIONAL_E2E_COMPLETE=
+READY_FOR_OWNER_RATE_CONFIGURATION= ; READY_FOR_OWNER_DEMO=
+OWNER_RATE_CONFIGURATION_DONE= ; OWNER_DEMO_COMPLETE=
+REAL_PAYOUT_EXECUTED=NO unless separately authorized with evidence
+V7_COMMERCIAL_COMPLETE= ; OVERALL_COMPLETE=
+
+READY_FOR_OWNER_RATE_CONFIGURATION means actual authorized permanent UI save/reload
+works, not merely "can display a form". READY_FOR_OWNER_DEMO requires required UI,
+catalog, rates configuration, seller link, entitlement/commission/statistics and safe
+settlement workflow proven, plus specific Demo prerequisites and authorized actions
+reported. If owner values or protected tests are pending, be explicit. Do not hold
+durably working code hostage to a future real renewal; distinguish readiness, test
+environment E2E and remaining authorized LIVE evidence. Final OVERALL_COMPLETE only
+when required owner-confirmed workflow and scope demonstrably finished; never invented.
+Do not start Marketplace or another module after this assignment. One integrated job,
+then owner decides next work. No extra agents. END.

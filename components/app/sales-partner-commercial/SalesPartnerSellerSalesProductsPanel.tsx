@@ -260,23 +260,37 @@ export function SalesPartnerSellerSalesProductsPanel({
                       className={`${AppLayoutClasses.card} space-y-3`}
                       data-product-id={row.productId}
                     >
-                      <div>
-                        <Link
-                          href={sellerDetailHref(row.productKey)}
-                          className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
-                        >
-                          {row.name}
-                        </Link>
-                        {row.billingInterval === "one_time" ? (
-                          <p className="mt-0.5 text-xs font-medium text-[#7C3AED]">
-                            {labels.sellerProductsOneTime}
-                          </p>
+                      <div className="flex items-start gap-3">
+                        {row.thumbnailUrl ? (
+                          // Canonical Core/registry visual only — never local product art.
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={row.thumbnailUrl}
+                            alt=""
+                            className="h-12 w-12 shrink-0 rounded-lg border border-[color:var(--aipify-border)] object-cover bg-white"
+                          />
                         ) : (
-                          <p className="mt-0.5 text-xs text-[color:var(--aipify-text-muted)]">
-                            {labels.productCommissionTriggers[row.earningTrigger] ??
-                              row.earningTrigger}
-                          </p>
+                          <AipifyIconTile icon={icon} size={20} variant="compact" />
                         )}
+                        <div className="min-w-0">
+                          <Link
+                            href={sellerDetailHref(row.productKey)}
+                            className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
+                          >
+                            {row.name}
+                          </Link>
+                          {row.billingInterval === "one_time" ? (
+                            <p className="mt-0.5 text-xs font-medium text-[#7C3AED]">
+                              {labels.sellerProductsOneTime}
+                            </p>
+                          ) : (
+                            <p className="mt-0.5 text-xs text-[color:var(--aipify-text-muted)]">
+                              <span className="sr-only">{labels.sellerProductsCommissionTerms}: </span>
+                              {labels.productCommissionTriggers[row.earningTrigger] ??
+                                row.earningTrigger}
+                            </p>
+                          )}
+                        </div>
                       </div>
                       <dl className="grid grid-cols-1 gap-2 text-sm">
                         <div>
@@ -330,22 +344,37 @@ export function SalesPartnerSellerSalesProductsPanel({
                           data-product-id={row.productId}
                         >
                           <td className="px-3 py-3">
-                            <Link
-                              href={sellerDetailHref(row.productKey)}
-                              className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
-                            >
-                              {row.name}
-                            </Link>
-                            {row.billingInterval === "one_time" ? (
-                              <p className="mt-0.5 text-xs font-medium text-[#7C3AED]">
-                                {labels.sellerProductsOneTime}
-                              </p>
-                            ) : (
-                              <p className="mt-0.5 text-xs text-[color:var(--aipify-text-muted)]">
-                                {labels.productCommissionTriggers[row.earningTrigger] ??
-                                  row.earningTrigger}
-                              </p>
-                            )}
+                            <div className="flex items-start gap-3">
+                              {row.thumbnailUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={row.thumbnailUrl}
+                                  alt=""
+                                  className="h-10 w-10 shrink-0 rounded-lg border border-[color:var(--aipify-border)] object-cover bg-white"
+                                />
+                              ) : null}
+                              <div className="min-w-0">
+                                <Link
+                                  href={sellerDetailHref(row.productKey)}
+                                  className="font-semibold text-[color:var(--aipify-text-primary)] hover:underline"
+                                >
+                                  {row.name}
+                                </Link>
+                                {row.billingInterval === "one_time" ? (
+                                  <p className="mt-0.5 text-xs font-medium text-[#7C3AED]">
+                                    {labels.sellerProductsOneTime}
+                                  </p>
+                                ) : (
+                                  <p className="mt-0.5 text-xs text-[color:var(--aipify-text-muted)]">
+                                    <span className="sr-only">
+                                      {labels.sellerProductsCommissionTerms}:{" "}
+                                    </span>
+                                    {labels.productCommissionTriggers[row.earningTrigger] ??
+                                      row.earningTrigger}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
                           </td>
                           <td className="px-3 py-3 text-[color:var(--aipify-text-secondary)]">
                             {row.referencePriceLabel ?? labels.sellerProductsValueUnavailable}
