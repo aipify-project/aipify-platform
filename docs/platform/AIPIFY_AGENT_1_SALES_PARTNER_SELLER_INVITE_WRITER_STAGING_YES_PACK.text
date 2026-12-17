@@ -7,18 +7,18 @@ Activate Core seller invitation persist for tenant_commercial Sales Partner prog
 Email provider send stays CLOSED until a separate transport YES with approved test mailbox.
 
 2. CANDIDATES (SHA256)
-GitHub commit: 26dd8b905eb1c36fe3cf0c7fe856efc86084c3e6
+GitHub commit: 9bafd76cd6af5d577997081993b6b30f543a8324
 Branch: agent1/sales-partner-merchant-complete-v1-20261218
 
 File: supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
 SHA256: 8668b2ab4d97c9928b8848b64eb499da61f9a1ee685227de451c57d6b9e4b706
-Link: https://github.com/aipify-project/aipify-platform/blob/26dd8b905eb1c36fe3cf0c7fe856efc86084c3e6/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+Link: https://github.com/aipify-project/aipify-platform/blob/9bafd76cd6af5d577997081993b6b30f543a8324/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
 
 Rollback: supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
 SHA256: 903c9993207e2fb198c09d063d75245107bfd21d0598c0e378d129440f1ac949
-Link: https://github.com/aipify-project/aipify-platform/blob/26dd8b905eb1c36fe3cf0c7fe856efc86084c3e6/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
+Link: https://github.com/aipify-project/aipify-platform/blob/9bafd76cd6af5d577997081993b6b30f543a8324/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
 
-YES pack: https://github.com/aipify-project/aipify-platform/blob/26dd8b905eb1c36fe3cf0c7fe856efc86084c3e6/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_SELLER_INVITE_WRITER_STAGING_YES_PACK.text
+YES pack: https://github.com/aipify-project/aipify-platform/blob/9bafd76cd6af5d577997081993b6b30f543a8324/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_SELLER_INVITE_WRITER_STAGING_YES_PACK.text
 
 3. ENVIRONMENT
 Staging first: auedugihkduoaikfusqe
