@@ -1,0 +1,117 @@
+AIPIFY — AGENT 7 — ACADEMY PROFESSIONAL LEARNING EXPERIENCE V6 — RESULT
+17 December 2026 | Continuation of V4/V5 (not a parallel engine)
+
+FEATURE OWNER: CUSTOMER APP (seller Academy learner UX completion)
+CORE / SQL: unchanged from V4 YES pack — NOT APPLIED (awaiting owner YES)
+APP RUNTIME / ACCESS SIDEBAR: Agent 2 dependency — report only, not rewritten
+COMMERCIAL CATALOG CONTRACTS: Agent 1 coordination — no rate/payout changes
+
+WO: AIPIFY_AGENT_7_ACADEMY_PROFESSIONAL_LEARNING_EXPERIENCE_V6.text
+Branch: agent7/seller-panel-final-closure-v3
+Baseline merge onto branch: 6cb5d7efbb86f284d2497aabad8e6d51dadb1020 (sync main)
+V6 UI commit: 6dce2f271 (pushed)
+RESULT stamp: 33cf7bbd8
+PR: https://github.com/aipify-project/aipify-platform/pull/1101
+Repo: aipify-project/aipify-platform
+
+================================================================================
+0. TAKEOVER / PRIOR SCOPE
+================================================================================
+Agent 7 takes ownership of Academy completion UI only. Agent 2 retains APP
+runtime/access. Inspected V4/V5 RESULT packs under docs/platform/, current
+TrainingClient / LessonsPanel / ExamPanel / eligible catalog API.
+
+PRIOR_SCOPE_VERIFIED: partial — V4/V5 RESULT + WO available; December 8–12
+standalone pack still not found under that exact title (same gap as V5).
+
+TAKEOVER_VERIFIED: true for UI ownership of Academy learner surfaces listed below.
+No concurrent Agent 2 Academy UI overwrite performed.
+
+================================================================================
+1. OWNER SCREENSHOT ACCEPTANCE (17 DEC) — CODE DELTA
+================================================================================
+Image 1 — Academy hub preserved:
+  - Hero, three metrics, course cards, tabs Alle kurs / Mine kurs / Mine sertifikater
+  - Catalog fetch from /api/certified-sales-partner/academy/courses with fallback
+
+Image 2 — Start kurs → first lesson:
+  - view state hub | course | quiz; Start opens course player immediately
+  - No second promotional landing inside course view
+
+Image 3 — Lær/Bestå/Selg removed:
+  - LearningPath three-card block removed from certifications panel
+  - learning prop removed from TrainingClient and academy pages
+  - Developer copy replaced (academySupport / learnedStatus) in en/no/sv/da/pl/uk/es
+
+Image 4 — Dedicated practice/exam:
+  - quiz view: full-width max 1100px ExamPanel only (no side-by-side lesson)
+
+Image 5 — No fixed product tabs in player:
+  - In-player Kompis Web/Bedrift/Sales Partner tabs removed
+  - Hub catalog remains data-driven (API + eligible catalog fallback)
+
+Course player layout:
+  - Left chapter rail ~28% desktop (collapsible mobile) with icon + status label
+  - Main lesson area with readable measure
+  - Footer: Forrige + Fullfør og fortsett (continueAndComplete)
+  - End of course: separate Practice quiz + Start certification CTAs
+
+================================================================================
+2. FILES
+================================================================================
+  components/partners-portal/CertifiedSalesPartnerTrainingClient.tsx
+  components/partners-portal/CertifiedSalesPartnerLessonsPanel.tsx
+  components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx
+  components/partners-portal/academy/InteractiveLearningShell.tsx
+  app/app/sales-partner/academy/page.tsx
+  app/partners/academy/training/page.tsx
+  app/partners/academy/certifications/page.tsx
+  lib/partners-portal/csp-workspace-labels.ts
+  locales/{en,no,sv,da,pl,uk,es}/partnersPortal.json
+  docs/architecture/AIPIFY_AGENT_7_ACADEMY_PROFESSIONAL_LEARNING_EXPERIENCE_V6_RESULT.text
+
+Architecture reused (CORE_ENGINE_REUSED intent):
+  - Existing Academy presentation + eligible catalog + ExamPanel + practice/check
+  - No new tables, queues, vaults, or parallel engines
+
+================================================================================
+3. TESTS / BUILD
+================================================================================
+  tsc --noEmit: PASS (this delta)
+  E2E / browser screenshots: NOT RUN (VISUAL_QA_BLOCKED — no owner session)
+  Publisher A/B E2E: NOT RUN
+  Exam Core lock proof: not re-proven in V6 (V4/V5 state: APP cookie LIVE; Core YES pending)
+  SQL apply: NOT DONE (no YES token in this WO)
+
+================================================================================
+4. FLAGS (true only with evidence)
+================================================================================
+PRIOR_SCOPE_VERIFIED          = false (partial retrieval; Dec 8–12 pack missing)
+TAKEOVER_VERIFIED             = true  (UI ownership handoff recorded; Agent 2 access untouched)
+CORE_ENGINE_REUSED            = true  (no parallel Academy engine introduced)
+PLATFORM_PUBLISHER_E2E        = false
+APP_PUBLISHER_E2E             = false
+DYNAMIC_CATALOG_VERIFIED      = false (code path present; Production smoke not run)
+DIRECT_COURSE_PLAYER_VERIFIED = false (code shipped; owner visual not done)
+PRACTICE_VERIFIED             = false
+EXAM_CORE_LOCK_VERIFIED       = false
+CERTIFICATE_ISSUER_VERIFIED   = false
+SELLER_UNLOCK_VERIFIED        = false
+HISTORICAL_DATA_PRESERVED     = true  (no migration; IDs/progress storage keys unchanged)
+GLC_VERIFIED                  = false (keys added to existing partnersPortal locales only)
+CODE_LIVE                     = false (pending merge + both Vercel Production READY)
+PRODUCTION_E2E_VERIFIED       = false
+OWNER_QA_PASSED               = false
+OVERALL_COMPLETE              = false
+
+================================================================================
+5. REMAINING BLOCKERS / NEXT ACTION
+================================================================================
+1. Commit + push this V6 UI delta; open/merge PR when Vercel green.
+2. Owner visual/functional review on Preview/Production (hub → lesson → practice → exam).
+3. Separate owner YES still required for V4 protected SQL (Staging then Production).
+4. Agent 2: sidebar plan/status incorrectness — out of Academy UI scope.
+5. Publisher A/B E2E + exam Core lock cross-tab proof before OVERALL_COMPLETE.
+
+Exact next action: ship V6 code PR → wait both Production READY → owner QA.
+END

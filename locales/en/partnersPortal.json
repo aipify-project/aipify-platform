@@ -615,6 +615,7 @@
       "heroBody": "Learn to present {product} in a safe and professional way. Read the chapters, then take the certification test (at least {passCorrect} of {total} correct).",
       "chapterProgress": "Chapters completed: {viewed} of {total}",
       "continueLesson": "Continue training",
+      "continueAndComplete": "Complete and continue",
       "startExamCta": "Start the certification test",
       "examLockNote": "The certification exam is in progress. Lesson content is hidden so the test stays fair. Chapter titles remain available for orientation.",
       "viewedStatus": "Viewed",
@@ -1481,7 +1482,7 @@
         "toolsTitle": "Good conversations start with good questions.",
         "toolsSupport": "Pick a step, see why it helps, and copy wording only when it is already approved.",
         "academyTitle": "Knowledge builds confidence. Certification shows that you know the product.",
-        "academySupport": "Learn, pass, then sell. The exam rules on this page stay as they are.",
+        "academySupport": "Develop your skills, earn certification, and open new sales opportunities.",
         "linksTitle": "Use your personal sales link when you recommend a product.",
         "linksSupport": "The link is issued for your partner account. Share that link, not a checkout address you invent.",
         "leadsTitle": "From first interest to a registered sale.",
@@ -1644,7 +1645,7 @@
         }
       },
       "academy": {
-        "learnedStatus": "Lessons are on this page",
+        "learnedStatus": "In progress",
         "passedStatus": "Certification recorded",
         "notPassedStatus": "Not recorded yet",
         "sellStatus": "Share after certification",

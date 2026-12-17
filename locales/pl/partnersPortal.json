@@ -491,6 +491,7 @@
       "heroBody": "Naucz się bezpiecznie i profesjonalnie prezentować {product}. Przeczytaj rozdziały, a następnie zdaj test certyfikacyjny (co najmniej {passCorrect} z {total} poprawnych).",
       "chapterProgress": "Ukończone rozdziały: {viewed} z {total}",
       "continueLesson": "Continue training",
+      "continueAndComplete": "Ukończ i kontynuuj",
       "startExamCta": "Rozpocznij test certyfikacyjny",
       "examLockNote": "Egzamin certyfikacyjny trwa. Treść lekcji jest ukryta, aby test pozostał uczciwy. Nazwy rozdziałów pozostają widoczne orientacyjnie.",
       "viewedStatus": "Przejrzany",
@@ -1358,7 +1359,7 @@
         "toolsTitle": "Dobre rozmowy zaczynają się od dobrych pytań.",
         "toolsSupport": "Wybierz krok, zobacz, dlaczego pomaga, i kopiuj tekst tylko wtedy, gdy jest już zatwierdzony.",
         "academyTitle": "Wiedza daje pewność. Certyfikacja pokazuje, że znasz produkt.",
-        "academySupport": "Ucz się, zdaj, a potem sprzedawaj. Zasady egzaminu na tej stronie pozostają bez zmian.",
+        "academySupport": "Rozwijaj kompetencje, zdobądź certyfikat i otwórz nowe możliwości sprzedaży.",
         "linksTitle": "Używaj osobistego linku sprzedażowego, gdy polecasz produkt.",
         "linksSupport": "Link jest wystawiony na Twoje konto partnerskie. Udostępniaj ten link, a nie wymyślony adres kasy.",
         "leadsTitle": "Od pierwszego zainteresowania do zarejestrowanej sprzedaży.",
@@ -1521,7 +1522,7 @@
         }
       },
       "academy": {
-        "learnedStatus": "Lekcje są na tej stronie",
+        "learnedStatus": "W toku",
         "passedStatus": "Certyfikacja jest zapisana",
         "notPassedStatus": "Jeszcze nie zapisano",
         "sellStatus": "Udostępniaj po certyfikacji",

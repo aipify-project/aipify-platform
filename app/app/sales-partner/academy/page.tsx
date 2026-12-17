@@ -9,7 +9,6 @@ import {
   buildCspExamLabels,
   buildCspLessonsLabels,
 } from "@/lib/partners-portal/csp-workspace-labels";
-import { buildAcademyExperience } from "@/lib/partners-portal/sales-experience-content";
 import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -79,7 +78,6 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
         lessonsLabels={buildCspLessonsLabels(t)}
         examLabels={buildCspExamLabels(t)}
         hubLabels={buildCspAcademyHubLabels(t)}
-        learning={buildAcademyExperience(t)}
         initialProduct={initialProduct}
       />
     </div>

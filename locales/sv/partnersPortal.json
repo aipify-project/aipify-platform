@@ -615,6 +615,7 @@
       "heroBody": "Lär dig presentera {product} på ett tryggt och professionellt sätt. Läs kapitlen och gör sedan certifieringstestet (minst {passCorrect} av {total} rätt).",
       "chapterProgress": "Kapitel klara: {viewed} av {total}",
       "continueLesson": "Fortsätt utbildningen",
+      "continueAndComplete": "Slutför och fortsätt",
       "startExamCta": "Starta certifieringstestet",
       "examLockNote": "Certifieringsprovet pågår. Lektionsinnehåll är dolt så att provet förblir rättvist. Kapitelnamn syns fortfarande för översikt.",
       "viewedStatus": "Visad",
@@ -1481,7 +1482,7 @@
         "toolsTitle": "Bra samtal börjar med bra frågor.",
         "toolsSupport": "Välj ett steg, se varför det hjälper, och kopiera text bara när den redan är godkänd.",
         "academyTitle": "Kunskap ger trygghet. Certifiering visar att du kan produkten.",
-        "academySupport": "Lär, bli godkänd och sälj sedan. Provreglerna på sidan är oförändrade.",
+        "academySupport": "Utveckla din kompetens, bli certifierad och skapa nya säljmöjligheter.",
         "linksTitle": "Använd din personliga försäljningslänk när du rekommenderar en produkt.",
         "linksSupport": "Länken är utfärdad till ditt partnerkonto. Dela den länken, inte en kassaadress du hittar på.",
         "leadsTitle": "Från första intresse till registrerad försäljning.",
@@ -1644,7 +1645,7 @@
         }
       },
       "academy": {
-        "learnedStatus": "Lektionerna finns på den här sidan",
+        "learnedStatus": "Pågår",
         "passedStatus": "Certifiering är registrerad",
         "notPassedStatus": "Inte registrerad ännu",
         "sellStatus": "Dela efter certifiering",

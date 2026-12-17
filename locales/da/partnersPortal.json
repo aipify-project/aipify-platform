@@ -615,6 +615,7 @@
       "heroBody": "Lær at præsentere {product} på en tryg og professionel måde. Læs kapitlerne, og tag derefter certificeringstesten (mindst {passCorrect} af {total} rigtige).",
       "chapterProgress": "Kapitler fuldført: {viewed} af {total}",
       "continueLesson": "Fortsæt oplæringen",
+      "continueAndComplete": "Fuldfør og fortsæt",
       "startExamCta": "Start certificeringstesten",
       "examLockNote": "Certificeringstesten er i gang. Lektionsindhold er skjult, så prøven forbliver fair. Kapitelnavne er stadig synlige til oversigt.",
       "viewedStatus": "Set",
@@ -1481,7 +1482,7 @@
         "toolsTitle": "Gode samtaler starter med gode spørgsmål.",
         "toolsSupport": "Vælg et trin, se hvorfor det hjælper, og kopiér kun tekst, der allerede er godkendt.",
         "academyTitle": "Viden giver tryghed. Certificering viser, at du kender produktet.",
-        "academySupport": "Lær, bestå, og sælg derefter. Eksamensreglerne på siden er uændrede.",
+        "academySupport": "Udvikl dine kompetencer, bliv certificeret og skab nye salgsmuligheder.",
         "linksTitle": "Brug dit personlige salgslink, når du anbefaler et produkt.",
         "linksSupport": "Linket er udstedt til din partnerkonto. Del det link, ikke en kasseadresse du finder på.",
         "leadsTitle": "Fra første interesse til registreret salg.",
@@ -1644,7 +1645,7 @@
         }
       },
       "academy": {
-        "learnedStatus": "Lektionerne ligger på denne side",
+        "learnedStatus": "I gang",
         "passedStatus": "Certificering er registreret",
         "notPassedStatus": "Ikke registreret endnu",
         "sellStatus": "Del efter certificering",
