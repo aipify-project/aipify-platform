@@ -5,6 +5,10 @@
 
 export const SALES_COMMISSION_CENTER_ROUTE = "/app/sales-partner/sales" as const;
 
+/** Legacy sales?tab=rules → Settings → Commission Terms (single editor). */
+export const SALES_COMMISSION_RULES_REDIRECT =
+  "/app/sales-partner/settings?tab=commission" as const;
+
 export const SALES_COMMISSION_CENTER_TABS = [
   "overview",
   "sales",

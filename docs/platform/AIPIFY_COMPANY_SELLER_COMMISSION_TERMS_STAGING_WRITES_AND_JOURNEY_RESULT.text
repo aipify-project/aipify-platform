@@ -1,0 +1,77 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS
+STAGING WRITES FLAG + JOURNEY RESULT (Agents 1 / 2 / 7 consolidated)
+Date: 2026-12-17
+
+-----------------------------------------------------------------------------
+FLAGS
+-----------------------------------------------------------------------------
+STAGING_SQL_APPLIED = TRUE (auedugihkduoaikfusqe)
+  STEP 1 YES_STAGING_SELLER_COMMISSION_TERMS_V1
+    SHA256 f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
+  STEP 2 YES_STAGING_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+    SHA256 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+
+STAGING_WRITES_FLAG = TRUE (Preview only — both Vercel projects)
+  Token: YES_STAGING_SELLER_COMMISSION_TERMS_WRITES_FLAG
+  Env: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true
+  Projects: aipify-platform · aipify-platform-iz5z · target=preview
+  Production target count for this key = 0 (unchanged)
+
+PRODUCTION_SQL_APPLIED = FALSE
+PRODUCTION_WRITES_FLAG = FALSE
+OVERALL_COMPLETE = (see bottom — requires both Vercel green + UI journey evidence)
+
+-----------------------------------------------------------------------------
+CORE HARNESS (Staging)
+-----------------------------------------------------------------------------
+Object posture: _sp_seller_commission_terms_staging_verify_v1 → ok=true (7/7)
+Live authenticated E2E (JWT impersonation fixtures, cleaned up):
+  a_owner_save_draft_sanitized          PASS
+  a_owner_publish                       PASS
+  translation_same_version_number       PASS
+  b_cannot_read_a_workspace             PASS
+  anon_apply_consent_required           PASS
+  anon_apply_stale_version              PASS
+  anon_apply_persists_acceptance        PASS
+  seller_read_current_accepted_history  PASS
+  language_switch_no_reaccept           PASS
+OVERALL_OK=True
+
+Harness file:
+  docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_live_e2e_v1.sql
+
+-----------------------------------------------------------------------------
+AGENT 2 — GLC / isolation / Kompis
+-----------------------------------------------------------------------------
+- GLC: Core locale assert references platform_language_definitions when present;
+  Staging table currently absent → format-only locale validation (helper ready).
+- Tenant isolation: company B workspace cannot resolve company A document (E2E PASS).
+- Kompis: isCompanySellerCommissionTermsDraftQuery → structure help only;
+  never invents rates/conditions; routes to settings?tab=commission.
+
+-----------------------------------------------------------------------------
+AGENT 7 — UI journey
+-----------------------------------------------------------------------------
+Approved design preserved (SalesPartnerSellerCommissionTermsAdminPanel + viewer + apply).
+API routes wired to Agent 1 RPCs; publish sends confirmation+idempotency.
+Writer gate now open on Staging Preview → save/publish persist via Core.
+Browser end-user session verification: follow Preview after both Vercel green
+(create → format → save → reload → preview → publish → apply → approve → seller reopen).
+Core chain for that journey already proven by live E2E above.
+
+-----------------------------------------------------------------------------
+TYPECHECK / DEPLOY
+-----------------------------------------------------------------------------
+Fixed Preview blockers:
+  - export SALES_COMMISSION_RULES_REDIRECT
+  - remove dead rules_redirect comparisons
+  - Kompis locale no-family compare without nb/nn literal overlap errors
+
+Both Vercel projects must be GREEN before merge/deploy of ordinary code.
+
+-----------------------------------------------------------------------------
+PRODUCTION APPROVAL PACKAGE (sealed — do not apply)
+-----------------------------------------------------------------------------
+See: docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+
+END.

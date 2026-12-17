@@ -1,0 +1,58 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS V1
+SEALED PRODUCTION YES PACK (do not apply until separate owner Production YES)
+Date: 2026-12-17
+Prerequisite: Staging SQL + live E2E + Staging Preview writes flag proven.
+
+Production: APPLY_BLOCKED_UNTIL_OWNER_YES
+Staging writes flag must NEVER be set on Production.
+
+-----------------------------------------------------------------------------
+EXACT PRODUCTION EXECUTION ORDER
+(Reply with the exact token string for each step)
+-----------------------------------------------------------------------------
+
+STEP 1 — Terms Core
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+SHA256: f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
+Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_V1
+Project: qbcqoixhrvhnuwphefvw ONLY
+
+STEP 2 — Recruitment + atomic application gate
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+SHA256: 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+Depends on: STEP 1
+
+STEP 3 — Production APP writer flag (separate from SQL)
+Env (Production only):
+  AIPIFY_CORE_ENV=production
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true
+Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_WRITES_FLAG
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+-----------------------------------------------------------------------------
+ROLLBACK
+-----------------------------------------------------------------------------
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+SHA256: efcc09eb05b60c9cb29412cad146dc99ff9018d7919b1b8cf6fd2eba4bff6481
+Token: YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1
+History tables retained by default.
+
+-----------------------------------------------------------------------------
+CONTRACT GUARANTEES
+-----------------------------------------------------------------------------
+1. Server-side sanitize + Core content hash (never trust client hash)
+2. Per-locale translations share version_number; language switch ≠ reaccept
+3. GLC via platform_language_definitions when present
+4. Atomic current-version lock on application submit
+5. Terms document ≠ commission calculation engine
+6. One Core · no company-specific workarounds
+
+FLAGS
+PRODUCTION_SQL_APPLIED = FALSE
+PRODUCTION_WRITES_FLAG = FALSE
+OVERALL_COMPLETE = FALSE until Production YES + apply + verification
+
+STAGING EVIDENCE
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_WRITES_AND_JOURNEY_RESULT.text
