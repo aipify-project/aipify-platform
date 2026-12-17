@@ -75,6 +75,12 @@ export async function GET(
     const cspRedirect = new URL(cspDestination, request.url);
     cspRedirect.searchParams.set("csp_product", productSlug);
     cspRedirect.searchParams.set("csp_channel", channel);
+    const variant = url.searchParams.get("variant")?.trim();
+    const interval = url.searchParams.get("interval")?.trim();
+    if (variant) cspRedirect.searchParams.set("csp_variant", variant);
+    if (interval === "month" || interval === "year" || interval === "one_time") {
+      cspRedirect.searchParams.set("csp_interval", interval);
+    }
     appendAllowlistedShareLocale(cspRedirect, url.searchParams.get("lang"));
     const response = NextResponse.redirect(cspRedirect);
 

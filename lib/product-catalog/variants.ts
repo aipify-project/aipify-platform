@@ -64,6 +64,7 @@ export type ProductVariantDefinition = {
 
 export type ProductCommissionEditorModel =
   | { mode: "fixed"; amountMajor: number; currency: string }
+  | { mode: "percent"; rate: number; blocked?: false }
   | { mode: "percent"; rate: number; blocked: true; reason: "needs_core_contract" };
 
 /** Resolve display amount for a selected interval — never invent from the other period. */

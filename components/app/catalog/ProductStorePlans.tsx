@@ -138,13 +138,14 @@ export function ProductStorePlans({
       ? "year"
       : "month";
 
-  const startPurchase = () => {
+  const startPurchase = (interval: CatalogInterval) => {
     if (sellerView) return;
     if (!selected || blockPurchase || selectedIsQuote) return;
-    const offer = resolveOfferForPlan(product, selected, activeInterval);
+    const offer = resolveOfferForPlan(product, selected, interval);
     if (!offer) return;
     if (!ownership.mayOfferPurchase || ownership.isCurrentPlan) return;
-    setPurchaseInterval(activeInterval);
+    setBillingInterval(interval === "one_time" ? billingInterval : interval);
+    setPurchaseInterval(interval);
   };
 
   const purchaseOffer =
@@ -157,6 +158,12 @@ export function ProductStorePlans({
     !selectedIsQuote &&
     ownership.mayOfferPurchase &&
     !ownership.isCurrentPlan;
+  const monthOfferReady =
+    selected && !selectedIsQuote ? Boolean(resolveOfferForPlan(product, selected, "month")) : false;
+  const yearOfferReady =
+    selected && !selectedIsQuote ? Boolean(resolveOfferForPlan(product, selected, "year")) : false;
+  const oneTimeOfferReady =
+    selected && !selectedIsQuote ? Boolean(resolveOfferForPlan(product, selected, "one_time")) : false;
   const offerReady = selected && !selectedIsQuote
     ? Boolean(resolveOfferForPlan(product, selected, activeInterval))
     : false;
@@ -475,16 +482,39 @@ export function ProductStorePlans({
             </div>
           ) : selected ? (
             <div className="space-y-2" data-product-order-ctas>
-              <button
-                type="button"
-                onClick={startPurchase}
-                disabled={!canBuySelected || !offerReady}
-                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
-              >
-                <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
-                {labels.orderNow}
-              </button>
-              {!canBuySelected ? (
+              {oneTimeOnly ? (
+                <button
+                  type="button"
+                  onClick={() => startPurchase("one_time")}
+                  disabled={!canBuySelected || !oneTimeOfferReady}
+                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                >
+                  <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                  {labels.orderNow}
+                </button>
+              ) : (
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => startPurchase("month")}
+                    disabled={!canBuySelected || !monthOfferReady}
+                    className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--app-primary)] px-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                  >
+                    <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                    {labels.orderNowMonth}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => startPurchase("year")}
+                    disabled={!canBuySelected || !yearOfferReady}
+                    className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--app-primary)] bg-white px-4 font-semibold text-[var(--app-primary)] disabled:cursor-not-allowed disabled:opacity-50 ${AppPremiumShell.focusRing}`}
+                  >
+                    <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.cart"]} size={16} />
+                    {labels.orderNowYear}
+                  </button>
+                </div>
+              )}
+              {!canBuySelected || (!offerReady && !monthOfferReady && !yearOfferReady && !oneTimeOfferReady) ? (
                 <p className="text-sm text-[var(--app-text-muted)]" aria-live="polite">
                   {labels.purchaseClosed}
                 </p>

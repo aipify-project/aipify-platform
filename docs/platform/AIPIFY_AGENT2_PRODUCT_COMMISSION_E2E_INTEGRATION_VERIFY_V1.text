@@ -1,0 +1,109 @@
+AIPIFY AGENT 2 — PRODUCT COMMISSION E2E INTEGRATION VERIFY V1
+Work order: AIPIFY_AGENT_1_2_7_PRODUCT_COMMISSION_SALES_SETTLEMENT_COMPLETE_E2E_V1
+Date: 2026-12-17
+Agent: 2 · Shared Core only
+Branch tip: (see PR #1069 after push)
+Baseline main: 99ba9f4b3 (#1070 product-admin UX merged)
+A1 finance/settlement · A7 product UI · A3–A6 paused
+
+STATUS KEY: VERIFIED · FAILED · BLOCKED
+Overall A2 integration: PARTIAL — code wired + contract locks green;
+authenticated Production Kompis E2E remains BLOCKED without owner session.
+
+======================================================================
+1. CANONICAL PRODUCT PROPAGATION
+======================================================================
+Platform Product Register / editor
+  → ProductShopifyEditor + shared registry/merge · VERIFIED (code path)
+APP Product Store
+  → load-app-software-catalog → buildUnifiedCatalog · VERIFIED (code path)
+Seller Panel
+  → seller-aipify-catalog-load → partner storefront + variant commission read
+  · VERIFIED (code path; #1057 still open for A1 four-column UX)
+Product Layer / License Administration
+  → admin-grant-policy (#1067 on main) · VERIFIED (contract)
+Kompis
+  → load-app-catalog-for-ask + authorized catalog evidence · VERIFIED (code path)
+  → Platform commercial catalog evidence (NEW) · VERIFIED (code wired)
+Live reload/relogin multi-instance propagation of name/image/price/commission
+  → BLOCKED — requires authenticated Platform Admin + APP + seller sessions
+    (owner/A1 E2E). Code consumers share Core contracts; not fixture-only.
+
+======================================================================
+2. CHANGE PROPAGATION (name / images / descriptions / prices /
+   availability / commission)
+======================================================================
+Shared ownership matrix: PRODUCT_CATALOG_FIELD_OWNERSHIP · VERIFIED
+Approved content/media enrich on APP path · VERIFIED (module present)
+Commission fixed amount from Core CSP rows · VERIFIED (merge + overview parse)
+Percent commission · BLOCKED (core_blocked — A1 settlement contract)
+Authenticated save→reload across all panels · BLOCKED (owner session)
+
+======================================================================
+3. GLOBAL LANGUAGE CENTER
+======================================================================
+PRODUCT_CONTENT_LOCALES = CUSTOMER_ACTIVE_LOCALE_ORDER · VERIFIED
+ProductShopifyEditor now imports PRODUCT_CONTENT_LOCALES
+  (removed parallel hardcoded seven-locale array) · VERIFIED
+Y1 durable tables/RPCs on Production · VERIFIED (prior apply RESULT)
+Newly activated language without advancing customer-active registry /
+  LOCALES bootstrap · BLOCKED — durable GLC enablement → product editors
+  still requires registry advance (documented SoT); not auto-magic yet.
+Paid translation · NOT IN SCOPE
+
+======================================================================
+4–5. KOMPIS ↔ AUTHORITATIVE COMMERCIAL DATA
+======================================================================
+APP available products / prices / entitlement
+  → loadAuthorizedCatalogEvidence · VERIFIED (Core Product Store path)
+Platform sale products + fixed commission amounts
+  → loadPlatformCommercialCatalogEvidence (csp_get_platform_overview
+    products[]) · VERIFIED (wired in ask.ts for commission/product intents)
+Seller eligibility / products / commission / payout status
+  → loadSellerPartnerEvidence now for growth_partner +
+    merchant_sales_partner + app when supabase present · VERIFIED (wired)
+Hardcoded navigation-only commission FAQ as sole answer
+  → IMPROVED — Platform commission intent now also loads Core evidence;
+    route labels remain retrieval hints, not amount source
+Personal sales links / registered sales ledger detail
+  → PARTIAL — partner overview + sales_by_status facts when Core ready;
+    deep link issuance UI remains A1/A7 surfaces
+Cross-tenant private info
+  → VERIFIED (guidance + APP strips commission; Platform overview is
+    admin-gated RPC)
+
+Authenticated Kompis ask against Production with live partner row
+  → BLOCKED (no owner session in this agent run)
+
+======================================================================
+6. PERMISSION BOUNDARIES
+======================================================================
+APP never receives partner commission in csp_list_app_store_products
+  path · VERIFIED (strip + test)
+Seller guidance forbids other tenants / Aipify own-seller mix-up
+  · VERIFIED (copy + ask facts)
+Platform commercial catalog uses platform-admin overview RPC
+  · VERIFIED (code; runtime auth gate expected Unauthorized without admin)
+
+======================================================================
+7. COORDINATION
+======================================================================
+A1 #1057 seller catalog · OPEN — A2 does not duplicate; maps to loaders
+A7 #1070 shared ellipsis / four-column · MERGED on main — A2 merged in
+A1 consolidated RESULT ownership unchanged
+No finance SQL · no Marketplace · no Website Builder · no new modules
+
+======================================================================
+FLAGS (A2 slice — not overall E2E complete)
+======================================================================
+CANONICAL_PRODUCT_PROPAGATION_PASS=PARTIAL
+GLOBAL_LANGUAGE_CENTER_CONTRACT_PASS=PARTIAL
+KOMPIS_CORE_COMMERCIAL_READ_PASS=PARTIAL
+TENANT_AND_SELLER_ISOLATION_PASS=PASS (code)
+AUTHENTICATED_RENDERED_QA_PASS=BLOCKED
+CODE_COMPLETE=PARTIAL
+PRODUCTION_LIVE=PARTIAL (Y1 LC + registry on main; Kompis ask not owner-E2E’d)
+FUNCTIONAL_E2E_COMPLETE=NO
+OVERALL_COMPLETE=NO
+
+END

@@ -8922,7 +8922,7 @@
     },
     "commissionRates": {
       "title": "Commission rates",
-      "subtitle": "Read the stored fixed commission rates. Percent commission is not active."
+      "subtitle": "Read stored commission rates — fixed amount or percentage — from Core. Zero is distinct from not configured."
     },
     "attribution": {
       "title": "Sales links",
@@ -9210,7 +9210,7 @@
       "colApplied": "Applied",
       "colAction": "Action",
       "colProduct": "Product",
-      "colCommission": "Fixed commission",
+      "colCommission": "Commission",
       "colPeriod": "Period",
       "colTotal": "Total",
       "colLines": "Sales lines",
@@ -9356,11 +9356,12 @@
       "productActionActivate": "Activate",
       "productActionArchive": "Archive",
       "productActionDelete": "Delete",
-      "productActionMoveUnavailable": "Catalog ordering is not available for this list yet.",
-      "productActionDestructiveUnavailable": "Archive or delete requires an eligible unused draft and server support.",
+      "productActionMoveUnavailable": "Catalog ordering is unavailable until Core product ranking is ready for this list.",
+      "productActionDestructiveUnavailable": "Archive or delete requires Core lifecycle eligibility. Financial and license history is preserved.",
       "productActionChannelUnavailable": "Channel update is not available right now.",
       "productActionCommissionOnce": "One-time commission",
-      "productActionCommissionNotConfigured": "Not configured"
+      "productActionCommissionNotConfigured": "Not configured",
+      "percentUnavailable": "Percent commission is available when activated. Save only after Core confirms persistence."
     },
     "drawer": {
       "title": "Application details",

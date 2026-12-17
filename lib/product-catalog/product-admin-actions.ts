@@ -47,9 +47,9 @@ export type ProductAdminActionLabels = {
   activate: string;
   archive: string;
   delete: string;
-  /** Shown when rank reorder RPC is not yet available. */
+  /** Shown when reorder RPC is unavailable or list is not Core-backed. */
   moveUnavailable: string;
-  /** Shown when archive/delete server path is not eligible. */
+  /** Shown when archive/delete is ineligible or Core lifecycle RPC is closed. */
   destructiveUnavailable: string;
   /** Pause/activate channel write failed or closed. */
   channelUnavailable: string;

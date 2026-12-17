@@ -85,11 +85,13 @@ import {
   isExtraDomainPricingQuery,
   isKompisWebPlanDiffQuery,
   isLifetimeLicenseCustomersQuery,
+  isPlatformCommercialCatalogQuery,
   isPlatformSellerCountsQuery,
   isSellerCommissionCalcQuery,
   isSellerEligibleProductsQuery,
   isSellerPayoutTimingQuery,
   isWebVsBedriftQuery,
+  loadPlatformCommercialCatalogEvidence,
   loadPlatformSellerCountsEvidence,
   loadSellerPartnerEvidence,
   type LiveEvidencePack,
@@ -503,6 +505,16 @@ export async function askPlatformKompis(
   if (platformAdminSurface && input.supabase && isPlatformSellerCountsQuery(message)) {
     liveEvidencePack = await loadPlatformSellerCountsEvidence(input.supabase, answerLocale);
   } else if (
+    platformAdminSurface &&
+    input.supabase &&
+    (isPlatformCommercialCatalogQuery(message) ||
+      detectPlatformAdminGuidanceIntent(message) === "seller_commission_rates")
+  ) {
+    liveEvidencePack = await loadPlatformCommercialCatalogEvidence(
+      input.supabase,
+      answerLocale,
+    );
+  } else if (
     (platformAdminSurface || input.scope.workspace === "public") &&
     isKompisWebPlanDiffQuery(message)
   ) {
@@ -566,7 +578,9 @@ export async function askPlatformKompis(
     };
     preferredActionKeys = ["sellerProfile"];
   } else if (
-    input.scope.workspace === "growth_partner" &&
+    (input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner" ||
+      input.scope.workspace === "app") &&
     input.supabase &&
     (isSellerOperationsQuery(message) ||
       isSellerEligibleProductsQuery(message) ||

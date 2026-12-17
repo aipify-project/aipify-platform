@@ -1029,7 +1029,6 @@ function ProductCenterWorkspace({
   async function onProductAction(productKey: string, action: string) {
     const key = encodeURIComponent(productKey);
     const idempotencyKey = `plat-lifecycle-${productKey}-${action}-${Date.now()}`;
-
     if (action === "edit") {
       router.push(`/platform/sellers/products/${key}`);
       return;
@@ -1046,7 +1045,6 @@ function ProductCenterWorkspace({
       router.push(`/app/explore?product=${key}`);
       return;
     }
-
     try {
       if (action === "pause" || action === "activate") {
         const res = await fetch("/api/platform/sellers/products/channels", {

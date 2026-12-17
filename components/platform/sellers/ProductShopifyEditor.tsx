@@ -26,6 +26,9 @@ import {
   type ProductAdminActionLabels,
 } from "@/lib/product-catalog/product-admin-actions";
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog";
+import {
+  listProductContentLocaleIds,
+} from "@/lib/product-catalog/locale-media-core";
 import type { ProductVariantDefinition } from "@/lib/product-catalog/variants";
 import { variantHasPaidCustomerPrice } from "@/lib/product-catalog/quota-labels";
 import { canPersistVariantCommissionRules } from "@/lib/product-catalog/variant-commission";
@@ -126,8 +129,7 @@ export type ProductShopifyEditorLabels = SellersActionLabels & {
   productAdminActions: ProductAdminActionLabels;
 };
 
-const CONTENT_LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
-type ContentLocale = (typeof CONTENT_LOCALES)[number];
+type ContentLocale = string;
 
 type MasterStatus = "active" | "draft" | "unlisted";
 
@@ -169,6 +171,8 @@ export function ProductShopifyEditor({
   channelSchemaAvailable = true,
   titleFromCore = null,
   previewLocale = "en",
+  /** GLC dynamic customer-active locales — from listProductContentLocaleIds on the server. */
+  contentLocales,
   pending,
   onSubmit,
   onDiscard,
@@ -192,6 +196,7 @@ export function ProductShopifyEditor({
   dependencyCandidates?: string[];
   /** Unified catalog row for honest APP/SALE preview cards. */
   catalogProduct?: UnifiedCatalogProduct | null;
+  contentLocales?: readonly string[];
   coreProductId?: string | null;
   channelSchemaAvailable?: boolean;
   titleFromCore?: string | null;
@@ -203,6 +208,14 @@ export function ProductShopifyEditor({
 }) {
   void _legacyCategory;
   void _legacyProductType;
+  /** Dynamic GLC customer-active set — never a closed local seven-locale literal. */
+  const CONTENT_LOCALES: readonly string[] =
+    contentLocales && contentLocales.length > 0
+      ? contentLocales
+      : listProductContentLocaleIds();
+  const defaultContentLocale: ContentLocale = CONTENT_LOCALES.includes("no")
+    ? "no"
+    : (CONTENT_LOCALES[0] ?? "en");
   const [productKey, setProductKey] = useState(initialKey ?? "");
   const [currency, setCurrency] = useState(initialCurrency ?? "NOK");
   const [commission, setCommission] = useState(
@@ -217,12 +230,12 @@ export function ProductShopifyEditor({
     if (initialPublishSale === true || initialPublishApp === true) return "active";
     return "draft";
   });
-  const [contentLocale, setContentLocale] = useState<ContentLocale>("no");
+  const [contentLocale, setContentLocale] = useState<ContentLocale>(defaultContentLocale);
   const [localeDrafts, setLocaleDrafts] = useState<Record<ContentLocale, LocaleDraft>>(() => {
     const base = Object.fromEntries(
       CONTENT_LOCALES.map((code) => [code, emptyLocale()]),
     ) as Record<ContentLocale, LocaleDraft>;
-    base.no = {
+    base[defaultContentLocale] = {
       ...emptyLocale(),
       title: initialTitle ?? "",
     };

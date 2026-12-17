@@ -8925,7 +8925,7 @@
     },
     "commissionRates": {
       "title": "Ставки комісії",
-      "subtitle": "Перегляньте збережені фіксовані ставки комісії. Відсоткова комісія не активна."
+      "subtitle": "Читайте збережені ставки комісії — фіксована сума або відсоток — з Core. Нуль відрізняється від не налаштованого."
     },
     "attribution": {
       "title": "Посилання продажів",
@@ -9213,7 +9213,7 @@
       "colApplied": "Подано",
       "colAction": "Дія",
       "colProduct": "Продукт",
-      "colCommission": "Фіксована комісія",
+      "colCommission": "Комісія",
       "colPeriod": "Період",
       "colTotal": "Разом",
       "colLines": "Рядки продажів",
@@ -9359,11 +9359,12 @@
       "productActionActivate": "Активувати",
       "productActionArchive": "Архівувати",
       "productActionDelete": "Видалити",
-      "productActionMoveUnavailable": "Сортування ще недоступне для цього списку.",
-      "productActionDestructiveUnavailable": "Архівування або видалення потребує невикористаного чернетки та підтримки сервера.",
+      "productActionMoveUnavailable": "Упорядкування каталогу недоступне, доки ранжування продуктів Core не буде готове для цього списку.",
+      "productActionDestructiveUnavailable": "Архівування або видалення потребує кваліфікації життєвого циклу Core. Фінансова та ліцензійна історія зберігається.",
       "productActionChannelUnavailable": "Оновлення каналу зараз недоступне.",
       "productActionCommissionOnce": "Одноразова комісія",
-      "productActionCommissionNotConfigured": "Не налаштовано"
+      "productActionCommissionNotConfigured": "Не налаштовано",
+      "percentUnavailable": "Відсоткова комісія доступна після активації. Зберігайте лише після підтвердження Core."
     },
     "drawer": {
       "title": "Деталі заявки",

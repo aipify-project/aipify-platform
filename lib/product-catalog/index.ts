@@ -28,6 +28,13 @@ export {
   qualifyPercentCommission,
 } from "./commission-rules";
 export {
+  PRODUCT_LIFECYCLE_CORE_RPCS,
+  PRODUCT_LIFECYCLE_SQL_CANDIDATE,
+  productLifecycleArchiveReady,
+  productLifecycleDeleteReady,
+  productLifecycleReorderReady,
+} from "./product-lifecycle-core";
+export {
   isVariantIntervalPurchasable,
   resolveAppCheckoutCta,
 } from "./checkout-readiness";
@@ -111,12 +118,21 @@ export {
   PARTNER_CONTENT_REUSE_NOTES,
   PRODUCT_CONTENT_LOCALES,
   PRODUCT_LOCALE_MEDIA_RPCS,
+  coerceProductContentLocale,
+  isActiveProductContentLocale,
   isProductContentLocale,
+  listProductContentLocaleIds,
   type ApprovedProductContent,
   type ProductContentChannel,
   type ProductContentLocale,
   type ProductLocaleCopy,
 } from "./locale-media-core";
+export {
+  hasOperationalModule,
+  resolveEffectiveModuleAccess,
+  type EffectiveModuleAccess,
+  type ModuleEntitlementRow,
+} from "./module-entitlement-effective";
 export {
   detectProductMediaMime,
   validateProductMediaBytes,

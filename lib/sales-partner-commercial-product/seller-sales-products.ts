@@ -1,5 +1,5 @@
 /**
- * Seller "My sales products" — compact four-column list contract for Agent 2.
+ * Seller "My sales products" — compact four-column list contract for Agent 2/7.
  * Columns: Name | Price | Commission | Link. Core-driven; no hardcoded catalog.
  */
 
@@ -8,15 +8,31 @@ import {
   isCspLinkCode,
 } from "@/lib/certified-sales-partner/attribution-policy";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
+import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
+import {
+  SELLER_COMPANY_NAV_AIPIFY_ID,
+  type SellerCompanyNavTab,
+  sellerProductMatchesCompanyNav,
+} from "./seller-company-nav";
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
 import { previewProductCommission } from "./product-commission-register";
 
 export type SellerCommissionDisplayStatus = "missing" | "zero" | "configured";
 
+export type SellerProductAvailabilityStatus =
+  | "active_for_seller_sales"
+  | "not_enabled_for_seller_sales"
+  | "certification_required"
+  | "checkout_unavailable"
+  | "data_unavailable"
+  | "variants_unavailable";
+
 export type SellerSalesProductRow = {
   productId: string;
   /** Canonical product_key (family) for grouping and detail deep-links. */
   productKey: string;
+  /** Owning company scope — `aipify` or merchant company id. */
+  companyId: string;
   name: string;
   thumbnailUrl: string | null;
   /** Null when Core has no reference price — never invent or dash-placeholder. */
@@ -26,11 +42,19 @@ export type SellerSalesProductRow = {
   commissionConfigured: boolean;
   /** Distinguishes configured 0 from missing Core commission configuration. */
   commissionStatus: SellerCommissionDisplayStatus;
+  /**
+   * Only when Core commission is configured — never the draft default
+   * `first_confirmed_payment` alone.
+   */
+  earningTrigger: ProductCommissionRegisterDraft["earningTrigger"] | null;
   /** Billing interval parsed from productId `key::variant::interval` when present. */
   billingInterval: "month" | "year" | "one_time" | null;
-  earningTrigger: ProductCommissionRegisterDraft["earningTrigger"];
+  variantKey: string | null;
+  /** Authoritative Core variant sort order (lower first). */
+  sortOrder: number;
   productLinkPath: string;
   canPromote: boolean;
+  availabilityStatus: SellerProductAvailabilityStatus;
 };
 
 /** Stable family order for seller compact catalog headings. */
@@ -58,10 +82,34 @@ export function sellerCatalogFamilySortKey(productKey: string): number {
   return idx >= 0 ? idx : 900 + productKey.charCodeAt(0);
 }
 
+/**
+ * Canonical family heading from registry locale copy — never first variant name.
+ */
+export function resolveSellerFamilyTitle(
+  productKey: string,
+  locale: string,
+): string {
+  const entry = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === productKey);
+  if (!entry) {
+    return productKey.replace(/_/g, " ");
+  }
+  const code = (locale.split("-")[0] ?? "en") as ProductCatalogLocaleCode;
+  const localized = entry.copy[code]?.title?.trim();
+  if (localized) return localized;
+  const fallback = entry.copy.en?.title?.trim() || entry.copy.no?.title?.trim();
+  return fallback || productKey.replace(/_/g, " ");
+}
+
 function parseBillingInterval(productId: string): "month" | "year" | "one_time" | null {
   const parts = productId.split("::");
   const last = parts[parts.length - 1];
   if (last === "month" || last === "year" || last === "one_time") return last;
+  return null;
+}
+
+function parseVariantKey(productId: string): string | null {
+  const parts = productId.split("::");
+  if (parts.length >= 3) return parts[1] ?? null;
   return null;
 }
 
@@ -88,6 +136,18 @@ function resolveCommissionStatus(
   return "missing";
 }
 
+export type SellerSalesProductInput = {
+  id: string;
+  draft: ProductCommissionRegisterDraft;
+  companyId?: string;
+  sortOrder?: number;
+  /** When true, Core confirmed a commission rule for this slot (not draft defaults). */
+  commissionAuthoritative?: boolean;
+  /** When true, earningTrigger came from Core — safe to display. */
+  earningTriggerAuthoritative?: boolean;
+  availabilityStatus?: SellerProductAvailabilityStatus;
+};
+
 export type SellerSalesProductsModel = {
   generalReferralReady: boolean;
   generalReferralToken: string | null;
@@ -104,11 +164,14 @@ export function buildSellerSalesProductsModel(input: {
   generalReferralToken: string | null;
   /** Core channel_origin for the issued link — defaults to referral_link. */
   referralChannel?: string | null;
-  products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
+  products: SellerSalesProductInput[];
   /** When set, overrides canPromote after token check (certification / publication gates). */
   promoteAllowedByProductKey?: Record<string, boolean>;
+  /** When false, strip commission labels even if Core slots exist (unauthorized viewer). */
+  commissionVisible?: boolean;
 }): SellerSalesProductsModel {
   const columns = ["name", "price", "commission", "link"] as const;
+  const commissionVisible = input.commissionVisible !== false;
 
   if (!input.sellerActive) {
     return {
@@ -136,9 +199,11 @@ export function buildSellerSalesProductsModel(input: {
   const rows: SellerSalesProductRow[] = published.map((p) => {
     const preview = previewProductCommission(p.draft);
     void preview;
-    const commissionStatus = resolveCommissionStatus(p.draft);
+    const commissionStatus = commissionVisible
+      ? resolveCommissionStatus(p.draft)
+      : "missing";
     const commissionLabel =
-      commissionStatus === "missing"
+      !commissionVisible || commissionStatus === "missing"
         ? null
         : p.draft.mode === "fixed" && p.draft.fixedAmountMajor != null
           ? `${p.draft.fixedAmountMajor} ${p.draft.currency}`
@@ -151,6 +216,8 @@ export function buildSellerSalesProductsModel(input: {
         : null;
     const token = input.generalReferralToken?.trim() || null;
     const productKey = p.id.includes("::") ? p.id.split("::")[0] ?? p.id : p.id;
+    const variantKey = parseVariantKey(p.id);
+    const billingInterval = parseBillingInterval(p.id);
     const certOk =
       input.promoteAllowedByProductKey == null
         ? true
@@ -163,25 +230,50 @@ export function buildSellerSalesProductsModel(input: {
           code: token,
           productKey,
           channel,
+          variantKey: variantKey ?? undefined,
+          billingInterval: billingInterval ?? undefined,
         }) ?? "";
     } else if (token && certOk) {
       // Non-CSP tokens (if Core ever returns another verified shape) keep /r/ share form.
-      productLinkPath = `/r/${token}/p/${encodeURIComponent(productKey)}`;
+      const qs = new URLSearchParams();
+      if (variantKey) qs.set("variant", variantKey);
+      if (billingInterval) qs.set("interval", billingInterval);
+      const q = qs.toString();
+      productLinkPath = `/r/${token}/p/${encodeURIComponent(productKey)}${q ? `?${q}` : ""}`;
     }
+
+    let availabilityStatus: SellerProductAvailabilityStatus =
+      p.availabilityStatus ?? "active_for_seller_sales";
+    if (p.availabilityStatus == null) {
+      if (!certOk) availabilityStatus = "certification_required";
+      else if (!productLinkPath && token) availabilityStatus = "not_enabled_for_seller_sales";
+      else if (!token) availabilityStatus = "not_enabled_for_seller_sales";
+    }
+
+    const earningTrigger =
+      commissionVisible &&
+      commissionStatus !== "missing" &&
+      p.earningTriggerAuthoritative === true
+        ? p.draft.earningTrigger
+        : null;
+
     return {
       productId: p.id,
       productKey,
+      companyId: p.companyId?.trim() || SELLER_COMPANY_NAV_AIPIFY_ID,
       name: p.draft.productName,
       thumbnailUrl: resolveSellerCanonicalThumbnail(productKey, p.draft.imageUrl),
       referencePriceLabel: ref,
       commissionLabel: commissionLabel ?? "",
       commissionConfigured: commissionStatus !== "missing",
       commissionStatus,
-      billingInterval: parseBillingInterval(p.id),
-      earningTrigger: p.draft.earningTrigger,
+      earningTrigger,
+      billingInterval,
+      variantKey,
+      sortOrder: Number.isFinite(p.sortOrder) ? Number(p.sortOrder) : 0,
       productLinkPath,
-      // Core-issued code + certification/publication + public destination — never invent codes.
-      canPromote: Boolean(productLinkPath),
+      canPromote: Boolean(productLinkPath) && availabilityStatus === "active_for_seller_sales",
+      availabilityStatus,
     };
   });
 
@@ -189,6 +281,7 @@ export function buildSellerSalesProductsModel(input: {
     const fa = sellerCatalogFamilySortKey(a.productKey);
     const fb = sellerCatalogFamilySortKey(b.productKey);
     if (fa !== fb) return fa - fb;
+    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
     return a.name.localeCompare(b.name);
   });
 
@@ -200,4 +293,11 @@ export function buildSellerSalesProductsModel(input: {
     columns,
     rows,
   };
+}
+
+export function filterSellerSalesRowsByCompanyNav(
+  rows: readonly SellerSalesProductRow[],
+  tab: SellerCompanyNavTab,
+): SellerSalesProductRow[] {
+  return rows.filter((row) => sellerProductMatchesCompanyNav(row.companyId, tab));
 }

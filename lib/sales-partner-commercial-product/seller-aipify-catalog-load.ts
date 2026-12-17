@@ -1,6 +1,7 @@
 /**
  * Aipify product catalog rows for CSP seller panel — Core SALE channel + variant commission.
  * Never invents commission; customer prices from Core variants when resolved.
+ * Never silently omits published SALE products when variant lookup fails.
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -22,15 +23,38 @@ import {
   priceForInterval,
   type ProductVariantDefinition,
 } from "@/lib/product-catalog/variants";
+import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
+import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
 import {
   defaultProductCommissionDraft,
   type ProductCommissionRegisterDraft,
 } from "./product-commission-register";
+import { SELLER_COMPANY_NAV_AIPIFY_ID } from "./seller-company-nav";
+import {
+  resolveSellerAipifyLifecycle,
+  sellerAipifyCanShowCommission,
+  type SellerAipifyLifecycleState,
+} from "./seller-aipify-lifecycle";
+import type {
+  SellerProductAvailabilityStatus,
+  SellerSalesProductInput,
+} from "./seller-sales-products";
+
+export type SellerCatalogProjectionNotice = {
+  productKey: string;
+  reason:
+    | "variants_read_failed"
+    | "no_active_variants"
+    | "not_sale_published"
+    | "seller_not_eligible";
+};
 
 export type SellerAipifyCatalogLoadResult = {
   coreReady: boolean;
   /** Partner status allows sales-link issuance (approved / active / certified). */
   sellerActive: boolean;
+  partnerStatus: string | null;
+  aipifyLifecycle: SellerAipifyLifecycleState;
   /**
    * Core-issued attribution code from `csp_get_partner_overview.links`
    * (`csp-` + 12 hex). Never invented. Null when Core has no active code.
@@ -40,7 +64,8 @@ export type SellerAipifyCatalogLoadResult = {
   referralChannel: string | null;
   /** productKey → certification + publication + public destination gates. */
   promoteAllowedByProductKey: Record<string, boolean>;
-  products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
+  products: SellerSalesProductInput[];
+  notices: SellerCatalogProjectionNotice[];
   notice: string | null;
 };
 
@@ -95,34 +120,62 @@ function intervalsForVariant(
   return out;
 }
 
+function familyTitle(productKey: string, locale: string, overviewTitle: string | null): string {
+  const entry = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === productKey);
+  const code = (locale.split("-")[0] ?? "en") as ProductCatalogLocaleCode;
+  const fromRegistry = entry?.copy[code]?.title?.trim() || entry?.copy.en?.title?.trim();
+  if (fromRegistry) return fromRegistry;
+  const overview = overviewTitle?.trim();
+  if (overview) return overview;
+  return productKey.replace(/_/g, " ");
+}
+
+function shellDraft(
+  productKey: string,
+  locale: string,
+  overviewTitle: string | null,
+): ProductCommissionRegisterDraft {
+  return {
+    ...defaultProductCommissionDraft(),
+    productName: familyTitle(productKey, locale, overviewTitle),
+    publicationStatus: "published",
+    fixedAmountMajor: null,
+    percentRate: null,
+  };
+}
+
 export async function loadSellerAipifyCatalogForPanel(input: {
   supabase: SupabaseClient;
   locale: string;
 }): Promise<SellerAipifyCatalogLoadResult> {
+  const empty = (
+    notice: string | null,
+    extras?: Partial<SellerAipifyCatalogLoadResult>,
+  ): SellerAipifyCatalogLoadResult => ({
+    coreReady: false,
+    sellerActive: false,
+    partnerStatus: null,
+    aipifyLifecycle: "not_applied",
+    generalReferralToken: null,
+    referralChannel: null,
+    promoteAllowedByProductKey: {},
+    products: [],
+    notices: [],
+    notice,
+    ...extras,
+  });
+
   const overviewRpc = await callCspRpc(input.supabase, "csp_get_partner_overview");
   if (!overviewRpc.ready) {
-    return {
-      coreReady: false,
-      sellerActive: false,
-      generalReferralToken: null,
-      referralChannel: null,
-      promoteAllowedByProductKey: {},
-      products: [],
-      notice: "core_partner_overview_unavailable",
-    };
+    return empty("core_partner_overview_unavailable");
   }
   const overview = parsePartnerOverview(overviewRpc.data);
   const portal = parseCspPortalView(overviewRpc.data);
   if (!overview.partnerId) {
-    return {
-      coreReady: false,
-      sellerActive: false,
-      generalReferralToken: null,
-      referralChannel: null,
-      promoteAllowedByProductKey: {},
-      products: [],
-      notice: "partner_not_found",
-    };
+    return empty("partner_not_found", {
+      coreReady: true,
+      aipifyLifecycle: "not_applied",
+    });
   }
 
   const sellerActive =
@@ -142,52 +195,122 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   });
 
   const promoteAllowedByProductKey: Record<string, boolean> = {};
-  const products: Array<{ id: string; draft: ProductCommissionRegisterDraft }> = [];
+  const products: SellerSalesProductInput[] = [];
+  const notices: SellerCatalogProjectionNotice[] = [];
 
   for (const product of vm.products) {
     const eligibility = evaluateCspCopyLinkEligibility(overview, product.productKey);
     promoteAllowedByProductKey[product.productKey] = eligibility.allowed;
 
     const loaded = await loadPartnerProductVariantsBundle(input.supabase, product.productKey);
-    const variants = loaded.ok ? loaded.variants : [];
-    if (variants.length === 0) continue;
+    if (!loaded.ok) {
+      notices.push({ productKey: product.productKey, reason: "variants_read_failed" });
+      products.push({
+        id: `${product.productKey}::unavailable::month`,
+        draft: shellDraft(product.productKey, input.locale, product.title),
+        companyId: SELLER_COMPANY_NAV_AIPIFY_ID,
+        sortOrder: 0,
+        commissionAuthoritative: false,
+        earningTriggerAuthoritative: false,
+        availabilityStatus: "variants_unavailable",
+      });
+      continue;
+    }
 
-    const slots = extractPartnerCommissionSlots(product.productKey, variants);
+    const variants = loaded.variants.filter((v) => v.active);
+    if (variants.length === 0) {
+      notices.push({ productKey: product.productKey, reason: "no_active_variants" });
+      products.push({
+        id: `${product.productKey}::no_variant::month`,
+        draft: shellDraft(product.productKey, input.locale, product.title),
+        companyId: SELLER_COMPANY_NAV_AIPIFY_ID,
+        sortOrder: 0,
+        commissionAuthoritative: false,
+        earningTriggerAuthoritative: false,
+        availabilityStatus: "data_unavailable",
+      });
+      continue;
+    }
+
+    const slots = extractPartnerCommissionSlots(product.productKey, loaded.variants);
     const slotIndex = new Map(
       slots.map((s) => [`${s.variantKey}::${s.billingInterval}`, s]),
     );
 
     for (const variant of variants) {
-      if (!variant.active) continue;
       for (const interval of intervalsForVariant(variant)) {
         const slot = slotIndex.get(`${variant.variantKey}::${interval}`);
         const priceMajor = customerPriceMajor(variant, interval);
         const draft: ProductCommissionRegisterDraft = {
           ...defaultProductCommissionDraft(),
           productName:
-            variant.customerLabel?.trim() || product.title?.trim() || product.productKey,
+            variant.customerLabel?.trim() ||
+            familyTitle(product.productKey, input.locale, product.title),
           publicationStatus: "published",
-          currency: variant.monthlyPrice?.currency
-            ?? variant.yearlyPrice?.currency
-            ?? variant.oneTimePrice?.currency
-            ?? "NOK",
+          currency:
+            variant.monthlyPrice?.currency ??
+            variant.yearlyPrice?.currency ??
+            variant.oneTimePrice?.currency ??
+            "NOK",
           referencePriceMajor: priceMajor,
           isSubscriptionProduct: interval !== "one_time",
+          // Reset default trigger — only show when Core commission rule exists.
+          fixedAmountMajor: null,
+          percentRate: null,
         };
-        applySlotToDraft(draft, slot);
+        const commissionOk = applySlotToDraft(draft, slot);
+        let availabilityStatus: SellerProductAvailabilityStatus = "active_for_seller_sales";
+        if (!eligibility.allowed) {
+          availabilityStatus = "certification_required";
+        }
         const id = `${product.productKey}::${variant.variantKey}::${interval}`;
-        products.push({ id, draft });
+        products.push({
+          id,
+          draft,
+          companyId: SELLER_COMPANY_NAV_AIPIFY_ID,
+          sortOrder: variant.sortOrder,
+          commissionAuthoritative: commissionOk,
+          earningTriggerAuthoritative: false,
+          availabilityStatus,
+        });
       }
+    }
+  }
+
+  const hasEligibleProductLink = Object.values(promoteAllowedByProductKey).some(Boolean);
+  const aipifyLifecycle = resolveSellerAipifyLifecycle({
+    partnerStatus: overview.partnerStatus,
+    hasEligibleProductLink: hasEligibleProductLink && Boolean(generalReferralToken),
+  });
+
+  const commissionVisible = sellerAipifyCanShowCommission(aipifyLifecycle);
+  if (!commissionVisible) {
+    for (const row of products) {
+      row.commissionAuthoritative = false;
+      row.earningTriggerAuthoritative = false;
+      row.draft = {
+        ...row.draft,
+        fixedAmountMajor: null,
+        percentRate: null,
+      };
     }
   }
 
   return {
     coreReady: true,
     sellerActive,
+    partnerStatus: overview.partnerStatus,
+    aipifyLifecycle,
     generalReferralToken,
     referralChannel,
     promoteAllowedByProductKey,
     products,
-    notice: products.length === 0 ? "no_published_sale_variants" : null,
+    notices,
+    notice:
+      products.length === 0
+        ? "no_published_sale_variants"
+        : notices.length > 0
+          ? "partial_variant_projection"
+          : null,
   };
 }
