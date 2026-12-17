@@ -858,7 +858,9 @@
       "imagePlaceholder": "Imagen",
       "advancedMapping": "Avanzado — asignación de tienda",
       "advancedMappingHint": "Los identificadores técnicos de tienda están aquí. La asignación sigue siendo necesaria para la atribución verificada.",
-      "colActions": "Acciones"
+      "colActions": "Acciones",
+      "percentBlocked": "La comisión porcentual permanece cerrada hasta que el contrato de liquidación de Core esté activo. Use un importe fijo de Core.",
+      "billingIntervalHint": "Los productos mensuales califican tras el segundo periodo pagado. Anuales y únicos tras el primer pago confirmado. Las renovaciones no generan comisión adicional."
     },
     "sellerProducts": {
       "title": "Productos que puedes vender",
@@ -888,7 +890,8 @@
       "intervalYear": "Anual",
       "commissionDataUnavailable": "Los datos de comisión no están disponibles ahora",
       "oneTime": "Pago único",
-      "academyHint": "¿Necesitas certificación? Abre Academy para requisitos y cursos."
+      "academyHint": "¿Necesitas certificación? Abre Academy para requisitos y cursos.",
+      "commissionTerms": "Términos de comisión"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner no está disponible temporalmente",

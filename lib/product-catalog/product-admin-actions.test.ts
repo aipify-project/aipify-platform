@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   buildProductAdminActionItems,
+  importProductAdminHrefs,
   merchantProductAdminHrefs,
   platformProductAdminHrefs,
   type ProductAdminActionLabels,
@@ -39,12 +40,21 @@ assert.equal(
 assert.equal(items.find((i) => i.id === "pause")?.availability.kind, "enabled");
 assert.equal(items.find((i) => i.id === "moveUp")?.availability.kind, "disabled");
 assert.equal(items.find((i) => i.id === "delete")?.availability.kind, "disabled");
-assert.equal(items.find((i) => i.id === "archive")?.tone, undefined);
+assert.equal(items.find((i) => i.id === "archive")?.availability.kind, "disabled");
 assert.equal(items.find((i) => i.id === "delete")?.tone, "destructive");
 
 const merchant = merchantProductAdminHrefs("design_pack");
 assert.match(merchant.preview, /view=seller/);
 assert.match(merchant.commission, /focus=commission/);
+assert.deepEqual(importProductAdminHrefs("kompis_web"), platformProductAdminHrefs("kompis_web"));
+
+const archived = buildProductAdminActionItems(labels, {
+  productKey: "kompis_web",
+  salePublished: true,
+  canArchive: true,
+  hrefs: platformProductAdminHrefs("kompis_web"),
+});
+assert.equal(archived.find((i) => i.id === "archive")?.availability.kind, "enabled");
 
 const activateItems = buildProductAdminActionItems(labels, {
   productKey: "design_pack",

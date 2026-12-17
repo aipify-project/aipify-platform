@@ -1409,7 +1409,9 @@
         "second_distinct_paid_period": "Second paid subscription period",
         "every_qualifying_payment": "Every qualifying payment"
       },
-      "colActions": "Actions"
+      "colActions": "Actions",
+      "percentBlocked": "Percentage commission stays closed until the Core settlement contract is active. Use a fixed amount from Core.",
+      "billingIntervalHint": "Monthly products qualify after the second paid period. Annual and one-time products qualify after the first confirmed payment. Renewals do not earn additional commission."
     },
     "sellerProducts": {
       "title": "Products you can sell",
@@ -1439,7 +1441,8 @@
       "intervalYear": "Annual",
       "commissionDataUnavailable": "Commission data is unavailable right now",
       "oneTime": "One-time",
-      "academyHint": "Need certification? Open Academy for requirements and courses."
+      "academyHint": "Need certification? Open Academy for requirements and courses.",
+      "commissionTerms": "Commission terms"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner is temporarily unavailable",
