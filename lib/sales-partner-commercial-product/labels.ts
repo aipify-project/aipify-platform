@@ -328,6 +328,14 @@ export type SalesPartnerCommercialLabels = {
   productCommissionColActions: string;
   productCommissionPercentBlocked: string;
   productCommissionBillingIntervalHint: string;
+  productCommissionSectionVariants: string;
+  productCommissionVariantsHint: string;
+  productCommissionVariantsOptionPlaceholder: string;
+  productCommissionVariantsAddOption: string;
+  productCommissionVariantsValuePlaceholder: string;
+  productCommissionVariantsAddValue: string;
+  productCommissionVariantsGenerate: string;
+  productCommissionVariantsNoValues: string;
   sellerProductsTitle: string;
   sellerProductsSubtitle: string;
   sellerProductsGeneralLink: string;
@@ -1449,6 +1457,18 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productCommissionColActions: t(`${NS}.productCommission.colActions`),
     productCommissionPercentBlocked: t(`${NS}.productCommission.percentBlocked`),
     productCommissionBillingIntervalHint: t(`${NS}.productCommission.billingIntervalHint`),
+    productCommissionSectionVariants: t(`${NS}.productCommission.sectionVariants`),
+    productCommissionVariantsHint: t(`${NS}.productCommission.variantsHint`),
+    productCommissionVariantsOptionPlaceholder: t(
+      `${NS}.productCommission.variantsOptionPlaceholder`,
+    ),
+    productCommissionVariantsAddOption: t(`${NS}.productCommission.variantsAddOption`),
+    productCommissionVariantsValuePlaceholder: t(
+      `${NS}.productCommission.variantsValuePlaceholder`,
+    ),
+    productCommissionVariantsAddValue: t(`${NS}.productCommission.variantsAddValue`),
+    productCommissionVariantsGenerate: t(`${NS}.productCommission.variantsGenerate`),
+    productCommissionVariantsNoValues: t(`${NS}.productCommission.variantsNoValues`),
     sellerProductsTitle: t(`${NS}.sellerProducts.title`),
     sellerProductsSubtitle: t(`${NS}.sellerProducts.subtitle`),
     sellerProductsGeneralLink: t(`${NS}.sellerProducts.generalLink`),

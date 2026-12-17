@@ -8136,7 +8136,7 @@
       "newMessageHint": "Choose an authorised active seller from your programme directory.",
       "cancelCompose": "Cancel",
       "subjectPlaceholder": "Subject",
-      "announcementsUnavailable": "Announcements are not available in this panel yet.",
+      "announcementsUnavailable": "Open Communications to publish company announcements to your sellers.",
       "statusUnread": "Unread",
       "statusRead": "Read",
       "kpiSellers": "Sellers",
@@ -8144,12 +8144,12 @@
       "kpiUnavailable": "Not available yet",
       "newAnnouncement": "New announcement",
       "sellerGroups": "Seller groups",
-      "corePendingHint": "Seller groups open after additive Communication Center groups Core. Drafts and scheduled stay on the Communications surface.",
+      "corePendingHint": "Seller groups open when group messaging is activated for your organisation. Drafts and scheduled announcements stay in Communications.",
       "folderAnnouncements": "Announcements",
       "folderDrafts": "Drafts",
       "folderScheduled": "Scheduled",
       "sellersUnavailable": "Seller count opens with the authoritative directory.",
-      "announcementsCountUnavailable": "Announcement counts open when Communications Core is available for this organisation."
+      "announcementsCountUnavailable": "Announcement counts appear when company announcements are available for this organisation."
     }
   }
 }

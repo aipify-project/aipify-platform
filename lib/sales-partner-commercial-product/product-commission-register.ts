@@ -6,6 +6,12 @@
  */
 
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
+import type { MerchantProductVariantsState } from "./merchant-product-variants";
+import {
+  emptyMerchantProductVariants,
+  parseMerchantProductVariants,
+  validateMerchantProductVariants,
+} from "./merchant-product-variants";
 
 export type ProductCommissionMode = "fixed" | "percent";
 
@@ -65,6 +71,8 @@ export type ProductCommissionRegisterDraft = {
   publicationStatus: ProductCommissionPublicationStatus;
   /** Explicit exclusion from general fallback when scope is combined. */
   excludeFromGeneralFallback: boolean;
+  /** Option dimensions + explicit sellable variants (never auto-expanded on save). */
+  variants: MerchantProductVariantsState;
 };
 
 export type ProductCommissionValidation =
@@ -112,6 +120,7 @@ export function defaultProductCommissionDraft(): ProductCommissionRegisterDraft 
     isSubscriptionProduct: false,
     publicationStatus: "draft",
     excludeFromGeneralFallback: false,
+    variants: emptyMerchantProductVariants(),
   };
 }
 
@@ -143,6 +152,7 @@ export function duplicateProductCommissionPresentationDraft(
     percentRate: null,
     mode: "fixed",
     referencePriceMajor: null,
+    variants: emptyMerchantProductVariants(),
   };
 }
 
@@ -311,6 +321,11 @@ export function validateProductCommissionDraft(
       ? input.publicationStatus
       : "draft";
 
+  const variants = parseMerchantProductVariants(
+    (input as ProductCommissionRegisterDraft).variants ?? emptyMerchantProductVariants(),
+  );
+  issues.push(...validateMerchantProductVariants(variants));
+
   if (issues.length) return { ok: false, issues };
 
   const value: ProductCommissionRegisterDraft = {
@@ -333,6 +348,7 @@ export function validateProductCommissionDraft(
     isSubscriptionProduct,
     publicationStatus,
     excludeFromGeneralFallback: input.excludeFromGeneralFallback === true,
+    variants,
   };
 
   return {

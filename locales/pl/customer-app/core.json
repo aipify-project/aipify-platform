@@ -1851,7 +1851,7 @@
       "newMessageHint": "Wybierz uprawnionego aktywnego sprzedawcę z katalogu programu.",
       "cancelCompose": "Anuluj",
       "subjectPlaceholder": "Temat",
-      "announcementsUnavailable": "Ogłoszenia nie są jeszcze dostępne w tym panelu.",
+      "announcementsUnavailable": "Otwórz Komunikację, aby publikować ogłoszenia firmowe dla sprzedawców.",
       "statusUnread": "Nieprzeczytane",
       "statusRead": "Przeczytane",
       "kpiSellers": "Sprzedawcy",
@@ -1859,12 +1859,12 @@
       "kpiUnavailable": "Jeszcze niedostępne",
       "newAnnouncement": "Nowe ogłoszenie",
       "sellerGroups": "Grupy sprzedawców",
-      "corePendingHint": "Grupy sprzedawców otwierają się po addytywnym rdzeniu grup Communication Center. Szkice i zaplanowane są na powierzchni Komunikacji.",
+      "corePendingHint": "Grupy sprzedawców otwierają się po aktywacji wiadomości grupowych w organizacji. Szkice i zaplanowane ogłoszenia są w Komunikacji.",
       "folderAnnouncements": "Ogłoszenia",
       "folderDrafts": "Wersje robocze",
       "folderScheduled": "Zaplanowane",
       "sellersUnavailable": "Liczba sprzedawców pojawi się wraz z oficjalnym katalogiem.",
-      "announcementsCountUnavailable": "Liczba ogłoszeń pojawi się, gdy rdzeń Komunikacji będzie dostępny dla organizacji."
+      "announcementsCountUnavailable": "Liczba ogłoszeń pojawi się, gdy ogłoszenia firmowe będą dostępne dla organizacji."
     }
   }
 }
