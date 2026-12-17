@@ -8842,7 +8842,9 @@
       "productActionDelete": "Slet",
       "productActionMoveUnavailable": "Sortering er endnu ikke tilgængelig for denne liste.",
       "productActionDestructiveUnavailable": "Arkivering eller sletning kræver et ubrugt udkast og serverstøtte.",
-      "productActionChannelUnavailable": "Kanalopdatering er ikke tilgængelig lige nu."
+      "productActionChannelUnavailable": "Kanalopdatering er ikke tilgængelig lige nu.",
+      "productActionCommissionOnce": "Engangsprovision",
+      "productActionCommissionNotConfigured": "Ikke konfigureret"
     },
     "drawer": {
       "title": "Ansøgningsdetaljer",

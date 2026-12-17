@@ -9361,7 +9361,9 @@
       "productActionDelete": "Видалити",
       "productActionMoveUnavailable": "Сортування ще недоступне для цього списку.",
       "productActionDestructiveUnavailable": "Архівування або видалення потребує невикористаного чернетки та підтримки сервера.",
-      "productActionChannelUnavailable": "Оновлення каналу зараз недоступне."
+      "productActionChannelUnavailable": "Оновлення каналу зараз недоступне.",
+      "productActionCommissionOnce": "Одноразова комісія",
+      "productActionCommissionNotConfigured": "Не налаштовано"
     },
     "drawer": {
       "title": "Деталі заявки",

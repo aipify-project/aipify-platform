@@ -1954,7 +1954,9 @@
       "productActionDelete": "Eliminar",
       "productActionMoveUnavailable": "El orden del catálogo aún no está disponible para esta lista.",
       "productActionDestructiveUnavailable": "Archivar o eliminar requiere un borrador no usado y soporte del servidor.",
-      "productActionChannelUnavailable": "La actualización del canal no está disponible ahora."
+      "productActionChannelUnavailable": "La actualización del canal no está disponible ahora.",
+      "productActionCommissionOnce": "Comisión única",
+      "productActionCommissionNotConfigured": "No configurado"
     },
     "drawer": {
       "title": "Detalles de la solicitud",

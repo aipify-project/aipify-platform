@@ -1,11 +1,11 @@
 /**
  * G. Commission ledger — pure, append-only, idempotent.
  *
- * Reuses `qualifyFixedCommission` (period rules), `qualifyingSaleKey` (dedupe), `isSelfReferral`
- * and the percent gate from product-catalog/percent-commission-contract.
+ * Reuses `qualifyFixedCommission` / `qualifyPercentCommission` (period rules),
+ * `qualifyingSaleKey` (dedupe), `isSelfReferral`, and percent contract.
  *
  *  - Fixed amount (explicit 0 valid; null rule = NOT configured, never defaulted).
- *  - Percent is CORE_BLOCKED: recorded as blocked, never earned.
+ *  - Percent of net ex VAT after discount (owner-activated 2026-12-17).
  *  - Monthly: registered after 1st paid period, earned after the 2nd. Yearly: earned on first confirmed
  *    annual payment. One-time: earned on first captured payment. Renewals never earn again.
  *  - Refund / chargeback reverse by APPENDING entries; history is never deleted.
@@ -15,9 +15,13 @@
 
 import { isSelfReferral } from "@/lib/certified-sales-partner/attribution-policy";
 import { qualifyingSaleKey } from "@/lib/certified-sales-partner/commission-rules";
-import { qualifyFixedCommission } from "@/lib/product-catalog/commission-rules";
+import {
+  qualifyFixedCommission,
+  qualifyPercentCommission,
+} from "@/lib/product-catalog/commission-rules";
 import {
   isPercentCommissionActivatable,
+  PERCENT_COMMISSION_ACTIVE_BASIS,
   PERCENT_COMMISSION_BLOCKED_REASON,
 } from "@/lib/product-catalog/percent-commission-contract";
 import type { VariantIntervalCommissionRule } from "@/lib/product-catalog/variant-commission";
@@ -34,17 +38,34 @@ export type CommissionRuleSnapshot =
       currency: string;
     }
   | {
+      configured: true;
+      model: "percent";
+      /** Basis points (10000 = 100%). Amount computed at earn from net ex VAT. */
+      rateBp: number;
+      ratePct: number;
+      currency: string;
+      percentBasis: typeof PERCENT_COMMISSION_ACTIVE_BASIS;
+    }
+  | {
       configured: false;
       reason:
         | "not_configured"
         | "rule_inactive"
         | "amount_missing"
         | "amount_invalid"
+        | "rate_missing"
+        | "rate_invalid"
         | "currency_invalid"
         | "currency_mismatch"
         | typeof PERCENT_COMMISSION_BLOCKED_REASON
         | "percent_core_blocked";
     };
+
+/** Convert percent rate (0–100, may be fractional) to integer basis points. */
+export function ratePctToBasisPoints(ratePct: number): number | null {
+  if (!Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) return null;
+  return Math.round(ratePct * 100);
+}
 
 /** null/undefined rule => not configured. Never falls back to a legacy or default rate. */
 export function resolveCommissionRuleSnapshot(
@@ -53,14 +74,28 @@ export function resolveCommissionRuleSnapshot(
 ): CommissionRuleSnapshot {
   if (rule == null) return { configured: false, reason: "not_configured" };
   if (rule.active === false) return { configured: false, reason: "rule_inactive" };
-  if (rule.model === "percent") {
-    // CORE_BLOCKED until owner-approved settlement contract.
-    return { configured: false, reason: "percent_core_blocked" };
-  }
   const ruleCurrency = normalizeCurrency(rule.currency);
   const sale = normalizeCurrency(saleCurrency);
   if (!ruleCurrency || !sale) return { configured: false, reason: "currency_invalid" };
   if (ruleCurrency !== sale) return { configured: false, reason: "currency_mismatch" };
+
+  if (rule.model === "percent") {
+    if (!isPercentCommissionActivatable()) {
+      return { configured: false, reason: "percent_core_blocked" };
+    }
+    if (rule.ratePct == null) return { configured: false, reason: "rate_missing" };
+    const rateBp = ratePctToBasisPoints(rule.ratePct);
+    if (rateBp == null) return { configured: false, reason: "rate_invalid" };
+    return {
+      configured: true,
+      model: "percent",
+      rateBp,
+      ratePct: rule.ratePct,
+      currency: ruleCurrency,
+      percentBasis: PERCENT_COMMISSION_ACTIVE_BASIS,
+    };
+  }
+
   if (rule.amountMajor == null) return { configured: false, reason: "amount_missing" };
   const minor = majorToMinorExact(rule.amountMajor, ruleCurrency);
   if (!minor.ok) return { configured: false, reason: "amount_invalid" };
@@ -68,15 +103,56 @@ export function resolveCommissionRuleSnapshot(
 }
 
 /**
- * Parity-only helper for percent math (net ex VAT after discount, round half up).
- * NOT wired into the ledger: `isPercentCommissionActivatable()` is false.
+ * Percent of net ex VAT after discount, round half up in minor units.
+ * Wired into the ledger when percent is activated.
  */
-export function computePercentCommissionMinorForParityOnly(netExVatAfterDiscountMinor: number, rateBp: number): number {
+export function computePercentCommissionMinor(
+  netExVatAfterDiscountMinor: number,
+  rateBp: number,
+): number {
   return applyBasisPoints(netExVatAfterDiscountMinor, rateBp);
+}
+
+/** @deprecated Prefer computePercentCommissionMinor — kept for callers/tests. */
+export function computePercentCommissionMinorForParityOnly(
+  netExVatAfterDiscountMinor: number,
+  rateBp: number,
+): number {
+  return computePercentCommissionMinor(netExVatAfterDiscountMinor, rateBp);
 }
 
 export function percentCommissionIsActivatable(): boolean {
   return isPercentCommissionActivatable();
+}
+
+function qualifyForRule(
+  rule: CommissionRuleSnapshot,
+  input: {
+    interval: CommissionInterval;
+    event: "first_confirmed_payment" | "second_confirmed_paid_period" | "renewal";
+    paymentCaptured: boolean;
+  },
+) {
+  if (rule.configured && rule.model === "percent") {
+    return qualifyPercentCommission(input);
+  }
+  return qualifyFixedCommission(input);
+}
+
+/** Resolve earn amount at qualification time. Percent requires net basis. */
+export function resolveEarnAmountMinor(
+  rule: CommissionRuleSnapshot,
+  netExVatMinor: number | null,
+): { ok: true; amountMinor: number } | { ok: false; reason: string } {
+  if (!rule.configured) return { ok: false, reason: `commission_${rule.reason}` };
+  if (rule.model === "fixed") return { ok: true, amountMinor: rule.amountMinor };
+  if (netExVatMinor == null || !Number.isInteger(netExVatMinor) || netExVatMinor < 0) {
+    return { ok: false, reason: "missing_net_ex_vat_basis" };
+  }
+  return {
+    ok: true,
+    amountMinor: computePercentCommissionMinor(netExVatMinor, rule.rateBp),
+  };
 }
 
 export type CommissionSaleStatus = "registered" | "earned" | "reversed" | "cancelled_unearned";
@@ -268,14 +344,19 @@ export function applyCommissionPaymentCaptured(
       return { ledger: markKey(ledger, key), outcome: { kind: "duplicate_ignored", reason: "sale_already_qualified" } };
     }
     const rule = resolveCommissionRuleSnapshot(input.rule, input.currency);
-    const decision = qualifyFixedCommission({
+    const decision = qualifyForRule(rule, {
       interval: input.interval,
       event: "first_confirmed_payment",
       paymentCaptured: true,
     });
     const reviewReasons: string[] = [];
     if (!rule.configured) reviewReasons.push(`commission_${rule.reason}`);
-    if (rule.configured && input.netExVatMinor != null && rule.amountMinor > input.netExVatMinor) {
+    if (
+      rule.configured &&
+      rule.model === "fixed" &&
+      input.netExVatMinor != null &&
+      rule.amountMinor > input.netExVatMinor
+    ) {
       reviewReasons.push("commission_exceeds_net_sale");
     }
     let sale: CommissionSale = {
@@ -317,23 +398,24 @@ export function applyCommissionPaymentCaptured(
     });
 
     if (decision.action === "accrue") {
-      if (!rule.configured) {
+      const earned = resolveEarnAmountMinor(rule, input.netExVatMinor);
+      if (!earned.ok) {
         next = withSale(next, sale);
-        return { ledger: next, outcome: { kind: "registered_earn_blocked", saleKey, reason: `commission_${rule.reason}` } };
+        return { ledger: next, outcome: { kind: "registered_earn_blocked", saleKey, reason: earned.reason } };
       }
-      sale = { ...sale, status: "earned", earnedAmountMinor: rule.amountMinor };
+      sale = { ...sale, status: "earned", earnedAmountMinor: earned.amountMinor };
       next = appendEntry(next, {
         idempotencyKey: `earn:${input.eventId}`,
         saleKey,
         type: "earned",
-        amountMinor: rule.amountMinor,
+        amountMinor: earned.amountMinor,
         currency: sale.currency,
         sourceEventId: input.eventId,
         paymentId: input.paymentId,
         at: input.at,
         note: decision.reason,
       });
-      return { ledger: withSale(next, sale), outcome: { kind: "earned", saleKey, amountMinor: rule.amountMinor } };
+      return { ledger: withSale(next, sale), outcome: { kind: "earned", saleKey, amountMinor: earned.amountMinor } };
     }
     // monthly: registered, visible, not yet earned
     return { ledger: withSale(next, sale), outcome: { kind: "registered", saleKey } };
@@ -349,7 +431,7 @@ export function applyCommissionPaymentCaptured(
   }
 
   const isSecondMonthly = existing.interval === "month" && input.periodOrdinal === 2;
-  const decision = qualifyFixedCommission({
+  const decision = qualifyForRule(existing.rule, {
     interval: existing.interval,
     event: isSecondMonthly ? "second_confirmed_paid_period" : "renewal",
     paymentCaptured: true,
@@ -367,13 +449,14 @@ export function applyCommissionPaymentCaptured(
   }
 
   sale = { ...sale, qualifyingPaymentIds: [...sale.qualifyingPaymentIds, input.paymentId] };
-  if (!sale.rule.configured) {
+  const earned = resolveEarnAmountMinor(sale.rule, input.netExVatMinor);
+  if (!earned.ok) {
     return {
       ledger: withSale(markKey(ledger, key), sale),
-      outcome: { kind: "registered_earn_blocked", saleKey, reason: `commission_${sale.rule.reason}` },
+      outcome: { kind: "registered_earn_blocked", saleKey, reason: earned.reason },
     };
   }
-  const earnAmount = sale.rule.amountMinor;
+  const earnAmount = earned.amountMinor;
   sale = { ...sale, status: "earned", earnedAmountMinor: earnAmount };
   const next = appendEntry(ledger, {
     idempotencyKey: key,

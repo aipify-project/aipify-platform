@@ -30,7 +30,7 @@ assert.equal(snapshot?.currency, "NOK");
 assert.equal(hasReachedEarnThreshold(1), false);
 assert.equal(commissionAmountForSale({ paidPeriodsCount: 1, snapshotAmount: 1500, status: "registered_awaiting_second_payment" }), 0);
 assert.equal(commissionAmountForSale({ paidPeriodsCount: 2, snapshotAmount: 1500, status: "earned" }), 1500);
-assert.equal(PERCENT_COMMISSION_STATUS, "core_blocked");
+assert.equal(PERCENT_COMMISSION_STATUS, "activated");
 const nok = formatEconomyMoney({ amount: 10.126, currency: "NOK", locale: "no" });
 const eur = formatEconomyMoney({ amount: 10.5, currency: "EUR", locale: "en" });
 assert.equal(nok.state, "value");
