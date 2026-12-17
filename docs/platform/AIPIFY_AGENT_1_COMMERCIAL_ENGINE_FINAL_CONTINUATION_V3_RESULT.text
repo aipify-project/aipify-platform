@@ -100,3 +100,9 @@ VERCEL PREVIEWS (tip 98b2a9e3c)
 - aipify-platform: SUCCESS
 - aipify-platform-iz5z: SUCCESS
 (Do not re-troubleshoot; both green.)
+
+MERGE
+PR #1076 MERGED → main
+mergeCommit: c17adc76bd381074cb12629c7f7a78e8f9a53f49
+https://github.com/aipify-project/aipify-platform/pull/1076
+Conflict resolve tip before merge: 661012f5db9c84558fa0750739d26728827d7581 (both Previews GREEN)
