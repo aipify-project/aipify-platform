@@ -7,8 +7,9 @@ import {
 } from "./exam-kompis-lock";
 
 const ENV = {
+  NODE_ENV: "test",
   AIPIFY_CSP_EXAM_LOCK_SECRET: "test-exam-lock-secret-key-32b!",
-} as NodeJS.ProcessEnv;
+} as unknown as NodeJS.ProcessEnv;
 
 test("seal and read active lock for matching user", () => {
   const payload = buildExamKompisLockPayload({
