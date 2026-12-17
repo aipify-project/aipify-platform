@@ -53,7 +53,13 @@ CONSTRAINTS
 - Nondestructive rollback; history retained
 
 GITHUB COMMIT
-(filled after push — see RESULT)
+SHA: 903debd2050e85182a0f18bf63c6debb37cd4aa3
+https://github.com/aipify-project/aipify-platform/commit/903debd2050e85182a0f18bf63c6debb37cd4aa3
 
-FILE LINKS (after push)
-(see RESULT for commit SHA + blob URLs)
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/csp_sale_settlement_staging_verify_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/sql-candidates/csp_product_lifecycle_reorder_archive_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/AIPIFY_AGENT7_PRODUCT_LIFECYCLE_STAGING_RPC_HANDOFF_V1.text
+https://github.com/aipify-project/aipify-platform/blob/903debd2050e85182a0f18bf63c6debb37cd4aa3/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_ENGINE_FINAL_CONTINUATION_V3_RESULT.text
