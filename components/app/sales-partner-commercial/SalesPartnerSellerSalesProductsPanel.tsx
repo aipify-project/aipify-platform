@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight, ExternalLink, GraduationCap } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AipifyIconTile } from "@/components/ui/aipify-icon";
@@ -331,6 +331,16 @@ export function SalesPartnerSellerSalesProductsPanel({
     }
     return (
       <div className="flex flex-wrap items-center gap-2">
+        <a
+          href={row.productLinkPath}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium text-[color:var(--aipify-text-primary)] hover:border-[color:var(--aipify-companion-purple)]/40"
+          aria-label={labels.sellerProductsOpenLink}
+        >
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+          {labels.sellerProductsOpenLink}
+        </a>
         <button
           type="button"
           className="inline-flex min-h-11 items-center rounded-xl border px-3 text-sm font-medium"
@@ -741,18 +751,30 @@ export function SalesPartnerSellerSalesProductsPanel({
                 {referralForScope.label ? ` · ${referralForScope.label}` : null}
               </p>
               <code className="block break-all text-sm">{generalReferralPath}</code>
-              <button
-                type="button"
-                className="inline-flex min-h-12 items-center rounded-xl border px-3 text-sm font-medium"
-                onClick={() => void copyText(generalReferralPath, "general")}
-              >
-                {labels.sellerProductsCopy}
-              </button>
-              {copied === "general" ? (
-                <span className="text-xs text-[color:var(--aipify-text-muted)]">
-                  {labels.sellerProductsCopied}
-                </span>
-              ) : null}
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={generalReferralPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium text-[color:var(--aipify-text-primary)] hover:border-[color:var(--aipify-companion-purple)]/40"
+                  aria-label={labels.sellerProductsOpenLink}
+                >
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+                  {labels.sellerProductsOpenLink}
+                </a>
+                <button
+                  type="button"
+                  className="inline-flex min-h-12 items-center rounded-xl border px-3 text-sm font-medium"
+                  onClick={() => void copyText(generalReferralPath, "general")}
+                >
+                  {labels.sellerProductsCopy}
+                </button>
+                {copied === "general" ? (
+                  <span className="text-xs text-[color:var(--aipify-text-muted)]">
+                    {labels.sellerProductsCopied}
+                  </span>
+                ) : null}
+              </div>
             </>
           ) : (
             <p className="text-sm text-[color:var(--aipify-text-muted)]">

@@ -1,0 +1,68 @@
+AIPIFY — AGENT 7 — SELLER REFERRAL AND SALES LINK CLOSURE V1 — RESULT
+17.12.2026 | Agent 7 | Continuation of #1086 (ddbe51355)
+Repository: https://github.com/aipify-project/aipify-platform
+Branch: agent7/seller-referral-sales-link-closure-v1
+Base main: 58b76502c
+
+================================================================================
+1. ROOT CAUSE (verified on Production before fix)
+================================================================================
+Owner URL https://app.aipify.ai/r/csp-e31836d28c3b?channel=referral_link → HTTP 404
+(_not-found). Only static app/r/email-salepartner existed; no dynamic /r/[token].
+
+Product path already worked:
+  /p/csp-e31836d28c3b/kompis_web?channel=referral_link&variant=pro&interval=month
+  → 307 to /?csp_product=kompis_web&csp_channel=referral_link&csp_variant=pro&csp_interval=month
+
+/s/{code} returns 200 but is Kompis Web personal-sales page (not a generic company overview).
+CSP named publication stays closed on /s/ per personal-sales contract — truthful for Min landingsside.
+
+================================================================================
+2. FIX SHIPPED
+================================================================================
+app/r/[token]/page.tsx
+  - General personal referral overview for CSP codes (public products only, no commission)
+  - Product CTAs → canonical /p/{token}/{productKey}
+  - Growth Partner slugs → resolve_growth_partner_public_link then /p/{slug}
+  - Invalid tokens → notFound / unavailable copy (no open redirect)
+
+app/r/[token]/p/[productKey]/route.ts
+  - Compatible remap /r/{token}/p/{product} → /p/{token}/{product} (variant/interval preserved)
+
+lib/certified-sales-partner/public-referral-overview.ts (+ test)
+  - classifyPublicReferralToken, buildCspPublicReferralProductCards, remapReferralProductPath
+
+Seller products UI (preserve #1086 design):
+  - Open link (Åpne lenke / locale) + Copy for general referral and eligible product rows
+  - ExternalLink icon, new-tab, accessible label
+
+Locales en/no/sv/da/pl/uk: sellerProducts.openLink + salesPartnerCommercial.publicReferral.*
+
+No SQL, Stripe, payouts, grants, Page Studio, or parallel attribution engine.
+
+================================================================================
+3. LAYER STATUS
+================================================================================
+CODE_LIVE: pending merge of this PR
+PUBLIC_LINK_E2E: pre-fix Production 404 proven; post-deploy must re-check /r/csp-… → 200 overview
+ATTRIBUTION_E2E: product /p/ path already captures via existing CSP_CAPTURE_RPC fail-closed;
+  general /r/ sets session cookie when allowed; product click remains authoritative capture
+AUTHENTICATED_UI_E2E / OWNER_UI_E2E: VISUAL_QA_BLOCKED (no owner Authenticator in agent)
+OVERALL_COMPLETE: false until owner accepts public journey
+
+Min landingsside: existing /s/{code} LIVE for page shell; CSP named publication = closed
+(unavailable) by contract — not a new builder. Growth Partner published when resolve.found.
+
+A1: payment/ledger qualification unchanged; list_seller_authorized_companies still A1 activation.
+A2: identity not touched.
+
+================================================================================
+4. ACCEPTANCE NOTES
+================================================================================
+- Valid CSP /r/{token} must stop 404 after Production deploy of this SHA
+- Product links remain /p/… with variant/interval
+- Unset commission still blocks personal product promote (preserved from #1086)
+- No private rates on public overview
+- Both Vercel Preview green required before ordinary merge
+
+END OF RESULT.

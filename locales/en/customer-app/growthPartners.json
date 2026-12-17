@@ -1496,7 +1496,8 @@
       "courseCtaCertified": "Certified",
       "courseCtaUnavailable": "Course unavailable",
       "actionCertificationRequired": "Pass the sales course first",
-      "statusCommissionMissing": "Commission not configured"
+      "statusCommissionMissing": "Commission not configured",
+      "openLink": "Open link"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner is temporarily unavailable",
@@ -1843,6 +1844,14 @@
       "translateSelectTargets": "Select at least one target language.",
       "translatePrepare": "Prepare translation",
       "translateGated": "Paid translation is not authorized yet. Scope, cost and approval are required before Buddy can generate translation drafts."
+    },
+    "publicReferral": {
+      "title": "Products from Aipify",
+      "subtitle": "Choose the product that fits. Prices are shown without commission.",
+      "chooseProduct": "Available products",
+      "unavailableTitle": "Link unavailable",
+      "unavailableBody": "This personal referral link is invalid or no longer active.",
+      "openProduct": "View product"
     }
   }
 }

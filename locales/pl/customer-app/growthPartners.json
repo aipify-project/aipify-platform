@@ -973,7 +973,8 @@
       "courseCtaCertified": "Certyfikowany",
       "courseCtaUnavailable": "Kurs niedostępny",
       "actionCertificationRequired": "Najpierw ukończ kurs sprzedaży",
-      "statusCommissionMissing": "Prowizja nie skonfigurowana"
+      "statusCommissionMissing": "Prowizja nie skonfigurowana",
+      "openLink": "Otwórz link"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner jest tymczasowo niedostępny",
@@ -1340,6 +1341,14 @@
       "translateSelectTargets": "Wybierz co najmniej jeden język docelowy.",
       "translatePrepare": "Przygotuj tłumaczenie",
       "translateGated": "Płatne tłumaczenie nie jest jeszcze autoryzowane. Zakres, koszt i zatwierdzenie są wymagane, zanim Buddy będzie mógł tworzyć szkice tłumaczeń."
+    },
+    "publicReferral": {
+      "title": "Produkty od Aipify",
+      "subtitle": "Wybierz odpowiedni produkt. Ceny są pokazywane bez prowizji.",
+      "chooseProduct": "Dostępne produkty",
+      "unavailableTitle": "Link niedostępny",
+      "unavailableBody": "Ten osobisty link polecający jest nieprawidłowy lub już nieaktywny.",
+      "openProduct": "Zobacz produkt"
     }
   }
 }
