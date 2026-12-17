@@ -4,8 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { ProductAdminActionsMenu } from "@/components/shared/product-admin/ProductAdminActionsMenu";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import {
+  buildProductAdminActionItems,
+  merchantProductAdminHrefs,
+} from "@/lib/product-catalog/product-admin-actions";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { SalesPartnerProductAdminModel } from "@/lib/sales-partner-commercial-product/product-admin";
 import {
@@ -264,19 +269,44 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
             <ul className="space-y-3">
               {filtered.map((row) => {
                 const active = selected?.productKey === row.productKey;
+                const actionLabels = {
+                  menuAria: labels.productActionsMenuAria,
+                  edit: labels.productActionEdit,
+                  commission: labels.productActionCommission,
+                  stats: labels.productActionStats,
+                  preview: labels.productActionPreview,
+                  moveUp: labels.productActionMoveUp,
+                  moveDown: labels.productActionMoveDown,
+                  pause: labels.productActionPause,
+                  activate: labels.productActionActivate,
+                  archive: labels.productActionArchive,
+                  delete: labels.productActionDelete,
+                  moveUnavailable: labels.productActionMoveUnavailable,
+                  destructiveUnavailable: labels.productActionDestructiveUnavailable,
+                  channelUnavailable: labels.productActionChannelUnavailable,
+                };
+                const items = buildProductAdminActionItems(actionLabels, {
+                  productKey: row.productKey,
+                  salePublished: row.status === "active",
+                  canReorder: false,
+                  canToggleSaleChannel: false,
+                  hrefs: merchantProductAdminHrefs(row.productKey),
+                });
                 return (
                   <li key={row.productKey}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedKey(row.productKey)}
-                      className={`w-full rounded-xl border p-4 text-left transition ${
+                    <div
+                      className={`rounded-xl border p-4 transition ${
                         active
                           ? "border-emerald-500 ring-1 ring-emerald-500/40"
                           : "border-[color:var(--aipify-border)]"
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedKey(row.productKey)}
+                          className="min-w-0 flex-1 text-left"
+                        >
                           <h3 className="font-semibold">{row.title}</h3>
                           {row.subtitle ? (
                             <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
@@ -293,21 +323,32 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
                               {row.capacityHint} {labels.seatsLabel}
                             </p>
                           ) : null}
+                        </button>
+                        <div className="flex shrink-0 items-start gap-2">
+                          <AipifyStatusBadge
+                            kind={statusKind(row.status)}
+                            label={
+                              row.status === "active"
+                                ? labels.productsStatusActive
+                                : row.status === "draft"
+                                  ? labels.productsStatusDraft
+                                  : row.status === "unlisted"
+                                    ? labels.productsStatusUnlisted
+                                    : labels.productsStatusUnavailable
+                            }
+                          />
+                          <ProductAdminActionsMenu
+                            labels={actionLabels}
+                            items={items}
+                            onAction={(action) => {
+                              if (action === "edit" || action === "commission") {
+                                setSelectedKey(row.productKey);
+                              }
+                            }}
+                          />
                         </div>
-                        <AipifyStatusBadge
-                          kind={statusKind(row.status)}
-                          label={
-                            row.status === "active"
-                              ? labels.productsStatusActive
-                              : row.status === "draft"
-                                ? labels.productsStatusDraft
-                                : row.status === "unlisted"
-                                  ? labels.productsStatusUnlisted
-                                  : labels.productsStatusUnavailable
-                          }
-                        />
                       </div>
-                    </button>
+                    </div>
                   </li>
                 );
               })}

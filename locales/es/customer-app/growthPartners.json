@@ -857,21 +857,22 @@
       "sectionExample": "Cálculo ilustrativo",
       "imagePlaceholder": "Imagen",
       "advancedMapping": "Avanzado — asignación de tienda",
-      "advancedMappingHint": "Los identificadores técnicos de tienda están aquí. La asignación sigue siendo necesaria para la atribución verificada."
+      "advancedMappingHint": "Los identificadores técnicos de tienda están aquí. La asignación sigue siendo necesaria para la atribución verificada.",
+      "colActions": "Acciones"
     },
     "sellerProducts": {
-      "title": "Mis productos de venta",
-      "subtitle": "Your personal referral link and products you can promote for this company program.",
+      "title": "Productos que puedes vender",
+      "subtitle": "Encuentra el producto adecuado para el cliente, consulta tu comisión y comparte tu enlace personal de venta.",
       "generalLink": "Personal referral link",
       "copy": "Copy link",
       "promote": "Promote",
       "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
       "empty": "No published products are available to promote yet.",
       "inactive": "Seller access is not active for this program.",
-      "colName": "Nombre",
-      "colPrice": "Precio",
-      "colCommission": "Comisión",
-      "colLink": "Enlace",
+      "colName": "Producto",
+      "colPrice": "Precio al cliente",
+      "colCommission": "Tu comisión",
+      "colLink": "Enlace personal de venta",
       "linkUnavailable": "Se requiere certificación o publicación antes de que haya un enlace de venta disponible.",
       "valueUnavailable": "No configurado",
       "viewLabel": "Vista de productos",
@@ -880,11 +881,14 @@
       "openDetails": "Abrir detalles",
       "copied": "Copiado",
       "sellerBadge": "Vendedor",
-      "kompisHint": "Pregunta a Kompis si no estás seguro de qué producto promover.",
+      "kompisHint": "Pide ayuda a Buddy si no estás seguro de qué producto encaja con el cliente.",
       "commissionZero": "0 (configurado — sin comisión en esta variante)",
       "intervalLabel": "Periodo de facturación",
       "intervalMonth": "Mes",
-      "intervalYear": "Anual"
+      "intervalYear": "Anual",
+      "commissionDataUnavailable": "Los datos de comisión no están disponibles ahora",
+      "oneTime": "Pago único",
+      "academyHint": "¿Necesitas certificación? Abre Academy para requisitos y cursos."
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner no está disponible temporalmente",
@@ -1121,6 +1125,22 @@
         "sellerAcademyTitle": "Academy and certification",
         "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
       }
+    },
+    "productActions": {
+      "menuAria": "Acciones del producto",
+      "edit": "Editar",
+      "commission": "Comisión",
+      "stats": "Estadísticas de ventas",
+      "preview": "Vista previa",
+      "moveUp": "Mover arriba",
+      "moveDown": "Mover abajo",
+      "pause": "Pausar",
+      "activate": "Activar",
+      "archive": "Archivar",
+      "delete": "Eliminar",
+      "moveUnavailable": "El orden del catálogo aún no está disponible para esta lista.",
+      "destructiveUnavailable": "Archivar o eliminar requiere un borrador no usado y soporte del servidor.",
+      "channelUnavailable": "La actualización del canal no está disponible ahora."
     }
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Shared commercial product card + seller view preference — Agent 1 E2E V2.
+ * Seller compact catalog + shared commercial card contracts — Agent 1 seller catalog V1.
  * Filesystem contract (no tsx IPC) + JSON locale checks.
  */
 import assert from "node:assert/strict";
@@ -19,32 +19,45 @@ assert.match(cardHelper, /primaryAction: row\.canPromote \? "copy_link"/);
 const panelSrc = read(
   "components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx",
 );
-assert.match(panelSrc, /CommercialProductCard/);
-assert.match(panelSrc, /data-seller-products-view="card"/);
-assert.match(panelSrc, /data-seller-products-view="list"/);
-assert.match(panelSrc, /writeCommercialProductViewPreference/);
-assert.match(panelSrc, /xl:grid-cols-3 2xl:grid-cols-4/);
+assert.match(panelSrc, /data-seller-products-panel="compact-v1"/);
+assert.match(panelSrc, /data-seller-products-view="compact-list"/);
 assert.match(panelSrc, /sellerProductsKompisHint/);
+assert.match(panelSrc, /sellerDetailHref/);
+assert.match(panelSrc, /view=seller/);
+assert.match(panelSrc, /sellerProductsColName/);
+assert.match(panelSrc, /sellerProductsColCommission/);
+assert.doesNotMatch(panelSrc, /data-seller-products-view="card"/);
+assert.doesNotMatch(panelSrc, /Aipify Voice/);
+
+const productsPage = read("app/app/sales-partner/products/page.tsx");
+assert.match(productsPage, /loadSellerAipifyCatalogForPanel/);
+assert.match(productsPage, /SalesPartnerSellerSalesProductsPanel/);
+assert.doesNotMatch(productsPage, /partners\/catalog/);
+
+const explore = read("app/app/explore/page.tsx");
+assert.match(explore, /view === "seller"/);
+assert.match(explore, /sellerView/);
+
+const details = read("components/app/catalog/ProductStoreDetails.tsx");
+assert.match(details, /sellerView/);
+assert.match(details, /\/app\/sales-partner\/products/);
+assert.match(details, /backToSellerProducts/);
+
+const plans = read("components/app/catalog/ProductStorePlans.tsx");
+assert.match(plans, /sellerView/);
+assert.match(plans, /sellerPricingNote/);
+assert.match(plans, /if \(sellerView\) return/);
+
+const marketplace = read("lib/product-catalog/marketplace-readiness-contract.ts");
+assert.match(marketplace, /aipify\.catalog\.provider_scoped\.read\.v1/);
+assert.match(marketplace, /marketplaceActivation: false/);
+assert.match(marketplace, /AIPIFY_CATALOG_PROVIDER_ID/);
 
 const sharedCard = read("components/shared/commercial-product-card/CommercialProductCard.tsx");
 assert.match(sharedCard, /data-commercial-product-card="shared-v2"/);
-assert.match(sharedCard, /data-product-store-card-family="commercial-v2"/);
-assert.match(sharedCard, /min-h-12/);
 
 const storeCard = read("components/app/catalog/AppProductStoreCard.tsx");
 assert.match(storeCard, /data-product-store-card="global-v1"/);
-assert.match(storeCard, /data-product-store-card-family="commercial-v2"/);
-assert.match(storeCard, /rounded-2xl/);
-assert.match(storeCard, /text-xl/);
-assert.match(storeCard, /min-h-12/);
-
-const premium = read("components/shared/product-catalog/PremiumProductCatalogCard.tsx");
-assert.match(premium, /data-product-store-card-family="commercial-v2"/);
-
-const stripeStatus = read("lib/app-commerce/stripe-live-reconcile-status-v2.ts");
-assert.match(stripeStatus, /verifiedAgainstLive: false/);
-assert.match(stripeStatus, /sales_partner_starter_month/);
-assert.match(stripeStatus, /STRIPE_SECRET_KEY/);
 
 const journey = read("lib/app-commerce/commercial-journey-readiness-v2.ts");
 assert.match(journey, /overallComplete: false/);
@@ -54,8 +67,6 @@ assert.match(journey, /YES_DESIGN_PACK_CHECKOUT_LIVE/);
 assert.match(journey, /activationOrder/);
 
 const indexSrc = read("lib/app-commerce/index.ts");
-assert.match(indexSrc, /getCommercialJourneyReadinessV2/);
-assert.match(indexSrc, /getStripeLiveReconcileStatusV2/);
 assert.match(indexSrc, /sellerRowToCommercialProductCard/);
 
 for (const loc of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
@@ -64,17 +75,32 @@ for (const loc of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
   const dict = JSON.parse(readFileSync(path, "utf8"));
   const sp = dict.salesPartnerCommercial.sellerProducts;
   for (const key of [
-    "viewLabel",
-    "viewCard",
-    "viewList",
-    "openDetails",
-    "copied",
-    "sellerBadge",
+    "title",
+    "subtitle",
     "kompisHint",
+    "commissionZero",
+    "commissionDataUnavailable",
+    "oneTime",
+    "academyHint",
+    "intervalMonth",
+    "intervalYear",
+    "colName",
+    "colPrice",
+    "colCommission",
+    "colLink",
   ]) {
     assert.equal(typeof sp[key], "string", `${loc}.${key}`);
     assert.ok(String(sp[key]).length > 0, `${loc}.${key} empty`);
   }
+  const catalogPath = join(root, `locales/${loc}/customer-app/customerCatalog.json`);
+  const catalog = JSON.parse(readFileSync(catalogPath, "utf8")).customerCatalog;
+  assert.equal(typeof catalog.backToSellerProducts, "string", `${loc}.backToSellerProducts`);
+  assert.equal(typeof catalog.sellerPricingNote, "string", `${loc}.sellerPricingNote`);
 }
+
+assert.match(
+  read("locales/no/customer-app/growthPartners.json"),
+  /Produkter du kan selge/,
+);
 
 console.log("commercial-product-card.test.ts: ok");

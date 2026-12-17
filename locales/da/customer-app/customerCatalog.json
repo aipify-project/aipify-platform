@@ -180,6 +180,8 @@
     "orderTotal": "I alt: {amount}",
     "stateAvailable": "Tilgængelig",
     "statePaused": "Pauset licens",
-    "stateExpired": "Udløbet licens"
+    "stateExpired": "Udløbet licens",
+    "backToSellerProducts": "Tilbage til produkter, du kan sælge",
+    "sellerPricingNote": "Priser vises til salg. Kundekøb er ikke tilgængeligt i sælgervisningen."
   }
 }

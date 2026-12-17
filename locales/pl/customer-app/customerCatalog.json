@@ -180,6 +180,8 @@
     "orderTotal": "Razem: {amount}",
     "stateAvailable": "Dostępne",
     "statePaused": "Licencja wstrzymana",
-    "stateExpired": "Licencja wygasła"
+    "stateExpired": "Licencja wygasła",
+    "backToSellerProducts": "Wróć do produktów, które możesz sprzedawać",
+    "sellerPricingNote": "Ceny są widoczne na potrzeby sprzedaży. Zakup klienta nie jest dostępny w widoku sprzedawcy."
   }
 }

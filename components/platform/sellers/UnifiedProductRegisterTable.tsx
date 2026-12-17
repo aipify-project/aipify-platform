@@ -3,6 +3,13 @@
 import { useMemo, useState } from "react";
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import { ProductAdminActionsMenu } from "@/components/shared/product-admin/ProductAdminActionsMenu";
+import {
+  buildProductAdminActionItems,
+  platformProductAdminHrefs,
+  type ProductAdminActionId,
+  type ProductAdminActionLabels,
+} from "@/lib/product-catalog/product-admin-actions";
 import {
   countProductCenterChannels,
   type ProductCenterCounts,
@@ -100,6 +107,9 @@ export function UnifiedProductRegisterTable({
   listFromCore = true,
   onNewProduct,
   onEditProduct,
+  actionLabels,
+  canToggleSaleChannel = true,
+  onProductAction,
 }: {
   products: UnifiedCatalogProduct[];
   labels: UnifiedProductRegisterLabels;
@@ -108,6 +118,13 @@ export function UnifiedProductRegisterTable({
   listFromCore?: boolean;
   onNewProduct?: () => void;
   onEditProduct?: (productKey: string) => void;
+  /** Shared ellipsis menu labels — when set, replaces the single Edit button. */
+  actionLabels?: ProductAdminActionLabels;
+  canToggleSaleChannel?: boolean;
+  onProductAction?: (
+    productKey: string,
+    action: ProductAdminActionId,
+  ) => void | Promise<void>;
 }) {
   const [query, setQuery] = useState("");
   const counts = useMemo(() => countProductCenterChannels(products), [products]);
@@ -177,8 +194,8 @@ export function UnifiedProductRegisterTable({
                 <th className="px-3 py-3">{labels.colCustomerPrice}</th>
                 <th className="px-3 py-3">{labels.colCommission}</th>
                 {labels.colUpdated ? <th className="px-3 py-3">{labels.colUpdated}</th> : null}
-                {onEditProduct && labels.colActions ? (
-                  <th className="px-3 py-3">{labels.colActions}</th>
+                {(actionLabels || onEditProduct) && labels.colActions ? (
+                  <th className="px-3 py-3 text-right">{labels.colActions}</th>
                 ) : null}
               </tr>
             </thead>
@@ -344,8 +361,22 @@ export function UnifiedProductRegisterTable({
                           : "—"}
                       </td>
                     ) : null}
-                    {onEditProduct && labels.editProduct ? (
-                      <td className="px-3 py-3">
+                    {actionLabels ? (
+                      <td className="px-3 py-3 text-right">
+                        <ProductAdminActionsMenu
+                          labels={actionLabels}
+                          items={buildProductAdminActionItems(actionLabels, {
+                            productKey: product.productKey,
+                            salePublished: product.sale.visibleInStore,
+                            canReorder: false,
+                            canToggleSaleChannel,
+                            hrefs: platformProductAdminHrefs(product.productKey),
+                          })}
+                          onAction={(action) => onProductAction?.(product.productKey, action)}
+                        />
+                      </td>
+                    ) : onEditProduct && labels.editProduct ? (
+                      <td className="px-3 py-3 text-right">
                         <button
                           type="button"
                           onClick={() => onEditProduct(product.productKey)}
