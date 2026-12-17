@@ -6,6 +6,8 @@ CORE / SQL: unchanged from V4 YES pack — NOT APPLIED (awaiting owner YES)
 IDENTITY / SHARED KOMPIS: Agent 2 — Core exam-session still pending YES
 
 WO: AIPIFY_AGENT_7_ACADEMY_INTERACTIVE_LEARNING_QUIZ_COMPLETE_V5.text
+V5 PR: https://github.com/aipify-project/aipify-platform/pull/1099
+V5 HEAD: dd7950a6a
 
 ================================================================================
 0. PRIOR REQUIREMENTS RETRIEVED / MISSING
