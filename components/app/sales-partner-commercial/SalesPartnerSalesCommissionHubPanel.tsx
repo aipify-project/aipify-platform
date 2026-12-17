@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   Wallet,
@@ -20,7 +20,6 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
-import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 import { SalesPartnerProductCommissionPanel } from "./SalesPartnerProductCommissionPanel";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { MerchantLedgerStatusKind } from "@/lib/sales-partner-commercial-product/merchant-ledger-status";
@@ -33,6 +32,7 @@ import {
 } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 import {
   parseSalesCommissionCenterTab,
+  SALES_COMMISSION_RULES_REDIRECT,
   salesCommissionCenterTabHref,
   type SalesCommissionCenterTab,
 } from "@/lib/sales-partner-commercial-product/sales-commission-center-tabs";
@@ -58,10 +58,20 @@ export function SalesPartnerSalesCommissionHubPanel({
   locale = "en",
 }: Props) {
   const params = useSearchParams();
-  const tab = useMemo(
-    (): SalesCommissionCenterTab => parseSalesCommissionCenterTab(params.get("tab")),
+  const router = useRouter();
+  const parsedTab = useMemo(
+    () => parseSalesCommissionCenterTab(params.get("tab")),
     [params],
   );
+
+  useEffect(() => {
+    if (parsedTab === "rules_redirect") {
+      router.replace(SALES_COMMISSION_RULES_REDIRECT);
+    }
+  }, [parsedTab, router]);
+
+  const tab: SalesCommissionCenterTab =
+    parsedTab === "rules_redirect" ? "overview" : parsedTab;
 
   const [ledgerKind, setLedgerKind] = useState<MerchantLedgerStatusKind | null>(null);
   const [ledgerLoading, setLedgerLoading] = useState(false);
@@ -517,14 +527,15 @@ export function SalesPartnerSalesCommissionHubPanel({
       {licenseActive && tab === "products" ? (
         <div className="space-y-4">
           <SalesPartnerProductCommissionPanel labels={labels} locale={locale} />
-          <details className="rounded-xl border border-[#E1E5EB] bg-white p-4 shadow-sm">
-            <summary className="cursor-pointer text-sm font-semibold text-[#172033]">
-              {labels.salesHubTabRules}
-            </summary>
-            <div className="mt-4">
-              <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
-            </div>
-          </details>
+          <p className="text-sm text-[#64748B]">
+            {labels.sellerCommissionTermsFinancialSeparation}{" "}
+            <Link
+              href={SALES_COMMISSION_RULES_REDIRECT}
+              className="font-medium text-[#6366F1] underline-offset-2 hover:underline"
+            >
+              {labels.sellerCommissionTermsTab}
+            </Link>
+          </p>
         </div>
       ) : null}
 

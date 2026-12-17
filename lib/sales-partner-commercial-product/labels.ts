@@ -390,6 +390,71 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsApplicationPendingBody: string;
   sellerProductsApprovedNotCertified: string;
   sellerProductsSuspended: string;
+  sellerCommissionTermsTab: string;
+  sellerCommissionTermsTitle: string;
+  sellerCommissionTermsSubtitle: string;
+  sellerCommissionTermsDefaultTitle: string;
+  sellerCommissionTermsDocTitle: string;
+  sellerCommissionTermsLanguage: string;
+  sellerCommissionTermsUseStarter: string;
+  sellerCommissionTermsKompisHelp: string;
+  sellerCommissionTermsShowPreview: string;
+  sellerCommissionTermsHidePreview: string;
+  sellerCommissionTermsPreviewTitle: string;
+  sellerCommissionTermsSaveDraft: string;
+  sellerCommissionTermsPublish: string;
+  sellerCommissionTermsDraftSaved: string;
+  sellerCommissionTermsPublished: string;
+  sellerCommissionTermsInvalid: string;
+  sellerCommissionTermsSaveBlocked: string;
+  sellerCommissionTermsPublishBlocked: string;
+  sellerCommissionTermsStarterApplied: string;
+  sellerCommissionTermsStatusPublished: string;
+  sellerCommissionTermsStatusDraft: string;
+  sellerCommissionTermsStatusMissing: string;
+  sellerCommissionTermsRecruitmentBlocked: string;
+  sellerCommissionTermsRecruitmentReady: string;
+  sellerCommissionTermsFinancialSeparation: string;
+  sellerCommissionTermsProductsLink: string;
+  sellerCommissionTermsPublishedTitle: string;
+  sellerCommissionTermsPublishedBody: string;
+  sellerCommissionTermsVersionLabel: string;
+  sellerCommissionTermsEffectiveLabel: string;
+  sellerCommissionTermsCompanyFallback: string;
+  sellerCommissionTermsOpenDocument: string;
+  sellerCommissionTermsCloseDocument: string;
+  sellerCommissionTermsSectionSellerRelationship: string;
+  sellerCommissionTermsSectionCommission: string;
+  sellerCommissionTermsSectionSettlement: string;
+  sellerCommissionTermsSectionRefunds: string;
+  sellerCommissionTermsSectionMarketing: string;
+  sellerCommissionTermsSectionTermination: string;
+  sellerCommissionTermsSectionOther: string;
+  sellerCommissionTermsPlaceholderHint: string;
+  sellerCommissionTermsToolbarAria: string;
+  sellerCommissionTermsBold: string;
+  sellerCommissionTermsItalic: string;
+  sellerCommissionTermsUnderline: string;
+  sellerCommissionTermsHeading: string;
+  sellerCommissionTermsBulletList: string;
+  sellerCommissionTermsNumberedList: string;
+  sellerCommissionTermsAlignLeft: string;
+  sellerCommissionTermsAlignCenter: string;
+  sellerCommissionTermsAlignRight: string;
+  sellerCommissionTermsLink: string;
+  sellerCommissionTermsLinkPrompt: string;
+  sellerCommissionTermsUndo: string;
+  sellerCommissionTermsRedo: string;
+  sellerCommissionTermsViewerTitle: string;
+  sellerCommissionTermsViewerSubtitle: string;
+  sellerCommissionTermsViewerCurrent: string;
+  sellerCommissionTermsViewerAccepted: string;
+  sellerCommissionTermsViewerEmpty: string;
+  sellerCommissionTermsConsentLabel: string;
+  sellerCommissionTermsConsentRequired: string;
+  sellerCommissionTermsMissing: string;
+  sellerCommissionTermsUnavailable: string;
+  sellerCommissionTermsStaleVersion: string;
   commissionRuleTitle: string;
   commissionRuleSubtitle: string;
   commissionRuleFixed: string;
@@ -1363,6 +1428,75 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsApplicationPendingBody: t(`${NS}.sellerProducts.applicationPendingBody`),
     sellerProductsApprovedNotCertified: t(`${NS}.sellerProducts.approvedNotCertified`),
     sellerProductsSuspended: t(`${NS}.sellerProducts.suspended`),
+    sellerCommissionTermsTab: t(`${NS}.sellerCommissionTerms.tab`),
+    sellerCommissionTermsTitle: t(`${NS}.sellerCommissionTerms.title`),
+    sellerCommissionTermsSubtitle: t(`${NS}.sellerCommissionTerms.subtitle`),
+    sellerCommissionTermsDefaultTitle: t(`${NS}.sellerCommissionTerms.defaultTitle`),
+    sellerCommissionTermsDocTitle: t(`${NS}.sellerCommissionTerms.docTitle`),
+    sellerCommissionTermsLanguage: t(`${NS}.sellerCommissionTerms.language`),
+    sellerCommissionTermsUseStarter: t(`${NS}.sellerCommissionTerms.useStarter`),
+    sellerCommissionTermsKompisHelp: t(`${NS}.sellerCommissionTerms.kompisHelp`),
+    sellerCommissionTermsShowPreview: t(`${NS}.sellerCommissionTerms.showPreview`),
+    sellerCommissionTermsHidePreview: t(`${NS}.sellerCommissionTerms.hidePreview`),
+    sellerCommissionTermsPreviewTitle: t(`${NS}.sellerCommissionTerms.previewTitle`),
+    sellerCommissionTermsSaveDraft: t(`${NS}.sellerCommissionTerms.saveDraft`),
+    sellerCommissionTermsPublish: t(`${NS}.sellerCommissionTerms.publish`),
+    sellerCommissionTermsDraftSaved: t(`${NS}.sellerCommissionTerms.draftSaved`),
+    sellerCommissionTermsPublished: t(`${NS}.sellerCommissionTerms.published`),
+    sellerCommissionTermsInvalid: t(`${NS}.sellerCommissionTerms.invalid`),
+    sellerCommissionTermsSaveBlocked: t(`${NS}.sellerCommissionTerms.saveBlocked`),
+    sellerCommissionTermsPublishBlocked: t(`${NS}.sellerCommissionTerms.publishBlocked`),
+    sellerCommissionTermsStarterApplied: t(`${NS}.sellerCommissionTerms.starterApplied`),
+    sellerCommissionTermsStatusPublished: t(`${NS}.sellerCommissionTerms.statusPublished`),
+    sellerCommissionTermsStatusDraft: t(`${NS}.sellerCommissionTerms.statusDraft`),
+    sellerCommissionTermsStatusMissing: t(`${NS}.sellerCommissionTerms.statusMissing`),
+    sellerCommissionTermsRecruitmentBlocked: t(`${NS}.sellerCommissionTerms.recruitmentBlocked`),
+    sellerCommissionTermsRecruitmentReady: t(`${NS}.sellerCommissionTerms.recruitmentReady`),
+    sellerCommissionTermsFinancialSeparation: t(
+      `${NS}.sellerCommissionTerms.financialSeparation`,
+    ),
+    sellerCommissionTermsProductsLink: t(`${NS}.sellerCommissionTerms.productsLink`),
+    sellerCommissionTermsPublishedTitle: t(`${NS}.sellerCommissionTerms.publishedTitle`),
+    sellerCommissionTermsPublishedBody: t(`${NS}.sellerCommissionTerms.publishedBody`),
+    sellerCommissionTermsVersionLabel: t(`${NS}.sellerCommissionTerms.versionLabel`),
+    sellerCommissionTermsEffectiveLabel: t(`${NS}.sellerCommissionTerms.effectiveLabel`),
+    sellerCommissionTermsCompanyFallback: t(`${NS}.sellerCommissionTerms.companyFallback`),
+    sellerCommissionTermsOpenDocument: t(`${NS}.sellerCommissionTerms.openDocument`),
+    sellerCommissionTermsCloseDocument: t(`${NS}.sellerCommissionTerms.closeDocument`),
+    sellerCommissionTermsSectionSellerRelationship: t(
+      `${NS}.sellerCommissionTerms.sectionSellerRelationship`,
+    ),
+    sellerCommissionTermsSectionCommission: t(`${NS}.sellerCommissionTerms.sectionCommission`),
+    sellerCommissionTermsSectionSettlement: t(`${NS}.sellerCommissionTerms.sectionSettlement`),
+    sellerCommissionTermsSectionRefunds: t(`${NS}.sellerCommissionTerms.sectionRefunds`),
+    sellerCommissionTermsSectionMarketing: t(`${NS}.sellerCommissionTerms.sectionMarketing`),
+    sellerCommissionTermsSectionTermination: t(`${NS}.sellerCommissionTerms.sectionTermination`),
+    sellerCommissionTermsSectionOther: t(`${NS}.sellerCommissionTerms.sectionOther`),
+    sellerCommissionTermsPlaceholderHint: t(`${NS}.sellerCommissionTerms.placeholderHint`),
+    sellerCommissionTermsToolbarAria: t(`${NS}.sellerCommissionTerms.toolbarAria`),
+    sellerCommissionTermsBold: t(`${NS}.sellerCommissionTerms.bold`),
+    sellerCommissionTermsItalic: t(`${NS}.sellerCommissionTerms.italic`),
+    sellerCommissionTermsUnderline: t(`${NS}.sellerCommissionTerms.underline`),
+    sellerCommissionTermsHeading: t(`${NS}.sellerCommissionTerms.heading`),
+    sellerCommissionTermsBulletList: t(`${NS}.sellerCommissionTerms.bulletList`),
+    sellerCommissionTermsNumberedList: t(`${NS}.sellerCommissionTerms.numberedList`),
+    sellerCommissionTermsAlignLeft: t(`${NS}.sellerCommissionTerms.alignLeft`),
+    sellerCommissionTermsAlignCenter: t(`${NS}.sellerCommissionTerms.alignCenter`),
+    sellerCommissionTermsAlignRight: t(`${NS}.sellerCommissionTerms.alignRight`),
+    sellerCommissionTermsLink: t(`${NS}.sellerCommissionTerms.link`),
+    sellerCommissionTermsLinkPrompt: t(`${NS}.sellerCommissionTerms.linkPrompt`),
+    sellerCommissionTermsUndo: t(`${NS}.sellerCommissionTerms.undo`),
+    sellerCommissionTermsRedo: t(`${NS}.sellerCommissionTerms.redo`),
+    sellerCommissionTermsViewerTitle: t(`${NS}.sellerCommissionTerms.viewerTitle`),
+    sellerCommissionTermsViewerSubtitle: t(`${NS}.sellerCommissionTerms.viewerSubtitle`),
+    sellerCommissionTermsViewerCurrent: t(`${NS}.sellerCommissionTerms.viewerCurrent`),
+    sellerCommissionTermsViewerAccepted: t(`${NS}.sellerCommissionTerms.viewerAccepted`),
+    sellerCommissionTermsViewerEmpty: t(`${NS}.sellerCommissionTerms.viewerEmpty`),
+    sellerCommissionTermsConsentLabel: t(`${NS}.sellerCommissionTerms.consentLabel`),
+    sellerCommissionTermsConsentRequired: t(`${NS}.sellerCommissionTerms.consentRequired`),
+    sellerCommissionTermsMissing: t(`${NS}.sellerCommissionTerms.termsMissing`),
+    sellerCommissionTermsUnavailable: t(`${NS}.sellerCommissionTerms.termsUnavailable`),
+    sellerCommissionTermsStaleVersion: t(`${NS}.sellerCommissionTerms.staleVersion`),
     commissionRuleTitle: t(`${NS}.commissionRule.title`),
     commissionRuleSubtitle: t(`${NS}.commissionRule.subtitle`),
     commissionRuleFixed: t(`${NS}.commissionRule.fixed`),

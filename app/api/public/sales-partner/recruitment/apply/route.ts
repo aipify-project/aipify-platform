@@ -5,10 +5,12 @@ import {
   PUBLIC_RECRUITMENT_CORE_RPCS,
 } from "@/lib/sales-partner-commercial-product/public-recruitment-core";
 import { normalizeRecruitmentSlug } from "@/lib/sales-partner-commercial-product/public-recruitment-page";
+import { validateTermsAcceptancePayload } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
 /**
  * Public merchant recruitment application — fail-closed until Staging/Production YES.
  * Feature owner: CUSTOMER APP (Agent 2). No private data returned.
+ * Seller commission terms consent is mandatory (Agent 7 UX + Agent 1 Core gate).
  */
 export async function POST(request: Request) {
   try {
@@ -19,6 +21,9 @@ export async function POST(request: Request) {
       companyName?: unknown;
       honeypot?: unknown;
       idempotencyKey?: unknown;
+      termsAccepted?: unknown;
+      termsVersion?: unknown;
+      termsLanguage?: unknown;
     } | null;
 
     const slug = normalizeRecruitmentSlug(
@@ -44,6 +49,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: "invalid_name" }, { status: 400 });
     }
 
+    const consent = validateTermsAcceptancePayload({
+      accepted: body?.termsAccepted === true,
+      termsVersion: body?.termsVersion,
+      language: body?.termsLanguage,
+    });
+    if (!consent.ok) {
+      return NextResponse.json(
+        { ok: false, persisted: false, reason: consent.reason },
+        { status: 400 },
+      );
+    }
+
     if (!PUBLIC_RECRUITMENT_APPLY_ACTIVATED) {
       return NextResponse.json({
         ok: false,
@@ -62,6 +79,9 @@ export async function POST(request: Request) {
         p_company_name: companyName || null,
         p_honeypot: honeypot,
         p_idempotency_key: idempotencyKey,
+        p_terms_accepted: true,
+        p_terms_version: consent.termsVersion,
+        p_terms_language: consent.language,
       },
     );
 
