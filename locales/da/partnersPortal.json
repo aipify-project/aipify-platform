@@ -1316,7 +1316,19 @@
       "backToHub": "Tilbage til Academy",
       "kompisWebBlurb": "Produktviden og professionelt salg.",
       "kompisBedriftBlurb": "Forstå virksomhedens behov.",
-      "salesPartnerBlurb": "Byg et professionelt sælgernetværk."
+      "salesPartnerBlurb": "Byg et professionelt sælgernetværk.",
+      "downloadCertificate": "Download PDF",
+      "shareCertificate": "Del",
+      "verifyCertificate": "Verificér",
+      "issuerLabel": "Udstedt af",
+      "aipifyIssuerName": "Aipify Group AS",
+      "statusInProgress": "I gang",
+      "emptyMineTitle": "Ingen kurser startet endnu",
+      "emptyMineBody": "Åbn et kursus under Alle kurser for at begynde. Fremskridt vises her, når du er i gang.",
+      "emptyCertificatesTitle": "Ingen certifikater endnu",
+      "emptyCertificatesBody": "Bestå en officiel certificeringstest for at få et verificerbart certifikat.",
+      "nextCertificationCta": "Se tilgængelige kurser",
+      "shareCopied": "Verifikationslink kopieret"
     },
     "emailTemplates": {
       "title": "E-mailskabeloner",

@@ -9,6 +9,7 @@ import {
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner";
 import { buildCertificatePdfText } from "@/lib/certified-sales-partner/academy/certificate-pdf";
+import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 
@@ -77,8 +78,17 @@ export async function GET(request: Request) {
     const passed = parsed.certifications.find(
       (c) => c.productKey === productKey && c.status === "passed" && c.passedAt !== null,
     );
-    if (!passed || !passed.passedAt || !parsed.partnerId || !parsed.displayName) {
+    if (!passed || !passed.passedAt || !parsed.partnerId) {
       return NextResponse.json({ error: "certification_not_passed" }, { status: 403 });
+    }
+
+    const fullName = await resolveCertificateRecipientForUser({
+      supabase,
+      user,
+      partnerDisplayName: parsed.displayName,
+    });
+    if (!fullName) {
+      return NextResponse.json({ error: "recipient_name_unavailable" }, { status: 503 });
     }
 
     const certificateId = deriveCspCertificateId(parsed.partnerId, productKey);
@@ -88,7 +98,7 @@ export async function GET(request: Request) {
 
     // Throws (fail closed) when the issuer organization number is missing in COMPANY_CONFIG.
     const meta = buildCertificateMeta({
-      fullName: parsed.displayName,
+      fullName,
       passedAt: passed.passedAt,
       locale,
       productId: productKey,

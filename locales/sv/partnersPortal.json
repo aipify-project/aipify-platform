@@ -1316,7 +1316,19 @@
       "backToHub": "Tillbaka till Academy",
       "kompisWebBlurb": "Produktkunskap och professionell försäljning.",
       "kompisBedriftBlurb": "Förstå företagets behov.",
-      "salesPartnerBlurb": "Bygg ett professionellt säljarnätverk."
+      "salesPartnerBlurb": "Bygg ett professionellt säljarnätverk.",
+      "downloadCertificate": "Ladda ner PDF",
+      "shareCertificate": "Dela",
+      "verifyCertificate": "Verifiera",
+      "issuerLabel": "Utfärdat av",
+      "aipifyIssuerName": "Aipify Group AS",
+      "statusInProgress": "Pågår",
+      "emptyMineTitle": "Inga kurser startade ännu",
+      "emptyMineBody": "Öppna en kurs under Alla kurser för att börja. Förloppet visas här när du har startat.",
+      "emptyCertificatesTitle": "Inga certifikat ännu",
+      "emptyCertificatesBody": "Klara ett officiellt certifieringsprov för att få ett verifierbart certifikat.",
+      "nextCertificationCta": "Visa tillgängliga kurser",
+      "shareCopied": "Verifieringslänk kopierad"
     },
     "emailTemplates": {
       "title": "E-postmallar",

@@ -1193,7 +1193,19 @@
       "backToHub": "Назад до Academy",
       "kompisWebBlurb": "Знання про продукт і професійні продажі.",
       "kompisBedriftBlurb": "Зрозумійте потреби компанії.",
-      "salesPartnerBlurb": "Побудуйте професійну мережу продавців."
+      "salesPartnerBlurb": "Побудуйте професійну мережу продавців.",
+      "downloadCertificate": "Завантажити PDF",
+      "shareCertificate": "Поділитися",
+      "verifyCertificate": "Перевірити",
+      "issuerLabel": "Видавець",
+      "aipifyIssuerName": "Aipify Group AS",
+      "statusInProgress": "У процесі",
+      "emptyMineTitle": "Ще немає розпочатих курсів",
+      "emptyMineBody": "Відкрийте курс у «Усі курси», щоб почати. Прогрес з’явиться тут після старту.",
+      "emptyCertificatesTitle": "Ще немає сертифікатів",
+      "emptyCertificatesBody": "Складіть офіційний сертифікаційний іспит, щоб отримати перевірюваний сертифікат.",
+      "nextCertificationCta": "Переглянути доступні курси",
+      "shareCopied": "Посилання для перевірки скопійовано"
     },
     "emailTemplates": {
       "title": "Шаблони електронної пошти",

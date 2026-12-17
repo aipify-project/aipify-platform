@@ -1167,7 +1167,19 @@
       "backToHub": "Volver a Academy",
       "kompisWebBlurb": "Conocimiento del producto y ventas profesionales.",
       "kompisBedriftBlurb": "Comprende las necesidades de la empresa.",
-      "salesPartnerBlurb": "Construye una red profesional de vendedores."
+      "salesPartnerBlurb": "Construye una red profesional de vendedores.",
+      "downloadCertificate": "Descargar PDF",
+      "shareCertificate": "Compartir",
+      "verifyCertificate": "Verificar",
+      "issuerLabel": "Emitido por",
+      "aipifyIssuerName": "Aipify Group AS",
+      "statusInProgress": "En curso",
+      "emptyMineTitle": "Aún no hay cursos iniciados",
+      "emptyMineBody": "Abre un curso en Todos los cursos para empezar. El progreso aparece aquí cuando lo inicies.",
+      "emptyCertificatesTitle": "Aún no hay certificados",
+      "emptyCertificatesBody": "Aprueba un examen oficial de certificación para obtener un certificado verificable.",
+      "nextCertificationCta": "Ver cursos disponibles",
+      "shareCopied": "Enlace de verificación copiado"
     },
     "emailTemplates": {
       "title": "Plantillas de correo",

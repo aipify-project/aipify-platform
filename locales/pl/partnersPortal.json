@@ -1193,7 +1193,19 @@
       "backToHub": "Wróć do Academy",
       "kompisWebBlurb": "Wiedza o produkcie i profesjonalna sprzedaż.",
       "kompisBedriftBlurb": "Zrozum potrzeby firmy.",
-      "salesPartnerBlurb": "Zbuduj profesjonalną sieć sprzedawców."
+      "salesPartnerBlurb": "Zbuduj profesjonalną sieć sprzedawców.",
+      "downloadCertificate": "Pobierz PDF",
+      "shareCertificate": "Udostępnij",
+      "verifyCertificate": "Weryfikuj",
+      "issuerLabel": "Wystawca",
+      "aipifyIssuerName": "Aipify Group AS",
+      "statusInProgress": "W toku",
+      "emptyMineTitle": "Brak rozpoczętych kursów",
+      "emptyMineBody": "Otwórz kurs w Wszystkie kursy, aby zacząć. Postęp pojawi się tutaj po rozpoczęciu.",
+      "emptyCertificatesTitle": "Brak certyfikatów",
+      "emptyCertificatesBody": "Zdane oficjalne egzaminy certyfikacyjne dają weryfikowalny certyfikat.",
+      "nextCertificationCta": "Przeglądaj dostępne kursy",
+      "shareCopied": "Skopiowano link weryfikacyjny"
     },
     "emailTemplates": {
       "title": "Szablony e-mail",

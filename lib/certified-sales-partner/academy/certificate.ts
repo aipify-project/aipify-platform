@@ -203,8 +203,8 @@ export function certificatePdfCopy(
   switch (locale) {
     case "no":
       return {
-        title: "Sertifikat for produktsertifisering",
-        partnerTitle: "Certified Aipify Sales Partner",
+        title: "Sertifikat",
+        partnerTitle: "Offisiell produktsertifisering",
         certifiesThat: "Dette bekrefter at",
         completedAssessment: "har bestått godkjent produktsertifisering for",
         productName,
@@ -217,8 +217,8 @@ export function certificatePdfCopy(
       };
     case "sv":
       return {
-        title: "Intyg om produktcertifiering",
-        partnerTitle: "Certified Aipify Sales Partner",
+        title: "Certifikat",
+        partnerTitle: "Officiell produktcertifiering",
         certifiesThat: "Detta intygar att",
         completedAssessment: "har klarat godkänd produktcertifiering för",
         productName,
@@ -231,8 +231,8 @@ export function certificatePdfCopy(
       };
     case "da":
       return {
-        title: "Certifikat for produktcertificering",
-        partnerTitle: "Certified Aipify Sales Partner",
+        title: "Certifikat",
+        partnerTitle: "Officiel produktcertificering",
         certifiesThat: "Dette bekræfter, at",
         completedAssessment: "har bestået godkendt produktcertificering for",
         productName,
@@ -245,8 +245,8 @@ export function certificatePdfCopy(
       };
     case "pl":
       return {
-        title: "Certyfikat ukończenia produktu",
-        partnerTitle: "Certified Aipify Sales Partner",
+        title: "Certyfikat",
+        partnerTitle: "Oficjalna certyfikacja produktu",
         certifiesThat: "Niniejszym potwierdza się, że",
         completedAssessment: "pomyślnie ukończył(a) certyfikację produktu",
         productName,
@@ -259,8 +259,8 @@ export function certificatePdfCopy(
       };
     case "uk":
       return {
-        title: "Сертифікат про сертифікацію продукту",
-        partnerTitle: "Certified Aipify Sales Partner",
+        title: "Сертифікат",
+        partnerTitle: "Офіційна сертифікація продукту",
         certifiesThat: "Цим підтверджується, що",
         completedAssessment: "успішно пройшов(ла) сертифікацію продукту",
         productName,
@@ -273,8 +273,8 @@ export function certificatePdfCopy(
       };
     case "es":
       return {
-        title: "Certificado de certificación de producto",
-        partnerTitle: "Certified Aipify Sales Partner",
+        title: "Certificado",
+        partnerTitle: "Certificación oficial de producto",
         certifiesThat: "Se certifica que",
         completedAssessment: "ha completado con éxito la certificación de producto de",
         productName,
@@ -287,8 +287,8 @@ export function certificatePdfCopy(
       };
     default:
       return {
-        title: "Certificate of Completion",
-        partnerTitle: "Certified Aipify Sales Partner",
+        title: "Certificate",
+        partnerTitle: "Official product certification",
         certifiesThat: "This certifies that",
         completedAssessment: "has successfully completed the product certification assessment for",
         productName,
