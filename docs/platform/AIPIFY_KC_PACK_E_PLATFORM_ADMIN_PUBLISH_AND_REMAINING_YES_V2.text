@@ -3,7 +3,8 @@ Date: 2026-12-17 | Agent 2
 Status: APPROVAL_READY · NOT APPLIED
 env_production_core = qbcqoixhrvhnuwphefvw
 env_staging_core = auedugihkduoaikfusqe
-GitHub commit (candidates + this pack): ca8c84381cfe543675587582b80c482c98f3763a
+GitHub tip commit (this pack stamp): 5861c08167ce422cd48a22d333952e86d7e3965d
+SQL candidate commit: ca8c84381cfe543675587582b80c482c98f3763a
 PR: https://github.com/aipify-project/aipify-platform/pull/1102
 Forward: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1.sql
 Rollback: https://github.com/aipify-project/aipify-platform/blob/ca8c84381cfe543675587582b80c482c98f3763a/docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_rollback.sql
