@@ -5,7 +5,7 @@ import {
   type TwoFactorStatus,
 } from "./two-factor/requires-2fa";
 
-const authenticatedNeedsVerification: TwoFactorStatus = {
+const policyRequiredNeedsVerification: TwoFactorStatus = {
   authenticated: true,
   enabled: true,
   required: true,
@@ -17,16 +17,16 @@ const authenticatedNeedsVerification: TwoFactorStatus = {
   needs_verification: true,
 };
 
-assert.equal(sessionNeedsTwoFactorGate(authenticatedNeedsVerification), true);
+assert.equal(sessionNeedsTwoFactorGate(policyRequiredNeedsVerification), true);
 assert.equal(
-  twoFactorRedirectPath(authenticatedNeedsVerification, "/platform"),
+  twoFactorRedirectPath(policyRequiredNeedsVerification, "/platform"),
   "/auth/two-factor/verify?next=%2Fplatform",
 );
 
 assert.equal(
   twoFactorRedirectPath(
     {
-      ...authenticatedNeedsVerification,
+      ...policyRequiredNeedsVerification,
       needs_enrollment: true,
       needs_verification: false,
       enabled: false,
@@ -37,18 +37,18 @@ assert.equal(
 );
 
 assert.equal(
-  twoFactorRedirectPath(authenticatedNeedsVerification, "/app/command-center"),
+  twoFactorRedirectPath(policyRequiredNeedsVerification, "/app/command-center"),
   "/verify-2fa?next=%2Fapp%2Fcommand-center",
 );
 
 assert.equal(
-  twoFactorRedirectPath(authenticatedNeedsVerification, "/partners"),
+  twoFactorRedirectPath(policyRequiredNeedsVerification, "/partners"),
   "/auth/two-factor/verify?next=%2Fpartners",
 );
 assert.equal(
   twoFactorRedirectPath(
     {
-      ...authenticatedNeedsVerification,
+      ...policyRequiredNeedsVerification,
       needs_enrollment: true,
       needs_verification: false,
       enabled: false,
@@ -59,12 +59,39 @@ assert.equal(
 );
 
 const verified: TwoFactorStatus = {
-  ...authenticatedNeedsVerification,
+  ...policyRequiredNeedsVerification,
   session_verified: true,
   needs_verification: false,
 };
 
 assert.equal(sessionNeedsTwoFactorGate(verified), false);
 assert.equal(twoFactorRedirectPath(verified, "/app/command-center"), null);
+
+/**
+ * CORE LOGIN FINAL REPAIR V2 — voluntary Authenticator enrollment must not
+ * block ordinary APP / seller login (required=false).
+ * Factors remain enabled; we do not invent AAL2 / session_verified.
+ */
+const voluntaryEnrollmentLegacyCore: TwoFactorStatus = {
+  authenticated: true,
+  enabled: true,
+  required: false,
+  confirmed_at: "2026-01-01T00:00:00.000Z",
+  last_verified_at: null,
+  session_verified: false,
+  recovery_codes_remaining: 8,
+  needs_enrollment: false,
+  needs_verification: true, // pre-V3 Core still sets this when enabled
+};
+
+assert.equal(sessionNeedsTwoFactorGate(voluntaryEnrollmentLegacyCore), false);
+assert.equal(
+  twoFactorRedirectPath(voluntaryEnrollmentLegacyCore, "/partners"),
+  null,
+);
+assert.equal(
+  twoFactorRedirectPath(voluntaryEnrollmentLegacyCore, "/app/sales-partner"),
+  null,
+);
 
 console.log("two-factor-session-gate-regression.test.ts: all assertions passed");
