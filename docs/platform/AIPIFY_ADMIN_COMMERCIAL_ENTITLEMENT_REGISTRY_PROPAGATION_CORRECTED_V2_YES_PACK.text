@@ -35,5 +35,14 @@ CONSTRAINTS
 - No real customer grants by Cursor
 - Include prior corrected_v1 forward if Production never received it
 
+GITHUB COMMIT
+SHA: a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce
+https://github.com/aipify-project/aipify-platform/commit/a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce/docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce/docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v2_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce/docs/platform/AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2_YES_PACK.text
+
 SUGGESTED OWNER TOKEN
 YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2

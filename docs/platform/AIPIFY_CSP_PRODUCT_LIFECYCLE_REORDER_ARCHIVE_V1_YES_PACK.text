@@ -24,5 +24,12 @@ lib/product-catalog/product-lifecycle-core.ts
 ROLLBACK
 DROP the three functions; columns display_rank + lifecycle_status may remain (additive, nondestructive).
 
+GITHUB COMMIT
+SHA: a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce
+https://github.com/aipify-project/aipify-platform/commit/a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce
+
+FILE LINK
+https://github.com/aipify-project/aipify-platform/blob/a8c5b2b7b7099e3add7cdb36e889d0e0408ae9ce/docs/platform/sql-candidates/csp_product_lifecycle_reorder_archive_v1.sql
+
 SUGGESTED OWNER TOKEN
 YES_PRODUCTION_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1
