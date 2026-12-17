@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { CertifiedSalesPartnerTrainingClient } from "@/components/partners-portal/CertifiedSalesPartnerTrainingClient";
+import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { isAcademyProductTab } from "@/lib/certified-sales-partner/academy";
 import {
@@ -9,6 +11,7 @@ import {
 } from "@/lib/partners-portal/csp-workspace-labels";
 import { buildAcademyExperience } from "@/lib/partners-portal/sales-experience-content";
 import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -17,17 +20,45 @@ type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
+async function AcademyTemporarilyUnavailable() {
+  const locale = await getLocale();
+  const labels = await getSalesPartnerCommercialLabels(locale);
+  return (
+    <div className={`${AppLayoutClasses.pageWidth} px-4 sm:px-6 lg:px-8 py-10`}>
+      <div className="mx-auto max-w-xl space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-6">
+        <h1 className="text-xl font-semibold text-[color:var(--aipify-text-primary)]">
+          {labels.entitlementTemporarilyUnavailableTitle}
+        </h1>
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.entitlementTemporarilyUnavailableBody}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /**
  * APP seller panel Academy — portal hub first; deep-link ?product= opens the course.
  * Tenant merchant Sales Partner learning stays on marketing; CSP sellers train here.
  */
 export default async function SalesPartnerAcademyPage({ searchParams }: PageProps) {
-  const access = await resolveCommercialPanelAccess();
+  const access = await resolveCommercialPanelAccess({
+    prefer: "auto",
+    includeMembershipSummary: false,
+  });
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/academy");
   }
-  if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+  if (access.kind === "unavailable") {
+    return <AcademyTemporarilyUnavailable />;
+  }
+  if (access.kind === "denied") {
+    const commercialDenied = access.entitlementState === "UNLICENSED";
+    return (
+      <AipifySystemNotice
+        status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
+      />
+    );
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {

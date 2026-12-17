@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import {
+  isPhantomUnsubscribedAppLicense,
   isRealOrganizationMissingState,
   isTransientOrganizationContext,
+  resolveOrganizationPlanLabel,
+  resolveOrganizationStatusLabel,
   resolveProfileOrganizationFallback,
   resolveSidebarOrganizationDisplay,
   resolveSidebarPhaseAfterFetch,
@@ -17,6 +20,8 @@ const LABELS = {
   statusActive: "Active",
   statusGrace: "Grace period",
   statusPaused: "Paused",
+  statusUnknown: "Unknown",
+  notConfigured: "Not configured",
 };
 
 function readyContext(overrides: Partial<AppOrganizationContext> = {}): AppOrganizationContext {
@@ -153,5 +158,44 @@ const profileOnlyDisplay = resolveSidebarOrganizationDisplay({
 assert.equal(profileOnlyDisplay.workspaceName, "Customer Org");
 assert.equal(profileOnlyDisplay.licensedTo, "Customer Org");
 assert.notEqual(profileOnlyDisplay.licensedTo, "Aipify Group AS");
+
+const phantomSeller = readyContext({
+  organization_role: "growth_partner",
+  plan_name: "Business",
+  license_status: "paused",
+  state: "subscription_inactive",
+  has_app_access: false,
+});
+assert.equal(isPhantomUnsubscribedAppLicense(phantomSeller), true);
+assert.equal(resolveOrganizationStatusLabel(phantomSeller, LABELS), LABELS.notConfigured);
+assert.equal(resolveOrganizationPlanLabel(phantomSeller, LABELS), LABELS.notAssigned);
+
+const phantomSellerDisplay = resolveSidebarOrganizationDisplay({
+  phase: "ready",
+  context: phantomSeller,
+  profileFallback: null,
+  labels: LABELS,
+});
+assert.equal(phantomSellerDisplay.planName, LABELS.notAssigned);
+assert.equal(phantomSellerDisplay.statusLabel, LABELS.notConfigured);
+
+const activeSellerSeat = readyContext({
+  organization_role: "growth_partner",
+  plan_name: "Business",
+  license_status: "active",
+  has_app_access: true,
+});
+assert.equal(isPhantomUnsubscribedAppLicense(activeSellerSeat), false);
+assert.equal(resolveOrganizationStatusLabel(activeSellerSeat, LABELS), LABELS.statusActive);
+
+const realPausedNonBusiness = readyContext({
+  organization_role: "owner",
+  plan_name: "Growth",
+  license_status: "paused",
+  state: "subscription_inactive",
+  has_app_access: false,
+});
+assert.equal(isPhantomUnsubscribedAppLicense(realPausedNonBusiness), false);
+assert.equal(resolveOrganizationStatusLabel(realPausedNonBusiness, LABELS), LABELS.statusPaused);
 
 console.log("organization-context-sidebar.test.ts: all assertions passed");
