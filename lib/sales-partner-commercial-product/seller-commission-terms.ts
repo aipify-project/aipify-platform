@@ -6,7 +6,6 @@
  * Product/variant rates remain in Core product commission settings.
  */
 
-import { createHash } from "node:crypto";
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
 import {
   sanitizeSellerCommissionTermsHtml,
@@ -184,6 +183,10 @@ export type SellerCommissionTermsStarterSection =
   SellerCommissionTermsStarterSectionKey;
 
 export function hashSellerCommissionTermsBody(sanitizedHtml: string): string {
+  // Runtime require keeps node:crypto off client Turbopack graphs that import
+  // shared terms helpers (starter keys, parseDocument) from this module.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { createHash } = require("node:crypto") as typeof import("node:crypto");
   return createHash("sha256").update(sanitizedHtml, "utf8").digest("hex");
 }
 
