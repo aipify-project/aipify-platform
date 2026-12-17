@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Award,
@@ -34,6 +34,10 @@ import {
   isAcademyProductTab,
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner/academy";
+import {
+  buildEligibleAcademyCatalog,
+  type EligibleAcademyCourse,
+} from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
 import { AipifyTabs } from "./design";
 import { LearningPath } from "./sales-experience";
 import type { LearningStageModel } from "./sales-experience";
@@ -70,6 +74,8 @@ export type CspAcademyHubLabels = {
   verifyCertificate: string;
   issuerLabel: string;
   aipifyIssuerName: string;
+  /** Shown when course content is not yet available in APP for a Core-published course. */
+  contentUnavailableBody?: string;
   statusInProgress: string;
   emptyMineTitle: string;
   emptyMineBody: string;
@@ -122,7 +128,47 @@ export function CertifiedSalesPartnerTrainingClient({
   const [view, setView] = useState<"hub" | "course">(initialProduct ? "course" : "hub");
   const [product, setProduct] = useState<CspAcademyProductId>(initialProduct ?? "kompis_web");
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  const [catalogCourses, setCatalogCourses] = useState<EligibleAcademyCourse[] | null>(null);
   const examActive = examPhase === "starting" || examPhase === "in_progress" || examPhase === "submitting";
+
+  const blurbs = useMemo(
+    () =>
+      ({
+        kompis_web: hubLabels.kompisWebBlurb,
+        kompis_bedrift: hubLabels.kompisBedriftBlurb,
+        sales_partner: hubLabels.salesPartnerBlurb,
+      }) as const,
+    [hubLabels.kompisWebBlurb, hubLabels.kompisBedriftBlurb, hubLabels.salesPartnerBlurb],
+  );
+
+  const fallbackCatalog = useMemo(
+    () => buildEligibleAcademyCatalog({ locale, blurbs }),
+    [locale, blurbs],
+  );
+
+  const hubCourses = catalogCourses ?? fallbackCatalog.courses;
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/certified-sales-partner/academy/courses?locale=${encodeURIComponent(locale)}`,
+          { credentials: "same-origin" },
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { courses?: EligibleAcademyCourse[] };
+        if (!cancelled && Array.isArray(data.courses) && data.courses.length > 0) {
+          setCatalogCourses(data.courses);
+        }
+      } catch {
+        /* keep fallback */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
 
   const presentations = useMemo(
     () =>
@@ -164,14 +210,19 @@ export function CertifiedSalesPartnerTrainingClient({
     chapters: presentation.lessons.length,
   };
 
-  const passedCount = presentations.filter(({ id }) => {
-    const cert = portal?.overview.certifications.find((c) => c.productKey === id);
-    const row = portal?.overview.products.find((p) => p.productKey === id);
-    return cert?.status === "passed" || row?.certificationStatus === "passed";
+  const passedCount = hubCourses.filter((course) => {
+    const status = certificationStatusForKey(course.productKey);
+    return status === "passed";
   }).length;
-  const courseCount = presentations.length;
+  const courseCount = hubCourses.length;
   const completedPct =
     courseCount === 0 ? 0 : Math.round((passedCount / courseCount) * 100);
+
+  function certificationStatusForKey(productKey: string): string | null {
+    const cert = portal?.overview.certifications.find((c) => c.productKey === productKey);
+    const row = portal?.overview.products.find((p) => p.productKey === productKey);
+    return cert?.status ?? row?.certificationStatus ?? null;
+  }
 
   const tabItems = ACADEMY_VISIBLE_PRODUCT_TABS.map((id) => {
     const label =
@@ -198,32 +249,26 @@ export function CertifiedSalesPartnerTrainingClient({
     setView("course");
   }
 
-  function certificationStatus(id: CspAcademyProductId): string | null {
-    const cert = portal?.overview.certifications.find((c) => c.productKey === id);
-    const row = portal?.overview.products.find((p) => p.productKey === id);
-    return cert?.status ?? row?.certificationStatus ?? null;
+  function isPassedKey(productKey: string): boolean {
+    return certificationStatusForKey(productKey) === "passed";
   }
 
-  function isPassed(id: CspAcademyProductId): boolean {
-    return certificationStatus(id) === "passed";
-  }
-
-  function isEngaged(id: CspAcademyProductId): boolean {
-    const status = certificationStatus(id);
+  function isEngagedKey(productKey: string): boolean {
+    const status = certificationStatusForKey(productKey);
     return status === "in_progress" || status === "passed" || status === "expired" || status === "revoked";
   }
 
-  const visibleCourses = presentations.filter(({ id }) => {
+  const visibleHubCourses = hubCourses.filter((course) => {
     if (hubTab === "all") return true;
-    if (hubTab === "mine") return isEngaged(id);
-    if (hubTab === "certificates") return isPassed(id);
+    if (hubTab === "mine") return isEngagedKey(course.productKey);
+    if (hubTab === "certificates") return isPassedKey(course.productKey);
     return true;
   });
 
   const partnerId = portal?.overview.partnerId ?? null;
 
-  async function copyVerifyLink(productKey: CspAcademyProductId) {
-    if (!partnerId) return;
+  async function copyVerifyLink(productKey: string) {
+    if (!partnerId || !isAcademyProductTab(productKey)) return;
     const id = deriveCspCertificateId(partnerId, productKey);
     const url = `https://app.aipify.ai${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${id}`;
     try {
@@ -233,6 +278,18 @@ export function CertifiedSalesPartnerTrainingClient({
     } catch {
       setShareFeedback(null);
     }
+  }
+
+  function tryOpenCourse(productKey: string, contentAvailable: boolean) {
+    if (!contentAvailable || !isAcademyProductTab(productKey)) {
+      setShareFeedback(
+        hubLabels.contentUnavailableBody ??
+          "This course is published, but learning content is not available in the seller app yet.",
+      );
+      window.setTimeout(() => setShareFeedback(null), 4000);
+      return;
+    }
+    openCourse(productKey);
   }
 
   if (view === "hub") {
@@ -307,7 +364,12 @@ export function CertifiedSalesPartnerTrainingClient({
         {hubTab !== "certificates" ? (
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-[#20283A]">{hubLabels.sectionTitle}</h2>
-            {visibleCourses.length === 0 ? (
+            {shareFeedback && hubTab === "all" ? (
+              <p className="text-sm font-medium text-[#667085]" role="status">
+                {shareFeedback}
+              </p>
+            ) : null}
+            {visibleHubCourses.length === 0 ? (
               <div className="rounded-2xl border border-[#E3E5EF] bg-white p-6 shadow-sm">
                 <h3 className="text-base font-semibold text-[#20283A]">{hubLabels.emptyMineTitle}</h3>
                 <p className="mt-2 text-sm text-[#667085]">{hubLabels.emptyMineBody}</p>
@@ -321,29 +383,34 @@ export function CertifiedSalesPartnerTrainingClient({
               </div>
             ) : (
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {visibleCourses.map(({ id, presentation: course }) => {
-                  const passed = isPassed(id);
-                  const inProgress = certificationStatus(id) === "in_progress";
+                {visibleHubCourses.map((course) => {
+                  const passed = isPassedKey(course.productKey);
+                  const inProgress = certificationStatusForKey(course.productKey) === "in_progress";
                   const cta = passed
                     ? hubLabels.openCourse
                     : inProgress
                       ? hubLabels.continueCourse
                       : hubLabels.startCourse;
+                  const art =
+                    course.artworkUrl ||
+                    (isAcademyProductTab(course.productKey)
+                      ? COURSE_ART[course.productKey]
+                      : COURSE_ART.kompis_web);
                   return (
                     <article
-                      key={id}
+                      key={course.courseKey}
                       className="flex flex-col rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element -- local SVG course art */}
+                      {/* eslint-disable-next-line @next/next/no-img-element -- local SVG / remote course art */}
                       <img
-                        src={COURSE_ART[id]}
+                        src={art}
                         alt=""
                         width={960}
                         height={540}
                         className="aspect-video w-full rounded-[10px] object-cover"
                       />
                       <p className="mt-3 text-xs font-medium text-[#667085]">
-                        {hubLabels.issuerLabel}: {hubLabels.aipifyIssuerName}
+                        {hubLabels.issuerLabel}: {course.issuer.legalName}
                       </p>
                       <p
                         className={`mt-1 inline-flex items-center gap-1.5 text-sm font-semibold ${
@@ -357,24 +424,16 @@ export function CertifiedSalesPartnerTrainingClient({
                             ? hubLabels.statusInProgress
                             : hubLabels.statusAvailable}
                       </p>
-                      <h3 className="mt-1 text-xl font-semibold text-[#20283A]">
-                        {course.productName}
-                      </h3>
-                      <p className="mt-1 text-sm text-[#667085]">
-                        {id === "kompis_web"
-                          ? hubLabels.kompisWebBlurb
-                          : id === "kompis_bedrift"
-                            ? hubLabels.kompisBedriftBlurb
-                            : hubLabels.salesPartnerBlurb}
-                      </p>
+                      <h3 className="mt-1 text-xl font-semibold text-[#20283A]">{course.title}</h3>
+                      <p className="mt-1 text-sm text-[#667085]">{course.summary}</p>
                       <p className="mt-2 text-sm text-[#667085]">
-                        {id === "kompis_web"
-                          ? `${course.lessons.length} ${hubLabels.chaptersLabel}`
-                          : `${course.questionsPerAttempt} ${hubLabels.examQuestionsLabel}`}
+                        {course.chapterCount > 0
+                          ? `${course.chapterCount} ${hubLabels.chaptersLabel}`
+                          : `${course.examQuestionCount} ${hubLabels.examQuestionsLabel}`}
                       </p>
                       <button
                         type="button"
-                        onClick={() => openCourse(id)}
+                        onClick={() => tryOpenCourse(course.productKey, course.contentAvailable)}
                         className="mt-4 inline-flex min-h-11 w-fit items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
                       >
                         {cta}
@@ -396,7 +455,7 @@ export function CertifiedSalesPartnerTrainingClient({
                 </p>
               ) : null}
             </div>
-            {presentations.filter(({ id }) => isPassed(id)).length === 0 ? (
+            {hubCourses.filter((c) => isPassedKey(c.productKey)).length === 0 ? (
               <div className="rounded-2xl border border-[#E3E5EF] bg-white p-6 shadow-sm">
                 <h3 className="text-base font-semibold text-[#20283A]">
                   {hubLabels.emptyCertificatesTitle}
@@ -412,25 +471,31 @@ export function CertifiedSalesPartnerTrainingClient({
               </div>
             ) : (
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {presentations
-                  .filter(({ id }) => isPassed(id))
-                  .map(({ id, presentation: course }) => {
-                    const cert = portal?.overview.certifications.find((c) => c.productKey === id);
-                    const pdfHref = `/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(id)}`;
-                    const verifyHref = partnerId
-                      ? `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${deriveCspCertificateId(partnerId, id)}`
+                {hubCourses
+                  .filter((c) => isPassedKey(c.productKey))
+                  .map((course) => {
+                    const cert = portal?.overview.certifications.find(
+                      (c) => c.productKey === course.productKey,
+                    );
+                    const canOpen = isAcademyProductTab(course.productKey) && course.contentAvailable;
+                    const pdfHref = canOpen
+                      ? `/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(course.productKey)}`
                       : null;
+                    const verifyHref =
+                      partnerId && isAcademyProductTab(course.productKey)
+                        ? `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${deriveCspCertificateId(partnerId, course.productKey)}`
+                        : null;
                     return (
                       <article
-                        key={id}
+                        key={course.courseKey}
                         className="flex flex-col overflow-hidden rounded-2xl border border-[#E3E5EF] bg-white shadow-sm"
                       >
                         <div className="border-b border-[#E3E5EF] bg-[#F7F6F3] px-5 py-6">
                           <p className="text-center text-xs font-semibold uppercase tracking-wide text-[#667085]">
-                            {hubLabels.aipifyIssuerName}
+                            {course.issuer.legalName}
                           </p>
                           <p className="mt-2 text-center text-2xl font-semibold text-[#20283A]">
-                            {course.productName}
+                            {course.title}
                           </p>
                           <p className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-[#15803D]">
                             <CheckCircle2 className="h-4 w-4" aria-hidden />
@@ -439,7 +504,7 @@ export function CertifiedSalesPartnerTrainingClient({
                         </div>
                         <div className="flex flex-1 flex-col gap-2 p-5">
                           <p className="text-sm text-[#667085]">
-                            {hubLabels.issuerLabel}: {hubLabels.aipifyIssuerName}
+                            {hubLabels.issuerLabel}: {course.issuer.legalName}
                           </p>
                           {cert?.passedAt ? (
                             <p className="text-sm text-[#667085]">
@@ -447,29 +512,35 @@ export function CertifiedSalesPartnerTrainingClient({
                             </p>
                           ) : null}
                           <div className="mt-auto flex flex-wrap gap-2 pt-3">
-                            <button
-                              type="button"
-                              onClick={() => openCourse(id)}
-                              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 text-sm font-semibold text-white"
-                            >
-                              <Award className="h-4 w-4" aria-hidden />
-                              {hubLabels.viewCertificate}
-                            </button>
-                            <a
-                              href={pdfHref}
-                              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#E3E5EF] px-3 text-sm font-semibold text-[#20283A]"
-                            >
-                              <Download className="h-4 w-4" aria-hidden />
-                              {hubLabels.downloadCertificate}
-                            </a>
-                            <button
-                              type="button"
-                              onClick={() => void copyVerifyLink(id)}
-                              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#E3E5EF] px-3 text-sm font-semibold text-[#20283A]"
-                            >
-                              <Share2 className="h-4 w-4" aria-hidden />
-                              {hubLabels.shareCertificate}
-                            </button>
+                            {canOpen ? (
+                              <button
+                                type="button"
+                                onClick={() => openCourse(course.productKey)}
+                                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 text-sm font-semibold text-white"
+                              >
+                                <Award className="h-4 w-4" aria-hidden />
+                                {hubLabels.viewCertificate}
+                              </button>
+                            ) : null}
+                            {pdfHref ? (
+                              <a
+                                href={pdfHref}
+                                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#E3E5EF] px-3 text-sm font-semibold text-[#20283A]"
+                              >
+                                <Download className="h-4 w-4" aria-hidden />
+                                {hubLabels.downloadCertificate}
+                              </a>
+                            ) : null}
+                            {isAcademyProductTab(course.productKey) ? (
+                              <button
+                                type="button"
+                                onClick={() => void copyVerifyLink(course.productKey)}
+                                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#E3E5EF] px-3 text-sm font-semibold text-[#20283A]"
+                              >
+                                <Share2 className="h-4 w-4" aria-hidden />
+                                {hubLabels.shareCertificate}
+                              </button>
+                            ) : null}
                             {verifyHref ? (
                               <a
                                 href={verifyHref}

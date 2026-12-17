@@ -3,15 +3,12 @@
  * Looks up a reversible certificate id (`{productKey}-{partnerUuid}`) with direct Core reads.
  * Returns minimal public fields only (no bank, commission, email, or private partner data).
  */
-import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import {
-  CSP_CERTIFICATE_PRODUCT_LABEL,
-  parseCspCertificateId,
-} from "./certificate";
+import { academyCertificateTitle, isAcademyProductId } from "./product-labels";
+import { parseCspCertificateId } from "./certificate";
+import { resolveCertificateIssuer } from "./certificate-issuer";
 
 const CERTIFICATE_ID_PATTERN = /^[0-9a-zA-Z_-]{8,64}$/;
-const PRODUCT_KEY = "kompis_web";
 
 export type CspPublicCertificateStatus = "valid" | "revoked" | "not_found" | "unavailable";
 
@@ -41,34 +38,47 @@ function initialsFromName(name: string): string {
 /**
  * Verifies a certificate id against Core. Fail-closed on config/service errors.
  * Uses direct partner+product lookup — no table scan.
+ * Supports all Academy product keys encoded in the reversible id (not Web-only).
  */
 export async function verifyCspCertificatePublic(
   certificateId: string,
 ): Promise<CspPublicCertificateVerification> {
   const id = certificateId.trim();
-  const base = {
+  const empty = {
     certificateId: id,
-    productLabel: CSP_CERTIFICATE_PRODUCT_LABEL,
-    issuer: COMPANY_CONFIG.legalCompanyName,
-    orgNumber: COMPANY_CONFIG.organizationNumber,
-    country: COMPANY_CONFIG.country,
+    productLabel: "",
+    issuer: "",
+    orgNumber: "",
+    country: "",
     issuedOn: null as string | null,
     holderInitials: null as string | null,
   };
 
   if (!CERTIFICATE_ID_PATTERN.test(id)) {
-    return { ...base, status: "not_found" };
-  }
-  if (!COMPANY_CONFIG.organizationNumber?.trim() || !COMPANY_CONFIG.legalCompanyName?.trim()) {
-    return { ...base, status: "unavailable" };
+    return { ...empty, status: "not_found" };
   }
 
   const parsed = parseCspCertificateId(id);
-  if (!parsed || parsed.productKey !== PRODUCT_KEY) {
+  if (!parsed || !isAcademyProductId(parsed.productKey)) {
     // Legacy UUID-shaped ids cannot be resolved without a persisted indexed column.
     // Do not scan the certifications table — return not_found until Core stores certificate_id.
-    return { ...base, status: "not_found" };
+    return { ...empty, status: "not_found" };
   }
+
+  const issuer = resolveCertificateIssuer({ productKey: parsed.productKey });
+  if (!issuer) {
+    return { ...empty, status: "unavailable" };
+  }
+
+  const base = {
+    certificateId: id,
+    productLabel: academyCertificateTitle(parsed.productKey, "en"),
+    issuer: issuer.legalCompanyName,
+    orgNumber: issuer.organizationNumber,
+    country: issuer.country,
+    issuedOn: null as string | null,
+    holderInitials: null as string | null,
+  };
 
   try {
     const admin = createServiceRoleClient();

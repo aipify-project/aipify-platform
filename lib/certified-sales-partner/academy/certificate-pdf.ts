@@ -168,7 +168,6 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
   pdfDoc.registerFontkit(fontkit);
   const regular = await pdfDoc.embedFont(loadAsset("NotoSans-Regular.ttf"), { subset: true });
   const bold = await pdfDoc.embedFont(loadAsset("NotoSans-Bold.ttf"), { subset: true });
-  const logo = await pdfDoc.embedPng(loadAsset("aipify-logo-dark.png"));
   const qr = await embedQrPng(pdfDoc, verifyUrl);
 
   const page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
@@ -209,18 +208,33 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
     color: BRAND,
   });
 
-  const logoWidth = 128;
-  const logoHeight = (logo.height / logo.width) * logoWidth;
-  page.drawImage(logo, {
-    x: (PAGE_WIDTH - logoWidth) / 2,
-    y: PAGE_HEIGHT - MARGIN - 28 - logoHeight,
-    width: logoWidth,
-    height: logoHeight,
-  });
+  // Platform courses use the official Aipify logo. Company issuers use their asset when
+  // provided; otherwise a text-only issuer header (never substitute Aipify logo).
+  let headerBottom = PAGE_HEIGHT - MARGIN - 28;
+  const logoName = meta.logoAssetName?.trim() || null;
+  const allowAipifyLogo = meta.issuerKind !== "company";
+  if (logoName && (allowAipifyLogo || logoName !== "aipify-logo-dark.png")) {
+    try {
+      const logo = await pdfDoc.embedPng(loadAsset(logoName));
+      const logoWidth = 128;
+      const logoHeight = (logo.height / logo.width) * logoWidth;
+      page.drawImage(logo, {
+        x: (PAGE_WIDTH - logoWidth) / 2,
+        y: PAGE_HEIGHT - MARGIN - 28 - logoHeight,
+        width: logoWidth,
+        height: logoHeight,
+      });
+      headerBottom = PAGE_HEIGHT - MARGIN - 28 - logoHeight;
+    } catch {
+      headerBottom = drawCentered(page, meta.issuer, 14, bold, PAGE_HEIGHT - MARGIN - 40, INK);
+    }
+  } else {
+    headerBottom = drawCentered(page, meta.issuer, 14, bold, PAGE_HEIGHT - MARGIN - 40, INK);
+  }
 
   drawGoldSeal(page, bold, copy.certifiedSeal, PAGE_WIDTH - MARGIN - 58, PAGE_HEIGHT - MARGIN - 70);
 
-  let y = PAGE_HEIGHT - MARGIN - 28 - logoHeight - 28;
+  let y = headerBottom - 28;
   y = drawCentered(page, copy.title, 28, bold, y, INK) - 2;
   y = drawCentered(page, copy.partnerTitle, 12, regular, y, MUTED) - 14;
   y = drawCentered(page, copy.certifiesThat, 12, regular, y, MUTED) - 6;

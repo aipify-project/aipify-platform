@@ -2,11 +2,16 @@
  * Certified Seller badge for system-generated partner signatures / locked email.
  * Partners cannot edit the badge; it is inserted only when certification is active.
  * Supports multiple product certifications from the same Core records.
+ *
+ * Platform (Aipify) courses may use the Aipify Sales Partner qualification label.
+ * Company-issued courses must never claim "Certified Aipify Sales Partner" — use
+ * product + issuer identity instead.
  */
 
 import { academyProductDisplayName, isAcademyProductId } from "./academy/product-labels";
 import type { CspAcademyProductId } from "./academy/types";
 
+/** @deprecated Prefer buildCertifiedSellerBadge with product/issuer context. */
 export const CSP_CERTIFIED_SELLER_BADGE_TEXT = "Certified Aipify Sales Partner" as const;
 
 export type CspSignatureBadgeInput = {
@@ -16,6 +21,10 @@ export type CspSignatureBadgeInput = {
   partnerActive: boolean;
   /** Optional product label, e.g. "Buddy Web" / "Kompis Web". */
   productLabel?: string | null;
+  /** platform (default) vs company merchant issuer. */
+  issuerKind?: "platform" | "company";
+  /** Required for company issuers — legal/display company name. */
+  issuerName?: string | null;
 };
 
 export type CspSignatureBadge = {
@@ -29,7 +38,30 @@ export type CspMultiCertificationBadgeInput = {
   /** Active product keys (only valid, non-revoked certifications). */
   certifiedProductKeys: readonly string[];
   locale?: string;
+  /** Optional issuer map by product key (defaults to platform/Aipify). */
+  issuerByProductKey?: Readonly<
+    Record<string, { kind: "platform" | "company"; name: string }>
+  >;
 };
+
+function qualificationText(input: {
+  productLabel?: string | null;
+  issuerKind?: "platform" | "company";
+  issuerName?: string | null;
+}): string {
+  const product =
+    typeof input.productLabel === "string" && input.productLabel.trim().length > 0
+      ? input.productLabel.trim()
+      : "";
+  if (input.issuerKind === "company") {
+    const issuer = (input.issuerName ?? "").trim();
+    if (product && issuer) return `Certified – ${product} · ${issuer}`;
+    if (product) return `Certified – ${product}`;
+    if (issuer) return `Certified · ${issuer}`;
+    return "Certified";
+  }
+  return product ? `${CSP_CERTIFIED_SELLER_BADGE_TEXT} – ${product}` : CSP_CERTIFIED_SELLER_BADGE_TEXT;
+}
 
 /** Builds the non-editable certification badge fragment for signatures. */
 export function buildCertifiedSellerBadge(input: CspSignatureBadgeInput): CspSignatureBadge {
@@ -37,11 +69,11 @@ export function buildCertifiedSellerBadge(input: CspSignatureBadgeInput): CspSig
   if (!show) {
     return { show: false, text: "", html: "" };
   }
-  const product =
-    typeof input.productLabel === "string" && input.productLabel.trim().length > 0
-      ? ` – ${input.productLabel.trim()}`
-      : "";
-  const text = `${CSP_CERTIFIED_SELLER_BADGE_TEXT}${product}`;
+  const text = qualificationText({
+    productLabel: input.productLabel,
+    issuerKind: input.issuerKind ?? "platform",
+    issuerName: input.issuerName,
+  });
   const html =
     `<span data-csp-certified-badge="1" style="display:inline-block;font-weight:600;color:#167A53;` +
     `border:1px solid #7253EA;border-radius:8px;padding:4px 10px;background:#F6F8FC">` +
@@ -58,20 +90,28 @@ export function buildCertifiedSellerBadges(
 ): CspSignatureBadge[] {
   if (input.partnerActive !== true) return [];
   const locale = input.locale ?? "en";
-  const order: CspAcademyProductId[] = ["kompis_web", "kompis_bedrift", "sales_partner"];
-  const active = new Set(
-    input.certifiedProductKeys
-      .map((k) => k.trim().toLowerCase())
-      .filter((k): k is CspAcademyProductId => isAcademyProductId(k)),
-  );
+  const preferredOrder: CspAcademyProductId[] = ["kompis_web", "kompis_bedrift", "sales_partner"];
+  const active = [
+    ...new Set(input.certifiedProductKeys.map((k) => k.trim().toLowerCase()).filter(Boolean)),
+  ];
+  const ordered = [
+    ...preferredOrder.filter((id) => active.includes(id)),
+    ...active.filter((k) => !preferredOrder.includes(k as CspAcademyProductId)),
+  ];
+
   const out: CspSignatureBadge[] = [];
-  for (const productId of order) {
-    if (!active.has(productId)) continue;
+  for (const productKey of ordered) {
+    const issuer = input.issuerByProductKey?.[productKey];
+    const productLabel = isAcademyProductId(productKey)
+      ? academyProductDisplayName(productKey, locale)
+      : productKey;
     out.push(
       buildCertifiedSellerBadge({
         certificationActive: true,
         partnerActive: true,
-        productLabel: academyProductDisplayName(productId, locale),
+        productLabel,
+        issuerKind: issuer?.kind ?? "platform",
+        issuerName: issuer?.name ?? null,
       }),
     );
   }

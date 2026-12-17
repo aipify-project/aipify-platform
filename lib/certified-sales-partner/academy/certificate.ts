@@ -2,9 +2,9 @@
  * CSP Academy — certificate metadata and reversible IDs (client-safe).
  * PDF rendering lives in `certificate-pdf.ts` (server-only: node:fs + pdf-lib).
  *
- * Issuer identity comes ONLY from `COMPANY_CONFIG` (authoritative legal name, org number, country).
- * If the organization number is missing the certificate is blocked (fail closed) — a certificate
- * without a verifiable issuer must never be produced.
+ * Issuer identity comes from an explicit `CspCertificateIssuerSource` (platform COMPANY_CONFIG
+ * for Aipify tracks, or a merchant company profile for external courses). Never invent Aipify
+ * branding for non-platform courses. Missing org number / issuer → fail closed.
  */
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
@@ -48,6 +48,10 @@ export type CspCertificateMeta = {
   country: string;
   locale: Locale;
   verifyPath: string;
+  /** platform = Aipify Group AS; company = merchant issuer (never Aipify branding). */
+  issuerKind: "platform" | "company";
+  /** Asset under academy/assets when present; null → text-only issuer header (no Aipify logo). */
+  logoAssetName: string | null;
 };
 
 export type CspCertificateInput = {
@@ -129,20 +133,59 @@ function normaliseLocale(locale: string | undefined): Locale {
   throw new Error(CSP_CERTIFICATE_BLOCKED.invalidLocale);
 }
 
+export type BuildCertificateMetaOptions = {
+  /** Defaults to COMPANY_CONFIG (platform). Pass merchant identity for company courses. */
+  company?: CspCertificateIssuerSource;
+  issuerKind?: "platform" | "company";
+  logoAssetName?: string | null;
+};
+
+function isLegacyIssuerSourceArg(
+  value: CspCertificateIssuerSource | BuildCertificateMetaOptions,
+): value is CspCertificateIssuerSource {
+  return (
+    "legalCompanyName" in value &&
+    "organizationNumber" in value &&
+    !("company" in value) &&
+    !("issuerKind" in value) &&
+    !("logoAssetName" in value)
+  );
+}
+
 /**
  * Builds certificate metadata. Throws (blocks) when the issuer organization number is missing.
  *
- * @param company defaults to the authoritative `COMPANY_CONFIG`.
+ * @param options.company defaults to the authoritative `COMPANY_CONFIG` for platform tracks.
  */
 export function buildCertificateMeta(
   input: CspCertificateInput,
-  company: CspCertificateIssuerSource = COMPANY_CONFIG,
+  companyOrOptions: CspCertificateIssuerSource | BuildCertificateMetaOptions = COMPANY_CONFIG,
 ): CspCertificateMeta {
+  const options: BuildCertificateMetaOptions = isLegacyIssuerSourceArg(companyOrOptions)
+    ? {
+        company: companyOrOptions,
+        issuerKind: "platform",
+        logoAssetName: "aipify-logo-dark.png",
+      }
+    : companyOrOptions;
+
+  const company = options.company ?? COMPANY_CONFIG;
+  const issuerKind = options.issuerKind ?? "platform";
+  const logoAssetName =
+    options.logoAssetName !== undefined
+      ? options.logoAssetName
+      : issuerKind === "platform"
+        ? "aipify-logo-dark.png"
+        : null;
+
   const orgNumber = (company.organizationNumber ?? "").trim();
   if (!orgNumber) throw new Error(CSP_CERTIFICATE_BLOCKED.orgNumberMissing);
   const issuer = (company.legalCompanyName ?? "").trim();
   const country = (company.country ?? "").trim();
   if (!issuer || !country) throw new Error(CSP_CERTIFICATE_BLOCKED.issuerMissing);
+  if (issuerKind === "company" && issuer === COMPANY_CONFIG.legalCompanyName) {
+    throw new Error(CSP_CERTIFICATE_BLOCKED.issuerMissing);
+  }
 
   const fullName = (input.fullName ?? "").replace(/\s+/g, " ").trim();
   if (!fullName || fullName.length > MAX_NAME_LENGTH) throw new Error(CSP_CERTIFICATE_BLOCKED.invalidName);
@@ -175,6 +218,8 @@ export function buildCertificateMeta(
     country,
     locale,
     verifyPath: `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${certificateId}`,
+    issuerKind,
+    logoAssetName,
   };
 }
 

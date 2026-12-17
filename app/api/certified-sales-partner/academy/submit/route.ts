@@ -16,6 +16,7 @@ import { getAnswerKeyForQuestions } from "@/lib/certified-sales-partner/academy/
 import { resolveCoreAcademyCourseId } from "@/lib/certified-sales-partner/academy/core-course";
 import { toCoreAnswersByPosition } from "@/lib/certified-sales-partner/academy/core-mapping";
 import { clearExamKompisLock } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
+import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
@@ -213,13 +214,23 @@ export async function POST(request: Request) {
             ? body.locale
             : DEFAULT_LOCALE;
         if (displayName && parsed?.partnerId) {
-          certificate = buildCertificateMeta({
-            fullName: displayName,
-            passedAt: new Date(),
-            locale,
-            productId: product.productId,
-            certificateId: deriveCspCertificateId(parsed.partnerId, product.productId),
-          });
+          const issuer = resolveCertificateIssuer({ productKey: product.productId });
+          if (issuer) {
+            certificate = buildCertificateMeta(
+              {
+                fullName: displayName,
+                passedAt: new Date(),
+                locale,
+                productId: product.productId,
+                certificateId: deriveCspCertificateId(parsed.partnerId, product.productId),
+              },
+              {
+                company: issuer,
+                issuerKind: issuer.kind,
+                logoAssetName: issuer.logoAssetName,
+              },
+            );
+          }
         }
         if (user.email && parsed?.partnerId) {
           certificateEmail = (

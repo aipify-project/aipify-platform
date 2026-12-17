@@ -1,174 +1,106 @@
 AIPIFY — AGENT 7 — ACADEMY COURSE CERTIFICATE COMPLETE V4 — RESULT
 17 December 2026 | Continuation of seller panel final closure V3
 
-FEATURE OWNER: CUSTOMER APP (seller Academy UI + certificate PDF/download)
-CORE / SQL: Agent 1 (course publish catalog RPCs + exam session YES — not applied here)
-IDENTITY / SHARED KOMPIS: Agent 2 (auth contracts — not reopened)
+FEATURE OWNER: CUSTOMER APP (seller Academy UI + certificate PDF/download/verify)
+CORE / SQL: Agent 1 (YES pack prepared — NOT APPLIED)
+IDENTITY / SHARED KOMPIS: Agent 2 (exam-session worker coordination — pending YES)
 
 WO: AIPIFY_AGENT_7_ACADEMY_COURSE_CERTIFICATE_COMPLETE_V4.text
-Preserve: three certifications, V3 exam Kompis APP gate, #1090/#1091/#1093 seller surfaces.
-
-================================================================================
-1. CONTRACTS INSPECTED (before change)
-================================================================================
-Seller Academy hub:
-  components/partners-portal/CertifiedSalesPartnerTrainingClient.tsx
-  lib/certified-sales-partner/academy/product-presentation.ts
-    → ACADEMY_VISIBLE_PRODUCT_TABS (static three tracks)
-Certificate:
-  lib/certified-sales-partner/academy/certificate.ts (buildCertificateMeta, COMPANY_CONFIG issuer)
-  lib/certified-sales-partner/academy/certificate-pdf.ts
-  GET /api/certified-sales-partner/academy/certificate
-  POST /api/certified-sales-partner/academy/submit
-Core course resolve (server-only, published=true):
-  lib/certified-sales-partner/academy/core-course.ts → csp_academy_courses
-Platform Academy Studio (Growth Partner / platform courses — separate from CSP seller hub):
-  app/platform/academy → AcademyStudioPanel
-  app/platform/sellers/academy
-APP customer academy (tenant employee learning — separate product surface):
-  app/app/support/academy → CustomerAcademyPanel
-Exam Kompis (V3):
-  cookie HMAC lock + companion enqueue HTTP 423
-  Candidate SQL: supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
-  SHA256: 2ac48cad1b5be6de7c21b60b21c60a48d20d067c07ebd6547ecdd3844acc2a7d
-  YES pack: docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_ACTIVE_EXAM_SESSION_YES_PACK.text
-  Status: NOT APPLIED (needs explicit owner YES / Agent 1)
-
-================================================================================
-2. OWNER-NAME ROOT CAUSE (svein@bedriftsystem.no)
-================================================================================
-Evidence path (read-only mapping):
-  auth user → csp_partner_profiles.display_name ("Svein CSP E2E") was previously used as PDF fullName
-  APP profile users.full_name ("Svein Thorbjørnsen") was ignored
-
-ROOT CAUSE: certificate download/submit preferred partner seller label (fixture-style
-display_name) over verified person profile name. Core certification rows do not store
-the printed recipient name — name is resolved at download/submit time.
-
-FIX (no historical Core rewrite, no reissue workflow):
-  lib/certified-sales-partner/academy/certificate-recipient-name.ts
-  lib/certified-sales-partner/academy/resolve-certificate-recipient.ts
-  Preference: users.full_name → auth user_metadata.full_name/name → non-fixture partner display_name
-  Fixture-like labels (CSP E2E, e2e test, fixture, …) are skipped when a better name exists.
-  Wired into certificate GET + exam submit routes.
-
-OWNER_NAME_MAPPING_VERIFIED: TRUE (unit + code path). Authenticated Production download
-re-check by owner still recommended (OWNER_UI_E2E).
-
-================================================================================
-3. ACADEMY HUB (V4)
-================================================================================
-- Mine kurs: enrolled/started/completed/expired/revoked only (no longer duplicates All)
-- Mine sertifikater: portfolio cards (issuer, status, date, View / Download PDF / Share / Verify)
-- Metric icons (Award / BookOpen / CheckCircle2)
-- Empty states + next-certification CTA
-- Issuer label on course cards (Aipify Group AS for current three Aipify tracks)
-- Locales: en/no/sv/da/pl/uk/es academyHub keys extended
-- Layout: existing 1560 shell preserved (no nested redesign)
-
-================================================================================
-4. CERTIFICATE PDF
-================================================================================
-- A4 landscape 842×595 pt, ivory paper, thin gold double border, centered official logo
-- Title “Sertifikat” / “Certificate”; subtitle official product certification (locale)
-- Recipient centered; product name brand accent; gold seal; QR → canonical verify URL
-- No heavy stacked purple frames
-- Unit test PDF Unicode embed PASS (en/no/pl/uk)
-
-DYNAMIC_ISSUER_VERIFIED: PARTIAL / BLOCKED for non-Aipify merchants
-  buildCertificateMeta accepts issuer company override; live download still uses COMPANY_CONFIG
-  (Aipify Group AS) for the three Aipify product tracks. Merchant-branded issuer/logo from
-  published company course records requires Agent 1 Core course→issuer contract + A7 UI bind.
-  Do not hardcode merchant IDs.
-
-CERTIFICATE_PDF_VERIFIED: TRUE (automated PDF generation + meta contracts). Visual print QA
-  by owner still recommended.
-
-================================================================================
-5. COURSE PUBLISH → SELLER VISIBILITY
-================================================================================
-PLATFORM_COURSE_FLOW_VERIFIED: BLOCKED
-  Platform Academy Studio publishes into its own academy studio store.
-  CSP seller hub still lists ACADEMY_VISIBLE_PRODUCT_TABS (static three keys).
-  Core has csp_academy_courses + resolveCoreAcademyCourseId(published) for exam persistence,
-  but no partner-callable published-course catalog that drives hub cards without redeploy.
-  Agent 1 must expose authorized published course list (tenant/issuer/audience filtered)
-  before Platform draft→publish→seller visibility can be proven end-to-end.
-
-APP_COURSE_FLOW_VERIFIED: BLOCKED
-  APP Sales Partner company course management → CSP seller hub is not a complete shared
-  catalog bind in this branch. CustomerAcademyPanel is a separate APP learning surface.
-  Building a parallel engine is out of scope; coordinate A1 interface.
-
-TENANT_ISOLATION_VERIFIED: NOT_RUN (depends on dynamic catalog RPC; fail-closed until available)
-
-Product deep-link ?product= preserved from #1093 for the three tracks.
-
-================================================================================
-6. EXAM INTEGRITY (V3 + V4)
-================================================================================
-EXAM_KOMPIS_GATE_VERIFIED: PARTIAL
-  APP cookie + companion enqueue 423: LIVE from V3 (25294b811 lineage).
-  Core csp_academy_active_exam_sessions: candidate ready, NOT APPLIED — multi-device /
-  cookie-clear bypass remains OPEN until owner YES + Agent 1 apply + worker read.
-  Answer keys remain server-only (not exported from academy public index).
-
-================================================================================
-7. TESTS RUN
-================================================================================
-node --import tsx --test:
-  certificate-recipient-name.test.ts — PASS 4
-  certificate.test.ts — PASS 6 (incl. PDF Unicode)
-  exam-kompis-lock.contract.test.ts — PASS 5
-  exam-kompis-lock.test.ts — PASS 5
-  product-presentation.test.ts — PASS 2
-TOTAL 22 pass / 0 fail
-
-No Production SQL, Stripe, certificate reissue, or protected writes.
-
-================================================================================
-8. CHANGED FILES (this V4 delta)
-================================================================================
-components/partners-portal/CertifiedSalesPartnerTrainingClient.tsx
-lib/certified-sales-partner/academy/certificate-recipient-name.ts (new)
-lib/certified-sales-partner/academy/certificate-recipient-name.test.ts (new)
-lib/certified-sales-partner/academy/resolve-certificate-recipient.ts (new)
-lib/certified-sales-partner/academy/certificate-pdf.ts
-lib/certified-sales-partner/academy/certificate.ts (PDF copy titles)
-lib/certified-sales-partner/academy/index.ts
-app/api/certified-sales-partner/academy/certificate/route.ts
-app/api/certified-sales-partner/academy/submit/route.ts
-lib/partners-portal/csp-workspace-labels.ts
-locales/{en,no,sv,da,pl,uk,es}/partnersPortal.json
-docs/platform/AIPIFY_AGENT_7_ACADEMY_COURSE_CERTIFICATE_COMPLETE_V4_RESULT.text
-
-================================================================================
-9. EVIDENCE FLAGS
-================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1096
-SHA: 26d4a23c72ee6c839bacd43f4539d32964ba1c51
-CODE_LIVE: false (pending merge + Production deploy; both Vercel pending at RESULT write)
-PLATFORM_COURSE_FLOW_VERIFIED: BLOCKED (A1 published catalog → seller hub)
-APP_COURSE_FLOW_VERIFIED: BLOCKED (A1 company course → seller hub)
-TENANT_ISOLATION_VERIFIED: NOT_RUN (blocked on dynamic catalog)
-DYNAMIC_ISSUER_VERIFIED: PARTIAL (Aipify issuer OK; merchant issuer BLOCKED A1)
+
+================================================================================
+1. SHIPPED (ordinary code — LIVE when Vercel green + merge)
+================================================================================
+RECIPIENT NAME
+  Root cause: PDF used csp_partner_profiles.display_name ("Svein CSP E2E").
+  Fix: prefer users.full_name / auth metadata; skip fixture-like partner labels.
+  Files: certificate-recipient-name.ts, resolve-certificate-recipient.ts, routes.
+
+DYNAMIC ISSUER (APP contracts)
+  Platform tracks (kompis_web / kompis_bedrift / sales_partner) → Aipify Group AS + logo.
+  Company tracks require explicit non-Aipify issuer; refuse Aipify branding on company kind.
+  PDF: Aipify logo only for platform issuerKind; company → issuer logo asset or text header.
+  Hub cards / certificate portfolio show course.issuer.legalName (not hardcoded for all).
+  Files: certificate-issuer.ts, certificate.ts meta, certificate-pdf.ts, TrainingClient.
+
+QR / VERIFY / SHARE / SIGNATURES
+  Public verify now accepts ALL Academy product keys in reversible ids (was Web-only bug).
+  Share copies canonical https://app.aipify.ai/partners/academy/verify/{id}.
+  Signature badges: platform may use "Certified Aipify Sales Partner – {product}";
+  company issuer uses "Certified – {product} · {issuer}" (never Aipify claim).
+  A4 landscape PDF + QR unit-tested (Unicode en/no/pl/uk).
+
+ELIGIBLE CATALOG (APP ready; Core RPC pending YES)
+  buildEligibleAcademyCatalog + GET /api/.../academy/courses
+  Prefers csp_list_eligible_academy_courses; fallback = three Aipify tracks.
+  Future Core-published courses appear without frontend registration when RPC applied.
+  Content for unknown product keys: honest unavailable (no fake lessons).
+
+HUB
+  Mine kurs ≠ All; certificate portfolio; metric icons; locales en/no/sv/da/pl/uk/es.
+
+EXAM KOMPIS (V3 preserved)
+  APP cookie + companion 423 LIVE. Core session candidate still NOT APPLIED.
+
+================================================================================
+2. PROTECTED SQL — CONSOLIDATED YES PACK (awaiting owner)
+================================================================================
+docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+
+A) Exam session
+   supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+   SHA256: 2ac48cad1b5be6de7c21b60b21c60a48d20d067c07ebd6547ecdd3844acc2a7d
+
+B) Eligible catalog columns + RPC contract
+   supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+   SHA256: 85792af224b6905dbe85e41a7f05b2985a3966780d5e3bdfa044859bf11e5d2f
+   Rollback: ..._v1_rollback.sql
+
+Staging token: YES_STAGING_ACADEMY_V4_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+Production token (separate): YES_PRODUCTION_ACADEMY_V4_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+
+Agent 1: implement full RPC bodies + apply when YES.
+Agent 2: wire companion worker to Core exam session after apply.
+
+================================================================================
+3. COORDINATION HANDOFFS
+================================================================================
+Agent 1
+  - Apply YES pack when owner approves (Staging first).
+  - Complete csp_list_eligible_academy_courses security definer body
+    (published only; partner/company authorization; issuer from company profile).
+  - Platform Academy Studio + APP company course publish must write the same
+    csp_academy_courses rows consumed by the RPC (no parallel catalogs).
+
+Agent 2
+  - After exam-session YES: companion enqueue / worker must honor Core session
+    (cookie-clear / multi-device). APP gate remains until then.
+
+================================================================================
+4. TESTS
+================================================================================
+certificate-issuer, eligible-catalog, recipient-name, certificate PDF, signature
+company badge, verify contract — PASS (local).
+
+================================================================================
+5. EVIDENCE FLAGS
+================================================================================
+CODE_LIVE: false (pending both Vercel GREEN + merge #1096 + Production deploy)
+PLATFORM_COURSE_FLOW_VERIFIED: BLOCKED (Core RPC not applied — YES pack ready)
+APP_COURSE_FLOW_VERIFIED: BLOCKED (same RPC)
+TENANT_ISOLATION_VERIFIED: NOT_RUN (blocked on RPC apply + E2E)
+DYNAMIC_ISSUER_VERIFIED: PARTIAL
+  TRUE for platform tracks + APP refuse-Aipify-on-company contracts
+  BLOCKED for live merchant issuer/logo E2E until catalog YES + company course
 CERTIFICATE_PDF_VERIFIED: TRUE (unit/PDF generation)
 OWNER_NAME_MAPPING_VERIFIED: TRUE (unit + route wiring)
-EXAM_KOMPIS_GATE_VERIFIED: PARTIAL (APP gate LIVE; Core session YES pending)
-OWNER_UI_E2E: VISUAL_QA_BLOCKED (no owner session in this agent)
+EXAM_KOMPIS_GATE_VERIFIED: PARTIAL (APP LIVE; Core session YES pending)
+QR_VERIFY_ALL_PRODUCTS: TRUE (code fix; Production smoke pending owner)
+SIGNATURE_BADGE_ISSUER_AWARE: TRUE (unit)
+OWNER_UI_E2E: VISUAL_QA_BLOCKED
 OVERALL_COMPLETE: false
 
-================================================================================
-10. DEPENDENCIES / APPROVALS
-================================================================================
-- Agent 1: published CSP course catalog RPC (Platform + APP company courses → eligible sellers);
-  issuer profile fields for certificates; apply exam-session candidate when YES issued.
-- Agent 2: no auth reopen; acknowledge companion enqueue gate ownership if Core session lands.
-- Owner YES required for: Production SQL apply of exam session candidate; any certificate
-  historical correction/reissue; Stripe/payments (none in this job).
-- Preserve open V3 seller-panel items not closed by this Academy extension
-  (authorized-companies RPC, named landing Page Studio, ledger truth, etc.).
-
-Stop after this assignment.
+Preserve: existing certificates, historical results, course progress, V3 seller surfaces.
+No Production SQL / Stripe / reissue without explicit YES.
 
 END OF RESULT.

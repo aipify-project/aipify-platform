@@ -8,6 +8,7 @@ import {
   parsePartnerOverview,
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner";
+import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { buildCertificatePdfText } from "@/lib/certified-sales-partner/academy/certificate-pdf";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
@@ -96,14 +97,25 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "certificate_not_found" }, { status: 404 });
     }
 
-    // Throws (fail closed) when the issuer organization number is missing in COMPANY_CONFIG.
-    const meta = buildCertificateMeta({
-      fullName,
-      passedAt: passed.passedAt,
-      locale,
-      productId: productKey,
-      certificateId,
-    });
+    const issuer = resolveCertificateIssuer({ productKey });
+    if (!issuer) {
+      return NextResponse.json({ error: "issuer_unavailable" }, { status: 503 });
+    }
+    // Throws (fail closed) when the issuer organization number is missing.
+    const meta = buildCertificateMeta(
+      {
+        fullName,
+        passedAt: passed.passedAt,
+        locale,
+        productId: productKey,
+        certificateId,
+      },
+      {
+        company: issuer,
+        issuerKind: issuer.kind,
+        logoAssetName: issuer.logoAssetName,
+      },
+    );
     return pdfResponse(await buildCertificatePdfText(meta), meta.certificateId);
   } catch (e) {
     const message = e instanceof Error ? e.message : "";
