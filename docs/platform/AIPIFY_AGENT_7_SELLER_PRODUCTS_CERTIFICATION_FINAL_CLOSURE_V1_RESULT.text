@@ -1,0 +1,121 @@
+AIPIFY — AGENT 7 — SELLER PRODUCTS, CERTIFICATION & SALES JOURNEY FINAL CLOSURE V1 — RESULT
+17.12.2026 | Agent 7 | Aipify Group AS
+Repository: https://github.com/aipify-project/aipify-platform
+Branch: agent7/seller-products-certification-final-closure-v1
+Base main at start: 64751b4c1 (PR #1085 commission UX merge)
+
+================================================================================
+1. VERDICT (layers)
+================================================================================
+CODE_LIVE: pending merge of this PR (implementation complete on branch)
+STAGING_RUNTIME: not re-verified in this pass (no Staging Preview auth session)
+PRODUCTION_ACTIVATION: N/A for A7 UI — no SQL / flag / Stripe / payouts from Agent 7
+AUTHENTICATED_UI_E2E: VISUAL_QA_BLOCKED (no owner Authenticator session in this agent)
+OWNER_UI_E2E: VISUAL_QA_BLOCKED — owner must confirm course CTA + menu + referral journey
+OVERALL_COMPLETE: false — wait owner integrated commercial functional acceptance
+
+Companion commission UX (PR #1085) remains CODE_LIVE; this addition closes seller products /
+certification / sales-journey UI gates without a parallel engine.
+
+================================================================================
+2. WHAT SHIPPED (exact paths)
+================================================================================
+app/app/sales-partner/products/page.tsx
+  - Wire loadSellerAuthorizedCompaniesForPanel (fail-closed) instead of authorizedCompanies={[]}
+  - Pass certificationStatusByProductKey from catalog load
+
+components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx
+  - One family-level course CTA (graduation-cap + arrow), not per variant
+  - Group key companyId::productKey (no multi-company collision)
+  - General referral uses /r/{token} — never hardcoded /p/.../kompis_web
+  - Alle produkter: single unambiguous company link when only one exists; else select company
+  - Commission column: bold amount + short frequency + localized earning trigger
+  - Precise link block reasons (cert vs commission missing)
+  - Kompis via openDrawerWithQuery (no /app/kompis redirect)
+
+components/shared/product-admin/SellerProductActionsMenu.tsx
+  - createPortal to document.body + fixed coords (no table overflow clipping)
+  - Lucide icons: Eye, ExternalLink, Link2, FileText, Megaphone, Download, ClipboardCopy,
+    ChartColumn, GraduationCap, Sparkles
+
+lib/sales-partner-commercial-product/seller-sales-products.ts
+  - Missing commission blocks personal share link (null ≠ zero)
+  - Explicit zero remains promotable when other gates pass
+  - Localized amount/percent labels; no hardcoded EN “one-time, after second payment”
+  - promoteBlockReason + certificationStatus on rows
+
+lib/sales-partner-commercial-product/seller-product-actions.ts
+  - Uncertified: only view product + training + company terms interactive
+  - Terms independent of numeric commissionStatus
+  - Kompis is action (in-place dock), not href
+
+lib/sales-partner-commercial-product/seller-product-certification-cta.ts (+ test)
+  - Maps Core cert status → start / continue / take test / retake / certified
+  - Deep-links APP Academy ?product=…
+
+lib/sales-partner-commercial-product/seller-authorized-companies-load.ts (+ test)
+  - Salvaged from #1079 lineage (09e6b9a) — thin RPC consumer; no SQL reapply
+
+lib/sales-partner-commercial-product/seller-aipify-catalog-load.ts
+  - certificationStatusByProductKey from overview
+
+lib/sales-partner-commercial-product/labels.ts
+locales/{en,no,sv,da,pl,uk}/customer-app/growthPartners.json
+  - Course CTA, commission must configure, price suffixes, lock reason, frequency
+
+Tests updated:
+  product-commission-register.test.ts
+  seller-product-actions.test.ts
+  (+ new authorized-companies + certification-cta tests)
+
+================================================================================
+3. ACCEPTANCE MAPPING
+================================================================================
+A. Visual parity: four columns + ellipsis; one group CTA; month/year preserved.
+   AUTHENTICATED_UI_E2E blocked — CODE shape matches owner correction (one CTA/family).
+B. Cert gate: promoteAllowedByProductKey + family CTA + menu locks; API still Core-authoritative.
+C. Missing commission: canPromote false, no link path; explicit zero allowed when certified.
+D. Multi-company: loader wired; Production RPC list_seller_authorized_companies may still be
+   absent → empty otherCompanies (honest). SQL candidate existed on #1079 tip only —
+   A1 owns apply/YES; A7 did not reapply.
+E. Referral: general /r/{token}; product links still buildCspPublicLinkPath with variant/interval.
+F. Academy three-cert engine untouched (banks / grading / history preserved).
+G. Targeted unit tests PASS (7). Full tsc --noEmit PASS for changed surface (no hits).
+
+================================================================================
+4. PR #1079 RECONCILIATION
+================================================================================
+#1079 (agent7/company-seller-commission-terms-final-integration) CONFLicting / DIRTY vs main.
+UI/Core for commission terms already on main via #1074 + #1085.
+Production terms SQL/flag already applied (A1 evidence 506d5fab…).
+Salvaged only nonconflicting authorized-companies TS loader.
+A7 closes #1079 as redundant after this PR lands — do not merge pre-activation pack / conflict tip.
+
+================================================================================
+5. A1 / A2 OUTSTANDING GATES
+================================================================================
+A1:
+  - Merge #1083 sealed Production docs when main green (no reapply).
+  - list_seller_authorized_companies Production/Staging activation if not already live
+    (loader fail-closes until RPC exists).
+  - Confirm unset-commission promote policy remains fail-closed (A7 renders that).
+A2:
+  - No new identity/GLC job; consume existing Companion dock + locales.
+P0 auth / MFA: not touched.
+
+================================================================================
+6. VERCEL / MERGE
+================================================================================
+Push branch → open PR → require both Vercel Preview green → ordinary merge.
+No force merge. No protected SQL. No live payments/payouts.
+
+================================================================================
+7. OWNER NEXT
+================================================================================
+1) Authenticated read of /app/sales-partner/products — confirm one CTA per family,
+   locked menu until cert, missing commission locked, general referral not kompis_web.
+2) After cert pass for one family, confirm unlock without re-login.
+3) Freeze commercial journey only after owner OVERALL acceptance.
+
+Aipify works for you.
+END OF RESULT.

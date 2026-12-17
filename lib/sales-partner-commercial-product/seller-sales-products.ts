@@ -23,9 +23,18 @@ export type SellerProductAvailabilityStatus =
   | "active_for_seller_sales"
   | "not_enabled_for_seller_sales"
   | "certification_required"
+  | "commission_not_configured"
   | "checkout_unavailable"
   | "data_unavailable"
   | "variants_unavailable";
+
+export type SellerPromoteBlockReason =
+  | "not_certified"
+  | "commission_missing"
+  | "not_enabled"
+  | "no_token"
+  | "checkout_unavailable"
+  | null;
 
 export type SellerSalesProductRow = {
   productId: string;
@@ -39,8 +48,13 @@ export type SellerSalesProductRow = {
   approvedSalesDescription: string | null;
   /** Null when Core has no reference price — never invent or dash-placeholder. */
   referencePriceLabel: string | null;
-  /** Empty when commission is not configured — UI shows localized unavailable. */
+  /**
+   * Bold amount/percent only when configured — never long English trigger prose.
+   * Empty when commission is not configured — UI shows localized unavailable.
+   */
   commissionLabel: string;
+  /** Short frequency cue for UI under the amount (localized by panel). */
+  commissionFrequencyKey: "one_time" | "recurring" | null;
   commissionConfigured: boolean;
   /** Distinguishes configured 0 from missing Core commission configuration. */
   commissionStatus: SellerCommissionDisplayStatus;
@@ -56,7 +70,11 @@ export type SellerSalesProductRow = {
   sortOrder: number;
   productLinkPath: string;
   canPromote: boolean;
+  /** Precise promote block — UI shows exact reason, not a generic mash-up. */
+  promoteBlockReason: SellerPromoteBlockReason;
   availabilityStatus: SellerProductAvailabilityStatus;
+  /** Core certification status for this product family (shared across variants). */
+  certificationStatus: string | null;
 };
 
 /** Stable family order for seller compact catalog headings. */
@@ -138,7 +156,10 @@ function resolveCommissionStatus(
   return "missing";
 }
 
-/** Seller-facing commission terms — understandable language, never invent amounts. */
+/**
+ * Seller-facing commission amount only — never long English trigger prose.
+ * Trigger/frequency render separately via earningTrigger + localized labels.
+ */
 export function formatSellerFacingCommissionLabel(input: {
   mode: ProductCommissionRegisterDraft["mode"];
   fixedAmountMajor: number | null;
@@ -147,22 +168,66 @@ export function formatSellerFacingCommissionLabel(input: {
   earningTrigger: ProductCommissionRegisterDraft["earningTrigger"];
   locale?: string;
 }): string {
-  const trigger =
-    input.earningTrigger === "second_distinct_paid_period"
-      ? "one-time, after second payment"
-      : input.earningTrigger === "every_qualifying_payment"
-        ? "recurring"
-        : "one-time, after first payment";
-
+  void input.earningTrigger;
+  const locale = input.locale ?? "en";
   if (input.mode === "fixed" && input.fixedAmountMajor != null) {
-    if (input.fixedAmountMajor === 0) return "No commission";
-    return `${input.fixedAmountMajor} ${input.currency} — ${trigger}`;
+    if (input.fixedAmountMajor === 0) return "";
+    try {
+      return new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency: input.currency || "NOK",
+        maximumFractionDigits: 0,
+      }).format(input.fixedAmountMajor);
+    } catch {
+      return `${input.fixedAmountMajor} ${input.currency}`;
+    }
   }
   if (input.mode === "percent" && input.percentRate != null) {
-    if (input.percentRate === 0) return "No commission";
-    return `${input.percentRate}% — ${trigger}`;
+    if (input.percentRate === 0) return "";
+    try {
+      return new Intl.NumberFormat(locale, {
+        style: "percent",
+        maximumFractionDigits: 2,
+      }).format(input.percentRate / 100);
+    } catch {
+      return `${input.percentRate}%`;
+    }
   }
-  return "Commission not configured";
+  return "";
+}
+
+export function sellerCommissionFrequencyKey(
+  earningTrigger: ProductCommissionRegisterDraft["earningTrigger"] | null,
+): "one_time" | "recurring" | null {
+  if (!earningTrigger) return null;
+  if (earningTrigger === "every_qualifying_payment") return "recurring";
+  return "one_time";
+}
+
+/** Localized customer price with billing interval suffix — never invent amounts. */
+export function formatSellerFacingPriceLabel(input: {
+  amountMajor: number | null;
+  currency: string;
+  billingInterval: "month" | "year" | "one_time" | null;
+  locale?: string;
+  perMonthSuffix: string;
+  perYearSuffix: string;
+}): string | null {
+  if (input.amountMajor == null || !Number.isFinite(input.amountMajor)) return null;
+  const locale = input.locale ?? "en";
+  let amount: string;
+  try {
+    amount = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: input.currency || "NOK",
+      maximumFractionDigits: 0,
+    }).format(input.amountMajor);
+  } catch {
+    amount = `${input.amountMajor} ${input.currency}`;
+  }
+  if (input.billingInterval === "month") return `${amount}${input.perMonthSuffix}`;
+  if (input.billingInterval === "year") return `${amount}${input.perYearSuffix}`;
+  return amount;
 }
 
 export type SellerSalesProductInput = {
@@ -175,6 +240,11 @@ export type SellerSalesProductInput = {
   /** When true, earningTrigger came from Core — safe to display. */
   earningTriggerAuthoritative?: boolean;
   availabilityStatus?: SellerProductAvailabilityStatus;
+  /** Company-scoped referral token — never reuse Aipify token for merchant rows. */
+  referralToken?: string | null;
+  referralChannel?: string | null;
+  /** Raw Core certification status for the product family. */
+  certificationStatus?: string | null;
 };
 
 export type SellerSalesProductsModel = {
@@ -196,11 +266,27 @@ export function buildSellerSalesProductsModel(input: {
   products: SellerSalesProductInput[];
   /** When set, overrides canPromote after token check (certification / publication gates). */
   promoteAllowedByProductKey?: Record<string, boolean>;
+  /** productKey → raw certification status from Core overview. */
+  certificationStatusByProductKey?: Record<string, string | null>;
   /** When false, strip commission labels even if Core slots exist (unauthorized viewer). */
   commissionVisible?: boolean;
+  /** Locale for amount formatting (never hardcodes EN trigger prose). */
+  locale?: string;
+  /** Localized price interval suffixes, e.g. "/mnd" / "/år". */
+  pricePerMonthSuffix?: string;
+  pricePerYearSuffix?: string;
+  /**
+   * When true (default), unset commission blocks personal share links.
+   * Explicit zero remains promotable when other gates pass.
+   */
+  requireCommissionConfiguredToPromote?: boolean;
 }): SellerSalesProductsModel {
   const columns = ["name", "price", "commission", "link", "actions"] as const;
   const commissionVisible = input.commissionVisible !== false;
+  const requireCommission = input.requireCommissionConfiguredToPromote !== false;
+  const locale = input.locale ?? "en";
+  const perMonth = input.pricePerMonthSuffix ?? "/mo";
+  const perYear = input.pricePerYearSuffix ?? "/yr";
 
   if (!input.sellerActive) {
     return {
@@ -232,30 +318,48 @@ export function buildSellerSalesProductsModel(input: {
       ? resolveCommissionStatus(p.draft)
       : "missing";
     const commissionLabel =
-      !commissionVisible || commissionStatus === "missing"
-        ? null
+      !commissionVisible || commissionStatus === "missing" || commissionStatus === "zero"
+        ? ""
         : formatSellerFacingCommissionLabel({
             mode: p.draft.mode,
             fixedAmountMajor: p.draft.fixedAmountMajor,
             percentRate: p.draft.percentRate,
             currency: p.draft.currency,
             earningTrigger: p.draft.earningTrigger,
+            locale,
           });
-    const ref =
-      p.draft.referencePriceMajor != null
-        ? `${p.draft.referencePriceMajor} ${p.draft.currency}`
-        : null;
-    const token = input.generalReferralToken?.trim() || null;
+    const companyId = p.companyId?.trim() || SELLER_COMPANY_NAV_AIPIFY_ID;
     const productKey = p.id.includes("::") ? p.id.split("::")[0] ?? p.id : p.id;
     const variantKey = parseVariantKey(p.id);
     const billingInterval = parseBillingInterval(p.id);
+    const ref = formatSellerFacingPriceLabel({
+      amountMajor: p.draft.referencePriceMajor,
+      currency: p.draft.currency,
+      billingInterval,
+      locale,
+      perMonthSuffix: perMonth,
+      perYearSuffix: perYear,
+    });
     const certOk =
       input.promoteAllowedByProductKey == null
         ? true
         : Boolean(input.promoteAllowedByProductKey[productKey]);
-    const channel = (input.referralChannel ?? "referral_link").trim() || "referral_link";
+    const commissionOk =
+      commissionStatus === "configured" || commissionStatus === "zero";
+    const token =
+      p.referralToken?.trim() ||
+      (companyId === SELLER_COMPANY_NAV_AIPIFY_ID
+        ? input.generalReferralToken?.trim() || null
+        : null);
+    const channel =
+      (p.referralChannel ?? input.referralChannel ?? "referral_link").trim() ||
+      "referral_link";
+
+    // Missing commission must not yield a usable share link (fail closed).
+    const mayIssueLink = certOk && (!requireCommission || commissionOk);
+
     let productLinkPath = "";
-    if (token && certOk && isCspLinkCode(token)) {
+    if (token && mayIssueLink && isCspLinkCode(token)) {
       productLinkPath =
         buildCspPublicLinkPath({
           code: token,
@@ -264,8 +368,7 @@ export function buildSellerSalesProductsModel(input: {
           variantKey: variantKey ?? undefined,
           billingInterval: billingInterval ?? undefined,
         }) ?? "";
-    } else if (token && certOk) {
-      // Non-CSP tokens (if Core ever returns another verified shape) keep /r/ share form.
+    } else if (token && mayIssueLink) {
       const qs = new URLSearchParams();
       if (variantKey) qs.set("variant", variantKey);
       if (billingInterval) qs.set("interval", billingInterval);
@@ -275,10 +378,36 @@ export function buildSellerSalesProductsModel(input: {
 
     let availabilityStatus: SellerProductAvailabilityStatus =
       p.availabilityStatus ?? "active_for_seller_sales";
+    let promoteBlockReason: SellerPromoteBlockReason = null;
+
     if (p.availabilityStatus == null) {
-      if (!certOk) availabilityStatus = "certification_required";
-      else if (!productLinkPath && token) availabilityStatus = "not_enabled_for_seller_sales";
-      else if (!token) availabilityStatus = "not_enabled_for_seller_sales";
+      if (!certOk) {
+        availabilityStatus = "certification_required";
+        promoteBlockReason = "not_certified";
+      } else if (requireCommission && !commissionOk) {
+        availabilityStatus = "commission_not_configured";
+        promoteBlockReason = "commission_missing";
+      } else if (!token) {
+        availabilityStatus = "not_enabled_for_seller_sales";
+        promoteBlockReason = "no_token";
+      } else if (!productLinkPath) {
+        availabilityStatus = "not_enabled_for_seller_sales";
+        promoteBlockReason = "not_enabled";
+      }
+    } else if (p.availabilityStatus === "certification_required") {
+      promoteBlockReason = "not_certified";
+    } else if (p.availabilityStatus === "checkout_unavailable") {
+      promoteBlockReason = "checkout_unavailable";
+    } else if (!certOk) {
+      promoteBlockReason = "not_certified";
+      if (availabilityStatus === "active_for_seller_sales") {
+        availabilityStatus = "certification_required";
+      }
+    } else if (requireCommission && !commissionOk) {
+      promoteBlockReason = "commission_missing";
+      if (availabilityStatus === "active_for_seller_sales") {
+        availabilityStatus = "commission_not_configured";
+      }
     }
 
     const earningTrigger =
@@ -288,28 +417,42 @@ export function buildSellerSalesProductsModel(input: {
         ? p.draft.earningTrigger
         : null;
 
+    const certificationStatus =
+      p.certificationStatus ??
+      input.certificationStatusByProductKey?.[productKey] ??
+      null;
+
+    const canPromote =
+      Boolean(productLinkPath) &&
+      availabilityStatus === "active_for_seller_sales" &&
+      promoteBlockReason == null;
+
     return {
       productId: p.id,
       productKey,
-      companyId: p.companyId?.trim() || SELLER_COMPANY_NAV_AIPIFY_ID,
+      companyId,
       name: p.draft.productName,
       thumbnailUrl: resolveSellerCanonicalThumbnail(productKey, p.draft.imageUrl),
       approvedSalesDescription: p.draft.shortDescription?.trim() || null,
       referencePriceLabel: ref,
       commissionLabel: commissionLabel ?? "",
+      commissionFrequencyKey: sellerCommissionFrequencyKey(earningTrigger),
       commissionConfigured: commissionStatus !== "missing",
       commissionStatus,
       earningTrigger,
       billingInterval,
       variantKey,
       sortOrder: Number.isFinite(p.sortOrder) ? Number(p.sortOrder) : 0,
-      productLinkPath,
-      canPromote: Boolean(productLinkPath) && availabilityStatus === "active_for_seller_sales",
+      productLinkPath: canPromote ? productLinkPath : "",
+      canPromote,
+      promoteBlockReason,
       availabilityStatus,
+      certificationStatus,
     };
   });
 
   rows.sort((a, b) => {
+    if (a.companyId !== b.companyId) return a.companyId.localeCompare(b.companyId);
     const fa = sellerCatalogFamilySortKey(a.productKey);
     const fb = sellerCatalogFamilySortKey(b.productKey);
     if (fa !== fb) return fa - fb;

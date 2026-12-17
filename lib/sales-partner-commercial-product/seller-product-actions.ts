@@ -52,7 +52,13 @@ export type SellerProductActionLabels = {
   descriptionUnavailable: string;
   imageUnavailable: string;
   commissionUnavailable: string;
+  /** Brief lock reason before certification passes. */
+  certificationRequired: string;
 };
+
+/** Actions that remain available before product certification passes. */
+export const SELLER_PRODUCT_ACTIONS_ALLOWED_UNCERTIFIED: ReadonlySet<SellerProductActionId> =
+  new Set(["view_product", "product_training", "view_commission_terms"]);
 
 export function sellerProductDetailHref(productKey: string): string {
   return `/app/explore?product=${encodeURIComponent(productKey)}&view=seller`;
@@ -94,13 +100,33 @@ export function sellerCommissionHelpHref(): string {
   return sellerCommissionTermsHref({ companyId: null });
 }
 
+/**
+ * @deprecated Prefer in-place Companion dock (`openDrawerWithQuery`) — no generic redirect.
+ */
 export function sellerKompisHelpHref(): string {
   return FOUNDATION_NAV_BINDINGS.kompisOperatorPreserved;
+}
+
+function isCertifiedForPromotion(row: SellerSalesProductRow): boolean {
+  if (row.canPromote) return true;
+  if (row.promoteBlockReason === "not_certified") return false;
+  if (row.availabilityStatus === "certification_required") return false;
+  const status = String(row.certificationStatus ?? "").trim().toLowerCase();
+  if (status === "revoked" || status === "expired") return false;
+  if (status === "passed" || status === "active" || status === "certified") return true;
+  // When promoteAllowed already cleared cert gate and only commission/token blocks remain.
+  return (
+    row.promoteBlockReason === "commission_missing" ||
+    row.promoteBlockReason === "no_token" ||
+    row.promoteBlockReason === "not_enabled" ||
+    row.promoteBlockReason === "checkout_unavailable"
+  );
 }
 
 /**
  * Build seller ellipsis items from a compact sales row.
  * Disabled when destination or payload is missing — never invent content.
+ * Before certification: only view product (+ training / legal terms) stay interactive.
  */
 export function buildSellerProductActionItems(input: {
   row: SellerSalesProductRow;
@@ -111,8 +137,18 @@ export function buildSellerProductActionItems(input: {
   const description = input.approvedSalesDescription?.trim() || null;
   const imageUrl = row.thumbnailUrl?.trim() || null;
   const linkOk = row.canPromote && Boolean(row.productLinkPath);
-  const commissionOk =
-    row.commissionStatus === "configured" || row.commissionStatus === "zero";
+  const certified = isCertifiedForPromotion(row);
+  const certLock = labels.certificationRequired;
+
+  function gate(
+    id: SellerProductActionId,
+    otherwise: SellerProductActionAvailability,
+  ): SellerProductActionAvailability {
+    if (!certified && !SELLER_PRODUCT_ACTIONS_ALLOWED_UNCERTIFIED.has(id)) {
+      return { kind: "disabled", reason: certLock };
+    }
+    return otherwise;
+  }
 
   return [
     {
@@ -124,25 +160,42 @@ export function buildSellerProductActionItems(input: {
     {
       id: "open_sales_link",
       label: labels.openSalesLink,
-      availability: linkOk
-        ? { kind: "enabled" }
-        : { kind: "disabled", reason: labels.linkUnavailable },
+      availability: gate(
+        "open_sales_link",
+        linkOk
+          ? { kind: "enabled" }
+          : {
+              kind: "disabled",
+              reason:
+                row.promoteBlockReason === "commission_missing"
+                  ? labels.commissionUnavailable
+                  : labels.linkUnavailable,
+            },
+      ),
       href: linkOk ? row.productLinkPath : undefined,
       external: true,
     },
     {
       id: "copy_sales_link",
       label: labels.copySalesLink,
-      availability: linkOk
-        ? { kind: "enabled" }
-        : { kind: "disabled", reason: labels.linkUnavailable },
+      availability: gate(
+        "copy_sales_link",
+        linkOk
+          ? { kind: "enabled" }
+          : {
+              kind: "disabled",
+              reason:
+                row.promoteBlockReason === "commission_missing"
+                  ? labels.commissionUnavailable
+                  : labels.linkUnavailable,
+            },
+      ),
     },
     {
       id: "view_commission_terms",
       label: labels.viewCommissionTerms,
-      availability: commissionOk
-        ? { kind: "enabled" }
-        : { kind: "disabled", reason: labels.commissionUnavailable },
+      // Legal agreement access is independent of numeric commission configuration.
+      availability: { kind: "enabled" },
       href: sellerCommissionTermsHref({
         companyId: row.companyId,
         productKey: row.productKey,
@@ -152,29 +205,35 @@ export function buildSellerProductActionItems(input: {
     {
       id: "marketing_materials",
       label: labels.marketingMaterials,
-      availability: { kind: "enabled" },
+      availability: gate("marketing_materials", { kind: "enabled" }),
       href: sellerProductMaterialsHref(row.productKey),
     },
     {
       id: "download_images",
       label: labels.downloadImages,
-      availability: imageUrl
-        ? { kind: "enabled" }
-        : { kind: "disabled", reason: labels.imageUnavailable },
+      availability: gate(
+        "download_images",
+        imageUrl
+          ? { kind: "enabled" }
+          : { kind: "disabled", reason: labels.imageUnavailable },
+      ),
       href: imageUrl ?? undefined,
       external: true,
     },
     {
       id: "copy_sales_description",
       label: labels.copySalesDescription,
-      availability: description
-        ? { kind: "enabled" }
-        : { kind: "disabled", reason: labels.descriptionUnavailable },
+      availability: gate(
+        "copy_sales_description",
+        description
+          ? { kind: "enabled" }
+          : { kind: "disabled", reason: labels.descriptionUnavailable },
+      ),
     },
     {
       id: "product_sales_stats",
       label: labels.productSalesStats,
-      availability: { kind: "enabled" },
+      availability: gate("product_sales_stats", { kind: "enabled" }),
       href: sellerProductSalesStatsHref(row.productKey),
       separatorBefore: true,
     },
@@ -187,8 +246,8 @@ export function buildSellerProductActionItems(input: {
     {
       id: "kompis_help",
       label: labels.kompisHelp,
-      availability: { kind: "enabled" },
-      href: sellerKompisHelpHref(),
+      // In-place Companion dock — panel handles openDrawerWithQuery; no /app/kompis href.
+      availability: gate("kompis_help", { kind: "enabled" }),
       separatorBefore: true,
     },
   ];
