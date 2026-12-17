@@ -29,6 +29,25 @@ test("counts treat one dual-channel product as one total", () => {
   assert.equal(counts.draft, 1);
 });
 
+test("draft count ignores unpublished seller channels and not_configured", () => {
+  const counts = countProductCenterChannels([
+    {
+      app: { visibleInStore: false },
+      sale: { visibleInStore: false, status: "unpublished" },
+    },
+    {
+      app: { visibleInStore: false },
+      sale: { visibleInStore: false, status: "not_configured" },
+    },
+    {
+      app: { visibleInStore: false },
+      sale: { visibleInStore: false, status: "draft" },
+    },
+  ]);
+  assert.equal(counts.draft, 1);
+  assert.equal(counts.salePublished, 0);
+});
+
 test("channel views filter the same register", () => {
   const rows = [
     {

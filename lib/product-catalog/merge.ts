@@ -127,7 +127,7 @@ function saleChannel(
       typeof core.publishSale === "boolean" ? core.publishSale : core.published;
     return salePublished
       ? { status: "published", visibleInStore: true, source: "core" }
-      : { status: "draft", visibleInStore: false, source: "core" };
+      : { status: "unpublished", visibleInStore: false, source: "core" };
   }
   if (def.defaultSaleEligible) {
     return { status: "not_configured", visibleInStore: false, source: "none" };

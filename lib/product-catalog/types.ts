@@ -105,6 +105,8 @@ export type UnifiedCatalogProduct = {
     currency: string;
     fromMonthly: number | null;
     fromYearly: number | null;
+    /** One-time add-ons (e.g. Design Pack) — never invent; Core/variant sourced. */
+    fromOneTime?: number | null;
     status: "planned_not_stripe_live" | "live" | "unavailable";
   };
   /**

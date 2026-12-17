@@ -46,17 +46,21 @@ export function deriveCustomerPriceFromCoreVariants(
   const yearAmounts = active
     .map((v) => v.yearlyPrice?.amountMajor)
     .filter((a): a is number => typeof a === "number" && Number.isFinite(a));
+  const oneTimeAmounts = active
+    .map((v) => v.oneTimePrice?.amountMajor)
+    .filter((a): a is number => typeof a === "number" && Number.isFinite(a));
   const currency =
     active.find((v) => v.monthlyPrice?.currency)?.monthlyPrice?.currency ||
     active.find((v) => v.yearlyPrice?.currency)?.yearlyPrice?.currency ||
     active.find((v) => v.oneTimePrice?.currency)?.oneTimePrice?.currency ||
     "NOK";
 
-  if (monthAmounts.length === 0 && yearAmounts.length === 0) {
+  if (monthAmounts.length === 0 && yearAmounts.length === 0 && oneTimeAmounts.length === 0) {
     return {
       currency: currency.toUpperCase(),
       fromMonthly: null,
       fromYearly: null,
+      fromOneTime: null,
       status: "unavailable",
     };
   }
@@ -65,6 +69,7 @@ export function deriveCustomerPriceFromCoreVariants(
     currency: currency.toUpperCase(),
     fromMonthly: monthAmounts.length > 0 ? Math.min(...monthAmounts) : null,
     fromYearly: yearAmounts.length > 0 ? Math.min(...yearAmounts) : null,
+    fromOneTime: oneTimeAmounts.length > 0 ? Math.min(...oneTimeAmounts) : null,
     // Core-sourced reference; checkout remains fail-closed until purchasable.
     status: "planned_not_stripe_live",
   };
@@ -74,6 +79,7 @@ const UNAVAILABLE_PRICE: UnifiedCatalogProduct["customerPrice"] = {
   currency: "NOK",
   fromMonthly: null,
   fromYearly: null,
+  fromOneTime: null,
   status: "unavailable",
 };
 

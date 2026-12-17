@@ -105,6 +105,25 @@ test("deriveCustomerPrice: missing Core amounts → unavailable; 0 kept", () => 
   ]);
   assert.equal(free.fromMonthly, 0);
   assert.equal(free.status, "planned_not_stripe_live");
+
+  const oneTime = deriveCustomerPriceFromCoreVariants([
+    variant({
+      variantKey: "design",
+      oneTimePrice: {
+        currency: "NOK",
+        amountMajor: 499,
+        amountMinor: 49900,
+        interval: "one_time",
+        vatLabel: "exclusive",
+        providerPriceId: null,
+        purchasable: true,
+        commission: null,
+      },
+    }),
+  ]);
+  assert.equal(oneTime.fromOneTime, 499);
+  assert.equal(oneTime.fromMonthly, null);
+  assert.equal(oneTime.status, "planned_not_stripe_live");
 });
 
 test("when Core resolved with empty variants, planned prices are cleared", () => {

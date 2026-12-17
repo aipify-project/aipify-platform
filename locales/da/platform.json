@@ -8406,7 +8406,7 @@
     },
     "commissionRates": {
       "title": "Provisionspriser",
-      "subtitle": "Læs de gemte faste provisionssatser. Procentprovision er ikke aktiv."
+      "subtitle": "Læs lagrede provisionssatser — fast beløb eller procent — fra Core. Nul er forskellig fra ikke konfigureret."
     },
     "attribution": {
       "title": "Salgslinks",
@@ -8694,7 +8694,7 @@
       "colApplied": "Ansøgt",
       "colAction": "Handling",
       "colProduct": "Produkt",
-      "colCommission": "Fast provision",
+      "colCommission": "Provision",
       "colPeriod": "Periode",
       "colTotal": "I alt",
       "colLines": "Salgslinjer",
@@ -8840,11 +8840,12 @@
       "productActionActivate": "Aktivér",
       "productActionArchive": "Arkivér",
       "productActionDelete": "Slet",
-      "productActionMoveUnavailable": "Sortering er endnu ikke tilgængelig for denne liste.",
-      "productActionDestructiveUnavailable": "Arkivering eller sletning kræver et ubrugt udkast og serverstøtte.",
+      "productActionMoveUnavailable": "Katalogrækkefølge er utilgængelig, indtil Core-produktsortering er klar for denne liste.",
+      "productActionDestructiveUnavailable": "Arkivering eller sletning kræver Core-livscyklusberettigelse. Økonomi- og licenshistorik bevares.",
       "productActionChannelUnavailable": "Kanalopdatering er ikke tilgængelig lige nu.",
       "productActionCommissionOnce": "Engangsprovision",
-      "productActionCommissionNotConfigured": "Ikke konfigureret"
+      "productActionCommissionNotConfigured": "Ikke konfigureret",
+      "percentUnavailable": "Procentprovision er tilgængelig, når den er aktiveret. Gem kun efter Core bekræfter lagring."
     },
     "drawer": {
       "title": "Ansøgningsdetaljer",
