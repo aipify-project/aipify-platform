@@ -222,7 +222,9 @@ export async function PATCH(request: Request) {
       );
     }
 
-    // Pass raw HTML — Core re-sanitizes and computes authoritative content_hash.
+    // Authoritative trusted allowlist parser runs in APP/API first.
+    // Only parser output is sent to Core; Core defense-in-depth re-sanitizes + hashes.
+    // Direct client→RPC with dirty HTML cannot skip the APP parser on this path.
     const targetVersionNumber =
       typeof body.targetVersionNumber === "number" &&
       Number.isInteger(body.targetVersionNumber) &&
@@ -232,7 +234,7 @@ export async function PATCH(request: Request) {
     const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.saveDraft, {
       p_title: validated.value.title,
       p_locale: validated.value.locale,
-      p_body_html: typeof body.bodyHtml === "string" ? body.bodyHtml : validated.value.bodyHtmlSanitized,
+      p_body_html: validated.value.bodyHtmlSanitized,
       p_idempotency_key: validated.value.idempotencyKey,
       p_program_key: "tenant_commercial",
       p_target_version_number: targetVersionNumber,

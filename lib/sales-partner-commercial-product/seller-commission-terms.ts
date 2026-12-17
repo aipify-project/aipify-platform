@@ -56,8 +56,9 @@ export type SellerCommissionTermsDraftInput = {
   locale: string;
   /**
    * Raw rich-text HTML from the editor.
-   * APP may pre-sanitize for UX, but Core re-sanitizes and computes the
-   * authoritative content hash — never trust client hash/sanitized HTML alone.
+   * APP/API runs the trusted allowlist parser before Core write.
+   * Core defense-in-depth re-sanitizes and computes the authoritative content hash.
+   * Never trust browser-supplied sanitized HTML/hash as sole authority.
    */
   bodyHtml: string;
   idempotencyKey: string;
@@ -321,6 +322,30 @@ export function assertTermsAreNotCommissionEngine(): {
     payoutSource: "settlement_configuration_core",
     termsDocumentIsCalculationEngine: false,
   };
+}
+
+/**
+ * Reacceptance is tied to published version_number only.
+ * Locale/display switches within the same version must not force reaccept.
+ */
+export function sellerTermsReacceptanceRequired(input: {
+  acceptedVersionNumber: number | null | undefined;
+  currentPublishedVersionNumber: number | null | undefined;
+}): boolean {
+  if (
+    typeof input.currentPublishedVersionNumber !== "number" ||
+    !Number.isInteger(input.currentPublishedVersionNumber) ||
+    input.currentPublishedVersionNumber < 1
+  ) {
+    return false;
+  }
+  if (
+    typeof input.acceptedVersionNumber !== "number" ||
+    !Number.isInteger(input.acceptedVersionNumber)
+  ) {
+    return true;
+  }
+  return input.acceptedVersionNumber !== input.currentPublishedVersionNumber;
 }
 
 /** Canonical settings surface for company terms administration (single editor). */

@@ -5,12 +5,16 @@
 -- NOT APPLIED without separate owner YES (see consolidated YES pack).
 --
 -- Corrections vs prior candidate:
---   1) Trusted server-side HTML sanitization + authoritative content hash
---      (never trust client-supplied sanitized HTML or hash; RPC cannot bypass)
+--   1) Authoritative HTML sanitize is the APP trusted allowlist parser
+--      (lib/sales-partner-commercial-product/seller-commission-terms-sanitize.ts).
+--      Core SQL applies defense-in-depth sanitize + authoritative content hash.
+--      Never trust browser-supplied sanitized HTML/hash as sole authority.
 --   2) Independent draft / published translations per locale of the same
 --      version_number (changing one language never overwrites another)
 --   3) Global Language Center locale enablement consumed dynamically
 --   4) Authorized seller read: current, accepted, history, reacceptance
+--      Reacceptance is version_number based — locale switch within the same
+--      published version_number does NOT require reacceptance.
 --
 -- Financial separation unchanged: document is NOT a commission calculation engine.
 -- =============================================================================
@@ -866,11 +870,12 @@ begin
     where id = v_accepted.version_id;
   end if;
 
+  -- Material reacceptance only when the published version_number advances.
+  -- Switching display locale within the same agreement version must not force reaccept.
   if v_pub.id is not null then
     v_reaccept := (
       v_accepted.id is null
       or v_accepted.version_number is distinct from v_pub.version_number
-      or v_accepted.content_hash is distinct from v_pub.content_hash
     );
   end if;
 

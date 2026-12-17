@@ -9,6 +9,7 @@ import {
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   SELLER_COMMISSION_TERMS_SETTINGS_HREF,
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
+  sellerTermsReacceptanceRequired,
   validateApplicationTermsAcceptance,
   validateSellerCommissionTermsDraft,
   type SellerCommissionTermsPublicView,
@@ -30,20 +31,46 @@ const finance = assertTermsAreNotCommissionEngine();
 assert.equal(finance.termsDocumentIsCalculationEngine, false);
 assert.equal(finance.ratesSource, "product_variant_billing_interval_core");
 
-// Sanitize strips scripts / event handlers; keeps headings and links.
+// Trusted allowlist parser strips scripts / handlers; keeps headings and safe links.
 {
   const dirty =
     '<h2 onclick="alert(1)">Seller relationship</h2><p>Earn after qualification.</p>' +
     '<a href="javascript:alert(1)">bad</a><a href="https://example.com/x">ok</a>' +
-    "<script>evil()</script>";
+    "<script>evil()</script><iframe src='https://evil.example'></iframe>";
   const clean = sanitizeSellerCommissionTermsHtml(dirty);
-  assert.equal(clean.includes("script"), false);
+  assert.equal(clean.toLowerCase().includes("script"), false);
   assert.equal(clean.includes("onclick"), false);
-  assert.equal(clean.includes("javascript:"), false);
+  assert.equal(clean.toLowerCase().includes("javascript:"), false);
+  assert.equal(clean.toLowerCase().includes("iframe"), false);
   assert.match(clean, /<h2>/);
   assert.match(clean, /https:\/\/example\.com\/x/);
   assert.equal(sellerCommissionTermsBodyIsEmpty(clean), false);
   assert.equal(sellerCommissionTermsBodyIsEmpty("<p>   </p>"), true);
+}
+
+// Locale switch within same version_number must not force reacceptance.
+{
+  assert.equal(
+    sellerTermsReacceptanceRequired({
+      acceptedVersionNumber: 2,
+      currentPublishedVersionNumber: 2,
+    }),
+    false,
+  );
+  assert.equal(
+    sellerTermsReacceptanceRequired({
+      acceptedVersionNumber: 2,
+      currentPublishedVersionNumber: 3,
+    }),
+    true,
+  );
+  assert.equal(
+    sellerTermsReacceptanceRequired({
+      acceptedVersionNumber: null,
+      currentPublishedVersionNumber: 1,
+    }),
+    true,
+  );
 }
 
 // Draft validation
