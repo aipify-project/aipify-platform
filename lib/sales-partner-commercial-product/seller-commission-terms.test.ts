@@ -170,29 +170,41 @@ const publicView: SellerCommissionTermsPublicView = {
   assert.equal(ok.ok, true);
 }
 
-// SQL candidates present and named
+// SQL candidates — final correction contract
 {
   const root = process.cwd();
   const termsSql = readFileSync(
     join(root, SELLER_COMMISSION_TERMS_CORE_RPCS.sqlCandidate),
     "utf8",
   );
-  assert.match(termsSql, /save_sales_partner_seller_commission_terms_draft/);
-  assert.match(termsSql, /publish_sales_partner_seller_commission_terms/);
-  assert.match(termsSql, /get_public_sales_partner_seller_commission_terms/);
+  assert.match(termsSql, /_sp_seller_commission_terms_sanitize_html/);
+  assert.match(termsSql, /_sp_seller_commission_terms_content_hash/);
+  assert.match(termsSql, /p_body_html text/);
+  assert.doesNotMatch(termsSql, /p_body_html_sanitized text,/);
+  assert.doesNotMatch(termsSql, /p_content_hash text,/);
+  assert.match(termsSql, /platform_language_definitions/);
+  assert.match(termsSql, /sp_seller_terms_one_draft_per_locale_uidx/);
+  assert.match(termsSql, /get_seller_sales_partner_commission_terms/);
+  assert.match(termsSql, /reaccept_seller_sales_partner_commission_terms/);
   assert.match(termsSql, /NOT a commission calculation engine/i);
 
   const gateSql = readFileSync(
-    join(
-      root,
-      "docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql",
-    ),
+    join(root, SELLER_COMMISSION_TERMS_CORE_RPCS.recruitmentGateSqlCandidate),
     "utf8",
   );
   assert.match(gateSql, /consent_required/);
   assert.match(gateSql, /terms_missing/);
   assert.match(gateSql, /stale_or_invalid_version/);
+  assert.match(gateSql, /for update/);
   assert.match(gateSql, /publish_sales_partner_recruitment_landing/);
+  assert.match(gateSql, /locale_versions/);
+  assert.doesNotMatch(gateSql, /p_accepted_terms_content_hash/);
+
+  const rollbackSql = readFileSync(
+    join(root, SELLER_COMMISSION_TERMS_CORE_RPCS.rollbackSqlCandidate),
+    "utf8",
+  );
+  assert.match(rollbackSql, /YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1/);
 }
 
 console.log("seller-commission-terms.test.ts: ok");
