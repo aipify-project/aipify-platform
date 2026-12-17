@@ -86,15 +86,15 @@ GITHUB
 (commit SHA filled after push)
 
 GITHUB COMMIT
-9fe84ae988516f155562c0abca3e52336ce677da
+6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce
 
 FILE LINKS
-https://github.com/aipify-project/aipify-platform/blob/9fe84ae988516f155562c0abca3e52336ce677da/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
-https://github.com/aipify-project/aipify-platform/blob/9fe84ae988516f155562c0abca3e52336ce677da/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
-https://github.com/aipify-project/aipify-platform/blob/9fe84ae988516f155562c0abca3e52336ce677da/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/9fe84ae988516f155562c0abca3e52336ce677da/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/9fe84ae988516f155562c0abca3e52336ce677da/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/9fe84ae988516f155562c0abca3e52336ce677da/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/9fe84ae988516f155562c0abca3e52336ce677da/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/6d7a30f4ae8b82de48b8bbe8041ddc048ca0b6ce/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
 
 NOTE: GITHUB COMMIT above is the package tip after stamp amend; SQL SHA256 hashes are content-exact and independent of this tip SHA.
