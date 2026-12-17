@@ -560,7 +560,7 @@
       "intro": "Du är redo för det officiella certifieringstestet för {product}. Svara på {total} frågor. Du måste ha minst {passCorrect} av {total} rätt för att bli godkänd.",
       "start": "Starta provet",
       "starting": "Startar provet",
-      "kompisBlocked": "Kompis-hjälp är pausad under det här testet. Fråga Kompis om hjälp efteråt om du undrar över något.",
+      "kompisBlocked": "Kompis tar en kort paus. För att din certifiering ska vara rättvis och trovärdig är Kompis tillfälligt otillgänglig medan du genomför testet. Kompis är tillbaka när testet är avslutat.",
       "progress": "Fråga {current} av {total}",
       "answered": "{count} av {total} besvarade",
       "previous": "Föregående",

@@ -560,7 +560,7 @@
       "intro": "You are ready for the official certification test for {product}. Answer {total} questions. You must get at least {passCorrect} of {total} correct to pass.",
       "start": "Start test",
       "starting": "Starting test",
-      "kompisBlocked": "Buddy help is paused during this test. Ask Buddy after you finish if you need help continuing.",
+      "kompisBlocked": "Buddy is taking a short pause. To keep your certification fair and trustworthy, Buddy is temporarily unavailable while you take the test. Buddy returns when the test is finished.",
       "progress": "Question {current} of {total}",
       "answered": "{count} of {total} answered",
       "previous": "Previous",

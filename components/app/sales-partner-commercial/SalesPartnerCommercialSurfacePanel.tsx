@@ -33,7 +33,7 @@ export function SalesPartnerCommercialSurfacePanel({
   const hasItems = typeof itemCount === "number" && itemCount > 0;
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={AppLayoutClasses.sectionGap}>
       <header className="space-y-2">
         <p className="text-sm text-[color:var(--aipify-text-muted)]">
           <Link href={SALES_PARTNER_COMMERCIAL_SURFACE_BASE} className="underline">

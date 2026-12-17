@@ -560,7 +560,7 @@
       "intro": "Du er klar for den offisielle sertifiseringstesten for {product}. Svar på {total} spørsmål. Du må ha minst {passCorrect} av {total} riktige for å bestå.",
       "start": "Start testen",
       "starting": "Starter testen",
-      "kompisBlocked": "Kompis-hjelp er satt på pause under denne testen. Spør Kompis om hjelp hvis du lurer på noe etterpå.",
+      "kompisBlocked": "Kompis tar en liten pause. For at sertifiseringen din skal være rettferdig og troverdig, er Kompis midlertidig utilgjengelig mens du gjennomfører testen. Kompis er tilbake når testen er avsluttet.",
       "progress": "Spørsmål {current} av {total}",
       "answered": "{count} av {total} besvart",
       "previous": "Forrige",

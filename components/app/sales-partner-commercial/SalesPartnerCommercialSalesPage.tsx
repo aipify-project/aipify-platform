@@ -24,7 +24,7 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
   const model = buildSalesPartnerSalesPageModel();
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={AppLayoutClasses.sectionGap}>
       <header className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
         <div className="space-y-2">
           <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">

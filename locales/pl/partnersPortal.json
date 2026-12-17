@@ -436,7 +436,7 @@
       "intro": "Jesteś gotowy do oficjalnego testu certyfikacyjnego dla {product}. Odpowiedz na {total} pytań. Aby zdać, musisz mieć co najmniej {passCorrect} z {total} poprawnych odpowiedzi.",
       "start": "Rozpocznij test",
       "starting": "Rozpoczynanie testu",
-      "kompisBlocked": "Pomoc Buddy jest wstrzymana podczas tego testu. Zapytaj Buddy o pomoc po zakończeniu, jeśli czegoś nie jesteś pewien.",
+      "kompisBlocked": "Buddy robi krótką przerwę. Aby Twoja certyfikacja była uczciwa i wiarygodna, Buddy jest tymczasowo niedostępny podczas testu. Buddy wraca po zakończeniu testu.",
       "progress": "Pytanie {current} z {total}",
       "answered": "Odpowiedzi: {count} z {total}",
       "previous": "Wstecz",

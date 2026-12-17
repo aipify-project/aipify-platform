@@ -51,7 +51,7 @@ export default async function SalesPartnerMessagesPage() {
   }
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={AppLayoutClasses.sectionGap}>
       <TenantCommercialMessagesPanel
         labels={panelLabels}
         programId={programId}

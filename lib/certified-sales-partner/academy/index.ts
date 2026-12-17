@@ -20,3 +20,4 @@ export * from "./exam-persistence";
 export * from "./certificate";
 export * from "./exam-result-display";
 export * from "./core-mapping";
+export * from "./exam-kompis-lock-client";

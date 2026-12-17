@@ -15,6 +15,7 @@ import {
 import { getAnswerKeyForQuestions } from "@/lib/certified-sales-partner/academy/server";
 import { resolveCoreAcademyCourseId } from "@/lib/certified-sales-partner/academy/core-course";
 import { toCoreAnswersByPosition } from "@/lib/certified-sales-partner/academy/core-mapping";
+import { clearExamKompisLock } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import { createClient } from "@/lib/supabase/server";
@@ -235,6 +236,9 @@ export async function POST(request: Request) {
       }
     }
 
+    // Formal submission ends the exam attempt — restore Kompis for this candidate.
+    await clearExamKompisLock();
+
     return NextResponse.json({
       course_key: product.config.courseKey,
       product_key: product.productId,
@@ -263,7 +267,8 @@ export async function POST(request: Request) {
       certification_persisted: certificationPersisted,
       certificate,
       ...(certificateEmail ? { certificate_email: certificateEmail } : {}),
-      kompis_help: kompis,
+      kompis_help: { allowed: true, reason: null },
+      exam_kompis_lock: { active: false },
     });
   } catch {
     return NextResponse.json({ error: "exam_submit_failed" }, { status: 500 });
