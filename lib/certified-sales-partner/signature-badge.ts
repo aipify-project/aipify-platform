@@ -92,19 +92,19 @@ export function buildCertifiedSellerBadges(
   const locale = input.locale ?? "en";
   const preferredOrder: CspAcademyProductId[] = ["kompis_web", "kompis_bedrift", "sales_partner"];
   const active = [
-    ...new Set(input.certifiedProductKeys.map((k) => k.trim().toLowerCase()).filter(Boolean)),
+    ...new Set(
+      input.certifiedProductKeys
+        .map((k) => k.trim().toLowerCase())
+        .filter((k): k is CspAcademyProductId => isAcademyProductId(k)),
+    ),
   ];
-  const ordered = [
-    ...preferredOrder.filter((id) => active.includes(id)),
-    ...active.filter((k) => !preferredOrder.includes(k as CspAcademyProductId)),
-  ];
+  // Known Academy tracks only — ignore noise / revoked keys outside the registry.
+  const ordered = preferredOrder.filter((id) => active.includes(id));
 
   const out: CspSignatureBadge[] = [];
   for (const productKey of ordered) {
     const issuer = input.issuerByProductKey?.[productKey];
-    const productLabel = isAcademyProductId(productKey)
-      ? academyProductDisplayName(productKey, locale)
-      : productKey;
+    const productLabel = academyProductDisplayName(productKey, locale);
     out.push(
       buildCertifiedSellerBadge({
         certificationActive: true,

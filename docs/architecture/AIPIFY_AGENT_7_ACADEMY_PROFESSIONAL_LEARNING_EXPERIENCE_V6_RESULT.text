@@ -1,119 +1,137 @@
 AIPIFY — AGENT 7 — ACADEMY PROFESSIONAL LEARNING EXPERIENCE V6 — RESULT
-17 December 2026 | Continuation of V4/V5 (not a parallel engine)
+17 December 2026 | Continuation of V4/V5 (not a parallel engine) | FINAL CLOSURE IN PROGRESS
 
 FEATURE OWNER: CUSTOMER APP (seller Academy learner UX completion)
-CORE / SQL: unchanged from V4 YES pack — NOT APPLIED (awaiting owner YES)
+CORE / SQL: V4/V6 candidate pack NOT APPLIED — awaiting owner YES
 APP RUNTIME / ACCESS SIDEBAR: Agent 2 dependency — report only, not rewritten
 COMMERCIAL CATALOG CONTRACTS: Agent 1 coordination — no rate/payout changes
 
 WO: AIPIFY_AGENT_7_ACADEMY_PROFESSIONAL_LEARNING_EXPERIENCE_V6.text
-Branch: agent7/seller-panel-final-closure-v3
-Baseline merge onto branch: 6cb5d7efbb86f284d2497aabad8e6d51dadb1020 (sync main)
-V6 UI commit: 6dce2f271 (pushed)
-RESULT stamp: 33cf7bbd8
-PR: https://github.com/aipify-project/aipify-platform/pull/1101 (MERGED 2026-12-17T22:16:07Z)
-Merge SHA: d5f37137b7e01ad8694a1d3bc9b1eab8a057d3e1
++ CONTINUE EXISTING ACADEMY V6 ASSIGNMENT — FINAL FUNCTIONAL CLOSURE (owner 17 Dec)
+
+Repo: aipify-project/aipify-platform
+UI PR: https://github.com/aipify-project/aipify-platform/pull/1101 (MERGED)
+UI Merge SHA: d5f37137b7e01ad8694a1d3bc9b1eab8a057d3e1
+CODE_LIVE stamp PR: https://github.com/aipify-project/aipify-platform/pull/1103 (MERGED → 087087764)
 Production aipify-platform: READY ASLHWKkF7hUqXVd4hCqVYDbBPPcp
 Production aipify-platform-iz5z: READY HZyL4f3XUPnSNZHgoTtAHPAk9UCH
-Repo: aipify-project/aipify-platform
 
 ================================================================================
-0. TAKEOVER / PRIOR SCOPE
+0. OUTSTANDING REQUIREMENTS RETRIEVED
 ================================================================================
-Agent 7 takes ownership of Academy completion UI only. Agent 2 retains APP
-runtime/access. Inspected V4/V5 RESULT packs under docs/platform/, current
-TrainingClient / LessonsPanel / ExamPanel / eligible catalog API.
+RETRIEVED
+  - V6 WO (Downloads) + final closure continuation message
+  - V6 RESULT (this file) / V5 RESULT / V4 RESULT
+  - V4 YES pack: docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+  - V6 YES pack (consolidated): docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+  - Candidates (SHA256 verified match V4 pack):
+      20261217180000_csp_academy_active_exam_session_v1(.sql|_rollback.sql)
+      20261217210000_csp_list_eligible_academy_courses_v1(.sql|_rollback.sql)
 
-PRIOR_SCOPE_VERIFIED: partial — V4/V5 RESULT + WO available; December 8–12
-standalone pack still not found under that exact title (same gap as V5).
-
-TAKEOVER_VERIFIED: true for UI ownership of Academy learner surfaces listed below.
-No concurrent Agent 2 Academy UI overwrite performed.
-
-================================================================================
-1. OWNER SCREENSHOT ACCEPTANCE (17 DEC) — CODE DELTA
-================================================================================
-Image 1 — Academy hub preserved:
-  - Hero, three metrics, course cards, tabs Alle kurs / Mine kurs / Mine sertifikater
-  - Catalog fetch from /api/certified-sales-partner/academy/courses with fallback
-
-Image 2 — Start kurs → first lesson:
-  - view state hub | course | quiz; Start opens course player immediately
-  - No second promotional landing inside course view
-
-Image 3 — Lær/Bestå/Selg removed:
-  - LearningPath three-card block removed from certifications panel
-  - learning prop removed from TrainingClient and academy pages
-  - Developer copy replaced (academySupport / learnedStatus) in en/no/sv/da/pl/uk/es
-
-Image 4 — Dedicated practice/exam:
-  - quiz view: full-width max 1100px ExamPanel only (no side-by-side lesson)
-
-Image 5 — No fixed product tabs in player:
-  - In-player Kompis Web/Bedrift/Sales Partner tabs removed
-  - Hub catalog remains data-driven (API + eligible catalog fallback)
-
-Course player layout:
-  - Left chapter rail ~28% desktop (collapsible mobile) with icon + status label
-  - Main lesson area with readable measure
-  - Footer: Forrige + Fullfør og fortsett (continueAndComplete)
-  - End of course: separate Practice quiz + Start certification CTAs
+MISSING / NOT FOUND
+  - Standalone “December 8–12 Academy requirements” pack under that exact title
 
 ================================================================================
-2. FILES
+1. SQL APPLY STATE (read-only probe 2026-12-17)
 ================================================================================
-  components/partners-portal/CertifiedSalesPartnerTrainingClient.tsx
-  components/partners-portal/CertifiedSalesPartnerLessonsPanel.tsx
-  components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx
-  components/partners-portal/academy/InteractiveLearningShell.tsx
-  app/app/sales-partner/academy/page.tsx
-  app/partners/academy/training/page.tsx
-  app/partners/academy/certifications/page.tsx
-  lib/partners-portal/csp-workspace-labels.ts
-  locales/{en,no,sv,da,pl,uk,es}/partnersPortal.json
-  docs/architecture/AIPIFY_AGENT_7_ACADEMY_PROFESSIONAL_LEARNING_EXPERIENCE_V6_RESULT.text
+Staging (auedugihkduoaikfusqe):
+  csp_academy_active_exam_sessions = ABSENT
+  csp_begin/end/get exam session RPCs = ABSENT
+  csp_list_eligible_academy_courses = ABSENT
+  issuer_kind on csp_academy_courses = ABSENT
+  list_seller_authorized_companies = PRESENT
+  Base: csp_academy_courses (6 cols), csp_academy_attempts, answer_key + record_attempt RPCs
 
-Architecture reused (CORE_ENGINE_REUSED intent):
-  - Existing Academy presentation + eligible catalog + ExamPanel + practice/check
-  - No new tables, queues, vaults, or parallel engines
+Production (qbcqoixhrvhnuwphefvw):
+  Same V4 candidate objects = ABSENT
+  list_seller_authorized_companies = ABSENT (company publisher E2E fail-closed until Agent 1)
+  Broader legacy academy RPCs present (studio/partner/app portal) — not substitutes for V4 pack
+
+REMAINING TO APPLY: A then B on Staging; then A then B on Production (separate YES).
+Do NOT re-apply anything already present — nothing from the V4 candidate set is present.
 
 ================================================================================
-3. TESTS / BUILD
+2. CONSOLIDATED YES PACK (owner action required)
 ================================================================================
-  tsc --noEmit: PASS (this delta)
-  E2E / browser screenshots: NOT RUN (VISUAL_QA_BLOCKED — no owner session)
-  Publisher A/B E2E: NOT RUN
-  Exam Core lock proof: not re-proven in V6 (V4/V5 state: APP cookie LIVE; Core YES pending)
-  SQL apply: NOT DONE (no YES token in this WO)
+Path: docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+Owner copy: Downloads/AIPIFY_AGENT_7_ACADEMY_V6_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+
+Staging token:
+  YES_STAGING_ACADEMY_V6_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+Production token:
+  YES_PRODUCTION_ACADEMY_V6_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+(V4 tokens remain valid aliases for the same artifacts.)
+
+SHA256 (re-verified local = pack):
+  e04069fd7961d8d6ab2d1070ce7660ca42e5e1f2f8eb6ff560e2a11eea6b7998  exam_session forward
+  f22257f5d8a873522380463dc6d9d4593dfbb58e5b98c4252a521ee0a92fcfdf  exam_session rollback
+  6a713de013fe928dcaebf3cf7aecfe90382484fd546fe92b36455a5d16b5ee58  eligible_catalog forward
+  691aecbecb034eeb3b1cd823cbfcb893eeeb37255dcc51e9dced459c3b4855a6  eligible_catalog rollback
+
+================================================================================
+3. INDEPENDENT WORK COMPLETED WHILE SQL BLOCKED
+================================================================================
+UI (already LIVE): hub / direct lesson / chapter rail / dedicated practice+exam /
+  Lær/Bestå/Selg removed / no in-player product tabs / Fullfør og fortsett
+
+Code fix (this closure round):
+  - buildCertifiedSellerBadges ignores unknown/noise product keys (revoked_noise)
+    so multi-cert signature badges stay at the three Academy tracks only
+
+Unit / contract tests (node --import tsx --test):
+  exam-kompis-lock + contract: PASS
+  eligible-academy-catalog: PASS
+  certificate-issuer: PASS
+  practice-feedback: PASS
+  product-presentation: PASS
+  three-certifications.contract: PASS (after badge fix)
+  signature-badge: PASS
+  Aggregate focused suite: 28+13 pass (badge regression fixed)
+
+Exam Kompis lock status:
+  APP cookie + companion enqueue 423 = LIVE in code
+  Core session RPC wiring = NOT LIVE (candidate unapplied; server still cookie-only)
+  → EXAM_CORE_LOCK_VERIFIED remains false (fail-closed for multi-device claim)
+
+Publisher E2E:
+  Platform → Aipify seller: BLOCKED (list RPC + issuer columns absent; Studio write path Agent 1)
+  APP Sales Partner → company seller: BLOCKED (same + Production missing
+    list_seller_authorized_companies)
+
+Catalog API: GET /api/.../academy/courses still falls back to three Aipify tracks
+  (using_fallback=true) until Core RPC exists.
 
 ================================================================================
 4. FLAGS (true only with evidence)
 ================================================================================
-PRIOR_SCOPE_VERIFIED          = false (partial retrieval; Dec 8–12 pack missing)
-TAKEOVER_VERIFIED             = true  (UI ownership handoff recorded; Agent 2 access untouched)
-CORE_ENGINE_REUSED            = true  (no parallel Academy engine introduced)
+PRIOR_SCOPE_VERIFIED          = false (partial; Dec 8–12 pack missing)
+TAKEOVER_VERIFIED             = true
+CORE_ENGINE_REUSED            = true
 PLATFORM_PUBLISHER_E2E        = false
 APP_PUBLISHER_E2E             = false
-DYNAMIC_CATALOG_VERIFIED      = false (code path present; Production smoke not run)
-DIRECT_COURSE_PLAYER_VERIFIED = false (code shipped; owner visual not done)
+DYNAMIC_CATALOG_VERIFIED      = false
+DIRECT_COURSE_PLAYER_VERIFIED = false (code LIVE; owner visual not done)
 PRACTICE_VERIFIED             = false
-EXAM_CORE_LOCK_VERIFIED       = false
+EXAM_CORE_LOCK_VERIFIED       = false (cookie only; Core session absent)
 CERTIFICATE_ISSUER_VERIFIED   = false
 SELLER_UNLOCK_VERIFIED        = false
-HISTORICAL_DATA_PRESERVED     = true  (no migration; IDs/progress storage keys unchanged)
-GLC_VERIFIED                  = false (keys added to existing partnersPortal locales only)
-CODE_LIVE                     = true  (merge d5f37137b; both Production READY above)
+HISTORICAL_DATA_PRESERVED     = true
+GLC_VERIFIED                  = false
+CODE_LIVE                     = true
 PRODUCTION_E2E_VERIFIED       = false
 OWNER_QA_PASSED               = false
 OVERALL_COMPLETE              = false
 
 ================================================================================
-5. REMAINING BLOCKERS / NEXT ACTION
+5. EXACT NEXT ACTION
 ================================================================================
-1. Owner visual/functional review on Production (hub → lesson → practice → exam).
-2. Separate owner YES still required for V4 protected SQL (Staging then Production).
-3. Agent 2: sidebar plan/status incorrectness — out of Academy UI scope.
-4. Publisher A/B E2E + exam Core lock cross-tab proof before OVERALL_COMPLETE.
+1. Owner replies with YES_STAGING_ACADEMY_V6_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+   (scope = this pack) → Agent 7 applies A then B on Staging → smoke gates.
+2. Owner YES_PRODUCTION_… after Staging gates → apply Production.
+3. Agent 1: ensure Production list_seller_authorized_companies + Studio/APP publish
+   write to csp_academy_courses.
+4. Agent 2: wire companion worker to csp_get_academy_exam_session_for_auth.
+5. Agent 7: run publisher A/B E2E + Core lock cross-tab proof → update flags.
+6. Owner visual QA → only then OVERALL_COMPLETE=true.
 
-Exact next action: owner QA on Production merge SHA d5f37137b.
 END
