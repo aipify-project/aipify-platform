@@ -21,6 +21,7 @@ import {
   type ProductBillingInterval,
   type ProductVariantDefinition,
 } from "@/lib/product-catalog/variants";
+import { mapPool } from "@/lib/util/map-pool";
 
 export type PartnerCommissionStatus =
   | "fixed"
@@ -252,8 +253,12 @@ export async function loadPartnerSaleVariantCommissions(
   const slots: PartnerVariantCommissionSlot[] = [];
   const failedKeys: string[] = [];
   const unique = [...new Set(productKeys.map((k) => k.trim()).filter(Boolean))];
-  for (const productKey of unique) {
-    const loaded = await loadPartnerProductVariantsBundle(supabase, productKey);
+  // Bounded concurrency — preserve fail-closed per key without serial N+1.
+  const loadedRows = await mapPool(unique, 4, async (productKey) => ({
+    productKey,
+    loaded: await loadPartnerProductVariantsBundle(supabase, productKey),
+  }));
+  for (const { productKey, loaded } of loadedRows) {
     if (!loaded.ok) {
       failedKeys.push(productKey);
       continue;

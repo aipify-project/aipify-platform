@@ -7,12 +7,13 @@ import {
   workspaceLicenseStatusTone,
   type WorkspaceDashboardBundle,
 } from "@/lib/app-workspace-dashboard";
-import { loadAppMenuCapabilityBundle } from "@/lib/core/app-menu-capability";
+import { loadAppMenuCapabilityBundle } from "@/lib/core/app-menu-capability/load-bundle";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
-import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
+import { getRequestAuthenticatedUser } from "@/lib/tenant/request-auth-user";
 import { buildWebsiteKompisConnectionAttention } from "@/lib/app/foundation-home-attention";
 import { loadWebsiteKompisConnectionSummary } from "@/lib/website-kompis-connection/load-summary";
 import { loadWebsiteKompisEntitlementForAppTenant } from "@/lib/marketing/website-kompis-licensed-availability-server";
@@ -76,21 +77,18 @@ export default async function AppWorkspaceDashboardPage() {
 
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const user = await getRequestAuthenticatedUser();
     if (!user) {
       bundle = emptyForbiddenBundle();
     } else {
-      const [{ data: orgRaw, error: orgError }, capabilityBundle] = await Promise.all([
-        supabase.rpc("get_app_organization_context"),
+      const [{ context, errorMessage }, capabilityBundle] = await Promise.all([
+        getRequestAppOrganizationContext(),
         loadAppMenuCapabilityBundle(supabase),
       ]);
 
-      if (orgError) {
+      if (errorMessage && context.state === "database_execution_error") {
         criticalFailure = true;
       } else {
-        const context = parseAppOrganizationContext(orgRaw);
         let organizationName: string | null = null;
         let planLabel: string | null = null;
         let licenseStatusLabel: string | null = null;

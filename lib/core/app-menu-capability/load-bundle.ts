@@ -3,8 +3,10 @@ import { APP_PORTAL_NAV_GROUPS } from "@/lib/app-portal/nav-config";
 import { APP_NAV_PERMISSION_KEYS } from "@/lib/app-portal/nav-route-access";
 import { resolvePortalFeatureEnabled } from "@/lib/app-portal/feature-entitlements";
 import { parseAppPortalFeatureAccess } from "@/lib/app-portal/parse";
-import { getOrganizationBusinessPackActivationGates } from "@/lib/business-pack-activation-gate";
+import { getRequestOrganizationBusinessPackActivationGates } from "@/lib/business-pack-activation-gate/request-gates";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
+import { getRequestAuthenticatedUser } from "@/lib/tenant/request-auth-user";
+import { getRequestTenantModuleEnabled } from "@/lib/core/access-control-plane/request-module-enabled";
 import {
   applyTenantModuleLookup,
   KOMPIS_BEDRIFT_MODULE_KEY,
@@ -67,9 +69,7 @@ async function loadPermissionAccess(supabase: SupabaseClient): Promise<Map<strin
 export async function loadAppMenuCapabilityBundle(
   supabase: SupabaseClient
 ): Promise<AppMenuCapabilityBundle> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getRequestAuthenticatedUser();
   if (!user) {
     return buildFailClosedAppMenuCapabilityBundle({
       organizationId: null,
@@ -86,7 +86,7 @@ export async function loadAppMenuCapabilityBundle(
     const [featureEnabled, permissionGranted, activationGates] = await Promise.all([
       loadFeatureAccess(supabase, planKey),
       loadPermissionAccess(supabase),
-      getOrganizationBusinessPackActivationGates(supabase).catch(() => ({
+      getRequestOrganizationBusinessPackActivationGates().catch(() => ({
         found: false as const,
         items: [] as const,
       })),
@@ -125,14 +125,8 @@ export async function loadAppMenuCapabilityBundle(
     try {
       const moduleLookups = tenantId
         ? Promise.all([
-            supabase.rpc("is_tenant_module_enabled", {
-              p_tenant_id: tenantId,
-              p_module_key: WEBSITE_KOMPIS_MODULE_KEY,
-            }),
-            supabase.rpc("is_tenant_module_enabled", {
-              p_tenant_id: tenantId,
-              p_module_key: KOMPIS_BEDRIFT_MODULE_KEY,
-            }),
+            getRequestTenantModuleEnabled(tenantId, WEBSITE_KOMPIS_MODULE_KEY),
+            getRequestTenantModuleEnabled(tenantId, KOMPIS_BEDRIFT_MODULE_KEY),
           ])
         : Promise.resolve(null);
       const [modules, partnerNav] = await Promise.all([

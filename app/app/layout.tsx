@@ -2,10 +2,8 @@ import CustomerPortalGuard from "@/components/app/CustomerPortalGuard";
 import { AppTenantBootstrapSurface } from "@/components/app/bootstrap/AppTenantBootstrapSurface";
 import TwoFactorSessionGate from "@/components/auth/TwoFactorSessionGate";
 import { DynamicNavigationSuspendedBanner, BusinessPackActivationInProgressBanner, NavigationUseTracker } from "@/components/app/dynamic-navigation";
-import {
-  buildBusinessPackActivationGateLabels,
-  getOrganizationBusinessPackActivationGates,
-} from "@/lib/business-pack-activation-gate";
+import { buildBusinessPackActivationGateLabels } from "@/lib/business-pack-activation-gate";
+import { getRequestOrganizationBusinessPackActivationGates } from "@/lib/business-pack-activation-gate/request-gates";
 import { parseAppPortalFeatureAccess } from "@/lib/app-portal/parse";
 import { presentAppNavFromCapabilities } from "@/lib/app-portal/canonical-nav";
 import type { AppNavGroupConfig } from "@/lib/app/build-nav";
@@ -20,12 +18,14 @@ import {
 } from "@/lib/app/layout-shell-labels";
 import { buildAppNavSearchIndex, type AppNavSearchEntry } from "@/lib/app/nav-search";
 import { customerNavSourcesFromSearchIndex } from "@/lib/command-bar";
-import {
-  buildFailClosedAppMenuCapabilityBundle,
-  loadAppMenuCapabilityBundle,
-} from "@/lib/core/app-menu-capability";
+import { buildFailClosedAppMenuCapabilityBundle } from "@/lib/core/app-menu-capability";
+import { loadAppMenuCapabilityBundle } from "@/lib/core/app-menu-capability/load-bundle";
 import { getDynamicAppNavigation, parseDynamicAppNavigation } from "@/lib/dynamic-navigation";
-import { getAppLayoutDictionary, getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
+import {
+  getAppLayoutDictionary,
+  getCustomerAppSplitsOnly,
+  getDictionary,
+} from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { getPlatformAccessProfile } from "@/lib/portals/separation";
@@ -64,15 +64,15 @@ export default async function AppLayout({
   children: React.ReactNode;
 }) {
   const locale = await getLocale();
-  // Parallelize independent dictionary loads — sequential awaits were a layout waterfall.
-  const [layoutDict, customerAppDict, pwaDict, platformDict, consentDict] = await Promise.all([
+  // Parallel dictionary loads — splits-only avoids a second common.json parse (#1014 kept).
+  const [layoutDict, customerAppSplits, pwaDict, platformDict, consentDict] = await Promise.all([
     getAppLayoutDictionary(locale),
-    getCustomerAppDictionaryForSplits(locale, ["portalStructure", "companion"]),
+    getCustomerAppSplitsOnly(locale, ["portalStructure", "companion"]),
     getDictionary(locale, ["pwa"]),
     getDictionary(locale, ["platform"]),
     getDictionary(locale, ["analyticsConsent"]),
   ]);
-  const dict = { ...layoutDict, customerApp: customerAppDict.customerApp };
+  const dict = { ...layoutDict, customerApp: customerAppSplits.customerApp };
   const t = createTranslator(dict);
   const pwaT = createTranslator(pwaDict);
   const pwaLabels = buildPwaInstallLabels(pwaT);
@@ -157,7 +157,8 @@ export default async function AppLayout({
       await Promise.allSettled([
         loadAppMenuCapabilityBundle(supabase),
         loadRequestAccessControlPlaneSnapshot(),
-        getOrganizationBusinessPackActivationGates(supabase),
+        // Request-scoped: shares flight with capability bundle.
+        getRequestOrganizationBusinessPackActivationGates(),
         supabase.rpc("get_app_portal_feature_access", { p_feature: "business_packs" }),
         getDynamicAppNavigation(supabase),
       ]);
