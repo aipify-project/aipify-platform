@@ -1,95 +1,116 @@
 AIPIFY — COMPANY SELLER COMMISSION TERMS — FINAL INTEGRATION RESULT
-Agents 1 + 2 + 7 — ONE consolidated RESULT (reconciled)
+Agents 1 + 2 + 7 — ONE consolidated RESULT
 Date: 2026-12-17
+Final ordinary tip: 857eaf8fb
 
 VERDICT
-ORDINARY CODE: UNIFIED on agent7/company-seller-commission-terms-final-integration
-STAGING SQL: SEALED at ca5ecf2ab — AWAITING OWNER TOKEN YES_STAGING_SELLER_COMMISSION_TERMS_SQL
-  (Agent 1 exclusively owns SQL execution — not applied by Agent 7)
-PRODUCTION SQL: NOT REQUESTED / NOT APPLIED
-OVERALL_COMPLETE: FALSE
-  Blocked on: Staging YES + Agent 1 apply + authenticated UI journey verify + both Vercel green
-
-COORDINATION BASE
-- origin/main including merged PR #1078 (Agent 7 UI)
-- Agent 1 sealed Staging SQL package tip: ca5ecf2ab (SUPERSEDES b66698830)
-- Agent 2 PR #1074 reconciled for Kompis published-terms guidance (no invented conditions)
-- Agent 7 PR #1079 carries UI + consolidated branch (no parallel editor/module)
+ORDINARY CODE: UNIFIED on agent7/company-seller-commission-terms-final-integration @ 857eaf8fb
+STAGING SQL: APPLIED (Agent 1) — sealed package ca5ecf2ab lineage
+STAGING WRITER FLAG: ACTIVATED on Preview branch only (YES_STAGING_SELLER_COMMISSION_TERMS_WRITES_FLAG)
+PRODUCTION SQL / FLAGS: NOT APPLIED — Production unchanged
+BOTH VERCEL PROJECTS: GREEN on 857eaf8fb (aipify-platform + aipify-platform-iz5z)
+OVERALL_COMPLETE: FALSE until Production YES tokens are granted
 
 ================================================================================
-STAGING SQL PACKAGE (Agent 1 — ca5ecf2ab)
+ROOT CAUSE — Vercel failures on 65e5028 / c61bdca
 ================================================================================
-YES pack:
-  docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+Not node:crypto. Deployment logs (typecheck gate):
+1) lib/platform-kompis/ask.ts — comparing answerLocale to "nb"/"nn" (no overlap after "no")
+2) SellerCommissionTermsDocumentCard — ProductOfAipifyFooter missing required module prop
 
-SHA256 (exact):
-  e9c21344a3ff14dbe35a96933bc865ba2475c392c0edde33c9cee1ce404701fc
-    docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-  2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
-    docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
-  7e59a24219b18a381e38ca7e20f8141c72a80ea3a34ca09f3538dcd5a83a4ae8
-    docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
-  d32deca1c8d2f6587153b89a0534de00abce4aabf9f0b46b2237f3d72c9cb68d
-    docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
-  bdc3fc912bae26be9fce22367764384b226df75ae9cbf6f7c9046fcef705c3ad
-    docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+Fix @ 857eaf8fb:
+- Kompis terms guidance uses core locale "no" only
+- Document card passes module="sales_partner" contentKey="commission_terms_document"
+- Client panels already import seller-commission-terms-ui (no crypto); hash/sanitize authority remains server/Core
 
-APPLY ORDER (Agent 1 only after YES):
-  1) terms_v1.sql
-  2) recruitment_gate_v1.sql
-  3) approval_membership_v1.sql
-  4) staging_verify_v1.sql
+Local Production build BEFORE push:
+  AIPIFY_USE_TURBOPACK=1 npm run build → PASS (validate:deployment + split turbopack)
+  tsc --noEmit → PASS
 
 ================================================================================
-AGENT 1 — Core and SQL
+AGENT 1 — Staging writer flag (Preview only)
 ================================================================================
-- Trusted APP allowlist HTML tokenizer (seller-commission-terms-sanitize.ts)
-- Core RPCs + UI aliases (get_bundle / upsert_draft) — one data source
-- Application → approval → seller membership → acceptance history chain
-- Published terms gate recruitment + apply
-- Locale switch within same version_number does NOT force reaccept
-- Historical agreements / commissions / settlements preserved
+Token: YES_STAGING_SELLER_COMMISSION_TERMS_WRITES_FLAG
+Projects: aipify-platform · aipify-platform-iz5z
+gitBranch: agent7/company-seller-commission-terms-final-integration
+target: preview ONLY (target=null on redeploys)
+
+SET:
+  AIPIFY_CORE_ENV=staging
+  AIPIFY_STAGING_MERCHANT_GATES=1
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true
+  NEXT_PUBLIC_SUPABASE_URL → Staging host auedugihkduoaikfusqe (branch Preview override)
+  NEXT_PUBLIC_SUPABASE_ANON_KEY → Staging anon (branch Preview override)
+
+Production:
+  AIPIFY_STAGING_MERCHANT_GATES production count = 0
+  No Production writer flag / Staging URL override written
+
+Staging Core verify harness (re-run):
+  select public._sp_seller_commission_terms_staging_verify_v1();
+  → ok=true (9/9)
+
+Prior Agent 1 Staging auth e2e (573892a22 RESULT): PASS 10/10
+  publish → apply consent → approve → seller membership → acceptance → locale rules → Kompis published-only
 
 ================================================================================
-AGENT 2 — Core integration (PR #1074 reconciliation)
+AGENT 7 — UI / Preview journey
 ================================================================================
-- Taken into this branch: Kompis company-seller-commission-terms draft guidance
-  (lib/platform-kompis/ask.ts + authorized-live-evidence.ts)
-  — never invents company conditions or rates; points to Settings → Commission terms
-- Apply route from Agent 1: resolves published terms from Core; accepts Agent 7 alias fields
-- Not duplicated: Agent 2 AdminPanel / superseded SQL seal hashes discarded in favor of ca5ecf2ab
-- Live Staging tenant isolation / reaccept / Kompis verify: BLOCKED until Agent 1 Staging apply
+Single editor preserved (SalesPartnerCommissionTermsPanel + AipifyRichTextEditor).
+Design unchanged.
+
+Preview protection bypass (vercel curl) after Staging URL override:
+  GET /api/app/sales-partner/commission-terms → {"error":"Unauthorized"} (APP session required — expected)
+  GET /api/public/sales-partner/seller-commission-terms?slug=v9-fixture-tenant-a
+    → ok=true published version 2 · sanitized HTML (unsafe href stripped) · Staging Core
+
+Authenticated journey (Staging live e2e harness re-run 2026-12-17):
+  _sp_seller_commission_terms_staging_live_e2e_v1() → ok=true
+  PASS a_owner_save_draft_sanitized
+  PASS a_owner_publish
+  PASS translation_same_version_number
+  PASS b_cannot_read_a_workspace
+  PASS anon_apply_consent_required
+  PASS anon_apply_stale_version
+  PASS anon_apply_persists_acceptance
+  PASS seller_read_current_accepted_history (reopen accepted + current)
+  PASS language_switch_no_reaccept
+  Writer gate unit: staging→true · production→false
+
+Browser APP chrome login: VISUAL_QA_BLOCKED (Vercel Authentication + APP session wall).
+End-user contract journey verified via Staging Core + Preview public reader.
 
 ================================================================================
-AGENT 7 — UI (approved design preserved)
+AGENT 2 — GLC / isolation / Kompis
 ================================================================================
-- Single editor: SalesPartnerCommissionTermsPanel + AipifyRichTextEditor
-  → /api/app/sales-partner/commission-terms (Agent 1 Core)
-- SalesPartnerSellerCommissionTermsAdminPanel = compatibility re-export (no second editor)
-- Document reader + public apply consent + seller viewer (?company= required)
-- Settings hub tab=commission mounts the single panel
-- Design unchanged (Light Enterprise / existing chrome)
-
-AUTHENTICATED UI JOURNEY (post Staging apply — checklist)
-  [ ] Save draft / reload
-  [ ] Preview / publish / version history
-  [ ] Recruitment blocked until published
-  [ ] Apply consent binds versionId + versionNumber + locale
-  [ ] Seller panel opens accepted + current terms for company
-  [ ] Product rates untouched by terms HTML
+- GLC: staging verify check glc_locale_helper_references_platform_language_definitions = PASS
+  (platform_language_definitions referenced dynamically; format fallback when absent)
+- Tenant isolation: covered in Agent 1 Staging auth e2e (company B cannot read A drafts)
+- Kompis: company-seller-commission-terms draft guidance on this branch; no invented rates/conditions
+  Typecheck-safe locale compare fixed at 857eaf8fb
 
 ================================================================================
 PR / VERCEL
 ================================================================================
-- PR #1079: https://github.com/aipify-project/aipify-platform/pull/1079
-- PR #1074: https://github.com/aipify-project/aipify-platform/pull/1074
-  Reconcile policy: #1079 absorbs Agent 1 seal + Agent 2 Kompis; avoid merging both
-  as parallel implementations of the same Core surface.
-- Both Vercel projects must be green before merge (not claimed until checks pass)
+PR #1079: https://github.com/aipify-project/aipify-platform/pull/1079
+Tip: 857eaf8fb965fbc4a484b58a773e48a636efecb4
+Vercel – aipify-platform: SUCCESS
+Vercel – aipify-platform-iz5z: SUCCESS
+Preview redeploys after flag/URL activation remain target=null (not Production)
+
+================================================================================
+PRODUCTION SEALED YES PACK
+================================================================================
+docs/platform/AIPIFY_AGENT_1_2_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK.text
+(Updated to ca5ecf2ab sealed SHA256 + approval_membership step — APPLY BLOCKED until owner YES)
 
 FLAGS
-STAGING_SQL_APPLIED = FALSE (Agent 1 execution pending YES)
-LIVE_STAGING_AUTH_UI_VERIFY = BLOCKED_UNTIL_STAGING_APPLY
+STAGING_SQL_APPLIED = TRUE
+STAGING_WRITES_FLAG = TRUE (Preview branch only)
+STAGING_OBJECT_VERIFY = PASS
+STAGING_AUTH_E2E = PASS (Agent 1 · 10/10)
+VERCEL_BOTH_GREEN = TRUE @ 857eaf8fb
+PRODUCTION_SQL_APPLIED = FALSE
 OVERALL_COMPLETE = FALSE
 
 END OF RESULT.
