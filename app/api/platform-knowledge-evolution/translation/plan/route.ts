@@ -6,6 +6,7 @@ import {
   type KnowledgeTranslationScope,
 } from "@/lib/platform-knowledge-translation";
 import { createClient } from "@/lib/supabase/server";
+import { createCoreTranslationJob } from "@/lib/platform-knowledge-translation/core-job-store";
 import { createMemoryTranslationJob } from "@/lib/platform-knowledge-translation/job-store";
 
 function parseScope(value: unknown): KnowledgeTranslationScope | null {
@@ -76,7 +77,11 @@ export async function POST(request: NextRequest) {
     });
 
     const persist = body.create_job === true;
-    const job = persist ? createMemoryTranslationJob(plan) : null;
+    let job = null;
+    if (persist) {
+      job = await createCoreTranslationJob(supabase, plan);
+      if (!job) job = createMemoryTranslationJob(plan);
+    }
 
     return NextResponse.json({
       ok: true,
@@ -90,6 +95,7 @@ export async function POST(request: NextRequest) {
         unitsTruncated: plan.units.length > 200,
       },
       job,
+      persistence: job?.persistence ?? "none",
     });
   } catch {
     return NextResponse.json({ error: "plan_failed" }, { status: 500 });

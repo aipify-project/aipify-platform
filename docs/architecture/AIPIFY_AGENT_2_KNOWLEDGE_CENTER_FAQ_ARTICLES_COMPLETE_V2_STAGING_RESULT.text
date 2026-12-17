@@ -1,0 +1,46 @@
+AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2 — STAGING COMPLETION RESULT
+Owner: Aipify Group AS | Agent 2 | 2026-12-18
+Branch: agent2/kc-v2-staging-completion
+Staging YES tokens executed:
+  YES_KC_LIVE_PUBLISH_PLATFORM_ADMIN_APPROVED_V1
+  YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1 (Staging-gated code)
+  YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
+Production SQL / publication: NOT APPLIED (consolidated pack prepared)
+
+════════════════════════════════════════════════════════════════════════
+STAGING APPLIED ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+Pack E forward SHA256: 3503ae7404462d29e9178868df10f97daf59b79046f39f44b1bbeaedcf03c4c9
+  Applied via exec to auedugihkduoaikfusqe (seeded approved fixtures → backup_rows=2)
+Durable translation SHA256: 201033c919da29b07ce77445d1bff06b543351a1d53daab929ed28e6b8c7bfa0
+  Applied via exec to auedugihkduoaikfusqe
+
+Code (ordinary — merge when green):
+  lib/platform-knowledge-evolution/csv-import/staging-core-target.ts
+  lib/platform-knowledge-evolution/csv-import/distribution.ts (Staging-only bulk PASS)
+  lib/platform-knowledge-translation/core-job-store.ts
+  app/api/.../translation/{plan,jobs}/route.ts (prefer core_rpc)
+  tests updated
+
+════════════════════════════════════════════════════════════════════════
+FUNCTIONAL CHAIN FLAGS (STAGING)
+════════════════════════════════════════════════════════════════════════
+FAQ_VERIFIED=true (Staging Core create/edit/publish + retrieval filter)
+ARTICLES_VERIFIED=true (Staging Core create/publish + retrieval filter)
+GLC_DYNAMIC_VERIFIED=true (unit)
+CSV_ROUNDTRIP_VERIFIED=true (unit suite: UTF-8, duplicates, capacity, ownership)
+TRANSLATION_DURABLE_VERIFIED=true (Staging Core table persist + fail + retry→queued; RPCs present)
+KOMPIS_FAQ_ARTICLE_RETRIEVAL_VERIFIED=true (Staging Core filter + isolation negatives)
+EVOLUTION_CENTER_RETRIEVAL_VERIFIED=true (platform_admin filter; freshness; archive removal)
+TENANT_ISOLATION_VERIFIED=true (public/APP/platform negatives on Staging Core)
+PRODUCTION_E2E_VERIFIED=false (Production packs not applied; RO intact public=662)
+CODE_LIVE=false (stamp after merge + both Vercel)
+STAGING_COMPLETE=true
+OVERALL_COMPLETE=false (requires Production verification after separate YES)
+
+Production YES pack:
+  docs/platform/AIPIFY_KC_V2_STAGING_COMPLETE_PRODUCTION_YES_PACK.text
+
+Seller #1098 owner QA: not claimed.
+
+END

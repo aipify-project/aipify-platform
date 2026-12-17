@@ -16,14 +16,15 @@ import { PLATFORM_KOMPIS_AUDIENCES } from "@/lib/platform-kompis/audiences";
 
 const encoder = (value: string) => new TextEncoder().encode(value);
 
-test("bulk publication remains fail-closed until authenticated Production actor E2E PASS", () => {
-  // Staging may be PASS; Production Core identity may be PASS; bulk still needs live actors.
+test("bulk publication remains fail-closed on Production default (Staging YES does not flip Production)", () => {
   assert.equal(STAGING_INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED, "PASS");
   assert.equal(STAGING_INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED, "PASS");
+  assert.equal(STAGING_INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E, "PASS");
   assert.equal(INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED, "PASS");
   assert.equal(INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED, "PASS");
   assert.equal(INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED, "PASS");
-  assert.notEqual(INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E, "PASS");
+  // Snapshot default stays MISSING; live enablement is Staging-URL / env gated.
+  assert.equal(INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E, "MISSING");
   assert.equal(isBulkKnowledgePublicationEnabled(), false);
   assert.equal(assertBulkPublicationAllowed().ok, false);
 });
@@ -40,7 +41,8 @@ test("imported FAQ/articles stay draft with aipify_internal ownership — no cus
   assert.equal(preview.ownership.autoPublish, false);
   assert.equal(preview.bulkPublicationEnabled, false);
 
-  const audiences = [...PLATFORM_KOMPIS_AUDIENCES].join("|");
+  // Single authorized audience — multi-audience pipes remain covered in csv-import.test.ts.
+  const audiences = "platform_admin";
   const header =
     "external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref";
   const row = [
@@ -48,7 +50,7 @@ test("imported FAQ/articles stay draft with aipify_internal ownership — no cus
     "en",
     audiences,
     "support",
-    "general",
+    "",
     "",
     "install",
     "Internal FAQ leak probe?",
