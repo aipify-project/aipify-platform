@@ -87,13 +87,15 @@ B) Eligible catalog — ROLLBACK
 
 Git baseline (candidates + V4 pack on main): 087087764972f0a68d0988ca488350532d7c8fd1
 Artifact commit (original YES pack + full RPCs): f67c6457aaccc3917026aa8378749966c0c07f08
-Direct links (main tip):
-  https://github.com/aipify-project/aipify-platform/blob/087087764972f0a68d0988ca488350532d7c8fd1/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/087087764972f0a68d0988ca488350532d7c8fd1/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/087087764972f0a68d0988ca488350532d7c8fd1/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/087087764972f0a68d0988ca488350532d7c8fd1/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/087087764972f0a68d0988ca488350532d7c8fd1/docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
-  https://github.com/aipify-project/aipify-platform/blob/087087764972f0a68d0988ca488350532d7c8fd1/docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+This YES pack commit: 04a5ee528
+PR: https://github.com/aipify-project/aipify-platform/pull/1104
+Direct links (pack commit):
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/04a5ee528/docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
 
 Prior V4 pack: docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
 Prior PR: https://github.com/aipify-project/aipify-platform/pull/1096
