@@ -61,6 +61,8 @@ export type ProductAdminActionContext = {
   salePublished: boolean;
   /** True when product is only a safe unused draft eligible for hard delete. */
   deleteEligible?: boolean;
+  /** When true and Core lifecycle allows, archive is enabled. */
+  canArchive?: boolean;
   /** When false, move actions stay disabled with reason. */
   canReorder?: boolean;
   /** When false, pause/activate stay disabled. */
@@ -142,7 +144,10 @@ export function buildProductAdminActionItems(
     {
       id: "archive",
       label: labels.archive,
-      availability: { kind: "disabled", reason: labels.destructiveUnavailable },
+      availability:
+        ctx.canArchive === true
+          ? { kind: "enabled" }
+          : { kind: "disabled", reason: labels.destructiveUnavailable },
     },
     {
       id: "delete",
@@ -175,4 +180,9 @@ export function merchantProductAdminHrefs(productKey: string): ProductAdminActio
     stats: `/app/sales-partner/sales?tab=sales&product=${key}`,
     preview: `/app/explore?product=${key}&view=seller`,
   };
+}
+
+/** Platform Shopify-inspired editor + import surfaces share Platform hrefs. */
+export function importProductAdminHrefs(productKey: string): ProductAdminActionContext["hrefs"] {
+  return platformProductAdminHrefs(productKey);
 }

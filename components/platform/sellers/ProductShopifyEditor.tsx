@@ -19,6 +19,12 @@ import {
   ProductPublicationReadinessPanel,
   type ProductPublicationReadinessLabels,
 } from "@/components/platform/sellers/ProductPublicationReadinessPanel";
+import { ProductAdminActionsMenu } from "@/components/shared/product-admin/ProductAdminActionsMenu";
+import {
+  buildProductAdminActionItems,
+  importProductAdminHrefs,
+  type ProductAdminActionLabels,
+} from "@/lib/product-catalog/product-admin-actions";
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog";
 import {
   PRODUCT_CONTENT_LOCALES,
@@ -120,6 +126,8 @@ export type ProductShopifyEditorLabels = SellersActionLabels & {
   mediaRegistered?: string;
   mediaHero?: string;
   mediaLogo?: string;
+  /** Shared product ellipsis menu (Platform + import/Shopify editor). */
+  productAdminActions: ProductAdminActionLabels;
 };
 
 /** GLC SoT — advances with CUSTOMER_ACTIVE_LOCALE_ORDER / PRODUCT_CONTENT_LOCALES. */
@@ -683,6 +691,39 @@ export function ProductShopifyEditor({
         >
           {labels.previewSecondary}
         </a>
+        {mode === "edit" && productKey.trim() ? (
+          <ProductAdminActionsMenu
+            labels={labels.productAdminActions}
+            items={buildProductAdminActionItems(labels.productAdminActions, {
+              productKey: productKey.trim().toLowerCase(),
+              salePublished: Boolean(publishSale),
+              canReorder: false,
+              canToggleSaleChannel: channelSchemaAvailable,
+              canArchive: false,
+              hrefs: importProductAdminHrefs(productKey.trim().toLowerCase()),
+            })}
+            onAction={async (action) => {
+              if (action !== "pause" && action !== "activate") return;
+              try {
+                const res = await fetch("/api/platform/sellers/products/channels", {
+                  method: "POST",
+                  credentials: "same-origin",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    product_key: productKey.trim().toLowerCase(),
+                    publish_sale: action === "activate",
+                  }),
+                });
+                if (res.ok) {
+                  setPublishSale(action === "activate");
+                  markDirty();
+                }
+              } catch {
+                // Fail closed — leave channel state unchanged.
+              }
+            }}
+          />
+        ) : null}
         <button
           type="submit"
           disabled={pending}

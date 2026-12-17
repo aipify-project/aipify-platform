@@ -1390,7 +1390,9 @@
       "imagePlaceholder": "Bilde",
       "advancedMapping": "Avansert — butikkmapping",
       "advancedMappingHint": "Tekniske butikk-ID-er ligger her. Mapping kreves fortsatt for verifisert attribusjon.",
-      "colActions": "Handlinger"
+      "colActions": "Handlinger",
+      "percentBlocked": "Prosentprovisjon er stengt til Core-oppgjørskontrakten er aktiv. Bruk et fast beløp fra Core.",
+      "billingIntervalHint": "Månedsprodukter kvalifiserer etter andre betalte periode. Årlige og engangsprodukter kvalifiserer etter første bekreftede betaling. Fornyelser gir ikke ekstra provisjon."
     },
     "sellerProducts": {
       "title": "Produkter du kan selge",
@@ -1420,7 +1422,8 @@
       "intervalYear": "Årlig",
       "commissionDataUnavailable": "Provisjonsdata er ikke tilgjengelig akkurat nå",
       "oneTime": "Engangskjøp",
-      "academyHint": "Trenger du sertifisering? Åpne Academy for krav og kurs."
+      "academyHint": "Trenger du sertifisering? Åpne Academy for krav og kurs.",
+      "commissionTerms": "Provisjonsvilkår"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner er midlertidig utilgjengelig",

@@ -382,6 +382,22 @@ export function buildProductShopifyEditorLabels(t: Translator): ProductShopifyEd
         clearConfiguration: k("editorVariantCommissionClear"),
       },
     },
+    productAdminActions: {
+      menuAria: t("platform.sellers.live.productActionsMenuAria"),
+      edit: t("platform.sellers.live.productCenterEditProduct"),
+      commission: t("platform.sellers.live.productActionCommission"),
+      stats: t("platform.sellers.live.productActionStats"),
+      preview: t("platform.sellers.live.productActionPreview"),
+      moveUp: t("platform.sellers.live.productActionMoveUp"),
+      moveDown: t("platform.sellers.live.productActionMoveDown"),
+      pause: t("platform.sellers.live.productActionPause"),
+      activate: t("platform.sellers.live.productActionActivate"),
+      archive: t("platform.sellers.live.productActionArchive"),
+      delete: t("platform.sellers.live.productActionDelete"),
+      moveUnavailable: t("platform.sellers.live.productActionMoveUnavailable"),
+      destructiveUnavailable: t("platform.sellers.live.productActionDestructiveUnavailable"),
+      channelUnavailable: t("platform.sellers.live.productActionChannelUnavailable"),
+    },
   };
 }
 

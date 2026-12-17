@@ -1390,7 +1390,9 @@
       "imagePlaceholder": "Bild",
       "advancedMapping": "Avancerat — butiksmappning",
       "advancedMappingHint": "Tekniska butiks-ID:n finns här. Mappning krävs fortfarande för verifierad attribuering.",
-      "colActions": "Åtgärder"
+      "colActions": "Åtgärder",
+      "percentBlocked": "Procentprovision är stängd tills Core-avräkningskontraktet är aktivt. Använd ett fast belopp från Core.",
+      "billingIntervalHint": "Månadsprodukter kvalificeras efter den andra betalda perioden. Års- och engångsprodukter efter första bekräftade betalningen. Förnyelser ger ingen extra provision."
     },
     "sellerProducts": {
       "title": "Produkter du kan sälja",
@@ -1420,7 +1422,8 @@
       "intervalYear": "Årlig",
       "commissionDataUnavailable": "Provisionsdata är inte tillgänglig just nu",
       "oneTime": "Engångsköp",
-      "academyHint": "Behöver du certifiering? Öppna Academy för krav och kurser."
+      "academyHint": "Behöver du certifiering? Öppna Academy för krav och kurser.",
+      "commissionTerms": "Provisionsvillkor"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner är tillfälligt otillgänglig",

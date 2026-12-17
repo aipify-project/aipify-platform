@@ -7,6 +7,7 @@ import {
   buildCspPublicLinkPath,
   isCspLinkCode,
 } from "@/lib/certified-sales-partner/attribution-policy";
+import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
 import { previewProductCommission } from "./product-commission-register";
 
@@ -62,6 +63,17 @@ function parseBillingInterval(productId: string): "month" | "year" | "one_time" 
   const last = parts[parts.length - 1];
   if (last === "month" || last === "year" || last === "one_time") return last;
   return null;
+}
+
+/** Prefer Core/draft media; otherwise canonical registry visual — never invent URLs. */
+export function resolveSellerCanonicalThumbnail(
+  productKey: string,
+  draftImageUrl: string | null | undefined,
+): string | null {
+  const fromDraft = draftImageUrl?.trim() || null;
+  if (fromDraft) return fromDraft;
+  const entry = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === productKey);
+  return entry?.logoSrc?.trim() || entry?.heroImagePath?.trim() || null;
 }
 
 function resolveCommissionStatus(
@@ -160,7 +172,7 @@ export function buildSellerSalesProductsModel(input: {
       productId: p.id,
       productKey,
       name: p.draft.productName,
-      thumbnailUrl: p.draft.imageUrl,
+      thumbnailUrl: resolveSellerCanonicalThumbnail(productKey, p.draft.imageUrl),
       referencePriceLabel: ref,
       commissionLabel: commissionLabel ?? "",
       commissionConfigured: commissionStatus !== "missing",
