@@ -96,20 +96,36 @@ export async function POST(request: Request) {
       shuffleOptionsSeed: shuffleSeed,
     });
 
-    // Authoritative Kompis pause for the authenticated candidate (server cookie + companion gate).
-    const lock = await activateExamKompisLock({
-      userId: user.id,
-      productKey: product.productId,
-      courseKey: product.config.courseKey,
-      mode: examMode,
-    });
-    if (!lock.ok) {
-      return NextResponse.json(
-        { error: "exam_lock_unavailable", kompis_help: assertKompisBlockedDuringExam() },
-        { status: 503 },
-      );
+    // Official certification only: authoritative Kompis pause (cookie + companion gate).
+    // Practice mode keeps contextual Buddy help available (never answer keys).
+    let examKompisLock:
+      | { active: true; reason: string; expires_at: number }
+      | { active: false; reason: null; expires_at: null } = {
+      active: false,
+      reason: null,
+      expires_at: null,
+    };
+
+    if (examMode === "certification") {
+      const lock = await activateExamKompisLock({
+        userId: user.id,
+        productKey: product.productId,
+        courseKey: product.config.courseKey,
+        mode: examMode,
+      });
+      if (!lock.ok) {
+        return NextResponse.json(
+          { error: "exam_lock_unavailable", kompis_help: assertKompisBlockedDuringExam() },
+          { status: 503 },
+        );
+      }
+      void cancelPendingCompanionQueueForExamUser(supabase, user.id);
+      examKompisLock = {
+        active: true,
+        reason: "kompis_disabled_during_exam",
+        expires_at: lock.payload.expiresAt,
+      };
     }
-    void cancelPendingCompanionQueueForExamUser(supabase, user.id);
 
     return NextResponse.json({
       course_key: product.config.courseKey,
@@ -124,12 +140,11 @@ export async function POST(request: Request) {
       certification_live: product.config.certificationLive,
       issues_certificate: examMode === "certification" && product.config.certificationLive,
       policy_note: product.config.policyNote,
-      kompis_help: assertKompisBlockedDuringExam(),
-      exam_kompis_lock: {
-        active: true,
-        reason: "kompis_disabled_during_exam",
-        expires_at: lock.payload.expiresAt,
-      },
+      kompis_help:
+        examMode === "certification"
+          ? assertKompisBlockedDuringExam()
+          : { allowed: true as const, reason: null },
+      exam_kompis_lock: examKompisLock,
     });
   } catch {
     return NextResponse.json({ error: "exam_start_failed" }, { status: 500 });

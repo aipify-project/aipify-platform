@@ -15,6 +15,8 @@ import {
   formatExamPassedAtDisplay,
   formatExamScoreDisplay,
 } from "@/lib/certified-sales-partner/academy/exam-result-display";
+import { InteractiveAnswerCards } from "@/components/partners-portal/academy/InteractiveAnswerCards";
+import { InteractiveLearningShell } from "@/components/partners-portal/academy/InteractiveLearningShell";
 
 /**
  * Client-safe imports only: this panel never touches the answer key. Questions arrive from the
@@ -33,6 +35,26 @@ export type CspExamLabels = {
   kompisBlocked: string;
   officialMode: string;
   practiceMode: string;
+  /** Interactive knowledge test mode label (practice). */
+  interactiveKnowledgeTest: string;
+  practiceModeBadge: string;
+  confirmAnswer: string;
+  confirmingAnswer: string;
+  nextQuestion: string;
+  seeResult: string;
+  practiceResultTitle: string;
+  /** Template with {correct}, {total}, {score}. */
+  practiceResultScore: string;
+  practiceResultBody: string;
+  reviewPractice: string;
+  retryPractice: string;
+  returnToCourse: string;
+  explanationLabel: string;
+  correctFeedback: string;
+  incorrectFeedback: string;
+  backToAcademy: string;
+  issuerAcademy: string;
+  startCertification: string;
   /** Template with {current} and {total}. */
   progress: string;
   /** Template with {count} and {total}. */
@@ -136,6 +158,8 @@ export function CertifiedSalesPartnerExamPanel({
   alreadyPassed = false,
   passedScore = null,
   passedAt = null,
+  requestedMode = "certification",
+  onReturnToCourse,
 }: {
   labels: CspExamLabels;
   locale: string;
@@ -150,6 +174,9 @@ export function CertifiedSalesPartnerExamPanel({
   alreadyPassed?: boolean;
   passedScore?: number | null;
   passedAt?: string | null;
+  /** Practice never issues certificates and keeps Buddy available. */
+  requestedMode?: "practice" | "certification";
+  onReturnToCourse?: () => void;
 }) {
   const presentation = useMemo(
     () => buildAcademyProductPresentation(productKey, locale),
@@ -183,6 +210,12 @@ export function CertifiedSalesPartnerExamPanel({
   );
   const [message, setMessage] = useState<string | null>(null);
   const [nextAttempt, setNextAttempt] = useState(0);
+  const [pendingOption, setPendingOption] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState<
+    Record<string, { correct: boolean; correctOptionId: string; explanation: string }>
+  >({});
+  const [confirming, setConfirming] = useState(false);
+  const [practiceScore, setPracticeScore] = useState({ correct: 0, total: 0 });
 
   useEffect(() => {
     onPhaseChange?.(phase);
@@ -192,18 +225,30 @@ export function CertifiedSalesPartnerExamPanel({
   const total = questions.length;
   const answeredCount = useMemo(() => questions.filter((q) => answers[q.id]).length, [questions, answers]);
   const allAnswered = total > 0 && answeredCount === total;
+  const isPracticeRun =
+    requestedMode === "practice" ||
+    exam?.mode === "practice" ||
+    exam?.issues_certificate === false;
 
   const startExam = useCallback(
     async (attemptIndex: number) => {
-      if (alreadyPassed) return;
+      if (alreadyPassed && requestedMode !== "practice") return;
       setPhase("starting");
       setMessage(null);
       setResult(null);
+      setRevealed({});
+      setPendingOption(null);
+      setPracticeScore({ correct: 0, total: 0 });
       try {
         const res = await fetch("/api/certified-sales-partner/academy/start", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ product_key: productKey, locale, attempt_index: attemptIndex }),
+          body: JSON.stringify({
+            product_key: productKey,
+            locale,
+            attempt_index: attemptIndex,
+            mode: requestedMode,
+          }),
         });
         const data = (await res.json().catch(() => ({}))) as Partial<StartPayload> & {
           backend_ready?: boolean;
@@ -216,7 +261,10 @@ export function CertifiedSalesPartnerExamPanel({
           setPhase("idle");
           return;
         }
-        if (data.already_passed === true || data.error === "already_passed") {
+        if (
+          requestedMode !== "practice" &&
+          (data.already_passed === true || data.error === "already_passed")
+        ) {
           setResult({
             passed: true,
             scorePct: typeof passedScore === "number" ? passedScore : null,
@@ -238,22 +286,25 @@ export function CertifiedSalesPartnerExamPanel({
         setCurrent(0);
         setNextAttempt(attemptIndex + 1);
         setPhase("in_progress");
-        try {
-          const { dispatchExamKompisLockEvent } = await import(
-            "@/lib/certified-sales-partner/academy/exam-kompis-lock-client"
-          );
-          dispatchExamKompisLockEvent({
-            active: true,
-            reason: "kompis_disabled_during_exam",
-            product_key: productKey,
-            course_key: typeof data.course_key === "string" ? data.course_key : undefined,
-            expires_at:
-              typeof data.exam_kompis_lock?.expires_at === "number"
-                ? data.exam_kompis_lock.expires_at
-                : undefined,
-          });
-        } catch {
-          // Lock event is best-effort; server cookie is authoritative.
+        const lockActive = data.exam_kompis_lock?.active === true && data.mode !== "practice";
+        if (lockActive) {
+          try {
+            const { dispatchExamKompisLockEvent } = await import(
+              "@/lib/certified-sales-partner/academy/exam-kompis-lock-client"
+            );
+            dispatchExamKompisLockEvent({
+              active: true,
+              reason: "kompis_disabled_during_exam",
+              product_key: productKey,
+              course_key: typeof data.course_key === "string" ? data.course_key : undefined,
+              expires_at:
+                typeof data.exam_kompis_lock?.expires_at === "number"
+                  ? data.exam_kompis_lock.expires_at
+                  : undefined,
+            });
+          } catch {
+            // Lock event is best-effort; server cookie is authoritative.
+          }
         }
         try {
           const { trackAcademyStarted } = await import("@/lib/product-analytics/track");
@@ -266,7 +317,15 @@ export function CertifiedSalesPartnerExamPanel({
         setPhase("idle");
       }
     },
-    [alreadyPassed, labels.error, labels.failClosed, locale, passedScore, productKey],
+    [
+      alreadyPassed,
+      labels.error,
+      labels.failClosed,
+      locale,
+      passedScore,
+      productKey,
+      requestedMode,
+    ],
   );
 
   useEffect(() => {
@@ -280,6 +339,21 @@ export function CertifiedSalesPartnerExamPanel({
 
   async function submitExam() {
     if (!exam || !allAnswered) return;
+    if (isPracticeRun) {
+      const correct = Object.values(revealed).filter((r) => r.correct).length;
+      setPracticeScore({ correct, total });
+      setResult({
+        passed: false,
+        scorePct: total > 0 ? Math.round((correct / total) * 100) : 0,
+        correct,
+        total,
+        certification_persisted: false,
+        persistence_status: "practice",
+        attempt_recorded: false,
+      });
+      setPhase("result");
+      return;
+    }
     setPhase("submitting");
     setMessage(null);
     try {
@@ -323,17 +397,64 @@ export function CertifiedSalesPartnerExamPanel({
     }
   }
 
+  async function confirmPracticeAnswer() {
+    const question = questions[current];
+    if (!question || !pendingOption || confirming) return;
+    if (revealed[question.id]) return;
+    setConfirming(true);
+    setMessage(null);
+    try {
+      const res = await fetch("/api/certified-sales-partner/academy/practice/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product_key: productKey,
+          question_id: question.id,
+          selected_option_id: pendingOption,
+          locale,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        correct?: boolean;
+        correct_option_id?: string;
+        explanation?: string;
+        error?: string;
+      };
+      if (!res.ok || typeof data.correct !== "boolean" || !data.correct_option_id) {
+        setMessage(labels.error);
+        return;
+      }
+      setAnswers((prev) => ({ ...prev, [question.id]: pendingOption }));
+      setRevealed((prev) => ({
+        ...prev,
+        [question.id]: {
+          correct: data.correct === true,
+          correctOptionId: data.correct_option_id!,
+          explanation: typeof data.explanation === "string" ? data.explanation : "",
+        },
+      }));
+    } catch {
+      setMessage(labels.error);
+    } finally {
+      setConfirming(false);
+    }
+  }
+
   const question = questions[current];
   const productLessons = lessonsForAcademyProduct(productKey);
   const lessonsToReview = (result?.feedback?.lessons_to_review ?? [])
     .map((id) => productLessons.find((lesson) => lesson.id === id))
     .filter((lesson): lesson is (typeof productLessons)[number] => Boolean(lesson));
   const examIsOfficial =
-    exam?.issues_certificate === true ||
-    (exam?.certification_live === true && exam?.mode !== "practice") ||
-    (exam == null && presentation.certificationLive);
+    !isPracticeRun &&
+    (exam?.issues_certificate === true ||
+      (exam?.certification_live === true && exam?.mode !== "practice") ||
+      (exam == null && presentation.certificationLive));
 
-  if (alreadyPassed || (result?.passed && result.certification_persisted !== false && !exam)) {
+  if (
+    requestedMode !== "practice" &&
+    (alreadyPassed || (result?.passed && result.certification_persisted !== false && !exam))
+  ) {
     return (
       <section
         className={`rounded-2xl border border-teal-200 bg-teal-50/60 shadow-sm ${compact ? "p-5" : "p-6"}`}
@@ -399,15 +520,21 @@ export function CertifiedSalesPartnerExamPanel({
       {(phase === "idle" || phase === "starting") && !autoStart ? (
         <div className="mt-4 space-y-4">
           <p className="max-w-2xl text-sm text-[color:var(--aipify-text-secondary)]">
-            {fill(labels.intro, copyValues)}
+            {isPracticeRun
+              ? labels.practiceResultBody
+              : fill(labels.intro, copyValues)}
           </p>
           <button
             type="button"
             onClick={() => void startExam(nextAttempt)}
             disabled={phase === "starting"}
-            className="inline-flex rounded-xl bg-[#7253EA] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5f42d1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)] disabled:opacity-60"
+            className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)] disabled:opacity-60"
           >
-            {phase === "starting" ? labels.starting : labels.start}
+            {phase === "starting"
+              ? labels.starting
+              : isPracticeRun
+                ? labels.start
+                : labels.startCertification}
           </button>
         </div>
       ) : null}
@@ -417,100 +544,192 @@ export function CertifiedSalesPartnerExamPanel({
       ) : null}
 
       {(phase === "in_progress" || phase === "submitting") && question ? (
-        <div className="mt-5 space-y-5">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-              <p className="font-semibold text-[color:var(--aipify-text-primary)]">
-                {fill(labels.progress, { current: current + 1, total })}
-              </p>
-              <p className="text-[color:var(--aipify-text-secondary)]">
-                {fill(labels.answered, { count: answeredCount, total })}
-              </p>
-            </div>
-            <div
-              className="mt-2 h-2 overflow-hidden rounded-full bg-[color:var(--aipify-surface-muted)]"
-              role="progressbar"
-              aria-valuemin={1}
-              aria-valuemax={total}
-              aria-valuenow={current + 1}
-              aria-label={fill(labels.progress, { current: current + 1, total })}
-            >
-              <div
-                className="h-full rounded-full bg-[color:var(--aipify-companion-purple)] transition-all"
-                style={{ width: `${((current + 1) / total) * 100}%` }}
-              />
-            </div>
-          </div>
-
-          <fieldset key={question.id} className="space-y-3" aria-label={labels.questionRegion}>
-            <legend className="text-base font-semibold text-[color:var(--aipify-text-primary)]">
-              {question.question}
-            </legend>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {question.options.map((option) => {
-                const selected = answers[question.id] === option.id;
-                return (
-                  <label
-                    key={option.id}
-                    className={`flex min-h-[3.5rem] cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition-colors ${
-                      selected
-                        ? "border-[color:var(--aipify-companion-purple)] bg-[color:var(--aipify-accent-soft)] text-[color:var(--aipify-text-primary)]"
-                        : "border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] text-[color:var(--aipify-text-primary)] hover:bg-[color:var(--aipify-surface-subtle)]"
-                    }`}
+        <div className="mt-5">
+          <InteractiveLearningShell
+            backLabel={labels.backToAcademy}
+            issuerLabel={labels.issuerAcademy}
+            title={fill(labels.title, copyValues)}
+            modeLabel={
+              isPracticeRun
+                ? `${labels.interactiveKnowledgeTest} · ${labels.practiceModeBadge}`
+                : labels.officialMode
+            }
+            progressLabel={fill(labels.progress, { current: current + 1, total })}
+            progressCurrent={current + 1}
+            progressTotal={total}
+            footer={
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrent((index) => Math.max(0, index - 1));
+                    setPendingOption(answers[questions[Math.max(0, current - 1)]?.id] ?? null);
+                  }}
+                  disabled={current === 0 || phase === "submitting" || confirming}
+                  className="inline-flex min-h-11 rounded-xl border border-[color:var(--aipify-border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[color:var(--aipify-text-primary)] disabled:opacity-50"
+                >
+                  {labels.previous}
+                </button>
+                {isPracticeRun ? (
+                  revealed[question.id] ? (
+                    current < total - 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCurrent((index) => Math.min(total - 1, index + 1));
+                          const nextQ = questions[Math.min(total - 1, current + 1)];
+                          setPendingOption(nextQ ? (answers[nextQ.id] ?? null) : null);
+                        }}
+                        className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9]"
+                      >
+                        {labels.nextQuestion}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => void submitExam()}
+                        className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9]"
+                      >
+                        {labels.seeResult}
+                      </button>
+                    )
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void confirmPracticeAnswer()}
+                      disabled={!pendingOption || confirming}
+                      className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9] disabled:opacity-60"
+                    >
+                      {confirming ? labels.confirmingAnswer : labels.confirmAnswer}
+                    </button>
+                  )
+                ) : current < total - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setCurrent((index) => Math.min(total - 1, index + 1))}
+                    disabled={phase === "submitting" || !answers[question.id]}
+                    className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9] disabled:opacity-60"
                   >
-                    <input
-                      type="radio"
-                      name={`csp-exam-${question.id}`}
-                      value={option.id}
-                      checked={selected}
-                      disabled={phase === "submitting"}
-                      onChange={() => setAnswers((prev) => ({ ...prev, [question.id]: option.id }))}
-                      className="mt-1 accent-[color:var(--aipify-companion-purple)]"
-                    />
-                    <span>{option.text}</span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
+                    {labels.next}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void submitExam()}
+                    disabled={!allAnswered || phase === "submitting"}
+                    className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9] disabled:opacity-60"
+                  >
+                    {phase === "submitting" ? labels.submitting : labels.submit}
+                  </button>
+                )}
+              </>
+            }
+          >
+            <fieldset key={question.id} className="space-y-4" aria-label={labels.questionRegion}>
+              <legend className="text-base font-semibold leading-snug text-[color:var(--aipify-text-primary)] sm:text-lg">
+                {question.question}
+              </legend>
+              <InteractiveAnswerCards
+                name={`csp-exam-${question.id}`}
+                options={question.options}
+                selectedId={
+                  isPracticeRun
+                    ? (pendingOption ?? answers[question.id] ?? null)
+                    : (answers[question.id] ?? null)
+                }
+                correctOptionId={revealed[question.id]?.correctOptionId ?? null}
+                revealed={isPracticeRun && Boolean(revealed[question.id])}
+                disabled={
+                  phase === "submitting" ||
+                  confirming ||
+                  (isPracticeRun && Boolean(revealed[question.id]))
+                }
+                onSelect={(optionId) => {
+                  if (isPracticeRun) {
+                    if (revealed[question.id]) return;
+                    setPendingOption(optionId);
+                    return;
+                  }
+                  setAnswers((prev) => ({ ...prev, [question.id]: optionId }));
+                }}
+              />
+            </fieldset>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => setCurrent((index) => Math.max(0, index - 1))}
-              disabled={current === 0 || phase === "submitting"}
-              className="inline-flex rounded-xl border border-[color:var(--aipify-border-strong)] bg-[color:var(--aipify-surface)] px-4 py-2 text-sm font-semibold text-[color:var(--aipify-text-primary)] disabled:opacity-50"
-            >
-              {labels.previous}
-            </button>
-            {current < total - 1 ? (
-              <button
-                type="button"
-                onClick={() => setCurrent((index) => Math.min(total - 1, index + 1))}
-                disabled={phase === "submitting"}
-                className="inline-flex rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white hover:bg-[color:var(--aipify-companion-purple-hover)] disabled:opacity-60"
+            {isPracticeRun && revealed[question.id] ? (
+              <div
+                className={`mt-5 rounded-2xl border p-4 text-sm ${
+                  revealed[question.id].correct
+                    ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+                    : "border-rose-300 bg-rose-50 text-rose-950"
+                }`}
+                role="status"
+                aria-live="polite"
               >
-                {labels.next}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => void submitExam()}
-                disabled={!allAnswered || phase === "submitting"}
-                className="inline-flex rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white hover:bg-[color:var(--aipify-companion-purple-hover)] disabled:opacity-60"
-              >
-                {phase === "submitting" ? labels.submitting : labels.submit}
-              </button>
-            )}
-          </div>
-          {current === total - 1 && !allAnswered ? (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.submitDisabledHint}</p>
-          ) : null}
+                <p className="font-semibold">
+                  {revealed[question.id].correct
+                    ? labels.correctFeedback
+                    : labels.incorrectFeedback}
+                </p>
+                {revealed[question.id].explanation ? (
+                  <p className="mt-2 leading-relaxed">
+                    <span className="font-medium">{labels.explanationLabel}: </span>
+                    {revealed[question.id].explanation}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
+            {!isPracticeRun && current === total - 1 && !allAnswered ? (
+              <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.submitDisabledHint}
+              </p>
+            ) : null}
+          </InteractiveLearningShell>
         </div>
       ) : null}
 
       {phase === "result" && result ? (
         <div className="mt-5 space-y-4" aria-live="polite">
+          {isPracticeRun || isPracticeExamPersistence(result.certification_persisted, result.persistence_status) ? (
+            <div
+              className="rounded-2xl border border-[#D8D0F5] bg-[#F8F6FF] p-5 text-[color:var(--aipify-text-primary)]"
+              role="status"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#5538D3]">
+                {labels.practiceModeBadge}
+              </p>
+              <h3 className="mt-1 text-lg font-semibold">{labels.practiceResultTitle}</h3>
+              <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.practiceResultBody}
+              </p>
+              <p className="mt-3 text-sm font-medium">
+                {fill(labels.practiceResultScore, {
+                  correct: result.correct ?? practiceScore.correct,
+                  total: result.total ?? practiceScore.total ?? total,
+                  score: result.scorePct ?? 0,
+                })}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => void startExam(nextAttempt)}
+                  className="inline-flex min-h-11 rounded-xl bg-[#7938ED] px-4 py-2 text-sm font-semibold text-white"
+                >
+                  {labels.retryPractice}
+                </button>
+                {onReturnToCourse ? (
+                  <button
+                    type="button"
+                    onClick={onReturnToCourse}
+                    className="inline-flex min-h-11 rounded-xl border border-[color:var(--aipify-border-strong)] bg-white px-4 py-2 text-sm font-semibold"
+                  >
+                    {labels.returnToCourse}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : (
+            <>
           <div
             className={`flex items-start gap-3 rounded-xl border p-4 ${
               result.passed
@@ -571,7 +790,6 @@ export function CertifiedSalesPartnerExamPanel({
               </a>
             </div>
           ) : isPracticeExamPersistence(result.certification_persisted, result.persistence_status) ? (
-            // Practice only when Core could not confirm (unavailable / not ready / score mismatch).
             <p
               className="flex items-start gap-2 rounded-xl border border-orange-300 bg-orange-50 p-3 text-sm text-orange-900"
               role="status"
@@ -584,7 +802,6 @@ export function CertifiedSalesPartnerExamPanel({
               result.persistence_status,
               result.attempt_recorded,
             ) ? (
-            // Core recorded a real attempt (e.g. not passed) — never label as practice.
             <p
               className="flex items-start gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas)] p-3 text-sm text-[color:var(--aipify-text-secondary)]"
               role="status"
@@ -614,6 +831,8 @@ export function CertifiedSalesPartnerExamPanel({
               {labels.retake}
             </button>
           ) : null}
+            </>
+          )}
         </div>
       ) : null}
 

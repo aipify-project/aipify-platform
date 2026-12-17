@@ -3,6 +3,7 @@ import test from "node:test";
 import { isPracticeExamPersistence, isRecordedExamAttempt } from "./exam-persistence";
 
 test("practice banner only for practice persistence statuses when not certified", () => {
+  assert.equal(isPracticeExamPersistence(false, "practice"), true);
   assert.equal(isPracticeExamPersistence(false, "core_course_unavailable"), true);
   assert.equal(isPracticeExamPersistence(false, "core_not_ready"), true);
   assert.equal(isPracticeExamPersistence(false, "core_score_mismatch"), true);
