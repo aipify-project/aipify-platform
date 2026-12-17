@@ -86,7 +86,9 @@ Absolute ms before/after on owner machine: PENDING owner QA table.
 -----------------------------------------------------------------------------
 FLAGS
 -----------------------------------------------------------------------------
-CODE_LIVE                     = (set after merge + both Vercel green)
+CODE_LIVE                     = TRUE
+  PR #1087 https://github.com/aipify-project/aipify-platform/pull/1087
+  Merge: 1eaab4e4212047c39a401fda7bfe8f8a7a0f4047
 STAGING_RUNTIME               = N/A (code-only; no Staging apply required)
 PRODUCTION_RUNTIME_AUTHENTICATED = PENDING (owner session)
 OWNER_UI_QA                   = PENDING
@@ -98,7 +100,12 @@ PROTECTED_SQL_NEEDED          = FALSE for this delta
 TESTS / BUILD
 -----------------------------------------------------------------------------
 Unit: map-pool.test.ts PASS
-Local Production Turbopack build: (recorded at ship)
-Both Vercel: (recorded at ship)
+Local Production Turbopack build: PASS
+Both Vercel Preview (PR tip): PASS
+Both Vercel post-merge (1eaab4e42): PASS (aipify-platform · aipify-platform-iz5z)
+
+OWNER one short QA after deploy:
+  Logout optional → open /app → switch Hjem / Dashboard / Explore / seller products
+  Confirm no Authenticator for optional MFA; cert/commission gates intact; feel faster
 
 END
