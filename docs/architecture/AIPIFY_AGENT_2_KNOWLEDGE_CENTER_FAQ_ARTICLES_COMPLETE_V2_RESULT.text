@@ -1,0 +1,105 @@
+AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_RESULT
+Owner: Aipify Group AS | Agent 2 | 2026-12-17
+Assignment: AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2
+Branch: agent2/kc-faq-articles-complete-v2
+Base origin/main: ef51b3842bd5cefe9a529dd75c7deec13cd6943e
+
+════════════════════════════════════════════════════════════════════════
+START / RECOVERY
+════════════════════════════════════════════════════════════════════════
+Start note: docs/architecture/AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_START_NOTE.text
+Prior Packs A–D: docs/platform/AIPIFY_KC_ABCD_BULK_TRANSLATION_CONSOLIDATED_OWNER_APPROVAL_V2.text
+Pack E + remaining YES: docs/platform/AIPIFY_KC_PACK_E_PLATFORM_ADMIN_PUBLISH_AND_REMAINING_YES_V2.text
+Preserved: APP seller access repair #1098 — OWNER_QA_PASSED not claimed.
+Frozen Website Kompis public chain: untouched.
+
+════════════════════════════════════════════════════════════════════════
+PACK A–D STATUS (Production Core RO — not re-applied)
+════════════════════════════════════════════════════════════════════════
+env: qbcqoixhrvhnuwphefvw
+Effect observed (read-only):
+  published_n ≈ 664 · pending_classification = 0 · classified corpus present
+  published audiences: public_aipify=662 · app_customer=2 · platform_admin=0
+  _platform_kompis_filter_knowledge_internal(public_aipify) item_count = 662
+  Draft leak check: drafts excluded by published-only filter contract
+Staging (auedugihkduoaikfusqe): public_aipify filter item_count = 0 (Pack C effect not mirrored)
+
+════════════════════════════════════════════════════════════════════════
+CODE DELIVERED THIS ROUND (ordinary / non-SQL apply)
+════════════════════════════════════════════════════════════════════════
+  lib/design/icons/app-icons.ts — MessageSquare as comm.faq
+  lib/design/icons/icons.test.tsx — group counts
+  components/platform/platform-kompis-knowledge-video/KnowledgeCenterWorkspace.tsx
+    FAQ → MessageSquare · Articles → FileText · Jobs → Languages
+  lib/platform-kompis/retrieval.isolation.test.ts
+    approved≠published · platform_admin never enters public/APP model input
+  docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1*.sql
+  docs/platform/AIPIFY_KC_PACK_E_PLATFORM_ADMIN_PUBLISH_AND_REMAINING_YES_V2.text
+
+Tests run:
+  npx tsx --test lib/platform-kompis/retrieval.isolation.test.ts → pass
+  npx tsx --test lib/design/icons/icons.test.tsx → pass (after count sync)
+  npx tsx --test lib/platform-knowledge-evolution/admin/knowledge-locale-registry.test.ts → pass
+
+════════════════════════════════════════════════════════════════════════
+ACCEPTANCE FLAGS (individual — honest)
+════════════════════════════════════════════════════════════════════════
+FAQ_VERIFIED=false
+  Reason: CRUD UI exists on main; no authenticated Platform session reload/second-session proof this round; no screenshots.
+
+ARTICLES_VERIFIED=false
+  Reason: Editor/list exist; rich media/version-restore + authenticated publish/reload not proven this round.
+
+GLC_DYNAMIC_VERIFIED=true
+  Evidence: listKnowledgeActiveLocales + knowledge-locale-registry.test (metadata fi appears; inactive removed; provider_unsupported honest).
+
+CSV_ROUNDTRIP_VERIFIED=false
+  Reason: Import/export surfaces exist; no fresh malformed/duplicate/multilingual round-trip run recorded this round.
+
+TRANSLATION_DURABLE_VERIFIED=false
+  Reason: jobs persistence=memory_dev; YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1 not applied; UI note remains honest.
+
+KOMPIS_FAQ_ARTICLE_RETRIEVAL_VERIFIED=partial_core_only
+  Production RO: public_aipify filter returns 662 published items (Core gate OK).
+  No authenticated Kompis ask / paraphrase / source attribution UI proof.
+  Flag remains false for OVERALL until ask E2E:
+KOMPIS_FAQ_ARTICLE_RETRIEVAL_VERIFIED=false
+
+EVOLUTION_CENTER_RETRIEVAL_VERIFIED=false
+  Platform filter platform_admin item_count=0 on Production (Pack C was public_aipify only).
+  Pack E prepared (approved-only, projected 2 rows) — NOT applied.
+  Staging has 1 platform_admin published item but no authenticated ask/freshness/archive proof.
+  Negative unit: draft/approved-only/public leak denied in retrieval.isolation.test.ts.
+
+TENANT_ISOLATION_VERIFIED=partial_unit
+  Unit isolation tests pass; live cross-tenant/public negative ask not executed.
+TENANT_ISOLATION_VERIFIED=false
+
+PRODUCTION_E2E_VERIFIED=false
+CODE_LIVE=false
+  Ordinary code not yet merged/deployed at RESULT write time — update after PR green.
+OVERALL_COMPLETE=false
+
+════════════════════════════════════════════════════════════════════════
+OUTSTANDING EXACT YES TOKENS
+════════════════════════════════════════════════════════════════════════
+1. YES_KC_LIVE_PUBLISH_PLATFORM_ADMIN_APPROVED_V1
+   Staging first (auedugihkduoaikfusqe) then separate Production YES
+   SHA256 forward 3503ae7404462d29e9178868df10f97daf59b79046f39f44b1bbeaedcf03c4c9
+2. YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1
+3. YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1 (+ sealed SQL when ready)
+4. Optional: Staging Pack A–D / public_aipify mirror if Staging public retrieval E2E required
+5. Paid translation batch YES (separate)
+
+No Pack A–D re-apply requested. No SQL applied this round.
+
+════════════════════════════════════════════════════════════════════════
+OWNER NEXT ACTIONS
+════════════════════════════════════════════════════════════════════════
+A. Review/merge ordinary icon + test PR when green (both Vercel).
+B. Reply exact YES_KC_LIVE_PUBLISH_PLATFORM_ADMIN_APPROVED_V1 for Staging apply.
+C. After Staging Kompis ask/freshness/archive proof → separate Production Pack E YES.
+D. Supply authenticated Platform session evidence or approve actor E2E for bulk + screenshots.
+E. Do not treat seller #1098 as owner-QA passed.
+
+END
