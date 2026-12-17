@@ -1,0 +1,36 @@
+AIPIFY — CORE LOGIN FINAL REPAIR V2
+PRODUCTION APPLY RESULT
+Date: 2026-12-17 | Agent 2 | P0
+Token: YES_PRODUCTION_CORE_LOGIN_FINAL_REPAIR_V2
+
+-----------------------------------------------------------------------------
+EXECUTION
+-----------------------------------------------------------------------------
+Project: qbcqoixhrvhnuwphefvw (Production ONLY)
+File: docs/platform/sql-candidates/20261217100000_core_login_final_repair_v2_optional_mfa_no_login_challenge.sql
+SHA256 verified: a5b6df5111437bcdc31f0eebb99735f4565928df9f0932a307a9f182f78060a8
+Apply: SUCCESS (CREATE OR REPLACE get_two_factor_status)
+
+Verify file: docs/platform/sql-candidates/20261217100000_core_login_final_repair_v2_optional_mfa_no_login_challenge_verify_readonly.sql
+SHA256: 0540ca88911be7c0c876ca6b8d603716e4afc299c034773c13128d43dcb5f46a
+Result:
+  repair_v2_formula_present = true
+  platform_require_helper_present = true
+  repair_v2_comment_present = false (COMMENT ON not in pg_get_functiondef; formula is authoritative)
+
+-----------------------------------------------------------------------------
+FLAGS
+-----------------------------------------------------------------------------
+PRODUCTION_SQL_APPLIED = TRUE
+FACTORS_DELETED = FALSE
+AAL2_INVENTED = FALSE
+STAGING_SQL_APPLIED = TRUE (prior)
+ORDINARY_CODE_ON_MAIN = 9cb2f80f79bc974f3d1b61ea369f3b0244e999ce
+BOTH_VERCEL_GREEN = TRUE (prior merge deploy)
+
+OWNER_QA: logout → close browser → email OTP → seller/APP workspace (no Authenticator for optional MFA)
+
+ROLLBACK token (if needed): YES_PRODUCTION_ROLLBACK_CORE_LOGIN_FINAL_REPAIR_V2
+  SHA256 39dd2845552d11962d431a20e31a3b30e52e1536bc6a3b81dbf4f1c0d4a14548
+
+END
