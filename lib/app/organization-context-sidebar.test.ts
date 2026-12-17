@@ -22,6 +22,10 @@ const LABELS = {
   statusPaused: "Paused",
   statusUnknown: "Unknown",
   notConfigured: "Not configured",
+  sellerProgram: "Sales Partner",
+  sellerRoleGrowthPartner: "Growth Partner",
+  sellerRoleCertified: "Certified Sales Partner",
+  sellerStatusActive: "Active",
 };
 
 function readyContext(overrides: Partial<AppOrganizationContext> = {}): AppOrganizationContext {
@@ -167,8 +171,8 @@ const phantomSeller = readyContext({
   has_app_access: false,
 });
 assert.equal(isPhantomUnsubscribedAppLicense(phantomSeller), true);
-assert.equal(resolveOrganizationStatusLabel(phantomSeller, LABELS), LABELS.notConfigured);
-assert.equal(resolveOrganizationPlanLabel(phantomSeller, LABELS), LABELS.notAssigned);
+assert.equal(resolveOrganizationStatusLabel(phantomSeller, LABELS), LABELS.sellerStatusActive);
+assert.equal(resolveOrganizationPlanLabel(phantomSeller, LABELS), LABELS.sellerRoleGrowthPartner);
 
 const phantomSellerDisplay = resolveSidebarOrganizationDisplay({
   phase: "ready",
@@ -176,8 +180,8 @@ const phantomSellerDisplay = resolveSidebarOrganizationDisplay({
   profileFallback: null,
   labels: LABELS,
 });
-assert.equal(phantomSellerDisplay.planName, LABELS.notAssigned);
-assert.equal(phantomSellerDisplay.statusLabel, LABELS.notConfigured);
+assert.equal(phantomSellerDisplay.planName, LABELS.sellerRoleGrowthPartner);
+assert.equal(phantomSellerDisplay.statusLabel, LABELS.sellerStatusActive);
 
 const activeSellerSeat = readyContext({
   organization_role: "growth_partner",

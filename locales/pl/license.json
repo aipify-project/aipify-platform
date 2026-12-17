@@ -13,7 +13,11 @@
     "statusPaused": "Wstrzymana",
     "statusUnknown": "Nieznany",
     "notConfigured": "Nie skonfigurowano",
-    "notAssigned": "Nie przypisano"
+    "notAssigned": "Nie przypisano",
+    "sellerProgram": "Partner sprzedaży",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Certyfikowany partner sprzedaży",
+    "sellerStatusActive": "Aktywny"
   },
   "center": {
     "title": "Centrum zaufania i licencji",

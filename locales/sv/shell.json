@@ -63,7 +63,11 @@
     "notAssigned": "Inte tilldelad",
     "organizationMissing": "Organisationskontext saknas",
     "contextLoading": "Hämtar organisationskontext …",
-    "contextUnavailable": "Vi kunde inte hämta organisationskontexten just nu. Försök att uppdatera sidan."
+    "contextUnavailable": "Vi kunde inte hämta organisationskontexten just nu. Försök att uppdatera sidan.",
+    "sellerProgram": "Försäljningspartner",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Certifierad säljpartner",
+    "sellerStatusActive": "Aktiv"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"
