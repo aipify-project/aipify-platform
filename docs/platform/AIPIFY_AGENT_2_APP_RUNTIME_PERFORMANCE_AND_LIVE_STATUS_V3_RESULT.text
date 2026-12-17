@@ -91,14 +91,20 @@ Changed (ordinary code):
 Tests: npx tsx lib/app/organization-context-sidebar.test.ts — pass
 
 FLAGS (honest):
-  CODE_LIVE = pending merge + both Vercel Production READY (update on stamp)
+  CODE_LIVE = true
+    PR #1095 · merge SHA b8e0feba4e5b86d9f824533f2e2ea98136b6fe45
+    Vercel aipify-platform: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform/GyxoGpvqXcDVijitBu4azDmEAwuz
+    Vercel aipify-platform-iz5z: SUCCESS
+      https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/2J4bmVNUKNKGrNdqSWdr2tG3uqqR
   WORKSPACE_STATUS_VERIFIED = true (mapping + RO; Core default still optional)
   SELLER_ACCESS_STABLE = true (V2 RO + prefer=auto preserved; no identity write)
   PERFORMANCE_IMPROVEMENT_VERIFIED = false (authenticated owner QA pending)
-  OVERALL_COMPLETE = false until CODE_LIVE + owner warm QA
+  OVERALL_COMPLETE = false until owner warm QA confirms no multi-minute spinner
 
 Optional Core YES pack:
   docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_LIVE_STATUS_V3_CORE_LICENSE_DEFAULT_YES_PACK.text
   (candidate SQL + rollback — do not apply without exact owner YES)
+  Token: YES_PRODUCTION_CORE_LICENSE_DEFAULT_NOT_CONFIGURED_V3
 
 END OF RESULT.
