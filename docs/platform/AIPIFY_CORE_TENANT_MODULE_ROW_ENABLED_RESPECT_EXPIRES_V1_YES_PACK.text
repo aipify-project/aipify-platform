@@ -1,0 +1,24 @@
+AIPIFY_CORE_TENANT_MODULE_ROW_ENABLED_RESPECT_EXPIRES_V1_YES_PACK
+Protected SQL — owner approval required before Production apply.
+
+PURPOSE
+Make APP module authorization respect tenant_modules.expires_at.
+Expired trials must not keep modules visible/operational.
+
+FORWARD
+docs/platform/sql-candidates/core_tenant_module_row_enabled_respect_expires_v1.sql
+SHA256: 37f2b80842c0e6550b27b37b96bd4d717cdc872ee749cdc9ec903de5a05fdbe0
+
+STAGING
+Applied on auedugihkduoaikfusqe. Proof: expired licensed row →
+_core_tenant_module_row_enabled = false.
+
+ROLLBACK
+Restore prior _core_tenant_module_row_enabled body (licensed+enabled+status only).
+
+RELATED CODE
+lib/commercial-packages/load-kompis-product-access.ts — module tenant id prefers
+organization_id (admin grant plane) then customer_id.
+
+SUGGESTED OWNER TOKEN
+YES_PRODUCTION_CORE_TENANT_MODULE_ROW_ENABLED_RESPECT_EXPIRES_V1

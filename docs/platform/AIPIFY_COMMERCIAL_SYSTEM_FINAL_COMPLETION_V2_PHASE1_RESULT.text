@@ -46,9 +46,16 @@ OVERALL_COMPLETE = FALSE
 PROTECTED PACKS AWAITING OWNER YES (Production)
 1. AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2_YES_PACK
 2. AIPIFY_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1_YES_PACK
+3. AIPIFY_CORE_TENANT_MODULE_ROW_ENABLED_RESPECT_EXPIRES_V1_YES_PACK
 (Prior corrected_v1 also required if Production never received base expansion.)
 
+PHASE 3 ROOT CAUSE (APP missing Bedrift despite Platform licensed)
+- APP gates via is_tenant_module_enabled → _core_tenant_module_row_enabled
+- Prior Core helper ignored expires_at (expired trials stayed true) — Staging fixed
+- APP loader now prefers organization_id (grant plane) then customer_id
+- Production still needs YES packs + authenticated org E2E (no real customer grants)
+
 NEXT (continue without waiting)
-- Agent 7: wire ProductAdminActionsMenu move/archive/delete to new Core RPCs on Staging
-- Agent 2: GLC dynamic locale + Kompis commercial reads + APP entitlement nav consumption
-- Agent 1: synthetic sale→qualification→ledger Staging harness; APP nav entitlement consumption fix (Phase 3) without real customer grants
+- Agent 7: wire ProductAdminActionsMenu move/archive/delete to Staging lifecycle RPCs
+- Agent 2: GLC dynamic locale + Kompis commercial reads
+- Agent 1: synthetic sale→qualification→ledger Staging harness; consolidate owner QA
