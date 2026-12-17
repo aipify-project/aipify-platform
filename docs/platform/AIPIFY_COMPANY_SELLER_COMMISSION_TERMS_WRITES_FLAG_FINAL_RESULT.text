@@ -99,14 +99,14 @@ BOTH_VERCEL_PROJECTS_GREEN = TRUE
 OVERALL_PRODUCT_COMPLETE = FALSE until Production owner YES + apply
 
 GITHUB COMMIT
-4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c
+70b7110eac6813d3437d170c45f2fa3dcd4db191
 
 FILE LINKS
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_WRITES_FLAG_FINAL_RESULT.text
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_sanitize_word_boundary_hotfix_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/4d0ea2cb835e1cf74c305ee3e67a7bc08d66769c/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sha256.txt
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_WRITES_FLAG_FINAL_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/sql-candidates/sales_partner_seller_commission_terms_sanitize_word_boundary_hotfix_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/70b7110eac6813d3437d170c45f2fa3dcd4db191/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sha256.txt
