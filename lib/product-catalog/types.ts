@@ -22,7 +22,13 @@ export type ProductCatalogPurchaseReadiness =
 
 export type ProductCatalogCommissionModel =
   | { kind: "fixed"; amount: number; currency: string }
-  | { kind: "percent"; blockedReason: "needs_core_contract" }
+  | {
+      kind: "percent";
+      /** Present when a percent rate is configured and settlement is activated. */
+      ratePct?: number;
+      /** Legacy honesty marker when percent settlement was still blocked. */
+      blockedReason?: "needs_core_contract";
+    }
   | { kind: "unknown" };
 
 export type ProductCatalogLocaleCode = "en" | "no" | "sv" | "da" | "pl" | "uk" | "es";

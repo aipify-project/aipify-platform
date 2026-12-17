@@ -9358,7 +9358,9 @@
       "productActionDelete": "Delete",
       "productActionMoveUnavailable": "Catalog ordering is not available for this list yet.",
       "productActionDestructiveUnavailable": "Archive or delete requires an eligible unused draft and server support.",
-      "productActionChannelUnavailable": "Channel update is not available right now."
+      "productActionChannelUnavailable": "Channel update is not available right now.",
+      "productActionCommissionOnce": "One-time commission",
+      "productActionCommissionNotConfigured": "Not configured"
     },
     "drawer": {
       "title": "Application details",

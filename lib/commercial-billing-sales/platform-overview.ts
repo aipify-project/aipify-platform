@@ -101,7 +101,7 @@ export type CommercialOverview = {
     checkoutLiveEnabled: false;
     realPaymentsEnabled: false;
     payoutActivationEnabled: false;
-      percentCommissionActivatable: boolean;
+    percentCommissionActivatable: boolean;
     settlementManualOnly: true;
     foundationSqlStagingApplied: Metric<boolean>;
     foundationSqlProductionApplied: Metric<boolean>;

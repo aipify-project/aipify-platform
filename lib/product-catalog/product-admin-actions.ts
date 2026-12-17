@@ -167,7 +167,7 @@ export function platformProductAdminHrefs(productKey: string): ProductAdminActio
   return {
     edit: `/platform/sellers/products/${key}`,
     commission: `/platform/sellers/commission-rates?product=${key}`,
-    stats: `/platform/sellers/leads-sales?product=${key}`,
+    stats: `/platform/sellers/commissions?product=${key}`,
     preview: `/app/explore?product=${key}`,
   };
 }

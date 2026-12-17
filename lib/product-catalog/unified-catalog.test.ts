@@ -28,7 +28,7 @@ assert.ok(
 );
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.publishApp, "core_csp_sales_products");
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.publishSale, "core_csp_sales_products");
-assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.percentCommission, "blocked_needs_owner_contract");
+assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.percentCommission, "core_csp_sales_products");
 assert.equal(PERCENT_COMMISSION_STATUS, "activated");
 assert.equal(isPercentCommissionActivatable(), true);
 assert.equal(blockedPercentCommission().blockedReason, "needs_core_contract");

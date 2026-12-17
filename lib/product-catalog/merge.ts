@@ -226,12 +226,23 @@ function resolveCommission(core: CoreSalesProductRow | undefined): UnifiedCatalo
   return { kind: "unknown" };
 }
 
-/** Explicit blocked percent model for Platform honesty (never computed in UI). */
+/**
+ * Legacy blocked-percent marker for honesty when a surface still needs to show
+ * that percent settlement was historically gated. Prefer variant `ratePct` when configured.
+ */
 export function blockedPercentCommission(): Extract<
   UnifiedCatalogProduct["commission"],
   { kind: "percent" }
 > {
   return { kind: "percent", blockedReason: PERCENT_COMMISSION_BLOCKED_REASON };
+}
+
+/** Activated percent model for Platform / seller display (rate from Core, never invented). */
+export function percentCommissionModel(ratePct: number): Extract<
+  UnifiedCatalogProduct["commission"],
+  { kind: "percent" }
+> {
+  return { kind: "percent", ratePct };
 }
 
 /**

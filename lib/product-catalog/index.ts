@@ -1,6 +1,7 @@
 export {
   assertChannelIsolation,
   blockedPercentCommission,
+  percentCommissionModel,
   buildUnifiedCatalog,
   filterAppStoreProducts,
   filterSalesCatalogProducts,

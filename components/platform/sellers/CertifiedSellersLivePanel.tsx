@@ -1026,8 +1026,27 @@ function ProductCenterWorkspace({
     channelUnavailable: l.productActionChannelUnavailable,
   };
 
-  async function onProductAction(productKey: string, action: "pause" | "activate" | string) {
+  async function onProductAction(productKey: string, action: string) {
+    const key = encodeURIComponent(productKey);
     const idempotencyKey = `plat-lifecycle-${productKey}-${action}-${Date.now()}`;
+
+    if (action === "edit") {
+      router.push(`/platform/sellers/products/${key}`);
+      return;
+    }
+    if (action === "commission") {
+      router.push(`/platform/sellers/commission-rates?product=${key}`);
+      return;
+    }
+    if (action === "stats") {
+      router.push(`/platform/sellers/commissions?product=${key}`);
+      return;
+    }
+    if (action === "preview") {
+      router.push(`/app/explore?product=${key}`);
+      return;
+    }
+
     try {
       if (action === "pause" || action === "activate") {
         const res = await fetch("/api/platform/sellers/products/channels", {
@@ -1037,6 +1056,7 @@ function ProductCenterWorkspace({
           body: JSON.stringify({
             product_key: productKey,
             publish_sale: action === "activate",
+            ...(action === "activate" ? { master_active: true } : {}),
           }),
         });
         if (res.ok) onReload();
@@ -1172,6 +1192,8 @@ function ProductCenterWorkspace({
             pricePlanned: l.registerPricePlanned,
             priceUnavailable: actionLabels.priceNotPublished,
             commissionUnknown: l.notReported,
+            commissionNotConfigured: l.productActionCommissionNotConfigured,
+            commissionOnceSummary: l.productActionCommissionOnce,
             percentBlocked: actionLabels.percentUnavailable,
             empty: l.productsEmptyBody,
             channelNote: l.registerChannelNote,

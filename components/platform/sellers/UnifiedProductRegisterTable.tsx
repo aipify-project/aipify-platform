@@ -42,6 +42,10 @@ export type UnifiedProductRegisterLabels = {
   pricePlanned: string;
   priceUnavailable: string;
   commissionUnknown: string;
+  /** Distinct from zero — rule not set in Core. */
+  commissionNotConfigured?: string;
+  /** Suffix when commission is one-time (not recurring). */
+  commissionOnceSummary?: string;
   percentBlocked: string;
   empty: string;
   channelNote: string;
@@ -240,14 +244,32 @@ export function UnifiedProductRegisterTable({
                   }
                 }
                 const uniqueCommission = [...new Set(variantCommissionParts)];
-                const commission =
+                const onceSuffix = labels.commissionOnceSummary
+                  ? ` · ${labels.commissionOnceSummary}`
+                  : "";
+                const percentRate =
+                  product.commission.kind === "percent" &&
+                  typeof product.commission.ratePct === "number"
+                    ? product.commission.ratePct
+                    : null;
+                const commissionBase =
                   uniqueCommission.length > 0
                     ? uniqueCommission.join(" · ")
                     : product.commission.kind === "fixed"
                       ? formatMoney(product.commission.amount, product.commission.currency, locale)
-                      : product.commission.kind === "percent"
-                        ? labels.percentBlocked
-                        : labels.commissionUnknown;
+                      : percentRate != null
+                        ? `${percentRate} %`
+                        : product.commission.kind === "percent" && product.commission.blockedReason
+                          ? labels.percentBlocked
+                          : labels.commissionNotConfigured ?? labels.commissionUnknown;
+                const commissionConfigured =
+                  uniqueCommission.length > 0 ||
+                  product.commission.kind === "fixed" ||
+                  percentRate != null;
+                const commission =
+                  commissionConfigured && commissionBase !== labels.percentBlocked
+                    ? `${commissionBase}${onceSuffix}`
+                    : commissionBase;
                 const monthly =
                   product.customerPrice.fromMonthly != null
                     ? formatMoney(
