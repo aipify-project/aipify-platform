@@ -886,6 +886,7 @@ export function buildCspLessonsLabels(t: Translator): CspLessonsLabels {
     chapterProgress: k("chapterProgress"),
     lessonNumber: k("lessonNumber"),
     continueLesson: k("continueLesson"),
+    continueAndComplete: k("continueAndComplete"),
     previousLesson: k("previousLesson"),
     markComplete: k("markComplete"),
     completedStatus: k("completedStatus"),

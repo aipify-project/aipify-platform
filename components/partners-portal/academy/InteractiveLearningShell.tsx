@@ -18,7 +18,8 @@ export function InteractiveLearningShell({
   children,
   footer,
 }: {
-  backLabel: string;
+  /** When omitted with no backHref, the back row shows issuer only (nested player). */
+  backLabel?: string;
   backHref?: string;
   issuerLabel: string;
   title: string;
@@ -33,10 +34,10 @@ export function InteractiveLearningShell({
     progressTotal > 0 ? Math.min(100, Math.round((progressCurrent / progressTotal) * 100)) : 0;
 
   return (
-    <section className="mx-auto w-full max-w-[880px] overflow-hidden rounded-2xl border border-[color:var(--aipify-border)] bg-white shadow-sm">
+    <section className="mx-auto w-full max-w-[1100px] overflow-hidden rounded-2xl border border-[color:var(--aipify-border)] bg-white shadow-sm">
       <header className="space-y-3 border-b border-[color:var(--aipify-border)] bg-[#F1EAFF] px-5 py-4 sm:px-7 sm:py-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          {backHref ? (
+          {backHref && backLabel ? (
             <a
               href={backHref}
               className="text-sm font-semibold text-[#7938ED] hover:text-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--aipify-focus-ring)]"
@@ -44,9 +45,13 @@ export function InteractiveLearningShell({
               ← {backLabel}
             </a>
           ) : (
-            <span className="text-sm font-semibold text-[#7938ED]">← {backLabel}</span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#5538D3]">
+              {issuerLabel}
+            </span>
           )}
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#5538D3]">{issuerLabel}</p>
+          {backHref && backLabel ? (
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#5538D3]">{issuerLabel}</p>
+          ) : null}
         </div>
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-[color:var(--aipify-text-primary)] sm:text-xl">

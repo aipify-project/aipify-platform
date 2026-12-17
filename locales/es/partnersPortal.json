@@ -491,6 +491,7 @@
       "heroBody": "Aprende a presentar {product} de forma segura y profesional. Lee los capítulos y luego haz la prueba de certificación (al menos {passCorrect} de {total} correctas).",
       "chapterProgress": "Capítulos completados: {viewed} de {total}",
       "continueLesson": "Continue training",
+      "continueAndComplete": "Completar y continuar",
       "startExamCta": "Empezar la prueba de certificación",
       "examLockNote": "El examen de certificación está en curso. El contenido de las lecciones está oculto para mantener la prueba justa. Los títulos de los capítulos siguen visibles como orientación.",
       "viewedStatus": "Visto",
@@ -1332,7 +1333,7 @@
         "toolsTitle": "Las buenas conversaciones empiezan con buenas preguntas.",
         "toolsSupport": "Elige un paso, mira por qué ayuda y copia un texto solo cuando ya está aprobado.",
         "academyTitle": "El conocimiento da confianza. La certificación demuestra que conoces el producto.",
-        "academySupport": "Aprende, aprueba y después vende. Las reglas del examen en esta página no cambian.",
+        "academySupport": "Desarrolla tus competencias, certifícate y abre nuevas oportunidades de venta.",
         "linksTitle": "Usa tu enlace de venta personal cuando recomiendas un producto.",
         "linksSupport": "El enlace está emitido para tu cuenta de socio. Comparte ese enlace, no una dirección de pago inventada.",
         "leadsTitle": "Del primer interés a una venta registrada.",
@@ -1495,7 +1496,7 @@
         }
       },
       "academy": {
-        "learnedStatus": "Las lecciones están en esta página",
+        "learnedStatus": "En curso",
         "passedStatus": "Certificación registrada",
         "notPassedStatus": "Aún no registrada",
         "sellStatus": "Comparte después de la certificación",

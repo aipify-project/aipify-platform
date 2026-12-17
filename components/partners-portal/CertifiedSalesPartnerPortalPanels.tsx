@@ -12,8 +12,8 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { GuidedEmptyState, LearningPath, SalesActionCard, SalesExperienceHero, SalesGuidanceStepper } from "./sales-experience";
-import type { EmptyStateModel, GuidanceStepModel, LearningStageModel, SalesHeroModel, SuggestionModel } from "./sales-experience";
+import { GuidedEmptyState, SalesActionCard, SalesExperienceHero, SalesGuidanceStepper } from "./sales-experience";
+import type { EmptyStateModel, GuidanceStepModel, SalesHeroModel, SuggestionModel } from "./sales-experience";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
 import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
@@ -588,11 +588,9 @@ export function CertifiedSalesPartnerOverviewPanel({
 export function CertifiedSalesPartnerCertificationsPanel({
   labels,
   locale,
-  learning,
 }: {
   labels: CspCertificationsLabels;
   locale: string;
-  learning?: { title: string; support: string; stages: LearningStageModel[]; passedStatus: string; notPassedStatus: string };
 }) {
   const portal = useCspPortal();
   const names = useMemo(() => {
@@ -615,7 +613,6 @@ export function CertifiedSalesPartnerCertificationsPanel({
     };
   });
 
-  const anyPassed = rows.some((row) => row.status === "passed");
   const certifiedProductKeys = rows
     .filter((row) => row.status === "passed" && typeof row.productKey === "string" && row.productKey.length > 0)
     .map((row) => row.productKey as string);
@@ -627,17 +624,6 @@ export function CertifiedSalesPartnerCertificationsPanel({
 
   return (
     <div className="space-y-6">
-      {learning ? (
-        <LearningPath
-          title={learning.title}
-          support={learning.support}
-          stages={learning.stages.map((stage) =>
-            stage.id === "pass"
-              ? { ...stage, status: anyPassed ? learning.passedStatus : learning.notPassedStatus }
-              : stage,
-          )}
-        />
-      ) : null}
       <section className={CARD} aria-labelledby="csp-certs-title">
         <h2 id="csp-certs-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
           {labels.title}
