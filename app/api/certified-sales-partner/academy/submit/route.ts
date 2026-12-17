@@ -249,7 +249,7 @@ export async function POST(request: Request) {
     }
 
     // Formal submission ends the exam attempt — restore Kompis for this candidate.
-    await clearExamKompisLock();
+    await clearExamKompisLock(supabase, "submitted");
 
     return NextResponse.json({
       course_key: product.config.courseKey,

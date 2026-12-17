@@ -1,0 +1,158 @@
+AIPIFY — AGENT 7 — ACADEMY V6 STAGING APPLY + E2E RESULT
+18 December 2026 | Token used: YES_STAGING_ACADEMY_V6_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+PR pack: https://github.com/aipify-project/aipify-platform/pull/1104 · commit 04a5ee528 / merge c404d0b69
+
+FEATURE OWNER: CUSTOMER APP (learner lock + catalog consume) + CORE SQL (A/B)
+NOT DONE: Production SQL apply (requires separate YES_PRODUCTION_…)
+OVERALL_COMPLETE = false
+
+================================================================================
+1. STAGING SQL APPLY (A → B)
+================================================================================
+env = auedugihkduoaikfusqe (Staging Core)
+artifacts (SHA256 re-verified local = YES pack):
+  A e04069fd7961d8d6ab2d1070ce7660ca42e5e1f2f8eb6ff560e2a11eea6b7998
+    supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+  B 6a713de013fe928dcaebf3cf7aecfe90382484fd546fe92b36455a5d16b5ee58
+    supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+
+Probe after apply (Management API exec):
+  exam_sessions_table=true
+  begin_rpc=true end_rpc=true get_rpc=true
+  list_eligible=true
+  issuer_kind=true issuer_organization_id=true
+  list_seller_authorized_companies=true
+  table_rls=true
+  execute grants: begin+list → authenticated
+
+STAGING_SQL_APPLIED = true
+PRODUCTION_SQL_APPLIED = false (not requested / not applied)
+
+================================================================================
+2. STAGING SECURITY + FUNCTIONAL SMOKE
+================================================================================
+- begin without auth.uid → {ok:false, error:unauthorized}
+- get with foreign p_auth_user_id as authenticated → {ok:false, error:forbidden}
+- service_role get for partner auth_user_id → active session readable (cross-device path)
+- RLS enabled on csp_academy_active_exam_sessions; revoke pattern intact
+- Existing certifications count preserved across probes (7)
+
+================================================================================
+3. STAGING CORE E2E (JWT-simulated eligible partner)
+================================================================================
+Partner status used: active
+list_ok=true
+list_course_keys=["kompis_bedrift_v1","kompis_web_v1","sales_partner_v1"]
+list_includes_platform_three=true
+begin_ok=true · get_self_active=true · end_ok=true · after_end_inactive=true
+get_other_forbidden=true
+service_get_active=true (product_key=kompis_web)
+company_course_hidden=true (unauthorized company issuer fail-closed)
+certs_preserved=true
+
+Unpublish smoke (sales_partner_v1):
+  was_listed_before=true
+  hidden_after_unpublish=true
+  restored=true
+  certs_unchanged=true
+
+EXAM_CORE_LOCK_CORE_RPC_VERIFIED = true
+DYNAMIC_CATALOG_PLATFORM_COURSES_VERIFIED = true
+TENANT_ISOLATION_COMPANY_FAIL_CLOSED = true
+UNPUBLISH_HIDES_FROM_CATALOG = true
+REGRESSION_EXISTING_CERTS = true (count unchanged)
+
+================================================================================
+4. APP WIRING (Core exam session — this branch)
+================================================================================
+Added:
+  lib/certified-sales-partner/academy/exam-session-core.ts
+    beginCoreExamSession / endCoreExamSession / getCoreExamSessionForAuth
+Updated:
+  exam-kompis-lock-server.ts — Core first for get; begin on certification activate;
+    clear ends Core with submitted|abandoned
+  academy/start — passes authenticated supabase into activateExamKompisLock
+  academy/submit — clearExamKompisLock(supabase, "submitted")
+  academy/exam-lock — clearExamKompisLock(supabase, "abandoned")
+  core-course.ts — resolveCoreAcademyCourseKey reverse lookup
+  companion enqueue already calls assertCompanionAllowedDuringExam (now Core-backed)
+
+Contract/unit tests (node:test): 16 pass including Core wiring contracts +
+  certificate issuer/PDF/QR branding suite.
+
+Cookie remains secondary same-browser gate. Core session is authoritative for
+multi-device / companion worker via service_role get.
+
+EXAM_CORE_LOCK_APP_WIRED = true
+EXAM_CORE_LOCK_BROWSER_E2E = false (no Staging seller session credentials in this run)
+
+================================================================================
+5. PUBLISHER / AGENT 1 COORDINATION
+================================================================================
+Agent 7 did NOT create list_seller_authorized_companies or any parallel auth RPC.
+Staging: list_seller_authorized_companies = PRESENT (Agent 1)
+Production (prior YES-pack probe): ABSENT — company courses stay fail-closed until Agent 1
+
+Staging csp_*academy* write surface:
+  begin/end/get session, list eligible, get answer key, record attempt
+  academy_studio_publish_rpcs = [] (no Platform/APP Studio upsert into csp_academy_courses)
+
+Therefore:
+  PLATFORM_PUBLISHER_CREATE_EDIT_E2E = blocked_agent1 (no publish write RPC)
+  APP_COMPANY_PUBLISHER_CREATE_EDIT_E2E = blocked_agent1 (same)
+  AUTHORIZED_SELLER_CATALOG_READ = verified for existing platform published rows
+  COMPANY_COURSE_UNAUTHORIZED_HIDDEN = verified
+
+Coordination note for Agent 1 (merchant Sales Partner experience):
+  - Reuse public.list_seller_authorized_companies() only — Agent 7 catalog already calls it
+    via _csp_partner_authorized_for_org (no competing implementation).
+  - Platform Academy Studio + APP company publish must write published rows into
+    csp_academy_courses with issuer_kind / issuer_organization_id / title_blocks /
+    audience — then eligible list + certificates work without redeploy.
+  - Production needs list_seller_authorized_companies before company-issuer E2E can pass.
+
+================================================================================
+6. CERTIFICATE / LEARNING / REGRESSION
+================================================================================
+Certificate issuer resolve + PDF + QR + verify path: unit tests PASS
+  (Aipify Group AS platform; company issuer requires explicit non-Aipify branding)
+Interactive learn/practice/exam UI: CODE_LIVE from V5/V6 (PR #1101 / #1103)
+Official Core attempt path: csp_record_academy_attempt present; 0 Staging attempts in probe
+  (no live certification write performed in this Staging smoke — preserve production-like data)
+
+================================================================================
+7. GATE SUMMARY
+================================================================================
+STAGING_SQL_A_B                         PASS
+STAGING_SECURITY_SMOKE                  PASS
+PLATFORM_CATALOG_EXISTING_PUBLISHED     PASS
+PLATFORM_STUDIO_CREATE_EDIT_PUBLISH     BLOCKED (Agent 1 publish RPCs)
+APP_COMPANY_CREATE_EDIT_PUBLISH         BLOCKED (Agent 1 publish RPCs)
+ELIGIBLE_CATALOG_AUTHORIZED_READ        PASS (platform tracks)
+COMPANY_UNAUTHORIZED_REJECT             PASS
+CORE_EXAM_SESSION_BEGIN_GET_END         PASS
+CORE_EXAM_SERVICE_ROLE_CROSS_DEVICE     PASS
+APP_CORE_LOCK_WIRE                      PASS
+BROWSER_LEARNER_PRACTICE_EXAM_CERT_E2E  NOT_RUN (credentials)
+CERTIFICATE_ISSUER_PDF_QR_UNIT          PASS
+UNPUBLISH_CATALOG                       PASS
+EXISTING_CERT_REGRESSION                PASS
+PRODUCTION_SQL                          NOT_APPLIED
+
+OVERALL_COMPLETE = false
+REASON: Agent 1 Studio/APP publish write path still missing on Staging; browser
+learner/certification E2E not executed with live seller session. Core A/B SQL +
+catalog/isolation/exam-session gates for this pack are Staging-verified.
+
+================================================================================
+8. PRODUCTION YES REQUEST (exact — do not apply until owner replies with token)
+================================================================================
+See: docs/platform/AIPIFY_AGENT_7_ACADEMY_V6_PRODUCTION_YES_REQUEST.text
+
+Required owner reply (exact):
+  YES_PRODUCTION_ACADEMY_V6_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+
+Apply order on qbcqoixhrvhnuwphefvw: A then B (same SHA256 as Staging).
+Do not apply with Staging token.
+
+END OF RESULT.

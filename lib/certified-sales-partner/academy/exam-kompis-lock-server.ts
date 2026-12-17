@@ -1,6 +1,10 @@
 /**
- * Next.js cookie + companion-guard helpers for Academy exam Kompis pause.
+ * Next.js cookie + Core exam-session helpers for Academy exam Kompis pause.
  * Server-only — do not import from client components.
+ *
+ * Prefer Core `csp_*_academy_exam_session` when applied; keep HMAC cookie as
+ * same-browser secondary gate. Companion checks Core first so clearing the
+ * cookie cannot bypass an active Core session.
  */
 import "server-only";
 import { cookies } from "next/headers";
@@ -16,8 +20,24 @@ import {
   type CspExamKompisLockCheck,
   type CspExamKompisLockPayload,
 } from "./exam-kompis-lock";
+import {
+  beginCoreExamSession,
+  coreSessionToLockPayload,
+  coreSessionToLockPayloadResolved,
+  endCoreExamSession,
+  getCoreExamSessionForAuth,
+} from "./exam-session-core";
 
 export async function getExamKompisLockForUser(userId: string): Promise<CspExamKompisLockCheck> {
+  const core = await getCoreExamSessionForAuth(userId);
+  if (core.available && core.active) {
+    return {
+      active: true,
+      reason: CSP_EXAM_KOMPIS_LOCK_REASON,
+      payload: await coreSessionToLockPayloadResolved(userId, core),
+    };
+  }
+
   const store = await cookies();
   const raw = store.get(CSP_EXAM_KOMPIS_LOCK_COOKIE)?.value ?? null;
   return readExamKompisLock(raw, userId);
@@ -28,8 +48,27 @@ export async function activateExamKompisLock(input: {
   productKey: string;
   courseKey: string;
   mode: "practice" | "certification";
+  /** Authenticated partner client — required to begin Core session (auth.uid()). */
+  supabase?: SupabaseClient;
 }): Promise<{ ok: true; payload: CspExamKompisLockPayload } | { ok: false; error: string }> {
-  const payload = buildExamKompisLockPayload(input);
+  let payload = buildExamKompisLockPayload(input);
+
+  if (input.supabase && input.mode === "certification") {
+    const coreBegin = await beginCoreExamSession(input.supabase, {
+      courseKey: input.courseKey,
+      productKey: input.productKey,
+      mode: input.mode,
+    });
+    if (!coreBegin.ok) {
+      // Fail closed when Core is present but rejected the begin; cookie-only when RPC absent.
+      if (!coreBegin.rpcUnavailable) {
+        return { ok: false, error: coreBegin.error };
+      }
+    } else {
+      payload = coreSessionToLockPayload(input.userId, coreBegin.session, input.courseKey);
+    }
+  }
+
   const sealed = sealExamKompisLock(payload);
   if (!sealed) {
     return { ok: false, error: "exam_lock_secret_missing" };
@@ -39,7 +78,13 @@ export async function activateExamKompisLock(input: {
   return { ok: true, payload };
 }
 
-export async function clearExamKompisLock(): Promise<void> {
+export async function clearExamKompisLock(
+  supabase?: SupabaseClient,
+  reason: "submitted" | "abandoned" | "expired" = "submitted",
+): Promise<void> {
+  if (supabase) {
+    await endCoreExamSession(supabase, reason);
+  }
   const store = await cookies();
   store.set(CSP_EXAM_KOMPIS_LOCK_COOKIE, "", {
     ...examKompisLockCookieOptions(Date.now() - 60_000),

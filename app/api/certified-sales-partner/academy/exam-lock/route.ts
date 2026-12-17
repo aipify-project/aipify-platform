@@ -58,7 +58,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ active: false, abandoned: false });
     }
 
-    await clearExamKompisLock();
+    await clearExamKompisLock(supabase, "abandoned");
     return NextResponse.json({ active: false, abandoned: true });
   } catch {
     return NextResponse.json({ error: "exam_lock_abandon_failed" }, { status: 500 });

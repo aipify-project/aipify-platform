@@ -14,12 +14,18 @@ test("academy start activates exam Kompis lock", () => {
   assert.match(src, /activateExamKompisLock/);
   assert.match(src, /cancelPendingCompanionQueueForExamUser/);
   assert.match(src, /exam_kompis_lock/);
+  assert.match(src, /supabase,/);
 });
 
 test("academy submit clears exam Kompis lock", () => {
   const src = read("app/api/certified-sales-partner/academy/submit/route.ts");
-  assert.match(src, /clearExamKompisLock/);
+  assert.match(src, /clearExamKompisLock\(supabase,\s*"submitted"\)/);
   assert.match(src, /exam_kompis_lock:\s*\{\s*active:\s*false/);
+});
+
+test("exam lock abandon ends Core session", () => {
+  const src = read("app/api/certified-sales-partner/academy/exam-lock/route.ts");
+  assert.match(src, /clearExamKompisLock\(supabase,\s*"abandoned"\)/);
 });
 
 test("companion enqueue rejects during exam lock", () => {
@@ -35,7 +41,15 @@ test("companion shell syncs exam lock", () => {
   assert.match(provider, /fetchExamKompisLockState/);
 });
 
-test("exam lock candidate SQL exists for Agent 1 YES", () => {
+test("lock server prefers Core exam session over cookie", () => {
+  const src = read("lib/certified-sales-partner/academy/exam-kompis-lock-server.ts");
+  assert.match(src, /getCoreExamSessionForAuth/);
+  assert.match(src, /beginCoreExamSession/);
+  assert.match(src, /endCoreExamSession/);
+  assert.match(src, /coreSessionToLockPayloadResolved/);
+});
+
+test("exam lock candidate SQL exists for consolidated YES pack", () => {
   const sql = read(
     "supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql",
   );
