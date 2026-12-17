@@ -46,6 +46,10 @@ import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality
 import type { SellersLiveLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import type { SettlementStatementLabels } from "@/lib/certified-sales-partner/settlement-statement-labels";
 import { CommissionStatementPreview } from "@/components/certified-sales-partner/CommissionStatementPreview";
+import {
+  buildProductCommissionAdminModalLabels,
+  ProductCommissionAdminModal,
+} from "@/components/shared/product-admin/ProductCommissionAdminModal";
 
 export type SellersLiveSection = "overview" | "partners" | "products" | "settlements" | "commissions" | "academy";
 
@@ -951,6 +955,7 @@ function ProductCenterWorkspace({
   const search = useSearchParams();
   const router = useRouter();
   const view = parseProductCenterView(search.get("view"));
+  const [commissionProductKey, setCommissionProductKey] = useState<string | null>(null);
 
   const catalogLocale = (
     ["en", "no", "sv", "da", "pl", "uk", "es"].includes(locale) ? locale : "en"
@@ -1034,7 +1039,7 @@ function ProductCenterWorkspace({
       return;
     }
     if (action === "commission") {
-      router.push(`/platform/sellers/commission-rates?product=${key}`);
+      setCommissionProductKey(productKey);
       return;
     }
     if (action === "stats") {
@@ -1204,6 +1209,28 @@ function ProductCenterWorkspace({
             countDraft: l.productCenterCountDraft,
             listPendingNote: listFromCore ? undefined : l.productsListMissingBody,
           }}
+        />
+      ) : null}
+
+      {commissionProductKey ? (
+        <ProductCommissionAdminModal
+          open
+          onClose={() => setCommissionProductKey(null)}
+          productKey={commissionProductKey}
+          productTitle={
+            catalog.find((p) => p.productKey === commissionProductKey)?.title ??
+            commissionProductKey
+          }
+          sku={catalog.find((p) => p.productKey === commissionProductKey)?.sku ?? null}
+          logoSrc={catalog.find((p) => p.productKey === commissionProductKey)?.logoSrc ?? null}
+          locale={locale}
+          labels={buildProductCommissionAdminModalLabels({
+            title: l.productActionCommission,
+            notConfigured: l.productActionCommissionNotConfigured,
+            frequencyOneTime: l.productActionCommissionOnce,
+            customerPrice: l.registerColCustomerPrice,
+          })}
+          onSaved={onReload}
         />
       ) : null}
     </>

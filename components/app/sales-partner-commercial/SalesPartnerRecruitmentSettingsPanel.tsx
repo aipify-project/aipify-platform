@@ -10,6 +10,7 @@ import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/
 import { SalesPartnerRecruitmentLandingView } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentLandingView";
 import {
   SettingsActionFooter,
+  SettingsGatedCallout,
   SettingsIconWell,
   SettingsSectionCard,
 } from "@/components/app/sales-partner-commercial/settings/SalesPartnerSettingsChrome";
@@ -107,6 +108,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
   const [capabilitiesLoaded, setCapabilitiesLoaded] = useState(false);
   const [design, setDesign] = useState<PageStudioDesignSettings>(defaultPageStudioDesign);
   const [sections, setSections] = useState<PageStudioSectionState[]>(defaultPageStudioSections);
+  const [termsReady, setTermsReady] = useState<boolean | null>(null);
   const slugLocked = draft.status === "published" && Boolean(draft.slugCandidate?.trim());
 
   function templateLabel(id: PageStudioTemplateId): string {
@@ -230,6 +232,28 @@ export function SalesPartnerRecruitmentSettingsPanel({
       cancelled = true;
     };
   }, [labels.retry, organizationName, operatorLocale]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/app/sales-partner/seller-commission-terms?language=${encodeURIComponent(operatorLocale)}`,
+          { credentials: "same-origin", cache: "no-store" },
+        );
+        const data = (await res.json().catch(() => null)) as {
+          readiness?: { hasPublishedTerms?: boolean; blocksRecruitment?: boolean };
+        } | null;
+        if (cancelled) return;
+        setTermsReady(data?.readiness?.hasPublishedTerms === true);
+      } catch {
+        if (!cancelled) setTermsReady(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [operatorLocale]);
 
   function persistCurrentLocaleIntoMap(
     current: RecruitmentLandingDraft,
@@ -509,6 +533,16 @@ export function SalesPartnerRecruitmentSettingsPanel({
           />
         </div>
       </header>
+
+      {termsReady === false ? (
+        <SettingsGatedCallout
+          title={labels.sellerCommissionTermsStatusMissing}
+          body={labels.sellerCommissionTermsRecruitmentBlocked}
+          statusLabel={labels.settingsBadgeRequiresActivation}
+          nextHref="/app/sales-partner/settings?tab=commission"
+          nextLabel={labels.sellerCommissionTermsTab}
+        />
+      ) : null}
 
       <div className="grid gap-4 xl:grid-cols-12">
         <div className="space-y-4 xl:col-span-7">

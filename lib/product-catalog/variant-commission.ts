@@ -29,6 +29,11 @@ export type VariantIntervalCommissionRule = {
   ratePct: number | null;
   currency: string;
   percentBasis: typeof VARIANT_COMMISSION_PERCENT_BASIS;
+  /**
+   * Optional Core `notes` payload (commission admin terms JSON).
+   * Never invent; pass through persist/reload only when present.
+   */
+  adminNotes?: string | null;
 };
 
 /** True when a rule object exists (including explicit 0). False for null/undefined. */
@@ -97,6 +102,12 @@ export function normalizeVariantCommissionRule(
   const base = emptyVariantCommissionRule(currency);
   if (!input) return base;
   const model: VariantCommissionModel = input.model === "percent" ? "percent" : "fixed";
+  const adminNotes =
+    typeof input.adminNotes === "string" && input.adminNotes.trim()
+      ? input.adminNotes.trim()
+      : input.adminNotes === null
+        ? null
+        : undefined;
   if (model === "fixed") {
     const amount =
       input.amountMajor != null && Number.isFinite(input.amountMajor)
@@ -109,6 +120,7 @@ export function normalizeVariantCommissionRule(
       amountMajor: amount,
       ratePct: null,
       currency: (input.currency || currency).toUpperCase(),
+      ...(adminNotes !== undefined ? { adminNotes } : {}),
     };
   }
   const rate =
@@ -123,6 +135,7 @@ export function normalizeVariantCommissionRule(
     ratePct: rate,
     currency: (input.currency || currency).toUpperCase(),
     percentBasis: VARIANT_COMMISSION_PERCENT_BASIS,
+    ...(adminNotes !== undefined ? { adminNotes } : {}),
   };
 }
 

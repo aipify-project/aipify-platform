@@ -1,0 +1,98 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS — FINAL INTEGRATION RESULT
+Agents 1 + 2 + 7 — ONE consolidated RESULT
+Date: 2026-12-17
+
+VERDICT
+ORDINARY CODE: UNIFIED (Agent 1 Core contracts + Agent 7 UI routes + Agent 2 apply gate)
+STAGING SQL: SEALED YES PACK READY — AWAITING OWNER TOKEN YES_STAGING_SELLER_COMMISSION_TERMS_SQL
+PRODUCTION SQL: NOT REQUESTED / NOT APPLIED
+OVERALL_COMPLETE: FALSE (blocked on Staging YES + live journey verify + both Vercel green)
+
+COORDINATION BASE
+- origin/main including merged PR #1078 (Agent 7 UI)
+- Agent 1 prior tip referenced: b66698830 / subsequent trusted-parser work
+- Branch: agent1/product-commission-sales-settlement-complete-v1
+
+------------------------------------------------------------------------
+AGENT 1 — Core and SQL
+------------------------------------------------------------------------
+DONE
+- Trusted allowlist HTML tokenizer (APP server) — regex alone not sufficient
+- Core SQL sanitize remains defense-in-depth; content hash Core-authoritative
+- Application submit gates on published current version (version_id + number + locale)
+- decide_sales_partner_seller_application extended: activate seller seat + bind acceptances
+- Language/locale switch within same version_number does not force reaccept
+- Financial separation preserved (terms document ≠ commission calculation engine)
+- Sealed Staging SQL package with SHA256 + rollback + verify harness
+
+STAGING SQL YES PACK
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+
+CANDIDATES + SHA256
+see YES pack (exact hashes)
+
+------------------------------------------------------------------------
+AGENT 2 — Core integration and verification
+------------------------------------------------------------------------
+DONE (code)
+- Reconciled against main + Agent 1 RPC names
+- Public apply resolves published terms from Core then submits Agent 1 gate params
+- GLC locale assert remains in Core (_sp_seller_commission_terms_assert_locale)
+- Staging verify harness extended for UI aliases + decide membership bind
+
+BLOCKED UNTIL STAGING YES
+- Live authenticated tenant isolation on Staging
+- Live acceptance history / translation publish / reaccept proofs
+- Kompis published-company-terms-only proof (never invent conditions)
+- Closing remaining failed/blocked Staging tests
+
+------------------------------------------------------------------------
+AGENT 7 — UI integration
+------------------------------------------------------------------------
+DONE (code)
+- Admin route /api/app/sales-partner/seller-commission-terms → Agent 1 get/save/publish
+- Public terms route uses p_locale
+- Seller view → get_seller_sales_partner_commission_terms
+- Apply form termsVersion/termsLanguage accepted; APP resolves version_id from Core
+- Existing rich-text editor + terms reader preserved (no parallel editor)
+- UI aliases in SQL for any remaining bundle/upsert callers
+
+VERIFY AFTER STAGING YES + WRITES FLAG
+- save / reload / preview / publish / version history
+- recruitment consent + seller panel accepted terms
+- Design preservation (approved Agent 7 panels)
+
+------------------------------------------------------------------------
+MANDATORY RULES STATUS
+------------------------------------------------------------------------
+One Core / one data source: YES
+No local hardcoded company policies: YES
+Terms never override product commission calculations: YES
+No company-specific workarounds: YES
+No Production SQL without owner YES: YES
+Both Vercel projects green before merge/deploy: PENDING (check after push)
+Staging approval before live Staging verification: REQUIRED (this pack)
+
+------------------------------------------------------------------------
+NEXT OWNER ACTION
+------------------------------------------------------------------------
+1) Reply YES_STAGING_SELLER_COMMISSION_TERMS_SQL to authorize Staging apply of the sealed package
+2) Agent 1 applies Staging SQL in order + runs verify harness
+3) Agent 2 runs live auth isolation / reaccept / Kompis cases
+4) Confirm both Vercel projects green
+5) Only then: ordinary code merge/deploy; Production SQL remains separate YES
+
+GITHUB
+(commit SHA filled after push)
+
+GITHUB COMMIT
+8a9f953ede2bb718a877873e77fcb748654ff4a3
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/8a9f953ede2bb718a877873e77fcb748654ff4a3/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/8a9f953ede2bb718a877873e77fcb748654ff4a3/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/8a9f953ede2bb718a877873e77fcb748654ff4a3/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/8a9f953ede2bb718a877873e77fcb748654ff4a3/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/8a9f953ede2bb718a877873e77fcb748654ff4a3/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/8a9f953ede2bb718a877873e77fcb748654ff4a3/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/8a9f953ede2bb718a877873e77fcb748654ff4a3/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql

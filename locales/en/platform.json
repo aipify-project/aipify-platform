@@ -8922,7 +8922,7 @@
     },
     "commissionRates": {
       "title": "Commission rates",
-      "subtitle": "Read stored commission rates — fixed amount or percentage — from Core. Zero is distinct from not configured."
+      "subtitle": "Administer product commission terms from Core. Open Edit to configure packages, billing intervals, and qualification rules. Zero is distinct from not configured."
     },
     "attribution": {
       "title": "Sales links",
@@ -9361,7 +9361,13 @@
       "productActionChannelUnavailable": "Channel update is not available right now.",
       "productActionCommissionOnce": "One-time commission",
       "productActionCommissionNotConfigured": "Not configured",
-      "percentUnavailable": "Percent commission is available when activated. Save only after Core confirms persistence."
+      "percentUnavailable": "Percent commission is available when activated. Save only after Core confirms persistence.",
+      "ratesStatTotal": "Total products",
+      "ratesStatConfigured": "Configured products",
+      "ratesStatNeedsSetup": "Needs commission setup",
+      "filterAllStatuses": "All statuses",
+      "filterConfigured": "Configured",
+      "filterNeedsSetup": "Needs setup"
     },
     "drawer": {
       "title": "Application details",

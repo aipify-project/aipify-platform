@@ -28,7 +28,8 @@ test("propagation: Platform / APP / Seller / License / Kompis consume shared Cor
     },
     {
       path: "lib/sales-partner-commercial-product/seller-aipify-catalog-load.ts",
-      mustMatch: /buildPartnerStorefrontViewModel|loadPartnerProductVariantsBundle/,
+      mustMatch:
+        /buildPartnerStorefrontViewModel|loadPartnerProductVariantsBundle|enrichCatalogProductsWithApprovedMedia/,
     },
     {
       path: "lib/product-catalog/admin-grant-policy.ts",
@@ -40,7 +41,8 @@ test("propagation: Platform / APP / Seller / License / Kompis consume shared Cor
     },
     {
       path: "components/platform/sellers/ProductShopifyEditor.tsx",
-      mustMatch: /PRODUCT_CONTENT_LOCALES/,
+      // Dynamic GLC locales (Agent 1/2) — never a closed local constant-only path.
+      mustMatch: /PRODUCT_CONTENT_LOCALES|listProductContentLocaleIds/,
     },
   ];
 
@@ -85,5 +87,6 @@ test("GLC: product editor must not declare a parallel seven-locale array literal
     editor,
     /const CONTENT_LOCALES = \["en", "no", "sv", "da", "pl", "uk", "es"\]/,
   );
-  assert.match(editor, /PRODUCT_CONTENT_LOCALES/);
+  // Shared Core locale source — static PRODUCT_CONTENT_LOCALES or dynamic GLC list.
+  assert.match(editor, /PRODUCT_CONTENT_LOCALES|listProductContentLocaleIds/);
 });

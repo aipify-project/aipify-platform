@@ -16,12 +16,15 @@ export const SALES_COMMISSION_CENTER_TABS = [
 
 export type SalesCommissionCenterTab = (typeof SALES_COMMISSION_CENTER_TABS)[number];
 
+/** Legacy `?tab=rules` deep-link — canonical terms admin lives under Settings. */
+export const SALES_COMMISSION_RULES_REDIRECT =
+  "/app/sales-partner/settings?tab=commission" as const;
+
 export function parseSalesCommissionCenterTab(
   raw: string | null | undefined,
-): SalesCommissionCenterTab {
+): SalesCommissionCenterTab | "rules_redirect" {
   const v = (raw ?? "").trim().toLowerCase();
-  // Legacy: general rules editor moved to Settings → Commission Terms.
-  if (v === "rules") return "overview";
+  if (v === "rules") return "rules_redirect";
   if ((SALES_COMMISSION_CENTER_TABS as readonly string[]).includes(v)) {
     return v as SalesCommissionCenterTab;
   }

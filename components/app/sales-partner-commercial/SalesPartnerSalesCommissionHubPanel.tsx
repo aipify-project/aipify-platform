@@ -32,6 +32,7 @@ import {
 } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 import {
   parseSalesCommissionCenterTab,
+  SALES_COMMISSION_RULES_REDIRECT,
   salesCommissionCenterTabHref,
   type SalesCommissionCenterTab,
 } from "@/lib/sales-partner-commercial-product/sales-commission-center-tabs";
@@ -58,10 +59,19 @@ export function SalesPartnerSalesCommissionHubPanel({
 }: Props) {
   const params = useSearchParams();
   const router = useRouter();
-  const tab = useMemo(
-    (): SalesCommissionCenterTab => parseSalesCommissionCenterTab(params.get("tab")),
+  const parsedTab = useMemo(
+    () => parseSalesCommissionCenterTab(params.get("tab")),
     [params],
   );
+
+  useEffect(() => {
+    if (parsedTab === "rules_redirect") {
+      router.replace(SALES_COMMISSION_RULES_REDIRECT);
+    }
+  }, [parsedTab, router]);
+
+  const tab: SalesCommissionCenterTab =
+    parsedTab === "rules_redirect" ? "overview" : parsedTab;
 
   const [ledgerKind, setLedgerKind] = useState<MerchantLedgerStatusKind | null>(null);
   const [ledgerLoading, setLedgerLoading] = useState(false);
@@ -71,12 +81,6 @@ export function SalesPartnerSalesCommissionHubPanel({
 
   const ledgerSurface =
     tab === "sales" || tab === "commissions" || tab === "settlements" ? tab : null;
-
-  useEffect(() => {
-    if (params.get("tab") === "rules") {
-      router.replace("/app/sales-partner/settings?tab=commission");
-    }
-  }, [params, router]);
 
   useEffect(() => {
     if (!licenseActive || !ledgerSurface) {
@@ -524,11 +528,12 @@ export function SalesPartnerSalesCommissionHubPanel({
         <div className="space-y-4">
           <SalesPartnerProductCommissionPanel labels={labels} locale={locale} />
           <p className="text-sm text-[#64748B]">
+            {labels.sellerCommissionTermsFinancialSeparation}{" "}
             <Link
-              href="/app/sales-partner/settings?tab=commission"
-              className="font-medium text-[#7950DF] underline-offset-2 hover:underline"
+              href={SALES_COMMISSION_RULES_REDIRECT}
+              className="font-medium text-[#6366F1] underline-offset-2 hover:underline"
             >
-              {labels.settingsTabCommissionTerms}
+              {labels.sellerCommissionTermsTab}
             </Link>
           </p>
         </div>

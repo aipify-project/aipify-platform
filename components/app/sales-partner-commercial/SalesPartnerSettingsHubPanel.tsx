@@ -6,7 +6,7 @@ import { Mail, Megaphone, Percent, Settings2, Store } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
-import { SalesPartnerCommissionTermsPanel } from "./SalesPartnerCommissionTermsPanel";
+import { SalesPartnerSellerCommissionTermsAdminPanel } from "./SalesPartnerSellerCommissionTermsAdminPanel";
 import { CommerceIntegrationCenterPanel } from "./CommerceIntegrationCenterPanel";
 import {
   SettingsPageHeader,
@@ -43,7 +43,7 @@ const VISIBLE_TABS: VisibleSettingsTab[] = [
 
 /**
  * Settings Center — horizontal icon+label tabs (PR #869 chrome).
- * Visible: Recruitment · Commission Terms · Tracking and store · Sales emails.
+ * Visible: Recruitment · Commission terms · Tracking and store · Sales emails.
  * Legacy ?tab=program|settlement deep links redirect to functional destinations.
  * Program capacity: authoritative license/entitlement (Sellers + Core snapshot).
  * Settlement administration: Sales → Settlements.
@@ -86,7 +86,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
     },
     {
       id: "commission",
-      label: labels.settingsTabCommissionTerms,
+      label: labels.sellerCommissionTermsTab,
       href: "/app/sales-partner/settings?tab=commission",
       icon: Percent,
     },
@@ -141,7 +141,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         <SalesPartnerEmailTemplatesAdminPanel labels={labels} locale={locale} />
       ) : null}
       {visibleTab === "commission" ? (
-        <SalesPartnerCommissionTermsPanel labels={labels} locale={locale} />
+        <SalesPartnerSellerCommissionTermsAdminPanel labels={labels} locale={locale} />
       ) : null}
       {visibleTab === "tracking" ? (
         <CommerceIntegrationCenterPanel labels={labels} />

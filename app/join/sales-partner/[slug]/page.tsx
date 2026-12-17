@@ -81,6 +81,7 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
         <PublicRecruitmentApplyForm
           slug={page.slug}
           applyActivated={PUBLIC_RECRUITMENT_APPLY_ACTIVATED}
+          language={locale}
           labels={{
             fullName: t(`${NS}.publicApplyFullName`),
             email: t(`${NS}.publicApplyEmail`),
@@ -91,6 +92,36 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
             invalid: t(`${NS}.publicApplyInvalid`),
             duplicate: t(`${NS}.publicApplyDuplicate`),
             retry: t(`${NS}.publicApplyRetry`),
+            consentLabel: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.consentLabel",
+            ),
+            consentRequired: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.consentRequired",
+            ),
+            termsMissing: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.termsMissing",
+            ),
+            termsUnavailable: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.termsUnavailable",
+            ),
+            staleVersion: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.staleVersion",
+            ),
+            versionLabel: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.versionLabel",
+            ),
+            effectiveLabel: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.effectiveLabel",
+            ),
+            companyFallback: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.companyFallback",
+            ),
+            openFullDocument: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.openDocument",
+            ),
+            closeDocument: t(
+              "customerApp.salesPartnerCommercial.sellerCommissionTerms.closeDocument",
+            ),
           }}
         />
       </section>

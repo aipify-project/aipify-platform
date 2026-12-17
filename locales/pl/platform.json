@@ -8925,7 +8925,7 @@
     },
     "commissionRates": {
       "title": "Stawki prowizji",
-      "subtitle": "Odczytaj zapisane stawki prowizji — kwota stała lub procent — z Core. Zero różni się od braku konfiguracji."
+      "subtitle": "Zarządzaj warunkami prowizji produktów z Core. Otwórz Edytuj, aby skonfigurować pakiety, okresy rozliczeniowe i reguły kwalifikacji. Zero nie jest tym samym, co brak konfiguracji."
     },
     "attribution": {
       "title": "Linki sprzedażowe",
@@ -9364,7 +9364,13 @@
       "productActionChannelUnavailable": "Aktualizacja kanału jest teraz niedostępna.",
       "productActionCommissionOnce": "Prowizja jednorazowa",
       "productActionCommissionNotConfigured": "Nie skonfigurowano",
-      "percentUnavailable": "Prowizja procentowa jest dostępna po aktywacji. Zapisuj tylko po potwierdzeniu przez Core."
+      "percentUnavailable": "Prowizja procentowa jest dostępna po aktywacji. Zapisuj tylko po potwierdzeniu przez Core.",
+      "ratesStatTotal": "Łącznie produktów",
+      "ratesStatConfigured": "Skonfigurowane produkty",
+      "ratesStatNeedsSetup": "Wymaga konfiguracji prowizji",
+      "filterAllStatuses": "Wszystkie statusy",
+      "filterConfigured": "Skonfigurowane",
+      "filterNeedsSetup": "Wymaga konfiguracji"
     },
     "drawer": {
       "title": "Szczegóły wniosku",

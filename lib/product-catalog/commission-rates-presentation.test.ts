@@ -23,6 +23,7 @@ function rate(partial: Partial<VariantCommissionListRow> & Pick<VariantCommissio
     createdAt: null,
     vatLabel: "exclusive",
     ...partial,
+    notes: partial.notes ?? null,
   };
 }
 

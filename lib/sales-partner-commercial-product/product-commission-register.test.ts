@@ -375,7 +375,10 @@ assert.ok(
   assert.equal(model.rows.length, 1);
   assert.equal(model.rows[0]?.name, "Widget");
   assert.equal(model.rows[0]?.referencePriceLabel, "100 NOK");
-  assert.equal(model.rows[0]?.commissionLabel, "20 NOK");
+  assert.equal(
+    model.rows[0]?.commissionLabel,
+    "20 NOK — one-time, after first payment",
+  );
   assert.equal(model.rows[0]?.commissionConfigured, true);
   assert.equal(model.rows[0]?.commissionStatus, "configured");
   assert.equal(model.rows[0]?.canPromote, true);
@@ -407,7 +410,7 @@ assert.ok(
   });
   assert.equal(
     csp.rows[0]?.productLinkPath,
-    "/p/csp-abcdef012345/kompis_web?channel=referral_link",
+    "/p/csp-abcdef012345/kompis_web?channel=referral_link&variant=standard&interval=month",
   );
   assert.equal(csp.rows[0]?.canPromote, true);
 }

@@ -52,6 +52,7 @@ export type CoreVariantCommissionRuleRow = {
   percent_basis?: string | null;
   active?: boolean;
   effective_from?: string;
+  notes?: string | null;
 };
 
 export type CoreVariantRow = {
@@ -93,6 +94,8 @@ export type VariantCommissionListRow = {
   effectiveFrom: string | null;
   createdAt: string | null;
   vatLabel: "exclusive";
+  /** Core notes — may encode commission admin terms JSON. */
+  notes: string | null;
 };
 
 function asInterval(raw: string | undefined): ProductBillingInterval | null {
@@ -125,6 +128,8 @@ function commissionFromCore(
 ): VariantIntervalCommissionRule | null {
   const match = (rows ?? []).find((r) => r.billing_interval === interval);
   if (!match) return null;
+  const notes =
+    typeof match.notes === "string" && match.notes.trim() ? match.notes.trim() : null;
   return normalizeVariantCommissionRule(
     {
       active: match.active !== false,
@@ -133,6 +138,7 @@ function commissionFromCore(
       ratePct: match.rate_pct == null ? null : Number(match.rate_pct),
       currency: (match.currency || fallbackCurrency).toUpperCase(),
       percentBasis: VARIANT_COMMISSION_PERCENT_BASIS,
+      adminNotes: notes,
     },
     fallbackCurrency,
   );
@@ -255,6 +261,7 @@ export function mapCoreListToVariantCommissionRows(raw: unknown): VariantCommiss
         effectiveFrom: typeof r.effective_from === "string" ? r.effective_from : null,
         createdAt: typeof r.created_at === "string" ? r.created_at : null,
         vatLabel: "exclusive" as const,
+        notes: typeof r.notes === "string" && r.notes.trim() ? r.notes.trim() : null,
       },
     ];
   });
@@ -688,6 +695,7 @@ async function persistOneCommission(
     rate_pct?: number | null;
     active?: boolean;
     currency?: string;
+    notes?: string | null;
   } | null = null;
   try {
     const { data, error } = await supabase.rpc("get_effective_csp_variant_commission", {
@@ -713,6 +721,7 @@ async function persistOneCommission(
       rate_pct?: number | null;
       active?: boolean;
       currency?: string;
+      notes?: string | null;
       error?: string;
     };
     if (payload.error === "forbidden") {
@@ -723,7 +732,14 @@ async function persistOneCommission(
     const message = e instanceof Error ? e.message : String(e);
     return { saved: false, unchanged: false, error: { ok: false, error: "rpc_error", detail: message } };
   }
-  if (sameCommission(current, rule)) {
+  const nextNotes =
+    typeof rule.adminNotes === "string" && rule.adminNotes.trim()
+      ? rule.adminNotes.trim()
+      : null;
+  const currentNotes =
+    typeof current?.notes === "string" && current.notes.trim() ? current.notes.trim() : null;
+  const notesUnchanged = nextNotes === currentNotes;
+  if (sameCommission(current, rule) && notesUnchanged) {
     return { saved: false, unchanged: true };
   }
   const args = commissionPayloadArgs(rule);
@@ -738,7 +754,10 @@ async function persistOneCommission(
     p_active: args.p_active,
     p_effective_from: new Date().toISOString(),
     p_supersedes_id: null,
-    p_notes: null,
+    p_notes:
+      typeof rule.adminNotes === "string" && rule.adminNotes.trim()
+        ? rule.adminNotes.trim()
+        : null,
   });
   if (!upsert.ready) {
     return { saved: false, unchanged: false, error: mapRpcError(upsert) };
