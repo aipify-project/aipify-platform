@@ -1027,20 +1027,75 @@ function ProductCenterWorkspace({
   };
 
   async function onProductAction(productKey: string, action: "pause" | "activate" | string) {
-    if (action !== "pause" && action !== "activate") return;
+    const idempotencyKey = `plat-lifecycle-${productKey}-${action}-${Date.now()}`;
     try {
-      const res = await fetch("/api/platform/sellers/products/channels", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          product_key: productKey,
-          publish_sale: action === "activate",
-        }),
-      });
-      if (res.ok) onReload();
+      if (action === "pause" || action === "activate") {
+        const res = await fetch("/api/platform/sellers/products/channels", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            product_key: productKey,
+            publish_sale: action === "activate",
+          }),
+        });
+        if (res.ok) onReload();
+        return;
+      }
+
+      if (action === "moveUp" || action === "moveDown") {
+        const res = await fetch("/api/platform/sellers/products/lifecycle", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "reorder",
+            product_key: productKey,
+            direction: action === "moveUp" ? "up" : "down",
+            idempotency_key: idempotencyKey,
+          }),
+        });
+        if (res.ok) onReload();
+        return;
+      }
+
+      if (action === "archive") {
+        const res = await fetch("/api/platform/sellers/products/lifecycle", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "set_lifecycle",
+            product_key: productKey,
+            lifecycle_status: "archived",
+            reason: "platform_admin_archive_request",
+            idempotency_key: idempotencyKey,
+          }),
+        });
+        if (res.ok) onReload();
+        return;
+      }
+
+      if (action === "delete") {
+        const confirmed =
+          typeof window !== "undefined" ? window.confirm(productActionLabels.delete) : false;
+        if (!confirmed) return;
+        const res = await fetch("/api/platform/sellers/products/lifecycle", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "delete",
+            product_key: productKey,
+            reason: "platform_admin_delete_request",
+            confirmation: true,
+            idempotency_key: idempotencyKey,
+          }),
+        });
+        if (res.ok) onReload();
+      }
     } catch {
-      // Fail closed — leave row unchanged; menu already used permanent channel API.
+      // Fail closed — leave row unchanged; Core RPCs are authoritative.
     }
   }
 
@@ -1089,6 +1144,8 @@ function ProductCenterWorkspace({
           }}
           actionLabels={productActionLabels}
           canToggleSaleChannel
+          canReorder={listFromCore}
+          canArchive={listFromCore}
           onProductAction={onProductAction}
           labels={{
             colImage: l.registerColImage,

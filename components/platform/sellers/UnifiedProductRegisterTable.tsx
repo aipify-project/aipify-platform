@@ -109,6 +109,8 @@ export function UnifiedProductRegisterTable({
   onEditProduct,
   actionLabels,
   canToggleSaleChannel = true,
+  canReorder = false,
+  canArchive = false,
   onProductAction,
 }: {
   products: UnifiedCatalogProduct[];
@@ -121,6 +123,10 @@ export function UnifiedProductRegisterTable({
   /** Shared ellipsis menu labels — when set, replaces the single Edit button. */
   actionLabels?: ProductAdminActionLabels;
   canToggleSaleChannel?: boolean;
+  /** True when Core reorder RPC is available (Staging applied / Production after YES). */
+  canReorder?: boolean;
+  /** True when Core lifecycle archive RPC is available. */
+  canArchive?: boolean;
   onProductAction?: (
     productKey: string,
     action: ProductAdminActionId,
@@ -368,7 +374,8 @@ export function UnifiedProductRegisterTable({
                           items={buildProductAdminActionItems(actionLabels, {
                             productKey: product.productKey,
                             salePublished: product.sale.visibleInStore,
-                            canReorder: false,
+                            canReorder: canReorder && listFromCore,
+                            canArchive: canArchive && listFromCore,
                             canToggleSaleChannel,
                             hrefs: platformProductAdminHrefs(product.productKey),
                           })}

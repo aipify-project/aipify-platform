@@ -31,10 +31,10 @@ COMMISSION_ENGINE_COMPLETE = PARTIAL (calc+Core persist Staging PASS; sale→set
 COMMISSION_PERSISTENCE_VERIFIED = TRUE (Staging Core upsert/get_effective/list)
 SALES_ATTRIBUTION_VERIFIED = FALSE (needs authenticated synthetic sale E2E)
 SETTLEMENT_FLOW_VERIFIED = FALSE (manual settlement UI not re-proven this round)
-PRODUCT_REGISTER_COMPLETE = PARTIAL (Agent 7 menu live; reorder/archive Core Staging applied; UI wire pending Agent 7)
+PRODUCT_REGISTER_COMPLETE = PARTIAL (Agent 7 menu live; reorder/archive Core Staging applied; Platform UI wired to lifecycle API)
 APP_PRODUCT_STORE_COMPLETE = PARTIAL (preserve design; not re-audited this round)
 SELLER_PRODUCT_CATALOG_COMPLETE = PARTIAL (#1070 merged)
-SHARED_PRODUCT_ACTIONS_COMPLETE = PARTIAL (menu shared; move/archive/delete need Agent 7 → new RPCs)
+SHARED_PRODUCT_ACTIONS_COMPLETE = PARTIAL (menu shared; Platform move/archive/delete → /api/platform/sellers/products/lifecycle; delete stays gated on deleteEligible)
 ADMIN_LICENSE_ACTIVATION_COMPLETE = FALSE (APP nav gap remains; wait Production YES + Phase 3)
 ENTITLEMENT_PROPAGATION_VERIFIED = PARTIAL (Staging writers v2 PASS; Production not applied; APP nav defect open)
 GLOBAL_LANGUAGE_PROPAGATION_VERIFIED = FALSE (Agent 2)
@@ -56,6 +56,7 @@ PHASE 3 ROOT CAUSE (APP missing Bedrift despite Platform licensed)
 - Production still needs YES packs + authenticated org E2E (no real customer grants)
 
 NEXT (continue without waiting)
-- Agent 7: wire ProductAdminActionsMenu move/archive/delete to Staging lifecycle RPCs
-- Agent 2: GLC dynamic locale + Kompis commercial reads
 - Agent 1: synthetic sale→qualification→ledger Staging harness; consolidate owner QA
+- Agent 2: GLC dynamic locale + Kompis commercial reads
+- Agent 7: authenticated visual QA on Platform product menu reorder/archive
+- Production YES packs remain blocked (no Production SQL)
