@@ -449,7 +449,7 @@ export function CertifiedSalesPartnerExamPanel({
     !isPracticeRun &&
     (exam?.issues_certificate === true ||
       (exam?.certification_live === true && exam?.mode !== "practice") ||
-      (exam == null && presentation.certificationLive && requestedMode !== "practice"));
+      (exam == null && presentation.certificationLive));
 
   if (
     requestedMode !== "practice" &&
