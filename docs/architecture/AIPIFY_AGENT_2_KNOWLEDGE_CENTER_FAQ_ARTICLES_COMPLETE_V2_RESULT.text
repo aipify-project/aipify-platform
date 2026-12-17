@@ -79,10 +79,14 @@ PRODUCTION_E2E_VERIFIED=false
 CODE_LIVE=true
   PR #1102 MERGED · merge SHA 617605a0927c7d3b36205fc5203e5b7e1269095f
   Both Production Vercel SUCCESS for merge SHA
-  aipify-platform: https://vercel.com/unonight-platform-s-projects/aipify-platform/6m2tf1MsmzuiZ53WiwLVCMJ1bcpc
-  aipify-platform-iz5z: https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/5woUTJk645PLLPnoUXPb6YjmJD3i
-  Note: CODE_LIVE covers ordinary icon/test/docs only — not Pack E SQL / Kompis ask E2E.
+  Note: prior CODE_LIVE covered ordinary icons/docs.
+STAGING_COMPLETE=true (2026-12-18)
+  Staging RESULT: docs/architecture/AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_STAGING_RESULT.text
+  Production YES pack: docs/platform/AIPIFY_KC_V2_STAGING_COMPLETE_PRODUCTION_YES_PACK.text
+  Pack E + durable translation applied on Staging only.
+  Bulk actor E2E PASS is Staging-URL/env gated (Production remains MISSING).
 OVERALL_COMPLETE=false
+  Requires Production apply of Pack E + durable TX + Production bulk YES + live verification.
 
 ════════════════════════════════════════════════════════════════════════
 OUTSTANDING EXACT YES TOKENS

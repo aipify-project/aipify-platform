@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { listCoreTranslationJobs } from "@/lib/platform-knowledge-translation/core-job-store";
 import { listMemoryTranslationJobs } from "@/lib/platform-knowledge-translation/job-store";
 
 export async function GET() {
@@ -10,11 +11,21 @@ export async function GET() {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+    const coreJobs = await listCoreTranslationJobs(supabase);
+    if (coreJobs) {
+      return NextResponse.json({
+        ok: true,
+        persistence: "core_rpc",
+        jobs: coreJobs,
+        note: "Jobs loaded from durable Core translation store.",
+      });
+    }
+
     return NextResponse.json({
       ok: true,
       persistence: "memory_dev",
       jobs: listMemoryTranslationJobs(),
-      note: "Durable Core job storage requires a separate owner YES. Listed jobs are process-local.",
+      note: "Durable Core job storage unavailable on this environment. Listed jobs are process-local.",
     });
   } catch {
     return NextResponse.json({ error: "jobs_failed" }, { status: 500 });

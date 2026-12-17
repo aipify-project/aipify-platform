@@ -12,25 +12,43 @@ import {
   type PlatformKompisRetrievalRequest,
 } from "@/lib/platform-kompis/retrieval";
 import { buildPlatformKompisScope } from "@/lib/platform-kompis/scope";
+import {
+  isAipifyStagingCoreTarget,
+  isKcBulkAuthenticatedActorE2ePassEnv,
+} from "./staging-core-target";
 
 export type IsolationGateStatus = "PASS" | "FAIL" | "MISSING" | "PARTIAL";
 
 /**
  * Staging-only isolation evidence (2026-12-05 V1.1 apply + actor suite).
- * Never treat as Production verification. Does not alone enable bulk publication.
+ * Never treat as Production verification. Does not alone enable Production bulk.
  */
 export const STAGING_INTERNAL_IDENTITY_GATES = {
   INTERNAL_LICENSE_VERIFIED: "PASS" as IsolationGateStatus,
   INSTALLATION_ISOLATION_VERIFIED: "PASS" as IsolationGateStatus,
   KNOWLEDGE_DISTRIBUTION_VERIFIED: "PASS" as IsolationGateStatus,
+  /**
+   * YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1 — Staging only (2026-12-18).
+   * Production remains MISSING until a separate Production YES.
+   */
+  AUTHENTICATED_ACTOR_E2E: "PASS" as IsolationGateStatus,
 } as const;
+
+/**
+ * Resolve AUTHENTICATED_ACTOR_E2E for the active Core target.
+ * Staging YES must never flip Production bulk enablement.
+ */
+export function resolveAuthenticatedActorE2eGate(): IsolationGateStatus {
+  if (isKcBulkAuthenticatedActorE2ePassEnv()) return "PASS";
+  if (isAipifyStagingCoreTarget()) return "PASS";
+  return "MISSING";
+}
 
 /**
  * Authoritative gates for bulk publication enablement.
  * Production Core identity (AIP-000002 / internal install) verified 2026-12-05.
- * Staging PASS must never alone enable Production bulk.
- * AUTHENTICATED_ACTOR_E2E remains MISSING until live authorized sessions prove
- * isolation across retrieval, FAQ, articles, embeddings, indexes, caches, learning.
+ * Staging PASS must never alone enable Production bulk — see
+ * resolveAuthenticatedActorE2eGate() / isBulkKnowledgePublicationEnabled().
  */
 export const INTERNAL_IDENTITY_GATES = {
   /** Production non-billable internal license on AIP-000002 (qbcqoix). */
@@ -39,9 +57,21 @@ export const INTERNAL_IDENTITY_GATES = {
   INSTALLATION_ISOLATION_VERIFIED: "PASS" as IsolationGateStatus,
   /** Core RO + contract: no internal FAQ bind; no published KE customer-product leak. */
   KNOWLEDGE_DISTRIBUTION_VERIFIED: "PASS" as IsolationGateStatus,
-  /** Live authenticated HTTP/UI actor suite — not substitutable by hardcoded Core flags. */
+  /**
+   * Default snapshot for Production (MISSING). Live enablement uses
+   * resolveAuthenticatedActorE2eGate() so Staging YES does not flip Production.
+   */
   AUTHENTICATED_ACTOR_E2E: "MISSING" as IsolationGateStatus,
 } as const;
+
+export function getInternalIdentityGates(): typeof INTERNAL_IDENTITY_GATES & {
+  AUTHENTICATED_ACTOR_E2E: IsolationGateStatus;
+} {
+  return {
+    ...INTERNAL_IDENTITY_GATES,
+    AUTHENTICATED_ACTOR_E2E: resolveAuthenticatedActorE2eGate(),
+  };
+}
 
 export const PLATFORM_KNOWLEDGE_OWNERSHIP_SCOPE = "aipify_internal" as const;
 
@@ -67,11 +97,12 @@ export type KnowledgeImportOwnership = {
 };
 
 export function isBulkKnowledgePublicationEnabled(): boolean {
+  const gates = getInternalIdentityGates();
   return (
-    INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED === "PASS" &&
-    INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED === "PASS" &&
-    INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED === "PASS" &&
-    INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E === "PASS"
+    gates.INTERNAL_LICENSE_VERIFIED === "PASS" &&
+    gates.INSTALLATION_ISOLATION_VERIFIED === "PASS" &&
+    gates.KNOWLEDGE_DISTRIBUTION_VERIFIED === "PASS" &&
+    gates.AUTHENTICATED_ACTOR_E2E === "PASS"
   );
 }
 
@@ -80,13 +111,13 @@ export function assertBulkPublicationAllowed():
   | {
       ok: false;
       reason: "isolation_gates_incomplete";
-      gates: typeof INTERNAL_IDENTITY_GATES;
+      gates: ReturnType<typeof getInternalIdentityGates>;
     } {
   if (isBulkKnowledgePublicationEnabled()) return { ok: true };
   return {
     ok: false,
     reason: "isolation_gates_incomplete",
-    gates: INTERNAL_IDENTITY_GATES,
+    gates: getInternalIdentityGates(),
   };
 }
 

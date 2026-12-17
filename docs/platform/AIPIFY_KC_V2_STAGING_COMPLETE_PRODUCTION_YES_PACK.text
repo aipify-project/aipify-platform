@@ -1,0 +1,95 @@
+AIPIFY KC V2 — STAGING COMPLETE → PRODUCTION YES PACK
+Date: 2026-12-18 | Agent 2
+Status: STAGING_GATES_PASS · PRODUCTION_NOT_APPLIED
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw (separate YES required per package)
+GitHub tip: 18fb15fdd (PR https://github.com/aipify-project/aipify-platform/pull/1106)
+Pack E SQL commit (unchanged): ca8c84381cfe543675587582b80c482c98f3763a
+Durable TX SQL path: docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
+
+HARD STOPS
+  No Production SQL / protected writes without exact token below.
+  No blanket draft publish (Pack E = approved-only).
+  No Website Kompis frozen chain changes.
+  No paid translation mass-run (separate tariff YES).
+  Seller #1098 owner QA remains separate / not claimed.
+
+════════════════════════════════════════════════════════════════════════
+STAGING EVIDENCE (executed 2026-12-18)
+════════════════════════════════════════════════════════════════════════
+1) Pack E applied (exact SHA256) → approved platform_admin published
+   verify: backup_rows=2 · platform_admin_filter_item_count≥2
+   freshness_ok=1 · archived_still_in_filter=0 · draft_leak=0
+   platform_leak_to_public=0 · platform_leak_to_app=0
+2) FAQ/article CRUD Staging fixtures → in filter (platform_crud_in_filter=2)
+3) public_aipify Staging fixture filter=1 · privileged_leak_to_public=0
+4) APP audience filter includes app fixture · no platform leak
+5) Durable translation tables + RPCs present · job persist/fail/retry→queued
+   marker KC_V2_STG_TX_JOB_8811 status=queued
+6) Production RO intact after Staging work: public_aipify_item_count=662 · published_n=664
+7) Unit: retrieval isolation · CSV · GLC dynamic locales · Staging gate resolver
+
+════════════════════════════════════════════════════════════════════════
+PRODUCTION EXECUTION ORDER (after separate YES)
+════════════════════════════════════════════════════════════════════════
+A. YES_KC_LIVE_PUBLISH_PLATFORM_ADMIN_APPROVED_V1
+B. YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
+C. YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1  (code/env — not Pack E SQL)
+   Prefer: set AIPIFY_KC_BULK_AUTHENTICATED_ACTOR_E2E=PASS on Production
+   only after authenticated Platform actor E2E evidence attached.
+   Do not rely on Staging URL detection for Production.
+
+════════════════════════════════════════════════════════════════════════
+A — PACK E (platform_admin approved-only)
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_LIVE_PUBLISH_PLATFORM_ADMIN_APPROVED_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_approved_only=true
+confirm_no_draft_publish=true
+confirm_staging_first_done=true
+projected_rows≈2 (RO 2026-12-17)
+
+forward_SHA256: 3503ae7404462d29e9178868df10f97daf59b79046f39f44b1bbeaedcf03c4c9
+rollback_SHA256: 3115119907b0212e6ce9f68ef00414b14228040e42c0ab38c8ccfa0b6dab8991
+verify_SHA256: 9101b150b2c9b41a7dda98b6c748e56267f1aa28eb5a719fb9cf99d4c3240fa4
+FORWARD: docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1.sql
+ROLLBACK: docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_rollback.sql
+VERIFY: docs/platform/sql-candidates/20261217220000_kc_live_publish_platform_admin_approved_v1_verify_readonly.sql
+Expected: platform_admin_filter_item_count > 0; public_aipify count unchanged by Pack E alone.
+
+════════════════════════════════════════════════════════════════════════
+B — DURABLE TRANSLATION JOB STORAGE
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_draft_until_approved=true
+confirm_no_auto_publish=true
+confirm_no_parallel_translation_engine=true
+confirm_staging_applied=true
+
+forward_SHA256: 201033c919da29b07ce77445d1bff06b543351a1d53daab929ed28e6b8c7bfa0
+rollback_SHA256: fa2264a15ee73267fe9c58751d5efa41432e683c1192c0a450f5e729a9236c65
+FORWARD: docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_v1.sql
+ROLLBACK: docs/platform/sql-candidates/20261208190000_platform_knowledge_translation_jobs_rollback_v1.sql
+Expected: create/list RPCs exist; APP routes prefer core_rpc persistence.
+
+════════════════════════════════════════════════════════════════════════
+C — BULK AUTHENTICATED ACTOR E2E (Production)
+════════════════════════════════════════════════════════════════════════
+TOKEN: YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1
+confirm_env=qbcqoixhrvhnuwphefvw
+confirm_no_blanket_publish_all=true
+confirm_no_customer_wk_distribution=true
+confirm_preview_confirm_audit_required=true
+confirm_staging_complete=true
+
+Code already Staging-gated via Core URL / AIPIFY_KC_BULK_AUTHENTICATED_ACTOR_E2E.
+Production enablement: set AIPIFY_KC_BULK_AUTHENTICATED_ACTOR_E2E=PASS on both
+Vercel Production projects after this YES (protected config — separate apply).
+
+════════════════════════════════════════════════════════════════════════
+RELATED RESULT
+════════════════════════════════════════════════════════════════════════
+docs/architecture/AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_RESULT.text
+
+END
