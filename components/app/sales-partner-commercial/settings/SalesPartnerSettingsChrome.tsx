@@ -126,7 +126,7 @@ export function SettingsSectionCard({
   footer,
   className = "",
 }: {
-  title: string;
+  title?: string;
   description?: string;
   icon?: LucideIcon;
   statusLabel?: string;
@@ -136,31 +136,38 @@ export function SettingsSectionCard({
   className?: string;
 }) {
   const Icon = icon;
+  const showHeader = Boolean(title || description || Icon || statusLabel);
   return (
     <section className={`${AppLayoutClasses.card} space-y-4 ${className}`}>
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-3">
-          {Icon ? (
-            <span
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7C3AED]"
-              aria-hidden
-            >
-              <Icon className="h-4 w-4" />
-            </span>
-          ) : null}
-          <div className="min-w-0 space-y-1">
-            <h2 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">
-              {title}
-            </h2>
-            {description ? (
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{description}</p>
+      {showHeader ? (
+        <header className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
+            {Icon ? (
+              <span
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7C3AED]"
+                aria-hidden
+              >
+                <Icon className="h-4 w-4" />
+              </span>
+            ) : null}
+            {title || description ? (
+              <div className="min-w-0 space-y-1">
+                {title ? (
+                  <h2 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">
+                    {title}
+                  </h2>
+                ) : null}
+                {description ? (
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">{description}</p>
+                ) : null}
+              </div>
             ) : null}
           </div>
-        </div>
-        {statusLabel ? (
-          <AipifyStatusBadge kind={statusKind ?? "information"} label={statusLabel} />
-        ) : null}
-      </header>
+          {statusLabel ? (
+            <AipifyStatusBadge kind={statusKind ?? "information"} label={statusLabel} />
+          ) : null}
+        </header>
+      ) : null}
       {children}
       {footer ? (
         <div className="border-t border-[color:var(--aipify-border)] pt-4">{footer}</div>

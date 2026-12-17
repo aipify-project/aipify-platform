@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Mail, Megaphone, Percent, Settings2, Store } from "lucide-react";
+import { Mail, Megaphone, Percent, Store } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
@@ -116,12 +116,42 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
     ? (tab as VisibleSettingsTab)
     : "recruitment";
 
+  const pageHeader = (() => {
+    switch (visibleTab) {
+      case "commission":
+        return {
+          title: labels.sellerCommissionTermsTitle,
+          subtitle: labels.sellerCommissionTermsSubtitle,
+          icon: Percent,
+        };
+      case "tracking":
+        return {
+          title: labels.settingsTabTracking,
+          subtitle: labels.settingsTrackingBody,
+          icon: Store,
+        };
+      case "communication":
+        return {
+          title: labels.settingsTabCommunication,
+          subtitle: labels.emailAdminSubtitle ?? labels.settingsIntro ?? labels.settingsSubtitle,
+          icon: Mail,
+        };
+      case "recruitment":
+      default:
+        return {
+          title: labels.settingsTabRecruitment,
+          subtitle: labels.settingsIntro ?? labels.settingsSubtitle,
+          icon: Megaphone,
+        };
+    }
+  })();
+
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
       <SettingsPageHeader
-        title={labels.settingsTitle}
-        subtitle={labels.settingsIntro ?? labels.settingsSubtitle}
-        icon={Settings2}
+        title={pageHeader.title}
+        subtitle={pageHeader.subtitle}
+        icon={pageHeader.icon}
       />
 
       <SettingsTabNav

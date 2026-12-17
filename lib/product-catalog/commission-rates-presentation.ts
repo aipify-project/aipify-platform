@@ -4,7 +4,7 @@
  * null slots are absent from Core list; explicit 0 remains 0. Percent estimate only when price known.
  */
 
-import { getCanonicalProduct } from "@/lib/product-catalog/registry";
+import { CANONICAL_PRODUCT_REGISTRY, getCanonicalProduct } from "@/lib/product-catalog/registry";
 import {
   previewVariantCommissionExVat,
   VARIANT_COMMISSION_PERCENT_BASIS,
@@ -80,9 +80,20 @@ export type CommissionProductSection = {
   productKey: string;
   productTitle: string;
   editHref: string;
+  logoSrc: string | null;
   currentRows: CommissionPresentationRow[];
   historicalRows: CommissionPresentationRow[];
 };
+
+function registryOrderIndex(productKey: string): number {
+  const index = CANONICAL_PRODUCT_REGISTRY.findIndex((row) => row.productKey === productKey);
+  return index >= 0 ? index : 10_000;
+}
+
+function logoFor(productKey: string): string | null {
+  const def = getCanonicalProduct(productKey);
+  return def?.logoSrc?.trim() || def?.heroImagePath?.trim() || null;
+}
 
 function productTitleFor(productKey: string, locale: ProductCatalogLocaleCode): string {
   const def = getCanonicalProduct(productKey);
@@ -196,6 +207,7 @@ export function buildCommissionRatesPresentation(input: {
         productKey,
         productTitle: title,
         editHref,
+        logoSrc: logoFor(productKey),
         currentRows: [],
         historicalRows: [],
       };
@@ -205,7 +217,18 @@ export function buildCommissionRatesPresentation(input: {
     else section.historicalRows.push(presentation);
   }
 
-  return [...byProduct.values()].sort((a, b) => a.productKey.localeCompare(b.productKey));
+  for (const section of byProduct.values()) {
+    const intervalRank = (interval: string) =>
+      interval === "month" ? 0 : interval === "year" ? 1 : interval === "one_time" ? 2 : 3;
+    section.currentRows.sort((a, b) => {
+      if (a.variantKey !== b.variantKey) return a.variantKey.localeCompare(b.variantKey);
+      return intervalRank(a.billingInterval) - intervalRank(b.billingInterval);
+    });
+  }
+
+  return [...byProduct.values()].sort(
+    (a, b) => registryOrderIndex(a.productKey) - registryOrderIndex(b.productKey),
+  );
 }
 
 /** True when a billing period has a configured customer price (incl. explicit 0). */

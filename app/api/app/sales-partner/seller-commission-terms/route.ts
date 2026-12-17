@@ -16,8 +16,33 @@ import {
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   toPublicSellerCommissionTerms,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+import { listDraftLocales } from "@/lib/global-language-center/draft-store";
+import { listCustomerActiveGlobalLocales } from "@/lib/global-language-center/locale-registry";
+import { TRANSLATION_ADAPTER_POLICY } from "@/lib/global-language-center/translation-adapter";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
+
+function contentLocalesPayload() {
+  const metadataLocales = listDraftLocales();
+  const rows = listCustomerActiveGlobalLocales({ metadataLocales });
+  return {
+    contentLocales: rows.map((row) => ({
+      id: row.id,
+      label: row.nativeName || row.displayName || row.id,
+      bcp47: row.bcp47,
+      flagSrc: row.flagSrc,
+      flagEmoji: row.flagEmoji,
+      source: row.source,
+    })),
+    contentLocalesSource:
+      metadataLocales.length > 0 ? ("glc_metadata_plus_bootstrap" as const) : ("bootstrap" as const),
+    translation: {
+      paidCallsAllowed: TRANSLATION_ADAPTER_POLICY.paidCallsAllowed,
+      requiresOwnerYesForProvider: TRANSLATION_ADAPTER_POLICY.requiresOwnerYesForProvider,
+      neverAutoPublish: TRANSLATION_ADAPTER_POLICY.neverAutoPublish,
+    },
+  };
+}
 
 function mapWorkspace(payload: Record<string, unknown>, language: string) {
   const draft =
@@ -86,6 +111,7 @@ export async function GET(request: Request) {
           writesActivated: false,
           coreAvailable: false,
           notice: "seller_commission_terms_writer_not_activated",
+          ...contentLocalesPayload(),
         },
         { headers: NO_STORE },
       );
@@ -111,6 +137,7 @@ export async function GET(request: Request) {
           writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
           coreAvailable: false,
           notice: "seller_commission_terms_core_pending",
+          ...contentLocalesPayload(),
         },
         { headers: NO_STORE },
       );
@@ -129,6 +156,7 @@ export async function GET(request: Request) {
         writesActivated: true,
         coreAvailable: true,
         history: Array.isArray(payload.history) ? payload.history : [],
+        ...contentLocalesPayload(),
       },
       { headers: NO_STORE },
     );
