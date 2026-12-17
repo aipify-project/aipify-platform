@@ -1,0 +1,28 @@
+AIPIFY_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1_YES_PACK
+Protected SQL — owner approval required before Production apply.
+
+PURPOSE
+Agent 1 Core contracts so Agent 7 shared ProductAdminActionsMenu can enable:
+  move up/down · pause/activate (lifecycle) · archive · safe delete
+without permanently disabled buttons.
+
+FORWARD
+docs/platform/sql-candidates/csp_product_lifecycle_reorder_archive_v1.sql
+SHA256: 74db8332c5ccd815694a80b6f930f916d800f64be2b761a41cb0c84f46f6e4d0
+
+STAGING
+Applied on auedugihkduoaikfusqe (2026-12-17). Production blocked.
+
+RPCs
+- admin_reorder_csp_sales_product(product_key, up|down, idempotency)
+- admin_set_csp_sales_product_lifecycle(product_key, active|paused|archived, reason, idempotency)
+- admin_delete_csp_sales_product_if_safe(..., confirmation) — blocked when financial/commission/entitlement refs exist; Stripe untouched
+
+TS CONTRACT
+lib/product-catalog/product-lifecycle-core.ts
+
+ROLLBACK
+DROP the three functions; columns display_rank + lifecycle_status may remain (additive, nondestructive).
+
+SUGGESTED OWNER TOKEN
+YES_PRODUCTION_CSP_PRODUCT_LIFECYCLE_REORDER_ARCHIVE_V1

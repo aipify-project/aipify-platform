@@ -1,0 +1,39 @@
+AIPIFY_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2_YES_PACK
+Protected SQL — owner approval required before Production apply.
+
+STATUS
+- Production SQL APPLY: STOPPED
+- Staging auedugihkduoaikfusqe: APPLIED + VERIFIED (v1 chain 8/8 + v2 3/3)
+- SUPERSEDES corrected_v1 writers for defects A–D (CHK expansion pack remains base)
+
+OWNER DEFECTS ADDRESSED
+A. Disabled module with NULL expiry receives trial expires_at; paid/lifetime NULL preserved
+B. Dependencies use effective (non-expired) entitlement/module; fail-open removed
+C. Projection failure revokes entitlement — never returns ok with orphan active grant
+D. Rollback refuses to shrink product_chk while ANY expanded-key history rows exist
+
+FORWARD
+docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v2.sql
+SHA256: 1f88b72f0ece6847fad446151050acbc1acf873e171076fe88ac8f1baa092ffa
+
+ROLLBACK
+docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v2_rollback.sql
+SHA256: 2590d5d7bbc4e2ea896090c7c0b3d933aee60162812432339a74e6680d69c423
+
+STAGING VERIFY
+docs/platform/sql-candidates/admin_commercial_entitlement_registry_propagation_corrected_v2_staging_verify.sql
+SHA256: d440d0ee69e4d4c235e76b9dac2ac1839a5fb631d9af3c41f43559d8b448c990
+
+STAGING EVIDENCE
+v1 chain: ok pass=8
+v2: T09_trial_expiry_on_disabled_null PASS
+    T10_addon_blocked_expired_primary PASS
+    T11_paid_lifetime_preserved PASS
+
+CONSTRAINTS
+- No Production apply until YES naming THIS pack
+- No real customer grants by Cursor
+- Include prior corrected_v1 forward if Production never received it
+
+SUGGESTED OWNER TOKEN
+YES_PRODUCTION_ADMIN_COMMERCIAL_ENTITLEMENT_REGISTRY_PROPAGATION_CORRECTED_V2
