@@ -106,13 +106,16 @@ PRODUCTION_SQL_APPLIED = FALSE
 OVERALL_COMPLETE = FALSE
 
 GITHUB COMMIT
-341cd390224fcbea9b6916122833e984d82f4b40
+Tip: f43dd7fb318f27786354f11d1e3aa51d0ab3966b
+Artifacts: 341cd390224fcbea9b6916122833e984d82f4b40
+https://github.com/aipify-project/aipify-platform/commit/f43dd7fb318f27786354f11d1e3aa51d0ab3966b
 
-FILE LINKS (replace COMMIT after push)
-https://github.com/aipify-project/aipify-platform/blob/341cd390224fcbea9b6916122833e984d82f4b40/docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3.sql
-https://github.com/aipify-project/aipify-platform/blob/341cd390224fcbea9b6916122833e984d82f4b40/docs/platform/sql-candidates/admin_commercial_entitlement_reconcile_privilege_fix_v4.sql
-https://github.com/aipify-project/aipify-platform/blob/341cd390224fcbea9b6916122833e984d82f4b40/docs/platform/sql-candidates/csp_percent_commission_settlement_activate_v4.sql
-https://github.com/aipify-project/aipify-platform/blob/341cd390224fcbea9b6916122833e984d82f4b40/docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5.sql
-https://github.com/aipify-project/aipify-platform/blob/341cd390224fcbea9b6916122833e984d82f4b40/docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/341cd390224fcbea9b6916122833e984d82f4b40/docs/platform/sql-candidates/csp_product_lifecycle_safe_delete_fail_closed_v4.sql
-https://github.com/aipify-project/aipify-platform/blob/341cd390224fcbea9b6916122833e984d82f4b40/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_RESULT.text
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/admin_commercial_entitlement_expired_regrant_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/admin_commercial_entitlement_reconcile_privilege_fix_v4.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_percent_commission_settlement_activate_v4.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_commission_terms_driven_settlement_v5_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/sql-candidates/csp_product_lifecycle_safe_delete_fail_closed_v4.sql
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/f43dd7fb318f27786354f11d1e3aa51d0ab3966b/docs/platform/AIPIFY_AGENT_1_COMMERCIAL_V4_FINAL_CORRECTION_PRODUCTION_YES_PACK.text
