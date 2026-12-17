@@ -6,8 +6,9 @@ CORE / SQL: unchanged from V4 YES pack — NOT APPLIED (awaiting owner YES)
 IDENTITY / SHARED KOMPIS: Agent 2 — Core exam-session still pending YES
 
 WO: AIPIFY_AGENT_7_ACADEMY_INTERACTIVE_LEARNING_QUIZ_COMPLETE_V5.text
-V5 PR: https://github.com/aipify-project/aipify-platform/pull/1099
-V5 HEAD: dd7950a6a
+V5 PR: https://github.com/aipify-project/aipify-platform/pull/1099 (MERGED)
+V5 merge: 5b0678e5fa8e5739272cfb8427003714c223a36b
+V5 feature HEAD: 6e379ce7a733eadfabf89e803b20398d25f85ecd
 
 ================================================================================
 0. PRIOR REQUIREMENTS RETRIEVED / MISSING
@@ -102,7 +103,9 @@ CERTIFICATE_ISSUER_VERIFIED: TRUE from V4 unit contracts (unchanged)
 CERTIFICATE_PDF_VERIFIED: TRUE from V4 (unchanged)
 LOCALIZATION_VERIFIED: PARTIAL (new keys en/no/sv/da/pl/uk/es; visual long-string QA pending)
 VISUAL_QA_VERIFIED: VISUAL_QA_BLOCKED (no owner session screenshots this turn)
-CODE_LIVE: PARTIAL (V4 merge LIVE when Production Ready; V5 pending push/green)
+CODE_LIVE: TRUE for interactive UI (V5 merge 5b0678e5; Production Ready both projects:
+  aipify-platform 8xv3pqkme · aipify-platform-iz5z htx45ygp3)
+  Core SQL / catalog publish / exam-session YES still NOT APPLIED
 OWNER_UI_E2E: false
 OVERALL_COMPLETE: false
 
