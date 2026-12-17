@@ -1,128 +1,263 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
-  buildSellerCommissionTermsStarterHtml,
-  evaluateSellerCommissionTermsReadiness,
-  normalizeSellerCommissionTermsDraft,
-  toPublicSellerCommissionTerms,
-  validateTermsAcceptancePayload,
-  type SellerCommissionTermsDocument,
+  assertTermsAreNotCommissionEngine,
+  evaluateRecruitmentTermsGate,
+  hashSellerCommissionTermsBody,
+  parseSellerCommissionTermsDocument,
+  sellerRequiresTermsReacceptance,
+  SELLER_COMMISSION_TERMS_CONTRACT_ID,
+  SELLER_COMMISSION_TERMS_CORE_RPCS,
+  SELLER_COMMISSION_TERMS_SETTINGS_HREF,
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
+  validateApplicationTermsAcceptance,
+  validateSellerCommissionTermsDraft,
+  type SellerCommissionTermsPublicView,
+  type SellerCommissionTermsVersionSnapshot,
 } from "./seller-commission-terms";
-import { sanitizeSellerCommissionTermsHtml } from "./seller-commission-terms-sanitize";
+import {
+  sanitizeSellerCommissionTermsHtml,
+  sellerCommissionTermsBodyIsEmpty,
+} from "./seller-commission-terms-sanitize";
 
-test("sanitize strips scripts and unsafe hrefs", () => {
-  const html = sanitizeSellerCommissionTermsHtml(
-    `<p onclick="alert(1)">Hello</p><a href="javascript:alert(1)">x</a><script>evil()</script><a href="https://customer.example/terms">ok</a>`,
-  );
-  assert.equal(html.includes("<script"), false);
-  assert.equal(html.toLowerCase().includes("onclick"), false);
-  assert.equal(html.includes("javascript:"), false);
-  assert.match(html, /https:\/\/customer\.example\/terms/);
-});
+assert.equal(SELLER_COMMISSION_TERMS_CONTRACT_ID, "sales_partner_seller_commission_terms_v1");
+assert.equal(SELLER_COMMISSION_TERMS_WRITES_ACTIVATED, false);
+assert.equal(
+  SELLER_COMMISSION_TERMS_SETTINGS_HREF,
+  "/app/sales-partner/settings?tab=commission",
+);
 
-test("normalize draft requires title and body", () => {
-  assert.equal(normalizeSellerCommissionTermsDraft({ title: "", bodyHtml: "<p>x</p>" }).ok, false);
-  assert.equal(normalizeSellerCommissionTermsDraft({ title: "Terms", bodyHtml: "" }).ok, false);
-  const ok = normalizeSellerCommissionTermsDraft({
-    title: " Seller terms ",
-    bodyHtml: "<p>Body</p><script>x</script>",
-    language: "NO",
+const finance = assertTermsAreNotCommissionEngine();
+assert.equal(finance.termsDocumentIsCalculationEngine, false);
+assert.equal(finance.ratesSource, "product_variant_billing_interval_core");
+
+// Sanitize strips scripts / event handlers; keeps headings and links.
+{
+  const dirty =
+    '<h2 onclick="alert(1)">Seller relationship</h2><p>Earn after qualification.</p>' +
+    '<a href="javascript:alert(1)">bad</a><a href="https://example.com/x">ok</a>' +
+    "<script>evil()</script>";
+  const clean = sanitizeSellerCommissionTermsHtml(dirty);
+  assert.equal(clean.includes("script"), false);
+  assert.equal(clean.includes("onclick"), false);
+  assert.equal(clean.includes("javascript:"), false);
+  assert.match(clean, /<h2>/);
+  assert.match(clean, /https:\/\/example\.com\/x/);
+  assert.equal(sellerCommissionTermsBodyIsEmpty(clean), false);
+  assert.equal(sellerCommissionTermsBodyIsEmpty("<p>   </p>"), true);
+}
+
+// Draft validation
+{
+  const bad = validateSellerCommissionTermsDraft({
+    title: "",
+    locale: "en",
+    bodyHtml: "<p></p>",
+    idempotencyKey: "k1",
+  });
+  assert.equal(bad.ok, false);
+
+  const good = validateSellerCommissionTermsDraft({
+    title: "Acme seller terms",
+    locale: "en",
+    bodyHtml: "<h2>Commission</h2><p>Product rates apply.</p>",
+    idempotencyKey: "k1",
+  });
+  assert.equal(good.ok, true);
+  if (good.ok) {
+    assert.equal(good.value.contentHash.length, 64);
+    assert.equal(
+      good.value.contentHash,
+      hashSellerCommissionTermsBody(good.value.bodyHtmlSanitized),
+    );
+  }
+}
+
+const published: SellerCommissionTermsVersionSnapshot = {
+  versionId: "11111111-1111-1111-1111-111111111111",
+  versionNumber: 2,
+  locale: "en",
+  title: "Acme seller terms",
+  bodyHtmlSanitized: "<p>Terms</p>",
+  contentHash: hashSellerCommissionTermsBody("<p>Terms</p>"),
+  status: "published",
+  publishedAt: "2026-12-17T00:00:00.000Z",
+  effectiveAt: "2026-12-17T00:00:00.000Z",
+};
+
+// Recruitment gate: missing / draft / published
+{
+  assert.equal(evaluateRecruitmentTermsGate({ published: null }).ok, false);
+  const draftOnly = evaluateRecruitmentTermsGate({
+    published: { ...published, status: "draft", publishedAt: null },
+  });
+  assert.equal(draftOnly.ok, false);
+  if (!draftOnly.ok) assert.equal(draftOnly.reason, "terms_draft_only");
+
+  const ready = evaluateRecruitmentTermsGate({ published });
+  assert.equal(ready.ok, true);
+}
+
+const publicView: SellerCommissionTermsPublicView = {
+  organizationId: "org-a",
+  programId: "prog-a",
+  companyDisplayName: "Acme",
+  companyLogoPath: "/logo.png",
+  versionId: published.versionId,
+  versionNumber: published.versionNumber,
+  locale: published.locale,
+  title: published.title,
+  bodyHtmlSanitized: published.bodyHtmlSanitized,
+  contentHash: published.contentHash,
+  publishedAt: published.publishedAt!,
+  effectiveAt: published.effectiveAt!,
+};
+
+// Acceptance: consent, stale version, cross-company, happy path
+{
+  const unchecked = validateApplicationTermsAcceptance({
+    consentAccepted: false,
+    organizationId: "org-a",
+    programId: "prog-a",
+    applicantIdentity: "seller@example.com",
+    acceptedVersionId: publicView.versionId,
+    acceptedVersionNumber: publicView.versionNumber,
+    acceptedLocale: "en",
+    acceptedContentHash: publicView.contentHash,
+    published: publicView,
+  });
+  assert.equal(unchecked.ok, false);
+  if (!unchecked.ok) assert.equal(unchecked.reason, "consent_required");
+
+  const stale = validateApplicationTermsAcceptance({
+    consentAccepted: true,
+    organizationId: "org-a",
+    programId: "prog-a",
+    applicantIdentity: "seller@example.com",
+    acceptedVersionId: publicView.versionId,
+    acceptedVersionNumber: 1,
+    acceptedLocale: "en",
+    acceptedContentHash: publicView.contentHash,
+    published: publicView,
+  });
+  assert.equal(stale.ok, false);
+  if (!stale.ok) assert.equal(stale.reason, "stale_or_invalid_version");
+
+  const cross = validateApplicationTermsAcceptance({
+    consentAccepted: true,
+    organizationId: "org-b",
+    programId: "prog-a",
+    applicantIdentity: "seller@example.com",
+    acceptedVersionId: publicView.versionId,
+    acceptedVersionNumber: publicView.versionNumber,
+    acceptedLocale: "en",
+    acceptedContentHash: publicView.contentHash,
+    published: publicView,
+  });
+  assert.equal(cross.ok, false);
+  if (!cross.ok) assert.equal(cross.reason, "cross_company_forbidden");
+
+  const ok = validateApplicationTermsAcceptance({
+    consentAccepted: true,
+    organizationId: "org-a",
+    programId: "prog-a",
+    applicantIdentity: "seller@example.com",
+    acceptedVersionId: publicView.versionId,
+    acceptedVersionNumber: publicView.versionNumber,
+    acceptedLocale: "en",
+    acceptedContentHash: publicView.contentHash,
+    published: publicView,
   });
   assert.equal(ok.ok, true);
-  if (ok.ok) {
-    assert.equal(ok.title, "Seller terms");
-    assert.equal(ok.language, "no");
-    assert.equal(ok.bodyHtml.includes("script"), false);
-  }
-});
+}
 
-test("readiness blocks recruitment without published terms", () => {
-  const blocked = evaluateSellerCommissionTermsReadiness(null);
-  assert.equal(blocked.blocksRecruitment, true);
-  assert.equal(blocked.reason, "missing_published_terms");
+// Language switch alone never requires reacceptance — version_number only.
+{
+  assert.equal(
+    sellerRequiresTermsReacceptance({
+      acceptedVersionNumber: 2,
+      currentPublishedVersionNumber: 2,
+    }),
+    false,
+  );
+  assert.equal(
+    sellerRequiresTermsReacceptance({
+      acceptedVersionNumber: 2,
+      currentPublishedVersionNumber: 3,
+    }),
+    true,
+  );
+  assert.equal(
+    sellerRequiresTermsReacceptance({
+      acceptedVersionNumber: null,
+      currentPublishedVersionNumber: 1,
+    }),
+    true,
+  );
+}
 
-  const published: SellerCommissionTermsDocument = {
-    documentId: "d1",
-    organizationId: "org",
-    sellerProgramId: "prog",
-    language: "en",
-    title: "Terms",
-    bodyHtml: "<p>OK</p>",
+// Core snake_case → UI document mapping (Agent 7 panels).
+{
+  const doc = parseSellerCommissionTermsDocument({
+    version_id: "22222222-2222-2222-2222-222222222222",
+    version_number: 3,
+    locale: "no",
+    title: "Vilkår",
+    body_html_sanitized: "<p>Godkjente vilkår</p>",
+    content_hash: "a".repeat(64),
     status: "published",
-    version: 2,
-    effectiveAt: "2026-12-01T00:00:00.000Z",
-    publishedAt: "2026-12-01T00:00:00.000Z",
-    updatedAt: null,
-    companyDisplayName: "Acme",
-    companyLogoUrl: null,
-  };
-  const ready = evaluateSellerCommissionTermsReadiness(published);
-  assert.equal(ready.blocksRecruitment, false);
-  assert.equal(ready.publishedVersion, 2);
-});
-
-test("public projection never returns drafts", () => {
-  const draft: SellerCommissionTermsDocument = {
-    documentId: "d1",
-    organizationId: "org",
-    sellerProgramId: "prog",
-    language: "en",
-    title: "Draft",
-    bodyHtml: "<p>secret</p>",
-    status: "draft",
-    version: null,
-    effectiveAt: null,
-    publishedAt: null,
-    updatedAt: null,
-    companyDisplayName: "Acme",
-    companyLogoUrl: null,
-  };
-  assert.equal(toPublicSellerCommissionTerms(draft), null);
-});
-
-test("acceptance requires explicit consent and rejects stale versions", () => {
-  assert.equal(
-    validateTermsAcceptancePayload({ accepted: false, termsVersion: 1, language: "en" }).ok,
-    false,
-  );
-  assert.equal(
-    validateTermsAcceptancePayload({
-      accepted: true,
-      termsVersion: 1,
-      language: "en",
-      expectedPublishedVersion: 2,
-    }).ok,
-    false,
-  );
-  const ok = validateTermsAcceptancePayload({
-    accepted: true,
-    termsVersion: 3,
-    language: "sv",
-    expectedPublishedVersion: 3,
+    organization_id: "org-a",
+    program_id: "prog-a",
+    company_display_name: "Acme",
   });
-  assert.equal(ok.ok, true);
-  if (ok.ok) {
-    assert.equal(ok.termsVersion, 3);
-    assert.equal(ok.language, "sv");
-  }
-});
+  assert.ok(doc);
+  assert.equal(doc?.version, 3);
+  assert.equal(doc?.language, "no");
+  assert.equal(doc?.versionId, "22222222-2222-2222-2222-222222222222");
+  assert.equal(doc?.contentHash?.length, 64);
+}
 
-test("starter template includes required sections", () => {
-  const html = buildSellerCommissionTermsStarterHtml({
-    sellerRelationship: "Seller relationship",
-    commissionAndQualification: "Commission and qualification",
-    settlementAndPayouts: "Settlement and payouts",
-    refundsAndCancellations: "Refunds and cancellations",
-    marketingRules: "Marketing rules",
-    termination: "Termination",
-    otherConditions: "Other company-specific conditions",
-    placeholderHint: "Describe here",
-  });
-  assert.match(html, /Seller relationship/);
-  assert.match(html, /Commission and qualification/);
-  assert.match(html, /Settlement and payouts/);
-  assert.match(html, /Refunds and cancellations/);
-  assert.match(html, /Marketing rules/);
-  assert.match(html, /Termination/);
-  assert.match(html, /Other company-specific conditions/);
-});
+// SQL candidates — final correction contract
+{
+  const root = process.cwd();
+  const termsSql = readFileSync(
+    join(root, SELLER_COMMISSION_TERMS_CORE_RPCS.sqlCandidate),
+    "utf8",
+  );
+  assert.match(termsSql, /_sp_seller_commission_terms_sanitize_html/);
+  assert.match(termsSql, /_sp_seller_commission_terms_content_hash/);
+  assert.match(termsSql, /p_body_html text/);
+  assert.doesNotMatch(termsSql, /p_body_html_sanitized text,/);
+  assert.doesNotMatch(termsSql, /p_content_hash text,/);
+  assert.match(termsSql, /platform_language_definitions/);
+  assert.match(termsSql, /sp_seller_terms_one_draft_per_locale_uidx/);
+  assert.match(termsSql, /get_seller_sales_partner_commission_terms/);
+  assert.match(termsSql, /reaccept_seller_sales_partner_commission_terms/);
+  assert.match(termsSql, /NOT a commission calculation engine/i);
+  assert.match(termsSql, /version_number is distinct from v_pub\.version_number/);
+  assert.doesNotMatch(
+    termsSql,
+    /v_accepted\.content_hash is distinct from v_pub\.content_hash/,
+  );
+
+  const gateSql = readFileSync(
+    join(root, SELLER_COMMISSION_TERMS_CORE_RPCS.recruitmentGateSqlCandidate),
+    "utf8",
+  );
+  assert.match(gateSql, /consent_required/);
+  assert.match(gateSql, /terms_missing/);
+  assert.match(gateSql, /stale_or_invalid_version/);
+  assert.match(gateSql, /for update/);
+  assert.match(gateSql, /publish_sales_partner_recruitment_landing/);
+  assert.match(gateSql, /locale_versions/);
+  assert.doesNotMatch(gateSql, /p_accepted_terms_content_hash/);
+
+  const rollbackSql = readFileSync(
+    join(root, SELLER_COMMISSION_TERMS_CORE_RPCS.rollbackSqlCandidate),
+    "utf8",
+  );
+  assert.match(rollbackSql, /YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1/);
+}
+
+console.log("seller-commission-terms.test.ts: ok");

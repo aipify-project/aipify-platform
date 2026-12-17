@@ -614,7 +614,8 @@
       "cicScopeOrdersSales": "Zamówienia i informacje o sprzedaży",
       "cicScopeInventory": "Magazyn",
       "cicScopeWebhooks": "Powiadomienia ze sklepu",
-      "cicScopeGenericRead": "Dostęp do odczytu wymagany dla tego połączenia"
+      "cicScopeGenericRead": "Dostęp do odczytu wymagany dla tego połączenia",
+      "tabCommissionTerms": "Warunki prowizji"
     },
     "recruitment": {
       "title": "Strona rekrutacji",

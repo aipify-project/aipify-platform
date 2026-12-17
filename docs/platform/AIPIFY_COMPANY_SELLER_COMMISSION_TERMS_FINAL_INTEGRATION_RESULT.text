@@ -1,0 +1,100 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS — FINAL INTEGRATION RESULT
+Date: 2026-12-17
+Agents: 1 (Core/SQL) · 2 (integration/verification) · 7 (UI)
+Base: origin/main @ 84dd0f197 (includes merged PR #1078 Agent 7 UX)
+Agent 1 tip integrated: a4e0015b5 / b66698830 YES pack lineage + language-switch SQL correction
+
+-----------------------------------------------------------------------------
+OVERALL
+-----------------------------------------------------------------------------
+OVERALL_COMPLETE = FALSE
+Reason: Staging SQL not applied (owner YES required); live customer/seller journey
+E2E on Staging therefore not executed. App/Core wiring is integrated on one branch.
+
+PRODUCTION_SQL_APPLIED = FALSE
+STAGING_SQL_APPLIED = FALSE
+STAGING_LIVE_E2E = BLOCKED_PENDING_STAGING_SQL_YES
+BOTH_VERCEL_GREEN = NOT_RECHECKED_THIS_ROUND (PR deploy after push)
+
+-----------------------------------------------------------------------------
+WHAT WAS INTEGRATED (one Core)
+-----------------------------------------------------------------------------
+1. Branch reset onto origin/main (#1078 Seller Commission Terms admin/consent UX).
+2. Cherry-picked Agent 1 Core contract + final SQL sanitize/i18n/atomic gate + YES stamps.
+3. Corrected reacceptance rule in SQL: version_number only (language/locale switch of the
+   same published version must NOT force reacceptance). Content-hash compare removed.
+4. Trusted Node HTML sanitize: DOMParser in browser; token-tree allowlist walk in Node
+   (not regex document rewrite). Core SQL still re-sanitizes and hashes authoritatively.
+5. Agent 7 UI panels kept (SalesPartnerSellerCommissionTermsAdminPanel, reader, apply
+   consent). API routes under /api/app|public/.../seller-commission-terms now call Agent 1
+   RPCs (get_sales_partner_seller_commission_terms / save draft / publish /
+   get_public_... / get_seller_...).
+6. Recruitment apply payload aligned to Core: acceptedTermsVersionId + versionNumber +
+   locale (hash Core-authoritative; not accepted from client for persistence).
+7. Publish from admin sends confirmation: true + idempotencyKey (Core gate).
+8. Kompis merchant drafting assist: isCompanySellerCommissionTermsDraftQuery — structure
+   help only; never invents company conditions or product rates; points to settings?tab=commission.
+9. Unit tests: seller-commission-terms.test.ts PASS (sanitize, draft, gate, acceptance,
+   language reaccept rule, Core JSON→UI map, SQL contract assertions).
+
+-----------------------------------------------------------------------------
+SEALED STAGING / PRODUCTION SQL PACKAGE (corrected)
+-----------------------------------------------------------------------------
+STEP 1 — Terms Core
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+SHA256: f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
+Token (Staging): YES_STAGING_SELLER_COMMISSION_TERMS_V1
+Token (Production): YES_PRODUCTION_SELLER_COMMISSION_TERMS_V1
+
+STEP 2 — Recruitment + atomic application gate
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+SHA256: 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+Token (Staging): YES_STAGING_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+Token (Production): YES_PRODUCTION_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+Depends on: STEP 1
+
+ROLLBACK
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+SHA256: efcc09eb05b60c9cb29412cad146dc99ff9018d7919b1b8cf6fd2eba4bff6481
+Token: YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1
+(History tables retained by default.)
+
+STAGING VERIFY HARNESS (do not run on Production)
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+SHA256: 82f8fef990e05ae2ae9e20fd51f6fdfc02cbf26649e28f4de376388b91537dca
+RPC: select public._sp_seller_commission_terms_staging_verify_v1();
+
+Manifest: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sha256.txt
+
+-----------------------------------------------------------------------------
+CONTRACT GUARANTEES
+-----------------------------------------------------------------------------
+- One Core · one authoritative data source · no hardcoded company policies
+- Terms document ≠ commission calculation engine (rates stay product/settlement Core)
+- Published terms required before recruitment applications
+- Application → approval → seller membership → accepted terms history chain (SQL RPCs)
+- Independent locale translations per version_number; language change alone ≠ reaccept
+- Historical agreements / commissions / settlements preserved (rollback non-destructive)
+- GLC: platform_language_definitions consumed dynamically in Core locale assert
+- Kompis reads/guides; never invents published company conditions
+
+-----------------------------------------------------------------------------
+REMAINING BEFORE OVERALL_COMPLETE
+-----------------------------------------------------------------------------
+1. Owner YES for Staging STEP 1 + STEP 2 (exact tokens above) — then apply Staging only.
+2. Agent 2 live Staging isolation + acceptance/history + apply/consent cases.
+3. Full customer + seller journey proof (draft→publish→recruit→accept→seller panel).
+4. Both Vercel projects green on the integration PR.
+5. Separate Production YES (never reuse Staging apply).
+
+-----------------------------------------------------------------------------
+AGENT NOTES
+-----------------------------------------------------------------------------
+Agent 1: SQL package corrected for language-switch reaccept; SHA256 resealed.
+Agent 2: Reconciled onto main+#1078+A1 Core; UI APIs + apply + Kompis + tests.
+Agent 7: Existing rich-text admin/reader preserved; wired to final Core RPCs.
+
+END OF RESULT.
+
+GITHUB COMMIT
+dc62b9c4590e45a40a932e0433c315ea3c96c8d6

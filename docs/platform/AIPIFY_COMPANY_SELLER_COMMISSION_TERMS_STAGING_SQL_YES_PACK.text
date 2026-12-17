@@ -1,0 +1,62 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS
+CORRECTED STAGING SQL YES PACK (Agent 1 + Agent 2 + Agent 7 final integration)
+Date: 2026-12-17
+
+Production remains APPLY_BLOCKED. This pack is Staging-only until separate Production YES.
+
+Reply with the exact token string for each step to authorize Staging apply.
+
+-----------------------------------------------------------------------------
+STEP 1 — Terms Core (sanitize, multilingual versions, seller access, language-safe reaccept)
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+SHA256: f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
+Token: YES_STAGING_SELLER_COMMISSION_TERMS_V1
+
+STEP 2 — Recruitment + atomic application gate
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+SHA256: 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+Token: YES_STAGING_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+Depends on: STEP 1
+
+-----------------------------------------------------------------------------
+ROLLBACK (executable; history-preserving by default)
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+SHA256: efcc09eb05b60c9cb29412cad146dc99ff9018d7919b1b8cf6fd2eba4bff6481
+Token: YES_STAGING_ROLLBACK_SELLER_COMMISSION_TERMS_V1
+
+-----------------------------------------------------------------------------
+STAGING VERIFY (after STEP 1+2; never on Production)
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+SHA256: 82f8fef990e05ae2ae9e20fd51f6fdfc02cbf26649e28f4de376388b91537dca
+RPC: select public._sp_seller_commission_terms_staging_verify_v1();
+
+Live auth cases (Agent 2 after apply):
+- company A owner save draft + publish
+- company B cannot read company A drafts
+- script HTML persists sanitized only + Core hash
+- seller membership: current + accepted + history
+- language switch same version_number → reacceptance_required = false
+- anon apply rejects missing consent / stale version
+- concurrent publish rejects stale application acceptance
+
+-----------------------------------------------------------------------------
+CORRECTION vs prior pack (a199b397…)
+-----------------------------------------------------------------------------
+Reacceptance flag no longer compares content_hash across locales of the same
+version_number. Language changes alone do not require new acceptance.
+
+-----------------------------------------------------------------------------
+FLAGS
+-----------------------------------------------------------------------------
+STAGING_SQL_APPLIED = FALSE
+PRODUCTION_SQL_APPLIED = FALSE
+OVERALL_COMPLETE = FALSE
+
+RESULT
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
+
+GITHUB COMMIT
+dc62b9c4590e45a40a932e0433c315ea3c96c8d6
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/dc62b9c4590e45a40a932e0433c315ea3c96c8d6/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/dc62b9c4590e45a40a932e0433c315ea3c96c8d6/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql

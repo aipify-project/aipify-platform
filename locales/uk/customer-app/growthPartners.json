@@ -614,7 +614,8 @@
       "cicScopeOrdersSales": "Замовлення та інформація про продажі",
       "cicScopeInventory": "Склад",
       "cicScopeWebhooks": "Сповіщення магазину",
-      "cicScopeGenericRead": "Доступ для читання, потрібний для цього підключення"
+      "cicScopeGenericRead": "Доступ для читання, потрібний для цього підключення",
+      "tabCommissionTerms": "Умови комісії"
     },
     "recruitment": {
       "title": "Сторінка рекрутингу",

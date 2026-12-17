@@ -8,12 +8,14 @@ import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-co
 import { createClient } from "@/lib/supabase/server";
 import {
   parseSellerCommissionTermsDocument,
+  sellerRequiresTermsReacceptance,
+  SELLER_COMMISSION_TERMS_CORE_RPCS,
   toPublicSellerCommissionTerms,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
 /**
- * Seller-authorized terms view — current published + accepted version.
- * Scoped by product company ownership when provided.
+ * Seller-authorized terms view — current published + accepted version + history.
+ * Uses Agent 1 Core RPC. Reacceptance is version_number only (not language).
  */
 export async function GET(request: Request) {
   try {
@@ -29,14 +31,23 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const language = (url.searchParams.get("language") ?? "en").trim().toLowerCase() || "en";
     const companyId = url.searchParams.get("company")?.trim() || null;
-    const productKey = url.searchParams.get("product")?.trim() || null;
+
+    if (!companyId) {
+      return NextResponse.json({
+        current: null,
+        accepted: null,
+        reacceptanceRequired: false,
+        history: [],
+        notice: "company_required",
+      });
+    }
 
     const { data, error } = await supabase.rpc(
-      "get_sales_partner_seller_commission_terms_for_seller",
+      SELLER_COMMISSION_TERMS_CORE_RPCS.getSellerAccess,
       {
-        p_language: language,
-        p_company_id: companyId,
-        p_product_key: productKey,
+        p_organization_id: companyId,
+        p_program_id: null,
+        p_locale: language,
       },
     );
 
@@ -44,16 +55,35 @@ export async function GET(request: Request) {
       return NextResponse.json({
         current: null,
         accepted: null,
+        reacceptanceRequired: false,
+        history: [],
         notice: "seller_commission_terms_seller_view_core_pending",
       });
     }
 
     const payload = (data ?? {}) as Record<string, unknown>;
+    const current = toPublicSellerCommissionTerms(
+      parseSellerCommissionTermsDocument({
+        ...(typeof payload.current === "object" && payload.current
+          ? (payload.current as object)
+          : {}),
+        status: "published",
+      }),
+    );
+    const accepted = parseSellerCommissionTermsDocument(payload.accepted);
+    const reacceptanceRequired =
+      typeof payload.reacceptance_required === "boolean"
+        ? payload.reacceptance_required
+        : sellerRequiresTermsReacceptance({
+            acceptedVersionNumber: accepted?.version ?? null,
+            currentPublishedVersionNumber: current?.version ?? null,
+          });
+
     return NextResponse.json({
-      current: toPublicSellerCommissionTerms(
-        parseSellerCommissionTermsDocument(payload.current ?? payload.published),
-      ),
-      accepted: parseSellerCommissionTermsDocument(payload.accepted),
+      current,
+      accepted,
+      reacceptanceRequired,
+      history: Array.isArray(payload.history) ? payload.history : [],
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load seller terms";

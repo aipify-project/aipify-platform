@@ -5,6 +5,10 @@
 
 export const SALES_COMMISSION_CENTER_ROUTE = "/app/sales-partner/sales" as const;
 
+/** Legacy sales?tab=rules → Settings → Commission Terms (single editor). */
+export const SALES_COMMISSION_RULES_REDIRECT =
+  "/app/sales-partner/settings?tab=commission" as const;
+
 export const SALES_COMMISSION_CENTER_TABS = [
   "overview",
   "sales",
@@ -16,15 +20,12 @@ export const SALES_COMMISSION_CENTER_TABS = [
 
 export type SalesCommissionCenterTab = (typeof SALES_COMMISSION_CENTER_TABS)[number];
 
-/** Legacy `?tab=rules` deep-link — canonical terms admin lives under Settings. */
-export const SALES_COMMISSION_RULES_REDIRECT =
-  "/app/sales-partner/settings?tab=commission" as const;
-
 export function parseSalesCommissionCenterTab(
   raw: string | null | undefined,
-): SalesCommissionCenterTab | "rules_redirect" {
+): SalesCommissionCenterTab {
   const v = (raw ?? "").trim().toLowerCase();
-  if (v === "rules") return "rules_redirect";
+  // Legacy: general rules editor moved to Settings → Commission Terms.
+  if (v === "rules") return "overview";
   if ((SALES_COMMISSION_CENTER_TABS as readonly string[]).includes(v)) {
     return v as SalesCommissionCenterTab;
   }

@@ -10,26 +10,56 @@ import { createClient } from "@/lib/supabase/server";
 import {
   emptySellerCommissionTermsDocument,
   evaluateSellerCommissionTermsReadiness,
+  mapCoreVersionToUiDocument,
   normalizeSellerCommissionTermsDraft,
-  parseSellerCommissionTermsDocument,
+  SELLER_COMMISSION_TERMS_CORE_RPCS,
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   toPublicSellerCommissionTerms,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
-/** Expected Core RPCs — Agent 1 owns activation. Fail-closed until present. */
-const CORE_RPCS = {
-  getBundle: "get_sales_partner_seller_commission_terms_bundle",
-  saveDraft: "upsert_sales_partner_seller_commission_terms_draft",
-  publish: "publish_sales_partner_seller_commission_terms",
-} as const;
+const NO_STORE = { "Cache-Control": "no-store" } as const;
 
+function mapWorkspace(payload: Record<string, unknown>, language: string) {
+  const draft =
+    mapCoreVersionToUiDocument(payload.draft, {
+      documentId:
+        typeof payload.document_id === "string" ? payload.document_id : null,
+      organizationId:
+        typeof payload.organization_id === "string" ? payload.organization_id : null,
+      sellerProgramId:
+        typeof payload.program_id === "string" ? payload.program_id : null,
+      language,
+      status: "draft",
+    }) ?? emptySellerCommissionTermsDocument(language);
+
+  const published = toPublicSellerCommissionTerms(
+    mapCoreVersionToUiDocument(payload.published, {
+      documentId:
+        typeof payload.document_id === "string" ? payload.document_id : null,
+      organizationId:
+        typeof payload.organization_id === "string" ? payload.organization_id : null,
+      sellerProgramId:
+        typeof payload.program_id === "string" ? payload.program_id : null,
+      status: "published",
+    }),
+  );
+
+  return { draft, published };
+}
+
+/**
+ * Company seller & commission terms — Agent 7 admin UI → Agent 1 Core RPCs.
+ * Feature owner: CUSTOMER APP. One Core; no parallel terms engine.
+ */
 export async function GET(request: Request) {
   try {
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    }
 
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -44,37 +74,64 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const language = (url.searchParams.get("language") ?? "en").trim().toLowerCase() || "en";
 
-    const { data, error } = await supabase.rpc(CORE_RPCS.getBundle, {
-      p_language: language,
-    });
+    if (!SELLER_COMMISSION_TERMS_WRITES_ACTIVATED) {
+      const draft = emptySellerCommissionTermsDocument(language);
+      return NextResponse.json(
+        {
+          draft,
+          published: null,
+          readiness: evaluateSellerCommissionTermsReadiness(null, {
+            coreAvailable: false,
+          }),
+          writesActivated: false,
+          coreAvailable: false,
+          notice: "seller_commission_terms_writer_not_activated",
+        },
+        { headers: NO_STORE },
+      );
+    }
+
+    const { data, error } = await supabase.rpc(
+      SELLER_COMMISSION_TERMS_CORE_RPCS.getWorkspace,
+      {
+        p_program_key: "tenant_commercial",
+        p_locale: language,
+      },
+    );
 
     if (error) {
       const draft = emptySellerCommissionTermsDocument(language);
-      return NextResponse.json({
-        draft,
-        published: null,
-        readiness: evaluateSellerCommissionTermsReadiness(null, { coreAvailable: false }),
-        writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
-        coreAvailable: false,
-        notice: "seller_commission_terms_core_pending",
-      });
+      return NextResponse.json(
+        {
+          draft,
+          published: null,
+          readiness: evaluateSellerCommissionTermsReadiness(null, {
+            coreAvailable: false,
+          }),
+          writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
+          coreAvailable: false,
+          notice: "seller_commission_terms_core_pending",
+        },
+        { headers: NO_STORE },
+      );
     }
 
     const payload = (data ?? {}) as Record<string, unknown>;
-    const draft =
-      parseSellerCommissionTermsDocument(payload.draft) ??
-      emptySellerCommissionTermsDocument(language);
-    const published = toPublicSellerCommissionTerms(
-      parseSellerCommissionTermsDocument(payload.published),
-    );
+    const { draft, published } = mapWorkspace(payload, language);
 
-    return NextResponse.json({
-      draft,
-      published,
-      readiness: evaluateSellerCommissionTermsReadiness(published, { coreAvailable: true }),
-      writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
-      coreAvailable: true,
-    });
+    return NextResponse.json(
+      {
+        draft,
+        published,
+        readiness: evaluateSellerCommissionTermsReadiness(published, {
+          coreAvailable: true,
+        }),
+        writesActivated: true,
+        coreAvailable: true,
+        history: Array.isArray(payload.history) ? payload.history : [],
+      },
+      { headers: NO_STORE },
+    );
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load seller commission terms";
     const access_state = isDatabaseExecutionError(message)
@@ -82,7 +139,7 @@ export async function GET(request: Request) {
       : classifyAppPortalError(message);
     return NextResponse.json(
       { error: message, access_state },
-      { status: rpcErrorStatus(message, access_state) },
+      { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
 }
@@ -93,7 +150,9 @@ export async function PATCH(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    }
 
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -107,7 +166,10 @@ export async function PATCH(request: Request) {
 
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) {
-      return NextResponse.json({ persisted: false, error: "invalid_body" }, { status: 400 });
+      return NextResponse.json(
+        { persisted: false, error: "invalid_body" },
+        { status: 400, headers: NO_STORE },
+      );
     }
 
     const action = body.action === "publish" ? "publish" : "save_draft";
@@ -119,60 +181,115 @@ export async function PATCH(request: Request) {
     if (!normalized.ok) {
       return NextResponse.json(
         { persisted: false, issues: normalized.issues, error: "validation_failed" },
-        { status: 400 },
+        { status: 400, headers: NO_STORE },
       );
     }
 
     if (!SELLER_COMMISSION_TERMS_WRITES_ACTIVATED) {
-      return NextResponse.json({
-        persisted: false,
-        writesActivated: false,
-        notice: "seller_commission_terms_writer_not_activated",
-        draft: {
-          ...emptySellerCommissionTermsDocument(normalized.language),
-          title: normalized.title,
-          bodyHtml: normalized.bodyHtml,
-          language: normalized.language,
-          status: "draft" as const,
+      return NextResponse.json(
+        {
+          persisted: false,
+          writesActivated: false,
+          notice: "seller_commission_terms_writer_not_activated",
+          draft: {
+            ...emptySellerCommissionTermsDocument(normalized.language),
+            title: normalized.title,
+            bodyHtml: normalized.bodyHtml,
+            language: normalized.language,
+            status: "draft" as const,
+          },
         },
-      });
+        { headers: NO_STORE },
+      );
     }
 
-    const rpcName = action === "publish" ? CORE_RPCS.publish : CORE_RPCS.saveDraft;
-    const { data, error } = await supabase.rpc(rpcName, {
+    const idempotencyKey =
+      typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()
+        ? body.idempotencyKey.trim()
+        : crypto.randomUUID();
+
+    if (action === "publish") {
+      const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.publish, {
+        p_idempotency_key: idempotencyKey,
+        p_confirmation: body.confirmation === true || body.confirm === true,
+        p_program_key: "tenant_commercial",
+        p_locale: normalized.language,
+      });
+      if (error) {
+        return NextResponse.json(
+          {
+            persisted: false,
+            writesActivated: true,
+            notice: "seller_commission_terms_core_pending",
+            error: error.message,
+          },
+          { headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as Record<string, unknown>;
+      const { draft, published } = mapWorkspace(payload, normalized.language);
+      return NextResponse.json(
+        {
+          persisted: Boolean(payload.persisted ?? payload.ok ?? true),
+          writesActivated: true,
+          draft,
+          published,
+          readiness: evaluateSellerCommissionTermsReadiness(published, {
+            coreAvailable: true,
+          }),
+        },
+        { headers: NO_STORE },
+      );
+    }
+
+    const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.saveDraft, {
       p_title: normalized.title,
-      p_body_html: normalized.bodyHtml,
-      p_language: normalized.language,
-      p_idempotency_key:
-        typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()
-          ? body.idempotencyKey.trim()
-          : crypto.randomUUID(),
+      p_locale: normalized.language,
+      p_body_html: body.bodyHtml, // raw — Core re-sanitizes authoritatively
+      p_idempotency_key: idempotencyKey,
+      p_program_key: "tenant_commercial",
+      p_target_version_number:
+        typeof body.targetVersionNumber === "number" ? body.targetVersionNumber : null,
     });
 
     if (error) {
-      return NextResponse.json({
-        persisted: false,
-        writesActivated: true,
-        notice: "seller_commission_terms_core_pending",
-        error: error.message,
-      });
+      return NextResponse.json(
+        {
+          persisted: false,
+          writesActivated: true,
+          notice: "seller_commission_terms_core_pending",
+          error: error.message,
+        },
+        { headers: NO_STORE },
+      );
     }
 
     const payload = (data ?? {}) as Record<string, unknown>;
     const draft =
-      parseSellerCommissionTermsDocument(payload.draft) ??
-      emptySellerCommissionTermsDocument(normalized.language);
+      mapCoreVersionToUiDocument(payload.draft ?? payload.version ?? payload, {
+        language: normalized.language,
+        status: "draft",
+      }) ?? {
+        ...emptySellerCommissionTermsDocument(normalized.language),
+        title: normalized.title,
+        bodyHtml: normalized.bodyHtml,
+      };
     const published = toPublicSellerCommissionTerms(
-      parseSellerCommissionTermsDocument(payload.published),
+      mapCoreVersionToUiDocument(payload.published, { status: "published" }),
     );
 
-    return NextResponse.json({
-      persisted: Boolean(payload.persisted ?? true),
-      writesActivated: true,
-      draft,
-      published,
-      readiness: evaluateSellerCommissionTermsReadiness(published, { coreAvailable: true }),
-    });
+    return NextResponse.json(
+      {
+        persisted: Boolean(payload.persisted ?? payload.ok ?? true),
+        writesActivated: true,
+        draft,
+        published,
+        readiness: evaluateSellerCommissionTermsReadiness(published, {
+          coreAvailable: true,
+        }),
+      },
+      { headers: NO_STORE },
+    );
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to save seller commission terms";
     const access_state = isDatabaseExecutionError(message)
@@ -180,7 +297,7 @@ export async function PATCH(request: Request) {
       : classifyAppPortalError(message);
     return NextResponse.json(
       { error: message, access_state, persisted: false },
-      { status: rpcErrorStatus(message, access_state) },
+      { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
 }

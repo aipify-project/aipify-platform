@@ -59,19 +59,16 @@ export function SalesPartnerSalesCommissionHubPanel({
 }: Props) {
   const params = useSearchParams();
   const router = useRouter();
-  const parsedTab = useMemo(
+  const tab = useMemo(
     () => parseSalesCommissionCenterTab(params.get("tab")),
     [params],
   );
 
   useEffect(() => {
-    if (parsedTab === "rules_redirect") {
+    if (params.get("tab") === "rules") {
       router.replace(SALES_COMMISSION_RULES_REDIRECT);
     }
-  }, [parsedTab, router]);
-
-  const tab: SalesCommissionCenterTab =
-    parsedTab === "rules_redirect" ? "overview" : parsedTab;
+  }, [params, router]);
 
   const [ledgerKind, setLedgerKind] = useState<MerchantLedgerStatusKind | null>(null);
   const [ledgerLoading, setLedgerLoading] = useState(false);

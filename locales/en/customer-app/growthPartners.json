@@ -1137,7 +1137,8 @@
       "cicScopeOrdersSales": "Orders and sales information",
       "cicScopeInventory": "Inventory",
       "cicScopeWebhooks": "Store event notifications",
-      "cicScopeGenericRead": "Read access required for this connection"
+      "cicScopeGenericRead": "Read access required for this connection",
+      "tabCommissionTerms": "Commission Terms"
     },
     "recruitment": {
       "title": "Recruitment landing page",

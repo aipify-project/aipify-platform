@@ -37,6 +37,10 @@ assert.equal(
   SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/products"],
   "/app/sales-partner/sales?tab=products",
 );
+assert.equal(
+  SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/sales?tab=rules"],
+  "/app/sales-partner/settings?tab=commission",
+);
 
 const fixed = validateMerchantCommissionRuleDraft({
   mode: "fixed",
