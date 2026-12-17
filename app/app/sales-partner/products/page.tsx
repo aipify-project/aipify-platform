@@ -57,6 +57,13 @@ export default async function SalesPartnerProductsAdminPage() {
             referralChannel={catalog.referralChannel}
             products={catalog.products}
             promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
+            aipifyLifecycle={catalog.aipifyLifecycle}
+            authorizedCompanies={[]}
+            locale={locale}
+            commissionVisible={
+              catalog.aipifyLifecycle === "fully_eligible" ||
+              catalog.aipifyLifecycle === "approved_not_certified"
+            }
           />
         </Suspense>
       </div>
