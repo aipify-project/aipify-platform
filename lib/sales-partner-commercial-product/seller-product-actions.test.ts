@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   buildSellerProductActionItems,
   SELLER_PRODUCT_ACTION_IDS,
-  sellerCommissionHelpHref,
+  sellerCommissionTermsHref,
   sellerProductDetailHref,
   type SellerProductActionLabels,
 } from "./seller-product-actions";
@@ -67,7 +67,7 @@ test("seller action menu covers the required destinations without inventing stat
   );
   assert.equal(
     items.find((i) => i.id === "view_commission_terms")?.href,
-    sellerCommissionHelpHref(),
+    sellerCommissionTermsHref({ companyId: "aipify", productKey: "kompis_web" }),
   );
 });
 

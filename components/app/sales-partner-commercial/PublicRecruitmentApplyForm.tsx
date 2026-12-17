@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { SellerCommissionTermsDocumentCard } from "@/components/app/sales-partner-commercial/SellerCommissionTermsDocumentCard";
+import {
+  parseSellerCommissionTermsDocument,
+  validateTermsAcceptancePayload,
+  type SellerCommissionTermsDocument,
+} from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
 type Labels = {
   fullName: string;
@@ -12,27 +18,92 @@ type Labels = {
   invalid: string;
   duplicate: string;
   retry: string;
+  consentRequired: string;
+  consentLabel: string;
+  termsMissing: string;
+  termsUnavailable: string;
+  staleVersion: string;
+  versionLabel: string;
+  effectiveLabel: string;
+  companyFallback: string;
+  openFullDocument: string;
+  closeDocument: string;
 };
 
 type Props = {
   slug: string;
   labels: Labels;
   applyActivated: boolean;
+  language?: string;
 };
 
-export function PublicRecruitmentApplyForm({ slug, labels, applyActivated }: Props) {
+export function PublicRecruitmentApplyForm({
+  slug,
+  labels,
+  applyActivated,
+  language = "en",
+}: Props) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [accepted, setAccepted] = useState(false);
+  const [terms, setTerms] = useState<SellerCommissionTermsDocument | null>(null);
+  const [termsExpanded, setTermsExpanded] = useState(false);
+  const [termsLoading, setTermsLoading] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setTermsLoading(true);
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/public/sales-partner/seller-commission-terms?slug=${encodeURIComponent(slug)}&language=${encodeURIComponent(language)}`,
+          { cache: "no-store" },
+        );
+        const data = (await res.json().catch(() => null)) as {
+          published?: unknown;
+        } | null;
+        if (cancelled) return;
+        setTerms(parseSellerCommissionTermsDocument(data?.published));
+      } catch {
+        if (!cancelled) setTerms(null);
+      } finally {
+        if (!cancelled) setTermsLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, language]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setNotice(null);
     if (!applyActivated) {
       setNotice(labels.blocked);
+      return;
+    }
+    if (!terms || terms.version == null) {
+      setNotice(labels.termsMissing);
+      return;
+    }
+    const consent = validateTermsAcceptancePayload({
+      accepted,
+      termsVersion: terms.version,
+      language: terms.language || language,
+      expectedPublishedVersion: terms.version,
+    });
+    if (!consent.ok) {
+      setNotice(
+        consent.reason === "consent_required"
+          ? labels.consentRequired
+          : consent.reason === "stale_terms_version"
+            ? labels.staleVersion
+            : labels.invalid,
+      );
       return;
     }
     if (!fullName.trim() || !email.trim() || !email.includes("@")) {
@@ -51,6 +122,9 @@ export function PublicRecruitmentApplyForm({ slug, labels, applyActivated }: Pro
           companyName: companyName.trim(),
           honeypot,
           idempotencyKey: crypto.randomUUID(),
+          termsAccepted: true,
+          termsVersion: consent.termsVersion,
+          termsLanguage: consent.language,
         }),
       });
       const data = (await res.json().catch(() => null)) as {
@@ -63,6 +137,18 @@ export function PublicRecruitmentApplyForm({ slug, labels, applyActivated }: Pro
         setNotice(labels.blocked);
         return;
       }
+      if (data?.reason === "missing_published_terms" || data?.reason === "terms_required") {
+        setNotice(labels.termsMissing);
+        return;
+      }
+      if (data?.reason === "stale_terms_version") {
+        setNotice(labels.staleVersion);
+        return;
+      }
+      if (data?.reason === "consent_required") {
+        setNotice(labels.consentRequired);
+        return;
+      }
       if (data?.reason === "duplicate_pending" || data?.reason === "idempotent_replay") {
         setNotice(labels.duplicate);
         return;
@@ -72,6 +158,7 @@ export function PublicRecruitmentApplyForm({ slug, labels, applyActivated }: Pro
         setFullName("");
         setEmail("");
         setCompanyName("");
+        setAccepted(false);
         return;
       }
       setNotice(labels.retry);
@@ -82,65 +169,107 @@ export function PublicRecruitmentApplyForm({ slug, labels, applyActivated }: Pro
     }
   }
 
+  const canSubmit =
+    applyActivated &&
+    Boolean(terms?.version) &&
+    accepted &&
+    !submitting &&
+    !termsLoading;
+
   return (
-    <form
-      onSubmit={(e) => void onSubmit(e)}
-      className="space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white px-4 py-5"
-      noValidate
-    >
-      <input
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        value={honeypot}
-        onChange={(e) => setHoneypot(e.target.value)}
-        className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
-        name="_honeypot"
-      />
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">{labels.fullName}</span>
-        <input
-          required
-          name="full_name"
-          autoComplete="name"
-          value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
-          className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+    <div className="space-y-4">
+      {termsLoading ? (
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.termsUnavailable}</p>
+      ) : terms ? (
+        <SellerCommissionTermsDocumentCard
+          document={terms}
+          expanded={termsExpanded}
+          onToggleExpand={() => setTermsExpanded((v) => !v)}
+          labels={{
+            versionLabel: labels.versionLabel,
+            effectiveLabel: labels.effectiveLabel,
+            companyFallback: labels.companyFallback,
+            openFullDocument: labels.openFullDocument,
+            closeDocument: labels.closeDocument,
+          }}
         />
-      </label>
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">{labels.email}</span>
-        <input
-          required
-          type="email"
-          name="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
-        />
-      </label>
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">{labels.company}</span>
-        <input
-          name="company_name"
-          autoComplete="organization"
-          value={companyName}
-          onChange={(e) => setCompanyName(e.target.value)}
-          className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
-        />
-      </label>
-      {notice ? (
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{notice}</p>
-      ) : null}
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7950DF] px-4 text-sm font-semibold text-white disabled:opacity-50"
+      ) : (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.termsMissing}
+        </div>
+      )}
+
+      <form
+        onSubmit={(e) => void onSubmit(e)}
+        className="space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white px-4 py-5"
+        noValidate
       >
-        {labels.submit}
-      </button>
-    </form>
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
+          name="_honeypot"
+        />
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">{labels.fullName}</span>
+          <input
+            required
+            name="full_name"
+            autoComplete="name"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">{labels.email}</span>
+          <input
+            required
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">{labels.company}</span>
+          <input
+            name="company_name"
+            autoComplete="organization"
+            value={companyName}
+            onChange={(e) => setCompanyName(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+        </label>
+
+        <label className="flex items-start gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted,#F7F6F3)] px-3 py-3">
+          <input
+            type="checkbox"
+            checked={accepted}
+            onChange={(e) => setAccepted(e.target.checked)}
+            className="mt-1 h-4 w-4 rounded border-[color:var(--aipify-border)]"
+            required
+          />
+          <span className="text-sm text-[color:var(--aipify-text-primary)]">{labels.consentLabel}</span>
+        </label>
+
+        {notice ? (
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{notice}</p>
+        ) : null}
+        <button
+          type="submit"
+          disabled={!canSubmit}
+          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7950DF] px-4 text-sm font-semibold text-white disabled:opacity-50"
+        >
+          {labels.submit}
+        </button>
+      </form>
+    </div>
   );
 }

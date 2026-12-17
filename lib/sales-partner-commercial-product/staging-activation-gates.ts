@@ -20,7 +20,8 @@ export type MerchantStagingGateName =
   | "SHARED_MARKETING_WRITES_ACTIVATED"
   | "SHARED_MARKETING_PUBLISH_ACTIVATED"
   | "SHARED_MARKETING_STORAGE_ACTIVATED"
-  | "SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED";
+  | "SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED"
+  | "SELLER_COMMISSION_TERMS_WRITES_ACTIVATED";
 
 export const MERCHANT_STAGING_GATE_META: Record<
   MerchantStagingGateName,
@@ -102,6 +103,12 @@ export const MERCHANT_STAGING_GATE_META: Record<
     file: "lib/shared-marketing/private-storage-contract.ts",
     envKey: "SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED",
     yesToken: "YES_V10_STAGING_SALES_PARTNER_PRIVATE_STORAGE_FLAG",
+    compileTimeDefault: false,
+  },
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED: {
+    file: "lib/sales-partner-commercial-product/seller-commission-terms.ts",
+    envKey: "SELLER_COMMISSION_TERMS_WRITES_ACTIVATED",
+    yesToken: "YES_AGENT1_SELLER_COMMISSION_TERMS_WRITES_FLAG",
     compileTimeDefault: false,
   },
 };

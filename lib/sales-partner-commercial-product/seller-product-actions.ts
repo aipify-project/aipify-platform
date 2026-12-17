@@ -70,8 +70,28 @@ export function sellerProductTrainingHref(productKey: string): string {
   return `${FOUNDATION_NAV_BINDINGS.salesPartnerAcademy}?product=${encodeURIComponent(productKey)}`;
 }
 
+/**
+ * Resolve company-owned seller commission terms for a product.
+ * Never points at Aipify platform terms for another company's catalog.
+ */
+export function sellerCommissionTermsHref(input: {
+  companyId: string | null | undefined;
+  productKey?: string | null;
+}): string {
+  const companyId = input.companyId?.trim() || "";
+  const productKey = input.productKey?.trim() || "";
+  const params = new URLSearchParams();
+  if (companyId) params.set("company", companyId);
+  if (productKey) params.set("product", productKey);
+  const qs = params.toString();
+  return qs
+    ? `/app/sales-partner/commission-terms?${qs}`
+    : "/app/sales-partner/commission-terms";
+}
+
+/** @deprecated Use sellerCommissionTermsHref — kept for older call sites. */
 export function sellerCommissionHelpHref(): string {
-  return "/app/sales-partner/help/commission";
+  return sellerCommissionTermsHref({ companyId: null });
 }
 
 export function sellerKompisHelpHref(): string {
@@ -123,7 +143,10 @@ export function buildSellerProductActionItems(input: {
       availability: commissionOk
         ? { kind: "enabled" }
         : { kind: "disabled", reason: labels.commissionUnavailable },
-      href: sellerCommissionHelpHref(),
+      href: sellerCommissionTermsHref({
+        companyId: row.companyId,
+        productKey: row.productKey,
+      }),
       separatorBefore: true,
     },
     {
