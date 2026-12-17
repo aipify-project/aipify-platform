@@ -866,11 +866,13 @@ begin
     where id = v_accepted.version_id;
   end if;
 
+  -- Reacceptance is version_number only. Language/locale switches for the
+  -- same published version must never force reacceptance (content_hash differs
+  -- per locale translation of the same version_number).
   if v_pub.id is not null then
     v_reaccept := (
       v_accepted.id is null
       or v_accepted.version_number is distinct from v_pub.version_number
-      or v_accepted.content_hash is distinct from v_pub.content_hash
     );
   end if;
 

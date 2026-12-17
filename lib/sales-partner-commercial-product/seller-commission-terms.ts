@@ -330,3 +330,314 @@ export const SELLER_COMMISSION_TERMS_SETTINGS_HREF =
 /** Legacy sales?tab=rules deep link → same terms administration. */
 export const SELLER_COMMISSION_TERMS_LEGACY_RULES_HREF =
   "/app/sales-partner/sales?tab=rules" as const;
+
+// ---------------------------------------------------------------------------
+// Agent 7 UI document shape — maps Core snake_case snapshots without a second
+// agreement engine. Financial rates remain product/settlement Core.
+// ---------------------------------------------------------------------------
+
+export type SellerCommissionTermsStatus = "draft" | "published" | "superseded";
+
+export type SellerCommissionTermsDocument = {
+  documentId: string | null;
+  organizationId: string | null;
+  sellerProgramId: string | null;
+  language: string;
+  title: string;
+  bodyHtml: string;
+  status: SellerCommissionTermsStatus;
+  version: number | null;
+  versionId: string | null;
+  contentHash: string | null;
+  effectiveAt: string | null;
+  publishedAt: string | null;
+  updatedAt: string | null;
+  companyDisplayName: string | null;
+  companyLogoUrl: string | null;
+};
+
+export type SellerCommissionTermsReadiness = {
+  hasPublishedTerms: boolean;
+  publishedVersion: number | null;
+  publishedLanguage: string | null;
+  publishedTitle: string | null;
+  effectiveAt: string | null;
+  blocksRecruitment: boolean;
+  reason: "ok" | "missing_published_terms" | "core_unavailable";
+};
+
+export const SELLER_COMMISSION_TERMS_STARTER_SECTIONS =
+  SELLER_COMMISSION_TERMS_STARTER_SECTION_KEYS;
+
+export type SellerCommissionTermsStarterSection =
+  SellerCommissionTermsStarterSectionKey;
+
+export function emptySellerCommissionTermsDocument(
+  language = "en",
+): SellerCommissionTermsDocument {
+  return {
+    documentId: null,
+    organizationId: null,
+    sellerProgramId: null,
+    language,
+    title: "",
+    bodyHtml: "",
+    status: "draft",
+    version: null,
+    versionId: null,
+    contentHash: null,
+    effectiveAt: null,
+    publishedAt: null,
+    updatedAt: null,
+    companyDisplayName: null,
+    companyLogoUrl: null,
+  };
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function buildSellerCommissionTermsStarterHtml(labels: {
+  sellerRelationship: string;
+  commissionAndQualification: string;
+  settlementAndPayouts: string;
+  refundsAndCancellations: string;
+  marketingRules: string;
+  termination: string;
+  otherConditions: string;
+  placeholderHint: string;
+}): string {
+  const section = (heading: string) =>
+    `<h2>${escapeHtml(heading)}</h2><p>${escapeHtml(labels.placeholderHint)}</p>`;
+  return [
+    section(labels.sellerRelationship),
+    section(labels.commissionAndQualification),
+    section(labels.settlementAndPayouts),
+    section(labels.refundsAndCancellations),
+    section(labels.marketingRules),
+    section(labels.termination),
+    section(labels.otherConditions),
+  ].join("");
+}
+
+export function normalizeSellerCommissionTermsDraft(input: {
+  title?: unknown;
+  bodyHtml?: unknown;
+  language?: unknown;
+}):
+  | { ok: true; title: string; bodyHtml: string; language: string }
+  | { ok: false; issues: string[] } {
+  const issues: string[] = [];
+  const title = typeof input.title === "string" ? input.title.trim() : "";
+  const language = normalizeTermsLocale(
+    typeof input.language === "string" ? input.language : "en",
+  );
+  const bodyHtml = sanitizeSellerCommissionTermsHtml(
+    typeof input.bodyHtml === "string" ? input.bodyHtml : "",
+  );
+
+  if (!title || title.length > 200) issues.push("title_required");
+  if (!language) issues.push("locale_required");
+  if (sellerCommissionTermsBodyIsEmpty(bodyHtml)) issues.push("body_required");
+  if (bodyHtml.length > 200_000) issues.push("body_too_large");
+
+  if (issues.length || !language) return { ok: false, issues };
+  return { ok: true, title, bodyHtml, language };
+}
+
+export function evaluateSellerCommissionTermsReadiness(
+  published: SellerCommissionTermsDocument | null | undefined,
+  options?: { coreAvailable?: boolean },
+): SellerCommissionTermsReadiness {
+  if (options?.coreAvailable === false) {
+    return {
+      hasPublishedTerms: false,
+      publishedVersion: null,
+      publishedLanguage: null,
+      publishedTitle: null,
+      effectiveAt: null,
+      blocksRecruitment: true,
+      reason: "core_unavailable",
+    };
+  }
+  if (!published || published.status !== "published" || published.version == null) {
+    return {
+      hasPublishedTerms: false,
+      publishedVersion: null,
+      publishedLanguage: null,
+      publishedTitle: null,
+      effectiveAt: null,
+      blocksRecruitment: true,
+      reason: "missing_published_terms",
+    };
+  }
+  return {
+    hasPublishedTerms: true,
+    publishedVersion: published.version,
+    publishedLanguage: published.language,
+    publishedTitle: published.title,
+    effectiveAt: published.effectiveAt,
+    blocksRecruitment: false,
+    reason: "ok",
+  };
+}
+
+function pickString(...values: unknown[]): string | null {
+  for (const value of values) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return null;
+}
+
+function pickNumber(...values: unknown[]): number | null {
+  for (const value of values) {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+  }
+  return null;
+}
+
+/** Parse Core snake_case or UI camelCase into the Agent 7 document shape. */
+export function parseSellerCommissionTermsDocument(
+  raw: unknown,
+): SellerCommissionTermsDocument | null {
+  if (!raw || typeof raw !== "object") return null;
+  const row = raw as Record<string, unknown>;
+  const statusRaw = pickString(row.status) ?? "draft";
+  const status: SellerCommissionTermsStatus =
+    statusRaw === "published" || statusRaw === "superseded" || statusRaw === "draft"
+      ? statusRaw
+      : "draft";
+  const language =
+    normalizeTermsLocale(
+      pickString(row.locale, row.language, row.accepted_locale) ?? "en",
+    ) ?? "en";
+  const bodyHtml = sanitizeSellerCommissionTermsHtml(
+    pickString(row.body_html_sanitized, row.bodyHtml, row.body_html) ?? "",
+  );
+  return {
+    documentId: pickString(row.document_id, row.documentId),
+    organizationId: pickString(row.organization_id, row.organizationId),
+    sellerProgramId: pickString(row.program_id, row.sellerProgramId, row.seller_program_id),
+    language,
+    title: pickString(row.title) ?? "",
+    bodyHtml,
+    status,
+    version: pickNumber(row.version_number, row.version, row.termsVersion),
+    versionId: pickString(row.version_id, row.versionId),
+    contentHash: pickString(row.content_hash, row.contentHash),
+    effectiveAt: pickString(row.effective_at, row.effectiveAt),
+    publishedAt: pickString(row.published_at, row.publishedAt, row.accepted_at),
+    updatedAt: pickString(row.updated_at, row.updatedAt),
+    companyDisplayName: pickString(
+      row.company_display_name,
+      row.companyDisplayName,
+    ),
+    companyLogoUrl: pickString(
+      row.company_logo_path,
+      row.company_logo_url,
+      row.companyLogoUrl,
+      row.companyLogoPath,
+    ),
+  };
+}
+
+/** Public projection — never includes drafts or private fields. */
+export function toPublicSellerCommissionTerms(
+  doc: SellerCommissionTermsDocument | null,
+): SellerCommissionTermsDocument | null {
+  if (!doc || doc.status !== "published" || doc.version == null) return null;
+  return {
+    ...doc,
+    status: "published",
+    bodyHtml: sanitizeSellerCommissionTermsHtml(doc.bodyHtml),
+  };
+}
+
+/**
+ * Client/UI consent check for recruitment. Language alone is not a
+ * reacceptance trigger — version number must match the published document.
+ */
+export function validateTermsAcceptancePayload(input: {
+  termsVersion?: unknown;
+  language?: unknown;
+  accepted?: unknown;
+  expectedPublishedVersion?: number | null;
+  versionId?: unknown;
+  contentHash?: unknown;
+}):
+  | {
+      ok: true;
+      termsVersion: number;
+      language: string;
+      versionId: string | null;
+      contentHash: string | null;
+    }
+  | { ok: false; reason: string } {
+  if (input.accepted !== true) {
+    return { ok: false, reason: "consent_required" };
+  }
+  const termsVersion =
+    typeof input.termsVersion === "number" && Number.isInteger(input.termsVersion)
+      ? input.termsVersion
+      : null;
+  if (termsVersion == null || termsVersion < 1) {
+    return { ok: false, reason: "invalid_terms_version" };
+  }
+  if (
+    input.expectedPublishedVersion != null &&
+    termsVersion !== input.expectedPublishedVersion
+  ) {
+    return { ok: false, reason: "stale_terms_version" };
+  }
+  const language = normalizeTermsLocale(
+    typeof input.language === "string" ? input.language : null,
+  );
+  if (!language) return { ok: false, reason: "invalid_language" };
+  const versionId =
+    typeof input.versionId === "string" && input.versionId.trim()
+      ? input.versionId.trim()
+      : null;
+  const contentHash =
+    typeof input.contentHash === "string" && /^[a-f0-9]{64}$/i.test(input.contentHash.trim())
+      ? input.contentHash.trim().toLowerCase()
+      : null;
+  return { ok: true, termsVersion, language, versionId, contentHash };
+}
+
+/**
+ * Language/locale change alone never requires reacceptance.
+ * Only a new published version_number does.
+ */
+export function sellerRequiresTermsReacceptance(input: {
+  acceptedVersionNumber: number | null | undefined;
+  currentPublishedVersionNumber: number | null | undefined;
+}): boolean {
+  if (
+    input.currentPublishedVersionNumber == null ||
+    !Number.isInteger(input.currentPublishedVersionNumber)
+  ) {
+    return false;
+  }
+  if (
+    input.acceptedVersionNumber == null ||
+    !Number.isInteger(input.acceptedVersionNumber)
+  ) {
+    return true;
+  }
+  return input.acceptedVersionNumber !== input.currentPublishedVersionNumber;
+}
+
+/** Map Core workspace/version JSON into UI documents for admin panels. */
+export function mapCoreVersionToUiDocument(
+  raw: unknown,
+  extras?: Partial<SellerCommissionTermsDocument>,
+): SellerCommissionTermsDocument | null {
+  const parsed = parseSellerCommissionTermsDocument(raw);
+  if (!parsed) return null;
+  return { ...parsed, ...extras };
+}

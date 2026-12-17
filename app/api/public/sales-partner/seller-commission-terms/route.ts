@@ -3,12 +3,13 @@ import { createPublicAnonSupabaseClient } from "@/lib/supabase/public-anon";
 import { normalizeRecruitmentSlug } from "@/lib/sales-partner-commercial-product/public-recruitment-page";
 import {
   parseSellerCommissionTermsDocument,
+  SELLER_COMMISSION_TERMS_CORE_RPCS,
   toPublicSellerCommissionTerms,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
 /**
  * Public published seller/commission terms by recruitment slug.
- * Never returns drafts or private company documents.
+ * Never returns drafts or invents company conditions.
  */
 export async function GET(request: Request) {
   try {
@@ -22,10 +23,10 @@ export async function GET(request: Request) {
 
     const supabase = createPublicAnonSupabaseClient();
     const { data, error } = await supabase.rpc(
-      "get_public_sales_partner_seller_commission_terms",
+      SELLER_COMMISSION_TERMS_CORE_RPCS.getPublishedPublic,
       {
         p_slug: slug,
-        p_language: language,
+        p_locale: language,
       },
     );
 
@@ -37,10 +38,20 @@ export async function GET(request: Request) {
       });
     }
 
+    const payload = (data ?? {}) as Record<string, unknown>;
+    if (payload.ok === false) {
+      return NextResponse.json({
+        ok: false,
+        published: null,
+        reason: payload.reason ?? "terms_missing",
+      });
+    }
+
     const published = toPublicSellerCommissionTerms(
-      parseSellerCommissionTermsDocument(
-        (data as { published?: unknown } | null)?.published ?? data,
-      ),
+      parseSellerCommissionTermsDocument({
+        ...payload,
+        status: "published",
+      }),
     );
 
     return NextResponse.json({

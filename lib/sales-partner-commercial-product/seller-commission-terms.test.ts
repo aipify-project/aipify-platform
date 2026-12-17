@@ -5,6 +5,8 @@ import {
   assertTermsAreNotCommissionEngine,
   evaluateRecruitmentTermsGate,
   hashSellerCommissionTermsBody,
+  parseSellerCommissionTermsDocument,
+  sellerRequiresTermsReacceptance,
   SELLER_COMMISSION_TERMS_CONTRACT_ID,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   SELLER_COMMISSION_TERMS_SETTINGS_HREF,
@@ -170,6 +172,52 @@ const publicView: SellerCommissionTermsPublicView = {
   assert.equal(ok.ok, true);
 }
 
+// Language switch alone never requires reacceptance — version_number only.
+{
+  assert.equal(
+    sellerRequiresTermsReacceptance({
+      acceptedVersionNumber: 2,
+      currentPublishedVersionNumber: 2,
+    }),
+    false,
+  );
+  assert.equal(
+    sellerRequiresTermsReacceptance({
+      acceptedVersionNumber: 2,
+      currentPublishedVersionNumber: 3,
+    }),
+    true,
+  );
+  assert.equal(
+    sellerRequiresTermsReacceptance({
+      acceptedVersionNumber: null,
+      currentPublishedVersionNumber: 1,
+    }),
+    true,
+  );
+}
+
+// Core snake_case → UI document mapping (Agent 7 panels).
+{
+  const doc = parseSellerCommissionTermsDocument({
+    version_id: "22222222-2222-2222-2222-222222222222",
+    version_number: 3,
+    locale: "no",
+    title: "Vilkår",
+    body_html_sanitized: "<p>Godkjente vilkår</p>",
+    content_hash: "a".repeat(64),
+    status: "published",
+    organization_id: "org-a",
+    program_id: "prog-a",
+    company_display_name: "Acme",
+  });
+  assert.ok(doc);
+  assert.equal(doc?.version, 3);
+  assert.equal(doc?.language, "no");
+  assert.equal(doc?.versionId, "22222222-2222-2222-2222-222222222222");
+  assert.equal(doc?.contentHash?.length, 64);
+}
+
 // SQL candidates — final correction contract
 {
   const root = process.cwd();
@@ -187,6 +235,11 @@ const publicView: SellerCommissionTermsPublicView = {
   assert.match(termsSql, /get_seller_sales_partner_commission_terms/);
   assert.match(termsSql, /reaccept_seller_sales_partner_commission_terms/);
   assert.match(termsSql, /NOT a commission calculation engine/i);
+  assert.match(termsSql, /version_number is distinct from v_pub\.version_number/);
+  assert.doesNotMatch(
+    termsSql,
+    /v_accepted\.content_hash is distinct from v_pub\.content_hash/,
+  );
 
   const gateSql = readFileSync(
     join(root, SELLER_COMMISSION_TERMS_CORE_RPCS.recruitmentGateSqlCandidate),

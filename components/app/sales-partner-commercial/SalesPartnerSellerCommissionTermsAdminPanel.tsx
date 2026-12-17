@@ -183,6 +183,8 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           title: normalized.title,
           bodyHtml: normalized.bodyHtml,
           language: normalized.language,
+          confirmation: true,
+          idempotencyKey: crypto.randomUUID(),
         }),
       });
       const data = (await res.json().catch(() => null)) as {

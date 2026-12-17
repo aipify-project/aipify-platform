@@ -13,8 +13,9 @@ EXACT PRODUCTION EXECUTION ORDER
 
 STEP 1 — Terms Core (sanitize, multilingual versions, seller access)
 File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-SHA256: a199b3977d4783e2f3291e5fe71ea5b8ec8acce91c0430c0c40071e358ec9325
+SHA256: f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
 Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_V1
+Note: SHA corrected for language-switch reaccept (version_number only).
 
 STEP 2 — Recruitment + atomic application gate
 File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
@@ -57,6 +58,7 @@ CONTRACT GUARANTEES (final correction)
 5. Atomic current-version lock on application submit
 6. Recruitment publish preserves branding + locale_versions; adds terms refs only
 7. Financial separation: terms document ≠ commission calculation engine
+8. Language/locale switch for the same version_number never forces reacceptance
 
 -----------------------------------------------------------------------------
 AGENT OWNERSHIP
@@ -69,12 +71,13 @@ FLAGS
 PRODUCTION_SQL_APPLIED = FALSE
 OVERALL_COMPLETE = FALSE
 
+See also Staging YES pack:
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_SQL_YES_PACK.text
+Final integration RESULT:
+docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_INTEGRATION_RESULT.text
+
 GITHUB COMMIT
-a4e0015b514f197457d8ee752ab4e54629ae101e
+(stamp after push of final integration commit)
 
 FILE LINKS
-https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/AIPIFY_AGENT_1_2_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK.text
-https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/a4e0015b514f197457d8ee752ab4e54629ae101e/docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+(update after push — use tip commit SHA)

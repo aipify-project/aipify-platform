@@ -95,6 +95,8 @@ export function PublicRecruitmentApplyForm({
       termsVersion: terms.version,
       language: terms.language || language,
       expectedPublishedVersion: terms.version,
+      versionId: terms.versionId,
+      contentHash: terms.contentHash,
     });
     if (!consent.ok) {
       setNotice(
@@ -104,6 +106,10 @@ export function PublicRecruitmentApplyForm({
             ? labels.staleVersion
             : labels.invalid,
       );
+      return;
+    }
+    if (!consent.versionId) {
+      setNotice(labels.staleVersion);
       return;
     }
     if (!fullName.trim() || !email.trim() || !email.includes("@")) {
@@ -123,8 +129,9 @@ export function PublicRecruitmentApplyForm({
           honeypot,
           idempotencyKey: crypto.randomUUID(),
           termsAccepted: true,
-          termsVersion: consent.termsVersion,
-          termsLanguage: consent.language,
+          acceptedTermsVersionId: consent.versionId,
+          acceptedTermsVersionNumber: consent.termsVersion,
+          acceptedTermsLocale: consent.language,
         }),
       });
       const data = (await res.json().catch(() => null)) as {
