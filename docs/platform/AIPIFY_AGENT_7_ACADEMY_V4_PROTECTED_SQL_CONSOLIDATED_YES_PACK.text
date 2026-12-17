@@ -1,68 +1,149 @@
-AIPIFY — CONSOLIDATED YES PACK (CANDIDATE — NOT APPLIED)
-Agent 7 Academy Course Certificate Complete V4 · Protected Core SQL
-17 December 2026
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy Course / Certificate Complete V4
+17 December 2026 | CANDIDATE — NOT APPLIED
 
-TOKEN NAME (owner must quote exactly when approving):
+================================================================================
+APPROVAL TOKENS (owner must quote exactly)
+================================================================================
+Staging (apply first):
   YES_STAGING_ACADEMY_V4_EXAM_SESSION_AND_ELIGIBLE_CATALOG
-Production requires a separate exact token after Staging proof:
+
+Production (only after Staging gates 1–9 pass):
   YES_PRODUCTION_ACADEMY_V4_EXAM_SESSION_AND_ELIGIBLE_CATALOG
 
-================================================================================
-PURPOSE
-================================================================================
-1) Core-authoritative in-progress Academy exam sessions so Kompis pause survives
-   cookie clear / multi-device (complements APP HMAC cookie already LIVE).
-2) Eligible published course catalog RPC so Platform + APP company course publish
-   automatically populates authorized sellers' Academy without frontend code changes.
-
-Agent 1 owns apply + full RPC bodies. Agent 2 owns companion worker read of exam
-session when (1) lands. Agent 7 consumes both via APP routes already wired.
+Do not apply Production with the Staging token.
+Do not apply from Agent 7 without the matching token in the same message as scope.
 
 ================================================================================
-SQL CANDIDATES (committed in repo)
+PURPOSE / OWNERSHIP (no parallel engines)
 ================================================================================
-A) Exam session
-   File: supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
-   SHA256: 2ac48cad1b5be6de7c21b60b21c60a48d20d067c07ebd6547ecdd3844acc2a7d
-   Prior YES pack: docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_ACTIVE_EXAM_SESSION_YES_PACK.text
+1) Core exam sessions → server-side Kompis pause across devices (Agent 1 apply;
+   Agent 2 companion worker reads csp_get_academy_exam_session_for_auth).
+2) Eligible published course catalog → Platform + APP company publish populate
+   authorized sellers' Academy without frontend registration (Agent 1 apply +
+   authorize companies RPC; Agent 7 APP already consumes csp_list_eligible_academy_courses).
 
-B) Eligible course catalog (additive columns + RPC contract)
-   File: supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
-   SHA256: 85792af224b6905dbe85e41a7f05b2985a3966780d5e3bdfa044859bf11e5d2f
-   Rollback: supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
-
-================================================================================
-ROLLBACK / RECOVERY
-================================================================================
-A) DROP FUNCTION csp_begin/end/get academy exam session; DROP TABLE
-   csp_academy_active_exam_sessions. Nondestructive to attempts/certifications.
-B) See rollback SQL file — drops RPC then additive columns only.
+Reuse existing csp_academy_courses / attempts / certifications. No second Academy
+schema. No duplicate companion policy. APP cookie gate remains until Core session LIVE.
 
 ================================================================================
-SCOPE / SAFETY
+SQL ARTIFACTS (exact Staging = Production SQL; separate apply + YES)
 ================================================================================
-- Staging first. Production only after separate exact owner YES.
-- Preserve existing certificates, historical exam results, course progress.
-- Tenant isolation mandatory on list RPC (authorized sellers only).
-- Company issuer must never silently resolve to Aipify Group AS.
-- No Stripe, payments, certificate reissue, or identity overwrite in this pack.
-- Do NOT APPLY from Agent 7 without owner YES naming this pack.
+A) Exam session — FORWARD
+   Path: supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+   SHA256: e04069fd7961d8d6ab2d1070ce7660ca42e5e1f2f8eb6ff560e2a11eea6b7998
+   Objects: table csp_academy_active_exam_sessions (RLS deny-all);
+     RPCs csp_begin_academy_exam_session, csp_end_academy_exam_session,
+     csp_get_academy_exam_session_for_auth (service_role may pass p_auth_user_id)
+
+A) Exam session — ROLLBACK
+   Path: supabase/candidates/20261217180000_csp_academy_active_exam_session_v1_rollback.sql
+   SHA256: f22257f5d8a873522380463dc6d9d4593dfbb58e5b98c4252a521ee0a92fcfdf
+
+B) Eligible catalog — FORWARD
+   Path: supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
+   SHA256: 6a713de013fe928dcaebf3cf7aecfe90382484fd546fe92b36455a5d16b5ee58
+   Objects: additive columns on csp_academy_courses; helpers;
+     RPC csp_list_eligible_academy_courses(p_locale)
+   Rules: published only; platform issuer = Aipify Group AS; company issuer from
+     organizations (never Aipify name); company courses fail-closed until
+     list_seller_authorized_companies (or Agent 1 auth) authorizes org.
+
+B) Eligible catalog — ROLLBACK
+   Path: supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1_rollback.sql
+   SHA256: 691aecbecb034eeb3b1cd823cbfcb893eeeb37255dcc51e9dced459c3b4855a6
+
+GitHub (update after push of this pack):
+  https://github.com/aipify-project/aipify-platform/blob/HEAD/supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/HEAD/supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
 
 ================================================================================
-APP CONSUMERS (already shipped / shipping with V4)
+SECURITY / RLS VALIDATION
 ================================================================================
-- Exam lock cookie + companion enqueue 423 (V3 LIVE)
-- GET /api/certified-sales-partner/academy/courses → csp_list_eligible_academy_courses
-- Certificate PDF/issuer resolver refuses Aipify branding on company courses
-- Public verify supports all Academy product keys in reversible certificate ids
+- Tables: RLS enabled; revoke ALL from anon/authenticated; deny-all policy on
+  exam sessions; catalog columns inherit existing course table revoke pattern.
+- Reads/writes: security definer RPCs only; search_path=public.
+- Exam get-by-user-id requires service_role when p_auth_user_id is set (worker).
+- Partner begin/end requires auth.uid() + eligible partner status.
+- Catalog: authenticated partner only; drafts (published=false) invisible;
+  company issuer cannot equal "Aipify Group AS"; unauthorized company courses hidden.
+- Answer keys: not exposed by these RPCs.
+- Preserve historical certifications/attempts on rollback (drop session table /
+  additive columns only).
 
 ================================================================================
-VERIFICATION AFTER APPLY
+DEPENDENCIES
 ================================================================================
-1) Begin exam → Core session row; companion 423 with cookie cleared (Agent 2).
-2) Publish Platform draft course → eligible Aipify seller sees card without redeploy.
-3) Publish APP company course → only that company's authorized sellers see it;
-   other tenants denied; issuer name/logo = company, not Aipify.
-4) Existing three Aipify certificates remain valid; PDF/QR/verify unchanged for them.
+- Existing: csp_partner_profiles, csp_academy_courses, csp_sales_products,
+  _csp_audit, _csp_is_service_role, organizations (for company issuer).
+- Soft: list_seller_authorized_companies() — when present, used for company
+  course eligibility; until present, company courses stay hidden (fail closed).
+- Agent 2: after Staging apply, wire companion enqueue/worker to
+  csp_get_academy_exam_session_for_auth before claiming multi-device lock.
+- Agent 1: Platform Academy Studio + APP company course publish must write
+  published rows into csp_academy_courses with issuer_kind / issuer_organization_id
+  / title_blocks (no parallel catalog table).
+
+================================================================================
+SEQUENTIAL EXECUTION PLAN (after YES — stop on failure / security violation)
+================================================================================
+1. Staging SQL activation
+   Apply A then B on Staging Core. Record schema_migrations / apply evidence.
+   Verify SHA256 match. Smoke: select from RPCs as partner / service_role.
+
+2. Staging security + functional tests
+   - anon/authenticated cannot SELECT exam session table directly.
+   - begin session → get active true; end → active false.
+   - service_role get with p_auth_user_id works; authenticated cannot spoof other uid.
+   - list courses: unpublished draft absent; published platform present.
+   - company course without auth → absent; with auth → present with company issuer.
+
+3. Platform course creation + publication
+   Platform admin creates Aipify course (draft) → seller list unchanged.
+   Publish → eligible Aipify seller Academy shows card without redeploy.
+
+4. APP Sales Partner company course creation + publication
+   Company admin creates/publishes course with issuer_kind=company + org id.
+   Unauthorized tenant/seller must not see it.
+
+5. Automatic appearance in authorized seller Academy
+   GET /api/certified-sales-partner/academy/courses returns Core courses
+   (using_fallback=false). Multi-merchant seller sees correct issuer per course.
+
+6. Course completion + examination
+   Start → progress → exam → pass/fail. Fail never issues certificate.
+   Existing three tracks remain usable. Historical certs preserved.
+
+7. Server-side Kompis exam lock
+   Active Core session → companion 423 even after cookie clear / second device
+   (Agent 2). Course help restored after end session.
+
+8. Dynamic company-branded certificate
+   Pass company course → PDF issuer/logo = company (not Aipify). Platform courses
+   keep Aipify Group AS + official logo. Recipient = verified profile name.
+
+9. QR verification + certified seller signature
+   QR → /partners/academy/verify/{productKey}-{partnerId} valid for all products.
+   Signature badge: platform "Certified Aipify Sales Partner – {product}";
+   company "Certified – {product} · {issuer}".
+
+10. Production activation + verification
+    Separate YES_PRODUCTION_… token. Apply A then B. Re-run gates 2–9 on Production
+    with non-sensitive fixtures. No real payments. Stamp CODE_LIVE / evidence flags.
+
+================================================================================
+WHAT IS NOT IN THIS PACK
+================================================================================
+Certificate reissue / historical name overwrite · Stripe · Production data seeds ·
+Parallel Academy engines · Website Kompis public chain · Auth/MFA changes
+
+================================================================================
+AGENT COORDINATION CHECKLIST
+================================================================================
+[ ] Agent 1 acknowledges single catalog = csp_academy_courses + list RPC
+[ ] Agent 1 wires publish paths (Platform + APP) to same table
+[ ] Agent 1 ensures list_seller_authorized_companies available for company courses
+[ ] Agent 2 reads Core exam session in companion path after Staging apply
+[ ] Agent 7 APP consumers already on PR #1096 (courses API, issuer, verify, PDF)
 
 END OF YES PACK.

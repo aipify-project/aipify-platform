@@ -47,17 +47,22 @@ EXAM KOMPIS (V3 preserved)
 ================================================================================
 docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
 
-A) Exam session
-   supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
-   SHA256: 2ac48cad1b5be6de7c21b60b21c60a48d20d067c07ebd6547ecdd3844acc2a7d
+Full YES pack (SQL + RLS + 10-step plan + tokens):
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_V4_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
 
-B) Eligible catalog columns + RPC contract
+A) Exam session FORWARD
+   supabase/candidates/20261217180000_csp_academy_active_exam_session_v1.sql
+   SHA256: e04069fd7961d8d6ab2d1070ce7660ca42e5e1f2f8eb6ff560e2a11eea6b7998
+   ROLLBACK SHA256: f22257f5d8a873522380463dc6d9d4593dfbb58e5b98c4252a521ee0a92fcfdf
+
+B) Eligible catalog FORWARD
    supabase/candidates/20261217210000_csp_list_eligible_academy_courses_v1.sql
-   SHA256: 85792af224b6905dbe85e41a7f05b2985a3966780d5e3bdfa044859bf11e5d2f
-   Rollback: ..._v1_rollback.sql
+   SHA256: 6a713de013fe928dcaebf3cf7aecfe90382484fd546fe92b36455a5d16b5ee58
+   ROLLBACK SHA256: 691aecbecb034eeb3b1cd823cbfcb893eeeb37255dcc51e9dced459c3b4855a6
 
 Staging token: YES_STAGING_ACADEMY_V4_EXAM_SESSION_AND_ELIGIBLE_CATALOG
 Production token (separate): YES_PRODUCTION_ACADEMY_V4_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+SQL NOT APPLIED — waiting owner YES. Merge of APP PR does not apply SQL.
 
 Agent 1: implement full RPC bodies + apply when YES.
 Agent 2: wire companion worker to Core exam session after apply.
