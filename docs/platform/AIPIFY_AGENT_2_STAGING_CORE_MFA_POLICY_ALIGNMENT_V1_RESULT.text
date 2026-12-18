@@ -38,6 +38,10 @@ APPLY
 SQL candidate: NOT APPLIED
 Rollback: NOT APPLIED
 Reason: waiting for exact YES_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1
+Pack commit: bf5bd48b98523e815e150f5723bdec57492fe280
+Candidate SHA256: 31a30a2cce4b6a8dba202ab05e8ad6a705e93d7dbcba97f53e7c70a62ea6dee2
+Rollback SHA256: e1acb941d8361e7ae9c16e785834c4b440ccbccdf30cdae92b51df2c6a957ace
+Verify SHA256: 79e908310a9a9768ef4a3b0f31eb01d5ccbde71da097b814e0273f65724a7d1e
 
 ════════════════════════════════════════════════════════════════════════
 JOURNEY

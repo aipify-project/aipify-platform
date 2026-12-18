@@ -104,6 +104,14 @@ Verify (read-only):
   docs/platform/sql-candidates/staging_core_mfa_policy_alignment_v1_verify_readonly.sql
   SHA256 79e908310a9a9768ef4a3b0f31eb01d5ccbde71da097b814e0273f65724a7d1e
 
+Pack commit: bf5bd48b98523e815e150f5723bdec57492fe280
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/bf5bd48b98523e815e150f5723bdec57492fe280/docs/platform/sql-candidates/staging_core_mfa_policy_alignment_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/bf5bd48b98523e815e150f5723bdec57492fe280/docs/platform/sql-candidates/staging_core_mfa_policy_alignment_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/bf5bd48b98523e815e150f5723bdec57492fe280/docs/platform/sql-candidates/staging_core_mfa_policy_alignment_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/bf5bd48b98523e815e150f5723bdec57492fe280/docs/platform/AIPIFY_AGENT_2_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/bf5bd48b98523e815e150f5723bdec57492fe280/docs/platform/AIPIFY_AGENT_2_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1_RESULT.text
+
 ════════════════════════════════════════════════════════════════════════
 POST-APPLY EXPECTATION
 ════════════════════════════════════════════════════════════════════════
