@@ -1,0 +1,101 @@
+export type PublicSellerApplicationRow = {
+  profileId: string;
+  organizationId: string | null;
+  customerNumber: string | null;
+  fullName: string | null;
+  companyName: string | null;
+  email: string | null;
+  country: string | null;
+  partnerStatus: string | null;
+  certificationStatus: string | null;
+  trainingProgressPct: number | null;
+  createdAt: string | null;
+  applicationReference: string | null;
+};
+
+export type PublicSellerApplicationsView = {
+  total: number;
+  applications: PublicSellerApplicationRow[];
+  privacyNote: string | null;
+};
+
+function asString(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : null;
+}
+
+function asNumber(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim()) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+}
+
+export function parsePublicSellerApplications(body: unknown): PublicSellerApplicationsView | null {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const row = body as Record<string, unknown>;
+  if (row.ok !== true) return null;
+  const applicationsRaw = Array.isArray(row.applications) ? row.applications : [];
+  const applications: PublicSellerApplicationRow[] = [];
+  for (const item of applicationsRaw) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const record = item as Record<string, unknown>;
+    const profileId = asString(record.profile_id);
+    if (!profileId) continue;
+    applications.push({
+      profileId,
+      organizationId: asString(record.organization_id),
+      customerNumber: asString(record.customer_number),
+      fullName: asString(record.full_name),
+      companyName: asString(record.company_name),
+      email: asString(record.email),
+      country: asString(record.country),
+      partnerStatus: asString(record.partner_status),
+      certificationStatus: asString(record.certification_status),
+      trainingProgressPct: asNumber(record.training_progress_pct),
+      createdAt: asString(record.created_at),
+      applicationReference: asString(record.application_reference) ?? asString(record.customer_number),
+    });
+  }
+  const total = asNumber(row.total);
+  return {
+    total: total !== null && total >= 0 ? Math.floor(total) : applications.length,
+    applications,
+    privacyNote: asString(row.privacy_note),
+  };
+}
+
+export function publicSellerApplicationMatchesRef(
+  row: PublicSellerApplicationRow,
+  applicationRef: string | null | undefined,
+): boolean {
+  const ref = applicationRef?.trim();
+  if (!ref) return false;
+  return (
+    row.applicationReference === ref ||
+    row.customerNumber === ref ||
+    row.profileId === ref
+  );
+}
+
+export function publicSellerPartnerStatusKind(
+  status: string | null,
+): "needs_attention" | "waiting" | "verified" | "restricted" | "information" {
+  switch ((status ?? "").trim()) {
+    case "certification_required":
+    case "pending":
+      return "needs_attention";
+    case "approved":
+    case "certified":
+    case "active":
+      return "verified";
+    case "suspended":
+    case "rejected":
+      return "restricted";
+    default:
+      return "information";
+  }
+}

@@ -9740,6 +9740,50 @@
       "retry": "Try again",
       "close": "Close",
       "unread": "Unread"
+    },
+    "publicApplications": {
+      "title": "Aipify seller applications",
+      "subtitle": "Review public seller program applications. Submitting an application does not approve selling rights or extra account privileges.",
+      "loading": "Loading seller applications",
+      "retry": "Try again",
+      "countLabel": "Applications",
+      "emptyTitle": "No seller applications yet",
+      "emptyBody": "When someone applies through the public seller program, the application appears here for review.",
+      "emptyAction": "Open seller program page",
+      "errorTitle": "Seller applications could not be loaded",
+      "errorBody": "Something unexpected happened. Our team has been notified. Please try again.",
+      "forbiddenTitle": "No access to seller applications",
+      "forbiddenBody": "You do not have permission to review public seller applications. Ask a Super Admin if you need access.",
+      "colReference": "Reference",
+      "colApplicant": "Applicant",
+      "colCompany": "Company",
+      "colCountry": "Country",
+      "colStatus": "Application status",
+      "colCertification": "Certification",
+      "colSubmitted": "Submitted",
+      "unnamedApplicant": "Applicant without display name",
+      "notReported": "Not reported",
+      "dateEmpty": "—",
+      "dateInvalid": "Date unavailable",
+      "privacyFallback": "Review only the details needed to process the application.",
+      "highlighted": "Selected application",
+      "partnerStatus": {
+        "certification_required": "Certification required",
+        "pending": "Pending review",
+        "approved": "Approved",
+        "certified": "Certified",
+        "active": "Active",
+        "suspended": "Suspended",
+        "rejected": "Rejected",
+        "unknown": "Status unavailable"
+      },
+      "certificationStatus": {
+        "pending": "Pending",
+        "in_progress": "In progress",
+        "certified": "Certified",
+        "failed": "Not certified",
+        "unknown": "Status unavailable"
+      }
     }
   },
   "driftHub": {

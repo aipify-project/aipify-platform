@@ -9472,6 +9472,50 @@
       "retry": "Prøv igjen",
       "close": "Lukk",
       "unread": "Ulest"
+    },
+    "publicApplications": {
+      "title": "Søknader til Aipifys selgerprogram",
+      "subtitle": "Vurder søknader fra det offentlige selgerprogrammet. Innsendt søknad gir ikke salgsrett eller ekstra kontotilgang.",
+      "loading": "Laster selgersøknader",
+      "retry": "Prøv igjen",
+      "countLabel": "Søknader",
+      "emptyTitle": "Ingen selgersøknader ennå",
+      "emptyBody": "Når noen søker gjennom det offentlige selgerprogrammet, vises søknaden her til vurdering.",
+      "emptyAction": "Åpne selgerprogramsiden",
+      "errorTitle": "Selgersøknadene kunne ikke lastes",
+      "errorBody": "Noe uventet skjedde. Teamet vårt er varslet. Prøv igjen.",
+      "forbiddenTitle": "Ingen tilgang til selgersøknader",
+      "forbiddenBody": "Du har ikke tilgang til å vurdere offentlige selgersøknader. Be en Super Admin om tilgang ved behov.",
+      "colReference": "Referanse",
+      "colApplicant": "Søker",
+      "colCompany": "Virksomhet",
+      "colCountry": "Land",
+      "colStatus": "Søknadsstatus",
+      "colCertification": "Sertifisering",
+      "colSubmitted": "Innsendt",
+      "unnamedApplicant": "Søker uten visningsnavn",
+      "notReported": "Ikke rapportert",
+      "dateEmpty": "—",
+      "dateInvalid": "Dato utilgjengelig",
+      "privacyFallback": "Vurder bare opplysningene som trengs for å behandle søknaden.",
+      "highlighted": "Valgt søknad",
+      "partnerStatus": {
+        "certification_required": "Sertifisering kreves",
+        "pending": "Til vurdering",
+        "approved": "Godkjent",
+        "certified": "Sertifisert",
+        "active": "Aktiv",
+        "suspended": "Suspendert",
+        "rejected": "Avslått",
+        "unknown": "Status utilgjengelig"
+      },
+      "certificationStatus": {
+        "pending": "Venter",
+        "in_progress": "Pågår",
+        "certified": "Sertifisert",
+        "failed": "Ikke sertifisert",
+        "unknown": "Status utilgjengelig"
+      }
     }
   },
   "driftHub": {

@@ -9,6 +9,7 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { buildPlatformSellersHubLabels } from "@/lib/platform/sellers-hub-labels";
+import { buildPublicSellerApplicationsLabels } from "@/lib/platform/public-seller-applications-labels";
 
 /**
  * Core-wired Platform > Selgere page. Data is loaded client-side from the fail-closed
@@ -36,6 +37,9 @@ export async function renderPlatformSellersLivePage(input: {
         labels={buildSellersLiveLabels(t)}
         actionLabels={buildSellersActionLabels(t)}
         statementLabels={buildSettlementStatementLabels(t)}
+        publicApplicationsLabels={
+          input.section === "overview" ? buildPublicSellerApplicationsLabels(t) : undefined
+        }
       />
     </PlatformSellersHubShell>
   );

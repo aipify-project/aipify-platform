@@ -9743,6 +9743,50 @@
       "retry": "Försök igen",
       "close": "Stäng",
       "unread": "Oläst"
+    },
+    "publicApplications": {
+      "title": "Ansökningar till Aipifys säljarprogram",
+      "subtitle": "Granska ansökningar från det publika säljarprogrammet. En inskickad ansökan ger inte säljrätt eller extra kontobehörighet.",
+      "loading": "Läser in säljaransökningar",
+      "retry": "Försök igen",
+      "countLabel": "Ansökningar",
+      "emptyTitle": "Inga säljaransökningar ännu",
+      "emptyBody": "När någon ansöker via det publika säljarprogrammet visas ansökan här för granskning.",
+      "emptyAction": "Öppna säljarprogramsidan",
+      "errorTitle": "Säljaransökningarna kunde inte läsas in",
+      "errorBody": "Något oväntat hände. Vårt team har meddelats. Försök igen.",
+      "forbiddenTitle": "Ingen åtkomst till säljaransökningar",
+      "forbiddenBody": "Du har inte behörighet att granska publika säljaransökningar. Be en Super Admin om åtkomst vid behov.",
+      "colReference": "Referens",
+      "colApplicant": "Sökande",
+      "colCompany": "Företag",
+      "colCountry": "Land",
+      "colStatus": "Ansökningsstatus",
+      "colCertification": "Certifiering",
+      "colSubmitted": "Inskickad",
+      "unnamedApplicant": "Sökande utan visningsnamn",
+      "notReported": "Inte rapporterat",
+      "dateEmpty": "—",
+      "dateInvalid": "Datum otillgängligt",
+      "privacyFallback": "Granska bara de uppgifter som behövs för att behandla ansökan.",
+      "highlighted": "Vald ansökan",
+      "partnerStatus": {
+        "certification_required": "Certifiering krävs",
+        "pending": "Väntar på granskning",
+        "approved": "Godkänd",
+        "certified": "Certifierad",
+        "active": "Aktiv",
+        "suspended": "Avstängd",
+        "rejected": "Avslagen",
+        "unknown": "Status otillgänglig"
+      },
+      "certificationStatus": {
+        "pending": "Väntar",
+        "in_progress": "Pågår",
+        "certified": "Certifierad",
+        "failed": "Inte certifierad",
+        "unknown": "Status otillgänglig"
+      }
     }
   },
   "driftHub": {

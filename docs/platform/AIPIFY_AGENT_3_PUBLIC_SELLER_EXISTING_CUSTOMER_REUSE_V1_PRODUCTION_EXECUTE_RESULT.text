@@ -34,7 +34,10 @@ FLAGS
 PRODUCTION_SQL_APPLIED = true
 PRODUCTION_VERIFY_PASS = true
 UNIQUE_INDEX_ON_PRODUCTION = true
-OWNER_E2E = FAIL (app resume/login return not yet Production-deployed)
+OWNER_E2E = FAIL (live apply, confirmation email, approval and seller access not completed)
 OVERALL_COMPLETE = false
+SQL re-verify 2026-12-18: reuse_lookup_present=true · duplicate_guard_present=true · unique_index_present=true · function_present=true
+Production growth_partner_app_profiles count = 0 · approved_like = 0
+Signup function still writes partner_status=certification_required and certification_status=pending
 
 END OF PRODUCTION EXECUTE RESULT.
