@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { parseAcademyStudioCenter } from "@/lib/academy-studio";
-import { syncStudioCourseToSellerCatalog } from "@/lib/certified-sales-partner/academy/studio-catalog-sync";
+import { resolveCallerCompanyOrganizationId } from "@/lib/certified-sales-partner/academy/studio-company-org";
+import {
+  syncStudioCourseToSellerCatalog,
+  unpublishSellerCatalogCourse,
+} from "@/lib/certified-sales-partner/academy/studio-catalog-sync";
 import { createClient } from "@/lib/supabase/server";
 
 function asString(value: unknown): string | undefined {
@@ -23,6 +27,7 @@ export async function POST(request: Request) {
     if (!body.action) return NextResponse.json({ error: "action required" }, { status: 400 });
 
     const payload = body.payload ?? {};
+    const surface = body.surface ?? "platform";
     const { data, error } = await supabase.rpc("record_academy_studio_action", {
       p_action: body.action,
       p_payload: payload,
@@ -31,6 +36,7 @@ export async function POST(request: Request) {
 
     let sellerCatalog:
       | { ok: true; course_key: string; csp_course_id: string }
+      | { ok: true; unpublished: true; course_key: string }
       | { ok: false; error: string; rpc_unavailable?: boolean }
       | undefined;
 
@@ -39,15 +45,33 @@ export async function POST(request: Request) {
     if (body.action === "publish_course") {
       const studioCourseId = asString(payload.course_id);
       if (studioCourseId) {
+        const requestedCompany = asString(payload.issuer_kind) === "company";
+        // APP / partner company publishers: resolve org server-side (never invent Aipify issuer).
         const issuerKind =
-          asString(payload.issuer_kind) === "company" ? "company" : "platform";
+          requestedCompany || surface === "partner" ? "company" : "platform";
+        let issuerOrganizationId = asString(payload.issuer_organization_id);
+        if (issuerKind === "company") {
+          const resolved = await resolveCallerCompanyOrganizationId(supabase, user.id);
+          if (resolved) {
+            // Prefer server membership; reject client org that does not match.
+            if (issuerOrganizationId && issuerOrganizationId !== resolved) {
+              return NextResponse.json(
+                { error: "issuer_organization_mismatch" },
+                { status: 403 },
+              );
+            }
+            issuerOrganizationId = resolved;
+          }
+        }
         const sync = await syncStudioCourseToSellerCatalog(supabase, {
           studioCourseId,
           courseKey: asString(payload.course_key),
           productKey: asString(payload.product_key),
           issuerKind,
-          issuerOrganizationId: asString(payload.issuer_organization_id),
-          audience: asString(payload.audience),
+          issuerOrganizationId,
+          audience:
+            asString(payload.audience) ??
+            (issuerKind === "company" ? "company_sellers" : "aipify_sellers"),
           locale: asString(payload.locale) ?? "en",
           published: true,
         });
@@ -61,7 +85,19 @@ export async function POST(request: Request) {
       }
     }
 
-    const surface = body.surface ?? "platform";
+    // Unpublish from seller catalog when Studio asks to hide a linked course_key.
+    const unpublishKey = asString(payload.csp_course_key) ?? asString(payload.course_key);
+    if (body.action === "update_course" && payload.published === false && unpublishKey) {
+      const unpublish = await unpublishSellerCatalogCourse(supabase, unpublishKey);
+      sellerCatalog = unpublish.ok
+        ? { ok: true, unpublished: true, course_key: unpublishKey }
+        : {
+            ok: false,
+            error: unpublish.error,
+            rpc_unavailable: unpublish.rpcUnavailable === true,
+          };
+    }
+
     const refresh = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
     if (!refresh.error) {
       return NextResponse.json({

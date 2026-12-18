@@ -4,12 +4,14 @@
  */
 
 import {
+  SUPPORT_EMAIL_TRANSPORT_ENABLED,
   SUPPORT_INTAKE_FEATURE_GATE,
   SUPPORT_INTAKE_RPC_CONNECTED,
   type SupportIntakePayload,
   type SupportIntakeResult,
   type SupportIntakeSource,
 } from "./types";
+import { SUPPORT_EMAIL_DELIVERY_LIVE } from "@/lib/platform-portal/support-center/email-notify-contract";
 import {
   mapIntakeCategoryToAppCategory,
   mapIntakePriorityToAppPriority,
@@ -34,7 +36,9 @@ export function getSupportIntakeGateState() {
     rpcConnected: SUPPORT_INTAKE_RPC_CONNECTED,
     featureGate: SUPPORT_INTAKE_FEATURE_GATE,
     live: Boolean(SUPPORT_INTAKE_RPC_CONNECTED && SUPPORT_INTAKE_FEATURE_GATE),
-    emailTransportEnabled: false as const,
+    emailTransportEnabled: Boolean(
+      SUPPORT_EMAIL_TRANSPORT_ENABLED && SUPPORT_EMAIL_DELIVERY_LIVE,
+    ),
     rpcNames: {
       web: "platform_support_intake_web_create",
       partner: "platform_support_intake_partner_create",

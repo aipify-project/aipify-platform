@@ -1431,7 +1431,11 @@
       "variantsNoValues": "No values yet",
       "imageUrl": "Product image URL (https)",
       "imageHint": "Use a square image around 1200×1200 when possible. Upload via Materials when private storage is authorized, then paste the published image link here.",
-      "shortDescription": "Short description"
+      "shortDescription": "Short description",
+      "mappingMapped": "Mapped",
+      "mappingUnmapped": "Not mapped",
+      "statusPublished": "Published",
+      "statusDraft": "Draft"
     },
     "sellerProducts": {
       "title": "Products you can sell",

@@ -43,6 +43,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
   const [busyId, setBusyId] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [exportPreview, setExportPreview] = useState<string | null>(null);
+  const [catalogNotice, setCatalogNotice] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -59,23 +60,43 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
     async (action: string, payload: Record<string, unknown> = {}) => {
       const id = String(payload.course_id ?? action);
       setBusyId(id);
+      setCatalogNotice(null);
       try {
         const res = await fetch("/api/academy-studio/actions", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action, payload, surface }),
         });
-        const data = (await res.json()) as { center?: AcademyStudioCenter; action?: { export?: unknown } };
+        const data = (await res.json()) as {
+          center?: AcademyStudioCenter;
+          action?: { export?: unknown };
+          seller_catalog?:
+            | { ok: true; course_key: string; csp_course_id: string }
+            | { ok: false; error: string; rpc_unavailable?: boolean };
+        };
         if (data.center) setCenter(data.center);
         else await load();
         if (action === "export_fiverr_package" && data.action?.export) {
           setExportPreview(JSON.stringify(data.action.export, null, 2));
         }
+        if (action === "publish_course" && data.seller_catalog) {
+          if (data.seller_catalog.ok) {
+            const keyLine = labels.sellerCatalog.courseKey.replace(
+              "{key}",
+              data.seller_catalog.course_key,
+            );
+            setCatalogNotice(`${labels.sellerCatalog.synced} ${keyLine}`);
+          } else if (data.seller_catalog.rpc_unavailable) {
+            setCatalogNotice(labels.sellerCatalog.syncPending);
+          } else {
+            setCatalogNotice(labels.sellerCatalog.syncFailed);
+          }
+        }
       } finally {
         setBusyId(null);
       }
     },
-    [load, surface]
+    [load, surface, labels.sellerCatalog]
   );
 
   const recommendationText = (key: string, count?: number) => {
@@ -120,6 +141,14 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         {center.principle ? (
           <p className="rounded-xl border border-indigo-100 bg-indigo-50/50 px-4 py-3 text-sm text-indigo-900">
             {center.principle}
+          </p>
+        ) : null}
+        {catalogNotice ? (
+          <p
+            role="status"
+            className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-950"
+          >
+            {catalogNotice}
           </p>
         ) : null}
       </header>
@@ -368,7 +397,14 @@ function CourseRow({
                 <button
                   type="button"
                   disabled={busyId === course.id}
-                  onClick={() => void onAction("publish_course", { course_id: course.id })}
+                  onClick={() =>
+                    void onAction("publish_course", {
+                      course_id: course.id,
+                      issuer_kind: "platform",
+                      audience: "aipify_sellers",
+                      locale: course.language,
+                    })
+                  }
                   className="text-xs font-medium text-green-700 hover:text-green-900"
                 >
                   {labels.quickActions.publishCourse}

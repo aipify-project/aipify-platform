@@ -72,3 +72,34 @@ export function resolveCertificateIssuer(input: {
     logoAssetName: input.companyLogoAssetName?.trim() || null,
   };
 }
+
+/**
+ * Map eligible-catalog issuer payload → certificate issuer.
+ * Company rows must include legal name, org number, and country; never Aipify Group AS.
+ */
+export function resolveCertificateIssuerFromCatalog(input: {
+  productKey: string;
+  issuer: {
+    kind: "platform" | "company";
+    legalName: string;
+    organizationNumber: string | null;
+    country: string | null;
+    logoUrl?: string | null;
+  } | null;
+}): CspResolvedCertificateIssuer | null {
+  if (!input.issuer) {
+    return resolveCertificateIssuer({ productKey: input.productKey });
+  }
+  if (input.issuer.kind === "platform" || isAipifyPlatformAcademyProduct(input.productKey)) {
+    return aipifyPlatformCertificateIssuer();
+  }
+  return resolveCertificateIssuer({
+    productKey: input.productKey,
+    companyIssuer: {
+      legalCompanyName: input.issuer.legalName,
+      organizationNumber: input.issuer.organizationNumber ?? "",
+      country: input.issuer.country ?? "",
+    },
+    companyLogoAssetName: null,
+  });
+}

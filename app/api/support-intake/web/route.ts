@@ -210,6 +210,19 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Ticket create is authoritative. Email is best-effort and reported honestly.
+    const { dispatchSupportIntakeEmails } = await import(
+      "@/lib/platform-portal/support-center/intake-email-dispatch"
+    );
+    const emailDelivery = await dispatchSupportIntakeEmails({
+      ticketId: result.ticketId,
+      ticketNumber: result.ticketNumber,
+      contactEmail: sanitized.value.contactEmail,
+      contactName: sanitized.value.contactName,
+      subject: sanitized.value.subject,
+      rpc,
+    });
+
     return NextResponse.json(
       {
         ok: true,
@@ -219,6 +232,17 @@ export async function POST(request: NextRequest) {
         ticket_number: result.ticketNumber,
         ticketNumber: result.ticketNumber,
         source: result.source,
+        email_delivery: {
+          confirmation: emailDelivery.customerConfirmation,
+          admin: emailDelivery.adminNotification,
+          confirmation_ok:
+            emailDelivery.customerConfirmation.emailStatus === "sent" ||
+            emailDelivery.customerConfirmation.emailStatus === "queued",
+          admin_ok:
+            emailDelivery.adminNotification.emailStatus === "sent" ||
+            emailDelivery.adminNotification.emailStatus === "queued",
+          guest_token_persist: emailDelivery.customerConfirmation.guestTokenPersist,
+        },
       },
       { headers: NO_STORE },
     );

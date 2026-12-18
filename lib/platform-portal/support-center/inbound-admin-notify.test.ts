@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
 import { decideSupportInboundAdminNotify } from "./inbound-admin-notify";
 
-assert.equal(
-  decideSupportInboundAdminNotify({
-    visibility: "customer_visible",
-    ticketStatus: "waiting_for_customer",
-    body: "Hello",
-  }).notify,
-  true,
-);
+const openNotify = decideSupportInboundAdminNotify({
+  visibility: "customer_visible",
+  ticketStatus: "waiting_for_customer",
+  body: "Hello",
+});
+assert.equal(openNotify.notify, true);
+if (openNotify.notify) {
+  // Email follows SUPPORT_EMAIL_* gates (false in unit process by default).
+  assert.equal(typeof openNotify.email, "boolean");
+}
 assert.equal(
   decideSupportInboundAdminNotify({
     visibility: "internal_note",

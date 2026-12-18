@@ -1,0 +1,56 @@
+AIPIFY — AGENT 7 ACADEMY V6 RESUME PROGRESS RESULT
+18 December 2026
+
+OVERALL_COMPLETE=false
+
+================================================================================
+PRODUCTION / STAGING SQL PROBE (resume)
+================================================================================
+Staging auedugihkduoaikfusqe:
+  exam_sessions=true begin/end/get=true list_eligible=true issuer_kind_col=true
+  list_seller_authorized_companies=true
+  sync_rpc=false unpublish_rpc=false
+
+Production qbcqoixhrvhnuwphefvw:
+  exam_sessions=true begin/end/get=true list_eligible=true issuer_kind_col=true
+  list_seller_authorized_companies=false
+  sync_rpc=false unpublish_rpc=false
+  published_platform_courses=3 (smoke)
+
+================================================================================
+ORDINARY CODE MERGE
+================================================================================
+PR #1130 MERGED → main squash commit dd79fb83508e0c6b5164d61aeb09c518013046d7
+https://github.com/aipify-project/aipify-platform/pull/1130
+
+Independent progress shipped (no protected SQL apply):
+  - platform.academyStudio i18n for en/no/sv/da/pl/uk/es (was missing → raw keys)
+  - seller catalog sync status notice after Studio publish
+  - publish payload includes issuer_kind=platform, audience=aipify_sellers, locale
+  - certificate issuer-from-catalog helper + PDF route company issuer path
+  - contract tests: studio sync soft-wire, interactive learn/practice/PDF QR,
+    exam Kompis lock Core preference, certified seller signature badges
+  - Agent 1 coordination refreshed after merchant merges #1125/#1127
+
+================================================================================
+FIRST UNFINISHED ACCEPTANCE CRITERION (still blocked)
+================================================================================
+Platform/APP Academy Studio → csp_academy_courses publish sync
+  Candidate YES pack ready (not applied):
+    YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+    docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_YES_PACK.text
+  Soft-wire live on merged main; RPC absent until owner YES.
+
+================================================================================
+REMAINING GATES (do not claim COMPLETE)
+================================================================================
+[ ] Owner YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 → apply → verify
+[ ] Agent 1 Production list_seller_authorized_companies
+[ ] Interactive learn/practice/exam + Kompis lock authenticated E2E
+[ ] Company eligibility + dynamic issuer branding E2E
+[ ] A4 PDF / share / QR / history / signature authenticated E2E
+[ ] YES_PRODUCTION studio sync after Staging gates
+[ ] Authenticated learner + administrator Production E2E
+    (no CSP/partner E2E credentials in this agent environment)
+
+END OF RESULT.

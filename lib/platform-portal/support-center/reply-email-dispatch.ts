@@ -45,14 +45,21 @@ export type SupportReplyEmailDispatchResult = {
 
 /**
  * Resolve customer reply recipient without inventing addresses.
- * Prefer explicit email, then optional Core RPC, then proven ticket item fields.
+ * Prefer explicit email, then optional Core RPC, then service-role guest/auth
+ * lookup, then proven ticket item fields.
  */
 export async function resolveSupportReplyRecipientEmail(input: {
   ticketId: string;
   explicitEmail?: string | null;
   rpc?: RpcClient;
   ticketItem?: Record<string, unknown> | null;
-}): Promise<{ email: string | null; source: string; reason: string }> {
+}): Promise<{
+  email: string | null;
+  source: string;
+  reason: string;
+  displayName?: string | null;
+  ticketNumber?: string | null;
+}> {
   const explicit = normalizeSupportRecipientEmail(input.explicitEmail ?? "");
   if (explicit) {
     return { email: explicit, source: "explicit", reason: "ok" };
@@ -74,12 +81,40 @@ export async function resolveSupportReplyRecipientEmail(input: {
               : "",
         );
         if (email && row.ok !== false) {
-          return { email, source: "core_rpc", reason: "ok" };
+          return {
+            email,
+            source: "core_rpc",
+            reason: "ok",
+            displayName:
+              typeof row.display_name === "string" ? row.display_name : null,
+            ticketNumber:
+              typeof row.ticket_number === "string" ? row.ticket_number : null,
+          };
         }
       }
     } catch {
       /* soft-fail — RPC may not exist yet */
     }
+  }
+
+  // Production gap fix: guest contacts exist but the recipient RPC was never
+  // applied. Resolve via service role after inbox persist (access already proven).
+  try {
+    const { resolveSupportReplyRecipientFromCore } = await import(
+      "./reply-recipient-core"
+    );
+    const fromCore = await resolveSupportReplyRecipientFromCore(input.ticketId);
+    if (fromCore.email) {
+      return {
+        email: fromCore.email,
+        source: fromCore.source,
+        reason: fromCore.reason,
+        displayName: fromCore.displayName,
+        ticketNumber: fromCore.ticketNumber,
+      };
+    }
+  } catch {
+    /* soft-fail — keep ticket_item / unresolved paths */
   }
 
   const item = input.ticketItem ?? {};

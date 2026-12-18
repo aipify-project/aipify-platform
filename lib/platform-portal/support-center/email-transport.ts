@@ -342,11 +342,13 @@ export async function sendSupportTransactionalEmail(
         "Idempotency-Key": request.idempotencyKey.slice(0, 256),
       },
       body: JSON.stringify({
-        from: AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT,
+        from: `${SUPPORT_EMAIL_SENDER_IDENTITY.fromName} <partners@${SUPPORT_EMAIL_SENDER_IDENTITY.fromDomain}>`,
         to: [email],
         subject,
         html,
         text: bodyText,
+        // Secure guest replies stay on the guest portal link; Reply-To stays Support.
+        reply_to: `support@${SUPPORT_EMAIL_SENDER_IDENTITY.fromDomain}`,
       }),
     });
 

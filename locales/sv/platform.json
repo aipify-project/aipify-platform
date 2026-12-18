@@ -10080,7 +10080,9 @@
       "attachSignature": "Bifoga signatur",
       "signatureAttached": "Signaturen har bifogats utkastet.",
       "sendReply": "Skicka svar",
-      "sendReplySaved": "Svaret har publicerats i kundens inkorg. E-post skickades inte.",
+      "sendReplySaved": "Svaret har publicerats i kundens inkorg.",
+      "sendReplyEmailDelivered": "Svaret har publicerats och e-post har levererats till kunden.",
+      "sendReplyEmailFailed": "Svaret har publicerats i inkorgen, men e-post till kunden levererades inte.",
       "sendReplyCorePending": "Kundsvar är inte tillgängligt i den här miljön ännu.",
       "closedCaseRule": "Ärendet är stängt. Återöppna det innan du skickar ett nytt kundersvar. Interna anteckningar finns kvar och meddelar aldrig kunden.",
       "closedCaseNoReply": "Kundersvar är pausade medan ärendet är stängt."
@@ -11373,6 +11375,145 @@
       "hint": "Kartlagda A1/A2/A4/A5-händelser för kommunikationsförberedelse. Utgående sändning förblir avstängd tills ägar-YES.",
       "handlerCount": "{count} handlers registrerade",
       "disarmed": "Utgående sändning avstängd"
+    }
+  },
+  "academyStudio": {
+    "title": "Aipify Academy Studio",
+    "subtitle": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
+    "loading": "Preparing Academy Studio…",
+    "back": "Tillbaka till Plattformen",
+    "principle": "Learning builds trust. Certification builds confidence. You decide what ships.",
+    "emptyState": "No learning content available yet.",
+    "emptyStateTitle": "No learning content available yet",
+    "emptyStateDescription": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
+    "createFirstProgram": "Create first academy program",
+    "viewDocumentation": "View documentation",
+    "overview": {
+      "activeCourses": "Active courses",
+      "certifiedUsers": "Certified users",
+      "expiringCertifications": "Expiring certifications",
+      "completionRate": "Completion rate",
+      "coursesRequiringReview": "Courses requiring review",
+      "recommendedImprovements": "Recommended improvements"
+    },
+    "sections": {
+      "overview": "Overview",
+      "courses": "Courses",
+      "builder": "Course builder",
+      "modules": "Modules",
+      "assessments": "Assessments",
+      "analytics": "Analytics",
+      "recommendations": "Recommendations",
+      "audit": "Audit log",
+      "workflow": "Production workflow",
+      "production": "Video production",
+      "exports": "Exports"
+    },
+    "table": {
+      "title": "Title",
+      "audience": "Audience",
+      "difficulty": "Difficulty",
+      "language": "Language",
+      "duration": "Duration",
+      "status": "Status",
+      "threshold": "Pass threshold",
+      "modules": "Modules",
+      "actions": "Actions"
+    },
+    "audiences": {
+      "growth_partners": "Growth Partners",
+      "customers": "Customers",
+      "enterprise_administrators": "Enterprise administrators",
+      "internal_employees": "Internal employees",
+      "support_teams": "Support teams",
+      "growth_partner_managers": "Growth Partner managers"
+    },
+    "difficulties": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "expert": "Expert"
+    },
+    "moduleTypes": {
+      "video_lesson": "Video lesson",
+      "reading": "Reading",
+      "interactive_question": "Interactive question",
+      "scenario_exercise": "Scenario exercise",
+      "assessment": "Assessment",
+      "practical_task": "Practical task"
+    },
+    "questionTypes": {
+      "multiple_choice": "Multiple choice",
+      "true_false": "True / false",
+      "scenario_based": "Scenario based",
+      "practical_validation": "Practical validation"
+    },
+    "certStatuses": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "certified": "Certified",
+      "expired": "Expired",
+      "suspended": "Suspended"
+    },
+    "courseStatuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "workflowSteps": {
+      "define_audience": "Define audience",
+      "define_objective": "Define objective",
+      "generate_outline": "Generate outline",
+      "generate_materials": "Generate materials",
+      "publish_certification": "Publish certification"
+    },
+    "languages": {
+      "en": "English",
+      "no": "Norwegian",
+      "sv": "Swedish",
+      "da": "Danish"
+    },
+    "recommendations": {
+      "updateOutdated": "Update outdated course material ({count} courses)",
+      "clarifyTopics": "Clarify topics with low completion ({count} modules)",
+      "newCourse": "Consider a new certification program",
+      "refresherTraining": "Schedule refresher training ({count} certifications expiring)"
+    },
+    "analytics": {
+      "completionRate": "Completion rate",
+      "passRate": "Pass rate",
+      "averageScore": "Average score",
+      "dropOffRate": "Module drop-off rate",
+      "difficultQuestions": "Most difficult questions",
+      "retraining": "Retraining opportunities"
+    },
+    "quickActions": {
+      "createCourse": "Create course",
+      "generateOutline": "Generate outline",
+      "generateMaterials": "Generate materials",
+      "generateQuiz": "Generate quiz",
+      "publishCourse": "Publish course",
+      "exportFiverr": "Export production package",
+      "startCourse": "Start course"
+    },
+    "workflow": {
+      "title": "From concept to certified program",
+      "step1": "Define audience and objective",
+      "step2": "Generate structured outline",
+      "step3": "Create materials and assessments",
+      "step4": "Review and refine content",
+      "step5": "Publish and certify"
+    },
+    "export": {
+      "fiverrTitle": "Production export",
+      "fiverrHint": "Structured package for external video production partners."
+    },
+    "youDecide": "You decide what publishes — Aipify prepares and recommends.",
+    "sellerCatalog": {
+      "synced": "Kursen är publicerad till säljarakademins katalog.",
+      "syncPending": "Kursen är publicerad i Studio. Synk till säljarkatalogen aktiveras när Core-synk är på.",
+      "syncFailed": "Kursen är publicerad i Studio, men synk till säljarkatalogen slutfördes inte. Försök igen eller kontakta Plattformsstöd.",
+      "courseKey": "Säljarkatalognyckel: {key}"
     }
   }
 }
