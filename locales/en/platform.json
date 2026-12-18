@@ -8903,7 +8903,23 @@
       "statistics": "Statistics",
       "statisticsHint": "Control Center costs and telemetry — unverified spend stays unknown.",
       "settings": "Settings",
-      "settingsHint": "Global Language Center for locales and translation review."
+      "settingsHint": "Seller application administrator notifications and Language Center."
+    },
+    "sellerAdminNotify": {
+      "title": "Seller application administrator notifications",
+      "subtitle": "When a public Aipify seller application is submitted, Platform creates an internal notification with a direct link to Sellers, and emails the configured Communication Center recipients.",
+      "configured": "Recipients configured",
+      "notConfigured": "Recipients not configured",
+      "recipientCount": "Configured recipients",
+      "sourceLabel": "Configuration source",
+      "sourcePlatform": "Platform Communication Center",
+      "sourceNone": "Not configured",
+      "note": "Customer-owned seller programs use the recruiting company's own notification settings. Aipify administrators are never the default for customer applications. A missing recipient list is not treated as a successful administrator notification.",
+      "ownerConfirm": "Confirm the authorized administrator notification mailbox with the owner, then configure it through Platform Communication Center settings. Do not hardcode addresses in product code.",
+      "retry": "Retry",
+      "loading": "Loading notification settings",
+      "error": "Unable to load administrator notification settings.",
+      "sellersLink": "Open Sellers administration"
     }
   },
   "sellers": {

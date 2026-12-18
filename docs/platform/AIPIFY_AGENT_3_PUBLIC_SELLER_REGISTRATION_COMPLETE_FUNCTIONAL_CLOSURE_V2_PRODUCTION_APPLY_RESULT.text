@@ -53,10 +53,18 @@ Admin email notify currently resolves CSP_ADMIN_NOTIFY_EMAILS /
 GP_SELLER_ADMIN_NOTIFY_EMAILS. Env scan: RESEND present; admin list NOT set.
 no_recipients must NOT be treated as success (route now reports admin_ok=false).
 
+Communication Center wiring (ordinary code, post-apply):
+  - resolveSellerAdminNotifyRecipients (platform vs customer-owned)
+  - Platform presence notification + /platform/sellers?application= deep link
+  - delivery history + idempotency keys on signup route
+  - /platform/communications?tab=settings status panel
+
 OWNER ACTION REQUIRED:
   Confirm the authorized administrator notification recipient mailbox for
-  Aipify public seller recruitment (Communication Center / Platform settings).
+  Aipify public seller recruitment, then set Platform Communication Center
+  deploy settings (CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS).
   Do not use hardcoded addresses in code.
+  Public page ready for final registration test: https://aipify.ai/growth-partners
 
 ======================================================================
 4. ACCEPTANCE MATRIX (current)

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Activity, Headphones, Megaphone, Mail, Newspaper, Settings2 } from "lucide-react";
+import { SellerAdminNotifySettingsPanel } from "@/components/platform/communications/SellerAdminNotifySettingsPanel";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -128,27 +129,65 @@ export default async function PlatformCommunicationsPage({
         {hubHint(t, activeTab)}
       </p>
 
-      <div className={`${PlatformLayoutClasses.navCardGrid} mt-8`}>
-        {cards.map((card) => {
-          const Icon = card.icon;
-          return (
-            <Link
-              key={card.href}
-              href={card.href}
-              className={`${PlatformLayoutClasses.card} block transition hover:border-sky-200 hover:shadow-md`}
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-800 ring-1 ring-sky-100">
-                <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={1.75} />
-              </span>
-              <h2 className="mt-4 text-lg font-semibold text-slate-900">{card.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.description}</p>
-              <span className="mt-4 inline-block text-sm font-medium text-sky-700">
-                {card.cta} →
-              </span>
-            </Link>
-          );
-        })}
-      </div>
+      {activeTab === "settings" ? (
+        <div className="mt-8 space-y-6">
+          <SellerAdminNotifySettingsPanel
+            labels={{
+              title: t("platform.communications.sellerAdminNotify.title"),
+              subtitle: t("platform.communications.sellerAdminNotify.subtitle"),
+              configured: t("platform.communications.sellerAdminNotify.configured"),
+              notConfigured: t("platform.communications.sellerAdminNotify.notConfigured"),
+              recipientCount: t("platform.communications.sellerAdminNotify.recipientCount"),
+              sourceLabel: t("platform.communications.sellerAdminNotify.sourceLabel"),
+              sourcePlatform: t("platform.communications.sellerAdminNotify.sourcePlatform"),
+              sourceNone: t("platform.communications.sellerAdminNotify.sourceNone"),
+              note: t("platform.communications.sellerAdminNotify.note"),
+              ownerConfirm: t("platform.communications.sellerAdminNotify.ownerConfirm"),
+              retry: t("platform.communications.sellerAdminNotify.retry"),
+              loading: t("platform.communications.sellerAdminNotify.loading"),
+              error: t("platform.communications.sellerAdminNotify.error"),
+              sellersLink: t("platform.communications.sellerAdminNotify.sellersLink"),
+              sellersLinkHref: "/platform/sellers",
+            }}
+          />
+          <Link
+            href="/platform/language-center"
+            className={`${PlatformLayoutClasses.card} block transition hover:border-sky-200 hover:shadow-md`}
+          >
+            <h2 className="text-lg font-semibold text-slate-900">
+              {t("platform.communications.cards.language.title")}
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              {t("platform.communications.cards.language.description")}
+            </p>
+            <span className="mt-4 inline-block text-sm font-medium text-sky-700">
+              {t("platform.communications.cards.language.cta")} →
+            </span>
+          </Link>
+        </div>
+      ) : (
+        <div className={`${PlatformLayoutClasses.navCardGrid} mt-8`}>
+          {cards.map((card) => {
+            const Icon = card.icon;
+            return (
+              <Link
+                key={card.href}
+                href={card.href}
+                className={`${PlatformLayoutClasses.card} block transition hover:border-sky-200 hover:shadow-md`}
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-800 ring-1 ring-sky-100">
+                  <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={1.75} />
+                </span>
+                <h2 className="mt-4 text-lg font-semibold text-slate-900">{card.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.description}</p>
+                <span className="mt-4 inline-block text-sm font-medium text-sky-700">
+                  {card.cta} →
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </PlatformPageFrame>
   );
 }

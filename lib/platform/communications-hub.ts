@@ -71,7 +71,7 @@ export const COMMUNICATIONS_HUB_LINKS: readonly CommunicationsHubLink[] = [
   },
   {
     tab: "settings",
-    href: "/platform/language-center",
+    href: "/platform/communications?tab=settings",
     labelKey: "platform.communications.hub.settings",
     descriptionKey: "platform.communications.hub.settingsHint",
   },

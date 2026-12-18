@@ -1355,7 +1355,23 @@
       "statistics": "Estadísticas",
       "statisticsHint": "Costes y telemetría — gasto no verificado permanece desconocido.",
       "settings": "Ajustes",
-      "settingsHint": "Centro de idiomas global para locales y revisión de traducciones."
+      "settingsHint": "Notificaciones de administrador para solicitudes de vendedor y Centro de idiomas."
+    },
+    "sellerAdminNotify": {
+      "title": "Notificaciones de administrador para solicitudes de vendedor",
+      "subtitle": "Cuando se envía una solicitud pública de vendedor Aipify, Platform crea una notificación interna con enlace directo a Vendedores y envía correo a los destinatarios configurados en el Centro de comunicación.",
+      "configured": "Destinatarios configurados",
+      "notConfigured": "Destinatarios no configurados",
+      "recipientCount": "Destinatarios configurados",
+      "sourceLabel": "Fuente de configuración",
+      "sourcePlatform": "Platform Centro de comunicación",
+      "sourceNone": "No configurado",
+      "note": "Los programas de vendedor de clientes usan la configuración de notificaciones de la empresa reclutadora. Los administradores de Aipify nunca son el valor predeterminado para solicitudes de clientes. Una lista de destinatarios vacía no cuenta como notificación de administrador correcta.",
+      "ownerConfirm": "Confirme el buzón de administrador autorizado con el propietario y configúrelo en Platform Centro de comunicación. No codifique direcciones en el producto.",
+      "retry": "Reintentar",
+      "loading": "Cargando configuración de notificaciones",
+      "error": "No se pudo cargar la configuración de notificaciones de administrador.",
+      "sellersLink": "Abrir administración de vendedores"
     }
   },
   "websiteKompisPlans": {

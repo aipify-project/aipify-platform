@@ -8906,7 +8906,23 @@
       "statistics": "Statistik",
       "statisticsHint": "Kontrollcenter kostnader och telemetri — overifierad förbrukning förblir okänd.",
       "settings": "Inställningar",
-      "settingsHint": "Globalt språkcenter för språk och översättningsgranskning."
+      "settingsHint": "Administratörsaviseringar för säljaransökningar och Språkcenter."
+    },
+    "sellerAdminNotify": {
+      "title": "Administratörsaviseringar för säljaransökningar",
+      "subtitle": "När en offentlig Aipify-säljaransökan skickas skapar Platform en intern avisering med direktlänk till Säljare och mejlar mottagare som konfigurerats i Kommunikationscentret.",
+      "configured": "Mottagare konfigurerade",
+      "notConfigured": "Mottagare inte konfigurerade",
+      "recipientCount": "Konfigurerade mottagare",
+      "sourceLabel": "Konfigurationskälla",
+      "sourcePlatform": "Platform Kommunikationscenter",
+      "sourceNone": "Inte konfigurerat",
+      "note": "Kundägda säljarprogram använder det rekryterande bolagets egna aviseringsinställningar. Aipify-administratörer är aldrig standard för kundansökningar. En saknad mottagarlista räknas inte som lyckad administratörsavisering.",
+      "ownerConfirm": "Bekräfta den auktoriserade administratörsbrevlådan med ägaren och konfigurera den via Platform Kommunikationscenter. Hårdkoda inte adresser i produktkod.",
+      "retry": "Försök igen",
+      "loading": "Läser in aviseringsinställningar",
+      "error": "Kunde inte läsa in administratörsaviseringar.",
+      "sellersLink": "Öppna säljaradministration"
     }
   },
   "sellers": {

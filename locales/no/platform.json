@@ -8635,7 +8635,23 @@
       "statistics": "Statistikk",
       "statisticsHint": "Kontrollsenter kostnader og telemetri — ubekreftet forbruk forblir ukjent.",
       "settings": "Innstillinger",
-      "settingsHint": "Globalt språksenter for språk og oversettelsesgjennomgang."
+      "settingsHint": "Administratorvarsler for selgersøknader og Språksenter."
+    },
+    "sellerAdminNotify": {
+      "title": "Administratorvarsler for selgersøknader",
+      "subtitle": "Når en offentlig Aipify-selgersøknad sendes inn, oppretter Platform et internt varsel med direkte lenke til Selgere, og sender e-post til mottakere konfigurert i Kommunikasjonssenteret.",
+      "configured": "Mottakere konfigurert",
+      "notConfigured": "Mottakere ikke konfigurert",
+      "recipientCount": "Konfigurerte mottakere",
+      "sourceLabel": "Konfigurasjonskilde",
+      "sourcePlatform": "Platform Kommunikasjonssenter",
+      "sourceNone": "Ikke konfigurert",
+      "note": "Kundeide selgerprogrammer bruker det rekrutterende selskapets egne varslingsinnstillinger. Aipify-administratorer er aldri standard for kundesøknader. Manglende mottakerliste telles ikke som vellykket administratorvarsel.",
+      "ownerConfirm": "Bekreft autorisert administratorpostkasse med eier, og konfigurer den deretter via Platform Kommunikasjonssenter. Ikke hardkod adresser i produktkode.",
+      "retry": "Prøv igjen",
+      "loading": "Laster varslingsinnstillinger",
+      "error": "Kunne ikke laste administratorvarslingsinnstillinger.",
+      "sellersLink": "Åpne Selgeradministrasjon"
     }
   },
   "sellers": {
