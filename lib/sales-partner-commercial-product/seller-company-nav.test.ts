@@ -80,6 +80,7 @@ assert.equal(
 
 const draft = {
   ...defaultProductCommissionDraft(),
+  currency: "EUR",
   productName: "Professional",
   publicationStatus: "published" as const,
   referencePriceMajor: 599,

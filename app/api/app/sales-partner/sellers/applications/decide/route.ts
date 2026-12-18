@@ -9,7 +9,6 @@ import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-co
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
-import { readTenantCommercialMembershipSummary } from "@/lib/sales-partner-commercial-product/tenant-membership-summary";
 import {
   SELLER_APPLICATION_WRITES_ACTIVATED,
   SELLER_SEAT_ACTIVATION_ACTIVATED,
@@ -96,29 +95,6 @@ export async function POST(request: Request) {
       });
     }
 
-    if (decision === "approved") {
-      const programId = commercial.snapshot.program.programId;
-      const membership = await readTenantCommercialMembershipSummary({
-        organizationId,
-        programId,
-        maxActiveSellers: commercial.snapshot.maxActiveSellers,
-      });
-      const max = commercial.snapshot.maxActiveSellers;
-      const active = membership?.activeSellerCount ?? commercial.snapshot.activeSellerCount ?? 0;
-      if (typeof max === "number" && active >= max) {
-        return NextResponse.json(
-          {
-            ok: false,
-            persisted: false,
-            error: "capacity_reached",
-            active_seller_count: active,
-            max_active_sellers: max,
-          },
-          { status: 409 },
-        );
-      }
-    }
-
     const { data, error } = await supabase.rpc("decide_sales_partner_seller_application", {
       p_application_id: applicationId,
       p_decision: decision,
@@ -145,12 +121,17 @@ export async function POST(request: Request) {
 
     let seatActivated = false;
     let seatNotice: string | null = null;
+    const membership = (data as { membership?: { status?: string; waitlisted?: boolean } } | null)
+      ?.membership;
+    const waitlisted =
+      membership?.waitlisted === true || membership?.status === "waitlist";
     if (
       decision === "approved" &&
       payload?.ok &&
       payload?.persisted &&
       sellerUserId &&
-      SELLER_SEAT_ACTIVATION_ACTIVATED
+      SELLER_SEAT_ACTIVATION_ACTIVATED &&
+      !waitlisted
     ) {
       const { data: capacity, error: capacityError } = await supabase.rpc(
         "assert_sales_partner_seller_capacity",
@@ -174,6 +155,8 @@ export async function POST(request: Request) {
           if (!seatActivated) seatNotice = "seat_activation_not_persisted";
         }
       }
+    } else if (waitlisted) {
+      seatNotice = "waitlisted";
     } else if (decision === "approved" && sellerUserId && !SELLER_SEAT_ACTIVATION_ACTIVATED) {
       seatNotice = "seller_seat_activation_not_activated";
     }

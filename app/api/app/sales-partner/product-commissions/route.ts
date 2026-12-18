@@ -44,7 +44,7 @@ function draftFromBody(body: Record<string, unknown>): Partial<ProductCommission
     productName: typeof body.productName === "string" ? body.productName : "",
     referencePriceMajor:
       typeof body.referencePriceMajor === "number" ? body.referencePriceMajor : null,
-    currency: typeof body.currency === "string" ? body.currency : "NOK",
+    currency: typeof body.currency === "string" ? body.currency : "",
     mode: body.mode === "percent" ? "percent" : "fixed",
     fixedAmountMajor: typeof body.fixedAmountMajor === "number" ? body.fixedAmountMajor : null,
     percentRate: typeof body.percentRate === "number" ? body.percentRate : null,
@@ -551,7 +551,7 @@ export async function POST(request: Request) {
         : ({
             ...partial,
             productName: (partial.productName ?? "").trim(),
-            currency: (partial.currency ?? "NOK").toUpperCase().slice(0, 3),
+            currency: (partial.currency ?? "").toUpperCase().slice(0, 3),
             mode: partial.mode === "percent" ? "percent" : "fixed",
             earningTrigger: partial.earningTrigger ?? "first_confirmed_payment",
             publicationStatus: "draft",

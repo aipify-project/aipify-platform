@@ -8,10 +8,7 @@ import {
   percentToBasisPoints,
 } from "./merchant-writer-core";
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
-import {
-  emptyMerchantProductVariants,
-  parseMerchantProductVariants,
-} from "./merchant-product-variants";
+import { parseMerchantProductVariants } from "./merchant-product-variants";
 
 export function draftToUpsertRpcArgs(input: {
   draft: ProductCommissionRegisterDraft;
@@ -75,7 +72,7 @@ export function coreProductRowToApiDraft(row: Record<string, unknown>): {
     draft: {
       productName: typeof row.product_name === "string" ? row.product_name : "",
       referencePriceMajor: refMinor != null ? refMinor / 100 : null,
-      currency: typeof row.currency === "string" ? row.currency : "NOK",
+      currency: typeof row.currency === "string" ? row.currency : "",
       mode,
       fixedAmountMajor: mode === "fixed" && fixedMinor != null ? fixedMinor / 100 : null,
       percentRate: mode === "percent" && percentBp != null ? percentBp / 100 : null,

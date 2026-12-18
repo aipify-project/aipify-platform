@@ -52,6 +52,7 @@ const DEFAULT_VISIBLE = new Set<PageStudioSectionId>([
   "hero",
   "about",
   "benefits",
+  "howItWorks",
   "registration",
   "footer",
 ]);

@@ -20,24 +20,24 @@ export const SALES_PARTNER_EMAIL_COPY: Record<string, SalesPartnerEmailCopyField
   },
   partner_invited: {
     subject: {
-      en: 'You are invited to become a seller for {company}',
-      no: 'Du er invitert til å bli selger for {company}',
-      sv: 'Du är inbjuden att bli säljare för {company}',
-      da: 'Du er inviteret til at blive sælger for {company}',
-      pl: 'Zapraszamy Cię do zostania sprzedawcą dla {company}',
-      uk: 'Вас запрошено стати продавцем для {company}',
-      es: 'Estás invitado a ser vendedor de {company}',
+      en: 'We would like to invite you to become a seller for {company}',
+      no: 'Vi ønsker å invitere deg til å bli selger for {company}',
+      sv: 'Vi vill bjuda in dig att bli säljare för {company}',
+      da: 'Vi vil gerne invitere dig til at blive sælger for {company}',
+      pl: 'Chcielibyśmy zaprosić Cię do zostania sprzedawcą dla {company}',
+      uk: 'Ми хочемо запросити вас стати продавцем для {company}',
+      es: 'Queremos invitarte a ser vendedor de {company}',
     },
     intro: {
-      en: 'Welcome. Register or sign in with your existing account, open the company seller page, accept the published terms, then continue with the secure one-time invitation link. The link expires for your security.',
-      no: 'Velkommen. Registrer deg eller logg inn med eksister eksisterende konto, åpne bedriftens selgerside, godta publiserte vilkår, og fortsett med den sikre engangslenken. Lenken utløper av sikkerhetshensyn.',
-      sv: 'Välkommen. Registrera dig eller logga in med ditt befintliga konto, öppna företagets säljarssida, godkänn publicerade villkor och fortsätt med den säkra engångslänken. Länken upphör av säkerhetsskäl.',
-      da: 'Velkommen. Registrer dig eller log ind med din eksisterende konto, åbn virksomhedens sælgerside, accepter de offentliggjorte vilkår, og fortsæt med det sikre engangslink. Linket udløber af sikkerhedshensyn.',
-      pl: 'Witamy. Zarejestruj się lub zaloguj na istniejące konto, otwórz stronę sprzedawcy firmy, zaakceptuj opublikowane warunki, a następnie użyj bezpiecznego jednorazowego łącza. Łącze wygasa ze względów bezpieczeństwa.',
-      uk: 'Ласкаво просимо. Зареєструйтеся або увійдіть із наявним обліковим записом, відкрийте сторінку продавця компанії, прийміть опубліковані умови, потім скористайтеся захищеним одноразовим посиланням. Посилання закінчується з міркувань безпеки.',
-      es: 'Bienvenido. Regístrate o inicia sesión con tu cuenta existente, abre la página de vendedor de la empresa, acepta los términos publicados y continúa con el enlace seguro de un solo uso. El enlace caduca por seguridad.',
+      en: '{greeting}\n\nWe at {company} would like to invite you to join our seller team. You can present and sell our products and services.\n\nAs a seller you get your own seller panel, where you can learn the products, find available sales material, and follow your own sales and commissions according to our published terms.\n\nOpen the invitation to read about the program and register. If you already have an account, sign in and continue with this invitation.\n\nWe hope to hear from you.',
+      no: '{greeting}\n\nVi i {company} ønsker å invitere deg til å bli en del av selgerteamet vårt. Vi tror dette kan være en spennende mulighet for deg som ønsker å presentere og selge produktene og tjenestene våre.\n\nSom selger får du tilgang til ditt eget selgerpanel, der du kan bli kjent med produktene våre, finne tilgjengelig salgsmateriell og følge opp egne salg og provisjoner i tråd med vilkårene våre.\n\nÅpne invitasjonen for å lese om programmet og sende inn registreringen din. Har du allerede en konto, kan du logge inn og fortsette med invitasjonen.\n\nVi håper å høre fra deg.',
+      sv: '{greeting}\n\nVi på {company} vill bjuda in dig att bli en del av vårt säljteam. Du kan presentera och sälja våra produkter och tjänster.\n\nSom säljare får du en egen säljarpanel där du kan lära känna produkterna, hitta tillgängligt säljmaterial och följa dina egna försäljningar och provisioner enligt våra publicerade villkor.\n\nÖppna inbjudan för att läsa om programmet och registrera dig. Har du redan ett konto kan du logga in och fortsätta med inbjudan.\n\nVi hoppas höra från dig.',
+      da: '{greeting}\n\nVi i {company} vil gerne invitere dig til at blive en del af vores sælgerteam. Du kan præsentere og sælge vores produkter og tjenester.\n\nSom sælger får du dit eget sælgerpanel, hvor du kan lære produkterne at kende, finde tilgængeligt salgsmateriale og følge dine egne salg og provisioner i tråd med vores offentliggjorte vilkår.\n\nÅbn invitationen for at læse om programmet og registrere dig. Har du allerede en konto, kan du logge ind og fortsætte med invitationen.\n\nVi håber at høre fra dig.',
+      pl: '{greeting}\n\nW {company} chcemy zaprosić Cię do naszego zespołu sprzedawców. Możesz prezentować i sprzedawać nasze produkty i usługi.\n\nJako sprzedawca otrzymujesz własny panel, w którym poznasz produkty, znajdziesz dostępne materiały sprzedażowe oraz śledzisz własne sprzedaże i prowizje zgodnie z opublikowanymi warunkami.\n\nOtwórz zaproszenie, aby przeczytać o programie i zarejestrować się. Jeśli masz już konto, zaloguj się i kontynuuj z tym zaproszeniem.\n\nMamy nadzieję, że się odezwiesz.',
+      uk: '{greeting}\n\nМи в {company} хочемо запросити вас до нашої команди продавців. Ви зможете представляти та продавати наші продукти й послуги.\n\nЯк продавець ви отримаєте власну панель, де зможете ознайомитися з продуктами, знайти доступні матеріали для продажів і відстежувати власні продажі та комісії згідно з опублікованими умовами.\n\nВідкрийте запрошення, щоб прочитати про програму та зареєструватися. Якщо у вас уже є обліковий запис, увійдіть і продовжіть із цим запрошенням.\n\nСподіваємося почути вас.',
+      es: '{greeting}\n\nEn {company} queremos invitarte a formar parte de nuestro equipo de ventas. Puedes presentar y vender nuestros productos y servicios.\n\nComo vendedor tendrás tu propio panel, donde podrás conocer los productos, encontrar material de venta disponible y seguir tus propias ventas y comisiones según nuestros términos publicados.\n\nAbre la invitación para leer sobre el programa y registrarte. Si ya tienes una cuenta, inicia sesión y continúa con esta invitación.\n\nEsperamos saber de ti.',
     },
-    cta: { en: 'Accept invitation', no: 'Aksepter invitasjon', sv: 'Acceptera inbjudan', da: 'Acceptér invitation', pl: 'Przyjmij zaproszenie', uk: 'Прийняти запрошення', es: 'Aceptar invitación' },
+    cta: { en: 'Open invitation', no: 'Åpne invitasjonen', sv: 'Öppna inbjudan', da: 'Åbn invitationen', pl: 'Otwórz zaproszenie', uk: 'Відкрити запрошення', es: 'Abrir invitación' },
   },
   partner_welcome: {
     subject: { en: 'Welcome — your seller account is active', no: 'Velkommen — selgerkontoen din er aktiv', sv: 'Välkommen — ditt säljarkonto är aktivt', da: 'Velkommen — din sælgerkonto er aktiv', pl: 'Witamy — Twoje konto sprzedawcy jest aktywne', uk: 'Ласкаво просимо — обліковий запис продавця активний', es: 'Bienvenido: tu cuenta de vendedor está activa' },
@@ -188,4 +188,26 @@ export const SALES_PARTNER_EMAIL_COPY: Record<string, SalesPartnerEmailCopyField
 
 export function salesPartnerEmailCopy(key: string): SalesPartnerEmailCopyFields | null {
   return SALES_PARTNER_EMAIL_COPY[key] ?? null;
+}
+
+const SELLER_INVITE_GREETING: Record<
+  SalesPartnerEmailLocale,
+  { named: string; empty: string }
+> = {
+  en: { named: "Hi {name},", empty: "Hello!" },
+  no: { named: "Hei {name},", empty: "Hei!" },
+  sv: { named: "Hej {name},", empty: "Hej!" },
+  da: { named: "Hej {name},", empty: "Hej!" },
+  pl: { named: "Cześć {name},", empty: "Dzień dobry!" },
+  uk: { named: "Вітаємо, {name}!", empty: "Вітаємо!" },
+  es: { named: "Hola {name},", empty: "¡Hola!" },
+};
+
+export function resolveSellerInviteGreeting(locale: string, firstName: string): string {
+  const copy =
+    SELLER_INVITE_GREETING[(locale as SalesPartnerEmailLocale) || "en"] ??
+    SELLER_INVITE_GREETING.en;
+  const name = firstName.trim();
+  if (!name) return copy.empty;
+  return copy.named.replace("{name}", name);
 }

@@ -75,7 +75,7 @@ export function formatMoneyMajor(amount: number, locale: string, currency: strin
   try {
     return new Intl.NumberFormat(locale, {
       style: "currency",
-      currency: currency || "NOK",
+      currency: currency,
       maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     }).format(amount);
   } catch {

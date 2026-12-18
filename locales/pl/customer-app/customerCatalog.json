@@ -170,7 +170,7 @@
     "seeProductAndPrices": "Zobacz produkt i ceny",
     "gettingStartedHeading": "Jak zacząć",
     "quantityLabel": "Ilość",
-    "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
+    "quantitySubtotal": "Ilość {qty} × {unit} = {subtotal} {interval}",
     "upgradeSuggestion": "Porównaj dodatkowe miejsca z aktualizacją do następnego planu przed zamówieniem.",
     "orderNow": "Zamów teraz",
     "packageColumn": "Pakiet",

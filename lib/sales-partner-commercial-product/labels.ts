@@ -175,7 +175,33 @@ export type SalesPartnerCommercialLabels = {
   sellersTabActive: string;
   sellersTabApplications: string;
   sellersTabInvitations: string;
+  sellersTabWaitlist: string;
   sellersTabSuspended: string;
+  sellersWaitlistEmpty: string;
+  sellersInviteAddRecipient: string;
+  sellersInviteRemoveRecipient: string;
+  sellersInvitePasteLabel: string;
+  sellersInvitePastePlaceholder: string;
+  sellersInviteRecipientCount: string;
+  sellersInviteSendManyCta: string;
+  sellersInviteCapacityInfo: string;
+  sellersInviteCapacityNear: string;
+  sellersInviteCapacityFull: string;
+  sellersInviteOverAvailableWarning: string;
+  sellersInvitePartialResult: string;
+  sellersInviteTemplatesLink: string;
+  sellersInviteKompisCta: string;
+  sellersInviteKompisPrompt: string;
+  sellersInviteDuplicates: string;
+  sellersInviteInvalidList: string;
+  sellersInviteCompanyFallback: string;
+  sellersInvitePreviewGreetingNamed: string;
+  sellersInvitePreviewGreetingEmpty: string;
+  sellersInviteCsvLabel: string;
+  sellersInviteCsvHint: string;
+  sellersUnnamed: string;
+  sellersStatusWaitlist: string;
+  sellersApplicationWaitlisted: string;
   sellersApplicationsEmpty: string;
   sellersApplicationApprove: string;
   sellersApplicationDecline: string;
@@ -284,6 +310,7 @@ export type SalesPartnerCommercialLabels = {
   salesHubReportProducts: string;
   salesHubReportRefunds: string;
   cancel: string;
+  confirmAction: string;
   productCommissionTitle: string;
   productCommissionSubtitle: string;
   productCommissionGeneralLinkHint: string;
@@ -892,6 +919,7 @@ export type SalesPartnerCommercialLabels = {
   recruitmentNoIncomePromise: string;
   recruitmentPreviewHeadlineFallback: string;
   recruitmentPreviewIntroFallback: string;
+  recruitmentPreviewBenefitsFallback: string;
   recruitmentPublish: string;
   recruitmentPublishBlocked: string;
   recruitmentValidationFailed: string;
@@ -901,6 +929,8 @@ export type SalesPartnerCommercialLabels = {
   recruitmentAddLanguage: string;
   recruitmentTranslateWithKompis: string;
   recruitmentTranslateBlocked: string;
+  recruitmentKompisHelpCta: string;
+  recruitmentKompisPrompt: string;
   recruitmentOperatorLocaleHint: string;
   recruitmentSharedIdentity: string;
   recruitmentLocalizedContent: string;
@@ -1322,7 +1352,33 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersTabActive: t(`${NS}.sellers.tabActive`),
     sellersTabApplications: t(`${NS}.sellers.tabApplications`),
     sellersTabInvitations: t(`${NS}.sellers.tabInvitations`),
+    sellersTabWaitlist: t(`${NS}.sellers.tabWaitlist`),
     sellersTabSuspended: t(`${NS}.sellers.tabSuspended`),
+    sellersWaitlistEmpty: t(`${NS}.sellers.waitlistEmpty`),
+    sellersInviteAddRecipient: t(`${NS}.sellers.inviteAddRecipient`),
+    sellersInviteRemoveRecipient: t(`${NS}.sellers.inviteRemoveRecipient`),
+    sellersInvitePasteLabel: t(`${NS}.sellers.invitePasteLabel`),
+    sellersInvitePastePlaceholder: t(`${NS}.sellers.invitePastePlaceholder`),
+    sellersInviteRecipientCount: t(`${NS}.sellers.inviteRecipientCount`),
+    sellersInviteSendManyCta: t(`${NS}.sellers.inviteSendManyCta`),
+    sellersInviteCapacityInfo: t(`${NS}.sellers.inviteCapacityInfo`),
+    sellersInviteCapacityNear: t(`${NS}.sellers.inviteCapacityNear`),
+    sellersInviteCapacityFull: t(`${NS}.sellers.inviteCapacityFull`),
+    sellersInviteOverAvailableWarning: t(`${NS}.sellers.inviteOverAvailableWarning`),
+    sellersInvitePartialResult: t(`${NS}.sellers.invitePartialResult`),
+    sellersInviteTemplatesLink: t(`${NS}.sellers.inviteTemplatesLink`),
+    sellersInviteKompisCta: t(`${NS}.sellers.inviteKompisCta`),
+    sellersInviteKompisPrompt: t(`${NS}.sellers.inviteKompisPrompt`),
+    sellersInviteDuplicates: t(`${NS}.sellers.inviteDuplicates`),
+    sellersInviteInvalidList: t(`${NS}.sellers.inviteInvalidList`),
+    sellersInviteCompanyFallback: t(`${NS}.sellers.inviteCompanyFallback`),
+    sellersInvitePreviewGreetingNamed: t(`${NS}.sellers.invitePreviewGreetingNamed`),
+    sellersInvitePreviewGreetingEmpty: t(`${NS}.sellers.invitePreviewGreetingEmpty`),
+    sellersInviteCsvLabel: t(`${NS}.sellers.inviteCsvLabel`),
+    sellersInviteCsvHint: t(`${NS}.sellers.inviteCsvHint`),
+    sellersUnnamed: t(`${NS}.sellers.unnamed`),
+    sellersStatusWaitlist: t(`${NS}.sellers.statusWaitlist`),
+    sellersApplicationWaitlisted: t(`${NS}.sellers.applicationWaitlisted`),
     sellersApplicationsEmpty: t(`${NS}.sellers.applicationsEmpty`),
     sellersApplicationApprove: t(`${NS}.sellers.applicationApprove`),
     sellersApplicationDecline: t(`${NS}.sellers.applicationDecline`),
@@ -1431,6 +1487,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     salesHubReportProducts: t(`${NS}.salesHub.reportProducts`),
     salesHubReportRefunds: t(`${NS}.salesHub.reportRefunds`),
     cancel: t(`${NS}.cancel`),
+    confirmAction: t(`${NS}.confirmAction`),
     productCommissionTitle: t(`${NS}.productCommission.title`),
     productCommissionSubtitle: t(`${NS}.productCommission.subtitle`),
     productCommissionGeneralLinkHint: t(`${NS}.productCommission.generalLinkHint`),
@@ -2055,6 +2112,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentNoIncomePromise: t(`${NS}.recruitment.noIncomePromise`),
     recruitmentPreviewHeadlineFallback: t(`${NS}.recruitment.previewHeadlineFallback`),
     recruitmentPreviewIntroFallback: t(`${NS}.recruitment.previewIntroFallback`),
+    recruitmentPreviewBenefitsFallback: t(`${NS}.recruitment.previewBenefitsFallback`),
     recruitmentPublish: t(`${NS}.recruitment.publish`),
     recruitmentPublishBlocked: t(`${NS}.recruitment.publishBlocked`),
     recruitmentValidationFailed: t(`${NS}.recruitment.validationFailed`),
@@ -2065,6 +2123,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentAddLanguage: t(`${NS}.recruitment.addLanguage`),
     recruitmentTranslateWithKompis: t(`${NS}.recruitment.translateWithKompis`),
     recruitmentTranslateBlocked: t(`${NS}.recruitment.translateBlocked`),
+    recruitmentKompisHelpCta: t(`${NS}.recruitment.kompisHelpCta`),
+    recruitmentKompisPrompt: t(`${NS}.recruitment.kompisPrompt`),
     recruitmentOperatorLocaleHint: t(`${NS}.recruitment.operatorLocaleHint`),
     recruitmentSharedIdentity: t(`${NS}.recruitment.sharedIdentity`),
     recruitmentLocalizedContent: t(`${NS}.recruitment.localizedContent`),

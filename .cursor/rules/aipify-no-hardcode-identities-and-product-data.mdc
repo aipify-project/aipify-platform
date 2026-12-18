@@ -1,0 +1,34 @@
+---
+description: Permanent ban on hardcoded customer, company, person, product, price, license, and identity data in every job
+alwaysApply: true
+---
+
+# Aipify — No hardcoded identities or product data (permanent)
+
+This rule applies to **every future job**, not only Core. It extends, and does not replace, [aipify-core-no-customer-names.mdc](./aipify-core-no-customer-names.mdc).
+
+## Forbidden in application code, migrations, seeds, i18n, fallbacks, templates, AI prompts, URL routing, fixtures that can reach Production, and generated Production data
+
+- Real or screenshot-copied customer names, company names, person names, email addresses, product names, named test accounts, customer IDs, prices, commission rules, license counts, or domain slugs
+- Special-case branches for a named tenant, pilot, or product
+- Unreplaced template variables sent to a recipient
+
+## Required sources
+
+Display name, logo, contact, signature, terms, product facts, currency, plan, capacity, prices, and channel choices come from the authorized live source for the current tenant/program.
+
+Stable technical keys may be preserved. They must not become a hardcoded company- or product-specific shortcut.
+
+## Templates
+
+Use generic variables such as `[company name]`, `[first name]`, `[product name]`, `[invitation link]`, `[contact details]`, `[signature]`. Render them before send, or use a safe generic fallback (`Hello!` when first name is empty). Never send leftover variables.
+
+Aipify, Kompis, and Sales Partner are platform/module names. They must not replace the company’s own identity, sender, seller program, or products. The locked platform footer is preserved.
+
+## Testing
+
+Do not create or mutate real customers, auth accounts, products, or sales for testing. Use authorized isolated Staging fixtures with generated neutral identities. No Production test writes without a separate exact owner YES. Production smoke is read-only unless an exact authorized test scope exists.
+
+## Check before merge
+
+Scan the diff for hardcoded person/company/product values and unauthorized special cases. Do not overwrite legitimate existing approved system contracts.

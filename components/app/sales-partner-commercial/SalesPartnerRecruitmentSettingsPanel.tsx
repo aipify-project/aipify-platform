@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Eye, Globe2, LayoutTemplate, Megaphone } from "lucide-react";
+import { Eye, Globe2, LayoutTemplate, Megaphone, Sparkles } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
@@ -56,6 +56,7 @@ import {
   isCustomerActiveLocale,
 } from "@/lib/i18n/customer-active-locale-registry";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { useOptionalCompanionExperience } from "@/components/app/companion-experience";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -88,6 +89,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
   organizationName,
   operatorLocale = "en",
 }: Props) {
+  const companion = useOptionalCompanionExperience();
   const defaults = useMemo(
     () => defaultRecruitmentLandingDraft(organizationName),
     [organizationName],
@@ -203,6 +205,15 @@ export function SalesPartnerRecruitmentSettingsPanel({
         if (!String(landing.companyDisplayName ?? "").trim() && organizationName?.trim()) {
           landing.companyDisplayName = organizationName.trim();
         }
+        if (!String(landing.headline ?? "").trim()) {
+          landing.headline = labels.recruitmentPreviewHeadlineFallback;
+        }
+        if (!String(landing.intro ?? "").trim()) {
+          landing.intro = labels.recruitmentPreviewIntroFallback;
+        }
+        if (!String(landing.benefitsText ?? "").trim()) {
+          landing.benefitsText = labels.recruitmentPreviewBenefitsFallback;
+        }
         setDraft(landing);
         const initialLocale =
           data?.contentLocale && isCustomerActiveLocale(data.contentLocale)
@@ -231,7 +242,14 @@ export function SalesPartnerRecruitmentSettingsPanel({
     return () => {
       cancelled = true;
     };
-  }, [labels.retry, organizationName, operatorLocale]);
+  }, [
+    labels.retry,
+    labels.recruitmentPreviewHeadlineFallback,
+    labels.recruitmentPreviewIntroFallback,
+    labels.recruitmentPreviewBenefitsFallback,
+    organizationName,
+    operatorLocale,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
@@ -314,7 +332,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
       programDisplayName: draft.programDisplayName,
       headline: draft.headline || labels.recruitmentPreviewHeadlineFallback,
       intro: draft.intro || labels.recruitmentPreviewIntroFallback,
-      benefitsText: draft.benefitsText,
+      benefitsText: draft.benefitsText || labels.recruitmentPreviewBenefitsFallback,
       supportContact: draft.supportContact,
       termsUrl: draft.termsUrl,
       privacyUrl: draft.privacyUrl,
@@ -599,6 +617,21 @@ export function SalesPartnerRecruitmentSettingsPanel({
               </div>
             ) : null}
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (companion?.openDrawerWithQuery) {
+                    companion.openDrawerWithQuery(labels.recruitmentKompisPrompt);
+                    setNotice(labels.sellerCommissionTermsKompisOpened);
+                    return;
+                  }
+                  setNotice(labels.sellerCommissionTermsKompisUnavailable);
+                }}
+                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden />
+                {labels.recruitmentKompisHelpCta}
+              </button>
               <button
                 type="button"
                 onClick={onTranslateWithKompis}
@@ -1001,7 +1034,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 programDisplayName: draft.programDisplayName || labels.fieldProgram,
                 headline: draft.headline || labels.recruitmentPreviewHeadlineFallback,
                 intro: draft.intro || labels.recruitmentPreviewIntroFallback,
-                benefitsText: draft.benefitsText,
+                benefitsText: draft.benefitsText || labels.recruitmentPreviewBenefitsFallback,
                 supportContact: draft.supportContact,
                 termsUrl: draft.termsUrl,
                 privacyUrl: draft.privacyUrl,

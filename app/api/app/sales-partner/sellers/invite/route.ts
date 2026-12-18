@@ -17,6 +17,8 @@ import {
   sendSalesPartnerSellerInviteStagingEmail,
 } from "@/lib/sales-partner-commercial-product/seller-invite-staging-transport";
 import { defaultSalesPartnerWhiteLabel } from "@/lib/sales-partner-commercial-product/white-label";
+import { collectInviteRecipients } from "@/lib/sales-partner-commercial-product/invite-recipient-batch";
+import { resolveInviteCapacityWarning } from "@/lib/sales-partner-commercial-product/invite-capacity-warning";
 
 function isMissingRpc(message: string | undefined): boolean {
   const m = (message ?? "").toLowerCase();
@@ -28,14 +30,22 @@ function isMissingRpc(message: string | undefined): boolean {
   );
 }
 
+type InviteRowResult = {
+  email: string;
+  persisted: boolean;
+  delivered: boolean;
+  invitation_id: string | null;
+  error: string | null;
+  notice: string | null;
+};
+
 /**
- * Seller invitation — persists via Core writer when applied; email delivery stays closed
- * until separate transport YES. Never invents membership or claims delivery without evidence.
+ * Seller invitation — one or many recipients.
+ * Recipient count is not license capacity. Email delivery stays closed
+ * until transport is armed. Never invents membership or claims delivery without evidence.
  */
 export async function POST(request: Request) {
   try {
-    // Mass / Agent-3 shared provider arm stays closed. Staging invite send uses a
-    // separate env-gated path after YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING.
     if (!isSalesPartnerInviteStagingTransportArmed()) {
       assertSalesPartnerEmailTransportClosed();
     }
@@ -79,133 +89,51 @@ export async function POST(request: Request) {
       full_name?: unknown;
       personal_message?: unknown;
       idempotency_key?: unknown;
+      recipients?: unknown;
+      pasted?: unknown;
     } | null;
 
-    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-    if (!email || !email.includes("@") || email.length > 320) {
+    const parsed = collectInviteRecipients({
+      recipients: body?.recipients,
+      email: body?.email,
+      full_name: body?.full_name,
+      pasted: body?.pasted,
+    });
+
+    if (parsed.recipients.length === 0) {
       return NextResponse.json(
-        { error: "invalid_email", persisted: false, delivered: false },
+        {
+          error: "invalid_email",
+          persisted: false,
+          delivered: false,
+          invalid: parsed.invalid,
+          duplicates: parsed.duplicates,
+        },
         { status: 400 },
       );
     }
 
-    const fullName =
-      typeof body?.full_name === "string" ? body.full_name.trim().slice(0, 120) : "";
     const personalMessage =
       typeof body?.personal_message === "string"
         ? body.personal_message.trim().slice(0, 500)
         : "";
-    const idempotencyKey =
+    const batchKey =
       typeof body?.idempotency_key === "string" && body.idempotency_key.trim()
-        ? body.idempotency_key.trim().slice(0, 128)
-        : `invite:${organizationId}:${email}:${Date.now()}`;
+        ? body.idempotency_key.trim().slice(0, 96)
+        : `invite:${organizationId}:${Date.now()}`;
 
     const max = commercial.snapshot.maxActiveSellers;
-    const active = membership?.activeSellerCount ?? 0;
-    if (typeof max === "number" && active >= max) {
-      return NextResponse.json(
-        {
-          error: "capacity_reached",
-          persisted: false,
-          delivered: false,
-          active_seller_count: active,
-          max_active_sellers: max,
-        },
-        { status: 409 },
-      );
-    }
-
-    // Raw token is minted here and hashed for Core. Staging transport YES may email
-    // the accept URL once; closed transport never returns or logs the raw token.
-    const rawToken = randomBytes(32).toString("base64url");
-    const tokenHash = createHash("sha256").update(rawToken).digest("hex");
-
-    const { data, error } = await supabase.rpc("create_sales_partner_seller_invitation", {
-      p_email: email,
-      p_full_name: fullName || null,
-      p_personal_message: personalMessage || null,
-      p_token_hash: tokenHash,
-      p_idempotency_key: idempotencyKey,
+    const active =
+      typeof membership?.activeSellerCount === "number" ? membership.activeSellerCount : null;
+    const capacity = resolveInviteCapacityWarning({
+      activeSellerCount: active,
+      maxActiveSellers: max,
+      recipientCount: parsed.recipients.length,
     });
 
-    if (error) {
-      if (isMissingRpc(error.message)) {
-        return NextResponse.json(
-          {
-            ok: false,
-            persisted: false,
-            delivered: false,
-            notice: "seller_invite_writer_not_activated",
-            program_id: programId,
-            active_seller_count: active,
-            max_active_sellers: max,
-          },
-          { status: 423 },
-        );
-      }
-      console.error("[sales-partner/sellers/invite]", error.message);
-      return NextResponse.json(
-        {
-          ok: false,
-          persisted: false,
-          delivered: false,
-          notice: "seller_invite_core_writer_pending",
-          error: error.message,
-        },
-        { status: 503 },
-      );
-    }
-
-    const payload = data as {
-      ok?: boolean;
-      persisted?: boolean;
-      reason?: string;
-      invitation_id?: string;
-      expires_at?: string;
-      duplicate?: boolean;
-    } | null;
-
-    if (!payload?.ok || !payload?.persisted) {
-      const reason = payload?.reason ?? "invite_not_persisted";
-      if (reason === "capacity_reached") {
-        return NextResponse.json(
-          {
-            ok: false,
-            persisted: false,
-            delivered: false,
-            error: "capacity_reached",
-            active_seller_count: active,
-            max_active_sellers: max,
-          },
-          { status: 409 },
-        );
-      }
-      if (reason === "duplicate_pending_invitation" || reason === "terms_gate_blocked") {
-        return NextResponse.json(
-          {
-            ok: false,
-            persisted: false,
-            delivered: false,
-            error: reason,
-          },
-          { status: 409 },
-        );
-      }
-      return NextResponse.json(
-        {
-          ok: false,
-          persisted: false,
-          delivered: false,
-          notice: "seller_invite_writer_not_activated",
-          error: reason,
-        },
-        { status: 423 },
-      );
-    }
-
-    const invitationId = payload.invitation_id ?? null;
-
-    if (isSalesPartnerInviteStagingTransportArmed() && invitationId) {
+    let brandingReady = false;
+    let branding = defaultSalesPartnerWhiteLabel("", "Sales Partner");
+    if (isSalesPartnerInviteStagingTransportArmed()) {
       const { data: brandingRpc } = await supabase.rpc("get_sales_partner_program_branding", {
         p_program_key: "tenant_commercial",
       });
@@ -214,7 +142,7 @@ export async function POST(request: Request) {
           ? ((brandingRpc as { branding?: Record<string, unknown> }).branding ??
             (brandingRpc as Record<string, unknown>))
           : null;
-      const branding = defaultSalesPartnerWhiteLabel(
+      branding = defaultSalesPartnerWhiteLabel(
         String(
           (brandingRow?.company_name as string | undefined) ||
             (brandingRow?.companyName as string | undefined) ||
@@ -235,61 +163,136 @@ export async function POST(request: Request) {
       if (typeof brandingRow?.default_locale === "string") {
         branding.defaultLocale = brandingRow.default_locale;
       }
+      brandingReady = true;
+    }
 
-      const origin = new URL(request.url).origin;
-      const send = await sendSalesPartnerSellerInviteStagingEmail({
-        to: email,
-        locale: branding.defaultLocale || "en",
-        branding,
-        rawToken,
-        invitationId,
-        appOrigin: origin,
-        personalMessage: personalMessage || undefined,
+    const origin = new URL(request.url).origin;
+    const results: InviteRowResult[] = [];
+
+    for (const recipient of parsed.recipients) {
+      const rawToken = randomBytes(32).toString("base64url");
+      const tokenHash = createHash("sha256").update(rawToken).digest("hex");
+      const idempotencyKey = `${batchKey}:${recipient.email}`.slice(0, 128);
+
+      const { data, error } = await supabase.rpc("create_sales_partner_seller_invitation", {
+        p_email: recipient.email,
+        p_full_name: recipient.fullName || null,
+        p_personal_message: personalMessage || null,
+        p_token_hash: tokenHash,
+        p_idempotency_key: idempotencyKey,
       });
 
-      if (send.ok) {
-        return NextResponse.json({
-          ok: true,
-          persisted: true,
-          delivered: true,
-          invitation_id: invitationId,
-          expires_at: payload.expires_at ?? null,
-          duplicate: Boolean(payload.duplicate),
-          notice: "invitation_recorded_and_sent_staging",
-          provider_id: send.providerId,
-          program_id: programId,
-          active_seller_count: active,
-          max_active_sellers: max,
+      if (error) {
+        if (isMissingRpc(error.message)) {
+          return NextResponse.json(
+            {
+              ok: false,
+              persisted: false,
+              delivered: false,
+              notice: "seller_invite_writer_not_activated",
+              program_id: programId,
+              active_seller_count: active,
+              max_active_sellers: max,
+            },
+            { status: 423 },
+          );
+        }
+        console.error("[sales-partner/sellers/invite]", error.message);
+        results.push({
+          email: recipient.email,
+          persisted: false,
+          delivered: false,
+          invitation_id: null,
+          error: "seller_invite_core_writer_pending",
+          notice: null,
         });
+        continue;
       }
 
-      return NextResponse.json({
-        ok: true,
+      const payload = data as {
+        ok?: boolean;
+        persisted?: boolean;
+        reason?: string;
+        invitation_id?: string;
+        expires_at?: string;
+        duplicate?: boolean;
+      } | null;
+
+      if (!payload?.ok || !payload?.persisted) {
+        results.push({
+          email: recipient.email,
+          persisted: false,
+          delivered: false,
+          invitation_id: null,
+          error: payload?.reason ?? "invite_not_persisted",
+          notice: null,
+        });
+        continue;
+      }
+
+      const invitationId = payload.invitation_id ?? null;
+      if (isSalesPartnerInviteStagingTransportArmed() && invitationId && brandingReady) {
+        const send = await sendSalesPartnerSellerInviteStagingEmail({
+          to: recipient.email,
+          locale: branding.defaultLocale || "en",
+          branding,
+          rawToken,
+          invitationId,
+          appOrigin: origin,
+          personalMessage: personalMessage || undefined,
+          recipientName: recipient.fullName || undefined,
+        });
+        results.push({
+          email: recipient.email,
+          persisted: true,
+          delivered: send.ok,
+          invitation_id: invitationId,
+          error: send.ok ? null : send.reason,
+          notice: send.ok
+            ? "invitation_recorded_and_sent_staging"
+            : "invitation_recorded_transport_send_failed",
+        });
+        continue;
+      }
+
+      results.push({
+        email: recipient.email,
         persisted: true,
         delivered: false,
         invitation_id: invitationId,
-        expires_at: payload.expires_at ?? null,
-        duplicate: Boolean(payload.duplicate),
-        notice: "invitation_recorded_transport_send_failed",
-        transport_reason: send.reason,
-        program_id: programId,
-        active_seller_count: active,
-        max_active_sellers: max,
+        error: null,
+        notice: "invitation_recorded_transport_closed",
       });
     }
 
-    // Transport intentionally closed — record only; never return raw token after persist.
+    const persistedCount = results.filter((r) => r.persisted).length;
+    const deliveredCount = results.filter((r) => r.delivered).length;
+    const first = results[0];
+
     return NextResponse.json({
-      ok: true,
-      persisted: true,
-      delivered: false,
-      invitation_id: invitationId,
-      expires_at: payload.expires_at ?? null,
-      duplicate: Boolean(payload.duplicate),
-      notice: "invitation_recorded_transport_closed",
+      ok: persistedCount > 0,
+      persisted: persistedCount > 0,
+      delivered: deliveredCount > 0 && deliveredCount === persistedCount,
+      persisted_count: persistedCount,
+      delivered_count: deliveredCount,
+      failed_count: results.length - persistedCount,
+      invitation_id: first?.invitation_id ?? null,
+      results,
+      invalid: parsed.invalid,
+      duplicates: parsed.duplicates,
+      notice:
+        persistedCount === 0
+          ? first?.error ?? "invite_not_persisted"
+          : deliveredCount === persistedCount
+            ? "invitation_recorded_and_sent_staging"
+            : persistedCount < results.length
+              ? "invitation_batch_partial"
+              : "invitation_recorded_transport_closed",
       program_id: programId,
       active_seller_count: active,
       max_active_sellers: max,
+      capacity_band: capacity.band,
+      invitations_exceed_remaining: capacity.invitationsExceedRemaining,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "invite_failed";

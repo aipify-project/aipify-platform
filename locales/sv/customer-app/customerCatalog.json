@@ -170,7 +170,7 @@
     "seeProductAndPrices": "Se produkt och priser",
     "gettingStartedHeading": "Så kommer du igång",
     "quantityLabel": "Antal",
-    "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
+    "quantitySubtotal": "{qty} st × {unit} = {subtotal} {interval}",
     "upgradeSuggestion": "Jämför extra anställdelicenser med en uppgradering till nästa plan innan du beställer.",
     "orderNow": "Beställ nu",
     "packageColumn": "Paket",

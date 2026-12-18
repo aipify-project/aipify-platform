@@ -18,6 +18,10 @@ function readInviteAcceptLabels(dict: Record<string, unknown>): InviteAcceptLabe
       invite.successBody,
       "Your seller membership is active for this company. You can open products and sales tools for programmes you are authorised to sell.",
     ),
+    waitlistBody: str(
+      invite.waitlistBody,
+      "Your registration is saved. You are on the waitlist until a seller place is available. Sales tools stay closed while you wait.",
+    ),
     duplicateBody: str(
       invite.duplicateBody,
       "This invitation was already accepted. Your seller access remains available.",

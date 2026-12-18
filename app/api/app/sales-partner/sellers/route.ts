@@ -55,7 +55,13 @@ export async function GET(request: Request) {
         ok: true,
         program_id: programId,
         rows: [],
-        counts: { active: 0, invited: 0, pendingApplication: 0, suspended: 0 },
+        counts: {
+          active: null,
+          invited: null,
+          pendingApplication: null,
+          waitlist: null,
+          suspended: null,
+        },
         notice: "membership_read_unavailable",
         empty_verified: false,
       });
@@ -183,6 +189,7 @@ export async function GET(request: Request) {
       rows = rows.filter((r) => r.status === "pending_application");
     }
     if (tab === "suspended") rows = rows.filter((r) => r.status === "suspended");
+    if (tab === "waitlist") rows = rows.filter((r) => r.status === "waitlist");
 
     return NextResponse.json({
       ok: true,

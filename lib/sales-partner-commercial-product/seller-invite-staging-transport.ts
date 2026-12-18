@@ -10,6 +10,7 @@ import {
   getSalesPartnerEmailTemplate,
   renderSalesPartnerSystemEmail,
 } from "@/lib/sales-partner-commercial-product/email-templates";
+import { resolveSellerInviteGreeting } from "@/lib/sales-partner-commercial-product/email-i18n";
 import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commercial-product/white-label";
 
 /** Historical owner-approved Staging inbox (Email Studio / Support evidence). */
@@ -81,7 +82,8 @@ export type SellerInviteStagingSendResult =
         | "render_failed"
         | "resend_api_key_missing"
         | "send_failed"
-        | "invalid_token";
+        | "invalid_token"
+        | "company_identity_missing";
       error?: string;
     };
 
@@ -97,6 +99,7 @@ export async function sendSalesPartnerSellerInviteStagingEmail(input: {
   invitationId: string;
   appOrigin: string;
   personalMessage?: string;
+  recipientName?: string;
 }): Promise<SellerInviteStagingSendResult> {
   if (!isSalesPartnerInviteStagingTransportArmed()) {
     return { ok: false, delivered: false, reason: "transport_not_armed" };
@@ -118,7 +121,10 @@ export async function sendSalesPartnerSellerInviteStagingEmail(input: {
   const company =
     input.branding.companyName?.trim() ||
     input.branding.programName?.trim() ||
-    "Aipify";
+    "";
+  if (!company) {
+    return { ok: false, delivered: false, reason: "company_identity_missing" };
+  }
   const acceptUrl = `${input.appOrigin.replace(/\/$/, "")}/app/sales-partner/invite/accept?token=${encodeURIComponent(rawToken)}`;
 
   const rendered = renderSalesPartnerSystemEmail({
@@ -136,6 +142,11 @@ export async function sendSalesPartnerSellerInviteStagingEmail(input: {
       company_name: company,
       seller_name: input.branding.programName || company,
       personal_message: input.personalMessage?.trim() || "",
+      first_name: input.recipientName?.trim().split(/\s+/)[0] || "",
+      greeting: resolveSellerInviteGreeting(
+        input.locale,
+        input.recipientName?.trim().split(/\s+/)[0] || "",
+      ),
     },
     ctaHref: acceptUrl,
   });

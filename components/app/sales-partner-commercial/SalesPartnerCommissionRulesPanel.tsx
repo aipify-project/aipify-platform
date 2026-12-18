@@ -300,9 +300,11 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
 
         <CommissionSplitPreview
           locale={locale}
-          currency={rule.currency || "NOK"}
-          split={split.ok ? split : null}
-          invalidMessage={invalidMessage}
+          currency={rule.currency ?? ""}
+          split={split.ok && rule.currency ? split : null}
+          invalidMessage={
+            rule.currency ? invalidMessage : labels.commissionRuleInvalid
+          }
           labels={{
             exampleTitle: labels.commissionSplitExampleTitle,
             sellerEarns: labels.commissionSplitSellerEarns,

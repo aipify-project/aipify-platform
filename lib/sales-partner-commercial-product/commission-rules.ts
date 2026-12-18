@@ -5,6 +5,7 @@
  */
 
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
+import { normalizeIso4217Currency } from "./iso-4217-currency";
 
 export type MerchantCommissionMode = "fixed" | "percent";
 
@@ -28,7 +29,7 @@ export function defaultMerchantCommissionRuleDraft(): MerchantCommissionRuleDraf
   return {
     mode: "fixed",
     fixedAmountMajor: null,
-    currency: "NOK",
+    currency: null,
     percentOfEligible: null,
     approvalDelayDays: null,
     exampleOrderNetMajor: 1000,
@@ -40,10 +41,10 @@ export function validateMerchantCommissionRuleDraft(
 ): MerchantCommissionRuleValidation {
   const issues: string[] = [];
   const mode = input.mode === "percent" ? "percent" : "fixed";
-  const currency =
-    typeof input.currency === "string" && input.currency.trim().length === 3
-      ? input.currency.trim().toUpperCase()
-      : null;
+  const currency = normalizeIso4217Currency(input.currency);
+  if (typeof input.currency === "string" && input.currency.trim() && !currency) {
+    issues.push("currency_invalid");
+  }
   const example =
     typeof input.exampleOrderNetMajor === "number" && input.exampleOrderNetMajor > 0
       ? input.exampleOrderNetMajor

@@ -27,6 +27,7 @@ assert.equal(PRODUCTION_LOCAL_FIXTURE_CREDIT_ALLOWED, false);
 {
   const unset = validateProductCommissionDraft({
     ...defaultProductCommissionDraft(),
+    currency: "EUR",
     productName: "Widget",
     fixedAmountMajor: null,
   });
@@ -35,16 +36,27 @@ assert.equal(PRODUCTION_LOCAL_FIXTURE_CREDIT_ALLOWED, false);
 
   const zero = validateProductCommissionDraft({
     ...defaultProductCommissionDraft(),
+    currency: "EUR",
     productName: "Widget",
     fixedAmountMajor: 0,
   });
   assert.equal(zero.ok, true);
+
+  const invalidCurrency = validateProductCommissionDraft({
+    ...defaultProductCommissionDraft(),
+    currency: "ZZZ",
+    productName: "Widget",
+    fixedAmountMajor: 10,
+  });
+  assert.equal(invalidCurrency.ok, false);
+  if (!invalidCurrency.ok) assert.ok(invalidCurrency.issues.includes("currency_invalid"));
 }
 
 // subscription trigger guard
 {
   const bad = validateProductCommissionDraft({
     ...defaultProductCommissionDraft(),
+    currency: "EUR",
     productName: "Sub",
     fixedAmountMajor: 10,
     earningTrigger: "second_distinct_paid_period",
@@ -57,6 +69,7 @@ assert.equal(PRODUCTION_LOCAL_FIXTURE_CREDIT_ALLOWED, false);
 {
   const bad = validateProductCommissionDraft({
     ...defaultProductCommissionDraft(),
+    currency: "EUR",
     productName: "Widget",
     fixedAmountMajor: 10,
     salesPageUrl: "http://example.com/p",
@@ -474,6 +487,7 @@ assert.ok(
         id: "p_missing::v::year",
         draft: {
           ...defaultProductCommissionDraft(),
+    currency: "EUR",
           productName: "Unset",
           publicationStatus: "published",
           referencePriceMajor: 100,

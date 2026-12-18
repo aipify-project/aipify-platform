@@ -16,6 +16,7 @@ import {
   ContentLanguageCombobox,
   type ContentLanguageOption,
 } from "@/components/app/sales-partner-commercial/ContentLanguageCombobox";
+import { SalesPartnerConfirmDialog } from "@/components/app/sales-partner-commercial/SalesPartnerConfirmDialog";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import {
@@ -112,6 +113,13 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
     SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   );
   const loadSeq = useRef(0);
+  const [pendingConfirm, setPendingConfirm] = useState<
+    | { kind: "switch-language"; language: string; body: string }
+    | { kind: "starter"; body: string }
+    | { kind: "generate"; body: string }
+    | { kind: "publish"; body: string }
+    | null
+  >(null);
 
   const dirty = useMemo(() => {
     return (
@@ -214,18 +222,17 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
     const normalized = nextLanguage.trim().toLowerCase();
     if (!normalized || normalized === selectedLanguage) return;
     if (dirty) {
-      const proceed = window.confirm(labels.sellerCommissionTermsUnsavedSwitchConfirm);
-      if (!proceed) return;
+      setPendingConfirm({
+        kind: "switch-language",
+        language: normalized,
+        body: labels.sellerCommissionTermsUnsavedSwitchConfirm,
+      });
+      return;
     }
     void loadLanguage(normalized);
   }
 
-  function applyStarterTemplate() {
-    const hasBody = !sellerCommissionTermsBodyIsEmpty(document.bodyHtml);
-    if (hasBody) {
-      const proceed = window.confirm(labels.sellerCommissionTermsStarterOverwriteConfirm);
-      if (!proceed) return;
-    }
+  function applyStarterTemplateNow() {
     setDocument((prev) => ({
       ...prev,
       language: selectedLanguage,
@@ -244,17 +251,36 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
     setNotice(labels.sellerCommissionTermsStarterApplied);
   }
 
+  function applyStarterTemplate() {
+    const hasBody = !sellerCommissionTermsBodyIsEmpty(document.bodyHtml);
+    if (hasBody) {
+      setPendingConfirm({
+        kind: "starter",
+        body: labels.sellerCommissionTermsStarterOverwriteConfirm,
+      });
+      return;
+    }
+    applyStarterTemplateNow();
+  }
+
   function openKompisHelp() {
     dispatchOpenKompis(labels.sellerCommissionTermsKompisPrompt);
     setNotice(labels.sellerCommissionTermsKompisOpened);
   }
 
-  async function generateCompleteTerms() {
+  function requestGenerateCompleteTerms() {
     const hasBody = !sellerCommissionTermsBodyIsEmpty(document.bodyHtml);
     if (dirty || hasBody) {
-      const proceed = window.confirm(labels.sellerCommissionTermsGenerateReplaceConfirm);
-      if (!proceed) return;
+      setPendingConfirm({
+        kind: "generate",
+        body: labels.sellerCommissionTermsGenerateReplaceConfirm,
+      });
+      return;
     }
+    void generateCompleteTerms();
+  }
+
+  async function generateCompleteTerms() {
     setGenerating(true);
     setClarifications([]);
     setNotice(null);
@@ -486,13 +512,29 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
       setNotice(labels.sellerCommissionTermsPublishBlocked);
       return;
     }
-    const confirmed = window.confirm(
-      labels.sellerCommissionTermsPublishConfirm.replace(
+    setPendingConfirm({
+      kind: "publish",
+      body: labels.sellerCommissionTermsPublishConfirm.replace(
         "{language}",
         languageOptions.find((row) => row.id === selectedLanguage)?.label ?? selectedLanguage,
       ),
-    );
-    if (!confirmed) return;
+    });
+  }
+
+  async function publishConfirmed() {
+    const normalized = normalizeSellerCommissionTermsDraft({
+      title: document.title,
+      bodyHtml: document.bodyHtml,
+      language: selectedLanguage,
+    });
+    if (!normalized.ok) {
+      setNotice(labels.sellerCommissionTermsInvalid);
+      return;
+    }
+    if (!writesActivated) {
+      setNotice(labels.sellerCommissionTermsPublishBlocked);
+      return;
+    }
     setPublishing(true);
     setNotice(null);
     const previous = document;
@@ -670,7 +712,7 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => void generateCompleteTerms()}
+              onClick={requestGenerateCompleteTerms}
               disabled={loading || saving || publishing || generating}
               className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7C3AED] px-3 text-sm font-medium text-white disabled:opacity-60"
             >
@@ -868,6 +910,34 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           />
         </SettingsSectionCard>
       ) : null}
+
+      <SalesPartnerConfirmDialog
+        open={pendingConfirm != null}
+        title={labels.confirmAction}
+        body={pendingConfirm?.body ?? ""}
+        confirmLabel={labels.confirmAction}
+        cancelLabel={labels.cancel}
+        busy={generating || publishing}
+        onCancel={() => setPendingConfirm(null)}
+        onConfirm={() => {
+          const current = pendingConfirm;
+          setPendingConfirm(null);
+          if (!current) return;
+          if (current.kind === "switch-language") {
+            void loadLanguage(current.language);
+            return;
+          }
+          if (current.kind === "starter") {
+            applyStarterTemplateNow();
+            return;
+          }
+          if (current.kind === "generate") {
+            void generateCompleteTerms();
+            return;
+          }
+          void publishConfirmed();
+        }}
+      />
     </div>
   );
 }

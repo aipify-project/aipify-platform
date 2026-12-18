@@ -9,6 +9,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 export type InviteAcceptLabels = {
   title: string;
   successBody: string;
+  waitlistBody: string;
   duplicateBody: string;
   continueCta: string;
   blockedBody: string;
@@ -19,7 +20,7 @@ export type InviteAcceptLabels = {
   errorGeneric: string;
 };
 
-type AcceptPhase = "loading" | "success" | "duplicate" | "error" | "blocked";
+type AcceptPhase = "loading" | "success" | "waitlist" | "duplicate" | "error" | "blocked";
 
 type Props = { labels: InviteAcceptLabels };
 
@@ -48,6 +49,8 @@ export function SalesPartnerInviteAcceptPanel({ labels }: Props) {
         const body = (await res.json().catch(() => null)) as {
           ok?: boolean;
           duplicate?: boolean;
+          waitlisted?: boolean;
+          membership_status?: string | null;
           error?: string;
           notice?: string;
         } | null;
@@ -66,6 +69,10 @@ export function SalesPartnerInviteAcceptPanel({ labels }: Props) {
         if (!res.ok || !body?.ok) {
           setPhase("error");
           setError(body?.error ?? "accept_failed");
+          return;
+        }
+        if (body.waitlisted === true || body.membership_status === "waitlist") {
+          setPhase("waitlist");
           return;
         }
         setPhase(body.duplicate ? "duplicate" : "success");
@@ -105,6 +112,17 @@ export function SalesPartnerInviteAcceptPanel({ labels }: Props) {
         {phase === "success" ? (
           <>
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.successBody}</p>
+            <Link
+              href="/app/sales-partner"
+              className="inline-flex min-h-10 items-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white"
+            >
+              {labels.continueCta}
+            </Link>
+          </>
+        ) : null}
+        {phase === "waitlist" ? (
+          <>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.waitlistBody}</p>
             <Link
               href="/app/sales-partner"
               className="inline-flex min-h-10 items-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white"
