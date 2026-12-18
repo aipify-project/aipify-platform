@@ -3,7 +3,6 @@ import { fetchResendEmailStatus } from "@/lib/communication/activation/bounded-t
 import {
   isSalesPartnerInviteStagingRecipientAllowed,
   isSalesPartnerInviteStagingTransportArmed,
-  resolveSalesPartnerInviteStagingAllowedRecipient,
   sendSalesPartnerSellerInviteStagingEmail,
 } from "@/lib/sales-partner-commercial-product/seller-invite-staging-transport";
 import { defaultSalesPartnerWhiteLabel } from "@/lib/sales-partner-commercial-product/white-label";
@@ -40,7 +39,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "invalid_json" }, { status: 400 });
   }
 
-  const allowed = resolveSalesPartnerInviteStagingAllowedRecipient();
   const to = typeof body.to === "string" ? body.to.trim().toLowerCase() : "";
   const ownerToken = typeof body.ownerToken === "string" ? body.ownerToken.trim() : "";
   const confirm = typeof body.confirm === "string" ? body.confirm.trim() : "";
@@ -61,10 +59,10 @@ export async function POST(request: Request) {
   if (confirm !== "SEND_ONE") {
     return NextResponse.json({ ok: false, reason: "confirm_required" }, { status: 400 });
   }
-  if (!isSalesPartnerInviteStagingRecipientAllowed(to) || to !== allowed) {
+  if (!isSalesPartnerInviteStagingRecipientAllowed(to)) {
     return NextResponse.json({ ok: false, reason: "recipient_not_allowlisted" }, { status: 403 });
   }
-  if (ownerToken !== `YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING:${allowed}`) {
+  if (ownerToken !== `YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING:${to}`) {
     return NextResponse.json({ ok: false, reason: "owner_token_mismatch" }, { status: 403 });
   }
   if (!invitationId || invitationId.length < 8) {

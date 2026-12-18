@@ -16,6 +16,12 @@ import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commerc
 export const SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENT =
   "svein@bedriftsystem.no" as const;
 
+/** Additional owner-controlled Staging inbox available on this workstation Mail.app. */
+export const SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENTS = [
+  SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENT,
+  "svein@aipify.ai",
+] as const;
+
 const RESEND_EMAILS_URL = "https://api.resend.com/emails";
 const MAX_ERROR_LENGTH = 300;
 
@@ -34,9 +40,18 @@ export function resolveSalesPartnerInviteStagingAllowedRecipient(): string {
   return SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENT;
 }
 
+export function listSalesPartnerInviteStagingAllowedRecipients(): string[] {
+  const primary = resolveSalesPartnerInviteStagingAllowedRecipient().toLowerCase();
+  const set = new Set<string>([
+    ...SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENTS.map((e) => e.toLowerCase()),
+    primary,
+  ]);
+  return [...set];
+}
+
 export function isSalesPartnerInviteStagingRecipientAllowed(email: string): boolean {
-  const allowed = resolveSalesPartnerInviteStagingAllowedRecipient();
-  return email.trim().toLowerCase() === allowed;
+  const needle = email.trim().toLowerCase();
+  return listSalesPartnerInviteStagingAllowedRecipients().includes(needle);
 }
 
 function sanitizeError(raw: string, apiKey: string): string {
@@ -117,6 +132,7 @@ export async function sendSalesPartnerSellerInviteStagingEmail(input: {
       replyToEmail: input.branding.replyToEmail || "partners@aipify.ai",
     },
     variables: {
+      company,
       company_name: company,
       seller_name: input.branding.programName || company,
       personal_message: input.personalMessage?.trim() || "",
