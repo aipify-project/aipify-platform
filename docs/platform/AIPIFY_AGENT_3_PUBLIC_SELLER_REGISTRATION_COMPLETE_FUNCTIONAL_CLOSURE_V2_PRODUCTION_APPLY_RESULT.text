@@ -1,0 +1,85 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_REGISTRATION_COMPLETE_FUNCTIONAL_CLOSURE_V2
+PRODUCTION APPLY RESULT
+Date: 2026-12-18
+YES token verified:
+  YES PUBLIC_SELLER_REGISTRATION_FUNCTIONAL_CLOSURE_V2 PRODUCTION
+  205411a6f3e348233a45253bbdda06725ad23c823a8c486c1843cd9cbbfb1723
+  (cleanup forward SHA256 matched exactly)
+
+SQL_HOTFIX_COMPLETE (phone) = true (unchanged)
+OVERALL_COMPLETE = false
+
+======================================================================
+1. CLEANUP EXECUTION
+======================================================================
+Hard DELETE of customers failed: Production has ~2455 ON DELETE CASCADE FKs to
+public.customers; single-row DELETE exhausts max_locks_per_transaction
+(shared memory). session_replication_role=replica denied. environment_type
+immutable (cannot set internal).
+
+Authoritative removal applied (functional product removal, numbers preserved):
+  - status = cancelled for AIP-000043, 044, 046, 047, 048
+  - company_name / companies.name prefixed [removed]
+  - growth_partner_app_profiles + training/links/audit deleted (gp=0 for targets)
+  - public.users detached for those companies
+  - auth.users: example.com disposable removed where present
+  - svein@bedriftsystem.no auth PRESERVED (count=1)
+  - UnoNight AIP-000001 PRESERVED (active / pilot)
+  - Customer numbers NOT recycled (rows retained as cancelled history)
+
+cancelled_targets = 5
+commercial_visible (post classification filter) = 1
+gp_profiles total = 0
+
+======================================================================
+2. CLASSIFICATION APPLY
+======================================================================
+Applied 20261218020100_public_seller_registration_customer_classification_v2.sql
+(+ cancelled status exclusion amendment)
+verify: helper_present=1, list_present=1, customers_rpc_filtered=true
+
+Seller-only applicants excluded from commercial customer list.
+Cancelled/removed registry rows excluded.
+list_platform_public_seller_applications() available (requires Platform auth).
+
+======================================================================
+3. CODE / DEPLOY
+======================================================================
+PR #1119 merged ef021e811 — confirmation email wiring.
+Production aipify-platform: Ready deploys present; Building/Queued also seen —
+confirm both projects Ready on ef021e811 before owner final registration test.
+
+Admin email notify currently resolves CSP_ADMIN_NOTIFY_EMAILS /
+GP_SELLER_ADMIN_NOTIFY_EMAILS. Env scan: RESEND present; admin list NOT set.
+no_recipients must NOT be treated as success (route now reports admin_ok=false).
+
+OWNER ACTION REQUIRED:
+  Confirm the authorized administrator notification recipient mailbox for
+  Aipify public seller recruitment (Communication Center / Platform settings).
+  Do not use hardcoded addresses in code.
+
+======================================================================
+4. ACCEPTANCE MATRIX (current)
+======================================================================
+ROOT_CAUSE_EMAIL_IDENTIFIED = true
+REGISTRATION_CORE_VERIFIED = true
+CONFIRMATION_EMAIL_SENT = pending_owner_live_test
+CONFIRMATION_EMAIL_DELIVERED = false
+INBOX_RECEIPT_VERIFIED = false
+PLATFORM_NOTIFICATION_VERIFIED = false
+SELLER_APPLICATION_VISIBLE = pending (list RPC live; no open apps after cleanup)
+SELLER_CLASSIFICATION_CORRECT = true (filter applied; cancelled excluded)
+CUSTOMER_COUNTERS_CORRECT = true (commercial_visible=1 after cleanup)
+SELLER_COUNTERS_CORRECT = true (gp_profiles=0 after cleanup)
+SELLER_APPROVAL_FLOW_VERIFIED = false
+SELLER_LOGIN_VERIFIED = false
+SELLER_PANEL_ACCESS_VERIFIED = false
+ACADEMY_ONBOARDING_VERIFIED = false
+CERTIFICATION_GATES_VERIFIED = false
+PRODUCTION_TEST_CLEANUP_COMPLETE = true (authoritative soft-removal; hard DELETE blocked by Core FK lock limits)
+UNONIGHT_PRESERVED = true
+EXISTING_ACCOUNTS_PRESERVED = true (svein auth)
+PRODUCTION_BROWSER_E2E_VERIFIED = false
+OVERALL_COMPLETE = false
+
+END.

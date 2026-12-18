@@ -142,9 +142,18 @@ export async function POST(request: Request) {
     // Application is already stored — email problems are reported, never turned into a failure.
     const emailDelivery: {
       receipt: string;
-      admin?: string;
+      admin: string;
+      admin_recipient_count: number;
       provider_id?: string;
-    } = { receipt: "no_email" };
+      admin_ok: boolean;
+      receipt_ok: boolean;
+    } = {
+      receipt: "no_email",
+      admin: "not_attempted",
+      admin_recipient_count: 0,
+      admin_ok: false,
+      receipt_ok: false,
+    };
 
     if (ok && user.email) {
       const receipt = await deliverGpSellerConfirmationEmail({
@@ -160,6 +169,7 @@ export async function POST(request: Request) {
         idempotencyKey: `gp-application_received-${user.id}-${profileId ?? organizationId ?? "unknown"}`,
       });
       emailDelivery.receipt = receipt.outcome;
+      emailDelivery.receipt_ok = receipt.outcome === "accepted";
       if (receipt.providerId) emailDelivery.provider_id = receipt.providerId;
 
       if (applicationReference) {
@@ -169,7 +179,11 @@ export async function POST(request: Request) {
           country: payload.country,
           locale: preferredLocale,
         });
+        // no_recipients / not_configured are NOT successful administrator notification.
         emailDelivery.admin = adminNotify.outcome;
+        emailDelivery.admin_recipient_count = adminNotify.recipientCount;
+        emailDelivery.admin_ok =
+          adminNotify.outcome === "accepted" && adminNotify.recipientCount > 0;
       }
     }
 
@@ -177,6 +191,9 @@ export async function POST(request: Request) {
       ...(data && typeof data === "object" ? (data as Record<string, unknown>) : { data }),
       application_reference: applicationReference,
       email_delivery: emailDelivery,
+      seller_admin_href: applicationReference
+        ? `/platform/sellers?application=${encodeURIComponent(applicationReference)}`
+        : "/platform/sellers",
     });
   } catch {
     return NextResponse.json({ ok: false, error: GENERIC_SIGNUP_ERROR }, { status: 500 });
