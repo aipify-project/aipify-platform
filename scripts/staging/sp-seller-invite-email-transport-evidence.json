@@ -1,0 +1,23 @@
+{
+  "marker": "SP_INVITE_MAIL_1797589259149",
+  "invitation_id": "f14d61ae-b4b7-48e3-9ba7-3863952d4285",
+  "provider_id": "01a288c1-60bb-75e6-b747-10dcb5a6ffba",
+  "to": "svein@aipify.ai",
+  "subject": "You are invited to become a seller for Staging Recruiting Company",
+  "accept_path": "/app/sales-partner/invite/accept",
+  "accept_url_has_token": true,
+  "branding_company_in_subject": true,
+  "preview_url": "https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app",
+  "git_sha": "233f421b4d85edf985a25e986cf79b0db991b4f3",
+  "resend_accepted": true,
+  "inbox_receipt_verified": true,
+  "inbox_account": "svein@aipify.ai",
+  "inbox_proof": "Mail.app INBOX 2026-12-18 11:45:09 subject+sender match",
+  "also_sent_to_bedriftsystem": {
+    "to": "svein@bedriftsystem.no",
+    "provider_id": "01a288a0-8a30-702a-aabc-f7b57a145162",
+    "inbox_receipt_verified": false,
+    "note": "Resend accepted; workstation Mail.app has no bedriftsystem account"
+  },
+  "at": "2026-12-18T10:46:43.498309+00:00"
+}

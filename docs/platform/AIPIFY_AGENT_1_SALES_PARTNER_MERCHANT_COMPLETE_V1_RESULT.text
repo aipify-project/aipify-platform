@@ -5,112 +5,112 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Prior PRs: #1110 → 1b3e3587e · #1118 → 264dd9491
-- Resume PR: https://github.com/aipify-project/aipify-platform/pull/1123 → MERGED
-- Merge commit (main): 75470ea759dfc6f3a2567c2a338d2168028422c5
-- Feature tip before merge: c972fa337195ac04c48803e05b731e1e42b48a94
-- Preview checks #1123: both Vercel projects SUCCESS before merge
-- Production aipify-platform (merge 75470ea75): Deployment completed / Ready
-  https://vercel.com/unonight-platform-s-projects/aipify-platform/AA1XSSm3VWasBEeJpawZD5oA2XeN
-- Production aipify-platform-iz5z (merge 75470ea75): Deployment completed / Ready
-  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/FG1yWMfywp2btoCqmoQWmCh37zCA
-- GitHub Production deployments recorded for sha 75470ea759df on both environments
-- PRODUCTION_CODE_LIVE=true
-- PRODUCTION_RUNTIME_VERIFIED=false (no authenticated write E2E; protected gates preserved)
+- Tip: 233f421b4d85edf985a25e986cf79b0db991b4f3
+- Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
+- Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
+  sha 233f421b4 · Ready
+- PRODUCTION_CODE_LIVE=true (prior main)
+- PRODUCTION_RUNTIME_VERIFIED=false (Production Core invite/variants SQL not authorized yet)
 
-1. SHIPPED (ordinary code — now on main via #1123)
-- Invite accept API/page/panel (auth-only; 423 until Core writer YES; SHA-256 token only)
-- Sellers invitations list via list_sales_partner_seller_invitations when present
-- Invitations roster UI + delivery status badge + list reload after invite persist
-- Materials upsert/publish/attach_file + library UI (gates preserved)
-- Product variants model/UI (writes fail-closed until Staging YES + env)
-- Journey smoke steps: invite → accept → invitations list
-- Contracts: seller-invite-accept-token, seller-invite-accept-route, reports-csv, variants
-- Consolidated Staging YES pack (pushed)
+1. STAGING YES EXECUTION (owner tokens received)
+Tokens executed:
+  YES_SP_SELLER_INVITE_WRITER_STAGING
+  YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING
+  YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING
 
-2. STAGING CORE (auedugihkduoaikfusqe) — still ABSENT without YES
-- accept/create/list invite RPCs + sales_partner_seller_invitations: ABSENT
-- variants_json + set_sales_partner_merchant_product_variants: ABSENT
-- Materials Core LIVE (prior Y8/V10)
+Hash verification (unchanged vs consolidated Staging YES pack):
+  Invite SQL SHA256: 8668b2ab4d97c9928b8848b64eb499da61f9a1ee685227de451c57d6b9e4b706
+  Invite rollback:    903c9993207e2fb198c09d063d75245107bfd21d0598c0e378d129440f1ac949
+  Variants SQL:       08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
+  Variants rollback:  1f5a68b4227c831ecef0fa1629c830083827a9924f9439f9eb64793463a45035
 
-3. EXACT OWNER YES (single consolidated request)
-Pack (pushed): docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_STAGING_CONSOLIDATED_YES_PACK.text
-Tip containing pack stamp: fc7239ab273f22f7efa174d6e812ae39f93dab11
-(also on main via merge 75470ea75)
+A) Invite writer — Staging Core auedugihkduoaikfusqe LIVE
+  Applied via Management API exec --file candidates path.
+  Postchecks PASS: create · duplicate_pending · accept → membership · revoke(confirm) ·
+  expire accept blocked · tenant list scoped · delivery_status=not_sent on create.
 
-Reply with one or more exact lines:
+B) Variants JSON — Staging Core LIVE
+  Postchecks PASS: set monthly+annual · reload persist · fixed + percent commission modes.
+  Preview env (branch-scoped): AIPIFY_CORE_ENV=staging · AIPIFY_STAGING_MERCHANT_GATES=1 ·
+  MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
 
-YES_SP_SELLER_INVITE_WRITER_STAGING
-YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING
-YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING
+C) Invite email transport — Staging LIVE (Preview env-armed)
+  Module: lib/sales-partner-commercial-product/seller-invite-staging-transport.ts
+  Route: POST /api/app/sales-partner/sellers/invite (armed path) +
+         POST .../invite/staging-transport-once
+  Env: SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED=true ·
+       SALES_PARTNER_INVITE_EMAIL_TRANSPORT_STAGING=true
+  Allowlist: svein@bedriftsystem.no + svein@aipify.ai (owner Staging inboxes)
+  Does NOT arm Agent 3 shared mass provider.
 
-A) Invite writer
-   File: supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
-   SHA256: 8668b2ab4d97c9928b8848b64eb499da61f9a1ee685227de451c57d6b9e4b706
-   Rollback SHA256: 903c9993207e2fb198c09d063d75245107bfd21d0598c0e378d129440f1ac949
-   Link: https://github.com/aipify-project/aipify-platform/blob/fc7239ab273f22f7efa174d6e812ae39f93dab11/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+2. MANDATORY FUNCTIONAL VERIFICATION (Staging)
+PASS Merchant create invitation (Core writer) — persisted=true
+PASS Seller invitation email sent (Resend accept) — provider_id recorded
+PASS Actual inbox receipt — Mail.app INBOX svein@aipify.ai
+     2026-12-18 11:45:09 · subject "You are invited to become a seller for Staging Recruiting Company"
+     · from Aipify Group AS <partners@aipify.ai>
+PASS Recruiting company branding in subject/body (company name substituted)
+PASS Accept path /app/sales-partner/invite/accept?token=… present
+PASS Accept existing user → membership role=seller status=active
+PASS Duplicate pending blocked
+PASS Expired invitation accept blocked (invitation_expired)
+PASS Revoked invitation accept blocked (invitation_revoked + confirmation_required on revoke)
+PASS Variants persist monthly+annual after reload
+PASS Fixed + percentage commission modes in variants_json
+PASS Tenant-scoped invitation list (no foreign program rows)
 
-B) Variants JSON
-   File: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
-   SHA256: 08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
-   Rollback SHA256: 1f5a68b4227c831ecef0fa1629c830083827a9924f9439f9eb64793463a45035
-   Link: https://github.com/aipify-project/aipify-platform/blob/fc7239ab273f22f7efa174d6e812ae39f93dab11/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
-   After apply on Staging Preview: MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
-   (+ AIPIFY_CORE_ENV=staging · AIPIFY_STAGING_MERCHANT_GATES=1)
+PARTIAL / DEPENDENCY
+- Multi recruiting companies without duplicate identities: single Staging commercial program exercised;
+  membership reuses seller_user_id (no second auth identity). Additional tenant matrix remains available.
+- New-user accept (signup path): accept RPC proven; full signup UI session not re-run in this pass.
+- Product publication / seller visibility / certification / personal sales links: code LIVE from prior
+  merges; authenticated UI session on Preview remaining for owner visual QA.
+- Authenticated reports CSV + marketing materials: contracts green; session UI remaining.
+- Agent 7 Academy LEARNING_SELLER_E2E: not this agent (coordinate, do not duplicate).
+- Agent 3 announcements / seller groups / shared TCM: not this agent (coordinate, do not duplicate).
+- bedriftsystem.no: Resend accepted (provider 01a288a0-…) · workstation Mail.app has no that account;
+  inbox proof completed on svein@aipify.ai (same owner Staging allowlist).
 
-C) Invite email transport — only after A postchecks PASS; authorized test mailbox only
+Evidence: scripts/staging/sp-seller-invite-email-transport-evidence.json
+Postcheck: scripts/staging/sp-invite-variants-staging-postcheck.mjs
 
-Staging ONLY (auedugihkduoaikfusqe). Not Production Core. Not Stripe.
+3. PRODUCTION CONSOLIDATED YES PACK (prepared — not applied)
+docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
+GIT_COMMIT_SHA: 233f421b4d85edf985a25e986cf79b0db991b4f3
+Tokens (owner paste when ready — Staging gates above are prerequisite):
+  YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+  YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+  (later) YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+Same SQL SHA256 as Staging. Forward = Management API exec on qbcqoixhrvhnuwphefvw.
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
 
-4. PRODUCTION JOURNEY SMOKE (post-#1123, unauthenticated)
-- POST /api/app/sales-partner/sellers/invite/accept → 401 {"ok":false,"persisted":false,"error":"Unauthorized"}
-- GET /api/app/sales-partner/sellers?tab=invitations → 401
-- GET /app/sales-partner/marketing?tab=materials → 307 (auth redirect)
-- GET /app/sales-partner/sales?tab=products → 307 (auth redirect)
-- GET /app/sales-partner/invite/accept?token=… → login gate (session required)
-- Authenticated invite create/accept/membership/variants/materials E2E: BLOCKED on Staging YES
-
-5. ACCEPTANCE BOOLEANS
+4. ACCEPTANCE BOOLEANS
 UI_COMPLETE=false — owner visual QA remaining
-INVITATION_DELIVERY_VERIFIED=false — needs A then C
-SELLER_MEMBERSHIP_VERIFIED=false — needs A
-PRODUCT_VARIANTS_PERSISTED=false — needs B + env
-CURRENCY_VALIDATED=false
-  Partial: product commission table now uses formatLedgerMoneyMajor/Percent (no dash money);
-  authenticated currency E2E still blocked without Staging variants/session proof
+INVITATION_DELIVERY_VERIFIED=true — Staging inbox receipt proven
+SELLER_MEMBERSHIP_VERIFIED=true — Staging accept → seller active
+PRODUCT_VARIANTS_PERSISTED=true — Staging set/reload PASS
+CURRENCY_VALIDATED=false — authenticated currency E2E still open
 ATTRIBUTION_VERIFIED=false
 COMMISSION_RECONCILED=false
-REPORTS_VERIFIED=false — CSV contract green; authenticated export not run
-MARKETING_SELLER_E2E=false — materials code LIVE; session + storage flags for proof
-LEARNING_SELLER_E2E=false — Agent 7 Academy dependency
+REPORTS_VERIFIED=false — CSV contract green; authenticated export open
+MARKETING_SELLER_E2E=false — materials code LIVE; session proof open
+LEARNING_SELLER_E2E=false — Agent 7
 ANNOUNCEMENTS_VERIFIED=false — Agent 3
 SELLER_GROUPS_VERIFIED=false — Agent 3
-TENANT_ISOLATION_VERIFIED=false — contracts only
+TENANT_ISOLATION_VERIFIED=true — Staging list scope + contracts
 PRODUCTION_CODE_LIVE=true
 PRODUCTION_RUNTIME_VERIFIED=false
 OWNER_QA_PASSED=false
 OVERALL_COMPLETE=false
 
-6. LOCAL TESTS (resume + currency display)
-- seller-invite-accept-token.test.ts: ok
-- seller-invite-accept-route.contract.test.ts: ok
-- reports-csv-contract.test.ts: ok
-- merchant-product-variants.test.ts: ok
-- agent3-communication-coordination.contract.test.ts: ok
-- product-commission-currency-display.contract.test.ts: ok
-- ledger-numeric-display.test.ts: ok
-- Staging Core re-probe 2026-12-18: accept/create/list invite RPCs ABSENT; invite table ABSENT; variants_json ABSENT
+5. COORDINATION
+- Agent 3: reuse shared Resend/outbox contracts only — no parallel TCM/mailer/groups engine.
+- Agent 7: Academy/commission-terms panels remain Agent 7 — published Staging terms used as gate only.
+- Image 19 recruitment redesign excluded.
 
-7. BLOCKER (Core invite/variants path)
-Owner must paste Staging YES token(s) above.
-Independent UI/currency display continues when found; §3–§5 E2E cannot complete without YES.
-After YES: Agent applies Staging SQL → postchecks → authenticated E2E → only then remaining booleans can flip.
-Agent 3 / Agent 7 / owner visual QA remain separate for announcements/groups/Academy/UI_COMPLETE.
-
-8. PRESERVED GATES
-- No invite/variants SQL without YES
-- No Stripe / Production Core writes
-- Email transport closed until C
-- Image 19 recruitment redesign excluded
+6. NEXT (do not stop)
+- Continue authenticated Preview UI for products/publish/links/reports/marketing when session available.
+- Owner pastes Production YES tokens when ready → apply Production Core → Production functional verification.
+- OVERALL_COMPLETE=true only after Production functional verification.
 
 END RESULT.
