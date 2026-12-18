@@ -59,11 +59,19 @@ Staging RESULT (this apply):
   https://github.com/aipify-project/aipify-platform/blob/31d65817dab171432fcbd8902859dcf1a25e2c4d/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_STAGING_RESULT.text
   https://github.com/aipify-project/aipify-platform/blob/31d65817dab171432fcbd8902859dcf1a25e2c4d/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
 
-Current pack commit: 7de5d3ae83cdaa85b7db26dd15436e121448a80d
-  https://github.com/aipify-project/aipify-platform/blob/7de5d3ae83cdaa85b7db26dd15436e121448a80d/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
-  https://github.com/aipify-project/aipify-platform/blob/7de5d3ae83cdaa85b7db26dd15436e121448a80d/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_STAGING_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/7de5d3ae83cdaa85b7db26dd15436e121448a80d/supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/7de5d3ae83cdaa85b7db26dd15436e121448a80d/supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+Current pack commit: a93c2195f811f9b21e8d437572efd089957d46d2
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+
+Production RESULT (applied):
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  GitHub commit: a93c2195f811f9b21e8d437572efd089957d46d2
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
 
 ================================================================================
 IMPACT
