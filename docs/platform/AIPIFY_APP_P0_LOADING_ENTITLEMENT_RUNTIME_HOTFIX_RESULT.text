@@ -57,13 +57,20 @@ E2E
   3) Confirm sidebar modules remain after several navigations
   4) After #702 merges: Sales Partner must not show purchase CTA when licensed
 
+DELIVERY
+- PR: https://github.com/aipify-project/aipify-platform/pull/707 MERGED
+- Head: 8384ac7da7dac527de4b5a37b685a7ff00a0d3f5
+- Merge: ef675a6d6db5b3b1b5d446ce93065c86d5c3de21
+- Production: both Vercel projects success on merge ancestry (app.aipify.ai · aipify.ai)
+- Note: #705 docs branch accidentally received an earlier copy of this fix; use #707 ancestry only
+
 STATUS
-- CODE_READY → ship PR
-- LIVE: pending merge + both Production READY
-- OPERATIONAL: after LIVE + owner timing confirmation
+- LIVE: YES (code + both Production READY)
+- E2E_BLOCKED: owner browser timings not captured in this run
+- OPERATIONAL: pending owner click-through confirmation
 - COMPLETE: blocked on E2E + #702 for Sales Partner module gate
 - YES pack: none for this hotfix (no SQL/grants/secrets)
 
 CROSS-AGENT
-- Agent 4: merge #702 when owner-approved for Sales Partner entitlement honesty
+- Agent 4: merge #702 when owner-approved for Sales Partner entitlement honesty (still not on main)
 - Agent 1: billing source unchanged; no invoice/capacity mutations
