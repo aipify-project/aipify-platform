@@ -3,6 +3,7 @@
  * Conversation survives in-workspace navigation; never crosses workspaces
  * or organization/program boundaries.
  */
+import { isSafeKompisInternalHref } from "@/lib/kompis-navigation/unsafe";
 import type { PlatformKompisWorkspace } from "./scope";
 
 export const PLATFORM_KOMPIS_CHAT_SESSION_VERSION = 1 as const;
@@ -129,14 +130,7 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
         const a = item as Record<string, unknown>;
         if (typeof a.actionKey !== "string" || typeof a.label !== "string") continue;
         if (typeof a.href !== "string") continue;
-        if (
-          !a.href.startsWith("/app") &&
-          !a.href.startsWith("/platform") &&
-          !a.href.startsWith("/partners") &&
-          a.href !== "/growth-partners" &&
-          a.href !== "/start" &&
-          a.href !== "/"
-        ) {
+        if (!isSafeKompisInternalHref(a.href)) {
           continue;
         }
         if (a.href.includes("://") || a.href.includes("\\")) continue;

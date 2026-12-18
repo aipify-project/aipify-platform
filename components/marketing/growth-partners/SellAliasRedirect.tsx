@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 
 /**
  * Preserve search + a single #apply hash when entering via /sell.
@@ -20,7 +21,7 @@ export default function SellAliasRedirect() {
 
   return (
     <main className="kompis-web-sales-shell flex min-h-[40vh] items-center justify-center py-16">
-      <p className="text-sm text-aipify-text-muted">…</p>
+      <AipifyLoader centered />
     </main>
   );
 }

@@ -17,9 +17,18 @@ const PUBLIC_EXACT_HREFS = new Set([
   "/",
   "/start",
   "/pricing",
+  "/kompis-web",
+  "/sales-partner",
   "/growth-partners",
+  "/contact/support",
   "/knowledge/articles/become-an-aipify-seller",
 ]);
+
+function splitPublicHref(href: string): { path: string; hash: string } {
+  const hashIndex = href.indexOf("#");
+  if (hashIndex < 0) return { path: href, hash: "" };
+  return { path: href.slice(0, hashIndex) || "/", hash: href.slice(hashIndex + 1) };
+}
 
 export function isSafeKompisInternalHref(value: string): boolean {
   const href = value.trim();
@@ -28,9 +37,11 @@ export function isSafeKompisInternalHref(value: string): boolean {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return false;
   if (href.includes("..")) return false;
   if (!(href.startsWith("/") && !href.startsWith("//"))) return false;
-  if (PUBLIC_EXACT_HREFS.has(href)) return true;
+  const { path, hash } = splitPublicHref(href);
+  if (hash && !/^[A-Za-z][A-Za-z0-9_-]*$/.test(hash)) return false;
+  if (PUBLIC_EXACT_HREFS.has(path) || PUBLIC_EXACT_HREFS.has(href)) return true;
   return INTERNAL_PREFIXES.some(
-    (prefix) => href === prefix || href.startsWith(prefix.endsWith("/") ? prefix : `${prefix}/`) || href === prefix,
+    (prefix) => path === prefix || path.startsWith(prefix.endsWith("/") ? prefix : `${prefix}/`) || path === prefix,
   );
 }
 

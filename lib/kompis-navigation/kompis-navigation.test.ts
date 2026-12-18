@@ -26,9 +26,14 @@ test("unsafe hrefs and schemes are rejected", () => {
   assert.equal(isSafeKompisInternalHref("/app/settings/team"), true);
   assert.equal(isSafeKompisInternalHref("/platform/customers"), true);
   assert.equal(isSafeKompisInternalHref("/growth-partners"), true);
+  assert.equal(isSafeKompisInternalHref("/growth-partners#apply"), true);
+  assert.equal(isSafeKompisInternalHref("/sales-partner"), true);
+  assert.equal(isSafeKompisInternalHref("/contact/support"), true);
+  assert.equal(isSafeKompisInternalHref("/kompis-web"), true);
   assert.equal(isSafeKompisInternalHref("/start"), true);
   assert.equal(isSafeKompisInternalHref("/"), true);
   assert.equal(isSafeKompisInternalHref("/not-allowlisted-public"), false);
+  assert.equal(isSafeKompisInternalHref("/growth-partners#apply#again"), false);
 });
 
 test("example intents resolve to authorized destinations by surface", () => {

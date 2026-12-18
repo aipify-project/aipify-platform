@@ -20,6 +20,12 @@ const labels = {
   quickActionGetStarted: "Get started",
   quickActionFindInfo: "Find information",
   quickActionContactSupport: "Contact support",
+  quickActionPublicHowItWorks: "See how it works",
+  quickActionPublicFindPackage: "Find a package",
+  quickActionPublicContactUs: "Contact us",
+  quickActionPublicSellerHow: "How to become a seller",
+  quickActionPublicSellerProducts: "Products you can sell",
+  quickActionPublicSellerApply: "Apply to become a seller",
   suggestionAppWhatCanIDo: "What can I do here?",
   suggestionAppProducts: "Which products can I use?",
   suggestionAppGetStarted: "How do I get started?",
@@ -58,6 +64,9 @@ const spQs = buildPlatformKompisSuggestedQuestions(
   "public",
 );
 assert.equal(spQs[0]?.id, "sales-partner");
+assert.equal(spQs[0]?.title, "See how it works");
+assert.equal(spQs[1]?.id, "sales-package");
+assert.equal(spQs[2]?.id, "sales-contact");
 
 const sellerQs = buildPlatformKompisSuggestedQuestions(
   { pageId: "growth-partners", pathname: "/growth-partners", locale: "no" } as never,
@@ -66,6 +75,7 @@ const sellerQs = buildPlatformKompisSuggestedQuestions(
 );
 assert.equal(sellerQs.length, 3);
 assert.equal(sellerQs[0]?.id, "seller-become");
+assert.equal(sellerQs[2]?.id, "seller-apply");
 assert.ok(sellerQs.every((q) => q.id.startsWith("seller-")));
 assert.ok(sellerQs.every((q) => Boolean(q.title && q.iconId)));
 

@@ -59,6 +59,9 @@ export type PlatformKompisAssistantLabels = {
   welcomeBodyPlatform: string;
   welcomeTitlePublic: string;
   welcomeBodyPublic: string;
+  welcomeBodyPublicKompisWeb: string;
+  welcomeBodyPublicSalesPartner: string;
+  welcomeBodyPublicSeller: string;
   welcomeSuggestionsHintApp: string;
   suggestionThisPage: string;
   suggestionInstallations: string;
@@ -112,6 +115,14 @@ export type PlatformKompisAssistantLabels = {
   quickActionGetStarted: string;
   quickActionFindInfo: string;
   quickActionContactSupport: string;
+  quickActionPublicHowItWorks: string;
+  quickActionPublicFindPackage: string;
+  quickActionPublicContactUs: string;
+  quickActionPublicSellerHow: string;
+  quickActionPublicSellerProducts: string;
+  quickActionPublicSellerApply: string;
+  dockMoveRight: string;
+  dockMoveCenter: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -211,6 +222,9 @@ export function buildPlatformKompisAssistantLabels(
     welcomeBodyPlatform: t(`${p}.welcomeBodyPlatform`),
     welcomeTitlePublic: withName(t(`${p}.welcomeTitlePublic`), name),
     welcomeBodyPublic: t(`${p}.welcomeBodyPublic`),
+    welcomeBodyPublicKompisWeb: t(`${p}.welcomeBodyPublicKompisWeb`),
+    welcomeBodyPublicSalesPartner: t(`${p}.welcomeBodyPublicSalesPartner`),
+    welcomeBodyPublicSeller: t(`${p}.welcomeBodyPublicSeller`),
     welcomeSuggestionsHintApp: t(`${p}.welcomeSuggestionsHintApp`),
     suggestionThisPage: t(`${p}.suggestionThisPage`),
     suggestionInstallations: t(`${p}.suggestionInstallations`),
@@ -264,6 +278,14 @@ export function buildPlatformKompisAssistantLabels(
     quickActionGetStarted: t(`${p}.quickActionGetStarted`),
     quickActionFindInfo: t(`${p}.quickActionFindInfo`),
     quickActionContactSupport: t(`${p}.quickActionContactSupport`),
+    quickActionPublicHowItWorks: t(`${p}.quickActionPublicHowItWorks`),
+    quickActionPublicFindPackage: t(`${p}.quickActionPublicFindPackage`),
+    quickActionPublicContactUs: t(`${p}.quickActionPublicContactUs`),
+    quickActionPublicSellerHow: t(`${p}.quickActionPublicSellerHow`),
+    quickActionPublicSellerProducts: t(`${p}.quickActionPublicSellerProducts`),
+    quickActionPublicSellerApply: t(`${p}.quickActionPublicSellerApply`),
+    dockMoveRight: withName(t(`${p}.dockMoveRight`), name),
+    dockMoveCenter: withName(t(`${p}.dockMoveCenter`), name),
   };
 }
 

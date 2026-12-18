@@ -166,7 +166,7 @@ const EXTRA_ALIASES: Record<string, string[]> = {
 const CORE_PUBLIC_ACTION_OVERLAY: KompisNavigationActionDefinition[] = [
   {
     actionKey: "public.aipifySeller",
-    href: "/growth-partners",
+    href: "/growth-partners#apply",
     labelKey: "platform.platformKompis.assistant.actionPublicAipifySeller",
     iconId: "nav.sellers",
     surfaces: ["public"],
@@ -191,12 +191,30 @@ const CORE_PUBLIC_ACTION_OVERLAY: KompisNavigationActionDefinition[] = [
   },
   {
     actionKey: "public.kompisWeb",
-    href: "/kompis-web",
+    href: "/",
     labelKey: "platform.platformKompis.assistant.actionPublicKompisWeb",
     iconId: "nav.website",
     surfaces: ["public"],
     audiences: ["public_aipify"],
     aliases: ["kompis web", "buddy web", "website kompis", "pricing", "pris"],
+  },
+  {
+    actionKey: "public.salesPartner",
+    href: "/sales-partner",
+    labelKey: "platform.platformKompis.assistant.actionPublicSalesPartner",
+    iconId: "nav.sellers",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["sales partner", "salgspartner", "bygg ditt salgsteam", "build your sales team"],
+  },
+  {
+    actionKey: "public.contact",
+    href: "/contact/support",
+    labelKey: "platform.platformKompis.assistant.actionPublicContact",
+    iconId: "comm.support",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["contact", "kontakt", "support", "kontaktskjema", "contact form"],
   },
 ];
 
@@ -270,7 +288,7 @@ const CORE_APP_ACTION_OVERLAY: KompisNavigationActionDefinition[] = [
   },
   {
     actionKey: "aipifySellerApply",
-    href: "/growth-partners",
+    href: "/growth-partners#apply",
     labelKey: "platform.platformKompis.assistant.actionPublicAipifySeller",
     iconId: "nav.sellers",
     surfaces: ["app"],
