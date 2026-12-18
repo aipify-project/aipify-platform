@@ -8,18 +8,18 @@ on sales_partner_merchant_products.variants_json. Combinations are never auto-ex
 Does not change commission snapshot lock, payout math, Stripe, or email.
 
 2. CANDIDATES (SHA256)
-GitHub commit: PENDING_COMMIT_STAMP
+GitHub commit: e82c306509b168385a95504573e9b2ba99dcea8b
 Branch: agent1/sales-partner-merchant-complete-v1-20261218
 
 File: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
 SHA256: 08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
-Link: PENDING
+Link: https://github.com/aipify-project/aipify-platform/blob/e82c306509b168385a95504573e9b2ba99dcea8b/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
 
 Rollback: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
 SHA256: 1f5a68b4227c831ecef0fa1629c830083827a9924f9439f9eb64793463a45035
-Link: PENDING
+Link: https://github.com/aipify-project/aipify-platform/blob/e82c306509b168385a95504573e9b2ba99dcea8b/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
 
-YES pack: PENDING
+YES pack: https://github.com/aipify-project/aipify-platform/blob/e82c306509b168385a95504573e9b2ba99dcea8b/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING_YES_PACK.text
 
 3. ENVIRONMENT
 Staging first: auedugihkduoaikfusqe
