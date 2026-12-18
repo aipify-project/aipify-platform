@@ -151,3 +151,179 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "materials_load_failed", found: false }, { status: 500, headers: NO_STORE });
   }
 }
+
+/**
+ * Merchant materials writers — upsert / publish / attach_file.
+ * Fail-closed until MERCHANT_MATERIALS_WRITES_ACTIVATED.
+ */
+export async function POST(request: Request) {
+  try {
+    const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
+    if (access.kind === "unauthorized") {
+      return NextResponse.json({ error: "Unauthorized", ok: false }, { status: 401, headers: NO_STORE });
+    }
+    if (
+      access.kind !== "allowed" ||
+      access.source !== "tenant_commercial" ||
+      !access.organizationId ||
+      !access.programId
+    ) {
+      return NextResponse.json({ error: "forbidden", ok: false }, { status: 403, headers: NO_STORE });
+    }
+    if (!MERCHANT_MATERIALS_WRITES_ACTIVATED) {
+      return NextResponse.json(
+        { error: "materials_writes_not_activated", ok: false, persisted: false },
+        { status: 423, headers: NO_STORE },
+      );
+    }
+
+    const body = (await request.json().catch(() => null)) as {
+      action?: string;
+      material_id?: string | null;
+      title?: string;
+      body?: string;
+      external_url?: string | null;
+      idempotency_key?: string;
+      confirmation?: boolean;
+      category?: string;
+      storage_path?: string;
+      original_filename?: string;
+      mime_type?: string;
+      byte_size?: number;
+      checksum_sha256?: string;
+    } | null;
+
+    const action = typeof body?.action === "string" ? body.action.trim() : "";
+    const idempotencyKey =
+      typeof body?.idempotency_key === "string" && body.idempotency_key.trim()
+        ? body.idempotency_key.trim().slice(0, 128)
+        : `mat:${access.organizationId}:${Date.now()}`;
+
+    const supabase = await createClient();
+
+    if (action === "upsert") {
+      const title = typeof body?.title === "string" ? body.title.trim() : "";
+      if (!title) {
+        return NextResponse.json({ ok: false, error: "title_required" }, { status: 400, headers: NO_STORE });
+      }
+      const materialId =
+        typeof body?.material_id === "string" && /^[0-9a-f-]{36}$/i.test(body.material_id.trim())
+          ? body.material_id.trim()
+          : null;
+      const { data, error } = await supabase.rpc("upsert_sales_partner_merchant_material", {
+        p_program_key: "tenant_commercial",
+        p_material_id: materialId,
+        p_title: title,
+        p_body: typeof body?.body === "string" ? body.body : "",
+        p_external_url: typeof body?.external_url === "string" ? body.external_url : null,
+        p_idempotency_key: idempotencyKey,
+      });
+      if (error) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: error.message },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; material?: { id?: string }; reason?: string };
+      return NextResponse.json(
+        {
+          ok: payload.ok === true,
+          persisted: payload.persisted === true,
+          material_id: payload.material?.id ?? null,
+          material: payload.material ?? null,
+          error: payload.ok ? undefined : payload.reason ?? "upsert_failed",
+        },
+        { status: payload.ok ? 200 : 400, headers: NO_STORE },
+      );
+    }
+
+    if (action === "publish") {
+      const materialId =
+        typeof body?.material_id === "string" ? body.material_id.trim() : "";
+      if (!/^[0-9a-f-]{36}$/i.test(materialId)) {
+        return NextResponse.json({ ok: false, error: "invalid_material_id" }, { status: 400, headers: NO_STORE });
+      }
+      if (body?.confirmation !== true) {
+        return NextResponse.json({ ok: false, error: "confirmation_required" }, { status: 400, headers: NO_STORE });
+      }
+      const { data, error } = await supabase.rpc("publish_sales_partner_merchant_material", {
+        p_material_id: materialId,
+        p_confirmation: true,
+        p_idempotency_key: idempotencyKey,
+      });
+      if (error) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: error.message },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; reason?: string; status?: string };
+      return NextResponse.json(
+        {
+          ok: payload.ok === true,
+          persisted: payload.persisted === true,
+          status: payload.status ?? null,
+          error: payload.ok ? undefined : payload.reason ?? "publish_failed",
+        },
+        { status: payload.ok ? 200 : 400, headers: NO_STORE },
+      );
+    }
+
+    if (action === "attach_file") {
+      const materialId =
+        typeof body?.material_id === "string" ? body.material_id.trim() : "";
+      const category = typeof body?.category === "string" ? body.category.trim() : "";
+      const storagePath = typeof body?.storage_path === "string" ? body.storage_path.trim() : "";
+      const originalFilename =
+        typeof body?.original_filename === "string" ? body.original_filename.trim() : "";
+      const mimeType = typeof body?.mime_type === "string" ? body.mime_type.trim() : "";
+      const checksum =
+        typeof body?.checksum_sha256 === "string" ? body.checksum_sha256.trim().toLowerCase() : "";
+      const byteSize =
+        typeof body?.byte_size === "number" && Number.isFinite(body.byte_size)
+          ? Math.floor(body.byte_size)
+          : NaN;
+      if (
+        !/^[0-9a-f-]{36}$/i.test(materialId) ||
+        !category ||
+        !storagePath ||
+        !originalFilename ||
+        !mimeType ||
+        !/^[0-9a-f]{64}$/.test(checksum) ||
+        !Number.isFinite(byteSize) ||
+        byteSize < 1
+      ) {
+        return NextResponse.json({ ok: false, error: "invalid_attach_payload" }, { status: 400, headers: NO_STORE });
+      }
+      const { data, error } = await supabase.rpc("attach_sales_partner_merchant_material_file", {
+        p_material_id: materialId,
+        p_category: category,
+        p_storage_path: storagePath,
+        p_original_filename: originalFilename,
+        p_mime_type: mimeType,
+        p_byte_size: byteSize,
+        p_checksum_sha256: checksum,
+        p_idempotency_key: idempotencyKey,
+      });
+      if (error) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: error.message },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; reason?: string };
+      return NextResponse.json(
+        {
+          ok: payload.ok === true,
+          persisted: payload.persisted === true,
+          error: payload.ok ? undefined : payload.reason ?? "attach_failed",
+        },
+        { status: payload.ok ? 200 : 400, headers: NO_STORE },
+      );
+    }
+
+    return NextResponse.json({ ok: false, error: "unsupported_action" }, { status: 400, headers: NO_STORE });
+  } catch {
+    return NextResponse.json({ error: "materials_write_failed", ok: false }, { status: 500, headers: NO_STORE });
+  }
+}
