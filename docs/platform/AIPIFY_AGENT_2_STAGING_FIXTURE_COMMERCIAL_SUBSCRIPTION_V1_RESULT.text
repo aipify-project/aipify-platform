@@ -72,7 +72,11 @@ Fixture journey Core baseline still preserved:
   seller memberships active = 2
 
 Pack commit: 1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48
+Apply RESULT commit: 113d57857e4163f6f97d8123eb47b3991ce7c3bf
 SQL candidate: APPLIED Staging only
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/113d57857e4163f6f97d8123eb47b3991ce7c3bf/docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/113d57857e4163f6f97d8123eb47b3991ce7c3bf/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_SERVICE_ROLE_V1_YES_PACK.text
 
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false

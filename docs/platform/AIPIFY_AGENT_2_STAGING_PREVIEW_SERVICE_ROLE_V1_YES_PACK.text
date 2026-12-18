@@ -75,5 +75,12 @@ Capacity API returns ok=true from get_sales_partner_program_license_snapshot
 Sales Partner products page loads
 Then complete the full commission-terms journey.
 
+Pack commit: 113d57857e4163f6f97d8123eb47b3991ce7c3bf
+YES PACK SHA256: ad0c04ac88b97c8c934292514bac89d4c65a0189a593d8d6179bb026c3f49b8e
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/113d57857e4163f6f97d8123eb47b3991ce7c3bf/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_SERVICE_ROLE_V1_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/113d57857e4163f6f97d8123eb47b3991ce7c3bf/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_SERVICE_ROLE_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/113d57857e4163f6f97d8123eb47b3991ce7c3bf/docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_RESULT.text
+
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false

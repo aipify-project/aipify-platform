@@ -22,5 +22,8 @@ Evidence:
 Secret values were not read, printed, or committed.
 Env was not changed.
 
+Pack commit: 113d57857e4163f6f97d8123eb47b3991ce7c3bf
+YES PACK SHA256: ad0c04ac88b97c8c934292514bac89d4c65a0189a593d8d6179bb026c3f49b8e
+
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false
