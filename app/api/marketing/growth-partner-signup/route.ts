@@ -6,6 +6,11 @@ import {
   isCspSellerExistsPayload,
   PARTNERS_PORTAL_REDIRECT,
 } from "@/lib/growth-partner-bridge";
+import {
+  deliverGpSellerConfirmationEmail,
+  notifyGpAdminsOfNewApplication,
+  resolveGpSellerEmailLocale,
+} from "@/lib/growth-partner-signup/confirmation-email";
 import { sanitizePublicSellerSignupError } from "@/lib/growth-partner-signup/public-signup-errors";
 import { assertPublicFormSubmission, logSuspiciousSubmission } from "@/lib/public-forms/bot-protection";
 import { createClient } from "@/lib/supabase/server";
@@ -19,6 +24,26 @@ function sanitize(value: unknown, max = 500): string | null {
   const trimmed = value.trim();
   if (!trimmed) return null;
   return trimmed.slice(0, max);
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+}
+
+async function resolveApplicationReference(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  organizationId: string | null,
+): Promise<string | null> {
+  if (!organizationId) return null;
+  const { data } = await supabase
+    .from("customers")
+    .select("customer_number")
+    .eq("id", organizationId)
+    .maybeSingle();
+  const number = data && typeof (data as { customer_number?: unknown }).customer_number === "string"
+    ? (data as { customer_number: string }).customer_number.trim()
+    : "";
+  return number || null;
 }
 
 export async function POST(request: Request) {
@@ -64,6 +89,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
 
+    const preferredLocale = resolveGpSellerEmailLocale(
+      sanitize(body.preferred_locale, 8) ?? sanitize(body.locale, 8) ?? request.headers.get("accept-language"),
+    );
+
     const payload = {
       full_name: sanitize(body.full_name, 120),
       company_name: sanitize(body.company_name, 200),
@@ -101,7 +130,54 @@ export async function POST(request: Request) {
         { status: 409 },
       );
     }
-    return NextResponse.json(data);
+
+    const result = asRecord(data);
+    const ok = result.ok === true;
+    const organizationId = typeof result.organization_id === "string" ? result.organization_id : null;
+    const profileId = typeof result.profile_id === "string" ? result.profile_id : null;
+    const applicationReference =
+      (await resolveApplicationReference(supabase, organizationId)) ??
+      (profileId ? `SEL-${profileId.slice(0, 8).toUpperCase()}` : null);
+
+    // Application is already stored — email problems are reported, never turned into a failure.
+    const emailDelivery: {
+      receipt: string;
+      admin?: string;
+      provider_id?: string;
+    } = { receipt: "no_email" };
+
+    if (ok && user.email) {
+      const receipt = await deliverGpSellerConfirmationEmail({
+        kind: "application_received",
+        to: user.email,
+        locale: preferredLocale,
+        vars: {
+          name: payload.full_name,
+          recruitingCompany: "Aipify Group AS",
+          applicationReference,
+          status: "pending",
+        },
+        idempotencyKey: `gp-application_received-${user.id}-${profileId ?? organizationId ?? "unknown"}`,
+      });
+      emailDelivery.receipt = receipt.outcome;
+      if (receipt.providerId) emailDelivery.provider_id = receipt.providerId;
+
+      if (applicationReference) {
+        const adminNotify = await notifyGpAdminsOfNewApplication({
+          applicationReference,
+          displayName: payload.full_name,
+          country: payload.country,
+          locale: preferredLocale,
+        });
+        emailDelivery.admin = adminNotify.outcome;
+      }
+    }
+
+    return NextResponse.json({
+      ...(data && typeof data === "object" ? (data as Record<string, unknown>) : { data }),
+      application_reference: applicationReference,
+      email_delivery: emailDelivery,
+    });
   } catch {
     return NextResponse.json({ ok: false, error: GENERIC_SIGNUP_ERROR }, { status: 500 });
   }

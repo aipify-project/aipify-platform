@@ -24,7 +24,7 @@ export default function GrowthPartnersPageContent({
   return (
     <div className="text-[#1f2235]">
       <NormalizeApplyHash />
-      <GrowthPartnerHeroWithForm labels={labels} verificationLabels={verificationLabels} />
+      <GrowthPartnerHeroWithForm labels={labels} verificationLabels={verificationLabels} locale={locale} />
       <div className="pb-0">
         <GrowthPartnerBenefitsSection benefits={labels.benefits} />
         <GrowthPartnerProductsSection products={labels.products} />

@@ -8,11 +8,12 @@ import type { HumanVerificationLabels } from "@/lib/system-notice/types";
 
 type Props = GrowthPartnersPageContentProps & {
   verificationLabels: HumanVerificationLabels;
+  locale?: string;
 };
 
 const CHECK = AIPIFY_ICONS["status.success"];
 
-export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }: Props) {
+export default function GrowthPartnerHeroWithForm({ labels, verificationLabels, locale = "en" }: Props) {
   const { hero, form } = labels;
   const keyPoints = Array.isArray(hero.keyPoints) ? hero.keyPoints.slice(0, 6) : [];
 
@@ -67,6 +68,7 @@ export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }
             <GrowthPartnerApplicationForm
               labels={form}
               verificationLabels={verificationLabels}
+              locale={locale}
               id="seller-application-form"
             />
           </div>
