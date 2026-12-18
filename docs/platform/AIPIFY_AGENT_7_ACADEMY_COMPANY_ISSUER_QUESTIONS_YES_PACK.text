@@ -1,6 +1,6 @@
 AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
 Agent 7 Academy Company Issuer Identity + Canonical Questions V1
-19 December 2026 | STAGING APPLIED · PRODUCTION NOT APPLIED
+19 December 2026 | STAGING APPLIED · PRODUCTION APPLIED
 
 Company Academy catalog previously returned company organization_number=null and
 country=null. Studio publish copied exam_question_count but did not copy
@@ -98,6 +98,11 @@ Staging merchant journey after SQL gates:
   company certification persist PASS
   Aipify attribution remains blocked for unpublished company products PASS
   company-branded A4/QR remain fail-closed without authorized organization number
+
+Production RESULT (this apply):
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  OVERALL_COMPLETE=false
+  MERCHANT_COMPANY_JOURNEY_COMPLETE=false
 
 ================================================================================
 RELATED (separate approvals — do not apply under this pack)
