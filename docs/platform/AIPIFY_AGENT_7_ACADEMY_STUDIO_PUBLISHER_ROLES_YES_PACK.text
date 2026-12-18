@@ -45,7 +45,11 @@ ROLLBACK
   Restores phase284 get_academy_studio_center + record_academy_studio_action;
   drops publisher helper functions.
 
-GitHub commit / direct links: filled after push of this pack.
+GitHub commit: 8f3a82f68a4fffd73f343c1c64093e6cf8513e6c
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/8f3a82f68a4fffd73f343c1c64093e6cf8513e6c/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/8f3a82f68a4fffd73f343c1c64093e6cf8513e6c/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/8f3a82f68a4fffd73f343c1c64093e6cf8513e6c/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_YES_PACK.text
 
 ================================================================================
 IMPACT
