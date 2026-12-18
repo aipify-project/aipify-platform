@@ -1,0 +1,108 @@
+AIPIFY — AGENT 7 — ACADEMY STUDIO → SELLER CATALOG
+STAGING COMBINED E2E RESULT
+18 December 2026
+
+OVERALL_COMPLETE=false
+Production publisher-roles SQL still requires YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1.
+Agent 1 Production list_seller_authorized_companies remains ABSENT.
+Authenticated browser journey still blocked (no seller session credentials).
+
+================================================================================
+WHY THIS PASS
+================================================================================
+Staging already had both packs LIVE:
+  YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+  YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+This run verifies the combined path: Studio create/publish → catalog sync →
+eligible seller list → unpublish, plus company-issuer fail-closed hide.
+
+================================================================================
+STAGING LIVE PROBE (auedugihkduoaikfusqe)
+================================================================================
+  sync_rpc=true
+  unpublish_rpc=true
+  publisher_helper=true
+  caller_company_org=true
+  is_company_publisher=true
+  list_eligible=true
+  list_seller_authorized_companies=true
+  catalog: kompis_web_v1 / kompis_bedrift_v1 / sales_partner_v1 published platform
+  leftover unpublished company probe row: stg_v6_company_course_probe (not listed)
+  certs=7
+
+================================================================================
+STAGING COMBINED GATES (JWT-simulated)
+================================================================================
+Identities:
+  platform_support 7b9f71ed-36db-46d6-9a30-4de7feecde23
+  company owner    16649acd-2e18-49b8-965d-1cb10c54f6a3
+  company org      063c4962-5c3e-4137-88c4-cc304004a436
+  eligible partner 0a155f60-6ae3-439a-96a4-876336e804d8 (active)
+
+payload:
+  unauth_rejected=true
+  platform_create_ok=true
+  platform_sync_ok=true
+  platform_listed=true
+  unpublish_ok=true
+  platform_hidden_after_unpublish=true
+  company_org_name_ok=true
+  company_stamp_kind=company
+  company_stamp_org_match=true
+  company_sync_ok=true
+  partner_authorized_for_company=false
+  company_hidden_unauthorized=true
+  company_listed_when_authorized=null
+    (no eligible Staging CSP partner currently returns authorized companies)
+  certs_before=7
+  certs_after=7
+  certs_preserved=true
+
+Gates:
+  [x] Unauth Studio write rejected
+  [x] Platform Admin Studio create + sync appears in eligible seller catalog
+  [x] Unpublish removes platform course from eligible catalog
+  [x] APP company owner stamps company issuer + org
+  [x] Company course hidden for unauthorized seller (fail-closed)
+  [x] Existing Staging certifications preserved (7→7)
+  [x] Smoke Studio/catalog rows cleaned (0 leftover)
+  [x] Original three platform courses remain published
+
+NOT CLAIMED
+  - Company course visible to an authorized seller (no Staging CSP partner
+    currently authorized for the company org)
+  - Authenticated browser learn/practice/exam/cert/PDF journey
+  - Production publisher-roles SQL
+  - Production list_seller_authorized_companies
+
+================================================================================
+PRODUCTION LIVE PROBE (qbcqoixhrvhnuwphefvw) AFTER PR #1148
+================================================================================
+  sync_rpc=true
+  unpublish_rpc=true
+  publisher_helper=false
+  list_seller_authorized_companies=false
+  catalog: three platform courses published
+  leftover unpublished company probe row: prod_v6_company_course_probe (not listed)
+  certs=0 (preserved)
+  Unauth LIVE: /app/academy /app/academy/studio /platform/academy 307
+               overview + courses APIs 401
+
+PR #1148 MERGED
+  https://github.com/aipify-project/aipify-platform/pull/1148
+  merge commit eb0bdd828c7c017d7ac5d3ab5c93a9af4e0be5e9
+  Production Vercel both projects READY on that SHA
+
+GitHub RESULT commit: e716eac39f9a66579ad0bb0250bd2b72fef07e04
+  https://github.com/aipify-project/aipify-platform/blob/e716eac39f9a66579ad0bb0250bd2b72fef07e04/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_SYNC_STAGING_COMBINED_E2E_RESULT.text
+
+================================================================================
+NEXT
+================================================================================
+1. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+   Pack: AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_YES_REQUEST.text
+   SHA256 forward: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+2. Agent 1: YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+3. Authenticated Production customer journey → only then OVERALL_COMPLETE=true
+
+END OF RESULT.
