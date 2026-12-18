@@ -8,9 +8,32 @@ import type { AipifyStructureLayer } from "@/lib/core/master-structure/types";
 import type { ConnectRobotCapability } from "@/lib/aipify-connect/types";
 import type { ActionLevel } from "@/lib/trust-action/levels";
 
-export const MASTER_REGISTRY_CONTRACT_VERSION = "1.0.0" as const;
+/**
+ * Contract version 1.1.0 — additive MasterEngineId expansion + CAPABILITY kind.
+ * Existing 1.0.0 consumers remain compatible (exports additive only).
+ */
+export const MASTER_REGISTRY_CONTRACT_VERSION = "1.1.0" as const;
 
-export const MASTER_ENGINE_KINDS = ["ENGINE", "MODULE", "FUTURE"] as const;
+/** Compatible consumer pins — 1.0.0 readers may continue; prefer current version. */
+export const MASTER_REGISTRY_COMPATIBLE_CONTRACT_VERSIONS = [
+  "1.0.0",
+  "1.1.0",
+] as const;
+
+export function isCompatibleMasterRegistryContractVersion(
+  version: string,
+): boolean {
+  return (MASTER_REGISTRY_COMPATIBLE_CONTRACT_VERSIONS as readonly string[]).includes(
+    version,
+  );
+}
+
+export const MASTER_ENGINE_KINDS = [
+  "ENGINE",
+  "MODULE",
+  "CAPABILITY",
+  "FUTURE",
+] as const;
 export type MasterEngineKind = (typeof MASTER_ENGINE_KINDS)[number];
 
 /** Static catalog readiness — not LIVE proof. */
@@ -77,7 +100,14 @@ export type MasterEngineId =
   | "skills.skillos"
   | "learning.employee_knowledge"
   | "presence.command_center"
-  | "master.structure";
+  | "master.structure"
+  /** Agent 1 commercial four IDs (#971) — sealed in V2. */
+  | "commercial.packages"
+  | "product.catalog"
+  | "sales_partner.commercial"
+  | "global.checkout"
+  /** Agent 5 academy gap (#974 contribution) — sealed in V2. */
+  | "academy.certifications";
 
 export type MasterCapabilityRef = ConnectRobotCapability | "none";
 
