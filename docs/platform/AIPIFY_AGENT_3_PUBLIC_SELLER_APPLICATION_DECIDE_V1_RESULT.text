@@ -1,0 +1,19 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1 — RESULT
+Date: 2026-12-18
+Feature owner: PLATFORM ADMIN
+OVERALL_COMPLETE = false until Production SQL YES applied + decide E2E
+
+PURPOSE
+Platform operators need a Core write path to approve/reject/suspend public
+Aipify seller applications (growth_partner_app_profiles). Email remains in APP
+via deliverGpSellerConfirmationEmail (shared Resend).
+
+APPLIED = false (awaiting owner YES)
+STAGING_FIRST recommended: auedugihkduoaikfusqe then Production qbcqoixhrvhnuwphefvw
+
+ARTIFACTS
+- decide SQL + rollback + verify candidates
+- Platform POST /api/platform/sellers/public-applications/decide (fail-closed until Core)
+- GET /api/platform/sellers/public-applications already LIVE (#1145)
+
+NO PROTECTED APPLY without exact owner YES token in YES PACK.
