@@ -32,6 +32,9 @@ function resolveDraftSecret(env: NodeJS.ProcessEnv = process.env): string | null
   if (dedicated.length >= 16) return dedicated;
   const form = (env.PUBLIC_FORM_VERIFICATION_SECRET ?? "").trim();
   if (form.length >= 16) return form;
+  // Existing server secret already present on Production; used only as HMAC/AES key material.
+  const service = (env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
+  if (service.length >= 16) return service;
   if (env.NODE_ENV !== "production") return "aipify-dev-seller-apply-draft-v1";
   return null;
 }
