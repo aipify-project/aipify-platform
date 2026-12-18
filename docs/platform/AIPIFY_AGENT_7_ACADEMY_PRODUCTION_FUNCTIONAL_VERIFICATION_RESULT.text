@@ -1,0 +1,129 @@
+AIPIFY — AGENT 7 — ACADEMY PRODUCTION FUNCTIONAL VERIFICATION RESULT
+18 December 2026 | Continuation of Academy V4→V6 (one engine)
+After PR #1150 merge 9d3b4c7e8 (Production Vercel READY — not re-checked)
+
+OVERALL_COMPLETE=false
+
+================================================================================
+1. COMPLETED AND FUNCTIONALLY VERIFIED (Production Core + APP contracts)
+================================================================================
+DEPLOY (prior — not re-run)
+  PR #1148 eb0bdd828 · PR #1150 9d3b4c7e8 · both Vercel projects READY
+
+PRODUCTION CORE (qbcqoixhrvhnuwphefvw) — LIVE OBJECTS
+  exam_sessions table=true
+  csp_begin_academy_exam_session=true
+  csp_end_academy_exam_session=true
+  csp_get_academy_exam_session_for_auth=true
+  csp_list_eligible_academy_courses=true
+  csp_sync_academy_studio_to_seller_catalog=true
+  csp_unpublish_seller_catalog_course=true
+  csp_record_academy_attempt=true
+  issuer_kind / studio csp_* columns=true
+  catalog: kompis_web_v1 (25q) · kompis_bedrift_v1 (20q) · sales_partner_v1 (20q) published platform
+  leftover unpublished company probe prod_v6_company_course_probe stays unpublished/hidden
+  certs=0 preserved across gates
+
+PRODUCTION JWT FUNCTIONAL GATES (partner temporarily active → restored suspended)
+  unauth_list_rejected=true
+  list_includes_platform_three=true
+  company_probe_hidden=true
+  begin_ok=true · end_ok=true
+  get_null_active=true (authenticated self-read without p_auth_user_id)
+  get_explicit_forbidden=true (non-service may not pass foreign/self explicit uuid)
+  platform_sync_ok=true · platform_listed_after_sync=true
+  unpublish_ok=true · platform_hidden_after_unpublish=true
+  studio_create_via_record_action=true for Production super_admin
+    (publisher-roles helper still ABSENT — Platform Support / APP company write still blocked)
+  certs_preserved=true (0→0)
+  smoke cleaned · partner_restored_status=suspended
+  published_platform_three=3
+
+APP / CONTRACTS (local focused suite)
+  32/32 PASS — studio sync soft-wire, publisher-roles candidate, eligible catalog,
+  certificate issuer/recipient, interactive learning, exam Kompis Core preference,
+  companion enqueue 423, public verify contract, signature badges
+
+LIVE HTTP (Production app.aipify.ai)
+  /app/academy · /app/academy/studio · /platform/academy · /partners/academy → 307 login
+  GET academy-studio/overview · academy/courses · exam-lock → 401
+  /partners/academy/verify/not-a-real-cert → 200 "Certificate not found" (honest)
+
+OWNER ISSUE REPRODUCTION (V4 recipient name / QR / issuer)
+  Fixture "Svein CSP E2E" filter still in certificate-recipient-name (unit PASS)
+  Company issuer refuses Aipify branding (unit PASS)
+  Public verify accepts all product keys path (contract PASS)
+  Live authenticated PDF/name/signature journey NOT_RUN (credentials)
+
+================================================================================
+2. REMAINING DEFECTS / GAPS
+================================================================================
+D1. Production publisher-roles SQL not applied
+    _ast284_require_studio_write / company publisher helpers ABSENT
+    Platform Support and APP company Studio write/publish blocked in Core
+    (super_admin create works; pack still required for expanded roles)
+
+D2. Production list_seller_authorized_companies ABSENT (Agent 1 ownership)
+    Company-issuer eligibility + authorized-seller list E2E blocked
+    Fail-closed hide verified; authorized show NOT verified on Production
+
+D3. Authenticated Production browser journey NOT_RUN
+    Partner login requires OTP; no seller/partner credentials in Agent 7 environment
+    Blocks: learn · practice · exam · cert · PDF · verify-share · signature UI E2E
+
+D4. Production has only one CSP partner and it is suspended
+    Gates temporarily activated then restored; no standing active seller for live UI
+
+D5. Leftover unpublished probe row prod_v6_company_course_probe remains
+    Not listed (fail-closed). Optional cleanup only — not a functional regression.
+
+No new ordinary APP code defect found that requires a deploy in this pass.
+
+================================================================================
+3. EXACT BLOCKERS
+================================================================================
+B1. Owner must quote:
+      YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+    Pack: docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_YES_REQUEST.text
+    SHA256 forward: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+
+B2. Agent 1 / owner:
+      YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+    (Agent 7 will not create a competing RPC)
+
+B3. Authenticated Production seller session credentials
+    (or owner-run visual QA) for full customer journey
+
+================================================================================
+4. PRODUCTION TEST EVIDENCE
+================================================================================
+Core probe + gates: Management API exec on qbcqoixhrvhnuwphefvw
+  (academy_prod_functional_gates + academy_prod_get_self)
+HTTP: curl against app.aipify.ai (307/401/200 verify)
+Unit: npx tsx --test … 32 pass / 0 fail
+Browser: Production partner login form reached; OTP required — VISUAL_QA_BLOCKED
+
+Acceptance map (original V6 continuation):
+  [x] Production exam-session + eligible-catalog RPCs verified
+  [x] APP Core lock wire contracts green (prior merges LIVE)
+  [x] Production deploy READY (prior; not re-checked)
+  [~] Platform/APP Studio publishing: soft-wire + sync LIVE; publisher-roles Production blocked
+  [~] Agent 1 coordination documented; Production authz RPC still absent
+  [~] Company course publish/eligibility/issuer/cert: Core fail-closed hide PASS;
+      authorized show + live cert branding BLOCKED
+  [x] Kompis exam Core begin/get(null)/end + service-only explicit get contract PASS
+      Cross-browser authenticated companion 423 UI BLOCKED (no session)
+  [ ] Authenticated learn/practice/exam/cert/PDF/verify/signature E2E
+  [x] Designs/requirements preserved; no parallel Academy engine
+
+================================================================================
+5. REQUIRED OWNER ACTION
+================================================================================
+1. Quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+2. Agent 1 Production YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+3. Provide Production partner/seller authenticated session (or run owner visual QA)
+
+OVERALL_COMPLETE stays false until authenticated Production customer journey
+is functionally verified end-to-end.
+
+END OF RESULT.
