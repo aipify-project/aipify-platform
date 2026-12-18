@@ -998,6 +998,8 @@
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner тимчасово недоступний",
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
+      "temporarilyUnavailableHint": "Якщо ви щойно змінили організацію або відкрили тестову компанію без ліцензії Sales Partner, використайте Змінити організацію та знову відкрийте ліцензовану компанію. Потім спробуйте ще раз.",
+      "temporarilyUnavailableRetry": "Спробувати знову",
       "activationPendingTitle": "Доступ Sales Partner активується",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
     },

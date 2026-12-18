@@ -18,6 +18,15 @@ assert.ok(
 );
 assert.match(src, /authorizedSources/);
 assert.match(src, /partners_portal_temporarily_unavailable/);
+assert.match(
+  src,
+  /Definitive commercial unlicensed \(resolved Core read\) must not be masked/,
+);
+assert.ok(
+  src.indexOf('commercialLane.entitlementState === "UNLICENSED"') <
+    src.indexOf("partners_portal_temporarily_unavailable"),
+  "definitive UNLICENSED must be checked before CSP unavailable masking",
+);
 assert.match(src, /commercial_license_not_operational/);
 assert.match(src, /activeSellerCount/);
 assert.match(src, /readTenantCommercialMembershipSummary/);

@@ -232,7 +232,8 @@ const resolveCommercialPanelAccessCached = cache(
       const user = await getAuthenticatedUserFromSession(supabase);
       if (!user) return { kind: "unauthorized" };
 
-      // Both lanes start together. For prefer=auto, CSP/growth may decide without
+      // Commercial lane first — start commercial SoR immediately.
+      // Both lanes then race; for prefer=auto, CSP/growth may decide without
       // waiting for a hanging commercial SoR (owner QA: timeout → false unavailable).
       const commercialLanePromise = resolveCommercialLane(supabase);
       const portalPromise = resolvePartnersPortalServerAccess().catch(
@@ -405,7 +406,38 @@ const resolveCommercialPanelAccessCached = cache(
       if (authorizedSources.length === 0) {
         if (cspUnauthorized && !commercialLane.organizationId) return { kind: "unauthorized" };
 
-        // CSP gate transport failure must not present as "license / application missing".
+        // Definitive commercial unlicensed (resolved Core read) must not be masked by a
+        // CSP portal transport failure — wrong-company / unlicensed fixtures must show
+        // license-required, not "temporarily unavailable".
+        if (commercialLane.entitlementState === "UNLICENSED") {
+          return {
+            kind: "denied",
+            reason:
+              commercialLane.reason === "commercial_license_missing" ||
+              commercialLane.reason === "tenant_required" ||
+              commercialLane.reason === "not_licensed"
+                ? "csp_partner_or_commercial_license_required"
+                : (commercialLane.reason ?? "csp_partner_or_commercial_license_required"),
+            entitlementState: "UNLICENSED",
+          };
+        }
+
+        if (
+          commercialLane.entitlementState === "EXPIRED" ||
+          commercialLane.entitlementState === "ACTIVATION_PENDING"
+        ) {
+          return {
+            kind: "denied",
+            reason:
+              commercialLane.entitlementState === "EXPIRED"
+                ? "commercial_license_expired"
+                : "commercial_license_not_operational",
+            entitlementState: commercialLane.entitlementState,
+          };
+        }
+
+        // CSP gate transport failure must not present as "license / application missing"
+        // when commercial SoR did not resolve a definitive unlicensed state.
         if (cspUnavailable) {
           return {
             kind: "unavailable",
@@ -421,20 +453,6 @@ const resolveCommercialPanelAccessCached = cache(
           return {
             kind: "unavailable",
             reason: commercialLane.reason ?? "temporarily_unavailable",
-            entitlementState: commercialLane.entitlementState,
-          };
-        }
-
-        if (
-          commercialLane.entitlementState === "EXPIRED" ||
-          commercialLane.entitlementState === "ACTIVATION_PENDING"
-        ) {
-          return {
-            kind: "denied",
-            reason:
-              commercialLane.entitlementState === "EXPIRED"
-                ? "commercial_license_expired"
-                : "commercial_license_not_operational",
             entitlementState: commercialLane.entitlementState,
           };
         }
