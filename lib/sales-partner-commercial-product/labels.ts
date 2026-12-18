@@ -441,6 +441,14 @@ export type SalesPartnerCommercialLabels = {
   sellerCommissionTermsGenerateCompleteBusy: string;
   sellerCommissionTermsGenerateApplied: string;
   sellerCommissionTermsGenerateNeedsFacts: string;
+  sellerCommissionTermsClarifyCompany: string;
+  sellerCommissionTermsClarifyMonthly: string;
+  sellerCommissionTermsClarifyAnnual: string;
+  sellerCommissionTermsClarifyVariantRates: string;
+  sellerCommissionTermsClarifyUnpublishedRates: string;
+  sellerCommissionTermsClarifyUnconfiguredRates: string;
+  sellerCommissionTermsClarifyRetrieveFailed: string;
+  sellerCommissionTermsClarifyGeneric: string;
   sellerCommissionTermsGenerateReplaceConfirm: string;
   sellerCommissionTermsGenerateFailed: string;
   sellerCommissionTermsLegalReviewNote: string;
@@ -1604,6 +1612,30 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     ),
     sellerCommissionTermsGenerateNeedsFacts: t(
       `${NS}.sellerCommissionTerms.generateNeedsFacts`,
+    ),
+    sellerCommissionTermsClarifyCompany: t(
+      `${NS}.sellerCommissionTerms.clarifyCompany`,
+    ),
+    sellerCommissionTermsClarifyMonthly: t(
+      `${NS}.sellerCommissionTerms.clarifyMonthly`,
+    ),
+    sellerCommissionTermsClarifyAnnual: t(
+      `${NS}.sellerCommissionTerms.clarifyAnnual`,
+    ),
+    sellerCommissionTermsClarifyVariantRates: t(
+      `${NS}.sellerCommissionTerms.clarifyVariantRates`,
+    ),
+    sellerCommissionTermsClarifyUnpublishedRates: t(
+      `${NS}.sellerCommissionTerms.clarifyUnpublishedRates`,
+    ),
+    sellerCommissionTermsClarifyUnconfiguredRates: t(
+      `${NS}.sellerCommissionTerms.clarifyUnconfiguredRates`,
+    ),
+    sellerCommissionTermsClarifyRetrieveFailed: t(
+      `${NS}.sellerCommissionTerms.clarifyRetrieveFailed`,
+    ),
+    sellerCommissionTermsClarifyGeneric: t(
+      `${NS}.sellerCommissionTerms.clarifyGeneric`,
     ),
     sellerCommissionTermsGenerateReplaceConfirm: t(
       `${NS}.sellerCommissionTerms.generateReplaceConfirm`,

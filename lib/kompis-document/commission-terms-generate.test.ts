@@ -53,7 +53,10 @@ test("generation fails closed when required commercial facts are missing", () =>
 });
 
 test("generation produces seven professional sections from configured facts only", () => {
-  const result = generateCommissionTermsDocument(baseFacts());
+  const result = generateCommissionTermsDocument({
+    ...baseFacts(),
+    sourceLocale: "en",
+  });
   assert.equal(result.ok, true);
   if (!result.ok) return;
   assert.match(result.title, /NETTSTED_NAVN/);
@@ -68,6 +71,17 @@ test("generation produces seven professional sections from configured facts only
   assert.equal(result.legalReviewRecommended, true);
   assert.equal(result.financialSeparation.termsDocumentIsCalculationEngine, false);
   assert.match(result.bodyHtml, /product commission settings/);
+  assert.doesNotMatch(result.bodyHtml, /\b99[,.]?00\b/);
+});
+
+test("Norwegian generation uses localized headings and never invents rates", () => {
+  const result = generateCommissionTermsDocument(baseFacts());
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.match(result.title, /selger- og provisjonsvilkår/);
+  assert.match(result.bodyHtml, /Selgerforhold/);
+  assert.match(result.bodyHtml, /Provisjon og kvalifisering/);
+  assert.doesNotMatch(result.bodyHtml, /Seller relationship/);
   assert.doesNotMatch(result.bodyHtml, /\b99[,.]?00\b/);
 });
 
@@ -127,11 +141,90 @@ test("projectCommissionTermsFactsFromCore uses configured rates only (placeholde
   const doc = generateCommissionTermsDocument(facts);
   assert.equal(doc.ok, true);
   if (!doc.ok) return;
-  assert.match(doc.bodyHtml, /second successful ordinary monthly/);
-  assert.match(doc.bodyHtml, /first successful annual/);
+  assert.match(doc.bodyHtml, /andre vellykkede ordinære månedlige/);
+  assert.match(doc.bodyHtml, /første vellykkede årlige/);
   assert.match(doc.bodyHtml, /250\.00 NOK/);
   assert.match(doc.bodyHtml, /NETTSTED_NAVN/);
   assert.doesNotMatch(doc.bodyHtml, /UnoNight|Unonight/i);
+});
+
+test("missing published product rates fail closed with a specific rate-gap key", () => {
+  const facts = projectCommissionTermsFactsFromCore({
+    sourceLocale: "no",
+    companyDisplayName: "NETTSTED_NAVN",
+    merchantRows: [],
+  });
+  const doc = generateCommissionTermsDocument(facts);
+  assert.equal(doc.ok, false);
+  if (doc.ok) return;
+  assert.ok(doc.clarifications.some((c) => c.key === "variant_rates"));
+  assert.equal(facts.variantRateSummaries.length, 0);
+});
+
+test("unpublished configured rates are not used for generation", () => {
+  const facts = projectCommissionTermsFactsFromCore({
+    sourceLocale: "en",
+    companyDisplayName: "NETTSTED_NAVN",
+    merchantRows: [
+      {
+        productName: "Membership Growth",
+        currency: "NOK",
+        mode: "fixed",
+        fixedAmountMajor: 250,
+        percentRate: null,
+        earningTrigger: "second_distinct_paid_period",
+        publicationStatus: "draft",
+        isSubscriptionProduct: true,
+      },
+    ],
+  });
+  const doc = generateCommissionTermsDocument(facts);
+  assert.equal(doc.ok, false);
+  if (doc.ok) return;
+  assert.ok(doc.clarifications.some((c) => c.key === "variant_rates_unpublished"));
+  assert.equal(facts.variantRateSummaries.length, 0);
+});
+
+test("published variant rates are projected without inventing amounts", () => {
+  const facts = projectCommissionTermsFactsFromCore({
+    sourceLocale: "en",
+    companyDisplayName: "NETTSTED_NAVN",
+    merchantRows: [
+      {
+        productName: "Membership Growth",
+        currency: "NOK",
+        mode: "percent",
+        fixedAmountMajor: null,
+        percentRate: 10,
+        earningTrigger: "first_confirmed_payment",
+        publicationStatus: "published",
+        isSubscriptionProduct: true,
+        variants: {
+          options: [],
+          variants: [
+            {
+              variantKey: "monthly",
+              selection: {},
+              label: "Monthly",
+              sku: null,
+              referencePriceMajor: null,
+              currency: "NOK",
+              commissionMode: "fixed",
+              fixedAmountMajor: 80,
+              percentRate: null,
+              available: true,
+              salesPageUrl: null,
+              externalVariantId: null,
+            },
+          ],
+        },
+      },
+    ],
+  });
+  assert.equal(facts.variantRateSummaries.length, 1);
+  assert.match(facts.variantRateSummaries[0] ?? "", /Membership Growth \/ Monthly/);
+  assert.match(facts.variantRateSummaries[0] ?? "", /80\.00 NOK/);
+  assert.doesNotMatch(facts.variantRateSummaries.join(" "), /10%/);
 });
 
 test("searchable business languages and selection normalization include non-GLC tags", () => {

@@ -43,6 +43,36 @@ type TranslationGate = {
 
 type Props = { labels: SalesPartnerCommercialLabels; locale?: string };
 
+const PRODUCTS_CLARIFICATION_KEYS = new Set([
+  "variant_rates",
+  "variant_rates_unpublished",
+  "variant_rates_unconfigured",
+]);
+
+function localizeCommissionClarification(
+  key: string,
+  labels: SalesPartnerCommercialLabels,
+): string {
+  switch (key) {
+    case "company_display_name":
+      return labels.sellerCommissionTermsClarifyCompany;
+    case "monthly_qualification":
+      return labels.sellerCommissionTermsClarifyMonthly;
+    case "annual_qualification":
+      return labels.sellerCommissionTermsClarifyAnnual;
+    case "variant_rates":
+      return labels.sellerCommissionTermsClarifyVariantRates;
+    case "variant_rates_unpublished":
+      return labels.sellerCommissionTermsClarifyUnpublishedRates;
+    case "variant_rates_unconfigured":
+      return labels.sellerCommissionTermsClarifyUnconfiguredRates;
+    case "core_facts_unavailable":
+      return labels.sellerCommissionTermsClarifyRetrieveFailed;
+    default:
+      return labels.sellerCommissionTermsClarifyGeneric;
+  }
+}
+
 /**
  * Company-owned seller & commission terms administration.
  * Feature owner: CUSTOMER APP. Mounted from SettingsHub ?tab=commission.
@@ -253,7 +283,15 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
         error?: string;
       };
       if (res.status === 422 && Array.isArray(data.clarifications)) {
-        setClarifications(data.clarifications);
+        setClarifications(
+          data.clarifications.map((row) => ({
+            key: typeof row.key === "string" ? row.key : "generic",
+            question: localizeCommissionClarification(
+              typeof row.key === "string" ? row.key : "generic",
+              labels,
+            ),
+          })),
+        );
         setNotice(labels.sellerCommissionTermsGenerateNeedsFacts);
         return;
       }
@@ -776,7 +814,20 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
         {clarifications.length > 0 ? (
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[color:var(--aipify-text-secondary)]">
             {clarifications.map((row) => (
-              <li key={row.key}>{row.question}</li>
+              <li key={row.key}>
+                {row.question}
+                {PRODUCTS_CLARIFICATION_KEYS.has(row.key) ? (
+                  <>
+                    {" "}
+                    <Link
+                      href="/app/sales-partner/sales?tab=products"
+                      className="font-medium text-[#6366F1] underline-offset-2 hover:underline"
+                    >
+                      {labels.sellerCommissionTermsProductsLink}
+                    </Link>
+                  </>
+                ) : null}
+              </li>
             ))}
           </ul>
         ) : null}

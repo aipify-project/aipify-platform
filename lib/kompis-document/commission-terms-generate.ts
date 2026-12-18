@@ -5,6 +5,10 @@
  */
 
 import { assertTermsAreNotCommissionEngine } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+import {
+  fillCommissionTermsCopy,
+  getCommissionTermsCopy,
+} from "./commission-terms-copy";
 
 export type CommissionTermsFactSource =
   | "organization_identity"
@@ -21,6 +25,13 @@ export type CommissionTermsFact = {
   requiredForGeneration: boolean;
 };
 
+export type CommissionTermsRateGap =
+  | "missing_products"
+  | "unpublished_rates"
+  | "unconfigured_rates"
+  | "retrieve_failed"
+  | null;
+
 export type CommissionTermsGenerationFacts = {
   sourceLocale: string;
   companyDisplayName: string | null;
@@ -32,6 +43,7 @@ export type CommissionTermsGenerationFacts = {
   refundPolicySummary: string | null;
   freeTrialQualifies: boolean | null;
   oneTimeCommissionOnly: boolean | null;
+  rateGap?: CommissionTermsRateGap;
 };
 
 export type CommissionTermsClarification = {
@@ -70,6 +82,13 @@ function section(heading: string, paragraphs: string[]): string {
     .map((p) => `<p>${escapeHtml(p)}</p>`)
     .join("");
   return `<h2>${escapeHtml(heading)}</h2>${body}`;
+}
+
+function variantRatesClarificationKey(gap: CommissionTermsRateGap | undefined): string {
+  if (gap === "unpublished_rates") return "variant_rates_unpublished";
+  if (gap === "unconfigured_rates") return "variant_rates_unconfigured";
+  if (gap === "retrieve_failed") return "core_facts_unavailable";
+  return "variant_rates";
 }
 
 export function collectCommissionTermsFacts(
@@ -149,63 +168,52 @@ export function generateCommissionTermsDocument(
       reason: "missing_required_facts",
       usedFacts,
       clarifications: missing.map((f) => ({
-        key: f.key,
-        question: `Confirm ${f.label} in Sales Partner commercial settings before generating terms.`,
+        key: f.key === "variant_rates" ? variantRatesClarificationKey(input.rateGap) : f.key,
+        question: f.key,
       })),
     };
   }
 
+  const copy = getCommissionTermsCopy(input.sourceLocale);
   const company = input.companyDisplayName!.trim();
   const paying = (input.payingEntityName || company).trim();
   const rates = input.variantRateSummaries.map((r) => r.trim()).filter(Boolean);
   const freeTrial =
     input.freeTrialQualifies === null
-      ? "Free registration or trial periods follow the configured product rules and do not create commission unless those rules explicitly qualify them."
+      ? copy.freeTrialUnknown
       : input.freeTrialQualifies
-        ? "Free registration or trial periods may qualify only where the configured product rules say so."
-        : "Free registration and trial periods do not qualify for commission.";
+        ? copy.freeTrialMayQualify
+        : copy.freeTrialDoesNotQualify;
   const renewal =
     input.oneTimeCommissionOnly === true
-      ? "Ordinary renewal commission is not paid where the configured product rules specify a one-time commission only."
+      ? copy.renewalOneTime
       : input.oneTimeCommissionOnly === false
-        ? "Renewal commission follows the configured product rules for each billing interval."
-        : "Renewal commission follows the configured product rules; this document does not invent renewal amounts.";
+        ? copy.renewalFollowsRules
+        : copy.renewalUnknown;
 
-  const title = `${company} — seller and commission terms`;
+  const title = fillCommissionTermsCopy(copy.title, { company });
   const bodyHtml = [
-    section("Seller relationship", [
-      `${company} engages independent sellers through the Aipify Sales Partner program to introduce eligible customers to configured products.`,
-      "Sellers act under these terms and the permissions granted in the seller workspace. These terms do not transfer employment status.",
+    section(copy.sellerRelationship, [
+      fillCommissionTermsCopy(copy.sellerRelationshipBody, { company }),
+      copy.sellerRelationshipIndependence,
     ]),
-    section("Commission and qualification", [
-      `Monthly plans: ${input.monthlyQualificationRule}`,
-      `Annual plans: ${input.annualQualificationRule}`,
-      `Configured rates (from product commission settings only): ${rates.join(" · ")}`,
+    section(copy.commission, [
+      fillCommissionTermsCopy(copy.monthlyLead, { rule: input.monthlyQualificationRule ?? "" }),
+      fillCommissionTermsCopy(copy.annualLead, { rule: input.annualQualificationRule ?? "" }),
+      fillCommissionTermsCopy(copy.ratesLead, { rates: rates.join(" · ") }),
       freeTrial,
       renewal,
     ]),
-    section("Settlement and payouts", [
-      input.payoutPolicySummary
-        ? input.payoutPolicySummary
-        : "Payout timing and methods follow the company's settlement configuration in Aipify Core. Missing payout settings must be completed before sellers are paid.",
-      `Commission is paid by ${paying} according to verified settlement configuration.`,
+    section(copy.settlement, [
+      input.payoutPolicySummary ? input.payoutPolicySummary : copy.payoutMissing,
+      fillCommissionTermsCopy(copy.paidBy, { paying }),
     ]),
-    section("Refunds and cancellations", [
-      input.refundPolicySummary
-        ? input.refundPolicySummary
-        : "If a qualifying order is refunded or cancelled according to product and settlement rules, related commission may be adjusted or withheld as configured. Exact refund windows come from commercial settings — not from this prose alone.",
+    section(copy.refunds, [
+      input.refundPolicySummary ? input.refundPolicySummary : copy.refundMissing,
     ]),
-    section("Marketing rules", [
-      "Sellers must use truthful claims, respect brand and advertising rules, and must not present Aipify-generated drafts as certified legal advice.",
-      "Marketing materials remain subject to company approval where the program requires it.",
-    ]),
-    section("Termination", [
-      "Either party may end the seller relationship according to program rules. Outstanding qualified commission follows settlement configuration at the time of termination.",
-    ]),
-    section("Company-specific terms", [
-      "These terms are company-owned. Rates, qualification triggers, and payouts remain controlled by product and settlement configuration in Aipify — this document is not a calculation engine.",
-      "Have a qualified person review before publish. Generated drafts are never auto-published.",
-    ]),
+    section(copy.marketing, [copy.marketingApproval, copy.marketingMaterials]),
+    section(copy.termination, [copy.terminationBody]),
+    section(copy.other, [copy.otherBody, copy.otherReview]),
   ].join("");
 
   return {
