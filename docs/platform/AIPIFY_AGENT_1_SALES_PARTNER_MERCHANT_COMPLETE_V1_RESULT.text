@@ -5,7 +5,7 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Tip: 6b07b156d0978192fb4090bcb2bbe95fd408f6af
+- Tip: f66ee69625e5134c6f82c3d0ec03959294a0901d
 - Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
 - Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
   sha 233f421b4 · Ready
@@ -67,6 +67,8 @@ PASS Product publication + variants on Staging fixture tenant
 PASS Seller visibility inputs present (published products + active personal links)
 PASS Seller visibility join via authz RPC
      authorized_company_count=2 · published_for_authz_tenants=2 · links_for_seller=3
+PASS Merchant marketing materials Core RPCs present on Staging
+     list/publish/upsert/attach + list_published_…_for_seller
 
 PARTIAL / DEPENDENCY
 - New-user accept (signup path): accept RPC proven; full signup UI session not re-run in this pass.
@@ -90,6 +92,7 @@ Tokens (owner paste when ready — Staging gates above are prerequisite):
   (later) YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 Same invite/variants SQL SHA256 as Staging.
 Authz SQL SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
+Pack GIT_COMMIT_SHA (SQL+pack): 348b4c95a46e20f39ee1b215e6ca2f431077d603
 Forward = Management API exec on qbcqoixhrvhnuwphefvw.
 Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
 Production Core still ABSENT for invite table / variants / list_authz until YES.
@@ -104,7 +107,7 @@ CURRENCY_VALIDATED=false — authenticated currency E2E still open
 ATTRIBUTION_VERIFIED=false
 COMMISSION_RECONCILED=false
 REPORTS_VERIFIED=false — CSV contract green; authenticated export open
-MARKETING_SELLER_E2E=false — materials code LIVE; session proof open
+MARKETING_SELLER_E2E=partial — Core materials RPCs LIVE on Staging; authenticated UI session open
 LEARNING_SELLER_E2E=false — Agent 7
 ANNOUNCEMENTS_VERIFIED=false — Agent 3
 SELLER_GROUPS_VERIFIED=false — Agent 3
