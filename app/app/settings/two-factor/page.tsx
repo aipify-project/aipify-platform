@@ -3,14 +3,17 @@ import { Suspense } from "react";
 import { TwoFactorSetupPanel } from "@/components/app/two-factor";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
+import { getCustomerAppDictionaryForModule, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { lookupDictionaryString } from "@/lib/i18n/lookup-dictionary-string";
 import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function TwoFactorSettingsPage() {
-  const dict = await getCustomerAppDictionaryForModule(await getLocale(), "twoFactor");
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForModule(locale, "twoFactor");
+  const authDict = await getDictionary(locale, ["auth"]);
   const t = createTranslator(dict);
+  const tAuth = createTranslator(authDict);
   const p = "customerApp.twoFactor";
   const settingsLabel =
     lookupDictionaryString(dict, "customerApp.securityHub.breadcrumbSettings") ??
@@ -105,6 +108,10 @@ export default async function TwoFactorSettingsPage() {
               notEnabled: t(`${p}.errors.notEnabled`),
               requiredByPolicy: t(`${p}.errors.requiredByPolicy`),
               configError: t(`${p}.errors.configError`),
+            },
+            verificationCode: {
+              groupLabel: tAuth("auth.verificationCode.groupLabel"),
+              digitLabel: tAuth("auth.verificationCode.digitLabel"),
             },
           }}
         />

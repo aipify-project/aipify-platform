@@ -25,6 +25,7 @@ test("academy studio actions soft-call seller catalog sync on publish", () => {
   assert.match(src, /publish_course/);
   assert.match(src, /seller_catalog/);
   assert.match(src, /issuer_kind/);
+  assert.match(src, /surface === "app"/);
 });
 
 test("academy studio panel surfaces seller catalog sync notice", () => {
@@ -33,4 +34,23 @@ test("academy studio panel surfaces seller catalog sync notice", () => {
   assert.match(src, /sellerCatalog\.synced/);
   assert.match(src, /sellerCatalog\.syncPending/);
   assert.match(src, /audience:\s*"aipify_sellers"/);
+  assert.match(src, /audience:\s*"company_sellers"/);
+  assert.match(src, /canPublish/);
+  assert.match(src, /isCompanyPublisher/);
+});
+
+test("APP company Academy Studio page uses surface app", () => {
+  const page = read("app/app/academy/studio/page.tsx");
+  assert.match(page, /surface="app"/);
+  assert.match(page, /customerApp\.academyStudio/);
+  assert.match(page, /AppLayoutClasses/);
+});
+
+test("publisher roles SQL candidate expands write gate beyond super_admin", () => {
+  const sql = read("supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql");
+  assert.match(sql, /_ast284_require_studio_write/);
+  assert.match(sql, /p_surface = 'app'/);
+  assert.match(sql, /export_fiverr_package/);
+  assert.match(sql, /_ast284_require_super_admin/);
+  assert.match(sql, /csp_issuer_organization_id/);
 });

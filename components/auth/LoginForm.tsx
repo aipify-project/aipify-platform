@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { VerificationCodeInput } from "@/components/auth/VerificationCodeInput";
 import { AipifyWebAppInstallAction } from "@/components/pwa/AipifyWebAppInstallAction";
 import {
   normalizeSignInEmail,
@@ -15,6 +16,7 @@ import {
   type PasswordlessRequestFailure,
   type PasswordlessVerifyFailure,
 } from "@/lib/auth/passwordless/client";
+import { isCompleteVerificationCode } from "@/lib/auth/verification-code-input";
 import { twoFactorRedirectPath, type TwoFactorStatus } from "@/lib/auth/two-factor";
 import { isFetchNetworkError } from "@/lib/pwa/manifest-audit";
 import type { PwaInstallLabels } from "@/lib/pwa/types";
@@ -232,6 +234,11 @@ type LoginFormProps = {
       cooldown: string;
       resendIn: string;
     };
+    verificationCode: {
+      groupLabel: string;
+      digitLabel: string;
+      incomplete: string;
+    };
   };
   pwaLabels: PwaInstallLabels;
   hideRegisterLink?: boolean;
@@ -354,8 +361,12 @@ export default function LoginForm({
     setNetworkError(false);
 
     const digits = code.replace(/\D/g, "");
-    if (digits.length !== PASSWORDLESS_OTP_LENGTH) {
-      setError(labels.passwordless.codeRequired);
+    if (!isCompleteVerificationCode(digits)) {
+      setError(
+        digits.length === 0
+          ? labels.passwordless.codeRequired
+          : labels.verificationCode.incomplete,
+      );
       return;
     }
 
@@ -550,25 +561,32 @@ export default function LoginForm({
             </p>
           </div>
           <div>
-            <label htmlFor="otp" className="block text-sm font-medium text-gray-700">
+            <p id="otp-label" className="block text-sm font-medium text-gray-700">
               {labels.passwordless.enterCode}
-            </label>
-            <input
-              id="otp"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]*"
-              maxLength={PASSWORDLESS_OTP_LENGTH}
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, PASSWORDLESS_OTP_LENGTH))}
-              className={`${inputClass} tracking-[0.35em]`}
-              required
-              aria-describedby="otp-hint"
-            />
+            </p>
+            <div className="mt-3">
+              <VerificationCodeInput
+                id="otp"
+                value={code}
+                onChange={setCode}
+                autoFocus
+                disabled={loading}
+                hasError={Boolean(error) && !networkError}
+                describedBy="otp-label otp-hint"
+                labels={{
+                  groupLabel: labels.verificationCode.groupLabel,
+                  digitLabel: labels.verificationCode.digitLabel,
+                }}
+              />
+            </div>
             <p id="otp-hint" className="sr-only">
               {labels.passwordless.enterCode}
             </p>
+            {error && !networkError && code.length > 0 && code.length < PASSWORDLESS_OTP_LENGTH ? (
+              <p className="mt-2 text-sm text-red-600" role="status">
+                {labels.verificationCode.incomplete}
+              </p>
+            ) : null}
           </div>
           <button type="submit" disabled={loading} className={buttonClass}>
             {loading

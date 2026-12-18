@@ -12,6 +12,11 @@ import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
 import { readTenantCommercialMembershipSummary } from "@/lib/sales-partner-commercial-product/tenant-membership-summary";
 import { assertSalesPartnerEmailTransportClosed } from "@/lib/sales-partner-commercial-product/email-outbox-contract";
+import {
+  isSalesPartnerInviteStagingTransportArmed,
+  sendSalesPartnerSellerInviteStagingEmail,
+} from "@/lib/sales-partner-commercial-product/seller-invite-staging-transport";
+import { defaultSalesPartnerWhiteLabel } from "@/lib/sales-partner-commercial-product/white-label";
 
 function isMissingRpc(message: string | undefined): boolean {
   const m = (message ?? "").toLowerCase();
@@ -29,7 +34,11 @@ function isMissingRpc(message: string | undefined): boolean {
  */
 export async function POST(request: Request) {
   try {
-    assertSalesPartnerEmailTransportClosed();
+    // Mass / Agent-3 shared provider arm stays closed. Staging invite send uses a
+    // separate env-gated path after YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING.
+    if (!isSalesPartnerInviteStagingTransportArmed()) {
+      assertSalesPartnerEmailTransportClosed();
+    }
 
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
@@ -106,11 +115,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // Raw token is minted here and hashed for Core. Transport YES will enqueue email
-    // with a freshly minted token via resend; closed transport never returns or logs it.
+    // Raw token is minted here and hashed for Core. Staging transport YES may email
+    // the accept URL once; closed transport never returns or logs the raw token.
     const rawToken = randomBytes(32).toString("base64url");
     const tokenHash = createHash("sha256").update(rawToken).digest("hex");
-    void rawToken;
 
     const { data, error } = await supabase.rpc("create_sales_partner_seller_invitation", {
       p_email: email,
@@ -195,12 +203,87 @@ export async function POST(request: Request) {
       );
     }
 
+    const invitationId = payload.invitation_id ?? null;
+
+    if (isSalesPartnerInviteStagingTransportArmed() && invitationId) {
+      const { data: brandingRpc } = await supabase.rpc("get_sales_partner_program_branding", {
+        p_program_key: "tenant_commercial",
+      });
+      const brandingRow =
+        brandingRpc && typeof brandingRpc === "object"
+          ? ((brandingRpc as { branding?: Record<string, unknown> }).branding ??
+            (brandingRpc as Record<string, unknown>))
+          : null;
+      const branding = defaultSalesPartnerWhiteLabel(
+        String(
+          (brandingRow?.company_name as string | undefined) ||
+            (brandingRow?.companyName as string | undefined) ||
+            "",
+        ),
+        String(
+          (brandingRow?.program_name as string | undefined) ||
+            (brandingRow?.programName as string | undefined) ||
+            "Sales Partner",
+        ),
+      );
+      if (typeof brandingRow?.reply_to_email === "string") {
+        branding.replyToEmail = brandingRow.reply_to_email;
+      }
+      if (typeof brandingRow?.sender_display_name === "string") {
+        branding.senderDisplayName = brandingRow.sender_display_name;
+      }
+      if (typeof brandingRow?.default_locale === "string") {
+        branding.defaultLocale = brandingRow.default_locale;
+      }
+
+      const origin = new URL(request.url).origin;
+      const send = await sendSalesPartnerSellerInviteStagingEmail({
+        to: email,
+        locale: branding.defaultLocale || "en",
+        branding,
+        rawToken,
+        invitationId,
+        appOrigin: origin,
+        personalMessage: personalMessage || undefined,
+      });
+
+      if (send.ok) {
+        return NextResponse.json({
+          ok: true,
+          persisted: true,
+          delivered: true,
+          invitation_id: invitationId,
+          expires_at: payload.expires_at ?? null,
+          duplicate: Boolean(payload.duplicate),
+          notice: "invitation_recorded_and_sent_staging",
+          provider_id: send.providerId,
+          program_id: programId,
+          active_seller_count: active,
+          max_active_sellers: max,
+        });
+      }
+
+      return NextResponse.json({
+        ok: true,
+        persisted: true,
+        delivered: false,
+        invitation_id: invitationId,
+        expires_at: payload.expires_at ?? null,
+        duplicate: Boolean(payload.duplicate),
+        notice: "invitation_recorded_transport_send_failed",
+        transport_reason: send.reason,
+        program_id: programId,
+        active_seller_count: active,
+        max_active_sellers: max,
+      });
+    }
+
     // Transport intentionally closed — record only; never return raw token after persist.
     return NextResponse.json({
       ok: true,
       persisted: true,
       delivered: false,
-      invitation_id: payload.invitation_id ?? null,
+      invitation_id: invitationId,
       expires_at: payload.expires_at ?? null,
       duplicate: Boolean(payload.duplicate),
       notice: "invitation_recorded_transport_closed",
