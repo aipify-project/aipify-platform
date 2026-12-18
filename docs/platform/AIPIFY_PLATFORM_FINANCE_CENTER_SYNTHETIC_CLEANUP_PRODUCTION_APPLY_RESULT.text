@@ -1,0 +1,50 @@
+# AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_CLEANUP_PRODUCTION_APPLY_RESULT
+Date: 2026-12-05
+Status: PRODUCTION_APPLY_PASS
+Target: qbcqoixhrvhnuwphefvw (Production ONLY)
+COMPLETE=true (synthetic settlement/alert archival)
+
+## Owner token
+YES_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_PRODUCTION_APPLY_V1_20261205
+STAGING_DRY_RUN_SKIP=OWNER_ACCEPTED
+
+## Sealed artifacts applied
+Artifact commit: 82f426d37d6bc5f32c65978301aab1c7540988b5
+Forward SHA256 verified + applied:
+  93f6700ce0cc240f7630ed47057dde40023f5230049702f99dc5002ec2e4d911
+Rollback SHA256 verified (NOT applied):
+  a9cf868dcda35e39f9d92b75a0aec559f09528ae0d093039b654fd1554f9093f
+
+## Postflight counts
+| Signal | Before | After |
+|---|---|---|
+| Synthetic settlements (operative) | 6 | 0 |
+| Synthetic alerts (operative) | 4 | 0 |
+| Archive settlements (batch) | 0 | 6 |
+| Archive alerts (batch) | 0 | 4 |
+| Synthetic pending NOK | 140200 | 0 |
+| payment_events total | 3 | 3 |
+| invoices total | 1 | 1 |
+| SPA activations total | 1 | 1 |
+
+Archive batch_key: finance_center_synthetic_settlement_alert_cleanup_v1_20261205
+
+## Preservation verified (unchanged)
+- Stripe NOK 499.00 payment_succeeded evt_1UhA4zJY… (id 3e9eeb1b-4423-4380-8993-690d96ee4515)
+- SPA starter activation (id 4909e782-469a-4cfb-9c3c-6799ce9370d2)
+- Invoice AIP-INV-000001 EUR 299.00 paid (id 5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf)
+
+## Gates honored
+STRIPE=NO · REFUNDS=NO · PAYOUTS=NO · EMAIL=NO · CAPACITY_MUTATION=NO
+No Staging fixtures · No automatic rollback
+
+## Capture
+docs/platform/sql-candidates/captures/finance_center_synthetic_cleanup_production_apply_result.json
+
+## Remaining Finance Center blockers (non-SQL)
+1. Authenticated visual QA — all 8 Finance tabs desktop/mobile (E2E / owner)
+2. Controlled sales register reset — separate owner YES if still required
+3. Optional: Core RPC get_payment_operations_center monthly/pending honesty now satisfied by empty operative tables; code exclusion filter remains defense-in-depth
+4. Rollback of this archive — only with separate owner YES using sealed rollback SHA256 above
+
+END.
