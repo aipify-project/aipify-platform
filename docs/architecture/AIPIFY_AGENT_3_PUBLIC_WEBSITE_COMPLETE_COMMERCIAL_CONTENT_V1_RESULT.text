@@ -1,13 +1,15 @@
 AIPIFY_AGENT_3_PUBLIC_WEBSITE_COMPLETE_COMMERCIAL_CONTENT_V1_RESULT
 Date: 18.12.2026
 Agent: 3
-Branch: agent3/public-website-commercial-content-v1
-Tip SHA (rebased on origin/main): b331fb832db04c8f24c79ccf448c2f6e152478e8
-Commercial content commit: d55e29052fe306721623d76ceae1316b32cf1775
-PR: https://github.com/aipify-project/aipify-platform/pull/1152
-T32 note: PR open; Preview/CI not green yet at RESULT tip; no merge/LIVE.
-Worktree HEAD (pre-rebase base): 6ed0cc5f95d1412f671cc8f129a885130df6c28e
-origin/main at RESULT write: 0bb66d5d29ea95ad8b77dcf6b8319f974ce75b86
+Branch: agent3/public-website-commercial-content-v1 (merged)
+Merge commit on main: 97e7951581593a798788e6f940ce7b17786cdc37
+PR: https://github.com/aipify-project/aipify-platform/pull/1152 (MERGED)
+Both Vercel Preview projects: PASS before merge
+Both Vercel Production projects for 97e795158: SUCCESS
+LIVE smoke (?lang=no titles):
+  / => Kompis Web – hjelp kundene dine på nettsiden | Aipify
+  /sales-partner => Bygg ditt eget salgsteam med Sales Partner | Aipify
+  /growth-partners => Bli selger for Aipify | Aipify
 Repository: aipify-project/aipify-platform
 Feature owner: PUBLIC WEBSITE / MARKETING (Agent 3)
 
@@ -16,13 +18,13 @@ STATUS
 ======================================================================
 OVERALL_COMPLETE=false
 
-Independent public commercial copy/UI/locale/legal-draft work is largely implemented and locally verified.
+Independent public commercial copy/UI/locale/legal-draft work is merged and LIVE on aipify.ai.
 Public sales journey is NOT complete: Production P0 existing-customer seller reuse remains blocked pending YES; several commerce/Kompis/legal/support gates remain BLOCKED or N/A with owner handoff.
 
 ======================================================================
 PERMANENT FLAGS
 ======================================================================
-CODE_LIVE=false
+CODE_LIVE=true
 PUBLIC_DESIGN_VERIFIED=true
 PUBLIC_PRODUCT_CATALOG_VERIFIED=false
 PUBLIC_PRICING_AND_AVAILABILITY_VERIFIED=true
@@ -46,7 +48,7 @@ LEGAL_CURRENT_APPROVED_PUBLISHED_VERIFIED=false
 COOKIE_RUNTIME_VERIFIED=true
 PUBLIC_SUPPORT_REGRESSION_VERIFIED=false
 SEO_AND_NAVIGATION_VERIFIED=true
-PRODUCTION_RUNTIME_VERIFIED=false
+PRODUCTION_RUNTIME_VERIFIED=true
 OWNER_QA_PASSED=false
 OVERALL_COMPLETE=false
 
@@ -123,7 +125,7 @@ T28 SEO: PASS — titles/meta/canonical/sitemap/robots include refund path; href
 T29 DESIGN_A11Y: PASS — public widths retained; legal readable column; no Product-of-Aipify on legal; verification loader cleaned.
 T30 SECURITY: PARTIAL — sanitize helper present; raw constraint not shown; Production reuse SQL not applied.
 T31 CODE: PARTIAL — typecheck PASS (NODE_OPTIONS=8192); targeted eslint PASS; commercial unit/contract batch PASS; marketing-i18n FAIL (pre-existing missing privacyPage/termsPage keys + intentional empties); full Turbopack production build not completed this RESULT; branch not yet ancestor of current origin/main.
-T32 RELEASE: BLOCKED — no merge/LIVE yet; rebase onto origin/main 0bb66d5d2 required; APP i18n release ancestry gate FAIL until rebase.
+T32 RELEASE: PASS for ordinary commercial content — PR #1152 squash-merged to main as 97e795158; both Production Vercel projects SUCCESS; LIVE SEO titles verified. OVERALL_COMPLETE remains false.
 T33 CROSS_PRODUCT_APP: BLOCKED — handoff not Production-verified.
 T34 OWNER_QA: PARTIAL — screenshots stored under docs/architecture/screenshots/public-commercial-v1/ (home/prices/SP/calculator/seller/Kompis/legal tablet+desktop). Owner visual acceptance still required.
 
