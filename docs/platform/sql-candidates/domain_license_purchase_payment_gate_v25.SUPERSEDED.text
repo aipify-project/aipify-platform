@@ -1,0 +1,7 @@
+SUPERSEDED — DO NOT APPLY — DO NOT APPROVE under any YES token
+File: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25.sql
+SHA256: 30f6a0c06698110b5269d9651c49ada98339dd34b7d40e6dcfd3f7e464dc2986
+Superseded by: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25_secure.sql
+Secure SHA256: b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1
+Source lineage: PR #706 feat/commercial-v25-sql-security-finalization
+REVOKED tokens: YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE
