@@ -1,0 +1,64 @@
+AIPIFY_AGENT_2 — DOC Staging fixture owner Auth email + OTP + dedicated SMTP V2
+RESULT
+Date: 2026-12-18
+Status: PREPARED_ONLY · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production writes: 0
+Supersedes: YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V1 (not applied)
+
+════════════════════════════════════════════════════════════════════════
+READ-ONLY PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+Target email Staging auth.users = 0
+Target email Staging identities = 0
+Target email Staging customers = 0
+Target email Production auth.users = 0 (prior read-only; not re-queried)
+Fixture owner confirmed · identity count 1 · identity email matches user
+Fixture password present
+Owner membership active
+Published products = 2
+Published terms version = 1
+Current fixture email is reserved example.com
+aipify.ai MX present
+Staging custom SMTP absent
+Staging OTP length 8 · expiry 3600 · rate 2
+Staging templates are ConfirmationURL links, not {{ .Token }}
+Staging Site URL / signup / MFA / autoconfirm captured and left for
+  post-apply comparison
+Dedicated Staging SMTP secrets absent
+Shared Vercel RESEND_API_KEY is not dedicated Staging SMTP
+V1 Production-SMTP-copy path rejected
+
+Auth-flow inventory:
+  auth users 47 · confirmed 47 · password present 47
+  identities 2 · users missing identity 45 (pre-existing)
+  email provider only · MFA factors 0
+  password sign-in is independent of SMTP/templates
+  this pack does not repair other users
+
+Mailbox inbox delivery cannot be proven until an authorized OTP send
+after dedicated Staging SMTP is configured.
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+Not applied. Waiting for:
+YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V2
+
+SHA256:
+  sql_candidate     4d289f3e82348bb02a90e75af69098830af9cefb068a64c22c835ef2b345f74b
+  sql_rollback      6525ad4977766f4001af7f27b130ba052c28c3d493c36bd602ca60c37cf16c71
+  auth_manifest     6d719adb5316c6097928b58a97fc71e4810d0e936be4869e4045aa6564ccaf12
+  auth_rollback     e429af7b0903701c64ec68da7ac9587fb60abc2b94d846ccd23d1373a8cbf256
+  magic_template    c70c07bb34c3375940fa3a4cfbf036d3186a46505677b4980f84dc676b200435
+  confirm_template  0c76bab9ae53e1f3caf1c196cbd156830c07c2a2535a3215e9ceee6531b09b95
+  magic_subject     355e1b5108b0f718f5f55dc73b5c4c5f003564cbf4f1cef470431ee44e5001b0
+  confirm_subject   d0cec4a02cf0144d552b9162af5b820dc952264724ce341f64891dd5087d9577
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false
+
+END

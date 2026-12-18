@@ -1,0 +1,217 @@
+AIPIFY_AGENT_2 — DOC Staging fixture owner Auth email + OTP + dedicated SMTP V2
+YES PACK
+Date: 2026-12-18
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production: FORBIDDEN (qbcqoixhrvhnuwphefvw)
+Supersedes: YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V1 (do not apply V1)
+
+Exact YES token:
+YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V2
+
+Owner-supplied mailbox:
+STAGING_TEST_EMAIL=demo@aipify.ai
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS REVISION IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+The Staging OTP configuration is accepted in principle. SMTP must be
+revised before execution.
+
+V1 proposed copying Production SMTP settings into Staging. That path is
+rejected. Staging must use dedicated Staging SMTP credentials only.
+
+Read-only facts (2026-12-18):
+  Target email unused on Staging auth.users / auth.identities / customers
+  Target email unused on Production auth.users / identities
+    (prior read-only check; this revision does not query Production SQL)
+  Fixture owner ID, owner membership, identity, password, products=2,
+    terms v1 intact
+  Current fixture email is a reserved example domain
+  aipify.ai MX = mx.domeneshop.no
+  Target mailbox is not a Staging organization team member
+  Staging Auth has no custom SMTP · default SMTP rate limit 2/hour
+  Staging OTP length=8 · APP login expects 6 digits
+  Staging magic-link/confirm templates send a ConfirmationURL link,
+    not {{ .Token }}
+  Staging Site URL, redirects, signup, MFA, autoconfirm remain as today
+  Production Auth already has custom SMTP, OTP length 6, expiry 600,
+    rate 30, Token templates (read-only comparison only)
+  Dedicated Staging SMTP names are ABSENT from local env, Vercel
+    Production/Preview/Development, and this repository
+  Shared Vercel RESEND_API_KEY exists for Production+Preview and is
+    NOT treated as dedicated Staging SMTP
+
+Email change alone is not sufficient for ordinary OTP login.
+OTP/template alignment alone is not sufficient without dedicated Staging
+SMTP that can deliver to the owner-supplied mailbox.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Apply ONLY on auedugihkduoaikfusqe, and only after this exact YES:
+
+  1) Email identity
+     Set the existing fixture APP Owner email and identity_data email to
+     demo@aipify.ai. Preserve user ID, organization, owner membership,
+     products, commission rates, and terms.
+
+  2) Dedicated Staging SMTP
+     PATCH Staging Auth smtp_* from apply-time secrets only:
+       STAGING_SMTP_HOST
+       STAGING_SMTP_PORT
+       STAGING_SMTP_USER
+       STAGING_SMTP_PASS
+       STAGING_SMTP_ADMIN_EMAIL
+       STAGING_SMTP_SENDER_NAME
+     Fail closed if any value is missing.
+     Do not read Production Auth smtp_* fields.
+     Do not copy Production SMTP secrets into Staging.
+     Do not treat the shared Vercel RESEND_API_KEY as dedicated Staging SMTP.
+     Do not write SMTP secrets into the repository.
+     After dedicated Staging SMTP is present, set rate_limit_email_sent=30.
+
+  3) OTP configuration
+     mailer_otp_length=6
+     mailer_otp_exp=600
+
+  4) Templates
+     Magic-link and confirmation subjects/HTML from the hashed OTP
+     template artifacts below. Templates include {{ .Token }}.
+
+  5) Leave unchanged
+     Site URL
+     redirect allow list
+     signup policy
+     MFA
+     mailer_autoconfirm
+     password provider
+
+Preserve:
+  user ID 16649acd-2e18-49b8-965d-1cb10c54f6a3
+  organization 063c4962-5c3e-4137-88c4-cc304004a436
+  owner membership
+  products, commission rates, terms
+  all other existing Staging users, passwords, and identities
+
+Do NOT:
+  create a duplicate user
+  change passwords
+  change membership or permissions
+  reset other users
+  write Production
+  patch Production Auth
+  copy Production SMTP
+  bypass authentication
+
+════════════════════════════════════════════════════════════════════════
+AUTH-FLOW COMPATIBILITY
+════════════════════════════════════════════════════════════════════════
+Current Staging inventory (read-only):
+  auth users = 47
+  confirmed users = 47
+  users with password = 47
+  identities = 2
+  users missing identity = 45 (pre-existing; this pack does not repair)
+  email provider only
+  MFA factors = 0
+  fixture owner identity count = 1
+  published products = 2
+  published terms version = 1
+
+Expected effect of this pack:
+  Password sign-in remains available. Password grant does not send mail,
+    so SMTP/template changes do not alter password verification.
+  Email provider remains enabled.
+  MFA settings remain unchanged.
+  Existing Staging users, passwords, and identities remain unchanged
+    except the fixture owner mailbox on the same user ID.
+  APP passwordless login expects a 6-digit {{ .Token }} code. Staging
+    magic-link and confirmation emails will present that code instead of
+    a ConfirmationURL link. This aligns Staging Auth email with the APP
+    login input.
+  Recovery and other Auth emails use the dedicated Staging SMTP path so
+    delivery is not limited to Staging organization team members.
+  Site URL, redirects, signup, MFA, and autoconfirm stay unchanged.
+  This pack does not restore missing identities for the other 45 users.
+
+Post-apply compatibility checks:
+  password provider still enabled
+  email provider still enabled
+  MFA / site URL / signup / autoconfirm unchanged
+  auth user count, password count, and identity count unchanged
+  fixture owner membership, products, and terms unchanged
+  Production Auth OTP / SMTP / template fields unchanged
+
+════════════════════════════════════════════════════════════════════════
+DELIVERY VERIFICATION
+════════════════════════════════════════════════════════════════════════
+After apply:
+  Confirm Staging smtp_host is present
+  Confirm Production smtp_host / OTP / SMTP fields are unchanged
+  Request ordinary OTP for the fixture APP Owner
+  Confirm Auth accepted delivery to demo@aipify.ai
+  Confirm the send is not email_address_invalid or
+    email_address_not_authorized
+  Complete ordinary 6-digit OTP login without bypass
+  Then continue the authenticated commission-terms journey
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+SQL candidate:
+  docs/platform/sql-candidates/staging_doc_fixture_owner_auth_email_v2.sql
+SQL rollback:
+  docs/platform/sql-candidates/staging_doc_fixture_owner_auth_email_v2_rollback.sql
+Auth config candidate:
+  docs/platform/auth-candidates/staging_passwordless_otp_smtp_v2_manifest.text
+Auth config rollback:
+  docs/platform/auth-candidates/staging_passwordless_otp_smtp_v2_rollback.text
+OTP templates/subjects:
+  docs/platform/auth-candidates/passwordless_magic_link_otp_template_v1.html
+  docs/platform/auth-candidates/passwordless_confirm_signup_otp_template_v1.html
+  docs/platform/auth-candidates/passwordless_magic_link_otp_subject_v1.text
+  docs/platform/auth-candidates/passwordless_confirm_signup_otp_subject_v1.text
+Prior Staging Auth capture (rollback source):
+  docs/platform/auth-candidates/prior/staging_passwordless_otp_v1_prior_magic_link.html
+  docs/platform/auth-candidates/prior/staging_passwordless_otp_v1_prior_confirm.html
+  docs/platform/auth-candidates/prior/staging_passwordless_otp_v1_prior_subjects.text
+RESULT:
+  docs/platform/AIPIFY_AGENT_2_DOC_STAGING_FIXTURE_OWNER_AUTH_EMAIL_OTP_V2_RESULT.text
+
+SHA256:
+  sql_candidate     4d289f3e82348bb02a90e75af69098830af9cefb068a64c22c835ef2b345f74b
+  sql_rollback      6525ad4977766f4001af7f27b130ba052c28c3d493c36bd602ca60c37cf16c71
+  auth_manifest     6d719adb5316c6097928b58a97fc71e4810d0e936be4869e4045aa6564ccaf12
+  auth_rollback     e429af7b0903701c64ec68da7ac9587fb60abc2b94d846ccd23d1373a8cbf256
+  magic_template    c70c07bb34c3375940fa3a4cfbf036d3186a46505677b4980f84dc676b200435
+  confirm_template  0c76bab9ae53e1f3caf1c196cbd156830c07c2a2535a3215e9ceee6531b09b95
+  magic_subject     355e1b5108b0f718f5f55dc73b5c4c5f003564cbf4f1cef470431ee44e5001b0
+  confirm_subject   d0cec4a02cf0144d552b9162af5b820dc952264724ce341f64891dd5087d9577
+  prior_magic       4bb7d519638ee6c8b5914089b87e95eb981455226d2e0d49d343586eb6766c86
+  prior_confirm     095ca44605d8d41cebe5c85c07e602c132011cb77e0d563efec68326c5499955
+  prior_subjects    6336bafaa4c74f4e03cd4ac58597b338a65ff94edbeaae39c01841e7de1733e2
+
+Rollback:
+  Restore fixture owner email and identity email to the previous reserved
+    example mailbox on the same user ID
+  Restore prior Staging templates, subjects, OTP length/expiry
+  Clear Staging smtp_* fields and restore rate_limit_email_sent=2
+  Do not restore Production SMTP secrets into Staging
+  Do not write Production
+
+════════════════════════════════════════════════════════════════════════
+AFTER YES
+════════════════════════════════════════════════════════════════════════
+1. Re-verify checksums, Staging project, and target-email uniqueness
+2. Require dedicated Staging SMTP secrets; fail closed if missing
+3. Apply SQL, then Staging Auth OTP/SMTP/template config
+4. Verify identity consistency, products/terms unchanged, GoTrue load,
+   and other Staging Auth-flow compatibility
+5. Delivery-verify ordinary OTP send
+6. Complete ordinary OTP login as the fixture APP Owner
+7. Continue the authenticated commission-terms journey
+
+Do not paste passwords, OTP codes, cookies, tokens, or SMTP secrets.
+
+END
