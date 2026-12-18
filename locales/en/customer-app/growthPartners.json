@@ -1431,7 +1431,11 @@
       "variantsNoValues": "No values yet",
       "imageUrl": "Product image URL (https)",
       "imageHint": "Use a square image around 1200×1200 when possible. Upload via Materials when private storage is authorized, then paste the published image link here.",
-      "shortDescription": "Short description"
+      "shortDescription": "Short description",
+      "mappingMapped": "Mapped",
+      "mappingUnmapped": "Not mapped",
+      "statusPublished": "Published",
+      "statusDraft": "Draft"
     },
     "sellerProducts": {
       "title": "Products you can sell",
@@ -1521,6 +1525,8 @@
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner is temporarily unavailable",
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
+      "temporarilyUnavailableHint": "If you just switched organization or opened a test company without a Sales Partner license, use Switch organization and open the licensed company again. Then retry.",
+      "temporarilyUnavailableRetry": "Try again",
       "activationPendingTitle": "Sales Partner access is activating",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
     },

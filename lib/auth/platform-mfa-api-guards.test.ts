@@ -119,16 +119,16 @@ async function main() {
     assert.equal(body.error, "Forbidden");
   });
 
-  await test("platform superadmin with Core needs_verification still returns 403 mfa_required", async () => {
+  await test("platform superadmin ignores stale Core needs_verification on ordinary API gate", async () => {
+    // Owner Policy V2: portal/API entry must not bounce on legacy needs_verification —
+    // that paired with /login?next=/platform caused Safari redirect loops.
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
       twoFactor: aal1Status,
     });
     const response = await guardPrivilegedPlatformApi(supabase);
-    assert.equal(response?.status, 403);
-    const body = await response?.json();
-    assert.equal(body.error, "mfa_required");
+    assert.equal(response, null);
   });
 
   await test("platform superadmin with email OTP session (no AAL2) is allowed", async () => {
@@ -191,14 +191,14 @@ async function main() {
     assert.equal(response, null);
   });
 
-  await test("platform_admin_if denies when Core needs_verification", async () => {
+  await test("platform_admin_if allows when Core needs_verification is stale", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
       twoFactor: aal1Status,
     });
     const response = await guardPlatformAdminAal2IfApplicable(supabase);
-    assert.equal(response?.status, 403);
+    assert.equal(response, null);
   });
 
   await test("command-bar platform portal guard allows email OTP session", async () => {
@@ -211,19 +211,14 @@ async function main() {
     assert.equal(guard, null);
   });
 
-  await test("command-bar platform portal guard denies Core needs_verification before business logic", async () => {
+  await test("command-bar platform portal guard allows despite stale Core needs_verification", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
       twoFactor: aal1Status,
     });
-    const rpcCalls: string[] = [];
     const guard = await guardPrivilegedPlatformPortalSession(supabase, "platform");
-    assert.equal(guard?.status, 403);
-    if (!guard) {
-      rpcCalls.push("list_platform_customers");
-    }
-    assert.equal(rpcCalls.length, 0);
+    assert.equal(guard, null);
   });
 
   await test("command-bar customer portal guard does not require platform MFA", async () => {

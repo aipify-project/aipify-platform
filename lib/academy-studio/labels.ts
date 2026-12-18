@@ -101,6 +101,12 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
       fiverrTitle: t(`${namespace}.export.fiverrTitle`),
       fiverrHint: t(`${namespace}.export.fiverrHint`),
     },
+    sellerCatalog: {
+      synced: t(`${namespace}.sellerCatalog.synced`),
+      syncPending: t(`${namespace}.sellerCatalog.syncPending`),
+      syncFailed: t(`${namespace}.sellerCatalog.syncFailed`),
+      courseKey: t(`${namespace}.sellerCatalog.courseKey`),
+    },
     youDecide: t(`${namespace}.youDecide`),
   };
 }

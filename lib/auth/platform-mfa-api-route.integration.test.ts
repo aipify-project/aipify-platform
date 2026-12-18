@@ -87,26 +87,27 @@ async function simulateCommandBarSearch(
 }
 
 async function main() {
-  await test("command-bar platform AAL1 denied with no platform search RPC", async () => {
+  await test("command-bar platform allows email-OTP session despite stale Core needs_verification", async () => {
+    // Owner Policy V2: ordinary platform gates must not 403 on legacy needs_verification.
     const supabase = buildRouteMockSupabase({
       user: { id: "platform-admin" },
       platformAdmin: true,
       aal2: false,
     });
     const result = await simulateCommandBarSearch(supabase, "platform");
-    assert.equal(result.status, 403);
-    assert.equal(result.rpcCalls.includes("list_platform_customers"), false);
+    assert.equal(result.status, 200);
+    assert.equal(result.rpcCalls.includes("list_platform_customers"), true);
   });
 
-  await test("command-bar super_admin AAL1 denied with no platform search RPC", async () => {
+  await test("command-bar super_admin allows email-OTP session despite stale Core needs_verification", async () => {
     const supabase = buildRouteMockSupabase({
       user: { id: "platform-admin" },
       platformAdmin: true,
       aal2: false,
     });
     const result = await simulateCommandBarSearch(supabase, "super_admin");
-    assert.equal(result.status, 403);
-    assert.equal(result.rpcCalls.includes("list_platform_customers"), false);
+    assert.equal(result.status, 200);
+    assert.equal(result.rpcCalls.includes("list_platform_customers"), true);
   });
 
   await test("command-bar platform AAL2 allowed to proceed", async () => {

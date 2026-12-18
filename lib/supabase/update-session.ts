@@ -202,6 +202,22 @@ export async function updateSession(request: NextRequest) {
         next ?? (portal === "partner" && pathname === "/login" ? "/partners" : null);
       const redirectUrl = request.nextUrl.clone();
       const postLogin = resolvePostLoginPath(host, access.role, effectiveNext);
+      // Cookie session can exist while Auth getUser() fails. Platform layout uses
+      // getUser — bouncing login→/platform then back to /login causes Safari
+      // "too many redirections". Stay on login until getUser agrees.
+      const wantsPrivilegedPortal =
+        postLogin === "/platform" ||
+        postLogin.startsWith("/platform/") ||
+        postLogin === "/super" ||
+        postLogin.startsWith("/super/");
+      if (wantsPrivilegedPortal) {
+        const {
+          data: { user: verifiedUser },
+        } = await supabase.auth.getUser();
+        if (!verifiedUser) {
+          return supabaseResponse;
+        }
+      }
       // Preserve query from sanitized next (Sales Partner CIC oauth return).
       try {
         const parsed = new URL(postLogin, "https://app.aipify.ai");

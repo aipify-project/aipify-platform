@@ -1,0 +1,52 @@
+AIPIFY_AGENT_2 — KC + Document blockers progress
+Agent 2 | 2026-12-18 (resume)
+
+════════════════════════════════════════════════════════════════════════
+OWNER ACTION REQUIRED NOW — Platform Admin login
+════════════════════════════════════════════════════════════════════════
+Agent browser is UNLOCKED and ready:
+  URL: https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge%2Fevolution-center
+  Form: Email + Password + Sign in (MFA supported)
+  Session cleared via /api/auth/signout (303 on Production)
+
+Complete Platform Admin login + MFA in that agent browser tab.
+Reply: KC_PLATFORM_ADMIN_SESSION_READY=true · EVOLUTION_CENTER_VISIBLE=yes|no
+Do NOT paste passwords, MFA codes, cookies, or tokens into chat.
+
+════════════════════════════════════════════════════════════════════════
+1) OPENAI PRODUCTION RUNTIME
+════════════════════════════════════════════════════════════════════════
+Production env (names only, vercel env ls):
+  OPENAI_API_KEY = Encrypted (Preview + Production)
+  AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1 = Encrypted (Production)
+Unauthenticated probe: GET /api/platform/intelligence/credential-presence → 401 (expected)
+Paid proof POST waits for Platform Admin session in agent browser.
+Hard cap $1 · never auto-publish · mock rejected.
+
+════════════════════════════════════════════════════════════════════════
+2) SALES PARTNER “temporarily unavailable”
+════════════════════════════════════════════════════════════════════════
+Root cause class (prior session): wrong company “P0 Browser Seller AS” /
+  CSP portal transport failure masking definitive UNLICENSED.
+Fix shipped locally (pending deploy):
+  - commercial-panel-access: UNLICENSED checked before CSP unavailable
+  - GET /api/app/sales-partner/access-status diagnostic
+  - layout retry + org-switch hint (en/no/sv/da/pl/uk)
+Unonight commission-terms E2E still needs Unonight APP Owner session
+  (after Platform Admin KC work).
+
+════════════════════════════════════════════════════════════════════════
+3) KNOWLEDGE CENTER / Pack C
+════════════════════════════════════════════════════════════════════════
+Production Ready (vercel ls): 6h85icivo (current), 6yjnsd1dm (prior Ready)
+Preview Building: px2r9ti3p — do not block on it
+Pack C: NOT_ACTIVATED — awaits authenticated Evolution Center E2E
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+OVERALL_COMPLETE(KC)=false
+OVERALL_COMPLETE(DOC)=false
+BULK_ACTOR_E2E_PASS_ACTIVATED=false
+
+END

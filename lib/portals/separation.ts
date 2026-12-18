@@ -69,7 +69,17 @@ export function resolvePostLoginPath(
 ): string {
   const safeNext = sanitizeNextPath(nextPath);
   if (safeNext) {
-    return safeNext;
+    // Never honor /platform|/super next for non-platform sessions — pairing
+    // that with a platform gate that redirects back to /login causes an
+    // HTTP redirect loop (Safari: too many redirections).
+    const wantsPlatform =
+      safeNext === PLATFORM_ADMIN_ROUTE ||
+      safeNext.startsWith(`${PLATFORM_ADMIN_ROUTE}/`) ||
+      safeNext === SUPER_ADMIN_ROUTE ||
+      safeNext.startsWith(`${SUPER_ADMIN_ROUTE}/`);
+    if (!wantsPlatform || platformRole) {
+      return safeNext;
+    }
   }
 
   if (platformRole === "super_admin" && isSuperAdminHost(host)) {

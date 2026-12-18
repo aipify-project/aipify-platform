@@ -908,7 +908,11 @@
       "variantsNoValues": "Ще немає значень",
       "imageUrl": "URL зображення продукту (https)",
       "imageHint": "Використовуйте квадратне зображення близько 1200×1200, якщо можливо. Завантажте через Матеріали після авторизації приватного сховища й вставте опубліковане посилання тут.",
-      "shortDescription": "Короткий опис"
+      "shortDescription": "Короткий опис",
+      "mappingMapped": "Зіставлено",
+      "mappingUnmapped": "Не зіставлено",
+      "statusPublished": "Опубліковано",
+      "statusDraft": "Чернетка"
     },
     "sellerProducts": {
       "title": "Продукти, які ви можете продавати",
@@ -998,6 +1002,8 @@
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner тимчасово недоступний",
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
+      "temporarilyUnavailableHint": "Якщо ви щойно змінили організацію або відкрили тестову компанію без ліцензії Sales Partner, використайте Змінити організацію та знову відкрийте ліцензовану компанію. Потім спробуйте ще раз.",
+      "temporarilyUnavailableRetry": "Спробувати знову",
       "activationPendingTitle": "Доступ Sales Partner активується",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
     },

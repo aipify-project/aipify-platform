@@ -86,6 +86,8 @@ export type SalesPartnerCommercialLabels = {
   licenseUnavailable: string;
   entitlementTemporarilyUnavailableTitle: string;
   entitlementTemporarilyUnavailableBody: string;
+  entitlementTemporarilyUnavailableHint: string;
+  entitlementTemporarilyUnavailableRetry: string;
   entitlementActivationPendingTitle: string;
   entitlementActivationPendingBody: string;
   featureLabels: Record<string, string>;
@@ -339,6 +341,10 @@ export type SalesPartnerCommercialLabels = {
   productCommissionImageUrl: string;
   productCommissionImageHint: string;
   productCommissionShortDescription: string;
+  productCommissionMappingMapped: string;
+  productCommissionMappingUnmapped: string;
+  productCommissionStatusPublished: string;
+  productCommissionStatusDraft: string;
   sellerProductsTitle: string;
   sellerProductsSubtitle: string;
   sellerProductsGeneralLink: string;
@@ -1178,6 +1184,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     licenseUnavailable: t(`${NS}.sales.licenseUnavailable`),
     entitlementTemporarilyUnavailableTitle: t(`${NS}.entitlement.temporarilyUnavailableTitle`),
     entitlementTemporarilyUnavailableBody: t(`${NS}.entitlement.temporarilyUnavailableBody`),
+    entitlementTemporarilyUnavailableHint: t(`${NS}.entitlement.temporarilyUnavailableHint`),
+    entitlementTemporarilyUnavailableRetry: t(`${NS}.entitlement.temporarilyUnavailableRetry`),
     entitlementActivationPendingTitle: t(`${NS}.entitlement.activationPendingTitle`),
     entitlementActivationPendingBody: t(`${NS}.entitlement.activationPendingBody`),
     featureLabels: {
@@ -1482,6 +1490,10 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productCommissionImageUrl: t(`${NS}.productCommission.imageUrl`),
     productCommissionImageHint: t(`${NS}.productCommission.imageHint`),
     productCommissionShortDescription: t(`${NS}.productCommission.shortDescription`),
+    productCommissionMappingMapped: t(`${NS}.productCommission.mappingMapped`),
+    productCommissionMappingUnmapped: t(`${NS}.productCommission.mappingUnmapped`),
+    productCommissionStatusPublished: t(`${NS}.productCommission.statusPublished`),
+    productCommissionStatusDraft: t(`${NS}.productCommission.statusDraft`),
     sellerProductsTitle: t(`${NS}.sellerProducts.title`),
     sellerProductsSubtitle: t(`${NS}.sellerProducts.subtitle`),
     sellerProductsGeneralLink: t(`${NS}.sellerProducts.generalLink`),

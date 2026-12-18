@@ -1412,7 +1412,11 @@
       "variantsNoValues": "Inga värden ännu",
       "imageUrl": "Produktbild-URL (https)",
       "imageHint": "Använd en kvadratisk bild runt 1200×1200 när det går. Ladda upp via Material när privat lagring är behörig, och klistra in den publicerade bildlänken här.",
-      "shortDescription": "Kort beskrivning"
+      "shortDescription": "Kort beskrivning",
+      "mappingMapped": "Kartlagd",
+      "mappingUnmapped": "Inte kartlagd",
+      "statusPublished": "Publicerad",
+      "statusDraft": "Utkast"
     },
     "sellerProducts": {
       "title": "Produkter du kan sälja",
@@ -1502,6 +1506,8 @@
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner är tillfälligt otillgänglig",
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
+      "temporarilyUnavailableHint": "Om du just bytte organisation eller öppnade ett testföretag utan Sales Partner-licens, använd Byt organisation och öppna det licensierade företaget igen. Försök sedan igen.",
+      "temporarilyUnavailableRetry": "Försök igen",
       "activationPendingTitle": "Sales Partner-åtkomst aktiveras",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
     },

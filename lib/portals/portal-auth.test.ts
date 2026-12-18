@@ -94,6 +94,17 @@ test("resolvePostLoginPath ignores unsafe next values", () => {
   assert.equal(resolvePostLoginPath("app.aipify.ai", null), CUSTOMER_PORTAL_ROUTE);
 });
 
+test("resolvePostLoginPath ignores platform next without platform role", () => {
+  assert.equal(
+    resolvePostLoginPath("app.aipify.ai", null, "/platform"),
+    CUSTOMER_PORTAL_ROUTE
+  );
+  assert.equal(
+    resolvePostLoginPath("app.aipify.ai", "super_admin", "/platform/customers"),
+    "/platform/customers"
+  );
+});
+
 test("portal auth paths include password recovery routes", () => {
   assert.equal(isPortalAuthPath("/auth/callback"), true);
   assert.equal(isPortalAuthPath("/auth/reset-password"), true);

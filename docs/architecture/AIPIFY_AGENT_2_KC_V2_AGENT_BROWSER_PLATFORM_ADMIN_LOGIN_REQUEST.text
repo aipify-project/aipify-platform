@@ -1,0 +1,41 @@
+AIPIFY_AGENT_2 — Agent browser Platform Admin login REQUEST
+Agent 2 | 2026-12-18 | Owner action required now
+
+════════════════════════════════════════════════════════════════════════
+BROWSER READY
+════════════════════════════════════════════════════════════════════════
+Agent browser tab is unlocked and prepared:
+
+  URL: https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge%2Fevolution-center
+  Form: Sign in as customer — Email + Password + Sign in
+  MFA: Supported (complete in the browser UI only)
+  Session: Cleared via /api/auth/signout (confirmed working on 6yjnsd1dm)
+
+Do NOT paste passwords, MFA codes, recovery codes, cookies, or tokens into chat.
+
+════════════════════════════════════════════════════════════════════════
+OWNER ACTION (now)
+════════════════════════════════════════════════════════════════════════
+1. Focus the agent browser tab already open on the login form above.
+2. Enter your Platform Admin email + password in that form.
+3. Complete MFA in the browser when prompted.
+4. Confirm the browser lands on:
+   https://app.aipify.ai/platform/knowledge/evolution-center
+   (must stay under /platform/… — not redirect to /app)
+5. Reply in chat with ONLY:
+   - KC_PLATFORM_ADMIN_SESSION_READY=true
+   - EVOLUTION_CENTER_VISIBLE=yes|no
+
+════════════════════════════════════════════════════════════════════════
+AFTER READY — AGENT CONTINUES
+════════════════════════════════════════════════════════════════════════
+1. Authenticated Knowledge Center Production E2E
+2. Pack C activation only if E2E verified
+3. Production OpenAI credential-presence + paid translation proof ≤ $1
+4. Unonight document generate → translate → edit → save → publish
+   (requires separate Unonight APP Owner session after Platform Admin work)
+
+OVERALL_COMPLETE(KC)=false until E2E + Pack C gate
+OVERALL_COMPLETE(DOC)=false until Unonight journey accepted
+
+END

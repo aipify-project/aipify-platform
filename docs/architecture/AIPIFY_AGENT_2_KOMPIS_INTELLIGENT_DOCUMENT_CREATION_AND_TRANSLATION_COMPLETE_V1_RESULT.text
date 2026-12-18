@@ -1,53 +1,47 @@
-AIPIFY_AGENT_2_KOMPIS_INTELLIGENT_DOCUMENT_CREATION_AND_TRANSLATION_COMPLETE_V1_RESULT
-Agent 2 | 2026-12-18 | IN PROGRESS
-
-Owner YES received: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1
-  estimatedUsd=0.20 · hardCapUsd=1.00 · neverAutoPublish · no unrestricted bulk
+AIPIFY_AGENT_2 — Intelligent Document Creation & Translation V1 RESULT
+Agent 2 | 2026-12-18 (resume)
 
 ════════════════════════════════════════════════════════════════════════
-DELIVERED
+DONE (do not repeat)
 ════════════════════════════════════════════════════════════════════════
-lib/kompis-document/paid-translation-yes.ts — scoped YES + hard-cap usage ledger
-lib/kompis-document/provider-translate.ts — real OpenAI-compatible provider path
-  (gpt-4o-mini); financial token preserve gate; never auto-publish
-POST …/translate/start — starts paid drafts only with exact YES token + env arm
-scripts/kc-doc-paid-translation-proof.mjs — offline provider proof runner
-Env arm: AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1=true added (Vercel Production)
-
-Core qualification (unit):
-  monthly = after second successful ordinary monthly payment
-  annual = after first successful annual payment
-  no UnoNight hardcoding in engine
+Owner YES: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1
+KC Production E2E + Pack C PASS + paid OpenAI proof:
+  See AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_PRODUCTION_RESULT.text
+  actualUsd≈0.00150 · mock=false · autoPublished=false · hard cap $1
+PR #1126 MERGED on main (283abfd7c) — unlicensed vs temporarily unavailable gate
+  access-status API + retry UX on main
+  Production Ready includes db8qapvmv (+ later Ready Production builds)
+Business languages independent of GLC whitelist:
+  mergeBusinessLanguageOptions + search + selection normalize
+  Unit tests: 8/8 pass (ja/pt-BR/ar beyond GLC suggestions; RTL ar)
 
 ════════════════════════════════════════════════════════════════════════
-BROWSER / LIVE E2E STATUS
+REMAINING — merchant APP Owner session required
 ════════════════════════════════════════════════════════════════════════
-Agent browser session: Customer APP Owner "P0 Browser Seller AS"
-  /platform/knowledge/evolution-center → redirects to /app
-  KC Pack C: NOT_ACTIVATED (Platform Admin session required in agent browser)
-  /app/sales-partner/settings?tab=commission → "Sales Partner is temporarily unavailable"
-  Live Unonight generate/translate/publish in this session: BLOCKED (wrong tenant + SP unavailable)
+Agent browser prepared (unlocked) at:
+  https://app.aipify.ai/login?portal=customer&next=%2Fapp%2Fsales-partner%2Fsettings%3Ftab%3Dcommission
+  Form: Email + Password + Sign in (MFA supported)
 
-Paid provider proof script: ready; requires OPENAI credential in runner env
-  (never paste secrets into chat)
+Owner must sign in as the licensed Sales Partner merchant APP Owner
+  (not Platform Admin; not P0 Browser Seller fixture).
+After MFA, URL should stay under /app/sales-partner/settings?tab=commission
+  and must NOT show entitlement “temporarily unavailable” for the licensed org.
+
+Then agent completes:
+  generate → translate (provider) → edit → save → reload → preview → approve → publish
+  using Core commission facts only; no invented rates.
+
+Reply only:
+  MERCHANT_APP_OWNER_SESSION_READY=true
+  COMMISSION_SETTINGS_VISIBLE=yes|no
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
-CORE_REUSE_VERIFIED=true
-DOCUMENT_GENERATION_RUNTIME_VERIFIED=partial
-ONE_CLICK_EDITOR_VERIFIED=partial
-TENANT_BUSINESS_LANGUAGES_VERIFIED=partial
-NON_GLC_TRANSLATION_VERIFIED=false (await provider proof run with secret)
-DURABLE_TRANSLATION_VERIFIED=prepare+start_wired
-FINANCIAL_INVARIANTS_VERIFIED=true (unit)
-COST_ENTITLEMENT_VERIFIED=partial (YES + hard cap code; live spend not yet)
-PRODUCTION_E2E_VERIFIED=false
-OVERALL_COMPLETE=false
-
-Remaining:
-  1) Platform Admin session in agent browser → KC Evolution Center E2E → then C
-  2) Run provider proof with server secret (sv/ja/ar) under $1 cap
-  3) Unonight APP session with Sales Partner access for save/reload/publish
+OVERALL_COMPLETE(KC)=true
+OVERALL_COMPLETE(DOC)=false
+PRODUCTION_E2E_VERIFIED(KC)=true
+BUSINESS_LANGUAGES_GLC_INDEPENDENT=true (unit + code)
+SELLER_#1098_QA=separate
 
 END
