@@ -8,13 +8,21 @@ import {
   parsePartnerOverview,
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner";
-import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
+import {
+  resolveCertificateIssuer,
+  resolveCertificateIssuerFromCatalog,
+} from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { buildCertificatePdfText } from "@/lib/certified-sales-partner/academy/certificate-pdf";
+import {
+  buildEligibleAcademyCatalog,
+  CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC,
+} from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 
 const DEFAULT_PRODUCT_KEY: CspAcademyProductId = "kompis_web";
+const PRODUCT_KEY_RE = /^[a-z0-9_]{2,32}$/;
 
 function pdfResponse(bytes: Uint8Array, certificateId: string) {
   return new NextResponse(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }), {
@@ -52,9 +60,12 @@ export async function GET(request: Request) {
     const localeParam = url.searchParams.get("locale");
     const locale =
       localeParam && (LOCALES as readonly string[]).includes(localeParam) ? localeParam : DEFAULT_LOCALE;
-    const productParam = url.searchParams.get("product_key");
-    const productKey: CspAcademyProductId =
-      productParam && isAcademyProductId(productParam) ? productParam : DEFAULT_PRODUCT_KEY;
+    const productParam = (url.searchParams.get("product_key") ?? "").trim().toLowerCase();
+    const productKey =
+      productParam && PRODUCT_KEY_RE.test(productParam) ? productParam : DEFAULT_PRODUCT_KEY;
+    const platformProductId: CspAcademyProductId = isAcademyProductId(productKey)
+      ? productKey
+      : DEFAULT_PRODUCT_KEY;
 
     if (url.searchParams.get("preview") === "1") {
       if (process.env.NODE_ENV === "production") {
@@ -64,7 +75,7 @@ export async function GET(request: Request) {
         fullName: url.searchParams.get("name") ?? "Preview Partner",
         passedAt: new Date(),
         locale,
-        productId: productKey,
+        productId: platformProductId,
         derivationSeed: `preview|${user.id}|${productKey}`,
       });
       return pdfResponse(await buildCertificatePdfText(meta), meta.certificateId);
@@ -97,7 +108,29 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "certificate_not_found" }, { status: 404 });
     }
 
-    const issuer = resolveCertificateIssuer({ productKey });
+    let issuer = resolveCertificateIssuer({ productKey });
+    if (!issuer) {
+      // Company / Studio courses: resolve issuer from eligible catalog (never invent Aipify branding).
+      let corePayload: unknown = null;
+      try {
+        const { data, error } = await supabase.rpc(CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC, {
+          p_locale: locale,
+        });
+        if (!error && data != null) corePayload = data;
+      } catch {
+        corePayload = null;
+      }
+      const catalog = buildEligibleAcademyCatalog({
+        locale,
+        blurbs: { kompis_web: "", kompis_bedrift: "", sales_partner: "" },
+        corePayload: corePayload ?? undefined,
+      });
+      const course = catalog.courses.find((c) => c.productKey === productKey);
+      issuer = resolveCertificateIssuerFromCatalog({
+        productKey,
+        issuer: course?.issuer ?? null,
+      });
+    }
     if (!issuer) {
       return NextResponse.json({ error: "issuer_unavailable" }, { status: 503 });
     }
@@ -107,7 +140,8 @@ export async function GET(request: Request) {
         fullName,
         passedAt: passed.passedAt,
         locale,
-        productId: productKey,
+        // Labels use platform product ids when known; company tracks keep dynamic issuer branding.
+        productId: platformProductId,
         certificateId,
       },
       {
