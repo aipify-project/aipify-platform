@@ -1,53 +1,106 @@
 AIPIFY_AGENT_2 — Staging Core MFA policy alignment V1
 RESULT
 Date: 2026-12-19
-Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: APPLIED · STAGING ONLY
 YES: YES_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1
 Environment: Staging Core ONLY — auedugihkduoaikfusqe
 Production writes: 0
 Welcome/security onboarding: QUEUED
 
 ════════════════════════════════════════════════════════════════════════
-PREFLIGHT
+CHECKSUMS
 ════════════════════════════════════════════════════════════════════════
-Staging fixture APP Owner is signed in with email OTP.
-Staging still forces Authenticator for merchant APP Owner/Admin.
-That is the remaining ordinary-login blocker for the commission-terms
-journey.
-
-Live Staging:
-  fixture_is_platform_admin = false
-  fixture_requires_two_factor = true
-  users_requiring_mfa = 8
-  platform_linked_requiring_mfa = 3
-  non_platform_owner_admin_requiring_mfa = 5
-  org_policy_count = 0
-  auth_mfa_factors = 0
-  published_products = 2
-  terms_published_version = 1
-
-Production read-only comparison:
-  Owner Policy V2 live
-  APP Owner/Admin not hardcoded mandatory
-  Platform Authenticator optional for login
-  Production not modified
+Verified before apply and reconfirmed after apply:
+Candidate SHA256: 31a30a2cce4b6a8dba202ab05e8ad6a705e93d7dbcba97f53e7c70a62ea6dee2
+Rollback SHA256: e1acb941d8361e7ae9c16e785834c4b440ccbccdf30cdae92b51df2c6a957ace
+Verify SHA256: 79e908310a9a9768ef4a3b0f31eb01d5ccbde71da097b814e0273f65724a7d1e
+Pack commit: bf5bd48b98523e815e150f5723bdec57492fe280
+YES-pack links commit: 7de39c75c96fa9034900e20ca1a94c1a61aac534
 
 ════════════════════════════════════════════════════════════════════════
 APPLY
 ════════════════════════════════════════════════════════════════════════
-SQL candidate: NOT APPLIED
+SQL candidate: APPLIED on auedugihkduoaikfusqe
 Rollback: NOT APPLIED
-Reason: waiting for exact YES_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1
-Pack commit: bf5bd48b98523e815e150f5723bdec57492fe280
-Candidate SHA256: 31a30a2cce4b6a8dba202ab05e8ad6a705e93d7dbcba97f53e7c70a62ea6dee2
-Rollback SHA256: e1acb941d8361e7ae9c16e785834c4b440ccbccdf30cdae92b51df2c6a957ace
-Verify SHA256: 79e908310a9a9768ef4a3b0f31eb01d5ccbde71da097b814e0273f65724a7d1e
+Production: NOT APPLIED
+
+Post-apply verify MATCHED:
+  requires_forces_app_owner_admin = false
+  requires_platform_mandatory = true
+  requires_platform_optional_v2 = false
+  status_platform_skips_verification = false
+  fixture_requires_two_factor = false
+  fixture_is_platform_admin = false
+  platform_linked_requiring_mfa = 3
+  non_platform_owner_admin_requiring_mfa = 0
+  users_requiring_mfa = 3
+  org_policy_count = 0
+  auth_mfa_factors = 0
+  enabled_factor_settings = 0
+  published_products = 2
+  terms_published_version = 1
+  fixture_membership_owner_active = true
+
+Role matrix:
+  5 non-platform APP owner/admin requires=false
+  3 platform-linked requires=true
+  seller memberships requires_mfa count = 0
+  fixture org seller applications = 0
+
+Live comments:
+  STAGING MFA POLICY ALIGNMENT V1
+
+Ordinary APP Owner session after apply:
+  MFA gate cleared on a fresh session
+  Fixture owner remains signed in as merchant APP Owner
+
+Factors and organization policies preserved.
+No AAL fabrication. No identity repair. No password change.
 
 ════════════════════════════════════════════════════════════════════════
 JOURNEY
 ════════════════════════════════════════════════════════════════════════
-Authenticated commission-terms journey: BLOCKED on Staging MFA policy
-Welcome/security onboarding: QUEUED
+Authenticated commission-terms journey: BLOCKED after MFA alignment.
+
+Sales Partner layout on the Staging-bound Preview:
+  "Sales Partner er midlertidig utilgjengelig"
+
+Authenticated Preview capacity API:
+  subscription_inactive
+
+Staging Core impersonated APP organization context for the fixture owner:
+  state = subscription_inactive
+  license_status = paused
+  has_app_access = false
+  organization membership owner/active remains true
+  Sales Partner tenant_commercial license snapshot remains active
+    max_active_sellers = 100
+    active_seller_count = 2
+  fixture customer subscription rows = 0
+  Staging subscriptions total = 1 (unrelated customer; fixture unchanged)
+
+Cause:
+  resolve_license_service_status returns paused when the fixture
+  customer has no subscription row.
+  _apsf260_require_app_access then raises Active subscription required.
+  Commission-terms APIs require ready APP portal context and therefore
+  cannot complete the write journey.
+
+License / paused display was not changed.
+No new users were created.
+Seller registration and terms acceptance were not started.
+
+Preview diagnostic:
+  coreEnv = staging
+  supabaseUrlClass = staging
+  serviceRoleConfigured = true
+  merchantGatesMaster = true
+
+════════════════════════════════════════════════════════════════════════
+PRODUCTION READ-ONLY
+════════════════════════════════════════════════════════════════════════
+Discrepancy confirmed. Separate Production YES pack prepared.
+Production writes: 0
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS

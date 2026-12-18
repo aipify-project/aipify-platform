@@ -1,0 +1,46 @@
+AIPIFY_AGENT_2 — Production Core MFA policy Platform mandatory V1
+RESULT
+Date: 2026-12-19
+Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+YES: YES_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1
+Environment: Production Core ONLY — qbcqoixhrvhnuwphefvw
+Production writes: 0
+Welcome/security onboarding: QUEUED
+
+════════════════════════════════════════════════════════════════════════
+READ-ONLY INVESTIGATION
+════════════════════════════════════════════════════════════════════════
+Discrepancy confirmed.
+
+Live Production:
+  user_requires_two_factor = Owner Policy V2
+    Platform/SUPER Authenticator optional
+  get_two_factor_status = Login Repair V2
+    Platform verification skipped
+  platform_linked_requiring_mfa = 0
+  users_requiring_mfa = 0
+  enabled_factor_settings = 2
+  recovery_codes = 20
+  auth_mfa_factors = 0
+  org_policy_count = 0
+  platform_admins = 3 all super_admin
+
+This assignment requires Platform/SUPER mandatory MFA.
+Staging was aligned separately. Production remains unchanged.
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+SQL candidate: NOT APPLIED
+Rollback: NOT APPLIED
+Reason: waiting for exact YES_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1
+Candidate SHA256: 76f9d5a24b51fdc4e3a9719458b70c067a90f7f0d6134a535153c3ecfcda6fb6
+Rollback SHA256: 88c34f2a681932d2419d641c3be1f877c744dd7ba095c3092dded48267453e5b
+Verify SHA256: c2156b5c0e7483e6d309ce4a6d3fb8eeba10e6318efd57df11d5697df1c0cae1
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+PRODUCTION_SQL_APPLIED=false
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

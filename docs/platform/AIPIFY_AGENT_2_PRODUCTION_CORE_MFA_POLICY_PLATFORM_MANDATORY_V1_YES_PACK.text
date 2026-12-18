@@ -1,0 +1,144 @@
+AIPIFY_AGENT_2 — Production Core MFA policy Platform mandatory V1
+YES PACK
+Date: 2026-12-19
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Production Core ONLY — qbcqoixhrvhnuwphefvw
+Staging: already aligned separately; this pack does not re-apply Staging
+Welcome/security onboarding: QUEUED
+
+Exact YES token:
+YES_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS PACK IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+This assignment requires mandatory MFA for Platform/SUPER.
+Read-only Production investigation confirmed a live discrepancy:
+
+  Production user_requires_two_factor is Owner Policy V2.
+  Platform/SUPER Authenticator is optional.
+  Production get_two_factor_status is Login Repair V2.
+  Platform verification is skipped.
+  platform_linked_requiring_mfa = 0
+
+Owner Policy V2 was applied earlier as a separate owner decision
+(YES_CORE_AUTH_PLATFORM_EMAIL_OTP_DEFAULT_V2). This pack does not
+change Production until the exact YES token below is given.
+
+If approved, this pack restores:
+  ordinary APP / seller  → email OTP or password; Authenticator optional
+                           unless organization policy requires it
+  Platform / SUPER       → mandatory MFA
+  merchant APP Owner/Admin are not Platform administration
+
+════════════════════════════════════════════════════════════════════════
+PRE-APPLY READ-ONLY FACTS (Production, 2026-12-19)
+════════════════════════════════════════════════════════════════════════
+requires_comment = Owner Policy V2 · Platform Authenticator optional
+status_comment   = Login Repair V2 · Platform verification skipped
+platform_admins = 3 · all super_admin
+platform_linked public.users = 3
+platform_linked_requiring_mfa = 0
+non_platform_owner_admin_requiring_mfa = 0
+users_requiring_mfa = 0
+organization_two_factor_policies = 0
+enabled_factor_settings = 2
+settings_rows = 2
+recovery_codes = 20
+auth_mfa_factors = 0
+Platform-linked enrollment split: 1 enabled · 2 not enabled
+Non-platform owner/admin: 1 enabled · remainder not required
+
+Production was not written during this investigation.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Apply ONLY on qbcqoixhrvhnuwphefvw, and only after this exact YES.
+
+Candidate replaces two Core functions only:
+  1) user_requires_two_factor
+     Platform/SUPER via _tfa_is_platform_admin → true
+     Ordinary APP/seller → false unless organization policy enforces
+     Merchant APP Owner/Admin are not hardcoded mandatory
+  2) get_two_factor_status
+     needs_enrollment = required AND NOT enabled
+     needs_verification = required AND enabled AND NOT session_verified
+     Applies to APP/seller and Platform/SUPER
+     Voluntary APP enrollment does not force a login challenge
+     Platform/SUPER remain required, so enrolled Platform actors are challenged
+     session_verified remains truthful
+
+Preserve:
+  enrolled factors, recovery codes, organization MFA policies
+  passwords, identities, SMTP, OTP configuration
+  Staging Core
+
+Do NOT:
+  delete or rotate factors
+  change passwords
+  fabricate AAL2 / session_verified
+  bypass authentication
+  apply this pack on Staging
+
+════════════════════════════════════════════════════════════════════════
+APPLICATION-LAYER NOTE
+════════════════════════════════════════════════════════════════════════
+Core restore alone sets needs_enrollment / needs_verification for
+Platform/SUPER. APP session gates still follow Core flags through
+twoFactorRedirectPath.
+
+Server helper evaluatePlatformPrivilegedAccess currently follows
+Owner Policy V2 and does not deny ordinary Platform entry on
+needs_enrollment. PlatformAccessGate requireEnabled remains false.
+A later application-layer alignment would be required for full
+server-side mandatory Platform MFA. This SQL pack does not change
+application code.
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+Candidate:
+  docs/platform/sql-candidates/production_core_mfa_policy_platform_mandatory_v1.sql
+  SHA256 76f9d5a24b51fdc4e3a9719458b70c067a90f7f0d6134a535153c3ecfcda6fb6
+
+Rollback:
+  docs/platform/sql-candidates/production_core_mfa_policy_platform_mandatory_v1_rollback.sql
+  SHA256 88c34f2a681932d2419d641c3be1f877c744dd7ba095c3092dded48267453e5b
+
+Verify (read-only):
+  docs/platform/sql-candidates/production_core_mfa_policy_platform_mandatory_v1_verify_readonly.sql
+  SHA256 c2156b5c0e7483e6d309ce4a6d3fb8eeba10e6318efd57df11d5697df1c0cae1
+
+Rollback restores the captured live Production bodies:
+  Owner Policy V2 requires + Login Repair V2 status.
+It does not restore the older V1 bodies.
+
+Pack commit and GitHub links will be attached after the first push.
+
+════════════════════════════════════════════════════════════════════════
+POST-APPLY EXPECTATION
+════════════════════════════════════════════════════════════════════════
+requires_platform_mandatory = true
+requires_platform_optional_v2 = false
+status_platform_skips_verification = false
+platform_linked_requiring_mfa = 3
+non_platform_owner_admin_requiring_mfa = 0
+users_requiring_mfa = 3
+org_policy_count = 0
+enabled_factor_settings = 2
+settings_rows = 2
+recovery_codes = 20
+auth_mfa_factors = 0
+
+Two Platform-linked users would need enrollment.
+One Platform-linked user with an enabled factor would be challenged.
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+Apply the rollback candidate on Production only if this restore must
+be reversed. Rollback token, if needed:
+YES_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1_ROLLBACK
+
+Production writes: 0 until exact YES
