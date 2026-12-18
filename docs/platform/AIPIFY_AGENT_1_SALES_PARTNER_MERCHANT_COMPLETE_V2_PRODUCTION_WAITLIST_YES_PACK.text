@@ -45,14 +45,14 @@ and Staging waitlist postchecks PASS.
 
 YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
 
-GIT_COMMIT_SHA: 6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1
+GIT_COMMIT_SHA: 6cfe149714d1bfa8c3f3a66dc21932936e3c15ce
 SQL SHA256 values above are authoritative and unchanged.
 
 GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_PRODUCTION_WAITLIST_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/6cfe149714d1bfa8c3f3a66dc21932936e3c15ce/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_PRODUCTION_WAITLIST_YES_PACK.text
 GITHUB_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/6cfe149714d1bfa8c3f3a66dc21932936e3c15ce/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
 GITHUB_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6cfe149714d1bfa8c3f3a66dc21932936e3c15ce/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
 GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/6cfe149714d1bfa8c3f3a66dc21932936e3c15ce/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_RESULT.text
