@@ -29,6 +29,8 @@ DEPENDENCIES (Production)
 2) YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 — APPLIED
    (csp_issuer_* columns LIVE on Production)
 3) Staging publisher-roles gates — GREEN
+4) Staging combined Studio → seller catalog E2E — GREEN
+   (see AIPIFY_AGENT_7_ACADEMY_STUDIO_SYNC_STAGING_COMBINED_E2E_RESULT.text)
 
 ================================================================================
 SQL ARTIFACTS (exact — re-verify SHA256 before apply)
@@ -59,6 +61,7 @@ APPLY ORDER (Production)
 ================================================================================
 1. DONE: YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 applied + gates green
 2. DONE: YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 applied + gates green
+   DONE: Staging combined Studio → catalog E2E green
 3. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
 4. Re-verify local SHA256 == above
 5. npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file \

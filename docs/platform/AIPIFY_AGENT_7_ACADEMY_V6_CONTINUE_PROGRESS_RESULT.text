@@ -1,29 +1,36 @@
 AIPIFY — AGENT 7 ACADEMY V6 CONTINUE — PROGRESS RESULT
-18 December 2026 (after Production sync + Staging publisher-roles apply)
+18 December 2026 (after PR #1148 merge + Staging combined Studio→catalog E2E)
 
 OVERALL_COMPLETE=false
 
 ================================================================================
-SQL APPLIED THIS PASS
+SQL APPLIED (prior YES tokens)
 ================================================================================
 YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
   Production sync RPC + unpublish RPC + csp_* columns LIVE
-  Gates: unauth · platform listed · company hidden · unpublish · certs 0→0
   RESULT: AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_PRODUCTION_APPLY_RESULT.text
 
 YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
   Staging publisher helpers + expanded write gate LIVE
-  Gates: platform create/publish · company stamp · other-org mutate blocked ·
-         non-admin app denied · export super-only · unauth rejected
   RESULT: AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_APPLY_RESULT.text
 
 Production publisher_helper still false (awaiting YES_PRODUCTION_…)
 
 ================================================================================
-CODE LIVE
+STAGING COMBINED E2E (this pass)
+================================================================================
+Studio create/publish → catalog sync → eligible list → unpublish: PASS
+Company issuer stamp + unauthorized hide: PASS
+Certs 7→7 · smoke cleaned · three platform courses remain published
+RESULT: AIPIFY_AGENT_7_ACADEMY_STUDIO_SYNC_STAGING_COMBINED_E2E_RESULT.text
+
+================================================================================
+CODE / DOCS LIVE
 ================================================================================
 PR #1138 Platform/APP Studio publish UI
 PR #1147 YES gate refresh
+PR #1148 Production sync + Staging publisher-roles RESULT
+  merge eb0bdd828c7c017d7ac5d3ab5c93a9af4e0be5e9
 Unauth LIVE: pages 307 · APIs 401
 
 ================================================================================
@@ -38,11 +45,12 @@ EXTERNAL / BLOCKED
 ================================================================================
 - Agent 1 Production list_seller_authorized_companies=false
 - Authenticated Production E2E: seller credentials not available to Agent 7
+- Staging: no eligible CSP partner currently authorized for company-course list
 
 ================================================================================
 INDEPENDENT WORK
 ================================================================================
-Protected SQL for the two quoted YES tokens is applied and verified.
+Staging combined Studio→catalog path is verified.
 Production publisher-roles apply is blocked until the Production token.
 Company eligibility E2E remains fail-closed until Agent 1.
 OVERALL_COMPLETE stays false until authenticated Production journey.
