@@ -27,6 +27,7 @@ import {
 import { SELLERS_ADMIN_FRAME } from "@/lib/platform/sellers-admin-nav";
 import { CertifiedSellersOverviewRanking } from "@/components/platform/sellers/CertifiedSellersOverviewRanking";
 import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/CertifiedSellersSectionPanel";
+import { PublicSellerApplicationsPanel } from "@/components/platform/sellers/PublicSellerApplicationsPanel";
 import { classifyCspApiResponse } from "@/lib/certified-sales-partner/ui-support";
 import {
   countPendingApplications,
@@ -45,6 +46,7 @@ import { toBcp47Locale } from "@/lib/platform-presentation-quality/bcp47";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import type { SellersLiveLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import type { SettlementStatementLabels } from "@/lib/certified-sales-partner/settlement-statement-labels";
+import type { PublicSellerApplicationsLabels } from "@/lib/platform/public-seller-applications-labels";
 import { CommissionStatementPreview } from "@/components/certified-sales-partner/CommissionStatementPreview";
 import {
   buildProductCommissionAdminModalLabels,
@@ -63,6 +65,7 @@ type Props = {
   labels: SellersLiveLabels;
   actionLabels: SellersActionLabels;
   statementLabels: SettlementStatementLabels;
+  publicApplicationsLabels?: PublicSellerApplicationsLabels;
 };
 
 type Phase = "loading" | "ready" | "closed" | "forbidden" | "error";
@@ -185,6 +188,7 @@ export function CertifiedSellersLivePanel({
   labels,
   actionLabels,
   statementLabels,
+  publicApplicationsLabels,
 }: Props) {
   const [state, setState] = useState<LoadState>(EMPTY_STATE);
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -407,6 +411,9 @@ export function CertifiedSellersLivePanel({
         metrics={metrics}
       />
       <div className={`${SELLERS_ADMIN_FRAME} space-y-6 px-6 pb-8 lg:px-8`}>
+        {section === "overview" && publicApplicationsLabels ? (
+          <PublicSellerApplicationsPanel locale={locale} labels={publicApplicationsLabels} />
+        ) : null}
         {phase === "loading" ? <AipifyLoader centered size="sm" label={l.loading} /> : null}
 
         {phase === "forbidden" ? (

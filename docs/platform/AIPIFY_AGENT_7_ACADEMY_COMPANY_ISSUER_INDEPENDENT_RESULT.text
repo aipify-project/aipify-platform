@@ -1,0 +1,218 @@
+AIPIFY — AGENT 7 — ACADEMY COMPANY ISSUER INDEPENDENT RESULT
+18 December 2026 | Independent Company Academy work while Agent 1 completes membership
+
+OVERALL_COMPLETE=false
+AIPIFY_CUSTOMER_JOURNEY_COMPLETE=true
+MERCHANT_COMPANY_JOURNEY_COMPLETE=false
+
+This pass continued independent Company Academy defects without waiting on
+Agent 1 membership. Protected SQL was prepared and not applied. No competing
+authorized-companies RPC was created. Suspended Production partners were not
+changed. No merchant organization number was invented.
+
+================================================================================
+1. VERIFIED COMPANY IDENTITY FROM AUTHORIZED CORE ORGANIZATION
+================================================================================
+APP now resolves company issuer identity server-side from the authorized Core
+organization:
+
+  legal name: program branding → customers → registration profile → organization
+  organization number: customers → registration profile
+  country: customers.country → registration organization_country / owner_country
+  branding: program branding logo → registration logo → organization branding logo
+
+Missing organization number or country stays null. Certificate PDF, QR and
+issuer resolution fail closed. Aipify Group AS is never used as a company issuer.
+Another tenant's organization number is never copied.
+
+Live identity presence (read-only):
+  Staging tenant-commercial organizations: name present; organization number
+    absent; country absent; branding logo absent
+  Production tenant-commercial organization: name present; organization number
+    absent; country present; branding logo absent
+
+Company-branded A4/QR therefore remain fail-closed on live merchant identities
+until an authorized organization number and country exist on that same tenant.
+
+APP catalog enrichment fills missing company org/country/logo from this Core
+identity even while live catalog SQL still returns company organization_number
+and country as null.
+
+================================================================================
+2. CANONICAL ACADEMY QUESTIONS
+================================================================================
+Company start / practice / submit now use csp_academy_questions (canonical bank).
+Public question reads never select answer_key. Studio questions are not a
+parallel exam database.
+
+Live Core:
+  Staging studio_questions for leftover unpublished company course = 0 copied
+  Production leftover unpublished company course question_count = 0
+  Canonical csp_academy_questions remain 65 platform rows
+  company_courses_with_csp_questions = 0
+
+Copying Studio questions into csp_academy_questions, mapping unpublished company
+product keys, and returning Core issuer org/country from catalog SQL require
+the protected candidate below. Not applied. No YES was given this pass.
+
+Until that SQL is applied:
+  company exams fail closed with academy_questions_not_loaded
+  company cert persist remains blocked without a mapped product_id
+
+================================================================================
+3. CERTIFICATION, PDF, QR, SIGNATURE, SALES GATES
+================================================================================
+APP now accepts authorized company product keys (2–32) for:
+  training open / download / verify
+  certificate metadata and A4 PDF (company filename; never Kompis Web fallback)
+  public QR verification (pattern 8–80; company issuer from Core course org)
+  seller signature badges when catalog issuer map is company
+  product-specific certification gates
+
+Omitted product_key on certificate download still defaults to kompis_web so the
+verified Aipify journey is preserved.
+
+Company copy-link never unlocks Aipify attribution for unpublished company
+catalog rows. Company sales eligibility returns a training href and stays
+blocked for Aipify copy-link (`not_published` / `not_certified`).
+
+Contract tests PASS for company certificate isolation, 80-char ids, Core
+question parsing, signature company badges, and sales-gate hrefs.
+Typecheck PASS.
+
+Live company cert/PDF/QR/signature E2E: NOT RUN
+  no published company course
+  no authorized Production seller membership
+  live merchant organization number absent
+  protected SQL not applied
+
+================================================================================
+4. ISSUER ISOLATION AND RECIPIENT IDENTITY
+================================================================================
+Company exam authorization uses the seller eligible catalog, never a client
+organization id. Company certificate issuer is resolved from the course
+issuer_organization_id, then that organization's Core identity.
+
+Recipient name still comes from partner display name / user profile / auth
+metadata via the existing recipient resolver. Public verify continues to show
+holder initials only.
+
+Leftover unpublished company probes remain unpublished. Production leftover
+product_id still points at a platform product until the protected SQL remap
+runs on a later company re-sync. This pass did not mutate those rows.
+
+================================================================================
+5. STAGING INTEGRATION
+================================================================================
+Staging APP identity enrichment can run after deploy. Staging company exam
+and certificate E2E still need:
+  authorized non-suspended seller membership
+  published company course with canonical questions
+  merchant organization number + country on the same tenant
+  protected SQL YES for catalog issuer + question copy + unpublished product map
+
+Staging JWT re-probe:
+  fixture seller membership companies present
+  eligible catalog partner_not_eligible because the fixture CSP partner is
+    suspended (not changed this pass)
+  leftover company course remains unpublished
+  leftover issuer and fixture merchant: name present; organization number
+    and country absent
+
+No Staging SQL apply this pass. Suspended Staging partner was not reactivated.
+
+================================================================================
+6. PRODUCTION JOURNEY AND SELLER VISUAL QA
+================================================================================
+Production membership contract re-probe:
+  list_seller_authorized_companies LIVE
+  memberships=1 · active_memberships=1
+  seller_role_memberships=0 · active_seller_memberships=0
+  roles=["program_owner"]
+  invitations_table=false · invite_accept_rpc=false
+  merchant_product_count=0
+
+Production JWT re-probe this pass:
+  test seller list_seller_authorized_companies = []
+  test seller catalog partner_not_eligible
+  both Production CSP partners remain suspended
+
+Production authorized company journey: BLOCKED until Agent 1 membership LIVE.
+Authenticated CSP seller Academy visual QA: VISUAL_QA_BLOCKED
+  both Production CSP partners remain suspended
+  no seller browser session in this worktree
+
+Do not activate either suspended partner.
+
+================================================================================
+7. PRESERVED AIPIFY ACADEMY JOURNEY
+================================================================================
+  original partner status=suspended
+  test seller status=suspended
+  certs=1
+  platform_published_courses=3
+  company_published_courses=0
+  omitted certificate product_key still defaults to kompis_web
+  platform start/submit still use APP question banks
+  three platform signature badges remain when no company issuer map is supplied
+
+The last live authenticated Aipify seller journey remains the PASS evidence.
+This pass did not unsuspend either partner and did not re-issue the platform
+certificate.
+
+================================================================================
+8. PROTECTED SQL (NOT APPLIED)
+================================================================================
+FORWARD
+  supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  SHA256: 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5
+
+ROLLBACK
+  supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+  SHA256: 5ecded66ed76abb8a15ec7f18aa6db6726e145ec3179664d6b7a3ff0c7abd8ab
+
+YES pack:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
+
+GitHub commit: 948f8e570da5612b1430af4ae8db34e900862006
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/948f8e570da5612b1430af4ae8db34e900862006/supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/948f8e570da5612b1430af4ae8db34e900862006/supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/948f8e570da5612b1430af4ae8db34e900862006/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_INDEPENDENT_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/948f8e570da5612b1430af4ae8db34e900862006/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
+
+Required tokens (do not apply without exact owner YES):
+  YES_STAGING_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+  YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+
+================================================================================
+9. REMAINING BLOCKERS
+================================================================================
+B1. Agent 1 Production seller membership so list_seller_authorized_companies
+    returns companies for a seller auth uid.
+B2. Authorized live merchant organization number and country on the same tenant.
+B3. Owner YES for company issuer / question-copy / unpublished product mapping SQL.
+B4. After B1–B3, complete Production and Staging company journey:
+    SHOW → practice → exam → company A4 PDF → QR → signature → product gate.
+B5. Authenticated CSP seller Academy visual QA after membership is LIVE.
+    Do not activate suspended Production partners.
+
+================================================================================
+10. ACCEPTANCE MAP
+================================================================================
+  [x] Independent APP issuer identity enrichment from Core organization
+  [x] Company courses/questions wired to canonical csp_academy_questions in APP
+  [x] APP cert/PDF/QR/signature/sales gates accept company product keys
+  [x] Company issuer isolation fail-closed; Aipify journey preserved
+  [x] Staging/Production identity and membership re-probe
+  [ ] Protected SQL applied
+  [ ] Live company organization number present
+  [ ] Production authorized company journey
+  [ ] Company-branded A4 / QR / signature E2E
+  [ ] Authenticated seller Academy visual QA
+  [ ] OVERALL_COMPLETE
+
+OVERALL_COMPLETE stays false until both the Aipify platform Academy journey
+and the merchant company Academy journey pass.
+
+END OF RESULT.

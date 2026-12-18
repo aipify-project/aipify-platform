@@ -70,4 +70,6 @@ test("Core RPC payload maps company issuer without Aipify branding", () => {
   assert.equal(catalog.courses.length, 1);
   assert.equal(catalog.courses[0]?.issuer.legalName, "Acme Merchant AS");
   assert.equal(catalog.courses[0]?.issuer.kind, "company");
+  assert.equal(catalog.courses[0]?.issuer.organizationNumber, "999999999");
+  assert.equal(catalog.courses[0]?.issuer.country, "Norway");
 });

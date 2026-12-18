@@ -4,6 +4,7 @@ import {
   buildEligibleAcademyCatalog,
   CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC,
 } from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
+import { enrichEligibleAcademyCatalogCompanyIssuers } from "@/lib/certified-sales-partner/academy/enrich-company-issuer";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 
 function isMissingRpc(message: string): boolean {
@@ -50,15 +51,17 @@ export async function GET(request: Request) {
       }
     }
 
-    const catalog = buildEligibleAcademyCatalog({
-      locale,
-      blurbs: {
-        kompis_web: "",
-        kompis_bedrift: "",
-        sales_partner: "",
-      },
-      corePayload: rpcMissing ? undefined : (corePayload ?? undefined),
-    });
+    const catalog = await enrichEligibleAcademyCatalogCompanyIssuers(
+      buildEligibleAcademyCatalog({
+        locale,
+        blurbs: {
+          kompis_web: "",
+          kompis_bedrift: "",
+          sales_partner: "",
+        },
+        corePayload: rpcMissing ? undefined : (corePayload ?? undefined),
+      }),
+    );
 
     if (!rpcMissing && corePayload == null) {
       return NextResponse.json({ error: "courses_unavailable", ready: false, courses: [] }, { status: 503 });

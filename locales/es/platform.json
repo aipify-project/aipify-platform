@@ -2324,6 +2324,50 @@
       "retry": "Intentar de nuevo",
       "close": "Cerrar",
       "unread": "No leído"
+    },
+    "publicApplications": {
+      "title": "Solicitudes del programa de vendedores de Aipify",
+      "subtitle": "Revise las solicitudes del programa público de vendedores. Enviar una solicitud no concede derechos de venta ni privilegios adicionales de la cuenta.",
+      "loading": "Cargando solicitudes de vendedores",
+      "retry": "Intentar de nuevo",
+      "countLabel": "Solicitudes",
+      "emptyTitle": "Aún no hay solicitudes de vendedores",
+      "emptyBody": "Cuando alguien solicita el programa público de vendedores, la solicitud aparece aquí para revisión.",
+      "emptyAction": "Abrir la página del programa de vendedores",
+      "errorTitle": "No se pudieron cargar las solicitudes de vendedores",
+      "errorBody": "Ocurrió un error inesperado. Nuestro equipo ha sido notificado. Inténtelo de nuevo.",
+      "forbiddenTitle": "Sin acceso a las solicitudes de vendedores",
+      "forbiddenBody": "No tiene permiso para revisar las solicitudes públicas de vendedores. Pida acceso a un Super Admin si lo necesita.",
+      "colReference": "Referencia",
+      "colApplicant": "Solicitante",
+      "colCompany": "Empresa",
+      "colCountry": "País",
+      "colStatus": "Estado de la solicitud",
+      "colCertification": "Certificación",
+      "colSubmitted": "Enviada",
+      "unnamedApplicant": "Solicitante sin nombre visible",
+      "notReported": "No informado",
+      "dateEmpty": "—",
+      "dateInvalid": "Fecha no disponible",
+      "privacyFallback": "Revise solo los datos necesarios para tramitar la solicitud.",
+      "highlighted": "Solicitud seleccionada",
+      "partnerStatus": {
+        "certification_required": "Certificación requerida",
+        "pending": "Pendiente de revisión",
+        "approved": "Aprobada",
+        "certified": "Certificada",
+        "active": "Activa",
+        "suspended": "Suspendida",
+        "rejected": "Rechazada",
+        "unknown": "Estado no disponible"
+      },
+      "certificationStatus": {
+        "pending": "Pendiente",
+        "in_progress": "En curso",
+        "certified": "Certificada",
+        "failed": "No certificada",
+        "unknown": "Estado no disponible"
+      }
     }
   },
   "overview": {

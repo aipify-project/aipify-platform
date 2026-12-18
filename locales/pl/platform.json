@@ -9743,6 +9743,50 @@
       "retry": "Spróbuj ponownie",
       "close": "Zamknij",
       "unread": "Nieprzeczytane"
+    },
+    "publicApplications": {
+      "title": "Zgłoszenia do programu sprzedawców Aipify",
+      "subtitle": "Przeglądaj zgłoszenia z publicznego programu sprzedawców. Wysłanie zgłoszenia nie przyznaje prawa sprzedaży ani dodatkowych uprawnień konta.",
+      "loading": "Wczytywanie zgłoszeń sprzedawców",
+      "retry": "Spróbuj ponownie",
+      "countLabel": "Zgłoszenia",
+      "emptyTitle": "Brak zgłoszeń sprzedawców",
+      "emptyBody": "Gdy ktoś złoży zgłoszenie w publicznym programie sprzedawców, pojawi się ono tutaj do przeglądu.",
+      "emptyAction": "Otwórz stronę programu sprzedawców",
+      "errorTitle": "Nie udało się wczytać zgłoszeń sprzedawców",
+      "errorBody": "Wystąpił nieoczekiwany błąd. Nasz zespół został powiadomiony. Spróbuj ponownie.",
+      "forbiddenTitle": "Brak dostępu do zgłoszeń sprzedawców",
+      "forbiddenBody": "Nie masz uprawnień do przeglądania publicznych zgłoszeń sprzedawców. W razie potrzeby poproś Super Admina o dostęp.",
+      "colReference": "Numer referencyjny",
+      "colApplicant": "Wnioskodawca",
+      "colCompany": "Firma",
+      "colCountry": "Kraj",
+      "colStatus": "Status zgłoszenia",
+      "colCertification": "Certyfikacja",
+      "colSubmitted": "Wysłano",
+      "unnamedApplicant": "Wnioskodawca bez nazwy wyświetlanej",
+      "notReported": "Nie zgłoszono",
+      "dateEmpty": "—",
+      "dateInvalid": "Data niedostępna",
+      "privacyFallback": "Przeglądaj tylko dane potrzebne do rozpatrzenia zgłoszenia.",
+      "highlighted": "Wybrane zgłoszenie",
+      "partnerStatus": {
+        "certification_required": "Wymagana certyfikacja",
+        "pending": "Oczekuje na przegląd",
+        "approved": "Zatwierdzone",
+        "certified": "Certyfikowane",
+        "active": "Aktywne",
+        "suspended": "Zawieszone",
+        "rejected": "Odrzucone",
+        "unknown": "Status niedostępny"
+      },
+      "certificationStatus": {
+        "pending": "Oczekuje",
+        "in_progress": "W toku",
+        "certified": "Certyfikowane",
+        "failed": "Niecertyfikowane",
+        "unknown": "Status niedostępny"
+      }
     }
   },
   "driftHub": {
