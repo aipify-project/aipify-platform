@@ -1,5 +1,5 @@
 AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_STAGING_WAITLIST_YES_PACK
-Owner: Agent 1 | 2026-12-18
+Owner: Agent 1 | 2026-12-19
 Status: CANDIDATE ONLY — do not apply until the owner pastes the exact Staging token.
 Environment: Staging Core ONLY — auedugihkduoaikfusqe
 Production Core qbcqoixhrvhnuwphefvw: NOT authorized by this pack.
@@ -7,18 +7,14 @@ Stripe / live mass email / Production protected writes: NOT included.
 Do not re-apply Staging invite writer, variants JSON, or invite email transport.
 
 ────────────────────────────────────────
-PREREQUISITE (already LIVE on Staging — do not re-run)
+READ-ONLY PREFLIGHT 19.12.2026
 ────────────────────────────────────────
-- YES_SP_SELLER_INVITE_WRITER_STAGING applied
-- YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING applied
-- YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING armed for authorized Staging inboxes only
-- create_sales_partner_seller_invitation / accept_sales_partner_seller_invitation /
-  decide_sales_partner_seller_application / activate_sales_partner_seller_seat present
-
-Read-only preflight (before apply):
-- membership status check currently allows active|inactive|invited|removed (waitlist absent)
+- invite writer LIVE
+- variants JSON LIVE
+- membership status check still allows active|inactive|invited|removed
+- waitlist absent
 - create invitation still capacity-gated on Staging writer V1
-- no waitlist membership rows expected before first apply
+- Staging waitlist functional verification cannot complete until this token is granted
 
 ────────────────────────────────────────
 A) INVITE CAPACITY + WAITLIST V2 — STAGING
@@ -35,7 +31,6 @@ Impact:
 - Membership status check adds waitlist
 - Create invitation no longer fails when active seats are full
 - Accept / approve at capacity places waitlist membership (no sales rights)
-- APP already skips seat activation when Core returns waitlisted
 Does NOT send email. Does NOT change Stripe. Does NOT grant extra seats.
 
 Forward (after exact YES):
@@ -44,17 +39,15 @@ Forward (after exact YES):
 
 Postchecks:
 - status check includes waitlist
-- create invitation at full capacity → persisted=true (not capacity_reached)
+- create invitation at full capacity → persisted=true
 - accept at full capacity → membership_status=waitlist · waitlisted=true
 - approve application at full capacity → waitlisted=true · no extra active seat
 - waitlist membership cannot activate sales links / commissions
-- concurrent last-seat accept/approve: only remaining seats become active
-- duplicate accept remains idempotent
+- existing active sellers, suspended sellers, and historical commercial data preserved
 
 Rollback:
 - Fails closed if any waitlist membership rows exist
 - Restores V1 create capacity gate and prior accept/decide functions
-- Does not delete invitation or application history
 
 ────────────────────────────────────────
 ASK
@@ -62,15 +55,3 @@ ASK
 Reply with the exact line:
 
 YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
-
-GIT_COMMIT_SHA: 6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e
-SQL SHA256 values above are authoritative and unchanged.
-
-GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_STAGING_WAITLIST_YES_PACK.text
-GITHUB_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
-GITHUB_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
-GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_RESULT.text

@@ -1,6 +1,6 @@
 AIPIFY — AGENT 1 → AGENT 2 HANDOFF
 Staging demo merchant subscription and entitlement
-18 December 2026
+19 December 2026
 
 Environment: Staging Core auedugihkduoaikfusqe
 No Production changes.
@@ -14,30 +14,22 @@ Preserved:
 - capacity 100
 - published products 2
 - published terms version 1
+- stored program_key=tenant_commercial (not renamed)
 
 Verified:
-- get_sales_partner_program_license_snapshot ok=true · status=active
-- assert_sales_partner_seller_capacity ok=true · active_seller_count=2 · seats_remaining=98
 - APP commercial panel access uses the license snapshot; status=active is operational
-- owner Auth user exists for the merchant organization
-
-Not changed:
-- license status was not UPDATEd
-- no paid_subscription overwrite
-- no admin_manual grant over the existing active license
-- products and terms version 1 were not rewritten
+- capacity active_seller_count=2 · seats_remaining=98
+- variants JSON setter/list re-verify PASS and original variants restored
+- seller B product materials ok; other-program packages denied
 
 Known gap:
-- tenant_modules.sales_partner_commercial projection is absent
-- live projection helper requires program_key=tenant_sales_partner_program
-- live program_key is tenant_commercial
-- helper invoke no-oped; program_key was not rewritten
-
-Landing fixture a001 / program c001 is a separate Staging recruitment fixture
-and is not this two-product merchant.
+- tenant_modules.sales_partner_commercial projection is still absent
+- live helper still requires program_key=tenant_sales_partner_program
+- candidate dual-key projection SQL is prepared and YES-blocked
+- recruitment landing row remains absent on this demo merchant
+- landing fixture a001 is the published recruitment/terms v2 merchant
 
 Agent 2 may use this Staging merchant for APP commercial panel testing against
-the existing operational license snapshot. Authenticated browser login was not
-available in this pass (VISUAL_QA_BLOCKED).
+the existing operational license snapshot.
 
 END OF HANDOFF.

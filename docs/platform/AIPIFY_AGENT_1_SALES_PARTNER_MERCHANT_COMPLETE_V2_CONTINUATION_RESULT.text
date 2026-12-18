@@ -1,0 +1,92 @@
+AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT
+Owner: Agent 1 | 2026-12-19
+OVERALL_COMPLETE=false
+Feature owner: PARTNERS / tenant commercial APP
+
+================================================================================
+1. MODULE PROJECTION MISMATCH
+================================================================================
+Root cause:
+- Merchant writers resolve kind=tenant_commercial
+- Staging stores program_key=tenant_commercial
+- Production stores program_key=tenant_sales_partner_program
+- Projection helper, payment lookup, and admin_assign lookup require the paid key
+- Staging helper invoke no-ops; Staging module_rows=[]
+- Unique (owner_tenant_id, program_key) means a paid/admin writer can insert a second
+  tenant_commercial program on a Staging merchant that already has the merchant key
+
+Resolution prepared, not applied:
+- Candidate accepts both stored keys for operational kind=tenant_commercial
+- Existing program_key values are not renamed
+- New programs still insert tenant_sales_partner_program
+- License + program remain SoR; module projection alone never grants access
+- Staging YES required: YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
+- SQL SHA256: ee2b102285cc001964cc59774b3e7e8d96e3c0a512be8fb7e2cc4b3bf6e16191
+- Ordinary code documents acceptedStoredProgramKeys; no parallel entitlement system
+
+================================================================================
+2. STAGING VERIFICATION
+================================================================================
+Variants JSON: PASS
+- column + setter LIVE
+- monthly+annual persist
+- fixed + percent commission modes persist
+- original variants restored
+- demo merchant still has 2 published products
+
+Invitation email transport:
+- contract test PASS · fail-closed without Staging gates
+- prior Staging inbox receipt remains verified on the allowlisted owner mailbox
+- this pass did not re-send: local Resend/transport env was not armed
+
+Waitlist:
+- status check still active|inactive|invited|removed
+- waitlist ABSENT on Staging and Production
+- functional waitlist verification BLOCKED until YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+
+================================================================================
+3. AUTHENTICATED JOURNEYS
+================================================================================
+Staging invite → accept → canonical Auth seller membership: PASS
+Staging application → approve → canonical Auth seller membership: PASS
+Capacity a001 10/3/7 and 063c 100/2/98: PASS
+Seller terms own program PASS · other program Forbidden: PASS
+Product materials authorized seller PASS · other-program packages denied: PASS
+Authorized companies isolation PASS
+Cleanup restored memberships to 8 · journey orgs/customers removed
+Existing customer records, suspended-seller policy, and historical commercial data preserved
+
+Production:
+- identity + invite writer LIVE
+- memberships=1 program_owner with organization-id seller_user_id (not rewritten)
+- active sellers=0 · capacity 10/0/10
+- published terms=0 · published landings=0
+- full invite/application journey remains blocked until the merchant publishes terms and landing
+- no Production membership inserted
+
+Authenticated browser UI: VISUAL_QA_BLOCKED
+
+================================================================================
+4. COORDINATION
+================================================================================
+Agent 2: Staging a001 has published landing + terms v2. Demo merchant 063c has terms v1 and no landing.
+Production merchant has neither published terms nor landing. Agent 1 will not fabricate that content.
+
+Agent 7: not notified of a Production seller membership because none exists.
+Staging catalog remains fail-closed partner_not_eligible. A company course issued by 063c is now published;
+SHOW remains blocked by CSP eligibility, not membership identity.
+
+================================================================================
+5. REMAINING YES
+================================================================================
+Staging:
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+
+Production after Staging proofs:
+YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_PRODUCTION
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+
+OVERALL_COMPLETE=false until remaining functional journeys pass.

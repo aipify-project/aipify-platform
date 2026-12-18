@@ -1,0 +1,98 @@
+AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK
+Owner: Agent 1 | 2026-12-19
+Status: PREPARED — do not apply until the owner pastes the exact Production tokens.
+Environment: Production Core qbcqoixhrvhnuwphefvw ONLY after the listed Staging proofs.
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+Already LIVE on Production — do not re-apply:
+- YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
+- YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+- YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+
+────────────────────────────────────────
+STAGING PROOF STATUS 19.12.2026
+────────────────────────────────────────
+- Variants JSON Staging re-verify PASS: monthly+annual persist, fixed+percent commission modes, original variants restored
+- Invitation email transport: prior Staging inbox receipt on the allowlisted owner mailbox remains the proof;
+  local re-send was not armed in this pass (no Resend key / transport env)
+- Waitlist Staging functional verification BLOCKED until YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+- Dual program-key module projection Staging apply BLOCKED until YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
+
+────────────────────────────────────────
+A) PRODUCT VARIANTS JSON — PRODUCTION
+────────────────────────────────────────
+Staging proof: PASS 19.12.2026
+Production live: variants_json ABSENT · setter ABSENT
+
+Token (reply exactly):
+YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+
+File: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+SHA256: 08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
+Rollback: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+SHA256: 1f5a68b4227c831ecef0fa1629c830083827a9924f9439f9eb64793463a45035
+
+After SQL apply on Production APP:
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1
+  MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
+  AIPIFY_STAGING_MERCHANT_GATES must remain unset on Production
+
+────────────────────────────────────────
+B) DUAL PROGRAM-KEY MODULE PROJECTION — PRODUCTION
+────────────────────────────────────────
+Prerequisite: Staging apply + proof under
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
+
+Production currently uses program_key=tenant_sales_partner_program and already has a module row.
+This candidate still belongs on Production so payment/admin writers reuse either stored key
+and never insert a second tenant_commercial program. Do not rename the Production key.
+
+Token (reply exactly, after Staging proof):
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_PRODUCTION
+
+File: supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
+SHA256: ee2b102285cc001964cc59774b3e7e8d96e3c0a512be8fb7e2cc4b3bf6e16191
+Rollback: supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.rollback.sql
+SHA256: b55d1a9b4ced3dd7fc1f6a65eb3d3cad8c43dc5730b8b3a518b87ecf5eba88f4
+Verify: supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.verify.sql
+SHA256: e2531659fca5d4434ae2d28206d44ce5e27842b9580bbb481fb8ebdfac24efba
+
+────────────────────────────────────────
+C) INVITE CAPACITY + WAITLIST V2 — PRODUCTION
+────────────────────────────────────────
+Prerequisite: Staging waitlist apply + proof under
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+Production invite writer is already LIVE.
+
+Token (reply exactly, after Staging waitlist proof):
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
+
+File: supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+SHA256: 4ce2a0ea40e46d85738eedddb179afb90bad13ee9ec092b6618de9f8aca910b4
+Rollback: supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
+SHA256: 87edef9fad18049543bf71d1429015522bd2752801b3668a2b2d92e00db95d86
+
+────────────────────────────────────────
+D) INVITE EMAIL TRANSPORT — PRODUCTION
+────────────────────────────────────────
+Later / separate. Production send remains closed.
+Token (only after Production writer/variants proof and owner mailbox scope):
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+
+────────────────────────────────────────
+ASK
+────────────────────────────────────────
+Ready now, after Staging variants proof:
+
+YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+
+Not ready until Staging tokens and proofs:
+
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+
+Then later:
+
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_PRODUCTION
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION

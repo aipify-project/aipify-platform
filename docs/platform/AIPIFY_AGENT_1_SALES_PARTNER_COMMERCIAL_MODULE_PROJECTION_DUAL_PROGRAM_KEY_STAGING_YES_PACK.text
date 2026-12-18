@@ -1,0 +1,71 @@
+AIPIFY_AGENT_1_SALES_PARTNER_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING_YES_PACK
+Owner: Agent 1 | 2026-12-19
+Status: CANDIDATE ONLY — do not apply until the owner pastes the exact Staging token.
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production Core qbcqoixhrvhnuwphefvw: NOT authorized by this pack.
+Do not rename stored program keys. Do not introduce a parallel entitlement system.
+
+────────────────────────────────────────
+LIVE MISMATCH (read-only, 19.12.2026)
+────────────────────────────────────────
+- Staging tenant_commercial programs store program_key=tenant_commercial
+- Production tenant_commercial program stores program_key=tenant_sales_partner_program
+- Merchant resolver selects by kind=tenant_commercial only
+- Live helper / payment lookup / admin_assign lookup require program_key=tenant_sales_partner_program
+- Staging module_rows for sales_partner_commercial are empty; helper invoke no-ops
+- Production already has an enabled/licensed module row because its stored key matches the helper
+- Unique program constraint is (owner_tenant_id, program_key), so a paid/admin writer that
+  looks up only the paid key can insert a second tenant_commercial program on Staging
+- APP commercial panel uses the license snapshot; module projection alone never grants access
+- Branding assert on Staging and Production currently uses license SoR
+
+────────────────────────────────────────
+A) DUAL PROGRAM-KEY MODULE PROJECTION — STAGING
+────────────────────────────────────────
+Token (reply exactly):
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
+
+File: supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
+SHA256: ee2b102285cc001964cc59774b3e7e8d96e3c0a512be8fb7e2cc4b3bf6e16191
+Rollback: supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.rollback.sql
+SHA256: b55d1a9b4ced3dd7fc1f6a65eb3d3cad8c43dc5730b8b3a518b87ecf5eba88f4
+Verify: supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.verify.sql
+SHA256: e2531659fca5d4434ae2d28206d44ce5e27842b9580bbb481fb8ebdfac24efba
+
+Impact:
+- Helper projects for operational kind=tenant_commercial when stored program_key is
+  tenant_commercial OR tenant_sales_partner_program
+- Payment and admin-assign reuse the existing tenant_commercial program and keep its stored key
+- New programs still insert program_key=tenant_sales_partner_program
+- Staging activate also calls the helper after success (Production activate already does)
+- Identity canonicalization on activate is preserved
+- One-shot projection for already-operational commercial programs
+Does NOT rename program_key. Does NOT UPDATE license status as a bypass.
+Does NOT create licenses, payments, sellers, or free grants.
+Does NOT change capacity, products, terms, or landing rows.
+
+Forward (after exact YES):
+  node scripts/supabase-apply-sql.mjs exec --project auedugihkduoaikfusqe --file \
+    supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
+
+Postchecks:
+- helper accepts both stored keys
+- stored program_key values unchanged
+- Staging demo merchant 063c and landing fixture a001 receive module projection
+- demo merchant capacity 100, two published products, terms v1 preserved
+- APP license snapshot remains the operational SoR
+
+Rollback:
+  node scripts/supabase-apply-sql.mjs exec --project auedugihkduoaikfusqe --file \
+    supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.rollback.sql
+Rollback restores helper/lookup key filters. Projected module rows are retained.
+
+────────────────────────────────────────
+ASK
+────────────────────────────────────────
+Reply with the exact line:
+
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
+
+Production apply remains a later separate token after Staging proof:
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_PRODUCTION
