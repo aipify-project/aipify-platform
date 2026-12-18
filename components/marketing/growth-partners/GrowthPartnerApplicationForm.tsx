@@ -46,6 +46,8 @@ const LABEL_CLASS = "block text-sm font-medium text-aipify-text-secondary";
 type Props = {
   labels: GrowthPartnerFormLabels;
   verificationLabels: HumanVerificationLabels;
+  /** Applicant UI locale — used for confirmation email language. */
+  locale?: string;
   id?: string;
 };
 
@@ -60,6 +62,7 @@ function asRecord(value: unknown): Record<string, unknown> {
 export default function GrowthPartnerApplicationForm({
   labels,
   verificationLabels,
+  locale = "en",
   id = "seller-application-form",
 }: Props) {
   const [step, setStep] = useState<Step>(1);
@@ -327,6 +330,7 @@ export default function GrowthPartnerApplicationForm({
         body: JSON.stringify(
           guardFields(email, {
             ...payload,
+            preferred_locale: locale,
             _honeypot: data.get("_honeypot"),
           }),
         ),
@@ -341,8 +345,15 @@ export default function GrowthPartnerApplicationForm({
       }
 
       const raw = asRecord(json);
-      const profileId = typeof raw.profile_id === "string" ? raw.profile_id : null;
-      setReferenceId(profileId);
+      const applicationReference =
+        typeof raw.application_reference === "string" && raw.application_reference.trim()
+          ? raw.application_reference.trim()
+          : null;
+      // Never show raw UUIDs to applicants — fall back to omitting the reference line.
+      const looksLikeUuid =
+        !!applicationReference &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(applicationReference);
+      setReferenceId(looksLikeUuid ? null : applicationReference);
       setRedirectPath(result.redirectPath ?? "/app/growth-partner");
       clearDraft();
       setStatus("success");
@@ -396,7 +407,7 @@ export default function GrowthPartnerApplicationForm({
 
         <Link
           href={redirectPath}
-          className="mt-6 flex w-full items-center justify-center rounded-xl bg-aipify-companion px-6 py-4 text-base font-semibold text-white shadow-sm transition hover:bg-aipify-companion-hover"
+          className="mt-6 flex w-full items-center justify-center rounded-xl bg-[#7C3AED] px-6 py-4 text-base font-semibold !text-white shadow-sm transition hover:bg-[#6D28D9]"
         >
           {labels.successPortalCta}
         </Link>
@@ -713,7 +724,7 @@ export default function GrowthPartnerApplicationForm({
         <button
           type="submit"
           disabled={status === "loading"}
-          className="rounded-xl bg-aipify-companion px-6 py-4 text-base font-semibold text-white shadow-sm transition hover:bg-aipify-companion-hover disabled:opacity-60 sm:min-w-[200px]"
+          className="rounded-xl bg-[#7C3AED] px-6 py-4 text-base font-semibold !text-white shadow-sm transition hover:bg-[#6D28D9] disabled:opacity-60 sm:min-w-[200px]"
         >
           {status === "loading" ? labels.submitting : step === 3 ? labels.submit : labels.continue}
         </button>

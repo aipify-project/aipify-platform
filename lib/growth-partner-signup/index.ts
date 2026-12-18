@@ -1,5 +1,11 @@
 export * from "./constants";
 export { sanitizePublicSellerSignupError } from "./public-signup-errors";
+export {
+  deliverGpSellerConfirmationEmail,
+  notifyGpAdminsOfNewApplication,
+  renderGpSellerConfirmationEmail,
+  resolveGpSellerEmailLocale,
+} from "./confirmation-email";
 
 export type GrowthPartnerTrainingModule = {
   moduleKey: string;

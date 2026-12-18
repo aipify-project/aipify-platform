@@ -1,0 +1,86 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_REGISTRATION_COMPLETE_FUNCTIONAL_CLOSURE_V2 — RESULT
+Date: 2026-12-18
+SQL_HOTFIX_COMPLETE = true (phone JSON-op; not re-applied)
+OVERALL_COMPLETE = false
+
+======================================================================
+ROOT CAUSE — CONFIRMATION EMAIL
+======================================================================
+ROOT_CAUSE_EMAIL_IDENTIFIED = true
+
+Chain break:
+  Registration UI success (NO copy promised email)
+  → POST /api/marketing/growth-partner-signup
+  → RPC complete_growth_partner_public_signup (persist OK)
+  → NO call to communication / Resend transport
+  → No template render, no provider submission, no delivery events
+
+Repair implemented (ordinary code; reuses CSP Resend sendCspOnboardingEmail):
+  lib/growth-partner-signup/confirmation-email.ts
+  route wires deliverGpSellerConfirmationEmail + notifyGpAdminsOfNewApplication
+  Friendly application_reference = customers.customer_number (no UUID in UI)
+  Localized Selger / Selgerpanel success copy; purple CTA !text-white
+
+CONFIRMATION_EMAIL_SENT = pending_deploy_and_e2e
+CONFIRMATION_EMAIL_DELIVERED = false (inbox not yet verified)
+INBOX_RECEIPT_VERIFIED = false
+PLATFORM_NOTIFICATION_VERIFIED = pending (requires CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS)
+
+======================================================================
+CLASSIFICATION
+======================================================================
+Seller registration inserts customers with customer_type=company status=active
+and companies often named "My Company" (auth auto-provision), while GP profile
+holds certification_required. Platform customers RPC counted all orgs; active
+summary only counted paid subscriptions → mismatch (SELLERS 0 vs many customers /
+attention rows).
+
+SQL candidate prepared (owner YES required):
+  _is_seller_only_applicant + filter get_platform_portal_customers
+  list_platform_public_seller_applications for Platform visibility
+
+SELLER_CLASSIFICATION_CORRECT = false (awaiting YES apply)
+CUSTOMER_COUNTERS_CORRECT = false
+SELLER_COUNTERS_CORRECT = false
+SELLER_APPLICATION_VISIBLE = false
+
+======================================================================
+CLEANUP YES
+======================================================================
+RO verified five targets. Consolidated Production YES pack published.
+Cleanup not applied until owner token.
+
+UNONIGHT_PRESERVED = true (guarded; not deleted)
+EXISTING_ACCOUNTS_PRESERVED = true for svein auth (cleanup preserves non-example auth)
+PRODUCTION_TEST_CLEANUP_COMPLETE = false
+
+======================================================================
+ACCEPTANCE MATRIX (current)
+======================================================================
+ROOT_CAUSE_EMAIL_IDENTIFIED = true
+REGISTRATION_CORE_VERIFIED = true (prior phone hotfix; persist works)
+CONFIRMATION_EMAIL_SENT = false
+CONFIRMATION_EMAIL_DELIVERED = false
+INBOX_RECEIPT_VERIFIED = false
+PLATFORM_NOTIFICATION_VERIFIED = false
+SELLER_APPLICATION_VISIBLE = false
+SELLER_CLASSIFICATION_CORRECT = false
+CUSTOMER_COUNTERS_CORRECT = false
+SELLER_COUNTERS_CORRECT = false
+SELLER_APPROVAL_FLOW_VERIFIED = false
+SELLER_LOGIN_VERIFIED = false
+SELLER_PANEL_ACCESS_VERIFIED = false
+ACADEMY_ONBOARDING_VERIFIED = false
+CERTIFICATION_GATES_VERIFIED = false
+PRODUCTION_TEST_CLEANUP_COMPLETE = false
+UNONIGHT_PRESERVED = true
+EXISTING_ACCOUNTS_PRESERVED = true
+PRODUCTION_BROWSER_E2E_VERIFIED = false
+OVERALL_COMPLETE = false
+
+NEXT:
+1. Owner YES token for cleanup + classification SQL
+2. Merge/deploy ordinary email+UX code
+3. Production browser E2E with real inbox + admin notify evidence
+
+END OF RESULT.
