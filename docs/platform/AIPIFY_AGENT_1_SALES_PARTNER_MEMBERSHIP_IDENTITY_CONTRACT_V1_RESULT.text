@@ -45,8 +45,11 @@ Production qbcqoixhrvhnuwphefvw:
 No organization IDs were rewritten. No Production rows were changed.
 
 4. WRITER AND RPC CORRECTION (CANDIDATE — NOT APPLIED)
+GIT_COMMIT_SHA: 5d074befe40027dca944caf1e02f9b0f4b92a2d1
 SQL: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
 SHA256: a2a4f712e0ae45fca6c2cfe8029a8554013a5068a72d7130a84583b0c6a1037e
+GITHUB_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
 Rollback SHA256: 56a8ca246fd9e74a99f254fc53e45e01421e1b3b992d0abe991e011a07fa6036
 Verify SHA256: 7a046ab099c0fe875e07ee72cf1bd574fe1ed719dfe7fe341dcb5fd4805e63fe
 Live license insert block matched on Staging and Production before hashing.

@@ -80,4 +80,16 @@ YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
 Production apply remains blocked until Staging verification passes and a
 separate exact Production YES is given.
 
-GIT_COMMIT_SHA: PENDING_PUSH
+GIT_COMMIT_SHA: 5d074befe40027dca944caf1e02f9b0f4b92a2d1
+SQL SHA256 values above are authoritative and unchanged.
+
+GITHUB_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_STAGING_YES_PACK.text
+GITHUB_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+GITHUB_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.rollback.sql
+GITHUB_VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.verify.sql
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
