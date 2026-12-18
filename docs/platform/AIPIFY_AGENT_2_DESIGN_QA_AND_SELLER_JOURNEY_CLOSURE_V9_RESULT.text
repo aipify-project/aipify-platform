@@ -77,7 +77,7 @@ npx --yes tsx lib/sales-partner-commercial-product/sp-writer-gate-matrix.contrac
 ────────────────────────────────────────
 STATUS FLAGS
 ────────────────────────────────────────
-CODE_LIVE: pending merge of https://github.com/aipify-project/aipify-platform/pull/744 (HEAD 82e2359b0)
+CODE_LIVE: YES — see RELEASE
 VISUAL_QA: BLOCKED
 AUTH_UI_E2E: BLOCKED
 WRITER_E2E: BLOCKED
@@ -90,3 +90,19 @@ NEXT
 1) Merge ordinary code when CI + both Preview READY on HEAD
 2) Owner D06 visual compare + optional Staging writer YES (Agent 4 pack)
 3) COMPLETE=YES only after full SP journey evidence or explicit owner deferral
+
+────────────────────────────────────────
+RELEASE
+────────────────────────────────────────
+- PR: https://github.com/aipify-project/aipify-platform/pull/744 MERGED
+- Merge SHA: 9b41e7708696ab892bdea723d8e42d5fd66c048e
+- Feature HEAD: e84cad65a48ef326399208bc45d215d1ef9362bf
+- Preview both READY on e84cad65a before merge
+  - aipify-platform dpl_2KqWv3tYzAeXhDdBxeWMm653NLg1
+  - aipify-platform-iz5z dpl_8bkZJKX5suJNX8H531Sy5G6vWHn3
+- Production both READY on merge SHA 9b41e7708
+  - aipify-platform dpl_FhsqeXMPnuknCBkpJXpqACxuMkyd (app.aipify.ai)
+  - aipify-platform-iz5z dpl_GiHSWLhuVcUm5fXPczH4Ve3prrBE (aipify.ai / www.aipify.ai)
+- CODE_LIVE: YES (ordinary UI)
+- VISUAL_QA_BLOCKED / E2E_BLOCKED / WRITER_E2E_BLOCKED unchanged
+- COMPLETE: NO
