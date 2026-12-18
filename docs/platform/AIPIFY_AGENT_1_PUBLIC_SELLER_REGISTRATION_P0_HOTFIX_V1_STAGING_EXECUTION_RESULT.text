@@ -1,0 +1,68 @@
+AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1 — STAGING EXECUTION RESULT
+Date: 2026-12-18
+Owner YES: YES PUBLIC_SELLER_REGISTRATION_PHONE_JSON_OP_HOTFIX_V1 STAGING f060aac596f258c5debeb21e506d67d5f79b2247a865fd549eb9ce568e004995
+
+======================================================================
+STAGING SQL APPLY
+======================================================================
+Project: auedugihkduoaikfusqe
+Candidate SHA256 verified match before apply:
+  f060aac596f258c5debeb21e506d67d5f79b2247a865fd549eb9ce568e004995
+
+Applied (Management API split: function body, then revoke/grant):
+  complete_growth_partner_public_signup(jsonb) REPLACE with parenthesized phone extract
+
+Post-apply pattern check:
+  has_bad=false
+  has_fixed=true
+
+Staging schema parity repairs required for E2E (Staging drift vs Production; NOT in Production YES):
+  1) alter table public.customers alter column id set default gen_random_uuid();
+     (Production already had this default)
+  2) create table public.aipify_tenant_profiles (... unique tenant_id)
+     (missing on Staging; present on Production)
+
+======================================================================
+STAGING AUTHENTICATED E2E (Core harness)
+======================================================================
+Disposable harness: public._public_seller_reg_p0_staging_e2e() — run then dropped.
+
+Results (ok=true):
+  PHONE_EXPR_NO_US                  PASS  (+47 90011223 / +1 2025550199)
+  CORE_BODY_FIXED                   PASS
+  MERCHANT_PATTERN_CLEAN            PASS
+  NEW_SELLER_REGISTRATION           PASS  partner_status=certification_required, certification_status=pending, redirect=/app/growth-partner
+  DUPLICATE_PROTECTION_IDEMPOTENT   PASS
+  INTL_PHONE_REGISTRATION           PASS  +1 2025550199
+  EXISTING_ACCOUNT_LINK             PASS  existing_app_tenant=true; company slug preserved
+  NO_ORPHANS_AFTER_FAILED_REG       PASS  email mismatch rolls back; no users/gp rows
+  CSP_DUPLICATE_GUARD               PASS  csp_seller_exists
+  TERMS_ACCEPTANCE_REQUIRED         PASS
+  DELETED_EMAIL_REUSE               PASS  delete auth → re-create same email → signup ok
+
+App-layer (already CODE_LIVE via #1109 / aef9fd484):
+  Postgres error sanitization unit test PASS
+  SQL candidate contract test PASS
+  Norwegian successTitle/successBody seller copy PASS
+
+======================================================================
+FLAGS AFTER STAGING
+======================================================================
+ROOT_CAUSE_IDENTIFIED = true
+CORE_REGISTRATION_REPAIRED = true (Staging)
+NEW_SELLER_REGISTRATION_VERIFIED = true (Staging Core)
+EXISTING_ACCOUNT_REGISTRATION_VERIFIED = true (Staging Core)
+DELETED_EMAIL_REUSE_VERIFIED = true (Staging Core)
+NO_ORPHANED_IDENTITIES_VERIFIED = true (Staging Core)
+APPLICATION_EMAIL_VERIFIED = false (transport out of scope / not exercised)
+PLATFORM_APPROVAL_VERIFIED = false (Platform UI approval cycle not exercised in this Core harness)
+SELLER_LOGIN_VERIFIED = partial (auth.users email_confirmed + redirect_path=/app/growth-partner + users/gp links verified; browser session not opened)
+ACADEMY_ACCESS_VERIFIED = partial (certification_required / pending gates verified; Academy UI not opened)
+MERCHANT_REGISTRATION_REGRESSION_PASSED = true (pattern scan + function presence)
+PRODUCTION_E2E_VERIFIED = false
+CODE_LIVE = true (app layer)
+OVERALL_COMPLETE = false
+
+Awaiting Production YES before Production SQL apply + Production E2E.
+
+END OF STAGING EXECUTION RESULT.
