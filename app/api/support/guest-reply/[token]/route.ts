@@ -71,12 +71,39 @@ export async function POST(request: NextRequest, context: Ctx) {
       { status, headers: NOINDEX },
     );
   }
+
+  let adminEmail: {
+    attempted: boolean;
+    recipientCount: number;
+    emailStatus: string;
+    deliveryStatus: string;
+    reason: string;
+  } | null = null;
+  const ticketId = result.ticketId;
+  const ticketNumber = result.ticketNumber;
+  if (ticketId && ticketNumber) {
+    const { dispatchSupportInboundAdminEmail } = await import(
+      "@/lib/platform-portal/support-center/inbound-admin-email-dispatch"
+    );
+    adminEmail = await dispatchSupportInboundAdminEmail({
+      ticketId,
+      ticketNumber,
+      ticketStatus: null,
+      body: message,
+      messageId: result.messageId,
+    });
+  }
+
   return NextResponse.json(
     {
       ok: true,
       messageId: result.messageId,
       deliveryStatus: result.deliveryStatus,
       channel: "secure_web_guest_reply",
+      admin_notification: adminEmail,
+      admin_ok:
+        adminEmail != null &&
+        (adminEmail.emailStatus === "sent" || adminEmail.emailStatus === "queued"),
     },
     { headers: NOINDEX },
   );

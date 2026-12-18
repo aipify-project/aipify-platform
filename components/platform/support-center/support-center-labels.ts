@@ -203,6 +203,8 @@ export type SupportCenterLabels = {
     draftSaved: string;
     sendReply: string;
     sendReplySaved: string;
+    sendReplyEmailDelivered: string;
+    sendReplyEmailFailed: string;
     sendReplyCorePending: string;
     emailOff: string;
     closedCaseRule: string;

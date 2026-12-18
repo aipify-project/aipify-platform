@@ -10080,7 +10080,9 @@
       "attachSignature": "Bifoga signatur",
       "signatureAttached": "Signaturen har bifogats utkastet.",
       "sendReply": "Skicka svar",
-      "sendReplySaved": "Svaret har publicerats i kundens inkorg. E-post skickades inte.",
+      "sendReplySaved": "Svaret har publicerats i kundens inkorg.",
+      "sendReplyEmailDelivered": "Svaret har publicerats och e-post har levererats till kunden.",
+      "sendReplyEmailFailed": "Svaret har publicerats i inkorgen, men e-post till kunden levererades inte.",
       "sendReplyCorePending": "Kundsvar är inte tillgängligt i den här miljön ännu.",
       "closedCaseRule": "Ärendet är stängt. Återöppna det innan du skickar ett nytt kundersvar. Interna anteckningar finns kvar och meddelar aldrig kunden.",
       "closedCaseNoReply": "Kundersvar är pausade medan ärendet är stängt."

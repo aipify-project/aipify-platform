@@ -9809,7 +9809,9 @@
       "attachSignature": "Legg ved signatur",
       "signatureAttached": "Signaturen er lagt ved utkastet.",
       "sendReply": "Send svar",
-      "sendReplySaved": "Svaret er publisert i kundens innboks. E-post ble ikke sendt.",
+      "sendReplySaved": "Svaret er publisert i kundens innboks.",
+      "sendReplyEmailDelivered": "Svaret er publisert, og e-post er levert til kunden.",
+      "sendReplyEmailFailed": "Svaret er publisert i innboksen, men e-post til kunden ble ikke levert.",
       "sendReplyCorePending": "Kundesvar er ikke tilgjengelig i dette miljøet ennå.",
       "closedCaseRule": "Saken er lukket. Åpne den på nytt før du sender et nytt kundesvar. Interne notater er tilgjengelige og varsler aldri kunden.",
       "closedCaseNoReply": "Kundesvar er satt på pause mens saken er lukket."

@@ -10077,7 +10077,9 @@
       "attachSignature": "Attach signature",
       "signatureAttached": "Signature attached to the draft.",
       "sendReply": "Send reply",
-      "sendReplySaved": "Reply posted to the customer inbox. Email was not sent.",
+      "sendReplySaved": "Reply posted to the customer inbox.",
+      "sendReplyEmailDelivered": "Reply posted and email delivered to the customer.",
+      "sendReplyEmailFailed": "Reply posted to the inbox, but the customer email was not delivered.",
       "sendReplyCorePending": "Sending a customer reply is not available in this environment yet.",
       "closedCaseRule": "This case is closed. Reopen it before sending another customer reply. Internal notes stay available and never notify the customer.",
       "closedCaseNoReply": "Customer replies are paused while the case is closed."

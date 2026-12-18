@@ -327,6 +327,8 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
       "draftSaved",
       "sendReply",
       "sendReplySaved",
+      "sendReplyEmailDelivered",
+      "sendReplyEmailFailed",
       "sendReplyCorePending",
       "emailOff",
       "closedCaseRule",
