@@ -249,8 +249,8 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
   const structure = (() => {
     if (loading || !view) {
       return (
-        <div className="flex min-h-24 items-center justify-center">
-          <AipifyLoader centered />
+        <div className="flex min-h-10 items-center justify-center py-2">
+          <AipifyLoader size="xs" centered={false} showActivePulse={false} />
         </div>
       );
     }

@@ -285,7 +285,7 @@ export function SalesPartnerDashboardActivityPanel({ labels }: Props) {
 
           {loading ? (
             <div className="flex min-h-24 items-center justify-center">
-              <AipifyLoader centered />
+              <AipifyLoader size="xs" centered={false} showActivePulse={false} />
             </div>
           ) : unavailable ? (
             <p className="text-sm text-[#64748B]" role="status">
