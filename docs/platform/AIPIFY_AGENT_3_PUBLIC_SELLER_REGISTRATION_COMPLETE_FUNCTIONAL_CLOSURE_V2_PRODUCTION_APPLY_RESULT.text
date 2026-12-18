@@ -64,29 +64,37 @@ Communication Center wiring LIVE in Production ancestry:
   - delivery history + idempotency keys on signup route
   - /platform/communications?tab=settings status panel
 
-OWNER ACTION REQUIRED (blocks OVERALL_COMPLETE):
-  Confirm the authorized administrator notification recipient mailbox for
-  Aipify public seller recruitment, then set Platform Communication Center
-  deploy settings (CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS)
-  on BOTH aipify-platform and aipify-platform-iz5z Production.
-  Observed platform_admins candidate (not applied): support@aipify.ai
-  Do not use hardcoded addresses in code.
-  Public page LIVE: https://aipify.ai/growth-partners (browser verified)
+Admin notify env NOW present on BOTH Production projects
+(CSP_ADMIN_NOTIFY_EMAILS + GP_SELLER_ADMIN_NOTIFY_EMAILS encrypted).
+Support intake admin notify Production proof: recipientCount=1, emailStatus=sent.
+Seller recruitment admin/confirmation still needs authenticated signup E2E
++ owner inbox confirmation (no seller application after cleanup).
 
-Cleanup/classification re-verified RO on qbcqoixhrvhnuwphefvw:
+Cleanup/classification re-verified RO on qbcqoixhrvhnuwphefvw (resume):
   cancelled_five=5 · Unonight active · svein_auth=1 · gp_total=0
-  commercial_visible_proxy=1 · helper + cancelled filter present
+  commercial_visible=1 · helper + list RPC present
+
+Customer service scope (mandatory addition) — see SUPPORT_REPLY fix RESULT:
+  intake confirmation + admin notify provider-accepted
+  guest reply same-ticket history verified
+  guest-reply admin notify + confirmation token persist → PR #1133
+
+Agent 1 invitation transport coordination:
+  Writer Staging YES pack exists (YES_SP_SELLER_INVITE_WRITER_STAGING).
+  Email transport is SEPARATE token YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING.
+  Agent 3 does not apply invite writer/transport SQL; awaits Agent 1 + owner YES.
+  Shared Resend / Communication Center is the intended send path once transport YES lands.
 
 ======================================================================
 4. ACCEPTANCE MATRIX (current)
 ======================================================================
 ROOT_CAUSE_EMAIL_IDENTIFIED = true
 REGISTRATION_CORE_VERIFIED = true
-CONFIRMATION_EMAIL_SENT = false
+CONFIRMATION_EMAIL_SENT = false (no post-cleanup seller signup E2E yet)
 CONFIRMATION_EMAIL_DELIVERED = false
 INBOX_RECEIPT_VERIFIED = false
 PLATFORM_NOTIFICATION_VERIFIED = false (code ready; runtime events=0)
-ADMIN_EMAIL_CONFIGURED = false
+ADMIN_EMAIL_CONFIGURED = true (both projects; Support intake admin_ok=true)
 SELLER_APPLICATION_VISIBLE = false (no open apps after cleanup)
 SELLER_CLASSIFICATION_CORRECT = true (filter applied; cancelled excluded)
 CUSTOMER_COUNTERS_CORRECT = true (commercial_visible=1 after cleanup)
@@ -99,7 +107,13 @@ CERTIFICATION_GATES_VERIFIED = false
 PRODUCTION_TEST_CLEANUP_COMPLETE = true (authoritative soft-removal; hard DELETE blocked by Core FK lock limits)
 UNONIGHT_PRESERVED = true
 EXISTING_ACCOUNTS_PRESERVED = true (svein auth)
-PRODUCTION_BROWSER_E2E_VERIFIED = partial (public seller page only)
+SUPPORT_CONFIRMATION_PROVIDER_ACCEPTED = true
+SUPPORT_ADMIN_NOTIFY_PROVIDER_ACCEPTED = true
+SUPPORT_GUEST_REPLY_SAME_TICKET = true
+PRODUCTION_BROWSER_E2E_VERIFIED = partial (public seller page; support API E2E)
 OVERALL_COMPLETE = false
+
+PR #1133: guest-reply admin notify + intake token persist
+https://github.com/aipify-project/aipify-platform/pull/1133
 
 END.

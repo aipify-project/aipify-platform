@@ -49,6 +49,8 @@ export async function POST(request: NextRequest, context: Ctx) {
     typeof body?.idempotencyKey === "string" ? body.idempotencyKey : null;
 
   const rpc = await guestRpc();
+  // Resolve ticket identity before submit — Production submit RPC returns message id only.
+  const session = await lookupSupportGuestReplySession({ token, rpc });
   const result = await submitSupportGuestReply({
     token,
     body: message,
@@ -79,8 +81,12 @@ export async function POST(request: NextRequest, context: Ctx) {
     deliveryStatus: string;
     reason: string;
   } | null = null;
-  const ticketId = result.ticketId;
-  const ticketNumber = result.ticketNumber;
+  const ticketId =
+    result.ticketId ?? (session.ok ? session.ticketId : null);
+  const ticketNumber =
+    result.ticketNumber ??
+    (session.ok && session.ticketNumber !== "—" ? session.ticketNumber : null);
+  const ticketStatus = session.ok ? session.ticketStatus : null;
   if (ticketId && ticketNumber) {
     const { dispatchSupportInboundAdminEmail } = await import(
       "@/lib/platform-portal/support-center/inbound-admin-email-dispatch"
@@ -88,7 +94,7 @@ export async function POST(request: NextRequest, context: Ctx) {
     adminEmail = await dispatchSupportInboundAdminEmail({
       ticketId,
       ticketNumber,
-      ticketStatus: null,
+      ticketStatus,
       body: message,
       messageId: result.messageId,
     });

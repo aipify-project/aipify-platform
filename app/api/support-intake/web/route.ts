@@ -220,6 +220,7 @@ export async function POST(request: NextRequest) {
       contactEmail: sanitized.value.contactEmail,
       contactName: sanitized.value.contactName,
       subject: sanitized.value.subject,
+      rpc,
     });
 
     return NextResponse.json(
@@ -240,6 +241,7 @@ export async function POST(request: NextRequest) {
           admin_ok:
             emailDelivery.adminNotification.emailStatus === "sent" ||
             emailDelivery.adminNotification.emailStatus === "queued",
+          guest_token_persist: emailDelivery.customerConfirmation.guestTokenPersist,
         },
       },
       { headers: NO_STORE },
