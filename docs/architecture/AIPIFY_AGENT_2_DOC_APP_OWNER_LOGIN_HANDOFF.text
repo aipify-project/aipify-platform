@@ -1,0 +1,45 @@
+AIPIFY_AGENT_2 — DOC commission-terms remaining auth handoff
+Agent 2 | 2026-12-18
+
+════════════════════════════════════════════════════════════════════════
+STATUS
+════════════════════════════════════════════════════════════════════════
+Production APP Owner session is already authenticated.
+Core zero counts match the merchant UI. Missing-rate UX is verified.
+Production merchant writes remain unauthorized.
+
+The remaining incomplete path is the authenticated Staging APP UI journey.
+
+════════════════════════════════════════════════════════════════════════
+STAGING PREVIEW
+════════════════════════════════════════════════════════════════════════
+URL:
+  https://aipify-platform-c1wos7hcp-unonight-platform-s-projects.vercel.app/login?portal=customer&next=%2Fapp%2Fsales-partner%2Fsettings%3Ftab%3Dcommission
+
+This Preview binds Staging Core. Do not use Production-bound previews for writes.
+
+Current blocker:
+  Staging Auth cannot complete fixture login.
+  Fixture auth user exists, but identities_for_fixture = 0.
+  GoTrue admin/password sign-in returns database user/schema errors.
+
+Owner action, only if Staging Auth identity is restored:
+1. Open the Staging Preview customer login above in the agent browser
+   after Vercel protection is bypassed, or complete login in a browser
+   that can open the protected Preview.
+2. Sign in as the Staging fixture owner.
+3. Reply with ONLY:
+   STAGING_FIXTURE_OWNER_SESSION_READY=true
+
+Do NOT paste:
+  passwords · MFA/OTP codes · recovery codes · cookies · tokens · headers
+
+Do NOT change Production merchant commercial settings.
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+OVERALL_COMPLETE(DOC)=false
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+
+END

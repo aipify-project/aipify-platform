@@ -1,0 +1,71 @@
+AIPIFY_AGENT_2 — DOC Staging fixture owner Auth identity restore V1
+YES PACK
+Date: 2026-12-18
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production: FORBIDDEN (qbcqoixhrvhnuwphefvw)
+
+Exact YES token:
+YES_STAGING_DOC_FIXTURE_OWNER_AUTH_IDENTITY_RESTORE_V1
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+Authenticated Staging APP journey cannot start.
+
+Read-only facts:
+  Authorized fixture APP Owner auth user exists and email is confirmed
+  public.users role=owner · account active
+  organization_users membership owner/active on fixture merchant org
+  eligible APP organization count = 1
+  published merchant products on that org = 2
+  auth.identities for fixture owner = 0
+  raw_app_meta_data provider metadata empty
+  GoTrue login/admin lookup fails without an email identity
+  The only existing Staging identity belongs to a different auth user
+    with no APP membership
+
+No existing Staging identity is an authorized merchant APP Owner.
+Creating a new test user is unnecessary. Restoring the missing identity
+on the existing authorized owner is the smallest protected change.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Apply ONLY on auedugihkduoaikfusqe:
+  1) Insert missing email identity for the existing fixture APP Owner
+  2) Restore email provider metadata on that same auth user
+
+Do NOT:
+  create a new auth user
+  change passwords
+  change membership
+  change products, commission rates, or terms documents
+  write Production merchant settings
+  bypass authentication or permissions
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+Candidate:
+  docs/platform/sql-candidates/staging_doc_fixture_owner_auth_identity_restore_v1.sql
+Rollback:
+  docs/platform/sql-candidates/staging_doc_fixture_owner_auth_identity_restore_v1_rollback.sql
+RESULT:
+  docs/platform/AIPIFY_AGENT_2_DOC_STAGING_FIXTURE_OWNER_AUTH_IDENTITY_RESTORE_V1_RESULT.text
+
+SHA256:
+  candidate  a83cf81f6921283c15c63cb38cce252b4ecf1d47a2fcdb6054ebc2c7eededc7c
+  rollback   4e01a8e520140703c07efb4d9511cba532568f177f32b537aebc7c1b696aa5ec
+
+════════════════════════════════════════════════════════════════════════
+AFTER YES
+════════════════════════════════════════════════════════════════════════
+1. Apply candidate on Staging only
+2. Verify identity_count=1 and published products/terms unchanged
+3. Owner completes ordinary Staging Preview APP login as the fixture owner
+4. Agent continues the authenticated Staging journey
+
+Do not paste passwords, OTP codes, cookies, or tokens.
+
+END

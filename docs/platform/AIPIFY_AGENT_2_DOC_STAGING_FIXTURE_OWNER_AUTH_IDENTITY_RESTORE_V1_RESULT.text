@@ -1,0 +1,37 @@
+AIPIFY_AGENT_2 — DOC Staging fixture owner Auth identity restore V1
+RESULT
+Date: 2026-12-18
+Status: PREPARED_ONLY · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production writes: 0
+
+════════════════════════════════════════════════════════════════════════
+READ-ONLY PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+auth.users fixture owner exists · email confirmed
+auth.identities fixture owner = 0
+auth.identities global = 1 · remaining identity is not the fixture owner
+public.users fixture owner role=owner · active
+organization_users fixture owner membership owner/active
+eligible APP organizations for fixture owner = 1
+fixture org published products = 2
+fixture published terms version = 1
+No Staging public.users row with an Auth identity is an APP owner/admin
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+Not applied. Waiting for:
+YES_STAGING_DOC_FIXTURE_OWNER_AUTH_IDENTITY_RESTORE_V1
+
+SHA256:
+  candidate  a83cf81f6921283c15c63cb38cce252b4ecf1d47a2fcdb6054ebc2c7eededc7c
+  rollback   4e01a8e520140703c07efb4d9511cba532568f177f32b537aebc7c1b696aa5ec
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false
+
+END
