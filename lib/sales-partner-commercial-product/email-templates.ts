@@ -488,10 +488,19 @@ function pickLocale(map: Record<string, string>, locale: string): string {
 }
 
 function applyVars(text: string, vars: Record<string, string>): string {
-  return text.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key: string) => {
-    const value = vars[key];
-    return value == null ? "" : escapeHtml(String(value));
-  });
+  const resolved: Record<string, string> = { ...vars };
+  if (vars.company_name && !vars.company) resolved.company = vars.company_name;
+  if (vars.company && !vars.company_name) resolved.company_name = vars.company;
+  // {{key}} first (engine), then {key} (i18n subjects like partner_invited).
+  return text
+    .replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key: string) => {
+      const value = resolved[key];
+      return value == null ? "" : escapeHtml(String(value));
+    })
+    .replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key: string) => {
+      const value = resolved[key];
+      return value == null ? match : escapeHtml(String(value));
+    });
 }
 
 export function renderSalesPartnerSystemEmail(
