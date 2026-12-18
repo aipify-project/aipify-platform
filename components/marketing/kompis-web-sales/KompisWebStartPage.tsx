@@ -93,7 +93,10 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<KompisWebPublicPlanId | null>(null);
+  const planFromQuery = search.get("plan");
+  const [selectedPlan, setSelectedPlan] = useState<KompisWebPublicPlanId | null>(
+    isKompisWebPublicPlanId(planFromQuery) ? planFromQuery : null,
+  );
   const [salesPartnerPlan, setSalesPartnerPlan] = useState<SalesPartnerPublicPlanKey | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const productFamily = search.get("product");
@@ -261,7 +264,9 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
     try {
       const supabase = createClient();
       const emailRedirectTo = buildClientAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login);
-      const websiteNormalized = normalizeWebsiteUrl(collect.values.website) ?? collect.values.website;
+      const websiteNormalized = collect.values.website
+        ? (normalizeWebsiteUrl(collect.values.website) ?? collect.values.website)
+        : "";
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: collect.values.email,
         password,
@@ -326,7 +331,10 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
           <div {...marketingDataAttr("cta_click", "kompis_web_start_collect_continue")}>
             <UnifiedCheckoutPanel
               model={checkoutModel}
-              labels={checkoutLabels}
+              labels={{
+                ...checkoutLabels,
+                websiteLabel: `${checkoutLabels.websiteLabel} (${labels.signupCard.websiteOptional})`,
+              }}
               languageOptions={localeOptions.map((opt) => ({
                 value: opt.locale,
                 label: opt.nativeLabel,
@@ -353,7 +361,7 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
               {start.accountSubtitle}
             </p>
             <p className="kompis-web-sales-hint" style={{ marginTop: 0 }} aria-live="polite">
-              {email} · {website} · {company}
+              {[email, website, company].filter(Boolean).join(" · ")}
             </p>
             <div className="kompis-web-sales-field">
               <label htmlFor="kws-start-name">{start.fullNameLabel}</label>

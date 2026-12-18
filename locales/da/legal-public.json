@@ -2,7 +2,7 @@
   "privacyPage": {
     "title": "Privatlivspolitik",
     "updated": "Sidst opdateret: november 2026",
-    "draftNotice": "Denne politik beskriver, hvordan Aipify Group AS behandler personoplysninger i Aipify. Det er et professionelt udkast i afventning af juridisk ejergennemgang. Den opfinder ikke certificeringer, opbevaringskalendere eller navngivne underdatabehandlere.",
+    "draftNotice": "Dette er et arbejdsudkast. Det er ikke en bindende privatlivspolitik, før en godkendt version er offentliggjort.",
     "metaDescription": "Hvordan Aipify Group AS behandler personoplysninger for Aipify — kundejeerskab, metadata først, og hvordan du kontakter os.",
     "sections": {
       "controller": {
@@ -43,7 +43,7 @@
       },
       "security": {
         "title": "Sikkerhed",
-        "body": "Adgang er rollebaseret. Lejerdata er isoleret. Følsomme handlinger kræver menneskelig godkendelse. Vi logger sikkerhedsrelevante hændelser. Vi påstår ikke navngivne certificeringer her uden verifikation."
+        "body": "Adgang er rollebaseret. Data i kundens arbejdsområde er isoleret. Følsomme handlinger kræver menneskelig godkendelse. Vi logger sikkerhedsrelevante hændelser. Vi angiver ikke navngivne certificeringer på denne side."
       },
       "rights": {
         "title": "Dine rettigheder",
@@ -66,7 +66,7 @@
   "termsPage": {
     "title": "Vilkår for brug",
     "updated": "Sidst opdateret: november 2026",
-    "draftNotice": "Vilkårene beskriver licensen til at bruge Aipify. De er et professionelt udkast i afventning af juridisk ejergennemgang. Betaling og refundering følger siden Abonnement og refundering og faktisk fakturering, når kassen er aktiveret. Aipify Group AS garanterer ikke godkendelse hos betalingsudbyder.",
+    "draftNotice": "Dette er et arbejdsudkast. Det er ikke bindende vilkår, før en godkendt version er offentliggjort. Betaling og refundering følger siden Abonnement og refundering.",
     "metaDescription": "Licensvilkår for Aipify, proprietær software ejet af Aipify Group AS.",
     "sections": {
       "parties": {
@@ -114,20 +114,20 @@
   "cookiesPage": {
     "title": "Cookiepolitik",
     "updated": "Sidst opdateret: november 2026",
-    "draftNotice": "Udkast i afventning af juridisk ejergennemgang. Siden indfører ingen nye reklametrackere.",
+    "draftNotice": "Dette er et arbejdsudkast. Det er ikke en bindende cookiepolitik, før en godkendt version er offentliggjort.",
     "metaDescription": "Cookies hos Aipify — nødvendig session og sprogvalg.",
     "sections": {
       "what": {
         "title": "Hvad vi bruger",
-        "body": "Aipify bruger førstepartscookies, der kræves for at køre webstedet: sessions- og login-cookies samt en sprogvalgscookie."
+        "body": "Aipify bruger førstepartscookies, der kræves for at køre webstedet: sessions- og login-cookies, sprogcookien aipify-locale og samtykkecookien aipify-analytics-consent. Hvis du accepterer analyse, kan Google Analytics indlæses. Analyse indlæses ikke, før du har accepteret."
       },
       "consent": {
         "title": "Samtykke",
-        "body": "Nødvendige cookies kræves til tjenesten. Valgfri analyse, hvis den aktiveres senere, kører kun efter dokumenteret samtykke."
+        "body": "Nødvendige cookies kræves til tjenesten. Valgfri analyse kører kun, efter du har accepteret analyse i privatlivsvalget. Du kan ændre valget senere med Privatlivsindstillinger."
       },
       "control": {
         "title": "Dine valg",
-        "body": "Du kan slette cookies i browseren. Blokering af nødvendige cookies kan forhindre login."
+        "body": "Du kan åbne Privatlivsindstillinger for at ændre analysevalget eller slette cookies i browseren. Blokering af nødvendige cookies kan forhindre login."
       },
       "contact": {
         "title": "Kontakt",
@@ -138,7 +138,7 @@
   "subscriptionPolicyPage": {
     "title": "Abonnement og refundering",
     "updated": "Sidst opdateret: november 2026",
-    "draftNotice": "Udkast i afventning af juridisk ejergennemgang og samordning med live betalingsvilkår. Kassen påstås ikke live her. Aipify Group AS garanterer ikke, at en betalingsudbyder godkender en ansøgning.",
+    "draftNotice": "Dette er et arbejdsudkast. Det er ikke bindende, før en godkendt version er offentliggjort. Betalt bestilling er ikke åben på denne side.",
     "metaDescription": "Hvordan Aipify-abonnement, faktura, opsigelse og refundering virker, når fakturering er aktiveret.",
     "sections": {
       "issuer": {
@@ -147,11 +147,11 @@
       },
       "plans": {
         "title": "Planer",
-        "body": "Offentliggjorte katalogpriser er ekskl. moms, medmindre andet er angivet. Manglende priser vises som utilgængelige — aldrig som nul."
+        "body": "Offentliggjorte katalogpriser er ekskl. moms, medmindre andet er angivet. Når en pris ikke er offentliggjort, vises den som utilgængelig."
       },
       "recurring": {
         "title": "Tilbagevendende betaling",
-        "body": "Når kassen er aktiv, fornyes abonnementet efter intervallet vist ved køb. Mislykket betaling kan pause tjenesten efter eventuel karens i de live vilkår. Vi opfinder ikke karenslængde her."
+        "body": "Når bestilling er åben, fornyes abonnementet efter intervallet vist ved køb. Mislykket betaling kan pause tjenesten efter den karensperiode, der står i den gældende aftale. Karens offentliggøres først, når den er juridisk bekræftet."
       },
       "cancel": {
         "title": "Opsigelse",
@@ -170,7 +170,7 @@
   "dpaPage": {
     "title": "Databehandling",
     "updated": "Sidst opdateret: november 2026",
-    "draftNotice": "Udkast til behandlingsvilkår i afventning af juridisk ejergennemgang. Dette er ikke en underskrevet databehandleraftale. Enterprise-kunder kan anmode om underskrevet aftale via contact@aipify.ai.",
+    "draftNotice": "Dette er et arbejdsudkast. Det er ikke en underskrevet databehandleraftale. Organisationer kan anmode om aftale via contact@aipify.ai.",
     "metaDescription": "Hvordan Aipify Group AS behandler lejerdata som databehandler.",
     "sections": {
       "scope": {

@@ -1,9 +1,9 @@
-import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import type { PublicLegalDocumentView } from "@/lib/legal/public-policy";
 import { PUBLIC_LEGAL_ROUTES } from "@/lib/legal/public-policy";
 
 type Props = {
   document: PublicLegalDocumentView;
+  locale: string;
   relatedLabels: {
     privacy: string;
     terms: string;
@@ -13,7 +13,12 @@ type Props = {
   };
 };
 
-export default function PublicLegalDocument({ document, relatedLabels }: Props) {
+function withPublicLocale(path: string, locale: string): string {
+  const separator = path.includes("?") ? "&" : "?";
+  return `${path}${separator}lang=${encodeURIComponent(locale)}`;
+}
+
+export default function PublicLegalDocument({ document, locale, relatedLabels }: Props) {
   const related = (
     [
       ["privacy", relatedLabels.privacy, PUBLIC_LEGAL_ROUTES.privacy],
@@ -39,12 +44,11 @@ export default function PublicLegalDocument({ document, relatedLabels }: Props) 
       ))}
       <nav aria-label={document.title} className="kompis-web-sales-legal-related">
         {related.map(([id, label, href]) => (
-          <a key={id} href={href}>
+          <a key={id} href={withPublicLocale(href, locale)}>
             {label}
           </a>
         ))}
       </nav>
-      <ProductOfAipifyFooter module="kompis_web" contentKey={`legal_${document.id}`} />
     </div>
   );
 }

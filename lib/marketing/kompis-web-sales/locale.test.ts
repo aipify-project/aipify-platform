@@ -17,6 +17,14 @@ assert.equal(resolveKompisWebSalesLocale({ cookieLocale: undefined }), "en");
 assert.equal(resolveKompisWebSalesLocale({ cookieLocale: "no" }), "no");
 assert.equal(resolveKompisWebSalesLocale({ cookieLocale: "sv" }), "sv");
 assert.equal(resolveKompisWebSalesLocale({ cookieLocale: "xx" }), "en");
+assert.equal(
+  resolveKompisWebSalesLocale({ explicitLocale: "sv", cookieLocale: "no" }),
+  "sv",
+);
+assert.equal(
+  resolveKompisWebSalesLocale({ explicitLocale: "da", cookieLocale: null }),
+  "da",
+);
 
 assert.equal(kompisWebSalesHelperDisplayName("no"), "Kompis");
 assert.equal(kompisWebSalesHelperDisplayName("sv"), "Kompis");
@@ -107,12 +115,12 @@ for (const [locale, marketing] of localeBundles) {
   const leaks = helperNameLeak(locale, sales);
   assert.equal(leaks.length, 0, `${locale}: ${leaks.join("; ")}`);
 
-  const labels = parseKompisWebSalesLabels(marketing as Record<string, unknown>);
-  assert.ok(labels.hero.titleBefore.includes("Aipify"), `${locale}: H1 must lead with Aipify`);
-  assert.ok(labels.meta.title.includes("Aipify works for you"), `${locale}: meta.title brand phrase`);
+  const labels = parseKompisWebSalesLabels(marketing as Record<string, unknown>, locale);
+  assert.ok(labels.hero.eyebrow.toUpperCase().includes("AIPIFY"), `${locale}: eyebrow must lead with Aipify`);
+  assert.ok(labels.meta.title.includes("Aipify"), `${locale}: meta.title brand`);
   assert.equal(labels.footer.tagline, "Aipify works for you", `${locale}: general footer brand phrase`);
   assert.doesNotMatch(labels.footer.tagline, /Kompis|Buddy/i, `${locale}: footer must not name product`);
-  assert.equal(labels.hrefs.start, "/start");
+  assert.equal(labels.hrefs.start, `/start?lang=${locale}`);
   assert.doesNotMatch(
     `${labels.hero.secondaryCta} ${labels.finalCta.secondary} ${labels.pricing.paid.cta} ${labels.pricing.plannedNote} ${labels.pricing.paid.checkoutUnavailable}`,
     /book\s*demo/i,

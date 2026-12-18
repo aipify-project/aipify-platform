@@ -14,7 +14,9 @@ export type PublicSalesPartnerCalculatorInput = {
 export type PublicSalesPartnerCalculatorResult = {
   ok: true;
   grossTurnover: number;
+  annualTurnover: number;
   commissionCost: number | null;
+  afterCommission: number | null;
   assumptions: {
     sellers: number;
     salesPerSellerPerMonth: number;
@@ -42,6 +44,9 @@ export function computePublicSalesPartnerIllustration(
   if (sellers == null || sales == null || aov == null) {
     return { ok: false, reason: "invalid_input" };
   }
+  if (!Number.isInteger(sellers)) {
+    return { ok: false, reason: "invalid_input" };
+  }
 
   let commissionPercent: number | null = null;
   if (input.commissionPercent != null && input.commissionPercent !== undefined) {
@@ -51,13 +56,18 @@ export function computePublicSalesPartnerIllustration(
   }
 
   const grossTurnover = sellers * sales * aov;
+  const annualTurnover = grossTurnover * 12;
   const commissionCost =
     commissionPercent == null ? null : (grossTurnover * commissionPercent) / 100;
+  const afterCommission =
+    commissionCost == null ? null : grossTurnover - commissionCost;
 
   return {
     ok: true,
     grossTurnover,
+    annualTurnover,
     commissionCost,
+    afterCommission,
     assumptions: {
       sellers,
       salesPerSellerPerMonth: sales,

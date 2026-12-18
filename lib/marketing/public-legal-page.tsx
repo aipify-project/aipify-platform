@@ -38,6 +38,7 @@ export async function PublicLegalRoutePage({ id }: { id: PublicLegalDocumentId }
     >
       <PublicLegalDocument
         document={document}
+        locale={locale}
         relatedLabels={{
           privacy: labels.footer.privacy,
           terms: labels.footer.terms,

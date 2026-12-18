@@ -12,16 +12,19 @@ import { MARKETING_PUBLIC_REDIRECTS } from "@/lib/marketing/public-redirects";
 const labels = parseKompisWebSalesLabels(enMarketing as Record<string, unknown>);
 
 const root = buildKompisWebSalesMetadata(labels, "/", "en");
-assert.equal(root.title, KOMPIS_WEB_SALES_BROWSER_TITLE);
-assert.equal(root.title, "Aipify works for you | Buddy Web");
-assert.equal(buildKompisWebSalesMetadata(labels, "/", "no").title, "Aipify works for you | Kompis Web");
+assert.equal(root.title, labels.meta.title);
+assert.equal(root.title, "Buddy Web – help your customers on your website | Aipify");
+assert.equal(
+  buildKompisWebSalesMetadata(labels, "/", "no").title,
+  "Buddy Web – help your customers on your website | Aipify",
+);
 assert.equal(root.alternates?.canonical, KOMPIS_WEB_SALES_CANONICAL_URL);
-assert.ok(String(root.title).includes("Aipify works for you"));
+assert.ok(String(root.title).includes("Aipify"));
 assert.equal(
   typeof root.twitter === "object" && root.twitter && "title" in root.twitter
     ? root.twitter.title
     : null,
-  KOMPIS_WEB_SALES_BROWSER_TITLE,
+  labels.meta.title,
 );
 assert.equal(
   typeof root.robots === "object" && root.robots && "index" in root.robots
@@ -38,9 +41,9 @@ assert.equal(
   false,
 );
 
-assert.equal(labels.hrefs.start, "/start");
+assert.equal(labels.hrefs.start, "/start?lang=en");
 assert.equal(labels.hrefs.contactMailto, "mailto:hello@aipify.ai");
-assert.equal(labels.hrefs.faq, "/#faq");
+assert.equal(labels.hrefs.faq, "/?lang=en#faq");
 assert.doesNotMatch(labels.pricing.paid.cta, /book demo/i);
 assert.doesNotMatch(labels.finalCta.secondary, /book demo/i);
 assert.doesNotMatch(labels.hero.secondaryCta, /book demo/i);
@@ -57,11 +60,11 @@ for (const path of ["/kompis-web", "/book-demo"]) {
 const contactRule = MARKETING_PUBLIC_REDIRECTS.find((r) => r.source === "/contact");
 assert.equal(contactRule?.destination, "/contact/support");
 assert.equal(contactRule?.permanent, true);
-assert.equal(labels.hrefs.contact, "/contact/support");
-assert.equal(labels.hrefs.becomeSeller, "/growth-partners#apply");
-assert.equal(labels.hrefs.growthPartners, "/growth-partners");
-assert.equal(labels.growthPartners.cta, "Become an Aipify Seller");
-assert.equal(labels.growthPartners.learnMore, "Learn about the Seller Program");
+assert.equal(labels.hrefs.contact, "/contact/support?lang=en");
+assert.equal(labels.hrefs.becomeSeller, "/growth-partners?lang=en#apply");
+assert.equal(labels.hrefs.growthPartners, "/growth-partners?lang=en");
+assert.equal(labels.growthPartners.cta, "Apply to become a seller");
+assert.equal(labels.growthPartners.learnMore, "Read about the seller program");
 assert.notEqual(labels.growthPartners.cta, labels.growthPartners.learnMore);
 
 console.log("kompis-web-sales sales-route metadata: PASS");

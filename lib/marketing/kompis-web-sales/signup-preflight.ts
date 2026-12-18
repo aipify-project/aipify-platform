@@ -35,7 +35,7 @@ export function looksLikeWorkEmail(value: string): boolean {
 
 /**
  * Accepts bare domains and full URLs; returns a normalized https URL for the next step.
- * Does not invent a site — empty input fails validation upstream.
+ * Empty input is allowed so the customer can connect the website later.
  */
 export function normalizeWebsiteUrl(raw: string): string | null {
   const trimmed = raw.trim();
@@ -66,9 +66,12 @@ export function validateSignupCollectFields(input: SignupCollectInput): SignupCo
   if (!email) return { ok: false, field: "email", code: "required" };
   if (!looksLikeWorkEmail(email)) return { ok: false, field: "email", code: "email" };
 
-  if (!websiteRaw) return { ok: false, field: "website", code: "required" };
-  const website = normalizeWebsiteUrl(websiteRaw);
-  if (!website) return { ok: false, field: "website", code: "website" };
+  let website = "";
+  if (websiteRaw) {
+    const normalized = normalizeWebsiteUrl(websiteRaw);
+    if (!normalized) return { ok: false, field: "website", code: "website" };
+    website = normalized;
+  }
 
   if (!company) return { ok: false, field: "company", code: "required" };
 

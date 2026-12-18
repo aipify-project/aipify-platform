@@ -16,6 +16,7 @@ export default function robots(): MetadataRoute.Robots {
           "/terms",
           "/cookies",
           "/dpa",
+          "/subscription-refund",
           "/sales-partner",
           "/growth-partners",
           "/certified-sales-partner",

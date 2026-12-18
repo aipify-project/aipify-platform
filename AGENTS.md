@@ -32,6 +32,8 @@ Mandatory highlights: APP content width **1560px** (`AppLayoutClasses`); shared 
 
 Implement via reusable components and shared formatters — not repeated local special-cases. Do **not** start wholesale redesigns; fix deviations when the panel is already in scope.
 
+Public website (owner 18.12.2026): keep approved public design; legal pages use a readable column, not the APP 1560 shell; customer copy uses Aipify / Kompis-Buddy / Sales Partner / Aipifys selgerprogram; catalog data is dynamic; missing price is unavailable; closed checkout is honest; no Growth Partners or developer labels on public commercial surfaces; legal drafts stay drafts until owner/legal approval; remaining locales must be complete translations.
+
 Cursor rule: [.cursor/rules/aipify-global-design-standard.mdc](./.cursor/rules/aipify-global-design-standard.mdc) (`alwaysApply: true`)
 
 Related: [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](./AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md) · [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](./ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md) · [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](./docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md) · [.cursor/rules/aipify-global-design-system.mdc](./.cursor/rules/aipify-global-design-system.mdc)

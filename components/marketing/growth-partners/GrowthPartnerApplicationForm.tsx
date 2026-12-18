@@ -53,6 +53,20 @@ type Props = {
 
 type Step = 1 | 2 | 3;
 
+function defaultSellerCountry(locale: string): string {
+  if (locale === "sv") return "SE";
+  if (locale === "da") return "DK";
+  if (locale === "no") return "NO";
+  return "";
+}
+
+function defaultSellerDial(locale: string): string {
+  if (locale === "sv") return "+46";
+  if (locale === "da") return "+45";
+  if (locale === "no") return "+47";
+  return "";
+}
+
 type FieldErrors = Record<string, string>;
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -66,8 +80,8 @@ export default function GrowthPartnerApplicationForm({
   id = "seller-application-form",
 }: Props) {
   const [step, setStep] = useState<Step>(1);
-  const [country, setCountry] = useState("NO");
-  const [phoneDial, setPhoneDial] = useState("+47");
+  const [country, setCountry] = useState(() => defaultSellerCountry(locale));
+  const [phoneDial, setPhoneDial] = useState(() => defaultSellerDial(locale));
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "success">("idle");
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -177,7 +191,7 @@ export default function GrowthPartnerApplicationForm({
 
   function onCountryChange(next: string) {
     setCountry(next);
-    setPhoneDial(dialForCountry(next));
+    if (next) setPhoneDial(dialForCountry(next));
   }
 
   function clearFieldError(name: string) {
@@ -198,6 +212,7 @@ export default function GrowthPartnerApplicationForm({
       if (!String(data.get("full_name") ?? "").trim()) errors.full_name = labels.errorRequired;
       if (!String(data.get("email") ?? "").trim()) errors.email = labels.errorRequired;
       if (!String(data.get("phone_number") ?? "").trim()) errors.phone_number = labels.errorRequired;
+      if (!phoneDial) errors.phone_number = labels.errorRequired;
       if (!country) errors.country = labels.errorRequired;
     }
 
@@ -506,6 +521,9 @@ export default function GrowthPartnerApplicationForm({
                 className={SELECT_CLASS}
                 style={{ backgroundImage: SELECT_CHEVRON }}
               >
+                <option value="" className="bg-aipify-canvas">
+                  {labels.phoneCountryCode}
+                </option>
                 {GROWTH_PARTNER_PHONE_COUNTRIES.map((c) => (
                   <option key={c.dial} value={c.dial} className="bg-aipify-canvas">
                     {c.flag} {c.dial}
@@ -540,6 +558,9 @@ export default function GrowthPartnerApplicationForm({
               className={SELECT_CLASS}
               style={{ backgroundImage: SELECT_CHEVRON }}
             >
+              <option value="" className="bg-aipify-canvas">
+                {labels.country}
+              </option>
               {GROWTH_PARTNER_COUNTRY_OPTIONS.map((c) => (
                 <option key={c.code} value={c.code} className="bg-aipify-canvas">
                   {labels.countryOptions[c.code] ?? c.code}

@@ -205,7 +205,14 @@ export default function KompisWebSalesPage({
           setLangError(labels.nav.languageSwitchFailed);
           return;
         }
-        window.location.assign(localePaths?.[next] ?? "/");
+        const mappedPath = localePaths?.[next as PublicFooterEnabledLocale];
+        if (mappedPath) {
+          window.location.assign(`${mappedPath}${window.location.hash}`);
+          return;
+        }
+        const params = new URLSearchParams(window.location.search);
+        params.set("lang", next);
+        window.location.assign(`${window.location.pathname}?${params.toString()}${window.location.hash}`);
       } catch {
         setLangError(labels.nav.languageSwitchFailed);
       }
@@ -227,6 +234,7 @@ export default function KompisWebSalesPage({
             <a href="#how">{labels.nav.how}</a>
             <a href="#pricing">{labels.nav.pricing}</a>
             <a href="#faq">{labels.nav.faq}</a>
+            <Link href={labels.hrefs.becomeSeller}>{labels.nav.becomeSeller}</Link>
           </nav>
 
           <div className="kompis-web-sales-nav-actions">
@@ -285,6 +293,7 @@ export default function KompisWebSalesPage({
           <a href="#how">{labels.nav.how}</a>
           <a href="#pricing">{labels.nav.pricing}</a>
           <a href="#faq">{labels.nav.faq}</a>
+          <Link href={labels.hrefs.becomeSeller}>{labels.nav.becomeSeller}</Link>
         </div>
         {langError ? (
           <p className="kompis-web-sales-shell kompis-web-sales-alert" role="alert">
@@ -299,12 +308,22 @@ export default function KompisWebSalesPage({
             {advisorLine ? <p className="kompis-web-sales-advisor">{advisorLine}</p> : null}
             <p className="kompis-web-sales-eyebrow">{labels.hero.eyebrow}</p>
             <h1 id="kompis-web-sales-hero-title" className="kompis-web-sales-display">
-              {labels.hero.titleBefore}{" "}
-              <span className="kompis-web-sales-gradient-text">{labels.hero.titleHighlight}</span>
+              {labels.hero.titleBefore}
+              {labels.hero.titleHighlight ? (
+                <>
+                  {" "}
+                  <span className="kompis-web-sales-gradient-text">{labels.hero.titleHighlight}</span>
+                </>
+              ) : null}
             </h1>
-            <p className="kompis-web-sales-lead" style={{ marginBottom: closedNotice ? 12 : 32 }}>
+            <p className="kompis-web-sales-lead" style={{ marginBottom: 12 }}>
               {labels.hero.subtitle}
             </p>
+            {labels.hero.benefit ? (
+              <p className="kompis-web-sales-note" style={{ marginBottom: closedNotice ? 12 : 28 }}>
+                {labels.hero.benefit}
+              </p>
+            ) : null}
             {closedNotice ? (
               <p className="kompis-web-sales-note" role="status" style={{ marginBottom: 28 }}>
                 {closedNotice}
@@ -318,12 +337,15 @@ export default function KompisWebSalesPage({
               >
                 {labels.hero.primaryCta}
               </Link>
+              <a href="#how" className="kompis-web-sales-cta-quiet">
+                {labels.hero.secondaryCta}
+              </a>
               <Link
                 href={labels.hrefs.contact}
                 className="kompis-web-sales-cta-quiet"
                 {...marketingDataAttr("cta_click", "kompis_web_sales_hero_contact")}
               >
-                {labels.hero.secondaryCta}
+                {labels.hero.contactCta}
               </Link>
             </div>
             <div className="kompis-web-sales-trust">
@@ -374,14 +396,16 @@ export default function KompisWebSalesPage({
               />
             </div>
             <div className="kompis-web-sales-field">
-              <label htmlFor="kws-website">{labels.signupCard.websiteLabel}</label>
+              <label htmlFor="kws-website">
+                {labels.signupCard.websiteLabel}
+                {labels.signupCard.websiteOptional ? ` (${labels.signupCard.websiteOptional})` : ""}
+              </label>
               <input
                 ref={websiteInputRef}
                 id="kws-website"
                 name="website"
-                type="url"
+                type="text"
                 autoComplete="url"
-                required
                 aria-invalid={signupInvalidField === "website" ? true : undefined}
                 placeholder={labels.signupCard.websitePlaceholder}
                 onChange={() => {
@@ -444,6 +468,9 @@ export default function KompisWebSalesPage({
               {labels.signupCard.submit}
             </button>
             <p className="kompis-web-sales-hint">{labels.signupCard.continueHint}</p>
+            <p className="kompis-web-sales-hint">
+              <Link href={labels.hrefs.login}>{labels.signupCard.loginPrompt}</Link>
+            </p>
           </form>
         </section>
 
@@ -470,6 +497,9 @@ export default function KompisWebSalesPage({
             <h2 id="kompis-web-sales-more-products-title" className="kompis-web-sales-section-title">
               {labels.moreProducts.title}
             </h2>
+            {labels.moreProducts.subtitle ? (
+              <p className="kompis-web-sales-section-lead">{labels.moreProducts.subtitle}</p>
+            ) : null}
           </div>
           <div className="kompis-web-sales-demo-grid">
             <article className="kompis-web-sales-demo-card">
@@ -709,18 +739,22 @@ export default function KompisWebSalesPage({
                   {labels.growthPartners.learnMore}
                 </Link>
               </div>
-              <p className="kompis-web-sales-note" style={{ marginTop: 16 }}>
-                {labels.growthPartners.certifiedPartnerNote}
-              </p>
-              <div className="kompis-web-sales-cta-row" style={{ marginTop: 12 }}>
-                <Link
-                  href={labels.hrefs.certifiedSalesPartner}
-                  className="kompis-web-sales-cta-quiet"
-                  {...marketingDataAttr("cta_click", "kompis_web_sales_certified_sales_partner")}
-                >
-                  {labels.growthPartners.certifiedPartnerCta}
-                </Link>
-              </div>
+              {labels.growthPartners.certifiedPartnerNote ? (
+                <p className="kompis-web-sales-note" style={{ marginTop: 16 }}>
+                  {labels.growthPartners.certifiedPartnerNote}
+                </p>
+              ) : null}
+              {labels.growthPartners.certifiedPartnerCta ? (
+                <div className="kompis-web-sales-cta-row" style={{ marginTop: 12 }}>
+                  <Link
+                    href={labels.hrefs.certifiedSalesPartner}
+                    className="kompis-web-sales-cta-quiet"
+                    {...marketingDataAttr("cta_click", "kompis_web_sales_certified_sales_partner")}
+                  >
+                    {labels.growthPartners.certifiedPartnerCta}
+                  </Link>
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -740,6 +774,9 @@ export default function KompisWebSalesPage({
               </details>
             ))}
           </div>
+          <p className="kompis-web-sales-note" style={{ marginTop: 16 }}>
+            <Link href={labels.hrefs.privacy}>{labels.footer.privacy}</Link>
+          </p>
         </section>
 
         <KompisWebSalesFinalPromo
@@ -774,11 +811,10 @@ export default function KompisWebSalesPage({
           </Link>
           <nav className="kompis-web-sales-footer-links" aria-label={labels.footer.home}>
             <a href="#product">{labels.footer.product}</a>
+            <Link href={labels.hrefs.salesPartner}>{labels.nav.salesPartner}</Link>
             <a href="#how">{labels.footer.how}</a>
             <a href="#pricing">{labels.footer.pricing}</a>
             <a href={faqHref}>{labels.footer.faq}</a>
-            <Link href={labels.hrefs.privacy}>{labels.footer.privacy}</Link>
-            <Link href={labels.hrefs.terms}>{labels.footer.terms}</Link>
             <Link href={labels.hrefs.contact}>{labels.footer.contact}</Link>
             <Link
               href={labels.hrefs.becomeSeller}
@@ -786,9 +822,11 @@ export default function KompisWebSalesPage({
             >
               {labels.footer.becomeSeller}
             </Link>
-            <a href={labels.hrefs.aipify} rel="noreferrer">
-              aipify.ai
-            </a>
+            <Link href={labels.hrefs.privacy}>{labels.footer.privacy}</Link>
+            <Link href={labels.hrefs.terms}>{labels.footer.terms}</Link>
+            <Link href={labels.hrefs.cookies}>{labels.footer.cookies}</Link>
+            <Link href={labels.hrefs.subscription}>{labels.footer.subscriptionPolicy}</Link>
+            <Link href={labels.hrefs.dpa}>{labels.footer.dpa}</Link>
           </nav>
         </div>
       </footer>

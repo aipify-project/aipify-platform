@@ -13,12 +13,14 @@ export type KompisWebSalesLabels = {
     faq: string;
     login: string;
     startFree: string;
+    becomeSeller: string;
     language: string;
     languageMenu: string;
     languageSwitchFailed: string;
   };
   moreProducts: {
     title: string;
+    subtitle: string;
     salesPartnerTitle: string;
     salesPartnerBody: string;
     salesPartnerCta: string;
@@ -31,8 +33,10 @@ export type KompisWebSalesLabels = {
     titleBefore: string;
     titleHighlight: string;
     subtitle: string;
+    benefit: string;
     primaryCta: string;
     secondaryCta: string;
+    contactCta: string;
     trustNoCard: string;
     trustSetup: string;
     trustFreeQuota: string;
@@ -44,11 +48,13 @@ export type KompisWebSalesLabels = {
     emailPlaceholder: string;
     websiteLabel: string;
     websitePlaceholder: string;
+    websiteOptional: string;
     companyLabel: string;
     companyPlaceholder: string;
     languageLabel: string;
     submit: string;
     continueHint: string;
+    loginPrompt: string;
     errorRequired: string;
     errorEmail: string;
     errorWebsite: string;
@@ -191,19 +197,19 @@ export type KompisWebSalesLabels = {
   hrefs: {
     start: string;
     login: string;
-    privacy: "/privacy";
-    terms: "/terms";
-    cookies: "/cookies";
-    subscription: "/subscription-refund";
-    dpa: "/dpa";
+    privacy: string;
+    terms: string;
+    cookies: string;
+    subscription: string;
+    dpa: string;
     contact: string;
     contactMailto: "mailto:hello@aipify.ai";
-    growthPartners: "/growth-partners";
-    becomeSeller: "/growth-partners#apply";
-    certifiedSalesPartner: "/certified-sales-partner";
-    salesPartner: "/sales-partner";
-    faq: "/#faq";
-    home: "/";
+    growthPartners: string;
+    becomeSeller: string;
+    certifiedSalesPartner: string;
+    salesPartner: string;
+    faq: string;
+    home: string;
     aipify: "https://aipify.ai";
   };
 };
@@ -215,6 +221,10 @@ function asString(value: unknown, fallback = ""): string {
 function asStringList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
+}
+
+function interpolateQuota(value: string, quota: string): string {
+  return value.replaceAll("{quota}", quota);
 }
 
 function asPairs(
@@ -245,6 +255,14 @@ function asFaq(value: unknown): Array<{ question: string; answer: string }> {
       return { question, answer };
     })
     .filter((row): row is { question: string; answer: string } => Boolean(row));
+}
+
+function withPublicLocale(path: string, locale: string): string {
+  const hashIndex = path.indexOf("#");
+  const hash = hashIndex >= 0 ? path.slice(hashIndex) : "";
+  const base = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
+  const separator = base.includes("?") ? "&" : "?";
+  return `${base}${separator}lang=${encodeURIComponent(locale)}${hash}`;
 }
 
 export function parseKompisWebSalesLabels(
@@ -303,12 +321,17 @@ export function parseKompisWebSalesLabels(
       faq: asString(nav.faq, "FAQ"),
       login: asString(nav.login, "Login"),
       startFree: asString(nav.startFree, "Start free"),
+      becomeSeller: asString(nav.becomeSeller, "Become an Aipify seller"),
       language: asString(nav.language, "Language"),
       languageMenu: asString(nav.languageMenu, "Choose language"),
       languageSwitchFailed: asString(nav.languageSwitchFailed, "Language switch failed. Please try again."),
     },
     moreProducts: {
       title: asString(moreProducts.title, "Also available from Aipify"),
+      subtitle: asString(
+        moreProducts.subtitle,
+        "Discover solutions that help your business with sales, customers, and everyday work.",
+      ),
       salesPartnerTitle: asString(moreProducts.salesPartnerTitle, "Sales Partner"),
       salesPartnerBody: asString(
         moreProducts.salesPartnerBody,
@@ -330,14 +353,19 @@ export function parseKompisWebSalesLabels(
         hero.subtitle,
         "Buddy Web answers questions, guides visitors, and makes approved content on your website easier to find.",
       ),
+      benefit: asString(
+        hero.benefit,
+        "Give customers better service and free up time for what matters in your business.",
+      ),
       primaryCta: asString(hero.primaryCta, "Start free"),
-      secondaryCta: asString(hero.secondaryCta, "Questions? Contact us"),
+      secondaryCta: asString(hero.secondaryCta, "See how it works"),
+      contactCta: asString(hero.contactCta, "Contact us"),
       trustNoCard: asString(hero.trustNoCard, "No credit card required"),
       trustSetup: asString(hero.trustSetup, "Connect your website when you are ready"),
-      trustFreeQuota: asString(
-        hero.trustFreeQuota,
-        `${truth.freeAnswerQuota} free answers`,
-      ).replace("{quota}", String(truth.freeAnswerQuota)),
+      trustFreeQuota: interpolateQuota(
+        asString(hero.trustFreeQuota, `${truth.freeAnswerQuota} free answers in total per website`),
+        String(truth.freeAnswerQuota),
+      ),
       mascotAlt: asString(hero.mascotAlt, "Aipify Buddy mascot"),
     },
     signupCard: {
@@ -346,6 +374,7 @@ export function parseKompisWebSalesLabels(
       emailPlaceholder: asString(signupCard.emailPlaceholder, "you@company.com"),
       websiteLabel: asString(signupCard.websiteLabel, "Website URL"),
       websitePlaceholder: asString(signupCard.websitePlaceholder, "https://"),
+      websiteOptional: asString(signupCard.websiteOptional, "optional"),
       companyLabel: asString(signupCard.companyLabel, "Company name"),
       companyPlaceholder: asString(signupCard.companyPlaceholder, "Your company"),
       languageLabel: asString(signupCard.languageLabel, "Language"),
@@ -354,6 +383,7 @@ export function parseKompisWebSalesLabels(
         signupCard.continueHint,
         "Continues to Aipify account registration with the details you entered. No card is required for the free answer allowance.",
       ),
+      loginPrompt: asString(signupCard.loginPrompt, "Already have an account? Sign in."),
       errorRequired: asString(signupCard.errorRequired, "Please fill in all required fields."),
       errorEmail: asString(signupCard.errorEmail, "Enter a valid work email."),
       errorWebsite: asString(
@@ -373,14 +403,8 @@ export function parseKompisWebSalesLabels(
       ),
       cta: asString(growthPartners.cta, "Become an Aipify Seller"),
       learnMore: asString(growthPartners.learnMore, "Learn about the Seller Program"),
-      certifiedPartnerCta: asString(
-        growthPartners.certifiedPartnerCta,
-        "Certified Sales Partner",
-      ),
-      certifiedPartnerNote: asString(
-        growthPartners.certifiedPartnerNote,
-        "Looking for Aipify Group AS’s Certified Aipify Sales Partner program? That is a separate recruitment path — not the Growth Partners apply flow.",
-      ),
+      certifiedPartnerCta: asString(growthPartners.certifiedPartnerCta, ""),
+      certifiedPartnerNote: asString(growthPartners.certifiedPartnerNote, ""),
     },
     benefits: {
       title: asString(benefits.title, "Why website owners choose Buddy Web"),
@@ -427,23 +451,25 @@ export function parseKompisWebSalesLabels(
       free: {
         badge: asString(free.badge, "No card required"),
         name: asString(free.name, "Free"),
-        quota: asString(free.quota, `${truth.freeAnswerQuota} answers total`).replace(
-          "{quota}",
+        quota: interpolateQuota(
+          asString(free.quota, `${truth.freeAnswerQuota} answers total`),
           String(truth.freeAnswerQuota),
         ),
         quotaFigure: asString(free.quotaFigure, String(truth.freeAnswerQuota)),
         quotaUnit: asString(free.quotaUnit, "free answers · lifetime per website"),
         noCardPill: asString(free.noCardPill, "No credit card required"),
         price: asString(free.price, "NOK 0 · lifetime total per website"),
-        features: asStringList(free.features),
+        features: asStringList(free.features).map((item) =>
+          interpolateQuota(item, String(truth.freeAnswerQuota)),
+        ),
         cta: asString(free.cta, "Start free"),
       },
       paid: {
         name: asString(paid.name, "Standard"),
         badge: asString(paid.badge, "Best Place to Start"),
         tagline: asString(paid.tagline, "For growing websites"),
-        quota: asString(paid.quota, `${paidFigure} answers per month`).replace(
-          "{quota}",
+        quota: interpolateQuota(
+          asString(paid.quota, `${paidFigure} answers per month`),
           paidFigure,
         ),
         quotaFigure: asString(paid.quotaFigure, paidFigure),
@@ -460,8 +486,8 @@ export function parseKompisWebSalesLabels(
         )
           .replace("{amount}", truth.paidAnnualDisplay)
           .replace("{currency}", truth.paidCurrency),
-        priceNote: asString(paid.priceNote, "Listed price · purchase opens soon"),
-        features: asStringList(paid.features),
+        priceNote: asString(paid.priceNote, "excl. VAT"),
+        features: asStringList(paid.features).map((item) => interpolateQuota(item, paidFigure)),
         cta: asString(paid.cta, "Continue with Standard"),
         checkoutUnavailable: asString(
           paid.checkoutUnavailable,
@@ -471,8 +497,8 @@ export function parseKompisWebSalesLabels(
       pro: {
         name: asString(pro.name, "Pro"),
         tagline: asString(pro.tagline, "For high-traffic websites"),
-        quota: asString(pro.quota, `${proFigure} answers per month`).replace(
-          "{quota}",
+        quota: interpolateQuota(
+          asString(pro.quota, `${proFigure} answers per month`),
           proFigure,
         ),
         quotaFigure: asString(pro.quotaFigure, proFigure),
@@ -489,9 +515,9 @@ export function parseKompisWebSalesLabels(
         )
           .replace("{amount}", truth.proAnnualDisplay)
           .replace("{currency}", truth.paidCurrency),
-        priceNote: asString(pro.priceNote, "Listed price · purchase opens soon"),
+        priceNote: asString(pro.priceNote, "excl. VAT"),
         features: (() => {
-          const listed = asStringList(pro.features);
+          const listed = asStringList(pro.features).map((item) => interpolateQuota(item, proFigure));
           if (listed.length > 0) return listed;
           return [
             `${proFigure} renewing answers per month per website license`,
@@ -512,7 +538,7 @@ export function parseKompisWebSalesLabels(
     },
     finalCta: {
       title: asString(finalCta.title, "Give your website a helpful Aipify colleague"),
-      subtitle: asString(finalCta.subtitle),
+      subtitle: interpolateQuota(asString(finalCta.subtitle), String(truth.freeAnswerQuota)),
       primary: asString(finalCta.primary, "Start free"),
       secondary: asString(finalCta.secondary, "Questions? Contact us"),
     },
@@ -583,21 +609,21 @@ export function parseKompisWebSalesLabels(
       errorRateLimit: asString(start.errorRateLimit, "Too many attempts. Please wait and try again."),
     },
     hrefs: {
-      start: `/start?lang=${encodeURIComponent(locale)}`,
-      login: `/login?lang=${encodeURIComponent(locale)}`,
-      privacy: "/privacy",
-      terms: "/terms",
-      cookies: "/cookies",
-      subscription: "/subscription-refund",
-      dpa: "/dpa",
-      contact: `/contact/support?lang=${encodeURIComponent(locale)}`,
+      start: withPublicLocale("/start", locale),
+      login: withPublicLocale("/login", locale),
+      privacy: withPublicLocale("/privacy", locale),
+      terms: withPublicLocale("/terms", locale),
+      cookies: withPublicLocale("/cookies", locale),
+      subscription: withPublicLocale("/subscription-refund", locale),
+      dpa: withPublicLocale("/dpa", locale),
+      contact: withPublicLocale("/contact/support", locale),
       contactMailto: "mailto:hello@aipify.ai",
-      growthPartners: "/growth-partners",
-      becomeSeller: "/growth-partners#apply",
-      certifiedSalesPartner: "/certified-sales-partner",
-      salesPartner: "/sales-partner",
-      faq: "/#faq",
-      home: "/",
+      growthPartners: withPublicLocale("/growth-partners", locale),
+      becomeSeller: withPublicLocale("/growth-partners#apply", locale),
+      certifiedSalesPartner: withPublicLocale("/certified-sales-partner", locale),
+      salesPartner: withPublicLocale("/sales-partner", locale),
+      faq: withPublicLocale("/#faq", locale),
+      home: withPublicLocale("/", locale),
       aipify: "https://aipify.ai",
     },
   };

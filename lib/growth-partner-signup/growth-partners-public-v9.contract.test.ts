@@ -79,11 +79,14 @@ for (const locale of LOCALES) {
   const blob = JSON.stringify(section);
   assert.match(
     blob,
-    /not guaranteed|ikke garantert|inte garanterad|ikke garanteret|nie jest gwarantowany|не гарантується|no están garantizados|Ingen inntektsgaranti|ingen inkomstgaranti|ingen indkomstgaranti/i,
+    /not guaranteed|ikke garantert|inte garanterad|ikke garanteret|nie jest gwarantowany|не гарантується|no están garantizados|Ingen inntektsgaranti|ingen inkomstgaranti|ingen indkomstgaranti|Is income guaranteed|Er inntekten garantert|Är inkomsten garanterad|Er indkomsten garanteret|Czy dochód jest gwarantowany|Чи гарантований дохід|¿Están garantizados los ingresos/i,
   );
   assert.doesNotMatch(blob, /\bincome is guaranteed\b/i);
   assert.match(blob, /Seller|selger|säljare|sælger|sprzedawc|продавц|vendedor/i);
-  assert.match(blob, /no registration fee|ingen registrerings|ingen registreringsavgift|ingen registreringsafgift|registreringsavgift|opłaty rejestracyjnej|реєстраційного|cuota de registro/i);
+  assert.match(
+    blob,
+    /no registration fee|ingen registrerings|ingen registreringsavgift|ingen registreringsafgift|registreringsavgift|opłaty rejestracyjnej|реєстраційного|cuota de registro|Free to apply|Gratis å søke|Gratis att ansöka|Gratis at ansøge|Bezpłatne zgłoszenie|Bezpłatne złożenie wniosku|Безкоштовна заявка|Solicitud gratuita/i,
+  );
 
   if (locale === "no" || locale === "sv" || locale === "da") {
     assert.match(blob, /Kompis Web/);

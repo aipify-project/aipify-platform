@@ -9,138 +9,144 @@
   },
   "kompisWebSales": {
     "meta": {
-      "title": "Aipify works for you | Buddy Web",
-      "description": "Buddy Web responde preguntas de visitantes con el contenido aprobado de tu sitio. Empieza con 150 respuestas gratis — sin tarjeta."
+      "title": "Buddy Web – ayuda a tus clientes en el sitio web | Aipify",
+      "description": "Dale a tu sitio web un Buddy que ayude a tus clientes. Buddy responde preguntas, orienta a los visitantes y les ayuda a encontrar la información que necesitan."
     },
     "nav": {
       "product": "Producto",
       "salesPartner": "Sales Partner",
       "how": "Cómo funciona",
       "pricing": "Precios",
-      "faq": "FAQ",
+      "faq": "Preguntas y respuestas",
       "login": "Iniciar sesión",
-      "startFree": "Empezar gratis",
+      "startFree": "Empieza gratis",
       "language": "Idioma",
-      "languageMenu": "Elegir idioma",
-      "languageSwitchFailed": "El cambio de idioma falló. Inténtalo de nuevo."
+      "languageMenu": "Elige idioma",
+      "languageSwitchFailed": "No se pudo cambiar el idioma. Inténtalo de nuevo.",
+      "becomeSeller": "Conviértete en vendedor de Aipify"
     },
     "moreProducts": {
-      "title": "También de Aipify",
+      "title": "Más posibilidades con Aipify",
       "salesPartnerTitle": "Sales Partner",
-      "salesPartnerBody": "Para empresas que quieren reclutar y gestionar su propia red de vendedores alrededor de sus productos.",
-      "salesPartnerCta": "Explorar Sales Partner",
-      "sellerTitle": "Hazte vendedor de Aipify",
-      "sellerBody": "Solicita gratis para representar productos Aipify aprobados y ganar comisión por ventas cualificadas.",
-      "sellerCta": "Solicitar ser vendedor"
+      "salesPartnerBody": "Crea y gestiona tu propia red de vendedores. Reúne productos, seguimiento de ventas y comisiones en un solo lugar.",
+      "salesPartnerCta": "Explora Sales Partner",
+      "sellerTitle": "Conviértete en vendedor de Aipify",
+      "sellerBody": "Ayuda a las empresas a descubrir soluciones digitales inteligentes y gana comisión por tus ventas.",
+      "sellerCta": "Solicita convertirte en vendedor",
+      "subtitle": "Descubre soluciones que ayudan a tu empresa con ventas, clientes y el día a día."
     },
     "hero": {
-      "eyebrow": "Aipify Buddy Web",
-      "titleBefore": "Aipify — el asistente de IA para tus",
-      "titleHighlight": "visitantes del sitio",
-      "subtitle": "Buddy Web responde preguntas, guía a los visitantes y hace que el contenido aprobado de tu sitio sea más fácil de encontrar.",
-      "primaryCta": "Empezar gratis",
-      "secondaryCta": "¿Preguntas? Contáctanos",
-      "trustNoCard": "Sin tarjeta de crédito",
-      "trustSetup": "Conecta tu sitio cuando estés listo",
-      "trustFreeQuota": "{quota} respuestas gratis",
-      "mascotAlt": "Mascota Aipify Buddy"
+      "eyebrow": "AIPIFY BUDDY WEB",
+      "titleBefore": "Dale a tu sitio web un Buddy que ayude a tus clientes.",
+      "titleHighlight": "",
+      "subtitle": "Buddy responde preguntas, orienta a los visitantes y ayuda a tus clientes a encontrar la información que necesitan.",
+      "primaryCta": "Empieza gratis",
+      "secondaryCta": "Ver cómo funciona",
+      "trustNoCard": "No se requiere tarjeta de pago",
+      "trustSetup": "Conecta el sitio cuando estés listo",
+      "trustFreeQuota": "{quota} respuestas gratuitas en total por sitio",
+      "mascotAlt": "Aipify Buddy",
+      "benefit": "Ofrece un mejor servicio y libera tiempo para lo que importa en tu empresa.",
+      "contactCta": "Contáctanos"
     },
     "signupCard": {
-      "title": "Crea tu cuenta gratis",
+      "title": "Crear cuenta gratuita",
       "emailLabel": "Correo de trabajo",
-      "emailPlaceholder": "tu@empresa.com",
-      "websiteLabel": "URL del sitio",
-      "websitePlaceholder": "https://",
+      "emailPlaceholder": "nombre@empresa.example",
+      "websiteLabel": "Sitio web",
+      "websitePlaceholder": "example.com",
       "companyLabel": "Nombre de la empresa",
-      "companyPlaceholder": "Tu empresa",
+      "companyPlaceholder": "Nombre de la empresa",
       "languageLabel": "Idioma",
-      "submit": "Crear cuenta gratis",
-      "continueHint": "Continúa al registro de cuenta Aipify con los datos que introdujiste. No se requiere tarjeta para la cuota gratuita de respuestas.",
-      "errorRequired": "Rellena todos los campos obligatorios.",
+      "submit": "Continuar el registro",
+      "continueHint": "Continúa el registro con los datos que has introducido. Puedes conectar el sitio cuando estés listo. No necesitas tarjeta de pago para el plan gratuito.",
+      "errorRequired": "Completa todos los campos obligatorios.",
       "errorEmail": "Introduce un correo de trabajo válido.",
-      "errorWebsite": "Introduce una dirección web válida (por ejemplo example.com)."
+      "errorWebsite": "Introduce una dirección de sitio válida, por ejemplo example.com.",
+      "websiteOptional": "opcional",
+      "loginPrompt": "¿Ya tienes una cuenta? Inicia sesión."
     },
     "benefits": {
-      "title": "Por qué los dueños de sitios eligen Buddy Web",
+      "title": "Esto obtienes con Buddy Web",
       "items": [
         {
-          "title": "Respuestas basadas en fuentes",
-          "body": "Las respuestas se basan en el contenido publicado y el conocimiento aprobado."
+          "title": "Ayuda a tus clientes",
+          "body": "Ofrece a los visitantes respuestas útiles basadas en la información que has aprobado."
         },
         {
-          "title": "Consciente de la página actual",
-          "body": "Los visitantes pueden recibir ayuda respetando la página que están leyendo."
+          "title": "Conoce tu sitio web",
+          "body": "Buddy ayuda a los visitantes a orientarse en el sitio."
         },
         {
-          "title": "Multilingüe",
-          "body": "Atiende visitantes en los idiomas que tu espacio Aipify ya admite."
+          "title": "Habla varios idiomas",
+          "body": "Ayuda a los clientes en los idiomas disponibles."
         },
         {
-          "title": "Control humano",
-          "body": "Tú decides qué puede usar Buddy — revisa fuentes y mantén el control."
+          "title": "Tú tienes el control",
+          "body": "Tú decides qué información puede usar Buddy."
         },
         {
-          "title": "Configuración rápida",
-          "body": "Conecta el sitio, publica conocimiento e instala el asistente cuando estés listo."
+          "title": "Fácil de empezar",
+          "body": "Conecta tu sitio y adapta Buddy a tu empresa."
         }
       ]
     },
     "how": {
-      "title": "De tu contenido a conversaciones útiles",
+      "title": "Cómo empezar con Buddy Web",
       "steps": [
         {
-          "title": "Conecta tu sitio",
-          "body": "Añade tu dominio y deja que Aipify aprenda de las páginas que apruebas."
+          "title": "Conecta tu sitio web",
+          "body": "Añade el sitio en el que Buddy debe ayudar a tus clientes."
         },
         {
-          "title": "Los visitantes preguntan",
-          "body": "Buddy responde con información basada en fuentes de tu sitio."
+          "title": "Da conocimiento a Buddy",
+          "body": "Revisa y aprueba la información que Buddy debe usar."
         },
         {
-          "title": "Tú mantienes el control",
-          "body": "Revisa el conocimiento, ajusta respuestas y decide qué se publica."
+          "title": "Adapta tu Buddy",
+          "body": "Prepara al asistente para tu sitio y tu marca."
         },
         {
-          "title": "Visitantes más satisfechos, menos carga de soporte",
-          "body": "Los visitantes obtienen respuestas más rápido mientras el equipo atiende las excepciones."
+          "title": "Ayuda a tus clientes",
+          "body": "Sigue las conversaciones y mejora el conocimiento cuando haga falta."
         }
       ],
-      "intro": "Conecta tu sitio, deja que los visitantes pregunten, mantén el control y reduce el soporte repetitivo — en cuatro pasos claros."
+      "intro": "Haz que la información de tu sitio sea más fácil de encontrar y ayuda a los visitantes cuando tengan preguntas."
     },
     "demo": {
-      "title": "Ve Buddy Web en contexto",
-      "subtitle": "Una vista rápida del ayudante para visitantes y tu centro de control — solo ilustrativo, no datos de Production en vivo.",
-      "illustrationBadge": "Ilustración — no es una consulta Production en vivo",
-      "widgetTitle": "El asistente en tu sitio",
+      "title": "Mira cómo funciona Buddy Web",
+      "subtitle": "Así puede verse una conversación con Buddy en tu sitio web.",
+      "illustrationBadge": "Ejemplo",
+      "widgetTitle": "En tu sitio web",
       "widgetStatus": "En línea",
-      "widgetVisitor": "¿Qué incluye la membresía?",
-      "widgetReply": "Puedo explicar la membresía con las páginas publicadas aquí — pregunta por planes o cómo empezar.",
+      "widgetVisitor": "¿Dónde encuentro información sobre sus productos?",
+      "widgetReply": "¡Con gusto te ayudo! Encontrarás información de producto en las páginas de producto. ¿Sobre qué quieres saber más?",
       "controlTitle": "Tu centro de control",
-      "controlBody": "Conecta, aprueba conocimiento y revisa conversaciones en Aipify.",
+      "controlBody": "Revisa el conocimiento, adapta la apariencia y haz seguimiento de las conversaciones.",
       "controlItems": [
-        "Conocimiento y FAQ que apruebas",
-        "Conexión y ajustes de dominio",
-        "Apariencia del asistente para visitantes",
-        "Revisión de conversaciones cuando la necesites"
+        "Conocimiento y preguntas",
+        "Sitio web y conexión",
+        "Apariencia",
+        "Conversaciones"
       ]
     },
     "pricing": {
-      "title": "Empieza gratis. Mejora cuando necesites más respuestas.",
-      "subtitle": "Three Buddy Web packages for website owners. Free starts without a card. Standard and Pro add monthly answer capacity.",
-      "plannedNote": "Purchase for Standard and Pro opens soon. You can create your workspace now with the package preselected.",
+      "title": "Empieza gratis. Mejora el plan cuando necesites más respuestas.",
+      "subtitle": "Elige la suscripción que encaje con tu sitio. Puedes empezar gratis y ampliar la capacidad cuando la necesites.",
+      "plannedNote": "No disponible para pedido ahora. Contáctanos o crea una cuenta: podrás elegir la suscripción cuando el pedido esté disponible.",
       "free": {
-        "badge": "No card required",
+        "badge": "No se requiere tarjeta",
         "name": "Gratis",
-        "quota": "{quota} respuestas en total",
-        "price": "NOK 0 · lifetime total per website",
+        "quota": "{quota} respuestas gratuitas en total por sitio",
+        "price": "NOK 0",
         "features": [
-          "150 respuestas gratis durante la vida de la licencia del sitio",
-          "Sin registro de tarjeta y sin renovación automática",
-          "Pasa a Standard cuando necesites capacidad mensual"
+          "{quota} respuestas gratuitas en total por sitio",
+          "Sin tarjeta de pago y sin renovación automática",
+          "Conecta el sitio cuando estés listo"
         ],
-        "cta": "Empezar gratis",
-        "quotaUnit": "respuestas gratis · de por vida por sitio",
-        "noCardPill": "No se requiere tarjeta de crédito"
+        "cta": "Empieza gratis",
+        "quotaUnit": "respuestas gratuitas en total por sitio",
+        "noCardPill": "No se requiere tarjeta de pago"
       },
       "paid": {
         "name": "Standard",
@@ -148,80 +154,84 @@
         "priceMonthly": "{currency} {amount} / mes",
         "priceAnnual": "{currency} {amount} / año",
         "features": [
-          "2500 respuestas renovables al mes por licencia de sitio web",
-          "Same Buddy Web product — more monthly capacity",
-          "Create your workspace now with Standard preselected"
+          "{quota} respuestas al mes",
+          "El mismo producto Buddy Web con más capacidad",
+          "Crea una cuenta: podrás elegir la suscripción cuando el pedido esté disponible"
         ],
-        "cta": "Continuar con Standard",
-        "checkoutUnavailable": "Create your workspace with Standard selected. Payment opens in the next step when checkout is available.",
-        "tagline": "For growing websites",
-        "quotaUnit": "respuestas cada mes",
-        "priceNote": "Listed price · purchase opens soon",
-        "badge": "Mejor lugar para empezar"
+        "cta": "Crear cuenta",
+        "checkoutUnavailable": "No disponible para pedido ahora.",
+        "tagline": "Para sitios en crecimiento",
+        "quotaUnit": "respuestas al mes",
+        "priceNote": "sin IVA",
+        "badge": "INICIO RECOMENDADO"
       },
-      "asideTitle": "Paquetes simples para dueños de sitios",
-      "asideBody": "Begin with a free lifetime answer allowance. Choose Standard or Pro when your site needs renewing monthly capacity.",
+      "asideTitle": "Paquetes sencillos para tu sitio",
+      "asideBody": "Tres paquetes Buddy Web: el mismo producto, distinta capacidad.",
       "pro": {
         "name": "Pro",
-        "tagline": "For high-traffic websites",
+        "tagline": "Para sitios con mucho tráfico",
         "quota": "{quota} respuestas al mes",
-        "quotaUnit": "respuestas cada mes",
+        "quotaUnit": "respuestas al mes",
         "priceMonthly": "{currency} {amount} / mes",
         "priceAnnual": "{currency} {amount} / año",
-        "priceNote": "Listed price · purchase opens soon",
+        "priceNote": "sin IVA",
         "features": [
-          "10 000 respuestas renovables al mes por licencia de sitio web",
-          "Same Buddy Web product — highest listed monthly capacity",
-          "Create your workspace now with Pro preselected"
+          "{quota} respuestas al mes",
+          "El mismo producto Buddy Web con la mayor capacidad indicada",
+          "Crea una cuenta: podrás elegir la suscripción cuando el pedido esté disponible"
         ],
-        "cta": "Continuar con Pro",
-        "checkoutUnavailable": "Create your workspace with Pro selected. Payment opens in the next step when checkout is available."
+        "cta": "Crear cuenta",
+        "checkoutUnavailable": "No disponible para pedido ahora."
       }
     },
     "faq": {
-      "title": "Preguntas de dueños de sitios",
+      "title": "Preguntas y respuestas",
       "items": [
         {
-          "question": "¿Dónde obtengo Buddy Web?",
-          "answer": "Empieza en aipify.ai — crea una cuenta gratis con Empezar gratis, luego conecta y activa Buddy Web en tu sitio."
+          "question": "¿Cómo empiezo con Buddy Web?",
+          "answer": "Crea una cuenta, añade tu sitio y sigue la guía para dar conocimiento a Buddy y dejar listo al asistente."
         },
         {
-          "question": "¿Cómo lo instalo?",
-          "answer": "Cuando el espacio de trabajo esté listo, sigue la conexión e instalación guiadas en Aipify. Tú decides cuándo el asistente se publica."
+          "question": "¿Cómo instalo Buddy en mi sitio web?",
+          "answer": "Buddy te ayuda a conectar el sitio. Sigue la guía de instalación de tu cuenta para la solución que usas."
         },
         {
-          "question": "¿De dónde saca las respuestas Buddy?",
-          "answer": "Buddy usa el contenido publicado y el conocimiento que apruebas — no conjeturas abiertas de toda la web."
+          "question": "¿Cómo sabe Buddy qué responder?",
+          "answer": "Buddy usa la información que has aprobado para tu sitio. Puedes revisar y actualizar el conocimiento cuando lo necesites."
         },
         {
-          "question": "¿Qué idiomas se admiten?",
-          "answer": "El marketing público y el producto de Aipify admiten noruego, sueco, danés, inglés, español, polaco y ucraniano. El asistente del visitante sigue los idiomas configurados para tu sitio."
+          "question": "¿En qué idiomas puede Buddy ayudar a mis clientes?",
+          "answer": "Buddy puede ayudar en los idiomas disponibles para tu solución. Eliges el idioma en la cuenta y en el selector de aipify.ai."
         },
         {
-          "question": "¿Necesito tarjeta para el plan gratis?",
-          "answer": "No. El paquete gratis son 150 respuestas de por vida por licencia de sitio sin tarjeta."
+          "question": "¿Necesito una tarjeta de pago para empezar gratis?",
+          "answer": "No, no necesitas tarjeta de pago para el plan gratuito."
         },
         {
-          "question": "¿Qué pasa cuando se acaban las respuestas gratis?",
-          "answer": "Las nuevas respuestas se pausan hasta que mejores a un paquete de pago. No hay cargos automáticos."
+          "question": "¿Qué ocurre cuando he usado las respuestas gratuitas?",
+          "answer": "Cuando se agote el cupo gratuito, puedes elegir una suscripción con más respuestas. Nada se compra automáticamente."
         },
         {
-          "question": "¿Están seguros mis datos?",
-          "answer": "Aipify está diseñado para uso empresarial gobernado. Tú controlas las fuentes aprobadas; privacidad y términos están en aipify.ai."
+          "question": "¿Cómo cuida Aipify mis datos?",
+          "answer": "Encontrarás información sobre cómo Aipify trata los datos, el acceso y tus derechos en el aviso de privacidad."
+        },
+        {
+          "question": "¿Puedo usar varias soluciones de Aipify?",
+          "answer": "Puedes explorar las soluciones disponibles y elegir la que encaje con tu empresa."
         }
       ]
     },
     "finalCta": {
-      "title": "Dale a tu sitio un colega útil de Aipify",
-      "subtitle": "Empieza con 150 respuestas gratis — sin tarjeta. Mejora cuando el sitio necesite más capacidad.",
-      "primary": "Empezar gratis",
-      "secondary": "¿Preguntas? Contáctanos"
+      "title": "¿Listo para dar a tu sitio un Buddy?",
+      "subtitle": "Empieza con {quota} respuestas gratuitas. Puedes ampliar el plan cuando el sitio necesite más respuestas.",
+      "primary": "Empieza gratis",
+      "secondary": "Contáctanos"
     },
     "footer": {
       "product": "Producto",
       "how": "Cómo funciona",
       "pricing": "Precios",
-      "faq": "FAQ",
+      "faq": "Preguntas y respuestas",
       "privacy": "Privacidad",
       "terms": "Términos",
       "cookies": "Cookies",
@@ -230,14 +240,14 @@
       "contact": "Contacto",
       "home": "Inicio Aipify",
       "tagline": "Aipify works for you",
-      "becomeSeller": "Hazte vendedor de Aipify"
+      "becomeSeller": "Conviértete en vendedor de Aipify"
     },
     "start": {
       "metaTitle": "Empezar gratis | Buddy Web",
       "metaDescription": "Crea tu cuenta gratis de Buddy Web con email de trabajo, sitio, empresa e idioma.",
       "backHome": "Volver a Buddy Web",
       "collectTitle": "Crea tu cuenta gratis",
-      "collectSubtitle": "Cuatro datos para empezar. Sin tarjeta.",
+      "collectSubtitle": "Introduce los datos para empezar. Puedes conectar el sitio cuando estés listo. No se requiere tarjeta de pago.",
       "accountTitle": "Protege tu cuenta",
       "accountSubtitle": "Define una contraseña para terminar. Conectarás el sitio tras confirmar el email.",
       "fullNameLabel": "Nombre",
@@ -245,7 +255,7 @@
       "passwordLabel": "Contraseña",
       "confirmPasswordLabel": "Confirmar contraseña",
       "termsLabel": "Acepto los Términos y la Política de privacidad",
-      "continue": "Continuar",
+      "continue": "Continuar el registro",
       "createAccount": "Crear cuenta gratis",
       "back": "Atrás",
       "successTitle": "Revisa tu email",
@@ -258,7 +268,7 @@
       "errorPasswordMismatch": "Las contraseñas no coinciden.",
       "errorTerms": "Acepta Términos y Privacidad para continuar.",
       "errorGeneric": "Algo salió mal. Inténtalo de nuevo.",
-      "errorExists": "Ya existe una cuenta con este email. Inicia sesión.",
+      "errorExists": "No pudimos crear la cuenta. Inicia sesión si ya tienes una, o inténtalo de nuevo.",
       "errorRateLimit": "Demasiados intentos. Espera e inténtalo de nuevo.",
       "errorWebsite": "Introduce una dirección web válida (por ejemplo example.com).",
       "selectedPlanFree": "Paquete seleccionado: Gratis",
@@ -266,13 +276,13 @@
       "selectedPlanPro": "Paquete seleccionado: Pro — continúa para crear tu espacio"
     },
     "growthPartners": {
-      "title": "Aipify Seller Program",
-      "body": "Become an Aipify Seller for free. Represent approved Aipify products and earn commission on qualifying sales — distinct from the Sales Partner product.",
-      "commissionNote": "Free to apply. No registration fee.",
-      "cta": "Become an Aipify Seller",
-      "learnMore": "Learn about the Seller Program",
-      "certifiedPartnerCta": "Sales Partner certificado",
-      "certifiedPartnerNote": "¿Necesitas la vía Certified Aipify Sales Partner para partners B2B independientes? Es un programa aparte de Aipify Group AS — no la solicitud gratuita del programa de vendedores Aipify."
+      "title": "Conviértete en vendedor de Aipify",
+      "body": "Ayuda a las empresas a descubrir soluciones digitales inteligentes y gana comisión por tus ventas. Te damos formación y las herramientas de venta que necesitas para empezar.",
+      "commissionNote": "Solicitud gratuita. Sin cuota de registro.",
+      "cta": "Solicita convertirte en vendedor",
+      "learnMore": "Lee sobre el programa de vendedores",
+      "certifiedPartnerCta": "",
+      "certifiedPartnerNote": ""
     }
   },
   "meta": {
@@ -526,49 +536,49 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Programa de vendedores Aipify — Conviértete en vendedor de Aipify",
-      "description": "Solicita gratis para convertirte en vendedor de Aipify. Representa productos Aipify aprobados, completa la formación y gana comisión única en ventas cualificadas."
+      "title": "Conviértete en vendedor de Aipify | Aipify",
+      "description": "Conviértete en vendedor de Aipify. Tu esfuerzo. Tus oportunidades. Solicita gratis, completa la formación y gana comisión por ventas cualificadas."
     },
     "breadcrumbs": {
       "home": "Inicio",
       "current": "Programa de vendedores Aipify"
     },
     "hero": {
-      "eyebrow": "PROGRAMA DE VENDEDORES AIPIFY",
-      "headline": "Empieza a vender productos Aipify",
-      "copy": "Representa productos digitales innovadores, ayuda a las empresas a crecer y crea tus propias oportunidades de ingreso mediante ventas cualificadas.",
-      "freeBadge": "Hazte vendedor gratis — sin cuota de registro.",
+      "eyebrow": "PROGRAMA DE VENDEDORES DE AIPIFY",
+      "headline": "Conviértete en vendedor de Aipify",
+      "copy": "Ayuda a las empresas a descubrir soluciones digitales inteligentes, construye tus propias relaciones con clientes y gana comisión por tus ventas.",
+      "freeBadge": "Solicitud gratuita",
       "supportingLine": "",
-      "primaryCta": "Hazte vendedor de Aipify",
+      "primaryCta": "Conviértete en vendedor de Aipify",
       "secondaryCta": "Ver cómo funciona",
       "keyPoints": [
         {
-          "text": "Hazte vendedor gratis — sin cuota de registro."
+          "text": "Solicitud gratuita"
         },
         {
-          "text": "Tu propio panel profesional de vendedor."
+          "text": "Tu propio panel de vendedor"
         },
         {
-          "text": "Enlaces de venta personales y materiales de marketing."
+          "text": "Formación de ventas y certificación"
         },
         {
-          "text": "Formación comercial y certificación."
+          "text": "Enlaces de venta personales"
         },
         {
-          "text": "Comisión por ventas cualificadas."
+          "text": "Materiales de marketing"
         },
         {
-          "text": "Orientación y soporte de Aipify."
+          "text": "Orientación de Aipify"
         }
       ],
       "secondaryHeadline": "Tu esfuerzo. Tus oportunidades.",
       "brandSignature": "Aipify works for you."
     },
     "form": {
-      "title": "Solicita ser vendedor de Aipify",
-      "stepAbout": "Sobre usted",
-      "stepBusiness": "Negocio",
-      "stepAccount": "Cuenta",
+      "title": "Solicita convertirte en vendedor de Aipify",
+      "stepAbout": "Sobre ti",
+      "stepBusiness": "Tu empresa",
+      "stepAccount": "Cuenta y condiciones",
       "stepCounter": "Paso {current} de {total}",
       "continue": "Continuar",
       "back": "Atrás",
@@ -622,18 +632,18 @@
       "phoneNumber": "Número de teléfono",
       "email": "Correo electrónico",
       "checkboxRegisteredBusiness": "Confirmo que opero a través de un negocio registrado.",
-      "checkboxCertification": "Entiendo que debo completar la formación y la certificación de Aipify antes de convertirme en vendedor activo.",
+      "checkboxCertification": "Entiendo que debo completar la formación y la certificación necesarias antes de vender.",
       "checkboxInfoAccurate": "Confirmo que la información que proporciono es correcta.",
       "checkboxTerms": "Acepto los",
       "termsLinkLabel": "Términos y condiciones de Growth Partner",
-      "submit": "Solicita ser vendedor de Aipify",
+      "submit": "Enviar solicitud",
       "submitting": "Enviando su solicitud…",
       "errorGeneric": "Algo salió mal. Inténtelo de nuevo.",
       "errorPasswordMismatch": "Las contraseñas deben coincidir y tener al menos 8 caracteres.",
       "errorRequired": "Este campo es obligatorio.",
       "legalNote": "Al registrarse, confirma que opera de forma independiente, gestiona sus propias obligaciones fiscales y de declaración, y representa a Aipify Group AS de manera profesional.",
-      "successTitle": "Solicitud recibida",
-      "successBody": "Gracias por solicitar convertirte en vendedor Aipify. Hemos guardado tu solicitud y estamos enviando un correo de confirmación a la dirección que usaste. Los derechos de venta se conceden solo tras la revisión y la certificación requerida. Esta solicitud no crea una licencia de cliente de pago.",
+      "successTitle": "¡Gracias por tu solicitud!",
+      "successBody": "La hemos recibido y te indicaremos el siguiente paso. Tu solicitud se ha recibido y está pendiente de revisión.",
       "successReferenceLabel": "Referencia de solicitud",
       "successNextStepsTitle": "Tus próximos pasos",
       "successNextSteps": [
@@ -647,7 +657,7 @@
       "errorExistingAccount": "Ya existe una cuenta con este correo electrónico. Inicie sesión con su contraseña para continuar con esta solicitud.",
       "errorEmailConfirmRequired": "Confirme el correo del mensaje que le enviamos y, a continuación, inicie sesión para finalizar su solicitud de vendedor.",
       "errorSignInRequired": "Inicie sesión con su cuenta de Aipify para enviar esta solicitud.",
-      "signedInHint": "¡Bienvenido de nuevo! Su solicitud de vendedor se vinculará a su cuenta de Aipify existente. No necesita crear una cuenta nueva.",
+      "signedInHint": "¡Bienvenido de nuevo! Vinculamos la solicitud a tu cuenta. No necesitas crear una cuenta nueva.",
       "passwordStrength": {
         "weak": "Contraseña débil",
         "fair": "Contraseña aceptable",
@@ -656,7 +666,7 @@
         "match": "Las contraseñas coinciden",
         "mismatch": "Las contraseñas no coinciden"
       },
-      "intro": "Cuéntanos un poco sobre ti y tu negocio. Revisaremos la solicitud y te informaremos de los siguientes pasos.",
+      "intro": "Cuéntanos un poco sobre ti y tu empresa. Revisamos la solicitud y te indicamos el siguiente paso.",
       "signedOutHint": "¿Ya tiene una cuenta de Aipify? Inicie sesión para vincular su solicitud de vendedor a su cuenta existente."
     },
     "split": {
@@ -683,10 +693,10 @@
       }
     },
     "portalPreview": {
-      "title": "Tu espacio de trabajo de vendedor",
-      "subtitle": "Tras la aprobación, los vendedores elegibles acceden a herramientas de actividad comercial, productos, formación y soporte — según sus derechos.",
-      "chromeLabel": "Espacio del vendedor",
-      "illustrationCaption": "Diseño ilustrativo — no datos privados en vivo.",
+      "title": "Tu propio panel de vendedor",
+      "subtitle": "Cuando estés aprobado, encontrarás las herramientas de venta disponibles en el panel de vendedor. Sigue tu trabajo y conoce mejor los productos.",
+      "chromeLabel": "Panel de vendedor",
+      "illustrationCaption": "Ejemplo del panel de vendedor",
       "tabs": {
         "leads": "Actividad",
         "commissions": "Comisiones",
@@ -736,26 +746,26 @@
           "Orientación de soporte"
         ]
       },
-      "previewNote": "Ilustración de capacidades verificadas del vendedor. Sin resultados inventados ni datos privados.",
+      "previewNote": "Ejemplo del panel de vendedor. Aquí no se muestran cifras ni clientes.",
       "capabilities": [
         {
-          "title": "Panel y actividad de ventas",
-          "body": "Sigue tu actividad comercial y los siguientes pasos en un solo lugar.",
+          "title": "Resumen y resultados",
+          "body": "Sigue tu trabajo de ventas y tus resultados.",
           "icon": "nav.dashboard"
         },
         {
-          "title": "Clientes y leads",
-          "body": "Haz seguimiento de leads y clientes con los que trabajas.",
+          "title": "Clientes y oportunidades de venta",
+          "body": "Haz seguimiento de clientes y oportunidades de venta.",
           "icon": "sales.leads"
         },
         {
           "title": "Enlaces de venta personales",
-          "body": "Comparte productos aprobados con enlaces de referidos personales.",
+          "body": "Comparte los productos que puedes vender con tus propios enlaces.",
           "icon": "sales.referral"
         },
         {
-          "title": "Catálogo de productos",
-          "body": "Consulta los productos que estás autorizado a representar.",
+          "title": "Productos que puedes vender",
+          "body": "Consulta los productos que puedes vender.",
           "icon": "product.generic"
         },
         {
@@ -764,18 +774,18 @@
           "icon": "comm.marketing"
         },
         {
-          "title": "Sales Academy y certificación",
-          "body": "Completa la formación y certificación requeridas.",
+          "title": "Cursos y certificación",
+          "body": "Completa la formación y la certificación.",
           "icon": "comm.academy"
         },
         {
-          "title": "Comisiones y resultados",
-          "body": "Revisa el estado de comisión y el historial de ventas.",
+          "title": "Comisión y pagos",
+          "body": "Sigue la comisión y los pagos según el acuerdo.",
           "icon": "sales.finance"
         },
         {
-          "title": "Soporte y comunicación",
-          "body": "Recibe orientación a través de los canales de soporte de Aipify.",
+          "title": "Mensajes y ayuda",
+          "body": "Recibe orientación y pregunta a Buddy si tienes dudas.",
           "icon": "comm.support"
         }
       ]
@@ -790,17 +800,17 @@
         },
         {
           "title": "Aprende con Aipify",
-          "description": "Completa la formación comercial necesaria.",
+          "description": "Completa la formación que necesitas para conocer los productos.",
           "icon": "comm.academy"
         },
         {
           "title": "Obtén la aprobación",
-          "description": "Cumple los requisitos de certificación y aprobación.",
+          "description": "Completa los requisitos de aprobación y certificación.",
           "icon": "status.verified"
         },
         {
           "title": "Empieza a vender",
-          "description": "Usa tus herramientas de venta y crea tus propias oportunidades.",
+          "description": "Usa tus herramientas de venta y construye tus propias relaciones con clientes.",
           "icon": "sales.revenue"
         }
       ]
@@ -822,24 +832,24 @@
     },
     "commission": {
       "title": "Gana comisión por ventas cualificadas",
-      "intro": "Recibes una comisión única acordada cuando una venta cumple las condiciones. No hay comisión recurrente por renovaciones. Las tarifas y pagos reales siguen el acuerdo de vendedor aplicable.",
-      "rulesTitle": "Cómo funciona la cualificación",
+      "intro": "Ganas la comisión única acordada cuando una venta cumple las condiciones. Las tarifas y el pago siguen el acuerdo de vendedor vigente.",
+      "rulesTitle": "¿Cuándo se genera la comisión?",
       "rules": [
-        "Comisión única por ventas de producto verificadas y cualificadas — no recompensas por reclutamiento.",
-        "Las suscripciones mensuales suelen cualificar tras el segundo periodo de pago correcto.",
-        "Las suscripciones anuales suelen cualificar tras el primer pago anual confirmado.",
-        "Las compras únicas cualifican tras un pago verificable cualificante.",
-        "Los reembolsos y contracargos ajustan el estado de la comisión; se conserva el historial.",
-        "Los pagos son manuales según el acuerdo de vendedor. Los planes gratuitos no generan comisión.",
-        "No hay comisión por reclutar a otros vendedores.",
-        "Los ingresos no están garantizados: el resultado depende de las ventas cualificadas y del acuerdo aplicable."
+        "Suscripción mensual: Después del segundo pago correcto del cliente.",
+        "Suscripción anual: Después de confirmar el primer pago anual del cliente.",
+        "Compra única: Tras un pago confirmado que cumple las condiciones de venta.",
+        "Suscripción gratuita: No genera comisión.",
+        "La comisión es única. No recibes una nueva comisión por renovaciones.",
+        "La comisión se genera por ventas de productos, no por reclutar a otros vendedores.",
+        "Si hay un reembolso o un pago revertido, la comisión puede ajustarse según el acuerdo de vendedor.",
+        "El pago se realiza según el acuerdo de vendedor vigente."
       ],
       "lifecycleTitle": "De la venta al pago",
       "lifecycleStages": [
-        "Venta cualificante verificada",
-        "Comisión registrada como pendiente o cualificada",
-        "Ajuste tras reembolso si es necesario",
-        "Pago manual según el acuerdo"
+        "La venta se registra",
+        "La comisión espera a que se cumplan las condiciones",
+        "La comisión se genera cuando se cumplen los requisitos",
+        "Pago según el acuerdo"
       ],
       "exampleTitle": "Ejemplo ilustrativo",
       "exampleRows": [
@@ -856,34 +866,35 @@
           "value": "Solo ilustrativo"
         }
       ],
-      "disclaimer": "Los ingresos no están garantizados. La comisión real depende de las ventas cualificadas y del acuerdo aplicable.",
+      "disclaimer": "Ejemplo de cálculo, no una previsión de ingresos. La comisión real sigue el acuerdo de vendedor vigente.",
       "calculator": {
-        "title": "Explora tus oportunidades",
-        "salesLabel": "Ventas cualificadas por mes",
-        "amountLabel": "Comisión por venta",
-        "monthlyTotal": "Ejemplo mensual",
-        "annualTotal": "Ejemplo anual",
-        "computeHint": "Introduce tus propias cifras.",
-        "disclaimer": "Este es un cálculo ilustrativo con cifras propias, no una previsión de ingresos. La comisión real sigue el acuerdo de vendedor aplicable."
+        "title": "Consulta tus posibilidades",
+        "salesLabel": "Número de ventas cualificadas al mes",
+        "amountLabel": "Comisión por venta ({currency})",
+        "monthlyTotal": "Comisión al mes",
+        "annualTotal": "Comisión al año con la misma actividad",
+        "computeHint": "Introduce tus propias cifras para ver un ejemplo de cálculo.",
+        "disclaimer": "Ejemplo de cálculo, no una previsión de ingresos. La comisión real sigue el acuerdo de vendedor vigente.",
+        "invalid": "Introduce números válidos para ver el ejemplo de cálculo."
       }
     },
     "requirements": {
       "title": "¿Quién puede convertirse en vendedor?",
-      "copy": "El programa es para empresas registradas y autónomos que quieran representar a Aipify de forma profesional. Las solicitudes se revisan, y la formación y aprobación requeridas deben completarse antes de conceder derechos de venta. Este es un acuerdo independiente basado en comisión, no un empleo.",
+      "copy": "El programa de vendedores es para quien opera una empresa registrada y quiere representar a Aipify de forma profesional. Solicitas convertirte en vendedor, completas la formación necesaria y cumples los requisitos de aprobación antes de empezar a vender.",
       "cards": [
         {
-          "title": "Negocio registrado",
-          "body": "Operas a través de un negocio registrado y puedes representar Aipify profesionalmente.",
+          "title": "Empresa registrada",
+          "body": "Operas a través de una empresa registrada.",
           "icon": "product.kompis_business"
         },
         {
-          "title": "Aprobación y certificación",
-          "body": "Los derechos de venta requieren formación completada, certificación y aprobación de Aipify.",
+          "title": "Formación y aprobación",
+          "body": "Completas la formación y la certificación necesarias.",
           "icon": "status.verified"
         },
         {
-          "title": "Conducta profesional",
-          "body": "Cumples los términos de vendedor de Aipify y comunicas los productos con precisión.",
+          "title": "Vendedor profesional",
+          "body": "Sigues las condiciones de vendedor y das a los clientes información correcta sobre los productos.",
           "icon": "nav.security"
         }
       ],
@@ -928,62 +939,62 @@
       ]
     },
     "faq": {
-      "title": "Preguntas frecuentes",
+      "title": "Preguntas y respuestas",
       "items": [
         {
           "question": "¿Es gratis convertirse en vendedor?",
-          "answer": "Sí. No hay cuota de solicitud ni de registro de vendedor. Los costes de terceros fuera de Aipify no están cubiertos."
+          "answer": "Sí, solicitar convertirse en vendedor de Aipify es gratis. Debes cumplir los requisitos de aprobación y formación antes de vender."
         },
         {
-          "question": "¿Necesito un negocio registrado?",
-          "answer": "Sí. Se aplican los requisitos existentes de empresa registrada o autónomo."
+          "question": "¿Necesito una empresa?",
+          "answer": "El programa de vendedores es para quien opera a través de una empresa registrada."
         },
         {
-          "question": "¿Es un empleo?",
-          "answer": "No. Es un acuerdo independiente de vendedor basado en comisión bajo contrato."
+          "question": "¿Es esto un empleo?",
+          "answer": "El programa es una colaboración independiente basada en comisión. No es un empleo."
         },
         {
           "question": "¿Qué puedo vender?",
-          "answer": "Solo productos aprobados para el programa de vendedores Aipify. La disponibilidad sigue el catálogo publicado."
+          "answer": "Puedes vender los productos Aipify aprobados para el programa de vendedores cuando tengas los derechos de venta necesarios."
         },
         {
-          "question": "¿Cuándo puedo empezar a vender?",
-          "answer": "Tras la revisión de la solicitud y la formación, certificación y aprobación requeridas."
+          "question": "¿Cuándo puedo empezar?",
+          "answer": "Puedes empezar a vender cuando la solicitud esté aprobada y hayas cumplido los requisitos de formación y certificación."
         },
         {
           "question": "¿Cómo gano comisión?",
-          "answer": "Comisión única acordada por ventas de producto verificadas y cualificadas. Sin comisión por reclutamiento ni comisión recurrente por renovaciones."
+          "answer": "Recibes la comisión única acordada por ventas de productos que cumplen las condiciones de vendedor."
         },
         {
-          "question": "¿Cuándo se gana la comisión?",
-          "answer": "Los planes mensuales suelen cualificar tras el segundo periodo de pago correcto; anuales tras el primer pago anual confirmado; ventas únicas tras un pago verificable cualificante. El pago es separado y manual según el acuerdo."
+          "question": "¿Cuándo gano comisión?",
+          "answer": "En una suscripción mensual ganas comisión tras el segundo pago correcto del cliente; en una anual, tras el primer pago anual confirmado. Las compras únicas siguen las condiciones aprobadas del producto."
         },
         {
-          "question": "¿Qué ocurre tras un reembolso?",
-          "answer": "El estado de la comisión se ajusta según las reglas. Se conserva el historial."
+          "question": "¿Qué ocurre si un cliente recibe un reembolso?",
+          "answer": "Un reembolso o un pago revertido puede afectar tu comisión según el acuerdo de vendedor."
         },
         {
-          "question": "¿Obtengo herramientas de venta?",
-          "answer": "Los vendedores aprobados reciben el espacio de vendedor disponible, enlaces personales, recursos y formación relevante según el acceso."
-        },
-        {
-          "question": "¿Es lo mismo que Sales Partner?",
-          "answer": "No. Los vendedores de Aipify representan productos Aipify. Sales Partner es un producto para empresas que gestionan sus propias redes de vendedores."
+          "question": "¿Recibo herramientas de venta?",
+          "answer": "Como vendedor aprobado accedes a tu propio panel con las herramientas disponibles: productos, enlaces personales, materiales de marketing, formación y una visión de tus ventas y comisiones."
         },
         {
           "question": "¿Cómo obtengo ayuda?",
-          "answer": "Usa el canal de soporte autorizado de Aipify y la orientación disponible para vendedores."
+          "answer": "Pregunta a Buddy si tienes dudas. También puedes contactarnos aquí en el sitio."
+        },
+        {
+          "question": "¿Cómo solicito si ya tengo una cuenta de Aipify?",
+          "answer": "Inicia sesión con tu cuenta para que la solicitud pueda vincularse a tu cuenta existente."
         },
         {
           "question": "¿Están garantizados los ingresos?",
-          "answer": "No. Los ingresos dependen de las ventas cualificadas y del acuerdo aplicable."
+          "answer": "No. Los ingresos dependen de las ventas que cumplen las condiciones y de la comisión del acuerdo de vendedor."
         }
       ]
     },
     "finalCta": {
-      "title": "Tu próxima oportunidad empieza aquí.",
-      "subtitle": "Únete al programa de vendedores de Aipify. Solicitar es gratis y te damos las herramientas para empezar.",
-      "primary": "Hazte vendedor de Aipify",
+      "title": "¿Listo para convertirte en vendedor de Aipify?",
+      "subtitle": "Da el primer paso hoy. Envía tu solicitud y te diremos qué ocurre a continuación.",
+      "primary": "Solicita convertirte en vendedor",
       "secondary": "Contáctanos",
       "brandSignature": "Aipify works for you."
     },
@@ -1008,68 +1019,70 @@
       "title": "Todo lo que necesitas para empezar",
       "items": [
         {
+          "icon": "commission",
           "title": "Gana comisión",
-          "body": "Recibe la comisión acordada por ventas cualificadas de productos Aipify.",
-          "icon": "commission"
+          "body": "Recibe la comisión acordada cuando tus ventas cumplan las condiciones."
         },
         {
+          "icon": "academy",
           "title": "Aipify Sales Academy",
-          "body": "Desarrolla conocimiento del producto y completa la formación y certificación necesarias.",
-          "icon": "academy"
+          "body": "Conoce los productos y completa la formación y la certificación necesarias."
         },
         {
-          "title": "Tu panel de vendedor",
-          "body": "Sigue clientes, actividad de ventas, comisiones y resultados.",
-          "icon": "dashboard"
+          "icon": "dashboard",
+          "title": "Tu propio panel de vendedor",
+          "body": "Haz seguimiento de tu actividad de ventas, clientes y comisiones."
         },
         {
+          "icon": "links",
           "title": "Enlaces de venta personales",
-          "body": "Comparte productos aprobados con clientes potenciales mediante tus enlaces personales.",
-          "icon": "links"
+          "body": "Comparte los productos a los que tienes acceso mediante tus enlaces de venta personales."
         },
         {
+          "icon": "marketing",
           "title": "Materiales de marketing",
-          "body": "Usa imágenes de producto aprobadas, textos comerciales y recursos de venta.",
-          "icon": "marketing"
+          "body": "Usa imágenes de producto, textos de venta y recursos aprobados."
         },
         {
-          "title": "Estamos para ayudarte",
-          "body": "Recibe orientación y soporte de Aipify a través de los canales disponibles.",
-          "icon": "support"
+          "icon": "support",
+          "title": "Te ayudamos",
+          "body": "Recibe orientación de Aipify y pregunta a Buddy si tienes dudas."
         },
         {
-          "title": "Oportunidades flexibles",
-          "body": "Desarrolla tu propia actividad comercial como negocio independiente.",
-          "icon": "flexible"
+          "icon": "flexible",
+          "title": "Crea tus propias oportunidades",
+          "body": "Desarrolla tu trabajo de ventas mediante una colaboración independiente."
         },
         {
-          "title": "Productos innovadores",
-          "body": "Representa soluciones digitales diseñadas para ayudar a las empresas a crecer.",
-          "icon": "products"
+          "icon": "products",
+          "title": "Productos que ayudan a las empresas",
+          "body": "Presenta soluciones digitales que puedan facilitar el día a día de tus clientes."
         }
       ]
     },
     "products": {
-      "title": "Productos que puedes representar",
-      "body": "Como vendedor aprobado de Aipify, recibes acceso a los productos que estás autorizado a representar, junto con información de producto y materiales de venta relevantes.",
+      "title": "Productos que puedes vender",
+      "body": "Como vendedor aprobado de Aipify accedes a los productos que estás autorizado a vender, con información y materiales de venta.",
       "items": [
         {
           "name": "Buddy Web",
-          "body": "El asistente del sitio web que ayuda a los visitantes con conocimiento aprobado y asistencia — incluido el cupo gratuito verificado.",
-          "audience": "Empresas que quieren ayudar mejor a los visitantes en su sitio web.",
-          "benefits": "Conocimiento aprobado, asistencia al visitante y uso gratuito verificado.",
-          "cta": "Explorar Buddy Web",
+          "body": "Ayuda a los visitantes a encontrar información en el sitio de la empresa.",
+          "audience": "Empresas que quieren ayudar a sus clientes en el sitio web.",
+          "benefits": "Respuestas a preguntas, orientación y un acceso más sencillo a la información aprobada.",
           "href": "/",
-          "imageKey": "buddy-web"
+          "cta": "Explora Buddy Web",
+          "imageKey": "kompis-web",
+          "imageAlt": "Buddy Web"
         },
         {
           "name": "Sales Partner",
-          "body": "La oportunidad de negocio para empresas que quieren crear y gestionar sus propias redes de venta.",
-          "audience": "Empresas que escalan ventas mediante sus propias redes.",
-          "benefits": "Gestiona vendedores, resultados y crecimiento en un programa estructurado.",
-          "cta": "Explorar Sales Partner",
+          "body": "Una solución comercial completa para empresas que quieren crear su propia red de vendedores.",
+          "audience": "Empresas que quieren crear su propio equipo de ventas.",
+          "benefits": "Tus propios vendedores, productos, seguimiento de ventas y comisiones.",
           "href": "/sales-partner",
-          "imageKey": "sales-partner"
+          "cta": "Explora Sales Partner",
+          "imageKey": "sales-partner",
+          "imageAlt": "Sales Partner"
         }
       ],
       "footnote": "",
@@ -1079,11 +1092,11 @@
     },
     "support": {
       "title": "Te ayudamos a empezar",
-      "body": "Las preguntas sobre el programa de vendedores Aipify se pueden enviar a través del soporte de Aipify.",
-      "cta": "Contactar con soporte",
+      "body": "¿Tienes preguntas sobre convertirte en vendedor? Pregunta a Buddy o contáctanos.",
+      "cta": "Contáctanos",
       "href": "/contact/support"
     },
-    "distinctFromSalesPartner": "El programa de vendedores Aipify recluta vendedores independientes para productos Aipify. Sales Partner es un producto comercial separado para empresas que construyen sus propias redes de vendedores."
+    "distinctFromSalesPartner": "El programa de vendedores de Aipify es para quien quiere vender productos Aipify. Sales Partner es para empresas que quieren crear su propia red de vendedores."
   },
   "publicPlatform": {
     "nav": {
@@ -1123,112 +1136,230 @@
       "trustBody": "Transparent licensing, privacy-first design, and honest availability — never invented claims."
     },
     "salesPartner": {
-      "eyebrow": "Aipify Sales Partner",
-      "title": "¿Por qué vender solo cuando puedes construir tu propio equipo de ventas?",
-      "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Elige un paquete Sales Partner",
-      "secondaryCta": "See how it works",
-      "networkTitle": "Your network. Your products.",
-      "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
-      "benefitsTitle": "Lo que ganas",
+      "eyebrow": "AIPIFY SALES PARTNER",
+      "title": "¿Por qué vender solo si puedes crear tu propio equipo de ventas?",
+      "subtitle": "Crea, gestiona y desarrolla tu propia red de vendedores con una solución comercial completa.",
+      "primaryCta": "Crea tu equipo de ventas",
+      "secondaryCta": "Ver cómo funciona",
+      "networkTitle": "Tus productos. Tus vendedores.",
+      "networkBody": "Crea una red de vendedores en torno a tus propios productos y servicios, sea cual sea la forma en que llegas a tus clientes.",
+      "benefitsTitle": "Todo lo que necesitas para crear tu equipo de ventas",
       "benefitReach": "Reach more buyers through trusted people who already talk to your market.",
       "benefitBrand": "Keep your own brand on recruitment pages and seller materials.",
-      "benefitCommission": "Configure legitimate single-level product commissions — not recruitment fees or downline rewards.",
+      "benefitCommission": "Define la comisión de tus productos y lleva el control de los pagos.",
       "benefitCentral": "Manage sellers, products, and results from one workspace.",
-      "segmentsTitle": "Diseñado para tres tipos de equipos",
-      "segmentEcommerce": "E-commerce — expand reach with sellers on supported commerce channels.",
-      "segmentCreators": "Creators and influencers — promote products from supported stores with trackable links.",
-      "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
+      "segmentsTitle": "Para ti, si quieres aumentar las ventas",
+      "segmentEcommerce": "Llega a más clientes con vendedores y embajadores que puedan presentar tus productos.",
+      "segmentCreators": "Crea una red propia en torno a tu marca y a lo que tú ofreces.",
+      "segmentBusiness": "Crea un equipo de ventas en torno a los servicios y productos de tu empresa.",
       "howTitle": "Cómo funciona",
       "howSteps": [
-        "Conecta una tienda compatible o configura productos compatibles en Aipify.",
-        "Importa borradores de productos y revísalos antes de publicarlos.",
-        "Configura comisiones por producto y variante.",
-        "Personaliza y publica una página de captación cuando esté autorizado.",
-        "Aprueba vendedores dentro de tu capacidad de plazas.",
-        "Comparte enlaces y materiales específicos por vendedor.",
-        "Sigue ventas verificadas y revisa comisiones."
+        {
+          "title": "Añade tus productos",
+          "body": "Crea o importa los productos y servicios que deben ofrecer tus vendedores."
+        },
+        {
+          "title": "Define la comisión",
+          "body": "Elige las condiciones de comisión de tus productos y variantes."
+        },
+        {
+          "title": "Presenta tu empresa",
+          "body": "Crea una página de reclutamiento con tu propia marca."
+        },
+        {
+          "title": "Recluta vendedores",
+          "body": "Invita a nuevos vendedores, recibe solicitudes y apruébalas cuando estés listo."
+        },
+        {
+          "title": "Prepara a tus vendedores",
+          "body": "Comparte formación, materiales de marketing y enlaces de venta personales."
+        },
+        {
+          "title": "Sigue tus ventas",
+          "body": "Obtén una visión de ventas, comisiones y pagos."
+        }
       ],
-      "experienceTitle": "Experiencia de vendedor y administración",
-      "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
+      "experienceTitle": "Una solución para ti y tus vendedores",
+      "experienceBody": "Tú diriges tu programa de ventas. Los vendedores reciben las herramientas que necesitan para hacer un buen trabajo.",
       "commissionTitle": "Commissions and attribution",
       "commissionBody": "Commissions apply to verified product sales. Pending, qualified, and refunded states stay distinct. Duplicate commissions are rejected.",
       "emailStudioTitle": "Email Studio",
       "emailStudioBody": "Prepara correos de partner con tu marca en Aipify antes de que el equipo los envíe.",
-      "kompisTitle": "Companion assistance",
-      "kompisBody": "Aipify Companion puede explicar productos, capacidad y siguientes pasos a partir del conocimiento público publicado.",
+      "kompisTitle": "Ayuda de Buddy",
+      "kompisBody": "Pregunta a Buddy sobre los productos, los paquetes y cómo empezar.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Sigue la actividad del programa con disponibilidad clara cuando hay fuentes conectadas.",
-      "calculatorTitle": "Illustrative turnover calculator",
-      "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
-      "calculatorSellers": "Sellers",
-      "calculatorSales": "Ventas por vendedor / mes",
-      "calculatorAov": "Average order value",
-      "calculatorCommission": "Commission % (optional)",
-      "calculatorGross": "Illustrative gross turnover",
-      "calculatorCommissionCost": "Illustrative commission cost",
-      "calculatorDisclaimer": "Assumptions are illustrative only. Results exclude taxes, refunds, chargebacks, and unpaid commissions. No income is guaranteed.",
-      "calculatorExample10": "Example: 10 sellers",
-      "calculatorExample50": "Example: 50 sellers",
-      "plansTitle": "Paquetes de capacidad",
-      "plansSubtitle": "Todos los paquetes incluyen reclutamiento de vendedores, enlaces personales, seguimiento de comisiones y herramientas del programa. Lo que cambia es la capacidad.",
+      "calculatorTitle": "Consulta tu potencial de ventas",
+      "calculatorSubtitle": "Mira lo que una red de vendedores puede significar para tu empresa.",
+      "calculatorSellers": "Número de vendedores",
+      "calculatorSales": "Ventas por vendedor al mes",
+      "calculatorAov": "Valor medio de venta",
+      "calculatorCommission": "Comisión (%)",
+      "calculatorGross": "Facturación al mes",
+      "calculatorCommissionCost": "Comisión al mes",
+      "calculatorDisclaimer": "Ejemplo de cálculo basado en tus propias cifras. Los importes no son una previsión de ingresos ni un beneficio calculado. No se han descontado impuestos, reembolsos ni otros costes.",
+      "calculatorExample10": "Ejemplo: 10 vendedores",
+      "calculatorExample50": "Ejemplo: 50 vendedores",
+      "plansTitle": "Elige el paquete que encaje con tu equipo de ventas",
+      "plansSubtitle": "Elige el número de plazas de vendedor activas que encaje con tu empresa. Cuando el equipo crezca, puedes elegir un paquete mayor si la ampliación está disponible.",
       "plansBestChoice": "Mejor opción",
       "plansSellers": "{count} vendedores",
-      "plansInterestCta": "Continuar con este paquete",
-      "plansPriceUnavailable": "El precio se publica cuando la compra esté disponible. La capacidad se muestra ahora.",
+      "plansInterestCta": "Ver el paquete",
+      "plansPriceUnavailable": "El precio se muestra cuando está publicado.",
       "plansExVatHint": "sin IVA",
-      "faqTitle": "Sales Partner FAQ",
+      "faqTitle": "Preguntas y respuestas sobre Sales Partner",
       "faqs": [
         {
-          "q": "Is Sales Partner the same as Growth Partners?",
-          "a": "No. Sales Partner is a merchant-owned seller program for your products. Growth Partners earn by referring Aipify subscriptions."
+          "q": "¿Qué es Sales Partner?",
+          "a": "Sales Partner es una solución comercial para empresas que quieren crear su propia red de vendedores. Tú decides qué productos y servicios ofrecen tus vendedores y haces seguimiento de ventas y comisiones desde el panel de la empresa."
         },
         {
-          "q": "Does Aipify guarantee income?",
-          "a": "No. Any calculator figures are illustrative only and never guaranteed."
+          "q": "¿Para qué empresas es Sales Partner?",
+          "a": "La solución es para empresas que quieren llegar a más clientes a través de sus propios vendedores, embajadores o socios."
         },
         {
-          "q": "Is Shopify approved in the App Store?",
-          "a": "A public app draft exists. App Store review is pending — it is not labeled approved or live."
+          "q": "¿Necesito una tienda online?",
+          "a": "No, si tus productos se pueden gestionar directamente en Aipify. Puedes usar las integraciones disponibles para tu empresa."
         },
         {
-          "q": "How do I buy a package?",
-          "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+          "q": "¿Cómo recluto vendedores?",
+          "a": "Puedes invitar a personas con las que quieras colaborar y recibir solicitudes a través de la página de reclutamiento de la empresa cuando esté publicada. Tú decides a quién aprobar."
+        },
+        {
+          "q": "¿Puedo definir yo la comisión?",
+          "a": "Sí. Tú defines las condiciones de comisión de tus productos dentro de las funciones que admite la solución. Los vendedores deben poder ver las condiciones vigentes."
+        },
+        {
+          "q": "¿Mis vendedores tienen su propio panel?",
+          "a": "Sí. Los vendedores aprobados acceden a su propio panel, donde ven los productos, las herramientas y los resultados de su trabajo."
+        },
+        {
+          "q": "¿Puedo crear mis propios cursos de venta?",
+          "a": "Puedes dar a los vendedores conocimiento de producto y formación con cursos que publique tu empresa, cuando la función de cursos esté disponible en tu cuenta."
+        },
+        {
+          "q": "¿Puedo usar mi propio logotipo y materiales de marketing?",
+          "a": "Sí. Puedes presentar tu empresa con tu propia marca y compartir materiales de marketing con tus vendedores."
+        },
+        {
+          "q": "¿Cómo hago seguimiento de ventas y comisiones?",
+          "a": "Ves las ventas registradas y las comisiones que hay que seguir. Los reembolsos y pagos revertidos se muestran según las condiciones de venta y comisión."
+        },
+        {
+          "q": "¿Puedo ampliar el paquete cuando necesite más vendedores?",
+          "a": "Puedes elegir un paquete mayor cuando esté disponible para tu empresa. El número de plazas de vendedor activas sigue tu suscripción."
+        },
+        {
+          "q": "¿Qué integraciones puedo usar?",
+          "a": "Encontrarás las integraciones disponibles en el resumen de esta página. Las integraciones que no están listas se muestran como aún no disponibles."
+        },
+        {
+          "q": "¿Cómo compro Sales Partner?",
+          "a": "Sales Partner no está disponible para pedido ahora. Contáctanos y te ayudaremos con el siguiente paso."
+        },
+        {
+          "q": "¿Cómo puede ayudarme Buddy?",
+          "a": "Pregunta a Buddy sobre los productos, los paquetes y cómo empezar. En el panel de la empresa, Buddy puede ayudar con las funciones disponibles para tu cuenta."
         }
       ],
-      "trustTitle": "Privacy and trust",
-      "trustBody": "Sales Partner está diseñado para que los datos operativos del cliente permanezcan en la organización del cliente.",
-      "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Elige la capacidad que encaje con tu equipo. Continúa al registro: el pago se abre cuando el checkout esté autorizado. ¿Necesitas ayuda? Kompis está aquí para ti.",
-      "finalCta": "Elegir un paquete",
-      "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
-      "shopifyStatus": "La conexión con Shopify se está estableciendo. Aún no disponible en Shopify App Store.",
-      "integrationsTitle": "Integraciones",
-      "illustrationBadge": "Ilustrativo",
+      "trustTitle": "Tienes el control de tu programa de ventas",
+      "trustBody": "Tu empresa gestiona qué vendedores tienen acceso y qué información pueden usar.",
+      "finalTitle": "¿Listo para crear tu propio equipo de ventas?",
+      "finalBody": "Elige la solución que encaje con tu empresa y facilita el reclutamiento y el seguimiento de tus vendedores. Buddy te ayuda con gusto a continuar.",
+      "finalCta": "Ver los paquetes",
+      "distinctFromGrowth": "",
+      "shopifyStatus": "La integración aún no está disponible.",
+      "integrationsTitle": "Conecta las soluciones que usas",
+      "illustrationBadge": "Ejemplo",
       "tiktokOmittedNote": "",
       "benefitReachTitle": "Mayor alcance",
       "benefitBrandTitle": "Tu marca",
       "benefitCommissionTitle": "Comisiones claras",
       "benefitCentralTitle": "Un solo espacio",
       "segmentEcommerceTitle": "Tiendas online",
-      "segmentCreatorsTitle": "Creadores e influencers",
-      "segmentBusinessTitle": "Empresas",
-      "experienceAdminTitle": "Para tu negocio",
-      "experienceAdminBody": "Gestiona capacidad, marca, productos, comisiones y aprobaciones de vendedores en un solo lugar.",
+      "segmentCreatorsTitle": "Marcas y creadores de contenido",
+      "segmentBusinessTitle": "Empresas y proveedores de servicios",
+      "experienceAdminTitle": "Para tu empresa",
+      "experienceAdminBody": "Gestiona productos, vendedores, comisiones y marketing desde el panel de la empresa.",
       "experienceSellerTitle": "Para tus vendedores",
-      "experienceSellerBody": "Los vendedores reciben enlaces, materiales y resultados propios de los productos que apruebas.",
-      "plansFeatureSame": "Recluta vendedores, comparte enlaces, sigue comisiones y gestiona tu programa",
+      "experienceSellerBody": "Da a los vendedores su propio panel con los productos a los que tienen acceso, herramientas de venta y una visión de sus resultados.",
+      "plansFeatureSame": "Obtienes las herramientas para reclutar vendedores, compartir enlaces y hacer seguimiento de ventas y comisiones.",
       "plansFeatureCapacity": "Hasta {count} vendedores activos",
-      "wooCommerceStatus": "WooCommerce depende del soporte verificado de la plataforma — consulta el estado actual.",
+      "wooCommerceStatus": "La integración aún no está disponible.",
       "integrationsShopifyTitle": "Shopify",
       "integrationsWooTitle": "WooCommerce",
       "trustPoints": [
-        "Las páginas públicas nunca exponen registros privados de vendedores o clientes.",
-        "La actividad del programa sigue los permisos de tu organización.",
-        "Privacidad, términos y DPA están disponibles en el pie de página.",
-        "Aipify no inventa disponibilidad, precios ni resultados en esta página."
+        "Acceso por roles — Tú controlas quién tiene acceso al programa de ventas de la empresa.",
+        "Tus vendedores, tus condiciones — Tú decides qué productos y condiciones se aplican a tus vendedores.",
+        "Privacidad — Lee cómo tratamos los datos y protegemos tus derechos.",
+        "Acuerdos claros — Consulta las condiciones vigentes y la información sobre el tratamiento de datos."
       ],
-      "salesContactCta": "Hablar con ventas"
+      "salesContactCta": "Habla con nosotros",
+      "heroBody": "Recluta vendedores, define tus condiciones de comisión y reúne productos, formación, marketing y seguimiento de ventas en un solo lugar.",
+      "tagline": "Tus productos. Tus vendedores. Tus condiciones.",
+      "benefitsIntro": "Reúne lo que necesitas para reclutar, formar y hacer seguimiento de tus vendedores.",
+      "featureItems": [
+        {
+          "title": "Tus propios vendedores",
+          "body": "Invita y gestiona tu propia red de vendedores."
+        },
+        {
+          "title": "Tus productos",
+          "body": "Decide qué productos y servicios deben vender tus vendedores."
+        },
+        {
+          "title": "Comisión",
+          "body": "Define la comisión de tus productos y lleva el control de los pagos."
+        },
+        {
+          "title": "Formación de ventas",
+          "body": "Da a los vendedores el conocimiento que necesitan mediante cursos y materiales de venta."
+        },
+        {
+          "title": "Marketing",
+          "body": "Comparte banners, imágenes de producto y materiales de venta con tu propia marca."
+        },
+        {
+          "title": "Enlaces de venta personales",
+          "body": "Da a los vendedores enlaces propios para que las ventas se asocien al vendedor correcto."
+        },
+        {
+          "title": "Tu página de reclutamiento",
+          "body": "Presenta tu empresa y facilita que nuevos vendedores soliciten unirse."
+        },
+        {
+          "title": "Ventas y resultados",
+          "body": "Sigue tu actividad de ventas, resultados y comisiones."
+        },
+        {
+          "title": "Comunicación",
+          "body": "Mantén el contacto con tus vendedores y comparte información importante."
+        }
+      ],
+      "segmentsIntro": "Crea una red de vendedores en torno a tus propios productos y servicios, sea cual sea la forma en que llegas a tus clientes.",
+      "experienceAdminPoints": [
+        "Productos y comisión",
+        "Invitaciones y plazas de vendedor",
+        "Reclutamiento y formación",
+        "Ventas y resultados",
+        "Comunicación y materiales de marketing"
+      ],
+      "experienceSellerPoints": [
+        "Enlaces de venta personales",
+        "Productos y materiales de venta",
+        "Cursos y conocimiento de producto",
+        "Tus propias ventas y comisiones",
+        "Mensajes e información"
+      ],
+      "kompisHelp": "Pide ayuda a Buddy cuando configures tu programa de ventas.",
+      "integrationsIntro": "Usa las integraciones disponibles para facilitar el seguimiento de productos y ventas. También puedes añadir productos en Aipify cuando el producto lo admite.",
+      "calculatorAnnual": "Facturación al año con el mismo nivel de actividad",
+      "calculatorAfterCommission": "Después de la comisión, antes de otros costes",
+      "calculatorInvalid": "Introduce números válidos para ver el ejemplo de cálculo.",
+      "plansUnavailableNote": "No disponible para pedido ahora. Contáctanos y te ayudaremos con el siguiente paso.",
+      "seoTitle": "Crea tu propio equipo de ventas con Sales Partner | Aipify",
+      "seoDescription": "Crea, gestiona y desarrolla tu propia red de vendedores con Sales Partner. Tus productos. Tus vendedores. Tus condiciones.",
+      "plansYearSuffix": "/ año"
     }
   },
   "publicCheckout": {

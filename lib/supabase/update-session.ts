@@ -37,6 +37,13 @@ function readExplicitLocaleParam(request: NextRequest): string | null {
   return isPublicFooterEnabledLocale(value) ? value : null;
 }
 
+export function persistExplicitPublicLocale(
+  response: NextResponse,
+  request: NextRequest,
+): NextResponse {
+  return persistExplicitLocaleCookie(response, request, readExplicitLocaleParam(request));
+}
+
 function persistExplicitLocaleCookie(
   response: NextResponse,
   request: NextRequest,

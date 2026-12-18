@@ -6,6 +6,7 @@ import SalesPartnerCalculator from "@/components/marketing/public-platform/Sales
 import type { KompisWebSalesLabels } from "@/lib/marketing/kompis-web-sales/labels";
 import type { PublicPlatformLabels } from "@/lib/marketing/public-platform/labels";
 import type { PublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
+import { getKompisWebSalesPlanTruth } from "@/lib/marketing/kompis-web-sales/plans-from-catalog";
 import { buildPublicSalesPartnerPlanCards } from "@/lib/marketing/public-platform/plans";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import "@/components/marketing/kompis-web-sales/kompis-web-sales.css";
@@ -78,12 +79,19 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
     { title: sp.segmentCreatorsTitle, body: sp.segmentCreators, icon: SEGMENT_ICONS[1] },
     { title: sp.segmentBusinessTitle, body: sp.segmentBusiness, icon: SEGMENT_ICONS[2] },
   ];
-  const benefits = [
-    { title: sp.benefitReachTitle, body: sp.benefitReach, icon: BENEFIT_ICONS[0] },
-    { title: sp.benefitBrandTitle, body: sp.benefitBrand, icon: BENEFIT_ICONS[1] },
-    { title: sp.benefitCommissionTitle, body: sp.benefitCommission, icon: BENEFIT_ICONS[2] },
-    { title: sp.benefitCentralTitle, body: sp.benefitCentral, icon: BENEFIT_ICONS[3] },
-  ];
+  const benefits =
+    sp.featureItems.length > 0
+      ? sp.featureItems.map((item, index) => ({
+          title: item.title,
+          body: item.body,
+          icon: BENEFIT_ICONS[index % BENEFIT_ICONS.length],
+        }))
+      : [
+          { title: sp.benefitReachTitle, body: sp.benefitReach, icon: BENEFIT_ICONS[0] },
+          { title: sp.benefitBrandTitle, body: sp.benefitBrand, icon: BENEFIT_ICONS[1] },
+          { title: sp.benefitCommissionTitle, body: sp.benefitCommission, icon: BENEFIT_ICONS[2] },
+          { title: sp.benefitCentralTitle, body: sp.benefitCentral, icon: BENEFIT_ICONS[3] },
+        ];
 
   return (
     <KompisWebSalesChrome
@@ -102,9 +110,16 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           <p className="kompis-web-sales-lead" style={{ marginBottom: 12 }}>
             {sp.subtitle}
           </p>
-          <p className="kompis-web-sales-note" style={{ marginBottom: 28 }}>
-            {sp.distinctFromGrowth}
-          </p>
+          {sp.heroBody ? (
+            <p className="kompis-web-sales-note" style={{ marginBottom: 12 }}>
+              {sp.heroBody}
+            </p>
+          ) : null}
+          {sp.tagline ? (
+            <p className="kompis-web-sales-note" style={{ marginBottom: 28 }}>
+              {sp.tagline}
+            </p>
+          ) : null}
           <div className="kompis-web-sales-cta-row" style={{ marginTop: 4 }}>
             <a
               href="#plans"
@@ -150,6 +165,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
       <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-segments">
         <div className="sp-section-head">
           <h2 id="sp-segments">{sp.segmentsTitle}</h2>
+          {sp.segmentsIntro ? <p>{sp.segmentsIntro}</p> : null}
         </div>
         <div className="sp-card-grid is-3">
           {segments.map((item) => (
@@ -167,8 +183,9 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
       <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-benefits">
         <div className="sp-section-head">
           <h2 id="sp-benefits">{sp.benefitsTitle}</h2>
+          {sp.benefitsIntro ? <p>{sp.benefitsIntro}</p> : null}
         </div>
-        <div className="sp-card-grid is-4">
+        <div className="sp-card-grid is-3">
           {benefits.map((item) => (
             <article key={item.title} className="sp-card">
               <span className="kompis-web-sales-feature-icon" aria-hidden="true">
@@ -184,6 +201,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
       <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-integrations">
         <div className="sp-section-head">
           <h2 id="sp-integrations">{sp.integrationsTitle}</h2>
+          {sp.integrationsIntro ? <p>{sp.integrationsIntro}</p> : null}
         </div>
         <div className="sp-card-grid is-3">
           <article className="sp-card">
@@ -198,7 +216,6 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
             </div>
             <h3>{sp.integrationsShopifyTitle}</h3>
             <p>{sp.shopifyStatus}</p>
-            <span className="sp-status">{sp.illustrationBadge}</span>
           </article>
           <article className="sp-card">
             <div className="sp-integration-logo-well">
@@ -212,16 +229,6 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
             </div>
             <h3>{sp.integrationsWooTitle}</h3>
             <p>{sp.wooCommerceStatus}</p>
-            <span className="sp-status">{sp.illustrationBadge}</span>
-          </article>
-          <article className="sp-card">
-            <span className="kompis-web-sales-feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M4 7h16v3H4V7Zm0 5h10v7H4v-7Zm12 0h4v7h-4v-7Z" fill="currentColor" />
-              </svg>
-            </span>
-            <h3>{sp.commissionTitle}</h3>
-            <p>{sp.commissionBody}</p>
           </article>
         </div>
       </section>
@@ -231,14 +238,19 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           <h2 id="sp-how">{sp.howTitle}</h2>
         </div>
         <div className="sp-how-grid">
-          {sp.howSteps.map((step, index) => (
-            <article key={step} className="kompis-web-sales-how-card">
-              <div className="kompis-web-sales-how-card-top">
-                <span className="kompis-web-sales-step-index">{index + 1}</span>
-              </div>
-              <p>{step}</p>
-            </article>
-          ))}
+          {sp.howSteps.map((step, index) => {
+            const title = typeof step === "string" ? "" : step.title;
+            const body = typeof step === "string" ? step : step.body;
+            return (
+              <article key={`${index}-${title || body}`} className="kompis-web-sales-how-card">
+                <div className="kompis-web-sales-how-card-top">
+                  <span className="kompis-web-sales-step-index">{index + 1}</span>
+                </div>
+                {title ? <h3>{title}</h3> : null}
+                <p>{body}</p>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -252,15 +264,35 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
             <Image src={SP_PRODUCT_VISUAL} alt="" width={420} height={240} style={{ width: "100%", height: "auto", borderRadius: 12 }} />
             <h3>{sp.experienceAdminTitle}</h3>
             <p>{sp.experienceAdminBody}</p>
+            {sp.experienceAdminPoints.length ? (
+              <ul className="kompis-web-sales-plan-features">
+                {sp.experienceAdminPoints.map((point) => (
+                  <li key={point}>
+                    <PlanCheckIcon />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </article>
           <article className="sp-card">
+            <Image src={SP_PRODUCT_VISUAL} alt="" width={420} height={240} style={{ width: "100%", height: "auto", borderRadius: 12 }} />
             <span className="kompis-web-sales-badge">{sp.illustrationBadge}</span>
             <h3>{sp.experienceSellerTitle}</h3>
             <p>{sp.experienceSellerBody}</p>
-            <p>{sp.emailStudioBody}</p>
-            <p>{sp.analyticsBody}</p>
+            {sp.experienceSellerPoints.length ? (
+              <ul className="kompis-web-sales-plan-features">
+                {sp.experienceSellerPoints.map((point) => (
+                  <li key={point}>
+                    <PlanCheckIcon />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </article>
         </div>
+        {sp.kompisHelp ? <p className="kompis-web-sales-note">{sp.kompisHelp}</p> : null}
       </section>
 
       <section className="kompis-web-sales-shell sp-section" id="calculator" aria-labelledby="sp-calc">
@@ -268,7 +300,11 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           <h2 id="sp-calc">{sp.calculatorTitle}</h2>
           <p>{sp.calculatorSubtitle}</p>
         </div>
-        <SalesPartnerCalculator labels={sp} locale={locale} />
+        <SalesPartnerCalculator
+          labels={sp}
+          locale={locale}
+          currency={getKompisWebSalesPlanTruth().paidCurrency}
+        />
       </section>
 
       <section className="kompis-web-sales-shell sp-section" id="plans" aria-labelledby="sp-plans">
@@ -288,7 +324,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                 <p className="kompis-web-sales-plan-figure">
                   <span className="kompis-web-sales-plan-figure-num">{plan.maxActiveSellers}</span>
                   <span className="kompis-web-sales-plan-figure-unit">
-                    {sp.plansSellers.replace("{count}", "").trim() || "sellers"}
+                    {sp.plansFeatureCapacity.replace("{count}", String(plan.maxActiveSellers))}
                   </span>
                 </p>
                 {plan.monthlyPriceLabel ? (
@@ -296,7 +332,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                     {plan.monthlyPriceLabel}
                     {sp.plansExVatHint ? ` · ${sp.plansExVatHint}` : ""}
                     {plan.annualPriceLabel
-                      ? ` · ${plan.annualPriceLabel}${locale.startsWith("en") ? "/yr" : "/år"}`
+                      ? ` · ${plan.annualPriceLabel} ${sp.plansYearSuffix}`
                       : ""}
                   </p>
                 ) : (
@@ -313,7 +349,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                   </li>
                 </ul>
                 <Link
-                  href={plan.checkoutHref}
+                  href={plan.purchaseUiAllowed ? plan.checkoutHref : labels.hrefs.contact}
                   className={
                     plan.bestChoice
                       ? "kompis-web-sales-primary kompis-web-sales-plan-cta"
@@ -321,8 +357,11 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                   }
                   {...marketingDataAttr("cta_click", `sales_partner_plan_${plan.levelKey}`)}
                 >
-                  {sp.plansInterestCta}
+                  {plan.purchaseUiAllowed ? sp.plansInterestCta : sp.salesContactCta}
                 </Link>
+                {plan.purchaseUiAllowed ? null : (
+                  <p className="kompis-web-sales-hint">{sp.plansUnavailableNote}</p>
+                )}
               </div>
             </article>
           ))}
