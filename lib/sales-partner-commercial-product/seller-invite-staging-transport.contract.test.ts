@@ -9,6 +9,13 @@ import {
   SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENT,
 } from "./seller-invite-staging-transport";
 
+// Hermetic: local shells may carry Staging Preview arm env from prior gates.
+delete process.env.AIPIFY_CORE_ENV;
+delete process.env.AIPIFY_STAGING_MERCHANT_GATES;
+delete process.env.SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED;
+delete process.env.SALES_PARTNER_INVITE_EMAIL_TRANSPORT_STAGING;
+delete process.env.SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENT;
+
 assert.equal(isSalesPartnerInviteStagingTransportArmed(), false);
 assert.equal(
   resolveSalesPartnerInviteStagingAllowedRecipient(),
