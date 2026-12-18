@@ -74,7 +74,8 @@ Commit that introduced candidates: 32ecaecb30934de99d32355de072230c64aec199
   https://github.com/aipify-project/aipify-platform/blob/32ecaecb30934de99d32355de072230c64aec199/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
   https://github.com/aipify-project/aipify-platform/blob/32ecaecb30934de99d32355de072230c64aec199/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1_rollback.sql
 
-This request document + Staging RESULT will be pushed on the active Agent 7 branch;
-update commit SHA in the merge PR description after push.
+GitHub commit with this request + Staging RESULT + APP company org resolver:
+  b5c3140a8e… (branch agent7/academy-studio-sync-staging-result · PR #1135)
+  https://github.com/aipify-project/aipify-platform/pull/1135
 
 END OF PRODUCTION YES REQUEST.
