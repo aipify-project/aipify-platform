@@ -41,7 +41,7 @@ export function isPublicCommercialProductQuery(message: string): boolean {
       q,
     );
   const mentionsProduct =
-    /\b(sales\s*partner|selgerprogram|kompis\s*bedrift|buddy\s*business|design\s*pack|designpakke|booking|rental|utleie)\b/.test(
+    /\b(sales\s*partner|kompis\s*bedrift|buddy\s*business|design\s*pack|designpakke|booking|rental|utleie)\b/.test(
       q,
     );
   return mentionsProduct && mentionsPriceOrPlan;
@@ -49,7 +49,7 @@ export function isPublicCommercialProductQuery(message: string): boolean {
 
 function resolveCommercialFamilyFromQuery(message: string): CommerceProductFamily | null {
   const q = message.trim().toLowerCase();
-  if (/\b(sales\s*partner|selgerprogram)\b/.test(q)) return "sales_partner";
+  if (/\bsales\s*partner\b/.test(q)) return "sales_partner";
   if (/\b(kompis\s*bedrift|buddy\s*business)\b/.test(q)) return "kompis_bedrift";
   if (/\b(design\s*pack|designpakke)\b/.test(q)) return "design_pack";
   if (/\b(booking)\b/.test(q)) return "aipify_booking";
@@ -71,7 +71,12 @@ export function buildPublicCommercialProductAnswer(
     confidence: comparison.confidence,
     sourceId: comparison.sourceId,
     sourceLabel: family,
-    actionKeys: ["public.start"],
+    actionKeys:
+      family === "sales_partner"
+        ? ["public.salesPartner", "public.contact"]
+        : family === "kompis_bedrift"
+          ? ["public.contact"]
+          : ["public.start", "public.contact"],
   };
 }
 
@@ -89,41 +94,85 @@ export function isPublicSellerProgramQuery(message: string): boolean {
   );
 }
 
+function localeGroup(locale: string): "no" | "sv" | "da" | "pl" | "uk" | "es" | "en" {
+  const code = locale.trim().toLowerCase().slice(0, 2);
+  if (code === "nb") return "no";
+  if (code === "no" || code === "sv" || code === "da" || code === "pl" || code === "uk" || code === "es") {
+    return code;
+  }
+  return "en";
+}
+
 /**
  * Build public Kompis Web plan answer from sealed sales catalog truth.
- * Marks offers as planned — never claims live Stripe checkout.
+ * Marks paid checkout as unavailable — never claims live Stripe checkout.
  */
 export function buildPublicKompisWebPricingAnswer(locale: string): PublicCatalogAnswer | null {
   try {
     const truth = getKompisWebSalesPlanTruth();
-    const isNo = locale === "no" || locale === "nb";
-    const isSv = locale === "sv";
-    const isDa = locale === "da";
-    const productName = isNo || isSv || isDa ? "Kompis Web" : "Buddy Web";
+    const group = localeGroup(locale);
+    const productName = group === "no" || group === "sv" || group === "da" ? "Kompis Web" : "Buddy Web";
+    const quota = {
+      no: truth.paidAnswerQuota.toLocaleString("nb-NO"),
+      sv: truth.paidAnswerQuota.toLocaleString("sv-SE"),
+      da: truth.paidAnswerQuota.toLocaleString("da-DK"),
+      pl: truth.paidAnswerQuota.toLocaleString("pl-PL"),
+      uk: truth.paidAnswerQuota.toLocaleString("uk-UA"),
+      es: truth.paidAnswerQuota.toLocaleString("es-ES"),
+      en: truth.paidAnswerQuota.toLocaleString("en-GB"),
+    }[group];
+    const proQuota = {
+      no: truth.proAnswerQuota.toLocaleString("nb-NO"),
+      sv: truth.proAnswerQuota.toLocaleString("sv-SE"),
+      da: truth.proAnswerQuota.toLocaleString("da-DK"),
+      pl: truth.proAnswerQuota.toLocaleString("pl-PL"),
+      uk: truth.proAnswerQuota.toLocaleString("uk-UA"),
+      es: truth.proAnswerQuota.toLocaleString("es-ES"),
+      en: truth.proAnswerQuota.toLocaleString("en-GB"),
+    }[group];
 
-    const answer = isNo
-      ? `${productName} har tre planlagte planer (ikke live betaling ennå):\n` +
-        `• Gratis: ${truth.freeAnswerQuota} svar totalt, uten kort.\n` +
-        `• Standard: ${truth.paidAnswerQuota.toLocaleString("nb-NO")} svar/mnd — ${truth.paidMonthlyDisplay}/mnd eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-        `• Pro: ${truth.proAnswerQuota.toLocaleString("nb-NO")} svar/mnd — ${truth.proMonthlyDisplay}/mnd eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-        `Åpne produktsiden for detaljer. Direkte kasse er ikke aktiv ennå — bruk Start for å registrere interesse.`
-      : isSv
-        ? `${productName} har tre planerade planer (betalning är inte live ännu):\n` +
-          `• Gratis: ${truth.freeAnswerQuota} svar totalt, utan kort.\n` +
-          `• Standard: ${truth.paidAnswerQuota.toLocaleString("sv-SE")} svar/mån — ${truth.paidMonthlyDisplay}/mån eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-          `• Pro: ${truth.proAnswerQuota.toLocaleString("sv-SE")} svar/mån — ${truth.proMonthlyDisplay}/mån eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-          `Öppna produktsidan för detaljer. Direkt kassa är inte aktiv ännu — använd Start för att registrera intresse.`
-        : isDa
-          ? `${productName} har tre planlagte planer (betaling er ikke live endnu):\n` +
-            `• Gratis: ${truth.freeAnswerQuota} svar i alt, uden kort.\n` +
-            `• Standard: ${truth.paidAnswerQuota.toLocaleString("da-DK")} svar/md. — ${truth.paidMonthlyDisplay}/md. eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-            `• Pro: ${truth.proAnswerQuota.toLocaleString("da-DK")} svar/md. — ${truth.proMonthlyDisplay}/md. eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-            `Åbn produktsiden for detaljer. Direkte kasse er ikke aktiv endnu — brug Start for at registrere interesse.`
-          : `${productName} has three planned plans (checkout is not live yet):\n` +
-            `• Free: ${truth.freeAnswerQuota} answers in total, no card required.\n` +
-            `• Standard: ${truth.paidAnswerQuota.toLocaleString("en-GB")} answers/month — ${truth.paidMonthlyDisplay}/month or ${truth.paidAnnualDisplay}/year (${truth.paidCurrency}).\n` +
-            `• Pro: ${truth.proAnswerQuota.toLocaleString("en-GB")} answers/month — ${truth.proMonthlyDisplay}/month or ${truth.proAnnualDisplay}/year (${truth.paidCurrency}).\n` +
-            `Open the product page for details. Direct checkout is not active yet — use Start to register interest.`;
+    const answer =
+      group === "no"
+        ? `${productName} har tre planer:\n` +
+          `• Gratis: ${truth.freeAnswerQuota} svar totalt per nettside, uten kort.\n` +
+          `• Standard: ${quota} svar/mnd — ${truth.paidMonthlyDisplay}/mnd eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}, eks. mva).\n` +
+          `• Pro: ${proQuota} svar/mnd — ${truth.proMonthlyDisplay}/mnd eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}, eks. mva).\n` +
+          `Ikke tilgjengelig for bestilling nå. Du kan starte gratis eller kontakte oss.`
+        : group === "sv"
+          ? `${productName} har tre planer:\n` +
+            `• Gratis: ${truth.freeAnswerQuota} svar totalt per webbplats, utan kort.\n` +
+            `• Standard: ${quota} svar/mån — ${truth.paidMonthlyDisplay}/mån eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}, exkl. moms).\n` +
+            `• Pro: ${proQuota} svar/mån — ${truth.proMonthlyDisplay}/mån eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}, exkl. moms).\n` +
+            `Inte tillgängligt för beställning just nu. Du kan starta gratis eller kontakta oss.`
+          : group === "da"
+            ? `${productName} har tre planer:\n` +
+              `• Gratis: ${truth.freeAnswerQuota} svar i alt pr. hjemmeside, uden kort.\n` +
+              `• Standard: ${quota} svar/md. — ${truth.paidMonthlyDisplay}/md. eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}, ekskl. moms).\n` +
+              `• Pro: ${proQuota} svar/md. — ${truth.proMonthlyDisplay}/md. eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}, ekskl. moms).\n` +
+              `Ikke tilgængelig for bestilling nu. Du kan starte gratis eller kontakte os.`
+            : group === "pl"
+              ? `${productName} ma trzy plany:\n` +
+                `• Bezpłatny: ${truth.freeAnswerQuota} odpowiedzi łącznie na stronę, bez karty.\n` +
+                `• Standard: ${quota} odpowiedzi/mies. — ${truth.paidMonthlyDisplay}/mies. lub ${truth.paidAnnualDisplay}/rok (${truth.paidCurrency}, bez VAT).\n` +
+                `• Pro: ${proQuota} odpowiedzi/mies. — ${truth.proMonthlyDisplay}/mies. lub ${truth.proAnnualDisplay}/rok (${truth.paidCurrency}, bez VAT).\n` +
+                `Zamówienie nie jest teraz dostępne. Możesz zacząć bezpłatnie albo skontaktować się z nami.`
+              : group === "uk"
+                ? `${productName} має три плани:\n` +
+                  `• Безкоштовний: ${truth.freeAnswerQuota} відповідей загалом на сайт, без картки.\n` +
+                  `• Standard: ${quota} відповідей/міс. — ${truth.paidMonthlyDisplay}/міс. або ${truth.paidAnnualDisplay}/рік (${truth.paidCurrency}, без ПДВ).\n` +
+                  `• Pro: ${proQuota} відповідей/міс. — ${truth.proMonthlyDisplay}/міс. або ${truth.proAnnualDisplay}/рік (${truth.paidCurrency}, без ПДВ).\n` +
+                  `Замовлення зараз недоступне. Ви можете почати безкоштовно або зв’язатися з нами.`
+                : group === "es"
+                  ? `${productName} tiene tres planes:\n` +
+                    `• Gratis: ${truth.freeAnswerQuota} respuestas en total por sitio, sin tarjeta.\n` +
+                    `• Standard: ${quota} respuestas/mes — ${truth.paidMonthlyDisplay}/mes o ${truth.paidAnnualDisplay}/año (${truth.paidCurrency}, sin IVA).\n` +
+                    `• Pro: ${proQuota} respuestas/mes — ${truth.proMonthlyDisplay}/mes o ${truth.proAnnualDisplay}/año (${truth.paidCurrency}, sin IVA).\n` +
+                    `No está disponible para pedir ahora. Puedes empezar gratis o contactarnos.`
+                  : `${productName} has three plans:\n` +
+                    `• Free: ${truth.freeAnswerQuota} answers in total per website, no card required.\n` +
+                    `• Standard: ${quota} answers/month — ${truth.paidMonthlyDisplay}/month or ${truth.paidAnnualDisplay}/year (${truth.paidCurrency}, excl. VAT).\n` +
+                    `• Pro: ${proQuota} answers/month — ${truth.proMonthlyDisplay}/month or ${truth.proAnnualDisplay}/year (${truth.paidCurrency}, excl. VAT).\n` +
+                    `Not available to order right now. You can start free or contact us.`;
 
     return {
       ok: true,
@@ -131,7 +180,7 @@ export function buildPublicKompisWebPricingAnswer(locale: string): PublicCatalog
       confidence: "high",
       sourceId: "kompis-web-sales-catalog",
       sourceLabel: productName,
-      actionKeys: ["public.kompisWeb", "public.start"],
+      actionKeys: ["public.kompisWeb", "public.start", "public.contact"],
     };
   } catch {
     return null;
@@ -139,23 +188,35 @@ export function buildPublicKompisWebPricingAnswer(locale: string): PublicCatalog
 }
 
 export function buildPublicSellerProgramAnswer(locale: string): PublicCatalogAnswer {
-  const isNo = locale === "no" || locale === "nb";
-  const isSv = locale === "sv";
-  const isDa = locale === "da";
-  const answer = isNo
-    ? "Aipify Seller er Aipify sitt eget selgerprogram. Du kan søke via Growth Partners, fullføre opplæring og sertifisering, dele godkjente salgslenker og tjene provisjon på kvalifiserte betalte produktsalg — ikke på gratisplaner. Bruk handlingen nedenfor for å åpne søknaden."
-    : isSv
-      ? "Aipify Seller är Aipifys eget säljarprogram. Du kan ansöka via Growth Partners, genomföra utbildning och certifiering, dela godkända säljlänkar och tjäna provision på kvalificerade betalda produktsälj — inte på gratisplaner. Använd åtgärden nedan för att öppna ansökan."
-      : isDa
-        ? "Aipify Seller er Aipifys eget sælgerprogram. Du kan ansøge via Growth Partners, gennemføre træning og certificering, dele godkendte salgslinks og tjene provision på kvalificerede betalte produktsalg — ikke på gratisplaner. Brug handlingen nedenfor for at åbne ansøgningen."
-        : "Aipify Seller is Aipify’s own seller program. You can apply via Growth Partners, complete training and certification, share approved sales links, and earn commission on qualified paid product sales — never on free plans. Use the action below to open the application.";
+  const group = localeGroup(locale);
+  const answer =
+    group === "no"
+      ? "Ja. Det er gratis å søke om å bli selger for Aipify. Du må gjennomføre nødvendig opplæring og bli godkjent før du kan begynne å selge. Bruk handlingen nedenfor for å åpne søknaden."
+      : group === "sv"
+        ? "Ja. Det är gratis att ansöka om att bli säljare för Aipify. Du måste genomföra nödvändig utbildning och bli godkänd innan du kan börja sälja. Använd åtgärden nedan för att öppna ansökan."
+        : group === "da"
+          ? "Ja. Det er gratis at ansøge om at blive sælger for Aipify. Du skal gennemføre nødvendig oplæring og blive godkendt, før du kan begynde at sælge. Brug handlingen nedenfor for at åbne ansøgningen."
+          : group === "pl"
+            ? "Tak. Złożenie wniosku o zostanie sprzedawcą Aipify jest bezpłatne. Zanim zaczniesz sprzedawać, musisz ukończyć wymagane szkolenie i uzyskać akceptację. Użyj działania poniżej, aby otworzyć wniosek."
+            : group === "uk"
+              ? "Так. Подати заявку, щоб стати продавцем Aipify, можна безкоштовно. Перш ніж почати продавати, потрібно пройти необхідне навчання й отримати схвалення. Скористайтеся дією нижче, щоб відкрити заявку."
+              : group === "es"
+                ? "Sí. Solicitar ser vendedor de Aipify es gratuito. Debes completar la formación necesaria y obtener la aprobación antes de empezar a vender. Usa la acción de abajo para abrir la solicitud."
+                : "Yes. Applying to become an Aipify seller is free. You must complete the required training and be approved before you can start selling. Use the action below to open the application.";
 
   return {
     ok: true,
     answer,
-    confidence: "moderate",
+    confidence: "high",
     sourceId: "aipify-seller-public",
-    sourceLabel: "Aipify Seller",
-    actionKeys: ["public.aipifySeller", "public.start"],
+    sourceLabel:
+      group === "no"
+        ? "Aipifys selgerprogram"
+        : group === "sv"
+          ? "Aipifys säljarprogram"
+          : group === "da"
+            ? "Aipifys sælgerprogram"
+            : "Aipify seller program",
+    actionKeys: ["public.aipifySeller", "public.contact"],
   };
 }

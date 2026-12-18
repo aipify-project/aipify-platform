@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
+import { resolveSellerApplyPostAuthDestination } from "@/lib/growth-partner-signup/application-resume";
 import { LOCALE_COOKIE } from "@/lib/i18n/config";
 import {
   EXPLICIT_LOCALE_HEADER,
@@ -208,7 +209,10 @@ export async function updateSession(request: NextRequest) {
       const effectiveNext =
         next ?? (portal === "partner" && pathname === "/login" ? "/partners" : null);
       const redirectUrl = request.nextUrl.clone();
-      const postLogin = resolvePostLoginPath(host, access.role, effectiveNext);
+      const postLogin = resolveSellerApplyPostAuthDestination(
+        resolvePostLoginPath(host, access.role, effectiveNext),
+        host,
+      );
       // Cookie session can exist while Auth getUser() fails. Platform layout uses
       // getUser — bouncing login→/platform then back to /login causes Safari
       // "too many redirections". Stay on login until getUser agrees.
@@ -225,11 +229,15 @@ export async function updateSession(request: NextRequest) {
           return supabaseResponse;
         }
       }
+      if (postLogin.startsWith("https://aipify.ai/") || postLogin.startsWith("https://www.aipify.ai/")) {
+        return finish(NextResponse.redirect(postLogin));
+      }
       // Preserve query from sanitized next (Sales Partner CIC oauth return).
       try {
         const parsed = new URL(postLogin, "https://app.aipify.ai");
         redirectUrl.pathname = parsed.pathname;
         redirectUrl.search = parsed.search;
+        redirectUrl.hash = parsed.hash;
       } catch {
         redirectUrl.pathname = postLogin;
         redirectUrl.search = "";

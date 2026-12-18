@@ -13,6 +13,7 @@ import {
 } from "@/lib/platform-kompis/labels";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisPageContext } from "@/lib/platform-kompis/page-context";
+import { resolvePublicKompisWelcomeBody } from "@/lib/platform-kompis/public-welcome";
 import {
   AIPIFY_OPEN_KOMPIS_EVENT,
   type AipifyOpenKompisDetail,
@@ -495,6 +496,12 @@ export function PlatformKompisAssistantShell({
             quickActionGetStarted: labels.quickActionGetStarted,
             quickActionFindInfo: labels.quickActionFindInfo,
             quickActionContactSupport: labels.quickActionContactSupport,
+            quickActionPublicHowItWorks: labels.quickActionPublicHowItWorks,
+            quickActionPublicFindPackage: labels.quickActionPublicFindPackage,
+            quickActionPublicContactUs: labels.quickActionPublicContactUs,
+            quickActionPublicSellerHow: labels.quickActionPublicSellerHow,
+            quickActionPublicSellerProducts: labels.quickActionPublicSellerProducts,
+            quickActionPublicSellerApply: labels.quickActionPublicSellerApply,
             suggestionAppWhatCanIDo: labels.suggestionAppWhatCanIDo,
             suggestionAppProducts: labels.suggestionAppProducts,
             suggestionAppGetStarted: labels.suggestionAppGetStarted,
@@ -568,7 +575,7 @@ export function PlatformKompisAssistantShell({
     workspace === "app"
       ? labels.welcomeBodyApp
       : workspace === "public"
-        ? labels.welcomeBodyPublic
+        ? resolvePublicKompisWelcomeBody(pathname, labels)
         : labels.welcomeBodyPlatform;
   const ChevronIcon = AIPIFY_ICONS["action.next"].component;
   const resetConversation = () => {
@@ -1055,17 +1062,7 @@ export function PlatformKompisAssistantShell({
   /** Dec 12: floating composer for rich APP / Platform / public / seller shells. */
   const useFloatingDock = richChat && !compact;
   const dockMoveLabel =
-    dockPlacement === "center"
-      ? locale === "no"
-        ? "Flytt Kompis til høyre"
-        : locale === "sv"
-          ? "Flytta Kompis till höger"
-          : "Move Kompis to the right"
-      : locale === "no"
-        ? "Flytt Kompis til midten"
-        : locale === "sv"
-          ? "Flytta Kompis till mitten"
-          : "Move Kompis to center";
+    dockPlacement === "center" ? labels.dockMoveRight : labels.dockMoveCenter;
 
   const launcherButton = (
     <button

@@ -86,7 +86,7 @@
     "security": "Säkerhet",
     "knowledge": "Kunskap",
     "resources": "Resurser",
-    "growthPartnerTerms": "Growth Partner-villkor",
+    "growthPartnerTerms": "Villkor för Aipifys säljprogram",
     "cookies": "Cookies",
     "subscriptionPolicy": "Prenumeration och återbetalning",
     "dpa": "Databehandling",
@@ -3310,7 +3310,7 @@
       "checkboxCertification": "I understand that I must complete Aipify training and certification before becoming an active seller.",
       "checkboxInfoAccurate": "I confirm that the information I provide is correct.",
       "checkboxTerms": "I agree to the",
-      "termsLinkLabel": "Growth Partner villkor",
+      "termsLinkLabel": "villkoren för Aipifys säljprogram",
       "submit": "Ansök som Growth Partner",
       "submitting": "Skickar din ansökan…",
       "errorGeneric": "Something went wrong. Please try again.",
@@ -3319,7 +3319,7 @@
     }
   },
   "growthPartnerTermsPage": {
-    "title": "Growth Partner Terms & Conditions",
+    "title": "Villkor för Aipifys säljprogram",
     "updated": "Aipify Group AS · Bergen. Norway. For the world.",
     "intro": "These terms govern the independent Growth Partner relationship with Aipify Group AS. By registering as a Growth Partner, you agree to these terms.",
     "sections": {
@@ -7619,7 +7619,7 @@
       "checkboxCertification": "Jag förstår att jag måste genomföra nödvändig utbildning och certifiering innan jag kan sälja.",
       "checkboxInfoAccurate": "Jag bekräftar att uppgifterna jag lämnar är korrekta.",
       "checkboxTerms": "Jag godkänner",
-      "termsLinkLabel": "vilkårene for Growth Partner",
+      "termsLinkLabel": "villkoren för Aipifys säljprogram",
       "submit": "Skicka ansökan",
       "submitting": "Skickar din ansökan…",
       "errorGeneric": "Något gick fel. Försök igen.",
@@ -7638,6 +7638,7 @@
       ],
       "successContact": "Frågor? Använd Kontakta support — Aipify svarar med tydliga nästa steg.",
       "successPortalCta": "Fortsätt till säljarpanelen",
+      "signInToContinueCta": "Logga in för att fortsätta ansökan",
       "errorExistingAccount": "Det finns redan ett konto med den här e-postadressen. Logga in med ditt lösenord för att fortsätta ansökan.",
       "errorEmailConfirmRequired": "Bekräfta e-posten från meddelandet vi skickade och logga sedan in för att slutföra din säljaransökan.",
       "errorSignInRequired": "Logga in med ditt Aipify-konto för att skicka in ansökan.",

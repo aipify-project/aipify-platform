@@ -41,8 +41,8 @@ assert.equal(isPublicSellerProgramQuery("Hvor søker jeg for å bli selger?"), t
 
 const seller = buildPublicSellerProgramAnswer("no");
 assert.ok(seller.actionKeys.includes("public.aipifySeller"));
-assert.ok(seller.actionKeys.includes("public.start"));
 assert.doesNotMatch(seller.answer, /\/aipify-seller/);
+assert.doesNotMatch(seller.answer, /Growth Partners/);
 
 const sellerHistory = [
   { role: "user" as const, content: "Hvor søker jeg for å bli selger?" },
@@ -59,7 +59,8 @@ assert.deepEqual(
 );
 
 const sellerFollow = buildPublicSellerFollowUpAnswer("no");
-assert.match(sellerFollow.answer.toLowerCase(), /seller|selger|growth/);
+assert.match(sellerFollow.answer.toLowerCase(), /selger|seller/);
+assert.doesNotMatch(sellerFollow.answer, /Growth Partners/);
 assert.ok(sellerFollow.actionKeys.includes("public.aipifySeller"));
 
 const publicActions = resolveKompisNavigationActions({
@@ -72,7 +73,7 @@ const publicActions = resolveKompisNavigationActions({
 assert.ok(publicActions.actions.some((a) => a.actionKey === "public.aipifySeller"));
 assert.equal(
   publicActions.actions.find((a) => a.actionKey === "public.aipifySeller")?.href,
-  "/growth-partners",
+  "/growth-partners#apply",
 );
 assert.ok(publicActions.actions.every((a) => isSafeKompisInternalHref(a.href)));
 assert.ok(publicActions.actions.every((a) => a.iconId !== "nav.help"));
@@ -150,10 +151,16 @@ assert.deepEqual(
   { kind: "app_design_pack" },
 );
 
-assert.equal(getKompisNavigationAction("public.aipifySeller")?.href, "/growth-partners");
+assert.equal(getKompisNavigationAction("public.aipifySeller")?.href, "/growth-partners#apply");
 assert.ok(isSafeKompisInternalHref("/growth-partners"));
+assert.ok(isSafeKompisInternalHref("/growth-partners#apply"));
+assert.ok(isSafeKompisInternalHref("/sales-partner"));
+assert.ok(isSafeKompisInternalHref("/contact/support"));
 assert.ok(isSafeKompisInternalHref("/start"));
 assert.ok(isSafeKompisInternalHref("/"));
 assert.equal(isSafeKompisInternalHref("/evil"), false);
+assert.equal(getKompisNavigationAction("public.kompisWeb")?.href, "/");
+assert.ok(getKompisNavigationAction("public.contact"));
+assert.ok(getKompisNavigationAction("public.salesPartner"));
 
 console.log("conversation-completion-v4.test.ts: ok");

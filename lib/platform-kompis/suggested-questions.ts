@@ -29,6 +29,12 @@ type SuggestionLabels = {
   quickActionGetStarted: string;
   quickActionFindInfo: string;
   quickActionContactSupport: string;
+  quickActionPublicHowItWorks: string;
+  quickActionPublicFindPackage: string;
+  quickActionPublicContactUs: string;
+  quickActionPublicSellerHow: string;
+  quickActionPublicSellerProducts: string;
+  quickActionPublicSellerApply: string;
   suggestionAppWhatCanIDo: string;
   suggestionAppProducts: string;
   suggestionAppGetStarted: string;
@@ -84,35 +90,45 @@ export function buildPlatformKompisSuggestedQuestions(
       return [
         {
           id: "seller-become",
-          title: labels.quickActionGetStarted,
+          title: labels.quickActionPublicSellerHow,
           prompt: labels.suggestionPublicSellerBecome,
           iconId: "nav.sellers",
         },
         {
           id: "seller-products",
-          title: labels.quickActionFindInfo,
+          title: labels.quickActionPublicSellerProducts,
           prompt: labels.suggestionPublicSellerProducts,
           iconId: "nav.knowledge",
         },
         {
-          id: "seller-commission",
-          title: labels.quickActionContactSupport,
-          prompt: labels.suggestionPublicSellerCommission,
-          iconId: "nav.settings",
+          id: "seller-apply",
+          title: labels.quickActionPublicSellerApply,
+          prompt: labels.suggestionPublicSellerFree,
+          iconId: "nav.sellers",
         },
       ];
     }
     if (path.includes("sales-partner")) {
-      const salesCards: PlatformKompisSuggestedQuestion[] = [
+      return [
         {
           id: "sales-partner",
-          title: labels.quickActionGetStarted,
+          title: labels.quickActionPublicHowItWorks,
           prompt: labels.suggestionPublicSalesPartner,
           iconId: "nav.sellers",
         },
-        ...publicCards.slice(1),
+        {
+          id: "sales-package",
+          title: labels.quickActionPublicFindPackage,
+          prompt: labels.suggestionPublicPricing,
+          iconId: "nav.knowledge",
+        },
+        {
+          id: "sales-contact",
+          title: labels.quickActionPublicContactUs,
+          prompt: labels.suggestionPublicContact,
+          iconId: "comm.support",
+        },
       ];
-      return salesCards.slice(0, 3);
     }
     return publicCards;
   }

@@ -1,0 +1,173 @@
+AIPIFY — AGENT 7 — ACADEMY PRODUCTION AUTHENTICATED JOURNEY RESULT
+18 December 2026 | Continuation after owner approvals
+
+OVERALL_COMPLETE=false
+CUSTOMER_JOURNEY_COMPLETE=true
+
+This pass did not repeat already completed Core/CI suites or prior Vercel READY
+checks for PR #1148 / #1150 / #1153 / #1157.
+
+Owner token executed:
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+
+The pre-existing Production CSP partner remained suspended for the entire pass.
+An authorized non-suspended seller test session was created, used, then closed
+by suspending only that test seller.
+
+================================================================================
+1. PRODUCTION PUBLISHER ROLES
+================================================================================
+SHA256 forward/rollback MATCHED the YES pack.
+Production apply LIVE.
+JWT gates PASS:
+  unauth_rejected=true
+  platform_create_ok / platform_publish_ok=true
+  company_create_ok / company_publish_ok=true
+  company_stamp_kind=company · company_stamp_org_match=true
+  other_org_mutate_blocked=true
+  non_admin_app_denied=true
+  export_non_super_blocked=true
+  certs preserved at apply time
+  smoke cleaned
+
+Production has no platform_support admin row. Platform write was verified with
+super_admin. Company write was verified with a non-platform organization owner.
+
+See AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_APPLY_RESULT.text
+
+================================================================================
+2. AGENT 1 AUTHORIZED-COMPANIES COORDINATION
+================================================================================
+Production list_seller_authorized_companies is now PRESENT.
+Unauth rejected. Authenticated callers currently receive companies=[].
+Cause: the live membership.seller_user_id is an organization id, while the RPC
+filters seller_user_id = auth.uid().
+Agent 7 did not create a competing RPC and did not rewrite Agent 1 memberships.
+
+Company course hide-for-unauthorized seller: PASS on Production this pass.
+Company course authorized SHOW: still unverified.
+
+See AIPIFY_AGENT_7_ACADEMY_AGENT1_AUTHORIZED_COMPANIES_COORDINATION.text
+
+================================================================================
+3. AUTHORIZED NON-SUSPENDED SELLER TEST SESSION
+================================================================================
+Created a dedicated Production test seller identity on customer.example.
+Registered through csp_register_partner_application.
+Approved through platform-admin csp_set_partner_status.
+Pre-existing suspended partner status before=suspended after=suspended.
+
+Test seller while approved:
+  partner_status=approved
+  eligible catalog list_ok=true
+  platform_course_count=3
+
+================================================================================
+4. AUTHENTICATED CUSTOMER JOURNEY
+================================================================================
+Learning
+  Eligible catalog returned 3 published platform courses.
+  Company probe course synced, then hidden from the unauthorized test seller.
+  company_course_visible_unauthorized=false
+
+Practice
+  begin_practice_ok=true
+  session mode=practice · active=true
+  end_ok=true
+
+Exam
+  begin certification_ok=true
+  session mode=certification · active=true
+  Core recomputed score=100 · passed=true
+  client score was not trusted
+
+Certification
+  certification_status=passed
+  overview certification status=passed
+  product certification_status=passed
+  Production certs 0→1 for the test seller only
+
+A4 PDF
+  Built from live Core pass metadata
+  %PDF header · 1 page · 842×595 pt (A4 landscape)
+  recipient=Academy Seller Test
+  issuer=Aipify Group AS · org 937978960 · Norway
+
+QR verification (while seller approved)
+  Public API HTTP 200 status=valid
+  issuer Aipify Group AS · org 937978960 · Norway
+  issuedOn=2026-12-18
+  holderInitials=A·S·T
+  Public page: Gyldig sertifikat / Valid certificate
+  Public page shows initials only, not the full recipient name
+
+Certified Seller Signature
+  Badge shown for approved + passed certification:
+    "Certified Aipify Sales Partner – Kompis Web"
+  Badge hidden when partner is not active
+
+Unlocked product sales tools
+  Before certification: csp_create_attribution_link → certification_required
+  After certification: link created for kompis_web
+  After test-seller suspension: link create → partner_not_approved
+  Active test links after close=0
+
+Issuer / recipient / product authorization / certification gates
+  Platform issuer identity verified on catalog, PDF, and public QR page
+  Recipient identity verified on partner overview and PDF; public verify uses initials
+  Unauthorized company course hidden
+  Uncertified sales tools blocked
+  Certified sales tools unlocked
+  Suspended seller catalog/begin remain partner_not_eligible
+
+================================================================================
+5. REVOCATION / SUSPENSION GATE
+================================================================================
+After the journey, only the test seller was suspended.
+Public API then returned HTTP 410 status=revoked.
+Public page: Sertifikat tilbakekalt.
+CSP product certifications still have no expires_at column.
+Studio certifications retain expires_at.
+
+================================================================================
+6. WHAT WAS NOT REPEATED
+================================================================================
+Prior Production sync JWT gates, Staging publisher-roles gates, Staging combined
+Studio→catalog E2E, and already-green Vercel READY checks were not rerun.
+
+================================================================================
+7. REMAINING GAP BLOCKING OVERALL_COMPLETE
+================================================================================
+G1. Company authorized-course SHOW + company-issuer certificate branding E2E
+    Production authorized-companies RPC is LIVE, but no auth user currently
+    receives companies because membership.seller_user_id is not auth.uid().
+    Agent 1 must correct membership identity mapping / seller membership rows.
+
+G2. Authenticated seller browser UI
+    Partner login remains OTP-gated. The journey was verified with an
+    authenticated Core JWT session, live PDF generation, and public QR pages.
+    Seller workspace visual QA remains VISUAL_QA_BLOCKED without OTP credentials.
+
+G3. Production platform_support JWT
+    No platform_support admin row exists on Production. Super_admin write passed.
+
+================================================================================
+8. ACCEPTANCE MAP
+================================================================================
+  [x] Production publisher-roles applied and JWT-verified
+  [x] Agent 1 RPC coordinated; no competing RPC created
+  [x] Authorized non-suspended seller test session without changing the
+      pre-existing suspended seller
+  [x] Learning → Practice → Exam → Certification
+  [x] A4 PDF · QR verification · Certified Seller Signature
+  [x] Unlocked product sales tools after certification
+  [x] Issuer, recipient identity, product authorization, certification gates
+  [x] Suspension revokes public certificate validity and sales-link issuance
+  [ ] Company authorized-course SHOW / company issuer certificate E2E
+  [ ] OVERALL_COMPLETE
+
+OVERALL_COMPLETE stays false until Agent 1 membership identity mapping allows
+an eligible seller to see authorized company courses and complete company-issuer
+certificate branding.
+
+END OF RESULT.

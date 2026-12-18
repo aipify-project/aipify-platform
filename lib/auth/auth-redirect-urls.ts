@@ -159,7 +159,7 @@ export function buildClientAuthRedirectUrl(pathname: string, search = ""): strin
   return `${getClientAuthAppOrigin()}${path}${query}`;
 }
 
-export function buildClientAuthCallbackRedirectUrl(nextPath = AUTH_REDIRECT_PATHS.login): string {
+export function buildClientAuthCallbackRedirectUrl(nextPath: string = AUTH_REDIRECT_PATHS.login): string {
   const next = encodeURIComponent(nextPath);
   return buildClientAuthRedirectUrl(AUTH_REDIRECT_PATHS.callback, `next=${next}`);
 }

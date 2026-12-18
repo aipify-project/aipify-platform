@@ -4,6 +4,7 @@ import { Building2, Handshake, UserPlus } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ComponentProps } from "react";
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
+import { isPublicSellerApplyReturnPath } from "@/lib/growth-partner-signup/application-resume";
 import type { PwaInstallLabels } from "@/lib/pwa/types";
 import LoginForm from "./LoginForm";
 import {
@@ -57,7 +58,14 @@ export function LoginPortalExperience({
 
   useEffect(() => {
     const fromQuery = parsePortalParam(searchParams.get("portal"));
-    if (fromQuery) setSelection(fromQuery);
+    if (fromQuery) {
+      setSelection(fromQuery);
+      return;
+    }
+    const next = sanitizeNextPath(searchParams.get("next"));
+    if (next && isPublicSellerApplyReturnPath(next)) {
+      setSelection("customer");
+    }
   }, [searchParams]);
 
   function showSelection(next: PortalEntrySelection | null) {
@@ -113,7 +121,8 @@ export function LoginPortalExperience({
   // Partner sign-in defaults to the partner workspace, but an explicit safe `next` (e.g. the public
   // Certified Sales Partner apply section) wins so applicants return to where they started.
   const requestedNext = sanitizeNextPath(searchParams.get("next"));
-  const postLoginNext = selection === "partner" ? (requestedNext ?? "/partners") : undefined;
+  const postLoginNext =
+    selection === "partner" ? (requestedNext ?? "/partners") : (requestedNext ?? undefined);
 
   return (
     <div className="space-y-6">

@@ -86,7 +86,7 @@
     "security": "Sikkerhet",
     "knowledge": "Kunnskap",
     "resources": "Ressurser",
-    "growthPartnerTerms": "Growth Partner-vilkår",
+    "growthPartnerTerms": "Vilkår for Aipifys selgerprogram",
     "cookies": "Informasjonskapsler",
     "subscriptionPolicy": "Abonnement og refusjon",
     "dpa": "Databehandling",
@@ -3310,7 +3310,7 @@
       "checkboxCertification": "Jeg forstår at jeg må fullføre Aipify-opplæring og sertifisering før jeg blir aktiv selger.",
       "checkboxInfoAccurate": "Jeg bekrefter at informasjonen jeg oppgir er korrekt.",
       "checkboxTerms": "Jeg godtar",
-      "termsLinkLabel": "Growth Partner vilkår og betingelser",
+      "termsLinkLabel": "vilkårene for Aipifys selgerprogram",
       "submit": "Søk som Growth Partner",
       "submitting": "Sender søknaden…",
       "errorGeneric": "Something went wrong. Please try again.",
@@ -3319,7 +3319,7 @@
     }
   },
   "growthPartnerTermsPage": {
-    "title": "Growth Partner vilkår og betingelser",
+    "title": "Vilkår for Aipifys selgerprogram",
     "updated": "Aipify Group AS · Bergen. Norge. For verden.",
     "intro": "Disse vilkårene regulerer det uavhengige Growth Partner-forholdet med Aipify Group AS.",
     "sections": {
@@ -7653,6 +7653,7 @@
       ],
       "successContact": "Spørsmål? Bruk Kontakt support — Aipify svarer med tydelige neste steg.",
       "successPortalCta": "Fortsett til Selgerpanelet",
+      "signInToContinueCta": "Logg inn for å fortsette søknaden",
       "errorExistingAccount": "Det finnes allerede en konto med denne e-postadressen. Logg inn med passordet ditt for å fortsette denne søknaden.",
       "errorEmailConfirmRequired": "Bekreft e-posten fra meldingen vi sendte, og logg deretter inn for å fullføre selgersøknaden din.",
       "errorSignInRequired": "Logg inn med Aipify-kontoen din for å sende inn denne søknaden.",
