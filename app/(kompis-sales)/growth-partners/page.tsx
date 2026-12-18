@@ -4,6 +4,7 @@ import type { GrowthPartnersPageLabels } from "@/components/marketing/growth-par
 import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/KompisWebSalesChrome";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
+import { getKompisWebSalesPlanTruth } from "@/lib/marketing/kompis-web-sales/plans-from-catalog";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { getSection } from "@/lib/marketing/parse-marketing";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
@@ -55,6 +56,7 @@ export default async function GrowthPartnersPage() {
         labels={section}
         verificationLabels={buildHumanVerificationLabels(t)}
         locale={locale}
+        currency={getKompisWebSalesPlanTruth().paidCurrency}
       />
     </KompisWebSalesChrome>
   );

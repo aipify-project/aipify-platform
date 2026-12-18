@@ -65,6 +65,7 @@ export default function KompisWebSalesChrome({
             <Link href={`${labels.hrefs.home}#how`}>{labels.nav.how}</Link>
             <Link href={`${labels.hrefs.home}#pricing`}>{labels.nav.pricing}</Link>
             <Link href={labels.hrefs.faq}>{labels.nav.faq}</Link>
+            <Link href={labels.hrefs.becomeSeller}>{labels.nav.becomeSeller}</Link>
           </nav>
           <div className="kompis-web-sales-nav-actions">
             <KompisWebSalesLocaleSwitcher
@@ -90,6 +91,7 @@ export default function KompisWebSalesChrome({
           <Link href={`${labels.hrefs.home}#how`}>{labels.nav.how}</Link>
           <Link href={`${labels.hrefs.home}#pricing`}>{labels.nav.pricing}</Link>
           <Link href={labels.hrefs.faq}>{labels.nav.faq}</Link>
+          <Link href={labels.hrefs.becomeSeller}>{labels.nav.becomeSeller}</Link>
         </div>
       </header>
 

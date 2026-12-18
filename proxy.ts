@@ -1,5 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { updateSession, withPathnameRequestHeaders } from "@/lib/supabase/update-session";
+import {
+  persistExplicitPublicLocale,
+  updateSession,
+  withPathnameRequestHeaders,
+} from "@/lib/supabase/update-session";
 import {
   authGuardUnavailableResponse,
   classifyPrivilegedPlatformRequest,
@@ -72,17 +76,23 @@ export async function proxy(request: NextRequest) {
   }
 
   if (pathname.startsWith("/website-staging")) {
-    const stagingResponse = NextResponse.next({
-      request: { headers: withPathnameRequestHeaders(request) },
-    });
+    const stagingResponse = persistExplicitPublicLocale(
+      NextResponse.next({
+        request: { headers: withPathnameRequestHeaders(request) },
+      }),
+      request,
+    );
     stagingResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
     stagingResponse.headers.set("Cache-Control", "private, no-store");
     return stagingResponse;
   }
 
-  return NextResponse.next({
-    request: { headers: withPathnameRequestHeaders(request) },
-  });
+  return persistExplicitPublicLocale(
+    NextResponse.next({
+      request: { headers: withPathnameRequestHeaders(request) },
+    }),
+    request,
+  );
 }
 
 async function enforcePrivilegedPlatformApiAtEdge(

@@ -1,0 +1,35 @@
+AIPIFY_AGENT_3_PUBLIC_WEBSITE_LEGAL_FACT_MATRIX_V1
+Date: 18.12.2026
+Status: CANDIDATE FACT MATRIX — not a legal opinion
+Published pages remain drafts.
+
+| Claim | Source | Owner | Date | Status |
+|---|---|---|---|---|
+| Legal entity Aipify Group AS | lib/company/company.config.ts | Platform / legal | 18.12.2026 | VERIFIED_IN_CONFIG |
+| Org.nr 937 978 960 | COMPANY_CONFIG | Platform / legal | 18.12.2026 | VERIFIED_IN_CONFIG |
+| Address Daniel Hansens gate 7, 5008 Bergen | COMPANY_CONFIG | Platform / legal | 18.12.2026 | VERIFIED_IN_CONFIG |
+| Contact emails contact@ / support@ aipify.ai | COMPANY_CONFIG | Platform / legal | 18.12.2026 | VERIFIED_IN_CONFIG |
+| aipify.com is not an Aipify identity | domain ownership rule | Platform | 18.12.2026 | VERIFIED_POLICY |
+| Controller vs processor split | TRUST_ARCHITECTURE.md + published draft | Legal | 18.12.2026 | NEEDS_LEGAL_REVIEW |
+| Named subprocessors, countries, transfer mechanism | none published | Legal / ops | 18.12.2026 | MISSING |
+| Exact retention days per category | published draft says unpublished | Legal | 18.12.2026 | MISSING |
+| ISO / SOC / named certification | none verified | Legal / security | 18.12.2026 | NOT_CLAIMED |
+| Cookie/runtime inventory incl. widget and consent | published draft + code; runtime not owner-verified | Agent 3 / legal | 18.12.2026 | PARTIAL |
+| Optional analytics present or absent | not runtime-verified this job | Agent 3 | 18.12.2026 | UNVERIFIED |
+| Checkout live | WEBSITE_KOMPIS_PLAN_CATALOG checkoutEnabled false; SP purchaseUiAllowed false | Agent 1 | 18.12.2026 | FAIL_CLOSED |
+| Payment methods, invoice timing | checkout closed | Agent 1 / legal | 18.12.2026 | BLOCKED_UNTIL_CHECKOUT |
+| Grace period 3 calendar days | LICENSE_CENTER / PAYMENT_GRACE_PERIOD_DAYS | Product / legal | 18.12.2026 | PRODUCT_RULE_NEEDS_LEGAL_ALIGNMENT |
+| Refund windows / cooling-off | not published | Legal | 18.12.2026 | MISSING |
+| DPA limited to Enterprise | published draft claim | Legal | 18.12.2026 | REJECTED_AS_BINDING; GDPR art. 28 follows processing relationship |
+| Signed DPA exists | published draft says not signed | Legal | 18.12.2026 | NOT_SIGNED |
+| Seller agreement version/hash at apply | existing form/terms gate | Agent 3 / legal | 18.12.2026 | PRESERVE; do not change without approval |
+| B2B vs consumer applicability | not fully classified | Legal | 18.12.2026 | NEEDS_LEGAL_REVIEW |
+| Datatilsynet cookie and DPA guidance | official pages cited in assignment 6.1 | Legal | 18.12.2026 | SOURCE_FOR_REVIEW_ONLY |
+| Binding publication | owner + legal YES missing | Owner / legal | 18.12.2026 | NOT_APPROVED |
+
+Open owner decisions:
+1. Approve or amend LEGAL-CANDIDATE-V1.
+2. Confirm subprocessors, retention, transfer, grace, refunds.
+3. Confirm cookie runtime inventory and consent UX.
+4. Confirm whether DPA request path is available to all processor customers, not only Enterprise.
+5. Separate YES required before replacing published drafts.

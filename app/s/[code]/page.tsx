@@ -47,7 +47,7 @@ export async function generateMetadata({
     acceptLanguage: headerStore.get("accept-language"),
   });
   const dict = await getDictionary(locale, ["marketing"]);
-  const chrome = parseKompisWebSalesLabels(dict.marketing as Record<string, unknown>);
+  const chrome = parseKompisWebSalesLabels(dict.marketing as Record<string, unknown>, locale);
   const shared = buildKompisWebSalesMetadata(chrome, "/", locale);
   const languages = Object.fromEntries(
     PUBLIC_FOOTER_ENABLED_LOCALES.map((item) => [item, personalSalesLocalePath(code, item)]),
@@ -99,7 +99,7 @@ export default async function PersonalSalesPage({
 
   const dict = await getDictionary(locale, ["common", "marketing"]);
   const marketing = dict.marketing as Record<string, unknown>;
-  const chrome = parseKompisWebSalesLabels(marketing);
+  const chrome = parseKompisWebSalesLabels(marketing, locale);
   const labels = parsePersonalSalesLabels(marketing.personalSalesPage);
   const common = dict.common as Record<string, string>;
   const appName = typeof common.appName === "string" ? common.appName : "Aipify";

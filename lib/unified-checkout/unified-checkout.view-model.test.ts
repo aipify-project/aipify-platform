@@ -53,7 +53,9 @@ const checkoutLabels = buildUnifiedCheckoutLabels(marketing.unifiedCheckout);
     selectedOptionId: null,
   });
   assert.equal(model.context, "public");
-  assert.equal(model.orderEnabled, true);
+  assert.equal(model.orderEnabled, false);
+  assert.equal(model.allowRegistrationContinue, true);
+  assert.equal(model.productName, labels.start.collectTitle);
   assert.deepEqual(availablePurchaseModels(model.options), ["free"]);
 }
 
@@ -68,7 +70,8 @@ const checkoutLabels = buildUnifiedCheckoutLabels(marketing.unifiedCheckout);
   });
   assert.equal(model.orderEnabled, false);
   assert.equal(model.allowRegistrationContinue, true);
-  assert.match(model.orderDisabledReason ?? "", /Standard/i);
+  assert.match(model.productName, /Standard/i);
+  assert.equal(model.orderDisabledReason, labels.pricing.paid.checkoutUnavailable);
   assert.ok(model.options.every((o) => o.purchaseModel === "subscription"));
   assert.ok(!model.options.some((o) => o.purchaseModel === "one_time"));
   assert.ok(model.options.every((o) => o.taxStatus === "pending_customer_details"));
@@ -85,8 +88,8 @@ const checkoutLabels = buildUnifiedCheckoutLabels(marketing.unifiedCheckout);
     selectedOptionId: null,
   });
   assert.equal(model.productName, labels.pricing.pro.name);
-  assert.match(model.orderDisabledReason ?? "", /Pro/i);
-  assert.doesNotMatch(model.orderDisabledReason ?? "", /Standard/i);
+  assert.equal(model.orderDisabledReason, labels.pricing.pro.checkoutUnavailable);
+  assert.doesNotMatch(model.productName, /Standard/i);
 }
 
 {

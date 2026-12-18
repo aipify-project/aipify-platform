@@ -8,6 +8,7 @@ type Props = {
   requirements: GrowthPartnersPageRedesignLabels["requirements"];
   support: GrowthPartnersPageRedesignLabels["support"];
   distinctFromSalesPartner: string;
+  contactHref: string;
 };
 
 const SECTION = "py-10 sm:py-12 lg:py-14";
@@ -22,6 +23,7 @@ export default function GrowthPartnerRequirementsSection({
   requirements,
   support,
   distinctFromSalesPartner,
+  contactHref,
 }: Props) {
   return (
     <section aria-labelledby="gp-requirements-title" className={SECTION}>
@@ -61,7 +63,7 @@ export default function GrowthPartnerRequirementsSection({
             {support.body}
           </p>
           <Link
-            href={support.href || "/contact/support"}
+            href={contactHref || support.href || "/contact/support"}
             className="kompis-web-sales-secondary mt-5 inline-flex"
             {...marketingDataAttr("cta_click", "seller_recruitment_support")}
           >

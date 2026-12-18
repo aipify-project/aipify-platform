@@ -2,7 +2,7 @@
   "privacyPage": {
     "title": "Personvernerklæring",
     "updated": "Sist oppdatert: november 2026",
-    "draftNotice": "Denne erklæringen beskriver hvordan Aipify Group AS behandler personopplysninger i Aipify. Den er et profesjonelt utkast i påvente av juridisk eiergjennomgang. Den finner ikke på sertifiseringer, lagringstidskalendere eller navngitte underleverandører.",
+    "draftNotice": "Dette er et arbeidsutkast. Det er ikke en bindende personvernerklæring før en godkjent versjon er publisert.",
     "metaDescription": "Hvordan Aipify Group AS behandler personopplysninger for Aipify — kundeeierskap, metadata først, og hvordan du kontakter oss.",
     "sections": {
       "controller": {
@@ -15,7 +15,7 @@
       },
       "roles": {
         "title": "Roller",
-        "body": "For konto, faktureringsidentitet og plattformdrift er Aipify Group AS behandlingsansvarlig. For innhold i leietakerområdet er organisasjonen din behandlingsansvarlig, og Aipify er databehandler etter instruks."
+        "body": "For konto, faktureringsidentitet og plattformdrift er Aipify Group AS behandlingsansvarlig. For innhold i kundens arbeidsområde er organisasjonen din behandlingsansvarlig, og Aipify er databehandler etter instruks."
       },
       "collection": {
         "title": "Kategorier av opplysninger",
@@ -43,7 +43,7 @@
       },
       "security": {
         "title": "Sikkerhet",
-        "body": "Tilgang er rollebasert. Leietakerdata er isolert. Sensitive handlinger krever menneskelig godkjenning. Vi logger sikkerhetsrelevante hendelser. Vi påstår ikke navngitte sertifiseringer her uten verifisering."
+        "body": "Tilgang er rollebasert. Data i kundens arbeidsområde er isolert. Sensitive handlinger krever menneskelig godkjenning. Vi logger sikkerhetsrelevante hendelser. Vi oppgir ikke navngitte sertifiseringer på denne siden."
       },
       "rights": {
         "title": "Dine rettigheter",
@@ -66,7 +66,7 @@
   "termsPage": {
     "title": "Vilkår for bruk",
     "updated": "Sist oppdatert: november 2026",
-    "draftNotice": "Disse vilkårene beskriver lisensen til å bruke Aipify. De er et profesjonelt utkast i påvente av juridisk eiergjennomgang. Betaling og refusjon følger siden Abonnement og refusjon og faktisk fakturering når kassen er aktivert. Aipify Group AS garanterer ikke godkjenning hos betalingsleverandør.",
+    "draftNotice": "Dette er et arbeidsutkast. Det er ikke bindende vilkår før en godkjent versjon er publisert. Betaling og refusjon følger siden Abonnement og refusjon.",
     "metaDescription": "Lisensvilkår for Aipify, proprietær programvare eid av Aipify Group AS.",
     "sections": {
       "parties": {
@@ -79,7 +79,7 @@
       },
       "use": {
         "title": "Akseptabel bruk",
-        "body": "Bruk Aipify i tråd med gjeldende rett og organisasjonens retningslinjer. Ikke forsøk å omgå leietakerisolasjon, godkjenningskontroller eller sikkerhet. Ikke bruk tjenesten til å skade mennesker eller hevde at Aipify erstatter menneskelig ansvar."
+        "body": "Bruk Aipify i tråd med gjeldende rett og organisasjonens retningslinjer. Ikke forsøk å omgå kundeadskillelse, godkjenningskontroller eller sikkerhet. Ikke bruk tjenesten til å skade mennesker eller hevde at Aipify erstatter menneskelig ansvar."
       },
       "accounts": {
         "title": "Kontoer og kontroll",
@@ -114,20 +114,20 @@
   "cookiesPage": {
     "title": "Retningslinjer for informasjonskapsler",
     "updated": "Sist oppdatert: november 2026",
-    "draftNotice": "Utkast i påvente av juridisk eiergjennomgang. Denne siden innfører ingen nye reklametrackere.",
+    "draftNotice": "Dette er et arbeidsutkast. Det er ikke en bindende cookie-erklæring før en godkjent versjon er publisert.",
     "metaDescription": "Informasjonskapsler hos Aipify — nødvendig økt og språkvalg.",
     "sections": {
       "what": {
         "title": "Hva vi bruker",
-        "body": "Aipify bruker førsteparts informasjonskapsler som trengs for å kjøre nettstedet: økt- og innloggingskapsler, og en språkvalgkapsel."
+        "body": "Aipify bruker førsteparts informasjonskapsler som trengs for å kjøre nettstedet: økt- og innloggingskapsler, språkvalgkapselen aipify-locale og samtykkekapselen aipify-analytics-consent. Hvis du godtar analyse, kan Google Analytics lastes. Analyse lastes ikke før du har godtatt."
       },
       "consent": {
         "title": "Samtykke",
-        "body": "Nødvendige kapsler kreves for tjenesten. Valgfri analyse, om den aktiveres senere, kjører bare etter dokumentert samtykke."
+        "body": "Nødvendige kapsler kreves for tjenesten. Valgfri analyse kjører bare etter at du har godtatt analyse i personvernvalget. Du kan endre valget senere med Personverninnstillinger."
       },
       "control": {
         "title": "Dine valg",
-        "body": "Du kan slette kapsler i nettleseren. Blokkering av nødvendige kapsler kan hindre innlogging."
+        "body": "Du kan åpne Personverninnstillinger for å endre analysevalget, eller slette kapsler i nettleseren. Blokkering av nødvendige kapsler kan hindre innlogging."
       },
       "contact": {
         "title": "Kontakt",
@@ -138,7 +138,7 @@
   "subscriptionPolicyPage": {
     "title": "Abonnement og refusjon",
     "updated": "Sist oppdatert: november 2026",
-    "draftNotice": "Utkast i påvente av juridisk eiergjennomgang og samordning med live betalingsvilkår. Kassen hevdes ikke live her. Aipify Group AS garanterer ikke at en betalingsleverandør godkjenner en søknad.",
+    "draftNotice": "Dette er et arbeidsutkast. Det er ikke bindende før en godkjent versjon er publisert. Betalt bestilling er ikke åpen på denne siden.",
     "metaDescription": "Hvordan Aipify-abonnement, faktura, oppsigelse og refusjon virker når fakturering er aktivert.",
     "sections": {
       "issuer": {
@@ -147,11 +147,11 @@
       },
       "plans": {
         "title": "Planer",
-        "body": "Publiserte katalogpriser er uten MVA med mindre annet er sagt. Manglende priser vises som utilgjengelige — aldri som null."
+        "body": "Publiserte katalogpriser er uten MVA med mindre annet er sagt. Når en pris ikke er publisert, vises den som utilgjengelig."
       },
       "recurring": {
         "title": "Gjentakende betaling",
-        "body": "Når kassen er aktiv fornyes abonnement etter intervallet vist ved kjøp. Mislykket betaling kan pause tjenesten etter eventuell karens i de live vilkårene. Vi finner ikke på karenslengde her."
+        "body": "Når bestilling er åpen, fornyes abonnement etter intervallet som vises ved kjøp. Mislykket betaling kan pause tjenesten etter den karenstiden som står i gjeldende avtale. Karenstid publiseres først når den er juridisk bekreftet."
       },
       "cancel": {
         "title": "Oppsigelse",
@@ -170,8 +170,8 @@
   "dpaPage": {
     "title": "Databehandling",
     "updated": "Sist oppdatert: november 2026",
-    "draftNotice": "Utkast til behandlingsvilkår i påvente av juridisk eiergjennomgang. Dette er ikke en signert databehandleravtale. Enterprise-kunder kan be om signert avtale via contact@aipify.ai.",
-    "metaDescription": "Hvordan Aipify Group AS behandler leietakerdata som databehandler.",
+    "draftNotice": "Dette er et arbeidsutkast. Det er ikke en signert databehandleravtale. Virksomheter kan be om avtale via contact@aipify.ai.",
+    "metaDescription": "Hvordan Aipify Group AS behandler kundedata som databehandler.",
     "sections": {
       "scope": {
         "title": "Omfang",
@@ -179,11 +179,11 @@
       },
       "instructions": {
         "title": "Instrukser",
-        "body": "Vi behandler driftsdata i leietakerområdet bare for å levere lisensiert tjeneste, følge dokumenterte instrukser og oppfylle lovkrav. Vi bruker ikke kundekommunikasjon som reklamedata."
+        "body": "Vi behandler driftsdata i kundens arbeidsområde bare for å levere lisensiert tjeneste, følge dokumenterte instrukser og oppfylle lovkrav. Vi bruker ikke kundekommunikasjon som reklamedata."
       },
       "security": {
         "title": "Sikkerhetstiltak",
-        "body": "Tiltak omfatter leietakerisolasjon, rollebasert tilgang, autentisering, revisjon av sensitive handlinger og kryptering i transitt på offentlige HTTPS-endepunkter."
+        "body": "Tiltak omfatter kundeadskillelse, rollebasert tilgang, autentisering, revisjon av sensitive handlinger og kryptering i transitt på offentlige HTTPS-endepunkter."
       },
       "subprocessors": {
         "title": "Underleverandører",

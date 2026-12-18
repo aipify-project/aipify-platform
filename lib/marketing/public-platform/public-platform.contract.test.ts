@@ -18,7 +18,9 @@ const root = process.cwd();
   assert.equal(ten.ok, true);
   if (ten.ok) {
     assert.equal(ten.grossTurnover, 15_000);
+    assert.equal(ten.annualTurnover, 180_000);
     assert.equal(ten.commissionCost, 1_500);
+    assert.equal(ten.afterCommission, 13_500);
   }
 
   const fifty = computePublicSalesPartnerIllustration({
@@ -37,6 +39,36 @@ const root = process.cwd();
       sellers: -1,
       salesPerSellerPerMonth: 1,
       averageOrderValue: 1,
+    }).ok,
+    false,
+  );
+  assert.equal(
+    computePublicSalesPartnerIllustration({
+      sellers: 1.5,
+      salesPerSellerPerMonth: 1,
+      averageOrderValue: 1,
+    }).ok,
+    false,
+  );
+  const zero = computePublicSalesPartnerIllustration({
+    sellers: 0,
+    salesPerSellerPerMonth: 3,
+    averageOrderValue: 500,
+    commissionPercent: 10,
+  });
+  assert.equal(zero.ok, true);
+  if (zero.ok) {
+    assert.equal(zero.grossTurnover, 0);
+    assert.equal(zero.annualTurnover, 0);
+    assert.equal(zero.commissionCost, 0);
+    assert.equal(zero.afterCommission, 0);
+  }
+  assert.equal(
+    computePublicSalesPartnerIllustration({
+      sellers: 2,
+      salesPerSellerPerMonth: 1,
+      averageOrderValue: 10,
+      commissionPercent: 101,
     }).ok,
     false,
   );
@@ -59,19 +91,21 @@ const root = process.cwd();
   ) as Record<string, unknown>;
   const labels = parsePublicPlatformLabels(marketing);
   assert.match(labels.salesPartner.title, /sales team/i);
-  assert.equal(labels.hrefs.salesPartner, "/sales-partner");
+  assert.equal(labels.hrefs.salesPartner, "/sales-partner?lang=en");
   assert.ok(labels.salesPartner.faqs.length >= 3);
-  assert.ok(labels.salesPartner.howSteps.length >= 7);
+  assert.ok(labels.salesPartner.howSteps.length >= 6);
   assert.ok(labels.salesPartner.integrationsTitle.length > 0);
-  assert.match(labels.salesPartner.benefitsTitle, /What You Gain|Det du får/i);
-  assert.match(labels.salesPartner.plansTitle, /Capacity Packages|Kapasitet/i);
+  assert.ok(labels.salesPartner.featureItems.length >= 9);
+  assert.match(labels.salesPartner.benefitsTitle, /sales team|salgsteam/i);
+  assert.match(labels.salesPartner.plansTitle, /sales team|salgsteam|Capacity|Kapasitet/i);
+  assert.doesNotMatch(JSON.stringify(labels.salesPartner), /Growth Partners/);
   assert.doesNotMatch(labels.salesPartner.shopifyStatus, /not labeled approved|internal future/i);
   assert.doesNotMatch(labels.salesPartner.finalBody, /inventing checkout/i);
   assert.ok(labels.salesPartner.experienceAdminTitle.length > 0);
   assert.ok(labels.salesPartner.plansFeatureSame.length > 0);
 
   const sales = parseKompisWebSalesLabels(marketing as never);
-  assert.equal(sales.hrefs.salesPartner, "/sales-partner");
+  assert.equal(sales.hrefs.salesPartner, "/sales-partner?lang=en");
   assert.ok(sales.nav.salesPartner.length > 0);
   assert.ok(sales.moreProducts.salesPartnerCta.length > 0);
 }

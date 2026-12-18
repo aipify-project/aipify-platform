@@ -160,6 +160,7 @@ export type GrowthPartnersPageRedesignLabels = {
       monthlyTotal: string;
       annualTotal: string;
       computeHint: string;
+      invalid?: string;
       disclaimer: string;
     };
   };

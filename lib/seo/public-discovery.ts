@@ -13,6 +13,7 @@ export const PUBLIC_SEO_SITEMAP_PATHS = [
   "/terms",
   "/cookies",
   "/dpa",
+  "/subscription-refund",
   "/growth-partners",
   "/certified-sales-partner",
   "/contact/support",

@@ -142,6 +142,7 @@ export const PUBLIC_SITEMAP_PATHS_V10 = [
   "/terms",
   "/cookies",
   "/dpa",
+  "/subscription-refund",
   "/growth-partners",
   "/certified-sales-partner",
   "/contact/support",

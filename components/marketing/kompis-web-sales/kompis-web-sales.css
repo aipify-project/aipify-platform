@@ -1614,7 +1614,7 @@ a.kompis-web-sales-cta-quiet:hover {
   }
 
   .kompis-web-sales-nav-actions .kompis-web-sales-secondary {
-    display: none;
+    display: inline-flex;
   }
 
   .kompis-web-sales-lang-trigger .kompis-web-sales-lang-label {
