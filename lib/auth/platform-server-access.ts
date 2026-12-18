@@ -75,20 +75,18 @@ export async function evaluatePlatformPrivilegedAccess(
   }
 
   if (!status) {
-    return { allowed: false, reason: "unauthenticated" };
+    // Authenticated platform actor with a missing 2FA status payload is not
+    // "logged out". Treating it as unauthenticated sends /platform →
+    // /login?next=/platform while updateSession bounces session holders back
+    // to /platform (Safari: "Load cannot follow more than 20 redirections").
+    throw new PlatformAuthGuardUnavailableError("two_factor_status_unavailable");
   }
 
-  if (status.needs_enrollment) {
-    return { allowed: false, reason: "needs_enrollment" };
-  }
-
-  // Owner policy V2: Platform/SUPER login uses email OTP. Do not require
-  // session_verified (AAL2) here — that would force Authenticator or fake it.
-  // Core `needs_verification` already encodes actor policy (false for platform).
-  if (status.needs_verification) {
-    return { allowed: false, reason: "needs_verification" };
-  }
-
+  // Owner policy V2: Platform/SUPER login uses email OTP. Authenticator is optional.
+  // Do not gate ordinary portal entry on needs_enrollment / needs_verification —
+  // stale Core flags redirect to MFA with next=/platform while updateSession
+  // bounces authenticated /login back to /platform (Safari redirect loop).
+  // Critical ops still step up via evaluatePlatformStepUpAccess.
   return { allowed: true, status };
 }
 
@@ -251,8 +249,18 @@ export async function requirePlatformServerAccess(
   nextPath: string = PLATFORM_ADMIN_ROUTE,
 ): Promise<TwoFactorStatus> {
   const supabase = await createClient();
-  const evaluation = await evaluatePlatformPrivilegedAccess(supabase);
   const safeNext = sanitizeNextPath(nextPath) ?? PLATFORM_ADMIN_ROUTE;
+
+  let evaluation: PlatformAccessEvaluation;
+  try {
+    evaluation = await evaluatePlatformPrivilegedAccess(supabase);
+  } catch (error) {
+    if (error instanceof PlatformAuthGuardUnavailableError) {
+      // Fail closed without bouncing to /login (session may already exist).
+      redirect("/app/command-center");
+    }
+    throw error;
+  }
 
   if (evaluation.allowed) {
     return evaluation.status;
@@ -266,6 +274,7 @@ export async function requirePlatformServerAccess(
     case "needs_enrollment":
       redirect(buildMfaEnrollPath(safeNext, "platform"));
     case "needs_verification":
+      // Retained for API/step-up callers; portal evaluation no longer emits this.
       redirect(buildMfaVerifyPath(safeNext, "platform"));
   }
 }
