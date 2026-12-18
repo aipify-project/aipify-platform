@@ -365,13 +365,17 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
               <div
-                className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)] text-xs font-medium text-[color:var(--aipify-text-muted)]"
+                className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)] text-xs font-medium text-[color:var(--aipify-text-muted)]"
                 role="img"
                 aria-label={labels.productCommissionImagePlaceholder}
               >
-                {draft.productName.trim()
-                  ? draft.productName.trim().slice(0, 2).toUpperCase()
-                  : labels.productCommissionImagePlaceholder}
+                {draft.imageUrl && /^https:\/\//i.test(draft.imageUrl) ? (
+                  <img src={draft.imageUrl} alt="" className="h-full w-full object-cover" />
+                ) : draft.productName.trim() ? (
+                  draft.productName.trim().slice(0, 2).toUpperCase()
+                ) : (
+                  labels.productCommissionImagePlaceholder
+                )}
               </div>
               <div className="min-w-0 flex-1 space-y-3">
                 <label className="block space-y-1 text-sm">
@@ -381,6 +385,37 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                     onChange={(e) => setDraft((p) => ({ ...p, productName: e.target.value }))}
                     className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
                   />
+                </label>
+                <label className="block space-y-1 text-sm">
+                  <span>{labels.productCommissionShortDescription}</span>
+                  <textarea
+                    value={draft.shortDescription ?? ""}
+                    onChange={(e) =>
+                      setDraft((p) => ({
+                        ...p,
+                        shortDescription: e.target.value.trim() ? e.target.value : null,
+                      }))
+                    }
+                    rows={2}
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                </label>
+                <label className="block space-y-1 text-sm">
+                  <span>{labels.productCommissionImageUrl}</span>
+                  <input
+                    value={draft.imageUrl ?? ""}
+                    onChange={(e) =>
+                      setDraft((p) => ({
+                        ...p,
+                        imageUrl: e.target.value.trim() ? e.target.value.trim() : null,
+                      }))
+                    }
+                    placeholder="https://"
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                  <span className="block text-xs text-[color:var(--aipify-text-muted)]">
+                    {labels.productCommissionImageHint}
+                  </span>
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="space-y-1 text-sm">
@@ -404,7 +439,12 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                     <span>{labels.commissionRuleCurrency}</span>
                     <input
                       value={draft.currency}
-                      onChange={(e) => setDraft((p) => ({ ...p, currency: e.target.value }))}
+                      onChange={(e) =>
+                        setDraft((p) => ({
+                          ...p,
+                          currency: e.target.value.toUpperCase().slice(0, 3),
+                        }))
+                      }
                       className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
                       maxLength={3}
                     />

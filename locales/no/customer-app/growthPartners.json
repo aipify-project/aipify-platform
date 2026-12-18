@@ -1409,7 +1409,10 @@
       "variantsValuePlaceholder": "Verdi (for eksempel M)",
       "variantsAddValue": "Legg til verdi",
       "variantsGenerate": "Generer kombinasjoner",
-      "variantsNoValues": "Ingen verdier ennå"
+      "variantsNoValues": "Ingen verdier ennå",
+      "imageUrl": "Produktbilde-URL (https)",
+      "imageHint": "Bruk et kvadratisk bilde rundt 1200×1200 når det er mulig. Last opp via Materialer når privat lagring er autorisert, og lim inn den publiserte bildelenken her.",
+      "shortDescription": "Kort beskrivelse"
     },
     "sellerProducts": {
       "title": "Produkter du kan selge",

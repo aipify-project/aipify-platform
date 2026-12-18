@@ -1428,7 +1428,10 @@
       "variantsValuePlaceholder": "Value (for example M)",
       "variantsAddValue": "Add value",
       "variantsGenerate": "Generate combinations",
-      "variantsNoValues": "No values yet"
+      "variantsNoValues": "No values yet",
+      "imageUrl": "Product image URL (https)",
+      "imageHint": "Use a square image around 1200×1200 when possible. Upload via Materials when private storage is authorized, then paste the published image link here.",
+      "shortDescription": "Short description"
     },
     "sellerProducts": {
       "title": "Products you can sell",

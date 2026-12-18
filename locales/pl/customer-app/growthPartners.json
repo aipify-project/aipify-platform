@@ -905,7 +905,10 @@
       "variantsValuePlaceholder": "Wartość (na przykład M)",
       "variantsAddValue": "Dodaj wartość",
       "variantsGenerate": "Generuj kombinacje",
-      "variantsNoValues": "Brak wartości"
+      "variantsNoValues": "Brak wartości",
+      "imageUrl": "URL obrazu produktu (https)",
+      "imageHint": "Użyj kwadratowego obrazu ok. 1200×1200, jeśli to możliwe. Prześlij w Materiałach po autoryzacji prywatnego magazynu, a następnie wklej opublikowany link tutaj.",
+      "shortDescription": "Krótki opis"
     },
     "sellerProducts": {
       "title": "Produkty, które możesz sprzedawać",

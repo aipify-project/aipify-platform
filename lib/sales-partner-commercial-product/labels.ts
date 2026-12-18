@@ -336,6 +336,9 @@ export type SalesPartnerCommercialLabels = {
   productCommissionVariantsAddValue: string;
   productCommissionVariantsGenerate: string;
   productCommissionVariantsNoValues: string;
+  productCommissionImageUrl: string;
+  productCommissionImageHint: string;
+  productCommissionShortDescription: string;
   sellerProductsTitle: string;
   sellerProductsSubtitle: string;
   sellerProductsGeneralLink: string;
@@ -1469,6 +1472,9 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productCommissionVariantsAddValue: t(`${NS}.productCommission.variantsAddValue`),
     productCommissionVariantsGenerate: t(`${NS}.productCommission.variantsGenerate`),
     productCommissionVariantsNoValues: t(`${NS}.productCommission.variantsNoValues`),
+    productCommissionImageUrl: t(`${NS}.productCommission.imageUrl`),
+    productCommissionImageHint: t(`${NS}.productCommission.imageHint`),
+    productCommissionShortDescription: t(`${NS}.productCommission.shortDescription`),
     sellerProductsTitle: t(`${NS}.sellerProducts.title`),
     sellerProductsSubtitle: t(`${NS}.sellerProducts.subtitle`),
     sellerProductsGeneralLink: t(`${NS}.sellerProducts.generalLink`),
