@@ -2,7 +2,8 @@ AIPIFY_AGENT_3_PUBLIC_WEBSITE_COMPLETE_COMMERCIAL_CONTENT_V1_RESULT
 Date: 18.12.2026
 Agent: 3
 Branch: agent3/public-website-commercial-content-v1
-Tip SHA (rebased on origin/main): d55e29052fe306721623d76ceae1316b32cf1775
+Tip SHA (rebased on origin/main): ff7edbe565eabb4468ce761d43ee3689ae6dddd5
+Commercial content commit: d55e29052fe306721623d76ceae1316b32cf1775
 PR: https://github.com/aipify-project/aipify-platform/pull/1152
 Worktree HEAD (pre-rebase base): 6ed0cc5f95d1412f671cc8f129a885130df6c28e
 origin/main at RESULT write: 0bb66d5d29ea95ad8b77dcf6b8319f974ce75b86
