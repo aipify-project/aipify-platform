@@ -63,12 +63,14 @@ Reply with the exact line:
 
 YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
 
-GIT_COMMIT_SHA: PENDING_PUSH
+GIT_COMMIT_SHA: 6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1
 SQL SHA256 values above are authoritative and unchanged.
 
 GITHUB_PACK:
-  (filled after commit/push)
+  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_STAGING_WAITLIST_YES_PACK.text
 GITHUB_SQL:
-  (filled after commit/push)
+  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
 GITHUB_ROLLBACK:
-  (filled after commit/push)
+  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_RESULT.text
