@@ -5,7 +5,7 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Tip: f0ff69fb44467d4206b3eec5993b192d35d13e66
+- Tip: (retip after push)
 - Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
 - Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
   sha 233f421b4 · Ready
@@ -65,6 +65,8 @@ PASS Personal sales link on authorized company (referral_token + merchant_referr
 PASS Product publication + variants on Staging fixture tenant
      published_count=2 · variants_count=2 · sales_links_active=3
 PASS Seller visibility inputs present (published products + active personal links)
+PASS Seller visibility join via authz RPC
+     authorized_company_count=2 · published_for_authz_tenants=2 · links_for_seller=3
 
 PARTIAL / DEPENDENCY
 - New-user accept (signup path): accept RPC proven; full signup UI session not re-run in this pass.
