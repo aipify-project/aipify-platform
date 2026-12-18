@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
+  proxySellerApplyDraftToMarketing,
+  shouldProxySellerApplyDraftToMarketing,
+} from "@/lib/growth-partner-signup/application-draft-proxy";
+import {
   createSellerApplyDraftRef,
   deleteSellerApplyDraft,
   loadSellerApplyDraft,
@@ -27,7 +31,30 @@ function hostOf(request: Request): string | null {
   return request.headers.get("x-forwarded-host") ?? request.headers.get("host");
 }
 
+async function proxyIfNeeded(request: Request): Promise<NextResponse | null> {
+  if (!shouldProxySellerApplyDraftToMarketing(hostOf(request))) return null;
+  try {
+    const proxied = await proxySellerApplyDraftToMarketing(request);
+    const response = new NextResponse(proxied.body, {
+      status: proxied.status,
+      headers: {
+        "content-type": proxied.contentType,
+        "cache-control": "no-store",
+      },
+    });
+    for (const cookie of proxied.setCookie) {
+      response.headers.append("set-cookie", cookie);
+    }
+    return response;
+  } catch {
+    return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
+  }
+}
+
 export async function POST(request: Request) {
+  const proxied = await proxyIfNeeded(request);
+  if (proxied) return proxied;
+
   const limited = await consumeSharedRateLimit({
     key: `gp-apply-draft:${clientIp(request)}`,
     limit: 20,
@@ -76,7 +103,10 @@ export async function POST(request: Request) {
   return response;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const proxied = await proxyIfNeeded(request);
+  if (proxied) return proxied;
+
   const cookieStore = await cookies();
   const parsed = parseSellerApplyDraftRef(cookieStore.get(GP_SELLER_APPLY_DRAFT_REF_COOKIE)?.value);
   if (!parsed) {
@@ -98,6 +128,9 @@ export async function GET() {
 }
 
 export async function DELETE(request: Request) {
+  const proxied = await proxyIfNeeded(request);
+  if (proxied) return proxied;
+
   const cookieStore = await cookies();
   const parsed = parseSellerApplyDraftRef(cookieStore.get(GP_SELLER_APPLY_DRAFT_REF_COOKIE)?.value);
   if (parsed) {
