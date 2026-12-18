@@ -1,5 +1,7 @@
 AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V17_YES_PACK
 STATUS: WAITING_OWNER — this assignment is NOT approval to apply.
+CODE LIVE: PR #671 MERGE_SHA 7ad5c01750b5ecb96fd0beee609d1ed35f16aec6
+  Production READY: dpl_9Fc3J6KSMwFN9MhSbKbwoRVP7VLd + dpl_3iMyHQ5GprpK7gkzoUowU5oc5Zhd
 
 Already LIVE / do not reapply
 ──────────────────────────────────────────────────────────────────
@@ -13,6 +15,8 @@ FILE: docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql
 SHA256: 3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2
 ENV: Production qbcqoixhrvhnuwphefvw
 SKIP IF: admin_reply_text column already exists
+EFFECT: adds admin_reply_text / admin_replied_at / admin_replied_by on voc_feedback_submissions
+ROLLBACK: drop columns only after confirming no dependent RPC/UI (prefer leave)
 OWNER YES LINE:
   YES_V18_F2_VOC_ADMIN_REPLY_TEXT sha256=3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2 env=prod
 
@@ -23,6 +27,7 @@ ENV: Production qbcqoixhrvhnuwphefvw
 PREREQ: F1 LIVE; prefer A first (B is column-idempotent)
 EFFECT: _voc273_build_feedback_row returns admin_reply_*; action reply_customer; email OFF
 POST: Platform Save reply persists; APP history shows reply; outbox still suppressed
+VERIFY: select admin_reply_text from voc_feedback_submissions where id=<e2e_id>;
 ROLLBACK: restore prior record_voc_feedback_action / _voc273_build_feedback_row
 OWNER YES LINE:
   YES_AGENT3_V17_VOC_REPLY_CUSTOMER_RPC sha256=b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765 env=prod
@@ -30,11 +35,13 @@ OWNER YES LINE:
 SUPERSEDED — do not apply
 ──────────────────────────────────────────────────────────────────
 docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql
-SHA256 8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a
+Current marked-superseded file SHA256: 1f15ec90198534a17a4e3bf83db34e46c83a5c1b2d28e258c6b4131508ab9d79
+Original pre-header content SHA256: 8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a
 
 Optional E2E / transport (separate)
 ──────────────────────────────────────────────────────────────────
 C) YES_AGENT3_V17_VOC_E2E_ONE_FEEDBACK env=production actors=<authorized APP+Platform> one_feedback=true
 D) YES TCM one authorized thread (existing paid program/membership; no new purchase)
+   NOTE: sales_partner_commercial tenant_modules row still 0 — Agent 1 owns module reconciliation before TCM E2E claims OPERATIONAL
 E) Email transport OFF until exact recipient+env YES
 F) Attachments / service_role revoke — prior packs only after dependency review
