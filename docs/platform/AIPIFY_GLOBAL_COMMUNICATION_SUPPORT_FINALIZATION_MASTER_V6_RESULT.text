@@ -9,9 +9,12 @@ V5 LIVE retained: #598 1d0aea5e · deploys dpl_FEEiFNTDLEHyoAZnWEyFctnZTXs4 / dp
 Notify V3 LIVE. Seller folders B–F LIVE. Staging login not repeated.
 
 DELIVERY
-PR #602 https://github.com/aipify-project/aipify-platform/pull/602
-Code SHA: 65306b0d0bd883e42e6508e8d4177174c87944ab (not merged at RESULT time)
-Production deploys: pending after merge — do not reuse V5 IDs as V6 proof
+PR #602 MERGED 10d87ddf56d32f33649f9c044ad30c69b5f23d91
+https://github.com/aipify-project/aipify-platform/pull/602
+Production LIVE deploys (both READY):
+  aipify-platform …… dpl_4x7J1c6hD6w2FsmLfUM652bCSSgZ
+  aipify-platform-iz5z … dpl_FvwPm8v3qNwmVHLXZ7g9PuQQJanE
+Preview (not Production proof): dpl_EBAkHPbPxH4cy7hWBGQicHzfKZ79 / dpl_Gj3YqjJXCasLLmgbjLaesVyLC9QS
 SQL: none applied (YES pack SKIP)
 Mass-send: OFF
 Email send: OFF
