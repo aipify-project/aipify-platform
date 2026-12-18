@@ -36,9 +36,12 @@ PRODUCTION_CORE_E2E = true (RPC/catalog/isolation/exam session)
 PR https://github.com/aipify-project/aipify-platform/pull/1107 MERGED
 merge commit: 53fcdd9fca297a619ebef17c2e06393dbbbb2e41 (on main)
 Preview checks were green before merge (both Vercel projects).
-Production Vercel deploy of merge: IN PROGRESS / verify separately when ready.
+Production Vercel BOTH projects READY on merge SHA 53fcdd9fca:
+  aipify-platform → Ready (alias https://app.aipify.ai) dpl_EYff3yE4HBhrE59cxD2it4JE4eEW
+  aipify-platform-iz5z → Ready (GitHub deployment status success)
 
-APP Core exam lock wire is on main (exam-session-core + lock server).
+APP Core exam lock wire is LIVE on Production (exam-session-core + lock server).
+Follow-up PR (Studio sync YES pack + soft-wire): https://github.com/aipify-project/aipify-platform/pull/1108
 
 ================================================================================
 3. STUDIO → SELLER CATALOG (additional protected SQL — NOT APPLIED)
