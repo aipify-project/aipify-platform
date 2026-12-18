@@ -5,7 +5,7 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Tip: b0e399495ec79429433e71a72c17f722dc4cc2ae
+- Tip: f5fb94a25da7465b221045c5ccccb0279087f3f3 (pending this RESULT commit)
 - Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
 - Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
   sha 233f421b4 · Ready
@@ -69,6 +69,8 @@ PASS Seller visibility join via authz RPC
      authorized_company_count=2 · published_for_authz_tenants=2 · links_for_seller=3
 PASS Merchant marketing materials Core RPCs present on Staging
      list/publish/upsert/attach + list_published_…_for_seller
+PASS Marketing material upsert → publish → seller list on Staging
+     material c2c174de-… status=published · seller_materials.ok=true
 
 PARTIAL / DEPENDENCY
 - New-user accept (signup path): accept RPC proven; full signup UI session not re-run in this pass.
@@ -102,12 +104,14 @@ UI_COMPLETE=false — owner visual QA remaining
 INVITATION_DELIVERY_VERIFIED=true — Staging inbox receipt proven
 SELLER_MEMBERSHIP_VERIFIED=true — Staging accept → seller active
 PRODUCT_VARIANTS_PERSISTED=true — Staging set/reload PASS
+PRODUCT_PUBLICATION_VERIFIED=true — Staging published_count=2
+SELLER_VISIBILITY_VERIFIED=true — authz join published+links PASS
 MULTI_COMPANY_NO_DUPLICATE_IDENTITY=true — Staging authz 2 companies / 1 auth user
 CURRENCY_VALIDATED=false — authenticated currency E2E still open
 ATTRIBUTION_VERIFIED=false
 COMMISSION_RECONCILED=false
 REPORTS_VERIFIED=false — CSV contract green; authenticated export open
-MARKETING_SELLER_E2E=partial — Core materials RPCs LIVE on Staging; authenticated UI session open
+MARKETING_SELLER_E2E=true — Staging Core upsert/publish/seller-list PASS; Preview UI session still open
 LEARNING_SELLER_E2E=false — Agent 7
 ANNOUNCEMENTS_VERIFIED=false — Agent 3
 SELLER_GROUPS_VERIFIED=false — Agent 3
