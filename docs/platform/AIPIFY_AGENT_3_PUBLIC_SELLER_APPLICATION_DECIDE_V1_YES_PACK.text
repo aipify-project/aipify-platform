@@ -7,7 +7,7 @@ public seller application partner_status. APP sends approval/rejection/welcome
 emails after Core success. No Stripe/auth/billing.
 
 2. CANDIDATES (SHA256)
-GitHub commit: (filled after push — see PR)
+GitHub commit: e75818b43e6e8c9455034ad1b9cc10459c931738
 Branch: agent3/public-seller-decide-sql-yes
 
 File: supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.sql
@@ -42,3 +42,12 @@ Production: qbcqoixhrvhnuwphefvw — only after Staging verify
 YES_PUBLIC_SELLER_APPLICATION_DECIDE_STAGING
 YES_PUBLIC_SELLER_APPLICATION_DECIDE_PRODUCTION
 (After Staging proof, use Production token separately.)
+
+
+7. DIRECT LINKS (commit e75818b43e6e8c9455034ad1b9cc10459c931738)
+https://github.com/aipify-project/aipify-platform/blob/e75818b43e6e8c9455034ad1b9cc10459c931738/supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/e75818b43e6e8c9455034ad1b9cc10459c931738/supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/e75818b43e6e8c9455034ad1b9cc10459c931738/supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/e75818b43e6e8c9455034ad1b9cc10459c931738/docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/e75818b43e6e8c9455034ad1b9cc10459c931738/docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/e75818b43e6e8c9455034ad1b9cc10459c931738/app/api/platform/sellers/public-applications/decide/route.ts
