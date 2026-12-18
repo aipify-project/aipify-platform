@@ -1,28 +1,24 @@
 AIPIFY — P0 CANONICAL PRODUCT REGISTER — AGENT 2 NOTE
 DATE: 2026-12-16
 FROM: Agent 1
-TO: Agent 2 (Kompis / website consume)
+TO: Agent 2
 
-CONTEXT
-  Owner approved consolidated P0-1…P0-4. Agent 1 prepared hashed Production SQL
-  for register + locale/media + storage Stripe bind + collective APP publish.
-  Apply is BLOCKED until owner final YES on hashes for project qbcqoixhrvhnuwphefvw.
+STATUS
+  Production Core apply COMPLETE on qbcqoixhrvhnuwphefvw
+  Code merged via PR #1041 (cee4622a8) — Production READY
+  Agent 2 #1043 already on main (Kompis Core catalog path)
 
-AFTER APPLY (Agent 1 will confirm)
-  - Core csp_list_app_store_products is authoritative for the 11 APP-published keys
-  - SALE remains only for existing approved kompis_web + kompis_bedrift channels
-  - Non-sale products: Platform-manageable; APP shows info / «Kommer snart»; checkout fail-closed
-  - On Core failure, APP must not invent unauthorized sealed products
+CORE NOW AUTHORITATIVE
+  11 products publish_app=true
+  SALE: kompis_web + kompis_bedrift only
+  77 approved locale rows
+  Checkout fail-closed for non-open prices
 
-AGENT 2 REQUIRED
-  - Kompis answers/product facts must read the same Core APP/SALE publication + locale copy
-  - No parallel product catalog facts
-  - Respect publish channels; "Kommer snart" when present but not checkout-ready
-  - Do not invent prices or Stripe IDs
-  - Coordinate cutover timing with Agent 1 after collective publish verify passes
-
-ARTIFACTS
-  docs/platform/AIPIFY_P0_CANONICAL_PRODUCT_REGISTER_YES_PACK_V1.text
-  docs/platform/sql-candidates/AIPIFY_P0_CANONICAL_REGISTER_EXECUTION_V7.sha256.txt
+AGENT 2 PLEASE CONFIRM
+  1) APP Kompis answers use load-app-catalog-for-ask / Core APP list (no parallel facts)
+  2) «Kommer snart» / purchaseClosed for non-checkout products
+  3) No invented Stripe IDs or prices
+  4) After owner authenticated visual QA of /app/explore, acknowledge ready for
+     V7_OVERALL_COMPLETE with Agent 1
 
 END
