@@ -1,0 +1,198 @@
+AIPIFY — AGENT 7 — ACADEMY COMPANY JOURNEY REMAINING ACCEPTANCE RESULT
+18 December 2026 | Continuation after Agent 1 authorized-companies RPC
+
+OVERALL_COMPLETE=false
+AIPIFY_CUSTOMER_JOURNEY_COMPLETE=true
+MERCHANT_COMPANY_JOURNEY_COMPLETE=false
+
+This pass did not repeat the already-verified Production Aipify seller journey
+(Learning → Practice → Exam → Certification → A4 PDF → QR → signature → sales
+tools) except for preserve/restriction rechecks.
+
+No competing authorized-companies RPC was created.
+The pre-existing Production CSP partner remained suspended.
+The Production test seller remained suspended.
+No suspended account was activated.
+
+================================================================================
+1. AGENT 1 MEMBERSHIP CONTRACT RE-PROBE
+================================================================================
+Agent 1 Production RESULT (PR #1159, still OPEN docs):
+  Production list_seller_authorized_companies LIVE
+  Production active tenant_commercial seller memberships = 0
+  Invite writer ABSENT until a separate Production YES
+
+Production Core re-probe this pass (qbcqoixhrvhnuwphefvw):
+  rpc_present=true
+  memberships=1 · active_memberships=1
+  seller_role_memberships=0 · active_seller_memberships=0
+  roles=["program_owner"]
+  seller_user_id_equals_auth=0
+  seller_user_id_equals_org=1
+  invitations_table=false · invite_accept_rpc=false
+  decide_sales_partner_seller_application exists; V1 decide does not write
+    seller memberships
+  merchant_product_count=0
+
+JWT list_seller_authorized_companies:
+  test seller → ok=true companies=[]
+  company owner → ok=true companies=[]
+  original suspended partner → ok=true companies=[]
+
+Staging Core (auedugihkduoaikfusqe):
+  rpc_present=true
+  fixture seller memberships=1
+  fixture seller JWT returns 1 authorized merchant company
+  SHOW partner from the prior company-course smoke remains suspended
+  published_company_courses=0 after cleanup
+
+Agent 1 has not resolved the Production membership contract.
+Academy company SHOW on Production remains fail-closed.
+
+================================================================================
+2. AUTHORIZED COMPANY COURSE VISIBILITY
+================================================================================
+Production:
+  company_published_courses=0
+  suspended test seller catalog → partner_not_eligible
+  suspended original partner catalog → partner_not_eligible
+  authorized SHOW cannot run: no Production auth user receives companies
+
+Staging (prior smoke this assignment, cleaned):
+  authorized fixture seller saw the published company course
+  unauthorized eligible seller hid the same course
+  issuer_kind=company · issuer name was not the platform legal name
+  issuer organization number and country were absent on the catalog payload
+  cleanup: partner suspended · catalog leftover=0 · studio leftover=0
+
+Production authorized company-course SHOW: NOT RUN / BLOCKED
+
+================================================================================
+3. COMPANY-BRANDED A4 CERTIFICATE, QR, SIGNATURE, PRODUCT GATES
+================================================================================
+NOT RUN on a live company certification. Blocked by:
+  G-membership: Production seller memberships still unresolved
+  G-issuer: live catalog company issuer returns organization_number=null
+    and country=null
+  G-identity: Production merchant customer organization number is absent;
+    country=NO; org name present and not the platform legal name
+    Staging fixture merchant organization number is absent; country=null
+  G-questions: Studio sync copies exam_question_count but does not copy
+    questions into csp_academy_questions, so a company exam cannot score
+  G-product: company catalog product_id maps only when the Studio product
+    key exists in csp_sales_products; leftover company probes previously
+    fell through to a platform product key
+  G-verify: public verify still requires a platform Academy product key
+    and resolves the platform issuer
+  G-pdf: unknown product keys collapse to the platform product label path
+  G-signature: multi-badge builder includes platform product keys only
+    and does not pass company issuerKind for merchant products
+
+APP fail-closed contracts remain in place:
+  company PDF refuses missing legal name / org number / country
+  company PDF refuses Aipify Group AS as a company issuer
+  public verify fails closed when issuer cannot be resolved
+
+Do not invent merchant organization numbers.
+Do not copy another tenant's organization number.
+
+Company-branded A4 / QR / seller signature / product-specific gates: FAIL / BLOCKED
+
+================================================================================
+4. AUTHENTICATED SELLER WORKSPACE VISUAL QA
+================================================================================
+Production session available this pass: merchant program owner, not a CSP seller.
+
+Merchant owner surfaces inspected on https://app.aipify.ai:
+  /app/sales-partner — verified zeros after load (0, 0 / 10, 10);
+    unverified recruitment visits stay Unavailable; Product of Aipify footer
+  /app/sales-partner/sellers — empty state, Invite seller CTA, counts 0,
+    green active tab
+  /app/sales-partner/marketing?tab=learning — owner Academy redirect target;
+    honest empty learning copy
+  /app/sales-partner/settings — recruitment draft, publish blocked until
+    seller terms exist
+  /app/sales-partner/sales — verified 0 counts; unverified money stays
+    Unverified
+  /app/academy/studio — Company Academy Studio loads for the owner after
+    reload; create-course form present; courses list empty; first paint
+    briefly showed the no-access empty state; Kompis dock overlapped the
+    title field
+  /partners/academy, /partners/academy/training,
+    /partners/academy/certifications — Seller panel access required
+
+CSP seller Academy workspace visual QA: VISUAL_QA_BLOCKED
+  Current session is the merchant owner.
+  Both Production CSP partners remain suspended.
+  Partner login remains OTP-gated; no seller browser credentials in this
+    worktree.
+  /app/sales-partner/academy redirects tenant commercial owners to marketing
+    learning and is not the seller training workspace.
+
+Studio visual notes (owner session, not seller Academy):
+  overview Active courses=1 while Courses list is empty
+  audit log includes earlier smoke titles
+  analytics difficult-question samples are platform Studio content
+
+================================================================================
+5. PRESERVED PLATFORM FUNCTIONALITY AND SUSPENDED RESTRICTIONS
+================================================================================
+Production preserve this pass:
+  original partner status=suspended
+  test seller status=suspended
+  certs=1
+  platform_published_courses=3
+  company_published_courses=0
+  original suspended catalog=partner_not_eligible
+  test seller catalog=partner_not_eligible
+  both JWT companies=[]
+
+Aipify platform journey from the previous authenticated Production pass
+remains the last live PASS evidence. This pass did not unsuspend either
+partner and did not re-issue the platform certificate.
+
+================================================================================
+6. REMAINING BLOCKERS
+================================================================================
+B1. Agent 1 must resolve Production seller membership so
+    list_seller_authorized_companies returns companies for a seller auth uid.
+    Required: active tenant_commercial membership with role=seller and
+    seller_user_id = auth.uid(). Production invite writer remains ABSENT.
+
+B2. After B1, complete Production authorized company-course SHOW for an
+    eligible non-suspended seller.
+
+B3. Company certificate E2E still needs:
+    live merchant organization number and country on the authorized source;
+    catalog issuer payload to return those fields (protected Academy SQL,
+    separate YES);
+    company exam questions in csp_academy_questions;
+    company product-key mapping that does not fall back to a platform track;
+    public verify / PDF / signature support for company product keys
+    without Aipify branding.
+
+B4. Authenticated CSP seller browser session for seller Academy visual QA.
+    Do not activate either suspended Production partner without authorization.
+
+================================================================================
+7. ACCEPTANCE MAP
+================================================================================
+  [x] Re-probed Agent 1 Production membership contract
+  [x] Staging authorized company membership JWT PASS
+  [x] Staging authorized company-course SHOW PASS (prior smoke, cleaned)
+  [x] Production unauthorized/suspended company-course hide preserved
+  [ ] Production authorized company-course SHOW
+  [ ] Company-branded A4 certificate
+  [ ] Company QR verification
+  [ ] Company seller signature
+  [ ] Company product-specific certification gates
+  [~] Authenticated visual QA: merchant owner surfaces inspected;
+      CSP seller Academy workspace VISUAL_QA_BLOCKED
+  [x] Platform journey preserved; suspended seller restrictions preserved
+  [ ] OVERALL_COMPLETE
+
+OVERALL_COMPLETE stays false until both the Aipify platform Academy journey
+and the merchant company Academy journey pass, including company-branded
+certificate, QR, signature, product gates, and authenticated seller visual QA.
+
+END OF RESULT.
