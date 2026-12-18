@@ -58,6 +58,7 @@ export async function POST(request: Request) {
       offerId,
       customerId: tenant.customerId,
       organizationId: tenant.organizationId,
+      authUserId: tenant.userId,
       customerEmail: tenant.email,
       successUrl: `${origin}/app/settings/billing?checkout=success`,
       cancelUrl: `${origin}/app/explore?checkout=cancelled`,

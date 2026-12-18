@@ -1,0 +1,173 @@
+AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK
+Owner: Agent 1 | 2026-12-18
+Status: STAGING VERIFIED — Production apply requires exact owner YES tokens.
+Environment: Production Core — qbcqoixhrvhnuwphefvw
+This pack does NOT authorize apply.
+Do not rewrite organization IDs into Auth IDs.
+Do not remap the live Production program_owner row.
+Do not manually insert an active Production seller membership to make Academy tests pass.
+No competing authorized-companies RPC.
+
+────────────────────────────────────────
+STAGING PROOF
+────────────────────────────────────────
+Staging Core: auedugihkduoaikfusqe
+Identity SQL LIVE after YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
+Invite writer LIVE after YES_SP_SELLER_INVITE_WRITER_STAGING
+
+Checksums matched:
+- Identity SQL a2a4f712e0ae45fca6c2cfe8029a8554013a5068a72d7130a84583b0c6a1037e
+- Identity rollback 56a8ca246fd9e74a99f254fc53e45e01421e1b3b992d0abe991e011a07fa6036
+- Identity verify 7a046ab099c0fe875e07ee72cf1bd574fe1ed719dfe7fe341dcb5fd4805e63fe
+- Invite writer SQL 8668b2ab4d97c9928b8848b64eb499da61f9a1ee685227de451c57d6b9e4b706
+- Invite writer rollback 903c9993207e2fb198c09d063d75245107bfd21d0598c0e378d129440f1ac949
+
+Staging verify SQL: helper/trigger present; seat/authz/decide/license canonical;
+org/customer membership ids=0; active tenant sellers with canonical auth=4
+
+Staging invitation / application / approval journey (email-bound Auth users, cleaned, re-run 18.12.2026):
+- invite create persisted, delivery_status=not_sent
+- duplicate pending invitation rejected
+- unauthenticated accept rejected
+- accept stores seller_user_id = invitee auth.uid() and accepted_user_id = auth.uid()
+- invitee sees exactly the issuing merchant company
+- Agent 7 _csp_partner_authorized_for_org true for own org, false for other org
+- application submit + idempotent replay
+- approval creates active seller membership with applicant Auth id
+- approved seller sees the issuing merchant company
+- non-member still sees companies=[]
+- memberships restored to 7 after cleanup
+
+Isolated Staging identity journey also PASS on the same re-run:
+license activation with Auth owner, payment_ref retry, org-id owner rejected,
+cross-org isolation, existing membership regression, product materials for an
+authorized seller, other-program packages denied, Agent 7 catalog fail-closed
+while Staging CSP profiles remain suspended/terminated.
+
+────────────────────────────────────────
+PRODUCTION READ-ONLY STATE
+────────────────────────────────────────
+- identity helper absent · identity trigger absent
+- invite table ABSENT · invite create/accept RPCs ABSENT
+- variants writer ABSENT
+- list_seller_authorized_companies LIVE
+- memberships=1 · role=program_owner · seller_user_id = organizations.id
+- active tenant_commercial sellers=0
+- V1 decide_sales_partner_seller_application exists and does not write memberships
+- owner organization maps to more than one owner-role auth user
+
+Identity SQL does not rewrite that owner row.
+Invite writer does not create Auth users and does not send email.
+A real Production seller membership must come from a later authorized
+invite-accept or application-approve journey, not from a manual insert.
+
+────────────────────────────────────────
+APPLY ORDER AFTER EXACT YES
+────────────────────────────────────────
+1. Identity contract first, so seat/decide/license/authz canonicalize Auth ids
+   and the identity trigger rejects organization IDs.
+2. Invite writer second, so merchant invite → accept writes auth.uid().
+3. Variants JSON remains a separate V1 Production token.
+4. Ordinary APP checkout/webhook/decide code deploys independently of SQL.
+5. Only after 1+2 are LIVE: run a real merchant invitation or application
+   journey for an authorized seller Auth user. Then notify Agent 7.
+
+────────────────────────────────────────
+A) MEMBERSHIP IDENTITY CONTRACT — PRODUCTION
+────────────────────────────────────────
+Token:
+YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
+
+File: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+SHA256: a2a4f712e0ae45fca6c2cfe8029a8554013a5068a72d7130a84583b0c6a1037e
+Rollback: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.rollback.sql
+SHA256: 56a8ca246fd9e74a99f254fc53e45e01421e1b3b992d0abe991e011a07fa6036
+Verify: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.verify.sql
+SHA256: 7a046ab099c0fe875e07ee72cf1bd574fe1ed719dfe7fe341dcb5fd4805e63fe
+
+Impact:
+- Canonical membership.seller_user_id is auth.users.id
+- Seat, decide, license, and authorized-companies writers use the Auth contract
+- Decide approval activates a seller seat for the applicant Auth user
+- Existing Production organization-id owner row stays unchanged
+- Does not create seller memberships
+- Does not remap ambiguous owner identities
+
+Forward:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+
+────────────────────────────────────────
+B) SELLER INVITE WRITER — PRODUCTION
+────────────────────────────────────────
+Token:
+YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+
+File: supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+SHA256: 8668b2ab4d97c9928b8848b64eb499da61f9a1ee685227de451c57d6b9e4b706
+Rollback: supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
+SHA256: 903c9993207e2fb198c09d063d75245107bfd21d0598c0e378d129440f1ac949
+
+Impact:
+- create/list/revoke/accept invitation RPCs + invitations table
+- accept requires auth.uid() and writes that Auth id as seller membership
+- Does NOT send email
+- Does NOT create auth users
+- Does NOT insert a Production membership by itself
+
+Prerequisite: apply A first.
+
+Forward:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+
+────────────────────────────────────────
+C) PRODUCT VARIANTS JSON — PRODUCTION
+────────────────────────────────────────
+Token:
+YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+
+File: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+SHA256: 08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
+Rollback: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+SHA256: 1f5a68b4227c831ecef0fa1629c830083827a9924f9439f9eb64793463a45035
+
+Already executed, do not paste again:
+YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+
+Later / separate:
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
+
+────────────────────────────────────────
+ASK
+────────────────────────────────────────
+Reply with one or more exact lines:
+
+YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
+YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+
+SQL GIT_COMMIT_SHA identity: 5d074befe40027dca944caf1e02f9b0f4b92a2d1
+SQL SHA256 values above are authoritative and unchanged.
+
+GITHUB_IDENTITY_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+GITHUB_IDENTITY_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.rollback.sql
+GITHUB_IDENTITY_VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.verify.sql
+GITHUB_INVITE_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+GITHUB_INVITE_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
+GITHUB_VARIANTS_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+GITHUB_VARIANTS_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+GITHUB_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/8d34f05cf553a4a54b98bfe39fba155bd11912af/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/8d34f05cf553a4a54b98bfe39fba155bd11912af/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
+GITHUB_AGENT7:
+  https://github.com/aipify-project/aipify-platform/blob/8d34f05cf553a4a54b98bfe39fba155bd11912af/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDINATION.text

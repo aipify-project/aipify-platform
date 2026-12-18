@@ -1,0 +1,96 @@
+AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK
+Owner: Agent 1 | 2026-12-18
+Status: STAGING VERIFIED — Production apply requires a separate exact Production YES.
+Environment: Production Core — qbcqoixhrvhnuwphefvw
+This pack does NOT authorize apply.
+Do not rewrite organization IDs into Auth IDs.
+Do not remap the live Production program_owner row.
+
+────────────────────────────────────────
+STAGING PROOF (required before this pack)
+────────────────────────────────────────
+YES executed: YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
+Staging Core: auedugihkduoaikfusqe
+SQL SHA256 matched and applied:
+  a2a4f712e0ae45fca6c2cfe8029a8554013a5068a72d7130a84583b0c6a1037e
+Verify SQL: helper/trigger present; writers canonical; org/customer membership ids=0
+Isolated Staging journey: license activation, Auth owner/seller persistence,
+invite/application/approval, authorized visibility, cross-org isolation,
+duplicate prevention, payment_ref retry, existing membership regression: PASS
+Production was not written during Staging verification.
+
+────────────────────────────────────────
+PRODUCTION READ-ONLY STATE AFTER STAGING VERIFICATION
+────────────────────────────────────────
+- helper absent · identity trigger absent
+- memberships=1 · role=program_owner · seller_user_id = organizations.id = customers.id
+- active tenant_commercial sellers=0
+- the owner organization maps to more than one owner-role auth user
+The stored organization id must not be replaced with a guessed Auth ID.
+
+Correcting that owner row, or creating a seller membership, is a separate
+protected Production data action. This SQL pack does not perform it.
+Even after this SQL apply, list_seller_authorized_companies will continue to
+return companies=[] until a real Auth seller membership exists.
+
+────────────────────────────────────────
+A) MEMBERSHIP IDENTITY CONTRACT V1 — PRODUCTION
+────────────────────────────────────────
+Token (reply exactly):
+YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
+
+File: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+SHA256: a2a4f712e0ae45fca6c2cfe8029a8554013a5068a72d7130a84583b0c6a1037e
+Rollback: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.rollback.sql
+SHA256: 56a8ca246fd9e74a99f254fc53e45e01421e1b3b992d0abe991e011a07fa6036
+Verify: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.verify.sql
+SHA256: 7a046ab099c0fe875e07ee72cf1bd574fe1ed719dfe7fe341dcb5fd4805e63fe
+
+Impact after exact YES:
+- Same writer/RPC identity contract as Staging
+- Existing Production organization-id owner row stays unchanged
+- Identity trigger rejects future organization / customer / company IDs
+- list_seller_authorized_companies continues to require role=seller, status=active,
+  kind=tenant_commercial, and seller_user_id matching auth.uid()
+- Agent 7 company-course SHOW still requires a real active seller membership
+  whose seller_user_id is the seller Auth ID
+
+Forward (only after exact Production YES):
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+
+Postchecks after a future apply:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.verify.sql
+- helper/trigger present
+- Production organization-id owner row still present and unchanged
+- remaining_org_or_customer_membership_ids may remain 1 because this SQL
+  does not rewrite that row
+- no Production membership remap
+
+Rollback:
+- Drops identity trigger and helper
+- Restores pre-apply seat, authorized-companies, and decide writers
+- Reverses the license writer membership insert to the caller-supplied UUID
+- Does NOT rewrite membership rows
+
+────────────────────────────────────────
+ASK
+────────────────────────────────────────
+Do not apply Production SQL until the owner replies with the exact line:
+
+YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
+
+SQL GIT_COMMIT_SHA: 5d074befe40027dca944caf1e02f9b0f4b92a2d1
+SQL SHA256 values above are authoritative and unchanged.
+
+GITHUB_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+GITHUB_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.rollback.sql
+GITHUB_VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.verify.sql
+GITHUB_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/612f4ba617ae9dbc4614957aabece18dbbc31086/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK.text
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/612f4ba617ae9dbc4614957aabece18dbbc31086/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text

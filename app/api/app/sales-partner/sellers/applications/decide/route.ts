@@ -9,15 +9,12 @@ import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-co
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
-import {
-  SELLER_APPLICATION_WRITES_ACTIVATED,
-  SELLER_SEAT_ACTIVATION_ACTIVATED,
-} from "@/lib/sales-partner-commercial-product/seller-membership-list";
+import { SELLER_APPLICATION_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/seller-membership-list";
 
 /**
  * Approve or decline a merchant seller application via Core
  * `decide_sales_partner_seller_application`. Fail-closed until writer flag YES.
- * Approve may additionally activate a seat when seat activation is authorized.
+ * Approve relies on Core membership activation. Client seller IDs are ignored.
  * Feature owner: CUSTOMER APP (Agent 2 UI lifecycle) — Core writer remains Agent 4.
  */
 export async function POST(request: Request) {
@@ -68,8 +65,6 @@ export async function POST(request: Request) {
           ? "declined"
           : null;
     const confirmation = body?.confirmation === true;
-    const sellerUserId =
-      typeof body?.sellerUserId === "string" ? body.sellerUserId.trim() : "";
     const idempotencyKey =
       typeof body?.idempotencyKey === "string" && body.idempotencyKey.trim()
         ? body.idempotencyKey.trim()
@@ -119,47 +114,19 @@ export async function POST(request: Request) {
       application?: { id?: string; status?: string };
     } | null;
 
-    let seatActivated = false;
-    let seatNotice: string | null = null;
-    const membership = (data as { membership?: { status?: string; waitlisted?: boolean } } | null)
-      ?.membership;
+    const membership = (data as {
+      membership?: { status?: string; waitlisted?: boolean; seller_user_id?: string | null };
+    } | null)?.membership;
     const waitlisted =
       membership?.waitlisted === true || membership?.status === "waitlist";
-    if (
-      decision === "approved" &&
-      payload?.ok &&
-      payload?.persisted &&
-      sellerUserId &&
-      SELLER_SEAT_ACTIVATION_ACTIVATED &&
-      !waitlisted
-    ) {
-      const { data: capacity, error: capacityError } = await supabase.rpc(
-        "assert_sales_partner_seller_capacity",
-        { p_program_id: commercial.snapshot.program.programId },
-      );
-      if (capacityError || (capacity as { ok?: boolean } | null)?.ok === false) {
-        seatNotice = "capacity_assert_failed";
-      } else {
-        const { data: seat, error: seatError } = await supabase.rpc(
-          "activate_sales_partner_seller_seat",
-          {
-            p_program_id: commercial.snapshot.program.programId,
-            p_seller_user_id: sellerUserId,
-            p_role: "seller",
-          },
-        );
-        if (seatError) {
-          seatNotice = "seat_activation_failed";
-        } else {
-          seatActivated = Boolean((seat as { ok?: boolean } | null)?.ok);
-          if (!seatActivated) seatNotice = "seat_activation_not_persisted";
-        }
-      }
-    } else if (waitlisted) {
-      seatNotice = "waitlisted";
-    } else if (decision === "approved" && sellerUserId && !SELLER_SEAT_ACTIVATION_ACTIVATED) {
-      seatNotice = "seller_seat_activation_not_activated";
-    }
+    const seatActivated = membership?.status === "active";
+    const seatNotice = waitlisted
+      ? "waitlisted"
+      : decision === "approved" && payload?.ok && payload?.persisted && !seatActivated
+        ? membership?.status === "pending_user"
+          ? "seller_auth_user_pending"
+          : "seat_activation_not_persisted"
+        : null;
 
     return NextResponse.json({
       ok: Boolean(payload?.ok),
