@@ -34,7 +34,7 @@ KOMPIS_FAQ_ARTICLE_RETRIEVAL_VERIFIED=true (Staging Core filter + isolation nega
 EVOLUTION_CENTER_RETRIEVAL_VERIFIED=true (platform_admin filter; freshness; archive removal)
 TENANT_ISOLATION_VERIFIED=true (public/APP/platform negatives on Staging Core)
 PRODUCTION_E2E_VERIFIED=false (Production packs not applied; RO intact public=662)
-CODE_LIVE=false (stamp after merge + both Vercel)
+CODE_LIVE=true (PR #1106 merge 0be275223 · both Production Vercel SUCCESS)
 STAGING_COMPLETE=true
 OVERALL_COMPLETE=false (requires Production verification after separate YES)
 
