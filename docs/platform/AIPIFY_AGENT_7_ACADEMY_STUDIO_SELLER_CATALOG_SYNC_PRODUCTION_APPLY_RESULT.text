@@ -33,6 +33,10 @@ Post-apply probe:
 
 PRODUCTION_SQL_APPLIED=true
 
+GitHub RESULT commit: 8287557e4
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_PRODUCTION_APPLY_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+
 ================================================================================
 PRODUCTION VERIFICATION GATES (JWT-simulated)
 ================================================================================
