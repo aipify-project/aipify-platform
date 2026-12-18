@@ -146,8 +146,8 @@ test("searchable business languages and selection normalization include non-GLC 
     selectedLocales: ["no", "ja", "ar", "!!!"],
     glcActiveIds: ["en", "no"],
   });
-  assert.ok(!("ok" in selection && selection.ok === false));
-  if ("ok" in selection && selection.ok === false) return;
+  assert.equal(selection.ok, true);
+  if (!selection.ok) return;
   assert.deepEqual(selection.selectedLocales, ["no", "ja", "ar"]);
   assert.ok(selection.extendedLocales.includes("ja"));
   assert.ok(selection.extendedLocales.includes("ar"));

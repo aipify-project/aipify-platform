@@ -66,7 +66,14 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: true,
-        ...prepared,
+        paidCallsAllowed: prepared.paidCallsAllowed,
+        requiresOwnerYes: prepared.requiresOwnerYes,
+        neverAutoPublish: prepared.neverAutoPublish,
+        units: prepared.units,
+        cost: prepared.cost,
+        paidStartAllowed: prepared.paidStartAllowed,
+        paidStartBlockCode: prepared.paidStartBlockCode,
+        mockNotAcceptedAsProof: prepared.mockNotAcceptedAsProof,
         started: false,
         notice: prepared.paidStartAllowed
           ? "paid_start_allowed"

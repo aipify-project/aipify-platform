@@ -45,7 +45,9 @@ export function normalizeTenantBusinessLanguageSelection(input: {
   sourceLocale: string;
   selectedLocales: readonly string[];
   glcActiveIds?: readonly string[];
-}): TenantBusinessLanguageSelection | { ok: false; error: string } {
+}):
+  | ({ ok: true } & TenantBusinessLanguageSelection)
+  | { ok: false; error: string } {
   const source = input.sourceLocale.trim();
   if (!isValidBusinessLanguageTag(source)) {
     return { ok: false, error: "invalid_source_locale" };
@@ -65,6 +67,7 @@ export function normalizeTenantBusinessLanguageSelection(input: {
   const glc = new Set((input.glcActiveIds ?? []).map((id) => id.trim()).filter(Boolean));
   const extendedLocales = selected.filter((id) => glc.size > 0 && !glc.has(id));
   return {
+    ok: true,
     sourceLocale: source,
     selectedLocales: selected,
     extendedLocales,

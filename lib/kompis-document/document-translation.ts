@@ -94,7 +94,8 @@ export function prepareDocumentTranslationPlan(
 
   const cost = estimateDocumentTranslationCost(units);
   const paidAssert = assertPaidTranslationStartAllowed(cost);
-  const policyAllows = TRANSLATION_ADAPTER_POLICY.paidCallsAllowed === true;
+  // Policy is currently compile-time false; keep boolean so YES unlocks without type fight.
+  const policyAllows = Boolean(TRANSLATION_ADAPTER_POLICY.paidCallsAllowed);
   let paidStartBlockCode: DocumentTranslationPrepareResult["paidStartBlockCode"] = null;
   let paidStartAllowed = false;
   if (!policyAllows) {

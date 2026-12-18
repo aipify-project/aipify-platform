@@ -17,6 +17,7 @@ import {
 } from "./business-language-search";
 
 export type PersistTenantBusinessLanguagesResult = {
+  ok: true;
   selection: TenantBusinessLanguageSelection;
   draftLocalesUpserted: string[];
   /** Locales that should be saved as commission-terms draft versions via existing Core RPC. */
@@ -35,10 +36,14 @@ export function persistTenantBusinessLanguageSelection(input: {
     selectedLocales: input.selectedLocales,
     glcActiveIds: input.glcActiveIds,
   });
-  if ("ok" in normalized && normalized.ok === false) {
+  if (!normalized.ok) {
     return normalized;
   }
-  const selection = normalized as TenantBusinessLanguageSelection;
+  const selection: TenantBusinessLanguageSelection = {
+    sourceLocale: normalized.sourceLocale,
+    selectedLocales: normalized.selectedLocales,
+    extendedLocales: normalized.extendedLocales,
+  };
   const byId = new Map((input.catalog ?? []).map((row) => [row.id, row]));
   const draftLocalesUpserted: string[] = [];
 
@@ -62,6 +67,7 @@ export function persistTenantBusinessLanguageSelection(input: {
   }
 
   return {
+    ok: true,
     selection,
     draftLocalesUpserted,
     documentLocalesToEnsure: selection.selectedLocales,

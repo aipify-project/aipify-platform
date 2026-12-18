@@ -115,7 +115,7 @@ export async function PUT(request: Request) {
       catalog: catalog.contentLocales,
       actor: user.id,
     });
-    if ("ok" in persisted && persisted.ok === false) {
+    if (!persisted.ok) {
       return NextResponse.json(
         { ok: false, error: persisted.error },
         { status: 422, headers: NO_STORE },
@@ -125,7 +125,9 @@ export async function PUT(request: Request) {
     return NextResponse.json(
       {
         ok: true,
-        ...persisted,
+        selection: persisted.selection,
+        draftLocalesUpserted: persisted.draftLocalesUpserted,
+        documentLocalesToEnsure: persisted.documentLocalesToEnsure,
         contentLocales: catalogPayload().contentLocales,
       },
       { headers: NO_STORE },
