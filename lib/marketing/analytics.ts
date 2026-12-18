@@ -68,6 +68,13 @@ export type MarketingWebsiteEventIngest = {
 };
 
 export async function ingestMarketingWebsiteEvent(payload: MarketingWebsiteEventIngest): Promise<void> {
+  if (typeof document === "undefined") return;
+  const { isAnalyticsConsentAllowed, readAnalyticsConsentFromCookieString } = await import(
+    "@/lib/product-analytics/consent"
+  );
+  if (!isAnalyticsConsentAllowed(readAnalyticsConsentFromCookieString(document.cookie))) {
+    return;
+  }
   try {
     await fetch("/api/marketing/events", {
       method: "POST",

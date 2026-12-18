@@ -2,7 +2,7 @@
   "privacyPage": {
     "title": "Polityka prywatności",
     "updated": "Ostatnia aktualizacja: listopad 2026",
-    "draftNotice": "Niniejsza polityka opisuje, jak Aipify Group AS przetwarza dane osobowe w Aipify. To profesjonalny projekt oczekujący na przegląd prawny właściciela. Nie wymyśla certyfikatów, kalendarzy retencji ani nazwanych podmiotów przetwarzających.",
+    "draftNotice": "To jest roboczy projekt. Nie jest wiążącą polityką prywatności, dopóki nie zostanie opublikowana zatwierdzona wersja.",
     "metaDescription": "Jak Aipify Group AS przetwarza dane osobowe dla Aipify — własność klienta, najpierw metadane, kontakt.",
     "sections": {
       "controller": {
@@ -43,7 +43,7 @@
       },
       "security": {
         "title": "Bezpieczeństwo",
-        "body": "Dostęp jest oparty na rolach. Dane najemcy są izolowane. Wrażliwe działania wymagają ludzkiej zgody. Rejestrujemy zdarzenia istotne dla bezpieczeństwa. Nie twierdzimy tu o nazwanych certyfikatach bez weryfikacji."
+        "body": "Dostęp jest oparty na rolach. Dane w przestrzeni roboczej klienta są odizolowane. Wrażliwe działania wymagają zgody człowieka. Rejestrujemy zdarzenia istotne dla bezpieczeństwa. Na tej stronie nie podajemy nazwanych certyfikatów."
       },
       "rights": {
         "title": "Twoje prawa",
@@ -66,7 +66,7 @@
   "termsPage": {
     "title": "Warunki korzystania",
     "updated": "Ostatnia aktualizacja: listopad 2026",
-    "draftNotice": "Warunki opisują licencję na korzystanie z Aipify. To profesjonalny projekt oczekujący na przegląd prawny. Płatności i zwroty wynikają ze strony Subskrypcja i zwroty oraz rzeczywistego rozliczenia, gdy kasa jest aktywna. Aipify Group AS nie gwarantuje akceptacji przez dostawcę płatności.",
+    "draftNotice": "To jest roboczy projekt. Nie stanowi wiążących warunków, dopóki nie zostanie opublikowana zatwierdzona wersja. Płatności i zwroty wynikają ze strony Subskrypcja i zwroty.",
     "metaDescription": "Warunki licencji Aipify, oprogramowania własnościowego Aipify Group AS.",
     "sections": {
       "parties": {
@@ -114,20 +114,20 @@
   "cookiesPage": {
     "title": "Polityka plików cookie",
     "updated": "Ostatnia aktualizacja: listopad 2026",
-    "draftNotice": "Projekt oczekujący na przegląd prawny. Strona nie wprowadza nowych trackerów reklamowych.",
+    "draftNotice": "To jest roboczy projekt. Nie jest wiążącą informacją o plikach cookie, dopóki nie zostanie opublikowana zatwierdzona wersja.",
     "metaDescription": "Pliki cookie Aipify — niezbędna sesja i preferencja języka.",
     "sections": {
       "what": {
         "title": "Czego używamy",
-        "body": "Aipify używa własnych plików cookie potrzebnych do działania witryny: sesji i logowania oraz preferencji języka."
+        "body": "Aipify używa własnych plików cookie potrzebnych do działania witryny: sesji i logowania, pliku języka aipify-locale oraz pliku zgody aipify-analytics-consent. Jeśli zaakceptujesz analitykę, może zostać załadowany Google Analytics. Analityka nie ładuje się przed akceptacją."
       },
       "consent": {
         "title": "Zgoda",
-        "body": "Niezbędne pliki cookie są wymagane. Opcjonalna analityka, jeśli zostanie włączona później, zadziała tylko po udokumentowanej zgodzie."
+        "body": "Niezbędne pliki cookie są wymagane. Opcjonalna analityka działa dopiero po zaakceptowaniu analityki w wyborze prywatności. Wybór możesz później zmienić w Ustawieniach prywatności."
       },
       "control": {
         "title": "Twoje ustawienia",
-        "body": "Możesz usunąć pliki cookie w przeglądarce. Blokada niezbędnych może uniemożliwić logowanie."
+        "body": "Możesz otworzyć Ustawienia prywatności, aby zmienić wybór analityki, albo usunąć pliki cookie w przeglądarce. Blokada niezbędnych może uniemożliwić logowanie."
       },
       "contact": {
         "title": "Kontakt",
@@ -138,7 +138,7 @@
   "subscriptionPolicyPage": {
     "title": "Subskrypcja i zwroty",
     "updated": "Ostatnia aktualizacja: listopad 2026",
-    "draftNotice": "Projekt oczekujący na przegląd prawny i uzgodnienie z żywymi warunkami rozliczeń. Nie twierdzimy tu, że kasa jest aktywna. Aipify Group AS nie gwarantuje akceptacji wniosku przez dostawcę płatności.",
+    "draftNotice": "To jest roboczy projekt. Nie jest wiążący, dopóki nie zostanie opublikowana zatwierdzona wersja. Płatne zamówienie nie jest otwarte na tej stronie.",
     "metaDescription": "Jak działają subskrypcje, faktury, rezygnacja i zwroty Aipify, gdy rozliczenia są aktywne.",
     "sections": {
       "issuer": {
@@ -147,11 +147,11 @@
       },
       "plans": {
         "title": "Plany",
-        "body": "Opublikowane ceny katalogowe są bez VAT, chyba że podano inaczej. Brakujące ceny są niedostępne — nigdy jako zero."
+        "body": "Opublikowane ceny katalogowe są bez VAT, chyba że podano inaczej. Gdy cena nie jest opublikowana, jest pokazana jako niedostępna."
       },
       "recurring": {
         "title": "Rozliczenia cykliczne",
-        "body": "Gdy kasa jest aktywna, subskrypcje odnawiają się według interwału pokazanego przy zakupie. Nieudana płatność może wstrzymać usługę po ewentualnym okresie karencji w żywych warunkach. Nie wymyślamy tu długości karencji."
+        "body": "Gdy zamówienie jest otwarte, subskrypcje odnawiają się według interwału pokazanego przy zakupie. Nieudana płatność może wstrzymać usługę po okresie karencji określonym w obowiązującej umowie. Karencja jest publikowana dopiero po prawnym potwierdzeniu."
       },
       "cancel": {
         "title": "Rezygnacja",
@@ -170,7 +170,7 @@
   "dpaPage": {
     "title": "Przetwarzanie danych",
     "updated": "Ostatnia aktualizacja: listopad 2026",
-    "draftNotice": "Projekt warunków przetwarzania oczekujący na przegląd prawny. To nie jest podpisana umowa powierzenia. Klienci Enterprise mogą poprosić o podpisaną umowę: contact@aipify.ai.",
+    "draftNotice": "To jest roboczy projekt. To nie jest podpisana umowa powierzenia. Organizacje mogą poprosić o umowę: contact@aipify.ai.",
     "metaDescription": "Jak Aipify Group AS przetwarza dane najemcy jako podmiot przetwarzający.",
     "sections": {
       "scope": {

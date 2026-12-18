@@ -38,7 +38,7 @@ export function buildKompisWebSalesMetadata(
   _path: KompisWebSalesRoutePath = "/",
   locale: string = "en",
 ): Metadata {
-  const title = kompisWebSalesBrowserTitle(locale);
+  const title = labels.meta.title || kompisWebSalesBrowserTitle(locale);
   const description = labels.meta.description;
   return {
     title,

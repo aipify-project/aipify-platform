@@ -1,0 +1,174 @@
+AIPIFY_AGENT_3_PUBLIC_WEBSITE_COMPLETE_COMMERCIAL_CONTENT_V1_RESULT
+Date: 18.12.2026
+Agent: 3
+Branch: agent3/public-website-commercial-content-v1
+Tip SHA (rebased on origin/main): b331fb832db04c8f24c79ccf448c2f6e152478e8
+Commercial content commit: d55e29052fe306721623d76ceae1316b32cf1775
+PR: https://github.com/aipify-project/aipify-platform/pull/1152
+T32 note: PR open; Preview/CI not green yet at RESULT tip; no merge/LIVE.
+Worktree HEAD (pre-rebase base): 6ed0cc5f95d1412f671cc8f129a885130df6c28e
+origin/main at RESULT write: 0bb66d5d29ea95ad8b77dcf6b8319f974ce75b86
+Repository: aipify-project/aipify-platform
+Feature owner: PUBLIC WEBSITE / MARKETING (Agent 3)
+
+======================================================================
+STATUS
+======================================================================
+OVERALL_COMPLETE=false
+
+Independent public commercial copy/UI/locale/legal-draft work is largely implemented and locally verified.
+Public sales journey is NOT complete: Production P0 existing-customer seller reuse remains blocked pending YES; several commerce/Kompis/legal/support gates remain BLOCKED or N/A with owner handoff.
+
+======================================================================
+PERMANENT FLAGS
+======================================================================
+CODE_LIVE=false
+PUBLIC_DESIGN_VERIFIED=true
+PUBLIC_PRODUCT_CATALOG_VERIFIED=false
+PUBLIC_PRICING_AND_AVAILABILITY_VERIFIED=true
+PUBLIC_CHECKOUT_JOURNEY_VERIFIED=false
+PUBLIC_FREE_REGISTRATION_VERIFIED=false
+SALES_PARTNER_COMMERCIAL_COPY_VERIFIED=true
+SALES_PARTNER_CALCULATOR_VERIFIED=true
+SELLER_REGISTRATION_NEW_AND_EXISTING_VERIFIED=false
+SELLER_DECISION_AND_ACCESS_VERIFIED=false
+SELLER_EMAIL_DELIVERY_VERIFIED=false
+SELLER_PRODUCT_AND_COMMISSION_COPY_VERIFIED=true
+PUBLIC_FAQ_ARTICLES_VERIFIED=true
+GLC_ALL_ACTIVE_PUBLIC_LOCALES_VERIFIED=true
+KOMPIS_PUBLIC_CONTEXT_VERIFIED=false
+KOMPIS_FRESHNESS_AND_ISOLATION_VERIFIED=false
+KOMPIS_ACTIONS_VERIFIED=false
+PUBLIC_CHAIN_PROTECTED_APPROVAL_RESPECTED=true
+LEGAL_DRAFTS_AND_FACTS_VERIFIED=true
+LEGAL_OWNER_REVIEW_AND_APPROVAL_COMPLETE=false
+LEGAL_CURRENT_APPROVED_PUBLISHED_VERIFIED=false
+COOKIE_RUNTIME_VERIFIED=true
+PUBLIC_SUPPORT_REGRESSION_VERIFIED=false
+SEO_AND_NAVIGATION_VERIFIED=true
+PRODUCTION_RUNTIME_VERIFIED=false
+OWNER_QA_PASSED=false
+OVERALL_COMPLETE=false
+
+======================================================================
+WHAT SHIPPED IN THIS BRANCH (LOCAL)
+======================================================================
+Public commercial copy (NO source of truth) applied to active locales en/no/sv/da/pl/uk/es:
+- locales/*/marketing.json namespaces: kompisWebSales, publicPlatform.salesPartner, growthPartnersPageRedesign
+- Locale apply scripts under scripts/public-commercial-content-v1-*.py and apply-public-commercial-content-v1.py
+
+UI / calculator / checkout honesty:
+- Homepage Kompis Web copy, optional website, 150 free quota, fail-closed paid checkout CTAs
+- Sales Partner landing: hero, 3×3 features, how-steps, calculator monthly+annual+after-commission, fail-closed contact CTAs
+- Seller program page: form, FAQ (12), commission rules, two product cards pending Agent 1 dynamic SALE catalog
+- Locale-preserving public hrefs (?lang=) for chrome, SP contact, seller contact/products, legal related links
+- Explicit ?lang= wins over cookie for public sales loaders; cookie persisted on public non-session routes
+- Start free flow: orderEnabled false for free (continue registration); paid orderDisabledReason honest closed checkout
+- Analytics consent gate for first-party marketing ingest; ES analyticsConsent.json added
+- Mobile login control visible; human verification loading uses AipifyLoader
+- /subscription-refund added to SEO sitemap + robots allow list
+
+Legal:
+- Published pages remain draft-marked in locales/*/legal-public.json
+- Candidates: docs/architecture/AIPIFY_AGENT_3_PUBLIC_WEBSITE_LEGAL_CANDIDATES_V1.md
+- Fact matrix: docs/architecture/AIPIFY_AGENT_3_PUBLIC_WEBSITE_LEGAL_FACT_MATRIX_V1.text
+- LEGAL_OWNER_REVIEW_AND_APPROVAL_COMPLETE=false
+
+Design rule 0.7 saved in existing rule set:
+- .cursor/rules/aipify-global-design-standard.mdc (Public website customer copy)
+- AGENTS.md public website paragraph
+
+Frozen Website Kompis Public Chain: not modified.
+
+======================================================================
+P0 EXISTING-CUSTOMER SELLER REUSE
+======================================================================
+Staging: previously applied under YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_STAGING (do not re-apply).
+Production: BLOCKED pending YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION
+Candidate SQL: supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.sql
+SHA256: 3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
+Sanitize helper alone is not the P0 fix.
+
+======================================================================
+ACCEPTANCE MATRIX T01–T34
+======================================================================
+T01 PREFLIGHT: PASS — Agent 3 public ownership; branch agent3/public-website-commercial-content-v1; P0 Production still gated.
+T02 HOME_UI: PASS — NO sections, desktop/tablet/mobile screenshots captured; no developer badges; Growth Partners not visible on commercial surfaces.
+T03 DYNAMIC_CATALOG: BLOCKED — Agent 1 owns dynamic public SALE catalog; seller products remain two hardcoded cards.
+T04 NAV_CTA: PASS — locale-preserving hrefs verified in browser for home/SP/seller/legal/footer/contact.
+T05 FREE_REGISTRATION: BLOCKED — start UI fail-closed/continue path verified locally; full new/existing account entitlement E2E not Production-verified this job.
+T06 WEB_PRICING: PASS — free 150 / Standard 2500 / Pro 10000 / NOK / eks. mva / honest closed checkout copy.
+T07 SP_PAGE: PASS — merchant Sales Partner identity, features, fail-closed CTA.
+T08 INTEGRATIONS: PASS — Shopify/Woo shown unavailable honestly.
+T09 SP_PROCESS_CAPACITY: N/A / PARTIAL — public capacity packages shown from current plan source (Starter/Business/Professional/Enterprise labels still Agent 1 naming debt); no live purchase.
+T10 SP_CALCULATOR: PASS — 10×3×500×10% → 15 000 / 180 000 / 1 500 / 13 500; 50-seller preset; decimals/invalid state verified.
+T11 SELLER_PAGE: PARTIAL PASS — program copy/FAQ/form PASS; dynamic approved product list BLOCKED (Agent 1).
+T12 EXISTING_SIGNUP: BLOCKED — Production P0 YES required.
+T13 NEW_SIGNUP: BLOCKED — full Production E2E not completed this job.
+T14 DECIDE_ONBOARD: BLOCKED — Platform approve/reject + Academy handoff needs Agent 7 / authorized Platform path.
+T15 EMAIL_INBOX: BLOCKED — authorized inbox confirmation not completed this job.
+T16 COMMISSION: PASS — public Aipify seller commission copy (second month / first year / one-time / no free / refund / no recruitment).
+T17 SELLER_CALCULATOR: PASS — locale/decimal/currency/invalid empty state.
+T18 FAQ: PASS — home/SP/seller FAQ click + locale titles.
+T19 KOMPIS_CONTEXT: BLOCKED — widget opens and greets; paid/provider question E2E and Agent 2 knowledge/context not verified; frozen chain not changed.
+T20 KOMPIS_FRESHNESS: BLOCKED — Agent 2 / protected write.
+T21 KOMPIS_ISOLATION: BLOCKED — Agent 2 / protected chain.
+T22 KOMPIS_ACTIONS: BLOCKED — launcher/open verified; action targets not fully E2E; chain unchanged.
+T23 GLC: PASS — active public locales en/no/sv/da/pl/uk/es commercial namespaces translated; Kompis/Buddy naming contracts PASS.
+T24 LEGAL_DRAFTS: PASS — candidates + fact matrix written; published remain drafts; owner/legal review incomplete.
+T25 COOKIE_RUNTIME: PASS — accept posts first-party marketing event; deny produces no further events; GA measurement ID absent locally (GA runtime N/A locally).
+T26 SUPPORT: BLOCKED — form + verification work; local intake 503 rate_limit_unavailable fail-closed (no fake case number); inbox not confirmed.
+T27 CHECKOUT_ENTITLEMENT: BLOCKED — fail-closed UI PASS; Stripe/entitlement write needs Agent 1 YES.
+T28 SEO: PASS — titles/meta/canonical/sitemap/robots include refund path; hreflang empty by cookie-locale policy.
+T29 DESIGN_A11Y: PASS — public widths retained; legal readable column; no Product-of-Aipify on legal; verification loader cleaned.
+T30 SECURITY: PARTIAL — sanitize helper present; raw constraint not shown; Production reuse SQL not applied.
+T31 CODE: PARTIAL — typecheck PASS (NODE_OPTIONS=8192); targeted eslint PASS; commercial unit/contract batch PASS; marketing-i18n FAIL (pre-existing missing privacyPage/termsPage keys + intentional empties); full Turbopack production build not completed this RESULT; branch not yet ancestor of current origin/main.
+T32 RELEASE: BLOCKED — no merge/LIVE yet; rebase onto origin/main 0bb66d5d2 required; APP i18n release ancestry gate FAIL until rebase.
+T33 CROSS_PRODUCT_APP: BLOCKED — handoff not Production-verified.
+T34 OWNER_QA: PARTIAL — screenshots stored under docs/architecture/screenshots/public-commercial-v1/ (home/prices/SP/calculator/seller/Kompis/legal tablet+desktop). Owner visual acceptance still required.
+
+PASS / PARTIAL / BLOCKED / N/A summary (approximate): PASS≈16 · PARTIAL≈5 · BLOCKED≈12 · N/A≈1
+
+======================================================================
+LOCAL VERIFICATION EVIDENCE
+======================================================================
+Dev server: AIPIFY_USE_TURBOPACK=1 next dev --port 3001
+Typecheck: PASS (NODE_OPTIONS=--max-old-space-size=8192)
+ESLint (touched locale/href files): PASS
+Commercial/unit contracts: PASS (sales-route, plans-from-catalog, public-platform, conversion v12, locale, brand-shell, legal-policy, free-flow polish, unified-checkout, analytics consent, support form contract, seller recruitment, SEO discovery/sitemap, v9 via lib/growth-partner-signup/)
+marketing-i18n / validate:marketing-i18n: FAIL
+  - Pre-existing missing privacyPage/termsPage* keys in no/sv/da (legal moved to legal-public.json)
+  - Intentional empties this job: titleHighlight, certifiedPartnerCta/Note, distinctFromGrowth (+ pre-existing supportingLine/footnote/tiktokOmittedNote)
+validate:app-i18n strict: FAIL (existing global debt recorded; not treated as this surface release blocker alone)
+validate:app-i18n:release --base 0bb66d5d2: FAIL (HEAD is not ancestor of base; rebase required)
+
+Screenshots:
+docs/architecture/screenshots/public-commercial-v1/
+t34-home-no-tablet.png
+t34-prices-no-tablet.png
+t34-sp-no-tablet.png
+t34-calculator-no-tablet.png
+t34-seller-no-tablet.png
+t34-kompis-no-tablet.png
+t34-legal-no-tablet.png
+t34-home-no-desktop.png
+t34-prices-no-desktop.png
+t34-sp-no-desktop.png
+t34-calculator-no-desktop.png
+t34-seller-no-desktop.png
+t34-legal-no-desktop.png
+
+======================================================================
+OWNER NEXT ACTIONS
+======================================================================
+1. YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION — apply Production P0 reuse SQL, then T12/T13 E2E.
+2. Agent 1 — dynamic public SALE catalog + SP package naming/commerce readiness.
+3. Agent 2 — Kompis public context/freshness/isolation (separate YES if frozen chain must change).
+4. Legal/owner — review LEGAL_CANDIDATES_V1 + FACT_MATRIX_V1; separate YES before binding publish.
+5. Support ops — Redis/rate-limit store for public intake; owner inbox confirmation.
+6. Rebase this branch onto origin/main 0bb66d5d2, push PR, green Preview both Vercel projects, then ordinary merge/LIVE for non-protected commercial content.
+
+Do not treat green older builds as LIVE proof.
+Do not declare public sales journey complete while Production P0 remains blocked.
+
+END OF RESULT.

@@ -1,0 +1,15 @@
+{
+  "banner": {
+    "title": "Opciones de cookies y privacidad",
+    "necessaryCookies": "Las cookies necesarias se usan para el inicio de sesión y el funcionamiento seguro de Aipify.",
+    "analyticsCookies": "Las cookies de analítica opcionales ayudan a Aipify a comprender patrones de uso y mejorar el servicio.",
+    "acceptAnalytics": "Aceptar analítica",
+    "declineAnalytics": "Rechazar",
+    "privacyLink": "Información de privacidad y cookies"
+  },
+  "privacySettings": {
+    "open": "Ajustes de privacidad",
+    "manageTitle": "Ajustes de privacidad",
+    "close": "Cerrar"
+  }
+}

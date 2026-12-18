@@ -18,21 +18,21 @@ const sv = parseKompisWebSalesLabels(svMarketing as Record<string, unknown>);
 const da = parseKompisWebSalesLabels(daMarketing as Record<string, unknown>);
 
 /** Owner screenshot checklist — EN surface. */
-assert.equal(en.hero.eyebrow, "Aipify Buddy Web");
-assert.match(en.hero.subtitle, /^Buddy Web answers/);
+assert.equal(en.hero.eyebrow, "AIPIFY BUDDY WEB");
+assert.match(en.hero.subtitle, /Buddy/);
 assert.doesNotMatch(en.hero.subtitle, /Kompis Web/);
-assert.match(en.signupCard.continueHint, /Buddy Web/);
+assert.match(en.signupCard.continueHint, /website/);
 assert.doesNotMatch(en.signupCard.continueHint, /Kompis Web/);
-assert.equal(en.demo.title, "See Buddy Web in context");
-assert.match(en.pricing.subtitle, /Buddy Web/);
-assert.match(en.pricing.plannedNote, /Buddy Web/);
+assert.equal(en.demo.title, "See how Buddy Web works");
+assert.match(en.pricing.subtitle, /website/);
+assert.match(en.pricing.plannedNote, /Not available to order/);
 assert.ok(en.pricing.pro.features.some((f) => /Buddy Web/.test(f)));
 assert.ok(
-  en.faq.items.some((i) => i.question === "Where do I get Buddy Web?"),
-  "FAQ must ask Where do I get Buddy Web?",
+  en.faq.items.some((i) => i.question === "How do I get started with Buddy Web?"),
+  "FAQ must ask how to get started with Buddy Web",
 );
 assert.ok(
-  en.faq.items.some((i) => /What does Buddy use for answers/.test(i.question)),
+  en.faq.items.some((i) => /How does Buddy know what to answer/.test(i.question)),
   "FAQ assistant name Buddy must remain",
 );
 
@@ -50,7 +50,7 @@ assert.doesNotMatch(enSurface, /Kompis Web/, "no customer-visible Kompis Web on 
 assert.match(enSurface, /Buddy Web/);
 
 const enMeta = buildKompisWebSalesMetadata(en, "/", "en");
-assert.equal(enMeta.title, "Aipify works for you | Buddy Web");
+assert.equal(enMeta.title, "Buddy Web – help your customers on your website | Aipify");
 assert.doesNotMatch(String(enMeta.description ?? ""), /Kompis Web/);
 
 /** Empty marketing object → English Buddy fallbacks (never Kompis Web). */
@@ -70,20 +70,20 @@ assert.match(labelsSrc, /Aipify Buddy Web/);
 assert.match(labelsSrc, /See Buddy Web in context/);
 
 /** Nordic regression. */
-assert.match(no.hero.eyebrow, /Kompis Web/);
-assert.match(no.hero.subtitle, /Kompis Web/);
-assert.equal(no.demo.title, "Se Kompis Web i kontekst");
-assert.match(no.pricing.subtitle, /Kompis Web/);
+assert.match(no.hero.eyebrow, /Kompis Web/i);
+assert.match(no.hero.subtitle, /Kompis/);
+assert.equal(no.demo.title, "Se hvordan Kompis Web fungerer");
+assert.match(no.how.title, /Kompis Web/);
 assert.ok(no.faq.items.some((i) => /Kompis Web/.test(i.question)));
 assert.doesNotMatch(JSON.stringify(no.hero) + JSON.stringify(no.demo) + JSON.stringify(no.pricing), /\bBuddy Web\b/);
 
-assert.match(sv.hero.eyebrow, /Kompis Web/);
+assert.match(sv.hero.eyebrow, /Kompis Web/i);
 assert.doesNotMatch(JSON.stringify(sv.hero), /\bBuddy Web\b/);
-assert.match(da.hero.eyebrow, /Kompis Web/);
+assert.match(da.hero.eyebrow, /Kompis Web/i);
 assert.doesNotMatch(JSON.stringify(da.hero), /\bBuddy Web\b/);
 
 const noMeta = buildKompisWebSalesMetadata(no, "/", "no");
-assert.equal(noMeta.title, "Aipify works for you | Kompis Web");
+assert.equal(noMeta.title, "Kompis Web – hjelp kundene dine på nettsiden | Aipify");
 
 /** Top-level marketing SEO keys for EN. */
 const enRoot = enMarketing as {

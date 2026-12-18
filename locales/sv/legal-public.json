@@ -2,7 +2,7 @@
   "privacyPage": {
     "title": "Integritetspolicy",
     "updated": "Senast uppdaterad: november 2026",
-    "draftNotice": "Denna policy beskriver hur Aipify Group AS behandlar personuppgifter i Aipify. Den är ett professionellt utkast i väntan på juridisk ägargranskning. Den hittar inte på certifieringar, lagringskalendrar eller namngivna underbiträden.",
+    "draftNotice": "Detta är ett arbetsutkast. Det är inte en bindande integritetspolicy förrän en godkänd version är publicerad.",
     "metaDescription": "Hur Aipify Group AS behandlar personuppgifter för Aipify — kundägande, metadata först, och hur du kontaktar oss.",
     "sections": {
       "controller": {
@@ -43,7 +43,7 @@
       },
       "security": {
         "title": "Säkerhet",
-        "body": "Åtkomst är rollbaserad. Hyresgästddata är isolerad. Känsliga åtgärder kräver mänskligt godkännande. Vi loggar säkerhetsrelevanta händelser. Vi påstår inte namngivna certifieringar här utan verifiering."
+        "body": "Åtkomst är rollbaserad. Data i kundens arbetsyta är isolerad. Känsliga åtgärder kräver mänskligt godkännande. Vi loggar säkerhetsrelevanta händelser. Vi anger inte namngivna certifieringar på den här sidan."
       },
       "rights": {
         "title": "Dina rättigheter",
@@ -66,7 +66,7 @@
   "termsPage": {
     "title": "Användarvillkor",
     "updated": "Senast uppdaterad: november 2026",
-    "draftNotice": "Villkoren beskriver licensen att använda Aipify. De är ett professionellt utkast i väntan på juridisk ägargranskning. Betalning och återbetalning följer sidan Prenumeration och återbetalning och faktisk fakturering när kassan är aktiverad. Aipify Group AS garanterar inte godkännande hos betalningsleverantör.",
+    "draftNotice": "Detta är ett arbetsutkast. Det är inte bindande villkor förrän en godkänd version är publicerad. Betalning och återbetalning följer sidan Prenumeration och återbetalning.",
     "metaDescription": "Licensvillkor för Aipify, proprietär programvara som ägs av Aipify Group AS.",
     "sections": {
       "parties": {
@@ -114,20 +114,20 @@
   "cookiesPage": {
     "title": "Cookiepolicy",
     "updated": "Senast uppdaterad: november 2026",
-    "draftNotice": "Utkast i väntan på juridisk ägargranskning. Sidan inför inga nya reklamspårare.",
+    "draftNotice": "Detta är ett arbetsutkast. Det är inte en bindande cookiepolicy förrän en godkänd version är publicerad.",
     "metaDescription": "Cookies hos Aipify — nödvändig session och språkval.",
     "sections": {
       "what": {
         "title": "Vad vi använder",
-        "body": "Aipify använder förstapartscookies som behövs för webbplatsen: sessions- och inloggningscookies samt en språkvalscookie."
+        "body": "Aipify använder förstapartscookies som behövs för webbplatsen: sessions- och inloggningscookies, språkcookien aipify-locale och samtyckescookien aipify-analytics-consent. Om du godtar analys kan Google Analytics laddas. Analys laddas inte innan du har godtagit."
       },
       "consent": {
         "title": "Samtycke",
-        "body": "Nödvändiga cookies krävs för tjänsten. Valfri analys, om den aktiveras senare, körs bara efter dokumenterat samtycke."
+        "body": "Nödvändiga cookies krävs för tjänsten. Valfri analys körs bara efter att du har godtagit analys i integritetsvalet. Du kan ändra valet senare med Integritetsinställningar."
       },
       "control": {
         "title": "Dina val",
-        "body": "Du kan radera cookies i webbläsaren. Blockering av nödvändiga cookies kan hindra inloggning."
+        "body": "Du kan öppna Integritetsinställningar för att ändra analysvalet, eller radera cookies i webbläsaren. Blockering av nödvändiga cookies kan hindra inloggning."
       },
       "contact": {
         "title": "Kontakt",
@@ -138,7 +138,7 @@
   "subscriptionPolicyPage": {
     "title": "Prenumeration och återbetalning",
     "updated": "Senast uppdaterad: november 2026",
-    "draftNotice": "Utkast i väntan på juridisk ägargranskning och samordning med live betalningsvillkor. Kassan påstås inte vara live här. Aipify Group AS garanterar inte att en betalningsleverantör godkänner en ansökan.",
+    "draftNotice": "Detta är ett arbetsutkast. Det är inte bindande förrän en godkänd version är publicerad. Betald beställning är inte öppen på den här sidan.",
     "metaDescription": "Hur Aipify-prenumeration, faktura, uppsägning och återbetalning fungerar när fakturering är aktiverad.",
     "sections": {
       "issuer": {
@@ -147,11 +147,11 @@
       },
       "plans": {
         "title": "Planer",
-        "body": "Publicerade katalogpriser är exklusive moms om inte annat anges. Saknade priser visas som otillgängliga — aldrig som noll."
+        "body": "Publicerade katalogpriser är exklusive moms om inte annat anges. När ett pris inte är publicerat visas det som otillgängligt."
       },
       "recurring": {
         "title": "Återkommande betalning",
-        "body": "När kassan är aktiv förnyas prenumerationen enligt intervallet som visas vid köp. Misslyckad betalning kan pausa tjänsten efter eventuell respit i de live villkoren. Vi hittar inte på respitlängd här."
+        "body": "När beställning är öppen förnyas prenumerationen enligt intervallet som visas vid köp. Misslyckad betalning kan pausa tjänsten efter den respitperiod som anges i gällande avtal. Respit publiceras först när den är juridiskt bekräftad."
       },
       "cancel": {
         "title": "Uppsägning",
@@ -170,7 +170,7 @@
   "dpaPage": {
     "title": "Databehandling",
     "updated": "Senast uppdaterad: november 2026",
-    "draftNotice": "Utkast till behandlingsvillkor i väntan på juridisk ägargranskning. Detta är inte ett undertecknat biträdesavtal. Enterprise-kunder kan begära undertecknat avtal via contact@aipify.ai.",
+    "draftNotice": "Detta är ett arbetsutkast. Det är inte ett undertecknat biträdesavtal. Organisationer kan begära avtal via contact@aipify.ai.",
     "metaDescription": "Hur Aipify Group AS behandlar hyresgästddata som personuppgiftsbiträde.",
     "sections": {
       "scope": {

@@ -77,6 +77,8 @@ async function main() {
     const trackEventFn = analyticsSource.match(/export function trackEvent[\s\S]*?^}/m)?.[0] ?? "";
     assert.doesNotMatch(trackEventFn, /gtag|googletagmanager|G-8RWDW82MTE/);
     assert.doesNotMatch(trackEventFn, /ingestMarketingWebsiteEvent/);
+    assert.match(analyticsSource, /isAnalyticsConsentAllowed/);
+    assert.match(analyticsSource, /readAnalyticsConsentFromCookieString/);
   });
 
   console.log("marketing-analytics-recorder tests passed");
