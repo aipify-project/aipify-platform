@@ -1,6 +1,6 @@
 AIPIFY — AGENT 7 → AGENT 1 COORDINATION
 Academy V6 company-issuer eligibility — list_seller_authorized_companies
-18 December 2026 (refreshed after LIVE readonly probes)
+18 December 2026 (after Production Studio sync apply)
 
 ================================================================================
 OWNERSHIP
@@ -10,19 +10,18 @@ Agent 7 consumes it via _csp_partner_authorized_for_org inside
 csp_list_eligible_academy_courses. Agent 7 will NOT create a competing RPC.
 
 ================================================================================
-CURRENT STATE (readonly probe this refresh)
+CURRENT STATE (readonly probe this pass)
 ================================================================================
 Staging (auedugihkduoaikfusqe): PRESENT
   list_seller_authorized_companies=true
-  csp_sync_academy_studio_to_seller_catalog=true (Agent 7 Staging YES applied)
-  csp_unpublish_seller_catalog_course=true
-  Company unauthorized hide gate verified on Staging (company_hidden_unauthorized=true)
+  Studio sync LIVE
+  Publisher-roles Staging applied
 
 Production (qbcqoixhrvhnuwphefvw): ABSENT for Agent 1 RPC
   list_seller_authorized_companies=false
-  Studio sync RPC not yet applied (awaiting YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1)
-  Academy Studio foundation already present on Production
-  publisher_helper (_ast284_require_studio_write)=false (awaiting publisher-roles YES)
+  Studio sync RPC LIVE (YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1)
+  Company course hide-for-unauthorized verified on Production
+  publisher_helper=false (awaiting YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1)
 
 ================================================================================
 CONTRACT EXPECTED BY ACADEMY CATALOG
@@ -45,7 +44,6 @@ ACADEMY DEPENDENCY STATUS
 ================================================================================
 Company courses on Production: fail-closed (hidden) until this RPC lands.
 Platform Aipify courses: not blocked by this dependency.
-Studio → seller catalog sync: Staging LIVE; Production awaits owner YES.
-Publisher roles: Staging/Production both await owner YES (helpers not applied).
+Studio → seller catalog sync: Staging LIVE and Production LIVE.
 
 END OF COORDINATION NOTE.

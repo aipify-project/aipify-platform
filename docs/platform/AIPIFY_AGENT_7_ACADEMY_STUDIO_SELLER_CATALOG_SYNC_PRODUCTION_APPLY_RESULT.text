@@ -1,0 +1,90 @@
+AIPIFY — AGENT 7 — ACADEMY STUDIO → SELLER CATALOG SYNC
+PRODUCTION APPLY + VERIFICATION RESULT
+18 December 2026
+
+Token used: YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+OVERALL_COMPLETE=false (publisher-roles Production SQL + Agent 1 + authenticated Production journey remaining)
+
+================================================================================
+HASH VERIFICATION (before apply)
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+  SHA256: b8320b7c1dd6b347c19f7f1bcc639368c8832be36e663b29a6ad6a77343b9dec
+  MATCHES YES pack: YES
+
+ROLLBACK
+  Path: supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1_rollback.sql
+  SHA256: 8454ec29e2a85a44bc777455f943ef2bbc1d940007a4f38d0f896bb2cdb7e02e
+  MATCHES YES pack: YES
+
+================================================================================
+PRODUCTION APPLY
+================================================================================
+env = qbcqoixhrvhnuwphefvw
+FORWARD applied via Management API exec --file (approved candidate SHA above)
+
+Post-apply probe:
+  sync_rpc=true
+  unpublish_rpc=true
+  csp_* columns on academy_studio_courses: course_id, course_key, product_key,
+    issuer_kind, issuer_organization_id
+  list_seller_authorized_companies=false (Agent 1 ownership)
+
+PRODUCTION_SQL_APPLIED=true
+
+GitHub RESULT commit: 8287557e4
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_PRODUCTION_APPLY_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+
+================================================================================
+PRODUCTION VERIFICATION GATES (JWT-simulated)
+================================================================================
+payload:
+  unauth_rejected=true
+  platform_sync_ok=true
+  platform_listed=true
+  company_sync_ok=true
+  company_hidden_unauthorized=true
+  unpublish_ok=true
+  platform_hidden_after_unpublish=true
+  certs_before=0
+  certs_after=0
+  certs_preserved=true
+
+Gates:
+  [x] RPCs + columns exist
+  [x] Platform sync → appears in csp_list_eligible_academy_courses
+  [x] Company course hidden for unauthorized seller (fail-closed; Agent 1 RPC still absent)
+  [x] Unpublish removes from active catalog
+  [x] Existing certifications preserved
+  [x] Unauthorized caller rejected
+
+Smoke catalog/studio rows cleaned after verify. Partner status restored to suspended.
+
+================================================================================
+LIVE UNAUTH
+================================================================================
+  /app/academy → 307
+  /app/academy/studio → 307
+  /platform/academy → 307
+  GET /api/academy-studio/overview?surface=platform → 401
+  GET /api/certified-sales-partner/academy/courses → 401
+
+================================================================================
+NOT CLAIMED
+================================================================================
+- Authenticated Platform/APP Studio UI E2E
+- Full interactive learn/practice/exam browser journey
+- Production list_seller_authorized_companies (Agent 1)
+- Production publisher-roles SQL (separate YES)
+
+================================================================================
+NEXT
+================================================================================
+1. Owner YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 after Staging publisher green
+   (Staging publisher roles now applied — see publisher Staging RESULT)
+2. Agent 1: promote list_seller_authorized_companies to Production
+3. Authenticated Production customer journey → only then OVERALL_COMPLETE=true
+
+END OF RESULT.

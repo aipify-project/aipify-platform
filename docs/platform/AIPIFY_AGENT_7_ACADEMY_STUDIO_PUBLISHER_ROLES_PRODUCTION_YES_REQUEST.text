@@ -8,16 +8,27 @@ APPROVAL TOKEN (owner must quote exactly)
   YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
 
 Do not apply with the Staging token.
-Staging must pass under YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 first
-(see AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_YES_REQUEST.text).
+Staging already applied under YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+(see AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_APPLY_RESULT.text).
+
+================================================================================
+STAGING GATES (passed)
+================================================================================
+  unauth_rejected=true
+  platform_create_ok=true · platform_publish_ok=true
+  company_create_ok=true · company_stamp_kind=company · company_stamp_org_match=true
+  other_org_mutate_blocked=true
+  non_admin_app_denied=true
+  export_non_super_blocked=true
+  publisher helpers LIVE on Staging
 
 ================================================================================
 DEPENDENCIES (Production)
 ================================================================================
 1) Academy Studio foundation (phase 284) — PRESENT on Production
-2) YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 — REQUIRED BEFORE THIS PACK
-   (app surface filters + company stamp need csp_issuer_* columns)
-3) Staging publisher-roles gates green
+2) YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 — APPLIED
+   (csp_issuer_* columns LIVE on Production)
+3) Staging publisher-roles gates — GREEN
 
 ================================================================================
 SQL ARTIFACTS (exact — re-verify SHA256 before apply)
@@ -37,11 +48,17 @@ GitHub merge introducing candidates + APP/Platform publish UI:
   https://github.com/aipify-project/aipify-platform/pull/1138
   commit 49e78690fab16d1d91d9e60847d5e2b4e91d7e51
 
+Apply RESULT commit: 8287557e4
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_APPLY_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_YES_REQUEST.text
+
 ================================================================================
 APPLY ORDER (Production)
 ================================================================================
-1. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 and apply/verify
-2. Owner quotes YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 → Staging green
+1. DONE: YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 applied + gates green
+2. DONE: YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 applied + gates green
 3. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
 4. Re-verify local SHA256 == above
 5. npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file \
@@ -61,7 +78,6 @@ IMPACT
 ================================================================================
 NOT THIS PACK
 ================================================================================
-- Seller catalog sync Production apply (separate token)
 - Agent 1 list_seller_authorized_companies
 
 END OF PRODUCTION YES REQUEST.
