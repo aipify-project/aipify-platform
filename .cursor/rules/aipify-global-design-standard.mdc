@@ -49,6 +49,17 @@ Design rules ship through **reusable components and shared formatting functions*
 - **Do** correct deviations when the panel is already being worked in the current task.
 - Surface-specific IA (Platform, Super Admin, Partners, public site) may differ; APP customer surfaces follow this standard.
 
+## Public website customer copy (owner 18.12.2026)
+
+Keep the approved public design, Kompis graphics, header, footer, typography, and light purple identity. Do not start a full public redesign.
+
+- Public pages keep the existing public width. Legal pages use a readable line length. Do **not** force APP `APP_CONTENT_MAX_WIDTH_PX = 1560` onto the public legal reading column.
+- Customer-facing public copy uses Aipify, Kompis/Buddy, Sales Partner, and Aipifys selgerprogram. Do not show Growth Partners, Certified Sales Partner, Core, RPC, tenant, or other developer labels on public commercial surfaces.
+- Product names, prices, quotas, currency, VAT, and availability come from the approved public catalog. Missing price is unavailable, never free. Closed checkout shows «Ikke tilgjengelig for bestilling nå» plus a real contact path.
+- No hardcoded customer, domain, product-allowlist, commission rate, or fixture identity in public copy, fallback, or JSON-LD.
+- Legal drafts stay marked as drafts until owner/legal approval. Do not publish candidate legal text as binding.
+- Norwegian public copy is the source of truth for commercial pages; other active locales must be complete translations, not leftover Norwegian or English body.
+
 ## Acceptance gate (every task)
 
 A task is **not done** until design control is checked alongside function and i18n:

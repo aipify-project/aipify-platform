@@ -85,7 +85,7 @@ export function assertPartnerCtaHrefsSeparated(hrefs: {
   if (!hrefs.becomeSeller.startsWith("/growth-partners")) {
     throw new Error("become_seller_must_target_growth_partners");
   }
-  if (hrefs.certifiedSalesPartner !== "/certified-sales-partner") {
+  if (!hrefs.certifiedSalesPartner.startsWith("/certified-sales-partner")) {
     throw new Error("certified_sales_partner_href_mismatch");
   }
   return { ok: true };

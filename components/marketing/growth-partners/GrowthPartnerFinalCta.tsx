@@ -3,6 +3,7 @@ import type { GrowthPartnersPageRedesignLabels } from "./types";
 
 type Props = {
   finalCta: GrowthPartnersPageRedesignLabels["finalCta"];
+  contactHref: string;
 };
 
 /**
@@ -10,7 +11,7 @@ type Props = {
  * (Kompis illustration). Does not redesign the shared component; growth-partners
  * only. Apply + contact CTAs preserved.
  */
-export default function GrowthPartnerFinalCta({ finalCta }: Props) {
+export default function GrowthPartnerFinalCta({ finalCta, contactHref }: Props) {
   const slogan =
     typeof finalCta.brandSignature === "string" && finalCta.brandSignature.trim()
       ? finalCta.brandSignature.trim()
@@ -26,7 +27,7 @@ export default function GrowthPartnerFinalCta({ finalCta }: Props) {
           secondary: finalCta.secondary,
         }}
         primaryHref="#seller-application-form"
-        secondaryHref="/contact/support"
+        secondaryHref={contactHref}
         analyticsPrefix="seller_recruitment_final"
       />
       <p className="pb-2 pt-3 text-center text-sm font-semibold tracking-wide text-[#7C3AED]">

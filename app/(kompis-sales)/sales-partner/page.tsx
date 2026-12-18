@@ -6,8 +6,8 @@ import { loadPublicPlatformRouteContext } from "@/lib/marketing/public-platform/
 export async function generateMetadata(): Promise<Metadata> {
   const { labels, locale } = await loadPublicPlatformRouteContext();
   return {
-    title: `${labels.salesPartner.eyebrow} · ${labels.salesPartner.title}`,
-    description: labels.salesPartner.subtitle,
+    title: labels.salesPartner.seoTitle || `${labels.salesPartner.eyebrow} · ${labels.salesPartner.title}`,
+    description: labels.salesPartner.seoDescription || labels.salesPartner.subtitle,
     alternates: { canonical: "https://aipify.ai/sales-partner" },
     openGraph: {
       title: labels.salesPartner.title,

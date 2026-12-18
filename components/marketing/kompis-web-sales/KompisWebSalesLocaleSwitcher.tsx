@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   publicFooterLocaleOptions,
   type PublicFooterEnabledLocale,
@@ -28,6 +28,8 @@ export default function KompisWebSalesLocaleSwitcher({
   languageSwitchFailed,
 }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [pending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,6 +53,10 @@ export default function KompisWebSalesLocaleSwitcher({
           return;
         }
         setError(null);
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("lang", next);
+        const hash = typeof window !== "undefined" ? window.location.hash : "";
+        router.replace(`${pathname}?${params.toString()}${hash}`);
         router.refresh();
       } catch {
         setError(languageSwitchFailed);

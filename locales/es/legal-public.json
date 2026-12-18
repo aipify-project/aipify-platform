@@ -2,7 +2,7 @@
   "privacyPage": {
     "title": "Política de privacidad",
     "updated": "Última actualización: noviembre de 2026",
-    "draftNotice": "Esta política describe cómo Aipify Group AS trata datos personales en Aipify. Es un borrador profesional pendiente de revisión jurídica del propietario. No inventa certificaciones, calendarios de conservación ni subencargados con nombre.",
+    "draftNotice": "Este es un borrador de trabajo. No es un aviso de privacidad vinculante hasta que se publique una versión aprobada.",
     "metaDescription": "Cómo Aipify Group AS trata datos personales de Aipify — titularidad del cliente, metadatos primero y contacto.",
     "sections": {
       "controller": {
@@ -43,7 +43,7 @@
       },
       "security": {
         "title": "Seguridad",
-        "body": "El acceso es por roles. Los datos del inquilino están aislados. Las acciones sensibles requieren aprobación humana. Registramos eventos de seguridad. No afirmamos certificaciones nominadas aquí sin verificación."
+        "body": "El acceso es por roles. Los datos del espacio de trabajo del cliente están aislados. Las acciones sensibles requieren aprobación humana. Registramos eventos de seguridad. En esta página no afirmamos certificaciones nominadas."
       },
       "rights": {
         "title": "Sus derechos",
@@ -66,7 +66,7 @@
   "termsPage": {
     "title": "Términos de servicio",
     "updated": "Última actualización: noviembre de 2026",
-    "draftNotice": "Estos términos describen la licencia para usar Aipify. Son un borrador profesional pendiente de revisión jurídica. El pago y los reembolsos siguen la página de suscripción y el facturado real cuando el checkout esté activado. Aipify Group AS no garantiza la aprobación de ningún proveedor de pagos.",
+    "draftNotice": "Este es un borrador de trabajo. No son términos vinculantes hasta que se publique una versión aprobada. El pago y los reembolsos siguen la página de suscripción y reembolso.",
     "metaDescription": "Términos de licencia de Aipify, software propietario de Aipify Group AS.",
     "sections": {
       "parties": {
@@ -114,20 +114,20 @@
   "cookiesPage": {
     "title": "Política de cookies",
     "updated": "Última actualización: noviembre de 2026",
-    "draftNotice": "Borrador pendiente de revisión jurídica. Esta página no introduce rastreadores publicitarios nuevos.",
+    "draftNotice": "Este es un borrador de trabajo. No es un aviso de cookies vinculante hasta que se publique una versión aprobada.",
     "metaDescription": "Cookies de Aipify: sesión esencial y preferencia de idioma.",
     "sections": {
       "what": {
         "title": "Qué usamos",
-        "body": "Aipify usa cookies propias necesarias para el sitio: sesión y autenticación, y una cookie de idioma."
+        "body": "Aipify usa cookies propias necesarias para el sitio: sesión y autenticación, la cookie de idioma aipify-locale y la cookie de consentimiento aipify-analytics-consent. Si acepta la analítica, puede cargarse Google Analytics. La analítica no se carga antes de que usted acepte."
       },
       "consent": {
         "title": "Consentimiento",
-        "body": "Las cookies esenciales son necesarias para el servicio. La analítica opcional, si se activa más adelante, solo se ejecutará tras un mecanismo de consentimiento documentado."
+        "body": "Las cookies esenciales son necesarias para el servicio. La analítica opcional solo se ejecuta después de aceptar la analítica en la elección de privacidad. Puede cambiar esa elección más adelante con Ajustes de privacidad."
       },
       "control": {
         "title": "Sus controles",
-        "body": "Puede borrar cookies en el navegador. Bloquear las esenciales puede impedir el inicio de sesión."
+        "body": "Puede abrir Ajustes de privacidad para cambiar la elección de analítica, o borrar cookies en el navegador. Bloquear las esenciales puede impedir el inicio de sesión."
       },
       "contact": {
         "title": "Contacto",
@@ -138,7 +138,7 @@
   "subscriptionPolicyPage": {
     "title": "Suscripción y reembolsos",
     "updated": "Última actualización: noviembre de 2026",
-    "draftNotice": "Borrador pendiente de revisión jurídica y alineación con los términos de facturación en vivo. No se afirma que el checkout esté en vivo. Aipify Group AS no garantiza que un proveedor de pagos apruebe una solicitud.",
+    "draftNotice": "Este es un borrador de trabajo. No es vinculante hasta que se publique una versión aprobada. El pedido de pago no está abierto en esta página.",
     "metaDescription": "Cómo funcionan las suscripciones, facturas, cancelación y reembolsos de Aipify cuando la facturación está activada.",
     "sections": {
       "issuer": {
@@ -147,11 +147,11 @@
       },
       "plans": {
         "title": "Planes",
-        "body": "Los precios de catálogo publicados excluyen el IVA salvo que se indique lo contrario. Los precios ausentes se muestran como no disponibles, nunca como cero."
+        "body": "Los precios de catálogo publicados excluyen el IVA salvo que se indique lo contrario. Cuando un precio no está publicado, se muestra como no disponible."
       },
       "recurring": {
         "title": "Facturación recurrente",
-        "body": "Cuando el checkout está activo, las suscripciones se renuevan según el intervalo mostrado en la compra. Un pago fallido puede pausar el servicio tras cualquier periodo de gracia de los términos en vivo. No inventamos aquí la duración de la gracia."
+        "body": "Cuando el pedido está abierto, las suscripciones se renuevan según el intervalo mostrado en la compra. Un pago fallido puede pausar el servicio tras el periodo de gracia indicado en el acuerdo vigente. El periodo de gracia se publica solo cuando está confirmado jurídicamente."
       },
       "cancel": {
         "title": "Cancelación",
@@ -170,7 +170,7 @@
   "dpaPage": {
     "title": "Tratamiento de datos",
     "updated": "Última actualización: noviembre de 2026",
-    "draftNotice": "Borrador de términos de tratamiento pendiente de revisión jurídica. No es un DPA firmado. Los clientes Enterprise pueden solicitar un acuerdo firmado en contact@aipify.ai.",
+    "draftNotice": "Este es un borrador de trabajo. No es un acuerdo de tratamiento firmado. Las organizaciones pueden solicitar un acuerdo en contact@aipify.ai.",
     "metaDescription": "Cómo Aipify Group AS trata datos del inquilino como encargado.",
     "sections": {
       "scope": {

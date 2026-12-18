@@ -38,7 +38,8 @@ const calculator = readFileSync(
   "utf8",
 );
 assert.match(calculator, /useState\(""\)/);
-assert.match(calculator, /currency:\s*"NOK"/);
+assert.match(calculator, /currency/);
+assert.doesNotMatch(calculator, /currency:\s*"NOK"/);
 assert.doesNotMatch(calculator, /useState\("500"\)/);
 
 const normalizeHash = readFileSync(
@@ -79,7 +80,7 @@ for (const locale of LOCALES) {
   const faq = section.faq as { items?: unknown[] };
   assert.ok(
     hero.freeBadge &&
-      /free|gratis|bezpłat|bezpłatne|безкоштов|безоплат|Gratis|darmow/i.test(hero.freeBadge),
+      /free|gratis|gratuita|bezpłat|bezpłatne|безкоштов|безоплат|Gratis|darmow/i.test(hero.freeBadge),
   );
   assert.ok(form.title && form.intro);
   assert.ok(Array.isArray(faq.items) && faq.items.length === 12);

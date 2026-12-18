@@ -65,7 +65,22 @@ export type SalesPartnerLandingLabels = {
   segmentBusinessTitle: string;
   segmentBusiness: string;
   howTitle: string;
-  howSteps: string[];
+  howSteps: Array<string | { title: string; body: string }>;
+  heroBody: string;
+  tagline: string;
+  benefitsIntro: string;
+  featureItems: Array<{ title: string; body: string }>;
+  segmentsIntro: string;
+  experienceAdminPoints: string[];
+  experienceSellerPoints: string[];
+  kompisHelp: string;
+  integrationsIntro: string;
+  calculatorAnnual: string;
+  calculatorAfterCommission: string;
+  calculatorInvalid: string;
+  plansUnavailableNote: string;
+  seoTitle: string;
+  seoDescription: string;
   experienceTitle: string;
   experienceBody: string;
   experienceAdminTitle: string;
@@ -99,6 +114,7 @@ export type SalesPartnerLandingLabels = {
   plansFeatureCapacity: string;
   plansInterestCta: string;
   plansPriceUnavailable: string;
+  plansYearSuffix: string;
   plansExVatHint: string;
   /** Optional sales conversation — never the primary purchase path. */
   salesContactCta: string;
@@ -148,6 +164,38 @@ function strList(value: unknown, fallback: string[]): string[] {
   return out.length > 0 ? out : fallback;
 }
 
+function howStepList(
+  value: unknown,
+  fallback: Array<string | { title: string; body: string }>,
+): Array<string | { title: string; body: string }> {
+  if (!Array.isArray(value)) return fallback;
+  const out: Array<string | { title: string; body: string }> = [];
+  for (const item of value) {
+    if (typeof item === "string" && item.trim()) {
+      out.push(item.trim());
+      continue;
+    }
+    if (item && typeof item === "object") {
+      const title = str((item as { title?: unknown }).title);
+      const body = str((item as { body?: unknown }).body);
+      if (title && body) out.push({ title, body });
+    }
+  }
+  return out.length > 0 ? out : fallback;
+}
+
+function pairList(value: unknown): Array<{ title: string; body: string }> {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const title = str((item as { title?: unknown }).title);
+      const body = str((item as { body?: unknown }).body);
+      return title && body ? { title, body } : null;
+    })
+    .filter((row): row is { title: string; body: string } => row != null);
+}
+
 function faqList(value: unknown): Array<{ q: string; a: string }> {
   if (!Array.isArray(value)) return [];
   return value
@@ -160,7 +208,18 @@ function faqList(value: unknown): Array<{ q: string; a: string }> {
     .filter((row): row is { q: string; a: string } => row != null);
 }
 
-export function parsePublicPlatformLabels(marketing: Record<string, unknown>): PublicPlatformLabels {
+function withPublicLocale(path: string, locale: string): string {
+  const hashIndex = path.indexOf("#");
+  const hash = hashIndex >= 0 ? path.slice(hashIndex) : "";
+  const base = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
+  const separator = base.includes("?") ? "&" : "?";
+  return `${base}${separator}lang=${encodeURIComponent(locale)}${hash}`;
+}
+
+export function parsePublicPlatformLabels(
+  marketing: Record<string, unknown>,
+  locale = "en",
+): PublicPlatformLabels {
   const root = (marketing.publicPlatform ?? {}) as Record<string, unknown>;
   const nav = (root.nav ?? {}) as Record<string, unknown>;
   const home = (root.home ?? {}) as Record<string, unknown>;
@@ -263,8 +322,29 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         sp.segmentBusiness,
         "Build an ambassador or partner sales layer around your offerings.",
       ),
+      heroBody: str(sp.heroBody, ""),
+      tagline: str(sp.tagline, ""),
+      benefitsIntro: str(sp.benefitsIntro, ""),
+      featureItems: pairList(sp.featureItems),
+      segmentsIntro: str(sp.segmentsIntro, ""),
+      experienceAdminPoints: strList(sp.experienceAdminPoints, []),
+      experienceSellerPoints: strList(sp.experienceSellerPoints, []),
+      kompisHelp: str(sp.kompisHelp, ""),
+      integrationsIntro: str(sp.integrationsIntro, ""),
+      calculatorAnnual: str(sp.calculatorAnnual, "Turnover per year at the same activity level"),
+      calculatorAfterCommission: str(
+        sp.calculatorAfterCommission,
+        "After commission, before other costs",
+      ),
+      calculatorInvalid: str(sp.calculatorInvalid, "Enter valid numbers to see the calculation example."),
+      plansUnavailableNote: str(
+        sp.plansUnavailableNote,
+        "Not available to order right now. Contact us and we will help you with the next step.",
+      ),
+      seoTitle: str(sp.seoTitle, ""),
+      seoDescription: str(sp.seoDescription, ""),
       howTitle: str(sp.howTitle, "How It Works"),
-      howSteps: strList(sp.howSteps, [
+      howSteps: howStepList(sp.howSteps, [
         "Connect a supported store or configure supported products in Aipify.",
         "Import draft products and review them before they go live.",
         "Configure product and variant commissions.",
@@ -340,8 +420,9 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       plansInterestCta: str(sp.plansInterestCta, "Continue with this package"),
       plansPriceUnavailable: str(
         sp.plansPriceUnavailable,
-        "Price publishes when purchase is available. Capacity is shown now.",
+        "The price is shown when it is published.",
       ),
+      plansYearSuffix: str(sp.plansYearSuffix, "/ year"),
       plansExVatHint: str(sp.plansExVatHint, "excl. VAT"),
       salesContactCta: str(sp.salesContactCta, "Talk to sales"),
       faqTitle: str(sp.faqTitle, "Sales Partner FAQ"),
@@ -365,10 +446,8 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         "Choose the capacity that fits your team. Continue to registration — payment opens when checkout is authorized. Need help? Kompis is here for you.",
       ),
       finalCta: str(sp.finalCta, "Choose a package"),
-      distinctFromGrowth: str(
-        sp.distinctFromGrowth,
-        "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
-      ),
+      distinctFromGrowth:
+        typeof sp.distinctFromGrowth === "string" ? sp.distinctFromGrowth.trim() : "",
       shopifyStatus: str(
         sp.shopifyStatus,
         "Shopify connection is being established. Not yet available in the Shopify App Store.",
@@ -384,16 +463,16 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       tiktokOmittedNote: str(sp.tiktokOmittedNote, ""),
     },
     hrefs: {
-      home: "/",
-      products: "/#products",
-      salesPartner: "/sales-partner",
-      howItWorks: "/#how",
-      pricing: "/sales-partner#plans",
-      growthPartners: "/growth-partners",
-      buddyWeb: "/kompis-web",
-      login: "/login",
-      start: "/start",
-      contact: "/contact/support",
+      home: withPublicLocale("/", locale),
+      products: withPublicLocale("/#products", locale),
+      salesPartner: withPublicLocale("/sales-partner", locale),
+      howItWorks: withPublicLocale("/#how", locale),
+      pricing: withPublicLocale("/sales-partner#plans", locale),
+      growthPartners: withPublicLocale("/growth-partners", locale),
+      buddyWeb: withPublicLocale("/kompis-web", locale),
+      login: withPublicLocale("/login", locale),
+      start: withPublicLocale("/start", locale),
+      contact: withPublicLocale("/contact/support", locale),
     },
   };
 }

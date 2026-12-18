@@ -7520,49 +7520,49 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Aipify sælgerprogram — Bliv Aipify-sælger",
-      "description": "Ansøg gratis om at blive Aipify-sælger. Repræsenter godkendte Aipify-produkter, gennemfør træning og tjen engangsprovision på kvalificerede salg."
+      "title": "Bliv sælger for Aipify | Aipify",
+      "description": "Bliv sælger for Aipify. Din indsats. Dine muligheder. Ansøg gratis, gennemfør oplæring og tjen provision på kvalificerede salg."
     },
     "breadcrumbs": {
       "home": "Hjem",
       "current": "Aipify sælgerprogram"
     },
     "hero": {
-      "eyebrow": "AIPIFY SÆLGERPROGRAM",
+      "eyebrow": "AIPIFYS SÆLGERPROGRAM",
       "headline": "Bliv sælger for Aipify",
-      "copy": "Repræsenter innovative digitale produkter, hjælp virksomheder med at vokse, og skab dine egne indtjeningsmuligheder gennem kvalificerede salg.",
-      "freeBadge": "Gratis at blive sælger – ingen registreringsafgift.",
+      "copy": "Hjælp virksomheder med at opdage smarte digitale løsninger, byg dine egne kunderelationer og tjen provision på dine salg.",
+      "freeBadge": "Gratis at ansøge",
       "supportingLine": "",
       "primaryCta": "Bliv sælger for Aipify",
-      "secondaryCta": "Se hvordan det fungerer",
+      "secondaryCta": "Se, hvordan det virker",
       "keyPoints": [
         {
-          "text": "Gratis at blive sælger – ingen registreringsafgift."
+          "text": "Gratis at ansøge"
         },
         {
-          "text": "Dit eget professionelle sælgerpanel."
+          "text": "Dit eget sælgerpanel"
         },
         {
-          "text": "Personlige salgslinks og markedsføringsmateriale."
+          "text": "Salgsoplæring og certificering"
         },
         {
-          "text": "Salgsuddannelse og certificering."
+          "text": "Personlige salgslinks"
         },
         {
-          "text": "Provision på kvalificerede salg."
+          "text": "Marketingmateriale"
         },
         {
-          "text": "Vejledning og support fra Aipify."
+          "text": "Vejledning fra Aipify"
         }
       ],
       "secondaryHeadline": "Din indsats. Dine muligheder.",
       "brandSignature": "Aipify works for you."
     },
     "form": {
-      "title": "Ansøg om at blive Aipify-sælger",
+      "title": "Ansøg om at blive sælger for Aipify",
       "stepAbout": "Om dig",
-      "stepBusiness": "Virksomhed",
-      "stepAccount": "Konto",
+      "stepBusiness": "Din virksomhed",
+      "stepAccount": "Konto og vilkår",
       "stepCounter": "Trin {current} af {total}",
       "continue": "Fortsæt",
       "back": "Tilbage",
@@ -7616,18 +7616,18 @@
       "phoneNumber": "Telefonnummer",
       "email": "E-mail",
       "checkboxRegisteredBusiness": "Jeg bekræfter, at jeg driver virksomhed gennem en registreret virksomhed.",
-      "checkboxCertification": "Jeg forstår, at jeg skal gennemføre Aipify-uddannelse og certificering, før jeg kan blive aktiv sælger.",
+      "checkboxCertification": "Jeg forstår, at jeg skal gennemføre nødvendig oplæring og certificering, før jeg kan sælge.",
       "checkboxInfoAccurate": "Jeg bekræfter, at de oplysninger, jeg giver, er korrekte.",
       "checkboxTerms": "Jeg accepterer",
       "termsLinkLabel": "vilkårene for Growth Partner",
-      "submit": "Ansøg om at blive Aipify-sælger",
+      "submit": "Send ansøgning",
       "submitting": "Sender din ansøgning…",
       "errorGeneric": "Noget gik galt. Prøv igen.",
       "errorPasswordMismatch": "Adgangskoderne skal være ens og mindst 8 tegn.",
       "errorRequired": "Dette felt er påkrævet.",
       "legalNote": "Ved at registrere dig bekræfter du, at du driver selvstændig virksomhed, selv er ansvarlig for dine skatte- og indberetningsforpligtelser og repræsenterer Aipify Group AS professionelt.",
-      "successTitle": "Ansøgning modtaget",
-      "successBody": "Tak fordi du søger om at blive Aipify-sælger. Vi har gemt din ansøgning og sender en bekræftelse til den e-mailadresse, du brugte. Salgsrettigheder gives først efter vurdering og påkrævet certificering. Ansøgningen opretter ikke en betalt kundelicens.",
+      "successTitle": "Tak for din ansøgning!",
+      "successBody": "Vi har modtaget den og giver dig besked om næste skridt. Din ansøgning er modtaget og venter på behandling.",
       "successReferenceLabel": "Ansøgningsreference",
       "successNextStepsTitle": "Dine næste trin",
       "successNextSteps": [
@@ -7641,7 +7641,7 @@
       "errorExistingAccount": "Der findes allerede en konto med denne e-mailadresse. Log ind med din adgangskode for at fortsætte ansøgningen.",
       "errorEmailConfirmRequired": "Bekræft e-mailen fra beskeden, vi sendte, og log derefter ind for at fuldføre din sælgeransøgning.",
       "errorSignInRequired": "Log ind med din Aipify-konto for at indsende ansøgningen.",
-      "signedInHint": "Velkommen tilbage! Din sælgeransøgning knyttes til din eksisterende Aipify-konto. Du behøver ikke oprette en ny konto.",
+      "signedInHint": "Velkommen tilbage! Vi knytter ansøgningen til din konto. Du behøver ikke oprette en ny konto.",
       "passwordStrength": {
         "weak": "Svag adgangskode",
         "fair": "Middel adgangskode",
@@ -7650,7 +7650,7 @@
         "match": "Adgangskoderne er ens",
         "mismatch": "Adgangskoderne er ikke ens"
       },
-      "intro": "Fortæl os lidt om dig selv og din virksomhed. Vi vurderer ansøgningen og giver dig besked om næste skridt.",
+      "intro": "Fortæl os lidt om dig og din virksomhed. Vi vurderer ansøgningen og giver dig besked om næste skridt.",
       "signedOutHint": "Har du allerede en Aipify-konto? Log ind for at knytte din sælgeransøgning til din eksisterende konto."
     },
     "split": {
@@ -7677,10 +7677,10 @@
       }
     },
     "portalPreview": {
-      "title": "Dit sælgerarbejdsområde",
-      "subtitle": "Efter godkendelse får berettigede sælgere værktøjer til salgsaktivitet, produkter, uddannelse og support — i henhold til deres rettigheder.",
-      "chromeLabel": "Sælgerarbejdsområde",
-      "illustrationCaption": "Illustrativt layout — ikke live private data.",
+      "title": "Dit eget sælgerpanel",
+      "subtitle": "Når du er godkendt, finder du de salgsværktøjer, der er tilgængelige for dig i sælgerpanelet. Følg dit salgsarbejde, og lær mere om produkterne.",
+      "chromeLabel": "Sælgerpanel",
+      "illustrationCaption": "Eksempel på sælgerpanelet",
       "tabs": {
         "leads": "Aktivitet",
         "commissions": "Provision",
@@ -7730,46 +7730,46 @@
           "Supportvejledning"
         ]
       },
-      "previewNote": "Illustration af verificerede sælgerfunktioner. Ingen fabrikerede resultater eller private data.",
+      "previewNote": "Eksempel på sælgerpanelet. Tal og kunder vises ikke her.",
       "capabilities": [
         {
-          "title": "Dashboard og salgsaktivitet",
-          "body": "Følg din salgsaktivitet og næste skridt ét sted.",
+          "title": "Overblik og resultater",
+          "body": "Følg dit salgsarbejde og dine resultater.",
           "icon": "nav.dashboard"
         },
         {
-          "title": "Kunder og leads",
-          "body": "Hold styr på leads og kunder, du arbejder med.",
+          "title": "Kunder og salgsmuligheder",
+          "body": "Hold overblik over kunder og salgsmuligheder.",
           "icon": "sales.leads"
         },
         {
           "title": "Personlige salgslinks",
-          "body": "Del godkendte produkter med personlige henvisningslinks.",
+          "body": "Del de produkter, du kan sælge, med egne links.",
           "icon": "sales.referral"
         },
         {
-          "title": "Produktkatalog",
-          "body": "Gennemse produkter, du har ret til at repræsentere.",
+          "title": "Produkter du kan sælge",
+          "body": "Se de produkter, du har adgang til at sælge.",
           "icon": "product.generic"
         },
         {
-          "title": "Markedsføringsmateriale",
+          "title": "Marketingmateriale",
           "body": "Brug godkendte billeder og salgsressourcer.",
           "icon": "comm.marketing"
         },
         {
-          "title": "Sales Academy og certificering",
-          "body": "Gennemfør nødvendig uddannelse og certificering.",
+          "title": "Kurser og certificering",
+          "body": "Gennemfør oplæring og certificering.",
           "icon": "comm.academy"
         },
         {
-          "title": "Provision og salgsresultater",
-          "body": "Gennemgå provisionsstatus og salgshistorik.",
+          "title": "Provision og udbetalinger",
+          "body": "Følg provision og udbetalinger efter aftalen.",
           "icon": "sales.finance"
         },
         {
-          "title": "Support og kommunikation",
-          "body": "Få vejledning via tilgængelige Aipify-supportkanaler.",
+          "title": "Beskeder og hjælp",
+          "body": "Få vejledning, og spørg Kompis, hvis du er i tvivl om noget.",
           "icon": "comm.support"
         }
       ]
@@ -7784,17 +7784,17 @@
         },
         {
           "title": "Lær med Aipify",
-          "description": "Gennemfør nødvendig salgsuddannelse.",
+          "description": "Gennemfør den oplæring, du har brug for, for at kende produkterne.",
           "icon": "comm.academy"
         },
         {
           "title": "Bliv godkendt",
-          "description": "Opfyld kravene til certificering og godkendelse.",
+          "description": "Gennemfør kravene til godkendelse og certificering.",
           "icon": "status.verified"
         },
         {
           "title": "Start salget",
-          "description": "Brug dine salgsværktøjer og skab egne muligheder.",
+          "description": "Brug dine salgsværktøjer, og byg dine egne kunderelationer.",
           "icon": "sales.revenue"
         }
       ]
@@ -7816,24 +7816,24 @@
     },
     "commission": {
       "title": "Tjen provision på kvalificerede salg",
-      "intro": "Du får aftalt engangsprovision når et salg opfylder betingelserne. Der er ingen løbende provision på fornyelser. Faktiske satser og udbetalinger følger den gældende sælgeraftale.",
-      "rulesTitle": "Sådan fungerer kvalificering",
+      "intro": "Du tjener aftalt engangsprovision, når et salg opfylder vilkårene. Provisionssatser og udbetaling følger den gældende sælgeraftale.",
+      "rulesTitle": "Hvornår optjener du provision?",
       "rules": [
-        "Engangsprovision på kvalificerede verificerede produktsalg — ikke rekrutteringsbelønninger.",
-        "Månedlige abonnementer kvalificerer typisk efter den anden vellykkede betalte periode.",
-        "Årlige abonnementer kvalificerer typisk efter den første bekræftede årsbetaling.",
-        "Engangskøb kvalificerer efter en verificeret kvalificerende betaling.",
-        "Refusioner og chargebacks justerer provisionsstatus; historik bevares.",
-        "Udbetalinger er manuelle ifølge sælgeraftalen. Gratisplaner giver ikke provision.",
-        "Der er ingen provision for at rekruttere andre sælgere.",
-        "Indkomst er ikke garanteret — resultatet afhænger af kvalificerede salg og gældende aftale."
+        "Månedsabonnement: Efter at kunden har gennemført sin anden vellykkede betaling.",
+        "Årsabonnement: Efter at kundens første årsbetaling er bekræftet.",
+        "Engangskøb: Efter bekræftet betaling, der opfylder salgsbetingelserne.",
+        "Gratisabonnement: Giver ikke provision.",
+        "Provisionen er en engangsprovision. Du får ikke ny provision på fornyelser.",
+        "Provision optjenes på produktsalg, ikke ved at rekruttere andre sælgere.",
+        "Ved refundering eller tilbageført betaling kan provisionen justeres i tråd med sælgeraftalen.",
+        "Udbetaling sker efter den gældende sælgeraftale."
       ],
       "lifecycleTitle": "Fra salg til udbetaling",
       "lifecycleStages": [
-        "Verificeret kvalificerende salg",
-        "Provision registreres som afventende eller kvalificeret",
-        "Justering efter refusion hvis nødvendigt",
-        "Manuel udbetaling ifølge aftale"
+        "Salget registreres",
+        "Provisionen venter på, at vilkårene opfyldes",
+        "Provisionen optjenes, når kravene er opfyldt",
+        "Udbetaling efter aftale"
       ],
       "exampleTitle": "Illustrerende eksempel",
       "exampleRows": [
@@ -7850,34 +7850,35 @@
           "value": "Kun illustration"
         }
       ],
-      "disclaimer": "Indkomst er ikke garanteret. Faktisk provision afhænger af kvalificerede salg og gældende aftale.",
+      "disclaimer": "Regneeksempel, ikke en indkomstprognose. Faktisk provision følger den gældende sælgeraftale.",
       "calculator": {
         "title": "Se dine muligheder",
         "salesLabel": "Antal kvalificerede salg pr. måned",
-        "amountLabel": "Provision pr. salg",
-        "monthlyTotal": "Eksempel pr. måned",
-        "annualTotal": "Eksempel pr. år",
-        "computeHint": "Indtast dine egne tal.",
-        "disclaimer": "Dette er et regneeksempel med selvvalgte tal, ikke en indtjeningsprognose. Faktisk provision følger den gældende sælgeraftale."
+        "amountLabel": "Provision pr. salg ({currency})",
+        "monthlyTotal": "Provision pr. måned",
+        "annualTotal": "Provision pr. år ved samme aktivitet",
+        "computeHint": "Indtast dine egne tal for at se et regneeksempel.",
+        "disclaimer": "Regneeksempel, ikke en indkomstprognose. Faktisk provision følger den gældende sælgeraftale.",
+        "invalid": "Indtast gyldige tal for at se regneeksemplet."
       }
     },
     "requirements": {
       "title": "Hvem kan blive sælger?",
-      "copy": "Programmet er for registrerede virksomheder og enkeltmandsvirksomheder der ønsker at repræsentere Aipify professionelt. Ansøgninger vurderes, og nødvendig træning og godkendelse skal være gennemført før salgsrettigheder tildeles. Dette er et selvstændigt provisionsbaseret samarbejde, ikke en ansættelse.",
+      "copy": "Sælgerprogrammet er for dig, der driver en registreret virksomhed og vil repræsentere Aipify professionelt. Du ansøger om at blive sælger, gennemfører nødvendig oplæring og opfylder kravene til godkendelse, før du kan begynde at sælge.",
       "cards": [
         {
           "title": "Registreret virksomhed",
-          "body": "Du driver gennem en registreret virksomhed og kan repræsentere Aipify professionelt.",
+          "body": "Du driver gennem en registreret virksomhed.",
           "icon": "product.kompis_business"
         },
         {
-          "title": "Godkendelse og certificering",
-          "body": "Salgsrettigheder kræver gennemført uddannelse, certificering og godkendelse fra Aipify.",
+          "title": "Oplæring og godkendelse",
+          "body": "Du gennemfører nødvendig oplæring og certificering.",
           "icon": "status.verified"
         },
         {
-          "title": "Professionel adfærd",
-          "body": "Du følger Aipifys sælgervilkår og kommunikerer produkter korrekt.",
+          "title": "Professionel sælger",
+          "body": "Du følger sælgervilkårene og giver kunderne korrekt information om produkterne.",
           "icon": "nav.security"
         }
       ],
@@ -7922,62 +7923,62 @@
       ]
     },
     "faq": {
-      "title": "Ofte stillede spørgsmål",
+      "title": "Spørgsmål og svar",
       "items": [
         {
           "question": "Er det gratis at blive sælger?",
-          "answer": "Ja. Der er ingen ansøgnings- eller registreringsafgift. Tredjepartsomkostninger uden for Aipify dækkes ikke."
+          "answer": "Ja, det er gratis at ansøge om at blive sælger for Aipify. Du skal opfylde kravene til godkendelse og oplæring, før du kan sælge."
         },
         {
-          "question": "Skal jeg have en registreret virksomhed?",
-          "answer": "Ja. Eksisterende krav om registreret selskab eller enkeltmandsvirksomhed gælder."
+          "question": "Skal jeg have en virksomhed?",
+          "answer": "Sælgerprogrammet er for dig, der driver gennem en registreret virksomhed."
         },
         {
           "question": "Er dette en ansættelse?",
-          "answer": "Nej. Dette er et selvstændigt provisionsbaseret sælgersamarbejde under aftale."
+          "answer": "Programmet er et selvstændigt, provisionsbaseret samarbejde. Det er ikke en ansættelse."
         },
         {
           "question": "Hvad kan jeg sælge?",
-          "answer": "Kun produkter der er godkendt til Aipify sælgerprogram. Tilgængelighed følger offentliggjort katalog."
+          "answer": "Du kan sælge de Aipify-produkter, der er godkendt til sælgerprogrammet, når du har fået de nødvendige salgsrettigheder."
         },
         {
-          "question": "Hvornår kan jeg begynde at sælge?",
-          "answer": "Efter vurdering af ansøgning og nødvendig træning, certificering og godkendelse."
+          "question": "Hvornår kan jeg begynde?",
+          "answer": "Du kan begynde at sælge, når ansøgningen er godkendt, og du har opfyldt kravene til oplæring og certificering."
         },
         {
           "question": "Hvordan tjener jeg provision?",
-          "answer": "Aftalt engangsprovision for kvalificerede verificerede produktsalg. Ingen rekrutteringsprovision og ingen løbende provision på fornyelser."
+          "answer": "Du får aftalt engangsprovision på produktsalg, der opfylder sælgervilkårene."
         },
         {
-          "question": "Hvornår optjenes provisionen?",
-          "answer": "Månedlige planer typisk efter den anden vellykkede betalte periode; årligt efter første bekræftede årsbetaling; engangssalg efter kvalificerende verificeret betaling. Udbetaling er separat og manuel ifølge aftale."
+          "question": "Hvornår optjener jeg provision?",
+          "answer": "For månedsabonnement optjener du provision efter kundens anden vellykkede betaling, for årsabonnement efter første bekræftede årsbetaling. Engangskøb følger produktets godkendte vilkår."
         },
         {
-          "question": "Hvad sker der ved refusion?",
-          "answer": "Provisionsstatus justeres ifølge reglerne. Historik bevares."
+          "question": "Hvad sker der, hvis en kunde får betalingen refunderet?",
+          "answer": "En refundering eller tilbageført betaling kan påvirke din provision i tråd med sælgeraftalen."
         },
         {
           "question": "Får jeg salgsværktøjer?",
-          "answer": "Godkendte sælgere får tilgængeligt sælgerarbejdsområde, personlige links, ressourcer og relevant træning efter adgang."
-        },
-        {
-          "question": "Er dette det samme som Sales Partner?",
-          "answer": "Nej. Aipify-sælgere repræsenterer Aipifys produkter. Sales Partner er et produkt for virksomheder der styrer egne sælgernetværk."
+          "answer": "Som godkendt sælger får du adgang til dit eget sælgerpanel med de salgsværktøjer, der er tilgængelige for dig: produkter, personlige salgslinks, marketingmateriale, oplæring og overblik over egne salg og provisioner."
         },
         {
           "question": "Hvordan får jeg hjælp?",
-          "answer": "Brug Aipifys autoriserede supportkanal og tilgængelig sælgervejledning."
+          "answer": "Spørg Kompis om hjælp, hvis du er i tvivl om noget. Du kan også kontakte os her på hjemmesiden."
+        },
+        {
+          "question": "Hvordan ansøger jeg, hvis jeg allerede har en Aipify-konto?",
+          "answer": "Log ind med din konto, så kan ansøgningen knyttes til din eksisterende konto."
         },
         {
           "question": "Er indkomsten garanteret?",
-          "answer": "Nej. Indkomst afhænger af kvalificerede salg og gældende aftale."
+          "answer": "Nej. Indkomsten afhænger af de salg, der opfylder vilkårene, og provisionen i sælgeraftalen."
         }
       ]
     },
     "finalCta": {
-      "title": "Din næste mulighed starter her.",
-      "subtitle": "Bliv en del af Aipifys sælgerprogram. Det er gratis at søge, og vi giver dig værktøjerne, du har brug for.",
-      "primary": "Bliv sælger for Aipify",
+      "title": "Klar til at blive sælger for Aipify?",
+      "subtitle": "Tag det første skridt i dag. Send din ansøgning, så giver vi dig besked om, hvad der sker videre.",
+      "primary": "Ansøg om at blive sælger",
       "secondary": "Kontakt os",
       "brandSignature": "Aipify works for you."
     },
@@ -8002,68 +8003,70 @@
       "title": "Alt du behøver for at komme i gang",
       "items": [
         {
+          "icon": "commission",
           "title": "Tjen provision",
-          "body": "Få aftalt provision på kvalificerede salg af Aipifys produkter.",
-          "icon": "commission"
+          "body": "Få aftalt provision, når dine salg opfylder vilkårene."
         },
         {
+          "icon": "academy",
           "title": "Aipify Sales Academy",
-          "body": "Opbyg produktviden og gennemfør nødvendig uddannelse og certificering.",
-          "icon": "academy"
+          "body": "Lær om produkterne, og gennemfør nødvendig oplæring og certificering."
         },
         {
+          "icon": "dashboard",
           "title": "Dit eget sælgerpanel",
-          "body": "Følg kunder, salgsaktivitet, provisioner og resultater.",
-          "icon": "dashboard"
+          "body": "Hold overblik over din salgsaktivitet, dine kunder og dine provisioner."
         },
         {
+          "icon": "links",
           "title": "Personlige salgslinks",
-          "body": "Del godkendte produkter med potentielle kunder via dine personlige salgslinks.",
-          "icon": "links"
+          "body": "Del de produkter, du har adgang til, via dine personlige salgslinks."
         },
         {
-          "title": "Markedsføringsmateriale",
-          "body": "Brug godkendte produktbilleder, professionelle salgstekster og salgsressourcer.",
-          "icon": "marketing"
+          "icon": "marketing",
+          "title": "Marketingmateriale",
+          "body": "Brug godkendte produktbilleder, salgstekster og salgsressourcer."
         },
         {
+          "icon": "support",
           "title": "Vi hjælper dig",
-          "body": "Få vejledning og support fra Aipify via tilgængelige supportkanaler.",
-          "icon": "support"
+          "body": "Få vejledning fra Aipify, og spørg Kompis, hvis du er i tvivl om noget."
         },
         {
-          "title": "Fleksible muligheder",
-          "body": "Udvikl dit eget salgsarbejde som selvstændig virksomhed.",
-          "icon": "flexible"
+          "icon": "flexible",
+          "title": "Skab dine egne muligheder",
+          "body": "Udvikl dit salgsarbejde gennem et selvstændigt samarbejde."
         },
         {
-          "title": "Innovative produkter",
-          "body": "Repræsenter digitale løsninger, der hjælper virksomheder med at udvikle sig.",
-          "icon": "products"
+          "icon": "products",
+          "title": "Produkter, der hjælper virksomheder",
+          "body": "Præsenter digitale løsninger, der kan gøre hverdagen nemmere for dine kunder."
         }
       ]
     },
     "products": {
-      "title": "Produkter du kan repræsentere",
-      "body": "Som godkendt Aipify-sælger får du adgang til de produkter, du har ret til at repræsentere, sammen med relevant produktinformation og salgsmateriale.",
+      "title": "Produkter du kan sælge",
+      "body": "Som godkendt Aipify-sælger får du adgang til de produkter, du er autoriseret til at sælge, med produktinformation og salgsmateriale.",
       "items": [
         {
           "name": "Kompis Web",
-          "body": "Webstedassistenten, der hjælper besøgende med godkendt webstedsviden og besøgssupport — inklusive den verificerede gratis ramme.",
-          "audience": "Virksomheder, der vil give bedre hjælp på deres websted.",
-          "benefits": "Godkendt viden, besøgssupport og verificeret gratis brug.",
-          "cta": "Udforsk Kompis Web",
+          "body": "Giver besøgende hjælp til at finde information på virksomhedens hjemmeside.",
+          "audience": "Virksomheder, der vil hjælpe deres kunder på hjemmesiden.",
+          "benefits": "Svar på spørgsmål, vejledning og nemmere adgang til godkendt information.",
           "href": "/",
-          "imageKey": "kompis-web"
+          "cta": "Udforsk Kompis Web",
+          "imageKey": "kompis-web",
+          "imageAlt": "Kompis Web"
         },
         {
           "name": "Sales Partner",
-          "body": "Forretningsmuligheden for virksomheder, der vil opbygge og lede egne sælgernetværk.",
-          "audience": "Virksomheder, der vil skalere salg gennem egne netværk.",
-          "benefits": "Administrer sælgere, resultater og vækst i et struktureret program.",
-          "cta": "Udforsk Sales Partner",
+          "body": "En komplet salgsløsning for virksomheder, der vil bygge deres eget sælgernetværk.",
+          "audience": "Virksomheder, der vil bygge deres eget salgsteam.",
+          "benefits": "Egne sælgere, produkter, salgsopfølgning og provisioner.",
           "href": "/sales-partner",
-          "imageKey": "sales-partner"
+          "cta": "Udforsk Sales Partner",
+          "imageKey": "sales-partner",
+          "imageAlt": "Sales Partner"
         }
       ],
       "footnote": "",
@@ -8073,11 +8076,11 @@
     },
     "support": {
       "title": "Vi hjælper dig i gang",
-      "body": "Spørgsmål om Aipify sælgerprogram kan sendes via Aipify support.",
-      "cta": "Kontakt support",
+      "body": "Har du spørgsmål om at blive sælger? Spørg Kompis, eller kontakt os.",
+      "cta": "Kontakt os",
       "href": "/contact/support"
     },
-    "distinctFromSalesPartner": "Aipify sælgerprogram rekrutterer selvstændige sælgere til Aipifys produkter. Sales Partner er et separat kommercielt produkt for virksomheder der bygger egne sælgernetværk."
+    "distinctFromSalesPartner": "Aipifys sælgerprogram er for dig, der vil sælge Aipify-produkter. Sales Partner er for virksomheder, der vil bygge deres eget sælgernetværk."
   },
   "knowledgePageRedesign": {
     "hero": {
@@ -8952,219 +8955,229 @@
   },
   "kompisWebSales": {
     "meta": {
-      "title": "Aipify works for you | Kompis Web",
-      "description": "Kompis Web besvarer besøgendes spørgsmål ud fra godkendt indhold på dit website. Start med 150 gratis svar — uden betalingskort."
+      "title": "Kompis Web – hjælp dine kunder på hjemmesiden | Aipify",
+      "description": "Giv din hjemmeside en Kompis, der hjælper dine kunder. Kompis svarer på spørgsmål, vejleder besøgende og hjælper dem med at finde den information, de har brug for."
     },
     "nav": {
       "product": "Produkt",
       "salesPartner": "Sales Partner",
       "how": "Sådan virker det",
       "pricing": "Priser",
-      "faq": "FAQ",
+      "faq": "Spørgsmål og svar",
       "login": "Log ind",
       "startFree": "Start gratis",
       "language": "Sprog",
       "languageMenu": "Vælg sprog",
-      "languageSwitchFailed": "Sprogskift mislykkedes. Prøv igen."
+      "languageSwitchFailed": "Sprogskiftet mislykkedes. Prøv igen.",
+      "becomeSeller": "Bliv sælger for Aipify"
     },
     "moreProducts": {
-      "title": "Også fra Aipify",
+      "title": "Flere muligheder med Aipify",
       "salesPartnerTitle": "Sales Partner",
-      "salesPartnerBody": "Til virksomheder, der vil rekruttere og styre eget sælgernetværk omkring egne produkter.",
+      "salesPartnerBody": "Byg og administrer dit eget sælgernetværk. Saml produkter, salgsopfølgning og provisioner ét sted.",
       "salesPartnerCta": "Udforsk Sales Partner",
-      "sellerTitle": "Bliv Aipify-sælger",
-      "sellerBody": "Ansøg gratis for at repræsentere godkendte Aipify-produkter og tjene provision på kvalificerede salg.",
-      "sellerCta": "Ansøg om at blive sælger"
+      "sellerTitle": "Bliv sælger for Aipify",
+      "sellerBody": "Hjælp virksomheder med at opdage smarte digitale løsninger, og tjen provision på dine salg.",
+      "sellerCta": "Ansøg om at blive sælger",
+      "subtitle": "Opdag løsninger, der hjælper din virksomhed med salg, kunder og hverdagen."
     },
     "hero": {
-      "eyebrow": "Aipify Kompis Web",
-      "titleBefore": "Aipify – AI-hjælperen til dine",
-      "titleHighlight": "webstedsbesøgende",
-      "subtitle": "Kompis Web besvarer spørgsmål, guider besøgende og gør godkendt indhold på dit website nemmere at finde.",
+      "eyebrow": "AIPIFY KOMPIS WEB",
+      "titleBefore": "Giv din hjemmeside en Kompis, der hjælper dine kunder.",
+      "titleHighlight": "",
+      "subtitle": "Kompis svarer på spørgsmål, vejleder besøgende og hjælper dine kunder med at finde den information, de har brug for.",
       "primaryCta": "Start gratis",
-      "secondaryCta": "Spørgsmål? Kontakt os",
-      "trustNoCard": "Intet betalingskort påkrævet",
-      "trustSetup": "Tilslut dit website, når du er klar",
-      "trustFreeQuota": "{quota} gratis svar",
-      "mascotAlt": "Aipify Kompis-maskot"
+      "secondaryCta": "Se, hvordan det virker",
+      "trustNoCard": "Intet betalingskort kræves",
+      "trustSetup": "Tilslut hjemmesiden, når du er klar",
+      "trustFreeQuota": "{quota} gratis svar i alt pr. hjemmeside",
+      "mascotAlt": "Aipify Kompis",
+      "benefit": "Giv kunderne bedre service, og frigør tid til det, der er vigtigt for din virksomhed.",
+      "contactCta": "Kontakt os"
     },
     "signupCard": {
       "title": "Opret gratis konto",
       "emailLabel": "Arbejds-e-mail",
-      "emailPlaceholder": "dig@firma.dk",
-      "websiteLabel": "Website-URL",
-      "websitePlaceholder": "https://",
+      "emailPlaceholder": "navn@firma.example",
+      "websiteLabel": "Webadresse",
+      "websitePlaceholder": "example.com",
       "companyLabel": "Firmanavn",
-      "companyPlaceholder": "Dit firma",
+      "companyPlaceholder": "Firmanavn",
       "languageLabel": "Sprog",
-      "submit": "Opret gratis konto",
-      "continueHint": "Fortsætter til Aipify-kontoregistrering med de oplysninger, du indtastede. Intet kort kræves for den gratis svarramme.",
+      "submit": "Fortsæt registreringen",
+      "continueHint": "Fortsæt registreringen med de oplysninger, du har indtastet. Du kan tilslutte hjemmesiden, når du er klar. Du behøver ikke betalingskort til gratisplanen.",
       "errorRequired": "Udfyld alle obligatoriske felter.",
-      "errorEmail": "Angiv en gyldig arbejds-e-mail.",
-      "errorWebsite": "Angiv en gyldig websiteadresse (for eksempel example.com)."
+      "errorEmail": "Indtast en gyldig arbejds-e-mail.",
+      "errorWebsite": "Indtast en gyldig hjemmesideadresse, for eksempel example.com.",
+      "websiteOptional": "valgfrit",
+      "loginPrompt": "Har du allerede en konto? Log ind."
     },
     "benefits": {
-      "title": "Derfor vælger websiteejere Kompis Web",
+      "title": "Det får du med Kompis Web",
       "items": [
         {
-          "title": "Kildebaserede svar",
-          "body": "Svarene bygger på dit publicerede webstedsindhold og godkendt viden."
+          "title": "Hjælp dine kunder",
+          "body": "Giv besøgende nyttige svar baseret på den information, du har godkendt."
         },
         {
-          "title": "Opmærksom på aktuel side",
-          "body": "Besøgende kan få hjælp, der tager hensyn til siden, de læser."
+          "title": "Kender din hjemmeside",
+          "body": "Kompis hjælper besøgende med at finde rundt på hjemmesiden."
         },
         {
-          "title": "Flersproget",
-          "body": "Betjen besøgende på de sprog, dit Aipify-arbejdsområde allerede understøtter."
+          "title": "Taler flere sprog",
+          "body": "Hjælp kunder på de tilgængelige sprog."
         },
         {
-          "title": "Menneskekontrolleret",
-          "body": "Du bestemmer, hvad Kompis må bruge — gennemgå kilder og behold kontrollen."
+          "title": "Du har kontrollen",
+          "body": "Du bestemmer, hvilken information Kompis kan bruge."
         },
         {
-          "title": "Hurtig opsætning",
-          "body": "Tilslut sitet, publicér viden og installer hjælperen, når du er klar."
+          "title": "Nem at komme i gang",
+          "body": "Tilslut din hjemmeside, og tilpas Kompis til virksomheden."
         }
       ]
     },
     "how": {
-      "title": "Fra dit indhold til nyttige samtaler",
+      "title": "Sådan kommer du i gang med Kompis Web",
       "steps": [
         {
-          "title": "Tilslut dit website",
-          "body": "Tilføj dit domæne, og lad Aipify lære af de sider, du godkender."
+          "title": "Tilslut din hjemmeside",
+          "body": "Tilføj den hjemmeside, hvor Kompis skal hjælpe dine kunder."
         },
         {
-          "title": "Besøgende stiller spørgsmål",
-          "body": "Kompis svarer med kildebaseret information fra dit site."
+          "title": "Giv Kompis viden",
+          "body": "Gennemgå og godkend den information, Kompis skal bruge."
         },
         {
-          "title": "Du beholder kontrollen",
-          "body": "Gennemgå viden, justér svar, og beslut hvad der går live."
+          "title": "Tilpas din Kompis",
+          "body": "Gør hjælperen klar til hjemmesiden og dit brand."
         },
         {
-          "title": "Gladere besøgende, mindre supporttryk",
-          "body": "Besøgende får svar hurtigere, mens teamet tager undtagelserne."
+          "title": "Hjælp dine kunder",
+          "body": "Følg samtalerne, og forbedr viden efter behov."
         }
       ],
-      "intro": "Tilslut sitet, lad besøgende spørge, behold kontrollen og reducer gentagen support — i fire tydelige trin."
+      "intro": "Gør informationen på din hjemmeside lettere at finde, og hjælp besøgende, når de har spørgsmål."
     },
     "demo": {
-      "title": "Se Kompis Web i kontekst",
-      "subtitle": "Et hurtigt kig på besøgshjælperen og dit kontrolcenter — kun illustration, ikke live Production-data.",
-      "illustrationBadge": "Illustration — ikke et live Production-spørgsmål",
-      "widgetTitle": "Hjælperen på dit website",
+      "title": "Se, hvordan Kompis Web virker",
+      "subtitle": "Sådan kan en samtale med Kompis se ud på din hjemmeside.",
+      "illustrationBadge": "Eksempel",
+      "widgetTitle": "På din hjemmeside",
       "widgetStatus": "Online",
-      "widgetVisitor": "Hvad inkluderer medlemskabet?",
-      "widgetReply": "Jeg kan forklare medlemskab ud fra siderne, der er publiceret her — spørg om planer eller hvordan du kommer i gang.",
+      "widgetVisitor": "Hvor finder jeg information om jeres produkter?",
+      "widgetReply": "Jeg hjælper dig gerne! Du finder produktinformation på produktsiderne. Hvad vil du gerne vide mere om?",
       "controlTitle": "Dit kontrolcenter",
-      "controlBody": "Tilslut, godkend viden og gennemgå samtaler i Aipify.",
+      "controlBody": "Gennemgå viden, tilpas udseendet og følg op på samtalerne.",
       "controlItems": [
-        "Viden og FAQ, du godkender",
-        "Forbindelse og domæneindstillinger",
-        "Udseende for besøgshjælperen",
-        "Samtalegennemgang, når du har brug for det"
+        "Viden og spørgsmål",
+        "Hjemmeside og tilslutning",
+        "Udseende",
+        "Samtaler"
       ]
     },
     "pricing": {
       "title": "Start gratis. Opgrader, når du har brug for flere svar.",
-      "subtitle": "Tre Kompis Web-pakker til webstedsejere. Gratis starter uden kort. Standard og Pro giver månedlig svarskapacitet.",
-      "plannedNote": "Køb for Standard og Pro åbner snart. Du kan oprette arbejdsområdet nu med valgt pakke forudvalgt.",
+      "subtitle": "Vælg det abonnement, der passer til din hjemmeside. Du kan starte gratis og opgradere, når du har brug for mere kapacitet.",
+      "plannedNote": "Ikke tilgængelig for bestilling nu. Kontakt os, eller opret en konto – du kan vælge abonnement, når bestilling er tilgængelig.",
       "free": {
         "badge": "Intet kort kræves",
         "name": "Gratis",
-        "quota": "{quota} svar i alt",
-        "price": "NOK 0 · livstid i alt pr. websted",
+        "quota": "{quota} gratis svar i alt pr. hjemmeside",
+        "price": "NOK 0",
         "features": [
-          "150 gratis svar i hele licensens levetid",
-          "Ingen kortregistrering og ingen automatisk fornyelse",
-          "Opgrader til Standard, når du har brug for månedlig kapacitet"
+          "{quota} gratis svar i alt pr. hjemmeside",
+          "Intet betalingskort og ingen automatisk fornyelse",
+          "Tilslut hjemmesiden, når du er klar"
         ],
         "cta": "Start gratis",
-        "quotaUnit": "gratis svar · livstid pr. website",
-        "noCardPill": "Intet kreditkort kræves"
+        "quotaUnit": "gratis svar i alt pr. hjemmeside",
+        "noCardPill": "Intet betalingskort kræves"
       },
       "paid": {
         "name": "Standard",
-        "quota": "{quota} svar pr. måned",
+        "quota": "{quota} svar hver måned",
         "priceMonthly": "{currency} {amount} / måned",
         "priceAnnual": "{currency} {amount} / år",
         "features": [
-          "2 500 fornyende svar pr. måned pr. webstedlicens",
-          "Samme Kompis Web-produkt — mere månedlig kapacitet",
-          "Opret arbejdsområdet nu med Standard forudvalgt"
+          "{quota} svar hver måned",
+          "Samme Kompis Web-produkt med mere kapacitet",
+          "Opret konto – du kan vælge abonnement, når bestilling er tilgængelig"
         ],
-        "cta": "Fortsæt med Standard",
-        "checkoutUnavailable": "Opret arbejdsområdet med Standard valgt. Betaling åbner i næste trin, når køb er tilgængeligt.",
-        "tagline": "Til voksende websteder",
+        "cta": "Opret konto",
+        "checkoutUnavailable": "Ikke tilgængelig for bestilling nu.",
+        "tagline": "Til voksende hjemmesider",
         "quotaUnit": "svar hver måned",
-        "priceNote": "Opført pris · køb åbner snart",
-        "badge": "BEDSTE STED AT STARTE"
+        "priceNote": "ekskl. moms",
+        "badge": "ANBEFALET START"
       },
-      "asideTitle": "Enkle pakker til websiteejere",
-      "asideBody": "Start med en gratis livstidskvote for svar. Vælg Standard eller Pro, når webstedet har brug for fornyende månedlig kapacitet.",
+      "asideTitle": "Enkle pakker til din hjemmeside",
+      "asideBody": "Tre Kompis Web-pakker — samme produkt, forskellig kapacitet.",
       "pro": {
         "name": "Pro",
-        "tagline": "Til websteder med høj trafik",
-        "quota": "{quota} svar pr. måned",
+        "tagline": "Til hjemmesider med høj trafik",
+        "quota": "{quota} svar hver måned",
         "quotaUnit": "svar hver måned",
         "priceMonthly": "{currency} {amount} / måned",
         "priceAnnual": "{currency} {amount} / år",
-        "priceNote": "Opført pris · køb åbner snart",
+        "priceNote": "ekskl. moms",
         "features": [
-          "10 000 fornyende svar pr. måned pr. webstedlicens",
-          "Samme Kompis Web-produkt — højeste listede månedskapacitet",
-          "Opret arbejdsområdet nu med Pro forudvalgt"
+          "{quota} svar hver måned",
+          "Samme Kompis Web-produkt med den højeste listede kapacitet",
+          "Opret konto – du kan vælge abonnement, når bestilling er tilgængelig"
         ],
-        "cta": "Fortsæt med Pro",
-        "checkoutUnavailable": "Opret arbejdsområdet med Pro valgt. Betaling åbner i næste trin, når køb er tilgængeligt."
+        "cta": "Opret konto",
+        "checkoutUnavailable": "Ikke tilgængelig for bestilling nu."
       }
     },
     "faq": {
-      "title": "Spørgsmål websiteejere stiller",
+      "title": "Spørgsmål og svar",
       "items": [
         {
-          "question": "Hvor får jeg Kompis Web?",
-          "answer": "Start på aipify.ai — opret gratis konto med Start gratis, tilslut og aktiver Kompis Web til dit website."
+          "question": "Hvordan kommer jeg i gang med Kompis Web?",
+          "answer": "Opret en konto, tilføj din hjemmeside, og følg vejledningen for at give Kompis viden og gøre hjælperen klar."
         },
         {
-          "question": "Hvordan installerer jeg den?",
-          "answer": "Når arbejdsområdet er klar, følger du den guidede forbindelse og installation i Aipify. Du bestemmer, hvornår hjælperen går live."
+          "question": "Hvordan installerer jeg Kompis på min hjemmeside?",
+          "answer": "Kompis hjælper dig med at tilslutte hjemmesiden. Følg installationsvejledningen på din konto for den løsning, du bruger."
         },
         {
-          "question": "Hvad bruger Kompis til svar?",
-          "answer": "Kompis bruger publiceret webstedsindhold og viden, du godkender — ikke ubegrænset gætteri fra hele nettet."
+          "question": "Hvordan ved Kompis, hvad den skal svare?",
+          "answer": "Kompis bruger den information, du har godkendt til din hjemmeside. Du kan gennemgå og opdatere viden, når du har brug for det."
         },
         {
-          "question": "Hvilke sprog understøttes?",
-          "answer": "Aipifys offentlige marketing og produktoplevelse understøtter norsk, svensk, dansk, engelsk, spansk, polsk og ukrainsk. Besøgshjælperen følger sprog konfigureret til dit site."
+          "question": "Hvilke sprog kan Kompis hjælpe mine kunder på?",
+          "answer": "Kompis kan hjælpe på de sprog, der er tilgængelige for din løsning. Du vælger sprog på kontoen og i sprogvælgeren på aipify.ai."
         },
         {
-          "question": "Skal jeg bruge kort til gratis?",
-          "answer": "Nej. Gratis-pakken er 150 livstidssvar pr. website-licens uden kort."
+          "question": "Har jeg brug for betalingskort for at starte gratis?",
+          "answer": "Nej, du behøver ikke betalingskort til gratisplanen."
         },
         {
-          "question": "Hvad sker der, når gratis-svarene er brugt?",
-          "answer": "Nye svar sættes på pause, indtil du opgraderer til en betalt pakke. Intet trækkes automatisk."
+          "question": "Hvad sker der, når jeg har brugt de gratis svar?",
+          "answer": "Når gratiskvoten er brugt op, kan du vælge et abonnement med flere svar. Intet købes automatisk."
         },
         {
-          "question": "Er mine data sikre?",
-          "answer": "Aipify er bygget til styret forretningsbrug. Du styrer godkendte kilder; privatliv og vilkår findes på aipify.ai."
+          "question": "Hvordan passer Aipify på mine oplysninger?",
+          "answer": "Du finder information om, hvordan Aipify behandler oplysninger, adgang og dine rettigheder i privatlivspolitikken."
+        },
+        {
+          "question": "Kan jeg bruge flere af Aipifys løsninger?",
+          "answer": "Du kan udforske de tilgængelige løsninger og vælge det, der passer til din virksomhed."
         }
       ]
     },
     "finalCta": {
-      "title": "Giv dit website en nyttig Aipify-kollega",
-      "subtitle": "Start med 150 gratis svar — uden betalingskort. Opgrader, når sitet har brug for mere kapacitet.",
+      "title": "Klar til at give din hjemmeside en Kompis?",
+      "subtitle": "Kom i gang med {quota} gratis svar. Du kan opgradere, når hjemmesiden har brug for flere svar.",
       "primary": "Start gratis",
-      "secondary": "Spørgsmål? Kontakt os"
+      "secondary": "Kontakt os"
     },
     "footer": {
       "product": "Produkt",
       "how": "Sådan virker det",
       "pricing": "Priser",
-      "faq": "FAQ",
+      "faq": "Spørgsmål og svar",
       "privacy": "Privatliv",
       "terms": "Vilkår",
       "cookies": "Cookies",
@@ -9180,7 +9193,7 @@
       "metaDescription": "Opret din gratis Kompis Web-konto med arbejdsmail, website, firmanavn og sprog.",
       "backHome": "Tilbage til Kompis Web",
       "collectTitle": "Opret gratis konto",
-      "collectSubtitle": "Fire oplysninger for at starte. Intet betalingskort kræves.",
+      "collectSubtitle": "Indtast oplysningerne for at starte. Du kan tilslutte hjemmesiden, når du er klar. Intet betalingskort kræves.",
       "accountTitle": "Sikre din konto",
       "accountSubtitle": "Angiv en adgangskode for at afslutte. Du tilslutter websitet efter e-mailbekræftelse.",
       "fullNameLabel": "Navn",
@@ -9188,7 +9201,7 @@
       "passwordLabel": "Adgangskode",
       "confirmPasswordLabel": "Bekræft adgangskode",
       "termsLabel": "Jeg accepterer vilkår og privatlivspolitik",
-      "continue": "Fortsæt",
+      "continue": "Fortsæt registreringen",
       "createAccount": "Opret gratis konto",
       "back": "Tilbage",
       "successTitle": "Tjek din e-mail",
@@ -9201,7 +9214,7 @@
       "errorPasswordMismatch": "Adgangskoderne matcher ikke.",
       "errorTerms": "Acceptér vilkår og privatliv for at fortsætte.",
       "errorGeneric": "Noget gik galt. Prøv igen.",
-      "errorExists": "Der findes allerede en konto med denne e-mail. Log ind i stedet.",
+      "errorExists": "Vi kunne ikke oprette kontoen. Log ind, hvis du allerede har en konto, eller prøv igen.",
       "errorRateLimit": "For mange forsøg. Vent og prøv igen.",
       "errorWebsite": "Angiv en gyldig websiteadresse (for eksempel example.com).",
       "selectedPlanFree": "Valgt pakke: Gratis",
@@ -9209,13 +9222,13 @@
       "selectedPlanPro": "Valgt pakke: Pro — fortsæt for at oprette arbejdsområdet"
     },
     "growthPartners": {
-      "title": "Aipify Seller Program",
-      "body": "Become an Aipify Seller for free. Represent approved Aipify products and earn commission on qualifying sales — distinct from the Sales Partner product.",
-      "commissionNote": "Free to apply. No registration fee.",
-      "cta": "Become an Aipify Seller",
-      "learnMore": "Learn about the Seller Program",
-      "certifiedPartnerCta": "Certificeret Sales Partner",
-      "certifiedPartnerNote": "Har du brug for Certified Aipify Sales Partner-sporet for uafhængige B2B-partnere? Det er et separat Aipify Group AS-program — ikke den gratis Aipify-sælgeransøgning."
+      "title": "Bliv sælger for Aipify",
+      "body": "Hjælp virksomheder med at opdage smarte digitale løsninger, og tjen provision på dine salg. Vi giver dig oplæring og de salgsværktøjer, du skal bruge for at komme i gang.",
+      "commissionNote": "Gratis at ansøge. Intet registreringsgebyr.",
+      "cta": "Ansøg om at blive sælger",
+      "learnMore": "Læs om sælgerprogrammet",
+      "certifiedPartnerCta": "",
+      "certifiedPartnerNote": ""
     }
   },
   "certifiedSalesPartner": {
@@ -9502,112 +9515,230 @@
       "trustBody": "Transparent licensing, privacy-first design, and honest availability — never invented claims."
     },
     "salesPartner": {
-      "eyebrow": "Aipify Sales Partner",
+      "eyebrow": "AIPIFY SALES PARTNER",
       "title": "Hvorfor sælge alene, når du kan bygge dit eget salgsteam?",
-      "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Vælg en Sales Partner-pakke",
-      "secondaryCta": "See how it works",
-      "networkTitle": "Your network. Your products.",
-      "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
-      "benefitsTitle": "Det du får",
+      "subtitle": "Byg, administrer og udvikl dit eget sælgernetværk med en komplet salgsløsning.",
+      "primaryCta": "Byg dit salgsteam",
+      "secondaryCta": "Se, hvordan det virker",
+      "networkTitle": "Dine produkter. Dine sælgere.",
+      "networkBody": "Byg et sælgernetværk omkring dine egne produkter og tjenester, uanset hvordan du når dine kunder.",
+      "benefitsTitle": "Alt du behøver for at bygge dit salgsteam",
       "benefitReach": "Reach more buyers through trusted people who already talk to your market.",
       "benefitBrand": "Keep your own brand on recruitment pages and seller materials.",
-      "benefitCommission": "Configure legitimate single-level product commissions — not recruitment fees or downline rewards.",
+      "benefitCommission": "Bestem provisionen for dine produkter, og hold styr på udbetalinger.",
       "benefitCentral": "Manage sellers, products, and results from one workspace.",
-      "segmentsTitle": "Bygget til tre slags teams",
-      "segmentEcommerce": "E-commerce — expand reach with sellers on supported commerce channels.",
-      "segmentCreators": "Creators and influencers — promote products from supported stores with trackable links.",
-      "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
-      "howTitle": "Sådan fungerer det",
+      "segmentsTitle": "For dig, der vil øge salget",
+      "segmentEcommerce": "Nå ud til flere kunder med sælgere og ambassadører, der kan præsentere dine produkter.",
+      "segmentCreators": "Byg et eget netværk omkring dit brand og det, du selv tilbyder.",
+      "segmentBusiness": "Byg et salgsteam omkring de tjenester og produkter, din virksomhed tilbyder.",
+      "howTitle": "Sådan virker det",
       "howSteps": [
-        "Tilslut en understøttet butik eller konfigurer understøttede produkter i Aipify.",
-        "Importér produktudkast og gennemgå dem før de går live.",
-        "Konfigurer provision for produkter og varianter.",
-        "Brand og publicér en rekrutteringsside hvor det er autoriseret.",
-        "Godkend sælgere inden for din pladsgrænse.",
-        "Del sælgerspecifikke links og materialer.",
-        "Følg verificerede salg og gennemgå provisioner."
+        {
+          "title": "Tilføj dine produkter",
+          "body": "Opret eller hent de produkter og tjenester, dine sælgere skal tilbyde."
+        },
+        {
+          "title": "Bestem provisionen",
+          "body": "Vælg provisionsvilkårene for dine produkter og varianter."
+        },
+        {
+          "title": "Præsenter din virksomhed",
+          "body": "Opret en rekrutteringsside med dit eget brand."
+        },
+        {
+          "title": "Rekrutter sælgere",
+          "body": "Inviter nye sælgere, modtag ansøgninger og godkend dem, når du er klar."
+        },
+        {
+          "title": "Gør sælgerne klar",
+          "body": "Del oplæring, marketingmateriale og personlige salgslinks."
+        },
+        {
+          "title": "Følg dit salg",
+          "body": "Få overblik over salg, provisioner og udbetalinger."
+        }
       ],
-      "experienceTitle": "Sælger- og adminoplevelse",
-      "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
+      "experienceTitle": "Én løsning for dig og dine sælgere",
+      "experienceBody": "Du styrer dit salgsprogram. Sælgerne får de værktøjer, de skal bruge for at gøre et godt stykke arbejde.",
       "commissionTitle": "Commissions and attribution",
       "commissionBody": "Commissions apply to verified product sales. Pending, qualified, and refunded states stay distinct. Duplicate commissions are rejected.",
       "emailStudioTitle": "Email Studio",
       "emailStudioBody": "Forbered brandede partnermails i Aipify, før teamet sender dem.",
-      "kompisTitle": "Companion assistance",
-      "kompisBody": "Aipify Companion kan forklare produkter, kapacitet og næste skridt ud fra offentliggjort offentlig viden.",
+      "kompisTitle": "Hjælp fra Kompis",
+      "kompisBody": "Spørg Kompis om produkterne, pakkerne og hvordan du kommer i gang.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Følg programaktivitet med klar tilgængelighed, når datakilder er forbundet.",
-      "calculatorTitle": "Illustrative turnover calculator",
-      "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
-      "calculatorSellers": "Sellers",
-      "calculatorSales": "Salg pr. sælger / måned",
-      "calculatorAov": "Average order value",
-      "calculatorCommission": "Commission % (optional)",
-      "calculatorGross": "Illustrative gross turnover",
-      "calculatorCommissionCost": "Illustrative commission cost",
-      "calculatorDisclaimer": "Assumptions are illustrative only. Results exclude taxes, refunds, chargebacks, and unpaid commissions. No income is guaranteed.",
-      "calculatorExample10": "Example: 10 sellers",
-      "calculatorExample50": "Example: 50 sellers",
-      "plansTitle": "Kapacitetspakker",
-      "plansSubtitle": "Alle pakker inkluderer sælgerrekruttering, personlige links, provisionssporing og programværktøjer. Kapaciteten er det, der ændrer sig.",
+      "calculatorTitle": "Se dit salgspotentiale",
+      "calculatorSubtitle": "Se, hvad et sælgernetværk kan bety for din virksomhed.",
+      "calculatorSellers": "Antal sælgere",
+      "calculatorSales": "Salg pr. sælger pr. måned",
+      "calculatorAov": "Gennemsnitlig salgsværdi",
+      "calculatorCommission": "Provision (%)",
+      "calculatorGross": "Omsætning pr. måned",
+      "calculatorCommissionCost": "Provision pr. måned",
+      "calculatorDisclaimer": "Regneeksempel baseret på dine egne tal. Beløbene er ikke en indkomstprognose eller beregnet fortjeneste. Skatter, refunderinger og andre omkostninger er ikke trukket fra.",
+      "calculatorExample10": "Eksempel: 10 sælgere",
+      "calculatorExample50": "Eksempel: 50 sælgere",
+      "plansTitle": "Vælg den pakke, der passer til dit salgsteam",
+      "plansSubtitle": "Vælg antallet aktive sælgerpladser, der passer til din virksomhed. Når salgsteamet vokser, kan du vælge en større pakke, hvor opgradering er tilgængelig.",
       "plansBestChoice": "Bedste valg",
       "plansSellers": "{count} sælgere",
-      "plansInterestCta": "Fortsæt med denne pakke",
-      "plansPriceUnavailable": "Pris offentliggøres, når køb er tilgængeligt. Kapacitet vises nu.",
+      "plansInterestCta": "Se pakken",
+      "plansPriceUnavailable": "Prisen vises, når den er publiceret.",
       "plansExVatHint": "ekskl. moms",
-      "faqTitle": "Sales Partner FAQ",
+      "faqTitle": "Spørgsmål og svar om Sales Partner",
       "faqs": [
         {
-          "q": "Is Sales Partner the same as Growth Partners?",
-          "a": "No. Sales Partner is a merchant-owned seller program for your products. Growth Partners earn by referring Aipify subscriptions."
+          "q": "Hvad er Sales Partner?",
+          "a": "Sales Partner er en salgsløsning for virksomheder, der vil bygge deres eget sælgernetværk. Du bestemmer, hvilke produkter og tjenester dine sælgere skal tilbyde, og følger op på salg og provisioner fra virksomhedens panel."
         },
         {
-          "q": "Does Aipify guarantee income?",
-          "a": "No. Any calculator figures are illustrative only and never guaranteed."
+          "q": "Hvilke virksomheder passer Sales Partner til?",
+          "a": "Løsningen passer til virksomheder, der vil nå flere kunder via egne sælgere, ambassadører eller samarbejdspartnere."
         },
         {
-          "q": "Is Shopify approved in the App Store?",
-          "a": "A public app draft exists. App Store review is pending — it is not labeled approved or live."
+          "q": "Skal jeg have en webshop?",
+          "a": "Nej, hvis dine produkter kan administreres direkte i Aipify. Du kan bruge de integrationer, der er tilgængelige for din virksomhed."
         },
         {
-          "q": "How do I buy a package?",
-          "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+          "q": "Hvordan rekrutterer jeg sælgere?",
+          "a": "Du kan invitere personer, du ønsker at samarbejde med, og modtage ansøgninger via virksomhedens rekrutteringsside, når den er publiceret. Du bestemmer, hvem du vil godkende."
+        },
+        {
+          "q": "Kan jeg bestemme provisionen selv?",
+          "a": "Ja, du bestemmer provisionsvilkårene for dine produkter inden for de funktioner, løsningen understøtter. Sælgerne skal kunne se, hvilke vilkår der gælder."
+        },
+        {
+          "q": "Får mine sælgere deres eget sælgerpanel?",
+          "a": "Ja, godkendte sælgere får adgang til deres eget panel, hvor de ser produkterne, værktøjerne og resultaterne for deres salgsarbejde."
+        },
+        {
+          "q": "Kan jeg lave egne salgskurser?",
+          "a": "Du kan give sælgerne produktviden og oplæring med kurser, din virksomhed publicerer, når kursfunktionen er tilgængelig for din konto."
+        },
+        {
+          "q": "Kan jeg bruge mit eget logo og mit eget marketingmateriale?",
+          "a": "Ja, du kan præsentere din virksomhed med eget brand og dele marketingmateriale med dine sælgere."
+        },
+        {
+          "q": "Hvordan følger jeg op på salg og provisioner?",
+          "a": "Du får overblik over de registrerede salg og de provisioner, der skal følges op. Eventuelle refunderinger og tilbageførte betalinger vises i tråd med salgs- og provisionsvilkårene."
+        },
+        {
+          "q": "Kan jeg opgradere, når jeg har brug for flere sælgere?",
+          "a": "Du kan vælge en større pakke, når den er tilgængelig for din virksomhed. Antallet af aktive sælgerpladser følger dit abonnement."
+        },
+        {
+          "q": "Hvilke integrationer kan jeg bruge?",
+          "a": "Du finder de tilgængelige integrationer i oversigten på denne side. Integrationer, der ikke er klar, vises som ikke tilgængelige endnu."
+        },
+        {
+          "q": "Hvordan køber jeg Sales Partner?",
+          "a": "Sales Partner er ikke tilgængelig for bestilling lige nu. Kontakt os, så hjælper vi dig med næste skridt."
+        },
+        {
+          "q": "Hvordan kan Kompis hjælpe mig?",
+          "a": "Spørg Kompis om produkterne, pakkerne og hvordan du kommer i gang. I virksomhedens panel kan Kompis hjælpe med de funktioner, der er tilgængelige for din konto."
         }
       ],
-      "trustTitle": "Privacy and trust",
-      "trustBody": "Sales Partner er bygget, så kundens driftsdata bliver hos kundeorganisationen.",
-      "finalTitle": "Ready to build your sales team?",
-      "finalBody": "Vælg kapaciteten der passer dit team. Fortsæt til registrering — betaling åbner, når checkout er godkendt. Har du brug for hjælp? Kompis er her for dig.",
-      "finalCta": "Vælg en pakke",
-      "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
-      "shopifyStatus": "Shopify-forbindelse er under etablering. Endnu ikke tilgængelig i Shopify App Store.",
-      "integrationsTitle": "Integrationer",
-      "illustrationBadge": "Illustrerende",
+      "trustTitle": "Du har kontrol over dit salgsprogram",
+      "trustBody": "Din virksomhed styrer, hvilke sælgere der får adgang, og hvilken information de kan bruge.",
+      "finalTitle": "Klar til at bygge dit eget salgsteam?",
+      "finalBody": "Vælg den løsning, der passer til din virksomhed, og gør det nemmere at rekruttere og følge op på dine sælgere. Kompis hjælper dig gerne videre.",
+      "finalCta": "Se pakkerne",
+      "distinctFromGrowth": "",
+      "shopifyStatus": "Integrationen er ikke tilgængelig endnu.",
+      "integrationsTitle": "Forbind de løsninger, du bruger",
+      "illustrationBadge": "Eksempel",
       "tiktokOmittedNote": "",
       "benefitReachTitle": "Større rækkevidde",
       "benefitBrandTitle": "Dit brand",
       "benefitCommissionTitle": "Klare provisioner",
       "benefitCentralTitle": "Én arbejdsflade",
       "segmentEcommerceTitle": "Webshops",
-      "segmentCreatorsTitle": "Creators og influencere",
-      "segmentBusinessTitle": "Virksomheder",
+      "segmentCreatorsTitle": "Brands og indholdsskabere",
+      "segmentBusinessTitle": "Virksomheder og tjenesteudbydere",
       "experienceAdminTitle": "For din virksomhed",
-      "experienceAdminBody": "Administrer kapacitet, branding, produkter, provisioner og sælgergodkendelser ét sted.",
-      "experienceSellerTitle": "For dine sælgere",
-      "experienceSellerBody": "Sælgere får egne links, materialer og resultater for de produkter, du godkender.",
-      "plansFeatureSame": "Rekrutter sælgere, del salgslinks, følg provision og administrer programmet",
+      "experienceAdminBody": "Administrer produkterne, sælgerne, provisionerne og markedsføringen fra virksomhedens panel.",
+      "experienceSellerTitle": "Til dine sælgere",
+      "experienceSellerBody": "Giv sælgerne deres eget panel med de produkter, de har adgang til, salgsværktøjer og overblik over egne resultater.",
+      "plansFeatureSame": "Du får værktøjerne til at rekruttere sælgere, dele salgslinks og følge op på salg og provisioner.",
       "plansFeatureCapacity": "Op til {count} aktive sælgere",
-      "wooCommerceStatus": "WooCommerce følger verificeret platformstøtte — spørg os om aktuel status.",
+      "wooCommerceStatus": "Integrationen er ikke tilgængelig endnu.",
       "integrationsShopifyTitle": "Shopify",
       "integrationsWooTitle": "WooCommerce",
       "trustPoints": [
-        "Offentlige sider viser aldrig private sælger- eller kundedata.",
-        "Programaktivitet følger organisationens adgangsrettigheder.",
-        "Privatliv, vilkår og databehandleraftale findes i sidefoden.",
-        "Aipify opfinder ikke tilgængelighed, priser eller resultater på denne side."
+        "Rollebaseret adgang — Du styrer, hvem der skal have adgang til virksomhedens salgsprogram.",
+        "Dine sælgere, dine vilkår — Du bestemmer, hvilke produkter og vilkår der gælder for dine sælgere.",
+        "Privatliv — Læs, hvordan vi behandler oplysninger og varetager dine rettigheder.",
+        "Tydelige aftaler — Se gældende vilkår og information om databehandling."
       ],
-      "salesContactCta": "Tal med salg"
+      "salesContactCta": "Tal med os",
+      "heroBody": "Rekrutter sælgere, bestem dine provisionsvilkår, og saml produkter, salgsoplæring, markedsføring og salgsopfølgning ét sted.",
+      "tagline": "Dine produkter. Dine sælgere. Dine vilkår.",
+      "benefitsIntro": "Saml det, du skal bruge for at rekruttere, oplære og følge op på dine sælgere.",
+      "featureItems": [
+        {
+          "title": "Dine egne sælgere",
+          "body": "Inviter og administrer dit eget sælgernetværk."
+        },
+        {
+          "title": "Dine produkter",
+          "body": "Bestem, hvilke produkter og tjenester dine sælgere skal sælge."
+        },
+        {
+          "title": "Provision",
+          "body": "Bestem provisionen for dine produkter, og hold styr på udbetalinger."
+        },
+        {
+          "title": "Salgsoplæring",
+          "body": "Giv sælgerne den viden, de har brug for, gennem kurser og salgsmateriale."
+        },
+        {
+          "title": "Markedsføring",
+          "body": "Del bannere, produktbilleder og salgsmateriale under dit eget brand."
+        },
+        {
+          "title": "Personlige salgslinks",
+          "body": "Giv sælgerne egne links, så salg kan knyttes til den rigtige sælger."
+        },
+        {
+          "title": "Din rekrutteringsside",
+          "body": "Præsenter din virksomhed, og gør det nemt for nye sælgere at ansøge."
+        },
+        {
+          "title": "Salg og resultater",
+          "body": "Følg din salgsaktivitet, dine resultater og dine provisioner."
+        },
+        {
+          "title": "Kommunikation",
+          "body": "Hold kontakten med dine sælgere, og del vigtig information."
+        }
+      ],
+      "segmentsIntro": "Byg et sælgernetværk omkring dine egne produkter og tjenester, uanset hvordan du når dine kunder.",
+      "experienceAdminPoints": [
+        "Produkter og provision",
+        "Invitationer og sælgerpladser",
+        "Rekruttering og oplæring",
+        "Salg og resultater",
+        "Kommunikation og marketingmateriale"
+      ],
+      "experienceSellerPoints": [
+        "Personlige salgslinks",
+        "Produkter og salgsmateriale",
+        "Kurser og produktviden",
+        "Egne salg og provisioner",
+        "Beskeder og information"
+      ],
+      "kompisHelp": "Få hjælp af Kompis, når du skal sætte dit salgsprogram op.",
+      "integrationsIntro": "Brug de tilgængelige integrationer til at gøre produkt- og salgsopfølgning nemmere. Du kan også tilføje produkter i Aipify, hvor produktet understøtter det.",
+      "calculatorAnnual": "Omsætning pr. år ved samme aktivitetsniveau",
+      "calculatorAfterCommission": "Efter provision, før øvrige omkostninger",
+      "calculatorInvalid": "Indtast gyldige tal for at se regneeksemplet.",
+      "plansUnavailableNote": "Ikke tilgængelig for bestilling nu. Kontakt os, så hjælper vi dig med næste skridt.",
+      "seoTitle": "Byg dit eget salgsteam med Sales Partner | Aipify",
+      "seoDescription": "Byg, administrer og udvikl dit eget sælgernetværk med Sales Partner. Dine produkter. Dine sælgere. Dine vilkår.",
+      "plansYearSuffix": "/ år"
     }
   },
   "publicCheckout": {

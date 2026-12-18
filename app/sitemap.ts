@@ -17,6 +17,7 @@ const PRIORITY: Record<string, number> = {
   "/terms": 0.4,
   "/cookies": 0.3,
   "/dpa": 0.3,
+  "/subscription-refund": 0.3,
 };
 
 /**

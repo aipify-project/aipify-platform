@@ -12,15 +12,22 @@ type Props = {
   currency?: string;
 };
 
+function parseInput(raw: string): number {
+  const normalized = raw.trim().replace(",", ".");
+  if (!normalized) return Number.NaN;
+  return Number(normalized);
+}
+
 function formatMoney(value: number, locale: string, currency: string): string {
   try {
     return new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
-      maximumFractionDigits: 0,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
     }).format(value);
   } catch {
-    return value.toFixed(0);
+    return value.toFixed(2);
   }
 }
 
@@ -29,18 +36,18 @@ const SAMPLE_AOV = 500;
 const SAMPLE_COMMISSION = 10;
 
 export default function SalesPartnerCalculator({ labels, locale, currency = "NOK" }: Props) {
-  const [sellers, setSellers] = useState(10);
-  const [sales, setSales] = useState(SAMPLE_SALES);
-  const [aov, setAov] = useState(SAMPLE_AOV);
-  const [commission, setCommission] = useState(SAMPLE_COMMISSION);
+  const [sellers, setSellers] = useState("10");
+  const [sales, setSales] = useState(String(SAMPLE_SALES));
+  const [aov, setAov] = useState(String(SAMPLE_AOV));
+  const [commission, setCommission] = useState(String(SAMPLE_COMMISSION));
 
   const result = useMemo(
     () =>
       computePublicSalesPartnerIllustration({
-        sellers,
-        salesPerSellerPerMonth: sales,
-        averageOrderValue: aov,
-        commissionPercent: commission,
+        sellers: parseInput(sellers),
+        salesPerSellerPerMonth: parseInput(sales),
+        averageOrderValue: parseInput(aov),
+        commissionPercent: commission.trim() ? parseInput(commission) : null,
       }),
     [sellers, sales, aov, commission],
   );
@@ -52,45 +59,40 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
           <label htmlFor="sp-calc-sellers">{labels.calculatorSellers}</label>
           <input
             id="sp-calc-sellers"
-            type="number"
-            min={0}
-            inputMode="decimal"
-            value={Number.isFinite(sellers) ? sellers : ""}
-            onChange={(e) => setSellers(Number(e.target.value))}
+            type="text"
+            inputMode="numeric"
+            value={sellers}
+            onChange={(e) => setSellers(e.target.value)}
           />
         </div>
         <div className="kompis-web-sales-field">
           <label htmlFor="sp-calc-sales">{labels.calculatorSales}</label>
           <input
             id="sp-calc-sales"
-            type="number"
-            min={0}
+            type="text"
             inputMode="decimal"
-            value={Number.isFinite(sales) ? sales : ""}
-            onChange={(e) => setSales(Number(e.target.value))}
+            value={sales}
+            onChange={(e) => setSales(e.target.value)}
           />
         </div>
         <div className="kompis-web-sales-field">
           <label htmlFor="sp-calc-aov">{labels.calculatorAov} ({currency})</label>
           <input
             id="sp-calc-aov"
-            type="number"
-            min={0}
+            type="text"
             inputMode="decimal"
-            value={Number.isFinite(aov) ? aov : ""}
-            onChange={(e) => setAov(Number(e.target.value))}
+            value={aov}
+            onChange={(e) => setAov(e.target.value)}
           />
         </div>
         <div className="kompis-web-sales-field">
           <label htmlFor="sp-calc-commission">{labels.calculatorCommission}</label>
           <input
             id="sp-calc-commission"
-            type="number"
-            min={0}
-            max={100}
+            type="text"
             inputMode="decimal"
-            value={Number.isFinite(commission) ? commission : ""}
-            onChange={(e) => setCommission(Number(e.target.value))}
+            value={commission}
+            onChange={(e) => setCommission(e.target.value)}
           />
         </div>
       </div>
@@ -101,16 +103,25 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
             <p className="kompis-web-sales-plan-price-main">
               {labels.calculatorGross}: {formatMoney(result.grossTurnover, locale, currency)}
             </p>
+            <p className="kompis-web-sales-plan-price-alt">
+              {labels.calculatorAnnual}: {formatMoney(result.annualTurnover, locale, currency)}
+            </p>
             {result.commissionCost != null ? (
               <p className="kompis-web-sales-plan-price-alt">
                 {labels.calculatorCommissionCost}:{" "}
                 {formatMoney(result.commissionCost, locale, currency)}
               </p>
             ) : null}
+            {result.afterCommission != null ? (
+              <p className="kompis-web-sales-plan-price-alt">
+                {labels.calculatorAfterCommission}:{" "}
+                {formatMoney(result.afterCommission, locale, currency)}
+              </p>
+            ) : null}
           </>
         ) : (
           <p className="kompis-web-sales-alert" role="alert">
-            {labels.calculatorDisclaimer}
+            {labels.calculatorInvalid}
           </p>
         )}
         <p className="kompis-web-sales-hint">{labels.calculatorDisclaimer}</p>
@@ -119,10 +130,10 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
             type="button"
             className="kompis-web-sales-secondary"
             onClick={() => {
-              setSellers(10);
-              setSales(SAMPLE_SALES);
-              setAov(SAMPLE_AOV);
-              setCommission(SAMPLE_COMMISSION);
+              setSellers("10");
+              setSales(String(SAMPLE_SALES));
+              setAov(String(SAMPLE_AOV));
+              setCommission(String(SAMPLE_COMMISSION));
             }}
           >
             {labels.calculatorExample10}
@@ -131,10 +142,10 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
             type="button"
             className="kompis-web-sales-secondary"
             onClick={() => {
-              setSellers(50);
-              setSales(SAMPLE_SALES);
-              setAov(SAMPLE_AOV);
-              setCommission(SAMPLE_COMMISSION);
+              setSellers("50");
+              setSales(String(SAMPLE_SALES));
+              setAov(String(SAMPLE_AOV));
+              setCommission(String(SAMPLE_COMMISSION));
             }}
           >
             {labels.calculatorExample50}

@@ -6,12 +6,13 @@ import type { GrowthPartnersPageRedesignLabels } from "./types";
 type Props = {
   commission: GrowthPartnersPageRedesignLabels["commission"];
   locale: string;
+  currency: string;
 };
 
 const CHECK = AIPIFY_ICONS["status.success"];
 const SECTION = "py-10 sm:py-12 lg:py-14";
 
-export default function GrowthPartnerCommissionSection({ commission, locale }: Props) {
+export default function GrowthPartnerCommissionSection({ commission, locale, currency }: Props) {
   const rules = Array.isArray(commission.rules) ? commission.rules : [];
 
   return (
@@ -63,7 +64,12 @@ export default function GrowthPartnerCommissionSection({ commission, locale }: P
           </div>
 
           {commission.calculator ? (
-            <GrowthPartnerCommissionCalculator calculator={commission.calculator} locale={locale} />
+            <GrowthPartnerCommissionCalculator
+              calculator={commission.calculator}
+              locale={locale}
+              currency={currency}
+              invalidLabel={commission.calculator.invalid ?? commission.calculator.computeHint}
+            />
           ) : null}
         </div>
       </div>

@@ -41,13 +41,16 @@ assert.equal(PUBLIC_COOKIE_LOCALE_HREFLANG_POLICY_V12.emitFalseSameUrlHreflang, 
 assert.equal(Object.keys(buildPublicCookieLocaleLanguages("https://aipify.ai/")).length, 0);
 
 const labels = parseKompisWebSalesLabels(enMarketing as Record<string, unknown>);
-assert.equal(labels.hrefs.becomeSeller, PUBLIC_PARTNER_CTA_SEPARATION_V12.growthPartnersApplyHref);
-assert.equal(
-  labels.hrefs.certifiedSalesPartner,
-  PUBLIC_PARTNER_CTA_SEPARATION_V12.certifiedSalesPartnerHref,
+assert.equal(labels.hrefs.becomeSeller, "/growth-partners?lang=en#apply");
+assert.equal(labels.hrefs.certifiedSalesPartner, "/certified-sales-partner?lang=en");
+assert.ok(labels.hrefs.becomeSeller.startsWith(PUBLIC_PARTNER_CTA_SEPARATION_V12.growthPartnersApplyHref.split("#")[0]));
+assert.ok(
+  labels.hrefs.certifiedSalesPartner.startsWith(
+    PUBLIC_PARTNER_CTA_SEPARATION_V12.certifiedSalesPartnerHref,
+  ),
 );
-assert.ok(labels.growthPartners.certifiedPartnerCta.length > 0);
-assert.ok(labels.growthPartners.certifiedPartnerNote.length > 0);
+assert.equal(labels.growthPartners.certifiedPartnerCta, "");
+assert.equal(labels.growthPartners.certifiedPartnerNote, "");
 assert.deepEqual(
   assertPartnerCtaHrefsSeparated({
     becomeSeller: labels.hrefs.becomeSeller,
@@ -93,8 +96,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
     };
   };
   const gp = marketing.kompisWebSales?.growthPartners;
-  assert.ok(gp?.certifiedPartnerCta, `${locale} missing certifiedPartnerCta`);
-  assert.ok(gp?.certifiedPartnerNote, `${locale} missing certifiedPartnerNote`);
+  assert.equal(gp?.certifiedPartnerCta ?? "", "", `${locale} must not market a separate Certified Sales Partner offer`);
+  assert.equal(gp?.certifiedPartnerNote ?? "", "", `${locale} must not market a separate Certified Sales Partner offer`);
 }
 
 console.log("public-commercial-conversion-v12.test.ts: ok");

@@ -44,7 +44,7 @@ export function buildPublicKompisStartCheckoutModel(input: {
     return {
       context: "public",
       productKey: "kompis_web",
-      productName: input.labels.pricing.free.name,
+      productName: input.labels.start.collectTitle,
       productKindLabel: uc.modulePack,
       description: input.labels.pricing.free.quota,
       capacityBadge: `${input.labels.pricing.free.quotaFigure} ${input.labels.pricing.free.quotaUnit}`,
@@ -59,7 +59,7 @@ export function buildPublicKompisStartCheckoutModel(input: {
       selectedOptionId: freeOption.id,
       customerFields: input.customerFields,
       organizationSummary: null,
-      orderEnabled: true,
+      orderEnabled: false,
       orderDisabledReason: null,
       allowRegistrationContinue: true,
       stripeRedirectHint: uc.freeOrderHint,

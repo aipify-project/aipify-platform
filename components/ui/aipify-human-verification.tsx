@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { shapeGlyph, type VerificationShape } from "@/lib/public-forms/human-verification";
 import type { HumanVerificationLabels } from "@/lib/system-notice/types";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyShellClasses } from "@/lib/design/light-enterprise-theme";
 
 type ChallengeResponse = {
@@ -112,7 +113,12 @@ export function AipifyHumanVerification({
   }
 
   if (loading) {
-    return <div className={`${cardClass} ${className} text-sm text-aipify-text-muted`}>{labels.prompt}</div>;
+    return (
+      <div className={`${cardClass} ${className}`} role="status" aria-live="polite">
+        <AipifyLoader size="sm" centered={false} />
+        <span className="sr-only">{labels.prompt}</span>
+      </div>
+    );
   }
 
   if (!challenge) {
@@ -179,13 +185,11 @@ export function AipifyHumanVerification({
 
       {state === "verified" ? (
         <p className="mt-3 text-center text-xs font-medium text-emerald-700" role="status">
-          <span aria-hidden="true">✅ </span>
           {labels.verified}
         </p>
       ) : null}
       {state === "failed" ? (
         <p className="mt-3 text-center text-xs font-medium text-red-700" role="alert">
-          <span aria-hidden="true">❌ </span>
           {labels.failed}
         </p>
       ) : null}

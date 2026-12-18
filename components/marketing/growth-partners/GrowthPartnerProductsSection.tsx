@@ -5,7 +5,18 @@ import type { GrowthPartnersPageRedesignLabels } from "./types";
 
 type Props = {
   products: GrowthPartnersPageRedesignLabels["products"];
+  locale: string;
 };
+
+function withPublicLocale(path: string, locale: string): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  const hashIndex = path.indexOf("#");
+  const hash = hashIndex >= 0 ? path.slice(hashIndex) : "";
+  const base = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
+  if (base.includes("lang=")) return path;
+  const separator = base.includes("?") ? "&" : "?";
+  return `${base}${separator}lang=${encodeURIComponent(locale)}${hash}`;
+}
 
 const SECTION = "py-10 sm:py-12 lg:py-14";
 
@@ -28,7 +39,7 @@ function resolveImage(item: GrowthPartnersPageRedesignLabels["products"]["items"
   return PRODUCT_IMAGES.default!;
 }
 
-export default function GrowthPartnerProductsSection({ products }: Props) {
+export default function GrowthPartnerProductsSection({ products, locale }: Props) {
   if (!products?.title) return null;
   const items = Array.isArray(products.items) ? products.items : [];
 
@@ -79,7 +90,7 @@ export default function GrowthPartnerProductsSection({ products }: Props) {
                   ) : null}
                   {item.href ? (
                     <Link
-                      href={item.href}
+                      href={withPublicLocale(item.href, locale)}
                       className="mt-auto pt-5 text-sm font-semibold text-[#7C3AED] hover:underline"
                       {...marketingDataAttr("cta_click", "seller_recruitment_product_link")}
                     >
