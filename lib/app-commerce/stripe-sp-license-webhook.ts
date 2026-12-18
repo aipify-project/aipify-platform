@@ -79,7 +79,8 @@ export async function maybeActivateSalesPartnerCommercialLicenseFromAuthorizedSt
     return { attempted: true, applied: false, reason: "owner_tenant_required" };
   }
 
-  const ownerUserIdRaw = metaString(meta, ["aipify_customer_id", "customer_id"]);
+  // Membership identity is the paying Auth user. Customer/organization IDs are tenant keys.
+  const ownerUserIdRaw = metaString(meta, ["aipify_auth_user_id", "auth_user_id"]);
   const ownerUserId = ownerUserIdRaw && UUID_RE.test(ownerUserIdRaw) ? ownerUserIdRaw : null;
 
   const sessionId = typeof input.object.id === "string" ? input.object.id : "";

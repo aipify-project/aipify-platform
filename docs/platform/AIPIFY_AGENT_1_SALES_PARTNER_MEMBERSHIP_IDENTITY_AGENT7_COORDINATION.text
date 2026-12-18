@@ -1,0 +1,67 @@
+AIPIFY — AGENT 1 → AGENT 7 COORDINATION
+Sales Partner membership identity contract — authorized companies
+18 December 2026
+
+================================================================================
+OWNERSHIP
+================================================================================
+Agent 1 owns list_seller_authorized_companies and tenant_commercial memberships.
+Agent 7 consumes that RPC via _csp_partner_authorized_for_org.
+No competing authorized-companies RPC.
+
+================================================================================
+CANONICAL CONTRACT
+================================================================================
+- membership.seller_user_id = auth.users.id = auth.uid()
+- merchant organization = sales_partner_programs.owner_tenant_id
+  = organizations.id = customers.id
+  = list_seller_authorized_companies.companies[].company_id
+  = csp_academy_courses.issuer_organization_id
+- companies.id is a separate legacy key and is never the membership identity
+- public.users.id may differ from public.users.auth_user_id and is not the
+  membership key unless uniquely mapped to auth_user_id
+- Authorized companies require role=seller, status=active, kind=tenant_commercial
+- program_owner membership does not grant seller authorized companies
+- CSP partner approval is not a substitute for tenant_commercial seller membership
+
+================================================================================
+READ-ONLY FINDINGS THIS PASS
+================================================================================
+Staging:
+- RPC present; authenticated execute granted; anon denied
+- tenant_commercial sellers: 5 active · 4 auth ids · 1 unresolved
+- auth seller predicate returns 1 company; non-member returns 0
+- company-course issuer organization does not currently match a tenant_commercial
+  program owned by an auth seller (company_courses_on_auth_seller_program=0)
+- identity SQL candidate prepared; not applied
+
+Production:
+- RPC present
+- memberships=1 · program_owner · seller_user_id is the merchant organization id
+- active tenant_commercial sellers=0
+- company-course issuer organization matches the tenant_commercial program
+- no auth seller currently receives authorized companies
+- organization id must not be rewritten to one of several owner auth users
+
+================================================================================
+WHAT AGENT 7 CAN RELY ON AFTER STAGING APPLY + VERIFY
+================================================================================
+1. Keep calling list_seller_authorized_companies. Do not add a second RPC.
+2. Match companies[].company_id / organization_id to issuer_organization_id.
+3. Company courses, company-issued certificates, and product-specific sales
+   rights stay gated by the same seller auth membership.
+4. Platform Aipify courses remain independent of merchant membership.
+5. Notify Agent 7 after a real Production seller Auth user has an active
+   tenant_commercial seller membership. Identity SQL alone does not create
+   that membership and does not rewrite the Production owner organization id.
+
+================================================================================
+HANDOFF STATUS
+================================================================================
+Staging identity SQL: awaiting YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
+Production identity SQL: blocked until Staging verification
+Production data correction: separate exact owner YES; not prepared as a blind remap
+Agent 7 company-course SHOW: still blocked until an eligible seller Auth
+membership exists on the issuing merchant organization
+
+END OF COORDINATION NOTE.
