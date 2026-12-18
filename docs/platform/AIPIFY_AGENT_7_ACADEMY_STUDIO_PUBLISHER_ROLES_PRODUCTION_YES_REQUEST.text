@@ -1,0 +1,83 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL PRODUCTION YES REQUEST
+Agent 7 Academy Studio Publisher Roles V1
+18 December 2026 | READY AFTER STAGING GREEN
+
+================================================================================
+APPROVAL TOKEN (owner must quote exactly)
+================================================================================
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+
+Do not apply with the Staging token.
+Staging already applied under YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+(see AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_APPLY_RESULT.text).
+
+================================================================================
+STAGING GATES (passed)
+================================================================================
+  unauth_rejected=true
+  platform_create_ok=true · platform_publish_ok=true
+  company_create_ok=true · company_stamp_kind=company · company_stamp_org_match=true
+  other_org_mutate_blocked=true
+  non_admin_app_denied=true
+  export_non_super_blocked=true
+  publisher helpers LIVE on Staging
+
+================================================================================
+DEPENDENCIES (Production)
+================================================================================
+1) Academy Studio foundation (phase 284) — PRESENT on Production
+2) YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 — APPLIED
+   (csp_issuer_* columns LIVE on Production)
+3) Staging publisher-roles gates — GREEN
+
+================================================================================
+SQL ARTIFACTS (exact — re-verify SHA256 before apply)
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  SHA256: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+
+ROLLBACK
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  SHA256: d190d8efb47e111ee7ac52dc909159764d53632409352df3f5bda769d542e14a
+
+YES PACK
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_YES_PACK.text
+
+GitHub merge introducing candidates + APP/Platform publish UI:
+  https://github.com/aipify-project/aipify-platform/pull/1138
+  commit 49e78690fab16d1d91d9e60847d5e2b4e91d7e51
+
+Apply RESULT commit: 8287557e4
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_APPLY_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/8287557e4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_YES_REQUEST.text
+
+================================================================================
+APPLY ORDER (Production)
+================================================================================
+1. DONE: YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 applied + gates green
+2. DONE: YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 applied + gates green
+3. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+4. Re-verify local SHA256 == above
+5. npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file \
+     supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+6. Probe: _ast284_require_studio_write exists; get_academy_studio_center(app)
+7. Functional: platform_admin create/publish; company owner create/publish;
+   export_fiverr still super-only; non-admin app has_access=false
+
+================================================================================
+IMPACT
+================================================================================
+- Platform Admin (not only super) can create/publish Studio courses
+- APP company owner/admin can create/publish company-issuer courses
+- export_fiverr_package remains super_admin-only
+- No Stripe / auth / Kompis public-chain / Production data seed changes
+
+================================================================================
+NOT THIS PACK
+================================================================================
+- Agent 1 list_seller_authorized_companies
+
+END OF PRODUCTION YES REQUEST.
