@@ -1,0 +1,37 @@
+---
+description: Merchant Sales Partner and other APP surfaces reuse the Global Design Standard; this addendum records V2 interaction details without a parallel design system
+alwaysApply: true
+---
+
+# Merchant / APP surface design addendum
+
+This addendum **does not** invent a parallel design system. Canonical authority remains:
+
+- [aipify-global-design-standard.mdc](./aipify-global-design-standard.mdc)
+- [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](../../AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md)
+- [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](../../docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md)
+
+Apply when touching Sales Partner merchant surfaces (overview, sellers, invitations, recruitment, products, marketing, reports, settings) and any other APP panel already in scope.
+
+## Layout
+
+- APP content: `AppLayoutClasses` / `APP_CONTENT_MAX_WIDTH_PX = 1560`, padding `px-4 sm:px-6 lg:px-8`
+- Same horizontal inset on settings, dialogs, document pages, and subpages
+- No competing local max-width wrappers
+- Do not change approved primary navigation
+- Local tabs: icon + text, green active frame where established, keyboard focus, responsive overflow
+
+## Controls and feedback
+
+- Shared icons; 16–20px in controls, 20–24px in section/KPI
+- Green plus for add; trash with accessible name for remove
+- Semantic alerts from shared components: green success, blue info, amber capacity/attention, red error/destructive
+- No `alert()` / `confirm()` / `prompt()` for ordinary app use
+- Destructive actions: modern modal with consequence, confirm, and cancel
+- Shared Select/Combobox; portal menus so tables do not clip
+- Counts `0`, money `0,00` + currency, percents two decimals
+- Unknown / loading / error must never be shown as `0`
+- Direct customer language; no Core/RPC/writer/merchant jargon in UI
+- Kompis help opens in the existing dock/drawer with page context
+- Preserve `Product of Aipify` footer
+- Verify 1440/1920, tablet, and 375px mobile; do not claim visual pass from typecheck alone

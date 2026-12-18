@@ -36,6 +36,16 @@ Cursor rule: [.cursor/rules/aipify-global-design-standard.mdc](./.cursor/rules/a
 
 Related: [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](./AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md) · [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](./ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md) · [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](./docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md) · [.cursor/rules/aipify-global-design-system.mdc](./.cursor/rules/aipify-global-design-system.mdc)
 
+Merchant / Sales Partner surfaces reuse that same standard. Interaction addendum (APP 1560, green add, no native dialogs, amber capacity alerts): [.cursor/rules/aipify-merchant-surface-design-addendum.mdc](./.cursor/rules/aipify-merchant-surface-design-addendum.mdc)
+
+---
+
+## Permanent no-hardcode identities and product data (mandatory)
+
+Every job uses live authorized sources for company, person, product, price, commission, license, and identity values. Do not copy screenshot or fixture names into code, migrations, seeds, i18n, templates, prompts, or Production data. Template variables must render before send.
+
+This extends the Core no-customer-names rule to all jobs: [.cursor/rules/aipify-no-hardcode-identities-and-product-data.mdc](./.cursor/rules/aipify-no-hardcode-identities-and-product-data.mdc) · [.cursor/rules/aipify-core-no-customer-names.mdc](./.cursor/rules/aipify-core-no-customer-names.mdc)
+
 ---
 
 ## Permanent protected SQL approval documentation (mandatory)

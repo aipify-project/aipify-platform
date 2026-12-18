@@ -26,6 +26,7 @@ import {
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { SalesPartnerConfirmDialog } from "@/components/app/sales-partner-commercial/SalesPartnerConfirmDialog";
 import {
   listMerchantProgramEmailTemplates,
   salesPartnerEmailSendGates,
@@ -127,6 +128,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   const [historyRows, setHistoryRows] = useState<
     Array<{ id: string; versionStatus: string; revision: string; subject: string; updatedAt: string }>
   >([]);
+  const [restoreConfirmOpen, setRestoreConfirmOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -558,9 +560,14 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     });
   }
 
+  function requestRestoreOriginal() {
+    if (!draft) return;
+    setRestoreConfirmOpen(true);
+  }
+
   async function restoreOriginal() {
     if (!draft) return;
-    if (typeof window !== "undefined" && !window.confirm(studio.restoreConfirm)) return;
+    setRestoreConfirmOpen(false);
     setActionBusy(true);
     setActionNotice(null);
     try {
@@ -1410,7 +1417,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
           <button
             type="button"
             disabled={actionBusy}
-            onClick={() => void restoreOriginal()}
+            onClick={requestRestoreOriginal}
             className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium"
           >
             <RotateCcw className="h-4 w-4" aria-hidden />
@@ -1680,6 +1687,16 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       </div>
 
       <ProductOfAipifyFooter module="sales_partner" contentKey="email_studio_v1" />
+      <SalesPartnerConfirmDialog
+        open={restoreConfirmOpen}
+        title={labels.confirmAction}
+        body={studio.restoreConfirm}
+        confirmLabel={labels.confirmAction}
+        cancelLabel={labels.cancel}
+        busy={actionBusy}
+        onCancel={() => setRestoreConfirmOpen(false)}
+        onConfirm={() => void restoreOriginal()}
+      />
     </div>
   );
 }

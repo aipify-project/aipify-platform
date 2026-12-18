@@ -60,12 +60,16 @@ export async function GET() {
 
     const snapshot = commercial.snapshot;
     let pendingInvitationCount: number | null = null;
+    let waitlistCount: number | null = null;
+    let pendingApplicationCount: number | null = null;
     const listed = await listTenantCommercialSellerMemberships({
       organizationId,
       programId: snapshot.program.programId,
     });
     if (listed) {
       pendingInvitationCount = listed.counts.invited;
+      waitlistCount = listed.counts.waitlist;
+      pendingApplicationCount = listed.counts.pendingApplication;
     }
 
     const max = snapshot.maxActiveSellers;
@@ -84,6 +88,8 @@ export async function GET() {
         active_seller_count: active,
         available_seats: available,
         pending_invitation_count: pendingInvitationCount,
+        waitlist_count: waitlistCount,
+        pending_application_count: pendingApplicationCount,
         empty_verified: true,
       },
       { headers: NO_STORE },

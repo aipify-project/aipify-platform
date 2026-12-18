@@ -17,12 +17,13 @@ import type {
   ProductCommissionRegisterDraft,
   ProductEarningTrigger,
 } from "@/lib/sales-partner-commercial-product/product-commission-register";
+import { normalizeIso4217Currency } from "@/lib/sales-partner-commercial-product/iso-4217-currency";
 
 export function merchantDraftToVariantDefinitions(
   productKey: string,
   draft: ProductCommissionRegisterDraft,
 ): ProductVariantDefinition[] {
-  const currency = (draft.currency || "NOK").toUpperCase();
+  const currency = normalizeIso4217Currency(draft.currency) ?? "";
   const rule = draftToRule(draft);
   const interval = draft.isSubscriptionProduct ? "month" : "one_time";
   const explicit = draft.variants?.variants ?? [];
@@ -106,7 +107,7 @@ export function merchantDraftToVariantDefinitions(
 }
 
 function draftToRule(draft: ProductCommissionRegisterDraft): VariantIntervalCommissionRule | null {
-  const currency = (draft.currency || "NOK").toUpperCase();
+  const currency = normalizeIso4217Currency(draft.currency) ?? "";
   const configured =
     draft.mode === "fixed"
       ? draft.fixedAmountMajor != null

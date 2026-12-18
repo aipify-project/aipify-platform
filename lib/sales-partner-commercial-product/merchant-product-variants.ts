@@ -4,6 +4,7 @@
  */
 
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
+import { normalizeIso4217Currency } from "./iso-4217-currency";
 
 /** Fail-closed until Staging SQL YES + named env flag. */
 export const MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED = resolveMerchantStagingGate(
@@ -97,7 +98,7 @@ export function previewVariantCombinations(
       label,
       sku: null,
       referencePriceMajor: null,
-      currency: currency.toUpperCase() || "NOK",
+      currency: normalizeIso4217Currency(currency) ?? "",
       commissionMode: "inherit",
       fixedAmountMajor: null,
       percentRate: null,
@@ -159,7 +160,7 @@ export function validateMerchantProductVariants(
     if (!variant.variantKey) issues.push("variant_key_required");
     if (variantKeys.has(variant.variantKey)) issues.push("variant_key_duplicate");
     variantKeys.add(variant.variantKey);
-    if (!/^[A-Z]{3}$/.test(variant.currency)) issues.push("variant_currency_invalid");
+    if (!normalizeIso4217Currency(variant.currency)) issues.push("variant_currency_invalid");
     if (variant.commissionMode === "fixed" && variant.fixedAmountMajor == null) {
       issues.push("variant_fixed_amount_required");
     }
@@ -221,10 +222,7 @@ export function parseMerchantProductVariants(raw: unknown): MerchantProductVaria
       sku: typeof row.sku === "string" ? row.sku : null,
       referencePriceMajor:
         typeof row.referencePriceMajor === "number" ? row.referencePriceMajor : null,
-      currency:
-        typeof row.currency === "string" && /^[A-Za-z]{3}$/.test(row.currency)
-          ? row.currency.toUpperCase()
-          : "NOK",
+      currency: normalizeIso4217Currency(row.currency) ?? "",
       commissionMode,
       fixedAmountMajor:
         typeof row.fixedAmountMajor === "number" ? row.fixedAmountMajor : null,

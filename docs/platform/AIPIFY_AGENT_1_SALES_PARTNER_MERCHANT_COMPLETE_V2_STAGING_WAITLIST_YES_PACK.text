@@ -1,0 +1,74 @@
+AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_STAGING_WAITLIST_YES_PACK
+Owner: Agent 1 | 2026-12-18
+Status: CANDIDATE ONLY — do not apply until the owner pastes the exact Staging token.
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production Core qbcqoixhrvhnuwphefvw: NOT authorized by this pack.
+Stripe / live mass email / Production protected writes: NOT included.
+Do not re-apply Staging invite writer, variants JSON, or invite email transport.
+
+────────────────────────────────────────
+PREREQUISITE (already LIVE on Staging — do not re-run)
+────────────────────────────────────────
+- YES_SP_SELLER_INVITE_WRITER_STAGING applied
+- YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING applied
+- YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING armed for authorized Staging inboxes only
+- create_sales_partner_seller_invitation / accept_sales_partner_seller_invitation /
+  decide_sales_partner_seller_application / activate_sales_partner_seller_seat present
+
+Read-only preflight (before apply):
+- membership status check currently allows active|inactive|invited|removed (waitlist absent)
+- create invitation still capacity-gated on Staging writer V1
+- no waitlist membership rows expected before first apply
+
+────────────────────────────────────────
+A) INVITE CAPACITY + WAITLIST V2 — STAGING
+────────────────────────────────────────
+Token (reply exactly):
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+
+File: supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+SHA256: 4ce2a0ea40e46d85738eedddb179afb90bad13ee9ec092b6618de9f8aca910b4
+Rollback: supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
+SHA256: 87edef9fad18049543bf71d1429015522bd2752801b3668a2b2d92e00db95d86
+
+Impact:
+- Membership status check adds waitlist
+- Create invitation no longer fails when active seats are full
+- Accept / approve at capacity places waitlist membership (no sales rights)
+- APP already skips seat activation when Core returns waitlisted
+Does NOT send email. Does NOT change Stripe. Does NOT grant extra seats.
+
+Forward (after exact YES):
+  node scripts/supabase-apply-sql.mjs exec --project auedugihkduoaikfusqe --file \
+    supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+
+Postchecks:
+- status check includes waitlist
+- create invitation at full capacity → persisted=true (not capacity_reached)
+- accept at full capacity → membership_status=waitlist · waitlisted=true
+- approve application at full capacity → waitlisted=true · no extra active seat
+- waitlist membership cannot activate sales links / commissions
+- concurrent last-seat accept/approve: only remaining seats become active
+- duplicate accept remains idempotent
+
+Rollback:
+- Fails closed if any waitlist membership rows exist
+- Restores V1 create capacity gate and prior accept/decide functions
+- Does not delete invitation or application history
+
+────────────────────────────────────────
+ASK
+────────────────────────────────────────
+Reply with the exact line:
+
+YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+
+GIT_COMMIT_SHA: PENDING_PUSH
+SQL SHA256 values above are authoritative and unchanged.
+
+GITHUB_PACK:
+  (filled after commit/push)
+GITHUB_SQL:
+  (filled after commit/push)
+GITHUB_ROLLBACK:
+  (filled after commit/push)

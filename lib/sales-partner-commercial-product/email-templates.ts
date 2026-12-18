@@ -487,19 +487,20 @@ function pickLocale(map: Record<string, string>, locale: string): string {
   return map[locale] || map.en || Object.values(map)[0] || "";
 }
 
-function applyVars(text: string, vars: Record<string, string>): string {
+function applyVars(text: string, vars: Record<string, string>, escape = true): string {
   const resolved: Record<string, string> = { ...vars };
   if (vars.company_name && !vars.company) resolved.company = vars.company_name;
   if (vars.company && !vars.company_name) resolved.company_name = vars.company;
+  const renderValue = (value: string) => (escape ? escapeHtml(value) : value);
   // {{key}} first (engine), then {key} (i18n subjects like partner_invited).
   return text
     .replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key: string) => {
       const value = resolved[key];
-      return value == null ? "" : escapeHtml(String(value));
+      return value == null ? "" : renderValue(String(value));
     })
     .replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key: string) => {
       const value = resolved[key];
-      return value == null ? match : escapeHtml(String(value));
+      return value == null ? "" : renderValue(String(value));
     });
 }
 
@@ -525,6 +526,7 @@ export function renderSalesPartnerSystemEmail(
       ] ?? m,
   );
   const intro = applyVars(introSource, vars);
+  const introPlain = applyVars(introSource, vars, false);
   const ctaLabel = applyVars(ctaLabelSource, vars);
   const signatureOverride = overrides?.signature?.trim()
     ? applyVars(overrides.signature.trim(), vars)
@@ -672,7 +674,7 @@ export function renderSalesPartnerSystemEmail(
         </td></tr>
         <tr><td style="padding:28px 24px;">
           <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:${headingColor};">${heading}</h1>
-          <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:${bodyColor};">${intro}</p>
+          <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:${bodyColor};white-space:pre-line;">${intro}</p>
           ${sectionExtras}
           ${ctaBlock}
           ${signatureBlock}
@@ -694,8 +696,8 @@ export function renderSalesPartnerSystemEmail(
     subject,
     preheader ? `\n${preheader}` : "",
     "",
-    headingSource !== subjectSource ? headingSource : "",
-    introSource,
+    headingSource !== subjectSource ? applyVars(headingSource, vars, false) : "",
+    introPlain,
     ctaHref ? `\n${ctaLabel}: ${ctaHref}` : "",
     "",
     signatureOverride || company,

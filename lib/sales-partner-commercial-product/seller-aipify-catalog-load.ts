@@ -367,7 +367,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
             variant.monthlyPrice?.currency ??
             variant.yearlyPrice?.currency ??
             variant.oneTimePrice?.currency ??
-            "NOK",
+            "",
           referencePriceMajor: priceMajor,
           isSubscriptionProduct: interval !== "one_time",
           // Canonical product media from shared Core enrich (variant media N/A → product).

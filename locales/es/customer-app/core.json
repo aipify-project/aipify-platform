@@ -1255,5 +1255,10 @@
     "capacityUnknown": "No se pudo leer la capacidad de licencias de dominio. Esto no es lo mismo que cero plazas libres.",
     "capacityOver": "Hay más dominios registrados que plazas con licencia. Los sitios existentes siguen disponibles: compre o libere una plaza antes de añadir otro.",
     "capacityAtLimit": "Todas las plazas de dominio con licencia están en uso. Los sitios adicionales requieren una compra confirmada de sitio extra."
+  },
+  "enterpriseInvoicing": {
+    "actions": {
+      "openReceipt": "Abrir recibo"
+    }
   }
 }

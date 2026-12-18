@@ -63,7 +63,11 @@
     "notAssigned": "No asignado",
     "organizationMissing": "Falta el contexto de la organización",
     "contextLoading": "Obteniendo el contexto de la organización…",
-    "contextUnavailable": "No pudimos obtener el contexto de la organización ahora. Intente recargar la página."
+    "contextUnavailable": "No pudimos obtener el contexto de la organización ahora. Intente recargar la página.",
+    "sellerProgram": "Sales Partner",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Vendedor certificado",
+    "sellerStatusActive": "Activo"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"
@@ -233,7 +237,8 @@
       "unauthorized": "Inicia sesión para enviar comentarios.",
       "forbidden": "No tienes acceso para enviar comentarios de esta organización.",
       "unavailable": "No se pudo guardar el comentario ahora. Inténtalo de nuevo en un momento.",
-      "rateLimited": "Demasiados intentos. Espera un momento e inténtalo de nuevo."
+      "rateLimited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+      "workspaceUnavailable": "Este espacio de trabajo no está disponible para comentarios ahora mismo."
     }
   },
   "notificationCenter": {

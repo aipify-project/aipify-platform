@@ -18,7 +18,7 @@ export const ACTIVE_SELLER_CAPACITY_DEFINITION = {
   activeSellerRole: "seller" as const,
   activeSellerStatus: "active" as const,
   excludedRoles: ["program_owner", "program_admin", "read_only"] as const,
-  excludedStatuses: ["inactive", "invited", "removed"] as const,
+  excludedStatuses: ["inactive", "invited", "removed", "waitlist"] as const,
   coreRpcAssert: "assert_sales_partner_seller_capacity",
   coreRpcSnapshot: "get_sales_partner_program_license_snapshot",
   sqlCandidate:

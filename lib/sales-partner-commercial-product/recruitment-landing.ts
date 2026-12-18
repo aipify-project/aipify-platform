@@ -34,7 +34,7 @@ export function defaultRecruitmentLandingDraft(
   const company = (orgName ?? "").trim();
   return {
     companyDisplayName: company,
-    programDisplayName: company ? `${company} seller program` : "",
+    programDisplayName: company,
     headline: "",
     intro: "",
     benefitsText: "",

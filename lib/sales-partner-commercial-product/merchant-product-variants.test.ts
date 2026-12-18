@@ -18,9 +18,10 @@ state = addOptionDef(state, "Color");
 state = addOptionValue(state, "color", "Black");
 state = addOptionValue(state, "color", "White");
 
-const preview = previewVariantCombinations(state.options, "NOK");
+const preview = previewVariantCombinations(state.options, "EUR");
 assert.equal(preview.length, 4);
-assert.ok(preview.every((v) => v.currency === "NOK"));
+assert.ok(preview.every((v) => v.currency === "EUR"));
+assert.ok(previewVariantCombinations(state.options, "ZZZ").every((v) => v.currency === ""));
 assert.ok(preview.some((v) => v.label.includes("S") && v.label.includes("Black")));
 
 state = { ...state, variants: preview };

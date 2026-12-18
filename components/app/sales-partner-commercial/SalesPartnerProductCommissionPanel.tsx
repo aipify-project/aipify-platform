@@ -583,7 +583,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                           ...prev.variants,
                           variants: previewVariantCombinations(
                             prev.variants.options,
-                            prev.currency || "NOK",
+                            prev.currency,
                           ),
                         },
                       }));
@@ -725,7 +725,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
           {/* Illustrative product economy (D04) — reference price, not paid net */}
           <CommissionSplitPreview
             locale={locale}
-            currency={draft.currency || "NOK"}
+            currency={draft.currency}
             split={split.ok ? split : null}
             invalidMessage={
               split.ok

@@ -6,6 +6,7 @@
  */
 
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
+import { normalizeIso4217Currency } from "./iso-4217-currency";
 import type { MerchantProductVariantsState } from "./merchant-product-variants";
 import {
   emptyMerchantProductVariants,
@@ -104,7 +105,7 @@ export function defaultProductCommissionDraft(): ProductCommissionRegisterDraft 
   return {
     productName: "",
     referencePriceMajor: null,
-    currency: "NOK",
+    currency: "",
     mode: "fixed",
     fixedAmountMajor: null,
     percentRate: null,
@@ -206,11 +207,14 @@ export function validateProductCommissionDraft(
   const productName = (input.productName ?? "").trim();
   if (!productName || productName.length > 200) issues.push("product_name_required");
 
-  const currency =
-    typeof input.currency === "string" && /^[A-Za-z]{3}$/.test(input.currency.trim())
-      ? input.currency.trim().toUpperCase()
-      : "";
-  if (!currency) issues.push("currency_required");
+  const currency = normalizeIso4217Currency(input.currency) ?? "";
+  if (!currency) {
+    issues.push(
+      typeof input.currency === "string" && input.currency.trim()
+        ? "currency_invalid"
+        : "currency_required",
+    );
+  }
 
   const mode: ProductCommissionMode = input.mode === "percent" ? "percent" : "fixed";
 

@@ -77,6 +77,8 @@ export async function POST(request: Request) {
       membership_id?: string;
       program_id?: string;
       status?: string;
+      membership_status?: string;
+      waitlisted?: boolean;
       duplicate?: boolean;
     };
 
@@ -104,6 +106,8 @@ export async function POST(request: Request) {
         membership_id: payload.membership_id ?? null,
         program_id: payload.program_id ?? null,
         status: payload.status ?? "accepted",
+        membership_status: payload.membership_status ?? null,
+        waitlisted: payload.waitlisted === true || payload.membership_status === "waitlist",
       },
       { headers: NO_STORE },
     );

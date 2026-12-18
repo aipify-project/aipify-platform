@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, useTransition } from "react";
-import { Users } from "lucide-react";
+import { Clock, Users } from "lucide-react";
 import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
 import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
@@ -12,6 +12,7 @@ import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFoot
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { buildSeatCapacityDisplay } from "@/lib/sales-partner-commercial-product/capacity-display";
+import { resolveInviteCapacityWarning } from "@/lib/sales-partner-commercial-product/invite-capacity-warning";
 import {
   parseSalesPartnerDashboardTab,
   salesPartnerDashboardTabHref,
@@ -55,7 +56,6 @@ function KpiIcon({ children }: { children: React.ReactNode }) {
 
 function capacityBarClass(percent: number | null): string {
   if (percent == null) return "bg-[#7950DF]";
-  if (percent >= 100) return "bg-[#C24141]";
   if (percent >= 80) return "bg-[#B7791F]";
   return "bg-[#7950DF]";
 }
@@ -96,6 +96,8 @@ export function SalesPartnerCommercialDashboard({
   const [pending, setPending] = useState<number | null>(
     typeof pendingInvitationCount === "number" ? pendingInvitationCount : null,
   );
+  const [waitlist, setWaitlist] = useState<number | null>(null);
+  const [applications, setApplications] = useState<number | null>(null);
   const [max, setMax] = useState<number | null>(
     typeof maxActiveSellers === "number" ? maxActiveSellers : null,
   );
@@ -129,17 +131,25 @@ export function SalesPartnerCommercialDashboard({
           max_active_sellers?: number | null;
           available_seats?: number | null;
           pending_invitation_count?: number | null;
+          waitlist_count?: number | null;
+          pending_application_count?: number | null;
         } | null;
         if (!res.ok || !data?.ok || data.empty_verified === false) {
           setCountsUnavailable(true);
           return;
         }
         setActive(
-          typeof data.active_seller_count === "number" ? data.active_seller_count : 0,
+          typeof data.active_seller_count === "number" ? data.active_seller_count : null,
         );
         setPending(
           typeof data.pending_invitation_count === "number"
             ? data.pending_invitation_count
+            : null,
+        );
+        setWaitlist(typeof data.waitlist_count === "number" ? data.waitlist_count : null);
+        setApplications(
+          typeof data.pending_application_count === "number"
+            ? data.pending_application_count
             : null,
         );
         setMax(
@@ -163,6 +173,10 @@ export function SalesPartnerCommercialDashboard({
     activeSellerCount: active,
   });
   const available = capacity.kind === "configured" ? capacity.remaining : null;
+  const capacityWarning = resolveInviteCapacityWarning({
+    activeSellerCount: active,
+    maxActiveSellers: max,
+  });
   const usedPercent =
     capacity.kind === "configured" && capacity.maxActiveSellers > 0
       ? Math.min(
@@ -269,7 +283,7 @@ export function SalesPartnerCommercialDashboard({
         ) : null}
 
         {licenseActive && (activeTab === "overview" || activeTab === "setup") ? (
-          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             <div className="flex gap-3 rounded-xl border border-[#E0E3EB] bg-white px-4 py-4 shadow-sm">
               <KpiIcon>
                 <Users className="h-4 w-4" strokeWidth={2} />
@@ -334,7 +348,92 @@ export function SalesPartnerCommercialDashboard({
                 </p>
               </div>
             </div>
+            <div className="flex gap-3 rounded-xl border border-[#E0E3EB] bg-white px-4 py-4 shadow-sm">
+              <KpiIcon>
+                <Clock className="h-4 w-4" strokeWidth={2} />
+              </KpiIcon>
+              <div>
+                <p className="text-xs text-[#64748B]">{labels.sellersTabWaitlist}</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums text-[#172033]">
+                  {kpiValue(waitlist)}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3 rounded-xl border border-[#E0E3EB] bg-white px-4 py-4 shadow-sm">
+              <KpiIcon>
+                <Users className="h-4 w-4" strokeWidth={2} />
+              </KpiIcon>
+              <div>
+                <p className="text-xs text-[#64748B]">{labels.sellersTabApplications}</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums text-[#172033]">
+                  {kpiValue(applications)}
+                </p>
+              </div>
+            </div>
           </section>
+        ) : null}
+
+        {licenseActive &&
+        (activeTab === "overview" || activeTab === "setup") &&
+        !countsLoading &&
+        !countsUnavailable &&
+        capacityWarning.band === "info" ? (
+          <p
+            className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950"
+            role="status"
+          >
+            {labels.sellersInviteCapacityInfo.replace(
+              "{remaining}",
+              String(capacityWarning.remaining ?? 0),
+            )}{" "}
+            <Link
+              href="/app/store/sales-partner"
+              className="font-medium text-[#7950DF] underline"
+            >
+              {labels.upgradeCta}
+            </Link>
+          </p>
+        ) : null}
+
+        {licenseActive &&
+        (activeTab === "overview" || activeTab === "setup") &&
+        !countsLoading &&
+        !countsUnavailable &&
+        capacityWarning.band === "near" ? (
+          <p
+            className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+            role="status"
+          >
+            {labels.sellersInviteCapacityNear.replace(
+              "{remaining}",
+              String(capacityWarning.remaining ?? 0),
+            )}{" "}
+            <Link
+              href="/app/store/sales-partner"
+              className="font-medium text-[#7950DF] underline"
+            >
+              {labels.upgradeCta}
+            </Link>
+          </p>
+        ) : null}
+
+        {licenseActive &&
+        (activeTab === "overview" || activeTab === "setup") &&
+        !countsLoading &&
+        !countsUnavailable &&
+        capacityWarning.band === "full" ? (
+          <p
+            className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+            role="status"
+          >
+            {labels.sellersInviteCapacityFull}{" "}
+            <Link
+              href="/app/store/sales-partner"
+              className="font-medium text-[#7950DF] underline"
+            >
+              {labels.upgradeCta}
+            </Link>
+          </p>
         ) : null}
 
         {licenseActive && countsUnavailable && activeTab === "overview" ? (

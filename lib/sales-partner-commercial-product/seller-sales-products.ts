@@ -175,7 +175,7 @@ export function formatSellerFacingCommissionLabel(input: {
     try {
       return new Intl.NumberFormat(locale, {
         style: "currency",
-        currency: input.currency || "NOK",
+        currency: input.currency,
         maximumFractionDigits: 0,
       }).format(input.fixedAmountMajor);
     } catch {
@@ -219,7 +219,7 @@ export function formatSellerFacingPriceLabel(input: {
   try {
     amount = new Intl.NumberFormat(locale, {
       style: "currency",
-      currency: input.currency || "NOK",
+      currency: input.currency,
       maximumFractionDigits: 0,
     }).format(input.amountMajor);
   } catch {
