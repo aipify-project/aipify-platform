@@ -62,6 +62,8 @@ begin
     where coalesce(co.is_platform, false) = false
       and coalesce(cu.environment_type, 'production') not in ('staging', 'internal')
       and coalesce(cu.organization_number, '') not like 'INT-STAGING-%'
+      -- Removed / cancelled registry rows are not ordinary commercial customers.
+      and lower(coalesce(cu.status, '')) not in ('cancelled', 'purged', 'deleted', 'removed')
       -- Seller-only applicants are not ordinary commercial customers.
       and not public._is_seller_only_applicant(cu.id)
   ),
