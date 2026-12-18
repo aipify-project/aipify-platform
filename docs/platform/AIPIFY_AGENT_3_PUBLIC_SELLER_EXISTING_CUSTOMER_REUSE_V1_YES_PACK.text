@@ -8,8 +8,9 @@ Reuse verified customer identity; preserve subscriptions, companies, permissions
 and history. Prevent duplicate applications. Never expose raw DB errors.
 
 2. CANDIDATES (SHA256)
-GitHub commit: dd89c14e79ee2b20c929d47455f58586c79643ad
+GitHub commit: beaf1ab18e70e934d06a6b5894e46fa53ba87bfe
 Branch: agent3/public-seller-existing-customer-reuse
+Artifact commit (SQL + app): dd89c14e79ee2b20c929d47455f58586c79643ad
 
 File: supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.sql
 SHA256: 3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
