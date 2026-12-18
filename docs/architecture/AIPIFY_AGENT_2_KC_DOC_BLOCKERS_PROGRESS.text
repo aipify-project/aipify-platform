@@ -1,18 +1,21 @@
 AIPIFY_AGENT_2 — KC + Document blockers progress
-Agent 2 | 2026-12-18 (Staging Auth identity restored; token NULL remains)
+Agent 2 | 2026-12-18 (Staging Auth load repaired; ordinary login still blocked)
 
 Production empty-state remains confirmed. Do not repeat those checks.
 
-Identity restore YES applied on Staging:
+Staging Auth repairs applied:
   YES_STAGING_DOC_FIXTURE_OWNER_AUTH_IDENTITY_RESTORE_V1
-  fixture owner email identity count = 1
-  published products = 2
-  published terms version = 1
-
-Remaining Staging Auth blocker:
-  GoTrue cannot scan fixture owner confirmation_token because it is NULL
-  protected follow-up prepared:
   YES_STAGING_DOC_FIXTURE_OWNER_AUTH_TOKEN_NULL_REPAIR_V1
+  GoTrue getUserById succeeds
+  identity / membership / products / terms unchanged
+
+Remaining ordinary-login blocker:
+  fixture owner email uses a reserved example domain
+  Staging Auth rejects OTP delivery with email_address_invalid
+  password fallback exists, but no authorized password is available
+  password reset remains forbidden
+
+Authenticated Staging commission-terms journey has not started.
 
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false

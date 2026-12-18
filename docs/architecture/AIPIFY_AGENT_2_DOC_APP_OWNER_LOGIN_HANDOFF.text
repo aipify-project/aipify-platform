@@ -4,24 +4,27 @@ Agent 2 | 2026-12-18
 ════════════════════════════════════════════════════════════════════════
 STATUS
 ════════════════════════════════════════════════════════════════════════
-Production APP Owner session is already authenticated.
-Core zero counts match the merchant UI. Missing-rate UX is verified.
-Production merchant writes remain unauthorized.
+Staging Auth can now load the fixture owner.
+Ordinary passwordless login cannot send a code because the fixture email
+uses a reserved example domain.
 
-The remaining incomplete path is the authenticated Staging APP UI journey.
+Password fallback is available on Staging Preview customer login.
+No password change is authorized.
 
-Staging identity restore is applied:
-  fixture owner email identity count = 1
-
-Current blocker:
-  GoTrue cannot load the fixture owner because confirmation_token is NULL.
-  Protected follow-up awaiting exact YES:
-  YES_STAGING_DOC_FIXTURE_OWNER_AUTH_TOKEN_NULL_REPAIR_V1
+Owner action, one of:
+1. Complete ordinary Staging Preview password login as the fixture owner
+   and reply with ONLY:
+   STAGING_FIXTURE_OWNER_SESSION_READY=true
+2. Or name a deliverable mailbox and give a separate exact YES if the
+   fixture owner email must be changed.
 
 Do NOT paste:
   passwords · MFA/OTP codes · recovery codes · cookies · tokens · headers
 
 Do NOT change Production merchant commercial settings.
+
+Staging Preview:
+  https://aipify-platform-c1wos7hcp-unonight-platform-s-projects.vercel.app/login?portal=customer&next=%2Fapp%2Fsales-partner%2Fsettings%3Ftab%3Dcommission
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS
