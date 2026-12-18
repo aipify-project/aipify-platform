@@ -57,14 +57,15 @@ Ordinary code on this branch (deploy with PR when checks are green):
 - License webhook uses aipify_auth_user_id and never customer/organization id
 - Application decide trusts Core membership and ignores client sellerUserId
 
-5. STAGING POST-APPLY VERIFY
+5. STAGING POST-APPLY VERIFY (re-run 18.12.2026)
 - helper/trigger present
+- invite create/accept present; accept uses auth.uid()
 - seat/authz/decide/license contain _sp_canonical_auth_user_id
 - remaining org/customer membership ids = 0
 - active tenant sellers with canonical auth = 4
 - memberships restored to 7 after isolated journey cleanup
 
-6. STAGING JOURNEY (isolated fixtures, cleaned)
+6. STAGING JOURNEY (isolated fixtures, cleaned, re-run 18.12.2026)
 PASS license activation with Auth owner; owner membership stores Auth id
 PASS payment_ref retry is idempotent
 PASS license activation with organization id as owner creates no org-id membership
@@ -90,6 +91,8 @@ PASS Agent 7 helper true for own org / false for other org
 PASS application approval membership.seller_user_id = applicant Auth id
 PASS approved seller authorized for issuing merchant
 PASS cleanup restored memberships=7 and pending invitations=1
+PASS existing seller A/B authorized-company visibility after cleanup
+PASS landing owner still sees companies=[]; unauthenticated RPC unauthorized
 
 Checkout APP path: ordinary checkout/webhook code is prepared and unit-tested.
 Live Stripe checkout on the deployed APP is not part of this Core Staging apply.
@@ -103,7 +106,9 @@ See docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDI
 - company-issued certificate issuer still requires explicit merchant issuer
 - product materials for authorized seller return ok; other program packages denied
 - Staging company-course issuer still does not match an auth seller program
+- company-issued certificate issuer still requires explicit merchant issuer
 - Identity SQL does not create seller memberships and does not publish courses
+- No Production seller membership was inserted to unblock Academy tests
 
 8. STAGING / PRODUCTION GATES
 - Staging SQL apply: LIVE
@@ -132,7 +137,7 @@ GITHUB_PRODUCTION_PACK:
 GITHUB_SQL:
   https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
 GITHUB_CONSOLIDATED_PRODUCTION_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/36dfe00b71b24d367b2b899b9781f93ef33376e0/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/814f05fd7521b7841c583707a171579d3cec982f/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
 
 OVERALL_COMPLETE=false until Production identity SQL is applied after exact YES,
 a real Auth seller membership exists on the issuing merchant organization,

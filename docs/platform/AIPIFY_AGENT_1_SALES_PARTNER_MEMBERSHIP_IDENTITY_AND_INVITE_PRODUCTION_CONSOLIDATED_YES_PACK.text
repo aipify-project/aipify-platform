@@ -25,7 +25,7 @@ Checksums matched:
 Staging verify SQL: helper/trigger present; seat/authz/decide/license canonical;
 org/customer membership ids=0; active tenant sellers with canonical auth=4
 
-Staging invitation / application / approval journey (email-bound Auth users, cleaned):
+Staging invitation / application / approval journey (email-bound Auth users, cleaned, re-run 18.12.2026):
 - invite create persisted, delivery_status=not_sent
 - duplicate pending invitation rejected
 - unauthenticated accept rejected
@@ -38,9 +38,11 @@ Staging invitation / application / approval journey (email-bound Auth users, cle
 - non-member still sees companies=[]
 - memberships restored to 7 after cleanup
 
-Earlier isolated Staging identity journey also PASS:
+Isolated Staging identity journey also PASS on the same re-run:
 license activation with Auth owner, payment_ref retry, org-id owner rejected,
-cross-org isolation, existing membership regression.
+cross-org isolation, existing membership regression, product materials for an
+authorized seller, other-program packages denied, Agent 7 catalog fail-closed
+while Staging CSP profiles remain suspended/terminated.
 
 ────────────────────────────────────────
 PRODUCTION READ-ONLY STATE
@@ -159,9 +161,13 @@ GITHUB_INVITE_SQL:
   https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
 GITHUB_INVITE_ROLLBACK:
   https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
+GITHUB_VARIANTS_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+GITHUB_VARIANTS_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
 GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/36dfe00b71b24d367b2b899b9781f93ef33376e0/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/814f05fd7521b7841c583707a171579d3cec982f/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
 GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/36dfe00b71b24d367b2b899b9781f93ef33376e0/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/814f05fd7521b7841c583707a171579d3cec982f/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
 GITHUB_AGENT7:
-  https://github.com/aipify-project/aipify-platform/blob/36dfe00b71b24d367b2b899b9781f93ef33376e0/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDINATION.text
+  https://github.com/aipify-project/aipify-platform/blob/814f05fd7521b7841c583707a171579d3cec982f/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDINATION.text

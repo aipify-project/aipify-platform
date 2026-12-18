@@ -34,6 +34,10 @@ STAGING AFTER IDENTITY SQL APPLY
 - Staging application approval stored seller_user_id = applicant Auth id
 - Those newly authorized Staging sellers saw only the issuing merchant company
 - Isolated test rows were cleaned; existing Staging memberships restored to 7
+- Re-run 18.12.2026: email-bound invite accept and application approval again
+  stored canonical Auth seller memberships; cleanup restored memberships to 7
+- Existing seller A still sees only the landing merchant company
+- Existing seller B still sees both of that seller's authorized merchant companies
 - _csp_partner_authorized_for_org(own merchant org) = true for an auth seller
 - _csp_partner_authorized_for_org(other merchant org) = false
 - Staging tenant-seller CSP profiles currently suspended or terminated, so
@@ -79,10 +83,12 @@ Staging identity SQL: APPLIED after YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
 Production identity SQL: blocked until YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
 Production data correction: separate exact owner YES; not prepared as a blind remap
 Agent 7 company-course SHOW: Staging merchant invite/application Auth
-membership journey PASS and cleaned. Remaining Staging SHOW blockers are
-unpublished company course / issuer match / eligible CSP status, not the
-membership identity contract. Production SHOW remains blocked until identity
-SQL + invite writer are LIVE and a real Auth seller membership is created
-through the merchant journey. No manual Production membership insert.
+membership journey PASS and cleaned on the 18.12.2026 re-run. Remaining
+Staging SHOW blockers are unpublished company course / issuer match /
+eligible CSP status, not the membership identity contract. Production SHOW
+remains blocked until identity SQL + invite writer are LIVE and a real Auth
+seller membership is created through the merchant journey. No manual
+Production membership insert. Notify Agent 7 after that Production merchant
+journey succeeds.
 
 END OF COORDINATION NOTE.
