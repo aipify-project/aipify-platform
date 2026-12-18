@@ -1,20 +1,23 @@
 AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK
 Owner: Svein | Agent 1 | 2026-12-18
-Status: PREPARED — do not apply until Staging functional gates PASS and owner pastes Production tokens.
+Status: PREPARED — do not apply until owner pastes Production tokens.
 Environment: Production Core qbcqoixhrvhnuwphefvw ONLY after Staging proof.
-Staging Core auedugihkduoaikfusqe is already authorized separately (executed under Staging YES).
+Staging Core auedugihkduoaikfusqe already authorized under Staging YES tokens.
 
 ────────────────────────────────────────
-STAGING PROOF PREREQUISITE (must be true before Production YES)
+STAGING PROOF PREREQUISITE (complete before Production YES)
 ────────────────────────────────────────
 - YES_SP_SELLER_INVITE_WRITER_STAGING applied · create/list/revoke/accept postchecks PASS
 - YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING applied · set/reload monthly+annual PASS
 - YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING armed · actual inbox receipt at
-  svein@bedriftsystem.no (Resend acceptance alone is NOT sufficient)
-- Merchant invite → email branding/locale → accept link → membership/permissions
-- Expired / revoked / duplicate protection verified on Staging
-- Variants persist with fixed + percentage commission · publish/seller visibility
-- Tenant isolation verified on Staging
+  svein@aipify.ai (allowlisted; Resend acceptance alone is NOT sufficient)
+- Merchant invite → email branding/locale → accept link → membership/permissions PASS
+- Expired / revoked / duplicate protection verified on Staging PASS
+- Variants persist with fixed + percentage commission PASS
+- Multi recruiting companies without duplicate identities PASS
+  (same seller_user_id → 2 tenant_commercial companies via list_seller_authorized_companies)
+- Personal sales link present on authorized company projection PASS
+- Tenant isolation verified on Staging PASS
 - Agent 3 TCM / Agent 7 Academy engines not duplicated
 
 ────────────────────────────────────────
@@ -65,41 +68,88 @@ After SQL apply on Production APP (both Vercel projects) — NEVER set Staging g
   MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
   (AIPIFY_STAGING_MERCHANT_GATES must remain unset on Production)
 
-Forward / verification / rollback: same pattern as Staging pack B with project qbcqoixhrvhnuwphefvw.
+Forward:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+
+Verification:
+  - set monthly + annual variants → reload persist
+  - fixed + percentage commission modes in variants_json
+  - no Stripe / payout math change
+
+Rollback:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
 
 ────────────────────────────────────────
-C) INVITE EMAIL TRANSPORT — PRODUCTION (separate, after A+B Production proof)
+C) LIST SELLER AUTHORIZED COMPANIES — PRODUCTION
+────────────────────────────────────────
+Token (reply exactly):
+YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+
+File: supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
+SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
+Rollback: supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.rollback.sql
+SHA256: f99777c060b38e8e7765a1b34a2c8fc9a30a645442a7e8545f10dc55dfc258d6
+
+Impact: security definer projection RPC list_seller_authorized_companies().
+Staging already LIVE (Agent 1 ownership). Production ABSENT until this YES.
+Agent 7 Academy soft-joins this RPC — MUST NOT create a parallel auth RPC.
+Does NOT invite, email, Stripe, commission math, or Academy DDL.
+
+Forward:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
+
+Verification:
+  - to_regprocedure('public.list_seller_authorized_companies()') is not null
+  - JWT seller with N active tenant_commercial memberships → N companies
+  - same seller_user_id reused (no duplicate auth identities)
+  - unauthorized (no JWT) → ok=false error=unauthorized
+  - Agent 7 company-issuer E2E soft dependency unblocked
+
+Rollback:
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
+    supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.rollback.sql
+
+────────────────────────────────────────
+D) INVITE EMAIL TRANSPORT — PRODUCTION (separate, after A+B+C Production proof)
 ────────────────────────────────────────
 Token (reply exactly):
 YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 
-Prerequisite: A+B Production postchecks PASS · Staging inbox proof complete.
+Prerequisite: A+B+C Production postchecks PASS · Staging inbox proof complete.
 Scope: allowlisted Production mailbox only · no mass send · no Agent 3 shared provider arm.
-Not requested until Staging inbox + Production writer/variants proof are complete.
+Not requested until Staging inbox + Production writer/variants/authz proof are complete.
 
 ────────────────────────────────────────
-ASK (owner pastes only when Staging functional verification is complete)
+ASK (owner pastes when ready for Production Core)
 ────────────────────────────────────────
 Reply with one or more exact lines:
 
 YES_SP_SELLER_INVITE_WRITER_PRODUCTION
 YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
 
 (Optional later, separate):
 YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 
-GIT_COMMIT_SHA: 30297ce26d69c6742e2ec375a3e96266c8acd396
-SQL candidate SHA256 values above are authoritative and unchanged from Staging.
+GIT_COMMIT_SHA: (filled after push of this pack + SQL candidates)
+SQL candidate SHA256 values above are authoritative.
 
 GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/30297ce26d69c6742e2ec375a3e96266c8acd396/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/<GIT_COMMIT_SHA>/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
 GITHUB_INVITE_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/30297ce26d69c6742e2ec375a3e96266c8acd396/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/<GIT_COMMIT_SHA>/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
 GITHUB_INVITE_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/30297ce26d69c6742e2ec375a3e96266c8acd396/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/<GIT_COMMIT_SHA>/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
 GITHUB_VARIANTS_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/30297ce26d69c6742e2ec375a3e96266c8acd396/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/<GIT_COMMIT_SHA>/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
 GITHUB_VARIANTS_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/30297ce26d69c6742e2ec375a3e96266c8acd396/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/<GIT_COMMIT_SHA>/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+GITHUB_AUTHZ_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/<GIT_COMMIT_SHA>/supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
+GITHUB_AUTHZ_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/<GIT_COMMIT_SHA>/supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.rollback.sql
 
 END PACK.

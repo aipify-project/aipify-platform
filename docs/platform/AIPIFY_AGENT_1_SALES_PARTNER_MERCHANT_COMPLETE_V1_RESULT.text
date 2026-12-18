@@ -5,12 +5,12 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Tip: e6d412d1b3f81b574cf389c5f2f90bbb71257206
+- Tip: (see HEAD after this RESULT push)
 - Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
 - Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
   sha 233f421b4 · Ready
 - PRODUCTION_CODE_LIVE=true (prior main)
-- PRODUCTION_RUNTIME_VERIFIED=false (Production Core invite/variants SQL not authorized yet)
+- PRODUCTION_RUNTIME_VERIFIED=false (Production Core invite/variants/authz SQL not authorized yet)
 
 1. STAGING YES EXECUTION (owner tokens received)
 Tokens executed:
@@ -58,17 +58,19 @@ PASS Revoked invitation accept blocked (invitation_revoked + confirmation_requir
 PASS Variants persist monthly+annual after reload
 PASS Fixed + percentage commission modes in variants_json
 PASS Tenant-scoped invitation list (no foreign program rows)
+PASS Multi recruiting companies without duplicate identities
+     seller 16649acd-… → membership_count=2 · distinct_companies=2 · distinct_auth_users=1
+     list_seller_authorized_companies → 2 companies (063c4962-… + 00000000-…b002)
+PASS Personal sales link on authorized company (referral_token + merchant_referral)
 
 PARTIAL / DEPENDENCY
-- Multi recruiting companies without duplicate identities: single Staging commercial program exercised;
-  membership reuses seller_user_id (no second auth identity). Additional tenant matrix remains available.
 - New-user accept (signup path): accept RPC proven; full signup UI session not re-run in this pass.
-- Product publication / seller visibility / certification / personal sales links: code LIVE from prior
-  merges; authenticated UI session on Preview remaining for owner visual QA.
-- Authenticated reports CSV + marketing materials: contracts green; session UI remaining.
-- Agent 7 Academy LEARNING_SELLER_E2E: not this agent (coordinate, do not duplicate).
+- Product publication / seller visibility / certification / reports / marketing: code LIVE from prior
+  merges; authenticated UI session on Preview remaining for owner visual QA where session required.
+- Agent 7 Academy LEARNING_SELLER_E2E: not this agent (coordinate, do not duplicate). Soft dep:
+  Production list_seller_authorized_companies packaged as YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION.
 - Agent 3 announcements / seller groups / shared TCM: not this agent (coordinate, do not duplicate).
-- bedriftsystem.no: Resend accepted (provider 01a288a0-…) · workstation Mail.app has no that account;
+- bedriftsystem.no: Resend accepted · workstation Mail.app has no that account;
   inbox proof completed on svein@aipify.ai (same owner Staging allowlist).
 
 Evidence: scripts/staging/sp-seller-invite-email-transport-evidence.json
@@ -76,20 +78,23 @@ Postcheck: scripts/staging/sp-invite-variants-staging-postcheck.mjs
 
 3. PRODUCTION CONSOLIDATED YES PACK (prepared — not applied)
 docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
-GIT_COMMIT_SHA: 30297ce26d69c6742e2ec375a3e96266c8acd396
-(latest tip including this RESULT: see branch HEAD)
 Tokens (owner paste when ready — Staging gates above are prerequisite):
   YES_SP_SELLER_INVITE_WRITER_PRODUCTION
   YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+  YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
   (later) YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
-Same SQL SHA256 as Staging. Forward = Management API exec on qbcqoixhrvhnuwphefvw.
+Same invite/variants SQL SHA256 as Staging.
+Authz SQL SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
+Forward = Management API exec on qbcqoixhrvhnuwphefvw.
 Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+Production Core still ABSENT for invite table / variants / list_authz until YES.
 
 4. ACCEPTANCE BOOLEANS
 UI_COMPLETE=false — owner visual QA remaining
 INVITATION_DELIVERY_VERIFIED=true — Staging inbox receipt proven
 SELLER_MEMBERSHIP_VERIFIED=true — Staging accept → seller active
 PRODUCT_VARIANTS_PERSISTED=true — Staging set/reload PASS
+MULTI_COMPANY_NO_DUPLICATE_IDENTITY=true — Staging authz 2 companies / 1 auth user
 CURRENCY_VALIDATED=false — authenticated currency E2E still open
 ATTRIBUTION_VERIFIED=false
 COMMISSION_RECONCILED=false
@@ -107,6 +112,7 @@ OVERALL_COMPLETE=false
 5. COORDINATION
 - Agent 3: reuse shared Resend/outbox contracts only — no parallel TCM/mailer/groups engine.
 - Agent 7: Academy/commission-terms panels remain Agent 7 — published Staging terms used as gate only.
+  Agent 1 owns Production list_seller_authorized_companies promotion — no competing RPC.
 - Image 19 recruitment redesign excluded.
 
 6. NEXT (do not stop)
