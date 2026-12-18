@@ -1368,6 +1368,18 @@
       "unavailableTitle": "Link niedostępny",
       "unavailableBody": "Ten osobisty link polecający jest nieprawidłowy lub już nieaktywny.",
       "openProduct": "Zobacz produkt"
+    },
+    "inviteAccept": {
+      "title": "Zaproszenie sprzedawcy",
+      "successBody": "Twoje członkostwo sprzedawcy jest aktywne w tej firmie. Możesz otworzyć produkty i narzędzia sprzedaży dla programów, do których masz uprawnienia.",
+      "duplicateBody": "To zaproszenie zostało już zaakceptowane. Twój dostęp sprzedawcy pozostaje dostępny.",
+      "continueCta": "Kontynuuj",
+      "blockedBody": "Akceptacja zaproszeń otworzy się po aktywacji zaproszeń sprzedawców w organizacji.",
+      "errorExpired": "To zaproszenie wygasło. Poproś administratora firmy o wysłanie nowego.",
+      "errorRevoked": "To zaproszenie zostało cofnięte. Poproś administratora firmy o nowe zaproszenie.",
+      "errorCapacity": "Ta firma nie ma obecnie wolnych miejsc sprzedawcy.",
+      "errorInvalid": "Ten link zaproszenia jest nieprawidłowy.",
+      "errorGeneric": "Wystąpił nieoczekiwany problem. Spróbuj ponownie lub skontaktuj się z administratorem firmy."
     }
   }
 }

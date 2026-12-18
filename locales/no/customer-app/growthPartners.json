@@ -1872,6 +1872,18 @@
       "unavailableTitle": "Lenken er ikke tilgjengelig",
       "unavailableBody": "Denne personlige henvisningslenken er ugyldig eller ikke lenger aktiv.",
       "openProduct": "Se produkt"
+    },
+    "inviteAccept": {
+      "title": "Selgerinvitasjon",
+      "successBody": "Selgermedlemskapet ditt er aktivt for dette selskapet. Du kan åpne produkter og salgsverktøy for programmer du er autorisert til å selge.",
+      "duplicateBody": "Denne invitasjonen er allerede godtatt. Selger tilgangen din er fortsatt tilgjengelig.",
+      "continueCta": "Fortsett",
+      "blockedBody": "Godkjenning av invitasjon åpnes når selgerinvitasjoner er aktivert for organisasjonen.",
+      "errorExpired": "Denne invitasjonen er utløpt. Be selskapsadministratoren om å sende en ny.",
+      "errorRevoked": "Denne invitasjonen ble trukket tilbake. Be selskapsadministratoren om en ny invitasjon.",
+      "errorCapacity": "Dette selskapet har ingen ledige selgerplasser akkurat nå.",
+      "errorInvalid": "Denne invitasjonslenken er ugyldig.",
+      "errorGeneric": "Noe uventet skjedde. Prøv igjen eller kontakt selskapsadministratoren."
     }
   }
 }

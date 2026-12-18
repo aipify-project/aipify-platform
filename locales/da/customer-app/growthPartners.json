@@ -1872,6 +1872,18 @@
       "unavailableTitle": "Linket er ikke tilgængeligt",
       "unavailableBody": "Dette personlige henvisningslink er ugyldigt eller ikke længere aktivt.",
       "openProduct": "Se produkt"
+    },
+    "inviteAccept": {
+      "title": "Sælgerinvitation",
+      "successBody": "Dit sælgermedlemskab er aktivt for denne virksomhed. Du kan åbne produkter og salgsværktøjer for programmer, du er autoriseret til at sælge.",
+      "duplicateBody": "Denne invitation er allerede accepteret. Din sælgeradgang er stadig tilgængelig.",
+      "continueCta": "Fortsæt",
+      "blockedBody": "Accept af invitation åbner, når sælgerinvitationer er aktiveret for organisationen.",
+      "errorExpired": "Denne invitation er udløbet. Bed virksomhedsadministratoren sende en ny.",
+      "errorRevoked": "Denne invitation blev tilbagekaldt. Bed virksomhedsadministratoren om en ny invitation.",
+      "errorCapacity": "Denne virksomhed har ingen ledige sælgerpladser lige nu.",
+      "errorInvalid": "Dette invitationslink er ugyldigt.",
+      "errorGeneric": "Noget uventet skete. Prøv igen, eller kontakt virksomhedsadministratoren."
     }
   }
 }

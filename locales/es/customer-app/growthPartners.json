@@ -1260,6 +1260,18 @@
       "translateSelectTargets": "Selecciona al menos un idioma de destino.",
       "translatePrepare": "Preparar traducción",
       "translateGated": "La traducción de pago aún no está autorizada. Se requieren alcance, coste y aprobación antes de que Buddy pueda generar borradores de traducción."
+    },
+    "inviteAccept": {
+      "title": "Invitación de vendedor",
+      "successBody": "Tu membresía de vendedor está activa para esta empresa. Puedes abrir productos y herramientas de venta de los programas que estás autorizado a vender.",
+      "duplicateBody": "Esta invitación ya fue aceptada. Tu acceso de vendedor sigue disponible.",
+      "continueCta": "Continuar",
+      "blockedBody": "La aceptación de invitaciones se abre cuando las invitaciones de vendedor están activadas para la organización.",
+      "errorExpired": "Esta invitación ha caducado. Pide al administrador de la empresa que envíe una nueva.",
+      "errorRevoked": "Esta invitación fue revocada. Pide al administrador de la empresa una nueva invitación.",
+      "errorCapacity": "Esta empresa no tiene plazas de vendedor disponibles ahora.",
+      "errorInvalid": "Este enlace de invitación no es válido.",
+      "errorGeneric": "Ocurrió algo inesperado. Inténtalo de nuevo o contacta al administrador de la empresa."
     }
   }
 }

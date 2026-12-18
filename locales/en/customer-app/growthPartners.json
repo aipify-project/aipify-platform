@@ -1871,6 +1871,18 @@
       "unavailableTitle": "Link unavailable",
       "unavailableBody": "This personal referral link is invalid or no longer active.",
       "openProduct": "View product"
+    },
+    "inviteAccept": {
+      "title": "Seller invitation",
+      "successBody": "Your seller membership is active for this company. You can open products and sales tools for programmes you are authorised to sell.",
+      "duplicateBody": "This invitation was already accepted. Your seller access remains available.",
+      "continueCta": "Continue",
+      "blockedBody": "Invitation acceptance opens when seller invitations are activated for this organisation.",
+      "errorExpired": "This invitation has expired. Ask the company admin to send a new one.",
+      "errorRevoked": "This invitation was revoked. Ask the company admin for a new invitation.",
+      "errorCapacity": "This company has no available seller places right now.",
+      "errorInvalid": "This invitation link is not valid.",
+      "errorGeneric": "Something unexpected happened. Please try again or contact the company admin."
     }
   }
 }

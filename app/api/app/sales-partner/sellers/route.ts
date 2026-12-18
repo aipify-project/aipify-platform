@@ -117,6 +117,65 @@ export async function GET(request: Request) {
       }
     }
 
+    if (tab === "invitations") {
+      const { data: inviteRpc, error: inviteError } = await supabase.rpc(
+        "list_sales_partner_seller_invitations",
+        { p_status: "pending" },
+      );
+      if (!inviteError && inviteRpc && typeof inviteRpc === "object") {
+        const payload = inviteRpc as {
+          ok?: boolean;
+          rows?: Array<{
+            id?: string;
+            invitee_email?: string | null;
+            invitee_full_name?: string | null;
+            status?: string | null;
+            expires_at?: string | null;
+            created_at?: string | null;
+            delivery_status?: string | null;
+          }>;
+        };
+        if (payload.ok !== false) {
+          const invitationRows = (Array.isArray(payload.rows) ? payload.rows : []).map((row) => ({
+            membershipId: String(row.id ?? ""),
+            invitationId: String(row.id ?? ""),
+            sellerUserId: null as string | null,
+            applicantEmail:
+              typeof row.invitee_email === "string" ? row.invitee_email : null,
+            fullName:
+              typeof row.invitee_full_name === "string" ? row.invitee_full_name : null,
+            companyName: null as string | null,
+            role: "seller",
+            status: "invited",
+            updatedAt:
+              typeof row.created_at === "string"
+                ? row.created_at
+                : typeof row.expires_at === "string"
+                  ? row.expires_at
+                  : null,
+            source: "seller_invitations" as const,
+            deliveryStatus:
+              typeof row.delivery_status === "string" ? row.delivery_status : null,
+          }));
+          return NextResponse.json({
+            ok: true,
+            program_id: programId,
+            rows: invitationRows,
+            counts: {
+              ...listed.counts,
+              invited: invitationRows.length,
+            },
+            max_active_sellers: commercial.snapshot.maxActiveSellers,
+            snapshot_active_seller_count: commercial.snapshot.activeSellerCount,
+            capacity_source: "get_sales_partner_program_license_snapshot",
+            empty_verified: true,
+            notice: invitationRows.length === 0 ? "empty" : "populated",
+            invitation_source: "list_sales_partner_seller_invitations",
+          });
+        }
+      }
+    }
+
     let rows = listed.rows.filter((r) => r.role === "seller");
     if (tab === "active") rows = rows.filter((r) => r.status === "active");
     if (tab === "invitations") rows = rows.filter((r) => r.status === "invited");
@@ -137,6 +196,7 @@ export async function GET(request: Request) {
       empty_verified: true,
       notice: rows.length === 0 ? "empty" : "populated",
       application_source: tab === "applications" ? "memberships_fallback" : undefined,
+      invitation_source: tab === "invitations" ? "memberships_fallback" : undefined,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "sellers_list_failed";
