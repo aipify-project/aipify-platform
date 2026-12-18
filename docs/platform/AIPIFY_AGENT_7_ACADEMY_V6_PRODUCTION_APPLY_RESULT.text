@@ -1,0 +1,76 @@
+AIPIFY — AGENT 7 — ACADEMY V6 PRODUCTION APPLY + CONTINUATION RESULT
+18 December 2026 | Token: YES_PRODUCTION_ACADEMY_V6_EXAM_SESSION_AND_ELIGIBLE_CATALOG
+
+OVERALL_COMPLETE = false
+
+================================================================================
+1. PRODUCTION SQL A → B
+================================================================================
+env = qbcqoixhrvhnuwphefvw
+A SHA256 e04069fd7961d8d6ab2d1070ce7660ca42e5e1f2f8eb6ff560e2a11eea6b7998 APPLIED
+B SHA256 6a713de013fe928dcaebf3cf7aecfe90382484fd546fe92b36455a5d16b5ee58 APPLIED
+
+Post-probe:
+  exam_sessions_table=true begin/end/get=true list_eligible=true issuer_kind=true
+  list_seller_authorized_companies=false (Agent 1)
+
+Smoke:
+  unauthorized begin → unauthorized
+  table_rls=true · execute grants authenticated=true
+  course_count=3 (kompis_web_v1, kompis_bedrift_v1, sales_partner_v1) platform published
+
+Partner-restoring E2E (only Production partner was suspended; restored after):
+  list_includes_platform_three=true
+  begin/get/end + service_role get=true
+  get_other_forbidden=true
+  company_course_hidden=true
+  certs_preserved=true
+  partner_restored_status=suspended
+
+PRODUCTION_SQL_APPLIED = true
+PRODUCTION_CORE_E2E = true (RPC/catalog/isolation/exam session)
+
+================================================================================
+2. APP INTEGRATION + PR #1107
+================================================================================
+PR https://github.com/aipify-project/aipify-platform/pull/1107 MERGED
+merge commit: 53fcdd9fca297a619ebef17c2e06393dbbbb2e41 (on main)
+Preview checks were green before merge (both Vercel projects).
+Production Vercel BOTH projects READY on merge SHA 53fcdd9fca:
+  aipify-platform → Ready (alias https://app.aipify.ai) dpl_EYff3yE4HBhrE59cxD2it4JE4eEW
+  aipify-platform-iz5z → Ready (GitHub deployment status success)
+
+APP Core exam lock wire is LIVE on Production (exam-session-core + lock server).
+Follow-up PR (Studio sync YES pack + soft-wire): https://github.com/aipify-project/aipify-platform/pull/1108
+
+================================================================================
+3. STUDIO → SELLER CATALOG (additional protected SQL — NOT APPLIED)
+================================================================================
+YES pack prepared (Staging first):
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_YES_PACK.text
+Tokens:
+  YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+  YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+Artifacts SHA256:
+  forward b8320b7c1dd6b347c19f7f1bcc639368c8832be36e663b29a6ad6a77343b9dec
+  rollback 8454ec29e2a85a44bc777455f943ef2bbc1d940007a4f38d0f896bb2cdb7e02e
+
+APP actions route soft-calls sync after publish_course (rpc_unavailable tolerated).
+
+================================================================================
+4. AGENT 1 COORDINATION
+================================================================================
+docs/platform/AIPIFY_AGENT_7_ACADEMY_AGENT1_AUTHORIZED_COMPANIES_COORDINATION.text
+No competing RPC created.
+
+================================================================================
+5. REMAINING FOR OVERALL_COMPLETE
+================================================================================
+[ ] Studio sync YES applied Staging→Production + publish E2E
+[ ] Agent 1 Production list_seller_authorized_companies
+[ ] Company course publish/eligibility/issuer/cert E2E
+[ ] Authenticated browser journey (learn/practice/exam/cert/PDF/verify/signature)
+[ ] Production Vercel both projects READY on merge SHA
+[ ] Cross-browser/device Kompis lock via live companion 423 (APP deploy + Core session)
+
+END OF RESULT.
