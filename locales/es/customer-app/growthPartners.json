@@ -871,7 +871,11 @@
       "variantsNoValues": "Aún no hay valores",
       "imageUrl": "URL de imagen del producto (https)",
       "imageHint": "Usa una imagen cuadrada de unos 1200×1200 cuando sea posible. Sube en Materiales cuando el almacenamiento privado esté autorizado y pega aquí el enlace publicado.",
-      "shortDescription": "Descripción breve"
+      "shortDescription": "Descripción breve",
+      "mappingMapped": "Asignado",
+      "mappingUnmapped": "Sin asignar",
+      "statusPublished": "Publicado",
+      "statusDraft": "Borrador"
     },
     "sellerProducts": {
       "title": "Productos que puedes vender",

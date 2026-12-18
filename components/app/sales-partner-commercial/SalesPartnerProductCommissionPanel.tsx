@@ -34,6 +34,11 @@ import {
   addOptionValue,
   previewVariantCombinations,
 } from "@/lib/sales-partner-commercial-product/merchant-product-variants";
+import {
+  formatLedgerMoneyMajor,
+  formatLedgerPercent,
+  ledgerNumericText,
+} from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isPercentCommissionActivatable } from "@/lib/product-catalog/percent-commission-contract";
 import type { ProductVariantDefinition } from "@/lib/product-catalog/variants";
@@ -255,21 +260,64 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                     </div>
                   </td>
                   <td className="px-3 py-2">
-                    {row.draft.referencePriceMajor != null
-                      ? `${row.draft.referencePriceMajor} ${row.draft.currency}`
-                      : "—"}
+                    {ledgerNumericText(
+                      formatLedgerMoneyMajor(
+                        row.draft.referencePriceMajor,
+                        row.draft.currency,
+                        locale,
+                      ),
+                      labels.salesHubKpiUnverifiedValue,
+                    )}
                   </td>
                   <td className="px-3 py-2">
                     {row.draft.mode === "fixed"
-                      ? `${row.draft.fixedAmountMajor ?? "—"} ${row.draft.currency}`
-                      : `${row.draft.percentRate ?? "—"}%`}
+                      ? ledgerNumericText(
+                          formatLedgerMoneyMajor(
+                            row.draft.fixedAmountMajor,
+                            row.draft.currency,
+                            locale,
+                          ),
+                          labels.salesHubKpiUnverifiedValue,
+                        )
+                      : ledgerNumericText(
+                          formatLedgerPercent(row.draft.percentRate, locale),
+                          labels.salesHubKpiUnverifiedValue,
+                        )}
                   </td>
                   <td className="px-3 py-2">
                     {labels.productCommissionTriggers[row.draft.earningTrigger] ??
-                      row.draft.earningTrigger}
+                      labels.salesHubKpiUnverifiedValue}
                   </td>
-                  <td className="px-3 py-2">{row.mappingStatus}</td>
-                  <td className="px-3 py-2">{row.draft.publicationStatus}</td>
+                  <td className="px-3 py-2">
+                    <AipifyStatusBadge
+                      kind={
+                        row.mappingStatus === "mapped_product" ||
+                        row.mappingStatus === "mapped"
+                          ? "completed"
+                          : "waiting"
+                      }
+                      label={
+                        row.mappingStatus === "mapped_product" ||
+                        row.mappingStatus === "mapped"
+                          ? labels.productCommissionMappingMapped
+                          : labels.productCommissionMappingUnmapped
+                      }
+                    />
+                  </td>
+                  <td className="px-3 py-2">
+                    <AipifyStatusBadge
+                      kind={
+                        row.draft.publicationStatus === "published"
+                          ? "completed"
+                          : "waiting"
+                      }
+                      label={
+                        row.draft.publicationStatus === "published"
+                          ? labels.productCommissionStatusPublished
+                          : labels.productCommissionStatusDraft
+                      }
+                    />
+                  </td>
                   <td className="px-3 py-2 text-right">
                     <ProductAdminActionsMenu
                       labels={actionLabels}

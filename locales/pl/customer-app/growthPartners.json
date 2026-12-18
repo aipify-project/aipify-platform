@@ -908,7 +908,11 @@
       "variantsNoValues": "Brak wartości",
       "imageUrl": "URL obrazu produktu (https)",
       "imageHint": "Użyj kwadratowego obrazu ok. 1200×1200, jeśli to możliwe. Prześlij w Materiałach po autoryzacji prywatnego magazynu, a następnie wklej opublikowany link tutaj.",
-      "shortDescription": "Krótki opis"
+      "shortDescription": "Krótki opis",
+      "mappingMapped": "Zmapowano",
+      "mappingUnmapped": "Niezmapowano",
+      "statusPublished": "Opublikowano",
+      "statusDraft": "Szkic"
     },
     "sellerProducts": {
       "title": "Produkty, które możesz sprzedawać",

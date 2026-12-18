@@ -76,6 +76,8 @@ INVITATION_DELIVERY_VERIFIED=false — needs A then C
 SELLER_MEMBERSHIP_VERIFIED=false — needs A
 PRODUCT_VARIANTS_PERSISTED=false — needs B + env
 CURRENCY_VALIDATED=false
+  Partial: product commission table now uses formatLedgerMoneyMajor/Percent (no dash money);
+  authenticated currency E2E still blocked without Staging variants/session proof
 ATTRIBUTION_VERIFIED=false
 COMMISSION_RECONCILED=false
 REPORTS_VERIFIED=false — CSV contract green; authenticated export not run
@@ -89,15 +91,19 @@ PRODUCTION_RUNTIME_VERIFIED=false
 OWNER_QA_PASSED=false
 OVERALL_COMPLETE=false
 
-6. LOCAL TESTS (resume)
+6. LOCAL TESTS (resume + currency display)
 - seller-invite-accept-token.test.ts: ok
 - seller-invite-accept-route.contract.test.ts: ok
 - reports-csv-contract.test.ts: ok
 - merchant-product-variants.test.ts: ok
 - agent3-communication-coordination.contract.test.ts: ok
+- product-commission-currency-display.contract.test.ts: ok
+- ledger-numeric-display.test.ts: ok
+- Staging Core re-probe 2026-12-18: accept/create/list invite RPCs ABSENT; invite table ABSENT; variants_json ABSENT
 
-7. BLOCKER (independent work exhausted for §3–§5 Core path)
+7. BLOCKER (Core invite/variants path)
 Owner must paste Staging YES token(s) above.
+Independent UI/currency display continues when found; §3–§5 E2E cannot complete without YES.
 After YES: Agent applies Staging SQL → postchecks → authenticated E2E → only then remaining booleans can flip.
 Agent 3 / Agent 7 / owner visual QA remain separate for announcements/groups/Academy/UI_COMPLETE.
 
