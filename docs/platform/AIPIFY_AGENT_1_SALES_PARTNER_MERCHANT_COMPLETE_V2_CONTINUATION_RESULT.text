@@ -91,15 +91,15 @@ YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 
 OVERALL_COMPLETE=false until remaining functional journeys pass.
 
-GIT_COMMIT_SHA: 8b5eb451dad84cb97cf21941b6f1fbe229028e81
+GIT_COMMIT_SHA: 1b333e875302ed293b6f442124134cc0adaa19d7
 GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/1b333e875302ed293b6f442124134cc0adaa19d7/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
 GITHUB_PROJECTION_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1b333e875302ed293b6f442124134cc0adaa19d7/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING_YES_PACK.text
 GITHUB_PRODUCTION_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1b333e875302ed293b6f442124134cc0adaa19d7/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
 GITHUB_AGENT2:
-  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT2_TERMS_LANDING_COORDINATION.text
+  https://github.com/aipify-project/aipify-platform/blob/1b333e875302ed293b6f442124134cc0adaa19d7/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT2_TERMS_LANDING_COORDINATION.text
 GITHUB_AGENT7:
-  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDINATION.text
+  https://github.com/aipify-project/aipify-platform/blob/1b333e875302ed293b6f442124134cc0adaa19d7/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDINATION.text
 

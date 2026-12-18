@@ -70,10 +70,10 @@ YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
 Production apply remains a later separate token after Staging proof:
 YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_PRODUCTION
 
-GIT_COMMIT_SHA: 8b5eb451dad84cb97cf21941b6f1fbe229028e81
+GIT_COMMIT_SHA: 1b333e875302ed293b6f442124134cc0adaa19d7
 
 GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1b333e875302ed293b6f442124134cc0adaa19d7/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING_YES_PACK.text
 GITHUB_SQL:
   https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
 GITHUB_ROLLBACK:
@@ -81,4 +81,4 @@ GITHUB_ROLLBACK:
 GITHUB_VERIFY:
   https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.verify.sql
 GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/1b333e875302ed293b6f442124134cc0adaa19d7/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
