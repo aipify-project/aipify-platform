@@ -19,8 +19,24 @@ export const SALES_PARTNER_EMAIL_COPY: Record<string, SalesPartnerEmailCopyField
     cta: { en: 'Contact support', no: 'Kontakt support', sv: 'Kontakta support', da: 'Kontakt support', pl: 'Kontakt z pomocą', uk: 'Звернутися до підтримки', es: 'Contactar soporte' },
   },
   partner_invited: {
-    subject: { en: 'You are invited to join as a sales partner', no: 'Du er invitert som salgspartner', sv: 'Du är inbjuden som säljpartner', da: 'Du er inviteret som salgspartner', pl: 'Zapraszamy Cię jako partnera sprzedaży', uk: 'Вас запрошено стати партнером з продажу', es: 'Estás invitado a unirte como socio de ventas' },
-    intro: { en: 'Use the secure one-time link to accept your invitation. The link expires for your security.', no: 'Bruk den sikre engangslenken for å akseptere invitasjonen. Lenken utløper av sikkerhetshensyn.', sv: 'Använd den säkra engångslänken för att acceptera inbjudan. Länken upphör av säkerhetsskäl.', da: 'Brug det sikre engangslink til at acceptere invitationen. Linket udløber af sikkerhedshensyn.', pl: 'Użyj bezpiecznego jednorazowego łącza, aby przyjąć zaproszenie. Łącze wygasa ze względów bezpieczeństwa.', uk: 'Скористайтеся захищеним одноразовим посиланням, щоб прийняти запрошення. Посилання закінчується з міркувань безпеки.', es: 'Usa el enlace seguro de un solo uso para aceptar la invitación. El enlace caduca por seguridad.' },
+    subject: {
+      en: 'You are invited to become a seller for {company}',
+      no: 'Du er invitert til å bli selger for {company}',
+      sv: 'Du är inbjuden att bli säljare för {company}',
+      da: 'Du er inviteret til at blive sælger for {company}',
+      pl: 'Zapraszamy Cię do zostania sprzedawcą dla {company}',
+      uk: 'Вас запрошено стати продавцем для {company}',
+      es: 'Estás invitado a ser vendedor de {company}',
+    },
+    intro: {
+      en: 'Welcome. Register or sign in with your existing account, open the company seller page, accept the published terms, then continue with the secure one-time invitation link. The link expires for your security.',
+      no: 'Velkommen. Registrer deg eller logg inn med eksister eksisterende konto, åpne bedriftens selgerside, godta publiserte vilkår, og fortsett med den sikre engangslenken. Lenken utløper av sikkerhetshensyn.',
+      sv: 'Välkommen. Registrera dig eller logga in med ditt befintliga konto, öppna företagets säljarssida, godkänn publicerade villkor och fortsätt med den säkra engångslänken. Länken upphör av säkerhetsskäl.',
+      da: 'Velkommen. Registrer dig eller log ind med din eksisterende konto, åbn virksomhedens sælgerside, accepter de offentliggjorte vilkår, og fortsæt med det sikre engangslink. Linket udløber af sikkerhedshensyn.',
+      pl: 'Witamy. Zarejestruj się lub zaloguj na istniejące konto, otwórz stronę sprzedawcy firmy, zaakceptuj opublikowane warunki, a następnie użyj bezpiecznego jednorazowego łącza. Łącze wygasa ze względów bezpieczeństwa.',
+      uk: 'Ласкаво просимо. Зареєструйтеся або увійдіть із наявним обліковим записом, відкрийте сторінку продавця компанії, прийміть опубліковані умови, потім скористайтеся захищеним одноразовим посиланням. Посилання закінчується з міркувань безпеки.',
+      es: 'Bienvenido. Regístrate o inicia sesión con tu cuenta existente, abre la página de vendedor de la empresa, acepta los términos publicados y continúa con el enlace seguro de un solo uso. El enlace caduca por seguridad.',
+    },
     cta: { en: 'Accept invitation', no: 'Aksepter invitasjon', sv: 'Acceptera inbjudan', da: 'Acceptér invitation', pl: 'Przyjmij zaproszenie', uk: 'Прийняти запрошення', es: 'Aceptar invitación' },
   },
   partner_welcome: {

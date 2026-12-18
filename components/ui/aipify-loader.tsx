@@ -3,7 +3,7 @@
 import { AipifyLoadingState, type AipifyLoadingStateProps } from "@/components/ui/aipify-loading-state";
 import { AIPIFY_LOADER_DEFAULT_LABEL } from "@/lib/loading/aipify-loader-assets";
 
-type LoaderSize = "sm" | "md" | "lg";
+type LoaderSize = "xs" | "sm" | "md" | "lg";
 
 export type AipifyLoaderProps = {
   label?: string;

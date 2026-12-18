@@ -104,13 +104,13 @@ export async function getTenantSellerMessagesPanelLabels(
     sellerGroups: str(panel.sellerGroups, "Seller groups"),
     corePendingHint: str(
       panel.corePendingHint,
-      "Seller groups open after additive Communication Center groups Core. Drafts and scheduled stay on the Communications surface.",
+      "Seller groups open when group messaging is activated for your organisation. Drafts and scheduled announcements stay in Communications.",
     ),
     cancelCompose: str(panel.cancelCompose, "Cancel"),
     subjectPlaceholder: str(panel.subjectPlaceholder, "Subject"),
     announcementsUnavailable: str(
       panel.announcementsUnavailable,
-      "Announcements are not available in this panel yet.",
+      "Open Communications to publish company announcements to your sellers.",
     ),
     sellersUnavailable: str(
       panel.sellersUnavailable,
@@ -118,7 +118,7 @@ export async function getTenantSellerMessagesPanelLabels(
     ),
     announcementsCountUnavailable: str(
       panel.announcementsCountUnavailable,
-      "Announcement counts open with announcements Core.",
+      "Announcement counts appear when company announcements are available for this organisation.",
     ),
     statusUnread: str(panel.statusUnread, "Unread"),
     statusRead: str(panel.statusRead, "Read"),

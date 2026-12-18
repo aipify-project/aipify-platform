@@ -1,0 +1,57 @@
+AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING_YES_PACK
+Owner: Svein | Agent 1 | 2026-12-18
+Token ask: YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING
+
+1. PURPOSE
+Persist merchant product option dimensions and explicit sellable variant combinations
+on sales_partner_merchant_products.variants_json. Combinations are never auto-expanded by Core.
+Does not change commission snapshot lock, payout math, Stripe, or email.
+
+2. CANDIDATES (SHA256)
+GitHub commit (SQL candidates): e82c306509b168385a95504573e9b2ba99dcea8b
+GitHub commit (this YES pack stamp): ae8f3ee3d39e9bb7e34612d66175d3dbe10ba870
+Branch: agent1/sales-partner-merchant-complete-v1-20261218
+
+File: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+SHA256: 08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
+Link: https://github.com/aipify-project/aipify-platform/blob/e82c306509b168385a95504573e9b2ba99dcea8b/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+
+Rollback: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+SHA256: 1f5a68b4227c831ecef0fa1629c830083827a9924f9439f9eb64793463a45035
+Link: https://github.com/aipify-project/aipify-platform/blob/e82c306509b168385a95504573e9b2ba99dcea8b/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+
+YES pack: https://github.com/aipify-project/aipify-platform/blob/ae8f3ee3d39e9bb7e34612d66175d3dbe10ba870/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING_YES_PACK.text
+
+3. ENVIRONMENT
+Staging first: auedugihkduoaikfusqe
+Production: qbcqoixhrvhnuwphefvw — only after Staging proof + separate Production YES
+
+4. IMPACT
+- Adds variants_json jsonb column (default empty options/variants)
+- Updates list_sales_partner_merchant_products to return variants_json
+- Adds set_sales_partner_merchant_product_variants(uuid, jsonb, text)
+- Caps: 20 options, 500 variants
+- APP calls setter after product upsert when MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
+- Does NOT mutate commission mode/amounts/currency snapshot fields
+
+5. PRECHECKS
+- sales_partner_merchant_products + list_sales_partner_merchant_products LIVE
+- Branding resolve/assert + tenant_commercial program resolve LIVE
+- Isolated Staging test tenant
+
+6. POSTCHECKS
+- set variants → persisted=true; list returns same options/variants
+- empty payload accepted as empty shape
+- invalid shape / too many options → fail closed
+- product_not_found for cross-tenant id
+- APP save with variants reports variantsPersisted after env flag on
+
+7. APP FLAG (after SQL apply)
+Staging: AIPIFY_CORE_ENV=staging AIPIFY_STAGING_MERCHANT_GATES=1
+MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
+(Requires product commission writers already usable for upsert)
+
+8. ASK
+Reply exactly:
+YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_STAGING
+to apply candidate 20261218020000_sales_partner_merchant_product_variants_json_v1.sql to Staging only.

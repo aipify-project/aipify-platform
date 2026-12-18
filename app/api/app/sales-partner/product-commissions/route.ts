@@ -18,6 +18,11 @@ import {
   draftToUpsertRpcArgs,
 } from "@/lib/sales-partner-commercial-product/product-commission-core";
 import {
+  MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED,
+  emptyMerchantProductVariants,
+  parseMerchantProductVariants,
+} from "@/lib/sales-partner-commercial-product/merchant-product-variants";
+import {
   validateCicProductPublish,
   validateCicProductPublishBulk,
 } from "@/lib/commerce-integration-center/publish-gate";
@@ -29,6 +34,7 @@ import {
   listPublishedOperationalProducts,
   upsertOperationalProduct,
 } from "@/lib/commerce-integration-center/operational-register";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 const CORE_PERSISTENCE = "sales_partner_merchant_products" as const;
@@ -64,6 +70,35 @@ function draftFromBody(body: Record<string, unknown>): Partial<ProductCommission
         ? body.publicationStatus
         : "draft",
     excludeFromGeneralFallback: body.excludeFromGeneralFallback === true,
+    variants: parseMerchantProductVariants(body.variants),
+  };
+}
+
+async function persistProductVariantsJson(
+  supabase: SupabaseClient,
+  productId: string,
+  draft: ProductCommissionRegisterDraft,
+  idempotencyKey: string,
+): Promise<{ variantsPersisted: boolean; variantsNotice: string | null }> {
+  if (!MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED) {
+    return { variantsPersisted: false, variantsNotice: "variants_core_not_activated" };
+  }
+  const variants = draft.variants ?? emptyMerchantProductVariants();
+  const { data, error } = await supabase.rpc("set_sales_partner_merchant_product_variants", {
+    p_product_id: productId,
+    p_variants_json: variants,
+    p_idempotency_key: idempotencyKey,
+  });
+  if (error) {
+    return { variantsPersisted: false, variantsNotice: error.message };
+  }
+  const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; reason?: string };
+  if (payload.ok === true && payload.persisted === true) {
+    return { variantsPersisted: true, variantsNotice: null };
+  }
+  return {
+    variantsPersisted: false,
+    variantsNotice: payload.reason ?? "variants_persist_failed",
   };
 }
 
@@ -409,12 +444,20 @@ export async function POST(request: Request) {
             { status: 400, headers: NO_STORE },
           );
         }
+        const variantsResult = await persistProductVariantsJson(
+          supabase,
+          upsertPayload.product.id,
+          gate.draft,
+          idempotencyFrom(body, "variants-publish"),
+        );
         return NextResponse.json(
           {
             persisted: true,
             writesActivated: true,
             persistence: CORE_PERSISTENCE,
             autoPublished: false,
+            variantsPersisted: variantsResult.variantsPersisted,
+            variantsNotice: variantsResult.variantsNotice,
             row: {
               id: upsertPayload.product.id,
               draft: { ...gate.draft, publicationStatus: "published" },
@@ -525,6 +568,7 @@ export async function POST(request: Request) {
             shortDescription: partial.shortDescription ?? null,
             imageUrl: partial.imageUrl ?? null,
             approvalDelayDays: partial.approvalDelayDays ?? null,
+            variants: partial.variants ?? emptyMerchantProductVariants(),
           } as ProductCommissionRegisterDraft);
 
     if (coreOn) {
@@ -562,12 +606,20 @@ export async function POST(request: Request) {
           { status: 400, headers: NO_STORE },
         );
       }
+      const variantsResult = await persistProductVariantsJson(
+        supabase,
+        payload.product.id,
+        draftValue,
+        idempotencyFrom(body, "variants-draft"),
+      );
       return NextResponse.json(
         {
           persisted: true,
           writesActivated: true,
           autoPublished: payload.auto_published === true,
           persistence: CORE_PERSISTENCE,
+          variantsPersisted: variantsResult.variantsPersisted,
+          variantsNotice: variantsResult.variantsNotice,
           row: {
             id: payload.product.id,
             draft: {

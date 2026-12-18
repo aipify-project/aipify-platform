@@ -29,6 +29,7 @@ import {
   OPERATIONAL_REGISTER_PERSISTENCE,
 } from "./operational-register";
 import { buildMerchantCicShareBundle } from "@/lib/sales-partner-commercial-product/merchant-sales-links";
+import { emptyMerchantProductVariants } from "@/lib/sales-partner-commercial-product/merchant-product-variants";
 
 const ORG = "org-synthetic-cic-journey";
 const PROGRAM = "prog-synthetic-cic";
@@ -81,6 +82,7 @@ clearOperationalRegisterForTests(ORG);
       isSubscriptionProduct: false,
       publicationStatus: "draft",
       excludeFromGeneralFallback: false,
+      variants: emptyMerchantProductVariants(),
     },
     mappingStatus: "mapped_variant",
     sourceProviderId: "shopify",
@@ -189,6 +191,7 @@ clearOperationalRegisterForTests(ORG);
       isSubscriptionProduct: false,
       excludeFromGeneralFallback: false,
       approvalDelayDays: null,
+      variants: emptyMerchantProductVariants(),
     },
     mappingStatus: "mapped_variant",
     sourceProviderId: "shopify",
@@ -219,6 +222,7 @@ clearOperationalRegisterForTests(ORG);
       isSubscriptionProduct: false,
       excludeFromGeneralFallback: false,
       approvalDelayDays: null,
+      variants: emptyMerchantProductVariants(),
     },
     mappingStatus: "mapped_product",
   });

@@ -8147,7 +8147,7 @@
       "newMessageHint": "Välj en behörig aktiv säljare från programkatalogen.",
       "cancelCompose": "Avbryt",
       "subjectPlaceholder": "Ämne",
-      "announcementsUnavailable": "Tillkännagivanden är inte tillgängliga i den här panelen ännu.",
+      "announcementsUnavailable": "Öppna Kommunikation för att publicera företagsmeddelanden till dina säljare.",
       "statusUnread": "Oläst",
       "statusRead": "Läst",
       "kpiSellers": "Säljare",
@@ -8155,12 +8155,12 @@
       "kpiUnavailable": "Inte tillgängligt ännu",
       "newAnnouncement": "Nytt tillkännagivande",
       "sellerGroups": "Säljargrupper",
-      "corePendingHint": "Säljargrupper öppnas efter additiv Communication Center-gruppkärna. Utkast och schemalagt finns på Kommunikationsytan.",
+      "corePendingHint": "Säljargrupper öppnas när grupptjänsten är aktiverad för organisationen. Utkast och schemalagda meddelanden finns under Kommunikation.",
       "folderAnnouncements": "Tillkännagivanden",
       "folderDrafts": "Utkast",
       "folderScheduled": "Schemalagt",
       "sellersUnavailable": "Säljarantal öppnas med den auktoritativa katalogen.",
-      "announcementsCountUnavailable": "Antal meddelanden visas när Kommunikationskärnan är tillgänglig för organisationen."
+      "announcementsCountUnavailable": "Antal meddelanden visas när företagsmeddelanden är tillgängliga för organisationen."
     }
   }
 }

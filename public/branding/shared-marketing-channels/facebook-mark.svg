@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Facebook">
   <title>Facebook</title>
-  <!-- Authentic brand glyph (Simple Icons MIT path) on brand-color well — not a letter placeholder. -->
+  <!-- Authentic brand glyph (Simple Icons MIT “f” path) on brand-color well — no white circle fill. -->
   <rect width="48" height="48" rx="12" fill="#1877F2"/>
-  <g transform="translate(12 12)"><path fill="#FFFFFF" d="M9.101 23.054v-7.82H6.627v-3.045h2.474v-1.798c0-4.063 2.225-5.89 5.517-5.89 1.575 0 2.932.118 3.326.17v3.061h-2.284c-1.79 0-2.14.85-2.14 2.099v1.358h4.255l-.555 3.045h-3.7v7.82H9.101zM24 12.073c0 6.627-5.373 12-12 12s-12-5.373-12-12 5.373-12 12-12 12 5.373 12 12z"/></g>
+  <path fill="#FFFFFF" transform="translate(12 12)" d="M9.101 23.054v-7.82H6.627v-3.045h2.474v-1.798c0-4.063 2.225-5.89 5.517-5.89 1.575 0 2.932.118 3.326.17v3.061h-2.284c-1.79 0-2.14.85-2.14 2.099v1.358h4.255l-.555 3.045h-3.7v7.82z"/>
 </svg>

@@ -8147,7 +8147,7 @@
       "newMessageHint": "Vælg en autoriseret aktiv sælger fra programkataloget.",
       "cancelCompose": "Annuller",
       "subjectPlaceholder": "Emne",
-      "announcementsUnavailable": "Meddelelser er endnu ikke tilgængelige i dette panel.",
+      "announcementsUnavailable": "Åbn Kommunikation for at udgive virksomhedsmeddelelser til dine sælgere.",
       "statusUnread": "Ulæst",
       "statusRead": "Læst",
       "kpiSellers": "Sælgere",
@@ -8155,12 +8155,12 @@
       "kpiUnavailable": "Ikke tilgængelig endnu",
       "newAnnouncement": "Ny meddelelse",
       "sellerGroups": "Sælgergrupper",
-      "corePendingHint": "Sælgergrupper åbner efter additiv Communication Center-gruppekerne. Kladder og planlagt ligger på Kommunikationsfladen.",
+      "corePendingHint": "Sælgergrupper åbner, når gruppemeddelelser er aktiveret for organisationen. Kladder og planlagte meddelelser ligger under Kommunikation.",
       "folderAnnouncements": "Meddelelser",
       "folderDrafts": "Kladder",
       "folderScheduled": "Planlagt",
       "sellersUnavailable": "Sælgerantal åbnes med det autoritative register.",
-      "announcementsCountUnavailable": "Antal meddelelser vises, når Kommunikationskernen er tilgængelig for organisationen."
+      "announcementsCountUnavailable": "Antal meddelelser vises, når virksomhedsmeddelelser er tilgængelige for organisationen."
     }
   }
 }

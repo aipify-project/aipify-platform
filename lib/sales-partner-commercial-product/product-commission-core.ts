@@ -8,6 +8,10 @@ import {
   percentToBasisPoints,
 } from "./merchant-writer-core";
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
+import {
+  emptyMerchantProductVariants,
+  parseMerchantProductVariants,
+} from "./merchant-product-variants";
 
 export function draftToUpsertRpcArgs(input: {
   draft: ProductCommissionRegisterDraft;
@@ -44,6 +48,7 @@ export function draftToUpsertRpcArgs(input: {
     p_provider_namespace: draft.providerNamespace,
     p_external_product_id: draft.externalProductId,
     p_external_variant_id: draft.externalVariantId,
+    // variants_json requires additive Core column + upsert YES (candidate pack).
     p_source_connection_id: input.sourceConnectionId ?? null,
     p_source_provider_id: input.sourceProviderId ?? draft.providerNamespace,
     p_idempotency_key: input.idempotencyKey,
@@ -100,6 +105,7 @@ export function coreProductRowToApiDraft(row: Record<string, unknown>): {
           ? row.publication_status
           : "draft",
       excludeFromGeneralFallback: row.exclude_from_general_fallback === true,
+      variants: parseMerchantProductVariants(row.variants_json),
     },
     mappingStatus: mapping ? "mapped_product" : "unmapped",
     sourceProviderId:

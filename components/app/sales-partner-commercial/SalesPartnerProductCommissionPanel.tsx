@@ -29,6 +29,11 @@ import {
   variantDefinitionsToMerchantDraftPatch,
 } from "@/lib/sales-partner-commercial-product/merchant-commission-modal-adapter";
 import { computeCommissionSplitPreview } from "@/lib/sales-partner-commercial-product/commission-split-preview";
+import {
+  addOptionDef,
+  addOptionValue,
+  previewVariantCombinations,
+} from "@/lib/sales-partner-commercial-product/merchant-product-variants";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isPercentCommissionActivatable } from "@/lib/product-catalog/percent-commission-contract";
 import type { ProductVariantDefinition } from "@/lib/product-catalog/variants";
@@ -56,6 +61,9 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [modalRowId, setModalRowId] = useState<string | null>(null);
+  const [optionLabel, setOptionLabel] = useState("");
+  const [valueLabel, setValueLabel] = useState("");
+  const [activeOptionKey, setActiveOptionKey] = useState<string | null>(null);
   const split = useMemo(
     () =>
       computeCommissionSplitPreview({
@@ -357,13 +365,17 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
               <div
-                className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)] text-xs font-medium text-[color:var(--aipify-text-muted)]"
+                className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)] text-xs font-medium text-[color:var(--aipify-text-muted)]"
                 role="img"
                 aria-label={labels.productCommissionImagePlaceholder}
               >
-                {draft.productName.trim()
-                  ? draft.productName.trim().slice(0, 2).toUpperCase()
-                  : labels.productCommissionImagePlaceholder}
+                {draft.imageUrl && /^https:\/\//i.test(draft.imageUrl) ? (
+                  <img src={draft.imageUrl} alt="" className="h-full w-full object-cover" />
+                ) : draft.productName.trim() ? (
+                  draft.productName.trim().slice(0, 2).toUpperCase()
+                ) : (
+                  labels.productCommissionImagePlaceholder
+                )}
               </div>
               <div className="min-w-0 flex-1 space-y-3">
                 <label className="block space-y-1 text-sm">
@@ -373,6 +385,37 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                     onChange={(e) => setDraft((p) => ({ ...p, productName: e.target.value }))}
                     className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
                   />
+                </label>
+                <label className="block space-y-1 text-sm">
+                  <span>{labels.productCommissionShortDescription}</span>
+                  <textarea
+                    value={draft.shortDescription ?? ""}
+                    onChange={(e) =>
+                      setDraft((p) => ({
+                        ...p,
+                        shortDescription: e.target.value.trim() ? e.target.value : null,
+                      }))
+                    }
+                    rows={2}
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                </label>
+                <label className="block space-y-1 text-sm">
+                  <span>{labels.productCommissionImageUrl}</span>
+                  <input
+                    value={draft.imageUrl ?? ""}
+                    onChange={(e) =>
+                      setDraft((p) => ({
+                        ...p,
+                        imageUrl: e.target.value.trim() ? e.target.value.trim() : null,
+                      }))
+                    }
+                    placeholder="https://"
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                  <span className="block text-xs text-[color:var(--aipify-text-muted)]">
+                    {labels.productCommissionImageHint}
+                  </span>
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="space-y-1 text-sm">
@@ -396,7 +439,12 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                     <span>{labels.commissionRuleCurrency}</span>
                     <input
                       value={draft.currency}
-                      onChange={(e) => setDraft((p) => ({ ...p, currency: e.target.value }))}
+                      onChange={(e) =>
+                        setDraft((p) => ({
+                          ...p,
+                          currency: e.target.value.toUpperCase().slice(0, 3),
+                        }))
+                      }
                       className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
                       maxLength={3}
                     />
@@ -404,6 +452,115 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Product options / variants */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionSectionVariants}
+            </p>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.productCommissionVariantsHint}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <input
+                value={optionLabel}
+                onChange={(e) => setOptionLabel(e.target.value)}
+                placeholder={labels.productCommissionVariantsOptionPlaceholder}
+                className="min-w-[10rem] flex-1 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+              />
+              <button
+                type="button"
+                className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium"
+                onClick={() => {
+                  setDraft((prev) => {
+                    const next = addOptionDef(prev.variants, optionLabel);
+                    const created = next.options[next.options.length - 1];
+                    if (created) setActiveOptionKey(created.optionKey);
+                    return { ...prev, variants: next };
+                  });
+                  setOptionLabel("");
+                }}
+              >
+                {labels.productCommissionVariantsAddOption}
+              </button>
+            </div>
+            {draft.variants.options.length > 0 ? (
+              <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] p-3">
+                {draft.variants.options.map((option) => (
+                  <div key={option.optionKey} className="space-y-1 text-sm">
+                    <button
+                      type="button"
+                      className={`font-medium ${activeOptionKey === option.optionKey ? "text-[#7950DF]" : ""}`}
+                      onClick={() => setActiveOptionKey(option.optionKey)}
+                    >
+                      {option.label}
+                    </button>
+                    <p className="text-[color:var(--aipify-text-secondary)]">
+                      {option.values.map((v) => v.label).join(", ") ||
+                        labels.productCommissionVariantsNoValues}
+                    </p>
+                  </div>
+                ))}
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <input
+                    value={valueLabel}
+                    onChange={(e) => setValueLabel(e.target.value)}
+                    placeholder={labels.productCommissionVariantsValuePlaceholder}
+                    className="min-w-[10rem] flex-1 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                    disabled={!activeOptionKey}
+                  />
+                  <button
+                    type="button"
+                    disabled={!activeOptionKey}
+                    className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium disabled:opacity-50"
+                    onClick={() => {
+                      if (!activeOptionKey) return;
+                      setDraft((prev) => ({
+                        ...prev,
+                        variants: addOptionValue(prev.variants, activeOptionKey, valueLabel),
+                      }));
+                      setValueLabel("");
+                    }}
+                  >
+                    {labels.productCommissionVariantsAddValue}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded-xl bg-[#7950DF] px-3 py-2 text-sm font-semibold text-white"
+                    onClick={() => {
+                      setDraft((prev) => ({
+                        ...prev,
+                        variants: {
+                          ...prev.variants,
+                          variants: previewVariantCombinations(
+                            prev.variants.options,
+                            prev.currency || "NOK",
+                          ),
+                        },
+                      }));
+                    }}
+                  >
+                    {labels.productCommissionVariantsGenerate}
+                  </button>
+                </div>
+                {draft.variants.variants.length > 0 ? (
+                  <ul className="max-h-40 space-y-1 overflow-auto text-sm">
+                    {draft.variants.variants.map((variant) => (
+                      <li
+                        key={variant.variantKey}
+                        className="flex items-center justify-between gap-2 rounded-lg bg-[color:var(--aipify-canvas,#F7F6F3)] px-2 py-1"
+                      >
+                        <span>{variant.label}</span>
+                        <span className="text-[color:var(--aipify-text-secondary)]">
+                          {variant.currency}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           {/* Commission type */}

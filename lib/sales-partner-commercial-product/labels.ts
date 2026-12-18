@@ -149,6 +149,14 @@ export type SalesPartnerCommercialLabels = {
   sellersInviteBlocked: string;
   sellersInviteEmailLabel: string;
   sellersInviteEmailPlaceholder: string;
+  sellersInviteNameLabel: string;
+  sellersInviteNamePlaceholder: string;
+  sellersInviteMessageLabel: string;
+  sellersInviteMessagePlaceholder: string;
+  sellersInvitePreviewSubject: string;
+  sellersInvitePreviewBodyLead: string;
+  sellersInvitePreviewBodySteps: string;
+  sellersInvitePreviewSignature: string;
   sellersInviteInvalidEmail: string;
   sellersInviteAtCapacity: string;
   sellersInviteSent: string;
@@ -320,6 +328,17 @@ export type SalesPartnerCommercialLabels = {
   productCommissionColActions: string;
   productCommissionPercentBlocked: string;
   productCommissionBillingIntervalHint: string;
+  productCommissionSectionVariants: string;
+  productCommissionVariantsHint: string;
+  productCommissionVariantsOptionPlaceholder: string;
+  productCommissionVariantsAddOption: string;
+  productCommissionVariantsValuePlaceholder: string;
+  productCommissionVariantsAddValue: string;
+  productCommissionVariantsGenerate: string;
+  productCommissionVariantsNoValues: string;
+  productCommissionImageUrl: string;
+  productCommissionImageHint: string;
+  productCommissionShortDescription: string;
   sellerProductsTitle: string;
   sellerProductsSubtitle: string;
   sellerProductsGeneralLink: string;
@@ -1255,6 +1274,14 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersInviteBlocked: t(`${NS}.sellers.inviteBlocked`),
     sellersInviteEmailLabel: t(`${NS}.sellers.inviteEmailLabel`),
     sellersInviteEmailPlaceholder: t(`${NS}.sellers.inviteEmailPlaceholder`),
+    sellersInviteNameLabel: t(`${NS}.sellers.inviteNameLabel`),
+    sellersInviteNamePlaceholder: t(`${NS}.sellers.inviteNamePlaceholder`),
+    sellersInviteMessageLabel: t(`${NS}.sellers.inviteMessageLabel`),
+    sellersInviteMessagePlaceholder: t(`${NS}.sellers.inviteMessagePlaceholder`),
+    sellersInvitePreviewSubject: t(`${NS}.sellers.invitePreviewSubject`),
+    sellersInvitePreviewBodyLead: t(`${NS}.sellers.invitePreviewBodyLead`),
+    sellersInvitePreviewBodySteps: t(`${NS}.sellers.invitePreviewBodySteps`),
+    sellersInvitePreviewSignature: t(`${NS}.sellers.invitePreviewSignature`),
     sellersInviteInvalidEmail: t(`${NS}.sellers.inviteInvalidEmail`),
     sellersInviteAtCapacity: t(`${NS}.sellers.inviteAtCapacity`),
     sellersInviteSent: t(`${NS}.sellers.inviteSent`),
@@ -1440,6 +1467,21 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productCommissionColActions: t(`${NS}.productCommission.colActions`),
     productCommissionPercentBlocked: t(`${NS}.productCommission.percentBlocked`),
     productCommissionBillingIntervalHint: t(`${NS}.productCommission.billingIntervalHint`),
+    productCommissionSectionVariants: t(`${NS}.productCommission.sectionVariants`),
+    productCommissionVariantsHint: t(`${NS}.productCommission.variantsHint`),
+    productCommissionVariantsOptionPlaceholder: t(
+      `${NS}.productCommission.variantsOptionPlaceholder`,
+    ),
+    productCommissionVariantsAddOption: t(`${NS}.productCommission.variantsAddOption`),
+    productCommissionVariantsValuePlaceholder: t(
+      `${NS}.productCommission.variantsValuePlaceholder`,
+    ),
+    productCommissionVariantsAddValue: t(`${NS}.productCommission.variantsAddValue`),
+    productCommissionVariantsGenerate: t(`${NS}.productCommission.variantsGenerate`),
+    productCommissionVariantsNoValues: t(`${NS}.productCommission.variantsNoValues`),
+    productCommissionImageUrl: t(`${NS}.productCommission.imageUrl`),
+    productCommissionImageHint: t(`${NS}.productCommission.imageHint`),
+    productCommissionShortDescription: t(`${NS}.productCommission.shortDescription`),
     sellerProductsTitle: t(`${NS}.sellerProducts.title`),
     sellerProductsSubtitle: t(`${NS}.sellerProducts.subtitle`),
     sellerProductsGeneralLink: t(`${NS}.sellerProducts.generalLink`),
@@ -2117,6 +2159,12 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       designPackComingSoonBenefit: t(`${NS}.grow.items.designPackComingSoonBenefit`),
       bookingTitle: t(`${NS}.grow.items.bookingTitle`),
       bookingBenefit: t(`${NS}.grow.items.bookingBenefit`),
+      bookingComingSoonBenefit: t(`${NS}.grow.items.bookingComingSoonBenefit`),
+      rentalTitle: t(`${NS}.grow.items.rentalTitle`),
+      rentalComingSoonBenefit: t(`${NS}.grow.items.rentalComingSoonBenefit`),
+      storageTitle: t(`${NS}.grow.items.storageTitle`),
+      storageBenefit: t(`${NS}.grow.items.storageBenefit`),
+      storagePriceHint: t(`${NS}.grow.items.storagePriceHint`),
       sellerProductsTitle: t(`${NS}.grow.items.sellerProductsTitle`),
       sellerProductsBenefit: t(`${NS}.grow.items.sellerProductsBenefit`),
       sellerMaterialsTitle: t(`${NS}.grow.items.sellerMaterialsTitle`),

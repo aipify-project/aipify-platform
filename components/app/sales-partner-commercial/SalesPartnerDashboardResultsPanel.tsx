@@ -438,7 +438,7 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
               </div>
             </>
           ) : (
-            <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-[#E0E3EB] bg-[#F7F6F3] px-4 text-center text-sm text-[#64748B]">
+            <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-[#DDD6FE] bg-[#F0EAFE] px-4 text-center text-sm text-[#64748B]">
               {labels.resultsNoDemoChart}
             </div>
           )}

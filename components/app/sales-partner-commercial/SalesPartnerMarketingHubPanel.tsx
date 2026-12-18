@@ -216,14 +216,20 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
                     {labels.marketingLearningBody}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  disabled
-                  className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white opacity-50"
-                  title={labels.marketingLearningCreateBlocked}
-                >
-                  {labels.marketingLearningTitle}
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    href="/app/sales-partner/marketing?tab=materials"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
+                  >
+                    {labels.marketingMaterialsUploadCta}
+                  </Link>
+                  <Link
+                    href="/app/academy"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium"
+                  >
+                    {labels.marketingLearningTitle}
+                  </Link>
+                </div>
               </div>
               <div className="space-y-2 rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/30 px-4 py-4">
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]">
