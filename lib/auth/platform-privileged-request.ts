@@ -24,8 +24,8 @@ export type ClassifyPrivilegedPlatformRequestInput = {
 };
 
 /**
- * Platform role + authorized email-OTP session (Owner Policy V2).
- * Does not require Authenticator/AAL2 for ordinary Platform access.
+ * Platform role + mandatory Platform/SUPER MFA (enrollment and AAL2).
+ * Ordinary APP/seller Authenticator remains optional unless organization policy requires it.
  */
 export const PLATFORM_SESSION_PREFIXES = [
   "/api/platform/",

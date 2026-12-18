@@ -105,5 +105,13 @@ Production writes: 0
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
+Follow-up verification 2026-12-19:
+  Impersonated Platform actor required=true needs_enrollment=true
+  Fixture APP owner required=false needs_enrollment=false
+  Seller memberships requiring MFA = 0
+  Enrollment, challenge, recovery regenerate, and session-mark RPCs present
+  Journey remains blocked on subscription_inactive
+  Agent 1 coordination opened for canonical Staging subscription assignment
+
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false

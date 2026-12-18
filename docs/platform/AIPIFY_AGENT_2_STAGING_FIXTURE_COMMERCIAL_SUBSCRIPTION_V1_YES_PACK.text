@@ -1,0 +1,103 @@
+AIPIFY_AGENT_2 — Staging fixture commercial subscription V1
+YES PACK
+Date: 2026-12-19
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production: unchanged
+Agent 1: canonical commercial assignment owner
+Welcome/security onboarding: QUEUED
+
+Exact YES token:
+    YES_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1
+
+Preferred path remains Agent 1 / Platform UI assignment.
+Apply this pack only if that assignment is not completed and this exact
+YES is given.
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS PACK IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+Ordinary APP Owner login and MFA alignment succeeded.
+Sales Partner / commission-terms APIs remain blocked:
+  get_app_organization_context state = subscription_inactive
+  license_status = paused
+  fixture subscription rows = 0
+
+The Sales Partner tenant_commercial snapshot is already operational.
+The missing piece is the APP commercial subscription.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Staging only.
+Call canonical RPC:
+  set_platform_portal_customer_commercial_plan
+    customer 063c4962-5c3e-4137-88c4-cc304004a436
+    business monthly recurring, start now
+    product package business
+    idempotency key staging-fixture-commercial-subscription-v1
+
+The candidate impersonates an active Staging super_admin JWT so the
+existing platform-access check can run. It does not insert a
+subscription row by hand and does not hardcode APP access.
+
+Preserve:
+  owner, membership, products, rates, published terms
+  unrelated Staging subscription
+
+Do NOT:
+  bypass subscription checks
+  modify Production
+  create users or repair the other Staging identities
+  change MFA policy
+
+════════════════════════════════════════════════════════════════════════
+PRE-APPLY READ-ONLY FACTS
+════════════════════════════════════════════════════════════════════════
+fixture_subscriptions = 0
+fixture_license_status = paused
+published_products = 2
+terms_published_version = 1
+unrelated_subscriptions = 1
+assign_rpc = true
+business_monthly_plan = true
+fixture membership owner/active = true
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+Candidate:
+  docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1.sql
+  SHA256 e5394b05f0fa66c45d291b1e80aa6debf578818de96911bfa6038754c06c7621
+
+Rollback:
+  docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1_rollback.sql
+  SHA256 82ccefe374a4eebaecfd467f9473757277e1923620b6673c4f5bc5a63c39fd9f
+
+Verify (read-only):
+  docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1_verify_readonly.sql
+  SHA256 b6e4c1d24b5d96b7ed401b550b51451517cf451fcec1c02a42041beeae527ed0
+
+Coordination:
+  docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_AGENT1_COORDINATION.text
+
+════════════════════════════════════════════════════════════════════════
+POST-APPLY EXPECTATION
+════════════════════════════════════════════════════════════════════════
+fixture_subscriptions = 1
+fixture_license_status in (active, grace_period)
+published_products = 2
+terms_published_version = 1
+unrelated_subscriptions = 1
+
+Then Agent 2 resumes the authenticated commission-terms journey.
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+Apply the rollback candidate on Staging only if this assignment must be
+reversed. Rollback token, if needed:
+YES_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_ROLLBACK
+
+Production writes: 0
+Staging writes: 0 until exact YES

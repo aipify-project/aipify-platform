@@ -12,9 +12,9 @@ type PlatformAccessGateProps = {
 };
 
 /**
- * Platform shell gate — Owner Policy V2.
- * Email OTP session is enough; Authenticator is optional (not requireEnabled).
- * Core `needs_verification` / `needs_enrollment` still redirect via twoFactorRedirectPath.
+ * Platform shell gate — approved mandatory Platform/SUPER MFA.
+ * Core `needs_enrollment` / `needs_verification` redirect via twoFactorRedirectPath.
+ * Enrollment and verification routes stay exempt so administrators can recover.
  */
 export default function PlatformAccessGate({
   loadingLabel,

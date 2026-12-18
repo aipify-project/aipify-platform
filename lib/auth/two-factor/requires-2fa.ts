@@ -16,12 +16,12 @@ export type TwoFactorStatus = {
 };
 
 /**
- * CORE LOGIN FINAL REPAIR V2
+ * Approved MFA session gate.
  *
  * Login gates Authenticator only when policy requires MFA (`required`).
  * Voluntary enrolled factors are preserved and never silently removed, but they
  * must not block ordinary APP / seller email-OTP (or password) sign-in.
- * Privileged Platform/Super paths still gate when Core sets `required=true`.
+ * Platform/SUPER remain required, so those actors enroll or verify when Core says so.
  * Never treat email OTP as AAL2 — this only decides whether to redirect to TOTP.
  */
 export function sessionNeedsTwoFactorGate(status: TwoFactorStatus): boolean {

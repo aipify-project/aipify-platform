@@ -119,7 +119,7 @@ async function main() {
   }
 
   {
-    // Owner Policy V2: recovery codes optional — email OTP session is enough.
+    // While Core still reports optional Platform MFA, app-layer deploy must not lock out.
     const result = await evaluateSuperPortalDashboardAccess(
       buildMockSupabase({
         user: { id: "u1" },
@@ -129,10 +129,29 @@ async function main() {
           recovery_codes_remaining: 0,
           required: false,
           session_verified: false,
+          needs_enrollment: false,
+          needs_verification: false,
         }),
       }),
     );
     assert.deepEqual(result, { allowed: true });
+  }
+
+  {
+    const result = await evaluateSuperPortalDashboardAccess(
+      buildMockSupabase({
+        user: { id: "u1" },
+        role: "super_admin",
+        status: baseStatus({
+          enabled: false,
+          required: true,
+          needs_enrollment: true,
+          needs_verification: false,
+          session_verified: false,
+        }),
+      }),
+    );
+    assert.deepEqual(result, { allowed: false, reason: "mfa_required" });
   }
 
   {

@@ -1,0 +1,91 @@
+AIPIFY_AGENT_2 — Staging fixture commercial subscription V1
+AGENT 1 COORDINATION
+Date: 2026-12-19
+Status: COORDINATION OPEN · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production writes: 0
+Welcome/security onboarding: QUEUED
+
+════════════════════════════════════════════════════════════════════════
+OWNERSHIP
+════════════════════════════════════════════════════════════════════════
+Agent 1 owns the canonical Platform commercial assignment path:
+  public.set_platform_portal_customer_commercial_plan(...)
+
+Agent 2 does not create a competing licensing RPC.
+Agent 2 does not hardcode APP access or bypass subscription checks.
+Agent 2 does not modify Production customer data.
+
+════════════════════════════════════════════════════════════════════════
+REQUEST TO AGENT 1
+════════════════════════════════════════════════════════════════════════
+Please provision a valid Staging subscription and entitlement for the
+existing fixture customer through the canonical Core licensing workflow.
+
+Fixture:
+  customer / organization  063c4962-5c3e-4137-88c4-cc304004a436
+  company                  a69a32dc-012d-40c4-a7b3-c9d42e890f1f
+  owner                    16649acd-2e18-49b8-965d-1cb10c54f6a3
+  mailbox                  demo mailbox already in use for Staging APP Owner login
+
+Preserve:
+  owner identity and membership
+  published products = 2
+  published terms version = 1
+  unrelated Staging subscription (1 row, different customer)
+
+Preferred path:
+  Agent 1 / authorized Platform operator assigns the plan in Platform UI
+  using set_platform_portal_customer_commercial_plan.
+
+Fallback if Platform UI assignment is not completed:
+  protected Staging SQL pack below, after exact owner YES.
+  The pack calls the same canonical RPC. It does not insert a
+  subscription row by hand and does not hardcode license_service_status.
+
+════════════════════════════════════════════════════════════════════════
+READ-ONLY STAGING FACTS (2026-12-19)
+════════════════════════════════════════════════════════════════════════
+fixture_subscriptions = 0
+fixture_license_status = paused
+APP organization context = subscription_inactive
+published_products = 2
+terms_published_version = 1
+unrelated_subscriptions = 1
+assign RPC present (8-arg, includes product package key)
+business monthly plan present
+Sales Partner tenant_commercial license snapshot remains operational
+tenant_modules for fixture = 0
+APP commission-terms APIs remain blocked by requireReadyAppPortalContext
+until license status is active or grace_period.
+
+════════════════════════════════════════════════════════════════════════
+PROTECTED FALLBACK PACK
+════════════════════════════════════════════════════════════════════════
+YES token:
+YES_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1
+
+Candidate:
+  docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1.sql
+  SHA256 e5394b05f0fa66c45d291b1e80aa6debf578818de96911bfa6038754c06c7621
+
+Rollback:
+  docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1_rollback.sql
+  SHA256 82ccefe374a4eebaecfd467f9473757277e1923620b6673c4f5bc5a63c39fd9f
+
+Verify:
+  docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1_verify_readonly.sql
+  SHA256 b6e4c1d24b5d96b7ed401b550b51451517cf451fcec1c02a42041beeae527ed0
+
+Do not apply this pack if Agent 1 already restored the fixture subscription
+through the Platform UI.
+
+════════════════════════════════════════════════════════════════════════
+AFTER ACCESS IS RESTORED
+════════════════════════════════════════════════════════════════════════
+Agent 2 continues the authenticated commission-terms journey independently:
+products → rates → Kompis terms → translation → save → reload → preview →
+publish → recruitment → seller registration → terms acceptance.
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

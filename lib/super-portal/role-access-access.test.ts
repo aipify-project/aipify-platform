@@ -228,11 +228,18 @@ async function main() {
       expectRpc: false,
     },
     {
-      name: "super_admin without recovery codes (optional under Owner Policy V2)",
+      name: "super_admin without recovery codes remains allowed when Core optional",
       options: {
         user: { id: "u1" },
         role: "super_admin",
-        status: baseStatus({ recovery_codes_remaining: 0, enabled: false, required: false }),
+        status: baseStatus({
+          recovery_codes_remaining: 0,
+          enabled: false,
+          required: false,
+          needs_enrollment: false,
+          needs_verification: false,
+          session_verified: false,
+        }),
       },
       expected: { allowed: true },
       expectRpc: true,

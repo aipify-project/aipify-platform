@@ -19,8 +19,8 @@ export {
 /**
  * Server-side gate for Super portal privileged read surfaces
  * (dashboard aggregates, global audit / revision log).
- * Owner Policy V2: active super_admin + authorized email-OTP session.
- * Authenticator / recovery codes remain optional (not mandatory for dashboard).
+ * Approved policy: active super_admin + mandatory MFA (enrollment and AAL2).
+ * Recovery codes remain optional for dashboard entry after Authenticator verification.
  * Fail-closed for platform_support, customers, and anonymous.
  */
 export type SuperPortalDashboardAccessDenyReason =
@@ -35,8 +35,8 @@ export type SuperPortalDashboardAccessEvaluation =
   | { allowed: false; reason: SuperPortalDashboardAccessDenyReason };
 
 /**
- * @deprecated Owner Policy V2 — Authenticator is optional for Super dashboard.
- * Retained for callers that still display optional MFA health; not used as a hard gate.
+ * Health helper for optional recovery-code inventory.
+ * Dashboard access is gated by evaluatePlatformPrivilegedAccess (mandatory MFA).
  */
 export function meetsSuperPortalDashboardTwoFactorPolicy(
   status: Extract<PlatformAccessEvaluation, { allowed: true }>["status"],

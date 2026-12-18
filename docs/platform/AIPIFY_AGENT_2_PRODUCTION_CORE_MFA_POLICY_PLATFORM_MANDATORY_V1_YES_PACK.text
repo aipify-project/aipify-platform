@@ -1,7 +1,9 @@
 AIPIFY_AGENT_2 — Production Core MFA policy Platform mandatory V1
 YES PACK
 Date: 2026-12-19
-Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Status: SUPERSEDED — DO NOT APPLY
+Superseded by: YES_PRODUCTION_CORE_AND_APP_MFA_POLICY_ALIGNMENT_V1
+Reason: Core-only restore left evaluatePlatformPrivilegedAccess on Owner Policy V2.
 Environment: Production Core ONLY — qbcqoixhrvhnuwphefvw
 Staging: already aligned separately; this pack does not re-apply Staging
 Welcome/security onboarding: QUEUED

@@ -1,0 +1,140 @@
+AIPIFY_AGENT_2 — Production Core and application-layer MFA policy alignment V1
+YES PACK
+Date: 2026-12-19
+Status: PREPARED · DO NOT APPLY · PRODUCTION APPROVAL NOT YET REQUESTED
+Supersedes: YES_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1
+Environment: Production Core qbcqoixhrvhnuwphefvw + Production application layer
+Staging: already Core-aligned separately
+Welcome/security onboarding: QUEUED
+
+Exact YES token, when Production approval is later requested:
+    YES_PRODUCTION_CORE_AND_APP_MFA_POLICY_ALIGNMENT_V1
+
+Do NOT apply:
+    YES_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1
+
+════════════════════════════════════════════════════════════════════════
+WHY THE CORE-ONLY PACK IS SUPERSEDED
+════════════════════════════════════════════════════════════════════════
+The approved policy requires the same enforcement in:
+  Core user_requires_two_factor / get_two_factor_status
+  application-layer evaluatePlatformPrivilegedAccess
+
+The earlier Core-only candidate left evaluatePlatformPrivilegedAccess on
+Owner Policy V2. That pack must not be applied.
+
+════════════════════════════════════════════════════════════════════════
+APPROVED POLICY
+════════════════════════════════════════════════════════════════════════
+Ordinary APP / seller:
+  email OTP or password
+  Authenticator optional unless organization policy requires it
+Merchant APP Owner/Admin are not Platform administration.
+
+Platform / SUPER:
+  mandatory MFA
+  enrollment required when no factor is enabled
+  AAL2 / session_verified required when a factor is enabled
+  existing factors and recovery codes preserved
+  enrollment, verification, and recovery routes remain reachable
+
+Never invent session_verified / AAL2.
+Never silently delete factors.
+
+════════════════════════════════════════════════════════════════════════
+APPLICATION LAYER (this branch)
+════════════════════════════════════════════════════════════════════════
+evaluatePlatformPrivilegedAccess now denies:
+  needs_enrollment
+  needs_verification when required
+  required + enabled + not session_verified
+
+corePolicyRequiresMfaEnrollment is true for Platform/SUPER.
+PlatformAccessGate and SuperAdminAccessGate still follow Core flags
+through twoFactorRedirectPath. Enrollment and verification paths stay
+exempt.
+
+Lockout prevention:
+  deploy the application layer first, while Production Core remains V2.
+  V2 Core still returns Platform required=false and needs_enrollment=false,
+  so existing Platform sessions continue.
+  Only after that deploy, apply the Core SQL.
+
+Authorized administrator path after Core apply:
+  /auth/two-factor/enroll?required=1&next=/platform
+  /auth/two-factor/verify?next=/platform
+  POST /api/auth/2fa/enroll/begin
+  POST /api/auth/2fa/enroll/confirm
+  POST /api/auth/2fa/verify
+  POST /api/auth/2fa/recovery/verify
+  POST /api/auth/2fa/recovery/regenerate
+
+════════════════════════════════════════════════════════════════════════
+STAGING VERIFICATION USED BEFORE THIS PACK
+════════════════════════════════════════════════════════════════════════
+Staging Core Alignment V1 remains applied.
+Platform-linked requiring MFA = 3
+Platform-linked without enabled factor = 3
+Impersonated Platform get_two_factor_status:
+  required=true, enabled=false, needs_enrollment=true, session_verified=false
+Fixture APP owner:
+  required=false, needs_enrollment=false
+Seller memberships requiring MFA = 0
+Enrollment / confirm / challenge / recovery regenerate / mark session RPCs present
+Recovery verify uses verify_two_factor_challenge with p_use_recovery
+Ordinary APP owner MFA gate remains clear
+
+Live Staging Platform enrollment, AAL2, and recovery still require an
+authorized Platform session. That live session check is remaining before
+Production approval is requested.
+
+════════════════════════════════════════════════════════════════════════
+SAFE DEPLOYMENT SEQUENCE (after a later exact Production YES)
+════════════════════════════════════════════════════════════════════════
+1. Read-only confirm Production Core is still Owner Policy V2 / Repair V2.
+2. Confirm enrollment, verify, and recovery routes remain reachable.
+3. Deploy the application-layer alignment to Production.
+4. Confirm Platform login still works while Core remains V2.
+5. Apply this Core SQL candidate on Production only.
+6. Confirm Platform/SUPER required=true, APP/seller optional.
+7. Unenrolled Platform administrators are sent to enrollment.
+8. Enrolled Platform administrators are challenged for AAL2.
+9. Confirm ordinary APP/seller access remains optional MFA.
+10. Confirm recovery remains available for enrolled administrators.
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+Application layer: redeploy the previous Production application revision.
+Core: apply the rollback candidate, which restores captured live V2 bodies.
+Do not delete factors or recovery codes.
+
+Rollback token, if needed:
+YES_PRODUCTION_CORE_AND_APP_MFA_POLICY_ALIGNMENT_V1_ROLLBACK
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+Candidate:
+  docs/platform/sql-candidates/production_core_and_app_mfa_policy_alignment_v1.sql
+  SHA256 02c3af09a3b685bb1b40ef7de240d9cd9644a54f3a5234c686b12cc007b58d29
+
+Rollback:
+  docs/platform/sql-candidates/production_core_and_app_mfa_policy_alignment_v1_rollback.sql
+  SHA256 c1b4a7581586988ec2796f7205eeef85e2ed7ccc43a3fbb15f5aa2c141493c32
+
+Verify (read-only):
+  docs/platform/sql-candidates/production_core_and_app_mfa_policy_alignment_v1_verify_readonly.sql
+  SHA256 73b8a9f7156ecf33351b89f213b7029706295be7c2c054cc9f5a0ba2e74d14fb
+
+Application-layer files:
+  lib/auth/platform-server-access.ts
+  lib/auth/two-factor/core-mfa-policy.ts
+  lib/auth/two-factor/requires-2fa.ts
+  lib/auth/platform-privileged-request.ts
+  lib/super-portal/dashboard-access.ts
+  components/platform/PlatformAccessGate.tsx
+  components/super-admin/SuperAdminAccessGate.tsx
+
+Production writes: 0
+Production deploy: 0

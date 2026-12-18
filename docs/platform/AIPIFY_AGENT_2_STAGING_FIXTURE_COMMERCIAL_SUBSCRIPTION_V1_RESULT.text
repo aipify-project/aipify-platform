@@ -1,0 +1,24 @@
+AIPIFY_AGENT_2 — Staging fixture commercial subscription V1
+RESULT
+Date: 2026-12-19
+Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+YES: YES_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production writes: 0
+Welcome/security onboarding: QUEUED
+
+Agent 1 coordination recorded.
+Canonical RPC remains set_platform_portal_customer_commercial_plan.
+
+Read-only:
+  fixture_subscriptions = 0
+  fixture_license_status = paused
+  published_products = 2
+  terms_published_version = 1
+  unrelated_subscriptions = 1
+
+SQL candidate: NOT APPLIED
+Journey: BLOCKED on subscription_inactive
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

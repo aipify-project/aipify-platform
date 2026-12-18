@@ -1,8 +1,9 @@
 AIPIFY_AGENT_2 — Production Core MFA policy Platform mandatory V1
 RESULT
 Date: 2026-12-19
-Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: SUPERSEDED · DO NOT APPLY
 YES: YES_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1
+Superseded by: YES_PRODUCTION_CORE_AND_APP_MFA_POLICY_ALIGNMENT_V1
 Environment: Production Core ONLY — qbcqoixhrvhnuwphefvw
 Production writes: 0
 Welcome/security onboarding: QUEUED

@@ -279,7 +279,7 @@ async function main() {
     "mfa_required",
   );
 
-  // Owner Policy V2: recovery codes / Authenticator optional for Super dashboard.
+  // While Core still reports optional Platform MFA, app-layer deploy must not lock out.
   {
     const result = await simulateDashboardGet({
       user: { id: "super-1" },

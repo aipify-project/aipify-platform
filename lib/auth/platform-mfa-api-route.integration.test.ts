@@ -26,11 +26,21 @@ function buildRouteMockSupabase(options: {
   aal2?: boolean;
 }): MockSupabase {
   const rpcCalls: Array<{ fn: string; params?: Record<string, unknown> }> = [];
-  // aal2=false simulates Core still requiring verification (legacy / APP).
-  // Platform Owner Policy V2 returns needs_verification=false for platform admins.
   const twoFactor = options.aal2
-    ? { needs_enrollment: false, needs_verification: false, session_verified: true }
-    : { needs_enrollment: false, needs_verification: true, session_verified: false };
+    ? {
+        enabled: true,
+        required: true,
+        needs_enrollment: false,
+        needs_verification: false,
+        session_verified: true,
+      }
+    : {
+        enabled: true,
+        required: true,
+        needs_enrollment: false,
+        needs_verification: true,
+        session_verified: false,
+      };
 
   const client = {
     _rpcCalls: rpcCalls,
@@ -87,27 +97,26 @@ async function simulateCommandBarSearch(
 }
 
 async function main() {
-  await test("command-bar platform allows email-OTP session despite stale Core needs_verification", async () => {
-    // Owner Policy V2: ordinary platform gates must not 403 on legacy needs_verification.
+  await test("command-bar platform denies Core needs_verification", async () => {
     const supabase = buildRouteMockSupabase({
       user: { id: "platform-admin" },
       platformAdmin: true,
       aal2: false,
     });
     const result = await simulateCommandBarSearch(supabase, "platform");
-    assert.equal(result.status, 200);
-    assert.equal(result.rpcCalls.includes("list_platform_customers"), true);
+    assert.equal(result.status, 403);
+    assert.equal(result.rpcCalls.includes("list_platform_customers"), false);
   });
 
-  await test("command-bar super_admin allows email-OTP session despite stale Core needs_verification", async () => {
+  await test("command-bar super_admin denies Core needs_verification", async () => {
     const supabase = buildRouteMockSupabase({
       user: { id: "platform-admin" },
       platformAdmin: true,
       aal2: false,
     });
     const result = await simulateCommandBarSearch(supabase, "super_admin");
-    assert.equal(result.status, 200);
-    assert.equal(result.rpcCalls.includes("list_platform_customers"), true);
+    assert.equal(result.status, 403);
+    assert.equal(result.rpcCalls.includes("list_platform_customers"), false);
   });
 
   await test("command-bar platform AAL2 allowed to proceed", async () => {

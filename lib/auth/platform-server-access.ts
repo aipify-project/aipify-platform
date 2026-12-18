@@ -82,11 +82,20 @@ export async function evaluatePlatformPrivilegedAccess(
     throw new PlatformAuthGuardUnavailableError("two_factor_status_unavailable");
   }
 
-  // Owner policy V2: Platform/SUPER login uses email OTP. Authenticator is optional.
-  // Do not gate ordinary portal entry on needs_enrollment / needs_verification —
-  // stale Core flags redirect to MFA with next=/platform while updateSession
-  // bounces authenticated /login back to /platform (Safari redirect loop).
-  // Critical ops still step up via evaluatePlatformStepUpAccess.
+  // Approved policy: Platform/SUPER MFA is mandatory and must match Core
+  // user_requires_two_factor / get_two_factor_status. Enrollment and
+  // verification routes stay exempt so authorized administrators keep a
+  // secure path. Never invent session_verified / AAL2.
+  if (status.needs_enrollment) {
+    return { allowed: false, reason: "needs_enrollment" };
+  }
+  if (status.needs_verification && status.required) {
+    return { allowed: false, reason: "needs_verification" };
+  }
+  if (status.required && status.enabled && !status.session_verified) {
+    return { allowed: false, reason: "needs_verification" };
+  }
+
   return { allowed: true, status };
 }
 
@@ -274,7 +283,6 @@ export async function requirePlatformServerAccess(
     case "needs_enrollment":
       redirect(buildMfaEnrollPath(safeNext, "platform"));
     case "needs_verification":
-      // Retained for API/step-up callers; portal evaluation no longer emits this.
       redirect(buildMfaVerifyPath(safeNext, "platform"));
   }
 }

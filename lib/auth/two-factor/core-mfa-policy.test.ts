@@ -7,7 +7,7 @@ import {
 
 assert.equal(
   corePolicyRequiresMfaEnrollment({ isPlatformOrSuperAdmin: true }),
-  false,
+  true,
 );
 assert.equal(
   corePolicyRequiresMfaEnrollment({ isPlatformOrSuperAdmin: false }),
@@ -66,7 +66,7 @@ const platformNoMfa = corePolicyNeedsMfaGate({
   actor: { isPlatformOrSuperAdmin: true },
 });
 assert.deepEqual(platformNoMfa, {
-  needsEnrollment: false,
+  needsEnrollment: true,
   needsVerification: false,
 });
 
@@ -77,6 +77,17 @@ const platformEnabled = corePolicyNeedsMfaGate({
   actor: { isPlatformOrSuperAdmin: true },
 });
 assert.deepEqual(platformEnabled, {
+  needsEnrollment: false,
+  needsVerification: true,
+});
+
+const platformVerified = corePolicyNeedsMfaGate({
+  authenticated: true,
+  mfaEnabled: true,
+  sessionVerified: true,
+  actor: { isPlatformOrSuperAdmin: true },
+});
+assert.deepEqual(platformVerified, {
   needsEnrollment: false,
   needsVerification: false,
 });

@@ -10,9 +10,10 @@ type SuperAdminAccessGateProps = {
 };
 
 /**
- * Super shell gate — Owner Policy V2.
- * Email OTP session is enough; Authenticator + recovery codes are optional.
- * Role enforcement remains server-side (super_admin).
+ * Super shell gate — approved mandatory Platform/SUPER MFA.
+ * Core enrollment and verification flags redirect via twoFactorRedirectPath.
+ * Role enforcement remains server-side (super_admin). Recovery codes stay optional
+ * for dashboard entry once Authenticator enrollment and AAL2 verification succeed.
  */
 export default function SuperAdminAccessGate({
   loadingLabel,

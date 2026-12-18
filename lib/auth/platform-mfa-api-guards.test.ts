@@ -25,6 +25,7 @@ function test(name: string, fn: () => void | Promise<void>) {
 
 type MockTwoFactorStatus = {
   enabled?: boolean;
+  required?: boolean;
   needs_enrollment: boolean;
   needs_verification: boolean;
   session_verified: boolean;
@@ -70,31 +71,47 @@ function buildMockSupabase(options: {
   } as unknown as SupabaseClient;
 }
 
-/** Legacy forced-verify status — Core V2 never returns this for platform/SUPER login. */
+/** Core mandatory Platform MFA: enrolled factor, session not verified. */
 const aal1Status: MockTwoFactorStatus = {
+  enabled: true,
+  required: true,
   needs_enrollment: false,
   needs_verification: true,
   session_verified: false,
 };
 
-/** Owner Policy V2: email OTP session — needs_verification false, session_verified may be false. */
+/**
+ * Production Core still on Owner Policy V2 until the coordinated pack is applied:
+ * Platform required=false, needs_enrollment=false. App-layer deploy must not lock out.
+ */
 const emailOtpPlatformStatus: MockTwoFactorStatus = {
   enabled: false,
+  required: false,
   needs_enrollment: false,
   needs_verification: false,
   session_verified: false,
 };
 
-/** Enrolled Authenticator but not session-verified — login OK; step-up blocked. */
+const needsEnrollmentStatus: MockTwoFactorStatus = {
+  enabled: false,
+  required: true,
+  needs_enrollment: true,
+  needs_verification: false,
+  session_verified: false,
+};
+
+/** Enrolled Authenticator but not session-verified. */
 const enrolledUnverifiedStatus: MockTwoFactorStatus = {
   enabled: true,
+  required: true,
   needs_enrollment: false,
-  needs_verification: false,
+  needs_verification: true,
   session_verified: false,
 };
 
 const aal2Status: MockTwoFactorStatus = {
   enabled: true,
+  required: true,
   needs_enrollment: false,
   needs_verification: false,
   session_verified: true,
@@ -119,19 +136,31 @@ async function main() {
     assert.equal(body.error, "Forbidden");
   });
 
-  await test("platform superadmin ignores stale Core needs_verification on ordinary API gate", async () => {
-    // Owner Policy V2: portal/API entry must not bounce on legacy needs_verification —
-    // that paired with /login?next=/platform caused Safari redirect loops.
+  await test("platform superadmin with Core needs_verification is denied", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
       twoFactor: aal1Status,
     });
     const response = await guardPrivilegedPlatformApi(supabase);
-    assert.equal(response, null);
+    assert.equal(response?.status, 403);
+    const body = await response?.json();
+    assert.equal(body.error, "mfa_required");
   });
 
-  await test("platform superadmin with email OTP session (no AAL2) is allowed", async () => {
+  await test("platform superadmin with Core needs_enrollment is denied", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: needsEnrollmentStatus,
+    });
+    const response = await guardPrivilegedPlatformApi(supabase);
+    assert.equal(response?.status, 403);
+    const body = await response?.json();
+    assert.equal(body.error, "mfa_required");
+  });
+
+  await test("platform superadmin remains allowed while Core still reports optional MFA", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -181,7 +210,7 @@ async function main() {
     assert.equal(response, null);
   });
 
-  await test("platform_admin_if allows email OTP session for platform admins", async () => {
+  await test("platform_admin_if allows while Core still reports optional MFA", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -191,17 +220,17 @@ async function main() {
     assert.equal(response, null);
   });
 
-  await test("platform_admin_if allows when Core needs_verification is stale", async () => {
+  await test("platform_admin_if denies Core needs_verification", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
       twoFactor: aal1Status,
     });
     const response = await guardPlatformAdminAal2IfApplicable(supabase);
-    assert.equal(response, null);
+    assert.equal(response?.status, 403);
   });
 
-  await test("command-bar platform portal guard allows email OTP session", async () => {
+  await test("command-bar platform portal guard allows while Core still reports optional MFA", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -211,14 +240,14 @@ async function main() {
     assert.equal(guard, null);
   });
 
-  await test("command-bar platform portal guard allows despite stale Core needs_verification", async () => {
+  await test("command-bar platform portal guard denies Core needs_verification", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
       twoFactor: aal1Status,
     });
     const guard = await guardPrivilegedPlatformPortalSession(supabase, "platform");
-    assert.equal(guard, null);
+    assert.equal(guard?.status, 403);
   });
 
   await test("command-bar customer portal guard does not require platform MFA", async () => {
@@ -231,7 +260,7 @@ async function main() {
     assert.equal(guard, null);
   });
 
-  await test("skills marketplace platform scope guard allows email OTP session", async () => {
+  await test("skills marketplace platform scope guard allows while Core still reports optional MFA", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -241,7 +270,7 @@ async function main() {
     assert.equal(guard, null);
   });
 
-  await test("classification platform_session allows email OTP session", async () => {
+  await test("classification platform_session allows while Core still reports optional MFA", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
@@ -255,7 +284,21 @@ async function main() {
     assert.equal(response, null);
   });
 
-  await test("classification platform_step_up allows email OTP when Authenticator not enrolled", async () => {
+  await test("classification platform_session denies Core needs_enrollment", async () => {
+    const supabase = buildMockSupabase({
+      user: { id: "user-platform" },
+      platformAdmin: true,
+      twoFactor: needsEnrollmentStatus,
+    });
+    const response = await guardPrivilegedPlatformApiByClassification(supabase, {
+      privileged: true,
+      kind: "platform_session",
+      trigger: "/api/customer-success-operations",
+    });
+    assert.equal(response?.status, 403);
+  });
+
+  await test("classification platform_step_up allows email OTP when Authenticator not enrolled and Core optional", async () => {
     const supabase = buildMockSupabase({
       user: { id: "user-platform" },
       platformAdmin: true,
