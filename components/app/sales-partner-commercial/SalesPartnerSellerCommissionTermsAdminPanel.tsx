@@ -286,16 +286,55 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
     );
   }
 
-  function onTranslatePrepare() {
+  async function onTranslatePrepare() {
     if (translateTargets.length === 0) {
       setNotice(labels.sellerCommissionTermsTranslateSelectTargets);
       return;
     }
-    if (!translationGate.paidCallsAllowed) {
+    setNotice(null);
+    try {
+      // Persist selected business languages (source + targets) via shared Core/GLC surfaces.
+      await fetch("/api/app/sales-partner/seller-commission-terms/business-languages", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sourceLocale: selectedLanguage,
+          selectedLocales: [selectedLanguage, ...translateTargets],
+        }),
+      });
+      const res = await fetch(
+        "/api/app/sales-partner/seller-commission-terms/translate/prepare",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            documentId: document.documentId || `seller_commission_terms:${document.organizationId ?? "local"}`,
+            sourceLocale: selectedLanguage,
+            title: document.title,
+            bodyHtml: document.bodyHtml,
+            targetLocales: translateTargets,
+          }),
+        },
+      );
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        paidStartAllowed?: boolean;
+        notice?: string;
+        mockNotAcceptedAsProof?: boolean;
+      } | null;
+      if (!res.ok || !data?.ok) {
+        setNotice(labels.sellerCommissionTermsTranslateGated);
+        return;
+      }
+      // Honest gate: never treat prepare as a paid provider proof.
+      setNotice(
+        data.paidStartAllowed
+          ? labels.sellerCommissionTermsTranslateGated
+          : labels.sellerCommissionTermsTranslateGated,
+      );
+    } catch {
       setNotice(labels.sellerCommissionTermsTranslateGated);
-      return;
     }
-    setNotice(labels.sellerCommissionTermsTranslateGated);
   }
 
   async function onSaveDraft() {
@@ -638,7 +677,7 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
               ) : null}
               <button
                 type="button"
-                onClick={onTranslatePrepare}
+                onClick={() => void onTranslatePrepare()}
                 className="inline-flex min-h-10 items-center rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 text-sm font-semibold text-white disabled:opacity-50"
                 disabled={translateTargets.length === 0}
               >

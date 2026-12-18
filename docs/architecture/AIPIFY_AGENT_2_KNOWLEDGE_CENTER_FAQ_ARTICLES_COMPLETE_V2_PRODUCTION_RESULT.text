@@ -62,6 +62,14 @@ BULK_ACTOR_E2E_PASS_ACTIVATED=false
 OVERALL_COMPLETE=false
   Remaining: authenticated Production browser E2E → then C env PASS → UI proof
 
+Owner browser login handoff (no secrets in chat):
+  docs/architecture/AIPIFY_AGENT_2_KC_V2_PRODUCTION_BROWSER_LOGIN_HANDOFF.text
+  Reply only: KC_BROWSER_SESSION_READY=true (+ Evolution Center visible yes/no)
+
+Paid translation (mock ≠ proof) — exact scope + estimate:
+  docs/architecture/AIPIFY_AGENT_2_KC_V2_PAID_TRANSLATION_USAGE_APPROVAL_SCOPE.text
+  Token: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 · combined ceiling ≈ $0.20 · hard_cap $1.00
+
 Seller #1098 owner QA: not claimed.
 Website Kompis frozen chain: untouched.
 

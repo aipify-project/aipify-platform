@@ -8,6 +8,20 @@ import {
   isValidBusinessLanguageTag,
   mergeBusinessLanguageOptions,
 } from "./business-languages";
+import {
+  searchBusinessLanguageOptions,
+  normalizeTenantBusinessLanguageSelection,
+} from "./business-language-search";
+import {
+  coreAnnualQualificationRuleText,
+  coreMonthlyQualificationRuleText,
+  projectCommissionTermsFactsFromCore,
+} from "./core-commission-facts";
+import {
+  financialTokensPreserved,
+  prepareDocumentTranslationPlan,
+} from "./document-translation";
+import { qualifyFixedCommission } from "@/lib/product-catalog/commission-rules";
 
 const baseFacts = (): CommissionTermsGenerationFacts => ({
   sourceLocale: "no",
@@ -71,4 +85,92 @@ test("business languages merge GLC suggestions with extended catalog without UI 
   assert.ok(rows.some((r) => r.id === "ar" && r.direction === "rtl"));
   assert.equal(isValidBusinessLanguageTag("zh-Hans"), true);
   assert.equal(isValidBusinessLanguageTag("!!!"), false);
+});
+
+test("Core qualification: monthly after second payment, annual after first — not tenant hardcodes", () => {
+  const monthly = qualifyFixedCommission({
+    interval: "month",
+    event: "second_confirmed_paid_period",
+    paymentCaptured: true,
+  });
+  const annual = qualifyFixedCommission({
+    interval: "year",
+    event: "first_confirmed_payment",
+    paymentCaptured: true,
+  });
+  assert.equal(monthly.action, "accrue");
+  assert.equal(monthly.reason, "monthly_after_second_paid_period");
+  assert.equal(annual.action, "accrue");
+  assert.equal(annual.reason, "annual_on_first_paid_year");
+  assert.match(coreMonthlyQualificationRuleText(), /second successful ordinary monthly/);
+  assert.match(coreAnnualQualificationRuleText(), /first successful annual/);
+  assert.doesNotMatch(coreMonthlyQualificationRuleText(), /UnoNight|Unonight|unonight/i);
+});
+
+test("projectCommissionTermsFactsFromCore uses configured rates only (placeholder tenant)", () => {
+  const facts = projectCommissionTermsFactsFromCore({
+    sourceLocale: "no",
+    companyDisplayName: "NETTSTED_NAVN",
+    merchantRows: [
+      {
+        productName: "Membership Growth",
+        currency: "NOK",
+        mode: "fixed",
+        fixedAmountMajor: 250,
+        percentRate: null,
+        earningTrigger: "second_distinct_paid_period",
+        publicationStatus: "published",
+        isSubscriptionProduct: true,
+      },
+    ],
+  });
+  const doc = generateCommissionTermsDocument(facts);
+  assert.equal(doc.ok, true);
+  if (!doc.ok) return;
+  assert.match(doc.bodyHtml, /second successful ordinary monthly/);
+  assert.match(doc.bodyHtml, /first successful annual/);
+  assert.match(doc.bodyHtml, /250\.00 NOK/);
+  assert.match(doc.bodyHtml, /NETTSTED_NAVN/);
+  assert.doesNotMatch(doc.bodyHtml, /UnoNight|Unonight/i);
+});
+
+test("searchable business languages and selection normalization include non-GLC tags", () => {
+  const catalog = mergeBusinessLanguageOptions({
+    glcSuggested: [{ id: "en", displayName: "English", nativeName: "English" }],
+    includeExtendedCatalog: true,
+  });
+  const hits = searchBusinessLanguageOptions(catalog, "arab");
+  assert.ok(hits.some((r) => r.id === "ar" && r.direction === "rtl"));
+  const selection = normalizeTenantBusinessLanguageSelection({
+    sourceLocale: "no",
+    selectedLocales: ["no", "ja", "ar", "!!!"],
+    glcActiveIds: ["en", "no"],
+  });
+  assert.ok(!("ok" in selection && selection.ok === false));
+  if ("ok" in selection && selection.ok === false) return;
+  assert.deepEqual(selection.selectedLocales, ["no", "ja", "ar"]);
+  assert.ok(selection.extendedLocales.includes("ja"));
+  assert.ok(selection.extendedLocales.includes("ar"));
+});
+
+test("document translation prepare stays gated; financial tokens must survive translation", () => {
+  const prepared = prepareDocumentTranslationPlan({
+    documentId: "doc_fixture_1",
+    sourceLocale: "no",
+    title: "NETTSTED_NAVN — seller terms",
+    bodyHtml: "<h2>Rates</h2><p>Fixed 250.00 NOK after qualification. 12% not invented.</p>",
+    targetLocales: ["sv", "ja", "ar"],
+  });
+  assert.equal(prepared.ok, true);
+  if (!prepared.ok) return;
+  assert.equal(prepared.paidStartAllowed, false);
+  assert.equal(prepared.mockNotAcceptedAsProof, true);
+  assert.ok(["policy_gated", "pricing_unavailable"].includes(prepared.paidStartBlockCode ?? ""));
+  assert.equal(prepared.units.length, 3);
+  assert.ok(prepared.units.some((u) => u.targetLocale === "ja"));
+  assert.equal(
+    financialTokensPreserved("250.00 NOK and 12%", "資格後に 250.00 NOK と 12% を維持"),
+    true,
+  );
+  assert.equal(financialTokensPreserved("250.00 NOK", "資格後に支払います"), false);
 });

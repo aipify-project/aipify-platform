@@ -1,0 +1,72 @@
+AIPIFY_AGENT_2 — KC V2 + Document V1 paid translation usage approval scope
+Agent 2 | 2026-12-18 | REQUIRES OWNER YES before any paid provider call
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS EXISTS
+════════════════════════════════════════════════════════════════════════
+Mock / draft translation content ([sv draft] markers) is NOT proof of real
+provider-generated translation. TRANSLATION_ADAPTER_POLICY.paidCallsAllowed
+and TRANSLATION_PROVIDER_POLICY.paidCallsAllowed are both false until an
+exact owner YES unlocks paid usage.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE (exact)
+════════════════════════════════════════════════════════════════════════
+A) Knowledge Center V2 — one Production durable translation job proof
+   - Source: 1 already-approved Norwegian platform_admin knowledge unit
+     (title + body only; no PII)
+   - Targets: sv + da (2 locales) as draft units only
+   - Never auto-publish; draft_tx must stay out of Kompis retrieval
+   - Adapter: Aipify Intelligence → content_translation path
+   - Provider model (internal only; never customer UI): gpt-4o-mini
+     (TRANSLATION_PROVIDER_MODEL_CARDS recommended_cost_effective)
+
+B) Intelligent Document Creation V1 — Unonight fixture document proof
+   - Source: 1 generated seller/commission terms HTML draft in selected
+     original business language (company-owned fixture — no live publish
+     without separate approval)
+   - Targets: up to 3 selected languages including ≥1 outside GLC bootstrap
+     (e.g. ja or ar) as draft translations only
+   - Preserve numbers, currency, qualification wording, HTML headings
+   - Never invent rates; never auto-publish
+
+Out of scope without a new YES:
+   - Mass FAQ/UI string batches
+   - Public website / frozen Website Kompis chain content
+   - Auto-publish of any translated draft
+   - Raising daily/monthly budgets above defaults below
+
+════════════════════════════════════════════════════════════════════════
+ESTIMATED COST (USD, standard tier list prices as of 2026-12-05)
+════════════════════════════════════════════════════════════════════════
+Tariff reference: TRANSLATION_PROVIDER_MODEL_CARDS
+  gpt-4o-mini · input $0.15 / 1M · output $0.60 / 1M
+
+Assumptions (conservative):
+  KC unit A: ~2,500 input chars ≈ ~700 tokens in · ~900 tokens out × 2 locales
+  Document B: ~8,000 input chars ≈ ~2,200 tokens in · ~2,800 tokens out × 3 locales
+
+Estimated:
+  A) KC proof …………… ≈ $0.01 – $0.03
+  B) Document proof …… ≈ $0.05 – $0.12
+  Combined ceiling ……… ≈ $0.20 (rounded safety margin)
+  Soft stop budget ……… $1.00 hard cap for this YES (stop-at-budget)
+
+If actual usage would exceed $1.00, stop and request a new YES.
+Secret required on server: AIPIFY_OPENAI_API_KEY (never paste into chat).
+
+════════════════════════════════════════════════════════════════════════
+OWNER YES TOKEN (copy exactly when approving)
+════════════════════════════════════════════════════════════════════════
+YES_KC_DOC_PAID_TRANSLATION_PROOF_V1
+  scope=A_kc_one_unit_sv_da + B_document_up_to_3_locales
+  model=gpt-4o-mini
+  hard_cap_usd=1.00
+  auto_publish=false
+  mock_not_accepted_as_proof=true
+
+Until this token is granted AND the server secret is present:
+  paidCallsAllowed remains false
+  mock drafts must not be treated as TRANSLATION proof flags
+
+END
