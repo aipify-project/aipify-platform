@@ -1,0 +1,39 @@
+AIPIFY_AGENT_2 — DOC Staging fixture owner Auth token NULL repair V1
+RESULT
+Date: 2026-12-18
+Status: PREPARED_ONLY · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production writes: 0
+
+════════════════════════════════════════════════════════════════════════
+READ-ONLY PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+Identity restore applied: fixture owner email identity count = 1
+GoTrue load of fixture owner = HTTP 500
+Auth log: confirmation_token NULL scan error
+Fixture token NULLs:
+  confirmation_token = true
+  recovery_token = true
+  email_change = true
+  email_change_token_new = true
+Working Staging Auth user loads successfully and has those columns non-NULL
+published products = 2
+published terms version = 1
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+Not applied. Waiting for:
+YES_STAGING_DOC_FIXTURE_OWNER_AUTH_TOKEN_NULL_REPAIR_V1
+
+SHA256:
+  candidate  fc9c9fbae99b36ecb89f86ce7f02b0903db673dfebcf6bd5ccfe5f7007b5f157
+  rollback   47dd76b35d8228b5ab290f099023b6a8da86dfbd99bd342ca699a6ab5a3fa8c8
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false
+
+END

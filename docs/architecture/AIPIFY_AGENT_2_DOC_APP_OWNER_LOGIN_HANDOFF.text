@@ -10,26 +10,13 @@ Production merchant writes remain unauthorized.
 
 The remaining incomplete path is the authenticated Staging APP UI journey.
 
-════════════════════════════════════════════════════════════════════════
-STAGING PREVIEW
-════════════════════════════════════════════════════════════════════════
-URL:
-  https://aipify-platform-c1wos7hcp-unonight-platform-s-projects.vercel.app/login?portal=customer&next=%2Fapp%2Fsales-partner%2Fsettings%3Ftab%3Dcommission
-
-This Preview binds Staging Core. Do not use Production-bound previews for writes.
+Staging identity restore is applied:
+  fixture owner email identity count = 1
 
 Current blocker:
-  Staging Auth cannot complete fixture login.
-  Fixture auth user exists, but identities_for_fixture = 0.
-  GoTrue admin/password sign-in returns database user/schema errors.
-
-Owner action, only if Staging Auth identity is restored:
-1. Open the Staging Preview customer login above in the agent browser
-   after Vercel protection is bypassed, or complete login in a browser
-   that can open the protected Preview.
-2. Sign in as the Staging fixture owner.
-3. Reply with ONLY:
-   STAGING_FIXTURE_OWNER_SESSION_READY=true
+  GoTrue cannot load the fixture owner because confirmation_token is NULL.
+  Protected follow-up awaiting exact YES:
+  YES_STAGING_DOC_FIXTURE_OWNER_AUTH_TOKEN_NULL_REPAIR_V1
 
 Do NOT paste:
   passwords · MFA/OTP codes · recovery codes · cookies · tokens · headers

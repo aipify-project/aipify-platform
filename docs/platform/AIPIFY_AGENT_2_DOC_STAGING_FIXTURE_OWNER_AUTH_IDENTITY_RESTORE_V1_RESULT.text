@@ -1,32 +1,47 @@
 AIPIFY_AGENT_2 — DOC Staging fixture owner Auth identity restore V1
 RESULT
 Date: 2026-12-18
-Status: PREPARED_ONLY · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: APPLIED · VERIFIED
 Environment: Staging Core ONLY — auedugihkduoaikfusqe
 Production writes: 0
+YES: YES_STAGING_DOC_FIXTURE_OWNER_AUTH_IDENTITY_RESTORE_V1
 
 ════════════════════════════════════════════════════════════════════════
-READ-ONLY PREFLIGHT
+PRE-APPLY CHECKS
 ════════════════════════════════════════════════════════════════════════
-auth.users fixture owner exists · email confirmed
-auth.identities fixture owner = 0
-auth.identities global = 1 · remaining identity is not the fixture owner
-public.users fixture owner role=owner · active
-organization_users fixture owner membership owner/active
-eligible APP organizations for fixture owner = 1
-fixture org published products = 2
-fixture published terms version = 1
-No Staging public.users row with an Auth identity is an APP owner/admin
+Candidate SHA256 matched a83cf81f6921283c15c63cb38cce252b4ecf1d47a2fcdb6054ebc2c7eededc7c
+Rollback SHA256 matched 4e01a8e520140703c07efb4d9511cba532568f177f32b537aebc7c1b696aa5ec
+Management API project: auedugihkduoaikfusqe · name aipify-core-staging
+Fixture owner auth user exists · email confirmed
+public.users role=owner · active · auth_user_id matches
+organization membership owner/active
+email collision with another auth user = 0
+email identity provider_id already taken = 0
+identity email already taken = 0
+published products = 2
+published terms version = 1
 
 ════════════════════════════════════════════════════════════════════════
 APPLY
 ════════════════════════════════════════════════════════════════════════
-Not applied. Waiting for:
-YES_STAGING_DOC_FIXTURE_OWNER_AUTH_IDENTITY_RESTORE_V1
+Applied on auedugihkduoaikfusqe only.
+Postcheck:
+  fixture owner email identity count = 1
+  identity user_id / provider_id / identity_data.sub belong to fixture owner
+  identity email matches the existing auth user · unique
+  email provider metadata restored
+  unrelated identity preserved
+  membership unchanged
+  published products = 2
+  published terms version = 1
 
-SHA256:
-  candidate  a83cf81f6921283c15c63cb38cce252b4ecf1d47a2fcdb6054ebc2c7eededc7c
-  rollback   4e01a8e520140703c07efb4d9511cba532568f177f32b537aebc7c1b696aa5ec
+════════════════════════════════════════════════════════════════════════
+REMAINING AUTH BLOCKER
+════════════════════════════════════════════════════════════════════════
+GoTrue still cannot load the fixture owner.
+Auth log: Scan error on confirmation_token: converting NULL to string is unsupported
+The working Staging identity user loads successfully.
+This remaining repair is outside the identity-restore candidate.
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS
