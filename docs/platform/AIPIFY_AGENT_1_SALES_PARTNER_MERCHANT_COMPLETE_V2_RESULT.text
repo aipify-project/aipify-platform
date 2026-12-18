@@ -6,8 +6,9 @@ OVERALL_COMPLETE=false
 - Repository: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v2-20261218
 - origin/main verified: 0bb66d5d29ea95ad8b77dcf6b8319f974ce75b86
-- Candidate commit: 6cfe149714d1bfa8c3f3a66dc21932936e3c15ce
+- Candidate commit: a091f7f9c839fe101c90e78997baea7d8763705f
 - SQL candidate first landed: 6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1 (SHA256 unchanged)
+- Open PR: #1151 https://github.com/aipify-project/aipify-platform/pull/1151
 - Feature owner: PARTNERS / tenant commercial APP (Agent 1 commercial E2E)
 - V1 RESULT remains OVERALL_COMPLETE=false until Production writer/runtime verification
 - This V2 job does not apply waitlist SQL or Production SQL without exact owner YES
