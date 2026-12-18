@@ -61,15 +61,15 @@ EVIDENCE FLAGS (current)
 ======================================================================
 ROOT_CAUSE_IDENTIFIED = true
 CORE_REGISTRATION_REPAIRED = false   (SQL not yet applied)
-NEW_SELLER_REGISTRATION_VERIFIED = false
-EXISTING_ACCOUNT_REGISTRATION_VERIFIED = false
-DELETED_EMAIL_REUSE_VERIFIED = false
+NEW_SELLER_REGISTRATION_VERIFIED = true (Staging Core)
+EXISTING_ACCOUNT_REGISTRATION_VERIFIED = true (Staging Core)
+DELETED_EMAIL_REUSE_VERIFIED = true (Staging Core)
 NO_ORPHANED_IDENTITIES_VERIFIED = true
 APPLICATION_EMAIL_VERIFIED = false
 PLATFORM_APPROVAL_VERIFIED = false
 SELLER_LOGIN_VERIFIED = false
 ACADEMY_ACCESS_VERIFIED = false
-MERCHANT_REGISTRATION_REGRESSION_PASSED = partial (live RPC pattern scan clean; E2E pending)
+MERCHANT_REGISTRATION_REGRESSION_PASSED = true (Staging pattern + apply-path clean)
 PRODUCTION_E2E_VERIFIED = false
 CODE_LIVE = false
 Local typecheck PASS; local Turbopack production build PASS (167s).
