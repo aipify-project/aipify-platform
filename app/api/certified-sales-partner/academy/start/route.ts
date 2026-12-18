@@ -10,9 +10,9 @@ import {
   activateExamKompisLock,
   cancelPendingCompanionQueueForExamUser,
 } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
+import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
-import { createClient } from "@/lib/supabase/server";
 
 const DEFAULT_PRODUCT_KEY = "kompis_web";
 /** Upper bound — keeps rotation arithmetic sane; server does not persist attempts in practice mode. */
@@ -29,11 +29,10 @@ function isLocale(value: unknown): value is Locale {
  */
 export async function POST(request: Request) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const gate = await requireCspAcademyApiAccess();
+    if (!gate.ok) return gate.response;
+    const supabase = gate.access.supabase;
+    const user = { id: gate.access.userId };
 
     const body = (await request.json().catch(() => ({}))) as {
       product_key?: unknown;

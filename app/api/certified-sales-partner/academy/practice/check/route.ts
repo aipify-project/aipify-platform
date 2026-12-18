@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { resolveAcademyProduct } from "@/lib/certified-sales-partner";
 import { checkPracticeAnswer } from "@/lib/certified-sales-partner/academy/practice-feedback";
 import { getExamKompisLockForUser } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
+import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
-import { createClient } from "@/lib/supabase/server";
 import type { CspAcademyProductId, CspExamOptionId } from "@/lib/certified-sales-partner/academy/types";
 
 const OPTION_IDS: readonly CspExamOptionId[] = ["a", "b", "c", "d"];
@@ -23,13 +23,10 @@ function isOptionId(value: unknown): value is CspExamOptionId {
  */
 export async function POST(request: Request) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const gate = await requireCspAcademyApiAccess();
+    if (!gate.ok) return gate.response;
 
-    const lock = await getExamKompisLockForUser(user.id);
+    const lock = await getExamKompisLockForUser(gate.access.userId);
     if (lock.active && lock.payload?.mode === "certification") {
       return NextResponse.json(
         { error: "official_exam_in_progress", message: "Practice feedback is unavailable during the official exam." },

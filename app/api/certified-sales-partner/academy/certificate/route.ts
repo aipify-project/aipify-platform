@@ -17,9 +17,9 @@ import {
   buildEligibleAcademyCatalog,
   CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC,
 } from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
+import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
-import { createClient } from "@/lib/supabase/server";
 
 const DEFAULT_PRODUCT_KEY: CspAcademyProductId = "kompis_web";
 const PRODUCT_KEY_RE = /^[a-z0-9_]{2,32}$/;
@@ -49,7 +49,9 @@ function pdfResponse(bytes: Uint8Array, certificateId: string) {
  */
 export async function GET(request: Request) {
   try {
-    const supabase = await createClient();
+    const gate = await requireCspAcademyApiAccess();
+    if (!gate.ok) return gate.response;
+    const supabase = gate.access.supabase;
     const {
       data: { user },
     } = await supabase.auth.getUser();

@@ -30,6 +30,7 @@ test("training client loads eligible catalog and certificate share", () => {
   assert.match(hub, /shareCertificate/);
   assert.match(hub, /onStartPractice/);
   assert.match(hub, /openQuiz\("certification"\)|openQuiz\("practice"\)/);
+  assert.match(hub, /if \(!res\.ok\) \{\s*if \(!cancelled\) setCatalogCourses\(\[\]\);/);
 });
 
 test("PDF builder remains A4 landscape with QR verification", () => {
