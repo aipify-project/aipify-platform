@@ -170,7 +170,7 @@
     "seeProductAndPrices": "Переглянути продукт і ціни",
     "gettingStartedHeading": "Як почати",
     "quantityLabel": "Кількість",
-    "quantitySubtotal": "{qty} × {unit} = {subtotal} {interval}",
+    "quantitySubtotal": "Кількість {qty} × {unit} = {subtotal} {interval}",
     "upgradeSuggestion": "Порівняйте додаткові місця з оновленням до наступного плану перед замовленням.",
     "orderNow": "Замовити зараз",
     "packageColumn": "Пакет",
