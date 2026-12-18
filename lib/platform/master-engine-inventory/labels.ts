@@ -73,6 +73,7 @@ export function buildMasterEngineInventoryLabels(t: Translator): MasterEngineInv
     kind: {
       ENGINE: t(`${P}.kind.ENGINE`),
       MODULE: t(`${P}.kind.MODULE`),
+      CAPABILITY: t(`${P}.kind.CAPABILITY`),
       FUTURE: t(`${P}.kind.FUTURE`),
     },
     opsLinks: {

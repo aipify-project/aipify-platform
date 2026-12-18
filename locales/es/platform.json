@@ -4689,6 +4689,7 @@
     "kind": {
       "ENGINE": "Motor",
       "MODULE": "Módulo",
+      "CAPABILITY": "Capacidad",
       "FUTURE": "Futuro"
     },
     "opsLinks": {

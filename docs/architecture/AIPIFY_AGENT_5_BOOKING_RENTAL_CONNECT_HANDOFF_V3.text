@@ -1,0 +1,34 @@
+AIPIFY AGENT 5 — BOOKING / RENTAL / CONNECT ACTION HANDOFF V3
+From: Agent 2 | 2026-12-15
+No parallel queues or vaults. Connect durable SQL remains PREPARED_ONLY until owner YES.
+
+================================================================================
+PRODUCER / CONSUMER
+================================================================================
+Producer: Agent 5 domain handlers (booking, connect install/sync)
+Consumer: Agent 2 orchestration admit/claim/lease + Kompis bridge
+Schemas:
+  booking.reservation_chain @ 1.0.0
+  connect.knowledge_ingest_chain @ 1.0.0
+Tenant binding + idempotency required.
+
+================================================================================
+ALLOWLISTED ACTIONS
+================================================================================
+booking.availability_read · booking.reservation_propose
+connect.sync_checkpoint_read · knowledge.refresh_authorized (approved source id required)
+CONNECT_ROBOTS_ACTIVATED=false · no live worker/cron in this handoff.
+
+================================================================================
+A5 OWNS
+================================================================================
+Availability/timezone, atomic reservation semantics, Connect adapters, vault/test UX.
+Payment verify remains Agent 1 boundary. Reminder outbound remains Agent 3 (disarmed).
+
+================================================================================
+FAILURE / EVIDENCE
+================================================================================
+Fixture F2/F3 contract only. productionPass=false until SQL YES + credentials YES.
+Canonical routing: companion_claim_lease_retry (no third queue).
+
+END

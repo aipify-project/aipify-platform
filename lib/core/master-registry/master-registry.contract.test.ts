@@ -58,15 +58,26 @@ test("reject Level 4 autonomous and unknown dependency on contribution preview",
 
 test("inventory never marks unverified as healthy", () => {
   const fixture = buildMasterInventoryReadModelFixture();
+  const attribution = fixture.engines.find((e) => e.id === "attribution.tracking");
+  assert.ok(attribution);
+  assert.equal(attribution.runtimeEvidence, "unverified");
+  assert.equal(attribution.healthClass, "unknown");
+  assert.equal(attribution.secretsExposed, false);
+  assert.equal(attribution.crossTenantDataExposed, false);
+
   const stripe = fixture.engines.find((e) => e.id === "billing.stripe");
   assert.ok(stripe);
+  // Fixture overlay forces unverified + attempted healthy → must stay unknown
   assert.equal(stripe.runtimeEvidence, "unverified");
   assert.equal(stripe.healthClass, "unknown");
-  assert.equal(stripe.secretsExposed, false);
-  assert.equal(stripe.crossTenantDataExposed, false);
 
   const connect = fixture.engines.find((e) => e.id === "connect.core");
   assert.equal(connect?.healthClass, "inactive");
+
+  const academy = fixture.engines.find((e) => e.id === "academy.certifications");
+  assert.ok(academy);
+  assert.equal(academy.kind, "MODULE");
+  assert.notEqual(academy.healthClass, "healthy");
 });
 
 test("action gate: Level 4 and missing entitlement fail closed", () => {
