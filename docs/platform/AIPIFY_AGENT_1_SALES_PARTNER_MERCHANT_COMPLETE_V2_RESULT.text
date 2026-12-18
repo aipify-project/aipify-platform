@@ -5,118 +5,178 @@ OVERALL_COMPLETE=false
 0. REPO / BRANCH / MAIN
 - Repository: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v2-20261218
-- origin/main verified: 0bb66d5d29ea95ad8b77dcf6b8319f974ce75b86
-- Candidate commit: a091f7f9c839fe101c90e78997baea7d8763705f
-- SQL candidate first landed: 6c1d598bbae9b9f0163becc2e7c3afcc6b9421d1 (SHA256 unchanged)
-- Open PR: #1151 https://github.com/aipify-project/aipify-platform/pull/1151
+- origin/main after PR #1151 merge: d8a4e3526f41e6c1294dfdd861ac7c7e8c7bd2c4
+- Candidate head merged: bd963e3122acc5ab1ae2a57ecbdef6722339428e
+- PR #1151 MERGED: https://github.com/aipify-project/aipify-platform/pull/1151
+- Production Vercel both projects SUCCESS on d8a4e3526
+  aipify-platform: https://vercel.com/unonight-platform-s-projects/aipify-platform/Cmub1d9hcz11tQmzBPKWhLpjUfK3
+  aipify-platform-iz5z: https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/B9VK73Yoxt11RWzYJcWU6p7bxi7Y
 - Feature owner: PARTNERS / tenant commercial APP (Agent 1 commercial E2E)
-- V1 RESULT remains OVERALL_COMPLETE=false until Production writer/runtime verification
-- This V2 job does not apply waitlist SQL or Production SQL without exact owner YES
+- origin/main i18n repair PR #1155 merged earlier as ed6099141 (103 catalog keys; baseline not reset)
+- Agent 2 GLC SoT reused: CUSTOMER_ACTIVE_LOCALE_ORDER / Global Language Center contract.
+  No module-local language array added. No GLC contract correction required.
 - Pre-existing origin/main conflict marker remains in
   docs/platform/AIPIFY_AGENT_2_APP_RUNTIME_PERFORMANCE_AND_SELLER_IDENTITY_REPAIR_V2_RESULT.text
-  (Agent 2 file; not rewritten by this V2 branch)
+  (Agent 2 file; not rewritten)
 
 1. REQUIREMENT MATRIX (short)
-V1 commercial chain (invite/accept/variants/marketing Staging): preserved. Production writers still gated.
+V1 commercial chain (invite/accept/variants/marketing Staging): preserved.
+V1 Production invite writer / variants JSON: still ABSENT until exact Production YES.
+V1 Production list_seller_authorized_companies: LIVE after YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION.
 V2 invitations one-or-many: APP + API implemented. Recipient count is not license capacity.
 V2 capacity warnings 80/90/100: APP dashboard + invite panel. Counts stay unverified when unknown.
 V2 waitlist: APP tab/KPIs/accept/decide skip-activation implemented. Core persist BLOCKED until SQL YES.
-V2 recruitment/Page Studio: editor + starter headline/intro/benefits + contextual Kompis help.
+V2 recruitment/Page Studio: editor + starter copy + contextual Kompis help.
   Writes/publish remain compile-false except Staging gates. Full publish E2E OPEN.
-V2 email templates: existing Email Studio path; greeting fallback; no unreplaced variables on Staging transport.
-V2 products/variants/ISO currency: write path uses ISO 4217; missing currency is not defaulted to NOK on merchant write.
-V2 marketing APP→seller / Platform→seller: V1 Staging Core proof preserved; authenticated UI E2E still OPEN.
+V2 email templates: existing Email Studio path; greeting fallback; Staging transport preserved.
+V2 products/variants/ISO currency: write path uses ISO 4217; missing currency is not defaulted to NOK.
+V2 marketing APP→seller / Platform→seller: V1 Staging Core proof preserved; authenticated UI E2E OPEN.
 V2 learning/Academy: Agent 7 owns Academy. Handoff only.
 V2 announcements/groups: Agent 3 owns Communication Center. Handoff only.
 V2 Kompis: Agent 2 owns engine. Agent 1 opens contextual drawer; one-click authoring NOT verified.
-No parallel editor, Academy, mailer, catalog, or commission engine added.
+No parallel editor, Academy, mailer, catalog, commission, or waitlist engine added.
+No hardcoded capacity limits. Capacity comes from Core assert/live counts.
 
-2. INDEPENDENT WORK COMPLETED THIS BRANCH
-Rules persisted:
-- .cursor/rules/aipify-no-hardcode-identities-and-product-data.mdc
-- .cursor/rules/aipify-merchant-surface-design-addendum.mdc
-- AGENTS.md pointers
+2. INDEPENDENT WORK COMPLETED
+- i18n release gate repaired without baseline reset or validation bypass
+- PR #1151 merged and ordinary V2 code deployed to Production
+- Production authz RPC applied and verified after exact owner YES
+- Staging waitlist SQL remains candidate-only
 
-APP / API:
-- Multi-recipient invite + paste/CSV parse (invite-recipient-batch)
+APP / API already on main via #1151:
+- Multi-recipient invite + paste/CSV parse
 - Capacity warnings + upgrade CTA /app/store/sales-partner
 - Waitlist tab, unverified counts, waitlisted accept/decide handling
-- Shared confirm dialog (no native alert/confirm/prompt on merchant panels)
-- Recruitment starter copy from i18n + authorized company name; empty first name greeting fallback
-- Contextual Kompis help on sellers, terms, recruitment, seller products
-- Merchant currency write validation via ISO 4217 registry
-- growthPartners localization for en/no/sv/da/pl/uk/es after English namespace touch
+- Shared confirm dialog
+- Recruitment starter copy from i18n + authorized company name
+- Contextual Kompis help
+- ISO 4217 merchant currency write validation
+- growthPartners + scoped customerCatalog localization for active APP locales
 
-Candidate SQL (NOT applied):
+Waitlist SQL (NOT applied):
 - supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
   SHA256 4ce2a0ea40e46d85738eedddb179afb90bad13ee9ec092b6618de9f8aca910b4
 - rollback SHA256 87edef9fad18049543bf71d1429015522bd2752801b3668a2b2d92e00db95d86
+Staging read-only preflight 2026-12-18:
+- membership status check still active|inactive|invited|removed
+- create invitation still capacity_reached gated
+- accept/decide do not mention waitlist
+- waitlist membership rows = 0
 
 3. CHECKS THIS PASS
-- typecheck: PASS
-- lint (touched merchant files): 0 errors; pre-existing img warning on product panel
-- unit tests PASS: invite-capacity-warning, invite-recipient-batch, iso-4217-currency,
-  product-commission-register, merchant-product-variants, seller-company-nav, page-studio-sections
-- validate:app-i18n:release --base 0bb66d5d29ea95ad8b77dcf6b8319f974ce75b86
-  FAIL: origin/main baseline does not match its catalog debt
-  (tracked allowed 85236 vs origin/main missing 85339; extra 103 on es/pl/uk catalogs)
-  Candidate filled those missing keys locally; the gate still fails on the origin/main check first.
+- validate:app-i18n:release --base d8a4e3526f41e6c1294dfdd861ac7c7e8c7bd2c4
+  PASS · 83990 known missing keys · 0 new · 0 resolved
+  Global APP completion: FAIL (existing debt) · debt SHA256
+  16b6a2953855940006979a37b1e30aa8b96aa4e27fd1b836086ccde331c661b0
 - validate:app-i18n strict global: FAIL (pre-existing APP debt, mostly es/pl/uk)
-- Browser / visual QA: VISUAL_QA_BLOCKED (authenticated session not available this pass)
+- unit tests PASS: invite-capacity-warning, invite-recipient-batch, iso-4217-currency,
+  merchant-product-variants, seller-authorized-companies-load, recruitment-locale-versions,
+  seller-commission-terms, commission-terms-generate (13)
+- Unauthenticated Production APP:
+  /app/sales-partner → 307 /login?next=/app/sales-partner
+  /app/sales-partner/products → 307 /login?next=/app/sales-partner/products
+- Authenticated owner/seller E2E: BLOCKED
+  Browser session tools unavailable this pass; no APP_LIVE_E2E credentials in the worktree.
+  Production Core currently has 0 active tenant_commercial seller memberships.
+- Browser / visual QA: VISUAL_QA_BLOCKED
 - Performance T30: not measured
-- Waitlist SQL: not applied
+- Waitlist SQL: not applied (exact Staging YES not pasted)
 
-4. YES PACKS (not applied)
-Staging waitlist:
+4. PRODUCTION AUTHZ APPLY (exact YES received)
+Token: YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+Project: qbcqoixhrvhnuwphefvw
+File: supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
+SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
+Rollback SHA256: f99777c060b38e8e7765a1b34a2c8fc9a30a645442a7e8545f10dc55dfc258d6
+Staging prerequisite: RPC LIVE; V1 RESULT multi-company proof preserved
+  (same seller_user_id → 2 tenant_commercial companies).
+Production postchecks PASS:
+- to_regprocedure list_seller_authorized_companies() is not null
+- SECURITY DEFINER · auth.uid() check · tenant_commercial · active memberships only
+- authenticated EXECUTE granted · anon/public EXECUTE revoked
+- no JWT → ok=false error=unauthorized companies=[]
+- invite writer still ABSENT · variants writer still ABSENT · waitlist status still ABSENT
+JWT seller N-company projection NOT exercised: Production active seller memberships = 0.
+No Production invite, email, Stripe, variants, waitlist, or auth-user writes.
+
+5. OUTSTANDING V1 PRODUCTION APPROVAL REQUIREMENTS
+Pack: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
+Environment: Production Core qbcqoixhrvhnuwphefvw ONLY.
+Staging proof prerequisite remains complete for A/B/C.
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+A) STILL REQUIRED — YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+File: supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+SHA256: 8668b2ab4d97c9928b8848b64eb499da61f9a1ee685227de451c57d6b9e4b706
+Rollback: supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
+SHA256: 903c9993207e2fb198c09d063d75245107bfd21d0598c0e378d129440f1ac949
+Depends: sales_partner_program_memberships / programs. Production currently ABSENT.
+Read-only 2026-12-18: create_sales_partner_seller_invitation ABSENT; invite table ABSENT.
+
+B) STILL REQUIRED — YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+File: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+SHA256: 08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
+Rollback: supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+SHA256: 1f5a68b4227c831ecef0fa1629c830083827a9924f9439f9eb64793463a45035
+Depends: merchant product commission tables. After SQL, Production APP gates:
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1
+  MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
+Read-only 2026-12-18: set_sales_partner_merchant_product_variants(uuid,jsonb,text) ABSENT.
+
+C) APPLIED — YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+See section 4. Soft-unblocks Agent 7 Academy company issuer. No parallel RPC.
+
+D) LATER / SEPARATE — YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+Prerequisite: A+B+C Production postchecks PASS. C is LIVE; A and B remain ABSENT.
+Production invite send stays closed.
+
+V2 waitlist YES packs (not applied):
+Staging: YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
   docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_STAGING_WAITLIST_YES_PACK.text
-  Token: YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
-Production waitlist (after V1 Production writer LIVE + Staging waitlist proof):
+Production waitlist: YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
+  Requires Staging waitlist proof AND Production invite writer LIVE.
   docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_PRODUCTION_WAITLIST_YES_PACK.text
-  Token: YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
-V1 Production tokens still unpasted:
-  YES_SP_SELLER_INVITE_WRITER_PRODUCTION
-  YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
-  YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
-  (later) YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 
-5. T01–T32
-T01 REPO/REGEL: PASS — origin/main start, design + no-hardcode rules persisted. Runtime Staging allowlist remains transport-only.
-T02 KJØP/LISENS/MENY: BLOCKED — authenticated entitlement E2E not re-run this pass.
-T03 LIVE STATUS: BLOCKED — authenticated session not available this pass.
-T04 OVERSIKT: PARTIAL — APP KPIs use live capacity route; null stays unverified. Visual QA blocked.
-T05 REKRUTTERINGSSTARTMAL: PARTIAL — starter headline/intro/benefits + company identity; full published page E2E OPEN.
-T06 PAGE STUDIO: PARTIAL — existing editor/templates/sections; publish gate compile-false except Staging.
-T07 DOKUMENT/SPRÅK: PARTIAL — existing terms/email studio; GLC E2E not re-verified.
-T08 KOMPIS: PARTIAL — contextual drawer wired; real one-click authoring NOT verified (Agent 2 runtime).
-T09 INVITASJONSMAL: PARTIAL — editable Email Studio + greeting fallback; authenticated preview E2E OPEN.
-T10 FLERINVITASJON: PARTIAL — UI/API/unit parse proven; authenticated send of many recipients OPEN.
-T11 TRANSPORT: V1 Staging inbox receipt preserved. V2 multi-recipient inbox E2E OPEN. Production send closed.
-T12 REGISTRERING: BLOCKED — public publish/apply E2E this pass not re-run.
-T13 KAPASITETSVARSEL: PARTIAL — APP 80/90/100 + over-recipient warning; live fill test OPEN.
+6. T01–T32
+T01 REPO/REGEL: PASS — origin/main start, design + no-hardcode rules persisted.
+T02 KJØP/LISENS/MENY: BLOCKED — authenticated entitlement E2E not available.
+T03 LIVE STATUS: BLOCKED — authenticated session not available.
+T04 OVERSIKT: PARTIAL — APP KPIs implemented; visual QA blocked.
+T05 REKRUTTERINGSSTARTMAL: PARTIAL — starter copy present; published page E2E OPEN.
+T06 PAGE STUDIO: PARTIAL — existing editor; publish gate compile-false except Staging.
+T07 DOKUMENT/SPRÅK: PARTIAL — terms/email studio; GLC E2E not re-verified.
+T08 KOMPIS: PARTIAL — contextual drawer wired; one-click authoring NOT verified.
+T09 INVITASJONSMAL: PARTIAL — Email Studio + greeting fallback; authenticated preview OPEN.
+T10 FLERINVITASJON: PARTIAL — UI/API/unit parse proven; authenticated multi-send OPEN.
+T11 TRANSPORT: V1 Staging inbox receipt preserved. Production send closed.
+T12 REGISTRERING: BLOCKED — public publish/apply E2E not re-run.
+T13 KAPASITETSVARSEL: PARTIAL — APP 80/90/100 implemented; live fill test OPEN.
 T14 SAMTIDIGHET: BLOCKED — waitlist SQL not applied.
-T15 VENTELISTE/OPPGRADERING: BLOCKED — waitlist SQL not applied; upgrade CTA is catalog route only, no auto-checkout.
-T16 SELGERROLLEN: PARTIAL — V1 membership proof preserved; waitlist access E2E BLOCKED on SQL.
-T17 PRODUKT CRUD: PARTIAL — V1 Staging variants persist; full CRUD/media E2E not re-verified this pass.
+T15 VENTELISTE/OPPGRADERING: BLOCKED — waitlist SQL not applied.
+T16 SELGERROLLEN: PARTIAL — V1 Staging membership proof; waitlist access BLOCKED on SQL.
+T17 PRODUKT CRUD: PARTIAL — V1 Staging variants persist; Production variants writer ABSENT.
 T18 VALUTA/PROVISJON: PARTIAL — ISO unit tests PASS; authenticated currency E2E OPEN.
-T19 SELGERPRODUKT OG KURS: BLOCKED — Agent 7 Academy E2E not this agent; certification UI not re-verified.
-T20 OFFENTLIGE LENKER: PARTIAL — V1 Staging personal link proof; full /r /p /s E2E not re-run.
-T21 MARKEDSFØRING APP→SELGER: PARTIAL — V1 Staging Core publish/seller-list PASS; authenticated seller UI OPEN.
-T22 MARKEDSFØRING PLATTFORM→SELGER: BLOCKED — not re-verified this pass.
+T19 SELGERPRODUKT OG KURS: BLOCKED — Agent 7 Academy E2E not this agent.
+T20 OFFENTLIGE LENKER: PARTIAL — V1 Staging personal link proof; Production authz RPC LIVE,
+     JWT seller projection not exercised (0 Production seller memberships).
+T21 MARKEDSFØRING APP→SELGER: PARTIAL — V1 Staging Core PASS; authenticated seller UI OPEN.
+T22 MARKEDSFØRING PLATTFORM→SELGER: BLOCKED — not re-verified.
 T23 MARKEDSFØRING MULTITENANT: PARTIAL — V1 tenant list scope; seller UI isolation OPEN.
-T24 LÆRING APP/PLATTFORM: BLOCKED — Agent 7 Academy publish→seller not this agent.
-T25 LEADS→KUNDE→SALG: BLOCKED — not re-verified this pass.
+T24 LÆRING APP/PLATTFORM: BLOCKED — Agent 7.
+T25 LEADS→KUNDE→SALG: BLOCKED — not re-verified.
 T26 OPPTJENING/OPPGJØR: BLOCKED — ledger E2E not re-verified.
 T27 RAPPORTER: PARTIAL — CSV contract previously green; authenticated export OPEN.
 T28 MELDINGER/GRUPPER: BLOCKED — Agent 3.
-T29 ROLLER/SIKKERHET: PARTIAL — tenant-scoped routes preserved; full negative browser/API matrix OPEN.
+T29 ROLLER/SIKKERHET: PARTIAL — unauthenticated APP redirects to login; full matrix OPEN.
 T30 UI/PERFORMANCE: BLOCKED — VISUAL_QA_BLOCKED; timings not measured.
-T31 REGRESJON: PARTIAL — typecheck/unit; login/MFA/public routes not re-run.
-T32 RELEASE: FAIL/BLOCKED — i18n release gate fails on origin/main baseline mismatch; no PR merge/Production Ready this pass.
+T31 REGRESJON: PARTIAL — unit tests + unauthenticated login redirect; MFA not re-run.
+T32 RELEASE: PARTIAL — i18n release PASS; PR #1151 merged; Production code LIVE;
+     waitlist/runtime/owner QA incomplete.
 
-6. FLAGS
+7. FLAGS
 PREVIOUS_SCOPE_PRESERVED=true
 DESIGN_RULES_PERSISTED=true
-NO_HARDCODE_POLICY_VERIFIED=true — V2 merchant copy uses authorized identity; Staging transport allowlist remains env-gated
+NO_HARDCODE_POLICY_VERIFIED=true
 LICENSE_ENTITLEMENT_MENU_VERIFIED=false
 LIVE_SELLER_STATUS_VERIFIED=false
 MULTI_RECIPIENT_INVITATION_VERIFIED=false
@@ -124,7 +184,7 @@ EDITABLE_EMAIL_TEMPLATE_VERIFIED=false
 INVITATION_DELIVERY_VERIFIED=true — V1 Staging inbox proof; V2 multi-recipient not re-proven
 INVITATION_REGISTRATION_E2E_VERIFIED=false
 SELLER_MEMBERSHIP_VERIFIED=true — V1 Staging accept→active; waitlist status not live until SQL YES
-CAPACITY_WARNING_VERIFIED=false — APP implemented; live fill not re-verified
+CAPACITY_WARNING_VERIFIED=false
 WAITLIST_ATOMICITY_VERIFIED=false
 UPGRADE_ENTITLEMENT_FLOW_VERIFIED=false
 RECRUITMENT_PAGE_PUBLISH_VERIFIED=false
@@ -133,14 +193,14 @@ TERMS_PUBLISH_ACCEPTANCE_VERIFIED=false
 KOMPIS_CONTEXT_VERIFIED=false
 KOMPIS_REAL_AUTHORING_VERIFIED=false
 BUSINESS_LANGUAGES_VERIFIED=false
-PRODUCT_VARIANTS_PERSISTED=true — V1 Staging set/reload
+PRODUCT_VARIANTS_PERSISTED=true — V1 Staging set/reload; Production writer ABSENT
 PRODUCT_MEDIA_VERIFIED=false
 CURRENCY_VALIDATED=false — unit ISO validation PASS; authenticated E2E OPEN
 SELLER_PRODUCT_PUBLICATION_VERIFIED=true — V1 Staging published_count proof
 CERTIFICATION_GATES_VERIFIED=false
 PUBLIC_LINKS_VERIFIED=false
 ATTRIBUTION_VERIFIED=false
-MARKETING_APP_TO_SELLER_VERIFIED=true — V1 Staging Core upsert/publish/seller-list; Preview UI OPEN
+MARKETING_APP_TO_SELLER_VERIFIED=true — V1 Staging Core; Preview/Production UI OPEN
 MARKETING_PLATFORM_TO_SELLER_VERIFIED=false
 MARKETING_DOWNLOAD_AND_LINK_VERIFIED=false
 LEARNING_SELLER_E2E=false — Agent 7
@@ -154,23 +214,30 @@ SELLER_GROUPS_VERIFIED=false — Agent 3
 TENANT_ISOLATION_VERIFIED=true — V1 Staging list scope
 PERFORMANCE_IMPROVEMENT_VERIFIED=false
 STAGING_E2E_VERIFIED=false — V2 waitlist/capacity/recruitment E2E incomplete
-PRODUCTION_CODE_LIVE=false — V2 branch not merged
+PRODUCTION_CODE_LIVE=true — PR #1151 merged; both Vercel projects SUCCESS on d8a4e3526
+PRODUCTION_AUTHZ_RPC_LIVE=true — YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION applied
+PRODUCTION_INVITE_WRITER_LIVE=false
+PRODUCTION_VARIANTS_WRITER_LIVE=false
 PRODUCTION_RUNTIME_VERIFIED=false
 OWNER_QA_PASSED=false
+I18N_RELEASE_GATE=PASS
+I18N_STRICT_GLOBAL=FAIL — existing APP debt
 OVERALL_COMPLETE=false
 
-7. HANDOFFS
-- Agent 2: Kompis one-click authoring/translation runtime; APP performance cache. Do not duplicate.
+8. HANDOFFS
+- Agent 2: Kompis one-click authoring/translation runtime; APP performance cache. GLC SoT unchanged.
 - Agent 3: announcements, seller groups, shared transport. Do not duplicate.
-- Agent 7: Academy publish → eligible seller catalog. Do not duplicate.
-- origin/main i18n baseline/catalog mismatch must be repaired on main (or owner-reviewed baseline)
-  before validate:app-i18n:release can pass for any candidate.
+- Agent 7: Academy publish → eligible seller catalog. Production authz RPC now LIVE for soft join.
 
-8. NEXT
-- Owner pastes YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING → apply Staging SQL → postchecks → waitlist E2E.
-- Owner pastes remaining V1 Production tokens when ready → Production Core → Production verification.
-- Then Production waitlist YES. OVERALL_COMPLETE stays false until full functional test,
-  Production verification, and owner QA.
-- Authenticated browser QA and T30 timings remain required before COMPLETE.
+9. NEXT
+- Owner pastes YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING → apply Staging SQL → postchecks →
+  invitations / capacity / concurrency / duplicate / waitlist order / capacity after removal /
+  authorized promotion E2E.
+- Owner pastes remaining V1 Production tokens:
+  YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+  YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+- Then Production waitlist YES only after Staging waitlist proof and Production invite writer LIVE.
+- Authenticated merchant APP owner and seller E2E remain required.
+- OVERALL_COMPLETE stays false until all original V1 and V2 functional requirements pass.
 
 END RESULT.

@@ -86,19 +86,23 @@ PARTIAL / DEPENDENCY
 Evidence: scripts/staging/sp-seller-invite-email-transport-evidence.json
 Postcheck: scripts/staging/sp-invite-variants-staging-postcheck.mjs
 
-3. PRODUCTION CONSOLIDATED YES PACK (prepared — not applied)
+3. PRODUCTION CONSOLIDATED YES PACK
 docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
-Tokens (owner paste when ready — Staging gates above are prerequisite):
+Remaining tokens (owner paste when ready — Staging gates above are prerequisite):
   YES_SP_SELLER_INVITE_WRITER_PRODUCTION
   YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
-  YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
   (later) YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+Applied 2026-12-18:
+  YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+  Production RPC LIVE · no JWT unauthorized · JWT seller projection not exercised
+  (Production active seller memberships = 0)
 Same invite/variants SQL SHA256 as Staging.
 Authz SQL SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
 Pack GIT_COMMIT_SHA (SQL+pack): 348b4c95a46e20f39ee1b215e6ca2f431077d603
 Forward = Management API exec on qbcqoixhrvhnuwphefvw.
 Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
-Production Core still ABSENT for invite table / variants / list_authz until YES.
+Production Core still ABSENT for invite table / variants until remaining YES.
+See V2 RESULT for consolidated closure evidence. OVERALL_COMPLETE=false.
 
 4. ACCEPTANCE BOOLEANS
 UI_COMPLETE=false — owner visual QA remaining
@@ -130,7 +134,8 @@ OVERALL_COMPLETE=false
 
 6. NEXT (do not stop)
 - Continue authenticated Preview UI for products/publish/links/reports/marketing when session available.
-- Owner pastes Production YES tokens when ready → apply Production Core → Production functional verification.
+- Owner pastes remaining Production YES tokens when ready → apply Production Core → Production functional verification.
+- Authz RPC is already LIVE. Invite writer and variants remain gated.
 - OVERALL_COMPLETE=true only after Production functional verification.
 
 END RESULT.

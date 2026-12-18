@@ -1,6 +1,7 @@
 AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK
 Owner: Svein | Agent 1 | 2026-12-18
-Status: PREPARED — do not apply until owner pastes Production tokens.
+Status: PARTIAL — C applied after YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION.
+A/B/D remain unapplied until the owner pastes those exact tokens.
 Environment: Production Core qbcqoixhrvhnuwphefvw ONLY after Staging proof.
 Staging Core auedugihkduoaikfusqe already authorized under Staging YES tokens.
 
@@ -93,9 +94,14 @@ Rollback: supabase/migrations/candidates/20261218030000_sales_partner_list_selle
 SHA256: f99777c060b38e8e7765a1b34a2c8fc9a30a645442a7e8545f10dc55dfc258d6
 
 Impact: security definer projection RPC list_seller_authorized_companies().
-Staging already LIVE (Agent 1 ownership). Production ABSENT until this YES.
+Staging already LIVE (Agent 1 ownership).
+Production APPLIED 2026-12-18 after exact token YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION.
+Postchecks: function LIVE · authenticated EXECUTE · anon/public revoked ·
+no JWT → unauthorized. JWT seller N-company projection not exercised
+(Production active tenant_commercial seller memberships = 0).
 Agent 7 Academy soft-joins this RPC — MUST NOT create a parallel auth RPC.
 Does NOT invite, email, Stripe, commission math, or Academy DDL.
+Do not re-apply unless rollback is required.
 
 Forward:
   node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file \
@@ -129,6 +135,8 @@ Reply with one or more exact lines:
 
 YES_SP_SELLER_INVITE_WRITER_PRODUCTION
 YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+
+Already executed (do not paste again):
 YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
 
 (Optional later, separate):
