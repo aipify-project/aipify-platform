@@ -81,6 +81,15 @@ Verify (read-only):
 Coordination:
   docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_AGENT1_COORDINATION.text
 
+Pack commit: 1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_AGENT1_COORDINATION.text
+
 ════════════════════════════════════════════════════════════════════════
 POST-APPLY EXPECTATION
 ════════════════════════════════════════════════════════════════════════

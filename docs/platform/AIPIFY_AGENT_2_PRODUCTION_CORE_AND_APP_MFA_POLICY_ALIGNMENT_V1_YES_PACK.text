@@ -136,5 +136,14 @@ Application-layer files:
   components/platform/PlatformAccessGate.tsx
   components/super-admin/SuperAdminAccessGate.tsx
 
+Pack commit: 1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/sql-candidates/production_core_and_app_mfa_policy_alignment_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/sql-candidates/production_core_and_app_mfa_policy_alignment_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/sql-candidates/production_core_and_app_mfa_policy_alignment_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/AIPIFY_AGENT_2_PRODUCTION_CORE_AND_APP_MFA_POLICY_ALIGNMENT_V1_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/AIPIFY_AGENT_2_PRODUCTION_CORE_AND_APP_MFA_POLICY_ALIGNMENT_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/lib/auth/platform-server-access.ts
+
 Production writes: 0
 Production deploy: 0

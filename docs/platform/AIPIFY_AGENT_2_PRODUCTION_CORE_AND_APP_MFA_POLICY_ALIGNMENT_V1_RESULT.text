@@ -15,6 +15,7 @@ Application-layer Production deploy: NOT APPLIED
 Staging Core MFA alignment remains applied.
 Application-layer tests for server-side enforcement and lockout prevention passed.
 
+Pack commit: 1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48
 Live Staging Platform enrollment / AAL2 / recovery session: remaining
 Ordinary APP/seller MFA optional: verified at Core
 Commission-terms journey: BLOCKED on subscription_inactive

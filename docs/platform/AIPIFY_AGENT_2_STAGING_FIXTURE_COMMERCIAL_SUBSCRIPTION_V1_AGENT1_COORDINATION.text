@@ -77,6 +77,10 @@ Verify:
   docs/platform/sql-candidates/staging_fixture_commercial_subscription_v1_verify_readonly.sql
   SHA256 b6e4c1d24b5d96b7ed401b550b51451517cf451fcec1c02a42041beeae527ed0
 
+Pack commit: 1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48/docs/platform/AIPIFY_AGENT_2_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1_AGENT1_COORDINATION.text
+
 Do not apply this pack if Agent 1 already restored the fixture subscription
 through the Platform UI.
 

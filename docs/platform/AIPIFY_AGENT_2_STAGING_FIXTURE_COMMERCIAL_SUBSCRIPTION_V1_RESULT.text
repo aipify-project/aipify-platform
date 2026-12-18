@@ -17,6 +17,10 @@ Read-only:
   terms_published_version = 1
   unrelated_subscriptions = 1
 
+Pack commit: 1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48
+Candidate SHA256: e5394b05f0fa66c45d291b1e80aa6debf578818de96911bfa6038754c06c7621
+Rollback SHA256: 82ccefe374a4eebaecfd467f9473757277e1923620b6673c4f5bc5a63c39fd9f
+Verify SHA256: b6e4c1d24b5d96b7ed401b550b51451517cf451fcec1c02a42041beeae527ed0
 SQL candidate: NOT APPLIED
 Journey: BLOCKED on subscription_inactive
 
