@@ -1,21 +1,14 @@
 AIPIFY_AGENT_2 — KC + Document blockers progress
-Agent 2 | 2026-12-18 (Staging Auth load repaired; ordinary login still blocked)
+Agent 2 | 2026-12-18 (Staging fixture owner email/OTP YES pack)
 
 Production empty-state remains confirmed. Do not repeat those checks.
 
-Staging Auth repairs applied:
-  YES_STAGING_DOC_FIXTURE_OWNER_AUTH_IDENTITY_RESTORE_V1
-  YES_STAGING_DOC_FIXTURE_OWNER_AUTH_TOKEN_NULL_REPAIR_V1
-  GoTrue getUserById succeeds
-  identity / membership / products / terms unchanged
+Staging Auth load repairs are applied.
+Ordinary OTP login remains blocked until the prepared package is approved:
+  YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V1
 
-Remaining ordinary-login blocker:
-  fixture owner email uses a reserved example domain
-  Staging Auth rejects OTP delivery with email_address_invalid
-  password fallback exists, but no authorized password is available
-  password reset remains forbidden
-
-Authenticated Staging commission-terms journey has not started.
+The package covers fixture-owner email, 6-digit OTP templates, and Staging
+SMTP delivery. It is not applied.
 
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false

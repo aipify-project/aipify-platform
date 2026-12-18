@@ -1,0 +1,100 @@
+AIPIFY_AGENT_2 — DOC Staging fixture owner Auth email + OTP V1
+YES PACK
+Date: 2026-12-18
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production: FORBIDDEN (qbcqoixhrvhnuwphefvw)
+
+Exact YES token:
+YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V1
+
+Owner-supplied mailbox:
+STAGING_TEST_EMAIL=demo@aipify.ai
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+GoTrue can load the existing fixture APP Owner.
+Ordinary OTP login still cannot complete.
+
+Read-only facts:
+  Target email is unused on Staging auth.users / auth.identities / customers
+  Target email is unused on Production auth.users / identities (read-only)
+  Fixture owner ID, owner membership, identity, products=2, terms v1 intact
+  Current fixture email is a reserved example domain
+  aipify.ai MX exists
+  Target mailbox is not a Staging organization team member
+  Staging Auth has no custom SMTP · default SMTP rate limit 2/hour
+  Staging OTP length=8 · APP login expects 6 digits
+  Staging magic-link/confirm templates send a link, not {{ .Token }}
+  Production already has 6-digit OTP templates, custom SMTP, rate limit 30
+    (read-only comparison only)
+
+Email change alone is not sufficient for ordinary OTP login.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Apply ONLY on auedugihkduoaikfusqe:
+  1) Set the existing fixture APP Owner email and identity email to
+     demo@aipify.ai
+  2) Configure Staging Auth for 6-digit OTP templates and 600s expiry
+  3) Enable Staging custom SMTP by copying the already-configured
+     Production SMTP settings in memory at apply time
+     Secrets are not written to the repository
+     Production Auth config is not patched
+
+Preserve:
+  user ID 16649acd-2e18-49b8-965d-1cb10c54f6a3
+  organization 063c4962-5c3e-4137-88c4-cc304004a436
+  owner membership
+  products, commission rates, terms
+
+Do NOT:
+  create a duplicate user
+  change passwords
+  change membership or permissions
+  write Production
+  bypass authentication
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+SQL candidate:
+  docs/platform/sql-candidates/staging_doc_fixture_owner_auth_email_v1.sql
+SQL rollback:
+  docs/platform/sql-candidates/staging_doc_fixture_owner_auth_email_v1_rollback.sql
+Auth config candidate:
+  docs/platform/auth-candidates/staging_passwordless_otp_smtp_v1_manifest.text
+Auth config rollback:
+  docs/platform/auth-candidates/staging_passwordless_otp_smtp_v1_rollback.text
+OTP templates/subjects:
+  docs/platform/auth-candidates/passwordless_magic_link_otp_template_v1.html
+  docs/platform/auth-candidates/passwordless_confirm_signup_otp_template_v1.html
+  docs/platform/auth-candidates/passwordless_magic_link_otp_subject_v1.text
+  docs/platform/auth-candidates/passwordless_confirm_signup_otp_subject_v1.text
+RESULT:
+  docs/platform/AIPIFY_AGENT_2_DOC_STAGING_FIXTURE_OWNER_AUTH_EMAIL_OTP_V1_RESULT.text
+
+SHA256:
+  sql_candidate     26b868363d630b9a1677f06dead4164436e2be2e263838b7a3fb14adb5fe474f
+  sql_rollback      c663fe99d8520801ae2b7330023407aa0cd4899d96a8e886117a81a433d9f34c
+  auth_manifest     77cd34281b0b8e610a7cf6853ea8c05d8ad5e7725e528a98cf5a22c5b27a4961
+  auth_rollback     6aba7f902583b1e39a7be814f65380f81db895e8203e49f3c15183cce593e17d
+  magic_template    c70c07bb34c3375940fa3a4cfbf036d3186a46505677b4980f84dc676b200435
+  confirm_template  0c76bab9ae53e1f3caf1c196cbd156830c07c2a2535a3215e9ceee6531b09b95
+  magic_subject     355e1b5108b0f718f5f55dc73b5c4c5f003564cbf4f1cef470431ee44e5001b0
+  confirm_subject   d0cec4a02cf0144d552b9162af5b820dc952264724ce341f64891dd5087d9577
+
+════════════════════════════════════════════════════════════════════════
+AFTER YES
+════════════════════════════════════════════════════════════════════════
+1. Re-verify checksums, Staging project, and target-email uniqueness
+2. Apply SQL, then Staging Auth OTP/SMTP config
+3. Verify identity consistency, products/terms unchanged, GoTrue load
+4. Complete ordinary OTP login as the fixture APP Owner
+5. Continue the authenticated commission-terms journey
+
+Do not paste passwords, OTP codes, cookies, tokens, or SMTP secrets.
+
+END

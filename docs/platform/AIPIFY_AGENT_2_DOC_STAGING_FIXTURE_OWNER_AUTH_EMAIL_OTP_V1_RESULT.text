@@ -1,0 +1,43 @@
+AIPIFY_AGENT_2 — DOC Staging fixture owner Auth email + OTP V1
+RESULT
+Date: 2026-12-18
+Status: PREPARED_ONLY · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production writes: 0
+
+════════════════════════════════════════════════════════════════════════
+READ-ONLY PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+Target email Staging auth.users = 0
+Target email Staging identities = 0
+Target email Staging customers = 0
+Target email Production auth.users = 0 (read-only)
+Fixture owner confirmed · identity count 1 · identity email matches user
+Owner membership active
+Published products = 2
+Published terms version = 1
+aipify.ai MX present
+Target mailbox is not a Staging team member
+Staging custom SMTP absent
+Staging OTP length 8 · templates are link-based
+Mailbox inbox delivery cannot be proven until an authorized OTP send
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+Not applied. Waiting for:
+YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V1
+
+SHA256:
+  sql_candidate     26b868363d630b9a1677f06dead4164436e2be2e263838b7a3fb14adb5fe474f
+  sql_rollback      c663fe99d8520801ae2b7330023407aa0cd4899d96a8e886117a81a433d9f34c
+  auth_manifest     77cd34281b0b8e610a7cf6853ea8c05d8ad5e7725e528a98cf5a22c5b27a4961
+  auth_rollback     6aba7f902583b1e39a7be814f65380f81db895e8203e49f3c15183cce593e17d
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false
+
+END
