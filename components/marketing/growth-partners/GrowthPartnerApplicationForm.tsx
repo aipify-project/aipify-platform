@@ -333,7 +333,12 @@ export default function GrowthPartnerApplicationForm({
       });
       const json = await res.json();
       const result = parseGrowthPartnerSignupResult(json);
-      if (!res.ok || !result.ok) throw new Error(result.error ?? labels.errorGeneric);
+      if (!res.ok || !result.ok) {
+        const rawError = result.error ?? "";
+        const looksTechnical =
+          /operator does not exist|Postgres|SQLSTATE|42883|PGRST/i.test(rawError);
+        throw new Error(looksTechnical || !rawError ? labels.errorGeneric : rawError);
+      }
 
       const raw = asRecord(json);
       const profileId = typeof raw.profile_id === "string" ? raw.profile_id : null;
@@ -344,7 +349,12 @@ export default function GrowthPartnerApplicationForm({
       trackEvent("growth_partner_signup", { country });
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : labels.errorGeneric);
+      const message = err instanceof Error ? err.message : labels.errorGeneric;
+      const looksTechnical =
+        /operator does not exist|Postgres|SQLSTATE|42883|PGRST/i.test(message);
+      setError(looksTechnical ? labels.errorGeneric : message);
+      // Keep draft + form values so the applicant can retry safely after a transient/Core failure.
+      persistDraft(form, step);
     } finally {
       setStatus((s) => (s === "loading" ? "idle" : s));
     }

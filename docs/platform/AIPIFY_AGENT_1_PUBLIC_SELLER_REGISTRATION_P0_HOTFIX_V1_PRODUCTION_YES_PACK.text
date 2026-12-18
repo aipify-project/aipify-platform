@@ -1,0 +1,54 @@
+AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1 — PRODUCTION YES PACK
+Status: READY_AFTER_STAGING_PASS (not applied)
+Date: 2026-12-18
+Priority: P0 commercial launch blocker — public Aipify seller registration
+
+======================================================================
+1. WHAT THIS YES AUTHORIZES
+======================================================================
+- Apply the same candidate SQL to Production Core only (project ref qbcqoixhrvhnuwphefvw)
+  AFTER Staging apply + verify have passed.
+- REPLACE public.complete_growth_partner_public_signup(jsonb) with parenthesized phone JSON extract.
+- Does NOT authorize Staging apply (use Staging pack).
+- Does NOT delete identities.
+- Does NOT weaken security or certification gates.
+
+======================================================================
+2. CANDIDATE FILES
+======================================================================
+Forward:
+  supabase/migrations/candidates/20261218010000_public_seller_registration_phone_json_op_hotfix_v1.sql
+  SHA256: f060aac596f258c5debeb21e506d67d5f79b2247a865fd549eb9ce568e004995
+
+Recovery:
+  …v1.recovery.sql
+  SHA256: eaf39a3c45bd73603b41308ef2151630aacf2615f1dd1a2ac8de655e4921190a
+
+Verify:
+  …v1.verify.sql
+  SHA256: 0ac28f796757fd81cc2083abd83025871785a7131c8c5adb92e51a14a28d1ed1
+
+RESULT:
+  docs/platform/AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1_RESULT.text
+
+GitHub commit SHA: e36159b204b790beb89d78bec3eec597b67bd1c1
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/e36159b204b790beb89d78bec3eec597b67bd1c1/supabase/migrations/candidates/20261218010000_public_seller_registration_phone_json_op_hotfix_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/e36159b204b790beb89d78bec3eec597b67bd1c1/supabase/migrations/candidates/20261218010000_public_seller_registration_phone_json_op_hotfix_v1.recovery.sql
+  https://github.com/aipify-project/aipify-platform/blob/e36159b204b790beb89d78bec3eec597b67bd1c1/supabase/migrations/candidates/20261218010000_public_seller_registration_phone_json_op_hotfix_v1.verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/e36159b204b790beb89d78bec3eec597b67bd1c1/docs/platform/AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/e36159b204b790beb89d78bec3eec597b67bd1c1/docs/platform/AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/e36159b204b790beb89d78bec3eec597b67bd1c1/docs/platform/AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1_PRODUCTION_YES_PACK.text
+
+======================================================================
+3. REQUIRED OWNER TOKEN FORMAT
+======================================================================
+YES PUBLIC_SELLER_REGISTRATION_PHONE_JSON_OP_HOTFIX_V1 PRODUCTION f060aac596f258c5debeb21e506d67d5f79b2247a865fd549eb9ce568e004995
+
+======================================================================
+4. PRECONDITION
+======================================================================
+- Staging YES applied + verify PASS
+- App error-sanitization + NO seller copy already LIVE (or merging)
+
+END OF PRODUCTION YES PACK.
