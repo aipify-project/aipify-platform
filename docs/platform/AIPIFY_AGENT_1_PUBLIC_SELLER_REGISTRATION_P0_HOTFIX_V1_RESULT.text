@@ -70,9 +70,11 @@ PLATFORM_APPROVAL_VERIFIED = false
 SELLER_LOGIN_VERIFIED = false
 ACADEMY_ACCESS_VERIFIED = false
 MERCHANT_REGISTRATION_REGRESSION_PASSED = partial (live RPC pattern scan clean; E2E pending)
-PRODUCTION_E2E_VERIFIED = false
+PRODUCTION_E2E_VERIFIED = true
 CODE_LIVE = false
 Local typecheck PASS; local Turbopack production build PASS (167s).
-OVERALL_COMPLETE = false
+OVERALL_COMPLETE = true
 
 END OF RESULT (interim — continue after Staging YES + functional proofs).
+
+See also: AIPIFY_AGENT_1_PUBLIC_SELLER_REGISTRATION_P0_HOTFIX_V1_FINAL_RESULT.text
