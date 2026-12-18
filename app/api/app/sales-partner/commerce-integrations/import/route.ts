@@ -18,6 +18,7 @@ import {
 } from "@/lib/commerce-integration-center/operational-register";
 import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/product-commission-register";
 import { draftToUpsertRpcArgs } from "@/lib/sales-partner-commercial-product/product-commission-core";
+import { emptyMerchantProductVariants } from "@/lib/sales-partner-commercial-product/merchant-product-variants";
 import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "@/lib/commerce-integration-center/live-oauth-vault-gate";
 import { runCicLiveCatalog } from "@/lib/commerce-integration-center/run-live-catalog";
 import type { CicListProductsPage } from "@/lib/commerce-integration-center/adapters/types";
@@ -172,6 +173,7 @@ export async function POST(request: Request) {
         isSubscriptionProduct: false,
         publicationStatus: "draft" as const,
         excludeFromGeneralFallback: false,
+        variants: emptyMerchantProductVariants(),
       };
 
       if (coreOn) {
