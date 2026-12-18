@@ -142,22 +142,24 @@ YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
 (Optional later, separate):
 YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 
-GIT_COMMIT_SHA: 348b4c95a46e20f39ee1b215e6ca2f431077d603
-SQL candidate SHA256 values above are authoritative.
+GIT_COMMIT_SHA: 6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e
+SQL candidate SHA256 values above are authoritative and unchanged.
 
 GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/348b4c95a46e20f39ee1b215e6ca2f431077d603/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_PRODUCTION_CONSOLIDATED_YES_PACK.text
 GITHUB_INVITE_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/348b4c95a46e20f39ee1b215e6ca2f431077d603/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.sql
 GITHUB_INVITE_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/348b4c95a46e20f39ee1b215e6ca2f431077d603/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218010000_sales_partner_seller_invite_writer_v1.rollback.sql
 GITHUB_VARIANTS_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/348b4c95a46e20f39ee1b215e6ca2f431077d603/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
 GITHUB_VARIANTS_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/348b4c95a46e20f39ee1b215e6ca2f431077d603/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
 GITHUB_AUTHZ_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/348b4c95a46e20f39ee1b215e6ca2f431077d603/supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
 GITHUB_AUTHZ_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/348b4c95a46e20f39ee1b215e6ca2f431077d603/supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.rollback.sql
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_RESULT.text
 
 END PACK.

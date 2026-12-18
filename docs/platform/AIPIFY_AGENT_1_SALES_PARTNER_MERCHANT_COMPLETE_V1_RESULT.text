@@ -98,7 +98,7 @@ Applied 2026-12-18:
   (Production active seller memberships = 0)
 Same invite/variants SQL SHA256 as Staging.
 Authz SQL SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
-Pack GIT_COMMIT_SHA (SQL+pack): 348b4c95a46e20f39ee1b215e6ca2f431077d603
+Pack GIT_COMMIT_SHA (SQL+pack): 6a6eead57ecb948ef7c8e3e3d50c5ae7fc36761e
 Forward = Management API exec on qbcqoixhrvhnuwphefvw.
 Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
 Production Core still ABSENT for invite table / variants until remaining YES.
