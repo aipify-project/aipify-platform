@@ -1412,7 +1412,11 @@
       "variantsNoValues": "Inga värden ännu",
       "imageUrl": "Produktbild-URL (https)",
       "imageHint": "Använd en kvadratisk bild runt 1200×1200 när det går. Ladda upp via Material när privat lagring är behörig, och klistra in den publicerade bildlänken här.",
-      "shortDescription": "Kort beskrivning"
+      "shortDescription": "Kort beskrivning",
+      "mappingMapped": "Kartlagd",
+      "mappingUnmapped": "Inte kartlagd",
+      "statusPublished": "Publicerad",
+      "statusDraft": "Utkast"
     },
     "sellerProducts": {
       "title": "Produkter du kan sälja",
