@@ -17,6 +17,7 @@ import {
   coreMonthlyQualificationRuleText,
   projectCommissionTermsFactsFromCore,
 } from "./core-commission-facts";
+import { parseMerchantProductVariants } from "@/lib/sales-partner-commercial-product/merchant-product-variants";
 import {
   financialTokensPreserved,
   prepareDocumentTranslationPlan,
@@ -225,6 +226,60 @@ test("published variant rates are projected without inventing amounts", () => {
   assert.match(facts.variantRateSummaries[0] ?? "", /Membership Growth \/ Monthly/);
   assert.match(facts.variantRateSummaries[0] ?? "", /80\.00 NOK/);
   assert.doesNotMatch(facts.variantRateSummaries.join(" "), /10%/);
+});
+
+test("Core optionValues variants keep configured rates and distinct labels", () => {
+  const parsed = parseMerchantProductVariants({
+    options: [
+      {
+        label: "Billing",
+        optionKey: "billing",
+        values: [
+          { label: "Monthly", valueKey: "monthly" },
+          { label: "Annual", valueKey: "annual" },
+        ],
+      },
+    ],
+    variants: [
+      {
+        variantKey: "monthly",
+        optionValues: { billing: "monthly" },
+        commissionMode: "fixed",
+        fixedAmountMajor: 100,
+        currency: "NOK",
+      },
+      {
+        variantKey: "annual",
+        optionValues: { billing: "annual" },
+        commissionMode: "percent",
+        percentRate: 10,
+        currency: "NOK",
+      },
+    ],
+  });
+  const facts = projectCommissionTermsFactsFromCore({
+    sourceLocale: "en",
+    companyDisplayName: "NETTSTED_NAVN",
+    merchantRows: [
+      {
+        productName: "E2E Product Two",
+        currency: "NOK",
+        mode: "fixed",
+        fixedAmountMajor: 1000,
+        percentRate: null,
+        earningTrigger: "first_confirmed_payment",
+        publicationStatus: "published",
+        isSubscriptionProduct: true,
+        variants: parsed,
+      },
+    ],
+  });
+  assert.equal(facts.variantRateSummaries.length, 2);
+  assert.match(facts.variantRateSummaries[0] ?? "", /E2E Product Two \/ Monthly/);
+  assert.match(facts.variantRateSummaries[0] ?? "", /100\.00 NOK/);
+  assert.match(facts.variantRateSummaries[1] ?? "", /E2E Product Two \/ Annual/);
+  assert.match(facts.variantRateSummaries[1] ?? "", /10%/);
+  assert.doesNotMatch(facts.variantRateSummaries.join(" "), /Default/);
 });
 
 test("searchable business languages and selection normalization include non-GLC tags", () => {
