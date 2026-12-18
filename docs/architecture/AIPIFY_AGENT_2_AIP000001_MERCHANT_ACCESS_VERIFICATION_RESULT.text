@@ -1,0 +1,68 @@
+AIPIFY AGENT 2 — AIP-000001 merchant access verification (read-only Core)
+Date: 2026-12-18
+Scope: Production Core qbcqoixhrvhnuwphefvw — no writes, no new orgs/licenses/entitlements
+
+════════════════════════════════════════════════════════════════════════
+VERDICT
+════════════════════════════════════════════════════════════════════════
+FAILURE CLASS: authentication / wrong actor session (not missing license)
+
+Authoritative Core for AIP-000001 is correctly configured for merchant
+Sales Partner commercial operation. Observed UNLICENSED / Organization
+not linked in agent browser was not proof of missing entitlement.
+
+════════════════════════════════════════════════════════════════════════
+CORE FACTS (Production read-only)
+════════════════════════════════════════════════════════════════════════
+Customer: AIP-000001 · status active
+customer_id / organization_id: 32d748eb-9a66-4174-a416-18a813610d3e
+company_id: 7126b75f-0cd9-4727-ab89-e7970df9a163 (companies row OK; no orgs row on company_id)
+
+APP Owner (real, not platform_admin):
+  user_id 0f1ea9dd-09c4-48af-b890-834fa87c6e06
+  auth_user_id 0644bb1a-155a-4668-bef2-0046257fbe2e
+  organization_users role=owner status=active on customer_id org
+  saved organization_user_context → AIP-000001 (single eligible org)
+
+Sales Partner commercial license:
+  owner_tenant_id = customer_id (32d748eb…)
+  status=active · level=starter · source=paid_subscription
+  program kind=tenant_commercial · active=true
+
+tenant_modules.sales_partner_commercial:
+  enabled=true · licensed=true on customer_id
+
+No license/module rows on company_id (correct — SoR is organization/customer id).
+
+════════════════════════════════════════════════════════════════════════
+MERCHANT VS SELLER
+════════════════════════════════════════════════════════════════════════
+Merchant entitlement is tenant_commercial on organization_id=customer_id.
+APP sales-partner layout uses prefer=auto (CSP/growth seller shell wins when
+present). Commission terms admin lives under commercial owner settings.
+Wrong actor (Platform Admin / non-org session) cannot resolve merchant context.
+
+════════════════════════════════════════════════════════════════════════
+PR #1126
+════════════════════════════════════════════════════════════════════════
+Presentation only: definitive commercialLane UNLICENSED wins over CSP portal
+TEMPORARILY_UNAVAILABLE. Did not delete or alter UnoNight license.
+False UNLICENSED visibility increased when session had no org / wrong company.
+
+════════════════════════════════════════════════════════════════════════
+RELATED LIVE INCIDENT (Platform /platform)
+════════════════════════════════════════════════════════════════════════
+Safari: Load cannot follow more than 20 redirections on /platform.
+Cause: login↔platform bounce (session vs getUser / stale MFA flags).
+Fixes merged: #1132, #1134 (main). Functional verify after Production Ready.
+
+════════════════════════════════════════════════════════════════════════
+NEXT (DOC assignment)
+════════════════════════════════════════════════════════════════════════
+Requires merchant APP Owner session in agent browser (not Platform Admin).
+Owner auth gate — do not invent credentials.
+After correct session: commission terms generate→translate→edit→save→reload→
+preview→publish. OVERALL_COMPLETE(DOC)=false until accepted.
+
+OVERALL_COMPLETE(KC)=true (prior). OVERALL_COMPLETE(DOC)=false.
+END
