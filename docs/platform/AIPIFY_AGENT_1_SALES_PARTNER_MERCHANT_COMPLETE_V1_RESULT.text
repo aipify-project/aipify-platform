@@ -10,6 +10,9 @@ OVERALL_COMPLETE=false
 - Follow-up PR: https://github.com/aipify-project/aipify-platform/pull/1118 → MERGED
 - Follow-up merge commit (main): 264dd9491b446f8fb316259b9ca2de9dbdc53806
 - Feature tip (pre-resume): d9e7bbdde60160eaa8fd513d2c051066ff800afc
+- Resume tip (pushed): fc7239ab273f22f7efa174d6e812ae39f93dab11
+- Consolidated YES pack:
+  docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V1_STAGING_CONSOLIDATED_YES_PACK.text
 - Production both projects: Ready (owner-confirmed this resume)
 - PRODUCTION_CODE_LIVE=true (ordinary code merged + both Production READY)
 - PRODUCTION_RUNTIME_VERIFIED=false (no authenticated Production write E2E; protected gates preserved)
