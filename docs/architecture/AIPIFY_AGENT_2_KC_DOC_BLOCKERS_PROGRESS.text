@@ -1,0 +1,52 @@
+AIPIFY_AGENT_2 — KC + Document blockers progress
+Agent 2 | 2026-12-18
+
+════════════════════════════════════════════════════════════════════════
+1) OPENAI PRODUCTION RUNTIME
+════════════════════════════════════════════════════════════════════════
+Local vercel env pull emptiness is NOT treated as proof of missing Production secret.
+Added Production-runtime probes (Platform Admin only, never returns values):
+  GET  /api/platform/intelligence/credential-presence
+  POST /api/platform/intelligence/paid-translation-proof
+    body: { yesToken: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1, targetLocales?: [...] }
+Uses existing Intelligence credential resolver (AIPIFY_OPENAI_API_KEY → OPENAI_API_KEY → legacy).
+Hard cap $1 · never auto-publish · mock rejected.
+
+Pending: Platform Admin session in agent browser to call these on Production after deploy.
+
+════════════════════════════════════════════════════════════════════════
+2) SALES PARTNER “temporarily unavailable”
+════════════════════════════════════════════════════════════════════════
+Observed session: APP Owner “P0 Browser Seller AS” (fixture), NOT Unonight merchant.
+Layout gate: resolveCommercialPanelAccess → kind "unavailable"
+  Meaning: TEMPORARILY_UNAVAILABLE from commercial SoR and/or CSP portal gate —
+  intentionally NOT shown as missing license.
+Root cause class for this session: incorrect company context / test-account
+  (P0 Browser Seller ≠ Unonight APP Owner with tenant_commercial).
+No permission bypass applied.
+Need authorized Unonight APP Owner session for commission-terms E2E.
+
+════════════════════════════════════════════════════════════════════════
+3) KNOWLEDGE CENTER / Platform Admin
+════════════════════════════════════════════════════════════════════════
+Owner signal: KC_PLATFORM_ADMIN_SESSION_READY=true
+Agent browser reality: authenticated session still APP identity;
+  /platform/knowledge/evolution-center → /app
+  /app → “Organization not linked” (shell.organizationMissing)
+HttpOnly auth cookies cannot be cleared via CDP (denied).
+Added GET/POST /api/auth/signout for clean handoff after deploy.
+Pack C: NOT_ACTIVATED
+
+Owner action after signout deploy:
+  1) Open https://app.aipify.ai/api/auth/signout?next=%2Flogin%3Fnext%3D%252Fplatform%252Fknowledge%252Fevolution-center
+  2) Complete Platform Admin login + MFA in that browser
+  3) Confirm URL remains under /platform/knowledge/evolution-center
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+OVERALL_COMPLETE(KC)=false
+OVERALL_COMPLETE(DOC)=false
+BULK_ACTOR_E2E_PASS_ACTIVATED=false
+
+END
