@@ -1,0 +1,80 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL PRODUCTION YES REQUEST
+Agent 7 Academy Studio → Seller Catalog Sync V1
+18 December 2026 | READY AFTER STAGING GREEN
+
+================================================================================
+APPROVAL TOKEN (owner must quote exactly)
+================================================================================
+  YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+
+Do not apply with the Staging token.
+Staging already applied under YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+(see AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_STAGING_APPLY_RESULT.text).
+
+================================================================================
+STAGING GATES (passed)
+================================================================================
+  unauth_rejected=true
+  platform_sync_ok=true · platform_listed=true
+  company_sync_ok=true · company_hidden_unauthorized=true
+  unpublish_ok=true · platform_hidden_after_unpublish=true
+  certs_preserved=true (7→7)
+  sync_rpc + unpublish_rpc + csp_* columns LIVE on Staging
+
+================================================================================
+SQL ARTIFACTS (exact — re-verify SHA256 before apply)
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+  SHA256: b8320b7c1dd6b347c19f7f1bcc639368c8832be36e663b29a6ad6a77343b9dec
+  Objects: additive csp_* columns on academy_studio_courses;
+    RPC csp_sync_academy_studio_to_seller_catalog(...);
+    RPC csp_unpublish_seller_catalog_course(p_course_key)
+
+ROLLBACK
+  Path: supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1_rollback.sql
+  SHA256: 8454ec29e2a85a44bc777455f943ef2bbc1d940007a4f38d0f896bb2cdb7e02e
+  Drops RPCs + additive columns; does not delete csp_academy_courses rows.
+
+Production already has Academy Studio foundation (phase 284). No foundation apply required.
+
+================================================================================
+APPLY ORDER (Production)
+================================================================================
+1. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+2. Re-verify local SHA256 == above
+3. npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file \
+     supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+4. Probe: sync_rpc, unpublish_rpc, csp_* columns
+5. Functional gates (same as Staging): platform sync listed · company unauthorized hidden ·
+   unpublish hides · certs preserved · unauth rejected
+
+================================================================================
+AGENT 1 DEPENDENCY (separate — not this pack)
+================================================================================
+Production still missing list_seller_authorized_companies().
+Agent 7 will NOT create a competing RPC.
+Company-issuer seller eligibility E2E on Production stays fail-closed until Agent 1
+promotes Staging definition (or equivalent).
+
+See: AIPIFY_AGENT_7_ACADEMY_AGENT1_AUTHORIZED_COMPANIES_COORDINATION.text
+
+================================================================================
+IMPACT
+================================================================================
+- Platform Studio publish → csp_academy_courses (already soft-wired in APP)
+- APP company publish → csp_academy_courses with company issuer (never Aipify Group AS)
+- Unpublish hides from eligible catalog; attempts/certs retained
+- No Stripe / auth / Kompis public-chain changes
+
+================================================================================
+GITHUB ARTIFACT LINKS (pack commit baseline)
+================================================================================
+Commit that introduced candidates: 32ecaecb30934de99d32355de072230c64aec199
+  https://github.com/aipify-project/aipify-platform/blob/32ecaecb30934de99d32355de072230c64aec199/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/32ecaecb30934de99d32355de072230c64aec199/supabase/candidates/20261218013000_csp_sync_academy_studio_to_seller_catalog_v1_rollback.sql
+
+This request document + Staging RESULT will be pushed on the active Agent 7 branch;
+update commit SHA in the merge PR description after push.
+
+END OF PRODUCTION YES REQUEST.
