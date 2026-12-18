@@ -5,6 +5,7 @@ import {
   submitSupportGuestReply,
 } from "@/lib/platform-portal/support-center/guest-reply-portal";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 const NOINDEX = { ...NO_STORE, "X-Robots-Tag": "noindex, nofollow" } as const;
@@ -14,6 +15,24 @@ type Ctx = { params: Promise<{ token: string }> };
 async function guestRpc() {
   if (!SUPPORT_GUEST_REPLY_CORE_APPLIED) return undefined;
   return createClient();
+}
+
+/** Production session RPC omits ticket_id; resolve from the persisted inbound message. */
+async function resolveTicketIdFromMessage(messageId: string): Promise<string | null> {
+  try {
+    const admin = createServiceRoleClient();
+    const { data, error } = await admin
+      .from("platform_support_ticket_messages")
+      .select("ticket_id")
+      .eq("id", messageId)
+      .maybeSingle();
+    if (error || !data || typeof (data as { ticket_id?: unknown }).ticket_id !== "string") {
+      return null;
+    }
+    return (data as { ticket_id: string }).ticket_id;
+  } catch {
+    return null;
+  }
 }
 
 export async function GET(_request: NextRequest, context: Ctx) {
@@ -81,19 +100,28 @@ export async function POST(request: NextRequest, context: Ctx) {
     deliveryStatus: string;
     reason: string;
   } | null = null;
-  const ticketId =
-    result.ticketId ?? (session.ok ? session.ticketId : null);
   const ticketNumber =
     result.ticketNumber ??
     (session.ok && session.ticketNumber !== "—" ? session.ticketNumber : null);
   const ticketStatus = session.ok ? session.ticketStatus : null;
-  if (ticketId && ticketNumber) {
+  let ticketId =
+    result.ticketId ?? (session.ok ? session.ticketId : null);
+  if (!ticketId && result.messageId) {
+    ticketId = await resolveTicketIdFromMessage(result.messageId);
+  }
+  // Derive SUP-######## when Core session returns number but id was resolved from message.
+  const resolvedTicketNumber =
+    ticketNumber ??
+    (ticketId
+      ? `SUP-${ticketId.replace(/-/g, "").slice(0, 8).toUpperCase()}`
+      : null);
+  if (ticketId && resolvedTicketNumber) {
     const { dispatchSupportInboundAdminEmail } = await import(
       "@/lib/platform-portal/support-center/inbound-admin-email-dispatch"
     );
     adminEmail = await dispatchSupportInboundAdminEmail({
       ticketId,
-      ticketNumber,
+      ticketNumber: resolvedTicketNumber,
       ticketStatus,
       body: message,
       messageId: result.messageId,
