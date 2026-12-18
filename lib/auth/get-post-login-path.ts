@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
+import { resolveSellerApplyPostAuthDestination } from "@/lib/growth-partner-signup/application-resume";
 import {
   authUserHasActiveCustomerMembership,
   userHasCspPartnerAccess,
@@ -29,7 +30,10 @@ export async function getPostLoginPath(
 ): Promise<string> {
   const safeNext = sanitizeNextPath(nextPath);
   if (safeNext) {
-    return resolvePostLoginRedirectUrl(safeNext, host);
+    return resolveSellerApplyPostAuthDestination(
+      resolvePostLoginRedirectUrl(safeNext, host),
+      host,
+    );
   }
 
   if (options?.portalIntent === "partner") {

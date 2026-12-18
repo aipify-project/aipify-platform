@@ -67,6 +67,17 @@ export function inferConversationTopic(
     return "app_design_pack";
   }
   if (
+    /\b(aipify\s*seller|selgerprogram|seller program|sælgerprogram|säljarprogram|bli(?:\s+en)?\s+selger|bli säljare|blive sælger|become an aipify seller|become a seller|søk(?:e)? om å bli selger|growth[- ]partners?)\b/.test(
+      corpus,
+    ) ||
+    (/\b(seller|selger|säljare|sælger|sprzedawc|продавц|vendedor)\b/.test(corpus) &&
+      /\b(søk|søke|apply|ansök|ansøg|ansökan|ansøgning|recruit|rekrutter|provisjon|commission|godkjent|approved|opplæring|training|wniosek|заявк|solicitud)\b/.test(
+        corpus,
+      ))
+  ) {
+    return "public_seller";
+  }
+  if (
     /\b(selge|sell|sälja|sælge)\b/.test(corpus) &&
     /\b(aipify|seller|selger|sales\s*partner)\b/.test(corpus)
   ) {
@@ -90,15 +101,6 @@ export function inferConversationTopic(
     )
   ) {
     return "platform_agreements";
-  }
-  if (
-    /\b(aipify\s*seller|selgerprogram|seller program|bli\s*(en\s*)?(aipify\s*)?seller|become a seller|growth[- ]partners?)\b/.test(
-      corpus,
-    ) ||
-    (/\b(seller|selger)\b/.test(corpus) &&
-      /\b(søk|apply|ansök|ansøg|recruit|rekrutter|provisjon|commission)\b/.test(corpus))
-  ) {
-    return "public_seller";
   }
   if (
     /\b(kompis\s*web|buddy\s*web|website\s*kompis)\b/.test(corpus) ||
@@ -233,15 +235,20 @@ export function buildPublicSellerFollowUpAnswer(locale: string): {
   answer: string;
   actionKeys: string[];
 } {
-  const isNo = locale === "no" || locale === "nb";
-  const isSv = locale === "sv";
-  const isDa = locale === "da";
-  const answer = isNo
-    ? "Søk via Aipify Seller-siden (Growth Partners). Deretter fullfører du opplæring og sertifisering før du deler godkjente salgslenker. Jeg oppgir ikke provisjonsbeløp her — se programmet for gjeldende vilkår."
-    : isSv
-      ? "Ansök via Aipify Seller-sidan (Growth Partners). Sedan slutför du utbildning och certifiering innan du delar godkända säljlänkar. Jag anger inga provisionsbelopp här — se programmet för aktuella villkor."
-      : isDa
-        ? "Ansøg via Aipify Seller-siden (Growth Partners). Derefter fuldfører du træning og certificering, før du deler godkendte salgslinks. Jeg angiver ikke provisionsbeløb her — se programmet for gældende vilkår."
-        : "Apply on the Aipify Seller page (Growth Partners). Then complete training and certification before sharing approved sales links. I will not invent commission amounts here — see the program for current terms.";
-  return { answer, actionKeys: ["public.aipifySeller", "public.start"] };
+  const code = locale.trim().toLowerCase().slice(0, 2);
+  const answer =
+    code === "no" || code === "nb"
+      ? "Søk om å bli selger for Aipify på selgersiden. Deretter fullfører du opplæring og godkjenning før du deler godkjente salgslenker. Jeg oppgir ikke provisjonsbeløp her — se programmet for gjeldende vilkår."
+      : code === "sv"
+        ? "Ansök om att bli säljare för Aipify på säljarsidan. Sedan slutför du utbildning och godkännande innan du delar godkända säljlänkar. Jag anger inga provisionsbelopp här — se programmet för aktuella villkor."
+        : code === "da"
+          ? "Ansøg om at blive sælger for Aipify på sælgersiden. Derefter fuldfører du oplæring og godkendelse, før du deler godkendte salgslinks. Jeg angiver ikke provisionsbeløb her — se programmet for gældende vilkår."
+          : code === "pl"
+            ? "Złóż wniosek o zostanie sprzedawcą Aipify na stronie programu. Następnie ukończ szkolenie i uzyskaj akceptację, zanim udostępnisz zatwierdzone linki sprzedażowe. Nie podaję tu kwot prowizji — aktualne warunki są w programie."
+            : code === "uk"
+              ? "Подайте заявку, щоб стати продавцем Aipify, на сторінці програми. Потім пройдіть навчання й отримайте схвалення, перш ніж ділитися затвердженими посиланнями для продажу. Суми комісії тут не називаю — актуальні умови є в програмі."
+              : code === "es"
+                ? "Solicita ser vendedor de Aipify en la página del programa. Después completa la formación y la aprobación antes de compartir enlaces de venta aprobados. No indico importes de comisión aquí; consulta el programa para las condiciones vigentes."
+                : "Apply to become an Aipify seller on the seller program page. Then complete training and approval before sharing approved sales links. I will not invent commission amounts here — see the program for current terms.";
+  return { answer, actionKeys: ["public.aipifySeller", "public.contact"] };
 }

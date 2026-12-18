@@ -1,0 +1,40 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1 — PRODUCTION EXECUTE RESULT
+Date: 2026-12-18
+Agent: 3
+
+======================================================================
+OWNER YES
+======================================================================
+Token: YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION
+Target: qbcqoixhrvhnuwphefvw (Production Core)
+
+Forward candidate:
+  supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.sql
+  SHA256: 3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
+  Pre-apply probe: reuse_present=false · unique_index_present=true · function_present=true
+  Apply: REPLACE public.complete_growth_partner_public_signup(jsonb) — SUCCESS (HTTP 200, [])
+
+Verify candidate:
+  …v1.verify.sql
+  SHA256: bf6be9e367a16ffe725b138cd72d21bd76900d5193231949f5d0cdaf3e89f770
+  Result: reuse_lookup_present=true · duplicate_guard_present=true ·
+          unique_index_present=true · function_present=true
+
+Post-apply probe:
+  reuse_present=true · unique_index_present=true · function_present=true
+
+Recovery (not applied):
+  SHA256: 7134106ed849fe2287c5c274a77e5fa186ea1700eb01347d1246c4b911564ded
+
+PostgREST: NOTIFY pgrst, 'reload schema'
+
+======================================================================
+FLAGS
+======================================================================
+PRODUCTION_SQL_APPLIED = true
+PRODUCTION_VERIFY_PASS = true
+UNIQUE_INDEX_ON_PRODUCTION = true
+OWNER_E2E = FAIL (app resume/login return not yet Production-deployed)
+OVERALL_COMPLETE = false
+
+END OF PRODUCTION EXECUTE RESULT.

@@ -1,0 +1,117 @@
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import {
+  createSellerApplyDraftRef,
+  deleteSellerApplyDraft,
+  loadSellerApplyDraft,
+  parseSellerApplyDraftRef,
+  saveSellerApplyDraft,
+  sellerApplyDraftClearCookieOptions,
+  sellerApplyDraftCookieOptions,
+  GP_SELLER_APPLY_DRAFT_REF_COOKIE,
+} from "@/lib/growth-partner-signup/application-draft-store";
+import { consumeSharedRateLimit } from "@/lib/public-forms/shared-rate-limit";
+import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
+
+function clientIp(request: Request): string {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip") ??
+    "unknown"
+  );
+}
+
+function hostOf(request: Request): string | null {
+  return request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+}
+
+export async function POST(request: Request) {
+  const limited = await consumeSharedRateLimit({
+    key: `gp-apply-draft:${clientIp(request)}`,
+    limit: 20,
+    windowSeconds: 15 * 60,
+  });
+  if (!limited.ok && !("unavailable" in limited && limited.unavailable)) {
+    return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
+  }
+
+  const created = createSellerApplyDraftRef();
+  if (!created) {
+    return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  try {
+    const saved = await saveSellerApplyDraft({
+      id: created.id,
+      payload: body,
+      boundUserId: user?.id ?? null,
+    });
+    if (!saved) {
+      return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
+    }
+  } catch {
+    return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
+  }
+
+  const response = NextResponse.json({ ok: true });
+  response.cookies.set(
+    GP_SELLER_APPLY_DRAFT_REF_COOKIE,
+    created.cookieValue,
+    sellerApplyDraftCookieOptions(hostOf(request)),
+  );
+  return response;
+}
+
+export async function GET() {
+  const cookieStore = await cookies();
+  const parsed = parseSellerApplyDraftRef(cookieStore.get(GP_SELLER_APPLY_DRAFT_REF_COOKIE)?.value);
+  if (!parsed) {
+    return NextResponse.json({ ok: false }, { status: 404 });
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  try {
+    const draft = await loadSellerApplyDraft({ id: parsed.id, userId: user?.id ?? null });
+    if (!draft) return NextResponse.json({ ok: false }, { status: 404 });
+    return NextResponse.json({ ok: true, draft });
+  } catch {
+    return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
+  }
+}
+
+export async function DELETE(request: Request) {
+  const cookieStore = await cookies();
+  const parsed = parseSellerApplyDraftRef(cookieStore.get(GP_SELLER_APPLY_DRAFT_REF_COOKIE)?.value);
+  if (parsed) {
+    try {
+      await deleteSellerApplyDraft(parsed.id);
+    } catch {
+      /* fail closed on cookie clear even if store delete fails */
+    }
+  }
+  const response = NextResponse.json({ ok: true });
+  response.cookies.set(
+    GP_SELLER_APPLY_DRAFT_REF_COOKIE,
+    "",
+    sellerApplyDraftClearCookieOptions(hostOf(request)),
+  );
+  return response;
+}

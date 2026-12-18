@@ -205,7 +205,12 @@ function safeInternalHref(value: unknown): string | undefined {
     href === "/app" ||
     href.startsWith("/app/") ||
     href.startsWith("/partners/") ||
+    href === "/" ||
     href.startsWith("/growth-partners") ||
+    href === "/sales-partner" ||
+    href.startsWith("/sales-partner/") ||
+    href === "/contact/support" ||
+    href.startsWith("/contact/support") ||
     href === "/start" ||
     href.startsWith("/start/") ||
     href === "/kompis-web" ||

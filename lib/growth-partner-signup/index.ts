@@ -1,4 +1,17 @@
 export * from "./constants";
+export {
+  buildSellerApplyMarketingAbsoluteUrl,
+  buildSellerApplyReturnPath,
+  buildSellerApplicationLoginUrl,
+  buildSellerApplicationLoginAbsoluteUrl,
+  GP_SELLER_APPLY_DRAFT_FIELDS,
+  GP_SELLER_APPLY_DRAFT_SESSION_KEY,
+  GP_SELLER_APPLICATION_CONTINUE_ROUTE,
+  isPublicSellerApplyReturnPath,
+  isSellerApplicationContinuePath,
+  resolveSellerApplyPostAuthDestination,
+  sanitizeSellerApplyDraft,
+} from "./application-resume";
 export { sanitizePublicSellerSignupError } from "./public-signup-errors";
 export {
   deliverGpSellerConfirmationEmail,

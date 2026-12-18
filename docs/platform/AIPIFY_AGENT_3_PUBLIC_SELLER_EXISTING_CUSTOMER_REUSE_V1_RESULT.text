@@ -36,20 +36,33 @@ Evidence: docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1_
 
 App layer on main (e5286ec23+): sanitize + form technical filter LIVE after deploy
 
+App resume layer (pending Production deploy):
+- Same-origin sessionStorage plus server-side encrypted draft keyed by a
+  short-lived HMAC opaque HttpOnly reference (no PII in shared cookies)
+- Sign-in CTA → /login?portal=customer&next=/growth-partners?lang=…&resume=1#apply
+- Login auto-opens customer form; post-auth on app.aipify.ai returns to aipify.ai apply
+- Email confirmation callback returns to apply section
+- /seller-application/continue — auth redirect back to apply without /app org shell
+- termsLinkLabel → Aipify seller program terms
+
 ======================================================================
 PRODUCTION
 ======================================================================
-NOT APPLIED — reply exactly:
-  YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION
+Token: YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION
+Applied 2026-12-18 on qbcqoixhrvhnuwphefvw
+Verify: PASS — reuse_lookup / duplicate_guard / unique_index / function = true
+Evidence: docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1_PRODUCTION_EXECUTE_RESULT.text
 
-Forward SHA256 unchanged:
+Forward SHA256:
   3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
 
 ======================================================================
 EVIDENCE FLAGS (current)
 ======================================================================
 ROOT_CAUSE_IDENTIFIED = true
-CORE_REGISTRATION_REPAIRED = partial (Staging true; Production false)
+CORE_REGISTRATION_REPAIRED = true (Staging + Production SQL applied)
+PRODUCTION_SQL_APPLIED = true
+PRODUCTION_VERIFY_PASS = true
 APP_ERROR_SANITIZE_REPAIRED = true
 STAGING_SQL_APPLIED = true
 STAGING_VERIFY_PASS = true

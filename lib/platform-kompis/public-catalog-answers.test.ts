@@ -28,10 +28,14 @@ assert.match(pricingNo.answer, /Kompis Web/);
 assert.match(pricingNo.answer, /150/);
 
 const seller = buildPublicSellerProgramAnswer("en");
-assert.match(seller.answer, /Aipify Seller/);
-assert.match(seller.answer, /Growth Partners/);
+assert.match(seller.answer, /Aipify seller/);
+assert.match(seller.answer, /free/i);
+assert.doesNotMatch(seller.answer, /Growth Partners/);
+assert.doesNotMatch(seller.answer, /Aipify Seller/);
 assert.ok(seller.actionKeys.includes("public.aipifySeller"));
 assert.doesNotMatch(seller.answer, /\/aipify-seller/);
+assert.doesNotMatch(pricingEn.answer, /planned plans|checkout is not live/i);
+assert.match(pricingEn.answer, /Not available to order right now/);
 assert.ok((pricingEn?.actionKeys ?? []).includes("public.kompisWeb"));
 
 assert.equal(containsUnresolvedTemplatePlaceholders("Hello {planLabel}"), true);
