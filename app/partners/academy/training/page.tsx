@@ -26,7 +26,10 @@ export default async function PartnersAcademyTrainingPage({ searchParams }: Page
   );
   const params = (await searchParams) ?? {};
   const rawProduct = typeof params.product === "string" ? params.product : null;
-  const initialProduct = rawProduct && isAcademyProductTab(rawProduct) ? rawProduct : null;
+  const initialProduct =
+    rawProduct && (isAcademyProductTab(rawProduct) || /^[a-z0-9_]{2,32}$/.test(rawProduct))
+      ? rawProduct
+      : null;
   return (
     <CertifiedSalesPartnerWorkspacePanel labels={labels}>
       <CertifiedSalesPartnerTrainingClient

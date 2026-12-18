@@ -5,10 +5,11 @@
  */
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { academyCertificateTitle, isAcademyProductId } from "./product-labels";
-import { parseCspCertificateId } from "./certificate";
+import { CSP_CERTIFICATE_ID_PATTERN, parseCspCertificateId } from "./certificate";
 import { resolveCertificateIssuer } from "./certificate-issuer";
-
-const CERTIFICATE_ID_PATTERN = /^[0-9a-zA-Z_-]{8,64}$/;
+import { isAcademyCertificateProductKey } from "./product-key";
+import { resolveAuthorizedCompanyIssuerIdentity } from "./company-issuer-identity";
+import { loadPublishedCoreCourse } from "./core-question-bank";
 
 export type CspPublicCertificateStatus = "valid" | "revoked" | "not_found" | "unavailable";
 
@@ -38,7 +39,7 @@ function initialsFromName(name: string): string {
 /**
  * Verifies a certificate id against Core. Fail-closed on config/service errors.
  * Uses direct partner+product lookup — no table scan.
- * Supports all Academy product keys encoded in the reversible id (not Web-only).
+ * Supports platform Academy tracks and authorized company product keys.
  */
 export async function verifyCspCertificatePublic(
   certificateId: string,
@@ -54,28 +55,51 @@ export async function verifyCspCertificatePublic(
     holderInitials: null as string | null,
   };
 
-  if (!CERTIFICATE_ID_PATTERN.test(id)) {
+  if (!CSP_CERTIFICATE_ID_PATTERN.test(id)) {
     return { ...empty, status: "not_found" };
   }
 
   const parsed = parseCspCertificateId(id);
-  if (!parsed || !isAcademyProductId(parsed.productKey)) {
-    // Legacy UUID-shaped ids cannot be resolved without a persisted indexed column.
-    // Do not scan the certifications table — return not_found until Core stores certificate_id.
+  if (!parsed || !isAcademyCertificateProductKey(parsed.productKey)) {
     return { ...empty, status: "not_found" };
   }
 
-  const issuer = resolveCertificateIssuer({ productKey: parsed.productKey });
-  if (!issuer) {
-    return { ...empty, status: "unavailable" };
+  let issuerLegal = "";
+  let issuerOrg = "";
+  let issuerCountry = "";
+  let productLabel = "";
+
+  if (isAcademyProductId(parsed.productKey)) {
+    const issuer = resolveCertificateIssuer({ productKey: parsed.productKey });
+    if (!issuer) return { ...empty, status: "unavailable" };
+    issuerLegal = issuer.legalCompanyName;
+    issuerOrg = issuer.organizationNumber;
+    issuerCountry = issuer.country;
+    productLabel = academyCertificateTitle(parsed.productKey, "en");
+  } else {
+    const course = await loadPublishedCoreCourse({
+      productKey: parsed.productKey,
+      publishedOnly: false,
+    });
+    if (!course || course.issuerKind !== "company" || !course.issuerOrganizationId) {
+      return { ...empty, status: "unavailable" };
+    }
+    const identity = await resolveAuthorizedCompanyIssuerIdentity(course.issuerOrganizationId);
+    if (!identity?.complete || !identity.organizationNumber || !identity.country) {
+      return { ...empty, status: "unavailable" };
+    }
+    issuerLegal = identity.legalName;
+    issuerOrg = identity.organizationNumber;
+    issuerCountry = identity.country;
+    productLabel = `Certified – ${course.title} · ${identity.legalName}`;
   }
 
   const base = {
     certificateId: id,
-    productLabel: academyCertificateTitle(parsed.productKey, "en"),
-    issuer: issuer.legalCompanyName,
-    orgNumber: issuer.organizationNumber,
-    country: issuer.country,
+    productLabel,
+    issuer: issuerLegal,
+    orgNumber: issuerOrg,
+    country: issuerCountry,
     issuedOn: null as string | null,
     holderInitials: null as string | null,
   };

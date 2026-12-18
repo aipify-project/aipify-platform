@@ -1,0 +1,83 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy Company Issuer Identity + Canonical Questions V1
+18 December 2026 | NOT APPLIED
+
+Company Academy catalog currently returns company organization_number=null and
+country=null. Studio publish copies exam_question_count but does not copy
+questions into csp_academy_questions. Company courses often have no product_id,
+so certification cannot persist. This pack repairs those Core contracts.
+
+Does NOT create or replace list_seller_authorized_companies (Agent 1 ownership).
+Does NOT publish company products into the Aipify seller catalog (published=false).
+Does NOT invent merchant organization numbers or currency.
+Does NOT change suspended partner status.
+
+================================================================================
+APPROVAL TOKENS (owner must quote exactly)
+================================================================================
+Staging (apply first):
+  YES_STAGING_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+
+Production (only after Staging gates pass):
+  YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+
+Do not apply Production with a Staging token.
+Do not apply either environment without the exact token.
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  SHA256: 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5
+  Objects:
+    _csp_company_issuer_identity(uuid)
+    _csp_company_academy_currency(uuid)
+    _csp_normalize_academy_product_key(text)
+    _csp_copy_studio_questions_to_core(uuid, uuid, text)
+    csp_list_eligible_academy_courses(text) — company org number/country/logo
+    csp_sync_academy_studio_to_seller_catalog(...) — question copy + unpublished map
+
+ROLLBACK
+  Path: supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+  SHA256: 5ecded66ed76abb8a15ec7f18aa6db6726e145ec3179664d6b7a3ff0c7abd8ab
+  Restores live catalog issuer payload and prior Studio sync body.
+  Drops helper functions introduced by this pack.
+  Does not delete courses, questions, attempts, certifications, or unpublished
+  company product rows.
+
+GitHub commit and direct file links are recorded in the RESULT after push.
+
+================================================================================
+IMPACT
+================================================================================
+- Company catalog issuer identity comes from the authorized Core organization.
+- Company Studio publish copies questions into canonical csp_academy_questions.
+- Company courses map to unpublished csp_sales_products rows so certifications
+  can persist without appearing on the Aipify seller overview.
+- Company courses are never bound to kompis_web / kompis_bedrift / sales_partner.
+- Currency for the unpublished mapping comes from the tenant merchant product
+  or organization finance default when present; otherwise mapping stays unmapped.
+- Platform course sync path is unchanged.
+- No Stripe / auth / Kompis public-chain changes.
+
+================================================================================
+VERIFICATION (Staging after apply)
+================================================================================
+1. Platform eligible catalog still returns the three Aipify tracks with
+   Aipify Group AS issuer identity.
+2. Company catalog issuer includes organization_id; org number/country remain
+   null when the tenant has none (fail closed, no cross-tenant copy).
+3. Company Studio publish copies Studio questions into csp_academy_questions.
+4. Company publish creates or reuses an unpublished product_key mapping and
+   never maps to a platform product key.
+5. Suspended partners remain partner_not_eligible.
+6. Unauth rejected.
+
+================================================================================
+RELATED (separate approvals — do not apply under this pack)
+================================================================================
+- Agent 1 Production seller membership / invite writer
+- Do not activate suspended Production CSP partners
+
+END OF YES PACK

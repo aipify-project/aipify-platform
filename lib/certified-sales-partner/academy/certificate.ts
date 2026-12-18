@@ -13,6 +13,7 @@ import {
   academyProductDisplayName,
   isAcademyProductId,
 } from "./product-labels";
+import { isAcademyCertificateProductKey } from "./product-key";
 import type { CspAcademyProductId } from "./types";
 
 /** @deprecated Prefer academyCertificateTitle(productId, locale) — kept for Web regression. */
@@ -37,7 +38,7 @@ export type CspCertificateIssuerSource = {
 
 export type CspCertificateMeta = {
   fullName: string;
-  productId: CspAcademyProductId;
+  productId: string;
   productLabel: string;
   productName: string;
   certificateId: string;
@@ -66,7 +67,9 @@ export type CspCertificateInput = {
   derivationSeed?: string;
 };
 
-const CERTIFICATE_ID_PATTERN = /^[0-9a-zA-Z_-]{8,64}$/;
+/** 32-char product key + hyphen + UUID = 69; allow up to 80. */
+export const CSP_CERTIFICATE_ID_PATTERN = /^[0-9a-zA-Z_-]{8,80}$/;
+const CERTIFICATE_ID_PATTERN = CSP_CERTIFICATE_ID_PATTERN;
 const MAX_NAME_LENGTH = 120;
 
 /** FNV-1a 32-bit hash with a salt so four independent words can be produced. */
@@ -138,6 +141,9 @@ export type BuildCertificateMetaOptions = {
   company?: CspCertificateIssuerSource;
   issuerKind?: "platform" | "company";
   logoAssetName?: string | null;
+  /** Company tracks: catalog/course title. Never used to relabel platform tracks. */
+  productName?: string | null;
+  productLabel?: string | null;
 };
 
 function isLegacyIssuerSourceArg(
@@ -195,10 +201,15 @@ export function buildCertificateMeta(
   const passedAt = passed.toISOString();
 
   const locale = normaliseLocale(input.locale);
-  const productId: CspAcademyProductId =
-    typeof input.productId === "string" && isAcademyProductId(input.productId)
-      ? input.productId
+  const requestedProduct =
+    typeof input.productId === "string" && isAcademyCertificateProductKey(input.productId)
+      ? input.productId.trim().toLowerCase()
       : "kompis_web";
+  const productId = requestedProduct;
+  const platformProduct = isAcademyProductId(productId);
+  if (!platformProduct && issuerKind !== "company") {
+    throw new Error(CSP_CERTIFICATE_BLOCKED.issuerMissing);
+  }
 
   const certificateId =
     input.certificateId !== undefined
@@ -206,11 +217,19 @@ export function buildCertificateMeta(
       : deriveCertificateId([fullName, passedAt, locale, productId, input.derivationSeed ?? ""].join("|"));
   if (!CERTIFICATE_ID_PATTERN.test(certificateId)) throw new Error(CSP_CERTIFICATE_BLOCKED.invalidCertificateId);
 
+  const companyProductName = (options.productName ?? "").trim() || productId;
+  const companyProductLabel =
+    (options.productLabel ?? "").trim() || `Certified – ${companyProductName} · ${issuer}`;
+
   return {
     fullName,
     productId,
-    productLabel: academyCertificateTitle(productId, locale),
-    productName: academyProductDisplayName(productId, locale),
+    productLabel: platformProduct
+      ? academyCertificateTitle(productId as CspAcademyProductId, locale)
+      : companyProductLabel,
+    productName: platformProduct
+      ? academyProductDisplayName(productId as CspAcademyProductId, locale)
+      : companyProductName,
     certificateId,
     passedAt,
     issuer,

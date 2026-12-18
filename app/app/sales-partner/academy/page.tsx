@@ -69,7 +69,10 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
   const t = createTranslator(dict);
   const params = (await searchParams) ?? {};
   const rawProduct = typeof params.product === "string" ? params.product : null;
-  const initialProduct = rawProduct && isAcademyProductTab(rawProduct) ? rawProduct : null;
+  const initialProduct =
+    rawProduct && (isAcademyProductTab(rawProduct) || /^[a-z0-9_]{2,32}$/.test(rawProduct))
+      ? rawProduct
+      : null;
 
   return (
     <div className="mx-auto w-full max-w-[1560px] px-4 py-6 sm:px-6 lg:px-8">

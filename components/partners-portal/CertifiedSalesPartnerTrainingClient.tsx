@@ -27,6 +27,7 @@ import { useCspPortal } from "@/components/partners-portal/CspPortalSessionProvi
 import {
   buildAcademyProductPresentation,
   fillAcademyTemplate,
+  isAcademyCertificateProductKey,
   isAcademyProductTab,
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner/academy";
@@ -104,7 +105,7 @@ export function CertifiedSalesPartnerTrainingClient({
   examLabels: CspExamLabels;
   hubLabels: CspAcademyHubLabels;
   /** Deep-link into a course (product CTA). Hub remains the default entry. */
-  initialProduct?: CspAcademyProductId | null;
+  initialProduct?: string | null;
 }) {
   const portal = useCspPortal();
   const [examPhase, setExamPhase] = useState<CspExamPhase>("idle");
@@ -112,7 +113,7 @@ export function CertifiedSalesPartnerTrainingClient({
   const [hubTab, setHubTab] = useState<"all" | "mine" | "certificates">("all");
   /** hub = catalog · course = lesson player only · quiz = dedicated practice/exam view */
   const [view, setView] = useState<"hub" | "course" | "quiz">(initialProduct ? "course" : "hub");
-  const [product, setProduct] = useState<CspAcademyProductId>(initialProduct ?? "kompis_web");
+  const [product, setProduct] = useState<string>(initialProduct ?? "kompis_web");
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [catalogCourses, setCatalogCourses] = useState<EligibleAcademyCourse[] | null>(null);
   const examActive =
@@ -162,10 +163,21 @@ export function CertifiedSalesPartnerTrainingClient({
     };
   }, [locale]);
 
-  const presentation = useMemo(
-    () => buildAcademyProductPresentation(product, locale),
-    [locale, product],
-  );
+  const presentation = useMemo(() => {
+    if (isAcademyProductTab(product)) {
+      return buildAcademyProductPresentation(product, locale);
+    }
+    return {
+      productId: "kompis_web" as CspAcademyProductId,
+      productName: product,
+      questionsPerAttempt: 0,
+      passScorePct: 80,
+      passCorrect: 0,
+      certificationLive: true,
+      practiceAllowed: true,
+      lessons: [],
+    };
+  }, [locale, product]);
 
   const activeCourse = useMemo(
     () => hubCourses.find((c) => c.productKey === product) ?? null,
@@ -212,7 +224,7 @@ export function CertifiedSalesPartnerTrainingClient({
     return cert?.status ?? row?.certificationStatus ?? null;
   }
 
-  function openCourse(id: CspAcademyProductId) {
+  function openCourse(id: string) {
     setProduct(id);
     setExamPhase("idle");
     setView("course");
@@ -249,7 +261,7 @@ export function CertifiedSalesPartnerTrainingClient({
   const partnerId = portal?.overview.partnerId ?? null;
 
   async function copyVerifyLink(productKey: string) {
-    if (!partnerId || !isAcademyProductTab(productKey)) return;
+    if (!partnerId || !isAcademyCertificateProductKey(productKey)) return;
     const id = deriveCspCertificateId(partnerId, productKey);
     const url = `https://app.aipify.ai${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${id}`;
     try {
@@ -262,7 +274,7 @@ export function CertifiedSalesPartnerTrainingClient({
   }
 
   function tryOpenCourse(productKey: string, contentAvailable: boolean) {
-    if (!contentAvailable || !isAcademyProductTab(productKey)) {
+    if (!contentAvailable || !isAcademyCertificateProductKey(productKey)) {
       setShareFeedback(
         hubLabels.contentUnavailableBody ??
           "This course is published, but learning content is not available in the seller app yet.",
@@ -376,20 +388,24 @@ export function CertifiedSalesPartnerTrainingClient({
                     course.artworkUrl ||
                     (isAcademyProductTab(course.productKey)
                       ? COURSE_ART[course.productKey]
-                      : COURSE_ART.kompis_web);
+                      : course.issuer.logoUrl);
                   return (
                     <article
                       key={course.courseKey}
                       className="flex flex-col rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element -- local SVG / remote course art */}
-                      <img
-                        src={art}
-                        alt=""
-                        width={960}
-                        height={540}
-                        className="aspect-video w-full rounded-[10px] object-cover"
-                      />
+                      {art ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- local SVG / remote course art
+                        <img
+                          src={art}
+                          alt=""
+                          width={960}
+                          height={540}
+                          className="aspect-video w-full rounded-[10px] object-cover"
+                        />
+                      ) : (
+                        <div className="aspect-video w-full rounded-[10px] bg-[#F0EAFE]" aria-hidden />
+                      )}
                       <p className="mt-3 text-xs font-medium text-[#667085]">
                         {hubLabels.issuerLabel}: {course.issuer.legalName}
                       </p>
@@ -458,12 +474,12 @@ export function CertifiedSalesPartnerTrainingClient({
                     const cert = portal?.overview.certifications.find(
                       (c) => c.productKey === course.productKey,
                     );
-                    const canOpen = isAcademyProductTab(course.productKey) && course.contentAvailable;
+                    const canOpen = isAcademyCertificateProductKey(course.productKey) && course.contentAvailable;
                     const pdfHref = canOpen
                       ? `/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(course.productKey)}`
                       : null;
                     const verifyHref =
-                      partnerId && isAcademyProductTab(course.productKey)
+                      partnerId && isAcademyCertificateProductKey(course.productKey)
                         ? `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${deriveCspCertificateId(partnerId, course.productKey)}`
                         : null;
                     return (
@@ -497,7 +513,7 @@ export function CertifiedSalesPartnerTrainingClient({
                               <button
                                 type="button"
                                 onClick={() => {
-                                  if (!isAcademyProductTab(course.productKey)) return;
+                                  if (!isAcademyCertificateProductKey(course.productKey)) return;
                                   openCourse(course.productKey);
                                 }}
                                 className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 text-sm font-semibold text-white"
@@ -515,7 +531,7 @@ export function CertifiedSalesPartnerTrainingClient({
                                 {hubLabels.downloadCertificate}
                               </a>
                             ) : null}
-                            {isAcademyProductTab(course.productKey) ? (
+                            {isAcademyCertificateProductKey(course.productKey) ? (
                               <button
                                 type="button"
                                 onClick={() => void copyVerifyLink(course.productKey)}
@@ -570,6 +586,7 @@ export function CertifiedSalesPartnerTrainingClient({
             labels={examLabels}
             locale={locale}
             productKey={product}
+            productName={activeCourse?.title ?? presentation.productName}
             autoStart={examMode === "practice" || !alreadyPassed}
             alreadyPassed={alreadyPassed && examMode !== "practice"}
             passedScore={productCert?.score ?? null}
@@ -608,22 +625,49 @@ export function CertifiedSalesPartnerTrainingClient({
 
       <header className="rounded-2xl border border-[#E2E8F0] bg-[#F0E9FC] px-5 py-4 sm:px-6">
         <h1 className="text-xl font-semibold tracking-tight text-[#1F2937] sm:text-2xl">
-          {activeCourse?.title ?? fillAcademyTemplate(lessonsLabels.title, heroValues)}
+          {activeCourse?.title ?? fillAcademyTemplate(lessonsLabels.title, {
+            ...heroValues,
+            product: activeCourse?.title ?? heroValues.product,
+          })}
         </h1>
         <p className="mt-1 text-sm text-[#64748B]">
           {`${presentation.lessons.length || activeCourse?.chapterCount || 0} ${hubLabels.chaptersLabel}`}
         </p>
       </header>
 
-      <CertifiedSalesPartnerLessonsPanel
-        labels={lessonsLabels}
-        locale={locale}
-        productId={product}
-        examLocked={examActive}
-        hideHero
-        onStartPractice={() => openQuiz("practice")}
-        onStartExam={alreadyPassed ? undefined : () => openQuiz("certification")}
-      />
+      {isAcademyProductTab(product) ? (
+        <CertifiedSalesPartnerLessonsPanel
+          labels={lessonsLabels}
+          locale={locale}
+          productId={product}
+          examLocked={examActive}
+          hideHero
+          onStartPractice={() => openQuiz("practice")}
+          onStartExam={alreadyPassed ? undefined : () => openQuiz("certification")}
+        />
+      ) : (
+        <div className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#667085]">{activeCourse?.summary || lessonsLabels.examReadyBody}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => openQuiz("practice")}
+              className="inline-flex min-h-11 items-center rounded-xl border border-[#E3E5EF] px-4 text-sm font-semibold text-[#20283A]"
+            >
+              {lessonsLabels.startPracticeCta}
+            </button>
+            {alreadyPassed ? null : (
+              <button
+                type="button"
+                onClick={() => openQuiz("certification")}
+                className="inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
+              >
+                {lessonsLabels.startExamCta}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,6 +3,9 @@ import { resolveAcademyProduct } from "@/lib/certified-sales-partner";
 import { checkPracticeAnswer } from "@/lib/certified-sales-partner/academy/practice-feedback";
 import { getExamKompisLockForUser } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
+import { resolveAuthorizedCompanyCourse } from "@/lib/certified-sales-partner/academy/company-exam";
+import { checkCorePracticeAnswer } from "@/lib/certified-sales-partner/academy/core-question-bank";
+import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
 import type { CspAcademyProductId, CspExamOptionId } from "@/lib/certified-sales-partner/academy/types";
@@ -45,7 +48,42 @@ export async function POST(request: Request) {
       typeof body.product_key === "string" && body.product_key ? body.product_key : "";
     const product = resolveAcademyProduct(productKey);
     if (!product) {
-      return NextResponse.json({ error: "product_exam_not_available" }, { status: 400 });
+      if (!isCompanyAcademyProductKey(productKey)) {
+        return NextResponse.json({ error: "product_exam_not_available" }, { status: 400 });
+      }
+      if (typeof body.question_id !== "string" || !body.question_id) {
+        return NextResponse.json({ error: "invalid_question_id" }, { status: 400 });
+      }
+      if (!isOptionId(body.selected_option_id)) {
+        return NextResponse.json({ error: "invalid_option_id" }, { status: 400 });
+      }
+      const locale: Locale = isLocale(body.locale)
+        ? body.locale
+        : ((await getLocale().catch(() => DEFAULT_LOCALE)) as Locale);
+      const resolved = await resolveAuthorizedCompanyCourse({
+        supabase: gate.access.supabase,
+        locale,
+        productKey: productKey.trim().toLowerCase(),
+      });
+      if (!resolved) {
+        return NextResponse.json({ error: "course_not_authorized" }, { status: 403 });
+      }
+      const result = await checkCorePracticeAnswer({
+        courseId: resolved.core.id,
+        questionId: body.question_id,
+        selectedOptionId: body.selected_option_id,
+      });
+      if ("error" in result) {
+        return NextResponse.json({ error: result.error }, { status: 400 });
+      }
+      return NextResponse.json({
+        mode: "practice",
+        correct: result.correct,
+        correct_option_id: result.correctOptionId,
+        explanation: "",
+        source_ref: null,
+        issues_certificate: false,
+      });
     }
 
     if (typeof body.question_id !== "string" || !body.question_id) {

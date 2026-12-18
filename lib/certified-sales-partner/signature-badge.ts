@@ -9,6 +9,7 @@
  */
 
 import { academyProductDisplayName, isAcademyProductId } from "./academy/product-labels";
+import { isCompanyAcademyProductKey } from "./academy/product-key";
 import type { CspAcademyProductId } from "./academy/types";
 
 /** @deprecated Prefer buildCertifiedSellerBadge with product/issuer context. */
@@ -42,6 +43,8 @@ export type CspMultiCertificationBadgeInput = {
   issuerByProductKey?: Readonly<
     Record<string, { kind: "platform" | "company"; name: string }>
   >;
+  /** Optional product titles for company badges. */
+  productLabelByKey?: Readonly<Record<string, string>>;
 };
 
 function qualificationText(input: {
@@ -91,18 +94,15 @@ export function buildCertifiedSellerBadges(
   if (input.partnerActive !== true) return [];
   const locale = input.locale ?? "en";
   const preferredOrder: CspAcademyProductId[] = ["kompis_web", "kompis_bedrift", "sales_partner"];
-  const active = [
-    ...new Set(
-      input.certifiedProductKeys
-        .map((k) => k.trim().toLowerCase())
-        .filter((k): k is CspAcademyProductId => isAcademyProductId(k)),
-    ),
+  const normalized = [
+    ...new Set(input.certifiedProductKeys.map((k) => k.trim().toLowerCase()).filter(Boolean)),
   ];
-  // Known Academy tracks only — ignore noise / revoked keys outside the registry.
-  const ordered = preferredOrder.filter((id) => active.includes(id));
+  const platformActive = normalized.filter((k): k is CspAcademyProductId => isAcademyProductId(k));
+  const companyActive = normalized.filter((k) => isCompanyAcademyProductKey(k)).sort();
+  const orderedPlatform = preferredOrder.filter((id) => platformActive.includes(id));
 
   const out: CspSignatureBadge[] = [];
-  for (const productKey of ordered) {
+  for (const productKey of orderedPlatform) {
     const issuer = input.issuerByProductKey?.[productKey];
     const productLabel = academyProductDisplayName(productKey, locale);
     out.push(
@@ -112,6 +112,19 @@ export function buildCertifiedSellerBadges(
         productLabel,
         issuerKind: issuer?.kind ?? "platform",
         issuerName: issuer?.name ?? null,
+      }),
+    );
+  }
+  for (const productKey of companyActive) {
+    const issuer = input.issuerByProductKey?.[productKey];
+    if (issuer?.kind !== "company" || !issuer.name.trim()) continue;
+    out.push(
+      buildCertifiedSellerBadge({
+        certificationActive: true,
+        partnerActive: true,
+        productLabel: input.productLabelByKey?.[productKey]?.trim() || productKey,
+        issuerKind: "company",
+        issuerName: issuer.name,
       }),
     );
   }
