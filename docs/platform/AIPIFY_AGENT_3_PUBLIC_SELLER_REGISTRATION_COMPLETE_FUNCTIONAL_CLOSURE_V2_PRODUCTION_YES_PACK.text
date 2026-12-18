@@ -88,6 +88,17 @@ Classification recovery:
 RESULT (working):
   docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_REGISTRATION_COMPLETE_FUNCTIONAL_CLOSURE_V2_RESULT.text
 
+GitHub commit SHA: fe0c2abe06a598e80b7861150c65a23009b98915
+Direct file links (update after push if SHA moves):
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/supabase/migrations/candidates/20261218020000_public_seller_registration_test_org_cleanup_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/supabase/migrations/candidates/20261218020000_public_seller_registration_test_org_cleanup_v2.verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/supabase/migrations/candidates/20261218020000_public_seller_registration_test_org_cleanup_v2.recovery.sql
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/supabase/migrations/candidates/20261218020100_public_seller_registration_customer_classification_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/supabase/migrations/candidates/20261218020100_public_seller_registration_customer_classification_v2.verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/supabase/migrations/candidates/20261218020100_public_seller_registration_customer_classification_v2.recovery.sql
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_REGISTRATION_COMPLETE_FUNCTIONAL_CLOSURE_V2_PRODUCTION_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/fe0c2abe06a598e80b7861150c65a23009b98915/docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_REGISTRATION_COMPLETE_FUNCTIONAL_CLOSURE_V2_RESULT.text
+
 ======================================================================
 5. REQUIRED OWNER TOKEN (exact)
 ======================================================================
