@@ -7,7 +7,13 @@ import "server-only";
 
 import { parseConfiguredNotifyEmails } from "@/lib/growth-partner-signup/admin-notify-settings";
 import { sendSupportTransactionalEmail } from "./email-transport";
+import { persistSupportGuestReplyToken } from "./guest-reply-portal";
 import { normalizeSupportRecipientEmail } from "./guest-reply-token";
+
+type RpcClient = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  rpc: (fn: string, args?: Record<string, unknown>) => any;
+};
 
 export type SupportIntakeEmailDispatchResult = {
   customerConfirmation: {
@@ -16,6 +22,8 @@ export type SupportIntakeEmailDispatchResult = {
     deliveryStatus: string;
     providerMessageId: string | null;
     reason: string;
+    guestReplyPath: string | null;
+    guestTokenPersist: "persisted" | "core_not_applied" | "persist_failed" | "not_requested";
   };
   adminNotification: {
     attempted: boolean;
@@ -46,6 +54,8 @@ export async function dispatchSupportIntakeEmails(input: {
   contactName?: string | null;
   subject?: string | null;
   locale?: "en" | "no" | "sv" | "da" | "pl" | "uk" | "es";
+  /** Service-role client required to persist guest-reply token hashes. */
+  rpc?: RpcClient;
 }): Promise<SupportIntakeEmailDispatchResult> {
   const customerEmail = normalizeSupportRecipientEmail(input.contactEmail ?? "");
   const locale = input.locale ?? "en";
@@ -57,6 +67,8 @@ export async function dispatchSupportIntakeEmails(input: {
     deliveryStatus: "inbox_only",
     providerMessageId: null,
     reason: "no_customer_email",
+    guestReplyPath: null,
+    guestTokenPersist: "not_requested",
   };
 
   if (customerEmail) {
@@ -85,12 +97,32 @@ export async function dispatchSupportIntakeEmails(input: {
       includeGuestReplyToken: true,
       locale,
     });
+
+    let guestTokenPersist: SupportIntakeEmailDispatchResult["customerConfirmation"]["guestTokenPersist"] =
+      "not_requested";
+    if (result.guestTokenRecord) {
+      const persisted = await persistSupportGuestReplyToken({
+        tokenHash: result.guestTokenRecord.tokenHash,
+        ticketId: result.guestTokenRecord.ticketId,
+        recipientEmailNormalized: result.guestTokenRecord.recipientEmailNormalized,
+        expiresAtIso: result.guestTokenRecord.expiresAtIso,
+        rpc: input.rpc,
+      });
+      guestTokenPersist = persisted.ok
+        ? "persisted"
+        : persisted.reason === "core_not_applied"
+          ? "core_not_applied"
+          : "persist_failed";
+    }
+
     customerConfirmation = {
       attempted: true,
       emailStatus: result.emailStatus,
       deliveryStatus: result.deliveryStatus,
       providerMessageId: result.providerMessageId,
       reason: result.reason,
+      guestReplyPath: result.guestReplyPath,
+      guestTokenPersist,
     };
   }
 
