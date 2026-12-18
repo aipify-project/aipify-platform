@@ -1,0 +1,214 @@
+AGENT 4 — SALES PARTNER PRODUCTION ACTIVATION V12 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform (verified)
+Worktree: /Users/veltrix/Development/wt-agent4-sp-production-activation-v12-20261129
+Branch: feat/sales-partner-production-activation-v12
+HEAD / origin/main at start: 7da25105255aea31b3ebb1cfdfe83b9ad21caf8e
+#584: OPEN, mergedAt=null — NOT merged
+#628: OPEN, head cd318335617805a98fd4a98bf335b96ac4474bdc — docs only, not duplicated
+#619: already LIVE (prior). Kompis public chain: untouched
+Subagents: none
+Production SQL applied this job: isolation ledger 20261129144928 and attribution ledger 20261129144743. Branding not applied.
+Writer flags flipped: NONE
+
+STATUS AFTER OWNER YES YES_AGENT4_V12_PRODUCTION_SCHEMA_ONLY
+CODE_READY: public Growth Partners routing already on main (#619). No app flag change in this execution.
+INTEGRATION_READY: PARTIAL on Production qbcqoixhrvhnuwphefvw. Isolation and attribution schema applied. Branding schema not applied.
+LIVE: public pages unchanged. This SQL does not deploy the web apps.
+OPERATIONAL: NO. Writer flags stay false. No authenticated save, signup, or click was executed.
+E2E_VERIFIED: NO
+COMPLETE: NO
+
+EXECUTION 2026-11-29
+YES_REF: YES_AGENT4_V12_PRODUCTION_SCHEMA_ONLY
+Env written: Production qbcqoixhrvhnuwphefvw only
+Staging: not replayed
+
+1. Branding STOPPED
+File SHA256 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc matches.
+upsert_sales_partner_program_branding is security definer and GRANT EXECUTE to authenticated.
+The function body checks auth.uid(), admin membership, and tenant logo path.
+It does not check SALES_PARTNER_BRANDING_WRITES_ACTIVATED.
+Applying it would let an authenticated admin write branding while the app writer gate stays false.
+Production branding table and upsert remain absent.
+Ledger 20261129133754 remains absent.
+
+2. Isolation APPLIED
+File SHA256 b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37 matches.
+Canonical candidate version 20261129191000.
+Actual ledger version 20261129144928 name growth_partner_existing_app_tenant_isolation_v1.
+No second row was inserted for 20261129191000, so the DDL was not recorded twice.
+Dependencies present before apply: format_customer_number, customer_number_seq, CSP profile, customers, organization_users unique (organization_id, user_id), registration profiles unique (customer_id), helper signatures match.
+Prior function MD5 4d8e4ea0eaaf8cd80ba294c6e1f691f4 saved at docs/platform/rollback/20261129_production_complete_growth_partner_public_signup_before_isolation_v12.sql
+Postflight: existing_app_tenant present; update companies set name absent; tenant_commercial absent; anon execute false; authenticated execute true; security definer true.
+Role overwrite remains only on the new-organization branch. Existing membership conflict updates status, not role.
+No signup was executed. This is not E2E.
+
+3. Attribution APPLIED
+File SHA256 006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc matches.
+Canonical candidate version 20261129180000.
+Actual ledger version 20261129144743 name sales_partner_product_of_aipify_attribution_persistence_v1.
+20261129000000 was not used. That version remains implementation_blueprint_phase108_customer_journey_intelligence.
+No second row was inserted for 20261129180000.
+Postflight: RLS true, policies 0, rows 0, anon select false, authenticated insert false, anon and authenticated execute false, security definer true.
+The applied batch filled the YES_REF comment. Table, conflict key, revoke list, and function body match the candidate.
+No click was written. Rows 0 is not E2E.
+App flags remain false, so the RPC stays unused by the app and is revoked from anon and authenticated.
+
+Writer activation: not done.
+Email: not sent.
+New users: none.
+Kompis: untouched.
+DROP: none.
+
+ROLLBACK
+Isolation: restore the saved function with a separate owner YES. Do not DROP.
+Attribution: keep the table. EXECUTE stays revoked. Flag stays false.
+Branding: nothing to roll back.
+
+================================================================
+A-C STOP — PRODUCTION SCHEMA NOT APPLIED
+================================================================
+Proposed token in the task file: YES_AGENT4_V12_PRODUCTION_SCHEMA_ONLY
+Explicit owner message: "File delivery alone is NOT authorization. Token must be explicitly provided by owner."
+The forwarded task proposes the token. It does not supply it as an owner grant.
+Initial apply decision before the owner token: STOP. After the explicit token, branding stayed stopped and the other two candidates were applied. No substitute SQL. No DROP. No seed. No fixture writes.
+
+Env targeted and not written: Production qbcqoixhrvhnuwphefvw (Aipify Core, ACTIVE_HEALTHY)
+Staging auedugihkduoaikfusqe: SKIP already applied objects (no replay)
+
+Preflight hashes (repo bytes, MATCH the named candidates):
+1. docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+   SHA256 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+2. supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql
+   SHA256 b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37
+   Path resolved from V11 RESULT. Not guessed.
+3. supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+   SHA256 006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc
+Colliding version 20261129000000 NOT used.
+Repo also contains supabase/migrations/20261129000000_implementation_blueprint_phase108_customer_journey_intelligence.sql
+and a different candidate file supabase/migrations/candidates/20261129000000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+Production ledger already contains version 20261129000000. Do not map attribution onto that version.
+
+Production ledger read (schema_migrations versions present among the checked set):
+- 20261129000000 PRESENT (occupied; not the attribution candidate)
+- 20261129002137 PRESENT (MM schema — SKIP replay)
+- 20261129002438 PRESENT (MM schema — SKIP replay)
+- 20261129133754 ABSENT
+- 20261129143659 ABSENT
+- 20261129143748 ABSENT
+- 20261129180000 ABSENT
+- 20261129191000 ABSENT
+
+Production objects (read-only):
+- branding table/get/upsert: absent
+- PoA table/RPC: absent
+- complete_growth_partner_public_signup(jsonb): present
+- isolation body marker existing_app_tenant: false (live function is the pre-isolation body)
+- format_customer_number(bigint): present
+- customer_number_seq: present
+
+Staging ledger present (SKIP):
+- branding 20261129133754
+- isolation MCP 20261129143659 + canonical 20261129191000
+- attribution MCP 20261129143748 + canonical 20261129180000
+Staging isolation body existing_app_tenant: true
+Staging PoA RLS: true, policies: 0
+Staging format_customer_number: ABSENT
+Staging customer_number_seq: ABSENT
+That Staging gap blocks a bounded functional proof of any signup branch that inserts public.customers.
+
+Security review of the exact candidate bytes (not a runtime proof):
+Branding: security definer, search_path=public, auth.uid() null raises 42501, org resolved server-side, table revoked from public/anon/authenticated, helpers revoked, get+upsert GRANT execute to authenticated, allow_remove_vendor_attribution hardcoded false.
+Residual: upsert GRANT is a live authenticated writer at the RPC layer even while SALES_PARTNER_BRANDING_WRITES_ACTIVATED stays false. Schema apply is not flag-neutral for direct RPC callers.
+Isolation: security definer, search_path public,auth, replaces complete_growth_partner_public_signup only, existing company is not renamed, existing organization_users.role is not updated on conflict (status only), existing org subscription_plan is not forced to internal, no tenant_commercial license insert, new org path still sets subscription_plan internal, partner_status certification_required, redirect /app/growth-partner, revoke public/anon, grant authenticated.
+Attribution: hashed seller/session columns, UNIQUE (organization_id, click_id), ON CONFLICT DO NOTHING, RLS on, no policies, table and RPC revoked from public/anon/authenticated. RPC still accepts client p_organization_id; tenant binding is revoke + app flag, not auth.uid().
+
+Missing functional evidence (each item stopped):
+1. Branding: no authorized existing session for save/reload/Platform readback. No new users. No Staging login project. No auth bypass.
+2. Isolation: no authorized existing APP signup. Structural body review is not E2E. Staging cannot execute the customer-insert branch (format_customer_number missing).
+3. Attribution: no authorized click persistence proof. Row count 0 on Staging is absence of writes, not E2E.
+
+YES_REF recorded: none. No Production ledger row written by this job.
+
+Rollback containment: nothing applied, so nothing to roll back. Prior Staging rows kept. No DROP.
+
+================================================================
+D — WRITERS (PREPARED, NOT ENABLED)
+================================================================
+Current constants on origin/main 7da25105:
+SALES_PARTNER_BRANDING_WRITES_ACTIVATED = false
+SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED = false
+AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED = false
+Do not enable without a separate explicit owner YES after the proof named below.
+Shared click flag is Agent 3 co-owned. Agent 4 does not flip it alone.
+
+Exact tokens still required:
+YES_AGENT4_V12_STAGING_BRANDING_WRITES
+  Env: Staging only
+  Flag: SALES_PARTNER_BRANDING_WRITES_ACTIVATED
+  Dependency: authorized existing member save, reload, Platform readback of logo/colors/name/support/terms; tenant isolation; Product of Aipify remains fixed
+YES_AGENT4_V12_PRODUCTION_BRANDING_WRITES
+  Env: Production only
+  Dependency: Production branding SQL applied + the same authenticated proof
+YES_AGENT4_V12_STAGING_POA_PERSISTENCE
+  Flag: SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED
+  Dependency: hashed idempotent click, no raw PII, consent/bot handling, fixed Product of Aipify link
+YES_AGENT4_V12_PRODUCTION_POA_PERSISTENCE
+  Same flag, Production, after Production SQL + Staging proof
+YES_AGENT3_AND_AGENT4_ATTRIBUTION_CLICK_PERSISTENCE
+  Flag: AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED
+  Requires Agent 3 coordination. Not enabled here.
+
+================================================================
+E — MARKETING MATERIALS
+================================================================
+Schema replay: SKIP. Production ledgers 20261129002137 and 20261129002438 already present.
+MARKETING_MATERIALS_WRITES_ACTIVATED = false
+MARKETING_MATERIALS_STORAGE_ACTIVATED = false
+MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED = false
+No upload, no publish, no public bucket change, no signed URL embed.
+Exact remaining approvals:
+MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES
+MARKETING_MATERIALS_PRODUCTION_STORAGE_OWNER_YES
+MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED
+Private upload/publish/seller view/stable embed stay blocked until those YES tokens and a real persistence proof. Enterprise stays licensed-only. No Agent 2 layout edits.
+
+================================================================
+F — EMAIL
+================================================================
+Outbox owner remains existing Core outbox (Agent 3 transport co-owner).
+SELLER_COMM_EMAIL_TRANSPORT_ALLOWED = false
+No recipient was provided. No Staging send. No Production send. No mass send. No delivery claim.
+Blocked token:
+YES_AGENT4_V12_STAGING_EMAIL_SEND
+  Must name one exact recipient. Then provider acceptance proof. Production send is a later separate YES.
+Invoice/receipt/commission_paid still wait for Agent 1 billing/settlement evidence.
+
+================================================================
+G — LEGAL / GROWTH PARTNERS
+================================================================
+No V9 copy rewrite. No legal draft removal. No invented retention, SLA, refund, or Stripe approval.
+No new test users. No signup E2E.
+LIVE page design and commission rules remain the #619 surface. This job did not re-audit all 7 locales or mobile.
+
+================================================================
+DEPLOYMENTS (READ ONLY)
+================================================================
+Marketing project prj_rekqU1SLEr3v2ifYuUkQ5d4fKR7j READY
+  dpl_4juJm6tX2q4maF5HYXDyLkPQ9K73 sha 7da25105255aea31b3ebb1cfdfe83b9ad21caf8e
+App project prj_tPgcqwgUAAkGvBy802arVXVYf1fv READY
+  dpl_9kmJRGUuVHGZ1TS68pY7txyPBJQ6 sha 7d2fccab71c64d545ad3bf3fcf57614945363c31
+Both READY. They are not on the same SHA. This job did not deploy.
+
+================================================================
+CONCRETE OWNER ACTIONS
+================================================================
+1. Send the exact sentence YES_AGENT4_V12_PRODUCTION_SCHEMA_ONLY only if Production schema apply is granted. The task file does not count.
+2. Before that apply can proceed, supply one authorized existing context for branding save/reload and one authorized existing APP identity for isolation signup. Do not create users for the test.
+3. Staging new-customer signup cannot be proven until format_customer_number and customer_number_seq exist on auedugihkduoaikfusqe, or the proof is limited to an existing customer row.
+4. Writer, MM, email, and legal YES tokens above stay separate from schema YES.
+5. #584 stays unmerged. #628 stays the V11 docs PR.
+
+END OF RESULT
+Not E2E_VERIFIED. Not COMPLETE.
