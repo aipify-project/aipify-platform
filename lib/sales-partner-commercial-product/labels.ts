@@ -412,6 +412,13 @@ export type SalesPartnerCommercialLabels = {
   sellerCommissionTermsLanguage: string;
   sellerCommissionTermsUseStarter: string;
   sellerCommissionTermsKompisHelp: string;
+  sellerCommissionTermsGenerateComplete: string;
+  sellerCommissionTermsGenerateCompleteBusy: string;
+  sellerCommissionTermsGenerateApplied: string;
+  sellerCommissionTermsGenerateNeedsFacts: string;
+  sellerCommissionTermsGenerateReplaceConfirm: string;
+  sellerCommissionTermsGenerateFailed: string;
+  sellerCommissionTermsLegalReviewNote: string;
   sellerCommissionTermsKompisPrompt: string;
   sellerCommissionTermsKompisOpened: string;
   sellerCommissionTermsKompisUnavailable: string;
@@ -1532,6 +1539,27 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerCommissionTermsLanguage: t(`${NS}.sellerCommissionTerms.language`),
     sellerCommissionTermsUseStarter: t(`${NS}.sellerCommissionTerms.useStarter`),
     sellerCommissionTermsKompisHelp: t(`${NS}.sellerCommissionTerms.kompisHelp`),
+    sellerCommissionTermsGenerateComplete: t(
+      `${NS}.sellerCommissionTerms.generateComplete`,
+    ),
+    sellerCommissionTermsGenerateCompleteBusy: t(
+      `${NS}.sellerCommissionTerms.generateCompleteBusy`,
+    ),
+    sellerCommissionTermsGenerateApplied: t(
+      `${NS}.sellerCommissionTerms.generateApplied`,
+    ),
+    sellerCommissionTermsGenerateNeedsFacts: t(
+      `${NS}.sellerCommissionTerms.generateNeedsFacts`,
+    ),
+    sellerCommissionTermsGenerateReplaceConfirm: t(
+      `${NS}.sellerCommissionTerms.generateReplaceConfirm`,
+    ),
+    sellerCommissionTermsGenerateFailed: t(
+      `${NS}.sellerCommissionTerms.generateFailed`,
+    ),
+    sellerCommissionTermsLegalReviewNote: t(
+      `${NS}.sellerCommissionTerms.legalReviewNote`,
+    ),
     sellerCommissionTermsKompisPrompt: t(`${NS}.sellerCommissionTerms.kompisPrompt`),
     sellerCommissionTermsKompisOpened: t(`${NS}.sellerCommissionTerms.kompisOpened`),
     sellerCommissionTermsKompisUnavailable: t(`${NS}.sellerCommissionTerms.kompisUnavailable`),

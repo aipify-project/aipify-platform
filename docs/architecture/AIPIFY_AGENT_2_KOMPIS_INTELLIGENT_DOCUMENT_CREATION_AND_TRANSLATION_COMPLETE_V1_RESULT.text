@@ -1,0 +1,51 @@
+AIPIFY_AGENT_2_KOMPIS_INTELLIGENT_DOCUMENT_CREATION_AND_TRANSLATION_COMPLETE_V1_RESULT
+Agent 2 | 2026-12-18 | IN PROGRESS (started immediately after KC Production A/B)
+
+KC V2 Production prerequisite:
+  A Pack E + B durable TX APPLIED (qbcqoixhrvhnuwphefvw)
+  C bulk PASS NOT activated (authenticated browser E2E blocked at login)
+  OVERALL_COMPLETE(KC)=false — see AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_PRODUCTION_RESULT.text
+  Seller #1098 owner QA: not claimed
+
+════════════════════════════════════════════════════════════════════════
+DELIVERED THIS CONTINUATION (ordinary code)
+════════════════════════════════════════════════════════════════════════
+lib/kompis-document/
+  business-languages.ts — GLC suggestions + extended catalog (pt-BR, ja, th, ar RTL, hi, zh-Hans/Hant);
+    independent of UI locale; not a closed seven-language whitelist
+  commission-terms-generate.ts — one-click generation from facts only; fail-closed clarifications;
+    seven sections; legal review flag; financial separation guard
+  tests: missing facts · complete generation · language merge
+
+APP:
+  POST /api/app/sales-partner/seller-commission-terms/generate
+  Primary CTA generate complete terms on SalesPartnerSellerCommissionTermsAdminPanel
+  Content locale list merges business catalog (GLC + extended)
+  i18n en/no/sv/da/pl/uk/es generateComplete*
+
+════════════════════════════════════════════════════════════════════════
+FLAGS (honest)
+════════════════════════════════════════════════════════════════════════
+CORE_REUSE_VERIFIED=true (reuses seller-commission-terms + KC translation gates)
+DOCUMENT_GENERATION_RUNTIME_VERIFIED=partial (unit + API; authenticated browser pending)
+ONE_CLICK_EDITOR_VERIFIED=partial (UI wired; live tenant E2E pending)
+TENANT_BUSINESS_LANGUAGES_VERIFIED=partial (catalog merge unit)
+NON_GLC_SOURCE_VERIFIED=false
+NON_GLC_TRANSLATION_VERIFIED=false
+DURABLE_TRANSLATION_VERIFIED=reuse_kc_store (KC durable jobs on Production; document jobs not yet wired)
+FINANCIAL_INVARIANTS_VERIFIED=true (unit — no invented rates; clarifications when missing)
+VERSIONED_PUBLISH_VERIFIED=false
+TENANT_ISOLATION_VERIFIED=false (API authz uses existing APP portal gates; cross-tenant E2E pending)
+COST_ENTITLEMENT_VERIFIED=false
+STAGING_E2E_VERIFIED=false
+PRODUCTION_E2E_VERIFIED=false
+CODE_LIVE=false
+OVERALL_COMPLETE=false
+
+Next:
+  Project Core variant commission facts into generate API (Agent 1 surfaces)
+  Wire document translation jobs to KC durable store
+  Authenticated Staging/Production browser E2E + screenshots
+  Unonight fixture path without live customer publish
+
+END
