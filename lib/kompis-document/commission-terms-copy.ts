@@ -1,0 +1,408 @@
+/**
+ * Locale copy for Kompis seller/commission terms generation.
+ * Generated prose follows the document language. Never invents rates.
+ */
+
+export type CommissionTermsCopyLocale = "en" | "no" | "sv" | "da" | "pl" | "uk";
+
+export type CommissionTermsCopy = {
+  title: string;
+  sellerRelationship: string;
+  sellerRelationshipBody: string;
+  sellerRelationshipIndependence: string;
+  commission: string;
+  monthlyLead: string;
+  annualLead: string;
+  ratesLead: string;
+  freeTrialUnknown: string;
+  freeTrialMayQualify: string;
+  freeTrialDoesNotQualify: string;
+  renewalOneTime: string;
+  renewalFollowsRules: string;
+  renewalUnknown: string;
+  settlement: string;
+  payoutMissing: string;
+  paidBy: string;
+  refunds: string;
+  refundMissing: string;
+  marketing: string;
+  marketingApproval: string;
+  marketingMaterials: string;
+  termination: string;
+  terminationBody: string;
+  other: string;
+  otherBody: string;
+  otherReview: string;
+  monthlyRule: string;
+  annualRule: string;
+  defaultPayout: string;
+  defaultRefund: string;
+  triggerFirst: string;
+  triggerSecond: string;
+  triggerEvery: string;
+  percentOfNet: string;
+  fixedAmount: string;
+};
+
+const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
+  en: {
+    title: "{company} — seller and commission terms",
+    sellerRelationship: "Seller relationship",
+    sellerRelationshipBody:
+      "{company} engages independent sellers through the Aipify Sales Partner program to introduce eligible customers to configured products.",
+    sellerRelationshipIndependence:
+      "Sellers act under these terms and the permissions granted in the seller workspace. These terms do not transfer employment status.",
+    commission: "Commission and qualification",
+    monthlyLead: "Monthly plans: {rule}",
+    annualLead: "Annual plans: {rule}",
+    ratesLead: "Configured rates (from product commission settings only): {rates}",
+    freeTrialUnknown:
+      "Free registration or trial periods follow the configured product rules and do not create commission unless those rules explicitly qualify them.",
+    freeTrialMayQualify:
+      "Free registration or trial periods may qualify only where the configured product rules say so.",
+    freeTrialDoesNotQualify: "Free registration and trial periods do not qualify for commission.",
+    renewalOneTime:
+      "Ordinary renewal commission is not paid where the configured product rules specify a one-time commission only.",
+    renewalFollowsRules:
+      "Renewal commission follows the configured product rules for each billing interval.",
+    renewalUnknown:
+      "Renewal commission follows the configured product rules; this document does not invent renewal amounts.",
+    settlement: "Settlement and payouts",
+    payoutMissing:
+      "Payout timing and methods follow the company's settlement configuration in Aipify Core. Missing payout settings must be completed before sellers are paid.",
+    paidBy: "Commission is paid by {paying} according to verified settlement configuration.",
+    refunds: "Refunds and cancellations",
+    refundMissing:
+      "If a qualifying order is refunded or cancelled according to product and settlement rules, related commission may be adjusted or withheld as configured. Exact refund windows come from commercial settings — not from this prose alone.",
+    marketing: "Marketing rules",
+    marketingApproval:
+      "Sellers must use truthful claims, respect brand and advertising rules, and must not present Aipify-generated drafts as certified legal advice.",
+    marketingMaterials:
+      "Marketing materials remain subject to company approval where the program requires it.",
+    termination: "Termination",
+    terminationBody:
+      "Either party may end the seller relationship according to program rules. Outstanding qualified commission follows settlement configuration at the time of termination.",
+    other: "Company-specific terms",
+    otherBody:
+      "These terms are company-owned. Rates, qualification triggers, and payouts remain controlled by product and settlement configuration in Aipify — this document is not a calculation engine.",
+    otherReview:
+      "Have a qualified person review before publish. Generated drafts are never auto-published.",
+    monthlyRule:
+      "Commission becomes eligible after the second successful ordinary monthly subscription payment. The first confirmed monthly payment registers pending qualification only.",
+    annualRule: "Commission becomes eligible after the first successful annual subscription payment.",
+    defaultPayout:
+      "Payouts follow the company's configured settlement settings in Aipify Core (manual payout unless otherwise configured).",
+    defaultRefund:
+      "Refunds, chargebacks, and cancellations reclassify related commission per Core settlement rules; history is retained.",
+    triggerFirst: "first confirmed payment",
+    triggerSecond: "second distinct paid period",
+    triggerEvery: "every qualifying payment",
+    percentOfNet: "{name}: {rate}% of configured net basis ({trigger})",
+    fixedAmount: "{name}: {amount} {currency} fixed ({trigger})",
+  },
+  no: {
+    title: "{company} — selger- og provisjonsvilkår",
+    sellerRelationship: "Selgerforhold",
+    sellerRelationshipBody:
+      "{company} engasjerer uavhengige selgere gjennom Aipify Salgspartner-programmet for å introdusere kvalifiserte kunder til konfigurerte produkter.",
+    sellerRelationshipIndependence:
+      "Selgerne handler etter disse vilkårene og tillatelsene i selgerarbeidsflaten. Vilkårene overfører ikke ansettelsesstatus.",
+    commission: "Provisjon og kvalifisering",
+    monthlyLead: "Månedlige planer: {rule}",
+    annualLead: "Årlige planer: {rule}",
+    ratesLead: "Konfigurerte satser (kun fra produktprovisjonsinnstillingene): {rates}",
+    freeTrialUnknown:
+      "Gratis registrering eller prøveperioder følger de konfigurerte produktreglene og gir ikke provisjon med mindre reglene uttrykkelig kvalifiserer dem.",
+    freeTrialMayQualify:
+      "Gratis registrering eller prøveperioder kan kvalifisere bare der de konfigurerte produktreglene sier det.",
+    freeTrialDoesNotQualify: "Gratis registrering og prøveperioder kvalifiserer ikke for provisjon.",
+    renewalOneTime:
+      "Ordinær fornyelsesprovisjon utbetales ikke der de konfigurerte produktreglene angir kun engangsprovisjon.",
+    renewalFollowsRules:
+      "Fornyelsesprovisjon følger de konfigurerte produktreglene for hver faktureringsperiode.",
+    renewalUnknown:
+      "Fornyelsesprovisjon følger de konfigurerte produktreglene. Dette dokumentet finner ikke opp fornyelsesbeløp.",
+    settlement: "Oppgjør og utbetalinger",
+    payoutMissing:
+      "Utbetalingstidspunkt og metoder følger selskapets oppgjørsoppsett i Aipify Core. Manglende utbetalingsinnstillinger må fullføres før selgere får betalt.",
+    paidBy: "Provisjon utbetales av {paying} etter verifisert oppgjørsoppsett.",
+    refunds: "Refusjoner og kanselleringer",
+    refundMissing:
+      "Hvis en kvalifiserende ordre refunderes eller kanselleres etter produkt- og oppgjørsregler, kan tilhørende provisjon justeres eller holdes tilbake som konfigurert. Nøyaktige refusjonsvinduer kommer fra kommersielle innstillinger — ikke fra denne teksten alene.",
+    marketing: "Markedsføringsregler",
+    marketingApproval:
+      "Selgere skal bruke sanne påstander, respektere merkevare- og reklameregler, og skal ikke presentere Aipify-genererte utkast som sertifisert juridisk rådgivning.",
+    marketingMaterials:
+      "Markedsføringsmateriell forblir underlagt selskapets godkjenning der programmet krever det.",
+    termination: "Oppsigelse",
+    terminationBody:
+      "Hver part kan avslutte selgerforholdet etter programreglene. Utestående kvalifisert provisjon følger oppgjørsoppsettet på oppsigelsestidspunktet.",
+    other: "Øvrige selskapsspesifikke vilkår",
+    otherBody:
+      "Disse vilkårene eies av selskapet. Satser, kvalifiseringsutløsere og utbetalinger styres fortsatt av produkt- og oppgjørsoppsett i Aipify — dette dokumentet er ikke en beregningsmotor.",
+    otherReview:
+      "La en kvalifisert person gjennomgå før publisering. Genererte utkast publiseres aldri automatisk.",
+    monthlyRule:
+      "Provisjon blir kvalifisert etter den andre vellykkede ordinære månedlige abonnementsbetalingen. Den første bekreftede månedsbetalingen registrerer bare ventende kvalifisering.",
+    annualRule:
+      "Provisjon blir kvalifisert etter den første vellykkede årlige abonnementsbetalingen.",
+    defaultPayout:
+      "Utbetalinger følger selskapets konfigurerte oppgjørsinnstillinger i Aipify Core (manuell utbetaling med mindre annet er konfigurert).",
+    defaultRefund:
+      "Refusjoner, tilbakeføringer og kanselleringer omklassifiserer tilhørende provisjon etter Core-oppgjørsregler. Historikk beholdes.",
+    triggerFirst: "første bekreftede betaling",
+    triggerSecond: "andre distinkte betalte periode",
+    triggerEvery: "hver kvalifiserende betaling",
+    percentOfNet: "{name}: {rate} % av konfigurert netto grunnlag ({trigger})",
+    fixedAmount: "{name}: {amount} {currency} fast ({trigger})",
+  },
+  sv: {
+    title: "{company} — säljar- och provisionsvillkor",
+    sellerRelationship: "Säljarrelation",
+    sellerRelationshipBody:
+      "{company} anlitar oberoende säljare via Aipify Säljpartner-programmet för att introducera berättigade kunder till konfigurerade produkter.",
+    sellerRelationshipIndependence:
+      "Säljarna agerar enligt dessa villkor och behörigheterna i säljararbetsytan. Villkoren överför inte anställningsstatus.",
+    commission: "Provision och kvalificering",
+    monthlyLead: "Månadsplaner: {rule}",
+    annualLead: "Årsplaner: {rule}",
+    ratesLead: "Konfigurerade satser (endast från produktprovisionsinställningarna): {rates}",
+    freeTrialUnknown:
+      "Gratis registrering eller provperioder följer de konfigurerade produktreglerna och skapar inte provision om inte reglerna uttryckligen kvalificerar dem.",
+    freeTrialMayQualify:
+      "Gratis registrering eller provperioder kan kvalificera endast där de konfigurerade produktreglerna säger det.",
+    freeTrialDoesNotQualify: "Gratis registrering och provperioder kvalificerar inte för provision.",
+    renewalOneTime:
+      "Ordinarie förnyelseprovision betalas inte där de konfigurerade produktreglerna anger endast engångsprovision.",
+    renewalFollowsRules:
+      "Förnyelseprovision följer de konfigurerade produktreglerna för varje faktureringsperiod.",
+    renewalUnknown:
+      "Förnyelseprovision följer de konfigurerade produktreglerna. Detta dokument hittar inte på förnyelsebelopp.",
+    settlement: "Avräkning och utbetalningar",
+    payoutMissing:
+      "Utbetalningstid och metoder följer företagets avräkningskonfiguration i Aipify Core. Saknade utbetalningsinställningar måste slutföras innan säljare får betalt.",
+    paidBy: "Provision betalas av {paying} enligt verifierad avräkningskonfiguration.",
+    refunds: "Återbetalningar och uppsägningar",
+    refundMissing:
+      "Om en kvalificerande order återbetalas eller avbryts enligt produkt- och avräkningsregler kan tillhörande provision justeras eller hållas inne enligt konfiguration. Exakta återbetalningsfönster kommer från kommersiella inställningar — inte från denna text ensam.",
+    marketing: "Marknadsföringsregler",
+    marketingApproval:
+      "Säljare ska använda sanna påståenden, respektera varumärkes- och reklamregler och får inte presentera Aipify-genererade utkast som certifierad juridisk rådgivning.",
+    marketingMaterials:
+      "Marknadsföringsmaterial förblir föremål för företagets godkännande där programmet kräver det.",
+    termination: "Uppsägning",
+    terminationBody:
+      "Vardera parten kan avsluta säljarrelationen enligt programreglerna. Utestående kvalificerad provision följer avräkningskonfigurationen vid uppsägningen.",
+    other: "Övriga företagsspecifika villkor",
+    otherBody:
+      "Dessa villkor ägs av företaget. Satser, kvalificeringsutlösare och utbetalningar styrs fortfarande av produkt- och avräkningskonfiguration i Aipify — detta dokument är inte en beräkningsmotor.",
+    otherReview:
+      "Låt en kvalificerad person granska före publicering. Genererade utkast publiceras aldrig automatiskt.",
+    monthlyRule:
+      "Provision blir berättigad efter den andra lyckade ordinarie månatliga abonnemangsbetalningen. Den första bekräftade månadsbetalningen registrerar endast väntande kvalificering.",
+    annualRule:
+      "Provision blir berättigad efter den första lyckade årliga abonnemangsbetalningen.",
+    defaultPayout:
+      "Utbetalningar följer företagets konfigurerade avräkningsinställningar i Aipify Core (manuell utbetalning om inget annat är konfigurerat).",
+    defaultRefund:
+      "Återbetalningar, återkrav och uppsägningar omklassificerar tillhörande provision enligt Core-avräkningsregler. Historik behålls.",
+    triggerFirst: "första bekräftade betalning",
+    triggerSecond: "andra distinkta betalda period",
+    triggerEvery: "varje kvalificerande betalning",
+    percentOfNet: "{name}: {rate} % av konfigurerat netto underlag ({trigger})",
+    fixedAmount: "{name}: {amount} {currency} fast ({trigger})",
+  },
+  da: {
+    title: "{company} — sælger- og provisionsvilkår",
+    sellerRelationship: "Sælgerforhold",
+    sellerRelationshipBody:
+      "{company} engagerer uafhængige sælgere gennem Aipify Salgspartner-programmet for at introducere berettigede kunder til konfigurerede produkter.",
+    sellerRelationshipIndependence:
+      "Sælgerne handler efter disse vilkår og tilladelserne i sælgerarbejdsfladen. Vilkårene overfører ikke ansættelsesstatus.",
+    commission: "Provision og kvalificering",
+    monthlyLead: "Månedlige planer: {rule}",
+    annualLead: "Årlige planer: {rule}",
+    ratesLead: "Konfigurerede satser (kun fra produktprovisionsindstillingerne): {rates}",
+    freeTrialUnknown:
+      "Gratis registrering eller prøveperioder følger de konfigurerede produktregler og skaber ikke provision, medmindre reglerne udtrykkeligt kvalificerer dem.",
+    freeTrialMayQualify:
+      "Gratis registrering eller prøveperioder kan kvalificere kun hvor de konfigurerede produktregler siger det.",
+    freeTrialDoesNotQualify: "Gratis registrering og prøveperioder kvalificerer ikke til provision.",
+    renewalOneTime:
+      "Almindelig fornyelsesprovision udbetales ikke, hvor de konfigurerede produktregler angiver kun engangsprovision.",
+    renewalFollowsRules:
+      "Fornyelsesprovision følger de konfigurerede produktregler for hver faktureringsperiode.",
+    renewalUnknown:
+      "Fornyelsesprovision følger de konfigurerede produktregler. Dette dokument opfinder ikke fornyelsesbeløb.",
+    settlement: "Afregning og udbetalinger",
+    payoutMissing:
+      "Udbetalingstidspunkt og metoder følger virksomhedens afregningsopsætning i Aipify Core. Manglende udbetalingsindstillinger skal fuldføres, før sælgere får betaling.",
+    paidBy: "Provision udbetales af {paying} efter verificeret afregningsopsætning.",
+    refunds: "Refunderinger og annulleringer",
+    refundMissing:
+      "Hvis en kvalificerende ordre refunderes eller annulleres efter produkt- og afregningsregler, kan tilhørende provision justeres eller tilbageholdes som konfigureret. Præcise refunderingsvinduer kommer fra kommercielle indstillinger — ikke fra denne tekst alene.",
+    marketing: "Markedsføringsregler",
+    marketingApproval:
+      "Sælgere skal bruge sande påstande, respektere brand- og reklameregler og må ikke præsentere Aipify-genererede udkast som certificeret juridisk rådgivning.",
+    marketingMaterials:
+      "Markedsføringsmateriale forbliver underlagt virksomhedens godkendelse, hvor programmet kræver det.",
+    termination: "Opsigelse",
+    terminationBody:
+      "Hver part kan afslutte sælgerforholdet efter programreglerne. Udestående kvalificeret provision følger afregningsopsætningen på opsigelsestidspunktet.",
+    other: "Øvrige virksomhedsspecifikke vilkår",
+    otherBody:
+      "Disse vilkår ejes af virksomheden. Satser, kvalificeringsudløsere og udbetalinger styres stadig af produkt- og afregningsopsætning i Aipify — dette dokument er ikke en beregningsmotor.",
+    otherReview:
+      "Lad en kvalificeret person gennemgå før publicering. Genererede udkast publiceres aldrig automatisk.",
+    monthlyRule:
+      "Provision bliver berettiget efter den anden vellykkede almindelige månedlige abonnementsbetaling. Den første bekræftede månedsbetaling registrerer kun afventende kvalificering.",
+    annualRule:
+      "Provision bliver berettiget efter den første vellykkede årlige abonnementsbetaling.",
+    defaultPayout:
+      "Udbetalinger følger virksomhedens konfigurerede afregningsindstillinger i Aipify Core (manuel udbetaling medmindre andet er konfigureret).",
+    defaultRefund:
+      "Refunderinger, tilbageførsler og annulleringer omklassificerer tilhørende provision efter Core-afregningsregler. Historik bevares.",
+    triggerFirst: "første bekræftede betaling",
+    triggerSecond: "anden særskilte betalte periode",
+    triggerEvery: "hver kvalificerende betaling",
+    percentOfNet: "{name}: {rate} % af konfigureret netto grundlag ({trigger})",
+    fixedAmount: "{name}: {amount} {currency} fast ({trigger})",
+  },
+  pl: {
+    title: "{company} — warunki sprzedawcy i prowizji",
+    sellerRelationship: "Relacja ze sprzedawcą",
+    sellerRelationshipBody:
+      "{company} angażuje niezależnych sprzedawców w programie Aipify Sales Partner, aby przedstawiać uprawnionym klientom skonfigurowane produkty.",
+    sellerRelationshipIndependence:
+      "Sprzedawcy działają na podstawie tych warunków i uprawnień w przestrzeni sprzedawcy. Warunki nie przenoszą statusu zatrudnienia.",
+    commission: "Prowizja i kwalifikacja",
+    monthlyLead: "Plany miesięczne: {rule}",
+    annualLead: "Plany roczne: {rule}",
+    ratesLead: "Skonfigurowane stawki (wyłącznie z ustawień prowizji produktu): {rates}",
+    freeTrialUnknown:
+      "Bezpłatna rejestracja lub okresy próbne podlegają skonfigurowanym regułom produktu i nie tworzą prowizji, chyba że reguły wyraźnie je kwalifikują.",
+    freeTrialMayQualify:
+      "Bezpłatna rejestracja lub okresy próbne mogą się kwalifikować tylko tam, gdzie mówią o tym skonfigurowane reguły produktu.",
+    freeTrialDoesNotQualify:
+      "Bezpłatna rejestracja i okresy próbne nie kwalifikują się do prowizji.",
+    renewalOneTime:
+      "Zwykła prowizja za odnowienie nie jest wypłacana, gdy skonfigurowane reguły produktu określają wyłącznie prowizję jednorazową.",
+    renewalFollowsRules:
+      "Prowizja za odnowienie podlega skonfigurowanym regułom produktu dla każdego okresu rozliczeniowego.",
+    renewalUnknown:
+      "Prowizja za odnowienie podlega skonfigurowanym regułom produktu. Ten dokument nie wymyśla kwot odnowienia.",
+    settlement: "Rozliczenia i wypłaty",
+    payoutMissing:
+      "Terminy i metody wypłat wynikają z konfiguracji rozliczeń firmy w Aipify Core. Brakujące ustawienia wypłat muszą zostać uzupełnione, zanim sprzedawcy otrzymają wynagrodzenie.",
+    paidBy: "Prowizję wypłaca {paying} zgodnie ze zweryfikowaną konfiguracją rozliczeń.",
+    refunds: "Zwroty i anulowania",
+    refundMissing:
+      "Jeśli kwalifikujące się zamówienie zostanie zwrócone lub anulowane zgodnie z regułami produktu i rozliczeń, powiązana prowizja może zostać skorygowana lub wstrzymana zgodnie z konfiguracją. Dokładne okna zwrotu wynikają z ustawień handlowych — nie z samego tego tekstu.",
+    marketing: "Zasady marketingu",
+    marketingApproval:
+      "Sprzedawcy muszą używać prawdziwych twierdzeń, przestrzegać zasad marki i reklamy oraz nie mogą przedstawiać szkiców wygenerowanych przez Aipify jako certyfikowanej porady prawnej.",
+    marketingMaterials:
+      "Materiały marketingowe pozostają przedmiotem zatwierdzenia firmy, gdy program tego wymaga.",
+    termination: "Rozwiązanie",
+    terminationBody:
+      "Każda ze stron może zakończyć relację sprzedawcy zgodnie z regułami programu. Należna zakwalifikowana prowizja podlega konfiguracji rozliczeń w chwili rozwiązania.",
+    other: "Pozostałe warunki firmy",
+    otherBody:
+      "Te warunki należą do firmy. Stawki, wyzwalacze kwalifikacji i wypłaty pozostają kontrolowane przez konfigurację produktu i rozliczeń w Aipify — ten dokument nie jest silnikiem obliczeniowym.",
+    otherReview:
+      "Przed publikacją dokument powinien sprawdzić wykwalifikowana osoba. Wygenerowane szkice nigdy nie są publikowane automatycznie.",
+    monthlyRule:
+      "Prowizja staje się należna po drugiej udanej zwykłej miesięcznej płatności subskrypcji. Pierwsza potwierdzona płatność miesięczna rejestruje wyłącznie oczekującą kwalifikację.",
+    annualRule:
+      "Prowizja staje się należna po pierwszej udanej rocznej płatności subskrypcji.",
+    defaultPayout:
+      "Wypłaty wynikają ze skonfigurowanych ustawień rozliczeń firmy w Aipify Core (wypłata ręczna, chyba że skonfigurowano inaczej).",
+    defaultRefund:
+      "Zwroty, obciążenia zwrotne i anulowania przeklasyfikowują powiązaną prowizję zgodnie z regułami rozliczeń Core. Historia jest zachowana.",
+    triggerFirst: "pierwsza potwierdzona płatność",
+    triggerSecond: "drugi odrębny opłacony okres",
+    triggerEvery: "każda kwalifikująca się płatność",
+    percentOfNet: "{name}: {rate}% skonfigurowanej podstawy netto ({trigger})",
+    fixedAmount: "{name}: {amount} {currency} stała ({trigger})",
+  },
+  uk: {
+    title: "{company} — умови продавця та комісії",
+    sellerRelationship: "Відносини з продавцем",
+    sellerRelationshipBody:
+      "{company} залучає незалежних продавців через програму Aipify Sales Partner, щоб представляти відповідним клієнтам налаштовані продукти.",
+    sellerRelationshipIndependence:
+      "Продавці діють за цими умовами та дозволами в робочому просторі продавця. Ці умови не змінюють статус зайнятості.",
+    commission: "Комісія та кваліфікація",
+    monthlyLead: "Місячні плани: {rule}",
+    annualLead: "Річні плани: {rule}",
+    ratesLead: "Налаштовані ставки (лише з налаштувань комісії продукту): {rates}",
+    freeTrialUnknown:
+      "Безкоштовна реєстрація або пробні періоди підпорядковуються налаштованим правилам продукту і не створюють комісію, якщо правила прямо їх не кваліфікують.",
+    freeTrialMayQualify:
+      "Безкоштовна реєстрація або пробні періоди можуть кваліфікуватися лише там, де це зазначено в налаштованих правилах продукту.",
+    freeTrialDoesNotQualify:
+      "Безкоштовна реєстрація та пробні періоди не кваліфікуються для комісії.",
+    renewalOneTime:
+      "Звичайна комісія за поновлення не виплачується, якщо налаштовані правила продукту передбачають лише одноразову комісію.",
+    renewalFollowsRules:
+      "Комісія за поновлення підпорядковується налаштованим правилам продукту для кожного розрахункового періоду.",
+    renewalUnknown:
+      "Комісія за поновлення підпорядковується налаштованим правилам продукту. Цей документ не вигадує суми поновлення.",
+    settlement: "Розрахунки та виплати",
+    payoutMissing:
+      "Строки та способи виплат визначаються налаштуваннями розрахунків компанії в Aipify Core. Відсутні параметри виплат потрібно завершити, перш ніж продавці отримають оплату.",
+    paidBy: "Комісію виплачує {paying} відповідно до перевіреної конфігурації розрахунків.",
+    refunds: "Повернення та скасування",
+    refundMissing:
+      "Якщо кваліфіковане замовлення повертається або скасовується за правилами продукту та розрахунків, пов’язана комісія може бути скоригована або утримана згідно з налаштуваннями. Точні вікна повернення беруться з комерційних налаштувань — не лише з цього тексту.",
+    marketing: "Правила маркетингу",
+    marketingApproval:
+      "Продавці мають використовувати правдиві твердження, дотримуватися правил бренду та реклами і не можуть подавати чернетки, згенеровані Aipify, як сертифіковану юридичну консультацію.",
+    marketingMaterials:
+      "Маркетингові матеріали залишаються предметом затвердження компанії, якщо цього вимагає програма.",
+    termination: "Припинення",
+    terminationBody:
+      "Будь-яка сторона може припинити відносини з продавцем згідно з правилами програми. Невиплачена кваліфікована комісія підпорядковується конфігурації розрахунків на момент припинення.",
+    other: "Інші умови компанії",
+    otherBody:
+      "Ці умови належать компанії. Ставки, тригери кваліфікації та виплати й надалі контролюються налаштуваннями продукту та розрахунків в Aipify — цей документ не є розрахунковим рушієм.",
+    otherReview:
+      "Перед публікацією документ має перевірити кваліфікована особа. Згенеровані чернетки ніколи не публікуються автоматично.",
+    monthlyRule:
+      "Комісія стає належною після другого успішного звичайного місячного платежу за підписку. Перший підтверджений місячний платіж лише реєструє очікувану кваліфікацію.",
+    annualRule:
+      "Комісія стає належною після першого успішного річного платежу за підписку.",
+    defaultPayout:
+      "Виплати підпорядковуються налаштованим параметрам розрахунків компанії в Aipify Core (ручна виплата, якщо не налаштовано інакше).",
+    defaultRefund:
+      "Повернення, чарджбеки та скасування перекласифіковують пов’язану комісію за правилами розрахунків Core. Історія зберігається.",
+    triggerFirst: "перший підтверджений платіж",
+    triggerSecond: "другий окремий оплачений період",
+    triggerEvery: "кожен кваліфікуючий платіж",
+    percentOfNet: "{name}: {rate}% налаштованої чистої бази ({trigger})",
+    fixedAmount: "{name}: {amount} {currency} фіксована ({trigger})",
+  },
+};
+
+export function normalizeCommissionTermsCopyLocale(
+  locale: string | null | undefined,
+): CommissionTermsCopyLocale {
+  const raw = (locale ?? "en").trim().toLowerCase();
+  const base = raw.split("-")[0] ?? "en";
+  if (base === "nb" || base === "nn") return "no";
+  if (base === "en" || base === "no" || base === "sv" || base === "da" || base === "pl" || base === "uk") {
+    return base;
+  }
+  return "en";
+}
+
+export function getCommissionTermsCopy(locale: string | null | undefined): CommissionTermsCopy {
+  return COPY[normalizeCommissionTermsCopyLocale(locale)];
+}
+
+export function fillCommissionTermsCopy(
+  template: string,
+  values: Record<string, string>,
+): string {
+  return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, key: string) => values[key] ?? "");
+}
