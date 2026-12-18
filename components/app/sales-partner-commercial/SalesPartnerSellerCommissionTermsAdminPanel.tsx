@@ -302,35 +302,74 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           selectedLocales: [selectedLanguage, ...translateTargets],
         }),
       });
-      const res = await fetch(
+      const prepareRes = await fetch(
         "/api/app/sales-partner/seller-commission-terms/translate/prepare",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            documentId: document.documentId || `seller_commission_terms:${document.organizationId ?? "local"}`,
+            documentId:
+              document.documentId ||
+              `seller_commission_terms:${document.organizationId ?? "local"}`,
             sourceLocale: selectedLanguage,
             title: document.title,
             bodyHtml: document.bodyHtml,
-            targetLocales: translateTargets,
+            targetLocales: translateTargets.slice(0, 3),
           }),
         },
       );
-      const data = (await res.json().catch(() => null)) as {
+      const prepared = (await prepareRes.json().catch(() => null)) as {
         ok?: boolean;
         paidStartAllowed?: boolean;
-        notice?: string;
-        mockNotAcceptedAsProof?: boolean;
       } | null;
-      if (!res.ok || !data?.ok) {
+      if (!prepareRes.ok || !prepared?.ok) {
         setNotice(labels.sellerCommissionTermsTranslateGated);
         return;
       }
-      // Honest gate: never treat prepare as a paid provider proof.
+      if (!prepared.paidStartAllowed) {
+        setNotice(labels.sellerCommissionTermsTranslateGated);
+        return;
+      }
+
+      const startRes = await fetch(
+        "/api/app/sales-partner/seller-commission-terms/translate/start",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            yesToken: "YES_KC_DOC_PAID_TRANSLATION_PROOF_V1",
+            documentId:
+              document.documentId ||
+              `seller_commission_terms:${document.organizationId ?? "local"}`,
+            sourceLocale: selectedLanguage,
+            title: document.title,
+            bodyHtml: document.bodyHtml,
+            targetLocales: translateTargets.slice(0, 3),
+          }),
+        },
+      );
+      const started = (await startRes.json().catch(() => null)) as {
+        ok?: boolean;
+        drafts?: Array<{ targetLocale: string; title: string; bodyHtml: string }>;
+        mock?: boolean;
+        autoPublished?: boolean;
+      } | null;
+      if (!startRes.ok || !started?.ok || started.mock === true) {
+        setNotice(labels.sellerCommissionTermsTranslateGated);
+        return;
+      }
+      const first = started.drafts?.[0];
+      if (first) {
+        setDocument((prev) => ({
+          ...prev,
+          language: first.targetLocale,
+          title: first.title,
+          bodyHtml: first.bodyHtml,
+        }));
+        setSelectedLanguage(first.targetLocale);
+      }
       setNotice(
-        data.paidStartAllowed
-          ? labels.sellerCommissionTermsTranslateGated
-          : labels.sellerCommissionTermsTranslateGated,
+        `${labels.sellerCommissionTermsTranslatePrepare} · ${labels.sellerCommissionTermsLegalReviewNote}`,
       );
     } catch {
       setNotice(labels.sellerCommissionTermsTranslateGated);
