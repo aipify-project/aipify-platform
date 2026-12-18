@@ -125,6 +125,10 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
   const analytics = center.analytics;
   const isSuper = surface === "super";
   const isPartner = surface === "partner";
+  /** Platform + Super publish Aipify-issuer courses; APP publishes company-issuer courses. */
+  const isPlatformPublisher = surface === "super" || surface === "platform";
+  const isCompanyPublisher = surface === "app";
+  const canPublish = isPlatformPublisher || isCompanyPublisher;
 
   return (
     <div className="space-y-8">
@@ -169,7 +173,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         </section>
       ) : null}
 
-      {isSuper && center.workflow && center.workflow.length > 0 ? (
+      {canPublish && center.workflow && center.workflow.length > 0 ? (
         <section id="academy-create-course" className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.workflow}</h2>
           <p className="mt-1 text-xs text-gray-500">{labels.workflow.title}</p>
@@ -190,7 +194,12 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
             <button
               type="button"
               disabled={!newTitle.trim() || busyId === "create_course"}
-              onClick={() => void handleAction("create_course", { title: newTitle.trim() }).then(() => setNewTitle(""))}
+              onClick={() =>
+                void handleAction("create_course", {
+                  title: newTitle.trim(),
+                  ...(isCompanyPublisher ? { issuer_kind: "company" } : { issuer_kind: "platform" }),
+                }).then(() => setNewTitle(""))
+              }
               className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
             >
               {labels.quickActions.createCourse}
@@ -263,6 +272,8 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
                 key={course.id}
                 course={course}
                 labels={labels}
+                canPublish={canPublish}
+                isCompanyPublisher={isCompanyPublisher}
                 isSuper={isSuper}
                 isPartner={isPartner}
                 busyId={busyId}
@@ -316,6 +327,8 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
 function CourseRow({
   course,
   labels,
+  canPublish,
+  isCompanyPublisher,
   isSuper,
   isPartner,
   busyId,
@@ -323,11 +336,27 @@ function CourseRow({
 }: {
   course: AcademyCourse;
   labels: AcademyStudioLabels;
+  canPublish: boolean;
+  isCompanyPublisher: boolean;
   isSuper: boolean;
   isPartner: boolean;
   busyId: string | null;
   onAction: (action: string, payload: Record<string, unknown>) => Promise<void>;
 }) {
+  const publishPayload = isCompanyPublisher
+    ? {
+        course_id: course.id,
+        issuer_kind: "company" as const,
+        audience: "company_sellers" as const,
+        locale: course.language,
+      }
+    : {
+        course_id: course.id,
+        issuer_kind: "platform" as const,
+        audience: "aipify_sellers" as const,
+        locale: course.language,
+      };
+
   return (
     <li className="rounded-xl border border-gray-100 px-4 py-4 text-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -367,7 +396,7 @@ function CourseRow({
               {labels.quickActions.startCourse}
             </button>
           ) : null}
-          {isSuper ? (
+          {canPublish ? (
             <>
               <button
                 type="button"
@@ -397,27 +426,22 @@ function CourseRow({
                 <button
                   type="button"
                   disabled={busyId === course.id}
-                  onClick={() =>
-                    void onAction("publish_course", {
-                      course_id: course.id,
-                      issuer_kind: "platform",
-                      audience: "aipify_sellers",
-                      locale: course.language,
-                    })
-                  }
+                  onClick={() => void onAction("publish_course", publishPayload)}
                   className="text-xs font-medium text-green-700 hover:text-green-900"
                 >
                   {labels.quickActions.publishCourse}
                 </button>
               ) : null}
-              <button
-                type="button"
-                disabled={busyId === course.id}
-                onClick={() => void onAction("export_fiverr_package", { course_id: course.id })}
-                className="text-xs font-medium text-gray-700 hover:text-gray-900"
-              >
-                {labels.quickActions.exportFiverr}
-              </button>
+              {isSuper ? (
+                <button
+                  type="button"
+                  disabled={busyId === course.id}
+                  onClick={() => void onAction("export_fiverr_package", { course_id: course.id })}
+                  className="text-xs font-medium text-gray-700 hover:text-gray-900"
+                >
+                  {labels.quickActions.exportFiverr}
+                </button>
+              ) : null}
             </>
           ) : null}
         </div>

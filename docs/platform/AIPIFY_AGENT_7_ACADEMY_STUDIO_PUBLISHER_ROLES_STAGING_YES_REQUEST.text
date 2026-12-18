@@ -1,0 +1,40 @@
+AIPIFY — STAGING YES REQUEST
+Agent 7 Academy Studio Publisher Roles V1
+18 December 2026
+
+================================================================================
+APPROVAL TOKEN
+================================================================================
+  YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+
+================================================================================
+FORWARD
+================================================================================
+  supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  SHA256: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+
+================================================================================
+ROLLBACK
+================================================================================
+  supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  SHA256: d190d8efb47e111ee7ac52dc909159764d53632409352df3f5bda769d542e14a
+
+================================================================================
+YES PACK
+================================================================================
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_YES_PACK.text
+
+================================================================================
+DEPENDENCY
+================================================================================
+Staging already has Studio→seller catalog sync (csp_issuer_* columns).
+Apply publisher-roles after verifying those columns exist.
+
+================================================================================
+NOT IN THIS REQUEST
+================================================================================
+- Production apply (separate YES_PRODUCTION_…)
+- Seller catalog sync Production apply
+- Agent 1 authorized-companies
+
+END
