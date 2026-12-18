@@ -46,7 +46,12 @@ ROLLBACK
   Does not delete courses, questions, attempts, certifications, or unpublished
   company product rows.
 
-GitHub commit and direct file links are recorded in the RESULT after push.
+GitHub commit: 4f26a1fd7d19815d9be826ba079903dfb2df3fe9
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/4f26a1fd7d19815d9be826ba079903dfb2df3fe9/supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/4f26a1fd7d19815d9be826ba079903dfb2df3fe9/supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/4f26a1fd7d19815d9be826ba079903dfb2df3fe9/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_INDEPENDENT_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/4f26a1fd7d19815d9be826ba079903dfb2df3fe9/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
 
 ================================================================================
 IMPACT
