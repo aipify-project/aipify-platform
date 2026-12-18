@@ -1,0 +1,86 @@
+AIPIFY — AGENT 7 — ACADEMY STUDIO PUBLISHER ROLES V1
+PRODUCTION APPLY + VERIFICATION RESULT
+18 December 2026
+
+Token used: YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+OVERALL_COMPLETE=false (company authorized-show still blocked by Agent 1 membership mapping)
+
+================================================================================
+HASH VERIFICATION (before apply)
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  SHA256: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+  MATCHES YES pack: YES
+
+ROLLBACK
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  SHA256: d190d8efb47e111ee7ac52dc909159764d53632409352df3f5bda769d542e14a
+  MATCHES YES pack: YES
+
+Prerequisite: Production already had csp_issuer_* columns from Studio sync pack.
+
+================================================================================
+PRODUCTION APPLY
+================================================================================
+env = qbcqoixhrvhnuwphefvw
+FORWARD applied via Management API exec --file
+
+Post-apply probe:
+  _ast284_require_studio_write=true
+  _ast284_caller_company_organization_id=true
+  _ast284_is_company_publisher=true
+  get_academy_studio_center=true
+  record_academy_studio_action=true
+  list_seller_authorized_companies=true
+  suspended Production seller status remained suspended
+  certs remained 0 at apply time
+
+PRODUCTION_SQL_APPLIED=true
+
+GitHub introducing candidates:
+  https://github.com/aipify-project/aipify-platform/pull/1138
+  commit 49e78690fab16d1d91d9e60847d5e2b4e91d7e51
+  https://github.com/aipify-project/aipify-platform/blob/49e78690fab16d1d91d9e60847d5e2b4e91d7e51/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/49e78690fab16d1d91d9e60847d5e2b4e91d7e51/supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+
+================================================================================
+PRODUCTION VERIFICATION GATES (JWT-simulated)
+================================================================================
+payload:
+  unauth_rejected=true
+  platform_create_ok=true
+  platform_publish_ok=true
+  company_create_ok=true
+  company_stamp_kind=company
+  company_stamp_org_match=true
+  company_publish_ok=true
+  company_center_access=true
+  other_org_mutate_blocked=true
+  non_admin_app_has_access=false
+  non_admin_app_denied=true
+  export_non_super_blocked=true
+  unauth_center_denied=true
+  certs 0→0
+  suspended_partner_status=suspended
+  platform_support_available=false
+
+Gates:
+  [x] Platform admin create + publish (Production has super_admin rows only;
+      no platform_support admin row exists to JWT-test separately)
+  [x] Company owner create stamps csp_issuer_kind=company + org id
+  [x] Company owner publish + APP center has_access=true
+  [x] Company owner cannot mutate another org's course
+  [x] Non-publisher APP get_academy_studio_center(app) has_access=false
+  [x] export_fiverr_package rejects non-super_admin
+  [x] Unauth rejected
+  [x] Existing suspended seller status unchanged
+
+Smoke studio rows cleaned after verify.
+
+Note: one previously used Production company-owner identity has users.role=owner
+but no organization_users membership and no customers.company_id match, so it
+cannot publish. Verification used a Production organization owner/admin identity
+that is not a platform admin.
+
+END OF RESULT.

@@ -1,6 +1,6 @@
 AIPIFY — AGENT 7 → AGENT 1 COORDINATION
 Academy V6 company-issuer eligibility — list_seller_authorized_companies
-18 December 2026 (final Production functional closure pass)
+18 December 2026 (Production publisher-roles + authenticated journey pass)
 
 ================================================================================
 OWNERSHIP
@@ -8,27 +8,29 @@ OWNERSHIP
 Agent 1 owns list_seller_authorized_companies (merchant Sales Partner experience).
 Agent 7 consumes it via _csp_partner_authorized_for_org inside
 csp_list_eligible_academy_courses. Agent 7 will NOT create a competing RPC.
+Agent 7 did not apply Agent 1 SQL in this pass.
 
 ================================================================================
-CURRENT STATE (readonly probe this pass)
+CURRENT STATE (readonly + JWT probe this pass)
 ================================================================================
 Staging (auedugihkduoaikfusqe): PRESENT
   list_seller_authorized_companies=true
-  Studio sync LIVE
-  Publisher-roles Staging applied
-  No currently eligible Staging CSP partner returned authorized companies
-  (company course hide-for-unauthorized verified; authorized-show still open)
+  Authorized-show still unverified on Staging from the prior pass
 
-Production (qbcqoixhrvhnuwphefvw): ABSENT for Agent 1 RPC
-  list_seller_authorized_companies=false
-  Studio sync RPC LIVE (YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1)
-  Company course hide-for-unauthorized verified on Production
-  publisher_helper=false (awaiting YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1)
+Production (qbcqoixhrvhnuwphefvw): PRESENT
+  list_seller_authorized_companies=true
+  Unauth JWT → ok=false error=unauthorized companies=[]
+  Authenticated non-member → ok=true companies=[]
+  Authenticated company owner → ok=true companies=[]
+  Authenticated suspended CSP partner → ok=true companies=[]
+  Production memberships=1 active=1
+  The live membership.seller_user_id equals the merchant organization id,
+  while the RPC contract filters m.seller_user_id = auth.uid().
+  Result: no Production auth user currently receives authorized companies.
 
 Candidate (Agent 1):
   supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
   SHA256 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
-  Production YES token: YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
 
 ================================================================================
 CONTRACT EXPECTED BY ACADEMY CATALOG
@@ -36,21 +38,25 @@ CONTRACT EXPECTED BY ACADEMY CATALOG
 Payload shape (ok=true):
   companies: array of objects with company_id and/or organization_id (uuid text)
   matching csp_academy_courses.issuer_organization_id
+  seller_user_id must be the seller auth user id (auth.uid())
 
 ================================================================================
 REQUESTED AGENT 1 ACTION
 ================================================================================
-1. Promote Staging list_seller_authorized_companies (or equivalent approved
-   definition) to Production with Agent 1 YES pack / process.
-2. Confirm merchant membership tables exist on Production.
-3. Notify Agent 7 when Production probe returns true so company course
-   eligibility + certificate issuer branding Production E2E can finish.
+1. Confirm Production membership.seller_user_id is stored as auth user id,
+   not organization/tenant id.
+2. After a real seller auth user has an active tenant_commercial membership,
+   notify Agent 7 so company-course SHOW + company certificate issuer E2E
+   can finish.
+3. Do not ask Agent 7 to create a parallel authorized-companies RPC.
 
 ================================================================================
 ACADEMY DEPENDENCY STATUS
 ================================================================================
-Company courses on Production: fail-closed (hidden) until this RPC lands.
+Company courses on Production: fail-closed hide verified for unauthorized seller.
+Authorized company-course SHOW: still blocked by membership identity mapping.
 Platform Aipify courses: not blocked by this dependency.
-Studio → seller catalog sync: Staging LIVE and Production LIVE.
+Studio → seller catalog sync: Production LIVE.
+Publisher-roles: Production LIVE.
 
 END OF COORDINATION NOTE.
