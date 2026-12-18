@@ -1,0 +1,129 @@
+import { NextResponse } from "next/server";
+import { fetchResendEmailStatus } from "@/lib/communication/activation/bounded-test-send";
+import {
+  isSalesPartnerInviteStagingRecipientAllowed,
+  isSalesPartnerInviteStagingTransportArmed,
+  resolveSalesPartnerInviteStagingAllowedRecipient,
+  sendSalesPartnerSellerInviteStagingEmail,
+} from "@/lib/sales-partner-commercial-product/seller-invite-staging-transport";
+import { defaultSalesPartnerWhiteLabel } from "@/lib/sales-partner-commercial-product/white-label";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+/**
+ * Staging-only one-shot seller invite email send (YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING).
+ * Runs on Preview where RESEND_API_KEY is present. Does not arm Agent 3 mass provider.
+ * Invitation row must already exist (Core writer). Never returns the raw token.
+ */
+type Body = {
+  ownerToken?: unknown;
+  confirm?: unknown;
+  to?: unknown;
+  invitationId?: unknown;
+  rawToken?: unknown;
+  locale?: unknown;
+  companyName?: unknown;
+  programName?: unknown;
+  personalMessage?: unknown;
+};
+
+export async function POST(request: Request) {
+  if (!isSalesPartnerInviteStagingTransportArmed()) {
+    return NextResponse.json({ ok: false, reason: "transport_not_armed" }, { status: 403 });
+  }
+
+  let body: Body;
+  try {
+    body = (await request.json()) as Body;
+  } catch {
+    return NextResponse.json({ ok: false, reason: "invalid_json" }, { status: 400 });
+  }
+
+  const allowed = resolveSalesPartnerInviteStagingAllowedRecipient();
+  const to = typeof body.to === "string" ? body.to.trim().toLowerCase() : "";
+  const ownerToken = typeof body.ownerToken === "string" ? body.ownerToken.trim() : "";
+  const confirm = typeof body.confirm === "string" ? body.confirm.trim() : "";
+  const invitationId = typeof body.invitationId === "string" ? body.invitationId.trim() : "";
+  const rawToken = typeof body.rawToken === "string" ? body.rawToken.trim() : "";
+  const locale = typeof body.locale === "string" && body.locale.trim() ? body.locale.trim() : "en";
+  const companyName =
+    typeof body.companyName === "string" && body.companyName.trim()
+      ? body.companyName.trim().slice(0, 120)
+      : "Staging Recruiting Company";
+  const programName =
+    typeof body.programName === "string" && body.programName.trim()
+      ? body.programName.trim().slice(0, 120)
+      : "Sales Partner";
+  const personalMessage =
+    typeof body.personalMessage === "string" ? body.personalMessage.trim().slice(0, 500) : "";
+
+  if (confirm !== "SEND_ONE") {
+    return NextResponse.json({ ok: false, reason: "confirm_required" }, { status: 400 });
+  }
+  if (!isSalesPartnerInviteStagingRecipientAllowed(to) || to !== allowed) {
+    return NextResponse.json({ ok: false, reason: "recipient_not_allowlisted" }, { status: 403 });
+  }
+  if (ownerToken !== `YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING:${allowed}`) {
+    return NextResponse.json({ ok: false, reason: "owner_token_mismatch" }, { status: 403 });
+  }
+  if (!invitationId || invitationId.length < 8) {
+    return NextResponse.json({ ok: false, reason: "invitation_id_required" }, { status: 400 });
+  }
+  if (!rawToken || rawToken.length < 16) {
+    return NextResponse.json({ ok: false, reason: "invalid_token" }, { status: 400 });
+  }
+
+  const branding = defaultSalesPartnerWhiteLabel(companyName, programName);
+  branding.defaultLocale = locale;
+  branding.replyToEmail = "partners@aipify.ai";
+  branding.senderDisplayName = companyName;
+
+  const origin = new URL(request.url).origin;
+  const send = await sendSalesPartnerSellerInviteStagingEmail({
+    to,
+    locale,
+    branding,
+    rawToken,
+    invitationId,
+    appOrigin: origin,
+    personalMessage: personalMessage || undefined,
+  });
+
+  if (!send.ok) {
+    return NextResponse.json({ ok: false, send }, { status: 422 });
+  }
+
+  await new Promise((r) => setTimeout(r, 2500));
+  let status = await fetchResendEmailStatus(send.providerId);
+  if (status.ok && (!status.snapshot.lastEvent || status.snapshot.lastEvent === "queued")) {
+    await new Promise((r) => setTimeout(r, 4000));
+    status = await fetchResendEmailStatus(send.providerId);
+  }
+
+  return NextResponse.json({
+    ok: true,
+    token: "SP_SELLER_INVITE_EMAIL_TRANSPORT_STAGING_SEND_COMPLETE",
+    send: {
+      providerId: send.providerId,
+      acceptedAtIso: send.acceptedAtIso,
+      to: send.to,
+      subject: send.subject,
+      idempotencyKey: send.idempotencyKey,
+      acceptPath: "/app/sales-partner/invite/accept",
+      acceptUrlHasToken: send.acceptUrl.includes("token="),
+    },
+    resendStatus: status.ok
+      ? {
+          id: status.snapshot.id,
+          lastEvent: status.snapshot.lastEvent,
+          createdAt: status.snapshot.createdAt,
+          to: status.snapshot.to,
+          from: status.snapshot.from,
+          subject: status.snapshot.subject,
+        }
+      : { error: status.error },
+    inboxReceiptVerified: false,
+    notice: "Confirm actual inbox receipt separately; Resend acceptance alone is insufficient.",
+  });
+}
