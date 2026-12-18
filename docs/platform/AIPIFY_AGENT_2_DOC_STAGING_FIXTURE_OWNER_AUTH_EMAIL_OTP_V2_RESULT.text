@@ -1,51 +1,17 @@
 AIPIFY_AGENT_2 — DOC Staging fixture owner Auth email + OTP + dedicated SMTP V2
 RESULT
 Date: 2026-12-18
-Status: PREPARED_ONLY · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: YES_RECEIVED · APPLY_BLOCKED_SMTP_PREREQUISITES
+YES: YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V2
+V1: SUPERSEDED · NOT APPLIED
 Environment: Staging Core ONLY — auedugihkduoaikfusqe
 Production writes: 0
-Supersedes: YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V1 (not applied)
+Approved pack commit: 129cf438d737dcc3a6ec083167fcde145db37fe0
 
 ════════════════════════════════════════════════════════════════════════
-READ-ONLY PREFLIGHT
+APPROVED ARTIFACT VERIFICATION
 ════════════════════════════════════════════════════════════════════════
-Target email Staging auth.users = 0
-Target email Staging identities = 0
-Target email Staging customers = 0
-Target email Production auth.users = 0 (prior read-only; not re-queried)
-Fixture owner confirmed · identity count 1 · identity email matches user
-Fixture password present
-Owner membership active
-Published products = 2
-Published terms version = 1
-Current fixture email is reserved example.com
-aipify.ai MX present
-Staging custom SMTP absent
-Staging OTP length 8 · expiry 3600 · rate 2
-Staging templates are ConfirmationURL links, not {{ .Token }}
-Staging Site URL / signup / MFA / autoconfirm captured and left for
-  post-apply comparison
-Dedicated Staging SMTP secrets absent
-Shared Vercel RESEND_API_KEY is not dedicated Staging SMTP
-V1 Production-SMTP-copy path rejected
-
-Auth-flow inventory:
-  auth users 47 · confirmed 47 · password present 47
-  identities 2 · users missing identity 45 (pre-existing)
-  email provider only · MFA factors 0
-  password sign-in is independent of SMTP/templates
-  this pack does not repair other users
-
-Mailbox inbox delivery cannot be proven until an authorized OTP send
-after dedicated Staging SMTP is configured.
-
-════════════════════════════════════════════════════════════════════════
-APPLY
-════════════════════════════════════════════════════════════════════════
-Not applied. Waiting for:
-YES_STAGING_DOC_FIXTURE_OWNER_AUTH_EMAIL_OTP_V2
-
-SHA256:
+SHA256 matched the approved V2 pack:
   sql_candidate     4d289f3e82348bb02a90e75af69098830af9cefb068a64c22c835ef2b345f74b
   sql_rollback      6525ad4977766f4001af7f27b130ba052c28c3d493c36bd602ca60c37cf16c71
   auth_manifest     6d719adb5316c6097928b58a97fc71e4810d0e936be4869e4045aa6564ccaf12
@@ -56,9 +22,83 @@ SHA256:
   confirm_subject   d0cec4a02cf0144d552b9162af5b820dc952264724ce341f64891dd5087d9577
 
 ════════════════════════════════════════════════════════════════════════
+SMTP PREREQUISITES — FAIL CLOSED BEFORE ANY SQL OR AUTH CHANGE
+════════════════════════════════════════════════════════════════════════
+Existing email provider: Resend
+Verified sending domain DNS:
+  send.aipify.ai SPF present
+  send.aipify.ai MX present
+  resend._domainkey.aipify.ai present
+  aipify.ai MX present
+Approved FROM identity for the existing provider: partners@aipify.ai
+
+Dedicated Staging SMTP names required at apply time:
+  STAGING_SMTP_HOST
+  STAGING_SMTP_PORT
+  STAGING_SMTP_USER
+  STAGING_SMTP_PASS
+  STAGING_SMTP_ADMIN_EMAIL
+  STAGING_SMTP_SENDER_NAME
+
+Presence:
+  local env ABSENT
+  local dotenv files ABSENT
+  macOS keychain ABSENT
+  Vercel Production/Preview/Development names ABSENT
+  shared Vercel RESEND_API_KEY exists, but is not dedicated Staging SMTP
+  Vercel env pull did not yield a usable dedicated Staging SMTP secret
+  Resend dashboard session was not available in the agent browser or Safari
+  Production Auth smtp_* fields were not read
+  Production SMTP credentials were not copied
+
+SMTP AUTH / delivery preflight could not run because the dedicated
+Staging SMTP password was not available through the approved secret
+workflow. Per the V2 pack, apply failed closed.
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+SQL candidate: NOT APPLIED
+Staging Auth PATCH: NOT APPLIED
+V1 pack: NOT APPLIED
+Other 45 Staging identities: NOT REPAIRED
+
+Post-check after fail-closed stop:
+  Target email Staging auth.users = 0
+  Target email Staging identities = 0
+  Fixture still on reserved example mailbox
+  Fixture confirmed · identity count 1 · identity email matches user
+  Fixture password present
+  Owner membership active
+  Published products = 2
+  Published terms version = 1
+  Staging Auth still: no custom SMTP · OTP length 8 · expiry 3600 ·
+    rate 2 · ConfirmationURL templates
+  Staging inventory unchanged: 47 users · 47 passwords · 2 identities ·
+    45 users missing identity · email provider only · MFA factors 0
+
+════════════════════════════════════════════════════════════════════════
+JOURNEY
+════════════════════════════════════════════════════════════════════════
+OTP delivery to demo@aipify.ai: NOT STARTED
+Ordinary APP Owner login: NOT STARTED
+Authenticated commission-terms journey: NOT STARTED
+Reason: dedicated Staging SMTP prerequisites were not satisfied, so
+ordinary OTP mail cannot be sent from Staging Auth.
+
+════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false
+
+════════════════════════════════════════════════════════════════════════
+RESUME
+════════════════════════════════════════════════════════════════════════
+The exact YES remains valid. Resume apply only after dedicated Staging
+SMTP secrets are present in the approved secret store, without pasting
+secrets into chat, logs, or the repository. Then re-verify hashes,
+SMTP AUTH, uniqueness, apply V2, delivery-verify, ordinary login, and
+the authenticated commission-terms journey. Production remains unchanged.
 
 END
