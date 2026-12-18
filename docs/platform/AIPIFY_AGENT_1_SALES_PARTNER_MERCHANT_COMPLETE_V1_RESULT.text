@@ -5,12 +5,12 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Tip: b0433548a00c8f1dd46e3319cdd4be6dc1fed507
+- Tip: aaedda0d2 / merged main 12ec167f4 via PR #1137
 - Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
-- Open PR: #1137 https://github.com/aipify-project/aipify-platform/pull/1137
+- Open PR: #1137 MERGED → main 12ec167f4b27d31cd194e6141f885d8def49d4c5
 - Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
   sha 233f421b4 · Ready
-- PRODUCTION_CODE_LIVE=true (prior main)
+- PRODUCTION_CODE_LIVE=true — PR #1137 merged to main 12ec167f4
 - PRODUCTION_RUNTIME_VERIFIED=false (Production Core invite/variants/authz SQL not authorized yet)
 
 1. STAGING YES EXECUTION (owner tokens received)
@@ -98,7 +98,8 @@ Authz SQL SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19
 Pack GIT_COMMIT_SHA (SQL+pack): 348b4c95a46e20f39ee1b215e6ca2f431077d603
 Forward = Management API exec on qbcqoixhrvhnuwphefvw.
 Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
-Production Core still ABSENT for invite table / variants / list_authz until YES.
+Production Core still ABSENT for invite table / variants / list_authz until owner YES tokens.
+Code for Staging transport + authz candidate is on main; SQL apply remains gated.
 
 4. ACCEPTANCE BOOLEANS
 UI_COMPLETE=false — owner visual QA remaining
