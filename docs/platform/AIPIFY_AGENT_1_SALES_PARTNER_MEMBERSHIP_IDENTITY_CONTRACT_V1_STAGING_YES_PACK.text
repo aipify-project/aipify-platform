@@ -1,6 +1,6 @@
 AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_STAGING_YES_PACK
 Owner: Agent 1 | 2026-12-18
-Status: CANDIDATE ONLY — do not apply until the owner pastes the exact Staging token.
+Status: EXECUTED — YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING applied on Staging after checksum match.
 Environment: Staging Core ONLY — auedugihkduoaikfusqe
 Production Core qbcqoixhrvhnuwphefvw: NOT authorized by this pack.
 Stripe / live mass email / Production protected writes: NOT included.

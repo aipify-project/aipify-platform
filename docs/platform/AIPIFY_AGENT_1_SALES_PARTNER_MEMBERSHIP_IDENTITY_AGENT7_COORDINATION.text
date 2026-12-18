@@ -25,15 +25,23 @@ CANONICAL CONTRACT
 - CSP partner approval is not a substitute for tenant_commercial seller membership
 
 ================================================================================
-READ-ONLY FINDINGS THIS PASS
+STAGING AFTER IDENTITY SQL APPLY
 ================================================================================
-Staging:
-- RPC present; authenticated execute granted; anon denied
-- tenant_commercial sellers: 5 active · 4 auth ids · 1 unresolved
-- auth seller predicate returns 1 company; non-member returns 0
-- company-course issuer organization does not currently match a tenant_commercial
-  program owned by an auth seller (company_courses_on_auth_seller_program=0)
-- identity SQL candidate prepared; not applied
+- Identity SQL LIVE on Staging auedugihkduoaikfusqe
+- Existing auth seller predicate still returns the seller's merchant company
+- Non-member authenticated callers still receive companies=[]
+- Newly invited and newly approved Staging sellers stored Auth ids and then
+  saw the issuing merchant company; isolated test rows were cleaned
+- _csp_partner_authorized_for_org(own merchant org) = true for an auth seller
+- _csp_partner_authorized_for_org(other merchant org) = false
+- Staging tenant-seller CSP profiles currently suspended or terminated, so
+  csp_list_eligible_academy_courses fail-closes with partner_not_eligible
+- Staging company course remains unpublished and its issuer organization does
+  not match a tenant_commercial program owned by an auth seller
+- Product-specific materials for an authorized seller return ok; packages for
+  another merchant program return seller_not_active
+- Company-issued certificates still require an explicit merchant issuer and
+  must never fall back to Aipify Group AS
 
 Production:
 - RPC present
@@ -44,24 +52,28 @@ Production:
 - organization id must not be rewritten to one of several owner auth users
 
 ================================================================================
-WHAT AGENT 7 CAN RELY ON AFTER STAGING APPLY + VERIFY
+WHAT AGENT 7 CAN RELY ON NOW
 ================================================================================
 1. Keep calling list_seller_authorized_companies. Do not add a second RPC.
 2. Match companies[].company_id / organization_id to issuer_organization_id.
 3. Company courses, company-issued certificates, and product-specific sales
    rights stay gated by the same seller auth membership.
 4. Platform Aipify courses remain independent of merchant membership.
-5. Notify Agent 7 after a real Production seller Auth user has an active
+5. Staging company-course SHOW remains blocked until a published company course,
+   matching issuer organization, and an eligible CSP status exist on a seller
+   Auth membership for that merchant.
+6. Notify Agent 7 after a real Production seller Auth user has an active
    tenant_commercial seller membership. Identity SQL alone does not create
    that membership and does not rewrite the Production owner organization id.
 
 ================================================================================
 HANDOFF STATUS
 ================================================================================
-Staging identity SQL: awaiting YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
-Production identity SQL: blocked until Staging verification
+Staging identity SQL: APPLIED after YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
+Production identity SQL: blocked until YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
 Production data correction: separate exact owner YES; not prepared as a blind remap
-Agent 7 company-course SHOW: still blocked until an eligible seller Auth
-membership exists on the issuing merchant organization
+Agent 7 company-course SHOW: still blocked on Staging by unpublished company
+course, issuer mismatch, and ineligible CSP status; still blocked on Production
+until an Auth seller membership exists
 
 END OF COORDINATION NOTE.
