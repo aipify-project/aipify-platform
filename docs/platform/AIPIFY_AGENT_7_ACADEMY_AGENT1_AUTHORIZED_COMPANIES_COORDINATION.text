@@ -1,6 +1,6 @@
 AIPIFY — AGENT 7 → AGENT 1 COORDINATION
 Academy V6 company-issuer eligibility — list_seller_authorized_companies
-18 December 2026 (Production publisher-roles + authenticated journey pass)
+18 December 2026 (remaining company-journey pass)
 
 ================================================================================
 OWNERSHIP
@@ -15,17 +15,20 @@ CURRENT STATE (readonly + JWT probe this pass)
 ================================================================================
 Staging (auedugihkduoaikfusqe): PRESENT
   list_seller_authorized_companies=true
-  Authorized-show still unverified on Staging from the prior pass
+  Fixture seller JWT returns 1 authorized merchant company
+  Prior Staging authorized company-course SHOW PASS, then cleaned
 
 Production (qbcqoixhrvhnuwphefvw): PRESENT
   list_seller_authorized_companies=true
-  Unauth JWT → ok=false error=unauthorized companies=[]
-  Authenticated non-member → ok=true companies=[]
+  Unauth previously rejected
+  Authenticated test seller → ok=true companies=[]
   Authenticated company owner → ok=true companies=[]
-  Authenticated suspended CSP partner → ok=true companies=[]
+  Authenticated original suspended partner → ok=true companies=[]
   Production memberships=1 active=1
+  seller_role_memberships=0
   The live membership.seller_user_id equals the merchant organization id,
   while the RPC contract filters m.seller_user_id = auth.uid().
+  Invite writer / invitations table remain ABSENT.
   Result: no Production auth user currently receives authorized companies.
 
 Candidate (Agent 1):
@@ -53,10 +56,15 @@ REQUESTED AGENT 1 ACTION
 ================================================================================
 ACADEMY DEPENDENCY STATUS
 ================================================================================
-Company courses on Production: fail-closed hide verified for unauthorized seller.
+Company courses on Production: fail-closed hide verified for unauthorized
+  and suspended sellers.
 Authorized company-course SHOW: still blocked by membership identity mapping.
 Platform Aipify courses: not blocked by this dependency.
 Studio → seller catalog sync: Production LIVE.
 Publisher-roles: Production LIVE.
+
+Even after membership is resolved, company certificate branding still needs
+live merchant organization number and country. Catalog company issuer
+currently returns those fields as null. Agent 7 will not invent them.
 
 END OF COORDINATION NOTE.
