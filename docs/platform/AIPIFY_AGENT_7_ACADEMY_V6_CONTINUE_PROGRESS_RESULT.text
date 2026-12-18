@@ -1,86 +1,50 @@
 AIPIFY — AGENT 7 ACADEMY V6 CONTINUE — PROGRESS RESULT
-18 December 2026 (refreshed after LIVE probes)
+18 December 2026 (after Production sync + Staging publisher-roles apply)
 
 OVERALL_COMPLETE=false
 
 ================================================================================
-SHIPPED (code on main · Production deploy Ready)
+SQL APPLIED THIS PASS
 ================================================================================
-PR #1138 MERGED → 49e78690fab16d1d91d9e60847d5e2b4e91d7e51
-  - Platform Academy Studio create/publish UI (canPublish; issuer platform)
-  - APP /app/academy/studio company publisher surface (issuer company_sellers)
-  - actions route: surface=app → company issuer
-  - customerApp.academyStudio i18n (en/no/sv/da/pl/uk + es)
-  - Publisher-roles SQL YES pack (UNAPPLIED)
+YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+  Production sync RPC + unpublish RPC + csp_* columns LIVE
+  Gates: unauth · platform listed · company hidden · unpublish · certs 0→0
+  RESULT: AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_PRODUCTION_APPLY_RESULT.text
 
-PR #1140 MERGED → 15d967aca8ca5cae2fe1fff30593d676fa90d9c6
-  - Progress RESULT + YES pack blob links
+YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+  Staging publisher helpers + expanded write gate LIVE
+  Gates: platform create/publish · company stamp · other-org mutate blocked ·
+         non-admin app denied · export super-only · unauth rejected
+  RESULT: AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_APPLY_RESULT.text
 
-Prior: #1135 Staging sync RESULT + Production YES pack on main
-  Staging Studio→seller catalog sync LIVE (gates green)
-  Production sync NOT applied
-
-================================================================================
-LIVE FUNCTIONAL PROBES (unauth · aipify.ai · this refresh)
-================================================================================
-  /app/academy → 307 (auth redirect)
-  /app/academy/studio → 307 (auth redirect)
-  /platform/academy → 307 (auth redirect)
-  GET /api/academy-studio/overview?surface=platform → 401
-  GET /api/certified-sales-partner/academy/courses → 401
-  unauth_rejected=true
+Production publisher_helper still false (awaiting YES_PRODUCTION_…)
 
 ================================================================================
-READONLY CORE PROBES (Management API · no writes)
+CODE LIVE
 ================================================================================
-Production qbcqoixhrvhnuwphefvw:
-  get_academy_studio_center=true
-  record_academy_studio_action=true
-  csp_sync_academy_studio_to_seller_catalog=false
-  csp_unpublish_seller_catalog_course=false
-  csp_issuer_organization_id_col=false
-  list_seller_authorized_companies=false
-  publisher_helper (_ast284_require_studio_write)=false
-
-Staging auedugihkduoaikfusqe:
-  get_academy_studio_center=true
-  record_academy_studio_action=true
-  csp_sync_academy_studio_to_seller_catalog=true
-  csp_unpublish_seller_catalog_course=true
-  csp_issuer_organization_id_col=true
-  list_seller_authorized_companies=true
-  publisher_helper (_ast284_require_studio_write)=false
-
-SHA256 re-verified (match YES packs):
-  sync forward b8320b7c1dd6b347c19f7f1bcc639368c8832be36e663b29a6ad6a77343b9dec
-  sync rollback 8454ec29e2a85a44bc777455f943ef2bbc1d940007a4f38d0f896bb2cdb7e02e
-  publisher forward d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
-  publisher rollback d190d8efb47e111ee7ac52dc909159764d53632409352df3f5bda769d542e14a
+PR #1138 Platform/APP Studio publish UI
+PR #1147 YES gate refresh
+Unauth LIVE: pages 307 · APIs 401
 
 ================================================================================
-OWNER YES REQUIRED (protected SQL — do not apply without token)
+OWNER YES STILL REQUIRED
 ================================================================================
-1) YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
-   Pack: AIPIFY_AGENT_7_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_PRODUCTION_YES_REQUEST.text
-
-2) YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
-   Pack: AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_YES_REQUEST.text
-   Then YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 after Staging green
-   Request: AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_YES_REQUEST.text
-   Dependency: Production sync columns (csp_issuer_*) before Production publisher-roles
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+  Pack: AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_YES_REQUEST.text
+  SHA256 forward: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
 
 ================================================================================
 EXTERNAL / BLOCKED
 ================================================================================
-- Agent 1: Production list_seller_authorized_companies (fail-closed company catalog)
+- Agent 1 Production list_seller_authorized_companies=false
 - Authenticated Production E2E: seller credentials not available to Agent 7
 
 ================================================================================
-INDEPENDENT WORK EXHAUSTED PENDING YES / CREDENTIALS
+INDEPENDENT WORK
 ================================================================================
-Code path for Platform + APP publish is merged and live.
-Unauth gates pass. Runtime writes for non-super publishers need publisher-roles SQL.
-Seller catalog Production sync needs Production YES.
-Company eligibility E2E needs Agent 1 + auth credentials.
+Protected SQL for the two quoted YES tokens is applied and verified.
+Production publisher-roles apply is blocked until the Production token.
+Company eligibility E2E remains fail-closed until Agent 1.
+OVERALL_COMPLETE stays false until authenticated Production journey.
 
 END
