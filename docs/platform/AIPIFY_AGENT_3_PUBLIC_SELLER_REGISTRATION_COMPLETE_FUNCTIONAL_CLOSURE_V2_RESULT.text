@@ -68,7 +68,7 @@ Customer numbers not recycled.
 ======================================================================
 4. ADMIN NOTIFY + PLATFORM NOTIFICATION (code)
 ======================================================================
-Ordinary code (branch agent3/public-seller-closure-v2-apply, shipping):
+Ordinary code MERGED PR #1124 mergeCommit 3d09ead20:
   admin-notify-settings.ts — Platform CC vs customer-owned resolution
   platform-notification.ts — presence notification + Sellers deep link
   delivery-history.ts — history + idempotency / duplicate protection
@@ -80,6 +80,7 @@ ADMIN_EMAIL_CONFIGURED = false
   CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS on BOTH
   Production projects (Communication Center deploy settings).
   Do not hardcode addresses in source.
+  RESEND_API_KEY is present on both Production projects.
 
 ======================================================================
 5. EMAIL / JOURNEY (honest)
