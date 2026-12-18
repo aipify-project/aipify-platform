@@ -8387,7 +8387,23 @@
       "statistics": "Statistik",
       "statisticsHint": "Kontrolcenter omkostninger og telemetri — ubekræftet forbrug forbliver ukendt.",
       "settings": "Indstillinger",
-      "settingsHint": "Globalt sprogcenter for sprog og oversættelsesgennemgang."
+      "settingsHint": "Administratorunderretninger for sælgeransøgninger og Sprogcenter."
+    },
+    "sellerAdminNotify": {
+      "title": "Administratorunderretninger for sælgeransøgninger",
+      "subtitle": "Når en offentlig Aipify-sælgeransøgning indsendes, opretter Platform en intern underretning med direkte link til Sælgere og sender e-mail til modtagere konfigureret i Kommunikationscenteret.",
+      "configured": "Modtagere konfigureret",
+      "notConfigured": "Modtagere ikke konfigureret",
+      "recipientCount": "Konfigurerede modtagere",
+      "sourceLabel": "Konfigurationskilde",
+      "sourcePlatform": "Platform Kommunikationscenter",
+      "sourceNone": "Ikke konfigureret",
+      "note": "Kundeejede sælgerprogrammer bruger det rekrutterende selskabs egne underretningsindstillinger. Aipify-administratorer er aldrig standard for kundeansøgninger. En manglende modtagerliste tæller ikke som vellykket administratorunderretning.",
+      "ownerConfirm": "Bekræft den autoriserede administratorpostkasse med ejeren, og konfigurer den via Platform Kommunikationscenter. Hardkod ikke adresser i produktkode.",
+      "retry": "Prøv igen",
+      "loading": "Indlæser underretningsindstillinger",
+      "error": "Kunne ikke indlæse administratorunderretningsindstillinger.",
+      "sellersLink": "Åbn sælgeradministration"
     }
   },
   "sellers": {

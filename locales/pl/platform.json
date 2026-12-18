@@ -8906,7 +8906,23 @@
       "statistics": "Statystyki",
       "statisticsHint": "Koszty i telemetria — niepotwierdzone wydatki pozostają nieznane.",
       "settings": "Ustawienia",
-      "settingsHint": "Globalne centrum językowe do lokalizacji i przeglądu tłumaczeń."
+      "settingsHint": "Powiadomienia administratora o wnioskach sprzedawców oraz Centrum językowe."
+    },
+    "sellerAdminNotify": {
+      "title": "Powiadomienia administratora o wnioskach sprzedawców",
+      "subtitle": "Gdy złożono publiczny wniosek sprzedawcy Aipify, Platform tworzy wewnętrzne powiadomienie z bezpośrednim linkiem do Sprzedawców i wysyła e-mail do odbiorców skonfigurowanych w Centrum komunikacji.",
+      "configured": "Odbiorcy skonfigurowani",
+      "notConfigured": "Odbiorcy nie skonfigurowani",
+      "recipientCount": "Skonfigurowani odbiorcy",
+      "sourceLabel": "Źródło konfiguracji",
+      "sourcePlatform": "Platform Centrum komunikacji",
+      "sourceNone": "Nie skonfigurowano",
+      "note": "Programy sprzedawców należące do klientów używają ustawień powiadomień firmy rekrutującej. Administratorzy Aipify nigdy nie są domyślnymi odbiorcami wniosków klientów. Brak listy odbiorców nie jest uznawany za udane powiadomienie administratora.",
+      "ownerConfirm": "Potwierdź autoryzowaną skrzynkę administratora z właścicielem, a następnie skonfiguruj ją w Platform Centrum komunikacji. Nie umieszczaj adresów na stałe w kodzie produktu.",
+      "retry": "Spróbuj ponownie",
+      "loading": "Ładowanie ustawień powiadomień",
+      "error": "Nie można załadować ustawień powiadomień administratora.",
+      "sellersLink": "Otwórz administrację sprzedawców"
     }
   },
   "sellers": {

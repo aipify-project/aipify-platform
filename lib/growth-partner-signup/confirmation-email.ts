@@ -9,6 +9,16 @@ import {
   checkCspOnboardingEmailRateLimit,
   type CspOnboardingEmailOutcome,
 } from "@/lib/certified-sales-partner/onboarding-email";
+import {
+  resolveSellerAdminNotifyRecipients,
+  type SellerAdminNotifyProgramKind,
+} from "./admin-notify-settings";
+import {
+  isSuccessfulAdminNotification,
+  recordSellerEmailDeliveryEvent,
+  type SellerEmailDeliveryEvent,
+} from "./delivery-history";
+import { buildSellerApplicationAdminHref } from "./platform-notification";
 
 export const GP_SELLER_LOGIN_URL = "https://app.aipify.ai/login";
 export const GP_SELLER_PANEL_URL = "https://app.aipify.ai/app/growth-partner";
@@ -353,21 +363,14 @@ export async function deliverGpSellerConfirmationEmail(input: {
   }
 }
 
+/** @deprecated Prefer resolveSellerAdminNotifyRecipients — kept for CSP-compatible callers. */
 export function resolveGpAdminNotifyEmails(
   raw: string | undefined = process.env.CSP_ADMIN_NOTIFY_EMAILS ?? process.env.GP_SELLER_ADMIN_NOTIFY_EMAILS,
 ): string[] {
-  if (!raw?.trim()) return [];
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const part of raw.split(/[,;\s]+/)) {
-    const email = part.trim().toLowerCase();
-    if (!email || !email.includes("@") || email.length > 254) continue;
-    if (seen.has(email)) continue;
-    seen.add(email);
-    out.push(email);
-    if (out.length >= 20) break;
-  }
-  return out;
+  return resolveSellerAdminNotifyRecipients({
+    programKind: "aipify_public",
+    platformCommunicationCenterRaw: raw,
+  }).emails;
 }
 
 export async function notifyGpAdminsOfNewApplication(input: {
@@ -375,9 +378,39 @@ export async function notifyGpAdminsOfNewApplication(input: {
   displayName: string | null;
   country: string | null;
   locale?: string | null;
-}): Promise<{ outcome: CspOnboardingEmailOutcome | "no_recipients"; recipientCount: number }> {
-  const recipients = resolveGpAdminNotifyEmails();
-  if (recipients.length === 0) return { outcome: "no_recipients", recipientCount: 0 };
+  programKind?: SellerAdminNotifyProgramKind;
+  recruitingCompanyNotifyEmails?: string[] | string | null;
+  recruitingCompanyName?: string | null;
+}): Promise<{
+  outcome: CspOnboardingEmailOutcome | "no_recipients";
+  recipientCount: number;
+  source: "platform_communication_center" | "recruiting_company_settings" | "none";
+  adminOk: boolean;
+  history: SellerEmailDeliveryEvent[];
+}> {
+  const programKind = input.programKind ?? "aipify_public";
+  const resolution = resolveSellerAdminNotifyRecipients({
+    programKind,
+    recruitingCompanyNotifyEmails: input.recruitingCompanyNotifyEmails,
+  });
+  const recipients = resolution.emails;
+  if (recipients.length === 0) {
+    const history = [
+      recordSellerEmailDeliveryEvent({
+        kind: "admin_new_application",
+        status: "no_recipients",
+        idempotencyKey: `gp-admin_new_application-${input.applicationReference}-none`,
+        recipientCount: 0,
+      }),
+    ];
+    return {
+      outcome: "no_recipients",
+      recipientCount: 0,
+      source: resolution.source,
+      adminOk: false,
+      history,
+    };
+  }
 
   const applicant = (input.displayName ?? "").trim().slice(0, 120);
   const country = (input.country ?? "").trim().toUpperCase().slice(0, 2) || null;
@@ -389,23 +422,54 @@ export async function notifyGpAdminsOfNewApplication(input: {
     .filter(Boolean)
     .join(" · ");
 
+  const adminHref = `https://app.aipify.ai${buildSellerApplicationAdminHref(input.applicationReference)}`;
+  const recruiting =
+    (input.recruitingCompanyName ?? "").trim().slice(0, 200) ||
+    (programKind === "aipify_public" ? "Aipify Group AS" : "Recruiting company");
+
   let worst: CspOnboardingEmailOutcome = "accepted";
+  const history: SellerEmailDeliveryEvent[] = [];
   for (const to of recipients) {
-    const { outcome } = await deliverGpSellerConfirmationEmail({
+    const idempotencyKey = `gp-admin_new_application-${input.applicationReference}-${to}`;
+    const { outcome, providerId } = await deliverGpSellerConfirmationEmail({
       kind: "admin_new_application",
       to,
       locale: input.locale ?? "en",
       vars: {
-        recruitingCompany: "Aipify Group AS",
+        recruitingCompany: recruiting,
         applicationReference: input.applicationReference,
         reason,
         status: "pending",
+        ctaUrl: adminHref,
       },
-      idempotencyKey: `gp-admin_new_application-${input.applicationReference}-${to}`,
+      idempotencyKey,
     });
-    if (outcome === "not_configured") return { outcome: "not_configured", recipientCount: recipients.length };
+    history.push(
+      recordSellerEmailDeliveryEvent({
+        kind: "admin_new_application",
+        status: outcome,
+        idempotencyKey,
+        recipientCount: 1,
+        providerId,
+      }),
+    );
+    if (outcome === "not_configured") {
+      return {
+        outcome: "not_configured",
+        recipientCount: recipients.length,
+        source: resolution.source,
+        adminOk: false,
+        history,
+      };
+    }
     if (outcome === "failed") worst = "failed";
     else if (outcome === "rate_limited" && worst === "accepted") worst = "rate_limited";
   }
-  return { outcome: worst, recipientCount: recipients.length };
+  return {
+    outcome: worst,
+    recipientCount: recipients.length,
+    source: resolution.source,
+    adminOk: isSuccessfulAdminNotification(worst, recipients.length),
+    history,
+  };
 }

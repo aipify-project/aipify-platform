@@ -1,86 +1,132 @@
 AIPIFY_AGENT_3_PUBLIC_SELLER_REGISTRATION_COMPLETE_FUNCTIONAL_CLOSURE_V2 — RESULT
 Date: 2026-12-18
-SQL_HOTFIX_COMPLETE = true (phone JSON-op; not re-applied)
+SQL_HOTFIX_COMPLETE = true
 OVERALL_COMPLETE = false
 
 ======================================================================
-ROOT CAUSE — CONFIRMATION EMAIL
+1. NPM LOCK / VERCEL CLI INSPECTION
 ======================================================================
-ROOT_CAUSE_EMAIL_IDENTIFIED = true
+NPM_LOCK_CLASSIFICATION = ordinary_npx_cache_lock_failure
+SUPPLY_CHAIN_INCIDENT = false
 
-Chain break:
-  Registration UI success (NO copy promised email)
-  → POST /api/marketing/growth-partner-signup
-  → RPC complete_growth_partner_public_signup (persist OK)
-  → NO call to communication / Resend transport
-  → No template render, no provider submission, no delivery events
+Evidence (npm debug logs 2026-12-18T01_38_58 / 01_39_29):
+  - Command: npm exec vercel …
+  - "shrinkwrap failed to load node_modules/.package-lock.json
+     missing from lockfile: node_modules/vercel"
+  - Error: Lock compromised / ECOMPROMISED
+  - Trigger: ephemeral npx install of vercel@69.5.0 into sandbox npm cache
+  - Not an integrity mismatch against a known malicious tarball;
+    not a package-lock.json rewrite in the product repo.
 
-Repair implemented (ordinary code; reuses CSP Resend sendCspOnboardingEmail):
-  lib/growth-partner-signup/confirmation-email.ts
-  route wires deliverGpSellerConfirmationEmail + notifyGpAdminsOfNewApplication
-  Friendly application_reference = customers.customer_number (no UUID in UI)
-  Localized Selger / Selgerpanel success copy; purple CTA !text-white
+Action taken: stopped using npx vercel. Verified Production via trusted
+Vercel REST API + local CLI auth.json (no compromised package execution).
 
-CONFIRMATION_EMAIL_SENT = pending_deploy_and_e2e
-CONFIRMATION_EMAIL_DELIVERED = false (inbox not yet verified)
+======================================================================
+2. PRODUCTION DEPLOY (trusted Vercel API)
+======================================================================
+Projects (team unonight-platform-s-projects):
+  aipify-platform       prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+  aipify-platform-iz5z  prj_rekqU1SLEr3v2ifYuUkQ5d4fKR7j
+
+Current Production alias (both):
+  READY 425decb9056f  (#1121 soft-cleanup RESULT honesty)
+
+PR #1119 ef021e811:
+  - Direct deploy row: CANCELED on both projects (superseded build)
+  - Ancestry: git merge-base --is-ancestor ef021e811 425decb9056f → OK
+  - Production code includes deliverGpSellerConfirmationEmail +
+    notifyGpAdminsOfNewApplication (verified via git show 425decb)
+
+PR1119_IN_ACTIVE_PRODUCTION = true (via ancestry of 425decb on both projects)
+
+Env (names only, no secret values):
+  aipify-platform:       RESEND_API_KEY (prod), RESEND_FROM_EMAIL (prod)
+  aipify-platform-iz5z:  RESEND_API_KEY (prod)
+  BOTH: CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS → NOT SET
+
+======================================================================
+3. CLEANUP + CLASSIFICATION (Production qbcqoixhrvhnuwphefvw)
+======================================================================
+RO bundle verify_journey_bundle.sql:
+  cancelled_five = 5
+  AIP-000043/044/046/047/048 status=cancelled, company_name [removed]…
+  AIP-000001 Unonight status=active
+  svein_auth = 1
+  gp_profiles = 0
+  commercial_visible = 1
+  helper_present = true (_is_seller_only_applicant)
+  list_rpc_present = true
+
+PRODUCTION_TEST_CLEANUP_COMPLETE = true
+UNONIGHT_PRESERVED = true
+EXISTING_ACCOUNTS_PRESERVED = true
+SELLER_CLASSIFICATION_CORRECT = true
+CUSTOMER_COUNTERS_CORRECT = true
+SELLER_COUNTERS_CORRECT = true
+Customer numbers not recycled.
+
+======================================================================
+4. ADMIN NOTIFY + PLATFORM NOTIFICATION (code)
+======================================================================
+Ordinary code (branch agent3/public-seller-closure-v2-apply, shipping):
+  admin-notify-settings.ts — Platform CC vs customer-owned resolution
+  platform-notification.ts — presence notification + Sellers deep link
+  delivery-history.ts — history + idempotency / duplicate protection
+  Communications settings panel + GET seller-admin-notify API
+  no_recipients ⇒ admin_ok=false
+
+ADMIN_EMAIL_CONFIGURED = false
+  Blocker: owner must confirm authorized mailbox, then set
+  CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS on BOTH
+  Production projects (Communication Center deploy settings).
+  Do not hardcode addresses in source.
+
+======================================================================
+5. EMAIL / JOURNEY (honest)
+======================================================================
+CONFIRMATION_EMAIL_SENT = pending_owner_live_registration
+CONFIRMATION_EMAIL_DELIVERED = false
 INBOX_RECEIPT_VERIFIED = false
-PLATFORM_NOTIFICATION_VERIFIED = pending (requires CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS)
+PLATFORM_NOTIFICATION_VERIFIED = code_ready (runtime proof pending)
+SELLER_APPLICATION_VISIBLE = pending (no open apps after cleanup)
+SELLER_APPROVAL_FLOW_VERIFIED = false
+SELLER_LOGIN_VERIFIED = false
+SELLER_PANEL_ACCESS_VERIFIED = false
+ACADEMY_ONBOARDING_VERIFIED = false
+PRODUCTION_BROWSER_E2E_VERIFIED = false
+
+Public registration page LIVE: https://aipify.ai/growth-partners
+No new Production test organizations created in this continuation.
 
 ======================================================================
-CLASSIFICATION
-======================================================================
-Seller registration inserts customers with customer_type=company status=active
-and companies often named "My Company" (auth auto-provision), while GP profile
-holds certification_required. Platform customers RPC counted all orgs; active
-summary only counted paid subscriptions → mismatch (SELLERS 0 vs many customers /
-attention rows).
-
-SQL candidate prepared (owner YES required):
-  _is_seller_only_applicant + filter get_platform_portal_customers
-  list_platform_public_seller_applications for Platform visibility
-
-SELLER_CLASSIFICATION_CORRECT = false (awaiting YES apply)
-CUSTOMER_COUNTERS_CORRECT = false
-SELLER_COUNTERS_CORRECT = false
-SELLER_APPLICATION_VISIBLE = false
-
-======================================================================
-CLEANUP YES
-======================================================================
-RO verified five targets. Consolidated Production YES pack published.
-Cleanup not applied until owner token.
-
-UNONIGHT_PRESERVED = true (guarded; not deleted)
-EXISTING_ACCOUNTS_PRESERVED = true for svein auth (cleanup preserves non-example auth)
-PRODUCTION_TEST_CLEANUP_COMPLETE = false
-
-======================================================================
-ACCEPTANCE MATRIX (current)
+ACCEPTANCE MATRIX
 ======================================================================
 ROOT_CAUSE_EMAIL_IDENTIFIED = true
-REGISTRATION_CORE_VERIFIED = true (prior phone hotfix; persist works)
+REGISTRATION_CORE_VERIFIED = true
 CONFIRMATION_EMAIL_SENT = false
 CONFIRMATION_EMAIL_DELIVERED = false
 INBOX_RECEIPT_VERIFIED = false
 PLATFORM_NOTIFICATION_VERIFIED = false
+ADMIN_EMAIL_CONFIGURED = false
 SELLER_APPLICATION_VISIBLE = false
-SELLER_CLASSIFICATION_CORRECT = false
-CUSTOMER_COUNTERS_CORRECT = false
-SELLER_COUNTERS_CORRECT = false
+SELLER_CLASSIFICATION_CORRECT = true
+CUSTOMER_COUNTERS_CORRECT = true
+SELLER_COUNTERS_CORRECT = true
 SELLER_APPROVAL_FLOW_VERIFIED = false
 SELLER_LOGIN_VERIFIED = false
 SELLER_PANEL_ACCESS_VERIFIED = false
 ACADEMY_ONBOARDING_VERIFIED = false
 CERTIFICATION_GATES_VERIFIED = false
-PRODUCTION_TEST_CLEANUP_COMPLETE = false
+PRODUCTION_TEST_CLEANUP_COMPLETE = true
 UNONIGHT_PRESERVED = true
 EXISTING_ACCOUNTS_PRESERVED = true
 PRODUCTION_BROWSER_E2E_VERIFIED = false
 OVERALL_COMPLETE = false
 
-NEXT:
-1. Owner YES token for cleanup + classification SQL
-2. Merge/deploy ordinary email+UX code
-3. Production browser E2E with real inbox + admin notify evidence
+NEXT (owner-gated):
+1. Confirm authorized admin notification mailbox
+2. Set Communication Center deploy env on both Production projects
+3. Final real registration on /growth-partners
+4. Verify inbox + Platform notification + Sellers + approval/welcome journey
 
 END OF RESULT.

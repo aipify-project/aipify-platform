@@ -11,6 +11,11 @@ import {
   notifyGpAdminsOfNewApplication,
   resolveGpSellerEmailLocale,
 } from "@/lib/growth-partner-signup/confirmation-email";
+import { recordSellerEmailDeliveryEvent } from "@/lib/growth-partner-signup/delivery-history";
+import {
+  buildSellerApplicationAdminHref,
+  recordPlatformSellerApplicationNotification,
+} from "@/lib/growth-partner-signup/platform-notification";
 import { sanitizePublicSellerSignupError } from "@/lib/growth-partner-signup/public-signup-errors";
 import { assertPublicFormSubmission, logSuspiciousSubmission } from "@/lib/public-forms/bot-protection";
 import { createClient } from "@/lib/supabase/server";
@@ -139,23 +144,61 @@ export async function POST(request: Request) {
       (await resolveApplicationReference(supabase, organizationId)) ??
       (profileId ? `SEL-${profileId.slice(0, 8).toUpperCase()}` : null);
 
-    // Application is already stored — email problems are reported, never turned into a failure.
+    // Application is already stored — email/notification problems are reported, never failures.
+    const sellerAdminHref = buildSellerApplicationAdminHref(applicationReference ?? "");
     const emailDelivery: {
       receipt: string;
       admin: string;
       admin_recipient_count: number;
+      admin_source: string;
       provider_id?: string;
       admin_ok: boolean;
       receipt_ok: boolean;
+      platform_notification_ok: boolean;
+      platform_notification_id?: string;
+      history: unknown[];
     } = {
       receipt: "no_email",
       admin: "not_attempted",
       admin_recipient_count: 0,
+      admin_source: "none",
       admin_ok: false,
       receipt_ok: false,
+      platform_notification_ok: false,
+      history: [],
     };
 
+    if (ok && applicationReference) {
+      const platformNotify = await recordPlatformSellerApplicationNotification({
+        applicationReference,
+        displayName: payload.full_name,
+        country: payload.country,
+      });
+      emailDelivery.platform_notification_ok = platformNotify.ok;
+      if (platformNotify.ok) {
+        emailDelivery.platform_notification_id = platformNotify.notificationId;
+        emailDelivery.history.push(
+          recordSellerEmailDeliveryEvent({
+            kind: "platform_notification",
+            status: "recorded",
+            idempotencyKey: platformNotify.dedupeKey,
+            recipientCount: 1,
+          }),
+        );
+      } else {
+        emailDelivery.history.push(
+          recordSellerEmailDeliveryEvent({
+            kind: "platform_notification",
+            status: "failed",
+            idempotencyKey: `gp-platform-notif-${applicationReference}`,
+            recipientCount: 0,
+          }),
+        );
+      }
+    }
+
     if (ok && user.email) {
+      const receiptKey = `gp-application_received-${user.id}-${profileId ?? organizationId ?? "unknown"}`;
       const receipt = await deliverGpSellerConfirmationEmail({
         kind: "application_received",
         to: user.email,
@@ -166,11 +209,20 @@ export async function POST(request: Request) {
           applicationReference,
           status: "pending",
         },
-        idempotencyKey: `gp-application_received-${user.id}-${profileId ?? organizationId ?? "unknown"}`,
+        idempotencyKey: receiptKey,
       });
       emailDelivery.receipt = receipt.outcome;
       emailDelivery.receipt_ok = receipt.outcome === "accepted";
       if (receipt.providerId) emailDelivery.provider_id = receipt.providerId;
+      emailDelivery.history.push(
+        recordSellerEmailDeliveryEvent({
+          kind: "application_received",
+          status: receipt.outcome,
+          idempotencyKey: receiptKey,
+          recipientCount: 1,
+          providerId: receipt.providerId,
+        }),
+      );
 
       if (applicationReference) {
         const adminNotify = await notifyGpAdminsOfNewApplication({
@@ -178,12 +230,14 @@ export async function POST(request: Request) {
           displayName: payload.full_name,
           country: payload.country,
           locale: preferredLocale,
+          programKind: "aipify_public",
         });
         // no_recipients / not_configured are NOT successful administrator notification.
         emailDelivery.admin = adminNotify.outcome;
         emailDelivery.admin_recipient_count = adminNotify.recipientCount;
-        emailDelivery.admin_ok =
-          adminNotify.outcome === "accepted" && adminNotify.recipientCount > 0;
+        emailDelivery.admin_source = adminNotify.source;
+        emailDelivery.admin_ok = adminNotify.adminOk;
+        emailDelivery.history.push(...adminNotify.history);
       }
     }
 
@@ -191,9 +245,7 @@ export async function POST(request: Request) {
       ...(data && typeof data === "object" ? (data as Record<string, unknown>) : { data }),
       application_reference: applicationReference,
       email_delivery: emailDelivery,
-      seller_admin_href: applicationReference
-        ? `/platform/sellers?application=${encodeURIComponent(applicationReference)}`
-        : "/platform/sellers",
+      seller_admin_href: sellerAdminHref,
     });
   } catch {
     return NextResponse.json({ ok: false, error: GENERIC_SIGNUP_ERROR }, { status: 500 });

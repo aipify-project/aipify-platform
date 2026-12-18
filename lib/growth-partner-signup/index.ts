@@ -6,6 +6,18 @@ export {
   renderGpSellerConfirmationEmail,
   resolveGpSellerEmailLocale,
 } from "./confirmation-email";
+export {
+  describeAdminNotifyConfiguration,
+  resolveSellerAdminNotifyRecipients,
+} from "./admin-notify-settings";
+export {
+  buildSellerApplicationAdminHref,
+  recordPlatformSellerApplicationNotification,
+} from "./platform-notification";
+export {
+  isSuccessfulAdminNotification,
+  recordSellerEmailDeliveryEvent,
+} from "./delivery-history";
 
 export type GrowthPartnerTrainingModule = {
   moduleKey: string;
