@@ -71,4 +71,18 @@ EXISTING_ACCOUNT_REGISTRATION_VERIFIED = false
 PRODUCTION_E2E_VERIFIED = false
 OVERALL_COMPLETE = false
 
+Remaining Production gaps found 2026-12-18 after SQL apply:
+- aipify.ai draft POST/GET works with opaque HttpOnly cookie
+- app.aipify.ai hosts the apply form, but draft POST returns 503 because
+  Production aipify-platform has UPSTASH_REDIS_REST_URL without token and
+  no Core Redis pair. Cross-host GET of a marketing-issued draft returns 404.
+- /platform/sellers overview did not list public applications even though
+  GET /api/platform/sellers/public-applications and
+  list_platform_public_seller_applications() exist.
+App-host draft proxy + Platform applications list are prepared on
+agent3/seller-apply-cross-host-and-platform-visibility. Live apply,
+confirmation email, approval and seller access still require an owner
+Production journey. Do not submit the currently signed-in existing
+customer application from this agent session.
+
 END OF RESULT.

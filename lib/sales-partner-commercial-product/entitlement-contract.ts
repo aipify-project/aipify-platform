@@ -8,9 +8,12 @@
  * tenant_modules.sales_partner_commercial is a projection adapter materialised by
  * activate_sales_partner_commercial_license_from_payment (Agent 1 fulfillment).
  * Module row alone must NEVER grant commercial access or branding write.
- * Branding write assert must require license SoR (Agent 4 YES_AGENT4_V20…);
- * until that gate lands, Production branding still checks is_tenant_module_enabled,
- * so missing projection is a fulfillment defect — not a reason to remove the check.
+ * Branding write assert uses license SoR on Staging and Production.
+ * Stored program_key may be tenant_commercial (merchant writers) or
+ * tenant_sales_partner_program (paid activation). Projection must match
+ * kind=tenant_commercial and either stored key. Do not rename existing keys.
+ * Missing module projection remains a fulfillment defect for adapters that
+ * still read tenant_modules. Module row alone must never grant access.
  *
  * CSP Growth Partners remain on partner_identity — separate plane.
  */
@@ -24,6 +27,12 @@ export const SALES_PARTNER_COMMERCIAL_ENTITLEMENT_SOR = {
   licenseSnapshotRpc: "get_sales_partner_program_license_snapshot" as const,
   programKey: "tenant_sales_partner_program" as const,
   brandingProgramKey: "tenant_commercial" as const,
+  acceptedStoredProgramKeys: [
+    "tenant_commercial",
+    "tenant_sales_partner_program",
+  ] as const,
+  moduleProjectionMatchesKind: true,
+  moduleProjectionMustNotRenameProgramKey: true,
   kind: "tenant_commercial" as const,
   moduleProjectionKey: "sales_partner_commercial" as const,
   moduleProjectionRole: "fulfillment_projection_required_for_legacy_branding_gate" as const,

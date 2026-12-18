@@ -1,0 +1,35 @@
+AIPIFY — AGENT 1 → AGENT 2 HANDOFF
+Staging demo merchant subscription and entitlement
+19 December 2026
+
+Environment: Staging Core auedugihkduoaikfusqe
+No Production changes.
+
+Merchant organization: 063c4962-5c3e-4137-88c4-cc304004a436
+Program: df3c8a55-6865-4336-901a-25f886f6a4ed · kind=tenant_commercial · active
+License: 58c229da-b278-4a40-b729-ae9eacb2ad4c
+  status=active · source=internal_system · max_active_sellers=100
+
+Preserved:
+- capacity 100
+- published products 2
+- published terms version 1
+- stored program_key=tenant_commercial (not renamed)
+
+Verified:
+- APP commercial panel access uses the license snapshot; status=active is operational
+- capacity active_seller_count=2 · seats_remaining=98
+- variants JSON setter/list re-verify PASS and original variants restored
+- seller B product materials ok; other-program packages denied
+
+Known gap:
+- tenant_modules.sales_partner_commercial projection is still absent
+- live helper still requires program_key=tenant_sales_partner_program
+- candidate dual-key projection SQL is prepared and YES-blocked
+- recruitment landing row remains absent on this demo merchant
+- landing fixture a001 is the published recruitment/terms v2 merchant
+
+Agent 2 may use this Staging merchant for APP commercial panel testing against
+the existing operational license snapshot.
+
+END OF HANDOFF.

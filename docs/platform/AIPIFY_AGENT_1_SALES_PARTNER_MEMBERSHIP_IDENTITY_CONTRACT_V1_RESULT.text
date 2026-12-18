@@ -1,0 +1,150 @@
+AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT
+Owner: Agent 1 | 2026-12-18
+OVERALL_COMPLETE=false
+Feature owner: PARTNERS / tenant commercial APP
+
+P0 — SALES PARTNER AUTHORIZED COMPANY MEMBERSHIP CONSISTENCY
+
+1. CANONICAL IDENTITY CONTRACT
+- Auth user: auth.users.id = auth.uid()
+- Seller membership identity: sales_partner_program_memberships.seller_user_id
+  MUST equal that Auth user id
+- Seller organization / merchant organization:
+  sales_partner_programs.owner_tenant_id = organizations.id = customers.id
+- Authorized company id returned to sellers and Agent 7:
+  owner_tenant_id (company_id)
+- companies.id is a separate legacy key; public.users.company_id points there
+- public.users.id vs auth_user_id: membership key is never public.users.id
+  unless uniquely mapped to auth_user_id
+- CSP partner profile auth_user_id is partner identity, not a merchant membership
+
+2. ROOT CAUSE
+- Checkout stored aipify_customer_id (= organization/customer id) and the
+  license webhook passed that value as p_owner_user_id
+- activate_sales_partner_commercial_license_from_payment inserted
+  p_owner_user_id as program_owner.seller_user_id with no Auth check
+- activate_sales_partner_seller_seat trusted the caller UUID
+- list_seller_authorized_companies correctly filters seller_user_id = auth.uid()
+  and role=seller
+- Production therefore returns companies=[] : the only membership is
+  program_owner and its seller_user_id is the organization id
+- Agent 7 Production testing observed the same mismatch
+
+3. EXISTING RECORDS REVIEWED BEFORE ANY MIGRATION
+Staging auedugihkduoaikfusqe:
+- memberships=7 · auth ids=5 · org/customer ids=0 · unresolved=2
+- remap candidates=0
+Production qbcqoixhrvhnuwphefvw (read-only after Staging verification):
+- memberships=1 · program_owner · seller_user_id = organization/customer id
+- active tenant_commercial sellers=0
+- helper absent · identity trigger absent
+- owner organization is not uniquely mapped to one Auth user
+No organization IDs were rewritten. Production rows were not changed.
+
+4. WRITER AND RPC CORRECTION
+YES executed: YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
+SQL commit: 5d074befe40027dca944caf1e02f9b0f4b92a2d1
+SQL: supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+SHA256: a2a4f712e0ae45fca6c2cfe8029a8554013a5068a72d7130a84583b0c6a1037e
+Rollback SHA256: 56a8ca246fd9e74a99f254fc53e45e01421e1b3b992d0abe991e011a07fa6036
+Verify SHA256: 7a046ab099c0fe875e07ee72cf1bd574fe1ed719dfe7fe341dcb5fd4805e63fe
+Checksums matched live files before Staging apply.
+Staging apply: LIVE on auedugihkduoaikfusqe
+Production apply: NOT RUN
+
+Ordinary code on this branch (deploy with PR when checks are green):
+- Checkout metadata includes aipify_auth_user_id from the session Auth user
+- License webhook uses aipify_auth_user_id and never customer/organization id
+- Application decide trusts Core membership and ignores client sellerUserId
+
+5. STAGING POST-APPLY VERIFY (re-run 18.12.2026)
+- helper/trigger present
+- invite create/accept present; accept uses auth.uid()
+- seat/authz/decide/license contain _sp_canonical_auth_user_id
+- remaining org/customer membership ids = 0
+- active tenant sellers with canonical auth = 4
+- memberships restored to 7 after isolated journey cleanup
+
+6. STAGING JOURNEY (isolated fixtures, cleaned, re-run 18.12.2026)
+PASS license activation with Auth owner; owner membership stores Auth id
+PASS payment_ref retry is idempotent
+PASS license activation with organization id as owner creates no org-id membership
+PASS identity trigger and seat writer reject organization IDs
+PASS Auth seller sees own merchant company; owner sees 0; non-member sees 0
+PASS existing seller A sees landing merchant only
+PASS existing seller B sees both authorized merchant organizations
+PASS cross-organization isolation
+PASS invite create, duplicate pending prevention, accept stores invitee Auth id
+PASS invitee sees landing merchant company
+PASS application submit, idempotent replay, approve stores applicant Auth id
+PASS approved seller sees landing merchant company
+PASS existing membership regression after cleanup
+PASS pending invitations restored to 1
+
+Email-bound invitation / application / approval re-verify:
+PASS invitee email matches Auth user
+PASS unauthenticated accept rejected
+PASS accept membership.seller_user_id = invitee auth.uid()
+PASS accepted_user_id = invitee auth.uid()
+PASS invitee authorized for issuing merchant only
+PASS Agent 7 helper true for own org / false for other org
+PASS application approval membership.seller_user_id = applicant Auth id
+PASS approved seller authorized for issuing merchant
+PASS cleanup restored memberships=7 and pending invitations=1
+PASS existing seller A/B authorized-company visibility after cleanup
+PASS landing owner still sees companies=[]; unauthenticated RPC unauthorized
+
+Checkout APP path: ordinary checkout/webhook code is prepared and unit-tested.
+Live Stripe checkout on the deployed APP is not part of this Core Staging apply.
+
+7. AGENT 7 COORDINATION
+See docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDINATION.text
+- _csp_partner_authorized_for_org follows list_seller_authorized_companies
+- existing seller A authorized for own merchant org = true; other org = false
+- eligible Academy catalog fail-closed: Staging tenant sellers have CSP status
+  suspended/terminated; company course remains unpublished
+- company-issued certificate issuer still requires explicit merchant issuer
+- product materials for authorized seller return ok; other program packages denied
+- Staging company-course issuer still does not match an auth seller program
+- company-issued certificate issuer still requires explicit merchant issuer
+- Identity SQL does not create seller memberships and does not publish courses
+- No Production seller membership was inserted to unblock Academy tests
+
+8. STAGING / PRODUCTION GATES
+- Staging SQL apply: LIVE
+- Staging post-apply verification: PASS
+- Production identity SQL: LIVE after YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
+- Production invite writer: LIVE after YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+- Production data correction: not performed; owner organization id left unchanged
+- Ordinary webhook/checkout/decide code merged in PR #1159 and deployed
+- Full Production apply RESULT:
+  docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_APPLY_RESULT.text
+
+9. TESTS
+- membership-identity-contract.test.ts PASS
+- seller-authorized-companies-load.test.ts PASS
+- v7-lifecycle.test.ts PASS
+- app-commerce-v1.test.ts PASS
+- webhook-event-mapping.test.ts PASS
+- certificate-issuer.test.ts PASS
+VISUAL_QA_BLOCKED for authenticated seller browser UI
+
+10. YES PACKS
+Staging (executed): docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_STAGING_YES_PACK.text
+Production identity: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK.text
+Consolidated Production: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/8d34f05cf553a4a54b98bfe39fba155bd11912af/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
+GITHUB_PRODUCTION_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/612f4ba617ae9dbc4614957aabece18dbbc31086/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK.text
+GITHUB_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
+GITHUB_CONSOLIDATED_PRODUCTION_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/8d34f05cf553a4a54b98bfe39fba155bd11912af/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
+
+OVERALL_COMPLETE=false until a real Auth seller membership exists on the
+issuing merchant organization through invite-accept or application-approve,
+and Agent 7 company-course SHOW / company-issued certificate / product-specific
+sales-right journey is verified on that corrected contract.
+
+END OF RESULT.

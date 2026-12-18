@@ -7,6 +7,11 @@ import {
 
 assert.equal(SALES_PARTNER_COMMERCIAL_ENTITLEMENT_SOR.moduleAloneGrantsAccess, false);
 assert.equal(SALES_PARTNER_COMMERCIAL_ENTITLEMENT_SOR.brandingAssertMustUse, "license_sor");
+assert.equal(SALES_PARTNER_COMMERCIAL_ENTITLEMENT_SOR.moduleProjectionMustNotRenameProgramKey, true);
+assert.deepEqual(
+  [...SALES_PARTNER_COMMERCIAL_ENTITLEMENT_SOR.acceptedStoredProgramKeys],
+  ["tenant_commercial", "tenant_sales_partner_program"],
+);
 assert.ok(
   SALES_PARTNER_COMMERCIAL_ENTITLEMENT_SOR.authoritativeTables.includes(
     "sales_partner_program_licenses",

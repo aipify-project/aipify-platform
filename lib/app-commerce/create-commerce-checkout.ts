@@ -25,6 +25,8 @@ export type CommerceCheckoutContext = {
   offerId: string;
   customerId: string;
   organizationId: string;
+  /** Authenticated payer. Stored as Stripe metadata for membership identity. */
+  authUserId?: string | null;
   customerEmail?: string | null;
   successUrl: string;
   cancelUrl: string;
@@ -232,6 +234,7 @@ export async function createAppCommerceCheckout(
       metadata: {
         aipify_customer_id: input.customerId,
         customer_id: input.customerId,
+        aipify_auth_user_id: input.authUserId ?? "",
         aipify_org_id: input.organizationId,
         csp_customer_org_id: input.organizationId,
         commerce_offer_id: matched.price.offerId,

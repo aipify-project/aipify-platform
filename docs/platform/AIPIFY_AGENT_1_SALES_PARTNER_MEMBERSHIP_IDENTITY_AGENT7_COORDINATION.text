@@ -1,0 +1,52 @@
+AIPIFY — AGENT 1 → AGENT 7 COORDINATION
+Sales Partner membership identity contract — authorized companies
+19 December 2026
+
+================================================================================
+OWNERSHIP
+================================================================================
+Agent 1 owns list_seller_authorized_companies and tenant_commercial memberships.
+Agent 7 consumes that RPC via _csp_partner_authorized_for_org.
+No competing authorized-companies RPC.
+
+================================================================================
+CANONICAL CONTRACT
+================================================================================
+- membership.seller_user_id = auth.users.id = auth.uid()
+- merchant organization = sales_partner_programs.owner_tenant_id
+  = organizations.id = customers.id
+  = list_seller_authorized_companies.companies[].company_id
+  = csp_academy_courses.issuer_organization_id
+- companies.id is a separate legacy key and is never the membership identity
+- Authorized companies require role=seller, status=active, kind=tenant_commercial
+- program_owner membership does not grant seller authorized companies
+
+================================================================================
+STAGING RE-VERIFY 19.12.2026
+================================================================================
+- Email-bound invite accept and application approval again stored canonical Auth seller memberships
+- Isolated journey rows were cleaned; Staging memberships restored to 8
+- Existing seller A still sees only the landing merchant company
+- Existing seller B still sees both of that seller's authorized merchant companies
+- Product materials for authorized seller B return ok
+- Packages for another merchant program return seller_not_active
+- Staging tenant-seller CSP profiles still fail-close catalog with partner_not_eligible
+- A company course issued by merchant 063c4962-5c3e-4137-88c4-cc304004a436 is now published
+- Catalog SHOW remains blocked by ineligible CSP status, not by membership identity
+- Agent 1 did not publish or unpublish Academy courses
+
+================================================================================
+PRODUCTION
+================================================================================
+- identity helper LIVE · invite writer LIVE
+- memberships=1 · program_owner · seller_user_id is still the merchant organization id
+- active tenant_commercial sellers=0
+- published terms=0 · published landings=0
+- owner organization id was not rewritten
+- no Production seller membership was inserted
+
+Notify Agent 7 immediately only after a legitimate authorized Production seller
+Auth membership exists. That membership must come from merchant invite-accept or
+application-approve after terms and landing are published. Do not insert it manually.
+
+END OF COORDINATION NOTE.

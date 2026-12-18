@@ -9224,6 +9224,50 @@
       "retry": "Prøv igen",
       "close": "Luk",
       "unread": "Ulæst"
+    },
+    "publicApplications": {
+      "title": "Ansøgninger til Aipifys sælgerprogram",
+      "subtitle": "Gennemgå ansøgninger fra det offentlige sælgerprogram. En indsendt ansøgning giver ikke salgsret eller ekstra kontoadgang.",
+      "loading": "Indlæser sælgeransøgninger",
+      "retry": "Prøv igen",
+      "countLabel": "Ansøgninger",
+      "emptyTitle": "Ingen sælgeransøgninger endnu",
+      "emptyBody": "Når nogen ansøger via det offentlige sælgerprogram, vises ansøgningen her til gennemgang.",
+      "emptyAction": "Åbn sælgerprogramsiden",
+      "errorTitle": "Sælgeransøgningerne kunne ikke indlæses",
+      "errorBody": "Noget uventet skete. Vores team er underrettet. Prøv igen.",
+      "forbiddenTitle": "Ingen adgang til sælgeransøgninger",
+      "forbiddenBody": "Du har ikke adgang til at gennemgå offentlige sælgeransøgninger. Bed en Super Admin om adgang ved behov.",
+      "colReference": "Reference",
+      "colApplicant": "Ansøger",
+      "colCompany": "Virksomhed",
+      "colCountry": "Land",
+      "colStatus": "Ansøgningsstatus",
+      "colCertification": "Certificering",
+      "colSubmitted": "Indsendt",
+      "unnamedApplicant": "Ansøger uden visningsnavn",
+      "notReported": "Ikke rapporteret",
+      "dateEmpty": "—",
+      "dateInvalid": "Dato utilgængelig",
+      "privacyFallback": "Gennemgå kun de oplysninger, der er nødvendige for at behandle ansøgningen.",
+      "highlighted": "Valgt ansøgning",
+      "partnerStatus": {
+        "certification_required": "Certificering påkrævet",
+        "pending": "Afventer gennemgang",
+        "approved": "Godkendt",
+        "certified": "Certificeret",
+        "active": "Aktiv",
+        "suspended": "Suspenderet",
+        "rejected": "Afvist",
+        "unknown": "Status utilgængelig"
+      },
+      "certificationStatus": {
+        "pending": "Afventer",
+        "in_progress": "I gang",
+        "certified": "Certificeret",
+        "failed": "Ikke certificeret",
+        "unknown": "Status utilgængelig"
+      }
     }
   },
   "driftHub": {
