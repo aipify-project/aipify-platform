@@ -9,15 +9,45 @@ import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-co
 import { createClient } from "@/lib/supabase/server";
 import {
   generateCommissionTermsDocument,
+  projectCommissionTermsFactsFromCore,
   type CommissionTermsGenerationFacts,
+  type MerchantCommissionFactRow,
 } from "@/lib/kompis-document";
+import { coreProductRowToApiDraft } from "@/lib/sales-partner-commercial-product/product-commission-core";
+import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/product-commission-register";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
+async function loadMerchantCommissionFactRows(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+): Promise<MerchantCommissionFactRow[]> {
+  if (!PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED) return [];
+  const { data, error } = await supabase.rpc("list_sales_partner_merchant_products", {
+    p_program_key: "tenant_commercial",
+    p_published_only: true,
+  });
+  if (error) return [];
+  const payload = (data ?? {}) as { rows?: Record<string, unknown>[] };
+  if (!Array.isArray(payload.rows)) return [];
+  return payload.rows.map((row) => {
+    const mapped = coreProductRowToApiDraft(row);
+    return {
+      productName: mapped.draft.productName,
+      currency: mapped.draft.currency,
+      mode: mapped.draft.mode,
+      fixedAmountMajor: mapped.draft.fixedAmountMajor,
+      percentRate: mapped.draft.percentRate,
+      earningTrigger: mapped.draft.earningTrigger,
+      publicationStatus: mapped.draft.publicationStatus,
+      isSubscriptionProduct: mapped.draft.isSubscriptionProduct,
+    };
+  });
+}
+
 /**
  * One-click Kompis commission-terms generation.
- * Feature owner: CUSTOMER APP. Facts must come from Core / verified org context —
- * never invent rates. Does not auto-publish or write drafts until the client confirms.
+ * Feature owner: CUSTOMER APP. Facts from Core program rules + configured
+ * merchant product commissions — never invent rates. Does not auto-publish.
  */
 export async function POST(request: Request) {
   try {
@@ -42,49 +72,43 @@ export async function POST(request: Request) {
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     const sourceLocale =
       typeof body?.sourceLocale === "string" && body.sourceLocale.trim()
-        ? body.sourceLocale.trim().toLowerCase()
+        ? body.sourceLocale.trim()
         : "no";
 
-    // Prefer client-supplied verified facts from the settings workspace load;
-    // never invent missing commercial values.
-    const facts: CommissionTermsGenerationFacts = {
+    const companyFromBody =
+      typeof body?.companyDisplayName === "string" ? body.companyDisplayName : null;
+    const companyDisplayName =
+      companyFromBody?.trim() ||
+      access.context.workspace_name?.trim() ||
+      access.context.licensed_to?.trim() ||
+      null;
+
+    const merchantRows = await loadMerchantCommissionFactRows(supabase);
+
+    // Core qualification + payout defaults always; rates only when configured.
+    let facts: CommissionTermsGenerationFacts = projectCommissionTermsFactsFromCore({
       sourceLocale,
-      companyDisplayName:
-        typeof body?.companyDisplayName === "string" ? body.companyDisplayName : null,
+      companyDisplayName,
       payingEntityName:
         typeof body?.payingEntityName === "string" ? body.payingEntityName : null,
-      monthlyQualificationRule:
-        typeof body?.monthlyQualificationRule === "string"
-          ? body.monthlyQualificationRule
-          : null,
-      annualQualificationRule:
-        typeof body?.annualQualificationRule === "string"
-          ? body.annualQualificationRule
-          : null,
-      variantRateSummaries: Array.isArray(body?.variantRateSummaries)
-        ? body.variantRateSummaries.filter(
-            (row): row is string => typeof row === "string" && row.trim().length > 0,
-          )
-        : [],
+      merchantRows,
       payoutPolicySummary:
         typeof body?.payoutPolicySummary === "string" ? body.payoutPolicySummary : null,
       refundPolicySummary:
         typeof body?.refundPolicySummary === "string" ? body.refundPolicySummary : null,
-      freeTrialQualifies:
-        typeof body?.freeTrialQualifies === "boolean" ? body.freeTrialQualifies : null,
-      oneTimeCommissionOnly:
-        typeof body?.oneTimeCommissionOnly === "boolean"
-          ? body.oneTimeCommissionOnly
-          : null,
-    };
+    });
 
-    // Org display name fallback from resolved APP context when client omits it.
-    if (!facts.companyDisplayName) {
-      const orgName =
-        access.context.workspace_name?.trim() ||
-        access.context.licensed_to?.trim() ||
-        null;
-      if (orgName) facts.companyDisplayName = orgName;
+    // Optional explicit rate summaries from a verified settings load — never invent.
+    if (Array.isArray(body?.variantRateSummaries)) {
+      const extras = body.variantRateSummaries.filter(
+        (row): row is string => typeof row === "string" && row.trim().length > 0,
+      );
+      if (extras.length > 0) {
+        facts = {
+          ...facts,
+          variantRateSummaries: [...facts.variantRateSummaries, ...extras],
+        };
+      }
     }
 
     const result = generateCommissionTermsDocument(facts);
@@ -96,6 +120,7 @@ export async function POST(request: Request) {
           clarifications: result.clarifications,
           usedFacts: result.usedFacts,
           autoPublished: false,
+          coreFactsProjected: true,
         },
         { status: 422, headers: NO_STORE },
       );
@@ -111,6 +136,7 @@ export async function POST(request: Request) {
         legalReviewRecommended: true,
         autoPublished: false,
         financialSeparation: result.financialSeparation,
+        coreFactsProjected: true,
       },
       { headers: NO_STORE },
     );

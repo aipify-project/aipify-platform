@@ -1,51 +1,62 @@
 AIPIFY_AGENT_2_KOMPIS_INTELLIGENT_DOCUMENT_CREATION_AND_TRANSLATION_COMPLETE_V1_RESULT
-Agent 2 | 2026-12-18 | IN PROGRESS (started immediately after KC Production A/B)
+Agent 2 | 2026-12-18 | IN PROGRESS (independent of KC browser login)
 
 KC V2 Production prerequisite:
   A Pack E + B durable TX APPLIED (qbcqoixhrvhnuwphefvw)
-  C bulk PASS NOT activated (authenticated browser E2E blocked at login)
-  OVERALL_COMPLETE(KC)=false — see AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2_PRODUCTION_RESULT.text
+  C bulk PASS NOT activated — owner browser handoff prepared
+    docs/architecture/AIPIFY_AGENT_2_KC_V2_PRODUCTION_BROWSER_LOGIN_HANDOFF.text
+  Paid translation YES scope + cost prepared (mock ≠ proof)
+    docs/architecture/AIPIFY_AGENT_2_KC_V2_PAID_TRANSLATION_USAGE_APPROVAL_SCOPE.text
+    Token: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 · hard_cap_usd=1.00
+  OVERALL_COMPLETE(KC)=false
   Seller #1098 owner QA: not claimed
 
 ════════════════════════════════════════════════════════════════════════
-DELIVERED THIS CONTINUATION (ordinary code)
+DELIVERED THIS CONTINUATION
 ════════════════════════════════════════════════════════════════════════
 lib/kompis-document/
-  business-languages.ts — GLC suggestions + extended catalog (pt-BR, ja, th, ar RTL, hi, zh-Hans/Hant);
-    independent of UI locale; not a closed seven-language whitelist
-  commission-terms-generate.ts — one-click generation from facts only; fail-closed clarifications;
-    seven sections; legal review flag; financial separation guard
-  tests: missing facts · complete generation · language merge
+  core-commission-facts.ts — project monthly/annual qualification from Core
+    commission-rules (second monthly payment · first annual payment);
+    merchant/variant rate summaries only when configured; no tenant hardcodes
+  business-language-search.ts — searchable selection; non-GLC tags allowed
+  business-language-persist.ts — persist via GLC draft-store + document locales
+  document-translation.ts — prepare plan; paid gated; financial token preserve check
+  tests (7 pass): missing facts · generation · language merge · Core qualification
+    · placeholder tenant projection · search/selection · translation gate
 
-APP:
-  POST /api/app/sales-partner/seller-commission-terms/generate
-  Primary CTA generate complete terms on SalesPartnerSellerCommissionTermsAdminPanel
-  Content locale list merges business catalog (GLC + extended)
-  i18n en/no/sv/da/pl/uk/es generateComplete*
+APP APIs:
+  POST …/seller-commission-terms/generate — server-side Core fact projection
+  POST …/seller-commission-terms/translate/prepare — dry-run; never starts paid
+  GET|PUT …/seller-commission-terms/business-languages — search + persist selection
+
+UI:
+  Translate prepare calls prepare API + persists selected business languages
+  ContentLanguageCombobox already searchable over GLC+extended catalog
+
+Unonight E2E (fixture path, no hardcoding):
+  Unit proof uses NETTSTED_NAVN + Core qualifyFixedCommission reasons
+  Live tenant browser generate→translate→save→reload→preview→publish: PENDING
+    (writes gate + authenticated APP session + paid TX YES)
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS (honest)
 ════════════════════════════════════════════════════════════════════════
-CORE_REUSE_VERIFIED=true (reuses seller-commission-terms + KC translation gates)
-DOCUMENT_GENERATION_RUNTIME_VERIFIED=partial (unit + API; authenticated browser pending)
+CORE_REUSE_VERIFIED=true
+DOCUMENT_GENERATION_RUNTIME_VERIFIED=partial (unit + Core projection API)
 ONE_CLICK_EDITOR_VERIFIED=partial (UI wired; live tenant E2E pending)
-TENANT_BUSINESS_LANGUAGES_VERIFIED=partial (catalog merge unit)
-NON_GLC_SOURCE_VERIFIED=false
-NON_GLC_TRANSLATION_VERIFIED=false
-DURABLE_TRANSLATION_VERIFIED=reuse_kc_store (KC durable jobs on Production; document jobs not yet wired)
-FINANCIAL_INVARIANTS_VERIFIED=true (unit — no invented rates; clarifications when missing)
-VERSIONED_PUBLISH_VERIFIED=false
-TENANT_ISOLATION_VERIFIED=false (API authz uses existing APP portal gates; cross-tenant E2E pending)
-COST_ENTITLEMENT_VERIFIED=false
+TENANT_BUSINESS_LANGUAGES_VERIFIED=partial (search+persist unit/API)
+NON_GLC_SOURCE_VERIFIED=partial (unit selection; live pending)
+NON_GLC_TRANSLATION_VERIFIED=false (paid provider blocked — see YES scope)
+DURABLE_TRANSLATION_VERIFIED=prepare_only (KC store reused; paid not started)
+FINANCIAL_INVARIANTS_VERIFIED=true (unit)
+VERSIONED_PUBLISH_VERIFIED=false (live publish pending writes activation)
+TENANT_ISOLATION_VERIFIED=partial (APP portal authz)
+COST_ENTITLEMENT_VERIFIED=false (awaiting YES_KC_DOC_PAID_TRANSLATION_PROOF_V1)
 STAGING_E2E_VERIFIED=false
 PRODUCTION_E2E_VERIFIED=false
-CODE_LIVE=false
+CODE_LIVE=pending_stamp
 OVERALL_COMPLETE=false
-
-Next:
-  Project Core variant commission facts into generate API (Agent 1 surfaces)
-  Wire document translation jobs to KC durable store
-  Authenticated Staging/Production browser E2E + screenshots
-  Unonight fixture path without live customer publish
+  Remaining: owner KC browser handoff · paid TX YES · authenticated Unonight
+  APP E2E (generate/translate/save/reload/preview/publish) without hardcoding
 
 END

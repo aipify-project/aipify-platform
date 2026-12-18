@@ -1,0 +1,66 @@
+AIPIFY_AGENT_2 — Knowledge Center V2 Production browser login handoff
+Agent 2 | 2026-12-18 | Owner action required (no secrets in chat)
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+Production Packs A + B are applied. Pack C (bulk authenticated actor E2E PASS)
+must not be activated until authenticated Production browser E2E succeeds.
+
+This handoff asks the owner to complete login in their own browser session.
+Never paste passwords, MFA codes, recovery codes, or session cookies/tokens
+into chat, tickets, or agent prompts.
+
+════════════════════════════════════════════════════════════════════════
+OWNER STEPS (browser only)
+════════════════════════════════════════════════════════════════════════
+1. Open a private/incognito window (recommended) on the machine that can
+   complete Aipify Platform Admin login + MFA.
+
+2. Navigate to:
+   https://app.aipify.ai/login
+
+3. Sign in with your Platform Admin identity using the normal UI flow
+   (password + MFA as required). Do not share credentials with the agent.
+
+4. After login succeeds, open exactly:
+   https://app.aipify.ai/platform/knowledge/evolution-center
+
+5. Confirm the Evolution Center loads (not redirected back to /login).
+
+6. Reply in this chat with ONLY:
+   - KC_BROWSER_SESSION_READY=true
+   - Whether Evolution Center UI is visible (yes/no)
+   - Optional: screenshot of the Evolution Center shell (no secrets)
+
+Do NOT include:
+   - passwords
+   - MFA / TOTP codes
+   - recovery codes
+   - Authorization headers
+   - cookies / session tokens
+   - raw localStorage dumps
+
+════════════════════════════════════════════════════════════════════════
+WHAT THE AGENT WILL DO AFTER READY
+════════════════════════════════════════════════════════════════════════
+With owner confirmation that the Production session is live in the browser
+the agent can drive:
+
+1. Authenticated Production FAQ/Articles Evolution Center UI E2E
+2. Isolation checks (platform vs public_aipify vs app)
+3. Only then evaluate Pack C bulk PASS (env-gated; no blind PASS)
+4. Real translation proof remains a separate paid-provider gate
+   (see AIPIFY_AGENT_2_KC_V2_PAID_TRANSLATION_USAGE_APPROVAL_SCOPE.text)
+
+════════════════════════════════════════════════════════════════════════
+CURRENT STATUS
+════════════════════════════════════════════════════════════════════════
+Production A (Pack E): APPLIED
+Production B (durable translation store): APPLIED
+Production C (bulk PASS): NOT_ACTIVATED — awaiting this handoff
+OVERALL_COMPLETE(KC V2)=false
+Seller #1098 owner QA: separate / not claimed
+Website Kompis Public Chain: untouched
+
+END
