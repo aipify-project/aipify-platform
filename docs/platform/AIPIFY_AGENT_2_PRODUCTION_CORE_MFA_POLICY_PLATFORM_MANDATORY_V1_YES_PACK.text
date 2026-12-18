@@ -114,7 +114,13 @@ Rollback restores the captured live Production bodies:
   Owner Policy V2 requires + Login Repair V2 status.
 It does not restore the older V1 bodies.
 
-Pack commit and GitHub links will be attached after the first push.
+Pack commit: 317e0fd79b83fb37d4575216954501d2cb924f81
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/317e0fd79b83fb37d4575216954501d2cb924f81/docs/platform/sql-candidates/production_core_mfa_policy_platform_mandatory_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/317e0fd79b83fb37d4575216954501d2cb924f81/docs/platform/sql-candidates/production_core_mfa_policy_platform_mandatory_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/317e0fd79b83fb37d4575216954501d2cb924f81/docs/platform/sql-candidates/production_core_mfa_policy_platform_mandatory_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/317e0fd79b83fb37d4575216954501d2cb924f81/docs/platform/AIPIFY_AGENT_2_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/317e0fd79b83fb37d4575216954501d2cb924f81/docs/platform/AIPIFY_AGENT_2_PRODUCTION_CORE_MFA_POLICY_PLATFORM_MANDATORY_V1_RESULT.text
 
 ════════════════════════════════════════════════════════════════════════
 POST-APPLY EXPECTATION
