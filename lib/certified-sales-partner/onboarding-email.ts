@@ -211,7 +211,7 @@ export const CSP_EMAIL_RESEND_MIN_INTERVAL_MS = 60_000;
 const resendAttempts = new Map<string, number>();
 
 export function checkCspOnboardingEmailRateLimit(
-  kind: CspOnboardingEmailKind | "resend_verification",
+  kind: CspOnboardingEmailKind | "resend_verification" | (string & {}),
   email: string,
   now: number = Date.now(),
 ): { allowed: true } | { allowed: false; retryAfterSeconds: number } {

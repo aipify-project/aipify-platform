@@ -341,9 +341,8 @@ export async function deliverGpSellerConfirmationEmail(input: {
   idempotencyKey?: string;
 }): Promise<{ outcome: CspOnboardingEmailOutcome; providerId?: string }> {
   if (!isCspOnboardingEmailConfigured()) return { outcome: "not_configured" };
-  // Reuse CSP rate-limit bucket keys via a stable kind alias for throttling only.
-  const throttleKind = input.kind === "application_received" ? "application_received" : "admin_new_application";
-  if (!checkCspOnboardingEmailRateLimit(throttleKind, input.to).allowed) {
+  // Per-kind buckets — do not collapse approval/rejection/welcome into one admin alias.
+  if (!checkCspOnboardingEmailRateLimit(`gp_${input.kind}`, input.to).allowed) {
     return { outcome: "rate_limited" };
   }
   try {

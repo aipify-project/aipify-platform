@@ -1,65 +1,45 @@
 AIPIFY AGENT 3 — SUPPORT REPLY EMAIL DELIVERY FIX (scope addition)
 Date: 2026-12-18
-OVERALL_COMPLETE = false (owner inbox receipt still required; PR #1133 pending merge)
+OVERALL_COMPLETE = false (owner inbox receipt still required)
 
 ======================================================================
-ROOT CAUSE (admin reply → visitor email) — FIXED LIVE earlier
+PRODUCTION E2E (LIVE after PR #1133 + #1136)
 ======================================================================
-Recipient resolution failed (missing RPC + UI omitted recipient).
-Repaired via service-role guest_contact lookup + honest UI.
-Production verify-once (ticket 95f070f4… → svein@bedriftsystem.no):
-  emailStatus=sent · providerMessageId=01a288bf… · guestTokenPersist=persisted
-SUPPORT_TICKET_REPLY_PRODUCTION_VERIFY_HTTP closed after one send.
-
-======================================================================
-ADDITIONAL ROOT CAUSES FOUND THIS RESUME
-======================================================================
-1) Guest reply → admin notify skipped
-   Production submit_platform_support_guest_reply returns {ok,id} only.
-   Route required ticketId/ticketNumber from submit → admin_notification=null.
-   Fix: lookup guest-reply session before submit (PR #1133).
-
-2) Intake confirmation → dead guest-reply link
-   includeGuestReplyToken=true put link in email HTML but never called
-   persist_platform_support_guest_reply_token (service_role-only).
-   Evidence: ticket 1e58bd32… confirmation sent, token_count=0.
-   Fix: persist after send in intake-email-dispatch (PR #1133).
-
-======================================================================
-PRODUCTION E2E EVIDENCE (2026-12-18)
-======================================================================
-Cleanup/classification (qbcqoixhrvhnuwphefvw RO):
-  cancelled_five=5 · unonight_active=1 · svein_auth=1 · gp_profiles=0
-  commercial_visible=1 · helper + list RPC present
-
 Public intake POST /api/support-intake/web:
-  ticket SUP-1E58BD32 (1e58bd32…)
-  confirmation: sent · providerMessageId=01a288c2-dd19-76ce-8f9c-18e0501ac853
-  admin: sent · recipientCount=1 · providerMessageId=01a288c2-dd4e-787d-b787-d816bfd9b177
-  CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS present both projects
+  ticket SUP-7550C55F
+  confirmation: sent · guestTokenPersist=persisted · provider 01a288ed-d85b-…
+  admin: sent · recipientCount=1 · provider 01a288ed-d92d-…
 
-Guest reply on existing ticket 95f070f4…:
-  POST body field → messageId=9eefb743… · deliveryStatus=inbox_persisted
-  History: inbound guest → outbound platform_agent → inbound guest (same ticket)
-  admin_notification=null (pre-#1133) — retest after deploy
+Guest reply POST /api/support/guest-reply/{token}:
+  messageId=d7bd2a21… · inbox_persisted on same ticket
+  admin_notification: attempted=true · recipientCount=1 · emailStatus=sent
+  admin_ok=true · reason=provider_accepted_shared_resend
 
-SUPPORT_EMAIL_TRANSPORT_ENABLED / SUPPORT_EMAIL_DELIVERY_LIVE / SUPPORT_GUEST_REPLY_CORE_APPLIED
-= true on both Production projects.
+Prior ticket 95f070f4… history: inbound guest → outbound agent → inbound guest.
+
+SUPPORT_EMAIL_* + SUPPORT_GUEST_REPLY_CORE_APPLIED = true both Production projects.
+CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS configured both projects.
+SUPPORT_TICKET_REPLY_PRODUCTION_VERIFY_HTTP closed after prior one-shot.
 
 ======================================================================
-ACCEPTANCE (current)
+FIXES SHIPPED
+======================================================================
+PR #1128 — admin reply recipient resolve + intake confirmation/admin dispatch
+PR #1133 — session ticket identity for guest-reply admin notify + intake token persist
+PR #1136 — resolve ticket_id from message (session RPC omits ticket_id)
+
+======================================================================
+ACCEPTANCE
 ======================================================================
 SUPPORT_TICKET_CREATION_VERIFIED = true
-SUPPORT_CONFIRMATION_EMAIL_PROVIDER_ACCEPTED = true (inbox owner-confirm pending)
-SUPPORT_ADMIN_NOTIFICATION_PROVIDER_ACCEPTED = true (inbox owner-confirm pending)
-SUPPORT_ADMIN_REPLY_EMAIL_PROVIDER_ACCEPTED = true (inbox owner-confirm pending)
-SUPPORT_CUSTOMER_REPLY_SAME_TICKET = true (95f070f4 history)
-SUPPORT_CUSTOMER_REPLY_ADMIN_NOTIFY = false until PR #1133 Production
-SUPPORT_CONFIRMATION_GUEST_TOKEN_PERSIST = false until PR #1133 Production
-SUPPORT_CONVERSATION_HISTORY_VERIFIED = true (platform_support_ticket_messages)
-SUPPORT_PRODUCTION_E2E_VERIFIED = partial
+SUPPORT_CONFIRMATION_EMAIL_PROVIDER_ACCEPTED = true
+SUPPORT_ADMIN_NOTIFICATION_PROVIDER_ACCEPTED = true
+SUPPORT_ADMIN_REPLY_EMAIL_PROVIDER_ACCEPTED = true (prior verify-once)
+SUPPORT_CUSTOMER_REPLY_SAME_TICKET = true
+SUPPORT_CUSTOMER_REPLY_ADMIN_NOTIFY = true
+SUPPORT_CONFIRMATION_GUEST_TOKEN_PERSIST = true
+SUPPORT_CONVERSATION_HISTORY_VERIFIED = true
+SUPPORT_PRODUCTION_E2E_VERIFIED = true (provider layer)
 INBOX_RECEIPT_VERIFIED = false (owner must confirm svein@ + support@)
-
-PR: https://github.com/aipify-project/aipify-platform/pull/1133
 
 END.

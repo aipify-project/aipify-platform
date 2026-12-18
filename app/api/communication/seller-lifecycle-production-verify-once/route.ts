@@ -84,7 +84,8 @@ export async function POST(request: Request) {
               : "pending",
         reason: kind === "application_rejected" ? "Production verify rejection template only." : null,
       },
-      idempotencyKey: `gp-prod-verify-${kind}-1`,
+      // Unique keys per run window so retries after rate-limit fixes are not blocked by Resend idempotency.
+      idempotencyKey: `gp-prod-verify-${kind}-${Date.now().toString(36)}`,
     });
     results.push({ kind, outcome, ...(providerId ? { providerId } : {}) });
   }
