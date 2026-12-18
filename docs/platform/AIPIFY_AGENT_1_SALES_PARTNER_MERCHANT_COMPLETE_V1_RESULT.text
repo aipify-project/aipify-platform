@@ -7,13 +7,18 @@ OVERALL_COMPLETE=false
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
 - PR: https://github.com/aipify-project/aipify-platform/pull/1110 → MERGED
 - Merge commit (main): 1b3e3587e8c66b0396b3c14b3b918c5c8ded8852
-- Feature tip (post-merge follow-up on branch): de2ae5c1f3a0a8483790e1c640208cd27691622b
-- Preview checks green before merge: Vercel aipify-platform + aipify-platform-iz5z SUCCESS on 6439c1801
-- Production aipify-platform: Ready dpl_3yaEuwPZ2FuKGa39RKxPv1nLEyDk
+- Follow-up PR: https://github.com/aipify-project/aipify-platform/pull/1118 → MERGED
+- Follow-up merge commit (main): 264dd9491b446f8fb316259b9ca2de9dbdc53806
+- Feature tip: b3198534b0ddeba129adb7a1ed2e4bcd36942a37
+- Preview checks green before merges: both Vercel projects SUCCESS
+- Production aipify-platform after #1110: Ready
   https://aipify-platform-1l7cnojng-unonight-platform-s-projects.vercel.app
   aliases include https://app.aipify.ai
+- Production aipify-platform after #1118: Ready
+  https://aipify-platform-n1da2dxqx-unonight-platform-s-projects.vercel.app
 - Production aipify-platform-iz5z: Ready
   https://aipify-platform-iz5z-jpk7l25v5-unonight-platform-s-projects.vercel.app
+  and later https://aipify-platform-iz5z-abs9rm6li-unonight-platform-s-projects.vercel.app
 - PRODUCTION_CODE_LIVE=true (ordinary code merged + both Production READY)
 - PRODUCTION_RUNTIME_VERIFIED=false (no authenticated Production write E2E; protected gates preserved)
 
