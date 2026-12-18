@@ -49,13 +49,18 @@ STAGING AFTER IDENTITY SQL APPLY
 - Company-issued certificates still require an explicit merchant issuer and
   must never fall back to Aipify Group AS
 
-Production:
-- RPC present
-- memberships=1 · program_owner · seller_user_id is the merchant organization id
+Production after YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION and
+YES_SP_SELLER_INVITE_WRITER_PRODUCTION:
+- identity helper LIVE · identity trigger LIVE
+- invite table / create / accept LIVE · accept uses auth.uid()
+- list_seller_authorized_companies LIVE and canonical
+- memberships=1 · program_owner · seller_user_id is still the merchant organization id
 - active tenant_commercial sellers=0
-- company-course issuer organization matches the tenant_commercial program
-- no auth seller currently receives authorized companies
-- organization id must not be rewritten to one of several owner auth users
+- owner A / owner B / viewer JWT companies=[]
+- organization id was not rewritten to either owner Auth user
+- invite create fail-closed: terms_gate_blocked
+- public application submit fail-closed: landing not_found
+- no Production seller membership was inserted
 
 ================================================================================
 WHAT AGENT 7 CAN RELY ON NOW
@@ -80,15 +85,18 @@ WHAT AGENT 7 CAN RELY ON NOW
 HANDOFF STATUS
 ================================================================================
 Staging identity SQL: APPLIED after YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING
-Production identity SQL: blocked until YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
-Production data correction: separate exact owner YES; not prepared as a blind remap
+Production identity SQL: APPLIED after YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_PRODUCTION
+Production invite writer: APPLIED after YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+Production data correction: not performed; owner organization id left unchanged
 Agent 7 company-course SHOW: Staging merchant invite/application Auth
 membership journey PASS and cleaned on the 18.12.2026 re-run. Remaining
 Staging SHOW blockers are unpublished company course / issuer match /
-eligible CSP status, not the membership identity contract. Production SHOW
-remains blocked until identity SQL + invite writer are LIVE and a real Auth
-seller membership is created through the merchant journey. No manual
-Production membership insert. Notify Agent 7 after that Production merchant
-journey succeeds.
+eligible CSP status, not the membership identity contract.
+Production identity SQL and invite writer are now LIVE. Production SHOW
+remains blocked because no real Auth seller membership exists yet. The
+Production merchant has no published terms and no recruitment landing, so
+invite-accept and application-approve cannot complete. No manual Production
+membership insert. Notify Agent 7 immediately after a later authorized
+Production merchant journey creates a canonical Auth seller membership.
 
 END OF COORDINATION NOTE.
