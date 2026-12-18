@@ -10,6 +10,7 @@ import {
   type AuthRecoveryErrorCode,
 } from "@/lib/auth/auth-recovery-log";
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
+import { resolveSellerApplyPostAuthDestination } from "@/lib/growth-partner-signup/application-resume";
 import { createRouteHandlerSupabaseClient } from "@/lib/supabase/route-handler";
 import { headers } from "next/headers";
 
@@ -37,6 +38,13 @@ export async function GET(request: Request) {
   const defaultNext =
     type === "recovery" ? AUTH_REDIRECT_PATHS.updatePassword : AUTH_REDIRECT_PATHS.login;
   const next = sanitizeNextPath(nextParam) ?? defaultNext;
+  const requestHost = readRequestHostFromHeaders(headerStore) ?? requestUrl.host;
+
+  function redirectToNext(): NextResponse {
+    const destination = resolveSellerApplyPostAuthDestination(next, requestHost);
+    const url = destination.startsWith("http") ? destination : new URL(destination, origin);
+    return NextResponse.redirect(url);
+  }
 
   logAuthRecoveryEvent("callback_start", {
     pathname: "/auth/callback",
@@ -64,7 +72,7 @@ export async function GET(request: Request) {
     }
 
     logAuthRecoveryEvent("callback_verify_otp_ok", { recoveryEstablished: true });
-    return applyCookies(NextResponse.redirect(new URL(next, origin)));
+    return applyCookies(redirectToNext());
   }
 
   if (!code) {
@@ -75,7 +83,7 @@ export async function GET(request: Request) {
     if (type === "recovery") {
       return redirectWithRecoveryError(origin, "missing_code", applyCookies);
     }
-    return applyCookies(NextResponse.redirect(new URL(next, origin)));
+    return applyCookies(redirectToNext());
   }
 
   const { error } = await supabase.auth.exchangeCodeForSession(code);
@@ -97,5 +105,5 @@ export async function GET(request: Request) {
   }
 
   logAuthRecoveryEvent("callback_exchange_ok", { recoveryEstablished: true });
-  return applyCookies(NextResponse.redirect(new URL(next, origin)));
+  return applyCookies(redirectToNext());
 }

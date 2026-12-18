@@ -57,6 +57,8 @@ for (const locale of LOCALES) {
   assert.doesNotMatch(String(form.signedInHint), /Growth Partner/i);
   assert.doesNotMatch(String(form.signedOutHint), /Growth Partner/i);
   assert.equal(typeof form.errorExistingAccount, "string");
+  assert.equal(typeof form.signInToContinueCta, "string");
+  assert.doesNotMatch(String(form.termsLinkLabel), /Growth Partner/i);
   assert.equal(typeof form.errorEmailConfirmRequired, "string");
   assert.doesNotMatch(String(form.errorEmailConfirmRequired), /Growth Partner/i);
   assert.equal(typeof form.passwordStrength, "object");

@@ -86,7 +86,7 @@
     "security": "Security",
     "knowledge": "Knowledge",
     "resources": "Resources",
-    "growthPartnerTerms": "Growth Partner Terms",
+    "growthPartnerTerms": "Aipify seller program terms",
     "cookies": "Cookie Policy",
     "subscriptionPolicy": "Subscription & refunds",
     "dpa": "Data processing",
@@ -3432,7 +3432,7 @@
       "checkboxCertification": "I understand that I must complete Aipify training and certification before becoming an active seller.",
       "checkboxInfoAccurate": "I confirm that the information I provide is correct.",
       "checkboxTerms": "I agree to the",
-      "termsLinkLabel": "Growth Partner Terms & Conditions",
+      "termsLinkLabel": "Aipify seller program terms",
       "submit": "Apply as Growth Partner",
       "submitting": "Submitting your application…",
       "errorGeneric": "Something went wrong. Please try again.",
@@ -3441,7 +3441,7 @@
     }
   },
   "growthPartnerTermsPage": {
-    "title": "Growth Partner Terms & Conditions",
+    "title": "Aipify seller program terms",
     "updated": "Aipify Group AS · Bergen. Norway. For the world.",
     "intro": "These terms govern the independent Growth Partner relationship with Aipify Group AS. By registering as a Growth Partner, you agree to these terms.",
     "sections": {
@@ -7382,7 +7382,7 @@
       "checkboxCertification": "I understand that I must complete the required training and certification before I can sell.",
       "checkboxInfoAccurate": "I confirm that the information I provide is correct.",
       "checkboxTerms": "I agree to the",
-      "termsLinkLabel": "Growth Partner Terms & Conditions",
+      "termsLinkLabel": "Aipify seller program terms",
       "submit": "Send application",
       "submitting": "Submitting your application…",
       "errorGeneric": "Something went wrong. Please try again.",
@@ -7401,6 +7401,7 @@
       ],
       "successContact": "Questions? Use Contact support — Aipify responds with clear next steps.",
       "successPortalCta": "Continue to Seller panel",
+      "signInToContinueCta": "Sign in to continue application",
       "errorExistingAccount": "An account with this email already exists. Sign in with your password to continue this application.",
       "errorEmailConfirmRequired": "Confirm your email from the message we sent, then sign in to finish your seller application.",
       "errorSignInRequired": "Sign in with your Aipify account to submit this application.",

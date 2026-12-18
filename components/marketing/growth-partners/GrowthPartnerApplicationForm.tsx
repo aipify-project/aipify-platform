@@ -7,13 +7,14 @@ import { AipifyHumanVerification, PublicFormHoneypot } from "@/components/ui/aip
 import {
   GROWTH_PARTNER_COUNTRY_OPTIONS,
   GROWTH_PARTNER_PHONE_COUNTRIES,
+  buildSellerApplicationLoginUrl,
+  buildSellerApplyReturnPath,
   dialForCountry,
+  GP_SELLER_APPLY_DRAFT_FIELDS,
+  GP_SELLER_APPLY_DRAFT_SESSION_KEY,
   parseGrowthPartnerSignupResult,
 } from "@/lib/growth-partner-signup";
-import {
-  AUTH_REDIRECT_PATHS,
-  buildClientAuthCallbackRedirectUrl,
-} from "@/lib/auth/auth-redirect-urls";
+import { buildClientAuthCallbackRedirectUrl } from "@/lib/auth/auth-redirect-urls";
 import { getPasswordStrength } from "@/lib/auth/registration/validation";
 import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/marketing/analytics";
@@ -21,18 +22,13 @@ import { usePublicFormGuard } from "@/lib/public-forms/use-public-form-guard";
 import type { GrowthPartnerFormLabels } from "./types";
 import type { HumanVerificationLabels } from "@/lib/system-notice/types";
 
-const DRAFT_KEY = "aipify.growth_partner_application_draft.v1";
-const DRAFT_FIELDS = [
-  "full_name",
-  "email",
-  "phone_number",
-  "professional_role",
-  "company_name",
-  "business_registration_number",
-  "address",
-  "website",
-  "market",
-  "experience",
+const DRAFT_KEY = GP_SELLER_APPLY_DRAFT_SESSION_KEY;
+const DRAFT_FIELDS = GP_SELLER_APPLY_DRAFT_FIELDS;
+const DRAFT_FLAGS = [
+  "registered_business",
+  "certification_understood",
+  "info_accurate",
+  "terms_accepted",
 ] as const;
 
 const CONTROL_CLASS =
@@ -91,6 +87,8 @@ export default function GrowthPartnerApplicationForm({
   const [passwordConfirmValue, setPasswordConfirmValue] = useState("");
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [draftReady, setDraftReady] = useState(false);
+  const [showSignInToContinue, setShowSignInToContinue] = useState(false);
+  const signInContinueHref = buildSellerApplicationLoginUrl(locale);
 
   const {
     requireVerification,
@@ -126,13 +124,8 @@ export default function GrowthPartnerApplicationForm({
   }, []);
 
   useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem(DRAFT_KEY);
-      if (!raw) {
-        setDraftReady(true);
-        return;
-      }
-      const draft = JSON.parse(raw) as Record<string, unknown>;
+    let cancelled = false;
+    const applyDraft = (draft: Record<string, unknown>) => {
       if (typeof draft.step === "number" && draft.step >= 1 && draft.step <= 3) {
         setStep(draft.step as Step);
       }
@@ -140,11 +133,10 @@ export default function GrowthPartnerApplicationForm({
         setCountry(draft.country);
         setPhoneDial(typeof draft.phoneDial === "string" ? draft.phoneDial : dialForCountry(draft.country));
       }
-      // Restore field values after paint
       requestAnimationFrame(() => {
         const form = document.getElementById(id) as HTMLFormElement | null;
         if (!form) {
-          setDraftReady(true);
+          if (!cancelled) setDraftReady(true);
           return;
         }
         for (const name of DRAFT_FIELDS) {
@@ -156,28 +148,107 @@ export default function GrowthPartnerApplicationForm({
             el.value = draft[name];
           }
         }
-        setDraftReady(true);
+        for (const name of DRAFT_FLAGS) {
+          const el = form.elements.namedItem(name);
+          if (el instanceof HTMLInputElement) {
+            el.checked = draft[name] === 1 || draft[name] === "1" || draft[name] === true;
+          }
+        }
+        if (!cancelled) setDraftReady(true);
       });
-    } catch {
-      setDraftReady(true);
-    }
+    };
+
+    (async () => {
+      try {
+        let raw = sessionStorage.getItem(DRAFT_KEY);
+        if (!raw) {
+          const res = await fetch("/api/marketing/growth-partner-apply-draft", {
+            method: "GET",
+            credentials: "same-origin",
+          });
+          if (res.ok) {
+            const json = (await res.json()) as { draft?: Record<string, unknown> };
+            if (json.draft) {
+              raw = JSON.stringify(json.draft);
+              sessionStorage.setItem(DRAFT_KEY, raw);
+            }
+          }
+        }
+        if (!raw) {
+          if (!cancelled) setDraftReady(true);
+          return;
+        }
+        applyDraft(JSON.parse(raw) as Record<string, unknown>);
+      } catch {
+        if (!cancelled) setDraftReady(true);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
+
+  useEffect(() => {
+    if (!draftReady || !signedInEmail) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const resuming = params.get("resume") === "1" || window.location.hash === "#apply";
+      if (!resuming) return;
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      const draft = raw ? (JSON.parse(raw) as Record<string, unknown>) : null;
+      const stepFromDraft =
+        draft && typeof draft.step === "number" && draft.step >= 1 && draft.step <= 3
+          ? (draft.step as Step)
+          : null;
+      if (stepFromDraft) {
+        setStep(stepFromDraft);
+      } else if (signedInEmail) {
+        setStep(3);
+      }
+      const target = document.getElementById(id);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      /* ignore */
+    }
+  }, [draftReady, signedInEmail, id]);
+
+  function buildDraftPayload(form: HTMLFormElement, nextStep: Step): Record<string, string | number> {
+    const data = new FormData(form);
+    const payload: Record<string, string | number> = {
+      step: nextStep,
+      country,
+      phoneDial,
+      locale,
+    };
+    for (const name of DRAFT_FIELDS) {
+      payload[name] = String(data.get(name) ?? "");
+    }
+    for (const name of DRAFT_FLAGS) {
+      payload[name] = data.get(name) === "on" ? 1 : 0;
+    }
+    return payload;
+  }
 
   function persistDraft(form: HTMLFormElement, nextStep: Step) {
     try {
-      const data = new FormData(form);
-      const payload: Record<string, string | number> = {
-        step: nextStep,
-        country,
-        phoneDial,
-      };
-      for (const name of DRAFT_FIELDS) {
-        payload[name] = String(data.get(name) ?? "");
-      }
-      // Never persist passwords
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(buildDraftPayload(form, nextStep)));
     } catch {
       /* ignore quota / private mode */
+    }
+  }
+
+  async function persistDraftForAuth(form: HTMLFormElement, nextStep: Step) {
+    persistDraft(form, nextStep);
+    try {
+      await fetch("/api/marketing/growth-partner-apply-draft", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildDraftPayload(form, nextStep)),
+      });
+    } catch {
+      /* same-origin sessionStorage still holds the draft */
     }
   }
 
@@ -187,6 +258,20 @@ export default function GrowthPartnerApplicationForm({
     } catch {
       /* ignore */
     }
+    void fetch("/api/marketing/growth-partner-apply-draft", {
+      method: "DELETE",
+      credentials: "same-origin",
+    }).catch(() => undefined);
+  }
+
+  function flagSignInRequired(form: HTMLFormElement) {
+    void persistDraftForAuth(form, step);
+    setShowSignInToContinue(true);
+  }
+
+  async function continueToSignIn(form: HTMLFormElement | null) {
+    if (form) await persistDraftForAuth(form, step);
+    window.location.assign(signInContinueHref);
   }
 
   function onCountryChange(next: string) {
@@ -257,6 +342,7 @@ export default function GrowthPartnerApplicationForm({
 
     setStatus("loading");
     setError(null);
+    setShowSignInToContinue(false);
 
     const data = new FormData(form);
     const password = String(data.get("password") ?? "");
@@ -313,25 +399,29 @@ export default function GrowthPartnerApplicationForm({
               email,
               password,
               options: {
-                emailRedirectTo: buildClientAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login),
+                emailRedirectTo: buildClientAuthCallbackRedirectUrl(
+                  buildSellerApplyReturnPath(locale),
+                ),
                 data: { full_name: payload.full_name },
               },
             });
             if (signUpError) {
               const up = (signUpError.message || "").toLowerCase();
               if (up.includes("already") || up.includes("registered") || up.includes("exists")) {
+                flagSignInRequired(form);
                 throw new Error(labels.errorExistingAccount);
               }
               throw signUpError;
             }
             if (!signUpData.session) {
-              // Email confirmation required — do not claim signup complete
-              clearDraft();
+              // Email confirmation required — keep the application draft for return.
+              await persistDraftForAuth(form, 3);
               setStatus("error");
               setError(labels.errorEmailConfirmRequired);
               return;
             }
           } else {
+            flagSignInRequired(form);
             throw new Error(labels.errorExistingAccount);
           }
         } else if (!signInData.session) {
@@ -473,7 +563,18 @@ export default function GrowthPartnerApplicationForm({
         </p>
       ) : labels.signedOutHint ? (
         <p className="mt-4 rounded-xl border border-aipify-border bg-aipify-surface-muted/60 px-4 py-3 text-sm text-aipify-text-secondary" role="note">
-          {labels.signedOutHint}
+          {labels.signedOutHint}{" "}
+          <a
+            href={signInContinueHref}
+            className="font-medium text-aipify-companion hover:underline"
+            onClick={(event) => {
+              event.preventDefault();
+              const form = document.getElementById(id) as HTMLFormElement | null;
+              void continueToSignIn(form);
+            }}
+          >
+            {labels.signInToContinueCta}
+          </a>
         </p>
       ) : null}
 
@@ -733,6 +834,22 @@ export default function GrowthPartnerApplicationForm({
       </div>
 
       {error ? <p className="mt-4 text-sm text-amber-800" role="alert">{error}</p> : null}
+
+      {showSignInToContinue ? (
+        <div className="mt-4 rounded-xl border border-aipify-border bg-aipify-surface-muted/80 p-4">
+          <a
+            href={signInContinueHref}
+            className="flex w-full items-center justify-center rounded-xl bg-[#7C3AED] px-6 py-3 text-sm font-semibold !text-white shadow-sm transition hover:bg-[#6D28D9]"
+            onClick={(event) => {
+              event.preventDefault();
+              const form = document.getElementById(id) as HTMLFormElement | null;
+              void continueToSignIn(form);
+            }}
+          >
+            {labels.signInToContinueCta}
+          </a>
+        </div>
+      ) : null}
 
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
         {step > 1 ? (

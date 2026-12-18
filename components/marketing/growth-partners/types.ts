@@ -44,6 +44,7 @@ export type GrowthPartnerFormLabels = {
   errorPasswordMismatch: string;
   errorRequired: string;
   errorExistingAccount: string;
+  signInToContinueCta: string;
   errorEmailConfirmRequired: string;
   errorSignInRequired: string;
   signedInHint: string;
