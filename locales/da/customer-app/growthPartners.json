@@ -1502,6 +1502,8 @@
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner er midlertidigt utilgængelig",
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
+      "temporarilyUnavailableHint": "Hvis du lige har skiftet organisation eller åbnet et testselskab uden Sales Partner-licens, skal du bruge Skift organisation og åbne det licenserede selskab igen. Prøv derefter igen.",
+      "temporarilyUnavailableRetry": "Prøv igen",
       "activationPendingTitle": "Sales Partner-adgang aktiveres",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
     },

@@ -41,6 +41,15 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">
               {labels.entitlementTemporarilyUnavailableBody}
             </p>
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {labels.entitlementTemporarilyUnavailableHint}
+            </p>
+            <a
+              href="/app/sales-partner"
+              className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
+            >
+              {labels.entitlementTemporarilyUnavailableRetry}
+            </a>
           </div>
         </div>
       );
