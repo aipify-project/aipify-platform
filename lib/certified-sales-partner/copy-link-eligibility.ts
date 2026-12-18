@@ -13,6 +13,9 @@
  *  5. the agreement has not been reported as missing by Core.
  */
 import { evaluateAcademySalesEligibility, isAcademyProductId } from "./academy";
+import { evaluateCompanyAcademySalesEligibility } from "./academy/company-sales-eligibility";
+import { isCompanyAcademyProductKey } from "./academy/product-key";
+import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES } from "./partner-overview";
 import { resolveCspProductDestination } from "./attribution-policy";
 import { evaluateSalesLinkGates, type CspParsedOverview } from "./partner-overview";
 import { CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
@@ -54,6 +57,30 @@ export function evaluateCspCopyLinkEligibility(
       })),
     });
     certificationHref = academy.certificationHref;
+  } else if (isCompanyAcademyProductKey(productKey)) {
+    const partnerApproved =
+      overview.partnerStatus !== null &&
+      (CSP_LINK_ELIGIBLE_PARTNER_STATUSES as readonly string[]).includes(overview.partnerStatus);
+    const company = evaluateCompanyAcademySalesEligibility({
+      productKey,
+      partnerApproved,
+      certifications: overview.certifications.map((c) => ({
+        productKey: c.productKey ?? "",
+        status: c.status ?? "not_started",
+      })),
+    });
+    certificationHref = company.certificationHref;
+    return {
+      allowed: false,
+      reason: company.eligible ? "not_published" : company.reason === "partner_not_approved"
+        ? "partner_not_approved"
+        : "not_certified",
+      gates: {
+        ...evaluation.gates,
+        certificationPassed: company.eligible,
+      },
+      certificationHref: company.eligible ? null : certificationHref,
+    };
   }
 
   let reason: CspCopyLinkBlockReason | null = null;

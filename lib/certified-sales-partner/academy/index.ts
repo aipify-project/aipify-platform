@@ -21,6 +21,8 @@ export * from "./certificate";
 export * from "./certificate-recipient-name";
 export * from "./certificate-issuer";
 export * from "./eligible-academy-catalog";
+export * from "./product-key";
+export * from "./company-sales-eligibility";
 export * from "./exam-result-display";
 export * from "./core-mapping";
 export * from "./exam-kompis-lock-client";

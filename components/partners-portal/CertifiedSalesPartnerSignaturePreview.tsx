@@ -42,6 +42,8 @@ export function CertifiedSalesPartnerSignaturePreview({
   companyName,
   productLabel = "Buddy Web",
   certifiedProductKeys = null,
+  issuerByProductKey = null,
+  productLabelByKey = null,
   locale = "en",
   avatarUrl = null,
   salesLink = null,
@@ -54,6 +56,10 @@ export function CertifiedSalesPartnerSignaturePreview({
   productLabel?: string;
   /** When set, all valid product certifications appear (same Core records). */
   certifiedProductKeys?: readonly string[] | null;
+  issuerByProductKey?: Readonly<
+    Record<string, { kind: "platform" | "company"; name: string }>
+  > | null;
+  productLabelByKey?: Readonly<Record<string, string>> | null;
   locale?: string;
   avatarUrl?: string | null;
   salesLink?: string | null;
@@ -61,10 +67,12 @@ export function CertifiedSalesPartnerSignaturePreview({
   const [notice, setNotice] = useState<string | null>(null);
   const badges =
     certifiedProductKeys && certifiedProductKeys.length > 0
-      ? buildCertifiedSellerBadges({
+      ?           buildCertifiedSellerBadges({
           partnerActive,
           certifiedProductKeys,
           locale,
+          issuerByProductKey: issuerByProductKey ?? undefined,
+          productLabelByKey: productLabelByKey ?? undefined,
         })
       : [
           buildCertifiedSellerBadge({

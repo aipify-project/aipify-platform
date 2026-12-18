@@ -33,6 +33,8 @@ export type EligibleAcademyCourse = {
   passCorrect: number;
   artworkUrl: string | null;
   issuer: EligibleAcademyCourseIssuer;
+  /** Core issuer organization for company courses; null for platform tracks. */
+  issuerOrganizationId: string | null;
   /** True when lesson/exam content is available in this APP build. */
   contentAvailable: boolean;
   source: "core_rpc" | "builtin_fallback";
@@ -78,6 +80,7 @@ function builtinFallbackCourses(
       passCorrect: presentation.passCorrect,
       artworkUrl: COURSE_ART[productKey],
       issuer: platformIssuer(),
+      issuerOrganizationId: null,
       contentAvailable: true,
       source: "builtin_fallback" as const,
     };
@@ -138,6 +141,12 @@ function parseCoreCourseRow(row: unknown, locale: string): EligibleAcademyCourse
       country: typeof issuerObj?.country === "string" ? issuerObj.country : null,
       logoUrl: typeof issuerObj?.logo_url === "string" ? issuerObj.logo_url : null,
     },
+    issuerOrganizationId:
+      typeof o.issuer_organization_id === "string"
+        ? o.issuer_organization_id
+        : typeof issuerObj?.organization_id === "string"
+          ? issuerObj.organization_id
+          : null,
     contentAvailable: o.content_available === true,
     source: "core_rpc",
   };

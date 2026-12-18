@@ -14,7 +14,7 @@ test("certificate verify path prefix stays public and stable", () => {
 
 test("invalid certificate ids are rejected by pattern used in public verify", () => {
   const bad = ["", "../x", "a".repeat(3), "a".repeat(100), "evil.com/x"];
-  const pattern = /^[0-9a-zA-Z_-]{8,64}$/;
+  const pattern = /^[0-9a-zA-Z_-]{8,80}$/;
   for (const value of bad) {
     assert.equal(pattern.test(value), false, value);
   }
@@ -26,4 +26,13 @@ test("invalid certificate ids are rejected by pattern used in public verify", ()
 
 test("legacy UUID-only certificate ids are not reversible (no table scan)", () => {
   assert.equal(parseCspCertificateId("0b9f1c6e-2c1d-4a77-9c0e-5a3f1d2e7b10"), null);
+});
+
+test("company product certificate ids remain reversible within the 80-char pattern", () => {
+  const id = deriveCspCertificateId(
+    "00000000-0000-4000-8000-000000000001",
+    "c_0123456789abcdef0123456789abcd",
+  );
+  assert.equal(/^[0-9a-zA-Z_-]{8,80}$/.test(id), true);
+  assert.equal(parseCspCertificateId(id)?.productKey, "c_0123456789abcdef0123456789abcd");
 });

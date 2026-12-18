@@ -598,20 +598,75 @@ export function CertifiedSalesPartnerCertificationsPanel({
     for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
     return map;
   }, [locale]);
+  const [issuerByProductKey, setIssuerByProductKey] = useState<
+    Record<string, { kind: "platform" | "company"; name: string }>
+  >({});
+  const [titleByProductKey, setTitleByProductKey] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/certified-sales-partner/academy/courses?locale=${encodeURIComponent(locale)}`,
+          { credentials: "same-origin" },
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          courses?: {
+            productKey?: string;
+            title?: string;
+            issuer?: { kind?: string; legalName?: string };
+          }[];
+        };
+        if (cancelled || !Array.isArray(data.courses)) return;
+        const next: Record<string, { kind: "platform" | "company"; name: string }> = {};
+        const titles: Record<string, string> = {};
+        for (const course of data.courses) {
+          if (!course.productKey || !course.issuer?.legalName) continue;
+          next[course.productKey] = {
+            kind: course.issuer.kind === "company" ? "company" : "platform",
+            name: course.issuer.legalName,
+          };
+          if (course.title?.trim()) titles[course.productKey] = course.title.trim();
+        }
+        setIssuerByProductKey(next);
+        setTitleByProductKey(titles);
+      } catch {
+        // Signature stays on platform badges when catalog is unavailable.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
   if (!portal) return null;
 
-  const rows = portal.overview.products.map((product) => {
-    const cert = portal.overview.certifications.find(
-      (c) => (product.id !== null && c.productId === product.id) || (product.productKey !== null && c.productKey === product.productKey),
-    );
-    return {
-      key: product.productKey ?? product.id ?? "",
-      status: cert?.status ?? product.certificationStatus,
-      score: cert?.score ?? null,
-      passedAt: cert?.passedAt ?? null,
-      productKey: product.productKey,
-    };
-  });
+  const publishedKeys = new Set(
+    portal.overview.products.map((product) => product.productKey).filter(Boolean),
+  );
+  const rows = [
+    ...portal.overview.products.map((product) => {
+      const cert = portal.overview.certifications.find(
+        (c) => (product.id !== null && c.productId === product.id) || (product.productKey !== null && c.productKey === product.productKey),
+      );
+      return {
+        key: product.productKey ?? product.id ?? "",
+        status: cert?.status ?? product.certificationStatus,
+        score: cert?.score ?? null,
+        passedAt: cert?.passedAt ?? null,
+        productKey: product.productKey,
+      };
+    }),
+    ...portal.overview.certifications
+      .filter((cert) => cert.productKey && !publishedKeys.has(cert.productKey))
+      .map((cert) => ({
+        key: cert.productKey ?? cert.productId ?? "",
+        status: cert.status,
+        score: cert.score,
+        passedAt: cert.passedAt,
+        productKey: cert.productKey,
+      })),
+  ];
 
   const certifiedProductKeys = rows
     .filter((row) => row.status === "passed" && typeof row.productKey === "string" && row.productKey.length > 0)
@@ -652,7 +707,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
                   const passed = row.status === "passed";
                   return (
                     <tr key={row.key}>
-                      <td className={TD}>{names[row.key] ?? labels.unknownProduct}</td>
+                      <td className={TD}>{names[row.key] ?? titleByProductKey[row.key] ?? row.key}</td>
                       <td className={TD}>
                         <Pill kind={passed ? "ok" : row.status === "expired" || row.status === "revoked" ? "warn" : "info"}>
                           {lookup(labels.status, row.status)}
@@ -697,6 +752,8 @@ export function CertifiedSalesPartnerCertificationsPanel({
         companyName={portal.overview.legalBusinessName ?? portal.overview.displayName ?? ""}
         productLabel={names.kompis_web ?? "Buddy Web"}
         certifiedProductKeys={certifiedProductKeys}
+        issuerByProductKey={issuerByProductKey}
+        productLabelByKey={titleByProductKey}
         locale={locale}
         salesLink={salesLink}
       />

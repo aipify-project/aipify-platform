@@ -6,6 +6,7 @@ import {
   fillAcademyTemplate,
   isPracticeExamPersistence,
   isRecordedExamAttempt,
+  isAcademyProductTab,
   lessonsForAcademyProduct,
   pickLocale,
   type CspAcademyProductId,
@@ -152,6 +153,7 @@ export function CertifiedSalesPartnerExamPanel({
   labels,
   locale,
   productKey = "kompis_web",
+  productName = null,
   autoStart = false,
   compact = false,
   onPhaseChange,
@@ -164,7 +166,8 @@ export function CertifiedSalesPartnerExamPanel({
   labels: CspExamLabels;
   locale: string;
   /** Academy product track — kompis_web, kompis_bedrift, or sales_partner. */
-  productKey?: CspAcademyProductId;
+  productKey?: string;
+  productName?: string | null;
   /** Start the first attempt as soon as the panel mounts (right-column exam workspace). */
   autoStart?: boolean;
   /** Slightly denser chrome for the desktop exam column. */
@@ -178,10 +181,21 @@ export function CertifiedSalesPartnerExamPanel({
   requestedMode?: "practice" | "certification";
   onReturnToCourse?: () => void;
 }) {
-  const presentation = useMemo(
-    () => buildAcademyProductPresentation(productKey, locale),
-    [locale, productKey],
-  );
+  const presentation = useMemo(() => {
+    if (isAcademyProductTab(productKey)) {
+      return buildAcademyProductPresentation(productKey, locale);
+    }
+    return {
+      productId: "kompis_web" as CspAcademyProductId,
+      productName: productName?.trim() || productKey,
+      questionsPerAttempt: 0,
+      passScorePct: 80,
+      passCorrect: 0,
+      certificationLive: true,
+      practiceAllowed: true,
+      lessons: [],
+    };
+  }, [locale, productKey, productName]);
   const copyValues = useMemo(
     () => ({
       product: presentation.productName,
@@ -441,7 +455,9 @@ export function CertifiedSalesPartnerExamPanel({
   }
 
   const question = questions[current];
-  const productLessons = lessonsForAcademyProduct(productKey);
+  const productLessons = isAcademyProductTab(productKey)
+    ? lessonsForAcademyProduct(productKey)
+    : [];
   const lessonsToReview = (result?.feedback?.lessons_to_review ?? [])
     .map((id) => productLessons.find((lesson) => lesson.id === id))
     .filter((lesson): lesson is (typeof productLessons)[number] => Boolean(lesson));

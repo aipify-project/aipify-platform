@@ -17,8 +17,11 @@ import { resolveCoreAcademyCourseId } from "@/lib/certified-sales-partner/academ
 import { toCoreAnswersByPosition } from "@/lib/certified-sales-partner/academy/core-mapping";
 import { clearExamKompisLock } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
+import { resolveCertificateIssuerFromCatalog } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
+import { submitCompanyAcademyExam } from "@/lib/certified-sales-partner/academy/company-exam";
+import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 
@@ -78,7 +81,113 @@ export async function POST(request: Request) {
       typeof body.course_key === "string" && body.course_key ? body.course_key : DEFAULT_COURSE_KEY;
     const product = resolveAcademyProductByCourseKey(courseKey);
     if (!product) {
-      return NextResponse.json({ error: "unknown_course_key" }, { status: 400 });
+      const productKey =
+        typeof body.product_key === "string" ? body.product_key.trim().toLowerCase() : "";
+      if (!isCompanyAcademyProductKey(productKey)) {
+        return NextResponse.json({ error: "unknown_course_key" }, { status: 400 });
+      }
+
+      const latest = new Map<string, string>();
+      for (const raw of body.answers) {
+        const a = rec(raw);
+        if (typeof a.questionId !== "string" || typeof a.selectedOptionId !== "string") {
+          return NextResponse.json({ error: "invalid_answer_shape" }, { status: 400 });
+        }
+        latest.set(a.questionId, a.selectedOptionId);
+      }
+
+      const locale =
+        typeof body.locale === "string" && (LOCALES as readonly string[]).includes(body.locale)
+          ? body.locale
+          : DEFAULT_LOCALE;
+      const examMode = body.mode === "practice" ? "practice" : "certification";
+      const company = await submitCompanyAcademyExam({
+        supabase,
+        locale,
+        courseKey,
+        productKey,
+        mode: examMode,
+        answers: latest,
+      });
+      await clearExamKompisLock(supabase, "submitted");
+      if (!company.ok) {
+        return NextResponse.json({ error: company.error }, { status: 400 });
+      }
+
+      const scorePct = company.scorePct ?? 0;
+      const passed = company.passed === true;
+      const certificationPersisted =
+        examMode === "certification" &&
+        company.persisted &&
+        passed &&
+        company.certificationStatus === "passed";
+
+      let certificate: ReturnType<typeof buildCertificateMeta> | null = null;
+      if (certificationPersisted) {
+        try {
+          const overview = await callCspRpc(supabase, "csp_get_partner_overview");
+          const parsed = overview.ready ? parsePartnerOverview(overview.data) : null;
+          const displayName = await resolveCertificateRecipientForUser({
+            supabase,
+            user,
+            partnerDisplayName: parsed?.displayName ?? null,
+          });
+          const issuer = resolveCertificateIssuerFromCatalog({
+            productKey,
+            issuer: company.course.catalogCourse.issuer,
+          });
+          if (displayName && parsed?.partnerId && issuer) {
+            certificate = buildCertificateMeta(
+              {
+                fullName: displayName,
+                passedAt: new Date(),
+                locale,
+                productId: productKey,
+                certificateId: deriveCspCertificateId(parsed.partnerId, productKey),
+              },
+              {
+                company: issuer,
+                issuerKind: issuer.kind,
+                logoAssetName: issuer.logoAssetName,
+                productName: company.course.catalogCourse.title,
+              },
+            );
+          }
+        } catch {
+          certificate = null;
+        }
+      }
+
+      return NextResponse.json({
+        course_key: company.course.core.courseKey,
+        product_key: productKey,
+        mode: examMode,
+        variantId: `company_${company.course.core.courseKey}`,
+        attemptIndex: 0,
+        scored: { scorePct, passed, correct: null, total: null },
+        passed,
+        scorePct,
+        correct: null,
+        total: null,
+        pass_score_pct: company.course.core.passScore,
+        certification_live: true,
+        issues_certificate: certificationPersisted,
+        policy_note: null,
+        feedback: {
+          outcome: passed ? "passed" : "not_passed",
+          correct: null,
+          total: null,
+          lessons_to_review: [],
+        },
+        answer_source: "academy_core",
+        backend_ready: company.persisted,
+        persistence_status: company.persisted ? "persisted" : "core_not_ready",
+        attempt_recorded: Boolean(company.attemptId),
+        certification_persisted: certificationPersisted,
+        certificate,
+        kompis_help: { allowed: true, reason: null },
+        exam_kompis_lock: { active: false },
+      });
     }
     if (
       typeof body.product_key === "string" &&
