@@ -1567,5 +1567,13 @@
       "syncFailed": "Kurs opublikowano w Studio, ale synchronizacja katalogu sprzedawcy nie zakończyła się. Spróbuj ponownie lub skontaktuj się z pomocą Platformy.",
       "courseKey": "Klucz katalogu sprzedawcy: {key}"
     }
+  },
+  "appointmentBooking": {
+    "pageStudio": {
+      "bookingTitle": "Widżet rezerwacji",
+      "bookingDescription": "Osadź rezerwację wizyt z przejrzystą pomocą Aipify.",
+      "calendarTitle": "Kalendarz dostępności",
+      "calendarDescription": "Pokazuj publiczną dostępność bez prywatnych tytułów wydarzeń."
+    }
   }
 }

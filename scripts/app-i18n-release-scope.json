@@ -28,6 +28,9 @@
     "customer-app/customerCatalog.json:customerCatalog.kompisWebTitle": "Buddy Web",
     "customer-app/customerCatalog.json:customerCatalog.kompisBedriftTitle": "Buddy Business",
     "customer-app/customerCatalog.json:customerCatalog.salesPartnerTitle": "Sales Partner",
-    "customer-app/customerCatalog.json:customerCatalog.designPackTitle": "Aipify Design Pack"
+    "customer-app/customerCatalog.json:customerCatalog.designPackTitle": "Aipify Design Pack",
+    "shell.json:licenseSidebar.sellerProgram": "Sales Partner",
+    "shell.json:licenseSidebar.sellerRoleGrowthPartner": "Growth Partner",
+    "customer-app/growthPartners.json:salesPartnerCommercial.sellerProducts.navAipify": "Aipify"
   }
 }

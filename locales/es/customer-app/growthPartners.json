@@ -275,7 +275,15 @@
       "applicationCapacityBlocked": "Todos los puestos de vendedor están en uso. Libera un puesto o aumenta la capacidad antes de aprobar.",
       "applicationDecideFailed": "No se pudo actualizar esta solicitud. Inténtalo de nuevo.",
       "applicationApplicantLabel": "Solicitante",
-      "applicationCompanyLabel": "Empresa"
+      "applicationCompanyLabel": "Empresa",
+      "inviteNameLabel": "Nombre",
+      "inviteNamePlaceholder": "Nombre o nombre completo",
+      "inviteMessageLabel": "Mensaje personal (opcional)",
+      "inviteMessagePlaceholder": "Una breve bienvenida de tu empresa",
+      "invitePreviewSubject": "Queremos invitarte a ser vendedor de {company}",
+      "invitePreviewBodyLead": "En {company} queremos invitarte a formar parte de nuestro equipo de ventas.",
+      "invitePreviewBodySteps": "Abre la invitación para leer sobre el programa, regístrate o inicia sesión y acepta los términos publicados antes de empezar a vender.",
+      "invitePreviewSignature": "Un saludo,\n{company}"
     },
     "marketing": {
       "title": "Marketing",
@@ -309,7 +317,22 @@
       "bannerWritesBlocked": "La carga y publicación de banners permanecen cerradas hasta activar los writers de Core.",
       "bannerFormatReadyNote": "Los canales seleccionados acotan los formatos recomendados. Listo de formato significa tamaño validado para descarga/compartir — no publicación automática ni aprobación publicitaria.",
       "bannerEmptyCampaigns": "Aún no hay paquetes de banners.",
-      "bannerProgramKind": "Programa"
+      "bannerProgramKind": "Programa",
+      "materialsPreview": "Vista previa",
+      "materialsDownload": "Descargar",
+      "materialsPublish": "Publicar",
+      "materialsWithdraw": "Retirar",
+      "materialsStatusDraft": "Borrador",
+      "materialsStatusPublished": "Publicado",
+      "materialsStatusArchived": "Archivado",
+      "materialsCategoryLabel": "Categoría",
+      "materialsStoragePending": "El almacenamiento privado se abre cuando está autorizado para su organización.",
+      "materialsCategoryProductImage": "Imagen de producto",
+      "materialsCategoryCampaignImage": "Imagen de campaña",
+      "materialsCategorySalesMaterial": "Material de venta",
+      "materialsCategoryDocumentPdf": "Documento PDF",
+      "materialsCategoryPresentation": "Presentación",
+      "materialsCategoryOther": "Otro archivo permitido"
     },
     "salesHub": {
       "title": "Ventas y comisiones",
@@ -586,7 +609,8 @@
       "cicScopeOrdersSales": "Pedidos e información de ventas",
       "cicScopeInventory": "Inventario",
       "cicScopeWebhooks": "Notificaciones de la tienda",
-      "cicScopeGenericRead": "Acceso de lectura necesario para esta conexión"
+      "cicScopeGenericRead": "Acceso de lectura necesario para esta conexión",
+      "tabCommissionTerms": "Condiciones de comisión"
     },
     "recruitment": {
       "title": "Página de captación",
@@ -920,13 +944,55 @@
       "actionProductTraining": "Formación y certificación del producto",
       "actionKompisHelp": "Pedir ayuda a Buddy",
       "actionDescriptionUnavailable": "Aún no hay una descripción de venta aprobada.",
-      "actionImageUnavailable": "Aún no hay una imagen autorizada del producto."
+      "actionImageUnavailable": "Aún no hay una imagen autorizada del producto.",
+      "navAll": "Todos los productos",
+      "navAipify": "Aipify",
+      "navOther": "Otras empresas",
+      "navOtherSearch": "Buscar empresas",
+      "navOtherEmpty": "Aún no hay otras empresas autorizadas.",
+      "companyGroup": "Empresa",
+      "referralScopedHint": "Este enlace de referido personal pertenece a la empresa seleccionada.",
+      "referralSelectCompany": "Seleccione una empresa para ver su enlace de referido personal.",
+      "statusActive": "Activo",
+      "statusNotEnabled": "No habilitado para ventas de vendedores",
+      "statusCertification": "Se requiere certificación",
+      "statusCheckoutUnavailable": "Pago no disponible",
+      "statusDataUnavailable": "Datos de producto no disponibles",
+      "statusVariantsUnavailable": "Las variantes de producto no están disponibles temporalmente. Los productos publicados siguen listados; el precio y la comisión permanecen ocultos hasta que Core responda.",
+      "recruitTitle": "Conviértase en vendedor de Aipify",
+      "recruitDescription": "Amplíe sus oportunidades de venta. Ayude a las empresas a encontrar las soluciones digitales adecuadas de Aipify y obtenga comisión por ventas aprobadas.",
+      "recruitBenefitProducts": "Acceso a los productos de Aipify disponibles para la venta.",
+      "recruitBenefitCommission": "Posibilidad de obtener comisión.",
+      "recruitBenefitAcademy": "Formación a través de Aipify Academy.",
+      "recruitBenefitLinks": "Enlaces de venta personales tras la aprobación.",
+      "recruitBenefitOverview": "Resumen de ventas, comisiones y pagos.",
+      "recruitCta": "Solicitar ser vendedor de Aipify",
+      "applicationPending": "Solicitud enviada",
+      "applicationPendingBody": "Su solicitud para ser vendedor de Aipify está en revisión. No puede enviar otra solicitud mientras esta esté pendiente.",
+      "approvedNotCertified": "Está aprobado. Complete la certificación requerida de Academy antes de que estén disponibles los enlaces de venta de cada producto.",
+      "suspended": "El acceso de vendedor de Aipify está suspendido. Los registros financieros históricos siguen disponibles según la política.",
+      "commissionMustConfigure": "Debe configurarse la comisión",
+      "commissionFrequencyOneTime": "Pago único",
+      "commissionFrequencyRecurring": "Recurrente",
+      "pricePerMonthSuffix": "/mes",
+      "pricePerYearSuffix": "/año",
+      "courseCtaStart": "Realizar el curso de ventas",
+      "courseCtaContinue": "Continuar el curso de ventas",
+      "courseCtaTakeTest": "Realizar la prueba de certificación",
+      "courseCtaRetake": "Repetir la prueba",
+      "courseCtaCertified": "Certificado",
+      "courseCtaUnavailable": "Curso no disponible",
+      "actionCertificationRequired": "Apruebe primero el curso de ventas",
+      "statusCommissionMissing": "Comisión no configurada",
+      "openLink": "Abrir enlace"
     },
     "entitlement": {
       "temporarilyUnavailableTitle": "Sales Partner no está disponible temporalmente",
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
       "activationPendingTitle": "El acceso a Sales Partner se está activando",
-      "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
+      "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes.",
+      "temporarilyUnavailableHint": "Si acaba de cambiar de organización o abrió una empresa de prueba sin licencia de Sales Partner, use Cambiar organización y vuelva a abrir la empresa con licencia. Después, inténtelo de nuevo.",
+      "temporarilyUnavailableRetry": "Intentar de nuevo"
     },
     "messages": {
       "newCta": "Nuevo mensaje",
@@ -1291,6 +1357,29 @@
       "errorCapacity": "Esta empresa no tiene plazas de vendedor disponibles ahora.",
       "errorInvalid": "Este enlace de invitación no es válido.",
       "errorGeneric": "Ocurrió algo inesperado. Inténtalo de nuevo o contacta al administrador de la empresa."
+    },
+    "helpContact": {
+      "title": "Contactar con el soporte de Aipify",
+      "intro": "Abra un caso de soporte con Aipify para su programa de vendedores. Los mensajes de la empresa con sus vendedores permanecen en Mensajes.",
+      "blockedTitle": "La recepción de soporte comercial aún no está activada",
+      "blockedBody": "El soporte de Aipify para su programa de vendedores está preparado y se abre cuando la recepción de soporte está autorizada. Use Mensajes para la comunicación entre vendedores y la empresa dentro de su programa.",
+      "messagesCta": "Abrir Mensajes",
+      "appSupportCta": "Soporte de APP",
+      "growthPartnerNote": "",
+      "statusLabel": "Estado",
+      "statusPrepared": "Preparado · cerrado",
+      "statusLive": "En servicio",
+      "programLabel": "Programa",
+      "emailTransportLabel": "Transporte de correo",
+      "emailTransportOff": "Desactivado"
+    },
+    "publicReferral": {
+      "title": "Productos de Aipify",
+      "subtitle": "Elija el producto que encaje. Los precios se muestran sin comisión.",
+      "chooseProduct": "Productos disponibles",
+      "unavailableTitle": "Enlace no disponible",
+      "unavailableBody": "Este enlace de referido personal no es válido o ya no está activo.",
+      "openProduct": "Ver producto"
     }
   }
 }
