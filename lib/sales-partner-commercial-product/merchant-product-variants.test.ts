@@ -4,6 +4,7 @@ import {
   addOptionDef,
   addOptionValue,
   emptyMerchantProductVariants,
+  parseMerchantProductVariants,
   previewVariantCombinations,
   validateMerchantProductVariants,
 } from "./merchant-product-variants";
@@ -26,5 +27,38 @@ assert.ok(preview.some((v) => v.label.includes("S") && v.label.includes("Black")
 
 state = { ...state, variants: preview };
 assert.deepEqual(validateMerchantProductVariants(state), []);
+
+const parsedCore = parseMerchantProductVariants({
+  options: [
+    {
+      label: "Billing",
+      optionKey: "billing",
+      values: [
+        { label: "Monthly", valueKey: "monthly" },
+        { label: "Annual", valueKey: "annual" },
+      ],
+    },
+  ],
+  variants: [
+    {
+      variantKey: "monthly",
+      optionValues: { billing: "monthly" },
+      commissionMode: "fixed",
+      fixedAmountMajor: 100,
+      currency: "NOK",
+    },
+    {
+      variantKey: "annual",
+      optionValues: { billing: "annual" },
+      commissionMode: "percent",
+      percentRate: 10,
+      currency: "NOK",
+    },
+  ],
+});
+assert.equal(parsedCore.variants[0]?.label, "Monthly");
+assert.equal(parsedCore.variants[1]?.label, "Annual");
+assert.equal(parsedCore.variants[0]?.selection.billing, "monthly");
+assert.equal(parsedCore.variants[1]?.percentRate, 10);
 
 console.log("merchant-product-variants.test.ts: ok");

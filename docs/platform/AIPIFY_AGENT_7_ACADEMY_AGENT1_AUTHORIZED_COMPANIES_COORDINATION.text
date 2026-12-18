@@ -1,6 +1,6 @@
 AIPIFY — AGENT 7 → AGENT 1 COORDINATION
 Academy V6 company-issuer eligibility — list_seller_authorized_companies
-18 December 2026 (after Production Studio sync apply)
+18 December 2026 (final Production functional closure pass)
 
 ================================================================================
 OWNERSHIP
@@ -16,12 +16,19 @@ Staging (auedugihkduoaikfusqe): PRESENT
   list_seller_authorized_companies=true
   Studio sync LIVE
   Publisher-roles Staging applied
+  No currently eligible Staging CSP partner returned authorized companies
+  (company course hide-for-unauthorized verified; authorized-show still open)
 
 Production (qbcqoixhrvhnuwphefvw): ABSENT for Agent 1 RPC
   list_seller_authorized_companies=false
   Studio sync RPC LIVE (YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1)
   Company course hide-for-unauthorized verified on Production
   publisher_helper=false (awaiting YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1)
+
+Candidate (Agent 1):
+  supabase/migrations/candidates/20261218030000_sales_partner_list_seller_authorized_companies_v1.sql
+  SHA256 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
+  Production YES token: YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
 
 ================================================================================
 CONTRACT EXPECTED BY ACADEMY CATALOG

@@ -3,6 +3,7 @@ import {
   clearExamKompisLock,
   getExamKompisLockForUser,
 } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
+import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { CSP_EXAM_KOMPIS_LOCK_REASON } from "@/lib/certified-sales-partner/academy/exam-kompis-lock";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,7 +19,14 @@ export async function GET() {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const check = await getExamKompisLockForUser(user.id);
+    // Companion polls this for every signed-in APP user. Non-sellers are never exam-locked.
+    const gate = await requireCspAcademyApiAccess();
+    if (!gate.ok) {
+      if (gate.response.status === 401) return gate.response;
+      return NextResponse.json({ active: false, reason: null });
+    }
+
+    const check = await getExamKompisLockForUser(gate.access.userId);
     if (!check.active) {
       return NextResponse.json({ active: false, reason: null });
     }
@@ -42,18 +50,16 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const gate = await requireCspAcademyApiAccess();
+    if (!gate.ok) return gate.response;
+    const supabase = gate.access.supabase;
 
     const body = (await request.json().catch(() => ({}))) as { action?: unknown };
     if (body.action !== "abandon") {
       return NextResponse.json({ error: "invalid_action" }, { status: 400 });
     }
 
-    const check = await getExamKompisLockForUser(user.id);
+    const check = await getExamKompisLockForUser(gate.access.userId);
     if (!check.active) {
       return NextResponse.json({ active: false, abandoned: false });
     }

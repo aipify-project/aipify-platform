@@ -6,7 +6,7 @@ import { ArrowRight, ExternalLink, GraduationCap } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AipifyIconTile } from "@/components/ui/aipify-icon";
-import { useOptionalCompanionExperience } from "@/components/app/companion-experience";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import {
   buildSellerSalesProductsModel,
   filterSellerSalesRowsByCompanyNav,
@@ -119,7 +119,6 @@ export function SalesPartnerSellerSalesProductsPanel({
   locale = "en",
   commissionVisible = true,
 }: Props) {
-  const companion = useOptionalCompanionExperience();
   const companyNav = useMemo(
     () => buildSellerCompanyNavModel(authorizedCompanies),
     [authorizedCompanies],
@@ -436,9 +435,7 @@ export function SalesPartnerSellerSalesProductsPanel({
     ]
       .filter(Boolean)
       .join(" · ");
-    if (companion?.openDrawerWithQuery) {
-      companion.openDrawerWithQuery(prompt);
-    }
+    dispatchOpenKompis(prompt);
   }
 
   async function onSellerAction(row: SellerSalesProductRow, id: SellerProductActionId) {

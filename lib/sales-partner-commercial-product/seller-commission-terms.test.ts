@@ -258,6 +258,21 @@ const publicView: SellerCommissionTermsPublicView = {
     "utf8",
   );
   assert.match(rollbackSql, /YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1/);
+
+  const termsPanel = readFileSync(
+    join(root, "components/app/sales-partner-commercial/SalesPartnerSellerCommissionTermsAdminPanel.tsx"),
+    "utf8",
+  );
+  assert.match(termsPanel, /dispatchOpenKompis/);
+  assert.doesNotMatch(termsPanel, /useOptionalCompanionExperience/);
+  assert.doesNotMatch(termsPanel, /SettingsActionFooter note=/);
+
+  const termsRoute = readFileSync(
+    join(root, "app/api/app/sales-partner/seller-commission-terms/route.ts"),
+    "utf8",
+  );
+  assert.match(termsRoute, /withCompanyDisplayName/);
+  assert.match(termsRoute, /workspace_name/);
 }
 
 console.log("seller-commission-terms.test.ts: ok");

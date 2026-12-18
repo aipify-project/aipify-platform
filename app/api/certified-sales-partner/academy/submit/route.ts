@@ -18,9 +18,9 @@ import { toCoreAnswersByPosition } from "@/lib/certified-sales-partner/academy/c
 import { clearExamKompisLock } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
+import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
-import { createClient } from "@/lib/supabase/server";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_ATTEMPT_INDEX = 999;
@@ -46,7 +46,9 @@ function rec(v: unknown): Record<string, unknown> {
  */
 export async function POST(request: Request) {
   try {
-    const supabase = await createClient();
+    const gate = await requireCspAcademyApiAccess();
+    if (!gate.ok) return gate.response;
+    const supabase = gate.access.supabase;
     const {
       data: { user },
     } = await supabase.auth.getUser();

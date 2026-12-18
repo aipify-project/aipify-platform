@@ -16,9 +16,9 @@ import {
   ContentLanguageCombobox,
   type ContentLanguageOption,
 } from "@/components/app/sales-partner-commercial/ContentLanguageCombobox";
-import { useOptionalCompanionExperience } from "@/components/app/companion-experience";
 import { SalesPartnerConfirmDialog } from "@/components/app/sales-partner-commercial/SalesPartnerConfirmDialog";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import {
   buildSellerCommissionTermsStarterHtml,
   emptySellerCommissionTermsDocument,
@@ -82,7 +82,6 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
   labels,
   locale = "en",
 }: Props) {
-  const companion = useOptionalCompanionExperience();
   const [selectedLanguage, setSelectedLanguage] = useState(() => locale.toLowerCase());
   const [document, setDocument] = useState<SellerCommissionTermsDocument>(
     emptySellerCommissionTermsDocument(locale),
@@ -265,13 +264,8 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
   }
 
   function openKompisHelp() {
-    const prompt = labels.sellerCommissionTermsKompisPrompt;
-    if (companion?.openDrawerWithQuery) {
-      companion.openDrawerWithQuery(prompt);
-      setNotice(labels.sellerCommissionTermsKompisOpened);
-      return;
-    }
-    setNotice(labels.sellerCommissionTermsKompisUnavailable);
+    dispatchOpenKompis(labels.sellerCommissionTermsKompisPrompt);
+    setNotice(labels.sellerCommissionTermsKompisOpened);
   }
 
   function requestGenerateCompleteTerms() {
@@ -874,7 +868,7 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           </ul>
         ) : null}
 
-        <SettingsActionFooter note={notice ?? undefined}>
+        <SettingsActionFooter>
           <button
             type="button"
             disabled={saving || publishing || loading || !writesActivated}

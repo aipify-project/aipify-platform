@@ -18,6 +18,18 @@ test("fallback catalog exposes three Aipify tracks with platform issuer", () => 
   assert.ok(catalog.courses.every((c) => c.contentAvailable));
 });
 
+test("Core denial does not fall back to Aipify tracks", () => {
+  const catalog = buildEligibleAcademyCatalog({
+    locale: "en",
+    blurbs,
+    corePayload: { ok: false, error: "partner_not_eligible", courses: [] },
+  });
+  assert.equal(catalog.usingFallback, false);
+  assert.equal(catalog.ready, false);
+  assert.equal(catalog.courses.length, 0);
+  assert.equal(catalog.error, "partner_not_eligible");
+});
+
 test("Core RPC payload maps company issuer without Aipify branding", () => {
   const catalog = buildEligibleAcademyCatalog({
     locale: "en",
