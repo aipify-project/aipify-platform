@@ -48,7 +48,9 @@ export async function POST(request: Request) {
         const requestedCompany = asString(payload.issuer_kind) === "company";
         // APP / partner company publishers: resolve org server-side (never invent Aipify issuer).
         const issuerKind =
-          requestedCompany || surface === "partner" ? "company" : "platform";
+          requestedCompany || surface === "partner" || surface === "app"
+            ? "company"
+            : "platform";
         let issuerOrganizationId = asString(payload.issuer_organization_id);
         if (issuerKind === "company") {
           const resolved = await resolveCallerCompanyOrganizationId(supabase, user.id);

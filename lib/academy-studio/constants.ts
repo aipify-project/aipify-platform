@@ -65,7 +65,7 @@ export type WorkflowStep = (typeof WORKFLOW_STEPS)[number];
 export const LANGUAGES = ["en", "no", "sv", "da"] as const;
 export type AcademyLanguage = (typeof LANGUAGES)[number];
 
-export const ACADEMY_SURFACES = ["super", "platform", "partner"] as const;
+export const ACADEMY_SURFACES = ["super", "platform", "partner", "app"] as const;
 export type AcademySurface = (typeof ACADEMY_SURFACES)[number];
 
 export const DEFAULT_PASSING_THRESHOLD = 75;

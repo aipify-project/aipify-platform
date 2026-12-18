@@ -1,0 +1,74 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy Studio Publisher Roles V1
+18 December 2026 | CANDIDATE — NOT APPLIED
+
+Expands Academy Studio write access beyond super_admin so Platform Admin
+and APP company owners/admins can create/edit/publish courses.
+export_fiverr_package remains super_admin-only.
+Adds surface=app to get_academy_studio_center (company-scoped course list).
+
+================================================================================
+APPROVAL TOKENS (owner must quote exactly)
+================================================================================
+Staging (apply first):
+  YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+
+Production (only after Staging gates pass):
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+
+Do not apply Production with a Staging token.
+
+================================================================================
+DEPENDENCIES
+================================================================================
+1) phase284 Academy Studio tables + RPCs (already on Staging/Production).
+2) Studio → seller catalog sync columns csp_issuer_* on academy_studio_courses
+   (Staging: applied. Production: YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+   must be applied before or with this pack — app surface filters on those columns).
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  SHA256: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+  Objects:
+    _ast284_caller_company_organization_id()
+    _ast284_is_company_publisher()
+    _ast284_require_studio_write()
+    get_academy_studio_center(text) — adds surface=app
+    record_academy_studio_action(text, jsonb) — platform + company write gate
+
+ROLLBACK
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  SHA256: d190d8efb47e111ee7ac52dc909159764d53632409352df3f5bda769d542e14a
+  Restores phase284 get_academy_studio_center + record_academy_studio_action;
+  drops publisher helper functions.
+
+GitHub commit / direct links: filled after push of this pack.
+
+================================================================================
+IMPACT
+================================================================================
+- Platform Academy Studio create/publish works for platform_admins (not only super).
+- APP /app/academy/studio create/publish works for company owner/admin.
+- Company course list is fail-closed to caller's issuer organization.
+- No Stripe / auth / Kompis public-chain / Production data seed changes.
+
+================================================================================
+VERIFICATION (Staging after apply)
+================================================================================
+1. Platform admin create_course + publish_course succeeds (issuer platform).
+2. Company owner create_course stamps csp_issuer_kind=company + org id.
+3. Company owner cannot mutate another org's course.
+4. Non-admin APP user get_academy_studio_center(app) → has_access=false.
+5. export_fiverr_package still rejects non-super_admin.
+6. Unauth rejected.
+
+================================================================================
+RELATED (separate approvals — do not apply under this pack)
+================================================================================
+- YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 (Production sync RPC)
+- Agent 1 Production list_seller_authorized_companies
+
+END OF YES PACK
