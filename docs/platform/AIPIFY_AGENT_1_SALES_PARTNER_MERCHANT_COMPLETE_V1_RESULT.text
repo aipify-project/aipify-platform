@@ -5,7 +5,7 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Tip: 233f421b4d85edf985a25e986cf79b0db991b4f3
+- Tip: e6d412d1b3f81b574cf389c5f2f90bbb71257206
 - Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
 - Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
   sha 233f421b4 · Ready
