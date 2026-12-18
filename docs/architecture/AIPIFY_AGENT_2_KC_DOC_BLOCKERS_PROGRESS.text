@@ -1,5 +1,5 @@
 AIPIFY_AGENT_2 — KC + Document blockers progress
-Agent 2 | 2026-12-18 (autonomous resume)
+Agent 2 | 2026-12-18 (autonomous resume — permanent Auto-Run rule)
 
 ════════════════════════════════════════════════════════════════════════
 OWNER ACTION REQUIRED NOW — Merchant APP Owner (DOC only)
@@ -24,18 +24,31 @@ Pack C PASS armed · paid translation proof completed under YES gate
 ════════════════════════════════════════════════════════════════════════
 2) Platform Safari redirect loop
 ════════════════════════════════════════════════════════════════════════
-Merged: #1132 · #1134 (main includes a62e24daf)
-Live alias may still be prior Ready until queued Production builds finish.
-login/aipify.ai probe: HTTP 200 while queue drains.
+Merged: #1132 · #1134 (main)
+Live aliases Ready; login HTTP 200 on app.aipify.ai and aipify.ai.
 
 ════════════════════════════════════════════════════════════════════════
-3) DOC / commission terms
+3) Login UI polish — 6-digit segmented OTP (auth assignment)
+════════════════════════════════════════════════════════════════════════
+CODE: VerificationCodeInput shared across passwordless login, TOTP verify, enrollment.
+MERGE: 9b800fcd1 on main · Production Ready both Vercel projects.
+LIVE FUNCTIONAL (no owner credentials):
+  app.aipify.ai/login RSC payload includes auth.verificationCode
+    groupLabel / digitLabel / incomplete
+  LoginForm on live SHA includes VerificationCodeInput import + wire
+  Unit/contract tests: verification-code-input + MFA verify route = pass
+OTP_UI_LIVE=true · OTP_SECURITY_PATH_UNCHANGED=true
+
+════════════════════════════════════════════════════════════════════════
+4) DOC / commission terms
 ════════════════════════════════════════════════════════════════════════
 Blocked only on merchant APP Owner agent-browser session.
 No new orgs/licenses/entitlements. No Production data writes pending.
+Independent prep exhausted (Core RO verify + login gate URL ready).
 
 FLAGS
 OVERALL_COMPLETE(KC)=true
+OVERALL_COMPLETE(OTP_UI)=true
 OVERALL_COMPLETE(DOC)=false
 
 END
