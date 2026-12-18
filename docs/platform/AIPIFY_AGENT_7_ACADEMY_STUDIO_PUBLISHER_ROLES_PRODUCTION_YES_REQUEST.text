@@ -1,0 +1,67 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL PRODUCTION YES REQUEST
+Agent 7 Academy Studio Publisher Roles V1
+18 December 2026 | READY AFTER STAGING GREEN
+
+================================================================================
+APPROVAL TOKEN (owner must quote exactly)
+================================================================================
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+
+Do not apply with the Staging token.
+Staging must pass under YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 first
+(see AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_STAGING_YES_REQUEST.text).
+
+================================================================================
+DEPENDENCIES (Production)
+================================================================================
+1) Academy Studio foundation (phase 284) — PRESENT on Production
+2) YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 — REQUIRED BEFORE THIS PACK
+   (app surface filters + company stamp need csp_issuer_* columns)
+3) Staging publisher-roles gates green
+
+================================================================================
+SQL ARTIFACTS (exact — re-verify SHA256 before apply)
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+  SHA256: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+
+ROLLBACK
+  Path: supabase/candidates/20261218120000_academy_studio_publisher_roles_v1_rollback.sql
+  SHA256: d190d8efb47e111ee7ac52dc909159764d53632409352df3f5bda769d542e14a
+
+YES PACK
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_YES_PACK.text
+
+GitHub merge introducing candidates + APP/Platform publish UI:
+  https://github.com/aipify-project/aipify-platform/pull/1138
+  commit 49e78690fab16d1d91d9e60847d5e2b4e91d7e51
+
+================================================================================
+APPLY ORDER (Production)
+================================================================================
+1. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1 and apply/verify
+2. Owner quotes YES_STAGING_ACADEMY_STUDIO_PUBLISHER_ROLES_V1 → Staging green
+3. Owner quotes YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+4. Re-verify local SHA256 == above
+5. npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file \
+     supabase/candidates/20261218120000_academy_studio_publisher_roles_v1.sql
+6. Probe: _ast284_require_studio_write exists; get_academy_studio_center(app)
+7. Functional: platform_admin create/publish; company owner create/publish;
+   export_fiverr still super-only; non-admin app has_access=false
+
+================================================================================
+IMPACT
+================================================================================
+- Platform Admin (not only super) can create/publish Studio courses
+- APP company owner/admin can create/publish company-issuer courses
+- export_fiverr_package remains super_admin-only
+- No Stripe / auth / Kompis public-chain / Production data seed changes
+
+================================================================================
+NOT THIS PACK
+================================================================================
+- Seller catalog sync Production apply (separate token)
+- Agent 1 list_seller_authorized_companies
+
+END OF PRODUCTION YES REQUEST.
