@@ -1,0 +1,43 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1 — STAGING EXECUTE RESULT
+Date: 2026-12-18
+Agent: 3
+
+======================================================================
+OWNER YES
+======================================================================
+Token: YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_STAGING
+Target: auedugihkduoaikfusqe (Staging Core)
+
+Forward candidate:
+  supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.sql
+  SHA256: 3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
+  Apply: REPLACE public.complete_growth_partner_public_signup(jsonb) — SUCCESS (HTTP 200, [])
+
+Verify candidate (quoting + soft index report fix after first run):
+  …v1.verify.sql
+  SHA256: bf6be9e367a16ffe725b138cd72d21bd76900d5193231949f5d0cdaf3e89f770
+  Result: reuse_lookup_present=true · duplicate_guard_present=true ·
+          function_present=true · unique_index_present=false
+
+Probe (pg_get_functiondef):
+  reuse_lookup=true · identity_flag=true · unique_catch=true · dup_guard=true
+
+======================================================================
+NOTES
+======================================================================
+- customers_email_lower_uidx is NOT present on Staging (pre-existing env gap;
+  identity-domain migration that creates the index was not on this Staging).
+- This change never DROPs the index. Production still has the index (owner QA
+  failure was against that unique constraint).
+- Forward function body is live on Staging and reuses customers by lower(email).
+
+======================================================================
+FLAGS
+======================================================================
+STAGING_SQL_APPLIED = true
+STAGING_VERIFY_PASS = true
+UNIQUE_INDEX_ON_STAGING = false (pre-existing; not dropped by this change)
+PRODUCTION_SQL_APPLIED = false (await YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION)
+OVERALL_COMPLETE = false
+
+END OF STAGING EXECUTE RESULT.

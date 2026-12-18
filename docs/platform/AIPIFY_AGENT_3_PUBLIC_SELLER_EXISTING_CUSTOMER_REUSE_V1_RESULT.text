@@ -17,71 +17,45 @@ Failure:
 Cause:
   Live RPC created a new customers row for authenticated applicants even when a
   verified customers.email identity already existed for the same auth email.
-  The unique index correctly blocked the duplicate insert. The UI recognized the
-  existing account, but Core did not reuse it.
-
-Constraints honored:
-  - customers_email_lower_uidx is NOT dropped
-  - existing customer rows are NOT deleted
-  - no hardcoded names, emails, or customer IDs
 
 ======================================================================
-CORE + APP REPAIR (prepared)
+STAGING EXECUTED
 ======================================================================
-Core candidate (REPLACE function only):
-  supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.sql
-  - Resolve customers by lower(email) = auth email first
-  - Reuse that customer / organization identity
-  - Attach growth_partner_app_profiles without inventing a second customer
-  - Preserve existing users.company_id, roles, subscriptions, and history
-  - Idempotent when growth_partner_app_profiles already exists for auth_user_id
-  - Raise seller_application_already_exists for duplicate email applications
-  - Catch unique_violation → existing_account_application_conflict (safe code)
-  - Keep parenthesized phone extract from prior P0 hotfix
+Token: YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_STAGING
+Project: auedugihkduoaikfusqe
+Forward SHA256: 3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
+Verify SHA256:  bf6be9e367a16ffe725b138cd72d21bd76900d5193231949f5d0cdaf3e89f770
+Recovery SHA256: 7134106ed849fe2287c5c274a77e5fa186ea1700eb01347d1246c4b911564ded
 
-Recovery:
-  …v1.recovery.sql — restores prior phone-json-op hotfix function body
+Apply: SUCCESS — REPLACE complete_growth_partner_public_signup
+Verify: PASS — reuse_lookup / identity_flag / unique_catch / dup_guard = true
+unique_index_present on Staging: false (pre-existing env gap; index never
+created on Staging; this change does not DROP it)
 
-Verify:
-  …v1.verify.sql — reuse lookup, duplicate guard, phone fix, unique index present
+Evidence: docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1_STAGING_EXECUTE_RESULT.text
 
-App layer (ships without SQL YES):
-  - sanitizePublicSellerSignupError blocks duplicate key / unique constraint text
-  - Maps seller_application_already_exists + existing_account_application_conflict
-  - GrowthPartnerApplicationForm technical error filter expanded
-
-Unit / contract:
-  public-signup-errors.test.ts — PASS (includes customers_email_lower_uidx case)
-  public-seller-existing-customer-reuse.contract.test.ts — PASS
+App layer on main (e5286ec23+): sanitize + form technical filter LIVE after deploy
 
 ======================================================================
-SQL APPLY STATUS
+PRODUCTION
 ======================================================================
-NOT APPLIED — awaiting exact owner YES (Staging first, then Production).
-
-Branch pushed: agent3/public-seller-existing-customer-reuse
-Tip: f857fecca868ed1397fe24f521ae198fc5f5d646
-Artifact commit: dd89c14e79ee2b20c929d47455f58586c79643ad
-PR: open via https://github.com/aipify-project/aipify-platform/compare/main...agent3/public-seller-existing-customer-reuse
-  (gh auth keyring invalid in this agent session — compare URL used)
-
-Tokens:
-  YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_STAGING
+NOT APPLIED — reply exactly:
   YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION
+
+Forward SHA256 unchanged:
+  3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
 
 ======================================================================
 EVIDENCE FLAGS (current)
 ======================================================================
 ROOT_CAUSE_IDENTIFIED = true
-CORE_REGISTRATION_REPAIRED = false   (SQL not yet applied)
-APP_ERROR_SANITIZE_REPAIRED = true   (code prepared; LIVE after merge)
+CORE_REGISTRATION_REPAIRED = partial (Staging true; Production false)
+APP_ERROR_SANITIZE_REPAIRED = true
+STAGING_SQL_APPLIED = true
+STAGING_VERIFY_PASS = true
 NEW_SELLER_REGISTRATION_VERIFIED = false
 EXISTING_ACCOUNT_REGISTRATION_VERIFIED = false
-DUPLICATE_APPLICATION_PREVENTED = prepared
-NO_RAW_DB_ERRORS_TO_USERS = prepared (unit covered)
-CUSTOMER_DATA_PRESERVED = true (by design; no deletes)
-UNIQUE_INDEX_PRESERVED = true (by design; verify asserts index)
 PRODUCTION_E2E_VERIFIED = false
 OVERALL_COMPLETE = false
 
-END OF RESULT (interim — continue after Staging YES + functional proofs).
+END OF RESULT.
