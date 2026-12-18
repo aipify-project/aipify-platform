@@ -131,13 +131,13 @@ Staging (executed): docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTI
 Production identity: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK.text
 Consolidated Production: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
 GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/612f4ba617ae9dbc4614957aabece18dbbc31086/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/8d34f05cf553a4a54b98bfe39fba155bd11912af/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
 GITHUB_PRODUCTION_PACK:
   https://github.com/aipify-project/aipify-platform/blob/612f4ba617ae9dbc4614957aabece18dbbc31086/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK.text
 GITHUB_SQL:
   https://github.com/aipify-project/aipify-platform/blob/5d074befe40027dca944caf1e02f9b0f4b92a2d1/supabase/migrations/candidates/20261218180000_sales_partner_membership_identity_contract_v1.sql
 GITHUB_CONSOLIDATED_PRODUCTION_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/814f05fd7521b7841c583707a171579d3cec982f/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/8d34f05cf553a4a54b98bfe39fba155bd11912af/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
 
 OVERALL_COMPLETE=false until Production identity SQL is applied after exact YES,
 a real Auth seller membership exists on the issuing merchant organization,
