@@ -19,23 +19,38 @@ import {
 import { listDraftLocales } from "@/lib/global-language-center/draft-store";
 import { listCustomerActiveGlobalLocales } from "@/lib/global-language-center/locale-registry";
 import { TRANSLATION_ADAPTER_POLICY } from "@/lib/global-language-center/translation-adapter";
+import { mergeBusinessLanguageOptions } from "@/lib/kompis-document";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 function contentLocalesPayload() {
   const metadataLocales = listDraftLocales();
-  const rows = listCustomerActiveGlobalLocales({ metadataLocales });
+  const glcRows = listCustomerActiveGlobalLocales({ metadataLocales });
+  const merged = mergeBusinessLanguageOptions({
+    glcSuggested: glcRows.map((row) => ({
+      id: row.id,
+      bcp47: row.bcp47,
+      displayName: row.displayName,
+      nativeName: row.nativeName,
+      direction: row.direction === "rtl" ? "rtl" : "ltr",
+    })),
+    includeExtendedCatalog: true,
+  });
   return {
-    contentLocales: rows.map((row) => ({
+    contentLocales: merged.map((row) => ({
       id: row.id,
       label: row.nativeName || row.displayName || row.id,
       bcp47: row.bcp47,
-      flagSrc: row.flagSrc,
-      flagEmoji: row.flagEmoji,
+      flagSrc: glcRows.find((g) => g.id === row.id)?.flagSrc ?? null,
+      flagEmoji: glcRows.find((g) => g.id === row.id)?.flagEmoji ?? null,
       source: row.source,
+      direction: row.direction,
+      providerSupport: row.providerSupport,
     })),
     contentLocalesSource:
-      metadataLocales.length > 0 ? ("glc_metadata_plus_bootstrap" as const) : ("bootstrap" as const),
+      metadataLocales.length > 0
+        ? ("glc_metadata_plus_business_catalog" as const)
+        : ("bootstrap_plus_business_catalog" as const),
     translation: {
       paidCallsAllowed: TRANSLATION_ADAPTER_POLICY.paidCallsAllowed,
       requiresOwnerYesForProvider: TRANSLATION_ADAPTER_POLICY.requiresOwnerYesForProvider,

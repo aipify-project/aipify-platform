@@ -71,6 +71,10 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [generating, setGenerating] = useState(false);
+  const [clarifications, setClarifications] = useState<
+    Array<{ key: string; question: string }>
+  >([]);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [translateOpen, setTranslateOpen] = useState(false);
   const [translateTargets, setTranslateTargets] = useState<string[]>([]);
@@ -219,6 +223,61 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
       return;
     }
     setNotice(labels.sellerCommissionTermsKompisUnavailable);
+  }
+
+  async function generateCompleteTerms() {
+    const hasBody = !sellerCommissionTermsBodyIsEmpty(document.bodyHtml);
+    if (dirty || hasBody) {
+      const proceed = window.confirm(labels.sellerCommissionTermsGenerateReplaceConfirm);
+      if (!proceed) return;
+    }
+    setGenerating(true);
+    setClarifications([]);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/app/sales-partner/seller-commission-terms/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sourceLocale: selectedLanguage,
+          companyDisplayName: document.companyDisplayName,
+          // Product rates / qualification come from Core commercial settings only —
+          // never invent them in the client. Missing facts return clarifications.
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        title?: string;
+        bodyHtml?: string;
+        clarifications?: Array<{ key: string; question: string }>;
+        error?: string;
+      };
+      if (res.status === 422 && Array.isArray(data.clarifications)) {
+        setClarifications(data.clarifications);
+        setNotice(labels.sellerCommissionTermsGenerateNeedsFacts);
+        return;
+      }
+      if (!res.ok || !data.ok || typeof data.bodyHtml !== "string") {
+        setNotice(labels.sellerCommissionTermsGenerateFailed);
+        return;
+      }
+      setDocument((prev) => ({
+        ...prev,
+        language: selectedLanguage,
+        title:
+          (typeof data.title === "string" && data.title.trim()) ||
+          prev.title.trim() ||
+          labels.sellerCommissionTermsDefaultTitle,
+        bodyHtml: data.bodyHtml!,
+      }));
+      setNotice(
+        `${labels.sellerCommissionTermsGenerateApplied} ${labels.sellerCommissionTermsLegalReviewNote}`,
+      );
+    } catch {
+      setNotice(labels.sellerCommissionTermsGenerateFailed);
+    } finally {
+      setGenerating(false);
+    }
   }
 
   function toggleTranslateTarget(id: string) {
@@ -501,6 +560,17 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
+              onClick={() => void generateCompleteTerms()}
+              disabled={loading || saving || publishing || generating}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7C3AED] px-3 text-sm font-medium text-white disabled:opacity-60"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden />
+              {generating
+                ? labels.sellerCommissionTermsGenerateCompleteBusy
+                : labels.sellerCommissionTermsGenerateComplete}
+            </button>
+            <button
+              type="button"
               onClick={applyStarterTemplate}
               className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium"
             >
@@ -624,6 +694,13 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
           <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]" role="status">
             {notice}
           </p>
+        ) : null}
+        {clarifications.length > 0 ? (
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[color:var(--aipify-text-secondary)]">
+            {clarifications.map((row) => (
+              <li key={row.key}>{row.question}</li>
+            ))}
+          </ul>
         ) : null}
 
         <SettingsActionFooter note={notice ?? undefined}>
