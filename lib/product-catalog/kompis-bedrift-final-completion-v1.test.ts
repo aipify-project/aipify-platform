@@ -109,6 +109,7 @@ assert.match(subnav, /lucide-react/);
 
 const shell = read("components/platform/platform-kompis/PlatformKompisAssistantShell.tsx");
 assert.match(shell, /AIPIFY_OPEN_KOMPIS_EVENT/);
+assert.match(shell, /detail\?\.query/);
 
 const settings = read("app/app/kompis-bedrift/settings/page.tsx");
 assert.match(settings, /settingsCompanyCard/);

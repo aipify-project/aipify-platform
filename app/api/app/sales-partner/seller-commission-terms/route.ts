@@ -59,6 +59,14 @@ function contentLocalesPayload() {
   };
 }
 
+function withCompanyDisplayName<T extends { companyDisplayName: string | null }>(
+  document: T,
+  companyDisplayName: string | null,
+): T {
+  if (document.companyDisplayName?.trim() || !companyDisplayName) return document;
+  return { ...document, companyDisplayName };
+}
+
 function mapWorkspace(payload: Record<string, unknown>, language: string) {
   const draft =
     mapCoreVersionToUiDocument(payload.draft, {
@@ -159,7 +167,15 @@ export async function GET(request: Request) {
     }
 
     const payload = (data ?? {}) as Record<string, unknown>;
-    const { draft, published } = mapWorkspace(payload, language);
+    const mapped = mapWorkspace(payload, language);
+    const companyDisplayName =
+      access.context.workspace_name?.trim() ||
+      access.context.licensed_to?.trim() ||
+      null;
+    const draft = withCompanyDisplayName(mapped.draft, companyDisplayName);
+    const published = mapped.published
+      ? withCompanyDisplayName(mapped.published, companyDisplayName)
+      : null;
 
     return NextResponse.json(
       {

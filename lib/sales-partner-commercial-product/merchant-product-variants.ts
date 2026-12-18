@@ -202,22 +202,30 @@ export function parseMerchantProductVariants(raw: unknown): MerchantProductVaria
   for (const item of variantsRaw) {
     if (!item || typeof item !== "object") continue;
     const row = item as Record<string, unknown>;
-    const selection =
+    const selectionSource =
       row.selection && typeof row.selection === "object"
-        ? Object.fromEntries(
-            Object.entries(row.selection as Record<string, unknown>).filter(
-              (entry): entry is [string, string] => typeof entry[1] === "string",
-            ),
-          )
-        : {};
+        ? row.selection
+        : row.optionValues && typeof row.optionValues === "object"
+          ? row.optionValues
+          : null;
+    const selection = selectionSource
+      ? Object.fromEntries(
+          Object.entries(selectionSource as Record<string, unknown>).filter(
+            (entry): entry is [string, string] => typeof entry[1] === "string",
+          ),
+        )
+      : {};
     const commissionMode =
       row.commissionMode === "fixed" || row.commissionMode === "percent"
         ? row.commissionMode
         : "inherit";
+    const variantKey = typeof row.variantKey === "string" ? row.variantKey : "default";
+    const explicitLabel = typeof row.label === "string" ? row.label.trim() : "";
+    const derivedLabel = buildVariantLabel(options, selection);
     variants.push({
-      variantKey: typeof row.variantKey === "string" ? row.variantKey : "default",
+      variantKey,
       selection,
-      label: typeof row.label === "string" ? row.label : "Default",
+      label: explicitLabel || (derivedLabel !== "Default" ? derivedLabel : variantKey),
       sku: typeof row.sku === "string" ? row.sku : null,
       referencePriceMajor:
         typeof row.referencePriceMajor === "number" ? row.referencePriceMajor : null,

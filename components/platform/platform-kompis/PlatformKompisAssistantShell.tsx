@@ -13,7 +13,10 @@ import {
 } from "@/lib/platform-kompis/labels";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisPageContext } from "@/lib/platform-kompis/page-context";
-import { AIPIFY_OPEN_KOMPIS_EVENT } from "@/lib/platform-kompis/open-event";
+import {
+  AIPIFY_OPEN_KOMPIS_EVENT,
+  type AipifyOpenKompisDetail,
+} from "@/lib/platform-kompis/open-event";
 import {
   clearPlatformKompisChatSession,
   readPlatformKompisChatSession,
@@ -285,7 +288,12 @@ export function PlatformKompisAssistantShell({
   }, [open, workspace]);
 
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = (event: Event) => {
+      setOpen(true);
+      const detail = (event as CustomEvent<AipifyOpenKompisDetail>).detail;
+      const query = typeof detail?.query === "string" ? detail.query.trim() : "";
+      if (query) setInput(query);
+    };
     window.addEventListener(AIPIFY_OPEN_KOMPIS_EVENT, onOpen);
     return () => window.removeEventListener(AIPIFY_OPEN_KOMPIS_EVENT, onOpen);
   }, []);
