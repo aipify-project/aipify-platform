@@ -1,0 +1,136 @@
+AIPIFY_AGENT_2 — Staging Core MFA policy alignment V1
+YES PACK
+Date: 2026-12-19
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production: FORBIDDEN until a separate Production approval
+Welcome/security onboarding: QUEUED until this assignment completes
+
+Exact YES token:
+YES_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS PACK IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+The Staging fixture APP Owner completed ordinary email OTP login.
+Staging Core still treats merchant APP Owner/Admin as mandatory
+Authenticator roles. That legacy gate blocks the authenticated
+commission-terms journey.
+
+This pack restores the approved distinction:
+  ordinary APP / seller  → email OTP or password; Authenticator optional
+                           unless organization policy requires it
+  Platform / SUPER       → mandatory MFA
+  merchant APP Owner/Admin are not Platform administration
+
+Production live policy was read only for comparison and is not modified.
+Production currently uses Owner Policy V2, which makes Platform
+Authenticator optional for login. This Staging pack follows this
+assignment: Platform/SUPER retain mandatory MFA. Production remains
+unchanged until separately approved.
+
+════════════════════════════════════════════════════════════════════════
+PRE-APPLY READ-ONLY FACTS (Staging, 2026-12-19)
+════════════════════════════════════════════════════════════════════════
+Fixture owner is not a platform admin
+Fixture owner currently requires MFA = true
+public.users = 8 (owner 1 · admin 7)
+Platform-linked public.users = 3 · all currently require MFA
+Non-platform owner/admin public.users = 5 · all currently require MFA
+Users currently requiring MFA = 8
+organization_two_factor_policies = 0
+enabled factors = 0
+auth.mfa_factors = 0
+settings rows = 1 · recovery codes = 0
+published products = 2
+published terms version = 1
+fixture membership owner/active = true
+platform_admins rows = 12 (super_admin 1 · platform_support 11)
+platform_admins without public.users row = 9 (unchanged by this pack)
+
+Current Staging user_requires_two_factor still forces:
+  platform admin · base owner/admin · org owner/administrator ·
+  billing_admin · security_admin · growth_partner
+
+Current Staging get_two_factor_status:
+  APP challenge = required AND enabled
+  Platform verification skipped
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Apply ONLY on auedugihkduoaikfusqe, and only after this exact YES.
+
+Candidate replaces two Core functions only:
+  1) user_requires_two_factor
+     Platform/SUPER via _tfa_is_platform_admin → true
+     Ordinary APP/seller → false unless organization policy enforces
+     Merchant APP Owner/Admin are not hardcoded mandatory
+  2) get_two_factor_status
+     needs_enrollment = required AND NOT enabled
+     needs_verification = required AND enabled AND NOT session_verified
+     Applies to APP/seller and Platform/SUPER
+     Voluntary APP enrollment does not force a login challenge
+     Platform/SUPER remain required, so enrolled Platform actors are challenged
+     session_verified remains truthful
+
+Preserve:
+  enrolled factors, recovery codes, organization MFA policies
+  fixture user, membership, products, rates, terms
+  passwords, identities, SMTP, OTP configuration
+  Production Core and Production Auth
+
+Do NOT:
+  delete or rotate factors
+  change passwords
+  repair the other Staging identities
+  change license / paused display
+  write Production
+  fabricate AAL2 / session_verified
+  bypass authentication
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+Candidate:
+  docs/platform/sql-candidates/staging_core_mfa_policy_alignment_v1.sql
+  SHA256 31a30a2cce4b6a8dba202ab05e8ad6a705e93d7dbcba97f53e7c70a62ea6dee2
+
+Rollback:
+  docs/platform/sql-candidates/staging_core_mfa_policy_alignment_v1_rollback.sql
+  SHA256 e1acb941d8361e7ae9c16e785834c4b440ccbccdf30cdae92b51df2c6a957ace
+
+Verify (read-only):
+  docs/platform/sql-candidates/staging_core_mfa_policy_alignment_v1_verify_readonly.sql
+  SHA256 79e908310a9a9768ef4a3b0f31eb01d5ccbde71da097b814e0273f65724a7d1e
+
+════════════════════════════════════════════════════════════════════════
+POST-APPLY EXPECTATION
+════════════════════════════════════════════════════════════════════════
+requires_forces_app_owner_admin = false
+requires_platform_mandatory = true
+requires_platform_optional_v2 = false
+status_platform_skips_verification = false
+fixture_requires_two_factor = false
+platform_linked_requiring_mfa = 3
+non_platform_owner_admin_requiring_mfa = 0
+users_requiring_mfa = 3
+org_policy_count = 0
+auth_mfa_factors = 0
+enabled_factor_settings = 0
+published_products = 2
+terms_published_version = 1
+fixture_membership_owner_active = true
+
+Then continue ordinary APP Owner session and the commission-terms journey.
+Welcome/security onboarding stays queued.
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK
+════════════════════════════════════════════════════════════════════════
+Apply the rollback candidate on Staging only if this alignment must be
+reversed. Rollback restores the captured pre-apply Staging function bodies.
+Rollback token, if needed:
+YES_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1_ROLLBACK
+
+Production writes: 0

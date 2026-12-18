@@ -1,0 +1,52 @@
+AIPIFY_AGENT_2 — Staging Core MFA policy alignment V1
+RESULT
+Date: 2026-12-19
+Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+YES: YES_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production writes: 0
+Welcome/security onboarding: QUEUED
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+Staging fixture APP Owner is signed in with email OTP.
+Staging still forces Authenticator for merchant APP Owner/Admin.
+That is the remaining ordinary-login blocker for the commission-terms
+journey.
+
+Live Staging:
+  fixture_is_platform_admin = false
+  fixture_requires_two_factor = true
+  users_requiring_mfa = 8
+  platform_linked_requiring_mfa = 3
+  non_platform_owner_admin_requiring_mfa = 5
+  org_policy_count = 0
+  auth_mfa_factors = 0
+  published_products = 2
+  terms_published_version = 1
+
+Production read-only comparison:
+  Owner Policy V2 live
+  APP Owner/Admin not hardcoded mandatory
+  Platform Authenticator optional for login
+  Production not modified
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+SQL candidate: NOT APPLIED
+Rollback: NOT APPLIED
+Reason: waiting for exact YES_STAGING_CORE_MFA_POLICY_ALIGNMENT_V1
+
+════════════════════════════════════════════════════════════════════════
+JOURNEY
+════════════════════════════════════════════════════════════════════════
+Authenticated commission-terms journey: BLOCKED on Staging MFA policy
+Welcome/security onboarding: QUEUED
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false
