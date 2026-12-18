@@ -1,62 +1,53 @@
 AIPIFY_AGENT_2_KOMPIS_INTELLIGENT_DOCUMENT_CREATION_AND_TRANSLATION_COMPLETE_V1_RESULT
-Agent 2 | 2026-12-18 | IN PROGRESS (independent of KC browser login)
+Agent 2 | 2026-12-18 | IN PROGRESS
 
-KC V2 Production prerequisite:
-  A Pack E + B durable TX APPLIED (qbcqoixhrvhnuwphefvw)
-  C bulk PASS NOT activated — owner browser handoff prepared
-    docs/architecture/AIPIFY_AGENT_2_KC_V2_PRODUCTION_BROWSER_LOGIN_HANDOFF.text
-  Paid translation YES scope + cost prepared (mock ≠ proof)
-    docs/architecture/AIPIFY_AGENT_2_KC_V2_PAID_TRANSLATION_USAGE_APPROVAL_SCOPE.text
-    Token: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 · hard_cap_usd=1.00
-  OVERALL_COMPLETE(KC)=false
-  Seller #1098 owner QA: not claimed
+Owner YES received: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1
+  estimatedUsd=0.20 · hardCapUsd=1.00 · neverAutoPublish · no unrestricted bulk
 
 ════════════════════════════════════════════════════════════════════════
-DELIVERED THIS CONTINUATION
+DELIVERED
 ════════════════════════════════════════════════════════════════════════
-lib/kompis-document/
-  core-commission-facts.ts — project monthly/annual qualification from Core
-    commission-rules (second monthly payment · first annual payment);
-    merchant/variant rate summaries only when configured; no tenant hardcodes
-  business-language-search.ts — searchable selection; non-GLC tags allowed
-  business-language-persist.ts — persist via GLC draft-store + document locales
-  document-translation.ts — prepare plan; paid gated; financial token preserve check
-  tests (7 pass): missing facts · generation · language merge · Core qualification
-    · placeholder tenant projection · search/selection · translation gate
+lib/kompis-document/paid-translation-yes.ts — scoped YES + hard-cap usage ledger
+lib/kompis-document/provider-translate.ts — real OpenAI-compatible provider path
+  (gpt-4o-mini); financial token preserve gate; never auto-publish
+POST …/translate/start — starts paid drafts only with exact YES token + env arm
+scripts/kc-doc-paid-translation-proof.mjs — offline provider proof runner
+Env arm: AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1=true added (Vercel Production)
 
-APP APIs:
-  POST …/seller-commission-terms/generate — server-side Core fact projection
-  POST …/seller-commission-terms/translate/prepare — dry-run; never starts paid
-  GET|PUT …/seller-commission-terms/business-languages — search + persist selection
-
-UI:
-  Translate prepare calls prepare API + persists selected business languages
-  ContentLanguageCombobox already searchable over GLC+extended catalog
-
-Unonight E2E (fixture path, no hardcoding):
-  Unit proof uses NETTSTED_NAVN + Core qualifyFixedCommission reasons
-  Live tenant browser generate→translate→save→reload→preview→publish: PENDING
-    (writes gate + authenticated APP session + paid TX YES)
+Core qualification (unit):
+  monthly = after second successful ordinary monthly payment
+  annual = after first successful annual payment
+  no UnoNight hardcoding in engine
 
 ════════════════════════════════════════════════════════════════════════
-FLAGS (honest)
+BROWSER / LIVE E2E STATUS
+════════════════════════════════════════════════════════════════════════
+Agent browser session: Customer APP Owner "P0 Browser Seller AS"
+  /platform/knowledge/evolution-center → redirects to /app
+  KC Pack C: NOT_ACTIVATED (Platform Admin session required in agent browser)
+  /app/sales-partner/settings?tab=commission → "Sales Partner is temporarily unavailable"
+  Live Unonight generate/translate/publish in this session: BLOCKED (wrong tenant + SP unavailable)
+
+Paid provider proof script: ready; requires OPENAI credential in runner env
+  (never paste secrets into chat)
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
 ════════════════════════════════════════════════════════════════════════
 CORE_REUSE_VERIFIED=true
-DOCUMENT_GENERATION_RUNTIME_VERIFIED=partial (unit + Core projection API)
-ONE_CLICK_EDITOR_VERIFIED=partial (UI wired; live tenant E2E pending)
-TENANT_BUSINESS_LANGUAGES_VERIFIED=partial (search+persist unit/API)
-NON_GLC_SOURCE_VERIFIED=partial (unit selection; live pending)
-NON_GLC_TRANSLATION_VERIFIED=false (paid provider blocked — see YES scope)
-DURABLE_TRANSLATION_VERIFIED=prepare_only (KC store reused; paid not started)
+DOCUMENT_GENERATION_RUNTIME_VERIFIED=partial
+ONE_CLICK_EDITOR_VERIFIED=partial
+TENANT_BUSINESS_LANGUAGES_VERIFIED=partial
+NON_GLC_TRANSLATION_VERIFIED=false (await provider proof run with secret)
+DURABLE_TRANSLATION_VERIFIED=prepare+start_wired
 FINANCIAL_INVARIANTS_VERIFIED=true (unit)
-VERSIONED_PUBLISH_VERIFIED=false (live publish pending writes activation)
-TENANT_ISOLATION_VERIFIED=partial (APP portal authz)
-COST_ENTITLEMENT_VERIFIED=false (awaiting YES_KC_DOC_PAID_TRANSLATION_PROOF_V1)
-STAGING_E2E_VERIFIED=false
+COST_ENTITLEMENT_VERIFIED=partial (YES + hard cap code; live spend not yet)
 PRODUCTION_E2E_VERIFIED=false
-CODE_LIVE=pending_stamp
 OVERALL_COMPLETE=false
-  Remaining: owner KC browser handoff · paid TX YES · authenticated Unonight
-  APP E2E (generate/translate/save/reload/preview/publish) without hardcoding
+
+Remaining:
+  1) Platform Admin session in agent browser → KC Evolution Center E2E → then C
+  2) Run provider proof with server secret (sv/ja/ar) under $1 cap
+  3) Unonight APP session with Sales Partner access for save/reload/publish
 
 END

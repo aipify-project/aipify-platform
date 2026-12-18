@@ -64,13 +64,23 @@ OVERALL_COMPLETE=false
 
 Owner browser login handoff (no secrets in chat):
   docs/architecture/AIPIFY_AGENT_2_KC_V2_PRODUCTION_BROWSER_LOGIN_HANDOFF.text
-  Reply only: KC_BROWSER_SESSION_READY=true (+ Evolution Center visible yes/no)
+  Owner replied: KC_BROWSER_SESSION_READY=true · EVOLUTION_CENTER_VISIBLE=yes
+  Agent browser observation: Customer APP Owner session ("P0 Browser Seller")
+    /platform/knowledge/evolution-center → redirected to /app
+    Platform Admin Evolution Center NOT reachable in agent-driven browser
+  See: docs/architecture/AIPIFY_AGENT_2_KC_V2_AUTHENTICATED_BROWSER_E2E_PROGRESS.text
+  Next owner reply needed: KC_PLATFORM_ADMIN_SESSION_READY=true
+    (Platform Admin identity in the agent browser; URL must stay on /platform/...)
 
-Paid translation (mock ≠ proof) — exact scope + estimate:
-  docs/architecture/AIPIFY_AGENT_2_KC_V2_PAID_TRANSLATION_USAGE_APPROVAL_SCOPE.text
-  Token: YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 · combined ceiling ≈ $0.20 · hard_cap $1.00
+Paid translation (mock ≠ proof):
+  YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 RECEIVED
+  Env arm AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1=true set on Production
+  OPENAI_API_KEY present as Encrypted on Vercel; local pull value empty
+  Provider proof pending live Production secret (do not paste keys in chat)
 
 Seller #1098 owner QA: not claimed.
 Website Kompis frozen chain: untouched.
+BULK_ACTOR_E2E_PASS_ACTIVATED=false
+OVERALL_COMPLETE=false
 
 END
