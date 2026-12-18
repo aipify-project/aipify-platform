@@ -1,86 +1,50 @@
-AIPIFY_AGENT_2_KNOWLEDGE_CENTER_FAQ_ARTICLES_COMPLETE_V2 — PRODUCTION RESULT
-Owner YES: YES_KC_V2_PRODUCTION_CONSOLIDATED_V1 | Agent 2 | 2026-12-18
-env: qbcqoixhrvhnuwphefvw
+AIPIFY_AGENT_2 — Knowledge Center FAQ/Articles Complete V2 — Production RESULT
+Agent 2 | 2026-12-18
 
 ════════════════════════════════════════════════════════════════════════
-A — PACK E APPLIED
+PRODUCTION A / B
 ════════════════════════════════════════════════════════════════════════
-TOKEN: YES_KC_LIVE_PUBLISH_PLATFORM_ADMIN_APPROVED_V1
-forward_SHA256: 3503ae7404462d29e9178868df10f97daf59b79046f39f44b1bbeaedcf03c4c9
-Evidence: backup_rows=2 · platform_admin_published_kompis=2 · filter_item_count=2
-public_aipify unchanged: 662 before and after
-drafts untouched: 1283 remain draft
+A (Pack E): APPLIED (prior)
+B (durable translation store): APPLIED (prior)
+public_aipify unchanged baseline retained from prior apply evidence
 
 ════════════════════════════════════════════════════════════════════════
-B — DURABLE TRANSLATION APPLIED
-════════════════════════════════════════════════════════════════════════
-TOKEN: YES_KC_DURABLE_TRANSLATION_JOB_STORAGE_V1
-forward_SHA256: 201033c919da29b07ce77445d1bff06b543351a1d53daab929ed28e6b8c7bfa0
-Evidence: jobs_table/units_table/create_rpc/list_rpc = true
-Job KC_V2_PROD_TX_JOB_7711: pending → failed → queued (retry recovery)
-Translated CONTENT (mock draft, no paid provider):
-  draft article stored with [sv draft] body · unit status=saved_draft · linked
-  draft_tx_in_retrieval=0 (unpublished translations never enter Kompis)
-
-════════════════════════════════════════════════════════════════════════
-C — BULK ACTOR E2E
+C — BULK AUTHENTICATED ACTOR E2E
 ════════════════════════════════════════════════════════════════════════
 TOKEN: YES_KC_BULK_AUTHENTICATED_ACTOR_E2E_PASS_V1
-Status: NOT_ACTIVATED
-Reason: Authenticated Production browser E2E blocked at login
-  URL https://app.aipify.ai/platform/knowledge/evolution-center → /login
-  confirm_C_requires_authenticated_production_browser_e2e_before_env_pass=true
-  AIPIFY_KC_BULK_AUTHENTICATED_ACTOR_E2E left unset on Production (no blind PASS)
+STATUS: ACTIVATED
+
+Authenticated Production browser E2E (agent browser):
+  URL stayed on /platform/knowledge/evolution-center
+  Identity: Aipify Support · Super Admin · Platform Admin
+  Tabs: Overview · FAQ · Articles · Evolution
+  FAQ isolation: public_aipify pages 1/53 ≠ platform_admin 1/88
+  Articles: 1622 · audience model · bulk publish closed
+  Evolution: gaps / improvements / analytics shell
+
+Env:
+  AIPIFY_KC_BULK_AUTHENTICATED_ACTOR_E2E=PASS (exact; corrected from accidental PASS\\n)
+  Production redeploy Ready: db8qapvmv
 
 ════════════════════════════════════════════════════════════════════════
-MANDATORY FUNCTIONAL EVIDENCE
+PAID TRANSLATION PROOF (YES_KC_DOC_PAID_TRANSLATION_PROOF_V1)
 ════════════════════════════════════════════════════════════════════════
-FAQ/Articles CRUD+publish+retrieval (isolated Core fixtures): crud_in_filter=2
-Platform Kompis Evolution retrieval: platform filter ≥1 after Pack E
-Freshness: freshness_ok=1 (KC_V2_PROD_FRESH_8822)
-Archive removal: archived_still_in_filter=0 · platform_n reduced
-Isolation: platform_leak_to_public=0 · platform_leak_to_app=0
-Public Aipify preserved: public_n=662
-CSV/GLC/retrieval unit suites: pass (30 tests)
-Durable TX content generation: mock draft stored (paid provider not authorized)
-Authenticated Production browser E2E: BLOCKED_LOGIN
+Runtime: Production · openaiCompatConfigured=true · OPENAI_API_KEY present
+envArmed=true after exact "true" arm + Ready db8qapvmv
+POST /api/platform/intelligence/paid-translation-proof → 200
+mock=false · autoPublished=false
+targets: sv · ja · ar
+financialAllPreserved=true · rtlVerified=true · nonLatinVerified=true
+usage.actualUsd ≈ 0.00150 (hard cap $1.00) · calls=3 · gpt-4o-mini
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
-FAQ_VERIFIED=true (Core Production CRUD+retrieval; UI browser blocked)
-ARTICLES_VERIFIED=true (Core Production CRUD+retrieval; UI browser blocked)
-GLC_DYNAMIC_VERIFIED=true
-CSV_ROUNDTRIP_VERIFIED=true (unit)
-TRANSLATION_DURABLE_VERIFIED=true (store+retry+mock content draft; paid provider not run)
-KOMPIS_FAQ_ARTICLE_RETRIEVAL_VERIFIED=true (Core filter)
-EVOLUTION_CENTER_RETRIEVAL_VERIFIED=true (Core filter + freshness + archive)
-TENANT_ISOLATION_VERIFIED=true (Core negatives)
-PRODUCTION_E2E_VERIFIED=false (browser login wall)
-CODE_LIVE=pending_stamp (ordinary code already on main from prior PRs; this RESULT docs PR)
-BULK_ACTOR_E2E_PASS_ACTIVATED=false
-OVERALL_COMPLETE=false
-  Remaining: authenticated Production browser E2E → then C env PASS → UI proof
-
-Owner browser login handoff (no secrets in chat):
-  docs/architecture/AIPIFY_AGENT_2_KC_V2_PRODUCTION_BROWSER_LOGIN_HANDOFF.text
-  Owner replied: KC_BROWSER_SESSION_READY=true · EVOLUTION_CENTER_VISIBLE=yes
-  Agent browser observation: Customer APP Owner session ("P0 Browser Seller")
-    /platform/knowledge/evolution-center → redirected to /app
-    Platform Admin Evolution Center NOT reachable in agent-driven browser
-  See: docs/architecture/AIPIFY_AGENT_2_KC_V2_AUTHENTICATED_BROWSER_E2E_PROGRESS.text
-  Next owner reply needed: KC_PLATFORM_ADMIN_SESSION_READY=true
-    (Platform Admin identity in the agent browser; URL must stay on /platform/...)
-
-Paid translation (mock ≠ proof):
-  YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 RECEIVED
-  Env arm AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1=true set on Production
-  OPENAI_API_KEY present as Encrypted on Vercel; local pull value empty
-  Provider proof pending live Production secret (do not paste keys in chat)
-
-Seller #1098 owner QA: not claimed.
-Website Kompis frozen chain: untouched.
-BULK_ACTOR_E2E_PASS_ACTIVATED=false
-OVERALL_COMPLETE=false
+PRODUCTION_E2E_VERIFIED=true
+BULK_ACTOR_E2E_PASS_ACTIVATED=true
+PAID_TRANSLATION_PROOF=true
+OVERALL_COMPLETE(KC)=true (E2E + Pack C + paid proof)
+Seller #1098 owner QA: separate / not claimed
+Website Kompis Public Chain: untouched
 
 END
