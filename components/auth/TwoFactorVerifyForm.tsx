@@ -2,19 +2,18 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { VerificationCodeInput } from "@/components/auth/VerificationCodeInput";
 import { createClient } from "@/lib/supabase/client";
 import { invalidateTwoFactorStatusCache } from "@/lib/auth/two-factor";
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
-import {
-  normalizeTotpDigitsFromPaste,
-  shouldAutoSubmitTotpCode,
-} from "@/lib/auth/two-factor-verify-auto-submit";
+import { shouldAutoSubmitTotpCode } from "@/lib/auth/two-factor-verify-auto-submit";
 import { mapTwoFactorVerifyClientError } from "@/lib/auth/two-factor/verify-form-errors";
 import {
   createTwoFactorChallengeExclusive,
   invalidateTwoFactorChallengeLatch,
 } from "@/lib/auth/two-factor/request-challenge";
 import { markTwoFactorPassed } from "@/lib/auth/portal-session-bridge";
+import { verificationCodeDigitsFromValue } from "@/lib/auth/verification-code-input";
 
 type TwoFactorVerifyFormProps = {
   defaultDestination?: string;
@@ -37,6 +36,10 @@ type TwoFactorVerifyFormProps = {
     challengeNotFound: string;
     generic: string;
     verifying: string;
+    verificationCode: {
+      groupLabel: string;
+      digitLabel: string;
+    };
   };
 };
 
@@ -46,14 +49,13 @@ export default function TwoFactorVerifyForm({
 }: TwoFactorVerifyFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [digits, setDigits] = useState(["", "", "", "", "", ""]);
+  const [codeValue, setCodeValue] = useState("");
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState("");
   const [challengeReady, setChallengeReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [booting, setBooting] = useState(true);
-  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const submitInFlightRef = useRef(false);
   const autoAttemptedCodeRef = useRef<string | null>(null);
   const labelsRef = useRef(labels);
@@ -235,13 +237,13 @@ export default function TwoFactorVerifyForm({
   );
 
   useEffect(() => {
-    const code = digits.join("");
-    if (code.length < 6) {
+    if (codeValue.length < 6) {
       autoAttemptedCodeRef.current = null;
     }
-  }, [digits]);
+  }, [codeValue]);
 
   useEffect(() => {
+    const digits = verificationCodeDigitsFromValue(codeValue);
     if (
       !shouldAutoSubmitTotpCode({
         digits,
@@ -255,29 +257,8 @@ export default function TwoFactorVerifyForm({
       return;
     }
 
-    void verifyCode(digits.join(""));
-  }, [digits, recoveryMode, booting, loading, verifyCode]);
-
-  function updateDigit(index: number, value: string) {
-    const digit = value.replace(/\D/g, "").slice(-1);
-    setDigits((prev) => {
-      const next = [...prev];
-      next[index] = digit;
-      return next;
-    });
-    if (digit && index < 5) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  }
-
-  function handlePaste(e: React.ClipboardEvent<HTMLInputElement>) {
-    const pasted = e.clipboardData.getData("text");
-    const nextDigits = normalizeTotpDigitsFromPaste(pasted);
-    if (!nextDigits.some(Boolean)) return;
-    e.preventDefault();
-    setDigits(nextDigits);
-    inputRefs.current[Math.min(nextDigits.filter(Boolean).length, 5)]?.focus();
-  }
+    void verifyCode(codeValue);
+  }, [codeValue, recoveryMode, booting, loading, verifyCode]);
 
   async function handleSignOut() {
     const supabase = createClient();
@@ -287,7 +268,7 @@ export default function TwoFactorVerifyForm({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const code = recoveryMode ? recoveryCode.trim() : digits.join("");
+    const code = recoveryMode ? recoveryCode.trim() : codeValue;
     await verifyCode(code, true);
   }
 
@@ -322,36 +303,31 @@ export default function TwoFactorVerifyForm({
             autoComplete="off"
             value={recoveryCode}
             onChange={(e) => setRecoveryCode(e.target.value)}
-            className="mt-3 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 font-mono text-sm uppercase tracking-wide text-gray-900 focus:border-violet-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-100"
+            className="mt-3 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 font-mono text-sm uppercase tracking-wide text-gray-900 focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/35"
           />
         </div>
       ) : (
         <div>
-          <p className="text-sm font-medium text-gray-700">{labels.codeLabel}</p>
-          <p className="mt-1 text-sm text-gray-500">{labels.authenticatorHint}</p>
-          <div className="mt-3 flex justify-center gap-2 sm:gap-3">
-            {digits.map((digit, index) => (
-              <input
-                key={index}
-                ref={(el) => {
-                  inputRefs.current[index] = el;
-                }}
-                type="text"
-                inputMode="numeric"
-                autoComplete={index === 0 ? "one-time-code" : "off"}
-                maxLength={1}
-                value={digit}
-                onChange={(e) => updateDigit(index, e.target.value)}
-                onPaste={handlePaste}
-                onKeyDown={(e) => {
-                  if (e.key === "Backspace" && !digits[index] && index > 0) {
-                    inputRefs.current[index - 1]?.focus();
-                  }
-                }}
-                className="h-12 w-10 rounded-xl border border-gray-200 bg-gray-50 text-center text-lg font-semibold text-gray-900 focus:border-violet-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-100 sm:h-14 sm:w-12"
-                aria-label={`Authenticator digit ${index + 1}`}
-              />
-            ))}
+          <p id="totp-label" className="text-sm font-medium text-gray-700">
+            {labels.codeLabel}
+          </p>
+          <p id="totp-hint" className="mt-1 text-sm text-gray-500">
+            {labels.authenticatorHint}
+          </p>
+          <div className="mt-3">
+            <VerificationCodeInput
+              id="totp-code"
+              value={codeValue}
+              onChange={setCodeValue}
+              autoFocus
+              disabled={loading}
+              hasError={Boolean(error)}
+              describedBy="totp-label totp-hint"
+              labels={{
+                groupLabel: labels.verificationCode.groupLabel,
+                digitLabel: labels.verificationCode.digitLabel,
+              }}
+            />
           </div>
         </div>
       )}
@@ -359,7 +335,7 @@ export default function TwoFactorVerifyForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:from-blue-700 hover:to-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl bg-[#7C3AED] px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading
           ? labels.verifying

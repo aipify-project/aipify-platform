@@ -18,9 +18,10 @@ export default async function NeutralTwoFactorEnrollPage({
 }) {
   const params = await searchParams;
   const locale = await getLocale();
-  const commonDict = await getDictionary(locale, ["common"]);
+  const commonDict = await getDictionary(locale, ["common", "auth"]);
   const twoFactorDict = await getCustomerAppDictionaryForModule(locale, "twoFactor");
   const tCommon = createTranslator(commonDict);
+  const tAuth = createTranslator(commonDict);
   const t = createTranslator(twoFactorDict);
   const p = "customerApp.twoFactor";
   const portalKind = resolveMfaPortalKind(params.next);
@@ -114,6 +115,10 @@ export default async function NeutralTwoFactorEnrollPage({
               notEnabled: t(`${p}.errors.notEnabled`),
               requiredByPolicy: t(`${p}.errors.requiredByPolicy`),
               configError: t(`${p}.errors.configError`),
+            },
+            verificationCode: {
+              groupLabel: tAuth("auth.verificationCode.groupLabel"),
+              digitLabel: tAuth("auth.verificationCode.digitLabel"),
             },
           }}
         />

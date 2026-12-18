@@ -109,6 +109,11 @@ export default async function LoginPage() {
               cooldown: t("auth.login.passwordless.cooldown"),
               resendIn: t("auth.login.passwordless.resendIn"),
             },
+            verificationCode: {
+              groupLabel: t("auth.verificationCode.groupLabel"),
+              digitLabel: t("auth.verificationCode.digitLabel"),
+              incomplete: t("auth.verificationCode.incomplete"),
+            },
           }}
           pwaLabels={buildPwaInstallLabels(t)}
         />

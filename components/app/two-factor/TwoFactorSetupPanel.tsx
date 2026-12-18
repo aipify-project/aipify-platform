@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
+import { VerificationCodeInput } from "@/components/auth/VerificationCodeInput";
 import { formatManualSetupKey } from "@/lib/auth/two-factor/format";
 
 type TwoFactorSetupPanelProps = {
@@ -69,6 +70,10 @@ type TwoFactorSetupPanelProps = {
     done: string;
     backToSettings: string;
     errors: Record<string, string>;
+    verificationCode: {
+      groupLabel: string;
+      digitLabel: string;
+    };
   };
 };
 
@@ -453,17 +458,22 @@ export function TwoFactorSetupPanel({
 
             <div className="space-y-4 border-t border-gray-100 pt-6">
               <div>
-                <label htmlFor="action-code" className="block text-sm font-medium text-gray-700">
+                <p id="action-code-label" className="block text-sm font-medium text-gray-700">
                   {labels.confirmCode}
-                </label>
-                <input
-                  id="action-code"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  value={actionCode}
-                  onChange={(e) => setActionCode(e.target.value)}
-                  className="mt-2 w-full max-w-sm rounded-xl border border-gray-200 px-4 py-3 text-sm"
-                />
+                </p>
+                <div className="mt-3">
+                  <VerificationCodeInput
+                    id="action-code"
+                    value={actionCode}
+                    onChange={setActionCode}
+                    disabled={busy}
+                    describedBy="action-code-label"
+                    labels={{
+                      groupLabel: labels.verificationCode.groupLabel,
+                      digitLabel: labels.verificationCode.digitLabel,
+                    }}
+                  />
+                </div>
               </div>
               {!status.required ? (
                 <div>
@@ -597,25 +607,29 @@ export function TwoFactorSetupPanel({
                   ref={codeSectionRef}
                   className="rounded-xl border-2 border-violet-200 bg-white px-5 py-5"
                 >
-                  <label
-                    htmlFor="confirm-code"
+                  <p
+                    id="confirm-code-label"
                     className="block text-sm font-semibold text-gray-900"
                   >
                     {labels.confirmCode}
-                  </label>
-                  <input
-                    id="confirm-code"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    maxLength={6}
-                    placeholder="000000"
-                    value={confirmCode}
-                    onChange={(e) =>
-                      setConfirmCode(e.target.value.replace(/\D/g, "").slice(0, 6))
-                    }
-                    className="mt-3 w-full max-w-xs rounded-xl border border-violet-200 px-4 py-4 text-center font-mono text-2xl tracking-[0.35em] text-gray-900"
-                  />
-                  <p className="mt-2 text-xs text-gray-600">{labels.enableStepConfirm}</p>
+                  </p>
+                  <div className="mt-3">
+                    <VerificationCodeInput
+                      id="confirm-code"
+                      value={confirmCode}
+                      onChange={setConfirmCode}
+                      autoFocus
+                      disabled={busy}
+                      describedBy="confirm-code-label confirm-code-hint"
+                      labels={{
+                        groupLabel: labels.verificationCode.groupLabel,
+                        digitLabel: labels.verificationCode.digitLabel,
+                      }}
+                    />
+                  </div>
+                  <p id="confirm-code-hint" className="mt-2 text-xs text-gray-600">
+                    {labels.enableStepConfirm}
+                  </p>
                 </div>
 
                 <div>
@@ -640,7 +654,7 @@ export function TwoFactorSetupPanel({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="rounded-lg border border-gray-900 bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 disabled:opacity-60"
+                    className="rounded-lg bg-[#7C3AED] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#6D28D9] disabled:opacity-60"
                   >
                     {busy ? labels.saving : labels.enable}
                   </button>

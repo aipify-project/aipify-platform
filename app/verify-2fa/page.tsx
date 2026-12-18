@@ -47,6 +47,10 @@ export default async function VerifyTwoFactorPage() {
             challengeNotFound: t(`${p}.errors.challengeNotFound`),
             generic: t(`${p}.errors.generic`),
             verifying: t(`${p}.verifying`),
+            verificationCode: {
+              groupLabel: t("auth.verificationCode.groupLabel"),
+              digitLabel: t("auth.verificationCode.digitLabel"),
+            },
           }}
         />
       </Suspense>

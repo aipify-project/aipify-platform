@@ -1,9 +1,12 @@
 /** Pure helpers for 2FA verify auto-submit (login challenge form). */
 
+import {
+  isCompleteVerificationCode,
+  normalizeVerificationDigitsFromPaste,
+} from "@/lib/auth/verification-code-input";
+
 export function isCompleteTotpCode(digits: readonly string[]): boolean {
-  if (digits.length !== 6) return false;
-  const code = digits.join("");
-  return /^\d{6}$/.test(code);
+  return isCompleteVerificationCode(digits.join(""));
 }
 
 export function shouldAutoSubmitTotpCode(input: {
@@ -24,6 +27,5 @@ export function shouldAutoSubmitTotpCode(input: {
 }
 
 export function normalizeTotpDigitsFromPaste(raw: string): string[] {
-  const pasted = raw.replace(/\D/g, "").slice(0, 6);
-  return pasted.split("").concat(Array(6).fill("")).slice(0, 6) as string[];
+  return normalizeVerificationDigitsFromPaste(raw);
 }
