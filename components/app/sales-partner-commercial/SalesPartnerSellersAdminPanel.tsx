@@ -14,6 +14,7 @@ type SellerSubTab = "active" | "applications" | "invitations" | "suspended";
 
 type SellerRow = {
   membershipId: string;
+  invitationId?: string | null;
   applicationId?: string | null;
   sellerUserId: string | null;
   applicantEmail?: string | null;
@@ -23,6 +24,7 @@ type SellerRow = {
   status: string;
   updatedAt: string | null;
   source?: string | null;
+  deliveryStatus?: string | null;
 };
 
 type Props = {
@@ -74,6 +76,7 @@ export function SalesPartnerSellersAdminPanel({
   const [rows, setRows] = useState<SellerRow[]>([]);
   const [listLoading, setListLoading] = useState(false);
   const [listNotice, setListNotice] = useState<string | null>(null);
+  const [listReloadKey, setListReloadKey] = useState(0);
   const [decisionBusyId, setDecisionBusyId] = useState<string | null>(null);
   const [decisionNotice, setDecisionNotice] = useState<string | null>(null);
 
@@ -142,7 +145,7 @@ export function SalesPartnerSellersAdminPanel({
     return () => {
       cancelled = true;
     };
-  }, [licenseActive, tab, labels.retry]);
+  }, [licenseActive, tab, labels.retry, listReloadKey]);
 
   const tiles: Array<{
     id: SellerSubTab;
@@ -276,11 +279,13 @@ export function SalesPartnerSellersAdminPanel({
         setEmail("");
         setInviteName("");
         setInviteMessage("");
+        setListReloadKey((k) => k + 1);
       } else if (data?.persisted === true) {
         setInviteNotice(labels.sellersInviteRecordedNotSent);
         setEmail("");
         setInviteName("");
         setInviteMessage("");
+        setListReloadKey((k) => k + 1);
       } else if (
         res.status === 423 ||
         data?.notice === "seller_invite_writer_not_activated" ||
@@ -395,8 +400,8 @@ export function SalesPartnerSellersAdminPanel({
       ) : (
         <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-5 space-y-4">
           {listLoading ? (
-            <div className="flex min-h-[80px] items-center justify-center">
-              <AipifyLoader centered />
+            <div className="flex min-h-10 items-center justify-center py-2">
+              <AipifyLoader size="xs" centered={false} showActivePulse={false} />
             </div>
           ) : null}
           {listNotice ? (
@@ -510,6 +515,40 @@ export function SalesPartnerSellersAdminPanel({
           {tab === "invitations" ? (
             <>
               <p className="text-sm font-semibold">{labels.sellersTabInvitations}</p>
+              {rows.length > 0 && !listLoading ? (
+                <ul className="space-y-2 max-w-2xl">
+                  {rows.map((row) => {
+                    const inviteId = row.invitationId || row.membershipId;
+                    const display =
+                      row.fullName?.trim() ||
+                      row.applicantEmail?.trim() ||
+                      inviteId;
+                    const delivery = (row.deliveryStatus || "").toLowerCase();
+                    const deliveryLabel =
+                      delivery === "sent" || delivery === "delivered"
+                        ? labels.sellersInviteSent
+                        : delivery === "not_sent" || delivery === "recorded"
+                          ? labels.sellersInviteRecordedNotSent
+                          : labels.sellersStatusInvited;
+                    return (
+                      <li
+                        key={inviteId}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <p className="font-medium truncate">{display}</p>
+                          {row.applicantEmail && row.fullName ? (
+                            <p className="text-[color:var(--aipify-text-secondary)] truncate">
+                              {row.applicantEmail}
+                            </p>
+                          ) : null}
+                        </div>
+                        <AipifyStatusBadge kind="waiting" label={deliveryLabel} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
               <div className="grid gap-4 lg:grid-cols-2">
                 <form onSubmit={(e) => void onInviteSubmit(e)} className="space-y-3 max-w-md">
                   <label className="block space-y-1">
