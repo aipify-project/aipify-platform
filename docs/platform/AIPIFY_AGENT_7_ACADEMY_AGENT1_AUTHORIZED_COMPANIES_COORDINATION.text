@@ -1,6 +1,6 @@
 AIPIFY — AGENT 7 → AGENT 1 COORDINATION
 Academy V6 company-issuer eligibility — list_seller_authorized_companies
-18 December 2026 (refreshed after Agent 1 merchant merges #1125 / #1127)
+18 December 2026 (refreshed after Studio sync Staging apply)
 
 ================================================================================
 OWNERSHIP
@@ -10,20 +10,18 @@ Agent 7 consumes it via _csp_partner_authorized_for_org inside
 csp_list_eligible_academy_courses. Agent 7 will NOT create a competing RPC.
 
 ================================================================================
-CURRENT STATE (probed 18 Dec 2026 resume)
+CURRENT STATE
 ================================================================================
 Staging (auedugihkduoaikfusqe): PRESENT
   list_seller_authorized_companies=true
-  exam session RPCs + eligible catalog=true
-  csp_sync_academy_studio_to_seller_catalog=false (Agent 7 YES pack pending)
+  csp_sync_academy_studio_to_seller_catalog=true (Agent 7 Staging YES applied)
+  csp_unpublish_seller_catalog_course=true
+  Company unauthorized hide gate verified on Staging (company_hidden_unauthorized=true)
 
 Production (qbcqoixhrvhnuwphefvw): ABSENT for Agent 1 RPC
   list_seller_authorized_companies=false
-  exam session RPCs + eligible catalog=true (Academy V6 A/B applied)
-  csp_sync_academy_studio_to_seller_catalog=false (Agent 7 YES pack pending)
-
-Agent 1 merchant-complete PRs #1125 / #1127 merged to main — Production still
-missing list_seller_authorized_companies (no competing Agent 7 implementation).
+  Studio sync RPC not yet applied (awaiting YES_PRODUCTION_…)
+  Academy Studio foundation already present on Production
 
 ================================================================================
 CONTRACT EXPECTED BY ACADEMY CATALOG
@@ -32,27 +30,20 @@ Payload shape (ok=true):
   companies: array of objects with company_id and/or organization_id (uuid text)
   matching csp_academy_courses.issuer_organization_id
 
-Staging definition projects:
-  company_id = sales_partner_programs.owner_tenant_id
-  for active seller memberships (role=seller, status=active, kind=tenant_commercial)
-
 ================================================================================
 REQUESTED AGENT 1 ACTION
 ================================================================================
 1. Promote Staging list_seller_authorized_companies (or equivalent approved
    definition) to Production with Agent 1 YES pack / process.
-2. Confirm merchant membership tables exist on Production
-   (sales_partner_program_memberships, sales_partner_programs, branding, links).
+2. Confirm merchant membership tables exist on Production.
 3. Notify Agent 7 when Production probe returns true so company course
-   eligibility + certificate issuer branding E2E can finish.
+   eligibility + certificate issuer branding Production E2E can finish.
 
 ================================================================================
 ACADEMY DEPENDENCY STATUS
 ================================================================================
 Company courses on Production: fail-closed (hidden) until this RPC lands.
 Platform Aipify courses: not blocked by this dependency.
-Studio → seller catalog sync: separate Agent 7 YES
-  YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
-  (then YES_PRODUCTION_… after Staging gates)
+Studio → seller catalog sync: Staging LIVE; Production awaits owner YES.
 
 END OF COORDINATION NOTE.
