@@ -60,7 +60,7 @@ App-layer (no frontend workaround for the SQL bug):
 EVIDENCE FLAGS (current)
 ======================================================================
 ROOT_CAUSE_IDENTIFIED = true
-CORE_REGISTRATION_REPAIRED = false   (SQL not yet applied)
+CORE_REGISTRATION_REPAIRED = false   (SQL not yet applied — awaiting Staging YES)
 NEW_SELLER_REGISTRATION_VERIFIED = false
 EXISTING_ACCOUNT_REGISTRATION_VERIFIED = false
 DELETED_EMAIL_REUSE_VERIFIED = false
@@ -71,8 +71,13 @@ SELLER_LOGIN_VERIFIED = false
 ACADEMY_ACCESS_VERIFIED = false
 MERCHANT_REGISTRATION_REGRESSION_PASSED = partial (live RPC pattern scan clean; E2E pending)
 PRODUCTION_E2E_VERIFIED = false
-CODE_LIVE = false
+CODE_LIVE = true
+  PR: https://github.com/aipify-project/aipify-platform/pull/1109
+  Merge SHA: aef9fd4846a21de64a447a43b5d27923bb35df93
+  Vercel Production both projects: success
 Local typecheck PASS; local Turbopack production build PASS (167s).
 OVERALL_COMPLETE = false
+
+BLOCKED_ON: exact Staging SQL YES token before Core repair can be applied and E2E resume.
 
 END OF RESULT (interim — continue after Staging YES + functional proofs).
