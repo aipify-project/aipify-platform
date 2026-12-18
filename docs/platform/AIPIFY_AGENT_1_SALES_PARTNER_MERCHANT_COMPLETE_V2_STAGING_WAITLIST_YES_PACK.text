@@ -55,3 +55,11 @@ ASK
 Reply with the exact line:
 
 YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
+
+GIT_COMMIT_SHA: 8b5eb451dad84cb97cf21941b6f1fbe229028e81
+SQL SHA256 values above are authoritative and unchanged.
+
+GITHUB_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+GITHUB_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/8b5eb451dad84cb97cf21941b6f1fbe229028e81/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
