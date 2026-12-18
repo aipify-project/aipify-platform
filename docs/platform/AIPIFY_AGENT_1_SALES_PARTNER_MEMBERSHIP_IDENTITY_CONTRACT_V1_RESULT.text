@@ -80,6 +80,17 @@ PASS approved seller sees landing merchant company
 PASS existing membership regression after cleanup
 PASS pending invitations restored to 1
 
+Email-bound invitation / application / approval re-verify:
+PASS invitee email matches Auth user
+PASS unauthenticated accept rejected
+PASS accept membership.seller_user_id = invitee auth.uid()
+PASS accepted_user_id = invitee auth.uid()
+PASS invitee authorized for issuing merchant only
+PASS Agent 7 helper true for own org / false for other org
+PASS application approval membership.seller_user_id = applicant Auth id
+PASS approved seller authorized for issuing merchant
+PASS cleanup restored memberships=7 and pending invitations=1
+
 Checkout APP path: ordinary checkout/webhook code is prepared and unit-tested.
 Live Stripe checkout on the deployed APP is not part of this Core Staging apply.
 
@@ -112,7 +123,8 @@ VISUAL_QA_BLOCKED for authenticated seller browser UI
 
 10. YES PACKS
 Staging (executed): docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_STAGING_YES_PACK.text
-Production (awaiting exact YES): docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK.text
+Production identity: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_PRODUCTION_YES_PACK.text
+Consolidated Production: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AND_INVITE_PRODUCTION_CONSOLIDATED_YES_PACK.text
 GITHUB_RESULT:
   https://github.com/aipify-project/aipify-platform/blob/612f4ba617ae9dbc4614957aabece18dbbc31086/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_CONTRACT_V1_RESULT.text
 GITHUB_PRODUCTION_PACK:
