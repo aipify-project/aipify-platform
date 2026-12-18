@@ -130,5 +130,11 @@ export type AcademyStudioLabels = {
   quickActions: Record<string, string>;
   workflow: Record<string, string>;
   export: Record<string, string>;
+  sellerCatalog: {
+    synced: string;
+    syncPending: string;
+    syncFailed: string;
+    courseKey: string;
+  };
   youDecide: string;
 };

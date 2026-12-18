@@ -120,9 +120,7 @@
     "paymentProviderSetup": "Complete payment provider configuration"
   },
   "controlCenter": {
-    "loading": "Preparing executive workspace…",
-    "loadingTrust": "Analyzing trust signals…",
-    "loadingGovernance": "Loading governance data…",
+    "loading": "Loading control center…",
     "loadError": "Control Center data is temporarily unavailable.",
     "emptyStateTitle": "Operational overview initializing",
     "emptyStateBody": "Platform metrics will appear here as organizations, subscriptions, and partner activity are recorded. No customer business content is shown.",
@@ -410,27 +408,6 @@
         "down": "Trending down"
       }
     }
-  },
-  "controlCenter": {
-    "loading": "Loading control center…",
-    "loadError": "Control Center data is temporarily unavailable.",
-    "emptyStateTitle": "Operational overview initializing",
-    "emptyStateBody": "Platform metrics will appear here as organizations, subscriptions, and partner activity are recorded. No customer business content is shown.",
-    "setupNotice": "The control center database layer is completing setup. Metrics may read zero until platform migrations finish — this is expected during rollout.",
-    "welcome": "Welcome back, {name}.",
-    "globalPlatformHealth": "Global Platform Health",
-    "organizations": "Organizations",
-    "organizationsActive": "{count} Active",
-    "growthPartnerApplications": "Growth Partner Applications",
-    "growthPartnerPending": "{count} Pending",
-    "marketplaceReviews": "Marketplace Reviews",
-    "marketplaceAwaiting": "{count} Awaiting Approval",
-    "criticalIncidents": "Critical Incidents",
-    "criticalIncidentsNone": "None",
-    "criticalIncidentsCount": "{count} Active",
-    "privacyNote": "Aggregate platform operations only — no customer business content.",
-    "sectionsTitle": "Control Sections",
-    "openModule": "Open module"
   },
   "modules": {
     "executiveDashboard": "Executive Dashboard",
@@ -920,7 +897,12 @@
       "campaign_library": "Campaign library",
       "presentation_center": "Presentation center"
     },
-    "languages": { "en": "English", "no": "Norwegian", "sv": "Swedish", "da": "Danish" },
+    "languages": {
+      "en": "English",
+      "no": "Norwegian",
+      "sv": "Swedish",
+      "da": "Danish"
+    },
     "notifications": {
       "submitted": "Submitted",
       "approved": "Approved",
@@ -1195,7 +1177,13 @@
       "fiverrTitle": "Production export",
       "fiverrHint": "Structured package for external video production partners."
     },
-    "youDecide": "You decide what publishes — Aipify prepares and recommends."
+    "youDecide": "You decide what publishes — Aipify prepares and recommends.",
+    "sellerCatalog": {
+      "synced": "Course published to the seller Academy catalog.",
+      "syncPending": "Course published in Studio. Seller catalog sync will activate when Core sync is enabled.",
+      "syncFailed": "Course published in Studio, but seller catalog sync did not complete. Try again or contact Platform support.",
+      "courseKey": "Seller catalog key: {key}"
+    }
   },
   "partnerCommunications": {
     "title": "Partner Communications",

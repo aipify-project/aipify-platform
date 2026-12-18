@@ -1,6 +1,6 @@
 AIPIFY — AGENT 7 → AGENT 1 COORDINATION
 Academy V6 company-issuer eligibility — list_seller_authorized_companies
-18 December 2026
+18 December 2026 (refreshed after Agent 1 merchant merges #1125 / #1127)
 
 ================================================================================
 OWNERSHIP
@@ -10,16 +10,20 @@ Agent 7 consumes it via _csp_partner_authorized_for_org inside
 csp_list_eligible_academy_courses. Agent 7 will NOT create a competing RPC.
 
 ================================================================================
-CURRENT STATE
+CURRENT STATE (probed 18 Dec 2026 resume)
 ================================================================================
 Staging (auedugihkduoaikfusqe): PRESENT
-  args: (none)
-  returns: jsonb
-  security: definer
-  prosrc SHA256: 94ac7cba45f09f399fe29daea9916b62ddb1d4aaf081409b84ee53a4186ce0fd
+  list_seller_authorized_companies=true
+  exam session RPCs + eligible catalog=true
+  csp_sync_academy_studio_to_seller_catalog=false (Agent 7 YES pack pending)
 
-Production (qbcqoixhrvhnuwphefvw): ABSENT
-  (probed after Academy V6 A/B Production apply 18 Dec 2026)
+Production (qbcqoixhrvhnuwphefvw): ABSENT for Agent 1 RPC
+  list_seller_authorized_companies=false
+  exam session RPCs + eligible catalog=true (Academy V6 A/B applied)
+  csp_sync_academy_studio_to_seller_catalog=false (Agent 7 YES pack pending)
+
+Agent 1 merchant-complete PRs #1125 / #1127 merged to main — Production still
+missing list_seller_authorized_companies (no competing Agent 7 implementation).
 
 ================================================================================
 CONTRACT EXPECTED BY ACADEMY CATALOG
@@ -47,5 +51,8 @@ ACADEMY DEPENDENCY STATUS
 ================================================================================
 Company courses on Production: fail-closed (hidden) until this RPC lands.
 Platform Aipify courses: not blocked by this dependency.
+Studio → seller catalog sync: separate Agent 7 YES
+  YES_STAGING_ACADEMY_STUDIO_SELLER_CATALOG_SYNC_V1
+  (then YES_PRODUCTION_… after Staging gates)
 
 END OF COORDINATION NOTE.
