@@ -1,0 +1,26 @@
+AIPIFY_AGENT_2 — Staging Preview service-role bind V1
+RESULT
+Date: 2026-12-19
+Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+YES: YES_STAGING_PREVIEW_SERVICE_ROLE_V1
+Environment: Staging Preview ONLY
+Production writes: 0
+Welcome/security onboarding: QUEUED
+
+Subscription apply already succeeded on Staging Core.
+Journey UI remains blocked:
+  Sales Partner temporarily unavailable
+  snapshot RPC rpc_error on the Staging-bound Preview
+
+Evidence:
+  Staging Core snapshot ok/active for fixture organization
+  snapshot EXECUTE: postgres + service_role
+  Preview diagnostic: Staging URL and serviceRoleConfigured=true
+  branch-scoped SUPABASE_SERVICE_ROLE_KEY absent on journey Preview
+  project-level Preview service role is shared with Production
+
+Secret values were not read, printed, or committed.
+Env was not changed.
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

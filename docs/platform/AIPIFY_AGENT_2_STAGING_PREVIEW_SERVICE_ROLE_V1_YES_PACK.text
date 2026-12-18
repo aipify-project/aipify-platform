@@ -1,0 +1,79 @@
+AIPIFY_AGENT_2 — Staging Preview service-role bind V1
+YES PACK
+Date: 2026-12-19
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Staging Preview ONLY
+Production: unchanged
+Welcome/security onboarding: QUEUED
+
+Exact YES token:
+    YES_STAGING_PREVIEW_SERVICE_ROLE_V1
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS PACK IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+YES_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1 is applied on Staging.
+APP license is active. Core license snapshot is active.
+
+The authenticated Staging Preview used for the commission-terms journey
+still cannot open Sales Partner:
+  Sales Partner er midlertidig utilgjengelig
+  snapshot read fails closed as rpc_error
+
+Preview branch env for
+  agent7/company-seller-commission-terms-final-integration
+contains Staging URL, anon key, AIPIFY_CORE_ENV, merchant gates and
+SELLER_COMMISSION_TERMS_WRITES_ACTIVATED.
+It does not contain a branch-scoped SUPABASE_SERVICE_ROLE_KEY.
+
+get_sales_partner_program_license_snapshot EXECUTE is granted to
+postgres and service_role only. APP reads that snapshot through
+createServiceRoleClient after the authenticated organization is resolved.
+Without the Staging service role, Sales Partner layout, capacity,
+products, rates, commission terms, recruitment and seller workspace
+cannot be functionally verified.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Staging only.
+project = aipify-platform
+gitBranch = agent7/company-seller-commission-terms-final-integration
+key = SUPABASE_SERVICE_ROLE_KEY
+source = Staging auedugihkduoaikfusqe service_role only
+production = NO
+rotate = NO
+Do not change Production env.
+Do not print, log, or commit the secret value.
+Do not copy Production service_role onto the Staging Preview branch.
+Do not grant EXECUTE on the snapshot RPC to anon or authenticated.
+Do not bypass subscription or license checks.
+
+After the branch secret is set, redeploy that Preview branch only.
+Then resume the authenticated commission-terms journey on the same
+Staging-bound Preview host.
+
+Preserve:
+  fixture owner, membership, products, published terms
+  enrolled factors and org MFA policies
+  unrelated Staging subscription
+
+Do NOT:
+  modify Production
+  create users or repair the other Staging identities
+  change MFA policy
+  apply Production MFA packs
+
+════════════════════════════════════════════════════════════════════════
+VERIFY AFTER YES
+════════════════════════════════════════════════════════════════════════
+Authenticated Preview diagnostic remains:
+  coreEnv=staging
+  supabaseUrlClass=staging
+  serviceRoleConfigured=true
+Capacity API returns ok=true from get_sales_partner_program_license_snapshot
+Sales Partner products page loads
+Then complete the full commission-terms journey.
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

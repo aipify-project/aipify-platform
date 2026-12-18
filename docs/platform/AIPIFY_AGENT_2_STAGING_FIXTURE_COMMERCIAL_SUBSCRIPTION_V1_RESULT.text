@@ -1,28 +1,78 @@
 AIPIFY_AGENT_2 — Staging fixture commercial subscription V1
 RESULT
 Date: 2026-12-19
-Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: APPLIED · STAGING ONLY
 YES: YES_STAGING_FIXTURE_COMMERCIAL_SUBSCRIPTION_V1
 Environment: Staging Core ONLY — auedugihkduoaikfusqe
 Production writes: 0
 Welcome/security onboarding: QUEUED
 
-Agent 1 coordination recorded.
-Canonical RPC remains set_platform_portal_customer_commercial_plan.
+Agent 1 coordination: live Staging still had fixture_subscriptions=0
+and no Agent 1 RESULT documenting provision. Duplicate not created.
+Canonical RPC used: public.set_platform_portal_customer_commercial_plan
+Idempotency key: staging-fixture-commercial-subscription-v1
+Rollback: NOT APPLIED
 
-Read-only:
-  fixture_subscriptions = 0
-  fixture_license_status = paused
+Checksums recomputed and MATCHED approved pack:
+  candidate e5394b05f0fa66c45d291b1e80aa6debf578818de96911bfa6038754c06c7621
+  rollback  82ccefe374a4eebaecfd467f9473757277e1923620b6673c4f5bc5a63c39fd9f
+  verify    b6e4c1d24b5d96b7ed401b550b51451517cf451fcec1c02a42041beeae527ed0
+
+Post-apply verify MATCHED:
+  fixture_subscriptions = 1
+  fixture_license_status = active
   published_products = 2
   terms_published_version = 1
   unrelated_subscriptions = 1
+  fixture_membership_owner_active = true
+  fixture_customer_company_link = true
+  business_monthly_plan = true
+
+APP organization context after apply:
+  state = ready
+  has_app_access = true
+  license_status = active
+License sidebar on Staging Preview: PLAN Business · STATUS Aktiv
+
+Sales Partner license snapshot on Staging Core:
+  ok = true
+  status = active
+  source = internal_system
+  max_active_sellers = 100
+  active_seller_count = 2
+  service_role EXECUTE = true
+
+Journey host:
+  https://aipify-platform-c1wos7hcp-unonight-platform-s-projects.vercel.app
+  branch agent7/company-seller-commission-terms-final-integration
+  Preview diagnostic: coreEnv=staging, supabaseUrlClass=staging,
+  serviceRoleConfigured=true
+
+Authenticated Sales Partner UI after subscription apply:
+  /app/sales-partner/sales?tab=products
+  Sales Partner er midlertidig utilgjengelig
+  Capacity API previously returned rpc_error on
+  get_sales_partner_program_license_snapshot
+
+Root cause:
+  The journey Preview branch overrides Staging URL, anon key, Core env,
+  merchant gates and commission-terms writes.
+  The same branch has no branch-scoped SUPABASE_SERVICE_ROLE_KEY.
+  Project-level Preview inherits the shared Preview/Production service role.
+  Snapshot EXECUTE is granted only to postgres and service_role.
+  Core SQL snapshot succeeds. Preview service-role snapshot read fails closed.
+
+Fixture journey Core baseline still preserved:
+  published products = 2
+  published variants on those products = 0
+  fixture variant commission rates = 0
+  merchant commission rules = 0
+  terms status = published version 1
+  terms acceptances = 0
+  seller memberships active = 2
 
 Pack commit: 1dd84f08494c27c013e7ff4aed6e7df3a3ce1e48
-Candidate SHA256: e5394b05f0fa66c45d291b1e80aa6debf578818de96911bfa6038754c06c7621
-Rollback SHA256: 82ccefe374a4eebaecfd467f9473757277e1923620b6673c4f5bc5a63c39fd9f
-Verify SHA256: b6e4c1d24b5d96b7ed401b550b51451517cf451fcec1c02a42041beeae527ed0
-SQL candidate: NOT APPLIED
-Journey: BLOCKED on subscription_inactive
+SQL candidate: APPLIED Staging only
 
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false

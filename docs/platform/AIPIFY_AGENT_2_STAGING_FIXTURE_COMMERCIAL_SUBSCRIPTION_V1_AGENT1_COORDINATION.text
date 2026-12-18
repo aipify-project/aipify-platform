@@ -1,7 +1,7 @@
 AIPIFY_AGENT_2 — Staging fixture commercial subscription V1
 AGENT 1 COORDINATION
 Date: 2026-12-19
-Status: COORDINATION OPEN · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: COORDINATION CLOSED · FALLBACK PACK APPLIED AFTER EXACT OWNER YES
 Environment: Staging Core ONLY — auedugihkduoaikfusqe
 Production writes: 0
 Welcome/security onboarding: QUEUED
@@ -44,7 +44,7 @@ Fallback if Platform UI assignment is not completed:
   subscription row by hand and does not hardcode license_service_status.
 
 ════════════════════════════════════════════════════════════════════════
-READ-ONLY STAGING FACTS (2026-12-19)
+READ-ONLY STAGING FACTS (2026-12-19, pre-apply)
 ════════════════════════════════════════════════════════════════════════
 fixture_subscriptions = 0
 fixture_license_status = paused
@@ -83,6 +83,14 @@ GitHub:
 
 Do not apply this pack if Agent 1 already restored the fixture subscription
 through the Platform UI.
+
+Post-YES apply (Agent 1 had not provisioned; no duplicate created):
+  fixture_subscriptions = 1
+  fixture_license_status = active
+  published_products = 2
+  terms_published_version = 1
+  unrelated_subscriptions = 1
+  Production writes = 0
 
 ════════════════════════════════════════════════════════════════════════
 AFTER ACCESS IS RESTORED
