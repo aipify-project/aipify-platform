@@ -1,0 +1,184 @@
+AIPIFY — AGENT 7 — ACADEMY FINAL PRODUCTION FUNCTIONAL CLOSURE RESULT
+18 December 2026 | Continuation of Academy V4→V6 (one engine)
+
+OVERALL_COMPLETE=false
+
+This pass did not repeat already completed Core/CI suites or prior Vercel READY
+checks for PR #1148 / #1150 / #1153.
+
+Production publisher-roles SQL was NOT applied. The continuation message did
+not quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1.
+
+The only Production CSP partner remained suspended for the entire pass.
+No suspended account was activated.
+
+================================================================================
+1. COMPLETED AND FUNCTIONALLY VERIFIED THIS PASS
+================================================================================
+PRODUCTION CORE (qbcqoixhrvhnuwphefvw) — READONLY + JWT, PARTNER UNTOUCHED
+  publisher_helper=false
+  list_seller_authorized_companies=false
+  sync_rpc=true · unpublish_rpc=true
+  published platform courses=3
+  certs=0 preserved
+  partner_status_before=suspended · partner_status_after=suspended
+  partner_status_untouched=true
+
+PRODUCTION SUSPENDED SELLER RESTRICTIONS (JWT as the suspended partner)
+  unauth_list_error=unauthorized
+  suspended_list_error=partner_not_eligible
+  suspended_begin_error=partner_not_eligible
+  suspended_attempt_error=partner_not_eligible
+  suspended_overview_status=suspended
+
+PRODUCTION STUDIO (super_admin JWT; smoke cleaned)
+  super_create_ok=true
+  super_edit_ok=true
+  super_publish_ok=true
+  sync_ok=true · catalog_published_after_sync=true
+  unpublish_ok=true · catalog_hidden_after_unpublish=true
+  leftover smoke studio/catalog rows=0
+  APP company owner (non-platform) create_course blocked:
+    company_studio_blocked=true · error=Not authorized
+    (expected until Production publisher-roles pack is applied)
+  Production has no platform_support admin row — expanded Platform Support
+    write cannot be JWT-tested on Production until the pack lands.
+
+COURSE VISIBILITY
+  Production leftover company probe remains unpublished/hidden
+  Staging platform Studio publish appeared in eligible seller catalog
+  Staging company course hidden for unauthorized seller
+
+STAGING STUDIO (publisher-roles LIVE) — Platform Support + APP company
+  support_create_ok / edit / publish / sync = true
+  platform_listed_for_seller=true
+  company_create_ok / edit / publish / sync = true
+  company_listed_unauthorized=false
+  hidden_after_unpublish=true
+  certs 7→7 preserved · smoke cleaned
+  any_partner_authorized_companies=false
+    (authorized company-course SHOW still unverified)
+
+STAGING SELLER PATH (active partner, no certification pass persisted)
+  seller_list_ok=true
+  begin_practice_ok=true · end_ok=true
+  terminated partner list_error=partner_not_eligible
+  overview: partner_status=active · certifications=[] · products listed
+  active_partner_without_passed=8
+  sales-link gates require certificationPassed; uncertified active seller
+    cannot copy/issue a product sales link
+
+RESTRICTED SALES TOOLS BEFORE CERTIFICATION
+  evaluateSalesLinkGates / POST links: not_certified when product cert missing
+  send-gate unit: certification_required and suspended_partner blocked
+  live Staging overview for the tested active seller has zero passed certs
+
+REVOCATION / EXPIRY
+  csp_product_certifications has no expires_at — seller-product cert expiry
+    is not a Core column (not supported on that table)
+  academy_studio_certifications.expires_at exists (Studio engine)
+  Staging live certs: 7 passed · 0 revoked
+  Public verify treats status=revoked and partner suspended/rejected/terminated
+    as revoked (code contract)
+  Signature badge unit: hides on suspension or revoked certification
+  No live cert row was revoked or expired for this pass (would mutate real
+    certification records)
+
+BRANDING / ISSUER / RECIPIENT
+  Platform issuer = Aipify Group AS (unit)
+  Company issuer refuses Aipify branding (unit)
+  Recipient name prefers verified profile over fixture labels (unit)
+  Live authenticated PDF / QR / signature UI NOT_RUN (no Production session;
+    Production certs=0; suspended seller not activated)
+
+ORDINARY CODE CORRECTION (this pass)
+  Academy seller APIs previously accepted any signed-in user. Official start
+    returned exam questions from the APP bank without partner eligibility.
+  Fix: requireCspAcademyApiAccess on courses/start/submit/practice/certificate/
+    exam-lock; catalog Core denial no longer falls back to Aipify tracks;
+    Training Client clears catalog on 403/empty instead of keeping fallback.
+  Focused tests: 33 pass / 0 fail
+  Production HTTP (pre-deploy of this correction): courses/certificate/studio
+    401 unauth; public verify 200 Certificate not found
+
+================================================================================
+2. REMAINING GAPS
+================================================================================
+G1. Production publisher-roles SQL absent
+    Platform Support and APP company Studio write remain blocked on Production.
+    Super-admin create/edit/publish/unpublish verified.
+
+G2. Agent 1 Production list_seller_authorized_companies ABSENT
+    Company authorized-show + company certificate issuer E2E blocked.
+    Fail-closed hide verified. Agent 7 did not create a competing RPC.
+
+G3. Authenticated Production seller journey NOT_RUN
+    Partner login requires OTP; no seller credentials in this environment.
+    Blocks: Learning → Practice → Exam → Certification → A4 PDF → QR →
+    Certified Seller Signature as a live customer journey.
+
+G4. Production has only one CSP partner and it is suspended
+    Restriction verified without activation. No standing active Production
+    seller exists for authenticated UI.
+
+G5. Staging authorized-company SHOW unverified
+    list_seller_authorized_companies is LIVE on Staging, but no eligible
+    Staging CSP partner currently returns authorized companies.
+
+G6. Live revocation/expiry mutation not executed
+    No revoked Production/Staging seller certs present. CSP product certs
+    have no expiry column.
+
+================================================================================
+3. EXACT BLOCKERS
+================================================================================
+B1. Owner must quote:
+      YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+    Pack: docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLISHER_ROLES_PRODUCTION_YES_REQUEST.text
+    SHA256 forward: d7e8502b1e2289a6f08c5869537a1c11ba696d4dca5c0fb07663fc867a413656
+    SHA256 rollback: d190d8efb47e111ee7ac52dc909159764d53632409352df3f5bda769d542e14a
+
+B2. Agent 1 / owner:
+      YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+    Candidate SHA256: 069939ebd13256bfed01ff0425a700759a517e2445b2d8ef0beab85cf86f19b3
+
+B3. Authenticated Production seller session (or owner visual QA)
+    Do not activate the suspended Production partner without authorization.
+
+B4. Optional: authorize activation of a Production seller, or provide an
+    already-active certified seller, before live PDF/QR/signature E2E.
+
+================================================================================
+4. ACCEPTANCE MAP (original Academy requirements)
+================================================================================
+  [x] One Academy engine preserved; no competing authorized-companies RPC
+  [x] Production Studio→catalog sync LIVE
+  [x] Production super_admin Studio create/edit/publish/unpublish verified
+  [~] Platform Support / APP company Studio write: Staging PASS;
+      Production blocked pending publisher-roles YES
+  [x] Course visibility fail-closed for unauthorized company courses
+  [~] Product-family certification requirements: contracts + Staging
+      uncertified overview PASS; live Production cert issue NOT_RUN
+  [ ] Authenticated Learning → Practice → Exam → Certification → A4 PDF →
+      QR Verification → Certified Seller Signature
+  [x] Suspended seller Core denials verified without activating the account
+  [x] Restricted sales tools before certification (code + Staging overview)
+  [~] Authorized company branding/issuer/recipient: contracts PASS; live E2E blocked
+  [~] Revocation/expiry: revoke contract + Studio expiry column; CSP product
+      cert expiry unsupported; no live revoked rows
+  [x] Ordinary APP correction prepared for deploy
+  [ ] OVERALL_COMPLETE
+
+================================================================================
+5. REQUIRED OWNER ACTION
+================================================================================
+1. Quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLISHER_ROLES_V1
+2. Agent 1 Production YES_SP_LIST_SELLER_AUTHORIZED_COMPANIES_PRODUCTION
+3. Provide Production partner/seller authenticated session (or run owner visual QA)
+4. If a live certified journey is required on Production, authorize a specific
+   non-suspended seller account — do not reuse the suspended partner.
+
+OVERALL_COMPLETE stays false until the authenticated Production customer
+journey is functionally verified end to end.
+
+END OF RESULT.

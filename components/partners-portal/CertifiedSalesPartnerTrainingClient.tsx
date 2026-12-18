@@ -145,13 +145,16 @@ export function CertifiedSalesPartnerTrainingClient({
           `/api/certified-sales-partner/academy/courses?locale=${encodeURIComponent(locale)}`,
           { credentials: "same-origin" },
         );
-        if (!res.ok) return;
-        const data = (await res.json()) as { courses?: EligibleAcademyCourse[] };
-        if (!cancelled && Array.isArray(data.courses) && data.courses.length > 0) {
+        if (!res.ok) {
+          if (!cancelled) setCatalogCourses([]);
+          return;
+        }
+        const data = (await res.json()) as { courses?: EligibleAcademyCourse[]; ready?: boolean };
+        if (!cancelled && Array.isArray(data.courses)) {
           setCatalogCourses(data.courses);
         }
       } catch {
-        /* keep fallback */
+        if (!cancelled) setCatalogCourses([]);
       }
     })();
     return () => {

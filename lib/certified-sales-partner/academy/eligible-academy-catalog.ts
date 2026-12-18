@@ -157,6 +157,14 @@ export function buildEligibleAcademyCatalog(input: {
       typeof input.corePayload === "object" && input.corePayload !== null
         ? (input.corePayload as Record<string, unknown>)
         : null;
+    if (root && root.ok === false) {
+      return {
+        ready: false,
+        courses: [],
+        usingFallback: false,
+        error: typeof root.error === "string" ? root.error : "catalog_denied",
+      };
+    }
     const list = Array.isArray(root?.courses)
       ? root!.courses
       : Array.isArray(input.corePayload)
