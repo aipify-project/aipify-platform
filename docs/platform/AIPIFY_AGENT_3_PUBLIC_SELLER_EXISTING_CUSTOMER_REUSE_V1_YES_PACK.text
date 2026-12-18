@@ -8,7 +8,7 @@ Reuse verified customer identity; preserve subscriptions, companies, permissions
 and history. Prevent duplicate applications. Never expose raw DB errors.
 
 2. CANDIDATES (SHA256)
-GitHub commit: beaf1ab18e70e934d06a6b5894e46fa53ba87bfe
+GitHub commit: e65402e57c1627865cfba7d42bb9247dd20a6bab
 Branch: agent3/public-seller-existing-customer-reuse
 Artifact commit (SQL + app): dd89c14e79ee2b20c929d47455f58586c79643ad
 
