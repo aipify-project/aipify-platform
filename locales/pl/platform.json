@@ -10080,7 +10080,9 @@
       "attachSignature": "Dołącz podpis",
       "signatureAttached": "Podpis dołączono do wersji roboczej.",
       "sendReply": "Wyślij odpowiedź",
-      "sendReplySaved": "Odpowiedź opublikowana w skrzynce klienta. E-mail nie został wysłany.",
+      "sendReplySaved": "Odpowiedź opublikowana w skrzynce klienta.",
+      "sendReplyEmailDelivered": "Odpowiedź opublikowana, a e-mail dostarczono do klienta.",
+      "sendReplyEmailFailed": "Odpowiedź opublikowana w skrzynce, ale e-mail do klienta nie został dostarczony.",
       "sendReplyCorePending": "Wysyłanie odpowiedzi do klienta nie jest jeszcze dostępne w tym środowisku.",
       "closedCaseRule": "Sprawa jest zamknięta. Otwórz ją ponownie przed kolejną odpowiedzią do klienta. Notatki wewnętrzne pozostają dostępne i nigdy nie powiadamiają klienta.",
       "closedCaseNoReply": "Odpowiedzi do klienta są wstrzymane, gdy sprawa jest zamknięta."

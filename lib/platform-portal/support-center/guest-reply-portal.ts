@@ -29,7 +29,9 @@ export const SUPPORT_GUEST_REPLY_RPC_PERSIST = "persist_platform_support_guest_r
 export type SupportGuestReplySession =
   | {
       ok: true;
+      ticketId: string | null;
       ticketNumber: string;
+      ticketStatus: string | null;
       expiresAtIso: string;
       localeHint: string | null;
     }
@@ -45,7 +47,13 @@ export type SupportGuestReplySession =
     };
 
 export type SupportGuestReplySubmitResult =
-  | { ok: true; messageId: string; deliveryStatus: "inbox_persisted" }
+  | {
+      ok: true;
+      messageId: string;
+      deliveryStatus: "inbox_persisted";
+      ticketId: string | null;
+      ticketNumber: string | null;
+    }
   | {
       ok: false;
       reason:
@@ -88,7 +96,9 @@ export function inspectLocalGuestReplyToken(input: {
   }
   return {
     ok: true,
+    ticketId: input.stored.ticketId,
     ticketNumber: "PENDING",
+    ticketStatus: null,
     expiresAtIso: input.stored.expiresAtIso,
     localeHint: null,
   };
@@ -160,7 +170,9 @@ export async function lookupSupportGuestReplySession(input: {
     }
     return {
       ok: true,
+      ticketId: typeof row.ticket_id === "string" ? row.ticket_id : null,
       ticketNumber: typeof row.ticket_number === "string" ? row.ticket_number : "—",
+      ticketStatus: typeof row.ticket_status === "string" ? row.ticket_status : null,
       expiresAtIso:
         typeof row.expires_at === "string" ? row.expires_at : new Date().toISOString(),
       localeHint: typeof row.locale === "string" ? row.locale : null,
@@ -195,7 +207,13 @@ export async function submitSupportGuestReply(input: {
     }
     const row = data as Record<string, unknown>;
     if (row.ok === true && typeof row.id === "string") {
-      return { ok: true, messageId: row.id, deliveryStatus: "inbox_persisted" };
+      return {
+        ok: true,
+        messageId: row.id,
+        deliveryStatus: "inbox_persisted",
+        ticketId: typeof row.ticket_id === "string" ? row.ticket_id : null,
+        ticketNumber: typeof row.ticket_number === "string" ? row.ticket_number : null,
+      };
     }
     const reason = typeof row.reason === "string" ? row.reason : "forbidden";
     if (

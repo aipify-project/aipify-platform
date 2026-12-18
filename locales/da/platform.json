@@ -9561,7 +9561,9 @@
       "attachSignature": "Vedhæft signatur",
       "signatureAttached": "Signaturen er vedhæftet udkastet.",
       "sendReply": "Send svar",
-      "sendReplySaved": "Svaret er offentliggjort i kundens indbakke. E-mail blev ikke sendt.",
+      "sendReplySaved": "Svaret er offentliggjort i kundens indbakke.",
+      "sendReplyEmailDelivered": "Svaret er offentliggjort, og e-mail er leveret til kunden.",
+      "sendReplyEmailFailed": "Svaret er offentliggjort i indbakken, men e-mail til kunden blev ikke leveret.",
       "sendReplyCorePending": "Kundesvar er endnu ikke tilgængeligt i dette miljø.",
       "closedCaseRule": "Sagen er lukket. Genåbn den, før du sender et nyt kundesvar. Interne noter er tilgængelige og underretter aldrig kunden.",
       "closedCaseNoReply": "Kundesvar er sat på pause, mens sagen er lukket."

@@ -653,6 +653,10 @@ export default function PlatformSupportCenterPanel({
         code?: string;
         error?: string;
         message?: string;
+        emailStatus?: string;
+        emailDeliveryStatus?: string;
+        emailReason?: string;
+        emailProviderMessageId?: string | null;
       };
       if (!res.ok) {
         const mapped =
@@ -675,7 +679,22 @@ export default function PlatformSupportCenterPanel({
         return;
       }
       onSuccess?.();
-      setFeedback({ scope, flash: { tone: "success", text: successText } });
+      // Public replies: inbox success is not email delivery. Surface honesty.
+      if (payload.action === "send_public_reply") {
+        const emailOk =
+          json.emailStatus === "sent" || json.emailStatus === "queued";
+        setFeedback({
+          scope,
+          flash: {
+            tone: emailOk ? "success" : "error",
+            text: emailOk
+              ? labels.reply.sendReplyEmailDelivered
+              : labels.reply.sendReplyEmailFailed,
+          },
+        });
+      } else {
+        setFeedback({ scope, flash: { tone: "success", text: successText } });
+      }
       await refreshAfterWrite();
     } catch {
       setFeedback({
@@ -731,6 +750,11 @@ export default function PlatformSupportCenterPanel({
         templateId: draftsForSelected.templateId || null,
         includeSignature: false,
         idempotencyKey: key,
+        includeGuestReplyToken: true,
+        ticketNumber:
+          (selectedTicket as { ticket_number?: string } | null)?.ticket_number ||
+          (selectedTicket as { reference?: string } | null)?.reference ||
+          null,
       },
       labels.reply.sendReplySaved,
       () => {

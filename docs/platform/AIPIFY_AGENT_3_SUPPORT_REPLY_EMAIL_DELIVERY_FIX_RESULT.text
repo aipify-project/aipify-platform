@@ -1,0 +1,60 @@
+AIPIFY AGENT 3 — SUPPORT REPLY EMAIL DELIVERY FIX (scope addition)
+Date: 2026-12-18
+OVERALL_COMPLETE = false (inbox receipt E2E still required after Production deploy)
+
+======================================================================
+ROOT CAUSE (admin reply → visitor email)
+======================================================================
+Ticket create + Platform inbox persist worked.
+Administrator "Send reply" called send_public_reply → inbox_persisted.
+Customer email never sent because recipient resolution failed:
+
+1. UI did not pass recipientEmail / includeGuestReplyToken.
+2. write-ops did not load ticketItem for resolver.
+3. Core RPC get_platform_support_ticket_reply_recipient is NOT present on
+   Production (qbcqoixhrvhnuwphefvw) — only platform_support_send_public_reply.
+4. Guest contacts DO exist (platform_support_guest_contacts.email) and are
+   linked via app_portal_support_requests.guest_contact_id — e.g. open ticket
+   "Test kontaktskjema nettsiden" → svein@bedriftsystem.no.
+
+Result: UI historically claimed "Email was not sent" even when gates were ON.
+
+SUPPORT_EMAIL_TRANSPORT_ENABLED = true (both Production projects)
+SUPPORT_EMAIL_DELIVERY_LIVE = true (both Production projects)
+RESEND_API_KEY present on both projects.
+
+======================================================================
+REPAIR (shared Communication / Support architecture — no new email engine)
+======================================================================
+- reply-recipient-core.ts — service-role resolve guest_contact / created_by auth
+- reply-email-dispatch.ts — use Core lookup after missing RPC
+- write-ops.ts — ticket number + guest reply token defaults
+- PlatformSupportCenterPanel — honest delivered vs failed feedback
+- intake-email-dispatch.ts — confirmation + admin notify after web intake
+- support-intake web route — report email_delivery honestly
+- inbound-admin-email-dispatch.ts — admin email on guest customer reply
+- inbound-admin-notify.ts — email allowed when Support gates armed
+- i18n: sendReplyEmailDelivered / sendReplyEmailFailed (en/no/sv/da/pl/uk/es)
+
+Admin notify recipients reuse CSP_ADMIN_NOTIFY_EMAILS /
+GP_SELLER_ADMIN_NOTIFY_EMAILS (set to support@aipify.ai on both projects).
+
+======================================================================
+ACCEPTANCE (current)
+======================================================================
+SUPPORT_TICKET_CREATION_VERIFIED = prior (tickets create in Core)
+SUPPORT_CONFIRMATION_EMAIL_DELIVERED = pending (code shipped; Production deploy + inbox)
+SUPPORT_ADMIN_NOTIFICATION_VERIFIED = pending (env set; deploy + inbox)
+SUPPORT_ADMIN_REPLY_EMAIL_DELIVERED = pending (fix shipped; Production deploy + inbox)
+SUPPORT_CUSTOMER_REPLY_VERIFIED = pending
+SUPPORT_CONVERSATION_HISTORY_VERIFIED = pending
+SUPPORT_TENANT_ISOLATION_VERIFIED = pending
+SUPPORT_PRODUCTION_E2E_VERIFIED = false
+
+Unit: reply-email-dispatch.test, inbound-admin-notify.test,
+public-intake-hardening, public-support-contact-form — pass.
+
+Seller closure V2 requirements remain mandatory; OVERALL_COMPLETE stays false
+until seller + support journeys verify actual inbox receipt.
+
+END.

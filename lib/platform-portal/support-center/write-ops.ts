@@ -312,16 +312,22 @@ export async function sendPublicSupportReply(input: {
     rpc: input.rpc,
   });
 
+  const ticketNumber =
+    (typeof input.ticketNumber === "string" && input.ticketNumber.trim()) ||
+    (typeof recipient.ticketNumber === "string" && recipient.ticketNumber.trim()) ||
+    (typeof row.ticket_number === "string" ? row.ticket_number : null) ||
+    `SUP-${input.ticketId.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+
   const emailDispatch = await dispatchSupportReplyCustomerEmail({
     ticketId: input.ticketId,
-    ticketNumber:
-      (typeof input.ticketNumber === "string" && input.ticketNumber.trim()) ||
-      (typeof row.ticket_number === "string" ? row.ticket_number : input.ticketId.slice(0, 8)),
+    ticketNumber,
     messageId: row.id,
     replyBody: bodyWithOptionalSignature,
     recipientEmail: recipient.email,
-    recipientName: input.recipientName ?? null,
-    includeGuestReplyToken: input.includeGuestReplyToken ?? Boolean(recipient.email),
+    recipientName: input.recipientName ?? recipient.displayName ?? null,
+    // Guest/public tickets always get a secure reply path when email is resolved.
+    includeGuestReplyToken:
+      input.includeGuestReplyToken ?? Boolean(recipient.email),
     idempotencyKey: input.idempotencyKey ?? `support-public-reply:${input.ticketId}:${row.id}`,
     rpc: input.rpc,
   });

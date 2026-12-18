@@ -43,39 +43,51 @@ Cancelled/removed registry rows excluded.
 list_platform_public_seller_applications() available (requires Platform auth).
 
 ======================================================================
-3. CODE / DEPLOY
+3. CODE / DEPLOY (re-verified via Vercel REST API)
 ======================================================================
-PR #1119 merged ef021e811 — confirmation email wiring.
-Production aipify-platform: Ready deploys present; Building/Queued also seen —
-confirm both projects Ready on ef021e811 before owner final registration test.
+Active Production (both projects READY):
+  283abfd7c2eb (#1126) — ancestor includes:
+    ef021e811 (#1119 confirmation email)
+    3d09ead20 (#1124 admin notify + platform presence + delivery history)
 
-Admin email notify currently resolves CSP_ADMIN_NOTIFY_EMAILS /
+PR1119_IN_ACTIVE_PRODUCTION = true
+PR1124_IN_ACTIVE_PRODUCTION = true
+
+Admin email notify resolves CSP_ADMIN_NOTIFY_EMAILS /
 GP_SELLER_ADMIN_NOTIFY_EMAILS. Env scan: RESEND present; admin list NOT set.
-no_recipients must NOT be treated as success (route now reports admin_ok=false).
+no_recipients must NOT be treated as success (route reports admin_ok=false).
+admin-notify unit tests: 8/8 pass.
 
-Communication Center wiring (ordinary code, post-apply):
+Communication Center wiring LIVE in Production ancestry:
   - resolveSellerAdminNotifyRecipients (platform vs customer-owned)
   - Platform presence notification + /platform/sellers?application= deep link
   - delivery history + idempotency keys on signup route
   - /platform/communications?tab=settings status panel
 
-OWNER ACTION REQUIRED:
+OWNER ACTION REQUIRED (blocks OVERALL_COMPLETE):
   Confirm the authorized administrator notification recipient mailbox for
   Aipify public seller recruitment, then set Platform Communication Center
-  deploy settings (CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS).
+  deploy settings (CSP_ADMIN_NOTIFY_EMAILS / GP_SELLER_ADMIN_NOTIFY_EMAILS)
+  on BOTH aipify-platform and aipify-platform-iz5z Production.
+  Observed platform_admins candidate (not applied): support@aipify.ai
   Do not use hardcoded addresses in code.
-  Public page ready for final registration test: https://aipify.ai/growth-partners
+  Public page LIVE: https://aipify.ai/growth-partners (browser verified)
+
+Cleanup/classification re-verified RO on qbcqoixhrvhnuwphefvw:
+  cancelled_five=5 · Unonight active · svein_auth=1 · gp_total=0
+  commercial_visible_proxy=1 · helper + cancelled filter present
 
 ======================================================================
 4. ACCEPTANCE MATRIX (current)
 ======================================================================
 ROOT_CAUSE_EMAIL_IDENTIFIED = true
 REGISTRATION_CORE_VERIFIED = true
-CONFIRMATION_EMAIL_SENT = pending_owner_live_test
+CONFIRMATION_EMAIL_SENT = false
 CONFIRMATION_EMAIL_DELIVERED = false
 INBOX_RECEIPT_VERIFIED = false
-PLATFORM_NOTIFICATION_VERIFIED = false
-SELLER_APPLICATION_VISIBLE = pending (list RPC live; no open apps after cleanup)
+PLATFORM_NOTIFICATION_VERIFIED = false (code ready; runtime events=0)
+ADMIN_EMAIL_CONFIGURED = false
+SELLER_APPLICATION_VISIBLE = false (no open apps after cleanup)
 SELLER_CLASSIFICATION_CORRECT = true (filter applied; cancelled excluded)
 CUSTOMER_COUNTERS_CORRECT = true (commercial_visible=1 after cleanup)
 SELLER_COUNTERS_CORRECT = true (gp_profiles=0 after cleanup)
@@ -87,7 +99,7 @@ CERTIFICATION_GATES_VERIFIED = false
 PRODUCTION_TEST_CLEANUP_COMPLETE = true (authoritative soft-removal; hard DELETE blocked by Core FK lock limits)
 UNONIGHT_PRESERVED = true
 EXISTING_ACCOUNTS_PRESERVED = true (svein auth)
-PRODUCTION_BROWSER_E2E_VERIFIED = false
+PRODUCTION_BROWSER_E2E_VERIFIED = partial (public seller page only)
 OVERALL_COMPLETE = false
 
 END.
