@@ -340,7 +340,9 @@ export default function GrowthPartnerApplicationForm({
       if (!res.ok || !result.ok) {
         const rawError = result.error ?? "";
         const looksTechnical =
-          /operator does not exist|Postgres|SQLSTATE|42883|PGRST/i.test(rawError);
+          /operator does not exist|Postgres|SQLSTATE|42883|23505|PGRST|duplicate key|unique constraint|customers_email_lower_uidx/i.test(
+            rawError,
+          );
         throw new Error(looksTechnical || !rawError ? labels.errorGeneric : rawError);
       }
 
@@ -362,7 +364,9 @@ export default function GrowthPartnerApplicationForm({
       setStatus("error");
       const message = err instanceof Error ? err.message : labels.errorGeneric;
       const looksTechnical =
-        /operator does not exist|Postgres|SQLSTATE|42883|PGRST/i.test(message);
+        /operator does not exist|Postgres|SQLSTATE|42883|23505|PGRST|duplicate key|unique constraint|customers_email_lower_uidx/i.test(
+          message,
+        );
       setError(looksTechnical ? labels.errorGeneric : message);
       // Keep draft + form values so the applicant can retry safely after a transient/Core failure.
       persistDraft(form, step);

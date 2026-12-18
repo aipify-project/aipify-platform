@@ -1,0 +1,52 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1 — YES PACK
+Owner: Svein | Agent 3 | 2026-12-18
+
+1. PURPOSE
+Repair public seller registration so authenticated existing customers can become
+sellers without creating a duplicate customers row (customers_email_lower_uidx).
+Reuse verified customer identity; preserve subscriptions, companies, permissions,
+and history. Prevent duplicate applications. Never expose raw DB errors.
+
+2. CANDIDATES (SHA256)
+GitHub commit: PENDING_AFTER_PUSH
+Branch: agent3/public-seller-existing-customer-reuse
+
+File: supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.sql
+SHA256: 3632fdbf7d4ac48a26e872472f22205abee1a2192b9b250580ae1f9024a38193
+
+Recovery: supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.recovery.sql
+SHA256: 7134106ed849fe2287c5c274a77e5fa186ea1700eb01347d1246c4b911564ded
+
+Verify: supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.verify.sql
+SHA256: d4fac188edeb702148af57194c5eae3f00c6a22cc14bee4125128eb261d29f6a
+
+RESULT: docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1_RESULT.text
+YES PACK: docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1_YES_PACK.text
+
+3. ENVIRONMENT
+Staging first: auedugihkduoaikfusqe
+Production: qbcqoixhrvhnuwphefvw — only after Staging verify
+
+4. IMPACT
+- REPLACE public.complete_growth_partner_public_signup(jsonb) only
+- Reuses customers by lower(email) matching auth email
+- Does NOT drop customers_email_lower_uidx
+- Does NOT delete customer data
+- Does NOT send email, mutate Stripe, or change auth passwords
+- App sanitize already prepared in the same PR (safe without SQL)
+
+5. POSTCHECKS
+- verify.sql → reuse_lookup_present / function_present / unique_index_preserved
+- Existing authenticated account apply → ok=true, existing_customer_identity=true,
+  no new customers row for that email
+- New account apply → still creates customer + GP profile
+- Duplicate submit → idempotent or seller_application_already_exists
+- API never returns customers_email_lower_uidx / duplicate key text
+
+6. ASK — reply exactly one of:
+YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_STAGING
+YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION
+(After Staging proof, use Production token separately.)
+
+7. DIRECT LINKS (filled after push)
+PENDING

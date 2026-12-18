@@ -1,0 +1,81 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_V1 — RESULT
+Date: 2026-12-18
+Priority: P0 — public seller registration failure on existing accounts
+Owner surface: https://aipify.ai/growth-partners#apply
+
+======================================================================
+ROOT_CAUSE_IDENTIFIED = true
+======================================================================
+Flow:
+  GrowthPartnerApplicationForm (signed-in existing account)
+  → POST /api/marketing/growth-partner-signup
+  → RPC public.complete_growth_partner_public_signup(jsonb)
+
+Failure:
+  duplicate key value violates unique constraint "customers_email_lower_uidx"
+
+Cause:
+  Live RPC created a new customers row for authenticated applicants even when a
+  verified customers.email identity already existed for the same auth email.
+  The unique index correctly blocked the duplicate insert. The UI recognized the
+  existing account, but Core did not reuse it.
+
+Constraints honored:
+  - customers_email_lower_uidx is NOT dropped
+  - existing customer rows are NOT deleted
+  - no hardcoded names, emails, or customer IDs
+
+======================================================================
+CORE + APP REPAIR (prepared)
+======================================================================
+Core candidate (REPLACE function only):
+  supabase/migrations/candidates/20261218150000_public_seller_registration_existing_customer_reuse_v1.sql
+  - Resolve customers by lower(email) = auth email first
+  - Reuse that customer / organization identity
+  - Attach growth_partner_app_profiles without inventing a second customer
+  - Preserve existing users.company_id, roles, subscriptions, and history
+  - Idempotent when growth_partner_app_profiles already exists for auth_user_id
+  - Raise seller_application_already_exists for duplicate email applications
+  - Catch unique_violation → existing_account_application_conflict (safe code)
+  - Keep parenthesized phone extract from prior P0 hotfix
+
+Recovery:
+  …v1.recovery.sql — restores prior phone-json-op hotfix function body
+
+Verify:
+  …v1.verify.sql — reuse lookup, duplicate guard, phone fix, unique index present
+
+App layer (ships without SQL YES):
+  - sanitizePublicSellerSignupError blocks duplicate key / unique constraint text
+  - Maps seller_application_already_exists + existing_account_application_conflict
+  - GrowthPartnerApplicationForm technical error filter expanded
+
+Unit / contract:
+  public-signup-errors.test.ts — PASS (includes customers_email_lower_uidx case)
+  public-seller-existing-customer-reuse.contract.test.ts — PASS
+
+======================================================================
+SQL APPLY STATUS
+======================================================================
+NOT APPLIED — awaiting exact owner YES (Staging first, then Production).
+
+Tokens:
+  YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_STAGING
+  YES_PUBLIC_SELLER_EXISTING_CUSTOMER_REUSE_PRODUCTION
+
+======================================================================
+EVIDENCE FLAGS (current)
+======================================================================
+ROOT_CAUSE_IDENTIFIED = true
+CORE_REGISTRATION_REPAIRED = false   (SQL not yet applied)
+APP_ERROR_SANITIZE_REPAIRED = true   (code prepared; LIVE after merge)
+NEW_SELLER_REGISTRATION_VERIFIED = false
+EXISTING_ACCOUNT_REGISTRATION_VERIFIED = false
+DUPLICATE_APPLICATION_PREVENTED = prepared
+NO_RAW_DB_ERRORS_TO_USERS = prepared (unit covered)
+CUSTOMER_DATA_PRESERVED = true (by design; no deletes)
+UNIQUE_INDEX_PRESERVED = true (by design; verify asserts index)
+PRODUCTION_E2E_VERIFIED = false
+OVERALL_COMPLETE = false
+
+END OF RESULT (interim — continue after Staging YES + functional proofs).
