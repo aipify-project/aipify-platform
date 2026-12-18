@@ -163,9 +163,16 @@ test("document translation prepare stays gated; financial tokens must survive tr
   });
   assert.equal(prepared.ok, true);
   if (!prepared.ok) return;
-  assert.equal(prepared.paidStartAllowed, false);
+  assert.equal(prepared.yesToken, "YES_KC_DOC_PAID_TRANSLATION_PROOF_V1");
   assert.equal(prepared.mockNotAcceptedAsProof, true);
-  assert.ok(["policy_gated", "pricing_unavailable"].includes(prepared.paidStartBlockCode ?? ""));
+  assert.equal(prepared.neverAutoPublish, true);
+  // Without server env arm, paid start stays blocked (honest).
+  if (!process.env.AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1) {
+    assert.equal(prepared.paidStartAllowed, false);
+    assert.ok(
+      ["policy_gated", "pricing_unavailable"].includes(prepared.paidStartBlockCode ?? ""),
+    );
+  }
   assert.equal(prepared.units.length, 3);
   assert.ok(prepared.units.some((u) => u.targetLocale === "ja"));
   assert.equal(
@@ -173,4 +180,17 @@ test("document translation prepare stays gated; financial tokens must survive tr
     true,
   );
   assert.equal(financialTokensPreserved("250.00 NOK", "資格後に支払います"), false);
+});
+
+test("paid YES hard-cap accounting rejects overspend", async () => {
+  const { assertWithinHardCap, KC_DOC_PAID_TRANSLATION_YES } = await import(
+    "./paid-translation-yes"
+  );
+  assert.equal(KC_DOC_PAID_TRANSLATION_YES.hardCapUsd, 1);
+  assert.equal(KC_DOC_PAID_TRANSLATION_YES.token, "YES_KC_DOC_PAID_TRANSLATION_PROOF_V1");
+  const ok = assertWithinHardCap(0.2);
+  assert.equal(ok.ok, true);
+  const blocked = assertWithinHardCap(2);
+  assert.equal(blocked.ok, false);
+  if (!blocked.ok) assert.equal(blocked.code, "hard_cap_exceeded");
 });

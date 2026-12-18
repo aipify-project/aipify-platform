@@ -1,0 +1,30 @@
+AIPIFY_AGENT_2 — KC V2 authenticated Production browser E2E progress
+Agent 2 | 2026-12-18
+
+Owner signal:
+  KC_BROWSER_SESSION_READY=true
+  EVOLUTION_CENTER_VISIBLE=yes
+
+Agent browser observation (this session):
+  Tab opened to https://app.aipify.ai/platform/knowledge/evolution-center
+  Result: redirected to https://app.aipify.ai/app (Customer APP Workspace Control Center)
+  Authenticated identity observed: Customer APP Owner ("P0 Browser Seller")
+  Platform Admin Evolution Center: NOT reachable in the agent-driven browser
+
+Conclusion:
+  Owner may have Platform Admin visibility in a separate browser/session.
+  Agent-driven Production Platform E2E cannot use a Customer APP session.
+  Pack C MUST NOT be activated from this evidence.
+
+Required handoff correction (no secrets):
+  1. In the SAME Cursor agent browser (or hand the Platform Admin session into it),
+     sign in as Platform Admin (not Customer APP Owner).
+  2. Confirm URL stays on:
+     https://app.aipify.ai/platform/knowledge/evolution-center
+     (must not redirect to /app)
+  3. Reply: KC_PLATFORM_ADMIN_SESSION_READY=true
+
+C status: NOT_ACTIVATED
+OVERALL_COMPLETE(KC)=false
+
+END

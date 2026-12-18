@@ -1,13 +1,18 @@
 /**
  * Document translation plan — reuses KC paid-start gates and tariff honesty.
- * Mock drafts are never accepted as provider proof. Paid starts stay blocked
- * until TRANSLATION_ADAPTER_POLICY + pricingAvailable unlock.
+ * Mock drafts are never accepted as provider proof.
+ * Paid starts unlock only under YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 + env arm.
  */
 
-import { TRANSLATION_ADAPTER_POLICY } from "@/lib/global-language-center/translation-adapter";
-import { assertPaidTranslationStartAllowed } from "@/lib/platform-knowledge-translation/cost";
 import type { KnowledgeTranslationCostEstimate } from "@/lib/platform-knowledge-translation/types";
+import { assertPaidTranslationStartAllowed } from "@/lib/platform-knowledge-translation/cost";
 import { isValidBusinessLanguageTag } from "./business-languages";
+import {
+  estimateTokensFromChars,
+  estimateUsdFromTokens,
+  isKcDocPaidTranslationYesArmed,
+  KC_DOC_PAID_TRANSLATION_YES,
+} from "./paid-translation-yes";
 
 export type DocumentTranslationUnitPlan = {
   unitKey: string;
@@ -29,10 +34,16 @@ export type DocumentTranslationPrepareResult = {
   paidCallsAllowed: boolean;
   requiresOwnerYes: boolean;
   neverAutoPublish: true;
+  yesToken: typeof KC_DOC_PAID_TRANSLATION_YES.token;
   units: DocumentTranslationUnitPlan[];
   cost: KnowledgeTranslationCostEstimate;
   paidStartAllowed: boolean;
-  paidStartBlockCode: "pricing_unavailable" | "empty_plan" | "policy_gated" | null;
+  paidStartBlockCode:
+    | "pricing_unavailable"
+    | "empty_plan"
+    | "policy_gated"
+    | "too_many_targets"
+    | null;
   mockNotAcceptedAsProof: true;
 };
 
@@ -47,16 +58,37 @@ function estimateDocumentTranslationCost(
     (sum, unit) => sum + Math.max(0, unit.estimatedInputChars),
     0,
   );
+  const armed = isKcDocPaidTranslationYesArmed();
+  if (!armed) {
+    return {
+      currency: "USD",
+      estimatedTotal: null,
+      estimatedUnits: units.length,
+      estimatedInputChars,
+      basis:
+        "Character count of document title+body text only. Paid tariff unlocks only under YES_KC_DOC_PAID_TRANSLATION_PROOF_V1.",
+      uncertaintyNote:
+        "Estimated total unavailable until AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1=true is armed on the server.",
+      pricingAvailable: false,
+    };
+  }
+
+  let estimatedTotal = 0;
+  for (const unit of units) {
+    const tokens = estimateTokensFromChars(unit.estimatedInputChars);
+    estimatedTotal += estimateUsdFromTokens(tokens.input, tokens.output);
+  }
+  estimatedTotal = Math.round(estimatedTotal * 1_000_000) / 1_000_000;
+
   return {
     currency: "USD",
-    estimatedTotal: null,
+    estimatedTotal,
     estimatedUnits: units.length,
     estimatedInputChars,
-    basis:
-      "Character count of document title+body text only. No authoritative document_translation tariff is registered yet.",
+    basis: `gpt-4o-mini list price under ${KC_DOC_PAID_TRANSLATION_YES.token}; hard cap $${KC_DOC_PAID_TRANSLATION_YES.hardCapUsd}.`,
     uncertaintyNote:
-      "Estimated total is unavailable until Platform registers a document_translation usage tariff. Paid mass runs stay blocked. See AIPIFY_AGENT_2_KC_V2_PAID_TRANSLATION_USAGE_APPROVAL_SCOPE.text.",
-    pricingAvailable: false,
+      "Actual billed tokens may differ slightly; hard cap stops further paid calls.",
+    pricingAvailable: true,
   };
 }
 
@@ -94,11 +126,12 @@ export function prepareDocumentTranslationPlan(
 
   const cost = estimateDocumentTranslationCost(units);
   const paidAssert = assertPaidTranslationStartAllowed(cost);
-  // Policy is currently compile-time false; keep boolean so YES unlocks without type fight.
-  const policyAllows = Boolean(TRANSLATION_ADAPTER_POLICY.paidCallsAllowed);
+  const policyAllows = isKcDocPaidTranslationYesArmed();
   let paidStartBlockCode: DocumentTranslationPrepareResult["paidStartBlockCode"] = null;
   let paidStartAllowed = false;
-  if (!policyAllows) {
+  if (targets.length > KC_DOC_PAID_TRANSLATION_YES.maxDocumentTargetLocales) {
+    paidStartBlockCode = "too_many_targets";
+  } else if (!policyAllows) {
     paidStartBlockCode = "policy_gated";
   } else if (!paidAssert.ok) {
     paidStartBlockCode = paidAssert.code;
@@ -109,8 +142,9 @@ export function prepareDocumentTranslationPlan(
   return {
     ok: true,
     paidCallsAllowed: policyAllows,
-    requiresOwnerYes: TRANSLATION_ADAPTER_POLICY.requiresOwnerYesForProvider,
+    requiresOwnerYes: true,
     neverAutoPublish: true,
+    yesToken: KC_DOC_PAID_TRANSLATION_YES.token,
     units,
     cost,
     paidStartAllowed,

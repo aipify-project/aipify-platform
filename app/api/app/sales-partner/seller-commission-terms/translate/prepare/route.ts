@@ -69,6 +69,7 @@ export async function POST(request: Request) {
         paidCallsAllowed: prepared.paidCallsAllowed,
         requiresOwnerYes: prepared.requiresOwnerYes,
         neverAutoPublish: prepared.neverAutoPublish,
+        yesToken: prepared.yesToken,
         units: prepared.units,
         cost: prepared.cost,
         paidStartAllowed: prepared.paidStartAllowed,
@@ -77,7 +78,7 @@ export async function POST(request: Request) {
         started: false,
         notice: prepared.paidStartAllowed
           ? "paid_start_allowed"
-          : "paid_translation_blocked_awaiting_owner_yes",
+          : "paid_translation_blocked_awaiting_owner_yes_or_env_arm",
       },
       { headers: NO_STORE },
     );
