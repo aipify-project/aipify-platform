@@ -5,7 +5,7 @@ OVERALL_COMPLETE=false
 0. REPO / MERGE / DEPLOY
 - Repo: aipify-project/aipify-platform
 - Worktree branch: agent1/sales-partner-merchant-complete-v1-20261218
-- Tip: (see HEAD after this RESULT push)
+- Tip: 348b4c95a46e20f39ee1b215e6ca2f431077d603
 - Prior PRs: #1110 · #1118 · #1123 · #1125 · #1127 merged earlier
 - Staging Preview (transport + gates): https://aipify-platform-jwld2xquf-unonight-platform-s-projects.vercel.app
   sha 233f421b4 · Ready
@@ -62,6 +62,9 @@ PASS Multi recruiting companies without duplicate identities
      seller 16649acd-… → membership_count=2 · distinct_companies=2 · distinct_auth_users=1
      list_seller_authorized_companies → 2 companies (063c4962-… + 00000000-…b002)
 PASS Personal sales link on authorized company (referral_token + merchant_referral)
+PASS Product publication + variants on Staging fixture tenant
+     published_count=2 · variants_count=2 · sales_links_active=3
+PASS Seller visibility inputs present (published products + active personal links)
 
 PARTIAL / DEPENDENCY
 - New-user accept (signup path): accept RPC proven; full signup UI session not re-run in this pass.
