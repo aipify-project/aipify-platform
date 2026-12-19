@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sanitizeGrowthDestination, sellerApplyHref } from "./destinations";
-import { parsePublishedGrowthCards } from "./published-content";
+import { parsePublishedGrowthCards, resolvePublishedGrowthAudiences } from "./published-content";
 import { resolveCountryGuidance } from "./country-guidance";
 import { resolveAppGrowthSellerState } from "./seller-state";
 
@@ -27,6 +27,7 @@ const cards = parsePublishedGrowthCards(
       id: "11111111-1111-4111-8111-111111111111",
       title: "Seller program",
       summary: "Learn about selling Aipify products.",
+      audience: "growth_partners",
       audience_filters: {
         placement: "seller_program",
         language: "no",
@@ -45,10 +46,50 @@ const cards = parsePublishedGrowthCards(
       },
     },
   ],
-  { locale: "no", country: "NO" },
+  { locale: "no", country: "NO", audiences: ["growth_partners"] },
 );
 assert.equal(cards.length, 1);
 assert.equal(cards[0]?.href, "https://aipify.ai/growth-partners#apply");
+
+const customerOnly = parsePublishedGrowthCards(
+  [
+    {
+      id: "11111111-1111-4111-8111-111111111111",
+      title: "Seller program",
+      summary: "Learn about selling Aipify products.",
+      audience: "growth_partners",
+      audience_filters: {
+        placement: "seller_program",
+        language: "no",
+        cta_href: "/growth-partners#apply",
+        cta_label: "Les mer",
+      },
+    },
+    {
+      id: "33333333-3333-4333-8333-333333333333",
+      title: "Customer card",
+      summary: "For app customers.",
+      audience: "all_customers",
+      audience_filters: {
+        placement: "general",
+        language: "no",
+        cta_href: "/app/store",
+        cta_label: "Open",
+      },
+    },
+  ],
+  { locale: "no", country: "NO", audiences: ["all_customers", "sellers_and_app_customers"] },
+);
+assert.equal(customerOnly.length, 1);
+assert.equal(customerOnly[0]?.audience, "all_customers");
+assert.deepEqual(
+  resolvePublishedGrowthAudiences({ isCustomer: true, isTrial: false, isSeller: false }),
+  ["all_customers", "sellers_and_app_customers"],
+);
+assert.deepEqual(
+  resolvePublishedGrowthAudiences({ isCustomer: false, isTrial: false, isSeller: true }),
+  ["sellers_and_app_customers", "growth_partners"],
+);
 
 assert.equal(resolveCountryGuidance("no").covered, true);
 assert.equal(resolveCountryGuidance("").covered, false);
@@ -108,6 +149,7 @@ assert.notEqual(
 const api = readFileSync(join(process.cwd(), "app/api/app/growth-recommendations/route.ts"), "utf8");
 assert.match(api, /getAuthenticatedUserFromSession/);
 assert.match(api, /list_published_app_growth_recommendations/);
+assert.match(api, /resolvePublishedGrowthAudiences/);
 const bind = readFileSync(join(process.cwd(), "app/api/app/bind-registration-source/route.ts"), "utf8");
 assert.match(bind, /bindRegistrationAttribution/);
 assert.doesNotMatch(bind, /searchParams|body\.organization/);

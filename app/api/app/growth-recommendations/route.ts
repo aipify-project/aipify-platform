@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
-import { parsePublishedGrowthCards } from "@/lib/app-growth/published-content";
+import {
+  parsePublishedGrowthCards,
+  resolvePublishedGrowthAudiences,
+} from "@/lib/app-growth/published-content";
 import { resolveCountryGuidance } from "@/lib/app-growth/country-guidance";
 import { resolveAppGrowthSellerState } from "@/lib/app-growth/seller-state";
 import { parseEstablishmentCountryMetadata } from "@/lib/app/company-guidance/metadata";
@@ -24,12 +27,13 @@ export async function GET() {
   } = await supabase.auth.getUser();
   const country = parseEstablishmentCountryMetadata(freshUser?.user_metadata ?? user.user_metadata);
 
-  const [{ data, error }, sellerCenter] = await Promise.all([
+  const [{ data, error }, sellerCenter, freeStatus] = await Promise.all([
     supabase.rpc("list_published_app_growth_recommendations", {
       p_locale: locale,
       p_country: country,
     }),
     loadGrowthPartnerOperationsCenter(supabase),
+    supabase.rpc("get_direct_free_kompis_web_status"),
   ]);
 
   const missing =
@@ -38,19 +42,34 @@ export async function GET() {
       error?.message ?? "",
     );
 
-  const published = missing || error ? [] : parsePublishedGrowthCards(data, { locale, country });
   const seller = sellerCenter.ok ? parseGrowthPartnerOperationsCenter(sellerCenter.data) : null;
+  const sellerState = resolveAppGrowthSellerState({
+    found: seller?.found === true,
+    partnerStatus: seller?.partnerStatus,
+    certificationStatus: seller?.certificationStatus,
+  });
+  const freeFound =
+    Boolean(freeStatus.data) &&
+    typeof freeStatus.data === "object" &&
+    (freeStatus.data as { found?: boolean }).found === true;
+  const published = missing || error
+    ? []
+    : parsePublishedGrowthCards(data, {
+        locale,
+        country,
+        audiences: resolvePublishedGrowthAudiences({
+          isCustomer: freeFound || seller?.found !== true,
+          isTrial: false,
+          isSeller: sellerState === "pending" || sellerState === "certified",
+        }),
+      });
 
   return NextResponse.json(
     {
       ok: true,
       source: published.length > 0 ? "platform_published" : "canonical_guidance",
       published,
-      seller_state: resolveAppGrowthSellerState({
-        found: seller?.found === true,
-        partnerStatus: seller?.partnerStatus,
-        certificationStatus: seller?.certificationStatus,
-      }),
+      seller_state: sellerState,
       country: resolveCountryGuidance(country),
       publish_available: !missing,
     },
