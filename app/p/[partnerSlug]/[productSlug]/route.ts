@@ -20,6 +20,7 @@ import {
   resolvePartnerLinkDestination,
   serializeAttributionCookie,
 } from "@/lib/growth-partner-attribution";
+import { growthPartnerProductCertificationAllowsSale } from "@/lib/growth-partner-attribution/product-certification";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 90;
 
@@ -120,6 +121,18 @@ export async function GET(
     }
 
     return response;
+  }
+
+  const destinationWithoutCredit =
+    resolveCspProductDestination(productSlug) ?? resolvePartnerLinkDestination(productSlug, productSlug);
+  const productCertified = await growthPartnerProductCertificationAllowsSale(
+    typeof resolved.profile_id === "string" ? resolved.profile_id : null,
+    productSlug,
+  );
+  if (!productCertified) {
+    const closed = new URL(destinationWithoutCredit, request.url);
+    appendAllowlistedShareLocale(closed, url.searchParams.get("lang"));
+    return NextResponse.redirect(closed);
   }
 
   const existingSession =

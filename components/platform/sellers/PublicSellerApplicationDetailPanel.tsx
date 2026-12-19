@@ -193,11 +193,15 @@ export function PublicSellerApplicationDetailPanel({
   const registryStatusLabel =
     detail.customerStatus === "cancelled"
       ? labels.registryStatusCancelled
-      : detail.customerStatus === "active"
-        ? labels.registryStatusActive
-        : detail.customerStatus
-          ? labels.notReported
-          : missing;
+      : detail.customerStatus === "archived"
+        ? labels.registryStatusArchived
+        : detail.customerStatus === "suspended"
+          ? labels.registryStatusSuspended
+          : detail.customerStatus === "active"
+            ? labels.registryStatusActive
+            : detail.customerStatus
+              ? labels.notReported
+              : missing;
 
   return (
     <div className="space-y-6">
@@ -212,9 +216,13 @@ export function PublicSellerApplicationDetailPanel({
         <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">{labels.detailSubtitle}</p>
       </div>
 
-      {detail.customerStatus === "cancelled" || detail.customerMarkedRemoved ? (
+      {registryBlocksApproval ? (
         <div role="status" className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-4">
-          <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{labels.registryCancelled}</p>
+          <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+            {detail.customerStatus === "cancelled" || detail.customerMarkedRemoved
+              ? labels.registryCancelled
+              : labels.registryUnavailable}
+          </p>
         </div>
       ) : null}
 

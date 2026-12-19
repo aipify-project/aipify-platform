@@ -48,6 +48,7 @@ export type PublicSellerApplicationsLabels = {
   labelRegistryStatus: string;
   applicantProvided: string;
   registryCancelled: string;
+  registryUnavailable: string;
   salesRightsClosed: string;
   salesRightsOpen: string;
   approve: string;
@@ -60,6 +61,8 @@ export type PublicSellerApplicationsLabels = {
   reasonRequired: string;
   approveBlockedRegistry: string;
   registryStatusCancelled: string;
+  registryStatusArchived: string;
+  registryStatusSuspended: string;
   registryStatusActive: string;
   confirmApproveTitle: string;
   confirmApproveBody: string;
@@ -94,7 +97,17 @@ const PARTNER_STATUS_KEYS = [
   "unknown",
 ] as const;
 
-const CERTIFICATION_STATUS_KEYS = ["pending", "in_progress", "certified", "failed", "unknown"] as const;
+const CERTIFICATION_STATUS_KEYS = [
+  "pending",
+  "in_progress",
+  "passed",
+  "certified",
+  "verified",
+  "failed",
+  "expired",
+  "revoked",
+  "unknown",
+] as const;
 
 export function buildPublicSellerApplicationsLabels(t: Translator): PublicSellerApplicationsLabels {
   const k = (key: string) => t(`platform.sellers.publicApplications.${key}`);
@@ -146,6 +159,7 @@ export function buildPublicSellerApplicationsLabels(t: Translator): PublicSeller
     labelRegistryStatus: k("labelRegistryStatus"),
     applicantProvided: k("applicantProvided"),
     registryCancelled: k("registryCancelled"),
+    registryUnavailable: k("registryUnavailable"),
     salesRightsClosed: k("salesRightsClosed"),
     salesRightsOpen: k("salesRightsOpen"),
     approve: k("approve"),
@@ -158,6 +172,8 @@ export function buildPublicSellerApplicationsLabels(t: Translator): PublicSeller
     reasonRequired: k("reasonRequired"),
     approveBlockedRegistry: k("approveBlockedRegistry"),
     registryStatusCancelled: k("registryStatusCancelled"),
+    registryStatusArchived: k("registryStatusArchived"),
+    registryStatusSuspended: k("registryStatusSuspended"),
     registryStatusActive: k("registryStatusActive"),
     confirmApproveTitle: k("confirmApproveTitle"),
     confirmApproveBody: k("confirmApproveBody"),

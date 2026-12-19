@@ -48,6 +48,9 @@ test("public seller application labels exist in every active platform locale", (
       "notProvided",
       "reasonRequired",
       "approveBlockedRegistry",
+      "registryUnavailable",
+      "registryStatusArchived",
+      "registryStatusSuspended",
       "decisionUnavailable",
     ]) {
       assert.equal(typeof block[key], "string", `${locale} missing ${key}`);

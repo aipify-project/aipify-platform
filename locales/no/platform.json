@@ -9560,8 +9560,12 @@
       "certificationStatus": {
         "pending": "Venter",
         "in_progress": "Pågår",
+        "passed": "Bestått",
         "certified": "Sertifisert",
+        "verified": "Verifisert",
         "failed": "Ikke sertifisert",
+        "expired": "Utløpt",
+        "revoked": "Tilbakekalt",
         "unknown": "Status utilgjengelig"
       },
       "openApplication": "Åpne søknad",
@@ -9585,6 +9589,7 @@
       "labelRegistryStatus": "Registerstatus",
       "applicantProvided": "Oppgitt av søker",
       "registryCancelled": "Søknaden er knyttet til en kansellert registerpost. Kontroller innsendte opplysninger før beslutning. Ikke gjenopprett gammel testhistorikk.",
+      "registryUnavailable": "Søknaden er knyttet til en arkivert, suspendert, slettet eller på annen måte utilgjengelig registerpost. Godkjenning forblir stengt.",
       "salesRightsClosed": "Salgsrettigheter forblir stengt til søknaden er godkjent og nødvendig sertifisering er gyldig.",
       "salesRightsOpen": "Både programgodkjenning og sertifisering er på plass. Øvrige produkt- og vilkårsporter gjelder fortsatt.",
       "approve": "Godkjenn søknad",
@@ -9611,8 +9616,10 @@
       "decisionFailed": "Beslutningen kunne ikke lagres. Prøv igjen.",
       "notProvided": "Ikke oppgitt",
       "reasonRequired": "Skriv en kort begrunnelse før du ber om informasjon, avslår eller suspenderer.",
-      "approveBlockedRegistry": "Godkjenning forblir stengt mens søknaden er knyttet til en kansellert registerpost. Du kan fortsatt kontrollere innsendte opplysninger, be om mer informasjon eller avslå.",
+      "approveBlockedRegistry": "Godkjenning forblir stengt mens søknaden er knyttet til en kansellert, arkivert, suspendert, slettet eller fjernet registerpost. Du kan fortsatt kontrollere innsendte opplysninger, be om mer informasjon eller avslå.",
       "registryStatusCancelled": "Kansellert",
+      "registryStatusArchived": "Arkivert",
+      "registryStatusSuspended": "Suspendert",
       "registryStatusActive": "Aktiv"
     }
   },
