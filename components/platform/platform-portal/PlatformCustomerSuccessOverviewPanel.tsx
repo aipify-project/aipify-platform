@@ -150,8 +150,8 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
     "all" | "customer_suspended" | "not_suspended" | "unknown"
   >("all");
   const [recordClassFilter, setRecordClassFilter] = useState<
-    "all" | "real" | "test" | "internal" | "unclassified"
-  >("all");
+    "all" | "operating" | "real" | "test" | "internal" | "unclassified"
+  >("operating");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -209,6 +209,16 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
     recordClassFilter,
   ]);
 
+  const visibleMetrics = useMemo(() => {
+    return {
+      totalCustomers: filtered.length,
+      healthyCustomers: filtered.filter((c) => c.successStatus === "healthy").length,
+      attentionCustomers: filtered.filter((c) => c.successStatus === "attention").length,
+      criticalCustomers: filtered.filter((c) => c.successStatus === "critical").length,
+      incompleteCustomers: filtered.filter((c) => c.successStatus === "incomplete").length,
+    };
+  }, [filtered]);
+
   const agreementOptions = useMemo(() => {
     const values = new Set<string>();
     for (const customer of overview?.customers ?? []) {
@@ -253,7 +263,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
     serviceFilter !== "all" ||
     countryFilter !== "all" ||
     suspensionFilter !== "all" ||
-    recordClassFilter !== "all";
+    recordClassFilter !== "operating";
 
   function resetFilters() {
     setQuery("");
@@ -263,7 +273,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
     setServiceFilter("all");
     setCountryFilter("all");
     setSuspensionFilter("all");
-    setRecordClassFilter("all");
+    setRecordClassFilter("operating");
   }
 
   function renderCustomerRow(customer: PlatformCustomerSuccessCustomer) {
@@ -300,6 +310,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
       companyName: customer.companyName,
       organizationNumber: customer.organizationNumber,
       primaryDomain: customer.domains.primaryDomain,
+      lifecycleStatus: customer.lifecycleStatus,
     });
     const suspension = classifyCustomerSuspension({
       lifecycleStatus: customer.lifecycleStatus,
@@ -431,7 +442,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
           label={labels.kpiTotal}
           value={
             overview
-              ? overview.metrics.totalCustomers
+              ? visibleMetrics.totalCustomers
               : loading
                 ? "—"
                 : labels.notAvailable
@@ -443,7 +454,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
           label={labels.kpiHealthy}
           value={
             overview
-              ? overview.metrics.healthyCustomers
+              ? visibleMetrics.healthyCustomers
               : loading
                 ? "—"
                 : labels.notAvailable
@@ -455,7 +466,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
           label={labels.kpiAttention}
           value={
             overview
-              ? overview.metrics.attentionCustomers
+              ? visibleMetrics.attentionCustomers
               : loading
                 ? "—"
                 : labels.notAvailable
@@ -467,7 +478,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
           label={labels.kpiCritical}
           value={
             overview
-              ? overview.metrics.criticalCustomers
+              ? visibleMetrics.criticalCustomers
               : loading
                 ? "—"
                 : labels.notAvailable
@@ -479,7 +490,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
           label={labels.kpiIncomplete}
           value={
             overview
-              ? overview.metrics.incompleteCustomers
+              ? visibleMetrics.incompleteCustomers
               : loading
                 ? "—"
                 : labels.notAvailable
@@ -616,6 +627,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
                   setRecordClassFilter(
                     event.target.value as
                       | "all"
+                      | "operating"
                       | "real"
                       | "test"
                       | "internal"
@@ -624,6 +636,7 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
                 }
                 className="mt-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
               >
+                <option value="operating">{labels.filterRecordClassOperating}</option>
                 <option value="all">{labels.filterRecordClassAll}</option>
                 <option value="real">{labels.filterRecordClassReal}</option>
                 <option value="test">{labels.filterRecordClassTest}</option>

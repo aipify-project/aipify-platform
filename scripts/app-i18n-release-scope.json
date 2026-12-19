@@ -44,6 +44,14 @@
       "salesPartnerCommercial.recruitment.publishBlocked",
       "salesPartnerCommercial.sellerCommissionTerms.saveBlocked",
       "salesPartnerCommercial.sellerCommissionTerms.publishBlocked"
+    ],
+    "shell.json": [
+      "personalWorkspace.title",
+      "personalWorkspace.body",
+      "personalWorkspace.connectWebsiteLater",
+      "personalWorkspace.openStore",
+      "personalWorkspace.becomeSeller",
+      "personalWorkspace.askKompis"
     ]
   },
   "brandKeys": {
@@ -85,6 +93,8 @@
     "customer-app/growthPartners.json:salesPartnerCommercial.settings.trackingWooTitle": "WooCommerce",
     "customer-app/growthPartners.json:salesPartnerCommercial.settings.trackingWordPressTitle": "WordPress",
     "shell.json:licenseSidebar.sellerProgram": "Sales Partner",
-    "shell.json:licenseSidebar.sellerRoleGrowthPartner": "Growth Partner"
+    "shell.json:licenseSidebar.sellerRoleGrowthPartner": "Growth Partner",
+    "shell.json:licenseSidebar.copyright": "© Aipify Group AS",
+    "shell.json:multiTenantArchitecture.aipifyCore": "Aipify Core"
   }
 }

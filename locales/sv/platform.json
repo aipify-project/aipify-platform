@@ -1139,7 +1139,28 @@
       },
       "activatedServicesVerified": "Verifierade aktiveringar",
       "activatedServicesUnavailable": "Aktiveringsantal otillgängligt",
-      "useGrantWorkflow": "Använd Tilldela produktlicens för att ge åtkomst före aktivering."
+      "useGrantWorkflow": "Använd Tilldela produktlicens för att ge åtkomst före aktivering.",
+      "lifecycle": {
+        "title": "Kundens livscykel",
+        "reasonLabel": "Motivering",
+        "reasonPlaceholder": "Beskriv varför ändringen behövs",
+        "confirm": "Bekräfta",
+        "cancel": "Avbryt",
+        "suspend": "Suspendera",
+        "reactivate": "Återaktivera",
+        "close": "Avsluta kundrelation",
+        "archive": "Arkivera",
+        "restore": "Återställ",
+        "suspendConsequence": "Kundrelationen pausas. Andra företag och personens eget konto förblir tillgängliga.",
+        "reactivateConsequence": "Den godkända suspensionen tas bort. Befintlig uppsättning behålls. Fakturering startas inte automatiskt.",
+        "closeConsequence": "Kundrelationen avslutas. Historik behålls. Personens konto raderas inte.",
+        "archiveConsequence": "Kunden flyttas till Arkiv. Historik förblir tillgänglig.",
+        "restoreConsequence": "Kunden återställs från Arkiv. Andra spärrar tas inte bort automatiskt.",
+        "success": "Kundens livscykel uppdaterades.",
+        "errorGeneric": "Kundens livscykel kunde inte uppdateras.",
+        "errorPending": "Den här åtgärden väntar på godkänd Core-livscykeltjänst.",
+        "errorProtected": "Den här kunden är skyddad och kan inte ändras här."
+      }
     },
     "createCustomer": "Skapa kund",
     "creation": {
@@ -1811,7 +1832,8 @@
         "test": "Test",
         "internal": "Intern",
         "unclassified": "Oklassificerad"
-      }
+      },
+      "filterRecordClassOperating": "Kunder i drift"
     },
     "agreementsOverview": {
       "title": "Kundavtal",

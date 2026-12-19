@@ -19,16 +19,19 @@ export type CustomerSuccessSuspensionCategory =
   | "unknown";
 
 const TEST_KEY_PATTERN =
-  /\b(test|synthetic|demo|fixture|smoke|probe|layout.?test|qa)\b/i;
+  /\b(test|synthetic|demo|fixture|smoke|probe|layout.?test|qa|e2e|academy)\b/i;
 const INTERNAL_KEY_PATTERN =
-  /\b(internal|aipify.?group|platform.?admin|staff.?only)\b/i;
+  /\b(internal|aipify.?group|platform.?admin|staff.?only|staging)\b/i;
 const EXAMPLE_DOMAIN_PATTERN = /\b(example\.com|example\.org|\.invalid)\b/i;
+const REMOVED_PREFIX_PATTERN = /^\s*\[removed\]/i;
+const CLOSED_LIFECYCLE = new Set(["cancelled", "canceled", "purged", "deleted", "removed", "archived"]);
 
 export function classifyCustomerSuccessRecord(input: {
   customerKey?: string | null;
   companyName?: string | null;
   organizationNumber?: string | null;
   primaryDomain?: string | null;
+  lifecycleStatus?: string | null;
 }): CustomerSuccessRecordClass {
   const blob = [
     input.customerKey,
@@ -38,6 +41,10 @@ export function classifyCustomerSuccessRecord(input: {
   ]
     .filter(Boolean)
     .join(" ");
+
+  if (REMOVED_PREFIX_PATTERN.test(input.companyName ?? "") || REMOVED_PREFIX_PATTERN.test(input.customerKey ?? "")) {
+    return "test";
+  }
 
   if (!blob.trim()) return "unclassified";
 
@@ -52,6 +59,20 @@ export function classifyCustomerSuccessRecord(input: {
     return "real";
   }
   return "unclassified";
+}
+
+export function isOperatingCustomerSuccessRecord(input: {
+  customerKey?: string | null;
+  companyName?: string | null;
+  organizationNumber?: string | null;
+  primaryDomain?: string | null;
+  lifecycleStatus?: string | null;
+}): boolean {
+  if (CLOSED_LIFECYCLE.has((input.lifecycleStatus ?? "").trim().toLowerCase())) {
+    return false;
+  }
+  const classified = classifyCustomerSuccessRecord(input);
+  return classified === "real" || classified === "unclassified";
 }
 
 /**

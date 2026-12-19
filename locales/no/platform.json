@@ -988,7 +988,28 @@
       },
       "activatedServicesVerified": "Verifiserte aktiveringer",
       "activatedServicesUnavailable": "Aktiveringsantall utilgjengelig",
-      "useGrantWorkflow": "Bruk Tildel produktlisens for å gi tilgang før aktivering."
+      "useGrantWorkflow": "Bruk Tildel produktlisens for å gi tilgang før aktivering.",
+      "lifecycle": {
+        "title": "Kundens livssyklus",
+        "reasonLabel": "Begrunnelse",
+        "reasonPlaceholder": "Beskriv hvorfor endringen er nødvendig",
+        "confirm": "Bekreft",
+        "cancel": "Avbryt",
+        "suspend": "Suspender",
+        "reactivate": "Reaktiver",
+        "close": "Avslutt kundeforhold",
+        "archive": "Arkiver",
+        "restore": "Gjenopprett",
+        "suspendConsequence": "Kundeforholdet pauses. Andre virksomheter og personens egen konto forblir tilgjengelige.",
+        "reactivateConsequence": "Den godkjente suspensjonen fjernes. Eksisterende oppsett beholdes. Fakturering startes ikke automatisk.",
+        "closeConsequence": "Kundeforholdet avsluttes. Historikk beholdes. Personens konto slettes ikke.",
+        "archiveConsequence": "Kunden flyttes til Arkiv. Historikk forblir tilgjengelig.",
+        "restoreConsequence": "Kunden hentes tilbake fra Arkiv. Andre sperrer fjernes ikke automatisk.",
+        "success": "Kundens livssyklus ble oppdatert.",
+        "errorGeneric": "Kundens livssyklus kunne ikke oppdateres.",
+        "errorPending": "Denne handlingen venter på godkjent Core-livssyklustjeneste.",
+        "errorProtected": "Denne kunden er beskyttet og kan ikke endres her."
+      }
     },
     "createCustomer": "Opprett kunde",
     "creation": {
@@ -1660,7 +1681,8 @@
         "test": "Test",
         "internal": "Intern",
         "unclassified": "Ukategorisert"
-      }
+      },
+      "filterRecordClassOperating": "Kunder i drift"
     },
     "agreementsOverview": {
       "title": "Kundeavtaler",

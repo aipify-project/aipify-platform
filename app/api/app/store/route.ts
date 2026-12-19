@@ -22,7 +22,40 @@ export async function GET(request: Request) {
     }
 
     const access = await requireReadyAppPortalContext(supabase);
-    if (!access.ok) return access.response;
+    if (!access.ok) {
+      const { data: contextRaw } = await supabase.rpc("get_app_organization_context");
+      const state =
+        contextRaw && typeof contextRaw === "object" && "state" in contextRaw
+          ? String((contextRaw as { state?: unknown }).state ?? "")
+          : "";
+      if (
+        state === "membership_missing" ||
+        state === "user_not_provisioned" ||
+        state === "organization_missing"
+      ) {
+        const locale = new URL(request.url).searchParams.get("locale") ?? "en";
+        return NextResponse.json(
+          parseAppStoreHome({
+            found: true,
+            catalog_pending: true,
+            locale,
+            categories: [],
+            seat_tiers: [],
+            installation_flow: [],
+            sections: {
+              installed: [],
+              marketplace: [],
+              recommended: [],
+              popular: [],
+              recently_added: [],
+              my_licenses: [],
+            },
+          }),
+          { headers: NO_STORE },
+        );
+      }
+      return access.response;
+    }
 
     const locale = new URL(request.url).searchParams.get("locale") ?? "en";
     const { data, error } = await supabase.rpc("get_app_store_home", { p_locale: locale });

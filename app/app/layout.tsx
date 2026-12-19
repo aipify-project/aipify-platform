@@ -1,11 +1,14 @@
 import CustomerPortalGuard from "@/components/app/CustomerPortalGuard";
 import { AppTenantBootstrapSurface } from "@/components/app/bootstrap/AppTenantBootstrapSurface";
+import { AppPersonalWorkspaceSurface } from "@/components/app/bootstrap/AppPersonalWorkspaceSurface";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import TwoFactorSessionGate from "@/components/auth/TwoFactorSessionGate";
 import { DynamicNavigationSuspendedBanner, BusinessPackActivationInProgressBanner, NavigationUseTracker } from "@/components/app/dynamic-navigation";
 import { buildBusinessPackActivationGateLabels } from "@/lib/business-pack-activation-gate";
 import { getRequestOrganizationBusinessPackActivationGates } from "@/lib/business-pack-activation-gate/request-gates";
 import { parseAppPortalFeatureAccess } from "@/lib/app-portal/parse";
 import { presentAppNavFromCapabilities } from "@/lib/app-portal/canonical-nav";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import type { AppNavGroupConfig } from "@/lib/app/build-nav";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import { DashboardProfileProvider } from "@/components/dashboard/DashboardProfileProvider";
@@ -32,8 +35,8 @@ import { getPlatformAccessProfile } from "@/lib/portals/separation";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 import { createClient } from "@/lib/supabase/server";
 import {
-  isGrowthPartnerAppSurface,
-  isSalesPartnerAppSurface,
+  isPersonalWorkspaceSurface,
+  isSellerAppSurface,
   resolveAppLayoutBranch,
 } from "@/lib/tenant/resolve-app-layout-branch";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
@@ -142,9 +145,29 @@ export default async function AppLayout({
     redirect("/platform");
   }
 
+  if (layoutBranch === "personal" && !isSellerAppSurface(requestPathname)) {
+    const sellerAccess = await resolveCommercialPanelAccess({
+      prefer: "auto",
+      includeMembershipSummary: false,
+    });
+    if (sellerAccess.kind === "allowed") {
+      redirect("/app/sales-partner");
+    }
+  }
+
   const salesPartnerGuestSurface =
-    (isSalesPartnerAppSurface(requestPathname) || isGrowthPartnerAppSurface(requestPathname)) &&
-    layoutBranch !== "shell";
+    isSellerAppSurface(requestPathname) && layoutBranch !== "shell";
+  const personalGuestSurface =
+    layoutBranch === "personal" && isPersonalWorkspaceSurface(requestPathname);
+  const personalWorkspaceLabels = {
+    title: t("shell.personalWorkspace.title"),
+    body: t("shell.personalWorkspace.body"),
+    connectWebsiteLater: t("shell.personalWorkspace.connectWebsiteLater"),
+    openStore: t("shell.personalWorkspace.openStore"),
+    becomeSeller: t("shell.personalWorkspace.becomeSeller"),
+    completeWorkspace: t("shell.licenseSidebar.completeWorkspace"),
+    askKompis: t("shell.personalWorkspace.askKompis"),
+  };
   const bootstrapState =
     orgContext.state === "selection_required" ? "selection_required" : "membership_missing";
   const bootstrapLabels = {
@@ -294,6 +317,21 @@ export default async function AppLayout({
       <TwoFactorSessionGate loadingLabel={t("common.loadingState.preparingContent")}>
       {salesPartnerGuestSurface ? (
         <div className="min-h-screen bg-[#F7F6F3]">{children}</div>
+      ) : layoutBranch === "personal" ? (
+        <div className="min-h-screen bg-[#F7F6F3]">
+          {personalGuestSurface && requestPathname.startsWith("/app/store") ? (
+            <div className={AppLayoutClasses.page}>
+              {children}
+            </div>
+          ) : (
+            <AppPersonalWorkspaceSurface labels={personalWorkspaceLabels} />
+          )}
+          <PlatformKompisAssistantMount
+            labels={appKompisLabels}
+            workspace="app"
+            locale={locale}
+          />
+        </div>
       ) : layoutBranch === "bootstrap" ? (
         <AppTenantBootstrapSurface state={bootstrapState} labels={bootstrapLabels} />
       ) : (

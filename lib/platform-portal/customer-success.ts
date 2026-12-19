@@ -135,6 +135,7 @@ export type PlatformCustomerSuccessLabels = {
   filterSuspensionUnknown: string;
   filterRecordClass: string;
   filterRecordClassAll: string;
+  filterRecordClassOperating: string;
   filterRecordClassReal: string;
   filterRecordClassTest: string;
   filterRecordClassInternal: string;
@@ -491,7 +492,7 @@ export function filterCustomerSuccessCustomers(
     /** Customer suspension only — never seller suspension. */
     suspensionCategory?: "all" | "customer_suspended" | "not_suspended" | "unknown";
     /** Display filter — never silently drops unclassified rows from the dataset. */
-    recordClass?: "all" | "real" | "test" | "internal" | "unclassified";
+    recordClass?: "all" | "operating" | "real" | "test" | "internal" | "unclassified";
   },
 ): PlatformCustomerSuccessCustomer[] {
   const query = (input.query ?? "").trim().toLowerCase();
@@ -541,8 +542,17 @@ export function filterCustomerSuccessCustomers(
         companyName: customer.companyName,
         organizationNumber: customer.organizationNumber,
         primaryDomain: customer.domains.primaryDomain,
+        lifecycleStatus: customer.lifecycleStatus,
       });
-      if (classified !== recordClass) return false;
+      if (recordClass === "operating") {
+        if (classified === "test" || classified === "internal") return false;
+        const lifecycle = (customer.lifecycleStatus ?? "").trim().toLowerCase();
+        if (["cancelled", "canceled", "purged", "deleted", "removed", "archived"].includes(lifecycle)) {
+          return false;
+        }
+      } else if (classified !== recordClass) {
+        return false;
+      }
     }
 
     if (!query) return true;

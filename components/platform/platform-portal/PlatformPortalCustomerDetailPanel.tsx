@@ -53,6 +53,8 @@ import {
   type CommercialEntitlementProvisionLabels,
 } from "@/components/platform/platform-portal/PlatformCommercialEntitlementProvisionPanel";
 import { PlatformPortalCustomerIdentityPanel } from "@/components/platform/platform-portal/PlatformPortalCustomerIdentityPanel";
+import { PlatformCustomerLifecycleActions } from "@/components/platform/platform-portal/PlatformCustomerLifecycleActions";
+import type { PlatformCustomerLifecycleLabels } from "@/lib/platform-portal/customer-lifecycle-labels";
 import { PrimaryContactEditCard } from "@/components/platform/platform-portal/PrimaryContactEditCard";
 import { CompanyAddressEditCard } from "@/components/platform/platform-portal/CompanyAddressEditCard";
 import { buildCompanyAddressEditInitialFromProfile } from "@/lib/platform-portal/company-address-edit-form";
@@ -83,6 +85,8 @@ type Props = {
   appKompisDeliveryLabels: PlatformPortalAppKompisDeliveryLabels;
   websiteRuntimeLabels: CustomerWebsiteRuntimeLabels;
   customerIdentityLabels: PlatformCustomerIdentityLabels;
+  lifecycleLabels: PlatformCustomerLifecycleLabels;
+  canManageLifecycle?: boolean;
   locale: string;
   initialTab?: Customer360Tab;
 };
@@ -1179,6 +1183,8 @@ export function PlatformPortalCustomerDetailPanel({
   appKompisDeliveryLabels,
   websiteRuntimeLabels,
   customerIdentityLabels,
+  lifecycleLabels,
+  canManageLifecycle = false,
   locale,
   initialTab = "contact",
 }: Props) {
@@ -1558,6 +1564,16 @@ export function PlatformPortalCustomerDetailPanel({
           />
         </div>
       </header>
+
+      {canManageLifecycle ? (
+        <PlatformCustomerLifecycleActions
+          customerId={customer.id}
+          customerName={customer.name}
+          status={customer.status}
+          labels={lifecycleLabels}
+          onUpdated={() => void load({ soft: true })}
+        />
+      ) : null}
 
       <ControlPlaneOverviewCard labels={labels} data={data} />
 

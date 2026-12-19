@@ -140,8 +140,8 @@
     "aipifyCore": "Aipify Core",
     "knowledgeCenter": "Knowledge Center",
     "team": "Team",
-    "unonightPilot": "Unonight Pilot Tenant",
-    "unonightNote": "Unonight is the first connected pilot customer. Aipify remains an independent SaaS platform.",
+    "unonightPilot": "Pilot tenant",
+    "unonightNote": "The first connected pilot customer remains isolated. Aipify remains an independent SaaS platform.",
     "selectedOrganization": "Selected Organization",
     "role": "Role",
     "modulesEnabled": "Modules Enabled",
@@ -282,5 +282,13 @@
       "approvalAwaitingAction": "Approval",
       "default": "Alert"
     }
+  },
+  "personalWorkspace": {
+    "title": "Your Aipify account is ready",
+    "body": "You can browse products, connect a website later, or apply to become a seller. A company is not required to use this account.",
+    "connectWebsiteLater": "Connecting a website can wait until you are ready.",
+    "openStore": "Browse products",
+    "becomeSeller": "Become a seller",
+    "askKompis": "Get help from Buddy"
   }
 }

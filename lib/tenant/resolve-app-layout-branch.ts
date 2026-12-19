@@ -1,6 +1,12 @@
 import type { AppOrganizationContextState } from "@/lib/tenant/resolve-app-organization-context";
 
-export type AppLayoutBranch = "shell" | "bootstrap" | "platform";
+export type AppLayoutBranch = "shell" | "bootstrap" | "platform" | "personal";
+
+const PERSONAL_WORKSPACE_STATES = new Set<AppOrganizationContextState>([
+  "membership_missing",
+  "organization_missing",
+  "user_not_provisioned",
+]);
 
 /**
  * Sales Partner is an APP surface. Platform dual-role users completing Shopify
@@ -26,12 +32,32 @@ export function isGrowthPartnerAppSurface(pathname: string | null | undefined): 
   return pathname === "/app/growth-partner" || pathname.startsWith("/app/growth-partner/");
 }
 
+export function isSellerAppSurface(pathname: string | null | undefined): boolean {
+  return isSalesPartnerAppSurface(pathname) || isGrowthPartnerAppSurface(pathname);
+}
+
+/** Personal/base APP surfaces that do not require a paid company workspace. */
+export function isPersonalWorkspaceSurface(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return (
+    pathname === "/app" ||
+    pathname === "/app/" ||
+    pathname === "/app/store" ||
+    pathname.startsWith("/app/store/")
+  );
+}
+
+export function isPersonalWorkspaceState(state: AppOrganizationContextState): boolean {
+  return PERSONAL_WORKSPACE_STATES.has(state);
+}
+
 /**
  * Pure APP layout branch selector.
- * Only ready / subscription_inactive / license_inactive keep the APP shell.
- * Platform redirect applies only for membership_missing with Platform access,
- * and never for Sales Partner APP surfaces (merchant / CIC post-install).
- * Everything else falls back safely to bootstrap.
+ * Ready / subscription_inactive / license_inactive keep the APP shell.
+ * Authenticated users without a company membership get a personal workspace,
+ * not an organization-missing error. Platform redirect applies only for
+ * membership_missing with Platform access, and never for Sales Partner or
+ * Growth Partner APP surfaces.
  */
 export function resolveAppLayoutBranch(input: {
   state: AppOrganizationContextState;
@@ -41,14 +67,22 @@ export function resolveAppLayoutBranch(input: {
   const { state, hasPlatformAccess, pathname } = input;
 
   if (state === "membership_missing" && hasPlatformAccess) {
-    if (isSalesPartnerAppSurface(pathname) || isGrowthPartnerAppSurface(pathname)) {
-      return "bootstrap";
+    if (isSellerAppSurface(pathname)) {
+      return "personal";
     }
     return "platform";
   }
 
   if (state === "ready" || state === "subscription_inactive" || state === "license_inactive") {
     return "shell";
+  }
+
+  if (isPersonalWorkspaceState(state) && !hasPlatformAccess) {
+    return "personal";
+  }
+
+  if (state === "organization_missing" || state === "user_not_provisioned") {
+    return "personal";
   }
 
   return "bootstrap";

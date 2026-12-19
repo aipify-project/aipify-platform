@@ -644,6 +644,27 @@
         "discardUnsavedBody": "Tiene cambios sin guardar. Descarte o siga editando para volver a intentar guardar.",
         "discardUnsavedConfirm": "Descartar cambios",
         "discardUnsavedKeepEditing": "Seguir editando"
+      },
+      "lifecycle": {
+        "title": "Ciclo de vida del cliente",
+        "reasonLabel": "Motivo",
+        "reasonPlaceholder": "Describa por qué es necesario este cambio",
+        "confirm": "Confirmar",
+        "cancel": "Cancelar",
+        "suspend": "Suspender",
+        "reactivate": "Reactivar",
+        "close": "Cerrar la relación",
+        "archive": "Archivar",
+        "restore": "Restaurar",
+        "suspendConsequence": "La relación con el cliente se pausa. Las demás empresas y la cuenta propia de la persona siguen disponibles.",
+        "reactivateConsequence": "Se elimina la suspensión aprobada. Se conserva la configuración existente. La facturación no se reinicia automáticamente.",
+        "closeConsequence": "La relación con el cliente se cierra. Se conserva el historial. Esto no elimina la cuenta de la persona.",
+        "archiveConsequence": "El cliente pasa a Archivo. El historial sigue disponible.",
+        "restoreConsequence": "El cliente vuelve del Archivo. Las demás suspensiones no se eliminan automáticamente.",
+        "success": "El ciclo de vida del cliente se actualizó.",
+        "errorGeneric": "No se pudo actualizar el ciclo de vida del cliente.",
+        "errorPending": "Esta acción espera el servicio de ciclo de vida de Core aprobado.",
+        "errorProtected": "Este cliente está protegido y no se puede cambiar aquí."
       }
     },
     "paginationShowing": "Mostrando {from}–{to} de {total}",

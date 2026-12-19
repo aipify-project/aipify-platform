@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import {
   isGrowthPartnerAppSurface,
+  isPersonalWorkspaceSurface,
   isSalesPartnerAppSurface,
   isSalesPartnerInviteAcceptSurface,
+  isSellerAppSurface,
   resolveAppLayoutBranch,
 } from "@/lib/tenant/resolve-app-layout-branch";
 
@@ -19,7 +21,7 @@ assert.equal(
     hasPlatformAccess: true,
     pathname: "/app/sales-partner/settings",
   }),
-  "bootstrap",
+  "personal",
 );
 
 assert.equal(
@@ -39,6 +41,10 @@ assert.equal(isSalesPartnerInviteAcceptSurface("/app/sales-partner"), false);
 assert.equal(isGrowthPartnerAppSurface("/app/growth-partner"), true);
 assert.equal(isGrowthPartnerAppSurface("/app/growth-partner/training"), true);
 assert.equal(isGrowthPartnerAppSurface("/app/settings"), false);
+assert.equal(isSellerAppSurface("/app/growth-partner"), true);
+assert.equal(isPersonalWorkspaceSurface("/app"), true);
+assert.equal(isPersonalWorkspaceSurface("/app/store"), true);
+assert.equal(isPersonalWorkspaceSurface("/app/executive"), false);
 
 assert.equal(
   resolveAppLayoutBranch({
@@ -46,12 +52,22 @@ assert.equal(
     hasPlatformAccess: true,
     pathname: "/app/growth-partner",
   }),
-  "bootstrap",
+  "personal",
 );
 
 assert.equal(
   resolveAppLayoutBranch({ state: "membership_missing", hasPlatformAccess: false }),
-  "bootstrap",
+  "personal",
+);
+
+assert.equal(
+  resolveAppLayoutBranch({ state: "user_not_provisioned", hasPlatformAccess: false }),
+  "personal",
+);
+
+assert.equal(
+  resolveAppLayoutBranch({ state: "organization_missing", hasPlatformAccess: false }),
+  "personal",
 );
 
 assert.equal(
@@ -76,12 +92,12 @@ assert.equal(
 
 assert.equal(
   resolveAppLayoutBranch({ state: "organization_missing", hasPlatformAccess: true }),
-  "bootstrap",
+  "personal",
 );
 
 assert.equal(
   resolveAppLayoutBranch({ state: "user_not_provisioned", hasPlatformAccess: true }),
-  "bootstrap",
+  "personal",
 );
 
 assert.equal(
