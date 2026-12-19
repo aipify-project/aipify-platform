@@ -112,6 +112,8 @@ Ordinary consumers now:
 Feature commit: 2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a
 Pack commit: 2db1e60b0d2ea5591f3033b789503e093e6da5bb
 These ordinary changes do not apply protected SQL.
+Ordinary merge is LIVE on both Production aliases. Staging Core still
+holds the V4 writer. Production Core decide RPC remains absent.
 
 Local tests: review / certification-gate / contract / product-key /
 published-content PASS. tsc --noEmit PASS.
@@ -172,5 +174,10 @@ STAGING_PRODUCT_CERT_EXPIRY_REVOCATION_PASS=false
 PRODUCTION_SQL_APPLIED=false
 AIPIFY_SELLER_OWNER_E2E=NOT_RUN
 MERCHANT_V3_OWNER_E2E=NOT_RUN
-CODE_LIVE=pending ordinary merge
+CODE_LIVE=true
+  PR #1219 merge 3156da3b7980cbea09b7f3db5463e7d80099c452
+  aipify-platform dpl_6aSE5JeLrqHvpbBkjNxSUbPQmvB1 alias app.aipify.ai Ready
+  aipify-platform-iz5z dpl_3Uxwy1CvDpaRoxeAQkqVUtKuGQJC alias aipify.ai Ready
+  Unauth smoke: /platform/sellers and detail 307 to login; APIs 401;
+  missing product link 307 home. Authenticated Platform UI NOT_RUN.
 OVERALL_COMPLETE=false

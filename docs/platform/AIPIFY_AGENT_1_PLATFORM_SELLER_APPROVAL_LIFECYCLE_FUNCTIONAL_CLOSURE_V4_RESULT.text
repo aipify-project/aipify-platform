@@ -139,6 +139,8 @@ OLD_IDENTITY_CLEANUP_SAFE=BLOCKED
 AIPIFY_SELLER_OWNER_E2E=NOT_RUN
 MERCHANT_V3_OWNER_E2E=NOT_RUN
 CODE_LIVE=true
+  Ordinary follow-up PR #1219 merge 3156da3b7980cbea09b7f3db5463e7d80099c452
+  Production Ready on both aliases. Authenticated owner journey NOT_RUN.
 OVERALL_COMPLETE=false
 
 A1 BLOCKED pending live authenticated review of the existing application.
