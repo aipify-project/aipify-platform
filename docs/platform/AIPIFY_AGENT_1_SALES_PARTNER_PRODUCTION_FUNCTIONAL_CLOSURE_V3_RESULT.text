@@ -193,3 +193,8 @@ OWNER_UI_E2E=false
 
 STOP new product development after this delivery. Await owner freeze
 decision. This RESULT is not a new job for Agents 2, 3, or 7.
+
+Follow-up 19.12.2026: public seller approval lifecycle V4 is tracked in
+docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_RESULT.text
+Merchant V3 owner acceptance remains open and is not closed by that
+Aipify seller review repair.
