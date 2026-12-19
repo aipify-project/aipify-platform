@@ -1,0 +1,228 @@
+{
+  "aipifyAcademy": {
+    "title": "Aipify Academy",
+    "subtitle": "Lær å bruke Aipify, utvikle kompetansen din og få mer ut av arbeidsområdet ditt.",
+    "loading": "Laster Academy…",
+    "loadError": "Academy kunne ikke lastes. Prøv igjen.",
+    "retry": "Prøv igjen",
+    "unavailable": "Academy er ikke tilgjengelig for denne kontoen.",
+    "tabOverview": "Oversikt",
+    "tabCatalog": "Kurskatalog",
+    "tabMine": "Mine kurs",
+    "tabCertificates": "Mine sertifikater",
+    "tabEvents": "Arrangementer",
+    "overviewTitle": "Aipify Academy",
+    "overviewBody": "Fortsett et kurs du har startet, eller åpne katalogen for å begynne.",
+    "continueLearning": "Fortsett å lære",
+    "getStarted": "Kom i gang",
+    "askKompis": "Få hjelp av Kompis",
+    "kompisPrompt": "Hjelp meg å fortsette læringen i Aipify Academy.",
+    "briefingFailed": "Læringsbriefingen kunne ikke opprettes.",
+    "searchPlaceholder": "Søk i kurs",
+    "catalogEmptyTitle": "Ingen publiserte kurs ennå",
+    "catalogEmptyBody": "Publiserte Aipify- eller bedriftskurs vises her når de er tilgjengelige for deg.",
+    "issuerAipify": "Aipify",
+    "startCourse": "Start kurs",
+    "reviewCourse": "Se kurset",
+    "enrollFailed": "Kurset kunne ikke startes. Kontroller tilgang og prøv igjen.",
+    "enrollSuccess": "Kurset er åpnet.",
+    "completeFailed": "Kurset kunne ikke merkes som fullført.",
+    "completeSuccess": "Kurset er merket som fullført.",
+    "mineEmptyTitle": "Ingen kurs er startet ennå",
+    "mineEmptyBody": "Åpne katalogen og start et kurs for å se det her.",
+    "certificatesEmptyTitle": "Ingen sertifikater ennå",
+    "certificatesEmptyBody": "Formelle sertifikater og ekte læringsmerker vises her når de er utstedt.",
+    "completionBadge": "Læringsmerke",
+    "openSellerAcademy": "Åpne selger-Academy",
+    "eventsEmpty": "Ingen publiserte arrangementer er tilgjengelige.",
+    "resourceLibrary": "Ressursbibliotek",
+    "resourcesEmpty": "Ingen publiserte læringsressurser er tilgjengelige.",
+    "statusCompleted": "Fullført",
+    "statusInProgress": "Påbegynt",
+    "statusEnrolled": "Påmeldt",
+    "statusNotStarted": "Ikke startet",
+    "courseUnavailable": "Dette kurset er ikke tilgjengelig.",
+    "contentUnavailable": "Kursinnholdet er ikke tilgjengelig ennå.",
+    "backToCatalog": "Tilbake til katalogen",
+    "categories": "Kategorier",
+    "chapters": "Kapitler",
+    "coursesCompleted": "Fullførte kurs",
+    "coursesInProgress": "Kurs pågår",
+    "digitalBadges": "Læringsmerker",
+    "recommendations": "Anbefalt for deg",
+    "recentBriefings": "Siste briefinger",
+    "generateBriefing": "Lag læringsbriefing",
+    "filterAll": "Alle kategorier",
+    "minutes": "minutter",
+    "completeCourse": "Marker fullført",
+    "upcomingEvents": "Kommende arrangementer"
+  },
+  "academyStudio": {
+    "title": "Bedrifts Academy Studio",
+    "subtitle": "Opprett og publiser bedriftslæring for ansatte og selgere. Sertifikater bærer bedriftens merkevare.",
+    "loading": "Laster Academy Studio…",
+    "back": "Tilbake til Academy",
+    "principle": "Læring bygger tillit. Du bestemmer hva som publiseres.",
+    "emptyState": "Ingen bedriftskurs ennå",
+    "emptyStateTitle": "Ingen bedriftskurs ennå",
+    "emptyStateDescription": "Opprett en kategori, deretter et generelt kurs eller et sertifiseringskurs. Publiserte kurs vises for målgruppen du velger.",
+    "createFirstProgram": "Opprett første bedriftskurs",
+    "viewDocumentation": "Se dokumentasjon",
+    "overview": {
+      "activeCourses": "Aktive kurs",
+      "certifiedUsers": "Sertifiserte brukere",
+      "expiringCertifications": "Sertifiseringer som utløper",
+      "completionRate": "Fullføringsgrad",
+      "coursesRequiringReview": "Kurs som trenger gjennomgang",
+      "recommendedImprovements": "Anbefalte forbedringer"
+    },
+    "sections": {
+      "overview": "Oversikt",
+      "courses": "Kurs",
+      "builder": "Kursbygger",
+      "modules": "Moduler",
+      "assessments": "Vurderinger",
+      "analytics": "Analyse",
+      "recommendations": "Anbefalinger",
+      "audit": "Revisjonslogg",
+      "workflow": "Publiseringsløp",
+      "production": "Videoproduksjon",
+      "exports": "Eksporter",
+      "categories": "Kategorier",
+      "participants": "Deltakere",
+      "certificates": "Sertifikater",
+      "materials": "Materiell",
+      "settings": "Innstillinger"
+    },
+    "table": {
+      "title": "Tittel",
+      "audience": "Målgruppe",
+      "difficulty": "Nivå",
+      "language": "Språk",
+      "duration": "Varighet",
+      "status": "Kursstatus",
+      "threshold": "Beståttgrense",
+      "modules": "Moduler",
+      "actions": "Handlinger"
+    },
+    "audiences": {
+      "growth_partners": "Selgere",
+      "customers": "Ansatte",
+      "enterprise_administrators": "Administratorer",
+      "internal_employees": "Ansatte",
+      "support_teams": "Supportteam",
+      "growth_partner_managers": "Selgerledere"
+    },
+    "difficulties": {
+      "beginner": "Nybegynner",
+      "intermediate": "Viderekommen",
+      "advanced": "Avansert",
+      "expert": "Ekspert"
+    },
+    "moduleTypes": {
+      "video_lesson": "Videoleksjon",
+      "reading": "Lesing",
+      "interactive_question": "Interaktivt spørsmål",
+      "scenario_exercise": "Scenarioøvelse",
+      "assessment": "Vurdering",
+      "practical_task": "Praktisk oppgave"
+    },
+    "questionTypes": {
+      "multiple_choice": "Flervalg",
+      "true_false": "Sant / usant",
+      "scenario_based": "Scenariobasert",
+      "practical_validation": "Praktisk validering"
+    },
+    "certStatuses": {
+      "not_started": "Ikke startet",
+      "in_progress": "Pågår",
+      "certified": "Sertifisert",
+      "expired": "Utløpt",
+      "suspended": "Suspendert"
+    },
+    "courseStatuses": {
+      "draft": "Utkast",
+      "published": "Publisert",
+      "archived": "Arkivert"
+    },
+    "workflowSteps": {
+      "define_audience": "Definer målgruppe",
+      "define_objective": "Definer mål",
+      "generate_outline": "Lag disposisjon",
+      "generate_materials": "Lag materiell",
+      "publish_certification": "Publiser sertifisering"
+    },
+    "languages": {
+      "en": "Engelsk",
+      "no": "Norsk",
+      "sv": "Svensk",
+      "da": "Dansk",
+      "pl": "Polsk",
+      "uk": "Ukrainsk",
+      "es": "Spansk"
+    },
+    "recommendations": {
+      "updateOutdated": "Oppdater utdatert kursmateriell ({count} kurs)",
+      "clarifyTopics": "Avklar tema med lav fullføring ({count} moduler)",
+      "newCourse": "Vurder et nytt sertifiseringsprogram",
+      "refresherTraining": "Planlegg oppfriskning ({count} sertifiseringer utløper)"
+    },
+    "analytics": {
+      "completionRate": "Fullføringsgrad",
+      "passRate": "Beståttrate",
+      "averageScore": "Gjennomsnittlig poeng",
+      "dropOffRate": "Frafall per modul",
+      "difficultQuestions": "Vanskeligste spørsmål",
+      "retraining": "Behov for ny opplæring"
+    },
+    "quickActions": {
+      "createCourse": "Opprett kurs",
+      "createCategory": "Opprett kategori",
+      "generateOutline": "Lag disposisjon",
+      "generateMaterials": "Lag materiell",
+      "generateQuiz": "Lag quiz",
+      "publishCourse": "Publiser kurs",
+      "exportFiverr": "Eksporter produksjonspakke",
+      "startCourse": "Start kurs"
+    },
+    "workflow": {
+      "title": "Fra utkast til publisert læring",
+      "step1": "Velg kategori og målgruppe",
+      "step2": "Skriv kursdisposisjon",
+      "step3": "Legg til materiell og vurderinger",
+      "step4": "Gjennomgå innholdet",
+      "step5": "Publiser til valgt målgruppe"
+    },
+    "export": {
+      "fiverrTitle": "Produksjonseksport",
+      "fiverrHint": "Strukturert pakke for eksterne videoproduksjonspartnere."
+    },
+    "youDecide": "Du bestemmer hva som publiseres. Aipify forbereder og anbefaler.",
+    "sellerCatalog": {
+      "synced": "Kurset er publisert til selgerakademi-katalogen.",
+      "syncPending": "Kurset er publisert i Studio. Synk til selgerkatalogen aktiveres når Core-synk er på.",
+      "syncFailed": "Kurset er publisert i Studio, men synk til selgerkatalogen fullførte ikke. Prøv igjen eller kontakt Platform-støtte.",
+      "courseKey": "Selgerkatalog-nøkkel: {key}"
+    },
+    "categoriesHelp": "Opprett og organiser kategorier for kursene du publiserer.",
+    "categoriesEmpty": "Ingen kategorier ennå. Opprett en kategori før du publiserer et nytt kurs.",
+    "categoriesUnavailable": "Kategoriadministrasjon er ikke tilgjengelig ennå. Prøv igjen når Academy-kategorier er aktivert.",
+    "participantsEmpty": "Ingen deltakeroppføringer er tilgjengelige for dette Academy ennå.",
+    "certificatesHelp": "Utstedte sertifikater beholder opprinnelig utsteder, mottaker og verifikasjonshistorikk.",
+    "materialsHelp": "Koble godkjente dokumenter og medier fra eksisterende kunnskaps- og materiellbibliotek.",
+    "settingsHelp": "Academy bruker eksisterende bedriftsprofil, målgruppe og lisensregler. Ingen egen bedriftsoppføring opprettes her.",
+    "courseTypes": {
+      "general": "Generell læring",
+      "certification": "Sertifiseringskurs"
+    },
+    "audienceBoth": "Ansatte og selgere"
+  },
+  "academyMarketing": {
+    "tabAcademy": "Academy",
+    "academyTitle": "Academy",
+    "academyBody": "Åpne felles Academy for å publisere bedriftslæring eller fortsette autoriserte kurs.",
+    "academyStudioCta": "Åpne Academy Studio",
+    "academyLearnerCta": "Åpne Academy",
+    "academyMaterialsHint": "Salgs-PDF-er og veiledninger ligger under Materiell. Kurs og sertifikater bruker Academy."
+  }
+}

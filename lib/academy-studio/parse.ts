@@ -92,7 +92,7 @@ function parseCourse(raw: unknown): AcademyCourse | null {
     id: asString(row.id),
     title: asString(row.title),
     description: asString(row.description),
-    audience: parseEnum(row.audience, AUDIENCES, "growth_partners"),
+    audience: row.audience === "both" ? "both" : parseEnum(row.audience, AUDIENCES, "growth_partners"),
     difficulty: parseEnum(row.difficulty, DIFFICULTY_LEVELS, "beginner"),
     language: parseEnum(row.language, LANGUAGES, "en"),
     estimated_duration_minutes: asNumber(row.estimated_duration_minutes, 60),
@@ -107,6 +107,7 @@ function parseCourse(raw: unknown): AcademyCourse | null {
     ai_generation_notes: asRecord(row.ai_generation_notes) ?? {},
     video_production_meta: asRecord(row.video_production_meta) ?? {},
     published_at: row.published_at ? asString(row.published_at) : null,
+    category_id: row.category_id ? asString(row.category_id) : null,
     modules: Array.isArray(row.modules)
       ? row.modules.map(parseModule).filter((m): m is AcademyModule => m != null)
       : [],

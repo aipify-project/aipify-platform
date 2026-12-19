@@ -15,6 +15,7 @@ export const CUSTOMER_APP_SPLIT_NAMES = [
   "dashboard",
   "core",
   "customerCatalog",
+  "academy",
 ] as const;
 
 export type CustomerAppSplitName = (typeof CUSTOMER_APP_SPLIT_NAMES)[number];

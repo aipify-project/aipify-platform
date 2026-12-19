@@ -46,6 +46,11 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
       workflow: t(`${namespace}.sections.workflow`),
       production: t(`${namespace}.sections.production`),
       exports: t(`${namespace}.sections.exports`),
+      categories: t(`${namespace}.sections.categories`),
+      participants: t(`${namespace}.sections.participants`),
+      certificates: t(`${namespace}.sections.certificates`),
+      materials: t(`${namespace}.sections.materials`),
+      settings: t(`${namespace}.sections.settings`),
     },
     table: {
       title: t(`${namespace}.table.title`),
@@ -58,7 +63,10 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
       modules: t(`${namespace}.table.modules`),
       actions: t(`${namespace}.table.actions`),
     },
-    audiences: mapKeys(AUDIENCES, "audiences"),
+    audiences: {
+      ...mapKeys(AUDIENCES, "audiences"),
+      both: t(`${namespace}.audienceBoth`),
+    },
     difficulties: mapKeys(DIFFICULTY_LEVELS, "difficulties"),
     moduleTypes: mapKeys(MODULE_TYPES, "moduleTypes"),
     questionTypes: mapKeys(QUESTION_TYPES, "questionTypes"),
@@ -82,6 +90,7 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
     },
     quickActions: {
       createCourse: t(`${namespace}.quickActions.createCourse`),
+      createCategory: t(`${namespace}.quickActions.createCategory`),
       generateOutline: t(`${namespace}.quickActions.generateOutline`),
       generateMaterials: t(`${namespace}.quickActions.generateMaterials`),
       generateQuiz: t(`${namespace}.quickActions.generateQuiz`),
@@ -129,5 +138,17 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
         }
       : undefined,
     youDecide: t(`${namespace}.youDecide`),
+    categoriesHelp: t(`${namespace}.categoriesHelp`),
+    categoriesEmpty: t(`${namespace}.categoriesEmpty`),
+    categoriesUnavailable: t(`${namespace}.categoriesUnavailable`),
+    participantsEmpty: t(`${namespace}.participantsEmpty`),
+    certificatesHelp: t(`${namespace}.certificatesHelp`),
+    materialsHelp: t(`${namespace}.materialsHelp`),
+    settingsHelp: t(`${namespace}.settingsHelp`),
+    courseTypes: {
+      general: t(`${namespace}.courseTypes.general`),
+      certification: t(`${namespace}.courseTypes.certification`),
+    },
+    audienceBoth: t(`${namespace}.audienceBoth`),
   };
 }

@@ -1,0 +1,228 @@
+{
+  "aipifyAcademy": {
+    "title": "Aipify Academy",
+    "subtitle": "Aprende a usar Aipify, desarrolla tus competencias y saca más partido a tu espacio de trabajo.",
+    "loading": "Cargando Academy…",
+    "loadError": "No se pudo cargar Academy. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "unavailable": "Academy no está disponible para esta cuenta.",
+    "tabOverview": "Resumen",
+    "tabCatalog": "Catálogo de cursos",
+    "tabMine": "Mis cursos",
+    "tabCertificates": "Mis certificados",
+    "tabEvents": "Eventos",
+    "overviewTitle": "Aipify Academy",
+    "overviewBody": "Continúa un curso que hayas empezado o abre el catálogo para comenzar.",
+    "continueLearning": "Seguir aprendiendo",
+    "getStarted": "Empezar",
+    "askKompis": "Pedir ayuda a Buddy",
+    "kompisPrompt": "Ayúdame a continuar el aprendizaje en Aipify Academy.",
+    "briefingFailed": "No se pudo crear el resumen de aprendizaje.",
+    "searchPlaceholder": "Buscar cursos",
+    "catalogEmptyTitle": "Aún no hay cursos publicados",
+    "catalogEmptyBody": "Los cursos publicados de Aipify o de la empresa aparecerán aquí cuando estén disponibles para ti.",
+    "issuerAipify": "Aipify",
+    "startCourse": "Empezar curso",
+    "reviewCourse": "Revisar curso",
+    "enrollFailed": "No se pudo empezar el curso. Comprueba el acceso e inténtalo de nuevo.",
+    "enrollSuccess": "Curso abierto.",
+    "completeFailed": "No se pudo marcar el curso como completado.",
+    "completeSuccess": "Curso marcado como completado.",
+    "mineEmptyTitle": "Aún no has empezado ningún curso",
+    "mineEmptyBody": "Abre el catálogo y empieza un curso para verlo aquí.",
+    "certificatesEmptyTitle": "Aún no hay certificados",
+    "certificatesEmptyBody": "Los certificados formales y las insignias reales aparecen aquí cuando se emiten.",
+    "completionBadge": "Insignia de aprendizaje",
+    "openSellerAcademy": "Abrir Academy de vendedores",
+    "eventsEmpty": "No hay eventos publicados.",
+    "resourceLibrary": "Biblioteca de recursos",
+    "resourcesEmpty": "No hay recursos de aprendizaje publicados.",
+    "statusCompleted": "Completado",
+    "statusInProgress": "En curso",
+    "statusEnrolled": "Inscrito",
+    "statusNotStarted": "No empezado",
+    "courseUnavailable": "Este curso no está disponible.",
+    "contentUnavailable": "El contenido del curso aún no está disponible.",
+    "backToCatalog": "Volver al catálogo",
+    "categories": "Categorías",
+    "chapters": "Capítulos",
+    "coursesCompleted": "Cursos completados",
+    "coursesInProgress": "Cursos en curso",
+    "digitalBadges": "Insignias de aprendizaje",
+    "recommendations": "Recomendado para ti",
+    "recentBriefings": "Resúmenes recientes",
+    "generateBriefing": "Crear resumen de aprendizaje",
+    "filterAll": "Todas las categorías",
+    "minutes": "minutos",
+    "completeCourse": "Marcar como completado",
+    "upcomingEvents": "Próximos eventos"
+  },
+  "academyStudio": {
+    "title": "Studio Academy de la empresa",
+    "subtitle": "Cree y publique el aprendizaje de la empresa para empleados y vendedores. Los certificados llevan la marca de la empresa.",
+    "loading": "Cargando Academy Studio…",
+    "back": "Volver a Academy",
+    "principle": "El aprendizaje genera confianza. Usted decide qué se publica.",
+    "emptyState": "Aún no hay cursos de la empresa",
+    "emptyStateTitle": "Aún no hay cursos de la empresa",
+    "emptyStateDescription": "Cree una categoría y después un curso general o un curso de certificación. Los cursos publicados aparecen para el público que elija.",
+    "createFirstProgram": "Crear el primer curso de la empresa",
+    "viewDocumentation": "Ver documentación",
+    "overview": {
+      "activeCourses": "Cursos activos",
+      "certifiedUsers": "Usuarios certificados",
+      "expiringCertifications": "Certificaciones por vencer",
+      "completionRate": "Tasa de finalización",
+      "coursesRequiringReview": "Cursos que requieren revisión",
+      "recommendedImprovements": "Mejoras recomendadas"
+    },
+    "sections": {
+      "overview": "Resumen",
+      "courses": "Cursos",
+      "builder": "Constructor de cursos",
+      "modules": "Módulos",
+      "assessments": "Evaluaciones",
+      "analytics": "Análisis",
+      "recommendations": "Recomendaciones",
+      "audit": "Registro de auditoría",
+      "workflow": "Flujo de publicación",
+      "production": "Producción de vídeo",
+      "exports": "Exportaciones",
+      "categories": "Categorías",
+      "participants": "Participantes",
+      "certificates": "Certificados",
+      "materials": "Materiales",
+      "settings": "Ajustes"
+    },
+    "table": {
+      "title": "Título",
+      "audience": "Público",
+      "difficulty": "Nivel",
+      "language": "Idioma",
+      "duration": "Duración",
+      "status": "Estado",
+      "threshold": "Umbral de aprobación",
+      "modules": "Módulos",
+      "actions": "Acciones"
+    },
+    "audiences": {
+      "growth_partners": "Vendedores",
+      "customers": "Empleados",
+      "enterprise_administrators": "Administradores",
+      "internal_employees": "Empleados",
+      "support_teams": "Equipos de soporte",
+      "growth_partner_managers": "Responsables de vendedores"
+    },
+    "difficulties": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado",
+      "expert": "Experto"
+    },
+    "moduleTypes": {
+      "video_lesson": "Lección en vídeo",
+      "reading": "Lectura",
+      "interactive_question": "Pregunta interactiva",
+      "scenario_exercise": "Ejercicio de escenario",
+      "assessment": "Evaluación",
+      "practical_task": "Tarea práctica"
+    },
+    "questionTypes": {
+      "multiple_choice": "Opción múltiple",
+      "true_false": "Verdadero / falso",
+      "scenario_based": "Basado en escenario",
+      "practical_validation": "Validación práctica"
+    },
+    "certStatuses": {
+      "not_started": "No iniciado",
+      "in_progress": "En curso",
+      "certified": "Certificado",
+      "expired": "Caducado",
+      "suspended": "Suspendido"
+    },
+    "courseStatuses": {
+      "draft": "Borrador",
+      "published": "Publicado",
+      "archived": "Archivado"
+    },
+    "workflowSteps": {
+      "define_audience": "Definir público",
+      "define_objective": "Definir objetivo",
+      "generate_outline": "Generar esquema",
+      "generate_materials": "Generar materiales",
+      "publish_certification": "Publicar certificación"
+    },
+    "languages": {
+      "en": "Inglés",
+      "no": "Noruego",
+      "sv": "Sueco",
+      "da": "Danés",
+      "pl": "Polaco",
+      "uk": "Ucraniano",
+      "es": "Español"
+    },
+    "recommendations": {
+      "updateOutdated": "Actualice el material desfasado ({count} cursos)",
+      "clarifyTopics": "Aclare los temas con baja finalización ({count} módulos)",
+      "newCourse": "Considere un nuevo programa de certificación",
+      "refresherTraining": "Programe una actualización ({count} certificaciones por vencer)"
+    },
+    "analytics": {
+      "completionRate": "Tasa de finalización",
+      "passRate": "Tasa de aprobación",
+      "averageScore": "Puntuación media",
+      "dropOffRate": "Abandono por módulo",
+      "difficultQuestions": "Preguntas más difíciles",
+      "retraining": "Necesidad de nueva formación"
+    },
+    "quickActions": {
+      "createCourse": "Crear curso",
+      "createCategory": "Crear categoría",
+      "generateOutline": "Generar esquema",
+      "generateMaterials": "Generar materiales",
+      "generateQuiz": "Generar cuestionario",
+      "publishCourse": "Publicar curso",
+      "exportFiverr": "Exportar paquete de producción",
+      "startCourse": "Iniciar curso"
+    },
+    "workflow": {
+      "title": "Del borrador al aprendizaje publicado",
+      "step1": "Elija categoría y público",
+      "step2": "Redacte el esquema del curso",
+      "step3": "Añada materiales y evaluaciones",
+      "step4": "Revise el contenido",
+      "step5": "Publique para el público seleccionado"
+    },
+    "export": {
+      "fiverrTitle": "Exportación de producción",
+      "fiverrHint": "Paquete estructurado para socios externos de producción de vídeo."
+    },
+    "youDecide": "Usted decide qué se publica. Aipify prepara y recomienda.",
+    "sellerCatalog": {
+      "synced": "Curso publicado en el catálogo Academy de vendedores.",
+      "syncPending": "Curso publicado en Studio. La sincronización con el catálogo de vendedores se activará cuando Core esté habilitado.",
+      "syncFailed": "Curso publicado en Studio, pero la sincronización con el catálogo de vendedores no se completó. Inténtelo de nuevo o contacte con soporte de Plataforma.",
+      "courseKey": "Clave del catálogo de vendedores: {key}"
+    },
+    "categoriesHelp": "Cree y organice categorías para los cursos que publica.",
+    "categoriesEmpty": "Aún no hay categorías. Cree una categoría antes de publicar un curso nuevo.",
+    "categoriesUnavailable": "La administración de categorías aún no está disponible. Inténtelo de nuevo cuando se activen las categorías de Academy.",
+    "participantsEmpty": "Aún no hay registros de participantes para esta Academy.",
+    "certificatesHelp": "Los certificados emitidos conservan el emisor, el destinatario y el historial de verificación originales.",
+    "materialsHelp": "Vincule documentos y medios aprobados de las bibliotecas de conocimiento y materiales existentes.",
+    "settingsHelp": "Academy usa el perfil, el público y las reglas de licencia existentes de la empresa. Aquí no se crea un registro de empresa aparte.",
+    "courseTypes": {
+      "general": "Aprendizaje general",
+      "certification": "Curso de certificación"
+    },
+    "audienceBoth": "Empleados y vendedores"
+  },
+  "academyMarketing": {
+    "tabAcademy": "Academy",
+    "academyTitle": "Academy",
+    "academyBody": "Abre la Academy compartida para publicar formación de la empresa o continuar cursos autorizados.",
+    "academyStudioCta": "Abrir Academy Studio",
+    "academyLearnerCta": "Abrir Academy",
+    "academyMaterialsHint": "Los PDF y guías de venta permanecen en Materiales. Los cursos y certificados usan Academy."
+  }
+}

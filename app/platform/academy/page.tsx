@@ -14,6 +14,7 @@ export default async function PlatformAcademyPage() {
       surface="platform"
       backHref="/platform"
       labels={buildAcademyStudioLabels(t, "platform.academyStudio")}
+      locale={locale}
     />
   );
 }

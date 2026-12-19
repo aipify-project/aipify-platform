@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { AcademyDashboardPanel } from "@/components/app/academy";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -8,6 +10,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 export default async function AcademyPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "aipifyAcademy", [
     "dashboard",
+    "academy",
   ]);
   const t = createTranslator(dict);
   const p = "customerApp.aipifyAcademy";
@@ -27,40 +30,65 @@ export default async function AcademyPage() {
           {t(`${studio}.title`)}
         </Link>
       </div>
-      <AcademyDashboardPanel
-        labels={{
-          loading: t(`${p}.loading`),
-          learningReadiness: t(`${p}.learningReadiness`),
-          generateBriefing: t(`${p}.generateBriefing`),
-          completionRate: t(`${p}.completionRate`),
-          participation: t(`${p}.participation`),
-          coursesCompleted: t(`${p}.coursesCompleted`),
-          coursesInProgress: t(`${p}.coursesInProgress`),
-          certificationProgress: t(`${p}.certificationProgress`),
-          digitalBadges: t(`${p}.digitalBadges`),
-          learningPillars: t(`${p}.learningPillars`),
-          learningPaths: t(`${p}.learningPaths`),
-          filterAll: t(`${p}.filterAll`),
-          courses: t(`${p}.courses`),
-          minutes: t(`${p}.minutes`),
-          path: t(`${p}.path`),
-          enrollCourse: t(`${p}.enrollCourse`),
-          completeCourse: t(`${p}.completeCourse`),
-          completed: t(`${p}.completed`),
-          myProgress: t(`${p}.myProgress`),
-          recommendations: t(`${p}.recommendations`),
-          dismiss: t(`${p}.dismiss`),
-          orgDashboard: t(`${p}.orgDashboard`),
-          upcomingEvents: t(`${p}.upcomingEvents`),
-          communityResources: t(`${p}.communityResources`),
-          roleBasedLearning: t(`${p}.roleBasedLearning`),
-          aiLearningAssistant: t(`${p}.aiLearningAssistant`),
-          recentBriefings: t(`${p}.recentBriefings`),
-          knowledgeCenter: t(`${p}.knowledgeCenter`),
-          learningEngine: t(`${p}.learningEngine`),
-          partners: t(`${p}.partners`),
-        }}
-      />
+      <Suspense
+        fallback={
+          <div className="flex min-h-[200px] items-center justify-center">
+            <AipifyLoader centered />
+          </div>
+        }
+      >
+        <AcademyDashboardPanel
+          labels={{
+            loading: t(`${p}.loading`),
+            loadError: t(`${p}.loadError`),
+            retry: t(`${p}.retry`),
+            unavailable: t(`${p}.unavailable`),
+            tabOverview: t(`${p}.tabOverview`),
+            tabCatalog: t(`${p}.tabCatalog`),
+            tabMine: t(`${p}.tabMine`),
+            tabCertificates: t(`${p}.tabCertificates`),
+            tabEvents: t(`${p}.tabEvents`),
+            overviewTitle: t(`${p}.overviewTitle`),
+            overviewBody: t(`${p}.overviewBody`),
+            continueLearning: t(`${p}.continueLearning`),
+            getStarted: t(`${p}.getStarted`),
+            askKompis: t(`${p}.askKompis`),
+            kompisPrompt: t(`${p}.kompisPrompt`),
+            coursesCompleted: t(`${p}.coursesCompleted`),
+            coursesInProgress: t(`${p}.coursesInProgress`),
+            digitalBadges: t(`${p}.digitalBadges`),
+            categories: t(`${p}.categories`),
+            recommendations: t(`${p}.recommendations`),
+            recentBriefings: t(`${p}.recentBriefings`),
+            generateBriefing: t(`${p}.generateBriefing`),
+            briefingFailed: t(`${p}.briefingFailed`),
+            searchPlaceholder: t(`${p}.searchPlaceholder`),
+            filterAll: t(`${p}.filterAll`),
+            catalogEmptyTitle: t(`${p}.catalogEmptyTitle`),
+            catalogEmptyBody: t(`${p}.catalogEmptyBody`),
+            issuerAipify: t(`${p}.issuerAipify`),
+            minutes: t(`${p}.minutes`),
+            startCourse: t(`${p}.startCourse`),
+            reviewCourse: t(`${p}.reviewCourse`),
+            enrollFailed: t(`${p}.enrollFailed`),
+            enrollSuccess: t(`${p}.enrollSuccess`),
+            mineEmptyTitle: t(`${p}.mineEmptyTitle`),
+            mineEmptyBody: t(`${p}.mineEmptyBody`),
+            certificatesEmptyTitle: t(`${p}.certificatesEmptyTitle`),
+            certificatesEmptyBody: t(`${p}.certificatesEmptyBody`),
+            completionBadge: t(`${p}.completionBadge`),
+            openSellerAcademy: t(`${p}.openSellerAcademy`),
+            upcomingEvents: t(`${p}.upcomingEvents`),
+            eventsEmpty: t(`${p}.eventsEmpty`),
+            resourceLibrary: t(`${p}.resourceLibrary`),
+            resourcesEmpty: t(`${p}.resourcesEmpty`),
+            statusCompleted: t(`${p}.statusCompleted`),
+            statusInProgress: t(`${p}.statusInProgress`),
+            statusEnrolled: t(`${p}.statusEnrolled`),
+            statusNotStarted: t(`${p}.statusNotStarted`),
+          }}
+        />
+      </Suspense>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import {
   syncStudioCourseToSellerCatalog,
   unpublishSellerCatalogCourse,
 } from "@/lib/certified-sales-partner/academy/studio-catalog-sync";
+import { notifyAcademyCoursePublished } from "@/lib/certified-sales-partner/academy/publish-notification";
 import { resolveCompanyCourseProductBinding } from "@/lib/sales-partner-commercial-product/company-course-product-bind";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,7 +31,13 @@ export async function POST(request: Request) {
     const payload = body.payload ?? {};
     const surface = body.surface ?? "platform";
     let boundCompanyProductKey: string | undefined;
-    if (body.action === "publish_course" && (surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company")) {
+    const certificationRequired = payload.certification_required === true;
+    const generalLearning = payload.certification_required === false || payload.learning_kind === "general";
+    if (
+      body.action === "publish_course" &&
+      (surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company") &&
+      !generalLearning
+    ) {
       const studioCourseId = asString(payload.course_id);
       const productId = asString(payload.product_id);
       const resolved = await resolveCallerCompanyOrganizationId(supabase, user.id);
@@ -48,11 +55,26 @@ export async function POST(request: Request) {
       }
       boundCompanyProductKey = binding.productKey;
     }
+    if (body.action === "publish_course" && generalLearning && certificationRequired) {
+      return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+    }
     const { data, error } = await supabase.rpc("record_academy_studio_action", {
       p_action: body.action,
       p_payload: payload,
     });
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+
+    if (body.action === "create_course") {
+      const created = (data ?? {}) as { course?: { id?: string } };
+      const createdId = asString(created.course?.id);
+      const categoryId = asString(payload.category_id);
+      if (createdId && categoryId) {
+        await supabase.rpc("assign_academy_studio_course_category", {
+          p_course_id: createdId,
+          p_category_id: categoryId,
+        });
+      }
+    }
 
     let sellerCatalog:
       | { ok: true; course_key: string; csp_course_id: string }
@@ -62,6 +84,11 @@ export async function POST(request: Request) {
 
     // After Studio publish, sync into csp_academy_courses (seller eligible catalog).
     // Soft-fails when Studio→CSP YES pack is not yet applied.
+    let publishNotice:
+      | { ok: true; recipientCount?: number }
+      | { ok: false; pending: boolean }
+      | undefined;
+
     if (body.action === "publish_course") {
       const studioCourseId = asString(payload.course_id);
       if (studioCourseId) {
@@ -85,25 +112,57 @@ export async function POST(request: Request) {
             issuerOrganizationId = resolved;
           }
         }
-        const sync = await syncStudioCourseToSellerCatalog(supabase, {
-          studioCourseId,
-          courseKey: asString(payload.course_key),
-          productKey: boundCompanyProductKey ?? asString(payload.product_key),
-          issuerKind,
-          issuerOrganizationId,
-          audience:
-            asString(payload.audience) ??
-            (issuerKind === "company" ? "company_sellers" : "aipify_sellers"),
-          locale: asString(payload.locale) ?? "en",
-          published: true,
-        });
-        sellerCatalog = sync.ok
-          ? { ok: true, course_key: sync.courseKey, csp_course_id: sync.cspCourseId }
-          : {
-              ok: false,
-              error: sync.error,
-              rpc_unavailable: sync.rpcUnavailable === true,
-            };
+        const requestedAudience = asString(payload.audience);
+        const sellerAudience =
+          requestedAudience === "aipify_sellers" ||
+          requestedAudience === "company_sellers" ||
+          requestedAudience === "growth_partners" ||
+          requestedAudience === "both" ||
+          certificationRequired ||
+          Boolean(boundCompanyProductKey);
+        if (sellerAudience) {
+          const syncAudience =
+            requestedAudience === "both"
+              ? "both"
+              : issuerKind === "company"
+                ? "company_sellers"
+                : "aipify_sellers";
+          const sync = await syncStudioCourseToSellerCatalog(supabase, {
+            studioCourseId,
+            courseKey: asString(payload.course_key),
+            productKey: boundCompanyProductKey ?? asString(payload.product_key),
+            issuerKind,
+            issuerOrganizationId,
+            audience: syncAudience,
+            locale: asString(payload.locale) ?? "en",
+            published: true,
+          });
+          sellerCatalog = sync.ok
+            ? { ok: true, course_key: sync.courseKey, csp_course_id: sync.cspCourseId }
+            : {
+                ok: false,
+                error: sync.error,
+                rpc_unavailable: sync.rpcUnavailable === true,
+              };
+        }
+        const categoryId = asString(payload.category_id);
+        if (categoryId) {
+          await supabase.rpc("assign_academy_studio_course_category", {
+            p_course_id: studioCourseId,
+            p_category_id: categoryId,
+          });
+        }
+        const actionRow = (data ?? {}) as { ok?: boolean; title?: string };
+        const sellerSyncFailed = Boolean(sellerCatalog && sellerCatalog.ok === false);
+        if (actionRow.ok !== false && !sellerSyncFailed) {
+          publishNotice = await notifyAcademyCoursePublished(supabase, {
+            courseId: studioCourseId,
+            courseTitle: asString(payload.title) ?? actionRow.title ?? studioCourseId,
+            issuerKind,
+            actionHref: `/app/academy/courses/${studioCourseId}`,
+            locale: asString(payload.locale) ?? "en",
+          });
+        }
       }
     }
 
@@ -125,11 +184,12 @@ export async function POST(request: Request) {
       return NextResponse.json({
         action: data,
         seller_catalog: sellerCatalog,
+        publish_notice: publishNotice,
         center: parseAcademyStudioCenter(refresh.data),
       });
     }
 
-    return NextResponse.json({ action: data, seller_catalog: sellerCatalog });
+    return NextResponse.json({ action: data, seller_catalog: sellerCatalog, publish_notice: publishNotice });
   } catch {
     return NextResponse.json({ error: "Academy action failed" }, { status: 500 });
   }

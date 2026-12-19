@@ -731,7 +731,8 @@
     "sales": "Ventas",
     "emailStudio": "Estudio de correo",
     "masterEngineInventory": "Motores principales",
-    "controlCenter": "Centro de control"
+    "controlCenter": "Centro de control",
+    "platformAcademyStudio": "Academy Studio"
   },
   "kompisAi": {
     "title": "Buddy AI",
@@ -4916,141 +4917,162 @@
   },
   "academyStudio": {
     "title": "Aipify Academy Studio",
-    "subtitle": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
-    "loading": "Preparing Academy Studio…",
-    "back": "Volver a la Plataforma",
-    "principle": "Learning builds trust. Certification builds confidence. You decide what ships.",
-    "emptyState": "No learning content available yet.",
-    "emptyStateTitle": "No learning content available yet",
-    "emptyStateDescription": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
-    "createFirstProgram": "Create first academy program",
-    "viewDocumentation": "View documentation",
+    "subtitle": "Cree y organice el aprendizaje de Aipify para usuarios de APP y vendedores autorizados.",
+    "loading": "Cargando Academy Studio…",
+    "back": "Volver a Plataforma",
+    "principle": "El aprendizaje genera confianza. Usted decide qué se publica.",
+    "emptyState": "Aún no hay contenido de aprendizaje",
+    "emptyStateTitle": "Aún no hay contenido de aprendizaje",
+    "emptyStateDescription": "Cree una categoría y después un curso general o un curso de certificación para el público seleccionado.",
+    "createFirstProgram": "Crear el primer programa de Academy",
+    "viewDocumentation": "Ver documentación",
     "overview": {
-      "activeCourses": "Active courses",
-      "certifiedUsers": "Certified users",
-      "expiringCertifications": "Expiring certifications",
-      "completionRate": "Completion rate",
-      "coursesRequiringReview": "Courses requiring review",
-      "recommendedImprovements": "Recommended improvements"
+      "activeCourses": "Cursos activos",
+      "certifiedUsers": "Usuarios certificados",
+      "expiringCertifications": "Certificaciones por vencer",
+      "completionRate": "Tasa de finalización",
+      "coursesRequiringReview": "Cursos que requieren revisión",
+      "recommendedImprovements": "Mejoras recomendadas"
     },
     "sections": {
-      "overview": "Overview",
-      "courses": "Courses",
-      "builder": "Course builder",
-      "modules": "Modules",
-      "assessments": "Assessments",
-      "analytics": "Analytics",
-      "recommendations": "Recommendations",
-      "audit": "Audit log",
-      "workflow": "Production workflow",
-      "production": "Video production",
-      "exports": "Exports"
+      "overview": "Resumen",
+      "courses": "Cursos",
+      "builder": "Constructor de cursos",
+      "modules": "Módulos",
+      "assessments": "Evaluaciones",
+      "analytics": "Análisis",
+      "recommendations": "Recomendaciones",
+      "audit": "Registro de auditoría",
+      "workflow": "Flujo de publicación",
+      "production": "Producción de vídeo",
+      "exports": "Exportaciones",
+      "categories": "Categorías",
+      "participants": "Participantes",
+      "certificates": "Certificados",
+      "materials": "Materiales",
+      "settings": "Ajustes"
     },
     "table": {
-      "title": "Title",
-      "audience": "Audience",
-      "difficulty": "Difficulty",
-      "language": "Language",
-      "duration": "Duration",
-      "status": "Status",
-      "threshold": "Pass threshold",
-      "modules": "Modules",
-      "actions": "Actions"
+      "title": "Título",
+      "audience": "Público",
+      "difficulty": "Nivel",
+      "language": "Idioma",
+      "duration": "Duración",
+      "status": "Estado",
+      "threshold": "Umbral de aprobación",
+      "modules": "Módulos",
+      "actions": "Acciones"
     },
     "audiences": {
-      "growth_partners": "Growth Partners",
-      "customers": "Customers",
-      "enterprise_administrators": "Enterprise administrators",
-      "internal_employees": "Internal employees",
-      "support_teams": "Support teams",
-      "growth_partner_managers": "Growth Partner managers"
+      "growth_partners": "Vendedores de Aipify",
+      "customers": "Clientes de APP",
+      "enterprise_administrators": "Administradores empresariales",
+      "internal_employees": "Empleados internos",
+      "support_teams": "Equipos de soporte",
+      "growth_partner_managers": "Responsables de vendedores"
     },
     "difficulties": {
-      "beginner": "Beginner",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced",
-      "expert": "Expert"
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado",
+      "expert": "Experto"
     },
     "moduleTypes": {
-      "video_lesson": "Video lesson",
-      "reading": "Reading",
-      "interactive_question": "Interactive question",
-      "scenario_exercise": "Scenario exercise",
-      "assessment": "Assessment",
-      "practical_task": "Practical task"
+      "video_lesson": "Lección en vídeo",
+      "reading": "Lectura",
+      "interactive_question": "Pregunta interactiva",
+      "scenario_exercise": "Ejercicio de escenario",
+      "assessment": "Evaluación",
+      "practical_task": "Tarea práctica"
     },
     "questionTypes": {
-      "multiple_choice": "Multiple choice",
-      "true_false": "True / false",
-      "scenario_based": "Scenario based",
-      "practical_validation": "Practical validation"
+      "multiple_choice": "Opción múltiple",
+      "true_false": "Verdadero / falso",
+      "scenario_based": "Basado en escenario",
+      "practical_validation": "Validación práctica"
     },
     "certStatuses": {
-      "not_started": "Not started",
-      "in_progress": "In progress",
-      "certified": "Certified",
-      "expired": "Expired",
-      "suspended": "Suspended"
+      "not_started": "No iniciado",
+      "in_progress": "En curso",
+      "certified": "Certificado",
+      "expired": "Caducado",
+      "suspended": "Suspendido"
     },
     "courseStatuses": {
-      "draft": "Draft",
-      "published": "Published",
-      "archived": "Archived"
+      "draft": "Borrador",
+      "published": "Publicado",
+      "archived": "Archivado"
     },
     "workflowSteps": {
-      "define_audience": "Define audience",
-      "define_objective": "Define objective",
-      "generate_outline": "Generate outline",
-      "generate_materials": "Generate materials",
-      "publish_certification": "Publish certification"
+      "define_audience": "Definir público",
+      "define_objective": "Definir objetivo",
+      "generate_outline": "Generar esquema",
+      "generate_materials": "Generar materiales",
+      "publish_certification": "Publicar certificación"
     },
     "languages": {
-      "en": "English",
-      "no": "Norwegian",
-      "sv": "Swedish",
-      "da": "Danish"
+      "en": "Inglés",
+      "no": "Noruego",
+      "sv": "Sueco",
+      "da": "Danés",
+      "pl": "Polaco",
+      "uk": "Ucraniano",
+      "es": "Español"
     },
     "recommendations": {
-      "updateOutdated": "Update outdated course material ({count} courses)",
-      "clarifyTopics": "Clarify topics with low completion ({count} modules)",
-      "newCourse": "Consider a new certification program",
-      "refresherTraining": "Schedule refresher training ({count} certifications expiring)"
+      "updateOutdated": "Actualice el material desfasado ({count} cursos)",
+      "clarifyTopics": "Aclare los temas con baja finalización ({count} módulos)",
+      "newCourse": "Considere un nuevo programa de certificación",
+      "refresherTraining": "Programe una actualización ({count} certificaciones por vencer)"
     },
     "analytics": {
-      "completionRate": "Completion rate",
-      "passRate": "Pass rate",
-      "averageScore": "Average score",
-      "dropOffRate": "Module drop-off rate",
-      "difficultQuestions": "Most difficult questions",
-      "retraining": "Retraining opportunities"
+      "completionRate": "Tasa de finalización",
+      "passRate": "Tasa de aprobación",
+      "averageScore": "Puntuación media",
+      "dropOffRate": "Abandono por módulo",
+      "difficultQuestions": "Preguntas más difíciles",
+      "retraining": "Necesidad de nueva formación"
     },
     "quickActions": {
-      "createCourse": "Create course",
-      "generateOutline": "Generate outline",
-      "generateMaterials": "Generate materials",
-      "generateQuiz": "Generate quiz",
-      "publishCourse": "Publish course",
-      "exportFiverr": "Export production package",
-      "startCourse": "Start course"
+      "createCourse": "Crear curso",
+      "createCategory": "Crear categoría",
+      "generateOutline": "Generar esquema",
+      "generateMaterials": "Generar materiales",
+      "generateQuiz": "Generar cuestionario",
+      "publishCourse": "Publicar curso",
+      "exportFiverr": "Exportar paquete de producción",
+      "startCourse": "Iniciar curso"
     },
     "workflow": {
-      "title": "From concept to certified program",
-      "step1": "Define audience and objective",
-      "step2": "Generate structured outline",
-      "step3": "Create materials and assessments",
-      "step4": "Review and refine content",
-      "step5": "Publish and certify"
+      "title": "Del borrador al aprendizaje publicado",
+      "step1": "Elija categoría y público",
+      "step2": "Redacte el esquema del curso",
+      "step3": "Añada materiales y evaluaciones",
+      "step4": "Revise el contenido",
+      "step5": "Publique para el público seleccionado"
     },
     "export": {
-      "fiverrTitle": "Production export",
-      "fiverrHint": "Structured package for external video production partners."
+      "fiverrTitle": "Exportación de producción",
+      "fiverrHint": "Paquete estructurado para socios externos de producción de vídeo."
     },
-    "youDecide": "You decide what publishes — Aipify prepares and recommends.",
+    "youDecide": "Usted decide qué se publica. Aipify prepara y recomienda.",
     "sellerCatalog": {
-      "synced": "Curso publicado en el catálogo de la Academia para vendedores.",
-      "syncPending": "Curso publicado en Studio. La sincronización del catálogo de vendedores se activará cuando Core sync esté habilitado.",
-      "syncFailed": "Curso publicado en Studio, pero la sincronización del catálogo de vendedores no se completó. Inténtelo de nuevo o contacte con soporte de Platform.",
+      "synced": "Curso publicado en el catálogo Academy de vendedores.",
+      "syncPending": "Curso publicado en Studio. La sincronización con el catálogo de vendedores se activará cuando Core esté habilitado.",
+      "syncFailed": "Curso publicado en Studio, pero la sincronización con el catálogo de vendedores no se completó. Inténtelo de nuevo o contacte con soporte de Plataforma.",
       "courseKey": "Clave del catálogo de vendedores: {key}"
-    }
+    },
+    "categoriesHelp": "Cree y organice categorías para los cursos que publica.",
+    "categoriesEmpty": "Aún no hay categorías. Cree una categoría antes de publicar un curso nuevo.",
+    "categoriesUnavailable": "La administración de categorías aún no está disponible. Inténtelo de nuevo cuando se activen las categorías de Academy.",
+    "participantsEmpty": "Aún no hay registros de participantes para esta Academy.",
+    "certificatesHelp": "Los certificados emitidos conservan el emisor, el destinatario y el historial de verificación originales.",
+    "materialsHelp": "Vincule documentos y medios aprobados de las bibliotecas de conocimiento y materiales existentes.",
+    "settingsHelp": "Academy usa el perfil, el público y las reglas de licencia existentes de la empresa. Aquí no se crea un registro de empresa aparte.",
+    "courseTypes": {
+      "general": "Aprendizaje general",
+      "certification": "Curso de certificación"
+    },
+    "audienceBoth": "Clientes de APP y vendedores"
   }
 }

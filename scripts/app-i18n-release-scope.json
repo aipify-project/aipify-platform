@@ -58,6 +58,11 @@
     ]
   },
   "brandKeys": {
+    "customer-app/academy.json:aipifyAcademy.title": "Aipify Academy",
+    "customer-app/academy.json:aipifyAcademy.overviewTitle": "Aipify Academy",
+    "customer-app/academy.json:aipifyAcademy.issuerAipify": "Aipify",
+    "customer-app/academy.json:academyMarketing.tabAcademy": "Academy",
+    "customer-app/academy.json:academyMarketing.academyTitle": "Academy",
     "customer-app/customerCatalog.json:customerCatalog.kompis": "Buddy",
     "customer-app/customerCatalog.json:customerCatalog.voice": "Aipify Voice",
     "customer-app/customerCatalog.json:customerCatalog.kompisWebTitle": "Buddy Web",

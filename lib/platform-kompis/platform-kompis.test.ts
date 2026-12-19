@@ -43,6 +43,17 @@ test("page context updates across platform panels", () => {
   assert.notEqual(b.pageId, c.pageId);
 });
 
+test("page context covers Academy learner and studio surfaces", () => {
+  const academy = resolvePlatformKompisPageContext("/app/academy");
+  const studio = resolvePlatformKompisPageContext("/app/academy/studio");
+  const course = resolvePlatformKompisPageContext("/app/academy/courses/course-1");
+  const platform = resolvePlatformKompisPageContext("/platform/academy");
+  assert.equal(academy.pageId, "aipifyAcademy");
+  assert.equal(studio.pageId, "academyStudio");
+  assert.equal(course.pageId, "aipifyAcademyCourse");
+  assert.equal(platform.pageId, "platformAcademyStudio");
+});
+
 test("page context covers app partners and sales surfaces", () => {
   const app = resolvePlatformKompisPageContext("/app/settings/billing");
   const partnersA = resolvePlatformKompisPageContext("/partners/leads");

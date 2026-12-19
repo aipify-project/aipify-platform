@@ -317,7 +317,7 @@
     "platformComplianceGovernanceCenter": "Compliance-center",
     "platformPlaybookCenter": "Playbooks",
     "platformHealthOperationsCenter": "Platformsundhed",
-    "platformAcademyStudio": "Growth Partner Academy",
+    "platformAcademyStudio": "Academy Studio",
     "skillsMarketplace": "Skills Marketplace",
     "companionMarketplace": "Companion Marketplace",
     "skillGovernancePipeline": "Skill Governance Pipeline",
@@ -10962,141 +10962,162 @@
   },
   "academyStudio": {
     "title": "Aipify Academy Studio",
-    "subtitle": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
-    "loading": "Preparing Academy Studio…",
+    "subtitle": "Opret og organisér Aipify-læring til APP-brugere og relevante sælgere.",
+    "loading": "Indlæser Academy Studio…",
     "back": "Tilbage til Platform",
-    "principle": "Learning builds trust. Certification builds confidence. You decide what ships.",
-    "emptyState": "No learning content available yet.",
-    "emptyStateTitle": "No learning content available yet",
-    "emptyStateDescription": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
-    "createFirstProgram": "Create first academy program",
-    "viewDocumentation": "View documentation",
+    "principle": "Læring bygger tillid. Du beslutter, hvad der udgives.",
+    "emptyState": "Intet læringsindhold endnu",
+    "emptyStateTitle": "Intet læringsindhold endnu",
+    "emptyStateDescription": "Opret en kategori og derefter et almindeligt kursus eller et certificeringskursus for den valgte målgruppe.",
+    "createFirstProgram": "Opret første Academy-program",
+    "viewDocumentation": "Se dokumentation",
     "overview": {
-      "activeCourses": "Active courses",
-      "certifiedUsers": "Certified users",
-      "expiringCertifications": "Expiring certifications",
-      "completionRate": "Completion rate",
-      "coursesRequiringReview": "Courses requiring review",
-      "recommendedImprovements": "Recommended improvements"
+      "activeCourses": "Aktive kurser",
+      "certifiedUsers": "Certificerede brugere",
+      "expiringCertifications": "Certificeringer der udløber",
+      "completionRate": "Fuldførelsesgrad",
+      "coursesRequiringReview": "Kurser der skal gennemgås",
+      "recommendedImprovements": "Anbefalede forbedringer"
     },
     "sections": {
-      "overview": "Overview",
-      "courses": "Courses",
-      "builder": "Course builder",
-      "modules": "Modules",
-      "assessments": "Assessments",
-      "analytics": "Analytics",
-      "recommendations": "Recommendations",
-      "audit": "Audit log",
-      "workflow": "Production workflow",
-      "production": "Video production",
-      "exports": "Exports"
+      "overview": "Oversigt",
+      "courses": "Kurser",
+      "builder": "Kursusbygger",
+      "modules": "Moduler",
+      "assessments": "Vurderinger",
+      "analytics": "Analyse",
+      "recommendations": "Anbefalinger",
+      "audit": "Revisionslog",
+      "workflow": "Udgivelsesforløb",
+      "production": "Videoproduktion",
+      "exports": "Eksporter",
+      "categories": "Kategorier",
+      "participants": "Deltagere",
+      "certificates": "Certifikater",
+      "materials": "Materiale",
+      "settings": "Indstillinger"
     },
     "table": {
-      "title": "Title",
-      "audience": "Audience",
-      "difficulty": "Difficulty",
-      "language": "Language",
-      "duration": "Duration",
+      "title": "Titel",
+      "audience": "Målgruppe",
+      "difficulty": "Niveau",
+      "language": "Sprog",
+      "duration": "Varighed",
       "status": "Status",
-      "threshold": "Pass threshold",
-      "modules": "Modules",
-      "actions": "Actions"
+      "threshold": "Beståelsesgrænse",
+      "modules": "Moduler",
+      "actions": "Handlinger"
     },
     "audiences": {
-      "growth_partners": "Growth Partners",
-      "customers": "Customers",
-      "enterprise_administrators": "Enterprise administrators",
-      "internal_employees": "Internal employees",
-      "support_teams": "Support teams",
-      "growth_partner_managers": "Growth Partner managers"
+      "growth_partners": "Aipify-sælgere",
+      "customers": "APP-kunder",
+      "enterprise_administrators": "Virksomhedsadministratorer",
+      "internal_employees": "Interne medarbejdere",
+      "support_teams": "Supportteams",
+      "growth_partner_managers": "Sælgerledere"
     },
     "difficulties": {
-      "beginner": "Beginner",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced",
-      "expert": "Expert"
+      "beginner": "Begynder",
+      "intermediate": "Øvet",
+      "advanced": "Avanceret",
+      "expert": "Ekspert"
     },
     "moduleTypes": {
-      "video_lesson": "Video lesson",
-      "reading": "Reading",
-      "interactive_question": "Interactive question",
-      "scenario_exercise": "Scenario exercise",
-      "assessment": "Assessment",
-      "practical_task": "Practical task"
+      "video_lesson": "Videolektion",
+      "reading": "Læsning",
+      "interactive_question": "Interaktivt spørgsmål",
+      "scenario_exercise": "Scenarieøvelse",
+      "assessment": "Vurdering",
+      "practical_task": "Praktisk opgave"
     },
     "questionTypes": {
       "multiple_choice": "Multiple choice",
-      "true_false": "True / false",
-      "scenario_based": "Scenario based",
-      "practical_validation": "Practical validation"
+      "true_false": "Sandt / falsk",
+      "scenario_based": "Scenariebaseret",
+      "practical_validation": "Praktisk validering"
     },
     "certStatuses": {
-      "not_started": "Not started",
-      "in_progress": "In progress",
-      "certified": "Certified",
-      "expired": "Expired",
-      "suspended": "Suspended"
+      "not_started": "Ikke startet",
+      "in_progress": "I gang",
+      "certified": "Certificeret",
+      "expired": "Udløbet",
+      "suspended": "Suspenderet"
     },
     "courseStatuses": {
-      "draft": "Draft",
-      "published": "Published",
-      "archived": "Archived"
+      "draft": "Kladde",
+      "published": "Udgivet",
+      "archived": "Arkiveret"
     },
     "workflowSteps": {
-      "define_audience": "Define audience",
-      "define_objective": "Define objective",
-      "generate_outline": "Generate outline",
-      "generate_materials": "Generate materials",
-      "publish_certification": "Publish certification"
+      "define_audience": "Definer målgruppe",
+      "define_objective": "Definer mål",
+      "generate_outline": "Lav disposition",
+      "generate_materials": "Lav materiale",
+      "publish_certification": "Udgiv certificering"
     },
     "languages": {
-      "en": "English",
-      "no": "Norwegian",
-      "sv": "Swedish",
-      "da": "Danish"
+      "en": "Engelsk",
+      "no": "Norsk",
+      "sv": "Svensk",
+      "da": "Dansk",
+      "pl": "Polsk",
+      "uk": "Ukrainsk",
+      "es": "Spansk"
     },
     "recommendations": {
-      "updateOutdated": "Update outdated course material ({count} courses)",
-      "clarifyTopics": "Clarify topics with low completion ({count} modules)",
-      "newCourse": "Consider a new certification program",
-      "refresherTraining": "Schedule refresher training ({count} certifications expiring)"
+      "updateOutdated": "Opdater forældet kursusmateriale ({count} kurser)",
+      "clarifyTopics": "Afklar emner med lav fuldførelse ({count} moduler)",
+      "newCourse": "Overvej et nyt certificeringsprogram",
+      "refresherTraining": "Planlæg genopfriskning ({count} certificeringer udløber)"
     },
     "analytics": {
-      "completionRate": "Completion rate",
-      "passRate": "Pass rate",
-      "averageScore": "Average score",
-      "dropOffRate": "Module drop-off rate",
-      "difficultQuestions": "Most difficult questions",
-      "retraining": "Retraining opportunities"
+      "completionRate": "Fuldførelsesgrad",
+      "passRate": "Beståelsesrate",
+      "averageScore": "Gennemsnitlig score",
+      "dropOffRate": "Frafald pr. modul",
+      "difficultQuestions": "Sværeste spørgsmål",
+      "retraining": "Behov for ny oplæring"
     },
     "quickActions": {
-      "createCourse": "Create course",
-      "generateOutline": "Generate outline",
-      "generateMaterials": "Generate materials",
-      "generateQuiz": "Generate quiz",
-      "publishCourse": "Publish course",
-      "exportFiverr": "Export production package",
-      "startCourse": "Start course"
+      "createCourse": "Opret kursus",
+      "createCategory": "Opret kategori",
+      "generateOutline": "Lav disposition",
+      "generateMaterials": "Lav materiale",
+      "generateQuiz": "Lav quiz",
+      "publishCourse": "Udgiv kursus",
+      "exportFiverr": "Eksporter produktionspakke",
+      "startCourse": "Start kursus"
     },
     "workflow": {
-      "title": "From concept to certified program",
-      "step1": "Define audience and objective",
-      "step2": "Generate structured outline",
-      "step3": "Create materials and assessments",
-      "step4": "Review and refine content",
-      "step5": "Publish and certify"
+      "title": "Fra kladde til udgivet læring",
+      "step1": "Vælg kategori og målgruppe",
+      "step2": "Skriv kursusdisposition",
+      "step3": "Tilføj materiale og vurderinger",
+      "step4": "Gennemgå indholdet",
+      "step5": "Udgiv til den valgte målgruppe"
     },
     "export": {
-      "fiverrTitle": "Production export",
-      "fiverrHint": "Structured package for external video production partners."
+      "fiverrTitle": "Produktionseksport",
+      "fiverrHint": "Struktureret pakke til eksterne videoproduktionspartnere."
     },
-    "youDecide": "You decide what publishes — Aipify prepares and recommends.",
+    "youDecide": "Du beslutter, hvad der udgives. Aipify forbereder og anbefaler.",
     "sellerCatalog": {
-      "synced": "Kurset er publiceret til sælgerakademi-kataloget.",
-      "syncPending": "Kurset er publiceret i Studio. Synk til sælgerkataloget aktiveres, når Core-synk er slået til.",
-      "syncFailed": "Kurset er publiceret i Studio, men synk til sælgerkataloget blev ikke fuldført. Prøv igen eller kontakt Platform-support.",
-      "courseKey": "Sælgerkatalognøgle: {key}"
-    }
+      "synced": "Kurset er udgivet til sælgernes Academy-katalog.",
+      "syncPending": "Kurset er udgivet i Studio. Synk til sælgerkataloget aktiveres, når Core-synk er slået til.",
+      "syncFailed": "Kurset er udgivet i Studio, men synk til sælgerkataloget blev ikke fuldført. Prøv igen eller kontakt Platform-support.",
+      "courseKey": "Nøgle i sælgerkatalog: {key}"
+    },
+    "categoriesHelp": "Opret og organisér kategorier for de kurser, du udgiver.",
+    "categoriesEmpty": "Ingen kategorier endnu. Opret en kategori, før du udgiver et nyt kursus.",
+    "categoriesUnavailable": "Kategoriadministration er ikke tilgængelig endnu. Prøv igen, når Academy-kategorier er aktiveret.",
+    "participantsEmpty": "Ingen deltagerposter er tilgængelige for dette Academy endnu.",
+    "certificatesHelp": "Udstedte certifikater beholder oprindelig udsteder, modtager og verifikationshistorik.",
+    "materialsHelp": "Knyt godkendte dokumenter og medier fra eksisterende videns- og materialebiblioteker.",
+    "settingsHelp": "Academy bruger den eksisterende virksomhedsprofil, målgruppe og licensregler. Der oprettes ingen separat virksomhedspost her.",
+    "courseTypes": {
+      "general": "Almindelig læring",
+      "certification": "Certificeringskursus"
+    },
+    "audienceBoth": "APP-kunder og sælgere"
   }
 }
