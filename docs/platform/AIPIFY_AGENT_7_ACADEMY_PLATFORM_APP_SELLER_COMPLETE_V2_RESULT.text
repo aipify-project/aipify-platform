@@ -15,10 +15,15 @@ AUTHENTICATED_PRODUCTION_E2E=false
 OWNER_E2E=false
 OVERALL_COMPLETE=false
 AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+STAGING_SQL_APPLIED=false
+PRODUCTION_SQL_APPLIED=false
 
 Ordinary Academy UI, catalog, Studio, enroll/player, marketing shortcut,
 Kompis page context and notification fallback code is LIVE on both
-Production Vercel projects. Protected V2 SQL was not applied. No merchant
+Production Vercel projects. The owner quoted both V2 SQL tokens and the
+approved checksums matched. Staging apply of that exact package failed
+because Staging Core does not have the Phase 94 Academy learner type
+academy_settings. Production SQL was therefore not applied. No merchant
 identity, organization number, product, terms, landing, membership, course
 publication, certificate, or notification was invented. Suspended partners
 were not reactivated. The already applied company issuer/questions SQL was
@@ -30,18 +35,15 @@ not reapplied.
 PR: https://github.com/aipify-project/aipify-platform/pull/1188
 Feature SHA: 85762214b91e7fe12ef4644d2f883d8d5fe6c49c
 Merge SHA: f9b1288b6fc5796c82b5c44a0cc034b90ff8bc8e
-origin/main: f9b1288b6 Merge pull request #1188
+Current origin/main at this RESULT: d4094f2fc8186553e1e927b6157c692ceeeec560
 
-Production – aipify-platform: success
-  deployment 8685968307
-  dpl_2KpxRKpXe7ZX4rcLdWaRXmNAmd9q
-Production – aipify-platform-iz5z: success
-  deployment 8685974323
-  dpl_AeA8zVjdyd71diraPSd5FJZBpe9o
+Ordinary Academy V2 code remains on main after later unrelated merges.
+This SQL pass did not change ordinary application code and did not start
+a new Production deploy.
 
-Live app.aipify.ai HTML after deploy references dpl_2KpxRKpXe7ZX4rcLdWaRXmNAmd9q.
-Live aipify.ai HTML after deploy references dpl_AeA8zVjdyd71diraPSd5FJZBpe9o.
-Required preview checks on PR #1188 passed for both Vercel projects before merge.
+Prior Production evidence after PR #1188:
+  aipify-platform deployment 8685968307 · dpl_2KpxRKpXe7ZX4rcLdWaRXmNAmd9q
+  aipify-platform-iz5z deployment 8685974323 · dpl_AeA8zVjdyd71diraPSd5FJZBpe9o
 
 APP i18n release vs db72078ac563452a955024d1461a43bf6709b3d6:
   PASS · 83954 known missing keys · 0 new · 0 resolved
@@ -159,6 +161,7 @@ Read-only Production Core, names omitted:
   V2 categories RPC present: false
   V2 Studio enroll RPC present: false
   V2 notify fanout RPC present: false
+  Phase 94 dashboard still seeds on read: true
 
 Core catalog and exam persist still return partner_not_found when the
 authenticated user has no csp_partner_profiles row.
@@ -196,9 +199,14 @@ can create a tenant category and general course. Do not invent Production
 courses solely to satisfy this RESULT.
 
 ================================================================================
-7. PROTECTED SQL — NOT APPLIED
+7. PROTECTED SQL — STAGING APPLY FAILED · PRODUCTION NOT APPLIED
 ================================================================================
-This RESULT is not a SQL YES.
+Owner tokens received:
+  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+
+Production approval remained conditional on Staging gates. Staging gates
+did not pass, so Production was not applied.
 
 YES pack:
   docs/platform/AIPIFY_AGENT_7_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2_YES_PACK.text
@@ -206,9 +214,11 @@ YES pack:
 FORWARD
   supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2.sql
   SHA256: ce0ef18f7be5276f0cac21c39d0167262bea0e7b03cc92e0cac8650680272c42
+  MATCH local and origin/main: YES
 ROLLBACK
   supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2_rollback.sql
   SHA256: a223b6daaca585e7eb400cfa08b86e713af91ffabbc00cfaa50ba864e271a6d1
+  MATCH local and origin/main: YES
 
 Feature commit SHA: 85762214b91e7fe12ef4644d2f883d8d5fe6c49c
 YES pack commit SHA: 837ad0a07475602fe3da74b2abf9d29379a3162e
@@ -218,16 +228,40 @@ Direct file links:
   https://github.com/aipify-project/aipify-platform/blob/85762214b91e7fe12ef4644d2f883d8d5fe6c49c/supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2_rollback.sql
   https://github.com/aipify-project/aipify-platform/blob/837ad0a07475602fe3da74b2abf9d29379a3162e/docs/platform/AIPIFY_AGENT_7_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2_YES_PACK.text
 
-Staging token, apply first:
-  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
-Production token, only after Staging gates:
-  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+Readonly preflight required by the YES pack passed on Staging and Production:
+  publisher-roles RPCs present
+  presence_notifications and record_presence_notification present
+  companies.is_platform present
+  organizations and organization_users present
+
+Staging apply of the exact approved forward file:
+  env = auedugihkduoaikfusqe
+  result = FAILED
+  ERROR 42704: type "public.academy_settings" does not exist
+  get_academy_dashboard() declares v_settings public.academy_settings
+  Management API apply was transactional; Staging V2 objects remain absent
+  Studio seed function still inserts Growth Partner demo courses
+
+Staging Core currently also lacks:
+  academy_courses, academy_learning_paths, academy_course_progress,
+  get_academy_dashboard, Phase 94 _aac_* helpers,
+  decision_explanations, aipify_knowledge_categories, _tacc_log_audit
+
+Those missing historical objects are outside this approved package.
+They were not created. The approved SQL was not modified.
+
+Production Core already has academy_settings and get_academy_dashboard,
+so the same file would compile there. Production apply was withheld
+because Staging gates did not pass.
+
+Staging verify gates 1–6: NOT RUN
+Rollback: NOT RUN
 
 Do not reapply YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
 (SHA256 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5).
 
-Until that pack is applied:
-  Phase 94 dashboard reads can still write seed rows in Core
+Until a Staging-applicable pack is applied:
+  Phase 94 dashboard reads can still write seed rows in Production Core
   Studio categories, learner Studio distribution, Studio enroll/complete,
     and notification fanout remain unavailable
   ordinary UI fails soft and stays honest
@@ -235,6 +269,16 @@ Until that pack is applied:
 ================================================================================
 8. REMAINING HANDOFF
 ================================================================================
+Owner SQL:
+  this approved package cannot complete Staging gates on the current
+  Staging Core. A later exact YES is required before either:
+    1) applying the missing historical Academy learner schema to Staging
+       and then reapplying this same checksum-bound package, or
+    2) approving a revised checksum-bound package that compiles on Staging
+       without academy_settings.
+  This RESULT is not that YES. Production apply of the current package
+  stays blocked until Staging gates pass.
+
 Agent 2:
   the Production merchant TENANT still needs its real registered organization
   number on the existing Core company profile. Do not copy Aipify Group AS
@@ -259,4 +303,5 @@ Owner:
   Learning → Exam → company A4 → QR → signature when merchant prerequisites
   exist. Authenticated visual QA remains blocked until that session exists.
 
-No protected SQL was applied in this pass.
+No Production SQL was applied in this pass. Staging SQL was attempted and
+failed closed. OVERALL_COMPLETE=false.
