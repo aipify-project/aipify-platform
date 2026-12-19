@@ -9,7 +9,11 @@ import {
   buildCspExamLabels,
   buildCspLessonsLabels,
 } from "@/lib/partners-portal/csp-workspace-labels";
-import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  isMerchantSellerAccess,
+  MERCHANT_SELLER_HOME_PATH,
+  shouldUseTenantCommercialOwnerSurface,
+} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -62,6 +66,9 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/marketing?tab=learning");
+  }
+  if (isMerchantSellerAccess(access)) {
+    redirect(MERCHANT_SELLER_HOME_PATH);
   }
 
   const locale = await getLocale();

@@ -23,3 +23,13 @@ export function shouldUseTenantCommercialOwnerSurface(
     access.authorizedSources.includes("growth");
   return !hasSellerIdentity;
 }
+
+/** Company seller without an Aipify seller identity. */
+export function isMerchantSellerAccess(
+  access: CommercialPanelAccess,
+): access is AllowedCommercialAccess & { source: "tenant_seller" } {
+  return access.kind === "allowed" && access.source === "tenant_seller";
+}
+
+/** Canonical company-seller landing. Never send this actor to Aipify seller hosts. */
+export const MERCHANT_SELLER_HOME_PATH = "/app/sales-partner/products" as const;

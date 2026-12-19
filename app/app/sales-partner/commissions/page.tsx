@@ -1,6 +1,10 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  isMerchantSellerAccess,
+  MERCHANT_SELLER_HOME_PATH,
+  shouldUseTenantCommercialOwnerSurface,
+} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 /**
  * Commission / earnings / monthly history / payouts overview.
@@ -17,6 +21,9 @@ export default async function SalesPartnerCommissionsPage() {
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/sales?tab=commissions");
+  }
+  if (isMerchantSellerAccess(access)) {
+    redirect(MERCHANT_SELLER_HOME_PATH);
   }
 
   const PartnersSettlement = (await import("@/app/partners/settlement/page")).default;
