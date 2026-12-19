@@ -631,3 +631,45 @@ body:has(.aipify-app-shell) .aipify-privacy-settings-trigger {
   background: #ffffff;
   padding: 0.375rem;
 }
+
+@keyframes aipify-gp-onboard-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes aipify-gp-onboard-progress {
+  0% {
+    width: 12%;
+  }
+  50% {
+    width: 68%;
+  }
+  100% {
+    width: 92%;
+  }
+}
+
+.aipify-gp-onboard-mascot {
+  animation: aipify-gp-onboard-float 2.8s ease-in-out infinite;
+}
+
+.aipify-gp-onboard-progress {
+  width: 12%;
+  animation: aipify-gp-onboard-progress 2.4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aipify-gp-onboard-mascot,
+  .aipify-gp-onboard-progress {
+    animation: none;
+  }
+
+  .aipify-gp-onboard-progress {
+    width: 72%;
+  }
+}

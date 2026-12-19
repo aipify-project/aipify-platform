@@ -50,6 +50,12 @@ export type GrowthPartnerFormLabels = {
   signedInHint: string;
   /** Shown only when the visitor is not signed in. */
   signedOutHint?: string;
+  onboardingThanks: string;
+  onboardingThanksFallback: string;
+  onboardingSetup: string;
+  onboardingKompis: string;
+  onboardingProgressLabel: string;
+  onboardingMascotAlt: string;
   passwordStrength: {
     weak: string;
     fair: string;

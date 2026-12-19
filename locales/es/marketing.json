@@ -668,7 +668,13 @@
         "mismatch": "Las contraseñas no coinciden"
       },
       "intro": "Cuéntanos un poco sobre ti y tu empresa. Revisamos la solicitud y te indicamos el siguiente paso.",
-      "signedOutHint": "¿Ya tiene una cuenta de Aipify? Inicie sesión para vincular su solicitud de vendedor a su cuenta existente."
+      "signedOutHint": "¿Ya tiene una cuenta de Aipify? Inicie sesión para vincular su solicitud de vendedor a su cuenta existente.",
+      "onboardingThanks": "Gracias, {firstName}.",
+      "onboardingThanksFallback": "Gracias.",
+      "onboardingSetup": "Estamos configurando su cuenta de vendedor.",
+      "onboardingKompis": "Buddy está preparando su espacio de trabajo. Espere un momento y le ayudaremos a continuar.",
+      "onboardingProgressLabel": "Configurando su cuenta de vendedor",
+      "onboardingMascotAlt": "Aipify Buddy"
     },
     "split": {
       "youBuild": {

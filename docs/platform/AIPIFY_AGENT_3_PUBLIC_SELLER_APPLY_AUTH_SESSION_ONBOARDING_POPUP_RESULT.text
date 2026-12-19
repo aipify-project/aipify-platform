@@ -1,0 +1,65 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_APPLY_AUTH_SESSION_ONBOARDING_POPUP — RESULT
+Date: 2026-12-19
+Agent: 3
+
+======================================================================
+OWNER REPRO
+======================================================================
+Owner tested live registration on 19 December at 01:04 (Europe/Oslo).
+Submission later returned "Authentication required".
+
+Production evidence (aipify.ai, Chrome):
+  2026-12-19T00:03:08Z  GET /growth-partners 200
+  2026-12-19T00:03:11Z  GET apply-draft 404 (no saved draft yet)
+  2026-12-19T00:03:37Z  GET /login 200 with concurrent token refresh 409
+  2026-12-19T00:04:23Z  POST /api/marketing/growth-partner-signup 401
+                        functionDurationMs=231
+The API 401 was prompt. The wait happened before Core persistence.
+No new growth_partner_app_profiles row was written.
+
+Root cause:
+  Public apply depended on unbounded Auth getUser() on the client and API.
+  Browser autoRefreshToken is false; /growth-partners was not session-proxied.
+  Cross-host / concurrent refresh races left the signup POST without a usable
+  cookie session. Signed-in reuse could also fall through to the hidden
+  placeholder password after session loss.
+
+======================================================================
+ORDINARY FIX (merged)
+======================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/1168
+Commit: bf4cff5294dc7e6c9b8a87a0aac33a14abe01a4f
+Merge:  74f83a10202c64ea45a9a42ff1c4ae63834fcf1a
+
+- Session-first auth for signup, draft, and continue; Auth lookup bounded.
+- Session proxy now covers /growth-partners and /seller-application.
+- Client confirms cookie session, credentials include, timeout, one 401 retry.
+- Auth errors return promptly; draft preserved; localized sign-in recovery.
+- Duplicate window recorded only after Core persist success.
+- Form start timestamp persisted across remount.
+- Premium Kompis onboarding popup; 15s minimum only after Core ok=true.
+- Success continues to /app/growth-partner (certification_required / pending).
+- Approval and certification gates unchanged. No automatic sales rights.
+
+======================================================================
+PRODUCTION SMOKE (read-only)
+======================================================================
+aipify.ai /growth-partners?lang=no 200; Norwegian onboarding copy present.
+Unauth POST /api/marketing/growth-partner-signup 401 in 0.63s.
+Unauth /seller-application/continue 307 to login resume path in 0.61s.
+Signed-in apply page restores draft; form usable at 375px.
+Live submit was not executed in this verification (no Production test write).
+growth_partner_app_profiles count = 0 · approved_like = 0
+signup still sets certification_required and pending.
+
+Popup visual: VISUAL_QA_BLOCKED for the live modal itself, because showing it
+requires a real submit. Page/form desktop + 375px checked.
+
+======================================================================
+FLAGS
+======================================================================
+OWNER_E2E = FAIL
+OVERALL_COMPLETE = false
+until the actual Production registration journey passes.
+
+END OF RESULT.

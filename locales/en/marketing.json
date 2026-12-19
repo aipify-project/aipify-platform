@@ -7415,7 +7415,13 @@
         "mismatch": "Passwords do not match"
       },
       "intro": "Tell us a little about you and your business. We review the application and let you know the next step.",
-      "signedOutHint": "Already have an Aipify account? Sign in to link your seller application to your existing account."
+      "signedOutHint": "Already have an Aipify account? Sign in to link your seller application to your existing account.",
+      "onboardingThanks": "Thank you, {firstName}!",
+      "onboardingThanksFallback": "Thank you!",
+      "onboardingSetup": "We are now setting up your seller account.",
+      "onboardingKompis": "Kompis is preparing your workspace. Please wait a moment, then we will help you continue.",
+      "onboardingProgressLabel": "Setting up your seller account",
+      "onboardingMascotAlt": "Aipify Kompis"
     },
     "split": {
       "youBuild": {

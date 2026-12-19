@@ -15,6 +15,7 @@ import {
   GP_SELLER_APPLY_DRAFT_REF_COOKIE,
 } from "@/lib/growth-partner-signup/application-draft-store";
 import { consumeSharedRateLimit } from "@/lib/public-forms/shared-rate-limit";
+import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -77,9 +78,7 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await resolveGrowthPartnerSignupUser(supabase);
 
   try {
     const saved = await saveSellerApplyDraft({
@@ -114,9 +113,7 @@ export async function GET(request: Request) {
   }
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await resolveGrowthPartnerSignupUser(supabase);
 
   try {
     const draft = await loadSellerApplyDraft({ id: parsed.id, userId: user?.id ?? null });
