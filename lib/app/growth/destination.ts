@@ -3,7 +3,7 @@ export const APP_GROWTH_DESTINATIONS = {
   "app.seller_program": "/growth-partners",
   "app.seller_workspace": "/app/sales-partner",
   "app.seller_status": "/growth-partners",
-  "app.academy": "/app/sales-partner",
+  "app.academy": "/app/academy",
   "app.help": "/app/support/knowledge",
   "app.profile": "/app/profile?tab=company",
 } as const;

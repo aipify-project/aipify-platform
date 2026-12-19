@@ -4,6 +4,7 @@ import { appGrowthSellerCardKind, resolveAppGrowthSellerState } from "./eligibil
 import { parsePublishedAppGrowthItems } from "./published";
 
 assert.equal(resolveAppGrowthDestination("app.store"), "/app/store");
+assert.equal(resolveAppGrowthDestination("app.academy"), "/app/academy");
 assert.equal(resolveAppGrowthDestination("https://evil.example"), null);
 assert.equal(appGrowthSellerCardKind("not_applied"), "recruit");
 assert.equal(appGrowthSellerCardKind("fully_eligible"), "active");

@@ -6,6 +6,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 
 export default async function AcademyPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "aipifyAcademy", [
@@ -15,6 +16,8 @@ export default async function AcademyPage() {
   const t = createTranslator(dict);
   const p = "customerApp.aipifyAcademy";
   const studio = "customerApp.academyStudio";
+  const { context } = await getRequestAppOrganizationContext();
+  const showStudio = context.state === "ready";
 
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
@@ -23,12 +26,14 @@ export default async function AcademyPage() {
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t(`${p}.title`)}</h1>
           <p className="mt-2 text-gray-600">{t(`${p}.subtitle`)}</p>
         </div>
+        {showStudio ? (
         <Link
           href="/app/academy/studio"
           className="inline-flex h-10 items-center rounded-lg bg-[#7C3AED] px-4 text-sm font-medium text-white hover:bg-[#6D28D9]"
         >
           {t(`${studio}.title`)}
         </Link>
+        ) : null}
       </div>
       <Suspense
         fallback={

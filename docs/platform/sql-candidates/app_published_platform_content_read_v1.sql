@@ -33,18 +33,19 @@ begin
             'body', coalesce(nullif(a.summary, ''), a.full_content),
             'cta_label', coalesce(a.audience_filters->>'cta_label', ''),
             'destination_key', coalesce(a.audience_filters->>'destination_key', ''),
-            'locale', coalesce(a.audience_filters->>'locale', v_locale),
+            'locale', coalesce(a.audience_filters->>'locale', a.audience_filters->>'language', v_locale),
             'placement', coalesce(a.audience_filters->>'placement', ''),
             'published_at', coalesce(a.publish_at, a.updated_at)
           ) as item
           from public.global_announcements a
           where a.status = 'published'
+            and a.audience in ('all_customers', 'trial_customers')
             and (a.publish_at is null or a.publish_at <= now())
             and (a.expire_at is null or a.expire_at > now())
             and coalesce(a.audience_filters->>'placement', '') = v_placement
             and (
-              coalesce(a.audience_filters->>'locale', '') = ''
-              or lower(a.audience_filters->>'locale') = v_locale
+              coalesce(a.audience_filters->>'locale', a.audience_filters->>'language', '') = ''
+              or lower(coalesce(a.audience_filters->>'locale', a.audience_filters->>'language')) = v_locale
             )
             and coalesce(a.audience_filters->>'destination_key', '') in (
               'app.store',
