@@ -1,0 +1,131 @@
+AIPIFY — AGENT 7 — COMPANY ACADEMY CERTIFICATE, QR, AND SIGNATURE RESULT
+19 December 2026 | AIPIFY_AGENT_7_COMPANY_ACADEMY_CERTIFICATE_QR_SIGNATURE_FINAL_V1
+
+COMPANY_A4_CERTIFICATE_COMPLETE=false
+COMPANY_QR_SIGNATURE_COMPLETE=false
+PRODUCTION_DEPLOYED=true
+OVERALL_COMPLETE=false
+AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+
+Ordinary company certificate, public verification, and Certified Seller
+Signature code is LIVE on both Production Vercel projects. The authorized
+Production company journey did not run. No merchant identity, organization
+number, logo, currency, product, terms, landing, membership, or certification
+was invented. Suspended partners were not reactivated. The already applied
+company issuer/questions SQL was not reapplied.
+
+================================================================================
+1. RELEASE
+================================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/1182
+Feature SHA: ddd667b0b1f30c5715fdc3b2e018d10fbb299f37
+Merge SHA: 72cad1671962cebd8270a421e64019277f0d8528
+origin/main: 72cad1671 Merge pull request #1182
+
+Production – aipify-platform: success
+  deployment 8684451140
+  dpl_9hjVjyEfc9fffhnsXijZ6pJc7Bbk
+Production – aipify-platform-iz5z: success
+  deployment 8684453911
+
+Live app.aipify.ai HTML after deploy references dpl_9hjVjyEfc9fffhnsXijZ6pJc7Bbk.
+Required preview checks on PR #1182 passed for both Vercel projects before merge.
+
+APP i18n release vs d7f5fc19d: PASS · 83990 known missing · 0 new · 0 resolved
+Strict global APP i18n remains existing es/pl/uk debt.
+
+================================================================================
+2. WHAT WAS IMPLEMENTED AND REUSED
+================================================================================
+Reused, not rebuilt:
+  existing A4 landscape PDF builder (842 x 595 pt)
+  existing public route /partners/academy/verify/{certificateId}
+  existing Certified Seller Signature editor
+  existing company issuer identity helper
+  existing list_seller_authorized_companies membership contract
+  existing three Aipify Academy tracks and platform certificate design
+
+Ordinary corrections released:
+  company PDF uses the course product name and company issuer; missing logo
+    stays text-only; Aipify logo is never used as company issuer
+  company logo may load from authorized HTTPS or private storage; private
+    hosts and non-HTTPS URLs are rejected
+  download and list resolve the authenticated seller certification without
+    trusting a client partner id and without Aipify overview fallback
+  membership sellers use /app/sales-partner/certificates without a CSP portal
+  public verification uses company issuer copy, hides identity on not_found,
+    and sends Cache-Control no-store
+  company-only signature omits Aipify logo and aipify.ai, uses the public
+    verification URL, and never claims Certified Aipify Sales Partner
+  company pass still does not unlock Aipify attribution copy-link
+
+Targeted contract tests: 22/22 PASS
+Typecheck: PASS
+
+================================================================================
+3. PRODUCTION FUNCTIONAL EVIDENCE
+================================================================================
+Public unknown certificate, desktop and 375px mobile:
+  page 200 · status not found · identity fields hidden
+  API 404 · Cache-Control no-store · issuerKind null · empty issuer fields
+
+Unauthenticated certificate download: 401
+Unauthenticated certificate list: 401
+
+A genuine company A4 download, scanned company QR, and company signature
+were not available. Production company_passed_certs=0.
+
+Authenticated seller certificates page redirected to login.
+No password, OTP, cookie, or token was requested or used.
+
+================================================================================
+4. LIVE PREREQUISITES AFTER DEPLOY
+================================================================================
+Read-only Production Core, names omitted:
+  merchant products published: 0
+  commission terms published: 0
+  recruitment landings published: 0
+  active tenant_commercial seller memberships: 0
+  published company courses: 0
+  passed company certifications: 0
+  TENANT organization number present: false
+  TENANT country present: true
+  CSP partner profiles: 3
+  Academy-eligible CSP partners: 0
+  suspended partners: 3
+
+Core catalog and exam persist still return partner_not_found when the
+authenticated user has no csp_partner_profiles row.
+Membership invite accept does not create that row.
+Certificate identifiers remain {productKey}-{partnerUuid}.
+
+Company PDF and public verification remain fail-closed until the issuing
+TENANT has a real organization number and country.
+
+================================================================================
+5. REMAINING HANDOFF
+================================================================================
+Agent 2:
+  the Production merchant TENANT still needs its real registered organization
+  number on the existing Core company profile. Do not copy Aipify Group AS
+  identity. Do not invent the number.
+
+Agent 1:
+  publish real merchant products, commission terms, and recruitment landing;
+  complete an ordinary invite-accept or application-approve so an authorized
+  seller membership exists. Do not invent products, publish terms on the
+  merchant's behalf, or rewrite the program_owner membership.
+
+Agent 7 protected SQL, not applied:
+  membership-only sellers still cannot list, sit, or persist company Academy
+  certification without a CSP partner row. A later exact owner YES is required
+  before any Core change that lets an authorized membership seller earn a
+  company certificate without becoming an Aipify CSP partner. Suspended
+  partners must stay ineligible. This RESULT is not that YES.
+
+Owner:
+  after those prerequisites exist, sign in through the ordinary seller entry
+  and complete Learning → Exam → company A4 → QR → signature. Authenticated
+  visual QA remains blocked until that session exists.
+
+No new protected SQL was applied in this pass.
