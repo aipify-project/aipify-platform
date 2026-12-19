@@ -1,0 +1,223 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy Staging Core Parity Functional Closure V3
+19 December 2026 | CANDIDATE ONLY — NOT APPLIED
+
+This assignment is not a SQL YES. Ordinary Academy V3 learner/catalog
+code is shipped separately. Apply Staging first, then Production, only
+after the owner quotes the exact token for this V3 pack.
+
+Do not reuse:
+  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+Those tokens bound the failed V2 files and do not authorize this pack,
+historical schema repair, or another database.
+
+Do not reapply YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+(SHA256 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5).
+
+================================================================================
+APPROVAL TOKENS (owner must quote exactly)
+================================================================================
+Staging (apply first):
+  YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+
+Production (only after Staging gates pass):
+  YES_PRODUCTION_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+
+Do not apply Production with a Staging token.
+Production SQL must not bypass Staging because Production already has
+type academy_settings.
+
+================================================================================
+PURPOSE
+================================================================================
+1) Create missing Staging Phase 94 / TTE / TACC parents from existing
+   contracts. No dummy academy_settings type. No fake _aac_* helpers.
+2) Then apply Studio/V2 categories, learner catalog, enroll/complete,
+   and notification fanout.
+3) Stop Phase 94 dashboard/briefing and Studio seed-on-read.
+4) On Production, fail closed if required legacy objects are unexpectedly
+   missing. Do not skip the Production seed-stop.
+
+Does not dummy-type academy_settings.
+Does not seed courses on apply.
+Does not delete certificates, progress, or seller status.
+Does not rewrite membership-only exam/certificate identity.
+Does not send email, SMS, or push.
+Does not reactivate suspended sellers.
+
+Membership-only Academy is not in this pack. Live
+csp_list_eligible_academy_courses(p_locale text) still returns
+partner_not_found when no CSP partner row exists, and attempts,
+exam sessions, and certificates still require partner_id.
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+  SHA256: 4c41bb3a81e33874f564dca93d226f73c825099159f95294c2a1af248253d2a4
+
+VERIFY (readonly)
+  Path: supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
+  SHA256: 89073c75c97ed62ef662fb8f016a369a3a869e781009ecb4066b553c0abfc5a8
+
+ROLLBACK
+  Path: supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+  SHA256: 762fa3bf6017f0b4414ef4d78fd3b2fa8731e65508041f0d8ea9a5835da6c2b4
+  Restores Phase 94 seed-on-read dashboard/briefing/metrics and the live
+  Studio seed function. Drops V3/V2 Studio learner RPCs. Leaves additive
+  parity tables, categories, progress history, certificates, and existing
+  Academy records.
+
+V2 files remain unchanged and must not be applied:
+  supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2.sql
+  SHA256: ce0ef18f7be5276f0cac21c39d0167262bea0e7b03cc92e0cac8650680272c42
+  supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2_rollback.sql
+  SHA256: a223b6daaca585e7eb400cfa08b86e713af91ffabbc00cfaa50ba864e271a6d1
+
+Feature commit SHA: a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed
+Ordinary merge SHA: 8b6337d7fb8909660cc586a5181ac080bc7f6c92
+YES pack commit SHA: bc27ba962f7624d66127ffe79a762dc0141e71c2
+
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+  https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/bc27ba962f7624d66127ffe79a762dc0141e71c2/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/bc27ba962f7624d66127ffe79a762dc0141e71c2/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_RESULT.text
+
+Do not apply from a local-only copy. Do not apply until the owner quotes
+the exact Staging token, then Production token after Staging gates.
+
+================================================================================
+TARGET ENVIRONMENTS
+================================================================================
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+
+Apply command after exact YES, Staging first:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+
+Verify:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
+
+Production apply only after Staging gates pass and the Production token:
+  npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+
+================================================================================
+READONLY PREFLIGHT (19.12.2026, before any V3 apply)
+================================================================================
+Shared parents present on both Cores:
+  customers, users, organizations, organization_users, companies
+  academy_studio_courses, academy_studio_modules, presence_notifications
+  csp_academy_courses, csp_academy_questions
+  _presence_tenant_for_auth, _ast284_caller_company_organization_id
+  companies.is_platform
+
+Staging schema variant: Studio without Phase 94
+  academy_settings absent
+  get_academy_dashboard absent
+  TTE / TACC parents absent
+  V2 Studio learner/category/enroll/complete/notify RPCs absent
+  category_id on studio courses absent
+  Studio seed-on-read still present
+
+Production schema variant: Phase 94 present
+  academy_settings and get_academy_dashboard present
+  dashboard/briefing still call seed-on-read
+  generate_decision_explanation and _tacc_log_audit signatures match this pack
+  V2 Studio learner/category/enroll/complete/notify RPCs absent
+  Studio seed-on-read still present
+  published platform certification keys: 3
+  canonical questions for those keys: 65
+  suspended CSP partners: 3
+  Academy-eligible CSP partners: 0
+
+Unexpected drift fail-closed:
+  academy_v3_missing_shared_parents
+  academy_v3_missing_shared_functions
+  academy_v3_missing_companies_is_platform
+  academy_v3_unexpected_phase94_drift
+  academy_v3_parity_tables_missing
+  academy_v3_parity_functions_missing
+  academy_v3_seed_on_read_still_present
+  academy_v3_studio_objects_missing
+
+decision_explanations constraint is replaced only when academy_learning
+is absent. Existing Production types that already include academy_learning
+are left unchanged.
+
+================================================================================
+APPLY ORDER
+================================================================================
+1. Confirm checksums match this pack.
+2. Confirm Staging preflight still matches the Studio-without-Phase-94 variant,
+   or fail closed on unexpected drift.
+3. Apply FORWARD on Staging only.
+4. Run VERIFY on Staging. Required true:
+     academy_settings, get_academy_dashboard, dashboard_seed_stopped,
+     briefing_seed_stopped, studio_seed_stopped, studio_learner_catalog,
+     studio_enroll, studio_complete, studio_notify, studio_categories
+     preserved_platform_course_keys = 3
+5. Run Staging functional E2E: category, general course, publish, APP
+   learner catalog without legacy 400, enroll/complete, one notification,
+   repeated GET writes no demo rows.
+6. Only then request/use the Production token.
+7. Apply FORWARD on Production. Production must execute the Phase 94
+   seed-stop. Do not skip because academy_settings already exists.
+8. Run VERIFY on Production. preserved_platform_course_keys = 3 and
+   preserved_platform_questions must remain the live baseline.
+
+Expected Staging delta:
+  Phase 94 tables/functions created if missing
+  TTE/TACC parents created if missing
+  Studio V2 objects created
+  seed-on-read disabled
+  no apply-time course/progress/certificate seed rows
+
+Expected Production delta:
+  Phase 94 objects already present are reused
+  Studio V2 objects created
+  seed-on-read disabled
+  existing Aipify certification tracks and questions preserved
+  no apply-time seed rows
+
+Idempotency: CREATE IF NOT EXISTS / create-function-if-missing for
+parity parents; Studio objects use create or replace. Reapply after a
+successful apply must not duplicate seed rows. Unexpected existing
+structure fails closed.
+
+================================================================================
+STAGING AND PRODUCTION GATES AFTER APPLY
+================================================================================
+1. get_academy_dashboard no longer inserts welcome / Growth Partner seed rows.
+2. Repeated learner catalog GET does not write demo rows.
+3. Create category + general course without product family; publish.
+4. Eligible APP learner sees the published Studio course and can enroll.
+5. Certification publish still requires product family.
+6. One presence notification per eligible tenant; retry does not duplicate.
+7. Company course is hidden from another tenant.
+8. Existing three Aipify certification tracks and 65 canonical questions remain.
+9. Membership-only seller catalog remains partner_not_found until a later
+   exact Core identity pack. Suspended sellers stay ineligible.
+10. Rollback restores seed-on-read only if explicitly approved.
+
+If a gate fails, stop the protected apply, keep Production withheld, fix
+the root cause, and issue a new checksum-bound pack. Do not reuse these
+tokens on changed files.
+
+================================================================================
+APP SOFT-WIRE ALREADY IN ORDINARY CODE
+================================================================================
+- /api/aipify/academy/learner-catalog treats a missing legacy dashboard as
+  absent schema, then merges Studio courses when that RPC exists
+- permission, JWT, and RLS errors still fail closed
+- both catalog sources missing returns 503, not a fake success catalog
+- enroll/complete try Studio RPCs first and fall through only on missing
+  Studio RPC or course_unavailable
+- briefing/dismiss distinguish missing RPC (503) from other errors (400)
+- categories GET missing RPC returns unavailable; other errors 400
+
+Until this pack is applied, Studio learner catalog/enroll/complete and
+notification fanout RPCs remain absent in Core.
