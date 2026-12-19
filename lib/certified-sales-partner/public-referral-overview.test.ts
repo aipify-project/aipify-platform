@@ -15,16 +15,25 @@ assert.equal(classifyPublicReferralToken("email-salepartner"), "invalid");
 assert.equal(classifyPublicReferralToken("../evil"), "invalid");
 
 {
+  assert.equal(
+    buildCspPublicReferralProductCards({
+      code: "csp-e31836d28c3b",
+      channel: "referral_link",
+      locale: "en",
+    }).length,
+    0,
+  );
   const cards = buildCspPublicReferralProductCards({
     code: "csp-e31836d28c3b",
     channel: "referral_link",
     locale: "en",
+    allowedProductKeys: ["kompis_web"],
   });
   assert.ok(cards.length >= 1);
   assert.ok(cards.every((c) => c.href.startsWith("/p/csp-e31836d28c3b/")));
   assert.ok(cards.every((c) => !("commission" in c)));
   assert.equal(
-    buildCspPublicReferralProductCards({ code: "bad-token" }).length,
+    buildCspPublicReferralProductCards({ code: "bad-token", allowedProductKeys: ["kompis_web"] }).length,
     0,
   );
 }

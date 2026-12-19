@@ -1414,6 +1414,14 @@
       "payment_failed": "Pago no completado",
       "checkout_cancelled": "Pago cancelado",
       "recovery_required": "Se requiere recuperación"
+    },
+    "activate": {
+      "title": "Activa tu compra",
+      "pending": "El pago debe verificarse antes de abrir el espacio.",
+      "redeem": "Activar compra",
+      "completeProfile": "El pago está verificado. Completa tu perfil para terminar la activación.",
+      "closed": "La activación no está disponible hasta que la compra esté verificada.",
+      "continueCta": "Continuar configuración"
     }
   },
   "publicKnowledge": {

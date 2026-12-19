@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import type { WorkspaceRegistrationPayload } from "@/lib/auth/registration";
+import { bindRegistrationAttribution } from "@/lib/registration/bind-registration-attribution";
 import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
 const REQUIRED_STRING_FIELDS: (keyof WorkspaceRegistrationPayload)[] = [
   "owner_full_name",
@@ -17,9 +19,7 @@ const REQUIRED_STRING_FIELDS: (keyof WorkspaceRegistrationPayload)[] = [
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUserFromSession(supabase);
 
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -81,6 +81,12 @@ export async function POST(request: Request) {
       }
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
+
+    await bindRegistrationAttribution({
+      payload: data,
+      cookieHeader: request.headers.get("cookie"),
+      customerAuthUserId: user.id,
+    });
 
     return NextResponse.json(data);
   } catch {

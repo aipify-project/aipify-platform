@@ -44,6 +44,10 @@ function readInviteAcceptLabels(dict: Record<string, unknown>): InviteAcceptLabe
       "This company has no available seller places right now.",
     ),
     errorInvalid: str(invite.errorInvalid, "This invitation link is not valid."),
+    errorEmailMismatch: str(
+      invite.errorEmailMismatch,
+      "This invitation belongs to a different email address. Sign in with the invited account.",
+    ),
     errorGeneric: str(
       invite.errorGeneric,
       "Something unexpected happened. Please try again or contact the company admin.",

@@ -5,8 +5,10 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { inviteeEmailMatchesSession } from "@/lib/sales-partner-commercial-product/invite-email-bind";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -47,6 +49,39 @@ export async function POST(request: Request) {
     }
 
     const tokenHash = createHash("sha256").update(token).digest("hex");
+
+    try {
+      const admin = createServiceRoleClient();
+      const { data: invitation } = await admin
+        .from("sales_partner_seller_invitations")
+        .select("invitee_email, status")
+        .eq("token_hash", tokenHash)
+        .maybeSingle();
+      if (!invitation) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: "invitation_not_found" },
+          { status: 409, headers: NO_STORE },
+        );
+      }
+      if (
+        !inviteeEmailMatchesSession({
+          inviteeEmail: typeof invitation.invitee_email === "string" ? invitation.invitee_email : null,
+          sessionEmail: user.email,
+          emailConfirmedAt: user.email_confirmed_at,
+        })
+      ) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: "email_mismatch" },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+    } catch {
+      return NextResponse.json(
+        { ok: false, persisted: false, error: "invite_lookup_unavailable" },
+        { status: 503, headers: NO_STORE },
+      );
+    }
+
     const { data, error } = await supabase.rpc("accept_sales_partner_seller_invitation", {
       p_token_hash: tokenHash,
     });
@@ -90,7 +125,9 @@ export async function POST(request: Request) {
         reason === "invitation_not_found" ||
         reason === "capacity_reached"
           ? 409
-          : 400;
+          : reason === "email_mismatch"
+            ? 403
+            : 400;
       return NextResponse.json(
         { ok: false, persisted: false, error: reason },
         { status, headers: NO_STORE },

@@ -1,0 +1,28 @@
+---
+description: Permanent owner rule — every delivered flow must be connected, functional, Production LIVE, and real E2E. Not a YES for protected SQL, Auth-policy, secrets, Stripe, or live writes.
+alwaysApply: true
+---
+
+# Aipify — Connected, Functional, Production LIVE
+
+**Owner decision: Svein 19.12.2026.** Applies to every future job automatically.
+
+A delivery is complete only when the customer journey is:
+
+**IMPLEMENT → CONNECT TO CANONICAL CORE → INTEGRATE ALL CONSUMERS → REAL PERSISTENCE AND RIGHTS → MERGE → ACTIVATE → PRODUCTION LIVE → ACTUAL CUSTOMER JOURNEY**
+
+## Required
+
+1. Ordinary approved code and design auto-merge after required CI and deploy to both Production Vercel projects.
+2. GREEN requires the real Production journey, not CI, typecheck, empty state, or a 401/404 smoke alone.
+3. Do not leave “coming soon”, “not activated”, or local-only paths as done.
+4. Reuse canonical Core contracts. Do not create a parallel auth, checkout, commission, membership, or customer registry.
+5. Protected SQL/RLS/grants, Auth-policy, secrets, sensitive flags, Stripe/finance, protected writes, real mail, and real payments still need an exact owner YES.
+
+## Forbidden as completion evidence
+
+- Another agent “owns” the remaining consumer
+- Staging-only proof when ordinary Production deploy is allowed
+- Fake purchases, fake memberships, or hardcoded identities
+
+This rule does **not** authorize protected SQL apply, Production test writes, or opening paid checkout.

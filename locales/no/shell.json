@@ -67,7 +67,11 @@
     "sellerProgram": "Salgspartner",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Sertifisert selger",
-    "sellerStatusActive": "Aktiv"
+    "sellerStatusActive": "Aktiv",
+    "freeAccountTitle": "Aipify-kontoen din er klar",
+    "freeAccountMessage": "Denne kontoen har ikke et selskapsarbeidsområde ennå. Du kan fullføre valgfri arbeidsområdeoppsett eller fortsette en selgersøknad.",
+    "completeWorkspace": "Fullfør arbeidsområdeoppsett",
+    "openSellerApplication": "Åpne selgersøknad"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

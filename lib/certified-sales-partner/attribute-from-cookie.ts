@@ -3,6 +3,7 @@
  * Never accepts partner_id from the client. Safe to call after org create — no-ops without cookie.
  */
 import { isCspLinkCode, isSelfReferral } from "./attribution-policy";
+import { isCspPublicSellingStatus } from "./public-csp-referral-status";
 import { callCspRpc } from "./core-rpc";
 import { extractOrganizationId } from "./organization-id";
 import {
@@ -35,20 +36,25 @@ export async function tryAttributeCspRegistrationFromCookie(input: {
   const admin = createServiceRoleClient();
   const { data: linkRow } = await admin
     .from("csp_attribution_links")
-    .select("partner_id")
+    .select("partner_id, active")
     .eq("code", attr.code)
     .maybeSingle();
-  const partnerId = (linkRow as { partner_id?: string } | null)?.partner_id;
-  if (partnerId) {
-    const { data: partnerRow } = await admin
-      .from("csp_partner_profiles")
-      .select("auth_user_id")
-      .eq("id", partnerId)
-      .maybeSingle();
-    const partnerAuth = (partnerRow as { auth_user_id?: string } | null)?.auth_user_id ?? null;
-    if (isSelfReferral({ partnerAuthUserId: partnerAuth, customerAuthUserId })) {
-      return { attempted: true, attributed: false, error: "self_referral" };
-    }
+  const partnerId = (linkRow as { partner_id?: string; active?: boolean } | null)?.partner_id;
+  if (!partnerId || (linkRow as { active?: boolean } | null)?.active !== true) {
+    return { attempted: true, attributed: false, error: "link_unavailable" };
+  }
+  const { data: partnerRow } = await admin
+    .from("csp_partner_profiles")
+    .select("auth_user_id, status")
+    .eq("id", partnerId)
+    .maybeSingle();
+  const partnerAuth = (partnerRow as { auth_user_id?: string } | null)?.auth_user_id ?? null;
+  const partnerStatus = (partnerRow as { status?: string } | null)?.status ?? "";
+  if (!isCspPublicSellingStatus(partnerStatus)) {
+    return { attempted: true, attributed: false, error: "partner_not_selling" };
+  }
+  if (isSelfReferral({ partnerAuthUserId: partnerAuth, customerAuthUserId })) {
+    return { attempted: true, attributed: false, error: "self_referral" };
   }
 
   const result = await callCspRpc(admin, CSP_ATTRIBUTE_REGISTRATION_RPC, {

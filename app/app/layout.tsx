@@ -32,6 +32,7 @@ import { getPlatformAccessProfile } from "@/lib/portals/separation";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 import { createClient } from "@/lib/supabase/server";
 import {
+  isGrowthPartnerAppSurface,
   isSalesPartnerAppSurface,
   resolveAppLayoutBranch,
 } from "@/lib/tenant/resolve-app-layout-branch";
@@ -142,7 +143,8 @@ export default async function AppLayout({
   }
 
   const salesPartnerGuestSurface =
-    isSalesPartnerAppSurface(requestPathname) && layoutBranch !== "shell";
+    (isSalesPartnerAppSurface(requestPathname) || isGrowthPartnerAppSurface(requestPathname)) &&
+    layoutBranch !== "shell";
   const bootstrapState =
     orgContext.state === "selection_required" ? "selection_required" : "membership_missing";
   const bootstrapLabels = {
@@ -154,6 +156,10 @@ export default async function AppLayout({
     switching: t("shell.multiTenantArchitecture.switchingOrganization"),
     switchFailed: t("shell.languageSelector.switchFailed"),
     retry: t("shell.languageSelector.retry"),
+    freeAccountTitle: t("shell.licenseSidebar.freeAccountTitle"),
+    freeAccountMessage: t("shell.licenseSidebar.freeAccountMessage"),
+    completeWorkspace: t("shell.licenseSidebar.completeWorkspace"),
+    openSellerApplication: t("shell.licenseSidebar.openSellerApplication"),
   };
 
   if (layoutBranch === "shell") {

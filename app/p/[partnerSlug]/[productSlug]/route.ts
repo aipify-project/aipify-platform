@@ -12,6 +12,7 @@ import {
   CSP_CAPTURE_RPC,
 } from "@/lib/certified-sales-partner";
 import { appendAllowlistedShareLocale } from "@/lib/certified-sales-partner/share-locale";
+import { resolvePublicCspReferral } from "@/lib/certified-sales-partner/public-csp-referral";
 import { createClient } from "@/lib/supabase/server";
 import {
   GROWTH_PARTNER_ATTRIBUTION_COOKIE,
@@ -46,6 +47,12 @@ export async function GET(
   if (error || !resolved?.found) {
     const cspDestination = isCspLinkCode(partnerSlug) ? resolveCspProductDestination(productSlug) : null;
     if (cspDestination === null) return NextResponse.redirect(new URL("/", request.url));
+
+    const resolvedCsp = await resolvePublicCspReferral(partnerSlug);
+    const productKey = productSlug.trim().toLowerCase().replace(/-/g, "_");
+    if (!resolvedCsp.ok || !resolvedCsp.productKeys.includes(productKey)) {
+      return NextResponse.redirect(new URL(`/r/${encodeURIComponent(partnerSlug)}`, request.url));
+    }
 
     const cookieHeader = request.headers.get("cookie") ?? "";
     const existingSession =

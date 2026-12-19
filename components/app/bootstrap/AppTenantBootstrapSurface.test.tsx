@@ -94,6 +94,8 @@ async function runTests() {
       async (rootEl) => {
         assert.match(rootEl.textContent ?? "", /Organization access missing/);
         assert.match(rootEl.textContent ?? "", /No eligible customer organization/);
+        assert.match(rootEl.textContent ?? "", /Complete workspace setup/);
+        assert.match(rootEl.textContent ?? "", /Open seller application/);
         assert.equal(rootEl.querySelector('[role="listbox"]'), null);
         assert.equal(rootEl.querySelector('button[role="option"]'), null);
         assert.equal(fetchCalls.length, 0);

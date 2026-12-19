@@ -53,7 +53,8 @@ function requiresSessionProxy(pathname: string): boolean {
     pathname.startsWith("/auth/") ||
     pathname.startsWith("/api/") ||
     pathname.startsWith("/growth-partners") ||
-    pathname.startsWith("/seller-application")
+    pathname.startsWith("/seller-application") ||
+    pathname.startsWith("/activate")
   );
 }
 

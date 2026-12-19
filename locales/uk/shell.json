@@ -54,7 +54,11 @@
     "sellerProgram": "Партнер з продажів",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Сертифікований партнер з продажів",
-    "sellerStatusActive": "Активний"
+    "sellerStatusActive": "Активний",
+    "freeAccountTitle": "Ваш обліковий запис Aipify готовий",
+    "freeAccountMessage": "Цей обліковий запис ще не має робочого простору компанії. Ви можете завершити необов’язкове налаштування або продовжити заявку продавця.",
+    "completeWorkspace": "Завершити налаштування простору",
+    "openSellerApplication": "Відкрити заявку продавця"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"
