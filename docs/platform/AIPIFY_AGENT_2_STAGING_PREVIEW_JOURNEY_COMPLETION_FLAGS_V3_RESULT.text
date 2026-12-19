@@ -1,0 +1,48 @@
+AIPIFY_AGENT_2 — Staging Preview journey completion flags V3
+RESULT
+Date: 2026-12-19
+Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+YES: YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V3
+Supersedes: YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V2
+Supersedes: YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V1
+Environment: existing Staging journey Preview ONLY
+Production writes by this pack: 0
+Welcome/security onboarding: QUEUED
+
+No named write flags were added.
+No translation arm was set.
+No new Preview host was created.
+No Staging or Production env values were changed by this pack.
+
+Live journey host after route landing:
+  branch     agent7/company-seller-commission-terms-final-integration
+  commit     c22abb343236a7ad95d14d63db0f0a3d3cd6e0e9
+  deployment dpl_EF68mHbDt2FLi98M5zPrHRaW8EpC Ready
+  host       https://aipify-platform-4djm28xzf-unonight-platform-s-projects.vercel.app
+  alias      https://aipify-platform-git-agent7-1b1ee8-unonight-platform-s-projects.vercel.app
+  diagnostic coreEnv=staging · productionCredentialSuspected=false
+
+Previous not-found HTML cause:
+  live host served SHA 27000890, which lacked generate, translate,
+  business-languages, reaccept, and invite-accept files.
+  This was a missing-file / deployment mismatch, not routing config.
+
+Post-fix unauthenticated results on the current host:
+  generate / translate prepare / translate start /
+  business-languages / reaccept / sellers/invite/accept
+    JSON 401 Unauthorized
+  invite accept page
+    307 /login?next=/app/sales-partner/invite/accept
+
+Journey write flags 1–8 and paid translation arm 9 remain unset
+on the journey gitBranch. Activation waits for exact V3 YES.
+
+Remaining functional blockers after this landing:
+  named write flags still off
+  paid translation arm still off
+  seller directory membership_read_unavailable
+  authenticated variants, rates, generate, translate, recruitment,
+    seller registration, terms acceptance and approval not yet run
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false
