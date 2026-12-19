@@ -348,8 +348,14 @@ AFTER EXACT YES
 Do not declare COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=true or
 OVERALL_COMPLETE=true until that complete functional journey passes.
 
-YES PACK SHA256 is recorded in the RESULT after this file is hashed.
-Do not treat a local-only copy as the approval artifact.
+Pack commit: 1eaf3293b335e7a0046bab41fe1bb2b57ea16cf1
+YES PACK SHA256: 74f655e2cf0c1ee9c4e12de4a5194206cb99da118699cac850722377816677cd
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/1eaf3293b335e7a0046bab41fe1bb2b57ea16cf1/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V2_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/1eaf3293b335e7a0046bab41fe1bb2b57ea16cf1/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V2_RESULT.text
+
+The SHA256 above is the hash of this pack at the pack commit, before these
+link lines were attached. Verify against that commit blob.
 
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false
