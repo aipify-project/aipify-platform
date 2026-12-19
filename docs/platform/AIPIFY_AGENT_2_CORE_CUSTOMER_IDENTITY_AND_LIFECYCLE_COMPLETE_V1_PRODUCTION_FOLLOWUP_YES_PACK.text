@@ -1,0 +1,61 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_FOLLOWUP_YES_PACK
+Owner: Agent 2
+This pack is a request only. It is not an owner YES.
+Protected Production SQL in this pack is not applied.
+
+Environment: Production Core qbcqoixhrvhnuwphefvw
+
+Prior YES YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1 applied the unchanged lifecycle, success, and registry candidates.
+Unchanged recategorize failed closed with ENVIRONMENT_TYPE_IMMUTABLE.
+Unchanged cleanup was not applied because two Academy fixture owners are also preserved suspended seller auth identities.
+
+Commit with candidates and RESULT: 89c04e6db53a7e0341f962bb94cd367ed412cf9a
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT.text
+Pack commit: 7b9923243df48d3bd4c7528eb2f852dd5309bc15
+https://github.com/aipify-project/aipify-platform/blob/7b9923243df48d3bd4c7528eb2f852dd5309bc15/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_FOLLOWUP_YES_PACK.text
+
+Apply order:
+1. Recategorize remaining internal website verification customer from staging to internal, disabling the immutable trigger only for that write
+2. Unused Production test-account cleanup that preserves seller auth identities
+
+YES token requested: YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_FOLLOWUP_V1
+
+Staging evidence
+- Staging unused fixture cleanup and lifecycle remain green.
+- Staging lacks trg_customers_environment_type_immutable. Recategorize V2 was not invented on Staging.
+- Staging cannot host the Production Academy/seller overlap. Representative environment: Production Core live reads.
+- Production recheck: AIP-000003 remains staging with 1 domain; immutable trigger remains enabled; 8 cleanup targets remain; leftover identity remains; 3 suspended seller relations remain; paying customer APP remains ready.
+
+1. Internal website recategorize V2
+Forward: docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.sql
+SHA256: cb7f30b442674ae823fead2a7f629a804598415184fe6ea9b4a76d5d6bf9f808
+Rollback: docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.rollback.sql
+SHA256: 0d0707e40795d5b7bd82899da779dd4e1922a3b6fb8632e231b1d2fcb5946b41
+Effect: sets AIP-000003 environment_type from staging to internal. Disables trg_customers_environment_type_immutable only for that write, then re-enables it. Does not delete the domain or installation.
+Verify: AIP-000003 environment_type internal; domain count unchanged; trigger enabled.
+
+2. Unused Production test-account cleanup V2
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.sql
+SHA256: 2717c911976ce62bf10811d1e935c7fd9808261a24f03795316835c53f159ae6
+Recovery: docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.recovery.sql
+SHA256: 0273043e93ccdd4f026ca79045285c8c085a8eb9bcb5fa12fe4a199413b782c9
+Effect: permanently deletes 8 unused Production customer fixtures plus the owner-selected leftover auth/company identity matched by verified IDs. Preserves AIP-000001, AIP-000002, AIP-000003, platform companies, invoices of preserved customers, and seller auth identities that still hold a CSP partner profile. Academy fixture memberships are removed so the next leftover registration cannot inherit those workspaces. Aborts if invoices, domains, restrict dependents, preserved customers, or a leftover seller profile appear.
+Verify: target customer numbers absent; leftover auth id absent; leftover cancelled growth-partner membership absent; preserved customers remain; 3 suspended seller relations remain; no [removed] rename remains as a substitute for delete.
+Recovery: restore from a fresh Production backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
+
+Preserved:
+- Paying customer AIP-000001
+- Platform company AIP-000002
+- Internal website verification AIP-000003
+- SUPER/Platform/admin/service/SMTP/work accounts
+- Three suspended seller relations, identified individually
+- Seller auth identities that still hold a CSP partner profile
+
+No live mail, payments, or Auth-policy changes are authorized by this pack.
+Latest completed Production physical backup at recheck: 2026-12-19T05:26:11Z. Take a fresh backup immediately before Production apply.

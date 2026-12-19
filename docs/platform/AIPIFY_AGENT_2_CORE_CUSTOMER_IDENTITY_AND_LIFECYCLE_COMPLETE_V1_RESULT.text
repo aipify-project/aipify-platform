@@ -56,18 +56,33 @@ Preflight: 4 unused fixture slugs present, 0 memberships/domains/subscriptions/r
 Apply order completed: unused fixture cleanup, then lifecycle mutations.
 Verify: 4 fixture slugs absent. Commercial fixture, platform company, onboarding fixtures, and v9 fixtures remain. Auth user count unchanged at 47 because the unused fixtures had no company users. Lifecycle writer exists. Super Admin suspend/reactivate persisted on an authorized Staging fixture and was restored. Support role cannot execute. Suspended customer member received access_denied and was restored. Billing paused did not produce access_denied.
 Free APP customers: an auth identity without company membership still returns user_not_provisioned. Lifecycle deny runs only after ready_candidate. Active/trial/null/paused customer status is not in the deny list.
-Production Core was not written. Production lifecycle writer remains absent.
+Production Core lifecycle was later applied under YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1. See Production apply below.
 Staging recheck after later LIVE deploy: unused fixture slugs remain absent, lifecycle writer present, free auth without company membership still user_not_provisioned, unused fixture restored to active, auth users still 47.
 Ordinary V2 Platform register repairs merged in PR #1204 as 5a90a21ed31199419c2dd6f458374166d4b83bd8. Production aliases: app.aipify.ai dpl_EGr6k5oX3JFHSECo3bzreXrbnDEW, aipify.ai dpl_D5JvDL49UC2j3pjLTa2EUmMHEyvD. Unauthenticated LIVE /register still shows free-account copy without company fields.
 
 Production-candidate Staging dependencies
 Staging still lacks get_platform_portal_customers, get_platform_portal_customer_success_overview, _is_seller_only_applicant, _platform_portal_derive_license_provisioning_status, aipify_billing_license_links, support_cases, and tenant_public_companion_install_config. Those Production registry/success replacements were not applied on Staging.
-Representative test environment: Production Core qbcqoixhrvhnuwphefvw. Live registry and success RPCs executed. Live customer summary remains total=3, active=1, new_30d=2, requires_attention=2. The 3 payload rows are two Academy fixtures plus the paying customer. Production customers_status_check still lacks suspended/archived. Production cleanup targets remain present with 0 invoices/domains/restrict dependents. Preserved AIP-000001/000002/000003 remain active.
+Representative test environment: Production Core qbcqoixhrvhnuwphefvw. Before apply, live registry and success RPCs executed. Pre-apply customer summary was total=3, active=1, new_30d=2, requires_attention=2. The 3 payload rows were two Academy fixtures plus the paying customer. Pre-apply customers_status_check lacked suspended/archived. Cleanup targets were present with 0 invoices/domains/restrict dependents. Preserved AIP-000001/000002/000003 remained active.
+
+Production apply 19.12.2026
+YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1 executed after checksum, schema, dependency, preserved-row, Staging-gate, and backup checks.
+Production Core: qbcqoixhrvhnuwphefvw
+Checksums matched the unchanged approved candidates.
+Logical snapshot taken immediately before apply. Latest completed physical backup remains 2026-12-19T05:26:11Z; PITR disabled; WAL-G enabled. Management API has no on-demand physical backup trigger.
+Apply results:
+1. Lifecycle mutations applied. Writer exists. customers.status now includes suspended and archived. APP deny includes suspended/cancelled/archived and does not mention paused. Super Admin suspend/reactivate persisted on unused fixture AIP-000045 and was restored. Platform company suspend was rejected. Non-admin mutate was denied. Free auth without company membership still returns user_not_provisioned. Paying customer APP context remains ready. Paying customer status remains active.
+2. Recategorize AIP-000003 from staging to internal was not applied. Unchanged candidate failed closed with ENVIRONMENT_TYPE_IMMUTABLE. Row, domain, and installation remain. Follow-up candidate disables the immutable trigger only for this write.
+3. Customer-success operating scope applied. Live overview now returns 3 rows: two Academy fixtures plus the paying customer. Cancelled/[removed]/staging rows are out of that overview.
+4. Customer registry operating scope applied. Summary remains total=3, active=1, new_30d=2, requires_attention=2. Payload now keeps cancelled rows for Archive. Seller-only cancelled leftover org stays out of the registry payload.
+5. Unused Production cleanup was not applied. Recheck showed two Academy fixture owners are also suspended seller auth identities. The unchanged cleanup candidate would attempt to delete those auth users and fail closed on the seller-profile restrict. Three suspended seller relations remain. Leftover identity remains and currently holds a cancelled growth-partner membership plus leftover company. Next registration must wait until that leftover identity is deleted.
 
 Cleanup status
-Production: not applied. 8 unused customer fixtures plus 1 owner-selected leftover identity are isolated in the Production YES pack. Internal website verification customer is preserved and proposed for internal recategorize. Paying customer, platform company, work/admin identities, and the commercial demo fixture are preserved.
+Production: lifecycle, success, and registry candidates applied. Recategorize and unused cleanup held after verification. Follow-up pack required.
 Staging: applied. 4 unused fixtures deleted. Remaining commercial fixture preserved. Two onboarding fixtures remain held pending unused-proof.
-Named leftover identity: Production match present; Staging matches 0. Deletion waits for the Production YES.
+Named leftover identity: Production match present; Staging matches 0. Owner confirmed that leftover test registration can be deleted. Unchanged cleanup candidate was not applied because Academy owners overlap preserved seller relations.
+
+Staging / Production gates
+Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger. Those Production-only replacements were not invented on Staging. Representative environment remains Production live reads.
 
 Section 9 status
 - Free account registration and personal APP entry are prepared in ordinary code.
@@ -81,13 +96,16 @@ Verification so far
 - Layout branch, classification, lifecycle parser, customer lifecycle scope, free-account registration, company guidance, signup-preflight, user registry, and customer-detail tests passed earlier.
 - Authenticated LIVE journeys are not verified. OWNER_E2E remains false.
 - Production latest completed physical backup at recheck: 2026-12-19T05:26:11Z.
+- Production lifecycle runtime checks passed and unused fixture was restored.
 - OVERALL_COMPLETE remains false until the full customer journey and administration actually work.
+- PRODUCTION_CORE_APPLIED remains false because recategorize and unused cleanup are not applied.
 
 OPEN
-1. Owner YES for Production pack YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+1. Owner YES for follow-up Production recategorize and seller-preserving cleanup
 2. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
 3. Agent 3 free-customer writer/license candidate before free accounts receive a customer row without a paid subscription
 4. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish
 5. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
+6. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces
 
 Welcome/security onboarding remains queued.
