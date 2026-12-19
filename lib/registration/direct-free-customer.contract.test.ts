@@ -35,6 +35,11 @@ const sellerForm = readFileSync(
 
 assert.match(sql, /ensure_direct_free_aipify_customer/);
 assert.match(sql, /website_kompis_plan/);
+assert.match(sql, /add column if not exists mode text default 'safe'/);
+assert.match(sql, /add column if not exists settings jsonb default '\{\}'::jsonb/);
+assert.match(sql, /add column if not exists enabled_at timestamptz/);
+assert.match(sql, /update public\.companies\s+set name = v_display_name\s+where id = v_company_id/);
+assert.doesNotMatch(sql, /update public\.companies\s+set name = v_display_name,\s+updated_at/);
 assert.match(sql, /Do not invent/);
 assert.match(sql, /answer_quota', 150/);
 assert.match(sql, /preserved_paid/);

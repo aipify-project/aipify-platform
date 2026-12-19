@@ -7,6 +7,18 @@ select jsonb_build_object(
     select 1 from information_schema.columns
     where table_schema = 'public' and table_name = 'tenant_modules' and column_name = 'website_kompis_plan'
   ),
+  'tenant_modules_mode_col', exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'tenant_modules' and column_name = 'mode'
+  ),
+  'tenant_modules_settings_col', exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'tenant_modules' and column_name = 'settings'
+  ),
+  'tenant_modules_enabled_at_col', exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'tenant_modules' and column_name = 'enabled_at'
+  ),
   'ensure_security_definer', (
     select prosecdef from pg_proc
     where oid = 'public.ensure_direct_free_aipify_customer()'::regprocedure

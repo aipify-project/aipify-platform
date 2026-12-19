@@ -26,6 +26,9 @@ begin
 end $$;
 
 alter table public.tenant_modules
+  add column if not exists mode text default 'safe',
+  add column if not exists settings jsonb default '{}'::jsonb,
+  add column if not exists enabled_at timestamptz,
   add column if not exists website_kompis_plan text,
   add column if not exists website_kompis_plan_state text,
   add column if not exists website_kompis_plan_version integer,
@@ -386,8 +389,7 @@ begin
        and not exists (select 1 from public.customers c where c.company_id = v_user.company_id) then
       v_company_id := v_user.company_id;
       update public.companies
-         set name = v_display_name,
-             updated_at = now()
+         set name = v_display_name
        where id = v_company_id
          and name = 'My Company';
     else
