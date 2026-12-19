@@ -1,0 +1,46 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_STAGING_YES_PACK
+Owner: Agent 2
+This pack is a request only. It is not an owner YES.
+Protected SQL is not applied. Staging first. Production needs a separate YES.
+
+Environment: Staging Core auedugihkduoaikfusqe
+Do not apply Production candidates on Staging.
+Staging currently lacks get_platform_portal_customers, get_platform_portal_customer_success_overview, and _is_seller_only_applicant. Those Production registry replacements are out of this Staging pack.
+
+Commit with candidates: 3ee0a6c4e6a8395d143276916bd125adb29a2a53
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
+
+Apply order:
+1. Unused Staging fixture cleanup
+2. Platform customer lifecycle mutations and APP deny for suspended/closed/archived customer relations
+
+YES token requested: YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+
+1. Unused Staging fixture cleanup
+Forward: docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.sql
+SHA256: 6c46365145616cb98dfce55721e6f26a50bccf238cd460b5142530adac1fea43
+Recovery: docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.recovery.sql
+SHA256: a87ec4e95c85402164c7367c1035556744e0dfcfb1cedbc124f24a37c5472511
+Effect: permanently deletes 4 unused Staging fixture organizations that have no memberships, domains, or subscriptions. Does not delete the remaining commercial fixture that still has a user and subscription. Does not delete by email domain.
+Verify after apply: the 4 fixture slugs are absent; preserved fixture remains; restrict/no-action guards aborted the transaction if unexpected dependents appeared.
+Recovery: restore from the Staging backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
+
+2. Customer lifecycle mutations
+Forward: docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
+SHA256: 2e47f42cf67f3a3911f7789083a32f64e871c1646ef6f8461155f26912582871
+Rollback: docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
+SHA256: 8ee734fcb2d9449838b9ad8061ad5aae967be9bf252716b1763597ae33ddb735
+Effect: Super Admin RPC apply_platform_portal_customer_lifecycle for suspend, reactivate, close, archive, restore. Confirmation and reason required. No Stripe cancel/refund. Permanent delete is out of scope. APP access denies suspended/cancelled/archived customer relations and does not deny billing pause (paused). Reactivate only from suspended. Staging has no customers_status_check today; the candidate expands that check only if it exists.
+Verify after apply: function exists; Super Admin can persist a reversible suspend/reactivate on an authorized fixture; paused billing recovery remains available; support role cannot execute.
+Rollback: drop the writer, restore the previous APP access function, and restore the previous status check only if no suspended/archived rows remain or after restoring those rows from audit.
+
+Held, not in this pack:
+- Staging onboarding fixtures that still lack unused-proof
+- Remaining commercial demo fixture
+- Named leftover identity: 0 Staging matches
+
+No Production writes, real mail, or payments are authorized by this pack.
