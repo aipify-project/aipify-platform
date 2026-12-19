@@ -5,19 +5,20 @@ Protected SQL is not applied. Apply Staging first, then this Production pack aft
 
 Environment: Production Core qbcqoixhrvhnuwphefvw
 
-Commit with candidates: 3ee0a6c4e6a8395d143276916bd125adb29a2a53
+Commit with candidates: 6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98
 Direct files:
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.recovery.sql
-
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_YES_PACK.text
 Apply order:
 1. Customer lifecycle mutations
 2. Recategorize remaining internal website verification customer from staging to internal
@@ -64,6 +65,8 @@ SHA256: bf3a97bdc5c7b5080486355ada60d6c058bc10bf8140a2da241d629cc7b67a16
 Effect: permanently deletes 8 unused Production customer fixtures plus the owner-selected leftover auth/company identity matched by verified IDs. Preserves AIP-000001, AIP-000002, AIP-000003, platform companies, invoices of preserved customers, and the commercial demo fixture. Aborts if invoices, domains, restrict dependents, or preserved customers appear in the target set.
 Verify: target customer numbers absent; leftover auth id absent; preserved customers remain; no [removed] rename remains as a substitute for delete.
 Recovery: restore from the Production backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
+
+Published APP growth content uses Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1. This pack does not add a second projection.
 
 Preserved:
 - Paying customer AIP-000001

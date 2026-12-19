@@ -4,30 +4,35 @@ OVERALL_COMPLETE=false
 CODE_LIVE=false
 OWNER_E2E=false
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+APP_GROWTH_CONNECTED=false
+COMPANY_GUIDANCE_LIVE=false
+PLATFORM_CONTENT_PROPAGATION_PASS=false
 
 Solution
-Ordinary APP/Platform code is prepared on branch agent2/core-customer-identity-lifecycle-v1 from origin/main 72789a6f7f27ab1145db020cd253149a2e8f2976.
-Authenticated users without a company membership now enter a personal workspace instead of an organization-missing dead end. They can browse the store, complete optional workspace setup, apply to become a seller, and ask Kompis/Buddy for help. Seller-only APP surfaces remain reachable without a paid company workspace. Allowed seller access from /app redirects to the seller workspace.
-Platform Customer Success defaults to operating customers. Test, internal, cancelled, archived, and leftover [removed] rows are classified out of the operating view in ordinary UI. Canonical Core counts still need the protected registry/success candidates.
-Super Admin customer detail now has suspend, reactivate, close, archive, and restore actions with reason and confirmation. Until the Core RPC is approved, the API returns a pending Core gate error instead of a silent no-op.
+Ordinary identity code from PR #1187 is already on main: personal APP workspace without a company, seller entry without organization-missing, Platform Customer Success operating default, Super Admin lifecycle UI with pending Core gate.
+Continuation ordinary code on branch agent2/identity-lifecycle-free-account-v1 makes /register a free Aipify account without company, org number, website, or payment card. Company setup remains optional at /register/workspace. Personal APP users can open profile, store, knowledge help, and Academy.
+APP growth and published Platform recommendations reuse the Agent 3 renderer, destinations, and list_published_app_growth_recommendations read. No competing campaign table or second growth list was added.
+Company-establishment guidance reuses the Agent 3 country card. The user chooses country on APP home and the company profile tab. The choice is stored on the signed-in user, is independent of UI language and legal company country, and does not create a company. Official public sources are listed for covered countries; uncovered countries get an honest fallback.
 
 Canonical identity / relation / source contract
 - Auth user is the global person identity.
 - Company/organization membership is a separate tenant relation.
 - Direct Aipify customer lifecycle lives on customers.status.
 - Seller program access is resolved separately from a paid APP organization.
-- Registration source and attribution remain on the existing registration/referral contracts from current main. This job does not create a parallel identity store.
+- Registration source and attribution remain on the existing registration/referral contracts. This job does not create a parallel identity store.
 - Free account does not auto-grant purchase, seller rights, commission, or admin role.
+- Establishment country is guidance preference only, independent of UI language and legal company country.
 
 Platform categorization / count semantics
 - Operating Customer Success: real or unclassified, not closed/archived, not test/internal/[removed].
 - Ordinary customer registry KPI totals exclude cancelled/archived after the registry candidate; Archive/Suspended tabs still receive those rows in the payload.
+- paused remains billing pause, not admin suspend.
 - Unknown/unavailable is not shown as 0 in the new personal store empty path; catalog_pending returns an empty catalog payload rather than a fake live catalog.
-- Counts are not hardcoded.
+- Counts are not hardcoded. Canonical Core counts still need the protected registry/success candidates.
 
 Lifecycle matrix
 | Action | Authority | From | To | Consequence |
-| suspend | Super Admin | active/trial/paused/overdue | suspended | Customer APP workspace denied; other companies and the person's own account remain |
+| suspend | Super Admin | active/trial/overdue | suspended | Customer APP workspace denied; other companies and the person's own account remain |
 | reactivate | Super Admin | suspended | active | Removes only this customer-relation suspension; billing is not restarted |
 | close | Super Admin | not archived | cancelled | Relationship closed; history kept; person account not deleted |
 | archive | Super Admin | any non-protected | archived | Moves to Archive; history kept |
@@ -40,17 +45,26 @@ Production: not applied. 8 unused customer fixtures plus 1 owner-selected leftov
 Staging: not applied. 4 unused fixtures are isolated in the Staging YES pack. Remaining commercial fixture with membership/subscription is preserved. Two onboarding fixtures remain held pending unused-proof.
 Named leftover identity: Production match present; Staging matches 0. Deletion waits for the Production YES.
 
+Section 9 status
+- Free account registration and personal APP entry are prepared in ordinary code.
+- Company guidance UI, country save/reload, official-source list, and Kompis/Buddy context reuse the shared APP growth card.
+- First-party APP seller/store recommendations reuse the Agent 3 eligibility-aware cards.
+- Platform-published APP items require Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1. Until then APP shows canonical guidance, not a fake publication.
+- APP_GROWTH_CONNECTED, COMPANY_GUIDANCE_LIVE, and PLATFORM_CONTENT_PROPAGATION_PASS stay false until LIVE journeys pass.
+
 Verification so far
-- Layout branch, classification, lifecycle parser, and customer lifecycle scope tests passed.
-- Typecheck passed.
-- APP i18n release gate PASS against origin/main 72789a6f7 · 36 resolved · 0 new. Strict global validate:app-i18n remains FAIL on existing es/pl/uk debt.
-- Targeted ESLint: 0 errors; one pre-existing unused BADGE_STYLES warning.
-- Read-only Core: Production has registry/success RPCs; Staging does not. Lifecycle writer is absent on both. APP access function currently has no customer-status deny. No SQL applied.
+- Layout branch, classification, lifecycle parser, customer lifecycle scope, free-account registration, company guidance, and signup-preflight tests are the continuation checks.
+- Typecheck passed. APP i18n release gate passed against origin/main ce2c3a4ac with 0 new missing keys.
+- Strict global APP i18n remains FAIL on existing es/pl/uk debt.
+- Lifecycle writer remains absent on both Cores. No protected SQL applied.
+- Continuation ordinary code is not LIVE yet. Authenticated LIVE journeys are not verified.
 
 OPEN
-1. Owner YES for Staging pack YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
-2. Owner YES for Production pack YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
-3. Ordinary code still needs PR, CI, merge, and both Vercel Production Ready
-4. Owner LIVE functional journey for free account, seller entry, Platform lifecycle, counts, and cleanup
+1. Merge continuation ordinary code, wait for required CI, and confirm both Vercel Production projects Ready
+2. Owner YES for Staging pack YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+3. Owner YES for Production pack YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+4. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
+5. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, and Platform content publish/unpublish
+6. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
 
 Welcome/security onboarding remains queued.

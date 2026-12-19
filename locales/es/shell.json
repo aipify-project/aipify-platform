@@ -289,7 +289,8 @@
     "connectWebsiteLater": "Puedes conectar un sitio web cuando estés listo.",
     "openStore": "Ver productos",
     "becomeSeller": "Convertirse en vendedor",
-    "askKompis": "Obtener ayuda de Buddy"
+    "askKompis": "Obtener ayuda de Buddy",
+    "openProfile": "Abrir perfil"
   },
   "appGrowth": {
     "sellerTitle": "¿Te gustaría convertirte en vendedor de Aipify?",
@@ -313,6 +314,14 @@
     "countryBody": "Puedes usar Aipify aunque aún no hayas registrado una empresa. Buddy te ayuda a encontrar información sobre cómo empezar en tu país.",
     "countryFallback": "La orientación oficial para empezar aún no está disponible para este país. Buddy puede ayudarte a encontrar información pública fiable.",
     "sourceChecked": "Fuente comprobada {date}",
-    "missingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio."
+    "missingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio.",
+    "chooseCountry": "Elegir país",
+    "countryLabel": "País para la orientación sobre creación de empresa",
+    "saveCountry": "Guardar país",
+    "saved": "País guardado",
+    "saveFailed": "No se pudo guardar el país. Inténtelo de nuevo.",
+    "legalCountryNote": "Esta elección de país es solo orientativa. No cambia el país de una empresa registrada.",
+    "disclaimer": "Esta es información general. Usted toma sus propias decisiones y puede buscar ayuda cualificada. Aipify no registra empresas ni envía solicitudes a las autoridades.",
+    "norwayHint": "En Noruega puede consultar la empresa unipersonal y otras formas empresariales pertinentes a través de servicios oficiales como Altinn y el Registro de Brønnøysund."
   }
 }

@@ -350,6 +350,7 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
                 }
               }}
               onSubmit={onCollectSubmit}
+              companyRequired={false}
             />
           </div>
         ) : null}

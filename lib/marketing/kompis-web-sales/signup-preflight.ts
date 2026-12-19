@@ -73,8 +73,6 @@ export function validateSignupCollectFields(input: SignupCollectInput): SignupCo
     website = normalized;
   }
 
-  if (!company) return { ok: false, field: "company", code: "required" };
-
   if (!languageRaw || !isPublicFooterEnabledLocale(languageRaw)) {
     return { ok: false, field: "language", code: "language" };
   }

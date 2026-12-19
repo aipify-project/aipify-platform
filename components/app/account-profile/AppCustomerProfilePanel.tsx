@@ -28,7 +28,10 @@ import {
 } from "@/lib/app/account-profile/form-styles";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import type { CspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
-import { AppCountryStartGuidance } from "@/components/app/growth/AppCountryStartGuidance";
+import {
+  AppCountryStartGuidance,
+  type AppCountryStartGuidanceLabels,
+} from "@/components/app/growth/AppCountryStartGuidance";
 import { AccountPersonalEditor } from "./AccountPersonalEditor";
 import { AccountPayoutSection } from "./AccountPayoutSection";
 import { OfficialCustomerNumberValue } from "./OfficialCustomerNumberValue";
@@ -99,12 +102,24 @@ export function AppCustomerProfilePanel({
   locale,
   activeTab,
   bankLabels,
+  countryChoiceLabels,
 }: {
   view: AccountProfileView;
   labels: AccountProfileLabels;
   locale: string;
   activeTab: AccountProfileTab;
   bankLabels: CspBankPanelLabels;
+  countryChoiceLabels: Pick<
+    AppCountryStartGuidanceLabels,
+    | "chooseCountry"
+    | "countryLabel"
+    | "saveCountry"
+    | "saved"
+    | "saveFailed"
+    | "legalCountryNote"
+    | "disclaimer"
+    | "norwayHint"
+  >;
 }) {
   const name = fieldText(view.fullName, labels);
   const roleLabel = view.role ? labels.roles[view.role] : labels.notRegistered;
@@ -313,7 +328,7 @@ export function AppCustomerProfilePanel({
             )}
             <div className="mt-6">
               <AppCountryStartGuidance
-                initialCountry={view.personalAddressCountry}
+                locale={locale}
                 labels={{
                   title: labels.countryStartTitle,
                   body: labels.countryStartBody,
@@ -321,6 +336,7 @@ export function AppCustomerProfilePanel({
                   fallback: labels.countryStartFallback,
                   sourceChecked: labels.countryStartSourceChecked,
                   missingCountry: labels.countryStartMissingCountry,
+                  ...countryChoiceLabels,
                 }}
               />
             </div>

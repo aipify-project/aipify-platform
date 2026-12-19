@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { parsePublishedGrowthCards } from "@/lib/app-growth/published-content";
 import { resolveCountryGuidance } from "@/lib/app-growth/country-guidance";
 import { resolveAppGrowthSellerState } from "@/lib/app-growth/seller-state";
-import { loadAccountProfileView } from "@/lib/app/account-profile/load";
+import { parseEstablishmentCountryMetadata } from "@/lib/app/company-guidance/metadata";
 import { loadGrowthPartnerOperationsCenter } from "@/lib/growth-partner-operations-center/load-center";
 import { parseGrowthPartnerOperationsCenter } from "@/lib/growth-partner-operations-center/parse";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -19,8 +19,10 @@ export async function GET() {
   }
 
   const locale = await getLocale();
-  const profile = await loadAccountProfileView();
-  const country = profile?.personalAddressCountry || null;
+  const {
+    data: { user: freshUser },
+  } = await supabase.auth.getUser();
+  const country = parseEstablishmentCountryMetadata(freshUser?.user_metadata ?? user.user_metadata);
 
   const [{ data, error }, sellerCenter] = await Promise.all([
     supabase.rpc("list_published_app_growth_recommendations", {

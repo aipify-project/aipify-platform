@@ -124,7 +124,7 @@ export function PublicCheckoutActivatePanel({ token, purchaseRef, labels }: Prop
         ) : null}
         {phase === "done" ? (
           <Link
-            href="/register"
+            href="/register/workspace"
             className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[#7C3AED] px-4 text-sm font-semibold text-white"
           >
             {labels.continueCta}

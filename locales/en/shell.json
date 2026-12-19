@@ -289,7 +289,8 @@
     "connectWebsiteLater": "Connecting a website can wait until you are ready.",
     "openStore": "Browse products",
     "becomeSeller": "Become a seller",
-    "askKompis": "Get help from Buddy"
+    "askKompis": "Get help from Buddy",
+    "openProfile": "Open profile"
   },
   "appGrowth": {
     "sellerTitle": "Would you like to become an Aipify seller?",
@@ -313,6 +314,14 @@
     "countryBody": "You can use Aipify even if you have not registered a business yet. Buddy helps you find information about how to get started in your country.",
     "countryFallback": "Official start-up guidance is not available for this country yet. Buddy can help you find trusted public information.",
     "sourceChecked": "Source checked {date}",
-    "missingCountry": "Choose your country in your profile to see official start-up sources."
+    "missingCountry": "Choose your country in your profile to see official start-up sources.",
+    "chooseCountry": "Choose country",
+    "countryLabel": "Country for business guidance",
+    "saveCountry": "Save country",
+    "saved": "Country saved",
+    "saveFailed": "The country could not be saved. Try again.",
+    "legalCountryNote": "This country choice is for guidance only. It does not change a registered company country.",
+    "disclaimer": "This is general information. You make your own decisions and can seek qualified advice. Aipify does not register companies or submit applications to authorities.",
+    "norwayHint": "In Norway you can review sole proprietorship and other relevant business forms through official services such as Altinn and the Brønnøysund Register Centre."
   }
 }

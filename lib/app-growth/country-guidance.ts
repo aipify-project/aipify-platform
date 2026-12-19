@@ -26,7 +26,17 @@ const GUIDANCE: Record<string, CountryGuidanceSource[]> = {
       checkedOn: CHECKED_ON,
     },
   ],
-  SE: [{ name: "Verksamt.se", href: "https://www.verksamt.se/", checkedOn: CHECKED_ON }],
+  SE: [
+    { name: "Verksamt.se", href: "https://www.verksamt.se/", checkedOn: CHECKED_ON },
+    { name: "Bolagsverket", href: "https://bolagsverket.se/", checkedOn: CHECKED_ON },
+  ],
+  DE: [
+    {
+      name: "Existenzgründungsportal",
+      href: "https://www.existenzgruendungsportal.de/",
+      checkedOn: CHECKED_ON,
+    },
+  ],
   DK: [{ name: "Virk", href: "https://virk.dk/", checkedOn: CHECKED_ON }],
   PL: [{ name: "Biznes.gov.pl", href: "https://www.biznes.gov.pl/", checkedOn: CHECKED_ON }],
   GB: [

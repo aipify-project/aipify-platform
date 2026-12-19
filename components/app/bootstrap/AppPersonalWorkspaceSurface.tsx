@@ -18,6 +18,7 @@ export type AppPersonalWorkspaceLabels = {
   becomeSeller: string;
   completeWorkspace: string;
   askKompis: string;
+  openProfile: string;
   locale: string;
   growth: AppGrowthRecommendationLabels;
   country: AppCountryStartGuidanceLabels;
@@ -46,7 +47,7 @@ export function AppPersonalWorkspaceSurface({
             {labels.openStore}
           </Link>
           <Link
-            href="/register"
+            href="/register/workspace"
             className="inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
           >
             {labels.completeWorkspace}
@@ -57,6 +58,12 @@ export function AppPersonalWorkspaceSurface({
           >
             {labels.becomeSeller}
           </a>
+          <Link
+            href="/app/profile"
+            className="inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
+          >
+            {labels.openProfile}
+          </Link>
           <button
             type="button"
             onClick={() => dispatchOpenKompis()}
@@ -72,7 +79,7 @@ export function AppPersonalWorkspaceSurface({
         showSellerCard
         showAcademyCta={false}
       />
-      <AppCountryStartGuidance labels={labels.country} />
+      <AppCountryStartGuidance labels={labels.country} locale={labels.locale} />
       <ProductOfAipifyFooter module="app" contentKey="personal_workspace" />
     </div>
   );

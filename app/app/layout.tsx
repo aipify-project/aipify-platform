@@ -167,6 +167,7 @@ export default async function AppLayout({
     becomeSeller: t("shell.personalWorkspace.becomeSeller"),
     completeWorkspace: t("shell.licenseSidebar.completeWorkspace"),
     askKompis: t("shell.personalWorkspace.askKompis"),
+    openProfile: t("shell.personalWorkspace.openProfile"),
     locale,
     growth: {
       sellerTitle: t("shell.appGrowth.sellerTitle"),
@@ -194,6 +195,14 @@ export default async function AppLayout({
       fallback: t("shell.appGrowth.countryFallback"),
       sourceChecked: t("shell.appGrowth.sourceChecked"),
       missingCountry: t("shell.appGrowth.missingCountry"),
+      chooseCountry: t("shell.appGrowth.chooseCountry"),
+      countryLabel: t("shell.appGrowth.countryLabel"),
+      saveCountry: t("shell.appGrowth.saveCountry"),
+      saved: t("shell.appGrowth.saved"),
+      saveFailed: t("shell.appGrowth.saveFailed"),
+      legalCountryNote: t("shell.appGrowth.legalCountryNote"),
+      disclaimer: t("shell.appGrowth.disclaimer"),
+      norwayHint: t("shell.appGrowth.norwayHint"),
     },
   };
   const bootstrapState =
@@ -347,7 +356,15 @@ export default async function AppLayout({
         <div className="min-h-screen bg-[#F7F6F3]">{children}</div>
       ) : layoutBranch === "personal" ? (
         <div className="min-h-screen bg-[#F7F6F3]">
-          {personalGuestSurface && requestPathname.startsWith("/app/store") ? (
+          {personalGuestSurface &&
+          (requestPathname.startsWith("/app/store") ||
+            requestPathname === "/app/profile" ||
+            requestPathname.startsWith("/app/profile/") ||
+            requestPathname === "/app/settings/company-profile" ||
+            requestPathname === "/app/support/knowledge" ||
+            requestPathname.startsWith("/app/support/knowledge/") ||
+            requestPathname === "/app/academy" ||
+            requestPathname.startsWith("/app/academy/courses/")) ? (
             <div className={AppLayoutClasses.page}>
               {children}
             </div>

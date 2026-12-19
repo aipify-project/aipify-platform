@@ -30,6 +30,8 @@ type Props = {
   headerExtra?: ReactNode;
   /** Replace default Bestill button (APP terms + CatalogPurchaseButton). */
   submitSlot?: ReactNode;
+  /** Free account signup may continue without a company name. Paid checkout keeps company required. */
+  companyRequired?: boolean;
 };
 
 function productIcon(iconKey: string | null) {
@@ -62,6 +64,7 @@ export function UnifiedCheckoutPanel({
   onSubmit,
   headerExtra,
   submitSlot,
+  companyRequired = true,
 }: Props) {
   const selected = resolveSelectedOption(model);
   const models = availablePurchaseModels(model.options);
@@ -266,7 +269,7 @@ export function UnifiedCheckoutPanel({
                 <label className="block space-y-1.5 text-sm">
                   <span className="font-medium text-[var(--aipify-text-primary,#1E293B)]">
                     {labels.companyLabel}
-                    <span aria-hidden>{labels.requiredMark}</span>
+                    {companyRequired ? <span aria-hidden>{labels.requiredMark}</span> : null}
                   </span>
                   <input
                     type="text"

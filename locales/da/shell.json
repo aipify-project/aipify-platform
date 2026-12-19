@@ -289,7 +289,8 @@
     "connectWebsiteLater": "Du kan tilslutte et website, når du er klar.",
     "openStore": "Se produkter",
     "becomeSeller": "Bliv sælger",
-    "askKompis": "Få hjælp af Kompis"
+    "askKompis": "Få hjælp af Kompis",
+    "openProfile": "Åbn profil"
   },
   "appGrowth": {
     "sellerTitle": "Har du lyst til at blive Aipify-sælger?",
@@ -313,6 +314,14 @@
     "countryBody": "Du kan bruge Aipify, selvom du endnu ikke har registreret en virksomhed. Kompis hjælper dig med at finde information om, hvordan du kommer i gang i dit land.",
     "countryFallback": "Officiel opstartsvejledning er endnu ikke tilgængelig for dette land. Kompis kan hjælpe dig med at finde pålidelig offentlig information.",
     "sourceChecked": "Kilde kontrolleret {date}",
-    "missingCountry": "Vælg dit land i profilen for at se officielle opstartskilder."
+    "missingCountry": "Vælg dit land i profilen for at se officielle opstartskilder.",
+    "chooseCountry": "Vælg land",
+    "countryLabel": "Land til vejledning om virksomhedsetablering",
+    "saveCountry": "Gem land",
+    "saved": "Land gemt",
+    "saveFailed": "Landet kunne ikke gemmes. Prøv igen.",
+    "legalCountryNote": "Dette landevalg gælder kun vejledning. Det ændrer ikke landet for en registreret virksomhed.",
+    "disclaimer": "Dette er generel information. Du træffer egne valg og kan søge kvalificeret hjælp. Aipify registrerer ikke virksomheder og sender ikke ansøgninger til myndigheder.",
+    "norwayHint": "I Norge kan du undersøge enkeltmandsvirksomhed og andre relevante virksomhedsformer via officielle tjenester som Altinn og Brønnøysundregistrene."
   }
 }

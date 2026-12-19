@@ -7,13 +7,14 @@ Environment: Staging Core auedugihkduoaikfusqe
 Do not apply Production candidates on Staging.
 Staging currently lacks get_platform_portal_customers, get_platform_portal_customer_success_overview, and _is_seller_only_applicant. Those Production registry replacements are out of this Staging pack.
 
-Commit with candidates: 3ee0a6c4e6a8395d143276916bd125adb29a2a53
+Commit with candidates: 6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98
 Direct files:
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.recovery.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
-
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_STAGING_YES_PACK.text
 Apply order:
 1. Unused Staging fixture cleanup
 2. Platform customer lifecycle mutations and APP deny for suspended/closed/archived customer relations
@@ -39,6 +40,7 @@ Verify after apply: function exists; Super Admin can persist a reversible suspen
 Rollback: drop the writer, restore the previous APP access function, and restore the previous status check only if no suspended/archived rows remain or after restoring those rows from audit.
 
 Held, not in this pack:
+- Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 remains the shared published APP content read. This pack does not add a second projection.
 - Staging onboarding fixtures that still lack unused-proof
 - Remaining commercial demo fixture
 - Named leftover identity: 0 Staging matches

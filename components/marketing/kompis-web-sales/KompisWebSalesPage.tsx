@@ -422,7 +422,6 @@ export default function KompisWebSalesPage({
                 name="company"
                 type="text"
                 autoComplete="organization"
-                required
                 aria-invalid={signupInvalidField === "company" ? true : undefined}
                 placeholder={labels.signupCard.companyPlaceholder}
                 onChange={() => {

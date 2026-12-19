@@ -276,7 +276,8 @@
     "connectWebsiteLater": "Stronę możesz podłączyć, gdy będziesz gotowy.",
     "openStore": "Przeglądaj produkty",
     "becomeSeller": "Zostań sprzedawcą",
-    "askKompis": "Uzyskaj pomoc od Buddy"
+    "askKompis": "Uzyskaj pomoc od Buddy",
+    "openProfile": "Otwórz profil"
   },
   "languageSelector": {
     "label": "Język",
@@ -313,6 +314,14 @@
     "countryBody": "Możesz korzystać z Aipify, nawet jeśli nie masz jeszcze zarejestrowanej firmy. Buddy pomoże znaleźć informacje, jak zacząć w Twoim kraju.",
     "countryFallback": "Oficjalne wskazówki dotyczące startu nie są jeszcze dostępne dla tego kraju. Buddy może pomóc znaleźć wiarygodne informacje publiczne.",
     "sourceChecked": "Źródło sprawdzone {date}",
-    "missingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu."
+    "missingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu.",
+    "chooseCountry": "Wybierz kraj",
+    "countryLabel": "Kraj dla wskazówek dotyczących założenia firmy",
+    "saveCountry": "Zapisz kraj",
+    "saved": "Kraj zapisany",
+    "saveFailed": "Nie udało się zapisać kraju. Spróbuj ponownie.",
+    "legalCountryNote": "Ten wybór kraju służy wyłącznie wskazówkom. Nie zmienia kraju zarejestrowanej firmy.",
+    "disclaimer": "To są informacje ogólne. Podejmujesz własne decyzje i możesz skorzystać z kwalifikowanej pomocy. Aipify nie rejestruje firm i nie składa wniosków do urzędów.",
+    "norwayHint": "W Norwegii możesz sprawdzić jednoosobową działalność i inne odpowiednie formy działalności w oficjalnych serwisach, takich jak Altinn i Brønnøysund Register Centre."
   }
 }

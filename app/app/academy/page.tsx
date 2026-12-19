@@ -7,6 +7,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 
 export default async function AcademyPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "aipifyAcademy", [
@@ -16,16 +17,19 @@ export default async function AcademyPage() {
   const t = createTranslator(dict);
   const p = "customerApp.aipifyAcademy";
   const studio = "customerApp.academyStudio";
-  const access = await resolveCommercialPanelAccess({
-    prefer: "auto",
-    includeMembershipSummary: false,
-  });
+  const [{ context }, access] = await Promise.all([
+    getRequestAppOrganizationContext(),
+    resolveCommercialPanelAccess({
+      prefer: "auto",
+      includeMembershipSummary: false,
+    }),
+  ]);
   const sellerOnly =
     access.kind === "allowed" &&
     (access.source === "tenant_seller" ||
       access.source === "csp" ||
       access.source === "growth");
-  const showStudio = !sellerOnly;
+  const showStudio = context.state === "ready" && !sellerOnly;
 
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>

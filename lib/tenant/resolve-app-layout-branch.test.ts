@@ -50,6 +50,11 @@ assert.equal(isSellerAppSurface("/app/academy/courses/course-1"), true);
 assert.equal(isSellerAppSurface("/app/academy/studio"), false);
 assert.equal(isPersonalWorkspaceSurface("/app"), true);
 assert.equal(isPersonalWorkspaceSurface("/app/store"), true);
+assert.equal(isPersonalWorkspaceSurface("/app/profile"), true);
+assert.equal(isPersonalWorkspaceSurface("/app/settings/company-profile"), true);
+assert.equal(isPersonalWorkspaceSurface("/app/support/knowledge"), true);
+assert.equal(isPersonalWorkspaceSurface("/app/academy"), true);
+assert.equal(isPersonalWorkspaceSurface("/app/academy/studio"), false);
 assert.equal(isPersonalWorkspaceSurface("/app/executive"), false);
 
 assert.equal(
