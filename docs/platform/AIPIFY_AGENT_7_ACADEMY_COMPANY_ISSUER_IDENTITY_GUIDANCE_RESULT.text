@@ -1,0 +1,158 @@
+AIPIFY — AGENT 7 — ACADEMY COMPANY ISSUER IDENTITY AND GUIDANCE RESULT
+19 December 2026 | Existing Academy assignment continuation
+
+OVERALL_COMPLETE=false
+AIPIFY_CUSTOMER_JOURNEY_COMPLETE=true
+MERCHANT_COMPANY_JOURNEY_COMPLETE=false
+STAGING_INDEPENDENT_GATES_PASS=true
+PRODUCTION_MERCHANT_JOURNEY_BLOCKED=true
+
+This pass verified that merchant legal name, organization number, country,
+logo and currency resolve from the authorized Core company profile. Missing
+information now has merchant guidance, including contextual Kompis/Buddy
+help. No separate Academy company settings and no duplicate company records
+were introduced. No merchant organization number, logo, currency, commission
+terms, products, or seller memberships were invented. Suspended and
+terminated seller statuses were preserved. The three Aipify Academy tracks
+were preserved. No new protected SQL was applied.
+
+================================================================================
+1. CORE IDENTITY RESOLUTION
+================================================================================
+Authorized sources remain the existing Core company profile:
+  legal name: program branding → customers → registration profile → organization
+  organization number: customers → registration profile
+  country: customers.country → registration organization_country / owner_country
+  logo: program branding logo → registration logo → organization branding logo
+  currency: latest non-archived merchant product currency → company finance default
+
+APP company profile now fills missing registration values from the same
+customer record. Academy issuer readiness uses the same identity helper.
+Missing values stay missing. Aipify Group AS is never used as a company issuer.
+Another tenant's organization number is never copied.
+
+Live identity presence (read-only, names omitted):
+  Staging fixture TENANT a001: legal present; not Aipify; org number absent;
+    country absent; logo absent; currency null
+  Staging demo TENANT: legal present; not Aipify; org number absent;
+    country present; logo absent; currency NOK from merchant products
+  Production TENANT: legal present; not Aipify; org number absent;
+    country present; logo absent; currency null
+  Production APP Company tab: organization number Not registered
+
+Company-branded A4 PDF and public QR remain fail-closed until the same
+TENANT has an authorized organization number and country.
+
+================================================================================
+2. MISSING-INFORMATION GUIDANCE
+================================================================================
+Ordinary APP work, not yet LIVE on Production:
+  GET /api/academy-studio/issuer-readiness
+  Company Academy Studio amber banner listing missing legal name,
+    organization number, country, logo and currency
+  Links to the existing company profile, recruitment branding, company
+    products, and support profile-change request
+  Ask Kompis / Ask Buddy opens the existing companion dock with a localized
+    prompt
+
+Live Production currently returns HTTP 404 for the new readiness route
+because this ordinary APP change is not deployed yet.
+
+APP i18n release gate against origin/main 127b635ce:
+  PASS · 83990 known missing keys · 0 new · 0 resolved
+Strict global validate:app-i18n: FAIL (existing es/pl/uk debt)
+
+================================================================================
+3. AGENT 1 / AGENT 2 PREREQUISITES
+================================================================================
+Staging:
+  terms published on fixture and demo merchants
+  fixture landing published
+  demo merchant landing still absent
+  demo merchant products active = 2 · currency NOK
+  demo active seller memberships = 2
+  authorized active CSP seller with demo membership remains active
+  Agent 1 PR #1167 merged; commercial gate correction is on origin/main
+
+Production TENANT:
+  published terms = 0
+  published landings = 0
+  merchant products = 0
+  active seller memberships = 0
+  invite remains blocked until published terms exist
+  Agent 7 did not publish terms, landing, products, or memberships
+
+================================================================================
+4. STAGING COMPANY ACADEMY JOURNEY
+================================================================================
+Unauthenticated catalog: unauthorized. PASS
+Suspended fixture seller catalog: partner_not_eligible. PASS
+Seller without TENANT membership: three Aipify tracks only. PASS
+Authorized seller with demo membership:
+  catalog ok
+  courses = three Aipify tracks + published company course
+  company issuer legal present, not platform, country present,
+    organization number absent, logo absent
+  content_available = true
+  company questions = 15
+  prior exam attempts 0 then 100
+  company certification passed for unpublished company product key
+Company attribution for that unpublished product: product_not_available. PASS
+Company identity complete = false because organization number is absent.
+Company A4 / QR therefore remain fail-closed. Exam was not repeated.
+
+Unpublished leftover company probe course remains unpublished and is not
+shown in the seller catalog.
+
+================================================================================
+5. PRODUCTION ACADEMY PRESERVE
+================================================================================
+Platform published courses remain 3.
+Canonical questions remain kompis_web_v1=25 · kompis_bedrift_v1=20 ·
+sales_partner_v1=20.
+Company published courses remain 0.
+All three Production CSP partners remain suspended and catalog-blocked.
+Unauthenticated catalog remains unauthorized.
+No Production seller membership exists for the merchant journey.
+
+================================================================================
+6. AUTHENTICATED VISUAL QA
+================================================================================
+Merchant owner APP session on Production, desktop 1440 and mobile 375:
+  Account → Company: legal name present; organization number Not registered
+  Products: No products registered
+  Commission Terms: Missing; recruitment cannot accept applications
+  Recruitment landing: Draft
+  Sellers: 0 active · capacity 10 · available seats 10
+  Company Academy Studio: accessible; 0 company courses; isolated KPIs
+  Buddy dock opens on the company profile page
+
+Seller Academy /partners/academy/training without a seller session:
+  Seller panel access required
+
+The new missing-information banner cannot be visually verified on Production
+until this ordinary APP change is deployed. Authenticated seller workspace
+visual QA remains VISUAL_QA_BLOCKED.
+
+================================================================================
+7. REMAINING BLOCKERS
+================================================================================
+B1. Merchant owner must store the authorized organization number on the
+    existing Core company profile. Do not invent it.
+B2. Production merchant must publish seller commission terms and a
+    recruitment landing through the canonical writers.
+B3. Canonical invitation or application approval must create an authorized
+    non-suspended seller membership. Do not insert memberships by hand.
+B4. Production merchant products and a Core currency source are required
+    before company product mapping can persist.
+B5. Company-branded A4 PDF, public QR, Certified Seller Signature, and
+    product-specific sales authorization remain unverified on Production.
+B6. Authenticated seller browser QA remains VISUAL_QA_BLOCKED.
+B7. Missing-information Studio guidance must be deployed before Production
+    visual QA of that banner.
+
+OVERALL_COMPLETE stays false until both the Aipify platform Academy
+journey and the merchant company Academy journey, including company-
+branded PDF/QR, are functionally verified.
+
+END OF RESULT.

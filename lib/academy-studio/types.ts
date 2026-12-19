@@ -136,5 +136,20 @@ export type AcademyStudioLabels = {
     syncFailed: string;
     courseKey: string;
   };
+  issuerReadiness?: {
+    title: string;
+    body: string;
+    missingLegalName: string;
+    missingOrganizationNumber: string;
+    missingCountry: string;
+    missingLogo: string;
+    missingCurrency: string;
+    openCompanyProfile: string;
+    openRecruitment: string;
+    openProducts: string;
+    requestChange: string;
+    askKompis: string;
+    kompisPrompt: string;
+  };
   youDecide: string;
 };

@@ -13,6 +13,19 @@ import {
   type AcademyStudioLabels,
   type AcademySurface,
 } from "@/lib/academy-studio";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
+
+type CompanyIssuerMissingField =
+  | "legalName"
+  | "organizationNumber"
+  | "country"
+  | "logo"
+  | "currency";
+
+type CompanyIssuerReadiness = {
+  ready: boolean;
+  missing: CompanyIssuerMissingField[];
+};
 
 type AcademyStudioPanelProps = {
   surface: AcademySurface;
@@ -44,11 +57,24 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
   const [newTitle, setNewTitle] = useState("");
   const [exportPreview, setExportPreview] = useState<string | null>(null);
   const [catalogNotice, setCatalogNotice] = useState<string | null>(null);
+  const [issuerReadiness, setIssuerReadiness] = useState<CompanyIssuerReadiness | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch(`/api/academy-studio/overview?surface=${surface}`);
+    const overviewPromise = fetch(`/api/academy-studio/overview?surface=${surface}`);
+    const readinessPromise =
+      surface === "app" ? fetch("/api/academy-studio/issuer-readiness") : Promise.resolve(null);
+    const [res, readinessRes] = await Promise.all([overviewPromise, readinessPromise]);
     if (res.ok) setCenter(parseAcademyStudioCenter(await res.json()));
+    if (readinessRes?.ok) {
+      const payload = (await readinessRes.json()) as CompanyIssuerReadiness;
+      setIssuerReadiness({
+        ready: payload.ready === true,
+        missing: Array.isArray(payload.missing) ? payload.missing : [],
+      });
+    } else if (surface === "app") {
+      setIssuerReadiness(null);
+    }
     setLoading(false);
   }, [surface]);
 
@@ -105,7 +131,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
   };
 
   if (loading && !center) {
-    return <AipifyLoader label={labels.loading} centered fullPage />;
+    return <AipifyLoader accessibilityLabel={labels.loading} centered fullPage />;
   }
 
   if (!center?.has_access) {
@@ -154,6 +180,65 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
           >
             {catalogNotice}
           </p>
+        ) : null}
+        {isCompanyPublisher &&
+        labels.issuerReadiness &&
+        issuerReadiness &&
+        issuerReadiness.missing.length > 0 ? (
+          <div
+            role="status"
+            className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+          >
+            <p className="font-medium">{labels.issuerReadiness.title}</p>
+            <p className="mt-1">{labels.issuerReadiness.body}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {issuerReadiness.missing.includes("legalName") ? (
+                <li>{labels.issuerReadiness.missingLegalName}</li>
+              ) : null}
+              {issuerReadiness.missing.includes("organizationNumber") ? (
+                <li>{labels.issuerReadiness.missingOrganizationNumber}</li>
+              ) : null}
+              {issuerReadiness.missing.includes("country") ? (
+                <li>{labels.issuerReadiness.missingCountry}</li>
+              ) : null}
+              {issuerReadiness.missing.includes("logo") ? (
+                <li>{labels.issuerReadiness.missingLogo}</li>
+              ) : null}
+              {issuerReadiness.missing.includes("currency") ? (
+                <li>{labels.issuerReadiness.missingCurrency}</li>
+              ) : null}
+            </ul>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <Link href="/app/profile?tab=company" className="font-medium text-indigo-800 hover:text-indigo-950">
+                {labels.issuerReadiness.openCompanyProfile}
+              </Link>
+              <Link
+                href="/app/sales-partner/settings?tab=recruitment"
+                className="font-medium text-indigo-800 hover:text-indigo-950"
+              >
+                {labels.issuerReadiness.openRecruitment}
+              </Link>
+              <Link
+                href="/app/sales-partner/sales?tab=products"
+                className="font-medium text-indigo-800 hover:text-indigo-950"
+              >
+                {labels.issuerReadiness.openProducts}
+              </Link>
+              <Link
+                href="/app/support/requests?new=1&category=account&intent=customer_profile_change"
+                className="font-medium text-indigo-800 hover:text-indigo-950"
+              >
+                {labels.issuerReadiness.requestChange}
+              </Link>
+              <button
+                type="button"
+                onClick={() => dispatchOpenKompis(labels.issuerReadiness?.kompisPrompt)}
+                className="font-medium text-indigo-800 hover:text-indigo-950"
+              >
+                {labels.issuerReadiness.askKompis}
+              </button>
+            </div>
+          </div>
         ) : null}
       </header>
 
