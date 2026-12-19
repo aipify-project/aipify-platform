@@ -1,7 +1,7 @@
 AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_YES_PACK
 Owner: Agent 2
 This pack is a request only. It is not an owner YES.
-Protected SQL is not applied. Apply Staging first, then this Production pack after a separate YES.
+Protected Production SQL is not applied. Staging pack YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1 is applied and verified.
 
 Environment: Production Core qbcqoixhrvhnuwphefvw
 
@@ -17,8 +17,8 @@ https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf3
 https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.rollback.sql
 https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.sql
 https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.recovery.sql
-https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
-https://github.com/aipify-project/aipify-platform/blob/6d8fdb8489ad9b0fb33061bf315e2e8b18eb9c98/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/main/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/main/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_YES_PACK.text
 Apply order:
 1. Customer lifecycle mutations
 2. Recategorize remaining internal website verification customer from staging to internal
@@ -28,13 +28,21 @@ Apply order:
 
 YES token requested: YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
 
+Staging evidence before this Production request
+- Staging unused fixture cleanup applied: 4 unused slugs absent; commercial fixture preserved.
+- Staging lifecycle writer applied. Super Admin suspend/reactivate persisted and restored. Support denied. Suspended member access_denied then restored. Paused billing did not deny APP.
+- Free Staging auth without company membership still returns user_not_provisioned after lifecycle apply.
+- Staging cannot host the Production registry/success replacements. Missing Staging objects include get_platform_portal_customers, get_platform_portal_customer_success_overview, _is_seller_only_applicant, _platform_portal_derive_license_provisioning_status, aipify_billing_license_links, support_cases, and tenant_public_companion_install_config.
+- Representative Production reads succeeded for the live registry, success overview, and seller overview RPCs. Candidate hashes below still match the files generated from those live Production bodies.
+
 1. Customer lifecycle mutations
 Forward: docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
 SHA256: 2e47f42cf67f3a3911f7789083a32f64e871c1646ef6f8461155f26912582871
 Rollback: docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
 SHA256: 8ee734fcb2d9449838b9ad8061ad5aae967be9bf252716b1763597ae33ddb735
 Effect: expands customers.status to include suspended and archived; Super Admin lifecycle RPC; APP deny for suspended/cancelled/archived, not paused.
-Verify: Super Admin lifecycle persist + reload; billing pause still allows APP recovery; protected platform company is rejected.
+Verify: Super Admin lifecycle persist + reload; billing pause still allows APP recovery; protected platform company is rejected; free accounts without a company membership remain personal and are not denied by this status gate.
+Free-account note: live resolve_license_service_status currently returns paused when a customer has no subscription. That pre-existing license gate is unchanged by this candidate. Agent 3 free-customer writer is still absent on Production. After that writer creates a free customer row, Agent 3 license repair must land so ordinary free APP customers without a paid subscription are not denied.
 
 2. Internal website recategorize
 Forward: docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.sql
@@ -65,6 +73,7 @@ SHA256: bf3a97bdc5c7b5080486355ada60d6c058bc10bf8140a2da241d629cc7b67a16
 Effect: permanently deletes 8 unused Production customer fixtures plus the owner-selected leftover auth/company identity matched by verified IDs. Preserves AIP-000001, AIP-000002, AIP-000003, platform companies, invoices of preserved customers, and the commercial demo fixture. Aborts if invoices, domains, restrict dependents, or preserved customers appear in the target set.
 Verify: target customer numbers absent; leftover auth id absent; preserved customers remain; no [removed] rename remains as a substitute for delete.
 Recovery: restore from the Production backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
+Current Production recheck: 8 cleanup targets still present; invoices/domains/restrict dependents 0; preserved AIP-000001/000002/000003 active; leftover auth/company still present and not a platform admin.
 
 Published APP growth content uses Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1. This pack does not add a second projection.
 
@@ -74,5 +83,6 @@ Preserved:
 - Internal website verification AIP-000003
 - SUPER/Platform/admin/service/SMTP/work accounts
 - Commercial demo fixture while commercial delivery still needs it
+- Three suspended seller relations, identified individually; this pack does not mass-delete them
 
 No live mail, payments, or Auth-policy changes are authorized by this pack.

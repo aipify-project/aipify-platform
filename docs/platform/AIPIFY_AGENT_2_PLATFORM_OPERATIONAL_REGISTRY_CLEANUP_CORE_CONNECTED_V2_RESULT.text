@@ -1,0 +1,57 @@
+AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT
+Date: 19.12.2026
+OVERALL_COMPLETE=false
+CODE_LIVE=false
+CORE_APPLIED=false
+AUTHENTICATED_PRODUCTION_E2E=false
+OWNER_E2E=PENDING
+
+Scope
+Follow-up to Agent 2 identity/lifecycle V1. No new registry, engine, menu, or admin module. Existing Platform customer center, seller overview, Core RPCs, and classification helpers are reused.
+
+Live before ordinary V2 code
+Production customer registry summary: total=3, active=1, new_30d=2, requires_attention=2.
+Payload rows: academy-issuer-catalog, academy-seller-e2e, paying customer. Academy rows show customer_status active and no subscription, so they appear Active while Active customers KPI counts subscription active/trialing.
+Seller overview: partners_total=3, all suspended; certified_partners=1; academy attempts_total=1, passed=1, certifications_active=1.
+All-statuses partner list hid suspended rows, so total=3 and the list was empty.
+certifiedPartners UI fallback to academy certificate count is removed in ordinary code. Live Core already reports distinct certified_partners separately from certificate rows; today both equal 1 because one suspended partner holds the remaining passed certificate.
+
+Leftover seller reconciliation
+Owner-selected leftover auth identity has 0 CSP profiles, 0 certificates, and 0 Academy attempts. It is not recreated.
+The remaining passed certificate and attempt sit on a suspended partner whose auth identity still exists. That partner is not the leftover auth id.
+Three suspended seller relations remain, identified individually. They are not mass-deleted.
+Academy Catalog Probe and Academy Seller Test remain on Production until YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1. Ordinary Organizations list now classifies those Academy/test rows out of the default operating view without deleting them.
+
+Ordinary code in this branch
+- Sellers All statuses now includes suspended relations.
+- Certified partner KPI no longer falls back to Academy certificate count.
+- Customer KPIs and the ordinary Organizations list use customer lifecycle plus existing test/internal classification, not subscription-only Active.
+- Status bar short labels now say APP today / Sellers today. Unmeasured presence and visitors stay —.
+
+Staging / Production protected state
+Staging unused fixture cleanup and lifecycle writer are applied under YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1.
+Production registry, success, lifecycle, recategorize, and cleanup candidates are not applied. Production YES is requested separately.
+Agent 3 free-customer writer remains unapplied on both Cores.
+
+14-row matrix
+01 IDENTITY_GRAPH_RECONCILED — PARTIAL. Users tab and registration source are LIVE unauthenticated; authenticated identity graph not owner-verified.
+02 DELETED_TEST_SELLER_CLEANUP_VERIFIED — PARTIAL. Leftover auth has no current CSP cert/attempt; leftover auth/company still present pending Production cleanup YES. Remaining cert belongs to a different suspended partner.
+03 CUSTOMER_TEST_FIXTURE_CLEANUP_VERIFIED — PARTIAL. Staging unused fixtures deleted. Production Academy fixtures still present pending Production YES. Ordinary list classification prepared in code, not yet LIVE.
+04 SELLER_REGISTER_TOTAL_FILTER_SEARCH_PASS — PARTIAL. Root-cause filter fix prepared, not yet LIVE.
+05 SELLER_CERTIFICATION_COUNTERS_CONSISTENT — PARTIAL. Fallback removed in code. Remaining cert/attempt still counted from a suspended partner until identity decision/cleanup.
+06 CUSTOMER_REGISTER_KPI_FILTER_SEARCH_PASS — PARTIAL. KPI definition fix prepared. Production registry candidate still required for Archive payload and Core summary.
+07 CUSTOMER_PROFILE_EDIT_PERSIST_PASS — BLOCKED. Authenticated Production edit/save/reload not verified.
+08 CUSTOMER_SUSPEND_REACTIVATE_PASS — PARTIAL. Staging Super Admin persist/deny/restore verified. Production writer absent.
+09 SELLER_SUSPEND_REACTIVATE_PASS — BLOCKED. Existing seller suspend path not re-verified in this pass.
+10 ARCHIVE_RESTORE_DELETE_GUARD_PASS — PARTIAL. Staging unused delete verified. Production cleanup and Archive payload wait for Production YES.
+11 LICENSE_CUSTOMER_REGISTRATION_PARITY_PASS — BLOCKED. Agent 3 free-customer writer absent on Core. Free accounts without company currently stay personal.
+12 GLOBAL_STATUS_SOURCE_FUNCTIONAL_PASS — PARTIAL. Labels prepared. Presence writers remain unactivated; visitors stay unmeasured when GA4 is unavailable.
+13 ADMIN_UI_LANGUAGE_DESIGN_FUNCTIONAL_PASS — PARTIAL. Locale short labels updated. Authenticated desktop/mobile admin journey not verified.
+14 TENANT_SECURITY_AUDIT_PASS — PARTIAL. Staging support deny and suspended APP deny verified. Production lifecycle writer absent.
+
+OPEN
+1. Merge and LIVE ordinary V2 code.
+2. Owner YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1.
+3. Agent 3 free-customer writer/license and published APP content YES.
+4. Authenticated Production E2E and owner E2E.
+OVERALL_COMPLETE stays false until all 14 rows are GREEN in Production and owner E2E passes.

@@ -152,7 +152,7 @@ export function parseSellersOverview(payload: unknown): SellersOverview {
     openSettlementsCount: num(open.count),
     openSettlementsByCurrency: numberMap(open.by_currency),
     unpaidSettlementsCount: num(root.unpaid_settlements_count),
-    certifiedPartners: num(root.certified_partners ?? root.certified_partners_count) ?? academy?.certificationsActive ?? null,
+    certifiedPartners: num(root.certified_partners ?? root.certified_partners_count),
     qualifiedSales: num(root.qualified_sales_total ?? root.qualified_sales_count ?? root.sales_total),
     academy,
     coreVariantsByKey,

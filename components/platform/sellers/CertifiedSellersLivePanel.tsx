@@ -581,10 +581,7 @@ export function CertifiedSellersLivePanel({
                 </div>
                 {(() => {
                   const matched = overview.partners!.filter((p) => {
-                    // Default operational list excludes suspended; use explicit Suspended filter for history.
-                    if (statusFilter === "all") {
-                      if (p.status === "suspended") return false;
-                    } else if (p.status !== statusFilter) {
+                    if (statusFilter !== "all" && p.status !== statusFilter) {
                       return false;
                     }
                     const q = partnerQuery.trim().toLowerCase();

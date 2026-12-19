@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import {
   filterCustomersByLifecycleScope,
+  filterOperatingRegistryCustomers,
   isCustomerArchived,
   isCustomerSuspended,
   matchesCustomerLifecycleScope,
+  summarizeOperatingRegistryCustomers,
 } from "./customers-lifecycle";
 import type { PlatformPortalCustomerRecord } from "@/lib/platform-portal/types";
 
@@ -70,6 +72,25 @@ const filtered = filterCustomersByLifecycleScope(
 assert.deepEqual(
   filtered.map((item) => item.customerNumber),
   ["AIP-000001"],
+);
+
+const academyFixture = row({
+  legalName: "Academy Catalog Probe",
+  organizationSlug: "academy-issuer-catalog",
+  customerNumber: null,
+  subscriptionStatus: null,
+});
+assert.equal(
+  filterOperatingRegistryCustomers([active, academyFixture], "ordinary").map((item) => item.legalName).join(","),
+  "Example",
+);
+assert.equal(summarizeOperatingRegistryCustomers([active, academyFixture, suspended]).total, 1);
+assert.equal(summarizeOperatingRegistryCustomers([active, academyFixture, suspended]).active, 1);
+assert.equal(
+  summarizeOperatingRegistryCustomers([
+    row({ customerStatus: "active", subscriptionStatus: null }),
+  ]).active,
+  1,
 );
 
 console.log("customers-lifecycle.test.ts: ok");
