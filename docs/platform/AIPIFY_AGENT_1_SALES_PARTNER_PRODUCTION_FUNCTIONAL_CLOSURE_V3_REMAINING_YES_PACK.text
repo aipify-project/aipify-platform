@@ -1,0 +1,137 @@
+AIPIFY_AGENT_1_SALES_PARTNER_PRODUCTION_FUNCTIONAL_CLOSURE_V3_REMAINING_YES_PACK
+Owner: Agent 1 | 2026-12-19
+Status: PREPARED — do not apply until the owner pastes the exact approvals.
+V3 assignment is not YES for protected SQL, flags, email, or finance.
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+Do not replay already-applied Production SQL.
+
+Already LIVE — do not re-apply:
+- membership identity contract
+- seller invite writer
+- list_seller_authorized_companies
+- merchant product variants JSON
+- dual program-key commercial projection
+- invite capacity waitlist V2
+
+Read-only preflight 19.12.2026 after ordinary merge a238fc5fd and
+origin/main ce2c3a4ac:
+Staging auedugihkduoaikfusqe and Production qbcqoixhrvhnuwphefvw:
+  variants_col=true variants_rpc=true invite_create_rpc=true
+  persist_rpc=false reader_rpc=false unpublish_rpc=false
+  commission_rule_upsert=true
+Production commercial program remains empty of owner-published products,
+terms, landings, seller memberships, pending invites, and commission rules.
+Do not seed those records.
+
+────────────────────────────────────────
+A) PRODUCTION MERCHANT VARIANTS WRITER FLAG
+────────────────────────────────────────
+SQL/schema/RPC already LIVE on Production.
+Remaining gate: named Production writer flag is ABSENT on both Vercel projects.
+Authenticated GET/PATCH cannot persist variants until the flag is true and
+AIPIFY_CORE_ENV=production plus AIPIFY_PRODUCTION_MERCHANT_GATES=1.
+
+Projects:
+- aipify-platform  -> app.aipify.ai
+- aipify-platform-iz5z -> aipify.ai
+Environment: Production only
+Name: MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED
+Value: true
+Consequence: merchant product save can persist variants_json through the live RPC.
+Verify: owner save + reload of a real product with variants.
+Rollback: remove the variable or set it false on both Production projects.
+
+Reply exactly naming the flag, both Production projects, and value true.
+Do not treat YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION as this flag YES.
+
+────────────────────────────────────────
+B) MERCHANT COMMISSION RULE READER RPC
+────────────────────────────────────────
+Upsert RPC is LIVE. Table is revoked from authenticated.
+Without the reader, authenticated GET /api/app/sales-partner/commission-rules
+fail-closes 503 instead of showing a fake default as saved.
+Staging first, then Production.
+
+File: supabase/migrations/candidates/20261219100000_sales_partner_merchant_commission_rule_reader_v1.sql
+SHA256: bb17f6089c858010e785cd12c3d5628fb3c54108a4b4b75390b4c57b7afce74c
+Rollback: supabase/migrations/candidates/20261219100000_sales_partner_merchant_commission_rule_reader_v1.rollback.sql
+SHA256: 6ef6173b20c4d9d88c97f0afccb725e4da5133a29bba270050b7557005ecfcd0
+Verify: supabase/migrations/candidates/20261219100000_sales_partner_merchant_commission_rule_reader_v1.verify.sql
+SHA256: 1ec75bdc5c19403411bbbbb9e5f467c32269c007d8a763e5c887d3f8b5400b7b
+
+Rollback drops only the reader RPC. Saved rules stay.
+Reply exactly naming this file and SHA256, Staging first, then Production.
+
+────────────────────────────────────────
+C) MERCHANT PRODUCT UNPUBLISH RPC
+────────────────────────────────────────
+Publish and archive RPCs are LIVE. Unpublish RPC is ABSENT both envs.
+Owner pause UI is LIVE and fail-closes until this RPC exists.
+Archive remains the LIVE close path.
+
+File: supabase/migrations/candidates/20261219110000_sales_partner_merchant_product_unpublish_v1.sql
+SHA256: 65a47accb75480b085aa27305383842d2e5405d12430805c9df2dad57a734ade
+Rollback: supabase/migrations/candidates/20261219110000_sales_partner_merchant_product_unpublish_v1.rollback.sql
+SHA256: dc3e7d96659c5ada3705109949365c09bca93cbb0381255f4286b16817d6508b
+Verify: supabase/migrations/candidates/20261219110000_sales_partner_merchant_product_unpublish_v1.verify.sql
+SHA256: 8a43a47bd8bd6d4972a1cfed736cbb3d2386cba7e5cf0f5b2f3adca55a0c8608
+
+Rollback drops only the unpublish RPC. Product rows stay.
+Reply exactly naming this file and SHA256, Staging first, then Production.
+
+────────────────────────────────────────
+D) INVITE DELIVERY-STATUS PERSIST RPC
+────────────────────────────────────────
+Writer stores delivery_status=not_sent. Persist RPC ABSENT both envs.
+Staging first, then Production. Does not send email.
+
+Token (reply exactly), Staging first:
+YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_STAGING
+
+After Staging persist verify, Production token:
+YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_PRODUCTION
+
+File: supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.sql
+SHA256: 4ce7a5d0c2d7b0e7ed5ab3bca1e38b945469dba7afe74b54791fe0dc02f845f1
+Rollback: supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.rollback.sql
+SHA256: a37b5cf6ec74056b9e40582ed215ef17ccd4509c336a69342fda88f5d476981f
+Verify: supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.verify.sql
+SHA256: c29991d77b7f77718eae9ff5128e3f2c66255cb785a33fd8546c5e13862b6d57
+
+────────────────────────────────────────
+E) PRODUCTION INVITE TRANSPORT — LATER / SEPARATE
+────────────────────────────────────────
+Production send remains closed. One-shot route currently returns
+403 transport_not_armed. Persist RPC must be LIVE before Core can record sent.
+Inbox receipt is the delivery proof. Resend acceptance alone is insufficient.
+Do not arm Agent 3 shared mass provider.
+
+Token (later / separate; only after persist LIVE and owner mailbox scope):
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+
+File: lib/sales-partner-commercial-product/seller-invite-production-transport.ts
+SHA256: 2440cd1fb37f379af656c971b4e15a605b6dbd6244bb03b2c0ab7729c81a74ec
+File: app/api/app/sales-partner/sellers/invite/production-transport-once/route.ts
+SHA256: 986154fd73bc47f774867acb8427a5d922dbe29ced1e57ffcd0bea23df7b49a5
+File: app/api/app/sales-partner/sellers/invite/route.ts
+SHA256: 77a204868e60b69b9f57da7323e7f0d78f084684a53c4855fe86e40e93cbddb3
+Recovery: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK.text
+SHA256: 822c372e1099e0027fc96d846a7103f63b772da7fe4b1b426649f993f5ca76d5
+
+Required later env, only after exact YES:
+- AIPIFY_CORE_ENV=production
+- SALES_PARTNER_EMAIL_PRODUCTION_SEND_ACTIVATED=true
+- SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION=true
+- SALES_PARTNER_INVITE_PRODUCTION_ALLOWED_RECIPIENT=<owner-approved mailbox>
+
+────────────────────────────────────────
+NOT IN THIS PACK
+────────────────────────────────────────
+Agent 3 invite-accept email-bind SQL and employee invitation setup SQL
+remain Agent 3 YES items. Agent 1 will not apply them.
+Agent 2 document runtime flags remain Agent 2.
+Agent 7 Academy V2 SQL remains Agent 7.
+Do not rewrite Production owner organization-id membership.
+Do not fabricate Production products, terms, landing, org numbers, or sellers.
+
+GIT_COMMIT_SHA: PENDING_PUSH
