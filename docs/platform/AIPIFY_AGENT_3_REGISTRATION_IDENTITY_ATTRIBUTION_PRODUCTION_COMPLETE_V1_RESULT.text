@@ -9,118 +9,135 @@ COUNTRY_GUIDANCE_CONNECTED_PASS=false
 PRODUCTION_DEPLOYED=true
 AUTHENTICATED_PRODUCTION_E2E=PENDING
 VISUAL_QA=PARTIAL
+STAGING_SQL_APPLIED=PARTIAL
+STAGING_FUNCTIONAL_PASS=false
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
+CI success, HTTP 200, and deployment Ready are not functional completion.
 
 CURRENT RELEASE
-origin/main: d54283789db9d01dc3c058dfb59aac3ae766449c
+origin/main at Staging start: f5c93ace2bdb63ba027f92130d4d990f87ac279e
+Corrected candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
 Agent 3 ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
-Earlier ordinary merge: PR #1203 cda43d64110c70552fa3c2ce4c91e95fb593e5df
-Live app alias: https://app.aipify.ai -> dpl_7T1Gp5KUgCD43WGfYC935AGvDGTv Ready
-Live marketing alias: https://aipify.ai -> dpl_33k7huoRbUVyzHwNTgYXvhghyytE Ready
-Both Vercel Production projects are Ready on current main, which contains the Agent 3 ordinary code from #1207.
-Public unauth smoke: aipify.ai/?lang=no 200, /start 200, /register 200, /growth-partners 200, app.aipify.ai/login 200.
-Unauth POST /api/auth/ensure-free-customer 401. Unauth growth-recommendations 401. Unauth bind-registration-source 401.
-Homepage and /start show Firmanavn (valgfritt). Public Norwegian header at 1920, 1440, and 1280 is one line with no wrap and no horizontal overflow.
-Authenticated APP visual QA remains unverified. PRODUCTION_DEPLOYED covers ordinary code only. Core writer is not applied.
+Protected Production SQL applied: none
+Production read-only after Staging: ensure_direct_free_aipify_customer absent, list_published_app_growth_recommendations absent, accept_organization_employee_invitation absent, seller invite email bind absent, website_kompis Free active rows = 0.
+
+STAGING YES EXECUTED
+Owner Staging YES 19.12.2026: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1, YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1, YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V1, YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1.
+Checksums matched the current YES pack before apply.
+GP public-link certification gate and Agent 1 V4 decide/link-gate SQL were not applied.
+No live email, payment, or Production SQL.
+
+1. Direct Free customer V1
+Applied to Staging auedugihkduoaikfusqe.
+Objects present: ensure_direct_free_aipify_customer, get_direct_free_kompis_web_status, website_kompis_plan, website_kompis_plan_state, tenant_modules mode/settings/enabled_at, customers_email_lower_uidx.
+handle_new_auth_user remains absent on Staging, so the trigger replace was skipped as designed.
+Official V1 verify file is Staging-unsafe: it casts handle_new_auth_user even when absent, and it reads prosecdef without FROM pg_proc. Compensating read-only checks confirmed the writer objects.
+Functional Staging evidence with generated @customer.example identities, no mail:
+- Unauthenticated ensure raised 42501.
+- Unconfirmed email returned email_unconfirmed.
+- Seller product_intent growth_partner skipped and created no customer.
+- Direct person without company, website, or org number created one private customer, one Free active website_kompis license, quota 150, company name equal to the person name, no domain, no subscription, license service status active.
+- Replay reused the same customer_id and license_id.
+- Optional company metadata created a company customer named from that metadata, org number null, no My Company, no domain.
+- Standard paid plan and lifetime subscription were preserved.
+- Seller identity could not read the Free customer's license status.
+Failed owner requirements on the applied V1 writer:
+- Replay reset answer_quota from 12 back to 150.
+- Replay changed website_kompis_plan_state from suspended back to active.
+- Replay of a deleted customer returned ok and kept an active Free license.
+Corrected checksum-bound V2 candidate is prepared and not applied.
+
+2. Seller invite accept email bind V1
+Applied to Staging. Verify: email_bind_present true, invitee_email_checked true.
+Functional Staging evidence:
+- Wrong verified account: email_mismatch, not persisted.
+- Unverified email: email_mismatch, not persisted.
+- Expired invitation: invitation_expired, invitation marked expired.
+- Revoked invitation: invitation_revoked.
+- Matching confirmed invitee accepted without a pre-existing public.users home company row. Membership became active. Replay returned duplicate accepted.
+Failed owner requirement:
+- An existing inactive membership was reactivated to active on accept. Membership status values are active, inactive, invited, removed, waitlist. Suspended is not a seller-membership status.
+Corrected checksum-bound V2 candidate is prepared and not applied.
+
+3. Employee invitation setup accept V1
+Staging apply failed: relation public.organization_employee_invitations does not exist.
+Production has organization_employee_invitations and organization_employee_profiles. Staging has neither.
+The V1 function also returns user_not_provisioned when public.users has no row, and users.company_id remains NOT NULL. That blocks setup without a pre-existing home company.
+Corrected checksum-bound V2 candidate creates the missing Staging tables only when absent, provisions a users row on the inviting organization's real company, preserves an existing home company_id, and refuses suspended or removed membership. Not applied. Needs a new Staging YES.
+
+4. Published APP growth recommendations V1
+Applied to Staging. Verify: anon execute false, authenticated execute true.
+Functional Staging evidence with generated announcement fixtures, later deleted:
+- Unauthenticated list raised 42501.
+- Unpublished, expired, no-placement, and wrong-locale cards were excluded.
+Failed owner requirement:
+- A signed-in non-seller received the growth_partners card.
+- A seller-only identity received the same card set as the customer, including all_customers.
+Ordinary APP parser now filters published cards by recipient audience. That ordinary correction does not replace the Core reader. Corrected checksum-bound V2 candidate is prepared and not applied.
 
 P0 FREE LICENSE
-Root cause confirmed on Production: /register and /start create Auth users only. handle_new_auth_user still calls resolve_tenant_company and invents My Company when company fields are empty. No customers row and no website_kompis Free license are created.
-Ordinary resume is live: verified /app continuation calls ensure_direct_free_aipify_customer after the Core writer exists. Production and Staging still lack that writer, so APP fail-closes and does not invent a Free license.
-SQL is prepared only. Staging is missing handle_new_auth_user and website_kompis_plan columns; the candidate adds the plan columns and skips the trigger replace when the function is absent.
-The candidate is revised so Staging apply can add missing tenant_modules mode, settings, and enabled_at columns, and so Production apply does not write companies.updated_at. Previous candidate hashes are superseded. Protected SQL is still not applied.
-APP Home no longer treats a licensed customer with zero websites as a domain-setup error. Missing website remains later-connect guidance.
-FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence.
+Production root cause is unchanged: /register and /start create Auth users only. Production handle_new_auth_user still calls resolve_tenant_company and invents My Company when company fields are empty. No Production customers row and no website_kompis Free license are created by registration.
+Staging V1 proved the writer can create one identity, one customer relationship, and one Free license, including without website, company, or org number, and without a fictional company name.
+FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence after a separate Production YES and a corrected writer that does not reset quota, reactivate suspended licenses, or restore deleted customers.
 
 JOURNEY MATRIX
 1. Aipify.ai free account — PARTIAL
-   Ordinary: personal workspace after #1187; /start confirmation returns to /app after #1189; optional company labels and ensure resume are live after #1203. APP Home treats zero websites as later-connect guidance after #1207.
-   Missing GREEN: writer not applied. No new Production free-account identities were created. Confirmation mail and Platform customer/license record are not newly verified.
+   Ordinary resume remains live. Staging V1 writer works for create/replay/paid preserve, but fails quota, suspension, and deleted-customer protection. Production writer is not applied.
 
 2. Direct purchase — PARTIAL
-   Ordinary: live /activate consumes the existing activation status/redeem contracts. Success URL is not payment proof.
-   Missing GREEN: paid checkout remains closed. public_checkout_purchases is not applied. No purchase was created.
+   Paid checkout remains closed. No purchase was created.
 
 3. Aipify seller personal product link — PARTIAL
-   GP /s and /p remain the Aipify seller path. Authenticated APP now attempts to bind existing GP/CSP cookies to a real organization.
-   Missing GREEN: live resolve_growth_partner_public_link still has no certification gate. _gpo456_access and _gpo456_seed are absent. No authorized live certified seller link.
+   GP certification gate SQL was not applied.
 
 4. Aipify seller registration — PARTIAL
-   Existing apply/session/popup path preserved. Seller-only applicants can open `/app/growth-partner`.
-   Seller signup marks product_intent growth_partner so a later Free writer does not invent a Kompis customer.
-   APP recommendation no longer asks an existing pending/certified seller to re-apply.
-   Platform can list public applications. Agent 1 #1212 added ordinary Platform review detail and a decide API that fail-closes until the protected writer exists. Production still has no public Aipify seller decide RPC.
-   Missing GREEN: confirmation mail, Platform decide, Academy, and certification are not newly verified. Live Core still requires company_name and registered_business_confirmed.
+   Live Core still requires company_name and registered_business_confirmed. Public Aipify seller decide RPC remains absent. Agent 1 owns that writer.
 
 5. APP customer recruitment page — PARTIAL
-   Unpublished landings stay fail-closed. Apply remains compile-gated unless the merchant gate is on.
-   Recruitment apply no longer returns a raw Core error string to the client.
-   Missing GREEN: no published merchant landing. No fake landing published.
+   No published merchant landing. No fake landing published.
 
 6. APP customer invitation link — PARTIAL
-   Ordinary app layer denies accept when the confirmed session email does not match invitee_email.
-   Core bind SQL is prepared only and not applied.
+   Staging V1 binds confirmed email, expiry, and replay. Inactive membership reactivation failed. Production bind is not applied.
 
 7. APP customer sales page — PARTIAL
-   Merchant owners are routed to company products. Merchant sales-link writes remain gated.
-   No fake public merchant page invented.
+   Merchant sales-link writes remain gated.
 
 8. APP customer seller product link — PARTIAL
-   /r and /p require a Core link, certified/active partner, and passed product certification.
-   Invalid CSP links do not set a session cookie.
-   Missing GREEN: no authorized live merchant seller link for a positive attribution journey.
+   No authorized live merchant seller link for a positive attribution journey.
 
 9. Existing account joining another company or seller program — PARTIAL
-   /auth/setup exists and binds confirmed email. Membership write RPC is prepared only. Home company_id is not rewritten.
-   Employee invite mail remains disconnected.
+   Seller invite can complete without a pre-existing home company on Staging. Employee accept could not be applied on Staging because the invitation table is absent. Employee invite mail remains disconnected.
 
-SECTION 9 ADDITION
-Ordinary APP cards, Platform announcement placement/CTA fields, allowlisted destinations, and country guidance remain the live growth surface on current main.
-Published Platform content cannot be read by APP until YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 is applied.
-Until then APP uses localized canonical guidance, not a fake Platform publication.
-Authenticated APP recommendation UI was not owner-verified in this run.
-
-SEPARATION
-Direct Aipify customers, seller-only applicants, and APP merchant sellers remain separate contracts.
-No new customer registry, checkout, commission writer, or membership system was added.
-Agent 2 remains owner of identity lifecycle and Platform user registry (#1198, #1213). Production lifecycle mutations, customer-success scope, and registry operating scope were applied by Agent 2. Recategorize and unused cleanup remain unapplied. Free auth without company membership still returns user_not_provisioned until the Free writer exists.
-Agent 1 remains owner of merchant/commercial remaining YES items and the public seller decide writer (#1212). Agent 7 remains owner of Academy (#1214).
+COORDINATION
+Agent 1 remains owner of commercial Core, checkout, attribution, merchant program, catalog/plan/license, and the public seller decide writer. Agent 3 did not apply competing seller decision or link-gate SQL.
+Agent 2 remains owner of Auth, identity, workspace, membership, and customer registry. Free auth without company membership still depends on the Free writer.
+Agent 7 remains owner of seller panel, Academy, certificates, and welcome/profile surfaces. Seller onboarding, welcome page, profile information, and notification delivery still need those owners after invitation accept. TEAM_INVITE_DELIVERY_CONNECTED remains false. No live notification was sent.
 
 PROTECTED
-SQL candidates and YES pack:
+Corrected Production YES pack:
 docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
-No protected SQL applied. No Production test accounts. No Unonight application submitted.
-Production and Staging both currently lack ensure_direct_free_aipify_customer, get_direct_free_kompis_web_status, list_published_app_growth_recommendations, and accept_organization_employee_invitation.
+V1 hashes applied on Staging are superseded for Production by the V2 candidates. Do not apply V1 to Production.
+No Production writes, real mail, or payments.
 
 VERIFICATION THIS CONTINUATION
-- Targeted contract tests passed, including optional company labels and Staging/Production apply-safety assertions.
-- foundation-home-attention tests passed, including zero-website guidance.
-- Typecheck passed.
-- Current main d54283789 is Production Ready on both aliases and still contains the Agent 3 ordinary code from #1207. Writer RPCs remain absent. Free active website_kompis rows remain 0. Agent 1 decide RPC remains absent.
-- Live unauth smoke passed, including ensure-free-customer 401, growth-recommendations 401, and bind-registration-source 401.
-- Public header visual check at 1920/1440/1280: one line, no overflow. Mobile 375 /start and /register have no horizontal overflow.
-- Homepage and /start show optional company. /register states that a free account works without company, website, organization number, or card.
-- SQL hashes for the requested packs still match. Staging preflight: required helpers present, handle_new_auth_user absent, duplicate customer emails 0, tenant_modules mode/settings/enabled_at absent until candidate apply. Production apply-safety: companies.updated_at absent, tenant_modules unique tenant_id/module_key present.
-- APP i18n release gate PASS against origin/main 9bd6e947e with 0 new missing keys.
-- Strict global APP i18n remains FAIL on existing es/pl/uk debt.
-- Marketing i18n completeness remains FAIL on existing legal-page debt, not on the optional company label.
-- Production read-only: handle_new_auth_user still calls resolve_tenant_company; empty company name becomes My Company. website_kompis Free active rows = 0. customers_without_wk = 9. Writer RPCs remain absent on Production and Staging. Public seller signup still requires company_name and registered_business_confirmed. Public Aipify seller decide RPC remains absent.
-
-PERMANENT RULE
-Anchored in AGENTS.md and .cursor/rules/aipify-connected-functional-production-live.mdc
-This is not an owner YES for protected SQL, Auth-policy, secrets, Stripe, real mail, or real payments.
+- Staging V1 apply/verify for Free, seller invite email bind, and published growth read.
+- Staging employee apply failed on missing table; independent steps continued.
+- Isolated Staging functional SQL used generated @customer.example identities and cleaned those rows afterward.
+- Targeted published-content and Free contract tests passed. Typecheck passed.
+- Production read-only reconfirmed the four writers remain unapplied.
 
 OWNER LIVE TEST PLAN
-1. After YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1 Staging then Production apply: register at https://aipify.ai/register and https://aipify.ai/start with and without a website, confirm mail, open https://app.aipify.ai/app, confirm one Free license, Platform customer and license register, logout/login/reload, no duplicate customer. Do not create extra test accounts in this run unless separately authorized.
-2. Open https://aipify.ai/growth-partners#apply while signed in and complete one authorized application. Confirm prompt auth errors, Core persist, confirmation mail, and Platform list. Do not use Unonight or deleted accounts.
-3. After owner YES for the listed SQL packs, retest invite accept email bind, employee /auth/setup, published APP recommendations, and remaining merchant/paid journeys.
+1. After a new Staging YES for the V2 packs, retest Free quota/suspension/deleted protection, inactive seller membership, employee setup without a home company, and recipient audience.
+2. After a separate Production YES and LIVE deploy: register at https://aipify.ai/register and https://aipify.ai/start with and without a website, confirm mail, open https://app.aipify.ai/app, confirm one Free license, Platform customer and license register, logout/login/reload, no duplicate customer. Do not create extra Production test accounts unless separately authorized.
+3. Do not use Unonight or deleted accounts.
 
 REMAINING OWNER YES
-- YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1
-- YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V1
-- YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1
-- YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1
-- earlier GP link certification gate / operations helpers
-- Agent 1 remaining: checkout activation store, paid checkout, merchant decide flag, invite persist/transport, merchant publish/sales-link writes
-- Agent 1 YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4 Staging then Production
+- YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V2 Staging first
+- YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2 Staging first
+- YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V2 Staging first
+- YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V2 Staging first
+- Production YES for each pack only after Staging V2 functional PASS
+- earlier GP link certification gate / operations helpers, not re-requested
+- Agent 1 remaining commercial items and YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4
 - employee invite mail

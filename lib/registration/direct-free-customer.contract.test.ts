@@ -52,6 +52,20 @@ assert.doesNotMatch(sql, /insert into public.installations/i);
 assert.doesNotMatch(sql, /insert into public.subscriptions/i);
 assert.match(verify, /ensure_direct_free_aipify_customer/);
 assert.match(recovery, /drop function if exists public.ensure_direct_free_aipify_customer/);
+
+const sqlV2 = readFileSync(
+  "supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.sql",
+  "utf8",
+);
+const verifyV2 = readFileSync(
+  "supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.verify.sql",
+  "utf8",
+);
+assert.match(sqlV2, /customer_not_active/);
+assert.match(sqlV2, /preserved_suspended/);
+assert.match(sqlV2, /\? 'answer_quota'/);
+assert.doesNotMatch(verifyV2, /::regprocedure/);
+assert.match(verifyV2, /from pg_proc p/);
 assert.match(callback, /ensureDirectFreeAipifyCustomer/);
 assert.match(layout, /ensureDirectFreeAipifyCustomer/);
 assert.match(registerForm, /product_intent: "kompis_web"/);

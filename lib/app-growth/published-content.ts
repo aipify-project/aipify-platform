@@ -4,6 +4,12 @@ import {
   type GrowthPlacement,
 } from "./destinations";
 
+export type PublishedGrowthAudience =
+  | "all_customers"
+  | "trial_customers"
+  | "sellers_and_app_customers"
+  | "growth_partners";
+
 export type PublishedGrowthCard = {
   id: string;
   title: string;
@@ -13,7 +19,28 @@ export type PublishedGrowthCard = {
   placement: GrowthPlacement;
   locale: string | null;
   country: string | null;
+  audience: PublishedGrowthAudience;
 };
+
+const GROWTH_AUDIENCES = new Set<PublishedGrowthAudience>([
+  "all_customers",
+  "trial_customers",
+  "sellers_and_app_customers",
+  "growth_partners",
+]);
+
+export function resolvePublishedGrowthAudiences(input: {
+  isCustomer: boolean;
+  isTrial: boolean;
+  isSeller: boolean;
+}): PublishedGrowthAudience[] {
+  const audiences: PublishedGrowthAudience[] = [];
+  if (input.isCustomer) audiences.push("all_customers");
+  if (input.isTrial) audiences.push("trial_customers");
+  if (input.isCustomer || input.isSeller) audiences.push("sellers_and_app_customers");
+  if (input.isSeller) audiences.push("growth_partners");
+  return audiences;
+}
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -27,7 +54,7 @@ function text(value: unknown): string {
 
 export function parsePublishedGrowthCards(
   raw: unknown,
-  input: { locale: string; country: string | null },
+  input: { locale: string; country: string | null; audiences?: readonly PublishedGrowthAudience[] },
 ): PublishedGrowthCard[] {
   const rows = Array.isArray(raw)
     ? raw
@@ -48,6 +75,10 @@ export function parsePublishedGrowthCards(
     if (country && input.country && country.toUpperCase() !== input.country.toUpperCase()) {
       continue;
     }
+    const audienceRaw = text(item.audience) || "all_customers";
+    if (!GROWTH_AUDIENCES.has(audienceRaw as PublishedGrowthAudience)) continue;
+    const audience = audienceRaw as PublishedGrowthAudience;
+    if (input.audiences && !input.audiences.includes(audience)) continue;
     const href = sanitizeGrowthDestination(filters.cta_href ?? item.cta_href ?? item.href);
     const title = text(item.title);
     const body = text(item.summary) || text(item.body);
@@ -63,6 +94,7 @@ export function parsePublishedGrowthCards(
       placement: placementRaw,
       locale,
       country,
+      audience,
     });
   }
   return cards;
