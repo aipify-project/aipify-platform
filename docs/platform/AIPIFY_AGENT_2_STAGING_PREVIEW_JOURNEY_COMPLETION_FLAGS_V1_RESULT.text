@@ -11,5 +11,11 @@ No named write flags were added.
 No new Preview host was created.
 No Staging or Production env values were changed by this pack.
 
+Pack commit: 45cb0e70f3bdd76d36aeb1635dc0c00120409b11
+YES PACK SHA256: 640140bdf0d54593105508dae0e3269d0d04fd698794a06342d1d43612f7eb5e
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/45cb0e70f3bdd76d36aeb1635dc0c00120409b11/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V1_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/45cb0e70f3bdd76d36aeb1635dc0c00120409b11/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V1_RESULT.text
+
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false
