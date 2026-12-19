@@ -91,23 +91,23 @@ Do not apply these without the exact tokens.
 Do not rewrite Production owner identity.
 Do not fabricate Production terms, landing, sales, payments, or seller memberships.
 
-GIT_COMMIT_SHA: a97f9688a15013b69c0008937d83e81feb53140a
+GIT_COMMIT_SHA: 5f8a3ed40d2ae2b29e6dab556737e53818a74fae
 GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
 GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
 GITHUB_PROJECTION_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
 GITHUB_PROJECTION_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.rollback.sql
 GITHUB_PROJECTION_VERIFY:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.verify.sql
 GITHUB_WAITLIST_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
 GITHUB_WAITLIST_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
 GITHUB_VARIANTS_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
 GITHUB_VARIANTS_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
 

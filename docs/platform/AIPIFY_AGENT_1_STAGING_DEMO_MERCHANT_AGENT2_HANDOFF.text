@@ -35,8 +35,8 @@ the existing operational license snapshot and the restored module projection.
 
 Do not fabricate landing or terms on the demo merchant. Agent 2 owns landing publish.
 
-GIT_COMMIT_SHA: a97f9688a15013b69c0008937d83e81feb53140a
+GIT_COMMIT_SHA: 5f8a3ed40d2ae2b29e6dab556737e53818a74fae
 GITHUB:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/docs/platform/AIPIFY_AGENT_1_STAGING_DEMO_MERCHANT_AGENT2_HANDOFF.text
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_STAGING_DEMO_MERCHANT_AGENT2_HANDOFF.text
 
 END OF HANDOFF.

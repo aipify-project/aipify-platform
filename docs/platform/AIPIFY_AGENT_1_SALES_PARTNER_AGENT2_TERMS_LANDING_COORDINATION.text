@@ -60,8 +60,8 @@ through the live merchant writers before invite-accept or application-approve
 can create a canonical Auth seller membership.
 Agent 1 will not fabricate Production merchant content.
 
-GIT_COMMIT_SHA: a97f9688a15013b69c0008937d83e81feb53140a
+GIT_COMMIT_SHA: 5f8a3ed40d2ae2b29e6dab556737e53818a74fae
 GITHUB:
-  https://github.com/aipify-project/aipify-platform/blob/a97f9688a15013b69c0008937d83e81feb53140a/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT2_TERMS_LANDING_COORDINATION.text
+  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT2_TERMS_LANDING_COORDINATION.text
 
 END OF COORDINATION NOTE.
