@@ -18,6 +18,8 @@ export const SELLERS_ADMIN_NAV = [
 export const SELLERS_ADMIN_FRAME = "w-full";
 
 export function sellersAdminNavActive(pathname: string, href: string): boolean {
-  if (href === "/platform/sellers") return pathname === "/platform/sellers";
+  if (href === "/platform/sellers") {
+    return pathname === "/platform/sellers" || pathname.startsWith("/platform/sellers/applications/");
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

@@ -11,11 +11,20 @@ test("platform sellers overview loads public seller applications", () => {
   const panel = readFileSync(join(ROOT, "components/platform/sellers/CertifiedSellersLivePanel.tsx"), "utf8");
   const api = readFileSync(join(ROOT, "app/api/platform/sellers/public-applications/route.ts"), "utf8");
   const ui = readFileSync(join(ROOT, "components/platform/sellers/PublicSellerApplicationsPanel.tsx"), "utf8");
+  const detail = readFileSync(join(ROOT, "components/platform/sellers/PublicSellerApplicationDetailPanel.tsx"), "utf8");
+  const decide = readFileSync(join(ROOT, "app/api/platform/sellers/public-applications/decide/route.ts"), "utf8");
+  const detailApi = readFileSync(join(ROOT, "app/api/platform/sellers/public-applications/[id]/route.ts"), "utf8");
+  const detailPage = readFileSync(join(ROOT, "app/platform/sellers/applications/[id]/page.tsx"), "utf8");
   assert.match(page, /buildPublicSellerApplicationsLabels/);
   assert.match(panel, /PublicSellerApplicationsPanel/);
   assert.match(ui, /\/api\/platform\/sellers\/public-applications/);
+  assert.match(ui, /publicSellerApplicationDetailHref/);
   assert.match(api, /list_platform_public_seller_applications/);
-  assert.doesNotMatch(ui, /partner_status.*=.*approved/);
+  assert.match(detail, /\/api\/platform\/sellers\/public-applications\/decide/);
+  assert.match(detailApi, /fetchPublicSellerApplicationDetail/);
+  assert.match(detailPage, /PublicSellerApplicationDetailPanel/);
+  assert.match(decide, /decide_platform_public_seller_application/);
+  assert.doesNotMatch(decide, /deliverGpSellerConfirmationEmail/);
 });
 
 test("public seller application labels exist in every active platform locale", () => {
@@ -25,7 +34,22 @@ test("public seller application labels exist in every active platform locale", (
     };
     const block = raw.sellers?.publicApplications;
     assert.ok(block, `missing publicApplications in ${locale}`);
-    for (const key of ["title", "subtitle", "emptyTitle", "emptyBody", "emptyAction", "colReference"]) {
+    for (const key of [
+      "title",
+      "subtitle",
+      "emptyTitle",
+      "emptyBody",
+      "emptyAction",
+      "colReference",
+      "openApplication",
+      "approve",
+      "requestInfo",
+      "reject",
+      "notProvided",
+      "reasonRequired",
+      "approveBlockedRegistry",
+      "decisionUnavailable",
+    ]) {
       assert.equal(typeof block[key], "string", `${locale} missing ${key}`);
       assert.ok(String(block[key]).trim(), `${locale} empty ${key}`);
     }

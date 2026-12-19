@@ -1,6 +1,7 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
@@ -9,6 +10,10 @@ import {
   labelPublicSellerPartnerStatus,
   type PublicSellerApplicationsLabels,
 } from "@/lib/platform/public-seller-applications-labels";
+import {
+  countPublicSellerApplicationsToReview,
+  publicSellerApplicationDetailHref,
+} from "@/lib/platform/public-seller-application-review";
 import {
   parsePublicSellerApplications,
   publicSellerApplicationMatchesRef,
@@ -23,9 +28,11 @@ type Phase = "loading" | "ready" | "forbidden" | "error";
 type Props = {
   locale: string;
   labels: PublicSellerApplicationsLabels;
+  onReviewCount?: (count: number | null) => void;
 };
 
-export function PublicSellerApplicationsPanel({ locale, labels }: Props) {
+export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }: Props) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const highlightedRef = searchParams.get("application");
   const [phase, setPhase] = useState<Phase>("loading");
@@ -39,26 +46,36 @@ export function PublicSellerApplicationsPanel({ locale, labels }: Props) {
       const body = (await response.json().catch(() => null)) as unknown;
       if (response.status === 401 || response.status === 403) {
         setView(null);
+        onReviewCount?.(null);
         setPhase("forbidden");
         return;
       }
       const parsed = parsePublicSellerApplications(body);
       if (!response.ok || !parsed) {
         setView(null);
+        onReviewCount?.(null);
         setPhase("error");
         return;
       }
       setView(parsed);
+      onReviewCount?.(countPublicSellerApplicationsToReview(parsed.applications));
       setPhase("ready");
     } catch {
       setView(null);
+      onReviewCount?.(null);
       setPhase("error");
     }
-  }, []);
+  }, [onReviewCount]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (!highlightedRef || !view) return;
+    const match = view.applications.find((row) => publicSellerApplicationMatchesRef(row, highlightedRef));
+    if (match) router.replace(publicSellerApplicationDetailHref(match.profileId));
+  }, [highlightedRef, router, view]);
 
   const dateOptions = {
     locale,
@@ -82,7 +99,7 @@ export function PublicSellerApplicationsPanel({ locale, labels }: Props) {
 
       {phase === "loading" ? (
         <div className="mt-6">
-          <AipifyLoader centered size="sm" label={labels.loading} />
+          <AipifyLoader centered size="sm" />
         </div>
       ) : null}
 
@@ -118,11 +135,13 @@ export function PublicSellerApplicationsPanel({ locale, labels }: Props) {
                 <th className="px-3 py-2 font-medium">{labels.colStatus}</th>
                 <th className="px-3 py-2 font-medium">{labels.colCertification}</th>
                 <th className="px-3 py-2 font-medium">{labels.colSubmitted}</th>
+                <th className="px-3 py-2 font-medium">{labels.openApplication}</th>
               </tr>
             </thead>
             <tbody>
               {view.applications.map((row) => {
                 const highlighted = publicSellerApplicationMatchesRef(row, highlightedRef);
+                const href = publicSellerApplicationDetailHref(row.profileId);
                 return (
                   <tr
                     key={row.profileId}
@@ -134,7 +153,9 @@ export function PublicSellerApplicationsPanel({ locale, labels }: Props) {
                     }
                   >
                     <td className="px-3 py-3 font-medium text-[color:var(--aipify-text-primary)]">
-                      {row.applicationReference ?? labels.notReported}
+                      <Link href={href} className="text-[color:var(--aipify-companion-purple)] hover:underline">
+                        {row.applicationReference ?? labels.notReported}
+                      </Link>
                       {highlighted ? (
                         <span className="mt-1 block text-xs font-medium text-emerald-800">{labels.highlighted}</span>
                       ) : null}
@@ -162,6 +183,14 @@ export function PublicSellerApplicationsPanel({ locale, labels }: Props) {
                       />
                     </td>
                     <td className="px-3 py-3">{formatPlatformDateTimeShort(row.createdAt, dateOptions)}</td>
+                    <td className="px-3 py-3">
+                      <Link
+                        href={href}
+                        className="inline-flex h-9 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-semibold text-[color:var(--aipify-text-primary)]"
+                      >
+                        {labels.openApplication}
+                      </Link>
+                    </td>
                   </tr>
                 );
               })}

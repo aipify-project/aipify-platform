@@ -32,6 +32,7 @@ test("parses platform public seller applications without inventing rows", () => 
   assert.equal(parsed.applications[0]?.applicationReference, "AIP-000099");
   assert.equal(publicSellerPartnerStatusKind("certification_required"), "needs_attention");
   assert.equal(publicSellerApplicationMatchesRef(parsed.applications[0]!, "AIP-000099"), true);
+  assert.equal(publicSellerApplicationMatchesRef(parsed.applications[0]!, "SEL-11111111"), true);
 });
 
 test("rejects unsuccessful platform payloads", () => {

@@ -6,11 +6,12 @@ import {
   stripUncertifiedSalesLinks,
 } from "./pending-center";
 
-test("sales rights stay locked until certification", () => {
+test("sales rights stay locked until approval and certification are both complete", () => {
   assert.equal(growthPartnerSalesRightsGranted("certification_required", "pending"), false);
   assert.equal(growthPartnerSalesRightsGranted("approved", "pending"), false);
-  assert.equal(growthPartnerSalesRightsGranted("certified", "pending"), true);
-  assert.equal(growthPartnerSalesRightsGranted("certification_required", "certified"), true);
+  assert.equal(growthPartnerSalesRightsGranted("certified", "pending"), false);
+  assert.equal(growthPartnerSalesRightsGranted("certification_required", "certified"), false);
+  assert.equal(growthPartnerSalesRightsGranted("approved", "certified"), true);
 });
 
 test("missing runtime detection stays specific", () => {

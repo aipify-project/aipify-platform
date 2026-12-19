@@ -1,13 +1,11 @@
-/** Sales links and marketing tools stay locked until certification is complete. */
+import { publicSellerSalesRightsGranted } from "@/lib/platform/public-seller-application-review";
 
+/** Sales links stay locked until program approval and certification are both complete. */
 export function growthPartnerSalesRightsGranted(
   partnerStatus?: string | null,
   certificationStatus?: string | null,
 ): boolean {
-  const partner = (partnerStatus ?? "").trim().toLowerCase();
-  const certification = (certificationStatus ?? "").trim().toLowerCase();
-  if (partner === "certified") return true;
-  return certification === "certified" || certification === "verified";
+  return publicSellerSalesRightsGranted(partnerStatus, certificationStatus);
 }
 
 export function isMissingGrowthPartnerRuntime(message: string | null | undefined): boolean {
