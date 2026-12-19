@@ -486,7 +486,7 @@ export default function GrowthPartnerApplicationForm({
                   emailRedirectTo: buildClientAuthCallbackRedirectUrl(
                     buildSellerApplyReturnPath(locale),
                   ),
-                  data: { full_name: payload.full_name },
+                  data: { full_name: payload.full_name, product_intent: "growth_partner" },
                 },
               }),
               GP_SELLER_AUTH_STEP_TIMEOUT_MS,

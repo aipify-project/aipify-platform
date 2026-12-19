@@ -415,7 +415,10 @@ export default function KompisWebSalesPage({
               />
             </div>
             <div className="kompis-web-sales-field">
-              <label htmlFor="kws-company">{labels.signupCard.companyLabel}</label>
+              <label htmlFor="kws-company">
+                {labels.signupCard.companyLabel}
+                {labels.signupCard.websiteOptional ? ` (${labels.signupCard.websiteOptional})` : ""}
+              </label>
               <input
                 ref={companyInputRef}
                 id="kws-company"

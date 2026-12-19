@@ -697,6 +697,12 @@
     "empty": "Aún no hay organizaciones.",
     "search": "Buscar organizaciones…",
     "licensesOverview": {
+      "provisioningStatuses": {
+        "unconnected": "El sitio web aún no está conectado"
+      },
+      "productNames": {
+        "website_kompis": "Kompis Web"
+      },
       "columnServices": "Módulos técnicos",
       "servicesCount": "{count} módulos habilitados",
       "servicesTechnicalNote": "Cuenta módulos de tenant habilitados — no productos comerciales.",

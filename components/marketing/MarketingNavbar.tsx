@@ -91,14 +91,14 @@ export default function MarketingNavbar({ appName, labels, locale, search }: Mar
           <span className="text-lg font-semibold tracking-tight text-aipify-text">{appName}</span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 whitespace-nowrap lg:flex">
           {items.map((item) => {
             const active = isNavHrefActive(item.href, pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-3 py-2 ${active ? AipifyMarketingClasses.navLinkActive : AipifyMarketingClasses.navLink}`}
+                className={`whitespace-nowrap rounded-lg px-3 py-2 ${active ? AipifyMarketingClasses.navLinkActive : AipifyMarketingClasses.navLink}`}
                 aria-current={active ? "page" : undefined}
               >
                 {item.label}
@@ -107,7 +107,7 @@ export default function MarketingNavbar({ appName, labels, locale, search }: Mar
           })}
         </div>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 whitespace-nowrap lg:flex">
           {search ? (
             <MarketingGlobalSearch placeholder={search.placeholder} noResults={search.noResults} index={search.index} />
           ) : null}

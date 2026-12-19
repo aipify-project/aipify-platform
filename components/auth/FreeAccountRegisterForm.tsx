@@ -87,6 +87,7 @@ export function FreeAccountRegisterForm({
           emailRedirectTo,
           data: {
             full_name: fullName.trim(),
+            product_intent: "kompis_web",
           },
         },
       });

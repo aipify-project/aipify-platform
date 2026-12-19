@@ -2,39 +2,38 @@ AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_RESULT
 Owner: Agent 3
 OVERALL_COMPLETE=false
 OWNER_E2E=PENDING
+FREE_WEB_LICENSE_AUTOPROVISION_PASS=false
 PLATFORM_GROWTH_PUBLISH_PASS=false
 FREE_TO_SELLER_AND_PRODUCT_PASS=false
 COUNTRY_GUIDANCE_CONNECTED_PASS=false
+PRODUCTION_DEPLOYED=false
+AUTHENTICATED_PRODUCTION_E2E=PENDING
+VISUAL_QA=PARTIAL
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 
 CURRENT RELEASE
-origin/main: ce2c3a4ac356e69b4c0478ba58e8b8e402c90aba
-PR: https://github.com/aipify-project/aipify-platform/pull/1192
-Feature commits: 74f42d532, 0a622979e
-Production app: dpl_H85s1MnHNirCtKwEXNQy5CntTJk3 → https://app.aipify.ai
-Production marketing: dpl_9rZbDkeDY8VnbHmiJYJ1uSdrVExw → https://aipify.ai and https://www.aipify.ai
-Live smoke: 2026-12-19T11:55:07Z
-VISUAL_QA=BLOCKED (browser session unavailable)
+origin/main: 9bd6e947ec02260f651ab01d70eb4d292d70b139
+Live app alias: https://app.aipify.ai -> dpl_3B8pZCte6UNfFjbqjHySD9CmDAoJ Ready
+Live marketing alias: https://aipify.ai -> dpl_GUqhJuX9CQECpaPFXbZHo5XEcdTt Ready
+Agent 3 candidate branch: agent3/registration-identity-final-closure-v2
+This candidate is not yet on origin/main. Production aliases still serve current main until ordinary merge and both Vercel projects are Ready.
+Public unauth smoke: aipify.ai/?lang=no 200, app.aipify.ai/login 200, growth-recommendations 401, bind-registration-source 401.
+ensure-free-customer is not live yet; current Production returns the not-found page for that path.
+Public Norwegian header at 1920, 1440, and 1280 is one line with no wrap and no horizontal overflow. Authenticated APP visual QA remains unverified.
 
-LIVE SMOKE 11:55Z
-- app.aipify.ai/api/app/growth-recommendations unauth 401 Unauthorized in 0.32s
-- app.aipify.ai/api/app/bind-registration-source unauth 401 Unauthorized
-- unauth /app 307 /login?next=%2Fapp
-- aipify.ai/?lang=no 200, marketing deploy id present, Bli selger present
-- aipify.ai/growth-partners?lang=no 200 with apply
-- invalid CSP /r/csp-abcdefghijkl 200 unavailable, no Buddy Web, no session cookie
-- /activate 200, /auth/setup 200
-- unauth seller signup 401 Authentication required
-- unauth invite accept 401 Unauthorized
-
-These HTTP checks are not journey GREEN.
+P0 FREE LICENSE
+Root cause confirmed on Production: /register and /start create Auth users only. handle_new_auth_user still calls resolve_tenant_company and invents My Company when company fields are empty. No customers row and no website_kompis Free license are created.
+Ordinary resume is prepared: verified /app continuation calls ensure_direct_free_aipify_customer after the Core writer exists. Until YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1 is applied, the writer is absent and APP does not invent a Free license.
+SQL is prepared only. Staging is missing handle_new_auth_user and website_kompis_plan columns; the candidate adds the plan columns and skips the trigger replace when the function is absent.
+Homepage and /start already allow an empty company. Candidate labels now mark company as optional, matching website.
+FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence.
 
 JOURNEY MATRIX
 1. Aipify.ai free account — PARTIAL
    Ordinary: personal workspace after #1187; /start confirmation returns to /app after #1189.
-   APP now shows seller/product guidance and country start-up sources from the self-selected country.
-   Missing GREEN: no new Production free-account identities were created. Confirmation mail and Platform customer record are not newly verified.
+   Candidate: verified login can resume a real customer and Free license after the protected writer is applied.
+   Missing GREEN: writer not applied. No new Production free-account identities were created. Confirmation mail and Platform customer/license record are not newly verified.
 
 2. Direct purchase — PARTIAL
    Ordinary: live /activate consumes the existing activation status/redeem contracts. Success URL is not payment proof.
@@ -42,12 +41,14 @@ JOURNEY MATRIX
 
 3. Aipify seller personal product link — PARTIAL
    GP /s and /p remain the Aipify seller path. Authenticated APP now attempts to bind existing GP/CSP cookies to a real organization.
-   Missing GREEN: no authorized live certified seller link. GP public resolve certification gate still needs earlier SQL YES.
+   Missing GREEN: live resolve_growth_partner_public_link still has no certification gate. _gpo456_access and _gpo456_seed are absent. No authorized live certified seller link.
 
 4. Aipify seller registration — PARTIAL
    Existing apply/session/popup path preserved. Seller-only applicants can open `/app/growth-partner`.
+   Seller signup now marks product_intent growth_partner so a later Free writer does not invent a Kompis customer.
    APP recommendation no longer asks an existing pending/certified seller to re-apply.
-   Missing GREEN: confirmation mail, Platform decide, Academy, and certification are not newly verified.
+   Platform can list public applications. Production has no public Aipify seller decide RPC.
+   Missing GREEN: confirmation mail, Platform decide, Academy, and certification are not newly verified. Live Core still requires company_name and registered_business_confirmed.
 
 5. APP customer recruitment page — PARTIAL
    Unpublished landings stay fail-closed. Apply remains compile-gated unless the merchant gate is on.
@@ -72,7 +73,7 @@ JOURNEY MATRIX
    Employee invite mail remains disconnected.
 
 SECTION 9 ADDITION
-Ordinary APP cards, Platform announcement placement/CTA fields, allowlisted destinations, and country guidance are live on both Production aliases.
+Ordinary APP cards, Platform announcement placement/CTA fields, allowlisted destinations, and country guidance remain the live growth surface on current main.
 Published Platform content cannot be read by APP until YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 is applied.
 Until then APP uses localized canonical guidance, not a fake Platform publication.
 Authenticated APP recommendation UI was not owner-verified in this run.
@@ -80,23 +81,38 @@ Authenticated APP recommendation UI was not owner-verified in this run.
 SEPARATION
 Direct Aipify customers, seller-only applicants, and APP merchant sellers remain separate contracts.
 No new customer registry, checkout, commission writer, or membership system was added.
+Agent 2 remains owner of identity lifecycle and Platform user registry (#1198, RESULT #1200).
+Agent 1 remains owner of merchant/commercial remaining YES items (#1199).
 
 PROTECTED
 SQL candidates and YES pack:
 docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
 No protected SQL applied. No Production test accounts. No Unonight application submitted.
 
+VERIFICATION THIS CONTINUATION
+- Targeted contract tests passed, including optional company labels.
+- Typecheck passed.
+- Live Production aliases confirmed Ready after #1199/#1200.
+- Public header visual check at 1920/1440/1280: one line, no overflow.
+- APP i18n release gate PASS against origin/main 9bd6e947e with 0 new missing keys.
+- Strict global APP i18n remains FAIL on existing es/pl/uk debt.
+- Marketing i18n completeness remains FAIL on existing legal-page debt, not on the optional company label.
+
 PERMANENT RULE
 Anchored in AGENTS.md and .cursor/rules/aipify-connected-functional-production-live.mdc
 This is not an owner YES for protected SQL, Auth-policy, secrets, Stripe, real mail, or real payments.
 
 OWNER LIVE TEST PLAN
-1. Sign in with an authorized free account, with and without a website, and open /app. Confirm personal workspace, seller/product cards, country guidance, logout/login/reload, and no Organization not linked.
-2. Open /growth-partners#apply while signed in and complete one authorized application. Confirm prompt auth errors, Core persist, confirmation mail, and Platform list. Do not use Unonight or deleted accounts.
+1. After ordinary merge and YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1 Staging then Production apply: register at https://aipify.ai/register and https://aipify.ai/start with and without a website, confirm mail, open https://app.aipify.ai/app, confirm one Free license, Platform customer and license register, logout/login/reload, no duplicate customer. Do not create extra test accounts in this run unless separately authorized.
+2. Open https://aipify.ai/growth-partners#apply while signed in and complete one authorized application. Confirm prompt auth errors, Core persist, confirmation mail, and Platform list. Do not use Unonight or deleted accounts.
 3. After owner YES for the listed SQL packs, retest invite accept email bind, employee /auth/setup, published APP recommendations, and remaining merchant/paid journeys.
 
 REMAINING OWNER YES
 - YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1
 - YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V1
 - YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1
-- earlier GP link certification gate, checkout activation store, seller decide writer, paid checkout, employee invite mail, merchant publish/sales-link writes
+- YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1
+- earlier GP link certification gate / operations helpers
+- Agent 1 remaining: checkout activation store, paid checkout, merchant decide flag, invite persist/transport, merchant publish/sales-link writes
+- public Aipify seller decide writer, owned with Agent 1/2
+- employee invite mail

@@ -4,8 +4,11 @@ This pack is a request only. It is not an owner YES.
 
 Protected SQL is not applied. Staging first, then a separate Production YES.
 
-Commit: 74f42d532c1fc5a2134e7d04b3edf5698bf2ce80
-PR: https://github.com/aipify-project/aipify-platform/pull/1192
+Previous immutable pack commit: 74f42d532c1fc5a2134e7d04b3edf5698bf2ce80
+Current candidate commit: f7854c8cca9a9d17677f7f2cce580ffa9f38c4ca
+Branch: agent3/registration-identity-final-closure-v2
+
+The three earlier tokens remain requested and unapproved. They are not re-issued as new artifacts.
 
 1. Seller invite accept email bind
 YES token requested: YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1
@@ -46,12 +49,35 @@ SHA256: a8cfb61cac363c48c9edbaacfec2667488c6aca8ed8bd36e304dedcc55338b6b
 Link: https://github.com/aipify-project/aipify-platform/blob/74f42d532c1fc5a2134e7d04b3edf5698bf2ce80/supabase/migrations/candidates/20261219120000_list_published_app_growth_recommendations_v1.recovery.sql
 Effect: authenticated APP users can read published Platform announcements that include an APP placement. No announcement rows are created. No email. No PII.
 
-Still outstanding from earlier Agent 3 / Agent 1 packs, not re-applied here:
-- public seller operations center runtime and GP public link certification gate
-- public checkout activation store
-- public seller application decide writer
+4. Direct free Aipify customer and Kompis Web Free license
+YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1
+Forward: supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.sql
+SHA256: d2461ec1c6359f1f8d6af265116446b792003379fcc1d713d2ba8765047a647a
+Link: https://github.com/aipify-project/aipify-platform/blob/f7854c8cca9a9d17677f7f2cce580ffa9f38c4ca/supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.sql
+Verify: supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.verify.sql
+SHA256: 4a2add0c72e673cec023b0cbfdd9f56ee5815e5fa5ee59c40e45b1812c65e69b
+Link: https://github.com/aipify-project/aipify-platform/blob/f7854c8cca9a9d17677f7f2cce580ffa9f38c4ca/supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.verify.sql
+Recovery: supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.recovery.sql
+SHA256: 5faf14ee53716e93a1fbc73b39562e801af5003d9d9a4ec5b9594ef94eda8d77
+Link: https://github.com/aipify-project/aipify-platform/blob/f7854c8cca9a9d17677f7f2cce580ffa9f38c4ca/supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.recovery.sql
+Effect: verified direct free identity can receive one real customer relation and one active Kompis Web Free license on the existing tenant_modules register. Empty website, company, and org number are allowed. No domain, installation, invoice, Stripe customer, paid subscription, or fake company name is created on apply. Seller-only, merchant seller, and invited identities are skipped. Paid and lifetime plans are preserved. Staging currently lacks handle_new_auth_user; the candidate skips that replace when the function is absent and adds website_kompis plan columns if missing. Production overview lists Free rows with setup status unconnected when no website is linked.
+
+5. Public seller operations center runtime and GP public link certification gate
+This artifact was prepared earlier and remains unapproved. It is not re-issued as a new token.
+Forward: supabase/migrations/candidates/20261219070000_public_seller_operations_center_runtime_and_link_gate_v1.sql
+SHA256: 83afa8537c8ac8f15038e826341ad91f70250183f5b625812d4022984aa4737f
+Verify: supabase/migrations/candidates/20261219070000_public_seller_operations_center_runtime_and_link_gate_v1.verify.sql
+SHA256: 2c7a80e0002552ef2c855404f21bb72957a1d31a75ef40925a9b3419b255df63
+Recovery: supabase/migrations/candidates/20261219070000_public_seller_operations_center_runtime_and_link_gate_v1.recovery.sql
+SHA256: 2ba7aeee75966d0594f7a8296bf69de4bae7c1f52d9c8c3d7467e0589f4e7081
+Effect: restore missing seller operations helpers and keep public Aipify seller links closed until partner_status is certified.
+
+Still outstanding from earlier Agent 1 / Agent 2 packs, not re-requested as new Agent 3 tokens:
+- public checkout activation store: docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1.sql SHA256 0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32
 - paid checkout / Stripe live
-- employee invite email delivery
-- merchant recruitment publish / sales-link writes
+- public Aipify seller application decide writer: Production currently lists applications and has no decide RPC for growth_partner_app_profiles. Agent 1/2 own the canonical writer.
+- merchant seller application decide flag SELLER_APPLICATION_WRITES_ACTIVATED
+- employee invite email delivery: TEAM_INVITE_DELIVERY_CONNECTED=false
+- merchant recruitment publish / sales-link writes, including Agent 1 remaining pack items for variants flag, commission reader, unpublish, and invite delivery persist
 
 No Production writes, real mail, or payments are authorized by this pack.

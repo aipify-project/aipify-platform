@@ -334,6 +334,7 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
               labels={{
                 ...checkoutLabels,
                 websiteLabel: `${checkoutLabels.websiteLabel} (${labels.signupCard.websiteOptional})`,
+                companyLabel: `${checkoutLabels.companyLabel} (${labels.signupCard.websiteOptional})`,
               }}
               languageOptions={localeOptions.map((opt) => ({
                 value: opt.locale,

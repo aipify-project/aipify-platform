@@ -1997,6 +1997,7 @@
         "provisioned": "Активне налаштування",
         "failed": "Налаштування не вдалося",
         "suspended": "Налаштування призупинено",
+        "unconnected": "Сайт ще не підключено",
         "unknown": "Невідомий статус налаштування"
       },
       "agreementStatuses": {
@@ -2020,7 +2021,8 @@
         "domain_license": "Ліцензія домену",
         "business_pack": "Ліцензія Business Pack",
         "user_capacity": "Ліцензія місткості користувачів",
-        "connector_addon": "Додаток конектора"
+        "connector_addon": "Додаток конектора",
+        "website_kompis": "Kompis Web"
       },
       "serviceStatuses": {
         "active": "Активний",

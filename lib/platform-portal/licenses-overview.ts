@@ -25,6 +25,7 @@ export const PLATFORM_LICENSE_PROVISIONING_STATUSES = [
   "provisioned",
   "failed",
   "suspended",
+  "unconnected",
   "unknown",
 ] as const;
 
@@ -257,6 +258,8 @@ export function provisioningStatusVariant(
     case "failed":
     case "suspended":
       return "danger";
+    case "unconnected":
+      return "info";
     default:
       return "muted";
   }
@@ -418,6 +421,7 @@ export type PlatformLicensesProvisioningFilter =
   | "ready_for_activation"
   | "active"
   | "failed"
+  | "unconnected"
   | "unknown";
 
 export function filterPlatformLicenses(

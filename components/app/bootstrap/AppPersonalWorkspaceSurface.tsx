@@ -19,6 +19,10 @@ export type AppPersonalWorkspaceLabels = {
   completeWorkspace: string;
   askKompis: string;
   openProfile: string;
+  freeLicenseActive: string;
+  websiteNotConnected: string;
+  showFreeLicense: boolean;
+  showWebsiteNotConnected: boolean;
   locale: string;
   growth: AppGrowthRecommendationLabels;
   country: AppCountryStartGuidanceLabels;
@@ -39,6 +43,14 @@ export function AppPersonalWorkspaceSurface({
           {labels.body}
         </p>
         <p className="mt-2 text-sm text-[var(--aipify-text-muted)]">{labels.connectWebsiteLater}</p>
+        {labels.showFreeLicense ? (
+          <p className="mt-3 text-sm font-medium text-[var(--aipify-text-primary)]">
+            {labels.freeLicenseActive}
+          </p>
+        ) : null}
+        {labels.showWebsiteNotConnected ? (
+          <p className="mt-1 text-sm text-[var(--aipify-text-secondary)]">{labels.websiteNotConnected}</p>
+        ) : null}
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/app/store"

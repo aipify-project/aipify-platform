@@ -117,7 +117,7 @@ export default function GrowthPartnersSignupForm({ labels, verificationLabels, i
         password,
         options: {
           emailRedirectTo: buildClientAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login),
-          data: { full_name: payload.full_name },
+          data: { full_name: payload.full_name, product_intent: "growth_partner" },
         },
       });
       if (signUpError) throw signUpError;

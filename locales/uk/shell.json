@@ -277,7 +277,9 @@
     "openStore": "Переглянути продукти",
     "becomeSeller": "Стати продавцем",
     "askKompis": "Отримати допомогу від Buddy",
-    "openProfile": "Відкрити профіль"
+    "openProfile": "Відкрити профіль",
+    "freeLicenseActive": "Kompis Web Free активний на цьому обліковому записі.",
+    "websiteNotConnected": "Ви можете підключити свій сайт, коли будете готові."
   },
   "languageSelector": {
     "label": "Мова",

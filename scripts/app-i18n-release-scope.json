@@ -62,6 +62,8 @@
       "personalWorkspace.becomeSeller",
       "personalWorkspace.askKompis",
       "personalWorkspace.openProfile",
+      "personalWorkspace.freeLicenseActive",
+      "personalWorkspace.websiteNotConnected",
       "appGrowth.sellerTitle",
       "appGrowth.sellerBody",
       "appGrowth.sellerCta",

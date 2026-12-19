@@ -1846,6 +1846,7 @@
         "provisioned": "Aktivt oppsett",
         "failed": "Oppsett mislyktes",
         "suspended": "Oppsett suspendert",
+        "unconnected": "Nettsted er ikke koblet til ennå",
         "unknown": "Ukjent oppsettstatus"
       },
       "agreementStatuses": {
@@ -1869,7 +1870,8 @@
         "domain_license": "Domene-lisens",
         "business_pack": "Business Pack-lisens",
         "user_capacity": "Brukerkapasitets-lisens",
-        "connector_addon": "Koblingstillegg"
+        "connector_addon": "Koblingstillegg",
+        "website_kompis": "Kompis Web"
       },
       "serviceStatuses": {
         "active": "Aktiv",
