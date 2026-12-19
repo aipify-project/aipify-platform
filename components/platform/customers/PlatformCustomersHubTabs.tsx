@@ -8,6 +8,7 @@ import {
   Building2,
   HeartHandshake,
   LayoutDashboard,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -23,6 +24,7 @@ type PlatformCustomersHubTabsProps = {
   labels: {
     overview: string;
     organizations: string;
+    users: string;
     customerSuccess: string;
     suspended: string;
     archive: string;
@@ -38,6 +40,7 @@ type PlatformCustomersHubTabsProps = {
 const TAB_ICONS: Record<CustomersHubTab["icon"], LucideIcon> = {
   "layout-dashboard": LayoutDashboard,
   "building-2": Building2,
+  users: Users,
   "heart-handshake": HeartHandshake,
   ban: Ban,
   archive: Archive,
@@ -49,6 +52,7 @@ function resolveTabLabel(
 ): string {
   if (tab.id === "overview") return labels.overview;
   if (tab.id === "organizations") return labels.organizations;
+  if (tab.id === "users") return labels.users;
   if (tab.id === "customerSuccess") return labels.customerSuccess;
   if (tab.id === "suspended") return labels.suspended;
   return labels.archive;

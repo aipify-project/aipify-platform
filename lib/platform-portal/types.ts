@@ -352,6 +352,7 @@ export type PlatformPortalCustomerDetail = {
   };
   companyProfile?: import("./customer-company-address").CustomerCompanyProfile;
   invoiceSummary?: import("./customer-invoice-status").CustomerInvoiceSummary;
+  registrationSource?: import("./registration-source").CustomerRegistrationSource;
 };
 
 export type PlatformPortalCustomerDetailControlPlaneLabels = {
@@ -541,6 +542,9 @@ export type PlatformPortalCustomerDetailLabels = {
   primaryContactEmail: string;
   primaryContactPhone: string;
   primaryContactEmpty: string;
+  registrationSource: string;
+  registrationSourceUnknown: string;
+  registrationSources: Record<string, string>;
   customerId: string;
   customerNumber: string;
   companyId: string;

@@ -1160,6 +1160,19 @@
         "errorGeneric": "The customer lifecycle could not be updated.",
         "errorPending": "This action is waiting for the approved Core lifecycle service.",
         "errorProtected": "This customer is protected and cannot be changed here."
+      },
+      "registrationSource": "Registration source",
+      "registrationSourceUnknown": "Not recorded",
+      "registrationSources": {
+        "self_service_wizard": "Company workspace registration",
+        "growth_partners_public_signup": "Aipify seller registration",
+        "public_growth_partners": "Aipify seller registration",
+        "free_account": "Free Aipify account",
+        "platform_admin_create": "Created by Platform",
+        "seller_referral": "Seller referral",
+        "merchant_invite": "Company invitation",
+        "merchant_recruitment": "Company recruitment page",
+        "website_install": "Website installation"
       }
     },
     "createCustomer": "Create customer",
@@ -10296,7 +10309,8 @@
       "organizations": "Organizations",
       "customerSuccess": "Customer success",
       "suspended": "Suspended",
-      "archive": "Archive"
+      "archive": "Archive",
+      "users": "Users"
     },
     "overview": {
       "title": "Customer overview",
@@ -10334,7 +10348,31 @@
     "title": "Customer Center",
     "subtitle": "Manage and follow up Aipify customers.",
     "createCustomer": "Create customer",
-    "openLicenses": "Open License Center"
+    "openLicenses": "Open License Center",
+    "userRegistry": {
+      "title": "User register",
+      "subtitle": "Registered Aipify accounts, including free accounts without a company. Counts come from the live identity list.",
+      "searchPlaceholder": "Search name, email, or company",
+      "search": "Search",
+      "loading": "Loading user register",
+      "error": "The user register is unavailable. Please try again.",
+      "retry": "Try again",
+      "empty": "No registered users match this search.",
+      "total": "Registered users",
+      "unavailable": "Not available",
+      "truncated": "The list is incomplete because more accounts exist than this view can load.",
+      "email": "Email",
+      "name": "Name",
+      "created": "Created",
+      "lastSignIn": "Last sign-in",
+      "confirmed": "Email confirmed",
+      "unconfirmed": "Email not confirmed",
+      "memberships": "Companies",
+      "noMembership": "No company membership",
+      "seller": "Seller",
+      "previous": "Previous",
+      "next": "Next"
+    }
   },
   "sellersHub": {
     "tabsAria": "Sellers sections",

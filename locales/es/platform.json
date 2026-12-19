@@ -665,6 +665,19 @@
         "errorGeneric": "No se pudo actualizar el ciclo de vida del cliente.",
         "errorPending": "Esta acción espera el servicio de ciclo de vida de Core aprobado.",
         "errorProtected": "Este cliente está protegido y no se puede cambiar aquí."
+      },
+      "registrationSource": "Origen del registro",
+      "registrationSourceUnknown": "No registrado",
+      "registrationSources": {
+        "self_service_wizard": "Registro del espacio de empresa",
+        "growth_partners_public_signup": "Registro de vendedor Aipify",
+        "public_growth_partners": "Registro de vendedor Aipify",
+        "free_account": "Cuenta Aipify gratuita",
+        "platform_admin_create": "Creada por Platform",
+        "seller_referral": "Referencia de vendedor",
+        "merchant_invite": "Invitación de empresa",
+        "merchant_recruitment": "Página de reclutamiento de la empresa",
+        "website_install": "Instalación del sitio"
       }
     },
     "paginationShowing": "Mostrando {from}–{to} de {total}",
@@ -2754,7 +2767,8 @@
       "organizations": "Organizaciones",
       "customerSuccess": "Éxito del cliente",
       "suspended": "Suspendidos",
-      "archive": "Archivo"
+      "archive": "Archivo",
+      "users": "Usuarios"
     },
     "overview": {
       "title": "Resumen de clientes",
@@ -2792,7 +2806,31 @@
     "title": "Centro de clientes",
     "subtitle": "Administre y haga seguimiento de los clientes de Aipify.",
     "createCustomer": "Crear cliente",
-    "openLicenses": "Abrir Centro de licencias"
+    "openLicenses": "Abrir Centro de licencias",
+    "userRegistry": {
+      "title": "Registro de usuarios",
+      "subtitle": "Cuentas Aipify registradas, incluidas las cuentas gratuitas sin empresa. Los recuentos proceden de la lista de identidad en vivo.",
+      "searchPlaceholder": "Buscar nombre, correo o empresa",
+      "search": "Buscar",
+      "loading": "Cargando registro de usuarios",
+      "error": "El registro de usuarios no está disponible. Inténtelo de nuevo.",
+      "retry": "Intentar de nuevo",
+      "empty": "Ningún usuario registrado coincide con esta búsqueda.",
+      "total": "Usuarios registrados",
+      "unavailable": "No disponible",
+      "truncated": "La lista está incompleta porque hay más cuentas de las que esta vista puede cargar.",
+      "email": "Correo",
+      "name": "Nombre",
+      "created": "Creada",
+      "lastSignIn": "Último acceso",
+      "confirmed": "Correo confirmado",
+      "unconfirmed": "Correo no confirmado",
+      "memberships": "Empresas",
+      "noMembership": "Sin membresía de empresa",
+      "seller": "Vendedor",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    }
   },
   "sellersHub": {
     "tabsAria": "Secciones de vendedores",

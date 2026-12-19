@@ -1160,6 +1160,19 @@
         "errorGeneric": "Kundens livscykel kunde inte uppdateras.",
         "errorPending": "Den här åtgärden väntar på godkänd Core-livscykeltjänst.",
         "errorProtected": "Den här kunden är skyddad och kan inte ändras här."
+      },
+      "registrationSource": "Registreringskälla",
+      "registrationSourceUnknown": "Inte registrerad",
+      "registrationSources": {
+        "self_service_wizard": "Registrering av företagsarbetsyta",
+        "growth_partners_public_signup": "Aipify-säljarregistrering",
+        "public_growth_partners": "Aipify-säljarregistrering",
+        "free_account": "Gratis Aipify-konto",
+        "platform_admin_create": "Skapad av Platform",
+        "seller_referral": "Säljarhänvisning",
+        "merchant_invite": "Företagsinbjudan",
+        "merchant_recruitment": "Företagets rekryteringssida",
+        "website_install": "Webbplatsinstallation"
       }
     },
     "createCustomer": "Skapa kund",
@@ -10299,7 +10312,8 @@
       "organizations": "Organisationer",
       "customerSuccess": "Kundframgång",
       "suspended": "Spärrade",
-      "archive": "Arkiv"
+      "archive": "Arkiv",
+      "users": "Användare"
     },
     "overview": {
       "title": "Kundöversikt",
@@ -10337,7 +10351,31 @@
     "title": "Kundcenter",
     "subtitle": "Hantera och följ upp Aipifys kunder.",
     "createCustomer": "Skapa kund",
-    "openLicenses": "Öppna Licenscenter"
+    "openLicenses": "Öppna Licenscenter",
+    "userRegistry": {
+      "title": "Användarregister",
+      "subtitle": "Registrerade Aipify-konton, även gratiskonton utan företag. Siffrorna kommer från den levande identitetslistan.",
+      "searchPlaceholder": "Sök namn, e-post eller företag",
+      "search": "Sök",
+      "loading": "Laddar användarregister",
+      "error": "Användarregistret är otillgängligt. Försök igen.",
+      "retry": "Försök igen",
+      "empty": "Inga registrerade användare matchar sökningen.",
+      "total": "Registrerade användare",
+      "unavailable": "Inte tillgängligt",
+      "truncated": "Listan är ofullständig eftersom det finns fler konton än vyn kan läsa in.",
+      "email": "E-post",
+      "name": "Namn",
+      "created": "Skapad",
+      "lastSignIn": "Senaste inloggning",
+      "confirmed": "E-post bekräftad",
+      "unconfirmed": "E-post inte bekräftad",
+      "memberships": "Företag",
+      "noMembership": "Inget företagsmedlemskap",
+      "seller": "Säljare",
+      "previous": "Föregående",
+      "next": "Nästa"
+    }
   },
   "sellersHub": {
     "tabsAria": "Säljaravsnitt",

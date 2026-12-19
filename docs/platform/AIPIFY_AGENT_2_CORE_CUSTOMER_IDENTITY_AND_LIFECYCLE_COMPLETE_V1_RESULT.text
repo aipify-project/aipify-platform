@@ -10,7 +10,8 @@ PLATFORM_CONTENT_PROPAGATION_PASS=false
 
 Solution
 Ordinary identity code from PR #1187 is already on main: personal APP workspace without a company, seller entry without organization-missing, Platform Customer Success operating default, Super Admin lifecycle UI with pending Core gate.
-Continuation ordinary code on branch agent2/identity-lifecycle-free-account-v1 makes /register a free Aipify account without company, org number, website, or payment card. Company setup remains optional at /register/workspace. Personal APP users can open profile, store, knowledge help, and Academy.
+Continuation ordinary code from PR #1195 makes /register a free Aipify account without company, org number, website, or payment card. Company setup remains optional at /register/workspace. Personal APP users can open profile, store, knowledge help, and Academy.
+Platform customer center now has a Users tab that lists distinct auth identities, including free accounts without a company. Customer detail shows a documented registration source when Core recorded one, and Not recorded when it did not. Missing source is never guessed.
 APP growth and published Platform recommendations reuse the Agent 3 renderer, destinations, and list_published_app_growth_recommendations read. No competing campaign table or second growth list was added.
 Company-establishment guidance reuses the Agent 3 country card. The user chooses country on APP home and the company profile tab. The choice is stored on the signed-in user, is independent of UI language and legal company country, and does not create a company. Official public sources are listed for covered countries; uncovered countries get an honest fallback.
 
@@ -53,18 +54,19 @@ Section 9 status
 - APP_GROWTH_CONNECTED, COMPANY_GUIDANCE_LIVE, and PLATFORM_CONTENT_PROPAGATION_PASS stay false until LIVE journeys pass.
 
 Verification so far
-- Layout branch, classification, lifecycle parser, customer lifecycle scope, free-account registration, company guidance, and signup-preflight tests are the continuation checks.
+- Layout branch, classification, lifecycle parser, customer lifecycle scope, free-account registration, company guidance, signup-preflight, user registry, and customer-detail tests passed.
 - Typecheck passed. APP i18n release gate passed against origin/main ce2c3a4ac with 0 new missing keys.
 - Strict global APP i18n remains FAIL on existing es/pl/uk debt.
+- Unauthenticated LIVE /register on aipify.ai and app.aipify.ai shows free-account copy without company fields. /register/workspace still shows the optional company wizard.
 - Lifecycle writer remains absent on both Cores. No protected SQL applied.
-- Continuation ordinary code is not LIVE yet. Authenticated LIVE journeys are not verified.
+- Authenticated LIVE journeys are not verified. CODE_LIVE stays false until the user-registry continuation is also Production Ready.
 
 OPEN
-1. Merge continuation ordinary code, wait for required CI, and confirm both Vercel Production projects Ready
+1. Merge user-registry continuation, wait for required CI, and confirm both Vercel Production projects Ready
 2. Owner YES for Staging pack YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
 3. Owner YES for Production pack YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
 4. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
-5. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, and Platform content publish/unpublish
+5. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish
 6. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
 
 Welcome/security onboarding remains queued.

@@ -7,6 +7,7 @@
 export type CustomersHubTabId =
   | "overview"
   | "organizations"
+  | "users"
   | "customerSuccess"
   | "suspended"
   | "archive";
@@ -15,7 +16,7 @@ export type CustomersHubTab = {
   id: CustomersHubTabId;
   href: string;
   labelKey: string;
-  icon: "layout-dashboard" | "building-2" | "heart-handshake" | "ban" | "archive";
+  icon: "layout-dashboard" | "building-2" | "users" | "heart-handshake" | "ban" | "archive";
 };
 
 export const CUSTOMERS_HUB_TABS: readonly CustomersHubTab[] = [
@@ -30,6 +31,12 @@ export const CUSTOMERS_HUB_TABS: readonly CustomersHubTab[] = [
     href: "/platform/customers",
     labelKey: "platform.customersHub.tabs.organizations",
     icon: "building-2",
+  },
+  {
+    id: "users",
+    href: "/platform/customers/users",
+    labelKey: "platform.customersHub.tabs.users",
+    icon: "users",
   },
   {
     id: "customerSuccess",
@@ -100,6 +107,7 @@ export const CUSTOMERS_KPI_DEFINITIONS = [
 
 export function getCustomersHubActiveTabId(pathname: string): CustomersHubTabId {
   if (pathname.startsWith("/platform/customers/overview")) return "overview";
+  if (pathname.startsWith("/platform/customers/users")) return "users";
   if (pathname.startsWith("/platform/customers/suspended")) return "suspended";
   if (pathname.startsWith("/platform/customers/archive")) return "archive";
   if (
@@ -114,6 +122,7 @@ export function getCustomersHubActiveTabId(pathname: string): CustomersHubTabId 
 /** Hub tabs on the five primary Kundesenter surfaces only. */
 export function shouldShowCustomersHubTabs(pathname: string): boolean {
   if (pathname === "/platform/customers/overview") return true;
+  if (pathname === "/platform/customers/users") return true;
   if (pathname === "/platform/customers") return true;
   if (pathname === "/platform/customer-success") return true;
   if (pathname === "/platform/customers/suspended") return true;
