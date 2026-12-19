@@ -67,7 +67,11 @@
     "sellerProgram": "Sales Partner",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Certified Sales Partner",
-    "sellerStatusActive": "Active"
+    "sellerStatusActive": "Active",
+    "freeAccountTitle": "Your Aipify account is ready",
+    "freeAccountMessage": "This account does not have a company workspace yet. You can complete optional workspace setup or continue a seller application.",
+    "completeWorkspace": "Complete workspace setup",
+    "openSellerApplication": "Open seller application"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

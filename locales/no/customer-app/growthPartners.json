@@ -1947,7 +1947,8 @@
       "errorCapacity": "Dette selskapet har ingen ledige selgerplasser akkurat nå.",
       "errorInvalid": "Denne invitasjonslenken er ugyldig.",
       "errorGeneric": "Noe uventet skjedde. Prøv igjen eller kontakt selskapsadministratoren.",
-      "waitlistBody": "Registreringen din er lagret. Du står på venteliste til en selgerplass blir ledig. Salgsverktøy forblir stengt mens du venter."
+      "waitlistBody": "Registreringen din er lagret. Du står på venteliste til en selgerplass blir ledig. Salgsverktøy forblir stengt mens du venter.",
+      "errorEmailMismatch": "Denne invitasjonen tilhører en annen e-postadresse. Logg inn med den inviterte kontoen."
     },
     "confirmAction": "Bekreft"
   }

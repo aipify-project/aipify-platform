@@ -1,0 +1,50 @@
+AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_RESULT
+Owner: Agent 3
+OVERALL_COMPLETE=false
+OWNER_E2E=PENDING
+
+This RESULT is an implementation status. GREEN requires the real Production customer journey.
+
+JOURNEY MATRIX
+1. Aipify.ai free account — PARTIAL
+   Ordinary: confirmed accounts without a company now get a next step instead of only Organization not linked.
+   Missing GREEN: no new Production free-account identities were created in this run. Agent 2 canonical free profile/workspace remains the identity owner.
+
+2. Direct purchase — PARTIAL
+   Ordinary: live /activate consumes the existing activation status/redeem contracts. Success URL is not payment proof. License stays inactive until verified payment and activation.
+   Missing GREEN: paid checkout remains closed. public_checkout_purchases is not applied. No purchase was created.
+
+3. Aipify seller personal product link — PARTIAL
+   GP /s and /p remain the Aipify seller path. Certification gate on public GP resolve still needs the earlier SQL YES.
+
+4. Aipify seller registration — PARTIAL
+   Existing apply/session/popup path preserved. Confirmation mail, Platform decide, Academy, and certification are not newly verified in this run.
+
+5. APP customer recruitment page — PARTIAL
+   Unpublished landings stay fail-closed. Apply remains compile-gated unless Staging gate is on. No fake landing published.
+
+6. APP customer invitation link — PARTIAL
+   Ordinary app layer now denies accept when the confirmed session email does not match invitee_email.
+   Core bind SQL is prepared only and not applied.
+
+7. APP customer sales page — PARTIAL
+   Merchant sales-link writes remain gated. No fake public merchant page invented.
+
+8. APP customer seller product link — PARTIAL
+   Ordinary: /r/{csp-code} and /p/{csp-code}/{product} now require a Core link, certified/active partner, and passed product certification. Format-only catalog listing is stopped.
+   Production smoke after deploy is required before GREEN.
+
+9. Existing account joining another company or seller program — PARTIAL
+   /auth/setup exists and binds confirmed email. Membership write RPC is prepared only. Home company_id is not rewritten.
+
+SEPARATION
+Direct Aipify customers, seller-only applicants, and APP merchant sellers remain separate contracts. No new customer registry, checkout, commission writer, or membership system was added.
+
+PROTECTED
+SQL candidates and YES pack:
+docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
+No protected SQL applied. No Production test accounts. No Unonight application submitted.
+
+PERMANENT RULE
+Anchored in AGENTS.md and .cursor/rules/aipify-connected-functional-production-live.mdc
+This is not an owner YES for protected SQL, Auth-policy, secrets, Stripe, real mail, or real payments.

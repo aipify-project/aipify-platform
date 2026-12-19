@@ -14,6 +14,7 @@ import {
   buildCspPublicReferralProductCards,
   classifyPublicReferralToken,
 } from "@/lib/certified-sales-partner/public-referral-overview";
+import { resolvePublicCspReferral } from "@/lib/certified-sales-partner/public-csp-referral";
 import { listPublicMerchantReferralProducts } from "@/lib/sales-partner-commercial-product/public-merchant-referral";
 
 export const metadata: Metadata = {
@@ -152,11 +153,15 @@ export default async function PublicReferralTokenPage({
   }
 
   const channel = (query.channel ?? "referral_link").trim() || "referral_link";
-  const cards = buildCspPublicReferralProductCards({
-    code: token,
-    channel,
-    locale,
-  });
+  const resolvedCsp = await resolvePublicCspReferral(token);
+  const cards = resolvedCsp.ok
+    ? buildCspPublicReferralProductCards({
+        code: token,
+        channel,
+        locale,
+        allowedProductKeys: resolvedCsp.productKeys,
+      })
+    : [];
 
   const fallback = fallbackCopy(locale);
   let labels = fallback;

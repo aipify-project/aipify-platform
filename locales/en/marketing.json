@@ -9543,6 +9543,14 @@
       "payment_failed": "Payment not completed",
       "checkout_cancelled": "Checkout cancelled",
       "recovery_required": "Recovery required"
+    },
+    "activate": {
+      "title": "Activate your purchase",
+      "pending": "Payment must be verified before the workspace can open.",
+      "redeem": "Activate purchase",
+      "completeProfile": "Payment is verified. Complete your profile to finish activation.",
+      "closed": "Activation is not available until the purchase is verified.",
+      "continueCta": "Continue setup"
     }
   },
   "guestReply": {

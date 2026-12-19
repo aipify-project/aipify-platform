@@ -9808,6 +9808,14 @@
       "payment_failed": "Betaling ikke fullført",
       "checkout_cancelled": "Kasse avbrutt",
       "recovery_required": "Gjenoppretting kreves"
+    },
+    "activate": {
+      "title": "Aktiver kjøpet ditt",
+      "pending": "Betalingen må være bekreftet før arbeidsområdet kan åpnes.",
+      "redeem": "Aktiver kjøp",
+      "completeProfile": "Betalingen er bekreftet. Fullfør profilen for å avslutte aktiveringen.",
+      "closed": "Aktivering er ikke tilgjengelig før kjøpet er bekreftet.",
+      "continueCta": "Fortsett oppsett"
     }
   },
   "guestReply": {

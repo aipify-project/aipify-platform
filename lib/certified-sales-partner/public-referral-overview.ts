@@ -41,14 +41,20 @@ export function buildCspPublicReferralProductCards(input: {
   code: string;
   channel?: string | null;
   locale?: string;
+  allowedProductKeys?: readonly string[] | null;
 }): PublicReferralProductCard[] {
   if (!isCspLinkCode(input.code)) return [];
+  const allowed = input.allowedProductKeys
+    ? new Set(input.allowedProductKeys.map((key) => key.trim().toLowerCase().replace(/-/g, "_")))
+    : null;
+  if (allowed && allowed.size === 0) return [];
   const channel = (input.channel ?? "referral_link").trim() || "referral_link";
   const locale = input.locale ?? "en";
   const cards: PublicReferralProductCard[] = [];
 
   for (const product of CSP_CATALOG_PRODUCTS) {
     if (product.future || !product.sellable) continue;
+    if (allowed && !allowed.has(product.key)) continue;
     if (resolveCspProductDestination(product.key) === null) continue;
     const href = buildCspPublicLinkPath({
       code: input.code,

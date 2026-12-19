@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { OrganizationSummary } from "@/lib/aipify/multi-tenant-architecture";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
@@ -16,6 +17,10 @@ export type AppTenantBootstrapSurfaceProps = {
     switching: string;
     switchFailed: string;
     retry: string;
+    freeAccountTitle?: string;
+    freeAccountMessage?: string;
+    completeWorkspace?: string;
+    openSellerApplication?: string;
   };
 };
 
@@ -81,11 +86,27 @@ export function AppTenantBootstrapSurface({ state, labels }: AppTenantBootstrapS
   if (state === "membership_missing") {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-6 py-12">
-        <PlatformEmptyState
-          title={labels.titleMembershipMissing}
-          message={labels.messageMembershipMissing}
-          className="w-full max-w-xl bg-[var(--aipify-surface)]"
-        />
+        <div className="w-full max-w-xl space-y-4">
+          <PlatformEmptyState
+            title={labels.freeAccountTitle ?? labels.titleMembershipMissing}
+            message={labels.freeAccountMessage ?? labels.messageMembershipMissing}
+            className="w-full bg-[var(--aipify-surface)]"
+          />
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/register"
+              className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[#7C3AED] px-4 text-sm font-semibold text-white"
+            >
+              {labels.completeWorkspace ?? "Complete workspace setup"}
+            </Link>
+            <Link
+              href="/growth-partners#apply"
+              className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-[#7C3AED] px-4 text-sm font-semibold text-[#7C3AED]"
+            >
+              {labels.openSellerApplication ?? "Open seller application"}
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }

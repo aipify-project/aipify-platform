@@ -4,6 +4,14 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## Permanent Connected Functional Production LIVE rule (mandatory)
+
+**Owner decision: Svein 19.12.2026.** Every delivered flow must be connected, functional, Production LIVE, and real E2E. Completion is IMPLEMENT → CONNECT TO CANONICAL CORE → INTEGRATE ALL CONSUMERS → REAL PERSISTENCE AND RIGHTS → MERGE → ACTIVATE → PRODUCTION LIVE → ACTUAL CUSTOMER JOURNEY. Ordinary approved code/design auto-merges after required CI and deploys to both Production Vercel projects. GREEN requires the real Production journey. This is not an owner YES for protected SQL/RLS/grants, Auth-policy, secrets, Stripe/finance, protected writes, real mail, or real payments.
+
+Cursor rule: [.cursor/rules/aipify-connected-functional-production-live.mdc](./.cursor/rules/aipify-connected-functional-production-live.mdc) (`alwaysApply: true`)
+
+---
+
 ## Permanent Cursor Cost Control V2 (mandatory)
 
 Replaces prior cost instructions.

@@ -154,6 +154,10 @@ export default async function AppLayout({
     switching: t("shell.multiTenantArchitecture.switchingOrganization"),
     switchFailed: t("shell.languageSelector.switchFailed"),
     retry: t("shell.languageSelector.retry"),
+    freeAccountTitle: t("shell.licenseSidebar.freeAccountTitle"),
+    freeAccountMessage: t("shell.licenseSidebar.freeAccountMessage"),
+    completeWorkspace: t("shell.licenseSidebar.completeWorkspace"),
+    openSellerApplication: t("shell.licenseSidebar.openSellerApplication"),
   };
 
   if (layoutBranch === "shell") {

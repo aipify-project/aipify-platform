@@ -17,6 +17,7 @@ export type InviteAcceptLabels = {
   errorRevoked: string;
   errorCapacity: string;
   errorInvalid: string;
+  errorEmailMismatch: string;
   errorGeneric: string;
 };
 
@@ -98,7 +99,9 @@ export function SalesPartnerInviteAcceptPanel({ labels }: Props) {
           ? labels.errorCapacity
           : error === "invitation_not_found" || error === "invalid_token"
             ? labels.errorInvalid
-            : labels.errorGeneric;
+            : error === "email_mismatch"
+              ? labels.errorEmailMismatch
+              : labels.errorGeneric;
 
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
