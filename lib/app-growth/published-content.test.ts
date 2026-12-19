@@ -63,6 +63,10 @@ assert.equal(
 );
 assert.equal(
   resolveAppGrowthSellerState({ found: true, partnerStatus: "certified", certificationStatus: "pending" }),
+  "pending",
+);
+assert.equal(
+  resolveAppGrowthSellerState({ found: true, partnerStatus: "approved", certificationStatus: "certified" }),
   "certified",
 );
 assert.equal(resolveAppGrowthSellerState({ found: true, partnerStatus: "suspended" }), "blocked");

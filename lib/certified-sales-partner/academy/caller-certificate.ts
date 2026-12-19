@@ -13,7 +13,7 @@ import { loadPublishedCoreCourse } from "./core-question-bank";
 import { resolveAuthorizedCompanyIssuerIdentity } from "./company-issuer-identity";
 import { deriveCspCertificateId } from "./certificate";
 
-const BLOCKED_PARTNER_STATUSES = new Set(["suspended", "rejected", "terminated"]);
+const BLOCKED_PARTNER_STATUSES = new Set(["suspended", "rejected", "terminated", "declined"]);
 
 export type CallerAcademyPartner = {
   partnerId: string;
@@ -36,6 +36,7 @@ export type CallerPassedCertificate = {
 
 export async function resolveCallerAcademyPartner(
   authUserId: string,
+  supabase?: SupabaseClient,
 ): Promise<CallerAcademyPartner | null> {
   const userId = authUserId.trim();
   if (!userId) return null;
@@ -46,13 +47,39 @@ export async function resolveCallerAcademyPartner(
       .select("id, status, display_name")
       .eq("auth_user_id", userId)
       .maybeSingle();
-    if (error || !data?.id || typeof data.id !== "string") return null;
-    const status = typeof data.status === "string" ? data.status : "";
-    if (BLOCKED_PARTNER_STATUSES.has(status)) return null;
+    if (error) return null;
+    if (data?.id && typeof data.id === "string") {
+      const status = typeof data.status === "string" ? data.status : "";
+      if (BLOCKED_PARTNER_STATUSES.has(status)) return null;
+      return {
+        partnerId: data.id,
+        status,
+        displayName: typeof data.display_name === "string" ? data.display_name : null,
+      };
+    }
+
+    const { data: profile } = await admin
+      .from("growth_partner_app_profiles")
+      .select("partner_status, full_name")
+      .eq("auth_user_id", userId)
+      .maybeSingle();
+    const publicStatus = typeof profile?.partner_status === "string" ? profile.partner_status : "";
+    if (BLOCKED_PARTNER_STATUSES.has(publicStatus)) return null;
+    if (publicStatus) {
+      return {
+        partnerId: userId,
+        status: publicStatus,
+        displayName: typeof profile?.full_name === "string" ? profile.full_name : null,
+      };
+    }
+
+    if (!supabase) return null;
+    const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+    if (companies.length === 0) return null;
     return {
-      partnerId: data.id,
-      status,
-      displayName: typeof data.display_name === "string" ? data.display_name : null,
+      partnerId: userId,
+      status: "membership",
+      displayName: null,
     };
   } catch {
     return null;
@@ -74,7 +101,7 @@ export async function loadCallerPassedCertificate(input: {
   locale?: string;
 }): Promise<CallerPassedCertificate | null> {
   const productKey = input.productKey.trim().toLowerCase();
-  const partner = await resolveCallerAcademyPartner(input.authUserId);
+  const partner = await resolveCallerAcademyPartner(input.authUserId, input.supabase);
   if (!partner) return null;
 
   const companyTrack = isCompanyAcademyProductKey(productKey);
@@ -117,7 +144,17 @@ export async function loadCallerPassedCertificate(input: {
       .eq("product_id", product.id)
       .eq("partner_id", partner.partnerId)
       .maybeSingle();
-    if (!row || row.status !== "passed" || typeof row.passed_at !== "string" || !row.passed_at) {
+    let certRow = row;
+    if (!certRow) {
+      const fallback = await admin
+        .from("csp_product_certifications")
+        .select("status, passed_at, score")
+        .eq("product_id", product.id)
+        .eq("learner_auth_user_id", input.authUserId)
+        .maybeSingle();
+      certRow = fallback.error ? null : fallback.data;
+    }
+    if (!certRow || certRow.status !== "passed" || typeof certRow.passed_at !== "string" || !certRow.passed_at) {
       return null;
     }
 
@@ -126,8 +163,8 @@ export async function loadCallerPassedCertificate(input: {
       partnerStatus: partner.status,
       partnerDisplayName: partner.displayName,
       productKey,
-      passedAt: row.passed_at,
-      score: typeof row.score === "number" ? row.score : null,
+      passedAt: certRow.passed_at,
+      score: typeof certRow.score === "number" ? certRow.score : null,
       certificateId: deriveCspCertificateId(partner.partnerId, productKey),
       issuerKind,
       issuerOrganizationId,
@@ -145,17 +182,32 @@ export async function listCallerAcademyCertificates(input: {
   partner: CallerAcademyPartner | null;
   certificates: CallerPassedCertificate[];
 }> {
-  const partner = await resolveCallerAcademyPartner(input.authUserId);
+  const partner = await resolveCallerAcademyPartner(input.authUserId, input.supabase);
   if (!partner) return { partner: null, certificates: [] };
 
   try {
     const admin = createServiceRoleClient();
-    const { data: rows } = await admin
+    const { data: partnerRows } = await admin
       .from("csp_product_certifications")
       .select("status, passed_at, score, product_id")
       .eq("partner_id", partner.partnerId)
       .eq("status", "passed");
-    if (!Array.isArray(rows) || rows.length === 0) {
+    const learnerRows = await admin
+      .from("csp_product_certifications")
+      .select("status, passed_at, score, product_id")
+      .eq("learner_auth_user_id", input.authUserId)
+      .eq("status", "passed");
+    const seen = new Set<string>();
+    const rows = [
+      ...(Array.isArray(partnerRows) ? partnerRows : []),
+      ...(!learnerRows.error && Array.isArray(learnerRows.data) ? learnerRows.data : []),
+    ].filter((row) => {
+      const productId = typeof row.product_id === "string" ? row.product_id : "";
+      if (!productId || seen.has(productId)) return false;
+      seen.add(productId);
+      return true;
+    });
+    if (rows.length === 0) {
       return { partner, certificates: [] };
     }
 

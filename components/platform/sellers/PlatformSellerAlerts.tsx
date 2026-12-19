@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { parseSellersOverview, parseSettlementList } from "@/lib/certified-sales-partner/platform-sellers-view";
+import { publicSellerApplicationNeedsReview, publicSellerApplicationDetailHref } from "@/lib/platform/public-seller-application-review";
+import { parsePublicSellerApplications } from "@/lib/platform/public-seller-applications-view";
 import {
   compareTimestampsDesc,
   formatPlatformDateTimeClock,
@@ -125,9 +127,32 @@ export function PlatformSellerAlertsMenu({
 
       // Full message rows + applications/settlements only when menu open or on sellers surface.
       const loadDetails = open || onSellersSurface;
+      const publicApplicationsPromise = fetch("/api/platform/sellers/public-applications", { cache: "no-store" });
       if (!loadDetails) {
+        const publicApplicationsRes = await publicApplicationsPromise;
         if (seq !== loadSeqRef.current) return false;
-        setItems((prev) => prev.filter((item) => item.kind !== "message"));
+        const publicApplicationsBody = await publicApplicationsRes.json().catch(() => null);
+        const publicApplications = publicApplicationsRes.ok
+          ? parsePublicSellerApplications(publicApplicationsBody)
+          : null;
+        const publicItems: Item[] = [];
+        for (const application of publicApplications?.applications ?? []) {
+          if (!publicSellerApplicationNeedsReview(application.partnerStatus)) continue;
+          publicItems.push({
+            id: `public-application-${application.profileId}`,
+            href: publicSellerApplicationDetailHref(application.profileId),
+            title: labels.applications,
+            sender:
+              application.fullName ||
+              application.companyName ||
+              application.applicationReference ||
+              application.profileId.slice(0, 8),
+            detail: application.applicationReference || application.customerNumber || application.profileId.slice(0, 8),
+            createdAt: application.createdAt ?? "",
+            kind: "application",
+          });
+        }
+        setItems((prev) => [...prev.filter((item) => item.kind === "message"), ...publicItems]);
         setPhase("ready");
         return true;
       }
@@ -141,6 +166,7 @@ export function PlatformSellerAlertsMenu({
       const settlementsPromise = onSellersSurface || open
         ? fetch("/api/platform/sellers/settlements", { cache: "no-store" })
         : null;
+      const publicApplicationsRes = await publicApplicationsPromise;
 
       const [messagesRes, partnersRes, settlementsRes] = await Promise.all([
         messagesPromise,
@@ -164,6 +190,9 @@ export function PlatformSellerAlertsMenu({
       const partnersBody = partnersRes ? await partnersRes.json().catch(() => null) : null;
       const settlementsBody = settlementsRes
         ? await settlementsRes.json().catch(() => null)
+        : null;
+      const publicApplicationsBody = publicApplicationsRes
+        ? await publicApplicationsRes.json().catch(() => null)
         : null;
       if (seq !== loadSeqRef.current) return false;
 
@@ -209,6 +238,21 @@ export function PlatformSellerAlertsMenu({
           sender: partner.name || partner.legalBusinessName || partner.id.slice(0, 8),
           detail: partner.name || partner.legalBusinessName || partner.id.slice(0, 8),
           createdAt: "",
+          kind: "application",
+        });
+      }
+      const publicApplications = publicApplicationsRes?.ok
+        ? parsePublicSellerApplications(publicApplicationsBody)
+        : null;
+      for (const application of publicApplications?.applications ?? []) {
+        if (!publicSellerApplicationNeedsReview(application.partnerStatus)) continue;
+        next.push({
+          id: `public-application-${application.profileId}`,
+          href: publicSellerApplicationDetailHref(application.profileId),
+          title: labels.applications,
+          sender: application.fullName || application.companyName || application.applicationReference || application.profileId.slice(0, 8),
+          detail: application.applicationReference || application.customerNumber || application.profileId.slice(0, 8),
+          createdAt: application.createdAt ?? "",
           kind: "application",
         });
       }
@@ -294,8 +338,11 @@ export function PlatformSellerAlertsMenu({
     typeof messageUnreadCount === "number" ? messageUnreadCount : null;
   const otherAlertCount = items.filter((item) => item.kind !== "message").length;
   const showMessageBadge = typeof provenMessageUnread === "number" && provenMessageUnread > 0;
+  const publicApplicationAlertCount = items.filter((item) => item.id.startsWith("public-application-")).length;
   const badgeCount =
-    (showMessageBadge ? provenMessageUnread : 0) + (open || onSellersSurface ? otherAlertCount : 0);
+    (showMessageBadge ? provenMessageUnread : 0) +
+    publicApplicationAlertCount +
+    (open || onSellersSurface ? otherAlertCount - publicApplicationAlertCount : 0);
   const ariaLabel =
     badgeCount > 0
       ? `${triggerLabel} (${badgeCount > 9 ? "9+" : badgeCount})`

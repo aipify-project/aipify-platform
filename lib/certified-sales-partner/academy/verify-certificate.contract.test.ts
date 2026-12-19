@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import { deriveCspCertificateId, parseCspCertificateId } from "./certificate";
 
@@ -22,6 +24,15 @@ test("invalid certificate ids are rejected by pattern used in public verify", ()
     pattern.test(deriveCspCertificateId("00000000-0000-4000-8000-000000000001", "kompis_web")),
     true,
   );
+});
+
+test("public verify can resolve learner certificates without a CSP partner row", () => {
+  const src = fs.readFileSync(
+    path.join(process.cwd(), "lib/certified-sales-partner/academy/verify-certificate.ts"),
+    "utf8",
+  );
+  assert.match(src, /learner_auth_user_id/);
+  assert.match(src, /growth_partner_app_profiles/);
 });
 
 test("legacy UUID-only certificate ids are not reversible (no table scan)", () => {

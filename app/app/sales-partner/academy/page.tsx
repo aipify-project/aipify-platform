@@ -17,6 +17,9 @@ import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -55,12 +58,19 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
     return <AcademyTemporarilyUnavailable />;
   }
   if (access.kind === "denied") {
-    const commercialDenied = access.entitlementState === "UNLICENSED";
-    return (
-      <AipifySystemNotice
-        status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
-      />
-    );
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    const learner = user
+      ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
+      : { allowed: false };
+    if (!learner.allowed) {
+      const commercialDenied = access.entitlementState === "UNLICENSED";
+      return (
+        <AipifySystemNotice
+          status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
+        />
+      );
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {

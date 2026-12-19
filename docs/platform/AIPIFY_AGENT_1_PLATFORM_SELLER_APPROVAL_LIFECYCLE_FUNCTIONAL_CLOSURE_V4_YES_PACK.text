@@ -1,0 +1,90 @@
+AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_YES_PACK
+Owner: Agent 1 | 2026-12-19
+Status: PREPARED — do not apply until the owner pastes the exact approvals.
+V4 assignment is not YES for protected SQL, RLS, grants, env, transport,
+finance, or data/role mutations.
+Do not auto-approve the existing owner application.
+Do not replay V3 SQL or merchant flags.
+Do not apply Agent 3 PR #1146 decide writer. That pack is unmerged, emails
+after decide, and is not the V4 commercial contract.
+
+Ordinary Platform review UI/API is prepared on:
+  commit e64d606d6de16ecc6d2eab4842bef11a1f67fad1
+  branch agent1/platform-seller-approval-lifecycle-v4-20261219
+Decide API fail-closes until the writer below is applied.
+
+Read-only preflight 19.12.2026
+Production qbcqoixhrvhnuwphefvw:
+  list_rpc=true decide_rpc=false resolve_rpc=true
+  public link resolver has no approval/certification gate
+Staging auedugihkduoaikfusqe:
+  list_rpc=false decide_rpc=false resolve_rpc=true
+  public link resolver currently requires partner_status=certified only
+
+No application status was changed. No Production seed. No customer restore.
+
+────────────────────────────────────────
+A) STAGING LIST READER — STAGING ONLY
+────────────────────────────────────────
+Staging cannot list public seller applications until this existing
+Production contract is created. Do not apply on Production.
+
+File: supabase/migrations/candidates/20261219201000_list_platform_public_seller_applications_staging_v4.sql
+SHA256: 285b171ffcebb233c3595862db6b7337fd9635d4926d36009d0f9ee8f9dd91d7
+https://github.com/aipify-project/aipify-platform/blob/e64d606d6de16ecc6d2eab4842bef11a1f67fad1/supabase/migrations/candidates/20261219201000_list_platform_public_seller_applications_staging_v4.sql
+Verify: supabase/migrations/candidates/20261219201000_list_platform_public_seller_applications_staging_v4.verify.sql
+SHA256: 18cbc641b4e11d1b945c3ad04a429cc6d6a5eac6f333c97e0c835b06b42e5670
+https://github.com/aipify-project/aipify-platform/blob/e64d606d6de16ecc6d2eab4842bef11a1f67fad1/supabase/migrations/candidates/20261219201000_list_platform_public_seller_applications_staging_v4.verify.sql
+Rollback: supabase/migrations/candidates/20261219201000_list_platform_public_seller_applications_staging_v4.rollback.sql
+SHA256: b30315ca8d6c47f3713b97b4e30483af36419c9236dc13629c84dc1dd6d3f42e
+https://github.com/aipify-project/aipify-platform/blob/e64d606d6de16ecc6d2eab4842bef11a1f67fad1/supabase/migrations/candidates/20261219201000_list_platform_public_seller_applications_staging_v4.rollback.sql
+
+Consequence: authenticated Platform admin can list Staging public applications.
+Rollback drops only the Staging list function.
+Reply exactly naming this file, SHA256, and Staging auedugihkduoaikfusqe.
+
+────────────────────────────────────────
+B) DECIDE WRITER AND PUBLIC LINK GATE — STAGING FIRST
+────────────────────────────────────────
+Creates decide_platform_public_seller_application.
+Does not grant certification, send email, restore cancelled customers,
+or create membership.
+Approval is refused while the linked customer registry row is cancelled
+or marked removed.
+Public sales links then require program approval AND valid certification.
+
+File: supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.sql
+SHA256: bcceb9d8958692e392f7b6e39b34c8433582fb1dd47515ff9f3c7b70b8cec735
+https://github.com/aipify-project/aipify-platform/blob/e64d606d6de16ecc6d2eab4842bef11a1f67fad1/supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.sql
+Verify: supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.verify.sql
+SHA256: 570315dccf0ac689f9097a83124cf97f86a45c956c9718fcbe0d6202ef197ecb
+https://github.com/aipify-project/aipify-platform/blob/e64d606d6de16ecc6d2eab4842bef11a1f67fad1/supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.verify.sql
+
+Staging rollback:
+  supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.rollback.staging.sql
+  SHA256: 27c527ff9bbb40389f3da2e426322a1225f8cae379b652be124cbfda4472ebbd
+  https://github.com/aipify-project/aipify-platform/blob/e64d606d6de16ecc6d2eab4842bef11a1f67fad1/supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.rollback.staging.sql
+Production rollback:
+  supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.rollback.sql
+  SHA256: 33b1867c5bfcc6633c5b49e24610c1a62cf559b4a2c4b8af1e2803ae9f56dfeb
+  https://github.com/aipify-project/aipify-platform/blob/e64d606d6de16ecc6d2eab4842bef11a1f67fad1/supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.rollback.sql
+
+Consequence:
+- Platform can persist approve / request information / reject / suspend /
+  reactivate on the existing public seller profile.
+- Sales links stay closed until both gates pass.
+- Existing ungated Production links become gated. Staging certified-only
+  links become dual-gated.
+Rollback drops only the decide writer and restores the environment's
+previously observed resolver. Application rows stay.
+
+Apply Staging first. Production needs a separate YES after Staging PASS,
+unchanged checksums, and a new read-only preflight.
+
+Reply exactly:
+YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4_STAGING
+then later
+YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4_PRODUCTION
+naming the file and SHA256.
+
+Do not treat this pack as approval to decide the owner application.

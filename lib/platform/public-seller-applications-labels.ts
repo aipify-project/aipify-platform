@@ -22,10 +22,60 @@ export type PublicSellerApplicationsLabels = {
   colSubmitted: string;
   unnamedApplicant: string;
   notReported: string;
+  notProvided: string;
   dateEmpty: string;
   dateInvalid: string;
   privacyFallback: string;
   highlighted: string;
+  openApplication: string;
+  backToApplications: string;
+  detailTitle: string;
+  detailSubtitle: string;
+  sectionApplicant: string;
+  sectionCompany: string;
+  sectionApplication: string;
+  sectionSeller: string;
+  labelEmail: string;
+  labelPhone: string;
+  labelEmailVerified: string;
+  labelEmailUnverified: string;
+  labelRegistrationNumber: string;
+  labelAddress: string;
+  labelApplicationRef: string;
+  labelCustomerNumber: string;
+  labelSignupSource: string;
+  labelLastDecision: string;
+  labelRegistryStatus: string;
+  applicantProvided: string;
+  registryCancelled: string;
+  salesRightsClosed: string;
+  salesRightsOpen: string;
+  approve: string;
+  requestInfo: string;
+  reject: string;
+  suspend: string;
+  reactivate: string;
+  reasonLabel: string;
+  reasonPlaceholder: string;
+  reasonRequired: string;
+  approveBlockedRegistry: string;
+  registryStatusCancelled: string;
+  registryStatusActive: string;
+  confirmApproveTitle: string;
+  confirmApproveBody: string;
+  confirmRejectTitle: string;
+  confirmRejectBody: string;
+  confirmInfoTitle: string;
+  confirmInfoBody: string;
+  confirmSuspendTitle: string;
+  confirmSuspendBody: string;
+  confirmReactivateTitle: string;
+  confirmReactivateBody: string;
+  confirm: string;
+  cancel: string;
+  decisionSaved: string;
+  decisionUnavailable: string;
+  decisionFailed: string;
   partnerStatus: Record<string, string>;
   certificationStatus: Record<string, string>;
 };
@@ -33,6 +83,9 @@ export type PublicSellerApplicationsLabels = {
 const PARTNER_STATUS_KEYS = [
   "certification_required",
   "pending",
+  "registered",
+  "under_review",
+  "needs_information",
   "approved",
   "certified",
   "active",
@@ -67,10 +120,60 @@ export function buildPublicSellerApplicationsLabels(t: Translator): PublicSeller
     colSubmitted: k("colSubmitted"),
     unnamedApplicant: k("unnamedApplicant"),
     notReported: k("notReported"),
+    notProvided: k("notProvided"),
     dateEmpty: k("dateEmpty"),
     dateInvalid: k("dateInvalid"),
     privacyFallback: k("privacyFallback"),
     highlighted: k("highlighted"),
+    openApplication: k("openApplication"),
+    backToApplications: k("backToApplications"),
+    detailTitle: k("detailTitle"),
+    detailSubtitle: k("detailSubtitle"),
+    sectionApplicant: k("sectionApplicant"),
+    sectionCompany: k("sectionCompany"),
+    sectionApplication: k("sectionApplication"),
+    sectionSeller: k("sectionSeller"),
+    labelEmail: k("labelEmail"),
+    labelPhone: k("labelPhone"),
+    labelEmailVerified: k("labelEmailVerified"),
+    labelEmailUnverified: k("labelEmailUnverified"),
+    labelRegistrationNumber: k("labelRegistrationNumber"),
+    labelAddress: k("labelAddress"),
+    labelApplicationRef: k("labelApplicationRef"),
+    labelCustomerNumber: k("labelCustomerNumber"),
+    labelSignupSource: k("labelSignupSource"),
+    labelLastDecision: k("labelLastDecision"),
+    labelRegistryStatus: k("labelRegistryStatus"),
+    applicantProvided: k("applicantProvided"),
+    registryCancelled: k("registryCancelled"),
+    salesRightsClosed: k("salesRightsClosed"),
+    salesRightsOpen: k("salesRightsOpen"),
+    approve: k("approve"),
+    requestInfo: k("requestInfo"),
+    reject: k("reject"),
+    suspend: k("suspend"),
+    reactivate: k("reactivate"),
+    reasonLabel: k("reasonLabel"),
+    reasonPlaceholder: k("reasonPlaceholder"),
+    reasonRequired: k("reasonRequired"),
+    approveBlockedRegistry: k("approveBlockedRegistry"),
+    registryStatusCancelled: k("registryStatusCancelled"),
+    registryStatusActive: k("registryStatusActive"),
+    confirmApproveTitle: k("confirmApproveTitle"),
+    confirmApproveBody: k("confirmApproveBody"),
+    confirmRejectTitle: k("confirmRejectTitle"),
+    confirmRejectBody: k("confirmRejectBody"),
+    confirmInfoTitle: k("confirmInfoTitle"),
+    confirmInfoBody: k("confirmInfoBody"),
+    confirmSuspendTitle: k("confirmSuspendTitle"),
+    confirmSuspendBody: k("confirmSuspendBody"),
+    confirmReactivateTitle: k("confirmReactivateTitle"),
+    confirmReactivateBody: k("confirmReactivateBody"),
+    confirm: k("confirm"),
+    cancel: k("cancel"),
+    decisionSaved: k("decisionSaved"),
+    decisionUnavailable: k("decisionUnavailable"),
+    decisionFailed: k("decisionFailed"),
     partnerStatus: Object.fromEntries(PARTNER_STATUS_KEYS.map((key) => [key, k(`partnerStatus.${key}`)])),
     certificationStatus: Object.fromEntries(
       CERTIFICATION_STATUS_KEYS.map((key) => [key, k(`certificationStatus.${key}`)]),

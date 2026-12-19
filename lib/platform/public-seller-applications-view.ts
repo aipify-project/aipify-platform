@@ -74,10 +74,12 @@ export function publicSellerApplicationMatchesRef(
 ): boolean {
   const ref = applicationRef?.trim();
   if (!ref) return false;
+  const derived = `SEL-${row.profileId.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
   return (
     row.applicationReference === ref ||
     row.customerNumber === ref ||
-    row.profileId === ref
+    row.profileId === ref ||
+    derived === ref.toUpperCase()
   );
 }
 
@@ -87,6 +89,9 @@ export function publicSellerPartnerStatusKind(
   switch ((status ?? "").trim()) {
     case "certification_required":
     case "pending":
+    case "registered":
+    case "under_review":
+    case "needs_information":
       return "needs_attention";
     case "approved":
     case "certified":

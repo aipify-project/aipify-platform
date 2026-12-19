@@ -1,0 +1,130 @@
+AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_RESULT
+Owner: Agent 1 | 2026-12-19
+Repository: aipify-project/aipify-platform
+V3 merchant closure remains a separate open owner journey.
+OVERALL_COMPLETE=false
+
+======================================================================
+SCOPE
+======================================================================
+Repair the existing Aipify public seller approval lifecycle. No new
+registration engine, seller portal, Academy, or commission motor.
+Feature owner: PLATFORM for seller admin; CUSTOMER APP consumers read
+the same eligibility helper.
+V4 document is not YES for protected SQL.
+
+Ordinary repair commit:
+  e64d606d6de16ecc6d2eab4842bef11a1f67fad1
+  branch agent1/platform-seller-approval-lifecycle-v4-20261219
+origin/main at branch start after rebase:
+  ea50700e7 Merge pull request #1211
+
+V3 applied SQL and variants flag were not replayed.
+
+======================================================================
+READ-ONLY PRODUCTION FACTS
+======================================================================
+Application reference and customer registry number are different IDs.
+The submitted application is stored on growth_partner_app_profiles.
+partner_status=certification_required, certification_status=pending.
+Linked customer registry row is cancelled / marked removed.
+Membership exists as growth_partner:active.
+Public certified profile count remains 0.
+Decide RPC absent on Production and Staging.
+Production list RPC present. Staging list RPC absent.
+Production public link resolver has no approval/certification gate.
+Owner application was not approved.
+
+SEL reference is derived from the profile id.
+AIP number is customers.customer_number.
+Detail UI labels both.
+
+Old cleanup candidates still name the reused cancelled registry number.
+Agent 1 did not run cleanup, restore, or identity rewrite.
+OLD_IDENTITY_CLEANUP_SAFE remains Agent 2 owned until exclusions are
+revised against the new application.
+
+======================================================================
+ORDINARY REPAIR
+======================================================================
+- Review queue counts certification_required and other undecided statuses.
+- Applications to review stays unknown when the public list cannot load.
+- List rows open /platform/sellers/applications/[profileId].
+- ?application=SEL-... and AIP-... both resolve to the same detail.
+- Detail shows applicant/company/application/seller sections.
+- Missing submitted fields show Not provided.
+- Approval is explained as closed while the registry row is cancelled.
+- Decide API fail-closes 503 until the protected writer exists. No email.
+- Sales rights helper requires approval AND certification.
+- Platform seller alerts include public applications and deep-link to detail.
+
+APP sales consumers already call growthPartnerSalesRightsGranted:
+operations center, QR, marketing center, APP growth seller state.
+Welcome, mail, and notification orchestration remain Agent 3.
+Academy learner/cert truth remains Agent 7.
+Cancelled registry / profile restore remains Agent 2.
+
+Competing writer: open PR #1146 is not merged and is not used.
+
+======================================================================
+PROTECTED PACK
+======================================================================
+docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_YES_PACK.text
+SQL not applied.
+
+======================================================================
+ACCEPTANCE
+======================================================================
+PLATFORM_APPLICATION_REVIEW_PASS=BLOCKED
+  Ordinary queue/detail code is committed. CODE_LIVE and authenticated
+  Platform review are not yet verified on Production aliases.
+PLATFORM_APPLICATION_DETAIL_PASS=BLOCKED
+  Detail route is committed. Authenticated owner open is not yet verified.
+PLATFORM_DECISION_PERSIST_PASS=BLOCKED
+  Writer RPC absent. Decide API fail-closes. No owner decision executed.
+SEPARATE_APPROVAL_CERTIFICATION_GATES_PASS=PARTIAL
+  Ordinary helper now requires both gates. Core public link resolver is
+  still ungated on Production until the YES pack is applied.
+SELLER_ELIGIBILITY_CORE_CONNECTED=BLOCKED
+  TS consumers are dual-gated. Core link resolver is not.
+SELLER_NOTIFICATION_STATUS_SYNC_PASS=PARTIAL
+  Existing received-mail is prior owner evidence. Bell now loads public
+  applications in ordinary code. Duplicate unread events remain Agent 3.
+  Decision mail is not sent by Agent 1.
+OLD_IDENTITY_CLEANUP_SAFE=BLOCKED
+  New application reused a cancelled registry number still named in old
+  cleanup candidates. Agent 1 did not run those scripts.
+AIPIFY_SELLER_OWNER_E2E=NOT_RUN
+MERCHANT_V3_OWNER_E2E=NOT_RUN
+CODE_LIVE=false
+OVERALL_COMPLETE=false
+
+A1 BLOCKED pending live authenticated review of the existing application.
+A2 PARTIAL ordinary code; LIVE not verified.
+A3 PARTIAL ordinary detail; cancelled registry warning shown; restore is Agent 2.
+A4 BLOCKED writer absent; approval also blocked while registry is cancelled.
+A5 NOT_RUN Staging writes.
+A6 BLOCKED Agent 3 welcome / Agent 7 Academy.
+A7 PARTIAL ordinary dual-gate; Core link gate pending YES.
+A8 BLOCKED both gates plus remaining product/terms gates.
+A9 BLOCKED Agent 2 cleanup exclusions.
+A10 PARTIAL bell ordinary code; dedupe Agent 3.
+A11 PARTIAL fail-closed decide API; negative Staging after YES.
+A12 NOT_RUN authenticated reload.
+A13 NOT_RUN Production owner journey.
+A14 NOT_RUN merchant V3 owner acceptance remains open.
+A15 PASS no competing Agent 1 motor; PR #1146 left unmerged.
+
+======================================================================
+OWNER TEST AFTER LIVE + YES
+======================================================================
+Do not approve unless the owner chooses to.
+1. Sign in to Platform and open /platform/sellers
+2. Confirm Applications to review includes the waiting public application
+3. Open the application and check submitted company/contact fields
+4. Confirm approval stays closed while the registry row is cancelled
+5. After Agent 2 registry repair and writer YES, approve only if intended
+6. Sign in as the applicant and confirm welcome/status, then Academy
+7. Confirm sales links stay closed until approval and certification both pass
+
+Never paste password or OTP in chat.
