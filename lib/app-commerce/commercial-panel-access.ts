@@ -26,6 +26,7 @@ import {
   classifyCommercialEntitlementState,
   type CommercialEntitlementState,
 } from "@/lib/sales-partner-commercial-product/commercial-entitlement-state";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import { resolveCommerceOrganizationId } from "./resolve-tenant";
 
 export type CommercialPanelAccess =
@@ -82,9 +83,16 @@ type CommercialLane = {
 };
 
 /** Bound commercial license SoR so a hanging SoR cannot block CSP sellers. */
-const COMMERCIAL_LANE_TIMEOUT_MS = 4_000;
+const COMMERCIAL_LANE_TIMEOUT_MS = 10_000;
 /** Soft wait for dual-identity commercial metadata after CSP is already allowed. */
 const COMMERCIAL_SOFT_WAIT_MS = 1_200;
+const COMMERCIAL_LANE_RETRY_REASONS = new Set([
+  "commercial_lane_timeout",
+  "panel_access_error",
+  "rpc_error",
+  "service_role_unavailable",
+  "timeout",
+]);
 
 function withBudget<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
   return Promise.race([
@@ -118,6 +126,10 @@ async function resolveCommercialLane(
     try {
       const tenant = await resolveCommerceOrganizationId(supabase);
       if (!tenant?.organizationId) {
+        const { context, errorMessage } = await getRequestAppOrganizationContext();
+        if (context.state === "database_execution_error" || errorMessage) {
+          return emptyCommercialLane("rpc_error", "TEMPORARILY_UNAVAILABLE");
+        }
         return emptyCommercialLane("tenant_required");
       }
 
@@ -160,15 +172,23 @@ async function resolveCommercialLane(
     }
   };
 
-  try {
-    return await withBudget(
-      run(),
-      COMMERCIAL_LANE_TIMEOUT_MS,
-      emptyCommercialLane("commercial_lane_timeout", "TEMPORARILY_UNAVAILABLE"),
-    );
-  } catch {
-    return emptyCommercialLane("panel_access_error", "TEMPORARILY_UNAVAILABLE");
+  const readOnce = async (): Promise<CommercialLane> => {
+    try {
+      return await withBudget(
+        run(),
+        COMMERCIAL_LANE_TIMEOUT_MS,
+        emptyCommercialLane("commercial_lane_timeout", "TEMPORARILY_UNAVAILABLE"),
+      );
+    } catch {
+      return emptyCommercialLane("panel_access_error", "TEMPORARILY_UNAVAILABLE");
+    }
+  };
+
+  const first = await readOnce();
+  if (first.reason && COMMERCIAL_LANE_RETRY_REASONS.has(first.reason)) {
+    return readOnce();
   }
+  return first;
 }
 
 type PreferKey = "auto" | "sales_partner_commercial" | "growth_partners";

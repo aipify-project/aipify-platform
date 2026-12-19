@@ -23,6 +23,7 @@ const TRANSIENT_LICENSE_REASONS = new Set([
   "timeout",
   "panel_access_error",
   "network_error",
+  "commercial_lane_timeout",
 ]);
 
 const TRUE_MISSING_REASONS = new Set([

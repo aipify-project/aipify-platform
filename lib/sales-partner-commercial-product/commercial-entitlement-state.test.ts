@@ -28,6 +28,15 @@ assert.equal(
   classifyCommercialEntitlementState({
     ready: false,
     mayOperate: false,
+    reason: "commercial_lane_timeout",
+  }),
+  "TEMPORARILY_UNAVAILABLE",
+);
+
+assert.equal(
+  classifyCommercialEntitlementState({
+    ready: false,
+    mayOperate: false,
     reason: "commercial_license_missing",
   }),
   "UNLICENSED",
