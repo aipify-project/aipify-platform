@@ -73,14 +73,21 @@ seed-stop. Dummy academy_settings and fake _aac_* helpers were not used.
 Ordinary V3 PR: https://github.com/aipify-project/aipify-platform/pull/1201
 Feature SHA: a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed
 Merge SHA: 8b6337d7fb8909660cc586a5181ac080bc7f6c92
-Current origin/main at this RESULT: ea50700e726b253752e0ff0007656faa74eaa1e9
+
+Ordinary V4 learner-identity PR:
+  https://github.com/aipify-project/aipify-platform/pull/1218
+  Merge SHA: 0f80e6c226bb2da06fa3dafd3db10003f5c0e0c5
+Current origin/main at this RESULT rewrite:
+  cebfd939e452290e6576e1b0a5bb070d492c0a32
+Later main merges after #1218 did not change Academy V4 files or the
+unapplied V2 SQL checksums.
 
 Live aliases at this RESULT:
-  https://app.aipify.ai -> dpl_73D7Gc3hQ3vQsGrmBbLSceYrj6qc
-  https://aipify.ai     -> dpl_Fcd5q1N5Nn8BB3PrAeEc2ArxjjCb
+  https://app.aipify.ai -> dpl_yPhizhroiPsfpqDmrVsDH4LXsncJ
+  https://aipify.ai     -> dpl_Fbjh9QvWkB9qLbpeiUu6c5ccS1dL
+Both Production Vercel projects Ready on cebfd939e.
 Unauthenticated Production: /app/sales-partner/academy 307 login;
-Academy courses API 401. The ordinary learner-access follow-up in this
-RESULT is not yet merged.
+Academy courses API 401; learner-catalog API 401.
 
 APP i18n release vs ea50700e726b253752e0ff0007656faa74eaa1e9:
   PASS · 83954 known missing keys · 0 new · 0 resolved
@@ -248,14 +255,16 @@ ROLLBACK
 YES PACK
   https://github.com/aipify-project/aipify-platform/blob/583f455cd406ea4294ce0f36a7cfb7c9b125994b/docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
 
-Readonly receipts 19.12.2026, no PII:
-  Staging auedugihkduoaikfusqe: seed-stop true, readiness null,
-  training identity false, live catalog/begin partner_not_found,
-  live record does not require exam session, keys 3 / questions 65,
-  growth profiles 0, merchant applications 4.
-  Production qbcqoixhrvhnuwphefvw: seed-on-read true, readiness numeric,
-  training identity false, keys 3 / questions 65, pending public
-  application count 1.
+Readonly receipts 19.12.2026 after ordinary merge, no PII:
+  Staging auedugihkduoaikfusqe: dashboard present, seed-stop true,
+  readiness null true, readiness numeric false, training identity false,
+  session questions RPC false, attempts partner_id still NOT NULL,
+  issued_positions absent, keys 3 / questions 65, growth profiles 0.
+  Production qbcqoixhrvhnuwphefvw: dashboard present, seed-on-read true,
+  readiness numeric true, training identity false, session questions
+  RPC false, attempts partner_id still NOT NULL, issued_positions absent,
+  keys 3 / questions 65, growth profiles 1, pending public applications 1.
+  V2 SQL was not applied.
 
 Ordinary repair in this V4 pass:
   pending and membership learners stay on Academy without sales rights
@@ -268,9 +277,10 @@ Ordinary repair in this V4 pass:
   ready-to-sell copy only when Agent 1 dual gate grants sales rights
   company membership does not grant Aipify seller rights
 
-Until the V2 pack is applied, live Core catalog and exam start still
-return partner_not_found for pending applicants and membership-only
-sellers. Ordinary UI shows an honest retry, not a blank success catalog.
+Ordinary V4 code is merged and LIVE on both Production aliases. Until
+the V2 pack is applied, live Core catalog and exam start still return
+partner_not_found for pending applicants and membership-only sellers.
+Ordinary UI shows an honest retry, not a blank success catalog.
 
 Gate status this pass:
   STAGING_DASHBOARD_READINESS_PASS=BLOCKED
@@ -296,11 +306,15 @@ Gate status this pass:
   OVERALL_COMPLETE=false
   AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
 
-Current origin/main at this RESULT rewrite: f5c93ace2bdb63ba027f92130d4d990f87ac279e
-APP i18n release vs that SHA: PASS · 83954 known missing keys · 0 new · 0 resolved
+Current origin/main at this RESULT rewrite: cebfd939e452290e6576e1b0a5bb070d492c0a32
+APP i18n release vs f5c93ace2bdb63ba027f92130d4d990f87ac279e:
+  PASS · 83954 known missing keys · 0 new · 0 resolved
 Strict global APP i18n: FAIL (existing es/pl/uk debt) · exit 1
 Targeted Academy tests: 111 pass · 1 pre-existing studio-catalog-sync mismatch on origin/main
 Typecheck: PASS
+PR #1218 CI: Vercel Preview Comments pass · both Vercel projects pass
+Authenticated Production Academy E2E remains blocked: no owner session
+in this pass, and Core identity SQL is still unapplied.
 
 Do not ask the owner to register a new user until Staging V2 PASS and
 the remaining Agent 1/2/3 chain is ready. Agent 2 owns any later cleanup
