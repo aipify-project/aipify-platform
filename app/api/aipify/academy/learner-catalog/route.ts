@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { parseAcademyDashboard } from "@/lib/aipify/academy/parse";
 import {
+  emptyLearnerCatalog,
   mergeStudioLearnerCourses,
   sanitizeLearnerDashboard,
   type LearnerCourse,
 } from "@/lib/aipify/academy/learner-catalog";
 import { isAcademyStudioSeedTitle } from "@/lib/aipify/academy/legacy-seed";
+import { isMissingAcademyRpcError } from "@/lib/aipify/academy/legacy-rpc";
 import { createClient } from "@/lib/supabase/server";
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -72,12 +74,24 @@ export async function GET() {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const { data, error } = await supabase.rpc("get_academy_dashboard");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    const dashboard = await supabase.rpc("get_academy_dashboard");
+    const legacyMissing = Boolean(dashboard.error && isMissingAcademyRpcError(dashboard.error.message));
+    if (dashboard.error && !legacyMissing) {
+      return NextResponse.json({ error: dashboard.error.message }, { status: 400 });
+    }
 
-    let catalog = sanitizeLearnerDashboard(parseAcademyDashboard(data));
+    let catalog = legacyMissing
+      ? emptyLearnerCatalog()
+      : sanitizeLearnerDashboard(parseAcademyDashboard(dashboard.data));
 
     const studio = await supabase.rpc("list_academy_learner_studio_courses");
+    const studioMissing = Boolean(studio.error && isMissingAcademyRpcError(studio.error.message));
+    if (studio.error && !studioMissing) {
+      return NextResponse.json({ error: studio.error.message }, { status: 400 });
+    }
+    if (legacyMissing && studioMissing) {
+      return NextResponse.json({ error: "Academy catalog unavailable" }, { status: 503 });
+    }
     if (!studio.error && studio.data) {
       catalog = mergeStudioLearnerCourses(catalog, parseStudioLearnerCourses(studio.data));
     }

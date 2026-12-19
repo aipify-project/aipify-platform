@@ -50,6 +50,37 @@ function progressForCourse(
   return progress.find((row) => !row.course_id && row.course_title === course.title);
 }
 
+export function emptyLearnerCatalog(): LearnerCatalog {
+  return sanitizeLearnerDashboard({
+    has_customer: true,
+    human_oversight_required: true,
+    academy_enabled: true,
+    microlearning_enabled: true,
+    role_based_recommendations: true,
+    certification_prep_enabled: true,
+    readiness_score: 0,
+    participation_pct: 0,
+    completion_rate_pct: 0,
+    courses_completed: 0,
+    courses_in_progress: 0,
+    certification_progress_pct: 0,
+    learning_pillars: [],
+    access_levels: [],
+    learning_formats: [],
+    learning_paths: [],
+    courses: [],
+    course_progress: [],
+    digital_badges: [],
+    recommendations: [],
+    organizational_reports: [],
+    academy_events: [],
+    community_resources: [],
+    role_based_learning: [],
+    continuous_learning: [],
+    briefings: [],
+  });
+}
+
 export function sanitizeLearnerDashboard(dashboard: AcademyDashboard): LearnerCatalog {
   const genuinePaths = dashboard.learning_paths.filter((path) => !isAcademySeedPathKey(path.path_key));
   const genuineCourses = dashboard.courses.filter((course) => !isAcademySeedCourseKey(course.course_key));
