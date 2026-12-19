@@ -31,7 +31,7 @@ export async function GET(request: Request) {
       authUserId: user.id,
     });
     if (!listed.partner) {
-      return NextResponse.json({ error: "partner_not_found", certificates: [] }, { status: 403 });
+      return NextResponse.json({ certificates: [] });
     }
 
     const certificates = [];

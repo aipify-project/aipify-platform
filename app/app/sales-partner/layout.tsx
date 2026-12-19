@@ -13,6 +13,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { isSalesPartnerInviteAcceptSurface } from "@/lib/tenant/resolve-app-layout-branch";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
@@ -53,6 +54,24 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
   }
 
   if (access.kind === "unavailable" || access.kind === "denied") {
+    const academyLearnerPath =
+      pathname === "/app/sales-partner/academy" ||
+      pathname.startsWith("/app/sales-partner/academy/");
+    if (academyLearnerPath && access.kind === "denied") {
+      const supabase = await createClient();
+      const user = await getAuthenticatedUserFromSession(supabase);
+      if (user) {
+        const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
+        if (learner.allowed) {
+          return (
+            <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}>
+              {children}
+            </div>
+          );
+        }
+      }
+    }
+
     const locale = await getLocale();
     const labels = await getSalesPartnerCommercialLabels(locale);
 

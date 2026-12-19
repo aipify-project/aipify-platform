@@ -2,7 +2,8 @@
  * Seller Academy API gate.
  * Suspended / rejected / terminated partners must not start exams,
  * submit certification, download certificates, or list seller courses.
- * Authorized merchant-company sellers may train without an Aipify CSP portal row.
+ * Authorized merchant-company sellers and pending applicants may train
+ * without opening sales rights or the seller portal.
  */
 import { NextResponse } from "next/server";
 import {
@@ -10,10 +11,10 @@ import {
   isCspPartnerPortalStatusAllowed,
 } from "@/lib/certified-sales-partner/partner-access";
 import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isCspAcademyBlockedStatus, resolveAcademyLearnerAccess } from "./learner-access";
 
 type AcademyApiAccess = {
   userId: string;
@@ -27,42 +28,36 @@ function forbidden(): { ok: false; response: NextResponse } {
   };
 }
 
-function isCspAcademyBlocked(status: string | null): boolean {
-  return status === "suspended" || status === "rejected" || status === "terminated";
-}
-
 export async function requireCspAcademyApiAccess(): Promise<
   | { ok: true; access: AcademyApiAccess }
   | { ok: false; response: NextResponse }
 > {
   const portal = await requirePartnersPortalApiAccess();
-  if (portal.ok) {
-    const status = await fetchCspPartnerStatusForAuthUser(portal.access.userId);
-    if (!isCspPartnerPortalStatusAllowed(status)) {
-      return forbidden();
-    }
-    return {
-      ok: true,
-      access: { userId: portal.access.userId, supabase: portal.access.supabase },
-    };
-  }
+  if (!portal.ok && portal.response.status === 401) return portal;
 
-  if (portal.response.status === 401) return portal;
-
-  const supabase = await createClient();
-  const user = await getAuthenticatedUserFromSession(supabase);
-  if (!user) {
+  const supabase = portal.ok ? portal.access.supabase : await createClient();
+  const userId = portal.ok
+    ? portal.access.userId
+    : (await getAuthenticatedUserFromSession(supabase))?.id ?? "";
+  if (!userId) {
     return {
       ok: false,
       response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
     };
   }
 
-  const status = await fetchCspPartnerStatusForAuthUser(user.id);
-  if (isCspAcademyBlocked(status)) return forbidden();
+  const status = await fetchCspPartnerStatusForAuthUser(userId);
+  if (isCspAcademyBlockedStatus(status)) return forbidden();
 
-  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
-  if (companies.length === 0) return portal.response.status === 503 ? portal : forbidden();
+  if (portal.ok && isCspPartnerPortalStatusAllowed(status)) {
+    return { ok: true, access: { userId, supabase } };
+  }
 
-  return { ok: true, access: { userId: user.id, supabase } };
+  const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: userId });
+  if (!learner.allowed) {
+    if (!portal.ok && portal.response.status === 503) return portal;
+    return forbidden();
+  }
+
+  return { ok: true, access: { userId, supabase } };
 }
