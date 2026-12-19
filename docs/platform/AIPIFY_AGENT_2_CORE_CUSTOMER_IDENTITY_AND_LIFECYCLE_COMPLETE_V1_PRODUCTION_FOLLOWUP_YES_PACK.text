@@ -17,7 +17,8 @@ https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436
 https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.recovery.sql
 https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
 https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT.text
-Pack commit: pending until this pack revision is pushed.
+Pack commit: dafac18415c469df624ea459b99df5af08df9814
+https://github.com/aipify-project/aipify-platform/blob/dafac18415c469df624ea459b99df5af08df9814/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_FOLLOWUP_YES_PACK.text
 
 Apply order:
 1. Recategorize remaining internal website verification customer from staging to internal, disabling the immutable trigger only for that write
