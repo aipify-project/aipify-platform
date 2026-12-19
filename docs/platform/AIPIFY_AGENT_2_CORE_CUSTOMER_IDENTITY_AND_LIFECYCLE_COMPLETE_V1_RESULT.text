@@ -54,7 +54,10 @@ Section 9 status
 
 Verification so far
 - Layout branch, classification, lifecycle parser, customer lifecycle scope, free-account registration, company guidance, and signup-preflight tests are the continuation checks.
+- Typecheck passed. APP i18n release gate passed against origin/main ce2c3a4ac with 0 new missing keys.
+- Strict global APP i18n remains FAIL on existing es/pl/uk debt.
 - Lifecycle writer remains absent on both Cores. No protected SQL applied.
+- Continuation ordinary code is not LIVE yet. Authenticated LIVE journeys are not verified.
 
 OPEN
 1. Merge continuation ordinary code, wait for required CI, and confirm both Vercel Production projects Ready
