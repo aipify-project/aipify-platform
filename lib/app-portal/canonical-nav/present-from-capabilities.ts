@@ -16,6 +16,10 @@ import {
   GROWTH_PARTNERS_SELLER_NAV,
   GROWTH_PARTNERS_SELLER_NAV_IDS,
 } from "@/lib/app-portal/growth-partners-seller-nav";
+import {
+  MERCHANT_SELLER_NAV,
+  MERCHANT_SELLER_NAV_IDS,
+} from "@/lib/app-portal/merchant-seller-nav";
 import type { AppProductContextId } from "@/lib/app-portal/product-context/constants";
 import { resolveAppRouteHref } from "@/lib/app-production-experience/route-readiness";
 import type { Translator } from "@/lib/i18n/translate";
@@ -61,6 +65,7 @@ export type PresentAppNavOptions = {
   salesPartnerAuthorized?: boolean;
   growthPartnersAuthorized?: boolean;
   salesPartnerCommercialAuthorized?: boolean;
+  merchantSellerAuthorized?: boolean;
   /**
    * `unified` (default) — shared + Mine Produkter modules + administration.
    * `flat_product` — Job 60 single-product flat list (tests / deep product tools).
@@ -155,9 +160,13 @@ export function presentAppNavFromCapabilities(
   const partnerForce = commercialAuthorized
     ? new Set(SALES_PARTNER_MODULE_NAV.map((i) => i.id))
     : undefined;
+  const merchantSellerAuthorized =
+    options.merchantSellerAuthorized === true || bundle.merchantSellerAuthorized === true;
   const growthForce = growthAuthorized
     ? new Set<string>(GROWTH_PARTNERS_SELLER_NAV_IDS)
-    : undefined;
+    : merchantSellerAuthorized && !commercialAuthorized
+      ? new Set<string>(MERCHANT_SELLER_NAV_IDS)
+      : undefined;
 
   const productNav: Record<AppProductContextId, AppNavLink[]> = {
     kompisWeb: linksForItems(KOMPIS_WEB_MODULE_NAV, allowed, t),
@@ -177,7 +186,11 @@ export function presentAppNavFromCapabilities(
   const salesPartner = linksForItems(SALES_PARTNER_MODULE_NAV, allowed, t, {
     forceAllowIds: partnerForce,
   });
-  const growthSellerItems: AppPortalNavItem[] = GROWTH_PARTNERS_SELLER_NAV.map((item) => ({
+  const sellerNavSource =
+    !growthAuthorized && merchantSellerAuthorized && !commercialAuthorized
+      ? MERCHANT_SELLER_NAV
+      : GROWTH_PARTNERS_SELLER_NAV;
+  const growthSellerItems: AppPortalNavItem[] = sellerNavSource.map((item) => ({
     id: item.id as AppPortalNavId,
     href: item.href,
     labelKey: item.labelKey,

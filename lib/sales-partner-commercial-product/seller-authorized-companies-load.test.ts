@@ -17,6 +17,8 @@ const mapped = mapSellerAuthorizedCompaniesPayload({
       logo_url: " https://cdn.example/logo.png ",
       referral_token: " tok_abc ",
       referral_channel: "merchant_referral",
+      program_id: " prog-1 ",
+      membership_id: " mem-1 ",
     },
     { company_id: "", display_name: "skip" },
     { company_id: "org-2" },
@@ -30,6 +32,8 @@ assert.deepEqual(mapped[0], {
   logoUrl: "https://cdn.example/logo.png",
   referralToken: "tok_abc",
   referralChannel: "merchant_referral",
+  programId: "prog-1",
+  membershipId: "mem-1",
 });
 assert.deepEqual(mapped[1], {
   companyId: "org-2",
@@ -37,6 +41,8 @@ assert.deepEqual(mapped[1], {
   logoUrl: null,
   referralToken: null,
   referralChannel: null,
+  programId: null,
+  membershipId: null,
 });
 
 console.log("seller-authorized-companies-load.test.ts: ok");

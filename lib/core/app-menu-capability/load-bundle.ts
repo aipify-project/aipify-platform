@@ -122,6 +122,7 @@ export async function loadAppMenuCapabilityBundle(
     let salesPartnerAuthorized = false;
     let growthPartnersAuthorized = false;
     let salesPartnerCommercialAuthorized = false;
+    let merchantSellerAuthorized = false;
     try {
       const moduleLookups = tenantId
         ? Promise.all([
@@ -140,6 +141,7 @@ export async function loadAppMenuCapabilityBundle(
       salesPartnerAuthorized = partnerNav.authorized === true;
       growthPartnersAuthorized = partnerNav.growthAuthorized === true;
       salesPartnerCommercialAuthorized = partnerNav.commercialAuthorized === true;
+      merchantSellerAuthorized = partnerNav.merchantSellerAuthorized === true;
     } catch {
       // Fail closed: leave empty so Web and Bedrift stay hidden; partner stays false.
     }
@@ -157,6 +159,7 @@ export async function loadAppMenuCapabilityBundle(
       salesPartnerAuthorized,
       growthPartnersAuthorized,
       salesPartnerCommercialAuthorized,
+      merchantSellerAuthorized,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 160) : "capability_load_failed";

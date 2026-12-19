@@ -9,13 +9,19 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-access";
 import { readTenantCommercialLicenseForOwner } from "./commercial-license-read";
 
-export type SalesPartnerNavAccessSource = "csp" | "tenant_commercial" | "both" | "none";
+export type SalesPartnerNavAccessSource =
+  | "csp"
+  | "tenant_commercial"
+  | "tenant_seller"
+  | "both"
+  | "none";
 
 export type SalesPartnerNavAccess = {
   /** True when either Growth Partners or commercial Sales Partner is authorized. */
   authorized: boolean;
   growthAuthorized: boolean;
   commercialAuthorized: boolean;
+  merchantSellerAuthorized: boolean;
   source: SalesPartnerNavAccessSource;
 };
 
@@ -41,11 +47,27 @@ export async function resolveSalesPartnerNavAccess(
     }
   }
 
+  let merchantSellerAuthorized = false;
+  try {
+    const { data, error } = await supabase.rpc("list_seller_authorized_companies");
+    merchantSellerAuthorized =
+      !error &&
+      Boolean(
+        data &&
+          typeof data === "object" &&
+          Array.isArray((data as { companies?: unknown }).companies) &&
+          ((data as { companies: unknown[] }).companies.length > 0),
+      );
+  } catch {
+    merchantSellerAuthorized = false;
+  }
+
   if (growthAuthorized && commercialAuthorized) {
     return {
       authorized: true,
       growthAuthorized: true,
       commercialAuthorized: true,
+      merchantSellerAuthorized,
       source: "both",
     };
   }
@@ -54,6 +76,7 @@ export async function resolveSalesPartnerNavAccess(
       authorized: true,
       growthAuthorized: false,
       commercialAuthorized: true,
+      merchantSellerAuthorized,
       source: "tenant_commercial",
     };
   }
@@ -62,13 +85,24 @@ export async function resolveSalesPartnerNavAccess(
       authorized: true,
       growthAuthorized: true,
       commercialAuthorized: false,
+      merchantSellerAuthorized,
       source: "csp",
+    };
+  }
+  if (merchantSellerAuthorized) {
+    return {
+      authorized: true,
+      growthAuthorized: false,
+      commercialAuthorized: false,
+      merchantSellerAuthorized: true,
+      source: "tenant_seller",
     };
   }
   return {
     authorized: false,
     growthAuthorized: false,
     commercialAuthorized: false,
+    merchantSellerAuthorized: false,
     source: "none",
   };
 }

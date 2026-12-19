@@ -1,0 +1,181 @@
+AIPIFY_AGENT_1_SALES_PARTNER_PRODUCTION_FUNCTIONAL_CLOSURE_V3_RESULT
+Owner: Agent 1 | 2026-12-19
+Repository: aipify-project/aipify-platform
+Sole RESULT for V3. OVERALL_COMPLETE=false until the owner-integrated
+Production commercial chain is verified.
+
+======================================================================
+WHAT IS LIVE NOW
+======================================================================
+Permanent LIVE rule is in AGENTS.md and existing always-applied rules.
+No new competing Agent 1 rule file was created. Agent 3 later added
+.cursor/rules/aipify-connected-functional-production-live.mdc; that file
+was left in place.
+
+Newest verified main including Sales Partner ordinary closures:
+  PR #1186 merge adc44da2a — terms GET reads Core even when writes are
+    closed; commission-rule GET fail-closes if the reader RPC is absent;
+    product pause/unpublish UI is LIVE and fail-closes until the unpublish
+    RPC exists.
+  PR #1190 merge db72078ac — company sellers without an Aipify seller
+    identity stay off Aipify settlement, help, and related hosts.
+  PR #1191 merge a238fc5fd — company sellers can open published merchant
+    materials, learner Academy, and their own merchant commission rows
+    without an APP organization. Residual CSP suspension no longer hides
+    authorized merchant products. Live invite/terms/settings copy no
+    longer tells the customer a function is not activated.
+
+origin/main at alias verification:
+  ce2c3a4ac Merge pull request #1192 from aipify-project/agent3/registration-growth-and-result-v1
+  #1191 remains contained in that main SHA.
+  Agent 3 #1184/#1189/#1192 and Agent 7 #1188/#1193 remain on main.
+  Agent 1 did not take Agent 2 lifecycle, Agent 3 registration SQL, or
+  Agent 7 Academy V2 SQL.
+
+Production aliases verified for ce2c3a4ac:
+  app.aipify.ai -> dpl_H85s1MnHNirCtKwEXNQy5CntTJk3
+  aipify.ai     -> dpl_9rZbDkeDY8VnbHmiJYJ1uSdrVExw
+GitHub Production deployments success on both Vercel projects.
+
+Unauthenticated Production probes after that deploy:
+  /app/sales-partner/products|commissions|academy|materials|invite/accept
+    307 login with next preserved
+  /app/academy 307 login with next preserved
+  ledger / materials APIs 401 JSON
+  reaccept POST 401 {"error":"Unauthorized"}
+  production-transport-once 403 transport_not_armed
+These are negative controls, not a completed seller journey.
+Source on main includes the #1191 seller materials, Academy, and ledger
+consumers. Authenticated seller UI was not walked.
+
+Earlier ordinary merchant-seller admission remains LIVE from #1181/#1182.
+Invite accept continue goes to /app/sales-partner/products.
+
+======================================================================
+CORE PREFLIGHT 19.12.2026
+======================================================================
+Production qbcqoixhrvhnuwphefvw and Staging auedugihkduoaikfusqe:
+  variants JSON column/RPC LIVE
+  invite create RPC LIVE
+  commission-rule upsert LIVE
+  materials list / seller companies / seller overview RPCs LIVE
+  persist RPC ABSENT
+  commission-rule reader RPC ABSENT
+  unpublish RPC ABSENT
+
+Production commercial snapshot:
+  tenant_commercial programs 1
+  products 0 · published products 0
+  published terms 0 · published landings 0
+  seller memberships 0 · pending invites 0 · commission rules 0
+No Production products, terms, landings, org numbers, or memberships were
+seeded. Owner organization-id membership was not rewritten.
+
+Staging still has isolated merchant products, terms, landing, sellers, and
+one commission rule. Previous Staging invite/application identity, waitlist,
+variants, and inbox proofs were reused where the boundary did not change.
+
+Production writer flags listed on both Vercel Production projects:
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true
+  MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+  RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+  MERCHANT_MATERIALS_WRITES_ACTIVATED=true
+MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED is ABSENT on both projects.
+SELLER_COMMISSION_TERMS_WRITES_ACTIVATED and PUBLIC_RECRUITMENT_APPLY_ACTIVATED
+exist encrypted. Their runtime values were not inspected as secrets.
+Authenticated GET is required to prove the terms writer is actually on.
+SALES_PARTNER_EMAIL_PRODUCTION_SEND_ACTIVATED and
+SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION were not present as
+plaintext Production send flags. Production invite send remains closed.
+
+======================================================================
+WHAT THE CUSTOMER STILL CANNOT COMPLETE
+======================================================================
+Owner cannot finish the Production merchant journey because:
+1. Variants persist stays fail-closed until the Production writer flag YES.
+2. Commission-rule reload fail-closes until the reader RPC YES.
+3. Product unpublish fail-closes until the unpublish RPC YES. Archive works.
+4. Invite delivery_status cannot persist sent until the persist RPC YES.
+5. Production invitation email remains closed until persist LIVE and the
+   later transport YES. Current one-shot route is transport_not_armed.
+6. Production has no owner-published products, terms, landing, or seller
+   membership. Those are normal customer actions, not SQL.
+7. Authenticated APP/owner browser journey is blocked. Browser automation
+   was unavailable this run, and no owner session was provided.
+   VISUAL_QA_BLOCKED.
+8. Agent 7 was not notified. No legitimate authorized Production seller
+   membership exists.
+9. Seller sales-link and owner ledger APIs still require an APP
+   organization. Company sellers can copy merchant product links from the
+   products panel when Core issued a referral token. Authenticated referral
+   and ledger proof is still missing.
+
+Do not declare functional completion from CI, unauthenticated 401, or an
+empty Production program snapshot.
+
+======================================================================
+OWNER / PROTECTED NEXT STEPS
+======================================================================
+Protected pack:
+docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_PRODUCTION_FUNCTIONAL_CLOSURE_V3_REMAINING_YES_PACK.text
+
+After those YES items are applied and verified, the licensed merchant owner
+signs in normally at:
+  https://app.aipify.ai/login?next=%2Fapp%2Fsales-partner%2Fsales%3Ftab%3Dproducts
+Then:
+  add and publish a real product with price, currency, commission, variants
+  https://app.aipify.ai/app/sales-partner/sales?tab=products
+  save and reload commission settings
+  https://app.aipify.ai/app/sales-partner/settings?tab=commission
+  publish own seller terms, then recruitment landing
+  https://app.aipify.ai/app/sales-partner/settings?tab=recruitment
+  invite a real authorized recipient
+  https://app.aipify.ai/app/sales-partner/sellers?tab=invitations
+Company seller after accept:
+  https://app.aipify.ai/app/sales-partner/products
+  https://app.aipify.ai/app/sales-partner/materials
+  https://app.aipify.ai/app/sales-partner/commissions
+  https://app.aipify.ai/app/academy
+  https://app.aipify.ai/app/sales-partner/commission-terms
+
+Ask for one normal interactive owner login only after the remaining
+protected gates that block save/reload/send are applied. Do not send
+passwords, OTP, or tokens in chat.
+
+Agent 2 document publish/read remains coordinated, not taken over.
+Agent 3 public registration OWNER_E2E remains FAIL/PENDING in Agent 3 RESULT.
+Agent 7 merchant company Academy journey remains incomplete until a real
+Production seller membership and company profile facts exist.
+Agent 7 V2 RESULT still records OVERALL_COMPLETE=false.
+
+======================================================================
+FLAGS
+======================================================================
+PRODUCTION_ALIAS_VERIFIED=true
+MERCHANT_VARIANTS_PERSIST_FUNCTIONAL=false
+MERCHANT_COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+RECRUITMENT_PUBLICATION_FUNCTIONAL=false
+INVITE_DELIVERY_PERSIST_FUNCTIONAL=false
+PRODUCTION_INVITE_TRANSPORT_ACTIVE_AUTHORIZED=false
+INVITE_ACCEPT_APPLICATION_APPROVAL_FUNCTIONAL=false
+CANONICAL_SELLER_MEMBERSHIP_VERIFIED=false
+SELLER_PANEL_AUTHENTICATED_PRODUCTION_VERIFIED=false
+CAPACITY_WAITLIST_FUNCTIONAL=true
+COMMERCIAL_PRODUCT_REFERRAL_AND_LEDGER_VERIFIED=false
+PRODUCTION_DEPLOYED=true
+OWNER_E2E=false
+OVERALL_COMPLETE=false
+
+CAPACITY_WAITLIST_FUNCTIONAL=true reuses the earlier Staging functional
+PASS plus Production object verification of waitlist V2. Production owner
+UI of capacity was not retested in an authenticated session.
+
+CODE_LIVE=true for the ordinary closures above.
+STAGING_RUNTIME=true for previously passed isolated journeys.
+PRODUCTION_ACTIVATION=false for remaining writer/SQL/email gates.
+AUTHENTICATED_UI_E2E=false
+OWNER_UI_E2E=false
+
+STOP new product development after this delivery. Await owner freeze
+decision. This RESULT is not a new job for Agents 2, 3, or 7.

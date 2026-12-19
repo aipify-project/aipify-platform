@@ -29,6 +29,7 @@ export async function loadWorkspaceDashboardBundle(input: {
     authorized: false as const,
     growthAuthorized: false as const,
     commercialAuthorized: false as const,
+    merchantSellerAuthorized: false as const,
     source: "none" as const,
   }));
   const partnerAuthorized = navAccess.authorized === true;

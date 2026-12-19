@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { AcademyDashboardPanel } from "@/components/app/academy";
+import { MerchantSellerWorkspaceNavLoader } from "@/components/app/sales-partner-commercial/MerchantSellerWorkspaceNavLoader";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
@@ -33,6 +34,9 @@ export default async function AcademyPage() {
 
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
+      {access.kind === "allowed" && access.source === "tenant_seller" ? (
+        <MerchantSellerWorkspaceNavLoader />
+      ) : null}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t(`${p}.title`)}</h1>

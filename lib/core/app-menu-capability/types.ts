@@ -28,6 +28,7 @@ export type AppMenuCapabilityBundle = {
   version: string;
   capabilities: AppMenuCapability[];
   generatedAt: string;
+  merchantSellerAuthorized?: boolean;
 };
 
 export type AppMenuCapabilityLoadContext = {
@@ -46,4 +47,6 @@ export type AppMenuCapabilityLoadContext = {
   growthPartnersAuthorized?: boolean;
   /** Paid tenant commercial Sales Partner program — independent of CSP identity. */
   salesPartnerCommercialAuthorized?: boolean;
+  /** Active merchant seller membership — independent of CSP identity and paid owner license. */
+  merchantSellerAuthorized?: boolean;
 };

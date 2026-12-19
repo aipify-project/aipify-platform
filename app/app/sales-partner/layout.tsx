@@ -7,6 +7,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { SalesPartnerCommercialShell } from "@/components/app/sales-partner-commercial/SalesPartnerCommercialShell";
 import { CspSalesPartnerAppShell } from "@/lib/sales-partner-app-migration/csp-app-shell";
+import { MerchantSellerWorkspaceNavLoader } from "@/components/app/sales-partner-commercial/MerchantSellerWorkspaceNavLoader";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { isSalesPartnerInviteAcceptSurface } from "@/lib/tenant/resolve-app-layout-branch";
@@ -114,7 +115,10 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
 
   if (access.source === "tenant_seller") {
     return (
-      <CspSalesPartnerAppShell source="csp">{children}</CspSalesPartnerAppShell>
+      <CspSalesPartnerAppShell source="csp">
+        <MerchantSellerWorkspaceNavLoader />
+        {children}
+      </CspSalesPartnerAppShell>
     );
   }
 

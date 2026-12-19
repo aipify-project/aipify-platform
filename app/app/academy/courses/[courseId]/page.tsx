@@ -1,4 +1,5 @@
 import { AcademyCoursePlayerPanel } from "@/components/app/academy/AcademyCoursePlayerPanel";
+import { MerchantSellerWorkspaceNavLoader } from "@/components/app/sales-partner-commercial/MerchantSellerWorkspaceNavLoader";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -17,6 +18,7 @@ export default async function AcademyCoursePage({ params }: PageProps) {
 
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
+      <MerchantSellerWorkspaceNavLoader />
       <AcademyCoursePlayerPanel
         courseId={courseId}
         labels={{

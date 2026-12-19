@@ -78,7 +78,10 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     });
     sellerPayoutAvailable =
       access.kind === "allowed" &&
-      (access.source === "csp" || access.source === "growth" || access.source === "tenant_commercial");
+      (access.source === "csp" ||
+        access.source === "growth" ||
+        access.source === "tenant_commercial" ||
+        access.source === "tenant_seller");
   } catch {
     sellerPayoutAvailable = false;
   }
