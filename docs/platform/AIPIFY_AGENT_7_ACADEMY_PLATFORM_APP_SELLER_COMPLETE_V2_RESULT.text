@@ -1,0 +1,262 @@
+AIPIFY — AGENT 7 — ACADEMY PLATFORM / APP / SELLER COMPLETE V2 RESULT
+19 December 2026 | AIPIFY_AGENT_7_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+
+PLATFORM_ACADEMY_STUDIO_CONNECTED=false
+PLATFORM_APP_LEARNING_PUBLICATION_VERIFIED=false
+COMPANY_CATEGORY_STUDIO_FUNCTIONAL=false
+COMPANY_EMPLOYEE_SELLER_DISTRIBUTION_VERIFIED=false
+COURSE_ENROLL_PROGRESS_FUNCTIONAL_VERIFIED=false
+INTERNAL_LEARNING_NOTIFICATION_FUNCTIONAL_VERIFIED=false
+COMPANY_A4_CERTIFICATE_COMPLETE=false
+COMPANY_QR_SIGNATURE_COMPLETE=false
+AIPIFY_EXISTING_CERTIFICATIONS_PRESERVED=true
+PRODUCTION_DEPLOYED=true
+AUTHENTICATED_PRODUCTION_E2E=false
+OWNER_E2E=false
+OVERALL_COMPLETE=false
+AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+
+Ordinary Academy UI, catalog, Studio, enroll/player, marketing shortcut,
+Kompis page context and notification fallback code is LIVE on both
+Production Vercel projects. Protected V2 SQL was not applied. No merchant
+identity, organization number, product, terms, landing, membership, course
+publication, certificate, or notification was invented. Suspended partners
+were not reactivated. The already applied company issuer/questions SQL was
+not reapplied.
+
+================================================================================
+1. RELEASE
+================================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/1188
+Feature SHA: 85762214b91e7fe12ef4644d2f883d8d5fe6c49c
+Merge SHA: f9b1288b6fc5796c82b5c44a0cc034b90ff8bc8e
+origin/main: f9b1288b6 Merge pull request #1188
+
+Production – aipify-platform: success
+  deployment 8685968307
+  dpl_2KpxRKpXe7ZX4rcLdWaRXmNAmd9q
+Production – aipify-platform-iz5z: success
+  deployment 8685974323
+  dpl_AeA8zVjdyd71diraPSd5FJZBpe9o
+
+Live app.aipify.ai HTML after deploy references dpl_2KpxRKpXe7ZX4rcLdWaRXmNAmd9q.
+Live aipify.ai HTML after deploy references dpl_AeA8zVjdyd71diraPSd5FJZBpe9o.
+Required preview checks on PR #1188 passed for both Vercel projects before merge.
+
+APP i18n release vs db72078ac563452a955024d1461a43bf6709b3d6:
+  PASS · 83954 known missing keys · 0 new · 0 resolved
+Strict global APP i18n: FAIL (existing es/pl/uk debt) · exit 1
+
+Targeted Academy tests: 6/6 PASS
+  learner enroll HTTP outcome and open course
+  general learning publish skips product bind unless seller audience
+  enroll/complete try Studio RPCs first
+  confirmed seed courses hidden from learner catalog
+  progress prefers course_id; catalog filter applies to every course
+  publish notification reuses presence notifications
+
+================================================================================
+2. SOURCE OF TRUTH AND WHAT WAS HIDDEN
+================================================================================
+APP learner catalog previously read get_academy_dashboard through the
+canonical catch-all /api/aipify/[...enginePath] handler. That RPC still
+seeds Phase 94 starter paths/courses/progress/recommendations/badges/events
+on read until the V2 SQL pack is applied. Ordinary UI now hides confirmed
+Phase 94 seed keys/titles and Studio seed titles. History was not deleted.
+
+Confirmed legacy/demo still present in Production Core, hidden from
+customer surfaces by ordinary UI:
+  Phase 94 seed courses matching welcome / core_concepts / hands_on: 3
+  Studio seed courses: 2
+  Published Studio courses that are not seed titles: 0
+  Unpublished Studio courses: 1
+
+Studio remains the shared publisher for Plattform and APP:
+  /platform/academy  surface=platform
+  /app/academy/studio surface=app
+Platform Academy navigation now resolves to Academy Studio, not Customer
+Zero Center and not Operations overview.
+
+Progress now prefers course_id. Title join is used only when a progress
+row has no course_id and exactly one catalog course has that title.
+
+Sales Partner marketing Learning tab is now an Academy shortcut to
+/app/academy/studio and /app/academy. Materials remain on the materials tab.
+
+Kompis page context:
+  /app/academy            Aipify Academy
+  /app/academy/studio     Academy Studio
+  /app/academy/courses/*  Aipify Academy
+  /platform/academy       Academy Studio
+
+================================================================================
+3. ORDINARY CODE RELEASED
+================================================================================
+Reused, not rebuilt:
+  existing Academy Studio panel and get_academy_studio_center
+  existing Phase 94 enroll/complete RPCs
+  existing presence_notifications / record_presence_notification
+  existing seller catalog sync contract
+  existing A4 / QR / Certified Seller Signature implementation
+  existing three Aipify certification tracks
+
+Ordinary corrections released:
+  APP Academy tabs: Oversikt | Kurskatalog | Mine kurs | Mine sertifikater |
+    Arrangementer
+  catalog search and category filter apply to the whole catalog
+  Start/Meld på checks HTTP status and parsed outcome, then opens
+    /app/academy/courses/{id}
+  honest load/error/retry; seed readiness widget removed from learner page
+  Studio tabs: Oversikt | Kategorier | Kurs | Deltakere | Sertifikater |
+    Materiell | Innstillinger
+  general learning can be created without a product family
+  certification publish still requires product bind
+  seller audience still syncs to the seller catalog
+  enroll/complete try Studio RPCs first, then Phase 94
+  company publish writes one tenant presence notification when the fanout
+    RPC is absent; Platform fanout stays pending until SQL
+  localized academy split for en/no/sv/da/pl/uk/es
+
+================================================================================
+4. PRODUCTION FUNCTIONAL EVIDENCE
+================================================================================
+Unauthenticated:
+  /app/academy                         307 login
+  /app/academy/studio                  307 login
+  /platform/academy                    307 login
+  /app/sales-partner/academy           307 login
+  /app/sales-partner/marketing?tab=learning  307 login
+  learner-catalog / dashboard / studio overview / categories  401
+  certificate download / list          401
+
+Public unknown certificate, desktop and 375px mobile:
+  page 200 · status not found · identity fields hidden
+  API 404 · Cache-Control no-store · issuerKind null · empty issuer fields
+
+Authenticated Academy, Studio, enroll, notification bell, company A4,
+QR scan of a company certificate, and seller signature were not available.
+The Production browser session was the public login chooser. No password,
+OTP, cookie, or token was requested or used.
+
+================================================================================
+5. LIVE PREREQUISITES AFTER DEPLOY
+================================================================================
+Read-only Production Core, names omitted:
+  merchant products published: 0
+  commission terms published: 0
+  recruitment landings published: 0
+  active tenant_commercial seller memberships: 0
+  published company courses: 0
+  passed company certifications: 0
+  TENANT organization number present: false
+  TENANT country present: true
+  CSP partner profiles: 3
+  Academy-eligible CSP partners: 0
+  suspended partners: 3
+  platform published Aipify courses: 3
+  canonical Academy questions: 65
+  V2 learner Studio RPC present: false
+  V2 categories RPC present: false
+  V2 Studio enroll RPC present: false
+  V2 notify fanout RPC present: false
+
+Core catalog and exam persist still return partner_not_found when the
+authenticated user has no csp_partner_profiles row.
+Membership invite accept does not create that row.
+
+Company PDF and public verification remain fail-closed until the issuing
+TENANT has a real organization number and country.
+
+Prior company certificate/QR/signature evidence remains:
+  docs/platform/AIPIFY_AGENT_7_COMPANY_ACADEMY_CERTIFICATE_QR_SIGNATURE_FINAL_V1_RESULT.text
+Prior Aipify three-track Production journey remains:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+
+================================================================================
+6. OWNER TEST ENTRY POINTS
+================================================================================
+Platform Academy Studio:
+  https://app.aipify.ai/platform/academy
+APP Academy:
+  https://app.aipify.ai/app/academy
+APP company Studio:
+  https://app.aipify.ai/app/academy/studio
+APP course player:
+  https://app.aipify.ai/app/academy/courses/{courseId}
+Sales Partner marketing Academy shortcut:
+  https://app.aipify.ai/app/sales-partner/marketing?tab=learning
+Seller Academy:
+  https://app.aipify.ai/app/sales-partner/academy
+Public certificate verification:
+  https://app.aipify.ai/partners/academy/verify/{certificateId}
+
+After the protected SQL pack is applied, an authorized Platform publisher
+can create a general Aipify course and an authorized APP company publisher
+can create a tenant category and general course. Do not invent Production
+courses solely to satisfy this RESULT.
+
+================================================================================
+7. PROTECTED SQL — NOT APPLIED
+================================================================================
+This RESULT is not a SQL YES.
+
+YES pack:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2_YES_PACK.text
+
+FORWARD
+  supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2.sql
+  SHA256: ce0ef18f7be5276f0cac21c39d0167262bea0e7b03cc92e0cac8650680272c42
+ROLLBACK
+  supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2_rollback.sql
+  SHA256: a223b6daaca585e7eb400cfa08b86e713af91ffabbc00cfaa50ba864e271a6d1
+
+Feature commit SHA: 85762214b91e7fe12ef4644d2f883d8d5fe6c49c
+YES pack commit SHA: 837ad0a07475602fe3da74b2abf9d29379a3162e
+
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/85762214b91e7fe12ef4644d2f883d8d5fe6c49c/supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/85762214b91e7fe12ef4644d2f883d8d5fe6c49c/supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/837ad0a07475602fe3da74b2abf9d29379a3162e/docs/platform/AIPIFY_AGENT_7_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2_YES_PACK.text
+
+Staging token, apply first:
+  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+Production token, only after Staging gates:
+  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+
+Do not reapply YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+(SHA256 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5).
+
+Until that pack is applied:
+  Phase 94 dashboard reads can still write seed rows in Core
+  Studio categories, learner Studio distribution, Studio enroll/complete,
+    and notification fanout remain unavailable
+  ordinary UI fails soft and stays honest
+
+================================================================================
+8. REMAINING HANDOFF
+================================================================================
+Agent 2:
+  the Production merchant TENANT still needs its real registered organization
+  number on the existing Core company profile. Do not copy Aipify Group AS
+  identity. Do not invent the number.
+
+Agent 1:
+  publish real merchant products, commission terms, and recruitment landing;
+  complete an ordinary invite-accept or application-approve so an authorized
+  seller membership exists. Do not invent products, publish terms on the
+  merchant's behalf, or rewrite the program_owner membership.
+
+Agent 7 protected SQL:
+  membership-only sellers still cannot list, sit, or persist company Academy
+  certification without a CSP partner row. A later exact owner YES is required
+  before any Core change that lets an authorized membership seller earn a
+  company certificate without becoming an Aipify CSP partner. Suspended
+  partners must stay ineligible. This RESULT is not that YES.
+
+Owner:
+  sign in through the ordinary Platform and APP entries and complete a real
+  general-learning publication after the SQL pack is applied. Then complete
+  Learning → Exam → company A4 → QR → signature when merchant prerequisites
+  exist. Authenticated visual QA remains blocked until that session exists.
+
+No protected SQL was applied in this pass.
