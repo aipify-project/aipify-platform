@@ -107,6 +107,23 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
       syncFailed: t(`${namespace}.sellerCatalog.syncFailed`),
       courseKey: t(`${namespace}.sellerCatalog.courseKey`),
     },
+    issuerReadiness: namespace.startsWith("customerApp.")
+      ? {
+          title: t("customerApp.academyIssuerReadiness.title"),
+          body: t("customerApp.academyIssuerReadiness.body"),
+          missingLegalName: t("customerApp.academyIssuerReadiness.missingLegalName"),
+          missingOrganizationNumber: t("customerApp.academyIssuerReadiness.missingOrganizationNumber"),
+          missingCountry: t("customerApp.academyIssuerReadiness.missingCountry"),
+          missingLogo: t("customerApp.academyIssuerReadiness.missingLogo"),
+          missingCurrency: t("customerApp.academyIssuerReadiness.missingCurrency"),
+          openCompanyProfile: t("customerApp.academyIssuerReadiness.openCompanyProfile"),
+          openRecruitment: t("customerApp.academyIssuerReadiness.openRecruitment"),
+          openProducts: t("customerApp.academyIssuerReadiness.openProducts"),
+          requestChange: t("customerApp.academyIssuerReadiness.requestChange"),
+          askKompis: t("customerApp.academyIssuerReadiness.askKompis"),
+          kompisPrompt: t("customerApp.academyIssuerReadiness.kompisPrompt"),
+        }
+      : undefined,
     youDecide: t(`${namespace}.youDecide`),
   };
 }

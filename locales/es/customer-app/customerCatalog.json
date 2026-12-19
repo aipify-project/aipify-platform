@@ -183,5 +183,20 @@
     "stateExpired": "Licencia caducada",
     "backToSellerProducts": "Volver a productos que puedes vender",
     "sellerPricingNote": "Los precios se muestran para la venta. La compra del cliente no está disponible en la vista de vendedor."
+  },
+  "academyIssuerReadiness": {
+    "title": "Faltan datos de la empresa antes de poder emitir certificados",
+    "body": "La Academia usa el perfil existente de la empresa, la identidad de Sales Partner y los productos del comercio. Complete los datos que faltan a continuación. Buddy puede ayudarle a encontrar la página correcta.",
+    "missingLegalName": "Falta el nombre legal de la empresa en el perfil.",
+    "missingOrganizationNumber": "Falta el número de organización en el perfil de la empresa.",
+    "missingCountry": "Falta el país de la empresa en el perfil.",
+    "missingLogo": "Falta el logotipo de la empresa en la identidad de reclutamiento de Sales Partner.",
+    "missingCurrency": "Falta la moneda. Añada la moneda de un producto del comercio o la moneda financiera predeterminada de la empresa.",
+    "openCompanyProfile": "Abrir perfil de la empresa",
+    "openRecruitment": "Abrir identidad de reclutamiento",
+    "openProducts": "Abrir productos del comercio",
+    "requestChange": "Solicitar un cambio del perfil de la empresa",
+    "askKompis": "Pedir ayuda a Buddy",
+    "kompisPrompt": "Ayúdame a completar el nombre de la empresa, el número de organización, el país, el logotipo y la moneda que faltan para emitir los certificados de Academia de la empresa."
   }
 }

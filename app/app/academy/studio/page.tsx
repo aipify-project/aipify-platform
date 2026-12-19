@@ -7,7 +7,9 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function AppAcademyStudioPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "academyStudio");
+  const dict = await getCustomerAppDictionaryForModule(locale, "academyStudio", [
+    "customerCatalog",
+  ]);
   const t = createTranslator(dict);
 
   return (
