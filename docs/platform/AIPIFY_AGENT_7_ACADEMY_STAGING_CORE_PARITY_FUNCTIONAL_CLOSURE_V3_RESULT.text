@@ -246,7 +246,7 @@ VERIFY
 ROLLBACK
   https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_rollback.sql
 YES PACK
-  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/583f455cd406ea4294ce0f36a7cfb7c9b125994b/docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
 
 Readonly receipts 19.12.2026, no PII:
   Staging auedugihkduoaikfusqe: seed-stop true, readiness null,
