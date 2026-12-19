@@ -92,10 +92,22 @@ export function assertPublicFormHumanChecks(
   return { ok: true };
 }
 
+export type PublicFormGuardOptions = {
+  /** Check the duplicate window without recording it until Core persist succeeds. */
+  deferDuplicate?: boolean;
+};
+
+export function recordPublicFormDuplicate(formKey: string, email: string) {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized) return;
+  duplicateMap.set(duplicateKey(formKey, normalized), Date.now());
+}
+
 export function assertPublicFormSubmission(
   request: Request,
   body: PublicFormBody,
   formKey: string,
+  options?: PublicFormGuardOptions,
 ): PublicFormGuardResult {
   const ip = clientIp(request);
   const human = assertPublicFormHumanChecks(body);
@@ -117,7 +129,9 @@ export function assertPublicFormSubmission(
     if (last && now - last < DUPLICATE_WINDOW_MS) {
       return { ok: false, error: "A recent submission was already received.", status: 429, log: "duplicate", code: "duplicate_recent" };
     }
-    duplicateMap.set(key, now);
+    if (!options?.deferDuplicate) {
+      duplicateMap.set(key, now);
+    }
   }
 
   return { ok: true };

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { PasswordMatchHint } from "@/components/auth/PasswordMatchHint";
 import { AipifyHumanVerification, PublicFormHoneypot } from "@/components/ui/aipify-human-verification";
 import {
@@ -19,8 +19,20 @@ import { getPasswordStrength } from "@/lib/auth/registration/validation";
 import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/marketing/analytics";
 import { usePublicFormGuard } from "@/lib/public-forms/use-public-form-guard";
+import {
+  formatOnboardingThanks,
+  GP_FORM_STARTED_AT_KEY,
+  GP_SELLER_AUTH_STEP_TIMEOUT_MS,
+  GP_SELLER_ONBOARDING_MIN_MS,
+  GP_SELLER_SIGNUP_FETCH_TIMEOUT_MS,
+  isSellerSignupAuthError,
+  resolveSellerOnboardingContinueHref,
+  sellerApplicantFirstName,
+  withTimeout,
+} from "@/lib/growth-partner-signup/submit-auth";
 import type { GrowthPartnerFormLabels } from "./types";
 import type { HumanVerificationLabels } from "@/lib/system-notice/types";
+import { SellerOnboardingPopup } from "./SellerOnboardingPopup";
 
 const DRAFT_KEY = GP_SELLER_APPLY_DRAFT_SESSION_KEY;
 const DRAFT_FIELDS = GP_SELLER_APPLY_DRAFT_FIELDS;
@@ -88,6 +100,9 @@ export default function GrowthPartnerApplicationForm({
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [draftReady, setDraftReady] = useState(false);
   const [showSignInToContinue, setShowSignInToContinue] = useState(false);
+  const [onboardingOpen, setOnboardingOpen] = useState(false);
+  const [onboardingHeading, setOnboardingHeading] = useState(labels.onboardingThanksFallback);
+  const submitLockRef = useRef(false);
   const signInContinueHref = buildSellerApplicationLoginUrl(locale);
 
   const {
@@ -96,7 +111,7 @@ export default function GrowthPartnerApplicationForm({
     onVerified,
     onVerificationReset,
     verificationRequired,
-  } = usePublicFormGuard();
+  } = usePublicFormGuard({ persistStartedAtKey: GP_FORM_STARTED_AT_KEY });
 
   const regHelper = labels.businessRegistrationHelpers[country] ?? labels.businessRegistrationHelper;
   const progressPct = step === 1 ? 33 : step === 2 ? 66 : 100;
@@ -110,9 +125,13 @@ export default function GrowthPartnerApplicationForm({
     (async () => {
       try {
         const supabase = createClient();
-        const { data } = await supabase.auth.getUser();
-        if (!cancelled && data.user?.email) {
-          setSignedInEmail(data.user.email.toLowerCase());
+        const { data } = await withTimeout(
+          supabase.auth.getSession(),
+          GP_SELLER_AUTH_STEP_TIMEOUT_MS,
+          "session_timeout",
+        );
+        if (!cancelled && data.session?.user?.email) {
+          setSignedInEmail(data.session.user.email.toLowerCase());
         }
       } catch {
         /* anonymous visitor */
@@ -332,17 +351,69 @@ export default function GrowthPartnerApplicationForm({
     setStep(next);
   }
 
+  async function resolveBrowserSessionUser() {
+    const supabase = createClient();
+    const { data } = await withTimeout(
+      supabase.auth.getSession(),
+      GP_SELLER_AUTH_STEP_TIMEOUT_MS,
+      "session_timeout",
+    );
+    return data.session?.user ?? null;
+  }
+
+  async function waitForBrowserSessionUser() {
+    const deadline = Date.now() + GP_SELLER_AUTH_STEP_TIMEOUT_MS;
+    while (Date.now() < deadline) {
+      const user = await resolveBrowserSessionUser();
+      if (user) return user;
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+    return null;
+  }
+
+  async function postSellerSignup(body: Record<string, unknown>) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), GP_SELLER_SIGNUP_FETCH_TIMEOUT_MS);
+    try {
+      return await fetch("/api/marketing/growth-partner-signup", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function clearFormStartedAt() {
+    try {
+      sessionStorage.removeItem(GP_FORM_STARTED_AT_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitLockRef.current || status === "loading") return;
     const form = e.currentTarget;
     const errors = validateStep(form, 3);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
     if (!requireVerification()) return;
 
+    submitLockRef.current = true;
     setStatus("loading");
     setError(null);
     setShowSignInToContinue(false);
+    const firstName = sellerApplicantFirstName(String(new FormData(form).get("full_name") ?? ""));
+    setOnboardingHeading(
+      formatOnboardingThanks(labels.onboardingThanks, labels.onboardingThanksFallback, firstName),
+    );
+    setOnboardingOpen(true);
+    const onboardingStartedAt = Date.now();
 
     const data = new FormData(form);
     const password = String(data.get("password") ?? "");
@@ -350,6 +421,8 @@ export default function GrowthPartnerApplicationForm({
     const email = String(data.get("email") ?? "").trim().toLowerCase();
 
     if (!signedInEmail && (password.length < 8 || password !== passwordConfirm)) {
+      submitLockRef.current = false;
+      setOnboardingOpen(false);
       setStatus("error");
       setError(labels.errorPasswordMismatch);
       return;
@@ -372,18 +445,28 @@ export default function GrowthPartnerApplicationForm({
 
     try {
       const supabase = createClient();
-      const { data: existing } = await supabase.auth.getUser();
-      const existingEmail = existing.user?.email?.toLowerCase() ?? null;
+      const existingUser = await resolveBrowserSessionUser();
+      const existingEmail = existingUser?.email?.toLowerCase() ?? null;
 
-      if (existing.user) {
+      if (existingUser) {
         if (existingEmail && existingEmail !== email) {
+          flagSignInRequired(form);
           throw new Error(labels.errorSignInRequired);
         }
+      } else if (signedInEmail) {
+        // The page showed a signed-in reuse path, but the cookie session is gone.
+        // Never retry with the hidden reuse placeholder password.
+        flagSignInRequired(form);
+        throw new Error(labels.errorSignInRequired);
       } else {
-        const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
+        const { data: signInData, error: signInError } = await withTimeout(
+          supabase.auth.signInWithPassword({
+            email,
+            password,
+          }),
+          GP_SELLER_AUTH_STEP_TIMEOUT_MS,
+          "signin_timeout",
+        );
         if (signInError) {
           const msg = (signInError.message || "").toLowerCase();
           const looksMissing =
@@ -395,16 +478,20 @@ export default function GrowthPartnerApplicationForm({
             throw new Error(labels.errorEmailConfirmRequired);
           }
           if (looksMissing) {
-            const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
-              email,
-              password,
-              options: {
-                emailRedirectTo: buildClientAuthCallbackRedirectUrl(
-                  buildSellerApplyReturnPath(locale),
-                ),
-                data: { full_name: payload.full_name },
-              },
-            });
+            const { data: signUpData, error: signUpError } = await withTimeout(
+              supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                  emailRedirectTo: buildClientAuthCallbackRedirectUrl(
+                    buildSellerApplyReturnPath(locale),
+                  ),
+                  data: { full_name: payload.full_name },
+                },
+              }),
+              GP_SELLER_AUTH_STEP_TIMEOUT_MS,
+              "signup_timeout",
+            );
             if (signUpError) {
               const up = (signUpError.message || "").toLowerCase();
               if (up.includes("already") || up.includes("registered") || up.includes("exists")) {
@@ -416,8 +503,10 @@ export default function GrowthPartnerApplicationForm({
             if (!signUpData.session) {
               // Email confirmation required — keep the application draft for return.
               await persistDraftForAuth(form, 3);
+              setOnboardingOpen(false);
               setStatus("error");
               setError(labels.errorEmailConfirmRequired);
+              submitLockRef.current = false;
               return;
             }
           } else {
@@ -425,23 +514,33 @@ export default function GrowthPartnerApplicationForm({
             throw new Error(labels.errorExistingAccount);
           }
         } else if (!signInData.session) {
+          flagSignInRequired(form);
+          throw new Error(labels.errorSignInRequired);
+        }
+
+        const confirmed = await waitForBrowserSessionUser();
+        if (!confirmed) {
+          flagSignInRequired(form);
           throw new Error(labels.errorSignInRequired);
         }
       }
 
-      const res = await fetch("/api/marketing/growth-partner-signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          guardFields(email, {
-            ...payload,
-            preferred_locale: locale,
-            _honeypot: data.get("_honeypot"),
-          }),
-        ),
+      const signupBody = guardFields(email, {
+        ...payload,
+        preferred_locale: locale,
+        _honeypot: data.get("_honeypot"),
       });
+      let res = await postSellerSignup(signupBody);
+      if (res.status === 401) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        res = await postSellerSignup(signupBody);
+      }
       const json = await res.json();
       const result = parseGrowthPartnerSignupResult(json);
+      if (res.status === 401 || result.error === "Authentication required") {
+        flagSignInRequired(form);
+        throw new Error(labels.errorSignInRequired);
+      }
       if (!res.ok || !result.ok) {
         const rawError = result.error ?? "";
         const looksTechnical =
@@ -460,28 +559,61 @@ export default function GrowthPartnerApplicationForm({
       const looksLikeUuid =
         !!applicationReference &&
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(applicationReference);
+      const nextPath = result.redirectPath ?? "/app/growth-partner";
       setReferenceId(looksLikeUuid ? null : applicationReference);
-      setRedirectPath(result.redirectPath ?? "/app/growth-partner");
+      setRedirectPath(nextPath);
       clearDraft();
+      clearFormStartedAt();
       setStatus("success");
       trackEvent("growth_partner_signup", { country });
+      const remaining = Math.max(0, GP_SELLER_ONBOARDING_MIN_MS - (Date.now() - onboardingStartedAt));
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
+      window.location.assign(
+        resolveSellerOnboardingContinueHref(nextPath, window.location.hostname),
+      );
     } catch (err) {
+      setOnboardingOpen(false);
       setStatus("error");
       const message = err instanceof Error ? err.message : labels.errorGeneric;
+      const aborted = err instanceof DOMException && err.name === "AbortError";
+      const timedOut = message.endsWith("_timeout") || aborted;
       const looksTechnical =
         /operator does not exist|Postgres|SQLSTATE|42883|23505|PGRST|duplicate key|unique constraint|customers_email_lower_uidx/i.test(
           message,
         );
-      setError(looksTechnical ? labels.errorGeneric : message);
+      if (isSellerSignupAuthError(message) || message === labels.errorSignInRequired) {
+        flagSignInRequired(form);
+        setError(labels.errorSignInRequired);
+      } else if (timedOut) {
+        setError(labels.errorGeneric);
+      } else {
+        setError(looksTechnical ? labels.errorGeneric : message);
+      }
       // Keep draft + form values so the applicant can retry safely after a transient/Core failure.
       persistDraft(form, step);
+      submitLockRef.current = false;
     } finally {
       setStatus((s) => (s === "loading" ? "idle" : s));
     }
   }
 
+  const onboardingPopup = (
+    <SellerOnboardingPopup
+      open={onboardingOpen}
+      heading={onboardingHeading}
+      setup={labels.onboardingSetup}
+      kompis={labels.onboardingKompis}
+      progressLabel={labels.onboardingProgressLabel}
+      mascotAlt={labels.onboardingMascotAlt}
+    />
+  );
+
   if (status === "success") {
     return (
+      <>
+      {onboardingPopup}
       <div id={id} className="rounded-[20px] border border-aipify-border bg-aipify-surface p-6 shadow-lg sm:rounded-3xl sm:p-8">
         <div className="text-center">
           <div
@@ -515,16 +647,22 @@ export default function GrowthPartnerApplicationForm({
         <p className="mt-6 text-sm text-aipify-text-secondary">{labels.successContact}</p>
 
         <Link
-          href={redirectPath}
+          href={resolveSellerOnboardingContinueHref(
+            redirectPath,
+            typeof window !== "undefined" ? window.location.hostname : null,
+          )}
           className="mt-6 flex w-full items-center justify-center rounded-xl bg-[#7C3AED] px-6 py-4 text-base font-semibold !text-white shadow-sm transition hover:bg-[#6D28D9]"
         >
           {labels.successPortalCta}
         </Link>
       </div>
+      </>
     );
   }
 
   return (
+    <>
+    {onboardingPopup}
     <form
       id={id}
       onSubmit={step === 3 ? handleSubmit : (e) => { e.preventDefault(); handleContinue(e.currentTarget); }}
@@ -865,7 +1003,7 @@ export default function GrowthPartnerApplicationForm({
         )}
         <button
           type="submit"
-          disabled={status === "loading"}
+          disabled={status === "loading" || onboardingOpen}
           className="rounded-xl bg-[#7C3AED] px-6 py-4 text-base font-semibold !text-white shadow-sm transition hover:bg-[#6D28D9] disabled:opacity-60 sm:min-w-[200px]"
         >
           {status === "loading" ? labels.submitting : step === 3 ? labels.submit : labels.continue}
@@ -876,5 +1014,6 @@ export default function GrowthPartnerApplicationForm({
         <p className="mt-4 text-xs leading-relaxed text-aipify-text-muted">{labels.legalNote}</p>
       ) : null}
     </form>
+    </>
   );
 }

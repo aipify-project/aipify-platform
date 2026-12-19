@@ -726,7 +726,13 @@
         "mismatch": "Hasła nie są zgodne"
       },
       "intro": "Opowiedz krótko o sobie i swojej firmie. Ocenimy wniosek i damy znać o kolejnym kroku.",
-      "signedOutHint": "Masz już konto Aipify? Zaloguj się, aby powiązać wniosek sprzedawcy z istniejącym kontem."
+      "signedOutHint": "Masz już konto Aipify? Zaloguj się, aby powiązać wniosek sprzedawcy z istniejącym kontem.",
+      "onboardingThanks": "Dziękujemy, {firstName}!",
+      "onboardingThanksFallback": "Dziękujemy!",
+      "onboardingSetup": "Przygotowujemy teraz Twoje konto sprzedawcy.",
+      "onboardingKompis": "Buddy przygotowuje Twoją przestrzeń roboczą. Poczekaj chwilę, a potem pomożemy Ci kontynuować.",
+      "onboardingProgressLabel": "Przygotowywanie konta sprzedawcy",
+      "onboardingMascotAlt": "Aipify Buddy"
     },
     "split": {
       "youBuild": {

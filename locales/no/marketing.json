@@ -7667,7 +7667,13 @@
         "mismatch": "Passordene er ikke like"
       },
       "intro": "Fortell oss litt om deg og virksomheten din. Vi vurderer søknaden din og gir deg beskjed om neste steg.",
-      "signedOutHint": "Har du allerede en Aipify-konto? Logg inn for å knytte selgersøknaden til den eksisterende kontoen din."
+      "signedOutHint": "Har du allerede en Aipify-konto? Logg inn for å knytte selgersøknaden til den eksisterende kontoen din.",
+      "onboardingThanks": "Takk, {firstName}!",
+      "onboardingThanksFallback": "Takk!",
+      "onboardingSetup": "Vi setter nå opp selgerkontoen din.",
+      "onboardingKompis": "Kompis gjør klart arbeidsområdet ditt. Vennligst vent litt, så hjelper vi deg videre.",
+      "onboardingProgressLabel": "Setter opp selgerkontoen din",
+      "onboardingMascotAlt": "Aipify Kompis"
     },
     "split": {
       "youBuild": {

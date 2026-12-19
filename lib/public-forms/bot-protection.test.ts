@@ -4,6 +4,7 @@ import { createVerificationChallenge } from "./human-verification";
 import {
   assertPublicFormSubmission,
   PUBLIC_FORM_GUARD_CODE_BY_LOG,
+  recordPublicFormDuplicate,
   resolvePublicFormGuardCode,
   type PublicFormGuardResult,
 } from "./bot-protection";
@@ -82,6 +83,23 @@ test("recent duplicate → duplicate_recent", () => {
   const r = failure(assertPublicFormSubmission(request(), validBody("DUP@example.com"), "t-dup"));
   assert.equal(r.code, "duplicate_recent");
   assert.equal(r.status, 429);
+});
+
+test("deferred duplicate is recorded only after a successful persist", () => {
+  const email = "defer-dup@example.com";
+  assert.equal(
+    assertPublicFormSubmission(request(), validBody(email), "t-defer", { deferDuplicate: true }).ok,
+    true,
+  );
+  assert.equal(
+    assertPublicFormSubmission(request(), validBody(email), "t-defer", { deferDuplicate: true }).ok,
+    true,
+  );
+  recordPublicFormDuplicate("t-defer", email);
+  const r = failure(
+    assertPublicFormSubmission(request(), validBody(email), "t-defer", { deferDuplicate: true }),
+  );
+  assert.equal(r.code, "duplicate_recent");
 });
 
 test("log reason → code mapping covers every guard failure and resolves a missing code", () => {

@@ -14,6 +14,13 @@ export {
 } from "./application-resume";
 export { sanitizePublicSellerSignupError } from "./public-signup-errors";
 export {
+  formatOnboardingThanks,
+  GP_FORM_STARTED_AT_KEY,
+  GP_SELLER_ONBOARDING_MIN_MS,
+  resolveSellerOnboardingContinueHref,
+  sellerApplicantFirstName,
+} from "./submit-auth";
+export {
   deliverGpSellerConfirmationEmail,
   notifyGpAdminsOfNewApplication,
   renderGpSellerConfirmationEmail,

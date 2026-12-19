@@ -53,6 +53,13 @@ for (const locale of LOCALES) {
   assert.equal(typeof portal.chromeLabel, "string");
   assert.equal(typeof form.signedInHint, "string");
   assert.equal(typeof form.signedOutHint, "string");
+  assert.equal(typeof form.onboardingThanks, "string");
+  assert.match(String(form.onboardingThanks), /\{firstName\}/);
+  assert.equal(typeof form.onboardingThanksFallback, "string");
+  assert.equal(typeof form.onboardingSetup, "string");
+  assert.equal(typeof form.onboardingKompis, "string");
+  assert.equal(typeof form.onboardingProgressLabel, "string");
+  assert.equal(typeof form.onboardingMascotAlt, "string");
   assert.match(String(form.signedInHint), /Welcome back|Velkommen tilbake|Välkommen tillbaka|Velkommen tilbage|Witamy ponownie|З поверненням|Bienvenido/i);
   assert.doesNotMatch(String(form.signedInHint), /Growth Partner/i);
   assert.doesNotMatch(String(form.signedOutHint), /Growth Partner/i);
@@ -132,6 +139,10 @@ const formSource = readFileSync(
 assert.match(formSource, /signInWithPassword/);
 assert.match(formSource, /signedInEmail/);
 assert.match(formSource, /DRAFT_KEY/);
+assert.match(formSource, /SellerOnboardingPopup/);
+assert.match(formSource, /getSession\(\)/);
+assert.match(formSource, /credentials: "include"/);
+assert.doesNotMatch(formSource, /auth\.getUser\(\)/);
 assert.match(formSource, /el instanceof HTMLInputElement/);
 assert.doesNotMatch(formSource, /sessionStorage\.setItem\([^\)]*password/i);
 
