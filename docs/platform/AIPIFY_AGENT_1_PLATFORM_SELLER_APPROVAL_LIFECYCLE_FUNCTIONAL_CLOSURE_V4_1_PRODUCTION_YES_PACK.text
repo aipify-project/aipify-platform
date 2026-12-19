@@ -24,6 +24,11 @@ Production rollback:
   SHA256: 8b54fcbac011e0556408c38f85c6cedd93bb3daf4424d4b06b6ab8208172274d
   https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.sql
 
+Pack files first committed in:
+  a46d14fe2e83a18385418c9b2388174b52b0bf7f
+https://github.com/aipify-project/aipify-platform/blob/a46d14fe2e83a18385418c9b2388174b52b0bf7f/docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/a46d14fe2e83a18385418c9b2388174b52b0bf7f/docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_PRODUCTION_YES_PACK.text
+
 Staging RESULT:
   docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_RESULT.text
 

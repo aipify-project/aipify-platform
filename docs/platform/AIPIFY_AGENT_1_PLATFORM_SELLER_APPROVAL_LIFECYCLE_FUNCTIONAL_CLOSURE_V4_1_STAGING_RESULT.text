@@ -12,6 +12,7 @@ OWNER_APPLICATION_DECIDED=false
 This RESULT is the consolidated Staging outcome after the exact V4.1 Staging YES.
 Production SQL is not authorized by that YES and was not applied.
 Merchant V3 remains a separate open owner journey.
+Pack commit: a46d14fe2e83a18385418c9b2388174b52b0bf7f
 
 ======================================================================
 1. APPROVED STAGING APPLY
