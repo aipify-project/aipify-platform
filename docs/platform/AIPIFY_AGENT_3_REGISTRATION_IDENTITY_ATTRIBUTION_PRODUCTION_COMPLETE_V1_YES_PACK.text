@@ -3,6 +3,7 @@ Owner: Agent 3
 This pack is a request only. It is not an owner YES.
 
 Protected SQL is not applied. Staging first, then a separate Production YES.
+Commit SHA and direct file links are recorded after this pack is pushed.
 
 1. Seller invite accept email bind
 YES token requested: YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1
@@ -23,6 +24,16 @@ SHA256: 2dd90fb08ce8d32f2a6a5f3507a167f591a747d9a37f4742f9a2f1e3a3a664c8
 Recovery: supabase/migrations/candidates/20261219101000_employee_invitation_setup_accept_v1.recovery.sql
 SHA256: dd84888985fd7b917cd5af7e35887bd962c88b2c7a00f368da7d0da823cd91cd
 Effect: creates accept_organization_employee_invitation. Binds confirmed invitee email. Adds organization_users membership. Does not rewrite an existing home company_id.
+
+3. Published APP growth recommendations read
+YES token requested: YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1
+Forward: supabase/migrations/candidates/20261219120000_list_published_app_growth_recommendations_v1.sql
+SHA256: 32d4a0198f155e11d4ff1ab9530775991d5633948409c2912732cb60be35974d
+Verify: supabase/migrations/candidates/20261219120000_list_published_app_growth_recommendations_v1.verify.sql
+SHA256: 972c339e58ab2c14528553351063584ed3b1d7e0a1bf58f3a0ffc1f629e30da2
+Recovery: supabase/migrations/candidates/20261219120000_list_published_app_growth_recommendations_v1.recovery.sql
+SHA256: a8cfb61cac363c48c9edbaacfec2667488c6aca8ed8bd36e304dedcc55338b6b
+Effect: authenticated APP users can read published Platform announcements that include an APP placement. No announcement rows are created. No email. No PII.
 
 Still outstanding from earlier Agent 3 / Agent 1 packs, not re-applied here:
 - public seller operations center runtime and GP public link certification gate

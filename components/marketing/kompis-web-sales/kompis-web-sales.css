@@ -65,7 +65,8 @@ body:has(.kompis-web-sales) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: nowrap;
+  gap: 12px;
   min-height: 76px;
 }
 
@@ -93,10 +94,10 @@ body:has(.kompis-web-sales) {
 }
 
 .kompis-web-sales-nav-links a {
-  padding: 10px 12px;
+  padding: 10px 10px;
   border-radius: 12px;
   color: var(--sales-muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -1460,7 +1461,7 @@ a.kompis-web-sales-cta-quiet:hover {
   font-weight: 650;
 }
 
-@media (min-width: 1181px) {
+@media (min-width: 1280px) {
   .kompis-web-sales-nav-links {
     display: flex;
     flex-wrap: nowrap;
@@ -1492,7 +1493,7 @@ a.kompis-web-sales-cta-quiet:hover {
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1279px) {
   .kompis-web-sales-mobile-nav {
     display: flex;
     gap: 8px;

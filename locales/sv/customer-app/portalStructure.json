@@ -9104,7 +9104,13 @@
       "requestAddressCorrection": "Begär adresskorrigering",
       "payoutTitle": "Utbetalningsuppgifter",
       "payoutBody": "Säkra bankuppgifter för manuella säljarutbetalningar. Fullständigt kontonummer visas aldrig efter sparning.",
-      "payoutUnavailable": "Utbetalningsuppgifter finns för behöriga säljare."
+      "payoutUnavailable": "Utbetalningsuppgifter finns för behöriga säljare.",
+      "countryStartTitle": "Drömmer du om att starta eget företag?",
+      "countryStartBody": "Du kan använda Aipify även om du inte har registrerat ett företag ännu. Kompis hjälper dig att hitta information om hur du kommer igång i ditt land.",
+      "countryStartAskKompis": "Få hjälp av Kompis",
+      "countryStartFallback": "Officiell startvägledning finns inte för det här landet ännu. Kompis kan hjälpa dig att hitta pålitlig offentlig information.",
+      "countryStartSourceChecked": "Källa kontrollerad {date}",
+      "countryStartMissingCountry": "Välj ditt land i profilen för att se officiella startkällor."
     },
     "workspaceDashboard": {
       "eyebrow": "Arbetsyta",

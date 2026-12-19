@@ -8038,7 +8038,13 @@
       "requestAddressCorrection": "Poproś o korektę adresu",
       "payoutTitle": "Dane do wypłaty",
       "payoutBody": "Bezpieczne dane bankowe do ręcznych wypłat dla sprzedawców. Pełny numer konta nie jest pokazywany po zapisaniu.",
-      "payoutUnavailable": "Dane do wypłaty są dostępne dla uprawnionych sprzedawców."
+      "payoutUnavailable": "Dane do wypłaty są dostępne dla uprawnionych sprzedawców.",
+      "countryStartTitle": "Marzysz o własnej firmie?",
+      "countryStartBody": "Możesz korzystać z Aipify, nawet jeśli nie masz jeszcze zarejestrowanej firmy. Buddy pomoże znaleźć informacje, jak zacząć w Twoim kraju.",
+      "countryStartAskKompis": "Uzyskaj pomoc od Buddy",
+      "countryStartFallback": "Oficjalne wskazówki dotyczące startu nie są jeszcze dostępne dla tego kraju. Buddy może pomóc znaleźć wiarygodne informacje publiczne.",
+      "countryStartSourceChecked": "Źródło sprawdzone {date}",
+      "countryStartMissingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu."
     },
     "workspaceDashboard": {
       "eyebrow": "Obszar roboczy",

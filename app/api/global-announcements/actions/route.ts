@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sanitizeGrowthDestination } from "@/lib/app-growth/destinations";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
 import { createClient } from "@/lib/supabase/server";
 
@@ -24,6 +25,19 @@ export async function POST(request: Request) {
     const supabase = await createClient();
     const denied = await guardPrivilegedPlatformApi(supabase);
     if (denied) return denied;
+
+    const filters = body.audience_filters;
+    if (filters && typeof filters === "object" && !Array.isArray(filters)) {
+      const record = filters as Record<string, unknown>;
+      if (typeof record.cta_href === "string" && record.cta_href.trim()) {
+        if (!sanitizeGrowthDestination(record.cta_href)) {
+          return NextResponse.json(
+            { error: "cta_href_not_allowed", code: "validation" },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+      }
+    }
 
     const { data, error } = await supabase.rpc("record_global_announcement_action", {
       p_payload: body,

@@ -9104,7 +9104,13 @@
       "requestAddressCorrection": "Anmod om adressekorrektion",
       "payoutTitle": "Udbetalingsoplysninger",
       "payoutBody": "Sikre bankoplysninger til manuelle sælgerudbetalinger. Fuldt kontonummer vises aldrig efter lagring.",
-      "payoutUnavailable": "Udbetalingsoplysninger er tilgængelige for autoriserede sælgere."
+      "payoutUnavailable": "Udbetalingsoplysninger er tilgængelige for autoriserede sælgere.",
+      "countryStartTitle": "Drømmer du om at starte din egen virksomhed?",
+      "countryStartBody": "Du kan bruge Aipify, selvom du endnu ikke har registreret en virksomhed. Kompis hjælper dig med at finde information om, hvordan du kommer i gang i dit land.",
+      "countryStartAskKompis": "Få hjælp af Kompis",
+      "countryStartFallback": "Officiel opstartsvejledning er endnu ikke tilgængelig for dette land. Kompis kan hjælpe dig med at finde pålidelig offentlig information.",
+      "countryStartSourceChecked": "Kilde kontrolleret {date}",
+      "countryStartMissingCountry": "Vælg dit land i profilen for at se officielle opstartskilder."
     },
     "workspaceDashboard": {
       "eyebrow": "Arbejdsområde",

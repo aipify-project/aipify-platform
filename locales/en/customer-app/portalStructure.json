@@ -9023,7 +9023,13 @@
       "requestAddressCorrection": "Request address correction",
       "payoutTitle": "Payout details",
       "payoutBody": "Secure bank details for manual seller settlements. Full account numbers are never shown after save.",
-      "payoutUnavailable": "Payout details are available for authorized sellers."
+      "payoutUnavailable": "Payout details are available for authorized sellers.",
+      "countryStartTitle": "Dreaming of starting your own business?",
+      "countryStartBody": "You can use Aipify even if you have not registered a business yet. Buddy helps you find information about how to get started in your country.",
+      "countryStartAskKompis": "Get help from Buddy",
+      "countryStartFallback": "Official start-up guidance is not available for this country yet. Buddy can help you find trusted public information.",
+      "countryStartSourceChecked": "Source checked {date}",
+      "countryStartMissingCountry": "Choose your country in your profile to see official start-up sources."
     },
     "workspaceDashboard": {
       "eyebrow": "Workspace",
