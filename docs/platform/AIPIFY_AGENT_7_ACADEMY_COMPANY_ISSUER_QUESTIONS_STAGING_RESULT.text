@@ -1,0 +1,162 @@
+AIPIFY — AGENT 7 — ACADEMY COMPANY ISSUER QUESTIONS STAGING RESULT
+19 December 2026 | YES_STAGING_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+
+OVERALL_COMPLETE=false
+AIPIFY_CUSTOMER_JOURNEY_COMPLETE=true
+MERCHANT_COMPANY_JOURNEY_COMPLETE=false
+STAGING_SQL_GATES_PASS=true
+PRODUCTION_SQL_APPLIED=false
+
+Checksums matched the approved YES pack. Staging SQL was applied. Production
+SQL was not applied. Suspended sellers were not reactivated. No merchant
+organization number was invented.
+
+================================================================================
+1. CHECKSUMS AND STAGING APPLY
+================================================================================
+FORWARD
+  supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  SHA256: 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5
+
+ROLLBACK
+  supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+  SHA256: 5ecded66ed76abb8a15ec7f18aa6db6726e145ec3179664d6b7a3ff0c7abd8ab
+
+Staging project auedugihkduoaikfusqe: APPLIED
+Production project qbcqoixhrvhnuwphefvw: NOT APPLIED
+
+Live Staging objects present:
+  _csp_company_issuer_identity
+  _csp_company_academy_currency
+  _csp_normalize_academy_product_key
+  _csp_copy_studio_questions_to_core
+  catalog uses identity helper
+  Studio sync copies questions
+
+Live Production read-only re-probe after Staging apply:
+  identity helper ABSENT
+  question-copy helper ABSENT
+  catalog does not use identity helper
+  Studio sync does not copy questions
+  both Production CSP partners remain suspended
+
+================================================================================
+2. STAGING SQL GATES
+================================================================================
+1. Platform eligible catalog still returns the three Aipify tracks with
+   Aipify Group AS issuer identity. PASS
+2. Company catalog issuer includes organization_id. Organization number
+   remains null when the tenant has none. Country is returned when the
+   same tenant has country. No cross-tenant copy. PASS
+3. Company Studio publish copies Studio questions into csp_academy_questions.
+   PASS — 15 canonical questions after company publish/sync
+4. Company publish creates an unpublished product_key mapping and never
+   maps to a platform product key. PASS — unpublished company key, not
+   kompis_web / kompis_bedrift / sales_partner
+5. Suspended partners remain partner_not_eligible. PASS
+6. Unauth catalog rejected. PASS
+
+Preserved Aipify counts after the company journey:
+  platform_published_courses=3
+  platform canonical questions=65
+  platform passed certifications=7
+
+================================================================================
+3. AUTHORIZED STAGING SELLER MEMBERSHIP
+================================================================================
+No eligible active CSP partner previously had tenant_commercial seller
+membership. Membership was established through the live Staging invitation
+writer:
+
+  merchant owner create_sales_partner_seller_invitation
+  authorized active seller accept_sales_partner_seller_invitation
+
+Seller CSP status remained active. Terminated merchant-owner CSP status
+was not changed. Suspended fixture seller remained suspended.
+
+After accept:
+  list_seller_authorized_companies returned the authorized TENANT
+  eligible catalog included the three Aipify tracks plus the company course
+
+An eligible partner without that membership did not see the company course.
+
+================================================================================
+4. COMPANY COURSE, QUESTIONS, LEARNING, PRACTICE, EXAM
+================================================================================
+TENANT owner created and published a company Studio course, generated quiz
+questions, and synced into the seller catalog.
+
+  studio questions=15
+  canonical csp_academy_questions=15
+  exam_question_count=15
+  content_available=true
+  issuer kind=company
+  issuer is not Aipify Group AS
+
+Canonical scoring uses the live Academy attempt window of 15–25 answers.
+A two-question bank correctly failed closed with invalid_exam_size.
+After the company course reached 15 canonical questions:
+
+  wrong answers: passed=false score=0 scored_questions=15
+  correct answers: passed=true score=100 scored_questions=15
+  certification status=passed for the unpublished company product key
+
+Partner overview lists the company certification. The unpublished company
+product does not appear on the published Aipify seller product list.
+Authenticated sellers cannot SELECT csp_academy_questions answer keys.
+
+Company exams follow the same canonical bank and scoring window as the
+Aipify Academy engine. Studio publish must copy at least 15 questions
+before certification scoring can persist.
+
+================================================================================
+5. IDENTITY, PDF, QR, SIGNATURE
+================================================================================
+Authorized TENANT identity from Core:
+  legal name present
+  country present
+  organization number absent
+  branding logo absent
+
+Company-branded A4 PDF and public QR verification remain fail-closed until
+the same TENANT has an authorized organization number. Certificate issuer
+resolution requires legal name, organization number and country. Public
+verify returns unavailable when company identity is incomplete. Aipify
+Group AS is never used as the company issuer.
+
+Seller signature mapping can use the company issuer kind and legal name
+from the eligible catalog. Authenticated signature visual QA remains
+VISUAL_QA_BLOCKED in this worktree (no Staging seller browser session).
+
+Do not invent the missing organization number.
+
+================================================================================
+6. PRODUCT-SPECIFIC SALES AUTHORIZATION AND ISOLATION
+================================================================================
+Company certification persisted for the unpublished company product key.
+Aipify attribution link issuance for that unpublished product returned
+product_not_available. Company certification does not unlock Aipify
+copy-link sales tools.
+
+Cross-organization isolation:
+  seller without TENANT membership cannot see the company course
+  fixture merchant owner Studio list does not include the other TENANT course
+  company product key is not a platform key
+
+================================================================================
+7. REMAINING BLOCKERS
+================================================================================
+B1. Authorized organization number on the same live merchant TENANT before
+    company-branded A4 PDF and QR verification can pass.
+B2. Authenticated Staging/Production seller Academy visual QA.
+B3. Production SQL remains gated on
+    YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+B4. Production authorized seller membership still requires the Agent 1
+    Production invite/accept writer. Do not activate suspended Production
+    partners.
+
+OVERALL_COMPLETE stays false until both the Aipify platform Academy journey
+and the merchant company Academy journey, including company-branded PDF/QR,
+are functionally verified.
+
+END OF RESULT.

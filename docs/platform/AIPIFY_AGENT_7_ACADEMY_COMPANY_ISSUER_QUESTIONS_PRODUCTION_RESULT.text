@@ -1,0 +1,228 @@
+AIPIFY — AGENT 7 — ACADEMY COMPANY ISSUER QUESTIONS PRODUCTION RESULT
+19 December 2026 | YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+
+OVERALL_COMPLETE=false
+AIPIFY_CUSTOMER_JOURNEY_COMPLETE=true
+MERCHANT_COMPANY_JOURNEY_COMPLETE=false
+STAGING_SQL_GATES_PASS=true
+PRODUCTION_SQL_APPLIED=true
+
+Checksums matched the approved YES pack. Production preflight passed.
+Production SQL was applied and verified. Suspended and terminated sellers
+were not reactivated. No merchant organization number, logo, currency,
+commission terms, or product prices were invented. Aipify Group AS was
+never used as a company issuer.
+
+================================================================================
+1. CHECKSUMS, PREFLIGHT, AND PRODUCTION APPLY
+================================================================================
+FORWARD
+  supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  SHA256: 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5
+
+ROLLBACK
+  supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+  SHA256: 5ecded66ed76abb8a15ec7f18aa6db6726e145ec3179664d6b7a3ff0c7abd8ab
+
+Production project qbcqoixhrvhnuwphefvw: APPLIED
+
+Live Production objects present after apply:
+  _csp_company_issuer_identity
+  _csp_company_academy_currency
+  _csp_normalize_academy_product_key
+  _csp_copy_studio_questions_to_core
+  catalog uses identity helper
+  Studio sync copies questions
+  list_seller_authorized_companies remains the Agent 1 RPC
+
+Preflight before apply:
+  identity/copy/currency/normalize helpers ABSENT
+  invite writer LIVE
+  platform published courses=3
+  canonical questions=65
+  both then-existing CSP partners suspended
+
+================================================================================
+2. PRODUCTION SQL GATES
+================================================================================
+1. Unauth catalog rejected. PASS
+2. Suspended partners remain partner_not_eligible. PASS
+3. Platform published courses remain 3. PASS
+4. Canonical platform questions remain 65. PASS
+   kompis_web_v1=25 · kompis_bedrift_v1=20 · sales_partner_v1=20
+5. Company published courses remain 0. PASS
+6. Sync path never binds a new company course to a platform product key. PASS
+
+An unpublished leftover company catalog row from an earlier publisher
+smoke remains unpublished and is not shown as a published company course.
+
+================================================================================
+3. CORE COMPANY PROFILE IDENTITY
+================================================================================
+Authorized TENANT company profile was read from existing Core sources only:
+  customers, organization_registration_profiles, organizations,
+  sales_partner_program_branding, payment_profiles, billing profiles,
+  invoice records, recruitment landing, and APP Account → Company.
+
+Result:
+  legal name present
+  country present
+  organization number absent — APP Company tab shows Not registered
+  branding logo absent
+  no registration profile row
+  no billing organization number
+  payment VAT absent
+
+Certificate PDF, QR verification, and company issuer resolution remain
+fail-closed until that same TENANT has an authorized organization number.
+No other tenant identity was copied. Aipify was not used as fallback issuer.
+
+================================================================================
+4. AGENT 1 MEMBERSHIP COORDINATION
+================================================================================
+Production invite writer and accept RPC are LIVE.
+Company owner JWT create invitation returned:
+  ok=false · persisted=false · reason=terms_gate_blocked
+
+Merchant commission terms workspace:
+  publication_status=missing
+  published=null
+  drafts=[]
+
+APP Settings → Commission Terms shows Missing. Recruitment cannot accept
+applications until published seller terms exist. Agent 7 did not invent
+or publish terms.
+
+APP Sellers:
+  active sellers=0
+  capacity=10
+  pending invitations=0
+  no seller membership was created
+
+Active tenant_commercial seller memberships remain 0.
+Authorized company SHOW cannot run without an invited and accepted seller.
+
+Agent 1 Production coordination 19.12.2026:
+  invite writer LIVE
+  list_seller_authorized_companies LIVE
+  published terms=0 · published landings=0
+  active tenant_commercial sellers=0
+  Agent 1 will not fabricate merchant terms or landing content
+  Agent 1 will notify Agent 7 only after a canonical Auth seller membership
+  exists from invite-accept or application-approve
+
+================================================================================
+5. AIPIFY THREE TRACKS AFTER PRODUCTION SQL
+================================================================================
+A new isolated Production catalog seller was registered, approved, used,
+then suspended. Existing suspended partners stayed suspended.
+
+Eligible catalog:
+  catalog_ok=true
+  platform_course_count=3
+  company_course_count=0
+  each platform issuer is Aipify Group AS
+
+Practice:
+  kompis_web_v1 begin_ok=true end_ok=true
+  kompis_bedrift_v1 begin_ok=true end_ok=true
+  sales_partner_v1 begin_ok=true end_ok=true
+
+After that catalog seller was suspended:
+  catalog partner_not_eligible
+
+Public QR for the earlier suspended certified seller:
+  API HTTP 410 status=revoked
+  Public page: Certificate revoked
+  issuer Aipify Group AS
+
+The previously completed Aipify Learning → Exam → Certification → A4 PDF
+→ QR → signature → sales-tools journey remains the preserved platform
+baseline. This pass re-verified catalog, practice, suspension gates, and
+public revocation after the company-issuer SQL apply.
+
+================================================================================
+6. COMPANY A4, QR, SIGNATURE, SALES AUTHORIZATION
+================================================================================
+Not completed on Production.
+
+Blocked by:
+  no authorized merchant seller membership
+  no published company course
+  no authorized organization number on the same TENANT
+  no merchant products registered
+  company academy currency helper returns null
+
+Company certification therefore cannot persist, company-branded A4/QR
+cannot issue, and product-specific company sales authorization cannot
+unlock. Company sales eligibility continues to refuse Aipify attribution
+copy-link for company product keys.
+
+Local contract tests for company issuer, verify pattern, catalog mapping,
+and certificate fail-closed rules passed.
+
+================================================================================
+7. AUTHENTICATED BROWSER QA
+================================================================================
+Merchant owner APP session:
+  Account → Company: organization number Not registered
+  Sales Partner Sellers: invite surface LIVE, 0 active sellers
+  Commission Terms: Missing
+  Products: No products registered
+  Company Academy Studio: accessible; company course list empty
+  Before ordinary APP isolation, Company Studio overview, analytics,
+  recommendations, and audit displayed global Studio counts and questions
+  while the company course list was empty.
+
+Seller Academy /partners/academy/training without a seller session:
+  Seller panel access required
+
+Authenticated seller workspace visual QA remains VISUAL_QA_BLOCKED.
+No OTP seller login was available.
+
+================================================================================
+8. PRESERVE
+================================================================================
+Original Production partner: suspended before and after
+Earlier Production test seller: suspended before and after
+Catalog re-smoke seller: suspended after verification
+Terminated sellers were not activated
+Platform courses, questions, and the existing passed certification row
+were preserved
+
+================================================================================
+9. ORDINARY CODE
+================================================================================
+Issuer identity needed no extra source. APP and Core already read the
+existing company profile and fail closed when organization number is
+absent.
+
+Company Academy Studio APP isolation is an ordinary display correction:
+surface=app now derives overview counts from the issuer-scoped course
+list and drops leaked global analytics, recommendations, and audit rows.
+No new protected SQL was applied for that display isolation.
+
+No duplicate company profile, certification engine, or permission system
+was introduced. Merge and deploy of that ordinary correction follows
+required checks.
+
+================================================================================
+10. REMAINING BLOCKERS
+================================================================================
+B1. Merchant owner must store the authorized organization number on the
+    existing Core company profile. Do not invent it.
+B2. Merchant owner must publish seller commission terms through the
+    canonical terms workflow. Invite remains terms_gate_blocked until then.
+B3. Canonical invitation and accept must create an authorized seller
+    membership. Do not rewrite Agent 1 RPCs or insert memberships by hand.
+B4. Merchant products and a Core currency source are required before
+    unpublished company product mapping and certification can persist.
+B5. Company-branded A4 PDF, public QR, Certified Seller Signature, and
+    product-specific sales authorization remain unverified on Production.
+B6. Authenticated seller browser QA remains VISUAL_QA_BLOCKED.
+
+OVERALL_COMPLETE stays false until both the Aipify platform Academy
+journey and the merchant company Academy journey, including company-
+branded PDF/QR, are functionally verified.
+
+END OF RESULT.

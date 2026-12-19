@@ -7,6 +7,7 @@ import {
   QUESTION_TYPES,
   WORKFLOW_STEPS,
 } from "./constants";
+import { isolateCompanyAcademyStudioCenter } from "./company-surface";
 import type {
   AcademyAnalytics,
   AcademyAuditEntry,
@@ -172,7 +173,7 @@ export function parseAcademyStudioCenter(raw: unknown): AcademyStudioCenter {
   const row = asRecord(raw) ?? {};
   if (!row.has_access) return { has_access: false };
 
-  return {
+  const parsed: AcademyStudioCenter = {
     has_access: true,
     surface: asString(row.surface) as AcademyStudioCenter["surface"],
     overview: parseOverview(row.overview),
@@ -194,4 +195,6 @@ export function parseAcademyStudioCenter(raw: unknown): AcademyStudioCenter {
       : [],
     video_production_readiness: asStringRecord(row.video_production_readiness),
   };
+
+  return parsed.surface === "app" ? isolateCompanyAcademyStudioCenter(parsed) : parsed;
 }

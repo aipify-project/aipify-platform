@@ -1,11 +1,11 @@
 AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
 Agent 7 Academy Company Issuer Identity + Canonical Questions V1
-18 December 2026 | NOT APPLIED
+19 December 2026 | STAGING APPLIED · PRODUCTION APPLIED
 
-Company Academy catalog currently returns company organization_number=null and
-country=null. Studio publish copies exam_question_count but does not copy
-questions into csp_academy_questions. Company courses often have no product_id,
-so certification cannot persist. This pack repairs those Core contracts.
+Company Academy catalog previously returned company organization_number=null and
+country=null. Studio publish copied exam_question_count but did not copy
+questions into csp_academy_questions. Company courses often had no product_id,
+so certification could not persist. This pack repairs those Core contracts.
 
 Does NOT create or replace list_seller_authorized_companies (Agent 1 ownership).
 Does NOT publish company products into the Aipify seller catalog (published=false).
@@ -15,7 +15,7 @@ Does NOT change suspended partner status.
 ================================================================================
 APPROVAL TOKENS (owner must quote exactly)
 ================================================================================
-Staging (apply first):
+Staging (applied 19 December 2026):
   YES_STAGING_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
 
 Production (only after Staging gates pass):
@@ -53,6 +53,26 @@ Direct file links:
   https://github.com/aipify-project/aipify-platform/blob/948f8e570da5612b1430af4ae8db34e900862006/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_INDEPENDENT_RESULT.text
   https://github.com/aipify-project/aipify-platform/blob/948f8e570da5612b1430af4ae8db34e900862006/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
 
+Staging RESULT (this apply):
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_STAGING_RESULT.text
+  GitHub commit: 31d65817dab171432fcbd8902859dcf1a25e2c4d
+  https://github.com/aipify-project/aipify-platform/blob/31d65817dab171432fcbd8902859dcf1a25e2c4d/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_STAGING_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/31d65817dab171432fcbd8902859dcf1a25e2c4d/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
+
+Current pack commit: a93c2195f811f9b21e8d437572efd089957d46d2
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+
+Production RESULT (applied):
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  GitHub commit: a93c2195f811f9b21e8d437572efd089957d46d2
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/a93c2195f811f9b21e8d437572efd089957d46d2/supabase/candidates/20261218233000_csp_company_issuer_questions_v1_rollback.sql
+
 ================================================================================
 IMPACT
 ================================================================================
@@ -70,14 +90,27 @@ IMPACT
 VERIFICATION (Staging after apply)
 ================================================================================
 1. Platform eligible catalog still returns the three Aipify tracks with
-   Aipify Group AS issuer identity.
-2. Company catalog issuer includes organization_id; org number/country remain
-   null when the tenant has none (fail closed, no cross-tenant copy).
+   Aipify Group AS issuer identity. PASS
+2. Company catalog issuer includes organization_id; org number remains
+   null when the tenant has none (fail closed, no cross-tenant copy). PASS
 3. Company Studio publish copies Studio questions into csp_academy_questions.
+   PASS
 4. Company publish creates or reuses an unpublished product_key mapping and
-   never maps to a platform product key.
-5. Suspended partners remain partner_not_eligible.
-6. Unauth rejected.
+   never maps to a platform product key. PASS
+5. Suspended partners remain partner_not_eligible. PASS
+6. Unauth rejected. PASS
+
+Staging merchant journey after SQL gates:
+  authorized seller membership via invite/accept PASS
+  company course publication and 15-question scoring PASS
+  company certification persist PASS
+  Aipify attribution remains blocked for unpublished company products PASS
+  company-branded A4/QR remain fail-closed without authorized organization number
+
+Production RESULT (this apply):
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_COMPANY_ISSUER_QUESTIONS_PRODUCTION_RESULT.text
+  OVERALL_COMPLETE=false
+  MERCHANT_COMPANY_JOURNEY_COMPLETE=false
 
 ================================================================================
 RELATED (separate approvals — do not apply under this pack)

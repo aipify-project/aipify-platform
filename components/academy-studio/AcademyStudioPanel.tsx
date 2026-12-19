@@ -164,9 +164,13 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
           </h2>
           <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <OverviewCard label={labels.overview.activeCourses} value={overview.active_courses} />
-            <OverviewCard label={labels.overview.certifiedUsers} value={overview.certified_users} />
-            <OverviewCard label={labels.overview.expiringCertifications} value={overview.expiring_certifications} />
-            <OverviewCard label={labels.overview.completionRate} value={`${overview.completion_rate}%`} />
+            {isCompanyPublisher ? null : (
+              <>
+                <OverviewCard label={labels.overview.certifiedUsers} value={overview.certified_users} />
+                <OverviewCard label={labels.overview.expiringCertifications} value={overview.expiring_certifications} />
+                <OverviewCard label={labels.overview.completionRate} value={`${overview.completion_rate}%`} />
+              </>
+            )}
             <OverviewCard label={labels.overview.coursesRequiringReview} value={overview.courses_requiring_review} />
             <OverviewCard label={labels.overview.recommendedImprovements} value={overview.recommended_improvements} />
           </dl>
@@ -224,16 +228,18 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         </section>
       ) : null}
 
-      {analytics && !isPartner ? (
+      {analytics && !isPartner && (!isCompanyPublisher || analytics.most_difficult_questions.length > 0) ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.analytics}</h2>
-          <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <OverviewCard label={labels.analytics.completionRate} value={`${analytics.completion_rate}%`} />
-            <OverviewCard label={labels.analytics.passRate} value={`${analytics.pass_rate}%`} />
-            <OverviewCard label={labels.analytics.averageScore} value={analytics.average_score} />
-            <OverviewCard label={labels.analytics.dropOffRate} value={`${analytics.module_drop_off_rate}%`} />
-            <OverviewCard label={labels.analytics.retraining} value={analytics.retraining_opportunities} />
-          </dl>
+          {isCompanyPublisher ? null : (
+            <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <OverviewCard label={labels.analytics.completionRate} value={`${analytics.completion_rate}%`} />
+              <OverviewCard label={labels.analytics.passRate} value={`${analytics.pass_rate}%`} />
+              <OverviewCard label={labels.analytics.averageScore} value={analytics.average_score} />
+              <OverviewCard label={labels.analytics.dropOffRate} value={`${analytics.module_drop_off_rate}%`} />
+              <OverviewCard label={labels.analytics.retraining} value={analytics.retraining_opportunities} />
+            </dl>
+          )}
           {analytics.most_difficult_questions.length > 0 ? (
             <div className="mt-4">
               <h3 className="text-sm font-medium text-gray-700">{labels.analytics.difficultQuestions}</h3>
@@ -305,7 +311,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         </section>
       ) : null}
 
-      {!isPartner && (center.audit ?? []).length > 0 ? (
+      {!isPartner && !isCompanyPublisher && (center.audit ?? []).length > 0 ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.audit}</h2>
           <ul className="mt-4 space-y-2 text-sm">
