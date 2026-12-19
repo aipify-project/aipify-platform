@@ -7,6 +7,10 @@ import {
 
 assert.equal(classifyPublicReferralToken("csp-e31836d28c3b"), "csp");
 assert.equal(classifyPublicReferralToken("north-studio"), "growth_partner");
+assert.equal(
+  classifyPublicReferralToken("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),
+  "merchant_referral",
+);
 assert.equal(classifyPublicReferralToken("email-salepartner"), "invalid");
 assert.equal(classifyPublicReferralToken("../evil"), "invalid");
 

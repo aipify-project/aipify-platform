@@ -192,11 +192,15 @@
     "missingCountry": "Company country is missing from the company profile.",
     "missingLogo": "Company logo is missing from Sales Partner recruitment branding.",
     "missingCurrency": "Currency is missing. Add a company product currency or a company finance default.",
-    "openCompanyProfile": "Open company profile",
+    "openCompanyProfile": "Update company profile",
     "openRecruitment": "Open recruitment branding",
     "openProducts": "Open company products",
     "requestChange": "Request a company profile change",
     "askKompis": "Ask Buddy for help",
-    "kompisPrompt": "Help me complete the missing company name, organization number, country, logo, and currency so company Academy certificates can be issued."
+    "kompisPrompt": "Help me complete the missing company name, organization number, country, logo, and currency so company Academy certificates can be issued.",
+    "selectProductFamily": "Product family for this course",
+    "productFamilyRequired": "Publish this course against one published company product family.",
+    "productFamilyCourseExists": "This product family already has a published company course.",
+    "noPublishedProducts": "Publish a company product before creating a seller course for that family."
   }
 }

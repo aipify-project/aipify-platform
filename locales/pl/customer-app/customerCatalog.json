@@ -192,11 +192,15 @@
     "missingCountry": "W profilu firmy brakuje kraju.",
     "missingLogo": "W identyfikacji rekrutacji Sales Partner brakuje logo firmy.",
     "missingCurrency": "Brakuje waluty. Dodaj walutę produktu firmy albo domyślną walutę finansową firmy.",
-    "openCompanyProfile": "Otwórz profil firmy",
+    "openCompanyProfile": "Zaktualizuj profil firmy",
     "openRecruitment": "Otwórz identyfikację rekrutacji",
     "openProducts": "Otwórz produkty firmy",
     "requestChange": "Poproś o zmianę profilu firmy",
     "askKompis": "Poproś Buddy o pomoc",
-    "kompisPrompt": "Pomóż mi uzupełnić brakującą nazwę firmy, numer organizacji, kraj, logo i walutę, aby można było wydać firmowe certyfikaty Akademii."
+    "kompisPrompt": "Pomóż mi uzupełnić brakującą nazwę firmy, numer organizacji, kraj, logo i walutę, aby można było wydać firmowe certyfikaty Akademii.",
+    "selectProductFamily": "Rodzina produktów dla tego kursu",
+    "productFamilyRequired": "Opublikuj ten kurs dla jednej opublikowanej rodziny produktów firmy.",
+    "productFamilyCourseExists": "Ta rodzina produktów ma już opublikowany kurs firmowy.",
+    "noPublishedProducts": "Opublikuj produkt firmy, zanim utworzysz kurs sprzedawcy dla tej rodziny."
   }
 }

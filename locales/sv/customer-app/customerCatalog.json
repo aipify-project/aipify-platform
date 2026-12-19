@@ -192,11 +192,15 @@
     "missingCountry": "Företagets land saknas i företagsprofilen.",
     "missingLogo": "Företagslogotyp saknas i rekryteringsvarumärket för Sales Partner.",
     "missingCurrency": "Valuta saknas. Ange valuta på en företagsprodukt eller en standardvaluta för företaget.",
-    "openCompanyProfile": "Öppna företagsprofil",
+    "openCompanyProfile": "Uppdatera företagsprofil",
     "openRecruitment": "Öppna rekryteringsvarumärke",
     "openProducts": "Öppna företagsprodukter",
     "requestChange": "Begär ändring av företagsprofil",
     "askKompis": "Fråga Kompis om hjälp",
-    "kompisPrompt": "Hjälp mig att fylla i saknat företagsnamn, organisationsnummer, land, logotyp och valuta så att företagets Academy-certifikat kan utfärdas."
+    "kompisPrompt": "Hjälp mig att fylla i saknat företagsnamn, organisationsnummer, land, logotyp och valuta så att företagets Academy-certifikat kan utfärdas.",
+    "selectProductFamily": "Produktfamilj för den här kursen",
+    "productFamilyRequired": "Publicera kursen mot en publicerad produktfamilj i företaget.",
+    "productFamilyCourseExists": "Den här produktfamiljen har redan en publicerad företagskurs.",
+    "noPublishedProducts": "Publicera en företagsprodukt innan du skapar en säljarkurs för den familjen."
   }
 }

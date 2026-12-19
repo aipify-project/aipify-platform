@@ -11,7 +11,7 @@ import {
 import { CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
 import { pickLocale } from "./academy/types";
 
-export type PublicReferralTokenKind = "csp" | "growth_partner" | "invalid";
+export type PublicReferralTokenKind = "csp" | "growth_partner" | "merchant_referral" | "invalid";
 
 const GP_SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
 
@@ -20,6 +20,7 @@ export function classifyPublicReferralToken(raw: string | null | undefined): Pub
   if (!token || token.includes("@") || token.includes(".") || token.includes("/")) return "invalid";
   if (token === "email-salepartner") return "invalid"; // static route owns this path
   if (isCspLinkCode(token)) return "csp";
+  if (/^[a-f0-9]{32}$/.test(token)) return "merchant_referral";
   if (GP_SLUG_RE.test(token) && !/^[0-9a-f]{8}-/.test(token)) return "growth_partner";
   return "invalid";
 }
@@ -92,6 +93,8 @@ export function remapReferralProductPath(input: {
       }) ?? null
     );
   }
+  // Merchant tokens are resolved by `/r/{token}/p/{productKey}` directly.
+  if (/^[a-f0-9]{32}$/.test(token)) return null;
   // Merchant-shaped tokens keep /r/.../p/... as a soft pass-through path only when
   // a destination can be composed without inventing a product catalog.
   if (resolveCspProductDestination(productKey) === null) return null;

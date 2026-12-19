@@ -8,6 +8,7 @@ import { SalesPartnerSellerSalesProductsPanel } from "@/components/app/sales-par
 import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { loadSellerAipifyCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-aipify-catalog-load";
 import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { loadSellerMerchantCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-merchant-catalog-load";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -41,6 +42,17 @@ export default async function SalesPartnerProductsAdminPage() {
     loadSellerAipifyCatalogForPanel({ supabase, locale }),
     loadSellerAuthorizedCompaniesForPanel({ supabase }),
   ]);
+  const merchantCatalog = await loadSellerMerchantCatalogForPanel({
+    supabase,
+    companies: authorizedCompanies,
+  });
+  const suspended =
+    catalog.aipifyLifecycle === "suspended_or_revoked" ||
+    catalog.partnerStatus === "suspended" ||
+    catalog.partnerStatus === "rejected" ||
+    catalog.partnerStatus === "terminated";
+  const sellerActive =
+    !suspended && (catalog.sellerActive || authorizedCompanies.length > 0);
 
   return (
     <Suspense
@@ -52,19 +64,26 @@ export default async function SalesPartnerProductsAdminPage() {
     >
       <SalesPartnerSellerSalesProductsPanel
         labels={labels}
-        sellerActive={catalog.sellerActive}
-        trackingReady={catalog.coreReady}
+        sellerActive={sellerActive}
+        trackingReady={catalog.coreReady || merchantCatalog.products.length > 0 || authorizedCompanies.length > 0}
         generalReferralToken={catalog.generalReferralToken}
         referralChannel={catalog.referralChannel}
-        products={catalog.products}
-        promoteAllowedByProductKey={catalog.promoteAllowedByProductKey}
-        certificationStatusByProductKey={catalog.certificationStatusByProductKey}
+        products={[...catalog.products, ...merchantCatalog.products]}
+        promoteAllowedByProductKey={{
+          ...catalog.promoteAllowedByProductKey,
+          ...merchantCatalog.promoteAllowedByProductKey,
+        }}
+        certificationStatusByProductKey={{
+          ...catalog.certificationStatusByProductKey,
+          ...merchantCatalog.certificationStatusByProductKey,
+        }}
         aipifyLifecycle={catalog.aipifyLifecycle}
         authorizedCompanies={authorizedCompanies}
         locale={locale}
         commissionVisible={
           catalog.aipifyLifecycle === "fully_eligible" ||
-          catalog.aipifyLifecycle === "approved_not_certified"
+          catalog.aipifyLifecycle === "approved_not_certified" ||
+          authorizedCompanies.length > 0
         }
       />
     </Suspense>

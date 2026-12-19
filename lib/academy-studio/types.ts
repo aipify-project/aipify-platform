@@ -150,6 +150,10 @@ export type AcademyStudioLabels = {
     requestChange: string;
     askKompis: string;
     kompisPrompt: string;
+    selectProductFamily: string;
+    productFamilyRequired: string;
+    productFamilyCourseExists: string;
+    noPublishedProducts: string;
   };
   youDecide: string;
 };
