@@ -15,7 +15,8 @@ https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2
 https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/sql-candidates/production_unused_test_account_cleanup_v3.recovery.sql
 https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
 https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT.text
-Pack commit: pending until this pack revision is pushed.
+Pack commit: f3e3dcc0b809e6643008f37e76767cb882e605ba
+https://github.com/aipify-project/aipify-platform/blob/f3e3dcc0b809e6643008f37e76767cb882e605ba/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V3_YES_PACK.text
 
 Apply order:
 1. Unused Production test-account cleanup V3 that removes unused fixture trust audit rows, re-enables the immutable trigger, then continues the same seller-preserving deletes
