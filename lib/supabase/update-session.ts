@@ -60,6 +60,7 @@ function persistExplicitLocaleCookie(
 export function withPathnameRequestHeaders(request: NextRequest): Headers {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-pathname", request.nextUrl.pathname);
+  requestHeaders.set("x-search", request.nextUrl.search);
   const explicit = readExplicitLocaleParam(request);
   if (explicit) {
     requestHeaders.set(EXPLICIT_LOCALE_HEADER, explicit);

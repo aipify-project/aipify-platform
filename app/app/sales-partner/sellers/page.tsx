@@ -9,6 +9,9 @@ export default async function SalesPartnerSellersAdminPage() {
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner/sellers");
   }
+  if (ctx.mode === "tenant_seller") {
+    redirect("/app/sales-partner/products");
+  }
   if (ctx.mode === "csp") {
     const PartnersProspects = (await import("@/app/partners/customers/prospects/page")).default;
     return <PartnersProspects />;

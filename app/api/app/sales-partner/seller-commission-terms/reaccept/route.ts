@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import {
   isDatabaseExecutionError,
-  requireReadyAppPortalContext,
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
@@ -43,6 +42,8 @@ function isMissingRpc(message: string | undefined): boolean {
  * Feature owner: CUSTOMER APP. Core RPC asserts active seller membership.
  * Consent must be explicit; version and locale must match the current published terms.
  * Program identity is resolved from Core — client program IDs are not trusted.
+ * Auth-only APP gate: invited merchant sellers may not have an APP organization.
+ * Core RPC still requires an active seller membership for auth.uid().
  * Does not use service role and does not bypass licensing or tenant isolation.
  */
 export async function POST(request: Request) {
@@ -54,9 +55,6 @@ export async function POST(request: Request) {
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
     }
-
-    const access = await requireReadyAppPortalContext(supabase);
-    if (!access.ok) return access.response;
 
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     const companyId = asUuid(body?.company) ?? asUuid(body?.organizationId);

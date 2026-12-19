@@ -11,6 +11,15 @@ export function isSalesPartnerAppSurface(pathname: string | null | undefined): b
   return pathname === "/app/sales-partner" || pathname.startsWith("/app/sales-partner/");
 }
 
+/** Invite accept must remain reachable for authenticated invitees without an APP org. */
+export function isSalesPartnerInviteAcceptSurface(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return (
+    pathname === "/app/sales-partner/invite/accept" ||
+    pathname.startsWith("/app/sales-partner/invite/accept/")
+  );
+}
+
 /**
  * Pure APP layout branch selector.
  * Only ready / subscription_inactive / license_inactive keep the APP shell.

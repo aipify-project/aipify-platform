@@ -29,11 +29,13 @@ assert.match(apiSrc, /consent_required/);
 assert.match(apiSrc, /Unauthorized/);
 assert.match(apiSrc, /idempotency_required/);
 assert.doesNotMatch(apiSrc, /termsAccepted:\s*true\s*,\s*$/m);
+assert.doesNotMatch(apiSrc, /requireReadyAppPortalContext/);
 
 const viewSrc = readFileSync(sellerView, "utf8");
 assert.match(viewSrc, /reacceptanceRequired/);
 assert.match(viewSrc, /organizationId/);
 assert.match(viewSrc, /programId/);
+assert.doesNotMatch(viewSrc, /requireReadyAppPortalContext/);
 
 const panelSrc = readFileSync(panel, "utf8");
 assert.match(panelSrc, /seller-commission-terms\/reaccept/);

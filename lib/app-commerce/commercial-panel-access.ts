@@ -27,6 +27,7 @@ import {
   type CommercialEntitlementState,
 } from "@/lib/sales-partner-commercial-product/commercial-entitlement-state";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { resolveCommerceOrganizationId } from "./resolve-tenant";
 
 export type CommercialPanelAccess =
@@ -44,9 +45,9 @@ export type CommercialPanelAccess =
   | {
       kind: "allowed";
       /** Surface selected for this request (not a mutually exclusive identity). */
-      source: "csp" | "growth" | "tenant_commercial";
+      source: "csp" | "growth" | "tenant_commercial" | "tenant_seller";
       /** All authorized program types for this session. */
-      authorizedSources: Array<"csp" | "growth" | "tenant_commercial">;
+      authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller">;
       userId: string;
       organizationId: string | null;
       maxActiveSellers: number | null;
@@ -203,7 +204,9 @@ function buildCommercialAllowed(
   },
 ): Extract<CommercialPanelAccess, { kind: "allowed" }> {
   const cspSource = opts?.cspSource ?? null;
-  const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = ["tenant_commercial"];
+  const authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller"> = [
+    "tenant_commercial",
+  ];
   if (cspSource) authorizedSources.unshift(cspSource);
 
   const programs = [
@@ -287,7 +290,9 @@ const resolveCommercialPanelAccessCached = cache(
         cspSource: "csp" | "growth",
         commercialLane: CommercialLane,
       ): Extract<CommercialPanelAccess, { kind: "allowed" }> {
-        const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = [cspSource];
+        const authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller"> = [
+          cspSource,
+        ];
         if (commercialLane.mayOperate) authorizedSources.push("tenant_commercial");
         return {
           kind: "allowed",
@@ -419,11 +424,34 @@ const resolveCommercialPanelAccessCached = cache(
         programs,
       });
 
-      const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = [];
+      const authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller"> = [];
       if (cspSource) authorizedSources.push(cspSource);
       if (commercialLane.mayOperate) authorizedSources.push("tenant_commercial");
 
       if (authorizedSources.length === 0) {
+        const merchantSellerCompanies = await loadSellerAuthorizedCompaniesForPanel({
+          supabase,
+        });
+        if (merchantSellerCompanies.length > 0) {
+          return {
+            kind: "allowed",
+            source: "tenant_seller",
+            authorizedSources: ["tenant_seller"],
+            userId: user.id,
+            organizationId: merchantSellerCompanies[0]?.companyId ?? null,
+            maxActiveSellers: null,
+            activeSellerCount: null,
+            pendingInvitationCount: null,
+            licenseLevelKey: null,
+            programId: null,
+            programContext: buildAppProgramContextSnapshot({
+              organizationId: merchantSellerCompanies[0]?.companyId ?? null,
+              programs: [],
+            }),
+            entitlementState: "ACTIVE",
+          };
+        }
+
         if (cspUnauthorized && !commercialLane.organizationId) return { kind: "unauthorized" };
 
         // Definitive commercial unlicensed (resolved Core read) must not be masked by a
@@ -484,7 +512,7 @@ const resolveCommercialPanelAccessCached = cache(
         };
       }
 
-      let source: "csp" | "growth" | "tenant_commercial";
+      let source: "csp" | "growth" | "tenant_commercial" | "tenant_seller";
       if (commercialLane.mayOperate) {
         source = "tenant_commercial";
       } else if (preferKey === "growth_partners" && cspSource) {

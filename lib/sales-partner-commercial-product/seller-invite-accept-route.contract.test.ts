@@ -48,6 +48,17 @@ assert.match(apiSrc, /accept_sales_partner_seller_invitation/);
 assert.match(apiSrc, /423/);
 assert.doesNotMatch(apiSrc, /p_raw_token|plaintext.?token/i);
 
+const layout = readFileSync(
+  join(process.cwd(), "app/app/sales-partner/layout.tsx"),
+  "utf8",
+);
+assert.match(layout, /isSalesPartnerInviteAcceptSurface/);
+assert.match(layout, /getAuthenticatedUserFromSession/);
+
+const appLayout = readFileSync(join(process.cwd(), "app/app/layout.tsx"), "utf8");
+assert.match(appLayout, /salesPartnerGuestSurface/);
+assert.match(appLayout, /isSalesPartnerAppSurface/);
+
 const sellersApi = readFileSync(
   join(process.cwd(), "app/api/app/sales-partner/sellers/route.ts"),
   "utf8",

@@ -19,6 +19,9 @@ export default async function SalesPartnerMessagesPage() {
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner/messages");
   }
+  if (ctx.mode === "tenant_seller") {
+    redirect("/app/sales-partner/products");
+  }
   if (ctx.mode === "csp") {
     const PartnersMessages = (await import("@/app/partners/account/messages/page")).default;
     return <PartnersMessages />;

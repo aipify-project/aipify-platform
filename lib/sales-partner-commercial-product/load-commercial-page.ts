@@ -17,6 +17,7 @@ export type CommercialPageContext =
   | { mode: "temporarily_unavailable"; entitlementState: CommercialEntitlementState }
   | { mode: "activation_pending"; entitlementState: CommercialEntitlementState }
   | { mode: "csp" }
+  | { mode: "tenant_seller" }
   | {
       mode: "tenant_commercial";
       licenseActive: true;
@@ -59,6 +60,9 @@ export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageCo
 
   if (access.source === "csp" || access.source === "growth") {
     return { mode: "csp" };
+  }
+  if (access.source === "tenant_seller") {
+    return { mode: "tenant_seller" };
   }
 
   const locale = await getLocale();

@@ -23,6 +23,9 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner");
   }
+  if (ctx.mode === "tenant_seller") {
+    redirect("/app/sales-partner/products");
+  }
   if (ctx.mode === "csp") {
     const PartnersHome = (await import("@/app/partners/page")).default;
     const locale = await getLocale();
