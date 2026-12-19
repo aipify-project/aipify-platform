@@ -109,3 +109,25 @@ YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 Do not apply these without the exact tokens.
 Do not rewrite Production owner identity.
 Do not fabricate Production terms, landing, sales, payments, or seller memberships.
+
+GIT_COMMIT_SHA: 28212a869c1cf9bf4773069e33f88414f51d3257
+GITHUB_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+GITHUB_PROJECTION_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
+GITHUB_PROJECTION_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.rollback.sql
+GITHUB_PROJECTION_VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.verify.sql
+GITHUB_WAITLIST_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+GITHUB_WAITLIST_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
+GITHUB_EMAIL_TRANSPORT:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/lib/sales-partner-commercial-product/seller-invite-staging-transport.ts
+GITHUB_EMAIL_EVIDENCE:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/scripts/staging/sp-seller-invite-email-transport-evidence.json
+GITHUB_EMAIL_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/28212a869c1cf9bf4773069e33f88414f51d3257/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK.text
