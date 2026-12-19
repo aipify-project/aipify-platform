@@ -1,5 +1,5 @@
 AIPIFY — AGENT 7 — ACADEMY STAGING CORE PARITY FUNCTIONAL CLOSURE V3 RESULT
-19 December 2026 | V4 delta: AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_PRODUCTION_CLOSURE_V4
+20 December 2026 | V4 delta: AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_PRODUCTION_CLOSURE_V4
 
 STAGING_SCHEMA_DEPENDENCIES_VERIFIED=GREEN
 STAGING_SQL_APPLIED=GREEN
@@ -25,16 +25,17 @@ OWNER_E2E=BLOCKED
 OVERALL_COMPLETE=false
 AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
 
-STAGING_DASHBOARD_READINESS_PASS=BLOCKED
-STAGING_LEARNER_IDENTITY_PASS=BLOCKED
+STAGING_DASHBOARD_READINESS_PASS=PASS
+STAGING_LEARNER_IDENTITY_PASS=PARTIAL
 PENDING_APPLICANT_ACADEMY_PASS=BLOCKED
-EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=BLOCKED
+EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=PASS
 APPROVAL_CERTIFICATION_SEPARATE_GATES_PASS=PARTIAL
 CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PARTIAL
 PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=BLOCKED
 
 Owner quoted:
   YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_STAGING_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2
 
 Staging V3 SQL was applied with the approved checksums. VERIFY passed.
 Staging functional E2E passed seed-stop, category, general course,
@@ -46,6 +47,8 @@ writes that null into decision_explanations.summary.
 Production V3 SQL was not applied. Applying the original V3 pack to
 Production would replace the live numeric readiness score with null and
 is unsafe. Production YES is withheld.
+
+Staging V2 follow-up later restored numeric readiness. See section 9.
 
 No merchant identity, organization number, product, membership, course
 publication, certificate, or notification was invented for Production.
@@ -206,9 +209,9 @@ That V1 token must not be used. V4 source review replaced the V1 pack.
 7. REMAINING HANDOFF
 ================================================================================
 Owner SQL:
-  quote the exact Staging V2 token in section 8. This RESULT is not that
-  YES. Production apply stays blocked until Staging V2 gates pass and a
-  safe Production combined artifact exists.
+  Staging V2 token was quoted and applied. See section 9.
+  Production apply stays blocked until remaining Staging gates pass and a
+  safe Production combined artifact exists. This RESULT is not Production YES.
 
 Agent 1:
   keep approval and sales-right writers separate from Academy learner
@@ -237,14 +240,15 @@ key. Record did not require or consume a certification session or the
 exact issued question set. Rollback restores failing V3 null metrics.
 V1 files remain immutable and unapplied. Do not reuse V1 tokens.
 
-V2 candidate pack, not applied:
+V2 candidate pack:
   docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
   FORWARD SHA256 b35eed09005168f75ed784fb5824d052114d29849352106a65a0d7e83bc425ec
   VERIFY  SHA256 ac2de139847c71496d9b19609f6ff4635a69df83339d8669c963bdc737905b5e
   ROLLBACK SHA256 818fa7adaf678717ecd60e24bc9ee9bf1d8c9b8c40e4932989f4bd29f597e87c
 
-Required Staging token, not received:
+Staging token quoted and applied on Staging only:
   YES_STAGING_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2
+Production was not applied. There is no Production token in this pack.
 Artifact commit: ebaad34467c74d7b2dff1afaeb96f043db8f4d25
 FORWARD
   https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2.sql
@@ -264,7 +268,7 @@ Readonly receipts 19.12.2026 after ordinary merge, no PII:
   readiness numeric true, training identity false, session questions
   RPC false, attempts partner_id still NOT NULL, issued_positions absent,
   keys 3 / questions 65, growth profiles 1, pending public applications 1.
-  V2 SQL was not applied.
+  V2 SQL was not applied at that earlier receipt. Section 9 records the later Staging apply.
 
 Ordinary repair in this V4 pass:
   pending and membership learners stay on Academy without sales rights
@@ -277,48 +281,146 @@ Ordinary repair in this V4 pass:
   ready-to-sell copy only when Agent 1 dual gate grants sales rights
   company membership does not grant Aipify seller rights
 
-Ordinary V4 code is merged and LIVE on both Production aliases. Until
-the V2 pack is applied, live Core catalog and exam start still return
-partner_not_found for pending applicants and membership-only sellers.
-Ordinary UI shows an honest retry, not a blank success catalog.
+Ordinary V4 code is merged and LIVE on both Production aliases. Production
+Core identity SQL is still unapplied, so Production catalog and exam
+start still return partner_not_found for pending applicants and
+membership-only sellers. Ordinary UI shows an honest retry, not a blank
+success catalog.
+
+Gate status after Staging V2 apply is in section 9. Historical gate
+status before that apply remains BLOCKED/PARTIAL as recorded above.
+
+Do not ask the owner to register a new user until remaining Staging
+gates pass and the Agent 1/2/3 chain is ready. Agent 2 owns any later
+cleanup of the named live test registration. Agent 7 does not delete by
+email or ID.
+
+OVERALL_COMPLETE=false.
+
+================================================================================
+9. STAGING V2 APPLY AND FUNCTIONAL E2E
+================================================================================
+Owner quoted:
+  YES_STAGING_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2
+
+Checksums matched the YES pack and origin/main:
+  FORWARD  b35eed09005168f75ed784fb5824d052114d29849352106a65a0d7e83bc425ec
+  VERIFY   ac2de139847c71496d9b19609f6ff4635a69df83339d8669c963bdc737905b5e
+  ROLLBACK 818fa7adaf678717ecd60e24bc9ee9bf1d8c9b8c40e4932989f4bd29f597e87c
+
+Staging auedugihkduoaikfusqe preflight:
+  V3 VERIFY still held
+  V2 VERIFY failed as expected: _csp_academy_training_identity missing
+  growth profiles 0 · pending public 0
+  3 platform keys / 65 questions
+
+FORWARD apply on Staging only succeeded. Production was not applied.
+VERIFY after apply, and again after functional E2E:
+  readiness_numeric true · readiness_not_null true
+  dashboard/briefing seed stopped
+  training_identity true · identity_relation_scoped true
+  catalog/begin/record/session questions/end session bound to identity
+  record requires session and issued set · scores text answers
+  attempts/certs partner_id nullable · issued_positions present
+  preserved keys 3 · questions 65
+
+Production qbcqoixhrvhnuwphefvw after this Staging apply:
+  seed-on-read still present · numeric readiness still present
+  training_identity false · session_questions_rpc false
+  attempts partner_id still NOT NULL · issued_positions absent
+  keys 3 / questions 65 · growth profiles 1 · pending public 1
+
+Staging dashboard, valid customers tenant 063c4962 · auth8 16649acd:
+  get_academy_dashboard readiness_score 20 · participation_pct 0
+  generate_academy_briefing ok
+  academy_courses 0 and academy_learning_paths 0 before and after
+  Empty participation stays 0. Readiness uses least(100, participation + 20).
+  One earlier dashboard user failed academy_settings_tenant_id_fkey because
+  that user's presence tenant was not a customers.id. That is fixture
+  tenant mismatch, not a null-readiness regression.
+
+Staging exam integrity, active CSP auth8 0a155f60:
+  no-session record exam_session_required
+  practice begin ok issued 20 · practice record exam_session_required
+  certification begin ok issued 20 · resume same issued set
+  session questions 20 · answer_key leaked false
+  mismatch invalid_exam_size
+  manipulated client score 100 ignored · server score 0 · passed false
+  replay exam_session_required
+  certs unchanged 8
+  kompis_web issued 15 · abandon ok · submit after abandon exam_session_required
+  expired unused session record exam_session_required
+  grants: authenticated catalog/begin/record/questions true
+  identity helper not granted to authenticated · anon catalog false
+
+Staging learner identity:
+  active CSP catalog ok · platform courses 4 including one Studio general course
+  membership-only auth with authorized company last8 0000a001:
+    identity ok · aipify_training false · company_training true
+    platform courses 0 · platform begin partner_not_eligible
+    company courses 0 because that company has no published company course
+    foreign published company course begin course_not_authorized
+  membership-only auth with membership row and authorized_count 0:
+    identity partner_not_found · catalog partner_not_found
+  terminated CSP plus membership auth8 16649acd:
+    aipify_training false · company_training true
+    company courses 1 · platform courses 0
+    platform begin partner_not_eligible
+    company exam begin ok issued 15 · resume same set · questions 15
+    answer_key leaked false · mismatch invalid_exam_size
+    fail persist found true score 0 passed false · replay exam_session_required
+  suspended CSP with membership: aipify denied · company_training true
+    published foreign company course not authorized
+  terminated without membership: partner_not_eligible
+  unrelated auth: partner_not_found
+  CSP status counts unchanged · 3/65 preserved
+
+Pending applicant:
+  Staging growth_partner_app_profiles 0. No pending fixture was created.
+
+Company A4/QR/signature after a real pass was not run. E2E persisted
+fail attempts only. Certificates stayed 8. Sales rights were not opened.
+Suspended sellers were not reactivated. No identities were deleted.
 
 Gate status this pass:
-  STAGING_DASHBOARD_READINESS_PASS=BLOCKED
-    environment Staging · V2 SQL not applied · dashboard still null readiness
-  STAGING_LEARNER_IDENTITY_PASS=BLOCKED
-    environment Staging · live catalog still partner_not_found
+  STAGING_DASHBOARD_READINESS_PASS=PASS
+    environment Staging · revision V2 applied · readiness 20 · participation 0
+  STAGING_LEARNER_IDENTITY_PASS=PARTIAL
+    environment Staging · CSP, membership, blocked-relation identity proven
+    pending public applicant fixture absent
   PENDING_APPLICANT_ACADEMY_PASS=BLOCKED
-    environment Staging/Production · Core identity pack not applied
+    environment Staging · growth profiles 0 · no fixture invented
   MERCHANT_MEMBERSHIP_ONLY_ACADEMY_FUNCTIONAL=BLOCKED
-    environment Staging · live catalog still partner_not_found
-  EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=BLOCKED
-    candidate SQL only · live record still has no session consume
+    environment Staging · membership-only identity and Aipify deny proven
+    membership-only company has no published company course
+  EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=PASS
+    environment Staging Core · session, issued set, server score, replay,
+    practice, expiry, abandon, no answer-key leak
   APPROVAL_CERTIFICATION_SEPARATE_GATES_PASS=PARTIAL
-    ordinary dual-gate helper present · live pending journey blocked on SQL
+    fail persist issued no cert · sales stayed closed
+    pending pass-before-approval journey still blocked
   CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PARTIAL
-    ordinary verify/download look up learner_auth_user_id · Core columns absent
+    company issuer legal name present · relation-scoped catalog/exam proven
+    pass certificate / A4 / QR not issued in this E2E
   DELETED_TEST_CERTIFICATE_SCOPE_RECONCILED=PARTIAL
     Agent 7 did not delete or restore identities · Agent 2 owns cleanup
   PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=BLOCKED
     Production V3 withheld · V2 pack cannot apply alone
+  STAGING_FULL_FUNCTIONAL_E2E=BLOCKED
+    pending applicant and membership-only company course remain blocked
   AUTHENTICATED_PRODUCTION_E2E=BLOCKED
   OWNER_E2E=BLOCKED
   OVERALL_COMPLETE=false
   AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
 
-Current origin/main at this RESULT rewrite: cebfd939e452290e6576e1b0a5bb070d492c0a32
-APP i18n release vs f5c93ace2bdb63ba027f92130d4d990f87ac279e:
-  PASS · 83954 known missing keys · 0 new · 0 resolved
-Strict global APP i18n: FAIL (existing es/pl/uk debt) · exit 1
-Targeted Academy tests: 111 pass · 1 pre-existing studio-catalog-sync mismatch on origin/main
-Typecheck: PASS
-PR #1218 CI: Vercel Preview Comments pass · both Vercel projects pass
-Authenticated Production Academy E2E remains blocked: no owner session
-in this pass, and Core identity SQL is still unapplied.
+Production combined activation pack is withheld. Staging functional E2E
+is not full PASS while pending-applicant and membership-only company
+course journeys cannot be proven. Do not apply original V3 Production
+SQL. Do not apply this V2 pack alone on Production. Do not reuse the
+Staging V2 token on Production or on changed files.
 
-Do not ask the owner to register a new user until Staging V2 PASS and
-the remaining Agent 1/2/3 chain is ready. Agent 2 owns any later cleanup
-of the named live test registration. Agent 7 does not delete by email
-or ID.
+Current origin/main at this RESULT rewrite: 5e5965c066d39268923e0868ad189d85af648991
+Authenticated Production Academy E2E remains blocked: no owner session
+in this pass, and Production Core identity SQL is still unapplied.
 
 OVERALL_COMPLETE=false.
