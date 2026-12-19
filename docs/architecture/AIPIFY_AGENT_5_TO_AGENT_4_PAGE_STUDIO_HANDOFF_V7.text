@@ -1,0 +1,35 @@
+AIPIFY AGENT 5 → AGENT 4 — PAGE STUDIO BLOCK HANDOFF V7
+Date: 2026-12-16
+From: Agent 5 | To: Agent 4
+Status: COORDINATION — no fixture-as-LIVE embeds
+
+════════════════════════════════════════════════════════════════════════
+REQUESTED PAGE STUDIO SURFACES
+════════════════════════════════════════════════════════════════════════
+
+1) booking_service_page_block
+   productKey: aipify_booking
+   writersReady: true (V7 Token B applied)
+   gate: entitlement + Agent 4 publish
+
+2) rental_asset_catalog_block
+   productKey: aipify_rental
+   schemaReady: false until Token C + flag flip
+   gate: entitlement + Agent 4 publish
+
+3) shared_availability_calendar_embed
+   projectionCodeReady: true
+   runtimeVerified: false
+   API contract: GET /api/booking-rental/calendar?from=&to=
+   evidenceSource must be durable_sql — never fixture_explicit as LIVE
+
+════════════════════════════════════════════════════════════════════════
+BLOCKERS
+════════════════════════════════════════════════════════════════════════
+
+page_studio_publish_requires_a4 · no_fixture_as_live_embed · rental_schema_pending_yes
+
+Code: buildAgent4PageStudioHandoff()
+Packet: GET /api/booking-rental/peer-readiness
+
+END.

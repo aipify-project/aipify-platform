@@ -1,0 +1,33 @@
+AIPIFY AGENT 5 → AGENT 2 — KOMPIS CUSTOMER WORKFLOW HANDOFF V7
+Date: 2026-12-16
+From: Agent 5 | To: Agent 2
+Status: COORDINATION — Website Kompis public chain remains FROZEN
+
+Do not edit Website Kompis public-chain protected files from this handoff.
+
+════════════════════════════════════════════════════════════════════════
+REQUESTED CUSTOMER WORKFLOWS (APP / Kompis Bedrift surfaces)
+════════════════════════════════════════════════════════════════════════
+
+1) booking_create_hold
+   Ready when: booking writers applied (TRUE) + entitlement
+   API: POST /api/booking/v2/reservations
+
+2) rental_hold_and_handover
+   Ready when: rental Token C applied + RENTAL_DURABLE_SCHEMA_APPLIED flipped
+   API: POST /api/rental/v1/reservations  actions: hold | transition | handover | maintenance
+
+3) shared_calendar_busy_blocks
+   Ready when: booking and/or rental durable rows exist
+   API: GET /api/booking-rental/calendar?from=&to=
+
+════════════════════════════════════════════════════════════════════════
+BLOCKERS
+════════════════════════════════════════════════════════════════════════
+
+entitlement_inactive · rental_schema_pending_yes · authorized_customer_workflow_smoke_pending
+
+Code: buildAgent2KompisWorkflowHandoff()
+Packet: GET /api/booking-rental/peer-readiness
+
+END.

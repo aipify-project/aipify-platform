@@ -1,7 +1,7 @@
-AIPIFY AGENT 5 → AGENT 1 — FAMILY READINESS HANDOFF V7
+AIPIFY AGENT 5 → AGENT 1 — FAMILY READINESS HANDOFF V7 (CONTINUATION)
 Date: 2026-12-16
 From: Agent 5 | To: Agent 1
-Status: COORDINATION — checkout CLOSED
+Status: COORDINATION — checkout CLOSED — preserve 24 Stripe bindings
 Booking may progress before Rental when independently ready.
 
 ════════════════════════════════════════════════════════════════════════
@@ -17,16 +17,24 @@ FAMILY READINESS (ACTUAL)
 
 BOOKING
   Production overlap SQL: APPLIED (V6)
-  Durable writer RPCs: PREPARED (V7 candidate — not applied)
-  Schema/RPC ready for smoke: false until writers YES + staging overlap
+  Durable writer RPCs: APPLIED Staging+Production (V7 Token B)
+  Schema/RPC ready for smoke: true (writersReady)
   Entitlement/menu/smoke: false
   Native routes: /app/appointments · nav appointmentBookingEngine
+  Durable API: /api/booking/v2/reservations
 
 RENTAL
-  Shared overlap: Production yes / Staging no
-  Rental-specific durable inventory/fulfillment schema: NOT YET (booking_v2 alone insufficient)
+  Shared Booking writers: APPLIED
+  Rental-specific durable schema: PREPARED candidate — NOT APPLIED
+  Token C YES pack: docs/architecture/AIPIFY_AGENT_5_V7_RENTAL_CALENDAR_CONNECT_CONDITIONAL_OWNER_YES_PACK.text
   Entitlement/menu/smoke: false
   Native routes: /app/rental · nav aipifyRentalEngine
+  Durable API (fail-closed): /api/rental/v1/reservations
+
+CALENDAR
+  Shared projection code: READY
+  Runtime verified: false until durable rows exist + smoke
+  API: GET /api/booking-rental/calendar?from=&to=
 
 Hotel example: Booking Pro 30 + Rental Starter 15 = separate caps, shared physical locks when explicit.
 
@@ -37,8 +45,10 @@ A1 ACTIONS REQUESTED
 1. Keep 24 bindings; do not open checkout until family readiness + owner purchase YES.
 2. No manual license/role insertion for owner demos.
 3. Coordinate authorized staging Stripe test payment → entitlement → menu per family independently.
-4. Demo pilot org per A1 rules (not AIP-000002) when ready.
+4. Booking family can smoke after entitlement without waiting for Rental Token C.
+5. Demo pilot org per A1 rules (not AIP-000002) when ready.
 
 Code contract: buildAgent1FamilyReadinessHandoff()
+Packet: GET /api/booking-rental/peer-readiness
 
 END.

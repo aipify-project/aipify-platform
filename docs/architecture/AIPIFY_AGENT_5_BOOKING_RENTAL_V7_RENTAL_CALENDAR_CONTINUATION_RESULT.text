@@ -1,0 +1,86 @@
+AIPIFY AGENT 5 — V7 CONTINUATION RESULT (Rental + Calendar + Peers + YES pack)
+Date: 2026-12-16
+Branch: agent/booking-rental-calendar-connect-durable-runtime-v7-20261216
+Commit: 4368ce8af091b278e1dfbf40c747fdeaec4d99e0
+PR: https://github.com/aipify-project/aipify-platform/pull/1026
+Authority: Accept completed V7 Booking writers; continue V7 without new foundation
+OVERALL_COMPLETE=false
+CHECKOUT_OPEN=false
+BOOKING_SQL_REAPPLIED=false
+STRIPE_24_REBOUND=false
+FIXTURE_AS_LIVE=false
+
+════════════════════════════════════════════════════════════════════════
+ACCEPTED PRIOR STATE
+════════════════════════════════════════════════════════════════════════
+
+Booking overlap Production (V6) + Staging (V7 Token A): APPLIED
+Booking durable writers Staging+Production (V7 Token B): APPLIED
+Staging writers runtime verify: PASS (prior evidence)
+BOOKING_V2_DURABLE_WRITERS_APPLIED=true
+BOOKING_DURABLE_RUNTIME_VERIFIED=true (flag mirrors writers applied)
+RENTAL_DURABLE_SCHEMA_APPLIED=false (await Token C)
+
+════════════════════════════════════════════════════════════════════════
+DELIVERED THIS CONTINUATION
+════════════════════════════════════════════════════════════════════════
+
+1) RENTAL DURABLE (code + SQL candidates — not applied)
+   Forward: supabase/migrations/candidates/20261216140000_rental_v1_durable_runtime_v7.sql
+   SHA256: 665fcbe4b6fb439c1a1b84d00aa78a337a29d1ea527f00e5c2e036f683172778
+   Rollback SHA256: 4206b7099a5ffa7cf718d0a2b835d993e20d3478ff7f6c1389bd5fe551b16362
+   Verify SHA256: f39d363f26d7ba116d511ff2b331d2355dcebf5218aaa90d80ad3985f338882f
+   Inventory · reservations · maintenance · handover · availability busy gate
+   Cross-product lock via booking_v2_resource_overlap_exists when canonical_resource_id set
+   Fail-closed repository: lib/aipify-booking-rental/v7/rental-durable-repository.ts
+   API: POST /api/rental/v1/reservations (503 until Token C)
+
+2) SHARED CALENDAR RUNTIME
+   lib/aipify-booking-rental/v7/shared-calendar-runtime.ts
+   Projects Booking durable list + Rental calendar blocks
+   API: GET /api/booking-rental/calendar?from=&to=
+   CALENDAR_RUNTIME_VERIFIED=false until authorized Staging smoke with durable rows
+
+3) PEER HANDOFFS
+   Agent 1: docs/architecture/AIPIFY_AGENT_5_TO_AGENT_1_BOOKING_RENTAL_FAMILY_READINESS_HANDOFF_V7.text
+   Agent 2: docs/architecture/AIPIFY_AGENT_5_TO_AGENT_2_KOMPIS_WORKFLOW_HANDOFF_V7.text
+   Agent 4: docs/architecture/AIPIFY_AGENT_5_TO_AGENT_4_PAGE_STUDIO_HANDOFF_V7.text
+   Packet API: GET /api/booking-rental/peer-readiness
+   Website Kompis public chain: FROZEN (no edits)
+
+4) CONNECT / WIX READINESS
+   buildConnectWixOperationalMatrix() — robots OFF, Wix LIVE gated
+   remainingOwnerYes: CONNECT_ROBOTS · WIX_CREDENTIALS · WIX_LIVE_WEBHOOKS · WIX_MARKETPLACE
+
+5) CONSOLIDATED CONDITIONAL YES PACK
+   docs/architecture/AIPIFY_AGENT_5_V7_RENTAL_CALENDAR_CONNECT_CONDITIONAL_OWNER_YES_PACK.text
+   Token C Staging → Staging runtime → Token C Production
+   Token D Connect robots (optional)
+   Token E Wix LIVE slices
+   Staging project: auedugihkduoaikfusqe
+   Production project: qbcqoixhrvhnuwphefvw
+
+════════════════════════════════════════════════════════════════════════
+VERIFICATION
+════════════════════════════════════════════════════════════════════════
+
+Unit: npx tsx --test lib/aipify-booking-rental/durable-runtime-v7.test.ts → 6/6 PASS
+Typecheck: Agent 5 booking/rental/calendar paths CLEAN
+  Pre-existing on origin/main (out of lane): lib/email-studio/* EmailStudioAuthDenial / role_required
+No Booking SQL apply · no Stripe rebind · no Production rental apply
+
+════════════════════════════════════════════════════════════════════════
+REMAINING FOR OVERALL_COMPLETE
+════════════════════════════════════════════════════════════════════════
+
+Exact YES Token C Staging + runtime smoke
+Flip RENTAL_DURABLE_SCHEMA_APPLIED after Staging PASS
+Token C Production
+Agent 1 entitlement/menu/purchase activation (separate YES)
+Agent 2 Kompis workflow smoke (after entitlement)
+Agent 4 Page Studio publish (after entitlement)
+Connect robots / Wix LIVE (Tokens D/E)
+Checkout open (separate owner YES)
+Owner visual QA
+
+END.

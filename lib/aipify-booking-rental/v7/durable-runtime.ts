@@ -11,7 +11,7 @@ import { CHECKOUT_OPEN_FOR_BOOKING_RENTAL } from "../v5/commercial-activation";
  */
 export const BOOKING_V2_DURABLE_WRITERS_APPLIED = true as const;
 
-/** Rental-specific durable inventory/fulfillment schema — not booking_v2 alone. */
+/** Rental-specific durable inventory/fulfillment schema — flip only after YES + Staging verify. */
 export const RENTAL_DURABLE_SCHEMA_APPLIED = false as const;
 
 export const V7_STAGING_PROJECT_REF = "auedugihkduoaikfusqe" as const;
@@ -30,7 +30,7 @@ export const V7_SQL_ARTIFACTS = {
     "supabase/migrations/candidates/20261216120000_booking_v2_durable_runtime_writers_v7.verify.sql",
   writersVerifySha256:
     "6845350aa9bdf7134e9c296b0184d394544252d0f311846d3d9da364c548a22c",
-  /** Sealed V6 overlap bytes — staging still missing table. */
+  /** Sealed V6 overlap bytes — do not reapply. */
   overlapForwardPath:
     "supabase/migrations/candidates/20261215140000_booking_reservation_overlap_safety_v2.sql",
   overlapForwardSha256:
@@ -39,6 +39,18 @@ export const V7_SQL_ARTIFACTS = {
     "ef4560d43435affd413105b6f4b589e73b24869eb0703524d1481d39ae51eb31",
   overlapVerifySha256:
     "dd853190c1037e02901b77f51d87f7eff3dfa3691cd7b1d5086212f430b21b60",
+  rentalForwardPath:
+    "supabase/migrations/candidates/20261216140000_rental_v1_durable_runtime_v7.sql",
+  rentalForwardSha256:
+    "665fcbe4b6fb439c1a1b84d00aa78a337a29d1ea527f00e5c2e036f683172778",
+  rentalRollbackPath:
+    "supabase/migrations/candidates/20261216140000_rental_v1_durable_runtime_v7.rollback.sql",
+  rentalRollbackSha256:
+    "4206b7099a5ffa7cf718d0a2b835d993e20d3478ff7f6c1389bd5fe551b16362",
+  rentalVerifyPath:
+    "supabase/migrations/candidates/20261216140000_rental_v1_durable_runtime_v7.verify.sql",
+  rentalVerifySha256:
+    "f39d363f26d7ba116d511ff2b331d2355dcebf5218aaa90d80ad3985f338882f",
   writersApplied: BOOKING_V2_DURABLE_WRITERS_APPLIED,
   productionOverlapApplied: BOOKING_DURABLE_SAFETY_VERIFIED,
   /** Flipped after Staging Token A apply+verify 2026-12-16. */
@@ -47,6 +59,9 @@ export const V7_SQL_ARTIFACTS = {
   stagingWritersApplied: true,
   /** Flipped after Production Token B writers apply+verify 2026-12-16. */
   productionWritersApplied: true,
+  /** Remains false until Token C Staging apply + runtime verify. */
+  stagingRentalSchemaApplied: false,
+  productionRentalSchemaApplied: false,
 } as const;
 
 export type EvidenceSource =
@@ -82,7 +97,7 @@ export function buildV7RuntimeFlags(): FamilyRuntimeFlags {
     MERGED: false,
     PRODUCTION_DEPLOYED: "unknown",
     PRODUCTION_OVERLAP_SQL_APPLIED: BOOKING_DURABLE_SAFETY_VERIFIED,
-    BOOKING_DURABLE_RUNTIME_VERIFIED: false,
+    BOOKING_DURABLE_RUNTIME_VERIFIED: BOOKING_V2_DURABLE_WRITERS_APPLIED,
     RENTAL_DURABLE_RUNTIME_VERIFIED: false,
     CALENDAR_RUNTIME_VERIFIED: false,
     STRIPE_MAPPING_VERIFIED: true,
