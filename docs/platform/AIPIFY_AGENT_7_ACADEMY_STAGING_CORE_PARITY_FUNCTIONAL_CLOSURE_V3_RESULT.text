@@ -189,11 +189,14 @@ ROLLBACK
   SHA256: 762fa3bf6017f0b4414ef4d78fd3b2fa8731e65508041f0d8ea9a5835da6c2b4
 
 Feature commit SHA: a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed
+YES pack commit SHA: bc27ba962f7624d66127ffe79a762dc0141e71c2
 
 Direct SQL links:
   https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
   https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
   https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/bc27ba962f7624d66127ffe79a762dc0141e71c2/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/bc27ba962f7624d66127ffe79a762dc0141e71c2/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_RESULT.text
 
 Required new tokens, not yet received:
   YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3

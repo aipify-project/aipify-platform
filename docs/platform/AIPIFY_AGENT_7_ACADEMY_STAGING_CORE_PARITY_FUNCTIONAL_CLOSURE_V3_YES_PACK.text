@@ -78,11 +78,14 @@ V2 files remain unchanged and must not be applied:
 
 Feature commit SHA: a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed
 Ordinary merge SHA: 8b6337d7fb8909660cc586a5181ac080bc7f6c92
+YES pack commit SHA: bc27ba962f7624d66127ffe79a762dc0141e71c2
 
 Direct file links:
   https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
   https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
   https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/bc27ba962f7624d66127ffe79a762dc0141e71c2/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/bc27ba962f7624d66127ffe79a762dc0141e71c2/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_RESULT.text
 
 Do not apply from a local-only copy. Do not apply until the owner quotes
 the exact Staging token, then Production token after Staging gates.
