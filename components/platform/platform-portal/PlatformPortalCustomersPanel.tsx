@@ -19,7 +19,8 @@ import type { AipifyStatusKind } from "@/lib/design/status-system";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { CUSTOMERS_REGISTER_PAGE_SIZE } from "@/lib/platform/customers-hub";
 import {
-  filterCustomersByLifecycleScope,
+  filterOperatingRegistryCustomers,
+  summarizeOperatingRegistryCustomers,
   type CustomerLifecycleScope,
 } from "@/lib/platform/customers-lifecycle";
 
@@ -337,7 +338,7 @@ export function PlatformPortalCustomersPanel({
 
   const visibleCustomers = useMemo(() => {
     if (!payload) return [];
-    return filterCustomersByLifecycleScope(payload.customers, lifecycleScope).filter(
+    return filterOperatingRegistryCustomers(payload.customers, lifecycleScope).filter(
       (customer) => {
         if (!matchesSearch(customer, search)) return false;
 
@@ -360,6 +361,11 @@ export function PlatformPortalCustomersPanel({
       },
     );
   }, [payload, search, statusFilter, subscriptionFilter, attributionFilter, lifecycleScope]);
+
+  const operatingSummary = useMemo(
+    () => (payload ? summarizeOperatingRegistryCustomers(payload.customers) : null),
+    [payload],
+  );
 
   const pageCount = Math.max(1, Math.ceil(visibleCustomers.length / CUSTOMERS_REGISTER_PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -431,28 +437,28 @@ export function PlatformPortalCustomersPanel({
             <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <MetricCard
                 label={labels.summaryTotal}
-                value={payload.summary.total}
+                value={operatingSummary?.total ?? payload.summary.total}
                 variant="info"
                 statusLabel={metricStatusLabel("info", labels)}
               />
               <MetricCard
                 label={labels.summaryActive}
-                value={payload.summary.active}
+                value={operatingSummary?.active ?? payload.summary.active}
                 variant="success"
                 statusLabel={metricStatusLabel("success", labels)}
               />
               <MetricCard
                 label={labels.summaryNew}
-                value={payload.summary.new30d}
+                value={operatingSummary?.new30d ?? payload.summary.new30d}
                 variant="neutral"
                 statusLabel={metricStatusLabel("neutral", labels)}
               />
               <MetricCard
                 label={labels.summaryAttention}
-                value={payload.summary.requiresAttention}
-                variant={payload.summary.requiresAttention > 0 ? "warning" : "success"}
+                value={operatingSummary?.requiresAttention ?? payload.summary.requiresAttention}
+                variant={(operatingSummary?.requiresAttention ?? payload.summary.requiresAttention) > 0 ? "warning" : "success"}
                 statusLabel={metricStatusLabel(
-                  payload.summary.requiresAttention > 0 ? "warning" : "success",
+                  (operatingSummary?.requiresAttention ?? payload.summary.requiresAttention) > 0 ? "warning" : "success",
                   labels,
                 )}
               />

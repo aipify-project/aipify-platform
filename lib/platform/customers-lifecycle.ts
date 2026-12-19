@@ -5,6 +5,7 @@
  */
 
 import type { PlatformPortalCustomerRecord } from "@/lib/platform-portal/types";
+import { isOperatingCustomerSuccessRecord } from "@/lib/platform-portal/customer-success-classification";
 
 export type CustomerLifecycleScope = "ordinary" | "suspended" | "archived" | "all";
 
@@ -54,4 +55,46 @@ export function filterCustomersByLifecycleScope(
   scope: CustomerLifecycleScope,
 ): PlatformPortalCustomerRecord[] {
   return rows.filter((row) => matchesCustomerLifecycleScope(row, scope));
+}
+
+/** Ordinary Organizations list excludes test/internal fixtures without deleting them. */
+export function isOperatingRegistryCustomer(row: PlatformPortalCustomerRecord): boolean {
+  return isOperatingCustomerSuccessRecord({
+    customerKey: row.organizationSlug,
+    companyName: row.legalName,
+    organizationNumber: row.organizationNumber,
+    lifecycleStatus: row.customerStatus,
+  });
+}
+
+export function filterOperatingRegistryCustomers(
+  rows: PlatformPortalCustomerRecord[],
+  scope: CustomerLifecycleScope,
+): PlatformPortalCustomerRecord[] {
+  const scoped = filterCustomersByLifecycleScope(rows, scope);
+  if (scope !== "ordinary") return scoped;
+  return scoped.filter(isOperatingRegistryCustomer);
+}
+
+export function summarizeOperatingRegistryCustomers(rows: PlatformPortalCustomerRecord[]): {
+  total: number;
+  active: number;
+  new30d: number;
+  requiresAttention: number;
+} {
+  const operating = filterOperatingRegistryCustomers(rows, "ordinary");
+  const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  return {
+    total: operating.length,
+    active: operating.filter((row) => {
+      const status = (row.customerStatus ?? "active").trim().toLowerCase();
+      return status === "active" || status === "trial" || status === "trialing";
+    }).length,
+    new30d: operating.filter((row) => {
+      if (!row.createdAt) return false;
+      const created = Date.parse(row.createdAt);
+      return Number.isFinite(created) && created >= cutoff;
+    }).length,
+    requiresAttention: operating.filter((row) => row.requiresAttention).length,
+  };
 }

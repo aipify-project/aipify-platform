@@ -121,7 +121,8 @@ test("overview: academy summary only when Core returns it", () => {
   const o = parseSellersOverview({ academy: { attempts_total: 10, attempts_passed: 7, certifications_active: 5 } });
   assert.equal(o.academy?.attemptsTotal, 10);
   assert.equal(o.academy?.attemptsFailed, null);
-  assert.equal(o.certifiedPartners, 5);
+  assert.equal(o.academy?.certificationsActive, 5);
+  assert.equal(o.certifiedPartners, null);
 });
 
 test("settlements: parses RPC rows and drops rows without id", () => {

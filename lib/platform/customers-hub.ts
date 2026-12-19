@@ -70,8 +70,8 @@ export const CUSTOMERS_KPI_DEFINITIONS = [
   {
     id: "customerOrganizations",
     counts: "organizations",
-    source: "get_platform_portal_customers.summary.total",
-    excludes: "platform/is_platform companies, CSP partner identities as customers",
+    source: "operating customer lifecycle rows from get_platform_portal_customers",
+    excludes: "platform/is_platform companies, CSP partner identities as customers, test/internal fixtures",
   },
   {
     id: "activeSubscriptions",
@@ -94,7 +94,7 @@ export const CUSTOMERS_KPI_DEFINITIONS = [
   {
     id: "requiresFollowUp",
     counts: "organizations",
-    source: "customers.summary.requiresAttention + success overview",
+    source: "operating customer lifecycle requiresAttention + success overview",
     excludes: "missing-data treated as risk",
   },
   {

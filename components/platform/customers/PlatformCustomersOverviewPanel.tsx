@@ -10,6 +10,7 @@ import type { AipifyStatusKind } from "@/lib/design/status-system";
 import type { PlatformPortalCustomersPayload } from "@/lib/platform-portal";
 import type { PlatformCustomerSuccessOverview } from "@/lib/platform-portal/customer-success";
 import type { PlatformPortalDashboard } from "@/lib/platform-portal/types";
+import { summarizeOperatingRegistryCustomers } from "@/lib/platform/customers-lifecycle";
 
 type OverviewLabels = {
   title: string;
@@ -205,13 +206,14 @@ export function PlatformCustomersOverviewPanel({ labels }: PlatformCustomersOver
     );
   }
 
-  const orgTotal = customers.kind === "ready" ? customers.data.summary.total : null;
-  const followUp =
+  const operatingSummary =
     customers.kind === "ready"
-      ? customers.data.summary.requiresAttention
-      : success.kind === "ready"
-        ? success.data.metrics.attentionCustomers
-        : null;
+      ? summarizeOperatingRegistryCustomers(customers.data.customers)
+      : null;
+  const orgTotal = operatingSummary?.total ?? null;
+  const followUp =
+    operatingSummary?.requiresAttention ??
+    (success.kind === "ready" ? success.data.metrics.attentionCustomers : null);
   const activeSubs =
     dashboard.kind === "ready"
       ? dashboard.data.active_subscriptions

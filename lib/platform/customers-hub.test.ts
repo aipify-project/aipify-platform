@@ -79,6 +79,7 @@ test("KPI definitions separate organizations, subscriptions, and support", () =>
 
 test("Kunder hub pages and APIs enforce auth and fail-closed copy", () => {
   const overviewPage = read("app/platform/customers/overview/page.tsx");
+  const overviewPanel = read("components/platform/customers/PlatformCustomersOverviewPanel.tsx");
   const customersPage = read("app/platform/customers/page.tsx");
   const usersPage = read("app/platform/customers/users/page.tsx");
   const usersApi = read("app/api/platform-portal/users/route.ts");
@@ -96,6 +97,8 @@ test("Kunder hub pages and APIs enforce auth and fail-closed copy", () => {
 
   assert.match(overviewPage, /PlatformCustomersHubShell/);
   assert.match(overviewPage, /PlatformCustomersOverviewPanel/);
+  assert.match(overviewPanel, /summarizeOperatingRegistryCustomers/);
+  assert.doesNotMatch(overviewPanel, /customers\.data\.summary\.total/);
   assert.match(customersPage, /PlatformCustomersHubShell/);
   assert.match(usersPage, /PlatformCustomersHubShell/);
   assert.match(usersApi, /getUser\(\)/);
