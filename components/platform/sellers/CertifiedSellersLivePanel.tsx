@@ -204,6 +204,7 @@ export function CertifiedSellersLivePanel({
   } | null>(null);
   const [settlementFilter, setSettlementFilter] = useState<string>("all");
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [publicReviewCount, setPublicReviewCount] = useState<number | null>(null);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -289,6 +290,13 @@ export function CertifiedSellersLivePanel({
   const { phase, overview, settlements, commissionLines } = state;
   const ready = phase === "ready";
 
+  const applicationsToReview = useMemo(() => {
+    if (!overview) return null;
+    const cspPending = countPendingApplications(overview.partnersByStatus);
+    if (publicReviewCount === null) return null;
+    return cspPending + publicReviewCount;
+  }, [overview, publicReviewCount]);
+
   const metrics = useMemo(() => {
     if (!ready) return [];
     if (section === "commissions") {
@@ -350,7 +358,7 @@ export function CertifiedSellersLivePanel({
       return [
         {
           label: l.kpiApplications,
-          value: nf.format(countPendingApplications(overview.partnersByStatus)),
+          value: applicationsToReview === null ? l.notReported : nf.format(applicationsToReview),
           note: l.kpiApplicationsNote,
         },
         { label: l.kpiApprovedPartners, value: nf.format(overview.partnersByStatus.approved ?? 0) },
@@ -366,7 +374,7 @@ export function CertifiedSellersLivePanel({
     return [
       {
         label: l.kpiApplications,
-        value: nf.format(countPendingApplications(overview.partnersByStatus)),
+        value: applicationsToReview === null ? l.notReported : nf.format(applicationsToReview),
         note: l.kpiApplicationsNote,
       },
       { label: l.kpiApprovedPartners, value: nf.format(overview.partnersByStatus.approved ?? 0) },
@@ -392,7 +400,7 @@ export function CertifiedSellersLivePanel({
           ]
         : []),
     ];
-  }, [ready, section, overview, settlements, commissionLines, l, nf, count, labels.sectionTitles.commissions]);
+  }, [ready, section, overview, settlements, commissionLines, l, nf, count, labels.sectionTitles.commissions, applicationsToReview]);
 
   const dateOptions = {
     locale,
@@ -412,7 +420,11 @@ export function CertifiedSellersLivePanel({
       />
       <div className={`${SELLERS_ADMIN_FRAME} space-y-6 px-6 pb-8 lg:px-8`}>
         {section === "overview" && publicApplicationsLabels ? (
-          <PublicSellerApplicationsPanel locale={locale} labels={publicApplicationsLabels} />
+          <PublicSellerApplicationsPanel
+            locale={locale}
+            labels={publicApplicationsLabels}
+            onReviewCount={setPublicReviewCount}
+          />
         ) : null}
         {phase === "loading" ? <AipifyLoader centered size="sm" label={l.loading} /> : null}
 
@@ -435,7 +447,7 @@ export function CertifiedSellersLivePanel({
               <ul className="mt-4 grid gap-3 md:grid-cols-3">
                 <li>
                   <Link
-                    href="/platform/sellers/partners?status=under_review"
+                    href="/platform/sellers"
                     className="group flex h-full items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-left transition hover:border-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)]"
                   >
                     <span
@@ -452,7 +464,9 @@ export function CertifiedSellersLivePanel({
                         {l.followUpApplications}
                       </span>
                       <span className="mt-0.5 block text-lg font-semibold tabular-nums text-amber-800">
-                        {nf.format(countPendingApplications(overview.partnersByStatus))}
+                        {applicationsToReview === null
+                          ? l.notReported
+                          : nf.format(applicationsToReview)}
                       </span>
                     </span>
                     <span className="text-[color:var(--aipify-companion-purple)] group-hover:translate-x-0.5" aria-hidden="true">

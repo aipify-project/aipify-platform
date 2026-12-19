@@ -1,0 +1,82 @@
+/** Existing public seller application statuses that still need a Platform decision. */
+export const PUBLIC_SELLER_REVIEW_STATUSES = [
+  "certification_required",
+  "pending",
+  "registered",
+  "under_review",
+  "needs_information",
+] as const;
+
+export const PUBLIC_SELLER_DECIDE_STATUSES = [
+  "under_review",
+  "needs_information",
+  "approved",
+  "rejected",
+  "suspended",
+] as const;
+
+export type PublicSellerDecideStatus = (typeof PUBLIC_SELLER_DECIDE_STATUSES)[number];
+
+const REVIEW = new Set<string>(PUBLIC_SELLER_REVIEW_STATUSES);
+const DECIDE = new Set<string>(PUBLIC_SELLER_DECIDE_STATUSES);
+const PROGRAM_APPROVED = new Set(["approved", "certified", "active"]);
+const CERTIFIED = new Set(["certified", "verified"]);
+const BLOCKED = new Set(["suspended", "rejected", "revoked", "cancelled", "inactive"]);
+
+export function publicSellerApplicationNeedsReview(status: string | null | undefined): boolean {
+  return REVIEW.has((status ?? "").trim().toLowerCase());
+}
+
+const PROFILE_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isPublicSellerProfileId(value: unknown): value is string {
+  return typeof value === "string" && PROFILE_ID_RE.test(value);
+}
+
+export function isPublicSellerDecideStatus(status: string | null | undefined): status is PublicSellerDecideStatus {
+  return DECIDE.has((status ?? "").trim().toLowerCase());
+}
+
+export function publicSellerRegistryBlocksApproval(
+  customerStatus: string | null | undefined,
+  customerMarkedRemoved: boolean,
+): boolean {
+  return customerMarkedRemoved || (customerStatus ?? "").trim().toLowerCase() === "cancelled";
+}
+
+export function publicSellerDecideRequiresReason(status: string | null | undefined): boolean {
+  const value = (status ?? "").trim().toLowerCase();
+  return value === "needs_information" || value === "rejected" || value === "suspended";
+}
+
+export function publicSellerProgramApproved(status: string | null | undefined): boolean {
+  return PROGRAM_APPROVED.has((status ?? "").trim().toLowerCase());
+}
+
+export function publicSellerCertificationComplete(status: string | null | undefined): boolean {
+  return CERTIFIED.has((status ?? "").trim().toLowerCase());
+}
+
+/** Sales rights require program approval and a valid certification. Either gate alone is not enough. */
+export function publicSellerSalesRightsGranted(
+  partnerStatus?: string | null,
+  certificationStatus?: string | null,
+): boolean {
+  const partner = (partnerStatus ?? "").trim().toLowerCase();
+  if (BLOCKED.has(partner)) return false;
+  return publicSellerProgramApproved(partner) && publicSellerCertificationComplete(certificationStatus);
+}
+
+export function countPublicSellerApplicationsToReview(
+  applications: Array<{ partnerStatus: string | null }>,
+): number {
+  return applications.filter((row) => publicSellerApplicationNeedsReview(row.partnerStatus)).length;
+}
+
+export function publicSellerApplicationDetailHref(profileId: string): string {
+  return `/platform/sellers/applications/${encodeURIComponent(profileId)}`;
+}
+
+export function derivedPublicSellerApplicationRef(profileId: string): string {
+  return `SEL-${profileId.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+}
