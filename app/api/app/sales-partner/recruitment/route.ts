@@ -22,6 +22,7 @@ import {
   sanitizePageStudioDesign,
 } from "@/lib/sales-partner-commercial-product/page-studio-design";
 import { sanitizePageStudioSections } from "@/lib/sales-partner-commercial-product/page-studio-sections";
+import { resolveAuthorizedMerchantDisplayName } from "@/lib/sales-partner-commercial-product/authorized-merchant-display-name";
 
 function mapCoreLanding(row: RecruitmentLandingCoreRow | null | undefined): RecruitmentLandingDraft {
   const draft = defaultRecruitmentLandingDraft(null);
@@ -84,8 +85,20 @@ export async function GET() {
       };
       if (payload.ok !== false && payload.landing) {
         const landing = mapCoreLanding(payload.landing);
+        const organizationName = resolveAuthorizedMerchantDisplayName({
+          brandingName: landing.companyDisplayName,
+          workspaceName: access.context.workspace_name,
+          licensedTo: access.context.licensed_to,
+        });
+        if (!landing.companyDisplayName.trim() && organizationName) {
+          landing.companyDisplayName = organizationName;
+        }
+        if (!landing.programDisplayName.trim() && organizationName) {
+          landing.programDisplayName = organizationName;
+        }
         return NextResponse.json({
           landing,
+          organizationName,
           pageStudioDesign: extractPageStudioDesignFromLocaleVersions(
             payload.landing.locale_versions,
           ),
@@ -101,8 +114,13 @@ export async function GET() {
         });
       }
       if (payload.ok !== false) {
+        const organizationName = resolveAuthorizedMerchantDisplayName({
+          workspaceName: access.context.workspace_name,
+          licensedTo: access.context.licensed_to,
+        });
         return NextResponse.json({
-          landing: defaultRecruitmentLandingDraft(null),
+          landing: defaultRecruitmentLandingDraft(organizationName),
+          organizationName,
           pageStudioDesign: extractPageStudioDesignFromLocaleVersions({}),
           pageStudioSections: extractPageStudioSectionsFromLocaleVersions({}),
           writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
@@ -144,8 +162,21 @@ export async function GET() {
       }
     }
 
+    const organizationName = resolveAuthorizedMerchantDisplayName({
+      brandingName: draft.companyDisplayName,
+      workspaceName: access.context.workspace_name,
+      licensedTo: access.context.licensed_to,
+    });
+    if (!draft.companyDisplayName.trim() && organizationName) {
+      draft.companyDisplayName = organizationName;
+    }
+    if (!draft.programDisplayName.trim() && organizationName) {
+      draft.programDisplayName = organizationName;
+    }
+
     return NextResponse.json({
       landing: draft,
+      organizationName,
       writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
       publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
       pageStudioSections: extractPageStudioSectionsFromLocaleVersions({}),

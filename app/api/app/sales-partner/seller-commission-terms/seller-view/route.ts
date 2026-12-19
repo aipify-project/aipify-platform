@@ -83,6 +83,9 @@ export async function GET(request: Request) {
       current,
       accepted,
       reacceptanceRequired,
+      organizationId:
+        typeof payload.organization_id === "string" ? payload.organization_id : companyId,
+      programId: typeof payload.program_id === "string" ? payload.program_id : null,
       history: Array.isArray(payload.history) ? payload.history : [],
     });
   } catch (err) {

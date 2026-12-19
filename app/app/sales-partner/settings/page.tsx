@@ -5,10 +5,12 @@ import { SalesPartnerSettingsHubPanel } from "@/components/app/sales-partner-com
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
+import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
+import { resolveAuthorizedMerchantDisplayName } from "@/lib/sales-partner-commercial-product/authorized-merchant-display-name";
 
 /**
- * Resolve authorized company display name from Sales Partner branding Core.
- * Never invent "Your company" — empty means unresolved / operator must set.
+ * Resolve authorized company display name from Sales Partner branding Core,
+ * then the signed-in tenant workspace. Never invent a platform identity.
  */
 async function resolveAuthorizedCompanyName(): Promise<string | null> {
   try {
@@ -16,14 +18,23 @@ async function resolveAuthorizedCompanyName(): Promise<string | null> {
     const { data, error } = await supabase.rpc("get_sales_partner_program_branding", {
       p_program_key: "tenant_commercial",
     });
-    if (error || !data || typeof data !== "object") return null;
-    const payload = data as {
-      ok?: boolean;
-      branding?: { company_name?: string | null } | null;
-    };
-    if (payload.ok === false) return null;
-    const name = String(payload.branding?.company_name ?? "").trim();
-    return name || null;
+    const payload =
+      !error && data && typeof data === "object"
+        ? (data as {
+            ok?: boolean;
+            branding?: { company_name?: string | null } | null;
+          })
+        : null;
+    const brandingName =
+      payload && payload.ok !== false
+        ? String(payload.branding?.company_name ?? "").trim() || null
+        : null;
+    const access = await requireReadyAppPortalContext(supabase);
+    return resolveAuthorizedMerchantDisplayName({
+      brandingName,
+      workspaceName: access.ok ? access.context.workspace_name : null,
+      licensedTo: access.ok ? access.context.licensed_to : null,
+    });
   } catch {
     return null;
   }
