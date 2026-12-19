@@ -22,7 +22,9 @@ export async function GET(
       productKey,
     });
     if (!destination) {
-      return NextResponse.redirect(new URL("/", request.url));
+      return NextResponse.redirect(
+        new URL(`/r/${encodeURIComponent(token.trim().toLowerCase())}`, request.url),
+      );
     }
     return NextResponse.redirect(destination);
   }
