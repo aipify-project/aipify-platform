@@ -9,6 +9,14 @@ Prior YES YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_FOLLOWUP_V1 applied un
 Unchanged cleanup V2 failed closed. Deleting unused fixture AIP-000045 cascaded to immutable trust audit rows.
 The DO block aborted. No unused customer, leftover identity, preserved customer, seller relation, or invoice was deleted.
 
+Commit with candidates and RESULT: b0d337b4158a64527c51a3df2f98dcf741bfb6a9
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/sql-candidates/production_unused_test_account_cleanup_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/sql-candidates/production_unused_test_account_cleanup_v3.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT.text
+Pack commit: pending until this pack revision is pushed.
+
 Apply order:
 1. Unused Production test-account cleanup V3 that removes unused fixture trust audit rows, re-enables the immutable trigger, then continues the same seller-preserving deletes
 
