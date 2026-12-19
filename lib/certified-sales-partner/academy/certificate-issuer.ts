@@ -22,6 +22,8 @@ export type CspResolvedCertificateIssuer = CspCertificateIssuerSource & {
   readonly kind: CspCertificateIssuerKind;
   /** Optional absolute or repo-relative path for PDF embedding; null → text-only header. */
   readonly logoAssetName: string | null;
+  /** Company HTTPS logo or private storage path. Never the Aipify logo. */
+  readonly logoUrl: string | null;
 };
 
 export function isAipifyPlatformAcademyProduct(productKey: string): productKey is CspAcademyProductId {
@@ -35,6 +37,7 @@ export function aipifyPlatformCertificateIssuer(): CspResolvedCertificateIssuer 
     organizationNumber: COMPANY_CONFIG.organizationNumber,
     country: COMPANY_CONFIG.country,
     logoAssetName: "aipify-logo-dark.png",
+    logoUrl: null,
   };
 }
 
@@ -47,6 +50,7 @@ export function resolveCertificateIssuer(input: {
   productKey: string;
   companyIssuer?: CspCertificateIssuerSource | null;
   companyLogoAssetName?: string | null;
+  companyLogoUrl?: string | null;
 }): CspResolvedCertificateIssuer | null {
   if (isAipifyPlatformAcademyProduct(input.productKey)) {
     return aipifyPlatformCertificateIssuer();
@@ -70,6 +74,7 @@ export function resolveCertificateIssuer(input: {
     organizationNumber,
     country,
     logoAssetName: input.companyLogoAssetName?.trim() || null,
+    logoUrl: input.companyLogoUrl?.trim() || null,
   };
 }
 
@@ -101,5 +106,6 @@ export function resolveCertificateIssuerFromCatalog(input: {
       country: input.issuer.country ?? "",
     },
     companyLogoAssetName: null,
+    companyLogoUrl: input.issuer.logoUrl ?? null,
   });
 }

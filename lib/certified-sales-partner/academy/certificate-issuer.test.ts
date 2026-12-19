@@ -41,6 +41,7 @@ test("company tracks require explicit non-Aipify issuer", () => {
   assert.equal(merchant.kind, "company");
   assert.equal(merchant.legalCompanyName, "Example Merchant AS");
   assert.equal(merchant.logoAssetName, null);
+  assert.equal(merchant.logoUrl, null);
 });
 
 test("aipifyPlatformCertificateIssuer matches COMPANY_CONFIG", () => {

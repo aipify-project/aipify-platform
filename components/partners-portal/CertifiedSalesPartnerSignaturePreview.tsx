@@ -44,6 +44,7 @@ export function CertifiedSalesPartnerSignaturePreview({
   certifiedProductKeys = null,
   issuerByProductKey = null,
   productLabelByKey = null,
+  verifyUrlByProductKey = null,
   locale = "en",
   avatarUrl = null,
   salesLink = null,
@@ -60,6 +61,7 @@ export function CertifiedSalesPartnerSignaturePreview({
     Record<string, { kind: "platform" | "company"; name: string }>
   > | null;
   productLabelByKey?: Readonly<Record<string, string>> | null;
+  verifyUrlByProductKey?: Readonly<Record<string, string>> | null;
   locale?: string;
   avatarUrl?: string | null;
   salesLink?: string | null;
@@ -73,6 +75,7 @@ export function CertifiedSalesPartnerSignaturePreview({
           locale,
           issuerByProductKey: issuerByProductKey ?? undefined,
           productLabelByKey: productLabelByKey ?? undefined,
+          verifyUrlByProductKey: verifyUrlByProductKey ?? undefined,
         })
       : [
           buildCertifiedSellerBadge({
@@ -82,7 +85,12 @@ export function CertifiedSalesPartnerSignaturePreview({
           }),
         ].filter((b) => b.show);
   const primaryBadge = badges[0] ?? null;
-  const canOfferLiveSignature = badges.length > 0 && Boolean(salesLink);
+  const verifyLinks = Object.values(verifyUrlByProductKey ?? {}).filter(Boolean);
+  const companyOnly =
+    Boolean(certifiedProductKeys?.length) &&
+    (certifiedProductKeys ?? []).every((key) => issuerByProductKey?.[key]?.kind === "company");
+  const shareLink = salesLink || verifyLinks[0] || null;
+  const canOfferLiveSignature = badges.length > 0 && Boolean(shareLink);
   const badgeTextBlock = badges.map((b) => b.text || CSP_CERTIFIED_SELLER_BADGE_TEXT).join("\n");
   const badgeHtmlBlock = badges.map((b) => b.html).filter(Boolean).join("");
 
@@ -91,19 +99,20 @@ export function CertifiedSalesPartnerSignaturePreview({
       partnerName || "",
       ...badgeTextBlock.split("\n").filter(Boolean),
       companyName && companyName !== partnerName ? companyName : "",
-      "aipify.ai",
-      salesLink || "",
+      companyOnly ? "" : "aipify.ai",
+      shareLink || "",
     ].filter(Boolean);
     return lines.join("\n");
-  }, [badgeTextBlock, companyName, partnerName, salesLink]);
+  }, [badgeTextBlock, companyName, companyOnly, partnerName, shareLink]);
 
   const html = useMemo(() => {
     if (!canOfferLiveSignature) return "";
     const photo = avatarUrl
       ? `<img src="${escapeHtml(avatarUrl)}" alt="" width="56" height="56" style="border-radius:12px;object-fit:cover;display:block;" />`
       : "";
-    const logo =
-      `<img src="https://aipify.ai/website-kompis/design-v1/brand/aipify-logo-dark.png" alt="Aipify" width="110" height="32" style="display:block;border:0;" />`;
+    const logo = companyOnly
+      ? ""
+      : `<img src="https://aipify.ai/website-kompis/design-v1/brand/aipify-logo-dark.png" alt="Aipify" width="110" height="32" style="display:block;border:0;" />`;
     return (
       `<table role="presentation" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:#1E293B;font-size:14px;line-height:1.45;">` +
       `<tr>` +
@@ -114,14 +123,16 @@ export function CertifiedSalesPartnerSignaturePreview({
       (companyName && companyName !== partnerName
         ? `<div style="margin-top:6px;color:#64748B;">${escapeHtml(companyName)}</div>`
         : "") +
-      `<div style="margin-top:10px;">${logo}</div>` +
-      `<div style="margin-top:8px;"><a href="https://aipify.ai" style="color:#7C3AED;text-decoration:none;">aipify.ai</a></div>` +
-      (salesLink
-        ? `<div style="margin-top:6px;"><a href="${escapeHtml(salesLink)}" style="color:#7C3AED;text-decoration:none;">${escapeHtml(salesLink)}</a></div>`
+      (logo ? `<div style="margin-top:10px;">${logo}</div>` : "") +
+      (companyOnly
+        ? ""
+        : `<div style="margin-top:8px;"><a href="https://aipify.ai" style="color:#7C3AED;text-decoration:none;">aipify.ai</a></div>`) +
+      (shareLink
+        ? `<div style="margin-top:6px;"><a href="${escapeHtml(shareLink)}" style="color:#7C3AED;text-decoration:none;">${escapeHtml(shareLink)}</a></div>`
         : "") +
       `</td></tr></table>`
     );
-  }, [avatarUrl, badgeHtmlBlock, canOfferLiveSignature, companyName, partnerName, salesLink]);
+  }, [avatarUrl, badgeHtmlBlock, canOfferLiveSignature, companyName, companyOnly, partnerName, shareLink]);
 
   async function copy(value: string, okLabel: string) {
     try {
@@ -175,15 +186,19 @@ export function CertifiedSalesPartnerSignaturePreview({
               <p className="mt-1 text-[color:var(--aipify-text-secondary)]">{labels.badgeInactive}</p>
             )}
             <p className="mt-2 text-[color:var(--aipify-text-secondary)]">{companyName || "—"}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element -- official brand mark */}
-            <img
-              src="/website-kompis/design-v1/brand/aipify-logo-dark.png"
-              alt="Aipify"
-              className="mt-3 h-8 w-auto"
-            />
-            <p className="mt-2 text-sm text-[#7C3AED]">{labels.aipifySite ?? "aipify.ai"}</p>
-            {salesLink ? (
-              <p className="mt-1 break-all text-xs text-[color:var(--aipify-text-secondary)]">{salesLink}</p>
+            {companyOnly ? null : (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element -- official brand mark */}
+                <img
+                  src="/website-kompis/design-v1/brand/aipify-logo-dark.png"
+                  alt="Aipify"
+                  className="mt-3 h-8 w-auto"
+                />
+                <p className="mt-2 text-sm text-[#7C3AED]">{labels.aipifySite ?? "aipify.ai"}</p>
+              </>
+            )}
+            {shareLink ? (
+              <p className="mt-1 break-all text-xs text-[color:var(--aipify-text-secondary)]">{shareLink}</p>
             ) : null}
           </div>
         </div>
@@ -208,8 +223,8 @@ export function CertifiedSalesPartnerSignaturePreview({
         </button>
         <button
           type="button"
-          disabled={!salesLink || !canOfferLiveSignature}
-          onClick={() => void copy(salesLink || "", labels.copied)}
+          disabled={!shareLink || !canOfferLiveSignature}
+          onClick={() => void copy(shareLink || "", labels.copied)}
           className="inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {labels.copyLink ?? labels.copyHtml}

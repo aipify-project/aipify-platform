@@ -26,6 +26,8 @@ export type CspSignatureBadgeInput = {
   issuerKind?: "platform" | "company";
   /** Required for company issuers — legal/display company name. */
   issuerName?: string | null;
+  /** Public verification URL for this exact certification. */
+  verifyUrl?: string | null;
 };
 
 export type CspSignatureBadge = {
@@ -45,6 +47,7 @@ export type CspMultiCertificationBadgeInput = {
   >;
   /** Optional product titles for company badges. */
   productLabelByKey?: Readonly<Record<string, string>>;
+  verifyUrlByProductKey?: Readonly<Record<string, string>>;
 };
 
 function qualificationText(input: {
@@ -77,10 +80,14 @@ export function buildCertifiedSellerBadge(input: CspSignatureBadgeInput): CspSig
     issuerKind: input.issuerKind ?? "platform",
     issuerName: input.issuerName,
   });
-  const html =
+  const verifyUrl = (input.verifyUrl ?? "").trim();
+  const badge =
     `<span data-csp-certified-badge="1" style="display:inline-block;font-weight:600;color:#167A53;` +
     `border:1px solid #7253EA;border-radius:8px;padding:4px 10px;background:#F6F8FC">` +
     `${escapeAttr(text)}</span>`;
+  const html = verifyUrl
+    ? `${badge}<a href="${escapeAttr(verifyUrl)}" style="margin-left:8px;color:#7C3AED;text-decoration:none;">${escapeAttr(verifyUrl)}</a>`
+    : badge;
   return { show: true, text, html };
 }
 
@@ -112,6 +119,7 @@ export function buildCertifiedSellerBadges(
         productLabel,
         issuerKind: issuer?.kind ?? "platform",
         issuerName: issuer?.name ?? null,
+        verifyUrl: input.verifyUrlByProductKey?.[productKey] ?? null,
       }),
     );
   }
@@ -125,6 +133,7 @@ export function buildCertifiedSellerBadges(
         productLabel: input.productLabelByKey?.[productKey]?.trim() || productKey,
         issuerKind: "company",
         issuerName: issuer.name,
+        verifyUrl: input.verifyUrlByProductKey?.[productKey] ?? null,
       }),
     );
   }

@@ -13,7 +13,8 @@ export async function GET(
 ) {
   try {
     const { certificateId } = await context.params;
-    const result = await verifyCspCertificatePublic(certificateId ?? "");
+    const locale = new URL(_request.url).searchParams.get("locale") ?? undefined;
+    const result = await verifyCspCertificatePublic(certificateId ?? "", locale);
     const status =
       result.status === "valid"
         ? 200
@@ -31,7 +32,7 @@ export async function GET(
     });
   } catch {
     return NextResponse.json(
-      { status: "unavailable", certificateId: "", productLabel: "", issuer: "", orgNumber: "", country: "", issuedOn: null, holderInitials: null },
+      { status: "unavailable", certificateId: "", productLabel: "", issuer: "", orgNumber: "", country: "", issuedOn: null, holderInitials: null, issuerKind: null },
       { status: 503 },
     );
   }

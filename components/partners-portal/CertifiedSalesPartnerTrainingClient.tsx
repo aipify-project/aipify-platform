@@ -116,6 +116,8 @@ export function CertifiedSalesPartnerTrainingClient({
   const [product, setProduct] = useState<string>(initialProduct ?? "kompis_web");
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [catalogCourses, setCatalogCourses] = useState<EligibleAcademyCourse[] | null>(null);
+  const [certificatePartnerId, setCertificatePartnerId] = useState<string | null>(null);
+  const [certificateStatusByKey, setCertificateStatusByKey] = useState<Record<string, string>>({});
   const examActive =
     view === "quiz" &&
     examMode === "certification" &&
@@ -163,6 +165,35 @@ export function CertifiedSalesPartnerTrainingClient({
     };
   }, [locale]);
 
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/certified-sales-partner/academy/certificates?locale=${encodeURIComponent(locale)}`,
+          { credentials: "same-origin" },
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          partnerId?: string;
+          certificates?: { productKey?: string; status?: string }[];
+        };
+        if (cancelled) return;
+        if (typeof data.partnerId === "string") setCertificatePartnerId(data.partnerId);
+        const next: Record<string, string> = {};
+        for (const row of data.certificates ?? []) {
+          if (row.productKey && row.status) next[row.productKey] = row.status;
+        }
+        setCertificateStatusByKey(next);
+      } catch {
+        // Hub still uses portal overview when the certificate list is unavailable.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
   const presentation = useMemo(() => {
     if (isAcademyProductTab(product)) {
       return buildAcademyProductPresentation(product, locale);
@@ -188,6 +219,15 @@ export function CertifiedSalesPartnerTrainingClient({
     const rows = portal?.overview.certifications ?? [];
     const fromCerts = rows.find((c) => c.productKey === product) ?? null;
     if (fromCerts) return fromCerts;
+    if (certificateStatusByKey[product] === "passed") {
+      return {
+        productId: null,
+        productKey: product,
+        status: "passed",
+        score: null,
+        passedAt: null,
+      };
+    }
     const productRow = portal?.overview.products.find((p) => p.productKey === product);
     if (productRow?.certificationStatus === "passed") {
       return {
@@ -199,7 +239,7 @@ export function CertifiedSalesPartnerTrainingClient({
       };
     }
     return null;
-  }, [portal, product]);
+  }, [portal, product, certificateStatusByKey]);
 
   const alreadyPassed = productCert?.status === "passed";
   const heroValues = {
@@ -221,7 +261,7 @@ export function CertifiedSalesPartnerTrainingClient({
   function certificationStatusForKey(productKey: string): string | null {
     const cert = portal?.overview.certifications.find((c) => c.productKey === productKey);
     const row = portal?.overview.products.find((p) => p.productKey === productKey);
-    return cert?.status ?? row?.certificationStatus ?? null;
+    return cert?.status ?? row?.certificationStatus ?? certificateStatusByKey[productKey] ?? null;
   }
 
   function openCourse(id: string) {
@@ -258,7 +298,7 @@ export function CertifiedSalesPartnerTrainingClient({
     return true;
   });
 
-  const partnerId = portal?.overview.partnerId ?? null;
+  const partnerId = portal?.overview.partnerId ?? certificatePartnerId;
 
   async function copyVerifyLink(productKey: string) {
     if (!partnerId || !isAcademyCertificateProductKey(productKey)) return;

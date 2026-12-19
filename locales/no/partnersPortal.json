@@ -853,9 +853,11 @@
     "verify": {
       "pageTitle": "Sertifikatverifisering",
       "pageSubtitle": "Bekreft at et sertifikat for Certified Aipify Sales Partner er gyldig.",
+      "pageSubtitleCompany": "Bekreft at et selskapsutstedt selgersertifikat er gyldig.",
       "statusLabel": "Status",
       "validTitle": "Gyldig sertifikat",
       "validBody": "Dette sertifikatet er utstedt av Aipify Group AS etter en serververifisert produktprøve.",
+      "validBodyCompany": "Dette sertifikatet er utstedt av {issuer} etter en serververifisert produktprøve.",
       "revokedTitle": "Sertifikat tilbakekalt",
       "revokedBody": "Dette sertifikatet er ikke lenger aktivt. Salgsrett for produktet sperres når tilbakekalling gjelder.",
       "notFoundTitle": "Sertifikat ikke funnet",

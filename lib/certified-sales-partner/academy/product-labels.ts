@@ -75,3 +75,21 @@ export function academyCertificateTitle(productId: CspAcademyProductId, locale: 
 export function isAcademyProductId(value: string): value is CspAcademyProductId {
   return value === "kompis_web" || value === "kompis_bedrift" || value === "sales_partner";
 }
+
+/** Localized company certificate title. Never uses the Aipify Sales Partner qualification. */
+export function companyCertificateTitle(
+  productName: string,
+  issuerName: string,
+  locale: string,
+): string {
+  const product = productName.trim();
+  const issuer = issuerName.trim();
+  const lang = locale.trim().toLowerCase();
+  if (lang === "no") return `Sertifisert – ${product} · ${issuer}`;
+  if (lang === "sv") return `Certifierad – ${product} · ${issuer}`;
+  if (lang === "da") return `Certificeret – ${product} · ${issuer}`;
+  if (lang === "pl") return `Certyfikowany – ${product} · ${issuer}`;
+  if (lang === "uk") return `Сертифіковано – ${product} · ${issuer}`;
+  if (lang === "es") return `Certificado – ${product} · ${issuer}`;
+  return `Certified – ${product} · ${issuer}`;
+}

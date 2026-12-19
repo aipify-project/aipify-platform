@@ -15,6 +15,7 @@ const ACADEMY_API_ROUTES = [
   "app/api/certified-sales-partner/academy/submit/route.ts",
   "app/api/certified-sales-partner/academy/practice/check/route.ts",
   "app/api/certified-sales-partner/academy/certificate/route.ts",
+  "app/api/certified-sales-partner/academy/certificates/route.ts",
   "app/api/certified-sales-partner/academy/exam-lock/route.ts",
 ] as const;
 
