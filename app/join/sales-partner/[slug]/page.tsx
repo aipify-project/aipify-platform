@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { PublicRecruitmentApplyForm } from "@/components/app/sales-partner-commercial/PublicRecruitmentApplyForm";
 import { SalesPartnerRecruitmentLandingView } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentLandingView";
@@ -33,11 +34,19 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
         <div className="rounded-2xl bg-[color:var(--aipify-companion-purple)] px-6 py-14 text-center text-white">
           <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
           <h1 className="mt-3 text-2xl font-semibold">
-            {t(`${NS}.previewHeadlineFallback`)}
+            {t(`${NS}.publicUnavailableTitle`)}
           </h1>
         </div>
         <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-          {t(`${NS}.publishBlocked`)}
+          {t(`${NS}.publicUnavailableBody`)}
+        </p>
+        <p>
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-4 text-sm font-semibold text-white"
+          >
+            {t(`${NS}.publicUnavailableHome`)}
+          </Link>
         </p>
         <ProductOfAipifyFooter module="sales_partner" contentKey="public_recruitment_unavailable" />
       </main>

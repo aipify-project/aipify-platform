@@ -1,6 +1,10 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  isMerchantSellerAccess,
+  MERCHANT_SELLER_HOME_PATH,
+  shouldUseTenantCommercialOwnerSurface,
+} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 /** Marketing email templates — CSP thin-host; commercial uses settings communication. */
 export default async function SalesPartnerEmailTemplatesPage() {
@@ -14,6 +18,9 @@ export default async function SalesPartnerEmailTemplatesPage() {
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/settings?tab=communication");
+  }
+  if (isMerchantSellerAccess(access)) {
+    redirect(MERCHANT_SELLER_HOME_PATH);
   }
 
   const PartnersEmailTemplates = (

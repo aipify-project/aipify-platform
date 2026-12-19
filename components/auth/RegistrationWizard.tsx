@@ -23,10 +23,7 @@ import {
 import { SmartBillingRoutingPanel } from "@/components/shared/billing-experience";
 import type { BillingExperienceLabels } from "@/lib/billing-experience";
 import type { PaymentProviderLabels } from "@/lib/payment-providers";
-import {
-  AUTH_REDIRECT_PATHS,
-  buildClientAuthCallbackRedirectUrl,
-} from "@/lib/auth/auth-redirect-urls";
+import { buildClientAuthCallbackRedirectUrl } from "@/lib/auth/auth-redirect-urls";
 import { createClient } from "@/lib/supabase/client";
 import { PasswordMatchHint } from "@/components/auth/PasswordMatchHint";
 import { passwordsConfirmReady } from "@/lib/auth/password-confirm";
@@ -129,6 +126,32 @@ export default function RegistrationWizard({ labels }: RegistrationWizardProps) 
 
   useEffect(() => {
     setDraft(loadDraft());
+    let cancelled = false;
+    void (async () => {
+      try {
+        const supabase = createClient();
+        const { data } = await supabase.auth.getSession();
+        const email = data.session?.user?.email?.trim() ?? "";
+        if (cancelled || !data.session?.user) return;
+        setDraft((prev) => {
+          const next = {
+            ...prev,
+            accountCreated: true,
+            owner: {
+              ...prev.owner,
+              businessEmail: prev.owner.businessEmail || email,
+            },
+          };
+          saveDraft(next);
+          return next;
+        });
+      } catch {
+        // Session resume is best-effort. Signup still works without it.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const updateDraft = useCallback((patch: Partial<RegistrationDraft>) => {
@@ -157,7 +180,7 @@ export default function RegistrationWizard({ labels }: RegistrationWizardProps) 
     if (draft.accountCreated) return true;
 
     const supabase = createClient();
-    const emailRedirectTo = buildClientAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login);
+    const emailRedirectTo = buildClientAuthCallbackRedirectUrl("/register");
 
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: draft.owner.businessEmail.trim(),

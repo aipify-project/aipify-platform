@@ -20,7 +20,7 @@ import {
   publicFooterLocaleOptions,
   type PublicFooterEnabledLocale,
 } from "@/lib/i18n/public-locales";
-import { AUTH_REDIRECT_PATHS, buildClientAuthCallbackRedirectUrl } from "@/lib/auth/auth-redirect-urls";
+import { buildClientAuthCallbackRedirectUrl } from "@/lib/auth/auth-redirect-urls";
 import { createClient } from "@/lib/supabase/client";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import {
@@ -263,7 +263,7 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
     setLoading(true);
     try {
       const supabase = createClient();
-      const emailRedirectTo = buildClientAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login);
+      const emailRedirectTo = buildClientAuthCallbackRedirectUrl("/app");
       const websiteNormalized = collect.values.website
         ? (normalizeWebsiteUrl(collect.values.website) ?? collect.values.website)
         : "";
@@ -436,7 +436,7 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
             <h1 style={{ fontSize: "1.55rem", margin: "0 0 8px" }}>{start.successTitle}</h1>
             <p className="kompis-web-sales-hint">{successBody}</p>
             <Link
-              href={labels.hrefs.login}
+              href={`${labels.hrefs.login}${labels.hrefs.login.includes("?") ? "&" : "?"}next=${encodeURIComponent("/app")}`}
               className="kompis-web-sales-primary"
               style={{ width: "100%", textAlign: "center" }}
             >
