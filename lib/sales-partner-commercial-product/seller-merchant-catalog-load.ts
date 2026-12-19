@@ -7,9 +7,11 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import { parsePartnerOverview } from "@/lib/certified-sales-partner/partner-overview";
+import { fetchCspPartnerStatusForAuthUser } from "@/lib/certified-sales-partner/partner-access";
 import { evaluateCompanyAcademySalesEligibility } from "@/lib/certified-sales-partner/academy/company-sales-eligibility";
 import { merchantProductAcademyKey } from "@/lib/certified-sales-partner/academy/product-key";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { parseMerchantProductVariants } from "./merchant-product-variants";
 import {
   defaultProductCommissionDraft,
@@ -34,6 +36,52 @@ function asNumber(value: unknown): number | null {
 
 function minorToMajor(value: number | null): number | null {
   return value == null ? null : value / 100;
+}
+
+async function loadMerchantSellerCertifications(input: {
+  supabase: SupabaseClient;
+  overviewCertifications: Array<{ productKey: string; status: string }>;
+}): Promise<Array<{ productKey: string; status: string }>> {
+  if (input.overviewCertifications.length > 0) return input.overviewCertifications;
+  const user = await getAuthenticatedUserFromSession(input.supabase);
+  if (!user) return input.overviewCertifications;
+  try {
+    const admin = createServiceRoleClient();
+    const { data: partner } = await admin
+      .from("csp_partner_profiles")
+      .select("id, status")
+      .eq("auth_user_id", user.id)
+      .maybeSingle();
+    if (
+      !partner?.id ||
+      partner.status === "suspended" ||
+      partner.status === "rejected" ||
+      partner.status === "terminated"
+    ) {
+      return input.overviewCertifications;
+    }
+    const { data: certs } = await admin
+      .from("csp_product_certifications")
+      .select("status, product_id")
+      .eq("partner_id", partner.id);
+    const productIds = (certs ?? [])
+      .map((row) => (typeof row.product_id === "string" ? row.product_id : null))
+      .filter((id): id is string => Boolean(id));
+    if (productIds.length === 0) return input.overviewCertifications;
+    const { data: products } = await admin
+      .from("csp_sales_products")
+      .select("id, product_key")
+      .in("id", productIds);
+    const keyById = new Map(
+      (products ?? []).map((row) => [String(row.id), String(row.product_key ?? "")]),
+    );
+    return (certs ?? []).map((row) => ({
+      productKey: keyById.get(String(row.product_id ?? "")) ?? "",
+      status: typeof row.status === "string" ? row.status : "not_started",
+    }));
+  } catch {
+    return input.overviewCertifications;
+  }
 }
 
 function commissionFromRow(row: Record<string, unknown>): {
@@ -104,9 +152,13 @@ export async function loadSellerMerchantCatalogForPanel(input: {
   const error = (fallback ?? withVariants).error;
   if (error || !Array.isArray(data)) return empty;
 
+  const sessionUser = await getAuthenticatedUserFromSession(input.supabase);
+  const liveStatus = sessionUser
+    ? await fetchCspPartnerStatusForAuthUser(sessionUser.id)
+    : null;
   const overviewRpc = await callCspRpc(input.supabase, "csp_get_partner_overview");
   const overview = overviewRpc.ready ? parsePartnerOverview(overviewRpc.data) : null;
-  const partnerStatus = overview?.partnerStatus ?? null;
+  const partnerStatus = overview?.partnerStatus ?? liveStatus;
   if (
     partnerStatus === "suspended" ||
     partnerStatus === "rejected" ||
@@ -117,11 +169,15 @@ export async function loadSellerMerchantCatalogForPanel(input: {
   const partnerApproved =
     partnerStatus === "approved" ||
     partnerStatus === "active" ||
-    partnerStatus === "certified";
-  const certifications = (overview?.certifications ?? []).map((row) => ({
-    productKey: row.productKey ?? "",
-    status: row.status ?? "not_started",
-  }));
+    partnerStatus === "certified" ||
+    input.companies.length > 0;
+  const certifications = await loadMerchantSellerCertifications({
+    supabase: input.supabase,
+    overviewCertifications: (overview?.certifications ?? []).map((row) => ({
+      productKey: row.productKey ?? "",
+      status: row.status ?? "not_started",
+    })),
+  });
 
   const products: SellerSalesProductInput[] = [];
   const promoteAllowedByProductKey: Record<string, boolean> = {};
