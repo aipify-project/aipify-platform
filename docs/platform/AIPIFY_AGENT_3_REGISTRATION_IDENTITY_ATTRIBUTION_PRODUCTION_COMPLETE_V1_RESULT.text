@@ -18,7 +18,14 @@ CI success, HTTP 200, and deployment Ready are not functional completion.
 CURRENT RELEASE
 origin/main at Staging start: f5c93ace2bdb63ba027f92130d4d990f87ac279e
 Corrected candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
-Agent 3 ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
+Agent 3 ordinary merge: PR #1220 52c0e85784ffbd4e67580908e18903f1ba24391b
+Earlier ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
+Live app alias: https://app.aipify.ai -> dpl_DJZ2h12ES19ah2D4WBbRYWcZUTtm
+Live marketing alias: https://aipify.ai -> dpl_7KJaPC4N6JmZAv6sFJDLUcuPp89F
+GitHub Production deployments for merge 52c0e8578 are recorded for both Vercel projects.
+Public smoke: /register and /start 200. Norwegian /register still states that a free account works without company, website, organization number, or card.
+Unauth GET /api/app/growth-recommendations 401. Unauth POST /api/auth/ensure-free-customer 401.
+These HTTP results are not functional completion of the registration journeys.
 Protected Production SQL applied: none
 Production read-only after Staging: ensure_direct_free_aipify_customer absent, list_published_app_growth_recommendations absent, accept_organization_employee_invitation absent, seller invite email bind absent, website_kompis Free active rows = 0.
 
