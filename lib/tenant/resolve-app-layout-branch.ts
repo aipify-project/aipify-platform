@@ -42,11 +42,18 @@ export function isAcademyLearnerSurface(pathname: string | null | undefined): bo
   );
 }
 
+/** Seller-only accounts must reach profile and payout without a paid APP organization. */
+export function isSellerAccountSurface(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return pathname === "/app/profile" || pathname.startsWith("/app/profile/");
+}
+
 export function isSellerAppSurface(pathname: string | null | undefined): boolean {
   return (
     isSalesPartnerAppSurface(pathname) ||
     isGrowthPartnerAppSurface(pathname) ||
-    isAcademyLearnerSurface(pathname)
+    isAcademyLearnerSurface(pathname) ||
+    isSellerAccountSurface(pathname)
   );
 }
 

@@ -23,6 +23,8 @@ assert.doesNotMatch(src, /source: "module"/);
 assert.doesNotMatch(src, /is_tenant_module_enabled/);
 assert.match(src, /growthAuthorized/);
 assert.match(src, /commercialAuthorized/);
+assert.match(src, /merchantSellerAuthorized/);
+assert.match(src, /list_seller_authorized_companies/);
 assert.match(src, /Dual membership is allowed/);
 assert.match(src, /CSP Growth Partner identity must never mark the commercial product as licensed/);
 

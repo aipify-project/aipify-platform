@@ -21,6 +21,9 @@ export type SellerAuthorizedCompany = {
   /** Company-scoped personal referral code when Core issued one. */
   referralToken: string | null;
   referralChannel: string | null;
+  /** Core program id for membership-scoped seller messages. */
+  programId?: string | null;
+  membershipId?: string | null;
 };
 
 export type SellerCompanyNavModel = {

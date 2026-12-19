@@ -64,6 +64,46 @@ assert.match(
   /SalesPartnerMaterialsLibraryPanel/,
 );
 assert.match(
+  read("app/app/sales-partner/links/page.tsx"),
+  /SalesPartnerSellerMerchantLinksPanel/,
+);
+assert.doesNotMatch(
+  read("app/app/sales-partner/links/page.tsx"),
+  /MERCHANT_SELLER_HOME_PATH/,
+);
+assert.match(
+  read("app/app/sales-partner/messages/page.tsx"),
+  /viewerRole="seller"/,
+);
+assert.doesNotMatch(
+  read("app/app/sales-partner/messages/page.tsx"),
+  /tenant_seller"\) \{\s*redirect\("\/app\/sales-partner\/products"\)/,
+);
+assert.match(
+  read("app/app/sales-partner/layout.tsx"),
+  /MerchantSellerWorkspaceNavLoader/,
+);
+assert.match(
+  read("app/app/academy/page.tsx"),
+  /MerchantSellerWorkspaceNavLoader/,
+);
+assert.match(
+  read("app/app/profile/page.tsx"),
+  /MerchantSellerWorkspaceNavLoader/,
+);
+assert.match(
+  read("lib/app-portal/merchant-seller-nav.ts"),
+  /\/app\/academy/,
+);
+assert.doesNotMatch(
+  read("lib/app-portal/merchant-seller-nav.ts"),
+  /\/partners\//,
+);
+assert.match(
+  read("lib/tenant/resolve-app-layout-branch.ts"),
+  /isSellerAccountSurface/,
+);
+assert.match(
   read("app/api/app/sales-partner/materials/route.ts"),
   /tenant_seller/,
 );

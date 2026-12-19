@@ -1,4 +1,5 @@
 import { AppCustomerProfilePanel } from "@/components/app/account-profile/AppCustomerProfilePanel";
+import { MerchantSellerWorkspaceNavLoader } from "@/components/app/sales-partner-commercial/MerchantSellerWorkspaceNavLoader";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { buildAccountProfileLabels } from "@/lib/app/account-profile";
 import { loadAccountProfileView } from "@/lib/app/account-profile/load";
@@ -40,6 +41,7 @@ export default async function CustomerProfilePage({
     // Match Kundeservice (`/app/support/requests`): pagePaddingX around pageWidth content.
     <div className={`${AppLayoutClasses.pagePaddingX} pb-10 pt-0`}>
       <div className={AppLayoutClasses.pageWidth}>
+        <MerchantSellerWorkspaceNavLoader />
         <AppHubShell
           breadcrumbLabel={common.breadcrumb}
           breadcrumb={[

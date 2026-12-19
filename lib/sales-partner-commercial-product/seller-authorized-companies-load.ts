@@ -13,6 +13,8 @@ type CoreCompanyRow = {
   logo_url?: unknown;
   referral_token?: unknown;
   referral_channel?: unknown;
+  program_id?: unknown;
+  membership_id?: unknown;
 };
 
 function asTrimmedString(value: unknown): string | null {
@@ -41,6 +43,8 @@ export function mapSellerAuthorizedCompaniesPayload(
       logoUrl: asTrimmedString(r.logo_url),
       referralToken: asTrimmedString(r.referral_token),
       referralChannel: asTrimmedString(r.referral_channel),
+      programId: asTrimmedString(r.program_id),
+      membershipId: asTrimmedString(r.membership_id),
     });
   }
   return out;

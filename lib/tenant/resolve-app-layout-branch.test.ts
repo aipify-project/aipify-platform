@@ -48,6 +48,8 @@ assert.equal(isSellerAppSurface("/app/growth-partner"), true);
 assert.equal(isSellerAppSurface("/app/academy"), true);
 assert.equal(isSellerAppSurface("/app/academy/courses/course-1"), true);
 assert.equal(isSellerAppSurface("/app/academy/studio"), false);
+assert.equal(isSellerAppSurface("/app/profile"), true);
+assert.equal(isSellerAppSurface("/app/profile/"), true);
 assert.equal(isPersonalWorkspaceSurface("/app"), true);
 assert.equal(isPersonalWorkspaceSurface("/app/store"), true);
 assert.equal(isPersonalWorkspaceSurface("/app/executive"), false);

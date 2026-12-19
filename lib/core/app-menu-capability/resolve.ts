@@ -1,6 +1,7 @@
 import { buildCanonicalNavContracts } from "@/lib/app-portal/canonical-nav/contract";
 import { organizationRoleAllows } from "@/lib/tenant/organization-role";
 import { APP_MENU_CAPABILITY_CONTRACT_VERSION } from "./version";
+import { MERCHANT_SELLER_NAV_IDS } from "@/lib/app-portal/merchant-seller-nav";
 import type {
   AppCapabilityState,
   AppMenuCapability,
@@ -168,8 +169,12 @@ function resolveOne(
   }
 
   // Growth Partners / Selgerpanel (Aipify CSP) — independent of commercial license.
+  // Merchant sellers reuse a subset of the same destination ids without Aipify CSP hosts.
   if (capabilityId.startsWith("growthPartners")) {
-    if (ctx.growthPartnersAuthorized !== true) {
+    const merchantSellerOk =
+      ctx.merchantSellerAuthorized === true &&
+      (MERCHANT_SELLER_NAV_IDS as readonly string[]).includes(capabilityId);
+    if (ctx.growthPartnersAuthorized !== true && !merchantSellerOk) {
       return {
         capabilityId,
         state: "available",
@@ -225,6 +230,7 @@ export function resolveAppMenuCapabilityBundle(
     version: APP_MENU_CAPABILITY_CONTRACT_VERSION,
     capabilities,
     generatedAt: new Date().toISOString(),
+    merchantSellerAuthorized: ctx.merchantSellerAuthorized === true,
   };
 }
 
