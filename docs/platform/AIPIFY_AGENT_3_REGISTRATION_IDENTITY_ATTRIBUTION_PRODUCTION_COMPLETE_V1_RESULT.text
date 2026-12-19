@@ -13,12 +13,12 @@ VISUAL_QA=PARTIAL
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 
 CURRENT RELEASE
-origin/main: dee47e9574920fbdad94c94b283095e05f07e5e5
-Agent 3 ordinary merge: PR #1203 cda43d64110c70552fa3c2ce4c91e95fb593e5df
-RESULT docs merge: PR #1205 dee47e9574920fbdad94c94b283095e05f07e5e5
-Live app alias: https://app.aipify.ai -> dpl_3ZVxLLA8932gqWs3myV4xrBzmtYN Ready
-Live marketing alias: https://aipify.ai -> dpl_7EdXkNKxAsjV64FEzCRW22Hq3n97 Ready
-Both Vercel Production projects remain Ready with the Agent 3 ordinary code. Docs merge #1205 does not change Core.
+origin/main: 5a90a21ed31199419c2dd6f458374166d4b83bd8
+Agent 3 ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
+Earlier ordinary merge: PR #1203 cda43d64110c70552fa3c2ce4c91e95fb593e5df
+Live app alias: https://app.aipify.ai -> dpl_EGr6k5oX3JFHSECo3bzreXrbnDEW Ready
+Live marketing alias: https://aipify.ai -> dpl_D5JvDL49UC2j3pjLTa2EUmMHEyvD Ready
+Both Vercel Production projects are Ready on current main, which contains the Agent 3 ordinary code from #1207.
 Public unauth smoke: aipify.ai/?lang=no 200, /start 200, /register 200, /growth-partners 200, app.aipify.ai/login 200.
 Unauth POST /api/auth/ensure-free-customer 401. Unauth growth-recommendations 401. Unauth bind-registration-source 401.
 Homepage and /start show Firmanavn (valgfritt). Public Norwegian header at 1920, 1440, and 1280 is one line with no wrap and no horizontal overflow.
@@ -34,7 +34,7 @@ FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence
 
 JOURNEY MATRIX
 1. Aipify.ai free account — PARTIAL
-   Ordinary: personal workspace after #1187; /start confirmation returns to /app after #1189; optional company labels and ensure resume are live after #1203. APP Home treats zero websites as later-connect guidance once this ordinary revision is live.
+   Ordinary: personal workspace after #1187; /start confirmation returns to /app after #1189; optional company labels and ensure resume are live after #1203. APP Home treats zero websites as later-connect guidance after #1207.
    Missing GREEN: writer not applied. No new Production free-account identities were created. Confirmation mail and Platform customer/license record are not newly verified.
 
 2. Direct purchase — PARTIAL
@@ -96,8 +96,8 @@ VERIFICATION THIS CONTINUATION
 - Targeted contract tests passed, including optional company labels and Staging/Production apply-safety assertions.
 - foundation-home-attention tests passed, including zero-website guidance.
 - Typecheck passed.
-- PR #1203 and RESULT PR #1205 merged. Live aliases still serve the ordinary Agent 3 code.
-- Live unauth smoke passed, including ensure-free-customer 401.
+- PR #1207 merged. Current main #1204 is Production Ready on both aliases and still contains the Agent 3 ordinary code.
+- Live unauth smoke passed, including ensure-free-customer 401 and bind-registration-source 401.
 - Public header visual check at 1920/1440/1280: one line, no overflow.
 - Homepage and /start show optional company.
 - APP i18n release gate PASS against origin/main 9bd6e947e with 0 new missing keys.
