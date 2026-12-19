@@ -18,7 +18,7 @@ JOURNEY MATRIX
    GP /s and /p remain the Aipify seller path. Certification gate on public GP resolve still needs the earlier SQL YES.
 
 4. Aipify seller registration — PARTIAL
-   Existing apply/session/popup path preserved. Confirmation mail, Platform decide, Academy, and certification are not newly verified in this run.
+   Existing apply/session/popup path preserved. Seller-only applicants can now open `/app/growth-partner` without a paid APP organization. Confirmation mail, Platform decide, Academy, and certification are not newly verified in this run.
 
 5. APP customer recruitment page — PARTIAL
    Unpublished landings stay fail-closed. Apply remains compile-gated unless Staging gate is on. No fake landing published.

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  isGrowthPartnerAppSurface,
   isSalesPartnerAppSurface,
   isSalesPartnerInviteAcceptSurface,
   resolveAppLayoutBranch,
@@ -35,6 +36,18 @@ assert.equal(isSalesPartnerAppSurface("/app/sales-partner/settings"), true);
 assert.equal(isSalesPartnerAppSurface("/app/settings"), false);
 assert.equal(isSalesPartnerInviteAcceptSurface("/app/sales-partner/invite/accept"), true);
 assert.equal(isSalesPartnerInviteAcceptSurface("/app/sales-partner"), false);
+assert.equal(isGrowthPartnerAppSurface("/app/growth-partner"), true);
+assert.equal(isGrowthPartnerAppSurface("/app/growth-partner/training"), true);
+assert.equal(isGrowthPartnerAppSurface("/app/settings"), false);
+
+assert.equal(
+  resolveAppLayoutBranch({
+    state: "membership_missing",
+    hasPlatformAccess: true,
+    pathname: "/app/growth-partner",
+  }),
+  "bootstrap",
+);
 
 assert.equal(
   resolveAppLayoutBranch({ state: "membership_missing", hasPlatformAccess: false }),
