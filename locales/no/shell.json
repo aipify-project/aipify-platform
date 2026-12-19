@@ -290,7 +290,9 @@
     "openStore": "Se produkter",
     "becomeSeller": "Bli selger",
     "askKompis": "Få hjelp av Kompis",
-    "openProfile": "Åpne profil"
+    "openProfile": "Åpne profil",
+    "freeLicenseActive": "Kompis Web Free er aktiv på denne kontoen.",
+    "websiteNotConnected": "Du kan koble til nettsiden din når du er klar."
   },
   "appGrowth": {
     "sellerTitle": "Har du lyst til å bli Aipify-selger?",

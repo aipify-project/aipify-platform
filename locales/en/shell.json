@@ -290,7 +290,9 @@
     "openStore": "Browse products",
     "becomeSeller": "Become a seller",
     "askKompis": "Get help from Buddy",
-    "openProfile": "Open profile"
+    "openProfile": "Open profile",
+    "freeLicenseActive": "Kompis Web Free is active on this account.",
+    "websiteNotConnected": "You can connect your website when you are ready."
   },
   "appGrowth": {
     "sellerTitle": "Would you like to become an Aipify seller?",

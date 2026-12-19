@@ -476,6 +476,7 @@ export function buildPlatformLicensesOverviewLabels(
       provisioned: t(`${c}.provisioningStatuses.provisioned`),
       failed: t(`${c}.provisioningStatuses.failed`),
       suspended: t(`${c}.provisioningStatuses.suspended`),
+      unconnected: t(`${c}.provisioningStatuses.unconnected`),
       unknown: t(`${c}.provisioningStatuses.unknown`),
     },
     agreementStatuses: {
@@ -501,6 +502,7 @@ export function buildPlatformLicensesOverviewLabels(
       business_pack: t(`${c}.productNames.business_pack`),
       user_capacity: t(`${c}.productNames.user_capacity`),
       connector_addon: t(`${c}.productNames.connector_addon`),
+      website_kompis: t(`${c}.productNames.website_kompis`),
     },
     serviceStatuses: {
       active: t(`${c}.serviceStatuses.active`),

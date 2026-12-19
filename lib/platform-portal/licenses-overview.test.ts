@@ -209,6 +209,7 @@ test("status and provisioning mapping", () => {
   assert.equal(normalizeProvisioningStatus("active"), "active");
   assert.equal(normalizeProvisioningStatus("provisioned"), "active");
   assert.equal(normalizeProvisioningStatus("failed"), "failed");
+  assert.equal(normalizeProvisioningStatus("unconnected"), "unconnected");
   assert.equal(normalizeProvisioningStatus("odd"), "unknown");
 });
 

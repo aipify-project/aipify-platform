@@ -1997,6 +1997,7 @@
         "provisioned": "Active setup",
         "failed": "Setup failed",
         "suspended": "Setup suspended",
+        "unconnected": "Website not connected yet",
         "unknown": "Unknown setup status"
       },
       "agreementStatuses": {
@@ -2020,7 +2021,8 @@
         "domain_license": "Domain license",
         "business_pack": "Business Pack license",
         "user_capacity": "User capacity license",
-        "connector_addon": "Connector add-on"
+        "connector_addon": "Connector add-on",
+        "website_kompis": "Kompis Web"
       },
       "serviceStatuses": {
         "active": "Active",

@@ -40,6 +40,16 @@ import {
   resolveAppLayoutBranch,
 } from "@/lib/tenant/resolve-app-layout-branch";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
+import { bindRegistrationAttribution } from "@/lib/registration/bind-registration-attribution";
+import {
+  ensureDirectFreeAipifyCustomer,
+  readDirectFreeKompisWebStatus,
+} from "@/lib/registration/ensure-direct-free-customer";
+import {
+  isActiveFreeKompisWebLicense,
+  isSellerContinuationPath,
+} from "@/lib/registration/direct-free-customer";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import { AppLivePresenceProducer } from "@/components/app/live-presence/AppLivePresenceProducer";
 import { buildAnalyticsConsentLabels } from "@/lib/product-analytics/consent";
@@ -127,10 +137,27 @@ export default async function AppLayout({
   }
 
   const supabase = await createClient();
+  const sessionUser = await getAuthenticatedUserFromSession(supabase);
+  if (sessionUser && !isSellerContinuationPath(requestPathname) && !isSellerAppSurface(requestPathname)) {
+    const ensured = await ensureDirectFreeAipifyCustomer(supabase);
+    if (ensured.organizationId) {
+      await bindRegistrationAttribution({
+        payload: { organization_id: ensured.organizationId },
+        cookieHeader: headerStore.get("cookie"),
+        customerAuthUserId: sessionUser.id,
+      });
+    }
+  }
   const [{ context: orgContext }, platformAccess] = await Promise.all([
     getRequestAppOrganizationContext(),
     getPlatformAccessProfile(supabase),
   ]);
+  const freeLicenseStatus = sessionUser
+    ? await readDirectFreeKompisWebStatus(supabase)
+    : null;
+  const showFreeLicense = freeLicenseStatus
+    ? isActiveFreeKompisWebLicense(freeLicenseStatus)
+    : false;
   const layoutBranch = resolveAppLayoutBranch({
     state: orgContext.state,
     hasPlatformAccess: platformAccess.isPlatformAdmin,
@@ -168,6 +195,10 @@ export default async function AppLayout({
     completeWorkspace: t("shell.licenseSidebar.completeWorkspace"),
     askKompis: t("shell.personalWorkspace.askKompis"),
     openProfile: t("shell.personalWorkspace.openProfile"),
+    freeLicenseActive: t("shell.personalWorkspace.freeLicenseActive"),
+    websiteNotConnected: t("shell.personalWorkspace.websiteNotConnected"),
+    showFreeLicense,
+    showWebsiteNotConnected: showFreeLicense && (freeLicenseStatus?.domainCount ?? 0) === 0,
     locale,
     growth: {
       sellerTitle: t("shell.appGrowth.sellerTitle"),
@@ -495,6 +526,16 @@ export default async function AppLayout({
               message={activationLabels.message}
               supportLabel={activationLabels.support}
             />
+          ) : null}
+          {showFreeLicense ? (
+            <div className="mx-4 mb-4 rounded-xl border border-[var(--aipify-border)] bg-white px-4 py-3 text-sm text-[var(--aipify-text-primary)] sm:mx-6 lg:mx-8">
+              <p className="font-medium">{t("shell.personalWorkspace.freeLicenseActive")}</p>
+              {(freeLicenseStatus?.domainCount ?? 0) === 0 ? (
+                <p className="mt-1 text-[var(--aipify-text-secondary)]">
+                  {t("shell.personalWorkspace.websiteNotConnected")}
+                </p>
+              ) : null}
+            </div>
           ) : null}
           {children}
         </DashboardShell>

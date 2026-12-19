@@ -1997,6 +1997,7 @@
         "provisioned": "Aktiv installation",
         "failed": "Installationen misslyckades",
         "suspended": "Installation suspenderad",
+        "unconnected": "Webbplatsen är inte ansluten ännu",
         "unknown": "Okänd installationsstatus"
       },
       "agreementStatuses": {
@@ -2020,7 +2021,8 @@
         "domain_license": "Domänlicens",
         "business_pack": "Business Pack-licens",
         "user_capacity": "Användarkapacitetlicens",
-        "connector_addon": "Anslutningstillägg"
+        "connector_addon": "Anslutningstillägg",
+        "website_kompis": "Kompis Web"
       },
       "serviceStatuses": {
         "active": "Aktiv",

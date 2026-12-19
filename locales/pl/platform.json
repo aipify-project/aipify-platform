@@ -1997,6 +1997,7 @@
         "provisioned": "Aktywna konfiguracja",
         "failed": "Konfiguracja nie powiodła się",
         "suspended": "Konfiguracja zawieszona",
+        "unconnected": "Strona nie jest jeszcze podłączona",
         "unknown": "Nieznany status konfiguracji"
       },
       "agreementStatuses": {
@@ -2020,7 +2021,8 @@
         "domain_license": "Licencja domeny",
         "business_pack": "Licencja Business Pack",
         "user_capacity": "Licencja pojemności użytkowników",
-        "connector_addon": "Dodatek łącznika"
+        "connector_addon": "Dodatek łącznika",
+        "website_kompis": "Kompis Web"
       },
       "serviceStatuses": {
         "active": "Aktywna",

@@ -12,6 +12,10 @@ import {
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
 import { resolveSellerApplyPostAuthDestination } from "@/lib/growth-partner-signup/application-resume";
 import { createRouteHandlerSupabaseClient } from "@/lib/supabase/route-handler";
+import {
+  ensureDirectFreeAipifyCustomer,
+} from "@/lib/registration/ensure-direct-free-customer";
+import { isSellerContinuationPath } from "@/lib/registration/direct-free-customer";
 import { headers } from "next/headers";
 
 function redirectWithRecoveryError(
@@ -105,5 +109,12 @@ export async function GET(request: Request) {
   }
 
   logAuthRecoveryEvent("callback_exchange_ok", { recoveryEstablished: true });
+  const destination = resolveSellerApplyPostAuthDestination(next, requestHost);
+  const destinationPath = destination.startsWith("http")
+    ? new URL(destination).pathname
+    : destination;
+  if (!isSellerContinuationPath(destinationPath) && destinationPath.startsWith("/app")) {
+    await ensureDirectFreeAipifyCustomer(supabase);
+  }
   return applyCookies(redirectToNext());
 }
