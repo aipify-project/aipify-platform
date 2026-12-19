@@ -563,6 +563,10 @@ export type SalesPartnerCommercialLabels = {
   sellerCommissionTermsViewerReacceptFailed: string;
   sellerCommissionTermsConsentLabel: string;
   sellerCommissionTermsConsentRequired: string;
+  sellerCommissionTermsReacceptanceRequired: string;
+  sellerCommissionTermsAcceptCurrent: string;
+  sellerCommissionTermsAcceptBusy: string;
+  sellerCommissionTermsAcceptSuccess: string;
   sellerCommissionTermsMissing: string;
   sellerCommissionTermsUnavailable: string;
   sellerCommissionTermsStaleVersion: string;
@@ -1815,6 +1819,12 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     ),
     sellerCommissionTermsConsentLabel: t(`${NS}.sellerCommissionTerms.consentLabel`),
     sellerCommissionTermsConsentRequired: t(`${NS}.sellerCommissionTerms.consentRequired`),
+    sellerCommissionTermsReacceptanceRequired: t(
+      `${NS}.sellerCommissionTerms.reacceptanceRequired`,
+    ),
+    sellerCommissionTermsAcceptCurrent: t(`${NS}.sellerCommissionTerms.acceptCurrent`),
+    sellerCommissionTermsAcceptBusy: t(`${NS}.sellerCommissionTerms.acceptBusy`),
+    sellerCommissionTermsAcceptSuccess: t(`${NS}.sellerCommissionTerms.acceptSuccess`),
     sellerCommissionTermsMissing: t(`${NS}.sellerCommissionTerms.termsMissing`),
     sellerCommissionTermsUnavailable: t(`${NS}.sellerCommissionTerms.termsUnavailable`),
     sellerCommissionTermsStaleVersion: t(`${NS}.sellerCommissionTerms.staleVersion`),

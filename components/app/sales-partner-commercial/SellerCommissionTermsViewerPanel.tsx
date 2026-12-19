@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { SellerCommissionTermsDocumentCard } from "@/components/app/sales-partner-commercial/SellerCommissionTermsDocumentCard";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
@@ -19,7 +20,7 @@ type Props = {
 /**
  * Seller panel — reopen current company terms and the accepted version when available.
  * Resolves by product company ownership query params — never Aipify terms for another company.
- * Reacceptance requires explicit consent for the current published version.
+ * Acceptance requires an unchecked consent box and the current published version.
  */
 export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Props) {
   const params = useSearchParams();
@@ -29,10 +30,8 @@ export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Prop
   const [current, setCurrent] = useState<SellerCommissionTermsDocument | null>(null);
   const [accepted, setAccepted] = useState<SellerCommissionTermsDocument | null>(null);
   const [reacceptanceRequired, setReacceptanceRequired] = useState(false);
-  const [organizationId, setOrganizationId] = useState<string | null>(null);
-  const [programId, setProgramId] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [accepting, setAccepting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
@@ -54,24 +53,16 @@ export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Prop
           current?: unknown;
           accepted?: unknown;
           reacceptanceRequired?: unknown;
-          organizationId?: unknown;
-          programId?: unknown;
           notice?: string;
         } | null;
         if (cancelled) return;
-        const parsedCurrent = parseSellerCommissionTermsDocument(data?.current);
-        setCurrent(parsedCurrent);
-        setAccepted(parseSellerCommissionTermsDocument(data?.accepted));
-        setReacceptanceRequired(data?.reacceptanceRequired === true);
-        setOrganizationId(
-          typeof data?.organizationId === "string" && data.organizationId.trim()
-            ? data.organizationId.trim()
-            : parsedCurrent?.organizationId || companyId || null,
-        );
-        setProgramId(
-          typeof data?.programId === "string" && data.programId.trim()
-            ? data.programId.trim()
-            : parsedCurrent?.sellerProgramId || null,
+        const nextCurrent = parseSellerCommissionTermsDocument(data?.current);
+        const nextAccepted = parseSellerCommissionTermsDocument(data?.accepted);
+        setCurrent(nextCurrent);
+        setAccepted(nextAccepted);
+        setReacceptanceRequired(
+          data?.reacceptanceRequired === true ||
+            Boolean(nextCurrent && (!nextAccepted || nextAccepted.version !== nextCurrent.version)),
         );
         if (!data?.current && !data?.accepted) {
           setNotice(labels.sellerCommissionTermsViewerEmpty);
@@ -91,50 +82,49 @@ export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Prop
     companyId,
     productKey,
     locale,
+    reloadToken,
     labels.retry,
     labels.sellerCommissionTermsViewerEmpty,
-    reloadToken,
   ]);
 
-  async function submitReacceptance() {
+  async function onAcceptCurrent() {
     if (!consent) {
       setNotice(labels.sellerCommissionTermsConsentRequired);
       return;
     }
-    if (
-      !current?.versionId ||
-      current.version == null ||
-      !organizationId ||
-      !programId
-    ) {
+    if (!companyId || !current?.versionId || current.version == null) {
       setNotice(labels.sellerCommissionTermsStaleVersion);
       return;
     }
-    setSubmitting(true);
+    setAccepting(true);
+    setNotice(null);
     try {
       const res = await fetch("/api/app/sales-partner/seller-commission-terms/reaccept", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          organizationId,
-          programId,
+          company: companyId,
+          organizationId: companyId,
           termsAccepted: true,
           acceptedTermsVersionId: current.versionId,
           acceptedTermsVersionNumber: current.version,
           acceptedTermsLocale: current.language || locale,
-          idempotencyKey: `reaccept:${organizationId}:${current.versionId}`,
+          idempotencyKey: crypto.randomUUID(),
         }),
       });
       const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
+        persisted?: boolean;
         error?: string;
       } | null;
-      if (!res.ok || !data?.ok) {
+      if (!res.ok || data?.ok !== true || data?.persisted !== true) {
         setNotice(
           data?.error === "stale_or_invalid_version"
             ? labels.sellerCommissionTermsStaleVersion
-            : labels.sellerCommissionTermsViewerReacceptFailed,
+            : data?.error === "consent_required"
+              ? labels.sellerCommissionTermsConsentRequired
+              : labels.sellerCommissionTermsViewerReacceptFailed,
         );
         return;
       }
@@ -143,7 +133,7 @@ export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Prop
     } catch {
       setNotice(labels.sellerCommissionTermsViewerReacceptFailed);
     } finally {
-      setSubmitting(false);
+      setAccepting(false);
     }
   }
 
@@ -196,12 +186,13 @@ export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Prop
         </section>
       ) : null}
 
-      {reacceptanceRequired && current ? (
-        <section className="space-y-3 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4">
-          <p className="text-sm text-[color:var(--aipify-text-primary)]">
-            {labels.sellerCommissionTermsViewerReacceptRequired}
-          </p>
-          <label className="flex items-start gap-2 text-sm text-[color:var(--aipify-text-secondary)]">
+      {current && reacceptanceRequired ? (
+        <section className="space-y-3 rounded-xl border border-[color:var(--aipify-border)] bg-white p-4">
+          <AipifyStatusBadge
+            kind="needs_attention"
+            label={labels.sellerCommissionTermsViewerReacceptRequired}
+          />
+          <label className="flex items-start gap-2 text-sm text-[color:var(--aipify-text-primary)]">
             <input
               type="checkbox"
               className="mt-1"
@@ -212,11 +203,13 @@ export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Prop
           </label>
           <button
             type="button"
-            className="inline-flex h-10 items-center rounded-lg bg-[color:var(--aipify-companion-purple)] px-4 text-sm font-medium text-white disabled:opacity-60"
-            disabled={submitting}
-            onClick={() => void submitReacceptance()}
+            className="inline-flex h-10 items-center rounded-lg bg-[#7C3AED] px-4 text-sm font-medium text-white disabled:opacity-50"
+            disabled={!consent || accepting}
+            onClick={() => void onAcceptCurrent()}
           >
-            {labels.sellerCommissionTermsViewerReacceptSubmit}
+            {accepting
+              ? labels.sellerCommissionTermsAcceptBusy
+              : labels.sellerCommissionTermsViewerReacceptSubmit}
           </button>
         </section>
       ) : null}
