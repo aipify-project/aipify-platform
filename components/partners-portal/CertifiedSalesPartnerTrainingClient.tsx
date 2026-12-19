@@ -618,7 +618,8 @@ export function CertifiedSalesPartnerTrainingClient({
         <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
           {hubLabels.issuerLabel}:{" "}
           <span className="text-[#1F2937]">
-            {activeCourse?.issuer.legalName ?? hubLabels.aipifyIssuerName}
+            {activeCourse?.issuer.legalName ??
+              (isAcademyProductTab(product) ? hubLabels.aipifyIssuerName : "")}
           </span>
         </p>
       </div>

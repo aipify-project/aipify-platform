@@ -30,7 +30,7 @@ export function evaluateCompanyAcademySalesEligibility(input: {
   certifications: readonly AcademyCertificationRecord[];
 }): CompanyAcademySalesEligibility {
   const productKey = input.productKey.trim().toLowerCase();
-  const href = `/partners/academy/training?product=${encodeURIComponent(productKey)}`;
+  const href = `/app/sales-partner/academy?product=${encodeURIComponent(productKey)}`;
   if (!isCompanyAcademyProductKey(productKey)) {
     return {
       productKey,
