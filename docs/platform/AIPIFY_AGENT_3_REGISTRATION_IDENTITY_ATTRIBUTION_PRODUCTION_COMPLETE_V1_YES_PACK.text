@@ -7,7 +7,7 @@ Protected SQL is not applied. Staging first, then a separate Production YES.
 Previous immutable pack commit: 74f42d532c1fc5a2134e7d04b3edf5698bf2ce80
 Current candidate commit: cb7d694e163a128d6fab207fa9915e3fd388551f
 SQL files revised for Staging and Production apply safety
-Branch: agent3/registration-free-license-staging-safe-v2
+Branch: merged to origin/main via PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
 
 The three earlier tokens remain requested and unapproved. They are not re-issued as new artifacts.
 
