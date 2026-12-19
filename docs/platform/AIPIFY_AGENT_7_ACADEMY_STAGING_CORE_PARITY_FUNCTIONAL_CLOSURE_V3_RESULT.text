@@ -176,9 +176,12 @@ failed and the same V3 metrics body would break Production dashboard.
 
 Follow-up pack, not applied:
   docs/platform/AIPIFY_AGENT_7_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1_YES_PACK.text
+  Artifact commit SHA 906d15a1d9bd9be1220913c6d6992ea63e01fbc7
   FORWARD SHA256 b4ffccfd5dbf215778184e231ea2191fe0d4ef474f7604cba2e8c3b3eb6f85c5
   VERIFY  SHA256 b094784387881f4ace3ba06f59447072af936b4b7cff2b3c5a17dc034030245a
   ROLLBACK SHA256 d119ce49df1ba0f3e114cd3bdb68361ca35e24a7e8f48e466a14a5653a8a4f3a
+  https://github.com/aipify-project/aipify-platform/blob/906d15a1d9bd9be1220913c6d6992ea63e01fbc7/supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/906d15a1d9bd9be1220913c6d6992ea63e01fbc7/docs/platform/AIPIFY_AGENT_7_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1_YES_PACK.text
 
 Required new Staging token, not yet received:
   YES_STAGING_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1

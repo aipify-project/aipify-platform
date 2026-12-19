@@ -119,3 +119,18 @@ APPLY ORDER
 If a gate fails, stop the protected apply, keep Production withheld, fix
 the root cause, and issue a new checksum-bound pack. Do not reuse these
 tokens on changed files.
+
+================================================================================
+GIT ARTIFACTS
+================================================================================
+Artifact commit SHA: 906d15a1d9bd9be1220913c6d6992ea63e01fbc7
+FORWARD:
+  https://github.com/aipify-project/aipify-platform/blob/906d15a1d9bd9be1220913c6d6992ea63e01fbc7/supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1.sql
+VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/906d15a1d9bd9be1220913c6d6992ea63e01fbc7/supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1_verify.sql
+ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/906d15a1d9bd9be1220913c6d6992ea63e01fbc7/supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1_rollback.sql
+YES PACK:
+  https://github.com/aipify-project/aipify-platform/blob/906d15a1d9bd9be1220913c6d6992ea63e01fbc7/docs/platform/AIPIFY_AGENT_7_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1_YES_PACK.text
+RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/906d15a1d9bd9be1220913c6d6992ea63e01fbc7/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_RESULT.text
