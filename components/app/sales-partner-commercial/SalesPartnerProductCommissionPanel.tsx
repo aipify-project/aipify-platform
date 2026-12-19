@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Plus } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { SalesPartnerConfirmDialog } from "@/components/app/sales-partner-commercial/SalesPartnerConfirmDialog";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
@@ -17,7 +19,6 @@ import {
   merchantProductAdminHrefs,
 } from "@/lib/product-catalog/product-admin-actions";
 import {
-  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
   defaultProductCommissionDraft,
   validateProductCommissionDraft,
   type ProductCommissionMode,
@@ -60,12 +61,17 @@ const TRIGGERS: ProductEarningTrigger[] = [
 export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Props) {
   const [rows, setRows] = useState<ListRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [writesActivated, setWritesActivated] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [mappingOpen, setMappingOpen] = useState(false);
   const [draft, setDraft] = useState<ProductCommissionRegisterDraft>(defaultProductCommissionDraft());
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [modalRowId, setModalRowId] = useState<string | null>(null);
+  const [archiveId, setArchiveId] = useState<string | null>(null);
+  const [archiving, setArchiving] = useState(false);
   const [optionLabel, setOptionLabel] = useState("");
   const [valueLabel, setValueLabel] = useState("");
   const [activeOptionKey, setActiveOptionKey] = useState<string | null>(null);
@@ -87,10 +93,23 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         credentials: "same-origin",
         cache: "no-store",
       });
-      const data = (await res.json().catch(() => null)) as { rows?: ListRow[] } | null;
-      setRows(Array.isArray(data?.rows) ? data!.rows! : []);
+      const data = (await res.json().catch(() => null)) as {
+        rows?: ListRow[];
+        writesActivated?: boolean;
+      } | null;
+      if (!res.ok || !data) {
+        setLoadError(true);
+        setRows([]);
+        setWritesActivated(false);
+        return;
+      }
+      setLoadError(false);
+      setRows(Array.isArray(data.rows) ? data.rows : []);
+      setWritesActivated(data.writesActivated === true);
     } catch {
+      setLoadError(true);
       setRows([]);
+      setWritesActivated(false);
     } finally {
       setLoading(false);
     }
@@ -120,14 +139,26 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
     }));
   }
 
-  async function onSave() {
+  async function persistProduct(publish: boolean) {
+    if (!writesActivated) {
+      setNotice(labels.productCommissionSaveBlocked);
+      return;
+    }
     if (draft.mode === "percent" && !percentActivatable) {
       setNotice(labels.productCommissionPercentBlocked);
       return;
     }
-    const validated = validateProductCommissionDraft(draft);
+    const nextDraft = {
+      ...draft,
+      publicationStatus: publish ? "published" : draft.publicationStatus === "published" ? "published" : "draft",
+    } as ProductCommissionRegisterDraft;
+    const validated = validateProductCommissionDraft(nextDraft);
     if (!validated.ok) {
-      setNotice(labels.productCommissionInvalid);
+      setNotice(
+        publish
+          ? labels.productCommissionNeedsPriceCommission
+          : labels.productCommissionInvalid,
+      );
       setMappingOpen(true);
       return;
     }
@@ -138,7 +169,11 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validated.value),
+        body: JSON.stringify({
+          ...validated.value,
+          id: editingId,
+          publicationStatus: publish ? "published" : validated.value.publicationStatus,
+        }),
       });
       const data = (await res.json().catch(() => null)) as {
         persisted?: boolean;
@@ -148,8 +183,9 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
       } | null;
       // Never treat blocked/false persistence as success.
       if (data?.persisted === true || data?.operationalSaved === true) {
-        setNotice(labels.productCommissionSaved);
+        setNotice(publish ? labels.productCommissionPublished : labels.productCommissionSaved);
         setEditing(false);
+        setEditingId(null);
         setMappingOpen(false);
         setDraft(defaultProductCommissionDraft());
         await reload();
@@ -157,15 +193,39 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         setNotice(`${labels.productCommissionInvalid}: ${data!.issues!.join(", ")}`);
         setMappingOpen(true);
       } else {
-        setNotice(labels.productCommissionSaveBlocked);
+        setNotice(labels.productCommissionSaveFailed);
       }
     } finally {
       setSaving(false);
     }
   }
 
+  async function archiveProduct() {
+    if (!archiveId || !writesActivated) return;
+    setArchiving(true);
+    try {
+      const res = await fetch("/api/app/sales-partner/product-commissions", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "archive", id: archiveId }),
+      });
+      const data = (await res.json().catch(() => null)) as { persisted?: boolean } | null;
+      if (data?.persisted === true) {
+        setNotice(labels.productCommissionArchived);
+        setArchiveId(null);
+        await reload();
+      } else {
+        setNotice(labels.productCommissionSaveFailed);
+      }
+    } finally {
+      setArchiving(false);
+    }
+  }
+
   function cancelEdit() {
     setEditing(false);
+    setEditingId(null);
     setMappingOpen(false);
     setDraft(defaultProductCommissionDraft());
     setNotice(null);
@@ -193,12 +253,35 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         <div className="flex min-h-[100px] items-center justify-center">
           <AipifyLoader centered />
         </div>
+      ) : loadError ? (
+        <section className={`${AppLayoutClasses.card} space-y-2`}>
+          <AipifyStatusBadge kind="needs_attention" label={labels.retry} />
+          <button
+            type="button"
+            onClick={() => void reload()}
+            className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium"
+          >
+            {labels.retry}
+          </button>
+        </section>
       ) : rows.length === 0 ? (
         <section className={`${AppLayoutClasses.card} space-y-2`}>
           <AipifyStatusBadge kind="needs_attention" label={labels.productCommissionEmpty} />
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">
             {labels.productCommissionEmptyBody}
           </p>
+          <button
+            type="button"
+            onClick={() => {
+              setDraft(defaultProductCommissionDraft());
+              setEditingId(null);
+              setEditing(true);
+            }}
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+          >
+            <Plus className="h-4 w-4 text-emerald-300" aria-hidden />
+            {labels.productCommissionAdd}
+          </button>
         </section>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-[color:var(--aipify-border)] bg-white">
@@ -239,7 +322,8 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                   productKey,
                   salePublished,
                   canReorder: false,
-                  canToggleSaleChannel: false,
+                  canToggleSaleChannel: writesActivated && !salePublished,
+                  canArchive: writesActivated,
                   hrefs: merchantProductAdminHrefs(productKey),
                 }).map((item) =>
                   item.id === "edit" || item.id === "commission"
@@ -329,7 +413,18 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                         }
                         if (action === "edit") {
                           setDraft(row.draft);
+                          setEditingId(row.id);
                           setEditing(true);
+                          return;
+                        }
+                        if (action === "activate") {
+                          setDraft(row.draft);
+                          setEditingId(row.id);
+                          setEditing(true);
+                          return;
+                        }
+                        if (action === "archive") {
+                          setArchiveId(row.id);
                         }
                       }}
                     />
@@ -380,11 +475,18 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                     }),
                   });
                   const body = (await res.json().catch(() => null)) as {
-                    ok?: boolean;
+                    persisted?: boolean;
+                    operationalSaved?: boolean;
                     error?: string;
                   } | null;
-                  if (!res.ok || body?.ok === false) {
-                    return { ok: false, error: body?.error ?? labels.retry };
+                  if (
+                    !res.ok ||
+                    (body?.persisted !== true && body?.operationalSaved !== true)
+                  ) {
+                    return {
+                      ok: false,
+                      error: labels.productCommissionSaveFailed,
+                    };
                   }
                   return { ok: true };
                 }}
@@ -397,9 +499,14 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
       {!editing ? (
         <button
           type="button"
-          onClick={() => setEditing(true)}
-          className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+          onClick={() => {
+            setDraft(defaultProductCommissionDraft());
+            setEditingId(null);
+            setEditing(true);
+          }}
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
         >
+          <Plus className="h-4 w-4 text-emerald-300" aria-hidden />
           {labels.productCommissionAdd}
         </button>
       ) : (
@@ -593,16 +700,173 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                   </button>
                 </div>
                 {draft.variants.variants.length > 0 ? (
-                  <ul className="max-h-40 space-y-1 overflow-auto text-sm">
+                  <ul className="max-h-80 space-y-3 overflow-auto text-sm">
                     {draft.variants.variants.map((variant) => (
                       <li
                         key={variant.variantKey}
-                        className="flex items-center justify-between gap-2 rounded-lg bg-[color:var(--aipify-canvas,#F7F6F3)] px-2 py-1"
+                        className="space-y-2 rounded-lg bg-[color:var(--aipify-canvas,#F7F6F3)] px-3 py-2"
                       >
-                        <span>{variant.label}</span>
-                        <span className="text-[color:var(--aipify-text-secondary)]">
-                          {variant.currency}
-                        </span>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-medium">{variant.label}</span>
+                          <label className="flex items-center gap-2 text-xs">
+                            <input
+                              type="checkbox"
+                              checked={variant.available}
+                              onChange={(e) =>
+                                setDraft((prev) => ({
+                                  ...prev,
+                                  variants: {
+                                    ...prev.variants,
+                                    variants: prev.variants.variants.map((row) =>
+                                      row.variantKey === variant.variantKey
+                                        ? { ...row, available: e.target.checked }
+                                        : row,
+                                    ),
+                                  },
+                                }))
+                              }
+                            />
+                            {labels.productCommissionVariantsAvailable}
+                          </label>
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-3">
+                          <label className="space-y-1 text-xs">
+                            <span>{labels.productCommissionVariantsSku}</span>
+                            <input
+                              value={variant.sku ?? ""}
+                              onChange={(e) =>
+                                setDraft((prev) => ({
+                                  ...prev,
+                                  variants: {
+                                    ...prev.variants,
+                                    variants: prev.variants.variants.map((row) =>
+                                      row.variantKey === variant.variantKey
+                                        ? { ...row, sku: e.target.value.trim() ? e.target.value : null }
+                                        : row,
+                                    ),
+                                  },
+                                }))
+                              }
+                              className="w-full rounded-lg border border-[color:var(--aipify-border)] px-2 py-1"
+                            />
+                          </label>
+                          <label className="space-y-1 text-xs">
+                            <span>{labels.productCommissionVariantsPrice}</span>
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.01"
+                              value={variant.referencePriceMajor ?? ""}
+                              onChange={(e) =>
+                                setDraft((prev) => ({
+                                  ...prev,
+                                  variants: {
+                                    ...prev.variants,
+                                    variants: prev.variants.variants.map((row) =>
+                                      row.variantKey === variant.variantKey
+                                        ? {
+                                            ...row,
+                                            referencePriceMajor:
+                                              e.target.value === "" ? null : Number(e.target.value),
+                                          }
+                                        : row,
+                                    ),
+                                  },
+                                }))
+                              }
+                              className="w-full rounded-lg border border-[color:var(--aipify-border)] px-2 py-1"
+                            />
+                          </label>
+                          <label className="space-y-1 text-xs">
+                            <span>{labels.productCommissionColRule}</span>
+                            <select
+                              value={variant.commissionMode}
+                              onChange={(e) => {
+                                const commissionMode =
+                                  e.target.value === "fixed" || e.target.value === "percent"
+                                    ? e.target.value
+                                    : "inherit";
+                                setDraft((prev) => ({
+                                  ...prev,
+                                  variants: {
+                                    ...prev.variants,
+                                    variants: prev.variants.variants.map((row) =>
+                                      row.variantKey === variant.variantKey
+                                        ? { ...row, commissionMode }
+                                        : row,
+                                    ),
+                                  },
+                                }));
+                              }}
+                              className="w-full rounded-lg border border-[color:var(--aipify-border)] px-2 py-1"
+                            >
+                              <option value="inherit">
+                                {labels.productCommissionVariantsCommissionInherit}
+                              </option>
+                              <option value="fixed">{labels.commissionRuleFixed}</option>
+                              <option value="percent">{labels.commissionRulePercent}</option>
+                            </select>
+                          </label>
+                        </div>
+                        {variant.commissionMode === "fixed" ? (
+                          <label className="block max-w-xs space-y-1 text-xs">
+                            <span>{labels.commissionRuleAmount}</span>
+                            <input
+                              type="number"
+                              min={0}
+                              step="0.01"
+                              value={variant.fixedAmountMajor ?? ""}
+                              onChange={(e) =>
+                                setDraft((prev) => ({
+                                  ...prev,
+                                  variants: {
+                                    ...prev.variants,
+                                    variants: prev.variants.variants.map((row) =>
+                                      row.variantKey === variant.variantKey
+                                        ? {
+                                            ...row,
+                                            fixedAmountMajor:
+                                              e.target.value === "" ? null : Number(e.target.value),
+                                          }
+                                        : row,
+                                    ),
+                                  },
+                                }))
+                              }
+                              className="w-full rounded-lg border border-[color:var(--aipify-border)] px-2 py-1"
+                            />
+                          </label>
+                        ) : null}
+                        {variant.commissionMode === "percent" ? (
+                          <label className="block max-w-xs space-y-1 text-xs">
+                            <span>{labels.commissionRulePercent}</span>
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              step="0.01"
+                              value={variant.percentRate ?? ""}
+                              onChange={(e) =>
+                                setDraft((prev) => ({
+                                  ...prev,
+                                  variants: {
+                                    ...prev.variants,
+                                    variants: prev.variants.variants.map((row) =>
+                                      row.variantKey === variant.variantKey
+                                        ? {
+                                            ...row,
+                                            percentRate:
+                                              e.target.value === "" ? null : Number(e.target.value),
+                                          }
+                                        : row,
+                                    ),
+                                  },
+                                }))
+                              }
+                              className="w-full rounded-lg border border-[color:var(--aipify-border)] px-2 py-1"
+                            />
+                          </label>
+                        ) : null}
                       </li>
                     ))}
                   </ul>
@@ -842,11 +1106,19 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
-              disabled={saving || !PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED}
-              onClick={() => void onSave()}
+              disabled={saving || !writesActivated}
+              onClick={() => void persistProduct(false)}
               className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
               {labels.save}
+            </button>
+            <button
+              type="button"
+              disabled={saving || !writesActivated}
+              onClick={() => void persistProduct(true)}
+              className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-emerald-600 px-4 text-sm font-medium text-emerald-800 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+            >
+              {labels.productCommissionPublish}
             </button>
             <button
               type="button"
@@ -856,7 +1128,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
               {labels.cancel}
             </button>
           </div>
-          {!PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED ? (
+          {!writesActivated ? (
             <p className="text-xs text-[color:var(--aipify-text-muted)]">
               {labels.productCommissionSaveBlocked}
             </p>
@@ -869,6 +1141,17 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
           {notice}
         </p>
       ) : null}
+
+      <SalesPartnerConfirmDialog
+        open={archiveId != null}
+        title={labels.productCommissionArchiveConfirmTitle}
+        body={labels.productCommissionArchiveConfirmBody}
+        confirmLabel={labels.productActionArchive}
+        cancelLabel={labels.cancel}
+        busy={archiving}
+        onConfirm={() => void archiveProduct()}
+        onCancel={() => setArchiveId(null)}
+      />
     </div>
   );
 }

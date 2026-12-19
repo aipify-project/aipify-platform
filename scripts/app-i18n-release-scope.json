@@ -19,7 +19,31 @@
       "portalStructure.productHubs.common.licenseStatus.unknown"
     ],
     "customer-app/growthPartners.json": [
-      "salesPartnerCommercial.sales.pricingTitle"
+      "salesPartnerCommercial.sales.pricingTitle",
+      "salesPartnerCommercial.productCommission.title",
+      "salesPartnerCommercial.productCommission.subtitle",
+      "salesPartnerCommercial.productCommission.empty",
+      "salesPartnerCommercial.productCommission.emptyBody",
+      "salesPartnerCommercial.productCommission.add",
+      "salesPartnerCommercial.productCommission.saveBlocked",
+      "salesPartnerCommercial.productCommission.percentBlocked",
+      "salesPartnerCommercial.productCommission.imageHint",
+      "salesPartnerCommercial.productCommission.variantsSku",
+      "salesPartnerCommercial.productCommission.variantsPrice",
+      "salesPartnerCommercial.productCommission.variantsCommissionInherit",
+      "salesPartnerCommercial.productCommission.variantsAvailable",
+      "salesPartnerCommercial.productCommission.publish",
+      "salesPartnerCommercial.productCommission.published",
+      "salesPartnerCommercial.productCommission.needsPriceCommission",
+      "salesPartnerCommercial.productCommission.saveFailed",
+      "salesPartnerCommercial.productCommission.archiveConfirmTitle",
+      "salesPartnerCommercial.productCommission.archiveConfirmBody",
+      "salesPartnerCommercial.productCommission.archived",
+      "salesPartnerCommercial.commissionRule.saveBlocked",
+      "salesPartnerCommercial.recruitment.saveBlocked",
+      "salesPartnerCommercial.recruitment.publishBlocked",
+      "salesPartnerCommercial.sellerCommissionTerms.saveBlocked",
+      "salesPartnerCommercial.sellerCommissionTerms.publishBlocked"
     ]
   },
   "brandKeys": {

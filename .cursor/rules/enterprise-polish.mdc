@@ -7,6 +7,10 @@ alwaysApply: true
 
 Build production software — no placeholders, dead ends, or unfinished pages.
 
+## Permanent LIVE delivery (owner 19.12.2026)
+
+Finished promised functions must be connected to Core and consumers, verified as real customer actions, merged, and LIVE in Production. Do not leave ordinary work local-only, Preview-only, “coming soon”, or “not activated”. If a real customer setup step remains (license, publish, terms, approval), say the concrete next action. Protected SQL, flags, finance, Auth, and real email still need exact owner YES. Canonical statement: [AGENTS.md](../../AGENTS.md).
+
 ## Loading states
 
 Use centered `AipifyLoader` (symbol + animation). Do **not** show visible text like Loading…, Initializing…, Rendering…, or Preparing…

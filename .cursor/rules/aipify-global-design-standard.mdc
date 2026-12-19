@@ -60,6 +60,10 @@ Keep the approved public design, Kompis graphics, header, footer, typography, an
 - Legal drafts stay marked as drafts until owner/legal approval. Do not publish candidate legal text as binding.
 - Norwegian public copy is the source of truth for commercial pages; other active locales must be complete translations, not leftover Norwegian or English body.
 
+## Permanent LIVE delivery (owner 19.12.2026)
+
+Customer-facing work is not done until the promised function is connected, working, and LIVE in Production. Do not present finished capabilities as “coming soon” or “not activated”. Speak to the customer. Canonical statement: [AGENTS.md](../../AGENTS.md). Design control still applies.
+
 ## Acceptance gate (every task)
 
 A task is **not done** until design control is checked alongside function and i18n:

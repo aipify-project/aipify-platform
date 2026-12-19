@@ -25,7 +25,6 @@ import {
   evaluateSellerCommissionTermsReadiness,
   normalizeSellerCommissionTermsDraft,
   parseSellerCommissionTermsDocument,
-  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   type SellerCommissionTermsDocument,
   type SellerCommissionTermsReadiness,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms-ui";
@@ -109,9 +108,7 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
   const [translateOpen, setTranslateOpen] = useState(false);
   const [translateTargets, setTranslateTargets] = useState<string[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
-  const [writesActivated, setWritesActivated] = useState(
-    SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
-  );
+  const [writesActivated, setWritesActivated] = useState(false);
   const loadSeq = useRef(0);
   const [pendingConfirm, setPendingConfirm] = useState<
     | { kind: "switch-language"; language: string; body: string }
