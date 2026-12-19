@@ -13,11 +13,11 @@ VISUAL_QA=PARTIAL
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 
 CURRENT RELEASE
-origin/main: 6e8cd9982f88d2e4306c0044e72e5566f3d0cea2
+origin/main: ea50700e726b253752e0ff0007656faa74eaa1e9
 Agent 3 ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
 Earlier ordinary merge: PR #1203 cda43d64110c70552fa3c2ce4c91e95fb593e5df
-Live app alias: https://app.aipify.ai -> dpl_vh4wKDTjGGYgq1ECb879bZ8KEDDA Ready
-Live marketing alias: https://aipify.ai -> dpl_2Di136fgH1bpp1oWthapEwcyZbCe Ready
+Live app alias: https://app.aipify.ai -> dpl_73D7Gc3hQ3vQsGrmBbLSceYrj6qc Ready
+Live marketing alias: https://aipify.ai -> dpl_Fcd5q1N5Nn8BB3PrAeEc2ArxjjCb Ready
 Both Vercel Production projects are Ready on current main, which contains the Agent 3 ordinary code from #1207.
 Public unauth smoke: aipify.ai/?lang=no 200, /start 200, /register 200, /growth-partners 200, app.aipify.ai/login 200.
 Unauth POST /api/auth/ensure-free-customer 401. Unauth growth-recommendations 401. Unauth bind-registration-source 401.
@@ -96,14 +96,15 @@ VERIFICATION THIS CONTINUATION
 - Targeted contract tests passed, including optional company labels and Staging/Production apply-safety assertions.
 - foundation-home-attention tests passed, including zero-website guidance.
 - Typecheck passed.
-- PR #1207 merged. Current main 6e8cd9982 is Production Ready on both aliases and still contains the Agent 3 ordinary code. Writer RPCs remain absent. Free active website_kompis rows remain 0.
-- Live unauth smoke passed, including ensure-free-customer 401 and bind-registration-source 401.
-- Public header visual check at 1920/1440/1280: one line, no overflow.
-- Homepage and /start show optional company.
+- PR #1211 merged. Current main ea50700e7 is Production Ready on both aliases and still contains the Agent 3 ordinary code from #1207. Writer RPCs remain absent. Free active website_kompis rows remain 0.
+- Live unauth smoke passed, including ensure-free-customer 401, growth-recommendations 401, and bind-registration-source 401.
+- Public header visual check at 1920/1440/1280: one line, no overflow. Mobile 375 /start and /register have no horizontal overflow.
+- Homepage and /start show optional company. /register states that a free account works without company, website, organization number, or card.
+- SQL hashes for the requested packs still match. Staging preflight: required helpers present, handle_new_auth_user absent, duplicate customer emails 0, tenant_modules mode/settings/enabled_at absent until candidate apply. Production apply-safety: companies.updated_at absent, tenant_modules unique tenant_id/module_key present.
 - APP i18n release gate PASS against origin/main 9bd6e947e with 0 new missing keys.
 - Strict global APP i18n remains FAIL on existing es/pl/uk debt.
 - Marketing i18n completeness remains FAIL on existing legal-page debt, not on the optional company label.
-- Production read-only: handle_new_auth_user still calls resolve_tenant_company; empty company name becomes My Company. website_kompis Free active rows = 0. customers_without_wk = 9. Writer RPCs remain absent on Production and Staging.
+- Production read-only: handle_new_auth_user still calls resolve_tenant_company; empty company name becomes My Company. website_kompis Free active rows = 0. customers_without_wk = 9. Writer RPCs remain absent on Production and Staging. Public seller signup still requires company_name and registered_business_confirmed. Public Aipify seller decide RPC remains absent.
 
 PERMANENT RULE
 Anchored in AGENTS.md and .cursor/rules/aipify-connected-functional-production-live.mdc
