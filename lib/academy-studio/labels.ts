@@ -122,6 +122,10 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
           requestChange: t("customerApp.academyIssuerReadiness.requestChange"),
           askKompis: t("customerApp.academyIssuerReadiness.askKompis"),
           kompisPrompt: t("customerApp.academyIssuerReadiness.kompisPrompt"),
+          selectProductFamily: t("customerApp.academyIssuerReadiness.selectProductFamily"),
+          productFamilyRequired: t("customerApp.academyIssuerReadiness.productFamilyRequired"),
+          productFamilyCourseExists: t("customerApp.academyIssuerReadiness.productFamilyCourseExists"),
+          noPublishedProducts: t("customerApp.academyIssuerReadiness.noPublishedProducts"),
         }
       : undefined,
     youDecide: t(`${namespace}.youDecide`),

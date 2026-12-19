@@ -17,6 +17,10 @@ const KEYS = [
   "requestChange",
   "askKompis",
   "kompisPrompt",
+  "selectProductFamily",
+  "productFamilyRequired",
+  "productFamilyCourseExists",
+  "noPublishedProducts",
 ] as const;
 
 test("company Academy Studio issuer readiness copy exists in every active locale", () => {

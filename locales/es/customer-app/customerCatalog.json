@@ -192,11 +192,15 @@
     "missingCountry": "Falta el país de la empresa en el perfil.",
     "missingLogo": "Falta el logotipo de la empresa en la identidad de reclutamiento de Sales Partner.",
     "missingCurrency": "Falta la moneda. Añada la moneda de un producto del comercio o la moneda financiera predeterminada de la empresa.",
-    "openCompanyProfile": "Abrir perfil de la empresa",
+    "openCompanyProfile": "Actualizar perfil de la empresa",
     "openRecruitment": "Abrir identidad de reclutamiento",
     "openProducts": "Abrir productos del comercio",
     "requestChange": "Solicitar un cambio del perfil de la empresa",
     "askKompis": "Pedir ayuda a Buddy",
-    "kompisPrompt": "Ayúdame a completar el nombre de la empresa, el número de organización, el país, el logotipo y la moneda que faltan para emitir los certificados de Academia de la empresa."
+    "kompisPrompt": "Ayúdame a completar el nombre de la empresa, el número de organización, el país, el logotipo y la moneda que faltan para emitir los certificados de Academia de la empresa.",
+    "selectProductFamily": "Familia de productos de este curso",
+    "productFamilyRequired": "Publique este curso para una familia de productos publicada de la empresa.",
+    "productFamilyCourseExists": "Esta familia de productos ya tiene un curso de empresa publicado.",
+    "noPublishedProducts": "Publique un producto de la empresa antes de crear un curso de vendedor para esa familia."
   }
 }

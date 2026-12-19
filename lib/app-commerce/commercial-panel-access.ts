@@ -28,6 +28,8 @@ import {
 } from "@/lib/sales-partner-commercial-product/commercial-entitlement-state";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import { resolveCommerceOrganizationId } from "./resolve-tenant";
+import { fetchCspPartnerStatusForAuthUser } from "@/lib/certified-sales-partner/partner-access";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 
 export type CommercialPanelAccess =
   | { kind: "unauthorized" }
@@ -424,6 +426,18 @@ const resolveCommercialPanelAccessCached = cache(
       if (commercialLane.mayOperate) authorizedSources.push("tenant_commercial");
 
       if (authorizedSources.length === 0) {
+        const cspStatus = await fetchCspPartnerStatusForAuthUser(user.id);
+        const cspBlocked =
+          cspStatus === "suspended" ||
+          cspStatus === "rejected" ||
+          cspStatus === "terminated";
+        if (!cspBlocked) {
+          const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+          if (companies.length > 0) {
+            return buildSellerAllowed(user.id, "csp", commercialLane);
+          }
+        }
+
         if (cspUnauthorized && !commercialLane.organizationId) return { kind: "unauthorized" };
 
         // Definitive commercial unlicensed (resolved Core read) must not be masked by a
