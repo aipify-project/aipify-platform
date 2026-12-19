@@ -15,21 +15,32 @@ Staging and Production both have:
 Branding write assert uses license SoR on both environments.
 
 ================================================================================
-STAGING
+STAGING — APP FUNCTION RESTORED FOR MODULE PROJECTION
 ================================================================================
+YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING applied.
+
 Landing fixture a001 / program c001:
 - published recruitment landing with slug
 - published commission terms version 2
 - capacity 10 · active sellers 3 · seats remaining 7
-This is the Staging invite/application journey merchant.
+- module projection enabled/licensed
+This is the Staging invite/application/waitlist journey merchant.
 
 Demo merchant 063c4962-5c3e-4137-88c4-cc304004a436 / program df3c8a55:
-- license snapshot operational · capacity 100 · two published products · terms version 1
+- license snapshot operational · capacity 100 · two published products · terms version 2
+- module projection enabled/licensed
 - recruitment landing row absent
 - Agent 2 may continue APP commercial panel testing against the license snapshot
-- module projection remains absent until YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
 
-Do not rewrite demo merchant products, terms v1, capacity, or owner identity.
+Isolated tenant B parent rows were restored so projection could complete. Existing
+program, license, and seller membership were preserved.
+
+Waitlist V2 is LIVE on Staging. Invitations do not consume seats. Accept/approve
+at capacity writes waitlist with no sales rights. Promotion uses seat activation
+after a seat frees.
+
+Do not rewrite demo merchant products, terms, capacity, or owner identity.
+Do not fabricate Production merchant content.
 
 ================================================================================
 PRODUCTION
@@ -38,6 +49,7 @@ Merchant organization 32d748eb-9a66-4174-a416-18a813610d3e
 - paid license active · capacity 10 · active sellers 0
 - published terms = 0
 - published landings = 0
+- variants JSON column and setter LIVE · product_count=0 preserved
 - invite create fail-closes on terms_gate_blocked
 - public application submit fail-closes because no published landing exists
 - owner organization-id membership was not rewritten

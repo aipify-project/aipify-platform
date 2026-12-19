@@ -13,23 +13,26 @@ License: 58c229da-b278-4a40-b729-ae9eacb2ad4c
 Preserved:
 - capacity 100
 - published products 2
-- published terms version 1
+- published terms version 2
 - stored program_key=tenant_commercial (not renamed)
 
-Verified:
+Verified after YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING:
+- helper accepts tenant_commercial and tenant_sales_partner_program
+- stored program keys unchanged
+- tenant_modules.sales_partner_commercial enabled/licensed for 063c, a001, and b002
 - APP commercial panel access uses the license snapshot; status=active is operational
 - capacity active_seller_count=2 · seats_remaining=98
 - variants JSON setter/list re-verify PASS and original variants restored
 - seller B product materials ok; other-program packages denied
 
-Known gap:
-- tenant_modules.sales_partner_commercial projection is still absent
-- live helper still requires program_key=tenant_sales_partner_program
-- candidate dual-key projection SQL is prepared and YES-blocked
+Known remaining gap:
 - recruitment landing row remains absent on this demo merchant
 - landing fixture a001 is the published recruitment/terms v2 merchant
+- waitlist V2 is LIVE on Staging; Production waitlist remains YES-blocked
 
 Agent 2 may use this Staging merchant for APP commercial panel testing against
-the existing operational license snapshot.
+the existing operational license snapshot and the restored module projection.
+
+Do not fabricate landing or terms on the demo merchant. Agent 2 owns landing publish.
 
 END OF HANDOFF.
