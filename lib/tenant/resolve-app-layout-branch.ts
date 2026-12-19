@@ -43,7 +43,14 @@ export function isPersonalWorkspaceSurface(pathname: string | null | undefined):
     pathname === "/app" ||
     pathname === "/app/" ||
     pathname === "/app/store" ||
-    pathname.startsWith("/app/store/")
+    pathname.startsWith("/app/store/") ||
+    pathname === "/app/profile" ||
+    pathname.startsWith("/app/profile/") ||
+    pathname === "/app/settings/company-profile" ||
+    pathname === "/app/support/knowledge" ||
+    pathname.startsWith("/app/support/knowledge/") ||
+    pathname === "/app/academy" ||
+    pathname.startsWith("/app/academy/courses/")
   );
 }
 

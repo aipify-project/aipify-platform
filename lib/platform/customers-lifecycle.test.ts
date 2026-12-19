@@ -50,7 +50,11 @@ const cancelled = row({ customerStatus: "cancelled" });
 
 assert.equal(isCustomerSuspended(active), false);
 assert.equal(isCustomerSuspended(suspended), true);
-assert.equal(isCustomerSuspended(pausedSub), true);
+assert.equal(isCustomerSuspended(pausedSub), false);
+assert.equal(matchesCustomerLifecycleScope(pausedSub, "ordinary"), true);
+assert.equal(matchesCustomerLifecycleScope(pausedSub, "suspended"), false);
+assert.equal(isCustomerSuspended(row({ customerStatus: "paused" })), false);
+assert.equal(isCustomerSuspended(row({ licenseServiceStatus: "paused" })), false);
 assert.equal(isCustomerSuspended(archived), false);
 assert.equal(isCustomerArchived(archived), true);
 assert.equal(isCustomerArchived(cancelled), true);

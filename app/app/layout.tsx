@@ -1,6 +1,7 @@
 import CustomerPortalGuard from "@/components/app/CustomerPortalGuard";
 import { AppTenantBootstrapSurface } from "@/components/app/bootstrap/AppTenantBootstrapSurface";
 import { AppPersonalWorkspaceSurface } from "@/components/app/bootstrap/AppPersonalWorkspaceSurface";
+import { AppHomeGrowthAndGuidance } from "@/components/app/home/AppHomeGrowthAndGuidance";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import TwoFactorSessionGate from "@/components/auth/TwoFactorSessionGate";
 import { DynamicNavigationSuspendedBanner, BusinessPackActivationInProgressBanner, NavigationUseTracker } from "@/components/app/dynamic-navigation";
@@ -167,6 +168,7 @@ export default async function AppLayout({
     becomeSeller: t("shell.personalWorkspace.becomeSeller"),
     completeWorkspace: t("shell.licenseSidebar.completeWorkspace"),
     askKompis: t("shell.personalWorkspace.askKompis"),
+    openProfile: t("shell.personalWorkspace.openProfile"),
   };
   const bootstrapState =
     orgContext.state === "selection_required" ? "selection_required" : "membership_missing";
@@ -319,12 +321,22 @@ export default async function AppLayout({
         <div className="min-h-screen bg-[#F7F6F3]">{children}</div>
       ) : layoutBranch === "personal" ? (
         <div className="min-h-screen bg-[#F7F6F3]">
-          {personalGuestSurface && requestPathname.startsWith("/app/store") ? (
+          {personalGuestSurface &&
+          (requestPathname.startsWith("/app/store") ||
+            requestPathname === "/app/profile" ||
+            requestPathname.startsWith("/app/profile/") ||
+            requestPathname === "/app/settings/company-profile" ||
+            requestPathname === "/app/support/knowledge" ||
+            requestPathname.startsWith("/app/support/knowledge/") ||
+            requestPathname === "/app/academy" ||
+            requestPathname.startsWith("/app/academy/courses/")) ? (
             <div className={AppLayoutClasses.page}>
               {children}
             </div>
           ) : (
-            <AppPersonalWorkspaceSurface labels={personalWorkspaceLabels} />
+            <AppPersonalWorkspaceSurface labels={personalWorkspaceLabels}>
+              <AppHomeGrowthAndGuidance locale={locale} showCompanyGuidance />
+            </AppPersonalWorkspaceSurface>
           )}
           <PlatformKompisAssistantMount
             labels={appKompisLabels}

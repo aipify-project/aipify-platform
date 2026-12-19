@@ -276,7 +276,8 @@
     "connectWebsiteLater": "Stronę możesz podłączyć, gdy będziesz gotowy.",
     "openStore": "Przeglądaj produkty",
     "becomeSeller": "Zostań sprzedawcą",
-    "askKompis": "Uzyskaj pomoc od Buddy"
+    "askKompis": "Uzyskaj pomoc od Buddy",
+    "openProfile": "Otwórz profil"
   },
   "languageSelector": {
     "label": "Język",
@@ -290,5 +291,48 @@
     "openMenu": "Otwórz menu",
     "closeMenu": "Zamknij menu",
     "navigation": "Nawigacja mobilna"
+  },
+  "companyGuidance": {
+    "title": "Marzysz o własnej firmie?",
+    "body": "Możesz korzystać z Aipify, nawet jeśli nie masz jeszcze zarejestrowanej firmy. Buddy pomoże Ci znaleźć informacje, jak zacząć w Twoim kraju.",
+    "chooseCountry": "Wybierz kraj",
+    "askKompis": "Uzyskaj pomoc od Buddy",
+    "seePublicInfo": "Zobacz informacje publiczne",
+    "countryLabel": "Kraj do wskazówek dotyczących założenia firmy",
+    "saveCountry": "Zapisz kraj",
+    "saved": "Kraj zapisany",
+    "saveFailed": "Nie udało się zapisać kraju. Spróbuj ponownie.",
+    "noCountry": "Wybierz kraj, aby zobaczyć odpowiednie wskazówki publiczne.",
+    "fallback": "Dla tego kraju nie ma jeszcze zatwierdzonych lokalnych wskazówek. Możesz wybrać inny kraj albo poprosić Buddy o ogólną pomoc.",
+    "norwayHint": "W Norwegii możesz sprawdzić jednoosobową działalność i inne odpowiednie formy działalności w oficjalnych serwisach, takich jak Altinn i Brønnøysundregistrene.",
+    "coveredHint": "Sprawdź odpowiednie lokalne formy działalności i organy rejestracyjne w oficjalnych źródłach poniżej.",
+    "sourceChecked": "Ostatnio sprawdzono {date}",
+    "disclaimer": "To są informacje ogólne. Decyzje podejmujesz samodzielnie i możesz skorzystać z kwalifikowanej pomocy. Aipify nie rejestruje firm i nie składa wniosków do urzędów.",
+    "legalCountryNote": "Ten wybór kraju służy wyłącznie wskazówkom. Nie zmienia kraju zarejestrowanej firmy.",
+    "hasCompany": "Zarejestrowany profil firmy jest pokazany osobno. Kraj wskazówek nie zmienia danych prawnych firmy."
+  },
+  "appGrowth": {
+    "sellerTitle": "Chcesz zostać sprzedawcą Aipify?",
+    "sellerBody": "Poznaj nasze produkty, przejdź szkolenie w Aipify Academy i zdobywaj prowizję od kwalifikowanej sprzedaży.",
+    "sellerCta": "Dowiedz się więcej o programie sprzedawców Aipify",
+    "storeTitle": "Odkryj więcej możliwości z Aipify",
+    "storeBody": "Znajdź produkty, które pomogą rozwijać firmę, oszczędzać czas i zwiększać sprzedaż.",
+    "storeCta": "Odwiedź sklep z produktami",
+    "pendingTitle": "Twój wniosek sprzedawcy jest w toku",
+    "pendingBody": "Możesz śledzić bieżący status wniosku. Nowy wniosek nie jest potrzebny, dopóki ten jest otwarty.",
+    "pendingCta": "Zobacz status wniosku sprzedawcy",
+    "academyTitle": "Kontynuuj wdrożenie sprzedawcy",
+    "academyBody": "Wniosek został zatwierdzony. Ukończ Aipify Academy i certyfikację przed sprzedażą.",
+    "academyCta": "Otwórz Aipify Academy",
+    "activeTitle": "Przestrzeń sprzedawcy",
+    "activeBody": "Masz już dostęp sprzedawcy. Otwórz przestrzeń sprzedawcy, aby kontynuować.",
+    "activeCta": "Otwórz przestrzeń sprzedawcy",
+    "blockedTitle": "Dostęp sprzedawcy jest niedostępny",
+    "blockedBody": "Rekrutacja sprzedawców nie jest pokazywana, gdy ten status sprzedawcy jest ograniczony. Skontaktuj się z pomocą, jeśli jej potrzebujesz.",
+    "blockedCta": "Uzyskaj pomoc",
+    "unavailableTitle": "Nie udało się sprawdzić statusu sprzedawcy",
+    "unavailableBody": "Aipify nie mogło teraz potwierdzić statusu sprzedawcy. Spróbuj ponownie później.",
+    "dismiss": "Zamknij",
+    "publishedUnavailable": "Opublikowane rekomendacje są teraz niedostępne."
   }
 }

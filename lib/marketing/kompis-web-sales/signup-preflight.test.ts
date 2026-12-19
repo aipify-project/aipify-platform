@@ -46,6 +46,18 @@ const optionalWebsite = validateSignupCollectFields({
 assert.equal(optionalWebsite.ok, true);
 if (optionalWebsite.ok) assert.equal(optionalWebsite.values.website, "");
 
+const optionalCompany = validateSignupCollectFields({
+  email: "person@example.com",
+  website: "",
+  company: "",
+  language: "en",
+});
+assert.equal(optionalCompany.ok, true);
+if (optionalCompany.ok) {
+  assert.equal(optionalCompany.values.company, "");
+  assert.equal(optionalCompany.values.website, "");
+}
+
 const ok = validateSignupCollectFields({
   email: " You@Company.com ",
   website: "example.com",

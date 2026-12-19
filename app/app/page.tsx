@@ -1,5 +1,6 @@
 import { AppErrorState, AppContentWidth } from "@/components/app/design";
 import { AppFoundationDashboard } from "@/components/app/foundation/AppFoundationDashboard";
+import { AppHomeGrowthAndGuidance } from "@/components/app/home/AppHomeGrowthAndGuidance";
 import { buildFoundationDashboardLabels } from "@/lib/app/foundation-dashboard-labels";
 import {
   buildWebsiteKompisConnectionAttention,
@@ -113,18 +114,23 @@ export default async function AppPortalHomePage() {
   }
 
   return (
-    <AppFoundationDashboard
-      labels={labels}
-      organizationName={organizationName}
-      profileName={profileName}
-      greetingPeriod={greetingPeriod}
-      websiteKompisAvailable={websiteKompisAvailable}
-      kompisBedriftAvailable={kompisBedriftAvailable}
-      planLabel={customerFacingPlanLabel(planLabel)}
-      licenseStatusLabel={licenseStatusLabel}
-      licenseStatusTone={licenseStatusTone}
-      attentionItems={attentionItems}
-      helpHref="/app/support/knowledge"
-    />
+    <div className="space-y-6">
+      <AppFoundationDashboard
+        labels={labels}
+        organizationName={organizationName}
+        profileName={profileName}
+        greetingPeriod={greetingPeriod}
+        websiteKompisAvailable={websiteKompisAvailable}
+        kompisBedriftAvailable={kompisBedriftAvailable}
+        planLabel={customerFacingPlanLabel(planLabel)}
+        licenseStatusLabel={licenseStatusLabel}
+        licenseStatusTone={licenseStatusTone}
+        attentionItems={attentionItems}
+        helpHref="/app/support/knowledge"
+      />
+      <AppContentWidth>
+        <AppHomeGrowthAndGuidance locale={locale} showCompanyGuidance />
+      </AppContentWidth>
+    </div>
   );
 }

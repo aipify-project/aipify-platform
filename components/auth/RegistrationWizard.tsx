@@ -180,7 +180,7 @@ export default function RegistrationWizard({ labels }: RegistrationWizardProps) 
     if (draft.accountCreated) return true;
 
     const supabase = createClient();
-    const emailRedirectTo = buildClientAuthCallbackRedirectUrl("/register");
+    const emailRedirectTo = buildClientAuthCallbackRedirectUrl("/register/workspace");
 
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: draft.owner.businessEmail.trim(),
