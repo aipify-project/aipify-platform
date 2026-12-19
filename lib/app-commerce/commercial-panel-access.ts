@@ -27,9 +27,9 @@ import {
   type CommercialEntitlementState,
 } from "@/lib/sales-partner-commercial-product/commercial-entitlement-state";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { resolveCommerceOrganizationId } from "./resolve-tenant";
 import { fetchCspPartnerStatusForAuthUser } from "@/lib/certified-sales-partner/partner-access";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 
 export type CommercialPanelAccess =
   | { kind: "unauthorized" }
@@ -46,9 +46,9 @@ export type CommercialPanelAccess =
   | {
       kind: "allowed";
       /** Surface selected for this request (not a mutually exclusive identity). */
-      source: "csp" | "growth" | "tenant_commercial";
+      source: "csp" | "growth" | "tenant_commercial" | "tenant_seller";
       /** All authorized program types for this session. */
-      authorizedSources: Array<"csp" | "growth" | "tenant_commercial">;
+      authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller">;
       userId: string;
       organizationId: string | null;
       maxActiveSellers: number | null;
@@ -205,7 +205,9 @@ function buildCommercialAllowed(
   },
 ): Extract<CommercialPanelAccess, { kind: "allowed" }> {
   const cspSource = opts?.cspSource ?? null;
-  const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = ["tenant_commercial"];
+  const authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller"> = [
+    "tenant_commercial",
+  ];
   if (cspSource) authorizedSources.unshift(cspSource);
 
   const programs = [
@@ -289,7 +291,9 @@ const resolveCommercialPanelAccessCached = cache(
         cspSource: "csp" | "growth",
         commercialLane: CommercialLane,
       ): Extract<CommercialPanelAccess, { kind: "allowed" }> {
-        const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = [cspSource];
+        const authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller"> = [
+          cspSource,
+        ];
         if (commercialLane.mayOperate) authorizedSources.push("tenant_commercial");
         return {
           kind: "allowed",
@@ -421,7 +425,7 @@ const resolveCommercialPanelAccessCached = cache(
         programs,
       });
 
-      const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = [];
+      const authorizedSources: Array<"csp" | "growth" | "tenant_commercial" | "tenant_seller"> = [];
       if (cspSource) authorizedSources.push(cspSource);
       if (commercialLane.mayOperate) authorizedSources.push("tenant_commercial");
 
@@ -498,7 +502,7 @@ const resolveCommercialPanelAccessCached = cache(
         };
       }
 
-      let source: "csp" | "growth" | "tenant_commercial";
+      let source: "csp" | "growth" | "tenant_commercial" | "tenant_seller";
       if (commercialLane.mayOperate) {
         source = "tenant_commercial";
       } else if (preferKey === "growth_partners" && cspSource) {

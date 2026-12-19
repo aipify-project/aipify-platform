@@ -45,8 +45,8 @@ export default async function SalesPartnerSettingsPage() {
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner/settings");
   }
-  if (ctx.mode === "csp") {
-    // Aipify CSP sellers: help / getting-started (no paid SP settings hub).
+  if (ctx.mode === "csp" || ctx.mode === "tenant_seller") {
+    // Sellers do not get the merchant settings hub.
     redirect("/app/sales-partner/help");
   }
   if (ctx.mode !== "tenant_commercial") {

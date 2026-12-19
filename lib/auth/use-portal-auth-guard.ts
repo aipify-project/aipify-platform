@@ -48,9 +48,14 @@ export function usePortalAuthGuard(
     }
 
     const redirectToLogin = () => {
+      const current =
+        typeof window !== "undefined"
+          ? `${window.location.pathname}${window.location.search}`
+          : nextPath;
+      const next = current.startsWith("/") ? current : nextPath;
       const params = new URLSearchParams();
-      if (nextPath.startsWith("/")) {
-        params.set("next", nextPath);
+      if (next.startsWith("/")) {
+        params.set("next", next);
       }
       const query = params.toString();
       router.replace(query ? `${loginPath}?${query}` : loginPath);

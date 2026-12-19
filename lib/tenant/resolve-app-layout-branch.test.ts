@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   isSalesPartnerAppSurface,
+  isSalesPartnerInviteAcceptSurface,
   resolveAppLayoutBranch,
 } from "@/lib/tenant/resolve-app-layout-branch";
 
@@ -32,6 +33,8 @@ assert.equal(
 assert.equal(isSalesPartnerAppSurface("/app/sales-partner"), true);
 assert.equal(isSalesPartnerAppSurface("/app/sales-partner/settings"), true);
 assert.equal(isSalesPartnerAppSurface("/app/settings"), false);
+assert.equal(isSalesPartnerInviteAcceptSurface("/app/sales-partner/invite/accept"), true);
+assert.equal(isSalesPartnerInviteAcceptSurface("/app/sales-partner"), false);
 
 assert.equal(
   resolveAppLayoutBranch({ state: "membership_missing", hasPlatformAccess: false }),

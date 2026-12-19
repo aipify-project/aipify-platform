@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { CspPortalSessionProvider } from "@/components/partners-portal/CspPortalSessionProvider";
 import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
@@ -8,6 +9,9 @@ import { SalesPartnerCommercialShell } from "@/components/app/sales-partner-comm
 import { CspSalesPartnerAppShell } from "@/lib/sales-partner-app-migration/csp-app-shell";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { isSalesPartnerInviteAcceptSurface } from "@/lib/tenant/resolve-app-layout-branch";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
@@ -16,6 +20,26 @@ import { getLocale } from "@/lib/i18n/get-locale";
  * Paid tenant_commercial owners get commercial shell; CSP/growth get seller nav shell with APP-mapped hrefs.
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
+  const headerStore = await headers();
+  const pathname = headerStore.get("x-pathname") ?? "/app/sales-partner";
+  const search = headerStore.get("x-search") ?? "";
+  const loginNext = `${pathname}${search}`;
+
+  // Invite accept is auth-only. Invitees may not yet belong to an organisation
+  // or hold a CSP / merchant license. Core still fail-closes the token.
+  if (isSalesPartnerInviteAcceptSurface(pathname)) {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (!user) {
+      redirect(`/login?next=${encodeURIComponent(loginNext)}`);
+    }
+    return (
+      <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}>
+        {children}
+      </div>
+    );
+  }
+
   // auto: CSP/growth seller shell wins when present; paid tenant_commercial otherwise.
   // Explicit commercial prefer remains on owner-module loaders (sellers invite, etc.).
   const access = await resolveCommercialPanelAccess({
@@ -24,7 +48,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
   });
 
   if (access.kind === "unauthorized") {
-    redirect("/login?next=/app/sales-partner");
+    redirect(`/login?next=${encodeURIComponent(loginNext)}`);
   }
 
   if (access.kind === "unavailable" || access.kind === "denied") {
@@ -88,10 +112,18 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     );
   }
 
+  if (access.source === "tenant_seller") {
+    return (
+      <CspSalesPartnerAppShell source="csp">{children}</CspSalesPartnerAppShell>
+    );
+  }
+
   // CSP / Growth: partner_identity access — full seller nav in APP (no paid SKU).
   return (
     <CspPortalSessionProvider>
-      <CspSalesPartnerAppShell source={access.source}>{children}</CspSalesPartnerAppShell>
+      <CspSalesPartnerAppShell source={access.source === "growth" ? "growth" : "csp"}>
+        {children}
+      </CspSalesPartnerAppShell>
     </CspPortalSessionProvider>
   );
 }

@@ -9,7 +9,7 @@ export default async function SalesPartnerMarketingPage() {
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner/marketing");
   }
-  if (ctx.mode === "csp") {
+  if (ctx.mode === "csp" || ctx.mode === "tenant_seller") {
     redirect("/app/sales-partner/materials");
   }
   if (ctx.mode !== "tenant_commercial") {

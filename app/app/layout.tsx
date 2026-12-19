@@ -31,7 +31,10 @@ import { createTranslator } from "@/lib/i18n/translate";
 import { getPlatformAccessProfile } from "@/lib/portals/separation";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 import { createClient } from "@/lib/supabase/server";
-import { resolveAppLayoutBranch } from "@/lib/tenant/resolve-app-layout-branch";
+import {
+  isSalesPartnerAppSurface,
+  resolveAppLayoutBranch,
+} from "@/lib/tenant/resolve-app-layout-branch";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import { AppLivePresenceProducer } from "@/components/app/live-presence/AppLivePresenceProducer";
@@ -138,6 +141,8 @@ export default async function AppLayout({
     redirect("/platform");
   }
 
+  const salesPartnerGuestSurface =
+    isSalesPartnerAppSurface(requestPathname) && layoutBranch !== "shell";
   const bootstrapState =
     orgContext.state === "selection_required" ? "selection_required" : "membership_missing";
   const bootstrapLabels = {
@@ -281,7 +286,9 @@ export default async function AppLayout({
     >
     <CustomerPortalGuard loadingLabel={t("common.loadingState.preparingContent")}>
       <TwoFactorSessionGate loadingLabel={t("common.loadingState.preparingContent")}>
-      {layoutBranch === "bootstrap" ? (
+      {salesPartnerGuestSurface ? (
+        <div className="min-h-screen bg-[#F7F6F3]">{children}</div>
+      ) : layoutBranch === "bootstrap" ? (
         <AppTenantBootstrapSurface state={bootstrapState} labels={bootstrapLabels} />
       ) : (
       <DashboardProfileProvider>

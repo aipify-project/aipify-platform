@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import {
   isDatabaseExecutionError,
-  requireReadyAppPortalContext,
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
@@ -24,9 +23,6 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-    const access = await requireReadyAppPortalContext(supabase);
-    if (!access.ok) return access.response;
 
     const url = new URL(request.url);
     const language = (url.searchParams.get("language") ?? "en").trim().toLowerCase() || "en";

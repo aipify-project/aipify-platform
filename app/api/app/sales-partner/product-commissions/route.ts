@@ -450,6 +450,26 @@ export async function POST(request: Request) {
           gate.draft,
           idempotencyFrom(body, "variants-publish"),
         );
+        const variantsRequested =
+          (gate.draft.variants?.options?.length ?? 0) > 0 ||
+          (gate.draft.variants?.variants?.length ?? 0) > 0;
+        if (variantsRequested && variantsResult.variantsPersisted !== true) {
+          return NextResponse.json(
+            {
+              persisted: false,
+              writesActivated: true,
+              persistence: CORE_PERSISTENCE,
+              variantsPersisted: false,
+              variantsNotice: variantsResult.variantsNotice,
+              error: variantsResult.variantsNotice ?? "variants_persist_failed",
+              row: {
+                id: upsertPayload.product.id,
+                draft: { ...gate.draft, publicationStatus: "published" },
+              },
+            },
+            { status: 409, headers: NO_STORE },
+          );
+        }
         return NextResponse.json(
           {
             persisted: true,
@@ -612,6 +632,31 @@ export async function POST(request: Request) {
         draftValue,
         idempotencyFrom(body, "variants-draft"),
       );
+      const variantsRequested =
+        (draftValue.variants?.options?.length ?? 0) > 0 ||
+        (draftValue.variants?.variants?.length ?? 0) > 0;
+      if (variantsRequested && variantsResult.variantsPersisted !== true) {
+        return NextResponse.json(
+          {
+            persisted: false,
+            writesActivated: true,
+            autoPublished: payload.auto_published === true,
+            persistence: CORE_PERSISTENCE,
+            variantsPersisted: false,
+            variantsNotice: variantsResult.variantsNotice,
+            error: variantsResult.variantsNotice ?? "variants_persist_failed",
+            row: {
+              id: payload.product.id,
+              draft: {
+                ...draftValue,
+                publicationStatus:
+                  payload.product.publication_status === "published" ? "published" : "draft",
+              },
+            },
+          },
+          { status: 409, headers: NO_STORE },
+        );
+      }
       return NextResponse.json(
         {
           persisted: true,
