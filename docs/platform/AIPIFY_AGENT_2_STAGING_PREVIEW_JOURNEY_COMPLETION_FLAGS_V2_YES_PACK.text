@@ -1,0 +1,355 @@
+AIPIFY_AGENT_2 — Staging Preview journey completion flags V2
+YES PACK
+Date: 2026-12-19
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: existing Staging journey Preview ONLY
+Production: unchanged
+Welcome/security onboarding: QUEUED
+Supersedes: YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V1
+
+Exact YES token:
+    YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V2
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS PACK IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+YES_STAGING_PREVIEW_SERVICE_ROLE_V1 is applied.
+Authenticated APP access works on the Staging-bound journey Preview.
+Capacity snapshot returns ok/active.
+Commission terms draft save and publish succeeded on Staging.
+Published terms version is 2. Acceptances remain 0.
+
+The complete assignment still cannot pass.
+Owner instruction: provide exact remaining Preview write flags, document
+routes and scope BEFORE activation. Intended approval is limited to the
+existing Staging journey environment.
+
+V1 is superseded because it allowed a fallback bind to a new
+agent2/kc-doc-finish Preview host. That fallback is outside the
+authorized journey environment.
+
+Do not activate until the exact V2 token is given.
+Do not copy flags from other Preview branches.
+Do not bind Production credentials.
+Do not grant table SELECT to service_role.
+Do not change RPC EXECUTE grants.
+Do not create users, reset passwords, or repair the other Staging identities.
+Do not change MFA policy.
+Do not apply Production MFA packs.
+
+════════════════════════════════════════════════════════════════════════
+AUTHORIZED SCOPE
+════════════════════════════════════════════════════════════════════════
+project            = aipify-platform
+environment        = Preview
+gitBranch          = agent7/company-seller-commission-terms-final-integration
+current deployment = dpl_22P24PAunEXbSvW21uaLuajNFaUm
+current host       = https://aipify-platform-co7ox558j-unonight-platform-s-projects.vercel.app
+current alias      = https://aipify-platform-git-agent7-1b1ee8-unonight-platform-s-projects.vercel.app
+Core               = Staging auedugihkduoaikfusqe
+production         = NO
+rotate             = NO
+new Preview host   = NO
+other git branches = NO
+Production env     = unchanged
+Production data    = unchanged
+
+Preserve:
+  ordinary APP authentication and seller authentication
+  tenant isolation
+  commercial license checks
+  organization permission checks
+  fixture owner, membership, products, published terms history
+  enrolled factors and org MFA policies
+  existing RPC EXECUTE grants
+
+After YES, the same journey Preview gitBranch may be redeployed only.
+A new unique host or a different gitBranch is out of scope.
+
+════════════════════════════════════════════════════════════════════════
+ALREADY PRESENT ON THE JOURNEY PREVIEW — PRESERVE, DO NOT REBIND
+════════════════════════════════════════════════════════════════════════
+Branch-scoped Preview variables already bound:
+  NEXT_PUBLIC_SUPABASE_URL          Staging auedugihkduoaikfusqe
+  NEXT_PUBLIC_SUPABASE_ANON_KEY     Staging anon
+  SUPABASE_SERVICE_ROLE_KEY         Staging service_role
+  AIPIFY_CORE_ENV                   staging
+  AIPIFY_STAGING_MERCHANT_GATES     1
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED  true
+
+Project Preview already inherits:
+  OPENAI_API_KEY                    present; do not print, rotate, or copy
+
+Live diagnostic on the current host:
+  coreEnv=staging
+  supabaseUrlClass=staging
+  serviceRoleConfigured=true
+  anonConfigured=true
+  merchantGatesMaster=true
+  productionCredentialSuspected=false
+
+Every named merchant write below still requires:
+  AIPIFY_CORE_ENV=staging
+  AND AIPIFY_STAGING_MERCHANT_GATES=1
+  AND named flag=true
+Compile-time defaults remain false.
+Production master AIPIFY_PRODUCTION_MERCHANT_GATES must stay unset.
+
+════════════════════════════════════════════════════════════════════════
+REMAINING PREVIEW WRITE FLAGS — JOURNEY BRANCH ONLY
+════════════════════════════════════════════════════════════════════════
+Set these to true on Preview gitBranch
+agent7/company-seller-commission-terms-final-integration only.
+Do not set them on Production, Development, or any other Preview branch.
+
+1. MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED=true
+   Opens APP persist of product variants_json through
+   set_sales_partner_merchant_product_variants.
+   Route: POST /api/app/sales-partner/product-commissions
+   UI: /app/sales-partner/sales?tab=products
+   Auth: APP session + organization + settings.manage + commercial license
+   Current Core: one published product already has monthly/annual variants
+   with mixed fixed/percent rates; the second published product has 0 variants.
+   APP cannot persist or reload Core variants until this flag and the
+   product-register flag are on.
+
+2. PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true
+   Opens Core list/upsert/publish/archive of merchant products and rates.
+   Route: GET|POST /api/app/sales-partner/product-commissions
+   UI: /app/sales-partner/sales?tab=products
+   Auth: GET settings.view|settings.manage; POST settings.manage
+   Current APP GET fail-closes to a non-Core session register while off.
+   Current Core published products = 2; both product-level mode=fixed.
+
+3. MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+   Opens merchant default commission-rule save/reload.
+   Route: GET|PATCH /api/app/sales-partner/commission-rules
+   Auth: GET settings.view|settings.manage; PATCH settings.manage
+   Current Core merchant_rules = 0.
+
+4. RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+   Opens recruitment landing draft save.
+   Route: GET|PATCH /api/app/sales-partner/recruitment
+   UI: /app/sales-partner/settings?tab=recruitment
+   Auth: GET ready APP context; PATCH settings.manage
+   Current Core recruitment landings for the fixture tenant = 0.
+
+5. RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+   Opens recruitment publish/unpublish. Requires writes flag also true.
+   Route: POST /api/app/sales-partner/recruitment/publish
+   Public page after publish: /join/sales-partner/{slug}
+   Auth: APP session + settings.manage + confirmation
+
+6. PUBLIC_RECRUITMENT_APPLY_ACTIVATED=true
+   Opens public seller application submit, including terms acceptance.
+   Route: POST /api/public/sales-partner/recruitment/apply
+   Page: /join/sales-partner/{slug}
+   Auth: public apply; Core rejects missing/stale published terms
+   Consent checkbox must never be preselected.
+   Current live unauth probe returned JSON invalid_email, proving the
+   route exists. Flag remains fail-closed until true.
+
+7. SELLER_APPLICATION_WRITES_ACTIVATED=true
+   Opens owner approve/decline of seller applications.
+   Route: POST /api/app/sales-partner/sellers/applications/decide
+   UI: /app/sales-partner/sellers?tab=applications
+   Auth: APP session + settings.manage + commercial license + confirmation
+   Current Core applications for the fixture tenant = 0.
+
+8. SELLER_SEAT_ACTIVATION_ACTIVATED=true
+   Opens seat activation after approval, capacity enforced in Core.
+   Route: POST /api/app/sales-partner/sellers/activate
+   Also used by applications/decide when decision=approved.
+   Auth: APP session + settings.manage + commercial license
+   Current Core active sellers = 2; license max_active_sellers = 100;
+   license_status=active.
+
+Not in this activation set:
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED
+  MERCHANT_MATERIALS_WRITES_ACTIVATED
+  SHARED_MARKETING_* 
+  SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED
+  Those flags are not required for this commission-terms journey.
+
+════════════════════════════════════════════════════════════════════════
+REMAINING TRANSLATION ARM — SAME JOURNEY BRANCH ONLY
+════════════════════════════════════════════════════════════════════════
+Translate start is separately gated. Flags above do not unlock paid translation.
+
+9. AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1=true
+   Required owner YES already defined in code:
+     YES_KC_DOC_PAID_TRANSLATION_PROOF_V1
+   Route: POST /api/app/sales-partner/seller-commission-terms/translate/start
+   Request body must also send yesToken=YES_KC_DOC_PAID_TRANSLATION_PROOF_V1
+   Hard cap USD 1.00; estimated ~USD 0.20; never auto-publish;
+   max 3 document target locales.
+   Prepare/dry-run does not start a paid provider call:
+     POST /api/app/sales-partner/seller-commission-terms/translate/prepare
+   Language catalog:
+     GET|PUT /api/app/sales-partner/seller-commission-terms/business-languages
+   Current journey Preview: these three routes return HTML not-found.
+   Current published terms locale = en only.
+
+This V2 token covers the journey-branch arm of item 9 together with flags 1–8
+only if the owner YES text includes translation. If the owner YES is limited
+to flags 1–8, paid translation stays closed.
+
+════════════════════════════════════════════════════════════════════════
+INVITE EMAIL FLAGS — NOT REQUIRED FOR PUBLIC REGISTRATION
+════════════════════════════════════════════════════════════════════════
+Public recruitment apply is the canonical seller-registration path.
+Invite send stays closed unless a separate invite-transport YES is given.
+
+Not requested by this pack:
+  SALES_PARTNER_INVITE_EMAIL_TRANSPORT_STAGING
+  SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED
+  SALES_PARTNER_INVITE_STAGING_ALLOWED_RECIPIENT
+
+Those names currently exist only on another Preview branch.
+Do not copy them onto the journey branch without a separate exact YES.
+
+Invite accept route/page are absent on the live journey host:
+  POST /api/app/sales-partner/sellers/invite/accept
+  /app/sales-partner/invite/accept
+They exist on agent2/kc-doc-finish. They are not required if registration
+uses public recruitment apply.
+
+════════════════════════════════════════════════════════════════════════
+DOCUMENT ROUTES AND FIVE DOCUMENT ACTIONS
+════════════════════════════════════════════════════════════════════════
+Feature owner: CUSTOMER APP
+Admin UI: /app/sales-partner/settings?tab=commission
+Seller UI: /app/sales-partner/commission-terms?company={organization_id}
+
+Five document actions required by the assignment:
+  1. Generate complete terms
+  2. Use starter
+  3. Kompis help
+  4. Translate with Kompis
+  5. Preview
+Save draft and publish remain required after those actions.
+
+Live journey editor today (SalesPartnerCommissionTermsPanel):
+  starter insert, Kompis help, preview, save draft, publish
+  Generate complete terms and Translate with Kompis are absent.
+
+Live journey API routes already present:
+  GET|PATCH /api/app/sales-partner/commission-terms
+      save/publish; already activated by SELLER_COMMISSION_TERMS_WRITES_ACTIVATED
+      GET unauth = Unauthorized
+  GET|PATCH /api/app/sales-partner/seller-commission-terms
+      Agent 2 DOC workspace contract
+  GET /api/app/sales-partner/seller-commission-terms/seller-view
+      seller read; requires ?company=; unauth = Unauthorized
+  GET /api/public/sales-partner/seller-commission-terms?slug=
+      public published terms for recruitment
+  GET /api/app/sales-partner/staging-runtime-diagnostic
+      Staging boolean diagnostic only
+
+Live journey API routes missing — return HTML not-found:
+  POST /api/app/sales-partner/seller-commission-terms/generate
+      Kompis generate complete terms from Core product/rate facts
+      Auth: APP session + ready context + settings.manage
+      Does not auto-publish
+  POST /api/app/sales-partner/seller-commission-terms/translate/prepare
+      dry-run plan; no paid provider call
+  POST /api/app/sales-partner/seller-commission-terms/translate/start
+      paid translation; requires item 9
+  GET|PUT /api/app/sales-partner/seller-commission-terms/business-languages
+      translation target catalog
+  POST /api/app/sales-partner/seller-commission-terms/reaccept
+      APP write for seller terms acceptance / reacceptance
+      Core RPC reaccept_seller_sales_partner_commission_terms
+      EXECUTE authenticated = true
+      seller-view is read-only
+      SellerCommissionTermsViewerPanel has no accept control
+      This route is absent on both agent7 and agent2
+  POST /api/app/sales-partner/sellers/invite/accept
+      optional invite path; absent on live journey host
+
+Required code landing on the SAME journey gitBranch before the five
+document actions and terms acceptance can pass:
+  generate, translate/prepare, translate/start, business-languages
+  Agent 2 five-action admin panel
+  APP reaccept write route + seller accept control
+Then redeploy that same journey Preview only.
+
+Flags alone cannot complete generate, translate, or terms acceptance
+on the current deployment.
+
+════════════════════════════════════════════════════════════════════════
+OTHER JOURNEY ROUTES ALREADY ON THE LIVE HOST
+════════════════════════════════════════════════════════════════════════
+Auth remains fail-closed. Unauth APP routes return Unauthorized.
+
+  GET|POST /api/app/sales-partner/product-commissions
+  GET|PATCH /api/app/sales-partner/commission-rules
+  GET|PATCH /api/app/sales-partner/recruitment
+  POST /api/app/sales-partner/recruitment/publish
+  GET /api/app/sales-partner/sellers
+  POST /api/app/sales-partner/sellers/invite
+  POST /api/app/sales-partner/sellers/applications/decide
+  POST /api/app/sales-partner/sellers/activate
+  GET /api/app/sales-partner/capacity
+  POST /api/public/sales-partner/recruitment/apply
+  GET /api/public/sales-partner/seller-commission-terms
+
+Seller directory GET currently returns membership_read_unavailable after
+auth because service_role SELECT on sales_partner_programs and
+sales_partner_program_memberships is false.
+Do not GRANT table SELECT.
+list_sales_partner_seller_applications RPC exists.
+No list_sales_partner_seller_memberships RPC exists.
+APP seller-list consistency remains blocked until an authorized RPC read
+path is used. That is not a Preview write flag.
+
+Platform consistency after the journey uses Platform customer license /
+commercial-plan reads for the fixture company. Growth Partners
+/platform/sellers is a separate plane and must not be mixed in.
+
+════════════════════════════════════════════════════════════════════════
+INDEPENDENT CORE VERIFY — STAGING READ ONLY, NO WRITES
+════════════════════════════════════════════════════════════════════════
+published_products                         2
+published product with variants            1 · monthly + annual
+second published product variants          0
+product-level rates                        fixed on both published products
+variant commission modes on the first      fixed and percent
+merchant_rules                             0
+csp_variant_commission_rate_versions       0
+terms status                               published
+terms current_published_version_number     2
+terms published locales                    en
+terms acceptances                          0
+recruitment landings                       0
+seller applications                        0
+active sellers                             2
+license status                             active
+license max_active_sellers                 100
+snapshot EXECUTE authenticated             false
+snapshot EXECUTE service_role              true
+reaccept EXECUTE authenticated             true
+programs/memberships/products SELECT
+  service_role                             false
+
+════════════════════════════════════════════════════════════════════════
+AFTER EXACT YES
+════════════════════════════════════════════════════════════════════════
+1. Bind flags 1–8, and item 9 if included, on the journey gitBranch only.
+2. Land the missing DOC / reaccept code on that same gitBranch.
+3. Redeploy that same Staging journey Preview only.
+4. Verify diagnostic remains Staging and productionCredentialSuspected=false.
+5. Complete: variants and rates; five document actions; Kompis generate
+   and translate; save, reload, preview, publish; recruitment landing;
+   seller registration, terms acceptance and approval.
+6. Verify persistence after reload and consistency across Core, APP,
+   Platform and seller workspace.
+
+Do not declare COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=true or
+OVERALL_COMPLETE=true until that complete functional journey passes.
+
+YES PACK SHA256 is recorded in the RESULT after this file is hashed.
+Do not treat a local-only copy as the approval artifact.
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

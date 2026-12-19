@@ -1,15 +1,19 @@
 AIPIFY_AGENT_2 — Staging Preview journey completion flags V1
 RESULT
 Date: 2026-12-19
-Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: SUPERSEDED · DO NOT APPLY
 YES: YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V1
+Superseded by: YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V2
 Environment: Staging Preview ONLY
 Production writes: 0
 Welcome/security onboarding: QUEUED
 
-No named write flags were added.
-No new Preview host was created.
-No Staging or Production env values were changed by this pack.
+V1 allowed a fallback bind to a new agent2 Preview host.
+Owner instruction now limits approval to the existing Staging journey environment.
+V1 also omitted document-route scope, paid-translation arm, and the missing
+APP reaccept write route.
+
+No named write flags were added under V1.
 
 Pack commit: 45cb0e70f3bdd76d36aeb1635dc0c00120409b11
 YES PACK SHA256: 640140bdf0d54593105508dae0e3269d0d04fd698794a06342d1d43612f7eb5e
