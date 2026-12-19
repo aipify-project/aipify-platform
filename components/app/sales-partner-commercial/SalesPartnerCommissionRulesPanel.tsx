@@ -30,6 +30,8 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [writesActivated, setWritesActivated] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [reloadTick, setReloadTick] = useState(0);
 
   const split = useMemo(
     () =>
@@ -56,13 +58,22 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
           writesActivated?: boolean;
         } | null;
         if (cancelled) return;
-        setWritesActivated(data?.writesActivated === true);
-        if (data?.rule) {
+        if (!res.ok || !data) {
+          setLoadError(true);
+          setNotice(labels.retry);
+          return;
+        }
+        setLoadError(false);
+        setWritesActivated(data.writesActivated === true);
+        if (data.rule) {
           setRule({ ...defaultMerchantCommissionRuleDraft(), ...data.rule });
           setPersisted(data.persisted === true);
         }
       } catch {
-        if (!cancelled) setNotice(labels.retry);
+        if (!cancelled) {
+          setLoadError(true);
+          setNotice(labels.retry);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -70,7 +81,7 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
     return () => {
       cancelled = true;
     };
-  }, [labels.retry]);
+  }, [labels.retry, reloadTick]);
 
   function selectMode(mode: MerchantCommissionMode) {
     setRule((prev) => ({ ...prev, mode }));
@@ -111,6 +122,27 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
     return (
       <div className="flex min-h-[160px] items-center justify-center">
         <AipifyLoader centered />
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className={`${AppLayoutClasses.sectionGap}`}>
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="alert">
+          {labels.retry}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setLoading(true);
+            setLoadError(false);
+            setReloadTick((n) => n + 1);
+          }}
+          className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium"
+        >
+          {labels.retry}
+        </button>
       </div>
     );
   }

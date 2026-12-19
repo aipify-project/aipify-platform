@@ -1480,7 +1480,10 @@
       "saveFailed": "We could not save this product. Check the price, currency and commission, then try again.",
       "archiveConfirmTitle": "Archive this product?",
       "archiveConfirmBody": "Sellers will no longer see this product. Sales, commission and certificate history stay in place.",
-      "archived": "Product archived."
+      "archived": "Product archived.",
+      "unpublishConfirmTitle": "Unpublish this product?",
+      "unpublishConfirmBody": "Sellers will no longer see this product until you publish it again. Existing sales and history stay in place.",
+      "unpublished": "Product unpublished."
     },
     "sellerProducts": {
       "title": "Products you can sell",

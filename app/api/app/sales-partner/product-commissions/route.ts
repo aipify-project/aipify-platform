@@ -313,6 +313,42 @@ export async function POST(request: Request) {
       );
     }
 
+    if (body.action === "unpublish" && typeof body.id === "string") {
+      if (coreOn) {
+        const { data, error } = await supabase.rpc("unpublish_sales_partner_merchant_product", {
+          p_product_id: body.id,
+          p_confirmation: true,
+          p_idempotency_key: idempotencyFrom(body, "unpublish"),
+        });
+        if (error) {
+          return NextResponse.json(
+            { persisted: false, error: error.message, writesActivated: true },
+            { status: 500, headers: NO_STORE },
+          );
+        }
+        const payload = (data ?? {}) as {
+          ok?: boolean;
+          persisted?: boolean;
+          reason?: string;
+          product?: Record<string, unknown>;
+        };
+        return NextResponse.json(
+          {
+            persisted: payload.persisted === true,
+            writesActivated: true,
+            persistence: CORE_PERSISTENCE,
+            notice: payload.reason ?? null,
+            row: payload.product ?? null,
+          },
+          { status: payload.ok === true ? 200 : 400, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        { persisted: false, error: "unpublish_requires_core", writesActivated: false },
+        { status: 409, headers: NO_STORE },
+      );
+    }
+
     if (body.action === "archive" && typeof body.id === "string") {
       if (coreOn) {
         const { data, error } = await supabase.rpc("archive_sales_partner_merchant_product", {

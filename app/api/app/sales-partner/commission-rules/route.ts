@@ -16,6 +16,30 @@ import {
   majorToMinor,
   percentToBasisPoints,
 } from "@/lib/sales-partner-commercial-product/merchant-writer-core";
+import { minorToMajor } from "@/lib/sales-partner-commercial-product/merchant-commission-math";
+import type { MerchantCommissionRuleCoreRow } from "@/lib/sales-partner-commercial-product/merchant-writer-core";
+
+function ruleFromCore(row: MerchantCommissionRuleCoreRow | null | undefined) {
+  const fallback = defaultMerchantCommissionRuleDraft();
+  if (!row) return fallback;
+  const mode = row.mode === "percent" ? "percent" : "fixed";
+  const currency = typeof row.currency === "string" ? row.currency : null;
+  return {
+    ...fallback,
+    mode,
+    currency,
+    fixedAmountMajor:
+      typeof row.fixed_amount_minor === "number"
+        ? minorToMajor(row.fixed_amount_minor, currency ?? "XXX")
+        : null,
+    percentOfEligible:
+      typeof row.percent_basis_points === "number"
+        ? Math.round(row.percent_basis_points) / 100
+        : null,
+    approvalDelayDays:
+      typeof row.approval_delay_days === "number" ? row.approval_delay_days : null,
+  };
+}
 
 export async function GET() {
   try {
@@ -35,10 +59,30 @@ export async function GET() {
     );
     if (!permission.ok) return permission.response;
 
+    const { data, error } = await supabase.rpc("get_sales_partner_merchant_commission_rule", {
+      p_program_key: "tenant_commercial",
+    });
+    if (error) {
+      return NextResponse.json(
+        {
+          error: "commission_rule_unavailable",
+          persisted: false,
+          writesActivated: MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED,
+          readerReady: false,
+        },
+        { status: 503 },
+      );
+    }
+    const payload = (data ?? {}) as {
+      ok?: boolean;
+      persisted?: boolean;
+      rule?: MerchantCommissionRuleCoreRow | null;
+    };
     return NextResponse.json({
-      rule: defaultMerchantCommissionRuleDraft(),
-      persisted: false,
+      rule: ruleFromCore(payload.rule),
+      persisted: payload.persisted === true,
       writesActivated: MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED,
+      readerReady: payload.ok === true,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load commission rules";

@@ -57,22 +57,6 @@ export async function GET() {
     );
     if (!permission.ok) return permission.response;
 
-    if (!SELLER_COMMISSION_TERMS_WRITES_ACTIVATED) {
-      return NextResponse.json(
-        {
-          ok: true,
-          writesActivated: false,
-          publicationStatus: "missing",
-          draft: null,
-          published: null,
-          history: [],
-          recruitmentGate: { ok: false, reason: "terms_missing" },
-          notice: "seller_commission_terms_writer_not_activated",
-        },
-        { headers: NO_STORE },
-      );
-    }
-
     const { data, error } = await supabase.rpc(
       SELLER_COMMISSION_TERMS_CORE_RPCS.getWorkspace,
       { p_program_key: "tenant_commercial" },
@@ -81,7 +65,7 @@ export async function GET() {
       return NextResponse.json(
         {
           ok: false,
-          writesActivated: true,
+          writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
           error: error.message,
           notice: "seller_commission_terms_core_pending",
         },
@@ -105,7 +89,7 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: payload.ok === true,
-        writesActivated: true,
+        writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
         organizationId: payload.organization_id ?? null,
         programId: payload.program_id ?? null,
         documentId: payload.document_id ?? null,

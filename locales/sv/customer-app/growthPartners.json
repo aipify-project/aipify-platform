@@ -1461,7 +1461,10 @@
       "saveFailed": "Vi kunde inte spara produkten. Kontrollera pris, valuta och provision och försök igen.",
       "archiveConfirmTitle": "Arkivera den här produkten?",
       "archiveConfirmBody": "Säljarna ser inte längre produkten. Försäljning, provision och certifikathistorik finns kvar.",
-      "archived": "Produkten är arkiverad."
+      "archived": "Produkten är arkiverad.",
+      "unpublishConfirmTitle": "Avpublicera den här produkten?",
+      "unpublishConfirmBody": "Säljarna ser inte produkten förrän du publicerar den igen. Befintliga försäljningar och historik finns kvar.",
+      "unpublished": "Produkten är avpublicerad."
     },
     "sellerProducts": {
       "title": "Produkter du kan sälja",

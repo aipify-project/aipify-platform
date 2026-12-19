@@ -1461,7 +1461,10 @@
       "saveFailed": "Vi kunne ikke lagre produktet. Kontroller pris, valuta og provisjon, og prøv igjen.",
       "archiveConfirmTitle": "Arkivere dette produktet?",
       "archiveConfirmBody": "Selgerne vil ikke lenger se produktet. Salg, provisjon og sertifikathistorikk blir værende.",
-      "archived": "Produktet er arkivert."
+      "archived": "Produktet er arkivert.",
+      "unpublishConfirmTitle": "Avpublisere dette produktet?",
+      "unpublishConfirmBody": "Selgerne vil ikke lenger se produktet før du publiserer det igjen. Eksisterende salg og historikk blir værende.",
+      "unpublished": "Produktet er avpublisert."
     },
     "sellerProducts": {
       "title": "Produkter du kan selge",

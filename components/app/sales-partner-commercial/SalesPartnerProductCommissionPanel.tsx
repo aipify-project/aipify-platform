@@ -72,6 +72,8 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
   const [modalRowId, setModalRowId] = useState<string | null>(null);
   const [archiveId, setArchiveId] = useState<string | null>(null);
   const [archiving, setArchiving] = useState(false);
+  const [unpublishId, setUnpublishId] = useState<string | null>(null);
+  const [unpublishing, setUnpublishing] = useState(false);
   const [optionLabel, setOptionLabel] = useState("");
   const [valueLabel, setValueLabel] = useState("");
   const [activeOptionKey, setActiveOptionKey] = useState<string | null>(null);
@@ -200,6 +202,29 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
     }
   }
 
+  async function unpublishProduct() {
+    if (!unpublishId || !writesActivated) return;
+    setUnpublishing(true);
+    try {
+      const res = await fetch("/api/app/sales-partner/product-commissions", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "unpublish", id: unpublishId }),
+      });
+      const data = (await res.json().catch(() => null)) as { persisted?: boolean } | null;
+      if (data?.persisted === true) {
+        setNotice(labels.productCommissionUnpublished);
+        setUnpublishId(null);
+        await reload();
+      } else {
+        setNotice(labels.productCommissionSaveFailed);
+      }
+    } finally {
+      setUnpublishing(false);
+    }
+  }
+
   async function archiveProduct() {
     if (!archiveId || !writesActivated) return;
     setArchiving(true);
@@ -322,7 +347,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                   productKey,
                   salePublished,
                   canReorder: false,
-                  canToggleSaleChannel: writesActivated && !salePublished,
+                  canToggleSaleChannel: writesActivated,
                   canArchive: writesActivated,
                   hrefs: merchantProductAdminHrefs(productKey),
                 }).map((item) =>
@@ -421,6 +446,10 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
                           setDraft(row.draft);
                           setEditingId(row.id);
                           setEditing(true);
+                          return;
+                        }
+                        if (action === "pause") {
+                          setUnpublishId(row.id);
                           return;
                         }
                         if (action === "archive") {
@@ -1142,6 +1171,16 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         </p>
       ) : null}
 
+      <SalesPartnerConfirmDialog
+        open={unpublishId != null}
+        title={labels.productCommissionUnpublishConfirmTitle}
+        body={labels.productCommissionUnpublishConfirmBody}
+        confirmLabel={labels.productActionPause}
+        cancelLabel={labels.cancel}
+        busy={unpublishing}
+        onConfirm={() => void unpublishProduct()}
+        onCancel={() => setUnpublishId(null)}
+      />
       <SalesPartnerConfirmDialog
         open={archiveId != null}
         title={labels.productCommissionArchiveConfirmTitle}
