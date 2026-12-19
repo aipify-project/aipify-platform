@@ -1,13 +1,32 @@
 import { NextResponse } from "next/server";
 import {
   isDatabaseExecutionError,
+  requireReadyAppPortalContext,
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { createClient } from "@/lib/supabase/server";
-import { SELLER_COMMISSION_TERMS_CORE_RPCS } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+import {
+  parseSellerCommissionTermsDocument,
+  SELLER_COMMISSION_TERMS_CORE_RPCS,
+} from "@/lib/sales-partner-commercial-product/seller-commission-terms";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function asUuid(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return UUID_RE.test(trimmed) ? trimmed : null;
+}
+
+function reasonStatus(reason: string): number {
+  if (reason === "consent_required" || reason === "idempotency_required") return 400;
+  if (reason === "stale_or_invalid_version" || reason === "terms_missing") return 409;
+  if (reason === "program_not_found" || reason === "organization_required") return 404;
+  return 400;
+}
 
 function isMissingRpc(message: string | undefined): boolean {
   const m = (message ?? "").toLowerCase();
@@ -20,9 +39,11 @@ function isMissingRpc(message: string | undefined): boolean {
 }
 
 /**
- * Seller reacceptance of a newly published company terms version.
- * Feature owner: CUSTOMER APP. Core RPC asserts membership and auth.uid().
- * Consent is never implied; stale versions fail closed.
+ * Seller terms acceptance / reacceptance write.
+ * Feature owner: CUSTOMER APP. Core RPC asserts active seller membership.
+ * Consent must be explicit; version and locale must match the current published terms.
+ * Program identity is resolved from Core — client program IDs are not trusted.
+ * Does not use service role and does not bypass licensing or tenant isolation.
  */
 export async function POST(request: Request) {
   try {
@@ -31,34 +52,29 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json(
-        { ok: false, persisted: false, error: "Unauthorized" },
-        { status: 401, headers: NO_STORE },
-      );
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
     }
 
+    const access = await requireReadyAppPortalContext(supabase);
+    if (!access.ok) return access.response;
+
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
-    const organizationId =
-      typeof body?.organizationId === "string" ? body.organizationId.trim() : "";
-    const programId = typeof body?.programId === "string" ? body.programId.trim() : "";
-    const termsAccepted = body?.termsAccepted === true;
-    const acceptedTermsVersionId =
-      typeof body?.acceptedTermsVersionId === "string"
-        ? body.acceptedTermsVersionId.trim()
-        : "";
-    const acceptedTermsVersionNumber =
+    const companyId = asUuid(body?.company) ?? asUuid(body?.organizationId);
+    const versionId = asUuid(body?.acceptedTermsVersionId);
+    const versionNumber =
       typeof body?.acceptedTermsVersionNumber === "number" &&
       Number.isInteger(body.acceptedTermsVersionNumber)
         ? body.acceptedTermsVersionNumber
         : null;
-    const acceptedTermsLocale =
+    const locale =
       typeof body?.acceptedTermsLocale === "string"
         ? body.acceptedTermsLocale.trim().toLowerCase()
         : "";
     const idempotencyKey =
       typeof body?.idempotencyKey === "string" ? body.idempotencyKey.trim() : "";
+    const termsAccepted = body?.termsAccepted === true;
 
-    if (!organizationId || !programId) {
+    if (!companyId) {
       return NextResponse.json(
         { ok: false, persisted: false, error: "company_required" },
         { status: 400, headers: NO_STORE },
@@ -70,11 +86,7 @@ export async function POST(request: Request) {
         { status: 400, headers: NO_STORE },
       );
     }
-    if (
-      !acceptedTermsVersionId ||
-      acceptedTermsVersionNumber == null ||
-      !acceptedTermsLocale
-    ) {
+    if (!versionId || versionNumber == null || versionNumber < 1 || !locale) {
       return NextResponse.json(
         { ok: false, persisted: false, error: "stale_or_invalid_version" },
         { status: 409, headers: NO_STORE },
@@ -87,24 +99,64 @@ export async function POST(request: Request) {
       );
     }
 
+    const { data: viewData, error: viewError } = await supabase.rpc(
+      SELLER_COMMISSION_TERMS_CORE_RPCS.getSellerAccess,
+      {
+        p_organization_id: companyId,
+        p_program_id: null,
+        p_locale: locale,
+      },
+    );
+    if (viewError) {
+      if (isMissingRpc(viewError.message)) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: "seller_commission_terms_core_pending" },
+          { status: 423, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        { ok: false, persisted: false, error: viewError.message },
+        { status: 503, headers: NO_STORE },
+      );
+    }
+
+    const view = (viewData ?? {}) as Record<string, unknown>;
+    if (view.ok === false) {
+      const reason = typeof view.reason === "string" ? view.reason : "program_not_found";
+      return NextResponse.json(
+        { ok: false, persisted: false, error: reason },
+        { status: reasonStatus(reason), headers: NO_STORE },
+      );
+    }
+
+    const programId = asUuid(view.program_id);
+    const current = parseSellerCommissionTermsDocument(view.current);
+    if (!programId || !current?.versionId || current.version == null) {
+      return NextResponse.json(
+        { ok: false, persisted: false, error: "terms_missing" },
+        { status: 409, headers: NO_STORE },
+      );
+    }
+    if (current.versionId !== versionId || current.version !== versionNumber) {
+      return NextResponse.json(
+        { ok: false, persisted: false, error: "stale_or_invalid_version" },
+        { status: 409, headers: NO_STORE },
+      );
+    }
+
     const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.reaccept, {
-      p_organization_id: organizationId,
+      p_organization_id: companyId,
       p_program_id: programId,
       p_terms_accepted: true,
-      p_accepted_terms_version_id: acceptedTermsVersionId,
-      p_accepted_terms_version_number: acceptedTermsVersionNumber,
-      p_accepted_terms_locale: acceptedTermsLocale,
+      p_accepted_terms_version_id: versionId,
+      p_accepted_terms_version_number: versionNumber,
+      p_accepted_terms_locale: locale,
       p_idempotency_key: idempotencyKey,
     });
-
     if (error) {
       if (isMissingRpc(error.message)) {
         return NextResponse.json(
-          {
-            ok: false,
-            persisted: false,
-            error: "seller_commission_terms_core_pending",
-          },
+          { ok: false, persisted: false, error: "seller_commission_terms_core_pending" },
           { status: 423, headers: NO_STORE },
         );
       }
@@ -114,29 +166,24 @@ export async function POST(request: Request) {
       );
     }
 
-    const payload = (data ?? {}) as {
-      ok?: boolean;
-      persisted?: boolean;
-      reason?: string;
-      version_id?: string;
-      version_number?: number;
-    };
-    if (!payload.ok) {
-      const reason = payload.reason ?? "reaccept_failed";
-      const status =
-        reason === "stale_or_invalid_version" || reason === "terms_missing" ? 409 : 400;
+    const payload = (data ?? {}) as Record<string, unknown>;
+    if (payload.ok !== true || payload.persisted !== true) {
+      const reason = typeof payload.reason === "string" ? payload.reason : "accept_failed";
       return NextResponse.json(
         { ok: false, persisted: false, error: reason },
-        { status, headers: NO_STORE },
+        { status: reasonStatus(reason), headers: NO_STORE },
       );
     }
 
     return NextResponse.json(
       {
         ok: true,
-        persisted: payload.persisted === true,
-        versionId: payload.version_id ?? acceptedTermsVersionId,
-        versionNumber: payload.version_number ?? acceptedTermsVersionNumber,
+        persisted: true,
+        acceptanceId: payload.acceptance_id ?? null,
+        versionId: payload.version_id ?? versionId,
+        versionNumber: payload.version_number ?? versionNumber,
+        contentHash: payload.content_hash ?? null,
+        acceptedAt: payload.accepted_at ?? null,
       },
       { headers: NO_STORE },
     );
