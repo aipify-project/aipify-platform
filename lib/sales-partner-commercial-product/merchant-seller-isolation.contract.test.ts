@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = process.cwd();
+const read = (rel: string) => readFileSync(join(root, rel), "utf8");
+
+const helper = read("lib/sales-partner-commercial-product/is-tenant-commercial-access.ts");
+assert.match(helper, /isMerchantSellerAccess/);
+assert.match(helper, /MERCHANT_SELLER_HOME_PATH = "\/app\/sales-partner\/products"/);
+
+const redirectHelper = read(
+  "lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host.ts",
+);
+assert.match(redirectHelper, /isMerchantSellerAccess/);
+assert.match(redirectHelper, /MERCHANT_SELLER_HOME_PATH/);
+
+const isolatedPages = [
+  "app/app/sales-partner/sales/page.tsx",
+  "app/app/sales-partner/commissions/page.tsx",
+  "app/app/sales-partner/links/page.tsx",
+  "app/app/sales-partner/customers/page.tsx",
+  "app/app/sales-partner/materials/page.tsx",
+  "app/app/sales-partner/marketing/page.tsx",
+  "app/app/sales-partner/academy/page.tsx",
+  "app/app/sales-partner/email-templates/page.tsx",
+  "app/app/sales-partner/certificates/page.tsx",
+  "app/app/sales-partner/tools/page.tsx",
+  "app/app/sales-partner/leads/page.tsx",
+  "app/app/sales-partner/pipeline/page.tsx",
+  "app/app/sales-partner/help/page.tsx",
+  "app/app/sales-partner/help/getting-started/page.tsx",
+  "app/app/sales-partner/help/commission/page.tsx",
+  "app/app/sales-partner/help/contact/page.tsx",
+  "app/app/sales-partner/sales-page/page.tsx",
+] as const;
+
+for (const page of isolatedPages) {
+  const src = read(page);
+  assert.ok(
+    src.includes("tenant_seller") ||
+      src.includes("isMerchantSellerAccess") ||
+      src.includes("redirectMerchantSellerFromAipifyHost"),
+    `${page} must keep company sellers off Aipify seller hosts`,
+  );
+  assert.equal(
+    /redirect\(["']\/partners\//.test(src),
+    false,
+    `${page} must not bounce to /partners`,
+  );
+}
+
+assert.match(read("app/app/sales-partner/sales/page.tsx"), /tenant_seller/);
+assert.match(
+  read("app/app/sales-partner/sales/page.tsx"),
+  /redirect\("\/app\/sales-partner\/products"\)/,
+);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales/page.tsx"),
+  /ctx\.mode === "csp" \|\| ctx\.mode === "tenant_seller"/,
+);
+
+console.log("merchant-seller-isolation contracts: ok");
