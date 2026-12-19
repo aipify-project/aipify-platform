@@ -1,0 +1,89 @@
+AIPIFY_AGENT_2 — Staging commission-terms journey after Preview service-role bind
+RESULT
+Date: 2026-12-19
+Status: PARTIAL · AUTHENTICATED ACCESS RESTORED · FULL JOURNEY NOT COMPLETE
+Environment: Staging Preview + Staging Core ONLY
+Production writes: 0
+Welcome/security onboarding: QUEUED
+
+Host:
+  https://aipify-platform-co7ox558j-unonight-platform-s-projects.vercel.app
+  branch agent7/company-seller-commission-terms-final-integration
+  Staging Core auedugihkduoaikfusqe
+
+Authenticated access:
+  APP Owner ordinary login succeeded
+  capacity ok/active
+  commission settings page loaded
+  published terms readable
+
+Completed on this host:
+  starter template inserted in the editor
+  Kompis help control opened
+  preview of published terms shown
+  draft save persisted
+  reload showed the saved draft title and body
+  publish succeeded
+  published version advanced from 1 to 2
+  history retained prior version
+  seller-view returned current published version 2
+  seller-view reacceptanceRequired = true
+  Core published_products remains 2
+  Core active seller memberships remains 2
+
+Not completed:
+  product variants
+  monthly/annual commission rates
+  generate complete terms
+  translate with Kompis
+  recruitment publish
+  seller registration
+  terms acceptance
+  Platform consistency check
+
+Blockers verified on the authorized journey Preview:
+  1. Named Staging write flags absent on this branch:
+       MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED
+       PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED
+       MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+       RECRUITMENT_LANDING_WRITES_ACTIVATED
+       RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+       SELLER_APPLICATION_WRITES_ACTIVATED
+       PUBLIC_RECRUITMENT_APPLY_ACTIVATED
+       SELLER_SEAT_ACTIVATION_ACTIVATED
+     Product commission GET therefore fail-closed to a non-Core session register.
+     Products page showed an empty catalog even though Core still has 2 published products.
+     Recruitment writesActivated = false · publishActivated = false
+     Recruitment UI requires separate activation
+     Fixture recruitment landing rows = 0
+
+  2. Agent 2 DOC routes are absent on the deployed journey branch:
+       /api/app/sales-partner/seller-commission-terms/generate
+       /api/app/sales-partner/seller-commission-terms/translate/prepare
+       /api/app/sales-partner/seller-commission-terms/translate/start
+     Those requests returned HTML, not JSON.
+     Generate complete terms and Translate controls were absent from the live editor.
+
+  3. Terms acceptance has no APP write route.
+     Core reaccept RPC exists and EXECUTE is granted to authenticated.
+     Seller-view is read-only.
+     Acceptances remain 0.
+
+  4. Seller directory list uses service-role table reads.
+     Staging service_role SELECT on programs/memberships is false.
+     Capacity snapshot still reports 2 active sellers.
+     Seller list API returned membership_read_unavailable.
+     Table GRANT was not changed.
+
+  5. Journey Preview editor still shows untranslated label keys
+     such as Title, Insert Starter, Save Draft, Publish.
+
+Preserved:
+  fixture owner, membership, products, enrolled factors, org MFA policy
+  published products = 2
+  existing seller memberships
+  RPC EXECUTE grants
+  Production
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

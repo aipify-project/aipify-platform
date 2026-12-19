@@ -1,0 +1,90 @@
+AIPIFY_AGENT_2 — Staging Preview journey completion flags V1
+YES PACK
+Date: 2026-12-19
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT THE TOKEN BELOW
+Environment: Staging Preview ONLY
+Production: unchanged
+Welcome/security onboarding: QUEUED
+
+Exact YES token:
+    YES_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V1
+
+════════════════════════════════════════════════════════════════════════
+WHY THIS PACK IS REQUIRED
+════════════════════════════════════════════════════════════════════════
+YES_STAGING_PREVIEW_SERVICE_ROLE_V1 is applied.
+Authenticated APP access works on the Staging-bound journey Preview.
+Capacity snapshot returns ok/active.
+Commission terms draft save and publish succeeded on Staging.
+
+The complete assignment still cannot pass:
+  product variants, commission rates, generate, translate,
+  recruitment, seller registration, and terms acceptance
+remain blocked.
+
+Verified missing named flags on
+  Preview gitBranch agent7/company-seller-commission-terms-final-integration
+  AIPIFY_CORE_ENV and AIPIFY_STAGING_MERCHANT_GATES are already present.
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED is already present.
+
+Verified missing Agent 2 DOC routes on that deployed branch:
+  generate complete terms
+  translate prepare/start
+
+Verified missing APP terms-acceptance write route.
+
+Do not silently copy flags from other Preview branches.
+Do not bind Production credentials.
+Do not grant table SELECT to service_role.
+Do not change RPC EXECUTE grants.
+
+════════════════════════════════════════════════════════════════════════
+SCOPE
+════════════════════════════════════════════════════════════════════════
+Staging only.
+project = aipify-platform
+Preferred host after YES:
+  keep the already Staging-bound journey Preview if Agent 2 DOC
+  generate/translate routes and an APP reaccept route are deployed there;
+  otherwise bind the same Staging Preview variables to
+  agent2/kc-doc-finish and redeploy that Preview only.
+
+Named flags to set true on the authorized Staging journey Preview only:
+  MERCHANT_PRODUCT_VARIANTS_WRITES_ACTIVATED
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED
+  MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+  RECRUITMENT_LANDING_WRITES_ACTIVATED
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+  SELLER_APPLICATION_WRITES_ACTIVATED
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED
+  SELLER_SEAT_ACTIVATION_ACTIVATED
+
+Required Staging variables already bound or to be preserved:
+  NEXT_PUBLIC_SUPABASE_URL = Staging auedugihkduoaikfusqe
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = Staging anon
+  SUPABASE_SERVICE_ROLE_KEY = Staging service_role
+  AIPIFY_CORE_ENV = staging
+  AIPIFY_STAGING_MERCHANT_GATES = 1
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED = true
+
+production = NO
+rotate = NO
+Do not change Production env.
+Do not print, log, or commit secret values.
+Do not create users or repair the other Staging identities.
+Do not change MFA policy.
+Do not apply Production MFA packs.
+
+After YES:
+  redeploy the authorized Staging journey Preview only
+  verify diagnostic remains Staging and productionCredentialSuspected=false
+  continue product variants, rates, generate, translate, publish,
+  recruitment, seller registration, and terms acceptance
+  verify persistence after reload and Core consistency
+
+Preserve:
+  fixture owner, membership, products, published terms history
+  enrolled factors and org MFA policies
+
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OVERALL_COMPLETE=false

@@ -1,29 +1,58 @@
 AIPIFY_AGENT_2 — Staging Preview service-role bind V1
 RESULT
 Date: 2026-12-19
-Status: PREPARED · APPLY_BLOCKED_UNTIL_EXACT_OWNER_YES
+Status: APPLIED · STAGING PREVIEW ONLY
 YES: YES_STAGING_PREVIEW_SERVICE_ROLE_V1
 Environment: Staging Preview ONLY
 Production writes: 0
 Welcome/security onboarding: QUEUED
 
-Subscription apply already succeeded on Staging Core.
-Journey UI remains blocked:
-  Sales Partner temporarily unavailable
-  snapshot RPC rpc_error on the Staging-bound Preview
+Approved pack checksum MATCHED before apply:
+  pack commit 113d57857e4163f6f97d8123eb47b3991ce7c3bf
+  YES PACK SHA256 ad0c04ac88b97c8c934292514bac89d4c65a0189a593d8d6179bb026c3f49b8e
 
-Evidence:
-  Staging Core snapshot ok/active for fixture organization
-  snapshot EXECUTE: postgres + service_role
-  Preview diagnostic: Staging URL and serviceRoleConfigured=true
-  branch-scoped SUPABASE_SERVICE_ROLE_KEY absent on journey Preview
-  project-level Preview service role is shared with Production
+Apply:
+  source = Staging Core auedugihkduoaikfusqe service_role only
+  Production service_role rejected by Staging REST accept / Production REST reject
+  bound key = SUPABASE_SERVICE_ROLE_KEY
+  scope = Preview gitBranch agent7/company-seller-commission-terms-final-integration
+  rotate = NO
+  Production env unchanged
+  secret values not printed, logged, or committed
+  temporary secret files deleted after bind
 
-Secret values were not read, printed, or committed.
-Env was not changed.
+Redeploy:
+  target = preview only
+  deployment = dpl_22P24PAunEXbSvW21uaLuajNFaUm
+  url = https://aipify-platform-co7ox558j-unonight-platform-s-projects.vercel.app
+  alias = https://aipify-platform-git-agent7-1b1ee8-unonight-platform-s-projects.vercel.app
+  status = Ready
 
-Pack commit: 113d57857e4163f6f97d8123eb47b3991ce7c3bf
-YES PACK SHA256: ad0c04ac88b97c8c934292514bac89d4c65a0189a593d8d6179bb026c3f49b8e
+Diagnostic after redeploy:
+  coreEnv = staging
+  supabaseUrlClass = staging
+  serviceRoleConfigured = true
+  anonConfigured = true
+  merchantGatesMaster = true
+  productionCredentialSuspected = false
+  clientBundleSafe = true
 
+Authenticated APP access after redeploy:
+  ordinary passwordless APP Owner login succeeded on the new Preview host
+  capacity API ok = true
+  capacity source = get_sales_partner_program_license_snapshot
+  max_active_sellers = 100
+  active_seller_count = 2
+  Sales Partner layout loaded
+  PLAN Business · STATUS active
+  Sales Partner temporary-unavailable / snapshot rpc_error cleared
+
+RPC permissions preserved:
+  snapshot EXECUTE remains postgres + service_role
+  snapshot EXECUTE for authenticated remains false
+  no GRANT change
+  no tenant-isolation bypass
+
+Journey continuation is recorded separately.
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false
