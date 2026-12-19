@@ -1,0 +1,5 @@
+-- Recovery for production_unused_test_account_cleanup_v2.
+-- Permanent delete cannot be reconstructed from this repository.
+-- If apply fails, the DO block aborts and no partial success is recorded.
+-- If apply succeeded and must be reversed, restore the affected rows from the
+-- environment backup taken immediately before apply. Do not recreate dummy companies.
