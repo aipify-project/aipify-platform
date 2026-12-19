@@ -24,29 +24,38 @@ Newest verified main including Sales Partner ordinary closures:
     without an APP organization. Residual CSP suspension no longer hides
     authorized merchant products. Live invite/terms/settings copy no
     longer tells the customer a function is not activated.
+  PR #1196 merge d4094f2fc — company sellers get merchant seller
+    navigation, referral links, seller messages, Academy, and profile /
+    payout without bouncing back to products. Core program_id and
+    membership_id from list_seller_authorized_companies stay available
+    for seller messages. Seller-only accounts can stay on /app/profile
+    and /app/academy without a paid merchant workspace.
 
 origin/main at alias verification:
-  ce2c3a4ac Merge pull request #1192 from aipify-project/agent3/registration-growth-and-result-v1
-  #1191 remains contained in that main SHA.
-  Agent 3 #1184/#1189/#1192 and Agent 7 #1188/#1193 remain on main.
-  Agent 1 did not take Agent 2 lifecycle, Agent 3 registration SQL, or
-  Agent 7 Academy V2 SQL.
+  028f0fdb7 Merge pull request #1198 from aipify-project/agent2/identity-lifecycle-user-registry-v1
+  #1196 remains contained in that main SHA.
+  Agent 2 #1195/#1198, Agent 3 #1192/#1194, and Agent 7 #1193/#1197 remain
+  on main. Agent 1 did not take Agent 2 lifecycle, Agent 3 registration
+  SQL, or Agent 7 Academy V2 SQL.
 
-Production aliases verified for ce2c3a4ac:
-  app.aipify.ai -> dpl_H85s1MnHNirCtKwEXNQy5CntTJk3
-  aipify.ai     -> dpl_9rZbDkeDY8VnbHmiJYJ1uSdrVExw
+Production aliases verified for 028f0fdb7:
+  app.aipify.ai -> dpl_37u8wcVEoFfmCrCPqiSu7dy8xiRG
+  aipify.ai     -> dpl_AaQAuLFFtsRx4d3PmrYT1qGk2w2Z
 GitHub Production deployments success on both Vercel projects.
 
 Unauthenticated Production probes after that deploy:
-  /app/sales-partner/products|commissions|academy|materials|invite/accept
+  /app/sales-partner/products|links|messages|commissions|invite/accept
     307 login with next preserved
   /app/academy 307 login with next preserved
+  /app/profile 307 login with next preserved
   ledger / materials APIs 401 JSON
   reaccept POST 401 {"error":"Unauthorized"}
   production-transport-once 403 transport_not_armed
 These are negative controls, not a completed seller journey.
-Source on main includes the #1191 seller materials, Academy, and ledger
-consumers. Authenticated seller UI was not walked.
+Source on main includes the #1196 seller links, messages, navigation,
+profile, and payout consumers. Authenticated seller UI was not walked.
+Browser automation reached the customer login chooser only. No owner or
+seller session was present. VISUAL_QA_BLOCKED.
 
 Earlier ordinary merchant-seller admission remains LIVE from #1181/#1182.
 Invite accept continue goes to /app/sales-partner/products.
@@ -62,6 +71,8 @@ Production qbcqoixhrvhnuwphefvw and Staging auedugihkduoaikfusqe:
   persist RPC ABSENT
   commission-rule reader RPC ABSENT
   unpublish RPC ABSENT
+This continuation reused that preflight. Protected SQL candidates were
+not applied. Candidate SHA256 values still match the YES pack.
 
 Production commercial snapshot:
   tenant_commercial programs 1
@@ -102,14 +113,14 @@ Owner cannot finish the Production merchant journey because:
 6. Production has no owner-published products, terms, landing, or seller
    membership. Those are normal customer actions, not SQL.
 7. Authenticated APP/owner browser journey is blocked. Browser automation
-   was unavailable this run, and no owner session was provided.
+   reached login only, and no owner session was provided.
    VISUAL_QA_BLOCKED.
 8. Agent 7 was not notified. No legitimate authorized Production seller
    membership exists.
-9. Seller sales-link and owner ledger APIs still require an APP
-   organization. Company sellers can copy merchant product links from the
-   products panel when Core issued a referral token. Authenticated referral
-   and ledger proof is still missing.
+9. Owner marketing sales-link APIs still require an APP organization.
+   Company sellers can copy Core-issued merchant referral links from
+   /app/sales-partner/links and the products panel when a token exists.
+   Authenticated referral and ledger proof is still missing.
 
 Do not declare functional completion from CI, unauthenticated 401, or an
 empty Production program snapshot.
@@ -134,10 +145,13 @@ Then:
   https://app.aipify.ai/app/sales-partner/sellers?tab=invitations
 Company seller after accept:
   https://app.aipify.ai/app/sales-partner/products
+  https://app.aipify.ai/app/sales-partner/links
   https://app.aipify.ai/app/sales-partner/materials
   https://app.aipify.ai/app/sales-partner/commissions
+  https://app.aipify.ai/app/sales-partner/messages
   https://app.aipify.ai/app/academy
   https://app.aipify.ai/app/sales-partner/commission-terms
+  https://app.aipify.ai/app/profile?tab=payout
 
 Ask for one normal interactive owner login only after the remaining
 protected gates that block save/reload/send are applied. Do not send

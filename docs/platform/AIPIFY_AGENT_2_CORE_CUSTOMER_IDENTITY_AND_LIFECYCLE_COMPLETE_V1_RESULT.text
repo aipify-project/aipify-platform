@@ -1,7 +1,7 @@
 AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT
 Date: 19.12.2026
 OVERALL_COMPLETE=false
-CODE_LIVE=false
+CODE_LIVE=true
 OWNER_E2E=false
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 APP_GROWTH_CONNECTED=false
@@ -58,15 +58,16 @@ Verification so far
 - Typecheck passed. APP i18n release gate passed against origin/main ce2c3a4ac with 0 new missing keys.
 - Strict global APP i18n remains FAIL on existing es/pl/uk debt.
 - Unauthenticated LIVE /register on aipify.ai and app.aipify.ai shows free-account copy without company fields. /register/workspace still shows the optional company wizard.
+- PR #1195 and PR #1198 are on main. Current Production SHA 028f0fdb7. APP dpl_37u8wcVEoFfmCrCPqiSu7dy8xiRG Ready on app.aipify.ai. Public dpl_AaQAuLFFtsRx4d3PmrYT1qGk2w2Z Ready on aipify.ai.
+- Unauthenticated /platform/customers/users redirects to login. /api/platform-portal/users returns 401 without a session.
 - Lifecycle writer remains absent on both Cores. No protected SQL applied.
-- Authenticated LIVE journeys are not verified. CODE_LIVE stays false until the user-registry continuation is also Production Ready.
+- Authenticated LIVE journeys are not verified. OWNER_E2E remains false.
 
 OPEN
-1. Merge user-registry continuation, wait for required CI, and confirm both Vercel Production projects Ready
-2. Owner YES for Staging pack YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
-3. Owner YES for Production pack YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
-4. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
-5. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish
-6. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
+1. Owner YES for Staging pack YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+2. Owner YES for Production pack YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+3. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
+4. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish
+5. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
 
 Welcome/security onboarding remains queued.
