@@ -110,6 +110,7 @@ Ordinary consumers now:
   sales attribution
 
 Feature commit: 2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a
+Pack commit: 2db1e60b0d2ea5591f3033b789503e093e6da5bb
 These ordinary changes do not apply protected SQL.
 
 Local tests: review / certification-gate / contract / product-key /

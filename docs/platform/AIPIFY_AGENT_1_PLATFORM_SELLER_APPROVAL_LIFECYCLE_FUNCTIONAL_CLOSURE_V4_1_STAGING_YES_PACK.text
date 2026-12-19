@@ -13,6 +13,10 @@ Do not create a second identity registry.
 
 Bound to feature commit:
   2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a
+Pack files first committed in:
+  2db1e60b0d2ea5591f3033b789503e093e6da5bb
+https://github.com/aipify-project/aipify-platform/blob/2db1e60b0d2ea5591f3033b789503e093e6da5bb/docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_STAGING_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/2db1e60b0d2ea5591f3033b789503e093e6da5bb/docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_YES_PACK.text
 
 File: supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.sql
 SHA256: 8fa0d8934b1201749f0fe70a40bc80b698b2271484d66a732f8f1ea248b282ea
