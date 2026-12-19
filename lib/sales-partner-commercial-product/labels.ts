@@ -557,6 +557,10 @@ export type SalesPartnerCommercialLabels = {
   sellerCommissionTermsViewerCurrent: string;
   sellerCommissionTermsViewerAccepted: string;
   sellerCommissionTermsViewerEmpty: string;
+  sellerCommissionTermsViewerReacceptRequired: string;
+  sellerCommissionTermsViewerReacceptSubmit: string;
+  sellerCommissionTermsViewerReacceptSaved: string;
+  sellerCommissionTermsViewerReacceptFailed: string;
   sellerCommissionTermsConsentLabel: string;
   sellerCommissionTermsConsentRequired: string;
   sellerCommissionTermsMissing: string;
@@ -1797,6 +1801,18 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerCommissionTermsViewerCurrent: t(`${NS}.sellerCommissionTerms.viewerCurrent`),
     sellerCommissionTermsViewerAccepted: t(`${NS}.sellerCommissionTerms.viewerAccepted`),
     sellerCommissionTermsViewerEmpty: t(`${NS}.sellerCommissionTerms.viewerEmpty`),
+    sellerCommissionTermsViewerReacceptRequired: t(
+      `${NS}.sellerCommissionTerms.viewerReacceptRequired`,
+    ),
+    sellerCommissionTermsViewerReacceptSubmit: t(
+      `${NS}.sellerCommissionTerms.viewerReacceptSubmit`,
+    ),
+    sellerCommissionTermsViewerReacceptSaved: t(
+      `${NS}.sellerCommissionTerms.viewerReacceptSaved`,
+    ),
+    sellerCommissionTermsViewerReacceptFailed: t(
+      `${NS}.sellerCommissionTerms.viewerReacceptFailed`,
+    ),
     sellerCommissionTermsConsentLabel: t(`${NS}.sellerCommissionTerms.consentLabel`),
     sellerCommissionTermsConsentRequired: t(`${NS}.sellerCommissionTerms.consentRequired`),
     sellerCommissionTermsMissing: t(`${NS}.sellerCommissionTerms.termsMissing`),

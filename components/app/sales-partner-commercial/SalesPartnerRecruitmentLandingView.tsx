@@ -118,7 +118,11 @@ export function SalesPartnerRecruitmentLandingView({
           className={`relative px-6 pb-12 pt-8 ${heroAlign}`}
           style={{ backgroundColor: design.heroBackground, color: heroText }}
         >
-          <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
+          {model.companyDisplayName.trim() ? (
+            <p className="text-xs uppercase tracking-wide opacity-90">
+              {model.companyDisplayName}
+            </p>
+          ) : null}
           <div className={`mt-5 flex ${logoJustify}`}>
             <div
               className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 bg-white/15 text-sm font-semibold"

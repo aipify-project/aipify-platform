@@ -201,9 +201,13 @@ export function SalesPartnerRecruitmentSettingsPanel({
           data?.organizationName ?? organizationName,
         );
         const landing = data?.landing ? { ...base, ...data.landing } : base;
+        const authorizedName = (data?.organizationName ?? organizationName)?.trim() || "";
         // Prepopulate identity only when Core has no saved value.
-        if (!String(landing.companyDisplayName ?? "").trim() && organizationName?.trim()) {
-          landing.companyDisplayName = organizationName.trim();
+        if (!String(landing.companyDisplayName ?? "").trim() && authorizedName) {
+          landing.companyDisplayName = authorizedName;
+        }
+        if (!String(landing.programDisplayName ?? "").trim() && authorizedName) {
+          landing.programDisplayName = authorizedName;
         }
         if (!String(landing.headline ?? "").trim()) {
           landing.headline = labels.recruitmentPreviewHeadlineFallback;
