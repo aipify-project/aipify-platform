@@ -1273,7 +1273,10 @@
       "pageStudioSectionStories": "Historier",
       "pageStudioSectionCta": "Handlingsknapp",
       "pageStudioSectionContact": "Kontakt",
-      "pageStudioSectionFooter": "Bunntekst"
+      "pageStudioSectionFooter": "Bunntekst",
+      "publicUnavailableTitle": "Dette selgerprogrammet er ikke åpent ennå",
+      "publicUnavailableBody": "Rekrutteringssiden er ikke publisert. Kom tilbake senere, eller kontakt selskapet som inviterte deg.",
+      "publicUnavailableHome": "Tilbake til Aipify"
     },
     "overview": {
       "setupRecruitment": "Rekrutteringsside",
@@ -1946,9 +1949,12 @@
       "title": "Produkter fra Aipify",
       "subtitle": "Velg produktet som passer. Priser vises uten provisjon.",
       "chooseProduct": "Tilgjengelige produkter",
-      "unavailableTitle": "Lenken er ikke tilgjengelig",
-      "unavailableBody": "Denne personlige henvisningslenken er ugyldig eller ikke lenger aktiv.",
-      "openProduct": "Se produkt"
+      "unavailableTitle": "Denne salgslenken er ikke tilgjengelig",
+      "unavailableBody": "Denne salgslenken er ugyldig eller ikke lenger aktiv.",
+      "openProduct": "Se produkt",
+      "unavailableHome": "Tilbake til Aipify",
+      "merchantTitle": "Produkter fra dette selskapet",
+      "merchantSubtitle": "Velg et publisert produkt. Provisjonsdetaljer vises ikke her."
     },
     "inviteAccept": {
       "title": "Selgerinvitasjon",

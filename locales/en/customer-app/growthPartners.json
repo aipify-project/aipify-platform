@@ -1292,7 +1292,10 @@
       "pageStudioSectionStories": "Stories",
       "pageStudioSectionCta": "Action button",
       "pageStudioSectionContact": "Contact",
-      "pageStudioSectionFooter": "Footer"
+      "pageStudioSectionFooter": "Footer",
+      "publicUnavailableTitle": "This seller program is not open yet",
+      "publicUnavailableBody": "This recruitment page is not published. Check back later, or contact the company that invited you.",
+      "publicUnavailableHome": "Back to Aipify"
     },
     "overview": {
       "setupRecruitment": "Recruitment page",
@@ -1945,9 +1948,12 @@
       "title": "Products from Aipify",
       "subtitle": "Choose the product that fits. Prices are shown without commission.",
       "chooseProduct": "Available products",
-      "unavailableTitle": "Link unavailable",
-      "unavailableBody": "This personal referral link is invalid or no longer active.",
-      "openProduct": "View product"
+      "unavailableTitle": "This sales link is not available",
+      "unavailableBody": "This sales link is invalid or no longer active.",
+      "openProduct": "View product",
+      "unavailableHome": "Back to Aipify",
+      "merchantTitle": "Products from this company",
+      "merchantSubtitle": "Choose a published product. Commission details are not shown here."
     },
     "inviteAccept": {
       "title": "Seller invitation",

@@ -867,7 +867,10 @@
       "pageStudioSectionStories": "Історії",
       "pageStudioSectionCta": "Кнопка дії",
       "pageStudioSectionContact": "Контакт",
-      "pageStudioSectionFooter": "Нижній колонтитул"
+      "pageStudioSectionFooter": "Нижній колонтитул",
+      "publicUnavailableTitle": "Ця програма продавців ще не відкрита",
+      "publicUnavailableBody": "Цю сторінку набору не опубліковано. Поверніться пізніше або зверніться до компанії, яка вас запросила.",
+      "publicUnavailableHome": "Назад до Aipify"
     },
     "overview": {
       "setupRecruitment": "Сторінка рекрутингу",
@@ -1540,9 +1543,12 @@
       "title": "Продукти від Aipify",
       "subtitle": "Оберіть відповідний продукт. Ціни показуються без комісії.",
       "chooseProduct": "Доступні продукти",
-      "unavailableTitle": "Посилання недоступне",
-      "unavailableBody": "Це особисте реферальне посилання недійсне або більше не активне.",
-      "openProduct": "Переглянути продукт"
+      "unavailableTitle": "Це торгове посилання недоступне",
+      "unavailableBody": "Це торгове посилання недійсне або більше не активне.",
+      "openProduct": "Переглянути продукт",
+      "unavailableHome": "Назад до Aipify",
+      "merchantTitle": "Продукти цієї компанії",
+      "merchantSubtitle": "Оберіть опублікований продукт. Деталі комісії тут не показуються."
     },
     "inviteAccept": {
       "title": "Запрошення продавця",
