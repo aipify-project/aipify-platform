@@ -76,10 +76,22 @@ Apply results:
 4. Customer registry operating scope applied. Summary remains total=3, active=1, new_30d=2, requires_attention=2. Payload now keeps cancelled rows for Archive. Seller-only cancelled leftover org stays out of the registry payload.
 5. Unused Production cleanup was not applied. Recheck showed two Academy fixture owners are also suspended seller auth identities. The unchanged cleanup candidate would attempt to delete those auth users and fail closed on the seller-profile restrict. Three suspended seller relations remain. Leftover identity remains and currently holds a cancelled growth-partner membership plus leftover company. Next registration must wait until that leftover identity is deleted.
 
+Owner recheck 19.12.2026 after leftover deletion confirmation
+Owner confirmed the leftover test registration may be deleted and will re-register after cleanup.
+Live match is the already approved leftover auth/company IDs. Leftover currently has 1 cancelled growth-partner membership, 0 CSP profiles, 0 Academy attempts, and 0 product certificates.
+Checksums of the original V1 candidates still match the approved pack.
+Lifecycle, success, and registry candidates remain applied. Live APP deny still includes suspended/archived and does not mention paused.
+Unchanged recategorize V1 was retried and again failed closed with ENVIRONMENT_TYPE_IMMUTABLE. AIP-000003 remains staging with 1 domain; the immutable trigger remains enabled.
+Unchanged cleanup V1 was not applied. Preview still includes two preserved suspended seller auth identities. CSP partner profiles restrict auth delete. Applying V1 would abort and would risk those seller identities.
+Preserved AIP-000001/000002/000003 remain active. Three suspended seller relations remain. Auth users remain 18. Customers remain 11.
+Logical identity snapshot taken immediately before remaining apply. Latest completed physical backup remains 2026-12-19T05:26:11Z; PITR disabled; WAL-G enabled. Management API has no on-demand physical backup trigger.
+Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger.
+Follow-up YES remains required for recategorize V2 and seller-preserving cleanup V2. Next registration must not start until leftover auth, membership, growth-partner profile, and leftover company are gone.
+
 Cleanup status
 Production: lifecycle, success, and registry candidates applied. Recategorize and unused cleanup held after verification. Follow-up pack required.
 Staging: applied. 4 unused fixtures deleted. Remaining commercial fixture preserved. Two onboarding fixtures remain held pending unused-proof.
-Named leftover identity: Production match present; Staging matches 0. Owner confirmed that leftover test registration can be deleted. Unchanged cleanup candidate was not applied because Academy owners overlap preserved seller relations.
+Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Unchanged cleanup candidate was not applied because Academy owners overlap preserved seller relations.
 
 Staging / Production gates
 Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger. Those Production-only replacements were not invented on Staging. Representative environment remains Production live reads.

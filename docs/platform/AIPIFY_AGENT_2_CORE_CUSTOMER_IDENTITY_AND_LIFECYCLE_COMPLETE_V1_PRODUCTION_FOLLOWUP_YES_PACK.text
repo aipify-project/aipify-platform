@@ -9,16 +9,16 @@ Prior YES YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1 applied the unchang
 Unchanged recategorize failed closed with ENVIRONMENT_TYPE_IMMUTABLE.
 Unchanged cleanup was not applied because two Academy fixture owners are also preserved suspended seller auth identities.
 
-Commit with candidates and RESULT: 89c04e6db53a7e0341f962bb94cd367ed412cf9a
+Commit with candidates and RESULT: a9410505674eed29aa802a436415f4f0c87ba780
 Direct files:
-https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.sql
-https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.sql
-https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.recovery.sql
-https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
-https://github.com/aipify-project/aipify-platform/blob/89c04e6db53a7e0341f962bb94cd367ed412cf9a/docs/platform/AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT.text
-Pack commit: 7b9923243df48d3bd4c7528eb2f852dd5309bc15
-https://github.com/aipify-project/aipify-platform/blob/7b9923243df48d3bd4c7528eb2f852dd5309bc15/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_FOLLOWUP_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/sql-candidates/production_unused_test_account_cleanup_v2.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/a9410505674eed29aa802a436415f4f0c87ba780/docs/platform/AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT.text
+Pack commit: dafac18415c469df624ea459b99df5af08df9814
+https://github.com/aipify-project/aipify-platform/blob/dafac18415c469df624ea459b99df5af08df9814/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_FOLLOWUP_YES_PACK.text
 
 Apply order:
 1. Recategorize remaining internal website verification customer from staging to internal, disabling the immutable trigger only for that write
@@ -31,6 +31,7 @@ Staging evidence
 - Staging lacks trg_customers_environment_type_immutable. Recategorize V2 was not invented on Staging.
 - Staging cannot host the Production Academy/seller overlap. Representative environment: Production Core live reads.
 - Production recheck: AIP-000003 remains staging with 1 domain; immutable trigger remains enabled; 8 cleanup targets remain; leftover identity remains; 3 suspended seller relations remain; paying customer APP remains ready.
+- Owner recheck after leftover deletion confirmation: leftover match is the already approved auth/company IDs; leftover has 0 CSP profiles, 0 Academy attempts, and 0 product certificates; leftover still holds a cancelled growth-partner membership. Unchanged recategorize V1 was retried and again failed closed. Unchanged cleanup V1 was not applied. Logical identity snapshot taken. Physical backup remains 2026-12-19T05:26:11Z.
 
 1. Internal website recategorize V2
 Forward: docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.sql
