@@ -818,7 +818,10 @@ export function SalesPartnerSellerSalesProductsPanel({
             const icon = resolveAipifyProductIcon(
               SELLER_FAMILY_ICON[productKey] ?? "product.generic",
             );
-            const familyHeading = resolveSellerFamilyTitle(productKey, locale);
+            const familyHeading =
+              companyId !== "aipify" && rows[0]?.name
+                ? rows[0].name
+                : resolveSellerFamilyTitle(productKey, locale);
             const companyLabel =
               companyId !== "aipify"
                 ? companyNav.otherCompanies.find((c) => c.companyId === companyId)

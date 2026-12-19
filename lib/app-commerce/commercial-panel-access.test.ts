@@ -38,8 +38,8 @@ assert.match(src, /database_execution_error/);
 assert.match(src, /COMMERCIAL_SOFT_WAIT_MS/);
 assert.match(src, /prefer=auto: durable seller identity wins/);
 assert.match(src, /buildSellerAllowed/);
-assert.match(src, /tenant_seller/);
 assert.match(src, /loadSellerAuthorizedCompaniesForPanel/);
+assert.match(src, /cspBlocked/);
 
 const layout = readFileSync(
   join(process.cwd(), "app/app/sales-partner/layout.tsx"),

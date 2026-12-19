@@ -5,6 +5,7 @@ import {
   syncStudioCourseToSellerCatalog,
   unpublishSellerCatalogCourse,
 } from "@/lib/certified-sales-partner/academy/studio-catalog-sync";
+import { resolveCompanyCourseProductBinding } from "@/lib/sales-partner-commercial-product/company-course-product-bind";
 import { createClient } from "@/lib/supabase/server";
 
 function asString(value: unknown): string | undefined {
@@ -28,6 +29,25 @@ export async function POST(request: Request) {
 
     const payload = body.payload ?? {};
     const surface = body.surface ?? "platform";
+    let boundCompanyProductKey: string | undefined;
+    if (body.action === "publish_course" && (surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company")) {
+      const studioCourseId = asString(payload.course_id);
+      const productId = asString(payload.product_id);
+      const resolved = await resolveCallerCompanyOrganizationId(supabase, user.id);
+      if (!studioCourseId || !productId || !resolved) {
+        return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+      }
+      const binding = await resolveCompanyCourseProductBinding({
+        supabase,
+        organizationId: resolved,
+        productId,
+        studioCourseId,
+      });
+      if (!binding.ok) {
+        return NextResponse.json({ error: binding.error }, { status: 409 });
+      }
+      boundCompanyProductKey = binding.productKey;
+    }
     const { data, error } = await supabase.rpc("record_academy_studio_action", {
       p_action: body.action,
       p_payload: payload,
@@ -68,7 +88,7 @@ export async function POST(request: Request) {
         const sync = await syncStudioCourseToSellerCatalog(supabase, {
           studioCourseId,
           courseKey: asString(payload.course_key),
-          productKey: asString(payload.product_key),
+          productKey: boundCompanyProductKey ?? asString(payload.product_key),
           issuerKind,
           issuerOrganizationId,
           audience:

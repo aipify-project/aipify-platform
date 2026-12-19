@@ -192,11 +192,15 @@
     "missingCountry": "Bedriftens land mangler i bedriftsprofilen.",
     "missingLogo": "Bedriftslogo mangler i rekrutteringsmerkevaren for Sales Partner.",
     "missingCurrency": "Valuta mangler. Legg inn valuta på et bedriftsprodukt eller en standardvaluta for bedriften.",
-    "openCompanyProfile": "Åpne bedriftsprofil",
+    "openCompanyProfile": "Oppdater bedriftsprofil",
     "openRecruitment": "Åpne rekrutteringsmerkevare",
     "openProducts": "Åpne bedriftsprodukter",
     "requestChange": "Be om endring av bedriftsprofil",
     "askKompis": "Spør Kompis om hjelp",
-    "kompisPrompt": "Hjelp meg å fylle ut manglende bedriftsnavn, organisasjonsnummer, land, logo og valuta slik at bedriftens Academy-sertifikater kan utstedes."
+    "kompisPrompt": "Hjelp meg å fylle ut manglende bedriftsnavn, organisasjonsnummer, land, logo og valuta slik at bedriftens Academy-sertifikater kan utstedes.",
+    "selectProductFamily": "Produktfamilie for dette kurset",
+    "productFamilyRequired": "Publiser kurset mot én publisert produktfamilie i bedriften.",
+    "productFamilyCourseExists": "Denne produktfamilien har allerede et publisert bedriftskurs.",
+    "noPublishedProducts": "Publiser et bedriftsprodukt før du lager et selgerkurs for den familien."
   }
 }

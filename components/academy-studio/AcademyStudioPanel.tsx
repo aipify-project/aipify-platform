@@ -27,6 +27,12 @@ type CompanyIssuerReadiness = {
   missing: CompanyIssuerMissingField[];
 };
 
+type CompanyCourseProductFamily = {
+  productId: string;
+  productName: string;
+  academyKey: string;
+};
+
 type AcademyStudioPanelProps = {
   surface: AcademySurface;
   labels: AcademyStudioLabels;
@@ -58,14 +64,23 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
   const [exportPreview, setExportPreview] = useState<string | null>(null);
   const [catalogNotice, setCatalogNotice] = useState<string | null>(null);
   const [issuerReadiness, setIssuerReadiness] = useState<CompanyIssuerReadiness | null>(null);
+  const [companyProducts, setCompanyProducts] = useState<CompanyCourseProductFamily[]>([]);
+  const [productByCourse, setProductByCourse] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     setLoading(true);
     const overviewPromise = fetch(`/api/academy-studio/overview?surface=${surface}`);
     const readinessPromise =
       surface === "app" ? fetch("/api/academy-studio/issuer-readiness") : Promise.resolve(null);
-    const [res, readinessRes] = await Promise.all([overviewPromise, readinessPromise]);
-    if (res.ok) setCenter(parseAcademyStudioCenter(await res.json()));
+    const productsPromise =
+      surface === "app" ? fetch("/api/academy-studio/company-products") : Promise.resolve(null);
+    const [res, readinessRes, productsRes] = await Promise.all([
+      overviewPromise,
+      readinessPromise,
+      productsPromise,
+    ]);
+    const parsed = res.ok ? parseAcademyStudioCenter(await res.json()) : null;
+    if (parsed) setCenter(parsed);
     if (readinessRes?.ok) {
       const payload = (await readinessRes.json()) as CompanyIssuerReadiness;
       setIssuerReadiness({
@@ -74,6 +89,22 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
       });
     } else if (surface === "app") {
       setIssuerReadiness(null);
+    }
+    if (productsRes?.ok) {
+      const payload = (await productsRes.json()) as { products?: CompanyCourseProductFamily[] };
+      const products = Array.isArray(payload.products) ? payload.products : [];
+      setCompanyProducts(products);
+      if (products.length === 1) {
+        setProductByCourse((current) => {
+          const next = { ...current };
+          for (const course of parsed?.courses ?? []) {
+            if (!next[course.id]) next[course.id] = products[0]!.productId;
+          }
+          return next;
+        });
+      }
+    } else if (surface === "app") {
+      setCompanyProducts([]);
     }
     setLoading(false);
   }, [surface]);
@@ -94,12 +125,25 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
           body: JSON.stringify({ action, payload, surface }),
         });
         const data = (await res.json()) as {
+          error?: string;
           center?: AcademyStudioCenter;
           action?: { export?: unknown };
           seller_catalog?:
             | { ok: true; course_key: string; csp_course_id: string }
             | { ok: false; error: string; rpc_unavailable?: boolean };
         };
+        if (!res.ok) {
+          if (data.error === "product_family_required") {
+            setCatalogNotice(labels.issuerReadiness?.productFamilyRequired ?? labels.sellerCatalog.syncFailed);
+          } else if (data.error === "product_family_course_exists") {
+            setCatalogNotice(
+              labels.issuerReadiness?.productFamilyCourseExists ?? labels.sellerCatalog.syncFailed,
+            );
+          } else {
+            setCatalogNotice(labels.sellerCatalog.syncFailed);
+          }
+          return;
+        }
         if (data.center) setCenter(data.center);
         else await load();
         if (action === "export_fiverr_package" && data.action?.export) {
@@ -122,7 +166,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         setBusyId(null);
       }
     },
-    [load, surface, labels.sellerCatalog]
+    [load, surface, labels.sellerCatalog, labels.issuerReadiness]
   );
 
   const recommendationText = (key: string, count?: number) => {
@@ -369,6 +413,11 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
                 isPartner={isPartner}
                 busyId={busyId}
                 onAction={handleAction}
+                companyProducts={companyProducts}
+                selectedProductId={productByCourse[course.id] ?? ""}
+                onSelectProduct={(productId) =>
+                  setProductByCourse((current) => ({ ...current, [course.id]: productId }))
+                }
               />
             ))}
           </ul>
@@ -424,6 +473,9 @@ function CourseRow({
   isPartner,
   busyId,
   onAction,
+  companyProducts,
+  selectedProductId,
+  onSelectProduct,
 }: {
   course: AcademyCourse;
   labels: AcademyStudioLabels;
@@ -433,6 +485,9 @@ function CourseRow({
   isPartner: boolean;
   busyId: string | null;
   onAction: (action: string, payload: Record<string, unknown>) => Promise<void>;
+  companyProducts: CompanyCourseProductFamily[];
+  selectedProductId: string;
+  onSelectProduct: (productId: string) => void;
 }) {
   const publishPayload = isCompanyPublisher
     ? {
@@ -440,6 +495,7 @@ function CourseRow({
         issuer_kind: "company" as const,
         audience: "company_sellers" as const,
         locale: course.language,
+        product_id: selectedProductId,
       }
     : {
         course_id: course.id,
@@ -513,12 +569,35 @@ function CourseRow({
               >
                 {labels.quickActions.generateQuiz}
               </button>
+              {isCompanyPublisher && course.status !== "published" ? (
+                <label className="flex flex-col gap-1 text-xs text-gray-700">
+                  <span>{labels.issuerReadiness?.selectProductFamily}</span>
+                  {companyProducts.length === 0 ? (
+                    <span>{labels.issuerReadiness?.noPublishedProducts}</span>
+                  ) : (
+                    <select
+                      value={selectedProductId}
+                      onChange={(event) => onSelectProduct(event.target.value)}
+                      className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900"
+                    >
+                      <option value="">{labels.issuerReadiness?.selectProductFamily}</option>
+                      {companyProducts.map((product) => (
+                        <option key={product.productId} value={product.productId}>
+                          {product.productName}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </label>
+              ) : null}
               {course.status !== "published" ? (
                 <button
                   type="button"
-                  disabled={busyId === course.id}
+                  disabled={
+                    busyId === course.id || (isCompanyPublisher && !selectedProductId)
+                  }
                   onClick={() => void onAction("publish_course", publishPayload)}
-                  className="text-xs font-medium text-green-700 hover:text-green-900"
+                  className="text-xs font-medium text-green-700 hover:text-green-900 disabled:opacity-50"
                 >
                   {labels.quickActions.publishCourse}
                 </button>

@@ -20,3 +20,13 @@ export function normalizeAcademyProductKey(value: string): string | null {
   const key = value.trim().toLowerCase();
   return isAcademyCertificateProductKey(key) ? key : null;
 }
+
+/**
+ * Stable Academy key for one merchant product family.
+ * UUID hyphens are stripped so the key stays inside the 2–32 Core charset.
+ */
+export function merchantProductAcademyKey(productId: string): string | null {
+  const compact = productId.trim().toLowerCase().replace(/-/g, "");
+  if (!/^[a-f0-9]{32}$/.test(compact)) return null;
+  return isCompanyAcademyProductKey(compact) ? compact : null;
+}
