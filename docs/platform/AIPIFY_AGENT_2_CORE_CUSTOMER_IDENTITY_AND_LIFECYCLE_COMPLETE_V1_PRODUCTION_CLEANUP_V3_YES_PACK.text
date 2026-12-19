@@ -1,0 +1,52 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V3_YES_PACK
+Owner: Agent 2
+This pack is a request only. It is not an owner YES.
+Protected Production SQL in this pack is not applied.
+
+Environment: Production Core qbcqoixhrvhnuwphefvw
+
+Prior YES YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_FOLLOWUP_V1 applied unchanged recategorize V2.
+Unchanged cleanup V2 failed closed. Deleting unused fixture AIP-000045 cascaded to immutable trust audit rows.
+The DO block aborted. No unused customer, leftover identity, preserved customer, seller relation, or invoice was deleted.
+
+Commit with candidates and RESULT: b0d337b4158a64527c51a3df2f98dcf741bfb6a9
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/sql-candidates/production_unused_test_account_cleanup_v3.sql
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/sql-candidates/production_unused_test_account_cleanup_v3.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/b0d337b4158a64527c51a3df2f98dcf741bfb6a9/docs/platform/AIPIFY_AGENT_2_PLATFORM_OPERATIONAL_REGISTRY_CLEANUP_CORE_CONNECTED_V2_RESULT.text
+Pack commit: f3e3dcc0b809e6643008f37e76767cb882e605ba
+https://github.com/aipify-project/aipify-platform/blob/f3e3dcc0b809e6643008f37e76767cb882e605ba/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V3_YES_PACK.text
+
+Apply order:
+1. Unused Production test-account cleanup V3 that removes unused fixture trust audit rows, re-enables the immutable trigger, then continues the same seller-preserving deletes
+
+YES token requested: YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V3
+
+Staging evidence
+- Staging unused fixture cleanup and lifecycle remain green.
+- Staging cannot host this Production trust-audit cascade. Representative environment: Production Core live reads.
+- Production after fail-closed V2: eight unused customer targets remain; leftover identity remains; preserved AIP-000001/000002/000003 remain active; three suspended seller relations remain; paying-customer invoice remains; trust audit immutable trigger remains enabled.
+- Unused fixture AIP-000045 currently has 2 trust audit rows. Leftover identity has 0 trust audit user rows. Preserved customers currently have 165 trust audit rows that V3 must not delete.
+
+1. Unused Production test-account cleanup V3
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v3.sql
+SHA256: 10ac1c6b2c3c48b3f458b617c4c31131ae62d0f0570de8ad116518290dc637be
+Recovery: docs/platform/sql-candidates/production_unused_test_account_cleanup_v3.recovery.sql
+SHA256: 5d4bddd8cc9cb74c87d2290c2178c757eaf7d4b2e84b00ef16593d8594a8d76e
+Effect: same eight unused customer targets and leftover auth/company identity as V2. Disables trust_audit_events_immutable only long enough to delete unused fixture audit rows, re-enables that trigger, then deletes the unused customers, leftover company, leftover growth-partner membership, and leftover auth identity. Preserves AIP-000001, AIP-000002, AIP-000003, platform companies, invoices of preserved customers, seller auth identities that still hold a CSP partner profile, and preserved customer trust audit history.
+Verify: target customer numbers absent; leftover auth id absent; leftover cancelled growth-partner membership absent; preserved customers remain; 3 suspended seller relations remain; preserved customer trust audit rows remain; trust audit immutable trigger enabled; no [removed] rename remains as a substitute for delete.
+Recovery: restore from a fresh Production backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
+
+Preserved:
+- Paying customer AIP-000001
+- Platform company AIP-000002
+- Internal website verification AIP-000003
+- SUPER/Platform/admin/service/SMTP/work accounts
+- Three suspended seller relations, identified individually
+- Seller auth identities that still hold a CSP partner profile
+- Trust audit history of preserved customers
+
+No live mail, payments, or Auth-policy changes are authorized by this pack.
+Fresh completed logical backup was taken 2026-12-19T18:03:07Z before the V2 cleanup attempt. Take a fresh backup immediately before this Production apply.
+Latest completed Production physical backup at recheck: 2026-12-19T05:26:11Z.

@@ -1,0 +1,7 @@
+-- Recovery for production_unused_test_account_cleanup_v3.
+-- Permanent delete cannot be reconstructed from this repository.
+-- If apply fails, the DO block aborts and no partial success is recorded.
+-- The immutable trust audit trigger is re-enabled on both success and failure.
+-- If apply succeeded and must be reversed, restore the affected rows from the
+-- environment backup taken immediately before apply. Do not recreate dummy companies.
+-- Ensure trust_audit_events_immutable remains enabled after any recovery.
