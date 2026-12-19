@@ -19,6 +19,20 @@ assert.equal(setup.length, 1);
 assert.equal(setup[0]?.titleKey, "connectionNeedsSetup");
 assert.equal(setup[0]?.href, FOUNDATION_NAV_BINDINGS.kompisWebConnection);
 
+assert.deepEqual(
+  buildWebsiteKompisConnectionAttention(true, "unconfigured", {
+    domainCount: 0,
+    pendingDomainCount: 0,
+  }),
+  [],
+);
+
+const setupWithDomain = buildWebsiteKompisConnectionAttention(true, "unconfigured", {
+  domainCount: 1,
+  pendingDomainCount: 0,
+});
+assert.equal(setupWithDomain[0]?.titleKey, "connectionNeedsSetup");
+
 const pending = buildWebsiteKompisConnectionAttention(true, "pending");
 assert.equal(pending[0]?.titleKey, "connectionPending");
 

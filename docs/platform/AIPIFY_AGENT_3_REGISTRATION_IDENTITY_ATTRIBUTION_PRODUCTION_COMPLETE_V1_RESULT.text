@@ -13,11 +13,12 @@ VISUAL_QA=PARTIAL
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 
 CURRENT RELEASE
-origin/main: bfc52fa37a98d2b7f925c8f68dcd6b38a1c8094e
+origin/main: dee47e9574920fbdad94c94b283095e05f07e5e5
 Agent 3 ordinary merge: PR #1203 cda43d64110c70552fa3c2ce4c91e95fb593e5df
+RESULT docs merge: PR #1205 dee47e9574920fbdad94c94b283095e05f07e5e5
 Live app alias: https://app.aipify.ai -> dpl_3ZVxLLA8932gqWs3myV4xrBzmtYN Ready
 Live marketing alias: https://aipify.ai -> dpl_7EdXkNKxAsjV64FEzCRW22Hq3n97 Ready
-Both Vercel Production projects are Ready on current main, which contains the Agent 3 ordinary code.
+Both Vercel Production projects remain Ready with the Agent 3 ordinary code. Docs merge #1205 does not change Core.
 Public unauth smoke: aipify.ai/?lang=no 200, /start 200, /register 200, /growth-partners 200, app.aipify.ai/login 200.
 Unauth POST /api/auth/ensure-free-customer 401. Unauth growth-recommendations 401. Unauth bind-registration-source 401.
 Homepage and /start show Firmanavn (valgfritt). Public Norwegian header at 1920, 1440, and 1280 is one line with no wrap and no horizontal overflow.
@@ -27,11 +28,13 @@ P0 FREE LICENSE
 Root cause confirmed on Production: /register and /start create Auth users only. handle_new_auth_user still calls resolve_tenant_company and invents My Company when company fields are empty. No customers row and no website_kompis Free license are created.
 Ordinary resume is live: verified /app continuation calls ensure_direct_free_aipify_customer after the Core writer exists. Production and Staging still lack that writer, so APP fail-closes and does not invent a Free license.
 SQL is prepared only. Staging is missing handle_new_auth_user and website_kompis_plan columns; the candidate adds the plan columns and skips the trigger replace when the function is absent.
+The candidate is revised so Staging apply can add missing tenant_modules mode, settings, and enabled_at columns, and so Production apply does not write companies.updated_at. Previous candidate hashes are superseded. Protected SQL is still not applied.
+APP Home no longer treats a licensed customer with zero websites as a domain-setup error. Missing website remains later-connect guidance.
 FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence.
 
 JOURNEY MATRIX
 1. Aipify.ai free account — PARTIAL
-   Ordinary: personal workspace after #1187; /start confirmation returns to /app after #1189; optional company labels and ensure resume are live after #1203.
+   Ordinary: personal workspace after #1187; /start confirmation returns to /app after #1189; optional company labels and ensure resume are live after #1203. APP Home treats zero websites as later-connect guidance once this ordinary revision is live.
    Missing GREEN: writer not applied. No new Production free-account identities were created. Confirmation mail and Platform customer/license record are not newly verified.
 
 2. Direct purchase — PARTIAL
@@ -90,15 +93,17 @@ No protected SQL applied. No Production test accounts. No Unonight application s
 Production and Staging both currently lack ensure_direct_free_aipify_customer, get_direct_free_kompis_web_status, list_published_app_growth_recommendations, and accept_organization_employee_invitation.
 
 VERIFICATION THIS CONTINUATION
-- Targeted contract tests passed, including optional company labels.
+- Targeted contract tests passed, including optional company labels and Staging/Production apply-safety assertions.
+- foundation-home-attention tests passed, including zero-website guidance.
 - Typecheck passed.
-- PR #1203 merged. Both Production projects Ready on current main.
+- PR #1203 and RESULT PR #1205 merged. Live aliases still serve the ordinary Agent 3 code.
 - Live unauth smoke passed, including ensure-free-customer 401.
 - Public header visual check at 1920/1440/1280: one line, no overflow.
 - Homepage and /start show optional company.
 - APP i18n release gate PASS against origin/main 9bd6e947e with 0 new missing keys.
 - Strict global APP i18n remains FAIL on existing es/pl/uk debt.
 - Marketing i18n completeness remains FAIL on existing legal-page debt, not on the optional company label.
+- Production read-only: handle_new_auth_user still calls resolve_tenant_company; empty company name becomes My Company. website_kompis Free active rows = 0. customers_without_wk = 9. Writer RPCs remain absent on Production and Staging.
 
 PERMANENT RULE
 Anchored in AGENTS.md and .cursor/rules/aipify-connected-functional-production-live.mdc

@@ -81,6 +81,10 @@ export default async function AppPortalHomePage() {
             attentionItems = buildWebsiteKompisConnectionAttention(
               websiteKompisAvailable,
               summary.summary.aggregate,
+              {
+                domainCount: summary.summary.activeDomainCount,
+                pendingDomainCount: summary.summary.pendingDomainCount,
+              },
             );
           }
         } catch {

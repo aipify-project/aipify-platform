@@ -22,9 +22,24 @@ const ACTIONABLE: ReadonlySet<ConnectionAggregateStatus> = new Set([
 
 export function buildWebsiteKompisConnectionAttention(
   websiteKompisAvailable: boolean | null,
-  aggregate: ConnectionAggregateStatus | null
+  aggregate: ConnectionAggregateStatus | null,
+  connection?: {
+    domainCount?: number | null;
+    pendingDomainCount?: number | null;
+  },
 ): FoundationAttentionItem[] {
   if (websiteKompisAvailable !== true || !aggregate || !ACTIONABLE.has(aggregate)) {
+    return [];
+  }
+
+  const domainCount = connection?.domainCount;
+  const pendingDomainCount = connection?.pendingDomainCount ?? 0;
+  // A licensed customer without a website yet receives later-connect guidance.
+  if (
+    aggregate === "unconfigured" &&
+    domainCount === 0 &&
+    pendingDomainCount === 0
+  ) {
     return [];
   }
 

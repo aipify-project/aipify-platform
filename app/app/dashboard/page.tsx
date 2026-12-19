@@ -110,7 +110,11 @@ export default async function AppWorkspaceDashboardPage() {
               if (!connection.accessDenied) {
                 const attention = buildWebsiteKompisConnectionAttention(
                   webAvailable,
-                  connection.summary.aggregate
+                  connection.summary.aggregate,
+                  {
+                    domainCount: connection.summary.activeDomainCount,
+                    pendingDomainCount: connection.summary.pendingDomainCount,
+                  },
                 );
                 webNeedsSetup = attention.length > 0;
               }
