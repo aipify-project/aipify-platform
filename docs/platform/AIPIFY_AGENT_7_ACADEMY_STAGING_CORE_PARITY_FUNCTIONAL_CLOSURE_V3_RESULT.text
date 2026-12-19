@@ -1,0 +1,244 @@
+AIPIFY — AGENT 7 — ACADEMY STAGING CORE PARITY FUNCTIONAL CLOSURE V3 RESULT
+19 December 2026 | AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+
+STAGING_SCHEMA_DEPENDENCIES_VERIFIED=GREEN
+STAGING_SQL_APPLIED=BLOCKED
+STAGING_FULL_FUNCTIONAL_E2E=BLOCKED
+PRODUCTION_SQL_APPLIED=BLOCKED
+PHASE94_AND_STUDIO_SEED_ON_READ_DISABLED=BLOCKED
+STUDIO_LEARNER_CATALOG_NO_LEGACY_BLOCKER=PARTIAL
+MERCHANT_MEMBERSHIP_ONLY_ACADEMY_FUNCTIONAL=BLOCKED
+DELETED_TEST_CERTIFICATE_SCOPE_RECONCILED=PARTIAL
+
+PLATFORM_ACADEMY_STUDIO_CONNECTED=PARTIAL
+PLATFORM_APP_LEARNING_PUBLICATION_VERIFIED=BLOCKED
+COMPANY_CATEGORY_STUDIO_FUNCTIONAL=BLOCKED
+COMPANY_EMPLOYEE_SELLER_DISTRIBUTION_VERIFIED=BLOCKED
+COURSE_ENROLL_PROGRESS_FUNCTIONAL_VERIFIED=BLOCKED
+INTERNAL_LEARNING_NOTIFICATION_FUNCTIONAL_VERIFIED=BLOCKED
+COMPANY_A4_CERTIFICATE_COMPLETE=PARTIAL
+COMPANY_QR_SIGNATURE_COMPLETE=PARTIAL
+AIPIFY_EXISTING_CERTIFICATIONS_PRESERVED=GREEN
+PRODUCTION_DEPLOYED=GREEN
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+OWNER_E2E=BLOCKED
+OVERALL_COMPLETE=false
+AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+
+Ordinary Academy V3 learner/catalog/enroll/complete code is LIVE on both
+Production Vercel projects. The V3 SQL pack is checksum-bound and not
+applied. V2 YES tokens were not reused. No merchant identity, organization
+number, product, membership, course publication, certificate, or
+notification was invented. Suspended partners were not reactivated.
+The already applied company issuer/questions SQL was not reapplied.
+The named deleted test identity was not restored.
+
+================================================================================
+1. V2 STOP AND ROOT CAUSE
+================================================================================
+PR #1188 ordinary Academy V2 live, merge f9b1288b6.
+V2 RESULT PR #1197, merge 4ca4c58ff.
+
+Owner quoted:
+  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+
+Staging apply of the exact V2 forward file failed:
+  ERROR 42704: type "public.academy_settings" does not exist
+  get_academy_dashboard() declares v_settings public.academy_settings
+  Management API apply was transactional; no partial V2 objects remained
+Production apply was withheld because Staging gates did not pass.
+
+Two blockers remained after that failure:
+  A. V2 SQL mixed Studio objects with a Phase 94 dashboard patch, while
+     Staging lacked academy_settings and the Phase 94 / TTE / TACC parents.
+  B. /api/aipify/academy/learner-catalog called get_academy_dashboard first
+     and returned HTTP 400 on legacy failure, so Studio catalog could not
+     open even if the Phase 94 section were removed from the Staging pack.
+
+Chosen V3 repair:
+  ordinary learner adapters no longer treat missing Phase 94 as a fatal
+  Studio catalog/enroll/complete failure, while permission/JWT/RLS errors
+  still fail closed;
+  one new checksum-bound SQL pack creates real Staging schema parity from
+  existing contracts, then applies Studio/V2 objects and seed-stop.
+Dummy academy_settings and fake _aac_* helpers were not used.
+The historical Phase 94 migration chain was not reapplied.
+
+================================================================================
+2. RELEASE
+================================================================================
+Ordinary PR: https://github.com/aipify-project/aipify-platform/pull/1201
+Feature SHA: a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed
+Merge SHA: 8b6337d7fb8909660cc586a5181ac080bc7f6c92
+Current origin/main at this RESULT: bfc52fa37a98d2b7f925c8f68dcd6b38a1c8094e
+V3 ordinary merge is an ancestor of current origin/main.
+
+Production – aipify-platform: Ready
+  dpl_3ZVxLLA8932gqWs3myV4xrBzmtYN
+  alias https://app.aipify.ai
+Production – aipify-platform-iz5z: Ready
+  dpl_7EdXkNKxAsjV64FEzCRW22Hq3n97
+  alias https://aipify.ai
+
+Live HTML after deploy references those deployment IDs.
+
+APP i18n release vs bfc52fa37a98d2b7f925c8f68dcd6b38a1c8094e:
+  PASS · 83954 known missing keys · 0 new · 0 resolved
+Strict global APP i18n: FAIL (existing es/pl/uk debt) · exit 1
+
+Targeted Academy tests: 9/9 PASS
+Typecheck: PASS
+
+================================================================================
+3. ORDINARY CODE
+================================================================================
+Learner catalog:
+  missing get_academy_dashboard uses an empty catalog, then merges Studio
+  courses when list_academy_learner_studio_courses is present
+  other dashboard errors remain HTTP 400
+  Studio RPC errors other than missing schema remain HTTP 400
+  both sources missing returns 503
+Enroll/complete:
+  missing Studio RPC falls through
+  Studio course_unavailable falls through to Phase 94
+  other Studio outcome errors remain HTTP 400
+  missing Phase 94 enroll/complete returns 503
+Briefing/dismiss: missing RPC 503, other errors 400
+Categories GET missing RPC returns unavailable; other GET errors 400
+
+APP /app/academy and the course player read learner-catalog, so the
+canonical learner journey uses this adapter.
+
+This ordinary repair is LIVE. It does not create the missing Staging
+Phase 94 schema or the Studio learner RPCs. Those remain SQL work.
+
+================================================================================
+4. READONLY DEPENDENCY GRAPH
+================================================================================
+Shared parents present on Staging and Production:
+  Studio courses/modules, publisher-role helpers, presence notifications,
+  users/customers/organizations, CSP academy tables, companies.is_platform
+
+Staging auedugihkduoaikfusqe:
+  academy_settings absent
+  get_academy_dashboard absent
+  Phase 94 tables absent
+  decision_explanations / TTE / TACC absent
+  V2 Studio learner/category/enroll/complete/notify RPCs absent
+  category_id on studio courses absent
+  Studio seed-on-read still present
+  published platform certification keys: 3
+  canonical questions for those keys: 65
+
+Production qbcqoixhrvhnuwphefvw:
+  Phase 94 dashboard present and still seeds on read
+  briefing still seeds on read
+  Studio seed-on-read still present
+  generate_decision_explanation and _tacc_log_audit signatures match V3
+  V2 Studio learner/category/enroll/complete/notify RPCs absent
+  published platform certification keys: 3
+  canonical questions for those keys: 65
+  suspended CSP partners: 3
+  Academy-eligible CSP partners: 0
+
+csp_list_eligible_academy_courses(p_locale text) still contains
+partner_not_found on both Cores.
+
+================================================================================
+5. PRODUCTION FUNCTIONAL EVIDENCE
+================================================================================
+Unauthenticated:
+  /app/academy                         307 login
+  /app/academy/studio                  307 login
+  /platform/academy                    307 login
+  /app/sales-partner/academy           307 login
+  learner-catalog                      401 Unauthorized
+
+Public unknown certificate:
+  page 200 · Sertifikat ikke funnet · identity fields hidden
+
+Authenticated Platform publisher, APP owner/learner, company Studio,
+seller Learning/exam/A4/QR/signature were not run. The Production browser
+session was the public login chooser. No password, OTP, cookie, or token
+was requested or used.
+
+Deleted-test certificate scope, names omitted:
+  Staging named identity absent from auth
+  Production named identity still present in auth
+  Production partner/certificate/attempt rows for that identity: 0
+  certificate and attempt rows without a partner: 0
+The identity was not restored. Agent 2 cleanup remains responsible for
+the leftover Production auth identity. Certificate scope no longer counts
+an active partner certification for that identity.
+
+================================================================================
+6. PROTECTED SQL — NOT APPLIED
+================================================================================
+YES pack:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_YES_PACK.text
+
+FORWARD
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+  SHA256: 4c41bb3a81e33874f564dca93d226f73c825099159f95294c2a1af248253d2a4
+VERIFY
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
+  SHA256: 89073c75c97ed62ef662fb8f016a369a3a869e781009ecb4066b553c0abfc5a8
+ROLLBACK
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+  SHA256: 762fa3bf6017f0b4414ef4d78fd3b2fa8731e65508041f0d8ea9a5835da6c2b4
+
+Feature commit SHA: a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed
+
+Direct SQL links:
+  https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+  https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/a6d2742c2d68c4bbdd0cefb3f4c3a6c584ac75ed/supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+
+Required new tokens, not yet received:
+  YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_PRODUCTION_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+
+V2 tokens must not be reused on this pack.
+Production SQL must not bypass Staging.
+
+Until this pack is applied:
+  Staging Academy dashboard/schema remains absent
+  Studio categories, learner Studio distribution, Studio enroll/complete,
+    and notification fanout remain unavailable
+  Production Phase 94 dashboard/briefing and Studio reads can still write
+    demo seed rows
+
+Membership-only Academy is not in this pack. Catalog/exam persist still
+require a CSP partner row.
+
+================================================================================
+7. REMAINING HANDOFF
+================================================================================
+Owner SQL:
+  quote the exact V3 Staging token for the checksums above. This RESULT is
+  not that YES. Production apply stays blocked until Staging gates pass.
+
+Agent 2:
+  leftover Production auth identity for the named deleted test seller
+  remains. Do not restore the deleted person. Merchant organization number
+  is still required on the existing company profile. Do not invent it.
+
+Agent 1:
+  publish real merchant products, commission terms, and recruitment landing;
+  complete an ordinary authorized seller membership. Do not invent products
+  or memberships.
+
+Agent 7 later Core pack:
+  membership-only sellers still cannot list, sit, or persist company Academy
+  certification without a CSP partner row. A later exact owner YES is
+  required before any Core identity rewrite. Suspended partners must stay
+  ineligible.
+
+Owner:
+  after V3 SQL is applied and Staging E2E passes, sign in through the
+  ordinary Platform and APP entries and complete a real general-learning
+  publication. Then complete Learning → Exam → company A4 → QR → signature
+  when merchant prerequisites exist.
+
+No V3 SQL was applied. OVERALL_COMPLETE=false.
