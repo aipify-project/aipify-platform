@@ -732,7 +732,10 @@
       "onboardingSetup": "Зараз налаштовуємо ваш обліковий запис продавця.",
       "onboardingKompis": "Buddy готує ваш робочий простір. Зачекайте трохи, і ми допоможемо вам продовжити.",
       "onboardingProgressLabel": "Налаштування облікового запису продавця",
-      "onboardingMascotAlt": "Aipify Buddy"
+      "onboardingMascotAlt": "Aipify Buddy",
+      "onboardingRequest": "Зараз надсилаємо вашу заявку продавця.",
+      "onboardingRequestKompis": "Зачекайте трохи, поки ми опрацюємо запит.",
+      "onboardingReceived": "Вашу заявку отримано, вона очікує на розгляд."
     },
     "split": {
       "youBuild": {

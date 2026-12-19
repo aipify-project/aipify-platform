@@ -9,6 +9,7 @@ import {
   type GrowthPartnerOperationsCenter,
 } from "@/lib/growth-partner-operations-center";
 import { GrowthPartnerLinkCard } from "@/components/app/growth-partner-attribution";
+import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
 import type { GrowthPartnerOperationsCenterLabels } from "@/lib/growth-partner-operations-center/labels";
 import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
 import type { PersonalPageInterestRow } from "@/lib/personal-sales-page/interest";
@@ -50,6 +51,7 @@ export function GrowthPartnerOperationsCenterPanel({ labels, activeSection, loca
   const [center, setCenter] = useState<GrowthPartnerOperationsCenter | null>(null);
   const [interests, setInterests] = useState<{ available: boolean; rows: PersonalPageInterestRow[] } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const productNames = useMemo(() => {
     const map = new Map<string, string>();
@@ -59,12 +61,16 @@ export function GrowthPartnerOperationsCenterPanel({ labels, activeSection, loca
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadFailed(false);
     const [res, interestRes] = await Promise.all([
       fetch("/api/growth-partner/operations-center"),
       fetch("/api/growth-partner/personal-page-interests"),
     ]);
     if (res.ok) setCenter(parseGrowthPartnerOperationsCenter(await res.json()));
-    else setCenter(null);
+    else {
+      setCenter(null);
+      setLoadFailed(true);
+    }
     if (interestRes.ok) {
       const payload: unknown = await interestRes.json();
       const available = Boolean(
@@ -97,11 +103,25 @@ export function GrowthPartnerOperationsCenterPanel({ labels, activeSection, loca
     );
   }
 
+  if (loadFailed) {
+    return (
+      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
+        <p className="font-medium">{labels.loadUnavailable}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="mt-4 rounded-lg border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-amber-950"
+        >
+          {labels.refresh}
+        </button>
+      </div>
+    );
+  }
+
   if (!center?.found) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
         <p className="font-medium">{labels.accessDenied}</p>
-        {center?.error ? <p className="mt-2 text-sm">{center.error}</p> : null}
         <Link href="/growth-partners" className="mt-4 inline-block text-sm font-medium text-violet-700 hover:underline">
           {labels.title}
         </Link>
@@ -168,7 +188,13 @@ export function GrowthPartnerOperationsCenterPanel({ labels, activeSection, loca
 
       {activeSection === "dashboard" ? (
         <>
-          <GrowthPartnerLinkCard partnerLink={center.partnerLink} labels={labels.partnerLink} />
+          {growthPartnerSalesRightsGranted(center.partnerStatus, center.certificationStatus) ? (
+            <GrowthPartnerLinkCard partnerLink={center.partnerLink} labels={labels.partnerLink} />
+          ) : (
+            <p className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
+              {labels.salesLocked}
+            </p>
+          )}
           <MetricGrid items={center.dashboardMetrics} labels={labels} />
           {center.growthRecommendations.length > 0 ? (
             <section className="rounded-2xl border border-blue-100 bg-blue-50/30 p-5">

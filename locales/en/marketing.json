@@ -7421,7 +7421,10 @@
       "onboardingSetup": "We are now setting up your seller account.",
       "onboardingKompis": "Kompis is preparing your workspace. Please wait a moment, then we will help you continue.",
       "onboardingProgressLabel": "Setting up your seller account",
-      "onboardingMascotAlt": "Aipify Kompis"
+      "onboardingMascotAlt": "Aipify Kompis",
+      "onboardingRequest": "We are sending your seller application now.",
+      "onboardingRequestKompis": "Please wait a moment while we process the request.",
+      "onboardingReceived": "Your application has been received and is waiting for review."
     },
     "split": {
       "youBuild": {

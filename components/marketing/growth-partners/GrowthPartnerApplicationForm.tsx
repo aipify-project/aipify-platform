@@ -101,6 +101,7 @@ export default function GrowthPartnerApplicationForm({
   const [draftReady, setDraftReady] = useState(false);
   const [showSignInToContinue, setShowSignInToContinue] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
+  const [onboardingPhase, setOnboardingPhase] = useState<"request" | "received">("request");
   const [onboardingHeading, setOnboardingHeading] = useState(labels.onboardingThanksFallback);
   const submitLockRef = useRef(false);
   const signInContinueHref = buildSellerApplicationLoginUrl(locale);
@@ -412,8 +413,7 @@ export default function GrowthPartnerApplicationForm({
     setOnboardingHeading(
       formatOnboardingThanks(labels.onboardingThanks, labels.onboardingThanksFallback, firstName),
     );
-    setOnboardingOpen(true);
-    const onboardingStartedAt = Date.now();
+    setOnboardingPhase("request");
 
     const data = new FormData(form);
     const password = String(data.get("password") ?? "");
@@ -530,6 +530,7 @@ export default function GrowthPartnerApplicationForm({
         preferred_locale: locale,
         _honeypot: data.get("_honeypot"),
       });
+      setOnboardingOpen(true);
       let res = await postSellerSignup(signupBody);
       if (res.status === 401) {
         await new Promise((resolve) => setTimeout(resolve, 400));
@@ -565,8 +566,10 @@ export default function GrowthPartnerApplicationForm({
       clearDraft();
       clearFormStartedAt();
       setStatus("success");
+      setOnboardingPhase("received");
       trackEvent("growth_partner_signup", { country });
-      const remaining = Math.max(0, GP_SELLER_ONBOARDING_MIN_MS - (Date.now() - onboardingStartedAt));
+      const receivedAt = Date.now();
+      const remaining = Math.max(0, GP_SELLER_ONBOARDING_MIN_MS - (Date.now() - receivedAt));
       if (remaining > 0) {
         await new Promise((resolve) => setTimeout(resolve, remaining));
       }
@@ -603,9 +606,12 @@ export default function GrowthPartnerApplicationForm({
     <SellerOnboardingPopup
       open={onboardingOpen}
       heading={onboardingHeading}
-      setup={labels.onboardingSetup}
-      kompis={labels.onboardingKompis}
-      progressLabel={labels.onboardingProgressLabel}
+      setup={onboardingPhase === "received" ? labels.onboardingSetup : labels.onboardingRequest}
+      kompis={onboardingPhase === "received" ? labels.onboardingKompis : labels.onboardingRequestKompis}
+      received={onboardingPhase === "received" ? labels.onboardingReceived : undefined}
+      progressLabel={
+        onboardingPhase === "received" ? labels.onboardingProgressLabel : labels.submitting
+      }
       mascotAlt={labels.onboardingMascotAlt}
     />
   );

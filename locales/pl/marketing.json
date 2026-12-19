@@ -732,7 +732,10 @@
       "onboardingSetup": "Przygotowujemy teraz Twoje konto sprzedawcy.",
       "onboardingKompis": "Buddy przygotowuje Twoją przestrzeń roboczą. Poczekaj chwilę, a potem pomożemy Ci kontynuować.",
       "onboardingProgressLabel": "Przygotowywanie konta sprzedawcy",
-      "onboardingMascotAlt": "Aipify Buddy"
+      "onboardingMascotAlt": "Aipify Buddy",
+      "onboardingRequest": "Wysyłamy teraz Twoje zgłoszenie sprzedawcy.",
+      "onboardingRequestKompis": "Poczekaj chwilę, aż przetworzymy prośbę.",
+      "onboardingReceived": "Twoje zgłoszenie zostało przyjęte i oczekuje na weryfikację."
     },
     "split": {
       "youBuild": {

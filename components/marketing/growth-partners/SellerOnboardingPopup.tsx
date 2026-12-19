@@ -12,6 +12,7 @@ type Props = {
   heading: string;
   setup: string;
   kompis: string;
+  received?: string;
   progressLabel: string;
   mascotAlt: string;
 };
@@ -25,6 +26,7 @@ export function SellerOnboardingPopup({
   heading,
   setup,
   kompis,
+  received,
   progressLabel,
   mascotAlt,
 }: Props) {
@@ -69,6 +71,9 @@ export function SellerOnboardingPopup({
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-aipify-text-secondary sm:text-base">{setup}</p>
         <p className="mt-2 text-sm leading-relaxed text-aipify-text-secondary">{kompis}</p>
+        {received ? (
+          <p className="mt-3 text-sm font-medium leading-relaxed text-aipify-text">{received}</p>
+        ) : null}
         <div
           className="mt-6 h-2 w-full overflow-hidden rounded-full bg-aipify-surface-muted"
           role="progressbar"

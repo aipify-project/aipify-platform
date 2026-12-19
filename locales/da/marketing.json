@@ -7658,7 +7658,10 @@
       "onboardingSetup": "Vi sætter nu din sælgerkonto op.",
       "onboardingKompis": "Kompis gør dit arbejdsområde klar. Vent et øjeblik, så hjælper vi dig videre.",
       "onboardingProgressLabel": "Sætter din sælgerkonto op",
-      "onboardingMascotAlt": "Aipify Kompis"
+      "onboardingMascotAlt": "Aipify Kompis",
+      "onboardingRequest": "Vi sender nu din sælgeransøgning.",
+      "onboardingRequestKompis": "Vent et øjeblik, mens vi behandler forespørgslen.",
+      "onboardingReceived": "Din ansøgning er modtaget og afventer godkendelse."
     },
     "split": {
       "youBuild": {

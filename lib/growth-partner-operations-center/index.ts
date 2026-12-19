@@ -1,6 +1,8 @@
 export * from "./types";
 export * from "./parse";
 export * from "./labels";
+export * from "./certification-gate";
+export * from "./pending-center";
 
 export const GROWTH_PARTNER_OPERATIONS_BASE = "/app/growth-partner";
 

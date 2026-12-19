@@ -443,7 +443,9 @@
     "personalPageSource": "Personal landing page",
     "personalPageStatusNew": "New",
     "personalPageStatusContacted": "Contacted",
-    "personalPageStatusClosed": "Closed"
+    "personalPageStatusClosed": "Closed",
+    "loadUnavailable": "The seller workspace could not be loaded. Try again.",
+    "salesLocked": "Sales links and marketing tools stay locked until certification is complete."
   },
   "growthPartnerAttributionMarketing": {
     "title": "Growth Partner Marketing Center",
@@ -466,7 +468,8 @@
       "shareEmail": "Share by email",
       "openMarketing": "Marketing Center",
       "partnerId": "Partner ID"
-    }
+    },
+    "salesLocked": "Sales links and marketing tools stay locked until certification is complete."
   },
   "growthPartnerCoreValues": {
     "title": "Aipify Core Values",

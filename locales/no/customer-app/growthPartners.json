@@ -444,7 +444,9 @@
     "personalPageSource": "Personlig landingsside",
     "personalPageStatusNew": "Ny",
     "personalPageStatusContacted": "Kontaktet",
-    "personalPageStatusClosed": "Lukket"
+    "personalPageStatusClosed": "Lukket",
+    "loadUnavailable": "Selgerarbeidsområdet kunne ikke lastes. Prøv igjen.",
+    "salesLocked": "Salgslenker og markedsføringsverktøy forblir låst til sertifiseringen er fullført."
   },
   "growthPartnerAttributionMarketing": {
     "title": "Growth Partner markedsføringssenter",
@@ -467,7 +469,8 @@
       "shareEmail": "Del på e-post",
       "openMarketing": "Markedsføringssenter",
       "partnerId": "Partner-ID"
-    }
+    },
+    "salesLocked": "Salgslenker og markedsføringsverktøy forblir låst til sertifiseringen er fullført."
   },
   "growthPartnerCoreValues": {
     "title": "Aipifys kjerneverdier",

@@ -9,6 +9,8 @@ export function buildGrowthPartnerOperationsCenterLabels(t: Translator) {
     privacyNote: t(`${p}.privacyNote`),
     refresh: t(`${p}.refresh`),
     accessDenied: t(`${p}.accessDenied`),
+    loadUnavailable: t(`${p}.loadUnavailable`),
+    salesLocked: t(`${p}.salesLocked`),
     auditRef: t(`${p}.auditRef`),
     followUpTask: t(`${p}.followUpTask`),
     leadSource: t(`${p}.leadSource`),

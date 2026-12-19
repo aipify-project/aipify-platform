@@ -54,6 +54,9 @@ export type GrowthPartnerFormLabels = {
   onboardingThanksFallback: string;
   onboardingSetup: string;
   onboardingKompis: string;
+  onboardingRequest: string;
+  onboardingRequestKompis: string;
+  onboardingReceived: string;
   onboardingProgressLabel: string;
   onboardingMascotAlt: string;
   passwordStrength: {

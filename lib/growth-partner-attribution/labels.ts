@@ -9,6 +9,7 @@ export function buildGrowthPartnerAttributionMarketingLabels(t: Translator) {
     privacyNote: t(`${p}.privacyNote`),
     refresh: t(`${p}.refresh`),
     accessDenied: t(`${p}.accessDenied`),
+    salesLocked: t(`${p}.salesLocked`),
     templates: t(`${p}.templates`),
     campaignLinks: t(`${p}.campaignLinks`),
     copyTemplate: t(`${p}.copyTemplate`),
