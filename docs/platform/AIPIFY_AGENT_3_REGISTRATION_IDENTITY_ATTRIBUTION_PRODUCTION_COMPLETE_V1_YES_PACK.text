@@ -76,7 +76,7 @@ Effect: restore missing seller operations helpers and keep public Aipify seller 
 Still outstanding from earlier Agent 1 / Agent 2 packs, not re-requested as new Agent 3 tokens:
 - public checkout activation store: docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1.sql SHA256 0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32
 - paid checkout / Stripe live
-- public Aipify seller application decide writer: Production currently lists applications and has no decide RPC for growth_partner_app_profiles. Agent 1/2 own the canonical writer.
+- public Aipify seller application decide writer: Agent 1 V4 pack YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4. Ordinary Platform review UI is on main after #1212. Production still lists applications and has no decide RPC. Agent 3 does not re-request this as a new Agent 3 token.
 - merchant seller application decide flag SELLER_APPLICATION_WRITES_ACTIVATED
 - employee invite email delivery: TEAM_INVITE_DELIVERY_CONNECTED=false
 - merchant recruitment publish / sales-link writes, including Agent 1 remaining pack items for variants flag, commission reader, unpublish, and invite delivery persist
