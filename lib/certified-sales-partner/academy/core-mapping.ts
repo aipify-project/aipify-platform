@@ -13,8 +13,27 @@ export function localQuestionIdToCorePosition(id: string): number | null {
 }
 
 export function corePositionToLocalQuestionId(position: number): string | null {
+  return corePositionToLocalQuestionIdForProduct("kompis_web", position);
+}
+
+export function corePositionToLocalQuestionIdForProduct(
+  productKey: string,
+  position: number,
+): string | null {
   if (!Number.isInteger(position) || position < 1 || position > 999) return null;
-  return `kw_q${String(position).padStart(2, "0")}`;
+  const prefix =
+    productKey === "kompis_bedrift" ? "kb" : productKey === "sales_partner" ? "sp" : "kw";
+  return `${prefix}_q${String(position).padStart(2, "0")}`;
+}
+
+export function parseIssuedPositions(raw: unknown): number[] {
+  if (!Array.isArray(raw)) return [];
+  const out: number[] = [];
+  for (const item of raw) {
+    const value = typeof item === "number" ? item : Number.parseInt(String(item), 10);
+    if (Number.isInteger(value) && value > 0 && !out.includes(value)) out.push(value);
+  }
+  return out;
 }
 
 /** Re-keys local answers (question id → option id) by Core position. Unmapped ids are dropped. */

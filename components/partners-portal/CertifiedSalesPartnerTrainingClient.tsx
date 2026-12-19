@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Share2,
 } from "lucide-react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   CSP_CERTIFICATE_VERIFY_PATH_PREFIX,
   deriveCspCertificateId,
@@ -31,10 +32,7 @@ import {
   isAcademyProductTab,
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner/academy";
-import {
-  buildEligibleAcademyCatalog,
-  type EligibleAcademyCourse,
-} from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
+import { type EligibleAcademyCourse } from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
 
 export type CspAcademyHubLabels = {
   productTabsLabel: string;
@@ -69,7 +67,7 @@ export type CspAcademyHubLabels = {
   issuerLabel: string;
   aipifyIssuerName: string;
   /** Shown when course content is not yet available in APP for a Core-published course. */
-  contentUnavailableBody?: string;
+  contentUnavailableBody: string;
   statusInProgress: string;
   emptyMineTitle: string;
   emptyMineBody: string;
@@ -85,6 +83,15 @@ export type CspAcademyHubLabels = {
   kompisWebBlurb: string;
   kompisBedriftBlurb: string;
   salesPartnerBlurb: string;
+  welcomeTitle: string;
+  pendingApplication: string;
+  approvedNeedCert: string;
+  passedPendingApproval: string;
+  certifiedForProduct: string;
+  readyToSell: string;
+  catalogUnavailable: string;
+  catalogRetry: string;
+  catalogEmptyAuthorized: string;
 };
 
 const COURSE_ART: Record<CspAcademyProductId, string> = {
@@ -116,29 +123,19 @@ export function CertifiedSalesPartnerTrainingClient({
   const [product, setProduct] = useState<string>(initialProduct ?? "kompis_web");
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [catalogCourses, setCatalogCourses] = useState<EligibleAcademyCourse[] | null>(null);
+  const [catalogError, setCatalogError] = useState(false);
+  const [catalogReload, setCatalogReload] = useState(0);
   const [certificatePartnerId, setCertificatePartnerId] = useState<string | null>(null);
+  const [certificatePartnerStatus, setCertificatePartnerStatus] = useState<string | null>(null);
+  const [salesRightsGranted, setSalesRightsGranted] = useState(false);
   const [certificateStatusByKey, setCertificateStatusByKey] = useState<Record<string, string>>({});
   const examActive =
     view === "quiz" &&
     examMode === "certification" &&
     (examPhase === "starting" || examPhase === "in_progress" || examPhase === "submitting");
 
-  const blurbs = useMemo(
-    () =>
-      ({
-        kompis_web: hubLabels.kompisWebBlurb,
-        kompis_bedrift: hubLabels.kompisBedriftBlurb,
-        sales_partner: hubLabels.salesPartnerBlurb,
-      }) as const,
-    [hubLabels.kompisWebBlurb, hubLabels.kompisBedriftBlurb, hubLabels.salesPartnerBlurb],
-  );
-
-  const fallbackCatalog = useMemo(
-    () => buildEligibleAcademyCatalog({ locale, blurbs }),
-    [locale, blurbs],
-  );
-
-  const hubCourses = catalogCourses ?? fallbackCatalog.courses;
+  const catalogLoading = catalogCourses === null && !catalogError;
+  const hubCourses = catalogError || catalogLoading ? [] : (catalogCourses ?? []);
 
   useEffect(() => {
     let cancelled = false;
@@ -148,22 +145,36 @@ export function CertifiedSalesPartnerTrainingClient({
           `/api/certified-sales-partner/academy/courses?locale=${encodeURIComponent(locale)}`,
           { credentials: "same-origin" },
         );
-        if (!res.ok) {
-          if (!cancelled) setCatalogCourses([]);
+        const data = (await res.json().catch(() => ({}))) as {
+          courses?: EligibleAcademyCourse[];
+          ready?: boolean;
+          error?: string | null;
+          using_fallback?: boolean;
+        };
+        if (cancelled) return;
+        if (!res.ok || data.ready === false || data.error) {
+          setCatalogError(true);
+          setCatalogCourses([]);
           return;
         }
-        const data = (await res.json()) as { courses?: EligibleAcademyCourse[]; ready?: boolean };
-        if (!cancelled && Array.isArray(data.courses)) {
+        if (Array.isArray(data.courses)) {
+          setCatalogError(false);
           setCatalogCourses(data.courses);
+        } else {
+          setCatalogError(true);
+          setCatalogCourses([]);
         }
       } catch {
-        if (!cancelled) setCatalogCourses([]);
+        if (!cancelled) {
+          setCatalogError(true);
+          setCatalogCourses([]);
+        }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [locale]);
+  }, [locale, catalogReload]);
 
   useEffect(() => {
     let cancelled = false;
@@ -176,10 +187,14 @@ export function CertifiedSalesPartnerTrainingClient({
         if (!res.ok) return;
         const data = (await res.json()) as {
           partnerId?: string;
+          partnerStatus?: string;
+          salesRightsGranted?: boolean;
           certificates?: { productKey?: string; status?: string }[];
         };
         if (cancelled) return;
         if (typeof data.partnerId === "string") setCertificatePartnerId(data.partnerId);
+        if (typeof data.partnerStatus === "string") setCertificatePartnerStatus(data.partnerStatus);
+        setSalesRightsGranted(data.salesRightsGranted === true);
         const next: Record<string, string> = {};
         for (const row of data.certificates ?? []) {
           if (row.productKey && row.status) next[row.productKey] = row.status;
@@ -315,10 +330,7 @@ export function CertifiedSalesPartnerTrainingClient({
 
   function tryOpenCourse(productKey: string, contentAvailable: boolean) {
     if (!contentAvailable || !isAcademyCertificateProductKey(productKey)) {
-      setShareFeedback(
-        hubLabels.contentUnavailableBody ??
-          "This course is published, but learning content is not available in the seller app yet.",
-      );
+      setShareFeedback(hubLabels.contentUnavailableBody);
       window.setTimeout(() => setShareFeedback(null), 4000);
       return;
     }
@@ -339,6 +351,25 @@ export function CertifiedSalesPartnerTrainingClient({
           <p className="mt-3 text-sm font-bold uppercase tracking-wide text-[#7C3AED]">
             {hubLabels.tagline}
           </p>
+          <p className="mt-3 max-w-3xl text-sm font-medium text-[#20283A]">{hubLabels.welcomeTitle}</p>
+          {["applied", "pending", "certification_required"].includes(
+            String(certificatePartnerStatus ?? "").toLowerCase(),
+          ) ? (
+            <p className="mt-2 max-w-3xl text-sm text-[#667085]">{hubLabels.pendingApplication}</p>
+          ) : null}
+          {["approved", "active"].includes(String(certificatePartnerStatus ?? "").toLowerCase()) &&
+          passedCount === 0 ? (
+            <p className="mt-2 max-w-3xl text-sm text-[#667085]">{hubLabels.approvedNeedCert}</p>
+          ) : null}
+          {passedCount > 0 &&
+          ["applied", "pending", "certification_required", "in_academy"].includes(
+            String(certificatePartnerStatus ?? "").toLowerCase(),
+          ) ? (
+            <p className="mt-2 max-w-3xl text-sm text-[#667085]">{hubLabels.passedPendingApproval}</p>
+          ) : null}
+          {salesRightsGranted ? (
+            <p className="mt-2 max-w-3xl text-sm font-semibold text-[#15803D]">{hubLabels.readyToSell}</p>
+          ) : null}
         </header>
 
         <dl className="grid gap-3 sm:grid-cols-3">
@@ -402,9 +433,30 @@ export function CertifiedSalesPartnerTrainingClient({
                 {shareFeedback}
               </p>
             ) : null}
-            {visibleHubCourses.length === 0 ? (
+            {catalogLoading ? (
+              <div className="flex min-h-[200px] items-center justify-center">
+                <AipifyLoader centered />
+              </div>
+            ) : catalogError ? (
               <div className="rounded-2xl border border-[#E3E5EF] bg-white p-6 shadow-sm">
-                <h3 className="text-base font-semibold text-[#20283A]">{hubLabels.emptyMineTitle}</h3>
+                <h3 className="text-base font-semibold text-[#20283A]">{hubLabels.catalogUnavailable}</h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCatalogError(false);
+                    setCatalogCourses(null);
+                    setCatalogReload((value) => value + 1);
+                  }}
+                  className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
+                >
+                  {hubLabels.catalogRetry}
+                </button>
+              </div>
+            ) : visibleHubCourses.length === 0 ? (
+              <div className="rounded-2xl border border-[#E3E5EF] bg-white p-6 shadow-sm">
+                <h3 className="text-base font-semibold text-[#20283A]">
+                  {hubTab === "all" ? hubLabels.catalogEmptyAuthorized : hubLabels.emptyMineTitle}
+                </h3>
                 <p className="mt-2 text-sm text-[#667085]">{hubLabels.emptyMineBody}</p>
                 <button
                   type="button"
@@ -456,7 +508,11 @@ export function CertifiedSalesPartnerTrainingClient({
                       >
                         {passed ? <CheckCircle2 className="h-4 w-4" aria-hidden /> : null}
                         {passed
-                          ? hubLabels.statusCertified
+                          ? ["applied", "pending", "certification_required", "in_academy"].includes(
+                              String(certificatePartnerStatus ?? "").toLowerCase(),
+                            )
+                            ? hubLabels.passedPendingApproval
+                            : fillAcademyTemplate(hubLabels.certifiedForProduct, { product: course.title })
                           : inProgress
                             ? hubLabels.statusInProgress
                             : hubLabels.statusAvailable}
@@ -536,7 +592,13 @@ export function CertifiedSalesPartnerTrainingClient({
                           </p>
                           <p className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-[#15803D]">
                             <CheckCircle2 className="h-4 w-4" aria-hidden />
-                            {hubLabels.statusCertified}
+                            {["applied", "pending", "certification_required", "in_academy"].includes(
+                              String(certificatePartnerStatus ?? "").toLowerCase(),
+                            )
+                              ? hubLabels.passedPendingApproval
+                              : fillAcademyTemplate(hubLabels.certifiedForProduct, {
+                                  product: course.title,
+                                })}
                           </p>
                         </div>
                         <div className="flex flex-1 flex-col gap-2 p-5">

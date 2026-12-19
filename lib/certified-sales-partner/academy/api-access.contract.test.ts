@@ -40,6 +40,7 @@ test("Academy page and sales-partner layout allow pending learner access without
   assert.match(page, /resolveAcademyLearnerAccess/);
   assert.match(layout, /resolveAcademyLearnerAccess/);
   assert.match(layout, /\/app\/sales-partner\/academy/);
+  assert.match(layout, /redirect\("\/app\/sales-partner\/academy"\)/);
   assert.doesNotMatch(layout, /isCspPublicSellingStatus/);
 });
 

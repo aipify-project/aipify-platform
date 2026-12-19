@@ -68,29 +68,29 @@ export async function resolveAcademyLearnerAccess(input: {
     return { allowed: false, blocked: false, trainingStatus: null, membershipOnly: false };
   }
 
-  if (isCspAcademyBlockedStatus(cspStatus) || isCspAcademyBlockedStatus(publicStatus)) {
+  const aipifyBlocked =
+    isCspAcademyBlockedStatus(cspStatus) || isCspAcademyBlockedStatus(publicStatus);
+  const trainingStatus = !aipifyBlocked && isCspAcademyTrainingStatus(cspStatus)
+    ? cspStatus
+    : !aipifyBlocked && isCspAcademyTrainingStatus(publicStatus)
+      ? publicStatus
+      : null;
+
+  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase: input.supabase });
+  const membership = companies.length > 0;
+  const membershipOnly = membership && !trainingStatus;
+
+  if (!trainingStatus && !membership) {
     return {
       allowed: false,
-      blocked: true,
+      blocked: aipifyBlocked,
       trainingStatus: cspStatus ?? publicStatus,
       membershipOnly: false,
     };
   }
 
-  const trainingStatus = isCspAcademyTrainingStatus(cspStatus)
-    ? cspStatus
-    : isCspAcademyTrainingStatus(publicStatus)
-      ? publicStatus
-      : null;
-
-  let membershipOnly = false;
-  if (!trainingStatus) {
-    const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase: input.supabase });
-    membershipOnly = companies.length > 0;
-  }
-
   return {
-    allowed: Boolean(trainingStatus) || membershipOnly,
+    allowed: true,
     blocked: false,
     trainingStatus,
     membershipOnly,

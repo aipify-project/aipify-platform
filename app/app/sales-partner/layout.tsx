@@ -57,12 +57,15 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     const academyLearnerPath =
       pathname === "/app/sales-partner/academy" ||
       pathname.startsWith("/app/sales-partner/academy/");
-    if (academyLearnerPath && access.kind === "denied") {
+    if (access.kind === "denied") {
       const supabase = await createClient();
       const user = await getAuthenticatedUserFromSession(supabase);
       if (user) {
         const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
         if (learner.allowed) {
+          if (!academyLearnerPath) {
+            redirect("/app/sales-partner/academy");
+          }
           return (
             <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}>
               {children}

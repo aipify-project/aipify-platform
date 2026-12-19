@@ -50,22 +50,47 @@ export async function activateExamKompisLock(input: {
   mode: "practice" | "certification";
   /** Authenticated partner client — required to begin Core session (auth.uid()). */
   supabase?: SupabaseClient;
-}): Promise<{ ok: true; payload: CspExamKompisLockPayload } | { ok: false; error: string }> {
+}): Promise<
+  | {
+      ok: true;
+      payload: CspExamKompisLockPayload;
+      issuedPositions: number[];
+      sessionId: string | null;
+    }
+  | { ok: false; error: string }
+> {
   let payload = buildExamKompisLockPayload(input);
+  let issuedPositions: number[] = [];
+  let sessionId: string | null = null;
 
   if (input.supabase && input.mode === "certification") {
-    const coreBegin = await beginCoreExamSession(input.supabase, {
-      courseKey: input.courseKey,
-      productKey: input.productKey,
-      mode: input.mode,
-    });
-    if (!coreBegin.ok) {
-      // Fail closed when Core is present but rejected the begin; cookie-only when RPC absent.
-      if (!coreBegin.rpcUnavailable) {
-        return { ok: false, error: coreBegin.error };
-      }
+    const existing = await getCoreExamSessionForAuth(input.userId);
+    if (
+      existing.available &&
+      existing.active &&
+      existing.mode === "certification" &&
+      existing.productKey === input.productKey &&
+      existing.issuedPositions.length > 0
+    ) {
+      payload = coreSessionToLockPayload(input.userId, existing, input.courseKey);
+      issuedPositions = existing.issuedPositions;
+      sessionId = existing.sessionId;
     } else {
-      payload = coreSessionToLockPayload(input.userId, coreBegin.session, input.courseKey);
+      const coreBegin = await beginCoreExamSession(input.supabase, {
+        courseKey: input.courseKey,
+        productKey: input.productKey,
+        mode: input.mode,
+      });
+      if (!coreBegin.ok) {
+        // Fail closed when Core is present but rejected the begin; cookie-only when RPC absent.
+        if (!coreBegin.rpcUnavailable) {
+          return { ok: false, error: coreBegin.error };
+        }
+      } else {
+        payload = coreSessionToLockPayload(input.userId, coreBegin.session, input.courseKey);
+        issuedPositions = coreBegin.session.issuedPositions;
+        sessionId = coreBegin.session.sessionId;
+      }
     }
   }
 
@@ -75,7 +100,7 @@ export async function activateExamKompisLock(input: {
   }
   const store = await cookies();
   store.set(CSP_EXAM_KOMPIS_LOCK_COOKIE, sealed, examKompisLockCookieOptions(payload.expiresAt));
-  return { ok: true, payload };
+  return { ok: true, payload, issuedPositions, sessionId };
 }
 
 export async function clearExamKompisLock(

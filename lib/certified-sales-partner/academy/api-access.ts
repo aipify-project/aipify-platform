@@ -14,11 +14,12 @@ import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-acc
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isCspAcademyBlockedStatus, resolveAcademyLearnerAccess } from "./learner-access";
+import { resolveAcademyLearnerAccess } from "./learner-access";
 
 type AcademyApiAccess = {
   userId: string;
   supabase: SupabaseClient;
+  learner: Awaited<ReturnType<typeof resolveAcademyLearnerAccess>>;
 };
 
 function forbidden(): { ok: false; response: NextResponse } {
@@ -47,17 +48,16 @@ export async function requireCspAcademyApiAccess(): Promise<
   }
 
   const status = await fetchCspPartnerStatusForAuthUser(userId);
-  if (isCspAcademyBlockedStatus(status)) return forbidden();
+  const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: userId });
 
-  if (portal.ok && isCspPartnerPortalStatusAllowed(status)) {
-    return { ok: true, access: { userId, supabase } };
+  if (portal.ok && isCspPartnerPortalStatusAllowed(status) && learner.allowed) {
+    return { ok: true, access: { userId, supabase, learner } };
   }
 
-  const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: userId });
   if (!learner.allowed) {
     if (!portal.ok && portal.response.status === 503) return portal;
     return forbidden();
   }
 
-  return { ok: true, access: { userId, supabase } };
+  return { ok: true, access: { userId, supabase, learner } };
 }

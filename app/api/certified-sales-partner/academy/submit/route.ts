@@ -14,7 +14,12 @@ import {
 // SERVER-ONLY: the answer key may only be imported by server routes — never by client components.
 import { getAnswerKeyForQuestions } from "@/lib/certified-sales-partner/academy/server";
 import { resolveCoreAcademyCourseId } from "@/lib/certified-sales-partner/academy/core-course";
-import { toCoreAnswersByPosition } from "@/lib/certified-sales-partner/academy/core-mapping";
+import {
+  corePositionToLocalQuestionIdForProduct,
+  toCoreAnswersByPosition,
+} from "@/lib/certified-sales-partner/academy/core-mapping";
+import { getCoreExamSessionForAuth } from "@/lib/certified-sales-partner/academy/exam-session-core";
+import { parseCompanyQuestionRef } from "@/lib/certified-sales-partner/academy/core-question-parse";
 import { clearExamKompisLock } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { resolveCertificateIssuerFromCatalog } from "@/lib/certified-sales-partner/academy/certificate-issuer";
@@ -103,6 +108,21 @@ export async function POST(request: Request) {
           ? body.locale
           : DEFAULT_LOCALE;
       const examMode = body.mode === "practice" ? "practice" : "certification";
+      if (examMode === "certification") {
+        const session = await getCoreExamSessionForAuth(user.id);
+        if (session.available && session.active && session.issuedPositions.length > 0) {
+          const issued = new Set(session.issuedPositions);
+          for (const id of latest.keys()) {
+            const ref = parseCompanyQuestionRef(id);
+            if (ref.position == null || !issued.has(ref.position)) {
+              return NextResponse.json({ error: "answer_not_part_of_exam" }, { status: 400 });
+            }
+          }
+          if (latest.size !== session.issuedPositions.length) {
+            return NextResponse.json({ error: "answers_required" }, { status: 400 });
+          }
+        }
+      }
       const company = await submitCompanyAcademyExam({
         supabase,
         locale,
@@ -113,7 +133,7 @@ export async function POST(request: Request) {
       });
       await clearExamKompisLock(supabase, "submitted");
       if (!company.ok) {
-        return NextResponse.json({ error: company.error }, { status: 400 });
+        return NextResponse.json({ error: "exam_submit_unavailable" }, { status: 503 });
       }
 
       const scorePct = company.scorePct ?? 0;
@@ -207,6 +227,9 @@ export async function POST(request: Request) {
         exam_kompis_lock: { active: false },
       });
     }
+    if (!gate.access.learner.trainingStatus) {
+      return NextResponse.json({ error: "exam_submit_unavailable" }, { status: 403 });
+    }
     if (
       typeof body.product_key === "string" &&
       body.product_key &&
@@ -236,12 +259,27 @@ export async function POST(request: Request) {
       questionsPerAttempt: product.config.questionsPerAttempt,
       minBankSize: product.config.minBankSize,
     });
-    if (body.variant_id !== undefined && body.variant_id !== variant.variantId) {
+    let examQuestionIds = variant.questionIds;
+    let expectedVariantId = variant.variantId;
+    if (examMode === "certification") {
+      const session = await getCoreExamSessionForAuth(user.id);
+      if (session.available && session.active && session.issuedPositions.length > 0) {
+        const mapped = session.issuedPositions
+          .map((position) => corePositionToLocalQuestionIdForProduct(product.productId, position))
+          .filter((id): id is string => Boolean(id));
+        if (mapped.length !== session.issuedPositions.length) {
+          return NextResponse.json({ error: "exam_session_required" }, { status: 409 });
+        }
+        examQuestionIds = mapped;
+        expectedVariantId = `core_${session.sessionId}`;
+      }
+    }
+    if (body.variant_id !== undefined && body.variant_id !== expectedVariantId) {
       return NextResponse.json({ error: "variant_mismatch" }, { status: 400 });
     }
 
     // Latest answer per question; every submitted id must belong to this exam variant.
-    const examIds = new Set(variant.questionIds);
+    const examIds = new Set(examQuestionIds);
     const latest = new Map<string, string>();
     for (const raw of body.answers) {
       const a = rec(raw);
@@ -266,7 +304,7 @@ export async function POST(request: Request) {
     // 1) Server-only local answer key for the exam variant (never Core fasit RPC).
     let answerKey: Record<string, string>;
     try {
-      answerKey = getAnswerKeyForQuestions(variant.questionIds, product.productId);
+      answerKey = getAnswerKeyForQuestions(examQuestionIds, product.productId);
     } catch {
       return NextResponse.json({ error: "answer_key_unavailable", kompis_help: kompis }, { status: 503 });
     }
@@ -342,7 +380,8 @@ export async function POST(request: Request) {
           typeof body.locale === "string" && (LOCALES as readonly string[]).includes(body.locale)
             ? body.locale
             : DEFAULT_LOCALE;
-        if (displayName && parsed?.partnerId) {
+        const certificateSubjectId = parsed?.partnerId ?? user.id;
+        if (displayName && certificateSubjectId) {
           const issuer = resolveCertificateIssuer({ productKey: product.productId });
           if (issuer) {
             certificate = buildCertificateMeta(
@@ -351,7 +390,7 @@ export async function POST(request: Request) {
                 passedAt: new Date(),
                 locale,
                 productId: product.productId,
-                certificateId: deriveCspCertificateId(parsed.partnerId, product.productId),
+                certificateId: deriveCspCertificateId(certificateSubjectId, product.productId),
               },
               {
                 company: issuer,
@@ -384,7 +423,7 @@ export async function POST(request: Request) {
       course_key: product.config.courseKey,
       product_key: product.productId,
       mode: examMode,
-      variantId: variant.variantId,
+        variantId: expectedVariantId,
       attemptIndex,
       scored,
       passed: scored.passed,

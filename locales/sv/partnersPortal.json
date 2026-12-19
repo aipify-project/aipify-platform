@@ -1361,7 +1361,17 @@
       "emptyCertificatesTitle": "Inga certifikat ännu",
       "emptyCertificatesBody": "Klara ett officiellt certifieringsprov för att få ett verifierbart certifikat.",
       "nextCertificationCta": "Visa tillgängliga kurser",
-      "shareCopied": "Verifieringslänk kopierad"
+      "shareCopied": "Verifieringslänk kopierad",
+      "welcomeTitle": "Välkommen till Aipify Sales Academy. Kompis hjälper dig att lära känna produkterna.",
+      "pendingApplication": "Din ansökan behandlas. Du kan börja utbildningen nu.",
+      "approvedNeedCert": "Godkänd – slutför certifieringen för att öppna säljlänkar.",
+      "passedPendingApproval": "Avklarad – väntar på godkännande",
+      "certifiedForProduct": "Certifierad för {product}",
+      "readyToSell": "Redo att sälja",
+      "catalogUnavailable": "Kurskatalogen kunde inte laddas. Försök igen.",
+      "catalogRetry": "Försök igen",
+      "catalogEmptyAuthorized": "Inga behöriga kurser är tillgängliga ännu.",
+      "contentUnavailableBody": "Kursen är publicerad, men lärandeinnehållet är inte tillgängligt ännu."
     },
     "emailTemplates": {
       "title": "E-postmallar",

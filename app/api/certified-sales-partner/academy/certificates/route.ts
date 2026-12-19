@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { listCallerAcademyCertificates } from "@/lib/certified-sales-partner/academy/caller-certificate";
+import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
 import { academyProductDisplayName, companyCertificateTitle, isAcademyProductId } from "@/lib/certified-sales-partner/academy/product-labels";
 import { CSP_CERTIFICATE_VERIFY_PATH_PREFIX } from "@/lib/certified-sales-partner/academy/certificate";
@@ -33,6 +35,25 @@ export async function GET(request: Request) {
     if (!listed.partner) {
       return NextResponse.json({ certificates: [] });
     }
+
+    let certificationStatus: string | null = null;
+    try {
+      const admin = createServiceRoleClient();
+      const { data: profile } = await admin
+        .from("growth_partner_app_profiles")
+        .select("partner_status, certification_status")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+      if (typeof profile?.certification_status === "string") {
+        certificationStatus = profile.certification_status;
+      }
+    } catch {
+      certificationStatus = null;
+    }
+    const salesRightsGranted = growthPartnerSalesRightsGranted(
+      listed.partner.status,
+      certificationStatus,
+    );
 
     const certificates = [];
     for (const row of listed.certificates) {
@@ -74,9 +95,9 @@ export async function GET(request: Request) {
       {
         partnerId: listed.partner.partnerId,
         partnerStatus: listed.partner.status,
-        partnerActive: ["approved", "active", "certified", "in_academy"].includes(
-          listed.partner.status,
-        ),
+        certificationStatus,
+        partnerActive: ["approved", "active", "certified"].includes(listed.partner.status),
+        salesRightsGranted,
         displayName: listed.partner.displayName,
         certificates,
       },

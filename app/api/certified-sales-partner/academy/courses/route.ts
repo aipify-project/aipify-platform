@@ -67,12 +67,18 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "courses_unavailable", ready: false, courses: [] }, { status: 503 });
     }
 
+    if (!rpcMissing && catalog.error) {
+      return NextResponse.json(
+        { error: "courses_unavailable", ready: false, courses: [] },
+        { status: 503 },
+      );
+    }
+
     return NextResponse.json({
       ready: catalog.ready,
       using_fallback: catalog.usingFallback,
-      rpc: CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC,
       courses: catalog.courses,
-      error: catalog.error,
+      error: null,
     });
   } catch {
     return NextResponse.json({ error: "courses_unavailable" }, { status: 503 });

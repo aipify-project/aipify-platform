@@ -7,6 +7,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { resolveCoreAcademyCourseId, resolveCoreAcademyCourseKey } from "./core-course";
+import { parseIssuedPositions } from "./core-mapping";
 import {
   CSP_EXAM_KOMPIS_LOCK_REASON,
   CSP_EXAM_KOMPIS_LOCK_TTL_MS,
@@ -29,6 +30,7 @@ export type CoreExamSessionState =
       mode: "practice" | "certification";
       startedAt: number;
       expiresAt: number;
+      issuedPositions: number[];
     };
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -93,6 +95,7 @@ export async function getCoreExamSessionForAuth(authUserId: string): Promise<Cor
       mode,
       startedAt,
       expiresAt,
+      issuedPositions: parseIssuedPositions(row.issued_positions),
     };
   } catch {
     return { available: false, reason: "rpc_unavailable" };
@@ -185,6 +188,7 @@ export async function beginCoreExamSession(
         mode: input.mode,
         startedAt,
         expiresAt,
+        issuedPositions: parseIssuedPositions(row.issued_positions),
       },
     };
   } catch {

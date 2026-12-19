@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import {
   isCspAcademyBlockedStatus,
@@ -23,4 +25,14 @@ test("suspended rejected terminated and declined stay blocked from Academy", () 
     assert.equal(isCspAcademyBlockedStatus(status), true);
     assert.equal(isCspAcademyTrainingStatus(status), false);
   }
+});
+
+test("blocked Aipify status does not globally deny a separate company membership", () => {
+  const src = fs.readFileSync(
+    path.join(process.cwd(), "lib/certified-sales-partner/academy/learner-access.ts"),
+    "utf8",
+  );
+  assert.match(src, /membershipOnly/);
+  assert.match(src, /loadSellerAuthorizedCompaniesForPanel/);
+  assert.match(src, /aipifyBlocked/);
 });
