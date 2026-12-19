@@ -1,0 +1,52 @@
+AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1 — YES PACK
+Owner: Svein | Agent 3 | 2026-12-18
+
+1. PURPOSE
+Apply Core RPC decide_platform_public_seller_application so Platform can set
+public seller application partner_status. APP sends approval/rejection/welcome
+emails after Core success. No Stripe/auth/billing.
+
+2. CANDIDATES (SHA256)
+GitHub commit: d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae
+Branch: agent3/public-seller-decide-sql-yes
+
+File: supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.sql
+SHA256: 9d9876403b79b383812a36f4d7968b729a5a4c35f921f3932b8ac9ef3039cdae
+
+Rollback: supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.rollback.sql
+SHA256: 5894c00c12b313d646da3f81327510b03cb3684cc466d7bd0d38f6a4ebcce4b8
+
+Verify: supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.verify.sql
+SHA256: 07448b4602c517d20a3a644e8bb44ece4ced50bb842475efe70adf7447e62eee
+
+RESULT: docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1_RESULT.text
+YES PACK: docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1_YES_PACK.text
+
+3. ENVIRONMENT
+Staging first: auedugihkduoaikfusqe
+Production: qbcqoixhrvhnuwphefvw — only after Staging verify
+
+4. IMPACT
+- Creates decide_platform_public_seller_application(uuid,text,text,text)
+- Updates growth_partner_app_profiles.partner_status + metadata decision fields
+- Does NOT send email, create auth users, or mutate Stripe
+- APP route fail-closed until applied (503 core_not_applied)
+
+5. POSTCHECKS
+- verify.sql → decide_present=true
+- Platform decide approved → partner_status=approved + email_ok when Resend configured
+- Reject without reason → reason_required
+- Non-platform caller denied
+
+6. ASK — reply exactly one of:
+YES_PUBLIC_SELLER_APPLICATION_DECIDE_STAGING
+YES_PUBLIC_SELLER_APPLICATION_DECIDE_PRODUCTION
+(After Staging proof, use Production token separately.)
+
+7. DIRECT LINKS (commit d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae)
+https://github.com/aipify-project/aipify-platform/blob/d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae/supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae/supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae/supabase/migrations/candidates/20261218140000_public_seller_application_decide_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae/docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae/docs/platform/AIPIFY_AGENT_3_PUBLIC_SELLER_APPLICATION_DECIDE_V1_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/d9ab0b1fe6c198db938dc98d72d4cf1fabcaa3ae/app/api/platform/sellers/public-applications/decide/route.ts
