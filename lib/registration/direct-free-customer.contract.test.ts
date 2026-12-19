@@ -24,6 +24,10 @@ const startPage = readFileSync(
   "components/marketing/kompis-web-sales/KompisWebStartPage.tsx",
   "utf8",
 );
+const salesPage = readFileSync(
+  "components/marketing/kompis-web-sales/KompisWebSalesPage.tsx",
+  "utf8",
+);
 const sellerForm = readFileSync(
   "components/marketing/growth-partners/GrowthPartnerApplicationForm.tsx",
   "utf8",
@@ -47,6 +51,12 @@ assert.match(callback, /ensureDirectFreeAipifyCustomer/);
 assert.match(layout, /ensureDirectFreeAipifyCustomer/);
 assert.match(registerForm, /product_intent: "kompis_web"/);
 assert.match(startPage, /product_intent: "kompis_web"/);
+assert.match(startPage, /companyRequired=\{false\}/);
+assert.match(startPage, /companyLabel: `\$\{checkoutLabels.companyLabel\} \(\$\{labels.signupCard.websiteOptional\}\)`/);
+assert.match(
+  salesPage,
+  /labels\.signupCard\.companyLabel[\s\S]*labels\.signupCard\.websiteOptional/,
+);
 assert.match(sellerForm, /product_intent: "growth_partner"/);
 
 assert.equal(isSellerContinuationPath("/app/growth-partner"), true);
