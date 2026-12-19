@@ -57,6 +57,8 @@ Apply order completed: unused fixture cleanup, then lifecycle mutations.
 Verify: 4 fixture slugs absent. Commercial fixture, platform company, onboarding fixtures, and v9 fixtures remain. Auth user count unchanged at 47 because the unused fixtures had no company users. Lifecycle writer exists. Super Admin suspend/reactivate persisted on an authorized Staging fixture and was restored. Support role cannot execute. Suspended customer member received access_denied and was restored. Billing paused did not produce access_denied.
 Free APP customers: an auth identity without company membership still returns user_not_provisioned. Lifecycle deny runs only after ready_candidate. Active/trial/null/paused customer status is not in the deny list.
 Production Core was not written. Production lifecycle writer remains absent.
+Staging recheck after later LIVE deploy: unused fixture slugs remain absent, lifecycle writer present, free auth without company membership still user_not_provisioned, unused fixture restored to active, auth users still 47.
+Ordinary V2 Platform register repairs merged in PR #1204 as 5a90a21ed31199419c2dd6f458374166d4b83bd8. Production aliases: app.aipify.ai dpl_EGr6k5oX3JFHSECo3bzreXrbnDEW, aipify.ai dpl_D5JvDL49UC2j3pjLTa2EUmMHEyvD. Unauthenticated LIVE /register still shows free-account copy without company fields.
 
 Production-candidate Staging dependencies
 Staging still lacks get_platform_portal_customers, get_platform_portal_customer_success_overview, _is_seller_only_applicant, _platform_portal_derive_license_provisioning_status, aipify_billing_license_links, support_cases, and tenant_public_companion_install_config. Those Production registry/success replacements were not applied on Staging.
@@ -78,6 +80,7 @@ Verification so far
 - Staging cleanup and lifecycle applied and verified as above.
 - Layout branch, classification, lifecycle parser, customer lifecycle scope, free-account registration, company guidance, signup-preflight, user registry, and customer-detail tests passed earlier.
 - Authenticated LIVE journeys are not verified. OWNER_E2E remains false.
+- Production latest completed physical backup at recheck: 2026-12-19T05:26:11Z.
 - OVERALL_COMPLETE remains false until the full customer journey and administration actually work.
 
 OPEN
