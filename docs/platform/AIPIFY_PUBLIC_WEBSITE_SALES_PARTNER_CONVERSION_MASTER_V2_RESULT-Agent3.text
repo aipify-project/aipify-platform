@@ -2,8 +2,20 @@ AIPIFY_PUBLIC_WEBSITE_SALES_PARTNER_CONVERSION_MASTER_V2 — RESULT
 Agent 3 | Aipify Group AS | 2026-12-05
 Branch: agent/public-website-sales-partner-conversion-master-v2-20261205
 Worktree: aipify-public-website-sales-partner-conversion-master-v2-agent3
-Base: origin/main @ 723200cb5
+Merge commit: 20bb513099a3010d802b4969d55adbff914293fd (PR #886)
+Prior Email Studio release: PR #883 → f572809ce24671b20a55bbdf5a1c26e4f77b87d8 LIVE before V2 merge
 STOP after this report.
+
+======================================================================
+RELEASE GATE (Email Studio ordinary completion — prerequisite)
+======================================================================
+  PR #883: MERGED · ordinary merge accepted with green checks
+  LIVE (pre-V2, still containing Email Studio completion):
+    aipify-platform     dpl_6jnNoXMRqKtoBjM6AknVpEKY7986 → app.aipify.ai
+    aipify-platform-iz5z dpl_A6mV1y29TSAsruzmDg4xpxsan2RT → aipify.ai / www.aipify.ai
+  Durable Kompis paid usage ledger SQL: QUEUED (candidates + YES pack sealed; not applied)
+  Test email: NOT resent (owner instruction)
+  No further Email Studio work in this assignment
 
 ======================================================================
 PREFLIGHT (recorded)
@@ -26,28 +38,33 @@ KOMPIS ROOT CAUSE + FIX
   FIX: Mount shared WebsiteCompanionAssistant once in (kompis-sales)/layout.tsx
        using parseWebsiteCompanionLabels + cookie locale (same marketing companion).
   Frozen Website Kompis Public Chain loader/runtime files: NOT modified.
-  CODE_LIVE companion mount: pending merge/deploy of this PR.
+  CODE_LIVE companion mount: CONFIRMED on https://aipify.ai/
+    HTML evidence: fixed bottom-right launcher aria-label="Open Aipify — Ready"
+    dpl=dpl_7W2RgdJYs87QcJ8ydT2MabLhtRxA
   AUTHENTICATED_E2E / paid answer quality: not claimed PASS (gated runtime).
-  OWNER_QA: open https://aipify.ai/ (after LIVE) and confirm floating Companion launcher.
+  OWNER_QA: open https://aipify.ai/ and confirm floating Companion launcher.
 
 ======================================================================
-PUBLIC ROUTES DELIVERED
+PUBLIC ROUTES DELIVERED (LIVE)
 ======================================================================
-  /                     Aipify product platform home (new)
-  /sales-partner        Conversion Sales Partner landing (new, canonical)
+  /                     Aipify product platform home — HTTP 200 LIVE
+  /sales-partner        Conversion Sales Partner landing — HTTP 200 LIVE
   /kompis-web           Buddy Web product landing (preserved)
   /growth-partners      Growth Partners (preserved, distinct)
   /certified-sales-partner  Certified recruitment (preserved)
   Sitemap: + /sales-partner + /kompis-web
+  Smoke: top nav Products · Sales Partner · How it works · Pricing · Growth Partners
+  Smoke: footer Sales Partner · Buddy Web · Growth Partners · Privacy · Terms · Support
 
 ======================================================================
 SALES PARTNER LANDING
 ======================================================================
-  Hero (NO): Hvorfor selge alene når du kan bygge ditt eget salgsteam?
+  Hero (EN LIVE default): Why sell alone when you can build your own sales team?
+  Hero (NO keys): Hvorfor selge alene når du kan bygge ditt eget salgsteam?
   Sections: network, benefits, segments, how-it-works, experience,
             commission, Email Studio, Companion, analytics, calculator,
             plans (50-seller BEST CHOICE / Beste valg), FAQ, trust, final CTA
-  Plans: business (50) marked bestChoice with purple border
+  Plans: business (50) marked bestChoice — LIVE HTML contains "Best choice"
   Prices: unpublished honest copy — interest CTA → /contact/support?intent=sales_partner
   Calculator: illustrative gross + optional commission; 10 vs 50 examples; no PII storage
   Shopify: draft/pending wording only · TikTok: omitted from claims
@@ -57,6 +74,7 @@ SALES PARTNER LANDING
 LOCALES
 ======================================================================
   publicPlatform keys in marketing.json: en, no, sv, da, pl, uk, es
+  Language switcher LIVE on home (Norsk, Svenska, Dansk, English, Español, Polski, Українська)
   Norwegian hero + Beste valg localized; other locales have native nav/title overlays
   Remaining body copy may still lean English where full literary translation
   was not completed in this pass — keys exist and parsers fail closed to EN fallbacks
@@ -75,24 +93,42 @@ TESTS
   npx tsx lib/marketing/kompis-web-sales/sales-chrome-routes.test.ts → PASS
 
 ======================================================================
+PRODUCTION LIVE (V2 = PR #886 merge)
+======================================================================
+  PR: https://github.com/aipify-project/aipify-platform/pull/886 MERGED
+  Merge commit: 20bb513099a3010d802b4969d55adbff914293fd
+  aipify-platform:     dpl_EUmDZeDVKwLU1zjHHEPKyU5w199g → https://app.aipify.ai
+  aipify-platform-iz5z: dpl_7W2RgdJYs87QcJ8ydT2MabLhtRxA → https://aipify.ai · https://www.aipify.ai
+  Public HTML Link preload confirms dpl_7W2RgdJYs87QcJ8ydT2MabLhtRxA on aipify.ai
+
+======================================================================
 DEPENDENCIES / BLOCKERS
 ======================================================================
   Agent 1: live checkout/prices for Sales Partner packages (purchaseUiAllowed)
   Agent 4: Shopify App Store approval evidence before any “approved/live” claim
   Agent 5: knowledge publish for richer Companion answers (no draft auto-publish)
   Legal: existing privacy/terms/DPA links reused; no silent compliance claims
+  Email Studio durable usage ledger SQL: remains queued for separate owner YES
+    candidates:
+      supabase/migrations_candidates/20261205203000_email_studio_kompis_paid_usage_ledger_v1.sql
+      supabase/migrations_candidates/20261205203001_email_studio_kompis_paid_usage_ledger_v1_rollback.sql
+    YES pack: docs/platform/AIPIFY_EMAIL_STUDIO_KOMPIS_PAID_USAGE_LEDGER_V1_YES_PACK-Agent3.text
 
 ======================================================================
 STATUS FLAGS
 ======================================================================
-  CODE_LIVE: PENDING (await PR merge + ordinary Production aliases)
-  OPERATIONAL: PARTIAL (interest path live in code; paid checkout closed by contract)
+  CODE_LIVE: YES (PR #886 ordinary merge + both Production aliases)
+  OPERATIONAL: PARTIAL (interest path live; paid checkout closed by contract)
   AUTHENTICATED_E2E: NOT_RUN
-  OWNER_QA: REQUIRED (home width, Companion launcher, /sales-partner, locales)
+  OWNER_QA: REQUIRED (home width, Companion launcher interaction, /sales-partner, locales)
   OVERALL_COMPLETE: NO — checkout/price LIVE + owner visual QA remain
 
-PR: https://github.com/aipify-project/aipify-platform/pull/886
-Commit: 7d861f91a065076eede2fa7e67aa7e6f37ad0405
+OWNER QA LINKS
+  https://aipify.ai/
+  https://aipify.ai/sales-partner
+  https://aipify.ai/kompis-web
+  https://aipify.ai/growth-partners
+  https://app.aipify.ai/
 
 END.
 STOP.
