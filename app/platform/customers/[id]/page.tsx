@@ -11,11 +11,14 @@ import {
   buildPlatformPortalWebsiteKompisLabels,
 } from "@/lib/platform-portal";
 import { buildPlatformCustomerIdentityLabels } from "@/lib/platform-portal/customer-identity-labels";
+import { buildPlatformCustomerLifecycleLabels } from "@/lib/platform-portal/customer-lifecycle-labels";
 import { buildCustomerWebsiteRuntimeLabels } from "@/lib/customer-website-runtime/labels";
 import { buildCommercialEntitlementProvisionLabels } from "@/lib/app-commerce/admin-commercial-provisioning-labels";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { createClient } from "@/lib/supabase/server";
+import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
 
 type CustomerDetailPageProps = {
   params: Promise<{ id: string }>;
@@ -40,6 +43,10 @@ export default async function PlatformCustomerDetailPage({ params, searchParams 
   const appKompisDeliveryLabels = buildPlatformPortalAppKompisDeliveryLabels(t);
   const websiteRuntimeLabels = buildCustomerWebsiteRuntimeLabels(t);
   const customerIdentityLabels = buildPlatformCustomerIdentityLabels(t);
+  const lifecycleLabels = buildPlatformCustomerLifecycleLabels(t);
+  const supabase = await createClient();
+  const profile = await getPlatformProfile(supabase);
+  const canManageLifecycle = profile?.role === "super_admin";
 
   return (
     <PlatformPortalCustomerDetailPanel
@@ -55,6 +62,8 @@ export default async function PlatformCustomerDetailPage({ params, searchParams 
       appKompisDeliveryLabels={appKompisDeliveryLabels}
       websiteRuntimeLabels={websiteRuntimeLabels}
       customerIdentityLabels={customerIdentityLabels}
+      lifecycleLabels={lifecycleLabels}
+      canManageLifecycle={canManageLifecycle}
       locale={locale}
       initialTab={isCustomer360Tab(rawTab) ? rawTab : "contact"}
     />

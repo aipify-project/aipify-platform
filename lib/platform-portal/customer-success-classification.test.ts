@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {
   classifyCustomerSuccessRecord,
   classifyCustomerSuspension,
+  isOperatingCustomerSuccessRecord,
 } from "./customer-success-classification";
 
 assert.equal(
@@ -42,6 +43,36 @@ assert.equal(
     primaryDomain: null,
   }),
   "unclassified",
+);
+
+assert.equal(
+  classifyCustomerSuccessRecord({
+    customerKey: "fixture-org",
+    companyName: "[removed] Fixture Org",
+    organizationNumber: null,
+    primaryDomain: null,
+    lifecycleStatus: "cancelled",
+  }),
+  "test",
+);
+
+assert.equal(
+  isOperatingCustomerSuccessRecord({
+    customerKey: "acme-as",
+    companyName: "Acme AS",
+    organizationNumber: "123456789",
+    lifecycleStatus: "active",
+  }),
+  true,
+);
+
+assert.equal(
+  isOperatingCustomerSuccessRecord({
+    customerKey: "internal-website-staging",
+    companyName: "Internal website staging",
+    lifecycleStatus: "active",
+  }),
+  false,
 );
 
 assert.equal(

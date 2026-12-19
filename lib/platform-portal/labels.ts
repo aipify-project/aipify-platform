@@ -201,6 +201,7 @@ export function buildPlatformCustomerSuccessLabels(
     filterSuspensionUnknown: t(`${c}.filterSuspensionUnknown`),
     filterRecordClass: t(`${c}.filterRecordClass`),
     filterRecordClassAll: t(`${c}.filterRecordClassAll`),
+    filterRecordClassOperating: t(`${c}.filterRecordClassOperating`),
     filterRecordClassReal: t(`${c}.filterRecordClassReal`),
     filterRecordClassTest: t(`${c}.filterRecordClassTest`),
     filterRecordClassInternal: t(`${c}.filterRecordClassInternal`),

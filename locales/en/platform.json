@@ -1139,7 +1139,28 @@
       },
       "activatedServicesVerified": "Verified activations",
       "activatedServicesUnavailable": "Activation count unavailable",
-      "useGrantWorkflow": "Use Assign product license to grant access before activation."
+      "useGrantWorkflow": "Use Assign product license to grant access before activation.",
+      "lifecycle": {
+        "title": "Customer lifecycle",
+        "reasonLabel": "Reason",
+        "reasonPlaceholder": "Describe why this change is needed",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "suspend": "Suspend",
+        "reactivate": "Reactivate",
+        "close": "Close relationship",
+        "archive": "Archive",
+        "restore": "Restore",
+        "suspendConsequence": "The customer relationship is paused. Other companies and the person's own account stay available.",
+        "reactivateConsequence": "The approved suspension is removed. Existing setup is kept. Billing is not restarted automatically.",
+        "closeConsequence": "The customer relationship is closed. History is kept. This does not delete the person's account.",
+        "archiveConsequence": "The customer moves to Archive. History stays available.",
+        "restoreConsequence": "The customer returns from Archive. Other suspensions are not removed automatically.",
+        "success": "The customer lifecycle was updated.",
+        "errorGeneric": "The customer lifecycle could not be updated.",
+        "errorPending": "This action is waiting for the approved Core lifecycle service.",
+        "errorProtected": "This customer is protected and cannot be changed here."
+      }
     },
     "createCustomer": "Create customer",
     "creation": {
@@ -1811,7 +1832,8 @@
         "test": "Test",
         "internal": "Internal",
         "unclassified": "Unclassified"
-      }
+      },
+      "filterRecordClassOperating": "Operating customers"
     },
     "agreementsOverview": {
       "title": "Customer agreements",

@@ -1139,7 +1139,28 @@
       },
       "activatedServicesVerified": "Zweryfikowane aktywacje",
       "activatedServicesUnavailable": "Liczba aktywacji niedostępna",
-      "useGrantWorkflow": "Użyj Przypisz licencję produktu, aby nadać dostęp przed aktywacją."
+      "useGrantWorkflow": "Użyj Przypisz licencję produktu, aby nadać dostęp przed aktywacją.",
+      "lifecycle": {
+        "title": "Cykl życia klienta",
+        "reasonLabel": "Uzasadnienie",
+        "reasonPlaceholder": "Opisz, dlaczego zmiana jest potrzebna",
+        "confirm": "Potwierdź",
+        "cancel": "Anuluj",
+        "suspend": "Zawieś",
+        "reactivate": "Przywróć",
+        "close": "Zamknij relację",
+        "archive": "Archiwizuj",
+        "restore": "Przywróć z archiwum",
+        "suspendConsequence": "Relacja klienta zostaje wstrzymana. Inne firmy i własne konto osoby pozostają dostępne.",
+        "reactivateConsequence": "Zatwierdzone zawieszenie zostaje usunięte. Istniejąca konfiguracja zostaje zachowana. Rozliczenia nie są wznawiane automatycznie.",
+        "closeConsequence": "Relacja klienta zostaje zamknięta. Historia zostaje zachowana. Konto osoby nie jest usuwane.",
+        "archiveConsequence": "Klient trafia do Archiwum. Historia pozostaje dostępna.",
+        "restoreConsequence": "Klient wraca z Archiwum. Inne blokady nie są usuwane automatycznie.",
+        "success": "Cykl życia klienta został zaktualizowany.",
+        "errorGeneric": "Nie udało się zaktualizować cyklu życia klienta.",
+        "errorPending": "Ta akcja czeka na zatwierdzoną usługę cyklu życia Core.",
+        "errorProtected": "Ten klient jest chroniony i nie można go tutaj zmienić."
+      }
     },
     "createCustomer": "Utwórz klienta",
     "creation": {
@@ -1811,7 +1832,8 @@
         "test": "Test",
         "internal": "Wewnętrzny",
         "unclassified": "Niesklasyfikowany"
-      }
+      },
+      "filterRecordClassOperating": "Klienci operacyjni"
     },
     "agreementsOverview": {
       "title": "Umowy klienta",

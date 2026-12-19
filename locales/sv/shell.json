@@ -1,36 +1,36 @@
 {
   "sidebar": {
-    "plan": "Business Plan",
-    "workspaceControlCenter": "Workspace Control Center",
+    "plan": "Affärsplan",
+    "workspaceControlCenter": "Arbetsyta",
     "customerProfile": "Kundrelation",
     "customerSupport": "Kundtjänst"
   },
   "topbar": {
-    "notifications": "Notifications",
-    "companySelector": "Select company",
-    "profileFallback": "User",
-    "companyFallback": "Company",
+    "notifications": "Aviseringar",
+    "companySelector": "Välj företag",
+    "profileFallback": "Användare",
+    "companyFallback": "Företag",
     "contactSupport": "Kontakta support"
   },
   "search": "Sök moduler, inställningar och åtgärder...",
   "navSearch": {
     "hint": "Sök i menyn",
-    "compactToggle": "Compact navigation",
-    "results": "Search results",
+    "compactToggle": "Kompakt navigering",
+    "results": "Sökresultat",
     "noResults": "Inga träffar"
   },
   "roles": {
     "owner": "Ägare",
-    "admin": "Admin",
-    "support": "Support",
-    "staff": "Staff",
-    "read_only": "Read Only",
-    "super_admin": "Super Admin",
-    "platform_support": "Platform Support",
-    "manager": "Manager",
-    "growth_partner": "Growth Partner",
-    "moderator": "Moderator",
-    "member": "Member"
+    "admin": "Administratör",
+    "support": "Kundsupport",
+    "staff": "Medarbetare",
+    "read_only": "Läsbehörighet",
+    "super_admin": "Superadministratör",
+    "platform_support": "Plattformssupport",
+    "manager": "Chef",
+    "growth_partner": "Säljpartner",
+    "moderator": "Ordningsansvarig",
+    "member": "Medlem"
   },
   "signOut": "Logga ut",
   "languageSelector": {
@@ -50,10 +50,10 @@
     "workspace": "Arbetsyta:",
     "poweredBy": "Drivs av",
     "licensedTo": "Licensierad till:",
-    "plan": "Plan:",
+    "plan": "Paket:",
     "subscription": "Prenumeration:",
-    "status": "Status:",
-    "version": "Version:",
+    "status": "Tillstånd:",
+    "version": "Utgåva:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktiv",
     "statusGrace": "Anståndsperiod",
@@ -74,7 +74,7 @@
     "openSellerApplication": "Öppna säljaransökan"
   },
   "branding": {
-    "pulseLabel": "Aipify platform symbol"
+    "pulseLabel": "Aipify-plattformssymbol"
   },
   "commandBar": {
     "placeholder": "Sök vad som helst...",
@@ -116,11 +116,11 @@
     },
     "categories": {
       "customers": "Kunder",
-      "support": "Support",
+      "support": "Kundsupport",
       "knowledge": "Kunskap",
-      "skills": "Skills",
+      "skills": "Färdigheter",
       "actions": "Åtgärder",
-      "growthPartners": "Growth Partners",
+      "growthPartners": "Säljpartner",
       "automations": "Automatiseringar",
       "users": "Användare",
       "subscriptions": "Prenumerationer",
@@ -138,10 +138,10 @@
     "subtitle": "Säker organisationsisolering — varje kund har egna användare, moduler, Knowledge Center, integrationer och revisionsloggar.",
     "loading": "Laddar tenant-arkitektur-instrumentpanel…",
     "aipifyCore": "Aipify Core",
-    "knowledgeCenter": "Knowledge Center",
-    "team": "Team",
-    "unonightPilot": "Unonight pilot-tenant",
-    "unonightNote": "Unonight är den första anslutna pilotkunden. Aipify förblir en oberoende SaaS-plattform.",
+    "knowledgeCenter": "Kunskapscenter",
+    "team": "Teamet",
+    "unonightPilot": "Pilotkund",
+    "unonightNote": "Den första anslutna pilotkunden förblir isolerad. Aipify förblir en oberoende SaaS-plattform.",
     "selectedOrganization": "Vald organisation",
     "role": "Roll",
     "modulesEnabled": "Aktiverade moduler",
@@ -179,7 +179,7 @@
     "newSinceLogin": "{count} nya supportsärenden",
     "unresolvedApprovals": "{count} olösta godkännanden",
     "states": {
-      "idle": "Online",
+      "idle": "Ansluten",
       "working": "Arbetar",
       "attention_needed": "Behöver uppmärksamhet",
       "critical_alert": "Kritiskt larm",
@@ -268,7 +268,7 @@
     "ariaBell": "Öppna aviseringar",
     "ariaUnread": "Öppna aviseringar, {count} olästa",
     "levels": {
-      "informational": "Information",
+      "informational": "Informativ",
       "important": "Viktigt",
       "action_required": "Åtgärd krävs",
       "critical": "Kritiskt"
@@ -282,5 +282,13 @@
     "readStatusUnread": "Oläst",
     "readStatusRead": "Läst",
     "archive": "Arkivera"
+  },
+  "personalWorkspace": {
+    "title": "Ditt Aipify-konto är klart",
+    "body": "Du kan se produkter, ansluta en webbplats senare eller ansöka om att bli säljare. Ett företag krävs inte för att använda det här kontot.",
+    "connectWebsiteLater": "Du kan ansluta en webbplats när du är redo.",
+    "openStore": "Se produkter",
+    "becomeSeller": "Bli säljare",
+    "askKompis": "Få hjälp av Kompis"
   }
 }

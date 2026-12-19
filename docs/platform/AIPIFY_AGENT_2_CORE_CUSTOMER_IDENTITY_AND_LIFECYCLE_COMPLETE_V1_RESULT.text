@@ -1,0 +1,56 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT
+Date: 19.12.2026
+OVERALL_COMPLETE=false
+CODE_LIVE=false
+OWNER_E2E=false
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+
+Solution
+Ordinary APP/Platform code is prepared on branch agent2/core-customer-identity-lifecycle-v1 from origin/main 72789a6f7f27ab1145db020cd253149a2e8f2976.
+Authenticated users without a company membership now enter a personal workspace instead of an organization-missing dead end. They can browse the store, complete optional workspace setup, apply to become a seller, and ask Kompis/Buddy for help. Seller-only APP surfaces remain reachable without a paid company workspace. Allowed seller access from /app redirects to the seller workspace.
+Platform Customer Success defaults to operating customers. Test, internal, cancelled, archived, and leftover [removed] rows are classified out of the operating view in ordinary UI. Canonical Core counts still need the protected registry/success candidates.
+Super Admin customer detail now has suspend, reactivate, close, archive, and restore actions with reason and confirmation. Until the Core RPC is approved, the API returns a pending Core gate error instead of a silent no-op.
+
+Canonical identity / relation / source contract
+- Auth user is the global person identity.
+- Company/organization membership is a separate tenant relation.
+- Direct Aipify customer lifecycle lives on customers.status.
+- Seller program access is resolved separately from a paid APP organization.
+- Registration source and attribution remain on the existing registration/referral contracts from current main. This job does not create a parallel identity store.
+- Free account does not auto-grant purchase, seller rights, commission, or admin role.
+
+Platform categorization / count semantics
+- Operating Customer Success: real or unclassified, not closed/archived, not test/internal/[removed].
+- Ordinary customer registry KPI totals exclude cancelled/archived after the registry candidate; Archive/Suspended tabs still receive those rows in the payload.
+- Unknown/unavailable is not shown as 0 in the new personal store empty path; catalog_pending returns an empty catalog payload rather than a fake live catalog.
+- Counts are not hardcoded.
+
+Lifecycle matrix
+| Action | Authority | From | To | Consequence |
+| suspend | Super Admin | active/trial/paused/overdue | suspended | Customer APP workspace denied; other companies and the person's own account remain |
+| reactivate | Super Admin | suspended | active | Removes only this customer-relation suspension; billing is not restarted |
+| close | Super Admin | not archived | cancelled | Relationship closed; history kept; person account not deleted |
+| archive | Super Admin | any non-protected | archived | Moves to Archive; history kept |
+| restore | Super Admin | archived/cancelled | active | Returns from Archive; other suspensions are not cleared automatically |
+| permanent delete | Owner YES + protected cleanup candidate only | unused approved fixtures | deleted | Backup restore is the recovery path |
+paused remains billing pause, not admin suspend. APP recovery for paused stays available.
+
+Cleanup status
+Production: not applied. 8 unused customer fixtures plus 1 owner-selected leftover identity are isolated in the Production YES pack. Internal website verification customer is preserved and proposed for internal recategorize. Paying customer, platform company, work/admin identities, and the commercial demo fixture are preserved.
+Staging: not applied. 4 unused fixtures are isolated in the Staging YES pack. Remaining commercial fixture with membership/subscription is preserved. Two onboarding fixtures remain held pending unused-proof.
+Named leftover identity: Production match present; Staging matches 0. Deletion waits for the Production YES.
+
+Verification so far
+- Layout branch, classification, lifecycle parser, and customer lifecycle scope tests passed.
+- Typecheck passed.
+- APP i18n release gate PASS against origin/main 72789a6f7 · 36 resolved · 0 new. Strict global validate:app-i18n remains FAIL on existing es/pl/uk debt.
+- Targeted ESLint: 0 errors; one pre-existing unused BADGE_STYLES warning.
+- Read-only Core: Production has registry/success RPCs; Staging does not. Lifecycle writer is absent on both. APP access function currently has no customer-status deny. No SQL applied.
+
+OPEN
+1. Owner YES for Staging pack YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+2. Owner YES for Production pack YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+3. Ordinary code still needs PR, CI, merge, and both Vercel Production Ready
+4. Owner LIVE functional journey for free account, seller entry, Platform lifecycle, counts, and cleanup
+
+Welcome/security onboarding remains queued.

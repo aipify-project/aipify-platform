@@ -1,36 +1,36 @@
 {
   "sidebar": {
-    "plan": "Business Plan",
-    "workspaceControlCenter": "Workspace Control Center",
+    "plan": "Forretningsplan",
+    "workspaceControlCenter": "Arbeidsområde",
     "customerProfile": "Kundeforhold",
     "customerSupport": "Kundeservice"
   },
   "topbar": {
-    "notifications": "Notifications",
-    "companySelector": "Select company",
-    "profileFallback": "User",
-    "companyFallback": "Company",
+    "notifications": "Varsler",
+    "companySelector": "Velg selskap",
+    "profileFallback": "Bruker",
+    "companyFallback": "Selskap",
     "contactSupport": "Kontakt Support"
   },
   "search": "Søk moduler, innstillinger og handlinger...",
   "navSearch": {
     "hint": "Søk i menyen",
-    "compactToggle": "Compact navigation",
-    "results": "Search results",
+    "compactToggle": "Kompakt navigasjon",
+    "results": "Søkeresultater",
     "noResults": "Ingen treff"
   },
   "roles": {
     "owner": "Eier",
-    "admin": "Admin",
-    "support": "Support",
-    "staff": "Staff",
-    "read_only": "Read Only",
-    "super_admin": "Super Admin",
-    "platform_support": "Platform Support",
-    "manager": "Manager",
-    "growth_partner": "Growth Partner",
-    "moderator": "Moderator",
-    "member": "Member"
+    "admin": "Administrator",
+    "support": "Kundestøtte",
+    "staff": "Ansatt",
+    "read_only": "Lesetilgang",
+    "super_admin": "Superadministrator",
+    "platform_support": "Plattformstøtte",
+    "manager": "Leder",
+    "growth_partner": "Salgspartner",
+    "moderator": "Ordensansvarlig",
+    "member": "Medlem"
   },
   "signOut": "Logg ut",
   "languageSelector": {
@@ -50,9 +50,9 @@
     "workspace": "Arbeidsområde:",
     "poweredBy": "Drevet av",
     "licensedTo": "Lisensiert til:",
-    "plan": "Plan:",
+    "plan": "Pakke:",
     "subscription": "Abonnement:",
-    "status": "Status:",
+    "status": "Tilstand:",
     "version": "Versjon:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktiv",
@@ -74,7 +74,7 @@
     "openSellerApplication": "Åpne selgersøknad"
   },
   "branding": {
-    "pulseLabel": "Aipify platform symbol"
+    "pulseLabel": "Aipify-plattformsymbol"
   },
   "commandBar": {
     "placeholder": "Søk etter hva som helst...",
@@ -116,11 +116,11 @@
     },
     "categories": {
       "customers": "Kunder",
-      "support": "Support",
+      "support": "Kundestøtte",
       "knowledge": "Kunnskap",
-      "skills": "Skills",
+      "skills": "Ferdigheter",
       "actions": "Handlinger",
-      "growthPartners": "Growth Partners",
+      "growthPartners": "Salgspartnere",
       "automations": "Automatiseringer",
       "users": "Brukere",
       "subscriptions": "Abonnementer",
@@ -138,10 +138,10 @@
     "subtitle": "Sikker organisasjonsisolasjon — hver kunde har egne brukere, moduler, Knowledge Center, integrasjoner og revisjonslogger.",
     "loading": "Laster tenant-arkitektur-dashboard…",
     "aipifyCore": "Aipify Core",
-    "knowledgeCenter": "Knowledge Center",
-    "team": "Team",
-    "unonightPilot": "Unonight pilot-tenant",
-    "unonightNote": "Unonight er den første tilkoblede pilotkunden. Aipify forblir en uavhengig SaaS-plattform.",
+    "knowledgeCenter": "Kunnskapssenter",
+    "team": "Teamet",
+    "unonightPilot": "Pilotkunde",
+    "unonightNote": "Den første tilkoblede pilotkunden forblir isolert. Aipify forblir en uavhengig SaaS-plattform.",
     "selectedOrganization": "Valgt organisasjon",
     "role": "Rolle",
     "modulesEnabled": "Aktiverte moduler",
@@ -179,7 +179,7 @@
     "newSinceLogin": "{count} nye supportsaker",
     "unresolvedApprovals": "{count} uløste godkjenninger",
     "states": {
-      "idle": "Online",
+      "idle": "Tilkoblet",
       "working": "Arbeider",
       "attention_needed": "Trenger oppmerksomhet",
       "critical_alert": "Kritisk varsel",
@@ -282,5 +282,13 @@
       "approvalAwaitingAction": "Godkjenning",
       "default": "Varsel"
     }
+  },
+  "personalWorkspace": {
+    "title": "Aipify-kontoen din er klar",
+    "body": "Du kan se produkter, koble til et nettsted senere eller søke om å bli selger. Du trenger ikke et firma for å bruke denne kontoen.",
+    "connectWebsiteLater": "Du kan koble til et nettsted når du er klar.",
+    "openStore": "Se produkter",
+    "becomeSeller": "Bli selger",
+    "askKompis": "Få hjelp av Kompis"
   }
 }

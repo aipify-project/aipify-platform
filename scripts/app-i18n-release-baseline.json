@@ -30391,33 +30391,6 @@
       "enterpriseOrganizationalMemoryEngine.subtitle",
       "enterpriseOrganizationalMemoryEngine.title",
       "enterpriseOrganizationalMemoryEngine.validateKnowledge"
-    ]],
-    ["shell.json", ["es","pl","uk"], [
-      "notificationCenter.archive",
-      "notificationCenter.readStatusRead",
-      "notificationCenter.readStatusUnread"
-    ]],
-    ["shell.json", ["es"], [
-      "notificationCenter.soundOff",
-      "notificationCenter.soundOn",
-      "notificationCenter.soundToggleLabel",
-      "notificationCenter.soundToggleLoadError",
-      "notificationCenter.soundToggleLoading",
-      "notificationCenter.soundToggleRetry",
-      "notificationCenter.soundToggleSaveError",
-      "notificationCenter.soundToggleSaved",
-      "notificationCenter.soundToggleSaving"
-    ]],
-    ["shell.json", ["pl","uk"], [
-      "languageSelector.activeLanguage",
-      "languageSelector.changeLanguage",
-      "languageSelector.label",
-      "languageSelector.openMenu",
-      "languageSelector.retry",
-      "languageSelector.switchFailed",
-      "mobile.closeMenu",
-      "mobile.navigation",
-      "mobile.openMenu"
     ]]
   ]
 }

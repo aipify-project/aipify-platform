@@ -1,36 +1,36 @@
 {
   "sidebar": {
-    "plan": "Business Plan",
-    "workspaceControlCenter": "Workspace Control Center",
+    "plan": "Forretningsplan",
+    "workspaceControlCenter": "Arbejdsområde",
     "customerProfile": "Kundeforhold",
     "customerSupport": "Kundeservice"
   },
   "topbar": {
-    "notifications": "Notifications",
-    "companySelector": "Select company",
-    "profileFallback": "User",
-    "companyFallback": "Company",
+    "notifications": "Notifikationer",
+    "companySelector": "Vælg virksomhed",
+    "profileFallback": "Bruger",
+    "companyFallback": "Virksomhed",
     "contactSupport": "Kontakt support"
   },
   "search": "Søg moduler, indstillinger og handlinger...",
   "navSearch": {
     "hint": "Søg i menuen",
-    "compactToggle": "Compact navigation",
-    "results": "Search results",
+    "compactToggle": "Kompakt navigation",
+    "results": "Søgeresultater",
     "noResults": "Ingen resultater"
   },
   "roles": {
     "owner": "Ejer",
-    "admin": "Admin",
-    "support": "Support",
-    "staff": "Staff",
-    "read_only": "Read Only",
-    "super_admin": "Super Admin",
-    "platform_support": "Platform Support",
-    "manager": "Manager",
-    "growth_partner": "Growth Partner",
-    "moderator": "Moderator",
-    "member": "Member"
+    "admin": "Administrator",
+    "support": "Kundesupport",
+    "staff": "Medarbejder",
+    "read_only": "Læseadgang",
+    "super_admin": "Superadministrator",
+    "platform_support": "Platformsupport",
+    "manager": "Leder",
+    "growth_partner": "Salgspartner",
+    "moderator": "Ordensansvarlig",
+    "member": "Medlem"
   },
   "signOut": "Log ud",
   "languageSelector": {
@@ -50,10 +50,10 @@
     "workspace": "Arbejdsområde:",
     "poweredBy": "Drevet af",
     "licensedTo": "Licenseret til:",
-    "plan": "Plan:",
+    "plan": "Pakke:",
     "subscription": "Abonnement:",
-    "status": "Status:",
-    "version": "Version:",
+    "status": "Tilstand:",
+    "version": "Udgave:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktiv",
     "statusGrace": "Henstandsperiode",
@@ -74,14 +74,14 @@
     "openSellerApplication": "Åbn sælgeransøgning"
   },
   "branding": {
-    "pulseLabel": "Aipify platform symbol"
+    "pulseLabel": "Aipify-platformsymbol"
   },
   "commandBar": {
     "placeholder": "Søg efter hvad som helst...",
     "close": "Luk kommandolinjen",
     "noResults": "Ingen matchende kommandoer eller destinationer.",
     "sections": {
-      "navigation": "Navigation",
+      "navigation": "Navigering",
       "action": "Handlinger",
       "search": "Søgeresultater",
       "recommendation": "Anbefalinger",
@@ -107,7 +107,7 @@
       "viewFailedWorkflows": "Vis mislykkede arbejdsgange",
       "launchInstallWizard": "Start installationsguide",
       "generateExecutiveReport": "Generer executive-rapport",
-      "findGrowthPartners": "Find Growth Partners",
+      "findGrowthPartners": "Find salgspartnere",
       "superAdminAudit": "Åbn Super Admin-revision",
       "searchKnowledgeCenter": "Søg i Knowledge Center",
       "inviteGrowthPartner": "Inviter Growth Partner",
@@ -116,11 +116,11 @@
     },
     "categories": {
       "customers": "Kunder",
-      "support": "Support",
+      "support": "Kundesupport",
       "knowledge": "Viden",
-      "skills": "Skills",
+      "skills": "Færdigheder",
       "actions": "Handlinger",
-      "growthPartners": "Growth Partners",
+      "growthPartners": "Salgspartnere",
       "automations": "Automatiseringer",
       "users": "Brugere",
       "subscriptions": "Abonnementer",
@@ -138,10 +138,10 @@
     "subtitle": "Sikker organisationsisolation — hver kunde har egne brugere, moduler, Knowledge Center, integrationer og revisionslogge.",
     "loading": "Indlæser tenant-arkitektur-dashboard…",
     "aipifyCore": "Aipify Core",
-    "knowledgeCenter": "Knowledge Center",
-    "team": "Team",
-    "unonightPilot": "Unonight pilot-tenant",
-    "unonightNote": "Unonight er den første tilsluttede pilotkunde. Aipify forbliver en uafhængig SaaS-platform.",
+    "knowledgeCenter": "Videnscenter",
+    "team": "Teamet",
+    "unonightPilot": "Pilotkunde",
+    "unonightNote": "Den første tilsluttede pilotkunde forbliver isoleret. Aipify forbliver en uafhængig SaaS-platform.",
     "selectedOrganization": "Valgt organisation",
     "role": "Rolle",
     "modulesEnabled": "Aktiverede moduler",
@@ -179,7 +179,7 @@
     "newSinceLogin": "{count} nye supportsager",
     "unresolvedApprovals": "{count} uløste godkendelser",
     "states": {
-      "idle": "Online",
+      "idle": "Forbundet",
       "working": "Arbejder",
       "attention_needed": "Kræver opmærksomhed",
       "critical_alert": "Kritisk alarm",
@@ -268,7 +268,7 @@
     "ariaBell": "Åbn notifikationer",
     "ariaUnread": "Åbn notifikationer, {count} ulæste",
     "levels": {
-      "informational": "Information",
+      "informational": "Informativ",
       "important": "Vigtigt",
       "action_required": "Handling påkrævet",
       "critical": "Kritisk"
@@ -282,5 +282,13 @@
     "readStatusUnread": "Ulæst",
     "readStatusRead": "Læst",
     "archive": "Arkivér"
+  },
+  "personalWorkspace": {
+    "title": "Din Aipify-konto er klar",
+    "body": "Du kan se produkter, tilslutte et website senere eller ansøge om at blive sælger. En virksomhed er ikke påkrævet for at bruge denne konto.",
+    "connectWebsiteLater": "Du kan tilslutte et website, når du er klar.",
+    "openStore": "Se produkter",
+    "becomeSeller": "Bliv sælger",
+    "askKompis": "Få hjælp af Kompis"
   }
 }

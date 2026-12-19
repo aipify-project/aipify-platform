@@ -1,0 +1,75 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_YES_PACK
+Owner: Agent 2
+This pack is a request only. It is not an owner YES.
+Protected SQL is not applied. Apply Staging first, then this Production pack after a separate YES.
+
+Environment: Production Core qbcqoixhrvhnuwphefvw
+
+Commit with candidates: 3ee0a6c4e6a8395d143276916bd125adb29a2a53
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3ee0a6c4e6a8395d143276916bd125adb29a2a53/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.recovery.sql
+
+Apply order:
+1. Customer lifecycle mutations
+2. Recategorize remaining internal website verification customer from staging to internal
+3. Customer-success operating scope
+4. Customer registry operating scope
+5. Unused Production test-account cleanup
+
+YES token requested: YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
+
+1. Customer lifecycle mutations
+Forward: docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
+SHA256: 2e47f42cf67f3a3911f7789083a32f64e871c1646ef6f8461155f26912582871
+Rollback: docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
+SHA256: 8ee734fcb2d9449838b9ad8061ad5aae967be9bf252716b1763597ae33ddb735
+Effect: expands customers.status to include suspended and archived; Super Admin lifecycle RPC; APP deny for suspended/cancelled/archived, not paused.
+Verify: Super Admin lifecycle persist + reload; billing pause still allows APP recovery; protected platform company is rejected.
+
+2. Internal website recategorize
+Forward: docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.sql
+SHA256: 0c00a6f163a928efdedabdb51c299194457635b89f8251243c3fb4b8ddae14f3
+Rollback: docs/platform/sql-candidates/production_internal_website_staging_recategorize_v1.rollback.sql
+SHA256: f50b10c839433bf0ee5218ae2a35bef0e5f259b4097099f708a31f04d848d7f1
+Effect: sets AIP-000003 environment_type from staging to internal. Does not delete the domain or installation.
+
+3. Customer-success operating scope
+Forward: docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.sql
+SHA256: cbbb8743bbaf8db62df0ddabd6facca81579183946d90a2eee71359c0cf42f8f
+Rollback: docs/platform/sql-candidates/platform_customer_success_operating_scope_v1.rollback.sql
+SHA256: 390a62b07a6319e95c42ff9fef5a56ba3d656c16e3e0d67ae70c5a38560d9c78
+Effect: operating success overview excludes staging/internal, cancelled/archived, and leftover [removed] rows.
+
+4. Customer registry operating scope
+Forward: docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.sql
+SHA256: 20ecc71e029bbeaebdcebd477131b8366c9a1c57586bb04bc3c0fff369c34cbd
+Rollback: docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.rollback.sql
+SHA256: 0b206dc308357dbd3f38b86d9d2adcaca16edfb685e87520897f7dabec333607
+Effect: keeps seller-only and staging/internal filters; keeps cancelled/archived rows in the payload for Archive/Suspended tabs; ordinary KPI totals exclude cancelled/archived.
+
+5. Unused Production test-account cleanup
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.sql
+SHA256: ac96f9180b2c9790c4c37c587a0daa398972066fb9586da2bd9872eb31bb7a0b
+Recovery: docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.recovery.sql
+SHA256: bf3a97bdc5c7b5080486355ada60d6c058bc10bf8140a2da241d629cc7b67a16
+Effect: permanently deletes 8 unused Production customer fixtures plus the owner-selected leftover auth/company identity matched by verified IDs. Preserves AIP-000001, AIP-000002, AIP-000003, platform companies, invoices of preserved customers, and the commercial demo fixture. Aborts if invoices, domains, restrict dependents, or preserved customers appear in the target set.
+Verify: target customer numbers absent; leftover auth id absent; preserved customers remain; no [removed] rename remains as a substitute for delete.
+Recovery: restore from the Production backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
+
+Preserved:
+- Paying customer AIP-000001
+- Platform company AIP-000002
+- Internal website verification AIP-000003
+- SUPER/Platform/admin/service/SMTP/work accounts
+- Commercial demo fixture while commercial delivery still needs it
+
+No live mail, payments, or Auth-policy changes are authorized by this pack.

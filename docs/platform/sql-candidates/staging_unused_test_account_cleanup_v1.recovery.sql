@@ -1,0 +1,4 @@
+-- Recovery for staging_unused_test_account_cleanup_v1.
+-- Permanent delete cannot be reconstructed from this repository.
+-- If apply fails, the DO block aborts.
+-- If apply succeeded and must be reversed, restore from the Staging backup taken immediately before apply.
