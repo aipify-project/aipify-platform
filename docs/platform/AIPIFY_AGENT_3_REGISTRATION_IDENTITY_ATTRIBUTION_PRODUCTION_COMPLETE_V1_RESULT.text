@@ -7,7 +7,28 @@ FREE_TO_SELLER_AND_PRODUCT_PASS=false
 COUNTRY_GUIDANCE_CONNECTED_PASS=false
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
-origin/main at this write: f9b1288b6 (#1188). Ordinary #1184 and #1189 remain on main.
+
+CURRENT RELEASE
+origin/main: ce2c3a4ac356e69b4c0478ba58e8b8e402c90aba
+PR: https://github.com/aipify-project/aipify-platform/pull/1192
+Feature commits: 74f42d532, 0a622979e
+Production app: dpl_H85s1MnHNirCtKwEXNQy5CntTJk3 → https://app.aipify.ai
+Production marketing: dpl_9rZbDkeDY8VnbHmiJYJ1uSdrVExw → https://aipify.ai and https://www.aipify.ai
+Live smoke: 2026-12-19T11:55:07Z
+VISUAL_QA=BLOCKED (browser session unavailable)
+
+LIVE SMOKE 11:55Z
+- app.aipify.ai/api/app/growth-recommendations unauth 401 Unauthorized in 0.32s
+- app.aipify.ai/api/app/bind-registration-source unauth 401 Unauthorized
+- unauth /app 307 /login?next=%2Fapp
+- aipify.ai/?lang=no 200, marketing deploy id present, Bli selger present
+- aipify.ai/growth-partners?lang=no 200 with apply
+- invalid CSP /r/csp-abcdefghijkl 200 unavailable, no Buddy Web, no session cookie
+- /activate 200, /auth/setup 200
+- unauth seller signup 401 Authentication required
+- unauth invite accept 401 Unauthorized
+
+These HTTP checks are not journey GREEN.
 
 JOURNEY MATRIX
 1. Aipify.ai free account — PARTIAL
@@ -51,9 +72,10 @@ JOURNEY MATRIX
    Employee invite mail remains disconnected.
 
 SECTION 9 ADDITION
-Ordinary APP cards, Platform announcement placement/CTA fields, allowlisted destinations, and country guidance are implemented.
+Ordinary APP cards, Platform announcement placement/CTA fields, allowlisted destinations, and country guidance are live on both Production aliases.
 Published Platform content cannot be read by APP until YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 is applied.
 Until then APP uses localized canonical guidance, not a fake Platform publication.
+Authenticated APP recommendation UI was not owner-verified in this run.
 
 SEPARATION
 Direct Aipify customers, seller-only applicants, and APP merchant sellers remain separate contracts.
@@ -67,3 +89,14 @@ No protected SQL applied. No Production test accounts. No Unonight application s
 PERMANENT RULE
 Anchored in AGENTS.md and .cursor/rules/aipify-connected-functional-production-live.mdc
 This is not an owner YES for protected SQL, Auth-policy, secrets, Stripe, real mail, or real payments.
+
+OWNER LIVE TEST PLAN
+1. Sign in with an authorized free account, with and without a website, and open /app. Confirm personal workspace, seller/product cards, country guidance, logout/login/reload, and no Organization not linked.
+2. Open /growth-partners#apply while signed in and complete one authorized application. Confirm prompt auth errors, Core persist, confirmation mail, and Platform list. Do not use Unonight or deleted accounts.
+3. After owner YES for the listed SQL packs, retest invite accept email bind, employee /auth/setup, published APP recommendations, and remaining merchant/paid journeys.
+
+REMAINING OWNER YES
+- YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1
+- YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V1
+- YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1
+- earlier GP link certification gate, checkout activation store, seller decide writer, paid checkout, employee invite mail, merchant publish/sales-link writes
