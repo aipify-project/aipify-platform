@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { AcademyDashboardPanel } from "@/components/app/academy";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -15,6 +16,16 @@ export default async function AcademyPage() {
   const t = createTranslator(dict);
   const p = "customerApp.aipifyAcademy";
   const studio = "customerApp.academyStudio";
+  const access = await resolveCommercialPanelAccess({
+    prefer: "auto",
+    includeMembershipSummary: false,
+  });
+  const sellerOnly =
+    access.kind === "allowed" &&
+    (access.source === "tenant_seller" ||
+      access.source === "csp" ||
+      access.source === "growth");
+  const showStudio = !sellerOnly;
 
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
@@ -23,12 +34,14 @@ export default async function AcademyPage() {
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t(`${p}.title`)}</h1>
           <p className="mt-2 text-gray-600">{t(`${p}.subtitle`)}</p>
         </div>
-        <Link
-          href="/app/academy/studio"
-          className="inline-flex h-10 items-center rounded-lg bg-[#7C3AED] px-4 text-sm font-medium text-white hover:bg-[#6D28D9]"
-        >
-          {t(`${studio}.title`)}
-        </Link>
+        {showStudio ? (
+          <Link
+            href="/app/academy/studio"
+            className="inline-flex h-10 items-center rounded-lg bg-[#7C3AED] px-4 text-sm font-medium text-white hover:bg-[#6D28D9]"
+          >
+            {t(`${studio}.title`)}
+          </Link>
+        ) : null}
       </div>
       <Suspense
         fallback={

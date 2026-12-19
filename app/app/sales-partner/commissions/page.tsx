@@ -2,13 +2,16 @@ import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import {
   isMerchantSellerAccess,
-  MERCHANT_SELLER_HOME_PATH,
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { SalesPartnerSellerCommissionLedgerPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSellerCommissionLedgerPanel";
 
 /**
  * Commission / earnings / monthly history / payouts overview.
- * Tenant commercial → sales hub. CSP → thin-host settlement (bank edit stays on profile).
+ * Tenant commercial → sales hub. Company sellers see their own merchant ledger.
+ * CSP → thin-host settlement (bank edit stays on profile).
  */
 export default async function SalesPartnerCommissionsPage() {
   const access = await resolveCommercialPanelAccess();
@@ -23,7 +26,22 @@ export default async function SalesPartnerCommissionsPage() {
     redirect("/app/sales-partner/sales?tab=commissions");
   }
   if (isMerchantSellerAccess(access)) {
-    redirect(MERCHANT_SELLER_HOME_PATH);
+    const locale = await getLocale();
+    const labels = await getSalesPartnerCommercialLabels(locale);
+    return (
+      <SalesPartnerSellerCommissionLedgerPanel
+        locale={locale}
+        labels={{
+          title: labels.salesHubCtaViewCommissions,
+          emptyTitle: labels.salesHubEmptyCommissionsTitle,
+          emptyBody: labels.salesHubEmptyCommissionsBody,
+          unavailable: labels.salesHubDataUnavailable,
+          retry: labels.retry,
+          unverified: labels.salesHubDataUnavailable,
+          settlementsTitle: labels.salesHubCtaSettlements,
+        }}
+      />
+    );
   }
 
   const PartnersSettlement = (await import("@/app/partners/settlement/page")).default;

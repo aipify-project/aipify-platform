@@ -46,13 +46,13 @@ export default async function SalesPartnerProductsAdminPage() {
     supabase,
     companies: authorizedCompanies,
   });
-  const suspended =
+  const aipifySuspended =
     catalog.aipifyLifecycle === "suspended_or_revoked" ||
     catalog.partnerStatus === "suspended" ||
     catalog.partnerStatus === "rejected" ||
     catalog.partnerStatus === "terminated";
   const sellerActive =
-    !suspended && (catalog.sellerActive || authorizedCompanies.length > 0);
+    authorizedCompanies.length > 0 || (!aipifySuspended && catalog.sellerActive);
 
   return (
     <Suspense

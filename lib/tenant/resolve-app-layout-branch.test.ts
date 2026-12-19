@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  isAcademyLearnerSurface,
   isGrowthPartnerAppSurface,
   isPersonalWorkspaceSurface,
   isSalesPartnerAppSurface,
@@ -41,7 +42,12 @@ assert.equal(isSalesPartnerInviteAcceptSurface("/app/sales-partner"), false);
 assert.equal(isGrowthPartnerAppSurface("/app/growth-partner"), true);
 assert.equal(isGrowthPartnerAppSurface("/app/growth-partner/training"), true);
 assert.equal(isGrowthPartnerAppSurface("/app/settings"), false);
+assert.equal(isAcademyLearnerSurface("/app/academy"), true);
+assert.equal(isAcademyLearnerSurface("/app/academy/studio"), false);
 assert.equal(isSellerAppSurface("/app/growth-partner"), true);
+assert.equal(isSellerAppSurface("/app/academy"), true);
+assert.equal(isSellerAppSurface("/app/academy/courses/course-1"), true);
+assert.equal(isSellerAppSurface("/app/academy/studio"), false);
 assert.equal(isPersonalWorkspaceSurface("/app"), true);
 assert.equal(isPersonalWorkspaceSurface("/app/store"), true);
 assert.equal(isPersonalWorkspaceSurface("/app/executive"), false);

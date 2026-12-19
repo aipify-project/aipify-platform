@@ -46,7 +46,13 @@
       "salesPartnerCommercial.recruitment.saveBlocked",
       "salesPartnerCommercial.recruitment.publishBlocked",
       "salesPartnerCommercial.sellerCommissionTerms.saveBlocked",
-      "salesPartnerCommercial.sellerCommissionTerms.publishBlocked"
+      "salesPartnerCommercial.sellerCommissionTerms.publishBlocked",
+      "salesPartnerCommercial.sellerCommissionTerms.activationTitle",
+      "salesPartnerCommercial.sellerCommissionTerms.activationBody",
+      "salesPartnerCommercial.sellers.inviteWriterBlocked",
+      "salesPartnerCommercial.sellers.applicationWriterBlocked",
+      "salesPartnerCommercial.settings.badgeNotActivated",
+      "salesPartnerCommercial.settings.badgeRequiresActivation"
     ],
     "shell.json": [
       "personalWorkspace.title",

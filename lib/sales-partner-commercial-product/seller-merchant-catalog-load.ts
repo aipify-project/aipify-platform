@@ -159,13 +159,6 @@ export async function loadSellerMerchantCatalogForPanel(input: {
   const overviewRpc = await callCspRpc(input.supabase, "csp_get_partner_overview");
   const overview = overviewRpc.ready ? parsePartnerOverview(overviewRpc.data) : null;
   const partnerStatus = overview?.partnerStatus ?? liveStatus;
-  if (
-    partnerStatus === "suspended" ||
-    partnerStatus === "rejected" ||
-    partnerStatus === "terminated"
-  ) {
-    return empty;
-  }
   const partnerApproved =
     partnerStatus === "approved" ||
     partnerStatus === "active" ||

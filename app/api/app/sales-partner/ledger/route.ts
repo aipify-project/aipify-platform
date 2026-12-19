@@ -7,6 +7,8 @@ import {
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { createClient } from "@/lib/supabase/server";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { loadSellerMerchantLedgerForPanel } from "@/lib/sales-partner-commercial-product/seller-merchant-ledger-load";
 import {
   MERCHANT_LEDGER_CORE_READY,
   resolveMerchantLedgerStatus,
@@ -74,6 +76,40 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+    const panelAccess = await resolveCommercialPanelAccess({
+      prefer: "auto",
+      includeMembershipSummary: false,
+    });
+    if (panelAccess.kind === "allowed" && panelAccess.source === "tenant_seller") {
+      const loaded = await loadSellerMerchantLedgerForPanel({ supabase });
+      if (!loaded.ok) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: loaded.reason,
+            rows: [],
+            sellerOverview: null,
+          },
+          {
+            status: loaded.reason === "unavailable" ? 503 : 403,
+            headers: { "Cache-Control": "no-store" },
+          },
+        );
+      }
+      return NextResponse.json(
+        {
+          ok: true,
+          access_source: "tenant_seller",
+          sellerOverview: {
+            definition: "merchant_seller_overview_v1",
+            events: loaded.events,
+            settlements: loaded.settlements,
+          },
+        },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    }
 
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;

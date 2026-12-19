@@ -17,6 +17,8 @@ import {
   type SalesPartnerPrivateMaterialCategory,
 } from "@/lib/shared-marketing/private-storage-contract";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { authorizePublishedMerchantMaterialDownloadForSeller } from "@/lib/sales-partner-commercial-product/seller-merchant-materials-load";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -173,33 +175,67 @@ export async function GET(request: Request) {
     }
 
     const supabase = await createClient();
-    const { data, error } = await supabase.rpc("authorize_sales_partner_merchant_material_download", {
-      p_material_id: materialId,
-    });
-    if (error) {
-      return NextResponse.json(
-        { error: "authorize_rpc_unavailable", detail: error.message },
-        { status: 503, headers: NO_STORE },
-      );
+    let storagePath: string | null = null;
+    let mimeType: string | null = null;
+    let originalFilename: string | null = null;
+
+    if (access.source === "tenant_seller") {
+      const sellerAuthz = await authorizePublishedMerchantMaterialDownloadForSeller({
+        supabase,
+        materialId,
+      });
+      if (!sellerAuthz.ok) {
+        return NextResponse.json(
+          { error: sellerAuthz.reason },
+          { status: sellerAuthz.reason === "unavailable" ? 503 : 403, headers: NO_STORE },
+        );
+      }
+      storagePath = sellerAuthz.storage_path;
+      mimeType = sellerAuthz.mime_type;
+      originalFilename = sellerAuthz.original_filename;
+    } else {
+      const { data, error } = await supabase.rpc("authorize_sales_partner_merchant_material_download", {
+        p_material_id: materialId,
+      });
+      if (error) {
+        return NextResponse.json(
+          { error: "authorize_rpc_unavailable", detail: error.message },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+
+      const authz = (data ?? {}) as {
+        ok?: boolean;
+        reason?: string;
+        storage_path?: string;
+        mime_type?: string;
+        original_filename?: string;
+      };
+      if (!authz.ok || !authz.storage_path) {
+        return NextResponse.json(
+          { error: authz.reason ?? "download_forbidden" },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+      storagePath = authz.storage_path;
+      mimeType = authz.mime_type ?? null;
+      originalFilename = authz.original_filename ?? null;
     }
 
-    const authz = (data ?? {}) as {
-      ok?: boolean;
-      reason?: string;
-      storage_path?: string;
-      mime_type?: string;
-      original_filename?: string;
-    };
-    if (!authz.ok || !authz.storage_path) {
-      return NextResponse.json(
-        { error: authz.reason ?? "download_forbidden" },
-        { status: 403, headers: NO_STORE },
-      );
+    if (!storagePath) {
+      return NextResponse.json({ error: "download_forbidden" }, { status: 403, headers: NO_STORE });
     }
 
-    const signed = await supabase.storage
-      .from(SALES_PARTNER_PRIVATE_STORAGE.bucket)
-      .createSignedUrl(authz.storage_path, SALES_PARTNER_PRIVATE_SIGNED_URL_TTL_SECONDS);
+    let signed;
+    try {
+      const storageClient =
+        access.source === "tenant_seller" ? createServiceRoleClient() : supabase;
+      signed = await storageClient.storage
+        .from(SALES_PARTNER_PRIVATE_STORAGE.bucket)
+        .createSignedUrl(storagePath, SALES_PARTNER_PRIVATE_SIGNED_URL_TTL_SECONDS);
+    } catch {
+      return NextResponse.json({ error: "unavailable" }, { status: 503, headers: NO_STORE });
+    }
 
     if (signed.error || !signed.data?.signedUrl) {
       return NextResponse.json({ error: "signed_download_failed" }, { status: 503, headers: NO_STORE });
@@ -210,9 +246,9 @@ export async function GET(request: Request) {
         found: true,
         signed_url: signed.data.signedUrl,
         ttl_seconds: SALES_PARTNER_PRIVATE_SIGNED_URL_TTL_SECONDS,
-        mime_type: authz.mime_type ?? null,
-        original_filename: authz.original_filename ?? null,
-        path: authz.storage_path,
+        mime_type: mimeType,
+        original_filename: originalFilename,
+        path: storagePath,
       },
       { headers: NO_STORE },
     );
