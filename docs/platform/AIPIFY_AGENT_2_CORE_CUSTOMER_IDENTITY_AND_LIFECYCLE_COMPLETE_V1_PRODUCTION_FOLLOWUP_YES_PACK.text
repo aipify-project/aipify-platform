@@ -31,6 +31,7 @@ Staging evidence
 - Staging lacks trg_customers_environment_type_immutable. Recategorize V2 was not invented on Staging.
 - Staging cannot host the Production Academy/seller overlap. Representative environment: Production Core live reads.
 - Production recheck: AIP-000003 remains staging with 1 domain; immutable trigger remains enabled; 8 cleanup targets remain; leftover identity remains; 3 suspended seller relations remain; paying customer APP remains ready.
+- Owner recheck after leftover deletion confirmation: leftover match is the already approved auth/company IDs; leftover has 0 CSP profiles, 0 Academy attempts, and 0 product certificates; leftover still holds a cancelled growth-partner membership. Unchanged recategorize V1 was retried and again failed closed. Unchanged cleanup V1 was not applied. Logical identity snapshot taken. Physical backup remains 2026-12-19T05:26:11Z.
 
 1. Internal website recategorize V2
 Forward: docs/platform/sql-candidates/production_internal_website_staging_recategorize_v2.sql
