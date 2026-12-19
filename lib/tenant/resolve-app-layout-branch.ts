@@ -32,8 +32,22 @@ export function isGrowthPartnerAppSurface(pathname: string | null | undefined): 
   return pathname === "/app/growth-partner" || pathname.startsWith("/app/growth-partner/");
 }
 
+/** Company sellers take required sales courses without a paid APP organization. */
+export function isAcademyLearnerSurface(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return (
+    pathname === "/app/academy" ||
+    pathname.startsWith("/app/academy?") ||
+    pathname.startsWith("/app/academy/courses/")
+  );
+}
+
 export function isSellerAppSurface(pathname: string | null | undefined): boolean {
-  return isSalesPartnerAppSurface(pathname) || isGrowthPartnerAppSurface(pathname);
+  return (
+    isSalesPartnerAppSurface(pathname) ||
+    isGrowthPartnerAppSurface(pathname) ||
+    isAcademyLearnerSurface(pathname)
+  );
 }
 
 /** Personal/base APP surfaces that do not require a paid company workspace. */

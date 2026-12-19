@@ -9,6 +9,7 @@ import {
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { createClient } from "@/lib/supabase/server";
 import { MERCHANT_MATERIALS_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/merchant-materials-gate";
+import { loadPublishedMerchantMaterialsForSeller } from "@/lib/sales-partner-commercial-product/seller-merchant-materials-load";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -17,6 +18,7 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
  *
  * tenant_commercial → empty tenant materials until program materials Core is LIVE
  *   (never CSP/Aipify Growth Partner design proposals).
+ * tenant_seller → published materials for authorized companies only.
  * csp/growth → existing CSP materials spine (published only).
  * Upload/publish remain fail-closed until separate MM YES tokens.
  */
@@ -46,6 +48,36 @@ export async function GET(request: Request) {
           entitlement_state: access.entitlementState,
         },
         { status: 403, headers: NO_STORE },
+      );
+    }
+
+    if (access.source === "tenant_seller") {
+      const supabase = await createClient();
+      const loaded = await loadPublishedMerchantMaterialsForSeller({ supabase });
+      if (!loaded.ok) {
+        return NextResponse.json(
+          {
+            error: loaded.reason,
+            found: false,
+            materials: [],
+            writes_activated: false,
+            access_source: access.source,
+          },
+          { status: loaded.reason === "unavailable" ? 503 : 403, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        {
+          found: true,
+          materials: loaded.materials,
+          favorite_ids: [],
+          personal_sales_link: null,
+          access_source: access.source,
+          program_id: access.programId,
+          writes_activated: false,
+          notice: "tenant_seller_published_materials",
+        },
+        { headers: NO_STORE },
       );
     }
 

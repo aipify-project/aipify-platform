@@ -111,6 +111,10 @@ export function SalesPartnerMaterialsLibraryPanel({ labels }: Props) {
         fetch("/api/app/sales-partner/materials", { credentials: "same-origin", cache: "no-store" }),
         fetch("/api/shared-marketing/registry", { credentials: "same-origin", cache: "no-store" }),
       ]);
+      if (!matRes.ok) {
+        setPhase("error");
+        return;
+      }
       const mat = (await matRes.json().catch(() => null)) as {
         materials?: MaterialRow[];
         writes_activated?: boolean;
