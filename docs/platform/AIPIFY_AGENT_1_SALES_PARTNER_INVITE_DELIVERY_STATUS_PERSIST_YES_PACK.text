@@ -31,3 +31,15 @@ YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 
 Do not apply this pack without the exact tokens.
 Do not send Production invitation email.
+
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_DELIVERY_STATUS_PERSIST_YES_PACK.text
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+GITHUB_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.sql
+GITHUB_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.rollback.sql
+GITHUB_VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.verify.sql

@@ -35,3 +35,15 @@ Resend acceptance is not inbox receipt.
 
 Do not set Production send flags in this preparation.
 Do not send Production invitation email.
+
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB_PREP:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_PREP.text
+GITHUB_TRANSPORT:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/lib/sales-partner-commercial-product/seller-invite-production-transport.ts
+GITHUB_ONCE_ROUTE:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/app/api/app/sales-partner/sellers/invite/production-transport-once/route.ts
+GITHUB_INVITE_ROUTE:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/app/api/app/sales-partner/sellers/invite/route.ts
+GITHUB_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK.text

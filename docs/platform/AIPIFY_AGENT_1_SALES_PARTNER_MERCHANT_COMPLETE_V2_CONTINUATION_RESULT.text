@@ -105,4 +105,23 @@ REMAINING
 - YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION before any Production send
 - legitimate Production seller membership from invite-accept or application-approve
 
+APP i18n release gate vs origin/main 6188c3463: PASS · 0 new · 0 resolved · 83990 known missing.
+Strict global validate:app-i18n: FAIL existing es/pl/uk debt.
+
 OVERALL_COMPLETE=false
+
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+GITHUB_PERSIST_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.sql
+GITHUB_PERSIST_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.rollback.sql
+GITHUB_PERSIST_VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.verify.sql
+GITHUB_PERSIST_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_DELIVERY_STATUS_PERSIST_YES_PACK.text
+GITHUB_EMAIL_PREP:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_PREP.text
+GITHUB_EMAIL_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK.text

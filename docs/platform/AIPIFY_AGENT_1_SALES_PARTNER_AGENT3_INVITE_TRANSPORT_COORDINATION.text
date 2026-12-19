@@ -16,4 +16,8 @@ Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
 
 Agent 3 does not apply invite SQL or arm invite transport.
 
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT3_INVITE_TRANSPORT_COORDINATION.text
+
 END OF COORDINATION NOTE.
