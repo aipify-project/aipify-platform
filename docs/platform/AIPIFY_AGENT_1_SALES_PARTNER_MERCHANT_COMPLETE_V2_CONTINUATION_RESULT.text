@@ -3,44 +3,46 @@ Owner: Agent 1 | 2026-12-19
 OVERALL_COMPLETE=false
 Feature owner: PARTNERS / tenant commercial APP
 
-Approved tokens executed:
+Approved tokens executed earlier:
 - YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
 - YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
 - YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
 
-Checksums MATCH approved packs before apply.
+Independent Staging re-verify 19.12.2026 after origin/main b1e613a8e:
+checksums MATCH. No Production SQL applied in this pass.
 
 ================================================================================
-1. STAGING DUAL-KEY MODULE PROJECTION
+1. STAGING DUAL-KEY MODULE PROJECTION — FUNCTIONAL PASS
 ================================================================================
 Environment: auedugihkduoaikfusqe
 SQL SHA256: ee2b102285cc001964cc59774b3e7e8d96e3c0a512be8fb7e2cc4b3bf6e16191
+Rollback SHA256: b55d1a9b4ced3dd7fc1f6a65eb3d3cad8c43dc5730b8b3a518b87ecf5eba88f4
+Verify SHA256: e2531659fca5d4434ae2d28206d44ce5e27842b9580bbb481fb8ebdfac24efba
 
-First apply rolled back: isolated tenant B program existed without customers parent.
-Restored isolated Staging customer/organization parents for b002 only. No membership,
-terms, landing, sales, or payment writes. Second apply succeeded.
-
-Verify:
+Live re-verify:
 - helper_accepts_both_keys=true
 - helper_requires_only_paid_key=false
 - activate_calls_projection=true · activate_canonical=true · activate_reuses_existing_program=true
 - stored program_key remains tenant_commercial on all three Staging commercial programs
-- module_rows enabled/licensed for a001, b002, 063c
+- duplicate_owner_programs=0
+- helper invoke for a001, b002 and 063c left module rows enabled/licensed
+- license snapshots ok/active for a001 and 063c
 Preserved: memberships=8 · demo terms v2 · demo published products=2
 Capacity a001 10/3/7 · 063c 100/2/98
 
-Production projection was not applied.
+Production projection remains unapplied: helper still paid-key only.
 
 ================================================================================
-2. STAGING WAITLIST V2
+2. STAGING WAITLIST V2 — FUNCTIONAL PASS
 ================================================================================
 Environment: auedugihkduoaikfusqe
 SQL SHA256: 4ce2a0ea40e46d85738eedddb179afb90bad13ee9ec092b6618de9f8aca910b4
+Rollback SHA256: 87edef9fad18049543bf71d1429015522bd2752801b3668a2b2d92e00db95d86
 
-LIVE: waitlist status allowed · create informational capacity · accept waitlist ·
-decide waitlist · identity trigger preserved · applicant_auth_user_id preserved
+Object re-verify LIVE: waitlist status · create informational capacity · accept waitlist ·
+decide waitlist · identity trigger · canonical helper.
 
-Functional journey PASS:
+Functional journey re-run PASS:
 - invite create at full capacity persists
 - duplicate pending invitation prevented
 - accept at capacity writes waitlist · does not consume a seat
@@ -49,23 +51,32 @@ Functional journey PASS:
 - org isolation: outsider cannot invite or decide
 - promotion via activate_sales_partner_seller_seat after a seat frees
 - second waitlist remains until another seat frees
-- cleanup restored memberships=8 · capacity 10/3 · pending invites unchanged
+- cleanup restored memberships=8 · capacity 10/3 · pending invites unchanged · waitlist_left=0
 
-Production waitlist was not applied.
-
-================================================================================
-3. PRODUCTION VARIANTS JSON
-================================================================================
-Environment: qbcqoixhrvhnuwphefvw
-SQL SHA256: 08e3e39f73e35799c3e976b7d77f77982ac486c12a7059c0cc452e26a64ff145
-
-LIVE: variants_json default {"options":[],"variants":[]} · setter · list field
-Preserved: product_count=0 · memberships=1 · owner organization-id row · commission_docs=0
-No Production products, sales, payments, or seller memberships were created.
-APP write flag remains env-gated; this YES authorized SQL, not env changes.
+Production waitlist remains ABSENT.
 
 ================================================================================
-4. AUTHENTICATED JOURNEYS
+3. STAGING INVITATION EMAIL DELIVERY — FUNCTIONAL PASS
+================================================================================
+Staging transport remains Staging-only. Production send remains closed.
+
+Independent Mail.app re-verify of the previously delivered Staging invitation:
+- allowlisted owner mailbox receipt present
+- received 2026-12-18 11:45:09
+- subject includes Staging Recruiting Company branding
+- from Aipify Group AS <partners@aipify.ai>
+- accept path /app/sales-partner/invite/accept present
+- accept URL contains token
+- message currently stored in Trash on that mailbox; original inbox receipt stands
+
+Core invitation row remains delivery_status=not_sent because the writer records
+delivery only through the APP transport path. Inbox receipt, not Core status,
+is the delivery proof. Resend acceptance alone is not sufficient.
+
+No new Production email was sent. No Production membership was inserted.
+
+================================================================================
+4. INDEPENDENT STAGING JOURNEYS RE-RUN
 ================================================================================
 Staging invite → accept → canonical Auth seller membership: PASS
 Staging application → approve → canonical Auth seller membership: PASS
@@ -76,62 +87,20 @@ Product materials authorized seller PASS · other-program packages denied: PASS
 Authorized companies isolation PASS
 Variants monthly+annual and fixed+percent persist, then restore: PASS
 
-Production merchant APP read-only:
-- overview, products empty, waitlist empty, capacity 0/10
-- published terms=0 · landing Draft/unpublished
-- full invite/application journey remains blocked until the merchant publishes terms and landing
-- no Production membership inserted
+Production merchant journey remains blocked until the merchant publishes terms
+and landing. published terms=0 · landing unpublished · active sellers=0.
+No Production terms, landing, sales, payments, or seller memberships were fabricated.
 
 ================================================================================
-5. TEMPORARILY UNAVAILABLE
+5. REMAINING PRODUCTION YES
 ================================================================================
-Production license snapshot remains ok/active/paid_subscription. Core reads completed
-under 1s. The APP Sales Partner layout still used a 4s commercial-lane timeout and
-mapped timeout/RPC failure to TEMPORARILY_UNAVAILABLE. Invite-accept and overview
-share that layout gate.
-
-Ordinary code correction:
-- raise commercial lane timeout to 10s
-- retry once on timeout / rpc_error / service_role_unavailable / panel_access_error
-- treat organization-context database_execution_error as temporarily unavailable,
-  never as unlicensed
-
-Authenticated Production UI this pass loaded overview, products, and waitlist
-without the unavailable notice. Intermittent first-load remains a cold-path risk
-until the ordinary code correction is deployed.
-
-================================================================================
-6. COORDINATION
-================================================================================
-Agent 2: Staging module projection is restored. Demo merchant still has no landing.
-a001 has published landing + terms v2. Production merchant must publish terms and
-landing. Agent 1 will not fabricate that content.
-
-Agent 7: not notified of a Production seller membership because none exists.
-
-================================================================================
-7. REMAINING YES
-================================================================================
+Ready after this Staging re-verify:
 YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_PRODUCTION
 YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_PRODUCTION
+
+Later, after a bounded Production send candidate exists and owner mailbox scope:
 YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 
-OVERALL_COMPLETE=false until remaining functional journeys pass:
+OVERALL_COMPLETE=false until the complete commercial journey passes:
 Production terms/landing publish, Production waitlist/projection, Production email,
 and a legitimate authorized Production seller membership.
-
-GIT_COMMIT_SHA: 5f8a3ed40d2ae2b29e6dab556737e53818a74fae
-GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
-GITHUB_PRODUCTION_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
-GITHUB_AGENT2:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT2_TERMS_LANDING_COORDINATION.text
-GITHUB_AGENT2_HANDOFF:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_STAGING_DEMO_MERCHANT_AGENT2_HANDOFF.text
-GITHUB_PROJECTION_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
-GITHUB_WAITLIST_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
-GITHUB_VARIANTS_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql

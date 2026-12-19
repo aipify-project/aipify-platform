@@ -11,21 +11,20 @@ Already LIVE on Production — do not re-apply:
 - YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
 
 ────────────────────────────────────────
-STAGING PROOF STATUS 19.12.2026
+STAGING PROOF STATUS 19.12.2026 RE-VERIFY
 ────────────────────────────────────────
-- Dual program-key module projection Staging apply + verify PASS
-- Waitlist V2 Staging apply + functional proof PASS
-  (capacity, promotion, duplicate prevention, organization isolation)
+- Dual program-key module projection Staging functional re-verify PASS
+- Waitlist V2 Staging capacity / promotion / duplicate prevention / organization isolation PASS
+- Invitation email Staging inbox receipt re-verified on the allowlisted owner mailbox
 - Variants JSON Staging re-verify PASS
-- Invitation email transport: prior Staging inbox receipt on the allowlisted owner mailbox remains the proof;
-  local re-send was not armed in this pass
+- Independent invite/application identity journeys PASS
 
 ────────────────────────────────────────
 A) DUAL PROGRAM-KEY MODULE PROJECTION — PRODUCTION
 ────────────────────────────────────────
 Prerequisite: Staging apply + proof under
 YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING
-Staging proof: PASS 19.12.2026
+Staging proof: PASS 19.12.2026 re-verify
 
 Production currently uses program_key=tenant_sales_partner_program and already has a module row.
 This candidate still belongs on Production so payment/admin writers reuse either stored key
@@ -49,13 +48,14 @@ SHA256: e2531659fca5d4434ae2d28206d44ce5e27842b9580bbb481fb8ebdfac24efba
 
 Production activate already calls the projection helper. The candidate patches only
 when that call is absent, and still reuses either stored key.
+Rollback restores helper/lookup key filters. Projected module rows are retained.
 
 ────────────────────────────────────────
 B) INVITE CAPACITY + WAITLIST V2 — PRODUCTION
 ────────────────────────────────────────
 Prerequisite: Staging waitlist apply + proof under
 YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING
-Staging proof: PASS 19.12.2026
+Staging proof: PASS 19.12.2026 re-verify
 Production invite writer is already LIVE.
 
 Token (reply exactly):
@@ -71,9 +71,28 @@ Rollback fails closed if waitlist membership rows exist.
 ────────────────────────────────────────
 C) INVITE EMAIL TRANSPORT — PRODUCTION
 ────────────────────────────────────────
-Later / separate. Production send remains closed.
-Token (only after Production writer proof and owner mailbox scope):
+Staging proof: PASS 19.12.2026 Mail.app re-verify of allowlisted owner mailbox receipt.
+Production send remains closed. Current transport code is Staging-gated only.
+A Production send YES must not arm Staging gates on Production.
+
+Token (later / separate; only after bounded Production send candidate and owner mailbox scope):
 YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+
+Approved Staging artifacts (not a Production send apply):
+File: lib/sales-partner-commercial-product/seller-invite-staging-transport.ts
+SHA256: 232c5acf92686a2a1f3c106638604f9f853a21b016c5653965c9d4a5bb567048
+File: app/api/app/sales-partner/sellers/invite/route.ts
+SHA256: 78df5020fe7fc15d2e51cfc07141cfe150da5c307c3635460fa42c446cf398d0
+File: app/api/app/sales-partner/sellers/invite/staging-transport-once/route.ts
+SHA256: 49191b3b8e95205f9e6c09480ef562b47c8db8dc050e6ca5b13fbdf5aa89bea4
+Evidence: scripts/staging/sp-seller-invite-email-transport-evidence.json
+SHA256: cc1ff25600562999eed5769f81c1a7b295d3cbc04ac5bf223195dd7f2d752fd7
+Rollback / recovery: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK.text
+SHA256: 7a2786bd040f57bba1cb5c91472a1e55da1b577547c5907851d4cb98e6630154
+
+Invite writer already LIVE on Production:
+SQL SHA256: 8668b2ab4d97c9928b8848b64eb499da61f9a1ee685227de451c57d6b9e4b706
+Writer rollback SHA256: 903c9993207e2fb198c09d063d75245107bfd21d0598c0e378d129440f1ac949
 
 ────────────────────────────────────────
 ASK
@@ -90,24 +109,3 @@ YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 Do not apply these without the exact tokens.
 Do not rewrite Production owner identity.
 Do not fabricate Production terms, landing, sales, payments, or seller memberships.
-
-GIT_COMMIT_SHA: 5f8a3ed40d2ae2b29e6dab556737e53818a74fae
-GITHUB_PACK:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
-GITHUB_RESULT:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
-GITHUB_PROJECTION_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
-GITHUB_PROJECTION_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.rollback.sql
-GITHUB_PROJECTION_VERIFY:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.verify.sql
-GITHUB_WAITLIST_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
-GITHUB_WAITLIST_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.rollback.sql
-GITHUB_VARIANTS_SQL:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
-GITHUB_VARIANTS_ROLLBACK:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.rollback.sql
-
