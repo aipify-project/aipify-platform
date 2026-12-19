@@ -1,0 +1,264 @@
+AIPIFY_COMMERCIAL_COMPLETE_FINAL_EXECUTION_V1_RESULT
+Date: 2026-12-19
+Coordinator: Agent 1
+Repository: aipify-project/aipify-platform
+Feature owner: PARTNERS / tenant commercial APP
+
+OVERALL_COMPLETE=false
+COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
+OWNER_E2E=FAIL
+OWNER_UI_E2E=NOT_RUN
+
+CODE_LIVE=true
+STAGING_RUNTIME=partial
+PRODUCTION_ACTIVATION=partial
+AUTHENTICATED_UI_E2E=partial
+OWNER_UI_E2E=NOT_RUN
+
+This is the sole consolidated deliverable for the shared completion order.
+Ordinary code was implemented, merged, and deployed. Protected Production
+writes that lacked exact owner YES were not applied. Production terms,
+landing, sales, payments, memberships, issuer identity, and customer facts
+were not fabricated.
+
+================================================================================
+1. MAIN, PR, AND PRODUCTION DEPLOYS
+================================================================================
+origin/main: 62e1b0ef0575197184f9dded7430321328ad81fb
+PR: https://github.com/aipify-project/aipify-platform/pull/1174
+Merge: 62e1b0ef0575197184f9dded7430321328ad81fb
+Feature commit: 6da1097c082c259de840f1638fdb162238da8b43
+
+Included ancestry on this main:
+- PR #1171 Agent 1 merchant/commercial ordinary code
+- PR #1172 Agent 3 public registration / pending seller workspace
+- PR #1173 Agent 7 Academy issuer tenant resolve
+- PR #1174 Agent 1 recruitment identity + seller terms reaccept
+
+Both Production Vercel projects READY on 62e1b0ef0:
+- aipify-platform dpl_6SyLSo6vAxCLQiFcw3HwE7NqizB9 → https://app.aipify.ai
+- aipify-platform-iz5z dpl_41ZLNjr63sRpCzm2c1bZsEa83i3x → https://aipify.ai
+Aliases returned HTTP 200 after deploy.
+
+================================================================================
+2. FUNCTIONAL CHANGES THIS ORDER
+================================================================================
+Agent 1 ordinary code now LIVE:
+- Recruitment preview and public landing show the authorized merchant company
+  name. Platform identity is not substituted when branding is empty.
+- Settings and recruitment reads fall back to the signed-in tenant workspace
+  or licensed-to name when branding is unset.
+- Seller commission terms can be reaccepted through a fail-closed APP route
+  and explicit consent UI, using the existing Core reaccept contract.
+- Unauthenticated POST
+  /api/app/sales-partner/seller-commission-terms/reaccept
+  now returns JSON 401, not HTML not-found.
+
+Agent 1 Core already LIVE on Staging and Production, not replayed:
+- membership identity contract
+- seller invite writer
+- dual-key commercial module projection
+- seller capacity waitlist V2
+- merchant product variants JSON
+
+Agent 2: document routes generate / translate/start / business-languages
+return JSON 401 unauthenticated on LIVE Production. Commission editor
+generate with zero published rates fail-closed on the earlier authenticated
+Production walk. Production merchant terms and landing remain unpublished.
+Current Agent 2 document RESULT still records OVERALL_COMPLETE(DOC)=false.
+
+Agent 3: PR #1172 is on main. Unauthenticated public signup returns JSON 401
+Authentication required promptly. Live Production submit, confirmation mail,
+approval, and seller access were not executed. Latest Agent 3 RESULT still
+records OWNER_E2E=FAIL.
+
+Agent 7: PR #1173 is on main. Unauthenticated GET
+/api/academy-studio/issuer-readiness returns JSON 401, so the route is LIVE.
+Company Academy remains blocked until a legitimate Production merchant
+membership, published products, and authorized issuer identity exist.
+Aipify tracks were preserved. Suspended sellers were not reactivated.
+Agent 7 was not notified of a Production seller membership because none exists.
+
+================================================================================
+3. APPLIED PROTECTED SCOPE
+================================================================================
+Already applied earlier and verified; not replayed:
+- YES_SP_MEMBERSHIP_IDENTITY_CONTRACT_STAGING / _PRODUCTION
+- YES_SP_SELLER_INVITE_WRITER_PRODUCTION
+- YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING / _PRODUCTION
+- YES_SP_SELLER_INVITE_CAPACITY_WAITLIST_STAGING / _PRODUCTION
+- YES_SP_MERCHANT_PRODUCT_VARIANTS_JSON_PRODUCTION
+
+Not applied, still requiring exact owner YES:
+- YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_STAGING
+- YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_PRODUCTION
+- YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+
+Production invitation email sending remains disabled.
+Staging persist RPC remains ABSENT. Invitation rows stay delivery_status=not_sent
+until persist SQL is authorized and applied.
+Shared Agent 3 provider send stays disarmed.
+
+Checksums of the unapplied persist candidate, reused from the existing pack:
+SQL 4ce7a5d0c2d7b0e7ed5ab3bca1e38b945469dba7afe74b54791fe0dc02f845f1
+Rollback a37b5cf6ec74056b9e40582ed215ef17ccd4509c336a69342fda88f5d476981f
+Verify c29991d77b7f77718eae9ff5128e3f2c66255cb785a33fd8546c5e13862b6d57
+
+================================================================================
+4. STAGING RUNTIME
+================================================================================
+Staging Core auedugihkduoaikfusqe, isolated fixtures only.
+
+Integrated Staging journeys this execution:
+- invite create / duplicate / unauth / accept PASS
+- canonical membership seller_user_id = auth.uid() PASS
+- authorized company isolation PASS
+- application submit / idempotent / approve PASS
+- waitlist at capacity, no sales rights, promote after seat free PASS
+- variants persist / reload / restore PASS
+- commission terms, materials, ledger empty verified, org isolation PASS
+- seller reaccept fail-closed without consent, then persist PASS
+- after reaccept: accepted_version=2, acceptance_action=reaccept,
+  reacceptance_required=false
+
+Live Staging read after the journeys:
+- fixture merchant kind=tenant_commercial program_key=tenant_commercial
+- capacity 10 / active sellers 3 / seats remaining 7
+- published terms=1 · published landing=1 · waitlist=0
+- demo merchant published products=2 · published terms=1 · landing rows=0
+- memberships=8 · leftover pending invites=1
+- helper accepts both program keys · waitlist allowed · variants setter LIVE
+- reaccept RPC LIVE · delivery persist RPC ABSENT
+
+Staging APP button E2E for recruitment identity prefill and seller reaccept
+UI was not run: no authorized Staging browser session was available after
+the ordinary-code deploy.
+
+================================================================================
+5. PRODUCTION ACTIVATION
+================================================================================
+Production Core qbcqoixhrvhnuwphefvw.
+
+Reused Production evidence from the already applied packs and earlier
+authenticated APP walk, because this order did not change Production data:
+- licensed merchant snapshot active / paid_subscription / starter
+- stored program_key remains tenant_sales_partner_program
+- capacity 10 / active sellers 0 / seats 10
+- memberships=1 program_owner; owner seller_user_id remains the organization id
+  and was not rewritten
+- published terms=0 · landing unpublished · branding rows=0 · products=0
+- applications=0 · pending invites=0 · waitlist memberships=0
+- variants JSON LIVE
+- JWT owner invite create fail-closes terms_gate_blocked
+- public application submit fail-closes not_found
+- unauthenticated invite create raises Unauthorized
+
+Authenticated Production APP walk before the identity/reaccept deploy:
+- sales hub loaded; sales count 0; money KPIs unverified because no sales
+  or currency source
+- products empty state present; do not invent products
+- marketing has no seller sales links until a qualified seller exists
+- commission editor generate fail-closed without published rates
+- recruitment unpublished and blocked until published terms
+- no Production landing or terms were saved or published
+
+After PR #1174 deploy:
+- unauthenticated reaccept, recruitment GET, seller-view, generate,
+  translate/start, business-languages, invite-accept, and issuer-readiness
+  all return JSON 401
+- Production APP session had expired, so post-deploy recruitment identity
+  and reaccept UI were not re-walked
+- Production waitlist fill/promote was not exercised because published terms
+  and landing are absent
+
+No live Stripe charge, payout, or finance mutation was executed.
+No Production invitation email was sent.
+No Production seller membership was inserted.
+
+================================================================================
+6. ACCEPTANCE MATRIX A–D
+================================================================================
+A. Merchant journey
+CODE_LIVE: yes for license/APP, products/variants contracts, invite/application
+writers, waitlist, terms reaccept route, recruitment identity helper.
+STAGING_RUNTIME: Core invite/application/waitlist/variants/terms/reaccept PASS.
+PRODUCTION_ACTIVATION: license, projection, waitlist objects, and variants LIVE;
+published terms, landing, products, and merchant sellers absent.
+AUTHENTICATED_UI_E2E: earlier Production walk loaded licensed merchant surfaces
+and fail-closed generate; post-deploy identity/reaccept UI not re-walked.
+OWNER_UI_E2E: NOT_RUN.
+Status: incomplete. Remaining merchant action is real terms + landing publish
+by the authorized merchant, then invite or application approval.
+
+B. Aipify public seller registration
+CODE_LIVE: PR #1168 and PR #1172 on main.
+STAGING_RUNTIME: not re-executed as a live public submit in this order.
+PRODUCTION_ACTIVATION: unauthenticated signup fail-closes JSON 401 promptly.
+AUTHENTICATED_UI_E2E: live Production submit not executed.
+OWNER_UI_E2E: FAIL on the 19.12 owner repro; later owner retest not recorded.
+Status: incomplete. Owner P0 retest remains required after the ordinary fix.
+
+C. Seller / Academy
+CODE_LIVE: Academy issuer readiness and tenant resolve on main.
+STAGING_RUNTIME: company course/exam previously PASS on authorized Staging
+seller; company A4/QR remain fail-closed where organization number is absent.
+PRODUCTION_ACTIVATION: Aipify tracks preserved; company courses=0; merchant
+products=0; authorized merchant sellers=0; suspended CSP sellers preserved.
+AUTHENTICATED_UI_E2E: merchant Academy Studio previously accessible; seller
+panel visual QA blocked without a seller session.
+OWNER_UI_E2E: NOT_RUN.
+Status: incomplete. Blocked on legitimate membership + products + issuer
+identity, not on missing Academy engine work.
+
+D. Contract preservation
+Dual-key projection did not rename stored program keys.
+Identity contract remains auth.uid() for new seller memberships.
+Owner organization-id membership was preserved.
+Suspended sellers were preserved.
+Production email send remains closed.
+Prior public marketing content was not redesigned.
+Status: preserved for the verified boundaries. Full commercial journey
+preservation cannot be declared while A–C remain incomplete.
+
+================================================================================
+7. SHARED STATUS MATRIX
+================================================================================
+Function | Owner | Concrete gap | Next action | Status | Evidence
+APP license / dual-key projection | Agent 1 | none remaining on applied packs | none | LIVE Staging+Production | helper both keys; Production snapshot active
+Products / variants JSON | Agent 1 | Production merchant products=0 | merchant adds real products | Core LIVE; Production catalog empty | variants setter LIVE; Staging persist/reload PASS
+Capacity / waitlist | Agent 1 | Production fill/promote not exercised | run after terms+landing exist | LIVE objects; Staging journey PASS | waitlist allowed; Production waitlist memberships=0
+Invitation writer / accept / application approve | Agent 1 | Production blocked by unpublished terms/landing | merchant publish, then real invite or approve | Staging PASS; Production fail-closed | canonical auth membership on Staging
+Invitation email delivery | Agent 1 + Agent 3 | persist RPC absent; Production send closed | owner YES persist Staging, then Production; later email token | prepared, not applied | persist RPC ABSENT both envs
+Recruitment identity | Agent 1 | post-deploy authenticated UI not re-walked | merchant session preview | CODE_LIVE | helper never invents platform identity
+Commission terms editor / five document actions | Agent 2 | Production terms unpublished; DOC complete=false | Agent 2 Staging editor journey; merchant publish real terms | routes JSON 401 unauth; generate fail-closed | Agent 2 RESULT OVERALL_COMPLETE(DOC)=false
+Seller terms reaccept | Agent 1 | UI button E2E not run | seller session after material new version | Core Staging PASS; APP route LIVE | reaccept persisted on isolated Staging seller
+Public seller registration P0 | Agent 3 | owner retest missing | owner live registration journeys | CODE_LIVE; OWNER_E2E=FAIL | unauth signup JSON 401
+Seller panel / Academy company journey | Agent 7 | no Production membership, products, issuer org number | Agent 1 notify only after legitimate membership | Aipify tracks preserved; company journey blocked | issuer-readiness JSON 401 unauth; company courses=0
+Sales / ledger / settlement | Agent 1 | no Production sales or currency | verify after real products and qualified seller | Staging ledger empty verified; Production sales 0 | money remains unverified without a source
+
+================================================================================
+8. REMAINING EXTERNAL GATES — ONE OWNER ACTION SET
+================================================================================
+1. Authorized Production merchant publishes real seller commission terms and
+   recruitment landing. Do not invent rates, legal text, or company facts.
+2. Same merchant stores the authorized organization number, country, logo,
+   and currency on the existing Core company profile. Do not invent them.
+3. After that publish, complete one real invitation or application approval
+   so a seller membership is created with seller_user_id=auth.uid().
+4. Owner retests public seller registration on aipify.ai for new account,
+   existing organization account, and account without organization.
+5. If invitation delivery status must persist, reply exactly:
+   YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_STAGING
+   then, after Staging persist verify:
+   YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_PRODUCTION
+6. Production invitation email remains a later separate token:
+   YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+   Production send stays disabled until that token and allowlist are given.
+
+No new product development after this RESULT. Await owner freeze decision.
+
+APP i18n release gate vs 15e7fb249534cfc591327d7a4347c3fd7d4f6351:
+PASS · 0 new · 0 resolved · 83990 known missing.
+Strict global validate:app-i18n: FAIL existing es/pl/uk debt.
+
+END OF RESULT.
