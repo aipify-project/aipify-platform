@@ -32,15 +32,15 @@ Newest verified main including Sales Partner ordinary closures:
     and /app/academy without a paid merchant workspace.
 
 origin/main at alias verification:
-  028f0fdb7 Merge pull request #1198 from aipify-project/agent2/identity-lifecycle-user-registry-v1
-  #1196 remains contained in that main SHA.
-  Agent 2 #1195/#1198, Agent 3 #1192/#1194, and Agent 7 #1193/#1197 remain
-  on main. Agent 1 did not take Agent 2 lifecycle, Agent 3 registration
-  SQL, or Agent 7 Academy V2 SQL.
+  9bd6e947e Merge pull request #1200 from aipify-project/agent2/identity-lifecycle-result-live-v1
+  #1196 and RESULT merge #1199 remain contained in that main SHA.
+  Agent 2 #1195/#1198/#1200, Agent 3 #1192/#1194, and Agent 7 #1193/#1197
+  remain on main. Agent 1 did not take Agent 2 lifecycle, Agent 3
+  registration SQL, or Agent 7 Academy V2 SQL.
 
-Production aliases verified for 028f0fdb7:
-  app.aipify.ai -> dpl_37u8wcVEoFfmCrCPqiSu7dy8xiRG
-  aipify.ai     -> dpl_AaQAuLFFtsRx4d3PmrYT1qGk2w2Z
+Production aliases verified for 9bd6e947e:
+  app.aipify.ai -> dpl_BAJv4twiRGCZsvVnqeZb7M8FSMXD
+  aipify.ai     -> dpl_CyQXeygQjQYEdEHAk9kGZtya2j46
 GitHub Production deployments success on both Vercel projects.
 
 Unauthenticated Production probes after that deploy:

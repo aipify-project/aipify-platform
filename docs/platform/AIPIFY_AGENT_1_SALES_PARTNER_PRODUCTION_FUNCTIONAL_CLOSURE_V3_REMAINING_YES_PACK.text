@@ -15,7 +15,7 @@ Already LIVE — do not re-apply:
 
 Read-only preflight 19.12.2026 after ordinary merge a238fc5fd.
 Reused after ordinary seller-panel merge d4094f2fc and origin/main
-028f0fdb7. Candidate SHA256 values unchanged:
+9bd6e947e. Candidate SHA256 values unchanged:
 Staging auedugihkduoaikfusqe and Production qbcqoixhrvhnuwphefvw:
   variants_col=true variants_rpc=true invite_create_rpc=true
   persist_rpc=false reader_rpc=false unpublish_rpc=false
