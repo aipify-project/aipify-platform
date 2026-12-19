@@ -48,6 +48,9 @@ assert.match(apiSrc, /accept_sales_partner_seller_invitation/);
 assert.match(apiSrc, /423/);
 assert.doesNotMatch(apiSrc, /p_raw_token|plaintext.?token/i);
 
+const panelSrc = readFileSync(panel, "utf8");
+assert.match(panelSrc, /href="\/app\/sales-partner\/products"/);
+
 const layout = readFileSync(
   join(process.cwd(), "app/app/sales-partner/layout.tsx"),
   "utf8",
