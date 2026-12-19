@@ -119,3 +119,19 @@ YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
 OVERALL_COMPLETE=false until remaining functional journeys pass:
 Production terms/landing publish, Production waitlist/projection, Production email,
 and a legitimate authorized Production seller membership.
+
+GIT_COMMIT_SHA: 1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+GITHUB_PRODUCTION_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_REMAINING_PROTECTED_PRODUCTION_CONSOLIDATED_YES_PACK.text
+GITHUB_AGENT2:
+  https://github.com/aipify-project/aipify-platform/blob/1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT2_TERMS_LANDING_COORDINATION.text
+GITHUB_AGENT2_HANDOFF:
+  https://github.com/aipify-project/aipify-platform/blob/1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2/docs/platform/AIPIFY_AGENT_1_STAGING_DEMO_MERCHANT_AGENT2_HANDOFF.text
+GITHUB_PROJECTION_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2/supabase/migrations/candidates/20261219010000_sales_partner_commercial_module_projection_dual_program_key_v1.sql
+GITHUB_WAITLIST_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2/supabase/migrations/candidates/20261218040000_sales_partner_invite_capacity_waitlist_v2.sql
+GITHUB_VARIANTS_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/1bfa1bdb58e2954f72c291f653dfb89c20e1a7d2/supabase/migrations/candidates/20261218020000_sales_partner_merchant_product_variants_json_v1.sql
