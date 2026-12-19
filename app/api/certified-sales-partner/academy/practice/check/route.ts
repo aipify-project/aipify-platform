@@ -47,6 +47,9 @@ export async function POST(request: Request) {
     const productKey =
       typeof body.product_key === "string" && body.product_key ? body.product_key : "";
     const product = resolveAcademyProduct(productKey);
+    if (product && !gate.access.learner.trainingStatus) {
+      return NextResponse.json({ error: "practice_not_allowed" }, { status: 403 });
+    }
     if (!product) {
       if (!isCompanyAcademyProductKey(productKey)) {
         return NextResponse.json({ error: "product_exam_not_available" }, { status: 400 });

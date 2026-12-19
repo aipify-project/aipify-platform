@@ -1238,7 +1238,17 @@
       "emptyCertificatesTitle": "Brak certyfikatów",
       "emptyCertificatesBody": "Zdane oficjalne egzaminy certyfikacyjne dają weryfikowalny certyfikat.",
       "nextCertificationCta": "Przeglądaj dostępne kursy",
-      "shareCopied": "Skopiowano link weryfikacyjny"
+      "shareCopied": "Skopiowano link weryfikacyjny",
+      "welcomeTitle": "Witamy w Aipify Sales Academy. Kompis pomaga poznać produkty.",
+      "pendingApplication": "Twoje zgłoszenie jest rozpatrywane. Możesz już rozpocząć szkolenie.",
+      "approvedNeedCert": "Zatwierdzono — ukończ certyfikację, aby otworzyć linki sprzedażowe.",
+      "passedPendingApproval": "Zdane — oczekuje na zatwierdzenie",
+      "certifiedForProduct": "Certyfikat dla {product}",
+      "readyToSell": "Gotowy do sprzedaży",
+      "catalogUnavailable": "Nie udało się wczytać katalogu kursów. Spróbuj ponownie.",
+      "catalogRetry": "Spróbuj ponownie",
+      "catalogEmptyAuthorized": "Brak jeszcze dostępnych autoryzowanych kursów.",
+      "contentUnavailableBody": "Kurs jest opublikowany, ale treść szkolenia nie jest jeszcze dostępna."
     },
     "emailTemplates": {
       "title": "Szablony e-mail",

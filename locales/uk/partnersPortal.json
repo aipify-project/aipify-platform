@@ -1238,7 +1238,17 @@
       "emptyCertificatesTitle": "Ще немає сертифікатів",
       "emptyCertificatesBody": "Складіть офіційний сертифікаційний іспит, щоб отримати перевірюваний сертифікат.",
       "nextCertificationCta": "Переглянути доступні курси",
-      "shareCopied": "Посилання для перевірки скопійовано"
+      "shareCopied": "Посилання для перевірки скопійовано",
+      "welcomeTitle": "Ласкаво просимо до Aipify Sales Academy. Kompis допоможе ознайомитися з продуктами.",
+      "pendingApplication": "Вашу заявку розглядають. Ви вже можете розпочати навчання.",
+      "approvedNeedCert": "Схвалено — завершіть сертифікацію, щоб відкрити посилання для продажу.",
+      "passedPendingApproval": "Складено — очікує на схвалення",
+      "certifiedForProduct": "Сертифіковано для {product}",
+      "readyToSell": "Готово до продажу",
+      "catalogUnavailable": "Не вдалося завантажити каталог курсів. Спробуйте ще раз.",
+      "catalogRetry": "Спробувати ще раз",
+      "catalogEmptyAuthorized": "Авторизованих курсів поки немає.",
+      "contentUnavailableBody": "Курс опубліковано, але навчальний зміст ще недоступний."
     },
     "emailTemplates": {
       "title": "Шаблони електронної пошти",

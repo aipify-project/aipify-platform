@@ -1,0 +1,189 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy V4: seller learner identity and exam integrity
+19 December 2026 | CANDIDATE ONLY — NOT APPLIED
+
+This assignment is not a SQL YES. V3 Staging SQL is already applied.
+This pack replaces the unapplied V1 follow-up. Source review found V1
+insufficient for V4: it blocked all training on a blocked Aipify status,
+accepted a client product key, and recorded attempts without consuming a
+certification session or the server-issued question set.
+
+Do not reuse:
+  YES_STAGING_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1
+  YES_PRODUCTION_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1
+  YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_PRODUCTION_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+Those tokens bound earlier files and do not authorize this pack.
+
+Do not apply original V3 SQL to Production. V3 metrics would replace
+Production numeric readiness with null and break the dashboard.
+
+Do not apply this V2 pack alone on Production. It fail-closes without
+V3 seed-stop. Production still has seed-on-read and numeric readiness.
+
+Do not reapply YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+(SHA256 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5).
+
+================================================================================
+APPROVAL TOKEN (owner must quote exactly)
+================================================================================
+Staging (apply first, after V3 is already applied):
+  YES_STAGING_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2
+
+There is no Production token in this pack.
+After Staging PASS, a separate Production-safe combined activation pack
+must be issued. That later pack needs its own exact owner YES.
+
+Do not apply Production with a Staging token.
+
+================================================================================
+PURPOSE
+================================================================================
+1) Restore numeric Academy readiness on the V3 seed-stop metrics function
+   using the existing metric least(100, v_participation + 20). Empty
+   participation stays 0 and readiness 20. Repeated GET still writes no
+   demo courses or learning paths.
+2) Bind Academy catalog, exam start, session questions, attempt persist,
+   resume/abandon, and certification to the actual learner identity.
+   Pending public applicants train from growth_partner_app_profiles.
+   Membership-only sellers train company courses from authorized
+   membership. Aipify blocked status does not globally deny a separate
+   legitimate membership.
+3) Require a valid unused unexpired certification session and the exact
+   server-issued question set before scoring. Practice cannot grant a
+   certificate. Server computes score and pass. Direct authenticated RPC
+   cannot persist without that session. Rate limit remains 10 / 24h.
+   Session questions return public question blocks only.
+4) Keep sales rights closed. This pack does not approve sellers, does not
+   create a fake CSP partner, and does not reactivate suspended sellers.
+5) Preserve the three platform certification keys and 65 canonical
+   questions.
+
+Does not seed courses on apply.
+Does not delete certificates, progress, or seller status.
+Does not send email, SMS, or push.
+Does not rewrite Agent 1 list_seller_authorized_companies.
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2.sql
+  SHA256: b35eed09005168f75ed784fb5824d052114d29849352106a65a0d7e83bc425ec
+
+VERIFY (readonly)
+  Path: supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_verify.sql
+  SHA256: ac2de139847c71496d9b19609f6ff4635a69df83339d8669c963bdc737905b5e
+
+ROLLBACK
+  Path: supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_rollback.sql
+  SHA256: 818fa7adaf678717ecd60e24bc9ee9bf1d8c9b8c40e4932989f4bd29f597e87c
+  Staging pre-apply baseline is V3 seed-stop with null readiness. This
+  rollback restores that failing V3 metrics body and the live
+  partner_not_found catalog, exam, and attempt gates. Dashboard will fail
+  again on decision_explanations.summary NOT NULL. Leaves additive
+  learner_auth_user_id and issued_positions columns.
+  Do not use this rollback on Production. Production never received V3,
+  and this file would install null readiness there.
+
+Unapplied V1 files remain immutable and must not be applied:
+  supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1.sql
+  SHA256: b4ffccfd5dbf215778184e231ea2191fe0d4ef474f7604cba2e8c3b3eb6f85c5
+  supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1_verify.sql
+  SHA256: b094784387881f4ace3ba06f59447072af936b4b7cff2b3c5a17dc034030245a
+  supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1_rollback.sql
+  SHA256: d119ce49df1ba0f3e114cd3bdb68361ca35e24a7e8f48e466a14a5653a8a4f3a
+
+V3 files remain unchanged:
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+  SHA256: 4c41bb3a81e33874f564dca93d226f73c825099159f95294c2a1af248253d2a4
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
+  SHA256: 89073c75c97ed62ef662fb8f016a369a3a869e781009ecb4066b553c0abfc5a8
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+  SHA256: 762fa3bf6017f0b4414ef4d78fd3b2fa8731e65508041f0d8ea9a5835da6c2b4
+
+================================================================================
+TARGET ENVIRONMENTS
+================================================================================
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+
+Apply command after exact Staging YES:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2.sql
+
+Verify:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_verify.sql
+
+Production apply is withheld. This pack cannot be applied alone on
+Production.
+
+================================================================================
+PREFLIGHT RECEIPTS (readonly, 19.12.2026)
+================================================================================
+Staging auedugihkduoaikfusqe:
+  V3 seed-stop present, readiness null, training identity absent
+  partner_id still NOT NULL on attempts/certs
+  live begin/catalog still partner_not_found
+  live record does not require exam session
+  platform keys 3 / questions 65
+  growth_partner_app_profiles count 0
+  sales_partner_seller_applications count 4
+
+Production qbcqoixhrvhnuwphefvw:
+  seed-on-read still present, readiness numeric
+  training identity absent
+  platform keys 3 / questions 65
+  growth_partner_app_profiles pending count 1
+
+================================================================================
+APPLY ORDER
+================================================================================
+1. Confirm checksums match this pack.
+2. Confirm Staging V3 VERIFY still holds: dashboard present, seed-stop,
+   three certification keys, 65 questions.
+3. Apply FORWARD on Staging only.
+4. Run VERIFY on Staging. Required true:
+     readiness_numeric, readiness_not_null, dashboard_seed_stopped,
+     briefing_seed_stopped, training_identity, identity_relation_scoped,
+     catalog_uses_training_identity, record_requires_session,
+     record_requires_issued_set, record_persists_learner,
+     begin_issues_question_set, begin_uses_training_identity,
+     begin_resumes_active_session, session_questions_rpc,
+     session_questions_use_identity, end_session_rpc, end_session_uses_auth_uid,
+     record_scores_text_answers, attempts_partner_nullable,
+     certs_partner_nullable, issued_positions_column
+     preserved_platform_course_keys = 3
+     preserved_platform_questions = 65
+5. Run Staging functional E2E: get_academy_dashboard succeeds with
+   numeric readiness; pending applicant catalog is no longer
+   partner_not_found; membership-only seller can list authorized company
+   courses; suspended remains ineligible for that relation; certification
+   persist requires the unused session and issued set; practice cannot
+   certify; sales promote still requires approval and certification.
+6. Only after Staging PASS, issue a separate Production-safe combined
+   activation. Do not reuse this Staging token on Production.
+
+If a gate fails, stop the protected apply, keep Production withheld, fix
+the root cause, and issue a new checksum-bound pack. Do not reuse these
+tokens on changed files.
+
+Safe Staging recovery: apply the ROLLBACK file above only to return to
+the current V3 Staging baseline. That baseline still has the dashboard
+NOT NULL failure. Do not treat rollback as a healthy dashboard restore.
+
+================================================================================
+GIT ARTIFACTS
+================================================================================
+Artifact commit: ebaad34467c74d7b2dff1afaeb96f043db8f4d25
+FORWARD
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2.sql
+VERIFY
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_verify.sql
+ROLLBACK
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_rollback.sql
+YES PACK
+  https://github.com/aipify-project/aipify-platform/blob/583f455cd406ea4294ce0f36a7cfb7c9b125994b/docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
+RESULT
+  https://github.com/aipify-project/aipify-platform/blob/583f455cd406ea4294ce0f36a7cfb7c9b125994b/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_RESULT.text

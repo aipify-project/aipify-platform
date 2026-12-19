@@ -9,10 +9,7 @@ import {
   buildCspExamLabels,
   buildCspLessonsLabels,
 } from "@/lib/partners-portal/csp-workspace-labels";
-import {
-  isMerchantSellerAccess,
-  shouldUseTenantCommercialOwnerSurface,
-} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -78,14 +75,6 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
   }
   const params = (await searchParams) ?? {};
   const rawProduct = typeof params.product === "string" ? params.product : null;
-  if (isMerchantSellerAccess(access)) {
-    redirect(
-      rawProduct
-        ? `/app/academy?product=${encodeURIComponent(rawProduct)}`
-        : "/app/academy",
-    );
-  }
-
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["partnersPortal"]);
   const t = createTranslator(dict);

@@ -50,12 +50,13 @@ export async function resolveCallerAcademyPartner(
     if (error) return null;
     if (data?.id && typeof data.id === "string") {
       const status = typeof data.status === "string" ? data.status : "";
-      if (BLOCKED_PARTNER_STATUSES.has(status)) return null;
-      return {
-        partnerId: data.id,
-        status,
-        displayName: typeof data.display_name === "string" ? data.display_name : null,
-      };
+      if (!BLOCKED_PARTNER_STATUSES.has(status)) {
+        return {
+          partnerId: data.id,
+          status,
+          displayName: typeof data.display_name === "string" ? data.display_name : null,
+        };
+      }
     }
 
     const { data: profile } = await admin
@@ -64,8 +65,7 @@ export async function resolveCallerAcademyPartner(
       .eq("auth_user_id", userId)
       .maybeSingle();
     const publicStatus = typeof profile?.partner_status === "string" ? profile.partner_status : "";
-    if (BLOCKED_PARTNER_STATUSES.has(publicStatus)) return null;
-    if (publicStatus) {
+    if (publicStatus && !BLOCKED_PARTNER_STATUSES.has(publicStatus)) {
       return {
         partnerId: userId,
         status: publicStatus,

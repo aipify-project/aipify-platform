@@ -1,5 +1,5 @@
 AIPIFY — AGENT 7 — ACADEMY STAGING CORE PARITY FUNCTIONAL CLOSURE V3 RESULT
-19 December 2026 | AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+19 December 2026 | V4 delta: AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_PRODUCTION_CLOSURE_V4
 
 STAGING_SCHEMA_DEPENDENCIES_VERIFIED=GREEN
 STAGING_SQL_APPLIED=GREEN
@@ -24,6 +24,14 @@ AUTHENTICATED_PRODUCTION_E2E=BLOCKED
 OWNER_E2E=BLOCKED
 OVERALL_COMPLETE=false
 AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+
+STAGING_DASHBOARD_READINESS_PASS=BLOCKED
+STAGING_LEARNER_IDENTITY_PASS=BLOCKED
+PENDING_APPLICANT_ACADEMY_PASS=BLOCKED
+EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=BLOCKED
+APPROVAL_CERTIFICATION_SEPARATE_GATES_PASS=PARTIAL
+CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PARTIAL
+PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=BLOCKED
 
 Owner quoted:
   YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
@@ -185,14 +193,15 @@ Follow-up pack, not applied:
 
 Required new Staging token, not yet received:
   YES_STAGING_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1
+That V1 token must not be used. V4 source review replaced the V1 pack.
 
 ================================================================================
 7. REMAINING HANDOFF
 ================================================================================
 Owner SQL:
-  quote the exact Staging follow-up token above. This RESULT is not that
-  YES. Production apply stays blocked until Staging follow-up gates pass
-  and a safe Production V3 artifact exists.
+  quote the exact Staging V2 token in section 8. This RESULT is not that
+  YES. Production apply stays blocked until Staging V2 gates pass and a
+  safe Production combined artifact exists.
 
 Agent 1:
   keep approval and sales-right writers separate from Academy learner
@@ -206,5 +215,96 @@ Owner:
   after the follow-up Staging pack is applied and dashboard plus seller
   Academy gates pass, complete authenticated Production E2E through the
   ordinary Platform and APP entries.
+
+OVERALL_COMPLETE=false.
+
+================================================================================
+8. V4 DELTA — LEARNER IDENTITY AND EXAM INTEGRITY
+================================================================================
+Same V3 job. No new Academy engine, seller panel, catalog, exam engine,
+Auth, or duplicate Core.
+
+V1 follow-up source review: insufficient for V4. Identity blocked all
+training on a blocked Aipify status. Begin accepted a client product
+key. Record did not require or consume a certification session or the
+exact issued question set. Rollback restores failing V3 null metrics.
+V1 files remain immutable and unapplied. Do not reuse V1 tokens.
+
+V2 candidate pack, not applied:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
+  FORWARD SHA256 b35eed09005168f75ed784fb5824d052114d29849352106a65a0d7e83bc425ec
+  VERIFY  SHA256 ac2de139847c71496d9b19609f6ff4635a69df83339d8669c963bdc737905b5e
+  ROLLBACK SHA256 818fa7adaf678717ecd60e24bc9ee9bf1d8c9b8c40e4932989f4bd29f597e87c
+
+Required Staging token, not received:
+  YES_STAGING_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2
+Artifact commit: ebaad34467c74d7b2dff1afaeb96f043db8f4d25
+FORWARD
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2.sql
+VERIFY
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_verify.sql
+ROLLBACK
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_rollback.sql
+YES PACK
+  https://github.com/aipify-project/aipify-platform/blob/583f455cd406ea4294ce0f36a7cfb7c9b125994b/docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
+
+Readonly receipts 19.12.2026, no PII:
+  Staging auedugihkduoaikfusqe: seed-stop true, readiness null,
+  training identity false, live catalog/begin partner_not_found,
+  live record does not require exam session, keys 3 / questions 65,
+  growth profiles 0, merchant applications 4.
+  Production qbcqoixhrvhnuwphefvw: seed-on-read true, readiness numeric,
+  training identity false, keys 3 / questions 65, pending public
+  application count 1.
+
+Ordinary repair in this V4 pass:
+  pending and membership learners stay on Academy without sales rights
+  catalog/exam APIs use learner access, not partner_not_found copy
+  certification start binds the Core-issued question set when present
+  reload of an active certification exam resumes the same issued set
+  membership-only learners cannot practice Aipify tracks
+  submit scores on the server and persists only through Core
+  passed-before-approval copy is "Passed — waiting for approval"
+  ready-to-sell copy only when Agent 1 dual gate grants sales rights
+  company membership does not grant Aipify seller rights
+
+Until the V2 pack is applied, live Core catalog and exam start still
+return partner_not_found for pending applicants and membership-only
+sellers. Ordinary UI shows an honest retry, not a blank success catalog.
+
+Gate status this pass:
+  STAGING_DASHBOARD_READINESS_PASS=BLOCKED
+    environment Staging · V2 SQL not applied · dashboard still null readiness
+  STAGING_LEARNER_IDENTITY_PASS=BLOCKED
+    environment Staging · live catalog still partner_not_found
+  PENDING_APPLICANT_ACADEMY_PASS=BLOCKED
+    environment Staging/Production · Core identity pack not applied
+  MERCHANT_MEMBERSHIP_ONLY_ACADEMY_FUNCTIONAL=BLOCKED
+    environment Staging · live catalog still partner_not_found
+  EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=BLOCKED
+    candidate SQL only · live record still has no session consume
+  APPROVAL_CERTIFICATION_SEPARATE_GATES_PASS=PARTIAL
+    ordinary dual-gate helper present · live pending journey blocked on SQL
+  CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PARTIAL
+    ordinary verify/download look up learner_auth_user_id · Core columns absent
+  DELETED_TEST_CERTIFICATE_SCOPE_RECONCILED=PARTIAL
+    Agent 7 did not delete or restore identities · Agent 2 owns cleanup
+  PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=BLOCKED
+    Production V3 withheld · V2 pack cannot apply alone
+  AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+  OWNER_E2E=BLOCKED
+  OVERALL_COMPLETE=false
+  AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+
+Current origin/main at this RESULT rewrite: f5c93ace2bdb63ba027f92130d4d990f87ac279e
+APP i18n release vs that SHA: PASS · 83954 known missing keys · 0 new · 0 resolved
+Strict global APP i18n: FAIL (existing es/pl/uk debt) · exit 1
+Targeted Academy tests: 111 pass · 1 pre-existing studio-catalog-sync mismatch on origin/main
+Typecheck: PASS
+
+Do not ask the owner to register a new user until Staging V2 PASS and
+the remaining Agent 1/2/3 chain is ready. Agent 2 owns any later cleanup
+of the named live test registration. Agent 7 does not delete by email
+or ID.
 
 OVERALL_COMPLETE=false.

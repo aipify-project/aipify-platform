@@ -30,7 +30,10 @@ test("training client loads eligible catalog and certificate share", () => {
   assert.match(hub, /shareCertificate/);
   assert.match(hub, /onStartPractice/);
   assert.match(hub, /openQuiz\("certification"\)|openQuiz\("practice"\)/);
-  assert.match(hub, /if \(!res\.ok\) \{\s*if \(!cancelled\) setCatalogCourses\(\[\]\);/);
+  assert.match(hub, /if \(!res\.ok \|\| data\.ready === false \|\| data\.error\)/);
+  assert.match(hub, /setCatalogError\(true\)/);
+  assert.match(hub, /catalogRetry/);
+  assert.doesNotMatch(hub, /buildEligibleAcademyCatalog/);
 });
 
 test("PDF builder remains A4 landscape with QR verification", () => {

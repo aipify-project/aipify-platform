@@ -816,6 +816,16 @@ export function buildCspAcademyHubLabels(t: Translator): import("@/components/pa
     kompisWebBlurb: k("kompisWebBlurb"),
     kompisBedriftBlurb: k("kompisBedriftBlurb"),
     salesPartnerBlurb: k("salesPartnerBlurb"),
+    welcomeTitle: k("welcomeTitle"),
+    pendingApplication: k("pendingApplication"),
+    approvedNeedCert: k("approvedNeedCert"),
+    passedPendingApproval: k("passedPendingApproval"),
+    certifiedForProduct: k("certifiedForProduct"),
+    readyToSell: k("readyToSell"),
+    catalogUnavailable: k("catalogUnavailable"),
+    catalogRetry: k("catalogRetry"),
+    catalogEmptyAuthorized: k("catalogEmptyAuthorized"),
+    contentUnavailableBody: k("contentUnavailableBody"),
   };
 }
 

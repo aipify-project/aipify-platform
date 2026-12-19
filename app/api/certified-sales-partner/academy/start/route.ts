@@ -12,6 +12,9 @@ import {
 } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { startCompanyAcademyExam } from "@/lib/certified-sales-partner/academy/company-exam";
+import { getCoreExamSessionForAuth } from "@/lib/certified-sales-partner/academy/exam-session-core";
+import { corePositionToLocalQuestionIdForProduct } from "@/lib/certified-sales-partner/academy/core-mapping";
+import { parseCompanyQuestionRef } from "@/lib/certified-sales-partner/academy/core-question-parse";
 import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -45,6 +48,12 @@ export async function POST(request: Request) {
 
     const productKey =
       typeof body.product_key === "string" && body.product_key ? body.product_key : DEFAULT_PRODUCT_KEY;
+    if (
+      !isCompanyAcademyProductKey(productKey) &&
+      !gate.access.learner.trainingStatus
+    ) {
+      return NextResponse.json({ error: "exam_start_unavailable" }, { status: 403 });
+    }
     const product = resolveAcademyProduct(productKey);
     if (!product) {
       if (!isCompanyAcademyProductKey(productKey)) {
@@ -70,7 +79,7 @@ export async function POST(request: Request) {
       });
       if (!company.ok) {
         const status = company.error === "academy_questions_not_loaded" ? 503 : 400;
-        return NextResponse.json({ error: company.error }, { status });
+        return NextResponse.json({ error: "exam_start_unavailable" }, { status });
       }
 
       let examKompisLock:
@@ -80,6 +89,7 @@ export async function POST(request: Request) {
         reason: null,
         expires_at: null,
       };
+      let companyQuestions = company.questions;
       if (examMode === "certification") {
         const lock = await activateExamKompisLock({
           userId: user.id,
@@ -100,6 +110,23 @@ export async function POST(request: Request) {
           reason: "kompis_disabled_during_exam",
           expires_at: lock.payload.expiresAt,
         };
+        let issuedPositions = lock.issuedPositions;
+        if (issuedPositions.length === 0) {
+          const session = await getCoreExamSessionForAuth(user.id);
+          if (session.available && session.active) {
+            issuedPositions = session.issuedPositions;
+          }
+        }
+        if (issuedPositions.length > 0) {
+          const issued = new Set(issuedPositions);
+          companyQuestions = company.questions.filter((question) => {
+            const ref = parseCompanyQuestionRef(question.id);
+            return ref.position != null && issued.has(ref.position);
+          });
+          if (companyQuestions.length !== issuedPositions.length) {
+            return NextResponse.json({ error: "exam_start_unavailable" }, { status: 503 });
+          }
+        }
       }
 
       return NextResponse.json({
@@ -109,8 +136,8 @@ export async function POST(request: Request) {
         variantId: `company_${company.courseKey}`,
         attemptIndex: 0,
         locale,
-        questions: company.questions,
-        total: company.questions.length,
+        questions: companyQuestions,
+        total: companyQuestions.length,
         pass_score_pct: company.passScorePct,
         certification_live: true,
         issues_certificate: examMode === "certification",
@@ -163,12 +190,8 @@ export async function POST(request: Request) {
       questionsPerAttempt: product.config.questionsPerAttempt,
       minBankSize: product.config.minBankSize,
     });
-    const shuffleSeed = product.config.shuffleOptions
-      ? `${variant.variantId}:${attemptIndex}:${examMode}`
-      : null;
-    const questions = buildPublicExamQuestions(variant.questionIds, product.bank, locale, {
-      shuffleOptionsSeed: shuffleSeed,
-    });
+    let issuedQuestionIds = variant.questionIds;
+    let issuedVariantId = variant.variantId;
 
     // Official certification only: authoritative Kompis pause (cookie + companion gate).
     // Practice mode keeps contextual Buddy help available (never answer keys).
@@ -200,17 +223,43 @@ export async function POST(request: Request) {
         reason: "kompis_disabled_during_exam",
         expires_at: lock.payload.expiresAt,
       };
+      let issuedPositions = lock.issuedPositions;
+      let sessionId = lock.sessionId;
+      if (issuedPositions.length === 0) {
+        const session = await getCoreExamSessionForAuth(user.id);
+        if (session.available && session.active) {
+          issuedPositions = session.issuedPositions;
+          sessionId = session.sessionId;
+        }
+      }
+      if (issuedPositions.length > 0) {
+        const mapped = issuedPositions
+          .map((position) => corePositionToLocalQuestionIdForProduct(product.productId, position))
+          .filter((id): id is string => Boolean(id));
+        if (mapped.length !== issuedPositions.length) {
+          return NextResponse.json({ error: "exam_start_unavailable" }, { status: 503 });
+        }
+        issuedQuestionIds = mapped;
+        issuedVariantId = sessionId ? `core_${sessionId}` : issuedVariantId;
+      }
     }
+
+    const shuffleSeed = product.config.shuffleOptions
+      ? `${issuedVariantId}:${attemptIndex}:${examMode}`
+      : null;
+    const questions = buildPublicExamQuestions(issuedQuestionIds, product.bank, locale, {
+      shuffleOptionsSeed: shuffleSeed,
+    });
 
     return NextResponse.json({
       course_key: product.config.courseKey,
       product_key: product.productId,
       mode: examMode,
-      variantId: variant.variantId,
+      variantId: issuedVariantId,
       attemptIndex,
       locale,
       questions,
-      total: product.config.questionsPerAttempt,
+      total: questions.length,
       pass_score_pct: product.config.passScorePct,
       certification_live: product.config.certificationLive,
       issues_certificate: examMode === "certification" && product.config.certificationLive,

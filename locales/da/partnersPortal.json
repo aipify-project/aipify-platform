@@ -1361,7 +1361,17 @@
       "emptyCertificatesTitle": "Ingen certifikater endnu",
       "emptyCertificatesBody": "Bestå en officiel certificeringstest for at få et verificerbart certifikat.",
       "nextCertificationCta": "Se tilgængelige kurser",
-      "shareCopied": "Verifikationslink kopieret"
+      "shareCopied": "Verifikationslink kopieret",
+      "welcomeTitle": "Velkommen til Aipify Sales Academy. Kompis hjælper dig med at lære produkterne at kende.",
+      "pendingApplication": "Din ansøgning behandles. Du kan starte oplæringen nu.",
+      "approvedNeedCert": "Godkendt – fuldfør certificeringen for at åbne salgslinks.",
+      "passedPendingApproval": "Bestået – venter på godkendelse",
+      "certifiedForProduct": "Certificeret til {product}",
+      "readyToSell": "Klar til at sælge",
+      "catalogUnavailable": "Kursuskataloget kunne ikke indlæses. Prøv igen.",
+      "catalogRetry": "Prøv igen",
+      "catalogEmptyAuthorized": "Ingen autoriserede kurser er tilgængelige endnu.",
+      "contentUnavailableBody": "Kurset er udgivet, men læringsindholdet er ikke tilgængeligt endnu."
     },
     "emailTemplates": {
       "title": "E-mailskabeloner",
