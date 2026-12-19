@@ -15,7 +15,7 @@ Already LIVE — do not re-apply:
 
 Read-only preflight 19.12.2026 after ordinary merge a238fc5fd.
 Reused after ordinary seller-panel merge d4094f2fc and origin/main
-028f0fdb7. Candidate SHA256 values unchanged:
+9bd6e947e. Candidate SHA256 values unchanged:
 Staging auedugihkduoaikfusqe and Production qbcqoixhrvhnuwphefvw:
   variants_col=true variants_rpc=true invite_create_rpc=true
   persist_rpc=false reader_rpc=false unpublish_rpc=false
@@ -144,7 +144,7 @@ Agent 7 Academy V2 SQL remains Agent 7.
 Do not rewrite Production owner organization-id membership.
 Do not fabricate Production products, terms, landing, org numbers, or sellers.
 
-GIT_COMMIT_SHA: a2c22b8ab21bc72cdcb8b1b90d80b4b10c1ddfcc
-GITHUB_RESULT: https://github.com/aipify-project/aipify-platform/blob/a2c22b8ab21bc72cdcb8b1b90d80b4b10c1ddfcc/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_PRODUCTION_FUNCTIONAL_CLOSURE_V3_RESULT.text
-GITHUB_YES_PACK: https://github.com/aipify-project/aipify-platform/blob/a2c22b8ab21bc72cdcb8b1b90d80b4b10c1ddfcc/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_PRODUCTION_FUNCTIONAL_CLOSURE_V3_REMAINING_YES_PACK.text
+GIT_COMMIT_SHA: 34cccec2747a4ccf291f08b69e3b31bc9a110734
+GITHUB_RESULT: https://github.com/aipify-project/aipify-platform/blob/34cccec2747a4ccf291f08b69e3b31bc9a110734/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_PRODUCTION_FUNCTIONAL_CLOSURE_V3_RESULT.text
+GITHUB_YES_PACK: https://github.com/aipify-project/aipify-platform/blob/34cccec2747a4ccf291f08b69e3b31bc9a110734/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_PRODUCTION_FUNCTIONAL_CLOSURE_V3_REMAINING_YES_PACK.text
 
