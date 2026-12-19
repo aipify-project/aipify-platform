@@ -108,7 +108,10 @@ Staging YES applied the V4 list reader and decide/link gate.
 Object verify passed. Functional persist of approve/reject/info failed
 on the live partner_status check. Production SQL was not applied.
 Follow-up: docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_STAGING_RESULT.text
-V4.1 Staging pack: docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_YES_PACK.text
+V4.1 Staging apply and functional PASS:
+  docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_RESULT.text
+V4.1 Production pack, awaiting exact YES:
+  docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_PRODUCTION_YES_PACK.text
 Production YES for the V4 pack is withheld.
 
 ======================================================================
