@@ -1273,7 +1273,10 @@
       "pageStudioSectionStories": "Berättelser",
       "pageStudioSectionCta": "Åtgärdsknapp",
       "pageStudioSectionContact": "Kontakt",
-      "pageStudioSectionFooter": "Sidfot"
+      "pageStudioSectionFooter": "Sidfot",
+      "publicUnavailableTitle": "Det här säljarprogrammet är inte öppet än",
+      "publicUnavailableBody": "Rekryteringssidan är inte publicerad. Kom tillbaka senare, eller kontakta företaget som bjöd in dig.",
+      "publicUnavailableHome": "Tillbaka till Aipify"
     },
     "overview": {
       "setupRecruitment": "Rekryteringssida",
@@ -1946,9 +1949,12 @@
       "title": "Produkter från Aipify",
       "subtitle": "Välj produkten som passar. Priser visas utan provision.",
       "chooseProduct": "Tillgängliga produkter",
-      "unavailableTitle": "Länken är inte tillgänglig",
-      "unavailableBody": "Denna personliga hänvisningslänk är ogiltig eller inte längre aktiv.",
-      "openProduct": "Visa produkt"
+      "unavailableTitle": "Den här säljlänken är inte tillgänglig",
+      "unavailableBody": "Den här säljlänken är ogiltig eller inte längre aktiv.",
+      "openProduct": "Visa produkt",
+      "unavailableHome": "Tillbaka till Aipify",
+      "merchantTitle": "Produkter från det här företaget",
+      "merchantSubtitle": "Välj en publicerad produkt. Provisionsdetaljer visas inte här."
     },
     "inviteAccept": {
       "title": "Säljarinbjudan",

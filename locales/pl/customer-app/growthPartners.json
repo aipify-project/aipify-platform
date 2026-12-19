@@ -867,7 +867,10 @@
       "pageStudioSectionStories": "Historie",
       "pageStudioSectionCta": "Przycisk działania",
       "pageStudioSectionContact": "Kontakt",
-      "pageStudioSectionFooter": "Stopka"
+      "pageStudioSectionFooter": "Stopka",
+      "publicUnavailableTitle": "Ten program sprzedawców nie jest jeszcze otwarty",
+      "publicUnavailableBody": "Ta strona rekrutacyjna nie jest opublikowana. Wróć później albo skontaktuj się z firmą, która Cię zaprosiła.",
+      "publicUnavailableHome": "Wróć do Aipify"
     },
     "overview": {
       "setupRecruitment": "Strona rekrutacyjna",
@@ -1540,9 +1543,12 @@
       "title": "Produkty od Aipify",
       "subtitle": "Wybierz odpowiedni produkt. Ceny są pokazywane bez prowizji.",
       "chooseProduct": "Dostępne produkty",
-      "unavailableTitle": "Link niedostępny",
-      "unavailableBody": "Ten osobisty link polecający jest nieprawidłowy lub już nieaktywny.",
-      "openProduct": "Zobacz produkt"
+      "unavailableTitle": "Ten link sprzedaży jest niedostępny",
+      "unavailableBody": "Ten link sprzedaży jest nieprawidłowy lub już nieaktywny.",
+      "openProduct": "Zobacz produkt",
+      "unavailableHome": "Wróć do Aipify",
+      "merchantTitle": "Produkty tej firmy",
+      "merchantSubtitle": "Wybierz opublikowany produkt. Szczegóły prowizji nie są tutaj pokazywane."
     },
     "inviteAccept": {
       "title": "Zaproszenie sprzedawcy",

@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { LOCALE_COOKIE } from "@/lib/i18n/config";
+import { isValidLocale, LOCALE_COOKIE } from "@/lib/i18n/config";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -30,18 +30,21 @@ type PublicReferralCopy = {
   chooseProduct: string;
   unavailableTitle: string;
   unavailableBody: string;
+  unavailableHome: string;
+  merchantTitle: string;
+  merchantSubtitle: string;
   openProduct: string;
 };
 
 function resolveLocale(cookieLocale: string | undefined, acceptLanguage: string | null): string {
   const fromCookie = cookieLocale?.trim().toLowerCase();
-  if (fromCookie && ["en", "no", "sv", "da", "pl", "uk", "es"].includes(fromCookie)) return fromCookie;
+  if (fromCookie && isValidLocale(fromCookie)) return fromCookie;
   const primary = String(acceptLanguage ?? "")
     .split(",")[0]
     ?.trim()
     .toLowerCase()
     .slice(0, 2);
-  if (primary && ["en", "no", "sv", "da", "pl", "uk", "es"].includes(primary)) return primary;
+  if (primary && isValidLocale(primary)) return primary;
   return "en";
 }
 
@@ -51,8 +54,11 @@ function fallbackCopy(locale: string): PublicReferralCopy {
       title: "Produkter fra Aipify",
       subtitle: "Velg produktet som passer. Priser vises uten provisjon.",
       chooseProduct: "Tilgjengelige produkter",
-      unavailableTitle: "Lenken er ikke tilgjengelig",
-      unavailableBody: "Denne personlige henvisningslenken er ugyldig eller ikke lenger aktiv.",
+      unavailableTitle: "Denne salgslenken er ikke tilgjengelig",
+      unavailableBody: "Denne salgslenken er ugyldig eller ikke lenger aktiv.",
+      unavailableHome: "Tilbake til Aipify",
+      merchantTitle: "Produkter fra dette selskapet",
+      merchantSubtitle: "Velg et publisert produkt. Provisjonsdetaljer vises ikke her.",
       openProduct: "Se produkt",
     };
   }
@@ -60,10 +66,58 @@ function fallbackCopy(locale: string): PublicReferralCopy {
     title: "Products from Aipify",
     subtitle: "Choose the product that fits. Prices are shown without commission.",
     chooseProduct: "Available products",
-    unavailableTitle: "Link unavailable",
-    unavailableBody: "This personal referral link is invalid or no longer active.",
+    unavailableTitle: "This sales link is not available",
+    unavailableBody: "This sales link is invalid or no longer active.",
+    unavailableHome: "Back to Aipify",
+    merchantTitle: "Products from this company",
+    merchantSubtitle: "Choose a published product. Commission details are not shown here.",
     openProduct: "View product",
   };
+}
+
+async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy> {
+  const fallback = fallbackCopy(locale);
+  try {
+    const dict = await getCustomerAppDictionaryForSplits(locale as "en", ["growthPartners"]);
+    const section = (
+      dict as {
+        customerApp?: {
+          salesPartnerCommercial?: { publicReferral?: Partial<PublicReferralCopy> };
+        };
+      }
+    ).customerApp?.salesPartnerCommercial?.publicReferral;
+    if (!section) return fallback;
+    return {
+      title: String(section.title ?? fallback.title),
+      subtitle: String(section.subtitle ?? fallback.subtitle),
+      chooseProduct: String(section.chooseProduct ?? fallback.chooseProduct),
+      unavailableTitle: String(section.unavailableTitle ?? fallback.unavailableTitle),
+      unavailableBody: String(section.unavailableBody ?? fallback.unavailableBody),
+      unavailableHome: String(section.unavailableHome ?? fallback.unavailableHome),
+      merchantTitle: String(section.merchantTitle ?? fallback.merchantTitle),
+      merchantSubtitle: String(section.merchantSubtitle ?? fallback.merchantSubtitle),
+      openProduct: String(section.openProduct ?? fallback.openProduct),
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+function UnavailableReferral({ labels }: { labels: PublicReferralCopy }) {
+  return (
+    <main className="min-h-screen bg-[#F7F6F3] px-4 py-16 sm:px-6 lg:px-8">
+      <div className={`${AppLayoutClasses.pageWidth} mx-auto max-w-2xl space-y-4`}>
+        <h1 className="text-2xl font-semibold text-slate-900">{labels.unavailableTitle}</h1>
+        <p className="text-sm text-slate-600">{labels.unavailableBody}</p>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[#7C3AED] px-4 text-sm font-semibold text-white"
+        >
+          {labels.unavailableHome}
+        </Link>
+      </div>
+    </main>
+  );
 }
 
 /**
@@ -107,22 +161,16 @@ export default async function PublicReferralTokenPage({
 
   if (kind === "merchant_referral") {
     const merchantCards = await listPublicMerchantReferralProducts(token);
-    const fallback = fallbackCopy(locale);
+    const labels = await loadPublicReferralCopy(locale);
     if (merchantCards.length === 0) {
-      return (
-        <main className="min-h-screen bg-[#F7F6F3] px-4 py-16 sm:px-6 lg:px-8">
-          <div className={`${AppLayoutClasses.pageWidth} mx-auto max-w-2xl space-y-3`}>
-            <h1 className="text-2xl font-semibold text-slate-900">{fallback.unavailableTitle}</h1>
-            <p className="text-sm text-slate-600">{fallback.unavailableBody}</p>
-          </div>
-        </main>
-      );
+      return <UnavailableReferral labels={labels} />;
     }
     return (
       <main className="min-h-screen bg-[#F7F6F3] px-4 py-12 sm:px-6 lg:px-8">
         <div className={`${AppLayoutClasses.pageWidth} mx-auto space-y-8`}>
           <header className="space-y-2">
-            <h1 className="text-3xl font-semibold text-slate-900">{fallback.chooseProduct}</h1>
+            <h1 className="text-3xl font-semibold text-slate-900">{labels.merchantTitle}</h1>
+            <p className="max-w-2xl text-sm text-slate-600">{labels.merchantSubtitle}</p>
           </header>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {merchantCards.map((card) => (
@@ -141,7 +189,7 @@ export default async function PublicReferralTokenPage({
                     href={card.href}
                     className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white hover:bg-[#6D28D9]"
                   >
-                    {fallback.openProduct}
+                    {labels.openProduct}
                   </Link>
                 </article>
               </li>
@@ -163,40 +211,10 @@ export default async function PublicReferralTokenPage({
       })
     : [];
 
-  const fallback = fallbackCopy(locale);
-  let labels = fallback;
-  try {
-    const dict = await getCustomerAppDictionaryForSplits(locale as "en", ["growthPartners"]);
-    const section = (
-      dict as {
-        customerApp?: {
-          salesPartnerCommercial?: { publicReferral?: Partial<PublicReferralCopy> };
-        };
-      }
-    ).customerApp?.salesPartnerCommercial?.publicReferral;
-    if (section) {
-      labels = {
-        title: String(section.title ?? fallback.title),
-        subtitle: String(section.subtitle ?? fallback.subtitle),
-        chooseProduct: String(section.chooseProduct ?? fallback.chooseProduct),
-        unavailableTitle: String(section.unavailableTitle ?? fallback.unavailableTitle),
-        unavailableBody: String(section.unavailableBody ?? fallback.unavailableBody),
-        openProduct: String(section.openProduct ?? fallback.openProduct),
-      };
-    }
-  } catch {
-    labels = fallback;
-  }
+  const labels = await loadPublicReferralCopy(locale);
 
   if (cards.length === 0) {
-    return (
-      <main className="min-h-screen bg-[#F7F6F3] px-4 py-16 sm:px-6 lg:px-8">
-        <div className={`${AppLayoutClasses.pageWidth} mx-auto max-w-2xl space-y-3`}>
-          <h1 className="text-2xl font-semibold text-slate-900">{labels.unavailableTitle}</h1>
-          <p className="text-sm text-slate-600">{labels.unavailableBody}</p>
-        </div>
-      </main>
-    );
+    return <UnavailableReferral labels={labels} />;
   }
 
   const sessionExisting = cookieStore.get(CSP_SESSION_COOKIE)?.value;

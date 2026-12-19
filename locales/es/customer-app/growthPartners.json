@@ -753,7 +753,10 @@
       "pageStudioSectionStories": "Historias",
       "pageStudioSectionCta": "Botón de acción",
       "pageStudioSectionContact": "Contacto",
-      "pageStudioSectionFooter": "Pie de página"
+      "pageStudioSectionFooter": "Pie de página",
+      "publicUnavailableTitle": "Este programa de vendedores aún no está abierto",
+      "publicUnavailableBody": "Esta página de captación no está publicada. Vuelva más tarde o contacte con la empresa que le invitó.",
+      "publicUnavailableHome": "Volver a Aipify"
     },
     "overview": {
       "setupRecruitment": "Página de reclutamiento",
@@ -1441,9 +1444,12 @@
       "title": "Productos de Aipify",
       "subtitle": "Elija el producto que encaje. Los precios se muestran sin comisión.",
       "chooseProduct": "Productos disponibles",
-      "unavailableTitle": "Enlace no disponible",
-      "unavailableBody": "Este enlace de referido personal no es válido o ya no está activo.",
-      "openProduct": "Ver producto"
+      "unavailableTitle": "Este enlace de venta no está disponible",
+      "unavailableBody": "Este enlace de venta no es válido o ya no está activo.",
+      "openProduct": "Ver producto",
+      "unavailableHome": "Volver a Aipify",
+      "merchantTitle": "Productos de esta empresa",
+      "merchantSubtitle": "Elija un producto publicado. Los detalles de comisión no se muestran aquí."
     }
   },
   "partnerCertification": {
