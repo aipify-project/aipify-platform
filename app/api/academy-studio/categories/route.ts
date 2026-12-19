@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isMissingAcademyRpcError } from "@/lib/aipify/academy/legacy-rpc";
 import { createClient } from "@/lib/supabase/server";
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -20,13 +21,16 @@ export async function GET(request: Request) {
       p_surface: surface,
     });
     if (error) {
-      return NextResponse.json({ categories: [], unavailable: true });
+      if (isMissingAcademyRpcError(error.message)) {
+        return NextResponse.json({ categories: [], unavailable: true });
+      }
+      return NextResponse.json({ error: error.message }, { status: 400 });
     }
     const payload = asRecord(data);
     const categories = Array.isArray(payload.categories) ? payload.categories : [];
     return NextResponse.json({ categories });
   } catch {
-    return NextResponse.json({ categories: [], unavailable: true });
+    return NextResponse.json({ error: "Failed to load categories" }, { status: 500 });
   }
 }
 
@@ -52,7 +56,10 @@ export async function POST(request: Request) {
       p_description: typeof body.description === "string" ? body.description : "",
     });
     if (error) {
-      return NextResponse.json({ error: "categories_unavailable" }, { status: 503 });
+      if (isMissingAcademyRpcError(error.message)) {
+        return NextResponse.json({ error: "categories_unavailable" }, { status: 503 });
+      }
+      return NextResponse.json({ error: error.message }, { status: 400 });
     }
     return NextResponse.json(data ?? { ok: true });
   } catch {

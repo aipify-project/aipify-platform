@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./parse";
 export * from "./legacy-seed";
+export * from "./legacy-rpc";
 export * from "./learner-catalog";
 
 export const ACADEMY_MODULE_PATH = "aipify-core/academy";
