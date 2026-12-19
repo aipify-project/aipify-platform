@@ -49,13 +49,12 @@ ROLLBACK
   Drops V2 RPCs. Leaves additive category/progress tables and history.
 
 Feature commit SHA: 85762214b91e7fe12ef4644d2f883d8d5fe6c49c
-This pack file is updated in the immediately following commit so the
-approval artifacts remain checksum-bound after the SHA is recorded.
+YES pack commit SHA: 837ad0a07475602fe3da74b2abf9d29379a3162e
 
-Direct file links (feature commit):
+Direct file links:
   https://github.com/aipify-project/aipify-platform/blob/85762214b91e7fe12ef4644d2f883d8d5fe6c49c/supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2.sql
   https://github.com/aipify-project/aipify-platform/blob/85762214b91e7fe12ef4644d2f883d8d5fe6c49c/supabase/candidates/20261219120000_academy_platform_app_seller_complete_v2_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/85762214b91e7fe12ef4644d2f883d8d5fe6c49c/docs/platform/AIPIFY_AGENT_7_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/837ad0a07475602fe3da74b2abf9d29379a3162e/docs/platform/AIPIFY_AGENT_7_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2_YES_PACK.text
 
 Do not apply from a local-only copy. Do not apply until the owner quotes
 the exact Staging token, then Production token after Staging gates.
