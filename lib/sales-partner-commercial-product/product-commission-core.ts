@@ -8,6 +8,7 @@ import {
   percentToBasisPoints,
 } from "./merchant-writer-core";
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
+import { parseMerchantProductVariants } from "./merchant-product-variants";
 
 export function draftToUpsertRpcArgs(input: {
   draft: ProductCommissionRegisterDraft;
@@ -115,6 +116,7 @@ export function coreProductRowToApiDraft(row: Record<string, unknown>): {
           ? row.publication_status
           : "draft",
       excludeFromGeneralFallback: row.exclude_from_general_fallback === true,
+      variants: parseMerchantProductVariants(row.variants_json),
     },
     mappingStatus: mapping ? "mapped_product" : "unmapped",
     sourceProviderId:

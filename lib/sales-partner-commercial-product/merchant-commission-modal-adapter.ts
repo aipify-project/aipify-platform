@@ -25,6 +25,51 @@ export function merchantDraftToVariantDefinitions(
   const currency = (draft.currency || "NOK").toUpperCase();
   const rule = draftToRule(draft);
   const interval = draft.isSubscriptionProduct ? "month" : "one_time";
+  const explicit = draft.variants?.variants ?? [];
+  if (explicit.length > 0) {
+    return explicit.map((variant, index) => {
+      const amountMajor = variant.referencePriceMajor ?? draft.referencePriceMajor;
+      const variantRule =
+        variant.commissionMode === "inherit"
+          ? rule
+          : draftToRule({
+              ...draft,
+              mode: variant.commissionMode === "percent" ? "percent" : "fixed",
+              fixedAmountMajor: variant.fixedAmountMajor,
+              percentRate: variant.percentRate,
+            });
+      const price = {
+        currency: (variant.currency || currency).toUpperCase(),
+        amountMajor,
+        amountMinor: amountMajor != null ? Math.round(amountMajor * 100) : null,
+        interval: interval as "month" | "one_time",
+        vatLabel: "exclusive" as const,
+        providerPriceId: null,
+        purchasable: variant.available,
+        commission: variantRule,
+      };
+      return {
+        variantKey: variant.variantKey || `variant_${index}`,
+        productKey,
+        adminName: variant.label || draft.productName || productKey,
+        customerLabel: variant.label || draft.productName || productKey,
+        sortOrder: index,
+        active: variant.available,
+        recommended: false,
+        quotaValue: null,
+        quotaUnit: null,
+        quotaKind: "none" as const,
+        annualRenewsQuotaMonthly: false,
+        monthlyPrice: draft.isSubscriptionProduct ? { ...price, interval: "month" as const } : null,
+        yearlyPrice: null,
+        oneTimePrice: draft.isSubscriptionProduct
+          ? null
+          : { ...price, interval: "one_time" as const },
+        features: Object.entries(variant.selection).map(([k, v]) => `${k}:${v}`),
+      };
+    });
+  }
+
   const price = {
     currency,
     amountMajor: draft.referencePriceMajor,

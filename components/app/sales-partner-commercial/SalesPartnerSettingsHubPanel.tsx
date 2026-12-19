@@ -6,7 +6,7 @@ import { Mail, Megaphone, Percent, Settings2, Store } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
-import { SalesPartnerCommissionTermsPanel } from "./SalesPartnerCommissionTermsPanel";
+import { SalesPartnerSellerCommissionTermsAdminPanel } from "./SalesPartnerSellerCommissionTermsAdminPanel";
 import { CommerceIntegrationCenterPanel } from "./CommerceIntegrationCenterPanel";
 import {
   SettingsPageHeader,
@@ -141,7 +141,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         <SalesPartnerEmailTemplatesAdminPanel labels={labels} locale={locale} />
       ) : null}
       {visibleTab === "commission" ? (
-        <SalesPartnerCommissionTermsPanel labels={labels} locale={locale} />
+        <SalesPartnerSellerCommissionTermsAdminPanel labels={labels} locale={locale} />
       ) : null}
       {visibleTab === "tracking" ? (
         <CommerceIntegrationCenterPanel labels={labels} />

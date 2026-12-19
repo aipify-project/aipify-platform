@@ -1,0 +1,120 @@
+import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
+import {
+  isDatabaseExecutionError,
+  rpcErrorStatus,
+} from "@/lib/tenant/app-portal-route-access";
+import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+
+const NO_STORE = { "Cache-Control": "no-store" } as const;
+
+function isMissingRpc(message: string | undefined): boolean {
+  const m = (message ?? "").toLowerCase();
+  return (
+    m.includes("could not find the function") ||
+    m.includes("function public.accept_sales_partner_seller_invitation") ||
+    m.includes("schema cache") ||
+    m.includes("does not exist")
+  );
+}
+
+/**
+ * Accept a seller invitation with the one-time raw token from the invite link.
+ * Hashes the token server-side; never stores or returns the raw token.
+ * Auth-only gate: invitees may not yet belong to an organisation.
+ * Fail-closed until invite writer SQL is applied on the target Core.
+ */
+export async function POST(request: Request) {
+  try {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (!user) {
+      return NextResponse.json(
+        { ok: false, persisted: false, error: "Unauthorized" },
+        { status: 401, headers: NO_STORE },
+      );
+    }
+
+    const body = (await request.json().catch(() => null)) as { token?: unknown } | null;
+    const token = typeof body?.token === "string" ? body.token.trim() : "";
+    if (!token || token.length < 16 || token.length > 256) {
+      return NextResponse.json(
+        { ok: false, persisted: false, error: "invalid_token" },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+
+    const tokenHash = createHash("sha256").update(token).digest("hex");
+    const { data, error } = await supabase.rpc("accept_sales_partner_seller_invitation", {
+      p_token_hash: tokenHash,
+    });
+
+    if (error) {
+      if (isMissingRpc(error.message)) {
+        return NextResponse.json(
+          {
+            ok: false,
+            persisted: false,
+            notice: "seller_invite_writer_not_activated",
+            error: "seller_invite_writer_not_activated",
+          },
+          { status: 423, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        { ok: false, persisted: false, error: error.message },
+        { status: 503, headers: NO_STORE },
+      );
+    }
+
+    const payload = (data ?? {}) as {
+      ok?: boolean;
+      persisted?: boolean;
+      reason?: string;
+      invitation_id?: string;
+      membership_id?: string;
+      program_id?: string;
+      status?: string;
+      duplicate?: boolean;
+    };
+
+    if (!payload.ok) {
+      const reason = payload.reason ?? "accept_failed";
+      const status =
+        reason === "invitation_expired" ||
+        reason === "invitation_revoked" ||
+        reason === "invitation_not_found" ||
+        reason === "capacity_reached"
+          ? 409
+          : 400;
+      return NextResponse.json(
+        { ok: false, persisted: false, error: reason },
+        { status, headers: NO_STORE },
+      );
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        persisted: payload.persisted === true,
+        duplicate: Boolean(payload.duplicate),
+        invitation_id: payload.invitation_id ?? null,
+        membership_id: payload.membership_id ?? null,
+        program_id: payload.program_id ?? null,
+        status: payload.status ?? "accepted",
+      },
+      { headers: NO_STORE },
+    );
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "invite_accept_failed";
+    const access_state = isDatabaseExecutionError(message)
+      ? "database_execution_error"
+      : classifyAppPortalError(message);
+    return NextResponse.json(
+      { ok: false, persisted: false, error: message, access_state },
+      { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
+    );
+  }
+}

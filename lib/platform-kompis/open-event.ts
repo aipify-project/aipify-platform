@@ -5,7 +5,16 @@
 
 export const AIPIFY_OPEN_KOMPIS_EVENT = "aipify:open-kompis";
 
-export function dispatchOpenKompis(): void {
+export type AipifyOpenKompisDetail = {
+  query?: string;
+};
+
+export function dispatchOpenKompis(query?: string): void {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(AIPIFY_OPEN_KOMPIS_EVENT));
+  const trimmed = typeof query === "string" ? query.trim() : "";
+  window.dispatchEvent(
+    new CustomEvent<AipifyOpenKompisDetail>(AIPIFY_OPEN_KOMPIS_EVENT, {
+      detail: trimmed ? { query: trimmed } : {},
+    }),
+  );
 }

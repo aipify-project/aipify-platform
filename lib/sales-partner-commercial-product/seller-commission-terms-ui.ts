@@ -3,7 +3,17 @@
  * No node:crypto / server-only leaves — safe for Turbopack client panels.
  */
 
-import { sanitizeSellerCommissionTermsHtml } from "./seller-commission-terms-sanitize";
+import { resolveMerchantStagingGate } from "./staging-activation-gates";
+import {
+  sanitizeSellerCommissionTermsHtml,
+  sellerCommissionTermsBodyIsEmpty,
+} from "./seller-commission-terms-sanitize";
+
+const WRITES_COMPILE = false;
+export const SELLER_COMMISSION_TERMS_WRITES_ACTIVATED = resolveMerchantStagingGate(
+  "SELLER_COMMISSION_TERMS_WRITES_ACTIVATED",
+  WRITES_COMPILE,
+);
 
 export const SELLER_COMMISSION_TERMS_STARTER_SECTION_KEYS = [
   "seller_relationship",
@@ -154,5 +164,116 @@ export function parseSellerCommissionTermsPublicView(
     contentHash: pickString(row, "contentHash", "content_hash") ?? "",
     publishedAt: pickString(row, "publishedAt", "published_at") ?? "",
     effectiveAt: pickString(row, "effectiveAt", "effective_at") ?? "",
+  };
+}
+
+
+export type SellerCommissionTermsReadiness = {
+  hasPublishedTerms: boolean;
+  publishedVersion: number | null;
+  publishedLanguage: string | null;
+  publishedTitle: string | null;
+  effectiveAt: string | null;
+  blocksRecruitment: boolean;
+  reason: "ok" | "missing_published_terms" | "core_unavailable";
+};
+
+function normalizeTermsLocale(raw: string | null | undefined): string | null {
+  if (!raw || typeof raw !== "string") return null;
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed) return null;
+  return trimmed.split("-")[0] || null;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function buildSellerCommissionTermsStarterHtml(labels: {
+  sellerRelationship: string;
+  commissionAndQualification: string;
+  settlementAndPayouts: string;
+  refundsAndCancellations: string;
+  marketingRules: string;
+  termination: string;
+  otherConditions: string;
+  placeholderHint: string;
+}): string {
+  const section = (heading: string) =>
+    `<h2>${escapeHtml(heading)}</h2><p>${escapeHtml(labels.placeholderHint)}</p>`;
+  return [
+    section(labels.sellerRelationship),
+    section(labels.commissionAndQualification),
+    section(labels.settlementAndPayouts),
+    section(labels.refundsAndCancellations),
+    section(labels.marketingRules),
+    section(labels.termination),
+    section(labels.otherConditions),
+  ].join("");
+}
+
+export function normalizeSellerCommissionTermsDraft(input: {
+  title?: unknown;
+  bodyHtml?: unknown;
+  language?: unknown;
+}):
+  | { ok: true; title: string; bodyHtml: string; language: string }
+  | { ok: false; issues: string[] } {
+  const issues: string[] = [];
+  const title = typeof input.title === "string" ? input.title.trim() : "";
+  const language = normalizeTermsLocale(
+    typeof input.language === "string" ? input.language : "en",
+  );
+  const bodyHtml = sanitizeSellerCommissionTermsHtml(
+    typeof input.bodyHtml === "string" ? input.bodyHtml : "",
+  );
+
+  if (!title || title.length > 200) issues.push("title_required");
+  if (!language) issues.push("locale_required");
+  if (sellerCommissionTermsBodyIsEmpty(bodyHtml)) issues.push("body_required");
+  if (bodyHtml.length > 200_000) issues.push("body_too_large");
+
+  if (issues.length || !language) return { ok: false, issues };
+  return { ok: true, title, bodyHtml, language };
+}
+
+export function evaluateSellerCommissionTermsReadiness(
+  published: SellerCommissionTermsDocument | null | undefined,
+  options?: { coreAvailable?: boolean },
+): SellerCommissionTermsReadiness {
+  if (options?.coreAvailable === false) {
+    return {
+      hasPublishedTerms: false,
+      publishedVersion: null,
+      publishedLanguage: null,
+      publishedTitle: null,
+      effectiveAt: null,
+      blocksRecruitment: true,
+      reason: "core_unavailable",
+    };
+  }
+  if (!published || published.status !== "published" || published.version == null) {
+    return {
+      hasPublishedTerms: false,
+      publishedVersion: null,
+      publishedLanguage: null,
+      publishedTitle: null,
+      effectiveAt: null,
+      blocksRecruitment: true,
+      reason: "missing_published_terms",
+    };
+  }
+  return {
+    hasPublishedTerms: true,
+    publishedVersion: published.version,
+    publishedLanguage: published.language,
+    publishedTitle: published.title,
+    effectiveAt: published.effectiveAt,
+    blocksRecruitment: false,
+    reason: "ok",
   };
 }

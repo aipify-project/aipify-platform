@@ -398,6 +398,49 @@ export type SalesPartnerCommercialLabels = {
   sellerCommissionTermsLanguage: string;
   sellerCommissionTermsUseStarter: string;
   sellerCommissionTermsKompisHelp: string;
+  sellerCommissionTermsGenerateComplete: string;
+  sellerCommissionTermsGenerateCompleteBusy: string;
+  sellerCommissionTermsGenerateApplied: string;
+  sellerCommissionTermsGenerateNeedsFacts: string;
+  sellerCommissionTermsClarifyCompany: string;
+  sellerCommissionTermsClarifyMonthly: string;
+  sellerCommissionTermsClarifyAnnual: string;
+  sellerCommissionTermsClarifyVariantRates: string;
+  sellerCommissionTermsClarifyUnpublishedRates: string;
+  sellerCommissionTermsClarifyUnconfiguredRates: string;
+  sellerCommissionTermsClarifyRetrieveFailed: string;
+  sellerCommissionTermsClarifyGeneric: string;
+  sellerCommissionTermsGenerateReplaceConfirm: string;
+  sellerCommissionTermsGenerateFailed: string;
+  sellerCommissionTermsLegalReviewNote: string;
+  sellerCommissionTermsKompisPrompt: string;
+  sellerCommissionTermsKompisOpened: string;
+  sellerCommissionTermsKompisUnavailable: string;
+  sellerCommissionTermsDraftPreviewTitle: string;
+  sellerCommissionTermsDraftPreviewNote: string;
+  sellerCommissionTermsSaving: string;
+  sellerCommissionTermsPublishing: string;
+  sellerCommissionTermsPublishConfirm: string;
+  sellerCommissionTermsActivationTitle: string;
+  sellerCommissionTermsActivationBody: string;
+  sellerCommissionTermsStarterOverwriteConfirm: string;
+  sellerCommissionTermsUnsavedChanges: string;
+  sellerCommissionTermsUnsavedSwitchConfirm: string;
+  sellerCommissionTermsLanguageSearch: string;
+  sellerCommissionTermsLanguageNoMatch: string;
+  sellerCommissionTermsLanguageList: string;
+  sellerCommissionTermsLocaleFallbackNote: string;
+  sellerCommissionTermsTranslateWithKompis: string;
+  sellerCommissionTermsTranslateTitle: string;
+  sellerCommissionTermsTranslateBody: string;
+  sellerCommissionTermsTranslateCount: string;
+  sellerCommissionTermsTranslateSelectTargets: string;
+  sellerCommissionTermsTranslatePrepare: string;
+  sellerCommissionTermsTranslateGated: string;
+  sellerCommissionTermsReacceptanceRequired: string;
+  sellerCommissionTermsAcceptCurrent: string;
+  sellerCommissionTermsAcceptBusy: string;
+  sellerCommissionTermsAcceptSuccess: string;
   sellerCommissionTermsShowPreview: string;
   sellerCommissionTermsHidePreview: string;
   sellerCommissionTermsPreviewTitle: string;
@@ -1474,6 +1517,91 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerCommissionTermsLanguage: t(`${NS}.sellerCommissionTerms.language`),
     sellerCommissionTermsUseStarter: t(`${NS}.sellerCommissionTerms.useStarter`),
     sellerCommissionTermsKompisHelp: t(`${NS}.sellerCommissionTerms.kompisHelp`),
+    sellerCommissionTermsGenerateComplete: t(
+      `${NS}.sellerCommissionTerms.generateComplete`,
+    ),
+    sellerCommissionTermsGenerateCompleteBusy: t(
+      `${NS}.sellerCommissionTerms.generateCompleteBusy`,
+    ),
+    sellerCommissionTermsGenerateApplied: t(
+      `${NS}.sellerCommissionTerms.generateApplied`,
+    ),
+    sellerCommissionTermsGenerateNeedsFacts: t(
+      `${NS}.sellerCommissionTerms.generateNeedsFacts`,
+    ),
+    sellerCommissionTermsClarifyCompany: t(
+      `${NS}.sellerCommissionTerms.clarifyCompany`,
+    ),
+    sellerCommissionTermsClarifyMonthly: t(
+      `${NS}.sellerCommissionTerms.clarifyMonthly`,
+    ),
+    sellerCommissionTermsClarifyAnnual: t(
+      `${NS}.sellerCommissionTerms.clarifyAnnual`,
+    ),
+    sellerCommissionTermsClarifyVariantRates: t(
+      `${NS}.sellerCommissionTerms.clarifyVariantRates`,
+    ),
+    sellerCommissionTermsClarifyUnpublishedRates: t(
+      `${NS}.sellerCommissionTerms.clarifyUnpublishedRates`,
+    ),
+    sellerCommissionTermsClarifyUnconfiguredRates: t(
+      `${NS}.sellerCommissionTerms.clarifyUnconfiguredRates`,
+    ),
+    sellerCommissionTermsClarifyRetrieveFailed: t(
+      `${NS}.sellerCommissionTerms.clarifyRetrieveFailed`,
+    ),
+    sellerCommissionTermsClarifyGeneric: t(
+      `${NS}.sellerCommissionTerms.clarifyGeneric`,
+    ),
+    sellerCommissionTermsGenerateReplaceConfirm: t(
+      `${NS}.sellerCommissionTerms.generateReplaceConfirm`,
+    ),
+    sellerCommissionTermsGenerateFailed: t(
+      `${NS}.sellerCommissionTerms.generateFailed`,
+    ),
+    sellerCommissionTermsLegalReviewNote: t(
+      `${NS}.sellerCommissionTerms.legalReviewNote`,
+    ),
+    sellerCommissionTermsKompisPrompt: t(`${NS}.sellerCommissionTerms.kompisPrompt`),
+    sellerCommissionTermsKompisOpened: t(`${NS}.sellerCommissionTerms.kompisOpened`),
+    sellerCommissionTermsKompisUnavailable: t(`${NS}.sellerCommissionTerms.kompisUnavailable`),
+    sellerCommissionTermsDraftPreviewTitle: t(`${NS}.sellerCommissionTerms.draftPreviewTitle`),
+    sellerCommissionTermsDraftPreviewNote: t(`${NS}.sellerCommissionTerms.draftPreviewNote`),
+    sellerCommissionTermsSaving: t(`${NS}.sellerCommissionTerms.saving`),
+    sellerCommissionTermsPublishing: t(`${NS}.sellerCommissionTerms.publishing`),
+    sellerCommissionTermsPublishConfirm: t(`${NS}.sellerCommissionTerms.publishConfirm`),
+    sellerCommissionTermsActivationTitle: t(`${NS}.sellerCommissionTerms.activationTitle`),
+    sellerCommissionTermsActivationBody: t(`${NS}.sellerCommissionTerms.activationBody`),
+    sellerCommissionTermsStarterOverwriteConfirm: t(
+      `${NS}.sellerCommissionTerms.starterOverwriteConfirm`,
+    ),
+    sellerCommissionTermsUnsavedChanges: t(`${NS}.sellerCommissionTerms.unsavedChanges`),
+    sellerCommissionTermsUnsavedSwitchConfirm: t(
+      `${NS}.sellerCommissionTerms.unsavedSwitchConfirm`,
+    ),
+    sellerCommissionTermsLanguageSearch: t(`${NS}.sellerCommissionTerms.languageSearch`),
+    sellerCommissionTermsLanguageNoMatch: t(`${NS}.sellerCommissionTerms.languageNoMatch`),
+    sellerCommissionTermsLanguageList: t(`${NS}.sellerCommissionTerms.languageList`),
+    sellerCommissionTermsLocaleFallbackNote: t(
+      `${NS}.sellerCommissionTerms.localeFallbackNote`,
+    ),
+    sellerCommissionTermsTranslateWithKompis: t(
+      `${NS}.sellerCommissionTerms.translateWithKompis`,
+    ),
+    sellerCommissionTermsTranslateTitle: t(`${NS}.sellerCommissionTerms.translateTitle`),
+    sellerCommissionTermsTranslateBody: t(`${NS}.sellerCommissionTerms.translateBody`),
+    sellerCommissionTermsTranslateCount: t(`${NS}.sellerCommissionTerms.translateCount`),
+    sellerCommissionTermsTranslateSelectTargets: t(
+      `${NS}.sellerCommissionTerms.translateSelectTargets`,
+    ),
+    sellerCommissionTermsTranslatePrepare: t(`${NS}.sellerCommissionTerms.translatePrepare`),
+    sellerCommissionTermsTranslateGated: t(`${NS}.sellerCommissionTerms.translateGated`),
+    sellerCommissionTermsReacceptanceRequired: t(
+      `${NS}.sellerCommissionTerms.reacceptanceRequired`,
+    ),
+    sellerCommissionTermsAcceptCurrent: t(`${NS}.sellerCommissionTerms.acceptCurrent`),
+    sellerCommissionTermsAcceptBusy: t(`${NS}.sellerCommissionTerms.acceptBusy`),
+    sellerCommissionTermsAcceptSuccess: t(`${NS}.sellerCommissionTerms.acceptSuccess`),
     sellerCommissionTermsShowPreview: t(`${NS}.sellerCommissionTerms.showPreview`),
     sellerCommissionTermsHidePreview: t(`${NS}.sellerCommissionTerms.hidePreview`),
     sellerCommissionTermsPreviewTitle: t(`${NS}.sellerCommissionTerms.previewTitle`),
