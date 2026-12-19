@@ -1,7 +1,6 @@
 import CustomerPortalGuard from "@/components/app/CustomerPortalGuard";
 import { AppTenantBootstrapSurface } from "@/components/app/bootstrap/AppTenantBootstrapSurface";
 import { AppPersonalWorkspaceSurface } from "@/components/app/bootstrap/AppPersonalWorkspaceSurface";
-import { AppHomeGrowthAndGuidance } from "@/components/app/home/AppHomeGrowthAndGuidance";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import TwoFactorSessionGate from "@/components/auth/TwoFactorSessionGate";
 import { DynamicNavigationSuspendedBanner, BusinessPackActivationInProgressBanner, NavigationUseTracker } from "@/components/app/dynamic-navigation";
@@ -169,6 +168,42 @@ export default async function AppLayout({
     completeWorkspace: t("shell.licenseSidebar.completeWorkspace"),
     askKompis: t("shell.personalWorkspace.askKompis"),
     openProfile: t("shell.personalWorkspace.openProfile"),
+    locale,
+    growth: {
+      sellerTitle: t("shell.appGrowth.sellerTitle"),
+      sellerBody: t("shell.appGrowth.sellerBody"),
+      sellerCta: t("shell.appGrowth.sellerCta"),
+      sellerPendingTitle: t("shell.appGrowth.sellerPendingTitle"),
+      sellerPendingBody: t("shell.appGrowth.sellerPendingBody"),
+      sellerPendingCta: t("shell.appGrowth.sellerPendingCta"),
+      sellerCertifiedTitle: t("shell.appGrowth.sellerCertifiedTitle"),
+      sellerCertifiedBody: t("shell.appGrowth.sellerCertifiedBody"),
+      sellerCertifiedCta: t("shell.appGrowth.sellerCertifiedCta"),
+      sellerBlockedTitle: t("shell.appGrowth.sellerBlockedTitle"),
+      sellerBlockedBody: t("shell.appGrowth.sellerBlockedBody"),
+      sellerBlockedCta: t("shell.appGrowth.sellerBlockedCta"),
+      productTitle: t("shell.appGrowth.productTitle"),
+      productBody: t("shell.appGrowth.productBody"),
+      productCta: t("shell.appGrowth.productCta"),
+      academyCta: t("shell.appGrowth.academyCta"),
+      dismiss: t("shell.appGrowth.dismiss"),
+    },
+    country: {
+      title: t("shell.appGrowth.countryTitle"),
+      body: t("shell.appGrowth.countryBody"),
+      askKompis: t("shell.personalWorkspace.askKompis"),
+      fallback: t("shell.appGrowth.countryFallback"),
+      sourceChecked: t("shell.appGrowth.sourceChecked"),
+      missingCountry: t("shell.appGrowth.missingCountry"),
+      chooseCountry: t("shell.appGrowth.chooseCountry"),
+      countryLabel: t("shell.appGrowth.countryLabel"),
+      saveCountry: t("shell.appGrowth.saveCountry"),
+      saved: t("shell.appGrowth.saved"),
+      saveFailed: t("shell.appGrowth.saveFailed"),
+      legalCountryNote: t("shell.appGrowth.legalCountryNote"),
+      disclaimer: t("shell.appGrowth.disclaimer"),
+      norwayHint: t("shell.appGrowth.norwayHint"),
+    },
   };
   const bootstrapState =
     orgContext.state === "selection_required" ? "selection_required" : "membership_missing";
@@ -334,9 +369,7 @@ export default async function AppLayout({
               {children}
             </div>
           ) : (
-            <AppPersonalWorkspaceSurface labels={personalWorkspaceLabels}>
-              <AppHomeGrowthAndGuidance locale={locale} showCompanyGuidance />
-            </AppPersonalWorkspaceSurface>
+            <AppPersonalWorkspaceSurface labels={personalWorkspaceLabels} />
           )}
           <PlatformKompisAssistantMount
             labels={appKompisLabels}

@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { AppCountryStartGuidance } from "@/components/app/growth/AppCountryStartGuidance";
+import { AppGrowthRecommendations } from "@/components/app/growth/AppGrowthRecommendations";
+import { sellerApplyHref } from "@/lib/app-growth/destinations";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
+import type { AppCountryStartGuidanceLabels } from "@/components/app/growth/AppCountryStartGuidance";
+import type { AppGrowthRecommendationLabels } from "@/components/app/growth/AppGrowthRecommendations";
 
 export type AppPersonalWorkspaceLabels = {
   title: string;
@@ -14,14 +19,15 @@ export type AppPersonalWorkspaceLabels = {
   completeWorkspace: string;
   askKompis: string;
   openProfile: string;
+  locale: string;
+  growth: AppGrowthRecommendationLabels;
+  country: AppCountryStartGuidanceLabels;
 };
 
 export function AppPersonalWorkspaceSurface({
   labels,
-  children,
 }: {
   labels: AppPersonalWorkspaceLabels;
-  children?: React.ReactNode;
 }) {
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
@@ -46,12 +52,12 @@ export function AppPersonalWorkspaceSurface({
           >
             {labels.completeWorkspace}
           </Link>
-          <Link
-            href="/growth-partners"
+          <a
+            href={sellerApplyHref(labels.locale)}
             className="inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
           >
             {labels.becomeSeller}
-          </Link>
+          </a>
           <Link
             href="/app/profile"
             className="inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
@@ -67,7 +73,13 @@ export function AppPersonalWorkspaceSurface({
           </button>
         </div>
       </section>
-      {children}
+      <AppGrowthRecommendations
+        labels={labels.growth}
+        locale={labels.locale}
+        showSellerCard
+        showAcademyCta={false}
+      />
+      <AppCountryStartGuidance labels={labels.country} locale={labels.locale} />
       <ProductOfAipifyFooter module="app" contentKey="personal_workspace" />
     </div>
   );

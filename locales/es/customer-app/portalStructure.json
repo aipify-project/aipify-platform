@@ -7736,7 +7736,21 @@
       "requestAddressCorrection": "Solicitar corrección de dirección",
       "payoutTitle": "Datos de pago",
       "payoutBody": "Datos bancarios seguros para liquidaciones manuales de vendedor. El número completo nunca se muestra después de guardar.",
-      "payoutUnavailable": "Los datos de pago están disponibles para vendedores autorizados."
+      "payoutUnavailable": "Los datos de pago están disponibles para vendedores autorizados.",
+      "countryStartTitle": "¿Sueñas con crear tu propia empresa?",
+      "countryStartBody": "Puedes usar Aipify aunque aún no hayas registrado una empresa. Buddy te ayuda a encontrar información sobre cómo empezar en tu país.",
+      "countryStartAskKompis": "Obtener ayuda de Buddy",
+      "countryStartFallback": "La orientación oficial para empezar aún no está disponible para este país. Buddy puede ayudarte a encontrar información pública fiable.",
+      "countryStartSourceChecked": "Fuente comprobada {date}",
+      "countryStartMissingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio.",
+      "countryStartChooseCountry": "Elegir país",
+      "countryStartCountryLabel": "País para la orientación sobre creación de empresa",
+      "countryStartSaveCountry": "Guardar país",
+      "countryStartSaved": "País guardado",
+      "countryStartSaveFailed": "No se pudo guardar el país. Inténtelo de nuevo.",
+      "countryStartLegalNote": "Esta elección de país es solo orientativa. No cambia el país de una empresa registrada.",
+      "countryStartDisclaimer": "Esta es información general. Usted toma sus propias decisiones y puede buscar ayuda cualificada. Aipify no registra empresas ni envía solicitudes a las autoridades.",
+      "countryStartNorwayHint": "En Noruega puede consultar la empresa unipersonal y otras formas empresariales pertinentes a través de servicios oficiales como Altinn y el Registro de Brønnøysund."
     },
     "workspaceDashboard": {
       "eyebrow": "Espacio de trabajo",

@@ -7103,7 +7103,15 @@
       "create": "Opprett kunngjøring",
       "country": "Landfilter",
       "language": "Språkfilter",
-      "plan": "Abonnementsplanfilter"
+      "plan": "Abonnementsplanfilter",
+      "placement": "APP-plassering",
+      "placementSeller": "Selgerprogram",
+      "placementProduct": "Produktoppdagelse",
+      "placementAcademy": "Academy",
+      "placementBusiness": "Starte bedrift",
+      "placementGeneral": "Generelt",
+      "ctaLabel": "Knappetekst",
+      "ctaHref": "Knappemål"
     },
     "actions": {
       "view": "Vis",

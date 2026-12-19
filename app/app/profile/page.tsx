@@ -1,5 +1,4 @@
 import { AppCustomerProfilePanel } from "@/components/app/account-profile/AppCustomerProfilePanel";
-import { AppHomeGrowthAndGuidance } from "@/components/app/home/AppHomeGrowthAndGuidance";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { buildAccountProfileLabels } from "@/lib/app/account-profile";
 import { loadAccountProfileView } from "@/lib/app/account-profile/load";
@@ -58,11 +57,6 @@ export default async function CustomerProfilePage({
             activeTab={activeTab}
             bankLabels={bankLabels}
           />
-          {activeTab === "company" ? (
-            <div className="mt-6">
-              <AppHomeGrowthAndGuidance locale={locale} showCompanyGuidance showGrowth={false} />
-            </div>
-          ) : null}
         </AppHubShell>
       </div>
     </div>

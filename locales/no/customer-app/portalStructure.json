@@ -9100,7 +9100,21 @@
       "requestAddressCorrection": "Be om adressekorreksjon",
       "payoutTitle": "Utbetalingsdetaljer",
       "payoutBody": "Sikre bankopplysninger for manuelle selgerutbetalinger. Fullt kontonummer vises aldri etter lagring.",
-      "payoutUnavailable": "Utbetalingsdetaljer er tilgjengelige for autoriserte selgere."
+      "payoutUnavailable": "Utbetalingsdetaljer er tilgjengelige for autoriserte selgere.",
+      "countryStartTitle": "Drømmer du om å starte din egen bedrift?",
+      "countryStartBody": "Du kan bruke Aipify selv om du ikke har registrert en bedrift ennå. Kompis hjelper deg med å finne informasjon om hvordan du kommer i gang i landet ditt.",
+      "countryStartAskKompis": "Få hjelp av Kompis",
+      "countryStartFallback": "Offisiell oppstartsveiledning er ikke tilgjengelig for dette landet ennå. Kompis kan hjelpe deg med å finne pålitelig offentlig informasjon.",
+      "countryStartSourceChecked": "Kilde kontrollert {date}",
+      "countryStartMissingCountry": "Velg landet ditt i profilen for å se offisielle oppstartskilder.",
+      "countryStartChooseCountry": "Velg land",
+      "countryStartCountryLabel": "Land for veiledning om bedriftsetablering",
+      "countryStartSaveCountry": "Lagre land",
+      "countryStartSaved": "Land lagret",
+      "countryStartSaveFailed": "Landet kunne ikke lagres. Prøv igjen.",
+      "countryStartLegalNote": "Dette landvalget gjelder bare veiledning. Det endrer ikke landet til en registrert bedrift.",
+      "countryStartDisclaimer": "Dette er generell informasjon. Du tar egne valg og kan søke kvalifisert hjelp. Aipify registrerer ikke selskaper og sender ikke søknader til myndigheter.",
+      "countryStartNorwayHint": "I Norge kan du undersøke enkeltpersonforetak eller andre relevante virksomhetsformer gjennom offisielle tjenester, for eksempel Altinn og Brønnøysundregistrene."
     },
     "workspaceDashboard": {
       "eyebrow": "Arbeidsområde",

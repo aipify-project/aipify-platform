@@ -13,13 +13,9 @@ https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b
 https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/staging_unused_test_account_cleanup_v1.recovery.sql
 https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.sql
 https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/platform_customer_lifecycle_mutations_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/app_published_platform_content_read_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/app_published_platform_content_read_v1_rollback.sql
-
 Apply order:
 1. Unused Staging fixture cleanup
 2. Platform customer lifecycle mutations and APP deny for suspended/closed/archived customer relations
-3. APP published Platform content read projection
 
 YES token requested: YES_STAGING_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
 
@@ -41,16 +37,8 @@ Effect: Super Admin RPC apply_platform_portal_customer_lifecycle for suspend, re
 Verify after apply: function exists; Super Admin can persist a reversible suspend/reactivate on an authorized fixture; paused billing recovery remains available; support role cannot execute.
 Rollback: drop the writer, restore the previous APP access function, and restore the previous status check only if no suspended/archived rows remain or after restoring those rows from audit.
 
-3. APP published Platform content read
-Forward: docs/platform/sql-candidates/app_published_platform_content_read_v1.sql
-SHA256: 856d4801655d911d32e84cca675e992fe38438c33ea98b0e7122d09baadb89e4
-Rollback: docs/platform/sql-candidates/app_published_platform_content_read_v1_rollback.sql
-SHA256: 7fc5e84e6066dbfbc37fdd062d49f214dbd3e166d161f548156eaf5facb9aea9
-Effect: authenticated read of published, unexpired global_announcements for APP home. Requires placement app_home, a safe destination key, and a CTA label. Matches locale or existing language filter. Audience limited to all_customers and trial_customers. Does not create a campaign table. Unpublish and expiry remove the item on the next read.
-Verify after apply: function exists; authenticated APP user can read a published matching item; unpublished/expired/internal audience items are absent; unauthenticated call is rejected.
-Rollback: drop get_app_published_platform_content.
-
 Held, not in this pack:
+- Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 remains the shared published APP content read. This pack does not add a second projection.
 - Staging onboarding fixtures that still lack unused-proof
 - Remaining commercial demo fixture
 - Named leftover identity: 0 Staging matches

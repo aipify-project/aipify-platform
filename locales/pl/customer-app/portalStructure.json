@@ -8038,7 +8038,21 @@
       "requestAddressCorrection": "Poproś o korektę adresu",
       "payoutTitle": "Dane do wypłaty",
       "payoutBody": "Bezpieczne dane bankowe do ręcznych wypłat dla sprzedawców. Pełny numer konta nie jest pokazywany po zapisaniu.",
-      "payoutUnavailable": "Dane do wypłaty są dostępne dla uprawnionych sprzedawców."
+      "payoutUnavailable": "Dane do wypłaty są dostępne dla uprawnionych sprzedawców.",
+      "countryStartTitle": "Marzysz o własnej firmie?",
+      "countryStartBody": "Możesz korzystać z Aipify, nawet jeśli nie masz jeszcze zarejestrowanej firmy. Buddy pomoże znaleźć informacje, jak zacząć w Twoim kraju.",
+      "countryStartAskKompis": "Uzyskaj pomoc od Buddy",
+      "countryStartFallback": "Oficjalne wskazówki dotyczące startu nie są jeszcze dostępne dla tego kraju. Buddy może pomóc znaleźć wiarygodne informacje publiczne.",
+      "countryStartSourceChecked": "Źródło sprawdzone {date}",
+      "countryStartMissingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu.",
+      "countryStartChooseCountry": "Wybierz kraj",
+      "countryStartCountryLabel": "Kraj dla wskazówek dotyczących założenia firmy",
+      "countryStartSaveCountry": "Zapisz kraj",
+      "countryStartSaved": "Kraj zapisany",
+      "countryStartSaveFailed": "Nie udało się zapisać kraju. Spróbuj ponownie.",
+      "countryStartLegalNote": "Ten wybór kraju służy wyłącznie wskazówkom. Nie zmienia kraju zarejestrowanej firmy.",
+      "countryStartDisclaimer": "To są informacje ogólne. Podejmujesz własne decyzje i możesz skorzystać z kwalifikowanej pomocy. Aipify nie rejestruje firm i nie składa wniosków do urzędów.",
+      "countryStartNorwayHint": "W Norwegii możesz sprawdzić jednoosobową działalność i inne odpowiednie formy działalności w oficjalnych serwisach, takich jak Altinn i Brønnøysund Register Centre."
     },
     "workspaceDashboard": {
       "eyebrow": "Obszar roboczy",

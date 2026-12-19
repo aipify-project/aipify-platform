@@ -17,16 +17,12 @@ https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b
 https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/platform_customers_registry_operating_scope_v1.rollback.sql
 https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.sql
 https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/production_unused_test_account_cleanup_v1.recovery.sql
-https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/app_published_platform_content_read_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/cd26b663c38f7f3ba45141b4b28262803db80646/docs/platform/sql-candidates/app_published_platform_content_read_v1_rollback.sql
-
 Apply order:
 1. Customer lifecycle mutations
 2. Recategorize remaining internal website verification customer from staging to internal
 3. Customer-success operating scope
 4. Customer registry operating scope
 5. Unused Production test-account cleanup
-6. APP published Platform content read projection
 
 YES token requested: YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1
 
@@ -68,14 +64,7 @@ Effect: permanently deletes 8 unused Production customer fixtures plus the owner
 Verify: target customer numbers absent; leftover auth id absent; preserved customers remain; no [removed] rename remains as a substitute for delete.
 Recovery: restore from the Production backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
 
-6. APP published Platform content read
-Forward: docs/platform/sql-candidates/app_published_platform_content_read_v1.sql
-SHA256: 856d4801655d911d32e84cca675e992fe38438c33ea98b0e7122d09baadb89e4
-Rollback: docs/platform/sql-candidates/app_published_platform_content_read_v1_rollback.sql
-SHA256: 7fc5e84e6066dbfbc37fdd062d49f214dbd3e166d161f548156eaf5facb9aea9
-Effect: authenticated read of published, unexpired global_announcements for APP home. Requires placement app_home, a safe destination key, and a CTA label. Matches locale or existing language filter. Audience limited to all_customers and trial_customers. Does not create a campaign table. Unpublish and expiry remove the item on the next read.
-Verify: function exists; authorized APP audience sees a published matching item; unpublish/expiry removes it; unauthenticated and wrong-audience reads stay empty or rejected.
-Rollback: drop get_app_published_platform_content.
+Published APP growth content uses Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1. This pack does not add a second projection.
 
 Preserved:
 - Paying customer AIP-000001

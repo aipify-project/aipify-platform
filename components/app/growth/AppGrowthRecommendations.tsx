@@ -1,189 +1,224 @@
 "use client";
 
+import { GraduationCap, ShoppingBag, Store, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { GraduationCap, Handshake, ShoppingBag } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import type { AppGrowthSellerCardKind } from "@/lib/app/growth/eligibility";
-import type { PublishedAppGrowthItem } from "@/lib/app/growth/published";
-
-const DISMISS_KEY = "aipify.app.growth.dismissed";
+import type { PublishedGrowthCard } from "@/lib/app-growth/published-content";
+import { productStoreHref, sellerApplyHref } from "@/lib/app-growth/destinations";
+import type { AppGrowthSellerState } from "@/lib/app-growth/seller-state";
 
 export type AppGrowthRecommendationLabels = {
   sellerTitle: string;
   sellerBody: string;
   sellerCta: string;
-  storeTitle: string;
-  storeBody: string;
-  storeCta: string;
-  pendingTitle: string;
-  pendingBody: string;
-  pendingCta: string;
-  academyTitle: string;
-  academyBody: string;
+  sellerPendingTitle: string;
+  sellerPendingBody: string;
+  sellerPendingCta: string;
+  sellerCertifiedTitle: string;
+  sellerCertifiedBody: string;
+  sellerCertifiedCta: string;
+  sellerBlockedTitle: string;
+  sellerBlockedBody: string;
+  sellerBlockedCta: string;
+  productTitle: string;
+  productBody: string;
+  productCta: string;
   academyCta: string;
-  activeTitle: string;
-  activeBody: string;
-  activeCta: string;
-  blockedTitle: string;
-  blockedBody: string;
-  blockedCta: string;
-  unavailableTitle: string;
-  unavailableBody: string;
   dismiss: string;
-  publishedUnavailable: string;
 };
 
-function readDismissed(): string[] {
-  try {
-    const raw = window.localStorage.getItem(DISMISS_KEY);
-    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(parsed) ? parsed.filter((item) => typeof item === "string") : [];
-  } catch {
-    return [];
+type GrowthPayload = {
+  published?: PublishedGrowthCard[];
+  seller_state?: AppGrowthSellerState;
+};
+
+function sellerCopy(
+  state: AppGrowthSellerState,
+  labels: AppGrowthRecommendationLabels,
+): { title: string; body: string; cta: string; href: string; showAcademy: boolean } {
+  if (state === "certified") {
+    return {
+      title: labels.sellerCertifiedTitle,
+      body: labels.sellerCertifiedBody,
+      cta: labels.sellerCertifiedCta,
+      href: "/app/growth-partner",
+      showAcademy: true,
+    };
   }
+  if (state === "pending") {
+    return {
+      title: labels.sellerPendingTitle,
+      body: labels.sellerPendingBody,
+      cta: labels.sellerPendingCta,
+      href: "/app/growth-partner",
+      showAcademy: true,
+    };
+  }
+  if (state === "blocked") {
+    return {
+      title: labels.sellerBlockedTitle,
+      body: labels.sellerBlockedBody,
+      cta: labels.sellerBlockedCta,
+      href: "/app/growth-partner",
+      showAcademy: false,
+    };
+  }
+  return {
+    title: labels.sellerTitle,
+    body: labels.sellerBody,
+    cta: labels.sellerCta,
+    href: "",
+    showAcademy: false,
+  };
 }
 
 export function AppGrowthRecommendations({
   labels,
-  sellerCard,
-  published,
-  publishedUnavailable,
+  locale,
+  showSellerCard,
+  showAcademyCta,
 }: {
   labels: AppGrowthRecommendationLabels;
-  sellerCard: AppGrowthSellerCardKind;
-  published: PublishedAppGrowthItem[];
-  publishedUnavailable: boolean;
+  locale: string;
+  showSellerCard: boolean;
+  showAcademyCta: boolean;
 }) {
-  const [dismissed, setDismissed] = useState<string[]>([]);
+  const [published, setPublished] = useState<PublishedGrowthCard[]>([]);
+  const [sellerState, setSellerState] = useState<AppGrowthSellerState>("none");
+  const [dismissed, setDismissed] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    setDismissed(readDismissed());
+    let cancelled = false;
+    void fetch("/api/app/bind-registration-source", { method: "POST", cache: "no-store" }).catch(
+      () => undefined,
+    );
+    void fetch("/api/app/growth-recommendations", { cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as GrowthPayload;
+      })
+      .then((payload) => {
+        if (cancelled || !payload) return;
+        if (payload.published) setPublished(payload.published);
+        if (payload.seller_state) setSellerState(payload.seller_state);
+      })
+      .catch(() => {
+        if (!cancelled) setPublished([]);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  function dismiss(id: string) {
-    const next = Array.from(new Set([...dismissed, id]));
-    setDismissed(next);
-    window.localStorage.setItem(DISMISS_KEY, JSON.stringify(next));
-  }
+  const sellerPublished = useMemo(
+    () => published.find((card) => card.placement === "seller_program"),
+    [published],
+  );
+  const productPublished = useMemo(
+    () => published.find((card) => card.placement === "product_discovery"),
+    [published],
+  );
 
-  const seller = sellerCardCopy(sellerCard, labels);
-  const showStore = !dismissed.includes("store");
-  const showSeller = !dismissed.includes("seller");
+  const fallbackSeller = sellerCopy(sellerState, labels);
+  const sellerHref =
+    sellerPublished?.href || fallbackSeller.href || sellerApplyHref(locale);
+  const sellerTitle = sellerPublished?.title ?? fallbackSeller.title;
+  const sellerBody = sellerPublished?.body ?? fallbackSeller.body;
+  const sellerCta = sellerPublished?.ctaLabel ?? fallbackSeller.cta;
+  const academyVisible = showAcademyCta || fallbackSeller.showAcademy;
+  const productHref = productPublished?.href ?? productStoreHref();
+  const sellerIsInternal = sellerHref.startsWith("/app");
 
   return (
-    <div className="space-y-4">
-      {showSeller ? (
-        <GrowthCard
-          icon={sellerCard === "academy" ? "academy" : "seller"}
-          title={seller.title}
-          body={seller.body}
-          href={seller.href}
-          cta={seller.cta}
-          dismissLabel={labels.dismiss}
-          onDismiss={() => dismiss("seller")}
-        />
+    <div className={`${AppLayoutClasses.sectionGap}`}>
+      {showSellerCard && !dismissed.seller ? (
+        <section className={AppLayoutClasses.card}>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
+                <Store aria-hidden className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="text-base font-semibold text-[var(--aipify-text-primary)]">
+                  {sellerTitle}
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--aipify-text-secondary)]">
+                  {sellerBody}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {sellerIsInternal ? (
+                    <Link
+                      href={sellerHref}
+                      className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
+                    >
+                      {sellerCta}
+                    </Link>
+                  ) : (
+                    <a
+                      href={sellerHref}
+                      className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
+                    >
+                      {sellerCta}
+                    </a>
+                  )}
+                  {academyVisible ? (
+                    <Link
+                      href="/app/sales-partner/academy"
+                      className="inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
+                    >
+                      <GraduationCap aria-hidden className="mr-2 h-4 w-4" />
+                      {labels.academyCta}
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="rounded-lg p-2 text-[var(--aipify-text-muted)]"
+              aria-label={labels.dismiss}
+              onClick={() => setDismissed((prev) => ({ ...prev, seller: true }))}
+            >
+              <X aria-hidden className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
       ) : null}
-      {showStore ? (
-        <GrowthCard
-          icon="store"
-          title={labels.storeTitle}
-          body={labels.storeBody}
-          href="/app/store"
-          cta={labels.storeCta}
-          dismissLabel={labels.dismiss}
-          onDismiss={() => dismiss("store")}
-        />
-      ) : null}
-      {published.map((item) =>
-        dismissed.includes(item.id) ? null : (
-          <GrowthCard
-            key={item.id}
-            icon="store"
-            title={item.title}
-            body={item.body}
-            href={item.href}
-            cta={item.ctaLabel}
-            dismissLabel={labels.dismiss}
-            onDismiss={() => dismiss(item.id)}
-          />
-        ),
-      )}
-      {publishedUnavailable ? (
-        <p className="text-sm text-[var(--aipify-text-muted)]">{labels.publishedUnavailable}</p>
+
+      {!dismissed.products ? (
+        <section className={AppLayoutClasses.card}>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
+                <ShoppingBag aria-hidden className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="text-base font-semibold text-[var(--aipify-text-primary)]">
+                  {productPublished?.title ?? labels.productTitle}
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--aipify-text-secondary)]">
+                  {productPublished?.body ?? labels.productBody}
+                </p>
+                <Link
+                  href={productHref.startsWith("/app") ? productHref : "/app/store"}
+                  className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
+                >
+                  {productPublished?.ctaLabel ?? labels.productCta}
+                </Link>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="rounded-lg p-2 text-[var(--aipify-text-muted)]"
+              aria-label={labels.dismiss}
+              onClick={() => setDismissed((prev) => ({ ...prev, products: true }))}
+            >
+              <X aria-hidden className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
       ) : null}
     </div>
-  );
-}
-
-function sellerCardCopy(kind: AppGrowthSellerCardKind, labels: AppGrowthRecommendationLabels) {
-  if (kind === "pending") {
-    return { title: labels.pendingTitle, body: labels.pendingBody, cta: labels.pendingCta, href: "/growth-partners" };
-  }
-  if (kind === "academy") {
-    return { title: labels.academyTitle, body: labels.academyBody, cta: labels.academyCta, href: "/app/sales-partner" };
-  }
-  if (kind === "active") {
-    return { title: labels.activeTitle, body: labels.activeBody, cta: labels.activeCta, href: "/app/sales-partner" };
-  }
-  if (kind === "blocked") {
-    return { title: labels.blockedTitle, body: labels.blockedBody, cta: labels.blockedCta, href: "/app/support/knowledge" };
-  }
-  if (kind === "unavailable") {
-    return {
-      title: labels.unavailableTitle,
-      body: labels.unavailableBody,
-      cta: labels.blockedCta,
-      href: "/app/support/knowledge",
-    };
-  }
-  return { title: labels.sellerTitle, body: labels.sellerBody, cta: labels.sellerCta, href: "/growth-partners" };
-}
-
-function GrowthCard({
-  icon,
-  title,
-  body,
-  href,
-  cta,
-  dismissLabel,
-  onDismiss,
-}: {
-  icon: "seller" | "store" | "academy";
-  title: string;
-  body: string;
-  href: string;
-  cta: string;
-  dismissLabel: string;
-  onDismiss: () => void;
-}) {
-  const Icon = icon === "store" ? ShoppingBag : icon === "academy" ? GraduationCap : Handshake;
-  return (
-    <section className={AppLayoutClasses.card}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
-            <Icon aria-hidden className="h-5 w-5" />
-          </span>
-          <div>
-            <h2 className="text-lg font-semibold text-[var(--aipify-text-primary)]">{title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--aipify-text-secondary)]">{body}</p>
-            <Link
-              href={href}
-              className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
-            >
-              {cta}
-            </Link>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={onDismiss}
-          className="text-sm font-medium text-[var(--aipify-text-muted)] hover:text-[var(--aipify-text-primary)]"
-        >
-          {dismissLabel}
-        </button>
-      </div>
-    </section>
   );
 }

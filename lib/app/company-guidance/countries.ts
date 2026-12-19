@@ -1,4 +1,4 @@
-import { COUNTRY_OPTIONS } from "@/lib/auth/registration";
+import { COUNTRY_OPTIONS } from "@/lib/auth/registration/constants";
 
 /** ISO 3166-1 alpha-2 codes offered for establishment guidance. Independent of UI language. */
 export const ESTABLISHMENT_COUNTRY_CODES = [

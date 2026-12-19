@@ -11,7 +11,6 @@ import {
 } from "@/lib/partners-portal/csp-workspace-labels";
 import {
   isMerchantSellerAccess,
-  MERCHANT_SELLER_HOME_PATH,
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
@@ -67,15 +66,19 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/marketing?tab=learning");
   }
+  const params = (await searchParams) ?? {};
+  const rawProduct = typeof params.product === "string" ? params.product : null;
   if (isMerchantSellerAccess(access)) {
-    redirect(MERCHANT_SELLER_HOME_PATH);
+    redirect(
+      rawProduct
+        ? `/app/academy?product=${encodeURIComponent(rawProduct)}`
+        : "/app/academy",
+    );
   }
 
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["partnersPortal"]);
   const t = createTranslator(dict);
-  const params = (await searchParams) ?? {};
-  const rawProduct = typeof params.product === "string" ? params.product : null;
   const initialProduct =
     rawProduct && (isAcademyProductTab(rawProduct) || /^[a-z0-9_]{2,32}$/.test(rawProduct))
       ? rawProduct

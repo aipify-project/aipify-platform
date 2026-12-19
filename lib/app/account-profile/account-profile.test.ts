@@ -318,6 +318,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(portal.portalStructure.accountProfile.companyInvoiceAddress);
   assert.ok(portal.portalStructure.accountProfile.personalFormNote);
   assert.ok(portal.portalStructure.accountProfile.officialCustomerNumber);
+  assert.ok(portal.portalStructure.accountProfile.countryStartTitle);
+  assert.ok(portal.portalStructure.accountProfile.countryStartAskKompis);
   assert.match(
     String(portal.portalStructure.accountProfile.requestChangeHref),
     /\/app\/support\/requests\?new=1&category=account&intent=customer_profile_change/,

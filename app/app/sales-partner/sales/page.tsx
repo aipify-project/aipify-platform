@@ -14,7 +14,7 @@ export default async function SalesPartnerSalesPage() {
     redirect("/login?next=/app/sales-partner/sales");
   }
   if (ctx.mode === "tenant_seller") {
-    redirect("/app/sales-partner/products");
+    redirect("/app/sales-partner/commissions");
   }
   if (ctx.mode === "csp") {
     redirect("/app/sales-partner/commissions");

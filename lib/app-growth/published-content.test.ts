@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { sanitizeGrowthDestination, sellerApplyHref } from "./destinations";
+import { parsePublishedGrowthCards } from "./published-content";
+import { resolveCountryGuidance } from "./country-guidance";
+import { resolveAppGrowthSellerState } from "./seller-state";
+
+assert.equal(sanitizeGrowthDestination("/app/store"), "/app/store");
+assert.equal(
+  sanitizeGrowthDestination("/growth-partners#apply"),
+  "https://aipify.ai/growth-partners#apply",
+);
+assert.equal(sanitizeGrowthDestination("https://evil.example/phish"), null);
+assert.equal(sanitizeGrowthDestination("//evil.example"), null);
+assert.equal(sanitizeGrowthDestination("javascript:alert(1)"), null);
+assert.equal(sanitizeGrowthDestination("/login?next=https://evil.example"), null);
+
+assert.equal(
+  sellerApplyHref("no"),
+  "https://aipify.ai/growth-partners?lang=no#apply",
+);
+
+const cards = parsePublishedGrowthCards(
+  [
+    {
+      id: "11111111-1111-4111-8111-111111111111",
+      title: "Seller program",
+      summary: "Learn about selling Aipify products.",
+      audience_filters: {
+        placement: "seller_program",
+        language: "no",
+        cta_href: "/growth-partners#apply",
+        cta_label: "Les mer",
+      },
+    },
+    {
+      id: "22222222-2222-4222-8222-222222222222",
+      title: "Unsafe",
+      summary: "Should be dropped",
+      audience_filters: {
+        placement: "seller_program",
+        cta_href: "https://evil.example",
+        cta_label: "Open",
+      },
+    },
+  ],
+  { locale: "no", country: "NO" },
+);
+assert.equal(cards.length, 1);
+assert.equal(cards[0]?.href, "https://aipify.ai/growth-partners#apply");
+
+assert.equal(resolveCountryGuidance("no").covered, true);
+assert.equal(resolveCountryGuidance("").covered, false);
+assert.equal(resolveCountryGuidance("ZZ").covered, false);
+assert.equal(resolveCountryGuidance("english").country, null);
+assert.equal(resolveCountryGuidance("en").covered, false);
+
+assert.equal(resolveAppGrowthSellerState({ found: false }), "none");
+assert.equal(
+  resolveAppGrowthSellerState({ found: true, partnerStatus: "certification_required", certificationStatus: "pending" }),
+  "pending",
+);
+assert.equal(
+  resolveAppGrowthSellerState({ found: true, partnerStatus: "certified", certificationStatus: "pending" }),
+  "certified",
+);
+assert.equal(resolveAppGrowthSellerState({ found: true, partnerStatus: "suspended" }), "blocked");
+
+const growthKeys = [
+  "sellerTitle",
+  "sellerBody",
+  "sellerCta",
+  "sellerPendingTitle",
+  "productTitle",
+  "productCta",
+  "countryTitle",
+  "countryBody",
+  "missingCountry",
+] as const;
+for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
+  const shell = JSON.parse(readFileSync(join(process.cwd(), `locales/${locale}/shell.json`), "utf8")) as {
+    appGrowth?: Record<string, string>;
+  };
+  for (const key of growthKeys) {
+    assert.equal(typeof shell.appGrowth?.[key], "string", `${locale}.${key}`);
+    assert.ok(shell.appGrowth?.[key]?.trim(), `${locale}.${key} empty`);
+  }
+  const portal = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
+  ) as { portalStructure: { accountProfile: Record<string, string> } };
+  assert.ok(portal.portalStructure.accountProfile.countryStartTitle, `${locale} countryStartTitle`);
+  const platform = JSON.parse(readFileSync(join(process.cwd(), `locales/${locale}/platform.json`), "utf8")) as {
+    globalAnnouncements: { form: Record<string, string> };
+  };
+  assert.ok(platform.globalAnnouncements.form.placement, `${locale} placement`);
+  assert.ok(platform.globalAnnouncements.form.ctaHref, `${locale} ctaHref`);
+}
+assert.notEqual(
+  JSON.parse(readFileSync(join(process.cwd(), "locales/no/shell.json"), "utf8")).appGrowth.sellerTitle,
+  JSON.parse(readFileSync(join(process.cwd(), "locales/en/shell.json"), "utf8")).appGrowth.sellerTitle,
+);
+
+const api = readFileSync(join(process.cwd(), "app/api/app/growth-recommendations/route.ts"), "utf8");
+assert.match(api, /getAuthenticatedUserFromSession/);
+assert.match(api, /list_published_app_growth_recommendations/);
+const bind = readFileSync(join(process.cwd(), "app/api/app/bind-registration-source/route.ts"), "utf8");
+assert.match(bind, /bindRegistrationAttribution/);
+assert.doesNotMatch(bind, /searchParams|body\.organization/);
+
+console.log("published-content.test.ts: ok");

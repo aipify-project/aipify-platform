@@ -28,6 +28,7 @@ import {
 } from "@/lib/app/account-profile/form-styles";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import type { CspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
+import { AppCountryStartGuidance } from "@/components/app/growth/AppCountryStartGuidance";
 import { AccountPersonalEditor } from "./AccountPersonalEditor";
 import { AccountPayoutSection } from "./AccountPayoutSection";
 import { OfficialCustomerNumberValue } from "./OfficialCustomerNumberValue";
@@ -310,6 +311,27 @@ export function AppCustomerProfilePanel({
                 <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyEmptyBody}</p>
               </div>
             )}
+            <div className="mt-6">
+              <AppCountryStartGuidance
+                locale={locale}
+                labels={{
+                  title: labels.countryStartTitle,
+                  body: labels.countryStartBody,
+                  askKompis: labels.countryStartAskKompis,
+                  fallback: labels.countryStartFallback,
+                  sourceChecked: labels.countryStartSourceChecked,
+                  missingCountry: labels.countryStartMissingCountry,
+                  chooseCountry: labels.countryStartChooseCountry,
+                  countryLabel: labels.countryStartCountryLabel,
+                  saveCountry: labels.countryStartSaveCountry,
+                  saved: labels.countryStartSaved,
+                  saveFailed: labels.countryStartSaveFailed,
+                  legalCountryNote: labels.countryStartLegalNote,
+                  disclaimer: labels.countryStartDisclaimer,
+                  norwayHint: labels.countryStartNorwayHint,
+                }}
+              />
+            </div>
           </AccountProfileFormCard>
         ) : null}
 

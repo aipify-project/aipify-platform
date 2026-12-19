@@ -53,7 +53,27 @@ for (const page of isolatedPages) {
 assert.match(read("app/app/sales-partner/sales/page.tsx"), /tenant_seller/);
 assert.match(
   read("app/app/sales-partner/sales/page.tsx"),
-  /redirect\("\/app\/sales-partner\/products"\)/,
+  /redirect\("\/app\/sales-partner\/commissions"\)/,
+);
+assert.match(
+  read("app/app/sales-partner/commissions/page.tsx"),
+  /SalesPartnerSellerCommissionLedgerPanel/,
+);
+assert.match(
+  read("app/app/sales-partner/materials/page.tsx"),
+  /SalesPartnerMaterialsLibraryPanel/,
+);
+assert.match(
+  read("app/api/app/sales-partner/materials/route.ts"),
+  /tenant_seller/,
+);
+assert.match(
+  read("app/app/sales-partner/academy/page.tsx"),
+  /\/app\/academy/,
+);
+assert.match(
+  read("lib/tenant/resolve-app-layout-branch.ts"),
+  /isAcademyLearnerSurface/,
 );
 assert.doesNotMatch(
   read("app/app/sales-partner/sales/page.tsx"),

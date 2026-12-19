@@ -5064,7 +5064,15 @@
       "create": "Skapa meddelande",
       "country": "Landfilter",
       "language": "Språkfilter",
-      "plan": "Prenumerationsplanfilter"
+      "plan": "Prenumerationsplanfilter",
+      "placement": "APP-placering",
+      "placementSeller": "Säljarprogram",
+      "placementProduct": "Produktupptäckt",
+      "placementAcademy": "Academy",
+      "placementBusiness": "Starta företag",
+      "placementGeneral": "Allmänt",
+      "ctaLabel": "Knapptext",
+      "ctaHref": "Knappmål"
     },
     "actions": {
       "view": "Visa",

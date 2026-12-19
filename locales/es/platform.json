@@ -3328,7 +3328,15 @@
       "create": "Create announcement",
       "country": "Country filter",
       "language": "Language filter",
-      "plan": "Subscription plan filter"
+      "plan": "Subscription plan filter",
+      "placement": "Ubicación en APP",
+      "placementSeller": "Programa de vendedores",
+      "placementProduct": "Descubrimiento de productos",
+      "placementAcademy": "Academy",
+      "placementBusiness": "Crear una empresa",
+      "placementGeneral": "General",
+      "ctaLabel": "Texto del botón",
+      "ctaHref": "Destino del botón"
     },
     "actions": {
       "view": "View",
