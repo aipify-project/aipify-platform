@@ -44,5 +44,11 @@ Remaining functional blockers after this landing:
   authenticated variants, rates, generate, translate, recruitment,
     seller registration, terms acceptance and approval not yet run
 
+Pack commit: f7649e48f6240ab8735f01394c681143547b7c71
+YES PACK SHA256: 3a2a10c48fee861fc53bc1929ec231aba89e2b0b55d2e3478e7c4ca80cd9942e
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/f7649e48f6240ab8735f01394c681143547b7c71/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V3_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/f7649e48f6240ab8735f01394c681143547b7c71/docs/platform/AIPIFY_AGENT_2_STAGING_PREVIEW_JOURNEY_COMPLETION_FLAGS_V3_RESULT.text
+
 COMMISSION_SETTINGS_FUNCTIONAL_VERIFIED=false
 OVERALL_COMPLETE=false
