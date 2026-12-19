@@ -5,8 +5,9 @@ This pack is a request only. It is not an owner YES.
 Protected SQL is not applied. Staging first, then a separate Production YES.
 
 Previous immutable pack commit: 74f42d532c1fc5a2134e7d04b3edf5698bf2ce80
-Current candidate commit: f7854c8cca9a9d17677f7f2cce580ffa9f38c4ca
-Branch: agent3/registration-identity-final-closure-v2
+Current candidate commit: cda43d64110c70552fa3c2ce4c91e95fb593e5df
+SQL files unchanged from f7854c8cca9a9d17677f7f2cce580ffa9f38c4ca
+Branch: merged to origin/main via PR #1203
 
 The three earlier tokens remain requested and unapproved. They are not re-issued as new artifacts.
 
