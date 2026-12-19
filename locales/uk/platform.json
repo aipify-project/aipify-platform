@@ -246,7 +246,7 @@
     "marketplace": "Marketplace",
     "system": "Система",
     "searchDescriptions": {
-      "platformAcademyStudio": "Growth Partner Academy — навчання, сертифікація та комерційна підтримка.",
+      "platformAcademyStudio": "Academy Studio — навчання Aipify, курси компанії та сертифікації.",
       "companionMarketplace": "Керований каталог Companion і нагляд за розгортанням.",
       "skillGovernancePipeline": "Процеси впровадження навичок, управління та затвердження.",
       "growthPartners": "Реєстр продавців",
@@ -344,7 +344,7 @@
     "skillsMarketplace": "Skills Marketplace",
     "companionMarketplace": "Супутник Marketplace",
     "skillGovernancePipeline": "Конвеєр управління навичками",
-    "platformAcademyStudio": "Growth Partner Academy",
+    "platformAcademyStudio": "Academy Studio",
     "languageCenter": "Мовний центр",
     "executive": "Виконавчий центр",
     "executiveOperationsCenter": "Операційний центр",
@@ -11458,141 +11458,162 @@
   },
   "academyStudio": {
     "title": "Aipify Academy Studio",
-    "subtitle": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
-    "loading": "Preparing Academy Studio…",
+    "subtitle": "Створюйте та впорядковуйте навчання Aipify для користувачів APP і відповідних продавців.",
+    "loading": "Завантаження Academy Studio…",
     "back": "Назад до Платформи",
-    "principle": "Learning builds trust. Certification builds confidence. You decide what ships.",
-    "emptyState": "No learning content available yet.",
-    "emptyStateTitle": "No learning content available yet",
-    "emptyStateDescription": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
-    "createFirstProgram": "Create first academy program",
-    "viewDocumentation": "View documentation",
+    "principle": "Навчання будує довіру. Ви вирішуєте, що публікувати.",
+    "emptyState": "Навчального вмісту ще немає",
+    "emptyStateTitle": "Навчального вмісту ще немає",
+    "emptyStateDescription": "Створіть категорію, потім загальний курс або курс сертифікації для обраної аудиторії.",
+    "createFirstProgram": "Створити першу програму Academy",
+    "viewDocumentation": "Переглянути документацію",
     "overview": {
-      "activeCourses": "Active courses",
-      "certifiedUsers": "Certified users",
-      "expiringCertifications": "Expiring certifications",
-      "completionRate": "Completion rate",
-      "coursesRequiringReview": "Courses requiring review",
-      "recommendedImprovements": "Recommended improvements"
+      "activeCourses": "Активні курси",
+      "certifiedUsers": "Сертифіковані користувачі",
+      "expiringCertifications": "Сертифікації, що закінчуються",
+      "completionRate": "Рівень завершення",
+      "coursesRequiringReview": "Курси на перевірку",
+      "recommendedImprovements": "Рекомендовані покращення"
     },
     "sections": {
-      "overview": "Overview",
-      "courses": "Courses",
-      "builder": "Course builder",
-      "modules": "Modules",
-      "assessments": "Assessments",
-      "analytics": "Analytics",
-      "recommendations": "Recommendations",
-      "audit": "Audit log",
-      "workflow": "Production workflow",
-      "production": "Video production",
-      "exports": "Exports"
+      "overview": "Огляд",
+      "courses": "Курси",
+      "builder": "Конструктор курсу",
+      "modules": "Модулі",
+      "assessments": "Оцінювання",
+      "analytics": "Аналітика",
+      "recommendations": "Рекомендації",
+      "audit": "Журнал аудиту",
+      "workflow": "Процес публікації",
+      "production": "Відеовиробництво",
+      "exports": "Експорти",
+      "categories": "Категорії",
+      "participants": "Учасники",
+      "certificates": "Сертифікати",
+      "materials": "Матеріали",
+      "settings": "Налаштування"
     },
     "table": {
-      "title": "Title",
-      "audience": "Audience",
-      "difficulty": "Difficulty",
-      "language": "Language",
-      "duration": "Duration",
-      "status": "Status",
-      "threshold": "Pass threshold",
-      "modules": "Modules",
-      "actions": "Actions"
+      "title": "Назва",
+      "audience": "Аудиторія",
+      "difficulty": "Рівень",
+      "language": "Мова",
+      "duration": "Тривалість",
+      "status": "Статус",
+      "threshold": "Поріг складання",
+      "modules": "Модулі",
+      "actions": "Дії"
     },
     "audiences": {
-      "growth_partners": "Growth Partners",
-      "customers": "Customers",
-      "enterprise_administrators": "Enterprise administrators",
-      "internal_employees": "Internal employees",
-      "support_teams": "Support teams",
-      "growth_partner_managers": "Growth Partner managers"
+      "growth_partners": "Продавці Aipify",
+      "customers": "Клієнти APP",
+      "enterprise_administrators": "Адміністратори підприємства",
+      "internal_employees": "Внутрішні співробітники",
+      "support_teams": "Команди підтримки",
+      "growth_partner_managers": "Керівники продавців"
     },
     "difficulties": {
-      "beginner": "Beginner",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced",
-      "expert": "Expert"
+      "beginner": "Початковий",
+      "intermediate": "Середній",
+      "advanced": "Просунутий",
+      "expert": "Експерт"
     },
     "moduleTypes": {
-      "video_lesson": "Video lesson",
-      "reading": "Reading",
-      "interactive_question": "Interactive question",
-      "scenario_exercise": "Scenario exercise",
-      "assessment": "Assessment",
-      "practical_task": "Practical task"
+      "video_lesson": "Відеоурок",
+      "reading": "Читання",
+      "interactive_question": "Інтерактивне питання",
+      "scenario_exercise": "Сценарне завдання",
+      "assessment": "Оцінювання",
+      "practical_task": "Практичне завдання"
     },
     "questionTypes": {
-      "multiple_choice": "Multiple choice",
-      "true_false": "True / false",
-      "scenario_based": "Scenario based",
-      "practical_validation": "Practical validation"
+      "multiple_choice": "Множинний вибір",
+      "true_false": "Так / ні",
+      "scenario_based": "На основі сценарію",
+      "practical_validation": "Практична перевірка"
     },
     "certStatuses": {
-      "not_started": "Not started",
-      "in_progress": "In progress",
-      "certified": "Certified",
-      "expired": "Expired",
-      "suspended": "Suspended"
+      "not_started": "Не розпочато",
+      "in_progress": "У процесі",
+      "certified": "Сертифіковано",
+      "expired": "Прострочено",
+      "suspended": "Призупинено"
     },
     "courseStatuses": {
-      "draft": "Draft",
-      "published": "Published",
-      "archived": "Archived"
+      "draft": "Чернетка",
+      "published": "Опубліковано",
+      "archived": "Архівовано"
     },
     "workflowSteps": {
-      "define_audience": "Define audience",
-      "define_objective": "Define objective",
-      "generate_outline": "Generate outline",
-      "generate_materials": "Generate materials",
-      "publish_certification": "Publish certification"
+      "define_audience": "Визначити аудиторію",
+      "define_objective": "Визначити мету",
+      "generate_outline": "Створити план",
+      "generate_materials": "Створити матеріали",
+      "publish_certification": "Опублікувати сертифікацію"
     },
     "languages": {
-      "en": "English",
-      "no": "Norwegian",
-      "sv": "Swedish",
-      "da": "Danish"
+      "en": "Англійська",
+      "no": "Норвезька",
+      "sv": "Шведська",
+      "da": "Данська",
+      "pl": "Польська",
+      "uk": "Українська",
+      "es": "Іспанська"
     },
     "recommendations": {
-      "updateOutdated": "Update outdated course material ({count} courses)",
-      "clarifyTopics": "Clarify topics with low completion ({count} modules)",
-      "newCourse": "Consider a new certification program",
-      "refresherTraining": "Schedule refresher training ({count} certifications expiring)"
+      "updateOutdated": "Оновіть застарілі матеріали ({count} курсів)",
+      "clarifyTopics": "Уточніть теми з низьким завершенням ({count} модулів)",
+      "newCourse": "Розгляньте нову програму сертифікації",
+      "refresherTraining": "Заплануйте повторне навчання ({count} сертифікацій закінчуються)"
     },
     "analytics": {
-      "completionRate": "Completion rate",
-      "passRate": "Pass rate",
-      "averageScore": "Average score",
-      "dropOffRate": "Module drop-off rate",
-      "difficultQuestions": "Most difficult questions",
-      "retraining": "Retraining opportunities"
+      "completionRate": "Рівень завершення",
+      "passRate": "Рівень складання",
+      "averageScore": "Середній бал",
+      "dropOffRate": "Відсів за модулем",
+      "difficultQuestions": "Найскладніші питання",
+      "retraining": "Потреба в повторному навчанні"
     },
     "quickActions": {
-      "createCourse": "Create course",
-      "generateOutline": "Generate outline",
-      "generateMaterials": "Generate materials",
-      "generateQuiz": "Generate quiz",
-      "publishCourse": "Publish course",
-      "exportFiverr": "Export production package",
-      "startCourse": "Start course"
+      "createCourse": "Створити курс",
+      "createCategory": "Створити категорію",
+      "generateOutline": "Створити план",
+      "generateMaterials": "Створити матеріали",
+      "generateQuiz": "Створити тест",
+      "publishCourse": "Опублікувати курс",
+      "exportFiverr": "Експортувати виробничий пакет",
+      "startCourse": "Почати курс"
     },
     "workflow": {
-      "title": "From concept to certified program",
-      "step1": "Define audience and objective",
-      "step2": "Generate structured outline",
-      "step3": "Create materials and assessments",
-      "step4": "Review and refine content",
-      "step5": "Publish and certify"
+      "title": "Від чернетки до опублікованого навчання",
+      "step1": "Оберіть категорію та аудиторію",
+      "step2": "Напишіть план курсу",
+      "step3": "Додайте матеріали та оцінювання",
+      "step4": "Перегляньте зміст",
+      "step5": "Опублікуйте для обраної аудиторії"
     },
     "export": {
-      "fiverrTitle": "Production export",
-      "fiverrHint": "Structured package for external video production partners."
+      "fiverrTitle": "Виробничий експорт",
+      "fiverrHint": "Структурований пакет для зовнішніх партнерів відеовиробництва."
     },
-    "youDecide": "You decide what publishes — Aipify prepares and recommends.",
+    "youDecide": "Ви вирішуєте, що публікувати. Aipify готує та рекомендує.",
     "sellerCatalog": {
-      "synced": "Курс опубліковано в каталозі Академії продавця.",
-      "syncPending": "Курс опубліковано в Studio. Синхронізація каталогу продавця активується, коли Core sync увімкнено.",
-      "syncFailed": "Курс опубліковано в Studio, але синхронізація каталогу продавця не завершилась. Спробуйте ще раз або зверніться до підтримки Platform.",
-      "courseKey": "Ключ каталогу продавця: {key}"
-    }
+      "synced": "Курс опубліковано в каталозі Academy продавців.",
+      "syncPending": "Курс опубліковано в Studio. Синхронізація з каталогом продавців увімкнеться після активації синхронізації Core.",
+      "syncFailed": "Курс опубліковано в Studio, але синхронізація з каталогом продавців не завершилася. Спробуйте ще раз або зверніться до підтримки Платформи.",
+      "courseKey": "Ключ каталогу продавців: {key}"
+    },
+    "categoriesHelp": "Створюйте та впорядковуйте категорії курсів, які ви публікуєте.",
+    "categoriesEmpty": "Категорій ще немає. Створіть категорію перед публікацією нового курсу.",
+    "categoriesUnavailable": "Керування категоріями ще недоступне. Спробуйте знову після ввімкнення категорій Academy.",
+    "participantsEmpty": "Записів учасників для цього Academy ще немає.",
+    "certificatesHelp": "Видані сертифікати зберігають початкового видавця, одержувача та історію перевірки.",
+    "materialsHelp": "Пов’яжіть затверджені документи та медіа з наявних бібліотек знань і матеріалів.",
+    "settingsHelp": "Academy використовує наявний профіль компанії, аудиторію та правила ліцензії. Окремий запис компанії тут не створюється.",
+    "courseTypes": {
+      "general": "Загальне навчання",
+      "certification": "Курс сертифікації"
+    },
+    "audienceBoth": "Клієнти APP і продавці"
   }
 }

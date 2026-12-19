@@ -221,6 +221,7 @@ export type SalesPartnerCommercialLabels = {
   marketingTabBanners: string;
   marketingTabMaterials: string;
   marketingTabLearning: string;
+  marketingTabAcademy: string;
   marketingBannerLibraryTitle: string;
   marketingBannerLibrarySubtitle: string;
   marketingBannerChannelsTitle: string;
@@ -262,6 +263,11 @@ export type SalesPartnerCommercialLabels = {
   marketingLearningEmpty: string;
   marketingLearningNoExam: string;
   marketingLearningCreateBlocked: string;
+  marketingAcademyTitle: string;
+  marketingAcademyBody: string;
+  marketingAcademyStudioCta: string;
+  marketingAcademyLearnerCta: string;
+  marketingAcademyMaterialsHint: string;
   salesHubTitle: string;
   salesHubSubtitle: string;
   salesHubTabOverview: string;
@@ -1422,6 +1428,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingTabBanners: t(`${NS}.marketing.tabBanners`),
     marketingTabMaterials: t(`${NS}.marketing.tabMaterials`),
     marketingTabLearning: t(`${NS}.marketing.tabLearning`),
+    marketingTabAcademy: t("customerApp.academyMarketing.tabAcademy"),
     marketingBannerLibraryTitle: t(`${NS}.marketing.bannerLibraryTitle`),
     marketingBannerLibrarySubtitle: t(`${NS}.marketing.bannerLibrarySubtitle`),
     marketingBannerChannelsTitle: t(`${NS}.marketing.bannerChannelsTitle`),
@@ -1463,6 +1470,11 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingLearningEmpty: t(`${NS}.marketing.learningEmpty`),
     marketingLearningNoExam: t(`${NS}.marketing.learningNoExam`),
     marketingLearningCreateBlocked: t(`${NS}.marketing.learningCreateBlocked`),
+    marketingAcademyTitle: t("customerApp.academyMarketing.academyTitle"),
+    marketingAcademyBody: t("customerApp.academyMarketing.academyBody"),
+    marketingAcademyStudioCta: t("customerApp.academyMarketing.academyStudioCta"),
+    marketingAcademyLearnerCta: t("customerApp.academyMarketing.academyLearnerCta"),
+    marketingAcademyMaterialsHint: t("customerApp.academyMarketing.academyMaterialsHint"),
     salesHubTitle: t(`${NS}.salesHub.title`),
     salesHubSubtitle: t(`${NS}.salesHub.subtitle`),
     salesHubTabOverview: t(`${NS}.salesHub.tabOverview`),
@@ -2443,6 +2455,6 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
 export async function getSalesPartnerCommercialLabels(
   locale: Locale,
 ): Promise<SalesPartnerCommercialLabels> {
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners", "academy"]);
   return buildSalesPartnerCommercialLabels(createTranslator(dict));
 }

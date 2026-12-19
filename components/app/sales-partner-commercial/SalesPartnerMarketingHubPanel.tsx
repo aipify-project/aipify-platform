@@ -83,8 +83,8 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
       icon: FolderOpen,
     },
     {
-      id: "learning",
-      label: labels.marketingTabLearning,
+      id:       "learning",
+      label: labels.marketingTabAcademy,
       href: "/app/sales-partner/marketing?tab=learning",
       icon: GraduationCap,
     },
@@ -211,37 +211,29 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
             <>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-2">
-                  <h2 className="font-semibold">{labels.marketingLearningTitle}</h2>
+                  <h2 className="font-semibold">{labels.marketingAcademyTitle}</h2>
                   <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                    {labels.marketingLearningBody}
+                    {labels.marketingAcademyBody}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link
-                    href="/app/sales-partner/marketing?tab=materials"
+                    href="/app/academy/studio"
                     className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
                   >
-                    {labels.marketingMaterialsUploadCta}
+                    {labels.marketingAcademyStudioCta}
                   </Link>
                   <Link
                     href="/app/academy"
                     className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium"
                   >
-                    {labels.marketingLearningTitle}
+                    {labels.marketingAcademyLearnerCta}
                   </Link>
                 </div>
               </div>
-              <div className="space-y-2 rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/30 px-4 py-4">
-                <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                  {labels.marketingLearningEmpty}
-                </p>
-                <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                  {labels.marketingLearningCreateBlocked}
-                </p>
-                <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                  {labels.marketingLearningNoExam}
-                </p>
-              </div>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.marketingAcademyMaterialsHint}
+              </p>
             </>
           ) : null}
         </section>

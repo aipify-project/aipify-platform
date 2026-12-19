@@ -300,6 +300,8 @@ export function resolvePlatformKompisPageTitle(
 ): string {
   if (pageId === "knowledgeCenter") return labels.pageTitleKnowledgeCenter;
   if (pageId === "public") return labels.pageTitlePublic;
+  if (pageId === "aipifyAcademy" || pageId === "aipifyAcademyCourse") return "Aipify Academy";
+  if (pageId === "academyStudio" || pageId === "platformAcademyStudio") return "Academy Studio";
   return pageId
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")

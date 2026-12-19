@@ -9,6 +9,8 @@ export default async function AppAcademyStudioPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForModule(locale, "academyStudio", [
     "customerCatalog",
+    "dashboard",
+    "academy",
   ]);
   const t = createTranslator(dict);
 
@@ -18,6 +20,7 @@ export default async function AppAcademyStudioPage() {
         surface="app"
         backHref="/app/academy"
         labels={buildAcademyStudioLabels(t, "customerApp.academyStudio")}
+        locale={locale}
       />
     </div>
   );

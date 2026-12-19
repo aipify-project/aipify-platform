@@ -6,7 +6,7 @@ export const AUDIENCES = [
   "support_teams",
   "growth_partner_managers",
 ] as const;
-export type Audience = (typeof AUDIENCES)[number];
+export type Audience = (typeof AUDIENCES)[number] | "both";
 
 export const DIFFICULTY_LEVELS = ["beginner", "intermediate", "advanced", "expert"] as const;
 export type DifficultyLevel = (typeof DIFFICULTY_LEVELS)[number];

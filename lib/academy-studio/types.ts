@@ -55,6 +55,7 @@ export type AcademyCourse = {
   ai_generation_notes: Record<string, unknown>;
   video_production_meta: Record<string, unknown>;
   published_at: string | null;
+  category_id?: string | null;
   modules: AcademyModule[];
   questions: AcademyQuestion[];
   created_at: string;
@@ -156,4 +157,16 @@ export type AcademyStudioLabels = {
     noPublishedProducts: string;
   };
   youDecide: string;
+  categoriesHelp?: string;
+  categoriesEmpty?: string;
+  categoriesUnavailable?: string;
+  participantsEmpty?: string;
+  certificatesHelp?: string;
+  materialsHelp?: string;
+  settingsHelp?: string;
+  courseTypes?: {
+    general: string;
+    certification: string;
+  };
+  audienceBoth?: string;
 };

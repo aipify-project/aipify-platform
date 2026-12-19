@@ -30,6 +30,7 @@ export type AcademyCourse = {
 
 export type CourseProgress = {
   id: string;
+  course_id?: string;
   course_title: string;
   status: string;
   progress_pct: number;

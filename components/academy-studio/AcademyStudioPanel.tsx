@@ -14,6 +14,17 @@ import {
   type AcademySurface,
 } from "@/lib/academy-studio";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
+import { isAcademyStudioSeedTitle } from "@/lib/aipify/academy/legacy-seed";
+import { formatLedgerPercent, ledgerNumericText } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
+
+type StudioTab =
+  | "overview"
+  | "categories"
+  | "courses"
+  | "participants"
+  | "certificates"
+  | "materials"
+  | "settings";
 
 type CompanyIssuerMissingField =
   | "legalName"
@@ -37,6 +48,7 @@ type AcademyStudioPanelProps = {
   surface: AcademySurface;
   labels: AcademyStudioLabels;
   backHref: string;
+  locale?: string;
 };
 
 function OverviewCard({ label, value }: { label: string; value: string | number }) {
@@ -56,7 +68,11 @@ function Pill({ label, className }: { label: string; className: string }) {
   );
 }
 
-export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioPanelProps) {
+function formatStudioPercent(value: number | null | undefined, locale: string): string {
+  return ledgerNumericText(formatLedgerPercent(value, locale), "—");
+}
+
+export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }: AcademyStudioPanelProps) {
   const [center, setCenter] = useState<AcademyStudioCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -66,6 +82,14 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
   const [issuerReadiness, setIssuerReadiness] = useState<CompanyIssuerReadiness | null>(null);
   const [companyProducts, setCompanyProducts] = useState<CompanyCourseProductFamily[]>([]);
   const [productByCourse, setProductByCourse] = useState<Record<string, string>>({});
+  const [tab, setTab] = useState<StudioTab>("overview");
+  const [createKind, setCreateKind] = useState<"general" | "certification">("general");
+  const [createAudience, setCreateAudience] = useState<"employees" | "sellers" | "both">("employees");
+  const [categories, setCategories] = useState<Array<{ id: string; title: string; description: string }>>([]);
+  const [categoryTitle, setCategoryTitle] = useState("");
+  const [categoryNotice, setCategoryNotice] = useState<string | null>(null);
+  const [createCategoryId, setCreateCategoryId] = useState("");
+  const [categoryByCourse, setCategoryByCourse] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -105,6 +129,15 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
       }
     } else if (surface === "app") {
       setCompanyProducts([]);
+    }
+    const categoriesRes = await fetch(`/api/academy-studio/categories?surface=${surface}`);
+    if (categoriesRes.ok) {
+      const payload = (await categoriesRes.json()) as {
+        categories?: Array<{ id: string; title: string; description: string }>;
+      };
+      setCategories(Array.isArray(payload.categories) ? payload.categories : []);
+    } else {
+      setCategories([]);
     }
     setLoading(false);
   }, [surface]);
@@ -199,9 +232,36 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
   const isPlatformPublisher = surface === "super" || surface === "platform";
   const isCompanyPublisher = surface === "app";
   const canPublish = isPlatformPublisher || isCompanyPublisher;
+  const visibleCourses = (center.courses ?? []).filter(
+    (course) => !isAcademyStudioSeedTitle(course.title),
+  );
+  const tabs: Array<{ id: StudioTab; label: string }> = [
+    { id: "overview", label: labels.sections.overview },
+    { id: "categories", label: labels.sections.categories ?? labels.sections.courses },
+    { id: "courses", label: labels.sections.courses },
+    { id: "participants", label: labels.sections.participants ?? labels.sections.analytics },
+    { id: "certificates", label: labels.sections.certificates ?? labels.sections.assessments },
+    { id: "materials", label: labels.sections.materials ?? labels.sections.modules },
+    { id: "settings", label: labels.sections.settings ?? labels.sections.workflow },
+  ];
 
   return (
     <div className="space-y-8">
+      <nav className="flex flex-wrap gap-2" aria-label={labels.title}>
+        {tabs.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setTab(item.id)}
+            className={`inline-flex items-center rounded-xl px-3 py-2 text-sm font-medium ${
+              tab === item.id ? "border-2 border-[#16A34A] bg-white" : "border border-[#E0E3EB] bg-white"
+            }`}
+            aria-current={tab === item.id ? "page" : undefined}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
       <header className="space-y-2">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -286,7 +346,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         ) : null}
       </header>
 
-      {overview ? (
+      {tab === "overview" && overview ? (
         <section>
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
             {labels.sections.overview}
@@ -297,7 +357,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
               <>
                 <OverviewCard label={labels.overview.certifiedUsers} value={overview.certified_users} />
                 <OverviewCard label={labels.overview.expiringCertifications} value={overview.expiring_certifications} />
-                <OverviewCard label={labels.overview.completionRate} value={`${overview.completion_rate}%`} />
+                <OverviewCard label={labels.overview.completionRate} value={formatStudioPercent(overview.completion_rate, locale)} />
               </>
             )}
             <OverviewCard label={labels.overview.coursesRequiringReview} value={overview.courses_requiring_review} />
@@ -306,7 +366,63 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         </section>
       ) : null}
 
-      {canPublish && center.workflow && center.workflow.length > 0 ? (
+      {tab === "categories" ? (
+        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900">{labels.sections.categories ?? labels.sections.courses}</h2>
+          <p className="mt-1 text-sm text-gray-600">{labels.categoriesHelp ?? labels.youDecide}</p>
+          {categoryNotice ? <p className="mt-3 text-sm text-amber-800">{categoryNotice}</p> : null}
+          {canPublish ? (
+            <form
+              className="mt-4 flex flex-wrap gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void (async () => {
+                  const res = await fetch("/api/academy-studio/categories", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ surface, title: categoryTitle.trim() }),
+                  });
+                  if (!res.ok) {
+                    setCategoryNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
+                    return;
+                  }
+                  setCategoryTitle("");
+                  setCategoryNotice(null);
+                  await load();
+                })();
+              }}
+            >
+              <input
+                value={categoryTitle}
+                onChange={(event) => setCategoryTitle(event.target.value)}
+                placeholder={labels.table.title}
+                className="min-w-[200px] flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
+              <button
+                type="submit"
+                disabled={!categoryTitle.trim()}
+                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              >
+                {labels.quickActions.createCategory ?? labels.quickActions.createCourse}
+              </button>
+            </form>
+          ) : null}
+          {categories.length === 0 ? (
+            <p className="mt-4 text-sm text-gray-600">{labels.categoriesEmpty ?? labels.emptyState}</p>
+          ) : (
+            <ul className="mt-4 space-y-2">
+              {categories.map((category) => (
+                <li key={category.id} className="rounded-lg border border-gray-100 px-3 py-2 text-sm">
+                  <p className="font-medium text-gray-900">{category.title}</p>
+                  {category.description ? <p className="text-xs text-gray-600">{category.description}</p> : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
+      {tab === "courses" && canPublish && center.workflow && center.workflow.length > 0 ? (
         <section id="academy-create-course" className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.workflow}</h2>
           <p className="mt-1 text-xs text-gray-500">{labels.workflow.title}</p>
@@ -324,12 +440,50 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
               placeholder={labels.table.title}
               className="min-w-[200px] flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
             />
+            <select
+              value={createCategoryId}
+              onChange={(event) => setCreateCategoryId(event.target.value)}
+              className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+            >
+              <option value="">{labels.sections.categories ?? labels.table.title}</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.title}
+                </option>
+              ))}
+            </select>
+            <select
+              value={createKind}
+              onChange={(event) => setCreateKind(event.target.value as "general" | "certification")}
+              className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+            >
+              <option value="general">{labels.courseTypes?.general ?? labels.quickActions.createCourse}</option>
+              <option value="certification">{labels.courseTypes?.certification ?? labels.quickActions.publishCourse}</option>
+            </select>
+            <select
+              value={createAudience}
+              onChange={(event) => setCreateAudience(event.target.value as "employees" | "sellers" | "both")}
+              className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+            >
+              <option value="employees">{labels.audiences.customers}</option>
+              <option value="sellers">{labels.audiences.growth_partners}</option>
+              <option value="both">{labels.audienceBoth ?? labels.audiences.customers}</option>
+            </select>
             <button
               type="button"
               disabled={!newTitle.trim() || busyId === "create_course"}
               onClick={() =>
                 void handleAction("create_course", {
                   title: newTitle.trim(),
+                  certification_required: createKind === "certification",
+                  learning_kind: createKind,
+                  audience:
+                    createAudience === "sellers"
+                      ? "growth_partners"
+                      : createAudience === "both"
+                        ? "both"
+                        : "customers",
+                  ...(createCategoryId ? { category_id: createCategoryId } : {}),
                   ...(isCompanyPublisher ? { issuer_kind: "company" } : { issuer_kind: "platform" }),
                 }).then(() => setNewTitle(""))
               }
@@ -342,7 +496,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         </section>
       ) : null}
 
-      {Array.isArray(center.recommendations) && center.recommendations.length > 0 ? (
+      {tab === "overview" && Array.isArray(center.recommendations) && center.recommendations.length > 0 ? (
         <section className="space-y-2">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
             {labels.sections.recommendations}
@@ -357,15 +511,16 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         </section>
       ) : null}
 
-      {analytics && !isPartner && (!isCompanyPublisher || analytics.most_difficult_questions.length > 0) ? (
+      {tab === "participants" && !isPartner ? (
+        analytics ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">{labels.sections.analytics}</h2>
+          <h2 className="text-lg font-semibold text-gray-900">{labels.sections.participants ?? labels.sections.analytics}</h2>
           {isCompanyPublisher ? null : (
             <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <OverviewCard label={labels.analytics.completionRate} value={`${analytics.completion_rate}%`} />
-              <OverviewCard label={labels.analytics.passRate} value={`${analytics.pass_rate}%`} />
+              <OverviewCard label={labels.analytics.completionRate} value={formatStudioPercent(analytics.completion_rate, locale)} />
+              <OverviewCard label={labels.analytics.passRate} value={formatStudioPercent(analytics.pass_rate, locale)} />
               <OverviewCard label={labels.analytics.averageScore} value={analytics.average_score} />
-              <OverviewCard label={labels.analytics.dropOffRate} value={`${analytics.module_drop_off_rate}%`} />
+              <OverviewCard label={labels.analytics.dropOffRate} value={formatStudioPercent(analytics.module_drop_off_rate, locale)} />
               <OverviewCard label={labels.analytics.retraining} value={analytics.retraining_opportunities} />
             </dl>
           )}
@@ -380,13 +535,19 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
                 ))}
               </ul>
             </div>
-          ) : null}
+          ) : (
+            <p className="mt-4 text-sm text-gray-600">{labels.participantsEmpty ?? labels.emptyState}</p>
+          )}
         </section>
+        ) : (
+          <p className="text-sm text-gray-600">{labels.participantsEmpty ?? labels.emptyState}</p>
+        )
       ) : null}
 
-      <section id="academy-create-course" className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+      {tab === "courses" ? (
+      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold text-gray-900">{labels.sections.courses}</h2>
-        {(center.courses ?? []).length === 0 ? (
+        {visibleCourses.length === 0 ? (
           <PlatformEmptyState
             title={labels.emptyStateTitle ?? labels.emptyState}
             message={labels.emptyStateDescription ?? labels.emptyState}
@@ -402,7 +563,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
           />
         ) : (
           <ul className="mt-4 space-y-4">
-            {(center.courses ?? []).map((course) => (
+            {visibleCourses.map((course) => (
               <CourseRow
                 key={course.id}
                 course={course}
@@ -418,13 +579,44 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
                 onSelectProduct={(productId) =>
                   setProductByCourse((current) => ({ ...current, [course.id]: productId }))
                 }
+                categories={categories}
+                selectedCategoryId={categoryByCourse[course.id] ?? course.category_id ?? ""}
+                onSelectCategory={(categoryId) =>
+                  setCategoryByCourse((current) => ({ ...current, [course.id]: categoryId }))
+                }
+                locale={locale}
               />
             ))}
           </ul>
         )}
       </section>
+      ) : null}
 
-      {isSuper && center.video_production_readiness ? (
+      {tab === "certificates" ? (
+        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900">{labels.sections.certificates ?? labels.sections.assessments}</h2>
+          <p className="mt-2 text-sm text-gray-600">{labels.certificatesHelp ?? labels.principle}</p>
+        </section>
+      ) : null}
+
+      {tab === "materials" ? (
+        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900">{labels.sections.materials ?? labels.sections.modules}</h2>
+          <p className="mt-2 text-sm text-gray-600">{labels.materialsHelp ?? labels.youDecide}</p>
+          <Link href={surface === "platform" ? "/platform/knowledge" : "/app/knowledge-center"} className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]">
+            {labels.viewDocumentation ?? labels.back}
+          </Link>
+        </section>
+      ) : null}
+
+      {tab === "settings" ? (
+        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900">{labels.sections.settings ?? labels.sections.workflow}</h2>
+          <p className="mt-2 text-sm text-gray-600">{labels.settingsHelp ?? labels.principle}</p>
+        </section>
+      ) : null}
+
+      {tab === "overview" && isSuper && center.video_production_readiness ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.production}</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 text-sm">
@@ -445,7 +637,7 @@ export function AcademyStudioPanel({ surface, labels, backHref }: AcademyStudioP
         </section>
       ) : null}
 
-      {!isPartner && !isCompanyPublisher && (center.audit ?? []).length > 0 ? (
+      {tab === "overview" && !isPartner && !isCompanyPublisher && (center.audit ?? []).length > 0 ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.audit}</h2>
           <ul className="mt-4 space-y-2 text-sm">
@@ -476,6 +668,10 @@ function CourseRow({
   companyProducts,
   selectedProductId,
   onSelectProduct,
+  categories,
+  selectedCategoryId,
+  onSelectCategory,
+  locale,
 }: {
   course: AcademyCourse;
   labels: AcademyStudioLabels;
@@ -488,20 +684,42 @@ function CourseRow({
   companyProducts: CompanyCourseProductFamily[];
   selectedProductId: string;
   onSelectProduct: (productId: string) => void;
+  categories: Array<{ id: string; title: string; description: string }>;
+  selectedCategoryId: string;
+  onSelectCategory: (categoryId: string) => void;
+  locale: string;
 }) {
   const publishPayload = isCompanyPublisher
     ? {
         course_id: course.id,
+        title: course.title,
         issuer_kind: "company" as const,
-        audience: "company_sellers" as const,
+        audience:
+          course.audience === "growth_partners" || course.certification_required
+            ? ("company_sellers" as const)
+            : course.audience === "both"
+              ? ("both" as const)
+              : ("customers" as const),
         locale: course.language,
-        product_id: selectedProductId,
+        certification_required: course.certification_required,
+        learning_kind: course.certification_required ? "certification" : "general",
+        product_id: course.certification_required ? selectedProductId : undefined,
+        category_id: selectedCategoryId || undefined,
       }
     : {
         course_id: course.id,
+        title: course.title,
         issuer_kind: "platform" as const,
-        audience: "aipify_sellers" as const,
+        audience:
+          course.audience === "growth_partners" || course.certification_required
+            ? ("aipify_sellers" as const)
+            : course.audience === "both"
+              ? ("both" as const)
+              : ("customers" as const),
         locale: course.language,
+        certification_required: course.certification_required,
+        learning_kind: course.certification_required ? "certification" : "general",
+        category_id: selectedCategoryId || undefined,
       };
 
   return (
@@ -519,7 +737,7 @@ function CourseRow({
             <span>{labels.table.audience}: {labels.audiences[course.audience]}</span>
             <span>{labels.table.language}: {labels.languages[course.language]}</span>
             <span>{labels.table.duration}: {course.estimated_duration_minutes} min</span>
-            <span>{labels.table.threshold}: {course.passing_threshold}%</span>
+            <span>{labels.table.threshold}: {formatStudioPercent(course.passing_threshold, locale)}</span>
             <span>{labels.table.modules}: {course.modules.length}</span>
           </div>
           {course.modules.length > 0 ? (
@@ -569,7 +787,24 @@ function CourseRow({
               >
                 {labels.quickActions.generateQuiz}
               </button>
-              {isCompanyPublisher && course.status !== "published" ? (
+              {canPublish && course.status !== "published" && categories.length > 0 ? (
+                <label className="flex flex-col gap-1 text-xs text-gray-700">
+                  <span>{labels.sections.categories ?? labels.table.title}</span>
+                  <select
+                    value={selectedCategoryId}
+                    onChange={(event) => onSelectCategory(event.target.value)}
+                    className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900"
+                  >
+                    <option value="">{labels.sections.categories ?? labels.table.title}</option>
+                    {categories.map((category) => (
+                      <option key={category.id} value={category.id}>
+                        {category.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : null}
+              {isCompanyPublisher && course.status !== "published" && course.certification_required ? (
                 <label className="flex flex-col gap-1 text-xs text-gray-700">
                   <span>{labels.issuerReadiness?.selectProductFamily}</span>
                   {companyProducts.length === 0 ? (
@@ -594,7 +829,9 @@ function CourseRow({
                 <button
                   type="button"
                   disabled={
-                    busyId === course.id || (isCompanyPublisher && !selectedProductId)
+                    busyId === course.id ||
+                    (isCompanyPublisher && course.certification_required && !selectedProductId) ||
+                    (categories.length > 0 && !selectedCategoryId)
                   }
                   onClick={() => void onAction("publish_course", publishPayload)}
                   className="text-xs font-medium text-green-700 hover:text-green-900 disabled:opacity-50"

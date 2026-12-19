@@ -40,7 +40,16 @@ export function parseAcademyDashboard(data: unknown): AcademyDashboard {
     learning_formats: Array.isArray(d.learning_formats) ? (d.learning_formats as string[]) : [],
     learning_paths: Array.isArray(d.learning_paths) ? (d.learning_paths as AcademyDashboard["learning_paths"]) : [],
     courses: Array.isArray(d.courses) ? (d.courses as AcademyDashboard["courses"]) : [],
-    course_progress: Array.isArray(d.course_progress) ? (d.course_progress as AcademyDashboard["course_progress"]) : [],
+    course_progress: Array.isArray(d.course_progress)
+      ? (d.course_progress as Array<Record<string, unknown>>).map((row) => ({
+          id: String(row.id ?? ""),
+          course_id: typeof row.course_id === "string" ? row.course_id : undefined,
+          course_title: typeof row.course_title === "string" ? row.course_title : "",
+          status: typeof row.status === "string" ? row.status : "not_started",
+          progress_pct: Number(row.progress_pct ?? 0),
+          completed_at: typeof row.completed_at === "string" ? row.completed_at : null,
+        }))
+      : [],
     digital_badges: Array.isArray(d.digital_badges) ? (d.digital_badges as AcademyDashboard["digital_badges"]) : [],
     recommendations: Array.isArray(d.recommendations) ? (d.recommendations as AcademyDashboard["recommendations"]) : [],
     organizational_reports: Array.isArray(d.organizational_reports)

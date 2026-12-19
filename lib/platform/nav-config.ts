@@ -812,6 +812,9 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   if (pathname.startsWith("/platform/companion-marketplace")) return "marketplace";
   if (pathname.startsWith("/platform/skills")) return "marketplace";
   if (pathname.startsWith("/platform/pilot-operations")) return "growthPartners";
+  if (pathname === "/platform/academy" || pathname.startsWith("/platform/academy/")) {
+    return "platformAcademyStudio";
+  }
   if (pathname.startsWith("/platform/language-center")) return "languageCenter";
   if (pathname.startsWith("/platform/knowledge/translation-management")) return "languageCenter";
   if (pathname.startsWith("/platform/communications/email-studio")) return "emailStudio";

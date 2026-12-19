@@ -22,6 +22,17 @@ function normalizePath(pathname: string): string {
 export function resolvePlatformKompisPageContext(pathname: string): PlatformKompisPageContext {
   const path = normalizePath(pathname);
 
+  if (path === "/platform/academy" || path.startsWith("/platform/academy/")) {
+    return {
+      pathname: path,
+      pageId: "platformAcademyStudio",
+      moduleId: "platformAcademyStudio",
+      surface: "platform",
+      titleKey: "platform.nav.platformAcademyStudio",
+      productId: null,
+    };
+  }
+
   if (path.startsWith("/platform")) {
     const navId = getPlatformActiveNavId(path);
     return {
@@ -64,6 +75,39 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
       moduleId: path.startsWith("/app/sales-partner") ? "sales_partner" : "growth_partner",
       surface: path.startsWith("/app/sales-partner") ? "sales_partner" : "partners",
       titleKey: null,
+      productId: null,
+    };
+  }
+
+  if (path.startsWith("/app/academy/studio")) {
+    return {
+      pathname: path,
+      pageId: "academyStudio",
+      moduleId: "academyStudio",
+      surface: "app",
+      titleKey: "customerApp.academyStudio.title",
+      productId: null,
+    };
+  }
+
+  if (path.startsWith("/app/academy/courses/")) {
+    return {
+      pathname: path,
+      pageId: "aipifyAcademyCourse",
+      moduleId: "aipifyAcademy",
+      surface: "app",
+      titleKey: "customerApp.aipifyAcademy.title",
+      productId: null,
+    };
+  }
+
+  if (path === "/app/academy" || path.startsWith("/app/academy/")) {
+    return {
+      pathname: path,
+      pageId: "aipifyAcademy",
+      moduleId: "aipifyAcademy",
+      surface: "app",
+      titleKey: "customerApp.aipifyAcademy.title",
       productId: null,
     };
   }

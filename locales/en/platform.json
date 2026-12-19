@@ -246,7 +246,7 @@
     "marketplace": "Marketplace",
     "system": "System",
     "searchDescriptions": {
-      "platformAcademyStudio": "Growth Partner Academy — training, certifications, and commercial enablement.",
+      "platformAcademyStudio": "Academy Studio — Aipify learning, company courses, and certifications.",
       "companionMarketplace": "Governed Companion catalog and deployment oversight.",
       "skillGovernancePipeline": "Skill rollout pipeline, governance, and approval workflows.",
       "growthPartners": "Growth Partners",
@@ -344,7 +344,7 @@
     "skillsMarketplace": "Skills Marketplace",
     "companionMarketplace": "Companion Marketplace",
     "skillGovernancePipeline": "Skill Governance Pipeline",
-    "platformAcademyStudio": "Growth Partner Academy",
+    "platformAcademyStudio": "Academy Studio",
     "languageCenter": "Language Center",
     "executive": "Executive Center",
     "executiveOperationsCenter": "Operations Center",
@@ -11461,13 +11461,13 @@
   },
   "academyStudio": {
     "title": "Aipify Academy Studio",
-    "subtitle": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
-    "loading": "Preparing Academy Studio…",
+    "subtitle": "Create and organize Aipify learning for APP users and eligible sellers.",
+    "loading": "Loading Academy Studio…",
     "back": "Back to Platform",
-    "principle": "Learning builds trust. Certification builds confidence. You decide what ships.",
-    "emptyState": "No learning content available yet.",
+    "principle": "Learning builds trust. You decide what is published.",
+    "emptyState": "No learning content available yet",
     "emptyStateTitle": "No learning content available yet",
-    "emptyStateDescription": "Create certification programs, onboarding experiences, and internal learning journeys for your ecosystem.",
+    "emptyStateDescription": "Create a category, then a general course or a certification course for the selected audience.",
     "createFirstProgram": "Create first academy program",
     "viewDocumentation": "View documentation",
     "overview": {
@@ -11487,9 +11487,14 @@
       "analytics": "Analytics",
       "recommendations": "Recommendations",
       "audit": "Audit log",
-      "workflow": "Production workflow",
+      "workflow": "Publication workflow",
       "production": "Video production",
-      "exports": "Exports"
+      "exports": "Exports",
+      "categories": "Categories",
+      "participants": "Participants",
+      "certificates": "Certificates",
+      "materials": "Materials",
+      "settings": "Settings"
     },
     "table": {
       "title": "Title",
@@ -11503,12 +11508,12 @@
       "actions": "Actions"
     },
     "audiences": {
-      "growth_partners": "Growth Partners",
-      "customers": "Customers",
+      "growth_partners": "Aipify sellers",
+      "customers": "APP customers",
       "enterprise_administrators": "Enterprise administrators",
       "internal_employees": "Internal employees",
       "support_teams": "Support teams",
-      "growth_partner_managers": "Growth Partner managers"
+      "growth_partner_managers": "Seller managers"
     },
     "difficulties": {
       "beginner": "Beginner",
@@ -11553,7 +11558,10 @@
       "en": "English",
       "no": "Norwegian",
       "sv": "Swedish",
-      "da": "Danish"
+      "da": "Danish",
+      "pl": "Polish",
+      "uk": "Ukrainian",
+      "es": "Spanish"
     },
     "recommendations": {
       "updateOutdated": "Update outdated course material ({count} courses)",
@@ -11571,6 +11579,7 @@
     },
     "quickActions": {
       "createCourse": "Create course",
+      "createCategory": "Create category",
       "generateOutline": "Generate outline",
       "generateMaterials": "Generate materials",
       "generateQuiz": "Generate quiz",
@@ -11579,23 +11588,35 @@
       "startCourse": "Start course"
     },
     "workflow": {
-      "title": "From concept to certified program",
-      "step1": "Define audience and objective",
-      "step2": "Generate structured outline",
-      "step3": "Create materials and assessments",
-      "step4": "Review and refine content",
-      "step5": "Publish and certify"
+      "title": "From draft to published learning",
+      "step1": "Choose category and audience",
+      "step2": "Write the course outline",
+      "step3": "Add materials and assessments",
+      "step4": "Review the content",
+      "step5": "Publish to the selected audience"
     },
     "export": {
       "fiverrTitle": "Production export",
       "fiverrHint": "Structured package for external video production partners."
     },
-    "youDecide": "You decide what publishes — Aipify prepares and recommends.",
+    "youDecide": "You decide what is published. Aipify prepares and recommends.",
     "sellerCatalog": {
       "synced": "Course published to the seller Academy catalog.",
       "syncPending": "Course published in Studio. Seller catalog sync will activate when Core sync is enabled.",
       "syncFailed": "Course published in Studio, but seller catalog sync did not complete. Try again or contact Platform support.",
       "courseKey": "Seller catalog key: {key}"
-    }
+    },
+    "categoriesHelp": "Create and organize categories for the courses you publish.",
+    "categoriesEmpty": "No categories yet. Create a category before publishing a new course.",
+    "categoriesUnavailable": "Category administration is not available yet. Try again after Academy categories are enabled.",
+    "participantsEmpty": "No participant records are available for this Academy yet.",
+    "certificatesHelp": "Issued certificates keep their original issuer, recipient, and verification history.",
+    "materialsHelp": "Link approved documents and media from the existing knowledge and materials libraries.",
+    "settingsHelp": "Academy uses the existing company profile, audience, and license rules. No separate company record is created here.",
+    "courseTypes": {
+      "general": "General learning",
+      "certification": "Certification course"
+    },
+    "audienceBoth": "APP customers and sellers"
   }
 }
