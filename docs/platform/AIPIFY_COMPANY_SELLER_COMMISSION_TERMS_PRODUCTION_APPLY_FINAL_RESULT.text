@@ -1,0 +1,101 @@
+AIPIFY — COMPANY SELLER COMMISSION TERMS
+PRODUCTION APPLY + WRITES FLAG — CONSOLIDATED FINAL RESULT
+Date: 2026-12-17
+Executor: Agent 1
+Project: qbcqoixhrvhnuwphefvw (Production ONLY)
+
+VERDICT
+PRODUCTION_SQL_APPLIED = TRUE (all three steps)
+PRODUCTION_WRITES_FLAG_ACTIVATED = TRUE (both Vercel projects, Production target)
+STAGING_GATES_ON_PRODUCTION = FALSE
+STEP_1_AND_2_NOT_REAPPLIED = TRUE
+OVERALL_PRODUCTION_CORE_COMPLETE = TRUE
+BOTH_VERCEL_PRODUCTION_REDEPLOYS_GREEN = TRUE
+
+-----------------------------------------------------------------------------
+OWNER TOKENS CONSUMED (sequential)
+-----------------------------------------------------------------------------
+1) YES_PRODUCTION_SELLER_COMMISSION_TERMS_V1
+2) YES_PRODUCTION_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
+3) YES_PRODUCTION_SELLER_COMMISSION_TERMS_APPROVAL_MEMBERSHIP_V1
+4) YES_PRODUCTION_SELLER_COMMISSION_TERMS_WRITES_FLAG
+
+-----------------------------------------------------------------------------
+SQL APPLY (Production)
+-----------------------------------------------------------------------------
+STEP 1 — Terms Core (\y HTML sanitize)
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+SHA256: 10926575470fa3c4beefd2c9c626dcb33ae3c9c56dd02abfceb4fd6c84f1cff0
+Verify: tables documents/versions/acceptances PRESENT
+        sanitize PRESENT with \y (not \b); keeps <p>, strips <script>
+        save/publish/public/seller/reaccept PRESENT
+
+STEP 2 — Recruitment + atomic application gate
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+SHA256: 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
+Verify: submit_public_sales_partner_seller_application(…,boolean,uuid,integer,text) PRESENT
+        function body references accepted_terms
+        STEP 1 still present
+
+STEP 3 — UI aliases + decide → membership + acceptance bind
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+SHA256: 7e59a24219b18a381e38ca7e20f8141c72a80ea3a34ca09f3538dcd5a83a4ae8
+Verify: bundle + upsert aliases PRESENT
+        decide binds acceptances + activate_sales_partner_seller_seat
+        STEP 1 + STEP 2 still present
+
+Rollback candidate (not executed):
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+SHA256: d32deca1c8d2f6587153b89a0534de00abce4aabf9f0b46b2237f3d72c9cb68d
+
+-----------------------------------------------------------------------------
+PRODUCTION WRITES FLAG
+-----------------------------------------------------------------------------
+Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_WRITES_FLAG
+Required trio (Production target only):
+  AIPIFY_CORE_ENV=production
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production — confirmed ABSENT.
+
+aipify-platform Production env ids:
+  AIPIFY_CORE_ENV → DYKTunq7wbwNx0GA (patched)
+  AIPIFY_PRODUCTION_MERCHANT_GATES → BK6VVq68qgCx51pA (patched)
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED → l32tnfkOXqUhaSdW (created)
+
+aipify-platform-iz5z Production env ids:
+  AIPIFY_CORE_ENV → Us2oQ8RIeovyalAf (patched)
+  AIPIFY_PRODUCTION_MERCHANT_GATES → edmfdRsBvT7zFQtK (patched)
+  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED → zY9Kc4OFEQCdqAh4 (created)
+
+Production redeploy after flag (forceNew from main tip bb4b4b60e53a):
+- aipify-platform:     dpl_12qtw1UXXc1MgNy15GV26NeRGMR8 → READY
+- aipify-platform-iz5z: dpl_E6bySBcQneUjY1Mfz3aVPwa3HwZb → READY
+Production writes env present; AIPIFY_STAGING_MERCHANT_GATES on Production: []
+
+-----------------------------------------------------------------------------
+PRESERVED
+-----------------------------------------------------------------------------
+PR #1074 ordinary UI/Core contracts preserved (no code changes in this apply).
+Sealed pack lineage: docs/seller-commission-terms-production-pack-html-fix-v1 / PR #1083
+
+-----------------------------------------------------------------------------
+FLAGS
+-----------------------------------------------------------------------------
+PRODUCTION_SQL_APPLIED = TRUE
+PRODUCTION_WRITES_FLAG = TRUE
+PRODUCTION_STAGING_GATES_LEAK = FALSE
+STAGING_SQL_APPLIED = TRUE (prior)
+STAGING_WRITES_FLAG = TRUE (prior Preview)
+
+GITHUB COMMIT
+78fc9b9f73f907982a5cc026adb503deecc0b778
+
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_APPLY_FINAL_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/78fc9b9f73f907982a5cc026adb503deecc0b778/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+

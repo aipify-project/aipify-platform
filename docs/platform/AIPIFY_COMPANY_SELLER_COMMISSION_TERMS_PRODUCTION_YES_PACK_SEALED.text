@@ -1,21 +1,30 @@
 AIPIFY — COMPANY SELLER COMMISSION TERMS V1
-SEALED PRODUCTION YES PACK (do not apply until separate owner Production YES)
+FINAL SEALED PRODUCTION YES PACK (against current main)
 Date: 2026-12-17
-Prerequisite: Staging SQL + live E2E + Staging Preview writes flag proven.
 
-Production: APPLY_BLOCKED_UNTIL_OWNER_YES
-Staging writes flag must NEVER be set on Production.
+This pack SUPERSEDES the incomplete Production YES pack merged in #1080
+(docs-only seal that still referenced the pre-\y Core candidate and omitted
+approval/membership STEP 3).
+
+Production: APPLY_BLOCKED_UNTIL_OWNER_YES — do not apply without exact tokens.
+Staging: already applied (prior Staging YES + sanitize \y hotfix). Do not re-run
+Staging auth e2e unless Production apply verification requires it.
+
+Ordinary code / UI / Core contracts: PRESERVED from PR #1074
+  merge: fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca
+Base main tip at seal: 9cb2f80f79bc974f3d1b61ea369f3b0244e999ce (#1081; includes #1080 docs + #1074 code)
 
 -----------------------------------------------------------------------------
 EXACT PRODUCTION EXECUTION ORDER
+Project: qbcqoixhrvhnuwphefvw ONLY
 (Reply with the exact token string for each step)
 -----------------------------------------------------------------------------
 
-STEP 1 — Terms Core
+STEP 1 — Terms Core (HTML sanitize with Postgres \y word boundary)
 File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-SHA256: f7f30ee68a290299add684cb4efa24e8fb606d706da4b928b7678899df1f5fb3
+SHA256: 10926575470fa3c4beefd2c9c626dcb33ae3c9c56dd02abfceb4fd6c84f1cff0
 Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_V1
-Project: qbcqoixhrvhnuwphefvw ONLY
+Note: embeds the Staging sanitize hotfix (\y). Do not apply the hotfix file alone.
 
 STEP 2 — Recruitment + atomic application gate
 File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
@@ -23,46 +32,97 @@ SHA256: 2fe766b5978c71b6b12cd5738e1de733f7bbb1a5cb7c292fe20d713be58a9412
 Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_RECRUITMENT_GATE_V1
 Depends on: STEP 1
 
-STEP 3 — Production APP writer flag (separate from SQL)
-Env (Production only):
-  AIPIFY_CORE_ENV=production
-  AIPIFY_PRODUCTION_MERCHANT_GATES=1
-  SELLER_COMMISSION_TERMS_WRITES_ACTIVATED=true
-Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_WRITES_FLAG
-Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+STEP 3 — UI aliases + decide → membership + acceptance bind
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+SHA256: 7e59a24219b18a381e38ca7e20f8141c72a80ea3a34ca09f3538dcd5a83a4ae8
+Token: YES_PRODUCTION_SELLER_COMMISSION_TERMS_APPROVAL_MEMBERSHIP_V1
+Depends on: STEP 1 + STEP 2
 
 -----------------------------------------------------------------------------
-ROLLBACK
+ROLLBACK / RECOVERY
 -----------------------------------------------------------------------------
 File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
-SHA256: efcc09eb05b60c9cb29412cad146dc99ff9018d7919b1b8cf6fd2eba4bff6481
+SHA256: d32deca1c8d2f6587153b89a0534de00abce4aabf9f0b46b2237f3d72c9cb68d
 Token: YES_PRODUCTION_ROLLBACK_SELLER_COMMISSION_TERMS_V1
-History tables retained by default.
+Retains tables / acceptance evidence by default.
+Destructive purge requires a separate named owner YES.
+
+Staging-only verify (never on Production):
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_staging_verify_v1.sql
+SHA256: bdc3fc912bae26be9fce22367764384b226df75ae9cbf6f7c9046fcef705c3ad
+
+Optional Staging-only hotfix artifact (already folded into STEP 1):
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_sanitize_word_boundary_hotfix_v1.sql
+SHA256: eed52e0da493739941f5c31f9cbd228016591f4fe55038bb308bf6580711e15b
+
+Manifest:
+File: docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sha256.txt
+
+-----------------------------------------------------------------------------
+READ-ONLY PRODUCTION PRECHECK (no apply)
+-----------------------------------------------------------------------------
+Project: qbcqoixhrvhnuwphefvw
+- sales_partner_seller_commission_terms_* tables: ABSENT
+- _sp_seller_commission_terms_* / save/publish/public/seller RPCs: ABSENT
+- terms_fn_count: 0
+- decide_sales_partner_seller_application(uuid,text,boolean,text): PRESENT (pre-terms)
+- platform_language_definitions (GLC): PRESENT
+Conclusion: Production has not received this package. APPLY still requires owner YES.
 
 -----------------------------------------------------------------------------
 CONTRACT GUARANTEES
 -----------------------------------------------------------------------------
-1. Server-side sanitize + Core content hash (never trust client hash)
-2. Per-locale translations share version_number; language switch ≠ reaccept
-3. GLC via platform_language_definitions when present
-4. Atomic current-version lock on application submit
-5. Terms document ≠ commission calculation engine
-6. One Core · no company-specific workarounds
+1. APP trusted allowlist HTML tokenizer authoritative; Core SQL defense-in-depth
+2. Postgres sanitize uses \y (not \b) so allowlisted tags are preserved
+3. Content hash Core-authoritative from sanitized body
+4. Per-locale drafts/publishes share version_number; locale switch ≠ reaccept
+5. GLC via platform_language_definitions when present
+6. Atomic current-version lock on application submit
+7. Approve creates/reactivates seller seat and binds acceptance evidence
+8. Terms document ≠ commission calculation engine
+9. No company-specific Core workarounds
+10. Production APP writes flag remains fail-closed until separate YES
 
+-----------------------------------------------------------------------------
+APP WRITES FLAG (NOT part of this SQL pack)
+-----------------------------------------------------------------------------
+Staging Preview only (already proven). Production writes flag ABSENT.
+Token if ever approved separately: YES_PRODUCTION_SELLER_COMMISSION_TERMS_WRITES_FLAG
+Requires: AIPIFY_CORE_ENV=production + AIPIFY_PRODUCTION_MERCHANT_GATES=1
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+-----------------------------------------------------------------------------
+VERCEL (ordinary code on main — #1074 preserved)
+-----------------------------------------------------------------------------
+aipify-platform Production READY on main tip 9cb2f80f79bc (dpl_8d5upgwmuU1zN2iLbrsF97JiL6YK)
+also READY on c9136ea33714 (dpl_2Vf9vBLfY42j7iy5BFtxK1joTYGL)
+aipify-platform also READY on #1074 fa3b6d63fb0b (dpl_2qnPgcuFK3YTsBRMsdAhGPhb3tio)
+aipify-platform-iz5z Production READY on main tip 9cb2f80f79bc (dpl_C4WsVzAw3A8ey7erTgvSYvEqw71Y)
+also READY on c9136ea33714 (dpl_CdpVjtH7sVgzWhd1L9WBkyaaa3Ln)
+aipify-platform-iz5z also READY on #1074 fa3b6d63fb0b (dpl_871YFj61s559smdRfZQXq1mRLGDq)
+BOTH_VERCEL_PROJECTS_GREEN = TRUE on current main tip 9cb2f80f79bc and on #1074 fa3b6d63fb0b.
+
+-----------------------------------------------------------------------------
 FLAGS
+-----------------------------------------------------------------------------
 PRODUCTION_SQL_APPLIED = FALSE
 PRODUCTION_WRITES_FLAG = FALSE
 PRODUCTION_UNCHANGED = TRUE
-OVERALL_COMPLETE = FALSE until Production YES + apply + verification
+HTML_WORD_BOUNDARY_FIX_IN_PACK = TRUE (\y)
+THREE_SQL_STEPS = TRUE (core + recruitment + approval/membership)
+UI_CORE_FROM_PR_1074 = PRESERVED
+OVERALL_COMPLETE = FALSE until Production owner YES + apply + verification
 
-STAGING EVIDENCE (sealed prerequisite)
-docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_FINAL_CONSOLIDATED_RESULT.text
-docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_STAGING_WRITES_AND_JOURNEY_RESULT.text
-Ordinary code on main: fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca (PR #1074)
-Both Vercel Production deploys of that commit: success (aipify-platform · iz5z)
-Staging Preview writes flag: present · Production writes flag: absent
+GITHUB COMMIT
+1a26b549db2dbe9a9b7e4473034108b291b33e72
 
-GitHub file links (merge commit):
-https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/fa3b6d63fb0bdfc0621b2ab5185f5ad4c38781ca/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+FILE LINKS
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_YES_PACK_SEALED.text
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/AIPIFY_COMPANY_SELLER_COMMISSION_TERMS_PRODUCTION_PACK_MAIN_INTEGRATION_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_recruitment_gate_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_approval_membership_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_sanitize_word_boundary_hotfix_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1a26b549db2dbe9a9b7e4473034108b291b33e72/docs/platform/sql-candidates/sales_partner_seller_commission_terms_v1.sha256.txt
+
