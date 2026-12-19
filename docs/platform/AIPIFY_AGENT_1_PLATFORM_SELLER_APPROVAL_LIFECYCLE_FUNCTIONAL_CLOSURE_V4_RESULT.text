@@ -56,9 +56,12 @@ certification_status=pending. Owner application was not approved.
 Linked customer registry row is cancelled / marked removed.
 Membership exists as growth_partner:active.
 Public certified profile count remains 0.
-Decide RPC still absent on Production and Staging.
-Production list RPC present. Staging list RPC absent.
+After Staging YES 19.12.2026: Staging list and decide RPCs present.
+Staging public link resolver requires approval and certification.
+Production decide RPC remains absent. Production list RPC present.
 Production public link resolver has no approval/certification gate.
+Owner application remains certification_required / pending.
+See docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_STAGING_RESULT.text
 
 SEL reference is derived from the profile id.
 AIP number is customers.customer_number.
@@ -101,7 +104,12 @@ PROTECTED PACK
 ======================================================================
 docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_YES_PACK.text
 Bound to feature commit e64d606d6de16ecc6d2eab4842bef11a1f67fad1
-SQL not applied. Awaiting exact owner YES, Staging first.
+Staging YES applied the V4 list reader and decide/link gate.
+Object verify passed. Functional persist of approve/reject/info failed
+on the live partner_status check. Production SQL was not applied.
+Follow-up: docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_STAGING_RESULT.text
+V4.1 Staging pack: docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_YES_PACK.text
+Production YES for the V4 pack is withheld.
 
 ======================================================================
 ACCEPTANCE
@@ -113,7 +121,9 @@ PLATFORM_APPLICATION_DETAIL_PASS=BLOCKED
   Detail route is LIVE and auth-gated. Authenticated owner open is
   not verified.
 PLATFORM_DECISION_PERSIST_PASS=BLOCKED
-  Writer RPC absent. Decide API fail-closes. No owner decision executed.
+  Staging writer is present. Live status check still blocks approve,
+  reject, and information request. Production writer remains absent.
+  No owner decision executed.
 SEPARATE_APPROVAL_CERTIFICATION_GATES_PASS=PARTIAL
   Ordinary helper now requires both gates. Core public link resolver is
   still ungated on Production until the YES pack is applied.
@@ -136,7 +146,7 @@ A2 PARTIAL ordinary LIVE code; authenticated queue not verified.
 A3 PARTIAL ordinary detail LIVE; cancelled registry warning shown;
    restore is Agent 2.
 A4 BLOCKED writer absent; approval also blocked while registry is cancelled.
-A5 NOT_RUN Staging writes.
+A5 FAIL Staging writes applied; approve/reject/info persist failed.
 A6 BLOCKED Agent 3 welcome / Agent 7 Academy.
 A7 PARTIAL ordinary dual-gate LIVE; Core link gate pending YES.
 A8 BLOCKED both gates plus remaining product/terms gates.

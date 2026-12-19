@@ -9831,8 +9831,12 @@
       "certificationStatus": {
         "pending": "Oczekuje",
         "in_progress": "W toku",
+        "passed": "Zdane",
         "certified": "Certyfikowane",
+        "verified": "Zweryfikowane",
         "failed": "Niecertyfikowane",
+        "expired": "Wygasłe",
+        "revoked": "Cofnięte",
         "unknown": "Status niedostępny"
       },
       "openApplication": "Otwórz zgłoszenie",
@@ -9856,6 +9860,7 @@
       "labelRegistryStatus": "Status w rejestrze",
       "applicantProvided": "Podane przez wnioskodawcę",
       "registryCancelled": "Zgłoszenie jest powiązane z anulowanym wpisem w rejestrze. Sprawdź przesłane dane przed decyzją. Nie przywracaj starej historii testowej.",
+      "registryUnavailable": "Zgłoszenie jest powiązane z zarchiwizowanym, zawieszonym, usuniętym lub w inny sposób niedostępnym rekordem rejestru. Zatwierdzenie pozostaje zamknięte.",
       "salesRightsClosed": "Prawa sprzedaży pozostają zamknięte, dopóki zgłoszenie nie zostanie zatwierdzone i wymagana certyfikacja nie będzie ważna.",
       "salesRightsOpen": "Zatwierdzenie programu i certyfikacja są już spełnione. Nadal obowiązują pozostałe wymagania produktu i warunków.",
       "approve": "Zatwierdź zgłoszenie",
@@ -9882,8 +9887,10 @@
       "decisionFailed": "Nie udało się zapisać decyzji. Spróbuj ponownie.",
       "notProvided": "Nie podano",
       "reasonRequired": "Wpisz krótkie uzasadnienie, zanim poprosisz o informacje, odrzucisz lub zawiesisz.",
-      "approveBlockedRegistry": "Zatwierdzenie pozostaje zamknięte, dopóki zgłoszenie jest powiązane z anulowanym rekordem rejestru. Nadal możesz sprawdzić dane, poprosić o informacje lub odrzucić.",
+      "approveBlockedRegistry": "Zatwierdzenie pozostaje zamknięte, dopóki zgłoszenie jest powiązane z anulowanym, zarchiwizowanym, zawieszonym lub usuniętym rekordem rejestru. Nadal możesz sprawdzić dane, poprosić o informacje lub odrzucić.",
       "registryStatusCancelled": "Anulowany",
+      "registryStatusArchived": "Zarchiwizowany",
+      "registryStatusSuspended": "Zawieszony",
       "registryStatusActive": "Aktywny"
     }
   },

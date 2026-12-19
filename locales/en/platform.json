@@ -9828,8 +9828,12 @@
       "certificationStatus": {
         "pending": "Pending",
         "in_progress": "In progress",
+        "passed": "Passed",
         "certified": "Certified",
+        "verified": "Verified",
         "failed": "Not certified",
+        "expired": "Expired",
+        "revoked": "Revoked",
         "unknown": "Status unavailable"
       },
       "openApplication": "Open application",
@@ -9853,6 +9857,7 @@
       "labelRegistryStatus": "Registry status",
       "applicantProvided": "Provided by the applicant",
       "registryCancelled": "This application is linked to a cancelled registry record. Review the submitted details before deciding. Do not restore old test history.",
+      "registryUnavailable": "This application is linked to an archived, suspended, deleted, or otherwise unavailable registry record. Approval stays closed.",
       "salesRightsClosed": "Sales rights stay closed until the application is approved and the required certification is valid.",
       "salesRightsOpen": "Program approval and certification are both in place. Remaining product and terms gates still apply.",
       "approve": "Approve application",
@@ -9879,8 +9884,10 @@
       "decisionFailed": "The decision could not be saved. Try again.",
       "notProvided": "Not provided",
       "reasonRequired": "Write a short reason before requesting information, rejecting, or suspending.",
-      "approveBlockedRegistry": "Approval stays closed while this application is linked to a cancelled registry record. You can still review the submitted details, request information, or reject.",
+      "approveBlockedRegistry": "Approval stays closed while this application is linked to a cancelled, archived, suspended, deleted, or removed registry record. You can still review the submitted details, request information, or reject.",
       "registryStatusCancelled": "Cancelled",
+      "registryStatusArchived": "Archived",
+      "registryStatusSuspended": "Suspended",
       "registryStatusActive": "Active"
     }
   },

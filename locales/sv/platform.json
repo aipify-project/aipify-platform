@@ -9831,8 +9831,12 @@
       "certificationStatus": {
         "pending": "Väntar",
         "in_progress": "Pågår",
+        "passed": "Godkänd",
         "certified": "Certifierad",
+        "verified": "Verifierad",
         "failed": "Inte certifierad",
+        "expired": "Utgången",
+        "revoked": "Återkallad",
         "unknown": "Status otillgänglig"
       },
       "openApplication": "Öppna ansökan",
@@ -9856,6 +9860,7 @@
       "labelRegistryStatus": "Registerstatus",
       "applicantProvided": "Angivet av sökanden",
       "registryCancelled": "Ansökan är kopplad till en avslutad registerpost. Granska de inskickade uppgifterna innan beslut. Återställ inte gammal testhistorik.",
+      "registryUnavailable": "Ansökan är kopplad till en arkiverad, avstängd, raderad eller på annat sätt otillgänglig registerpost. Godkännande förblir stängt.",
       "salesRightsClosed": "Säljrättigheter förblir stängda tills ansökan är godkänd och nödvändig certifiering är giltig.",
       "salesRightsOpen": "Både programgodkännande och certifiering finns. Övriga produkt- och villkorskrav gäller fortfarande.",
       "approve": "Godkänn ansökan",
@@ -9882,8 +9887,10 @@
       "decisionFailed": "Beslutet kunde inte sparas. Försök igen.",
       "notProvided": "Inte angivet",
       "reasonRequired": "Skriv en kort motivering innan du begär information, avslår eller suspenderar.",
-      "approveBlockedRegistry": "Godkännande förblir stängt medan ansökan är kopplad till en avslutad registerpost. Du kan fortfarande granska uppgifterna, begära mer information eller avslå.",
+      "approveBlockedRegistry": "Godkännande förblir stängt medan ansökan är kopplad till en avslutad, arkiverad, avstängd, raderad eller borttagen registerpost. Du kan fortfarande granska uppgifterna, begära mer information eller avslå.",
       "registryStatusCancelled": "Avslutad",
+      "registryStatusArchived": "Arkiverad",
+      "registryStatusSuspended": "Avstängd",
       "registryStatusActive": "Aktiv"
     }
   },

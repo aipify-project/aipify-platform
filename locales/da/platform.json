@@ -9312,8 +9312,12 @@
       "certificationStatus": {
         "pending": "Afventer",
         "in_progress": "I gang",
+        "passed": "Bestået",
         "certified": "Certificeret",
+        "verified": "Verificeret",
         "failed": "Ikke certificeret",
+        "expired": "Udløbet",
+        "revoked": "Tilbagekaldt",
         "unknown": "Status utilgængelig"
       },
       "openApplication": "Åbn ansøgning",
@@ -9337,6 +9341,7 @@
       "labelRegistryStatus": "Registerstatus",
       "applicantProvided": "Oplyst af ansøger",
       "registryCancelled": "Ansøgningen er knyttet til en annulleret registerpost. Gennemgå de indsendte oplysninger før beslutning. Gendan ikke gammel testhistorik.",
+      "registryUnavailable": "Ansøgningen er knyttet til en arkiveret, suspenderet, slettet eller på anden måde utilgængelig registerpost. Godkendelse forbliver lukket.",
       "salesRightsClosed": "Salgsrettigheder forbliver lukket, indtil ansøgningen er godkendt og den nødvendige certificering er gyldig.",
       "salesRightsOpen": "Både programgodkendelse og certificering er på plads. Øvrige produkt- og vilkårskrav gælder stadig.",
       "approve": "Godkend ansøgning",
@@ -9363,8 +9368,10 @@
       "decisionFailed": "Beslutningen kunne ikke gemmes. Prøv igen.",
       "notProvided": "Ikke angivet",
       "reasonRequired": "Skriv en kort begrundelse, før du beder om information, afviser eller suspenderer.",
-      "approveBlockedRegistry": "Godkendelse forbliver lukket, mens ansøgningen er knyttet til en annulleret registerpost. Du kan stadig gennemgå oplysningerne, bede om mere information eller afvise.",
+      "approveBlockedRegistry": "Godkendelse forbliver lukket, mens ansøgningen er knyttet til en annulleret, arkiveret, suspenderet, slettet eller fjernet registerpost. Du kan stadig gennemgå oplysningerne, bede om mere information eller afvise.",
       "registryStatusCancelled": "Annulleret",
+      "registryStatusArchived": "Arkiveret",
+      "registryStatusSuspended": "Suspenderet",
       "registryStatusActive": "Aktiv"
     }
   },

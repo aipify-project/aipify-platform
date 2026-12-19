@@ -2408,8 +2408,12 @@
       "certificationStatus": {
         "pending": "Pendiente",
         "in_progress": "En curso",
+        "passed": "Aprobado",
         "certified": "Certificada",
+        "verified": "Verificado",
         "failed": "No certificada",
+        "expired": "Caducado",
+        "revoked": "Revocado",
         "unknown": "Estado no disponible"
       },
       "openApplication": "Abrir solicitud",
@@ -2433,6 +2437,7 @@
       "labelRegistryStatus": "Estado del registro",
       "applicantProvided": "Indicado por el solicitante",
       "registryCancelled": "Esta solicitud está vinculada a un registro cancelado. Revise los datos enviados antes de decidir. No restaure el historial de prueba anterior.",
+      "registryUnavailable": "Esta solicitud está vinculada a un registro archivado, suspendido, eliminado o no disponible. La aprobación permanece cerrada.",
       "salesRightsClosed": "Los derechos de venta permanecen cerrados hasta que la solicitud esté aprobada y la certificación requerida sea válida.",
       "salesRightsOpen": "La aprobación del programa y la certificación ya están cumplidas. Siguen aplicando el resto de requisitos de producto y condiciones.",
       "approve": "Aprobar solicitud",
@@ -2459,8 +2464,10 @@
       "decisionFailed": "No se pudo guardar la decisión. Inténtelo de nuevo.",
       "notProvided": "No indicado",
       "reasonRequired": "Escriba un motivo breve antes de pedir información, rechazar o suspender.",
-      "approveBlockedRegistry": "La aprobación permanece cerrada mientras la solicitud esté vinculada a un registro cancelado. Aún puede revisar los datos, pedir información o rechazar.",
+      "approveBlockedRegistry": "La aprobación permanece cerrada mientras la solicitud esté vinculada a un registro cancelado, archivado, suspendido, eliminado o retirado. Aún puede revisar los datos, pedir información o rechazar.",
       "registryStatusCancelled": "Cancelado",
+      "registryStatusArchived": "Archivado",
+      "registryStatusSuspended": "Suspendido",
       "registryStatusActive": "Activo"
     }
   },

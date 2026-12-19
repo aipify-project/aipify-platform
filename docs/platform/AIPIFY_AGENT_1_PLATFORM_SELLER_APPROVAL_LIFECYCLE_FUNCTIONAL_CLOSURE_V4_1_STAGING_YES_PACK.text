@@ -1,0 +1,52 @@
+AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4.1
+STAGING YES PACK
+Owner: Agent 1 | 2026-12-19
+Status: PREPARED — do not apply until the owner pastes the exact approval.
+
+V4 Staging SQL was applied under the previous exact YES.
+V4 object verify passed. V4 functional verify failed.
+Production SQL remains unauthorized.
+
+Do not apply Agent 3 PR #1146.
+Do not approve the existing owner application.
+Do not create a second identity registry.
+
+Bound to feature commit:
+  2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a
+Pack files first committed in:
+  2db1e60b0d2ea5591f3033b789503e093e6da5bb
+https://github.com/aipify-project/aipify-platform/blob/2db1e60b0d2ea5591f3033b789503e093e6da5bb/docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_STAGING_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/2db1e60b0d2ea5591f3033b789503e093e6da5bb/docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_YES_PACK.text
+
+File: supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.sql
+SHA256: 8fa0d8934b1201749f0fe70a40bc80b698b2271484d66a732f8f1ea248b282ea
+https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.sql
+
+Verify: supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.verify.sql
+SHA256: 09a2b0c8f8bb3bb4c09dd5c739090db610445aa2536eac4e0f39a751b1f57338
+https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.verify.sql
+
+Staging rollback:
+  supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.staging.sql
+  SHA256: f2fd2a16007a21d811a197ebe807a8a61ab178e2c9fa0259c6d5f6d6c7980b81
+  https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.staging.sql
+
+Production rollback, not authorized by a Staging YES:
+  supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.sql
+  SHA256: 8b54fcbac011e0556408c38f85c6cedd93bb3daf4424d4b06b6ab8208172274d
+  https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.sql
+
+Consequence:
+- Staging can persist approve, request information, reject, suspend, and reactivate.
+- Approval stays closed for cancelled, archived, suspended, deleted, missing,
+  or removed registry rows.
+- Public sales links require program approval, live passed certification,
+  an active selling partner, and a passed product certificate.
+- Expired or revoked product certificates do not grant the general public link
+  by themselves; product links also fail closed in ordinary code.
+
+Reply exactly:
+YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4_1_STAGING
+File: supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.sql
+SHA256: 8fa0d8934b1201749f0fe70a40bc80b698b2271484d66a732f8f1ea248b282ea
+Staging: auedugihkduoaikfusqe

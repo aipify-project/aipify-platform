@@ -20,8 +20,10 @@ export type PublicSellerDecideStatus = (typeof PUBLIC_SELLER_DECIDE_STATUSES)[nu
 const REVIEW = new Set<string>(PUBLIC_SELLER_REVIEW_STATUSES);
 const DECIDE = new Set<string>(PUBLIC_SELLER_DECIDE_STATUSES);
 const PROGRAM_APPROVED = new Set(["approved", "certified", "active"]);
-const CERTIFIED = new Set(["certified", "verified"]);
+const CERTIFIED = new Set(["passed", "certified", "verified"]);
+const CERT_BLOCKED = new Set(["failed", "expired", "revoked"]);
 const BLOCKED = new Set(["suspended", "rejected", "revoked", "cancelled", "inactive"]);
+const REGISTRY_BLOCKED = new Set(["cancelled", "archived", "suspended", "deleted"]);
 
 export function publicSellerApplicationNeedsReview(status: string | null | undefined): boolean {
   return REVIEW.has((status ?? "").trim().toLowerCase());
@@ -41,7 +43,7 @@ export function publicSellerRegistryBlocksApproval(
   customerStatus: string | null | undefined,
   customerMarkedRemoved: boolean,
 ): boolean {
-  return customerMarkedRemoved || (customerStatus ?? "").trim().toLowerCase() === "cancelled";
+  return customerMarkedRemoved || REGISTRY_BLOCKED.has((customerStatus ?? "").trim().toLowerCase());
 }
 
 export function publicSellerDecideRequiresReason(status: string | null | undefined): boolean {
@@ -54,7 +56,9 @@ export function publicSellerProgramApproved(status: string | null | undefined): 
 }
 
 export function publicSellerCertificationComplete(status: string | null | undefined): boolean {
-  return CERTIFIED.has((status ?? "").trim().toLowerCase());
+  const value = (status ?? "").trim().toLowerCase();
+  if (CERT_BLOCKED.has(value)) return false;
+  return CERTIFIED.has(value);
 }
 
 /** Sales rights require program approval and a valid certification. Either gate alone is not enough. */

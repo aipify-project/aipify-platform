@@ -12,6 +12,9 @@ test("sales rights stay locked until approval and certification are both complet
   assert.equal(growthPartnerSalesRightsGranted("certified", "pending"), false);
   assert.equal(growthPartnerSalesRightsGranted("certification_required", "certified"), false);
   assert.equal(growthPartnerSalesRightsGranted("approved", "certified"), true);
+  assert.equal(growthPartnerSalesRightsGranted("approved", "passed"), true);
+  assert.equal(growthPartnerSalesRightsGranted("approved", "expired"), false);
+  assert.equal(growthPartnerSalesRightsGranted("approved", "revoked"), false);
 });
 
 test("missing runtime detection stays specific", () => {

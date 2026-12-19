@@ -1,0 +1,176 @@
+AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4
+STAGING RESULT AND FOLLOW-UP YES REQUEST
+Owner: Agent 1 | 2026-12-19
+OVERALL_COMPLETE=false
+STAGING_SQL_APPLIED=true
+STAGING_OBJECT_VERIFY=PASS
+STAGING_FUNCTIONAL_PASS=false
+PRODUCTION_SQL_APPLIED=false
+PRODUCTION_YES_REQUESTED=false
+OWNER_APPLICATION_DECIDED=false
+
+This RESULT is the consolidated Staging outcome after the exact Staging YES.
+Production SQL is not authorized by that YES and was not applied.
+Merchant V3 remains a separate open owner journey.
+
+======================================================================
+1. APPROVED STAGING APPLY
+======================================================================
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw — read-only only
+
+Checksums matched immediately before apply:
+  list reader
+    supabase/migrations/candidates/20261219201000_list_platform_public_seller_applications_staging_v4.sql
+    SHA256 285b171ffcebb233c3595862db6b7337fd9635d4926d36009d0f9ee8f9dd91d7
+  decide writer and link gate
+    supabase/migrations/candidates/20261219200000_public_seller_application_decide_and_link_gate_v4.sql
+    SHA256 bcceb9d8958692e392f7b6e39b34c8433582fb1dd47515ff9f3c7b70b8cec735
+
+Apply order:
+  1. Staging list reader
+  2. Approved verify: list_present=true
+  3. Staging decide writer and public link gate
+  4. Approved verify: decide_present=true, resolve_present=true,
+     resolve_requires_approval_and_cert=true
+
+Rollback files were not executed. Apply succeeded. Staging leftovers after
+verification: public profiles 0, tracking links 0, product certs still passed,
+fixture customer status unchanged.
+
+Production recheck after Staging apply:
+  list_present=true
+  decide_present=false
+  public link resolver remains ungated
+  owner application remains certification_required / pending
+  owner application was not approved
+
+Competing Agent 3 writer PR #1146 remains open and unmerged. It was not applied.
+
+======================================================================
+2. STAGING FUNCTIONAL MATRIX
+======================================================================
+Verification used isolated Staging fixtures inside rolled-back transactions.
+No Production write. No owner application decision. No email.
+
+PASS
+- List and decide fail closed without Platform access.
+- Platform list returns the existing public application store.
+- Missing profile returns not_found.
+- Reject / request information / suspend without a reason returns reason_required.
+- Suspend from a certified relationship persists and closes the public link.
+- Cancelled or [removed] registry rows refuse approval.
+- Pending applications do not resolve a public sales link.
+- Suspended seller relationships do not resolve a public sales link.
+- Missing slugs do not resolve.
+
+FAIL
+- under_review, needs_information, approved, rejected, and reactivate cannot
+  persist. Live partner_status check still allows only
+  certification_required / certified / suspended / inactive.
+- Live certification_status check allows pending / in_progress / passed / failed.
+  The applied V4 resolver requires certified or verified, so a live passed
+  certification cannot open a sales link.
+- After a diagnostic positive gate, archived and suspended customer rows still
+  resolved a public sales link.
+- After the same diagnostic positive gate, expired and revoked product
+  certificates still resolved a public sales link.
+- Missing customer rows are not denied by the applied V4 resolver.
+
+The applied V4 pack therefore does not meet the owner verification bar.
+Production YES for the V4 pack is withheld.
+
+======================================================================
+3. CORE CONTRACT COORDINATION
+======================================================================
+Agent 2 owns customer registry lifecycle: cancelled, archived, suspended,
+deleted, restore, and leftover cleanup. Agent 1 did not restore the cancelled
+owner registry row and did not run cleanup.
+
+Agent 3 owns welcome, mail, and notification orchestration. The V4 writer
+sends no email. PR #1146 remains unused.
+
+Agent 7 owns Academy and product certification truth.
+csp_product_certifications status values include passed, expired, and revoked.
+CSP public referral already lists only passed product certificates.
+The applied V4 public seller link resolver does not read that table.
+
+No second identity registry was created.
+Canonical seller identity remains auth user plus the existing public profile.
+
+======================================================================
+4. ORDINARY CODE FOLLOW-UP
+======================================================================
+Ordinary consumers now:
+- treat live passed certification as complete
+- deny expired, revoked, and failed certification
+- block approval when the registry row is cancelled, archived, suspended,
+  deleted, or marked removed
+- require a passed product certificate before a public product link receives
+  sales attribution
+
+Feature commit: 2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a
+Pack commit: 2db1e60b0d2ea5591f3033b789503e093e6da5bb
+These ordinary changes do not apply protected SQL.
+
+Local tests: review / certification-gate / contract / product-key /
+published-content PASS. tsc --noEmit PASS.
+APP i18n release vs f5c93ace2: PASS · 0 new · 0 resolved
+Strict global APP i18n: FAIL existing es/pl/uk debt.
+
+======================================================================
+5. FOLLOW-UP STAGING YES — V4.1
+======================================================================
+Do not apply V4.1 without a new exact Staging YES.
+Do not request Production YES until V4.1 Staging functional PASS.
+
+File: supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.sql
+SHA256: 8fa0d8934b1201749f0fe70a40bc80b698b2271484d66a732f8f1ea248b282ea
+https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.sql
+
+Verify: supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.verify.sql
+SHA256: 09a2b0c8f8bb3bb4c09dd5c739090db610445aa2536eac4e0f39a751b1f57338
+https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.verify.sql
+
+Staging rollback:
+  supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.staging.sql
+  SHA256: f2fd2a16007a21d811a197ebe807a8a61ab178e2c9fa0259c6d5f6d6c7980b81
+  https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.staging.sql
+
+Production rollback, not authorized:
+  supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.sql
+  SHA256: 8b54fcbac011e0556408c38f85c6cedd93bb3daf4424d4b06b6ab8208172274d
+  https://github.com/aipify-project/aipify-platform/blob/2137addf6ad5d67f10d1ccf4ad8d945e1a50ff1a/supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.rollback.sql
+
+V4.1 consequence:
+- Live partner_status check accepts the existing decision statuses.
+- Approval refuses cancelled, archived, suspended, deleted, missing, or
+  removed registry rows.
+- Public links require program approval, live passed certification, an active
+  selling partner, and at least one passed product certificate.
+- Product-specific expired or revoked certificates stay closed on the ordinary
+  product-link consumer.
+
+Reply exactly:
+YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4_1_STAGING
+naming the file, SHA256, and Staging auedugihkduoaikfusqe.
+
+Do not approve the existing owner application.
+Do not apply this pack on Production.
+
+======================================================================
+ACCEPTANCE
+======================================================================
+STAGING_LIST_READER_PASS=true
+STAGING_DECIDE_OBJECT_PASS=true
+STAGING_APPROVAL_PERSIST_PASS=false
+STAGING_REJECTION_PERSIST_PASS=false
+STAGING_INFORMATION_REQUEST_PASS=false
+STAGING_SUSPENSION_PASS=true
+STAGING_IDENTITY_SALES_RIGHTS_PASS=false
+STAGING_PRODUCT_CERT_EXPIRY_REVOCATION_PASS=false
+PRODUCTION_SQL_APPLIED=false
+AIPIFY_SELLER_OWNER_E2E=NOT_RUN
+MERCHANT_V3_OWNER_E2E=NOT_RUN
+CODE_LIVE=pending ordinary merge
+OVERALL_COMPLETE=false
