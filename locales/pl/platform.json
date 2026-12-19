@@ -1160,6 +1160,19 @@
         "errorGeneric": "Nie udało się zaktualizować cyklu życia klienta.",
         "errorPending": "Ta akcja czeka na zatwierdzoną usługę cyklu życia Core.",
         "errorProtected": "Ten klient jest chroniony i nie można go tutaj zmienić."
+      },
+      "registrationSource": "Źródło rejestracji",
+      "registrationSourceUnknown": "Nie zapisano",
+      "registrationSources": {
+        "self_service_wizard": "Rejestracja przestrzeni firmowej",
+        "growth_partners_public_signup": "Rejestracja sprzedawcy Aipify",
+        "public_growth_partners": "Rejestracja sprzedawcy Aipify",
+        "free_account": "Darmowe konto Aipify",
+        "platform_admin_create": "Utworzone przez Platform",
+        "seller_referral": "Polecenie sprzedawcy",
+        "merchant_invite": "Zaproszenie firmy",
+        "merchant_recruitment": "Strona rekrutacyjna firmy",
+        "website_install": "Instalacja witryny"
       }
     },
     "createCustomer": "Utwórz klienta",
@@ -10299,7 +10312,8 @@
       "organizations": "Organizacje",
       "customerSuccess": "Sukces klienta",
       "suspended": "Zawieszeni",
-      "archive": "Archiwum"
+      "archive": "Archiwum",
+      "users": "Użytkownicy"
     },
     "overview": {
       "title": "Przegląd klientów",
@@ -10337,7 +10351,31 @@
     "title": "Centrum klientów",
     "subtitle": "Zarządzaj i monitoruj klientów Aipify.",
     "createCustomer": "Utwórz klienta",
-    "openLicenses": "Otwórz Centrum licencji"
+    "openLicenses": "Otwórz Centrum licencji",
+    "userRegistry": {
+      "title": "Rejestr użytkowników",
+      "subtitle": "Zarejestrowane konta Aipify, w tym darmowe konta bez firmy. Liczby pochodzą z aktualnej listy tożsamości.",
+      "searchPlaceholder": "Szukaj nazwy, e-maila lub firmy",
+      "search": "Szukaj",
+      "loading": "Ładowanie rejestru użytkowników",
+      "error": "Rejestr użytkowników jest niedostępny. Spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "empty": "Żaden zarejestrowany użytkownik nie pasuje do wyszukiwania.",
+      "total": "Zarejestrowani użytkownicy",
+      "unavailable": "Niedostępne",
+      "truncated": "Lista jest niepełna, ponieważ istnieje więcej kont, niż ten widok może wczytać.",
+      "email": "E-mail",
+      "name": "Nazwa",
+      "created": "Utworzono",
+      "lastSignIn": "Ostatnie logowanie",
+      "confirmed": "E-mail potwierdzony",
+      "unconfirmed": "E-mail niepotwierdzony",
+      "memberships": "Firmy",
+      "noMembership": "Brak członkostwa w firmie",
+      "seller": "Sprzedawca",
+      "previous": "Poprzednia",
+      "next": "Następna"
+    }
   },
   "sellersHub": {
     "tabsAria": "Sekcje sprzedawców",

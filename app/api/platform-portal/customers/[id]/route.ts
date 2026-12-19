@@ -5,7 +5,9 @@ import {
   unavailableCompanyProfile,
   unavailableInvoiceSummary,
 } from "@/lib/platform-portal/load-customer-360-company-invoice";
+import { loadCustomerRegistrationSource } from "@/lib/platform-portal/load-customer-registration-source";
 import { parsePlatformPortalCustomerDetail } from "@/lib/platform-portal/parse";
+import { unavailableRegistrationSource } from "@/lib/platform-portal/registration-source";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
@@ -82,6 +84,7 @@ export async function GET(
 
     let companyProfile = unavailableCompanyProfile();
     let invoiceSummary = unavailableInvoiceSummary();
+    let registrationSource = unavailableRegistrationSource();
     try {
       const loaded = await loadCustomer360CompanyAndInvoices({
         userClient: supabase,
@@ -94,8 +97,16 @@ export async function GET(
       companyProfile = unavailableCompanyProfile();
       invoiceSummary = unavailableInvoiceSummary();
     }
+    try {
+      registrationSource = await loadCustomerRegistrationSource(admin, enriched.customer.id);
+    } catch {
+      registrationSource = unavailableRegistrationSource();
+    }
 
-    return NextResponse.json({ ...enriched, companyProfile, invoiceSummary }, { headers: NO_STORE });
+    return NextResponse.json(
+      { ...enriched, companyProfile, invoiceSummary, registrationSource },
+      { headers: NO_STORE },
+    );
   } catch {
     return jsonError("Unable to load customer detail.", 500);
   }

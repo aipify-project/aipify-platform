@@ -25,6 +25,7 @@ export async function PlatformCustomersHubShell({
           labels={{
             overview: t("platform.customersHub.tabs.overview"),
             organizations: t("platform.customersHub.tabs.organizations"),
+            users: t("platform.customersHub.tabs.users"),
             customerSuccess: t("platform.customersHub.tabs.customerSuccess"),
             suspended: t("platform.customersHub.tabs.suspended"),
             archive: t("platform.customersHub.tabs.archive"),

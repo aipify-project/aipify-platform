@@ -971,6 +971,19 @@
         "errorGeneric": "Kundens livscyklus kunne ikke opdateres.",
         "errorPending": "Denne handling venter på godkendt Core-livscyklustjeneste.",
         "errorProtected": "Denne kunde er beskyttet og kan ikke ændres her."
+      },
+      "registrationSource": "Registreringskilde",
+      "registrationSourceUnknown": "Ikke registreret",
+      "registrationSources": {
+        "self_service_wizard": "Registrering af virksomhedsarbejdsområde",
+        "growth_partners_public_signup": "Aipify-sælgerregistrering",
+        "public_growth_partners": "Aipify-sælgerregistrering",
+        "free_account": "Gratis Aipify-konto",
+        "platform_admin_create": "Oprettet af Platform",
+        "seller_referral": "Sælgerhenvisning",
+        "merchant_invite": "Virksomhedsinvitation",
+        "merchant_recruitment": "Virksomhedens rekrutteringsside",
+        "website_install": "Webstedsinstallation"
       }
     },
     "createCustomer": "Opret kunde",
@@ -9780,7 +9793,8 @@
       "organizations": "Organisationer",
       "customerSuccess": "Kundesucces",
       "suspended": "Suspenderede",
-      "archive": "Arkiv"
+      "archive": "Arkiv",
+      "users": "Brugere"
     },
     "overview": {
       "title": "Kundeeoversigt",
@@ -9818,7 +9832,31 @@
     "title": "Kundecenter",
     "subtitle": "Administrer og følg op på Aipifys kunder.",
     "createCustomer": "Opret kunde",
-    "openLicenses": "Åbn Licenscenter"
+    "openLicenses": "Åbn Licenscenter",
+    "userRegistry": {
+      "title": "Brugerregister",
+      "subtitle": "Registrerede Aipify-konti, også gratiskonti uden virksomhed. Tallene kommer fra den levende identitetsliste.",
+      "searchPlaceholder": "Søg navn, e-mail eller virksomhed",
+      "search": "Søg",
+      "loading": "Indlæser brugerregister",
+      "error": "Brugerregisteret er utilgængeligt. Prøv igen.",
+      "retry": "Prøv igen",
+      "empty": "Ingen registrerede brugere matcher søgningen.",
+      "total": "Registrerede brugere",
+      "unavailable": "Ikke tilgængelig",
+      "truncated": "Listen er ufuldstændig, fordi der findes flere konti, end visningen kan indlæse.",
+      "email": "E-mail",
+      "name": "Navn",
+      "created": "Oprettet",
+      "lastSignIn": "Seneste login",
+      "confirmed": "E-mail bekræftet",
+      "unconfirmed": "E-mail ikke bekræftet",
+      "memberships": "Virksomheder",
+      "noMembership": "Intet virksomhedsmedlemskab",
+      "seller": "Sælger",
+      "previous": "Forrige",
+      "next": "Næste"
+    }
   },
   "sellersHub": {
     "tabsAria": "Sælgersektioner",

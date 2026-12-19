@@ -1633,6 +1633,14 @@ export function PlatformPortalCustomerDetailPanel({
                     ? customer.primaryContactEmail
                     : labels.notRegistered}
                 </DetailRow>
+                <DetailRow label={labels.registrationSource}>
+                  {data.registrationSource?.readState === "unavailable"
+                    ? labels.dataUnavailable
+                    : data.registrationSource?.sourceKey
+                      ? labels.registrationSources[data.registrationSource.sourceKey] ??
+                        data.registrationSource.sourceKey
+                      : labels.registrationSourceUnknown}
+                </DetailRow>
               </dl>
               <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
                 {labels.loginEmailLabel}
