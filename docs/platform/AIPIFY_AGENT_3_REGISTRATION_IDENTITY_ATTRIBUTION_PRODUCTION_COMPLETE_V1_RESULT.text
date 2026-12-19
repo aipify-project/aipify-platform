@@ -13,11 +13,11 @@ VISUAL_QA=PARTIAL
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 
 CURRENT RELEASE
-origin/main: ea50700e726b253752e0ff0007656faa74eaa1e9
+origin/main: d54283789db9d01dc3c058dfb59aac3ae766449c
 Agent 3 ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
 Earlier ordinary merge: PR #1203 cda43d64110c70552fa3c2ce4c91e95fb593e5df
-Live app alias: https://app.aipify.ai -> dpl_73D7Gc3hQ3vQsGrmBbLSceYrj6qc Ready
-Live marketing alias: https://aipify.ai -> dpl_Fcd5q1N5Nn8BB3PrAeEc2ArxjjCb Ready
+Live app alias: https://app.aipify.ai -> dpl_7T1Gp5KUgCD43WGfYC935AGvDGTv Ready
+Live marketing alias: https://aipify.ai -> dpl_33k7huoRbUVyzHwNTgYXvhghyytE Ready
 Both Vercel Production projects are Ready on current main, which contains the Agent 3 ordinary code from #1207.
 Public unauth smoke: aipify.ai/?lang=no 200, /start 200, /register 200, /growth-partners 200, app.aipify.ai/login 200.
 Unauth POST /api/auth/ensure-free-customer 401. Unauth growth-recommendations 401. Unauth bind-registration-source 401.
@@ -49,7 +49,7 @@ JOURNEY MATRIX
    Existing apply/session/popup path preserved. Seller-only applicants can open `/app/growth-partner`.
    Seller signup marks product_intent growth_partner so a later Free writer does not invent a Kompis customer.
    APP recommendation no longer asks an existing pending/certified seller to re-apply.
-   Platform can list public applications. Production has no public Aipify seller decide RPC.
+   Platform can list public applications. Agent 1 #1212 added ordinary Platform review detail and a decide API that fail-closes until the protected writer exists. Production still has no public Aipify seller decide RPC.
    Missing GREEN: confirmation mail, Platform decide, Academy, and certification are not newly verified. Live Core still requires company_name and registered_business_confirmed.
 
 5. APP customer recruitment page — PARTIAL
@@ -83,8 +83,8 @@ Authenticated APP recommendation UI was not owner-verified in this run.
 SEPARATION
 Direct Aipify customers, seller-only applicants, and APP merchant sellers remain separate contracts.
 No new customer registry, checkout, commission writer, or membership system was added.
-Agent 2 remains owner of identity lifecycle and Platform user registry (#1198, RESULT #1200).
-Agent 1 remains owner of merchant/commercial remaining YES items (#1199, RESULT #1202).
+Agent 2 remains owner of identity lifecycle and Platform user registry (#1198, #1213). Production lifecycle mutations, customer-success scope, and registry operating scope were applied by Agent 2. Recategorize and unused cleanup remain unapplied. Free auth without company membership still returns user_not_provisioned until the Free writer exists.
+Agent 1 remains owner of merchant/commercial remaining YES items and the public seller decide writer (#1212). Agent 7 remains owner of Academy (#1214).
 
 PROTECTED
 SQL candidates and YES pack:
@@ -96,7 +96,7 @@ VERIFICATION THIS CONTINUATION
 - Targeted contract tests passed, including optional company labels and Staging/Production apply-safety assertions.
 - foundation-home-attention tests passed, including zero-website guidance.
 - Typecheck passed.
-- PR #1211 merged. Current main ea50700e7 is Production Ready on both aliases and still contains the Agent 3 ordinary code from #1207. Writer RPCs remain absent. Free active website_kompis rows remain 0.
+- Current main d54283789 is Production Ready on both aliases and still contains the Agent 3 ordinary code from #1207. Writer RPCs remain absent. Free active website_kompis rows remain 0. Agent 1 decide RPC remains absent.
 - Live unauth smoke passed, including ensure-free-customer 401, growth-recommendations 401, and bind-registration-source 401.
 - Public header visual check at 1920/1440/1280: one line, no overflow. Mobile 375 /start and /register have no horizontal overflow.
 - Homepage and /start show optional company. /register states that a free account works without company, website, organization number, or card.
@@ -122,5 +122,5 @@ REMAINING OWNER YES
 - YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1
 - earlier GP link certification gate / operations helpers
 - Agent 1 remaining: checkout activation store, paid checkout, merchant decide flag, invite persist/transport, merchant publish/sales-link writes
-- public Aipify seller decide writer, owned with Agent 1/2
+- Agent 1 YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4 Staging then Production
 - employee invite mail
