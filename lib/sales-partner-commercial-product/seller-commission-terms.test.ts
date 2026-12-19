@@ -234,6 +234,20 @@ const publicView: SellerCommissionTermsPublicView = {
   assert.match(termsSql, /sp_seller_terms_one_draft_per_locale_uidx/);
   assert.match(termsSql, /get_seller_sales_partner_commission_terms/);
   assert.match(termsSql, /reaccept_seller_sales_partner_commission_terms/);
+  const reacceptRoute = readFileSync(
+    join(root, "app/api/app/sales-partner/seller-commission-terms/reaccept/route.ts"),
+    "utf8",
+  );
+  assert.match(reacceptRoute, /reaccept_seller_sales_partner_commission_terms|SELLER_COMMISSION_TERMS_CORE_RPCS.reaccept/);
+  assert.match(reacceptRoute, /termsAccepted === true/);
+  assert.doesNotMatch(reacceptRoute, /createServiceRoleClient/);
+  const viewer = readFileSync(
+    join(root, "components/app/sales-partner-commercial/SellerCommissionTermsViewerPanel.tsx"),
+    "utf8",
+  );
+  assert.match(viewer, /seller-commission-terms\/reaccept/);
+  assert.match(viewer, /useState\(false\)/);
+  assert.doesNotMatch(viewer, /checked=\{true\}/);
   assert.match(termsSql, /NOT a commission calculation engine/i);
   assert.match(termsSql, /version_number is distinct from v_pub\.version_number/);
   assert.doesNotMatch(
