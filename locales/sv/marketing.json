@@ -7652,7 +7652,13 @@
         "mismatch": "Lösenorden matchar inte"
       },
       "intro": "Berätta lite om dig och ditt företag. Vi granskar ansökan och meddelar nästa steg.",
-      "signedOutHint": "Har du redan ett Aipify-konto? Logga in för att koppla din säljaransökan till ditt befintliga konto."
+      "signedOutHint": "Har du redan ett Aipify-konto? Logga in för att koppla din säljaransökan till ditt befintliga konto.",
+      "onboardingThanks": "Tack, {firstName}!",
+      "onboardingThanksFallback": "Tack!",
+      "onboardingSetup": "Vi ställer nu i ordning ditt säljarkonto.",
+      "onboardingKompis": "Kompis förbereder din arbetsyta. Vänta en liten stund, så hjälper vi dig vidare.",
+      "onboardingProgressLabel": "Ställer i ordning ditt säljarkonto",
+      "onboardingMascotAlt": "Aipify Kompis"
     },
     "split": {
       "youBuild": {

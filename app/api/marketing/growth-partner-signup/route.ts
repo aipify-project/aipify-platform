@@ -17,7 +17,12 @@ import {
   recordPlatformSellerApplicationNotification,
 } from "@/lib/growth-partner-signup/platform-notification";
 import { sanitizePublicSellerSignupError } from "@/lib/growth-partner-signup/public-signup-errors";
-import { assertPublicFormSubmission, logSuspiciousSubmission } from "@/lib/public-forms/bot-protection";
+import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
+import {
+  assertPublicFormSubmission,
+  logSuspiciousSubmission,
+  recordPublicFormDuplicate,
+} from "@/lib/public-forms/bot-protection";
 import { createClient } from "@/lib/supabase/server";
 
 const GENERIC_SIGNUP_ERROR = "Something went wrong. Please try again.";
@@ -54,12 +59,17 @@ async function resolveApplicationReference(
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    const user = await resolveGrowthPartnerSignupUser(supabase);
+    if (!user) {
+      console.info("[gp-signup]", { reason: "auth_required", at: new Date().toISOString() });
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
 
     const body = (await request.json()) as Record<string, unknown>;
 
-    const guard = assertPublicFormSubmission(request, body, "growth-partner-signup");
+    const guard = assertPublicFormSubmission(request, body, "growth-partner-signup", {
+      deferDuplicate: true,
+    });
     if (!guard.ok) {
       if (guard.log) {
         logSuspiciousSubmission(
@@ -138,6 +148,9 @@ export async function POST(request: Request) {
 
     const result = asRecord(data);
     const ok = result.ok === true;
+    if (ok) {
+      recordPublicFormDuplicate("growth-partner-signup", email);
+    }
     const organizationId = typeof result.organization_id === "string" ? result.organization_id : null;
     const profileId = typeof result.profile_id === "string" ? result.profile_id : null;
     const applicationReference =

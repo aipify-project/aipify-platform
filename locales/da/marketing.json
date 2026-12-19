@@ -7652,7 +7652,13 @@
         "mismatch": "Adgangskoderne er ikke ens"
       },
       "intro": "Fortæl os lidt om dig og din virksomhed. Vi vurderer ansøgningen og giver dig besked om næste skridt.",
-      "signedOutHint": "Har du allerede en Aipify-konto? Log ind for at knytte din sælgeransøgning til din eksisterende konto."
+      "signedOutHint": "Har du allerede en Aipify-konto? Log ind for at knytte din sælgeransøgning til din eksisterende konto.",
+      "onboardingThanks": "Tak, {firstName}!",
+      "onboardingThanksFallback": "Tak!",
+      "onboardingSetup": "Vi sætter nu din sælgerkonto op.",
+      "onboardingKompis": "Kompis gør dit arbejdsområde klar. Vent et øjeblik, så hjælper vi dig videre.",
+      "onboardingProgressLabel": "Sætter din sælgerkonto op",
+      "onboardingMascotAlt": "Aipify Kompis"
     },
     "split": {
       "youBuild": {
