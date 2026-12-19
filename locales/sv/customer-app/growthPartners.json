@@ -770,6 +770,8 @@
       "inviteAtCapacity": "Du har använt alla säljarplatser. Du kan fortfarande bjuda in nya säljare. Kvalificerade kandidater utan plats placeras på väntelistan.",
       "inviteSent": "Inbjudan levererad.",
       "inviteRecordedNotSent": "Inbjudan sparad. E-postleverans öppnar när den är godkänd för organisationen.",
+      "inviteQueued": "Inbjudan är köad för leverans.",
+      "inviteSendFailed": "Inbjudan sparad. E-postleverans misslyckades.",
       "ownerNotSeatNote": "Programägare räknas inte som säljarplatser. Aktiva säljare är endast medlemmar med säljarroll.",
       "tabActive": "Aktiva",
       "tabApplications": "Ansökningar",

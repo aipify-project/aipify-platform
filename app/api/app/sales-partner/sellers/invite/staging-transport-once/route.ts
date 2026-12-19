@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { fetchResendEmailStatus } from "@/lib/communication/activation/bounded-test-send";
+import { createClient } from "@/lib/supabase/server";
+import {
+  nextInviteDeliveryStatusAfterSend,
+  persistSalesPartnerInviteDelivery,
+} from "@/lib/sales-partner-commercial-product/seller-invite-delivery-persist";
 import {
   isSalesPartnerInviteStagingRecipientAllowed,
   isSalesPartnerInviteStagingTransportArmed,
@@ -88,8 +93,18 @@ export async function POST(request: Request) {
     personalMessage: personalMessage || undefined,
   });
 
+  const supabase = await createClient();
+  const persist = await persistSalesPartnerInviteDelivery(
+    supabase as never,
+    invitationId,
+    nextInviteDeliveryStatusAfterSend(send.ok),
+  );
+
   if (!send.ok) {
-    return NextResponse.json({ ok: false, send }, { status: 422 });
+    return NextResponse.json(
+      { ok: false, send, delivery_status: persist.deliveryStatus, delivery_persisted: persist.persisted },
+      { status: 422 },
+    );
   }
 
   await new Promise((r) => setTimeout(r, 2500));
@@ -122,6 +137,10 @@ export async function POST(request: Request) {
         }
       : { error: status.error },
     inboxReceiptVerified: false,
-    notice: "Confirm actual inbox receipt separately; Resend acceptance alone is insufficient.",
+    delivery_status: persist.persisted ? persist.deliveryStatus : "not_sent",
+    delivery_persisted: persist.persisted,
+    notice: persist.persisted
+      ? "Confirm actual inbox receipt separately; Resend acceptance alone is insufficient."
+      : "Provider accepted the message. Core delivery_status stays not_sent until the persist RPC is live. Confirm inbox receipt separately.",
   });
 }

@@ -28,7 +28,8 @@ Verified after YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING:
 Known remaining gap:
 - recruitment landing row remains absent on this demo merchant
 - landing fixture a001 is the published recruitment/terms v2 merchant
-- waitlist V2 is LIVE on Staging; Production waitlist remains YES-blocked
+- waitlist V2 is LIVE on Staging and Production
+- Production invite/application remain fail-closed until terms and landing are published
 
 Agent 2 may use this Staging merchant for APP commercial panel testing against
 the existing operational license snapshot and the restored module projection.

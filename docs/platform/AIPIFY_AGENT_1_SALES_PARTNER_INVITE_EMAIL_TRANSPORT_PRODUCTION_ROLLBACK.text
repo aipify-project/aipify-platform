@@ -9,6 +9,8 @@ Current Production recovery / rollback (no SQL):
 1. Leave Production invitation email send closed.
 2. Do not set SALES_PARTNER_INVITE_EMAIL_TRANSPORT_STAGING on Production.
 3. Do not set SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED on Production.
+   Leave SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION and
+   SALES_PARTNER_EMAIL_PRODUCTION_SEND_ACTIVATED unset until exact Production send YES.
 4. Do not arm Agent 3 shared mass provider for seller invitations.
 5. Keep APP invite writer returning persisted invitations with delivered=false
    and notice invitation_recorded_transport_closed.

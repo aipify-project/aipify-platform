@@ -38,9 +38,10 @@ STAGING RE-VERIFY 19.12.2026
 ================================================================================
 PRODUCTION
 ================================================================================
-- identity helper LIVE · invite writer LIVE
+- identity helper LIVE · invite writer LIVE · waitlist V2 LIVE · dual-key projection LIVE
 - memberships=1 · program_owner · seller_user_id is still the merchant organization id
 - active tenant_commercial sellers=0
+- waitlist memberships=0
 - published terms=0 · published landings=0
 - owner organization id was not rewritten
 - no Production seller membership was inserted

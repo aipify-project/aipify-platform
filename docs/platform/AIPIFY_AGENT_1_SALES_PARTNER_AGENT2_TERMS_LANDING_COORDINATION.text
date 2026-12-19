@@ -50,10 +50,13 @@ Merchant organization 32d748eb-9a66-4174-a416-18a813610d3e
 - published terms = 0
 - published landings = 0
 - variants JSON column and setter LIVE · product_count=0 preserved
+- dual-key module projection LIVE · stored program_key remains tenant_sales_partner_program
+- waitlist V2 LIVE · waitlist_memberships=0 · pending invites=0
 - invite create fail-closes on terms_gate_blocked
 - public application submit fail-closes because no published landing exists
 - owner organization-id membership was not rewritten
 - no Production seller membership was inserted
+- Production invitation email send remains closed
 
 Agent 2 / the Production merchant must publish terms and a recruitment landing
 through the live merchant writers before invite-accept or application-approve

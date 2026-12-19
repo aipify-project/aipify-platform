@@ -16,6 +16,14 @@ import {
   isSalesPartnerInviteStagingTransportArmed,
   sendSalesPartnerSellerInviteStagingEmail,
 } from "@/lib/sales-partner-commercial-product/seller-invite-staging-transport";
+import {
+  isSalesPartnerInviteProductionTransportArmed,
+  sendSalesPartnerSellerInviteProductionEmail,
+} from "@/lib/sales-partner-commercial-product/seller-invite-production-transport";
+import {
+  nextInviteDeliveryStatusAfterSend,
+  persistSalesPartnerInviteDelivery,
+} from "@/lib/sales-partner-commercial-product/seller-invite-delivery-persist";
 import { defaultSalesPartnerWhiteLabel } from "@/lib/sales-partner-commercial-product/white-label";
 import { collectInviteRecipients } from "@/lib/sales-partner-commercial-product/invite-recipient-batch";
 import { resolveInviteCapacityWarning } from "@/lib/sales-partner-commercial-product/invite-capacity-warning";
@@ -35,9 +43,18 @@ type InviteRowResult = {
   persisted: boolean;
   delivered: boolean;
   invitation_id: string | null;
+  delivery_status: string;
+  delivery_persisted: boolean;
   error: string | null;
   notice: string | null;
 };
+
+function inviteTransportArmed(): boolean {
+  return (
+    isSalesPartnerInviteStagingTransportArmed() ||
+    isSalesPartnerInviteProductionTransportArmed()
+  );
+}
 
 /**
  * Seller invitation — one or many recipients.
@@ -46,7 +63,7 @@ type InviteRowResult = {
  */
 export async function POST(request: Request) {
   try {
-    if (!isSalesPartnerInviteStagingTransportArmed()) {
+    if (!inviteTransportArmed()) {
       assertSalesPartnerEmailTransportClosed();
     }
 
@@ -133,7 +150,7 @@ export async function POST(request: Request) {
 
     let brandingReady = false;
     let branding = defaultSalesPartnerWhiteLabel("", "Sales Partner");
-    if (isSalesPartnerInviteStagingTransportArmed()) {
+    if (inviteTransportArmed()) {
       const { data: brandingRpc } = await supabase.rpc("get_sales_partner_program_branding", {
         p_program_key: "tenant_commercial",
       });
@@ -168,6 +185,8 @@ export async function POST(request: Request) {
 
     const origin = new URL(request.url).origin;
     const results: InviteRowResult[] = [];
+    const stagingArmed = isSalesPartnerInviteStagingTransportArmed();
+    const productionArmed = isSalesPartnerInviteProductionTransportArmed();
 
     for (const recipient of parsed.recipients) {
       const rawToken = randomBytes(32).toString("base64url");
@@ -203,6 +222,8 @@ export async function POST(request: Request) {
           persisted: false,
           delivered: false,
           invitation_id: null,
+          delivery_status: "not_sent",
+          delivery_persisted: false,
           error: "seller_invite_core_writer_pending",
           notice: null,
         });
@@ -216,6 +237,7 @@ export async function POST(request: Request) {
         invitation_id?: string;
         expires_at?: string;
         duplicate?: boolean;
+        delivery_status?: string;
       } | null;
 
       if (!payload?.ok || !payload?.persisted) {
@@ -224,6 +246,8 @@ export async function POST(request: Request) {
           persisted: false,
           delivered: false,
           invitation_id: null,
+          delivery_status: "not_sent",
+          delivery_persisted: false,
           error: payload?.reason ?? "invite_not_persisted",
           notice: null,
         });
@@ -231,26 +255,50 @@ export async function POST(request: Request) {
       }
 
       const invitationId = payload.invitation_id ?? null;
-      if (isSalesPartnerInviteStagingTransportArmed() && invitationId && brandingReady) {
-        const send = await sendSalesPartnerSellerInviteStagingEmail({
-          to: recipient.email,
-          locale: branding.defaultLocale || "en",
-          branding,
-          rawToken,
+      if ((stagingArmed || productionArmed) && invitationId && brandingReady) {
+        const send = stagingArmed
+          ? await sendSalesPartnerSellerInviteStagingEmail({
+              to: recipient.email,
+              locale: branding.defaultLocale || "en",
+              branding,
+              rawToken,
+              invitationId,
+              appOrigin: origin,
+              personalMessage: personalMessage || undefined,
+              recipientName: recipient.fullName || undefined,
+            })
+          : await sendSalesPartnerSellerInviteProductionEmail({
+              to: recipient.email,
+              locale: branding.defaultLocale || "en",
+              branding,
+              rawToken,
+              invitationId,
+              appOrigin: origin,
+              personalMessage: personalMessage || undefined,
+              recipientName: recipient.fullName || undefined,
+            });
+        const persist = await persistSalesPartnerInviteDelivery(
+          supabase as never,
           invitationId,
-          appOrigin: origin,
-          personalMessage: personalMessage || undefined,
-          recipientName: recipient.fullName || undefined,
-        });
+          nextInviteDeliveryStatusAfterSend(send.ok),
+        );
         results.push({
           email: recipient.email,
           persisted: true,
           delivered: send.ok,
           invitation_id: invitationId,
-          error: send.ok ? null : send.reason,
+          delivery_status: persist.persisted ? persist.deliveryStatus : "not_sent",
+          delivery_persisted: persist.persisted,
+          error: send.ok ? persist.reason : send.reason,
           notice: send.ok
-            ? "invitation_recorded_and_sent_staging"
-            : "invitation_recorded_transport_send_failed",
+            ? persist.persisted
+              ? stagingArmed
+                ? "invitation_recorded_and_sent_staging"
+                : "invitation_recorded_and_sent_production"
+              : "invitation_recorded_provider_accepted_delivery_status_pending"
+            : persist.persisted
+              ? "invitation_recorded_transport_send_failed"
+              : "invitation_recorded_transport_send_failed_status_pending",
         });
         continue;
       }
@@ -260,6 +308,9 @@ export async function POST(request: Request) {
         persisted: true,
         delivered: false,
         invitation_id: invitationId,
+        delivery_status:
+          typeof payload.delivery_status === "string" ? payload.delivery_status : "not_sent",
+        delivery_persisted: false,
         error: null,
         notice: "invitation_recorded_transport_closed",
       });
@@ -284,7 +335,7 @@ export async function POST(request: Request) {
         persistedCount === 0
           ? first?.error ?? "invite_not_persisted"
           : deliveredCount === persistedCount
-            ? "invitation_recorded_and_sent_staging"
+            ? first?.notice ?? "invitation_recorded_and_sent_staging"
             : persistedCount < results.length
               ? "invitation_batch_partial"
               : "invitation_recorded_transport_closed",

@@ -769,6 +769,8 @@
       "inviteAtCapacity": "You have used all seller seats. You can still invite new sellers. Qualified candidates without a seat are placed on the waitlist.",
       "inviteSent": "Invitation delivered.",
       "inviteRecordedNotSent": "Invitation saved. Email delivery opens when approved for your organization.",
+      "inviteQueued": "Invitation queued for delivery.",
+      "inviteSendFailed": "Invitation saved. Email delivery failed.",
       "invitePreviewTitle": "What happens next",
       "invitePreviewBody": "The seller receives a one-time secure invitation link by email. Existing accounts reuse login; new accounts complete registration, then join this program.",
       "inviteWriterBlocked": "Invitation recording is not activated for this organization yet. Capacity checks still use live program records.",

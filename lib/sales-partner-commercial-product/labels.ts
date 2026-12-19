@@ -163,6 +163,8 @@ export type SalesPartnerCommercialLabels = {
   sellersInviteAtCapacity: string;
   sellersInviteSent: string;
   sellersInviteRecordedNotSent: string;
+  sellersInviteQueued: string;
+  sellersInviteSendFailed: string;
   sellersOwnerNotSeatNote: string;
   productsCreateCta: string;
   opsNextActionsTitle: string;
@@ -1332,6 +1334,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersInviteAtCapacity: t(`${NS}.sellers.inviteAtCapacity`),
     sellersInviteSent: t(`${NS}.sellers.inviteSent`),
     sellersInviteRecordedNotSent: t(`${NS}.sellers.inviteRecordedNotSent`),
+    sellersInviteQueued: t(`${NS}.sellers.inviteQueued`),
+    sellersInviteSendFailed: t(`${NS}.sellers.inviteSendFailed`),
     sellersOwnerNotSeatNote: t(`${NS}.sellers.ownerNotSeatNote`),
     productsCreateCta: t(`${NS}.products.createCta`),
     opsNextActionsTitle: t(`${NS}.ops.nextActionsTitle`),

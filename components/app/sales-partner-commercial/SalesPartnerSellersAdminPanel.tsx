@@ -645,9 +645,13 @@ export function SalesPartnerSellersAdminPanel({
                     const deliveryLabel =
                       delivery === "sent" || delivery === "delivered"
                         ? labels.sellersInviteSent
-                        : delivery === "not_sent" || delivery === "recorded"
-                          ? labels.sellersInviteRecordedNotSent
-                          : labels.sellersStatusInvited;
+                        : delivery === "queued"
+                          ? labels.sellersInviteQueued
+                          : delivery === "failed"
+                            ? labels.sellersInviteSendFailed
+                            : delivery === "not_sent" || delivery === "recorded"
+                              ? labels.sellersInviteRecordedNotSent
+                              : labels.sellersStatusInvited;
                     return (
                       <li
                         key={inviteId}
