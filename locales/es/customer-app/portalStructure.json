@@ -7736,7 +7736,13 @@
       "requestAddressCorrection": "Solicitar corrección de dirección",
       "payoutTitle": "Datos de pago",
       "payoutBody": "Datos bancarios seguros para liquidaciones manuales de vendedor. El número completo nunca se muestra después de guardar.",
-      "payoutUnavailable": "Los datos de pago están disponibles para vendedores autorizados."
+      "payoutUnavailable": "Los datos de pago están disponibles para vendedores autorizados.",
+      "countryStartTitle": "¿Sueñas con crear tu propia empresa?",
+      "countryStartBody": "Puedes usar Aipify aunque aún no hayas registrado una empresa. Buddy te ayuda a encontrar información sobre cómo empezar en tu país.",
+      "countryStartAskKompis": "Obtener ayuda de Buddy",
+      "countryStartFallback": "La orientación oficial para empezar aún no está disponible para este país. Buddy puede ayudarte a encontrar información pública fiable.",
+      "countryStartSourceChecked": "Fuente comprobada {date}",
+      "countryStartMissingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio."
     },
     "workspaceDashboard": {
       "eyebrow": "Espacio de trabajo",

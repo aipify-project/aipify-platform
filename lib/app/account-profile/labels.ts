@@ -66,6 +66,12 @@ export type AccountProfileLabels = {
   companyLegalNote: string;
   companyEmpty: string;
   companyEmptyBody: string;
+  countryStartTitle: string;
+  countryStartBody: string;
+  countryStartAskKompis: string;
+  countryStartFallback: string;
+  countryStartSourceChecked: string;
+  countryStartMissingCountry: string;
   personalFormNote: string;
   securityLoginBody: string;
   securityPrivacyBody: string;
@@ -171,6 +177,12 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     companyLegalNote: t(`${NS}.companyLegalNote`),
     companyEmpty: t(`${NS}.companyEmpty`),
     companyEmptyBody: t(`${NS}.companyEmptyBody`),
+    countryStartTitle: t(`${NS}.countryStartTitle`),
+    countryStartBody: t(`${NS}.countryStartBody`),
+    countryStartAskKompis: t(`${NS}.countryStartAskKompis`),
+    countryStartFallback: t(`${NS}.countryStartFallback`),
+    countryStartSourceChecked: t(`${NS}.countryStartSourceChecked`),
+    countryStartMissingCountry: t(`${NS}.countryStartMissingCountry`),
     personalFormNote: t(`${NS}.personalFormNote`),
     securityLoginBody: t(`${NS}.securityLoginBody`),
     securityPrivacyBody: t(`${NS}.securityPrivacyBody`),

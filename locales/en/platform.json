@@ -5061,7 +5061,15 @@
       "create": "Create announcement",
       "country": "Country filter",
       "language": "Language filter",
-      "plan": "Subscription plan filter"
+      "plan": "Subscription plan filter",
+      "placement": "APP placement",
+      "placementSeller": "Seller program",
+      "placementProduct": "Product discovery",
+      "placementAcademy": "Academy",
+      "placementBusiness": "Start a business",
+      "placementGeneral": "General",
+      "ctaLabel": "Button text",
+      "ctaHref": "Button destination"
     },
     "actions": {
       "view": "View",

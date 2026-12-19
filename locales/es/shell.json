@@ -290,5 +290,29 @@
     "openStore": "Ver productos",
     "becomeSeller": "Convertirse en vendedor",
     "askKompis": "Obtener ayuda de Buddy"
+  },
+  "appGrowth": {
+    "sellerTitle": "¿Te gustaría convertirte en vendedor de Aipify?",
+    "sellerBody": "Conoce nuestros productos, fórmate en Aipify Academy y gana comisión por ventas cualificadas.",
+    "sellerCta": "Más información sobre el programa de vendedores de Aipify",
+    "sellerPendingTitle": "Tu solicitud de vendedor está en curso",
+    "sellerPendingBody": "Puedes seguir el estado actual y continuar con el siguiente paso necesario.",
+    "sellerPendingCta": "Abrir estado de vendedor",
+    "sellerCertifiedTitle": "Puedes continuar como vendedor de Aipify",
+    "sellerCertifiedBody": "Abre tu espacio de vendedor, la formación y los productos que puedes promocionar.",
+    "sellerCertifiedCta": "Abrir espacio de vendedor",
+    "sellerBlockedTitle": "El acceso de vendedor no está disponible",
+    "sellerBlockedBody": "Tu estado actual de vendedor no permite nueva actividad de ventas. Abre el espacio de vendedor para ver el estado.",
+    "sellerBlockedCta": "Ver estado de vendedor",
+    "productTitle": "Descubre más posibilidades con Aipify",
+    "productBody": "Encuentra productos que te ayuden a desarrollar tu negocio, ganar tiempo y aumentar las ventas.",
+    "productCta": "Visitar la tienda de productos",
+    "academyCta": "Abrir Academy",
+    "dismiss": "Descartar recomendación",
+    "countryTitle": "¿Sueñas con crear tu propia empresa?",
+    "countryBody": "Puedes usar Aipify aunque aún no hayas registrado una empresa. Buddy te ayuda a encontrar información sobre cómo empezar en tu país.",
+    "countryFallback": "La orientación oficial para empezar aún no está disponible para este país. Buddy puede ayudarte a encontrar información pública fiable.",
+    "sourceChecked": "Fuente comprobada {date}",
+    "missingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio."
   }
 }

@@ -1,0 +1,19 @@
+import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
+
+export type AppGrowthSellerState = "none" | "pending" | "certified" | "blocked";
+
+const BLOCKED = new Set(["suspended", "rejected", "revoked", "cancelled", "inactive"]);
+
+export function resolveAppGrowthSellerState(input: {
+  found?: boolean;
+  partnerStatus?: string | null;
+  certificationStatus?: string | null;
+}): AppGrowthSellerState {
+  if (input.found !== true) return "none";
+  const partner = (input.partnerStatus ?? "").trim().toLowerCase();
+  if (BLOCKED.has(partner)) return "blocked";
+  if (growthPartnerSalesRightsGranted(input.partnerStatus, input.certificationStatus)) {
+    return "certified";
+  }
+  return "pending";
+}

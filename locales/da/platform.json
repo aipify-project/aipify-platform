@@ -6833,7 +6833,15 @@
       "create": "Opret meddelelse",
       "country": "Landfilter",
       "language": "Sprogfilter",
-      "plan": "Abonnementsplanfilter"
+      "plan": "Abonnementsplanfilter",
+      "placement": "APP-placering",
+      "placementSeller": "Sælgerprogram",
+      "placementProduct": "Produktopdagelse",
+      "placementAcademy": "Academy",
+      "placementBusiness": "Starte virksomhed",
+      "placementGeneral": "Generelt",
+      "ctaLabel": "Knaptekst",
+      "ctaHref": "Knapmål"
     },
     "actions": {
       "view": "Vis",

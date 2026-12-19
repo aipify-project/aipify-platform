@@ -5064,7 +5064,15 @@
       "create": "Utwórz ogłoszenie",
       "country": "Filtr kraju",
       "language": "Filtr języka",
-      "plan": "Filtr planu subskrypcji"
+      "plan": "Filtr planu subskrypcji",
+      "placement": "Miejsce w APP",
+      "placementSeller": "Program sprzedawców",
+      "placementProduct": "Odkrywanie produktów",
+      "placementAcademy": "Academy",
+      "placementBusiness": "Założenie firmy",
+      "placementGeneral": "Ogólne",
+      "ctaLabel": "Tekst przycisku",
+      "ctaHref": "Cel przycisku"
     },
     "actions": {
       "view": "Wyświetl",

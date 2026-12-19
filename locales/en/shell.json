@@ -290,5 +290,29 @@
     "openStore": "Browse products",
     "becomeSeller": "Become a seller",
     "askKompis": "Get help from Buddy"
+  },
+  "appGrowth": {
+    "sellerTitle": "Would you like to become an Aipify seller?",
+    "sellerBody": "Get to know our products, complete training through Aipify Academy, and earn commission on qualified sales.",
+    "sellerCta": "Read more about the Aipify seller program",
+    "sellerPendingTitle": "Your seller application is in progress",
+    "sellerPendingBody": "You can follow the current status and continue with the next required step.",
+    "sellerPendingCta": "Open seller status",
+    "sellerCertifiedTitle": "You are ready to continue as an Aipify seller",
+    "sellerCertifiedBody": "Open your seller workspace, training, and the products you are authorized to promote.",
+    "sellerCertifiedCta": "Open seller workspace",
+    "sellerBlockedTitle": "Seller access is not available",
+    "sellerBlockedBody": "Your current seller status does not allow new sales activity. Open the seller workspace for the current status.",
+    "sellerBlockedCta": "View seller status",
+    "productTitle": "Discover more with Aipify",
+    "productBody": "Find products that help you develop your business, free up time, and increase sales.",
+    "productCta": "Visit the product store",
+    "academyCta": "Open Academy",
+    "dismiss": "Dismiss recommendation",
+    "countryTitle": "Dreaming of starting your own business?",
+    "countryBody": "You can use Aipify even if you have not registered a business yet. Buddy helps you find information about how to get started in your country.",
+    "countryFallback": "Official start-up guidance is not available for this country yet. Buddy can help you find trusted public information.",
+    "sourceChecked": "Source checked {date}",
+    "missingCountry": "Choose your country in your profile to see official start-up sources."
   }
 }

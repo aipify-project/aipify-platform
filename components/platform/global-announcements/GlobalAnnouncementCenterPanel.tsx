@@ -67,6 +67,9 @@ const EMPTY_FORM = {
   country: "",
   language: "",
   plan: "",
+  placement: "",
+  cta_label: "",
+  cta_href: "",
 };
 
 export function GlobalAnnouncementCenterPanel({
@@ -484,6 +487,37 @@ export function GlobalAnnouncementCenterPanel({
               onChange={(e) => setForm((prev) => ({ ...prev, language: e.target.value }))}
             />
           </label>
+          <label className="text-sm">
+            <span className="text-xs text-gray-500">{labels.form.placement}</span>
+            <select
+              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2"
+              value={form.placement}
+              onChange={(e) => setForm((prev) => ({ ...prev, placement: e.target.value }))}
+            >
+              <option value="">{labels.form.placementGeneral}</option>
+              <option value="seller_program">{labels.form.placementSeller}</option>
+              <option value="product_discovery">{labels.form.placementProduct}</option>
+              <option value="academy">{labels.form.placementAcademy}</option>
+              <option value="start_business">{labels.form.placementBusiness}</option>
+              <option value="general">{labels.form.placementGeneral}</option>
+            </select>
+          </label>
+          <label className="text-sm">
+            <span className="text-xs text-gray-500">{labels.form.ctaLabel}</span>
+            <input
+              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2"
+              value={form.cta_label}
+              onChange={(e) => setForm((prev) => ({ ...prev, cta_label: e.target.value }))}
+            />
+          </label>
+          <label className="text-sm sm:col-span-2">
+            <span className="text-xs text-gray-500">{labels.form.ctaHref}</span>
+            <input
+              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2"
+              value={form.cta_href}
+              onChange={(e) => setForm((prev) => ({ ...prev, cta_href: e.target.value }))}
+            />
+          </label>
           <label className="flex items-center gap-2 text-sm sm:col-span-2">
             <input
               type="checkbox"
@@ -517,6 +551,9 @@ export function GlobalAnnouncementCenterPanel({
                 country: form.country || undefined,
                 language: form.language || undefined,
                 plan: form.plan || undefined,
+                placement: form.placement || undefined,
+                cta_label: form.cta_label || undefined,
+                cta_href: form.cta_href || undefined,
               },
             })
           }

@@ -172,6 +172,14 @@ export type GlobalAnnouncementLabels = {
     country: string;
     language: string;
     plan: string;
+    placement: string;
+    placementSeller: string;
+    placementProduct: string;
+    placementAcademy: string;
+    placementBusiness: string;
+    placementGeneral: string;
+    ctaLabel: string;
+    ctaHref: string;
   };
   actions: {
     view: string;

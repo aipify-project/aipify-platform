@@ -110,7 +110,6 @@ export async function POST(request: Request) {
         ok: false,
         persisted: false,
         notice: "public_recruitment_apply_core_pending",
-        error: error.message,
       });
     }
 

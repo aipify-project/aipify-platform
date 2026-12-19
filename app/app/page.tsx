@@ -1,4 +1,5 @@
 import { AppErrorState, AppContentWidth } from "@/components/app/design";
+import { AppGrowthRecommendations } from "@/components/app/growth/AppGrowthRecommendations";
 import { AppFoundationDashboard } from "@/components/app/foundation/AppFoundationDashboard";
 import { buildFoundationDashboardLabels } from "@/lib/app/foundation-dashboard-labels";
 import {
@@ -27,7 +28,7 @@ export default async function AppPortalHomePage() {
   const locale = await getLocale();
   const [customerDict, licenseDict] = await Promise.all([
     getCustomerAppDictionaryForSplits(locale, ["portalStructure", "core"]),
-    getDictionary(locale, ["license"]),
+    getDictionary(locale, ["license", "shell"]),
   ]);
   const dict = { ...customerDict, ...licenseDict };
   const t = createTranslator(dict);
@@ -44,6 +45,7 @@ export default async function AppPortalHomePage() {
   let criticalFailure = false;
 
   const greetingPeriod = resolveWelcomeGreetingHour(new Date().getUTCHours());
+  let viewerRole: string | null = null;
 
   try {
     const supabase = await createClient();
@@ -92,6 +94,7 @@ export default async function AppPortalHomePage() {
     if (fullName && !isGenericProfileName(fullName, companyName)) {
       profileName = fullName;
     }
+    viewerRole = profile?.user.role ?? null;
   } catch {
     criticalFailure = true;
     websiteKompisAvailable = null;
@@ -112,19 +115,51 @@ export default async function AppPortalHomePage() {
     );
   }
 
+  const employeeOnly = viewerRole === "staff" || viewerRole === "support" || viewerRole === "read_only";
+
   return (
-    <AppFoundationDashboard
-      labels={labels}
-      organizationName={organizationName}
-      profileName={profileName}
-      greetingPeriod={greetingPeriod}
-      websiteKompisAvailable={websiteKompisAvailable}
-      kompisBedriftAvailable={kompisBedriftAvailable}
-      planLabel={customerFacingPlanLabel(planLabel)}
-      licenseStatusLabel={licenseStatusLabel}
-      licenseStatusTone={licenseStatusTone}
-      attentionItems={attentionItems}
-      helpHref="/app/support/knowledge"
-    />
+    <>
+      <AppFoundationDashboard
+        labels={labels}
+        organizationName={organizationName}
+        profileName={profileName}
+        greetingPeriod={greetingPeriod}
+        websiteKompisAvailable={websiteKompisAvailable}
+        kompisBedriftAvailable={kompisBedriftAvailable}
+        planLabel={customerFacingPlanLabel(planLabel)}
+        licenseStatusLabel={licenseStatusLabel}
+        licenseStatusTone={licenseStatusTone}
+        attentionItems={attentionItems}
+        helpHref="/app/support/knowledge"
+      />
+      {employeeOnly ? null : (
+        <AppContentWidth className="relative pb-10">
+          <AppGrowthRecommendations
+            locale={locale}
+            showSellerCard
+            showAcademyCta={false}
+            labels={{
+              sellerTitle: t("shell.appGrowth.sellerTitle"),
+              sellerBody: t("shell.appGrowth.sellerBody"),
+              sellerCta: t("shell.appGrowth.sellerCta"),
+              sellerPendingTitle: t("shell.appGrowth.sellerPendingTitle"),
+              sellerPendingBody: t("shell.appGrowth.sellerPendingBody"),
+              sellerPendingCta: t("shell.appGrowth.sellerPendingCta"),
+              sellerCertifiedTitle: t("shell.appGrowth.sellerCertifiedTitle"),
+              sellerCertifiedBody: t("shell.appGrowth.sellerCertifiedBody"),
+              sellerCertifiedCta: t("shell.appGrowth.sellerCertifiedCta"),
+              sellerBlockedTitle: t("shell.appGrowth.sellerBlockedTitle"),
+              sellerBlockedBody: t("shell.appGrowth.sellerBlockedBody"),
+              sellerBlockedCta: t("shell.appGrowth.sellerBlockedCta"),
+              productTitle: t("shell.appGrowth.productTitle"),
+              productBody: t("shell.appGrowth.productBody"),
+              productCta: t("shell.appGrowth.productCta"),
+              academyCta: t("shell.appGrowth.academyCta"),
+              dismiss: t("shell.appGrowth.dismiss"),
+            }}
+          />
+        </AppContentWidth>
+      )}
+    </>
   );
 }

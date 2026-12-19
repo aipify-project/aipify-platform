@@ -290,5 +290,29 @@
     "openStore": "Se produkter",
     "becomeSeller": "Bli selger",
     "askKompis": "Få hjelp av Kompis"
+  },
+  "appGrowth": {
+    "sellerTitle": "Har du lyst til å bli Aipify-selger?",
+    "sellerBody": "Bli kjent med produktene våre, få opplæring gjennom Aipify Academy og tjen provisjon på kvalifiserte salg.",
+    "sellerCta": "Les mer om Aipifys selgerprogram",
+    "sellerPendingTitle": "Søknaden din som selger er under behandling",
+    "sellerPendingBody": "Du kan følge den aktuelle statusen og fortsette med neste nødvendige steg.",
+    "sellerPendingCta": "Åpne selgerstatus",
+    "sellerCertifiedTitle": "Du er klar til å fortsette som Aipify-selger",
+    "sellerCertifiedBody": "Åpne selgerarbeidsområdet, opplæringen og produktene du har lov til å markedsføre.",
+    "sellerCertifiedCta": "Åpne selgerarbeidsområdet",
+    "sellerBlockedTitle": "Selgertilgang er ikke tilgjengelig",
+    "sellerBlockedBody": "Den aktuelle selgerstatusen gir ikke nye salgsrettigheter. Åpne selgerarbeidsområdet for gjeldende status.",
+    "sellerBlockedCta": "Se selgerstatus",
+    "productTitle": "Oppdag flere muligheter med Aipify",
+    "productBody": "Finn produkter som hjelper deg med å utvikle bedriften din, frigjøre tid og øke salget.",
+    "productCta": "Besøk produktbutikken",
+    "academyCta": "Åpne Academy",
+    "dismiss": "Avvis anbefaling",
+    "countryTitle": "Drømmer du om å starte din egen bedrift?",
+    "countryBody": "Du kan bruke Aipify selv om du ikke har registrert en bedrift ennå. Kompis hjelper deg med å finne informasjon om hvordan du kommer i gang i landet ditt.",
+    "countryFallback": "Offisiell oppstartsveiledning er ikke tilgjengelig for dette landet ennå. Kompis kan hjelpe deg med å finne pålitelig offentlig informasjon.",
+    "sourceChecked": "Kilde kontrollert {date}",
+    "missingCountry": "Velg landet ditt i profilen for å se offisielle oppstartskilder."
   }
 }

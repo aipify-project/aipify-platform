@@ -5064,7 +5064,15 @@
       "create": "Створити оголошення",
       "country": "Фільтр країни",
       "language": "Мовний фільтр",
-      "plan": "Фільтр плану підписки"
+      "plan": "Фільтр плану підписки",
+      "placement": "Розміщення в APP",
+      "placementSeller": "Програма продавців",
+      "placementProduct": "Відкриття продуктів",
+      "placementAcademy": "Academy",
+      "placementBusiness": "Початок бізнесу",
+      "placementGeneral": "Загальне",
+      "ctaLabel": "Текст кнопки",
+      "ctaHref": "Призначення кнопки"
     },
     "actions": {
       "view": "Переглянути",
