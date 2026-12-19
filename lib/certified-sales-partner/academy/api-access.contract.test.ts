@@ -22,6 +22,8 @@ test("Academy seller APIs require eligible partner access", () => {
   const helper = read("lib/certified-sales-partner/academy/api-access.ts");
   assert.match(helper, /requireCspAcademyApiAccess/);
   assert.match(helper, /isCspPartnerPortalStatusAllowed/);
+  assert.match(helper, /loadSellerAuthorizedCompaniesForPanel/);
+  assert.match(helper, /suspended/);
   for (const route of ACADEMY_API_ROUTES) {
     const src = read(route);
     assert.match(src, /requireCspAcademyApiAccess/, route);

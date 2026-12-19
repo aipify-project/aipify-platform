@@ -170,6 +170,8 @@ test("company sales eligibility never unlocks Aipify attribution copy-link", () 
   });
   assert.equal(missing.eligible, false);
   assert.match(missing.certificationHref ?? "", /c_0123456789abcdef/);
+  assert.match(missing.certificationHref ?? "", /\/app\/sales-partner\/academy/);
+  assert.doesNotMatch(missing.certificationHref ?? "", /\/partners\/academy\/training/);
   const passed = evaluateCompanyAcademySalesEligibility({
     productKey: companyKey,
     partnerApproved: true,
