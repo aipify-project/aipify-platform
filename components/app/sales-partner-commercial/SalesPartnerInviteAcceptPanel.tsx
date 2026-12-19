@@ -113,7 +113,7 @@ export function SalesPartnerInviteAcceptPanel({ labels }: Props) {
           <>
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.successBody}</p>
             <Link
-              href="/app/sales-partner"
+              href="/app/sales-partner/products"
               className="inline-flex min-h-10 items-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white"
             >
               {labels.continueCta}
@@ -135,7 +135,7 @@ export function SalesPartnerInviteAcceptPanel({ labels }: Props) {
           <>
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.duplicateBody}</p>
             <Link
-              href="/app/sales-partner"
+              href="/app/sales-partner/products"
               className="inline-flex min-h-10 items-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white"
             >
               {labels.continueCta}

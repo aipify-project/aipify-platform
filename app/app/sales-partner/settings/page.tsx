@@ -45,7 +45,10 @@ export default async function SalesPartnerSettingsPage() {
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner/settings");
   }
-  if (ctx.mode === "csp" || ctx.mode === "tenant_seller") {
+  if (ctx.mode === "tenant_seller") {
+    redirect("/app/sales-partner/products");
+  }
+  if (ctx.mode === "csp") {
     // Sellers do not get the merchant settings hub.
     redirect("/app/sales-partner/help");
   }

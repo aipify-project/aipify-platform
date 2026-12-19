@@ -326,6 +326,29 @@ const resolveCommercialPanelAccessCached = cache(
         };
       }
 
+      function buildMerchantSellerAllowed(
+        userId: string,
+        companyId: string | null,
+      ): Extract<CommercialPanelAccess, { kind: "allowed" }> {
+        return {
+          kind: "allowed",
+          source: "tenant_seller",
+          authorizedSources: ["tenant_seller"],
+          userId,
+          organizationId: companyId,
+          maxActiveSellers: null,
+          activeSellerCount: null,
+          pendingInvitationCount: null,
+          licenseLevelKey: null,
+          programId: null,
+          programContext: buildAppProgramContextSnapshot({
+            organizationId: companyId,
+            programs: [],
+          }),
+          entitlementState: "ACTIVE",
+        };
+      }
+
       // prefer=auto: durable seller identity wins — do not wait for commercial SoR hang.
       if (preferKey === "auto") {
         const portal = await portalPromise;
@@ -438,7 +461,7 @@ const resolveCommercialPanelAccessCached = cache(
         if (!cspBlocked) {
           const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
           if (companies.length > 0) {
-            return buildSellerAllowed(user.id, "csp", commercialLane);
+            return buildMerchantSellerAllowed(user.id, companies[0]?.companyId ?? null);
           }
         }
 
