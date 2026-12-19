@@ -1948,7 +1948,7 @@
       "errorInvalid": "Denne invitasjonslenken er ugyldig.",
       "errorGeneric": "Noe uventet skjedde. Prøv igjen eller kontakt selskapsadministratoren.",
       "waitlistBody": "Registreringen din er lagret. Du står på venteliste til en selgerplass blir ledig. Salgsverktøy forblir stengt mens du venter.",
-      "errorEmailMismatch": "Denne invitasjonen tilhører en annen e-postadresse. Logg inn med den inviterte kontoen."
+      "errorEmailMismatch": "Denne invitasjonen er sendt til en annen e-postadresse. Logg inn med adressen du ble invitert med."
     },
     "confirmAction": "Bekreft"
   }

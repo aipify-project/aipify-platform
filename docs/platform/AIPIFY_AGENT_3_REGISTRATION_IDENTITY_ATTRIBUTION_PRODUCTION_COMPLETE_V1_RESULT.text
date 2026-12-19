@@ -31,7 +31,7 @@ JOURNEY MATRIX
    Merchant sales-link writes remain gated. No fake public merchant page invented.
 
 8. APP customer seller product link — PARTIAL
-   Ordinary: /r/{csp-code} and /p/{csp-code}/{product} now require a Core link, certified/active partner, and passed product certification. Format-only catalog listing is stopped.
+   Ordinary: /r/{csp-code} and /p/{csp-code}/{product} now require a Core link, certified/active partner, and passed product certification. Format-only catalog listing is stopped. Invalid CSP links do not set a session cookie. Registration attribution also refuses inactive or uncertified CSP links.
    Production smoke after deploy is required before GREEN.
 
 9. Existing account joining another company or seller program — PARTIAL

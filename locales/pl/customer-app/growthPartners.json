@@ -1542,7 +1542,7 @@
       "errorInvalid": "Ten link zaproszenia jest nieprawidłowy.",
       "errorGeneric": "Wystąpił nieoczekiwany problem. Spróbuj ponownie lub skontaktuj się z administratorem firmy.",
       "waitlistBody": "Twoja rejestracja została zapisana. Jesteś na liście oczekujących, dopóki nie zwolni się miejsce sprzedawcy. Narzędzia sprzedaży pozostają zamknięte, gdy czekasz.",
-      "errorEmailMismatch": "To zaproszenie należy do innego adresu e-mail. Zaloguj się na zaproszone konto."
+      "errorEmailMismatch": "To zaproszenie wysłano na inny adres e-mail. Zaloguj się adresem, na który otrzymano zaproszenie."
     },
     "confirmAction": "Potwierdź"
   },

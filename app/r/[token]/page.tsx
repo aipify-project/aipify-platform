@@ -35,13 +35,13 @@ type PublicReferralCopy = {
 
 function resolveLocale(cookieLocale: string | undefined, acceptLanguage: string | null): string {
   const fromCookie = cookieLocale?.trim().toLowerCase();
-  if (fromCookie && ["en", "no", "sv", "da", "pl", "uk"].includes(fromCookie)) return fromCookie;
+  if (fromCookie && ["en", "no", "sv", "da", "pl", "uk", "es"].includes(fromCookie)) return fromCookie;
   const primary = String(acceptLanguage ?? "")
     .split(",")[0]
     ?.trim()
     .toLowerCase()
     .slice(0, 2);
-  if (primary && ["en", "no", "sv", "da", "pl", "uk"].includes(primary)) return primary;
+  if (primary && ["en", "no", "sv", "da", "pl", "uk", "es"].includes(primary)) return primary;
   return "en";
 }
 
@@ -188,6 +188,17 @@ export default async function PublicReferralTokenPage({
     labels = fallback;
   }
 
+  if (cards.length === 0) {
+    return (
+      <main className="min-h-screen bg-[#F7F6F3] px-4 py-16 sm:px-6 lg:px-8">
+        <div className={`${AppLayoutClasses.pageWidth} mx-auto max-w-2xl space-y-3`}>
+          <h1 className="text-2xl font-semibold text-slate-900">{labels.unavailableTitle}</h1>
+          <p className="text-sm text-slate-600">{labels.unavailableBody}</p>
+        </div>
+      </main>
+    );
+  }
+
   const sessionExisting = cookieStore.get(CSP_SESSION_COOKIE)?.value;
   const sessionKey =
     typeof sessionExisting === "string" && sessionExisting.length >= 8
@@ -203,17 +214,6 @@ export default async function PublicReferralTokenPage({
     });
   } catch {
     // Cookie mutation may be blocked in some render paths — product /p/ capture still sets session.
-  }
-
-  if (cards.length === 0) {
-    return (
-      <main className="min-h-screen bg-[#F7F6F3] px-4 py-16 sm:px-6 lg:px-8">
-        <div className={`${AppLayoutClasses.pageWidth} mx-auto max-w-2xl space-y-3`}>
-          <h1 className="text-2xl font-semibold text-slate-900">{labels.unavailableTitle}</h1>
-          <p className="text-sm text-slate-600">{labels.unavailableBody}</p>
-        </div>
-      </main>
-    );
   }
 
   return (

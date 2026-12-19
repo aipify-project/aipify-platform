@@ -1948,7 +1948,7 @@
       "errorInvalid": "Dette invitationslink er ugyldigt.",
       "errorGeneric": "Noget uventet skete. Prøv igen, eller kontakt virksomhedsadministratoren.",
       "waitlistBody": "Din registrering er gemt. Du står på ventelisten, indtil en sælgerplads bliver ledig. Salgsværktøjer forbliver lukket, mens du venter.",
-      "errorEmailMismatch": "Denne invitation tilhører en anden e-mailadresse. Log ind med den inviterede konto."
+      "errorEmailMismatch": "Denne invitation blev sendt til en anden e-mailadresse. Log ind med den adresse, du blev inviteret med."
     },
     "confirmAction": "Bekræft"
   }

@@ -93,11 +93,12 @@ body:has(.kompis-web-sales) {
 }
 
 .kompis-web-sales-nav-links a {
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: 12px;
   color: var(--sales-muted);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 650;
+  white-space: nowrap;
 }
 
 .kompis-web-sales-nav-links a:hover,
@@ -1459,9 +1460,10 @@ a.kompis-web-sales-cta-quiet:hover {
   font-weight: 650;
 }
 
-@media (min-width: 981px) {
+@media (min-width: 1181px) {
   .kompis-web-sales-nav-links {
     display: flex;
+    flex-wrap: nowrap;
   }
 }
 
@@ -1490,7 +1492,7 @@ a.kompis-web-sales-cta-quiet:hover {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
   .kompis-web-sales-mobile-nav {
     display: flex;
     gap: 8px;

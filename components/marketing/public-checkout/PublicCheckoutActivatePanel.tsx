@@ -51,8 +51,13 @@ export function PublicCheckoutActivatePanel({ token, purchaseRef, labels }: Prop
           setMessage(labels.invalid);
           return;
         }
-        setPhase("ready");
-        setMessage(body?.paymentVerified ? labels.pending : labels.closed);
+        if (body?.paymentVerified === true && body.durableActivationStore === "present") {
+          setPhase("ready");
+          setMessage(labels.pending);
+          return;
+        }
+        setPhase("error");
+        setMessage(labels.closed);
       } catch {
         if (!cancelled) {
           setPhase("error");
