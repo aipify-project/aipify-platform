@@ -21,14 +21,26 @@ const ACADEMY_API_ROUTES = [
 
 test("Academy seller APIs require eligible partner access", () => {
   const helper = read("lib/certified-sales-partner/academy/api-access.ts");
+  const learner = read("lib/certified-sales-partner/academy/learner-access.ts");
   assert.match(helper, /requireCspAcademyApiAccess/);
   assert.match(helper, /isCspPartnerPortalStatusAllowed/);
-  assert.match(helper, /loadSellerAuthorizedCompaniesForPanel/);
-  assert.match(helper, /suspended/);
+  assert.match(helper, /resolveAcademyLearnerAccess/);
+  assert.match(learner, /loadSellerAuthorizedCompaniesForPanel/);
+  assert.match(learner, /certification_required/);
+  assert.match(learner, /suspended/);
   for (const route of ACADEMY_API_ROUTES) {
     const src = read(route);
     assert.match(src, /requireCspAcademyApiAccess/, route);
   }
+});
+
+test("Academy page and sales-partner layout allow pending learner access without sales rights", () => {
+  const page = read("app/app/sales-partner/academy/page.tsx");
+  const layout = read("app/app/sales-partner/layout.tsx");
+  assert.match(page, /resolveAcademyLearnerAccess/);
+  assert.match(layout, /resolveAcademyLearnerAccess/);
+  assert.match(layout, /\/app\/sales-partner\/academy/);
+  assert.doesNotMatch(layout, /isCspPublicSellingStatus/);
 });
 
 test("public certificate verification stays unauthenticated", () => {

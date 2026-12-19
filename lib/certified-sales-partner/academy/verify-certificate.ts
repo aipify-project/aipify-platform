@@ -133,7 +133,7 @@ export async function verifyCspCertificatePublic(
       return { ...base, status: "unavailable" };
     }
 
-    const { data: row, error } = await admin
+    const { data: partnerRow, error } = await admin
       .from("csp_product_certifications")
       .select("partner_id, status, passed_at, score")
       .eq("product_id", product.id)
@@ -142,6 +142,20 @@ export async function verifyCspCertificatePublic(
 
     if (error) {
       return { ...base, status: "unavailable" };
+    }
+    let row = partnerRow;
+    if (!row) {
+      const learnerLookup = await admin
+        .from("csp_product_certifications")
+        .select("partner_id, learner_auth_user_id, status, passed_at, score")
+        .eq("product_id", product.id)
+        .eq("learner_auth_user_id", parsed.partnerId)
+        .maybeSingle();
+      if (learnerLookup.error) {
+        row = null;
+      } else {
+        row = learnerLookup.data;
+      }
     }
     if (!row) {
       return { ...base, status: "not_found" };
@@ -165,11 +179,24 @@ export async function verifyCspCertificatePublic(
       .eq("id", parsed.partnerId)
       .maybeSingle();
 
-    const displayName =
+    let displayName =
       partner && typeof partner.display_name === "string" ? partner.display_name : "";
     const partnerStatus = partner && typeof partner.status === "string" ? partner.status : "";
     if (["suspended", "rejected", "terminated"].includes(partnerStatus)) {
       return { ...base, status: "revoked", issuedOn };
+    }
+    if (!partner) {
+      const { data: profile } = await admin
+        .from("growth_partner_app_profiles")
+        .select("full_name, partner_status")
+        .eq("auth_user_id", parsed.partnerId)
+        .maybeSingle();
+      displayName = profile && typeof profile.full_name === "string" ? profile.full_name : "";
+      const publicStatus =
+        profile && typeof profile.partner_status === "string" ? profile.partner_status : "";
+      if (["suspended", "rejected", "terminated", "declined"].includes(publicStatus)) {
+        return { ...base, status: "revoked", issuedOn };
+      }
     }
 
     return {

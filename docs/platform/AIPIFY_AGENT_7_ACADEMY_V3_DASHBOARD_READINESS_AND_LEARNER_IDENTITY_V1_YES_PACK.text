@@ -1,0 +1,121 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy V3 follow-up: dashboard readiness and learner identity
+19 December 2026 | CANDIDATE ONLY — NOT APPLIED
+
+This assignment is not a SQL YES. V3 Staging SQL is already applied.
+This follow-up pack is required because Staging dashboard/briefing failed
+after V3: seed-stop metrics returned a null readiness score, and
+decision_explanations.summary is NOT NULL.
+
+Do not reuse:
+  YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_PRODUCTION_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+Those tokens bound earlier files and do not authorize this pack.
+
+Do not apply original V3 SQL to Production. V3 metrics would replace
+Production numeric readiness with null and break the dashboard the same
+way Staging failed.
+
+Do not reapply YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+(SHA256 6e86a86df7c7f61fd287d7d7533f48ce8828fc33a64bdd4b095c59af00b78bf5).
+
+================================================================================
+APPROVAL TOKENS (owner must quote exactly)
+================================================================================
+Staging (apply first, after V3 is already applied):
+  YES_STAGING_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1
+
+Production (only after Staging gates for this pack pass):
+  YES_PRODUCTION_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1
+
+Do not apply Production with a Staging token.
+Production SQL must not bypass Staging.
+
+================================================================================
+PURPOSE
+================================================================================
+1) Restore numeric Academy readiness on the V3 seed-stop metrics function.
+   Repeated GET still writes no demo courses or learning paths.
+2) Allow Academy catalog, exam start, attempt persist, and certification
+   for pending applicants and membership-only sellers.
+3) Keep sales rights closed. This pack does not approve sellers, does not
+   create a fake CSP partner, and does not reactivate suspended sellers.
+4) Preserve the three platform certification keys and 65 canonical questions.
+
+Does not seed courses on apply.
+Does not delete certificates, progress, or seller status.
+Does not send email, SMS, or push.
+Does not rewrite Agent 1 list_seller_authorized_companies.
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1.sql
+  SHA256: b4ffccfd5dbf215778184e231ea2191fe0d4ef474f7604cba2e8c3b3eb6f85c5
+
+VERIFY (readonly)
+  Path: supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1_verify.sql
+  SHA256: b094784387881f4ace3ba06f59447072af936b4b7cff2b3c5a17dc034030245a
+
+ROLLBACK
+  Path: supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1_rollback.sql
+  SHA256: d119ce49df1ba0f3e114cd3bdb68361ca35e24a7e8f48e466a14a5653a8a4f3a
+  Restores V3 null readiness metrics and the live partner_not_found catalog,
+  exam, and attempt gates. Leaves additive learner_auth_user_id columns.
+
+V3 files remain unchanged:
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3.sql
+  SHA256: 4c41bb3a81e33874f564dca93d226f73c825099159f95294c2a1af248253d2a4
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_verify.sql
+  SHA256: 89073c75c97ed62ef662fb8f016a369a3a869e781009ecb4066b553c0abfc5a8
+  supabase/candidates/20261219180000_academy_staging_core_parity_functional_closure_v3_rollback.sql
+  SHA256: 762fa3bf6017f0b4414ef4d78fd3b2fa8731e65508041f0d8ea9a5835da6c2b4
+
+================================================================================
+TARGET ENVIRONMENTS
+================================================================================
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+
+Apply command after exact YES, Staging first:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1.sql
+
+Verify:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1_verify.sql
+
+Production apply only after Staging gates pass and the Production token:
+  npm run supabase:sql:exec -- --project qbcqoixhrvhnuwphefvw --file supabase/candidates/20261219210000_academy_v3_dashboard_readiness_and_learner_identity_v1.sql
+
+Production still lacks V3 Studio/Phase 94 parity objects. This follow-up
+pack fail-closes if get_academy_dashboard or the V3 metrics function is
+missing. Production therefore still needs a later safe Production V3
+artifact that includes numeric readiness, or V3 plus this follow-up after
+a Production V3 pack that does not install null readiness. Do not apply
+the original V3 Production token.
+
+================================================================================
+APPLY ORDER
+================================================================================
+1. Confirm checksums match this pack.
+2. Confirm Staging V3 VERIFY still holds: dashboard present, seed-stop,
+   three certification keys, 65 questions.
+3. Apply FORWARD on Staging only.
+4. Run VERIFY on Staging. Required true:
+     readiness_numeric, readiness_not_null, dashboard_seed_stopped,
+     briefing_seed_stopped, training_identity, catalog_uses_training_identity,
+     record_persists_learner, begin_uses_training_identity
+     preserved_platform_course_keys = 3
+     preserved_platform_questions = 65
+5. Run Staging functional E2E: get_academy_dashboard succeeds; pending
+   applicant catalog is no longer partner_not_found; membership-only
+   seller can list authorized company courses; suspended remains
+   ineligible; sales promote still requires approval and certification.
+6. Only then request/use the Production token, and only after Production
+   has a safe V3 parity apply.
+
+If a gate fails, stop the protected apply, keep Production withheld, fix
+the root cause, and issue a new checksum-bound pack. Do not reuse these
+tokens on changed files.
