@@ -273,6 +273,26 @@ const publicView: SellerCommissionTermsPublicView = {
   );
   assert.match(termsRoute, /withCompanyDisplayName/);
   assert.match(termsRoute, /workspace_name/);
+
+  const reacceptRoute = readFileSync(
+    join(root, "app/api/app/sales-partner/seller-commission-terms/reaccept/route.ts"),
+    "utf8",
+  );
+  assert.match(reacceptRoute, /SELLER_COMMISSION_TERMS_CORE_RPCS\.reaccept/);
+  assert.match(reacceptRoute, /termsAccepted === true/);
+  assert.match(reacceptRoute, /consent_required/);
+  assert.match(reacceptRoute, /Unauthorized/);
+  assert.doesNotMatch(reacceptRoute, /createServiceRoleClient/);
+
+  const viewer = readFileSync(
+    join(root, "components/app/sales-partner-commercial/SellerCommissionTermsViewerPanel.tsx"),
+    "utf8",
+  );
+  assert.match(viewer, /seller-commission-terms\/reaccept/);
+  assert.match(viewer, /checked=\{consent\}/);
+  assert.match(viewer, /disabled=\{!consent \|\| accepting\}/);
+  assert.match(viewer, /const \[consent, setConsent\] = useState\(false\)/);
+  assert.doesNotMatch(viewer, /const \[consent, setConsent\] = useState\(true\)/);
 }
 
 console.log("seller-commission-terms.test.ts: ok");
