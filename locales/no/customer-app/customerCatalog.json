@@ -183,5 +183,20 @@
     "stateExpired": "Utløpt lisens",
     "backToSellerProducts": "Tilbake til produkter du kan selge",
     "sellerPricingNote": "Priser vises for salg. Kundekjøp er ikke tilgjengelig i selgervisningen."
+  },
+  "academyIssuerReadiness": {
+    "title": "Bedriftsopplysninger mangler før sertifikater kan utstedes",
+    "body": "Akademiet bruker den eksisterende bedriftsprofilen, Sales Partner-merkevaren og bedriftens produkter. Fyll ut de manglende opplysningene nedenfor. Kompis kan hjelpe deg med å finne riktig side.",
+    "missingLegalName": "Juridisk bedriftsnavn mangler i bedriftsprofilen.",
+    "missingOrganizationNumber": "Organisasjonsnummer mangler i bedriftsprofilen.",
+    "missingCountry": "Bedriftens land mangler i bedriftsprofilen.",
+    "missingLogo": "Bedriftslogo mangler i rekrutteringsmerkevaren for Sales Partner.",
+    "missingCurrency": "Valuta mangler. Legg inn valuta på et bedriftsprodukt eller en standardvaluta for bedriften.",
+    "openCompanyProfile": "Åpne bedriftsprofil",
+    "openRecruitment": "Åpne rekrutteringsmerkevare",
+    "openProducts": "Åpne bedriftsprodukter",
+    "requestChange": "Be om endring av bedriftsprofil",
+    "askKompis": "Spør Kompis om hjelp",
+    "kompisPrompt": "Hjelp meg å fylle ut manglende bedriftsnavn, organisasjonsnummer, land, logo og valuta slik at bedriftens Academy-sertifikater kan utstedes."
   }
 }

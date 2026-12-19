@@ -2,12 +2,13 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { buildCustomerCompanyProfile } from "@/lib/platform-portal/customer-company-address";
+import { firstCompanyProfileText, mergeAccountCompanyIdentity } from "./company-profile-identity";
 import type { AccountCompanyProfileRead } from "./types";
 
 export type { AccountCompanyProfileRead };
 
 function text(value: unknown): string | null {
-  return typeof value === "string" ? value : null;
+  return firstCompanyProfileText(value);
 }
 
 /**
@@ -15,6 +16,8 @@ function text(value: unknown): string | null {
  * Reuses the shared Platform company-profile contract (single Core source).
  * Caller must pass only the signed-in workspace `customer_id` from Core context.
  * Never accepts client-supplied organization or customer identifiers.
+ * Missing registration values are filled from the same customer's Core identity
+ * so Academy and Company profile read one company record.
  */
 export async function loadAccountCompanyProfile(
   admin: SupabaseClient,
@@ -25,36 +28,59 @@ export async function loadAccountCompanyProfile(
     return emptyRead("unavailable");
   }
 
-  const [registration, payment] = await Promise.all([
+  const [registrationByCustomer, registrationByOrg, payment, customer] = await Promise.all([
     admin
       .from("organization_registration_profiles")
       .select(
-        "business_address, postal_code, city, organization_country, website, owner_phone, organization_number, company_name",
+        "business_address, postal_code, city, organization_country, owner_country, website, owner_phone, organization_number, company_name",
       )
       .eq("customer_id", id)
+      .maybeSingle(),
+    admin
+      .from("organization_registration_profiles")
+      .select(
+        "business_address, postal_code, city, organization_country, owner_country, website, owner_phone, organization_number, company_name",
+      )
+      .eq("organization_id", id)
       .maybeSingle(),
     admin
       .from("payment_profiles")
       .select("billing_address, postal_code, city, country")
       .eq("customer_id", id)
       .maybeSingle(),
+    admin
+      .from("customers")
+      .select("company_name, organization_number, country")
+      .eq("id", id)
+      .maybeSingle(),
   ]);
 
-  if (registration.error) {
+  if (registrationByCustomer.error && registrationByOrg.error) {
     return emptyRead("unavailable");
   }
+
+  const registration = registrationByCustomer.data ?? registrationByOrg.data;
+  const identity = mergeAccountCompanyIdentity({
+    registrationCompanyName: registration?.company_name,
+    registrationOrganizationNumber: registration?.organization_number,
+    registrationCountry: registration?.organization_country,
+    registrationOwnerCountry: registration?.owner_country,
+    customerCompanyName: customer.data?.company_name,
+    customerOrganizationNumber: customer.data?.organization_number,
+    customerCountry: customer.data?.country,
+  });
 
   const profile = buildCustomerCompanyProfile(
     {
       readState: "ready",
-      street: text(registration.data?.business_address),
-      postalCode: text(registration.data?.postal_code),
-      city: text(registration.data?.city),
-      country: text(registration.data?.organization_country),
-      website: text(registration.data?.website),
-      phone: text(registration.data?.owner_phone),
-      organizationNumber: text(registration.data?.organization_number),
-      legalName: text(registration.data?.company_name),
+      street: text(registration?.business_address),
+      postalCode: text(registration?.postal_code),
+      city: text(registration?.city),
+      country: identity.country,
+      website: text(registration?.website),
+      phone: text(registration?.owner_phone),
+      organizationNumber: identity.organizationNumber,
+      legalName: identity.legalName,
     },
     {
       readState: payment.error ? "unavailable" : "ready",
