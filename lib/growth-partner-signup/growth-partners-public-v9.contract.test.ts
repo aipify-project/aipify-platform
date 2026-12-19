@@ -60,6 +60,9 @@ for (const locale of LOCALES) {
   assert.equal(typeof form.onboardingKompis, "string");
   assert.equal(typeof form.onboardingProgressLabel, "string");
   assert.equal(typeof form.onboardingMascotAlt, "string");
+  assert.equal(typeof form.onboardingRequest, "string");
+  assert.equal(typeof form.onboardingRequestKompis, "string");
+  assert.equal(typeof form.onboardingReceived, "string");
   assert.match(String(form.signedInHint), /Welcome back|Velkommen tilbake|Välkommen tillbaka|Velkommen tilbage|Witamy ponownie|З поверненням|Bienvenido/i);
   assert.doesNotMatch(String(form.signedInHint), /Growth Partner/i);
   assert.doesNotMatch(String(form.signedOutHint), /Growth Partner/i);

@@ -74,6 +74,7 @@ export function GrowthPartnerLinkCard({ partnerLink, labels }: Props) {
 export type MarketingAttributionCenter = {
   found: boolean;
   error?: string;
+  salesLocked?: boolean;
   partnerPublicId?: string;
   partnerSlug?: string;
   partnerUrl?: string;
@@ -102,6 +103,7 @@ export type GrowthPartnerAutoMarketingLabels = {
   privacyNote: string;
   refresh: string;
   accessDenied: string;
+  salesLocked: string;
   templates: string;
   campaignLinks: string;
   copyTemplate: string;
@@ -136,6 +138,7 @@ function parseMarketingCenter(raw: unknown): MarketingAttributionCenter {
     : [];
   return {
     found: true,
+    salesLocked: d.sales_locked === true,
     partnerPublicId: typeof d.partner_public_id === "string" ? d.partner_public_id : undefined,
     partnerSlug: typeof d.partner_slug === "string" ? d.partner_slug : undefined,
     partnerUrl: typeof d.partner_url === "string" ? d.partner_url : undefined,
@@ -187,6 +190,14 @@ export function GrowthPartnerAutoMarketingPanel({
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
         <p className="font-medium">{labels.accessDenied}</p>
+      </div>
+    );
+  }
+
+  if (center.salesLocked) {
+    return (
+      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
+        <p className="font-medium">{labels.salesLocked}</p>
       </div>
     );
   }

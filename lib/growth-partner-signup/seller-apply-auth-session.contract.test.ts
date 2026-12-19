@@ -35,6 +35,9 @@ const form = readFileSync(
 assert.match(form, /SellerOnboardingPopup/);
 assert.match(form, /submitLockRef/);
 assert.match(form, /GP_SELLER_ONBOARDING_MIN_MS/);
+assert.match(form, /onboardingPhase === "received"/);
+assert.match(form, /setOnboardingOpen\(true\)/);
+assert.match(form, /onboardingReceived/);
 assert.match(form, /errorSignInRequired/);
 assert.match(form, /signed-in-reuse/);
 assert.doesNotMatch(form, /auth\.getUser\(\)/);

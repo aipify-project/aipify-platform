@@ -444,7 +444,9 @@
     "personalPageSource": "Personlig landningssida",
     "personalPageStatusNew": "Ny",
     "personalPageStatusContacted": "Kontaktad",
-    "personalPageStatusClosed": "Stängd"
+    "personalPageStatusClosed": "Stängd",
+    "loadUnavailable": "Säljararbetsytan kunde inte laddas. Försök igen.",
+    "salesLocked": "Säljlänkar och marknadsföringsverktyg förblir låsta tills certifieringen är klar."
   },
   "growthPartnerAttributionMarketing": {
     "title": "Growth Partner marknadsföringscenter",
@@ -467,7 +469,8 @@
       "shareEmail": "Dela via e-post",
       "openMarketing": "Marknadsföringscenter",
       "partnerId": "Partner-ID"
-    }
+    },
+    "salesLocked": "Säljlänkar och marknadsföringsverktyg förblir låsta tills certifieringen är klar."
   },
   "growthPartnerCoreValues": {
     "title": "Aipifys kärnvärden",

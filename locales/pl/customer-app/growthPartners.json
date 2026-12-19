@@ -109,7 +109,9 @@
       "restricted": "Ograniczony dostęp",
       "verified": "Zweryfikowano",
       "waiting": "Oczekiwanie"
-    }
+    },
+    "loadUnavailable": "Nie udało się wczytać przestrzeni sprzedawcy. Spróbuj ponownie.",
+    "salesLocked": "Linki sprzedażowe i narzędzia marketingowe pozostają zablokowane do ukończenia certyfikacji."
   },
   "salesPartnerCommercial": {
     "sales": {
@@ -1888,7 +1890,8 @@
       "shareEmail": "Udostępnij e-mailem",
       "openMarketing": "Centrum marketingu",
       "partnerId": "Identyfikator partnera"
-    }
+    },
+    "salesLocked": "Linki sprzedażowe i narzędzia marketingowe pozostają zablokowane do ukończenia certyfikacji."
   },
   "growthPartnerCoreValues": {
     "title": "Podstawowe wartości Aipify",

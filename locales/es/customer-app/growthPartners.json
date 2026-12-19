@@ -1865,7 +1865,9 @@
     "personalPageSource": "Página personal de destino",
     "personalPageStatusNew": "Nuevo",
     "personalPageStatusContacted": "Contactado",
-    "personalPageStatusClosed": "Cerrado"
+    "personalPageStatusClosed": "Cerrado",
+    "loadUnavailable": "No se pudo cargar el espacio de vendedor. Inténtelo de nuevo.",
+    "salesLocked": "Los enlaces de venta y las herramientas de marketing permanecen bloqueados hasta completar la certificación."
   },
   "growthPartnerAttributionMarketing": {
     "title": "Centro de marketing Growth Partner",
@@ -1888,7 +1890,8 @@
       "shareEmail": "Compartir por correo",
       "openMarketing": "Centro de marketing",
       "partnerId": "Identificador del socio"
-    }
+    },
+    "salesLocked": "Los enlaces de venta y las herramientas de marketing permanecen bloqueados hasta completar la certificación."
   },
   "growthPartnerCoreValues": {
     "title": "Valores fundamentales de Aipify",
