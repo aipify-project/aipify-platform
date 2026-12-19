@@ -1055,7 +1055,10 @@
       "saveFailed": "Nie udało się zapisać produktu. Sprawdź cenę, walutę i prowizję, a potem spróbuj ponownie.",
       "archiveConfirmTitle": "Zarchiwizować ten produkt?",
       "archiveConfirmBody": "Sprzedawcy nie będą już widzieć tego produktu. Historia sprzedaży, prowizji i certyfikatów pozostanie.",
-      "archived": "Produkt został zarchiwizowany."
+      "archived": "Produkt został zarchiwizowany.",
+      "unpublishConfirmTitle": "Cofnąć publikację tego produktu?",
+      "unpublishConfirmBody": "Sprzedawcy nie będą widzieć produktu, dopóki nie opublikujesz go ponownie. Istniejąca sprzedaż i historia pozostają.",
+      "unpublished": "Publikacja produktu została cofnięta."
     },
     "sellerProducts": {
       "title": "Produkty, które możesz sprzedawać",

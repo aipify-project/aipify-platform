@@ -378,6 +378,9 @@ export type SalesPartnerCommercialLabels = {
   productCommissionArchiveConfirmTitle: string;
   productCommissionArchiveConfirmBody: string;
   productCommissionArchived: string;
+  productCommissionUnpublishConfirmTitle: string;
+  productCommissionUnpublishConfirmBody: string;
+  productCommissionUnpublished: string;
   productCommissionImageUrl: string;
   productCommissionImageHint: string;
   productCommissionShortDescription: string;
@@ -1594,6 +1597,13 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       `${NS}.productCommission.archiveConfirmBody`,
     ),
     productCommissionArchived: t(`${NS}.productCommission.archived`),
+    productCommissionUnpublishConfirmTitle: t(
+      `${NS}.productCommission.unpublishConfirmTitle`,
+    ),
+    productCommissionUnpublishConfirmBody: t(
+      `${NS}.productCommission.unpublishConfirmBody`,
+    ),
+    productCommissionUnpublished: t(`${NS}.productCommission.unpublished`),
     productCommissionImageUrl: t(`${NS}.productCommission.imageUrl`),
     productCommissionImageHint: t(`${NS}.productCommission.imageHint`),
     productCommissionShortDescription: t(`${NS}.productCommission.shortDescription`),

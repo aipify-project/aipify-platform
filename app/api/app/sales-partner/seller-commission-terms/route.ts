@@ -122,24 +122,6 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const language = (url.searchParams.get("language") ?? "en").trim().toLowerCase() || "en";
 
-    if (!SELLER_COMMISSION_TERMS_WRITES_ACTIVATED) {
-      const draft = emptySellerCommissionTermsDocument(language);
-      return NextResponse.json(
-        {
-          draft,
-          published: null,
-          readiness: evaluateSellerCommissionTermsReadiness(null, {
-            coreAvailable: false,
-          }),
-          writesActivated: false,
-          coreAvailable: false,
-          notice: "seller_commission_terms_writer_not_activated",
-          ...contentLocalesPayload(),
-        },
-        { headers: NO_STORE },
-      );
-    }
-
     const { data, error } = await supabase.rpc(
       SELLER_COMMISSION_TERMS_CORE_RPCS.getWorkspace,
       {
@@ -184,7 +166,7 @@ export async function GET(request: Request) {
         readiness: evaluateSellerCommissionTermsReadiness(published, {
           coreAvailable: true,
         }),
-        writesActivated: true,
+        writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
         coreAvailable: true,
         history: Array.isArray(payload.history) ? payload.history : [],
         ...contentLocalesPayload(),

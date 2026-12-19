@@ -941,7 +941,10 @@
       "saveFailed": "No pudimos guardar el producto. Revise el precio, la moneda y la comisión, y vuelva a intentarlo.",
       "archiveConfirmTitle": "¿Archivar este producto?",
       "archiveConfirmBody": "Los vendedores dejarán de ver este producto. El historial de ventas, comisiones y certificados se conserva.",
-      "archived": "Producto archivado."
+      "archived": "Producto archivado.",
+      "unpublishConfirmTitle": "¿Retirar la publicación de este producto?",
+      "unpublishConfirmBody": "Los vendedores dejarán de ver este producto hasta que lo publiques de nuevo. Las ventas y el historial existentes se conservan.",
+      "unpublished": "Publicación del producto retirada."
     },
     "sellerProducts": {
       "title": "Productos que puedes vender",
