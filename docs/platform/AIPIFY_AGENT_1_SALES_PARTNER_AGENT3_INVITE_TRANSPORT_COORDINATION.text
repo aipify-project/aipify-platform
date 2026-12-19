@@ -1,0 +1,23 @@
+AIPIFY — AGENT 1 → AGENT 3 COORDINATION
+Seller invitation transport
+19 December 2026
+
+Agent 1 owns merchant seller invitations and the dedicated invite transport.
+Agent 3 owns announcements, seller groups, and the shared system email provider.
+
+Shared Agent 3 provider send stays disarmed.
+Seller invitations must not use Agent 3 mass send.
+
+Production invitation email remains closed until
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+and the bounded Production gates are set.
+
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+Agent 3 does not apply invite SQL or arm invite transport.
+
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_AGENT3_INVITE_TRANSPORT_COORDINATION.text
+
+END OF COORDINATION NOTE.

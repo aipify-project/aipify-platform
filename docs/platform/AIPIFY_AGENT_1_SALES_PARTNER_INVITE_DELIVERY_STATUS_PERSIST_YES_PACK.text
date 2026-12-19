@@ -1,0 +1,45 @@
+AIPIFY_AGENT_1_SALES_PARTNER_INVITE_DELIVERY_STATUS_PERSIST_YES_PACK
+Owner: Agent 1 | 2026-12-19
+Status: PREPARED — do not apply until the owner pastes the exact tokens.
+Production email send remains closed.
+
+This candidate persists invitation delivery_status after dedicated invite transport
+accept or fail. It does not send email, create memberships, or arm Agent 3.
+
+Already LIVE:
+- invite writer stores delivery_status=not_sent
+- table check allows not_sent / queued / sent / failed
+- persist RPC currently ABSENT on Staging and Production
+
+Token (reply exactly), Staging first:
+YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_STAGING
+
+After Staging persist verify, Production token:
+YES_SP_SELLER_INVITE_DELIVERY_STATUS_PERSIST_PRODUCTION
+
+File: supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.sql
+SHA256: 4ce7a5d0c2d7b0e7ed5ab3bca1e38b945469dba7afe74b54791fe0dc02f845f1
+Rollback: supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.rollback.sql
+SHA256: a37b5cf6ec74056b9e40582ed215ef17ccd4509c336a69342fda88f5d476981f
+Verify: supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.verify.sql
+SHA256: c29991d77b7f77718eae9ff5128e3f2c66255cb785a33fd8546c5e13862b6d57
+
+Rollback drops only the persist RPC. Invitation rows and memberships stay.
+
+Production send remains a separate later token:
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+
+Do not apply this pack without the exact tokens.
+Do not send Production invitation email.
+
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB_PACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_DELIVERY_STATUS_PERSIST_YES_PACK.text
+GITHUB_RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MERCHANT_COMPLETE_V2_CONTINUATION_RESULT.text
+GITHUB_SQL:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.sql
+GITHUB_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.rollback.sql
+GITHUB_VERIFY:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/supabase/migrations/candidates/20261219020000_sales_partner_seller_invite_delivery_status_persist_v1.verify.sql

@@ -770,6 +770,8 @@
       "inviteAtCapacity": "Du har brugt alle sælgerpladser. Du kan stadig invitere nye sælgere. Kvalificerede kandidater uden plads sættes på ventelisten.",
       "inviteSent": "Invitation leveret.",
       "inviteRecordedNotSent": "Invitation gemt. E-maillevering åbner, når det er godkendt for organisationen.",
+      "inviteQueued": "Invitation er i kø til levering.",
+      "inviteSendFailed": "Invitation gemt. E-maillevering mislykkedes.",
       "ownerNotSeatNote": "Programejere tælles ikke som sælgerpladser. Aktive sælgere er kun medlemmer med sælgerrolle.",
       "tabActive": "Aktive",
       "tabApplications": "Ansøgninger",

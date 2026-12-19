@@ -770,6 +770,8 @@
       "inviteAtCapacity": "Du har brukt alle selgerplassene dine. Du kan fortsatt invitere nye selgere. Kvalifiserte kandidater som ikke får plass, blir satt på venteliste.",
       "inviteSent": "Invitasjon levert.",
       "inviteRecordedNotSent": "Invitasjon lagret. E-postlevering åpner når det er godkjent for organisasjonen.",
+      "inviteQueued": "Invitasjon er i kø for levering.",
+      "inviteSendFailed": "Invitasjon lagret. E-postlevering feilet.",
       "ownerNotSeatNote": "Programeiere telles ikke som selgerplasser. Aktive selgere er kun medlemmer med selgerrolle.",
       "tabActive": "Aktive",
       "tabApplications": "Søknader",

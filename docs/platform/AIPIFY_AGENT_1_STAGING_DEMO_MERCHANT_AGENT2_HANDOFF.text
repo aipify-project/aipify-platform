@@ -28,15 +28,16 @@ Verified after YES_SP_COMMERCIAL_MODULE_PROJECTION_DUAL_PROGRAM_KEY_STAGING:
 Known remaining gap:
 - recruitment landing row remains absent on this demo merchant
 - landing fixture a001 is the published recruitment/terms v2 merchant
-- waitlist V2 is LIVE on Staging; Production waitlist remains YES-blocked
+- waitlist V2 is LIVE on Staging and Production
+- Production invite/application remain fail-closed until terms and landing are published
 
 Agent 2 may use this Staging merchant for APP commercial panel testing against
 the existing operational license snapshot and the restored module projection.
 
 Do not fabricate landing or terms on the demo merchant. Agent 2 owns landing publish.
 
-GIT_COMMIT_SHA: 5f8a3ed40d2ae2b29e6dab556737e53818a74fae
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
 GITHUB:
-  https://github.com/aipify-project/aipify-platform/blob/5f8a3ed40d2ae2b29e6dab556737e53818a74fae/docs/platform/AIPIFY_AGENT_1_STAGING_DEMO_MERCHANT_AGENT2_HANDOFF.text
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_STAGING_DEMO_MERCHANT_AGENT2_HANDOFF.text
 
 END OF HANDOFF.

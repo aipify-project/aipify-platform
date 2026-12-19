@@ -365,6 +365,8 @@
       "inviteAtCapacity": "Wykorzystałeś wszystkie miejsca sprzedawców. Nadal możesz zapraszać nowych sprzedawców. Kwalifikujący się kandydaci bez miejsca trafiają na listę oczekujących.",
       "inviteSent": "Zaproszenie dostarczone.",
       "inviteRecordedNotSent": "Zaproszenie zapisane. Dostarczanie e-maili otworzy się po zatwierdzeniu dla organizacji.",
+      "inviteQueued": "Zaproszenie oczekuje na dostarczenie.",
+      "inviteSendFailed": "Zaproszenie zapisane. Dostarczenie e-maila nie powiodło się.",
       "ownerNotSeatNote": "Właściciele programu nie są liczeni jako miejsca sprzedawców. Aktywni sprzedawcy to tylko członkowie z rolą sprzedawcy.",
       "tabActive": "Aktywni",
       "tabApplications": "Wnioski",

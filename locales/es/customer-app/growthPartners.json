@@ -253,6 +253,8 @@
       "inviteAtCapacity": "Has usado todos los puestos de vendedor. Aún puedes invitar a nuevos vendedores. Los candidatos cualificados sin puesto pasan a la lista de espera.",
       "inviteSent": "Invitación entregada.",
       "inviteRecordedNotSent": "Invitación guardada. El envío de correo se abre cuando esté aprobado para tu organización.",
+      "inviteQueued": "Invitación en cola de entrega.",
+      "inviteSendFailed": "Invitación guardada. El envío de correo falló.",
       "ownerNotSeatNote": "Los propietarios del programa no cuentan como puestos de vendedor. Los vendedores activos son solo miembros con rol de vendedor.",
       "tabActive": "Activos",
       "tabApplications": "Solicitudes",

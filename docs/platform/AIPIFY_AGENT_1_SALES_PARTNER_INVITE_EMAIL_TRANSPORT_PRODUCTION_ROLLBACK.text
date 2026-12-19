@@ -1,0 +1,31 @@
+AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK
+Owner: Agent 1 | 2026-12-19
+Status: RECOVERY CANDIDATE — Production send remains closed. This file is not an apply.
+
+Environment: Production APP / Production Core qbcqoixhrvhnuwphefvw
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+Current Production recovery / rollback (no SQL):
+1. Leave Production invitation email send closed.
+2. Do not set SALES_PARTNER_INVITE_EMAIL_TRANSPORT_STAGING on Production.
+3. Do not set SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED on Production.
+   Leave SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION and
+   SALES_PARTNER_EMAIL_PRODUCTION_SEND_ACTIVATED unset until exact Production send YES.
+4. Do not arm Agent 3 shared mass provider for seller invitations.
+5. Keep APP invite writer returning persisted invitations with delivered=false
+   and notice invitation_recorded_transport_closed.
+6. Do not rewrite invitation rows, memberships, terms, landing, sales, or payments.
+
+If a later exact YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION is granted and
+a bounded Production send is armed, rollback is:
+- unset the Production invite-send gates
+- restore assertSalesPartnerEmailTransportClosed()
+- leave already-delivered messages in the mailbox; do not delete invitation history
+- leave delivery honest: do not claim sent unless the provider accepted the message
+
+Staging rollback for the already-proven Staging send:
+- unset Preview Staging send gates
+- Staging writer remains LIVE; invitations persist with delivery_status=not_sent
+  until a later writer update records provider acceptance
+
+This recovery candidate does not authorize Production email send.

@@ -1,0 +1,49 @@
+AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_PREP
+Owner: Agent 1 | 2026-12-19
+Status: PREPARED — Production send remains closed.
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+
+Bounded Production activation:
+- dedicated transport module, default fail-closed
+- one-shot route /api/app/sales-partner/sellers/invite/production-transport-once
+  returns 403 transport_not_armed while gates are unset
+- allowlist from SALES_PARTNER_INVITE_PRODUCTION_ALLOWED_RECIPIENT only
+- owner mailbox scope required at send time
+- does not arm Agent 3 shared mass provider
+
+Required later env, only after exact YES:
+- AIPIFY_CORE_ENV=production
+- SALES_PARTNER_EMAIL_PRODUCTION_SEND_ACTIVATED=true
+- SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION=true
+- SALES_PARTNER_INVITE_PRODUCTION_ALLOWED_RECIPIENT=<owner-approved mailbox>
+
+Token (later / separate):
+YES_SP_SELLER_INVITE_EMAIL_TRANSPORT_PRODUCTION
+
+Artifacts:
+File: lib/sales-partner-commercial-product/seller-invite-production-transport.ts
+SHA256: 2440cd1fb37f379af656c971b4e15a605b6dbd6244bb03b2c0ab7729c81a74ec
+File: app/api/app/sales-partner/sellers/invite/production-transport-once/route.ts
+SHA256: 986154fd73bc47f774867acb8427a5d922dbe29ced1e57ffcd0bea23df7b49a5
+File: app/api/app/sales-partner/sellers/invite/route.ts
+SHA256: 77a204868e60b69b9f57da7323e7f0d78f084684a53c4855fe86e40e93cbddb3
+Recovery: docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK.text
+SHA256: 822c372e1099e0027fc96d846a7103f63b772da7fe4b1b426649f993f5ca76d5
+
+Persist RPC must be LIVE before Core can record sent. Until then Core remains not_sent.
+Resend acceptance is not inbox receipt.
+
+Do not set Production send flags in this preparation.
+Do not send Production invitation email.
+
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB_PREP:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_PREP.text
+GITHUB_TRANSPORT:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/lib/sales-partner-commercial-product/seller-invite-production-transport.ts
+GITHUB_ONCE_ROUTE:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/app/api/app/sales-partner/sellers/invite/production-transport-once/route.ts
+GITHUB_INVITE_ROUTE:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/app/api/app/sales-partner/sellers/invite/route.ts
+GITHUB_ROLLBACK:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_INVITE_EMAIL_TRANSPORT_PRODUCTION_ROLLBACK.text

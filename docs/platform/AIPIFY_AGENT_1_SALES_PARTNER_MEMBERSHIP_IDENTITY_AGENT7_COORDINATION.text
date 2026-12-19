@@ -38,9 +38,10 @@ STAGING RE-VERIFY 19.12.2026
 ================================================================================
 PRODUCTION
 ================================================================================
-- identity helper LIVE · invite writer LIVE
+- identity helper LIVE · invite writer LIVE · waitlist V2 LIVE · dual-key projection LIVE
 - memberships=1 · program_owner · seller_user_id is still the merchant organization id
 - active tenant_commercial sellers=0
+- waitlist memberships=0
 - published terms=0 · published landings=0
 - owner organization id was not rewritten
 - no Production seller membership was inserted
@@ -48,5 +49,9 @@ PRODUCTION
 Notify Agent 7 immediately only after a legitimate authorized Production seller
 Auth membership exists. That membership must come from merchant invite-accept or
 application-approve after terms and landing are published. Do not insert it manually.
+
+GIT_COMMIT_SHA: 7bde47232f02d0bec9c0db0cf2ef2921d6594dcb
+GITHUB:
+  https://github.com/aipify-project/aipify-platform/blob/7bde47232f02d0bec9c0db0cf2ef2921d6594dcb/docs/platform/AIPIFY_AGENT_1_SALES_PARTNER_MEMBERSHIP_IDENTITY_AGENT7_COORDINATION.text
 
 END OF COORDINATION NOTE.
