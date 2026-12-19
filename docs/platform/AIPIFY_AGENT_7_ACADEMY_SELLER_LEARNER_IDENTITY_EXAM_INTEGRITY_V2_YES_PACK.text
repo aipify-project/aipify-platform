@@ -176,4 +176,14 @@ NOT NULL failure. Do not treat rollback as a healthy dashboard restore.
 ================================================================================
 GIT ARTIFACTS
 ================================================================================
-Commit SHA and direct file links are added after the pack is pushed.
+Artifact commit: ebaad34467c74d7b2dff1afaeb96f043db8f4d25
+FORWARD
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2.sql
+VERIFY
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_verify.sql
+ROLLBACK
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2_rollback.sql
+YES PACK
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/docs/platform/AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2_YES_PACK.text
+RESULT
+  https://github.com/aipify-project/aipify-platform/blob/ebaad34467c74d7b2dff1afaeb96f043db8f4d25/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_RESULT.text
