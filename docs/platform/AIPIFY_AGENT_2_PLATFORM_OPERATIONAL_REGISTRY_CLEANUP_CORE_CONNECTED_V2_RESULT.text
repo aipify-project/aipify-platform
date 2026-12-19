@@ -26,7 +26,7 @@ Ordinary code commit: cd023812d8052870aaa90ca7778ba7ade7a2c8a6
 Ordinary code in this branch
 - Sellers All statuses now includes suspended relations.
 - Certified partner KPI no longer falls back to Academy certificate count.
-- Customer KPIs and the ordinary Organizations list use customer lifecycle plus existing test/internal classification, not subscription-only Active.
+- Customer KPIs, the ordinary Organizations list, and the Customer Overview organization counts use customer lifecycle plus existing test/internal classification, not subscription-only Active.
 - Status bar short labels now say APP today / Sellers today. Unmeasured presence and visitors stay —.
 
 Staging / Production protected state
