@@ -22,6 +22,7 @@ The remaining passed certificate and attempt sit on a suspended partner whose au
 Three suspended seller relations remain, identified individually. They are not mass-deleted.
 Academy Catalog Probe and Academy Seller Test remain on Production until YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1. Ordinary Organizations list now classifies those Academy/test rows out of the default operating view without deleting them.
 
+Ordinary code commit: cd023812d8052870aaa90ca7778ba7ade7a2c8a6
 Ordinary code in this branch
 - Sellers All statuses now includes suspended relations.
 - Certified partner KPI no longer falls back to Academy certificate count.
