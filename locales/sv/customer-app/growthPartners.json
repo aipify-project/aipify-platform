@@ -1958,7 +1958,8 @@
       "errorCapacity": "Det här företaget har inga lediga säljarplatser just nu.",
       "errorInvalid": "Den här inbjudningslänken är ogiltig.",
       "errorGeneric": "Något oväntat hände. Försök igen eller kontakta företagsadministratören.",
-      "waitlistBody": "Din registrering är sparad. Du står på väntelistan tills en säljarplats blir ledig. Säljverktyg förblir stängda medan du väntar."
+      "waitlistBody": "Din registrering är sparad. Du står på väntelistan tills en säljarplats blir ledig. Säljverktyg förblir stängda medan du väntar.",
+      "errorEmailMismatch": "Den här inbjudan skickades till en annan e-postadress. Logga in med adressen du blev inbjuden med."
     },
     "confirmAction": "Bekräfta"
   }

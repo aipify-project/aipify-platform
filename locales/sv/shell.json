@@ -67,7 +67,11 @@
     "sellerProgram": "Försäljningspartner",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Certifierad säljpartner",
-    "sellerStatusActive": "Aktiv"
+    "sellerStatusActive": "Aktiv",
+    "freeAccountTitle": "Ditt Aipify-konto är klart",
+    "freeAccountMessage": "Det här kontot har ännu ingen företagsarbetsyta. Du kan slutföra valfri arbetsyteinstallation eller fortsätta en säljaransökan.",
+    "completeWorkspace": "Slutför arbetsyteinstallation",
+    "openSellerApplication": "Öppna säljaransökan"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

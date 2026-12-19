@@ -1957,7 +1957,8 @@
       "errorCapacity": "This company has no available seller places right now.",
       "errorInvalid": "This invitation link is not valid.",
       "errorGeneric": "Something unexpected happened. Please try again or contact the company admin.",
-      "waitlistBody": "Your registration is saved. You are on the waitlist until a seller place is available. Sales tools stay closed while you wait."
+      "waitlistBody": "Your registration is saved. You are on the waitlist until a seller place is available. Sales tools stay closed while you wait.",
+      "errorEmailMismatch": "This invitation was sent to a different email address. Sign in with the address you were invited with."
     },
     "confirmAction": "Confirm"
   }

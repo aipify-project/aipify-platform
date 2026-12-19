@@ -9793,6 +9793,14 @@
       "payment_failed": "Betaling ikke fuldført",
       "checkout_cancelled": "Kasse annulleret",
       "recovery_required": "Gendannelse påkrævet"
+    },
+    "activate": {
+      "title": "Aktivér dit køb",
+      "pending": "Betalingen skal være bekræftet, før arbejdsområdet kan åbnes.",
+      "redeem": "Aktivér køb",
+      "completeProfile": "Betalingen er bekræftet. Fuldfør profilen for at afslutte aktiveringen.",
+      "closed": "Aktivering er ikke tilgængelig, før købet er bekræftet.",
+      "continueCta": "Fortsæt opsætning"
     }
   },
   "guestReply": {

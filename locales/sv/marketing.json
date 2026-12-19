@@ -9793,6 +9793,14 @@
       "payment_failed": "Betalning inte slutförd",
       "checkout_cancelled": "Kassa avbruten",
       "recovery_required": "Återställning krävs"
+    },
+    "activate": {
+      "title": "Aktivera ditt köp",
+      "pending": "Betalningen måste vara verifierad innan arbetsytan kan öppnas.",
+      "redeem": "Aktivera köp",
+      "completeProfile": "Betalningen är verifierad. Slutför profilen för att avsluta aktiveringen.",
+      "closed": "Aktivering är inte tillgänglig förrän köpet är verifierat.",
+      "continueCta": "Fortsätt installationen"
     }
   },
   "guestReply": {

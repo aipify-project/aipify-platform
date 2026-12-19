@@ -54,7 +54,11 @@
     "sellerProgram": "Partner sprzedaży",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Certyfikowany partner sprzedaży",
-    "sellerStatusActive": "Aktywny"
+    "sellerStatusActive": "Aktywny",
+    "freeAccountTitle": "Twoje konto Aipify jest gotowe",
+    "freeAccountMessage": "To konto nie ma jeszcze przestrzeni roboczej firmy. Możesz dokończyć opcjonalną konfigurację albo kontynuować zgłoszenie sprzedawcy.",
+    "completeWorkspace": "Dokończ konfigurację przestrzeni",
+    "openSellerApplication": "Otwórz zgłoszenie sprzedawcy"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

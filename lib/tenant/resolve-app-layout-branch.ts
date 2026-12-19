@@ -20,6 +20,12 @@ export function isSalesPartnerInviteAcceptSurface(pathname: string | null | unde
   );
 }
 
+/** Seller-only applicants must reach the seller workspace without a paid APP organization. */
+export function isGrowthPartnerAppSurface(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return pathname === "/app/growth-partner" || pathname.startsWith("/app/growth-partner/");
+}
+
 /**
  * Pure APP layout branch selector.
  * Only ready / subscription_inactive / license_inactive keep the APP shell.
@@ -35,7 +41,7 @@ export function resolveAppLayoutBranch(input: {
   const { state, hasPlatformAccess, pathname } = input;
 
   if (state === "membership_missing" && hasPlatformAccess) {
-    if (isSalesPartnerAppSurface(pathname)) {
+    if (isSalesPartnerAppSurface(pathname) || isGrowthPartnerAppSurface(pathname)) {
       return "bootstrap";
     }
     return "platform";

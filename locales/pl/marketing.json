@@ -2000,6 +2000,14 @@
       "payment_failed": "Płatność nieukończona",
       "checkout_cancelled": "Kasa anulowana",
       "recovery_required": "Wymagane odzyskanie"
+    },
+    "activate": {
+      "title": "Aktywuj zakup",
+      "pending": "Płatność musi być potwierdzona, zanim przestrzeń będzie mogła się otworzyć.",
+      "redeem": "Aktywuj zakup",
+      "completeProfile": "Płatność jest potwierdzona. Uzupełnij profil, aby dokończyć aktywację.",
+      "closed": "Aktywacja nie jest dostępna, dopóki zakup nie zostanie potwierdzony.",
+      "continueCta": "Kontynuuj konfigurację"
     }
   },
   "guestReply": {
