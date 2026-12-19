@@ -28,7 +28,10 @@ import {
 } from "@/lib/app/account-profile/form-styles";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import type { CspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
-import { AppCountryStartGuidance } from "@/components/app/growth/AppCountryStartGuidance";
+import {
+  AppCountryStartGuidance,
+  type AppCountryStartGuidanceLabels,
+} from "@/components/app/growth/AppCountryStartGuidance";
 import { AccountPersonalEditor } from "./AccountPersonalEditor";
 import { AccountPayoutSection } from "./AccountPayoutSection";
 import { OfficialCustomerNumberValue } from "./OfficialCustomerNumberValue";
@@ -99,12 +102,24 @@ export function AppCustomerProfilePanel({
   locale,
   activeTab,
   bankLabels,
+  countryChoiceLabels,
 }: {
   view: AccountProfileView;
   labels: AccountProfileLabels;
   locale: string;
   activeTab: AccountProfileTab;
   bankLabels: CspBankPanelLabels;
+  countryChoiceLabels: Pick<
+    AppCountryStartGuidanceLabels,
+    | "chooseCountry"
+    | "countryLabel"
+    | "saveCountry"
+    | "saved"
+    | "saveFailed"
+    | "legalCountryNote"
+    | "disclaimer"
+    | "norwayHint"
+  >;
 }) {
   const name = fieldText(view.fullName, labels);
   const roleLabel = view.role ? labels.roles[view.role] : labels.notRegistered;
@@ -321,14 +336,7 @@ export function AppCustomerProfilePanel({
                   fallback: labels.countryStartFallback,
                   sourceChecked: labels.countryStartSourceChecked,
                   missingCountry: labels.countryStartMissingCountry,
-                  chooseCountry: labels.countryStartChooseCountry,
-                  countryLabel: labels.countryStartCountryLabel,
-                  saveCountry: labels.countryStartSaveCountry,
-                  saved: labels.countryStartSaved,
-                  saveFailed: labels.countryStartSaveFailed,
-                  legalCountryNote: labels.countryStartLegalNote,
-                  disclaimer: labels.countryStartDisclaimer,
-                  norwayHint: labels.countryStartNorwayHint,
+                  ...countryChoiceLabels,
                 }}
               />
             </div>

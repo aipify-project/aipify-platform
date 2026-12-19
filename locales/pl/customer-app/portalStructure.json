@@ -8044,15 +8044,7 @@
       "countryStartAskKompis": "Uzyskaj pomoc od Buddy",
       "countryStartFallback": "Oficjalne wskazówki dotyczące startu nie są jeszcze dostępne dla tego kraju. Buddy może pomóc znaleźć wiarygodne informacje publiczne.",
       "countryStartSourceChecked": "Źródło sprawdzone {date}",
-      "countryStartMissingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu.",
-      "countryStartChooseCountry": "Wybierz kraj",
-      "countryStartCountryLabel": "Kraj dla wskazówek dotyczących założenia firmy",
-      "countryStartSaveCountry": "Zapisz kraj",
-      "countryStartSaved": "Kraj zapisany",
-      "countryStartSaveFailed": "Nie udało się zapisać kraju. Spróbuj ponownie.",
-      "countryStartLegalNote": "Ten wybór kraju służy wyłącznie wskazówkom. Nie zmienia kraju zarejestrowanej firmy.",
-      "countryStartDisclaimer": "To są informacje ogólne. Podejmujesz własne decyzje i możesz skorzystać z kwalifikowanej pomocy. Aipify nie rejestruje firm i nie składa wniosków do urzędów.",
-      "countryStartNorwayHint": "W Norwegii możesz sprawdzić jednoosobową działalność i inne odpowiednie formy działalności w oficjalnych serwisach, takich jak Altinn i Brønnøysund Register Centre."
+      "countryStartMissingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu."
     },
     "workspaceDashboard": {
       "eyebrow": "Obszar roboczy",

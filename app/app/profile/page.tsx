@@ -33,8 +33,22 @@ export default async function CustomerProfilePage({
     redirect(`/login?next=${FOUNDATION_NAV_BINDINGS.accountProfile}`);
   }
 
-  const partnersDict = await getDictionary(locale, ["partnersPortal"]);
+  const [partnersDict, shellDict] = await Promise.all([
+    getDictionary(locale, ["partnersPortal"]),
+    getDictionary(locale, ["shell"]),
+  ]);
   const bankLabels = buildCspBankPanelLabels(createTranslator(partnersDict));
+  const shellT = createTranslator(shellDict);
+  const countryChoiceLabels = {
+    chooseCountry: shellT("shell.appGrowth.chooseCountry"),
+    countryLabel: shellT("shell.appGrowth.countryLabel"),
+    saveCountry: shellT("shell.appGrowth.saveCountry"),
+    saved: shellT("shell.appGrowth.saved"),
+    saveFailed: shellT("shell.appGrowth.saveFailed"),
+    legalCountryNote: shellT("shell.appGrowth.legalCountryNote"),
+    disclaimer: shellT("shell.appGrowth.disclaimer"),
+    norwayHint: shellT("shell.appGrowth.norwayHint"),
+  };
 
   return (
     // Match Kundeservice (`/app/support/requests`): pagePaddingX around pageWidth content.
@@ -56,6 +70,7 @@ export default async function CustomerProfilePage({
             locale={locale}
             activeTab={activeTab}
             bankLabels={bankLabels}
+            countryChoiceLabels={countryChoiceLabels}
           />
         </AppHubShell>
       </div>

@@ -7742,15 +7742,7 @@
       "countryStartAskKompis": "Obtener ayuda de Buddy",
       "countryStartFallback": "La orientación oficial para empezar aún no está disponible para este país. Buddy puede ayudarte a encontrar información pública fiable.",
       "countryStartSourceChecked": "Fuente comprobada {date}",
-      "countryStartMissingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio.",
-      "countryStartChooseCountry": "Elegir país",
-      "countryStartCountryLabel": "País para la orientación sobre creación de empresa",
-      "countryStartSaveCountry": "Guardar país",
-      "countryStartSaved": "País guardado",
-      "countryStartSaveFailed": "No se pudo guardar el país. Inténtelo de nuevo.",
-      "countryStartLegalNote": "Esta elección de país es solo orientativa. No cambia el país de una empresa registrada.",
-      "countryStartDisclaimer": "Esta es información general. Usted toma sus propias decisiones y puede buscar ayuda cualificada. Aipify no registra empresas ni envía solicitudes a las autoridades.",
-      "countryStartNorwayHint": "En Noruega puede consultar la empresa unipersonal y otras formas empresariales pertinentes a través de servicios oficiales como Altinn y el Registro de Brønnøysund."
+      "countryStartMissingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio."
     },
     "workspaceDashboard": {
       "eyebrow": "Espacio de trabajo",

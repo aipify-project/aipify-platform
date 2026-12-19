@@ -9110,15 +9110,7 @@
       "countryStartAskKompis": "Få hjælp af Kompis",
       "countryStartFallback": "Officiel opstartsvejledning er endnu ikke tilgængelig for dette land. Kompis kan hjælpe dig med at finde pålidelig offentlig information.",
       "countryStartSourceChecked": "Kilde kontrolleret {date}",
-      "countryStartMissingCountry": "Vælg dit land i profilen for at se officielle opstartskilder.",
-      "countryStartChooseCountry": "Vælg land",
-      "countryStartCountryLabel": "Land til vejledning om virksomhedsetablering",
-      "countryStartSaveCountry": "Gem land",
-      "countryStartSaved": "Land gemt",
-      "countryStartSaveFailed": "Landet kunne ikke gemmes. Prøv igen.",
-      "countryStartLegalNote": "Dette landevalg gælder kun vejledning. Det ændrer ikke landet for en registreret virksomhed.",
-      "countryStartDisclaimer": "Dette er generel information. Du træffer egne valg og kan søge kvalificeret hjælp. Aipify registrerer ikke virksomheder og sender ikke ansøgninger til myndigheder.",
-      "countryStartNorwayHint": "I Norge kan du undersøge enkeltmandsvirksomhed og andre relevante virksomhedsformer via officielle tjenester som Altinn og Brønnøysundregistrene."
+      "countryStartMissingCountry": "Vælg dit land i profilen for at se officielle opstartskilder."
     },
     "workspaceDashboard": {
       "eyebrow": "Arbejdsområde",

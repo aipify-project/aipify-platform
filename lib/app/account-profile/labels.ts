@@ -72,14 +72,6 @@ export type AccountProfileLabels = {
   countryStartFallback: string;
   countryStartSourceChecked: string;
   countryStartMissingCountry: string;
-  countryStartChooseCountry: string;
-  countryStartCountryLabel: string;
-  countryStartSaveCountry: string;
-  countryStartSaved: string;
-  countryStartSaveFailed: string;
-  countryStartLegalNote: string;
-  countryStartDisclaimer: string;
-  countryStartNorwayHint: string;
   personalFormNote: string;
   securityLoginBody: string;
   securityPrivacyBody: string;
@@ -191,14 +183,6 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     countryStartFallback: t(`${NS}.countryStartFallback`),
     countryStartSourceChecked: t(`${NS}.countryStartSourceChecked`),
     countryStartMissingCountry: t(`${NS}.countryStartMissingCountry`),
-    countryStartChooseCountry: t(`${NS}.countryStartChooseCountry`),
-    countryStartCountryLabel: t(`${NS}.countryStartCountryLabel`),
-    countryStartSaveCountry: t(`${NS}.countryStartSaveCountry`),
-    countryStartSaved: t(`${NS}.countryStartSaved`),
-    countryStartSaveFailed: t(`${NS}.countryStartSaveFailed`),
-    countryStartLegalNote: t(`${NS}.countryStartLegalNote`),
-    countryStartDisclaimer: t(`${NS}.countryStartDisclaimer`),
-    countryStartNorwayHint: t(`${NS}.countryStartNorwayHint`),
     personalFormNote: t(`${NS}.personalFormNote`),
     securityLoginBody: t(`${NS}.securityLoginBody`),
     securityPrivacyBody: t(`${NS}.securityPrivacyBody`),

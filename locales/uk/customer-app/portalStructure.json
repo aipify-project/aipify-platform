@@ -8044,15 +8044,7 @@
       "countryStartAskKompis": "Отримати допомогу від Buddy",
       "countryStartFallback": "Офіційні поради щодо старту для цієї країни ще недоступні. Buddy може допомогти знайти надійну публічну інформацію.",
       "countryStartSourceChecked": "Джерело перевірено {date}",
-      "countryStartMissingCountry": "Оберіть країну в профілі, щоб побачити офіційні джерела для старту.",
-      "countryStartChooseCountry": "Оберіть країну",
-      "countryStartCountryLabel": "Країна для порад щодо відкриття бізнесу",
-      "countryStartSaveCountry": "Зберегти країну",
-      "countryStartSaved": "Країну збережено",
-      "countryStartSaveFailed": "Не вдалося зберегти країну. Спробуйте ще раз.",
-      "countryStartLegalNote": "Цей вибір країни призначений лише для порад. Він не змінює країну зареєстрованої компанії.",
-      "countryStartDisclaimer": "Це загальна інформація. Ви ухвалюєте власні рішення і можете звернутися по кваліфіковану допомогу. Aipify не реєструє компанії і не подає заяви до органів влади.",
-      "countryStartNorwayHint": "У Норвегії ви можете ознайомитися з одноосібним підприємництвом та іншими відповідними формами бізнесу через офіційні сервіси, як-от Altinn і Brønnøysund Register Centre."
+      "countryStartMissingCountry": "Оберіть країну в профілі, щоб побачити офіційні джерела для старту."
     },
     "workspaceDashboard": {
       "eyebrow": "Робочий простір",

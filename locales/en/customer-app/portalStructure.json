@@ -9029,15 +9029,7 @@
       "countryStartAskKompis": "Get help from Buddy",
       "countryStartFallback": "Official start-up guidance is not available for this country yet. Buddy can help you find trusted public information.",
       "countryStartSourceChecked": "Source checked {date}",
-      "countryStartMissingCountry": "Choose your country in your profile to see official start-up sources.",
-      "countryStartChooseCountry": "Choose country",
-      "countryStartCountryLabel": "Country for business guidance",
-      "countryStartSaveCountry": "Save country",
-      "countryStartSaved": "Country saved",
-      "countryStartSaveFailed": "The country could not be saved. Try again.",
-      "countryStartLegalNote": "This country choice is for guidance only. It does not change a registered company country.",
-      "countryStartDisclaimer": "This is general information. You make your own decisions and can seek qualified advice. Aipify does not register companies or submit applications to authorities.",
-      "countryStartNorwayHint": "In Norway you can review sole proprietorship and other relevant business forms through official services such as Altinn and the Brønnøysund Register Centre."
+      "countryStartMissingCountry": "Choose your country in your profile to see official start-up sources."
     },
     "workspaceDashboard": {
       "eyebrow": "Workspace",
