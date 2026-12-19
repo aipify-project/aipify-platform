@@ -1,0 +1,117 @@
+# AIPIFY_AGENT_1_THEME_RUNTIME_AND_CROSS_TENANT_EXECUTION_V12_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false | CODE_LIVE=false
+Authorization: owner-sent V12 — YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1
+  + YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1 (after fixture PASS)
+SINGLE AGENT. No Stripe · No Production SQL · No auth.users · purchaseCtaAllowed=false
+
+========================================================================
+1) PREFLIGHT
+========================================================================
+Repo: aipify-project/aipify-platform
+Branch: agent/platform-customer-commercial-closure-v3-20261130
+HEAD: ea631943f2b31bda90011e105e865af4b837894f
+
+V11 docs ↔ Downloads MATCH (full):
+  RESULT 251ca0ca092ab524528abd370e7a1f6d842330fcc2c92b05ff8ef9813e1b2355
+  YES    f53c0242c58d4e1ad72617055e60c27ea2751e63cabf2a52cef3abfc88040398
+
+Fixture SHA MATCH:
+  950fa38dce34d5eaf22885f35a3326f6dea02531856758310228ff7517944ba4
+Plan SHA MATCH:
+  635b8f093e162f69e1fd07f14ae5667211d61b204757cf760c51cafad7bee41f
+theme-token-css (pre-edit V11): 7bb20029… · post-handoff-note: 3e778a5676b33fc849c6ab5500c91861d4d7df35c4f302a9c9939ce5bab48756
+
+========================================================================
+2) CROSS-TENANT FIXTURE E2E — PASS (new evidence) + CLEANUP
+========================================================================
+Applied one-shot execute_sql (not migration) to Staging auedugihkduoaikfusqe
+Actor JWT 629343fb-8774-4b81-a7f2-f61d97a82a8b · is_platform_admin=false
+Context organization_id=…0101 (never …0199) · actor_membership_foreign=0
+
+| Case | Result |
+|------|--------|
+| Upsert/get A aipify_classic | PASS |
+| Upsert A midnight_glass (licensed) | PASS |
+| Publish A public_appearance_theme_v1 | PASS |
+| Upsert B nordic_light (same org) | PASS |
+| Upsert B midnight_glass | DENY premium_requires_design_pack |
+| Get/upsert/publish F …0104 | DENY install_not_authorized (all three) |
+| Foreign appearance rows before/after | 0 → 0 (no mutation) |
+| Foreign deny payload keys | ok,error only (no org/theme/welcome leak) |
+| list_design_pack_site_entitlements(…0101) | entitledInstallIds=[…0102] only (not …0104) |
+| Public read A/F (no verified domain) | domain_not_bound (expected; no cross-site welcome leak) |
+
+Cleanup residue ALL 0 · actor_intact=true · V9 schema/RPCs retained · no auth.users create
+
+========================================================================
+3) PUBLIC CHAIN THEME RUNTIME — IMPLEMENTED (scoped)
+========================================================================
+Plan bytes verified 635b8f09… before edits.
+
+IN SCOPE CHANGED:
+  components/embed/WebsiteKompisEmbedWidget.tsx
+    SHA256: 4362d44794bc02788049221d079d8713b94551589cd69f3c38e63dc7f3a7205e
+    Fetches /api/embed/website-kompis/appearance · projectThemeTokensToCss
+    Applies surface/header/bubble/launcher/typography CSS vars · branding toggle
+    Published welcome overlay · Product of Aipify credit preserved
+    Ask/chat/retrieval/loader untouched
+
+IN SCOPE UNCHANGED (not required):
+  public/embed/website-kompis.js
+    SHA256: 6222ac692ebb36b31ee11a540b2a8bf04b72667486180631e26cec32ad5e7d20
+    (installId already passed via iframe — no loader change)
+
+OUTSIDE FREEZE (supporting):
+  app/api/embed/website-kompis/appearance/route.ts
+    SHA256: 712d77bbe42ce4f5088ae75e2509344eb76ef6e0913bc2aa8406c9687d6984de
+  lib/website-kompis-appearance/public-appearance-server.ts
+    SHA256: acb7641434f62be16a77d5d4e245de8af32c1ddc4b837e75a9c6256002c97cfc
+  runtime-consumption + DTO flags → publicVisitorWidgetReadsCoreSettings=true · widgetOperative=true
+
+Unit PASS:
+  theme-token-css-v1.test.ts · public-appearance-dto.test.ts · runtime-consumption.test.ts
+
+AUTH_UI: BLOCKED (Vercel SSO) — no browser visual PASS claimed
+Preview/public visual matrix / mobile / contrast: CODE_READY · VISUAL_QA_BLOCKED pending owner SSO
+No Production deploy of protected chain · CODE_LIVE=false
+No live public binding / publication in Production
+
+========================================================================
+4) COMMERCIAL / PRODUCTION (PREPARE ONLY)
+========================================================================
+Price 24900 NOK one_time ex VAT · per installation · Kompis Web required
+purchaseCtaAllowed=false
+Stripe / checkout / SP grant: NOT RUN
+Production qbcqoixhrvhnuwphefvw RO — sealed order unchanged (YES pack)
+No Staging subscriptions-safe twin on Production
+
+========================================================================
+REQUIREMENT MATRIX
+========================================================================
+| ID | Status |
+|----|--------|
+| V11 hash preflight | MATCH |
+| Cross-tenant fixture apply + E2E | PASS (new) |
+| Fixture cleanup | PASS residue 0 |
+| Public chain theme runtime code | PASS scoped implement |
+| website-kompis.js | UNCHANGED (hash frozen baseline) |
+| AUTH_UI / visual E2E | BLOCKED (SSO) |
+| Production SQL | PREPARED · NOT_RUN |
+| Stripe/SP | PREPARED · NOT_RUN |
+| CODE_LIVE | false |
+| COMPLETE | false |
+
+========================================================================
+OUTSTANDING OWNER ACTIONS
+========================================================================
+1. Owner SSO → AUTH_UI visual QA (APP Design Studio + public Preview, all 10 themes)
+2. Approve Production Design Pack SQL pack (YES tokens in YES pack) after visual evidence
+3. Stripe test → financial → bind → checkout (separate)
+4. YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1 after fixture reseed if SP needed
+5. Protected-chain Production deploy / merge only after green CI + explicit approval
+
+YES PACK:
+  docs/platform/AIPIFY_AGENT_1_THEME_RUNTIME_AND_CROSS_TENANT_EXECUTION_V12_YES_PACK.text
+
+COMPLETE=false
+END.

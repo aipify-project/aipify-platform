@@ -5,8 +5,10 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type FormEvent,
   type UIEvent,
 } from "react";
@@ -17,6 +19,11 @@ import {
   scrollCompanionChatToLatest,
   shouldAutoScrollCompanionChatOnUpdate,
 } from "@/lib/app/companion/companion-chat-scroll-policy";
+import {
+  projectAppearancePreviewToCss,
+  projectThemeTokensToCss,
+  type KompisThemeTokensV1,
+} from "@/lib/kompis-design-pack";
 import type { PublicCompanionAskResponse } from "@/lib/marketing/public-companion-ask";
 import type { WebsiteKompisAskFeedbackFields } from "@/lib/marketing/website-kompis-answer-feedback";
 import {
@@ -63,6 +70,14 @@ import {
 } from "@/components/embed/website-kompis-design-icons";
 import { WebsiteKompisAnswerActions } from "@/components/embed/WebsiteKompisAnswerActions";
 import "@/components/embed/website-kompis-design-v1.css";
+
+type PublicAppearanceEmbedPayload = {
+  ok?: boolean;
+  themeId?: string;
+  themeTokens?: KompisThemeTokensV1;
+  welcomeMessage?: string | null;
+  showBranding?: boolean;
+};
 
 type PublicAskPayload = PublicCompanionAskResponse & WebsiteKompisAskFeedbackFields;
 
@@ -250,6 +265,7 @@ export function WebsiteKompisEmbedWidget({
   const savedScrollTopRef = useRef<number | null>(null);
   const [metadata, setMetadata] = useState<CompanionLauncherIconEmbedConfig | null>(null);
   const [metadataState, setMetadataState] = useState<"loading" | "ready" | "error">("loading");
+  const [appearance, setAppearance] = useState<PublicAppearanceEmbedPayload | null>(null);
   const [uiLocale, setUiLocale] = useState<WebsiteKompisEmbedLocale>(locale);
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
@@ -389,11 +405,59 @@ export function WebsiteKompisEmbedWidget({
       }
     }
 
+    async function loadAppearance() {
+      try {
+        const params = new URLSearchParams({ installId, domain });
+        const response = await fetch(`/api/embed/website-kompis/appearance?${params.toString()}`);
+        if (!response.ok) {
+          if (!cancelled) setAppearance(null);
+          return;
+        }
+        const payload = (await response.json()) as PublicAppearanceEmbedPayload;
+        if (cancelled) return;
+        if (payload?.ok === true && payload.themeTokens) {
+          setAppearance(payload);
+        } else {
+          setAppearance(null);
+        }
+      } catch {
+        if (!cancelled) setAppearance(null);
+      }
+    }
+
     void loadMetadata();
+    void loadAppearance();
     return () => {
       cancelled = true;
     };
   }, [domain, installId, uiLocale]);
+
+  const themeCss = useMemo(() => {
+    if (appearance?.themeTokens) {
+      return projectThemeTokensToCss(appearance.themeTokens);
+    }
+    return projectAppearancePreviewToCss({ themeId: "aipify_classic" });
+  }, [appearance]);
+
+  const themeRootStyle = useMemo((): CSSProperties => {
+    const accent = themeCss.cssVars["--kompis-theme-accent"] ?? "#7C3AED";
+    return {
+      ...(themeCss.cssVars as CSSProperties),
+      ["--ak-purple" as string]: accent,
+      ["--ak-purple-dark" as string]: accent,
+      ["--ak-soft" as string]: themeCss.textOnDark
+        ? "rgba(248,250,252,0.08)"
+        : "color-mix(in srgb, var(--kompis-theme-accent) 12%, white)",
+      ["--ak-border" as string]: themeCss.textOnDark
+        ? "rgba(248,250,252,0.16)"
+        : "color-mix(in srgb, var(--kompis-theme-accent) 18%, #e5e1ef)",
+      ["--ak-ink" as string]: themeCss.textOnDark ? "#F8FAFC" : "#171927",
+      ["--ak-muted" as string]: themeCss.textOnDark ? "rgba(248,250,252,0.72)" : "#62647d",
+      ["--ak-radius" as string]: themeCss.cssVars["--kompis-theme-radius"] ?? "24px",
+      color: themeCss.panelStyle.color,
+      fontFamily: themeCss.cssVars["--kompis-theme-font"],
+    };
+  }, [themeCss]);
 
   useEffect(() => {
     resizeComposerTextarea(textareaRef.current);
@@ -668,24 +732,42 @@ export function WebsiteKompisEmbedWidget({
       : null;
   const lastMessageId = messages.at(-1)?.id;
 
+  const publishedWelcome =
+    typeof appearance?.welcomeMessage === "string" && appearance.welcomeMessage.trim()
+      ? appearance.welcomeMessage.trim()
+      : null;
+
   return (
     <div
       className={`relative bg-transparent ${
         open ? "h-full w-full" : "ml-auto mt-auto"
       }`}
+      data-kompis-theme-id={themeCss.themeId}
       style={
         open
-          ? undefined
+          ? themeRootStyle
           : {
+              ...themeRootStyle,
               width: WEBSITE_KOMPIS_EMBED_CLOSED_WIDTH_PX,
               height: WEBSITE_KOMPIS_EMBED_CLOSED_HEIGHT_PX,
             }
       }
     >
       {open ? (
-        <div className="ak-widget absolute inset-0">
-          <header className="ak-header">
-            <img className="ak-logo" src={DESIGN_LOGO_SRC} alt="Aipify" width={115} height={30} />
+        <div
+          className="ak-widget absolute inset-0"
+          data-kompis-theme-id={themeCss.themeId}
+          style={{
+            ...themeRootStyle,
+            backgroundColor: themeCss.panelStyle.backgroundColor as string,
+            boxShadow: themeCss.panelStyle.boxShadow as string,
+            borderRadius: themeCss.panelStyle.borderRadius as string | number,
+          }}
+        >
+          <header className="ak-header" style={themeCss.headerStyle}>
+            {appearance?.showBranding === false ? null : (
+              <img className="ak-logo" src={DESIGN_LOGO_SRC} alt="Aipify" width={115} height={30} />
+            )}
             <span className="ak-name">{labels.productName}</span>
             <div className="ak-controls">
               <button
@@ -725,7 +807,7 @@ export function WebsiteKompisEmbedWidget({
               <section className="ak-welcome">
                 <img className="ak-hero" src={DESIGN_AVATAR_SRC} alt="" width={136} height={136} />
                 <h1>{labels.greeting}</h1>
-                <p>{labels.greetingSupport}</p>
+                <p>{publishedWelcome ?? labels.greetingSupport}</p>
                 <div className="ak-quick-list">
                   {labels.quickActions.map((action) => (
                     <button
@@ -810,6 +892,9 @@ export function WebsiteKompisEmbedWidget({
                         dir="auto"
                         data-content-locale={
                           !isUser && "contentLocale" in message ? message.contentLocale : undefined
+                        }
+                        style={
+                          isUser ? themeCss.replyBubbleStyle : themeCss.visitorBubbleStyle
                         }
                       >
                         {renderMessageParagraphs(message.text)}
@@ -960,6 +1045,7 @@ export function WebsiteKompisEmbedWidget({
           aria-label={labels.open}
           title={labels.title}
           tabIndex={open ? -1 : 0}
+          style={themeCss.launcherStyle}
         >
           <img src={DESIGN_AVATAR_SRC} alt="" width={54} height={54} />
         </button>

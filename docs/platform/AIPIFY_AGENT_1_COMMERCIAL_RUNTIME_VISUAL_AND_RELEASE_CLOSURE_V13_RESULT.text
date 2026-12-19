@@ -1,0 +1,127 @@
+# AIPIFY_AGENT_1_COMMERCIAL_RUNTIME_VISUAL_AND_RELEASE_CLOSURE_V13_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false
+Authorization: owner-sent V13 WORK ORDER — NO new protected approvals
+SINGLE AGENT. No fixture reapply · No Stripe writes · No Production SQL · No grant execute
+
+========================================================================
+1) PREFLIGHT
+========================================================================
+Repo: aipify-project/aipify-platform
+Branch: agent/platform-customer-commercial-closure-v3-20261130
+HEAD (remote tip): ea631943f2b31bda90011e105e865af4b837894f
+Worktree: uncommitted V12 runtime + V13 prepare (NOT in HEAD deploy)
+
+V12 docs ↔ Downloads MATCH:
+  RESULT 89857094036b948d34c0207c242dca190192f33406b0017def24312b62d4f725
+  YES    b548b80dbddcc38e567e7a5b55eb32ec359e3582dba9f6526165220e99da7d36
+
+Loader website-kompis.js UNCHANGED vs freeze/V12:
+  6222ac692ebb36b31ee11a540b2a8bf04b72667486180631e26cec32ad5e7d20
+
+PR: none open for this head (gh pr list empty)
+Preview deploy (branch HEAD ea631943, READY):
+  https://aipify-platform-iz5z-ojbkam32x-unonight-platform-s-projects.vercel.app
+  Inspector: https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/Emdmtia3GpUy77TMWBrCSSzzq46r
+  NOTE: does NOT include uncommitted V12 theme-runtime widget/API — local working tree only
+
+V12 cross-tenant PASS + cleanup 0 retained (not re-run / not reapplied)
+Public runtime CODE PASS retained · CODE_LIVE=false · no Production protected deploy
+
+========================================================================
+2) RUNTIME QA
+========================================================================
+Shared mapping: projectThemeTokensToCss · theme_core_v1 (Agent 2 same contract)
+seasonalAutoPublish=false verified
+
+LOCAL_MOCK visual matrix (deterministic — NOT AUTH_UI_E2E / NOT browser screenshot):
+  docs/platform/local-mocks/design_pack_theme_visual_matrix_v13.LOCAL_MOCK.json
+    SHA256 7ae8f543a3194cbd910150486f0b199993619de3a309a73dc9d2bc7187795c20
+  docs/platform/local-mocks/design_pack_theme_visual_matrix_v13.LOCAL_MOCK.html
+    SHA256 629db8a461bd5c8fd63c87b5735c799dbebf35230feabb6812f4005c3947dbdc
+  Evidence: all 10 themes pairwise differentiated · reducedMotionSafe=true · unit PASS
+
+AUTH_UI_E2E: BLOCKED — Vercel SSO · no bypass · no visual PASS claimed
+Public chat regression: not re-exercised against live host (no Production / no customer data)
+
+Owner click paths (exact existing Preview — SSO required):
+  Base: https://aipify-platform-iz5z-ojbkam32x-unonight-platform-s-projects.vercel.app
+  1) /app/explore
+  2) /app/website-kompis/appearance
+  3) /app/website-kompis/design-studio
+  Local mock HTML (no SSO): file://…/docs/platform/local-mocks/design_pack_theme_visual_matrix_v13.LOCAL_MOCK.html
+  (open from repo path above)
+
+Protected chain: no new scope · no merge · no Production deploy
+
+========================================================================
+3) PRODUCTION RELEASE PACK (RO verified)
+========================================================================
+Production qbcqoixhrvhnuwphefvw RO:
+  by_install=false · published_by_install=false · site_ent=false
+  subscriptions=true · public_appearance_rpc=false · theme_core_fn=false
+Do NOT apply Staging subscriptions-safe twin.
+
+Candidate hashes MATCH V12 YES:
+  appearance 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+  grants     d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+  theme sch  54efc53292d217277fe27ab0a709608461defee5fbeb76f2fc8204055ed339b2
+  theme rpc  d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+  site write de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+  site grant 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+
+Order: appearance → grants → theme schema → theme RPCs → site writer → grants
+Stop if: ACL/grant fail · unexpected existing objects without proof · subscriptions-safe twin requested
+Rollback: reverse grant revoke → drop new RPCs/tables only if unused · retain history
+
+Protected runtime Production release requires SEPARATE token naming exact commit/diff after visual QA.
+Publish live requires SEPARATE YES_APPEARANCE_PUBLISH_LIVE.
+
+========================================================================
+4) PRODUCT CENTER / STRIPE (prepare + sealed plan)
+========================================================================
+purchaseCtaAllowed=false (COMMERCIAL_RUNTIME_MASTER + DESIGN_PACK_PRODUCT)
+Price policy: 24900 NOK minor ex VAT one_time · per installation · Kompis Web required
+No hardcoded UI price · learnMoreHref=/app/explore · manageHref=/app/website-kompis/design-studio
+
+NEW seal: lib/kompis-design-pack/design-pack-stripe-test-plan-v13.ts
+  SHA256 1ea729d41ef8c0a02627c86d6efccfe5d649672cdd7018a48d0ca8f1ac0a5996
+  Test-mode product/price scope · signed webhook · idempotency · refund/revoke · receipt
+  No Stripe writes this round · no invented price_/prod_ IDs
+
+G1 company visual check: still open · no G2
+
+========================================================================
+5) SALES PARTNER (prepare)
+========================================================================
+Core Starter requirement mapping verified:
+  maxActiveSellers=10 · priceAmountMajorNokExVat=499 (catalog still Core-authoritative)
+
+NEW seal: lib/app-commerce/sales-partner-admin-grant-e2e-v13.ts
+  SHA256 7539f2f2e1f697dd322d521b6aba1bc21686adbc347cae70680b4152d7f94cb4
+  Unit PASS · dryRun prepare · executeEnabled=false
+  Target org …0101 · capacity 10 · admin_manual · sp-admin-grant-e2e-v6-0101
+  Depends on fixture reseed YES (cleaned) · no grant execution · no CSP mix
+
+========================================================================
+CODE_LIVE BY LANE
+========================================================================
+| Lane | CODE_LIVE |
+|------|-----------|
+| Cross-tenant fixture | n/a (PASS retained, cleaned) |
+| Public theme runtime (uncommitted) | false |
+| Appearance API (uncommitted) | false |
+| Product/Stripe | false (prepare) |
+| SP admin grant | false (prepare) |
+| Production SQL | false |
+
+COMPLETE=false
+
+========================================================================
+OUTSTANDING OWNER ACTIONS (short)
+========================================================================
+See YES pack — AUTH_UI SSO first, then Production/Stripe/SP/protected-release tokens.
+
+YES PACK:
+  docs/platform/AIPIFY_AGENT_1_COMMERCIAL_RUNTIME_VISUAL_AND_RELEASE_CLOSURE_V13_YES_PACK.text
+
+END.

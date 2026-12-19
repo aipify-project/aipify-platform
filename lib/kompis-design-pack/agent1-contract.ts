@@ -45,11 +45,26 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
   openYesIds: {
     appearancePerSiteSql: "YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL",
     siteScopedEntitlementWriter: "YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1",
+    orgContextSubscriptionsSafe:
+      "YES_STAGING_GET_APP_ORGANIZATION_CONTEXT_SUBSCRIPTIONS_SAFE_V1",
+    appearanceOrgContextFixture: "YES_STAGING_DESIGN_PACK_APPEARANCE_ORG_CONTEXT_FIXTURE_V1",
+    themeCoreSql: "YES_STAGING_DESIGN_PACK_THEME_CORE_V1_SQL",
+    themeCoreRpcs: "YES_STAGING_DESIGN_PACK_THEME_CORE_V1_RPCS",
+    publicChainThemeRuntime: "YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1",
     stripeBind: "YES_DESIGN_PACK_STRIPE_BIND",
     checkoutLive: "YES_DESIGN_PACK_CHECKOUT_LIVE",
     adminTestGrant: "YES_DESIGN_PACK_ADMIN_TEST_GRANT",
     financialTest: "YES_DESIGN_PACK_FINANCIAL_TEST",
   },
+  themeCoreContractPath: "lib/kompis-design-pack/theme-core-contract-v1.ts" as const,
+  themeCoreSqlCandidatePath:
+    "docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1.sql" as const,
+  themeCoreRpcsCandidatePath:
+    "docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1_rpcs.sql" as const,
+  orgContextSubscriptionsSafePath:
+    "docs/platform/sql-candidates/get_app_organization_context_subscriptions_safe_staging_v1.sql" as const,
+  productValueGap:
+    "Premium Design Studio tiles currently collapse to accent_token only until theme_core_v1 ships end-to-end" as const,
   siteEntitlementCandidatePath:
     "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql" as const,
   siteEntitlementGrantsPath:
