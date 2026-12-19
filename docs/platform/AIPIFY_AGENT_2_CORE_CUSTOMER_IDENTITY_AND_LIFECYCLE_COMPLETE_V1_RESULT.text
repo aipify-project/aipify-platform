@@ -9,6 +9,11 @@ COMPANY_GUIDANCE_LIVE=false
 PLATFORM_CONTENT_PROPAGATION_PASS=false
 STAGING_CORE_APPLIED=true
 PRODUCTION_CORE_APPLIED=false
+PRODUCTION_RECATEGORIZE_APPLIED=true
+PRODUCTION_CLEANUP_APPLIED=false
+LEFTOVER_TEST_IDENTITY_GONE=false
+BEDRIFTSYSTEM_IDENTITY_GONE=false
+CLEAN_REGISTRATION_READY=false
 
 Solution
 Ordinary identity code from PR #1187 is already on main: personal APP workspace without a company, seller entry without organization-missing, Platform Customer Success operating default, Super Admin lifecycle UI with pending Core gate.
@@ -88,10 +93,25 @@ Logical identity snapshot taken immediately before remaining apply. Latest compl
 Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger.
 Follow-up YES remains required for recategorize V2 and seller-preserving cleanup V2. Next registration must not start until leftover auth, membership, growth-partner profile, and leftover company are gone.
 
+Follow-up apply 19.12.2026
+YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_FOLLOWUP_V1 executed after unchanged checksum, target, preserved-row, shared-relation, Staging-gate, and backup checks.
+Checksums matched the approved follow-up pack:
+- production_internal_website_staging_recategorize_v2.sql cb7f30b442674ae823fead2a7f629a804598415184fe6ea9b4a76d5d6bf9f808
+- production_internal_website_staging_recategorize_v2.rollback.sql 0d0707e40795d5b7bd82899da779dd4e1922a3b6fb8632e231b1d2fcb5946b41
+- production_unused_test_account_cleanup_v2.sql 2717c911976ce62bf10811d1e935c7fd9808261a24f03795316835c53f159ae6
+- production_unused_test_account_cleanup_v2.recovery.sql 0273043e93ccdd4f026ca79045285c8c085a8eb9bcb5fa12fe4a199413b782c9
+Owner-approved leftover identity remained the verified leftover auth/company IDs. Live Bedriftsystem-domain match was that leftover identity only. Eight unused customer targets were unchanged. No targeted company or user was shared with a preserved customer. Platform admins remained 3. Three suspended seller relations remained.
+Fresh completed logical backup was taken immediately before apply: schema, data, and role dumps completed 2026-12-19T18:03:07Z. Latest completed physical backup remains 2026-12-19T05:26:11Z. PITR disabled. WAL-G enabled. Restore-point endpoint was unavailable. Physical backup cannot be triggered on demand.
+Apply results:
+1. Unchanged recategorize V2 applied. AIP-000003 environment_type is internal. Domain count remains 1. Status remains active. Immutable trigger is enabled.
+2. Unchanged cleanup V2 failed closed. The customer delete cascaded to immutable trust audit rows on unused fixture AIP-000045. That fixture was used as the earlier Production lifecycle persist/restore test. The DO block aborted. Post-failure counts remain customers 11, auth users 18, company users 13, companies 25, seller relations 3, invoices 1. The eight unused customer targets remain. Leftover auth, leftover company, leftover membership, and leftover growth-partner profile remain. Trust audit immutable trigger remains enabled. Preserved AIP-000001/000002/000003 remain active. Paying-customer invoice and subscriptions remain.
+The leftover Bedriftsystem test identity is not completely gone. Clean registration is not ready. Next registration must wait until leftover auth, membership, growth-partner profile, and leftover company are deleted.
+A follow-up cleanup V3 pack is required. V3 deletes only unused fixture trust audit rows, re-enables the immutable trigger, then continues the same seller-preserving deletes. Preserved customer audit history is not deleted.
+
 Cleanup status
-Production: lifecycle, success, and registry candidates applied. Recategorize and unused cleanup held after verification. Follow-up pack required.
+Production: lifecycle, success, registry, and recategorize V2 applied. Unused cleanup V2 failed closed on immutable trust audit rows. Follow-up cleanup V3 pack required.
 Staging: applied. 4 unused fixtures deleted. Remaining commercial fixture preserved. Two onboarding fixtures remain held pending unused-proof.
-Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Unchanged cleanup candidate was not applied because Academy owners overlap preserved seller relations.
+Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Leftover identity remains because cleanup V2 failed closed. Clean registration is not ready.
 
 Staging / Production gates
 Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger. Those Production-only replacements were not invented on Staging. Representative environment remains Production live reads.
@@ -110,14 +130,18 @@ Verification so far
 - Production latest completed physical backup at recheck: 2026-12-19T05:26:11Z.
 - Production lifecycle runtime checks passed and unused fixture was restored.
 - OVERALL_COMPLETE remains false until the full customer journey and administration actually work.
-- PRODUCTION_CORE_APPLIED remains false because recategorize and unused cleanup are not applied.
+- PRODUCTION_CORE_APPLIED remains false because unused cleanup is not applied.
+- PRODUCTION_RECATEGORIZE_APPLIED is true. AIP-000003 is internal and the immutable trigger is enabled.
+- LEFTOVER_TEST_IDENTITY_GONE and CLEAN_REGISTRATION_READY remain false.
 
 OPEN
-1. Owner YES for follow-up Production recategorize and seller-preserving cleanup
+1. Owner YES for Production cleanup V3 that removes unused fixture trust audit rows, then deletes the eight unused customers and leftover identity while preserving seller relations
 2. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
 3. Agent 3 free-customer writer/license candidate before free accounts receive a customer row without a paid subscription
 4. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish
 5. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
 6. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces
+7. Agent 1 seller relations remain three suspended partners. Agent 3 Production writers remain absent. Agent 7 remaining certificate stays on a suspended partner that cleanup V3 must preserve.
+
 
 Welcome/security onboarding remains queued.
