@@ -17,6 +17,7 @@ CI success, HTTP 200, and deployment Ready are not functional completion.
 
 CURRENT RELEASE
 origin/main at Staging start: f5c93ace2bdb63ba027f92130d4d990f87ac279e
+Corrected candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
 Agent 3 ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
 Protected Production SQL applied: none
 Production read-only after Staging: ensure_direct_free_aipify_customer absent, list_published_app_growth_recommendations absent, accept_organization_employee_invitation absent, seller invite email bind absent, website_kompis Free active rows = 0.
