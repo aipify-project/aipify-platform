@@ -367,6 +367,17 @@ export type SalesPartnerCommercialLabels = {
   productCommissionVariantsAddValue: string;
   productCommissionVariantsGenerate: string;
   productCommissionVariantsNoValues: string;
+  productCommissionVariantsSku: string;
+  productCommissionVariantsPrice: string;
+  productCommissionVariantsCommissionInherit: string;
+  productCommissionVariantsAvailable: string;
+  productCommissionPublish: string;
+  productCommissionPublished: string;
+  productCommissionNeedsPriceCommission: string;
+  productCommissionSaveFailed: string;
+  productCommissionArchiveConfirmTitle: string;
+  productCommissionArchiveConfirmBody: string;
+  productCommissionArchived: string;
   productCommissionImageUrl: string;
   productCommissionImageHint: string;
   productCommissionShortDescription: string;
@@ -1564,6 +1575,25 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productCommissionVariantsAddValue: t(`${NS}.productCommission.variantsAddValue`),
     productCommissionVariantsGenerate: t(`${NS}.productCommission.variantsGenerate`),
     productCommissionVariantsNoValues: t(`${NS}.productCommission.variantsNoValues`),
+    productCommissionVariantsSku: t(`${NS}.productCommission.variantsSku`),
+    productCommissionVariantsPrice: t(`${NS}.productCommission.variantsPrice`),
+    productCommissionVariantsCommissionInherit: t(
+      `${NS}.productCommission.variantsCommissionInherit`,
+    ),
+    productCommissionVariantsAvailable: t(`${NS}.productCommission.variantsAvailable`),
+    productCommissionPublish: t(`${NS}.productCommission.publish`),
+    productCommissionPublished: t(`${NS}.productCommission.published`),
+    productCommissionNeedsPriceCommission: t(
+      `${NS}.productCommission.needsPriceCommission`,
+    ),
+    productCommissionSaveFailed: t(`${NS}.productCommission.saveFailed`),
+    productCommissionArchiveConfirmTitle: t(
+      `${NS}.productCommission.archiveConfirmTitle`,
+    ),
+    productCommissionArchiveConfirmBody: t(
+      `${NS}.productCommission.archiveConfirmBody`,
+    ),
+    productCommissionArchived: t(`${NS}.productCommission.archived`),
     productCommissionImageUrl: t(`${NS}.productCommission.imageUrl`),
     productCommissionImageHint: t(`${NS}.productCommission.imageHint`),
     productCommissionShortDescription: t(`${NS}.productCommission.shortDescription`),

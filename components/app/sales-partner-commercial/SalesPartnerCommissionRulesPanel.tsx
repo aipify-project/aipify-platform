@@ -14,7 +14,6 @@ import {
 } from "@/components/app/sales-partner-commercial/settings/SalesPartnerSettingsChrome";
 import {
   defaultMerchantCommissionRuleDraft,
-  MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED,
   validateMerchantCommissionRuleDraft,
   type MerchantCommissionMode,
   type MerchantCommissionRuleDraft,
@@ -30,6 +29,7 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
   const [persisted, setPersisted] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [writesActivated, setWritesActivated] = useState(false);
 
   const split = useMemo(
     () =>
@@ -53,8 +53,10 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
         const data = (await res.json().catch(() => null)) as {
           rule?: MerchantCommissionRuleDraft;
           persisted?: boolean;
+          writesActivated?: boolean;
         } | null;
         if (cancelled) return;
+        setWritesActivated(data?.writesActivated === true);
         if (data?.rule) {
           setRule({ ...defaultMerchantCommissionRuleDraft(), ...data.rule });
           setPersisted(data.persisted === true);
@@ -98,7 +100,7 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
         if (data.rule) setRule({ ...defaultMerchantCommissionRuleDraft(), ...data.rule });
         setNotice(labels.commissionRuleSaved);
       } else {
-        setNotice(labels.commissionRuleSaveBlocked);
+        setNotice(writesActivated ? labels.retry : labels.commissionRuleSaveBlocked);
       }
     } finally {
       setSaving(false);
@@ -131,14 +133,14 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
         description={labels.commissionRuleSubtitle}
         icon={Percent}
         statusLabel={
-          MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+          writesActivated
             ? persisted
               ? labels.settingsBadgeReady
               : labels.settingsBadgeDraft
             : labels.settingsBadgeRequiresActivation
         }
         statusKind={
-          MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+          writesActivated
             ? persisted
               ? "completed"
               : "waiting"
@@ -157,7 +159,7 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
         <p className="text-xs text-[color:var(--aipify-text-muted)]">
           {persisted ? labels.commissionRulePersistedHint : labels.commissionRuleUnsetHint}
         </p>
-        {!MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED ? (
+        {!writesActivated ? (
           <SettingsGatedCallout
             title={labels.settingsBadgeRequiresActivation}
             body={labels.commissionRuleSaveBlocked}
@@ -276,21 +278,15 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
           <SettingsActionFooter
             note={
               notice ??
-              (!MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
-                ? labels.commissionRuleSaveBlocked
-                : undefined)
+              (!writesActivated ? labels.commissionRuleSaveBlocked : undefined)
             }
           >
             <button
               type="button"
-              disabled={saving || !MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED}
+              disabled={saving || !writesActivated}
               onClick={() => void onSave()}
               className="inline-flex min-h-9 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-              title={
-                !MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
-                  ? labels.commissionRuleSaveBlocked
-                  : undefined
-              }
+              title={!writesActivated ? labels.commissionRuleSaveBlocked : undefined}
             >
               {labels.save}
             </button>

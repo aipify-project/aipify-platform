@@ -24,6 +24,23 @@ Keep **`AIPIFY_USE_TURBOPACK=1` / TURBOPACK=1**. Do not flip to webpack to clear
 
 ---
 
+## Permanent LIVE delivery rule (owner 19.12.2026)
+
+Everything built must be connected, functionally working, and LIVE in Production. Local-only, Preview-only, “coming soon”, or “not activated” is not delivery.
+
+IMPLEMENT → connect to Core → connect every relevant consumer → verify real function → merge → LIVE in Production → customer use.
+
+- A task is not done because a component, route, SQL candidate, flag, local test, Preview, PR, or CI is green. Done means a working function in the correct Production, with data, storage, rights, distribution, buttons, confirmations, and next steps connected.
+- Do not ship “coming soon” / “not activated” for finished promised functions, empty handlers, mock data, blind fallbacks, dead links, false-success buttons, or local functions missing server/Core/consumer integration. If a promised function still has a technical activation lock, finish the real dependency; do not only change the copy or hide the problem.
+- Do not show unfinished or unlicensed capabilities as active when license, role, approval, course, terms, or payment is actually missing. Tell the customer the concrete next step. Never bypass security gates to satisfy this rule.
+- Release ordinary changes when required CI is green. Both Production Vercel projects (`aipify-platform` and `aipify-platform-iz5z`) must be Ready on the intended main commit and live aliases `app.aipify.ai` and `aipify.ai`.
+- Protected SQL/RLS/grants, sensitive flags, env/secrets, Stripe/finance writes, Auth-policy, protected data/role mutations, real email sends, and binding Production publish still require exact owner YES. This rule is not YES for those actions.
+- Speak to the customer. Keep icon, layout, and copy standards.
+
+Canonical always-applied references: [.cursor/rules/enterprise-polish.mdc](./.cursor/rules/enterprise-polish.mdc) · [.cursor/rules/aipify-global-design-standard.mdc](./.cursor/rules/aipify-global-design-standard.mdc)
+
+---
+
 ## Permanent Aipify Global Design Standard (mandatory)
 
 **Owner decision: 04.12.2026.** Consolidates Light Enterprise, Enterprise Design & Communication, and the Global Design System contract. All future APP / customer-facing UI work must follow this standard automatically. Design control is part of ordinary acceptance before a task is declared done.
