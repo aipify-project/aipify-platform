@@ -13,27 +13,52 @@ Feature owner: PLATFORM for seller admin; CUSTOMER APP consumers read
 the same eligibility helper.
 V4 document is not YES for protected SQL.
 
-Ordinary repair commit:
-  e64d606d6de16ecc6d2eab4842bef11a1f67fad1
-  branch agent1/platform-seller-approval-lifecycle-v4-20261219
-origin/main at branch start after rebase:
+Ordinary repair:
+  PR #1212
+  merge 1a543d7fde47a3b40a5c3d24952d2fac5217464a
+  feature commit e64d606d6de16ecc6d2eab4842bef11a1f67fad1
+origin/main before merge:
   ea50700e7 Merge pull request #1211
 
 V3 applied SQL and variants flag were not replayed.
+
+======================================================================
+PRODUCTION LIVE
+======================================================================
+Both Production projects Ready on merge 1a543d7fd:
+  aipify-platform     dpl_EzNtQ76bQonS3ic1ddurkiByRj2e  alias app.aipify.ai
+  aipify-platform-iz5z dpl_7rjghMycCBUXbuU4AePAr7iCa72Q alias aipify.ai
+
+Unauthenticated Production smoke 19.12.2026 17:12 UTC:
+  GET  /platform/sellers
+       307 -> /login?next=/platform/sellers
+  GET  /platform/sellers/applications/00000000-0000-4000-8000-000000000001
+       307 -> login with the same next path, both aliases
+  GET  /api/platform/sellers/public-applications
+       401 Unauthorized
+  GET  /api/platform/sellers/public-applications/[id]
+       401 Unauthorized
+  POST /api/platform/sellers/public-applications/decide
+       401 Unauthorized
+Routes exist. Unauth smoke is not authenticated owner proof.
+
+Browser session opened /platform/sellers and landed on Platform login.
+No Platform admin session was available. VISUAL_QA_BLOCKED for
+authenticated UI. Owner journey NOT_RUN.
 
 ======================================================================
 READ-ONLY PRODUCTION FACTS
 ======================================================================
 Application reference and customer registry number are different IDs.
 The submitted application is stored on growth_partner_app_profiles.
-partner_status=certification_required, certification_status=pending.
+Post-merge recheck: partner_status=certification_required,
+certification_status=pending. Owner application was not approved.
 Linked customer registry row is cancelled / marked removed.
 Membership exists as growth_partner:active.
 Public certified profile count remains 0.
-Decide RPC absent on Production and Staging.
+Decide RPC still absent on Production and Staging.
 Production list RPC present. Staging list RPC absent.
 Production public link resolver has no approval/certification gate.
-Owner application was not approved.
 
 SEL reference is derived from the profile id.
 AIP number is customers.customer_number.
@@ -66,20 +91,27 @@ Cancelled registry / profile restore remains Agent 2.
 
 Competing writer: open PR #1146 is not merged and is not used.
 
+Local tests:
+  review / view / contract / certification-gate: 11 pass
+  published-content seller state: ok
+  tsc --noEmit: pass
+
 ======================================================================
 PROTECTED PACK
 ======================================================================
 docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_YES_PACK.text
-SQL not applied.
+Bound to feature commit e64d606d6de16ecc6d2eab4842bef11a1f67fad1
+SQL not applied. Awaiting exact owner YES, Staging first.
 
 ======================================================================
 ACCEPTANCE
 ======================================================================
 PLATFORM_APPLICATION_REVIEW_PASS=BLOCKED
-  Ordinary queue/detail code is committed. CODE_LIVE and authenticated
-  Platform review are not yet verified on Production aliases.
+  Ordinary queue code is LIVE. Authenticated Platform review is not
+  verified. Login required.
 PLATFORM_APPLICATION_DETAIL_PASS=BLOCKED
-  Detail route is committed. Authenticated owner open is not yet verified.
+  Detail route is LIVE and auth-gated. Authenticated owner open is
+  not verified.
 PLATFORM_DECISION_PERSIST_PASS=BLOCKED
   Writer RPC absent. Decide API fail-closes. No owner decision executed.
 SEPARATE_APPROVAL_CERTIFICATION_GATES_PASS=PARTIAL
@@ -89,26 +121,27 @@ SELLER_ELIGIBILITY_CORE_CONNECTED=BLOCKED
   TS consumers are dual-gated. Core link resolver is not.
 SELLER_NOTIFICATION_STATUS_SYNC_PASS=PARTIAL
   Existing received-mail is prior owner evidence. Bell now loads public
-  applications in ordinary code. Duplicate unread events remain Agent 3.
-  Decision mail is not sent by Agent 1.
+  applications in ordinary LIVE code. Duplicate unread events remain
+  Agent 3. Decision mail is not sent by Agent 1.
 OLD_IDENTITY_CLEANUP_SAFE=BLOCKED
   New application reused a cancelled registry number still named in old
   cleanup candidates. Agent 1 did not run those scripts.
 AIPIFY_SELLER_OWNER_E2E=NOT_RUN
 MERCHANT_V3_OWNER_E2E=NOT_RUN
-CODE_LIVE=false
+CODE_LIVE=true
 OVERALL_COMPLETE=false
 
 A1 BLOCKED pending live authenticated review of the existing application.
-A2 PARTIAL ordinary code; LIVE not verified.
-A3 PARTIAL ordinary detail; cancelled registry warning shown; restore is Agent 2.
+A2 PARTIAL ordinary LIVE code; authenticated queue not verified.
+A3 PARTIAL ordinary detail LIVE; cancelled registry warning shown;
+   restore is Agent 2.
 A4 BLOCKED writer absent; approval also blocked while registry is cancelled.
 A5 NOT_RUN Staging writes.
 A6 BLOCKED Agent 3 welcome / Agent 7 Academy.
-A7 PARTIAL ordinary dual-gate; Core link gate pending YES.
+A7 PARTIAL ordinary dual-gate LIVE; Core link gate pending YES.
 A8 BLOCKED both gates plus remaining product/terms gates.
 A9 BLOCKED Agent 2 cleanup exclusions.
-A10 PARTIAL bell ordinary code; dedupe Agent 3.
+A10 PARTIAL bell ordinary LIVE code; dedupe Agent 3.
 A11 PARTIAL fail-closed decide API; negative Staging after YES.
 A12 NOT_RUN authenticated reload.
 A13 NOT_RUN Production owner journey.
@@ -116,10 +149,13 @@ A14 NOT_RUN merchant V3 owner acceptance remains open.
 A15 PASS no competing Agent 1 motor; PR #1146 left unmerged.
 
 ======================================================================
-OWNER TEST AFTER LIVE + YES
+OWNER TEST AFTER LOGIN
 ======================================================================
-Do not approve unless the owner chooses to.
-1. Sign in to Platform and open /platform/sellers
+Do not approve unless the owner chooses to. Writer YES is still required
+before a decision can persist. Approval also stays closed while the
+linked registry row is cancelled.
+
+1. Sign in to Platform at https://app.aipify.ai/login?next=%2Fplatform%2Fsellers
 2. Confirm Applications to review includes the waiting public application
 3. Open the application and check submitted company/contact fields
 4. Confirm approval stays closed while the registry row is cancelled
