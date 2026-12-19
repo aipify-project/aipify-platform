@@ -5,7 +5,7 @@ This pack is a request only. It is not an owner YES.
 Protected SQL is not applied. Staging first, then a separate Production YES.
 
 Previous immutable pack commit: 74f42d532c1fc5a2134e7d04b3edf5698bf2ce80
-Current candidate commit: pending this ordinary revision
+Current candidate commit: cb7d694e163a128d6fab207fa9915e3fd388551f
 SQL files revised for Staging and Production apply safety
 Branch: agent3/registration-free-license-staging-safe-v2
 
@@ -54,13 +54,13 @@ Effect: authenticated APP users can read published Platform announcements that i
 YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1
 Forward: supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.sql
 SHA256: f315109ad291a5882343d9b82dc9ff010fb1611bd385fb20b0cdc081c5a1cef2
-Link: pending commit blob after this ordinary revision
+Link: https://github.com/aipify-project/aipify-platform/blob/cb7d694e163a128d6fab207fa9915e3fd388551f/supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.sql
 Verify: supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.verify.sql
 SHA256: 75188f684189b6770575169e1cab5b4591d1fb5e3b0ab35f12b5e352802b38ad
-Link: pending commit blob after this ordinary revision
+Link: https://github.com/aipify-project/aipify-platform/blob/cb7d694e163a128d6fab207fa9915e3fd388551f/supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.verify.sql
 Recovery: supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.recovery.sql
 SHA256: 5faf14ee53716e93a1fbc73b39562e801af5003d9d9a4ec5b9594ef94eda8d77
-Link: pending commit blob after this ordinary revision
+Link: https://github.com/aipify-project/aipify-platform/blob/cb7d694e163a128d6fab207fa9915e3fd388551f/supabase/migrations/candidates/20261219140000_direct_free_kompis_web_customer_v1.recovery.sql
 Effect: verified direct free identity can receive one real customer relation and one active Kompis Web Free license on the existing tenant_modules register. Empty website, company, and org number are allowed. No domain, installation, invoice, Stripe customer, paid subscription, or fake company name is created on apply. Seller-only, merchant seller, and invited identities are skipped. Paid and lifetime plans are preserved. Staging currently lacks handle_new_auth_user; the candidate skips that replace when the function is absent and adds website_kompis plan columns if missing. The candidate also adds tenant_modules mode, settings, and enabled_at when those columns are absent, and it updates a placeholder company name without writing companies.updated_at. Production overview lists Free rows with setup status unconnected when no website is linked. The previous hashes d2461ec1, 4a2add0c, and 5faf14ee are superseded by this apply-safety revision. Recovery hash is unchanged.
 
 5. Public seller operations center runtime and GP public link certification gate
