@@ -17,7 +17,7 @@ export default async function PublicCertificateVerifyPage({ params }: PageProps)
   const dict = await getDictionary(locale, ["common", "partnersPortal"]);
   const t = createTranslator(dict);
   const p = "partnersPortal.certifiedSalesPartner.verify";
-  const result = await verifyCspCertificatePublic(certificateId);
+  const result = await verifyCspCertificatePublic(certificateId, locale);
 
   const statusTitle =
     result.status === "valid"
@@ -30,12 +30,15 @@ export default async function PublicCertificateVerifyPage({ params }: PageProps)
 
   const statusBody =
     result.status === "valid"
-      ? t(`${p}.validBody`)
+      ? result.issuerKind === "company"
+        ? t(`${p}.validBodyCompany`).replace("{issuer}", result.issuer)
+        : t(`${p}.validBody`)
       : result.status === "revoked"
         ? t(`${p}.revokedBody`)
         : result.status === "unavailable"
           ? t(`${p}.unavailableBody`)
           : t(`${p}.notFoundBody`);
+  const showIdentity = result.status === "valid" || result.status === "revoked";
 
   const tone =
     result.status === "valid"
@@ -48,7 +51,9 @@ export default async function PublicCertificateVerifyPage({ params }: PageProps)
     <AuthLayout
       appName={t("common.appName")}
       title={t(`${p}.pageTitle`)}
-      subtitle={t(`${p}.pageSubtitle`)}
+      subtitle={
+        result.issuerKind === "company" ? t(`${p}.pageSubtitleCompany`) : t(`${p}.pageSubtitle`)
+      }
       alignTop
       wide
     >
@@ -59,44 +64,48 @@ export default async function PublicCertificateVerifyPage({ params }: PageProps)
         <h2 className="mt-2 text-xl font-semibold tracking-tight">{statusTitle}</h2>
         <p className="mt-2 text-sm leading-relaxed">{statusBody}</p>
 
-        <dl className="mt-6 grid gap-4 sm:grid-cols-2">
-          <div>
-            <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
-              {t(`${p}.product`)}
-            </dt>
-            <dd className="mt-1 text-sm font-medium">{result.productLabel}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
-              {t(`${p}.certificateId`)}
-            </dt>
-            <dd className="mt-1 break-all font-mono text-sm">{result.certificateId || "—"}</dd>
-          </div>
-          {result.issuedOn ? (
+        {showIdentity ? (
+          <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
-                {t(`${p}.issuedOn`)}
+                {t(`${p}.product`)}
               </dt>
-              <dd className="mt-1 text-sm font-medium">{result.issuedOn}</dd>
+              <dd className="mt-1 text-sm font-medium">{result.productLabel}</dd>
             </div>
-          ) : null}
-          {result.holderInitials ? (
             <div>
               <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
-                {t(`${p}.holder`)}
+                {t(`${p}.certificateId`)}
               </dt>
-              <dd className="mt-1 text-sm font-medium">{result.holderInitials}</dd>
+              <dd className="mt-1 break-all font-mono text-sm">{result.certificateId || "—"}</dd>
             </div>
-          ) : null}
-          <div className="sm:col-span-2">
-            <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
-              {t(`${p}.issuer`)}
-            </dt>
-            <dd className="mt-1 text-sm font-medium">
-              {result.issuer} · {t(`${p}.orgNumber`)} {result.orgNumber} · {result.country}
-            </dd>
-          </div>
-        </dl>
+            {result.issuedOn ? (
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
+                  {t(`${p}.issuedOn`)}
+                </dt>
+                <dd className="mt-1 text-sm font-medium">{result.issuedOn}</dd>
+              </div>
+            ) : null}
+            {result.holderInitials ? (
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
+                  {t(`${p}.holder`)}
+                </dt>
+                <dd className="mt-1 text-sm font-medium">{result.holderInitials}</dd>
+              </div>
+            ) : null}
+            <div className="sm:col-span-2">
+              <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
+                {t(`${p}.issuer`)}
+              </dt>
+              <dd className="mt-1 text-sm font-medium">
+                {result.issuer} · {t(`${p}.orgNumber`)} {result.orgNumber} · {result.country}
+              </dd>
+            </div>
+          </dl>
+        ) : (
+          <p className="mt-6 break-all font-mono text-sm">{result.certificateId || "—"}</p>
+        )}
       </div>
 
       <p className="mt-6 text-center text-sm text-[#687086]">

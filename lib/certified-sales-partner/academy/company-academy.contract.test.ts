@@ -50,6 +50,9 @@ test("company certificate ids fit the public verify pattern and never use Aipify
   assert.equal(meta.productName, "Merchant Product Course");
   assert.equal(meta.issuerKind, "company");
   assert.equal(meta.logoAssetName, null);
+  assert.equal(meta.logoUrl, null);
+  assert.match(meta.productLabel, /Example Merchant AS/);
+  assert.doesNotMatch(meta.productLabel, /Aipify/);
 });
 
 test("company certificate metadata fails closed without org number", () => {

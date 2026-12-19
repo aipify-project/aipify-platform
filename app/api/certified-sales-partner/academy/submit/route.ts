@@ -22,6 +22,8 @@ import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partne
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { submitCompanyAcademyExam } from "@/lib/certified-sales-partner/academy/company-exam";
 import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
+import { loadCallerPassedCertificate } from "@/lib/certified-sales-partner/academy/caller-certificate";
+import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 
@@ -125,30 +127,46 @@ export async function POST(request: Request) {
       let certificate: ReturnType<typeof buildCertificateMeta> | null = null;
       if (certificationPersisted) {
         try {
-          const overview = await callCspRpc(supabase, "csp_get_partner_overview");
-          const parsed = overview.ready ? parsePartnerOverview(overview.data) : null;
+          const passedCert = await loadCallerPassedCertificate({
+            supabase,
+            authUserId: user.id,
+            productKey,
+            locale,
+          });
           const displayName = await resolveCertificateRecipientForUser({
             supabase,
             user,
-            partnerDisplayName: parsed?.displayName ?? null,
+            partnerDisplayName: passedCert?.partnerDisplayName ?? null,
           });
+          const identity = passedCert?.issuerOrganizationId
+            ? await resolveAuthorizedCompanyIssuerIdentity(passedCert.issuerOrganizationId)
+            : null;
           const issuer = resolveCertificateIssuerFromCatalog({
             productKey,
-            issuer: company.course.catalogCourse.issuer,
+            issuer: identity
+              ? {
+                  kind: "company",
+                  legalName: identity.legalName,
+                  organizationNumber: identity.organizationNumber,
+                  country: identity.country,
+                  logoUrl: identity.logoUrl,
+                }
+              : company.course.catalogCourse.issuer,
           });
-          if (displayName && parsed?.partnerId && issuer) {
+          if (displayName && passedCert && issuer) {
             certificate = buildCertificateMeta(
               {
                 fullName: displayName,
-                passedAt: new Date(),
+                passedAt: passedCert.passedAt,
                 locale,
                 productId: productKey,
-                certificateId: deriveCspCertificateId(parsed.partnerId, productKey),
+                certificateId: passedCert.certificateId,
               },
               {
                 company: issuer,
                 issuerKind: issuer.kind,
                 logoAssetName: issuer.logoAssetName,
+                logoUrl: issuer.logoUrl,
                 productName: company.course.catalogCourse.title,
               },
             );

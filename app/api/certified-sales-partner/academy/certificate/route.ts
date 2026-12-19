@@ -1,28 +1,18 @@
 import { NextResponse } from "next/server";
 import {
   buildCertificateMeta,
-  callCspRpc,
-  deriveCspCertificateId,
-  failClosedJson,
   isAcademyProductId,
-  parsePartnerOverview,
 } from "@/lib/certified-sales-partner";
-import {
-  resolveCertificateIssuer,
-  resolveCertificateIssuerFromCatalog,
-} from "@/lib/certified-sales-partner/academy/certificate-issuer";
+import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { buildCertificatePdfText } from "@/lib/certified-sales-partner/academy/certificate-pdf";
-import {
-  buildEligibleAcademyCatalog,
-  CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC,
-} from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
-import { enrichEligibleAcademyCatalogCompanyIssuers } from "@/lib/certified-sales-partner/academy/enrich-company-issuer";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import {
   isAcademyCertificateProductKey,
   isCompanyAcademyProductKey,
 } from "@/lib/certified-sales-partner/academy/product-key";
+import { loadCallerPassedCertificate } from "@/lib/certified-sales-partner/academy/caller-certificate";
+import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 
 function pdfResponse(bytes: Uint8Array, certificateId: string, company: boolean) {
@@ -43,8 +33,8 @@ function pdfResponse(bytes: Uint8Array, certificateId: string, company: boolean)
 /**
  * Certificate download — `GET /api/certified-sales-partner/academy/certificate[?id=&locale=&product_key=]`.
  *
- * LIVE ISSUE requires a Core certification row. Company tracks never fall back to Aipify branding
- * or the Kompis Web product key.
+ * LIVE ISSUE requires a Core certification row owned by the authenticated seller.
+ * Company tracks never fall back to Aipify branding or the Kompis Web product key.
  */
 export async function GET(request: Request) {
   try {
@@ -85,58 +75,48 @@ export async function GET(request: Request) {
       return pdfResponse(await buildCertificatePdfText(meta), meta.certificateId, false);
     }
 
-    const overview = await callCspRpc(supabase, "csp_get_partner_overview");
-    if (!overview.ready) {
-      const closed = failClosedJson(overview);
-      return NextResponse.json(closed.body, { status: closed.status });
-    }
-    const parsed = parsePartnerOverview(overview.data);
-    const passed = parsed.certifications.find(
-      (c) => c.productKey === productKey && c.status === "passed" && c.passedAt !== null,
-    );
-    if (!passed || !passed.passedAt || !parsed.partnerId) {
+    const passed = await loadCallerPassedCertificate({
+      supabase,
+      authUserId: user.id,
+      productKey,
+      locale,
+    });
+    if (!passed) {
       return NextResponse.json({ error: "certification_not_passed" }, { status: 403 });
     }
 
     const fullName = await resolveCertificateRecipientForUser({
       supabase,
       user,
-      partnerDisplayName: parsed.displayName,
+      partnerDisplayName: passed.partnerDisplayName,
     });
     if (!fullName) {
       return NextResponse.json({ error: "recipient_name_unavailable" }, { status: 503 });
     }
 
-    const certificateId = deriveCspCertificateId(parsed.partnerId, productKey);
-    if (requestedId !== null && requestedId !== certificateId) {
+    if (requestedId !== null && requestedId !== passed.certificateId) {
       return NextResponse.json({ error: "certificate_not_found" }, { status: 404 });
     }
 
     let issuer = resolveCertificateIssuer({ productKey });
-    let productName: string | null = null;
+    let productName: string | null = passed.courseTitle;
     if (!issuer) {
-      let corePayload: unknown = null;
-      try {
-        const { data, error } = await supabase.rpc(CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC, {
-          p_locale: locale,
-        });
-        if (!error && data != null) corePayload = data;
-      } catch {
-        corePayload = null;
+      if (!passed.issuerOrganizationId) {
+        return NextResponse.json({ error: "issuer_unavailable" }, { status: 503 });
       }
-      const catalog = await enrichEligibleAcademyCatalogCompanyIssuers(
-        buildEligibleAcademyCatalog({
-          locale,
-          blurbs: { kompis_web: "", kompis_bedrift: "", sales_partner: "" },
-          corePayload: corePayload ?? undefined,
-        }),
-      );
-      const course = catalog.courses.find((c) => c.productKey === productKey);
-      productName = course?.title ?? null;
-      issuer = resolveCertificateIssuerFromCatalog({
+      const identity = await resolveAuthorizedCompanyIssuerIdentity(passed.issuerOrganizationId);
+      issuer = resolveCertificateIssuer({
         productKey,
-        issuer: course?.issuer ?? null,
+        companyIssuer: identity
+          ? {
+              legalCompanyName: identity.legalName,
+              organizationNumber: identity.organizationNumber ?? "",
+              country: identity.country ?? "",
+            }
+          : null,
+        companyLogoUrl: identity?.logoUrl ?? null,
       });
+      productName = passed.courseTitle;
     }
     if (!issuer) {
       return NextResponse.json({ error: "issuer_unavailable" }, { status: 503 });
@@ -147,12 +127,13 @@ export async function GET(request: Request) {
         passedAt: passed.passedAt,
         locale,
         productId: productKey,
-        certificateId,
+        certificateId: passed.certificateId,
       },
       {
         company: issuer,
         issuerKind: issuer.kind,
         logoAssetName: issuer.logoAssetName,
+        logoUrl: issuer.logoUrl,
         productName,
       },
     );

@@ -4,7 +4,12 @@
  * Returns minimal public fields only (no bank, commission, email, or private partner data).
  */
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { academyCertificateTitle, isAcademyProductId } from "./product-labels";
+import {
+  academyCertificateTitle,
+  companyCertificateTitle,
+  isAcademyProductId,
+} from "./product-labels";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { CSP_CERTIFICATE_ID_PATTERN, parseCspCertificateId } from "./certificate";
 import { resolveCertificateIssuer } from "./certificate-issuer";
 import { isAcademyCertificateProductKey } from "./product-key";
@@ -24,6 +29,7 @@ export type CspPublicCertificateVerification = {
   issuedOn: string | null;
   /** Privacy-limited display name (initials) when valid; never full legal name on public page. */
   holderInitials: string | null;
+  issuerKind: "platform" | "company" | null;
 };
 
 function initialsFromName(name: string): string {
@@ -41,10 +47,17 @@ function initialsFromName(name: string): string {
  * Uses direct partner+product lookup — no table scan.
  * Supports platform Academy tracks and authorized company product keys.
  */
+function normalizeVerifyLocale(locale: string | undefined): Locale {
+  if (locale && (LOCALES as readonly string[]).includes(locale)) return locale as Locale;
+  return DEFAULT_LOCALE;
+}
+
 export async function verifyCspCertificatePublic(
   certificateId: string,
+  localeInput?: string,
 ): Promise<CspPublicCertificateVerification> {
   const id = certificateId.trim();
+  const locale = normalizeVerifyLocale(localeInput);
   const empty = {
     certificateId: id,
     productLabel: "",
@@ -53,6 +66,7 @@ export async function verifyCspCertificatePublic(
     country: "",
     issuedOn: null as string | null,
     holderInitials: null as string | null,
+    issuerKind: null as "platform" | "company" | null,
   };
 
   if (!CSP_CERTIFICATE_ID_PATTERN.test(id)) {
@@ -68,6 +82,7 @@ export async function verifyCspCertificatePublic(
   let issuerOrg = "";
   let issuerCountry = "";
   let productLabel = "";
+  let issuerKind: "platform" | "company" | null = null;
 
   if (isAcademyProductId(parsed.productKey)) {
     const issuer = resolveCertificateIssuer({ productKey: parsed.productKey });
@@ -75,7 +90,8 @@ export async function verifyCspCertificatePublic(
     issuerLegal = issuer.legalCompanyName;
     issuerOrg = issuer.organizationNumber;
     issuerCountry = issuer.country;
-    productLabel = academyCertificateTitle(parsed.productKey, "en");
+    productLabel = academyCertificateTitle(parsed.productKey, locale);
+    issuerKind = "platform";
   } else {
     const course = await loadPublishedCoreCourse({
       productKey: parsed.productKey,
@@ -91,7 +107,8 @@ export async function verifyCspCertificatePublic(
     issuerLegal = identity.legalName;
     issuerOrg = identity.organizationNumber;
     issuerCountry = identity.country;
-    productLabel = `Certified – ${course.title} · ${identity.legalName}`;
+    productLabel = companyCertificateTitle(course.title, identity.legalName, locale);
+    issuerKind = "company";
   }
 
   const base = {
@@ -102,6 +119,7 @@ export async function verifyCspCertificatePublic(
     country: issuerCountry,
     issuedOn: null as string | null,
     holderInitials: null as string | null,
+    issuerKind,
   };
 
   try {

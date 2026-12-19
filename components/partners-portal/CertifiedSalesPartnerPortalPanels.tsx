@@ -671,11 +671,29 @@ export function CertifiedSalesPartnerCertificationsPanel({
   const certifiedProductKeys = rows
     .filter((row) => row.status === "passed" && typeof row.productKey === "string" && row.productKey.length > 0)
     .map((row) => row.productKey as string);
-  const partnerActive = ["approved", "active", "certified"].includes(portal.overview.partnerStatus ?? "");
+  const partnerActive = ["approved", "active", "certified", "in_academy"].includes(
+    portal.overview.partnerStatus ?? "",
+  );
+  const partnerId = portal.overview.partnerId;
+  const verifyUrlByProductKey: Record<string, string> = {};
+  if (partnerId) {
+    for (const productKey of certifiedProductKeys) {
+      verifyUrlByProductKey[productKey] =
+        `https://app.aipify.ai/partners/academy/verify/${encodeURIComponent(`${productKey}-${partnerId}`)}`;
+    }
+  }
+  const hasPlatformCert = certifiedProductKeys.some(
+    (key) => key === "kompis_web" || key === "kompis_bedrift" || key === "sales_partner",
+  );
+  const companyIssuerName =
+    certifiedProductKeys
+      .map((key) => issuerByProductKey[key])
+      .find((issuer) => issuer?.kind === "company")?.name ?? null;
   const activeLink = portal.links.find((link) => link.active && link.code);
-  const salesLink = activeLink?.code
-    ? `https://aipify.ai/p/${encodeURIComponent(activeLink.code)}/kompis_web?channel=referral_link&lang=${encodeURIComponent(locale)}`
-    : null;
+  const salesLink =
+    hasPlatformCert && activeLink?.code
+      ? `https://aipify.ai/p/${encodeURIComponent(activeLink.code)}/kompis_web?channel=referral_link&lang=${encodeURIComponent(locale)}`
+      : null;
 
   return (
     <div className="space-y-6">
@@ -713,7 +731,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
                           {lookup(labels.status, row.status)}
                         </Pill>
                       </td>
-                      <td className={TD}>{row.score === null ? "—" : `${row.score}%`}</td>
+                      <td className={TD}>{row.score === null ? "" : `${row.score}%`}</td>
                       <td className={TD}>{formatDate(row.passedAt, locale)}</td>
                       <td className={TD}>
                         {passed && row.productKey ? (
@@ -749,11 +767,17 @@ export function CertifiedSalesPartnerCertificationsPanel({
         certificationActive={certifiedProductKeys.length > 0}
         partnerActive={partnerActive}
         partnerName={portal.overview.displayName ?? ""}
-        companyName={portal.overview.legalBusinessName ?? portal.overview.displayName ?? ""}
+        companyName={
+          companyIssuerName ??
+          (hasPlatformCert
+            ? portal.overview.legalBusinessName ?? portal.overview.displayName ?? ""
+            : "")
+        }
         productLabel={names.kompis_web ?? "Buddy Web"}
         certifiedProductKeys={certifiedProductKeys}
         issuerByProductKey={issuerByProductKey}
         productLabelByKey={titleByProductKey}
+        verifyUrlByProductKey={verifyUrlByProductKey}
         locale={locale}
         salesLink={salesLink}
       />

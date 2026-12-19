@@ -11,6 +11,7 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import {
   academyCertificateTitle,
   academyProductDisplayName,
+  companyCertificateTitle,
   isAcademyProductId,
 } from "./product-labels";
 import { isAcademyCertificateProductKey } from "./product-key";
@@ -53,6 +54,8 @@ export type CspCertificateMeta = {
   issuerKind: "platform" | "company";
   /** Asset under academy/assets when present; null → text-only issuer header (no Aipify logo). */
   logoAssetName: string | null;
+  /** Company issuer HTTPS URL or private storage path. Never used for platform tracks. */
+  logoUrl: string | null;
 };
 
 export type CspCertificateInput = {
@@ -141,6 +144,7 @@ export type BuildCertificateMetaOptions = {
   company?: CspCertificateIssuerSource;
   issuerKind?: "platform" | "company";
   logoAssetName?: string | null;
+  logoUrl?: string | null;
   /** Company tracks: catalog/course title. Never used to relabel platform tracks. */
   productName?: string | null;
   productLabel?: string | null;
@@ -183,6 +187,10 @@ export function buildCertificateMeta(
       : issuerKind === "platform"
         ? "aipify-logo-dark.png"
         : null;
+  const logoUrl =
+    issuerKind === "company" && typeof options.logoUrl === "string" && options.logoUrl.trim()
+      ? options.logoUrl.trim()
+      : null;
 
   const orgNumber = (company.organizationNumber ?? "").trim();
   if (!orgNumber) throw new Error(CSP_CERTIFICATE_BLOCKED.orgNumberMissing);
@@ -219,7 +227,8 @@ export function buildCertificateMeta(
 
   const companyProductName = (options.productName ?? "").trim() || productId;
   const companyProductLabel =
-    (options.productLabel ?? "").trim() || `Certified – ${companyProductName} · ${issuer}`;
+    (options.productLabel ?? "").trim() ||
+    companyCertificateTitle(companyProductName, issuer, locale);
 
   return {
     fullName,
@@ -239,6 +248,7 @@ export function buildCertificateMeta(
     verifyPath: `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${certificateId}`,
     issuerKind,
     logoAssetName,
+    logoUrl,
   };
 }
 

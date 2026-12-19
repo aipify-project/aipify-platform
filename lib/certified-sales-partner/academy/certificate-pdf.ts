@@ -17,6 +17,7 @@ import {
   toPdfSafeText,
   type CspCertificateMeta,
 } from "./certificate";
+import { loadCompanyCertificateLogo } from "./certificate-logo";
 import { formatExamPassedAtDisplay } from "./exam-result-display";
 
 const ASSETS_DIR = join(
@@ -147,7 +148,7 @@ async function embedQrPng(pdfDoc: PDFDocument, verifyUrl: string) {
   const png = await QRCode.toBuffer(verifyUrl, {
     type: "png",
     width: 160,
-    margin: 1,
+    margin: 2,
     errorCorrectionLevel: "M",
     color: { dark: "#1e2337", light: "#ffffff" },
   });
@@ -223,6 +224,7 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
   let headerBottom = PAGE_HEIGHT - MARGIN - 28;
   const logoName = meta.logoAssetName?.trim() || null;
   const allowAipifyLogo = meta.issuerKind !== "company";
+  let drewLogo = false;
   if (logoName && (allowAipifyLogo || logoName !== "aipify-logo-dark.png")) {
     try {
       const logo = await pdfDoc.embedPng(loadAsset(logoName));
@@ -235,10 +237,32 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
         height: logoHeight,
       });
       headerBottom = PAGE_HEIGHT - MARGIN - 28 - logoHeight;
+      drewLogo = true;
     } catch {
-      headerBottom = drawCentered(page, meta.issuer, 14, bold, PAGE_HEIGHT - MARGIN - 40, INK);
+      drewLogo = false;
     }
-  } else {
+  }
+  if (!drewLogo && meta.issuerKind === "company") {
+    const remote = await loadCompanyCertificateLogo(meta.logoUrl);
+    if (remote) {
+      try {
+        const logo = remote.kind === "png" ? await pdfDoc.embedPng(remote.bytes) : await pdfDoc.embedJpg(remote.bytes);
+        const logoWidth = 128;
+        const logoHeight = Math.min(56, (logo.height / logo.width) * logoWidth);
+        page.drawImage(logo, {
+          x: (PAGE_WIDTH - logoWidth) / 2,
+          y: PAGE_HEIGHT - MARGIN - 28 - logoHeight,
+          width: logoWidth,
+          height: logoHeight,
+        });
+        headerBottom = PAGE_HEIGHT - MARGIN - 28 - logoHeight;
+        drewLogo = true;
+      } catch {
+        drewLogo = false;
+      }
+    }
+  }
+  if (!drewLogo) {
     headerBottom = drawCentered(page, meta.issuer, 14, bold, PAGE_HEIGHT - MARGIN - 40, INK);
   }
 

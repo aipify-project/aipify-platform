@@ -853,9 +853,11 @@
     "verify": {
       "pageTitle": "Certificate verification",
       "pageSubtitle": "Confirm that a Certified Aipify Sales Partner certificate is valid.",
+      "pageSubtitleCompany": "Confirm that a company-issued seller certificate is valid.",
       "statusLabel": "Status",
       "validTitle": "Valid certificate",
       "validBody": "This certificate was issued by Aipify Group AS after a server-verified product assessment.",
+      "validBodyCompany": "This certificate was issued by {issuer} after a server-verified product assessment.",
       "revokedTitle": "Certificate revoked",
       "revokedBody": "This certificate is no longer active. Sales rights for the product are blocked when revocation applies.",
       "notFoundTitle": "Certificate not found",
