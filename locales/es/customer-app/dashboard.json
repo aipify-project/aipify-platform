@@ -857,10 +857,10 @@
     "overviewLate": "Todo parece estable. No se requiere ninguna acción crítica."
   },
   "presence": {
-    "title": "Presencia Centro comercial",
+    "title": "Centro de presencia",
     "subtitle": "Garantía profesional de que Aipify está monitoreando sistemas aprobados y preparando recomendaciones.",
     "loading": "Aipify está preparando tu espacio de trabajo…",
-    "empty": "La actividad de presencia aparecerá como Aipify admite su organización.",
+    "empty": "La actividad de presencia aparecerá cuando Aipify apoye a su organización.",
     "statusTitle": "Estado de presencia",
     "statusActive": "Monitoreo activo.",
     "statusDescription": "Aipify está observando sistemas aprobados y preparando recomendaciones.",
@@ -871,7 +871,7 @@
       "healthScore": "Puntuación de salud del sistema",
       "recommendations": "Recomendaciones activas",
       "pendingActions": "Acciónes pendientes",
-      "companionStatus": "Companion Status interino"
+      "companionStatus": "Estado de Buddy"
     },
     "sections": {
       "briefing": "Reunión informativa ejecutiva",
@@ -879,9 +879,9 @@
       "feed": "Actualizaciones ejecutivas"
     },
     "noEvents": "Aún no hay eventos de presencia.",
-    "executiveCenter": "Open Executive Centro",
-    "desktopCompanion": "Companión de escritorio",
-    "commandCenter": "Open Executive Centro",
+    "executiveCenter": "Abrir centro ejecutivo",
+    "desktopCompanion": "Buddy de escritorio",
+    "commandCenter": "Abrir centro ejecutivo",
     "categories": {
       "support": "Soporte",
       "automation": "Automatización",
@@ -3438,7 +3438,7 @@
     "subtitle": "Fuente central de la verdad para la memoria organizativa — confiable, propiedad de los inquilinos alimentando Aipify Support, Admin Assistant, y cada respuesta Aipify aprobada.",
     "loading": "Preparación de la visión general del conocimiento...",
     "aipifyCore": "Aipify Core",
-    "organizationWorkspace": "Organization y Espacios de trabajo",
+    "organizationWorkspace": "Organización y espacios de trabajo",
     "identityPermissions": "Identidad y Permisos",
     "kcSelfKnowledge": "Autoconocimiento del centro de conocimiento",
     "knowledgeEngine": "Centro de conocimientos",
@@ -3702,7 +3702,7 @@
     "compliance": "Cumplimiento",
     "humanOversight": "Supervisión humana",
     "selfLove": "Auto Amor",
-    "organizationWorkspace": "Organización Workspace",
+    "organizationWorkspace": "Espacio de trabajo de la organización",
     "overall_score": "Readiness generales",
     "delegated_admins": "Delegados Admins",
     "approval_chains": "Cadenas de aprobación",
@@ -5162,7 +5162,7 @@
     "principles": "Principios"
   },
   "organizationWorkspaceEngine": {
-    "title": "Organization y Espacios de trabajo",
+    "title": "Organización y espacios de trabajo",
     "subtitle": "Organización → Workspace → Usuarios → Roles → Permisos — contextos operativos aislados dentro de su arrendatario.",
     "loading": "Preparación de espacio de trabajo vista...",
     "engineTitle": "Organization y Workspace Engine",

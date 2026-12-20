@@ -105,40 +105,40 @@
     "transformationChangeCenterLink": "Transformationsændringscenter"
   },
   "presence": {
-    "title": "Presence center",
-    "subtitle": "What Aipify has been doing while you focus on your business.",
-    "loading": "Forbereder presence activity overview…",
-    "empty": "Presence activity will appear as Aipify works in the background.",
+    "title": "Tilstedeværelsescenter",
+    "subtitle": "Professionel bekræftelse af, at Aipify overvåger godkendte systemer og forbereder anbefalinger.",
+    "loading": "Aipify forbereder dit arbejdsområde…",
+    "empty": "Tilstedeværelsesaktivitet vises, når Aipify understøtter organisationen.",
     "sections": {
-      "briefing": "Morning briefing",
+      "briefing": "Ledelsesbriefing",
       "timeline": "Aktivitetstidslinje",
       "feed": "Eksekutivopdateringer"
     },
-    "noEvents": "Ingen tilstedeværelse. e",
-    "commandCenter": "Open Command Center",
+    "noEvents": "Ingen tilstedeværelsesbegivenheder endnu.",
+    "commandCenter": "Åbn ledelsescenter",
     "categories": {
       "support": "Kundeservice",
-      "automation": "Automation",
-      "approval": "Approval",
-      "health": "Health",
-      "update": "Update",
-      "presence": "Presence",
-      "skill": "Skill"
+      "automation": "Automatisering",
+      "approval": "Godkendelse",
+      "health": "Sundhed",
+      "update": "Opdatering",
+      "presence": "Tilstedeværelse",
+      "skill": "Færdighed"
     },
-    "statusTitle": "Tilstedeværelse",
-    "statusActive": "Overvågning.",
+    "statusTitle": "Tilstedeværelsesstatus",
+    "statusActive": "Overvåger aktivt.",
     "statusDescription": "Aipify observerer godkendte systemer og forbereder anbefalinger.",
     "lastUpdated": "Senest opdateret",
     "lastUpdatedValue": "2 minutter siden",
-    "companionActive": "Active",
+    "companionActive": "Aktiv",
     "metrics": {
-      "healthScore": "System Health Score",
+      "healthScore": "Systemsundhedsscore",
       "recommendations": "Aktive anbefalinger",
       "pendingActions": "Afventer handlinger",
-      "companionStatus": "Kompanionstatus"
+      "companionStatus": "Kompis-status"
     },
-    "executiveCenter": "Åbn forretningscenter",
-    "desktopCompanion": "Desktop Kompis"
+    "executiveCenter": "Åbn ledelsescenter",
+    "desktopCompanion": "Skrivebords-Kompis"
   },
   "recommendations": {
     "title": "Recommendations",
