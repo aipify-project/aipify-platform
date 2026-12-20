@@ -10,7 +10,7 @@ export function buildSellerApplicationLabels(
     greeting: t(`${ns}.greeting`),
     greetingFallback: t(`${ns}.greetingFallback`),
     statusLabel: t(`${ns}.statusLabel`),
-    pendingStatus: t(`${ns}.statuses.pending`),
+    pendingStatus: t("customerApp.portalStructure.accountProfile.applicationUnderReview"),
     referenceLabel: t(`${ns}.referenceLabel`),
     companyLabel: t(`${ns}.companyLabel`),
     companyUnavailable: t(`${ns}.companyUnavailable`),

@@ -13,6 +13,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { buildCspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
 import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
+import { sellerApplicationDisplayStatusLabel } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { redirect } from "next/navigation";
@@ -47,13 +48,7 @@ export default async function CustomerProfilePage({
   }
   if (view.relationship.sellerStatus.value) {
     const statusKey = view.relationship.sellerStatus.value;
-    const statusLabel =
-      statusKey === "pending" || statusKey === "under_review"
-        ? labels.applicationUnderReview
-        : t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
-    view.relationship.sellerStatus.value = statusLabel.startsWith("customerApp.")
-      ? labels.applicationUnderReview
-      : statusLabel;
+    view.relationship.sellerStatus.value = sellerApplicationDisplayStatusLabel(statusKey, t);
   }
 
   const [partnersDict, shellDict] = await Promise.all([

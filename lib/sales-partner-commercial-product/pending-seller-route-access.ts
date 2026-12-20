@@ -63,3 +63,17 @@ export function sellerApplicationVisibleStatusKey(status: string | null | undefi
   const value = (status ?? "pending").trim().toLowerCase() || "pending";
   return REVIEW_DISPLAY_AS_PENDING.has(value) ? "pending" : value;
 }
+
+/** Pending review uses the same customer label as profile and sidebar. */
+export function sellerApplicationDisplayStatusLabel(
+  statusKey: string,
+  t: (key: string) => string,
+): string {
+  if (statusKey === "pending" || statusKey === "under_review") {
+    const underReview = t("customerApp.portalStructure.accountProfile.applicationUnderReview");
+    if (!underReview.startsWith("customerApp.")) return underReview;
+  }
+  const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+  if (!statusLabel.startsWith("customerApp.")) return statusLabel;
+  return t("customerApp.portalStructure.accountProfile.applicationUnderReview");
+}

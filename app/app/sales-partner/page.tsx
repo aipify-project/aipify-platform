@@ -20,7 +20,10 @@ import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-product/seller-application-labels";
 import { sellerApplicationPanelView } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
-import { sellerApplicationVisibleStatusKey } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
+import {
+  sellerApplicationDisplayStatusLabel,
+  sellerApplicationVisibleStatusKey,
+} from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -41,15 +44,11 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
       const t = createTranslator(dict);
       const view = sellerApplicationPanelView(profile);
       const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
-      const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+      const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
       return (
         <SellerApplicationStatusPanel
           labels={buildSellerApplicationLabels(t)}
-          statusLabel={
-            statusLabel.startsWith("customerApp.")
-              ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
-              : statusLabel
-          }
+          statusLabel={statusLabel}
           locale={locale}
           {...view}
         />
@@ -78,16 +77,12 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
     if (profile) {
       const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
-      const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+      const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
       return (
         <div className="space-y-6">
           <SellerApplicationStatusPanel
             labels={buildSellerApplicationLabels(t)}
-            statusLabel={
-              statusLabel.startsWith("customerApp.")
-                ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
-                : statusLabel
-            }
+            statusLabel={statusLabel}
             locale={locale}
             {...sellerApplicationPanelView(profile)}
           />

@@ -8971,9 +8971,9 @@
       "cancelledTitle": "Rejestr sprzedawcy jest anulowany",
       "cancelledBody": "Ten rejestr sprzedawcy pozostaje anulowany. Ta strona go nie przywraca, nie zatwierdza ani nie otwiera.",
       "statuses": {
-        "pending": "Oczekuje na weryfikację",
+        "pending": "W trakcie rozpatrywania",
         "certification_required": "Wymagana certyfikacja",
-        "under_review": "W trakcie weryfikacji",
+        "under_review": "W trakcie rozpatrywania",
         "needs_information": "Wymaga informacji",
         "registered": "Zarejestrowany",
         "applied": "Wniosek otrzymany",

@@ -32,6 +32,7 @@ import {
 } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import {
   publicSellerAwaitingProgramDecision,
+  sellerApplicationDisplayStatusLabel,
   sellerApplicationVisibleStatusKey,
 } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 import { shouldPreserveMerchantSalesPartnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
@@ -77,17 +78,13 @@ async function SellerApplicationStatusLayout({
   const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
   const t = createTranslator(dict);
   const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
-  const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+  const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
   return (
     <CspSalesPartnerAppShell source="growth">
       <SalesPartnerSurfaceSwitchSlot access={access} prefer={prefer} />
       <SellerApplicationStatusPanel
         labels={buildSellerApplicationLabels(t)}
-        statusLabel={
-          statusLabel.startsWith("customerApp.")
-            ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
-            : statusLabel
-        }
+        statusLabel={statusLabel}
         locale={locale}
         {...sellerApplicationPanelView(profile)}
       />

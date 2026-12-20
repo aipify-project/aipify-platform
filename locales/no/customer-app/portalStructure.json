@@ -9265,9 +9265,9 @@
       "cancelledTitle": "Selgerregisteret er kansellert",
       "cancelledBody": "Dette selgerregisteret forblir kansellert. Det blir ikke gjenopprettet, godkjent eller åpnet fra denne siden.",
       "statuses": {
-        "pending": "Venter på vurdering",
+        "pending": "Under behandling",
         "certification_required": "Sertifisering kreves",
-        "under_review": "Til vurdering",
+        "under_review": "Under behandling",
         "needs_information": "Trenger informasjon",
         "registered": "Registrert",
         "applied": "Søknad mottatt",

@@ -61,7 +61,10 @@
       "portalStructure.supportRequests.loadErrorCustomerLink",
       "portalStructure.supportRequests.loadErrorSelection",
       "portalStructure.supportRequests.loadErrorContract",
-      "portalStructure.supportRequests.retry"
+      "portalStructure.supportRequests.retry",
+      "portalStructure.sellerApplication.statuses.pending",
+      "portalStructure.sellerApplication.statuses.under_review",
+      "portalStructure.accountProfile.applicationUnderReview"
     ],
     "customer-app/growthPartners.json": [
       "salesPartnerCommercial.sales.pricingTitle",
@@ -138,7 +141,8 @@
       "appGrowth.saveFailed",
       "appGrowth.legalCountryNote",
       "appGrowth.disclaimer",
-      "appGrowth.norwayHint"
+      "appGrowth.norwayHint",
+      "licenseSidebar.sellerApplicationPendingStatus"
     ]
   },
   "brandKeys": {
