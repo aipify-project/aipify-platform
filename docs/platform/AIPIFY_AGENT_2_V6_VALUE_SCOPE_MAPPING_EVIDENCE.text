@@ -23,28 +23,33 @@ Agent 2 owner-QA LIVE:
 
 i18n LIVE:
 - PR 1298 and PR 1306 repaired the official baseline against then-current main
-- PR 1311 merge 508639e6ee34c2b5010aaa002a5b0a967e81fd58
-- APP app.aipify.ai dpl_35cijVWeU2yv6Ms8cErQCZT8PpsS Ready on 508639e6e
-- Marketing aipify.ai dpl_5BQXvVcTHfNLgKNHp1T489NpNEWD Ready on 508639e6e
+- PR 1311 merge 508639e6ee34c2b5010aaa002a5b0a967e81fd58 filled remaining APP locale debt
+- Agent 1 PR 1313 merge e7dc72c8d0b995bedc1e33ebf00afea37e116899 restored readable leftover owner-QA labels
+- PR 1314 merge 8b14a2033830f1097bd38e4bfca78bdec4a24e83 repaired remaining LIVE locale artifacts
+- APP app.aipify.ai dpl_GKFMC1ysvGrGHxijUN5hfCaoK4i3 Ready on 8b14a2033
+- Marketing aipify.ai / www.aipify.ai dpl_DbVLu7sHggCbEL7UivGeUb4n6JEB Ready on 8b14a2033
 - Active locales verified from CUSTOMER_ACTIVE_LOCALE_ORDER: no, sv, da, en, es, pl, uk
 - Production platform_language_definitions rows=0 customer_active_rows=0; runtime uses the bootstrap registry
-- Official validate:app-i18n:release --base 508639e6ee34c2b5010aaa002a5b0a967e81fd58 PASS · 0 known missing keys
+- Official validate:app-i18n:release --base 8b14a2033830f1097bd38e4bfca78bdec4a24e83 PASS · 0 known missing keys
 - Strict validate:app-i18n EXIT 0
-- Deletion-only baseline ratchet recorded 83330 resolved keys; no locale removed
-- Agent 1 PR 1309 help/support/getting-started copy retained
+- Deletion-only baseline remains empty; no locale removed; validation was not weakened
+- Agent 1 PR 1309 and PR 1313 copy retained
 - Agent 3 Knowledge Center keys present in all active locales, including missingTranslation and originalMarked
 - Kompis used in no/sv/da; Buddy used in es/pl/uk
+- Unonight proper name restored in active APP locales without adding Unonight to brand keys
 - Paid KC translation remains closed; paidCallsAllowed=false
 
-Production read-only 2026-12-20 after i18n LIVE:
+Production read-only 2026-12-20 after artifact-repair LIVE:
 - partner_status=certification_required certification_status=pending
 - customer AIP-000167 status active
 - subscriptions for applicant customer_id: 0
+- published customer knowledge_articles: 2, language en
 - Agent did not approve, reject, or rewrite this Production application.
 
-Q14 catalog coverage: PASS for APP dictionary keys in all 7 active locales.
+Q14 catalog coverage: official and strict APP dictionary gates PASS for all 7 active locales.
 Q14 content coverage: BLOCKED for published Knowledge Center articles outside the currently published locales.
 Paid translation/authoring YES is still required. Do not fake localized KC content.
+Long-tail machine-translation quality outside the repaired artifact set remains open and is not claimed as full Q14 PASS.
 Authenticated Production E2E remains NOT_RUN without an owner session.
 
 CODE_LIVE_APP_AND_MARKETING=YES
