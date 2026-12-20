@@ -1,0 +1,107 @@
+AIPIFY — AGENT 1
+SELLER APP ONBOARDING PRODUCTION REPAIR V5
+PRODUCTION RESULT
+20 December 2026
+
+OVERALL_COMPLETE=false
+CODE_LIVE=true
+PRODUCTION_SQL_APPLIED=false
+OWNER_APPLICATION_APPROVED=false
+AUTHENTICATED_STAGING_E2E=BLOCKED
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+OWNER_E2E=NOT_RUN
+
+SELLER_CANONICAL_APP_SHELL_PASS=CODE_LIVE_UNAUTHENTICATED_ONLY
+SELLER_WELCOME_RESUME_PASS=CODE_LIVE_UNAUTHENTICATED_ONLY
+SELLER_PROFILE_PAYOUT_PASS=CODE_LIVE_UNAUTHENTICATED_ONLY
+SELLER_NO_PAID_WORKSPACE_REQUIRED_PASS=CODE_LIVE_UNAUTHENTICATED_ONLY
+SELLER_LEGACY_ROUTE_CONSOLIDATED_PASS=CODE_LIVE_UNAUTHENTICATED_ONLY
+SELLER_LOCALE_AND_DESIGN_PASS=CODE_LIVE
+SELLER_ACADEMY_ENTRY_PASS=CODE_LIVE_UNAUTHENTICATED_ONLY
+SELLER_APPROVAL_AND_PRODUCT_RIGHTS_PASS=UNCHANGED_GATES
+PLATFORM_NOTIFICATION_SYNC_PASS=AGENT_3_REMAINING
+
+This RESULT records ordinary Production LIVE verification after Agent 3
+PR #1240, Agent 7 PR #1243, and Agent 1 PR #1242. No protected SQL was
+applied. The existing cancelled / removed owner application was not
+approved or restored. HTTP 200, CI, and Vercel Ready are not owner
+acceptance.
+
+======================================================================
+1. PRODUCTION LIVE
+======================================================================
+PR #1242 merge 155050b0b709286bd1998a0050acbbb38d3eaae0 reached both
+Production aliases Ready.
+
+Both Production Vercel projects Ready:
+  aipify-platform       dpl_KoC7KLL86a3Rq2jS4sX4UtU8XG5q  alias app.aipify.ai
+  aipify-platform-iz5z  dpl_Hqc6Qg2LKF4HfD6eE2b46Qs4HbWt  alias aipify.ai
+
+Unauthenticated smoke:
+  /app/sales-partner                         307 login?next=/app/sales-partner
+  /app/growth-partner                        307 login?next=/app/growth-partner
+  /app/growth-partner/payouts                307 login?next=/app/growth-partner/payouts
+  /app/settings/billing/invoice-details      307 login?next=/app/settings/billing/invoice-details
+  /app/profile?tab=payout                    307 login?next=/app/profile?tab=payout
+  /register/workspace                        HTTP 200
+  aipify.ai/growth-partners                  HTTP 200
+
+Browser: unauthenticated /app/sales-partner and /app/growth-partner/payouts
+landed on Norwegian APP login with the original next path preserved.
+Authenticated seller welcome, payout, and Academy could not be exercised
+without an authorized session.
+
+======================================================================
+2. PRODUCTION READONLY CORE
+======================================================================
+Production Core: qbcqoixhrvhnuwphefvw
+No writes. No approval. No restore. No CSP create for the cancelled registry.
+
+growth_partner_app_profiles = 1
+partner_status = certification_required
+certification_status = pending
+customer_status = cancelled
+marked_removed = true
+
+Staging Core auedugihkduoaikfusqe previously had 0 public seller
+applications. Authenticated pending-applicant E2E remains blocked until
+an isolated Staging session exists. No Production fixture was created.
+
+======================================================================
+3. AGENT 1 ORDINARY REPAIR LIVE
+======================================================================
+Canonical destination remains /app/sales-partner.
+Payout destination remains /app/profile?tab=payout.
+Legacy growth-partner, partners, workspace-register, and invoice
+continuation paths canonicalize onto those destinations for seller intent.
+
+Existing public applications, including cancelled registry status, resume
+the seller APP shell instead of the paid workspace bootstrap.
+Seller applicants without a ready workspace who hit invoice-details are
+sent to commission payout, not customer invoices.
+
+Welcome now uses first name, application reference, submitted company
+fields from the existing profile, dual-gate next-step copy, and Kompis.
+Submitted details are shown as submitted, not verified.
+Sales links stay closed until approval, certification, and product gates.
+
+Payout title is commission bank details. Invoice address stays hidden
+when customer billing is not visible. Bank save still uses the existing
+scoped writer; missing CSP remains unavailable rather than fake success.
+
+Agent 7 Academy learner paths and certificates stay on the canonical
+APP seller routes. Overview remains reachable so the welcome can open.
+
+======================================================================
+4. REMAINING
+======================================================================
+Authenticated Staging and Production seller journeys are not verified.
+Owner Production QA is still required.
+Agent 3 still owns public signup modal resume, auth intent, wizard
+placeholders, and notification sync.
+Agent 2 still owns cancelled registry identity cleanup.
+Cancelled / removed registry stays cancelled. Sales rights stay closed.
+
+Merchant V3 remains a separate open journey.
+This RESULT is not a SQL YES.
+OVERALL_COMPLETE=false
