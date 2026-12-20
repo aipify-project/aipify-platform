@@ -1,0 +1,92 @@
+AIPIFY — AGENT 7 → AGENT 1 COORDINATION
+Academy certification and product-specific sales rights
+20 December 2026
+
+Production Academy combined activation is accepted.
+Agent 7 will not reapply SQL, create Production test accounts, or apply
+additional protected SQL.
+
+================================================================================
+OWNERSHIP
+================================================================================
+Agent 7 owns Academy learner access, exam integrity, learner certificates,
+and growth certification_status sync after a passed Aipify platform exam.
+Agent 7 does not write partner_status, does not create CSP partners, and
+does not promote CSP status to certified or active.
+
+Agent 1 owns public seller approval, growth partner_status, registry
+approval gates, public link resolve, and product-link eligibility.
+Agent 1 decide writer currently writes partner_status only.
+
+Agent 2 owns leftover identity cleanup and cancelled/removed registry
+restore. Approval of the live owner application stays closed while the
+linked registry row is cancelled or marked removed.
+
+Agent 3 owns registration activation, welcome, and notification.
+
+================================================================================
+LAYERED SALES GATES
+================================================================================
+1. Academy training
+   Pending public applicants and company-membership learners may train.
+   Training does not approve the seller and does not open sales.
+
+2. Program dual gate
+   growthPartnerSalesRightsGranted / publicSellerSalesRightsGranted
+   require partner_status approved|certified|active
+   AND certification_status passed|certified|verified.
+   Either gate alone stays closed.
+   Academy pass may set certification_status=passed.
+   Academy pass does not set partner_status=approved.
+
+3. Product-specific sale and public product link
+   growthPartnerProductCertificationAllowsSale and
+   resolve_growth_partner_public_link also require:
+   - live customer registry, not cancelled/archived/suspended/deleted/removed
+   - a CSP partner for the same auth user with status certified|active
+   - a passed csp_product_certifications row on that partner_id
+     for the requested published product
+   Company certificates do not grant Aipify product sales.
+
+4. Certificate bind
+   Learner-only platform certificates bind to an existing non-blocked CSP
+   partner through csp_sync_academy_learner_certification.
+   Bind does not create a CSP partner and does not change partner_status.
+
+================================================================================
+PRODUCTION READONLY THIS PASS
+================================================================================
+Environment: Production Core qbcqoixhrvhnuwphefvw
+No SQL apply. No exam start. No certificate write. No approval. No fixture.
+
+Combined VERIFY still true. Canonical tracks 3. Canonical questions 65.
+Existing passed product certification rows: 1, preserved on a suspended
+CSP relation. Growth profiles: 1. Pending public application: 1.
+Pending applicant has no CSP partner. certification_status remains pending.
+Linked registry row remains cancelled and marked removed.
+CSP partners: 3 suspended, 0 selling. Open exam sessions: 0.
+
+Academy sync does not mention partner_status.
+Agent 1 decide writes partner_status and does not write certification_status.
+Agent 1 public-link resolve still requires live certification, selling CSP
+status, and a passed product certificate.
+
+================================================================================
+REQUESTED AGENT 1 ACTION
+================================================================================
+1. Keep approval and certification as separate writers.
+2. Do not treat Academy pass as program approval.
+3. Do not open product links from dual-gate program rights alone.
+4. After a later legitimate approval, confirm whether a selling CSP partner
+   is created or promoted by an Agent 1 writer. Academy will only bind an
+   already existing non-blocked partner.
+5. Do not ask Agent 7 to create a CSP partner, rewrite decide, or apply SQL.
+
+================================================================================
+WAIT
+================================================================================
+Consolidated owner E2E waits for Agent 2 cleanup and Agent 3 registration
+activation. Agent 7 will not restore, delete, or recreate test identities.
+
+OVERALL_COMPLETE=false.
+END OF COORDINATION NOTE.
