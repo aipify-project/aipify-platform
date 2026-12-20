@@ -525,7 +525,11 @@ export async function askPlatformKompis(
       answerLocale,
     );
   } else if (
-    (platformAdminSurface || input.scope.workspace === "public") &&
+    (platformAdminSurface ||
+      input.scope.workspace === "public" ||
+      input.scope.workspace === "app" ||
+      input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner") &&
     isKompisWebPlanDiffQuery(message)
   ) {
     liveEvidencePack = buildKompisWebPlanDiffEvidence(answerLocale);
@@ -537,11 +541,21 @@ export async function askPlatformKompis(
   ) {
     liveEvidencePack = buildExtraDomainPricingEvidence(answerLocale);
   } else if (
-    (input.scope.workspace === "public" || platformAdminSurface) &&
+    (input.scope.workspace === "public" ||
+      input.scope.workspace === "app" ||
+      input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner" ||
+      platformAdminSurface) &&
     isWebVsBedriftQuery(message)
   ) {
     liveEvidencePack = buildWebVsBedriftEvidence(answerLocale);
-  } else if (input.scope.workspace === "public" && isEcommerceHelpQuery(message)) {
+  } else if (
+    (input.scope.workspace === "public" ||
+      input.scope.workspace === "app" ||
+      input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner") &&
+    isEcommerceHelpQuery(message)
+  ) {
     liveEvidencePack = buildEcommerceHelpEvidence(answerLocale);
   }
 
@@ -868,12 +882,14 @@ export async function askPlatformKompis(
       const authorizedNatural =
         liveNaturalAnswer || publicCatalogNaturalAnswer || sellerNaturalAnswer || null;
       const retrievalForModel =
-        authorizedNatural &&
-        (answer === unknown ||
-          !answer.trim() ||
-          containsUnresolvedTemplatePlaceholders(answer))
-          ? authorizedNatural
-          : answer || authorizedNatural || unknown;
+        liveEvidencePack?.naturalDraft
+          ? liveEvidencePack.naturalDraft
+          : authorizedNatural &&
+              (answer === unknown ||
+                !answer.trim() ||
+                containsUnresolvedTemplatePlaceholders(answer))
+            ? authorizedNatural
+            : answer || authorizedNatural || unknown;
       const reasoned = await reasonAuthenticatedKompisAsk({
         message,
         answerLocale,

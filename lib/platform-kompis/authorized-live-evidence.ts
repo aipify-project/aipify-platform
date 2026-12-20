@@ -155,9 +155,10 @@ export function isEcommerceHelpQuery(message: string): boolean {
 export function isSellerEligibleProductsQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
+  const sellCue = /\b(selge|sell|sertifisert|certified|salgsprodukt|sellable)\b/.test(q);
   return (
-    /\b(hvilke produkter|which products|kan jeg selge|can i sell|sellable|salgsprodukt)\b/.test(q) ||
-    (/\b(selge|sell)\b/.test(q) && /\b(produkt|product)\b/.test(q))
+    (/\b(hvilke produkter|which products|kan jeg selge|can i sell)\b/.test(q) && sellCue) ||
+    (/\b(selge|sell)\b/.test(q) && /\b(produkt\w*|products?)\b/.test(q))
   );
 }
 
@@ -165,7 +166,7 @@ export function isSellerCommissionCalcQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
   return (
-    /\b(tjener|earn|provisjon|commission|provision)\b/.test(q) &&
+    (/\b(tjener|earn|commission|provision)\b/.test(q) || /provisjon\w*/.test(q)) &&
     /\b(fem|five|5|årsabonnement|annual|årlig|year|pro)\b/.test(q)
   );
 }
@@ -186,8 +187,8 @@ export function isSellerPayoutTimingQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
   return (
-    /\b(utbetal|payout|settlement|oppgjør|når får|when (do|will) i (get|receive))\b/.test(q) &&
-    /\b(provisjon|commission|pengene|money|utbetalt)\b/.test(q)
+    /\b(utbetal\w*|payout|settlement|oppgjør|når får|when (do|will) i (get|receive))\b/.test(q) &&
+    (/\b(commission|pengene|money|utbetalt)\b/.test(q) || /provisjon\w*/.test(q))
   );
 }
 

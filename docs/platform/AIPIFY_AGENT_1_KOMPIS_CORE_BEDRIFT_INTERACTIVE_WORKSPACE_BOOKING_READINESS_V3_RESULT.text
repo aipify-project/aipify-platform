@@ -3,15 +3,19 @@ AIPIFY_AGENT_1_KOMPIS_CORE_BEDRIFT_INTERACTIVE_WORKSPACE_BOOKING_READINESS_V3
 RESULT — implementation in progress; OVERALL_COMPLETE=false
 
 Repo: aipify-project/aipify-platform
-Branch: agent1/kompis-personal-app-ask-access
-Worktree: isolated from origin/main after #1263
+Branch: agent1/kompis-app-live-catalog-evidence
+Worktree: isolated from origin/main after #1265
 #1262 merge SHA: b4a612b3b233d3a7b44617612e0f6271c21e8b43
 #1263 merge SHA: 252665c85c73bcdbdeff40e47400bc2eacc1070d
+#1265 merge SHA: 8be62648b91efbe69646e22b07ad10ecaecddc4f
 PR: https://github.com/aipify-project/aipify-platform/pull/1262 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1263 (merged)
+PR: https://github.com/aipify-project/aipify-platform/pull/1265 (merged)
 Follow-up: calendar timezone/month-week-day navigation, gallery prev/next,
 Bedrift help-today questions, document file name/preview link.
 Follow-up: personal APP Kompis ask without a company workspace.
+Follow-up: APP Kompis receives the same sealed catalog evidence already
+used on public asks for Web vs Bedrift, ecommerce help, and Web Standard/Pro.
 Seller V5 owner E2E: preserved, not reopened
 Booking module: NOT started
 Frozen Website Kompis Public Chain: untouched
@@ -52,13 +56,29 @@ Missing runtime links found and repaired in ordinary code:
      organizationId=null. Tenant knowledge, Bedrift entitlement, and company
      calendar remain closed. Access_denied stays forbidden. Selection_required
      can ask without inheriting the first organization.
+  6. APP asks for Kompis Web vs Bedrift, ecommerce help, and Web Standard/Pro
+     price difference did not attach the sealed catalog packs already used on
+     public asks, so the model answered that sources were missing. Seller
+     detectors also treated ordinary “hvilke produkter” / “provisjonen” /
+     “utbetales” phrasing incorrectly. APP/partner workspaces now receive those
+     catalog packs, and Norwegian inflections match the seller detectors.
 
 Original knowledge coverage:
   Core retrieval still uses companion-platform-knowledge search + authorized
   KEC FAQ evidence + EKE approved items. File/chunk/embedding inventory was
   not re-audited and is not claimed. No reupload/reindex/purge.
-  Authenticated Production 11-question receipts: NOT_RUN (owner session /
-  visual Production proof still required). No leftover identity was used.
+  Authenticated Production 11-question receipts after #1265, personal APP
+  session membership_missing, no leftover identity:
+    - Product list answer LIVE (catalog prices shown).
+    - Extra-domain pricing LIVE on APP.
+    - Owned-product / license: honest empty for this account.
+    - Web vs Bedrift, ecommerce, Standard vs Pro: public LIVE; APP missed
+      catalog packs (repair in this follow-up).
+    - Platform seller counts and lifetime customer lookup correctly denied
+      on this APP session; platform workspace ask returned 403.
+    - Seller commission / payout / eligible products need an authorized
+      seller session. Unauthenticated APP ask remains 401.
+  No leftover identity was used.
 
 ════════════════════════════════════════════════════════════════════════
 PHASE B — WIDTH, WORKSPACE, RICH COMPONENTS
@@ -74,7 +94,13 @@ include previous/next navigation. Gallery uses authorized knowledge-video
 thumbnails only; click preview plus previous/next.
 Booking presentation contract: lib/platform-kompis/booking-presentation.ts
   canConfirm=false. No Booking tables, checkout, or reservation writes.
-Visual Production screenshots of wide calendar/gallery: NOT_RUN until LIVE.
+Production personal APP visual after #1265:
+  compact 450px, expanded 1280px, fullscreen ~1904px at 1920 viewport,
+  collapse back to compact, mobile 375px full-width panel.
+  Calendar month/day/week/agenda controls render; personal account has no
+  company meetings so the calendar stays unavailable. Gallery empty state
+  is honest when no authorized images exist. Licensed company calendar
+  with real meetings still needs an authorized Bedrift session.
 
 ════════════════════════════════════════════════════════════════════════
 PHASE C — BEDRIFT PRODUCT
@@ -114,14 +140,14 @@ BOOKING_MODULE_STARTED=false
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
-CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (code path repaired; Production Q NOT_RUN)
+CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (personal APP ask LIVE after #1265; APP catalog follow-up pending)
 ORIGINAL_KNOWLEDGE_RUNTIME_PASS ....... NOT_RUN
-AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (existing live evidence path; Production Q NOT_RUN)
-KOMPIS_PERSONALITY_LANGUAGE_PASS ...... NOT_RUN
-STRUCTURED_RESPONSE_PASS .............. CODE_PATH (unit parse/sanitize)
-RESPONSIVE_EXPANDED_FULLSCREEN_PASS ... CODE_PATH (1280 / fullscreen classes)
-CALENDAR_COMPONENT_PASS ............... CODE_PATH (agenda/day/week/month)
-IMAGE_GALLERY_PASS .................... CODE_PATH (authorized thumbs + preview)
+AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (public catalog LIVE; APP Web/Bedrift/ecommerce follow-up)
+KOMPIS_PERSONALITY_LANGUAGE_PASS ...... PARTIAL (Norwegian personal APP answers observed)
+STRUCTURED_RESPONSE_PASS .............. PARTIAL (calendar + gallery empty states LIVE on personal APP)
+RESPONSIVE_EXPANDED_FULLSCREEN_PASS ... PARTIAL (450 / 1280 / fullscreen / 375 observed)
+CALENDAR_COMPONENT_PASS ............... PARTIAL (controls LIVE; company meetings need Bedrift session)
+IMAGE_GALLERY_PASS .................... PARTIAL (empty authorized state LIVE; images need authorized media)
 EXISTING_CARD_COMPONENTS_PASS ......... EXISTING (product/action/video/sources)
 EXISTING_EMBED_AND_DESIGN_COMPATIBILITY_PASS ... PRESERVED (frozen public chain untouched)
 BEDRIFT_MULTI_UPLOAD_CSV_PASS ......... CODE_PATH (CSV live via EKE; binary storage absent)
@@ -132,9 +158,9 @@ DOCUMENT_GENERATION_E2E ............... NOT_RUN
 EXAM_ACCESS_LOCK_PRESERVED ............ CODE_PATH (ask + dock + existing Academy gates)
 BOOKING_PRESENTATION_READINESS ........ CODE_PATH (canConfirm=false)
 BOOKING_MODULE_STARTED ................ false
-AUTHENTICATED_PRODUCTION_E2E .......... NOT_RUN
-VISUAL_QA ............................. NOT_RUN
-CODE_LIVE ............................. PARTIAL (#1262 and #1263 LIVE on app.aipify.ai / aipify.ai; personal ask repair pending)
+AUTHENTICATED_PRODUCTION_E2E .......... PARTIAL (personal APP session; licensed Bedrift/seller/platform still needed)
+VISUAL_QA ............................. PARTIAL (desktop compact/expanded/fullscreen + 375 mobile)
+CODE_LIVE ............................. PARTIAL (#1262 #1263 #1265 LIVE; APP catalog evidence follow-up pending)
 OVERALL_COMPLETE ...................... false
 
 Owner action still required:
