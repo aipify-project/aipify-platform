@@ -76,6 +76,14 @@ SHA256 values above were recalculated from the candidate files after
 readonly Production and Staging preflight. Recalculate again from the
 committed remote files before quoting YES.
 
+Committed on branch agent7/academy-studio-publication-v7-correction at
+cb5648b7228c8fc053101f9ef595e7289d1a7081:
+  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_YES_PACK.text
+
 DEPENDS ON
   Phase 284 Academy Studio
   Publisher-roles helpers (_ast284_require_studio_write,
