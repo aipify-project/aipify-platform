@@ -8,6 +8,7 @@ import {
 } from "@/lib/certified-sales-partner/academy/studio-catalog-sync";
 import { notifyAcademyCoursePublished } from "@/lib/certified-sales-partner/academy/publish-notification";
 import { resolveCompanyCourseProductBinding } from "@/lib/sales-partner-commercial-product/company-course-product-bind";
+import { assertLocaleAllowedForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
 
 function asString(value: unknown): string | undefined {
@@ -56,6 +57,14 @@ export async function POST(request: Request) {
 
     const payload = body.payload ?? {};
     const surface = body.surface ?? "platform";
+    const requestedLanguage = asString(payload.language) ?? asString(payload.locale);
+    if (
+      (body.action === "create_course" || body.action === "update_course") &&
+      requestedLanguage &&
+      !assertLocaleAllowedForFaq(requestedLanguage)
+    ) {
+      return NextResponse.json({ error: "language_unavailable" }, { status: 400 });
+    }
     let boundCompanyProductKey: string | undefined;
     const certificationRequired = payload.certification_required === true;
     const generalLearning = payload.certification_required === false || payload.learning_kind === "general";

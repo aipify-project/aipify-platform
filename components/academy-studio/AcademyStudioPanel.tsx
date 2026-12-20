@@ -6,7 +6,6 @@ import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   DIFFICULTY_BADGES,
-  LANGUAGES,
   parseAcademyStudioCenter,
   STATUS_BADGES,
   type AcademyCourse,
@@ -150,9 +149,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [editTitle, setEditTitle] = useState("");
   const [editDescription, setEditDescription] = useState("");
   const [previewCourseId, setPreviewCourseId] = useState<string | null>(null);
-  const [createLanguage, setCreateLanguage] = useState(
-    LANGUAGES.includes(locale as (typeof LANGUAGES)[number]) ? locale : "en",
-  );
+  const [studioLanguages, setStudioLanguages] = useState<string[]>([]);
+  const [createLanguage, setCreateLanguage] = useState(locale || "en");
   const [editLanguage, setEditLanguage] = useState("en");
   const [participants, setParticipants] = useState<StudioParticipant[]>([]);
   const [participantsUnavailable, setParticipantsUnavailable] = useState(false);
@@ -173,6 +171,19 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
     ]);
     const parsed = res.ok ? parseAcademyStudioCenter(await res.json()) : null;
     if (parsed) setCenter(parsed);
+    const languagesRes = await fetch("/api/academy-studio/languages");
+    if (languagesRes.ok) {
+      const payload = (await languagesRes.json()) as { languages?: string[] };
+      const nextLanguages = Array.isArray(payload.languages)
+        ? payload.languages.filter((code) => typeof code === "string" && code.trim())
+        : [];
+      setStudioLanguages(nextLanguages);
+      if (nextLanguages.length > 0 && !nextLanguages.includes(createLanguage)) {
+        setCreateLanguage(nextLanguages[0] ?? "en");
+      }
+    } else if (parsed?.supported_languages?.length) {
+      setStudioLanguages(parsed.supported_languages);
+    }
     if (readinessRes?.ok) {
       const payload = (await readinessRes.json()) as CompanyIssuerReadiness;
       setIssuerReadiness({
@@ -722,9 +733,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
               className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
               aria-label={labels.table.language}
             >
-              {LANGUAGES.map((language) => (
+              {studioLanguages.map((language) => (
                 <option key={language} value={language}>
-                  {labels.languages[language]}
+                  {labels.languages[language] ?? language}
                 </option>
               ))}
             </select>
@@ -883,6 +894,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                   setCategoryByCourse((current) => ({ ...current, [course.id]: categoryId }))
                 }
                 locale={locale}
+                languages={studioLanguages}
                 surface={surface}
                 onCenter={(next) => setCenter(parseAcademyStudioCenter(next))}
                 onNotice={setCatalogNotice}
@@ -1082,8 +1094,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           </dl>
           <p className="mt-4 text-sm text-gray-700">
             {(labels.settingsLanguages ?? labels.table.language)}:{" "}
-            {(center?.supported_languages ?? [...LANGUAGES])
-              .map((code) => labels.languages[code as keyof typeof labels.languages] ?? code)
+            {(center?.supported_languages ?? studioLanguages)
+              .map((code) => labels.languages[code] ?? code)
               .join(", ")}
           </p>
           {(center?.workflow ?? []).length > 0 ? (
@@ -1166,6 +1178,7 @@ function CourseRow({
   selectedCategoryId,
   onSelectCategory,
   locale,
+  languages,
   surface,
   onCenter,
   onNotice,
@@ -1194,6 +1207,7 @@ function CourseRow({
   selectedCategoryId: string;
   onSelectCategory: (categoryId: string) => void;
   locale: string;
+  languages: string[];
   surface: AcademySurface;
   onCenter: (center: unknown) => void;
   onNotice: (notice: string) => void;
@@ -1268,9 +1282,9 @@ function CourseRow({
                 className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
                 aria-label={labels.table.language}
               >
-                {LANGUAGES.map((language) => (
+                {languages.map((language) => (
                   <option key={language} value={language}>
-                    {labels.languages[language]}
+                    {labels.languages[language] ?? language}
                   </option>
                 ))}
               </select>
@@ -1281,7 +1295,7 @@ function CourseRow({
           {course.objective ? <p className="mt-1 text-xs text-indigo-800">{course.objective}</p> : null}
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-gray-500">
             <span>{labels.table.audience}: {labels.audiences[course.audience]}</span>
-            <span>{labels.table.language}: {labels.languages[course.language]}</span>
+            <span>{labels.table.language}: {labels.languages[course.language] ?? course.language}</span>
             <span>{labels.table.duration}: {course.estimated_duration_minutes} min</span>
             <span>{labels.table.threshold}: {formatStudioPercent(course.passing_threshold, locale)}</span>
             <span>{labels.table.modules}: {course.modules.length}</span>

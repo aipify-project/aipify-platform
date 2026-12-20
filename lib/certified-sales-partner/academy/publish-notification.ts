@@ -92,6 +92,8 @@ export async function notifyAcademyCoursePublished(
     p_issuer_kind: input.issuerKind,
     p_action_href: input.actionHref,
   });
+  // Core derives issuer, title, href, and recipient scope from the stored course.
+  // Client fields remain only for signature compatibility.
   if (!fanout.error) {
     const row = (fanout.data ?? {}) as { ok?: boolean; recipient_count?: number };
     if (row.ok === true) {

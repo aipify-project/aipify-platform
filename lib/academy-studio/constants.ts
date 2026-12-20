@@ -63,7 +63,7 @@ export const WORKFLOW_STEPS = [
 export type WorkflowStep = (typeof WORKFLOW_STEPS)[number];
 
 export const LANGUAGES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
-export type AcademyLanguage = (typeof LANGUAGES)[number];
+export type AcademyLanguage = string;
 
 export const ACADEMY_SURFACES = ["super", "platform", "partner", "app"] as const;
 export type AcademySurface = (typeof ACADEMY_SURFACES)[number];

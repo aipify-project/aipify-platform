@@ -1,0 +1,119 @@
+AIPIFY — AGENT 7 — ACADEMY STUDIO PUBLICATION OBJECTS V7 CORRECTION RESULT
+20 December 2026
+Assignment: P0 Academy Studio Publication Objects V6 correction
+Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
+
+ACADEMY_PLATFORM_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
+ACADEMY_COMPANY_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
+ACADEMY_APP_EMPLOYEE_SELLER_DISTRIBUTION_PASS=BLOCKED
+ACADEMY_LEARNER_PROGRESS_AND_RETURN_PASS=PARTIAL
+ACADEMY_EXAM_LOCK_AND_CERTIFICATION_GATES_PRESERVED=PASS
+COMPANY_A4_CERTIFICATE_PASS=PARTIAL
+COMPANY_QR_SIGNATURE_PASS=PARTIAL
+MARKETING_PLATFORM_MATERIALS_PUBLISH_PASS=BLOCKED
+MARKETING_MERCHANT_MATERIALS_PUBLISH_PASS=PARTIAL
+MARKETING_MULTIFILE_BANNER_PACK_PASS=PARTIAL
+MARKETING_FILES_LINKS_EMAIL_TEMPLATES_CATEGORIES_SETTINGS_PASS=PARTIAL
+MARKETING_SELLER_PREVIEW_DOWNLOAD_COPY_FAVORITES_PASS=PARTIAL
+MARKETING_PERSONAL_LINK_AND_CHANNEL_PASS=PARTIAL
+MARKETING_PUBLIC_EMBED_STATUS=CLOSED
+INTERNAL_PUBLICATION_NOTIFICATION_PASS=PARTIAL
+GLC_TRANSLATION_INTEGRATION_PASS=PARTIAL
+TENANT_AND_PROGRAM_ISOLATION_PASS=PARTIAL
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+VISUAL_QA=VISUAL_QA_BLOCKED
+CODE_LIVE=PENDING_MERGE
+OVERALL_COMPLETE=false
+
+================================================================================
+1. P0 DECISION
+================================================================================
+The current V6 publication-objects pack is rejected.
+Do not apply V6 to Production.
+Production qbcqoixhrvhnuwphefvw was not written this round.
+Production still lacks V6/V7 notify, unpublish, learner catalog, enroll,
+progress, and certificate listing objects.
+Production canonical questions remain 65. Courses remain 4.
+
+Staging auedugihkduoaikfusqe already received the earlier V6 pack after the
+prior Staging token, before this P0 correction. That Staging apply is not
+accepted as functional closure. Object-existence VERIFY was insufficient.
+Staging still has the rejected V6 authorization bodies until V7 is applied.
+Staging questions remain 80. Courses remain 6. Modules remain 4.
+
+PR recording the earlier Staging object VERIFY was closed without merge.
+
+================================================================================
+2. WHY V6 FAILED
+================================================================================
+notify_academy_course_published required only auth.uid(). Ordinary learners
+could publish notifications. Issuer, title, href, and recipient scope used
+client arguments.
+
+Learner catalog and enrollment checked only coarse audience buckets and
+company membership. Role and program eligibility were not enforced.
+
+Progress and completion did not recheck current access. A suspended or
+unauthorized learner who was already enrolled could continue.
+
+Company category writes used studio-write only. A company administrator
+could target the platform category surface.
+
+Language enablement was a hardcoded locale array, not the Global Language
+Center contract.
+
+Module reorder updated rows one by one and returned after a missing module,
+so a partial reorder could persist.
+
+================================================================================
+3. V7 CORRECTION
+================================================================================
+FORWARD replaces the rejected bodies:
+  publisher-only notify, issuer/scope derived from the stored course
+  audience/role/program helper used by catalog, enroll, progress, complete
+  suspended seller and inactive membership fail closed
+  platform category writes require platform admin
+  GLC language handling; format-only SQL check; durable GLC rows used when
+    published customer-active locales exist
+  atomic complete module reorder with row lock
+
+Ordinary code now loads Studio languages from the Global Language Center
+consumer and rejects create/update languages outside that set.
+
+Independent Marketing listing, preview, download, copy, and fail-closed
+unavailable states remain LIVE from the prior ordinary merge. Production
+marketing writers, storage, and public embed remain separately gated.
+
+================================================================================
+4. PROTECTED GATES
+================================================================================
+V7 pack is candidate only. Not applied.
+
+FORWARD SHA256 f394fd50d1f0e90ca3ca7bcf422f91c154cfee2fde5465566d125051521c73e3
+VERIFY SHA256 81ad28303510287a16757bb5bd0520f037f5fa3027d44fc94f64188cb100d5af
+ROLLBACK SHA256 da4a2520ec37f94c3421627cface90ff3165637acefdda76136f66214bb3e6b8
+STAGING AUTHZ PLAN SHA256 dae58f575dd767b79f58735e77ecf5a891f15c713b638d6a11cf9adfdcab2d01
+YES PACK SHA256 047be3af7bffd34c5a2b8ff82b96ad632f664e691a539954b3ae89f2894ae341
+SQL artifacts commit cb5648b7228c8fc053101f9ef595e7289d1a7081
+YES pack commit 77dc176451824fea8877c5c3fe0acdef106b62d5
+
+Staging token:
+  YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+Production token, only after Staging VERIFY and authz tests:
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+
+Do not apply V6.
+Do not reapply combined/V3/V2 Academy SQL or marketing ledgers.
+Do not create Production test accounts.
+Do not restore cancelled applicants.
+
+================================================================================
+5. NEXT ACTION
+================================================================================
+Ordinary V7 language and notification-consumer corrections must merge and
+deploy LIVE when CI is green.
+
+Owner next action for protected SQL:
+  Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+
+OVERALL_COMPLETE=false
