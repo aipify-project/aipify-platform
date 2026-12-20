@@ -9232,6 +9232,8 @@
       "successTitle": "Sjekk e-posten din",
       "successBody": "Vi sendte en bekreftelseslenke til {email}. Etter bekreftelse logger du inn for å fortsette med Kompis Web.",
       "loginCta": "Gå til innlogging",
+      "continueCta": "Fortsett til kontoen din",
+      "helpHint": "Kompis kan hjelpe deg med neste steg etter at du har logget inn.",
       "homeCta": "Tilbake til forsiden",
       "errorRequired": "Fyll inn alle påkrevde felt.",
       "errorEmail": "Skriv inn en gyldig jobb-e-post.",

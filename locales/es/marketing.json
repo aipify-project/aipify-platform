@@ -261,6 +261,8 @@
       "successTitle": "Revisa tu email",
       "successBody": "Enviamos un enlace de confirmación a {email}. Tras confirmar, inicia sesión para continuar con Buddy Web.",
       "loginCta": "Ir al inicio de sesión",
+      "continueCta": "Continuar a tu cuenta",
+      "helpHint": "Buddy puede ayudarte con el siguiente paso después de iniciar sesión.",
       "homeCta": "Volver al inicio",
       "errorRequired": "Completa todos los campos obligatorios.",
       "errorEmail": "Introduce un email de trabajo válido.",

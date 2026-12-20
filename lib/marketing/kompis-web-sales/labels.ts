@@ -183,6 +183,8 @@ export type KompisWebSalesLabels = {
     successTitle: string;
     successBody: string;
     loginCta: string;
+    continueCta: string;
+    helpHint: string;
     homeCta: string;
     errorRequired: string;
     errorEmail: string;
@@ -594,6 +596,11 @@ export function parseKompisWebSalesLabels(
         "We sent a confirmation link to {email}. After confirming, sign in to continue with Buddy Web.",
       ),
       loginCta: asString(start.loginCta, "Go to login"),
+      continueCta: asString(start.continueCta, "Continue to your account"),
+      helpHint: asString(
+        start.helpHint,
+        "Buddy can help you with the next step after you sign in.",
+      ),
       homeCta: asString(start.homeCta, "Back to home"),
       errorRequired: asString(start.errorRequired, "Please fill in all required fields."),
       errorEmail: asString(start.errorEmail, "Enter a valid work email."),

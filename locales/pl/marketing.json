@@ -1420,6 +1420,8 @@
       "successTitle": "Sprawdź email",
       "successBody": "Wysłaliśmy link potwierdzający na {email}. Po potwierdzeniu zaloguj się, aby kontynuować z Buddy Web.",
       "loginCta": "Przejdź do logowania",
+      "continueCta": "Przejdź do swojego konta",
+      "helpHint": "Buddy może pomóc Ci w następnym kroku po zalogowaniu.",
       "homeCta": "Wróć do strony głównej",
       "errorRequired": "Wypełnij wszystkie wymagane pola.",
       "errorEmail": "Podaj prawidłowy email służbowy.",

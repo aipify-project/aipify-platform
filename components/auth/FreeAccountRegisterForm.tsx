@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 import { buildClientAuthCallbackRedirectUrl } from "@/lib/auth/auth-redirect-urls";
 import { PasswordMatchHint } from "@/components/auth/PasswordMatchHint";
 import { passwordsConfirmReady } from "@/lib/auth/password-confirm";
+import { resolvePostRegistrationContinueHref } from "@/lib/registration/post-registration-continue";
 import { createClient } from "@/lib/supabase/client";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -110,7 +111,9 @@ export function FreeAccountRegisterForm({
       }
 
       if (data.session) {
-        window.location.href = "/app";
+        window.location.assign(
+          resolvePostRegistrationContinueHref("/app", window.location.hostname),
+        );
         return;
       }
 

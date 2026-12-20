@@ -9217,6 +9217,8 @@
       "successTitle": "Tjek din e-mail",
       "successBody": "Vi sendte et bekræftelseslink til {email}. Efter bekræftelse logger du ind for at fortsætte med Kompis Web.",
       "loginCta": "Gå til login",
+      "continueCta": "Fortsæt til din konto",
+      "helpHint": "Kompis kan hjælpe dig med næste trin, når du er logget ind.",
       "homeCta": "Tilbage til forsiden",
       "errorRequired": "Udfyld alle obligatoriske felter.",
       "errorEmail": "Angiv en gyldig arbejdsmail.",

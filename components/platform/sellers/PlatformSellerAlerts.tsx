@@ -229,21 +229,14 @@ export function PlatformSellerAlertsMenu({
           messageId: messageId || undefined,
         });
       }
-      for (const partner of overview?.partners ?? []) {
-        if (!PENDING.has(partner.status)) continue;
-        next.push({
-          id: `partner-${partner.id}`,
-          href: `/platform/sellers/partners/${partner.id}`,
-          title: labels.applications,
-          sender: partner.name || partner.legalBusinessName || partner.id.slice(0, 8),
-          detail: partner.name || partner.legalBusinessName || partner.id.slice(0, 8),
-          createdAt: "",
-          kind: "application",
-        });
-      }
       const publicApplications = publicApplicationsRes?.ok
         ? parsePublicSellerApplications(publicApplicationsBody)
         : null;
+      const publicEmails = new Set(
+        (publicApplications?.applications ?? [])
+          .map((application) => application.email?.trim().toLowerCase() ?? "")
+          .filter(Boolean),
+      );
       for (const application of publicApplications?.applications ?? []) {
         if (!publicSellerApplicationNeedsReview(application.partnerStatus)) continue;
         next.push({
@@ -253,6 +246,20 @@ export function PlatformSellerAlertsMenu({
           sender: application.fullName || application.companyName || application.applicationReference || application.profileId.slice(0, 8),
           detail: application.applicationReference || application.customerNumber || application.profileId.slice(0, 8),
           createdAt: application.createdAt ?? "",
+          kind: "application",
+        });
+      }
+      for (const partner of overview?.partners ?? []) {
+        if (!PENDING.has(partner.status)) continue;
+        const partnerEmail = partner.email?.trim().toLowerCase() ?? "";
+        if (partnerEmail && publicEmails.has(partnerEmail)) continue;
+        next.push({
+          id: `partner-${partner.id}`,
+          href: `/platform/sellers/partners/${partner.id}`,
+          title: labels.applications,
+          sender: partner.name || partner.legalBusinessName || partner.id.slice(0, 8),
+          detail: partner.name || partner.legalBusinessName || partner.id.slice(0, 8),
+          createdAt: "",
           kind: "application",
         });
       }

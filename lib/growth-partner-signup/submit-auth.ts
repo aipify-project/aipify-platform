@@ -6,6 +6,16 @@
 export const GP_SELLER_ONBOARDING_MIN_MS = 15_000;
 export const GP_SELLER_SIGNUP_FETCH_TIMEOUT_MS = 45_000;
 export const GP_SELLER_AUTH_STEP_TIMEOUT_MS = 12_000;
+export const GP_SELLER_ONBOARDING_REDIRECT_WATCHDOG_MS = 8_000;
+
+export function remainingSellerOnboardingWaitMs(
+  startedAt: number,
+  now = Date.now(),
+  minMs = GP_SELLER_ONBOARDING_MIN_MS,
+): number {
+  return Math.max(0, minMs - (now - startedAt));
+}
+
 export const GP_FORM_STARTED_AT_KEY = "aipify.growth_partner_application_form_started_at.v1";
 
 export function sellerApplicantFirstName(fullName: string): string {

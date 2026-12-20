@@ -1,3 +1,4 @@
+import { AppFreeAccountWelcome } from "@/components/app/bootstrap/AppFreeAccountWelcome";
 import { AppErrorState, AppContentWidth } from "@/components/app/design";
 import { AppGrowthRecommendations } from "@/components/app/growth/AppGrowthRecommendations";
 import { AppFoundationDashboard } from "@/components/app/foundation/AppFoundationDashboard";
@@ -22,6 +23,10 @@ import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organizat
 import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import { isGenericProfileName } from "@/lib/app/profile-display";
 import { loadWebsiteKompisConnectionSummary } from "@/lib/website-kompis-connection/load-summary";
+import {
+  isActiveFreeKompisWebLicense,
+} from "@/lib/registration/direct-free-customer";
+import { readDirectFreeKompisWebStatus } from "@/lib/registration/ensure-direct-free-customer";
 
 /** Authenticated APP Home — personal workspace overview (not Kompis Web). */
 export default async function AppPortalHomePage() {
@@ -46,6 +51,8 @@ export default async function AppPortalHomePage() {
 
   const greetingPeriod = resolveWelcomeGreetingHour(new Date().getUTCHours());
   let viewerRole: string | null = null;
+  let showFreeWelcome = false;
+  let showWebsiteNotConnected = false;
 
   try {
     const supabase = await createClient();
@@ -99,10 +106,15 @@ export default async function AppPortalHomePage() {
       profileName = fullName;
     }
     viewerRole = profile?.user.role ?? null;
+    const freeLicenseStatus = await readDirectFreeKompisWebStatus(supabase);
+    showFreeWelcome = isActiveFreeKompisWebLicense(freeLicenseStatus);
+    showWebsiteNotConnected = showFreeWelcome && (freeLicenseStatus.domainCount ?? 0) === 0;
   } catch {
     criticalFailure = true;
     websiteKompisAvailable = null;
     kompisBedriftAvailable = null;
+    showFreeWelcome = false;
+    showWebsiteNotConnected = false;
   }
 
   if (criticalFailure) {
@@ -138,6 +150,23 @@ export default async function AppPortalHomePage() {
       />
       {employeeOnly ? null : (
         <AppContentWidth className="relative pb-10">
+          {showFreeWelcome ? (
+            <AppFreeAccountWelcome
+              locale={locale}
+              showWebsiteNotConnected={showWebsiteNotConnected}
+              labels={{
+                title: t("shell.personalWorkspace.title"),
+                body: t("shell.personalWorkspace.body"),
+                freeLicenseActive: t("shell.personalWorkspace.freeLicenseActive"),
+                websiteNotConnected: t("shell.personalWorkspace.websiteNotConnected"),
+                connectWebsiteLater: t("shell.personalWorkspace.connectWebsiteLater"),
+                openStore: t("shell.personalWorkspace.openStore"),
+                openProfile: t("shell.personalWorkspace.openProfile"),
+                becomeSeller: t("shell.personalWorkspace.becomeSeller"),
+                askKompis: t("shell.personalWorkspace.askKompis"),
+              }}
+            />
+          ) : null}
           <AppGrowthRecommendations
             locale={locale}
             showSellerCard

@@ -35,6 +35,19 @@ test("parses platform public seller applications without inventing rows", () => 
   assert.equal(publicSellerApplicationMatchesRef(parsed.applications[0]!, "SEL-11111111"), true);
 });
 
+test("falls back to the derived seller reference when customer number is missing", () => {
+  const parsed = parsePublicSellerApplications({
+    ok: true,
+    applications: [
+      {
+        profile_id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        partner_status: "pending",
+      },
+    ],
+  });
+  assert.equal(parsed?.applications[0]?.applicationReference, "SEL-AAAAAAAA");
+});
+
 test("rejects unsuccessful platform payloads", () => {
   assert.equal(parsePublicSellerApplications({ ok: false }), null);
   assert.equal(parsePublicSellerApplications(null), null);

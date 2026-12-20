@@ -1,11 +1,13 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import {
   EMPTY_DIRECT_FREE_CUSTOMER,
   parseDirectFreeCustomerResult,
   type DirectFreeCustomerEnsureResult,
 } from "@/lib/registration/direct-free-customer";
+import { preserveDirectFreeSignupProfile } from "@/lib/registration/preserve-direct-free-profile";
 
 export type { DirectFreeCustomerEnsureResult };
 
@@ -20,7 +22,17 @@ export async function ensureDirectFreeAipifyCustomer(
   if (error) {
     return { ...EMPTY_DIRECT_FREE_CUSTOMER, reason: "writer_unavailable" };
   }
-  return parseDirectFreeCustomerResult(data);
+  const result = parseDirectFreeCustomerResult(data);
+  if (result.ok && !result.skipped) {
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (user) {
+      await preserveDirectFreeSignupProfile({
+        user,
+        organizationId: result.organizationId,
+      });
+    }
+  }
+  return result;
 }
 
 export async function readDirectFreeKompisWebStatus(
