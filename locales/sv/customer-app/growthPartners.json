@@ -1155,7 +1155,7 @@
       "cicWizardWooLiveHint": "Ange butiks-URL och API-nycklar en gång. Aipify lagrar dem säkert — de visas aldrig igen.",
       "cicWizardMerchantConsent": "Jag bekräftar att jag är behörig att ansluta den här butiken för min organisation.",
       "cicWizardShopifyShopLabel": "Shopify-butiksdomän",
-      "cicWizardShopifyShopPlaceholder": "example.myshopify.com",
+      "cicWizardShopifyShopPlaceholder": "Myshopify.com",
       "cicWizardWooStoreLabel": "Butiks-URL",
       "cicWizardWooKeyLabel": "Konsumentnyckel",
       "cicWizardWooSecretLabel": "Konsumenthemlighet",

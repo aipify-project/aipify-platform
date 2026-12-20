@@ -239,7 +239,7 @@
       "invalidOutput": "Aipify mottok tool-output som ikke kunne valideres trygt.",
       "unavailable": "Den forespurte read-toolen er midlertidig utilgjengelig.",
       "unknownCapability": "Den capability-en er ikke registrert for dine godkjente integrasjoner.",
-      "sourceLabel": "Companion tool registry"
+      "sourceLabel": "Kompis tool register"
     },
     "grounded": {
       "defaultLead": "Aipify forberedte et read-only svar fra verifiserte live-data.",
@@ -358,7 +358,7 @@
       "selfLoveBoundary2": "• Aldri infantiliserende — varmt og respektfullt",
       "selfLoveBoundary3": "• Aldri blokkerende for arbeid — kun forslag",
       "foxFollowUp": "Et lekent øyeblikk — klar når du er for å fortsette.",
-      "foxResponse": "Ring-ding-ding-ding-dingeringeding 🦊",
+      "foxResponse": "Ring-Ding-Ding-Ding-Dinging",
       "foxBellTitle": "Lekent bjelleøyeblikk",
       "foxBellBody": "Ring-ding-ding-ding-dingeringeding — lekent øyeblikk registrert.",
       "foundationUnavailable": "Aipify plattformgrunnmur er ikke tilgjengelig for dette spørsmålet akkurat nå.",
@@ -530,7 +530,7 @@
       "providers": {
         "canva": "Canva Pro (BYOL)",
         "adobe_firefly": "Adobe Firefly (BYOL)",
-        "openai_images": "OpenAI Images (BYOL)",
+        "openai_images": "OpenAI Bilder (BYOL)",
         "google_imagen": "Google Imagen (BYOL)",
         "photoshop": "Adobe Photoshop",
         "illustrator": "Adobe Illustrator",
@@ -584,7 +584,7 @@
         "placeholder": "placeholder"
       },
       "providers": {
-        "companion_device_ecosystem": "Companion device ecosystem",
+        "companion_device_ecosystem": "Samarbeidsenhet økosystem",
         "companion_presence_devices": "Companion presence-enheter"
       },
       "searchTerms": {
@@ -670,10 +670,10 @@
         "placeholder": "plassholder"
       },
       "providers": {
-        "commerce_retail_operations": "Commerce & Retail Operations",
-        "commerce_intelligence": "Commerce Intelligence",
-        "product_automation": "Product Automation",
-        "multi_store_orchestration": "Multi-Store Orchestration",
+        "commerce_retail_operations": "Handels- og detaljhandelsoperasjoner",
+        "commerce_intelligence": "Handelsintelligens",
+        "product_automation": "Produktautomatisering",
+        "multi_store_orchestration": "Multi-Store Orkester",
         "shopify": "Shopify",
         "woocommerce": "WooCommerce",
         "wordpress": "WordPress"
@@ -722,13 +722,13 @@
         "placeholder": "plassholder"
       },
       "providers": {
-        "appointment_booking": "Appointment Booking",
-        "workforce_scheduling": "Workforce Scheduling",
-        "absence_vacation_coverage": "Absence & Vacation Coverage",
-        "execution_operations": "Execution Operations",
-        "companion_real_world_coordination": "Real-World Service Coordination",
-        "service_network": "Service Network",
-        "service_intake": "Service Intake"
+        "appointment_booking": "Bestilling av avtaler",
+        "workforce_scheduling": "Arbeidskraftplanlegging",
+        "absence_vacation_coverage": "Fravær og feriedekning",
+        "execution_operations": "Utførelsesoperasjoner",
+        "companion_real_world_coordination": "Real-World Service Koordinasjon",
+        "service_network": "Tjenestenettverk",
+        "service_intake": "Serviceinntak"
       },
       "searchTerms": {
         "appointment_booking": "avtaler booking kalender tjenester tilgjengelighet tidsluker",
@@ -781,13 +781,13 @@
         "cancelled": "Kansellert"
       },
       "providers": {
-        "support_ai_engine": "Support AI Engine",
-        "autonomous_support_operations": "Autonomous Support Operations",
-        "self_support_engine": "Self-Support Engine",
-        "app_portal_support": "App Portal Support",
-        "proactive_organization_support": "Proactive Organization Support",
-        "business_dna_knowledge": "Business DNA Knowledge",
-        "support_adapter": "External Support Adapter"
+        "support_ai_engine": "Støtte AI-motor",
+        "autonomous_support_operations": "Autonome støtteoperasjoner",
+        "self_support_engine": "Selvstøttemotor",
+        "app_portal_support": "App Portal-støtte",
+        "proactive_organization_support": "Proaktiv organisasjonsstøtte",
+        "business_dna_knowledge": "Business DNA kunnskap",
+        "support_adapter": "Ekstern støtteadapter"
       },
       "searchTerms": {
         "support_ai_engine": "support ai saker innboks utkast eskalering sla metrikker",
@@ -890,11 +890,11 @@
         "placeholder": "plassholder"
       },
       "providers": {
-        "local_service_beauty": "Local Service & Personal Care",
-        "service_scheduling_staff": "Staff Scheduling",
+        "local_service_beauty": "Lokal service og personlig omsorg",
+        "service_scheduling_staff": "Personaleplanlegging",
         "service_retail_inventory": "Retail & Inventory",
-        "client_engagement_follow_up": "Client Follow-Up & Reminders",
-        "industry_pack_adapter": "External Industry Adapter"
+        "client_engagement_follow_up": "Kunden følger opp og påminner",
+        "industry_pack_adapter": "Ekstern industriadapter"
       },
       "searchTerms": {
         "local_service_beauty": "avtaler behandlinger tjenester tilgjengelighet booking vacation mode",
@@ -1104,10 +1104,10 @@
         "workforce_employee_directory": "Ansattkatalog",
         "workforce_team": "Team",
         "workforce_lifecycle": "Onboarding og livssyklus",
-        "workforce_people_operations": "People Operations",
+        "workforce_people_operations": "Folkeoperasjoner",
         "workforce_scheduling_hr": "Workforce-planlegging",
         "workforce_absence_hr": "Fravær og permisjon",
-        "workforce_knowledge": "Employee Knowledge",
+        "workforce_knowledge": "Kunnskap om ansatte",
         "hr_pack_adapter": "Ekstern HR-adapter"
       },
       "searchTerms": {
@@ -1375,7 +1375,7 @@
         "placeholder": "plassholder"
       },
       "providers": {
-        "community_network_center": "Community Network Center",
+        "community_network_center": "Samfunnsnettverk",
         "moderation_engine": "Modereringsmotor",
         "client_relationship_loyalty": "Kunderelasjon lojalitet",
         "community_collective_intelligence": "Fellesskap kollektiv intelligens",
@@ -1555,11 +1555,11 @@
         "placeholder": "plassholder"
       },
       "providers": {
-        "proactive_insights_engine": "Proactive Insights Engine",
-        "companion_recommendation_engine": "Companion Recommendation Engine",
-        "proactive_organization_center": "Proactive Organization Center",
-        "command_brief_operational": "Command Brief Operational",
-        "domain_signal_bus": "Domain Signal Bus",
+        "proactive_insights_engine": "Proactive Insights Motor",
+        "companion_recommendation_engine": "Kompis Anbefalingsmotor",
+        "proactive_organization_center": "Proaktivt organisasjonssenter",
+        "command_brief_operational": "Kommandokortdrift",
+        "domain_signal_bus": "Domenesignalbuss",
         "proactive_pack_adapter": "Ekstern proaktiv adapter"
       },
       "searchTerms": {
@@ -1618,12 +1618,12 @@
         "placeholder": "plassholder"
       },
       "providers": {
-        "analytics_center": "Analytics Center",
+        "analytics_center": "Analysesenter",
         "executive_insights_center": "Executive Insights Center",
-        "companion_analytics_context": "Companion Analytics Context",
-        "companion_executive_layer": "Companion Executive Layer",
-        "command_brief_analytics": "Command Brief Analytics",
-        "cross_module_insight_bus": "Cross-Module Insight Bus",
+        "companion_analytics_context": "Kompis Analytics Kontekst",
+        "companion_executive_layer": "Kompis Executive Layer",
+        "command_brief_analytics": "Kommandokort Analytics",
+        "cross_module_insight_bus": "Cross-Module Insight Buss",
         "analytics_pack_adapter": "Ekstern analyseadapter"
       },
       "searchTerms": {
@@ -1956,7 +1956,7 @@
         "explanation": "Aipify jobber inne i arbeidsområdet ditt med verifisert kontekst. Du beholder kontrollen; Aipify forbereder, forklarer og anbefaler neste steg.",
         "step1": "Utforsk Command Center for daglig oversikt.",
         "step2": "Spør Aipify Companion når som helst om veiledning med direkte lenker.",
-        "searchTerms": "hva er aipify|what is aipify|what is aipify?|hva er aipify?|about aipify|om aipify"
+        "searchTerms": "Hva er aipify?hva er aipify?"
       },
       "aipifyCapabilities": {
         "title": "Hva kan Aipify hjelpe meg med?",
@@ -1964,7 +1964,7 @@
         "explanation": "Companion veileder deg i navigasjon, godkjenninger, varsler og verifisert kontekst. Mennesker bestemmer; Aipify informerer og forbereder.",
         "step1": "Åpne Aipify Companion for kontekstual veiledning på en hvilken som helst side.",
         "step2": "Bruk Command Brief og Siden sist innlogging for rask lederoversikt.",
-        "searchTerms": "hva kan aipify hjelpe|what can aipify help|help me with|hjelpe meg med|capabilities|funksjoner"
+        "searchTerms": "Hva kan hjelpe meg med ⁇ helpe ⁇ funksjoner?"
       },
       "appPanelNavigation": {
         "title": "Slik fungerer APP-panelet",
@@ -1973,7 +1973,7 @@
         "step1": "Bruk sidemenyen for å navigere mellom seksjoner.",
         "step2": "Åpne Aipify Companion på en hvilken som helst side for sidebevisste forslag.",
         "step3": "Sjekk Siden sist innlogging under Intelligence for rask oversikt.",
-        "searchTerms": "app panel|app-panelet|how does the app|hvordan fungerer app|navigation|sidebar|portal"
+        "searchTerms": "app panel ⁇ app-panelet ⁇ how gjør appen ⁇ hvordan funkerer app ⁇ navigation ⁇ s sidebar ⁇ portal"
       },
       "addTeamMembers": {
         "title": "Legg til ansatte",
@@ -1982,7 +1982,7 @@
         "step1": "Gå til Organisasjon → Teammedlemmer.",
         "step2": "Velg Inviter medlem og skriv inn e-post.",
         "step3": "Tildel rolle og send invitasjonen.",
-        "searchTerms": "add employee|legge til ansatte|invite team|inviter|team members|medarbeider|ansatte"
+        "searchTerms": "legg til medarbeidere til ansatte-invite-teamet"
       },
       "changeRoles": {
         "title": "Endre roller",
@@ -1991,7 +1991,7 @@
         "step1": "Åpne Organisasjon → Roller og tilganger.",
         "step2": "Velg teammedlemmet du vil oppdatere.",
         "step3": "Velg ny rolle og lagre.",
-        "searchTerms": "change role|endre roller|roles|permissions|tilgang|roller"
+        "searchTerms": "endre rollerçendre rollerçrolesçermissions"
       },
       "upgradeSubscription": {
         "title": "Oppgrader abonnementet",
@@ -2000,7 +2000,7 @@
         "step1": "Åpne Fakturering → Oppgraderingsalternativer.",
         "step2": "Sammenlign planer og velg det som passer best.",
         "step3": "Fullfør oppgraderingsflyten og bekreft faktureringsdetaljer.",
-        "searchTerms": "upgrade|oppgrader|oppgradere|change plan|bytte abonnement"
+        "searchTerms": "oppgradering ⁇ oppgrader ⁇ oppgradere ⁇ change plan"
       },
       "subscriptionPricing": {
         "title": "Abonnementspriser",
@@ -2008,7 +2008,7 @@
         "explanation": "Priser kommer fra den kanoniske Aipify-priskatalogen. Organisasjonens aktive abonnement kan avvike basert på avtaledato.",
         "step1": "Gå gjennom planalternativer under Fakturering → Oppgraderingsalternativer.",
         "step2": "Åpne Abonnement for å se gjeldende plan.",
-        "searchTerms": "hva koster|what does it cost|pricing|price|pris|abonnement kost|subscription cost"
+        "searchTerms": "hva koster det ⁇ pricing ⁇ price ⁇ pris"
       },
       "mySubscription": {
         "title": "Ditt abonnement",
@@ -2016,7 +2016,7 @@
         "explanation": "Dette reflekterer organisasjonens live lisensdata. Åpne Abonnement for fornyelsesdatoer, kapasitet og faktureringsdetaljer.",
         "step1": "Åpne Fakturering → Abonnement for full oversikt.",
         "step2": "Gå til Oppgraderingsalternativer hvis du trenger mer kapasitet eller moduler.",
-        "searchTerms": "hvilket abonnement|my subscription|current plan|min plan|mitt abonnement|which plan"
+        "searchTerms": "hvilket abonnement ⁇ my abonnement ⁇ current plan ⁇ min plan ⁇ mitt abonnement ⁇"
       },
       "findInvoices": {
         "title": "Finn faktura",
@@ -2024,7 +2024,7 @@
         "explanation": "Last ned PDF-fakturaer for regnskap og arkiv. Eiere og administratorer har full faktureringstilgang.",
         "step1": "Åpne Fakturering → Fakturaer.",
         "step2": "Velg en fakturaperiode for visning eller nedlasting.",
-        "searchTerms": "invoice|faktura|find invoice|hvor finner jeg faktura|billing invoice"
+        "searchTerms": "faktura ⁇ Faktura ⁇ Faktura ⁇ Faktura"
       },
       "findReceipts": {
         "title": "Finn kvittering",
@@ -2032,7 +2032,7 @@
         "explanation": "Kvitteringer viser fullførte betalinger. For formelle fakturaer, bruk Fakturaer-siden.",
         "step1": "Åpne Fakturering → Betalingshistorikk.",
         "step2": "Finn betalingen og åpne kvitteringen.",
-        "searchTerms": "receipt|kvittering|payment history|betaling|hvor finner jeg kvittering"
+        "searchTerms": "quotering-betalingshistorien ⁇ betaling-hvor finner jeg"
       },
       "connectShopify": {
         "title": "Koble til Shopify",
@@ -2041,7 +2041,7 @@
         "step1": "Åpne Plattform → Koble integrasjon.",
         "step2": "Velg Shopify og følg autoriseringstrinnene.",
         "step3": "Gjennomgå oppdagede funksjoner før aktivering.",
-        "searchTerms": "shopify|connect shopify|koble shopify|integrasjon shopify|integration shopify"
+        "searchTerms": "shopify-connect shopify-koble shopify-integrasjon shopify"
       },
       "enable2fa": {
         "title": "Aktiver tofaktorautentisering",
@@ -2050,7 +2050,7 @@
         "step1": "Åpne Konto → Sikkerhet.",
         "step2": "Velg Aktiver tofaktorautentisering.",
         "step3": "Skann QR-koden med autentiseringsappen og lagre gjenopprettingskoder.",
-        "searchTerms": "2fa|two factor|tofaktor|two-factor|aktiver 2fa|enable 2fa|security"
+        "searchTerms": "2fazwtwo factor ⁇ two-faktor 2fazwt"
       },
       "installWebApp": {
         "title": "Installer Aipify Web App",
@@ -2059,7 +2059,7 @@
         "step1": "Åpne Aipify i Chrome, Edge eller Safari på enheten.",
         "step2": "Godta installasjonsmeldingen, eller bruk nettlesermenyen → Installer app.",
         "step3": "Se Kunnskapssenteret for plattformspesifikke instruksjoner.",
-        "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app"
+        "searchTerms": "appen ⁇ installer aipify ⁇ pwa ⁇ install aipify web ⁇ mobile app"
       },
       "contactSupport": {
         "title": "Kontakt kundeservice",
@@ -2073,7 +2073,7 @@
         "title": "Aipify Group AS — beliggenhet",
         "directAnswer": "Aipify Group AS har hovedkontor i Bergen, Norge. Fra Norge. For verden.",
         "explanation": "Aipify Group AS er morselskapet bak Aipify Business Operating System (ABOS).",
-        "searchTerms": "aipify group|bergen|norway|norge|hvor holder|location|headquarters|adresse"
+        "searchTerms": "aipify group ⁇ bergen ⁇ norway ⁇ norge ⁇ hvor ⁇ location ⁇ headquarters ⁇ adresse"
       },
       "businessPacks": {
         "title": "Hva er et Business Pack?",
@@ -2081,7 +2081,7 @@
         "explanation": "Utforsk tilgjengelige pakker under Business Packs → Tilgjengelige. Installerte pakker vises under Installerte pakker.",
         "step1": "Åpne Business Packs → Tilgjengelige for å bla i katalogen.",
         "step2": "Gå gjennom krav og aktiver pakker planen støtter.",
-        "searchTerms": "business pack|business packs|hva er et business pack|modul|pack"
+        "searchTerms": "forretningspakke ⁇ Business ⁇ hva er et business ⁇ modul ⁇ pack"
       },
       "sinceLastLogin": {
         "title": "Siden sist innlogging",
@@ -2089,42 +2089,42 @@
         "explanation": "Denne visningen oppsummerer varsler, aktivitet og elementer som krever oppmerksomhet — en rolig oppdatering før dypere arbeid.",
         "step1": "Åpne Intelligence → Siden sist innlogging.",
         "step2": "Gå gjennom uthevede endringer og følg foreslåtte neste steg.",
-        "searchTerms": "since last login|siden sist|what happened|hva har skjedd|catch up|oppdatering"
+        "searchTerms": "siden sist logget inn ⁇ sist ⁇ hva som skjedde ⁇ hva har skjedd ⁇ catch up ⁇ oppdatering"
       },
       "companionOverview": {
-        "title": "Aipify Companion",
+        "title": "Kompis",
         "directAnswer": "Aipify Companion er din veileder i portalen — still spørsmål og få direkte svar med lenker til riktig side.",
         "explanation": "Det finnes én Aipify. Companion er en utvidelse av Aipify, ikke en separat assistent.",
         "step1": "Åpne Intelligence → Aipify Companion.",
-        "searchTerms": "companion|aipify companion"
+        "searchTerms": "company"
       },
       "commandBrief": {
-        "title": "Command Brief",
+        "title": "Ledelsesoversikt",
         "directAnswer": "Command Brief oppsummerer prioriteringer og lederkontekst fra Command Center.",
         "explanation": "Bruk den for en fokusert daglig oversikt før driftsarbeid.",
         "step1": "Åpne Intelligence → Command Brief eller Command Center-dashboardet.",
-        "searchTerms": "command brief|briefing|daily brief"
+        "searchTerms": "befal shortizbriefing"
       },
       "knowledgeCenter": {
         "title": "Kunnskapssenter",
         "directAnswer": "Godkjente guider og FAQ-artikler finnes under Support → Kunnskapssenter.",
         "explanation": "Kunnskapssenteret utfyller Companion med publisert dokumentasjon.",
         "step1": "Åpne Support → Kunnskapssenter.",
-        "searchTerms": "knowledge center|kunnskap|faq|help articles"
+        "searchTerms": "kunnskapssenteret ⁇ kunnskapsforedrag"
       },
       "notificationsPreferences": {
         "title": "Varslingsinnstillinger",
         "directAnswer": "Administrer varslingsinnstillinger under Konto → Varslingsinnstillinger og Intelligence → Varsler.",
         "explanation": "Styr kanaler, stilletid og minimum varselsnivå.",
         "step1": "Åpne Konto → Varslingsinnstillinger.",
-        "searchTerms": "notifications|varsler|notification preferences"
+        "searchTerms": "Varsler ⁇ notifikasjonsinnstillinger"
       },
       "vacationMode": {
         "title": "Feriemodus",
         "directAnswer": "Juster tilstedeværelse og varsler under Konto → Innstillinger for å redusere unødvendig støy når du er borte.",
         "explanation": "Feriemodus demper ikke-kritiske varsler, men kritiske varsler er fortsatt tilgjengelige.",
         "step1": "Åpne Konto → Innstillinger.",
-        "searchTerms": "vacation|ferie|away mode|time away"
+        "searchTerms": "friluftslivsmodus"
       },
       "apiAccess": {
         "title": "API-tilgang",
@@ -2139,21 +2139,21 @@
         "directAnswer": "Sensitive handlinger krever godkjenning fra deg. Gå gjennom ventende elementer i godkjenningssenteret når du varsles.",
         "explanation": "Aipify forbereder handlinger — mennesker godkjenner. Kritiske handlinger utføres aldri uten eksplisitt godkjenning.",
         "step1": "Sjekk varsler for ventende godkjenningsforespørsler.",
-        "searchTerms": "approval|godkjenning|approve|pending approval"
+        "searchTerms": "godkjennelse ⁇ godkenning ⁇ approve ⁇ avhengig av godkjenning"
       },
       "auditGovernance": {
         "title": "Revisjon og styring",
         "directAnswer": "Organisasjonsaktivitet og sikkerhetshendelser er synlige under Organisasjon → Aktivitetsoversikt og Konto → Sikkerhet.",
         "explanation": "Aipify fører revisjonsspor for tillit og etterlevelse. Plattformadministratorer ser kun aggregerte data.",
         "step1": "Åpne Organisasjon → Aktivitetsoversikt.",
-        "searchTerms": "audit|governance|activity log|revisjon"
+        "searchTerms": "auditągovernance ⁇ aktivitetsloggen"
       },
       "languageSettings": {
         "title": "Språkinnstillinger",
         "directAnswer": "Endre språk under Konto → Innstillinger. Aipify støtter engelsk, norsk, svensk, dansk, polsk og ukrainsk.",
         "explanation": "Språk gjelder i APP-portalen, Companion og varsler.",
         "step1": "Åpne Konto → Innstillinger og velg språk.",
-        "searchTerms": "language|språk|locale|change language"
+        "searchTerms": "language ⁇ sprakisk ⁇ locale ⁇ change language"
       },
       "whatIsApi": {
         "title": "Hva er et API?",

@@ -62,7 +62,7 @@
     "title": "Bransjeintelligens",
     "subtitle": "Bransjespesifikke mønstre, terminologi og operativ veiledning — mennesker bestemmer, Aipify informerer.",
     "loading": "Laster bransjeintelligens…",
-    "engineTitle": "Industry Intelligence Foundation Engine",
+    "engineTitle": "Industri etterretningsstiftelsesmotor",
     "summary": "Sammendrag",
     "principles": "Prinsipper",
     "assignedProfile": "Tildelt bransjeprofil",
@@ -242,7 +242,7 @@
     "openBookings": "Bookinger",
     "openExecutive": "Executive-dashboard",
     "hostsCrossLink": "Driftsmoduler finnes fortsatt på",
-    "hostsLink": "Aipify Hosts",
+    "hostsLink": "Aipify-værter",
     "industryPacksLink": "Bransjepakker"
   },
   "realEstatePortfolioOperationsPack": {

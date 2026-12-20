@@ -1,9 +1,9 @@
 {
   "settings": {
-    "title": "Settings",
+    "title": "Inställningar",
     "subtitle": "Notification, presence, and workspace preferences.",
     "sections": {
-      "notifications": "Notification levels",
+      "notifications": "Anmälningsnivåer",
       "presence": "Presence & desktop",
       "quietHours": "Tysta perioder",
       "executiveBriefing": "Presence & executive feed",
@@ -17,7 +17,7 @@
         "links": {
           "1": {
             "href": "/app/compliance",
-            "label": "Security & compliance"
+            "label": "Säkerhet och compliance"
           },
           "2": {
             "href": "/app/approvals",
@@ -25,7 +25,7 @@
           },
           "3": {
             "href": "/app/settings/two-factor",
-            "label": "Sign-in verification"
+            "label": "Inloggningsverifiering"
           },
           "4": {
             "href": "/app/settings/absence",
@@ -36,12 +36,12 @@
             "label": "Lönsamhetspolicyer"
           }
         },
-        "title": "Governance & Security",
-        "description": "Compliance, approvals, audit, and sign-in verification."
+        "title": "Styrning & säkerhet",
+        "description": "Överensstämmelse, godkännanden, revision och inloggning verifiering."
       },
       "companionPresence": {
-        "title": "Companion Presence",
-        "description": "Executive feed, desktop connection, and notification preferences.",
+        "title": "Följeslagarnärvaro",
+        "description": "Executive feed, skrivbordsanslutning och anmälningspreferenser.",
         "links": {
           "1": {
             "href": "/app/presence",
@@ -49,25 +49,25 @@
           },
           "2": {
             "href": "/app/command-center",
-            "label": "Executive Center"
+            "label": "Ledningscenter"
           },
           "3": {
             "href": "/app/command-center/connect",
-            "label": "Desktop Companion"
+            "label": "Desktop Kompis"
           }
         }
       },
       "knowledgeLearning": {
-        "title": "Knowledge & Learning",
-        "description": "Knowledge Center, learning discovery, and Business DNA.",
+        "title": "Kunskap och lärande",
+        "description": "Knowledge Center, lärande upptäckt och Business DNA.",
         "links": {
           "1": {
             "href": "/app/settings/knowledge",
-            "label": "Knowledge Center"
+            "label": "Kunskapscenter"
           },
           "2": {
             "href": "/app/learning",
-            "label": "Learning discovery"
+            "label": "Lära sig upptäcka"
           },
           "3": {
             "href": "/app/settings/business-dna",
@@ -81,11 +81,11 @@
       },
       "automationActions": {
         "title": "Automation & Actions",
-        "description": "Action permissions, adaptive automation, and trust controls.",
+        "description": "Åtgärdsbehörigheter, adaptiv automatisering och förtroendekontroller.",
         "links": {
           "1": {
             "href": "/app/settings/action-access",
-            "label": "Action permissions"
+            "label": "Åtgärdsbehörigheter"
           },
           "2": {
             "href": "/app/settings/automation",
@@ -93,7 +93,7 @@
           },
           "3": {
             "href": "/app/settings/governance",
-            "label": "Trust controls"
+            "label": "Förtroende kontrollerar"
           },
           "4": {
             "href": "/app/settings/organization-access",
@@ -103,7 +103,7 @@
       },
       "billingGrowth": {
         "title": "Billing & Growth",
-        "description": "Subscription, packages, and expansion planning.",
+        "description": "Prenumeration, paket och expansionsplanering.",
         "links": {
           "1": {
             "href": "/app/settings/billing",
@@ -120,20 +120,20 @@
         }
       },
       "organizationIntelligence": {
-        "title": "Organization Intelligence",
-        "description": "Predictive intelligence, operational insights, and quality guardian.",
+        "title": "Organisation Intelligence",
+        "description": "Prediktiv intelligens, operativa insikter och kvalitetsvårdare.",
         "links": {
           "1": {
             "href": "/app/settings/intelligence",
-            "label": "Predictive intelligence"
+            "label": "Förutsägelsefull intelligens"
           },
           "2": {
             "href": "/app/organizational-intelligence",
-            "label": "Operational insights"
+            "label": "Operativa insikter"
           },
           "3": {
             "href": "/app/settings/quality",
-            "label": "Quality guardian"
+            "label": "Kvalitetsvaktare"
           }
         }
       }
@@ -223,15 +223,15 @@
       "categoryLabel": "Kategori"
     },
     "links": {
-      "developer": "Developer settings",
-      "updates": "Update policies",
-      "desktopConnect": "Connect desktop app",
+      "developer": "Utvecklarinställningar",
+      "updates": "Uppdatera policyer",
+      "desktopConnect": "Anslut skrivbordet app",
       "learning": "Inlärning och integritet",
       "businessDna": "Business DNA",
       "supportOperations": "Supportoperationer",
       "employeeKnowledge": "Medarbetarkunskap",
       "workingStyle": "Arbetssätt",
-      "personalization": "Personalization & workstyle",
+      "personalization": "Personalisering & workstyle",
       "billing": "Fakturering och paket",
       "modules": "Modulhantering",
       "intelligence": "Organisatorisk intelligens",
@@ -248,7 +248,7 @@
       "actionAccess": "Åtgärdsåtkomst",
       "organizationAccess": "Godkännande av organisationstillgång",
       "packagesAccess": "Paket och åtkomst",
-      "aipifyInstall": "Aipify Install",
+      "aipifyInstall": "Aipify Installera",
       "firstDayExperience": "Första dagen-upplevelse",
       "trustAdoption": "Förtroende och adoption",
       "lifeEvents": "Livshändelser",
@@ -256,7 +256,7 @@
       "presenceContinuity": "Närvaro och kontinuitet",
       "companionActionMemory": "Åtgärdsminne",
       "companionOrchestration": "Orkestrering",
-      "quality": "Quality Guardian"
+      "quality": "Kvalitetsvakt"
     },
     "intelligence": {
       "title": "Organisatorisk intelligens",
@@ -518,7 +518,7 @@
       "roles": {
         "owner": "Ägare",
         "admin": "Administratör",
-        "support": "Support",
+        "support": "Kundservice",
         "staff": "Medarbetare",
         "read_only": "Endast läsning",
         "member": "Medlem"
@@ -742,7 +742,7 @@
     "dataResidency": "Datalagring",
     "connectors": "Kopplingar",
     "audit": "Revisionsexport",
-    "framework": "Deployment framework",
+    "framework": "Utplaceringsramverket",
     "upgradeRequired": "Hybrid och on-premise kräver Enterprise-plan.",
     "mode": "Utrullningsläge",
     "residency": "Datalagring",
@@ -816,7 +816,7 @@
     "loading": "Laddar enterprise deployment framework…",
     "frameworkScore": "Framework Score",
     "generateBriefing": "Generera executive briefing",
-    "deploymentReadiness": "Deployment readiness",
+    "deploymentReadiness": "Utplaceringen beredskap ❤️",
     "userAdoption": "Användaradoption",
     "governanceActive": "Aktiva governance-policyer",
     "securityControls": "Säkerhetskontroller aktiverade",
@@ -829,7 +829,7 @@
     "deploymentStages": "Deployment-faser",
     "readinessAssessment": "Enterprise readiness-bedömning",
     "deploymentModels": "Stödda deployment-modeller",
-    "iamCapabilities": "Identity & access management",
+    "iamCapabilities": "Identitet & access management",
     "enterpriseRoles": "Enterprise-roller",
     "governancePolicies": "Governance-krav",
     "activatePolicy": "Aktivera policy",
@@ -837,17 +837,17 @@
     "enabled": "Aktiverad",
     "disabled": "Inaktiverad",
     "integrationFramework": "Integrationsramverk",
-    "changeManagement": "Change management",
+    "changeManagement": "Förändringshantering",
     "successMetrics": "Framgångsmått",
-    "businessContinuity": "Business continuity",
+    "businessContinuity": "Affärskontinuitet",
     "supportModel": "Enterprise supportmodell",
     "currentTier": "Nuvarande nivå"
   },
   "billingCommercial": {
-    "title": "Billing & Commercial Model",
+    "title": "Billing & Commercial Modell",
     "subtitle": "Flexibel prissättning för varje tillväxtfas — paket, add-ons, användning, förnyelser och partner billing.",
     "loading": "Laddar commercial model dashboard…",
-    "commercialHealth": "Commercial Health",
+    "commercialHealth": "Kommersiell hälsa",
     "generateBriefing": "Generera commercial briefing",
     "mrrLabel": "MRR",
     "mrr": "Månatlig återkommande intäkt",
@@ -861,15 +861,15 @@
     "perMonth": "mån",
     "addonModules": "Add-on moduler",
     "activateAddon": "Aktivera add-on",
-    "enterpriseServices": "Enterprise services",
+    "enterpriseServices": "Enterprise Services",
     "usageTracking": "Användningsspårning",
     "invoices": "Fakturor",
     "renewalManagement": "Förnyelsehantering",
     "completeRenewal": "Markera klar",
-    "partnerBilling": "Partner billing",
-    "trialFramework": "Trial framework",
-    "pricingGovernance": "Pricing governance",
-    "blueprintTitle": "Revenue Intelligence Blueprint",
+    "partnerBilling": "Partner fakturering",
+    "trialFramework": "Trial ramverk",
+    "pricingGovernance": "Prissättning av styrning:",
+    "blueprintTitle": "Intäkter Intelligence Blueprint",
     "blueprintPhase39": "ABOS Fas 39",
     "revenueSummary": "Intäktssammanfattning",
     "revenueObjectives": "Intäktsmål",
@@ -957,7 +957,7 @@
     "principles": "Governance-principer",
     "categoryAiAutonomy": "Companion-autonomi",
     "categoryApproval": "Godkännande",
-    "categorySupport": "Support",
+    "categorySupport": "Kundservice",
     "categoryAccess": "Åtkomst",
     "categoryKnowledge": "Kunskapspublicering",
     "categoryIntegration": "Integration",
@@ -984,7 +984,7 @@
       "phase123": {
         "title": "Enterprise Intelligence Fas 123 — Board & Governance Companion",
         "objectives": "Styrelsecompanion-mål",
-        "intelligenceCenter": "Board Intelligence Center",
+        "intelligenceCenter": "Intelligence Center",
         "dashboardDisplays": "Styrelse-dashboard-visningar",
         "briefingEngine": "Styrelsebriefing-motor",
         "governanceMemory": "Governance-minnesmotor",
@@ -1161,13 +1161,13 @@
       "requiredByPolicy": "Din organisation kräver inloggningsverifiering. Den kan inte inaktiveras.",
       "configError": "Inloggningsverifiering är tillfälligt otillgänglig. Kontakta kundservice om detta kvarstår."
     },
-    "googleAuthenticatorHint": "In Google Authenticator: tap + → Scan QR code → select the Aipify entry to see your 6-digit code.",
-    "resetEnrollment": "Generate new QR code",
-    "invalidCodeHelp": "Delete any old Aipify entry in Google Authenticator, tap Generate new QR code, scan again, then enter the latest code before it expires.",
-    "disablePasswordHint": "Enter your current password to disable sign-in verification."
+    "googleAuthenticatorHint": "I Google Authenticator: kran + → Skanna QR-kod → välj Aipify-posten för att se din 6-siffriga kod.",
+    "resetEnrollment": "Skapa nya QR-koder",
+    "invalidCodeHelp": "Ta bort någon gammal Aipify-post i Google Authenticator, tryck på Generate ny QR-kod, skanna igen, skriv sedan in den senaste koden innan den löper ut.",
+    "disablePasswordHint": "Ange ditt nuvarande lösenord för att inaktivera inloggningsverifiering."
   },
   "personalityEngine": {
-    "title": "Personality & Warmth",
+    "title": "Personlighet & Warmth",
     "subtitle": "En betrodd kollega med varm personlighet — kompetent först, mänsklig sedan.",
     "philosophy": "Människor minns hur programvara får dem att känna.",
     "safetyNote": "Aipify hånar aldrig användare eller trivialiserar allvarliga händelser.",
@@ -1217,7 +1217,7 @@
     }
   },
   "workstyleEngine": {
-    "title": "Personalization & Workstyle",
+    "title": "Personalisering & Workstyle",
     "subtitle": "Anpassa kommunikation, aviseringar och lärande till ditt arbetssätt.",
     "philosophy": "Aipify anpassar sig till människor. Människor anpassar sig aldrig till Aipify.",
     "safetyNote": "Personalization används aldrig för medarbetarbedömning eller dold profilering.",
@@ -1274,7 +1274,7 @@
         "aiUsage": "Aipify-användningsvolym"
       },
       "viewPackages": "Paket och åtkomst",
-      "viewPaymentProviders": "Payment providers",
+      "viewPaymentProviders": "Betalningsleverantörer",
       "viewInvoiceDetails": "Fakturadetaljer",
       "modulesCount": "{count} licensierade moduler",
       "emptyHistory": "Ingen prenumerationshistorik är tillgänglig ännu.",
@@ -1563,7 +1563,7 @@
           "description": "Designpaket för arbetsytans utseende. Köp och paketering är inte levererade ännu."
         },
         "aiTranslator": {
-          "name": "Aipify Translator",
+          "name": "Aipify översättare",
           "description": "Kundbetalda översättningskrediter. Köp, krediter och aktivering är inte levererade ännu."
         }
       },
@@ -1698,27 +1698,27 @@
   },
   "packageAccess": {
     "title": "Paket och åtkomst",
-    "subtitle": "Choose the right package, upgrade when higher-value features are needed, and receive access instantly after payment.",
+    "subtitle": "Välj rätt paket, uppgradera när högre värderingsfunktioner behövs och få åtkomst direkt efter betalning.",
     "loading": "Förbereder Package & Access Center overview…",
-    "back": "Settings",
+    "back": "Inställningar",
     "billingLink": "Faktureringscenter →",
-    "currentPackage": "Current package",
+    "currentPackage": "Nuvarande paket",
     "subscriptionStatus": "Status",
     "renewal": "Renewal",
     "seats": "Seats",
-    "recommendationTitle": "Aipify recommendation",
-    "packagesTitle": "Package comparison",
-    "lockedTitle": "Locked features",
-    "noLocked": "All features in your package tier are unlocked.",
-    "auditTitle": "Package & billing events",
-    "noAudit": "No package events recorded yet.",
-    "upgrade": "Upgrade now",
+    "recommendationTitle": "Aipify Rekommendation",
+    "packagesTitle": "Package jämförelse",
+    "lockedTitle": "Låst funktioner |",
+    "noLocked": "Alla funktioner i din paketnivå låss upp.",
+    "auditTitle": "Paket & fakturering händelser",
+    "noAudit": "Inga paketevenemang registrerade ännu.",
+    "upgrade": "Uppgradera nu",
     "upgrading": "Activating…",
-    "upgradeComplete": "Upgrade complete. Business features are now active.",
-    "goldNugget": "Gold nugget",
-    "whoFor": "Who this is for",
-    "instantAccess": "Paid = access now — no logout, no waiting.",
-    "privacyNote": "Package metadata only — operational records stay with your organization.",
+    "upgradeComplete": "Uppgradera komplett. Affärsfunktioner är nu aktiva.",
+    "goldNugget": "Guld nugget",
+    "whoFor": "Vem det här är för",
+    "instantAccess": "Betalt = tillgång nu - ingen inloggning, ingen väntan.",
+    "privacyNote": "Paketmetadata bara - operativa poster stannar med din organisation.",
     "tiers": {
       "starter": "Starter",
       "professional": "Professional",
@@ -1729,40 +1729,40 @@
   },
   "approvalProfiles": {
     "title": "Godkännandeprofiler",
-    "subtitle": "Define reusable approval profiles that simplify recurring decisions while preserving governance and human oversight.",
+    "subtitle": "Definiera återanvändningsbara godkännandeprofiler som förenklar återkommande beslut samtidigt som man bevarar styrning och mänsklig tillsyn.",
     "loading": "Förbereder Approval Profiles Center overview…",
-    "corePrinciple": "Core principle",
-    "philosophyTitle": "Approval philosophy",
+    "corePrinciple": "Kärnprincipen",
+    "philosophyTitle": "Godkännande av filosofi |",
     "visionTitle": "Vision",
-    "activeTitle": "Active profiles",
-    "reviewsTitle": "Pending reviews",
-    "recommendationsTitle": "Profile recommendations",
-    "activityTitle": "Approval activity",
-    "savingsTitle": "Time saved through profiles",
+    "activeTitle": "Aktiva profiler",
+    "reviewsTitle": "Väntande granskningar",
+    "recommendationsTitle": "Profilrekommendationer",
+    "activityTitle": "Godkännandeaktivitet",
+    "savingsTitle": "Tiden sparad genom profiler",
     "governanceTitle": "Governance indicators",
-    "accept": "Create profile",
+    "accept": "Skapa profil",
     "dismiss": "Dismiss",
-    "disable": "Disable profile",
-    "delete": "Delete profile",
-    "completeReview": "Mark review complete",
-    "privacyNote": "Manual override always available — meaningful control preserved.",
-    "approvalsLink": "Approval Center →",
-    "actionMemoryLink": "Action Memory →",
-    "governanceLink": "Governance Center →",
+    "disable": "Inaktivera profil",
+    "delete": "Radera profil |",
+    "completeReview": "Mark recension komplett →",
+    "privacyNote": "Manuell åsidosättande alltid tillgänglig - meningsfull kontroll bevarad.",
+    "approvalsLink": "Godkännandecenter →",
+    "actionMemoryLink": "Åtgärdsminne →",
+    "governanceLink": "Styrelsecenter →",
     "profileTypes": {
-      "personal": "Personal profile",
-      "business": "Business profile",
-      "executive": "Executive profile",
-      "department": "Department profile"
+      "personal": "Personlig profil",
+      "business": "Verksamhetsprofil",
+      "executive": "Verkställande profil",
+      "department": "Institutionens profil"
     },
     "approvalModes": {
-      "always_ask": "Always ask",
-      "simplified": "Simplified approval",
-      "rule_based": "Rule-based approval"
+      "always_ask": "Fråga alltid ❤️",
+      "simplified": "Förenklad godkännande",
+      "rule_based": "Regelbaserat godkännande"
     },
     "reviewStates": {
       "current": "Current",
-      "needs_review": "Needs review",
+      "needs_review": "Behöver granskning",
       "suspended": "Suspended",
       "expired": "Expired"
     },
@@ -1770,89 +1770,89 @@
   },
   "financialGuardrails": {
     "title": "Finansiella skyddsräcken",
-    "subtitle": "Enforce budgets, spending limits, and approval thresholds so Aipify participates responsibly in purchasing and financial coordination.",
+    "subtitle": "Verkställa budgetar, utgiftsgränser och godkännandegränser så Aipify deltar ansvarsfullt i inköp och finansiell samordning.",
     "loading": "Förbereder Financial Guardrails Center overview…",
-    "corePrinciple": "Core principle",
-    "philosophyTitle": "Financial philosophy",
+    "corePrinciple": "Kärnprincipen",
+    "philosophyTitle": "Finansiell filosofi",
     "visionTitle": "Vision",
-    "activeTitle": "Spending profiles",
-    "recommendationsTitle": "Spending recommendations",
-    "alertsTitle": "Budget alerts",
-    "expendituresTitle": "Recent expenditures",
-    "trendsTitle": "Spending activity trends",
-    "utilizationTitle": "Budget utilization",
-    "highValueTitle": "High-value transactions",
-    "exceptionsTitle": "Policy exceptions",
-    "effectivenessTitle": "Guardrail effectiveness",
-    "accept": "Apply recommendation",
+    "activeTitle": "Spendera profiler",
+    "recommendationsTitle": "Spendera rekommendationer",
+    "alertsTitle": "Budgetvarningar",
+    "expendituresTitle": "Nya utgifter ❤️",
+    "trendsTitle": "Spendera aktivitet trender",
+    "utilizationTitle": "Budgetutnyttjande",
+    "highValueTitle": "Högvärdetransaktioner Õ",
+    "exceptionsTitle": "Politiska undantag",
+    "effectivenessTitle": "Guardrail Effektivitet",
+    "accept": "Applicera rekommendation:",
     "dismiss": "Dismiss",
-    "suspend": "Suspend profile",
-    "delete": "Delete profile",
-    "privacyNote": "Spending metadata only — no payment instruments or raw transaction records stored.",
-    "approvalsLink": "Approval Center →",
-    "approvalProfilesLink": "Approval Profiles →",
-    "governanceLink": "Governance Center →",
+    "suspend": "Suspend profil",
+    "delete": "Radera profil |",
+    "privacyNote": "Spendera metadata bara - inga betalningsinstrument eller råa transaktionsregister lagrade.",
+    "approvalsLink": "Godkännandecenter →",
+    "approvalProfilesLink": "Godkännandeprofiler →",
+    "governanceLink": "Styrelsecenter →",
     "spendingCategories": {
-      "personal": "Personal spending",
-      "business": "Business spending",
-      "enterprise": "Enterprise spending"
+      "personal": "Personliga utgifter",
+      "business": "Företag spenderar",
+      "enterprise": "Enterprise spenderar"
     },
     "limitTypes": {
-      "per_transaction": "Per transaction",
-      "monthly": "Monthly limit",
+      "per_transaction": "Per transaktion",
+      "monthly": "Månadsgräns",
       "team": "Team limit"
     },
     "approvalThresholds": {
-      "level_1": "Level 1 — No approval required",
-      "level_2": "Level 2 — User confirmation",
-      "level_3": "Level 3 — Manager approval",
-      "level_4": "Level 4 — Executive approval"
+      "level_1": "Nivå 1 – Inget godkännande krävs",
+      "level_2": "Nivå 2 – Användarbekräftelse",
+      "level_3": "Nivå 3 – Manager godkännande",
+      "level_4": "Nivå 4 - Executive godkännande"
     },
     "settingsLink": "Finansiella skyddsräcken"
   },
   "permissionAccessGovernance": {
     "title": "Behörighetscenter",
-    "subtitle": "Review what Aipify can access and do — grant, revoke, and govern permissions with full transparency.",
+    "subtitle": "Granska vad Aipify kan få tillgång till och göra – bevilja, återkalla och styra behörigheter med full transparens.",
     "loading": "Förbereder Permission Center overview…",
-    "corePrinciple": "Core principle",
+    "corePrinciple": "Kärnprincipen",
     "visionTitle": "Vision",
-    "governanceLink": "Governance Center →",
-    "identityAccessLink": "Identity & Access →",
-    "approvalCenterLink": "Approval Center →",
-    "dashboardTitle": "Permission dashboard",
-    "activeTitle": "Active permissions",
-    "pendingRequestsTitle": "Permission requests",
-    "highImpactTitle": "High-impact permissions",
-    "revokedTitle": "Revoked permissions",
-    "companionTitle": "Companion access overview",
-    "historyTitle": "Access history",
-    "recommendationsTitle": "Aipify recommendations",
-    "executiveTitle": "Executive reporting",
-    "emptyActive": "No active permissions to display.",
-    "emptyPending": "No pending permission requests.",
-    "emptyRecommendations": "No open recommendations.",
+    "governanceLink": "Styrelsecenter →",
+    "identityAccessLink": "Identitet och tillgång →",
+    "approvalCenterLink": "Godkännandecenter →",
+    "dashboardTitle": "Tillstånd dashboard",
+    "activeTitle": "Aktiva behörigheter",
+    "pendingRequestsTitle": "Tillståndsansökningar",
+    "highImpactTitle": "Hög effekt behörigheter",
+    "revokedTitle": "Återkallade behörigheter",
+    "companionTitle": "Företagsåtkomst överview",
+    "historyTitle": "Access historia",
+    "recommendationsTitle": "Aipify Rekommendationer",
+    "executiveTitle": "Verkställande rapportering",
+    "emptyActive": "Inga aktiva behörigheter att visa.",
+    "emptyPending": "Inga pågående behörighetsförfrågningar.",
+    "emptyRecommendations": "Inga öppna rekommendationer.",
     "resource": "Resource",
     "permission": "Permission",
     "purpose": "Purpose",
-    "riskLevel": "Risk level",
-    "grantedBy": "Granted by",
-    "grantedOn": "Granted on",
+    "riskLevel": "Risknivå",
+    "grantedBy": "Beviljas av ⁇",
+    "grantedOn": "Beviljas på ❤️",
     "expires": "Expires",
-    "whatCanDo": "What Aipify can do",
-    "whatCannotDo": "What Aipify cannot do",
-    "revokeInstructions": "How to revoke",
-    "whyNeeded": "Why this is needed",
+    "whatCanDo": "Vad Aipify kan göra",
+    "whatCannotDo": "Vad Aipify inte kan göra",
+    "revokeInstructions": "Hur man återkallar",
+    "whyNeeded": "Varför detta behövs",
     "revoke": "Revoke",
     "downgrade": "Downgrade",
-    "approve": "Grant access",
+    "approve": "Bevilja åtkomst",
     "deny": "Deny",
     "dismiss": "Dismiss",
     "categories": {
-      "data_access": "Data access",
-      "action_access": "Action access",
-      "business_access": "Business access",
-      "community_access": "Community access",
-      "companion_access": "Companion access"
+      "data_access": "Data Access",
+      "action_access": "Åtgärdsåtkomst",
+      "business_access": "Business Access",
+      "community_access": "Gemenskapsåtkomst",
+      "companion_access": "Kompis Access"
     },
     "riskLevels": {
       "low": "Low",
@@ -1861,16 +1861,16 @@
       "high": "High"
     },
     "permissionLevels": {
-      "1": "Read only",
+      "1": "Endast läsning",
       "2": "Recommend",
-      "3": "Approve & execute",
-      "4": "Fully automated"
+      "3": "Godkänn och execute",
+      "4": "Fullt automatiserad"
     },
     "expirationTypes": {
       "permanent": "Permanent",
       "temporary": "Temporary",
-      "project": "Project-based",
-      "time_limited": "Time-limited"
+      "project": "Projektbaserad |",
+      "time_limited": "Tidsbegränsad"
     },
     "eventTypes": {
       "granted": "Granted",
@@ -1878,65 +1878,65 @@
       "downgraded": "Downgraded",
       "expired": "Expired",
       "reviewed": "Reviewed",
-      "failed_attempt": "Failed attempt"
+      "failed_attempt": "Misslyckad försök"
     },
     "metrics": {
       "active": "Active",
-      "recentGranted": "Recently granted",
-      "highImpact": "High impact",
+      "recentGranted": "Nyligen beviljat 🙂",
+      "highImpact": "Hög påverkan (sv)",
       "revoked": "Revoked",
-      "pendingRequests": "Pending requests",
-      "companion": "Companion access",
-      "compliance": "Governance compliance",
-      "avgReview": "Avg. review time"
+      "pendingRequests": "Väntande begäranden",
+      "companion": "Kompis Access",
+      "compliance": "Styrningsefterlevnad",
+      "avgReview": "Avg. recension tid"
     },
     "privacyNote": "Privacy",
     "settingsLink": "Behörigheter och åtkomst"
   },
   "trustTransparency": {
     "title": "Förtroendecenter",
-    "subtitle": "Complete visibility into how Aipify operates, what it recommends, and how trust is maintained.",
+    "subtitle": "Fullständig synlighet i hur Aipify fungerar, vad det rekommenderar och hur förtroendet upprätthålls.",
     "loading": "Förbereder Trust Center overview…",
-    "corePrinciple": "Core principle",
+    "corePrinciple": "Kärnprincipen",
     "visionTitle": "Vision",
-    "governanceLink": "Governance Center →",
-    "governanceTrustLink": "Governance trust scores →",
-    "approvalCenterLink": "Approval Center →",
-    "permissionsAccessLink": "Permissions & Access →",
-    "dashboardTitle": "Trust dashboard",
-    "trustIndicatorsTitle": "Trust indicators",
+    "governanceLink": "Styrelsecenter →",
+    "governanceTrustLink": "Styrelse förtroende poäng →",
+    "approvalCenterLink": "Godkännandecenter →",
+    "permissionsAccessLink": "Behörigheter och tillgång →",
+    "dashboardTitle": "Förtroende dashboard",
+    "trustIndicatorsTitle": "Förtroendeindikatorer ❤️",
     "sections": {
-      "activity": "Aipify activity overview",
-      "decision": "Decision explanations",
-      "permission": "Permissions used",
-      "approval": "Approval history",
-      "selfHealing": "Self-healing activity",
-      "recommendation": "Recommendations generated",
-      "audit": "Audit & governance logs"
+      "activity": "Aipify aktivitet overview",
+      "decision": "Beslutsförklaringar",
+      "permission": "Behörigheter som används",
+      "approval": "Godkännandehistorik",
+      "selfHealing": "Självläkande aktivitet",
+      "recommendation": "Rekommendationer genererade",
+      "audit": "Revision och styrning loggar"
     },
-    "emptySection": "Nothing to show in this section yet.",
-    "emptyRecommendations": "No open recommendations.",
+    "emptySection": "Inget att visa i denna sektion ännu.",
+    "emptyRecommendations": "Inga öppna rekommendationer.",
     "action": "Action",
     "why": "Why",
-    "permissionsUsed": "Permissions used",
-    "riskLevel": "Risk level",
-    "userControl": "Your control",
-    "infoConsidered": "Information considered",
+    "permissionsUsed": "Behörigheter som används",
+    "riskLevel": "Risknivå",
+    "userControl": "Din kontroll",
+    "infoConsidered": "Information som anses vara",
     "alternatives": "Alternatives",
-    "ifNothingDone": "If nothing is done",
+    "ifNothingDone": "Om ingenting görs",
     "companion": "Companion",
-    "approvalRequired": "Approval required",
+    "approvalRequired": "Godkännande krävs",
     "outcome": "Outcome",
-    "whatFailed": "What failed",
-    "aipifyAttempt": "What Aipify attempted",
-    "recoverySucceeded": "Recovery succeeded",
-    "recoveryFailed": "Recovery needs review",
-    "downtimePrevented": "Estimated downtime prevented",
-    "manualReview": "Administrator review recommended",
-    "governanceRecommendationsTitle": "Aipify recommendations",
+    "whatFailed": "Vad misslyckades",
+    "aipifyAttempt": "Vad Aipify försökte",
+    "recoverySucceeded": "Återhämtningen lyckades",
+    "recoveryFailed": "Återhämtning behöver granska",
+    "downtimePrevented": "Uppskattad stilleståndstid förhindrad",
+    "manualReview": "Administratörsrecension rekommenderas",
+    "governanceRecommendationsTitle": "Aipify Rekommendationer",
     "dismiss": "Dismiss",
-    "requestReview": "Request human review",
-    "disableCategory": "Disable category",
+    "requestReview": "Begär mänsklig översyn",
+    "disableCategory": "Inaktivera kategori |",
     "riskLevels": {
       "low": "Low",
       "moderate": "Moderate",
@@ -1944,28 +1944,28 @@
       "high": "High"
     },
     "eventTypes": {
-      "recommendation_issued": "Recommendation issued",
-      "approval_completed": "Approval completed",
-      "action_executed": "Action executed",
-      "self_healing": "Self-healing",
-      "permission_request": "Permission request",
-      "governance_override": "Governance override",
+      "recommendation_issued": "Rekommendation utfärdad",
+      "approval_completed": "Godkännande slutfört",
+      "action_executed": "Åtgärder avrättades",
+      "self_healing": "Självläkande",
+      "permission_request": "Tillståndsbegäran",
+      "governance_override": "Styrningen överride",
       "view_center": "Center viewed"
     },
     "metrics": {
-      "actionsMonth": "Actions this month",
-      "recommendations": "Recommendations generated",
-      "approved": "Actions approved",
-      "rejected": "Actions rejected",
-      "selfHealing": "Self-healing interventions",
-      "compliance": "Governance compliance"
+      "actionsMonth": "Åtgärder denna månad",
+      "recommendations": "Rekommendationer genererade",
+      "approved": "Åtgärder godkända",
+      "rejected": "Åtgärder avvisade",
+      "selfHealing": "Självläkande ingripanden",
+      "compliance": "Styrningsefterlevnad"
     },
     "indicators": {
-      "governance": "Governance score",
-      "permissionHygiene": "Permission hygiene",
-      "approvalResponsiveness": "Approval responsiveness",
-      "transparency": "Transparency completeness",
-      "selfHealing": "Self-healing effectiveness"
+      "governance": "Styrelsepoäng",
+      "permissionHygiene": "Tillståndshygien",
+      "approvalResponsiveness": "Godkännande responsivitet",
+      "transparency": "Transparens fullständighet",
+      "selfHealing": "Självläkande effektivitet"
     },
     "privacyNote": "Privacy",
     "settingsLink": "Förtroende och transparens"
@@ -1975,40 +1975,40 @@
     "subtitle": "Configure how your organization accepts payments — Aipify owns the billing experience; you choose the provider.",
     "loading": "Preparing payment provider overview…",
     "principle": "Aipify owns the billing experience. Customers choose the payment provider.",
-    "paidAccessNow": "Paid = access now — features unlock immediately after payment confirmation.",
+    "paidAccessNow": "Betalt = åtkomst nu - funktioner låser upp omedelbart efter betalningsbekräftelse.",
     "configure": "Configure",
-    "testConnection": "Test connection",
+    "testConnection": "Testanslutning",
     "testing": "Testing…",
-    "save": "Save credentials",
+    "save": "Spara referenser",
     "saving": "Saving…",
-    "copyUrl": "Copy URL",
+    "copyUrl": "Kopiera URL",
     "copied": "Copied",
     "back": "Back",
-    "auditTitle": "Billing & provider audit",
-    "noAudit": "No provider events recorded yet.",
-    "regionalStrategy": "Recommended providers by region",
+    "auditTitle": "Billing & leverantör revision",
+    "noAudit": "Inga leverantörshändelser registrerade än.",
+    "regionalStrategy": "Rekommenderade leverantörer av regionen",
     "fields": {
       "status": "Status",
       "mode": "Mode",
-      "regions": "Supported regions",
-      "capabilities": "Supported capabilities",
-      "lastHealthCheck": "Last health check",
-      "setupStatus": "Setup status",
+      "regions": "Stödda regioner",
+      "capabilities": "Stödda förmågor",
+      "lastHealthCheck": "Sista hälsokontrollen",
+      "setupStatus": "Setup status |",
       "webhookUrl": "Webhook URL",
       "webhookStatus": "Webhook status",
-      "lastWebhook": "Last event received",
-      "enabled": "Enabled for this workspace",
+      "lastWebhook": "Sista händelsen mottog",
+      "enabled": "Tillgänglig för denna Workspace",
       "environment": "Environment",
-      "apiStatus": "API status",
-      "settlementStatus": "Settlement status",
-      "currencies": "Supported currencies",
-      "countries": "Supported countries"
+      "apiStatus": "API Status",
+      "settlementStatus": "Avvecklingsstatus:",
+      "currencies": "Valutor som stöds",
+      "countries": "Stödda länder"
     },
     "statuses": {
       "operational": "Operational",
       "pendingSetup": "Setup Required",
       "setupRequired": "Setup Required",
-      "requiresAttention": "Requires attention",
+      "requiresAttention": "Kräver uppmärksamhet",
       "disabled": "Disabled",
       "disconnected": "Disconnected",
       "failed": "Failed"
@@ -2022,40 +2022,40 @@
       "production": "Production"
     },
     "webhookStatuses": {
-      "receivingEvents": "Receiving events",
-      "notConfigured": "Not configured",
-      "failedVerification": "Failed verification"
+      "receivingEvents": "Få händelser",
+      "notConfigured": "Ej konfigurerad",
+      "failedVerification": "Misslyckad verifiering"
     },
     "capabilities": {
       "subscriptions": "Subscriptions",
-      "oneTime": "One-time payments",
+      "oneTime": "Engångsbetalningar",
       "refunds": "Refunds",
       "invoices": "Invoices",
       "webhooks": "Webhooks",
       "upgrades": "Upgrades",
       "downgrades": "Downgrades",
-      "enterpriseContracts": "Enterprise contracts"
+      "enterpriseContracts": "Enterprise kontrakt"
     },
     "setupStatus": {
-      "complete": "Setup complete",
-      "inProgress": "Setup in progress"
+      "complete": "Ställ in komplett →",
+      "inProgress": "Konfiguration pågår"
     },
     "testResult": {
-      "success": "Connection verified.",
-      "failure": "Connection failed."
+      "success": "Anslutning verifierad.",
+      "failure": "Anslutningen misslyckades."
     },
     "upgrade": {
-      "title": "Confirm upgrade",
-      "currentPlan": "Current plan",
-      "newPlan": "New plan",
-      "currentPrice": "Current price",
-      "newPrice": "New price",
+      "title": "Bekräfta uppgradering",
+      "currentPlan": "Nuvarande plan",
+      "newPlan": "Ny plan",
+      "currentPrice": "Aktuellt pris",
+      "newPrice": "Nytt pris",
       "difference": "Difference",
-      "paymentProvider": "Payment provider",
+      "paymentProvider": "Betalningsleverantören",
       "access": "Access",
-      "confirm": "Confirm upgrade",
-      "confirming": "Processing payment…",
-      "perMonth": "/ month"
+      "confirm": "Bekräfta uppgradering",
+      "confirming": "Bearbetning av betalning... ❤️",
+      "perMonth": "/ Månad ❤️"
     },
     "providers": {
       "klarna": "Klarna",
@@ -2063,36 +2063,36 @@
       "stripe": "Stripe",
       "dnb": "DNB Invoice"
     },
-    "viewLogs": "View logs",
+    "viewLogs": "Visa loggar",
     "documentation": "Documentation",
-    "visualStandards": "Respect the brand. Elevate the presentation — official logos on premium Aipify cards.",
-    "clearLogFilter": "Show all logs",
+    "visualStandards": "Respektera varumärket. Höj presentationen - officiella logotyper på premium Aipify-kort.",
+    "clearLogFilter": "Visa alla loggar",
     "providerProfiles": {
-      "globalPayments": "Global Payments",
-      "nordicPayments": "Nordic Payments",
-      "scandinavianPayments": "Scandinavian Payments",
+      "globalPayments": "Globala betalningar",
+      "nordicPayments": "Nordiska betalningar",
+      "scandinavianPayments": "Skandinaviska betalningar",
       "enterpriseBilling": "Enterprise Billing",
-      "stripePositioning": "International reach and enterprise flexibility.",
-      "klarnaPositioning": "Trusted European payment experiences.",
-      "vippsPositioning": "Simple and trusted local payments.",
+      "stripePositioning": "Internationell räckvidd och företagsflexibilitet.",
+      "klarnaPositioning": "Betrodda europeiska betalningsupplevelser.",
+      "vippsPositioning": "Enkla och pålitliga lokala betalningar.",
       "dnbPositioning": "Large organizations and invoice-based payment operations."
     },
     "enterpriseBilling": {
-      "title": "Enterprise Procurement",
-      "description": "Built for organizations requiring purchase orders, invoicing, procurement approvals, and customized payment arrangements.",
-      "methods": "DNB Invoice · Purchase Orders · Bank Transfer · 30/60/90-Day Terms · Framework Agreements",
-      "manageLink": "Invoice details & enterprise procurement",
-      "providerInfrastructure": "Enterprise payment infrastructure"
+      "title": "Företagsupphandling",
+      "description": "Utformad för organisationer som behöver inköpsorder, fakturering, upphandlingsgodkännanden och anpassade betalningsvillkor.",
+      "methods": "DNB-fakturor · Köporder · Banköverföring · 30/60/90-dagarsvillkor · Ramavtal Õ",
+      "manageLink": "Fakturauppgifter och företagsupphandling",
+      "providerInfrastructure": "Enterprise Pay Infrastruktur"
     },
     "apiStatuses": {
       "connected": "Connected",
       "disconnected": "Disconnected",
-      "pending": "Awaiting Configuration"
+      "pending": "Väntar på konfiguration"
     },
     "settlementStatuses": {
       "completed": "Settled",
-      "pending": "Pending settlement",
-      "failed": "Settlement failed"
+      "pending": "I väntan på bosättning",
+      "failed": "Avvecklingen misslyckades"
     }
   },
   "billingExperience": {
@@ -2145,34 +2145,34 @@
     }
   },
   "moduleRegistry": {
-    "title": "Module Access Control",
-    "subtitle": "Decide which employees can see, use, and manage each module. One APP — no separate module portals.",
-    "principle": "APP owns the license. Employees inherit access. Business Pack modules appear when licensed.",
-    "privacyNote": "You control employee module access within your organization only.",
+    "title": "Modulåtkomstkontroll",
+    "subtitle": "Bestäm vilka anställda som kan se, använda och hantera varje modul. En APP - inga separata modulportaler.",
+    "principle": "APP äger licensen. Anställda ärver tillgång. Business Pack moduler visas när licensierade.",
+    "privacyNote": "Du kontrollerar anställd modul åtkomst inom din organisation bara.",
     "refresh": "Refresh",
-    "accessDenied": "Module access control requires owner or administrator role.",
-    "appSuspended": "APP license is not active — employee module access is suspended until billing is restored.",
-    "singleAppRule": "All employees log into the same APP. New packages add functions — never separate logins.",
+    "accessDenied": "Modulåtkomstkontroll kräver ägare eller administratörsroll.",
+    "appSuspended": "APP-licensen är inte aktiv - tillträde till anställdas modul avbryts tills faktureringen återställs.",
+    "singleAppRule": "Alla anställda loggar in i samma APP. Nya paket lägger till funktioner – aldrig separata inloggningar.",
     "modules": "Module",
     "roleAccess": "Role access",
     "canView": "View",
     "canUse": "Use",
     "canManage": "Manage",
-    "save": "Save",
-    "saved": "Access updated",
-    "coreModules": "Core modules",
-    "packModules": "Business Pack modules",
+    "save": "Spara",
+    "saved": "Tillgång uppdaterad",
+    "coreModules": "Kärnmoduler →",
+    "packModules": "Business Pack moduler",
     "navigationLocation": "Navigation",
     "businessPack": "Business Pack",
     "licensed": "Licensed",
     "hidden": "Hidden",
-    "back": "Back to Settings"
+    "back": "Tillbaka till Inställningar"
   },
   "employeeManagement": {
     "title": "Employees",
     "subtitle": "Manage your team, roles, departments, invitations, and module access.",
-    "principle": "APP hires people. APP controls access. Employees use what APP provides.",
-    "privacyNote": "Assign modules per employee — installed packs are not visible to all employees by default.",
+    "principle": "APP anställer människor. APP kontrollerar åtkomst. Anställda använder vad APP tillhandahåller.",
+    "privacyNote": "Tilldelningsmoduler per anställd - installerade förpackningar är inte synliga för alla anställda som standard.",
     "overview": "Overview",
     "employees": "Employees",
     "roles": "Roles",
@@ -2181,38 +2181,38 @@
     "accessControl": "Access Control",
     "activity": "Activity",
     "offboarding": "Offboarding",
-    "myWorkspace": "My Workspace",
-    "inviteEmployee": "Invite Employee",
-    "searchPlaceholder": "Search by name, email, or employee number…",
-    "totalSeats": "Licensed seats",
-    "usedSeats": "Used seats",
-    "availableSeats": "Available seats",
-    "pendingInvitations": "Pending invitations",
-    "activeEmployees": "Active employees",
+    "myWorkspace": "Min Workspace",
+    "inviteEmployee": "Inbjudan att anställa",
+    "searchPlaceholder": "Sök efter namn, e-post eller anställd nummer...",
+    "totalSeats": "Licensierade säten",
+    "usedSeats": "Begagnade säten",
+    "availableSeats": "Tillgängliga platser",
+    "pendingInvitations": "Väntande inbjudningar",
+    "activeEmployees": "Aktiva anställda",
     "name": "Name",
     "email": "Email",
     "role": "Role",
     "department": "Department",
     "status": "Status",
-    "jobTitle": "Job title",
+    "jobTitle": "Job titel",
     "manager": "Manager",
     "suspend": "Suspend",
     "reactivate": "Reactivate",
     "offboard": "Offboard",
-    "sendInvite": "Send invitation",
-    "cancel": "Cancel",
-    "noEmployees": "No employees yet",
-    "noInvitations": "No pending invitations",
-    "accessDenied": "Employee management requires owner or administrator role.",
-    "appSuspended": "APP license suspended — all employees lose access until restored.",
-    "manageModuleAccess": "Manage module access",
-    "purchaseSeats": "Purchase more seats",
-    "assignedModules": "My assigned modules",
-    "myTasks": "My tasks",
-    "myCalendar": "My calendar",
-    "myNotifications": "My notifications",
+    "sendInvite": "Skicka inbjudan",
+    "cancel": "Avbryt",
+    "noEmployees": "Inga medarbetare ännu",
+    "noInvitations": "Inga pågående inbjudningar",
+    "accessDenied": "Anställd förvaltning kräver ägare eller administratör roll.",
+    "appSuspended": "APP-licensen upphör - alla anställda förlorar åtkomst tills de återställs.",
+    "manageModuleAccess": "Hantera modulen Access",
+    "purchaseSeats": "Köp fler platser",
+    "assignedModules": "Mina tilldelade moduler",
+    "myTasks": "Mina uppgifter ❤️",
+    "myCalendar": "Min kalender",
+    "myNotifications": "Mina anmälningar ❤️",
     "offboardWarning": "Disable login, transfer tasks, retain audit history.",
-    "confirmOffboard": "Confirm offboard",
+    "confirmOffboard": "Bekräfta offboard",
     "back": "Back"
   },
   "rolePermissionMatrix": {
@@ -2255,11 +2255,11 @@
     "activationGate": {
       "title": "Aktivering pågår",
       "message": "Aipify förbereder funktionen och kontrollerar att alla nödvändiga tjänster är tillgängliga. Du får åtkomst automatiskt när valideringen är klar.",
-      "support": "Support"
+      "support": "Kundservice"
     },
     "renewSubscription": "Förnya prenumeration",
     "billing": "Fakturering",
-    "support": "Support",
+    "support": "Kundservice",
     "pinModule": "Fäst",
     "hideModule": "Dölj",
     "showModule": "Visa",
@@ -2279,7 +2279,7 @@
       "knowledge": "Kunskap",
       "customers": "Kunder",
       "finance": "Ekonomi",
-      "support": "Support",
+      "support": "Kundservice",
       "commerce": "Handel",
       "warehouse": "Lager",
       "properties": "Fastigheter",
@@ -3148,7 +3148,7 @@
     "incidentsTitle": "Incidenthantering",
     "improvementsTitle": "Kontinuerlig förbättring",
     "knowledgeIntegration": "Kunskapscenter",
-    "peopleIntegration": "People Engine",
+    "peopleIntegration": "Folk gör anspråk på 🙂",
     "save": "Spara"
   },
   "riskOperations": {
@@ -3453,7 +3453,7 @@
     "myApprovals": "Mina godkännanden",
     "auditLog": "Senaste kommandocenteraktivitet",
     "mobileReady": "Tillgänglig på mobil",
-    "desktopConnect": "Desktop Companion",
+    "desktopConnect": "Desktop Kompis",
     "save": "Spara"
   },
   "knowledgeGraphOperations": {
@@ -3694,7 +3694,7 @@
     "principle": "Användare ska aldrig undra var Aipify finns. Companion är en kollega, inte en chatbot.",
     "accessDenied": "Companion-center kräver lämpliga behörigheter.",
     "overview": "Översikt",
-    "desktopCompanion": "Desktop Companion",
+    "desktopCompanion": "Desktop Kompis",
     "mobileCompanion": "Mobil Companion",
     "presence": "Närvaro",
     "notifications": "Aviseringar",
@@ -3713,7 +3713,7 @@
     "companionMemory": "Companion-minne",
     "meetingAwareness": "Mötesmedvetenhet",
     "roleExperience": "Rollbaserad upplevelse",
-    "companionStore": "Companion Store",
+    "companionStore": "Kompis Store",
     "businessPackIntegration": "Business Pack-integration",
     "searchIntegration": "Universal Search-integration",
     "companionIntelligence": "Companion-intelligens",
@@ -3726,11 +3726,11 @@
     "noItems": "Inga enheter registrerade",
     "emptyHint": "Anslut desktop- eller mobil-Companion för att komma igång.",
     "auditLog": "Senaste companion-aktivitet",
-    "desktopTitle": "Desktop Companion",
+    "desktopTitle": "Desktop Kompis",
     "desktopSubtitle": "Windows, macOS och Linux — chatt, sök, godkännanden och snabbåtgärder utan webbläsarflikar.",
     "mobileTitle": "Mobil Companion",
     "mobileSubtitle": "Mobile Access först — dashboard, uppgifter, godkännanden, briefings och aviseringar överallt.",
-    "presenceRing": "Presence Ring",
+    "presenceRing": "Närvaro Ring",
     "notificationAwareness": "Aviseringsmedvetenhet"
   },
   "evolutionOperations": {
@@ -3774,7 +3774,7 @@
     "adoptionSubtitle": "Spåra installerade, använda, oanvända och övergivna funktioner och Business Packs.",
     "maturityTitle": "Mognadsmotor",
     "maturitySubtitle": "Mät hur effektivt organisationen använder Aipify — från Getting Started till Aipify Advanced.",
-    "legacyLink": "Legacy evolution"
+    "legacyLink": "Legacy evolutionen"
   },
   "inventoryOperations": {
     "title": "Lagercenter",
@@ -3788,7 +3788,7 @@
     "noRecords": "Inga poster ännu",
     "noRecordsHint": "Aipify visar lagerposter när organisationen konfigurerar produkter, platser och lager.",
     "companionRecommendations": "Companion-rekommendationer",
-    "companionInventoryAdvisor": "Companion Inventory Advisor",
+    "companionInventoryAdvisor": "Kompis Inventory Advisor",
     "sinceLastLogin": "Sedan senaste inloggning",
     "integrations": "Integrationer",
     "sections": {
@@ -4245,7 +4245,7 @@
     "connectionType": "Anslutningstyp"
   },
   "organizationOperations": {
-    "title": "Organization Center",
+    "title": "Organisationscenter",
     "subtitle": "Hantera komplexa affärsstrukturer — domäner, varumärken, divisioner, avdelningar, dotterbolag och driftenheter.",
     "principle": "De flesta företag är inte en sak. Aipify förstår organisationsstruktur.",
     "accessDenied": "Organization Center kräver administratörsbehörighet.",
@@ -4261,7 +4261,7 @@
     "health": "Organisationshälsa",
     "executive": "Ledning",
     "reports": "Rapporter",
-    "companionInsights": "Companion Organization Advisor",
+    "companionInsights": "Företagsorganisation Advisor",
     "searchPlaceholder": "Sök avdelningar, varumärken, arbetsytor, enheter…",
     "search": "Sök",
     "createEntity": "Lägg till enhet",
@@ -4310,7 +4310,7 @@
     "workspaceTypes": {
       "head_office": "Huvudkontor",
       "retail": "Detaljhandel",
-      "support": "Support",
+      "support": "Kundservice",
       "commerce": "Handel",
       "warehouse": "Lager",
       "property_management": "Fastighetsförvaltning",
@@ -4320,7 +4320,7 @@
     }
   },
   "trustCenterOperations": {
-    "title": "Trust Center",
+    "title": "Förtroendecenter",
     "subtitle": "Full synlighet i säkerhet, åtkomst, identitet, verifiering, granskningshistorik och förtroendeaktiviteter.",
     "loading": "Förbereder Trust Center",
     "back": "Tillbaka",
@@ -4357,7 +4357,7 @@
       "terminateSession": "Avsluta session",
       "enable2fa": "Aktivera 2FA",
       "completeVerification": "Markera som verifierad",
-      "openDevices": "Device Trust Center",
+      "openDevices": "Enhet Trust Center",
       "open2fa": "2FA Center",
       "openAudit": "Granskningshistorik",
       "openActionEngine": "Trust & Action-förklarbarhet"
@@ -4381,7 +4381,7 @@
       "failed": "Misslyckades"
     },
     "devicesPage": {
-      "title": "Device Trust Center",
+      "title": "Enhet Trust Center",
       "subtitle": "Granska betrodda, okända, misstänkta och blockerade enheter."
     },
     "twoFactorPage": {
@@ -4394,7 +4394,7 @@
     }
   },
   "knowledgeNetworkOperations": {
-    "title": "Knowledge Network Center",
+    "title": "Kunskapen Network Center",
     "subtitle": "Förvandla kunskap, erfarenhet, beslut, procedurer och lärdomar till återanvändbar organisationsintelligens.",
     "loading": "Förbereder Knowledge Network",
     "back": "Tillbaka",
@@ -4432,7 +4432,7 @@
       "markReviewed": "Markera granskad",
       "openLessons": "Lärdomar",
       "openExperience": "Erfarenhetsbibliotek",
-      "openKnowledgeGraph": "Knowledge Graph"
+      "openKnowledgeGraph": "Kunskapsgraf"
     },
     "wisdomStatuses": {
       "strong_learning_culture": "Stark lärkultur",
@@ -4449,7 +4449,7 @@
     }
   },
   "marketIntelligenceOperations": {
-    "title": "Market Intelligence Center",
+    "title": "Marknadsunderrättelsecenter",
     "subtitle": "Förstå marknader, konkurrenter, branscher, trender och externa affärsförhållanden — endast offentlig information.",
     "loading": "Förbereder Market Intelligence",
     "back": "Tillbaka",
@@ -4486,7 +4486,7 @@
       "detectOpportunity": "Upptäck möjlighet",
       "flagThreat": "Flagga hot",
       "refreshMarketHealth": "Uppdatera marknadshälsa",
-      "openMarkets": "Market Observatory",
+      "openMarkets": "Marknadsobservatoriet",
       "openSimulation": "Digital Twin-simulering",
       "openLegacyCenter": "Äldre marknadscenter"
     },
@@ -4502,12 +4502,12 @@
       "critical": "Kritisk"
     },
     "marketsPage": {
-      "title": "Market Observatory",
+      "title": "Marknadsobservatoriet",
       "subtitle": "Spåra regionala marknader, tillväxttakt, konkurrensnivå och marknadshälsa."
     }
   },
   "revenueOperations": {
-    "title": "Revenue Operations Center",
+    "title": "Intäkter Operations Center",
     "subtitle": "Enhetligt tillväxtsystem som kopplar försäljning, marknadsföring, kundframgång, prenumerationer, förnyelser, Growth Partners och Business Packs.",
     "loading": "Förbereder Revenue Operations",
     "back": "Tillbaka",
@@ -4548,7 +4548,7 @@
       "identifyExpansion": "Identifiera expansion",
       "detectRisk": "Upptäck intäktsrisk",
       "openPipeline": "Pipeline Engine",
-      "openRevenueGrowth": "Revenue Growth Center"
+      "openRevenueGrowth": "Intäktstillväxtcenter"
     },
     "healthStatuses": {
       "strong_growth": "Stark tillväxt",
@@ -4603,9 +4603,9 @@
       "completeTraining": "Slutför utbildning",
       "updatePerformance": "Uppdatera prestanda",
       "disableEmployee": "Inaktivera medarbetare",
-      "openEmployees": "Digital Employee Registry",
-      "openTraining": "Training Engine",
-      "openLegacyWorkforce": "Companion Workforce Engine"
+      "openEmployees": "Digital Anställd Registry",
+      "openTraining": "Utbildning Engine",
+      "openLegacyWorkforce": "Kompis Workforce Engine"
     },
     "employeeStatuses": {
       "active": "Aktiv",
@@ -4626,16 +4626,16 @@
       "critical": "Kritisk"
     },
     "employeesPage": {
-      "title": "Digital Employee Registry",
+      "title": "Digital Anställd Registry",
       "subtitle": "Medarbetar-ID, roll, avdelning, färdigheter, behörigheter, chef, status och aktivitetshistorik."
     },
     "trainingPage": {
-      "title": "Training Engine",
+      "title": "Utbildning Engine",
       "subtitle": "Utbilda digitala medarbetare från Knowledge Center, policyer, playbooks och godkända datakällor."
     }
   },
   "companionSkillsOperations": {
-    "title": "Companion Skills Center",
+    "title": "Kompis Skills Center",
     "subtitle": "Installera, styr och träna specialiserade Companion-förmågor genom godkända skills, specialister och kunskapsmoduler.",
     "loading": "Förbereder Companion Skills",
     "back": "Tillbaka",
@@ -4662,7 +4662,7 @@
       "specialists": "Specialister",
       "knowledgeSources": "Kunskapskällor",
       "trainingInProgress": "Utbildning pågår",
-      "capabilityBundles": "Capability bundles",
+      "capabilityBundles": "Förmåga bundles",
       "skillsNeedingAttention": "Skills som kräver uppmärksamhet"
     },
     "actions": {
@@ -4672,7 +4672,7 @@
       "createSpecialist": "Skapa specialist",
       "installBundle": "Installera bundle",
       "openMarketplace": "Skill Marketplace",
-      "openTraining": "Training Engine",
+      "openTraining": "Utbildning Engine",
       "openLegacyMarketplace": "Legacy Marketplace"
     },
     "skillStatuses": {
@@ -4697,7 +4697,7 @@
     }
   },
   "companionMemoryEvolution": {
-    "title": "Companion Memory Center",
+    "title": "Kompis Memory Center",
     "subtitle": "Långsiktig organisationskontext, användarförståelse och operativ medvetenhet — styrd, transparent och integritetsskyddad.",
     "loading": "Förbereder Companion Memory",
     "back": "Tillbaka",
@@ -4753,7 +4753,7 @@
     }
   },
   "companionOrchestrationOperations": {
-    "title": "Companion Orchestration Center",
+    "title": "Kompis Orchestration Center",
     "subtitle": "Koordinera Companion-specialister bakom en enhetlig Aipify Companion-upplevelse — routing, delegering, samarbete och styrning.",
     "loading": "Förbereder Companion Orchestration",
     "back": "Tillbaka",
@@ -4783,8 +4783,8 @@
       "refreshPerformance": "Uppdatera prestanda",
       "delegateTask": "Delegera uppgift",
       "createCollaboration": "Skapa samarbete",
-      "openSkills": "Companion Skills",
-      "openMemory": "Companion Memory",
+      "openSkills": "Kompis Skills",
+      "openMemory": "Kompanjon Memory",
       "openApprovals": "Godkännandecenter"
     },
     "sections": {
@@ -4809,7 +4809,7 @@
     }
   },
   "companionGovernanceOperations": {
-    "title": "Companion Governance Center",
+    "title": "Kompis Governance Center",
     "subtitle": "Förtroende, säkerhet, tillsyn och organisatorisk kontroll för Aipify Companion — transparens, policyer, godkännanden och revision.",
     "loading": "Förbereder Companion Governance",
     "back": "Tillbaka",
@@ -4841,8 +4841,8 @@
       "approveAction": "Godkänn",
       "denyAction": "Neka",
       "openApprovals": "Godkännandecenter",
-      "openOrchestration": "Companion Orchestration",
-      "openMemory": "Companion Memory",
+      "openOrchestration": "Kompanjon Orchestration",
+      "openMemory": "Kompanjon Memory",
       "openAudit": "Revisionscenter"
     },
     "sections": {
@@ -4870,7 +4870,7 @@
     }
   },
   "companionEcosystemOperations": {
-    "title": "Companion Ecosystem Center",
+    "title": "Kompis Ecosystem Center",
     "subtitle": "Betrodda tjänster, verifierade leverantörer och tjänstemarknad — Companion koordinerar expertis; organisationer bestämmer.",
     "loading": "Förbereder Companion Ecosystem",
     "back": "Tillbaka",
@@ -4902,11 +4902,11 @@
       "approveRequest": "Godkänn",
       "denyRequest": "Neka",
       "openServices": "Tjänstemarknad",
-      "openGovernance": "Companion Governance",
+      "openGovernance": "Kompis Governance",
       "openProviderRegistry": "Leverantörsregister"
     },
     "sections": {
-      "serviceAdvisor": "Companion Service Advisor",
+      "serviceAdvisor": "Kompis Service Advisor",
       "serviceWorkflow": "Tjänsteförfrågningsflöde",
       "businessPackIntegration": "Business Pack-integration",
       "growthPartnerIntegration": "Growth Partner-integration",
@@ -4927,9 +4927,9 @@
     }
   },
   "companionRealWorldOperations": {
-    "title": "Service Coordination Center",
+    "title": "Servicekoordination Center",
     "subtitle": "Samordning av tjänster i verkligheten — transport, gästfrihet, fastighet, professionella tjänster och mer. Companion koordinerar; människor godkänner.",
-    "bookingsTitle": "Booking Engine",
+    "bookingsTitle": "Bokning Engine",
     "loading": "Förbereder Service Coordination",
     "back": "Tillbaka",
     "principle": "Companion ska hjälpa organisationer uppnå resultat i verkligheten — mänskligt godkännande, styrning och revision förblir obligatoriska.",
@@ -4961,16 +4961,16 @@
       "denyService": "Neka",
       "confirmBooking": "Bekräfta bokning",
       "cancelBooking": "Avbryt bokning",
-      "openBookings": "Booking Engine",
-      "openEcosystem": "Companion Ecosystem",
-      "openGovernance": "Companion Governance"
+      "openBookings": "Bokning Engine",
+      "openEcosystem": "Kompis Ecosystem",
+      "openGovernance": "Kompis Governance"
     },
     "sections": {
       "actionWorkflow": "Companion-handlingsflöde",
       "costGovernance": "Kostnadsstyrning",
       "approvalMatrix": "Godkännandematris",
       "locationAwareness": "Platsmedvetenhet",
-      "serviceCoordinator": "Companion Service Coordinator",
+      "serviceCoordinator": "Kompis Service Coordinator",
       "businessPackIntegration": "Business Pack-integration",
       "serviceHistory": "Tjänsthistorik",
       "audit": "Revisionslogg"
@@ -4990,7 +4990,7 @@
     }
   },
   "companionMarketplaceOperations": {
-    "title": "Companion Marketplace Center",
+    "title": "Kompis Marketplace Center",
     "subtitle": "Upptäck, installera och hantera Companion Extensions — Aipify tillhandahåller plattformen, ekosystemet tillhandahåller innovation.",
     "extensionsTitle": "Extension Marketplace",
     "loading": "Förbereder Companion Marketplace",
@@ -5023,13 +5023,13 @@
       "updateExtension": "Uppdatera",
       "approveGovernance": "Godkänn",
       "openExtensions": "Bläddra tillägg",
-      "openDevelopers": "Developer Portal",
-      "openGovernance": "Companion Governance"
+      "openDevelopers": "Utvecklarportal",
+      "openGovernance": "Kompis Governance"
     },
     "sections": {
       "installationWorkflow": "Installationsflöde",
       "permissionFramework": "Behörighetsramverk",
-      "extensionAdvisor": "Companion Extension Advisor",
+      "extensionAdvisor": "Kompis Extension Advisor",
       "businessPackIntegration": "Business Pack-integration",
       "growthPartnerPublishing": "Growth Partner-publicering",
       "audit": "Revisionslogg"
@@ -5088,7 +5088,7 @@
     "sections": {
       "connectionWorkflow": "Anslutningsflöde",
       "dataSharingFramework": "Ramverk för datadelning",
-      "networkAdvisor": "Companion Network Advisor",
+      "networkAdvisor": "Kompis Network Advisor",
       "documentExchange": "Dokumentutbyte",
       "growthPartnerNetwork": "Growth Partner-nätverk",
       "marketplaceIntegration": "Marknadsplatsintegration",
@@ -5144,12 +5144,12 @@
       "startResearch": "Starta forskning",
       "openWorkspaces": "Federerade arbetsytor",
       "openNetwork": "Enterprise Network",
-      "openTrustCenter": "Trust Center"
+      "openTrustCenter": "Förtroendecenter"
     },
     "sections": {
       "trustFramework": "Förtroenderamverk",
       "sharedIntelligence": "Delad intelligensmotor",
-      "federationAdvisor": "Companion Federation Advisor",
+      "federationAdvisor": "Kompis Federation Advisor",
       "benchmarking": "Benchmarking-motor",
       "industryObservatory": "Branschobservatorium",
       "riskNetwork": "Federerat risknätverk",
@@ -5173,7 +5173,7 @@
     }
   },
   "futureReadinessOperations": {
-    "title": "Future Readiness Center",
+    "title": "Framtida beredskapscenter",
     "subtitle": "Förbered kontinuerligt för tillväxt, störningar, förändring och långsiktig framgång — Companion hjälper organisationer att tänka framåt.",
     "planningTitle": "Strategisk planering",
     "roadmapsTitle": "Strategiska färdplaner",
@@ -5214,7 +5214,7 @@
     },
     "sections": {
       "strategicHorizons": "Strategiskt horisontramverk",
-      "strategicAdvisor": "Companion Strategic Advisor",
+      "strategicAdvisor": "Företag Strategic Advisor",
       "benchmarking": "Future readiness-poäng",
       "threatObservatory": "Hotobservatorium",
       "innovationManagement": "Innovationshantering",
@@ -5238,7 +5238,7 @@
     }
   },
   "resilienceOperations": {
-    "title": "Resilience Center",
+    "title": "Motståndscenter",
     "subtitle": "Förbered, svara och återhämta dig efter störningar — Aipify hjälper organisationer att förbli operativa under press.",
     "incidentsTitle": "Incidenthantering",
     "emergencyTitle": "Nödrespons-arbetsyta",
@@ -5275,10 +5275,10 @@
       "runPreparednessTest": "Kör beredskapstest",
       "openIncidents": "Incidenter",
       "openEmergency": "Nödrespons",
-      "openKnowledgeGraph": "Knowledge Graph"
+      "openKnowledgeGraph": "Kunskapsgraf"
     },
     "sections": {
-      "crisisAdvisor": "Companion Crisis Advisor",
+      "crisisAdvisor": "Kompis Crisis Advisor",
       "dependencyObservatory": "Beroendeobservatorium",
       "preparednessEngine": "Beredskapsmotor",
       "scenarioTesting": "Scenariotestning",
@@ -5301,7 +5301,7 @@
     }
   },
   "proactiveOperations": {
-    "title": "Proactive Operations Center",
+    "title": "Proaktiva operationer Center",
     "subtitle": "Aipify övervakar kontinuerligt organisationsaktivitet, identifierar möjligheter och förbereder åtgärder innan du frågar — människor behåller kontrollen.",
     "watchlistsTitle": "Organisations-watchlistor",
     "loading": "Förbereder Proactive Operations Center",
@@ -5339,14 +5339,14 @@
       "addWatchlist": "Lägg till watchlist",
       "openWatchlists": "Watchlistor",
       "openApprovals": "Godkännanden",
-      "openCompanionTeams": "Companion Teams"
+      "openCompanionTeams": "Kompis Teams"
     },
     "sections": {
       "observationFeed": "Companion observationsflöde",
       "operationalHealth": "Operativ hälsoövervakning",
       "decisionPacks": "Förberedda beslutspaket",
       "businessPackIntegration": "Business Pack-integration",
-      "companionAdvisor": "Companion Proactive Advisor",
+      "companionAdvisor": "Kompis Proactive Advisor",
       "audit": "Revisionslogg"
     },
     "observationStatus": {
@@ -5363,7 +5363,7 @@
   "autopilotOperations": {
     "title": "Autopilot Center",
     "subtitle": "Definiera godkända operativa gränser där Aipify proaktivt kan assistera, förbereda och koordinera återkommande arbete — människor definierar gränser.",
-    "workflowsTitle": "Companion Workflow Library",
+    "workflowsTitle": "Kompis Workflow Library",
     "loading": "Förbereder Autopilot Center",
     "back": "Tillbaka",
     "principle": "Companion ska aldrig bli okontrollerad automatisering — betrodd assisterad automatisering med mänskliga gränser.",
@@ -5399,7 +5399,7 @@
       "denyQueueItem": "Avvisa",
       "openWorkflows": "Arbetsflödesbibliotek",
       "openApprovals": "Godkännanden",
-      "openProactive": "Proactive Operations"
+      "openProactive": "Proaktiva operationer"
     },
     "sections": {
       "watchtower": "Autopilot Watchtower",
@@ -5407,7 +5407,7 @@
       "confidenceEngine": "Konfidensmotor",
       "smartScheduling": "Smart schemaläggning",
       "businessPackIntegration": "Business Pack-integration",
-      "companionAdvisor": "Companion Autopilot Advisor",
+      "companionAdvisor": "Kompis Autopilot Advisor",
       "audit": "Revisionslogg"
     },
     "profiles": {
@@ -5430,9 +5430,9 @@
     }
   },
   "executiveCopilotOperations": {
-    "title": "Executive Command Center",
+    "title": "Verkställande Command Center",
     "subtitle": "Styr organisationen genom Aipify med naturligt språk, guidade arbetsflöden och styrd exekvering — en ledararbetsyta.",
-    "decisionsTitle": "Decision Support Center",
+    "decisionsTitle": "Beslutsstöd Center",
     "boardReportsTitle": "Styrelserapportgenerator",
     "loading": "Förbereder Executive Command Center",
     "back": "Tillbaka",
@@ -5440,7 +5440,7 @@
     "emptyState": "Executive Command Center-data är otillgänglig.",
     "tabs": {
       "overview": "Översikt",
-      "briefings": "Executive Briefings",
+      "briefings": "Ledningsbriefingar",
       "decisions": "Beslut",
       "approvals": "Godkännanden",
       "recommendations": "Rekommendationer",
@@ -5470,15 +5470,15 @@
       "runScenario": "Kör scenario",
       "openDecisions": "Beslut",
       "openBoardReports": "Styrelserapporter",
-      "openFutureReadiness": "Future Readiness"
+      "openFutureReadiness": "Framtidspreparering"
     },
     "sections": {
       "naturalLanguageCommands": "Naturliga språkkommandon",
-      "executiveMonitoring": "Executive monitoring",
-      "scenarioLab": "Executive scenario lab",
+      "executiveMonitoring": "Verkställande övervakning",
+      "scenarioLab": "Verkställande scenarium lab |",
       "decisionPackages": "Beslutspaket",
       "businessPackIntegration": "Business Pack-integration",
-      "companionAdvisor": "Companion Executive Advisor",
+      "companionAdvisor": "Kompis Executive Advisor",
       "audit": "Revisionslogg"
     },
     "confidenceLevels": {
@@ -5497,7 +5497,7 @@
     "title": "Digitalt huvudkontor",
     "subtitle": "Det levande operativa huvudkontoret där chefer, medarbetare och Aipify samarbetar i realtid — inte en dashboard, utan en kommandomiljö.",
     "operationsTitle": "Operationsrum",
-    "executiveTitle": "Executive Operations Room",
+    "executiveTitle": "Verkställande verksamheter Rum",
     "warRoomTitle": "Executive War Room",
     "loading": "Förbereder digitalt huvudkontor",
     "back": "Tillbaka",
@@ -5546,7 +5546,7 @@
       "openOperations": "Operationsrum",
       "openExecutive": "Executive Room",
       "openWarRoom": "War Room",
-      "openExecutiveCopilot": "Executive Copilot"
+      "openExecutiveCopilot": "Verkställande Copilot"
     },
     "sections": {
       "liveActivityFeed": "Live aktivitetsflöde",
@@ -5554,8 +5554,8 @@
       "organizationalPulse": "Organisationspuls",
       "meetingCommandCenter": "Möteskommandocenter",
       "crossDepartmentCoordination": "Tväravdelningskoordinering",
-      "operationsDirector": "Companion Operations Director",
-      "headquartersAssistant": "Companion Headquarters Assistant",
+      "operationsDirector": "Kompis Operations Director",
+      "headquartersAssistant": "Kompis Headquarters Assistant",
       "audit": "Revisionslogg"
     },
     "pulseStatus": {
@@ -5573,15 +5573,15 @@
   },
   "expertiseOperations": {
     "title": "Expertiscenter",
-    "subtitle": "Know-Who Engine — identify expertise, knowledge ownership, mentorship, and organizational risk before knowledge walks out the door.",
-    "loading": "Preparing Expertise Center",
+    "subtitle": "Know-Who Engine - identifiera expertis, kunskapsägande, mentorskap och organisatorisk risk innan kunskap går ut genom dörren.",
+    "loading": "Förbereda Expertise Center",
     "back": "Back",
-    "principle": "Knowledge tells organizations what exists. Expertise tells organizations who can help.",
-    "emptyState": "Expertise Center data is unavailable.",
+    "principle": "Kunskap berättar för organisationer vad som finns. Expertise berättar för organisationer som kan hjälpa.",
+    "emptyState": "Expertis Center data är otillgänglig.",
     "tabs": {
       "overview": "Overview",
-      "expert_directory": "Expert Directory",
-      "knowledge_owners": "Knowledge Owners",
+      "expert_directory": "Expertdirektör",
+      "knowledge_owners": "Kunskapen äger ägarna",
       "departments": "Departments",
       "skills": "Skills",
       "projects": "Projects",
@@ -5589,30 +5589,30 @@
       "reports": "Reports"
     },
     "overview": {
-      "expertCount": "Experts in directory",
-      "knowledgeAssets": "Knowledge assets",
-      "ownedAssets": "Owned assets",
-      "unownedAssets": "Unowned assets",
-      "criticalRisks": "Critical knowledge risks",
-      "successionRisks": "Succession risks",
-      "activeMentorships": "Active mentorships",
-      "departmentCoverage": "Department coverage",
-      "companionRecommendations": "Companion recommendations"
+      "expertCount": "Experter i regissören",
+      "knowledgeAssets": "Kunskapstillgångar",
+      "ownedAssets": "Ägda tillgångar",
+      "unownedAssets": "Oägda tillgångar",
+      "criticalRisks": "Kritisk kunskap riskerar",
+      "successionRisks": "Framgångsrisker",
+      "activeMentorships": "Aktiva mentorskap",
+      "departmentCoverage": "Institutionen täcker",
+      "companionRecommendations": "Företagsrekommendationer"
     },
     "sections": {
-      "criticalKnowledgeMap": "Critical knowledge map",
-      "successionRisks": "Succession risk engine",
-      "recommendations": "Expertise recommendations",
-      "executiveDashboard": "Executive dashboard",
+      "criticalKnowledgeMap": "Kritisk kunskap karta",
+      "successionRisks": "Framgångsrisken motor",
+      "recommendations": "Expertis Rekommendationer",
+      "executiveDashboard": "Ledningsdashboard",
       "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion expertise advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Kompis Expert Advisor",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshExpertise": "Refresh expertise",
-      "assignKnowledgeOwner": "Assign knowledge owner",
-      "generateExpertiseReport": "Generate expertise report",
-      "requestAssistance": "Request assistance"
+      "refreshExpertise": "Refresh Expert",
+      "assignKnowledgeOwner": "Tilldela kunskapen egna",
+      "generateExpertiseReport": "Generera expertisrapporten",
+      "requestAssistance": "Begär bistånd"
     },
     "riskLevel": {
       "low": "Low",
@@ -5623,8 +5623,8 @@
     "ownershipStatus": {
       "owned": "Owned",
       "unowned": "Unowned",
-      "review_due": "Review due",
-      "at_risk": "At risk"
+      "review_due": "Recension för due",
+      "at_risk": "I risk"
     },
     "availability": {
       "available": "Available",
@@ -5635,11 +5635,11 @@
   },
   "decisionMemoryOperations": {
     "title": "Beslutscenter",
-    "subtitle": "Decision Intelligence Engine — preserve organizational reasoning, outcomes, and lessons so future teams understand why decisions were made.",
-    "loading": "Preparing Decision Center",
+    "subtitle": "Beslut Intelligence Engine - bevara organisatoriska resonemang, resultat och lektioner så framtida team förstår varför beslut fattades.",
+    "loading": "Förbereda beslutscentrum",
     "back": "Back",
-    "principle": "Organizations should not only remember decisions — they should remember why they made them.",
-    "emptyState": "Decision Center data is unavailable.",
+    "principle": "Organisationer bör inte bara komma ihåg beslut - de bör komma ihåg varför de gjorde dem.",
+    "emptyState": "Beslutscenterdata är otillgängliga.",
     "tabs": {
       "overview": "Overview",
       "decisions": "Decisions",
@@ -5650,47 +5650,47 @@
       "reports": "Reports"
     },
     "overview": {
-      "healthScore": "Decision health score",
-      "healthStatus": "Health status",
-      "totalDecisions": "Total decisions",
-      "pendingDecisions": "Pending decisions",
-      "pendingApprovals": "Pending approvals",
-      "reviewsDue": "Reviews due",
-      "patternsActive": "Active patterns",
-      "successfulOutcomes": "Successful outcomes"
+      "healthScore": "Beslutshälsopoäng",
+      "healthStatus": "Hälsostatus",
+      "totalDecisions": "Totala beslut",
+      "pendingDecisions": "Väntande beslut",
+      "pendingApprovals": "Väntande godkännanden",
+      "reviewsDue": "Granskning förfaller",
+      "patternsActive": "Aktiva mönster",
+      "successfulOutcomes": "Framgångsrika resultat"
     },
     "sections": {
-      "executiveBriefings": "Executive decision briefings",
-      "patterns": "Decision pattern engine",
-      "knowledgeBase": "Decision knowledge base",
+      "executiveBriefings": "Verkställande beslutsfattande",
+      "patterns": "Beslutsmönstermotor",
+      "knowledgeBase": "Beslut kunskapsbas",
       "businessPacks": "Business Pack integration",
-      "decisionHealth": "Decision health score",
-      "companionAdvisor": "Companion decision advisor",
-      "audit": "Audit log"
+      "decisionHealth": "Beslutshälsopoäng",
+      "companionAdvisor": "Kompis beslut advisor",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshDecisions": "Refresh decisions",
-      "generateBriefing": "Generate briefing",
-      "approveDecision": "Approve decision",
-      "completeReview": "Complete review"
+      "refreshDecisions": "Förnya beslut ❤️",
+      "generateBriefing": "Generera briefing",
+      "approveDecision": "Godkänna beslutet",
+      "completeReview": "Slutför granskning"
     },
     "healthStatus": {
       "excellent": "Excellent",
       "healthy": "Healthy",
-      "needs_review": "Needs review",
-      "decision_risk": "Decision risk"
+      "needs_review": "Behöver granskning",
+      "decision_risk": "Beslutsrisk |"
     },
     "successLevel": {
       "successful": "Successful",
-      "partially_successful": "Partially successful",
-      "needs_review": "Needs review",
+      "partially_successful": "Delvis framgångsrik |",
+      "needs_review": "Behöver granskning",
       "unsuccessful": "Unsuccessful",
       "pending": "Pending"
     },
     "reviewStatus": {
       "scheduled": "Scheduled",
       "due": "Due",
-      "completed": "Completed",
+      "completed": "Slutförd",
       "overdue": "Overdue",
       "skipped": "Skipped"
     }
@@ -5698,13 +5698,13 @@
   "organizationalLearningOperations": {
     "title": "Lärningscenter",
     "subtitle": "Organisatoriskt lärande och kontinuerlig förbättring — kom ihåg erfarenheter, dokumentera framgångar och förbättra systematiskt.",
-    "loading": "Preparing Learning Center",
+    "loading": "Förbereda Learning Center",
     "back": "Back",
     "principle": "Erfarenhet ensam skapar inte förbättring. Lärande skapar förbättring.",
-    "emptyState": "Learning Center data is unavailable.",
+    "emptyState": "Information om lärandecenter är otillgänglig.",
     "tabs": {
       "overview": "Overview",
-      "lessons": "Lessons Learned",
+      "lessons": "Lärdomar",
       "reviews": "Reviews",
       "projects": "Projects",
       "improvements": "Improvements",
@@ -5713,40 +5713,40 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalLessons": "Total lessons",
-      "activeImprovements": "Active improvements",
-      "successStories": "Success stories",
-      "reviewsCompleted": "Reviews completed",
-      "patternsDetected": "Patterns detected",
-      "opportunities": "Improvement opportunities",
-      "libraryItems": "Library items",
-      "avgLearningScore": "Avg learning score"
+      "totalLessons": "Totala lektioner",
+      "activeImprovements": "Aktiva förbättringar",
+      "successStories": "Framgångsberättelser",
+      "reviewsCompleted": "Recensioner färdiga 😂",
+      "patternsDetected": "Mönster upptäckte",
+      "opportunities": "Förbättringsmöjligheter",
+      "libraryItems": "Biblioteket objekt",
+      "avgLearningScore": "Avg Learning Poäng"
     },
     "sections": {
       "executiveDashboard": "Executive learning dashboard",
-      "departmentScores": "Department learning scores",
-      "learningLibrary": "Organizational learning library",
-      "repeatedMistakes": "Repeated mistake detection",
-      "improvementOpportunities": "Improvement opportunity engine",
+      "departmentScores": "Institutionen lärande poäng",
+      "learningLibrary": "Organisationsinlärningsbibliotek",
+      "repeatedMistakes": "Upprepat feldetektering",
+      "improvementOpportunities": "Förbättringsmöjlighet motor",
       "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion learning advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Kompis Learn Advisor",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshLearning": "Refresh learning",
-      "generateLearningReport": "Generate learning report",
-      "submitImprovement": "Submit improvement",
-      "completeReview": "Complete review"
+      "refreshLearning": "Refresh learning →",
+      "generateLearningReport": "Generera inlärningsrapport",
+      "submitImprovement": "Skicka förbättring",
+      "completeReview": "Slutför granskning"
     },
     "learningStatus": {
       "excellent": "Excellent",
       "improving": "Improving",
       "stagnating": "Stagnating",
-      "improvement_needed": "Improvement needed"
+      "improvement_needed": "Förbättring behövs"
     },
     "pipelineStage": {
       "suggestion": "Suggestion",
-      "review": "Review",
+      "review": "Granska",
       "approval": "Approval",
       "implementation": "Implementation",
       "outcome": "Outcome",
@@ -5756,10 +5756,10 @@
   "maturityEvolutionOperations": {
     "title": "Mognadscenter",
     "subtitle": "Organisatorisk kapabilitetsmognad och evolution — förstå var ni är, var ni vill vara och vad som krävs för att komma dit.",
-    "loading": "Preparing Maturity Center",
+    "loading": "Förbered Maturity Center",
     "back": "Back",
     "principle": "Prestation visar var en organisation är idag. Mognad visar var den kan vara imorgon.",
-    "emptyState": "Maturity Center data is unavailable.",
+    "emptyState": "Maturity Center-data är otillgängliga.",
     "tabs": {
       "overview": "Overview",
       "capabilities": "Capabilities",
@@ -5770,36 +5770,36 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalCapabilities": "Total capabilities",
-      "activeAssessments": "Active assessments",
-      "openGaps": "Open gaps",
-      "activeRoadmaps": "Active roadmaps",
+      "totalCapabilities": "Totala förmågor",
+      "activeAssessments": "Aktiva bedömningar",
+      "openGaps": "Öppna gaps",
+      "activeRoadmaps": "Aktiva färdplaner",
       "benchmarks": "Benchmarks",
-      "evolutionItems": "Evolution items",
-      "avgMaturityLevel": "Avg maturity level",
-      "evolutionScore": "Evolution score"
+      "evolutionItems": "Evolution objekt",
+      "avgMaturityLevel": "Avg mognadsnivå",
+      "evolutionScore": "Evolution poäng"
     },
     "sections": {
-      "executiveDashboard": "Executive maturity dashboard",
-      "readinessEngine": "Organizational readiness engine",
-      "evolutionTracking": "Evolution tracking",
-      "capabilityGaps": "Capability gap detection",
-      "evolutionScore": "Organizational evolution score",
+      "executiveDashboard": "Verkställande mognad dashboard",
+      "readinessEngine": "Organisatorisk beredskapsmotor",
+      "evolutionTracking": "Evolutionsspårning",
+      "capabilityGaps": "Förmåge gap detection",
+      "evolutionScore": "Organisationsutvecklingspoäng",
       "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion maturity advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Kompis mognad rådgivare",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshMaturity": "Refresh maturity",
-      "generateMaturityBriefing": "Generate maturity briefing",
-      "generateRoadmap": "Generate roadmap",
+      "refreshMaturity": "Färsk mognad",
+      "generateMaturityBriefing": "Generate mognad briefing",
+      "generateRoadmap": "Generera roadmap",
       "generateEvolutionReport": "Generate evolution report"
     },
     "evolutionStatus": {
-      "high_maturity": "High maturity",
+      "high_maturity": "Hög mognad",
       "improving": "Improving",
-      "needs_attention": "Needs attention",
-      "capability_risk": "Capability risk"
+      "needs_attention": "Kräver uppmärksamhet",
+      "capability_risk": "Kapabilitetsrisk"
     },
     "maturityLevel": {
       "ad_hoc": "Ad Hoc",
@@ -5818,45 +5818,45 @@
   "memoryGraphOperations": {
     "title": "Minnesgrafcenter",
     "subtitle": "Organisatorisk minnesgraf och kontextmotor — förstå hur människor, projekt, kunder och kunskap hänger ihop.",
-    "loading": "Preparing Memory Graph Center",
+    "loading": "Förbered minne Graph Center",
     "back": "Back",
     "principle": "Information utan kontext skapar förvirring. Kontext skapar förståelse.",
-    "emptyState": "Memory Graph Center data is unavailable.",
+    "emptyState": "Memory Graph Center data är otillgänglig.",
     "tabs": {
       "overview": "Overview",
       "relationships": "Relationships",
       "entities": "Entities",
       "connections": "Connections",
-      "knowledge": "Knowledge",
+      "knowledge": "Kunskap",
       "decisions": "Decisions",
       "projects": "Projects",
       "reports": "Reports"
     },
     "overview": {
-      "totalEntities": "Total entities",
-      "totalRelationships": "Total relationships",
-      "totalConnections": "Total connections",
-      "knowledgeAssets": "Knowledge assets",
-      "customerNetworks": "Customer networks",
-      "projectNetworks": "Project networks",
-      "decisionLinks": "Decision links",
-      "activeDependencies": "Active dependencies"
+      "totalEntities": "Totala entiteter",
+      "totalRelationships": "Totala relationer",
+      "totalConnections": "Totala anslutningar |",
+      "knowledgeAssets": "Kunskapstillgångar",
+      "customerNetworks": "Kundnätverk",
+      "projectNetworks": "Projektnätverk",
+      "decisionLinks": "Beslut länkar",
+      "activeDependencies": "Aktiva beroenden"
     },
     "sections": {
-      "executiveDashboard": "Executive context dashboard",
-      "customerIntelligence": "Customer relationship intelligence",
-      "dependencyMapping": "Dependency mapping",
-      "knowledgeMap": "Organizational knowledge map",
+      "executiveDashboard": "Verkställande kontext dashboard",
+      "customerIntelligence": "Kundrelationsintelligens",
+      "dependencyMapping": "Beroende kartläggning",
+      "knowledgeMap": "Organisationskunskap karta",
       "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion context advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Companion kontextrådgivare",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshGraph": "Refresh graph",
-      "generateContextBriefing": "Generate context briefing",
-      "addRelationship": "Add relationship",
-      "identifyDependency": "Identify dependency",
-      "connectDecision": "Connect decision"
+      "refreshGraph": "Förnya grafen",
+      "generateContextBriefing": "Generera kontext kortfattad",
+      "addRelationship": "Lägga till relationer",
+      "identifyDependency": "Identifiera beroende",
+      "connectDecision": "Anslut beslutet"
     },
     "relationshipStrength": {
       "weak": "Weak",
@@ -5874,11 +5874,11 @@
   "digitalTwinSimulationOperations": {
     "title": "Digital Twin-center",
     "subtitle": "Organisatorisk digital tvilling och affärssimulering — utforska resultat innan åtgärder sker.",
-    "loading": "Preparing Digital Twin Center",
+    "loading": "Förbered Digital Twin Center",
     "back": "Back",
     "principle": "Framtiden kan inte förutspås perfekt. Men den kan utforskas.",
-    "emptyState": "Digital Twin Center data is unavailable.",
-    "whatIfTitle": "What-If Workspace",
+    "emptyState": "Digital Twin Center-data är otillgänglig.",
+    "whatIfTitle": "Vad-Om Workspace",
     "whatIfSubtitle": "Testa idéer innan de blir dyra misstag — Companion genererar projektioner.",
     "tabs": {
       "overview": "Overview",
@@ -5890,30 +5890,30 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalModels": "Total models",
-      "activeScenarios": "Active scenarios",
+      "totalModels": "Totala modeller",
+      "activeScenarios": "Aktiva scenarier",
       "forecasts": "Forecasts",
-      "impactAnalyses": "Impact analyses",
+      "impactAnalyses": "Impact anales",
       "experiments": "Experiments",
-      "capacityModels": "Capacity models",
-      "decisionPreviews": "Decision previews",
-      "avgConfidence": "Avg confidence"
+      "capacityModels": "Kapacitetsmodeller",
+      "decisionPreviews": "Beslut previews",
+      "avgConfidence": "Avg förtroende"
     },
     "sections": {
-      "executiveDashboard": "Executive simulation dashboard",
-      "capacityModeling": "Capacity modeling",
-      "resourceAllocation": "Resource allocation engine",
-      "decisionPreviews": "Decision impact preview",
+      "executiveDashboard": "Verkställande simulering dashboard",
+      "capacityModeling": "Kapacitetsmodellering",
+      "resourceAllocation": "Resursfördelningsmotor",
+      "decisionPreviews": "Beslutskonsekvens förhandsvisning",
       "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion simulation advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Kompis Simulation Advisor",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshTwin": "Refresh twin",
-      "generateSimulationBriefing": "Generate simulation briefing",
-      "executeSimulation": "Execute simulation",
-      "runWhatIf": "Run what-if",
-      "generateDecisionPreview": "Generate decision preview"
+      "refreshTwin": "Sköna twin",
+      "generateSimulationBriefing": "Generera simulering briefing",
+      "executeSimulation": "Utför simulering",
+      "runWhatIf": "Kör vad-if",
+      "generateDecisionPreview": "Generera beslutet preview"
     },
     "impactDirection": {
       "positive": "Positive",
@@ -5929,12 +5929,12 @@
     }
   },
   "executionOutcomeOperations": {
-    "title": "Execution Center",
-    "subtitle": "Organizational Execution Network & Outcome Engine — transform decisions into measurable outcomes.",
-    "loading": "Preparing Execution Center",
+    "title": "Utförandecenter",
+    "subtitle": "Organisationsutföranden Network & Outcome Engine - omvandla beslut till mätbara resultat.",
+    "loading": "Förberedelse av genomförandecentrum",
     "back": "Back",
-    "principle": "Ideas create possibilities. Execution creates results.",
-    "emptyState": "Execution Center data is unavailable.",
+    "principle": "Idéer skapar möjligheter. Utförande skapar resultat.",
+    "emptyState": "Execution Center-data är otillgängliga.",
     "tabs": {
       "overview": "Overview",
       "initiatives": "Initiatives",
@@ -5946,40 +5946,40 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalInitiatives": "Total initiatives",
-      "activeActions": "Active actions",
-      "blockedActions": "Blocked actions",
-      "overdueActions": "Overdue actions",
-      "openBlockers": "Open blockers",
-      "atRiskInitiatives": "At-risk initiatives",
-      "completionRate": "Completion rate",
-      "executionVelocity": "Execution velocity"
+      "totalInitiatives": "Totala initiativ",
+      "activeActions": "Aktiva handlingar",
+      "blockedActions": "Blockerade åtgärder",
+      "overdueActions": "Försenade åtgärder",
+      "openBlockers": "Öppna blockerare",
+      "atRiskInitiatives": "Riskinitiativ",
+      "completionRate": "Slutförandegrad",
+      "executionVelocity": "Avrättning velocity"
     },
     "sections": {
       "executiveDashboard": "Executive execution dashboard",
-      "executionScorecard": "Execution scorecard",
-      "blockerDetection": "Blocker detection",
-      "meetingToExecution": "Meeting to execution",
+      "executionScorecard": "Exekveringspoängkard",
+      "blockerDetection": "Blocker Detection",
+      "meetingToExecution": "Möte för execution",
       "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion execution advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Kompis Execution Advisor",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshExecution": "Refresh execution",
-      "generateExecutionBriefing": "Generate execution briefing",
-      "completeAction": "Complete action",
-      "assignAction": "Assign action"
+      "refreshExecution": "Färsk execution",
+      "generateExecutionBriefing": "Generera utförande briefing",
+      "completeAction": "Slutför",
+      "assignAction": "Tilldela åtgärd"
     },
     "healthStatus": {
       "healthy": "Healthy",
       "delayed": "Delayed",
-      "at_risk": "At risk"
+      "at_risk": "I risk"
     },
     "actionStatus": {
       "pending": "Pending",
-      "in_progress": "In progress",
-      "blocked": "Blocked",
-      "completed": "Completed",
+      "in_progress": "Pågår",
+      "blocked": "Blockerad",
+      "completed": "Slutförd",
       "overdue": "Overdue",
       "archived": "Archived"
     },
@@ -5992,11 +5992,11 @@
   },
   "workflowProcessOperations": {
     "title": "Workflow Center",
-    "subtitle": "Organizational Workflow Orchestration & Process Intelligence — understand, visualize, improve and orchestrate workflows.",
-    "loading": "Preparing Workflow Center",
+    "subtitle": "Orchestration & Process Intelligence - förstå, visualisera, förbättra och orkestrera arbetsflöden.",
+    "loading": "Förbereda Workflow Center",
     "back": "Back",
-    "principle": "Organizations do not run on software. Organizations run on processes.",
-    "emptyState": "Workflow Center data is unavailable.",
+    "principle": "Organisationer kör inte på programvara. Organisationer körs på processer.",
+    "emptyState": "Workflow Center-data är otillgängliga.",
     "tabs": {
       "overview": "Overview",
       "workflows": "Workflows",
@@ -6008,60 +6008,60 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalWorkflows": "Total workflows",
-      "activeWorkflows": "Active workflows",
-      "healthyWorkflows": "Healthy workflows",
-      "bottleneckWorkflows": "Bottleneck workflows",
-      "openBottlenecks": "Open bottlenecks",
-      "pendingApprovals": "Pending approvals",
-      "delayedApprovals": "Delayed approvals",
-      "automationCoverage": "Automation coverage",
-      "avgCompletionDays": "Avg completion (days)",
-      "failureRate": "Failure rate"
+      "totalWorkflows": "Totala arbetsflöden",
+      "activeWorkflows": "Aktiva arbetsflöden",
+      "healthyWorkflows": "Hälsosamma arbetsflöden",
+      "bottleneckWorkflows": "Bottleneck arbetsflöden",
+      "openBottlenecks": "Öppna flaskhalsar",
+      "pendingApprovals": "Väntande godkännanden",
+      "delayedApprovals": "Försenade godkännanden",
+      "automationCoverage": "Automatiseringsgrad",
+      "avgCompletionDays": "Avg slutförande (dagar)",
+      "failureRate": "Misslyckande ränta"
     },
     "sections": {
-      "visualDesigner": "Visual workflow designer",
+      "visualDesigner": "Visuell arbetsflöde designer",
       "processMapping": "Process mapping",
-      "bottleneckDetection": "Bottleneck detection",
+      "bottleneckDetection": "Bottleneck Detection",
       "executiveDashboard": "Executive workflow dashboard",
       "workflowAnalytics": "Workflow performance analytics",
       "businessPacks": "Business Pack integration",
       "crossDepartment": "Cross-department workflows",
-      "companionAdvisor": "Companion workflow advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Kompis Workflow Advisor",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshWorkflows": "Refresh workflows",
-      "generateWorkflowReport": "Generate workflow report",
-      "grantApproval": "Grant approval",
-      "denyApproval": "Deny approval"
+      "refreshWorkflows": "Uppfriskningar arbetsflöden",
+      "generateWorkflowReport": "Skapa arbetsflödesrapport",
+      "grantApproval": "Bevilja godkännande",
+      "denyApproval": "Förneka godkännande"
     },
     "healthStatus": {
       "healthy": "Healthy",
-      "needs_review": "Needs review",
-      "bottleneck": "Bottleneck detected"
+      "needs_review": "Behöver granskning",
+      "bottleneck": "Bottleneck detekterade"
     },
     "workflowStatus": {
       "draft": "Draft",
       "active": "Active",
       "paused": "Paused",
-      "needs_review": "Needs review",
+      "needs_review": "Behöver granskning",
       "archived": "Archived"
     },
     "automationLevel": {
       "manual": "Manual",
       "assisted": "Assisted",
-      "semi_automated": "Semi-automated",
+      "semi_automated": "Semi-automatiserad",
       "automated": "Automated"
     }
   },
   "resourceCapacityOperations": {
-    "title": "Resource Center",
-    "subtitle": "Organizational Resource Management & Capacity Intelligence — understand capacity before problems occur.",
-    "loading": "Preparing Resource Center",
+    "title": "Resurscenter",
+    "subtitle": "Organisationsresurshantering och kapacitetsintelligens - förstå kapacitet innan problem uppstår.",
+    "loading": "Förbereda Resource Center",
     "back": "Back",
-    "principle": "Most operational problems are not caused by lack of work. They are caused by lack of visibility into capacity.",
-    "emptyState": "Resource Center data is unavailable.",
+    "principle": "De flesta operativa problem orsakas inte av brist på arbete. De orsakas av brist på synlighet i kapacitet.",
+    "emptyState": "Data från Resource Center är otillgänglig.",
     "tabs": {
       "overview": "Overview",
       "capacity": "Capacity",
@@ -6073,34 +6073,34 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalResources": "Total resources",
-      "overloadedResources": "Overloaded resources",
-      "underutilizedResources": "Underutilized resources",
-      "openOverloads": "Open overloads",
-      "avgUtilization": "Avg utilization",
-      "availableCapacity": "Available capacity",
-      "forecastShortages": "Forecast shortages",
-      "activeAllocations": "Active allocations",
-      "highRiskProjects": "High-risk projects"
+      "totalResources": "Total Resurser",
+      "overloadedResources": "Överbelastade resurser",
+      "underutilizedResources": "Underutnyttjade resurser",
+      "openOverloads": "Öppna överbelastningar",
+      "avgUtilization": "Åtgärdsutnyttjande",
+      "availableCapacity": "Tillgänglig kapacitet",
+      "forecastShortages": "Prognosbrist |",
+      "activeAllocations": "Aktiva allokeringar",
+      "highRiskProjects": "Högriskprojekt"
     },
     "sections": {
-      "overloadDetection": "Overload detection",
-      "underutilizationDetection": "Underutilization detection",
-      "skillMatching": "Skill-based resource matching",
-      "projectCapacity": "Project capacity management",
-      "executiveDashboard": "Executive resource dashboard",
+      "overloadDetection": "Överbelastning Detection",
+      "underutilizationDetection": "Underutnyttjande detection",
+      "skillMatching": "Skicklighetsbaserad resursmatchning",
+      "projectCapacity": "Projektets kapacitetshantering",
+      "executiveDashboard": "Verkställande resurs dashboard",
       "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion resource advisor",
-      "audit": "Audit log"
+      "companionAdvisor": "Kompis Resource Advisor",
+      "audit": "Revisionslogg"
     },
     "actions": {
-      "refreshResources": "Refresh resources",
-      "generateCapacityReport": "Generate capacity report",
-      "generateCapacityForecast": "Generate capacity forecast"
+      "refreshResources": "Refresh Resurser",
+      "generateCapacityReport": "Generera kapacitetsrapporten",
+      "generateCapacityForecast": "Generera kapaciteten förecast"
     },
     "healthStatus": {
       "healthy": "Healthy",
-      "at_risk": "At risk",
+      "at_risk": "I risk",
       "overloaded": "Overloaded",
       "underutilized": "Underutilized"
     },
@@ -6343,35 +6343,35 @@
   },
   "checkoutVat": {
     "title": "Checkout",
-    "subtitle": "Confirm billing details and VAT before payment.",
-    "loading": "Preparing checkout",
+    "subtitle": "Bekräfta faktureringsuppgifter och moms före betalning.",
+    "loading": "Förbereda checkout",
     "back": "Back",
-    "legalReviewBanner": "This checkout tax engine must be reviewed with accounting and legal before public launch.",
-    "customerType": "Customer type",
-    "privatePerson": "Private person",
+    "legalReviewBanner": "Denna checkout skatte motor måste granskas med redovisning och laglig före offentlig lansering.",
+    "customerType": "Kundtyp",
+    "privatePerson": "Privat person ❤️",
     "business": "Business",
-    "companyName": "Company name",
-    "organizationNumber": "Organization number / VAT number",
+    "companyName": "Företagsnamn",
+    "organizationNumber": "Organisationsnummer / VAT nummer",
     "country": "Country",
-    "billingAddress": "Billing address",
-    "billingEmail": "Billing email",
+    "billingAddress": "Fakturaadress",
+    "billingEmail": "Billing e →",
     "reference": "Reference",
-    "purchaseOrder": "Purchase order number",
+    "purchaseOrder": "Inköpsorder nummer |",
     "subtotal": "Subtotal",
     "vat": "VAT",
     "total": "Total",
-    "reverseChargeNote": "Reverse charge. VAT to be accounted for by the customer.",
-    "confirmPurchase": "Confirm purchase",
-    "continueToPayment": "Continue to payment",
+    "reverseChargeNote": "Omvänd avgift. moms som ska redovisas av kunden.",
+    "confirmPurchase": "Bekräfta köpet",
+    "continueToPayment": "Fortsätt att betala betalning",
     "validating": "Validating…",
-    "validationValid": "Business number verified.",
-    "invalidBusinessNumber": "Invalid business number. You will be charged standard VAT unless a valid number is provided.",
-    "invalidEuVatNumber": "Invalid VAT number. Standard VAT will be added unless a valid VAT number is provided.",
-    "validationUnavailable": "Validation service is temporarily unavailable. Standard VAT will be applied.",
-    "productType": "Product",
-    "paymentProvider": "Payment provider",
-    "requiredField": "Required field",
-    "businessNumberRequired": "Business number is required for business customers."
+    "validationValid": "Affärsnummer verifierat.",
+    "invalidBusinessNumber": "Ogiltigt företagsnummer. Du kommer att debiteras standard moms om inte ett giltigt nummer tillhandahålls.",
+    "invalidEuVatNumber": "Ogiltigt momsnummer. Standard moms kommer att läggas till om inte ett giltigt momsnummer tillhandahålls.",
+    "validationUnavailable": "Valideringstjänsten är tillfälligt otillgänglig. Standard moms kommer att tillämpas.",
+    "productType": "Produkt",
+    "paymentProvider": "Betalningsleverantören",
+    "requiredField": "Krävs fältet",
+    "businessNumberRequired": "Affärsnummer krävs för affärskunder."
   },
   "organizationAccessApproval": {
     "title": "Godkännande av organisationstillgång",
