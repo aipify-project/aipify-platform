@@ -15,6 +15,7 @@ Do not reapply:
 Previous CSP approval-gate Staging plan hash is superseded. Do not apply:
   STAGING AUTHZ PLAN 380ee62605c83ce7f119fada6fbaed020bb396f20adae9af6d7a9364c0a49532
   YES PACK 9c76d21dd1faaee05bfe42da23176fee142b2f2853628da82371bd934493318a
+  YES PACK 4e7c647d3d8f2deb8d8347e1be1bf29f963d08a55fd054f108b8d87afe0bf6a3
 
 This pack only replaces public._csp_academy_status_training(text).
 It does not rewrite exams, questions, certificates, dual-gate, or
@@ -74,11 +75,11 @@ SHA256 values above were recalculated from the candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
 Committed SQL:
-  d80aaf8c28f8af1aa96a1db0f68d22917573b29d
-  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+  c3e0e8a7399fd073914f1527776d9b8cf4ded758
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
 
 SCOPE
   Staging auedugihkduoaikfusqe first
