@@ -1,13 +1,17 @@
 import { redirect } from "next/navigation";
 import { SalesPartnerMaterialsLibraryPanel } from "@/components/app/sales-partner-commercial/SalesPartnerMaterialsLibraryPanel";
+import { SellerMarketingMaterialsCenter } from "@/components/sales-partner/marketing-materials/SellerMarketingMaterialsCenter";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { createTranslator } from "@/lib/i18n/translate";
+import { buildMarketingMaterialsLabels } from "@/lib/marketing-materials/labels";
 import {
   isMerchantSellerAccess,
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getLocale } from "@/lib/i18n/get-locale";
-import { renderSalesPartnerMarketingHost } from "@/lib/sales-partner-app-migration/render-marketing-host";
 
 /** Sales materials library — distinct APP route (not ?section=library bounce). */
 export default async function SalesPartnerMaterialsPage() {
@@ -56,5 +60,16 @@ export default async function SalesPartnerMaterialsPage() {
     );
   }
 
-  return renderSalesPartnerMarketingHost("library");
+  const locale = await getLocale();
+  const dictionary = await getDictionary(locale, ["platform"]);
+  const t = createTranslator(dictionary);
+  return (
+    <div className={AppLayoutClasses.page}>
+      <SellerMarketingMaterialsCenter
+        labels={buildMarketingMaterialsLabels(t)}
+        locale={locale}
+        materialsEndpoint="/api/app/sales-partner/materials"
+      />
+    </div>
+  );
 }

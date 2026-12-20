@@ -1,0 +1,74 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy Studio Publication Objects V6
+20 December 2026 | CANDIDATE ONLY — NOT APPLIED
+
+This assignment is not a SQL YES. Ordinary Academy and Marketing V6
+code is shipped separately. Apply Staging first, then Production, only
+after the owner quotes the exact token for this V6 pack.
+
+Do not reuse:
+  YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_PRODUCTION_ACADEMY_COMBINED_PARITY_DUAL_GATE_V1
+  YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+  YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
+Those tokens bound earlier packs. Combined Production Academy SQL is
+already accepted and must not be reapplied.
+
+================================================================================
+APPROVAL TOKENS (owner must quote exactly)
+================================================================================
+Staging (apply first, even though Staging already has the V3 publication
+objects; this pack is additive and idempotent and adds unpublish/archive
+plus category edit):
+  YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+
+Production (only after Staging VERIFY):
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+
+Do not apply Production with a Staging token.
+
+================================================================================
+PURPOSE
+================================================================================
+1) Create missing Production Studio categories, learner catalog,
+   enroll/complete, and internal publication notify objects.
+2) Add unpublish/archive for Studio courses and category edit/archive.
+3) Keep get_academy_dashboard, exam sessions, dual-gate, certificates,
+   canonical questions, and seller catalog sync unchanged.
+
+Does not seed courses.
+Does not delete certificates, progress, or seller status.
+Does not send email, SMS, or push.
+Does not flip marketing Production writer/storage/embed flags.
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+FORWARD
+  Path: supabase/candidates/20261220120000_academy_studio_publication_objects_v6.sql
+  SHA256: 3f82dd40b275fee980a5a5313fd423b8d6d6f52cc4bdfccb0f2a9adff29144e2
+
+VERIFY
+  Path: supabase/candidates/20261220120000_academy_studio_publication_objects_v6_verify.sql
+  SHA256: afd329310e3333095c28046c27ea479d855e58b19b9850e7c2de0d7daa6c12ff
+
+ROLLBACK
+  Path: supabase/candidates/20261220120000_academy_studio_publication_objects_v6_rollback.sql
+  SHA256: 6ca3e4672cf5dd52318d391af7a7d8c4d71d778c83cbd829e0ca53b21098d166
+
+SHA256 values above were recalculated from the candidate files after
+readonly Production and Staging preflight. Recalculate again from the
+committed remote files before quoting YES.
+
+DEPENDS ON
+  Phase 284 Academy Studio
+  Publisher-roles helpers (_ast284_require_studio_write,
+    _ast284_caller_company_organization_id, platform/super admin gates)
+  presence_notifications
+  Existing seller catalog unpublish RPC when a studio course has csp_course_key
+
+SCOPE
+  Staging auedugihkduoaikfusqe first
+  Production qbcqoixhrvhnuwphefvw after Staging VERIFY
+  No Production test writes
+  No fixture identities

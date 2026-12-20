@@ -74,7 +74,9 @@ const materialsRoute = readFileSync(
   "utf8",
 );
 assert.match(materialsRoute, /tenant_commercial/);
-assert.match(materialsRoute, /tenant_materials_unconfigured|materials: \[\]/);
+assert.match(materialsRoute, /list_sales_partner_merchant_materials/);
+assert.match(materialsRoute, /tenant_seller_published_materials/);
+assert.match(materialsRoute, /access\.source === "tenant_commercial"/);
 
 const salesLinksRoute = readFileSync(
   join(process.cwd(), "app/api/app/sales-partner/sales-links/route.ts"),

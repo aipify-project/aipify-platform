@@ -87,30 +87,7 @@ export function AcademyDashboardPanel({ labels }: AcademyDashboardPanelProps) {
   };
 
   const enrollCourse = async (course: LearnerCourse) => {
-    setActing(`enroll-${course.id}`);
-    setActionError(null);
-    setActionMessage(null);
-    try {
-      const res = await fetch(`/api/aipify/academy/courses/${course.id}/enroll`, {
-        method: "POST",
-        credentials: "same-origin",
-      });
-      if (res.status === 401) {
-        window.location.href = `/login?next=${encodeURIComponent(`/app/academy/courses/${course.id}`)}`;
-        return;
-      }
-      const body = (await res.json().catch(() => null)) as { status?: string; error?: string } | null;
-      if (!res.ok || body?.error || !body?.status) {
-        setActionError(labels.enrollFailed);
-        return;
-      }
-      setActionMessage(labels.enrollSuccess);
-      openCourse(course.id);
-    } catch {
-      setActionError(labels.enrollFailed);
-    } finally {
-      setActing(null);
-    }
+    openCourse(course.id);
   };
 
   const generateBriefing = async () => {
@@ -236,7 +213,7 @@ export function AcademyDashboardPanel({ labels }: AcademyDashboardPanelProps) {
                   onClick={() => openCourse(activeCourse.id)}
                   className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white"
                 >
-                  {labels.continueLearning}
+                  {labels.continueCourse ?? labels.continueLearning}
                 </button>
               ) : (
                 <Link
@@ -387,7 +364,9 @@ export function AcademyDashboardPanel({ labels }: AcademyDashboardPanelProps) {
                         onClick={() => openCourse(course.id)}
                         className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-xs font-medium text-white"
                       >
-                        {course.progress.status === "completed" ? labels.reviewCourse : labels.continueLearning}
+                        {course.progress.status === "completed"
+                          ? labels.reviewCourse
+                          : (labels.continueCourse ?? labels.continueLearning)}
                       </button>
                     ) : (
                       <button
@@ -433,7 +412,9 @@ export function AcademyDashboardPanel({ labels }: AcademyDashboardPanelProps) {
                       onClick={() => openCourse(course.id)}
                       className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-xs font-medium text-white"
                     >
-                      {course.progress?.status === "completed" ? labels.reviewCourse : labels.continueLearning}
+                      {course.progress?.status === "completed"
+                        ? labels.reviewCourse
+                        : (labels.continueCourse ?? labels.continueLearning)}
                     </button>
                   </div>
                 </li>

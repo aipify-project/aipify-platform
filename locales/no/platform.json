@@ -11502,6 +11502,25 @@
       "general": "Generell læring",
       "certification": "Sertifiseringskurs"
     },
-    "audienceBoth": "APP-kunder og selgere"
+    "searchCourses": "Søk i kurs",
+    "filterAllStatuses": "Alle statuser",
+    "editCourse": "Rediger kurs",
+    "saveCourse": "Lagre kurs",
+    "previewCourse": "Forhåndsvis kurs",
+    "saved": "Kurset er lagret.",
+    "saveFailed": "Kurset kunne ikke lagres. Prøv igjen.",
+    "unpublishCourse": "Trekk tilbake",
+    "unpublishUnavailable": "Tilbaketrekking er ikke tilgjengelig før publiseringskontrollene i Academy er aktivert.",
+    "openCertificates": "Åpne sertifikater",
+    "openMaterials": "Åpne materiellbiblioteket",
+    "coursesEmptySearch": "Ingen kurs matcher dette søket.",
+    "descriptionLabel": "Beskrivelse",
+    "audienceBoth": "APP-kunder og selgere",
+    "editCategory": "Rediger kategori",
+    "archiveCategory": "Arkiver kategori",
+    "categorySaved": "Kategorien er lagret.",
+    "categoryArchived": "Kategorien er arkivert.",
+    "archiveCourse": "Arkiver kurs",
+    "courseArchived": "Kurset er arkivert."
   }
 }
