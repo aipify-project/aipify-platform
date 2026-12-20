@@ -66,6 +66,47 @@ assert.match(sqlV2, /preserved_suspended/);
 assert.match(sqlV2, /\? 'answer_quota'/);
 assert.doesNotMatch(verifyV2, /::regprocedure/);
 assert.match(verifyV2, /from pg_proc p/);
+
+const sqlV3 = readFileSync(
+  "supabase/migrations/candidates/20261220100000_direct_free_kompis_web_customer_v3.sql",
+  "utf8",
+);
+const verifyV3 = readFileSync(
+  "supabase/migrations/candidates/20261220100000_direct_free_kompis_web_customer_v3.verify.sql",
+  "utf8",
+);
+const recoveryV3 = readFileSync(
+  "supabase/migrations/candidates/20261220100000_direct_free_kompis_web_customer_v3.recovery.sql",
+  "utf8",
+);
+assert.match(sqlV3, /_core_customer_relation_denied/);
+assert.match(sqlV3, /_irp_user_account_ok/);
+assert.match(sqlV3, /preserved_existing/);
+assert.match(sqlV3, /archived/);
+assert.match(sqlV3, /on conflict \(tenant_id, module_key\) do nothing/);
+assert.doesNotMatch(sqlV3, /on conflict \(tenant_id, module_key\) do update/);
+assert.match(verifyV3, /preserves_existing_license/);
+assert.match(recoveryV3, /preserved_suspended/);
+assert.match(recoveryV3, /on conflict \(tenant_id, module_key\) do update/);
+
+const employeeV3 = readFileSync(
+  "supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.sql",
+  "utf8",
+);
+assert.match(employeeV3, /_irp_user_account_ok/);
+assert.match(employeeV3, /account_not_authorized/);
+assert.match(employeeV3, /organization_employee_invitations_org_idx/);
+assert.match(employeeV3, /grant select, insert, update, delete on table public.organization_employee_invitations to service_role/);
+assert.match(employeeV3, /organization_employee_profiles_team_id_fkey/);
+assert.doesNotMatch(employeeV3, /create table if not exists public.employee_/);
+
+const growthV3 = readFileSync(
+  "supabase/migrations/candidates/20261220102000_list_published_app_growth_recommendations_v3.sql",
+  "utf8",
+);
+assert.match(growthV3, /_core_customer_relation_denied/);
+assert.match(growthV3, /_irp_user_account_ok/);
+assert.match(growthV3, /archived/);
 assert.match(callback, /ensureDirectFreeAipifyCustomer/);
 assert.match(layout, /ensureDirectFreeAipifyCustomer/);
 assert.match(registerForm, /product_intent: "kompis_web"/);

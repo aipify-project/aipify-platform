@@ -11,6 +11,7 @@ export type DirectFreeCustomerEnsureResult = {
   planState: string | null;
   domainCount: number | null;
   preservedPaid: boolean;
+  customerDenied: boolean;
 };
 
 export const EMPTY_DIRECT_FREE_CUSTOMER: DirectFreeCustomerEnsureResult = {
@@ -26,6 +27,7 @@ export const EMPTY_DIRECT_FREE_CUSTOMER: DirectFreeCustomerEnsureResult = {
   planState: null,
   domainCount: null,
   preservedPaid: false,
+  customerDenied: false,
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -62,6 +64,7 @@ export function parseDirectFreeCustomerResult(value: unknown): DirectFreeCustome
     planState: asString(row.plan_state),
     domainCount: asCount(row.domain_count),
     preservedPaid: row.preserved_paid === true,
+    customerDenied: row.customer_denied === true,
   };
 }
 

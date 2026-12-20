@@ -48,17 +48,18 @@ export async function GET() {
     partnerStatus: seller?.partnerStatus,
     certificationStatus: seller?.certificationStatus,
   });
-  const freeFound =
-    Boolean(freeStatus.data) &&
-    typeof freeStatus.data === "object" &&
-    (freeStatus.data as { found?: boolean }).found === true;
+  const freeStatusRow =
+    freeStatus.data && typeof freeStatus.data === "object"
+      ? (freeStatus.data as { found?: boolean; customer_denied?: boolean })
+      : null;
+  const freeFound = freeStatusRow?.found === true && freeStatusRow.customer_denied !== true;
   const published = missing || error
     ? []
     : parsePublishedGrowthCards(data, {
         locale,
         country,
         audiences: resolvePublishedGrowthAudiences({
-          isCustomer: freeFound || seller?.found !== true,
+          isCustomer: freeFound,
           isTrial: false,
           isSeller: sellerState === "pending" || sellerState === "certified",
         }),
