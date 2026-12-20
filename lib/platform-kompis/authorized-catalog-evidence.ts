@@ -125,9 +125,9 @@ export function shouldRetrieveCatalogEvidence(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
   return (
-    /\b(produkt|product|modul|module|pakke|package|lisens|license|abonnement|subscription|pris|price|pricing|bestill|order|buy|kjøp|köp|køb|selge|sell|sälja|sælge|sales\s*partner|design\s*pack|designpakke|oppgrader|upgrade|entitlement|tilgjengelig|available|eier|own|har jeg|do i have|kan jeg|can i)\b/.test(
+    /\b(produkt\w*|products?|modul\w*|modules?|pakke\w*|packages?|lisens\w*|licenses?|abonnement|subscription|pris\w*|prices?|pricing|bestill|order|buy|kjøp|köp|køb|selge|sell|sälja|sælge|sales\s*partner|design\s*pack|designpakke|oppgrader|upgrade|entitlement|tilgjengelig|available|eier|own|har jeg|do i have|kan jeg|can i)\b/.test(
       q,
     ) ||
-    /\b(provisjon|commission|provision)\b/.test(q)
+    (/\b(commission|provision)\b/.test(q) || /provisjon\w*/.test(q))
   );
 }

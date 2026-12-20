@@ -653,7 +653,7 @@ export function PlatformKompisAssistantShell({
                       alt=""
                       width={115}
                       height={30}
-                      className="h-7 w-auto shrink-0"
+                      className="hidden h-7 w-auto shrink-0 sm:block"
                       aria-hidden
                     />
                     <div className="min-w-0 flex-1">
