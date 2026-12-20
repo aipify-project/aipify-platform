@@ -1868,7 +1868,7 @@
         "advisory": "Scores and indicators are advisory. Use them alongside human judgment when planning next steps."
       },
       "healthStatuses": {
-        "excellent": "Excellent",
+        "excellent": "Doskonały",
         "healthy": "Healthy",
         "attentionNeeded": "Attention Needed",
         "atRisk": "At Risk"
@@ -4288,7 +4288,7 @@
       "maturity": {
         "title": "Maturity Model",
         "stage": "Stage",
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Rozpoczęcie",
         "operational": "Operational",
         "optimized": "Optimized",
         "strategic": "Strategic",
@@ -4349,7 +4349,7 @@
         "search": "Search health insights…",
         "category": "Kategoria kondycji",
         "priority": "Priority",
-        "trend": "Trend direction",
+        "trend": "Kierunek trendu",
         "periodFrom": "Period from",
         "department": "Department",
         "all": "All"

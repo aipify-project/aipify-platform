@@ -25193,7 +25193,7 @@
         "recommendations": "Recommendations",
         "timeline": "Success Timeline",
         "growth": "Growth Opportunities",
-        "adoption": "Indsigt i anvendelse",
+        "adoption": "Ibrugtagning",
         "factors": "Health Factors"
       },
       "overview": {
@@ -25206,8 +25206,8 @@
         "advisory": "Scores and indicators are advisory. Use them alongside human judgment when planning next steps."
       },
       "healthStatuses": {
-        "excellent": "Excellent",
-        "healthy": "Healthy",
+        "excellent": "Fremragende",
+        "healthy": "Sund",
         "attentionNeeded": "Attention Needed",
         "atRisk": "At Risk"
       },
@@ -27685,9 +27685,9 @@
       "accessDenied": "You do not have permission to access Customer Health.",
       "filters": {
         "search": "Search health insights…",
-        "category": "Health category",
-        "priority": "Priority",
-        "trend": "Trend direction",
+        "category": "Kategori",
+        "priority": "Prioritet",
+        "trend": "Udvikling",
         "periodFrom": "Period from",
         "department": "Department",
         "all": "All"

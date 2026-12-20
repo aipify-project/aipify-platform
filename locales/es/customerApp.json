@@ -4288,7 +4288,7 @@
       "maturity": {
         "title": "Maturity Model",
         "stage": "Stage",
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Cómo empezar",
         "operational": "Operational",
         "optimized": "Optimized",
         "strategic": "Strategic",
@@ -4349,7 +4349,7 @@
         "search": "Search health insights…",
         "category": "Categoría de salud",
         "priority": "Priority",
-        "trend": "Trend direction",
+        "trend": "Dirección de la tendencia",
         "periodFrom": "Period from",
         "department": "Department",
         "all": "All"

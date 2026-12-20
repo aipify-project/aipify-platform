@@ -1869,7 +1869,7 @@
       },
       "healthStatuses": {
         "excellent": "Excellent",
-        "healthy": "Healthy",
+        "healthy": "Здоровий",
         "attentionNeeded": "Attention Needed",
         "atRisk": "At Risk"
       },
@@ -4288,7 +4288,7 @@
       "maturity": {
         "title": "Maturity Model",
         "stage": "Stage",
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Почати роботу",
         "operational": "Operational",
         "optimized": "Optimized",
         "strategic": "Strategic",
@@ -4349,7 +4349,7 @@
         "search": "Search health insights…",
         "category": "Категорія стану",
         "priority": "Priority",
-        "trend": "Trend direction",
+        "trend": "Напрям тенденції",
         "periodFrom": "Period from",
         "department": "Department",
         "all": "All"

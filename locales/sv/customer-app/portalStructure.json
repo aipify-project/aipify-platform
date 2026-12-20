@@ -2267,7 +2267,7 @@
       "emptyTitle": "Framgångsinsikter byggs upp",
       "emptyBody": "Aipify börjar generera framgångsinsikter när organisationen blir aktiv. Börja med onboarding för att etablera grunden.",
       "emptyAction": "Öppna Kom igång",
-      "errorTitle": "Success Center otillgängligt",
+      "errorTitle": "Framgångscenter otillgängligt",
       "errorBody": "Aipify kunde inte ladda framgångsinsikter för organisationen. Bekräfta behörigheter och försök igen.",
       "retry": "Försök igen",
       "sections": {
@@ -2275,7 +2275,7 @@
         "recommendations": "Rekommendationer",
         "timeline": "Tidslinje",
         "growth": "Tillväxtmöjligheter",
-        "adoption": "Adoption",
+        "adoption": "Införande",
         "factors": "Framgångsfaktorer",
         "understandingScore": "Förstå din poäng",
         "completedRecommendations": "Slutförda rekommendationer"
@@ -2446,7 +2446,7 @@
         "open_follow_ups": "Visa uppföljningar"
       },
       "understandingScore": {
-        "adoptionTitle": "Adoption",
+        "adoptionTitle": "Införande",
         "adoptionBody": "Mäter hur brett organisationen har konfigurerat Aipify — teamdeltagande, installerade Business Packs och anslutna integrationer.",
         "engagementTitle": "Engagemang",
         "engagementBody": "Återspeglar hur aktivt teamet använder Aipify baserat på senaste inloggning i förhållande till teamstorlek.",
@@ -2455,8 +2455,8 @@
         "methodologyLink": "Visa poängmetodik"
       },
       "healthStatuses": {
-        "excellent": "Excellent",
-        "healthy": "Healthy",
+        "excellent": "Utmärkt",
+        "healthy": "Hälsosam",
         "attentionNeeded": "Uppmärksamhet Need",
         "atRisk": "I riskzon"
       }
@@ -5009,7 +5009,7 @@
       "categories": {
         "learning": "Utbildning",
         "security": "Säkerhet",
-        "adoption": "Adoption",
+        "adoption": "Införande",
         "integration": "Integration",
         "operations": "Verksamhet"
       },
@@ -5234,12 +5234,12 @@
         "unavailable": "Data otillgänglig"
       },
       "drivers": {
-        "adoption": "Adoption",
-        "engagement": "Engagement",
-        "utilization": "Utilization",
-        "learning": "Learning",
-        "security": "Security",
-        "integrations": "Integrations"
+        "adoption": "Införande",
+        "engagement": "Engagemang",
+        "utilization": "Utnyttjande",
+        "learning": "Lärande",
+        "security": "Säkerhet",
+        "integrations": "Integrationer"
       },
       "strengths": {
         "activeUsers": "Aktiva användare",
@@ -5284,20 +5284,20 @@
       },
       "filters": {
         "search": "Search",
-        "category": "Category",
-        "priority": "Priority",
-        "trend": "Trend",
+        "category": "Kategori",
+        "priority": "Prioritet",
+        "trend": "Utveckling",
         "date": "Date",
         "sortBy": "Sort",
         "all": "All",
         "categories": {
           "support": "Kundservice",
-          "governance": "Governance",
-          "security": "Security",
-          "engagement": "Engagement",
-          "adoption": "Adoption",
-          "utilization": "Utilization",
-          "operations": "Operations"
+          "governance": "Styrning",
+          "security": "Säkerhet",
+          "engagement": "Engagemang",
+          "adoption": "Införande",
+          "utilization": "Utnyttjande",
+          "operations": "Drift"
         },
         "sortOptions": {
           "impactDesc": "Impact",
@@ -5306,21 +5306,21 @@
           "dateAsc": "Oldest"
         },
         "priorities": {
-          "high": "High",
+          "high": "Hög",
           "highImpact": "Hög påverkan",
-          "medium": "Medium",
-          "important": "Important",
+          "medium": "Medel",
+          "important": "Viktig",
           "low": "Low"
         }
       },
       "history": {
-        "score": "Score",
-        "eventType": "Event",
+        "score": "Poäng",
+        "eventType": "Händelse",
         "empty": "Empty"
       },
       "understanding": {
         "q1": "Vad är kundhälsa?",
-        "a1": "Kundhälsa sammanfattar adoption, engagemang, utnyttjande och operativa signaler för er organisation — med samma poängmetodik som Success Center.",
+        "a1": "Kundhälsa sammanfattar införande, engagemang, utnyttjande och operativa signaler för er organisation — med samma poängmetodik som Framgångscenter.",
         "q2": "Hur beräknas hälsopoängen?",
         "a2": "Aipify kombinerar adoption, engagemang och utnyttjande och justerar för öppna supportärenden, godkännanden och uppföljningar. Trösklar: 85–100 frisk, 70–84 måttlig, 50–69 svag, under 50 kritisk.",
         "q3": "Dömer Aipify vår organisation?",
@@ -5398,10 +5398,10 @@
         "operationsActivity": "{count} operationell aktivitetsrekord(s)"
       },
       "signalStatuses": {
-        "positive": "Positive",
-        "neutral": "Stable",
+        "positive": "Positiv",
+        "neutral": "Stabil",
         "warning": "Behöver granskning",
-        "unavailable": "Unavailable"
+        "unavailable": "Otillgänglig"
       },
       "historyEventTypes": {
         "scoreCalculated": "Score beräknad ≤",
@@ -5414,18 +5414,18 @@
         "genericEvent": "Hälsa arbetsyta aktivitet registrerad"
       },
       "historyStatuses": {
-        "healthy": "Healthy",
-        "moderate": "Moderate",
-        "poor": "Poor",
-        "criticalHealth": "Critical",
-        "neutral": "Informational",
-        "unavailable": "Unavailable",
-        "unknown": "Unknown"
+        "healthy": "Hälsosam",
+        "moderate": "Måttlig",
+        "poor": "Svag",
+        "criticalHealth": "Kritisk",
+        "neutral": "Information",
+        "unavailable": "Otillgänglig",
+        "unknown": "Okänd"
       },
       "scoreAvailability": {
-        "available": "Available",
+        "available": "Tillgänglig",
         "awaitingFirstSync": "Väntar på första sync",
-        "calculating": "Calculating",
+        "calculating": "Beräknar",
         "insufficientData": "Otillräcklig datagrund",
         "stale": "Inaktuella data",
         "sourceUnavailable": "Källa otillgänglig",
@@ -5443,10 +5443,10 @@
         "delayed": "Poäng är tillgängliga men uppdateringen är fördröjd."
       },
       "sourceFreshness": {
-        "current": "Current",
-        "delayed": "Delayed",
-        "stale": "Stale",
-        "unavailable": "Unavailable",
+        "current": "Aktuell",
+        "delayed": "Försenad",
+        "stale": "Inaktuell",
+        "unavailable": "Otillgänglig",
         "awaitingFirstSync": "Väntar på första sync"
       },
       "pilot": {
@@ -5461,11 +5461,11 @@
         "shadowNoAction": "Förberedd för granskning - inga automatiska åtgärder i pilotläge."
       },
       "severityLabels": {
-        "critical": "Critical",
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low",
-        "info": "Info"
+        "critical": "Kritisk",
+        "high": "Hög",
+        "medium": "Medel",
+        "low": "Låg",
+        "info": "Information"
       }
     },
     "momentum": {

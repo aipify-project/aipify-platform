@@ -2267,7 +2267,7 @@
       "emptyTitle": "Succesindsigt opbygges",
       "emptyBody": "Aipify begynder at generere succesindsigt, når organisationen bliver aktiv. Start med onboarding for at etablere fundamentet.",
       "emptyAction": "Åbn Kom i gang",
-      "errorTitle": "Success Center utilgængeligt",
+      "errorTitle": "Succescenter utilgængeligt",
       "errorBody": "Aipify kunne ikke indlæse succesindsigt for organisationen. Bekræft adgange og prøv igen.",
       "retry": "Prøv igen",
       "sections": {
@@ -2275,7 +2275,7 @@
         "recommendations": "Anbefalinger",
         "timeline": "Tidslinje",
         "growth": "Vækstmuligheder",
-        "adoption": "Adoption",
+        "adoption": "Ibrugtagning",
         "factors": "Succesfaktorer",
         "understandingScore": "Forstå din score",
         "completedRecommendations": "Fuldførte anbefalinger"
@@ -2446,7 +2446,7 @@
         "open_follow_ups": "Se opfølgninger"
       },
       "understandingScore": {
-        "adoptionTitle": "Adoption",
+        "adoptionTitle": "Ibrugtagning",
         "adoptionBody": "Måler hvor bredt organisationen har konfigureret Aipify — teamdeltagelse, installerede Business Packs og tilsluttede integrationer.",
         "engagementTitle": "Engagement",
         "engagementBody": "Afspejler hvor aktivt teamet bruger Aipify baseret på seneste login i forhold til teamstørrelse.",
@@ -2455,8 +2455,8 @@
         "methodologyLink": "Se scoremetodik"
       },
       "healthStatuses": {
-        "excellent": "Excellent",
-        "healthy": "Healthy",
+        "excellent": "Fremragende",
+        "healthy": "Sund",
         "attentionNeeded": "Opmærksomhed påkrævet",
         "atRisk": "I risiko"
       }
@@ -5009,7 +5009,7 @@
       "categories": {
         "learning": "Læring",
         "security": "Sikkerhed",
-        "adoption": "Adoption",
+        "adoption": "Ibrugtagning",
         "integration": "Integration",
         "operations": "Operationer"
       },
@@ -5234,12 +5234,12 @@
         "unavailable": "Data utilgængelig"
       },
       "drivers": {
-        "adoption": "Adoption",
+        "adoption": "Ibrugtagning",
         "engagement": "Engagement",
-        "utilization": "Utilization",
-        "learning": "Learning",
-        "security": "Security",
-        "integrations": "Integrations"
+        "utilization": "Udnyttelse",
+        "learning": "Læring",
+        "security": "Sikkerhed",
+        "integrations": "Integrationer"
       },
       "strengths": {
         "activeUsers": "Aktive brugere",
@@ -5284,20 +5284,20 @@
       },
       "filters": {
         "search": "Search",
-        "category": "Category",
-        "priority": "Priority",
-        "trend": "Trend",
+        "category": "Kategori",
+        "priority": "Prioritet",
+        "trend": "Udvikling",
         "date": "Date",
         "sortBy": "Sort",
         "all": "All",
         "categories": {
           "support": "Kundeservice",
-          "governance": "Governance",
-          "security": "Security",
+          "governance": "Styring",
+          "security": "Sikkerhed",
           "engagement": "Engagement",
-          "adoption": "Adoption",
-          "utilization": "Utilization",
-          "operations": "Operations"
+          "adoption": "Ibrugtagning",
+          "utilization": "Udnyttelse",
+          "operations": "Drift"
         },
         "sortOptions": {
           "impactDesc": "Impact",
@@ -5306,26 +5306,26 @@
           "dateAsc": "Oldest"
         },
         "priorities": {
-          "high": "High",
+          "high": "Høj",
           "highImpact": "Høj påvirkning",
-          "medium": "Medium",
-          "important": "Important",
+          "medium": "Mellem",
+          "important": "Vigtig",
           "low": "Low"
         }
       },
       "history": {
-        "score": "Score",
-        "eventType": "Event",
+        "score": "Point",
+        "eventType": "Hændelse",
         "empty": "Empty"
       },
       "understanding": {
         "q1": "Hvad er kundehelse?",
-        "a1": "Kundehelse opsummerer adoption, engagement, udnyttelse og operationelle signaler for organisationen — med samme scoremetodik som Success Center.",
+        "a1": "Kundehelse opsummerer ibrugtagning, engagement, udnyttelse og operationelle signaler for organisationen — med samme scoremetodik som Succescenter.",
         "q2": "Hvordan beregnes helbredsscoren?",
         "a2": "Aipify kombinerer adoption, engagement og udnyttelse og justerer for åbne supportsager, godkendelser og opfølgninger. Tærskler: 85–100 sund, 70–84 moderat, 50–69 svag, under 50 kritisk.",
         "q3": "Dømmer Aipify vores organisation?",
         "a3": "Nej. Helbredsindikatorer er vejledning. Jeres team træffer beslutninger og implementerer.",
-        "q4": "Hvordan bør vi bruge dette workspace?",
+        "q4": "Hvordan bør vi bruge dette arbejdsområde?",
         "a4": "Gennemgå oversigt og drivere, følg anbefalet næste skridt, og overvåg trend over tid. Business Pack-tællinger viser kanoniske installerede pakker — kapabiliteter listes separat."
       },
       "recommendations": {
@@ -5398,10 +5398,10 @@
         "operationsActivity": "{count} Operationelle aktivitetsrapporter )"
       },
       "signalStatuses": {
-        "positive": "Positive",
-        "neutral": "Stable",
+        "positive": "Positiv",
+        "neutral": "Stabil",
         "warning": "Kræver gennemgang",
-        "unavailable": "Unavailable"
+        "unavailable": "Utilgængelig"
       },
       "historyEventTypes": {
         "scoreCalculated": "Beregnet score",
@@ -5414,18 +5414,18 @@
         "genericEvent": "Optaget arbejdsrumsaktivitet"
       },
       "historyStatuses": {
-        "healthy": "Healthy",
-        "moderate": "Moderate",
-        "poor": "Poor",
-        "criticalHealth": "Critical",
-        "neutral": "Informational",
-        "unavailable": "Unavailable",
-        "unknown": "Unknown"
+        "healthy": "Sund",
+        "moderate": "Moderat",
+        "poor": "Svag",
+        "criticalHealth": "Kritisk",
+        "neutral": "Information",
+        "unavailable": "Utilgængelig",
+        "unknown": "Ukendt"
       },
       "scoreAvailability": {
-        "available": "Available",
+        "available": "Tilgængelig",
         "awaitingFirstSync": "Afventer første synkronisering",
-        "calculating": "Calculating",
+        "calculating": "Beregner",
         "insufficientData": "Utilstrækkeligt datagrundlag",
         "stale": "Statte data",
         "sourceUnavailable": "Kilde utilgængelig",
@@ -5443,10 +5443,10 @@
         "delayed": "Scores er tilgængelige, men opdatering er forsinket."
       },
       "sourceFreshness": {
-        "current": "Current",
-        "delayed": "Delayed",
-        "stale": "Stale",
-        "unavailable": "Unavailable",
+        "current": "Aktuel",
+        "delayed": "Forsinket",
+        "stale": "Forældet",
+        "unavailable": "Utilgængelig",
         "awaitingFirstSync": "Afventer første synkronisering"
       },
       "pilot": {
@@ -5461,11 +5461,11 @@
         "shadowNoAction": "Forberedt til gennemgang af ingen automatiske handlinger i pilot mode."
       },
       "severityLabels": {
-        "critical": "Critical",
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low",
-        "info": "Info"
+        "critical": "Kritisk",
+        "high": "Høj",
+        "medium": "Mellem",
+        "low": "Lav",
+        "info": "Information"
       }
     },
     "momentum": {

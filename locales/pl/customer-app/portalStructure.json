@@ -829,7 +829,7 @@
         "recommendedNextAction": "Zalecane następne działanie"
       },
       "healthStatuses": {
-        "excellent": "Doskonale.",
+        "excellent": "Doskonały",
         "healthy": "Zdrowe",
         "attentionNeeded": "Uwaga.",
         "atRisk": "Zagrożenie"
@@ -3542,7 +3542,7 @@
       "maturity": {
         "title": "Maturity Model",
         "stage": "Stage",
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Rozpoczęcie",
         "operational": "Operational",
         "optimized": "Optimized",
         "strategic": "Strategic",
@@ -3618,7 +3618,7 @@
         "whyAdoption": "Dlaczego adopcja jest ważna?",
         "whyAdoptionAnswer": "Organizacje, które skutecznie wdrażają technologię, zwykle osiągają większą efektywność operacyjną, silniejsze zaangażowanie i wyższą wartość długoterminową."
       },
-      "organizationMissing": "Brakuje kontekstu organizacji. Wybierz lub skonfiguruj workspace przed użyciem Customer Success.",
+      "organizationMissing": "Brakuje kontekstu organizacji. Wybierz lub skonfiguruj obszar roboczy przed użyciem przestrzeni sukcesu klienta.",
       "subscriptionRequired": "Ten obszar wymaga aktywnej subskrypcji organizacji.",
       "permissionMissing": "Nie masz uprawnień do tego obszaru. Skontaktuj się z administratorem organizacji.",
       "entitlementMissing": "Ta funkcja nie jest objęta aktywnymi Business Packs ani planem organizacji.",
@@ -3673,7 +3673,7 @@
         "operations": "Operacje"
       },
       "understanding": {
-        "q1": "Co to jest Customer Success Workspace?",
+        "q1": "Co to jest przestrzeń sukcesu klienta?",
         "a1": "Praca na rzecz sukcesu klienta pomaga w planowaniu adopcji, śledzeniu i monitorowaniu ryzyka wraz z wymiernymi sygnałami adopcji.",
         "q2": "Czy Aipify automatycznie wdraża plany sukcesu?",
         "a2": "Nie. Aipify przygotowuje zalecenia i widoczność, co decyduje, co wdrożyć i kiedy.",
@@ -3778,13 +3778,13 @@
       "emptyBody": "Aipify pokaże wnioski o kondycji organizacji, gdy przestrzeń robocza stanie się aktywna. Zacznij od Wprowadzenia, aby zbudować fundament.",
       "emptyCta": "Przejrzyj kondycję klienta",
       "accessDenied": "Nie masz pozwolenia na dostęp do zdrowia klienta.",
-      "organizationMissing": "Brak kontekstu organizacji. Wybierz lub skonfiguruj obszar roboczy przed użyciem Customer Health.",
+      "organizationMissing": "Brak kontekstu organizacji. Wybierz lub skonfiguruj obszar roboczy przed użyciem Zdrowia klienta.",
       "subscriptionRequired": "Ten obszar wymaga aktywnej subskrypcji organizacji.",
       "permissionMissing": "Nie masz uprawnień do tego obszaru. Skontaktuj się z administratorem organizacji.",
       "entitlementLocked": "Ta funkcja nie jest objęta aktywnymi Business Packs ani planem organizacji.",
       "pageLoadError": "Nie udało się załadować strony. Spróbuj ponownie za chwilę.",
       "noDataYet": "Brak danych o zdrowiu klienta. Aipify pokaże zweryfikowane sygnały zdrowia klienta, gdy dane staną się dostępne.",
-      "errorTitle": "Customer Health niedostępne",
+      "errorTitle": "Zdrowie klienta niedostępne",
       "errorBody": "Aipify nie mogło załadować danych o zdrowiu organizacji. Sprawdź uprawnienia i spróbuj ponownie.",
       "retry": "Spróbuj ponownie",
       "backToSupport": "Wróć do obsługi klienta",
@@ -3792,7 +3792,7 @@
         "search": "Search health insights…",
         "category": "Kategoria kondycji",
         "priority": "Priorytet",
-        "trend": "Trend direction",
+        "trend": "Kierunek trendu",
         "periodFrom": "Period from",
         "department": "Department",
         "all": "Wszystkie",
@@ -4105,7 +4105,7 @@
       "historyStatuses": {
         "healthy": "Dobre",
         "moderate": "Umiarkowane",
-        "poor": "Biedna",
+        "poor": "Słaba",
         "criticalHealth": "Krytyczne",
         "neutral": "Informacyjny",
         "unavailable": "Niedostępny",
@@ -4113,12 +4113,12 @@
       },
       "understanding": {
         "q1": "Co to jest Zdrowie Klienta?",
-        "a1": "Klient Health podsumowuje adopcję, zaangażowanie, wykorzystanie oraz sygnały operacyjne dla Twojej organizacji, wykorzystując tę samą metodologię jak Success Center.",
+        "a1": "Zdrowie klienta podsumowuje adopcję, zaangażowanie, wykorzystanie oraz sygnały operacyjne dla Twojej organizacji, wykorzystując tę samą metodologię co Centrum sukcesu.",
         "q2": "W jaki sposób obliczono wynik w zakresie zdrowia?",
         "a2": "Aipify łączy w sobie adopcję, zaangażowanie i wyniki wykorzystania, następnie stosuje korekty operacyjne dla wsparcia otwartego, aprobaty i następstw.",
         "q3": "Czy Aipify ocenia naszą organizację?",
         "a3": "Nie, wskaźniki zdrowia są narzędziami wskazującymi. twój zespół pozostaje odpowiedzialny za decyzje i wdrażanie.",
-        "q4": "Jak powinniśmy używać tego miejsca pracy?",
+        "q4": "Jak powinniśmy korzystać z tego obszaru roboczego?",
         "a4": "Przegląd i jazdy, działać na zalecanym następnym etapie, i monitorować trendy w czasie."
       },
       "scoreAvailability": {
