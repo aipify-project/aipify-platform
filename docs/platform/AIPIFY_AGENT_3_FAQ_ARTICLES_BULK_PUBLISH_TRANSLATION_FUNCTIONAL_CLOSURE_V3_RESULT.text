@@ -29,18 +29,21 @@ PRODUCTION READ-ONLY FACTS
   knowledge_evolution_articles 6224 · locale/external_id 6223 · approved FAQ 203 · approved articles 1
   published 667 · draft 5297
   translation jobs table live · 6 job rows
+  create_article locales required = true on Staging and Production
+  worker start/record RPCs absent on both
   Staging articles 24 · approved FAQ 0 · approved articles 0
-  Unauthenticated KC 307 login · bulk/translation APIs 401
+  Unauthenticated KC 307 login · bulk GET 401 · translation start 401
 
 ORDINARY LIVE
   PR #1260 merge d97dcd1976cfe149045a56b83f2c80ce966804a5
-  Current main b4a612b3b233d3a7b44617612e0f6271c21e8b43 includes that merge
-  aipify-platform Production dpl_2fTCscfpTTQjvKMNJdjwP6nndqz3 alias app.aipify.ai
-  aipify-platform-iz5z Production dpl_Evnc4wVXcwyfiqFu4fMcDU72JVou alias aipify.ai
-  /api/platform-knowledge-evolution/bulk unauthenticated 401
+  PR #1264 merge 37b6533d79822d131971ebce32e5f5ce8d5a0178
+  aipify-platform Production dpl_G2Z6xzu2WRcRRmk4SHdc345NQe6L alias app.aipify.ai
+  aipify-platform-iz5z Production dpl_8DLAS6hvsXA4hyAU3r3z3VHCWctJ alias aipify.ai
 
 REUSED CONTRACT CHECKS
   CSV export metadata/multiline PASS
+  CSV UTF-8 Nordic preview / 600-row capacity PASS
+  GLC newly activated metadata language unit test PASS
   Kompis retrieval isolation unit tests PASS
   These are not authenticated operator E2E.
 
@@ -49,10 +52,10 @@ PROTECTED / NOT APPLIED
   SQL SHA256 99e7fa543bf4e22bd7511222f28cafb96bb0c447451ca48b28bcf427c2218fac
   verify SHA256 69b66a702c573de810794d9469f4e93a07f9964eeb76414f862beaa6e4ed650e
   rollback SHA256 e9ddea8ce1803bc8a967752ffbac688cd9d7e620cb29d13d2769bd4aa8ce85b2
+  Paid FAQ/article translation env AIPIFY_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1 is not armed.
 
 REMAINING
   Authenticated FAQ/article bulk publish and translation are unverified.
   Staging has no approved FAQ/article fixture for bulk publish.
   Paid Production translation is not authorized.
-  Follow-up ordinary repair for locales, chunk continuation, and admin checks is on PR #1264.
   OVERALL_COMPLETE remains false.
