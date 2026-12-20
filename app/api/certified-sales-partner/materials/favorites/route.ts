@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
-import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
+import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 export async function GET() {
   try {
-    const gate = await requirePartnersPortalApiAccess();
+    const gate = await requireApprovedCspOperationalApiAccess();
     if (!gate.ok) return gate.response;
 
     const result = await callCspRpc(gate.access.supabase, "mm_list_favorites");
@@ -22,7 +22,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const gate = await requirePartnersPortalApiAccess();
+    const gate = await requireApprovedCspOperationalApiAccess();
     if (!gate.ok) return gate.response;
 
     const body = (await request.json().catch(() => null)) as {

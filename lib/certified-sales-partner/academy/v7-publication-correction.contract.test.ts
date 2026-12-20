@@ -61,6 +61,7 @@ assert.match(verify, /studio_action_and_center_authorized/);
 assert.match(sql, /record_academy_studio_action/);
 assert.match(sql, /get_academy_studio_center/);
 assert.match(sql, /assessment_required/);
+assert.doesNotMatch(sql, /p_payload->>'score'/);
 assert.match(sql, /_academy_studio_require_company_course_admin/);
 assert.match(authz, /learner_cannot_notify/);
 assert.match(authz, /company_admin_cannot_cross_tenant/);

@@ -86,6 +86,7 @@ select
   (
     position('_academy_studio_learner_may_access' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
     and position('assessment_required' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
+    and position('p_payload->>''score''' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
     and position('_academy_studio_caller_is_company_admin' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
     and position('_academy_studio_user_may_access' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) > 0
     and position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) > 0

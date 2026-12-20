@@ -45,6 +45,11 @@ export function isCspPartnerPanelStatusAllowed(status: unknown): boolean {
   );
 }
 
+/** Pending Aipify applicants must not use operational seller materials or sales links. */
+export function isCspOperationalSellerStatus(status: unknown): boolean {
+  return isCspPartnerPortalStatusAllowed(status);
+}
+
 /**
  * Server-only. Returns the CSP partner status for an auth user, or null when none exists.
  * Uses service role — never trusts client-supplied role/status fields.

@@ -11,6 +11,7 @@ import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-c
 import { createClient } from "@/lib/supabase/server";
 import { MERCHANT_MATERIALS_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/merchant-materials-gate";
 import { loadPublishedMerchantMaterialsForSeller } from "@/lib/sales-partner-commercial-product/seller-merchant-materials-load";
+import { denyPendingCspOperationalAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -50,6 +51,16 @@ export async function GET(request: Request) {
         },
         { status: 403, headers: NO_STORE },
       );
+    }
+
+    if (access.source !== "tenant_seller" && access.source !== "tenant_commercial") {
+      const pendingDenied = await denyPendingCspOperationalAccess(access.userId);
+      if (pendingDenied) {
+        return NextResponse.json(
+          { error: "Forbidden", found: false, access_state: "forbidden" },
+          { status: 403, headers: NO_STORE },
+        );
+      }
     }
 
     if (access.source === "tenant_seller") {

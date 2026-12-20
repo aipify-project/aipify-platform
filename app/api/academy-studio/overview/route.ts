@@ -15,6 +15,9 @@ export async function GET(request: Request) {
     const { data, error } = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
     const center = parseAcademyStudioCenter(data);
+    if (!center.has_access) {
+      return NextResponse.json({ error: "Forbidden", has_access: false }, { status: 403 });
+    }
     return NextResponse.json({
       ...center,
       supported_languages: [...listAuthoritativeEnabledLocalesForFaq()],

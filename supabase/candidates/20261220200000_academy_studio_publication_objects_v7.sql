@@ -2265,27 +2265,7 @@ begin
     if not public._academy_studio_learner_may_access(v_course_id) then
       return jsonb_build_object('ok', false, 'error', 'course_unavailable');
     end if;
-    if coalesce(v_course.certification_required, false) then
-      return jsonb_build_object('ok', false, 'error', 'assessment_required');
-    end if;
-
-    update public.academy_studio_certifications set
-      status = case when coalesce((p_payload->>'score')::numeric, 0) >= v_course.passing_threshold then 'certified' else 'in_progress' end,
-      score = coalesce((p_payload->>'score')::numeric, 0),
-      certified_at = case when coalesce((p_payload->>'score')::numeric, 0) >= v_course.passing_threshold then now() else null end,
-      expires_at = case
-        when coalesce((p_payload->>'score')::numeric, 0) >= v_course.passing_threshold and v_course.renewal_period_days is not null
-        then now() + make_interval(days => v_course.renewal_period_days)
-        else null
-      end,
-      updated_at = now()
-    where course_id = v_course_id and user_id = v_user_id;
-
-    perform public._ast284_log_audit(v_course_id, 'assessment_completed', 'Assessment completed.', p_payload);
-    if coalesce((p_payload->>'score')::numeric, 0) >= v_course.passing_threshold then
-      perform public._ast284_log_audit(v_course_id, 'certification_issued', 'Certification issued.', p_payload);
-    end if;
-    return jsonb_build_object('ok', true);
+    return jsonb_build_object('ok', false, 'error', 'assessment_required');
   end if;
 
   raise exception 'Unknown action: %', p_action;
@@ -2640,6 +2620,7 @@ begin
   if to_regprocedure('public._academy_studio_require_company_course_admin(uuid)') is null
      or position('_academy_studio_learner_may_access' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
      or position('assessment_required' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
+     or position('p_payload->>''score''' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
      or position('_academy_studio_caller_is_company_admin' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
      or position('_academy_studio_user_may_access' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) = 0
      or position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) = 0 then
