@@ -54,17 +54,22 @@ Does not rewrite Agent 1 decide_platform_public_seller_application.
 ================================================================================
 SQL ARTIFACTS
 ================================================================================
+GitHub commit SHA: 810e1aa856de463af28b11a9b3376d8f5d2cea75
+
 FORWARD
   Path: supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
   SHA256: 88cf53cbcef1986e18c49ddce9ac55d7e6d00aebf1889f40a2087e11a9bcb2b2
+  Link: https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
 
 VERIFY (readonly)
   Path: supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_verify.sql
   SHA256: 084bbc876ac369cd5f3ace14cea415d06057a9dd7bd5618faf05637f64dc410b
+  Link: https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_verify.sql
 
 ROLLBACK
   Path: supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_rollback.sql
   SHA256: d88f91de15919181ba8048d8e1334ed91f0dfa99ef4fddbf580e7f81b36fd6f9
+  Link: https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_rollback.sql
   Restores the Staging V2 record body. Does not restore null readiness.
   Do not use this rollback on Production. Production never received V2.
 

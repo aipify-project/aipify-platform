@@ -506,10 +506,17 @@ Gate status this pass:
   OVERALL_COMPLETE=false
 
 A new Staging-only dual-gate pack is prepared and not applied:
+  Artifact commit 810e1aa856de463af28b11a9b3376d8f5d2cea75
   FORWARD supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
   SHA256 88cf53cbcef1986e18c49ddce9ac55d7e6d00aebf1889f40a2087e11a9bcb2b2
+  https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
+  VERIFY SHA256 084bbc876ac369cd5f3ace14cea415d06057a9dd7bd5618faf05637f64dc410b
+  https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_verify.sql
+  ROLLBACK SHA256 d88f91de15919181ba8048d8e1334ed91f0dfa99ef4fddbf580e7f81b36fd6f9
+  https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_rollback.sql
   YES token required: YES_STAGING_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1
   YES pack: docs/platform/AIPIFY_AGENT_7_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1_YES_PACK.text
+  YES pack link: https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/docs/platform/AIPIFY_AGENT_7_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1_YES_PACK.text
 
 Do not apply original V3 or standalone V2 SQL to Production.
 Production combined activation pack remains withheld until Staging
