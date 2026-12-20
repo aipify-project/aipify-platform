@@ -1,5 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseMeetingList } from "@/lib/app-portal/meetings";
+import {
+  parseGlobalSearchResult,
+  searchGlobalKnowledgeDocuments,
+} from "@/lib/document-knowledge";
 import { parseEmployeeAnswer } from "@/lib/employee-knowledge-engine";
 import type { Translator } from "@/lib/i18n/translate";
 import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
@@ -26,6 +30,7 @@ const GALLERY_INTENT =
 const TABLE_INTENT = /(compare|comparison|sammenlign|sammenligning|table|tabell)/i;
 const MEETINGS_HREF = "/app/kompis-bedrift/meetings";
 const KNOWLEDGE_HREF = "/app/kompis-bedrift/knowledge";
+const DOCUMENTS_HREF = "/app/kompis-bedrift/documents";
 
 export type InteractiveAskAttachment = {
   answer: string;
@@ -86,6 +91,34 @@ export async function attachInteractiveKompisAsk(input: {
         kind: "employee_knowledge",
         href: KNOWLEDGE_HREF,
       });
+    }
+    const documents = await loadAuthorizedCompanyDocuments(input.supabase, input.message);
+    if (documents.length > 0) {
+      usedCompanyKnowledge = true;
+      const coreUnknown =
+        !answer.trim() ||
+        answer.trim() === input.unknown ||
+        answer.trim() === input.t("platform.platformKompis.assistant.insufficientEvidence");
+      const documentAnswer = documents
+        .map((doc) =>
+          doc.description.trim()
+            ? `${doc.title}: ${doc.description.trim()}`
+            : doc.title,
+        )
+        .join("\n");
+      if (coreUnknown && !company) {
+        answer = documentAnswer;
+      } else if (!answer.includes(documents[0]!.title)) {
+        answer = `${answer}\n\n${documentAnswer}`;
+      }
+      for (const doc of documents) {
+        sources.push({
+          id: doc.id,
+          label: doc.title,
+          kind: "company_document",
+          href: sanitizeKompisComponentHref(DOCUMENTS_HREF) ?? DOCUMENTS_HREF,
+        });
+      }
     }
   }
 
@@ -153,6 +186,27 @@ async function loadAuthorizedCompanyKnowledge(
     };
   } catch {
     return null;
+  }
+}
+
+async function loadAuthorizedCompanyDocuments(
+  supabase: SupabaseClient,
+  question: string,
+): Promise<Array<{ id: string; title: string; description: string }>> {
+  try {
+    const data = await searchGlobalKnowledgeDocuments(supabase, question);
+    const parsed = parseGlobalSearchResult(data);
+    if (!parsed?.found) return [];
+    return parsed.documents
+      .filter((doc) => doc.status === "published")
+      .slice(0, 3)
+      .map((doc) => ({
+        id: doc.id,
+        title: doc.title,
+        description: (doc.description ?? "").slice(0, 280),
+      }));
+  } catch {
+    return [];
   }
 }
 
