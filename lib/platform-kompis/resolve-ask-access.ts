@@ -5,6 +5,7 @@ import { resolvePartnersPortalServerAccess } from "@/lib/partners-portal/server-
 import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import type { UserRole } from "@/lib/tenant/types";
+import { resolveAppKompisAskDecision } from "./resolve-ask-access-policy";
 import type { PlatformKompisWorkspace } from "./scope";
 
 export type PlatformKompisAskAccess =
@@ -106,17 +107,16 @@ export async function resolvePlatformKompisAskAccess(input: {
 
   if (requested === "app") {
     const { context } = await getRequestAppOrganizationContext();
-    if (!context.authenticated) {
-      return { ok: false, status: 401, error: "unauthorized" };
-    }
-    // Paused / inactive license must still reach Kompis for billing, license
-    // recovery, and Product Store guidance — never hard-forbid the assistant.
-    const pauseCompatible =
-      context.state === "ready" ||
-      context.state === "license_inactive" ||
-      context.state === "subscription_inactive";
-    if (!pauseCompatible || !context.organization_id) {
-      return { ok: false, status: 403, error: "forbidden" };
+    // Personal APP accounts without a company, paused license, and unresolved
+    // workspace selection must still reach Kompis. Tenant knowledge stays
+    // fail-closed unless Core resolved a real organization id.
+    const decision = resolveAppKompisAskDecision({
+      authenticated: context.authenticated,
+      state: context.state,
+      organizationId: context.organization_id,
+    });
+    if (!decision.ok) {
+      return decision;
     }
     const rawRole = context.organization_role ?? context.user_role ?? "staff";
     const role: UserRole =
@@ -130,9 +130,9 @@ export async function resolvePlatformKompisAskAccess(input: {
     return {
       ok: true,
       workspace: "app",
-      organizationId: context.organization_id,
+      organizationId: decision.organizationId,
       programScopeId: null,
-      userRole: role,
+      userRole: decision.organizationId ? role : "read_only",
       isPlatformOperator: false,
     };
   }
