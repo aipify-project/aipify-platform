@@ -19,17 +19,44 @@ import {
   publicSellerRegistryCancelled,
   publicSellerRegistryEligible,
 } from "@/lib/platform/public-seller-canonical-csp";
-import {
-  publicSellerApplicationNeedsReview,
-  publicSellerProgramApproved,
-  publicSellerSalesRightsGranted,
-} from "@/lib/platform/public-seller-application-review";
+import { publicSellerSalesRightsGranted } from "@/lib/platform/public-seller-application-review";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
+import type { SellerApplicationStatusLabels } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
+
+function sellerApplicationLabels(
+  t: (key: string) => string,
+): SellerApplicationStatusLabels {
+  const ns = "customerApp.portalStructure.sellerApplication";
+  return {
+    title: t(`${ns}.title`),
+    intro: t(`${ns}.intro`),
+    statusLabel: t(`${ns}.statusLabel`),
+    companyLabel: t(`${ns}.companyLabel`),
+    companyUnavailable: t(`${ns}.companyUnavailable`),
+    payoutTitle: t(`${ns}.payoutTitle`),
+    payoutBody: t(`${ns}.payoutBody`),
+    payoutCta: t(`${ns}.payoutCta`),
+    academyTitle: t(`${ns}.academyTitle`),
+    academyBody: t(`${ns}.academyBody`),
+    academyProgress: t(`${ns}.academyProgress`),
+    academyCta: t(`${ns}.academyCta`),
+    nextTitle: t(`${ns}.nextTitle`),
+    nextPending: t(`${ns}.nextPending`),
+    nextNeedsInformation: t(`${ns}.nextNeedsInformation`),
+    nextApproved: t(`${ns}.nextApproved`),
+    nextCertified: t(`${ns}.nextCertified`),
+    cancelledTitle: t(`${ns}.cancelledTitle`),
+    cancelledBody: t(`${ns}.cancelledBody`),
+    productsCta: t(`${ns}.productsCta`),
+    nextProducts: t(`${ns}.nextProducts`),
+  };
+}
 
 export default async function SalesPartnerOverviewPage({ searchParams }: PageProps) {
   const ctx = await loadCommercialSalesPartnerPage();
@@ -44,31 +71,10 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
       const locale = await getLocale();
       const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
       const t = createTranslator(dict);
-      const ns = "customerApp.portalStructure.sellerApplication";
       return (
         <SellerApplicationStatusPanel
-          labels={{
-            title: t(`${ns}.title`),
-            intro: t(`${ns}.intro`),
-            statusLabel: t(`${ns}.statusLabel`),
-            companyLabel: t(`${ns}.companyLabel`),
-            companyUnavailable: t(`${ns}.companyUnavailable`),
-            payoutTitle: t(`${ns}.payoutTitle`),
-            payoutBody: t(`${ns}.payoutBody`),
-            payoutCta: t(`${ns}.payoutCta`),
-            academyTitle: t(`${ns}.academyTitle`),
-            academyBody: t(`${ns}.academyBody`),
-            academyProgress: t(`${ns}.academyProgress`),
-            academyCta: t(`${ns}.academyCta`),
-            nextTitle: t(`${ns}.nextTitle`),
-            nextPending: t(`${ns}.nextPending`),
-            nextNeedsInformation: t(`${ns}.nextNeedsInformation`),
-            nextApproved: t(`${ns}.nextApproved`),
-            nextCertified: t(`${ns}.nextCertified`),
-            cancelledTitle: t(`${ns}.cancelledTitle`),
-            cancelledBody: t(`${ns}.cancelledBody`),
-          }}
-          statusLabel={t(`${ns}.statuses.cancelled`)}
+          labels={sellerApplicationLabels(t)}
+          statusLabel={t("customerApp.portalStructure.sellerApplication.statuses.cancelled")}
           partnerStatus="cancelled"
           companyName={profile.companyName}
           trainingProgressPct={profile.trainingProgressPct}
@@ -77,6 +83,10 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
           locale={locale}
         />
       );
+    }
+    const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
+    if (learner.allowed) {
+      redirect("/app/sales-partner/academy");
     }
     redirect("/login?next=/app/sales-partner");
   }
@@ -91,63 +101,34 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     const registryCancelled = Boolean(
       profile?.organizationId && !publicSellerRegistryEligible(profile),
     );
-    if (
-      profile &&
-      (registryCancelled ||
-        publicSellerApplicationNeedsReview(profile.partnerStatus) ||
-        !publicSellerProgramApproved(profile.partnerStatus))
-    ) {
-      const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
-      const t = createTranslator(dict);
+    const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
+    const t = createTranslator(dict);
+    const labels = buildSalesPartnerCommercialLabels(t);
+    const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
+    if (profile) {
       const ns = "customerApp.portalStructure.sellerApplication";
       const statusKey = `${ns}.statuses.${(profile.partnerStatus ?? "pending").toLowerCase()}`;
       const statusLabel = t(statusKey);
       return (
-        <SellerApplicationStatusPanel
-          labels={{
-            title: t(`${ns}.title`),
-            intro: t(`${ns}.intro`),
-            statusLabel: t(`${ns}.statusLabel`),
-            companyLabel: t(`${ns}.companyLabel`),
-            companyUnavailable: t(`${ns}.companyUnavailable`),
-            payoutTitle: t(`${ns}.payoutTitle`),
-            payoutBody: t(`${ns}.payoutBody`),
-            payoutCta: t(`${ns}.payoutCta`),
-            academyTitle: t(`${ns}.academyTitle`),
-            academyBody: t(`${ns}.academyBody`),
-            academyProgress: t(`${ns}.academyProgress`),
-            academyCta: t(`${ns}.academyCta`),
-            nextTitle: t(`${ns}.nextTitle`),
-            nextPending: t(`${ns}.nextPending`),
-            nextNeedsInformation: t(`${ns}.nextNeedsInformation`),
-            nextApproved: t(`${ns}.nextApproved`),
-            nextCertified: t(`${ns}.nextCertified`),
-            cancelledTitle: t(`${ns}.cancelledTitle`),
-            cancelledBody: t(`${ns}.cancelledBody`),
-          }}
-          statusLabel={statusLabel.startsWith("customerApp.") ? t(`${ns}.statuses.pending`) : statusLabel}
-          partnerStatus={profile.partnerStatus}
-          companyName={profile.companyName}
-          trainingProgressPct={profile.trainingProgressPct}
-          registryCancelled={registryCancelled}
-          salesRightsOpen={publicSellerSalesRightsGranted(
-            profile.partnerStatus,
-            profile.certificationStatus,
-          )}
-          locale={locale}
-        />
+        <div className="space-y-6">
+          <SellerApplicationStatusPanel
+            labels={sellerApplicationLabels(t)}
+            statusLabel={statusLabel.startsWith("customerApp.") ? t(`${ns}.statuses.pending`) : statusLabel}
+            partnerStatus={profile.partnerStatus}
+            companyName={profile.companyName}
+            trainingProgressPct={profile.trainingProgressPct}
+            registryCancelled={registryCancelled}
+            salesRightsOpen={publicSellerSalesRightsGranted(
+              profile.partnerStatus,
+              profile.certificationStatus,
+            )}
+            locale={locale}
+          />
+          <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
+        </div>
       );
     }
-    const PartnersHome = (await import("@/app/partners/page")).default;
-    const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
-    const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
-    const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
-    return (
-      <div className="space-y-6">
-        <PartnersHome />
-        <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
-      </div>
-    );
+    return <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />;
   }
   if (ctx.mode !== "tenant_commercial") {
     return null;

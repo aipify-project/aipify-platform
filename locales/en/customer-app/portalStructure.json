@@ -9136,7 +9136,9 @@
         "rejected": "Rejected",
         "suspended": "Suspended",
         "cancelled": "Cancelled"
-      }
+      },
+      "productsCta": "Open seller products",
+      "nextProducts": "Sales rights are open for certified products. Continue in seller products."
     }
   }
 }

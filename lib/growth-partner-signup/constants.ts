@@ -58,4 +58,4 @@ export function businessRegistrationHelper(countryCode: string): string {
 }
 
 export const GROWTH_PARTNERS_ROUTE = "/growth-partners";
-export const GROWTH_PARTNER_APP_ROUTE = "/app/growth-partner";
+export const GROWTH_PARTNER_APP_ROUTE = "/app/sales-partner";

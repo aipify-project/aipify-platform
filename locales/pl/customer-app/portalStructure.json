@@ -8151,7 +8151,9 @@
         "rejected": "Odrzucony",
         "suspended": "Zawieszony",
         "cancelled": "Anulowany"
-      }
+      },
+      "productsCta": "Otwórz produkty sprzedawcy",
+      "nextProducts": "Prawa sprzedaży są otwarte dla certyfikowanych produktów. Przejdź do produktów sprzedawcy."
     }
   }
 }

@@ -7849,7 +7849,9 @@
         "rejected": "Rechazado",
         "suspended": "Suspendido",
         "cancelled": "Cancelado"
-      }
+      },
+      "productsCta": "Abrir productos de vendedor",
+      "nextProducts": "Los derechos de venta están abiertos para productos certificados. Continúe en productos de vendedor."
     }
   }
 }

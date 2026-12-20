@@ -95,6 +95,8 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
                 nextCertified: t(`${ns}.nextCertified`),
                 cancelledTitle: t(`${ns}.cancelledTitle`),
                 cancelledBody: t(`${ns}.cancelledBody`),
+                productsCta: t(`${ns}.productsCta`),
+                nextProducts: t(`${ns}.nextProducts`),
               }}
               statusLabel={t(`${ns}.statuses.cancelled`)}
               partnerStatus="cancelled"
@@ -120,13 +122,13 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
       if (user) {
         const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
         if (learner.allowed) {
-          if (!academyLearnerPath) {
+          if (!academyLearnerPath && pathname !== "/app/sales-partner") {
             redirect("/app/sales-partner/academy");
           }
           return (
-            <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}>
+            <CspSalesPartnerAppShell source="growth">
               {children}
-            </div>
+            </CspSalesPartnerAppShell>
           );
         }
       }

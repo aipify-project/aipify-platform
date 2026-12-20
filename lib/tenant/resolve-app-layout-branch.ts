@@ -48,12 +48,24 @@ export function isSellerAccountSurface(pathname: string | null | undefined): boo
   return pathname === "/app/profile" || pathname.startsWith("/app/profile/");
 }
 
+/** Notifications and support stay inside the seller APP shell without a paid workspace. */
+export function isSellerSupportSurface(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return (
+    pathname === "/app/notifications" ||
+    pathname.startsWith("/app/notifications/") ||
+    pathname === "/app/support" ||
+    pathname.startsWith("/app/support/")
+  );
+}
+
 export function isSellerAppSurface(pathname: string | null | undefined): boolean {
   return (
     isSalesPartnerAppSurface(pathname) ||
     isGrowthPartnerAppSurface(pathname) ||
     isAcademyLearnerSurface(pathname) ||
-    isSellerAccountSurface(pathname)
+    isSellerAccountSurface(pathname) ||
+    isSellerSupportSurface(pathname)
   );
 }
 

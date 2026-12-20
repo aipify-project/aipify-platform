@@ -4,6 +4,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import {
   SELLER_ACADEMY_ROUTE,
   SELLER_PAYOUT_ROUTE,
+  SELLER_PANEL_ROUTE,
 } from "@/lib/growth-partner-signup/canonical-seller-destination";
 import {
   formatLedgerPercent,
@@ -30,6 +31,8 @@ export type SellerApplicationStatusLabels = {
   nextCertified: string;
   cancelledTitle: string;
   cancelledBody: string;
+  productsCta: string;
+  nextProducts: string;
 };
 
 function statusKind(status: string | null): "completed" | "waiting" | "needs_attention" | "restricted" {
@@ -66,6 +69,12 @@ export function SellerApplicationStatusPanel({
           {labels.cancelledTitle}
         </h1>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.cancelledBody}</p>
+        <Link
+          href={SELLER_PAYOUT_ROUTE}
+          className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)]"
+        >
+          {labels.payoutCta}
+        </Link>
       </section>
     );
   }
@@ -77,8 +86,8 @@ export function SellerApplicationStatusPanel({
   const next =
     partnerStatus === "needs_information"
       ? labels.nextNeedsInformation
-      : salesRightsOpen
-        ? labels.nextCertified
+        : salesRightsOpen
+        ? labels.nextProducts
         : partnerStatus === "approved" || partnerStatus === "active" || partnerStatus === "certified"
           ? labels.nextApproved
           : labels.nextPending;
@@ -134,6 +143,14 @@ export function SellerApplicationStatusPanel({
       <section className={AppLayoutClasses.card}>
         <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.nextTitle}</h2>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{next}</p>
+        {salesRightsOpen ? (
+          <Link
+            href={`${SELLER_PANEL_ROUTE}/products`}
+            className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
+          >
+            {labels.productsCta}
+          </Link>
+        ) : null}
       </section>
     </div>
   );

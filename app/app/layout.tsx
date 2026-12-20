@@ -410,7 +410,7 @@ export default async function AppLayout({
       mobileNavIds = closed.mobileNavIds;
       activeProduct = closed.activeProduct;
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
-      if (sellerNeedsAppShell && sellerPanelAllowed) {
+      if (sellerNeedsAppShell && (sellerPanelAllowed || cancelledSellerStatusVisible || academyLearnerAllowed)) {
         const sellerPresented = presentAppNavFromCapabilities(closedBundle, t, {
           salesPartnerAuthorized: true,
           growthPartnersAuthorized: true,

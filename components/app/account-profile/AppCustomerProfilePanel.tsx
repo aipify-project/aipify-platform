@@ -315,7 +315,8 @@ export function AppCustomerProfilePanel({
                     {companyValue(view.companyAddress)}
                   </div>
                 </AccountProfileFormField>
-                {view.companyInvoiceAddress.value || view.companyReadUnavailable ? (
+                {view.customerBillingLinksVisible &&
+                (view.companyInvoiceAddress.value || view.companyReadUnavailable) ? (
                   <AccountProfileFormField
                     label={labels.companyInvoiceAddress}
                     lockReason={labels.companyLegalNote}

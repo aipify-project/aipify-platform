@@ -9217,7 +9217,9 @@
         "rejected": "Afvist",
         "suspended": "Suspenderet",
         "cancelled": "Annulleret"
-      }
+      },
+      "productsCta": "Åbn sælgerprodukter",
+      "nextProducts": "Salgsrettigheder er åbne for certificerede produkter. Fortsæt i sælgerprodukter."
     }
   }
 }

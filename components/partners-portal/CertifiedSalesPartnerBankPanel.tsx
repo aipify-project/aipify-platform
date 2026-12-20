@@ -230,7 +230,7 @@ export function CertifiedSalesPartnerBankPanel({
 
       {phase === "ready" ? (
         <>
-          <div className="rounded-xl border border-[#E8E4F2] bg-[#F7F6F3] px-4 py-3 text-sm">
+          <div className="rounded-xl border border-[#E8E4F2] bg-[color:var(--aipify-canvas)] px-4 py-3 text-sm">
             {profile?.hasProfile ? (
               <div className="flex flex-wrap items-center gap-3">
                 <AipifyStatusBadge kind="verified" label={labels.maskedLabel} />
