@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  countDedupedSellerApplicationsToReview,
   countPublicSellerApplicationsToReview,
   publicSellerApplicationNeedsReview,
   publicSellerRegistryBlocksApproval,
@@ -18,6 +19,25 @@ test("undecided public applications stay in the review queue even when certifica
       { partnerStatus: "approved" },
     ]),
     1,
+  );
+});
+
+test("pending review count does not add the same public application and CSP row twice", () => {
+  assert.equal(
+    countDedupedSellerApplicationsToReview({
+      publicApplications: [{ partnerStatus: "certification_required", email: "seller@example.com" }],
+      cspPartners: [{ status: "under_review", email: "seller@example.com" }],
+      cspPendingCount: 1,
+    }),
+    1,
+  );
+  assert.equal(
+    countDedupedSellerApplicationsToReview({
+      publicApplications: [{ partnerStatus: "certification_required", email: "seller@example.com" }],
+      cspPartners: [{ status: "under_review", email: "other@example.com" }],
+      cspPendingCount: 1,
+    }),
+    2,
   );
 });
 

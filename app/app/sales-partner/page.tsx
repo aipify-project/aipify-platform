@@ -28,7 +28,7 @@ type PageProps = {
 
 export default async function SalesPartnerOverviewPage({ searchParams }: PageProps) {
   const ctx = await loadCommercialSalesPartnerPage();
-  if (ctx.mode === "unauthorized") {
+  if (ctx.mode === "unauthorized" || ctx.mode === "temporarily_unavailable") {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) {
@@ -54,6 +54,9 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
           {...view}
         />
       );
+    }
+    if (ctx.mode === "temporarily_unavailable") {
+      return null;
     }
     const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
     if (learner.allowed) {

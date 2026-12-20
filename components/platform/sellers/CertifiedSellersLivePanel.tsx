@@ -29,12 +29,14 @@ import { CertifiedSellersOverviewRanking } from "@/components/platform/sellers/C
 import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/CertifiedSellersSectionPanel";
 import { PublicSellerApplicationsPanel } from "@/components/platform/sellers/PublicSellerApplicationsPanel";
 import {
+  countDedupedSellerApplicationsToReview,
   countPublicSellerApplicationsToReview,
   publicSellerApplicationDetailHref,
 } from "@/lib/platform/public-seller-application-review";
 import {
   parsePublicSellerApplications,
   publicSellerApplicationMatchesRef,
+  type PublicSellerApplicationRow,
 } from "@/lib/platform/public-seller-applications-view";
 import { classifyCspApiResponse } from "@/lib/certified-sales-partner/ui-support";
 import {
@@ -213,6 +215,7 @@ export function CertifiedSellersLivePanel({
   const [settlementFilter, setSettlementFilter] = useState<string>("all");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [publicReviewCount, setPublicReviewCount] = useState<number | null>(null);
+  const [publicApplications, setPublicApplications] = useState<PublicSellerApplicationRow[] | null>(null);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -265,12 +268,15 @@ export function CertifiedSellersLivePanel({
       const body = (await response.json().catch(() => null)) as unknown;
       if (response.status === 401 || response.status === 403 || !response.ok) {
         setPublicReviewCount(null);
+        setPublicApplications(null);
         return;
       }
       const parsed = parsePublicSellerApplications(body);
+      setPublicApplications(parsed ? parsed.applications : null);
       setPublicReviewCount(parsed ? countPublicSellerApplicationsToReview(parsed.applications) : null);
     } catch {
       setPublicReviewCount(null);
+      setPublicApplications(null);
     }
   }, [section]);
 
@@ -343,10 +349,13 @@ export function CertifiedSellersLivePanel({
 
   const applicationsToReview = useMemo(() => {
     if (!overview) return null;
-    const cspPending = countPendingApplications(overview.partnersByStatus);
-    if (publicReviewCount === null) return null;
-    return cspPending + publicReviewCount;
-  }, [overview, publicReviewCount]);
+    if (publicApplications === null || publicReviewCount === null) return null;
+    return countDedupedSellerApplicationsToReview({
+      publicApplications,
+      cspPartners: overview.partners,
+      cspPendingCount: countPendingApplications(overview.partnersByStatus),
+    });
+  }, [overview, publicApplications, publicReviewCount]);
 
   const metrics = useMemo(() => {
     if (!ready) return [];

@@ -146,7 +146,8 @@ export async function publicSellerApprovedPortalAccess(authUserId: string): Prom
 }
 
 /**
- * Pending public applicants may open the seller panel, Academy, and payout setup.
+ * Pending public applicants may open application status, profile, and payout setup.
+ * Operational seller Academy for this new journey opens after approval.
  * Cancelled or removed registry rows stay closed. Sales rights stay separate.
  */
 export async function publicSellerApplicantPanelAccess(authUserId: string): Promise<boolean> {

@@ -18,6 +18,7 @@ import { isSellerAcademyLearnerPath } from "@/lib/certified-sales-partner/academ
 import {
   loadPublicSellerCanonicalProfile,
   preparePublicSellerSalesJourney,
+  type PublicSellerCanonicalProfile,
 } from "@/lib/platform/public-seller-canonical-csp";
 import { SellerApplicationStatusPanel } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
@@ -26,8 +27,41 @@ import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-pro
 import {
   publicSellerBlockedStatus,
   sellerApplicationPanelView,
-  sellerApplicationStatusKey,
 } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
+import {
+  publicSellerAwaitingProgramDecision,
+  sellerApplicationVisibleStatusKey,
+} from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
+import {
+  isMerchantSellerAccess,
+  shouldUseTenantCommercialOwnerSurface,
+} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+
+async function SellerApplicationStatusLayout({
+  profile,
+}: {
+  profile: PublicSellerCanonicalProfile;
+}) {
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const t = createTranslator(dict);
+  const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
+  const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+  return (
+    <CspSalesPartnerAppShell source="growth">
+      <SellerApplicationStatusPanel
+        labels={buildSellerApplicationLabels(t)}
+        statusLabel={
+          statusLabel.startsWith("customerApp.")
+            ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
+            : statusLabel
+        }
+        locale={locale}
+        {...sellerApplicationPanelView(profile)}
+      />
+    </CspSalesPartnerAppShell>
+  );
+}
 
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
@@ -56,8 +90,6 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     );
   }
 
-  // auto: CSP/growth seller shell wins when present; paid tenant_commercial otherwise.
-  // Explicit commercial prefer remains on owner-module loaders (sellers invite, etc.).
   const access = await resolveCommercialPanelAccess({
     prefer: "auto",
     includeMembershipSummary: false,
@@ -67,27 +99,23 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     redirect(`/login?next=${encodeURIComponent(loginNext)}`);
   }
 
+  const keepMerchantSurface =
+    (access.kind === "allowed" && access.authorizedSources.includes("tenant_commercial")) ||
+    isMerchantSellerAccess(access) ||
+    shouldUseTenantCommercialOwnerSurface(access);
+
   {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (user) {
       await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
       const profile = await loadPublicSellerCanonicalProfile(user.id);
-      if (profile && publicSellerBlockedStatus(profile)) {
-        const locale = await getLocale();
-        const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
-        const t = createTranslator(dict);
-        const statusKey = sellerApplicationStatusKey(profile);
-        return (
-          <CspSalesPartnerAppShell source="growth">
-            <SellerApplicationStatusPanel
-              labels={buildSellerApplicationLabels(t)}
-              statusLabel={t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`)}
-              locale={locale}
-              {...sellerApplicationPanelView(profile)}
-            />
-          </CspSalesPartnerAppShell>
-        );
+      if (
+        profile &&
+        !keepMerchantSurface &&
+        (publicSellerBlockedStatus(profile) || publicSellerAwaitingProgramDecision(profile))
+      ) {
+        return <SellerApplicationStatusLayout profile={profile} />;
       }
     }
   }
@@ -113,25 +141,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         }
         const profile = await loadPublicSellerCanonicalProfile(user.id);
         if (profile && !publicSellerBlockedStatus(profile)) {
-          const locale = await getLocale();
-          const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
-          const t = createTranslator(dict);
-          const statusKey = sellerApplicationStatusKey(profile);
-          const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
-          return (
-            <CspSalesPartnerAppShell source="growth">
-              <SellerApplicationStatusPanel
-                labels={buildSellerApplicationLabels(t)}
-                statusLabel={
-                  statusLabel.startsWith("customerApp.")
-                    ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
-                    : statusLabel
-                }
-                locale={locale}
-                {...sellerApplicationPanelView(profile)}
-              />
-            </CspSalesPartnerAppShell>
-          );
+          return <SellerApplicationStatusLayout profile={profile} />;
         }
       }
     }
@@ -140,6 +150,14 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     const labels = await getSalesPartnerCommercialLabels(locale);
 
     if (access.kind === "unavailable") {
+      const supabase = await createClient();
+      const user = await getAuthenticatedUserFromSession(supabase);
+      if (user) {
+        const profile = await loadPublicSellerCanonicalProfile(user.id);
+        if (profile) {
+          return <SellerApplicationStatusLayout profile={profile} />;
+        }
+      }
       return (
         <div className={`${AppLayoutClasses.pageWidth} px-4 sm:px-6 lg:px-8 py-10`}>
           <div className="mx-auto max-w-xl space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-6">
