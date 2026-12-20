@@ -10,5 +10,6 @@ test("legacy certified sales partner apply page no longer mounts a competing for
   );
   assert.doesNotMatch(page, /CertifiedSalesPartnerRegistrationForm/);
   assert.match(page, /CanonicalSellerApplyRedirect/);
-  assert.match(page, /becomeSeller/);
+  assert.match(page, /applyHref/);
+  assert.match(page, /CANONICAL_SELLER_APPLY_HREF/);
 });

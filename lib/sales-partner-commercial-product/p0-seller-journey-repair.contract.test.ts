@@ -26,6 +26,24 @@ assert.doesNotMatch(overview, /PartnersHome/);
 assert.doesNotMatch(overview, /@\/app\/partners\/page/);
 assert.match(overview, /SellerApplicationStatusPanel/);
 assert.match(overview, /SalesPartnerGrowWithAipifyPanel/);
+assert.match(overview, /sellerApplicationVisibleStatusKey/);
+
+const pendingTemplate = read("app/app/sales-partner/template.tsx");
+assert.match(pendingTemplate, /pendingSellerOperationalRouteLocked/);
+assert.match(pendingTemplate, /SellerApplicationStatusPanel/);
+assert.match(pendingTemplate, /shouldUseTenantCommercialOwnerSurface/);
+
+const linksPage = read("app/app/sales-partner/links/page.tsx");
+assert.match(linksPage, /PartnersLinks/);
+
+const competingApply = read("app/(kompis-sales)/certified-sales-partner/page.tsx");
+assert.match(competingApply, /growth-partners/);
+assert.doesNotMatch(competingApply, /CertifiedSalesPartnerRegistrationForm/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"), /\/growth-partners#apply/);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
+  /\/certified-sales-partner#apply/,
+);
 
 const salesLayout = read("app/app/sales-partner/layout.tsx");
 assert.match(salesLayout, /CspSalesPartnerAppShell/);
@@ -57,6 +75,14 @@ assert.match(read("app/app/sales-partner/certificates/page.tsx"), /SellerAppDeni
 
 const profilePage = read("app/app/profile/page.tsx");
 assert.match(profilePage, /preparePublicSellerSalesJourney/);
+assert.match(read("app/api/certified-sales-partner/bank-profile/route.ts"), /preparePublicSellerSalesJourney/);
+assert.match(read("lib/certified-sales-partner/registration-outcome.ts"), /\/growth-partners#apply/);
+assert.doesNotMatch(read("lib/certified-sales-partner/registration-outcome.ts"), /\/certified-sales-partner#apply/);
+assert.match(read("lib/sales-partner-commercial-product/pending-seller-route-access.ts"), /\/app\/sales-partner\/messages/);
+assert.match(read("app/api/certified-sales-partner/links/route.ts"), /sales_link_gates_not_met/);
+assert.match(read("lib/certified-sales-partner/partner-overview.ts"), /CSP_LINK_ELIGIBLE_PARTNER_STATUSES/);
+assert.match(read("lib/growth-partner-attribution/product-certification.ts"), /publicSellerSalesRightsGranted/);
+assert.doesNotMatch(read("components/app/account-profile/AccountPayoutSection.tsx"), /labels.payoutBody/);
 
 const invoiceDetails = read("app/app/settings/billing/invoice-details/page.tsx");
 assert.match(invoiceDetails, /SELLER_PAYOUT_ROUTE/);
@@ -110,6 +136,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(portal.portalStructure.sellerApplication.nextCertWaitingApproval);
   assert.ok(portal.portalStructure.sellerApplication.submittedRegistration);
   assert.ok(portal.portalStructure.sellerApplication.askKompis);
+  assert.ok(portal.portalStructure.sellerApplication.academyBodyPending);
   assert.ok(portal.portalStructure.accountProfile.payoutTitle);
   const partners = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
     certifiedSalesPartner: { bank: Record<string, string> };

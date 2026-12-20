@@ -22,12 +22,5 @@ export function AccountPayoutSection({
     );
   }
 
-  return (
-    <div className="space-y-4">
-      <AccountProfileFormCard title={labels.payoutTitle}>
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.payoutBody}</p>
-      </AccountProfileFormCard>
-      <CertifiedSalesPartnerBankPanel labels={bankLabels} />
-    </div>
-  );
+  return <CertifiedSalesPartnerBankPanel labels={bankLabels} />;
 }

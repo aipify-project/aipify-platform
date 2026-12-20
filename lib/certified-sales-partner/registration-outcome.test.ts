@@ -25,12 +25,12 @@ const valid = {
 };
 
 test("login url returns to the apply section through the existing partner sign-in", () => {
-  assert.equal(CSP_APPLY_NEXT_PATH, "/certified-sales-partner#apply");
+  assert.equal(CSP_APPLY_NEXT_PATH, "/growth-partners#apply");
   const url = buildCspLoginUrl();
-  assert.equal(url, "/login?portal=partner&next=%2Fcertified-sales-partner%23apply");
+  assert.equal(url, "/login?portal=partner&next=%2Fgrowth-partners%23apply");
   const parsed = new URL(url, "https://example.com");
   assert.equal(parsed.pathname, "/login");
-  assert.equal(parsed.searchParams.get("next"), "/certified-sales-partner#apply");
+  assert.equal(parsed.searchParams.get("next"), "/growth-partners#apply");
 });
 
 test("registration validation: country normalised, every confirmation required", () => {
