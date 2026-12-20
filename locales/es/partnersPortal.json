@@ -1217,6 +1217,7 @@
       "pendingApplication": "Tu solicitud está en revisión. Ya puedes empezar la formación.",
       "approvedNeedCert": "Aprobado: completa la certificación para abrir los enlaces de venta.",
       "passedPendingApproval": "Aprobado — pendiente de aprobación",
+      "certifiedSalesPendingAccess": "La certificación está completa. Los enlaces de venta se abren cuando se confirman el acceso de vendedor y el certificado del producto.",
       "certifiedForProduct": "Certificado para {product}",
       "readyToSell": "Listo para vender",
       "catalogUnavailable": "No se pudo cargar el catálogo de cursos. Inténtalo de nuevo.",

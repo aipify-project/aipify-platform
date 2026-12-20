@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { listCallerAcademyCertificates } from "@/lib/certified-sales-partner/academy/caller-certificate";
+import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-partner/certified-seller-badge-gate";
 import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
-import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
 import { growthPartnerProductCertificationAllowsSale } from "@/lib/growth-partner-attribution/product-certification";
+import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
+import { publicSellerCertificationComplete } from "@/lib/platform/public-seller-application-review";
 import {
   loadPublicSellerProductSaleState,
   preparePublicSellerSalesJourney,
@@ -45,7 +47,14 @@ export async function GET(request: Request) {
 
     const sale = await loadPublicSellerProductSaleState(user.id);
     const partnerStatus = sale.profile?.partnerStatus ?? listed.partner.status;
-    const certificationStatus = sale.profile?.certificationStatus ?? null;
+    let certificationStatus = sale.profile?.certificationStatus ?? null;
+    if (
+      sale.profile &&
+      !publicSellerCertificationComplete(certificationStatus) &&
+      (sale.learnerCertificationPassed || sale.productCertificationPassed)
+    ) {
+      certificationStatus = "passed";
+    }
 
     const certificates = [];
     let anyProductSaleOpen = false;
@@ -71,7 +80,8 @@ export async function GET(request: Request) {
           ? false
           : sale.profile
             ? await growthPartnerProductCertificationAllowsSale(sale.profile.profileId, row.productKey)
-            : isCspPublicSellingStatus(sale.cspStatus ?? listed.partner.status);
+            : isCspPublicSellingStatus(sale.cspStatus ?? listed.partner.status) &&
+              sale.passedProductKeys.includes(row.productKey);
       if (productSalesRightsGranted) anyProductSaleOpen = true;
       certificates.push({
         productKey: row.productKey,
@@ -102,7 +112,12 @@ export async function GET(request: Request) {
         partnerId: listed.partner.partnerId,
         partnerStatus,
         certificationStatus,
-        partnerActive: ["approved", "active", "certified"].includes(partnerStatus),
+        partnerActive: certifiedSellerSignaturePartnerActive({
+          cspStatus: sale.cspStatus,
+          growthStatus: partnerStatus,
+        }),
+        learnerCertificationPassed: sale.learnerCertificationPassed,
+        productCertificationPassed: sale.productCertificationPassed,
         salesRightsGranted,
         displayName: listed.partner.displayName,
         certificates,

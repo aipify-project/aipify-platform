@@ -8,6 +8,7 @@ import { parseAnalyticsPeriod } from "@/lib/platform-analytics/period";
 import { buildPlatformProductAnalytics } from "@/lib/platform-analytics/products";
 import { buildPlatformAnalyticsSalesPartners } from "@/lib/platform-analytics/sales-partners";
 import { resolveGaMeasurementId } from "@/lib/product-analytics/ga4";
+import { overlayCspOverviewActiveSellerStats } from "@/lib/certified-sales-partner/load-active-seller-certification-stats";
 import { createClient } from "@/lib/supabase/server";
 
 /** CSV export — same Platform Admin privilege gate as overview. */
@@ -24,10 +25,16 @@ export async function GET(request: NextRequest) {
     ]);
 
     const measurementIdConfigured = Boolean(resolveGaMeasurementId());
+    const cspOverview =
+      csp.ready && csp.data && typeof csp.data === "object" && !Array.isArray(csp.data)
+        ? await overlayCspOverviewActiveSellerStats({ ...(csp.data as Record<string, unknown>) })
+        : csp.ready
+          ? csp.data
+          : null;
     const overview = buildPlatformAnalyticsOverview({
       metrics: metricsError ? null : metrics,
       metricsError: metricsError?.message ?? null,
-      cspOverview: csp.ready ? csp.data : null,
+      cspOverview,
       cspError: csp.ready ? null : csp.error ?? "csp_unavailable",
       measurementIdConfigured,
       period,
@@ -41,11 +48,11 @@ export async function GET(request: NextRequest) {
     const products = buildPlatformProductAnalytics({
       metrics: metricsError ? null : metrics,
       metricsError: metricsError?.message ?? null,
-      cspOverview: csp.ready ? csp.data : null,
+      cspOverview,
       cspError: csp.ready ? null : csp.error ?? "csp_unavailable",
     });
     const salesPartners = buildPlatformAnalyticsSalesPartners({
-      cspOverview: csp.ready ? csp.data : null,
+      cspOverview,
       cspError: csp.ready ? null : csp.error ?? "csp_unavailable",
     });
 

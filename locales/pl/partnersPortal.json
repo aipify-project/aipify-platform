@@ -1243,6 +1243,7 @@
       "pendingApplication": "Twoje zgłoszenie jest rozpatrywane. Możesz już rozpocząć szkolenie.",
       "approvedNeedCert": "Zatwierdzono — ukończ certyfikację, aby otworzyć linki sprzedażowe.",
       "passedPendingApproval": "Zdane — oczekuje na zatwierdzenie",
+      "certifiedSalesPendingAccess": "Certyfikacja jest ukończona. Linki sprzedażowe otworzą się po potwierdzeniu dostępu sprzedawcy i certyfikatu produktu.",
       "certifiedForProduct": "Certyfikat dla {product}",
       "readyToSell": "Gotowy do sprzedaży",
       "catalogUnavailable": "Nie udało się wczytać katalogu kursów. Spróbuj ponownie.",

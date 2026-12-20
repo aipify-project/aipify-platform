@@ -13,6 +13,7 @@ import {
 import {
   countPublicSellerApplicationsToReview,
   publicSellerApplicationDetailHref,
+  publicSellerCertificationComplete,
 } from "@/lib/platform/public-seller-application-review";
 import {
   parsePublicSellerApplications,
@@ -178,7 +179,7 @@ export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }:
                     </td>
                     <td className="px-3 py-3">
                       <AipifyStatusBadge
-                        kind={row.certificationStatus === "certified" ? "verified" : "waiting"}
+                        kind={publicSellerCertificationComplete(row.certificationStatus) ? "verified" : "waiting"}
                         label={labelPublicSellerCertificationStatus(labels, row.certificationStatus)}
                       />
                     </td>

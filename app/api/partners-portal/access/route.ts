@@ -6,7 +6,10 @@ import {
   userHasCspPartnerAccess,
 } from "@/lib/certified-sales-partner/partner-access";
 import { parsePartnersPortalAccess } from "@/lib/partners-portal";
-import { publicSellerApprovedPortalAccess } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  preparePublicSellerSalesJourney,
+  publicSellerApprovedPortalAccess,
+} from "@/lib/platform/public-seller-canonical-csp";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
@@ -30,6 +33,8 @@ export async function GET() {
     if (!user) {
       return NextResponse.json({ has_access: false, role: "none" }, { status: 401 });
     }
+
+    await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
 
     const [growthResult, cspStatus] = await Promise.all([
       supabase.rpc("get_growth_portal_access"),

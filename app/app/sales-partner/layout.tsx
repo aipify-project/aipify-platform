@@ -14,6 +14,7 @@ import { isSalesPartnerInviteAcceptSurface } from "@/lib/tenant/resolve-app-layo
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
+import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
 
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
@@ -51,6 +52,14 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
 
   if (access.kind === "unauthorized") {
     redirect(`/login?next=${encodeURIComponent(loginNext)}`);
+  }
+
+  {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (user) {
+      await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+    }
   }
 
   if (access.kind === "unavailable" || access.kind === "denied") {

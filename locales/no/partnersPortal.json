@@ -1366,6 +1366,7 @@
       "pendingApplication": "Søknaden din behandles. Du kan starte opplæringen nå.",
       "approvedNeedCert": "Godkjent – fullfør sertifiseringen for å åpne salgslenker.",
       "passedPendingApproval": "Bestått – venter på godkjenning",
+      "certifiedSalesPendingAccess": "Sertifiseringen er fullført. Salgslenker åpnes når selgertilgangen og produktsertifikatet er bekreftet.",
       "certifiedForProduct": "Sertifisert for {product}",
       "readyToSell": "Klar til å selge",
       "catalogUnavailable": "Kurskatalogen kunne ikke lastes. Prøv igjen.",

@@ -12,6 +12,7 @@ import {
 } from "@/lib/platform/public-seller-applications-labels";
 import {
   publicSellerApplicationNeedsReview,
+  publicSellerCertificationComplete,
   publicSellerDecideRequiresReason,
   publicSellerRegistryBlocksApproval,
   publicSellerSalesRightsGranted,
@@ -279,7 +280,7 @@ export function PublicSellerApplicationDetailPanel({
         </Card>
         <Card title={labels.sectionSeller}>
           <AipifyStatusBadge
-            kind={detail.certificationStatus === "certified" ? "verified" : "waiting"}
+            kind={publicSellerCertificationComplete(detail.certificationStatus) ? "verified" : "waiting"}
             label={labelPublicSellerCertificationStatus(labels, detail.certificationStatus)}
           />
           <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">

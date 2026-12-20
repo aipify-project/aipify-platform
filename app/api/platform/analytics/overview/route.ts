@@ -5,6 +5,7 @@ import { buildGlobalAnalyticsBundle } from "@/lib/global-analytics/bundle";
 import { buildPlatformAnalyticsOverview } from "@/lib/platform-analytics/overview";
 import { parseAnalyticsPeriod } from "@/lib/platform-analytics/period";
 import { resolveGaMeasurementId } from "@/lib/product-analytics/ga4";
+import { overlayCspOverviewActiveSellerStats } from "@/lib/certified-sales-partner/load-active-seller-certification-stats";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -25,10 +26,16 @@ export async function GET(request: NextRequest) {
       callCspRpc(supabase, "csp_get_platform_overview"),
     ]);
 
+    const cspOverview =
+      csp.ready && csp.data && typeof csp.data === "object" && !Array.isArray(csp.data)
+        ? await overlayCspOverviewActiveSellerStats({ ...(csp.data as Record<string, unknown>) })
+        : csp.ready
+          ? csp.data
+          : null;
     const overview = buildPlatformAnalyticsOverview({
       metrics: metricsError ? null : metrics,
       metricsError: metricsError?.message ?? null,
-      cspOverview: csp.ready ? csp.data : null,
+      cspOverview,
       cspError: csp.ready ? null : csp.error ?? "csp_unavailable",
       measurementIdConfigured,
       period,

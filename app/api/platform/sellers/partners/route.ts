@@ -22,6 +22,7 @@ import {
   fetchCspPartnerEmailContact,
   listCspPlatformPartners,
 } from "@/lib/certified-sales-partner/partner-admin-detail";
+import { overlayCspOverviewActiveSellerStats } from "@/lib/certified-sales-partner/load-active-seller-certification-stats";
 import { createClient } from "@/lib/supabase/server";
 
 const STATUS_EMAIL_KIND: Partial<Record<string, CspOnboardingEmailKind>> = {
@@ -51,10 +52,11 @@ export async function GET() {
       return NextResponse.json(closed.body, { status: closed.status });
     }
 
-    const overview: Record<string, unknown> =
+    const overview: Record<string, unknown> = await overlayCspOverviewActiveSellerStats(
       result.data && typeof result.data === "object" && !Array.isArray(result.data)
         ? { ...(result.data as Record<string, unknown>) }
-        : { data: result.data };
+        : { data: result.data },
+    );
 
     // Production overview may already include partners[]. If not, attach a service-role
     // directory so operators can open rows without pasting partner references.
