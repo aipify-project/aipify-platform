@@ -24,6 +24,8 @@ AUTHENTICATED_PRODUCTION_E2E=BLOCKED
 VISUAL_QA=VISUAL_QA_BLOCKED
 CODE_LIVE=PENDING_MERGE
 OVERALL_COMPLETE=false
+SQL_REQUIRED=true
+REQUIRED_PROTECTED_SQL_APPLIED_IF_NEEDED=false
 
 ================================================================================
 1. WHY THE PREVIOUS V7 PACKS WERE NOT ACCEPTED
@@ -79,6 +81,11 @@ Ordinary code now:
   maps /partners/academy to the APP seller Academy route
   keeps pending applicants off operational materials, favorites,
     downloads, marketing send, sales presentation, and personal sales links
+  keeps merchant-seller Academy and materials independent of pending or
+    blocked Aipify seller status
+  keeps ordinary APP members on tenant Academy
+  keeps Sales Partner module owners on owner learning/materials surfaces
+  keeps Aipify seller Academy closed to membership-only merchant sellers
 
 A separate CSP Academy approval-gate candidate replaces
 _csp_academy_status_training. Combined Academy SQL is not reapplied.
@@ -94,29 +101,29 @@ reapply existing marketing readers.
 V7 pack is candidate only. Not applied.
 CSP Academy approval-gate pack is candidate only. Not applied.
 
-V7 FORWARD SHA256 5193eaa25c2517ffa75b0d3d9a894302725b1ccc8f72d4bb4519ca5ae64b5261
-V7 VERIFY SHA256 80b69eb39a754d84552728e3f8020d1311778a172a45cfdc195a5d29422ab00e
+V7 FORWARD SHA256 93c7ebfd067a0d9cd4b4d3f1a1656a8b8cfcf5dfda8dde8c2c065fab54e12e9e
+V7 VERIFY SHA256 f7f64011bbdc9b49e3f9a06bd856266b106a085415541991caa2124152926390
 V7 ROLLBACK SHA256 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
-V7 STAGING AUTHZ PLAN SHA256 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
+V7 STAGING AUTHZ PLAN SHA256 a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
 
 CSP GATE FORWARD SHA256 5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f18b01b1c2
 CSP GATE VERIFY SHA256 5126b07826d4c1bfc5c5174c20c412578d2a8eb33a5d36fb76cc1b6a45322b79
 CSP GATE ROLLBACK SHA256 14a2c131699ed624f85ac8068a990e78dec58587fe2b7ea5633509057377cc08
 CSP GATE STAGING AUTHZ PLAN SHA256 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
-V7 YES PACK SHA256 91582a96c5b387d88900876be43da20f846334a6bda78f5031a904863294c6be
-CSP GATE YES PACK SHA256 37c9047600a03b28c12a14d6087840b59bb375b5668edd18698576494f9df641
+V7 YES PACK SHA256 10b895d4dddd6477935f16ac9ef41588b4ebeada67c184f6b6c0051d5aab2652
+CSP GATE YES PACK SHA256 0f3f550bb556e91fa3d790ec20861a78d29862ce990d9f572cce1c7a9f6fbf98
 MARKETING V8 PACK SHA256 d0d8b616c90f2c65665b856fee5005ab426d5f60e41b42a0fec8b5e76201daaa
 MARKETING PUBLIC EMBED V7 PACK SHA256 e9e95c8bf9c534375f8d613c8c99debc549b45b78053b421ac1dfcc88df45e13
-SQL artifacts commit c3e0e8a7399fd073914f1527776d9b8cf4ded758
+SQL artifacts commit 94c8cf74d8d0f53429c9641cdef0db5b98953729
 
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
 
 Staging tokens:
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
@@ -133,6 +140,7 @@ Do not apply V6.
 Do not apply superseded V7 hashes 47045bc4 / c80df45b / 8c4eb6f1 / aaad652a.
 Do not apply superseded first-correction hashes 46fd8767 / fa7bff95 / c87c8f69 / baf567a9.
 Do not apply superseded correction hashes 47f95706 / d595f69d / 7c443493 / 50636add.
+Do not apply superseded hashes 5193eaa2 / 80b69eb3 / 7c443493 / 50636add.
 Do not reapply combined/V3/V2 Academy SQL or marketing ledgers.
 Do not create Production test accounts.
 Do not restore cancelled applicants.
@@ -143,10 +151,21 @@ Do not auto-approve the current pending seller application.
 ================================================================================
 Agent 1 owns commercial approval, product/commission/entitlement, shell,
 and the combined seller lifecycle RESULT.
-Agent 2 owns leftover identity cleanup and application status writers.
+Agent 2 owns leftover identity cleanup, application status writers, and
+AIPIFY_AGENT_2_PLATFORM_APP_CORE_VALUE_SCOPE_MAPPING_AND_RECONCILIATION_V1.
+Shared contract: docs/platform/AIPIFY_CORE_VALUE_SCOPE_MATRIX_V1.text
+Agent 2 PR #1289 merged that mapping onto origin/main 510ae3159.
+Agent 7 coordinated Academy and materials authorization with that mapping:
+  Aipify sellers — CSP / growth_partner_app_profiles; seller Academy after approval
+  merchant sellers — active tenant_commercial seller membership; company Academy and merchant materials
+  Sales Partner module owners — paid tenant_commercial entitlement; owner surfaces
+  ordinary APP members — tenant organization membership; not seller-program eligibility
+A blocked or pending Aipify relation must not disable the other scopes.
+Ordinary learner-access now requires approved/active/certified/in_academy.
+Live Core _csp_academy_status_training still includes pending until the CSP gate pack is applied.
 Agent 3 owns FAQ/Articles and shared publication transport.
 Agent 7 does not write the combined RESULT and does not rewrite
-registration SQL.
+registration SQL. Agent 7 did not edit Agent 2 mapping files.
 
 ================================================================================
 5. NEXT ACTION
@@ -154,8 +173,10 @@ registration SQL.
 Ordinary Academy approval-gate corrections must merge and deploy LIVE
 when CI is green.
 
-Owner next action for protected SQL:
-  Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
-  Quote YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
+Owner next action for protected SQL, in this order:
+  1. Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+  2. After Staging V7 VERIFY and authz tests, quote YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
+  3. After both Staging packs pass, quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+  4. After Production V7 VERIFY, quote YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1
 
 OVERALL_COMPLETE=false

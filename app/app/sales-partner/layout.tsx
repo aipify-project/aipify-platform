@@ -99,10 +99,19 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     redirect(`/login?next=${encodeURIComponent(loginNext)}`);
   }
 
+  const membershipClient = await createClient();
+  const membershipUser = await getAuthenticatedUserFromSession(membershipClient);
+  const membershipLearner = membershipUser
+    ? await resolveAcademyLearnerAccess({
+        supabase: membershipClient,
+        authUserId: membershipUser.id,
+      })
+    : { membershipOnly: false };
   const keepMerchantSurface =
     (access.kind === "allowed" && access.authorizedSources.includes("tenant_commercial")) ||
     isMerchantSellerAccess(access) ||
-    shouldUseTenantCommercialOwnerSurface(access);
+    shouldUseTenantCommercialOwnerSurface(access) ||
+    membershipLearner.membershipOnly;
 
   {
     const supabase = await createClient();
@@ -243,7 +252,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     );
   }
 
-  if (access.source === "tenant_seller") {
+  if (access.source === "tenant_seller" || membershipLearner.membershipOnly) {
     return (
       <CspSalesPartnerAppShell source="csp">
         <MerchantSellerWorkspaceNavLoader />

@@ -12,6 +12,9 @@ import {
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 
 /** Sales materials library — distinct APP route (not ?section=library bounce). */
 export default async function SalesPartnerMaterialsPage() {
@@ -19,14 +22,22 @@ export default async function SalesPartnerMaterialsPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/materials");
   }
-  if (access.kind === "unavailable" || access.kind === "denied") {
+  if (access.kind === "unavailable") {
     return null;
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/marketing?tab=materials");
   }
-  if (isMerchantSellerAccess(access)) {
+  const supabase = await createClient();
+  const user = await getAuthenticatedUserFromSession(supabase);
+  const learner = user
+    ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
+    : { membershipOnly: false };
+  if (access.kind === "denied" && !learner.membershipOnly) {
+    return null;
+  }
+  if (isMerchantSellerAccess(access) || learner.membershipOnly) {
     const labels = await getSalesPartnerCommercialLabels(await getLocale());
     return (
       <SalesPartnerMaterialsLibraryPanel

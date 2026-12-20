@@ -2,9 +2,10 @@
  * Seller Academy API gate.
  * Suspended / rejected / terminated partners must not start exams,
  * submit certification, download certificates, or list seller courses.
- * Authorized merchant-company sellers and approved sellers may train
- * without opening sales rights. Pending applicants stay on application
- * status until approval. Previously earned certificates remain readable.
+ * Approved Aipify sellers may train in seller Academy. Merchant-company
+ * sellers keep company Academy and must not open Aipify seller courses
+ * through this gate. Pending applicants stay on application status until
+ * approval. Previously earned certificates remain readable.
  */
 import { NextResponse } from "next/server";
 import {
@@ -52,11 +53,16 @@ export async function requireCspAcademyApiAccess(): Promise<
   const status = await fetchCspPartnerStatusForAuthUser(userId);
   const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: userId });
 
-  if (portal.ok && isCspPartnerPortalStatusAllowed(status) && learner.allowed) {
+  if (
+    portal.ok &&
+    isCspPartnerPortalStatusAllowed(status) &&
+    learner.allowed &&
+    !learner.membershipOnly
+  ) {
     return { ok: true, access: { userId, supabase, learner } };
   }
 
-  if (!learner.allowed) {
+  if (!learner.allowed || learner.membershipOnly) {
     if (!portal.ok && portal.response.status === 503) return portal;
     return forbidden();
   }

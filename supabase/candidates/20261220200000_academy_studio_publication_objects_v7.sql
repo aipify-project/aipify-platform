@@ -439,7 +439,9 @@ security definer
 set search_path = public
 as $$
 begin
-  if p_user is null or public._academy_studio_user_seller_blocked(p_user) then
+  -- Merchant-seller membership is an independent program right.
+  -- A blocked or pending Aipify seller relation must not disable it.
+  if p_user is null then
     return false;
   end if;
   if to_regclass('public.sales_partner_program_memberships') is null
@@ -2605,6 +2607,9 @@ begin
   if position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) = 0
      or position('company_sellers' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) = 0 then
     raise exception 'academy_v7_audience_program_incomplete' using errcode = 'P0001';
+  end if;
+  if position('_academy_studio_user_seller_blocked' in pg_get_functiondef('public._academy_studio_user_company_seller(uuid,uuid)'::regprocedure)) > 0 then
+    raise exception 'academy_v7_company_seller_blocked_by_aipify_status' using errcode = 'P0001';
   end if;
   if position('_academy_studio_learner_may_access' in pg_get_functiondef('public.enroll_academy_studio_course(uuid)'::regprocedure)) = 0
      or position('_academy_studio_learner_may_access' in pg_get_functiondef('public.complete_academy_studio_course(uuid)'::regprocedure)) = 0
