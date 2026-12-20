@@ -5,6 +5,8 @@ RESULT — implementation in progress; OVERALL_COMPLETE=false
 Repo: aipify-project/aipify-platform
 Branch: agent1/kompis-core-bedrift-interactive-workspace-v3
 Worktree: isolated from origin/main 031c72b487a8c9f8028464f879c666abbd26bf57 (#1259)
+Implementation SHA: 41794967d0d1973113353e08f231990d5e9cb2eb
+PR: https://github.com/aipify-project/aipify-platform/pull/1262
 Seller V5 owner E2E: preserved, not reopened
 Booking module: NOT started
 Frozen Website Kompis Public Chain: untouched
