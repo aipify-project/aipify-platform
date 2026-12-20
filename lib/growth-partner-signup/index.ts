@@ -16,6 +16,14 @@ export {
 } from "./application-resume";
 export { sanitizePublicSellerSignupError } from "./public-signup-errors";
 export {
+  decideSellerSignIn,
+  decideSellerSignUp,
+  isSellerAuthTransportFailure,
+  isSellerExistingAccountSignUpError,
+  isSellerMissingAccountSignInError,
+  shouldRetrySellerAuthFailure,
+} from "./seller-auth-errors";
+export {
   formatOnboardingThanks,
   GP_FORM_STARTED_AT_KEY,
   GP_SELLER_ONBOARDING_MIN_MS,
