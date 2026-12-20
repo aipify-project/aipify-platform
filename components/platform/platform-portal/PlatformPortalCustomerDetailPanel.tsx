@@ -373,11 +373,13 @@ function ProductTruthLayersCard({
 function ControlPlaneOverviewCard({
   labels,
   data,
+  licensedModuleKeys,
 }: {
   labels: PlatformPortalCustomerDetailLabels;
   data: PlatformPortalCustomerDetail;
+  licensedModuleKeys?: readonly string[] | null;
 }) {
-  const summary = buildPlatformCustomerControlPlaneSummary(data);
+  const summary = buildPlatformCustomerControlPlaneSummary(data, licensedModuleKeys);
   const cp = labels.controlPlane;
   const statusLabel = (status: string) => cp.statuses[status] ?? labels.unknownStatus;
   const productLabel = (key: "web" | "bedrift" | "website_kompis") => {
@@ -1685,7 +1687,11 @@ export function PlatformPortalCustomerDetailPanel({
         />
       ) : null}
 
-      <ControlPlaneOverviewCard labels={labels} data={data} />
+      <ControlPlaneOverviewCard
+        labels={labels}
+        data={data}
+        licensedModuleKeys={scope.products?.licensedModuleKeys ?? null}
+      />
 
       <div
         role="tablist"
@@ -2237,8 +2243,32 @@ export function PlatformPortalCustomerDetailPanel({
           </SectionCard>
 
           <SectionCard title={labels.sectionEntitlements} compact>
-            {data.entitlements.length === 0 ? (
+            {data.entitlements.length === 0 &&
+            !(scope.products?.licensedModuleKeys?.length) ? (
               <EmptyTableMessage message={labels.emptyEntitlements} />
+            ) : data.entitlements.length === 0 ? (
+              <ul className="space-y-2">
+                {(scope.products?.licensedModuleKeys ?? []).map((moduleKey) => (
+                  <li
+                    key={moduleKey}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-700"
+                  >
+                    <span className="text-sm text-slate-800 dark:text-slate-200">
+                      {moduleKey === "website_kompis"
+                        ? labels.truthProductWebsiteKompis
+                        : moduleKey === "kompis_bedrift"
+                          ? labels.truthProductBedrift
+                          : moduleKey === "sales_partner_commercial" || moduleKey === "sales_partner"
+                            ? labels.truthProductSalesPartner
+                            : moduleKey.replace(/_/g, " ")}
+                    </span>
+                    <StatusBadge
+                      label={labels.truthStatuses.active}
+                      variant="success"
+                    />
+                  </li>
+                ))}
+              </ul>
             ) : (
               <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
                 <table className="min-w-full border-collapse text-left text-sm">

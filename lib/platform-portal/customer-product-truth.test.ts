@@ -126,6 +126,9 @@ const emptyDetail: PlatformPortalCustomerDetail = {
   });
   assert.equal(bundle.websiteKompis.status, "active");
   assert.equal(bundle.kompisBedrift.status, "active");
+  assert.equal(bundle.salesPartner.status, "active");
+  assert.equal(bundle.modules.available, true);
+  assert.equal(bundle.modules.activeCount, 3);
 }
 
 {
@@ -155,7 +158,7 @@ const emptyDetail: PlatformPortalCustomerDetail = {
     detail: emptyDetail,
     websiteKompis: null,
     bedriftStatus: {
-      customerId: "32d748eb-9a66-4174-a416-18a813610d3e",
+      customerId: "11111111-1111-4111-8111-111111111111",
       moduleKey: "kompis_bedrift",
       active: true,
       eligible: false,

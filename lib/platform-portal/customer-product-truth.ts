@@ -129,7 +129,7 @@ export type ModulesTruth = {
   available: boolean;
   activeCount: number | null;
   totalCount: number | null;
-  source: "entitlements" | "unavailable";
+  source: "entitlements" | "tenant_modules" | "unavailable";
   /** Entitlement row counts are not "activated services". */
   semantics: "entitlement_rows";
 };
@@ -165,24 +165,37 @@ function hasSalesPartnerEntitlement(detail: PlatformPortalCustomerDetail): boole
  * Modules metric from entitlements only when the array is a real payload.
  * Empty entitlements → unavailable (not fake 0/0).
  */
-export function buildModulesTruth(detail: PlatformPortalCustomerDetail): ModulesTruth {
-  if (!Array.isArray(detail.entitlements) || detail.entitlements.length === 0) {
+export function buildModulesTruth(
+  detail: PlatformPortalCustomerDetail,
+  licensedModuleKeys?: readonly string[] | null,
+): ModulesTruth {
+  if (Array.isArray(detail.entitlements) && detail.entitlements.length > 0) {
+    const active = detail.entitlements.filter(
+      (e) => (e.status ?? "").toLowerCase() === "active",
+    ).length;
     return {
-      available: false,
-      activeCount: null,
-      totalCount: null,
-      source: "unavailable",
+      available: true,
+      activeCount: active,
+      totalCount: detail.entitlements.length,
+      source: "entitlements",
       semantics: "entitlement_rows",
     };
   }
-  const active = detail.entitlements.filter(
-    (e) => (e.status ?? "").toLowerCase() === "active",
-  ).length;
+  if (Array.isArray(licensedModuleKeys) && licensedModuleKeys.length > 0) {
+    const unique = [...new Set(licensedModuleKeys.map((key) => key.trim()).filter(Boolean))];
+    return {
+      available: true,
+      activeCount: unique.length,
+      totalCount: unique.length,
+      source: "tenant_modules",
+      semantics: "entitlement_rows",
+    };
+  }
   return {
-    available: true,
-    activeCount: active,
-    totalCount: detail.entitlements.length,
-    source: "entitlements",
+    available: false,
+    activeCount: null,
+    totalCount: null,
+    source: "unavailable",
     semantics: "entitlement_rows",
   };
 }
@@ -356,6 +369,7 @@ export type SalesPartnerLicenseTruthInput = {
 export function buildSalesPartnerTruthFromDetail(
   detail: PlatformPortalCustomerDetail,
   license?: SalesPartnerLicenseTruthInput | null,
+  licensedModuleKeys?: readonly string[] | null,
 ): CustomerProductTruthRow {
   if (license?.readState === "unavailable") {
     return {
@@ -387,7 +401,10 @@ export function buildSalesPartnerTruthFromDetail(
     };
   }
 
-  const entitled = hasSalesPartnerEntitlement(detail);
+  const moduleRight =
+    moduleLicensed(licensedModuleKeys, "sales_partner_commercial") ||
+    moduleLicensed(licensedModuleKeys, "sales_partner");
+  const entitled = hasSalesPartnerEntitlement(detail) || moduleRight;
   const activeEntitlement = detail.entitlements.some(
     (e) =>
       /sales[_-]?partner/i.test(e.code ?? "") &&
@@ -398,11 +415,12 @@ export function buildSalesPartnerTruthFromDetail(
       /sales[_-]?partner/i.test(l.productCode ?? "") &&
       (l.status ?? "").toLowerCase() === "active",
   );
+  const active = activeEntitlement || activeLicense || moduleRight;
   return {
     productKey: "sales_partner",
-    status: activeEntitlement || activeLicense ? "active" : entitled ? "entitled" : "not_entitled",
+    status: active ? "active" : entitled ? "entitled" : "not_entitled",
     layers: {
-      entitlement: entitled ? (activeEntitlement || activeLicense ? "active" : "entitled") : "not_entitled",
+      entitlement: entitled ? (active ? "active" : "entitled") : "not_entitled",
     },
     source: entitled ? "entitlements" : "unavailable",
     lastCheckedAt: detail.metadata.generatedAt,
@@ -513,7 +531,11 @@ export function buildRegistryProductTruthRows(input: {
       continue;
     }
     if (key === "sales_partner_commercial") {
-      const mapped = buildSalesPartnerTruthFromDetail(input.detail, input.salesPartnerLicense);
+      const mapped = buildSalesPartnerTruthFromDetail(
+        input.detail,
+        input.salesPartnerLicense,
+        input.licensedModuleKeys,
+      );
       rows.push({ ...mapped, title: product.title });
       continue;
     }
@@ -561,7 +583,11 @@ export function buildCustomerProductTruthBundle(input: {
     input.licensedModuleKeys,
     input.moduleGrants,
   );
-  const salesPartner = buildSalesPartnerTruthFromDetail(input.detail, input.salesPartnerLicense);
+  const salesPartner = buildSalesPartnerTruthFromDetail(
+    input.detail,
+    input.salesPartnerLicense,
+    input.licensedModuleKeys,
+  );
   const websiteKompis = mapWebsiteKompisStatusToTruth(
     input.websiteKompis,
     input.detail,
@@ -587,7 +613,7 @@ export function buildCustomerProductTruthBundle(input: {
     kompisBedrift,
     salesPartner,
     layers,
-    modules: buildModulesTruth(input.detail),
+    modules: buildModulesTruth(input.detail, input.licensedModuleKeys),
     activatedServices: buildActivatedServicesMetric({
       websiteKompis: input.websiteKompis,
       salesPartnerActive: salesPartner.status === "active",

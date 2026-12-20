@@ -9,7 +9,9 @@ import {
   parseMemberCountFromDetail,
 } from "@/lib/platform-portal/admin-provisioning";
 import { parsePlatformCustomerIdentityPayload } from "@/lib/platform-portal/customer-identity";
+import { loadCustomerMembershipSummary } from "@/lib/platform-portal/load-customer-360-scope";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -50,13 +52,26 @@ async function loadReadiness(customerId: string) {
     return { kind: "unknown" as const };
   }
 
+  let memberCount = parseMemberCountFromDetail(detailResult.data);
+  try {
+    const memberships = await loadCustomerMembershipSummary(
+      createServiceRoleClient(),
+      identity.customerId,
+    );
+    if (memberships.readState === "ready" && memberships.registeredCount != null) {
+      memberCount = memberships.registeredCount;
+    }
+  } catch {
+    // Keep the Core detail count if the membership list cannot be loaded.
+  }
+
   const readiness = buildAdminProvisionReadiness({
     customerId: identity.customerId,
     organizationId: identity.organizationId,
     slug: identity.slug,
     companyName: identity.companyName,
     contactEmail: identity.contactEmail,
-    memberCount: parseMemberCountFromDetail(detailResult.data),
+    memberCount,
     customerStatus: parseCustomerStatusFromDetail(detailResult.data),
   });
 
