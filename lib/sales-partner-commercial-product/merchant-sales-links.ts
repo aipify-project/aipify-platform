@@ -16,6 +16,54 @@ export type MerchantSalesLinkValidation =
   | { ok: true; value: MerchantSalesLinkDraft }
   | { ok: false; issues: string[] };
 
+export type MerchantSalesLinkListItem = {
+  id: string;
+  label: string;
+  destination_url: string | null;
+  destination_path: string | null;
+  status: string;
+  share_path: string | null;
+  created_at: string | null;
+};
+
+const MERCHANT_SALES_LINK_TOKEN_RE = /^[a-f0-9]{32}$/;
+
+/** Canonical public share path from a Core-issued token. Never invents a token. */
+export function merchantSalesLinkSharePath(token: string | null | undefined): string | null {
+  if (typeof token !== "string") return null;
+  const trimmed = token.trim().toLowerCase();
+  if (!MERCHANT_SALES_LINK_TOKEN_RE.test(trimmed)) return null;
+  return `/r/${trimmed}`;
+}
+
+function asTrimmed(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+export function mapMerchantSalesLinkList(raw: unknown): MerchantSalesLinkListItem[] {
+  if (!Array.isArray(raw)) return [];
+  const out: MerchantSalesLinkListItem[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const row = item as Record<string, unknown>;
+    const id = asTrimmed(row.id);
+    const label = asTrimmed(row.label);
+    if (!id || !label) continue;
+    out.push({
+      id,
+      label,
+      destination_url: asTrimmed(row.destination_url),
+      destination_path: asTrimmed(row.destination_path),
+      status: asTrimmed(row.status) ?? "active",
+      share_path: merchantSalesLinkSharePath(asTrimmed(row.token)),
+      created_at: asTrimmed(row.created_at),
+    });
+  }
+  return out;
+}
+
 const MERCHANT_SALES_LINK_WRITES_COMPILE = false;
 export const MERCHANT_SALES_LINK_WRITES_ACTIVATED = resolveMerchantStagingGate(
   "MERCHANT_SALES_LINK_WRITES_ACTIVATED",

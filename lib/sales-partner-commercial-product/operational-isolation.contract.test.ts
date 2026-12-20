@@ -84,5 +84,8 @@ const salesLinksRoute = readFileSync(
 );
 assert.doesNotMatch(salesLinksRoute, /csp_list_sales_materials/);
 assert.doesNotMatch(salesLinksRoute, /csp_create_attribution_link/);
+assert.match(salesLinksRoute, /list_sales_partner_merchant_sales_links/);
+assert.doesNotMatch(salesLinksRoute, /sales_links_core_pending/);
+assert.match(salesLinksRoute, /if \(!MERCHANT_SALES_LINK_WRITES_ACTIVATED\)/);
 
 console.log("operational-isolation.contract.test.ts: ok");

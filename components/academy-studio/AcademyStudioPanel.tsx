@@ -6,6 +6,7 @@ import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   DIFFICULTY_BADGES,
+  LANGUAGES,
   parseAcademyStudioCenter,
   STATUS_BADGES,
   type AcademyCourse,
@@ -13,6 +14,10 @@ import {
   type AcademyStudioLabels,
   type AcademySurface,
 } from "@/lib/academy-studio";
+import { AcademyStudioModuleEditor } from "@/components/academy-studio/AcademyStudioModuleEditor";
+import { AcademyModuleContentView } from "@/components/app/academy/AcademyModuleContentView";
+import { parseAcademyModuleContent } from "@/lib/academy-studio/module-content";
+import { academyProductDisplayName, isAcademyProductId } from "@/lib/certified-sales-partner/academy/product-labels";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { isAcademyStudioSeedTitle } from "@/lib/aipify/academy/legacy-seed";
 import { formatLedgerPercent, ledgerNumericText } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
@@ -58,6 +63,27 @@ type StudioCategory = {
   sort_order?: number;
 };
 
+type StudioParticipant = {
+  course_id: string;
+  course_title: string;
+  learner_name: string;
+  status: string;
+  progress_pct: number;
+  last_module_order?: number | null;
+};
+
+type StudioCertificate = {
+  id: string;
+  kind?: string;
+  course_id: string;
+  course_title: string;
+  product_key?: string | null;
+  learner_name: string;
+  status: string;
+  score?: number | null;
+  issued_at?: string | null;
+};
+
 function OverviewCard({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
@@ -77,6 +103,25 @@ function Pill({ label, className }: { label: string; className: string }) {
 
 function formatStudioPercent(value: number | null | undefined, locale: string): string {
   return ledgerNumericText(formatLedgerPercent(value, locale), "—");
+}
+
+function certificateStatusLabel(status: string, labels: AcademyStudioLabels): string {
+  if (status === "passed") return labels.certStatuses.certified ?? status;
+  if (status === "revoked") return labels.certStatuses.suspended ?? status;
+  return labels.certStatuses[status as keyof typeof labels.certStatuses] ?? labels.progressStatuses?.[status] ?? status;
+}
+
+function formatStudioDate(value: string | null | undefined, locale: string): string {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date);
+}
+
+function certificateCourseTitle(row: StudioCertificate, locale: string): string {
+  const key = row.product_key ?? row.course_title;
+  if (key && isAcademyProductId(key)) return academyProductDisplayName(key, locale);
+  return row.course_title;
 }
 
 export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }: AcademyStudioPanelProps) {
@@ -105,6 +150,14 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [editTitle, setEditTitle] = useState("");
   const [editDescription, setEditDescription] = useState("");
   const [previewCourseId, setPreviewCourseId] = useState<string | null>(null);
+  const [createLanguage, setCreateLanguage] = useState(
+    LANGUAGES.includes(locale as (typeof LANGUAGES)[number]) ? locale : "en",
+  );
+  const [editLanguage, setEditLanguage] = useState("en");
+  const [participants, setParticipants] = useState<StudioParticipant[]>([]);
+  const [participantsUnavailable, setParticipantsUnavailable] = useState(false);
+  const [certificates, setCertificates] = useState<StudioCertificate[]>([]);
+  const [certificatesUnavailable, setCertificatesUnavailable] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -156,6 +209,24 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
       );
     } else {
       setCategories([]);
+    }
+    const participantsRes = await fetch(`/api/academy-studio/participants?surface=${surface}`);
+    if (participantsRes.ok) {
+      const payload = (await participantsRes.json()) as { participants?: StudioParticipant[] };
+      setParticipants(Array.isArray(payload.participants) ? payload.participants : []);
+      setParticipantsUnavailable(false);
+    } else {
+      setParticipants([]);
+      setParticipantsUnavailable(true);
+    }
+    const certificatesRes = await fetch(`/api/academy-studio/certificates?surface=${surface}`);
+    if (certificatesRes.ok) {
+      const payload = (await certificatesRes.json()) as { certificates?: StudioCertificate[] };
+      setCertificates(Array.isArray(payload.certificates) ? payload.certificates : []);
+      setCertificatesUnavailable(false);
+    } else {
+      setCertificates([]);
+      setCertificatesUnavailable(true);
     }
     setLoading(false);
   }, [surface]);
@@ -645,6 +716,18 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
               <option value="sellers">{labels.audiences.growth_partners}</option>
               <option value="both">{labels.audienceBoth ?? labels.audiences.customers}</option>
             </select>
+            <select
+              value={createLanguage}
+              onChange={(event) => setCreateLanguage(event.target.value)}
+              className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              aria-label={labels.table.language}
+            >
+              {LANGUAGES.map((language) => (
+                <option key={language} value={language}>
+                  {labels.languages[language]}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
               disabled={!newTitle.trim() || busyId === "create_course"}
@@ -659,6 +742,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                       : createAudience === "both"
                         ? "both"
                         : "customers",
+                  language: createLanguage,
                   ...(createCategoryId ? { category_id: createCategoryId } : {}),
                   ...(isCompanyPublisher ? { issuer_kind: "company" } : { issuer_kind: "platform" }),
                 }).then(() => setNewTitle(""))
@@ -688,10 +772,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
       ) : null}
 
       {tab === "participants" && !isPartner ? (
-        analytics ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.participants ?? labels.sections.analytics}</h2>
-          {isCompanyPublisher ? null : (
+          {analytics && !isCompanyPublisher ? (
             <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <OverviewCard label={labels.analytics.completionRate} value={formatStudioPercent(analytics.completion_rate, locale)} />
               <OverviewCard label={labels.analytics.passRate} value={formatStudioPercent(analytics.pass_rate, locale)} />
@@ -699,25 +782,42 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
               <OverviewCard label={labels.analytics.dropOffRate} value={formatStudioPercent(analytics.module_drop_off_rate, locale)} />
               <OverviewCard label={labels.analytics.retraining} value={analytics.retraining_opportunities} />
             </dl>
-          )}
-          {analytics.most_difficult_questions.length > 0 ? (
-            <div className="mt-4">
-              <h3 className="text-sm font-medium text-gray-700">{labels.analytics.difficultQuestions}</h3>
-              <ul className="mt-2 space-y-2 text-sm">
-                {analytics.most_difficult_questions.map((q) => (
-                  <li key={q.prompt} className="rounded-lg border border-gray-100 px-3 py-2">
-                    {q.prompt}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
+          ) : null}
+          {participantsUnavailable ? (
+            <p className="mt-4 text-sm text-amber-800">{labels.participantsUnavailable ?? labels.participantsEmpty ?? labels.emptyState}</p>
+          ) : participants.length === 0 ? (
             <p className="mt-4 text-sm text-gray-600">{labels.participantsEmpty ?? labels.emptyState}</p>
+          ) : (
+            <div className="mt-4 overflow-x-auto">
+              <table className="min-w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
+                    <th className="px-2 py-2">{labels.participantsName ?? labels.table.title}</th>
+                    <th className="px-2 py-2">{labels.participantsCourse ?? labels.sections.courses}</th>
+                    <th className="px-2 py-2">{labels.participantsStatus ?? labels.table.status}</th>
+                    <th className="px-2 py-2">{labels.participantsProgress ?? labels.table.threshold}</th>
+                    <th className="px-2 py-2">{labels.participantsLesson ?? labels.sections.modules}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {participants.map((row) => (
+                    <tr key={`${row.course_id}-${row.learner_name}-${row.status}-${row.progress_pct}`} className="border-b border-gray-50">
+                      <td className="px-2 py-2 text-gray-900">{row.learner_name}</td>
+                      <td className="px-2 py-2 text-gray-700">{row.course_title}</td>
+                      <td className="px-2 py-2 text-gray-700">
+                        {labels.progressStatuses?.[row.status] ??
+                          labels.certStatuses[row.status as keyof typeof labels.certStatuses] ??
+                          row.status}
+                      </td>
+                      <td className="px-2 py-2 text-gray-700">{formatStudioPercent(row.progress_pct, locale)}</td>
+                      <td className="px-2 py-2 text-gray-700">{row.last_module_order ?? 0}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </section>
-        ) : (
-          <p className="text-sm text-gray-600">{labels.participantsEmpty ?? labels.emptyState}</p>
-        )
       ) : null}
 
       {tab === "courses" ? (
@@ -783,16 +883,22 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                   setCategoryByCourse((current) => ({ ...current, [course.id]: categoryId }))
                 }
                 locale={locale}
+                surface={surface}
+                onCenter={(next) => setCenter(parseAcademyStudioCenter(next))}
+                onNotice={setCatalogNotice}
                 editing={editingCourseId === course.id}
                 editTitle={editTitle}
                 editDescription={editDescription}
+                editLanguage={editLanguage}
                 onStartEdit={() => {
                   setEditingCourseId(course.id);
                   setEditTitle(course.title);
                   setEditDescription(course.description);
+                  setEditLanguage(course.language);
                 }}
                 onEditTitle={setEditTitle}
                 onEditDescription={setEditDescription}
+                onEditLanguage={setEditLanguage}
                 onPreview={() => setPreviewCourseId(course.id)}
               />
             ))}
@@ -823,12 +929,18 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                   .sort((a, b) => a.module_order - b.module_order)
                   .map((module) => (
                     <li key={module.id} className="rounded-lg border border-gray-100 bg-white px-3 py-2 text-sm">
-                      {module.module_order}. {module.title}
+                      <p className="font-medium text-gray-900">
+                        {module.module_order}. {module.title}
+                      </p>
+                      <AcademyModuleContentView
+                        content={module.content}
+                        emptyLabel={labels.chaptersEmpty ?? labels.materialsHelp ?? labels.youDecide}
+                      />
                     </li>
                   ))}
               </ol>
             ) : (
-              <p className="mt-4 text-sm text-amber-800">{labels.materialsHelp ?? labels.youDecide}</p>
+              <p className="mt-4 text-sm text-amber-800">{labels.chaptersEmpty ?? labels.materialsHelp ?? labels.youDecide}</p>
             )}
           </div>
         ) : null}
@@ -839,9 +951,39 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.certificates ?? labels.sections.assessments}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.certificatesHelp ?? labels.principle}</p>
+          {certificatesUnavailable ? (
+            <p className="mt-4 text-sm text-amber-800">{labels.certificatesUnavailable ?? labels.emptyState}</p>
+          ) : certificates.length === 0 ? (
+            <p className="mt-4 text-sm text-gray-600">{labels.certificatesEmpty ?? labels.emptyState}</p>
+          ) : (
+            <div className="mt-4 overflow-x-auto">
+              <table className="min-w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
+                    <th className="px-2 py-2">{labels.certificatesLearner ?? labels.participantsName ?? labels.table.title}</th>
+                    <th className="px-2 py-2">{labels.certificatesCourse ?? labels.sections.courses}</th>
+                    <th className="px-2 py-2">{labels.certificatesStatus ?? labels.table.status}</th>
+                    <th className="px-2 py-2">{labels.certificatesScore ?? labels.table.threshold}</th>
+                    <th className="px-2 py-2">{labels.certificatesIssued ?? labels.table.status}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {certificates.map((row) => (
+                    <tr key={row.id} className="border-b border-gray-50">
+                      <td className="px-2 py-2 text-gray-900">{row.learner_name}</td>
+                      <td className="px-2 py-2 text-gray-700">{certificateCourseTitle(row, locale)}</td>
+                      <td className="px-2 py-2 text-gray-700">{certificateStatusLabel(row.status, labels)}</td>
+                      <td className="px-2 py-2 text-gray-700">{row.score == null ? "" : row.score}</td>
+                      <td className="px-2 py-2 text-gray-700">{formatStudioDate(row.issued_at, locale)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           <Link
             href={surface === "platform" ? "/platform/sellers/academy" : "/app/academy?tab=certificates"}
-            className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]"
+            className="mt-4 inline-flex text-sm font-medium text-[#7C3AED]"
           >
             {labels.openCertificates ?? labels.sections.certificates}
           </Link>
@@ -852,18 +994,75 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.materials ?? labels.sections.modules}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.materialsHelp ?? labels.youDecide}</p>
-          <Link
-            href={surface === "platform" ? "/platform/sellers/materials" : "/app/sales-partner/materials"}
-            className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]"
-          >
-            {labels.openMaterials ?? labels.sections.materials}
-          </Link>
-          <Link
-            href={surface === "platform" ? "/platform/knowledge" : "/app/knowledge-center"}
-            className="mt-3 ml-4 inline-flex text-sm font-medium text-[#7C3AED]"
-          >
-            {labels.viewDocumentation ?? labels.back}
-          </Link>
+          {(() => {
+            const rows = (center?.courses ?? []).flatMap((course) =>
+              course.modules.flatMap((module) => {
+                const content = parseAcademyModuleContent(module.content);
+                const assets = [
+                  ...content.files.map((item) => ({ ...item, kind: "file" as const })),
+                  ...content.links.map((item) => ({ ...item, kind: "link" as const })),
+                ];
+                if (content.image_url) {
+                  assets.push({
+                    label: content.image_alt || content.image_caption || module.title,
+                    href: content.image_url,
+                    kind: "file" as const,
+                  });
+                }
+                if (content.video_url) {
+                  assets.push({
+                    label: content.video_caption || module.title,
+                    href: content.video_url,
+                    kind: "link" as const,
+                  });
+                }
+                return assets.map((asset) => ({
+                  courseTitle: course.title,
+                  chapterTitle: module.title,
+                  ...asset,
+                }));
+              }),
+            );
+            if (rows.length === 0) {
+              return <p className="mt-4 text-sm text-gray-600">{labels.materialsEmpty ?? labels.chaptersEmpty ?? labels.emptyState}</p>;
+            }
+            return (
+              <div className="mt-4 overflow-x-auto">
+                <table className="min-w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
+                      <th className="px-2 py-2">{labels.materialsCourse ?? labels.sections.courses}</th>
+                      <th className="px-2 py-2">{labels.materialsChapter ?? labels.sections.modules}</th>
+                      <th className="px-2 py-2">{labels.materialsFiles ?? labels.sections.materials}</th>
+                      <th className="px-2 py-2">{labels.materialsLinks ?? labels.chapterLinkUrl ?? labels.table.actions}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr key={`${row.courseTitle}-${row.chapterTitle}-${row.href}`} className="border-b border-gray-50">
+                        <td className="px-2 py-2 text-gray-900">{row.courseTitle}</td>
+                        <td className="px-2 py-2 text-gray-700">{row.chapterTitle}</td>
+                        <td className="px-2 py-2 text-gray-700">
+                          {row.kind === "file" ? (
+                            <a href={row.href} className="font-medium text-[#7C3AED]" rel="noreferrer" target="_blank">
+                              {row.label}
+                            </a>
+                          ) : null}
+                        </td>
+                        <td className="px-2 py-2 text-gray-700">
+                          {row.kind === "link" ? (
+                            <a href={row.href} className="font-medium text-[#7C3AED]" rel="noreferrer" target="_blank">
+                              {row.label}
+                            </a>
+                          ) : null}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          })()}
         </section>
       ) : null}
 
@@ -871,15 +1070,43 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.settings ?? labels.sections.workflow}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.settingsHelp ?? labels.principle}</p>
+          <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+            <OverviewCard
+              label={labels.settingsPassingThreshold ?? labels.table.threshold}
+              value={center?.default_passing_threshold ?? 0}
+            />
+            <OverviewCard
+              label={labels.settingsCertificationCourses ?? labels.courseTypes?.certification ?? labels.sections.courses}
+              value={(center?.courses ?? []).filter((course) => course.certification_required).length}
+            />
+          </dl>
+          <p className="mt-4 text-sm text-gray-700">
+            {(labels.settingsLanguages ?? labels.table.language)}:{" "}
+            {(center?.supported_languages ?? [...LANGUAGES])
+              .map((code) => labels.languages[code as keyof typeof labels.languages] ?? code)
+              .join(", ")}
+          </p>
+          {(center?.workflow ?? []).length > 0 ? (
+            <ol className="mt-4 space-y-1 text-sm text-gray-700">
+              {(center?.workflow ?? []).map((step) => (
+                <li key={step.step}>
+                  {step.order}. {labels.workflowSteps[step.step] ?? step.step}
+                </li>
+              ))}
+            </ol>
+          ) : null}
           {isCompanyPublisher ? (
-            <Link href="/app/profile?tab=company" className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]">
-              {labels.issuerReadiness?.openCompanyProfile ?? labels.back}
-            </Link>
-          ) : (
-            <Link href="/platform/sellers/academy" className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]">
-              {labels.openCertificates ?? labels.sections.certificates}
-            </Link>
-          )}
+            <div className="mt-4">
+              <p className="text-sm text-gray-700">
+                {issuerReadiness?.ready
+                  ? labels.settingsIssuerReady ?? labels.issuerReadiness?.title
+                  : labels.settingsIssuerIncomplete ?? labels.issuerReadiness?.body}
+              </p>
+              <Link href="/app/profile?tab=company" className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]">
+                {labels.issuerReadiness?.openCompanyProfile ?? labels.back}
+              </Link>
+            </div>
+          ) : null}
         </section>
       ) : null}
 
@@ -939,12 +1166,17 @@ function CourseRow({
   selectedCategoryId,
   onSelectCategory,
   locale,
+  surface,
+  onCenter,
+  onNotice,
   editing,
   editTitle,
   editDescription,
+  editLanguage,
   onStartEdit,
   onEditTitle,
   onEditDescription,
+  onEditLanguage,
   onPreview,
 }: {
   course: AcademyCourse;
@@ -962,12 +1194,17 @@ function CourseRow({
   selectedCategoryId: string;
   onSelectCategory: (categoryId: string) => void;
   locale: string;
+  surface: AcademySurface;
+  onCenter: (center: unknown) => void;
+  onNotice: (notice: string) => void;
   editing: boolean;
   editTitle: string;
   editDescription: string;
+  editLanguage: string;
   onStartEdit: () => void;
   onEditTitle: (value: string) => void;
   onEditDescription: (value: string) => void;
+  onEditLanguage: (value: string) => void;
   onPreview: () => void;
 }) {
   const publishPayload = isCompanyPublisher
@@ -1025,6 +1262,18 @@ function CourseRow({
                 placeholder={labels.descriptionLabel ?? labels.table.title}
                 className="min-h-[80px] w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
               />
+              <select
+                value={editLanguage}
+                onChange={(event) => onEditLanguage(event.target.value)}
+                className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                aria-label={labels.table.language}
+              >
+                {LANGUAGES.map((language) => (
+                  <option key={language} value={language}>
+                    {labels.languages[language]}
+                  </option>
+                ))}
+              </select>
             </div>
           ) : course.description ? (
             <p className="mt-2 text-gray-600">{course.description}</p>
@@ -1037,7 +1286,16 @@ function CourseRow({
             <span>{labels.table.threshold}: {formatStudioPercent(course.passing_threshold, locale)}</span>
             <span>{labels.table.modules}: {course.modules.length}</span>
           </div>
-          {course.modules.length > 0 ? (
+          {canPublish && course.status !== "archived" ? (
+            <AcademyStudioModuleEditor
+              course={course}
+              labels={labels}
+              surface={surface}
+              busy={busyId === course.id}
+              onCenter={onCenter}
+              onNotice={onNotice}
+            />
+          ) : course.modules.length > 0 ? (
             <ul className="mt-3 space-y-1 border-t border-gray-100 pt-3">
               {course.modules.map((m) => (
                 <li key={m.id} className="text-xs text-gray-700">
@@ -1076,6 +1334,7 @@ function CourseRow({
                       course_id: course.id,
                       title: editTitle.trim(),
                       description: editDescription,
+                      language: editLanguage,
                       ...(selectedCategoryId ? { category_id: selectedCategoryId } : {}),
                     })
                   }
@@ -1093,30 +1352,6 @@ function CourseRow({
                   {labels.editCourse ?? labels.quickActions.createCourse}
                 </button>
               )}
-              <button
-                type="button"
-                disabled={busyId === course.id}
-                onClick={() => void onAction("generate_outline", { course_id: course.id })}
-                className="text-xs font-medium text-indigo-700 hover:text-indigo-900"
-              >
-                {labels.quickActions.generateOutline}
-              </button>
-              <button
-                type="button"
-                disabled={busyId === course.id}
-                onClick={() => void onAction("generate_materials", { course_id: course.id })}
-                className="text-xs font-medium text-indigo-700 hover:text-indigo-900"
-              >
-                {labels.quickActions.generateMaterials}
-              </button>
-              <button
-                type="button"
-                disabled={busyId === course.id}
-                onClick={() => void onAction("generate_quiz", { course_id: course.id, topic: course.title })}
-                className="text-xs font-medium text-indigo-700 hover:text-indigo-900"
-              >
-                {labels.quickActions.generateQuiz}
-              </button>
               {canPublish && course.status !== "archived" && categories.length > 0 ? (
                 <label className="flex flex-col gap-1 text-xs text-gray-700">
                   <span>{labels.sections.categories ?? labels.table.title}</span>

@@ -35,6 +35,8 @@ export type CourseProgress = {
   status: string;
   progress_pct: number;
   completed_at?: string | null;
+  last_module_id?: string | null;
+  last_module_order?: number | null;
 };
 
 export type DigitalBadge = {
