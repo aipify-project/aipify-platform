@@ -16,15 +16,18 @@ Previous CSP approval-gate Staging plan hash is superseded. Do not apply:
   STAGING AUTHZ PLAN 380ee62605c83ce7f119fada6fbaed020bb396f20adae9af6d7a9364c0a49532
   YES PACK 9c76d21dd1faaee05bfe42da23176fee142b2f2853628da82371bd934493318a
   YES PACK 4e7c647d3d8f2deb8d8347e1be1bf29f963d08a55fd054f108b8d87afe0bf6a3
+  YES PACK 37c9047600a03b28c12a14d6087840b59bb375b5668edd18698576494f9df641
 
 This pack only replaces public._csp_academy_status_training(text).
 It does not rewrite exams, questions, certificates, dual-gate, or
 registration writers. Agent 2 owns application status writers.
+Apply this pack only after Staging V7 VERIFY and authorization tests.
 
 ================================================================================
 APPROVAL TOKENS (owner must quote exactly)
 ================================================================================
-Staging:
+Staging, after YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+has been applied and Staging V7 VERIFY plus authz tests have passed:
   YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
 
 Production (only after Staging VERIFY and Staging authorization tests):
@@ -46,6 +49,7 @@ Training statuses after this pack:
 Pending, applied, under_review, and certification_required are no longer
 trainable through this helper. Suspended, rejected, terminated, and
 declined remain blocked by the existing blocked-status helper.
+Merchant-seller company_training remains an independent program right.
 
 Does not auto-approve any applicant.
 Does not create users.
@@ -75,11 +79,11 @@ SHA256 values above were recalculated from the candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
 Committed SQL:
-  c3e0e8a7399fd073914f1527776d9b8cf4ded758
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+  94c8cf74d8d0f53429c9641cdef0db5b98953729
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
 
 SCOPE
   Staging auedugihkduoaikfusqe first
@@ -92,15 +96,17 @@ SCOPE
 STAGING PLAN AFTER YES
 ================================================================================
 1) Recalculate committed hashes.
-2) Readonly preflight: Production questions=65, Staging questions=80.
-3) Apply FORWARD only to Staging with explicit --project auedugihkduoaikfusqe.
-4) Run VERIFY. Confirm pending statuses are absent from the helper body.
-5) Run the executable Staging authz plan:
+2) Confirm Staging V7 has already been applied, verified, and authz-tested.
+3) Readonly preflight: Production questions=65, Staging questions=80.
+4) Apply FORWARD only to Staging with explicit --project auedugihkduoaikfusqe.
+5) Run VERIFY. Confirm pending statuses are absent from the helper body.
+6) Run the executable Staging authz plan:
    - pending statuses are not trainable
    - approved statuses remain trainable
    - JWT subject switches and a pending caller is denied Aipify platform
      seller catalog; lawful company_training catalog may remain
    Temporary status probes roll back. Result rows contain PASS/FAIL only.
-6) Confirm questions, courses, and exam attempt RPC are preserved.
-7) Confirm Production remains unapplied.
-8) Only then request YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1.
+7) Confirm questions, courses, and exam attempt RPC are preserved.
+8) Confirm Production remains unapplied.
+9) Only then request YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+   and, after Production V7 VERIFY, YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1.
