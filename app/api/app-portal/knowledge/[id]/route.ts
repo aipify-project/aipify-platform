@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseAppPublishedKnowledgeArticle } from "@/lib/app-portal/published-knowledge";
+import { getPublishedAppKnowledgeArticleFromCore } from "@/lib/app-portal/published-knowledge/load";
 import { isMissingPublishedKnowledgeContract } from "@/lib/app-portal/published-knowledge/rpc-error";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,25 +23,56 @@ export async function GET(
       p_article_ref: id,
       p_locale: locale,
     });
-    if (error) {
-      const message = error.message ?? "";
-      const contractMissing = isMissingPublishedKnowledgeContract(message);
-      const permissionDenied = /knowledge_permission_denied|permission denied|unauthorized/i.test(message);
-      const errorCode = contractMissing
-        ? "contract_missing"
-        : permissionDenied
-          ? "permission_denied"
-          : "read_failed";
-      return NextResponse.json(
-        { error: errorCode, error_code: errorCode },
-        { status: permissionDenied ? 403 : 503, headers: NO_STORE },
-      );
+    if (!error) {
+      const parsed = parseAppPublishedKnowledgeArticle(data);
+      if (!parsed) {
+        return NextResponse.json({ error: "not_found" }, { status: 404, headers: NO_STORE });
+      }
+      return NextResponse.json({ found: true, article: parsed }, { headers: NO_STORE });
     }
-    const parsed = parseAppPublishedKnowledgeArticle(data);
-    if (!parsed) {
-      return NextResponse.json({ error: "not_found" }, { status: 404, headers: NO_STORE });
+
+    const message = error.message ?? "";
+    if (isMissingPublishedKnowledgeContract(message)) {
+      const { data: appUser, error: userError } = await supabase
+        .from("users")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+      if (userError) {
+        return NextResponse.json(
+          { error: "read_failed", error_code: "read_failed" },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+      if (!appUser) {
+        return NextResponse.json(
+          { error: "permission_denied", error_code: "permission_denied" },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+      try {
+        const article = await getPublishedAppKnowledgeArticleFromCore({
+          articleRef: id,
+          locale,
+        });
+        if (!article) {
+          return NextResponse.json({ error: "not_found" }, { status: 404, headers: NO_STORE });
+        }
+        return NextResponse.json({ found: true, article }, { headers: NO_STORE });
+      } catch {
+        return NextResponse.json(
+          { error: "read_failed", error_code: "read_failed" },
+          { status: 503, headers: NO_STORE },
+        );
+      }
     }
-    return NextResponse.json({ found: true, article: parsed }, { headers: NO_STORE });
+
+    const permissionDenied = /knowledge_permission_denied|permission denied|unauthorized/i.test(message);
+    const errorCode = permissionDenied ? "permission_denied" : "read_failed";
+    return NextResponse.json(
+      { error: errorCode, error_code: errorCode },
+      { status: permissionDenied ? 403 : 503, headers: NO_STORE },
+    );
   } catch {
     return NextResponse.json({ error: "read_failed" }, { status: 500, headers: NO_STORE });
   }

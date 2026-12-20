@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  isAppPublishedKnowledgeArticleEligible,
+  pickPublishedKnowledgeLocale,
+} from "./eligibility";
 import { parseAppPublishedKnowledgeList } from "./parse";
 
 const parsed = parseAppPublishedKnowledgeList({
@@ -33,8 +37,95 @@ assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
 assert.match(appFaq, /\/api\/app-portal\/knowledge/);
 assert.match(appFaq, /labels.loadMore/);
 assert.match(appFaq, /dispatchOpenKompis/);
+assert.match(appFaq, /labels.askCompanion/);
 assert.doesNotMatch(appFaq, /useOptionalCompanionExperience/);
 assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
+
+const listRoute = readFileSync(
+  join(process.cwd(), "app/api/app-portal/knowledge/route.ts"),
+  "utf8",
+);
+const articleRoute = readFileSync(
+  join(process.cwd(), "app/api/app-portal/knowledge/[id]/route.ts"),
+  "utf8",
+);
+assert.match(listRoute, /listPublishedAppKnowledgeFromCore/);
+assert.match(articleRoute, /getPublishedAppKnowledgeArticleFromCore/);
+assert.doesNotMatch(listRoute, /public_aipify/);
+assert.doesNotMatch(articleRoute, /public_aipify/);
+
+assert.equal(
+  isAppPublishedKnowledgeArticleEligible({
+    workflow_status: "published",
+    audiences: ["app_customer"],
+    audience_classification_status: "classified",
+    visibility_purposes: ["faq_display"],
+    program_scope: null,
+  }),
+  true,
+);
+assert.equal(
+  isAppPublishedKnowledgeArticleEligible({
+    workflow_status: "published",
+    audiences: ["public_aipify"],
+    audience_classification_status: "classified",
+    visibility_purposes: ["faq_display"],
+    program_scope: null,
+  }),
+  false,
+);
+assert.equal(
+  isAppPublishedKnowledgeArticleEligible({
+    workflow_status: "published",
+    audiences: ["app_customer", "platform_admin"],
+    audience_classification_status: "classified",
+    visibility_purposes: ["faq_display"],
+    program_scope: null,
+  }),
+  false,
+);
+assert.equal(
+  pickPublishedKnowledgeLocale(
+    [
+      {
+        id: "en",
+        title: "EN",
+        slug: "en",
+        summary: "",
+        locale: "en",
+        category_key: "support",
+        subcategory_key: null,
+        external_id: "faq-1",
+        published_at: null,
+        updated_at: "2026-01-01",
+        audiences: ["app_customer"],
+        audience_classification_status: "classified",
+        visibility_purposes: ["faq_display"],
+        program_scope: null,
+        workflow_status: "published",
+      },
+      {
+        id: "sv",
+        title: "SV",
+        slug: "sv",
+        summary: "",
+        locale: "sv",
+        category_key: "support",
+        subcategory_key: null,
+        external_id: "faq-1",
+        published_at: null,
+        updated_at: "2026-01-02",
+        audiences: ["app_customer"],
+        audience_classification_status: "classified",
+        visibility_purposes: ["faq_display"],
+        program_scope: null,
+        workflow_status: "published",
+      },
+    ],
+    "no",
+  )?.locale,
+  "sv",
+);
 
 const decision = readFileSync(
   join(process.cwd(), "docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.sql"),

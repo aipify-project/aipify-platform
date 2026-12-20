@@ -194,11 +194,20 @@ export function AppPortalKnowledgePanel({
             </div>
           ) : null}
           {failed ? (
-            <PlatformEmptyState
-              title={labels.loadErrorTitle}
-              message={permissionDenied ? labels.loadErrorPermission : labels.loadErrorBody}
-              primaryAction={{ label: labels.retry, onClick: () => void load(0, false) }}
-            />
+            <div className="space-y-3">
+              <PlatformEmptyState
+                title={labels.loadErrorTitle}
+                message={permissionDenied ? labels.loadErrorPermission : labels.loadErrorBody}
+                primaryAction={{ label: labels.retry, onClick: () => void load(0, false) }}
+              />
+              <button
+                type="button"
+                className="inline-flex h-10 items-center rounded-lg bg-aipify-companion px-4 text-sm font-medium text-white"
+                onClick={() => openCompanion(labels.askCompanion)}
+              >
+                {labels.askCompanion}
+              </button>
+            </div>
           ) : null}
           {missingArticle && !failed ? (
             <PlatformEmptyState
