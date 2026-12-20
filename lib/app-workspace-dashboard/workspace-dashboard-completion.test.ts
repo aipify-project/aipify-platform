@@ -118,6 +118,7 @@ const panel = readFileSync(
 assert.match(panel, /shouldShowPartnerSection/);
 assert.match(panel, /workspaceModulesAreEmpty/);
 assert.match(panel, /CUSTOMER_CATALOG_ROUTE/);
+assert.match(panel, /pendingSellerApplication \? null/);
 assert.match(panel, /ticketsCountsPartial/);
 assert.match(panel, /AppEmptyState/);
 assert.match(panel, /variant="compact"/);

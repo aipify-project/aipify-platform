@@ -88,7 +88,13 @@ export async function loadWorkspaceDashboardBundle(input: {
   const tickets = buildWorkspaceTicketSummary({
     listPayload: ticketError ? null : ticketData,
     listError: ticketError?.message ?? null,
-    httpStatus: ticketError ? 403 : 200,
+    httpStatus: ticketError
+      ? /permission denied|subscription required|access denied|unauthorized|APP portal access denied/i.test(
+          ticketError.message ?? "",
+        )
+        ? 403
+        : 500
+      : 200,
   });
 
   const partner = buildWorkspacePartnerSummary({

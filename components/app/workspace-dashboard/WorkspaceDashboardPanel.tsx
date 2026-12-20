@@ -251,7 +251,7 @@ export function WorkspaceDashboardPanel({
                 );
               })}
             </ul>
-          ) : (
+          ) : bundle.pendingSellerApplication ? null : (
             <AppEmptyState
               variant="compact"
               title={labels.attentionEmptyTitle}
