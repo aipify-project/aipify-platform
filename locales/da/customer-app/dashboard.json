@@ -2864,7 +2864,7 @@
   "enterpriseReadinessEngine": {
     "title": "Virksomhedsberedskab",
     "subtitle": "Enterprise-sundhed, styring og udrulningsparathed.",
-    "loading": "Forbereder enterprise readiness overview…",
+    "loading": "Forbereder overblik over enterpriseparathed…",
     "engineTitle": "Motor for enterpriseparathed",
     "governance": "Styring",
     "deployments": "Udrulninger",
