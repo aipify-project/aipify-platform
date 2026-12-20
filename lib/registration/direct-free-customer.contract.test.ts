@@ -89,6 +89,52 @@ assert.match(verifyV3, /preserves_existing_license/);
 assert.match(recoveryV3, /preserved_suspended/);
 assert.match(recoveryV3, /on conflict \(tenant_id, module_key\) do update/);
 
+const sqlV4 = readFileSync(
+  "supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.sql",
+  "utf8",
+);
+const verifyV4 = readFileSync(
+  "supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.verify.sql",
+  "utf8",
+);
+const recoveryV4 = readFileSync(
+  "supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.recovery.sql",
+  "utf8",
+);
+assert.match(sqlV4, /_direct_free_uninitialized_module_eligible/);
+assert.match(sqlV4, /_direct_free_commercial_entitlement_present/);
+assert.match(sqlV4, /NULL plan alone is not eligibility/);
+assert.match(sqlV4, /initialized_uninitialized/);
+assert.match(sqlV4, /_irp_user_account_ok/);
+assert.match(sqlV4, /_core_customer_relation_denied/);
+assert.match(sqlV4, /answer_quota', 150/);
+assert.match(sqlV4, /on conflict \(tenant_id, module_key\) do nothing/);
+assert.doesNotMatch(sqlV4, /on conflict \(tenant_id, module_key\) do update/);
+assert.match(verifyV4, /null_plan_alone_not_eligibility/);
+assert.match(verifyV4, /initializes_eligible_uninitialized/);
+assert.doesNotMatch(verifyV4, /::regprocedure/);
+assert.match(recoveryV4, /Existing licensed accounts keep entitlement/);
+assert.match(recoveryV4, /drop function if exists public._direct_free_uninitialized_module_eligible/);
+assert.doesNotMatch(recoveryV4, /initialized_uninitialized/);
+
+const sqlV41 = readFileSync(
+  "supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.sql",
+  "utf8",
+);
+assert.match(sqlV41, /execute \$q\$/);
+assert.match(sqlV41, /to_regclass\('public.invoices'\) is not null then/);
+assert.doesNotMatch(
+  sqlV41,
+  /to_regclass\('public.invoices'\) is not null\s+and exists/,
+);
+assert.match(sqlV41, /NULL plan alone is not eligibility/);
+assert.match(sqlV41, /initialized_uninitialized/);
+assert.match(sqlV41, /insert into public.website_kompis_plan_events/);
+assert.match(
+  sqlV41,
+  /to_regclass\('public.website_kompis_plan_events'\) is not null then\s+execute \$q\$/,
+);
+
 const employeeV3 = readFileSync(
   "supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.sql",
   "utf8",
