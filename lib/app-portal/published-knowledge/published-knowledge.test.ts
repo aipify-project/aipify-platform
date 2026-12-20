@@ -206,4 +206,64 @@ assert.equal(
   noKnowledge.portalStructure.knowledge.footer,
   "Fant du ikke svaret? Kompis hjelper deg videre, eller du kan kontakte kundeservice.",
 );
+
+const localeHelp = {
+  no: {
+    assistant: "Kompis",
+    history: "Kundeservicehistorikk",
+    gettingStartedLoading: "Aipify forbereder oppsettet av arbeidsområdet ditt…",
+  },
+  sv: {
+    assistant: "Kompis",
+    history: "Kundservicehistorik",
+    gettingStartedLoading: "Aipify förbereder uppsättningen av din arbetsplats…",
+  },
+  da: {
+    assistant: "Kompis",
+    history: "Kundeservicehistorik",
+    gettingStartedLoading: "Aipify forbereder opsætningen af dit arbejdsområde…",
+  },
+  pl: {
+    assistant: "Buddy",
+    history: "Historia obsługi klienta",
+    gettingStartedLoading: "Aipify przygotowuje konfigurację przestrzeni roboczej…",
+  },
+  uk: {
+    assistant: "Buddy",
+    history: "Історія служби підтримки",
+    gettingStartedLoading: "Aipify готує налаштування робочого простору…",
+  },
+  es: {
+    assistant: "Buddy",
+    history: "Historial de atención al cliente",
+    gettingStartedLoading: "Aipify está preparando la configuración de tu espacio de trabajo…",
+  },
+} as const;
+
+for (const [locale, expected] of Object.entries(localeHelp)) {
+  const dict = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
+  ) as {
+    portalStructure: {
+      supportAssistant: { title: string; subtitle: string };
+      supportHistory: { title: string; breadcrumbSupport: string };
+      gettingStarted: { loading: string; breadcrumbSupport: string; tasks: { supportAssistant: string } };
+      pages?: { supportHistory?: { subtitle?: string } };
+    };
+  };
+  assert.equal(dict.portalStructure.supportAssistant.title, expected.assistant, locale);
+  assert.notEqual(dict.portalStructure.supportAssistant.title, "Support Assistant", locale);
+  assert.equal(dict.portalStructure.supportHistory.title, expected.history, locale);
+  assert.doesNotMatch(dict.portalStructure.supportHistory.breadcrumbSupport, /^Support$/);
+  assert.equal(dict.portalStructure.gettingStarted.loading, expected.gettingStartedLoading, locale);
+  assert.doesNotMatch(dict.portalStructure.gettingStarted.breadcrumbSupport, /^Support$/);
+  assert.doesNotMatch(dict.portalStructure.gettingStarted.tasks.supportAssistant, /Support Assistant/);
+  if (dict.portalStructure.pages?.supportHistory?.subtitle) {
+    assert.notEqual(
+      dict.portalStructure.pages.supportHistory.subtitle,
+      "Previous support requests and resolutions.",
+      locale,
+    );
+  }
+}
 console.log("published knowledge pass");

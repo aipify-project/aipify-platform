@@ -41,7 +41,7 @@
       "upgradeOptions": "Uppgraderingar",
       "knowledgeCenter": "Aipify kunskapscenter",
       "contactSupport": "Kontakta kundservice",
-      "supportHistory": "Supporthistorik",
+      "supportHistory": "Kundservicehistorik",
       "profile": "Profil",
       "preferences": "Inställningar",
       "security": "Säkerhet",
@@ -333,7 +333,7 @@
       "categoryUnknown": "Övrigt",
       "categories": {
         "faq": "Vanliga frågor",
-        "team": "Team",
+        "team": "Teamet",
         "guide": "Guider",
         "billing": "Abonnemang och betalning",
         "general": "Kom igång",
@@ -414,7 +414,7 @@
       },
       "supportHistory": {
         "title": "Kundservicehistorik",
-        "subtitle": "Previous support requests and resolutions."
+        "subtitle": "Tidigare kundserviceärenden och lösningar."
       },
       "profile": {
         "title": "Profil",
@@ -2048,28 +2048,28 @@
       "loadErrorContract": "Kundservice är tillfälligt otillgänglig. Försök igen."
     },
     "supportHistory": {
-      "eyebrow": "SUPPORT",
-      "title": "Supporthistorik",
-      "subtitle": "Granska lösta och stängda supportärenden för din organisation — med granskningsspår, filter och möjlighet att öppna igen vid behov.",
-      "loading": "Aipify läser in din supporthistorik…",
-      "breadcrumbSupport": "Support",
-      "breadcrumbHistory": "Supporthistorik",
-      "backToSupport": "Tillbaka till Support",
-      "createRequest": "Skapa supportförfrågan",
-      "principle": "Supporthistorik bevarar lösta ärenden för din organisation — transparenta granskningsspår, endast för din arbetsyta.",
-      "emptyTitle": "Inga historiska supportärenden ännu",
+      "eyebrow": "KUNDSERVICE",
+      "title": "Kundservicehistorik",
+      "subtitle": "Granska lösta och stängda kundserviceärenden för din organisation — med granskningsspår, filter och möjlighet att öppna igen vid behov.",
+      "loading": "Aipify läser in din kundservicehistorik…",
+      "breadcrumbSupport": "Kundservice",
+      "breadcrumbHistory": "Kundservicehistorik",
+      "backToSupport": "Tillbaka till Kundservice",
+      "createRequest": "Skapa kundserviceärende",
+      "principle": "Kundservicehistorik bevarar lösta ärenden för din organisation — transparenta granskningsspår, endast för din arbetsyta.",
+      "emptyTitle": "Inga historiska kundserviceärenden ännu",
       "emptyBody": "När ärenden är lösta, stängda eller arkiverade visas de här för din organisation.",
-      "emptyAction": "Skapa supportförfrågan",
-      "errorTitle": "Supporthistorik otillgänglig",
-      "errorBody": "Aipify kunde inte läsa in supporthistorik för din organisation. Bekräfta dina behörigheter och försök igen.",
+      "emptyAction": "Skapa kundserviceärende",
+      "errorTitle": "Kundservicehistorik otillgänglig",
+      "errorBody": "Aipify kunde inte läsa in kundservicehistorik för din organisation. Bekräfta dina behörigheter och försök igen.",
       "retry": "Försök igen",
       "backToOverview": "Tillbaka till Din översikt",
       "sections": {
         "overview": "Översikt",
         "filters": "Sök och filter",
         "cases": "Historiska ärenden",
-        "insights": "Supportinsikter",
-        "understanding": "Förstå supporthistorik"
+        "insights": "Kundserviceinsikter",
+        "understanding": "Förstå kundservicehistorik"
       },
       "overview": {
         "totalHistorical": "Historiska ärenden",
@@ -2113,7 +2113,7 @@
         "priority": "Prioritet",
         "category": "Kategori",
         "channel": "Kanal",
-        "assignee": "Tilldelad supportansvarig",
+        "assignee": "Tilldelad kundserviceansvarig",
         "module": "Relaterad modul"
       },
       "pagination": {
@@ -2125,11 +2125,11 @@
         "topCategories": "Toppkategorier",
         "reopenRate": "Andel återöppnade",
         "recentResolution": "Senaste lösning",
-        "noInsights": "Insikter visas när organisationen har ackumulerat lösta supportärenden."
+        "noInsights": "Insikter visas när organisationen har ackumulerat lösta kundserviceärenden."
       },
       "understanding": {
-        "title": "Vad är supporthistorik?",
-        "body": "Supporthistorik visar lösta, stängda, återöppnade och arkiverade ärenden för din organisation. Aktiva öppna ärenden finns under Supportförfrågningar.",
+        "title": "Vad är kundservicehistorik?",
+        "body": "Kundservicehistorik visar lösta, stängda, återöppnade och arkiverade ärenden för din organisation. Aktiva öppna ärenden finns under Kundservice.",
         "auditTitle": "Granskning och ansvar",
         "auditBody": "Varje statusändring och återöppning registreras i granskningsspåret. Organisationsdata förblir avgränsad till din tenant.",
         "reopenTitle": "Öppna ett ärende igen",
@@ -2165,89 +2165,89 @@
         "email": "E-post",
         "chat": "Chatt",
         "phone": "Telefon",
-        "assistant": "Supportassistent"
+        "assistant": "Kompis"
       },
       "detail": {
         "reopen": "Öppna ärende igen",
-        "reopenTitle": "Öppna supportärende igen",
+        "reopenTitle": "Öppna kundserviceärende igen",
         "reopenReason": "Anledning till återöppning",
         "reopenReasonPlaceholder": "Beskriv varför detta ärende behöver uppmärksamhet igen…",
         "reopenConfirm": "Bekräfta återöppning",
         "reopenCancel": "Avbryt",
-        "reopenSuccess": "Ärendet har öppnats igen. Organisationen kan följa förloppet under Supportförfrågningar.",
+        "reopenSuccess": "Ärendet har öppnats igen. Organisationen kan följa förloppet under Kundservice.",
         "resolution": "Lösning",
         "resolutionSummary": "Detta ärende markerades som löst eller stängt. Detaljerna nedan återspeglar senaste kända lösningstillstånd.",
-        "backToHistory": "Tillbaka till supporthistorik",
-        "backToRequests": "Tillbaka till supportförfrågningar"
+        "backToHistory": "Tillbaka till kundservicehistorik",
+        "backToRequests": "Tillbaka till kundservice"
       }
     },
     "supportAssistant": {
-      "title": "Support Assistant",
-      "subtitle": "Find answers from the Knowledge Center before creating a support request.",
-      "loading": "Aipify is searching the Knowledge Center…",
-      "emptyPrompt": "Ask Aipify Support anything about setup, billing, integrations or Business Packs.",
-      "searchPlaceholder": "Search setup, billing, integrations, Business Packs…",
-      "searchButton": "Search",
-      "suggestedTitle": "Suggested questions",
-      "answerTitle": "Guidance",
-      "stepsTitle": "Step-by-step",
-      "relatedTitle": "Related articles",
-      "stillNeedHelp": "Still need help?",
-      "createSupportRequest": "Create Support Request",
-      "noResults": "No matching articles found. Try a different search or create a support request.",
-      "principle": "Aipify Support Assistant helps you find guidance from approved Knowledge Center content. Human support remains available when you need it.",
+      "title": "Kompis",
+      "subtitle": "Hitta svar i kunskapscentret innan du skapar ett kundserviceärende.",
+      "loading": "Aipify söker i kunskapscentret…",
+      "emptyPrompt": "Fråga Kompis om installation, abonnemang, integrationer eller Business Packs.",
+      "searchPlaceholder": "Sök i installation, abonnemang, integrationer, Business Packs…",
+      "searchButton": "Sök",
+      "suggestedTitle": "Föreslagna frågor",
+      "answerTitle": "Vägledning",
+      "stepsTitle": "Steg för steg",
+      "relatedTitle": "Relaterade artiklar",
+      "stillNeedHelp": "Behöver du fortfarande hjälp?",
+      "createSupportRequest": "Skapa ärende",
+      "noResults": "Inga träffar. Prova en annan sökning eller skapa ett kundserviceärende.",
+      "principle": "Kompis hjälper dig att hitta vägledning från godkänt innehåll i kunskapscentret. Kundservice finns kvar när du behöver det.",
       "suggested": {
         "contactSupport": {
-          "title": "How do I contact Aipify Support?",
-          "summary": "Use the Support Request Center to reach Aipify with a clear summary of your question.",
-          "step1": "Open Support → Support Requests in the APP navigation.",
-          "step2": "Select the category that best matches your question.",
-          "step3": "Submit your request — your organization can track status and priority."
+          "title": "Hur kontaktar jag Aipify kundservice?",
+          "summary": "Använd kundservice för att nå Aipify med en tydlig sammanfattning av din fråga.",
+          "step1": "Öppna Kundservice i APP-menyn.",
+          "step2": "Välj den kategori som bäst matchar din fråga.",
+          "step3": "Skicka ärendet — organisationen kan följa status och prioritet."
         },
         "connectIntegration": {
-          "title": "How do I connect an integration?",
-          "summary": "Connect external platforms from APP Platform → Integrations with read-only access by default.",
-          "step1": "Open APP Platform → Integrations in the APP navigation.",
-          "step2": "Choose a platform and review the permission scopes Aipify requests.",
-          "step3": "Complete setup and test the connection before using it in your workspace."
+          "title": "Hur ansluter jag en integration?",
+          "summary": "Anslut externa plattformar från Integrationer, som standard med endast läsbehörighet.",
+          "step1": "Öppna Integrationer i APP-menyn.",
+          "step2": "Välj en plattform och granska de behörigheter Aipify begär.",
+          "step3": "Slutför installationen och testa anslutningen innan du använder den i arbetsytan."
         },
         "manageSubscription": {
-          "title": "How do I manage my subscription?",
-          "summary": "Review and manage your organization subscription under Billing in the APP navigation.",
-          "step1": "Open Billing → Subscription to view your current plan.",
-          "step2": "Review licensed modules and billing status for your organization.",
-          "step3": "Contact an owner or admin if plan changes require approval."
+          "title": "Hur hanterar jag mitt abonnemang?",
+          "summary": "Granska och hantera organisationens abonnemang under Abonnemang i APP-menyn.",
+          "step1": "Öppna Abonnemang för att se aktuell plan.",
+          "step2": "Granska licensierade moduler och faktureringsstatus för organisationen.",
+          "step3": "Kontakta ägare eller administratör om planändringar kräver godkännande."
         },
         "inviteTeamMembers": {
-          "title": "How do I invite team members?",
-          "summary": "Organization owners and admins manage team access from Organization → Team Members.",
-          "step1": "Open Organization → Team Members.",
-          "step2": "Review current members and organization roles.",
-          "step3": "Use invitation workflows when available — admins control workspace access."
+          "title": "Hur bjuder jag in teammedlemmar?",
+          "summary": "Organisationsägare och administratörer hanterar teamåtkomst från Teammedlemmar.",
+          "step1": "Öppna Teammedlemmar.",
+          "step2": "Granska nuvarande medlemmar och organisationsroller.",
+          "step3": "Använd inbjudan när det är tillgängligt — administratörer styr åtkomsten."
         },
         "installBusinessPack": {
-          "title": "How do I install a Business Pack?",
-          "summary": "Business Packs are licensed modules your organization can enable on top of your subscription.",
-          "step1": "Open Business Packs → Available Business Packs.",
-          "step2": "Review packs included in your subscription tier.",
-          "step3": "Install or enable packs — owners and admins manage licensing."
+          "title": "Hur installerar jag ett Business Pack?",
+          "summary": "Business Packs är licensierade moduler som organisationen kan aktivera utöver abonnemanget.",
+          "step1": "Öppna Produktbutik eller tillgängliga Business Packs.",
+          "step2": "Granska vilka paket som ingår i abonnemanget.",
+          "step3": "Installera eller aktivera paket — ägare och administratörer hanterar licenserna."
         },
         "upgradePlan": {
-          "title": "How do I upgrade my plan?",
-          "summary": "Compare plans and upgrade options under Billing → Upgrade Options.",
-          "step1": "Open Billing → Upgrade Options.",
-          "step2": "Compare capabilities included in each plan tier.",
-          "step3": "Complete upgrade with owner or admin approval when required."
+          "title": "Hur uppgraderar jag min plan?",
+          "summary": "Jämför planer och uppgraderingsalternativ under Abonnemang.",
+          "step1": "Öppna uppgraderingsalternativ.",
+          "step2": "Jämför det som ingår i varje plan.",
+          "step3": "Slutför uppgraderingen med godkännande från ägare eller administratör när det krävs."
         }
       },
       "faq": {
-        "title": "Support Assistant FAQ",
-        "whatIs": "What is Aipify Support Assistant?",
-        "whatIsAnswer": "Aipify Support Assistant helps customers find answers from the Knowledge Center before creating a support request.",
-        "replacesHuman": "Does Support Assistant replace human support?",
-        "replacesHumanAnswer": "No. The Support Assistant helps users find guidance faster, but customers can still create support requests when human assistance is needed.",
-        "canCreateRequest": "Can Support Assistant create a support request?",
-        "canCreateRequestAnswer": "The Support Assistant can help prepare support request context, but the user must confirm before a request is created."
+        "title": "Frågor om Kompis",
+        "whatIs": "Vad är Kompis?",
+        "whatIsAnswer": "Kompis hjälper dig att hitta svar i kunskapscentret innan du skapar ett kundserviceärende.",
+        "replacesHuman": "Ersätter Kompis kundservice?",
+        "replacesHumanAnswer": "Nej. Kompis hjälper dig att hitta vägledning snabbare, men du kan fortfarande skapa ett kundserviceärende när du behöver mänsklig hjälp.",
+        "canCreateRequest": "Kan Kompis skapa ett kundserviceärende?",
+        "canCreateRequestAnswer": "Kompis kan hjälpa dig att förbereda ärendet, men du måste bekräfta innan ärendet skapas."
       }
     },
     "successCenter": {
@@ -2464,148 +2464,148 @@
     "gettingStarted": {
       "title": "Sätt upp din Aipify-arbetsplats",
       "subtitle": "Slutför viktiga uppsättningssteg så att ditt team kan använda Aipify med trygghet.",
-      "loading": "Aipify is preparing your onboarding experience…",
+      "loading": "Aipify förbereder uppsättningen av din arbetsplats…",
       "emptyTitle": "Welcome to Aipify.",
       "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
       "emptyCta": "Start Onboarding",
       "principle": "Aipify guides adoption — your team decides pace and priorities.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
-        "adoption": "Adoption Insights",
-        "completed": "Completed Milestones",
-        "progress": "Onboarding Progress",
-        "nextAction": "Recommended Next Action",
-        "remaining": "Remaining Setup",
-        "understanding": "Understanding Onboarding"
+        "overview": "Översikt över uppsättningen",
+        "checklist": "Checklista för uppsättning",
+        "recommendations": "Rekommendationer från Aipify",
+        "milestones": "Milstolpar",
+        "adoption": "Användning av funktioner",
+        "completed": "Slutförda milstolpar",
+        "progress": "Framsteg i uppsättningen",
+        "nextAction": "Rekommenderad nästa åtgärd",
+        "remaining": "Återstående uppsättning",
+        "understanding": "Förstå uppsättningen"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Framsteg",
+        "status": "Status",
+        "nextSteps": "Nästa steg",
+        "advisory": "Uppsättningen visar obligatoriska steg för organisationen."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Inte påbörjad",
+        "inProgress": "Pågår",
+        "completed": "Slutförd"
       },
       "taskStatuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed",
-        "optional": "Optional",
-        "blocked": "Blocked"
+        "notStarted": "Inte påbörjad",
+        "inProgress": "Pågår",
+        "completed": "Slutförd",
+        "optional": "Valfri",
+        "blocked": "Blockerad"
       },
       "categories": {
-        "organization": "Organization Setup",
-        "team": "Team Setup",
-        "security": "Security Setup",
-        "integrations": "Integrations",
+        "organization": "Organisationsuppsättning",
+        "team": "Teamuppsättning",
+        "security": "Säkerhetsuppsättning",
+        "integrations": "Integrationer",
         "businessPacks": "Business Packs",
-        "knowledgeSupport": "Knowledge & Support"
+        "knowledgeSupport": "Kunskap och kundservice"
       },
       "tasks": {
-        "orgProfile": "Complete company profile",
-        "orgSettings": "Verify organization settings",
-        "orgLocalization": "Configure localization",
-        "teamInvite": "Invite first team member",
-        "teamAdminRoles": "Assign administrator roles",
-        "teamPermissions": "Review permissions",
-        "security2fa": "Enable two-factor authentication",
-        "securityAccess": "Review access controls",
-        "securityPreferences": "Configure security preferences",
-        "integrationConnect": "Connect first integration",
-        "integrationHealth": "Validate integration health",
-        "integrationSync": "Review synchronization status",
-        "packInstall": "Install first Business Pack",
-        "packReview": "Review Business Pack capabilities",
-        "packConfigure": "Configure Business Pack settings",
-        "knowledgeExplore": "Explore Knowledge Center",
-        "supportAssistant": "Review Support Assistant",
-        "supportContact": "Learn how to contact Aipify Support"
+        "orgProfile": "Slutför företagsprofilen",
+        "orgSettings": "Kontrollera organisationsinställningarna",
+        "orgLocalization": "Konfigurera språk och lokalisering",
+        "teamInvite": "Bjud in första teammedlemmen",
+        "teamAdminRoles": "Tilldela administratörsroller",
+        "teamPermissions": "Granska behörigheter",
+        "security2fa": "Aktivera tvåfaktorsautentisering",
+        "securityAccess": "Granska åtkomstkontroller",
+        "securityPreferences": "Konfigurera säkerhetsinställningar",
+        "integrationConnect": "Anslut första integrationen",
+        "integrationHealth": "Kontrollera integrationsstatus",
+        "integrationSync": "Granska synkroniseringsstatus",
+        "packInstall": "Installera första Business Pack",
+        "packReview": "Granska Business Pack-möjligheter",
+        "packConfigure": "Konfigurera Business Pack-inställningar",
+        "knowledgeExplore": "Utforska kunskapscentret",
+        "supportAssistant": "Se hur Kompis kan hjälpa",
+        "supportContact": "Lär dig hur du kontaktar kundservice"
       },
       "recommendations": {
-        "inviteAdmins": "Invite additional administrators to strengthen organizational governance.",
-        "enable2fa": "Enable two-factor authentication to protect your workspace.",
-        "installFirstPack": "Install your first Business Pack to unlock operational capabilities.",
-        "reviewSupportAssistant": "Review Support Assistant capabilities to find answers faster.",
-        "exploreExecutiveInsights": "Explore Executive Insights for a concise organizational overview."
+        "inviteAdmins": "Bjud in fler administratörer för att stärka styrningen i organisationen.",
+        "enable2fa": "Aktivera tvåfaktorsautentisering för att skydda arbetsplatsen.",
+        "installFirstPack": "Installera första Business Pack för att låsa upp operativa möjligheter.",
+        "reviewSupportAssistant": "Se hur Kompis kan hjälpa dig att hitta svar snabbare.",
+        "exploreExecutiveInsights": "Utforska ledningsinsikter för en kort översikt av organisationen."
       },
       "milestones": {
-        "orgSetupComplete": "Congratulations! Your organization setup is complete.",
-        "firstIntegration": "Your first integration is active.",
-        "onboardingComplete": "You've completed onboarding."
+        "orgSetupComplete": "Organisationsuppsättningen är slutförd.",
+        "firstIntegration": "Den första integrationen är aktiv.",
+        "onboardingComplete": "Uppsättningen är slutförd."
       },
       "adoption": {
-        "featuresExplored": "Features explored",
-        "featuresNotDiscovered": "Features not yet discovered",
-        "suggestedPacks": "Suggested Business Packs",
-        "nextActions": "Recommended next actions",
-        "explored": "Features explored",
-        "recommended": "Recommended to explore",
-        "noneExplored": "No adoption features recorded yet.",
-        "noneRecommended": "No additional features recommended right now."
+        "featuresExplored": "Utforskade funktioner",
+        "featuresNotDiscovered": "Funktioner som inte är utforskade",
+        "suggestedPacks": "Föreslagna Business Packs",
+        "nextActions": "Nästa åtgärder",
+        "explored": "Utforskade funktioner",
+        "recommended": "Rekommenderat att utforska",
+        "noneExplored": "Ingen funktionsanvändning är registrerad ännu.",
+        "noneRecommended": "Inga fler funktioner rekommenderas just nu."
       },
       "faq": {
-        "title": "Getting Started FAQ",
-        "whatIs": "What is Getting Started?",
-        "whatIsAnswer": "Getting Started helps organizations configure Aipify correctly and accelerate adoption through guided onboarding.",
-        "requiredSteps": "Do I need to complete every onboarding step?",
-        "requiredStepsAnswer": "Some onboarding steps are optional, while others help improve security, collaboration and long-term success.",
-        "revisit": "Can onboarding be revisited later?",
-        "revisitAnswer": "Yes. Organizations can return to Getting Started at any time to complete remaining setup tasks."
+        "title": "Frågor om Kom igång",
+        "whatIs": "Vad är Kom igång?",
+        "whatIsAnswer": "Kom igång hjälper organisationer att konfigurera Aipify korrekt och komma igång med vägledd uppsättning.",
+        "requiredSteps": "Måste jag slutföra varje uppsättningssteg?",
+        "requiredStepsAnswer": "Vissa uppsättningssteg är valfria, medan andra stärker säkerhet, samarbete och långsiktig framgång.",
+        "revisit": "Kan uppsättningen tas upp igen senare?",
+        "revisitAnswer": "Ja. Organisationer kan återvända till Kom igång när som helst för att slutföra återstående uppsättningssteg."
       },
       "actions": {
-        "markComplete": "Mark complete",
+        "markComplete": "Markera som slutförd",
         "dismissMilestone": "Dismiss",
-        "open": "Open",
-        "hide": "Hide",
-        "startCourse": "Start"
+        "open": "Öppna",
+        "hide": "Dölj",
+        "startCourse": "Starta"
       },
       "eyebrow": "KOM IGÅNG",
-      "breadcrumbSupport": "Support",
+      "breadcrumbSupport": "Kundservice",
       "breadcrumbGettingStarted": "Kom igång",
-      "backToSupport": "Tillbaka till Support",
+      "backToSupport": "Tillbaka till kundservice",
       "progress": {
-        "percentComplete": "Setup completion",
-        "stepsCompleted": "Applicable steps",
-        "workflowState": "Workflow state",
-        "lastUpdated": "Last updated",
-        "continueSetup": "Continue setup",
-        "advisory": "Progress reflects required setup tasks for your organization. Optional steps help you explore additional value."
+        "percentComplete": "Slutförd uppsättning",
+        "stepsCompleted": "Tillämpliga steg",
+        "workflowState": "Status",
+        "lastUpdated": "Senast uppdaterad",
+        "continueSetup": "Fortsätt uppsättningen",
+        "advisory": "Framstegen visar obligatoriska uppsättningssteg för organisationen. Valfria steg hjälper dig att utforska mer värde."
       },
       "workflowStates": {
-        "notStarted": "Not started",
-        "inProgress": "In progress",
-        "requiresAttention": "Requires attention",
-        "completed": "Completed",
-        "blocked": "Blocked"
+        "notStarted": "Inte påbörjad",
+        "inProgress": "Pågår",
+        "requiresAttention": "Kräver uppmärksamhet",
+        "completed": "Slutförd",
+        "blocked": "Blockerad"
       },
       "taskPriorities": {
-        "required": "Required",
-        "recommended": "Recommended",
-        "optional": "Optional"
+        "required": "Obligatorisk",
+        "recommended": "Rekommenderad",
+        "optional": "Valfri"
       },
       "understanding": {
-        "revisit": "Can onboarding be revisited later?",
-        "revisitAnswer": "Yes. Organizations can return to Getting Started at any time to complete remaining setup tasks.",
-        "progressMeaning": "How is progress calculated?",
-        "progressMeaningAnswer": "Progress counts completed applicable setup steps against the total required for your organization plan and enabled capabilities.",
-        "permissions": "Who can update onboarding?",
-        "permissionsAnswer": "Organization owners and administrators can start onboarding, mark manual steps, and dismiss milestone celebrations."
+        "revisit": "Kan uppsättningen tas upp igen senare?",
+        "revisitAnswer": "Ja. Organisationer kan återvända till Kom igång när som helst för att slutföra återstående uppsättningssteg.",
+        "progressMeaning": "Hur beräknas framstegen?",
+        "progressMeaningAnswer": "Framstegen räknar slutförda tillämpliga uppsättningssteg mot totalen som krävs för organisationens plan och aktiverade funktioner.",
+        "permissions": "Vem kan uppdatera uppsättningen?",
+        "permissionsAnswer": "Ägare och administratörer kan starta uppsättning, markera manuella steg och avfärda milstolpefiranden."
       },
       "empty": {
-        "title": "Start your workspace setup",
-        "body": "Aipify will guide your organization through essential configuration so your team can begin creating value.",
-        "action": "Start onboarding"
+        "title": "Starta uppsättningen av arbetsplatsen",
+        "body": "Aipify vägleder organisationen genom nödvändig konfiguration så att teamet kan börja skapa värde.",
+        "action": "Starta uppsättningen"
       },
       "error": {
-        "title": "Getting Started unavailable",
-        "body": "Aipify could not load onboarding for your organization. Confirm your permissions and try again.",
-        "retry": "Try again"
+        "title": "Kom igång är otillgängligt",
+        "body": "Aipify kunde inte läsa in uppsättningen för organisationen. Bekräfta dina behörigheter och försök igen.",
+        "retry": "Försök igen"
       }
     },
     "capabilityCenter": {
