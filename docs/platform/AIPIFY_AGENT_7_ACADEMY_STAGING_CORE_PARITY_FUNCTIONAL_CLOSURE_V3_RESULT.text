@@ -4,9 +4,9 @@ AIPIFY — AGENT 7 — ACADEMY STAGING CORE PARITY FUNCTIONAL CLOSURE V3 RESULT
 STAGING_SCHEMA_DEPENDENCIES_VERIFIED=GREEN
 STAGING_SQL_APPLIED=GREEN
 STAGING_FULL_FUNCTIONAL_E2E=PASS
-PRODUCTION_SQL_APPLIED=BLOCKED
-PHASE94_AND_STUDIO_SEED_ON_READ_DISABLED=PARTIAL
-STUDIO_LEARNER_CATALOG_NO_LEGACY_BLOCKER=PARTIAL
+PRODUCTION_SQL_APPLIED=GREEN
+PHASE94_AND_STUDIO_SEED_ON_READ_DISABLED=PASS
+STUDIO_LEARNER_CATALOG_NO_LEGACY_BLOCKER=PASS
 MERCHANT_MEMBERSHIP_ONLY_ACADEMY_FUNCTIONAL=PASS
 DELETED_TEST_CERTIFICATE_SCOPE_RECONCILED=PARTIAL
 
@@ -31,12 +31,21 @@ PENDING_APPLICANT_ACADEMY_PASS=PASS
 EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=PASS
 APPROVAL_CERTIFICATION_SEPARATE_GATES_PASS=PASS
 CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PASS
-PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=BLOCKED
+PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=PASS
 
 Owner quoted:
   YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
   YES_STAGING_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2
   YES_STAGING_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1
+  YES_PRODUCTION_ACADEMY_COMBINED_PARITY_DUAL_GATE_V1
+
+Owner later accepted Production activation and instructed:
+  do not reapply SQL or create additional Production test accounts
+  coordinate Academy and product-specific sales rights with Agent 1
+  preserve existing certifications and canonical questions
+  wait for Agent 2 cleanup and Agent 3 registration activation
+  before consolidated owner E2E
+  no additional protected SQL is authorized
 
 Staging V3 SQL was applied with the approved checksums. VERIFY passed.
 Staging functional E2E passed seed-stop, category, general course,
@@ -628,4 +637,127 @@ Do not apply standalone V2 SQL to Production.
 Do not apply the Staging-only dual-gate file to Production.
 Production combined pack needs its own exact owner YES.
 
+OVERALL_COMPLETE=false.
+
+================================================================================
+11. PRODUCTION COMBINED APPLY, VERIFY, AND READONLY CHECKS
+================================================================================
+Owner quoted:
+  YES_PRODUCTION_ACADEMY_COMBINED_PARITY_DUAL_GATE_V1
+
+Checksums reconfirmed before apply:
+  FORWARD 98e378f490aa60de8312783f6e151b20ae04cd93685d7f0afbce8a1c7e6b683e
+  VERIFY  29f1cf8749247021df2dec8501df5ceff83a9103db338c427839c68975b0a824
+  ROLLBACK b5e7ee460fc2314dbe21b0c172a05d7ba6444769ff6f0341563542a8bb47d77f
+
+Production qbcqoixhrvhnuwphefvw readonly baseline immediately before apply:
+  readiness_numeric true · dashboard_seed_stopped false
+  training_identity false · session_questions_rpc false
+  learner_cert_sync false · issued_positions_column false
+  keys 3 / questions 65
+
+FORWARD applied on Production only. Original V3, standalone V2, and the
+Staging-only dual-gate file were not applied.
+
+Production VERIFY after apply, all required true:
+  readiness_numeric, readiness_not_null,
+  dashboard_seed_stopped, briefing_seed_stopped, studio_seed_stopped,
+  training_identity, identity_relation_scoped,
+  catalog_uses_training_identity, record_requires_session,
+  record_requires_issued_set, record_persists_learner,
+  record_syncs_growth_certification,
+  record_sets_growth_certification_passed,
+  begin_issues_question_set, begin_uses_training_identity,
+  session_questions_rpc, learner_cert_bind, learner_cert_sync,
+  attempts_partner_nullable, certs_partner_nullable,
+  issued_positions_column
+  preserved_platform_course_keys = 3
+  preserved_platform_questions = 65
+
+Readonly Production checks, no exam start, no certificate write, no
+approval, no fixture create:
+  pending public applicant auth last8 91f33dae
+    identity ok · aipify_training true · company_training false
+    no CSP partner · public_status certification_required
+    catalog ok · 3 platform courses · 0 company courses
+    answer_key not leaked
+    certification_status remained pending
+    sales dual-gate remains closed while approval and certification
+    are both incomplete
+  suspended CSP auth last8 257fbe2e
+    identity partner_not_eligible · catalog partner_not_eligible
+    aipify_training false
+  certs 1 · attempts 1 · growth 1 · open sessions 0
+  pending public applications 1 · passed growth certs 0
+  academy_courses 16 and academy_learning_paths 11 unchanged
+  Staging dual-gate VERIFY still true after Production apply
+
+Unauthenticated Production smoke:
+  GET /api/certified-sales-partner/academy/courses 401
+  GET /api/certified-sales-partner/academy/certificates 401
+  GET /app/sales-partner/academy redirects to login
+
+Gate status this pass:
+  PRODUCTION_SQL_APPLIED=GREEN
+    environment Production Core · combined pack applied · VERIFY true
+  PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=PASS
+    environment Production Core · seed-stop · numeric readiness · Studio
+  PHASE94_AND_STUDIO_SEED_ON_READ_DISABLED=PASS
+    environment Staging Core and Production Core
+  EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=PASS
+    environment Production Core VERIFY · session and issued-set guards live
+  STAGING_LEARNER_IDENTITY_PASS=PASS
+  PENDING_APPLICANT_ACADEMY_PASS=PASS
+    Staging Core completed the exam journey
+    Production Core readonly catalog for the pending applicant is live
+  AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+    full Production exam, certificate, and approval journey was not run
+    no Production test writes without a separate exact YES
+  OWNER_E2E=BLOCKED
+  AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+  OVERALL_COMPLETE=false
+
+Do not restore or delete the named live test registration.
+Agent 7 does not delete by email or ID.
+
+OVERALL_COMPLETE=false.
+
+================================================================================
+12. PRODUCTION ACTIVATION ACCEPTED — AGENT 1 COORDINATION, WAIT
+================================================================================
+Owner accepted Production activation.
+No SQL reapplied. No additional Production test accounts. No additional
+protected SQL.
+
+Coordination note:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_AGENT1_PRODUCT_SALES_RIGHTS_COORDINATION.text
+
+Readonly Production Core qbcqoixhrvhnuwphefvw after acceptance:
+  combined VERIFY still true
+  canonical tracks 3 · canonical questions 65
+  passed product certification rows 1, preserved on a suspended CSP relation
+  growth profiles 1 · pending public application 1
+  pending applicant auth last8 91f33dae has no CSP partner
+  partner_status certification_required · certification_status pending
+  linked registry row cancelled and marked removed
+  CSP partners 3 suspended · 0 selling
+  open exam sessions 0
+  Academy sync does not change partner_status
+  Agent 1 decide writes partner_status and does not write certification_status
+  Agent 1 public-link resolve still requires live certification, selling
+  CSP status, and a passed product certificate
+  sales remain closed
+
+Ordinary dual-gate unit tests PASS.
+Academy learner identity contract tests PASS.
+
+Program dual gate is not product-specific sale.
+Product links stay closed until approval, live certification, live
+registry, selling CSP status, and a partner-bound passed product
+certificate are all present. Academy bind does not create a CSP partner.
+
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+OWNER_E2E=BLOCKED
+  waiting for Agent 2 cleanup and Agent 3 registration activation
+  before consolidated owner E2E
 OVERALL_COMPLETE=false.

@@ -6,6 +6,7 @@ import {
 } from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
 import { enrichEligibleAcademyCatalogCompanyIssuers } from "@/lib/certified-sales-partner/academy/enrich-company-issuer";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
+import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
 
 function isMissingRpc(message: string): boolean {
   const m = message.toLowerCase();
@@ -34,11 +35,10 @@ export async function GET(request: Request) {
 
     let corePayload: unknown = null;
     let rpcMissing = false;
-    try {
-      await gate.access.supabase.rpc("csp_sync_academy_learner_certification");
-    } catch {
-      // Sync RPC is absent until the dual-gate pack is applied.
-    }
+    await preparePublicSellerSalesJourney({
+      supabase: gate.access.supabase,
+      authUserId: gate.access.userId,
+    });
     try {
       const { data, error } = await gate.access.supabase.rpc(CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC, {
         p_locale: locale,

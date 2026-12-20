@@ -6,6 +6,7 @@ import {
   userHasCspPartnerAccess,
 } from "@/lib/certified-sales-partner/partner-access";
 import { parsePartnersPortalAccess } from "@/lib/partners-portal";
+import { publicSellerApprovedPortalAccess } from "@/lib/platform/public-seller-canonical-csp";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
@@ -37,6 +38,14 @@ export async function GET() {
 
     if (!growthResult.error && isGrowthPortalAccessGranted(growthResult.data)) {
       return NextResponse.json(parsePartnersPortalAccess(growthResult.data));
+    }
+
+    if (await publicSellerApprovedPortalAccess(user.id)) {
+      return NextResponse.json({
+        has_access: true,
+        role: "growth_partner",
+        access_source: "growth",
+      });
     }
 
     if (isCspPartnerPortalStatusAllowed(cspStatus)) {

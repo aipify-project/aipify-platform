@@ -22,6 +22,7 @@ const PENDING_STATUSES = new Set([
   "needs_information",
   "pending",
   "applied",
+  "certification_required",
 ]);
 
 const APPROVED_NOT_CERT_STATUSES = new Set(["approved", "in_academy"]);

@@ -63,6 +63,10 @@ assert.equal(
   "application_pending",
 );
 assert.equal(
+  resolveSellerAipifyLifecycle({ partnerStatus: "certification_required" }),
+  "application_pending",
+);
+assert.equal(
   resolveSellerAipifyLifecycle({ partnerStatus: "approved" }),
   "approved_not_certified",
 );

@@ -8,6 +8,7 @@ assert.match(src, /GROWTH_RPC_BUDGET_MS/);
 assert.match(src, /CSP_STATUS_BUDGET_MS/);
 assert.match(src, /withBudget/);
 assert.match(src, /get_growth_portal_access/);
+assert.match(src, /publicSellerApprovedPortalAccess/);
 assert.match(src, /fetchCspPartnerStatusForAuthUser/);
 assert.match(src, /must not mark an active CSP seller unavailable/);
 // Must not use a single Promise.all that waits unbounded on growth before CSP.

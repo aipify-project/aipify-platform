@@ -24,6 +24,7 @@ import {
   recordPublicFormDuplicate,
 } from "@/lib/public-forms/bot-protection";
 import { createClient } from "@/lib/supabase/server";
+import { ensureCanonicalCspPartnerForPublicSeller } from "@/lib/platform/public-seller-canonical-csp";
 
 const GENERIC_SIGNUP_ERROR = "Something went wrong. Please try again.";
 
@@ -150,6 +151,7 @@ export async function POST(request: Request) {
     const ok = result.ok === true;
     if (ok) {
       recordPublicFormDuplicate("growth-partner-signup", email);
+      await ensureCanonicalCspPartnerForPublicSeller({ supabase, authUserId: user.id });
     }
     const organizationId = typeof result.organization_id === "string" ? result.organization_id : null;
     const profileId = typeof result.profile_id === "string" ? result.profile_id : null;

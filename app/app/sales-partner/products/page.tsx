@@ -68,6 +68,7 @@ export default async function SalesPartnerProductsAdminPage() {
         trackingReady={catalog.coreReady || merchantCatalog.products.length > 0 || authorizedCompanies.length > 0}
         generalReferralToken={catalog.generalReferralToken}
         referralChannel={catalog.referralChannel}
+        referralPathStyle={catalog.referralPathStyle}
         products={[...catalog.products, ...merchantCatalog.products]}
         promoteAllowedByProductKey={{
           ...catalog.promoteAllowedByProductKey,

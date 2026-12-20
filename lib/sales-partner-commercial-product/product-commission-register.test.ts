@@ -426,6 +426,36 @@ assert.ok(
 }
 
 {
+  const growth = buildSellerSalesProductsModel({
+    sellerActive: true,
+    trackingReady: true,
+    generalReferralToken: "north-studio",
+    referralChannel: "referral_link",
+    referralPathStyle: "growth",
+    promoteAllowedByProductKey: { kompis_web: true },
+    products: [
+      {
+        id: "kompis_web::standard::month",
+        draft: {
+          ...defaultProductCommissionDraft(),
+          productName: "Buddy Web",
+          publicationStatus: "published",
+          referencePriceMajor: 0,
+          fixedAmountMajor: 0,
+          mode: "fixed",
+          currency: "NOK",
+        },
+      },
+    ],
+  });
+  assert.equal(
+    growth.rows[0]?.productLinkPath,
+    "/p/north-studio/kompis_web?channel=referral_link&variant=standard&interval=month",
+  );
+  assert.equal(growth.rows[0]?.canPromote, true);
+}
+
+{
   const blocked = buildSellerSalesProductsModel({
     sellerActive: true,
     trackingReady: true,

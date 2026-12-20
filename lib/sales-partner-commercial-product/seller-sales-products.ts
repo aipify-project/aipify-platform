@@ -263,6 +263,8 @@ export function buildSellerSalesProductsModel(input: {
   generalReferralToken: string | null;
   /** Core channel_origin for the issued link — defaults to referral_link. */
   referralChannel?: string | null;
+  /** Growth public sellers copy `/p/{slug}/{product}` instead of `/r/{token}/p/...`. */
+  referralPathStyle?: "csp" | "growth" | "merchant";
   products: SellerSalesProductInput[];
   /** When set, overrides canPromote after token check (certification / publication gates). */
   promoteAllowedByProductKey?: Record<string, boolean>;
@@ -368,6 +370,12 @@ export function buildSellerSalesProductsModel(input: {
           variantKey: variantKey ?? undefined,
           billingInterval: billingInterval ?? undefined,
         }) ?? "";
+    } else if (token && mayIssueLink && input.referralPathStyle === "growth") {
+      const qs = new URLSearchParams();
+      qs.set("channel", channel);
+      if (variantKey) qs.set("variant", variantKey);
+      if (billingInterval) qs.set("interval", billingInterval);
+      productLinkPath = `/p/${encodeURIComponent(token)}/${encodeURIComponent(productKey)}?${qs.toString()}`;
     } else if (token && mayIssueLink) {
       const qs = new URLSearchParams();
       if (variantKey) qs.set("variant", variantKey);

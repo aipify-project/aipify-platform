@@ -4,6 +4,7 @@ import {
   countPublicSellerApplicationsToReview,
   publicSellerApplicationNeedsReview,
   publicSellerRegistryBlocksApproval,
+  publicSellerProductSalesRightsGranted,
   publicSellerSalesRightsGranted,
 } from "./public-seller-application-review";
 
@@ -31,6 +32,61 @@ test("sales rights stay closed until both approval and certification are present
   assert.equal(publicSellerSalesRightsGranted("approved", "expired"), false);
   assert.equal(publicSellerSalesRightsGranted("approved", "revoked"), false);
   assert.equal(publicSellerSalesRightsGranted("suspended", "certified"), false);
+});
+
+test("product sales rights open only after approval, certification, selling CSP, and a passed product certificate, regardless of order", () => {
+  const closed = {
+    partnerStatus: "approved",
+    certificationStatus: "pending",
+    cspStatus: "active",
+    productCertificationStatus: "passed",
+  };
+  assert.equal(publicSellerProductSalesRightsGranted(closed), false);
+  assert.equal(
+    publicSellerProductSalesRightsGranted({
+      partnerStatus: "certification_required",
+      certificationStatus: "passed",
+      cspStatus: "active",
+      productCertificationStatus: "passed",
+    }),
+    false,
+  );
+  assert.equal(
+    publicSellerProductSalesRightsGranted({
+      partnerStatus: "approved",
+      certificationStatus: "passed",
+      cspStatus: "under_review",
+      productCertificationStatus: "passed",
+    }),
+    false,
+  );
+  assert.equal(
+    publicSellerProductSalesRightsGranted({
+      partnerStatus: "approved",
+      certificationStatus: "passed",
+      cspStatus: "active",
+      productCertificationStatus: "pending",
+    }),
+    false,
+  );
+  assert.equal(
+    publicSellerProductSalesRightsGranted({
+      partnerStatus: "approved",
+      certificationStatus: "passed",
+      cspStatus: "active",
+      productCertificationStatus: "passed",
+    }),
+    true,
+  );
+  assert.equal(
+    publicSellerProductSalesRightsGranted({
+      partnerStatus: "approved",
+      certificationStatus: "certified",
+      cspStatus: "certified",
+      productCertificationStatus: "passed",
+    }),
+    true,
+  );
 });
 
 test("cancelled, archived, suspended, deleted, or removed registry records block approval", () => {

@@ -1,3 +1,5 @@
+import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
+
 /** Existing public seller application statuses that still need a Platform decision. */
 export const PUBLIC_SELLER_REVIEW_STATUSES = [
   "certification_required",
@@ -69,6 +71,30 @@ export function publicSellerSalesRightsGranted(
   const partner = (partnerStatus ?? "").trim().toLowerCase();
   if (BLOCKED.has(partner)) return false;
   return publicSellerProgramApproved(partner) && publicSellerCertificationComplete(certificationStatus);
+}
+
+/**
+ * Product sale rights are order-independent: approval and certification may
+ * complete in either order. A selling CSP partner and that product's passed
+ * certificate are still required before a public product link can open.
+ */
+export function publicSellerProductSalesRightsGranted(input: {
+  partnerStatus?: string | null;
+  certificationStatus?: string | null;
+  cspStatus?: string | null;
+  productCertificationStatus?: string | null;
+}): boolean {
+  if (!publicSellerSalesRightsGranted(input.partnerStatus, input.certificationStatus)) {
+    return false;
+  }
+  if (!isCspPublicSellingStatus(input.cspStatus)) return false;
+  return (input.productCertificationStatus ?? "").trim().toLowerCase() === "passed";
+}
+
+export function isGrowthPartnerPublicSlug(value: string | null | undefined): boolean {
+  const slug = (value ?? "").trim().toLowerCase();
+  if (!slug || slug.startsWith("csp-")) return false;
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 }
 
 export function countPublicSellerApplicationsToReview(
