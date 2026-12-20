@@ -19,7 +19,8 @@ https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea82
 https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_drop_state.sql
 https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4.recovery.sql
 https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
-Pack commit: pending until this pack revision is pushed.
+Pack commit: 62640f0a8800c45ea998a4b31a6ae8d5c766a083
+https://github.com/aipify-project/aipify-platform/blob/62640f0a8800c45ea998a4b31a6ae8d5c766a083/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V4_YES_PACK.text
 
 Apply order:
 1. Prepare V4 state, snapshot customer/organization foreign keys, delete unused fixture trust audit rows
