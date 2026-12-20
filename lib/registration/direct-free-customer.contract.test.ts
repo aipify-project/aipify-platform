@@ -117,6 +117,24 @@ assert.match(recoveryV4, /Existing licensed accounts keep entitlement/);
 assert.match(recoveryV4, /drop function if exists public._direct_free_uninitialized_module_eligible/);
 assert.doesNotMatch(recoveryV4, /initialized_uninitialized/);
 
+const sqlV41 = readFileSync(
+  "supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.sql",
+  "utf8",
+);
+assert.match(sqlV41, /execute \$q\$/);
+assert.match(sqlV41, /to_regclass\('public.invoices'\) is not null then/);
+assert.doesNotMatch(
+  sqlV41,
+  /to_regclass\('public.invoices'\) is not null\s+and exists/,
+);
+assert.match(sqlV41, /NULL plan alone is not eligibility/);
+assert.match(sqlV41, /initialized_uninitialized/);
+assert.match(sqlV41, /insert into public.website_kompis_plan_events/);
+assert.match(
+  sqlV41,
+  /to_regclass\('public.website_kompis_plan_events'\) is not null then\s+execute \$q\$/,
+);
+
 const employeeV3 = readFileSync(
   "supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.sql",
   "utf8",
