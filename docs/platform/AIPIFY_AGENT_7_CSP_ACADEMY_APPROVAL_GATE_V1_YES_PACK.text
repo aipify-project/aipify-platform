@@ -1,11 +1,12 @@
 AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
 Agent 7 CSP Academy Approval Gate V1
-20 December 2026 | STAGING FORWARD APPLIED — PRODUCTION NOT APPLIED
+20 December 2026 | STAGING AND PRODUCTION FORWARD APPLIED
 
 This assignment is not a SQL YES. Ordinary Academy gates ship separately.
 Staging FORWARD was applied after the owner quoted
-YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1. Do not reapply that unchanged
-FORWARD. Production remains unapplied until a later exact Production YES.
+YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1. Production FORWARD was applied
+after the owner quoted YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1.
+Do not reapply that unchanged FORWARD.
 
 Do not reapply:
   YES_PRODUCTION_ACADEMY_COMBINED_PARITY_DUAL_GATE_V1
@@ -96,10 +97,12 @@ Corrected AUTHZ PLAN:
   1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a
   https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
 
-YES PACK and STAGING RESULT hashes and pinned links are recorded in
+YES PACK and RESULT hashes and pinned links are recorded in
 docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_APPROVAL_GATE_V1_STAGING_RESULT.text
+and
+docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_APPROVAL_GATE_V1_PRODUCTION_RESULT.text
 after the documentation commit is pushed. Recalculate SHA256 from the
-committed remote files before quoting Production YES.
+committed remote files before quoting any later YES.
 
 SCOPE
   Staging auedugihkduoaikfusqe first
@@ -130,3 +133,21 @@ STAGING PLAN AFTER YES
 8) Confirm Production remains unapplied.
 9) Only then request YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
    and, after Production V7 VERIFY, YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1.
+
+================================================================================
+PRODUCTION PLAN AFTER YES
+================================================================================
+1) Recalculate committed hashes.
+2) Confirm Staging CSP VERIFY and corrected authz already passed.
+3) Confirm Production V7 VERIFY already passed.
+4) Readonly preflight: Production questions=65 and CSP helper still trains
+   applied and certification_required.
+5) Apply FORWARD only to Production with explicit
+   --project qbcqoixhrvhnuwphefvw.
+6) Run VERIFY. Confirm pending statuses are absent from the helper body.
+7) Readonly safety: helper evaluation trains only approved, active,
+   certified, in_academy; questions, courses, certificates, exam, and
+   V7 objects preserved. CSP partner status counts unchanged.
+8) No Production test writes. Do not run the Staging authz mutation plan
+   against Production.
+9) Do not approve the pending seller application.
