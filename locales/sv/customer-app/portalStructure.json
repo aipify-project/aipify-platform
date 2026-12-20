@@ -9,9 +9,9 @@
       "support": "Kundservice",
       "account": "Konto",
       "appPlatform": "Plattform",
-      "intelligence": "Intelligence",
+      "intelligence": "Insikt",
       "tasksAndOperations": "Uppgifter och drift",
-      "aipifyIntelligence": "Aipify Intelligence",
+      "aipifyIntelligence": "Aipify Insikt",
       "integrations": "Integrationer",
       "kompisWeb": "Kompis Web",
       "productsAndSubscription": "Produkter och abonnemang",
@@ -182,7 +182,7 @@
       "businessPackStatus": "Business Pack status",
       "tasksAttention": "Uppgifter som kräver uppmärksamhet",
       "recommendedActions": "Rekommenderade åtgärder",
-      "notifications": "Notifications",
+      "notifications": "Aviseringar",
       "sinceLastLogin": "Sedan Last Login",
       "importantUpdates": "Viktiga uppdateringar",
       "completedActions": "Slutförda åtgärder",
@@ -192,7 +192,7 @@
       "openModule": "Visa fullständig sammanfattning",
       "portalModules": "APP-moduler",
       "activeMembers": "Aktiva medlemmar",
-      "plan": "Plan",
+      "plan": "Paket",
       "status": "Status"
     },
     "foundation": {
@@ -1923,10 +1923,10 @@
       "back": "Tilbake",
       "backToInbox": "Tillbaka till inkorg",
       "notFound": "Ärendet hittades inte.",
-      "reference": "Ref.",
+      "reference": "Referens",
       "lastActivity": "Senaste aktivitet",
       "aipifySender": "Aipify",
-      "systemSender": "System",
+      "systemSender": "Systemet",
       "customerSender": "Du",
       "openingMessage": "Ärendebeskrivning",
       "statusChanged": "Status uppdaterad",
@@ -4753,20 +4753,20 @@
       "accessDenied": "You do not have permission to access Aipify Academy.",
       "filters": {
         "search": "Sök lärande... 🙂",
-        "category": "Category",
+        "category": "Kategori",
         "completionStatus": "Slutförandestatus",
         "certificationType": "Certification type",
         "department": "Department",
         "difficulty": "Svårighetsgraden",
-        "all": "All",
+        "all": "Alla",
         "notStarted": "Ej påbörjad",
         "completed": "Slutförd",
         "sortBy": "Sort",
-        "sortTitle": "Title",
-        "sortDuration": "Duration",
-        "sortDifficulty": "Difficulty",
-        "sortSection": "Section",
-        "sortProgress": "Progress",
+        "sortTitle": "Titel",
+        "sortDuration": "Längd",
+        "sortDifficulty": "Svårighetsgrad",
+        "sortSection": "Avsnitt",
+        "sortProgress": "Framsteg",
         "inProgress": "Pågår"
       },
       "dashboard": {
@@ -4786,8 +4786,8 @@
         "gettingStarted": "Getting Started",
         "productTraining": "Produktträning:",
         "teamTraining": "Team Training",
-        "certifications": "Certifications",
-        "knowledgeCenter": "Knowledge Center",
+        "certifications": "Certifieringar",
+        "knowledgeCenter": "Kunskapscenter",
         "teamReporting": "Team reporting",
         "continueLearning": "Fortsätt lära sig 🙂",
         "recommended": "Rekommenderas för dig →",
@@ -4798,7 +4798,7 @@
       "assign": {
         "title": "Tilldela utbildning",
         "course": "Välj Kurs",
-        "department": "Department",
+        "department": "Avdelning",
         "required": "Krävs utbildning ❤️",
         "dueDate": "Förfallodatum",
         "notes": "Notes",
@@ -4835,14 +4835,14 @@
         "aipify_executive_user": "Aipify Executive Användare"
       },
       "difficulties": {
-        "beginner": "Beginner",
-        "intermediate": "Intermediate",
-        "advanced": "Advanced"
+        "beginner": "Nybörjare",
+        "intermediate": "Medel",
+        "advanced": "Avancerad"
       },
       "contentTypes": {
-        "course": "Course",
+        "course": "Kurs",
         "faq": "FAQ",
-        "article": "Article",
+        "article": "Artikel",
         "video": "Video",
         "guide": "Guide"
       },
@@ -4861,32 +4861,32 @@
       "backToSupport": "Tillbaka till Support",
       "overview": {
         "available": "Tillgängliga kurser",
-        "assigned": "Assigned",
-        "started": "Started",
+        "assigned": "Tilldelad",
+        "started": "Påbörjad",
         "inProgress": "Pågår",
         "completed": "Slutförd",
-        "overdue": "Overdue",
+        "overdue": "Försenad",
         "personalCompletion": "Personlig slutförande"
       },
       "courseStates": {
         "notStarted": "Ej påbörjad",
         "inProgress": "Pågår",
         "completed": "Slutförd",
-        "locked": "Restricted",
-        "assigned": "Assigned",
-        "overdue": "Overdue"
+        "locked": "Begränsad",
+        "assigned": "Tilldelad",
+        "overdue": "Försenad"
       },
       "courseActions": {
         "start": "Starta kursen",
-        "continue": "Continue",
+        "continue": "Fortsätt",
         "review": "Granska",
         "complete": "Markera som slutförd"
       },
       "certificationStates": {
-        "earned": "Certified",
+        "earned": "Certifierad",
         "inProgress": "Pågår",
         "notStarted": "Ej påbörjad",
-        "expired": "Expired"
+        "expired": "Utgången"
       },
       "recommendations": {
         "onboarding": "Rekommenderas för att slutföra din arbetsyta stiftelse.",
@@ -9062,7 +9062,7 @@
       "companyPhone": "Företagstelefon",
       "companyAddress": "Företagsadress",
       "companyOptionalNote": "Här hittar du företagsuppgifterna som är registrerade hos Aipify. Kontrollera att informationen är korrekt. Om något behöver uppdateras kan du skicka en begäran om ändring.",
-      "plan": "Plan",
+      "plan": "Paket",
       "license": "Licensstatus",
       "customerReference": "Kundreferens",
       "registeredAt": "Registrerad",

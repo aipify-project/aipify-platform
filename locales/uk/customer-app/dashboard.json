@@ -445,7 +445,7 @@
       "title": "Попередня тенденція дослідження",
       "detected": "Детекти",
       "notDetected": "Не знайдено",
-      "count": "Граф"
+      "count": "Count"
     },
     "forecasts": {
       "title": "Організаційне прогнозування здоров'я",
@@ -475,7 +475,7 @@
     "queue": {
       "title": "Виконавча увага",
       "urgency": "Урциалный изводитель",
-      "impact": "Наслідок",
+      "impact": "Impact",
       "confidence": "Конфіденція",
       "reviewTimeline": "Огляд часової лінії",
       "stakeholder": "Закупи хостинг »",
@@ -988,7 +988,7 @@
     "governanceAlignment": "Стратегічне узгодження потрібне для пріоритизації портфеля.",
     "governanceAudit": "Повний аудит ідей, експериментів і схвалень.",
     "executiveSummary": "Підсумок",
-    "pipelineLabel": "конвеєр",
+    "pipelineLabel": "pipeline",
     "opportunitiesExecutiveLabel": "можливості",
     "researchExecutiveLabel": "дослідження",
     "roiExecutiveLabel": "Показник ROI"
@@ -1003,7 +1003,7 @@
     "accessRequiredBody": "Центр екосистеми потребує активного плану та відповідних дозволів. Зверніться до адміністратора, якщо доступ заблоковано.",
     "overviewTitle": "Огляд екосистеми",
     "partnersTitle": "Мережа партнерів",
-    "growthPartnersTitle": "Партнери з продажу",
+    "growthPartnersTitle": "Growth Partners",
     "serviceProvidersTitle": "Мережа постачальників послуг",
     "industryExpertsTitle": "Мережа галузевих експертів",
     "developerEcosystemTitle": "Екосистема розробників",
@@ -1015,7 +1015,7 @@
     "analyticsTitle": "Аналітика екосистеми та аудит",
     "executiveTitle": "Панель екосистеми для керівництва",
     "metricPartners": "Партнери",
-    "metricGrowthPartners": "Партнери з продажу",
+    "metricGrowthPartners": "Growth Partners",
     "metricDevelopers": "Розробники",
     "metricExperts": "Галузеві експерти",
     "metricServiceProviders": "Постачальники послуг",
@@ -1532,10 +1532,10 @@
       "exports": "Експорт"
     },
     "table": {
-      "title": "Заголовок",
+      "title": "Title",
       "audience": "Аудиторія",
       "difficulty": "Диффікултец",
-      "language": "Мова",
+      "language": "Language",
       "duration": "Тривалість",
       "status": "Статус",
       "threshold": "Поріг проходу",
@@ -1543,7 +1543,7 @@
       "actions": "Дії"
     },
     "audiences": {
-      "growth_partners": "Партнери з продажу",
+      "growth_partners": "Growth Partners",
       "customers": "Клієнти",
       "enterprise_administrators": "Адміністратори підприємства",
       "internal_employees": "Внутрішні співробітники",
@@ -1578,7 +1578,7 @@
       "suspended": "Суспенданте"
     },
     "courseStatuses": {
-      "draft": "Чернетка",
+      "draft": "Draft",
       "published": "Опубліковано",
       "archived": "Архіви"
     },
@@ -3694,7 +3694,7 @@
     "cultureInsightEngine": "Культура інсайта двигуна",
     "cultureInsightNote": "Агрегат теми тільки — не індивідуальна оцінка або відеоспостереження.",
     "wisdomPractices": "Практики мудрості",
-    "wisdomPracticesLibrary": "Русский EnglishРусскийУкраїнськаPolskiItalianoEspañolBahasa Indonesiaहिन्दीPortuguêsDeutschFrançaisภาษาไทยελληνικά اللغة العربية",
+    "wisdomPracticesLibrary": "Бібліотека практик мудрості",
     "wisdomCompanion": "Wisdom Companth, Велика Британія",
     "companionAdaptation": "Wisdom Companion Приклади",
     "companionLimitations": "Обмеження конфіденційності — відсутність моральної вигоди",
@@ -5428,7 +5428,7 @@
     "suggestions": "Поліпшення пропозицій",
     "integrationSummaries": "Підсумки інтеграцій",
     "baseline": "Базилін",
-    "current": "поточний",
+    "current": "Поточний",
     "exportReport": "Експортувати звіт",
     "exporting": "Експорт…",
     "exportFailed": "Експорт не вдався",
@@ -6052,7 +6052,7 @@
     "workspaces": "Робочий простір",
     "noWorkspaces": "Ні робочі місця, але — створити свій перший робочий простір нижче.",
     "members": "доля",
-    "current": "поточний",
+    "current": "Поточний",
     "switchWorkspace": "Перемикач",
     "switching": "Перемикання…",
     "switchFailed": "Заборонено переключати робочі місця",
@@ -9442,7 +9442,7 @@
     "emptyMembersMessage": "Запрошення членів команди, щоб призначити ролі та доступ до майна.",
     "permissions": "Дозволи",
     "sendInvitation": "Надіслати запрошення",
-    "emailPlaceholder": "koleha@example.com",
+    "emailPlaceholder": "colleague@example.com",
     "sendInvite": "Надіслати запрошення",
     "invitationStatus": "Статус",
     "expiresAt": "Закінчується",
@@ -9631,7 +9631,7 @@
     "expenseCategories": {
       "cleaning": "Прибирання",
       "maintenance": "Обслуговування",
-      "supplies": "Постачання",
+      "supplies": "Матеріали",
       "utilities": "Комунальні послуги",
       "insurance": "Страхування",
       "other": "Інше"
@@ -10332,7 +10332,7 @@
       "needs_improvement": "Потрібні досягнення"
     },
     "reviewStates": {
-      "current": "поточний",
+      "current": "Поточний",
       "review_recommended": "Огляд рекомендований",
       "attention_needed": "Потрібна увага",
       "critical": "Критично"
@@ -15851,7 +15851,7 @@
       "initiatives": "Ініціативи",
       "risks": "Ризики",
       "opportunities": "Можливості",
-      "board": "Рада",
+      "board": "Дошка",
       "forecasts": "Прогнози",
       "reports": "Звіти"
     },

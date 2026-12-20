@@ -288,4 +288,30 @@ for (const [locale, expected] of Object.entries(localeHelp)) {
     );
   }
 }
+
+const noPortal = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/no/customer-app/portalStructure.json"), "utf8"),
+) as {
+  portalStructure: {
+    dashboard: { notifications: string; plan: string };
+    navGroups: { intelligence: string };
+    customerAcademy: { sections: { knowledgeCenter: string } };
+  };
+};
+assert.equal(noPortal.portalStructure.dashboard.notifications, "Varsler");
+assert.equal(noPortal.portalStructure.dashboard.plan, "Pakke");
+assert.equal(noPortal.portalStructure.navGroups.intelligence, "Innsikt");
+assert.equal(noPortal.portalStructure.customerAcademy.sections.knowledgeCenter, "Kunnskapssenter");
+
+const ukPortal = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/uk/customer-app/portalStructure.json"), "utf8"),
+) as { portalStructure: { navGroups: { intelligence: string }; supportRequests: { back: string } } };
+assert.equal(ukPortal.portalStructure.navGroups.intelligence, "Інтелект");
+assert.equal(ukPortal.portalStructure.supportRequests.back, "Назад");
+assert.doesNotMatch(JSON.stringify(ukPortal), /[\u4e00-\u9fff]/);
+
+const noShell = JSON.parse(readFileSync(join(process.cwd(), "locales/no/shell.json"), "utf8")) as {
+  commandBar: { actions: { searchKnowledgeCenter: string } };
+};
+assert.equal(noShell.commandBar.actions.searchKnowledgeCenter, "Søk i kunnskapssenteret");
 console.log("published knowledge pass");

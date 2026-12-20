@@ -9,9 +9,9 @@
       "support": "Kundeservice",
       "account": "Konto",
       "appPlatform": "Plattform",
-      "intelligence": "Intelligence",
+      "intelligence": "Innsikt",
       "tasksAndOperations": "Oppgaver og drift",
-      "aipifyIntelligence": "Aipify Intelligence",
+      "aipifyIntelligence": "Aipify Innsikt",
       "integrations": "Integrasjoner",
       "kompisWeb": "Kompis Web",
       "productsAndSubscription": "Produkter og abonnement",
@@ -182,7 +182,7 @@
       "businessPackStatus": "Status for bedriftspakke",
       "tasksAttention": "Oppgaver som krever oppmerksomhet",
       "recommendedActions": "Anbefalte handlinger",
-      "notifications": "Notifications",
+      "notifications": "Varsler",
       "sinceLastLogin": "Siden siste innlogging",
       "importantUpdates": "Viktig oppdateringer",
       "completedActions": "Fullførte handlinger",
@@ -192,7 +192,7 @@
       "openModule": "Vis hele sammendraget",
       "portalModules": "APP-moduler",
       "activeMembers": "Aktive medlemmer",
-      "plan": "Plan",
+      "plan": "Pakke",
       "status": "Status"
     },
     "foundation": {
@@ -1919,10 +1919,10 @@
       "back": "Tilbake",
       "backToInbox": "Tilbake til innboksen",
       "notFound": "Saken ble ikke funnet.",
-      "reference": "Ref.",
+      "reference": "Referanse",
       "lastActivity": "Siste aktivitet",
       "aipifySender": "Aipify",
-      "systemSender": "System",
+      "systemSender": "Systemet",
       "customerSender": "Deg",
       "openingMessage": "Saksbeskrivelse",
       "statusChanged": "Status oppdatert",
@@ -2159,7 +2159,7 @@
       "channels": {
         "appPortal": "APP-portal",
         "email": "E-post",
-        "chat": "Chat",
+        "chat": "Samtale",
         "phone": "Telefon",
         "assistant": "Kompis"
       },
@@ -4749,20 +4749,20 @@
       "accessDenied": "You do not have permission to access Aipify Academy.",
       "filters": {
         "search": "Søke læring...",
-        "category": "Category",
+        "category": "Kategori",
         "completionStatus": "Fullføringsstatus",
         "certificationType": "Certification type",
         "department": "Department",
         "difficulty": "Vanskelighetsnivå",
-        "all": "All",
+        "all": "Alle",
         "notStarted": "Ikke startet",
         "completed": "Fullført",
         "sortBy": "Sorter etter",
-        "sortTitle": "Title",
-        "sortDuration": "Duration",
-        "sortDifficulty": "Difficulty",
-        "sortSection": "Section",
-        "sortProgress": "Progress",
+        "sortTitle": "Tittel",
+        "sortDuration": "Varighet",
+        "sortDifficulty": "Vanskelighetsgrad",
+        "sortSection": "Seksjon",
+        "sortProgress": "Fremdrift",
         "inProgress": "Pågår"
       },
       "dashboard": {
@@ -4782,8 +4782,8 @@
         "gettingStarted": "Getting Started",
         "productTraining": "Produkttrening",
         "teamTraining": "Team Training",
-        "certifications": "Certifications",
-        "knowledgeCenter": "Knowledge Center",
+        "certifications": "Sertifiseringer",
+        "knowledgeCenter": "Kunnskapssenter",
         "teamReporting": "Team reporting",
         "continueLearning": "Fortsett å lære",
         "recommended": "Anbefalt til deg",
@@ -4794,7 +4794,7 @@
       "assign": {
         "title": "Tildel opplæring",
         "course": "Velg kurs",
-        "department": "Department",
+        "department": "Avdeling",
         "required": "Nødvendig opplæring",
         "dueDate": "Forfallsdato",
         "notes": "Notes",
@@ -4831,16 +4831,16 @@
         "aipify_executive_user": "Aipify Executive bruker"
       },
       "difficulties": {
-        "beginner": "Beginner",
-        "intermediate": "Intermediate",
-        "advanced": "Advanced"
+        "beginner": "Nybegynner",
+        "intermediate": "Viderekommen",
+        "advanced": "Avansert"
       },
       "contentTypes": {
-        "course": "Course",
+        "course": "Kurs",
         "faq": "FAQ",
-        "article": "Article",
+        "article": "Artikkel",
         "video": "Video",
-        "guide": "Guide"
+        "guide": "Veiledning"
       },
       "faq": {
         "title": "Aipify Academy FAQ",
@@ -4857,32 +4857,32 @@
       "backToSupport": "Tilbake til Support",
       "overview": {
         "available": "Tilgjengelige kurs",
-        "assigned": "Assigned",
-        "started": "Started",
+        "assigned": "Tildelt",
+        "started": "Startet",
         "inProgress": "Pågår",
         "completed": "Fullført",
-        "overdue": "Overdue",
+        "overdue": "Forfalt",
         "personalCompletion": "Personlig ferdigstillelse"
       },
       "courseStates": {
         "notStarted": "Ikke startet",
         "inProgress": "Pågår",
         "completed": "Fullført",
-        "locked": "Restricted",
-        "assigned": "Assigned",
-        "overdue": "Overdue"
+        "locked": "Begrenset",
+        "assigned": "Tildelt",
+        "overdue": "Forfalt"
       },
       "courseActions": {
         "start": "Start kurs",
-        "continue": "Continue",
+        "continue": "Fortsett",
         "review": "Gjennomgå",
         "complete": "Marker fullført"
       },
       "certificationStates": {
-        "earned": "Certified",
+        "earned": "Sertifisert",
         "inProgress": "Pågår",
         "notStarted": "Ikke startet",
-        "expired": "Expired"
+        "expired": "Utløpt"
       },
       "recommendations": {
         "onboarding": "Anbefales å fullføre arbeidsområdet ditt.",
@@ -9058,7 +9058,7 @@
       "companyPhone": "Firmatelefon",
       "companyAddress": "Firmaadresse",
       "companyOptionalNote": "Her finner du firmaopplysningene som er registrert hos Aipify. Kontroller at informasjonen er korrekt. Dersom noe må oppdateres, kan du sende en forespørsel om endring.",
-      "plan": "Plan",
+      "plan": "Pakke",
       "license": "Lisensstatus",
       "customerReference": "Kundereferanse",
       "registeredAt": "Registrert",

@@ -1103,13 +1103,13 @@
     "unansweredGapBody": "В даний час компанія Core зберігає дані, коли Веб-сайт Buddy виготовляла відповідь. Невідкладені запити, зупинки безпеки та технічні несправності не в цьому огляді зворотнього зв'язку.",
     "securityRejectNote": "Відхилення від політики безпеки не змішуються в проміжки знань тут — вони не присутні в цьому датасеті.",
     "detailTitle": "Детальна інформація",
-    "detailClose": "Закрити",
+    "detailClose": "Close",
     "openDetail": "Редагувати",
     "filtersHeading": "Фільтри",
     "filterVote": "Рейтинг",
     "filterComment": "Коментарі",
     "filterQuery": "Шукаємо питання або відповіді",
-    "filterLocale": "Мова",
+    "filterLocale": "Language",
     "filterPage": "Сторінка",
     "filterAll": "Усе",
     "filterWithComment": "З коментацією",
@@ -1140,7 +1140,7 @@
       "answer": "Відповісти",
       "comment": "Коментарі",
       "page": "Новини",
-      "locale": "Мова",
+      "locale": "Language",
       "when": "Коли",
       "actions": "Дії"
     },
@@ -1518,9 +1518,9 @@
       "billingAddress": "Библиотека",
       "addressLine1": "Лінія адрес 1",
       "addressLine2": "Адреса рядка 2",
-      "city": "Місто",
+      "city": "City",
       "postalCode": "Поштовий індекс",
-      "country": "Країна",
+      "country": "Country",
       "invoiceEmail": "Invoice Електронна пошта",
       "apContactName": "Облікові записи, що оплачуються,",
       "apContactEmail": "Облікові записи, що сплачуються електронною поштою",
@@ -1548,7 +1548,7 @@
       "custom": "Спеціальні умови підприємства"
     },
     "statuses": {
-      "draft": "Чернетка",
+      "draft": "Draft",
       "sent": "Сент-КСНУМКС",
       "viewed": "Переглянути файл",
       "approved": "Затвердження",
@@ -2208,7 +2208,7 @@
     "workloadLevels": {
       "high": "Висока навантаження",
       "moderate": "Помірно",
-      "low": "Світла"
+      "low": "Легке"
     }
   },
   "universalCalendar": {
@@ -2240,7 +2240,7 @@
       "yahoo": "Yahoo календаря",
       "fastmail": "Швидке повідомлення",
       "nextcloud": "HYIP и SSL",
-      "exchange": "Microsoft Exchange",
+      "exchange": "Exchange",
       "caldav": "КалдаВ"
     },
     "purposes": {
@@ -5877,7 +5877,7 @@
     "criterionPending": "В процесі",
     "phase204": {
       "mission": "Discovery Companion підтримує відкриття знань з дозволів — стюардеси зберігають авторитет видавців.",
-      "philosophy": "Головна » Товари » Metadata-only search. Термінологія росту — ніколи не Партнерська.",
+      "philosophy": "People First. Metadata-only search. Growth Partner terminology — never Affiliate.",
       "growthPartnerNotAffiliate": "Growth Partner термінологія — ніколи не афілійований."
     }
   },
@@ -5945,7 +5945,7 @@
     "criterionPending": "В процесі",
     "phase206": {
       "mission": "Підтримуюча зустріч з дотриманням вимог - люди зберігають захоплення та обмін повноваженнями.",
-      "philosophy": "Головна » Забезпечення » Категорії » Новини » Новини » Новини » Новини",
+      "philosophy": "People First. Metadata/summaries only. Growth Partner terminology — never Affiliate.",
       "growthPartnerNotAffiliate": "Growth Partner термінологія — ніколи не афілійований."
     }
   },

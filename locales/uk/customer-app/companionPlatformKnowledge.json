@@ -934,7 +934,7 @@
       "status": {
         "connected": "з'єднання",
         "implemented_disconnected": "впроваджено, але відключення",
-        "partial": "частково",
+        "partial": "partial",
         "specification_only": "специфікація тільки",
         "placeholder": "місцевласник"
       },
@@ -1312,7 +1312,7 @@
       },
       "completeness": {
         "complete": "вся в соку",
-        "partial": "частково",
+        "partial": "partial",
         "empty": "й"
       },
       "warnings": {
@@ -1388,7 +1388,7 @@
       "status": {
         "connected": "з'єднання",
         "implemented_disconnected": "впроваджено, але відключення",
-        "partial": "частково",
+        "partial": "partial",
         "specification_only": "специфікація тільки",
         "placeholder": "місцевласник"
       },
@@ -1451,7 +1451,7 @@
       "status": {
         "connected": "з'єднання",
         "implemented_disconnected": "впроваджено, але відключення",
-        "partial": "частково",
+        "partial": "partial",
         "specification_only": "специфікація тільки",
         "placeholder": "місцевласник"
       },
@@ -2158,7 +2158,7 @@
       },
       "supplier": {
         "supplier": "Постачальник",
-        "vendor": "Постачальник",
+        "vendor": "Vendor",
         "manufacturer": "Виробник",
         "distributor": "Дистриб'ютор",
         "subcontractor": "Субпідрядник",

@@ -91,13 +91,13 @@
     "priorities": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "Високий",
+      "high": "High",
       "critical": "Критика"
     },
     "confidenceLevels": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "Високий"
+      "high": "High"
     },
     "faq": {
       "title": "Companion Контекстний двигун FAQ",
@@ -196,7 +196,7 @@
       "archived": "Архіви"
     },
     "confidenceLevels": {
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "unverified": "Неперевершений"
@@ -267,11 +267,11 @@
     "categories": {
       "productivity": "Продуктивність",
       "operations": "Операції",
-      "support": "Підтримка",
+      "support": "Support",
       "customerSuccess": "Клієнтський успіх",
       "teamManagement": "Управління командою",
       "training": "Навчання",
-      "security": "Безпека",
+      "security": "Security",
       "compliance": "Комплаєнс",
       "businessGrowth": "Бізнес зростання",
       "communication": "Зв'язок",
@@ -292,14 +292,14 @@
     },
     "priorities": {
       "critical": "Критика",
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "informational": "Інформаційне"
     },
     "confidenceLevels": {
       "veryHigh": "Дуже високий",
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "experimental": "Експериментальний"
@@ -337,7 +337,7 @@
       "category": "Категорія",
       "priority": "Пріоритет",
       "confidence": "Конфіденція",
-      "impact": "Наслідок",
+      "impact": "Impact",
       "department": "Про компанію",
       "status": "Статус",
       "dateFrom": "З дати",
@@ -360,7 +360,7 @@
     "card": {
       "observation": "Огляди",
       "confidence": "Конфіденція",
-      "impact": "Наслідок",
+      "impact": "Impact",
       "suggestedReview": "Найсучасніший огляд",
       "createdDate": "Створено Дата",
       "status": "Статус",
@@ -384,12 +384,12 @@
     "categories": {
       "productivity": "Продуктивність",
       "operations": "Операції",
-      "support": "Підтримка",
+      "support": "Support",
       "customers": "Клієнти",
       "workforce": "Персонал",
       "training": "Навчання",
       "growth": "Зростання",
-      "security": "Безпека",
+      "security": "Security",
       "compliance": "Комплаєнс",
       "leadership": "Лідерство",
       "communication": "Зв'язок",
@@ -411,14 +411,14 @@
     },
     "priorities": {
       "critical": "Критика",
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "informational": "Інформаційне"
     },
     "confidenceLevels": {
       "veryHigh": "Дуже високий",
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "experimental": "Експериментальний"
@@ -541,7 +541,7 @@
     "adaptationLevels": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "Високий"
+      "high": "High"
     },
     "learningPreferences": {
       "guided": "Керівництво",
@@ -569,7 +569,7 @@
       "active": "Активний"
     },
     "confidenceLevels": {
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "unverified": "Неперевершений"
@@ -606,7 +606,7 @@
       "goodMorning": "Добрий ранок.",
       "welcomeBack": "Ласкаво просимо назад",
       "dailyBriefing": "Ось ваш щоденний брифінг.",
-      "date": "Дата",
+      "date": "Date",
       "role": "рольова гра",
       "organization": "Про компанію"
     },
@@ -645,7 +645,7 @@
     },
     "priorities": {
       "critical": "Критика",
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "informational": "Інформаційне"
@@ -670,7 +670,7 @@
       "operations": "Операції",
       "teamManagement": "Управління командою",
       "strategicPlanning": "Стратегічне планування",
-      "support": "Підтримка"
+      "support": "Support"
     },
     "sinceLastLogin": {
       "completedTasks": "Заповнені задачі",
@@ -746,7 +746,7 @@
     },
     "priorities": {
       "critical": "Критика",
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі",
       "optional": "Додатково"
@@ -783,7 +783,7 @@
       "current": "Поточний робочий процес",
       "upcoming": "Майбутні робочі місця",
       "overloadRisk": "Завантажити ризик",
-      "capacity": "Місткість",
+      "capacity": "Capacity",
       "delegationSuggestion": "Делегація пропонує"
     },
     "dependencies": {
@@ -857,7 +857,7 @@
       "source": "Джерело"
     },
     "actions": {
-      "complete": "Завершено",
+      "complete": "Complete",
       "postpone": "Постпонент",
       "archive": "Архіви",
       "createReminder": "Створюйте Reminer",
@@ -865,12 +865,12 @@
     },
     "priorities": {
       "critical": "Критика",
-      "high": "Високий",
+      "high": "High",
       "medium": "Середній",
       "low": "Низькі"
     },
     "statuses": {
-      "open": "Відкрити",
+      "open": "Open",
       "pending": "Очікує",
       "waiting": "Офіціантка",
       "overdue": "Прострочено",
@@ -920,7 +920,7 @@
       "leadershipRequests": "Вимоги до лідерства"
     },
     "faq": {
-      "title": "Поширені запитання щодо подальших дій",
+      "title": "Follow-Up Engine FAQ",
       "whatIs": "Що таке двигун Follow-Up?",
       "whatIsAnswer": "Дотримуйтесь відмітки, розмови та обов’язки, які вимагають майбутньої дії.",
       "reminders": "Чи може Aipify відправити нагадування?",
@@ -993,7 +993,7 @@
       "executives": "Виконавчий директор",
       "advisors": "Консультанти",
       "investors": "Інвестори",
-      "growthPartners": "Партнери з продажу",
+      "growthPartners": "Growth Partners",
       "strategicContacts": "Стратегічні контакти"
     },
     "healthLevels": {
@@ -1004,7 +1004,7 @@
       "atRisk": "На Ризі"
     },
     "engagementLevels": {
-      "high": "Високий",
+      "high": "High",
       "moderate": "Помірний",
       "low": "Низькі",
       "inactive": "Неактивний"
@@ -1094,7 +1094,7 @@
     "card": {
       "observation": "Огляди",
       "explanation": "Пояснення",
-      "impact": "Наслідок",
+      "impact": "Impact",
       "recommendation": "Рекомендації",
       "effort": "Еффорт",
       "potentialValue": "Потенційне значення",

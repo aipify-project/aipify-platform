@@ -1377,7 +1377,7 @@
         "placeholder": "marcador"
       },
       "providers": {
-        "proactive_insights_engine": "Motor de ideas proactivas",
+        "proactive_insights_engine": "Proactive Insights Engine",
         "companion_recommendation_engine": "Companion Recommendation Engine combinado",
         "proactive_organization_center": "Centro de organización proactiva",
         "command_brief_operational": "Comando breve operación",

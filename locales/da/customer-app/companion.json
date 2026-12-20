@@ -2077,7 +2077,7 @@
       },
       "knowledgeFaq": {
         "title": "Viden og FAQ",
-        "description": "Godkendte svar og procedurer fra Knowledge Center."
+        "description": "Godkendte svar og procedurer fra videnscentret."
       },
       "securityAccess": {
         "title": "Sikkerhed og adgang",
@@ -2091,7 +2091,7 @@
     "capabilities": {
       "guidance": "Operativ vejledning med kontekst og anbefalede næste skridt",
       "operations": "Organisationsstatus, hændelser og arbejdsgangsbevidsthed",
-      "support": "Knowledge Center-søgning og forberedelse af supportanmodninger",
+      "support": "Søgning i videnscentret og forberedelse af kundeservicesager",
       "integrations": "Integrationsstatus og tilslutningsvejledning",
       "security": "Sikkerhed, adgang og styringsgennemsigtighed",
       "decisions": "Beslutningsstøtte — Aipify rådgiver, du bestemmer"
@@ -2117,7 +2117,7 @@
       "notificationsPriority": "Hvilke notifikationer er vigtigst lige nu?",
       "notificationsNext": "Hvad bør jeg gøre ved mine seneste notifikationer?",
       "supportOpenCases": "Har jeg åbne supportsager, der kræver opfølgning?",
-      "supportKnowledge": "Find vejledning i Knowledge Center for mit nuværende problem",
+      "supportKnowledge": "Find vejledning i videnscentret for mit nuværende problem",
       "businessPackStatus": "Hvordan klarer mine installerede Business Packs sig?",
       "businessPackValue": "Hvor kan jeg se Business Pack-værdi og anbefalinger?",
       "integrationStatus": "Er mine integrationer tilsluttet og sunde?",

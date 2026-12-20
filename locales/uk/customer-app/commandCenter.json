@@ -63,7 +63,7 @@
         "none": "Ніна",
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "Високий"
+        "high": "High"
       },
       "riskAnalysis": {
         "riskLevel": "Рівень ризику",
@@ -93,7 +93,7 @@
           "veryLow": "Дуже Низький",
           "low": "Низькі",
           "moderate": "Помірний",
-          "high": "Високий",
+          "high": "High",
           "veryHigh": "Дуже високий"
         },
         "factors": {
@@ -192,12 +192,12 @@
         "execute": "Виконувати",
         "verify": "Верифікація",
         "monitor": "Монітори",
-        "close": "Закрити"
+        "close": "Close"
       },
       "timelineStatus": {
         "pending": "Очікує",
         "current": "У хід",
-        "complete": "Завершено",
+        "complete": "Complete",
         "blocked": "Блокування"
       },
       "postExecution": {
@@ -207,7 +207,7 @@
         "businessOutcome": "Бізнес-резекція",
         "successful": "Успішний",
         "failed": "Недоліки",
-        "positive": "Позитивний",
+        "positive": "Positive",
         "reviewRequired": "Огляд необхідного",
         "none": "Ніна"
       },
@@ -233,11 +233,11 @@
       "priority": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "Високий",
+        "high": "High",
         "critical": "Критика"
       },
       "customerImpact": {
-        "positive": "Позитивний",
+        "positive": "Positive",
         "monitorClosely": "Монітор тісно пов'язаний"
       }
     },
@@ -391,8 +391,8 @@
         },
         "stepStatus": {
           "pending": "Очікує",
-          "current": "поточний",
-          "complete": "Завершено",
+          "current": "Current",
+          "complete": "Complete",
           "blocked": "Блокування"
         }
       },
@@ -443,7 +443,7 @@
         "level": "Пріоритет",
         "levels": {
           "critical": "Критика",
-          "high": "Високий",
+          "high": "High",
           "medium": "Середній",
           "low": "Низькі",
           "optional": "Додатково"
@@ -466,7 +466,7 @@
           "veryLow": "Дуже Низький",
           "low": "Низькі",
           "moderate": "Помірний",
-          "high": "Високий",
+          "high": "High",
           "veryHigh": "Дуже високий"
         },
         "factors": {
@@ -578,7 +578,7 @@
         "level": "Пріоритет",
         "levels": {
           "critical": "Критика",
-          "high": "Високий",
+          "high": "High",
           "medium": "Середній",
           "low": "Низькі",
           "optional": "Додатково"
@@ -591,7 +591,7 @@
           "veryLow": "Дуже Низький",
           "low": "Низькі",
           "moderate": "Помірний",
-          "high": "Високий",
+          "high": "High",
           "veryHigh": "Дуже високий"
         }
       },
@@ -1606,7 +1606,7 @@
         "blueprintTrustConnection": "Довірчий зв'язок (Phase 70)"
       },
       "phase75": {
-        "phase75Title": "Центр виконавчих операцій (Phase )",
+        "phase75Title": "Центр виконавчих операцій (Phase 75)",
         "eocbpObjectives": "Виконавчі завдання",
         "executiveDashboard": "Виконавча панель",
         "dailyExecutiveBriefings": "Щоденна виконавча брифінгова компанія",
@@ -1619,10 +1619,10 @@
         "pendingLeadershipApprovals": "Попереднє затвердження керівних органів",
         "executiveOverviewSignals": "Виконавчий огляд сигналів",
         "recognitionSignals": "Визнання сигналів",
-        "eocbpSuccessCriteria": "Критерії успіху Blueprint (Phase )",
+        "eocbpSuccessCriteria": "Критерії успіху Blueprint (Phase 75)",
         "eocbpVisionPhrases": "Фрази бачення (етап 75)",
         "eocbpSelfLoveConnection": "З'єднання само кохання (Phase )",
-        "eocbpTrustConnection": "Довірчий зв'язок (Phase )"
+        "eocbpTrustConnection": "Довірчий зв'язок (Phase 75)"
       }
     }
   },
