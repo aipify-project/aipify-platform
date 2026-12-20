@@ -23,7 +23,9 @@ PLATFORM_NOTIFICATION_SYNC_PASS=AGENT_3_REMAINING
 
 This RESULT records ordinary Production LIVE verification after Agent 3
 PR #1240 / #1244, Agent 7 PR #1243, Agent 1 PR #1242, Agent 1
-follow-up PR #1248, and Agent 1 leftover-membership resume PR #1250.
+follow-up PR #1248, leftover-membership resume PR #1250, missing-partner
+payout unavailable PR #1252, seller notification access PR #1253, and
+notification-settings crash repair PR #1254.
 No protected SQL was applied. The existing cancelled / removed owner
 application was not approved or restored. HTTP 200, CI, and Vercel Ready
 are not owner acceptance.
@@ -31,20 +33,21 @@ are not owner acceptance.
 ======================================================================
 1. PRODUCTION LIVE
 ======================================================================
-PR #1250 merge 96ee57ca297c84e127f9002efdef08f8b6cd21a2 reached both
+PR #1254 merge b8de1bed5ab9dce5cb7294962ad321d75a44ef4f reached both
 Production aliases Ready.
 
 Both Production Vercel projects Ready:
-  aipify-platform       dpl_BY4xhWCW8PVbK6dZZ1y6nCnBunjq  alias app.aipify.ai
-  aipify-platform-iz5z  dpl_9xnWfkmh6Kqxt7iR66foRqjMAvkv  alias aipify.ai
+  aipify-platform       dpl_Gb7b2Ys42dgpadWuwMExHBi8p5Pf  alias app.aipify.ai
+  aipify-platform-iz5z  dpl_96k97iYpLuT2CeawV5QpG1bNey6V  alias aipify.ai
+
+Created 05:44:10 CET. GitHub statuses success for both Production projects.
 
 Unauthenticated smoke:
   /app/sales-partner                         307 login?next=/app/sales-partner
-  /app/growth-partner                        307 login?next=/app/growth-partner
-  /app/growth-partner/payouts                307 login?next=/app/growth-partner/payouts
-  /app/settings/billing/invoice-details      307 login?next=/app/settings/billing/invoice-details
+  /app/notifications                         307 login?next=/app/notifications
+  /app/account/notifications                 307 login?next=/app/account/notifications
+  /app/support/requests                      307 login?next=/app/support/requests
   /app/profile?tab=payout                    307 login?next=/app/profile?tab=payout
-  /app                                       307 login?next=/app
   /register/workspace                        HTTP 200
   aipify.ai/growth-partners                  HTTP 200
 
@@ -54,15 +57,18 @@ original next path preserved.
 An authenticated non-seller APP session was available. That session is not
 the owner seller identity and is not owner E2E. On that session:
   application-status exists=false
-  /app/growth-partner/payouts redirected to /app/profile?tab=payout
-  payout showed commission bank title and unavailable status, not invoices
-  payout tab was hidden because seller payout access was absent
-  /app/sales-partner showed the commercial license notice
-  /app/settings/billing/invoice-details showed the personal workspace
-  /register/workspace?lang=no showed ordinary step 1 without Title/Label/Description/Message/Footer placeholders
+  organization context state=membership_missing
+  /app/notifications showed the existing organization-missing gate
+  /app/account/notifications opened without the APP error boundary
+  /app/support/requests showed an honest load error with retry, not an
+  empty fake inbox
+  /app/profile?tab=payout hid the payout tab because seller payout access
+  was absent
+  payout title remained commission bank details, not invoices
 
-Authenticated seller welcome, cancelled-status welcome, Academy, and
-bank save could not be exercised without an authorized seller session.
+Authenticated seller welcome, cancelled-status welcome, Academy, bank
+save, and seller notification inbox could not be exercised without an
+authorized seller session.
 
 ======================================================================
 2. PRODUCTION READONLY CORE
@@ -75,21 +81,14 @@ partner_status = certification_required
 certification_status = pending
 customer_status = cancelled
 marked_removed = true
-csp_partners = 3
-csp_for_auth = 0
-organization_users for that seller org = 1 active
-subscriptions = 0
+csp_partner_profiles = 3
 
-The cancelled registry still has leftover active organization membership
-and no subscription. PR #1250 resumes the seller APP journey when that
-leftover membership keeps an unready or cancelled workspace on the APP
-shell. Dual-role customers with a ready workspace keep their other rights.
+The cancelled registry remains cancelled / removed. Sales rights stay closed.
 
 Staging Core auedugihkduoaikfusqe:
 growth_partner_app_profiles = 0
-csp_partners = 26
+csp_partner_profiles = 26
 selling_csp = 8
-blocked_customers = 0
 
 Authenticated pending-applicant E2E remains blocked until an isolated
 Staging seller session exists. No Production fixture was created.
@@ -112,26 +111,23 @@ fields from the existing profile, dual-gate next-step copy, and Kompis.
 Submitted details are shown as submitted, not verified.
 Sales links stay closed until approval, certification, and product gates.
 
-PR #1248 follow-up:
-- Seller APP navigation is presented for existing applications, cancelled
-  registry status, and Academy learners even when commercial access is denied.
-- An existing non-blocked public application resumes the APP welcome instead
-  of the commercial Sales Partner license notice.
-- Profile payout prepares the canonical CSP relation for eligible applicants
-  before bank details load. Cancelled registry still does not receive CSP create.
-- Payout tab is shown only when seller payout access is available.
-- Affected seller/personal guest surfaces use a white canvas.
+PR #1252:
+- Missing CSP bank GET/POST now shows honest unavailable status.
+- No fake save or payout approval.
 
-PR #1250 leftover-membership resume:
-- Existing seller applications resume /app/sales-partner when leftover
-  membership keeps the APP shell on a cancelled or unready workspace.
-- Seller navigation is applied on that unready shell.
-- Dual-role customers with a ready workspace keep invoices and other rights.
-- Cancelled registry invoice-details continues to commission payout setup.
+PR #1253:
+- Existing public seller applications can load session-scoped APP
+  notifications without a ready paid workspace.
+- Notification settings paths stay on the seller APP surface.
+- Preference saves for seller applicants still use the existing Core
+  writer and fail honestly when no presence tenant exists.
+- Support ticket list remains company-scoped in Core. Failed loads now
+  show a localized error with retry instead of an empty inbox.
 
-Payout title is commission bank details. Invoice address stays hidden
-when customer billing is not visible. Bank save still uses the existing
-scoped writer; missing CSP remains unavailable rather than fake success.
+PR #1254:
+- Seller guest APP surfaces wrap the existing notification feed so
+  account notification settings no longer crash.
+- Support load-error copy is generic for the shared APP page.
 
 Agent 7 Academy learner paths and certificates stay on the canonical
 APP seller routes. Overview remains reachable so the welcome can open.
