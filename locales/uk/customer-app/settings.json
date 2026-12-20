@@ -572,7 +572,7 @@
     "title": "Експертиза Центр",
     "subtitle": "Відомий двигун — виявлення досвіду, володіння знаннями, наставництва та організаційного ризику до знань, які вирушають двері.",
     "loading": "Підготовка експертного центру",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Знання говорить організації, які існують. Експертиза розповідає організації, які можуть допомогти.",
     "emptyState": "Безпосередня інформація про центр.",
     "tabs": {
@@ -614,7 +614,7 @@
     "riskLevel": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "浜у",
+      "high": "Високий",
       "critical": "Критика"
     },
     "ownershipStatus": {
@@ -634,7 +634,7 @@
     "title": "Центр прийняття рішень",
     "subtitle": "Рішення розвідувального двигуна — збереження організаційних причин, результатів та уроків, тому майбутні команди розуміють, чому рішення були зроблені.",
     "loading": "Підготовка рішення Централіз",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Організація не тільки запам'ятовує рішення - вони повинні пам'ятати, чому вони зробили їх.",
     "emptyState": "Дані Центру прийняття рішення не доступні.",
     "tabs": {
@@ -643,7 +643,7 @@
       "approvals": "Затвердження",
       "outcomes": "ЗАМОВИТИ ЗАМОВЛЕННЯ",
       "lessons": "Уроки",
-      "reviews": "浜у 灞 绀",
+      "reviews": "Відгуки",
       "reports": "Звіти"
     },
     "overview": {
@@ -696,13 +696,13 @@
     "title": "Навчальний центр",
     "subtitle": "Організаційне навчання та безперервне вдосконалення — запам’ятовують уроки, захоплення успіху та вдосконалення систематично.",
     "loading": "Підготовка навчального центру",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Вчимося самостійно не створювати вдосконалення. Навчання створює вдосконалення.",
     "emptyState": "Дані Центру навчання недоступні.",
     "tabs": {
       "overview": "Огляд",
       "lessons": "Уроки дізнаються про себе",
-      "reviews": "浜у 灞 绀",
+      "reviews": "Відгуки",
       "projects": "Проекти",
       "improvements": "Удосконалення",
       "successes": "Успіхів",
@@ -754,7 +754,7 @@
     "title": "Центр пам'яті",
     "subtitle": "Організаційне забезпечення життєздатності та еволюції — зрозуміти, де ви, де ви хочете бути, і що потрібно, щоб отримати там.",
     "loading": "Підготовки до насильницького центру",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Показники діяльності, де організація сьогодні. Насичення показує, де вона може піти завтра.",
     "emptyState": "Дані Центру насиченості недоступні.",
     "tabs": {
@@ -808,7 +808,7 @@
     "readinessStatus": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "浜у",
+      "high": "Високий",
       "ready": "Готовий"
     }
   },
@@ -816,7 +816,7 @@
     "title": "Графічний центр пам'яті",
     "subtitle": "Організаційна графа пам'яті та контекстного двигуна — розуміння того, як люди, проекти, клієнти та знання підключають.",
     "loading": "Підготовка графічних центрів пам'яті",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Інформація без контексту створює плутанність. Контекст створює розуміння.",
     "emptyState": "Дані Графічного центру пам'яті недоступні.",
     "tabs": {
@@ -864,7 +864,7 @@
     "dependencyRisk": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "浜у",
+      "high": "Високий",
       "critical": "Критика"
     }
   },
@@ -872,7 +872,7 @@
     "title": "Цифровий Twin Center",
     "subtitle": "Організаційне цифрове моделювання Twin & Business — дослідження результатів до дій, що відбуваються.",
     "loading": "Підготовка цифрового Twin Center",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Не може бути прогнозований. Але це може бути досліджено.",
     "emptyState": "Цифрові дані Twin Center недоступні.",
     "whatIfTitle": "Що-Якщо робота",
@@ -913,7 +913,7 @@
       "generateDecisionPreview": "Генерувати рішення презультати"
     },
     "impactDirection": {
-      "positive": "浜у 灞 绀",
+      "positive": "Позитивний",
       "negative": "Негативний",
       "neutral": "Нейтрюл",
       "mixed": "Змішані"
@@ -921,7 +921,7 @@
     "impactMagnitude": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "浜у",
+      "high": "Високий",
       "critical": "Критика"
     }
   },
@@ -929,7 +929,7 @@
     "title": "Виконавець Центр",
     "subtitle": "Організаційне виконання Мережі та Outcome Engine — трансформаційні рішення в беззаперечні результати.",
     "loading": "Підготовка Виконаційного центру",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Ідеї створення можливостей. Виконання створює результати.",
     "emptyState": "Дані центра Виконання недоступні.",
     "tabs": {
@@ -983,7 +983,7 @@
     "priority": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "浜у",
+      "high": "Високий",
       "critical": "Критика"
     }
   },
@@ -991,7 +991,7 @@
     "title": "Центр робочого процесу",
     "subtitle": "Організаційне навчання оркестру та процесної розвідки — розуміння, візуалізація, вдосконалення та виконання колективних робочих процесів.",
     "loading": "Підготовка робочого процесу Центр підготовки",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Організації не працюють на програмному забезпеченні. Організація, що працюють на процесах.",
     "emptyState": "Дані центра робочого процесу недоступні.",
     "tabs": {
@@ -1028,7 +1028,7 @@
       "audit": "Аудиторський облік"
     },
     "actions": {
-      "refreshWorkflows": "Refresh workflows _ Контакти",
+      "refreshWorkflows": "Оновити процеси",
       "generateWorkflowReport": "Генерація робочого процесу",
       "grantApproval": "Затвердження гранту",
       "denyApproval": "Поза «69»"
@@ -1039,7 +1039,7 @@
       "bottleneck": "Пляшкове зображення"
     },
     "workflowStatus": {
-      "draft": "浜у",
+      "draft": "Чернетка",
       "active": "Активний",
       "paused": "Паудаль",
       "needs_review": "Потрібні відгуки",
@@ -1056,12 +1056,12 @@
     "title": "Ресурсний центр",
     "subtitle": "Організаційне управління ресурсами і розвідки потенціалу — розуміння потенціалу перед проблемами, що виникають.",
     "loading": "Підготовка ресурсного центру",
-    "back": "浜у 灞 绀",
+    "back": "Назад",
     "principle": "Більшість оперативних задач не викликається відсутністю роботи. Вони викликані відсутністю видимості в ємності.",
     "emptyState": "Дані Ресурсного центру недоступні.",
     "tabs": {
       "overview": "Огляд",
-      "capacity": "浜у 灞 绀",
+      "capacity": "Місткість",
       "teams": "Команди",
       "workloads": "Робочі навантаження",
       "allocations": "Відправлення",
@@ -1110,7 +1110,7 @@
     "deliveryRisk": {
       "low": "Низькі",
       "moderate": "Помірний",
-      "high": "浜у",
+      "high": "Високий",
       "critical": "Критика"
     }
   },
@@ -1617,7 +1617,7 @@
       "tabInvoices": "Рахунки",
       "productsUnavailable": "Дані про доступ до продуктів тимчасово недоступні. Це не те саме, що нуль продуктів.",
       "extraWebsitesTitle": "Додати більше сайтів",
-      "extraWebsitesSubtitle": "Підписка Kompis Web включає один сайт. Додаткові сайти отримують власну ліцензію та квоту відповідей.",
+      "extraWebsitesSubtitle": "Підписка Buddy Web включає один сайт. Додаткові сайти отримують власну ліцензію та квоту відповідей.",
       "extraWebsitesDiscount": "",
       "extraWebsitesManage": "Керувати сайтами",
       "extraWebsitesCheckoutUnavailable": "Замовлення додаткових сайтів відкриється, коли оплата організації буде готова.",
@@ -1858,7 +1858,7 @@
     "search": "Пошук",
     "accessDenied": "Центр документів потребує дозволу documents.view.",
     "createDocument": "Створити документацію",
-    "docTitle": "浜у",
+    "docTitle": "Заголовок",
     "docDescription": "Опис",
     "category": "Категорія",
     "fileType": "Тип файлу",
@@ -1877,7 +1877,7 @@
     "status": "Статус",
     "pack": "Бізнес-пакет",
     "knowledgeLink": "Відкритий центр знань",
-    "statusDraft": "浜у",
+    "statusDraft": "Чернетка",
     "statusUnderReview": "Під оглядом",
     "statusRequiresUpdate": "Потрібні пропозиції",
     "statusPublished": "Опубліковано",
@@ -1930,7 +1930,7 @@
     "complianceSubtitle": "Політика конфіденційності, а також звітність про відповідність вимогам законодавства.",
     "privacyRequests": "Запити про конфіденційність",
     "reports": "Звіти",
-    "securityLink": "浜у 灞 绀",
+    "securityLink": "Безпека",
     "privacyPending": "Закінчення конфіденційності запитів",
     "retentionPolicies": "Відновити політику",
     "deploymentMode": "Розгортання режиму",
@@ -2114,7 +2114,7 @@
       "oneTime": "Одноразовий платіж",
       "refunds": "Повернення коштів",
       "invoices": "Рахунки",
-      "webhooks": "Webhooks _ Інтернет-магазин",
+      "webhooks": "Вебхуки",
       "upgrades": "Оновлення",
       "downgrades": "Поза «69»",
       "enterpriseContracts": "Підприємство контрактів"
@@ -2388,7 +2388,7 @@
       "customer_controlled": "Клієнти, що контролюються"
     },
     "connectivityModes": {
-      "internet": "Інтернет-магазин",
+      "internet": "Інтернет",
       "outbound_only": "Вимкніть тільки",
       "private_network": "Приватна мережа",
       "offline_limited": "Оффлайн обмежена кількість"
@@ -2641,7 +2641,7 @@
     "loading": "Підготовлений огляд ідентичності...",
     "engineTitle": "Ідентифікатор, Ролі та дозволи",
     "aipifyCore": "Ядро Aipify",
-    "multiTenant": "Multi-Tenant - Інтернет-галерея ексклюзивних матеріалів",
+    "multiTenant": "Багатоорендний режим",
     "organizationWorkspace": "Організація та робоче місце",
     "team": "Команда",
     "approvals": "Схвалення",
@@ -2656,7 +2656,7 @@
     "approve": "Схвалити",
     "reject": "Відхилити",
     "aiRiskClassification": "Класифікація ризику Aipify",
-    "autoAllowed": "Auto-execute - Інтернет-магазин",
+    "autoAllowed": "Дозволено автоматичне виконання",
     "approvalRequired": "Потрібне схвалення",
     "yourPermissions": "Ваше імплементування",
     "mfaReadiness": "МФА Readiness",
@@ -2952,7 +2952,7 @@
       "rule_based": "РџРμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»Р»РμР»РμР»РμР»РμР»Р»РμР»Р»РμР»РμР»РμР»Р»РμР»Р»РμР»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»РμРμРμРμР»РμРμРμРμР»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»РμРμР»"
     },
     "reviewStates": {
-      "current": "浜у 灞 绀",
+      "current": "поточний",
       "needs_review": "Потребує перевірки",
       "suspended": "Призупинено",
       "expired": "Прострочена"
@@ -3115,7 +3115,7 @@
     "infoConsidered": "Інформація, що розглядається",
     "alternatives": "Альтернативи",
     "ifNothingDone": "Якщо нічого не зроблено",
-    "companion": "Компанiя",
+    "companion": "Buddy",
     "approvalRequired": "Потрібне схвалення",
     "outcome": "ЗАМОВИТИ ЗАМОВЛЕННЯ",
     "whatFailed": "Що не вдалося",
@@ -3173,7 +3173,7 @@
     "modules": "Модуль",
     "roleAccess": "Рольовий доступ",
     "canView": "Переглянути",
-    "canUse": "浜у 灞 绀",
+    "canUse": "Використати",
     "canManage": "Керувати",
     "save": "Зберегти",
     "saved": "Доступ до оновленого",
@@ -3367,7 +3367,7 @@
     "eventTitle": "Заголовок",
     "eventDescription": "Опис",
     "startsAt": "Почати",
-    "endsAt": "浜у 灞 绀",
+    "endsAt": "Кінець",
     "location": "Місцезнаходження",
     "save": "Графік роботи",
     "approve": "Схвалити",
@@ -3792,7 +3792,7 @@
     "subscriptionAwareness": "Просування підписки",
     "healthScore": "Оцінка стану",
     "opportunities": "Можливості",
-    "activities": "浜у 灞 绀",
+    "activities": "Активність",
     "renewals": "Реновації",
     "contracts": "Договори",
     "atRisk": "У ризику",
@@ -3873,7 +3873,7 @@
     "reports": "Звіти",
     "integrations": "Інтеграції",
     "revenueThisMonth": "Перевага цього місяця",
-    "revenueYtd": "Revenue YTD _ Контакти",
+    "revenueYtd": "Дохід з початку року",
     "expensesThisMonth": "Закінчується цей місяць",
     "expensesYtd": "YTDD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTDD, YTDD, YTD, YTDD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTD, YTDDDDDDDD,",
     "outstandingInvoices": "Видатні рахунки-фактури",
@@ -3889,7 +3889,7 @@
     "approveExpense": "Схвалити",
     "sendInvoice": "Відправити рахунок",
     "markPaid": "Марка оплачена",
-    "vendorName": "浜у 灞 绀",
+    "vendorName": "Постачальник",
     "amount": "Сума",
     "titleLabel": "Заголовок",
     "customerName": "Клієнт",
@@ -3948,10 +3948,10 @@
     "opportunities": "Можливості",
     "quotes": "Цитати",
     "forecasting": "Прогнозування",
-    "activities": "浜у 灞 绀",
+    "activities": "Активність",
     "customers": "Клієнти",
     "reports": "Звіти",
-    "playbooks": "Playbooks _ Інтернет-магазин",
+    "playbooks": "Сценарії",
     "openOpportunities": "Відкриті можливості",
     "pipelineValue": "Продуктивність трубопровідної лінії",
     "expectedRevenue": "Випробувано дохід",
@@ -4032,7 +4032,7 @@
     "receiveGoods": "Отримувати товари",
     "refreshScorecard": "Refresh бали",
     "requestTitle": "Заголовок запиту",
-    "vendorName": "浜у 灞 绀",
+    "vendorName": "Постачальник",
     "supplierName": "Назва постачальника",
     "rfqTitle": "Назва країни Россия",
     "amount": "Орієнтовна вартість",
@@ -4313,7 +4313,7 @@
     "discoveryTitle": "Discovery Engine (Знайомий)",
     "keyboardShortcut": "Натисніть Cmd+K або Ctrl+K з будь-якої точки зору, щоб шукати.",
     "openResult": "Відкрити",
-    "entityType": "浜у 灞 绀",
+    "entityType": "Тип",
     "status": "Статус",
     "lastUpdated": "Востаннє оновлено",
     "searchHealth": "Пошук здоров'я",
@@ -4332,7 +4332,7 @@
     "approvals": "Схвалення",
     "criticalAlerts": "Критичний Alerts",
     "companionRecommendations": "Companion Рекомендація",
-    "businessPackHighlights": "Business Pack Highlights - Інтернет-магазин",
+    "businessPackHighlights": "Основні можливості бізнес-пакетів",
     "personalPriorities": "Особисті пріоритети",
     "executiveBriefing": "Виконавчий директор",
     "actionCenter": "Центр дій",
@@ -4421,14 +4421,14 @@
     "connectedSystems": "Системи з'єднання",
     "domains": "Домени",
     "apiKeys": "API ключі",
-    "webhooks": "Webhooks _ Інтернет-магазин",
+    "webhooks": "Вебхуки",
     "sync": "Історія синхронізації",
     "reports": "Звіти",
     "companion": "Компаніонний розвідувальний центр",
     "installedCount": "Встановлено",
     "activeCount": "Активна",
     "marketplaceCount": "Маркетплейс",
-    "webhookCount": "Webhooks _ Інтернет-магазин",
+    "webhookCount": "Вебхуки",
     "apiKeyCount": "API ключі",
     "criticalHealth": "критичне здоров’я",
     "failedSyncs": "Синкс з’єднув (c) (7d)",
@@ -4707,7 +4707,7 @@
       "overview": "Огляд",
       "products": "Продукти",
       "consumables": "Витратні матеріали",
-      "stock": "浜у 灞 绀",
+      "stock": "Запаси",
       "locations": "Місцезнаходження",
       "reservations": "Резервації",
       "purchaseRequests": "Заявка на купівлю",
@@ -4834,7 +4834,7 @@
     "publishForm": "Опублікувати",
     "archiveForm": "Архів",
     "createSubmission": "Нове уявлення",
-    "submitForm": "浜у 灞 绀",
+    "submitForm": "Надіслати",
     "approveSubmission": "Схвалити",
     "rejectSubmission": "Відхилити",
     "addSignature": "Додати підпис",
@@ -4864,7 +4864,7 @@
     "leave": "Випадковий",
     "development": "Розробка",
     "performance": "Результати",
-    "reviews": "浜у 灞 绀",
+    "reviews": "Відгуки",
     "planning": "Планування",
     "goals": "Поза «69»",
     "reports": "Звіти",
@@ -4916,14 +4916,14 @@
     "documents": "Документи",
     "policies": "Політики",
     "procedures": "Умови використання",
-    "playbooks": "Playbooks _ Інтернет-магазин",
+    "playbooks": "Сценарії",
     "templates": "Шаблони",
     "corporateMemory": "Корпоративна пам'ять",
     "search": "Пошук",
     "reports": "Звіти",
     "publishedArticles": "Опубліковані статті",
     "publishedDocuments": "Редактор документів",
-    "playbookCount": "Playbooks _ Інтернет-магазин",
+    "playbookCount": "Сценарії",
     "memoryItems": "Елементи пам'яті",
     "pendingContributions": "Закінчення вкладів",
     "pendingReviews": "Закінчення відгуків",
@@ -5143,7 +5143,7 @@
       "health": "Здоров'я",
       "executive": "Про компанію",
       "reports": "Звіти",
-      "companion": "Компанiя"
+      "companion": "Buddy"
     },
     "workspacesPage": {
       "title": "Робочий простір",
@@ -5156,7 +5156,7 @@
     },
     "entityTypes": {
       "company": "Компанія",
-      "division": "浜у 灞 绀",
+      "division": "Підрозділ",
       "brand": "Бренди",
       "department": "Відділ",
       "location": "Місцезнаходження",
@@ -5167,7 +5167,7 @@
     },
     "workspaceTypes": {
       "head_office": "Головний офіс",
-      "retail": "浜у 灞 绀",
+      "retail": "Роздрібна торгівля",
       "support": "Підтримка",
       "commerce": "Комерція",
       "warehouse": "Склад",
@@ -5263,7 +5263,7 @@
       "overview": "Огляд",
       "knowledge_assets": "Освітні активи",
       "lessons_learned": "Уроки дізнаються про себе",
-      "playbooks": "Playbooks _ Інтернет-магазин",
+      "playbooks": "Сценарії",
       "best_practices": "Кращі практики",
       "experience": "Бібліотека знань",
       "companion": "Companion Навчання",
@@ -5273,7 +5273,7 @@
     "overview": {
       "knowledgeAssets": "Знання активів",
       "lessonsLearned": "Уроки",
-      "playbooks": "Playbooks _ Інтернет-магазин",
+      "playbooks": "Сценарії",
       "bestPractices": "Кращі практики",
       "experienceEntries": "Ведуться роботи",
       "wisdomScore": "Wisdom бали",
@@ -5707,7 +5707,7 @@
       "permissionBoundaries": "Дозвілля меж",
       "recommendations": "Рекомендація прозорості",
       "transparencyEngine": "Двигун прозорості Companion",
-      "ethicsFramework": "Ethics Framework - Інтернет-магазин етнічних товарів",
+      "ethicsFramework": "Етична рамка",
       "riskDetection": "Визначення ризику",
       "knowledgeGovernance": "Управління знаннями",
       "memoryGovernance": "Управління пам'яттю",
@@ -5861,7 +5861,7 @@
       "installed": "Встановлено",
       "updates": "Оновлення",
       "publishers": "Видавництво",
-      "reviews": "浜у 灞 绀",
+      "reviews": "Відгуки",
       "categories": "Категорії",
       "reports": "Звіти",
       "executive": "Про компанію"
@@ -5969,7 +5969,7 @@
   "federationOperations": {
     "title": "Центр Федерації",
     "subtitle": "Координувати розвідувальні роботи, співпраця та затверджені операції в організаціях — з суворим поділом, конфіденційності, управління та права власності.",
-    "workspacesTitle": "Federated Workspaces _ Кар'єра",
+    "workspacesTitle": "Федеративні робочі простори",
     "loading": "Підготовка федераційного центру",
     "back": "Назад",
     "principle": "Організація може співпрацювати, ділитися та координувати — але завжди залишаються незалежними.",
@@ -5980,7 +5980,7 @@
       "organizations": "Організація",
       "trust": "Довіра Зв'язки",
       "intelligence": "Розгортання ЕКСПО",
-      "workspaces": "Federated Workspaces _ Кар'єра",
+      "workspaces": "Федеративні робочі простори",
       "governance": "Управління",
       "reports": "Звіти"
     },
@@ -6346,7 +6346,7 @@
     },
     "healthStatus": {
       "healthy": "Здорово",
-      "watch": "浜у 灞 绀",
+      "watch": "Спостереження",
       "at_risk": "У ризику",
       "critical": "Критично"
     }
@@ -6369,7 +6369,7 @@
       "live_activity": "Жива активність",
       "approvals": "Схвалення",
       "alerts": "Сповіщення",
-      "companion": "Компанiя",
+      "companion": "Buddy",
       "reports": "Звіти"
     },
     "overview": {
@@ -6424,7 +6424,7 @@
     "departmentStatus": {
       "active": "Активна",
       "overloaded": "Перевантаження",
-      "watch": "浜у 灞 绀",
+      "watch": "Спостереження",
       "critical": "Критично",
       "offline": "Оффлайн"
     }

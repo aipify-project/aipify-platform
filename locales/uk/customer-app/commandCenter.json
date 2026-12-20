@@ -63,7 +63,7 @@
         "none": "Ніна",
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у"
+        "high": "Високий"
       },
       "riskAnalysis": {
         "riskLevel": "Рівень ризику",
@@ -93,7 +93,7 @@
           "veryLow": "Дуже Низький",
           "low": "Низькі",
           "moderate": "Помірний",
-          "high": "浜у",
+          "high": "Високий",
           "veryHigh": "Дуже високий"
         },
         "factors": {
@@ -192,12 +192,12 @@
         "execute": "Виконувати",
         "verify": "Верифікація",
         "monitor": "Монітори",
-        "close": "浜у"
+        "close": "Закрити"
       },
       "timelineStatus": {
         "pending": "Очікує",
         "current": "У хід",
-        "complete": "浜у 灞 绀",
+        "complete": "Завершено",
         "blocked": "Блокування"
       },
       "postExecution": {
@@ -207,7 +207,7 @@
         "businessOutcome": "Бізнес-резекція",
         "successful": "Успішний",
         "failed": "Недоліки",
-        "positive": "浜у 灞 绀",
+        "positive": "Позитивний",
         "reviewRequired": "Огляд необхідного",
         "none": "Ніна"
       },
@@ -233,11 +233,11 @@
       "priority": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "浜у",
+        "high": "Високий",
         "critical": "Критика"
       },
       "customerImpact": {
-        "positive": "浜у 灞 绀",
+        "positive": "Позитивний",
         "monitorClosely": "Монітор тісно пов'язаний"
       }
     },
@@ -391,8 +391,8 @@
         },
         "stepStatus": {
           "pending": "Очікує",
-          "current": "浜у 灞 绀",
-          "complete": "浜у 灞 绀",
+          "current": "поточний",
+          "complete": "Завершено",
           "blocked": "Блокування"
         }
       },
@@ -443,7 +443,7 @@
         "level": "Пріоритет",
         "levels": {
           "critical": "Критика",
-          "high": "浜у",
+          "high": "Високий",
           "medium": "Середній",
           "low": "Низькі",
           "optional": "Додатково"
@@ -466,7 +466,7 @@
           "veryLow": "Дуже Низький",
           "low": "Низькі",
           "moderate": "Помірний",
-          "high": "浜у",
+          "high": "Високий",
           "veryHigh": "Дуже високий"
         },
         "factors": {
@@ -578,7 +578,7 @@
         "level": "Пріоритет",
         "levels": {
           "critical": "Критика",
-          "high": "浜у",
+          "high": "Високий",
           "medium": "Середній",
           "low": "Низькі",
           "optional": "Додатково"
@@ -591,7 +591,7 @@
           "veryLow": "Дуже Низький",
           "low": "Низькі",
           "moderate": "Помірний",
-          "high": "浜у",
+          "high": "Високий",
           "veryHigh": "Дуже високий"
         }
       },
@@ -1142,7 +1142,7 @@
           "continueSetup": "Продовжити налаштування →"
         }
       },
-      "companionTitle": "Aipify Компанiя",
+      "companionTitle": "Aipify Buddy",
       "companionStatusReady": "Готовий допомогти",
       "companionIntro": "Я готовий допомогти зі статусом, подальшими діями, інтеграціями та наступними кроками.",
       "companionActiveOrg": "Активна організація",
@@ -1328,9 +1328,9 @@
       },
       "shared": {
         "open": "Відкрити",
-        "type": "浜у 灞 绀",
+        "type": "Тип",
         "timestamp": "Оновлено",
-        "items": "浜у 灞 绀"
+        "items": "елементи"
       },
       "alerts": {
         "actions": {
@@ -1540,7 +1540,7 @@
       "user": "Користувач",
       "action": "Дія",
       "system": "Система підключення",
-      "result": "浜у 灞 绀",
+      "result": "Результат",
       "timestamp": "Таймс",
       "empty": "Ніяких записів часу, але не існує часу."
     },
@@ -1606,7 +1606,7 @@
         "blueprintTrustConnection": "Довірчий зв'язок (Phase 70)"
       },
       "phase75": {
-        "phase75Title": "Центр виконавчих операцій (Phase 付)",
+        "phase75Title": "Центр виконавчих операцій (Phase )",
         "eocbpObjectives": "Виконавчі завдання",
         "executiveDashboard": "Виконавча панель",
         "dailyExecutiveBriefings": "Щоденна виконавча брифінгова компанія",
@@ -1619,10 +1619,10 @@
         "pendingLeadershipApprovals": "Попереднє затвердження керівних органів",
         "executiveOverviewSignals": "Виконавчий огляд сигналів",
         "recognitionSignals": "Визнання сигналів",
-        "eocbpSuccessCriteria": "Критерії успіху Blueprint (Phase 付)",
+        "eocbpSuccessCriteria": "Критерії успіху Blueprint (Phase )",
         "eocbpVisionPhrases": "Фрази бачення (етап 75)",
         "eocbpSelfLoveConnection": "З'єднання само кохання (Phase )",
-        "eocbpTrustConnection": "Довірчий зв'язок (Phase 付)"
+        "eocbpTrustConnection": "Довірчий зв'язок (Phase )"
       }
     }
   },
@@ -1795,7 +1795,7 @@
     },
     "healthBands": {
       "excellent": "Чудовий",
-      "good": "浜у 灞 绀",
+      "good": "Добре",
       "attention_needed": "Потрібна увага",
       "critical": "Критично"
     },
@@ -1854,7 +1854,7 @@
     "communicationsTitle": "Випадкові повідомлення",
     "recoveryTitle": "Відновлення дії",
     "selfHealingTitle": "Самозбиральні роботи",
-    "insightsTitle": "Aipify Insights API Веб-сайт",
+    "insightsTitle": "Аналітика Aipify",
     "recommendationsTitle": "Рекомендації Aipify",
     "postReviewsTitle": "Пост-індідент відгуки",
     "executiveTitle": "Виконавчий звіт про результати діяльності",
@@ -1950,6 +1950,6 @@
       "paused": "Призупинено",
       "failed": "Не вдалося"
     },
-    "principle": "Уночковий пілот працює в режимі зчитування — Aipify дотримується метаданих і готує рекомендації без виконання змін."
+    "principle": "Пілот Unonight працює в режимі лише читання — Aipify спостерігає метадані та готує рекомендації без виконання змін."
   }
 }

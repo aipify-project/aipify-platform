@@ -54,7 +54,7 @@
     "subscription": "Suscripción:",
     "status": "Estado:",
     "version": "Versión:",
-    "copyright": "© Aipify Group AS inevitable",
+    "copyright": "© Aipify Group AS",
     "statusActive": "Activa",
     "statusGrace": "Periodo de gracia",
     "statusPaused": "En pausa",
@@ -144,7 +144,7 @@
     "aipifyCore": "Aipify Core",
     "knowledgeCenter": "Centro de conocimiento",
     "team": "Equipo",
-    "unonightPilot": "Organización piloto",
+    "unonightPilot": "Inquilino piloto Unonight",
     "unonightNote": "El primer cliente piloto conectado permanece aislado. Aipify sigue siendo una plataforma SaaS independiente.",
     "selectedOrganization": "Organización seleccionada",
     "role": "Rol",
@@ -295,7 +295,7 @@
     "becomeSeller": "Convertirse en vendedor",
     "askKompis": "Obtener ayuda de Buddy",
     "openProfile": "Abrir perfil",
-    "freeLicenseActive": "Kompis Web Free está activa en esta cuenta.",
+    "freeLicenseActive": "Buddy Web Free está activa en esta cuenta.",
     "websiteNotConnected": "Puedes conectar tu sitio web cuando estés listo."
   },
   "appGrowth": {

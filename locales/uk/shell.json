@@ -41,7 +41,7 @@
     "subscription": "Підписка:",
     "status": "Статус:",
     "version": "Версія:",
-    "copyright": "浜у 涓 蹇",
+    "copyright": "© Aipify Group AS",
     "statusActive": "Активна",
     "statusGrace": "Пільговий період",
     "statusPaused": "Призупинено",
@@ -282,7 +282,7 @@
     "becomeSeller": "Стати продавцем",
     "askKompis": "Отримати допомогу від Buddy",
     "openProfile": "Відкрити профіль",
-    "freeLicenseActive": "Kompis Web Free активний на цьому обліковому записі.",
+    "freeLicenseActive": "Buddy Web Free активний на цьому обліковому записі.",
     "websiteNotConnected": "Ви можете підключити свій сайт, коли будете готові."
   },
   "languageSelector": {

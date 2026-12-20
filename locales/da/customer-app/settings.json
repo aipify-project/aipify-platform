@@ -891,7 +891,7 @@
     "selfLoveConnection": "Self Love-forbindelse",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify @-@ gruppen",
-    "unonight": "Unonight",
+    "unonight": "Unonight (da)",
     "successCriteria": "Succeskriterier",
     "criterionMet": "Opfyldt",
     "criterionPending": "Afventer",
@@ -2072,7 +2072,7 @@
       "nordicPayments": "Nordiske betalinger",
       "scandinavianPayments": "Skandinaviske betalinger",
       "enterpriseBilling": "Virksomhedens fakturering",
-      "stripePositioning": "EU &apos; s politik på dette område er blevet styrket.",
+      "stripePositioning": "EU ' s politik på dette område er blevet styrket.",
       "klarnaPositioning": "Trusted European payment experiences. kgm",
       "vippsPositioning": "Enkle og betroede lokale betalinger.",
       "dnbPositioning": "Large organizations and invoice-based payment operations."

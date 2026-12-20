@@ -335,7 +335,7 @@
     "eraOpenerSummary": "Універсальна наукова ера — фази 234–238 рр.",
     "eraOpenerNote": "Cross-link only — не дублікати центру знань, комунікаційний центр, Нотифікаційний двигун, Документна розвідки, Розвідка на зустріч, Пошук підприємств, Виконавчий кокпіт або Компаніонування робочого столу RPCs.",
     "centerLabel": "Можливість перекладу",
-    "engineLabel": "English languageEspañol idioma中文 语言Русский языкУкраїнська моваPortuguese idioma",
+    "engineLabel": "English languageEspañol idioma Русский языкУкраїнська моваPortuguese idioma",
     "frameworkLabel": "Редагування в режимі реального часу",
     "reviewsLabel": "Мовний уряд Dashboard",
     "companionLabel": "Переклад Companion — підтримує багатомовну чіткість, ніколи не замінює мову користувача",
@@ -502,7 +502,7 @@
       "unassigned": "Неприкладний",
       "partiallyStaffed": "Частково штатив",
       "fullyCovered": "Повністю покривається",
-      "coverageGap": "Coverage gape - відео @"
+      "coverageGap": "Прогалина в покритті"
     }
   },
   "serviceCheckout": {
@@ -528,7 +528,7 @@
     "auditRecent": "Недавній контрольний пункт",
     "sections": {
       "overview": "Огляд",
-      "openCheckouts": "Open Checkouts _ Контакти",
+      "openCheckouts": "Відкриті оформлення",
       "completedSales": "Повні продажі",
       "appointments": "Прийоми",
       "products": "Продукти",

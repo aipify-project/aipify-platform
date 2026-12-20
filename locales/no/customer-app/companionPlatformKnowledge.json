@@ -1858,7 +1858,7 @@
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "Unonight"
+          "displayName": "Unonight (no)"
         }
       },
       "directAnswers": {
@@ -1956,7 +1956,7 @@
         "explanation": "Aipify jobber inne i arbeidsområdet ditt med verifisert kontekst. Du beholder kontrollen; Aipify forbereder, forklarer og anbefaler neste steg.",
         "step1": "Utforsk Command Center for daglig oversikt.",
         "step2": "Spør Aipify Companion når som helst om veiledning med direkte lenker.",
-        "searchTerms": "Hva er aipify?hva er aipify?"
+        "searchTerms": "hva er aipify|what is aipify|what is aipify?|hva er aipify?|about aipify|om aipify|norsk søk"
       },
       "aipifyCapabilities": {
         "title": "Hva kan Aipify hjelpe meg med?",
@@ -1964,7 +1964,7 @@
         "explanation": "Companion veileder deg i navigasjon, godkjenninger, varsler og verifisert kontekst. Mennesker bestemmer; Aipify informerer og forbereder.",
         "step1": "Åpne Aipify Companion for kontekstual veiledning på en hvilken som helst side.",
         "step2": "Bruk Command Brief og Siden sist innlogging for rask lederoversikt.",
-        "searchTerms": "Hva kan hjelpe meg med ⁇ helpe ⁇ funksjoner?"
+        "searchTerms": "hva kan aipify hjelpe|what can aipify help|help me with|hjelpe meg med|capabilities|funksjoner|norsk søk"
       },
       "appPanelNavigation": {
         "title": "Slik fungerer APP-panelet",
@@ -1973,7 +1973,7 @@
         "step1": "Bruk sidemenyen for å navigere mellom seksjoner.",
         "step2": "Åpne Aipify Companion på en hvilken som helst side for sidebevisste forslag.",
         "step3": "Sjekk Siden sist innlogging under Intelligence for rask oversikt.",
-        "searchTerms": "app panel ⁇ app-panelet ⁇ how gjør appen ⁇ hvordan funkerer app ⁇ navigation ⁇ s sidebar ⁇ portal"
+        "searchTerms": "app panel|app-panelet|how does the app|hvordan fungerer app|navigation|sidebar|portal|norsk søk"
       },
       "addTeamMembers": {
         "title": "Legg til ansatte",
@@ -1982,7 +1982,7 @@
         "step1": "Gå til Organisasjon → Teammedlemmer.",
         "step2": "Velg Inviter medlem og skriv inn e-post.",
         "step3": "Tildel rolle og send invitasjonen.",
-        "searchTerms": "legg til medarbeidere til ansatte-invite-teamet"
+        "searchTerms": "add employee|legge til ansatte|invite team|inviter|team members|medarbeider|ansatte|norsk søk"
       },
       "changeRoles": {
         "title": "Endre roller",
@@ -1991,7 +1991,7 @@
         "step1": "Åpne Organisasjon → Roller og tilganger.",
         "step2": "Velg teammedlemmet du vil oppdatere.",
         "step3": "Velg ny rolle og lagre.",
-        "searchTerms": "endre rollerçendre rollerçrolesçermissions"
+        "searchTerms": "change role|endre roller|roles|permissions|tilgang|roller|norsk søk"
       },
       "upgradeSubscription": {
         "title": "Oppgrader abonnementet",
@@ -2000,7 +2000,7 @@
         "step1": "Åpne Fakturering → Oppgraderingsalternativer.",
         "step2": "Sammenlign planer og velg det som passer best.",
         "step3": "Fullfør oppgraderingsflyten og bekreft faktureringsdetaljer.",
-        "searchTerms": "oppgradering ⁇ oppgrader ⁇ oppgradere ⁇ change plan"
+        "searchTerms": "upgrade|oppgrader|oppgradere|change plan|bytte abonnement|norsk søk"
       },
       "subscriptionPricing": {
         "title": "Abonnementspriser",
@@ -2008,7 +2008,7 @@
         "explanation": "Priser kommer fra den kanoniske Aipify-priskatalogen. Organisasjonens aktive abonnement kan avvike basert på avtaledato.",
         "step1": "Gå gjennom planalternativer under Fakturering → Oppgraderingsalternativer.",
         "step2": "Åpne Abonnement for å se gjeldende plan.",
-        "searchTerms": "hva koster det ⁇ pricing ⁇ price ⁇ pris"
+        "searchTerms": "hva koster|what does it cost|pricing|price|pris|abonnement kost|subscription cost|norsk søk"
       },
       "mySubscription": {
         "title": "Ditt abonnement",
@@ -2016,7 +2016,7 @@
         "explanation": "Dette reflekterer organisasjonens live lisensdata. Åpne Abonnement for fornyelsesdatoer, kapasitet og faktureringsdetaljer.",
         "step1": "Åpne Fakturering → Abonnement for full oversikt.",
         "step2": "Gå til Oppgraderingsalternativer hvis du trenger mer kapasitet eller moduler.",
-        "searchTerms": "hvilket abonnement ⁇ my abonnement ⁇ current plan ⁇ min plan ⁇ mitt abonnement ⁇"
+        "searchTerms": "hvilket abonnement|my subscription|current plan|min plan|mitt abonnement|which plan|norsk søk"
       },
       "findInvoices": {
         "title": "Finn faktura",
@@ -2024,7 +2024,7 @@
         "explanation": "Last ned PDF-fakturaer for regnskap og arkiv. Eiere og administratorer har full faktureringstilgang.",
         "step1": "Åpne Fakturering → Fakturaer.",
         "step2": "Velg en fakturaperiode for visning eller nedlasting.",
-        "searchTerms": "faktura ⁇ Faktura ⁇ Faktura ⁇ Faktura"
+        "searchTerms": "invoice|faktura|find invoice|hvor finner jeg faktura|billing invoice|norsk søk"
       },
       "findReceipts": {
         "title": "Finn kvittering",
@@ -2032,7 +2032,7 @@
         "explanation": "Kvitteringer viser fullførte betalinger. For formelle fakturaer, bruk Fakturaer-siden.",
         "step1": "Åpne Fakturering → Betalingshistorikk.",
         "step2": "Finn betalingen og åpne kvitteringen.",
-        "searchTerms": "quotering-betalingshistorien ⁇ betaling-hvor finner jeg"
+        "searchTerms": "receipt|kvittering|payment history|betaling|hvor finner jeg kvittering|norsk søk"
       },
       "connectShopify": {
         "title": "Koble til Shopify",
@@ -2041,7 +2041,7 @@
         "step1": "Åpne Plattform → Koble integrasjon.",
         "step2": "Velg Shopify og følg autoriseringstrinnene.",
         "step3": "Gjennomgå oppdagede funksjoner før aktivering.",
-        "searchTerms": "shopify-connect shopify-koble shopify-integrasjon shopify"
+        "searchTerms": "shopify|connect shopify|koble shopify|integrasjon shopify|integration shopify|norsk søk"
       },
       "enable2fa": {
         "title": "Aktiver tofaktorautentisering",
@@ -2050,7 +2050,7 @@
         "step1": "Åpne Konto → Sikkerhet.",
         "step2": "Velg Aktiver tofaktorautentisering.",
         "step3": "Skann QR-koden med autentiseringsappen og lagre gjenopprettingskoder.",
-        "searchTerms": "2fazwtwo factor ⁇ two-faktor 2fazwt"
+        "searchTerms": "2fa|two factor|tofaktor|two-factor|aktiver 2fa|enable 2fa|security|norsk søk"
       },
       "installWebApp": {
         "title": "Installer Aipify Web App",
@@ -2059,7 +2059,7 @@
         "step1": "Åpne Aipify i Chrome, Edge eller Safari på enheten.",
         "step2": "Godta installasjonsmeldingen, eller bruk nettlesermenyen → Installer app.",
         "step3": "Se Kunnskapssenteret for plattformspesifikke instruksjoner.",
-        "searchTerms": "appen ⁇ installer aipify ⁇ pwa ⁇ install aipify web ⁇ mobile app"
+        "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app|norsk søk"
       },
       "contactSupport": {
         "title": "Kontakt kundeservice",
@@ -2067,13 +2067,13 @@
         "explanation": "Ta med kontekst fra Kompis ved eskalering, slik at spørsmålet kan besvares raskere.",
         "step1": "Åpne Kundeservice.",
         "step2": "Eller opprett en sak under Kundeservice.",
-        "searchTerms": "kontakt kundeservice|kundeservice|hjelp|support"
+        "searchTerms": "contact support|kontakt support|support|hjelp|help|customer support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS — beliggenhet",
         "directAnswer": "Aipify Group AS har hovedkontor i Bergen, Norge. Fra Norge. For verden.",
         "explanation": "Aipify Group AS er morselskapet bak Aipify Business Operating System (ABOS).",
-        "searchTerms": "aipify group ⁇ bergen ⁇ norway ⁇ norge ⁇ hvor ⁇ location ⁇ headquarters ⁇ adresse"
+        "searchTerms": "aipify group|bergen|norway|norge|hvor holder|location|headquarters|adresse|norsk søk"
       },
       "businessPacks": {
         "title": "Hva er et Business Pack?",
@@ -2081,7 +2081,7 @@
         "explanation": "Utforsk tilgjengelige pakker under Business Packs → Tilgjengelige. Installerte pakker vises under Installerte pakker.",
         "step1": "Åpne Business Packs → Tilgjengelige for å bla i katalogen.",
         "step2": "Gå gjennom krav og aktiver pakker planen støtter.",
-        "searchTerms": "forretningspakke ⁇ Business ⁇ hva er et business ⁇ modul ⁇ pack"
+        "searchTerms": "business pack|business packs|hva er et business pack|modul|pack|norsk søk"
       },
       "sinceLastLogin": {
         "title": "Siden sist innlogging",
@@ -2089,42 +2089,42 @@
         "explanation": "Denne visningen oppsummerer varsler, aktivitet og elementer som krever oppmerksomhet — en rolig oppdatering før dypere arbeid.",
         "step1": "Åpne Intelligence → Siden sist innlogging.",
         "step2": "Gå gjennom uthevede endringer og følg foreslåtte neste steg.",
-        "searchTerms": "siden sist logget inn ⁇ sist ⁇ hva som skjedde ⁇ hva har skjedd ⁇ catch up ⁇ oppdatering"
+        "searchTerms": "since last login|siden sist|what happened|hva har skjedd|catch up|oppdatering|norsk søk"
       },
       "companionOverview": {
         "title": "Kompis",
         "directAnswer": "Aipify Companion er din veileder i portalen — still spørsmål og få direkte svar med lenker til riktig side.",
         "explanation": "Det finnes én Aipify. Companion er en utvidelse av Aipify, ikke en separat assistent.",
         "step1": "Åpne Intelligence → Aipify Companion.",
-        "searchTerms": "company"
+        "searchTerms": "companion|aipify companion|norsk søk"
       },
       "commandBrief": {
         "title": "Ledelsesoversikt",
         "directAnswer": "Command Brief oppsummerer prioriteringer og lederkontekst fra Command Center.",
         "explanation": "Bruk den for en fokusert daglig oversikt før driftsarbeid.",
         "step1": "Åpne Intelligence → Command Brief eller Command Center-dashboardet.",
-        "searchTerms": "befal shortizbriefing"
+        "searchTerms": "command brief|briefing|daily brief|norsk søk"
       },
       "knowledgeCenter": {
         "title": "Kunnskapssenter",
         "directAnswer": "Godkjente guider og FAQ-artikler finnes under Support → Kunnskapssenter.",
         "explanation": "Kunnskapssenteret utfyller Companion med publisert dokumentasjon.",
         "step1": "Åpne Support → Kunnskapssenter.",
-        "searchTerms": "kunnskapssenteret ⁇ kunnskapsforedrag"
+        "searchTerms": "knowledge center|kunnskap|faq|help articles|norsk søk"
       },
       "notificationsPreferences": {
         "title": "Varslingsinnstillinger",
         "directAnswer": "Administrer varslingsinnstillinger under Konto → Varslingsinnstillinger og Intelligence → Varsler.",
         "explanation": "Styr kanaler, stilletid og minimum varselsnivå.",
         "step1": "Åpne Konto → Varslingsinnstillinger.",
-        "searchTerms": "Varsler ⁇ notifikasjonsinnstillinger"
+        "searchTerms": "notifications|varsler|notification preferences|norsk søk"
       },
       "vacationMode": {
         "title": "Feriemodus",
         "directAnswer": "Juster tilstedeværelse og varsler under Konto → Innstillinger for å redusere unødvendig støy når du er borte.",
         "explanation": "Feriemodus demper ikke-kritiske varsler, men kritiske varsler er fortsatt tilgjengelige.",
         "step1": "Åpne Konto → Innstillinger.",
-        "searchTerms": "friluftslivsmodus"
+        "searchTerms": "vacation|ferie|away mode|time away|norsk søk"
       },
       "apiAccess": {
         "title": "API-tilgang",
@@ -2139,21 +2139,21 @@
         "directAnswer": "Sensitive handlinger krever godkjenning fra deg. Gå gjennom ventende elementer i godkjenningssenteret når du varsles.",
         "explanation": "Aipify forbereder handlinger — mennesker godkjenner. Kritiske handlinger utføres aldri uten eksplisitt godkjenning.",
         "step1": "Sjekk varsler for ventende godkjenningsforespørsler.",
-        "searchTerms": "godkjennelse ⁇ godkenning ⁇ approve ⁇ avhengig av godkjenning"
+        "searchTerms": "approval|godkjenning|approve|pending approval|norsk søk"
       },
       "auditGovernance": {
         "title": "Revisjon og styring",
         "directAnswer": "Organisasjonsaktivitet og sikkerhetshendelser er synlige under Organisasjon → Aktivitetsoversikt og Konto → Sikkerhet.",
         "explanation": "Aipify fører revisjonsspor for tillit og etterlevelse. Plattformadministratorer ser kun aggregerte data.",
         "step1": "Åpne Organisasjon → Aktivitetsoversikt.",
-        "searchTerms": "auditągovernance ⁇ aktivitetsloggen"
+        "searchTerms": "audit|governance|activity log|revisjon|norsk søk"
       },
       "languageSettings": {
         "title": "Språkinnstillinger",
         "directAnswer": "Endre språk under Konto → Innstillinger. Aipify støtter engelsk, norsk, svensk, dansk, polsk og ukrainsk.",
         "explanation": "Språk gjelder i APP-portalen, Companion og varsler.",
         "step1": "Åpne Konto → Innstillinger og velg språk.",
-        "searchTerms": "language ⁇ sprakisk ⁇ locale ⁇ change language"
+        "searchTerms": "language|språk|locale|change language|norsk søk"
       },
       "whatIsApi": {
         "title": "Hva er et API?",

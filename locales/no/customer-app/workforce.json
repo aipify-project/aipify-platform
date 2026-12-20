@@ -141,7 +141,7 @@
   },
   "aipifyEmployeeRecognitionCelebrationEngine": {
     "title": "Anerkjennelse og feiring",
-    "subtitle": "Guidet adoption Era (239 ⁇ 243). anerkjennelse Kompis støtter peer og executive anerkjennelse, milepæl feiringer, anerkjennelsesmat, analyse og feiring minner. Støtter positiv kultur - ikke omgå anerkjennelse RBAC. Growth Partner - aldri Affiliate.",
+    "subtitle": "Guidet adoption Era (239 — 243). anerkjennelse Kompis støtter peer og executive anerkjennelse, milepæl feiringer, anerkjennelsesmat, analyse og feiring minner. Støtter positiv kultur - ikke omgå anerkjennelse RBAC. Growth Partner - aldri Affiliate.",
     "loading": "Forbereder Employee Recognition & Celebration overview…",
     "engineTitle": "Ansettelse og feiringsmotor (fase 242)",
     "scoreLabel": "Anerkjennelsesscore",
@@ -149,9 +149,9 @@
     "readinessLabel": "Anerkjennelse av feiringsnivå",
     "executiveReviews": "Executive anerkjennelsesprogrammer",
     "activeReflections": "Aktiv anerkjennelsesplasser",
-    "humanOversightRequired": "Humant tilsyn som kreves ⁇ brukere beholder anerkjennelseskontroll; Kun anerkjennelsesselskaper støtter",
-    "eraOpenerSummary": "Guidet adopsjonstid — Faser 239 ⁇ 243",
-    "eraOpenerNote": "Bare tverrbinding ⁇ ikke kopiere varslingsmotor, kalenderassistent, medarbeidervekst, læringssenter, analysemotor eller Aipify Oversett RPC.",
+    "humanOversightRequired": "Humant tilsyn som kreves — brukere beholder anerkjennelseskontroll; Kun anerkjennelsesselskaper støtter",
+    "eraOpenerSummary": "Guidet adopsjonstid — Faser 239 — 243",
+    "eraOpenerNote": "Bare tverrbinding — ikke kopiere varslingsmotor, kalenderassistent, medarbeidervekst, læringssenter, analysemotor eller Aipify Oversett RPC.",
     "centerLabel": "Anerkjennelses- og feiringsevner",
     "engineLabel": "Anerkjennelsesfôr hub - styringsforespørsler",
     "frameworkLabel": "Kjennelsestype",
@@ -171,7 +171,7 @@
       "mission": "Anerkjennelse Kompis støtter anerkjennelsesfest - brukere beholder anerkjennelseskontroll og feiringspreferanser forblir beskyttet.",
       "philosophy": "Folk først. RBAC-beskyttet anerkjennelse stillaser. Growth Partner terminologi - aldri Affiliate.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
-      "growthEra": "Guidet adopsjonstid (239 ⁇ 243) - Fase 242 fortsetter epoken."
+      "growthEra": "Guidet adopsjonstid (239 — 243) - Fase 242 fortsetter epoken."
     }
   },
   "aipifyEmployeeGrowthCareerDevelopmentEngine": {
@@ -184,11 +184,11 @@
     "readinessLabel": "Vekstberedskapsnivå",
     "executiveReviews": "Organisasjonsmessig talent dashboard",
     "activeReflections": "Aktive utviklingsplasser",
-    "humanOversightRequired": "Menneskelig overvåkning kreves ⁇ mennesker som styrer progresjonsbeslutninger; Growth Kompis støtter kun",
+    "humanOversightRequired": "Menneskelig overvåkning kreves — mennesker som styrer progresjonsbeslutninger; Growth Kompis støtter kun",
     "eraOpenerSummary": "Innovasjon — Faser 211-220",
     "eraOpenerNote": "Bare tverrbinding - ikke duplisert læringssenter eller gjenkjennelsesmotor RPCs.",
     "centerLabel": "Karriereutviklingssenter",
-    "engineLabel": "Individuelle utviklingsplaner ⁇ karrierer",
+    "engineLabel": "Individuelle utviklingsplaner — karrierer",
     "frameworkLabel": "Karriereveiutforsker",
     "reviewsLabel": "Organisasjonsmessig talent dashboard",
     "companionLabel": "Vekst Kompis - støtter, ikke auto-decide progresjon",
@@ -198,7 +198,7 @@
     "scaffoldNotes": "Metadata stillaser",
     "crossLinks": "Relaterte overflater — bare krysslenke, ikke kopiere",
     "blueprintObjectives": "Blåtrykksmål (fase 219)",
-    "companionLimitations": "Vekstbegrensninger ⁇ ikke autodecider progresjon eller forbigå konfidensialitetskontroller",
+    "companionLimitations": "Vekstbegrensninger — ikke autodecider progresjon eller forbigå konfidensialitetskontroller",
     "successCriteria": "Blåtrykks suksesskriterier",
     "criterionMet": "Met",
     "criterionPending": "Pågår",
@@ -211,7 +211,7 @@
   },
   "aipifyTalentAcquisitionWorkforcePlanningEngine": {
     "title": "Talentsenteret",
-    "subtitle": "Talent & Workforce Planning Era (221 ⁇ 230). Talent Kompis støtter planlegging av arbeidskraft, rekruttering koordinering og evne gap synlighet. Støtter mennesker - lagrer ikke ubeskyttet kandidat PII eller automatisert ansettelse. Vekstpartner - aldri Affiliate.",
+    "subtitle": "Talent & Workforce Planning Era (221 — 230). Talent Kompis støtter planlegging av arbeidskraft, rekruttering koordinering og evne gap synlighet. Støtter mennesker - lagrer ikke ubeskyttet kandidat PII eller automatisert ansettelse. Vekstpartner - aldri Affiliate.",
     "loading": "Forbereder Talent Acquisition & Workforce Planning overview…",
     "engineTitle": "Aipify Talent anskaffelses- og arbeidskraftplanleggingsmotor (fase 211)",
     "scoreLabel": "Workforce klarhet score",
@@ -219,8 +219,8 @@
     "readinessLabel": "Arbeidsforsvarsberedskapsnivå",
     "executiveReviews": "Executive arbeidskraft innsikt",
     "activeReflections": "Aktive talentplanleggere",
-    "humanOversightRequired": "Menneskelig overvåkning kreves ⁇ mennesker som leder talentbeslutninger; Talent Kompis støtter kun",
-    "eraOpenerSummary": "Talent Era — Faser 221 ⁇ 230",
+    "humanOversightRequired": "Menneskelig overvåkning kreves — mennesker som leder talentbeslutninger; Talent Kompis støtter kun",
+    "eraOpenerSummary": "Talent Era — Faser 221 — 230",
     "eraOpenerNote": "Bare kryss-link - ikke duplisert karriereutvikling eller executive cockpit RPCs.",
     "centerLabel": "Talent Center-funksjoner",
     "engineLabel": "Arbeidsforsvarets planleggingssenter — planleggingsforespørsler",
@@ -238,15 +238,15 @@
     "criterionMet": "Met",
     "criterionPending": "Pågår",
     "phase221": {
-      "mission": "Talent Kompis støtter synligheten til arbeidskraftplanleggingen ⁇ mennesker bevarer talentstyremyndighetene.",
+      "mission": "Talent Kompis støtter synligheten til arbeidskraftplanleggingen — mennesker bevarer talentstyremyndighetene.",
       "philosophy": "Folk først. RBAC-beskyttet arbeidskraft planleggingsplasser. Growth Partner terminologi - aldri Affiliate.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
-      "growthEra": "Talent og arbeidsstyrkeplanleggingstid (221 ⁇ 230) — fase 221."
+      "growthEra": "Talent og arbeidsstyrkeplanleggingstid (221 — 230) — fase 221."
     }
   },
   "aipifyPerformanceGoalAlignmentEngine": {
     "title": "Ytelsessenter",
-    "subtitle": "Ytelse og måljustering (221 ⁇ 230). Performance Kompis støtter måljustering, fremgangssporing og utviklingssamtaler. Støtter vekst - bruker ikke straffeovervåkning.",
+    "subtitle": "Ytelse og måljustering (221 — 230). Performance Kompis støtter måljustering, fremgangssporing og utviklingssamtaler. Støtter vekst - bruker ikke straffeovervåkning.",
     "loading": "Forbereder Performance & Goal Alignment overview…",
     "engineTitle": "Aipify ytelse og måljusteringsmotor (fase 222)",
     "scoreLabel": "Målrettighetsscore",
@@ -255,10 +255,10 @@
     "executiveReviews": "Executive justerings dashboard",
     "activeReflections": "Aktive måljusteringsplasser",
     "humanOversightRequired": "Menneskelig overvåkning kreves - mennesker som styrer ytelsessamtaler; Performance Kompis støtter kun",
-    "eraOpenerSummary": "Performance Era ⁇ Faser 221 ⁇ 230",
+    "eraOpenerSummary": "Performance Era — Faser 221 — 230",
     "eraOpenerNote": "Cross-link bare - ikke duplisere Action Center, karriereutvikling, eller executive cockpit RPCs.",
     "centerLabel": "Utførelsessenterets evner",
-    "engineLabel": "Organisasjonsmålsrammer ⁇ tilpasningsbeskeder",
+    "engineLabel": "Organisasjonsmålsrammer — tilpasningsbeskeder",
     "frameworkLabel": "Teammålsenteret",
     "reviewsLabel": "Executive justerings dashboard",
     "companionLabel": "Performance Kompis - støtter vekst, aldri straffeovervåkning",
@@ -268,7 +268,7 @@
     "scaffoldNotes": "RBAC-beskyttet måljusteringsplasser",
     "crossLinks": "Relaterte overflater — bare krysslenke, ikke kopiere",
     "blueprintObjectives": "Blåtrykksmål (Phase 222)",
-    "companionLimitations": "Utførelsesbegrensninger ⁇ bruker IKKE straffeovervåkning, omgåelse av RBAC eller automatisering av ytelsesdommer",
+    "companionLimitations": "Utførelsesbegrensninger — bruker IKKE straffeovervåkning, omgåelse av RBAC eller automatisering av ytelsesdommer",
     "successCriteria": "Blåtrykks suksesskriterier",
     "criterionMet": "Met",
     "criterionPending": "Pågår",
@@ -276,12 +276,12 @@
       "mission": "Prestasjon Kompis støtter målrettet synlighet - mennesker beholder ytelsesstyremyndighet.",
       "philosophy": "Folk først. RBAC-beskyttet måljusteringsplasser. Growth Partner terminologi - aldri tilknyttet.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
-      "growthEra": "Ytelse og måljusteringstid (221 ⁇ 230) — fase 222."
+      "growthEra": "Ytelse og måljusteringstid (221 — 230) — fase 222."
     }
   },
   "aipifyTranslateMultilingualWorkforceEngine": {
     "title": "Translate",
-    "subtitle": "Universal Knowledge Era (234 ⁇ 238). Oversettelse Kompis støtter foretrukne språkinnstillinger, sanntidsoversettelse, dokumenter, kunnskapssenter, varslinger, sendinger og språk-programsøk. Støtter inkludering - ikke omgå oversettelsen RBAC. Growth Partner - aldri Affiliate.",
+    "subtitle": "Universal Knowledge Era (234 — 238). Oversettelse Kompis støtter foretrukne språkinnstillinger, sanntidsoversettelse, dokumenter, kunnskapssenter, varslinger, sendinger og språk-programsøk. Støtter inkludering - ikke omgå oversettelsen RBAC. Growth Partner - aldri Affiliate.",
     "loading": "Forbereder Translate & Multilingual Workforce overview…",
     "engineTitle": "Oversett & flerspråklig Workforce Engine (Phase 238)",
     "scoreLabel": "Oversett arbeidsstyrken score",
@@ -289,9 +289,9 @@
     "readinessLabel": "Oversett forfallsnivå",
     "executiveReviews": "Oversettelseskvalitetsanmeldelser",
     "activeReflections": "Aktive oversetterarbeidssteder",
-    "humanOversightRequired": "Menneskelig overvåkning kreves ⁇ brukere beholder språkpreferansekontroll; Kun støtte for oversettelsesselskaper",
-    "eraOpenerSummary": "Universell kunnskapstid — Faser 234 ⁇ 238",
-    "eraOpenerNote": "Kun tverrbinding ⁇ ikke kopiere Kunnskapssenter, kommunikasjonssenter, varslingsmotor, dokument Intelligence, møte-etterretning, Enterprise Search, Executive Cockpit, eller Desktop Kompis RPCs.",
+    "humanOversightRequired": "Menneskelig overvåkning kreves — brukere beholder språkpreferansekontroll; Kun støtte for oversettelsesselskaper",
+    "eraOpenerSummary": "Universell kunnskapstid — Faser 234 — 238",
+    "eraOpenerNote": "Kun tverrbinding — ikke kopiere Kunnskapssenter, kommunikasjonssenter, varslingsmotor, dokument Intelligence, møte-etterretning, Enterprise Search, Executive Cockpit, eller Desktop Kompis RPCs.",
     "centerLabel": "Oversett funksjoner",
     "engineLabel": "Språkinnstillinger hub — styringsforespørsler",
     "frameworkLabel": "Real-time oversettelsesmotor",
@@ -303,20 +303,20 @@
     "scaffoldNotes": "RBAC-beskyttet oversetter arbeidsstyrke stillaser",
     "crossLinks": "Relaterte overflater — bare krysslenke, ikke kopiere",
     "blueprintObjectives": "Blåtrykksmål (Phase 238)",
-    "companionLimitations": "Oversettelsesbegrensninger ⁇ ikke omgå oversettelsen RBAC, avsløre sensitivt innhold eller overstyre organisasjonens språkpolitikk",
+    "companionLimitations": "Oversettelsesbegrensninger — ikke omgå oversettelsen RBAC, avsløre sensitivt innhold eller overstyre organisasjonens språkpolitikk",
     "successCriteria": "Blåtrykks suksesskriterier",
     "criterionMet": "Met",
     "criterionPending": "Pågår",
     "phase238": {
-      "mission": "Oversettelseskompani støtter flerspråklig forståelse ⁇ brukere beholder språkpreferansekontroll og sensitive opplysninger forblir beskyttet.",
+      "mission": "Oversettelseskompani støtter flerspråklig forståelse — brukere beholder språkpreferansekontroll og sensitive opplysninger forblir beskyttet.",
       "philosophy": "Folk først. RBAC-beskyttet oversette arbeidsstyrke stillaser. Vekstpartner terminologi - aldri affiliate.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
-      "growthEra": "Universell kunnskapstid (234 ⁇ 238) — Fase 238 stenger æraen."
+      "growthEra": "Universell kunnskapstid (234 — 238) — Fase 238 stenger æraen."
     }
   },
   "aipifySuccessionPlanningOrganizationalContinuityEngine": {
     "title": "Suksess & Kontinuitet",
-    "subtitle": "Organisasjonsmessige kontinuerlige era (244 ⁇ 248). Suksession Kompis støtter kritisk rolleidentifikasjon, etterfølgerbassenger, beredskabsvurderinger, utviklingssporing, lederørledninger og kontinuitetsplanlegging. Støtter organisasjonsmessig motstandsdyktighet - ikke omgå arvefølgje RBAC. Vekstpartner - aldri Affiliate.",
+    "subtitle": "Organisasjonsmessige kontinuerlige era (244 — 248). Suksession Kompis støtter kritisk rolleidentifikasjon, etterfølgerbassenger, beredskabsvurderinger, utviklingssporing, lederørledninger og kontinuitetsplanlegging. Støtter organisasjonsmessig motstandsdyktighet - ikke omgå arvefølgje RBAC. Vekstpartner - aldri Affiliate.",
     "loading": "Forbereder Succession Planning & Organizational Continuity overview…",
     "engineTitle": "Suksessiv planlegging og organisasjonsmessig kontinuerlighetsmotor (fase 244)",
     "scoreLabel": "Kontinuitetsscore",
@@ -324,11 +324,11 @@
     "readinessLabel": "Kontinuitetsnivå",
     "executiveReviews": "Executive rekkefølge dashboards",
     "activeReflections": "Aktive sammenhengsstopper",
-    "humanOversightRequired": "Menneskelig overvåkning kreves ⁇ brukere beholder etterfølgende domskontroll; Suksession Kompis støtter kun",
-    "eraOpenerSummary": "Organisasjons- og kontinuitetstid — Faser 244 ⁇ 248",
+    "humanOversightRequired": "Menneskelig overvåkning kreves — brukere beholder etterfølgende domskontroll; Suksession Kompis støtter kun",
+    "eraOpenerSummary": "Organisasjons- og kontinuitetstid — Faser 244 — 248",
     "eraOpenerNote": "Bare tverrbinding - ikke duplisert medarbeidervekst, mentorskapsmotor, læringssenter, Analytics Engine, Executive Cockpit, Kunnskapssenter eller Varselmotor RPCs.",
     "centerLabel": "Suksessivitet og kontinuerlighet",
-    "engineLabel": "Suksessor identifiseringsknutepunkt ⁇ styringsråd",
+    "engineLabel": "Suksessor identifiseringsknutepunkt — styringsråd",
     "frameworkLabel": "Typer av suksess",
     "reviewsLabel": "Suksessiv styringspanel",
     "companionLabel": "Suksession Kompis - støtter rekkefølge klarhet, erstatter aldri menneskelig arvefølge dom",
@@ -346,12 +346,12 @@
       "mission": "Suksession Kompis støtter suksessivitet - brukere beholder etterfølgende domskontroll og utøvende planer forblir beskyttet.",
       "philosophy": "Folk først. RBAC-beskyttet rekkefølge stillaser. Vekstpartner terminologi - aldri affiliate.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
-      "growthEra": "Organisasjonsmessige era (244 ⁇ 248) — fase 244 åpner æraen."
+      "growthEra": "Organisasjonsmessige era (244 — 248) — fase 244 åpner æraen."
     }
   },
   "aipifyOrganizationalHealthWorkforceInsightsEngine": {
     "title": "Helse og arbeidsstyrke",
-    "subtitle": "Organisasjonsmessige sammenhenger (244 ⁇ 248). Helseinnsikter Kompis støtter organisatoriske helse dashboards, pulsundersøkelser, team velvære, avdelingstrender, følelsessporing og forbedringsinitiativer. Støtter organisasjonsmessig motstandsdyktighet - ikke omgir helseinnsikter RBAC. Growth Partner - aldri Affiliate.",
+    "subtitle": "Organisasjonsmessige sammenhenger (244 — 248). Helseinnsikter Kompis støtter organisatoriske helse dashboards, pulsundersøkelser, team velvære, avdelingstrender, følelsessporing og forbedringsinitiativer. Støtter organisasjonsmessig motstandsdyktighet - ikke omgir helseinnsikter RBAC. Growth Partner - aldri Affiliate.",
     "loading": "Forbereder Organizational Health & Workforce Insights overview…",
     "engineTitle": "Organisasjonsmessig helse og arbeidskraft Insights Engine (Phase 245)",
     "scoreLabel": "Organisasjonsmessig helse score",
@@ -359,11 +359,11 @@
     "readinessLabel": "Workforce innser modenhetsnivå",
     "executiveReviews": "Lederskapssummer",
     "activeReflections": "Aktive arbeidskraftsarbeidsplasser",
-    "humanOversightRequired": "Menneskelig overvåkning kreves ⁇ brukere holder ledelsens domskontroll; Health Insights Kompis støtter kun",
-    "eraOpenerSummary": "Organisasjons- og kontinuitetstid — Faser 244 ⁇ 248",
-    "eraOpenerNote": "Bare tverrbinding ⁇ dupliserer ikke medarbeidervekst, gjenkjennelsesmotor, læringssenter, Analytics Engine, Executive Cockpit, Varselmotor eller Aipify Oversetter RPCs.",
+    "humanOversightRequired": "Menneskelig overvåkning kreves — brukere holder ledelsens domskontroll; Health Insights Kompis støtter kun",
+    "eraOpenerSummary": "Organisasjons- og kontinuitetstid — Faser 244 — 248",
+    "eraOpenerNote": "Bare tverrbinding — dupliserer ikke medarbeidervekst, gjenkjennelsesmotor, læringssenter, Analytics Engine, Executive Cockpit, Varselmotor eller Aipify Oversetter RPCs.",
     "centerLabel": "Helse og arbeidsstyrke Insights",
-    "engineLabel": "Pulse-undersøkelsesknutepunkt ⁇ styreformer",
+    "engineLabel": "Pulse-undersøkelsesknutepunkt — styreformer",
     "frameworkLabel": "Innsiktskategorier motor",
     "reviewsLabel": "Helsestyrings dashboard",
     "companionLabel": "Helse Insights Kompis - støtter arbeidskraftens helseklarhet, erstatter aldri menneskelig lederdom",
@@ -381,12 +381,12 @@
       "mission": "Health Insights Kompis støtter arbeidskraftens helseinnsikt - brukere beholder ledelsens domskontroll og individuelle svar forblir beskyttet.",
       "philosophy": "Folk først. RBAC-beskyttet arbeidskraft helse stillaser. Growth Partner terminologi - aldri Affiliate.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
-      "growthEra": "Organisasjonsmessige stadighetstid (244 ⁇ 248) - Fase 245 fortsetter æraen."
+      "growthEra": "Organisasjonsmessige stadighetstid (244 — 248) - Fase 245 fortsetter æraen."
     }
   },
   "aipifyMentorshipKnowledgeTransferEngine": {
     "title": "Mentorskap og kunnskapsoverføring",
-    "subtitle": "Guidet adopsjon era (239 ⁇ 243). Mentorship Kompis støtter mentor registrering, matching, avdeling og lederprogrammer, målsetting, økt planlegging, kunnskapsoverføring og analyse. Lukker guidet adopsjon era - ikke omgå mentorship RBAC. Growth Partner - aldri Affiliate.",
+    "subtitle": "Guidet adopsjon era (239 — 243). Mentorship Kompis støtter mentor registrering, matching, avdeling og lederprogrammer, målsetting, økt planlegging, kunnskapsoverføring og analyse. Lukker guidet adopsjon era - ikke omgå mentorship RBAC. Growth Partner - aldri Affiliate.",
     "loading": "Forbereder Mentorship & Knowledge Transfer overview…",
     "engineTitle": "Mentorskap og kunnskapsoverføringsmotor (fase 243)",
     "scoreLabel": "Mentorship transfer score",
@@ -394,8 +394,8 @@
     "readinessLabel": "Mentorskapsoverførselsmodenhetsnivå",
     "executiveReviews": "Ledelses- mentorprogrammer",
     "activeReflections": "Aktive mentorskapsoverføringsplasser",
-    "humanOversightRequired": "Menneskelig tilsyn som kreves ⁇ brukere beholder mentorskapskontroll; Mentorship Kompis støtter bare",
-    "eraOpenerSummary": "Guidet adopsjonstid — Faser 239 ⁇ 243",
+    "humanOversightRequired": "Menneskelig tilsyn som kreves — brukere beholder mentorskapskontroll; Mentorship Kompis støtter bare",
+    "eraOpenerSummary": "Guidet adopsjonstid — Faser 239 — 243",
     "eraOpenerNote": "Bare tverrbinding - dupliserer ikke medarbeidervekst, læringssenter, kalenderassistent, varslingsmotor, analysemotor, kunnskapssenter eller Aipify Oversetter RPCs.",
     "centerLabel": "Mentorskap og kunnskapsoverføringsevner",
     "engineLabel": "Mentor-mentee matchende hub - styringsforespørsler",
@@ -413,7 +413,7 @@
     "criterionMet": "Met",
     "criterionPending": "Pågår",
     "phase243": {
-      "mission": "Mentorship Kompis støtter mentorskap og kunnskapsoverføring ⁇ brukere beholder kontroll og utviklingsinformasjon forblir beskyttet.",
+      "mission": "Mentorship Kompis støtter mentorskap og kunnskapsoverføring — brukere beholder kontroll og utviklingsinformasjon forblir beskyttet.",
       "philosophy": "Folk først. RBAC-beskyttet mentorskap overføring stillaser. Vekstpartner terminologi - aldri Affiliate.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
       "growthEra": "Guidet adopsjonstid (239-243) — fase 243 stenger epoken."

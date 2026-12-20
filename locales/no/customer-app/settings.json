@@ -878,7 +878,7 @@
     "selfLoveConnection": "Self Love-tilkobling",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (no)",
     "successCriteria": "Suksesskriterier",
     "criterionMet": "Oppfylt",
     "criterionPending": "Venter",
@@ -1775,7 +1775,7 @@
     "dismiss": "Dismiss",
     "suspend": "Suspender profil",
     "delete": "Slett profil",
-    "privacyNote": "Bruk kun metadata ⁇ ingen betalingsinstrumenter eller rå transaksjonsregistre lagret.",
+    "privacyNote": "Bruk kun metadata — ingen betalingsinstrumenter eller rå transaksjonsregistre lagret.",
     "approvalsLink": "Godkjenningssenter →",
     "approvalProfilesLink": "Godkjenningsprofiler →",
     "governanceLink": "Styresenter",
@@ -1790,16 +1790,16 @@
       "team": "Laggrense"
     },
     "approvalThresholds": {
-      "level_1": "Nivå 1 ⁇ Ingen godkjenning kreves",
+      "level_1": "Nivå 1 — Ingen godkjenning kreves",
       "level_2": "Nivå 2 — Brukerbekreftelse",
-      "level_3": "Nivå 3 ⁇ Ledergodkjenning",
-      "level_4": "Nivå 4 ⁇ Eksekutiv godkjenning"
+      "level_3": "Nivå 3 — Ledergodkjenning",
+      "level_4": "Nivå 4 — Eksekutiv godkjenning"
     },
     "settingsLink": "Finansielle sperrer"
   },
   "permissionAccessGovernance": {
     "title": "Tillatelsessenter",
-    "subtitle": "Gjennomgang hva Aipify kan få tilgang til og gjøre ⁇ gi, trekk tilbake og styre tillatelser med full åpenhet.",
+    "subtitle": "Gjennomgang hva Aipify kan få tilgang til og gjøre — gi, trekk tilbake og styre tillatelser med full åpenhet.",
     "loading": "Forbereder Permission Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "visionTitle": "Vision",
@@ -2052,7 +2052,7 @@
     },
     "viewLogs": "Vis logger",
     "documentation": "Documentation",
-    "visualStandards": "Respekter merket. Heve presentasjonen ⁇ offisielle logoer på premium Aipify-kort.",
+    "visualStandards": "Respekter merket. Heve presentasjonen — offisielle logoer på premium Aipify-kort.",
     "clearLogFilter": "Vis alle logger",
     "providerProfiles": {
       "globalPayments": "Globale betalinger",
@@ -2133,12 +2133,12 @@
   },
   "moduleRegistry": {
     "title": "Modultilgangskontroll",
-    "subtitle": "Bestem hvilke ansatte som kan se, bruke og administrere hver modul. En APP ⁇ ingen separate modulportaler.",
+    "subtitle": "Bestem hvilke ansatte som kan se, bruke og administrere hver modul. En APP — ingen separate modulportaler.",
     "principle": "APP eier lisensen. Medarbeidere arver tilgang. Business Pack-moduler vises når de er lisensiert.",
     "privacyNote": "Du kontrollerer kun tilgang til medarbeidermodul i organisasjonen din.",
     "refresh": "Refresh",
     "accessDenied": "Modultilgangskontroll krever eier- eller administratorrolle.",
-    "appSuspended": "APP-lisensen er ikke aktiv ⁇ medarbeidermodulens tilgang er suspendert til fakturering er restaurert.",
+    "appSuspended": "APP-lisensen er ikke aktiv — medarbeidermodulens tilgang er suspendert til fakturering er restaurert.",
     "singleAppRule": "Alle ansatte logger inn i samme APP. Nye pakker legger til funksjoner - aldri separate innlogginger.",
     "modules": "Module",
     "roleAccess": "Rolletilgang",
@@ -2159,7 +2159,7 @@
     "title": "Employees",
     "subtitle": "Manage your team, roles, departments, invitations, and module access.",
     "principle": "APP leier mennesker. APP kontrollerer tilgang. Medarbeidere bruker det APP gir.",
-    "privacyNote": "Tildel moduler per ansatt ⁇ installerte pakker er ikke synlige for alle ansatte som standard.",
+    "privacyNote": "Tildel moduler per ansatt — installerte pakker er ikke synlige for alle ansatte som standard.",
     "overview": "Overview",
     "employees": "Employees",
     "roles": "Roles",
@@ -5979,7 +5979,7 @@
     "back": "Back",
     "principle": "Fremtiden kan ikke forutses perfekt. Men den kan utforskes.",
     "emptyState": "Digitale data fra Twin Center er ikke tilgjengelig.",
-    "whatIfTitle": "Hva ⁇ Hvis arbeidsflate",
+    "whatIfTitle": "Hva-Hvis arbeidsflate",
     "whatIfSubtitle": "Test ideer før de blir dyre feil — Companion genererer projeksjoner.",
     "tabs": {
       "overview": "Overview",

@@ -2863,7 +2863,7 @@
   },
   "organizationalWisdomEngine": {
     "phase157": {
-      "title": "Legacy y Stewardship — Wisdom Council inevitable y Ethical Foresight",
+      "title": "Legacy \" Stewardship — Consejo de la Sabiduría \" Ethical Foresight",
       "objectives": "Objetivos del consejo de la sabiduría",
       "wisdomCouncilCenter": "Centro de consejos de sabiduría",
       "ethicalForesight": "Motor de previsión ética",
@@ -2978,7 +2978,7 @@
     "failedIntegrations": "Fallida",
     "pendingIntegrations": "Pendiente",
     "disabledIntegrations": "Deshabilitado",
-    "unonightPilot": "Uno de la noche piloto",
+    "unonightPilot": "Piloto Unonight",
     "unonightConnected": "Conexión piloto activo",
     "unonightNotConnected": "Piloto no conectado",
     "connectUnonight": "Conectar Unonight",
@@ -3123,7 +3123,7 @@
   "aipifyModeration": {
     "moduleLabel": "Moderación Aipify · Revisión de imagen",
     "title": "Cola de moderación",
-    "subtitle": "Revisar imágenes con recomendaciones Aipify. Los humanos deciden — Aipify se prepara y explica. Políticas multi-tenentes apoyadas; Unanight es el primer piloto.",
+    "subtitle": "Revisar imágenes con recomendaciones Aipify. Los humanos deciden — Aipify se prepara y explica. Políticas multi-tenentes apoyadas; Unonight es el primer piloto.",
     "loading": "Preparación de la vista de la búsqueda de moderación...",
     "suggestOnlyBanner": "El modo sólo sugerencias es activo. Aipify recomienda decisiones; los administradores aprueban, rechazan o anulan cada artículo antes de la publicación.",
     "metricPending": "Necesidades revisión basada",
@@ -3276,7 +3276,7 @@
     "loading": "Preparación de la vista general de implementación...",
     "deploymentEngine": "Despliegue y Environment Management Engine",
     "updateEngine": "Actualización del motor",
-    "unonightPilot": "Uno de la noche piloto",
+    "unonightPilot": "Piloto Unonight",
     "notifications": "Notificaciones",
     "governance": "Gobernanza",
     "pilotFlow": "Flujo piloto",
@@ -3529,7 +3529,7 @@
     "platformInstall": "Platform Install genes",
     "approvals": "Aprobaciones",
     "pilotMode": "Modo piloto de Unonight",
-    "pilotNote": "Unanight valida los flujos de trabajo como el primer cliente conectado. Aipify Core sigue siendo independiente.",
+    "pilotNote": "Unonight valida los flujos de trabajo como el primer cliente conectado. Aipify Core sigue siendo independiente.",
     "coreHealth": "Puntuación de salud principal",
     "componentsActive": "componentes activos",
     "modulesEnabled": "módulos habilitados",
@@ -3542,7 +3542,7 @@
     "enabled": "Habilitado",
     "disabled": "Deshabilitado",
     "integrations": "Integraciones",
-    "pilotPrinciples": "Principios del piloto",
+    "pilotPrinciples": "Principios del piloto Unonight",
     "auditLogging": "Registro de auditoría"
   },
   "apiPlatformEngine": {
@@ -3624,7 +3624,7 @@
     "loading": "Preparación de ops internas panorama...",
     "engineTitle": "Aipify Sistema de Operaciones Internas",
     "quality": "Guardián de calidad",
-    "pilot": "Uno de la noche piloto",
+    "pilot": "Piloto Unonight",
     "open_tasks": "Tareas abiertas",
     "open_feedback": "Abrir comentarios",
     "validations_passed": "Validaciones Pasadas",
@@ -3638,7 +3638,7 @@
     "subtitle": "Lista de verificación Go/No-Go, revisiones de lanzamiento y monitoreo post-lanzamiento.",
     "loading": "Preparación de la preparación de lanzamiento...",
     "engineTitle": "Lanzamiento del motor de lectura",
-    "pilot": "Uno de la noche piloto",
+    "pilot": "Piloto Unonight",
     "deployments": "Publicaciones",
     "total_items": "Lista de verificación artículos pendientes",
     "approved_items": "Aprobado",
@@ -3714,7 +3714,7 @@
     "approval_bottlenecks": "Bottlenecks de aprobación",
     "operational_risks": "Riesgos operacionales",
     "onboarding_milestones": "A bordo de Milestones",
-    "deployment_readiness": "Despliegue Readiness inevitables",
+    "deployment_readiness": "Despliegue Readiness",
     "deploymentModel": "Modelo de implementación",
     "openDeploymentEngine": "Motor de Despliegue Abierto",
     "reports": "Informes de la empresa",
@@ -4001,7 +4001,7 @@
     "title": "Insights ejecutivos",
     "subtitle": "Orientación clara para los directivos a partir de los datos de la organización: estado, riesgos, oportunidades, resúmenes de «Desde la última vez» y recomendaciones de acciones explicables.",
     "loading": "Preparación de visión general del ejecutivo...",
-    "engineTitle": "Executive Insights Engine人",
+    "engineTitle": "Motor de ideas ejecutivas",
     "analytics": "Analítica",
     "operations": "Operaciones",
     "customerSuccess": "Éxito del cliente",
@@ -6415,7 +6415,7 @@
     },
     "links": {
       "executive": "ES Executive Dashboard",
-      "boardInvestorIntelligence": "Board &quot; Inversionista Inteligencia Artificial",
+      "boardInvestorIntelligence": "Board & Investor Intelligence Center",
       "strategicIntelligence": "Inteligencia estratégica",
       "decisionSupport": "Decisión Apoyo"
     }
@@ -6511,7 +6511,7 @@
       "trustTransparency": "Trust y Transparency",
       "approvalCenter": "Centro de aprobaciones",
       "permissionsAccess": "Permisos y Access",
-      "legacyTrustScores": "Legacy Trust Partituras inevitables"
+      "legacyTrustScores": "Legacy Trust Partituras"
     }
   },
   "corporateBrainCenter": {
@@ -6869,7 +6869,7 @@
     "impact": "Impacto estimado",
     "evidence": "Evidencia",
     "opportunityScore": "Puntuación de oportunidad",
-    "potentialRevenue": "Potential revenue的",
+    "potentialRevenue": "Ingresos potenciales",
     "adoptionPotential": "potencial de adopción",
     "marketSize": "Tamaño del mercado",
     "competitionLevel": "Competencia nivel",
@@ -15500,7 +15500,7 @@
     "health": "Salud del cliente",
     "owner": "Propietario asignado",
     "pipeline": "Pipeline etapa avance",
-    "potentialRevenue": "Potential revenue的",
+    "potentialRevenue": "Ingresos potenciales",
     "confidence": "Confianza",
     "suggestion": "Sugerido",
     "expectedAdoption": "Adopción prevista",

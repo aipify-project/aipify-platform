@@ -7345,7 +7345,7 @@
       },
       "providerNames": {
         "custom_api": "Niestandardowe API",
-        "unonight": "UnonighCity in New York USA",
+        "unonight": "Unonight (pl)",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -8201,8 +8201,8 @@
           "customer": "Aipify prowadzi krok po kroku i pyta tylko o to, co jest potrzebne.",
           "internal": "Podążaj za opublikowanym kontraktem instalacyjnym. weryfikuj zakresy, sprawdź stan zdrowia, a następnie aktywuj wrota.",
           "emptyTitle": "Potrzebujesz pomocy przy konfiguracji?",
-          "emptyBody": "Otwórz Kompis, aby uzyskać wskazówki, albo skontaktuj się ze wsparciem Aipify, jeśli wolisz pomoc osoby.",
-          "openCompanion": "Otwórz Kompis",
+          "emptyBody": "Otwórz Buddy, aby uzyskać wskazówki, albo skontaktuj się ze wsparciem Aipify, jeśli wolisz pomoc osoby.",
+          "openCompanion": "Otwórz Buddy",
           "contactSupport": "Kontakt ze wsparciem"
         },
         "steps": {

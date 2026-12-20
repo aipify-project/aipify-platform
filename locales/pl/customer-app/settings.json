@@ -1617,7 +1617,7 @@
       "tabInvoices": "Faktury",
       "productsUnavailable": "Dostęp do produktów jest tymczasowo niedostępny. To nie to samo co zero produktów.",
       "extraWebsitesTitle": "Dodaj więcej stron",
-      "extraWebsitesSubtitle": "Subskrypcja Kompis Web obejmuje jedną stronę. Dodatkowe strony mają własną licencję i limit odpowiedzi.",
+      "extraWebsitesSubtitle": "Subskrypcja Buddy Web obejmuje jedną stronę. Dodatkowe strony mają własną licencję i limit odpowiedzi.",
       "extraWebsitesDiscount": "",
       "extraWebsitesManage": "Zarządzaj stronami",
       "extraWebsitesCheckoutUnavailable": "Zamawianie dodatkowych stron będzie dostępne, gdy płatność organizacji będzie gotowa.",
@@ -2314,7 +2314,7 @@
       "settings": "Ustalenia dotyczące zarządzania"
     },
     "approvalProfilesLink": "Profile zatwierdzenia",
-    "financialGuardrailsLink": "Guardrailsgreat- britain _ counties. kgm",
+    "financialGuardrailsLink": "Zabezpieczenia finansowe",
     "approvalCenterLink": "Centrum zatwierdzeń",
     "permissionsAccessLink": "Dostęp do uprawnień",
     "trustTransparencyLink": "Zaufanie do przejrzystości"
@@ -2960,7 +2960,7 @@
     "settingsLink": "Profile zatwierdzenia"
   },
   "financialGuardrails": {
-    "title": "Guardrailsgreat- britain _ counties. kgm",
+    "title": "Zabezpieczenia finansowe",
     "subtitle": "Wzmocnienie budżetów, limitów wydatkowania i progów zatwierdzania, tak aby Aipify uczestniczył odpowiedzialnie w zakupach i koordynacji finansowej.",
     "loading": "Przygotowywanie przeglądów Centrum Guardrails Finansowych",
     "corePrinciple": "Zasada podstawowa",
@@ -2999,7 +2999,7 @@
       "level_3": "Zatwierdzenie Menedżera poziomu 3",
       "level_4": "Poziom 4: zatwierdzenie przez zarząd"
     },
-    "settingsLink": "Guardrailsgreat- britain _ counties. kgm"
+    "settingsLink": "Zabezpieczenia finansowe"
   },
   "permissionAccessGovernance": {
     "title": "Centrum uprawnień",

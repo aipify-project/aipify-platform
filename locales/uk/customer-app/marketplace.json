@@ -59,7 +59,7 @@
     "notFound": "Business Pack не знайдено."
   },
   "skillStore": {
-    "title": "Skill Store - Інтернет-магазин",
+    "title": "Магазин навичок",
     "subtitle": "Відкрийте, встановіть та встановіть модульні можливості Aipify без зміни базової платформи.",
     "installedSubtitle": "Навички вашої організації встановлюються і активуються.",
     "loading": "Підготовка Skill Store огляд...",
@@ -94,7 +94,7 @@
     "learnMore": "Центр знань"
   },
   "skillsMarketplace": {
-    "title": "Skills Markets - Інтернет-магазин",
+    "title": "Маркетплейс навичок",
     "subtitle": "Розгорніть, що ваша організація може зробити — відкрити, активувати та керувати бізнес-можливості з впевненістю.",
     "loading": "Підготовляти свій Skills Marketplace...",
     "empty": "Навички Marketplace ще не доступний.",
@@ -104,7 +104,7 @@
       "overview": "Огляд навичок",
       "installed": "Встановлений Skills",
       "recommended": "Рекомендовані навички",
-      "marketplace": "Skills Markets - Інтернет-магазин",
+      "marketplace": "Маркетплейс навичок",
       "pipeline": "Навички розгортання трубопровідна труба",
       "governance": "Впровадження навичок",
       "performance": "Навички Продуктивність"
@@ -135,7 +135,7 @@
       "growth": "Зростання",
       "compliance": "Відповідність",
       "automation": "Автоматика",
-      "companion": "Компанiя"
+      "companion": "Buddy"
     },
     "pipelineStages": {
       "internalDevelopment": "Внутрішній розвиток",
@@ -245,7 +245,7 @@
     "catalogSubtitle": "Розгортання офіційних пакетів Aipify та розширень.",
     "installedTitle": "Встановлюються елементи",
     "installedSubtitle": "Управління встановленими пакетами — відключення або видалення безпечно.",
-    "skillStore": "Skill Store - Інтернет-магазин",
+    "skillStore": "Магазин навичок",
     "recommended": "Рекомендовано для вас",
     "featured": "Рекомендовані пакети",
     "free": "Безкоштовно",
@@ -268,7 +268,7 @@
     "alreadyInstalled": "Вже встановлена.",
     "approvalRequired": "Затвердження обов’язків — підтвердження рецензії на управління та спробувати повторно затвердженням.",
     "precheckFailed": "Встановіть прапорець не вдалося.",
-    "reviews": "浜у 灞 绀",
+    "reviews": "Відгуки",
     "blueprintTitle": "Навички та розширення Marketplace Blueprint (Phase 112)",
     "blueprintObjectives": "Маркетплейс",
     "skillCategories": "Skill категорії",
@@ -382,7 +382,7 @@
       "operations": "Операції",
       "human_resources": "Ресурси людини",
       "marketing": "Маркетинг",
-      "intelligence": "浜у 灞 绀",
+      "intelligence": "Інтелект",
       "productivity": "Продуктивність",
       "governance": "Управління"
     }
@@ -421,7 +421,7 @@
     "governance": "Управління",
     "catalogTitle": "Каталог продукції",
     "viewListing": "Переглянути список списку",
-    "views": "浜у 灞 绀",
+    "views": "перегляди",
     "forbiddenTitle": "Заборонений",
     "openMarketplace": "Відкрити Business Pack Marketplace"
   },
@@ -451,7 +451,7 @@
     "permissions": "Заявка на дозвіл на роботу",
     "versions": "Історія версій",
     "permissionsChanged": "Дозвіл змінено",
-    "reviews": "浜у 灞 绀",
+    "reviews": "Відгуки",
     "telemetry": "Телеметрія",
     "governanceNote": "Встановити запити, які діють за допомогою System Engine. Програми високого ризику вимагають узгодження врядування."
   },
@@ -494,7 +494,7 @@
     "pendingListings": "Закінчення списків",
     "optInRequired": "Опт-в обов'язковому порядку - участь у ринку, доки ваша організація не дає можливості центру.",
     "approvalRequired": "Затвердження обов’язкове перед списком рішень публікуються глобально.",
-    "globalSolutionMarketplaceCenter": "Global Solution Marketplace Center - Інтернет-галерея ексклюзивних матеріалів",
+    "globalSolutionMarketplaceCenter": "Можливості центру глобального маркетплейсу рішень",
     "marketplaceCategories": "Категорії продуктів харчування",
     "industrySolutionPacks": "Промисловий розчинний пакет двигуна",
     "solutionValidationFramework": "Редагування розчину за допомогою",

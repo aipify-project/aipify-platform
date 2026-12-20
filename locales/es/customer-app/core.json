@@ -1830,7 +1830,7 @@
       "permissions": "Permisos"
     },
     "providers": {
-      "aipify_internal": "Aipify Calendario inevitable",
+      "aipify_internal": "Aipify Calendario",
       "apple": "Calendario de Apple",
       "google": "Google Calendar",
       "outlook": "Perspectiva",
@@ -2635,7 +2635,7 @@
     "title": "Motor jurídico del paquete Business",
     "subtitle": "Fundamentos legales de grado empresarial para cada Aipify Business Pack — transparentes, consistentes y gobernados.",
     "loading": "Preparando el motor legal...",
-    "engineTitle": "Pack Foundation 04 — Legal Engine人",
+    "engineTitle": "Pack Foundation 04 — Motor jurídico",
     "packDefinitions": "Definiciones de paquetes publicadas",
     "legalDocuments": "Documentos jurídicos",
     "acceptanceRecords": "Registros de aceptación",

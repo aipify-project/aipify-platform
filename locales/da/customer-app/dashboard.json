@@ -1536,7 +1536,7 @@
     }
   },
   "communityIntelligence": {
-    "title": "EU &apos; s Efterretninger",
+    "title": "EU ' s Efterretninger",
     "subtitle": "Lær af delte erfaringer, validerede praksisser og styrede community-indsigter — frivilligt, transparent og anonymiseret.",
     "adminTitle": "Community-administration",
     "adminSubtitle": "Gennemgå bidrag, administrer governance-flag og overvåg community-sundhed.",
@@ -1544,7 +1544,7 @@
     "adminDashboard": "Admin dashboard",
     "backToHub": "Tilbage til Community Hub",
     "adminAccessRequired": "Admin-adgang kræves for at se denne side.",
-    "healthScore": "EU &apos; s sundhedsscore",
+    "healthScore": "EU ' s sundhedsscore",
     "contributionScore": "Collective Contribution Score",
     "generateBriefing": "Generer community briefing",
     "scoreComponents": "Score-komponenter",
@@ -1749,7 +1749,7 @@
     "trustConnection": "Tillidsforbindelse",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify @-@ gruppen",
-    "unonight": "Unonight",
+    "unonight": "Unonight (da)",
     "successCriteria": "Succeskriterier",
     "visionPhrases": "Vision"
   },
@@ -3474,7 +3474,7 @@
     "selfLoveConnection": "Self Love-forbindelse",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify @-@ gruppen",
-    "unonight": "Unonight",
+    "unonight": "Unonight (da)",
     "successCriteria": "Blueprint succes-kriterier (Fase 40)",
     "visionPhrases": "Vision",
     "orchestrationSummary": "Orkestreringsoversigt",
@@ -5656,7 +5656,7 @@
       "title": "Virksomhedens åbenhedsmetode"
     },
     "governanceApis": {
-      "title": "Ledelse af Api &apos; er"
+      "title": "Ledelse af Api ' er"
     },
     "governanceControls": {
       "title": "Styringskontroller",
@@ -7224,7 +7224,7 @@
     "eraOpenerNote": "Cross- link kun ikke duplikere operationer centrer, handling centrer, eller executive cockpit RPCs.",
     "centerLabel": "Kapacitet i forbedringscentret",
     "engineLabel": "Mulighed for detektering af motor",
-    "frameworkLabel": "EU @-@ støtte til SMV &apos; er",
+    "frameworkLabel": "EU @-@ støtte til SMV ' er",
     "reviewsLabel": "Løbende forbedringsundersøgelser",
     "companionLabel": "Forbedring Kompis Advokater, ikke auto- priorite",
     "subEngineLabel": "Lektioner lært lager",
@@ -8796,7 +8796,7 @@
       "escalated": "Escalated"
     },
     "riskTypes": {
-      "stalled_initiative": "EU &apos; s bidrag til finansieringen af den fælles landbrugspolitik ( % )",
+      "stalled_initiative": "EU ' s bidrag til finansieringen af den fælles landbrugspolitik ( % )",
       "dependency_overload": "Afhængighed Overbelastning",
       "review_avoidance": "Udryddelse",
       "resource_shortage": "Ressourcemangel",
@@ -8889,7 +8889,7 @@
       "strategic_shift": "Strategisk skift",
       "org_change": "Organisatorisk ændring",
       "collaboration_milestone": "Samarbejde",
-      "executive_intervention": "Eksekutivkomite &apos; en"
+      "executive_intervention": "Eksekutivkomite ' en"
     },
     "reviewTypes": {
       "monthly": "Månedlig justering",
@@ -9602,7 +9602,7 @@
       "positive_stewardship_behaviors": "Positive stewardship @-@ adfærd",
       "long_term_investment_patterns": "Langtidsinvesteringer",
       "knowledge_preservation_opportunities": "Muligheder for videnbevarelse",
-      "trust_strengthening_initiatives": "EU &apos; s indsats for at styrke tilliden",
+      "trust_strengthening_initiatives": "EU ' s indsats for at styrke tilliden",
       "resource_sustainability_improvements": "Ressourceforbedringer"
     },
     "signalTones": {
@@ -11065,7 +11065,7 @@
   },
   "organizationalSustainabilityCenter": {
     "title": "Organisatorisk bæredygtighed",
-    "subtitle": "EU &apos; s politik for bæredygtig udvikling",
+    "subtitle": "EU ' s politik for bæredygtig udvikling",
     "loading": "Forbereder Sustainability Center overview…",
     "corePrinciple": "Hovedprincip",
     "philosophyTitle": "Bæredygtighedsfilosofi",
@@ -11157,7 +11157,7 @@
     "sessionTypes": {
       "reflection_session": "Refleksionssession",
       "viability_discussion": "Diskussioner om lediggørelse",
-      "sustainability_workshop": "EU &apos; s bidrag til EU &apos; s budget for regnskabsåret 2017"
+      "sustainability_workshop": "EU ' s bidrag til EU ' s budget for regnskabsåret 2017"
     },
     "metrics": {
       "workforce": "Arbejdsstyrkens modstandsdygtighed",
@@ -11634,7 +11634,7 @@
   },
   "organizationalIntentionalityCenter": {
     "title": "Organisatorisk intention",
-    "subtitle": "EU &apos; s politik på dette område er et vigtigt element i EU &apos; s politik på dette område.",
+    "subtitle": "EU ' s politik på dette område er et vigtigt element i EU ' s politik på dette område.",
     "loading": "Forbereder Intentionality Center overview…",
     "corePrinciple": "Hovedprincip",
     "philosophyTitle": "Intentialitetsfilosofi",
@@ -11860,7 +11860,7 @@
   },
   "organizationalHarmonyCenter": {
     "title": "Organisatorisk harmoni",
-    "subtitle": "EU &apos; s politik på dette område er en vigtig del af det indre marked, og det er vigtigt, at EU &apos; s politik på dette område bliver styrket.",
+    "subtitle": "EU ' s politik på dette område er en vigtig del af det indre marked, og det er vigtigt, at EU ' s politik på dette område bliver styrket.",
     "loading": "Forbereder Harmony Center overview…",
     "corePrinciple": "Hovedprincip",
     "philosophyTitle": "Harmony @-@ filosofi",
@@ -12248,7 +12248,7 @@
       "customer": "Kundehåb",
       "strategic": "Strategisk håb",
       "organizational": "Organisatorisk håb",
-      "community": "EU &apos; s håb"
+      "community": "EU ' s håb"
     },
     "signalTypes": {
       "positive_momentum": "Positivt momentum",
@@ -12699,7 +12699,7 @@
       "customer": "Kundetilstedeværelse",
       "strategic": "Strategisk tilstedeværelse",
       "cultural": "Kulturel tilstedeværelse",
-      "community": "EU &apos; s tilstedeværelse"
+      "community": "EU ' s tilstedeværelse"
     },
     "signalTypes": {
       "strong_engagement_practices": "Stærke forlovelsesmetoder",
@@ -13796,7 +13796,7 @@
       "highImpactOpportunities": "Muligheder for høj effekt",
       "escalatedApprovals": "Eskalerede godkendelser",
       "orgHealth": "Organisationshelbred",
-      "actionQueue": "Eksekutivkomite &apos; en"
+      "actionQueue": "Eksekutivkomite ' en"
     },
     "decisions": {
       "title": "Afgørelseskone",
@@ -16505,7 +16505,7 @@
     "phase153": {
       "title": "Decision Heritage Center",
       "objectives": "Beslutningsarvsmål",
-      "heritageCenter": "EU &apos; s kulturcenter",
+      "heritageCenter": "EU ' s kulturcenter",
       "heritageArchives": "Strategiske beslutningsarkiver",
       "decisionJournalEngine": "Decision journal motor",
       "outcomeReviews": "Resultatvurderinger",
@@ -16935,7 +16935,7 @@
       "enterprise_administrators": "Virksomhedsledere",
       "internal_employees": "Interne medarbejdere",
       "support_teams": "Supportteams",
-      "growth_partner_managers": "EU &apos; s udviklingspolitik"
+      "growth_partner_managers": "EU ' s udviklingspolitik"
     },
     "difficulties": {
       "beginner": "Beginner",

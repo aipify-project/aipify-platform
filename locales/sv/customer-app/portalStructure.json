@@ -568,7 +568,7 @@
       },
       "providerNames": {
         "custom_api": "Anpassat API",
-        "unonight": "Unonight",
+        "unonight": "Unonight (sv)",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -623,14 +623,14 @@
           "locate_keys": "Skapa en ny {credentialName}.",
           "choose_permissions": "Välj endast skrivskyddad åtkomst.",
           "avoid_permissions": "Bekräfta att endast de godkända omfattningarna är aktiverade.",
-          "copy_key": "Kopiera ⁇ {credentialName} när den visas.",
+          "copy_key": "Kopiera — {credentialName} när den visas.",
           "paste_in_aipify": "Paste the {credentialName} till Aipify.",
           "test_connection": "Testa anslutningen.",
           "open_provider_admin": "Öppet {adminName}.",
           "navigate_to_integration": "Open Integrations Aipify.",
           "create_credential": "Skapa en ny {credentialName}.",
           "confirm_scopes": "Bekräfta de erforderliga läsbara åtkomstomfången.",
-          "copy_credential": "Kopiera ⁇ {credentialName} när den visas.",
+          "copy_credential": "Kopiera — {credentialName} när den visas.",
           "return_to_app": "Tillbaka till Aipify.",
           "save_credential": "Paste the {credentialName} till Aipify och spara säkert.",
           "external_login": "Logga in till 😛 {adminName}."
@@ -4313,7 +4313,7 @@
         "owner": "Owner",
         "sponsor": "Verkställande sponsor",
         "alignmentMin": "Min strategiska inriktning",
-        "dueFrom": "På grund av ⁇",
+        "dueFrom": "På grund av",
         "dueTo": "På grund av ❤️",
         "all": "All"
       },
@@ -4440,7 +4440,7 @@
         "owner": "Owner",
         "recipient": "Recipient",
         "priority": "Priority",
-        "dueFrom": "På grund av ⁇",
+        "dueFrom": "På grund av",
         "dueTo": "På grund av ❤️",
         "all": "All"
       },
@@ -8600,7 +8600,7 @@
         "outstanding": "Publikspecifika belopp kräver chefsgranskning."
       },
       "types": {
-        "companyAnnouncement": "Företaget tillkännager ⁇",
+        "companyAnnouncement": "Företaget tillkännager",
         "operationalUpdate": "Operational Update",
         "policyUpdate": "Policy Update",
         "securityNotice": "Säkerhetsmeddelande |",
@@ -9249,7 +9249,7 @@
     },
     "sellerApplication": {
       "title": "Välkommen till Aipify, säljararbetsytan",
-      "intro": "Vi har tagit emot din ansökan. Du kan följa status och se vad som återstår innan du kan börja sälja. Buddy hjälper dig vidare.",
+      "intro": "Vi har tagit emot din ansökan. Du kan följa status och se vad som återstår innan du kan börja sälja. Kompis hjälper dig vidare.",
       "statusLabel": "Ansökningsstatus",
       "companyLabel": "Inskickade företagsuppgifter",
       "companyUnavailable": "Inte tillgängligt",
@@ -9306,7 +9306,7 @@
       "salesClosed": "Försäljningslänkar förblir stängda tills godkännande, certifiering och produkträttigheter är klara.",
       "nextCertWaitingApproval": "Bestått – väntar på godkännande",
       "nextRejected": "Den här ansökan kan inte fortsätta från den här sidan. Öppna support om du behöver hjälp med aktuell status.",
-      "askKompis": "Få hjälp av Buddy",
+      "askKompis": "Få hjälp av Kompis",
       "homeAttentionBody": "Ansökan {reference} granskas. Slutför profilen och utbetalningsuppgifterna medan du väntar.",
       "homeAttentionCta": "Öppna ansökningsstatus",
       "homeAttentionTitle": "Din ansökan granskas",

@@ -4187,13 +4187,13 @@
         "continuityPreparedness": "Continuidad Preparación Puntajeamiento",
         "operationalStability": "Estabilidad Operacional Puntuación",
         "dependencyRisk": "Puntuación de riesgo de dependencia",
-        "recoveryReadiness": "Recuperación organizacional Readiness inevitable",
+        "recoveryReadiness": "Recuperación organizacional Readiness",
         "positiveIndicators": "Indicadores de Resiliencia Positiva",
         "openRecommendations": "Recomendaciones abiertas",
         "resilienceStatus": "Resiliencia Estado"
       },
       "signals": {
-        "title": "Resilience Signals inevitables",
+        "title": "Señales de resiliencia",
         "continuityPlanning": "Planeamiento continuo",
         "riskMitigation": "Progresos en la mitigación de riesgos",
         "backupOwnership": "Cobertura de propiedad de respaldo",
@@ -4351,7 +4351,7 @@
         "title": "Preparación de reunión",
         "relatedCommitments": "Compromisos relacionados",
         "relatedDecisions": "Decisiones conexas",
-        "relatedFollowUps": "Relevant follow-ups人",
+        "relatedFollowUps": "Seguimientos relevantes",
         "previousSummary": "Anterior resumen de reunión",
         "preparationTopics": "Temas de preparación propuestos"
       },
@@ -5738,7 +5738,7 @@
         "businessPackAdoption": "Business Pack Adopción",
         "strategicExecution": "Ejecución estratégica",
         "riskResilience": "Riesgo y Resiliencia",
-        "automationReadiness": "Automation Readiness inevitable",
+        "automationReadiness": "Preparación para la automatización",
         "organizationalIntelligence": "Inteligencia orgánica"
       },
       "priorityLevels": {
@@ -7177,7 +7177,7 @@
       },
       "providerNames": {
         "custom_api": "API personalizada",
-        "unonight": "Unonight",
+        "unonight": "Unonight (es)",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -7498,7 +7498,7 @@
           "technicalDetails": "Utiliza las teclas de API restringidas Stripe, no la clave secreta de la cuenta. El modo Test/live debe coincidir con su entorno."
         },
         "unonight": {
-          "what": "Una clave de conexión sólo lectura-noche permite que Aipify verifique la identidad de organización y los alcances de metadatos aprobados — nunca miembros, mensajes o pagos.",
+          "what": "Una clave de conexión de solo lectura de Unonight permite que Aipify verifique la identidad de la organización y los alcances de metadatos aprobados — nunca miembros, mensajes o pagos.",
           "why": "Aipify necesita un enlace de lectura sólo con inquilino en vivo antes de permitir la ingestión de la plataforma Unonight.",
           "where": "Unonight Admin → Integraciones → Aipify → Crear una llave de conexión de sólo lectura.",
           "project": "Seleccione el entorno de organización Unonight que coincida con su espacio de trabajo Aipify.",

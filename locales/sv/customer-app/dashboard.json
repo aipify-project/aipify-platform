@@ -1749,7 +1749,7 @@
     "trustConnection": "Förtroendekoppling",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (sv)",
     "successCriteria": "Framgångskriterier",
     "visionPhrases": "Vision"
   },
@@ -3528,7 +3528,7 @@
     "selfLoveConnection": "Self Love-koppling",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (sv)",
     "successCriteria": "Blueprint framgångskriterier (Fas 40)",
     "visionPhrases": "Vision",
     "orchestrationSummary": "Orkestreringssammanfattning",
@@ -11041,7 +11041,7 @@
     },
     "balanceTypes": {
       "preserve": "Vad man ska bevara",
-      "evolve": "Vad ska man evolve ⁇",
+      "evolve": "Vad ska man evolve",
       "retire": "Vad ska man pensionera",
       "capability_investment": "Förmåga investeringar",
       "timeless_values": "Tidlösa värden ❤️"

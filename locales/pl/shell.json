@@ -131,7 +131,7 @@
     "aipifyCore": "Rdzeń Aipify",
     "knowledgeCenter": "Centrum wiedzy",
     "team": "Zespół",
-    "unonightPilot": "Organizacja pilotażowa",
+    "unonightPilot": "Najemca pilotażowy Unonight",
     "unonightNote": "Pierwszy podłączony klient pilotażowy pozostaje odizolowany. Aipify pozostaje niezależną platformą SaaS.",
     "selectedOrganization": "Wybrana organizacja",
     "role": "Rola",
@@ -282,7 +282,7 @@
     "becomeSeller": "Zostań sprzedawcą",
     "askKompis": "Uzyskaj pomoc od Buddy",
     "openProfile": "Otwórz profil",
-    "freeLicenseActive": "Kompis Web Free jest aktywny na tym koncie.",
+    "freeLicenseActive": "Buddy Web Free jest aktywny na tym koncie.",
     "websiteNotConnected": "Możesz podłączyć swoją stronę, gdy będziesz gotowy."
   },
   "languageSelector": {

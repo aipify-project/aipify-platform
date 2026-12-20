@@ -27,7 +27,7 @@
       "userContext": "Contexto de usuario",
       "organizationContext": "Organización Contexto",
       "workContext": "Trabajo Contexto",
-      "companionView": "Companion Context View inevitable",
+      "companionView": "Vista de contexto de Buddy",
       "currentFocus": "Actual Focus",
       "recentActivity": "Actividad reciente",
       "pendingActions": "Acciónes pendientes",
@@ -36,7 +36,7 @@
       "contextConfidence": "Contexto Confidence Level",
       "timeline": "Cronología de contexto",
       "recommendations": "Atención recomendada",
-      "usageExamples": "Companion Usage Ejemplos inevitables",
+      "usageExamples": "Compañero Usage Ejemplos específicas",
       "connectSources": "Conectar Fuentes de Contexto"
     },
     "source": {
@@ -465,7 +465,7 @@
       "reviewCenter": "Centro de Revisión de Personalización",
       "insights": "Hallazgos de personalización",
       "timeline": "Cronología de personalización",
-      "usageExamples": "Companion Personalization Ejemplos inevitables",
+      "usageExamples": "Companion Personalization Ejemplos",
       "reset": "Reiniciar a Defaults ganancias",
       "save": "Guardar preferencias específicas"
     },
@@ -600,7 +600,7 @@
       "executiveSummary": "Resumen de dirección",
       "focusAreas": "Áreas prioritarias específicas",
       "timeline": "Tiempo de presentación de información",
-      "usageExamples": "Companion Daily Briefing Ejemplos inevitables"
+      "usageExamples": "Companion Daily Briefing Ejemplos"
     },
     "dashboard": {
       "readinessScore": "Daily Readiness Puntuación",
@@ -935,7 +935,7 @@
       "needsAttention": "Relaciones que requieren atención",
       "recentInteractions": "Interacciones recientes",
       "upcomingActivities": "Actualización de las relaciones",
-      "engagementTrends": "Engagement Trends inevitables",
+      "engagementTrends": "Tendencias de participación",
       "opportunities": "Oportunidades de relación",
       "reminders": "Reminders de relaciones",
       "recognitionCenter": "Centro de reconocimiento",
@@ -1460,7 +1460,7 @@
     "previewFull": "Página completa",
     "approvalRequired": "La publicación sigue requiriendo tu aprobación explícita.",
     "requestPublish": "Solicitar aprobación de publicación",
-    "entitlementRequired": "Se requiere una suscripción activa de Kompis Web para crear sitios aquí.",
+    "entitlementRequired": "Se requiere una suscripción activa de Buddy Web para crear sitios aquí.",
     "emptyTitle": "Aún no hay borrador",
     "emptyBody": "Describe tu sitio arriba. Buddy creará páginas editables, navegación y diseño en Page Studio.",
     "generateError": "Buddy no pudo crear el borrador. Inténtalo de nuevo o ajusta la solicitud.",
