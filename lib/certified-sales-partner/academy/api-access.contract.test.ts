@@ -58,7 +58,15 @@ test("Academy page and sales-partner layout keep pending applicants on applicati
   assert.match(layout, /membershipOnly/);
   assert.match(layout, /SellerApplicationStatusPanel/);
   assert.match(page, /membershipOnly/);
+  assert.match(page, /redirect\("\/app\/sales-partner"\)/);
   assert.match(read("app/app/sales-partner/certificates/page.tsx"), /membershipOnly/);
+  assert.match(read("app/app/sales-partner/certificates/page.tsx"), /listCallerAcademyCertificates/);
+  assert.match(read("app/api/presence/notifications/inbox/route.ts"), /filterAcademyPublicationNotifications/);
+  assert.match(read("components/app/presence/DesktopPresenceFoundationPanel.tsx"), /\/api\/presence\/notifications/);
+  assert.doesNotMatch(
+    read("components/app/presence/DesktopPresenceFoundationPanel.tsx"),
+    /list_presence_notifications/,
+  );
   assert.match(panel, /approved \?/);
   assert.doesNotMatch(layout, /isCspPublicSellingStatus/);
   assert.match(

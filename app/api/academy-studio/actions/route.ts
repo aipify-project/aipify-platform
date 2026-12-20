@@ -75,7 +75,11 @@ export async function POST(request: Request) {
     ) {
       const studioCourseId = asString(payload.course_id);
       const productId = asString(payload.product_id);
-      const resolved = await resolveCallerCompanyOrganizationId(supabase, user.id);
+      const resolved = await resolveCallerCompanyOrganizationId(
+        supabase,
+        user.id,
+        asString(payload.issuer_organization_id),
+      );
       if (!studioCourseId || !productId || !resolved) {
         return NextResponse.json({ error: "product_family_required" }, { status: 400 });
       }
@@ -164,7 +168,11 @@ export async function POST(request: Request) {
             : "platform";
         let issuerOrganizationId = asString(payload.issuer_organization_id);
         if (issuerKind === "company") {
-          const resolved = await resolveCallerCompanyOrganizationId(supabase, user.id);
+          const resolved = await resolveCallerCompanyOrganizationId(
+            supabase,
+            user.id,
+            issuerOrganizationId,
+          );
           if (resolved) {
             // Prefer server membership; reject client org that does not match.
             if (issuerOrganizationId && issuerOrganizationId !== resolved) {

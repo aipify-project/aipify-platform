@@ -8,6 +8,7 @@ type PresenceNotification = {
 type PresencePayload = {
   notifications?: PresenceNotification[];
   unread_count?: number;
+  counts?: { unread?: number; all?: number; archived?: number };
 };
 
 function courseIdOf(row: PresenceNotification): string | null {
@@ -40,13 +41,26 @@ export async function filterAcademyPublicationNotifications(
     const courseId = courseIdOf(row);
     return Boolean(courseId && allowed.has(courseId));
   });
-  const hiddenUnread = notifications.length - visible.length;
+  const hidden = notifications.length - visible.length;
   return {
     ...data,
     notifications: visible,
     unread_count:
       typeof data.unread_count === "number"
-        ? Math.max(0, data.unread_count - hiddenUnread)
+        ? Math.max(0, data.unread_count - hidden)
         : data.unread_count,
+    counts: data.counts
+      ? {
+          unread:
+            typeof data.counts.unread === "number"
+              ? Math.max(0, data.counts.unread - hidden)
+              : data.counts.unread,
+          all:
+            typeof data.counts.all === "number"
+              ? Math.max(0, data.counts.all - hidden)
+              : data.counts.all,
+          archived: data.counts.archived,
+        }
+      : data.counts,
   };
 }

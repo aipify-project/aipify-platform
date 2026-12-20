@@ -65,16 +65,24 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
   if (access.kind === "unavailable") {
     return <AcademyTemporarilyUnavailable />;
   }
-  if (access.kind === "denied") {
-    const supabase = await createClient();
-    const user = await getAuthenticatedUserFromSession(supabase);
-    const learner = user
-      ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
-      : { allowed: false, membershipOnly: false };
-    if (learner.allowed && learner.membershipOnly) {
-      redirect("/app/academy");
-    }
-    if (!learner.allowed) {
+
+  if (isMerchantSellerAccess(access)) {
+    redirect("/app/academy");
+  }
+  if (shouldUseTenantCommercialOwnerSurface(access)) {
+    redirect("/app/sales-partner/marketing?tab=learning");
+  }
+
+  const supabase = await createClient();
+  const user = await getAuthenticatedUserFromSession(supabase);
+  const learner = user
+    ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
+    : { allowed: false, membershipOnly: false };
+  if (learner.allowed && learner.membershipOnly) {
+    redirect("/app/academy");
+  }
+  if (!learner.allowed) {
+    if (access.kind === "denied") {
       const commercialDenied = access.entitlementState === "UNLICENSED";
       return (
         <SellerAppDeniedNotice
@@ -82,13 +90,7 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
         />
       );
     }
-  }
-
-  if (isMerchantSellerAccess(access)) {
-    redirect("/app/academy");
-  }
-  if (shouldUseTenantCommercialOwnerSurface(access)) {
-    redirect("/app/sales-partner/marketing?tab=learning");
+    redirect("/app/sales-partner");
   }
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["partnersPortal"]);

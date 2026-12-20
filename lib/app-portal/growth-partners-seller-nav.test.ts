@@ -37,6 +37,7 @@ assert.equal(isPartnersPathExemptFromAppRedirect("/partners"), false);
 assert.equal(isPartnersPathExemptFromAppRedirect("/partners/academy/training"), false);
 
 assert.equal(mapPartnersHrefToAppHost("/partners"), "/app/sales-partner");
+assert.equal(mapPartnersHrefToAppHost("/partners/academy"), "/app/sales-partner/academy");
 assert.equal(mapPartnersHrefToAppHost("/partners/academy/training"), "/app/sales-partner/academy");
 
 const layout = readFileSync(join(process.cwd(), "app/partners/layout.tsx"), "utf8");

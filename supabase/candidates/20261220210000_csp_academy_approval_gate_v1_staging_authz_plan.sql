@@ -76,17 +76,23 @@ begin
       if auth.uid() is distinct from v_learner then
         raise exception 'csp_approval_gate_jwt_not_switched' using errcode = 'P0001';
       end if;
-      if to_regprocedure('public.csp_list_eligible_academy_courses(text)') is not null then
+      v_ok := public._csp_academy_status_training('certification_required') is not true
+        and coalesce(
+          (public._csp_academy_training_identity()->>'aipify_training')::boolean,
+          false
+        ) is not true;
+      if v_ok and to_regprocedure('public.csp_list_eligible_academy_courses(text)') is not null then
         begin
-          v_ok := coalesce(
-            jsonb_array_length(public.csp_list_eligible_academy_courses('en')->'courses'),
-            0
-          ) = 0;
+          v_ok := not exists (
+            select 1
+            from jsonb_array_elements(
+              coalesce(public.csp_list_eligible_academy_courses('en')->'courses', '[]'::jsonb)
+            ) c
+            where coalesce(c->'issuer'->>'kind', 'platform') = 'platform'
+          );
         exception when others then
-          v_ok := true;
+          v_ok := false;
         end;
-      else
-        v_ok := public._csp_academy_status_training('certification_required') is not true;
       end if;
       raise exception 'csp_approval_gate_rollback_pending' using errcode = 'P0001';
     exception

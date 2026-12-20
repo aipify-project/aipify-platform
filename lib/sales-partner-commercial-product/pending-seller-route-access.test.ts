@@ -19,7 +19,9 @@ assert.equal(sellerApplicationVisibleStatusKey("needs_information"), "needs_info
 assert.equal(sellerApplicationVisibleStatusKey("approved"), "approved");
 assert.equal(publicSellerAwaitingProgramDecision(pending), true);
 assert.equal(publicSellerAwaitingProgramDecision({ ...pending, partnerStatus: "approved" }), false);
+assert.equal(publicSellerAwaitingProgramDecision({ ...pending, partnerStatus: "in_academy" }), false);
 assert.equal(publicSellerAwaitingProgramDecision({ ...pending, partnerStatus: "rejected" }), false);
+assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/academy", pending), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/help/contact"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/messages"), true);
@@ -28,6 +30,10 @@ assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/links", pen
 assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner", pending), false);
 assert.equal(
   pendingSellerOperationalRouteLocked("/app/sales-partner/academy", { ...pending, partnerStatus: "approved" }),
+  false,
+);
+assert.equal(
+  pendingSellerOperationalRouteLocked("/app/sales-partner/academy", { ...pending, partnerStatus: "in_academy" }),
   false,
 );
 

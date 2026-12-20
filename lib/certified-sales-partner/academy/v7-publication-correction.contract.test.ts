@@ -40,6 +40,14 @@ assert.match(sql, /recipient_scope/);
 assert.match(sql, /eligible_learners/);
 assert.match(sql, /_academy_studio_notification_visible/);
 assert.match(sql, /_academy_studio_user_matches_any_org/);
+assert.match(sql, /_academy_studio_caller_is_company_admin/);
+assert.match(sql, /list_presence_notification_inbox/);
+assert.doesNotMatch(
+  sql,
+  /join public.customers cu on cu.company_id = u.company_id/,
+);
+assert.match(verify, /list_presence_notification_inbox/);
+assert.match(verify, /_ast284_caller_company_organization_id/);
 assert.doesNotMatch(sql, /'applied', 'pending', 'certification_required'/);
 assert.match(sql, /ou.status = 'active'/);
 assert.doesNotMatch(
@@ -49,6 +57,11 @@ assert.doesNotMatch(
 assert.match(verify, /seller_training_requires_approval/);
 assert.match(verify, /membership_requires_active_organization_users/);
 assert.match(verify, /notification_recipient_scope_and_listing/);
+assert.match(verify, /studio_action_and_center_authorized/);
+assert.match(sql, /record_academy_studio_action/);
+assert.match(sql, /get_academy_studio_center/);
+assert.match(sql, /assessment_required/);
+assert.match(sql, /_academy_studio_require_company_course_admin/);
 assert.match(authz, /learner_cannot_notify/);
 assert.match(authz, /company_admin_cannot_cross_tenant/);
 assert.match(authz, /blocked_learner_cannot_continue/);
@@ -59,6 +72,10 @@ assert.match(authz, /pending_seller_cannot_train/);
 assert.match(authz, /inactive_membership_denied/);
 assert.match(authz, /notify_deduplicates/);
 assert.match(authz, /ineligible_notification_hidden/);
+assert.match(authz, /pending_seller_cannot_start_or_complete/);
+assert.match(authz, /pending_seller_cannot_open_partner_center/);
+assert.match(authz, /company_admin_cannot_update_other_tenant_course/);
+assert.match(authz, /v_after = v_mid/);
 assert.match(authz, /v7_authz_plan_refused_non_staging_or_question_drift/);
 assert.match(authz, /auth.uid\(\) is not distinct from v_learner/);
 assert.doesNotMatch(authz, /Replace the three jwt subjects/);

@@ -28,6 +28,7 @@ export const SALES_PARTNER_PARTNERS_TO_APP_HREF: Readonly<Record<string, string>
   "/partners/customers/prospects": `${SALES_PARTNER_APP_MODULE_BASE}/customers`,
   "/partners/customers/pipeline": `${SALES_PARTNER_APP_MODULE_BASE}/pipeline`,
   "/partners/settlement": `${SALES_PARTNER_APP_MODULE_BASE}/commissions`,
+  "/partners/academy": `${SALES_PARTNER_APP_MODULE_BASE}/academy`,
   "/partners/academy/training": `${SALES_PARTNER_APP_MODULE_BASE}/academy`,
   "/partners/academy/certifications": `${SALES_PARTNER_APP_MODULE_BASE}/certificates`,
   "/partners/marketing/assets": `${SALES_PARTNER_APP_MODULE_BASE}/tools`,
