@@ -3783,6 +3783,12 @@
         "bannerWritesBlocked": "La carga y publicación de banners permanecen cerradas hasta activar los writers de Core.",
         "bannerFormatReadyNote": "Los canales seleccionados acotan los formatos recomendados. Listo de formato significa tamaño validado para descarga/compartir — no publicación automática ni aprobación publicitaria.",
         "bannerEmptyCampaigns": "Aún no hay paquetes de banners.",
+        "bannerPreview": "Vista previa",
+        "bannerDownload": "Descargar",
+        "bannerRetry": "Inténtelo de nuevo",
+        "bannerUnavailable": "No se pudieron cargar los paquetes de banners. Inténtelo de nuevo.",
+        "bannerStatusPublished": "Publicado",
+        "bannerStatusDraft": "Borrador",
         "bannerProgramKind": "Programa"
       }
     }

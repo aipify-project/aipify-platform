@@ -22,6 +22,8 @@ const catalogApi = read("app/api/aipify/academy/learner-catalog/route.ts");
 const certificatesApi = read("app/api/academy-studio/certificates/route.ts");
 const salesLinksRoute = read("app/api/app/sales-partner/sales-links/route.ts");
 const marketingHub = read("components/app/sales-partner-commercial/SalesPartnerMarketingHubPanel.tsx");
+const bannerLibrary = read("components/shared-marketing/SharedMarketingBannerLibraryPanel.tsx");
+const platformMaterialsStorage = read("app/api/platform/sellers/materials/storage/route.ts");
 
 assert.match(studio, /searchCourses/);
 assert.match(studio, /unpublish_course/);
@@ -85,5 +87,10 @@ assert.match(salesLinksRoute, /revoke_sales_partner_merchant_sales_link/);
 assert.match(marketingHub, /share_path/);
 assert.match(marketingHub, /marketingLinksWritesBlocked/);
 assert.match(marketingHub, /SalesPartnerConfirmDialog/);
+assert.match(bannerLibrary, /\/api\/app\/sales-partner\/materials/);
+assert.match(bannerLibrary, /\/api\/platform\/sellers\/materials/);
+assert.match(bannerLibrary, /mapBannerRows/);
+assert.match(platformMaterialsStorage, /export async function GET/);
+assert.match(platformMaterialsStorage, /createSignedUrl/);
 
 console.log("v6-functional-closure.contract.test.ts: ok");

@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
-import { isMarketingMaterialsWritesActivated } from "@/lib/marketing-materials/activation-gates";
+import {
+  isMarketingMaterialsStorageActivated,
+  isMarketingMaterialsWritesActivated,
+} from "@/lib/marketing-materials/activation-gates";
 import { createClient } from "@/lib/supabase/server";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -39,6 +42,7 @@ export async function GET() {
         materials,
         overview,
         writes_activated: isMarketingMaterialsWritesActivated(),
+        storage_activated: isMarketingMaterialsStorageActivated(),
         notice: isMarketingMaterialsWritesActivated()
           ? "materials_catalog_ready"
           : "materials_writes_fail_closed",

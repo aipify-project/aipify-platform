@@ -10858,6 +10858,12 @@
         "bannerWritesBlocked": "Przesyłanie i publikacja bannerów są zamknięte do aktywacji zapisów Core.",
         "bannerFormatReadyNote": "Wybrane kanały zawężają zalecane formaty. Gotowość formatu oznacza zweryfikowany rozmiar do pobrania/udostępnienia — nie automatyczne publikowanie ani zatwierdzenie reklam.",
         "bannerEmptyCampaigns": "Brak pakietów bannerów.",
+        "bannerPreview": "Podgląd",
+        "bannerDownload": "Pobierz",
+        "bannerRetry": "Spróbuj ponownie",
+        "bannerUnavailable": "Nie udało się wczytać pakietów bannerów. Spróbuj ponownie.",
+        "bannerStatusPublished": "Opublikowano",
+        "bannerStatusDraft": "Szkic",
         "bannerProgramKind": "Program"
       }
     }

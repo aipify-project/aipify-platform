@@ -233,6 +233,12 @@ export type SalesPartnerCommercialLabels = {
   marketingBannerFormatReadyNote: string;
   marketingBannerEmptyCampaigns: string;
   marketingBannerProgramKind: string;
+  marketingBannerPreview: string;
+  marketingBannerDownload: string;
+  marketingBannerRetry: string;
+  marketingBannerUnavailable: string;
+  marketingBannerStatusPublished: string;
+  marketingBannerStatusDraft: string;
   marketingLinksTitle: string;
   marketingLinksBody: string;
   marketingLinksEmpty: string;
@@ -1455,6 +1461,12 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingBannerFormatReadyNote: t(`${NS}.marketing.bannerFormatReadyNote`),
     marketingBannerEmptyCampaigns: t(`${NS}.marketing.bannerEmptyCampaigns`),
     marketingBannerProgramKind: t(`${NS}.marketing.bannerProgramKind`),
+    marketingBannerPreview: t(`${NS}.marketing.bannerPreview`),
+    marketingBannerDownload: t(`${NS}.marketing.bannerDownload`),
+    marketingBannerRetry: t(`${NS}.marketing.bannerRetry`),
+    marketingBannerUnavailable: t(`${NS}.marketing.bannerUnavailable`),
+    marketingBannerStatusPublished: t(`${NS}.marketing.bannerStatusPublished`),
+    marketingBannerStatusDraft: t(`${NS}.marketing.bannerStatusDraft`),
     marketingLinksTitle: t(`${NS}.marketing.linksTitle`),
     marketingLinksBody: t(`${NS}.marketing.linksBody`),
     marketingLinksEmpty: t(`${NS}.marketing.linksEmpty`),

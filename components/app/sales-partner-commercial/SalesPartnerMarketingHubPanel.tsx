@@ -270,6 +270,12 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
             formatReadyNote: labels.marketingBannerFormatReadyNote,
             emptyCampaigns: labels.marketingBannerEmptyCampaigns,
             programKindLabel: labels.marketingBannerProgramKind,
+            preview: labels.marketingBannerPreview,
+            download: labels.marketingBannerDownload,
+            retry: labels.marketingBannerRetry,
+            unavailable: labels.marketingBannerUnavailable,
+            statusPublished: labels.marketingBannerStatusPublished,
+            statusDraft: labels.marketingBannerStatusDraft,
           }}
         />
       ) : tab === "materials" ? (

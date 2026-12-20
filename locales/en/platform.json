@@ -10861,6 +10861,12 @@
         "bannerWritesBlocked": "Banner upload and publish stay closed until Core writers are activated.",
         "bannerFormatReadyNote": "Selected channels narrow recommended formats. Format-ready means size-validated for download/share — not automatic posting or ad-network approval.",
         "bannerEmptyCampaigns": "No banner packages yet.",
+        "bannerPreview": "Preview",
+        "bannerDownload": "Download",
+        "bannerRetry": "Try again",
+        "bannerUnavailable": "Banner packages could not be loaded. Try again.",
+        "bannerStatusPublished": "Published",
+        "bannerStatusDraft": "Draft",
         "bannerProgramKind": "Program"
       }
     }

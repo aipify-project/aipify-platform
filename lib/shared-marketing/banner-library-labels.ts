@@ -36,5 +36,11 @@ export function buildPlatformBannerLibraryLabels(t: Translator): SharedMarketing
     ),
     emptyCampaigns: pick("bannerEmptyCampaigns", "No banner packages yet."),
     programKindLabel: pick("bannerProgramKind", "Program"),
+    preview: pick("bannerPreview", "Preview"),
+    download: pick("bannerDownload", "Download"),
+    retry: pick("bannerRetry", "Try again"),
+    unavailable: pick("bannerUnavailable", "Banner packages could not be loaded. Try again."),
+    statusPublished: pick("bannerStatusPublished", "Published"),
+    statusDraft: pick("bannerStatusDraft", "Draft"),
   };
 }

@@ -10858,6 +10858,12 @@
         "bannerWritesBlocked": "Uppladdning och publicering av banners är stängd tills Core-writers är aktiverade.",
         "bannerFormatReadyNote": "Valda kanaler begränsar rekommenderade format. Formatredo betyder storleksvaliderad för nedladdning/delning — inte automatisk publicering eller annonsgodkännande.",
         "bannerEmptyCampaigns": "Inga bannerpaket ännu.",
+        "bannerPreview": "Förhandsgranska",
+        "bannerDownload": "Ladda ner",
+        "bannerRetry": "Försök igen",
+        "bannerUnavailable": "Bannerpaketen kunde inte laddas. Försök igen.",
+        "bannerStatusPublished": "Publicerad",
+        "bannerStatusDraft": "Utkast",
         "bannerProgramKind": "Program"
       }
     }

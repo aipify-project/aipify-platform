@@ -10362,6 +10362,12 @@
         "bannerWritesBlocked": "Upload og publicering af bannere er lukket, indtil Core-writers er aktiveret.",
         "bannerFormatReadyNote": "Valgte kanaler begrænser anbefalede formater. Formatklar betyder størrelsesvalideret til download/deling — ikke automatisk posting eller annoncegodkendelse.",
         "bannerEmptyCampaigns": "Ingen bannerpakker endnu.",
+        "bannerPreview": "Forhåndsvis",
+        "bannerDownload": "Download",
+        "bannerRetry": "Prøv igen",
+        "bannerUnavailable": "Bannerpakkerne kunne ikke indlæses. Prøv igen.",
+        "bannerStatusPublished": "Offentliggjort",
+        "bannerStatusDraft": "Kladde",
         "bannerProgramKind": "Program"
       }
     }
