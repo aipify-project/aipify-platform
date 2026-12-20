@@ -26,6 +26,10 @@ function scopeKind(scope: KnowledgeTranslationScope): KnowledgeTranslationConten
   return "both";
 }
 
+function isSelectedScope(scope: KnowledgeTranslationScope): boolean {
+  return scope === "selected_faq" || scope === "selected_articles";
+}
+
 function matchesScope(
   row: NonNullable<ReturnType<typeof toTranslationSourceRow>>,
   input: BuildKnowledgeTranslationPlanInput,
@@ -57,14 +61,16 @@ function matchesScope(
 export function buildKnowledgeTranslationPlan(
   input: BuildKnowledgeTranslationPlanInput,
 ): KnowledgeTranslationPlanSummary {
-  const sourceLocale = (
-    input.sourceLocale || KNOWLEDGE_TRANSLATION_SOURCE_LOCALE
-  ).toLowerCase();
+  const explicitSourceLocale = (input.sourceLocale || "").trim().toLowerCase();
+  const selectedIds = new Set((input.selectedIds ?? []).map((id) => id.trim()).filter(Boolean));
+  const summaryExcludedLocale =
+    explicitSourceLocale ||
+    (isSelectedScope(input.scope) ? "" : KNOWLEDGE_TRANSLATION_SOURCE_LOCALE);
   const targets = [
     ...new Set(
       input.targetLocales
         .map((locale) => locale.trim().toLowerCase())
-        .filter((locale) => locale && locale !== sourceLocale),
+        .filter((locale) => locale && locale !== summaryExcludedLocale),
     ),
   ].sort();
 
@@ -87,11 +93,22 @@ export function buildKnowledgeTranslationPlan(
   const uniqueSources = new Set<string>();
 
   for (const [, group] of byIdentity) {
-    const source = group.find((row) => row.locale === sourceLocale);
+    let source = explicitSourceLocale
+      ? group.find((row) => row.locale === explicitSourceLocale)
+      : undefined;
+    if (!explicitSourceLocale && isSelectedScope(input.scope)) {
+      source = group.find((row) => selectedIds.has(row.source.id));
+    }
+    if (!explicitSourceLocale && !isSelectedScope(input.scope)) {
+      source =
+        group.find((row) => row.locale === KNOWLEDGE_TRANSLATION_SOURCE_LOCALE) ?? group[0];
+    }
     if (!source || !matchesScope(source, input)) continue;
     uniqueSources.add(`${source.kind}::${source.identityKey}`);
+    const unitSourceLocale = source.locale;
 
     for (const targetLocale of targets) {
+      if (targetLocale === unitSourceLocale) continue;
       const existing = group.find((row) => row.locale === targetLocale);
       const chars =
         (source.source.title?.length ?? 0) + (source.source.summary?.length ?? 0);
@@ -104,7 +121,7 @@ export function buildKnowledgeTranslationPlan(
             identityKey: source.identityKey,
             sourceArticleId: source.source.id,
             sourceExternalId: source.source.external_id || source.identityKey,
-            sourceLocale,
+            sourceLocale: unitSourceLocale,
             sourceRevision: source.revision,
             targetLocale,
             action: "skip_existing",
@@ -117,7 +134,7 @@ export function buildKnowledgeTranslationPlan(
           identityKey: source.identityKey,
           sourceArticleId: source.source.id,
           sourceExternalId: source.source.external_id || source.identityKey,
-          sourceLocale,
+          sourceLocale: unitSourceLocale,
           sourceRevision: source.revision,
           targetLocale,
           action: "translate",
@@ -142,7 +159,7 @@ export function buildKnowledgeTranslationPlan(
           identityKey: source.identityKey,
           sourceArticleId: source.source.id,
           sourceExternalId: source.source.external_id || source.identityKey,
-          sourceLocale,
+          sourceLocale: unitSourceLocale,
           sourceRevision: source.revision,
           targetLocale,
           action: "skip_existing",
@@ -158,7 +175,7 @@ export function buildKnowledgeTranslationPlan(
           identityKey: source.identityKey,
           sourceArticleId: source.source.id,
           sourceExternalId: source.source.external_id || source.identityKey,
-          sourceLocale,
+          sourceLocale: unitSourceLocale,
           sourceRevision: source.revision,
           targetLocale,
           action: "refresh_outdated",
@@ -173,7 +190,7 @@ export function buildKnowledgeTranslationPlan(
         identityKey: source.identityKey,
         sourceArticleId: source.source.id,
         sourceExternalId: source.source.external_id || source.identityKey,
-        sourceLocale,
+        sourceLocale: unitSourceLocale,
         sourceRevision: source.revision,
         targetLocale,
         action: "skip_existing",
@@ -185,6 +202,16 @@ export function buildKnowledgeTranslationPlan(
   const toTranslate = units.filter(
     (unit) => unit.action === "translate" || unit.action === "refresh_outdated",
   );
+  const unitSourceLocales = [...new Set(units.map((unit) => unit.sourceLocale).filter(Boolean))];
+  const sourceLocale =
+    explicitSourceLocale ||
+    (unitSourceLocales.length === 1
+      ? unitSourceLocales[0]
+      : unitSourceLocales.length > 1
+        ? "auto"
+        : isSelectedScope(input.scope)
+          ? "auto"
+          : KNOWLEDGE_TRANSLATION_SOURCE_LOCALE);
   const cost = estimateKnowledgeTranslationCost(toTranslate);
 
   return {

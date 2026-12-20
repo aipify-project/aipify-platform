@@ -258,3 +258,30 @@ test("T03/T10 mock translator + paid start blocked without pricing", () => {
 test("T08 source locale constant is Norwegian Core code no", () => {
   assert.equal(KNOWLEDGE_TRANSLATION_SOURCE_LOCALE, "no");
 });
+
+test("T09 selected English FAQ uses the selected row locale when source is omitted", () => {
+  const articles = [
+    article({
+      id: "faq-en",
+      slug: "pkcsv-faq-hours-en",
+      title: "Opening hours?",
+      locale: "en",
+      external_id: "hours-en",
+      source: "faq_update",
+      source_content_hash: "faq-en-1",
+    }),
+  ];
+  const plan = buildKnowledgeTranslationPlan({
+    articles,
+    scope: "selected_faq",
+    mode: "missing_only",
+    targetLocales: ["sv", "en"],
+    selectedIds: ["faq-en"],
+  });
+  assert.equal(plan.sourceLocale, "en");
+  assert.equal(plan.uniqueSourceCount, 1);
+  assert.equal(plan.unitsToTranslate, 1);
+  assert.equal(plan.units[0]?.sourceLocale, "en");
+  assert.equal(plan.units[0]?.targetLocale, "sv");
+  assert.equal(plan.units[0]?.action, "translate");
+});

@@ -46,9 +46,9 @@ export function KnowledgeTranslationPlanDialog({
   onClose,
 }: KnowledgeTranslationPlanDialogProps) {
   const LanguageIcon = AIPIFY_ICONS["nav.language"].component;
-  const source = sourceLocale.trim().toLowerCase() || "no";
+  const source = sourceLocale.trim().toLowerCase();
   const targetOptions = useMemo(
-    () => localeOptions.filter((locale) => locale.id !== source),
+    () => localeOptions.filter((locale) => !source || locale.id !== source),
     [localeOptions, source],
   );
   const defaultTargets = useMemo(
@@ -84,7 +84,7 @@ export function KnowledgeTranslationPlanDialog({
           mode,
           target_locales: targets,
           selected_ids: selectedIds,
-          source_locale: source,
+          ...(source ? { source_locale: source } : {}),
           create_job: true,
         }),
       });
@@ -203,7 +203,8 @@ export function KnowledgeTranslationPlanDialog({
         </div>
 
         <p className="mt-4 text-sm text-slate-700">
-          {labels.sourceLanguage}: <strong>{sourceLocaleLabel}</strong>
+          {labels.sourceLanguage}:{" "}
+          <strong>{sourceLocaleLabel || labels.sourceFromSelectedRecords}</strong>
         </p>
         <p className="mt-1 text-xs text-slate-500">
           {labels.scopeLabel}:{" "}
