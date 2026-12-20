@@ -111,8 +111,54 @@ const emptyDetail: PlatformPortalCustomerDetail = {
   const bundle = buildCustomerProductTruthBundle({
     detail: emptyDetail,
     websiteKompis: null,
+    salesPartnerLicense: { readState: "ready", status: "active", licenseLevelKey: "starter", maxActiveSellers: 10, activeSellerCount: 1 },
+  });
+  assert.equal(bundle.salesPartner.status, "active");
+  assert.equal(bundle.activatedServices.available, true);
+  assert.equal(bundle.activatedServices.verifiedActiveCount, 1);
+}
+
+{
+  const bundle = buildCustomerProductTruthBundle({
+    detail: emptyDetail,
+    websiteKompis: null,
+    licensedModuleKeys: ["website_kompis", "kompis_bedrift", "sales_partner_commercial"],
+  });
+  assert.equal(bundle.websiteKompis.status, "active");
+  assert.equal(bundle.kompisBedrift.status, "active");
+  assert.equal(bundle.salesPartner.status, "active");
+  assert.equal(bundle.modules.available, true);
+  assert.equal(bundle.modules.activeCount, 3);
+}
+
+{
+  const bundle = buildCustomerProductTruthBundle({
+    detail: emptyDetail,
+    websiteKompis: null,
+    licensedModuleKeys: ["kompis_bedrift"],
+    moduleGrants: [
+      {
+        moduleKey: "kompis_bedrift",
+        licensed: true,
+        activatedAt: "2026-12-19T10:20:27.840Z",
+        expiresAt: "2027-01-02T10:19:59.564Z",
+        lifetime: false,
+        licenseType: "admin_manual",
+        capacity: 15,
+      },
+    ],
+  });
+  assert.equal(bundle.kompisBedrift.status, "trial");
+  assert.equal(bundle.kompisBedrift.expiresAt, "2027-01-02T10:19:59.564Z");
+  assert.equal(bundle.kompisBedrift.capacity, 15);
+}
+
+{
+  const bundle = buildCustomerProductTruthBundle({
+    detail: emptyDetail,
+    websiteKompis: null,
     bedriftStatus: {
-      customerId: "32d748eb-9a66-4174-a416-18a813610d3e",
+      customerId: "11111111-1111-4111-8111-111111111111",
       moduleKey: "kompis_bedrift",
       active: true,
       eligible: false,

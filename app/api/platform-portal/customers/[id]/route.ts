@@ -6,6 +6,10 @@ import {
   unavailableInvoiceSummary,
 } from "@/lib/platform-portal/load-customer-360-company-invoice";
 import { loadCustomerRegistrationSource } from "@/lib/platform-portal/load-customer-registration-source";
+import {
+  loadCustomerMembershipSummary,
+  loadCustomerSupportScope,
+} from "@/lib/platform-portal/load-customer-360-scope";
 import { parsePlatformPortalCustomerDetail } from "@/lib/platform-portal/parse";
 import { unavailableRegistrationSource } from "@/lib/platform-portal/registration-source";
 import { createClient } from "@/lib/supabase/server";
@@ -103,8 +107,29 @@ export async function GET(
       registrationSource = unavailableRegistrationSource();
     }
 
+    let usage = enriched.usage;
+    try {
+      const [memberships, support] = await Promise.all([
+        loadCustomerMembershipSummary(admin, enriched.customer.id),
+        loadCustomerSupportScope(admin, enriched.customer.id),
+      ]);
+      usage = {
+        ...usage,
+        memberCount:
+          memberships.readState === "ready" && memberships.registeredCount != null
+            ? memberships.registeredCount
+            : usage.memberCount,
+        openSupportCount:
+          support.readState === "ready" && support.openCount != null
+            ? support.openCount
+            : usage.openSupportCount,
+      };
+    } catch {
+      // Keep RPC usage counts if scoped reads fail.
+    }
+
     return NextResponse.json(
-      { ...enriched, companyProfile, invoiceSummary, registrationSource },
+      { ...enriched, usage, companyProfile, invoiceSummary, registrationSource },
       { headers: NO_STORE },
     );
   } catch {

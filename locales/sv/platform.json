@@ -369,7 +369,7 @@
     "communications": "Kommunikation",
     "superRoleAccess": "Roller och behörigheter",
     "sellersOverview": "Säljare",
-    "sellersPartners": "Partner",
+    "sellersPartners": "Aipifys säljarregister",
     "sellersProducts": "Produkter",
     "sellersCommissionRates": "Provisionspriser",
     "sellersAttribution": "Säljlänkar",
@@ -1024,7 +1024,7 @@
         "errorGeneric": "Kontakten kunde inte uppdateras. Försök igen.",
         "errorForbidden": "Du har inte behörighet att uppdatera denna kontakt.",
         "errorPhone": "Ange ett giltigt telefonnummer i internationellt format.",
-        "errorCoreGatePending": "Kontaktuppdateringar är förberedda men väntar på Core-godkännande innan de kan sparas."
+        "errorCoreGatePending": "Kontaktuppdateringen kunde inte sparas. Försök igen."
       },
       "companyAddress": {
         "title": "Företagsadress",
@@ -1037,10 +1037,10 @@
         "country": "Land",
         "website": "Webbplats",
         "sameAsCompany": "Samma som företagsadress",
-        "readOnlyNote": "Företags- och fakturaadress kan uppdateras av plattformsadministratör när adressskrivning är aktiverad för denna arbetsyta. Juridiskt företagsnamn och organisationsnummer följer en separat högriskväg.",
+        "readOnlyNote": "Plattformsadministratör kan uppdatera företags- och fakturaadress. Juridiskt företagsnamn och organisationsnummer följer högriskprocessen för identitet.",
         "unavailable": "Inte tillgängligt",
         "companyPhone": "Företagstelefon",
-        "legalLockedNote": "Juridiskt företagsnamn och organisationsnummer kräver särskild godkännande och förblir låsta här.",
+        "legalLockedNote": "Juridiskt företagsnamn och organisationsnummer redigeras med högriskbekräftelsen nedan.",
         "invoiceNotRegistered": "Fakturaadress inte registrerad",
         "needsVerification": "Måste verifieras",
         "needsVerificationBody": "Den sparade fakturaadressen ser ut som en platshållare och måste verifieras innan den behandlas som faktureringsklar. Använd Redigera företagsinformation och välj Samma som företagsadress, eller ange en verifierad separat fakturaadress."
@@ -1070,7 +1070,9 @@
           "credited": "Krediterad",
           "zero_open": "Inget utestående",
           "other": "Annan status"
-        }
+        },
+        "placeholderPaid": "Betalda dokument utan verifierad betalning",
+        "verifiedPaidNote": "Antal betalda fakturor och verifierade betalda summor tar inte med dokument som är markerade som betalda utan verifierad betalning."
       },
       "highRiskIdentityNote": "Juridisk identitet och kontakt-e-post kräver högriskflödet för identitet.",
       "supportOpenCases": "Öppna supportärenden",
@@ -1135,7 +1137,9 @@
         "not_entitled": "Inte licensierad",
         "suspended": "Avstängd",
         "unavailable": "Otillgänglig",
-        "unknown": "Okänd"
+        "unknown": "Okänd",
+        "trial": "Provperiod",
+        "expired": "Utgången"
       },
       "activatedServicesVerified": "Verifierade aktiveringar",
       "activatedServicesUnavailable": "Aktiveringsantal otillgängligt",
@@ -1173,7 +1177,104 @@
         "merchant_invite": "Företagsinbjudan",
         "merchant_recruitment": "Företagets rekryteringssida",
         "website_install": "Webbplatsinstallation"
-      }
+      },
+      "tabUsers": "Användare",
+      "scope": {
+        "membersTitle": "Användare och medlemskap",
+        "membersDefinition": "Registrerade användare är unika personer med medlemskap i den här kundorganisationen, inklusive ägaren. Aktiva användare är medlemskap som är aktiva nu.",
+        "registeredMembers": "Registrerade användare",
+        "activeMembers": "Aktiva användare",
+        "memberName": "Namn",
+        "memberRole": "Roll",
+        "memberStatus": "Status",
+        "memberJoined": "Ansluten",
+        "memberLastLogin": "Senaste inloggning",
+        "memberNeverLoggedIn": "Ingen inloggning registrerad",
+        "membersUnavailable": "Medlemskap kunde inte läsas in.",
+        "membersEmpty": "Inga registrerade användare är kopplade till den här kunden.",
+        "salesMerchantTitle": "Kundens Sales Partner-program",
+        "salesMerchantIntro": "Det här är kundens egen Sales Partner-modul. Den är skild från Aipifys säljarregister.",
+        "salesPlan": "Plan",
+        "salesCapacity": "Säljarkapacitet",
+        "salesProgramStatus": "Programstatus",
+        "salesActiveSellers": "Aktiva säljare",
+        "salesNotLicensed": "Sales Partner är inte licensierad för den här kunden.",
+        "salesUnavailable": "Sales Partner-status kunde inte läsas in.",
+        "salesSetupIncomplete": "Produkträtten är aktiv. Programinstallationen är ofullständig eller inga säljare är aktiva ännu.",
+        "salesAcquisitionTitle": "Köp från Aipify och säljarattribution",
+        "salesAcquisitionIntro": "Visar attribuerade registreringar och kvalificerade Aipify-försäljningar för den här kunden. En direktkund har ingen säljare utan faktisk attribution.",
+        "salesAcquisitionEmpty": "Inga attribuerade registreringar eller kvalificerade försäljningar är registrerade för den här kunden.",
+        "salesQualifiedEmpty": "Inga kvalificerade försäljningar är registrerade för den här kunden.",
+        "salesMerchantSalesEmpty": "Inga merchantförsäljningar eller avräkningar är registrerade för kundens Sales Partner-program.",
+        "salesUnavailableLedger": "Försäljnings- och provisionsposter kunde inte läsas in.",
+        "salesKindRegistration": "Attribuerade registreringar",
+        "salesKindQualified": "Kvalificerade försäljningar",
+        "salesKindMerchantSale": "Merchantförsäljningar",
+        "salesKindSettlement": "Merchantavräkningar",
+        "salesSeller": "Säljare",
+        "salesStatus": "Typ och status",
+        "salesAmount": "Belopp",
+        "salesWhen": "Tidpunkt",
+        "supportTitle": "Supportärenden",
+        "supportUnavailable": "Supportärenden kunde inte läsas in.",
+        "supportEmpty": "Inga supportärenden är registrerade för den här kunden.",
+        "supportOpen": "Öppna supportärenden",
+        "supportOpenCase": "Öppna ärende",
+        "memberRoles": {
+          "owner": "Ägare",
+          "administrator": "Administratör",
+          "manager": "Chef",
+          "staff": "Medarbetare",
+          "read_only": "Endast läsning",
+          "viewer": "Läsare",
+          "support": "Support"
+        },
+        "memberStatuses": {
+          "active": "Aktiv",
+          "invited": "Inbjuden",
+          "pending": "Väntar",
+          "suspended": "Avstängd",
+          "disabled": "Inaktiverad"
+        },
+        "supportStatuses": {
+          "new": "Ny",
+          "open": "Öppen",
+          "in_progress": "Pågår",
+          "waiting_for_customer": "Väntar på kunden",
+          "waiting_for_aipify": "Väntar på Aipify",
+          "resolved": "Löst",
+          "closed": "Stängd"
+        },
+        "salesStatuses": {
+          "registered": "Registrerad",
+          "qualified": "Kvalificerad",
+          "pending": "Väntar",
+          "paid": "Utbetald",
+          "reversed": "Återförd",
+          "starter": "Start",
+          "active": "Aktiv",
+          "suspended": "Avstängd"
+        }
+      },
+      "legalIdentityEdit": {
+        "editLegalIdentity": "Redigera juridisk identitet",
+        "saveLegalIdentity": "Spara juridisk identitet",
+        "cancel": "Avbryt",
+        "reasonLabel": "Intern motivering",
+        "reasonPlaceholder": "Varför den juridiska identiteten ändras",
+        "confirmLabel": "Jag bekräftar denna ändring av juridiskt namn och organisationsnummer. Utfärdade fakturor förblir oförändrade.",
+        "previousValue": "Nuvarande",
+        "nextValue": "Ny",
+        "success": "Juridisk identitet uppdaterades.",
+        "errorGeneric": "Den juridiska identiteten kunde inte uppdateras. Försök igen.",
+        "errorForbidden": "Du har inte behörighet att uppdatera juridisk identitet.",
+        "errorConflict": "Den juridiska identiteten ändrades sedan sidan laddades. Ladda om och försök igen.",
+        "errorDuplicate": "Detta organisationsnummer används redan av en annan kund i samma land.",
+        "errorCoreGatePending": "Uppdatering av juridisk identitet är klar i panelen och blir tillgänglig när den skyddade Core-skrivaren är aktiverad."
+      },
+      "productGrantStarts": "Startade",
+      "productGrantExpires": "Löper ut",
+      "productGrantCapacity": "Kapacitet"
     },
     "createCustomer": "Skapa kund",
     "creation": {
@@ -1247,7 +1348,7 @@
       "prepareDuplicateAdvisory": "Registerskanning hittade möjlig dubblett. Core-unikhet verkställs fortfarande bara vid Production-skapande.",
       "prepareCoreDeferred": "Auktoritativa dubblettavslag sker först när skapande senare ägargodkänns.",
       "prepareExecuteLocked": "Production-skapande ligger utanför detta D1-jobb. Execute på /customers/prepare förblir fail-closed.",
-      "prepareProductSeparation": "Förberedelse kopplar aldrig administratör, använder aldrig e-post för autokoppling av tenant och ger aldrig kompis_bedrift eller ändrar UnoNight.",
+      "prepareProductSeparation": "Förberedelse kopplar aldrig administratör, använder aldrig e-post för autokoppling av tenant och ger aldrig Kompis Bedrift eller ändrar en annan kund.",
       "agreementSectionTitle": "Avtal och ägargodkännande — förberedelse (D2)",
       "agreementSectionBody": "Skrivskyddad beredskap för en framtida Bedrift-testkund. Juridisk acceptans kan inte verifieras förrän en Platform-acceptanskälla finns. Ingen kund, avtal eller kommersiell plan skrivs.",
       "agreementPrepareAction": "Förbered avtalsberedskap (D2)",
@@ -1602,7 +1703,7 @@
       "title": "Intern sandlådeaktivering",
       "summary": "Plattformskontrakt för framtida intern Kompis Bedrift-sandlåda. Inte live. Ingen kund, inbjudan eller rättighet skapades.",
       "notLive": "Intern sandlåda är inte användbar. Core-hjälpare och plattformsflaggor är fortfarande av.",
-      "orgnrCollisionUnoNight": "Det angivna organisationsnumret används redan av UnoNight. Konvertera inte UnoNight till Bedrift-sandlåda.",
+      "orgnrCollisionUnoNight": "Det angivna organisationsnumret används redan av en annan kund. Konvertera inte den kunden till sandlåda.",
       "entitlementExceptionPending": "Ofakturerat Bedrift-demo-berättigande kräver separat Core SQL-apply. Kommersiella abonnemang förblir blockerade för interna kunder.",
       "nextGateSqlOnly": "Nästa ägarbeslut: tillämpa endast SQL för internt Bedrift demo-berättigande. Ingen kundskapande i det steget."
     },
@@ -2093,11 +2194,11 @@
       "internalReason": "Intern anledning",
       "prepareAction": "Förbered dry-run-plan",
       "prepareRunning": "Förbereder…",
-      "executeLockedTitle": "Körning låst",
-      "executeLockedBody": "Produktionsinbjudan/koppling är inaktiverad. Platform skapar inte auth-användare, skickar inte e-post eller skriver medlemskap förrän namngivet ägargodkännande och anslutet inbjudningskontrakt finns.",
-      "executeUnavailable": "Kör inbjudan/koppling (kräver ägarauktorisering)",
-      "deliveryNotConnected": "Inbjudningsleverans är inte ansluten. Core invite_organization_user är en stubb och får inte behandlas som e-postleverans.",
-      "noBedriftFromMembership": "Medlemskap eller adminroll ger aldrig kompis_bedrift. Bedrift-aktivering förblir ett separat ägarstyrt steg.",
+      "executeLockedTitle": "Inbjudningsleverans",
+      "executeLockedBody": "Behörig plattformsadministratör kan skapa inbjudan. E-postleverans förblir frånkopplad tills den skyddade e-postgrinden aktiveras. Medlemskap skrivs först när den inbjudna personen accepterar.",
+      "executeUnavailable": "Skapa inbjudan",
+      "deliveryNotConnected": "Inbjudningsmejl är inte anslutet ännu. Att skapa inbjudan skickar inte e-post.",
+      "noBedriftFromMembership": "Medlemskap eller adminroll ger aldrig Kompis Bedrift. Produktåtkomst är ett separat licenssteg.",
       "existingEmailAcceptNote": "Befintlig e-post får endast kopplas via uttryckligt godkännande — aldrig via tyst autokoppling över tenants.",
       "loading": "Laddar beredskap för administratörsprovisionering",
       "error": "Kunde inte ladda eller förbereda administratörsprovisionering",
@@ -2110,10 +2211,10 @@
       "planReady": "Dry-run-plan klar — inga sidoeffekter utförda",
       "sideEffectsNone": "Ingen auth-användare, e-post, medlemskapsskrivning eller Bedrift-tilldelning i detta steg.",
       "ownerApprovalChecklistTitle": "Ägargodkännandelista för senare execute-jobb",
-      "checklistNamedCustomer": "Namngivet kund-id på ägarens allowlist",
+      "checklistNamedCustomer": "Bekräftelse från behörig plattformsadministratör",
       "checklistInviteContract": "Riktigt invite/accept Core-kontrakt anslutet (inte stubb)",
       "checklistExplicitAccept": "Uttrycklig acceptväg för befintliga identiteter",
-      "checklistNoBedriftGrant": "Ingen kompis_bedrift-tilldelning från denna åtgärd",
+      "checklistNoBedriftGrant": "Ingen Kompis Bedrift-tilldelning från den här åtgärden",
       "checklistAuditIdempotency": "Revision + apk-idempotens + säker kompensation vid fel",
       "checks": {
         "customerPresentOk": "Kund-id finns",
@@ -2126,7 +2227,11 @@
         "inviteDeliveryContractMissing": "Inbjudningsleveranskontrakt är inte anslutet",
         "ownerExecuteAuthorizationOk": "Ägarkörningsauktorisering finns",
         "ownerExecuteAuthorizationMissing": "Ägarkörningsauktorisering saknas"
-      }
+      },
+      "executeAction": "Skapa inbjudan",
+      "executeRunning": "Skapar inbjudan…",
+      "executeSuccess": "Inbjudan skapades. E-post skickades inte. Den inbjudna personen måste acceptera innan medlemskap skrivs.",
+      "errorCoreGatePending": "Inbjudningsskrivning är klar i panelen och blir tillgänglig när den skyddade Core-skrivaren är aktiverad."
     },
     "internalCustomerCreatePath": {
       "title": "Intern sökväg för kundskapande",
@@ -2145,7 +2250,8 @@
     "statusCritical": "Kritisk",
     "statusInfo": "Information",
     "statusUnknown": "Okänd",
-    "columnCustomerNumber": "Kundnummer"
+    "columnCustomerNumber": "Kundnummer",
+    "filterProduct": "Produkt"
   },
   "customerDetail": {
     "back": "Back to customers",
@@ -11049,12 +11155,12 @@
       "calendarDay": "Dag",
       "calendarMonth": "Månad",
       "calendarWeek": "Vecka",
-            "calendarPrev": "Föregående",
+      "calendarPrev": "Föregående",
       "calendarNext": "Nästa",
       "galleryPrev": "Föregående bild",
       "galleryNext": "Nästa bild",
       "companyKnowledgeSource": "Godkänd företagskunskap",
-"examLockActive": "Kompis är otillgänglig medan den officiella examen pågår."
+      "examLockActive": "Kompis är otillgänglig medan den officiella examen pågår."
     },
     "hub": {
       "title": "Plattform {name}",

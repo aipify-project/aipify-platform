@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { parsePlatformCustomerSuccessOverview } from "@/lib/platform-portal/customer-success";
+import { loadCustomerRegistryCounts } from "@/lib/platform-portal/load-customer-360-scope";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -38,7 +40,39 @@ export async function GET() {
       return jsonError("Unable to load customer success overview.", 500);
     }
 
-    return NextResponse.json(parsePlatformCustomerSuccessOverview(data), {
+    const overview = parsePlatformCustomerSuccessOverview(data);
+    try {
+      const admin = createServiceRoleClient();
+      const counts = await loadCustomerRegistryCounts(
+        admin,
+        overview.customers
+          .filter((customer) => customer.companyId)
+          .map((customer) => ({
+            customerId: customer.customerId,
+            companyId: customer.companyId as string,
+          })),
+      );
+      overview.customers = overview.customers.map((customer) => {
+        const scoped = counts.get(customer.customerId);
+        if (!scoped) return customer;
+        return {
+          ...customer,
+          registeredUsers: Number.isFinite(scoped.memberCount)
+            ? scoped.memberCount
+            : customer.registeredUsers,
+          support: {
+            ...customer.support,
+            openCount: Number.isFinite(scoped.openSupportCount)
+              ? scoped.openSupportCount
+              : customer.support.openCount,
+          },
+        };
+      });
+    } catch {
+      // Success overview stays available. Counts fall back to the Core payload.
+    }
+
+    return NextResponse.json(overview, {
       headers: NO_STORE,
     });
   } catch {

@@ -258,6 +258,9 @@ export function PlatformLicensesOverviewPanel({
       if (license.licenseProductCode) {
         values.add(license.licenseProductCode.toLowerCase());
       }
+      for (const key of license.licensedProductKeys ?? []) {
+        if (key) values.add(key.toLowerCase());
+      }
     }
     return Array.from(values).sort();
   }, [overview]);
@@ -437,7 +440,9 @@ export function PlatformLicensesOverviewPanel({
         </td>
         <td className="px-4 py-3 align-top">
           <Link
-            href={`/platform/customers/${license.customerId}`}
+            href={`/platform/customers/${license.customerId}${
+              productFilter !== "all" ? "?tab=products" : ""
+            }`}
             className="inline-flex rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 transition hover:border-violet-300 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-violet-500 dark:hover:text-violet-200"
           >
             {labels.openCustomer}

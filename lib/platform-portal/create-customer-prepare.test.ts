@@ -308,5 +308,6 @@ assert.match(
 );
 const admin = readFileSync("lib/platform-portal/admin-provisioning.ts", "utf8");
 assert.match(admin, /ADMIN_PROVISION_OWNER_ALLOWLIST[\s\S]*new Set\(\)/);
+assert.match(admin, /isAdminProvisionOwnerAuthorized/);
 
 console.log("create-customer-prepare: all tests passed");

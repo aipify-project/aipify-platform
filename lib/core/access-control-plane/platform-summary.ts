@@ -41,8 +41,12 @@ function licenseRowsToProductStatus(
   return { status: "pending", reason: "product_pending" };
 }
 
-function hasWebsiteKompisSignal(detail: PlatformPortalCustomerDetail): boolean {
+function hasWebsiteKompisSignal(
+  detail: PlatformPortalCustomerDetail,
+  licensedModuleKeys?: readonly string[] | null,
+): boolean {
   return (
+    (Array.isArray(licensedModuleKeys) && licensedModuleKeys.includes("website_kompis")) ||
     detail.licenses.some((l) =>
       (l.productCode ?? "").toLowerCase().includes("website_kompis")
     ) ||
@@ -55,10 +59,13 @@ function bedriftTruthToAccessStatus(
 ): { status: AccessProductStatus; reason: AccessReasonCode } {
   switch (truthStatus) {
     case "active":
+    case "trial":
     case "entitled":
       return { status: "active", reason: "ok" };
     case "suspended":
       return { status: "suspended", reason: "product_suspended" };
+    case "expired":
+      return { status: "expired", reason: "product_expired" };
     case "not_entitled":
       return { status: "unavailable", reason: "product_not_entitled" };
     case "ready_for_activation":
@@ -76,39 +83,36 @@ function bedriftTruthToAccessStatus(
  * Modules never report fake 0/0 when entitlements are empty.
  */
 export function buildPlatformCustomerControlPlaneSummary(
-  detail: PlatformPortalCustomerDetail
+  detail: PlatformPortalCustomerDetail,
+  licensedModuleKeys?: readonly string[] | null,
 ): PlatformCustomerControlPlaneSummary {
   const subscriptionStatus = mapSubscription(detail.commercial.subscriptionStatus);
   const licenseOverall = licenseRowsToProductStatus(detail);
-  const webSignal = hasWebsiteKompisSignal(detail);
+  const webSignal = hasWebsiteKompisSignal(detail, licensedModuleKeys);
   const membershipReady = detail.usage.memberCount > 0;
   const provisioningReady =
     detail.usage.domainCount > 0 &&
     detail.usage.installationCount > 0 &&
     licenseOverall.status === "active";
-  const bedrift = bedriftTruthToAccessStatus(buildKompisBedriftTruthFromDetail(detail).status);
-  const modules = buildModulesTruth(detail);
+  const bedrift = bedriftTruthToAccessStatus(
+    buildKompisBedriftTruthFromDetail(detail, null, licensedModuleKeys).status,
+  );
+  const modules = buildModulesTruth(detail, licensedModuleKeys);
 
   const products: PlatformCustomerControlPlaneSummary["products"] = [
     {
       productId: "website_kompis",
       labelKey: "website_kompis",
       status: webSignal
-        ? licenseOverall.status
+        ? "active"
         : detail.usage.domainCount > 0
           ? "pending"
           : "unavailable",
       reasonCode: webSignal
-        ? licenseOverall.reason
+        ? "ok"
         : detail.usage.domainCount > 0
           ? "product_pending"
           : "product_not_entitled",
-    },
-    {
-      productId: "kompisWeb",
-      labelKey: "web",
-      status: webSignal ? licenseOverall.status : "unavailable",
-      reasonCode: webSignal ? licenseOverall.reason : "product_not_entitled",
     },
     {
       productId: "kompisBedrift",

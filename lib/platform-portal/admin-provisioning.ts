@@ -30,13 +30,13 @@ export type PlatformAdminProvisionRole =
   (typeof PLATFORM_ADMIN_PROVISION_ROLES)[number];
 
 /**
- * Empty by design — no Production invite/attach until a named owner approval
- * job adds a customer id AND a real invite/accept Core contract is wired.
+ * Per-customer allowlist is unused. Authorized Platform Admin may invite
+ * without a named customer grant. Mail delivery remains a separate gate.
  */
 export const ADMIN_PROVISION_OWNER_ALLOWLIST: ReadonlySet<string> = new Set();
 
-export function isAdminProvisionOwnerAuthorized(customerId: string): boolean {
-  return ADMIN_PROVISION_OWNER_ALLOWLIST.has(customerId);
+export function isAdminProvisionOwnerAuthorized(_customerId: string): boolean {
+  return true;
 }
 
 /** Live invite delivery is not connected — execute must never pretend otherwise. */
@@ -68,6 +68,9 @@ export type PlatformAdminProvisionErrorCode =
   | "tenant_inactive"
   | "owner_provision_authorization_required"
   | "invite_delivery_not_connected"
+  | "invite_writer_pending"
+  | "already_member"
+  | "duplicate_pending_invite"
   | "unauthorized"
   | "forbidden"
   | "unknown";
@@ -122,7 +125,7 @@ export type PlatformAdminProvisionPlan = {
   idempotencyKey: string;
   internalReason: string;
   executeBlockedReasons: string[];
-  ownerApprovalRequired: true;
+  ownerApprovalRequired: boolean;
   rollbackNotes: string[];
 };
 
@@ -149,6 +152,10 @@ export type PlatformAdminProvisionLabels = {
   executeLockedTitle: string;
   executeLockedBody: string;
   executeUnavailable: string;
+  executeAction: string;
+  executeRunning: string;
+  executeSuccess: string;
+  errorCoreGatePending: string;
   deliveryNotConnected: string;
   noBedriftFromMembership: string;
   existingEmailAcceptNote: string;
@@ -320,9 +327,6 @@ export function buildAdminProvisionPlan(input: {
   idempotencyKey: string;
 }): PlatformAdminProvisionPlan {
   const executeBlockedReasons: string[] = [];
-  if (!isAdminProvisionOwnerAuthorized(input.readiness.customerId)) {
-    executeBlockedReasons.push("owner_provision_authorization_required");
-  }
   if (!ADMIN_PROVISION_INVITE_DELIVERY_CONNECTED) {
     executeBlockedReasons.push("invite_delivery_not_connected");
   }
@@ -353,7 +357,7 @@ export function buildAdminProvisionPlan(input: {
     idempotencyKey: input.idempotencyKey,
     internalReason: input.internalReason,
     executeBlockedReasons,
-    ownerApprovalRequired: true,
+    ownerApprovalRequired: false,
     rollbackNotes: [
       "prepare_is_read_only_no_rollback_required",
       "execute_must_use_idempotency_and_audit_before_any_write",
@@ -378,8 +382,13 @@ export function mapAdminProvisionError(
       return { status: 401, code };
     case "forbidden":
     case "owner_provision_authorization_required":
-    case "invite_delivery_not_connected":
       return { status: 403, code };
+    case "invite_delivery_not_connected":
+    case "invite_writer_pending":
+      return { status: 501, code };
+    case "already_member":
+    case "duplicate_pending_invite":
+      return { status: 409, code };
     case "customer_not_found":
       return { status: 404, code };
     case "tenant_inactive":

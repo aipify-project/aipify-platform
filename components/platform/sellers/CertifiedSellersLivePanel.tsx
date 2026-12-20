@@ -28,7 +28,10 @@ import { SELLERS_ADMIN_FRAME } from "@/lib/platform/sellers-admin-nav";
 import { CertifiedSellersOverviewRanking } from "@/components/platform/sellers/CertifiedSellersOverviewRanking";
 import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/CertifiedSellersSectionPanel";
 import { PublicSellerApplicationsPanel } from "@/components/platform/sellers/PublicSellerApplicationsPanel";
-import { publicSellerApplicationDetailHref } from "@/lib/platform/public-seller-application-review";
+import {
+  countPublicSellerApplicationsToReview,
+  publicSellerApplicationDetailHref,
+} from "@/lib/platform/public-seller-application-review";
 import {
   parsePublicSellerApplications,
   publicSellerApplicationMatchesRef,
@@ -255,6 +258,22 @@ export function CertifiedSellersLivePanel({
   const nf = useMemo(() => new Intl.NumberFormat(toBcp47Locale(locale)), [locale]);
   const count = useCallback((n: number | null) => (n === null ? l.notReported : nf.format(n)), [l.notReported, nf]);
 
+  const loadPublicReviewCount = useCallback(async () => {
+    if (section !== "overview" && section !== "partners") return;
+    try {
+      const response = await fetch("/api/platform/sellers/public-applications", { cache: "no-store" });
+      const body = (await response.json().catch(() => null)) as unknown;
+      if (response.status === 401 || response.status === 403 || !response.ok) {
+        setPublicReviewCount(null);
+        return;
+      }
+      const parsed = parsePublicSellerApplications(body);
+      setPublicReviewCount(parsed ? countPublicSellerApplicationsToReview(parsed.applications) : null);
+    } catch {
+      setPublicReviewCount(null);
+    }
+  }, [section]);
+
   const load = useCallback(async () => {
     // Keep already-loaded content (and any form feedback) mounted while refreshing in the background.
     setState((prev) => (prev.phase === "ready" ? prev : { ...prev, phase: "loading" }));
@@ -314,6 +333,10 @@ export function CertifiedSellersLivePanel({
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    void loadPublicReviewCount();
+  }, [loadPublicReviewCount]);
 
   const { phase, overview, settlements, commissionLines } = state;
   const ready = phase === "ready";

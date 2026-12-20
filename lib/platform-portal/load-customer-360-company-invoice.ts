@@ -63,32 +63,51 @@ async function loadCompanyProfile(
   admin: SupabaseClient,
   customerId: string,
 ): Promise<CustomerCompanyProfile> {
-  const [registration, payment] = await Promise.all([
+  const [registrationByCustomer, registrationByOrg, payment, customer] = await Promise.all([
     admin
       .from("organization_registration_profiles")
       .select(
-        "business_address, postal_code, city, organization_country, website, owner_phone, organization_number, company_name",
+        "business_address, postal_code, city, organization_country, owner_country, website, owner_phone, organization_number, company_name",
       )
       .eq("customer_id", customerId)
+      .maybeSingle(),
+    admin
+      .from("organization_registration_profiles")
+      .select(
+        "business_address, postal_code, city, organization_country, owner_country, website, owner_phone, organization_number, company_name",
+      )
+      .eq("organization_id", customerId)
       .maybeSingle(),
     admin
       .from("payment_profiles")
       .select("billing_address, postal_code, city, country")
       .eq("customer_id", customerId)
       .maybeSingle(),
+    admin
+      .from("customers")
+      .select("company_name, organization_number, country")
+      .eq("id", customerId)
+      .maybeSingle(),
   ]);
+
+  const registrationError = Boolean(registrationByCustomer.error && registrationByOrg.error);
+  const registration = registrationByCustomer.data ?? registrationByOrg.data;
 
   return buildCustomerCompanyProfile(
     {
-      readState: registration.error ? "unavailable" : "ready",
-      street: text(registration.data?.business_address),
-      postalCode: text(registration.data?.postal_code),
-      city: text(registration.data?.city),
-      country: text(registration.data?.organization_country),
-      website: text(registration.data?.website),
-      phone: text(registration.data?.owner_phone),
-      organizationNumber: text(registration.data?.organization_number),
-      legalName: text(registration.data?.company_name),
+      readState: registrationError ? "unavailable" : "ready",
+      street: text(registration?.business_address),
+      postalCode: text(registration?.postal_code),
+      city: text(registration?.city),
+      country:
+        text(registration?.organization_country) ??
+        text(registration?.owner_country) ??
+        text(customer.data?.country),
+      website: text(registration?.website),
+      phone: text(registration?.owner_phone),
+      organizationNumber:
+        text(registration?.organization_number) ?? text(customer.data?.organization_number),
+      legalName: text(registration?.company_name) ?? text(customer.data?.company_name),
     },
     {
       readState: payment.error ? "unavailable" : "ready",

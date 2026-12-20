@@ -57,6 +57,7 @@ import { PlatformCustomerLifecycleActions } from "@/components/platform/platform
 import type { PlatformCustomerLifecycleLabels } from "@/lib/platform-portal/customer-lifecycle-labels";
 import { PrimaryContactEditCard } from "@/components/platform/platform-portal/PrimaryContactEditCard";
 import { CompanyAddressEditCard } from "@/components/platform/platform-portal/CompanyAddressEditCard";
+import { CompanyLegalIdentityEditCard } from "@/components/platform/platform-portal/CompanyLegalIdentityEditCard";
 import { buildCompanyAddressEditInitialFromProfile } from "@/lib/platform-portal/company-address-edit-form";
 import type { PlatformCustomerIdentityLabels } from "@/lib/platform-portal/customer-identity-labels";
 import {
@@ -66,6 +67,19 @@ import {
 } from "@/lib/platform-portal/website-kompis-activation";
 import { isCustomer360Tab, type Customer360Tab } from "@/lib/platform-portal/customer-360-tabs";
 import { buildCustomer360SalesCommissionsView } from "@/lib/platform-portal/customer-360-sales-commissions";
+import {
+  Customer360MembersPanel,
+  Customer360MerchantSalesPanel,
+  Customer360SalesLedgerPanel,
+  Customer360SupportPanel,
+} from "@/components/platform/platform-portal/Customer360ScopePanels";
+import type {
+  CustomerMembershipSummary,
+  CustomerProductScope,
+  CustomerSalesPartnerScope,
+  CustomerSalesScope,
+  CustomerSupportScope,
+} from "@/lib/platform-portal/customer-360-scope";
 import type { CustomerCompanyProfile } from "@/lib/platform-portal/customer-company-address";
 import type { CurrencyAmount, CustomerInvoiceSummary } from "@/lib/platform-portal/customer-invoice-status";
 import { formatEconomyCount, formatEconomyMoney, moneyText } from "@/lib/platform/economy-display";
@@ -205,10 +219,18 @@ function ProductTruthLayersCard({
   labels,
   detail,
   websiteKompis,
+  salesPartnerLicense,
+  licensedModuleKeys,
+  moduleGrants,
+  locale,
 }: {
   labels: PlatformPortalCustomerDetailLabels;
   detail: PlatformPortalCustomerDetail;
   websiteKompis: PlatformPortalWebsiteKompisStatus | null;
+  salesPartnerLicense?: CustomerSalesPartnerScope | null;
+  licensedModuleKeys?: readonly string[] | null;
+  moduleGrants?: CustomerProductScope["moduleGrants"] | null;
+  locale: string;
 }) {
   const [bedriftStatus, setBedriftStatus] =
     useState<import("@/lib/platform-portal/kompis-bedrift-activation").PlatformPortalKompisBedriftStatus | null>(
@@ -246,13 +268,24 @@ function ProductTruthLayersCard({
 
   const registryProducts = CANONICAL_PRODUCT_REGISTRY.map((p) => ({
     productKey: p.productKey,
-    title: p.copy.en?.title ?? p.productKey,
+    title: p.copy[locale as keyof typeof p.copy]?.title ?? p.copy.en?.title ?? p.productKey,
     moduleKey: p.moduleKey,
   }));
   const bundle = buildCustomerProductTruthBundle({
     detail,
     websiteKompis,
     bedriftStatus,
+    salesPartnerLicense: salesPartnerLicense
+      ? {
+          readState: salesPartnerLicense.readState,
+          status: salesPartnerLicense.status,
+          licenseLevelKey: salesPartnerLicense.licenseLevelKey,
+          maxActiveSellers: salesPartnerLicense.maxActiveSellers,
+          activeSellerCount: salesPartnerLicense.activeSellerCount,
+        }
+      : null,
+    licensedModuleKeys,
+    moduleGrants,
     registryProducts,
   });
   const rows = bundle.layers;
@@ -287,9 +320,11 @@ function ProductTruthLayersCard({
                 variant={
                   row.status === "active" || row.status === "entitled"
                     ? "success"
-                    : row.status === "ready_for_activation" || row.status === "needs_setup"
+                    : row.status === "trial" ||
+                        row.status === "ready_for_activation" ||
+                        row.status === "needs_setup"
                       ? "warning"
-                      : row.status === "suspended"
+                      : row.status === "suspended" || row.status === "expired"
                         ? "danger"
                         : "muted"
                 }
@@ -309,6 +344,19 @@ function ProductTruthLayersCard({
                 );
               })}
             </dl>
+            {row.startsAt || row.expiresAt || row.capacity != null ? (
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                {row.startsAt
+                  ? `${labels.productGrantStarts}: ${formatDate(row.startsAt, locale, labels.notAvailable)}`
+                  : null}
+                {row.startsAt && row.expiresAt ? " · " : null}
+                {row.expiresAt
+                  ? `${labels.productGrantExpires}: ${formatDate(row.expiresAt, locale, labels.notAvailable)}`
+                  : null}
+                {(row.startsAt || row.expiresAt) && row.capacity != null ? " · " : null}
+                {row.capacity != null ? `${labels.productGrantCapacity}: ${row.capacity}` : null}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
@@ -325,11 +373,13 @@ function ProductTruthLayersCard({
 function ControlPlaneOverviewCard({
   labels,
   data,
+  licensedModuleKeys,
 }: {
   labels: PlatformPortalCustomerDetailLabels;
   data: PlatformPortalCustomerDetail;
+  licensedModuleKeys?: readonly string[] | null;
 }) {
-  const summary = buildPlatformCustomerControlPlaneSummary(data);
+  const summary = buildPlatformCustomerControlPlaneSummary(data, licensedModuleKeys);
   const cp = labels.controlPlane;
   const statusLabel = (status: string) => cp.statuses[status] ?? labels.unknownStatus;
   const productLabel = (key: "web" | "bedrift" | "website_kompis") => {
@@ -956,9 +1006,18 @@ function CompanyAddressSection({
               phone={profile?.phone ?? null}
             />
           </div>
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-            {labels.companyAddress.legalLockedNote}
-          </p>
+          <CompanyLegalIdentityEditCard
+            customerId={customerId}
+            initialLegalName={legalName?.trim() || profile?.legalName?.trim() || ""}
+            initialOrganizationNumber={
+              organizationNumber?.trim() || profile?.organizationNumber?.trim() || ""
+            }
+            countryCode={profile?.country ?? null}
+            labels={labels.legalIdentityEdit}
+            onSaved={() => {
+              void onSaved();
+            }}
+          />
         </SectionCard>
         <SectionCard title={labels.companyAddress.invoiceTitle} compact>
           {!profile || !invoiceReady ? (
@@ -1114,7 +1173,11 @@ function InvoiceStatusCards({
     ? `${labels.invoiceKpi.outstanding}: ${formatAmountList(readySummary.overdueAmounts, locale, unavailable)}`
     : unavailable;
   const paidDetail = readySummary
-    ? `${labels.invoiceKpi.paidSum}: ${formatAmountList(readySummary.paidAmounts, locale, unavailable)}`
+    ? `${labels.invoiceKpi.paidSum}: ${formatAmountList(readySummary.paidAmounts, locale, unavailable)}${
+        readySummary.placeholderPaidCount > 0
+          ? ` · ${labels.invoiceKpi.placeholderPaid}: ${countText(readySummary.placeholderPaidCount, locale, unavailable)}`
+          : ""
+      }`
     : unavailable;
 
   if (!readySummary) {
@@ -1141,6 +1204,11 @@ function InvoiceStatusCards({
         variant={readySummary.paidCount > 0 ? "success" : "muted"}
         href={invoiceListHref(customerId, "paid")}
       />
+      {readySummary.placeholderPaidCount > 0 ? (
+        <p className="sm:col-span-2 text-xs text-slate-600 dark:text-slate-300">
+          {labels.invoiceKpi.verifiedPaidNote}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -1198,6 +1266,13 @@ export function PlatformPortalCustomerDetailPanel({
   const [domainSuccess, setDomainSuccess] = useState(false);
   const [websiteKompis, setWebsiteKompis] =
     useState<PlatformPortalWebsiteKompisStatus | null>(null);
+  const [scope, setScope] = useState<{
+    memberships: CustomerMembershipSummary | null;
+    products: CustomerProductScope | null;
+    salesPartner: CustomerSalesPartnerScope | null;
+    support: CustomerSupportScope | null;
+    sales: CustomerSalesScope | null;
+  }>({ memberships: null, products: null, salesPartner: null, support: null, sales: null });
   const [websiteKompisOpen, setWebsiteKompisOpen] = useState(false);
   const [websiteKompisSuccess, setWebsiteKompisSuccess] = useState<string | null>(
     null,
@@ -1259,6 +1334,31 @@ export function PlatformPortalCustomerDetailPanel({
       }
 
       setLoadState({ kind: "success", data: body });
+      try {
+        const scopeRes = await fetch(`/api/platform-portal/customers/${customerId}/scope`, {
+          cache: "no-store",
+        });
+        if (scopeRes.ok) {
+          const scopeBody = (await scopeRes.json()) as {
+            memberships?: CustomerMembershipSummary;
+            products?: CustomerProductScope;
+            salesPartner?: CustomerSalesPartnerScope;
+            support?: CustomerSupportScope;
+            sales?: CustomerSalesScope;
+          };
+          setScope({
+            memberships: scopeBody.memberships ?? null,
+            products: scopeBody.products ?? null,
+            salesPartner: scopeBody.salesPartner ?? null,
+            support: scopeBody.support ?? null,
+            sales: scopeBody.sales ?? null,
+          });
+        } else {
+          setScope({ memberships: null, products: null, salesPartner: null, support: null, sales: null });
+        }
+      } catch {
+        setScope({ memberships: null, products: null, salesPartner: null, support: null, sales: null });
+      }
     } catch {
       if (!soft) setLoadState({ kind: "error" });
     }
@@ -1547,13 +1647,25 @@ export function PlatformPortalCustomerDetailPanel({
             />
             <MetricCard
               label={labels.members}
-              value={usage.memberCount}
-              variant={usage.memberCount > 0 ? "neutral" : "muted"}
+              value={
+                scope.memberships?.readState === "ready" && scope.memberships.registeredCount != null
+                  ? scope.memberships.registeredCount
+                  : usage.memberCount
+              }
+              variant={
+                (scope.memberships?.registeredCount ?? usage.memberCount) > 0 ? "neutral" : "muted"
+              }
             />
             <MetricCard
               label={labels.openSupport}
-              value={usage.openSupportCount}
-              variant={usage.openSupportCount > 0 ? "warning" : "success"}
+              value={
+                scope.support?.readState === "ready" && scope.support.openCount != null
+                  ? scope.support.openCount
+                  : usage.openSupportCount
+              }
+              variant={
+                (scope.support?.openCount ?? usage.openSupportCount) > 0 ? "warning" : "success"
+              }
             />
           </dl>
           <InvoiceStatusCards
@@ -1575,7 +1687,11 @@ export function PlatformPortalCustomerDetailPanel({
         />
       ) : null}
 
-      <ControlPlaneOverviewCard labels={labels} data={data} />
+      <ControlPlaneOverviewCard
+        labels={labels}
+        data={data}
+        licensedModuleKeys={scope.products?.licensedModuleKeys ?? null}
+      />
 
       <div
         role="tablist"
@@ -1590,6 +1706,7 @@ export function PlatformPortalCustomerDetailPanel({
             ["subscription", labels.tabSubscription],
             ["sales", labels.tabSales],
             ["support", labels.tabSupport],
+            ["users", labels.tabUsers],
             ["technical", labels.tabTechnical],
           ] as const
         ).map(([id, label]) => {
@@ -1682,6 +1799,17 @@ export function PlatformPortalCustomerDetailPanel({
           {activeTab === "sales" ? (
             <SectionCard title={labels.sectionSales} compact>
               <p className="text-sm text-slate-600 dark:text-slate-300">{labels.salesCommissionsIntro}</p>
+              <div className="mt-4">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  {labels.scope.salesMerchantTitle}
+                </h3>
+                <div className="mt-2">
+                  <Customer360MerchantSalesPanel scope={scope.salesPartner} labels={labels.scope} />
+                </div>
+              </div>
+              <div className="mt-4">
+                <Customer360SalesLedgerPanel scope={scope.sales} labels={labels.scope} />
+              </div>
               {(() => {
                 const sales = buildCustomer360SalesCommissionsView(customerId);
                 return (
@@ -1804,6 +1932,10 @@ export function PlatformPortalCustomerDetailPanel({
             labels={labels}
             detail={data}
             websiteKompis={websiteKompis}
+            salesPartnerLicense={scope.salesPartner}
+            licensedModuleKeys={scope.products?.licensedModuleKeys ?? null}
+            moduleGrants={scope.products?.moduleGrants ?? null}
+            locale={locale}
           />
           <SectionCard
             title={labels.sectionLicenses}
@@ -2111,8 +2243,32 @@ export function PlatformPortalCustomerDetailPanel({
           </SectionCard>
 
           <SectionCard title={labels.sectionEntitlements} compact>
-            {data.entitlements.length === 0 ? (
+            {data.entitlements.length === 0 &&
+            !(scope.products?.licensedModuleKeys?.length) ? (
               <EmptyTableMessage message={labels.emptyEntitlements} />
+            ) : data.entitlements.length === 0 ? (
+              <ul className="space-y-2">
+                {(scope.products?.licensedModuleKeys ?? []).map((moduleKey) => (
+                  <li
+                    key={moduleKey}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-700"
+                  >
+                    <span className="text-sm text-slate-800 dark:text-slate-200">
+                      {moduleKey === "website_kompis"
+                        ? labels.truthProductWebsiteKompis
+                        : moduleKey === "kompis_bedrift"
+                          ? labels.truthProductBedrift
+                          : moduleKey === "sales_partner_commercial" || moduleKey === "sales_partner"
+                            ? labels.truthProductSalesPartner
+                            : moduleKey.replace(/_/g, " ")}
+                    </span>
+                    <StatusBadge
+                      label={labels.truthStatuses.active}
+                      variant="success"
+                    />
+                  </li>
+                ))}
+              </ul>
             ) : (
               <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
                 <table className="min-w-full border-collapse text-left text-sm">
@@ -2290,26 +2446,25 @@ export function PlatformPortalCustomerDetailPanel({
 
           {activeTab === "support" ? (
             <SectionCard title={labels.sectionSupport} compact>
-              <dl>
-                <DetailRow label={labels.openSupportCases}>
-                  {usage.openSupportCount > 0 ? (
-                    <StatusBadge
-                      label={String(usage.openSupportCount)}
-                      variant="warning"
-                    />
-                  ) : (
-                    <StatusBadge label={String(usage.openSupportCount)} variant="success" />
-                  )}
-                </DetailRow>
-              </dl>
+              <Customer360SupportPanel
+                scope={scope.support}
+                companyId={customer.companyId}
+                labels={labels.scope}
+              />
               <div className="mt-3">
                 <Link
-                  href={`/platform/support?customerId=${encodeURIComponent(customer.id)}`}
+                  href={`/platform/support?company_id=${encodeURIComponent(customer.companyId)}`}
                   className="inline-flex items-center justify-center rounded-lg border border-violet-200 bg-white px-3 py-2 text-sm font-medium text-violet-700 transition hover:bg-violet-50 dark:border-violet-800 dark:bg-slate-950 dark:text-violet-300 dark:hover:bg-slate-900"
                 >
                   {labels.viewSupportInbox}
                 </Link>
               </div>
+            </SectionCard>
+          ) : null}
+
+          {activeTab === "users" ? (
+            <SectionCard title={labels.scope.membersTitle} compact>
+              <Customer360MembersPanel summary={scope.memberships} labels={labels.scope} />
             </SectionCard>
           ) : null}
 
@@ -2346,7 +2501,7 @@ export function PlatformPortalCustomerDetailPanel({
         </div>
 
         <aside className="space-y-4 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-4 lg:self-start">
-          {activeTab === "contact" || activeTab === "technical" ? (
+          {activeTab === "contact" ? (
             <PlatformPortalCustomerIdentityPanel
               customerId={customerId}
               labels={customerIdentityLabels}
@@ -2384,7 +2539,7 @@ export function PlatformPortalCustomerDetailPanel({
               }))}
             />
           ) : null}
-          {activeTab === "technical" ? (
+          {activeTab === "users" ? (
             <PlatformPortalAdminProvisioningPanel
               customerId={customerId}
               labels={adminProvisionLabels}
@@ -2418,15 +2573,32 @@ export function PlatformPortalCustomerDetailPanel({
                   labels.notAvailable
                 )}
               </DetailRow>
-              <DetailRow label={labels.members}>{usage.memberCount}</DetailRow>
+              <DetailRow label={labels.members}>
+                {scope.memberships?.readState === "ready" && scope.memberships.registeredCount != null
+                  ? scope.memberships.registeredCount
+                  : usage.memberCount}
+              </DetailRow>
               <DetailRow label={labels.openSupport}>
-                {usage.openSupportCount > 0 ? (
+                {(scope.support?.readState === "ready"
+                  ? (scope.support.openCount ?? 0)
+                  : usage.openSupportCount) > 0 ? (
                   <StatusBadge
-                    label={String(usage.openSupportCount)}
+                    label={String(
+                      scope.support?.readState === "ready"
+                        ? (scope.support.openCount ?? 0)
+                        : usage.openSupportCount,
+                    )}
                     variant="warning"
                   />
                 ) : (
-                  <StatusBadge label={String(usage.openSupportCount)} variant="success" />
+                  <StatusBadge
+                    label={String(
+                      scope.support?.readState === "ready"
+                        ? (scope.support.openCount ?? 0)
+                        : usage.openSupportCount,
+                    )}
+                    variant="success"
+                  />
                 )}
               </DetailRow>
               <DetailRow label={labels.lastChecked}>

@@ -369,7 +369,7 @@
     "communications": "Communication",
     "superRoleAccess": "Roles & access",
     "sellersOverview": "Sellers",
-    "sellersPartners": "Partners",
+    "sellersPartners": "Aipify seller register",
     "sellersProducts": "Products",
     "sellersCommissionRates": "Commission rates",
     "sellersAttribution": "Sales links",
@@ -1024,7 +1024,7 @@
         "errorGeneric": "The contact could not be updated. Try again.",
         "errorForbidden": "You do not have permission to update this contact.",
         "errorPhone": "Enter a valid phone number in international format.",
-        "errorCoreGatePending": "Contact updates are prepared but waiting for Core approval before they can be saved."
+        "errorCoreGatePending": "Contact updates could not be saved. Try again."
       },
       "companyAddress": {
         "title": "Company address",
@@ -1037,10 +1037,10 @@
         "country": "Country",
         "website": "Website",
         "sameAsCompany": "Same as company address",
-        "readOnlyNote": "Company and invoice addresses can be updated by Platform Admin once address writing is enabled for this workspace. Legal company name and organization number stay on a separate high-risk path.",
+        "readOnlyNote": "Platform Admin can update company and invoice addresses. Legal company name and organization number use the high-risk identity path.",
         "unavailable": "Not available",
         "companyPhone": "Company phone",
-        "legalLockedNote": "Legal company name and organization number require separate high-risk approval and stay locked here.",
+        "legalLockedNote": "Legal company name and organization number are edited with the high-risk identity confirmation below.",
         "invoiceNotRegistered": "Invoice address not registered",
         "needsVerification": "Needs verification",
         "needsVerificationBody": "The stored invoice address looks like a placeholder and must be verified before it is treated as billing-ready. Use Edit company details and choose Same as company address, or enter a verified separate invoice address."
@@ -1070,7 +1070,9 @@
           "credited": "Credited",
           "zero_open": "No amount due",
           "other": "Other"
-        }
+        },
+        "placeholderPaid": "Paid documents without verified payment",
+        "verifiedPaidNote": "Paid invoice count and verified paid sums exclude documents marked paid without a verified payment."
       },
       "highRiskIdentityNote": "Legal identity and contact email changes require the high-risk identity flow.",
       "supportOpenCases": "Open support cases",
@@ -1135,7 +1137,9 @@
         "not_entitled": "Not licensed",
         "suspended": "Suspended",
         "unavailable": "Unavailable",
-        "unknown": "Unknown"
+        "unknown": "Unknown",
+        "trial": "Trial period",
+        "expired": "Expired"
       },
       "activatedServicesVerified": "Verified activations",
       "activatedServicesUnavailable": "Activation count unavailable",
@@ -1173,7 +1177,104 @@
         "merchant_invite": "Company invitation",
         "merchant_recruitment": "Company recruitment page",
         "website_install": "Website installation"
-      }
+      },
+      "tabUsers": "Users",
+      "scope": {
+        "membersTitle": "Users and memberships",
+        "membersDefinition": "Registered users are unique people with a membership on this customer organization, including the owner. Active users are memberships that are currently active.",
+        "registeredMembers": "Registered users",
+        "activeMembers": "Active users",
+        "memberName": "Name",
+        "memberRole": "Role",
+        "memberStatus": "Status",
+        "memberJoined": "Joined",
+        "memberLastLogin": "Last sign-in",
+        "memberNeverLoggedIn": "No sign-in recorded",
+        "membersUnavailable": "Memberships could not be loaded.",
+        "membersEmpty": "No registered users are linked to this customer.",
+        "salesMerchantTitle": "Customer Sales Partner program",
+        "salesMerchantIntro": "This is the customer's own Sales Partner module. It is separate from Aipify's seller register.",
+        "salesPlan": "Plan",
+        "salesCapacity": "Seller capacity",
+        "salesProgramStatus": "Program status",
+        "salesActiveSellers": "Active sellers",
+        "salesNotLicensed": "Sales Partner is not licensed for this customer.",
+        "salesUnavailable": "Sales Partner status could not be loaded.",
+        "salesSetupIncomplete": "The product right is active. Program setup is incomplete or no sellers are active yet.",
+        "salesAcquisitionTitle": "Purchases from Aipify and seller attribution",
+        "salesAcquisitionIntro": "Shows attributed registrations and qualified Aipify sales for this customer. A direct customer has no seller unless attribution exists.",
+        "salesAcquisitionEmpty": "No attributed registrations or qualified sales are recorded for this customer.",
+        "salesQualifiedEmpty": "No qualified sales are recorded for this customer.",
+        "salesMerchantSalesEmpty": "No merchant sales or settlements are recorded for this customer's Sales Partner program.",
+        "salesUnavailableLedger": "Sales and commission records could not be loaded.",
+        "salesKindRegistration": "Attributed registrations",
+        "salesKindQualified": "Qualified sales",
+        "salesKindMerchantSale": "Merchant sales",
+        "salesKindSettlement": "Merchant settlements",
+        "salesSeller": "Seller",
+        "salesStatus": "Type and status",
+        "salesAmount": "Amount",
+        "salesWhen": "When",
+        "supportTitle": "Support cases",
+        "supportUnavailable": "Support cases could not be loaded.",
+        "supportEmpty": "No support cases are recorded for this customer.",
+        "supportOpen": "Open support cases",
+        "supportOpenCase": "Open case",
+        "memberRoles": {
+          "owner": "Owner",
+          "administrator": "Administrator",
+          "manager": "Manager",
+          "staff": "Staff",
+          "read_only": "Read only",
+          "viewer": "Viewer",
+          "support": "Support"
+        },
+        "memberStatuses": {
+          "active": "Active",
+          "invited": "Invited",
+          "pending": "Pending",
+          "suspended": "Suspended",
+          "disabled": "Disabled"
+        },
+        "supportStatuses": {
+          "new": "New",
+          "open": "Open",
+          "in_progress": "In progress",
+          "waiting_for_customer": "Waiting for customer",
+          "waiting_for_aipify": "Waiting for Aipify",
+          "resolved": "Resolved",
+          "closed": "Closed"
+        },
+        "salesStatuses": {
+          "registered": "Registered",
+          "qualified": "Qualified",
+          "pending": "Pending",
+          "paid": "Paid",
+          "reversed": "Reversed",
+          "starter": "Start",
+          "active": "Active",
+          "suspended": "Suspended"
+        }
+      },
+      "legalIdentityEdit": {
+        "editLegalIdentity": "Edit legal identity",
+        "saveLegalIdentity": "Save legal identity",
+        "cancel": "Cancel",
+        "reasonLabel": "Internal reason",
+        "reasonPlaceholder": "Why this legal identity is changing",
+        "confirmLabel": "I confirm this legal name and organization number change. Issued invoices stay unchanged.",
+        "previousValue": "Current",
+        "nextValue": "New",
+        "success": "Legal identity was updated.",
+        "errorGeneric": "The legal identity could not be updated. Try again.",
+        "errorForbidden": "You do not have permission to update legal identity.",
+        "errorConflict": "The legal identity changed since this page was loaded. Reload and try again.",
+        "errorDuplicate": "This organization number is already used by another customer in the same country.",
+        "errorCoreGatePending": "Legal identity updates are ready in the panel and become available after the protected Core writer is activated."
+      },
+      "productGrantStarts": "Started",
+      "productGrantExpires": "Expires",
+      "productGrantCapacity": "Capacity"
     },
     "createCustomer": "Create customer",
     "creation": {
@@ -1247,7 +1348,7 @@
       "prepareDuplicateAdvisory": "Registry scan found a possible duplicate. Core uniqueness is still enforced only on Production create.",
       "prepareCoreDeferred": "Authoritative duplicate rejection happens only when create is later owner-authorized.",
       "prepareExecuteLocked": "Production create is outside this D1 job. Execute on /customers/prepare remains fail-closed.",
-      "prepareProductSeparation": "Prepare never attaches an admin, never uses email to auto-link a tenant, and never grants kompis_bedrift or changes UnoNight.",
+      "prepareProductSeparation": "Prepare never attaches an admin, never uses email to auto-link a tenant, and never grants Buddy Business or changes another customer.",
       "agreementSectionTitle": "Agreement & owner approval prepare (D2)",
       "agreementSectionBody": "Read-only readiness for a future Bedrift test customer. Legal acceptance cannot be verified until a Platform customer acceptance source exists. No customer, agreement, or commercial plan is written.",
       "agreementPrepareAction": "Prepare agreement readiness (D2)",
@@ -1602,7 +1703,7 @@
       "title": "Internal sandbox enablement",
       "summary": "Platform contract for a future internal Buddy Business sandbox. Not live. No customer, invite, or entitlement was created.",
       "notLive": "Internal sandbox is not usable. Core helper and Platform flags remain off.",
-      "orgnrCollisionUnoNight": "The stated organization number is already used by UnoNight. Do not convert UnoNight into a Bedrift sandbox.",
+      "orgnrCollisionUnoNight": "The stated organization number is already used by another customer. Do not convert that customer into a sandbox.",
       "entitlementExceptionPending": "Non-billable Bedrift demo entitlement requires a separate Core SQL apply. Commercial subscriptions stay blocked for internal customers.",
       "nextGateSqlOnly": "Next owner decision: apply only the internal demo Bedrift entitlement exception SQL. No tenant create in that step."
     },
@@ -2093,11 +2194,11 @@
       "internalReason": "Internal reason",
       "prepareAction": "Prepare dry-run plan",
       "prepareRunning": "Preparing…",
-      "executeLockedTitle": "Execute locked",
-      "executeLockedBody": "Production invite/attach is disabled. Platform will not create auth users, send email, or write membership until a named owner authorization and a connected invite contract exist.",
-      "executeUnavailable": "Execute invite/attach (owner authorization required)",
-      "deliveryNotConnected": "Invite delivery is not connected. Core invite_organization_user is a stub and must not be treated as email delivery.",
-      "noBedriftFromMembership": "Membership or admin role never grants kompis_bedrift. Bedrift activate remains a separate owner-gated step.",
+      "executeLockedTitle": "Invitation delivery",
+      "executeLockedBody": "Creating the invitation is available to authorized Platform Admins. Email delivery stays disconnected until the protected mail gate is activated. Membership is written only after the invited person accepts.",
+      "executeUnavailable": "Create invitation",
+      "deliveryNotConnected": "Invitation email is not connected yet. Creating the invitation does not send mail.",
+      "noBedriftFromMembership": "Membership or admin role never grants Buddy Business. Product access stays a separate license step.",
       "existingEmailAcceptNote": "An existing email must be linked only through explicit accept — never by silent auto-link across tenants.",
       "loading": "Loading administrator provisioning readiness",
       "error": "Could not load or prepare administrator provisioning",
@@ -2110,10 +2211,10 @@
       "planReady": "Dry-run plan ready — no side effects performed",
       "sideEffectsNone": "No auth user, email, membership write, or Bedrift grant in this step.",
       "ownerApprovalChecklistTitle": "Owner approval checklist for a later execute job",
-      "checklistNamedCustomer": "Named customer id on the owner allowlist",
+      "checklistNamedCustomer": "Authorized Platform Admin confirmation",
       "checklistInviteContract": "Real invite/accept Core contract connected (not the stub)",
       "checklistExplicitAccept": "Explicit accept path for existing identities",
-      "checklistNoBedriftGrant": "No kompis_bedrift grant from this action",
+      "checklistNoBedriftGrant": "No Buddy Business grant from this action",
       "checklistAuditIdempotency": "Audit + apk- idempotency + safe compensation on failure",
       "checks": {
         "customerPresentOk": "Customer id is present",
@@ -2126,7 +2227,11 @@
         "inviteDeliveryContractMissing": "Invite delivery contract is not connected",
         "ownerExecuteAuthorizationOk": "Owner execute authorization is present",
         "ownerExecuteAuthorizationMissing": "Owner execute authorization is missing"
-      }
+      },
+      "executeAction": "Create invitation",
+      "executeRunning": "Creating invitation…",
+      "executeSuccess": "Invitation created. Email was not sent. The invited person must accept before membership is written.",
+      "errorCoreGatePending": "Invitation writing is ready in the panel and becomes available after the protected Core writer is activated."
     },
     "internalCustomerCreatePath": {
       "title": "Internal customer create path",
@@ -2145,7 +2250,8 @@
     "statusCritical": "Critical",
     "statusInfo": "Information",
     "statusUnknown": "Unknown",
-    "columnCustomerNumber": "Customer number"
+    "columnCustomerNumber": "Customer number",
+    "filterProduct": "Product"
   },
   "customerDetail": {
     "back": "Back to customers",
@@ -11052,12 +11158,12 @@
       "calendarDay": "Day",
       "calendarMonth": "Month",
       "calendarWeek": "Week",
-            "calendarPrev": "Previous",
+      "calendarPrev": "Previous",
       "calendarNext": "Next",
       "galleryPrev": "Previous image",
       "galleryNext": "Next image",
       "companyKnowledgeSource": "Approved company knowledge",
-"examLockActive": "Kompis is unavailable while the official exam is in progress."
+      "examLockActive": "Kompis is unavailable while the official exam is in progress."
     },
     "hub": {
       "title": "Platform {name}",

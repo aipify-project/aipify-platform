@@ -85,6 +85,7 @@ export type PlatformLicenseRow = {
   createdAt: string | null;
   activatedAt: string | null;
   expiresAt: string | null;
+  licensedProductKeys?: string[];
 };
 
 export type PlatformLicensesOverview = {
@@ -471,7 +472,26 @@ export function filterPlatformLicenses(
     }
 
     if (productCode !== "all") {
-      if (license.licenseProductCode.toLowerCase() !== productCode) return false;
+      const keys = [license.licenseProductCode, ...(license.licensedProductKeys ?? [])];
+      const needle = productCode.toLowerCase();
+      const matched = keys.some((key) => {
+        const value = key.toLowerCase();
+        if (value === needle) return true;
+        if (
+          (needle === "kompis_web" || needle === "website_kompis") &&
+          (value === "kompis_web" || value === "website_kompis")
+        ) {
+          return true;
+        }
+        if (
+          (needle === "sales_partner" || needle === "sales_partner_commercial") &&
+          (value === "sales_partner" || value === "sales_partner_commercial")
+        ) {
+          return true;
+        }
+        return false;
+      });
+      if (!matched) return false;
     }
 
     if (countryCode !== "ALL") {

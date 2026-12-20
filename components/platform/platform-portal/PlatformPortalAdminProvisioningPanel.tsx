@@ -27,12 +27,19 @@ type PrepareState =
   | { kind: "error"; message?: string }
   | { kind: "ready"; plan: PlatformAdminProvisionPlan };
 
+type ExecuteState =
+  | { kind: "idle" }
+  | { kind: "running" }
+  | { kind: "error"; message: string }
+  | { kind: "success" };
+
 export function PlatformPortalAdminProvisioningPanel({
   customerId,
   labels,
 }: Props) {
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [prepare, setPrepare] = useState<PrepareState>({ kind: "idle" });
+  const [execute, setExecute] = useState<ExecuteState>({ kind: "idle" });
   const [adminEmail, setAdminEmail] = useState("");
   const [role, setRole] = useState<"owner" | "administrator">("owner");
   const [reason, setReason] = useState("");
@@ -101,8 +108,46 @@ export function PlatformPortalAdminProvisioningPanel({
         return;
       }
       setPrepare({ kind: "ready", plan });
+      setExecute({ kind: "idle" });
     } catch {
       setPrepare({ kind: "error" });
+    }
+  }
+
+  async function runExecute() {
+    setExecute({ kind: "running" });
+    try {
+      const response = await fetch(
+        `/api/platform-portal/customers/${customerId}/admin-provisioning`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            mode: "execute",
+            adminEmail,
+            role,
+            internalReason: reason,
+            confirmation: true,
+            idempotencyKey,
+          }),
+        },
+      );
+      const body = (await response.json().catch(() => null)) as { code?: string } | null;
+      if (!response.ok) {
+        setExecute({
+          kind: "error",
+          message:
+            body?.code === "invite_writer_pending"
+              ? labels.errorCoreGatePending
+              : labels.error,
+        });
+        return;
+      }
+      setExecute({ kind: "success" });
+      void load();
+    } catch {
+      setExecute({ kind: "error", message: labels.error });
     }
   }
 
@@ -333,13 +378,22 @@ export function PlatformPortalAdminProvisioningPanel({
             </ul>
             <button
               type="button"
-              disabled
-              className="mt-3 cursor-not-allowed rounded-lg bg-slate-300 px-4 py-2 text-sm font-medium text-slate-600 opacity-80 dark:bg-slate-700 dark:text-slate-300"
-              aria-disabled="true"
-              title={labels.executeUnavailable}
+              disabled={
+                execute.kind === "running" ||
+                prepare.kind !== "ready" ||
+                !state.data.readyForAdminPrepare
+              }
+              onClick={() => void runExecute()}
+              className="mt-3 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {labels.executeUnavailable}
+              {execute.kind === "running" ? labels.executeRunning : labels.executeAction}
             </button>
+            {execute.kind === "error" ? (
+              <p className="mt-2 text-sm text-rose-700 dark:text-rose-300">{execute.message}</p>
+            ) : null}
+            {execute.kind === "success" ? (
+              <p className="mt-2 text-sm text-emerald-800 dark:text-emerald-200">{labels.executeSuccess}</p>
+            ) : null}
           </div>
         </div>
       ) : null}
