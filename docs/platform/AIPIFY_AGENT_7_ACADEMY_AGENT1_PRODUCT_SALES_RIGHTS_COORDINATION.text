@@ -116,6 +116,8 @@ Do not auto-approve. Do not create a second certificate. Do not reapply
 accepted Production SQL.
 
 The leftover cancelled/removed application stays unapproved.
-Consolidated owner E2E still waits for Agent 2 and Agent 3.
+Agent 7 remaining ordinary closure is Production LIVE on PR 1237 /
+merge b7ad8af82. Consolidated owner E2E still waits for Agent 2
+cleanup V4 and Agent 3 authenticated registration journeys.
 OVERALL_COMPLETE=false.
 END OF COORDINATION NOTE.

@@ -845,3 +845,60 @@ Remaining functional blockers:
     legitimate owner journey
 
 OVERALL_COMPLETE=false.
+
+================================================================================
+14. REMAINING CLOSURE MERGED AND PRODUCTION LIVE
+================================================================================
+PR https://github.com/aipify-project/aipify-platform/pull/1237
+Merge b7ad8af823d0024ff6697eff48cc1b631425990d
+Required Vercel checks green. Both Production projects Ready:
+  aipify-platform dpl_C8XvMCvzX4MQ8yizUWo1bdh6fhew
+    alias https://app.aipify.ai
+  aipify-platform-iz5z dpl_H4WaZEGNfxWY5AGqXh4iVhfTo73Z
+    alias https://aipify.ai
+
+No Production SQL reapplied. No Production test accounts.
+
+Readonly after deploy:
+  Production combined VERIFY still true
+  canonical tracks 3 · canonical questions 65
+  passed product certification rows 1, preserved on suspended CSP
+  partner last8 ecdf76e0, learner-bound
+  unbound learner certificates 0
+  pending public application remains certification_required / pending
+  leftover registry cancelled and marked removed
+  pending applicant has no CSP partner
+  selling partners 0
+  expired leftover exam sessions 3, unexpired 0
+
+Staging:
+  combined VERIFY still true
+  passed certificates 8, all learner-bound, unbound 0
+  JWT sync on existing active partner last8 545801f2 / auth last8
+  36e804d8 remained bound 1 / unbound 0, partner_status stayed active
+  growth approved 0 and growth passed 0
+
+Unauthenticated Production smoke after LIVE:
+  GET /api/certified-sales-partner/academy/courses 401
+  GET /api/certified-sales-partner/academy/certificates 401
+  GET /app/sales-partner/academy 307 login
+  GET suspended kompis_web certificate verify 410 revoked
+
+Remaining functional blockers:
+  AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+    no Production test accounts; existing pending applicant has not
+    completed Academy or approval
+  OWNER_E2E=BLOCKED
+    Agent 2 cleanup V3 failed closed; leftover cancelled/removed
+    registry identity remains; cleanup V4 is not applied
+    Agent 3 Production registration SQL is applied, but authenticated
+    Production registration journeys and owner E2E remain unverified
+    leftover Production application stays unapproved
+  AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+  Staging currently has no approved+passed growth seller journey to
+    re-run end to end without creating new fixtures
+  Production has 0 selling partners, so product-specific live sale
+    after approval and certification cannot be observed until a later
+    legitimate owner journey
+
+OVERALL_COMPLETE=false.
