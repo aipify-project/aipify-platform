@@ -81,6 +81,7 @@ import { resolvePlatformKompisPageTitle } from "./labels";
 import { formatKompisTrustedLocalClock } from "./trusted-local-clock";
 import {
   buildAcademyStartEvidence,
+  buildAipifyOverviewEvidence,
   buildAppDeniedLifetimeLicenseCustomersEvidence,
   buildAppDeniedPlatformSellerCountsEvidence,
   buildEcommerceHelpEvidence,
@@ -89,6 +90,7 @@ import {
   buildLifetimeLicenseCustomersEvidence,
   buildWebVsBedriftEvidence,
   isAcademyStartQuery,
+  isAipifyOverviewQuery,
   isEcommerceHelpQuery,
   isExtraDomainPricingQuery,
   isKompisWebPlanDiffQuery,
@@ -676,6 +678,16 @@ export async function askPlatformKompis(
       preferredActionKeys = liveEvidencePack.actionKeys;
     }
   } else if (
+    !liveEvidencePack &&
+    input.scope.workspace === "app" &&
+    isAipifyOverviewQuery(message)
+  ) {
+    liveEvidencePack = buildAipifyOverviewEvidence(answerLocale, input.scope.workspace);
+    liveNaturalAnswer = liveEvidencePack.naturalDraft;
+    if (liveEvidencePack.actionKeys.length > 0) {
+      preferredActionKeys = liveEvidencePack.actionKeys;
+    }
+  } else if (
     (input.scope.workspace === "growth_partner" ||
       input.scope.workspace === "merchant_sales_partner") &&
     isSellerOperationsQuery(message)
@@ -732,7 +744,8 @@ export async function askPlatformKompis(
         liveEvidencePack?.sourceId !== "seller-partner-overview" &&
         liveEvidencePack?.sourceId !== "denied-platform-seller-counts" &&
         liveEvidencePack?.sourceId !== "denied-lifetime-licenses" &&
-        liveEvidencePack?.sourceId !== "academy-start"
+        liveEvidencePack?.sourceId !== "academy-start" &&
+        liveEvidencePack?.sourceId !== "aipify-overview"
       ) {
         preferredActionKeys = catalogEvidence.actionKeys;
       }

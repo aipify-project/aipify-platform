@@ -10905,6 +10905,8 @@
       "calendarEmpty": "Ingen kommende møter er tilgjengelige i den autoriserte kalenderen din.",
       "calendarUnavailable": "Kalenderen kunne ikke lastes. Prøv igjen eller åpne Møter.",
       "calendarForbidden": "Du har ikke tilgang til møter i dette arbeidsområdet.",
+      "calendarNoCompanyWorkspace": "Denne kontoen har ikke et bedriftsarbeidsområde, så møtekalenderen er utilgjengelig. Jeg finner ikke opp møter eller eksterne kalendere.",
+      "calendarAuthorizedIntro": "Dette er møtene i den autoriserte kalenderen din:",
       "calendarOpenMeetings": "Åpne møter",
       "galleryTitle": "Bilder",
       "galleryEmpty": "Ingen autoriserte bilder er tilgjengelige for dette svaret.",

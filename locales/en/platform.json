@@ -11150,6 +11150,8 @@
       "calendarEmpty": "No upcoming meetings are available in your authorized calendar.",
       "calendarUnavailable": "The calendar could not be loaded. Try again or open Meetings.",
       "calendarForbidden": "You do not have access to meetings in this workspace.",
+      "calendarNoCompanyWorkspace": "This account does not have a company workspace, so the meetings calendar is unavailable. I will not invent meetings or external calendars.",
+      "calendarAuthorizedIntro": "These are the meetings in your authorized calendar:",
       "calendarOpenMeetings": "Open meetings",
       "galleryTitle": "Images",
       "galleryEmpty": "No authorized images are available for this answer.",
