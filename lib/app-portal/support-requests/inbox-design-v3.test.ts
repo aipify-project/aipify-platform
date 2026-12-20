@@ -35,7 +35,10 @@ const forbiddenEnInNo = [
 {
   const no = loadPortal("no").portalStructure.supportRequests as Record<string, unknown>;
   assert.equal(no.title, "Kundeservice");
-  assert.equal(no.createRequest, "Ny henvendelse");
+  assert.equal(no.createRequest, "Opprett sak");
+  assert.equal(no.emptyTitle, "Du har ingen kundeservicesaker ennå");
+  assert.equal(no.emptyAction, "Opprett sak");
+  assert.equal(no.loadErrorBody, "Kundeservicesakene kunne ikke lastes. Prøv igjen.");
   const detail = no.detail as Record<string, string>;
   const views = no.views as Record<string, string>;
   assert.equal(detail.sendReply, "Send svar");
@@ -57,6 +60,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(labels.loadErrorTitle.length > 2, locale);
   assert.ok(labels.loadErrorBody.length > 2, locale);
   assert.ok(labels.retry.length > 2, locale);
+  assert.ok(labels.askKompis.length > 2, locale);
   assert.ok(labels.detail.sendReply.length > 2, locale);
   assert.ok(labels.form.submit.length > 2, locale);
   assert.equal(labels.statuses.open.length > 0, true, locale);
@@ -253,6 +257,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.doesNotMatch(detail, /internalNotes|auditHistory|commentsPlaceholder/);
   assert.match(detail, /sendReply/);
   assert.match(panel, /get\("new"\)/);
+  assert.match(panel, /HomeKompisHelpButton/);
+  assert.match(panel, /labels\.askKompis/);
   // V8: unread Core-field note must not appear in customer inbox chrome.
   assert.doesNotMatch(panel, /unreadUnavailableNote/);
 }

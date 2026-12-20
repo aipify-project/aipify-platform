@@ -12,7 +12,7 @@ import {
 import { AppStoreHomePanel } from "@/components/app/app-store/AppStoreHomePanel";
 import SinceLastLoginSummaryPanel from "@/components/shared/since-last-login/SinceLastLoginSummaryPanel";
 import { TeamCenterPanel } from "@/components/app/team/TeamCenterPanel";
-import { buildAppPortalLabels, buildAppPortalFaqAnswerLabels } from "@/lib/app-portal/labels";
+import { buildAppPortalLabels } from "@/lib/app-portal/labels";
 import { buildAppStoreLabels } from "@/lib/app-store/labels";
 import { buildBusinessPackSettingsLabels } from "@/lib/app-portal/business-pack-settings";
 import { buildBusinessPackDetailLabels } from "@/lib/app-portal/business-pack-detail-labels";
@@ -21,7 +21,7 @@ import {
   buildAppPortalIntegrationsFaqAnswerLabels,
   buildAppPortalIntegrationsLabels,
 } from "@/lib/app-portal/integrations";
-import { APP_PORTAL_FAQ_ARTICLES } from "@/lib/app-portal/nav-config";
+import { buildAppKnowledgeLabels } from "@/lib/app-portal/published-knowledge";
 import { buildCustomerSinceLastLoginLabels } from "@/lib/since-last-login";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -302,19 +302,16 @@ export async function renderAppPortalSinceLastLoginPage() {
   );
 }
 
-export async function renderAppPortalKnowledgePage() {
-  const { t, labels } = await portalContext();
-  const faqLabels = Object.fromEntries(
-    APP_PORTAL_FAQ_ARTICLES.map((article) => [article.titleKey, t(article.titleKey)])
-  );
-
+export async function renderAppPortalKnowledgePage(articleId?: string) {
+  const { locale, t } = await portalContext();
   return (
-    <AppPortalKnowledgePanel
-      title={labels.knowledge.title}
-      subtitle={labels.knowledge.subtitle}
-      faqLabels={faqLabels}
-      answerLabels={buildAppPortalFaqAnswerLabels(t)}
-    />
+    <>
+      <AppPortalKnowledgePanel
+        labels={buildAppKnowledgeLabels(t)}
+        locale={locale}
+        initialArticleId={articleId}
+      />
+    </>
   );
 }
 
