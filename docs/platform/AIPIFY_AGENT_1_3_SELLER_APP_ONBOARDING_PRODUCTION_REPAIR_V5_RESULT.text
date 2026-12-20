@@ -24,8 +24,10 @@ PLATFORM_NOTIFICATION_SYNC_PASS=AGENT_3_REMAINING
 This RESULT records ordinary Production LIVE verification after Agent 3
 PR #1240 / #1244, Agent 7 PR #1243, Agent 1 PR #1242, Agent 1
 follow-up PR #1248, leftover-membership resume PR #1250, missing-partner
-payout unavailable PR #1252, seller notification access PR #1253, and
-notification-settings crash repair PR #1254.
+payout unavailable PR #1252, seller notification access PR #1253,
+notification-settings crash repair PR #1254, RESULT PR #1255, white
+seller denial surface PR #1256, and legacy deep-link / cancelled welcome
+/ commission payout copy PR #1257.
 No protected SQL was applied. The existing cancelled / removed owner
 application was not approved or restored. HTTP 200, CI, and Vercel Ready
 are not owner acceptance.
@@ -33,42 +35,46 @@ are not owner acceptance.
 ======================================================================
 1. PRODUCTION LIVE
 ======================================================================
-PR #1254 merge b8de1bed5ab9dce5cb7294962ad321d75a44ef4f reached both
+PR #1257 merge 3df5ba752343b2e840776d554ae9af0b0c4623b5 reached both
 Production aliases Ready.
 
 Both Production Vercel projects Ready:
-  aipify-platform       dpl_Gb7b2Ys42dgpadWuwMExHBi8p5Pf  alias app.aipify.ai
-  aipify-platform-iz5z  dpl_96k97iYpLuT2CeawV5QpG1bNey6V  alias aipify.ai
+  aipify-platform       dpl_8FvTKGsEeDuua8YZ296D38cF8fMV  alias app.aipify.ai
+  aipify-platform-iz5z  dpl_GjN862gaY3irpaURkgGYuanMV5Qy  alias aipify.ai
 
-Created 05:44:10 CET. GitHub statuses success for both Production projects.
+Created 06:35:12 CET. GitHub statuses success for both Production projects.
 
 Unauthenticated smoke:
   /app/sales-partner                         307 login?next=/app/sales-partner
-  /app/notifications                         307 login?next=/app/notifications
-  /app/account/notifications                 307 login?next=/app/account/notifications
-  /app/support/requests                      307 login?next=/app/support/requests
+  /app/growth-partner                        307 login?next=/app/growth-partner
+  /app/growth-partner/payouts                307 login?next=/app/growth-partner/payouts
   /app/profile?tab=payout                    307 login?next=/app/profile?tab=payout
+  /partners                                  307 login?portal=partner&next=/app/sales-partner
+  /partners/settlement                       307 login?portal=partner&next=/app/sales-partner/commissions
+  /partners/referrals/links                  307 login?portal=partner&next=/app/sales-partner/links
   /register/workspace                        HTTP 200
   aipify.ai/growth-partners                  HTTP 200
 
 Browser: unauthenticated seller APP routes landed on APP login with the
-original next path preserved.
+original next path preserved. Unauthenticated /partners/settlement now
+keeps the commissions destination instead of collapsing to welcome.
 
 An authenticated non-seller APP session was available. That session is not
 the owner seller identity and is not owner E2E. On that session:
   application-status exists=false
   organization context state=membership_missing
-  /app/notifications showed the existing organization-missing gate
-  /app/account/notifications opened without the APP error boundary
-  /app/support/requests showed an honest load error with retry, not an
-  empty fake inbox
-  /app/profile?tab=payout hid the payout tab because seller payout access
-  was absent
-  payout title remained commission bank details, not invoices
+  partners access 403
+  bank partner_not_found
+  /app/sales-partner showed the commercial license notice on a white
+  min-h-screen surface, not the beige full-page canvas
+  /app/sales-partner/commissions showed the same white denial surface
+  /app/growth-partner/payouts remapped to /app/profile?tab=payout with
+  commission bank title; payout tab stayed hidden because seller payout
+  access was absent
 
 Authenticated seller welcome, cancelled-status welcome, Academy, bank
-save, and seller notification inbox could not be exercised without an
-authorized seller session.
+save, settlement ledger, and seller notification inbox could not be
+exercised without an authorized seller session.
 
 ======================================================================
 2. PRODUCTION READONLY CORE
@@ -82,6 +88,8 @@ certification_status = pending
 customer_status = cancelled
 marked_removed = true
 csp_partner_profiles = 3
+csp_for_auth = 0
+selling_csp = 0
 
 The cancelled registry remains cancelled / removed. Sales rights stay closed.
 
@@ -128,6 +136,19 @@ PR #1254:
 - Seller guest APP surfaces wrap the existing notification feed so
   account notification settings no longer crash.
 - Support load-error copy is generic for the shared APP page.
+
+PR #1256:
+- Seller, Academy, certificates, and partners denial notices stay on a
+  white APP surface.
+- Shared full-page beige canvas is not used on those denial screens.
+
+PR #1257:
+- Legacy /partners deep links, including settlement and sales links,
+  map onto the matching APP seller destinations.
+- Unauthenticated partners login keeps the mapped APP next path.
+- Cancelled applications remain cancelled and still show greeting,
+  reference, submitted details, Kompis, and commission payout entry.
+- Settlement copy now describes bank details as commission payout.
 
 Agent 7 Academy learner paths and certificates stay on the canonical
 APP seller routes. Overview remains reachable so the welcome can open.
