@@ -60,7 +60,7 @@
     "completeWorkspace": "Dokończ konfigurację przestrzeni",
     "openSellerApplication": "Otwórz zgłoszenie sprzedawcy",
     "sellerApplicationPendingProgram": "Wniosek sprzedawcy",
-    "sellerApplicationPendingStatus": "W trakcie weryfikacji",
+    "sellerApplicationPendingStatus": "W trakcie rozpatrywania",
     "accountType": "Typ konta:",
     "sellerApplicantAccountType": "Kandydat na sprzedawcę"
   },

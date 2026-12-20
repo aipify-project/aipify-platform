@@ -568,7 +568,7 @@
       },
       "providerNames": {
         "custom_api": "Anpassat API",
-        "unonight": "Unonight (sv)",
+        "unonight": "Unonight",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -9269,9 +9269,9 @@
       "cancelledTitle": "Säljarregistret är avbrutet",
       "cancelledBody": "Detta säljarregister förblir avbrutet. Det återställs, godkänns eller öppnas inte från den här sidan.",
       "statuses": {
-        "pending": "Väntar på granskning",
+        "pending": "Under behandling",
         "certification_required": "Certifiering krävs",
-        "under_review": "Under granskning",
+        "under_review": "Under behandling",
         "needs_information": "Behöver information",
         "registered": "Registrerad",
         "applied": "Ansökan mottagen",

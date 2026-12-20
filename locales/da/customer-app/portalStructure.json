@@ -568,7 +568,7 @@
       },
       "providerNames": {
         "custom_api": "Brugerdefineret API",
-        "unonight": "Unonight (da)",
+        "unonight": "Unonight",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -9269,7 +9269,7 @@
       "cancelledTitle": "Sælgerregisteret er annulleret",
       "cancelledBody": "Dette sælgerregister forbliver annulleret. Det gendannes, godkendes eller åbnes ikke fra denne side.",
       "statuses": {
-        "pending": "Afventer behandling",
+        "pending": "Under behandling",
         "certification_required": "Certificering påkrævet",
         "under_review": "Under behandling",
         "needs_information": "Mangler oplysninger",

@@ -37,7 +37,7 @@ export function buildLayoutLicensePanelLabels(t: Translator) {
     sellerRoleCertified: t(`${p}.sellerRoleCertified`),
     sellerStatusActive: t(`${p}.sellerStatusActive`),
     sellerApplicationPendingProgram: t(`${p}.sellerApplicationPendingProgram`),
-    sellerApplicationPendingStatus: t(`${p}.sellerApplicationPendingStatus`),
+    sellerApplicationPendingStatus: t("customerApp.portalStructure.accountProfile.applicationUnderReview"),
     sellerApplicantAccountType: t(`${p}.sellerApplicantAccountType`),
     organizationMissing: t(`${p}.organizationMissing`),
     contextLoading: t(`${p}.contextLoading`),

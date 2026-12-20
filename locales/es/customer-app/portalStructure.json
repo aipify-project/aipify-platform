@@ -7177,7 +7177,7 @@
       },
       "providerNames": {
         "custom_api": "API personalizada",
-        "unonight": "Unonight (es)",
+        "unonight": "Unonight",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -8737,7 +8737,7 @@
       "cancelledTitle": "El registro de vendedor está cancelado",
       "cancelledBody": "Este registro de vendedor permanece cancelado. Esta página no lo restaura, no lo aprueba y no lo abre.",
       "statuses": {
-        "pending": "Pendiente de revisión",
+        "pending": "En revisión",
         "certification_required": "Certificación requerida",
         "under_review": "En revisión",
         "needs_information": "Necesita información",

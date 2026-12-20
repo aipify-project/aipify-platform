@@ -2005,7 +2005,7 @@
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "Unonight (es)"
+          "displayName": "Unonight"
         }
       },
       "directAnswers": {

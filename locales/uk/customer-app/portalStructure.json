@@ -7345,7 +7345,7 @@
       },
       "providerNames": {
         "custom_api": "Користувацьке API",
-        "unonight": "Unonight (uk)",
+        "unonight": "Unonight",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -8971,7 +8971,7 @@
       "cancelledTitle": "Реєстр продавця скасовано",
       "cancelledBody": "Цей реєстр продавця залишається скасованим. Ця сторінка його не відновлює, не схвалює і не відкриває.",
       "statuses": {
-        "pending": "Очікує розгляду",
+        "pending": "На розгляді",
         "certification_required": "Потрібна сертифікація",
         "under_review": "На розгляді",
         "needs_information": "Потрібна інформація",
