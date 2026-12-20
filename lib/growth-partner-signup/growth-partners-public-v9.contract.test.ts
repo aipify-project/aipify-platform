@@ -145,6 +145,8 @@ assert.match(formSource, /decideSellerSignUp/);
 assert.doesNotMatch(formSource, /signInError\.status === 400/);
 assert.match(formSource, /signedInEmail/);
 assert.match(formSource, /DRAFT_KEY/);
+assert.match(formSource, /sales_background/);
+assert.match(formSource, /name="gender"/);
 assert.match(formSource, /SellerOnboardingPopup/);
 assert.match(formSource, /getSession\(\)/);
 assert.match(formSource, /credentials: "include"/);

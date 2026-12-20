@@ -9497,7 +9497,13 @@
       "registryStatusCancelled": "Annulleret",
       "registryStatusArchived": "Arkiveret",
       "registryStatusSuspended": "Suspenderet",
-      "registryStatusActive": "Aktiv"
+      "registryStatusActive": "Aktiv",
+      "labelSalesBackground": "Salgsbaggrund",
+      "labelGender": "Køn",
+      "genderFemale": "Kvinde",
+      "genderMale": "Mand",
+      "genderOther": "Andet",
+      "genderPreferNot": "Ønsker ikke at oplyse"
     }
   },
   "driftHub": {

@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CertifiedSalesPartnerRegistrationForm } from "@/components/marketing/CertifiedSalesPartnerRegistrationForm";
 import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/KompisWebSalesChrome";
 import PublicSafeBackLink from "@/components/marketing/PublicSafeBackLink";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
-import { buildCspRegistrationFormLabels } from "@/lib/partners-portal/csp-workspace-labels";
-import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
+import { CanonicalSellerApplyRedirect } from "@/components/marketing/CanonicalSellerApplyRedirect";
 
 const CSP_CANONICAL = "https://aipify.ai/certified-sales-partner";
 
@@ -162,14 +160,20 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
             </p>
           </div>
           <div className="kompis-web-sales-panel" style={{ padding: 24 }}>
-            <CertifiedSalesPartnerRegistrationForm
-              locale={String(locale)}
-              labels={buildCspRegistrationFormLabels(t)}
-              verificationLabels={buildHumanVerificationLabels(t)}
-            />
+            <p className="kompis-web-sales-section-lead">
+              {t("marketing.certifiedSalesPartner.applyIntro.canonicalApply")}
+            </p>
+            <Link
+              href={salesLabels.hrefs.becomeSeller}
+              className="kompis-web-sales-cta"
+              {...marketingDataAttr("cta_click", "certified_sales_partner_apply_to_canonical")}
+            >
+              {t("marketing.certifiedSalesPartner.hero.sellerProgramCta")}
+            </Link>
           </div>
         </div>
       </section>
+      <CanonicalSellerApplyRedirect href={salesLabels.hrefs.becomeSeller} />
     </KompisWebSalesChrome>
   );
 }

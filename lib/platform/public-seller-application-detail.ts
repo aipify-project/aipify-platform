@@ -34,6 +34,9 @@ export type PublicSellerApplicationDetail = {
   lastDecisionStatus: string | null;
   lastDecisionReason: string | null;
   lastDecisionAt: string | null;
+  salesBackground: string | null;
+  gender: string | null;
+  preferredLocale: string | null;
   cspPartnerStatus: string | null;
   productCertificationPassed: boolean;
   salesRightsOpen: boolean;
@@ -146,6 +149,9 @@ export async function fetchPublicSellerApplicationDetail(
         lastDecisionStatus: str(metadata.last_decision_status),
         lastDecisionReason: str(metadata.last_decision_reason),
         lastDecisionAt: str(metadata.last_decision_at),
+        salesBackground: str(metadata.sales_background) ?? str(metadata.experience),
+        gender: str(metadata.gender),
+        preferredLocale: str(metadata.preferred_locale),
         cspPartnerStatus,
         productCertificationPassed,
         salesRightsOpen: publicSellerProductSalesRightsGranted({

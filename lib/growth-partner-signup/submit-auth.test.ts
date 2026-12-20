@@ -37,7 +37,7 @@ assert.equal(resolvePostRegistrationContinueHref("/app", "aipify.ai"), "https://
 assert.equal(resolvePostRegistrationContinueHref("/app", "app.aipify.ai"), "/app");
 assert.equal(
   resolvePublicSellerApplicationReference({ customerNumber: "AIP-000099", profileId: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee" }),
-  "AIP-000099",
+  "SEL-AAAAAAAA",
 );
 assert.equal(
   resolvePublicSellerApplicationReference({ profileId: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee" }),

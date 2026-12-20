@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+import { publicSellerDecisionEmailKind } from "./decision-email-kind";
+
+test("decision mail kinds map only committed applicant-facing statuses", () => {
+  assert.equal(publicSellerDecisionEmailKind("approved"), "application_approved");
+  assert.equal(publicSellerDecisionEmailKind("rejected"), "application_rejected");
+  assert.equal(publicSellerDecisionEmailKind("needs_information"), "needs_information");
+  assert.equal(publicSellerDecisionEmailKind("suspended"), "application_suspended");
+  assert.equal(publicSellerDecisionEmailKind("under_review"), null);
+});
+
+test("platform decide route sends decision mail only after a committed transition", () => {
+  const decide = readFileSync(
+    join(process.cwd(), "app/api/platform/sellers/public-applications/decide/route.ts"),
+    "utf8",
+  );
+  assert.match(decide, /deliverPublicSellerDecisionEmail/);
+  assert.match(decide, /row\.ok !== true/);
+  assert.doesNotMatch(decide, /last_decision_reason|lastDecisionReason/);
+});

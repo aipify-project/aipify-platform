@@ -1,7 +1,8 @@
 /**
  * Platform Admin — decide a public seller application.
  * Core writer: decide_platform_public_seller_application.
- * Fail-closed until the protected writer is applied. Does not send email.
+ * Fail-closed until the protected writer is applied.
+ * Decision mail is sent only after the Core transition commits.
  */
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
@@ -12,6 +13,7 @@ import {
 import { isPublicSellerProfileId } from "@/lib/platform/public-seller-application-detail";
 import { createClient } from "@/lib/supabase/server";
 import { promoteCanonicalCspAfterPublicApproval } from "@/lib/platform/public-seller-canonical-csp";
+import { deliverPublicSellerDecisionEmail } from "@/lib/growth-partner-signup/decision-email";
 
 export const runtime = "nodejs";
 
@@ -73,6 +75,13 @@ export async function POST(request: Request) {
       await promoteCanonicalCspAfterPublicApproval({ supabase, profileId });
     }
 
+    const emailDelivery = await deliverPublicSellerDecisionEmail({
+      profileId,
+      status: typeof row.partner_status === "string" ? row.partner_status : status,
+      unchanged: row.unchanged === true,
+      idempotencyKey: idempotencyKey || null,
+    });
+
     return NextResponse.json(
       {
         ok: true,
@@ -82,6 +91,7 @@ export async function POST(request: Request) {
         previous_status: row.previous_status ?? null,
         certification_status: row.certification_status ?? null,
         application_reference: row.application_reference ?? null,
+        email_delivery: emailDelivery,
       },
       { headers: NO_STORE },
     );

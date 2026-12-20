@@ -10016,7 +10016,13 @@
       "registryStatusCancelled": "Anulowany",
       "registryStatusArchived": "Zarchiwizowany",
       "registryStatusSuspended": "Zawieszony",
-      "registryStatusActive": "Aktywny"
+      "registryStatusActive": "Aktywny",
+      "labelSalesBackground": "Doświadczenie sprzedażowe",
+      "labelGender": "Płeć",
+      "genderFemale": "Kobieta",
+      "genderMale": "Mężczyzna",
+      "genderOther": "Inna",
+      "genderPreferNot": "Wolę nie podawać"
     }
   },
   "driftHub": {

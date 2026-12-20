@@ -7,11 +7,30 @@ import {
   validateTermsAcceptancePayload,
   type SellerCommissionTermsDocument,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
+import {
+  parseSharedSellerOptionalFields,
+  SELLER_SALES_BACKGROUND_MAX,
+} from "@/lib/growth-partner-signup/shared-application-fields";
 
 type Labels = {
   fullName: string;
   email: string;
   company: string;
+  phone: string;
+  country: string;
+  address: string;
+  website: string;
+  salesBackground: string;
+  salesBackgroundHelp: string;
+  salesBackgroundOptional: string;
+  gender: string;
+  genderOptional: string;
+  genderNone: string;
+  genderFemale: string;
+  genderMale: string;
+  genderOther: string;
+  genderPreferNot: string;
+  genderUseNote: string;
   submit: string;
   success: string;
   blocked: string;
@@ -46,6 +65,12 @@ export function PublicRecruitmentApplyForm({
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [companyName, setCompanyName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("");
+  const [address, setAddress] = useState("");
+  const [website, setWebsite] = useState("");
+  const [salesBackground, setSalesBackground] = useState("");
+  const [gender, setGender] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [terms, setTerms] = useState<SellerCommissionTermsDocument | null>(null);
@@ -112,7 +137,15 @@ export function PublicRecruitmentApplyForm({
       setNotice(labels.staleVersion);
       return;
     }
-    if (!fullName.trim() || !email.trim() || !email.includes("@")) {
+    if (!fullName.trim() || !email.trim() || !email.includes("@") || !phone.trim() || !country.trim() || !address.trim()) {
+      setNotice(labels.invalid);
+      return;
+    }
+    const optional = parseSharedSellerOptionalFields({
+      sales_background: salesBackground,
+      gender,
+    });
+    if (!optional.ok) {
       setNotice(labels.invalid);
       return;
     }
@@ -126,6 +159,12 @@ export function PublicRecruitmentApplyForm({
           fullName: fullName.trim(),
           email: email.trim(),
           companyName: companyName.trim(),
+          phone: phone.trim(),
+          country: country.trim(),
+          address: address.trim(),
+          website: website.trim(),
+          salesBackground: optional.fields.sales_background,
+          gender: optional.fields.gender,
           honeypot,
           idempotencyKey: crypto.randomUUID(),
           termsAccepted: true,
@@ -165,6 +204,12 @@ export function PublicRecruitmentApplyForm({
         setFullName("");
         setEmail("");
         setCompanyName("");
+        setPhone("");
+        setCountry("");
+        setAddress("");
+        setWebsite("");
+        setSalesBackground("");
+        setGender("");
         setAccepted(false);
         return;
       }
@@ -245,6 +290,39 @@ export function PublicRecruitmentApplyForm({
           />
         </label>
         <label className="block space-y-1">
+          <span className="text-sm font-medium">{labels.phone}</span>
+          <input
+            required
+            name="phone"
+            autoComplete="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">{labels.country}</span>
+          <input
+            required
+            name="country"
+            autoComplete="country"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">{labels.address}</span>
+          <input
+            required
+            name="address"
+            autoComplete="street-address"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+        </label>
+        <label className="block space-y-1">
           <span className="text-sm font-medium">{labels.company}</span>
           <input
             name="company_name"
@@ -253,6 +331,51 @@ export function PublicRecruitmentApplyForm({
             onChange={(e) => setCompanyName(e.target.value)}
             className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
           />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">{labels.website}</span>
+          <input
+            name="website"
+            type="url"
+            autoComplete="url"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">
+            {labels.salesBackground}{" "}
+            <span className="font-normal text-[color:var(--aipify-text-secondary)]">({labels.salesBackgroundOptional})</span>
+          </span>
+          <textarea
+            name="sales_background"
+            rows={4}
+            maxLength={SELLER_SALES_BACKGROUND_MAX}
+            value={salesBackground}
+            onChange={(e) => setSalesBackground(e.target.value)}
+            className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          />
+          <span className="text-xs text-[color:var(--aipify-text-secondary)]">{labels.salesBackgroundHelp}</span>
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">
+            {labels.gender}{" "}
+            <span className="font-normal text-[color:var(--aipify-text-secondary)]">({labels.genderOptional})</span>
+          </span>
+          <select
+            name="gender"
+            value={gender}
+            onChange={(e) => setGender(e.target.value)}
+            className="mt-1 w-full min-h-[48px] rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface,#fff)] px-4 py-3 text-sm"
+          >
+            <option value="">{labels.genderNone}</option>
+            <option value="female">{labels.genderFemale}</option>
+            <option value="male">{labels.genderMale}</option>
+            <option value="other">{labels.genderOther}</option>
+            <option value="prefer_not_to_say">{labels.genderPreferNot}</option>
+          </select>
+          <span className="text-xs text-[color:var(--aipify-text-secondary)]">{labels.genderUseNote}</span>
         </label>
 
         <label className="flex items-start gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted,#F7F6F3)] px-3 py-3">
