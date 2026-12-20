@@ -533,6 +533,54 @@ export function buildEcommerceHelpEvidence(locale: string): LiveEvidencePack {
   });
 }
 
+export function buildSellerPayoutTimingDraft(locale: string): string {
+  return isNoFamily(locale)
+    ? "Godkjente Aipify-regler: månedlige planer opptjenes etter andre reelle betalte periode; årlig/engangs etter første bekreftede betaling; fornyelser gir ikke ny provisjon. Utbetaling er manuell via oppgjør — jeg lover ikke dato uten ledger-status. Åpne Provisjon/Oppgjør for pending/earned/settled."
+    : "Approved Aipify rules: monthly plans earn after the second real paid period; annual/one-time after the first confirmed payment; renewals do not create new commission. Payout is manual via settlement — I will not promise a date without ledger status. Open Commission/Settlement for pending/earned/settled.";
+}
+
+/** Prefer the authorized seller draft when the model invents, withholds, or omits sealed rules. */
+export function preferSellerAuthorizedDraft(
+  answer: string,
+  pack: { sourceId: string; naturalDraft: string | null },
+): boolean {
+  const draft = pack.naturalDraft;
+  if (!draft || pack.sourceId !== "seller-partner-overview") return false;
+  const text = answer.trim();
+  if (!text) return true;
+  if (
+    /ikke tilgang|dessverre ikke|could not find|ingen god nok|do not have access|don't have access|kunne ikke hente|could not load|sjekker selgerportalen|check the seller portal/i.test(
+      text,
+    )
+  ) {
+    return true;
+  }
+  if (/csp_get_partner_overview|seller_partner_overview: unavailable/i.test(text)) {
+    return true;
+  }
+  if (
+    /andre reelle betalte periode|second real paid period/i.test(draft) &&
+    !/andre reelle betalte|second real paid|andre betalte periode/i.test(text)
+  ) {
+    return true;
+  }
+  if (
+    /finner ikke opp hvilke produkter|will not invent which products/i.test(draft) &&
+    !/finner ikke opp hvilke produkter|will not invent which products|ikke en autorisert selgerkatalog|does not have an authorized seller catalog/i.test(
+      text,
+    )
+  ) {
+    return true;
+  }
+  if (
+    /kan ikke beregne provisjon|cannot calculate commission/i.test(draft) &&
+    !/kan ikke beregne|cannot calculate|finner ikke opp beløp|will not invent amounts/i.test(text)
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export async function loadSellerPartnerEvidence(
   supabase: SupabaseClient,
   locale: string,
@@ -540,19 +588,33 @@ export async function loadSellerPartnerEvidence(
 ): Promise<LiveEvidencePack | null> {
   const result = await callCspRpc(supabase, "csp_get_partner_overview");
   if (!result.ready) {
-    const draft = isNoFamily(locale)
-      ? `Jeg kunne ikke hente ditt autoriserte selgerkatalog fra Core (${result.error}). Åpne Produkter i selgerportalen for live provisjon og lenker — jeg finner ikke opp beløp.`
-      : `I could not load your authorized seller catalog from Core (${result.error}). Open Products in the seller portal for live commission and links — I will not invent amounts.`;
+    let draft: string;
+    if (isSellerPayoutTimingQuery(message)) {
+      draft = buildSellerPayoutTimingDraft(locale);
+    } else if (isSellerEligibleProductsQuery(message)) {
+      draft = isNoFamily(locale)
+        ? "Denne kontoen har ikke en autorisert selgerkatalog akkurat nå. Salgsrettigheter følger godkjenning og sertifisering. Jeg finner ikke opp hvilke produkter du kan selge."
+        : "This account does not have an authorized seller catalog right now. Selling rights follow approval and certification. I will not invent which products you can sell.";
+    } else if (isSellerCommissionCalcQuery(message)) {
+      draft = isNoFamily(locale)
+        ? "Jeg kan ikke beregne provisjon uten din autoriserte selgerkatalog. Jeg finner ikke opp beløp. Etter godkjenning vises konfigurerte satser under Produkter."
+        : "I cannot calculate commission without your authorized seller catalog. I will not invent amounts. After approval, configured rates appear under Products.";
+    } else {
+      draft = isNoFamily(locale)
+        ? "Jeg kunne ikke hente din autoriserte selgerkatalog akkurat nå. Åpne Produkter i selgerportalen for live provisjon og lenker — jeg finner ikke opp beløp."
+        : "I could not load your authorized seller catalog right now. Open Products in the seller portal for live commission and links — I will not invent amounts.";
+    }
     return pack({
       facts: [
         `seller_partner_overview: unavailable; reason=${result.error}`,
         "rule=never invent commission amounts",
+        "rule=payout timing uses approved Aipify earning rules, not a promised date",
         "authorized_surfaces=products,sales_links,commission,settlement",
       ],
       naturalDraft: draft,
       sourceId: "seller-partner-overview",
       sourceLabel: isNoFamily(locale) ? "Selgerprodukter" : "Seller products",
-      actionKeys: [],
+      actionKeys: ["aipifySellerApply"],
     });
   }
 
@@ -627,9 +689,7 @@ export async function loadSellerPartnerEvidence(
         ? "Core shows no published sale products for your seller account right now (empty — not the same as zero commission). Complete approval/certification and open Products in the portal."
         : `You can sell ${products.length} published product(s) from your authorized catalog. Certification and commission follow Core per product. A company Sales Partner subscription is a different product — do not confuse it with your individual Aipify seller eligibility.`;
   } else if (isSellerPayoutTimingQuery(message)) {
-    naturalDraft = isNoFamily(locale)
-      ? "Godkjente Aipify-regler: månedlige planer opptjenes etter andre reelle betalte periode; årlig/engangs etter første bekreftede betaling; fornyelser gir ikke ny provisjon. Utbetaling er manuell via oppgjør — jeg lover ikke dato uten ledger-status. Åpne Provisjon/Oppgjør for pending/earned/settled."
-      : "Approved Aipify rules: monthly plans earn after the second real paid period; annual/one-time after the first confirmed payment; renewals do not create new commission. Payout is manual via settlement — I will not promise a date without ledger status. Open Commission/Settlement for pending/earned/settled.";
+    naturalDraft = buildSellerPayoutTimingDraft(locale);
     facts.push(
       `ledger_by_currency_json: ${JSON.stringify(view.ledgerByCurrency)}`,
       `sales_by_status_json: ${JSON.stringify(view.salesByStatus)}`,

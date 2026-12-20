@@ -23,10 +23,12 @@ export function isSellerOperationsQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
   return (
-    /\b(commission|provisjon|provision|settlement|oppgjør|utbetal|payout|sales\s*links?|salgslenk\w*|referral|henvisning|product\s*links?|katalog|catalog|marketing|salgsmateriell|academy|opplæring|training|pending|earned|settled)\b/.test(
+    (/\b(commission|provision|settlement|oppgjør|payout|sales\s*links?|salgslenk\w*|referral|henvisning|product\s*links?|katalog|catalog|marketing|salgsmateriell|academy|opplæring|training|pending|earned|settled)\b/.test(
       q,
     ) ||
-    /\b(how|hvordan|where|hvor).+\b(earn|tjene|commission|provisjon|links?|lenke[r]?)\b/.test(q)
+      /provisjon\w*/.test(q) ||
+      /\butbetal\w*/.test(q)) ||
+    /\b(how|hvordan|where|hvor).+\b(earn|tjene\w*|commission|provisjon\w*|links?|lenke[r]?)\b/.test(q)
   );
 }
 

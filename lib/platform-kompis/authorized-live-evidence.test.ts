@@ -4,6 +4,7 @@ import { join } from "node:path";
 import {
   buildExtraDomainPricingEvidence,
   buildKompisWebPlanDiffEvidence,
+  buildSellerPayoutTimingDraft,
   buildWebVsBedriftEvidence,
   isEcommerceHelpQuery,
   isExtraDomainPricingQuery,
@@ -15,6 +16,7 @@ import {
   isSellerEligibleProductsQuery,
   isSellerPayoutTimingQuery,
   isWebVsBedriftQuery,
+  preferSellerAuthorizedDraft,
 } from "./authorized-live-evidence";
 
 assert.equal(
@@ -51,6 +53,31 @@ assert.equal(
 );
 assert.equal(isSellerCommissionCalcQuery("Hva er provisjonen for 5 årlige Web Pro-salg?"), true);
 assert.equal(isSellerPayoutTimingQuery("Når utbetales selgerprovisjon?"), true);
+assert.equal(isSellerPayoutTimingQuery("Når får jeg utbetalt provisjonen?"), true);
+assert.match(buildSellerPayoutTimingDraft("no"), /andre reelle betalte periode/);
+assert.match(buildSellerPayoutTimingDraft("en"), /second real paid period/);
+assert.equal(
+  preferSellerAuthorizedDraft("Jeg sjekker selgerportalen for utbetaling.", {
+    sourceId: "seller-partner-overview",
+    naturalDraft: buildSellerPayoutTimingDraft("no"),
+  }),
+  true,
+);
+assert.equal(
+  preferSellerAuthorizedDraft(buildSellerPayoutTimingDraft("no"), {
+    sourceId: "seller-partner-overview",
+    naturalDraft: buildSellerPayoutTimingDraft("no"),
+  }),
+  false,
+);
+assert.equal(
+  preferSellerAuthorizedDraft("Du kan selge Kompis Web og Kompis Bedrift.", {
+    sourceId: "seller-partner-overview",
+    naturalDraft:
+      "Denne kontoen har ikke en autorisert selgerkatalog akkurat nå. Salgsrettigheter følger godkjenning og sertifisering. Jeg finner ikke opp hvilke produkter du kan selge.",
+  }),
+  true,
+);
 assert.equal(isSellerEligibleProductsQuery("Hvilke produkter kan jeg bruke?"), false);
 assert.equal(isSellerEligibleProductsQuery("Hvilke produkter kan jeg selge når jeg er sertifisert?"), true);
 assert.equal(

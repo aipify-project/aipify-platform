@@ -97,6 +97,7 @@ import {
   loadPlatformCommercialCatalogEvidence,
   loadPlatformSellerCountsEvidence,
   loadSellerPartnerEvidence,
+  preferSellerAuthorizedDraft,
   type LiveEvidencePack,
 } from "./authorized-live-evidence";
 
@@ -641,6 +642,9 @@ export async function askPlatformKompis(
       liveProductCards = partnerLive.productCards;
       sellerRouteEvidence = partnerLive.toAuthorizedEvidence();
       sellerNaturalAnswer = partnerLive.naturalDraft;
+      if (partnerLive.actionKeys.length > 0) {
+        preferredActionKeys = partnerLive.actionKeys;
+      }
     }
   } else if (
     (input.scope.workspace === "growth_partner" ||
@@ -914,6 +918,15 @@ export async function askPlatformKompis(
       ) {
         // Model unavailable: still return natural authorized prose — never raw evidence keys.
         answer = sanitizeKompisAnswerText(authorizedNatural);
+      }
+      if (
+        liveEvidencePack?.naturalDraft &&
+        (/ikke tilgang|dessverre ikke|could not find|ingen god nok|do not have access|don't have access/i.test(
+          answer,
+        ) ||
+          preferSellerAuthorizedDraft(answer, liveEvidencePack))
+      ) {
+        answer = sanitizeKompisAnswerText(liveEvidencePack.naturalDraft);
       }
     }
 
