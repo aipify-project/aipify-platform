@@ -12,6 +12,10 @@ Do not reapply:
   YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
   YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
 
+Previous CSP approval-gate Staging plan hash is superseded. Do not apply:
+  STAGING AUTHZ PLAN 380ee62605c83ce7f119fada6fbaed020bb396f20adae9af6d7a9364c0a49532
+  YES PACK 9c76d21dd1faaee05bfe42da23176fee142b2f2853628da82371bd934493318a
+
 This pack only replaces public._csp_academy_status_training(text).
 It does not rewrite exams, questions, certificates, dual-gate, or
 registration writers. Agent 2 owns application status writers.
@@ -64,17 +68,17 @@ ROLLBACK
 
 STAGING AUTHZ PLAN
   Path: supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
-  SHA256: 380ee62605c83ce7f119fada6fbaed020bb396f20adae9af6d7a9364c0a49532
+  SHA256: 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
 
 SHA256 values above were recalculated from the candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
 Committed SQL:
-  beca0a4ea2d395ad9be5512ab7a15e76bad86b6b
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+  d80aaf8c28f8af1aa96a1db0f68d22917573b29d
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
 
 SCOPE
   Staging auedugihkduoaikfusqe first
@@ -93,7 +97,8 @@ STAGING PLAN AFTER YES
 5) Run the executable Staging authz plan:
    - pending statuses are not trainable
    - approved statuses remain trainable
-   - JWT subject switches and a pending caller is denied seller catalog
+   - JWT subject switches and a pending caller is denied Aipify platform
+     seller catalog; lawful company_training catalog may remain
    Temporary status probes roll back. Result rows contain PASS/FAIL only.
 6) Confirm questions, courses, and exam attempt RPC are preserved.
 7) Confirm Production remains unapplied.

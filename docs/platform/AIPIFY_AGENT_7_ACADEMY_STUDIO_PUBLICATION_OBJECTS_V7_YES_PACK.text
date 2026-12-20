@@ -22,6 +22,12 @@ Previous V7 hashes are superseded. Do not apply:
   AUTHZ PLAN aaad652ab939ea359ec047f08fc713caeee484c6af22b9b509fb6c6fcfa67c09
   YES PACK 793d18d5b4f23ee9a845f2161b10fc8e3003b83b89974d78d45220e51333c378
   earlier V7 files from cb5648b72
+  FORWARD 46fd87671b06bc3059650fc968de96ad90d9f3461f44f60a22ffd92922d990a3
+  VERIFY fa7bff950a6090b5de9a7abb2c4fbea9d479337b10d3c984c33b7a5760b1375b
+  ROLLBACK c87c8f69a47746d0807eae5036cd84aff37d5f6f6aa67ec138d18a199a4e636e
+  AUTHZ PLAN baf567a9b88fc6aaa83f76e58517b23b0e521e84d389b56eabb48d8436205f67
+  YES PACK c1cc4b4ddb2f49c67708d1dfdb71470d9098b3b23c9cebaf84904e6e628ba88a
+  earlier first-correction V7 files from beca0a4ea / e68762f84
 
 ================================================================================
 APPROVAL TOKENS (owner must quote exactly)
@@ -45,21 +51,28 @@ PURPOSE
    publisher of the stored course may notify. Issuer, title, href, and
    recipient scope come from the course record, not client arguments.
    Recipients are tenants that contain at least one currently eligible
-   learner for that stored course. Listing hides academy publication
-   notifications from callers who cannot currently access the course.
-   Repeat notify for the same published course does not insert a second
-   tenant row.
-2) Enforce audience, role, and program eligibility in learner catalog and
-   enrollment. Seller audiences require seller-program eligibility after
-   approval, not mere company membership and not pending application
-   status. Recheck current access on progress and completion writes.
+   learner for that stored course. Listing and inbox hide academy
+   publication notifications from callers who cannot currently access
+   the course. Repeat notify for the same published course does not
+   insert a second tenant row.
+2) Enforce audience, role, and program eligibility in learner catalog,
+   enrollment, Studio start, and Studio completion. Seller audiences
+   require seller-program eligibility after approval, not mere company
+   membership and not pending application status. Recheck current access
+   on progress and completion writes. Certification-required Studio
+   courses cannot be certified from a client-supplied score.
 3) Keep company administrators inside their own tenant. Organization
-   membership requires an active organization_users row. users.company_id
-   is not a membership fallback. Platform category writes require
+   membership requires an active organization_users row. A stale user
+   company field is not a membership fallback. Company Studio writes
+   require active admin membership of the stored issuer organization.
+   Dual-admin callers are authorized against the issuer organization,
+   not a single first organization. Platform category writes require
    platform admin.
 4) Replace the hardcoded Studio language enablement list with Global
    Language Center consumption. SQL keeps a format-only check and, when
    durable GLC rows exist, allows only published customer-active locales.
+   Ordinary Studio overview continues to overwrite supported languages
+   from GLC.
 5) Make module reordering atomic and complete.
 6) Preserve existing course content, certificates, exam gates, dashboard,
    dual-gate, and canonical questions.
@@ -77,35 +90,37 @@ SQL ARTIFACTS
 ================================================================================
 FORWARD
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  SHA256: 46fd87671b06bc3059650fc968de96ad90d9f3461f44f60a22ffd92922d990a3
+  SHA256: 47f95706104a42130b0b076ddb88da873aeb53020a2ddf9e95a0f83a28211d78
 
 VERIFY
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  SHA256: fa7bff950a6090b5de9a7abb2c4fbea9d479337b10d3c984c33b7a5760b1375b
+  SHA256: d595f69dfee3b5d1672a45349b2f5c340ec71ca4f1bdd80edc7e717aa5c844fd
 
 ROLLBACK
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  SHA256: c87c8f69a47746d0807eae5036cd84aff37d5f6f6aa67ec138d18a199a4e636e
+  SHA256: 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
 
 STAGING AUTHZ PLAN
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  SHA256: baf567a9b88fc6aaa83f76e58517b23b0e521e84d389b56eabb48d8436205f67
+  SHA256: 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
 
 SHA256 values above were recalculated from the corrected candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
 Committed SQL:
-  beca0a4ea2d395ad9be5512ab7a15e76bad86b6b
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+  d80aaf8c28f8af1aa96a1db0f68d22917573b29d
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
 
 DEPENDS ON
   Phase 284 Academy Studio
   Publisher-roles helpers (_ast284_require_studio_write,
     _ast284_caller_company_organization_id, platform/super admin gates)
-  presence_notifications and live list_presence_notifications helpers
+  Live get_academy_studio_center and record_academy_studio_action
+  presence_notifications and live list_presence_notifications /
+    list_presence_notification_inbox helpers
   Existing seller catalog unpublish RPC when a studio course has csp_course_key
   Combined Academy training identity and seller membership tables
   Global Language Center SoT; durable platform_language_definitions when present
@@ -129,9 +144,12 @@ STAGING PLAN AFTER YES
    - JWT subject actually switches
    - ordinary learner cannot publish notifications
    - company administrator cannot operate across tenants
+   - company administrator cannot update another tenant course
    - suspended or unauthorized learner cannot continue protected operations
    - inactive organization membership is not treated as active
    - pending seller status cannot open seller-course access
+   - pending seller cannot start or complete a seller Studio course
+   - pending seller cannot open the partner Studio center
    - notify is idempotent for the same published course
    - ineligible callers do not receive academy publication notifications
    - eligible learner and authorized publisher positive paths

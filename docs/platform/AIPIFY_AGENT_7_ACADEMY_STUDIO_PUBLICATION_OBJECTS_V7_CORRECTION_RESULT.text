@@ -26,17 +26,25 @@ CODE_LIVE=PENDING_MERGE
 OVERALL_COMPLETE=false
 
 ================================================================================
-1. WHY THE PREVIOUS V7 PACK WAS NOT ACCEPTED
+1. WHY THE PREVIOUS V7 PACKS WERE NOT ACCEPTED
 ================================================================================
 The unapplied V7 pack at hashes 47045bc4 / c80df45b / 8c4eb6f1 / aaad652a
-still allowed pending seller training, treated users.company_id as
-organization membership, used the learner's first organization for
-platform company-seller audiences, and delivered academy publication
-notifications tenant-wide. The Staging plan did not prove JWT subject
-switching, pending-seller denial, inactive membership, or notify
-deduplication.
+and the later first-correction hashes 46fd8767 / fa7bff95 / c87c8f69 /
+baf567a9 still left remaining authorization holes:
 
-Do not apply that superseded pack.
+  pending seller training in live CSP helper and Studio center/action
+  users.company_id membership fallback on caller organization
+  company Studio writes scoped to a single first organization
+  start_course / complete_assessment without learner-access recheck
+  complete_assessment certifying from a client-supplied score
+  partner Studio center listing published seller courses for any
+    authenticated user
+  tenant-wide academy publication notifications, including inbox
+  Staging plan that did not prove JWT subject switching, pending-seller
+    denial, inactive membership, notify deduplication, Studio action
+    denial, or cross-tenant Studio update
+
+Do not apply those superseded packs.
 Do not apply rejected V6.
 
 ================================================================================
@@ -45,20 +53,30 @@ Do not apply rejected V6.
 V7 FORWARD now:
   requires approved/active/certified/in_academy for seller training
   requires active organization_users membership
+  removes the caller-organization company-field fallback
   matches platform company-seller audiences against any authorized
     seller membership, not the first organization
+  authorizes company Studio writes against the stored issuer organization
+  rechecks learner access on Studio start and completion
+  refuses client-score certification when assessment is required
+  scopes partner and app Studio center listings to current eligibility
   writes notification recipient_scope=eligible_learners
   skips a second notify row for the same published course
-  filters list_presence_notifications so academy publication rows are
-    visible only to callers who can currently access the course
+  filters list_presence_notifications and list_presence_notification_inbox
+    so academy publication rows are visible only to callers who can
+    currently access the course
 
 Ordinary code now:
   keeps pending applicants on application status
   opens seller Academy training only after approval
+  treats in_academy as an approved Academy phase
   preserves membership-only company Academy access
   keeps previously earned certificate reads available
   hides Academy CTA until approval
-  filters academy publication notifications in the APP inbox API
+  resolves company Studio organization from active admin membership only
+  filters academy publication notifications in APP inbox, desktop,
+    Kompis, and companion consumers
+  maps /partners/academy to the APP seller Academy route
 
 A separate CSP Academy approval-gate candidate replaces
 _csp_academy_status_training. Combined Academy SQL is not reapplied.
@@ -74,25 +92,29 @@ reapply existing marketing readers.
 V7 pack is candidate only. Not applied.
 CSP Academy approval-gate pack is candidate only. Not applied.
 
-V7 FORWARD SHA256 46fd87671b06bc3059650fc968de96ad90d9f3461f44f60a22ffd92922d990a3
-V7 VERIFY SHA256 fa7bff950a6090b5de9a7abb2c4fbea9d479337b10d3c984c33b7a5760b1375b
-V7 ROLLBACK SHA256 c87c8f69a47746d0807eae5036cd84aff37d5f6f6aa67ec138d18a199a4e636e
-V7 STAGING AUTHZ PLAN SHA256 baf567a9b88fc6aaa83f76e58517b23b0e521e84d389b56eabb48d8436205f67
+V7 FORWARD SHA256 47f95706104a42130b0b076ddb88da873aeb53020a2ddf9e95a0f83a28211d78
+V7 VERIFY SHA256 d595f69dfee3b5d1672a45349b2f5c340ec71ca4f1bdd80edc7e717aa5c844fd
+V7 ROLLBACK SHA256 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
+V7 STAGING AUTHZ PLAN SHA256 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
 
 CSP GATE FORWARD SHA256 5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f18b01b1c2
 CSP GATE VERIFY SHA256 5126b07826d4c1bfc5c5174c20c412578d2a8eb33a5d36fb76cc1b6a45322b79
 CSP GATE ROLLBACK SHA256 14a2c131699ed624f85ac8068a990e78dec58587fe2b7ea5633509057377cc08
-CSP GATE STAGING AUTHZ PLAN SHA256 380ee62605c83ce7f119fada6fbaed020bb396f20adae9af6d7a9364c0a49532
-SQL artifacts commit beca0a4ea2d395ad9be5512ab7a15e76bad86b6b
+CSP GATE STAGING AUTHZ PLAN SHA256 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
+V7 YES PACK SHA256 f2b420c55b3b8434b31b83677cb1ae9880d4eae6d4ff3616994bf2ec64b41537
+CSP GATE YES PACK SHA256 4e7c647d3d8f2deb8d8347e1be1bf29f963d08a55fd054f108b8d87afe0bf6a3
+MARKETING V8 PACK SHA256 d0d8b616c90f2c65665b856fee5005ab426d5f60e41b42a0fec8b5e76201daaa
+MARKETING PUBLIC EMBED V7 PACK SHA256 e9e95c8bf9c534375f8d613c8c99debc549b45b78053b421ac1dfcc88df45e13
+SQL artifacts commit d80aaf8c28f8af1aa96a1db0f68d22917573b29d
 
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d80aaf8c28f8af1aa96a1db0f68d22917573b29d/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
 
 Staging tokens:
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
@@ -107,6 +129,7 @@ Marketing remaining YES:
 
 Do not apply V6.
 Do not apply superseded V7 hashes 47045bc4 / c80df45b / 8c4eb6f1 / aaad652a.
+Do not apply superseded first-correction hashes 46fd8767 / fa7bff95 / c87c8f69 / baf567a9.
 Do not reapply combined/V3/V2 Academy SQL or marketing ledgers.
 Do not create Production test accounts.
 Do not restore cancelled applicants.
