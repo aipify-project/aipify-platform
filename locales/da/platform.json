@@ -11259,6 +11259,8 @@
     "categorySaved": "Kategorien er gemt.",
     "categoryArchived": "Kategorien er arkiveret.",
     "archiveCourse": "Arkivér kursus",
-    "courseArchived": "Kurset er arkiveret."
+    "courseArchived": "Kurset er arkiveret.",
+    "moveCategoryUp": "Flyt op",
+    "moveCategoryDown": "Flyt ned"
   }
 }

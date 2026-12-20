@@ -239,7 +239,9 @@
     "categorySaved": "Categoría guardada.",
     "categoryArchived": "Categoría archivada.",
     "archiveCourse": "Archivar curso",
-    "courseArchived": "Curso archivado."
+    "courseArchived": "Curso archivado.",
+    "moveCategoryUp": "Subir",
+    "moveCategoryDown": "Bajar"
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

@@ -11758,6 +11758,8 @@
     "categorySaved": "Category saved.",
     "categoryArchived": "Category archived.",
     "archiveCourse": "Archive course",
-    "courseArchived": "Course archived."
+    "courseArchived": "Course archived.",
+    "moveCategoryUp": "Move up",
+    "moveCategoryDown": "Move down"
   }
 }

@@ -51,6 +51,13 @@ type AcademyStudioPanelProps = {
   locale?: string;
 };
 
+type StudioCategory = {
+  id: string;
+  title: string;
+  description: string;
+  sort_order?: number;
+};
+
 function OverviewCard({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
@@ -85,7 +92,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [tab, setTab] = useState<StudioTab>("overview");
   const [createKind, setCreateKind] = useState<"general" | "certification">("general");
   const [createAudience, setCreateAudience] = useState<"employees" | "sellers" | "both">("employees");
-  const [categories, setCategories] = useState<Array<{ id: string; title: string; description: string }>>([]);
+  const [categories, setCategories] = useState<StudioCategory[]>([]);
   const [categoryTitle, setCategoryTitle] = useState("");
   const [categoryDescription, setCategoryDescription] = useState("");
   const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
@@ -141,9 +148,12 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
     const categoriesRes = await fetch(`/api/academy-studio/categories?surface=${surface}`);
     if (categoriesRes.ok) {
       const payload = (await categoriesRes.json()) as {
-        categories?: Array<{ id: string; title: string; description: string }>;
+        categories?: StudioCategory[];
       };
-      setCategories(Array.isArray(payload.categories) ? payload.categories : []);
+      const nextCategories = Array.isArray(payload.categories) ? payload.categories : [];
+      setCategories(
+        [...nextCategories].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.title.localeCompare(b.title)),
+      );
     } else {
       setCategories([]);
     }
@@ -182,6 +192,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             );
           } else if (data.error === "unpublish_unavailable") {
             setCatalogNotice(labels.unpublishUnavailable ?? labels.sellerCatalog.syncFailed);
+          } else if (data.error === "categories_unavailable" || data.error === "category_unavailable") {
+            setCatalogNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
           } else if (action === "archive_course" || action === "unpublish_course") {
             setCatalogNotice(labels.unpublishUnavailable ?? labels.sellerCatalog.syncFailed);
           } else if (data.seller_catalog && data.seller_catalog.ok === false) {
@@ -460,7 +472,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             <p className="mt-4 text-sm text-gray-600">{labels.categoriesEmpty ?? labels.emptyState}</p>
           ) : (
             <ul className="mt-4 space-y-2">
-              {categories.map((category) => (
+              {categories.map((category, index) => (
                 <li
                   key={category.id}
                   className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-gray-100 px-3 py-2 text-sm"
@@ -470,7 +482,77 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                     {category.description ? <p className="text-xs text-gray-600">{category.description}</p> : null}
                   </div>
                   {canPublish ? (
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        disabled={index === 0}
+                        className="text-xs font-medium text-indigo-700 disabled:opacity-40"
+                        onClick={() => {
+                          void (async () => {
+                            const next = [...categories];
+                            const swap = next[index - 1];
+                            if (!swap) return;
+                            next[index - 1] = category;
+                            next[index] = swap;
+                            for (const [order, row] of next.entries()) {
+                              const res = await fetch("/api/academy-studio/categories", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                  surface,
+                                  category_id: row.id,
+                                  title: row.title,
+                                  description: row.description,
+                                  sort_order: order,
+                                }),
+                              });
+                              if (!res.ok) {
+                                setCategoryNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
+                                return;
+                              }
+                            }
+                            setCategoryNotice(labels.categorySaved ?? labels.saved ?? null);
+                            await load();
+                          })();
+                        }}
+                      >
+                        {labels.moveCategoryUp ?? labels.editCategory}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={index === categories.length - 1}
+                        className="text-xs font-medium text-indigo-700 disabled:opacity-40"
+                        onClick={() => {
+                          void (async () => {
+                            const next = [...categories];
+                            const swap = next[index + 1];
+                            if (!swap) return;
+                            next[index + 1] = category;
+                            next[index] = swap;
+                            for (const [order, row] of next.entries()) {
+                              const res = await fetch("/api/academy-studio/categories", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                  surface,
+                                  category_id: row.id,
+                                  title: row.title,
+                                  description: row.description,
+                                  sort_order: order,
+                                }),
+                              });
+                              if (!res.ok) {
+                                setCategoryNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
+                                return;
+                              }
+                            }
+                            setCategoryNotice(labels.categorySaved ?? labels.saved ?? null);
+                            await load();
+                          })();
+                        }}
+                      >
+                        {labels.moveCategoryDown ?? labels.editCategory}
+                      </button>
                       <button
                         type="button"
                         className="text-xs font-medium text-indigo-700"
@@ -876,7 +958,7 @@ function CourseRow({
   companyProducts: CompanyCourseProductFamily[];
   selectedProductId: string;
   onSelectProduct: (productId: string) => void;
-  categories: Array<{ id: string; title: string; description: string }>;
+  categories: StudioCategory[];
   selectedCategoryId: string;
   onSelectCategory: (categoryId: string) => void;
   locale: string;
@@ -994,6 +1076,7 @@ function CourseRow({
                       course_id: course.id,
                       title: editTitle.trim(),
                       description: editDescription,
+                      ...(selectedCategoryId ? { category_id: selectedCategoryId } : {}),
                     })
                   }
                   className="text-xs font-medium text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
@@ -1034,12 +1117,23 @@ function CourseRow({
               >
                 {labels.quickActions.generateQuiz}
               </button>
-              {canPublish && course.status !== "published" && categories.length > 0 ? (
+              {canPublish && course.status !== "archived" && categories.length > 0 ? (
                 <label className="flex flex-col gap-1 text-xs text-gray-700">
                   <span>{labels.sections.categories ?? labels.table.title}</span>
                   <select
                     value={selectedCategoryId}
-                    onChange={(event) => onSelectCategory(event.target.value)}
+                    onChange={(event) => {
+                      const nextCategoryId = event.target.value;
+                      onSelectCategory(nextCategoryId);
+                      if (nextCategoryId) {
+                        void onAction("update_course", {
+                          course_id: course.id,
+                          title: course.title,
+                          description: course.description,
+                          category_id: nextCategoryId,
+                        });
+                      }
+                    }}
                     className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900"
                   >
                     <option value="">{labels.sections.categories ?? labels.table.title}</option>
