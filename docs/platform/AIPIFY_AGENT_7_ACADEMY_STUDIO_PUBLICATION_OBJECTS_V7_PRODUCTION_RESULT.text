@@ -1,0 +1,149 @@
+AIPIFY — AGENT 7 — ACADEMY STUDIO PUBLICATION OBJECTS V7 PRODUCTION RESULT
+20 December 2026
+Assignment: CONTINUE EXISTING ASSIGNMENT — seller lifecycle V6 + V7 + CSP
+Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
+
+V7_STAGING_FORWARD_APPLIED=true
+V7_STAGING_VERIFY=PASS
+V7_STAGING_AUTHZ=PASS
+CSP_STAGING_FORWARD_APPLIED=true
+CSP_STAGING_VERIFY=PASS
+CSP_STAGING_AUTHZ=PASS
+V7_PRODUCTION_FORWARD_APPLIED=true
+V7_PRODUCTION_VERIFY=PASS
+V7_PRODUCTION_READONLY_SAFETY=PASS
+PRODUCTION_TEST_WRITES=false
+PRODUCTION_CSP_APPLIED=false
+ACADEMY_PENDING_GATE_PASS=OPEN
+OWNER_PRE_APPROVAL_READY=false
+REQUIRED_PROTECTED_SQL_APPLIED_IF_NEEDED=false
+OVERALL_COMPLETE=false
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+VISUAL_QA=VISUAL_QA_BLOCKED
+
+================================================================================
+1. PRODUCTION APPLY
+================================================================================
+Owner token used:
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+
+Production qbcqoixhrvhnuwphefvw received the committed V7 FORWARD.
+FORWARD hash:
+  93c7ebfd067a0d9cd4b4d3f1a1656a8b8cfcf5dfda8dde8c2c065fab54e12e9e
+
+Readonly preflight before apply:
+  learner_catalog=false
+  v7_access=false
+  questions=65
+  csp_courses=4
+  studio_courses=2
+  studio_modules=4
+  studio_certificates=0
+
+VERIFY after apply:
+  learner_catalog=true
+  v7_access=true
+  seller_training_requires_approval=true
+  membership_requires_active_organization_users=true
+  platform_company_sellers_use_any_authorized_membership=true
+  notification_recipient_scope_and_listing=true
+  studio_action_and_center_authorized=true
+  notify_anon_execute=false
+  notify_authenticated_execute=true
+  questions=65
+  csp_courses=4
+  studio_courses=2
+  studio_modules=4
+  dashboard_untouched_present=true
+
+The Staging authz mutation plan was not run against Production.
+No Production fixture identities were created.
+The pending seller application was not approved, rejected, reset,
+or otherwise changed.
+
+================================================================================
+2. READONLY SAFETY
+================================================================================
+V7 helper evaluation:
+  applied=false
+  approved=true
+  active=true
+  certified=true
+  in_academy=true
+  suspended=false
+
+pending Aipify status does not disable merchant-seller membership.
+V7 training helper is not executable by anon or authenticated.
+
+Preservation after apply:
+  questions 65
+  CSP courses 4
+  Studio courses 2
+  Studio modules 4
+  certificates 0
+  exam attempt RPC present
+  dashboard present
+
+Staging remained unchanged:
+  V7 VERIFY PASS
+  CSP VERIFY PASS
+  questions 80
+  CSP courses 6
+
+Production CSP approval-gate pack remains unapplied:
+  live CSP helper still trains applied and certification_required
+  CSP VERIFY training_requires_approval=false
+
+================================================================================
+3. HASHES
+================================================================================
+Unchanged applied FORWARD
+  93c7ebfd067a0d9cd4b4d3f1a1656a8b8cfcf5dfda8dde8c2c065fab54e12e9e
+Unchanged VERIFY
+  f7f64011bbdc9b49e3f9a06bd856266b106a085415541991caa2124152926390
+Unchanged ROLLBACK
+  7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
+Unchanged Staging AUTHZ PLAN
+  f3f52e40b5e23034fbac67a1e980e321991eb084eb992212415ede81b97c63f9
+Updated YES PACK
+  39ca49db11c243751716d93cb673f2a68a0a4c39ac1519a2776875aa06f20032
+
+Applied V7 FORWARD / unchanged VERIFY / ROLLBACK:
+  94c8cf74d8d0f53429c9641cdef0db5b98953729
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+
+Corrected Staging AUTHZ PLAN:
+  7e43db524bf84db8e33870856170add8b686250b
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+
+YES PACK and this RESULT are pinned on the follow-up documentation commit
+after the YES PACK hash was confirmed from remote bytes.
+
+================================================================================
+4. COORDINATION
+================================================================================
+Agent 1 owns the combined seller lifecycle RESULT.
+Agent 2 owns the Core value/scope matrix.
+SE-06 V7 Production evidence:
+  V7 Studio seller training requires approved/active/certified/in_academy
+  pending Aipify status does not disable merchant-seller membership
+  Production CSP helper still trains pending labels until the separate
+    CSP pack is applied after its own Production YES
+Agent 3 owns shared application fields, decision email, and Knowledge Center.
+Agent 7 did not rewrite those files and did not approve the owner application.
+
+================================================================================
+5. NEXT ACTION
+================================================================================
+After this RESULT and the updated YES PACK are committed and the remote
+hashes match, the next protected request is:
+
+  YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1
+
+Do not apply Production CSP SQL until that exact token is quoted.
+Do not approve the owner application.
+Authenticated Production owner-applicant E2E remains blocked.
+
+OVERALL_COMPLETE=false

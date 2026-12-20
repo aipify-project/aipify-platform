@@ -1,12 +1,14 @@
 AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
 Agent 7 Academy Studio Publication Objects V7
-20 December 2026 | STAGING FORWARD APPLIED — PRODUCTION NOT APPLIED
+20 December 2026 | STAGING AND PRODUCTION FORWARD APPLIED
 
 This assignment is not a SQL YES. Ordinary Academy and Marketing code is
 shipped separately. Staging V7 FORWARD was applied after the owner quoted
-YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7. Do not reapply that
-unchanged FORWARD. Production remains unapplied until a later exact
-Production YES.
+YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7. Production V7 FORWARD
+was applied after the owner quoted
+YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7. Do not reapply that
+unchanged FORWARD. The CSP Academy approval-gate pack remains unapplied
+on Production until a later exact Production YES.
 
 Do not apply the rejected V6 pack.
 Do not reuse:
@@ -146,6 +148,8 @@ Corrected AUTHZ PLAN:
 
 YES PACK and CORRECTION RESULT hashes and pinned links are recorded in
 docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_CORRECTION_RESULT.text
+and
+docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_PRODUCTION_RESULT.text
 after the documentation commit is pushed. Recalculate SHA256 from the
 committed remote files before quoting any later Production YES.
 
@@ -207,3 +211,22 @@ STAGING PLAN AFTER YES
 9) Production order remains V7 first, then CSP Academy approval gate.
 
 Object-existence VERIFY is insufficient.
+
+================================================================================
+PRODUCTION PLAN AFTER YES
+================================================================================
+1) Recalculate committed hashes.
+2) Confirm Staging V7 VERIFY and corrected authz already passed.
+3) Readonly preflight: Production questions=65 and V7 objects absent.
+4) Apply FORWARD only to Production with explicit
+   --project qbcqoixhrvhnuwphefvw.
+5) Run VERIFY. Object existence alone is not PASS.
+6) Readonly safety: V7 helper trains only approved, active, certified,
+   in_academy; pending Aipify status does not disable merchant-seller;
+   questions, courses, certificates, exam, and dashboard preserved.
+7) No Production test writes. Do not run the Staging authz mutation plan
+   against Production.
+8) Confirm Production CSP approval-gate pack remains unapplied.
+9) After Production V7 VERIFY and readonly safety checks, request
+   YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1. Do not apply CSP SQL
+   until that exact token is quoted.
