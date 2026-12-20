@@ -157,6 +157,8 @@ REMAINING OWNER DECISION
 ================================================================================
 Apply the sealed protected writers, Staging first.
 YES pack: docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_PROTECTED_WRITERS_V1_YES_PACK.text
+RESULT GitHub: https://github.com/aipify-project/aipify-platform/blob/bab1c2508b8c1281358af6465936ee9276add262/docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3_RESULT.text
+RESULT SHA256 at bab1c2508: 3955199fdd0bd2decea8b54cf8eee12f4593909c92c5f36efe4f9e351d45bab0
 Tokens:
   YES_STAGING_CUSTOMER_360_PROTECTED_WRITERS_V1
   YES_PRODUCTION_CUSTOMER_360_PROTECTED_WRITERS_V1
