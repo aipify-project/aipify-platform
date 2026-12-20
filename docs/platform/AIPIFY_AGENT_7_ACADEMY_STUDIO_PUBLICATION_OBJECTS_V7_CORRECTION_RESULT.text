@@ -83,6 +83,16 @@ CSP GATE FORWARD SHA256 5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f1
 CSP GATE VERIFY SHA256 5126b07826d4c1bfc5c5174c20c412578d2a8eb33a5d36fb76cc1b6a45322b79
 CSP GATE ROLLBACK SHA256 14a2c131699ed624f85ac8068a990e78dec58587fe2b7ea5633509057377cc08
 CSP GATE STAGING AUTHZ PLAN SHA256 380ee62605c83ce7f119fada6fbaed020bb396f20adae9af6d7a9364c0a49532
+SQL artifacts commit beca0a4ea2d395ad9be5512ab7a15e76bad86b6b
+
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
 
 Staging tokens:
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7

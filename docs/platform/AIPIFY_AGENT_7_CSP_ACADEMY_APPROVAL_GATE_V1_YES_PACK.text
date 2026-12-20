@@ -69,6 +69,13 @@ STAGING AUTHZ PLAN
 SHA256 values above were recalculated from the candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
+Committed SQL:
+  beca0a4ea2d395ad9be5512ab7a15e76bad86b6b
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+
 SCOPE
   Staging auedugihkduoaikfusqe first
   Production qbcqoixhrvhnuwphefvw after Staging VERIFY and authz tests

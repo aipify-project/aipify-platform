@@ -94,6 +94,13 @@ STAGING AUTHZ PLAN
 SHA256 values above were recalculated from the corrected candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
+Committed SQL:
+  beca0a4ea2d395ad9be5512ab7a15e76bad86b6b
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/beca0a4ea2d395ad9be5512ab7a15e76bad86b6b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+
 DEPENDS ON
   Phase 284 Academy Studio
   Publisher-roles helpers (_ast284_require_studio_write,
