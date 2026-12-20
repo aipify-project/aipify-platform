@@ -101,10 +101,11 @@ Agent 7 ordinary consumers now:
   and the partner-bound product certificate are all present
   hide certified seller badges until CSP status is certified or active
 
-Agent 1 PR 1235 owns published catalog delivery when overview still
-has no CSP row, and per-product sale flags on the certificate list.
-Agent 7 will keep the badge gate and learner-certificate recognition
-when those overlapping files rebase. Do not create a second certificate.
+Agent 1 PR 1235 is merged. Catalog delivery when overview still has
+no CSP row stays Agent 1. Agent 7 certificate list keeps the badge
+gate, learner-certificate recognition, and per-product sale that
+requires that product's partner-bound pass. Do not create a second
+certificate.
 
 Agent 1 still owns:
   public approval

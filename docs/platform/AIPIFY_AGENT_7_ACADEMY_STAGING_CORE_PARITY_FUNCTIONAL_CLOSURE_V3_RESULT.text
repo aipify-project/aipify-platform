@@ -778,6 +778,9 @@ Ordinary corrections in this pass:
   and APP sales-partner entry, not only Academy catalog/certificates
   product-specific sale state still requires a partner-bound passed
   certificate; salesRightsOpen stays closed until that bind exists
+  certificate list now reports product-specific sale per platform
+  certificate, using Agent 1 growthPartnerProductCertificationAllowsSale
+  after PR 1235; CSP-only sellers also need that product's bound pass
   Academy hub shows the next required action for pending, approved
   without certification, passed waiting for approval, approved and
   certified while sales remain closed, and ready to sell
@@ -829,9 +832,10 @@ Remaining functional blockers:
     no Production test accounts; existing pending applicant has not
     completed Academy or approval
   OWNER_E2E=BLOCKED
-    Agent 2 cleanup of the cancelled/removed registry identity is not
-    complete
-    Agent 3 Production registration activation is not complete
+    Agent 2 cleanup V3 failed closed; leftover cancelled/removed
+    registry identity remains; cleanup V4 is not applied
+    Agent 3 ordinary onboarding is merged, but Production registration
+    activation and owner registration E2E are still incomplete
     leftover Production application stays unapproved
   AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
   Staging currently has no approved+passed growth seller journey to

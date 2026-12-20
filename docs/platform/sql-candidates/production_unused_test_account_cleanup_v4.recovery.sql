@@ -1,0 +1,8 @@
+-- Recovery for Production cleanup V4.
+-- Permanent delete cannot be reconstructed from this repository.
+-- Each batch restores session_replication_role to origin on success and failure.
+-- If apply stops after unused rows were deleted, restore from the environment
+-- backup taken immediately before apply. Do not recreate dummy companies.
+-- Drop leftover V4 state tables only after restore or after a completed cleanup.
+-- Ensure trust_audit_events_immutable remains enabled after any recovery.
+-- Ensure session_replication_role is origin after any recovery.

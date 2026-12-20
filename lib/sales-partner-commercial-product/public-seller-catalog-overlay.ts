@@ -11,6 +11,7 @@ import {
 } from "@/lib/platform/public-seller-application-review";
 import {
   loadPublicSellerCanonicalProfile,
+  loadPublicSellerCertificationStatusByProductKey,
   loadPublicSellerProductSaleState,
   preparePublicSellerSalesJourney,
   publicSellerRegistryEligible,
@@ -54,8 +55,13 @@ async function applyPublicSellerCatalogProfile(input: {
   const approved = registryOk && publicSellerProgramApproved(input.profile.partnerStatus);
 
   const promoteAllowedByProductKey = { ...input.catalog.promoteAllowedByProductKey };
+  const certificationStatusByProductKey = {
+    ...input.catalog.certificationStatusByProductKey,
+    ...(await loadPublicSellerCertificationStatusByProductKey(input.authUserId)),
+  };
   const productKeys = new Set<string>([
     ...Object.keys(promoteAllowedByProductKey),
+    ...Object.keys(certificationStatusByProductKey),
     ...input.catalog.products.map((row) => row.id.split("::")[0] ?? row.id),
   ]);
   for (const productKey of productKeys) {
@@ -81,6 +87,7 @@ async function applyPublicSellerCatalogProfile(input: {
     referralChannel: slug ? "referral_link" : input.catalog.referralChannel,
     referralPathStyle: slug ? "growth" : input.catalog.referralPathStyle,
     promoteAllowedByProductKey,
+    certificationStatusByProductKey,
     notice:
       input.catalog.notice === "partner_not_found" && input.profile.profileId
         ? input.catalog.products.length === 0

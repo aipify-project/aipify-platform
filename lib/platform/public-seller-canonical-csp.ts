@@ -111,6 +111,159 @@ async function loadCspPartner(authUserId: string): Promise<{ id: string; status:
   }
 }
 
+export type PublicSellerPublishedCatalogSeed = {
+  partnerId: string;
+  partnerStatus: string | null;
+  products: Array<{
+    id: string;
+    productKey: string;
+    currency: string | null;
+    fixedCommissionAmount: number | null;
+    certificationStatus: string | null;
+  }>;
+  certifications: Array<{
+    productId: string;
+    productKey: string;
+    status: string | null;
+  }>;
+};
+
+function asAmount(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value))) {
+    return Number(value);
+  }
+  return null;
+}
+
+/**
+ * Published Core SALE products for an eligible public seller when overview
+ * still has no CSP row. Cancelled or removed registry rows stay empty.
+ * Display certification prefers the bound CSP partner_id, then the learner row.
+ * Product sale still requires the partner-bound passed certificate.
+ */
+export async function loadEligiblePublicSellerPublishedCatalogSeed(
+  authUserId: string,
+): Promise<PublicSellerPublishedCatalogSeed | null> {
+  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  if (!profile || !publicSellerRegistryEligible(profile)) return null;
+  if (BLOCKED_PUBLIC.has((profile.partnerStatus ?? "").toLowerCase())) return null;
+
+  try {
+    const admin = createServiceRoleClient();
+    const partner = await loadCspPartner(authUserId);
+    const { data: products, error } = await admin
+      .from("csp_sales_products")
+      .select("id, product_key, currency, fixed_commission_amount, published")
+      .eq("published", true)
+      .order("product_key");
+    if (error || !Array.isArray(products) || products.length === 0) return null;
+
+    const productIds = products
+      .map((row) => (typeof row.id === "string" ? row.id : null))
+      .filter((id): id is string => Boolean(id));
+    const certByProductId = new Map<string, string>();
+    if (productIds.length > 0) {
+      if (partner?.id) {
+        const bound = await admin
+          .from("csp_product_certifications")
+          .select("product_id, status")
+          .eq("partner_id", partner.id)
+          .in("product_id", productIds);
+        for (const row of bound.data ?? []) {
+          if (typeof row.product_id === "string" && typeof row.status === "string") {
+            certByProductId.set(row.product_id, row.status);
+          }
+        }
+      }
+      const learner = await admin
+        .from("csp_product_certifications")
+        .select("product_id, status")
+        .eq("learner_auth_user_id", authUserId)
+        .in("product_id", productIds);
+      for (const row of learner.data ?? []) {
+        if (typeof row.product_id !== "string" || typeof row.status !== "string") continue;
+        if (!certByProductId.has(row.product_id)) certByProductId.set(row.product_id, row.status);
+      }
+    }
+
+    const seedProducts = [];
+    const certifications = [];
+    for (const row of products) {
+      if (typeof row.id !== "string" || typeof row.product_key !== "string" || !row.product_key) continue;
+      const certificationStatus = certByProductId.get(row.id) ?? "not_started";
+      seedProducts.push({
+        id: row.id,
+        productKey: row.product_key,
+        currency: asText(row.currency),
+        fixedCommissionAmount: asAmount(row.fixed_commission_amount),
+        certificationStatus,
+      });
+      certifications.push({
+        productId: row.id,
+        productKey: row.product_key,
+        status: certificationStatus,
+      });
+    }
+    if (seedProducts.length === 0) return null;
+    return {
+      partnerId: partner?.id ?? profile.profileId,
+      partnerStatus: partner?.status ?? profile.partnerStatus,
+      products: seedProducts,
+      certifications,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Bound partner certificates win. Learner-only rows remain visible until Agent 7 bind. */
+export async function loadPublicSellerCertificationStatusByProductKey(
+  authUserId: string,
+): Promise<Record<string, string>> {
+  const statuses: Record<string, string> = {};
+  try {
+    const admin = createServiceRoleClient();
+    const partner = await loadCspPartner(authUserId);
+    const learner = await admin
+      .from("csp_product_certifications")
+      .select("product_id, status")
+      .eq("learner_auth_user_id", authUserId);
+    const bound = partner?.id
+      ? await admin
+          .from("csp_product_certifications")
+          .select("product_id, status")
+          .eq("partner_id", partner.id)
+      : { data: [] as Array<{ product_id?: unknown; status?: unknown }> };
+    const productIds = new Set<string>();
+    for (const row of [...(learner.data ?? []), ...(bound.data ?? [])]) {
+      if (typeof row.product_id === "string") productIds.add(row.product_id);
+    }
+    if (productIds.size === 0) return statuses;
+    const { data: products } = await admin
+      .from("csp_sales_products")
+      .select("id, product_key")
+      .in("id", [...productIds]);
+    const keyById = new Map<string, string>();
+    for (const product of products ?? []) {
+      if (typeof product.id === "string" && typeof product.product_key === "string") {
+        keyById.set(product.id, product.product_key);
+      }
+    }
+    for (const row of learner.data ?? []) {
+      const key = typeof row.product_id === "string" ? keyById.get(row.product_id) : null;
+      if (key && typeof row.status === "string") statuses[key] = row.status;
+    }
+    for (const row of bound.data ?? []) {
+      const key = typeof row.product_id === "string" ? keyById.get(row.product_id) : null;
+      if (key && typeof row.status === "string") statuses[key] = row.status;
+    }
+    return statuses;
+  } catch {
+    return statuses;
+  }
+}
+
 /** Create the canonical CSP row for an eligible public applicant. Never opens sales. */
 export async function ensureCanonicalCspPartnerForPublicSeller(input: {
   supabase: SupabaseClient;
