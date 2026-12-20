@@ -58,7 +58,9 @@ export type SellerApplicationStatusLabels = {
 
 function statusKind(status: string | null): "completed" | "waiting" | "needs_attention" | "restricted" {
   const value = (status ?? "").toLowerCase();
-  if (value === "approved" || value === "active" || value === "certified") return "completed";
+  if (value === "approved" || value === "active" || value === "certified" || value === "in_academy") {
+    return "completed";
+  }
   if (value === "needs_information") return "needs_attention";
   if (value === "rejected" || value === "suspended" || value === "cancelled") return "restricted";
   return "waiting";
@@ -71,7 +73,7 @@ function certificationPassed(status: string | null): boolean {
 
 function programApproved(status: string | null): boolean {
   const value = (status ?? "").toLowerCase();
-  return value === "approved" || value === "active" || value === "certified";
+  return value === "approved" || value === "active" || value === "certified" || value === "in_academy";
 }
 
 function DetailRow({ label, value, unavailable }: { label: string; value: string | null; unavailable: string }) {

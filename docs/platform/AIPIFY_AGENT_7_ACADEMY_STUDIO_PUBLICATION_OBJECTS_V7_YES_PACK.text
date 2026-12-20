@@ -15,8 +15,25 @@ Do not reuse:
   YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
   YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
 
-Previous V7 hashes from cb5648b72 / 77dc17645 are superseded by this
-authorization correction. Do not apply those earlier V7 files.
+Previous V7 hashes are superseded. Do not apply:
+  FORWARD 47045bc4b784bee4f0813d1b0e7d424fa580befc34f3be0bda1d242765587d09
+  VERIFY c80df45b9a34a442e7640a740631cbc527a85b63cf6c0aee3839a5a497b25a89
+  ROLLBACK 8c4eb6f162cdb40de87cfc39fd6915aa33ee498c46b525049e90e8712fc6586a
+  AUTHZ PLAN aaad652ab939ea359ec047f08fc713caeee484c6af22b9b509fb6c6fcfa67c09
+  YES PACK 793d18d5b4f23ee9a845f2161b10fc8e3003b83b89974d78d45220e51333c378
+  earlier V7 files from cb5648b72
+  FORWARD 46fd87671b06bc3059650fc968de96ad90d9f3461f44f60a22ffd92922d990a3
+  VERIFY fa7bff950a6090b5de9a7abb2c4fbea9d479337b10d3c984c33b7a5760b1375b
+  ROLLBACK c87c8f69a47746d0807eae5036cd84aff37d5f6f6aa67ec138d18a199a4e636e
+  AUTHZ PLAN baf567a9b88fc6aaa83f76e58517b23b0e521e84d389b56eabb48d8436205f67
+  YES PACK c1cc4b4ddb2f49c67708d1dfdb71470d9098b3b23c9cebaf84904e6e628ba88a
+  earlier first-correction V7 files from beca0a4ea / e68762f84
+  FORWARD 47f95706104a42130b0b076ddb88da873aeb53020a2ddf9e95a0f83a28211d78
+  VERIFY d595f69dfee3b5d1672a45349b2f5c340ec71ca4f1bdd80edc7e717aa5c844fd
+  ROLLBACK 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
+  AUTHZ PLAN 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
+  YES PACK f2b420c55b3b8434b31b83677cb1ae9880d4eae6d4ff3616994bf2ec64b41537
+  earlier correction V7 files from d80aaf8c2 / 9c2935497
 
 ================================================================================
 APPROVAL TOKENS (owner must quote exactly)
@@ -31,7 +48,7 @@ Production (only after Staging VERIFY and Staging authorization tests):
 
 Do not apply Production with a Staging token.
 Do not apply the rejected V6 pack to Production.
-Do not apply the superseded V7 files from cb5648b72.
+Do not apply any superseded V7 files.
 
 ================================================================================
 PURPOSE
@@ -40,16 +57,29 @@ PURPOSE
    publisher of the stored course may notify. Issuer, title, href, and
    recipient scope come from the course record, not client arguments.
    Recipients are tenants that contain at least one currently eligible
-   learner for that stored course.
-2) Enforce audience, role, and program eligibility in learner catalog and
-   enrollment. Seller audiences require seller-program eligibility, not
-   mere company membership. Recheck current access on progress and
-   completion writes.
-3) Keep company administrators inside their own tenant. Platform category
-   writes require platform admin.
+   learner for that stored course. Listing and inbox hide academy
+   publication notifications from callers who cannot currently access
+   the course. Repeat notify for the same published course does not
+   insert a second tenant row.
+2) Enforce audience, role, and program eligibility in learner catalog,
+   enrollment, Studio start, and Studio completion. Seller audiences
+   require seller-program eligibility after approval, not mere company
+   membership and not pending application status. Recheck current access
+   on progress and completion writes. Certification-required Studio
+   courses cannot be certified from a client-supplied score. Studio
+   complete_assessment never writes a certified score from the client.
+3) Keep company administrators inside their own tenant. Organization
+   membership requires an active organization_users row. A stale user
+   company field is not a membership fallback. Company Studio writes
+   require active admin membership of the stored issuer organization.
+   Dual-admin callers are authorized against the issuer organization,
+   not a single first organization. Platform category writes require
+   platform admin.
 4) Replace the hardcoded Studio language enablement list with Global
    Language Center consumption. SQL keeps a format-only check and, when
    durable GLC rows exist, allows only published customer-active locales.
+   Ordinary Studio overview continues to overwrite supported languages
+   from GLC.
 5) Make module reordering atomic and complete.
 6) Preserve existing course content, certificates, exam gates, dashboard,
    dual-gate, and canonical questions.
@@ -60,44 +90,44 @@ Does not send email, SMS, or push.
 Does not flip marketing Production writer/storage/embed flags.
 Does not insert dummy quiz questions.
 Does not reapply earlier Academy or marketing SQL packs.
+Does not replace the separate CSP Academy approval-gate pack.
 
 ================================================================================
 SQL ARTIFACTS
 ================================================================================
 FORWARD
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  SHA256: 47045bc4b784bee4f0813d1b0e7d424fa580befc34f3be0bda1d242765587d09
+  SHA256: 5193eaa25c2517ffa75b0d3d9a894302725b1ccc8f72d4bb4519ca5ae64b5261
 
 VERIFY
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  SHA256: c80df45b9a34a442e7640a740631cbc527a85b63cf6c0aee3839a5a497b25a89
+  SHA256: 80b69eb39a754d84552728e3f8020d1311778a172a45cfdc195a5d29422ab00e
 
 ROLLBACK
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  SHA256: 8c4eb6f162cdb40de87cfc39fd6915aa33ee498c46b525049e90e8712fc6586a
+  SHA256: 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
 
 STAGING AUTHZ PLAN
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  SHA256: aaad652ab939ea359ec047f08fc713caeee484c6af22b9b509fb6c6fcfa67c09
+  SHA256: 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
 
 SHA256 values above were recalculated from the corrected candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
-Committed SQL and ordinary correction:
-  5580fded608f53519a961bd60819a6ee6cf01645
-  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-
-The YES pack file itself is committed with this document set. Recalculate
-the pack SHA256 from the commit that contains the final pack text.
+Committed SQL:
+  c3e0e8a7399fd073914f1527776d9b8cf4ded758
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
 
 DEPENDS ON
   Phase 284 Academy Studio
   Publisher-roles helpers (_ast284_require_studio_write,
     _ast284_caller_company_organization_id, platform/super admin gates)
-  presence_notifications
+  Live get_academy_studio_center and record_academy_studio_action
+  presence_notifications and live list_presence_notifications /
+    list_presence_notification_inbox helpers
   Existing seller catalog unpublish RPC when a studio course has csp_course_key
   Combined Academy training identity and seller membership tables
   Global Language Center SoT; durable platform_language_definitions when present
@@ -118,11 +148,20 @@ STAGING PLAN AFTER YES
 4) Run VERIFY. Object existence alone is not PASS.
 5) Run the executable Staging authz plan with existing authorized Staging
    identities discovered at execution time:
+   - JWT subject actually switches
    - ordinary learner cannot publish notifications
    - company administrator cannot operate across tenants
+   - company administrator cannot update another tenant course
    - suspended or unauthorized learner cannot continue protected operations
+   - inactive organization membership is not treated as active
+   - pending seller status cannot open seller-course access
+   - pending seller cannot start or complete a seller Studio course
+   - pending seller cannot open the partner Studio center
+   - notify is idempotent for the same published course
+   - ineligible callers do not receive academy publication notifications
    - eligible learner and authorized publisher positive paths
-   Positive writes roll back. Result rows contain PASS/FAIL only.
+   Positive writes and temporary pending-status probes roll back.
+   Result rows contain PASS/FAIL only.
 6) Confirm course content, certificates, exam gates, and canonical questions
    are preserved.
 7) Confirm Production remains unapplied.

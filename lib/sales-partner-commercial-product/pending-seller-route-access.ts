@@ -46,6 +46,7 @@ export function publicSellerAwaitingProgramDecision(profile: PendingSellerRouteP
   if (registryCancelled(profile)) return false;
   const status = (profile.partnerStatus ?? "").trim().toLowerCase();
   if (BLOCKED.has(status)) return false;
+  if (status === "in_academy") return false;
   return !publicSellerProgramApproved(status);
 }
 

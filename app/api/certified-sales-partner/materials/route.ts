@@ -6,7 +6,7 @@ import {
 } from "@/lib/certified-sales-partner";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
-import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
+import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -17,7 +17,7 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
  */
 export async function GET(request: Request) {
   try {
-    const gate = await requirePartnersPortalApiAccess();
+    const gate = await requireApprovedCspOperationalApiAccess();
     if (!gate.ok) return gate.response;
 
     const productKey = new URL(request.url).searchParams.get("product_key");

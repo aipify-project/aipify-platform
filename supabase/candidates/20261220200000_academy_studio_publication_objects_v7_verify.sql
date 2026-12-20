@@ -60,5 +60,37 @@ select
   (select count(*) from public.csp_academy_questions) as csp_questions,
   (select count(*) from public.academy_studio_courses) as studio_courses,
   (select count(*) from public.academy_studio_modules) as studio_modules,
+  (
+    position('applied' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) = 0
+    and position('certification_required' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) = 0
+    and position('approved' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) > 0
+  ) as seller_training_requires_approval,
+  (
+    position('u.company_id' in pg_get_functiondef('public._academy_studio_user_is_org_member(uuid,uuid)'::regprocedure)) = 0
+    and position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_role(uuid,uuid)'::regprocedure)) = 0
+    and position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_id(uuid)'::regprocedure)) = 0
+    and position('ou.status = ''active''' in pg_get_functiondef('public._academy_studio_user_is_org_member(uuid,uuid)'::regprocedure)) > 0
+    and position('u.company_id' in pg_get_functiondef('public._ast284_caller_company_organization_id()'::regprocedure)) = 0
+    and position('_academy_studio_caller_is_company_admin' in pg_get_functiondef('public._academy_studio_require_course_write(uuid)'::regprocedure)) > 0
+  ) as membership_requires_active_organization_users,
+  (
+    position('_academy_studio_user_matches_any_org' in pg_get_functiondef('public._academy_studio_user_may_access(uuid,uuid)'::regprocedure)) > 0
+    and position('_academy_studio_user_company_seller(p_user, null)' in pg_get_functiondef('public._academy_studio_user_matches_any_org(text,uuid)'::regprocedure)) > 0
+  ) as platform_company_sellers_use_any_authorized_membership,
+  (
+    position('recipient_scope' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
+    and position('eligible_learners' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
+    and position('_academy_studio_notification_visible' in pg_get_functiondef('public.list_presence_notifications(integer,boolean)'::regprocedure)) > 0
+    and position('_academy_studio_notification_visible' in pg_get_functiondef('public.list_presence_notification_inbox(text,integer,integer)'::regprocedure)) > 0
+  ) as notification_recipient_scope_and_listing,
+  (
+    position('_academy_studio_learner_may_access' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
+    and position('assessment_required' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
+    and position('p_payload->>''score''' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
+    and position('_academy_studio_caller_is_company_admin' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
+    and position('_academy_studio_user_may_access' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) > 0
+    and position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) > 0
+    and to_regprocedure('public._academy_studio_require_company_course_admin(uuid)') is not null
+  ) as studio_action_and_center_authorized,
   has_function_privilege('anon', 'public.notify_academy_course_published(uuid,text,text,text)', 'execute') as notify_anon_execute,
   has_function_privilege('authenticated', 'public.notify_academy_course_published(uuid,text,text,text)', 'execute') as notify_authenticated_execute;

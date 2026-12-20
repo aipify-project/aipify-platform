@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createChannelProductMediaSignedUrl } from "@/lib/product-catalog/product-media-signed-url";
-import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
+import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -12,7 +12,7 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 export async function POST(request: Request) {
   try {
-    const gate = await requirePartnersPortalApiAccess();
+    const gate = await requireApprovedCspOperationalApiAccess();
     if (!gate.ok) return gate.response;
 
     const supabase = await createClient();
