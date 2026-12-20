@@ -724,72 +724,72 @@
       "loadErrorContract": "Obsługa klienta jest tymczasowo niedostępna. Spróbuj ponownie."
     },
     "supportAssistant": {
-      "title": "Support Assistant",
-      "subtitle": "Find answers from the Knowledge Center before creating a support request.",
-      "loading": "Aipify is searching the Knowledge Center…",
-      "emptyPrompt": "Ask Aipify Support anything about setup, billing, integrations or Business Packs.",
-      "searchPlaceholder": "Search setup, billing, integrations, Business Packs…",
-      "searchButton": "Search",
-      "suggestedTitle": "Suggested questions",
-      "answerTitle": "Guidance",
-      "stepsTitle": "Step-by-step",
-      "relatedTitle": "Related articles",
-      "stillNeedHelp": "Still need help?",
-      "createSupportRequest": "Create Support Request",
-      "noResults": "No matching articles found. Try a different search or create a support request.",
-      "principle": "Aipify Support Assistant helps you find guidance from approved Knowledge Center content. Human support remains available when you need it.",
+      "title": "Buddy",
+      "subtitle": "Znajdź odpowiedzi w centrum wiedzy, zanim utworzysz zgłoszenie do obsługi klienta.",
+      "loading": "Aipify przeszukuje centrum wiedzy…",
+      "emptyPrompt": "Zapytaj Buddy o konfigurację, subskrypcję, integracje lub Business Packs.",
+      "searchPlaceholder": "Szukaj konfiguracji, subskrypcji, integracji, Business Packs…",
+      "searchButton": "Szukaj",
+      "suggestedTitle": "Sugerowane pytania",
+      "answerTitle": "Wskazówki",
+      "stepsTitle": "Krok po kroku",
+      "relatedTitle": "Powiązane artykuły",
+      "stillNeedHelp": "Nadal potrzebujesz pomocy?",
+      "createSupportRequest": "Utwórz zgłoszenie",
+      "noResults": "Brak wyników. Spróbuj innego wyszukiwania albo utwórz zgłoszenie do obsługi klienta.",
+      "principle": "Buddy pomaga znaleźć wskazówki w zatwierdzonej treści centrum wiedzy. Obsługa klienta pozostaje dostępna, gdy jej potrzebujesz.",
       "suggested": {
         "contactSupport": {
-          "title": "How do I contact Aipify Support?",
-          "summary": "Use the Support Request Center to reach Aipify with a clear summary of your question.",
-          "step1": "Open Support → Support Requests in the APP navigation.",
-          "step2": "Select the category that best matches your question.",
-          "step3": "Submit your request — your organization can track status and priority."
+          "title": "Jak skontaktować się z obsługą klienta Aipify?",
+          "summary": "Użyj obsługi klienta, aby przekazać Aipify jasne podsumowanie pytania.",
+          "step1": "Otwórz Obsługę klienta w menu APP.",
+          "step2": "Wybierz kategorię, która najlepiej pasuje do pytania.",
+          "step3": "Wyślij zgłoszenie — organizacja może śledzić status i priorytet."
         },
         "connectIntegration": {
-          "title": "How do I connect an integration?",
-          "summary": "Connect external platforms from APP Platform → Integrations with read-only access by default.",
-          "step1": "Open APP Platform → Integrations in the APP navigation.",
-          "step2": "Choose a platform and review the permission scopes Aipify requests.",
-          "step3": "Complete setup and test the connection before using it in your workspace."
+          "title": "Jak podłączyć integrację?",
+          "summary": "Podłącz zewnętrzne platformy z Integracji, domyślnie z dostępem tylko do odczytu.",
+          "step1": "Otwórz Integracje w menu APP.",
+          "step2": "Wybierz platformę i sprawdź uprawnienia, o które prosi Aipify.",
+          "step3": "Dokończ konfigurację i przetestuj połączenie przed użyciem w przestrzeni roboczej."
         },
         "manageSubscription": {
-          "title": "How do I manage my subscription?",
-          "summary": "Review and manage your organization subscription under Billing in the APP navigation.",
-          "step1": "Open Billing → Subscription to view your current plan.",
-          "step2": "Review licensed modules and billing status for your organization.",
-          "step3": "Contact an owner or admin if plan changes require approval."
+          "title": "Jak zarządzać subskrypcją?",
+          "summary": "Przeglądaj i zarządzaj subskrypcją organizacji w sekcji Subskrypcja w menu APP.",
+          "step1": "Otwórz Subskrypcję, aby zobaczyć bieżący plan.",
+          "step2": "Sprawdź licencjonowane moduły i status rozliczeń organizacji.",
+          "step3": "Skontaktuj się z właścicielem lub administratorem, jeśli zmiana planu wymaga zatwierdzenia."
         },
         "inviteTeamMembers": {
-          "title": "How do I invite team members?",
-          "summary": "Organization owners and admins manage team access from Organization → Team Members.",
-          "step1": "Open Organization → Team Members.",
-          "step2": "Review current members and organization roles.",
-          "step3": "Use invitation workflows when available — admins control workspace access."
+          "title": "Jak zaprosić członków zespołu?",
+          "summary": "Właściciele i administratorzy organizacji zarządzają dostępem zespołu w sekcji Członkowie zespołu.",
+          "step1": "Otwórz Członków zespołu.",
+          "step2": "Sprawdź obecnych członków i role w organizacji.",
+          "step3": "Użyj zaproszenia, gdy jest dostępne — administratorzy kontrolują dostęp."
         },
         "installBusinessPack": {
-          "title": "How do I install a Business Pack?",
-          "summary": "Business Packs are licensed modules your organization can enable on top of your subscription.",
-          "step1": "Open Business Packs → Available Business Packs.",
-          "step2": "Review packs included in your subscription tier.",
-          "step3": "Install or enable packs — owners and admins manage licensing."
+          "title": "Jak zainstalować Business Pack?",
+          "summary": "Business Packs to licencjonowane moduły, które organizacja może włączyć poza subskrypcją.",
+          "step1": "Otwórz sklep z produktami lub dostępne Business Packs.",
+          "step2": "Sprawdź pakiety zawarte w subskrypcji.",
+          "step3": "Zainstaluj lub włącz pakiety — właściciele i administratorzy zarządzają licencjami."
         },
         "upgradePlan": {
-          "title": "How do I upgrade my plan?",
-          "summary": "Compare plans and upgrade options under Billing → Upgrade Options.",
-          "step1": "Open Billing → Upgrade Options.",
-          "step2": "Compare capabilities included in each plan tier.",
-          "step3": "Complete upgrade with owner or admin approval when required."
+          "title": "Jak ulepszyć plan?",
+          "summary": "Porównaj plany i opcje ulepszenia w sekcji Subskrypcja.",
+          "step1": "Otwórz opcje ulepszenia.",
+          "step2": "Porównaj zakres każdego planu.",
+          "step3": "Dokończ ulepszenie za zgodą właściciela lub administratora, gdy jest wymagana."
         }
       },
       "faq": {
-        "title": "Support Assistant FAQ",
-        "whatIs": "What is Aipify Support Assistant?",
-        "whatIsAnswer": "Aipify Support Assistant helps customers find answers from the Knowledge Center before creating a support request.",
-        "replacesHuman": "Does Support Assistant replace human support?",
-        "replacesHumanAnswer": "No. The Support Assistant helps users find guidance faster, but customers can still create support requests when human assistance is needed.",
-        "canCreateRequest": "Can Support Assistant create a support request?",
-        "canCreateRequestAnswer": "The Support Assistant can help prepare support request context, but the user must confirm before a request is created."
+        "title": "Pytania o Buddy",
+        "whatIs": "Czym jest Buddy?",
+        "whatIsAnswer": "Buddy pomaga znaleźć odpowiedzi w centrum wiedzy, zanim utworzysz zgłoszenie do obsługi klienta.",
+        "replacesHuman": "Czy Buddy zastępuje obsługę klienta?",
+        "replacesHumanAnswer": "Nie. Buddy pomaga szybciej znaleźć wskazówki, ale nadal możesz utworzyć zgłoszenie, gdy potrzebujesz pomocy człowieka.",
+        "canCreateRequest": "Czy Buddy może utworzyć zgłoszenie do obsługi klienta?",
+        "canCreateRequestAnswer": "Buddy może pomóc przygotować zgłoszenie, ale musisz je potwierdzić, zanim zostanie utworzone."
       }
     },
     "successCenter": {
@@ -870,96 +870,150 @@
       }
     },
     "gettingStarted": {
-      "title": "Getting Started",
-      "subtitle": "Guided onboarding to configure Aipify correctly and accelerate adoption across your organization.",
-      "loading": "Aipify is preparing your onboarding experience…",
+      "title": "Skonfiguruj przestrzeń roboczą Aipify",
+      "subtitle": "Dokończ niezbędne kroki konfiguracji, aby zespół mógł pewnie korzystać z Aipify.",
+      "loading": "Aipify przygotowuje konfigurację przestrzeni roboczej…",
       "emptyTitle": "Welcome to Aipify.",
       "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
       "emptyCta": "Start Onboarding",
       "principle": "Aipify guides adoption — your team decides pace and priorities.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
-        "adoption": "Adoption Insights",
-        "completed": "Completed Milestones"
+        "overview": "Przegląd konfiguracji",
+        "checklist": "Lista kontrolna konfiguracji",
+        "recommendations": "Rekomendacje Aipify",
+        "milestones": "Kamienie milowe",
+        "adoption": "Korzystanie z funkcji",
+        "completed": "Ukończone kamienie milowe",
+        "progress": "Postęp konfiguracji",
+        "nextAction": "Zalecane następne działanie",
+        "remaining": "Pozostała konfiguracja",
+        "understanding": "Zrozumienie konfiguracji"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Postęp",
+        "status": "Status",
+        "nextSteps": "Następne kroki",
+        "advisory": "Konfiguracja pokazuje wymagane kroki dla organizacji."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Nie rozpoczęto",
+        "inProgress": "W toku",
+        "completed": "Ukończono"
       },
       "taskStatuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed",
-        "optional": "Optional"
+        "notStarted": "Nie rozpoczęto",
+        "inProgress": "W toku",
+        "completed": "Ukończono",
+        "optional": "Opcjonalne",
+        "blocked": "Zablokowane"
       },
       "categories": {
-        "organization": "Organization Setup",
-        "team": "Team Setup",
-        "security": "Security Setup",
-        "integrations": "Integrations",
+        "organization": "Konfiguracja organizacji",
+        "team": "Konfiguracja zespołu",
+        "security": "Konfiguracja bezpieczeństwa",
+        "integrations": "Integracje",
         "businessPacks": "Business Packs",
-        "knowledgeSupport": "Knowledge & Support"
+        "knowledgeSupport": "Wiedza i obsługa klienta"
       },
       "tasks": {
-        "orgProfile": "Complete company profile",
-        "orgSettings": "Verify organization settings",
-        "orgLocalization": "Configure localization",
-        "teamInvite": "Invite first team member",
-        "teamAdminRoles": "Assign administrator roles",
-        "teamPermissions": "Review permissions",
-        "security2fa": "Enable two-factor authentication",
-        "securityAccess": "Review access controls",
-        "securityPreferences": "Configure security preferences",
-        "integrationConnect": "Connect first integration",
-        "integrationHealth": "Validate integration health",
-        "integrationSync": "Review synchronization status",
-        "packInstall": "Install first Business Pack",
-        "packReview": "Review Business Pack capabilities",
-        "packConfigure": "Configure Business Pack settings",
-        "knowledgeExplore": "Explore Knowledge Center",
-        "supportAssistant": "Review Support Assistant",
-        "supportContact": "Learn how to contact Aipify Support"
+        "orgProfile": "Uzupełnij profil firmy",
+        "orgSettings": "Sprawdź ustawienia organizacji",
+        "orgLocalization": "Skonfiguruj język i lokalizację",
+        "teamInvite": "Zaproś pierwszego członka zespołu",
+        "teamAdminRoles": "Przypisz role administratorów",
+        "teamPermissions": "Przejrzyj uprawnienia",
+        "security2fa": "Włącz uwierzytelnianie dwuskładnikowe",
+        "securityAccess": "Przejrzyj kontrolę dostępu",
+        "securityPreferences": "Skonfiguruj preferencje bezpieczeństwa",
+        "integrationConnect": "Podłącz pierwszą integrację",
+        "integrationHealth": "Sprawdź stan integracji",
+        "integrationSync": "Przejrzyj stan synchronizacji",
+        "packInstall": "Zainstaluj pierwszy Business Pack",
+        "packReview": "Przejrzyj możliwości Business Pack",
+        "packConfigure": "Skonfiguruj ustawienia Business Pack",
+        "knowledgeExplore": "Przejrzyj centrum wiedzy",
+        "supportAssistant": "Zobacz, jak Buddy może pomóc",
+        "supportContact": "Dowiedz się, jak skontaktować się z obsługą klienta"
       },
       "recommendations": {
-        "inviteAdmins": "Invite additional administrators to strengthen organizational governance.",
-        "enable2fa": "Enable two-factor authentication to protect your workspace.",
-        "installFirstPack": "Install your first Business Pack to unlock operational capabilities.",
-        "reviewSupportAssistant": "Review Support Assistant capabilities to find answers faster.",
-        "exploreExecutiveInsights": "Explore Executive Insights for a concise organizational overview."
+        "inviteAdmins": "Zaproś dodatkowych administratorów, aby wzmocnić zarządzanie organizacją.",
+        "enable2fa": "Włącz uwierzytelnianie dwuskładnikowe, aby chronić przestrzeń roboczą.",
+        "installFirstPack": "Zainstaluj pierwszy Business Pack, aby odblokować możliwości operacyjne.",
+        "reviewSupportAssistant": "Zobacz, jak Buddy może pomóc szybciej znaleźć odpowiedzi.",
+        "exploreExecutiveInsights": "Przejrzyj wnioski zarządcze, aby uzyskać zwięzły przegląd organizacji."
       },
       "milestones": {
-        "orgSetupComplete": "Congratulations! Your organization setup is complete.",
-        "firstIntegration": "Your first integration is active.",
-        "onboardingComplete": "You've completed onboarding."
+        "orgSetupComplete": "Konfiguracja organizacji została ukończona.",
+        "firstIntegration": "Pierwsza integracja jest aktywna.",
+        "onboardingComplete": "Konfiguracja została ukończona."
       },
       "adoption": {
-        "featuresExplored": "Features explored",
-        "featuresNotDiscovered": "Features not yet discovered",
-        "suggestedPacks": "Suggested Business Packs",
-        "nextActions": "Recommended next actions"
+        "featuresExplored": "Odkryte funkcje",
+        "featuresNotDiscovered": "Funkcje jeszcze nieodkryte",
+        "suggestedPacks": "Sugerowane Business Packs",
+        "nextActions": "Następne działania",
+        "explored": "Odkryte funkcje",
+        "recommended": "Zalecane do odkrycia",
+        "noneExplored": "Nie zarejestrowano jeszcze korzystania z funkcji.",
+        "noneRecommended": "Obecnie nie rekomendujemy dodatkowych funkcji."
       },
       "faq": {
-        "title": "Getting Started FAQ",
-        "whatIs": "What is Getting Started?",
-        "whatIsAnswer": "Getting Started helps organizations configure Aipify correctly and accelerate adoption through guided onboarding.",
-        "requiredSteps": "Do I need to complete every onboarding step?",
-        "requiredStepsAnswer": "Some onboarding steps are optional, while others help improve security, collaboration and long-term success.",
-        "revisit": "Can onboarding be revisited later?",
-        "revisitAnswer": "Yes. Organizations can return to Getting Started at any time to complete remaining setup tasks."
+        "title": "Pytania o pierwsze kroki",
+        "whatIs": "Czym są pierwsze kroki?",
+        "whatIsAnswer": "Pierwsze kroki pomagają organizacjom poprawnie skonfigurować Aipify i przyspieszyć wdrożenie dzięki prowadzonej konfiguracji.",
+        "requiredSteps": "Czy muszę ukończyć każdy krok konfiguracji?",
+        "requiredStepsAnswer": "Niektóre kroki konfiguracji są opcjonalne, a inne wzmacniają bezpieczeństwo, współpracę i długoterminowy sukces.",
+        "revisit": "Czy konfigurację można wznowić później?",
+        "revisitAnswer": "Tak. Organizacje mogą wrócić do Pierwszych kroków w dowolnym momencie, aby dokończyć pozostałe kroki konfiguracji."
       },
       "actions": {
-        "markComplete": "Mark complete",
-        "dismissMilestone": "Dismiss"
+        "markComplete": "Oznacz jako ukończone",
+        "dismissMilestone": "Dismiss",
+        "open": "Otwórz",
+        "hide": "Ukryj",
+        "startCourse": "Rozpocznij"
+      },
+      "breadcrumbSupport": "Obsługa klienta",
+      "backToSupport": "Wróć do obsługi klienta",
+      "eyebrow": "PIERWSZE KROKI",
+      "breadcrumbGettingStarted": "Pierwsze kroki",
+      "progress": {
+        "percentComplete": "Ukończona konfiguracja",
+        "stepsCompleted": "Obowiązujące kroki",
+        "workflowState": "Status",
+        "lastUpdated": "Ostatnia aktualizacja",
+        "continueSetup": "Kontynuuj konfigurację",
+        "advisory": "Postęp odzwierciedla wymagane kroki konfiguracji organizacji. Kroki opcjonalne pomagają odkryć dodatkową wartość."
+      },
+      "workflowStates": {
+        "notStarted": "Nie rozpoczęto",
+        "inProgress": "W toku",
+        "requiresAttention": "Wymaga uwagi",
+        "completed": "Ukończono",
+        "blocked": "Zablokowane"
+      },
+      "taskPriorities": {
+        "required": "Wymagane",
+        "recommended": "Zalecane",
+        "optional": "Opcjonalne"
+      },
+      "understanding": {
+        "revisit": "Czy konfigurację można wznowić później?",
+        "revisitAnswer": "Tak. Organizacje mogą wrócić do Pierwszych kroków w dowolnym momencie, aby dokończyć pozostałe kroki konfiguracji.",
+        "progressMeaning": "Jak obliczany jest postęp?",
+        "progressMeaningAnswer": "Postęp liczy ukończone obowiązujące kroki konfiguracji względem sumy wymaganej dla planu organizacji i włączonych funkcji.",
+        "permissions": "Kto może aktualizować konfigurację?",
+        "permissionsAnswer": "Właściciele i administratorzy mogą rozpocząć konfigurację, oznaczać kroki ręczne i odrzucać celebracje kamieni milowych."
+      },
+      "empty": {
+        "title": "Rozpocznij konfigurację przestrzeni roboczej",
+        "body": "Aipify poprowadzi organizację przez niezbędną konfigurację, aby zespół mógł zacząć tworzyć wartość.",
+        "action": "Rozpocznij konfigurację"
+      },
+      "error": {
+        "title": "Pierwsze kroki są niedostępne",
+        "body": "Aipify nie mogła wczytać konfiguracji organizacji. Potwierdź uprawnienia i spróbuj ponownie.",
+        "retry": "Spróbuj ponownie"
       }
     },
     "capabilityCenter": {
@@ -8285,6 +8339,146 @@
       "feature-access": "Funkcje zależą od aktywnej subskrypcji i licencjonowanych modułów. Niedostępne obszary pokazują możliwości ulepszenia. Bezpośrednie adresy URL nie omijają kontroli licencji.",
       "upgrade-permissions": "Ulepszenie planu może odblokować dodatkowe moduły i uprawnienia ról. Istniejące uprawnienia zespołu pozostają do czasu, aż administrator zaktualizuje role.",
       "notification-preferences": "Otwórz Konto → Preferencje powiadomień, aby sterować alertami. Powiadomienia operacyjne uwzględniają subskrypcję i rolę w organizacji."
+    },
+    "supportHistory": {
+      "eyebrow": "OBSŁUGA KLIENTA",
+      "title": "Historia obsługi klienta",
+      "subtitle": "Przeglądaj rozwiązane i zamknięte sprawy obsługi klienta dla organizacji — ze śladem audytu, filtrami i możliwością ponownego otwarcia w razie potrzeby.",
+      "loading": "Aipify wczytuje historię obsługi klienta…",
+      "breadcrumbSupport": "Obsługa klienta",
+      "breadcrumbHistory": "Historia obsługi klienta",
+      "backToSupport": "Wróć do obsługi klienta",
+      "createRequest": "Utwórz zgłoszenie",
+      "principle": "Historia obsługi klienta zachowuje rozwiązane sprawy organizacji — przejrzysty ślad audytu tylko w Twojej przestrzeni roboczej.",
+      "emptyTitle": "Nie ma jeszcze historycznych spraw obsługi klienta",
+      "emptyBody": "Gdy sprawy zostaną rozwiązane, zamknięte lub zarchiwizowane, pojawią się tutaj do przeglądu przez organizację.",
+      "emptyAction": "Utwórz zgłoszenie",
+      "errorTitle": "Historia obsługi klienta jest niedostępna",
+      "errorBody": "Aipify nie mogła wczytać historii obsługi klienta dla organizacji. Potwierdź uprawnienia i spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "backToOverview": "Wróć do strony głównej",
+      "sections": {
+        "overview": "Przegląd",
+        "filters": "Wyszukiwanie i filtry",
+        "cases": "Sprawy historyczne",
+        "insights": "Wnioski z obsługi klienta",
+        "understanding": "Czym jest historia obsługi klienta"
+      },
+      "overview": {
+        "totalHistorical": "Sprawy historyczne",
+        "resolved": "Rozwiązane",
+        "closed": "Zamknięte",
+        "reopened": "Ponownie otwarte",
+        "archived": "Zarchiwizowane",
+        "avgResolutionDays": "Śr. czas rozwiązania",
+        "daysUnit": "dni"
+      },
+      "filters": {
+        "search": "Szukaj",
+        "searchPlaceholder": "Szukaj w sprawach historycznych…",
+        "status": "Stan",
+        "category": "Kategoria",
+        "priority": "Priorytet",
+        "channel": "Kanał",
+        "assigned": "Identyfikator przypisanego opiekuna",
+        "dateFrom": "Zaktualizowano od",
+        "dateTo": "Zaktualizowano do",
+        "sort": "Sortuj według",
+        "all": "Wszystkie",
+        "apply": "Zastosuj filtry",
+        "clear": "Wyczyść filtry"
+      },
+      "sortOptions": {
+        "updatedDesc": "Ostatnia aktualizacja (najnowsze)",
+        "updatedAsc": "Ostatnia aktualizacja (najstarsze)",
+        "createdDesc": "Utworzono (najnowsze)",
+        "createdAsc": "Utworzono (najstarsze)",
+        "priorityDesc": "Priorytet (najwyższy)",
+        "titleAsc": "Tytuł (A–Z)"
+      },
+      "card": {
+        "viewCase": "Zobacz sprawę",
+        "createdBy": "Utworzone przez",
+        "created": "Utworzono",
+        "updated": "Ostatnia aktualizacja",
+        "resolved": "Rozwiązane",
+        "status": "Stan",
+        "priority": "Priorytet",
+        "category": "Kategoria",
+        "channel": "Kanał",
+        "assignee": "Przypisany opiekun obsługi klienta",
+        "module": "Powiązany moduł"
+      },
+      "pagination": {
+        "previous": "Poprzednia",
+        "next": "Następna",
+        "page": "Strona {page} z {total}"
+      },
+      "insights": {
+        "topCategories": "Najczęstsze kategorie",
+        "reopenRate": "Wskaźnik ponownego otwarcia",
+        "recentResolution": "Ostatnie rozwiązanie",
+        "noInsights": "Wnioski pojawią się, gdy organizacja zgromadzi rozwiązane sprawy obsługi klienta."
+      },
+      "understanding": {
+        "title": "Czym jest historia obsługi klienta?",
+        "body": "Historia obsługi klienta pokazuje rozwiązane, zamknięte, ponownie otwarte i zarchiwizowane sprawy organizacji. Aktywne otwarte sprawy pozostają w obsłudze klienta.",
+        "auditTitle": "Audyt i odpowiedzialność",
+        "auditBody": "Każda zmiana statusu i ponowne otwarcie są zapisywane w śladzie audytu. Dane organizacji pozostają ograniczone do dzierżawcy i nie są udostępniane innym klientom.",
+        "reopenTitle": "Ponowne otwarcie sprawy",
+        "reopenBody": "Gdy problem wraca, uprawnieni użytkownicy mogą ponownie otworzyć rozwiązaną lub zamkniętą sprawę z uzasadnieniem. Aipify zapisuje to w dzienniku audytu."
+      },
+      "categories": {
+        "technical": "Techniczne",
+        "billing": "Rozliczenia",
+        "integrations": "Integracje",
+        "businessPacks": "Produkty",
+        "account": "Konto",
+        "security": "Bezpieczeństwo",
+        "general": "Ogólne"
+      },
+      "priorities": {
+        "low": "Niski",
+        "medium": "Średni",
+        "high": "Wysoki",
+        "urgent": "Pilny"
+      },
+      "statuses": {
+        "open": "Otwarte",
+        "inReview": "W trakcie przeglądu",
+        "waitingForCustomer": "Oczekuje na klienta",
+        "waitingForAipify": "Oczekuje na Aipify",
+        "resolved": "Rozwiązane",
+        "closed": "Zamknięte",
+        "reopened": "Ponownie otwarte",
+        "archived": "Zarchiwizowane"
+      },
+      "channels": {
+        "appPortal": "Portal APP",
+        "email": "E-mail",
+        "chat": "Czat",
+        "phone": "Telefon",
+        "assistant": "Buddy"
+      },
+      "detail": {
+        "reopen": "Otwórz sprawę ponownie",
+        "reopenTitle": "Otwórz sprawę obsługi klienta ponownie",
+        "reopenReason": "Uzasadnienie ponownego otwarcia",
+        "reopenReasonPlaceholder": "Opisz, dlaczego ta sprawa znów wymaga uwagi…",
+        "reopenConfirm": "Potwierdź ponowne otwarcie",
+        "reopenCancel": "Anuluj",
+        "reopenSuccess": "Sprawa została ponownie otwarta. Organizacja może śledzić postęp w obsłudze klienta.",
+        "resolution": "Rozwiązanie",
+        "resolutionSummary": "Ta sprawa została oznaczona jako rozwiązana lub zamknięta. Poniższe szczegóły odzwierciedlają ostatni znany stan rozwiązania.",
+        "backToHistory": "Wróć do historii obsługi klienta",
+        "backToRequests": "Wróć do obsługi klienta"
+      }
+    },
+    "pages": {
+      "supportHistory": {
+        "title": "Historia obsługi klienta",
+        "subtitle": "Wcześniejsze zgłoszenia do obsługi klienta i rozwiązania."
+      }
     }
   }
 }
