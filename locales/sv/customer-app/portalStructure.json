@@ -6,7 +6,7 @@
       "businessPacks": "Business Packs",
       "operations": "Drift",
       "billing": "Fakturering",
-      "support": "Support",
+      "support": "Kundservice",
       "account": "Konto",
       "appPlatform": "Plattform",
       "intelligence": "Intelligence",
@@ -30,11 +30,11 @@
       "rolesPermissions": "Roller och behörigheter",
       "activityOverview": "Aktivitet",
       "installedBusinessPacks": "Installerade paket",
-      "availableBusinessPacks": "Available Business Packs",
+      "availableBusinessPacks": "Tillgängliga Business Packs",
       "businessPackSettings": "Inställningar",
       "tasks": "Uppgifter",
       "workflows": "Arbetsflöden",
-      "insights": "Insights",
+      "insights": "Insikter",
       "subscription": "Prenumeration",
       "paymentHistory": "Betalningshistorik",
       "invoices": "Fakturor",
@@ -50,62 +50,62 @@
       "connectedIntegrations": "Anslutna integrationer",
       "connectIntegration": "Anslut integration",
       "apiAccess": "API-åtkomst",
-      "executiveInsights": "Executive Insights",
+      "executiveInsights": "Ledningsinsikter",
       "followUps": "Uppföljningar",
       "decisionCenter": "Beslutscenter",
-      "activityHistory": "Activity History",
+      "activityHistory": "Aktivitetshistorik",
       "supportRequests": "Kundservice",
-      "supportAssistant": "Aipify Companion",
-      "aipifyCompanion": "Aipify Companion",
-      "commandBrief": "Command Brief",
-      "successCenter": "Success Center",
+      "supportAssistant": "Kompis",
+      "aipifyCompanion": "Kompis",
+      "commandBrief": "Ledningsöversikt",
+      "successCenter": "Framgångscenter",
       "gettingStarted": "Kom igång",
-      "capabilityCenter": "Capability Center",
+      "capabilityCenter": "Funktionscenter",
       "goalsObjectives": "Mål och planer",
       "responsibilities": "Ansvarsområden",
-      "playbooks": "Playbooks",
-      "risks": "Risks",
-      "compliance": "Compliance",
+      "playbooks": "Arbetsguider",
+      "risks": "Risker",
+      "compliance": "Efterlevnad",
       "externalRelationships": "Externa relationer",
       "organizationalAssets": "Resurser",
       "meetings": "Möten",
       "communications": "Kommunikation",
-      "continuity": "Continuity",
-      "learningImprovement": "Learning & Improvement",
-      "capacityWorkload": "Capacity & Workload",
-      "successValue": "Success & Value",
-      "strategyExecution": "Strategy",
-      "prioritizationEngine": "Prioritization",
-      "commitmentTracking": "Commitments",
-      "trustCulture": "Trust & Culture",
-      "intelligenceBriefings": "Intelligence Briefings",
+      "continuity": "Kontinuitet",
+      "learningImprovement": "Lärande och förbättring",
+      "capacityWorkload": "Kapacitet och arbetsbelastning",
+      "successValue": "Framgång och värde",
+      "strategyExecution": "Strategi",
+      "prioritizationEngine": "Prioritering",
+      "commitmentTracking": "Åtaganden",
+      "trustCulture": "Förtroende och kultur",
+      "intelligenceBriefings": "Insiktsbriefingar",
       "customerAcademy": "Aipify Academy",
-      "customerSuccess": "Customer Success",
-      "customerHealth": "Customer Health",
-      "momentum": "Momentum",
-      "resilience": "Resilience",
-      "executiveCompanion": "Executive Companion",
-      "abosCommandCenter": "Command Center",
-      "businessPackSuccess": "Success Center",
-      "businessPackRecommendations": "Recommendations",
-      "businessPackLifecycle": "Lifecycle Center",
-      "businessPackValue": "Value Center",
-      "businessPackCommandCenter": "Command Center",
-      "businessPackEcosystemIntelligence": "Ecosystem Intelligence",
-      "businessPackAutomation": "Automation Center",
-      "businessPackGovernance": "Governance Center",
-      "businessPackCompliance": "Compliance Center",
-      "businessPackExecutivePortfolio": "Executive Portfolio",
-      "enterpriseBenchmarking": "Enterprise Benchmarking",
-      "predictiveIntelligence": "Predictive Intelligence",
-      "scenarioPlanning": "Scenarier och prognoser",
-      "executiveForesight": "Executive Foresight",
-      "strategicOpportunities": "Strategic Opportunities",
-      "organizationalForecasting": "Organizational Forecasting",
-      "enterpriseReadiness": "Enterprise Readiness",
-      "crossFunctionalIntelligence": "Cross-Functional Intelligence",
-      "intelligenceCommandCenter": "Intelligence Center",
-      "futureStatePlanning": "Future-State Planning",
+      "customerSuccess": "Kundframgång",
+      "customerHealth": "Kundhälsa",
+      "momentum": "Framsteg",
+      "resilience": "Motståndskraft",
+      "executiveCompanion": "Lednings-Kompis",
+      "abosCommandCenter": "Kommandocenter",
+      "businessPackSuccess": "Framgångscenter",
+      "businessPackRecommendations": "Rekommendationer",
+      "businessPackLifecycle": "Livscykel",
+      "businessPackValue": "Värde",
+      "businessPackCommandCenter": "Kommandocenter",
+      "businessPackEcosystemIntelligence": "Ekosysteminsikt",
+      "businessPackAutomation": "Automatisering",
+      "businessPackGovernance": "Styrning",
+      "businessPackCompliance": "Efterlevnad",
+      "businessPackExecutivePortfolio": "Ledningsportfölj",
+      "enterpriseBenchmarking": "Verksamhetsjämförelse",
+      "predictiveIntelligence": "Prediktiv insikt",
+      "scenarioPlanning": "Scenarioplanering",
+      "executiveForesight": "Ledningsframsyn",
+      "strategicOpportunities": "Strategiska möjligheter",
+      "organizationalForecasting": "Organisationsprognoser",
+      "enterpriseReadiness": "Verksamhetsberedskap",
+      "crossFunctionalIntelligence": "Tvärfunktionell insikt",
+      "intelligenceCommandCenter": "Insiktskommandocenter",
+      "futureStatePlanning": "Framtidsplanering",
       "marketplace": "Marknadsplats",
       "risksCompliance": "Risk och regelefterlevnad",
       "operationsCenter": "Driftcenter",
@@ -140,8 +140,8 @@
       "workspaceDashboard": "Dashboard",
       "softwareStore": "Produktbutik",
       "supportTickets": "Kundservice",
-      "salesPartnerOverview": "Overview",
-      "salesPartnerProducts": "Sales products",
+      "salesPartnerOverview": "Översikt",
+      "salesPartnerProducts": "Försäljningsprodukter",
       "salesPartnerSellers": "Säljare",
       "salesPartnerCustomers": "Mina kunder",
       "salesPartnerCommissions": "Försäljning och provision",
@@ -157,7 +157,7 @@
       "growthPartnersProducts": "Produkter",
       "growthPartnersLinks": "Säljlänkar",
       "growthPartnersSalesPage": "Min landningssida",
-      "growthPartnersLeads": "Leads",
+      "growthPartnersLeads": "Potentiella kunder",
       "growthPartnersCustomers": "Mina kunder",
       "growthPartnersPipeline": "Mina försäljningar",
       "growthPartnersCommissions": "Provision och utbetalningar",
@@ -357,68 +357,68 @@
         "subtitle": "Bjud in kollegor och hantera organisationens team."
       },
       "notifications": {
-        "title": "Notifications",
-        "subtitle": "Operational alerts and updates for your organization."
+        "title": "Aviseringar",
+        "subtitle": "Driftaviseringar och uppdateringar för organisationen."
       },
       "rolesPermissions": {
-        "title": "Roles & Permissions",
-        "subtitle": "Organization roles and access controls for your team."
+        "title": "Roller och behörigheter",
+        "subtitle": "Organisationsroller och åtkomststyrning för teamet."
       },
       "activityOverview": {
-        "title": "Activity Overview",
-        "subtitle": "Summary of recent team and operational activity."
+        "title": "Aktivitetsöversikt",
+        "subtitle": "Sammanfattning av senaste team- och driftaktivitet."
       },
       "installedBusinessPacks": {
-        "title": "Installed Business Packs",
-        "subtitle": "Business Packs licensed and active for your organization."
+        "title": "Installerade Business Packs",
+        "subtitle": "Business Packs som är licensierade och aktiva för organisationen."
       },
       "availableBusinessPacks": {
-        "title": "Available Business Packs",
-        "subtitle": "Browse Business Packs available for your subscription."
+        "title": "Tillgängliga Business Packs",
+        "subtitle": "Bläddra bland Business Packs som finns för abonnemanget."
       },
       "businessPackSettings": {
-        "title": "Business Pack Settings",
-        "subtitle": "Configure installed Business Pack modules."
+        "title": "Inställningar för Business Packs",
+        "subtitle": "Konfigurera installerade Business Pack-moduler."
       },
       "tasks": {
-        "title": "Tasks",
-        "subtitle": "Operational tasks requiring your attention."
+        "title": "Uppgifter",
+        "subtitle": "Driftuppgifter som kräver din uppmärksamhet."
       },
       "workflows": {
-        "title": "Workflows",
-        "subtitle": "Structured workflows for your organization operations."
+        "title": "Arbetsflöden",
+        "subtitle": "Strukturerade arbetsflöden för organisationens drift."
       },
       "insights": {
-        "title": "Insights",
-        "subtitle": "Operational insights and recommendations for your organization."
+        "title": "Insikter",
+        "subtitle": "Driftsinsikter och rekommendationer för organisationen."
       },
       "subscription": {
-        "title": "Subscription",
-        "subtitle": "Your current plan, renewal status, and licensed modules."
+        "title": "Abonnemang",
+        "subtitle": "Nuvarande plan, förnyelsestatus och licensierade moduler."
       },
       "paymentHistory": {
-        "title": "Payment History",
-        "subtitle": "Past payments and billing activity for your organization."
+        "title": "Betalningshistorik",
+        "subtitle": "Tidigare betalningar och faktureringsaktivitet för organisationen."
       },
       "invoices": {
-        "title": "Invoices",
-        "subtitle": "Download and review invoices for your subscription."
+        "title": "Fakturor",
+        "subtitle": "Ladda ner och granska fakturor för abonnemanget."
       },
       "upgradeOptions": {
-        "title": "Upgrade Options",
-        "subtitle": "Compare plans and upgrade your subscription."
+        "title": "Uppgraderingsalternativ",
+        "subtitle": "Jämför planer och uppgradera abonnemanget."
       },
       "contactSupport": {
-        "title": "Contact Support",
-        "subtitle": "Reach Aipify support for help with your workspace."
+        "title": "Kontakta kundservice",
+        "subtitle": "Kontakta Aipify kundservice för hjälp med arbetsytan."
       },
       "supportHistory": {
-        "title": "Support History",
+        "title": "Kundservicehistorik",
         "subtitle": "Previous support requests and resolutions."
       },
       "profile": {
-        "title": "Profile",
-        "subtitle": "Your personal profile within the organization workspace."
+        "title": "Profil",
+        "subtitle": "Din personliga profil i organisationens arbetsyta."
       },
       "preferences": {
         "title": "Inställningar",
@@ -438,8 +438,8 @@
         "manageInboxLink": "Öppna aviseringsinkorgen"
       },
       "apiAccess": {
-        "title": "API Access",
-        "subtitle": "Organization API access principles — read-only by default, explicit scope approval, encrypted storage."
+        "title": "API-åtkomst",
+        "subtitle": "Principer för organisationens API-åtkomst — som standard endast läsning, uttryckligt godkännande av omfattning och krypterad lagring."
       },
       "notificationInbox": {
         "title": "Aviseringar",
@@ -8731,7 +8731,7 @@
       "knowledgeWindowNote": "Siffrorna gäller de senaste {minimum} FAQ-erna, inte hela biblioteket.",
       "shortcutCreate": "Starta ett FAQ-utkast som du publicerar själv.",
       "domainCount": "{count} domäner",
-      "usageDescription": "Se tilldelad Kompis Web-plan och svarsanvändning från Core. Den här sidan startar inget köp.",
+      "usageDescription": "Se tilldelad Kompis Web-plan och svarsanvändning. Den här sidan startar inget köp.",
       "siteScopeLabel": "Webbplats",
       "siteScopeHint": "Siffror och genvägar följer webbplatsen du väljer. Varje webbplats har egen FAQ och anslutning.",
       "appearanceSiteWorkspaceNote": "Utseendeutkast följer den valda webbplatsen. Premiumtemer för besökare låses upp med Design Pack för den webbplatsen efter bekräftad betalning."
@@ -8791,12 +8791,12 @@
       "attentionConnectionPending": "Domänverifiering för Kompis Web väntar fortfarande",
       "openInvoices": "Visa fakturor",
       "openSubscription": "Hantera prenumeration",
-      "openExplore": "Utforska produkter",
+      "openExplore": "Produktbutik",
       "openHelp": "Kunskapscenter",
       "bedriftDataUnavailable": "Status för Kompis Bedrift kunde inte läsas. Det är inte detsamma som att produkten är inaktiv.",
       "attentionEmptyTitle": "Allt är i ordning",
       "attentionEmptyDescription": "Inget behöver uppmärksamhet just nu.",
-      "attentionEmptyCta": "Utforska produkter",
+      "attentionEmptyCta": "Produktbutik",
       "loadErrorTitle": "Arbetsytan kunde inte laddas",
       "loadErrorDescription": "Något oväntat hände när Aipify förberedde ditt hem. Försök igen.",
       "retryLabel": "Försök igen",
@@ -8844,11 +8844,11 @@
         "appearanceConfigStatusLabel": "Konfigurationsstatus",
         "appearanceWriterStatusUnavailable": "Skrivare otillgänglig",
         "usageCard": "Granska svarsutrymme och återstående kapacitet utan att hitta på nollvärden.",
-        "appearanceInstallChromeCard": "Öppna Anslutning för att redigera startikon, ton och välkomststil för en verifierad domän — via befintliga Core-installationsinställningar.",
+        "appearanceInstallChromeCard": "Öppna Anslutning för att redigera startikon, ton och välkomststil för en verifierad domän — via befintliga installationsinställningar.",
         "appearanceWriterUnavailable": "Temaredigeraren är inte aktiverad",
-        "appearanceWriterBlockedBody": "Accentfärg och fri text-välkomst kan inte redigeras här ännu. Core-utseendeinställningar kräver separat ägargodkännande. Installationsutseende finns under Anslutning.",
+        "appearanceWriterBlockedBody": "Accentfärg och fri text-välkomst kan inte redigeras här ännu. Utseendeinställningar kräver separat ägargodkännande. Installationsutseende finns under Anslutning.",
         "appearancePreviewLocalTitle": "Lokala förhandsvisningsvärden",
-        "appearancePreviewLocalBody": "Förhandsvisning använder samma APP-schema (accent, välkomst, varumärke). Den ändrar inte den frysta publika besökarwidgeten förrän Core-publicering är godkänd.",
+        "appearancePreviewLocalBody": "Förhandsvisning använder samma APP-schema (accent, välkomst, varumärke). Den ändrar inte den frysta publika besökarwidgeten förrän publicering är godkänd.",
         "appearancePreviewAccentLabel": "Accent",
         "appearancePreviewWelcomeLabel": "Välkomst",
         "appearancePreviewBrandingLabel": "Varumärke",
@@ -8868,7 +8868,7 @@
         "appearanceProductOfAipify": "Product of Aipify",
         "appearanceEditorPublish": "Publicera",
         "appearanceEditorPublishing": "Publicerar…",
-        "appearancePublishBlocked": "Publicering är inte tillgänglig ännu. Utkast och besöksbindning hålls åtskilda tills Core-publicering är godkänd.",
+        "appearancePublishBlocked": "Publicering är inte tillgänglig ännu. Utkast och besöksbindning hålls åtskilda tills publicering är godkänd.",
         "appearanceLivePreviewTitle": "Live-förhandsvisning",
         "appearancePreviewDesktop": "Skrivbord",
         "appearancePreviewMobile": "Mobil",
@@ -9238,11 +9238,11 @@
       },
       "modulesEmptyTitle": "Inga moduler att visa ännu",
       "modulesEmptyDescription": "När produkter är tillgängliga för organisationen visas de här. Utforska katalogen för att se vad som finns.",
-      "modulesEmptyCta": "Utforska produkter",
+      "modulesEmptyCta": "Produktbutik",
       "ticketsCountsPartial": "Ärenderäkningar baseras på den inlästa listan och kan vara ofullständiga.",
       "attentionEmptyTitle": "Allt är i ordning",
       "attentionEmptyDescription": "Inget behöver uppmärksamhet just nu.",
-      "attentionEmptyCta": "Utforska produkter",
+      "attentionEmptyCta": "Produktbutik",
       "loadErrorTitle": "Dashboard kunde inte laddas",
       "loadErrorDescription": "Något oväntat hände när Aipify förberedde arbetsöversikten. Försök igen.",
       "retryLabel": "Försök igen"

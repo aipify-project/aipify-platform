@@ -6,7 +6,7 @@
       "businessPacks": "Business Packs",
       "operations": "Drift",
       "billing": "Fakturering",
-      "support": "Support",
+      "support": "Kundeservice",
       "account": "Konto",
       "appPlatform": "Plattform",
       "intelligence": "Intelligence",
@@ -34,7 +34,7 @@
       "businessPackSettings": "Innstillinger",
       "tasks": "Oppgaver",
       "workflows": "Arbeidsflyter",
-      "insights": "Insights",
+      "insights": "Innsikt",
       "subscription": "Abonnement",
       "paymentHistory": "Betalingshistorikk",
       "invoices": "Fakturaer",
@@ -50,62 +50,62 @@
       "connectedIntegrations": "Tilkoblede integrasjoner",
       "connectIntegration": "Koble til integrasjon",
       "apiAccess": "API-tilgang",
-      "executiveInsights": "Executive Insights",
+      "executiveInsights": "Ledelsesinnsikt",
       "followUps": "Oppfølginger",
       "decisionCenter": "Beslutningssenter",
-      "activityHistory": "Activity History",
+      "activityHistory": "Aktivitetshistorikk",
       "supportRequests": "Kundeservice",
-      "supportAssistant": "Aipify Companion",
-      "aipifyCompanion": "Aipify Companion",
-      "commandBrief": "Command Brief",
-      "successCenter": "Success Center",
+      "supportAssistant": "Kompis",
+      "aipifyCompanion": "Kompis",
+      "commandBrief": "Ledelsesoversikt",
+      "successCenter": "Suksessenter",
       "gettingStarted": "Kom i gang",
-      "capabilityCenter": "Capability Center",
+      "capabilityCenter": "Funksjonssenter",
       "goalsObjectives": "Mål og planer",
       "responsibilities": "Ansvarsområder",
-      "playbooks": "Playbooks",
-      "risks": "Risks",
-      "compliance": "Compliance",
+      "playbooks": "Arbeidsguider",
+      "risks": "Risiko",
+      "compliance": "Etterlevelse",
       "externalRelationships": "Eksterne relasjoner",
       "organizationalAssets": "Ressurser",
       "meetings": "Møter",
       "communications": "Kommunikasjon",
-      "continuity": "Continuity",
-      "learningImprovement": "Learning & Improvement",
-      "capacityWorkload": "Capacity & Workload",
-      "successValue": "Success & Value",
-      "strategyExecution": "Strategy",
-      "prioritizationEngine": "Prioritization",
-      "commitmentTracking": "Commitments",
-      "trustCulture": "Trust & Culture",
-      "intelligenceBriefings": "Intelligence Briefings",
+      "continuity": "Kontinuitet",
+      "learningImprovement": "Læring og forbedring",
+      "capacityWorkload": "Kapasitet og arbeidsbelastning",
+      "successValue": "Suksess og verdi",
+      "strategyExecution": "Strategi",
+      "prioritizationEngine": "Prioritering",
+      "commitmentTracking": "Forpliktelser",
+      "trustCulture": "Tillit og kultur",
+      "intelligenceBriefings": "Innsiktsbriefinger",
       "customerAcademy": "Aipify Academy",
-      "customerSuccess": "Customer Success",
-      "customerHealth": "Customer Health",
-      "momentum": "Momentum",
-      "resilience": "Resilience",
-      "executiveCompanion": "Executive Companion",
-      "abosCommandCenter": "Command Center",
-      "businessPackSuccess": "Success Center",
-      "businessPackRecommendations": "Recommendations",
-      "businessPackLifecycle": "Lifecycle Center",
-      "businessPackValue": "Value Center",
-      "businessPackCommandCenter": "Command Center",
-      "businessPackEcosystemIntelligence": "Ecosystem Intelligence",
-      "businessPackAutomation": "Automation Center",
-      "businessPackGovernance": "Governance Center",
-      "businessPackCompliance": "Compliance Center",
-      "businessPackExecutivePortfolio": "Executive Portfolio",
-      "enterpriseBenchmarking": "Enterprise Benchmarking",
-      "predictiveIntelligence": "Predictive Intelligence",
-      "scenarioPlanning": "Scenarioer og prognoser",
-      "executiveForesight": "Executive Foresight",
-      "strategicOpportunities": "Strategic Opportunities",
-      "organizationalForecasting": "Organizational Forecasting",
-      "enterpriseReadiness": "Enterprise Readiness",
-      "crossFunctionalIntelligence": "Cross-Functional Intelligence",
-      "intelligenceCommandCenter": "Intelligence Center",
-      "futureStatePlanning": "Future-State Planning",
+      "customerSuccess": "Kundesuksess",
+      "customerHealth": "Kundehelse",
+      "momentum": "Fremdrift",
+      "resilience": "Robusthet",
+      "executiveCompanion": "Ledelses-Kompis",
+      "abosCommandCenter": "Kommandosenter",
+      "businessPackSuccess": "Suksessenter",
+      "businessPackRecommendations": "Anbefalinger",
+      "businessPackLifecycle": "Livssyklus",
+      "businessPackValue": "Verdi",
+      "businessPackCommandCenter": "Kommandosenter",
+      "businessPackEcosystemIntelligence": "Økosysteminnsikt",
+      "businessPackAutomation": "Automatisering",
+      "businessPackGovernance": "Styring",
+      "businessPackCompliance": "Etterlevelse",
+      "businessPackExecutivePortfolio": "Ledelsesportefølje",
+      "enterpriseBenchmarking": "Virksomhetssammenligning",
+      "predictiveIntelligence": "Prediktiv innsikt",
+      "scenarioPlanning": "Scenarioplanlegging",
+      "executiveForesight": "Ledelsesfremsyn",
+      "strategicOpportunities": "Strategiske muligheter",
+      "organizationalForecasting": "Organisasjonsprognoser",
+      "enterpriseReadiness": "Virksomhetsberedskap",
+      "crossFunctionalIntelligence": "Tverrfaglig innsikt",
+      "intelligenceCommandCenter": "Innsiktskommandosenter",
+      "futureStatePlanning": "Fremtidsplanlegging",
       "marketplace": "Markedsplass",
       "risksCompliance": "Risiko og etterlevelse",
       "operationsCenter": "Driftssenter",
@@ -157,7 +157,7 @@
       "growthPartnersProducts": "Produkter",
       "growthPartnersLinks": "Salgslenker",
       "growthPartnersSalesPage": "Min landingsside",
-      "growthPartnersLeads": "Leads",
+      "growthPartnersLeads": "Potensielle kunder",
       "growthPartnersCustomers": "Mine kunder",
       "growthPartnersPipeline": "Mine salg",
       "growthPartnersCommissions": "Provisjon og utbetalinger",
@@ -357,16 +357,16 @@
         "subtitle": "Inviter kolleger og administrer organisasjonens team."
       },
       "notifications": {
-        "title": "Notifications",
-        "subtitle": "Operational alerts and updates for your organization."
+        "title": "Varsler",
+        "subtitle": "Driftsvarsler og oppdateringer for organisasjonen."
       },
       "rolesPermissions": {
-        "title": "Roles & Permissions",
-        "subtitle": "Organization roles and access controls for your team."
+        "title": "Roller og tilganger",
+        "subtitle": "Organisasjonsroller og tilgangsstyring for teamet."
       },
       "activityOverview": {
-        "title": "Activity Overview",
-        "subtitle": "Summary of recent team and operational activity."
+        "title": "Aktivitetsoversikt",
+        "subtitle": "Sammendrag av nylig team- og driftsaktivitet."
       },
       "installedBusinessPacks": {
         "title": "Installerte Business Packs",
@@ -377,20 +377,20 @@
         "subtitle": "Utforsk Business Packs tilgjengelig for abonnementet ditt."
       },
       "businessPackSettings": {
-        "title": "Business Pack Settings",
-        "subtitle": "Configure installed Business Pack modules."
+        "title": "Innstillinger for Business Packs",
+        "subtitle": "Konfigurer installerte Business Pack-moduler."
       },
       "tasks": {
-        "title": "Tasks",
-        "subtitle": "Operational tasks requiring your attention."
+        "title": "Oppgaver",
+        "subtitle": "Driftsoppgaver som krever oppmerksomhet."
       },
       "workflows": {
-        "title": "Workflows",
-        "subtitle": "Structured workflows for your organization operations."
+        "title": "Arbeidsflyter",
+        "subtitle": "Strukturerte arbeidsflyter for organisasjonens drift."
       },
       "insights": {
-        "title": "Insights",
-        "subtitle": "Operational insights and recommendations for your organization."
+        "title": "Innsikt",
+        "subtitle": "Driftsinnsikt og anbefalinger for organisasjonen."
       },
       "subscription": {
         "title": "Abonnement",
@@ -409,16 +409,16 @@
         "subtitle": "Sammenlign planer og oppgrader abonnementet."
       },
       "contactSupport": {
-        "title": "Contact Support",
-        "subtitle": "Reach Aipify support for help with your workspace."
+        "title": "Kontakt kundeservice",
+        "subtitle": "Kontakt Aipify kundeservice for hjelp med arbeidsområdet."
       },
       "supportHistory": {
-        "title": "Support History",
+        "title": "Kundeservicehistorikk",
         "subtitle": "Previous support requests and resolutions."
       },
       "profile": {
-        "title": "Profile",
-        "subtitle": "Your personal profile within the organization workspace."
+        "title": "Profil",
+        "subtitle": "Din personlige profil i organisasjonens arbeidsområde."
       },
       "preferences": {
         "title": "Innstillinger",
@@ -438,8 +438,8 @@
         "subtitle": "Se varsler, Companion-svar og elementer som krever oppmerksomhet."
       },
       "apiAccess": {
-        "title": "API Access",
-        "subtitle": "Organization API access principles — read-only by default, explicit scope approval, encrypted storage."
+        "title": "API-tilgang",
+        "subtitle": "Prinsipper for organisasjonens API-tilgang — som standard bare lesing, uttrykkelig godkjenning av omfang og kryptert lagring."
       }
     },
     "faq": {
@@ -8727,7 +8727,7 @@
       "knowledgeWindowNote": "Tallene gjelder de nyeste {minimum} FAQ-ene, ikke hele biblioteket.",
       "shortcutCreate": "Start et FAQ-utkast du publiserer selv.",
       "domainCount": "{count} domener",
-      "usageDescription": "Se tildelt Kompis Web-plan og svarbruk fra Core. Denne siden starter ikke et kjøp.",
+      "usageDescription": "Se tildelt Kompis Web-plan og svarbruk. Denne siden starter ikke et kjøp.",
       "siteScopeLabel": "Nettsted",
       "siteScopeHint": "Tall og snarveier følger nettstedet du velger. Hvert nettsted har egen FAQ og tilkobling.",
       "appearanceSiteWorkspaceNote": "Utseendeutkast følger valgt nettsted. Premium besøkstemaer låses opp med Design Pack for det nettstedet etter bekreftet betaling."
@@ -8787,12 +8787,12 @@
       "attentionConnectionPending": "Domeneverifisering for Kompis Web venter fortsatt",
       "openInvoices": "Se fakturaer",
       "openSubscription": "Administrer abonnement",
-      "openExplore": "Utforsk produkter",
+      "openExplore": "Produktbutikk",
       "openHelp": "Kunnskapssenter",
       "bedriftDataUnavailable": "Status for Kompis Bedrift kunne ikke leses. Det er ikke det samme som at produktet er inaktivt.",
       "attentionEmptyTitle": "Alt i orden",
       "attentionEmptyDescription": "Ingenting krever oppmerksomhet nå.",
-      "attentionEmptyCta": "Utforsk produkter",
+      "attentionEmptyCta": "Produktbutikk",
       "loadErrorTitle": "Arbeidsområdet kunne ikke lastes",
       "loadErrorDescription": "Noe uventet skjedde mens Aipify forberedte hjemmet ditt. Prøv igjen.",
       "retryLabel": "Prøv igjen",
@@ -8840,11 +8840,11 @@
         "appearanceConfigStatusLabel": "Konfigurasjonsstatus",
         "appearanceWriterStatusUnavailable": "Skriver utilgjengelig",
         "usageCard": "Se svarkvote og gjenværende kapasitet uten å finne opp nullverdier.",
-        "appearanceInstallChromeCard": "Åpne Tilkobling for å redigere startikon, tone og velkomststil for et verifisert domene — via eksisterende Core-installasjonsinnstillinger.",
+        "appearanceInstallChromeCard": "Åpne Tilkobling for å redigere startikon, tone og velkomststil for et verifisert domene — via eksisterende installasjonsinnstillinger.",
         "appearanceWriterUnavailable": "Temaeditor ikke aktivert",
-        "appearanceWriterBlockedBody": "Aksentfarge og fri tekst-velkomst kan ikke redigeres her ennå. Core-utseendeinnstillinger krever egen eiergodkjenning. Installasjonsutseende forblir under Tilkobling.",
+        "appearanceWriterBlockedBody": "Aksentfarge og fri tekst-velkomst kan ikke redigeres her ennå. Utseendeinnstillinger krever egen eiergodkjenning. Installasjonsutseende forblir under Tilkobling.",
         "appearancePreviewLocalTitle": "Lokale forhåndsvisningsverdier",
-        "appearancePreviewLocalBody": "Forhåndsvisning bruker samme APP-skjema (aksent, velkomst, merkevare). Den endrer ikke den frosne offentlige besøks-widgeten før Core-publisering er godkjent.",
+        "appearancePreviewLocalBody": "Forhåndsvisning bruker samme APP-skjema (aksent, velkomst, merkevare). Den endrer ikke den frosne offentlige besøks-widgeten før publisering er godkjent.",
         "appearancePreviewAccentLabel": "Aksent",
         "appearancePreviewWelcomeLabel": "Velkomst",
         "appearancePreviewBrandingLabel": "Merkevare",
@@ -8864,7 +8864,7 @@
         "appearanceProductOfAipify": "Product of Aipify",
         "appearanceEditorPublish": "Publiser",
         "appearanceEditorPublishing": "Publiserer…",
-        "appearancePublishBlocked": "Publisering er ikke tilgjengelig ennå. Utkast og besøksbinding holdes adskilt til Core-publisering er godkjent.",
+        "appearancePublishBlocked": "Publisering er ikke tilgjengelig ennå. Utkast og besøksbinding holdes adskilt til publisering er godkjent.",
         "appearanceLivePreviewTitle": "Live forhåndsvisning",
         "appearancePreviewDesktop": "Skrivebord",
         "appearancePreviewMobile": "Mobil",
@@ -9234,11 +9234,11 @@
       },
       "modulesEmptyTitle": "Ingen moduler å vise ennå",
       "modulesEmptyDescription": "Når produkter er tilgjengelige for organisasjonen, vises de her. Utforsk katalogen for å se hva som er tilgjengelig.",
-      "modulesEmptyCta": "Utforsk produkter",
+      "modulesEmptyCta": "Produktbutikk",
       "ticketsCountsPartial": "Saksantall er basert på den innlastede listen og kan være ufullstendige.",
       "attentionEmptyTitle": "Alt i orden",
       "attentionEmptyDescription": "Ingenting krever oppmerksomhet nå.",
-      "attentionEmptyCta": "Utforsk produkter",
+      "attentionEmptyCta": "Produktbutikk",
       "loadErrorTitle": "Dashboard kunne ikke lastes",
       "loadErrorDescription": "Noe uventet skjedde mens Aipify forberedte arbeidsoversikten. Prøv igjen.",
       "retryLabel": "Prøv igjen"
