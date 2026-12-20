@@ -57,6 +57,8 @@ export type AccountProfileView = {
   personalAddressCountry: string | null;
   /** Seller payout bank section on canonical profile. */
   sellerPayoutAvailable: boolean;
+  /** Customer subscription and invoice links. Hidden for seller-only accounts without a paid workspace. */
+  customerBillingLinksVisible: boolean;
   role: AccountProfileRole | null;
   roleSource: AccountProfileFieldSource;
   avatarUrl: string | null;

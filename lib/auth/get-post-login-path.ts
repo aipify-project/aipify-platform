@@ -3,8 +3,10 @@ import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
 import { resolveSellerApplyPostAuthDestination } from "@/lib/growth-partner-signup/application-resume";
 import {
   authUserHasActiveCustomerMembership,
+  authUserHasSellerPanelAccess,
   userHasCspPartnerAccess,
 } from "@/lib/certified-sales-partner/partner-access";
+import { SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
 import {
   CUSTOMER_PORTAL_ROUTE,
   PLATFORM_ADMIN_ROUTE,
@@ -62,8 +64,11 @@ export async function getPostLoginPath(
       return resolvePostLoginRedirectUrl(destination, host);
     }
 
-    if (await userHasCspPartnerAccess(supabase, user.id)) {
-      return resolvePostLoginRedirectUrl(PARTNERS_HOME, host);
+    if (
+      (await userHasCspPartnerAccess(supabase, user.id)) ||
+      (await authUserHasSellerPanelAccess(user.id))
+    ) {
+      return resolvePostLoginRedirectUrl(SELLER_PANEL_ROUTE, host);
     }
   }
 

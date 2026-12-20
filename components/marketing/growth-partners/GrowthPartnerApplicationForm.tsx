@@ -95,7 +95,7 @@ export default function GrowthPartnerApplicationForm({
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [referenceId, setReferenceId] = useState<string | null>(null);
-  const [redirectPath, setRedirectPath] = useState("/app/growth-partner");
+  const [redirectPath, setRedirectPath] = useState("/app/sales-partner");
   const [passwordValue, setPasswordValue] = useState("");
   const [passwordConfirmValue, setPasswordConfirmValue] = useState("");
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
@@ -209,6 +209,34 @@ export default function GrowthPartnerApplicationForm({
       cancelled = true;
     };
   }, [id]);
+
+  useEffect(() => {
+    if (!signedInEmail) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/marketing/growth-partner-application-status", {
+          credentials: "same-origin",
+        });
+        if (!res.ok || cancelled) return;
+        const json = (await res.json()) as { exists?: boolean; continuePath?: string };
+        if (json.exists) {
+          window.location.assign(
+            resolveSellerOnboardingContinueHref(
+              json.continuePath ?? "/app/sales-partner",
+              window.location.hostname,
+              locale,
+            ),
+          );
+        }
+      } catch {
+        /* stay on the form when status cannot be read */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [signedInEmail, locale]);
 
   useEffect(() => {
     if (!draftReady || !signedInEmail) return;
@@ -562,21 +590,26 @@ export default function GrowthPartnerApplicationForm({
       const looksLikeUuid =
         !!applicationReference &&
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(applicationReference);
-      const nextPath = result.redirectPath ?? "/app/growth-partner";
+      const nextPath = result.redirectPath ?? "/app/sales-partner";
       setReferenceId(looksLikeUuid ? null : applicationReference);
       setRedirectPath(nextPath);
       clearDraft();
       clearFormStartedAt();
       setStatus("success");
-      setOnboardingPhase("received");
-      trackEvent("growth_partner_signup", { country });
-      const remaining = remainingSellerOnboardingWaitMs(onboardingStartedAt);
-      if (remaining > 0) {
-        await new Promise((resolve) => setTimeout(resolve, remaining));
+      const alreadySubmitted = raw.idempotent === true;
+      if (!alreadySubmitted) {
+        setOnboardingPhase("received");
+        trackEvent("growth_partner_signup", { country });
+        const remaining = remainingSellerOnboardingWaitMs(onboardingStartedAt);
+        if (remaining > 0) {
+          await new Promise((resolve) => setTimeout(resolve, remaining));
+        }
+      } else {
+        setOnboardingOpen(false);
       }
       setOnboardingOpen(false);
       window.location.assign(
-        resolveSellerOnboardingContinueHref(nextPath, window.location.hostname),
+        resolveSellerOnboardingContinueHref(nextPath, window.location.hostname, locale),
       );
       window.setTimeout(() => {
         setOnboardingOpen(false);

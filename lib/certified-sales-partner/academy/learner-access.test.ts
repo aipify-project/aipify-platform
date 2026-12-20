@@ -37,4 +37,6 @@ test("blocked Aipify status does not globally deny a separate company membership
   assert.match(src, /membershipOnly/);
   assert.match(src, /loadSellerAuthorizedCompaniesForPanel/);
   assert.match(src, /aipifyBlocked/);
+  assert.match(src, /registryCancelled/);
+  assert.match(src, /publicSellerRegistryBlocksApproval/);
 });

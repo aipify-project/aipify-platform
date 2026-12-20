@@ -8037,7 +8037,7 @@
       "addressCountry": "Kraj (ISO)",
       "requestAddressCorrection": "Poproś o korektę adresu",
       "payoutTitle": "Dane do wypłaty",
-      "payoutBody": "Bezpieczne dane bankowe do ręcznych wypłat dla sprzedawców. Pełny numer konta nie jest pokazywany po zapisaniu.",
+      "payoutBody": "To są dane bankowe do wypłat prowizji. Nie są to dane do faktur klientów. Możesz je podać teraz; prawa sprzedaży i wypłat pozostają zamknięte do zatwierdzenia i certyfikacji.",
       "payoutUnavailable": "Dane do wypłaty są dostępne dla uprawnionych sprzedawców.",
       "countryStartTitle": "Marzysz o własnej firmie?",
       "countryStartBody": "Możesz korzystać z Aipify, nawet jeśli nie masz jeszcze zarejestrowanej firmy. Buddy pomoże znaleźć informacje, jak zacząć w Twoim kraju.",
@@ -8116,6 +8116,42 @@
       "loadErrorTitle": "Nie udało się wczytać panelu",
       "loadErrorDescription": "Wystąpił nieoczekiwany problem podczas przygotowania przeglądu pracy. Spróbuj ponownie.",
       "retryLabel": "Spróbuj ponownie"
+    },
+    "sellerApplication": {
+      "title": "Witamy w przestrzeni sprzedawcy",
+      "intro": "Wniosek został zapisany. Tutaj sprawdzisz status, przesłane dane firmy, konfigurację wypłat i postęp w Academy.",
+      "statusLabel": "Status wniosku",
+      "companyLabel": "Przesłane dane firmy",
+      "companyUnavailable": "Niedostępne",
+      "payoutTitle": "Dane do wypłaty prowizji",
+      "payoutBody": "Dodaj dane bankowe używane do wypłat prowizji. To nie jest konfiguracja faktur klientów i nie otwiera praw sprzedaży.",
+      "payoutCta": "Otwórz dane wypłaty",
+      "academyTitle": "Academy",
+      "academyBody": "Oczekujący wnioskodawcy mogą ukończyć autoryzowane szkolenie Academy przed zatwierdzeniem.",
+      "academyProgress": "Postęp w Academy: {progress}",
+      "academyCta": "Otwórz Academy",
+      "nextTitle": "Następny krok",
+      "nextPending": "Wniosek jest w trakcie weryfikacji. Ukończ szkolenie Academy i dodaj dane wypłaty, czekając na decyzję.",
+      "nextNeedsInformation": "Potrzebne są dodatkowe informacje. Otwórz pomoc i uzupełnij wymagane dane.",
+      "nextApproved": "Wniosek został zatwierdzony. Ukończ certyfikację, zanim sprzedaż produktów będzie mogła zostać otwarta.",
+      "nextCertified": "Certyfikacja jest ukończona. Prawa sprzedaży konkretnych produktów nadal zależą od pozostałych warunków handlowych.",
+      "cancelledTitle": "Rejestr sprzedawcy jest anulowany",
+      "cancelledBody": "Ten rejestr sprzedawcy pozostaje anulowany. Ta strona go nie przywraca, nie zatwierdza ani nie otwiera.",
+      "statuses": {
+        "pending": "Oczekuje na weryfikację",
+        "certification_required": "Wymagana certyfikacja",
+        "under_review": "W trakcie weryfikacji",
+        "needs_information": "Wymaga informacji",
+        "registered": "Zarejestrowany",
+        "applied": "Wniosek otrzymany",
+        "approved": "Zatwierdzony",
+        "active": "Aktywny",
+        "certified": "Certyfikowany",
+        "in_academy": "W Academy",
+        "rejected": "Odrzucony",
+        "suspended": "Zawieszony",
+        "cancelled": "Anulowany"
+      }
     }
   }
 }

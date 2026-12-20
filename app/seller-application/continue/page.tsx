@@ -3,13 +3,15 @@ import {
   buildSellerApplicationLoginUrl,
   buildSellerApplyMarketingAbsoluteUrl,
 } from "@/lib/growth-partner-signup/application-resume";
+import { withSellerJourneyLocale, SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
 import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
+import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-/** Sends authenticated applicants back to the public apply flow without entering the APP tenant shell. */
+/** Existing applications resume seller status. New applicants return to the public apply flow. */
 export default async function SellerApplicationContinuePage() {
   const locale = await getLocale();
   const supabase = await createClient();
@@ -17,6 +19,11 @@ export default async function SellerApplicationContinuePage() {
 
   if (!user) {
     redirect(buildSellerApplicationLoginUrl(locale));
+  }
+
+  const existing = await loadPublicSellerCanonicalProfile(user.id);
+  if (existing) {
+    redirect(withSellerJourneyLocale(SELLER_PANEL_ROUTE, locale));
   }
 
   redirect(buildSellerApplyMarketingAbsoluteUrl(locale));

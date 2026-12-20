@@ -6,7 +6,10 @@
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-access";
+import {
+  authUserHasSellerPanelAccess,
+  userHasCspPartnerAccess,
+} from "@/lib/certified-sales-partner/partner-access";
 import { readTenantCommercialLicenseForOwner } from "./commercial-license-read";
 
 export type SalesPartnerNavAccessSource =
@@ -34,8 +37,10 @@ export async function resolveSalesPartnerNavAccess(
   authUserId: string,
   tenantId: string | null | undefined,
 ): Promise<SalesPartnerNavAccess> {
-  const growthAuthorized =
+  const sellingAuthorized =
     (await userHasCspPartnerAccess(supabase, authUserId).catch(() => false)) === true;
+  const growthAuthorized =
+    sellingAuthorized || (await authUserHasSellerPanelAccess(authUserId).catch(() => false));
 
   let commercialAuthorized = false;
   if (tenantId) {

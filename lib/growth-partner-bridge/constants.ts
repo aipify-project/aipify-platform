@@ -22,4 +22,4 @@ export const UNIFIED_SELLER_BRIDGE_RPC = {
 export const CSP_SELLER_EXISTS_CODE = "csp_seller_exists" as const;
 export const GROWTH_PARTNER_EXISTS_CODE = "growth_partner_exists" as const;
 
-export const PARTNERS_PORTAL_REDIRECT = "/partners" as const;
+export const PARTNERS_PORTAL_REDIRECT = "/app/sales-partner" as const;

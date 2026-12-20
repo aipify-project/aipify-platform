@@ -36,9 +36,12 @@ import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 import { createClient } from "@/lib/supabase/server";
 import {
   isPersonalWorkspaceSurface,
+  isSalesPartnerInviteAcceptSurface,
   isSellerAppSurface,
   resolveAppLayoutBranch,
 } from "@/lib/tenant/resolve-app-layout-branch";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
+import { publicSellerCancelledRegistryStatusAccess } from "@/lib/platform/public-seller-canonical-csp";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import { bindRegistrationAttribution } from "@/lib/registration/bind-registration-attribution";
 import {
@@ -172,18 +175,41 @@ export default async function AppLayout({
     redirect("/platform");
   }
 
-  if (layoutBranch === "personal" && !isSellerAppSurface(requestPathname)) {
+  let sellerPanelAllowed = false;
+  let academyLearnerAllowed = false;
+  let cancelledSellerStatusVisible = false;
+  if (sessionUser) {
     const sellerAccess = await resolveCommercialPanelAccess({
       prefer: "auto",
       includeMembershipSummary: false,
     });
-    if (sellerAccess.kind === "allowed") {
-      redirect("/app/sales-partner");
+    sellerPanelAllowed = sellerAccess.kind === "allowed";
+    if (!sellerPanelAllowed) {
+      cancelledSellerStatusVisible = await publicSellerCancelledRegistryStatusAccess(sessionUser.id);
+      academyLearnerAllowed = (
+        await resolveAcademyLearnerAccess({ supabase, authUserId: sessionUser.id })
+      ).allowed;
     }
   }
 
+  const sellerStatusSurface = sellerPanelAllowed || cancelledSellerStatusVisible;
+
+  if (
+    (layoutBranch === "personal" || layoutBranch === "bootstrap") &&
+    sellerStatusSurface &&
+    !isSellerAppSurface(requestPathname)
+  ) {
+    redirect("/app/sales-partner");
+  }
+
+  const sellerNeedsAppShell =
+    layoutBranch !== "shell" &&
+    (sellerStatusSurface ||
+      academyLearnerAllowed ||
+      isSalesPartnerInviteAcceptSurface(requestPathname));
+
   const salesPartnerGuestSurface =
-    isSellerAppSurface(requestPathname) && layoutBranch !== "shell";
+    isSellerAppSurface(requestPathname) && layoutBranch !== "shell" && !sellerNeedsAppShell;
   const personalGuestSurface =
     layoutBranch === "personal" && isPersonalWorkspaceSurface(requestPathname);
   const personalWorkspaceLabels = {
@@ -253,7 +279,7 @@ export default async function AppLayout({
     openSellerApplication: t("shell.licenseSidebar.openSellerApplication"),
   };
 
-  if (layoutBranch === "shell") {
+  if (layoutBranch === "shell" || sellerNeedsAppShell) {
     // Isolate secondary reads: one failed helper must not wipe an already-resolved capability nav.
     const [capabilityResult, accessResult, activationResult, featureAccessResult, dynamicResult] =
       await Promise.allSettled([
@@ -322,6 +348,18 @@ export default async function AppLayout({
       activeProduct = presented.activeProduct;
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
 
+      if (sellerNeedsAppShell && sellerPanelAllowed) {
+        const sellerPresented = presentAppNavFromCapabilities(capabilityBundle, t, {
+          salesPartnerAuthorized: true,
+          growthPartnersAuthorized: true,
+          merchantSellerAuthorized: capabilityBundle.merchantSellerAuthorized === true,
+        });
+        navGroups = sellerPresented.navGroups;
+        navConfig = sellerPresented.navConfig;
+        mobileNavIds = sellerPresented.mobileNavIds;
+        navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
+      }
+
       showActivationBanner =
         activationGates.found === true &&
         (activationGates.items?.some((item) =>
@@ -372,6 +410,16 @@ export default async function AppLayout({
       mobileNavIds = closed.mobileNavIds;
       activeProduct = closed.activeProduct;
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
+      if (sellerNeedsAppShell && sellerPanelAllowed) {
+        const sellerPresented = presentAppNavFromCapabilities(closedBundle, t, {
+          salesPartnerAuthorized: true,
+          growthPartnersAuthorized: true,
+        });
+        navGroups = sellerPresented.navGroups;
+        navConfig = sellerPresented.navConfig;
+        mobileNavIds = sellerPresented.mobileNavIds;
+        navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
+      }
     }
   }
 
@@ -384,9 +432,9 @@ export default async function AppLayout({
     <CustomerPortalGuard loadingLabel={t("common.loadingState.preparingContent")}>
       <TwoFactorSessionGate loadingLabel={t("common.loadingState.preparingContent")}>
       {salesPartnerGuestSurface ? (
-        <div className="min-h-screen bg-[#F7F6F3]">{children}</div>
-      ) : layoutBranch === "personal" ? (
-        <div className="min-h-screen bg-[#F7F6F3]">
+        <div className="min-h-screen bg-aipify-canvas">{children}</div>
+      ) : layoutBranch === "personal" && !sellerNeedsAppShell ? (
+        <div className="min-h-screen bg-aipify-canvas">
           {personalGuestSurface &&
           (requestPathname.startsWith("/app/store") ||
             requestPathname === "/app/profile" ||
@@ -408,7 +456,7 @@ export default async function AppLayout({
             locale={locale}
           />
         </div>
-      ) : layoutBranch === "bootstrap" ? (
+      ) : layoutBranch === "bootstrap" && !sellerNeedsAppShell ? (
         <AppTenantBootstrapSurface state={bootstrapState} labels={bootstrapLabels} />
       ) : (
       <DashboardProfileProvider>

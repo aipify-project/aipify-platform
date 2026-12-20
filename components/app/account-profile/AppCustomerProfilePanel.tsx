@@ -141,9 +141,16 @@ export function AppCustomerProfilePanel({
   };
 
   const relationshipLinks = [
-    { href: view.links.subscription, label: labels.openSubscription },
+    ...(view.customerBillingLinksVisible
+      ? [
+          { href: view.links.subscription, label: labels.openSubscription },
+          { href: view.links.invoices, label: labels.openInvoices },
+        ]
+      : []),
     { href: view.links.license, label: labels.openLicense },
-    { href: view.links.invoices, label: labels.openInvoices },
+    ...(view.sellerPayoutAvailable
+      ? [{ href: "/app/profile?tab=payout", label: labels.tabPayout }]
+      : []),
   ];
   const securityLinks = [
     {

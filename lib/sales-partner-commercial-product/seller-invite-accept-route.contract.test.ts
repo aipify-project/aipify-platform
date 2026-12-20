@@ -60,8 +60,8 @@ assert.match(layout, /getAuthenticatedUserFromSession/);
 
 const appLayout = readFileSync(join(process.cwd(), "app/app/layout.tsx"), "utf8");
 assert.match(appLayout, /salesPartnerGuestSurface/);
-assert.match(appLayout, /isSalesPartnerAppSurface/);
-assert.match(appLayout, /isGrowthPartnerAppSurface/);
+assert.match(appLayout, /isSellerAppSurface/);
+assert.match(appLayout, /sellerNeedsAppShell/);
 
 const sellersApi = readFileSync(
   join(process.cwd(), "app/api/app/sales-partner/sellers/route.ts"),

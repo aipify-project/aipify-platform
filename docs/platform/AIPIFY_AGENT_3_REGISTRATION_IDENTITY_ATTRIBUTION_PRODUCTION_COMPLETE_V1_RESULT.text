@@ -105,12 +105,30 @@ LIVE OWNER TEST
 One consolidated Production journey, after ordinary deploy:
 1. Open https://aipify.ai/start and create a free account with optional company and website. If email confirmation is required, confirm and sign in. Expected: APP opens without a hanging dialog, welcome shows next steps, submitted name/company remain, Kompis Web Free is active, missing website is guidance.
 2. Reload the same account. Expected: the same customer, license, and submitted profile remain.
-3. Open https://aipify.ai/growth-partners#apply and submit one seller application with the required company details. Expected: progress dialog closes, seller status opens, application reference is visible.
-4. Open https://app.aipify.ai/platform/sellers and the Platform notification bell. Expected: the same application and reference appear once.
-5. Open Platform customer overview for the free account. Expected: the real free customer relationship is visible.
+3. Open https://aipify.ai/growth-partners#apply while signed in as the existing applicant. Expected: the current application status opens on https://app.aipify.ai/app/sales-partner without replaying the progress dialog, paid workspace wizard, invoice page, or legacy Operations Center. The existing Production registry remains cancelled and is shown as cancelled.
+4. Open https://app.aipify.ai/app/profile?tab=payout only for an eligible pending or approved seller. Expected: commission payout bank details, not customer invoices.
+5. Open https://app.aipify.ai/platform/sellers and the Platform notification bell. Expected: the same application and reference appear once.
+6. Open Platform customer overview for the free account. Expected: the real free customer relationship is visible.
 Do not create extra Production test accounts for individual components.
 
 PROTECTED
 No additional Production SQL is requested for these four unchanged candidates.
 GP public-link certification gate, Agent 1 decide/link-gate, public checkout activation, merchant writes, and employee invite mail remain unapplied.
 Production seller signup still requires company name and registered-business confirmation in the live Core writer. That remains a protected SQL gate and was not changed in this ordinary pass.
+
+P0 SELLER JOURNEY REPAIR
+Owner Production QA failed because seller applicants were sent to customer invoice details, the paid workspace wizard, a hanging application dialog, and the legacy Growth Partner Operations Center.
+Ordinary corrections on this branch:
+- Seller continue, signup success, and legacy /app/growth-partner, /app/growth-partner-operations, and /partners links open the canonical APP seller panel.
+- Seller-only and pending applicants receive the APP shell without a paid workspace.
+- Pending applicants see application status, submitted company details, commission payout setup, Academy progress, and the next action.
+- Bank details use /app/profile?tab=payout and are explained as commission payout details, not customer invoices.
+- Existing applications resume their current status and do not replay the onboarding dialog.
+- Approval, certification, and product-specific sales rights stay separate. Pending applicants keep authorized Academy access.
+- The cancelled seller registry remains cancelled. It is not restored, approved, or given Academy or payout rights.
+Read-only Production check: one public seller application exists, partner status certification_required, registry cancelled and marked removed. That cancelled state is preserved.
+Staging read-only check: 0 public seller applications and 8 selling CSP partners. Authenticated Staging seller journeys remain unverified in this pass because no Staging applicant fixture or owner session was used.
+No Production SQL was reapplied. No Production test account, email, or payment was created.
+OVERALL_COMPLETE remains false.
+OWNER_E2E remains PENDING.
+Authenticated Staging and Production seller journeys are not declared complete from typecheck, CI, or deployment Ready.

@@ -3,8 +3,9 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 
 /**
- * Partner statuses that may enter the seller portal (`/partners`).
- * Pending / rejected / suspended / terminated must never unlock the seller shell.
+ * Partner statuses that may sell through the seller portal.
+ * Pending applicants use the panel allowlist below. Rejected / suspended /
+ * terminated must never unlock selling rights.
  */
 export const CSP_PARTNER_PORTAL_ALLOWED_STATUSES = [
   "approved",
@@ -19,6 +20,27 @@ export function isCspPartnerPortalStatusAllowed(status: unknown): status is CspP
   return (
     typeof status === "string" &&
     (CSP_PARTNER_PORTAL_ALLOWED_STATUSES as readonly string[]).includes(status)
+  );
+}
+
+/**
+ * Pending applicants may enter the seller panel, Academy, and payout setup.
+ * This does not grant approval, certification, or product-specific sales rights.
+ */
+export const CSP_PARTNER_PANEL_ALLOWED_STATUSES = [
+  ...CSP_PARTNER_PORTAL_ALLOWED_STATUSES,
+  "applied",
+  "pending",
+  "registered",
+  "under_review",
+  "needs_information",
+  "certification_required",
+] as const;
+
+export function isCspPartnerPanelStatusAllowed(status: unknown): boolean {
+  return (
+    typeof status === "string" &&
+    (CSP_PARTNER_PANEL_ALLOWED_STATUSES as readonly string[]).includes(status)
   );
 }
 
@@ -114,6 +136,65 @@ export async function partnerAuthUserHasActiveCustomerMembership(
  * Growth Portal membership (legacy) is authoritative only when Core returns has_access=true
  * for an active growth role. Customer company membership alone must never imply this.
  */
+const PANEL_PUBLIC_STATUSES = new Set([
+  "certification_required",
+  "pending",
+  "registered",
+  "under_review",
+  "needs_information",
+  "applied",
+  "approved",
+  "certified",
+  "active",
+]);
+const BLOCKED_PUBLIC_STATUSES = new Set([
+  "suspended",
+  "rejected",
+  "revoked",
+  "cancelled",
+  "inactive",
+]);
+const BLOCKED_REGISTRY = new Set(["cancelled", "archived", "suspended", "deleted"]);
+
+/**
+ * Pending or approved public applicants may open the seller panel.
+ * Cancelled registry rows stay closed. Sales rights stay separate.
+ */
+export async function authUserHasSellerPanelAccess(authUserId: string): Promise<boolean> {
+  if (!authUserId) return false;
+  const cspStatus = await fetchCspPartnerStatusForAuthUser(authUserId);
+  if (isCspPartnerPanelStatusAllowed(cspStatus)) return true;
+  if (cspStatus && !isCspPartnerPanelStatusAllowed(cspStatus)) return false;
+
+  try {
+    const admin = createServiceRoleClient();
+    const { data, error } = await admin
+      .from("growth_partner_app_profiles")
+      .select("organization_id, partner_status")
+      .eq("auth_user_id", authUserId)
+      .maybeSingle();
+    if (error || !data) return false;
+    const status = typeof data.partner_status === "string" ? data.partner_status.trim().toLowerCase() : "";
+    if (!status || BLOCKED_PUBLIC_STATUSES.has(status) || !PANEL_PUBLIC_STATUSES.has(status)) {
+      return false;
+    }
+    const organizationId = typeof data.organization_id === "string" ? data.organization_id : null;
+    if (!organizationId) return PANEL_PUBLIC_STATUSES.has(status) && !BLOCKED_PUBLIC_STATUSES.has(status);
+    const customer = await admin
+      .from("customers")
+      .select("status, company_name")
+      .eq("id", organizationId)
+      .maybeSingle();
+    const customerStatus = typeof customer.data?.status === "string" ? customer.data.status : null;
+    const companyName = typeof customer.data?.company_name === "string" ? customer.data.company_name : "";
+    if (companyName.startsWith("[removed]")) return false;
+    if (BLOCKED_REGISTRY.has((customerStatus ?? "").trim().toLowerCase())) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function isGrowthPortalAccessGranted(raw: unknown): boolean {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
   const row = raw as Record<string, unknown>;

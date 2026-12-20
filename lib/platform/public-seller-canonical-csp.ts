@@ -29,6 +29,7 @@ export type PublicSellerCanonicalProfile = {
   primaryLinkSlug: string | null;
   customerStatus: string | null;
   customerMarkedRemoved: boolean;
+  trainingProgressPct: number | null;
 };
 
 function asText(value: unknown): string | null {
@@ -45,7 +46,7 @@ export async function loadPublicSellerCanonicalProfile(
     const { data, error } = await admin
       .from("growth_partner_app_profiles")
       .select(
-        "id, auth_user_id, organization_id, full_name, country, company_name, partner_status, certification_status, primary_link_slug",
+        "id, auth_user_id, organization_id, full_name, country, company_name, partner_status, certification_status, primary_link_slug, training_progress_pct",
       )
       .eq("auth_user_id", userId)
       .maybeSingle();
@@ -77,6 +78,10 @@ export async function loadPublicSellerCanonicalProfile(
       primaryLinkSlug: asText(data.primary_link_slug),
       customerStatus,
       customerMarkedRemoved,
+      trainingProgressPct:
+        typeof data.training_progress_pct === "number" && Number.isFinite(data.training_progress_pct)
+          ? Math.max(0, Math.min(100, Math.floor(data.training_progress_pct)))
+          : null,
     };
   } catch {
     return null;
@@ -88,12 +93,45 @@ export function publicSellerRegistryEligible(profile: PublicSellerCanonicalProfi
   return !publicSellerRegistryBlocksApproval(profile.customerStatus, profile.customerMarkedRemoved);
 }
 
+/** Cancelled or removed registry stays visible as cancelled. It is not restored. */
+export function publicSellerRegistryCancelled(profile: PublicSellerCanonicalProfile): boolean {
+  return Boolean(profile.organizationId && !publicSellerRegistryEligible(profile));
+}
+
+export async function publicSellerCancelledRegistryStatusAccess(
+  authUserId: string,
+): Promise<boolean> {
+  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  return Boolean(profile && publicSellerRegistryCancelled(profile));
+}
+
 export async function publicSellerApprovedPortalAccess(authUserId: string): Promise<boolean> {
   const profile = await loadPublicSellerCanonicalProfile(authUserId);
   if (!profile) return false;
   if (!publicSellerRegistryEligible(profile)) return false;
   if (BLOCKED_PUBLIC.has((profile.partnerStatus ?? "").toLowerCase())) return false;
   return publicSellerProgramApproved(profile.partnerStatus);
+}
+
+/**
+ * Pending public applicants may open the seller panel, Academy, and payout setup.
+ * Cancelled or removed registry rows stay closed. Sales rights stay separate.
+ */
+export async function publicSellerApplicantPanelAccess(authUserId: string): Promise<boolean> {
+  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  if (!profile) return false;
+  if (profile.organizationId && !publicSellerRegistryEligible(profile)) return false;
+  const status = (profile.partnerStatus ?? "").toLowerCase();
+  if (BLOCKED_PUBLIC.has(status)) return false;
+  if (publicSellerProgramApproved(profile.partnerStatus)) return publicSellerRegistryEligible(profile);
+  return (
+    status === "certification_required" ||
+    status === "pending" ||
+    status === "registered" ||
+    status === "under_review" ||
+    status === "needs_information" ||
+    status === "applied"
+  );
 }
 
 async function loadCspPartner(authUserId: string): Promise<{ id: string; status: string } | null> {

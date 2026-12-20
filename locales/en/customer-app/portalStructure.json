@@ -9022,7 +9022,7 @@
       "addressCountry": "Country (ISO)",
       "requestAddressCorrection": "Request address correction",
       "payoutTitle": "Payout details",
-      "payoutBody": "Secure bank details for manual seller settlements. Full account numbers are never shown after save.",
+      "payoutBody": "These are bank details for commission payments. They are not customer invoice details. You can add them now; sales and payout rights stay closed until approval and certification.",
       "payoutUnavailable": "Payout details are available for authorized sellers.",
       "countryStartTitle": "Dreaming of starting your own business?",
       "countryStartBody": "You can use Aipify even if you have not registered a business yet. Buddy helps you find information about how to get started in your country.",
@@ -9101,6 +9101,42 @@
       "loadErrorTitle": "Dashboard could not be loaded",
       "loadErrorDescription": "Something unexpected happened while preparing your work overview. Please try again.",
       "retryLabel": "Try again"
+    },
+    "sellerApplication": {
+      "title": "Welcome to your seller workspace",
+      "intro": "Your application is saved. Review the status, submitted company details, payout setup, and Academy progress here.",
+      "statusLabel": "Application status",
+      "companyLabel": "Submitted company details",
+      "companyUnavailable": "Unavailable",
+      "payoutTitle": "Commission payout details",
+      "payoutBody": "Add the bank details used for commission payments. This is not customer invoice setup, and it does not open sales rights.",
+      "payoutCta": "Open payout details",
+      "academyTitle": "Academy",
+      "academyBody": "Pending applicants can complete authorized Academy training before approval.",
+      "academyProgress": "Academy progress: {progress}",
+      "academyCta": "Open Academy",
+      "nextTitle": "Next step",
+      "nextPending": "Your application is under review. Complete Academy training and add commission payout details while you wait.",
+      "nextNeedsInformation": "More information is needed. Open support and update the requested details.",
+      "nextApproved": "Your application is approved. Complete certification before product sales can open.",
+      "nextCertified": "Certification is complete. Product-specific sales rights still follow the remaining commercial gates.",
+      "cancelledTitle": "Seller registry is cancelled",
+      "cancelledBody": "This seller registry remains cancelled. It is not restored, approved, or opened from this page.",
+      "statuses": {
+        "pending": "Pending review",
+        "certification_required": "Certification required",
+        "under_review": "Under review",
+        "needs_information": "Needs information",
+        "registered": "Registered",
+        "applied": "Application received",
+        "approved": "Approved",
+        "active": "Active",
+        "certified": "Certified",
+        "in_academy": "In Academy",
+        "rejected": "Rejected",
+        "suspended": "Suspended",
+        "cancelled": "Cancelled"
+      }
     }
   }
 }

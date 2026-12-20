@@ -19,6 +19,7 @@ import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/marketing/analytics";
 import { usePublicFormGuard } from "@/lib/public-forms/use-public-form-guard";
 import type { HumanVerificationLabels } from "@/lib/system-notice/types";
+import { canonicalizeSellerJourneyPath } from "@/lib/growth-partner-signup/canonical-seller-destination";
 
 export type GrowthPartnersSignupLabels = {
   title: string;
@@ -143,7 +144,7 @@ export default function GrowthPartnersSignupForm({ labels, verificationLabels, i
       } catch {
         // Analytics must never block signup UX.
       }
-      router.push(result.redirectPath ?? "/app/growth-partner");
+      router.push(canonicalizeSellerJourneyPath(result.redirectPath ?? "/app/sales-partner"));
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : labels.errorGeneric);
