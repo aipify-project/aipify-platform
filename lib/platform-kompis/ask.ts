@@ -78,11 +78,15 @@ import { reasonAuthenticatedKompisAsk } from "./grounded-ask-reasoner";
 import { resolvePlatformKompisPageTitle } from "./labels";
 import { formatKompisTrustedLocalClock } from "./trusted-local-clock";
 import {
+  buildAcademyStartEvidence,
+  buildAppDeniedLifetimeLicenseCustomersEvidence,
+  buildAppDeniedPlatformSellerCountsEvidence,
   buildEcommerceHelpEvidence,
   buildExtraDomainPricingEvidence,
   buildKompisWebPlanDiffEvidence,
   buildLifetimeLicenseCustomersEvidence,
   buildWebVsBedriftEvidence,
+  isAcademyStartQuery,
   isEcommerceHelpQuery,
   isExtraDomainPricingQuery,
   isKompisWebPlanDiffQuery,
@@ -97,6 +101,7 @@ import {
   loadPlatformCommercialCatalogEvidence,
   loadPlatformSellerCountsEvidence,
   loadSellerPartnerEvidence,
+  preferAuthorizedLiveDraft,
   preferSellerAuthorizedDraft,
   type LiveEvidencePack,
 } from "./authorized-live-evidence";
@@ -524,6 +529,11 @@ export async function askPlatformKompis(
 
   if (platformAdminSurface && input.supabase && isPlatformSellerCountsQuery(message)) {
     liveEvidencePack = await loadPlatformSellerCountsEvidence(input.supabase, answerLocale);
+  } else if (!platformAdminSurface && isPlatformSellerCountsQuery(message)) {
+    liveEvidencePack = buildAppDeniedPlatformSellerCountsEvidence(
+      answerLocale,
+      input.scope.workspace,
+    );
   } else if (
     platformAdminSurface &&
     input.supabase &&
@@ -543,8 +553,10 @@ export async function askPlatformKompis(
     isKompisWebPlanDiffQuery(message)
   ) {
     liveEvidencePack = buildKompisWebPlanDiffEvidence(answerLocale);
-  } else if (platformAdminSurface && isLifetimeLicenseCustomersQuery(message)) {
-    liveEvidencePack = buildLifetimeLicenseCustomersEvidence(answerLocale);
+  } else if (isLifetimeLicenseCustomersQuery(message)) {
+    liveEvidencePack = platformAdminSurface
+      ? buildLifetimeLicenseCustomersEvidence(answerLocale)
+      : buildAppDeniedLifetimeLicenseCustomersEvidence(answerLocale, input.scope.workspace);
   } else if (
     (input.scope.workspace === "app" || input.scope.workspace === "public") &&
     isExtraDomainPricingQuery(message)
@@ -655,6 +667,12 @@ export async function askPlatformKompis(
         preferredActionKeys = partnerLive.actionKeys;
       }
     }
+  } else if (!liveEvidencePack && isAcademyStartQuery(message)) {
+    liveEvidencePack = buildAcademyStartEvidence(answerLocale, input.scope.workspace);
+    liveNaturalAnswer = liveEvidencePack.naturalDraft;
+    if (liveEvidencePack.actionKeys.length > 0) {
+      preferredActionKeys = liveEvidencePack.actionKeys;
+    }
   } else if (
     (input.scope.workspace === "growth_partner" ||
       input.scope.workspace === "merchant_sales_partner") &&
@@ -708,7 +726,12 @@ export async function askPlatformKompis(
         t: input.t,
         locale: answerLocale,
       });
-      if (liveEvidencePack?.sourceId !== "seller-partner-overview") {
+      if (
+        liveEvidencePack?.sourceId !== "seller-partner-overview" &&
+        liveEvidencePack?.sourceId !== "denied-platform-seller-counts" &&
+        liveEvidencePack?.sourceId !== "denied-lifetime-licenses" &&
+        liveEvidencePack?.sourceId !== "academy-start"
+      ) {
         preferredActionKeys = catalogEvidence.actionKeys;
       }
     } catch {
@@ -849,15 +872,26 @@ export async function askPlatformKompis(
       kind: "faq",
       href: "/platform/knowledge",
     }));
-    const coreSources: PlatformKompisAskSource[] = (answerBody.sources ?? []).map((source) => {
-      const raw = source as { id: string; label: string; kind: string; href?: string };
-      return {
-        id: raw.id,
-        label: sanitizeKompisSourceLabel(raw.label, sourceFallback),
-        kind: raw.kind,
-        href: safeInternalHref(raw.href) ?? safeInternalHref(raw.id),
-      };
-    });
+    const coreSources: PlatformKompisAskSource[] = (answerBody.sources ?? [])
+      .map((source) => {
+        const raw = source as { id: string; label: string; kind: string; href?: string };
+        return {
+          id: raw.id,
+          label: sanitizeKompisSourceLabel(raw.label, sourceFallback),
+          kind: raw.kind,
+          href: safeInternalHref(raw.href) ?? safeInternalHref(raw.id),
+        };
+      })
+      .filter((source) => {
+        if (!liveEvidencePack) return true;
+        const id = source.id.toLowerCase();
+        const label = (source.label ?? "").toLowerCase();
+        if (id === "knowledge-gap" || id === "grounded-live-gap") return false;
+        if (id.includes("api-key") || label.includes("api key") || label.includes("api-nøkkel")) {
+          return false;
+        }
+        return true;
+      });
 
     const videoRecommendations = attachKompisKnowledgeVideosToAsk({
       scope: input.scope,
@@ -935,7 +969,7 @@ export async function askPlatformKompis(
         (/ikke tilgang|dessverre ikke|could not find|ingen god nok|do not have access|don't have access/i.test(
           answer,
         ) ||
-          preferSellerAuthorizedDraft(answer, liveEvidencePack))
+          preferAuthorizedLiveDraft(answer, liveEvidencePack))
       ) {
         answer = sanitizeKompisAnswerText(liveEvidencePack.naturalDraft);
       }

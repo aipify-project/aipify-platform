@@ -87,6 +87,7 @@ export async function POST(request: NextRequest) {
       "settings",
       // Product store titles for APP commercial / entitlement answers.
       "customerCatalog",
+      "navigation",
     ]);
     const t = createTranslator({ ...dict, customerApp: customerAppDict.customerApp });
 

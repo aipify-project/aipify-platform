@@ -3,18 +3,20 @@ AIPIFY_AGENT_1_KOMPIS_CORE_BEDRIFT_INTERACTIVE_WORKSPACE_BOOKING_READINESS_V3
 RESULT — implementation in progress; OVERALL_COMPLETE=false
 
 Repo: aipify-project/aipify-platform
-Branch: agent1/kompis-app-seller-source-actions
-Worktree: isolated from origin/main after #1269 / #1270
+Branch: agent1/kompis-app-denied-platform-facts
+Worktree: isolated from origin/main after #1271 / #1266
 #1262 merge SHA: b4a612b3b233d3a7b44617612e0f6271c21e8b43
 #1263 merge SHA: 252665c85c73bcdbdeff40e47400bc2eacc1070d
 #1265 merge SHA: 8be62648b91efbe69646e22b07ad10ecaecddc4f
 #1268 merge SHA: 31749dc2ff5f6ec503aa552abb97dbc7c08b5588
 #1269 merge SHA: 09fca58ae78012ac9bcb5d111e963b973fb78a93
+#1271 merge SHA: 8d28f6efd6c4e5002a598315b181dd0bf6df9d54
 PR: https://github.com/aipify-project/aipify-platform/pull/1262 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1263 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1265 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1268 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1269 (merged)
+PR: https://github.com/aipify-project/aipify-platform/pull/1271 (merged)
 Follow-up: calendar timezone/month-week-day navigation, gallery prev/next,
 Bedrift help-today questions, document file name/preview link.
 Follow-up: personal APP Kompis ask without a company workspace.
@@ -24,6 +26,9 @@ Follow-up: payout timing returns approved Aipify earning rules even when
 the personal account has no seller catalog; eligible/commission stay honest.
 Follow-up: Academy questions stay on knowledge retrieval; payout answers
 keep seller apply actions and a single source label.
+Follow-up: APP/public/partner asks for platform seller counts and lifetime
+customer lookup fail closed with honest drafts; Academy start stays on the
+learner path without Command Center / ABOS routing.
 Seller V5 owner E2E: preserved, not reopened
 Booking module: NOT started
 Frozen Website Kompis Public Chain: untouched
@@ -82,6 +87,13 @@ Missing runtime links found and repaired in ordinary code:
      overwrote payout action keys, and the same seller source was listed twice.
      Academy asks now require a seller cue. Seller overview keeps its own
      actions. Duplicate source ids are collapsed.
+  9. Personal APP asks for platform seller counts and lifetime customer
+     lookup withheld numbers, but the model invented Bedrift team admin and
+     API-key next steps/sources. Academy start also invented Command Center /
+     Companion / ABOS language. Non-platform workspaces now attach fail-closed
+     drafts, keep honest license/Academy actions, and drop knowledge-gap /
+     API-key sources when those packs are attached. Academy engine 403 repair
+     stays with Agent 7.
 
 Original knowledge coverage:
   Core retrieval still uses companion-platform-knowledge search + authorized
@@ -107,10 +119,15 @@ Original knowledge coverage:
     - Payout: approved earning rules LIVE in API and Kompis dock.
     - Standard vs Pro still 600 / 6000.
     - Unauthenticated APP ask remains 401.
-    Remaining personal APP presentation: payout copy still used raw
-    pending/earned/settled; Academy knowledge ask still attached seller
-    catalog; payout actions included subscription/store; source label doubled.
-    This follow-up repairs those remaining ordinary defects.
+    After #1271 LIVE:
+    - Eligible / commission / payout remain honest and LIVE, with localized
+      payout status and a single “Selgerprodukter” source.
+    - Academy knowledge ask no longer attaches the seller catalog.
+    - q1 seller counts: no leaked numbers; wrong Bedrift team admin next step.
+    - q3 lifetime lookup: no customer list; source find-api-key; invented next step.
+    - Academy start answer still invented Command Center / Companion / ABOS.
+    - Personal /app/academy loads, then Academy API 403 — Agent 7 owned.
+    This follow-up repairs the remaining ordinary APP fail-closed drafts.
   No leftover identity was used.
 
 ════════════════════════════════════════════════════════════════════════
@@ -173,9 +190,9 @@ BOOKING_MODULE_STARTED=false
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
-CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (#1269 seller payout/eligibility LIVE; Academy/source follow-up pending)
+CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (#1271 seller/source LIVE; denied platform-fact follow-up pending)
 ORIGINAL_KNOWLEDGE_RUNTIME_PASS ....... PARTIAL (Academy/Aipify overview answered on personal APP; file inventory not claimed)
-AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (#1268 APP catalog LIVE; #1269 seller eligible/payout LIVE)
+AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (#1268 APP catalog LIVE; #1269/#1271 seller eligible/payout LIVE)
 KOMPIS_PERSONALITY_LANGUAGE_PASS ...... PARTIAL (Norwegian personal APP answers observed)
 STRUCTURED_RESPONSE_PASS .............. PARTIAL (calendar + gallery empty states LIVE on personal APP)
 RESPONSIVE_EXPANDED_FULLSCREEN_PASS ... PARTIAL (450 / 1280 / fullscreen / 375 observed)
@@ -193,7 +210,7 @@ BOOKING_PRESENTATION_READINESS ........ CODE_PATH (canConfirm=false)
 BOOKING_MODULE_STARTED ................ false
 AUTHENTICATED_PRODUCTION_E2E .......... PARTIAL (personal APP session; licensed Bedrift/seller/platform still needed)
 VISUAL_QA ............................. PARTIAL (desktop compact/expanded/fullscreen + 375 mobile; #1268 logo hide keeps Kompis title visible at 375)
-CODE_LIVE ............................. PARTIAL (#1262 #1263 #1265 #1268 #1269 LIVE; Academy/source follow-up pending)
+CODE_LIVE ............................. PARTIAL (#1262 #1263 #1265 #1268 #1269 #1271 LIVE; denied platform-fact follow-up pending)
 OVERALL_COMPLETE ...................... false
 
 Owner action still required:
@@ -203,5 +220,7 @@ Owner action still required:
   account without company membership, so licensed Bedrift/merchant journeys
   still need an authorized owner session. Do not use cancelled/deleted/suspended
   identities.
+  Personal /app/academy currently returns Academy API 403; that engine repair
+  is Agent 7 owned.
   Binary document storage, if required beyond metadata + extracted text,
   needs a separate protected YES pack.
