@@ -159,7 +159,7 @@
       "severity": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "浜у"
+        "high": "High"
       },
       "faq": {
         "title": "Виконавчі інсайти Питання та відповіді",
@@ -377,7 +377,7 @@
         "overdueCommitment": "Задоволений товарний знак"
       },
       "statuses": {
-        "open": "浜у 灞 绀",
+        "open": "Open",
         "inProgress": "У Прогрес",
         "waiting": "Офіціантка",
         "completed": "Завершений",
@@ -387,7 +387,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "form": {
@@ -439,7 +439,7 @@
         "owner": "Власник рішення",
         "date": "дата прийняття рішення",
         "status": "Статус",
-        "impact": "浜у 灞 绀",
+        "impact": "Impact",
         "expectedOutcome": "Випробувано результати",
         "category": "Категорія"
       },
@@ -476,7 +476,7 @@
         "operational": "Операційне виробництво",
         "customerExperience": "Клієнтський досвід роботи",
         "humanResources": "Ресурси людини",
-        "security": "浜у 灞 绀",
+        "security": "Security",
         "technology": "Технології",
         "compliance": "Комплаєнс",
         "marketing": "Маркетингові дослідження",
@@ -581,9 +581,9 @@
         "integrations": "Інтеграція",
         "businessPacks": "Бізнес-пакети",
         "billing": "Бизнес",
-        "security": "浜у 灞 绀",
-        "support": "浜у 灞 绀",
-        "system": "浜у 灞 绀"
+        "security": "Security",
+        "support": "Support",
+        "system": "System"
       },
       "faq": {
         "title": "Історія діяльності FAQ",
@@ -603,13 +603,13 @@
       "emptyBody": "Коли ви звертаєтесь до Aipify, звернення з’являться тут.",
       "emptyAction": "Створити звернення",
       "createRequest": "Створити звернення",
-      "back": "浜у 灞 绀",
+      "back": "Назад",
       "backToInbox": "Назад до скриньки",
       "notFound": "Звернення не знайдено.",
       "reference": "Рефлектори",
       "lastActivity": "Остання активність",
       "aipifySender": "Aipify",
-      "systemSender": "浜у 灞 绀",
+      "systemSender": "Система",
       "customerSender": "Ви",
       "openingMessage": "Опис звернення",
       "statusChanged": "Статус оновлено",
@@ -838,7 +838,7 @@
         "low": "Низькі",
         "moderate": "Помірний",
         "elevated": "Підвищений",
-        "high": "浜у"
+        "high": "High"
       },
       "recommendations": {
         "inviteTeam": {
@@ -987,7 +987,7 @@
       },
       "healthStates": {
         "healthy": "Здорово",
-        "good": "浜у 灞 绀",
+        "good": "Добре",
         "moderate": "Помірно",
         "poor": "Поріг",
         "criticalHealth": "Критично",
@@ -1223,7 +1223,7 @@
         "collaboration": "Колаборація",
         "knowledgeManagement": "Управління знаннями",
         "customerSuccess": "Клієнтський успіх",
-        "security": "浜у 灞 绀",
+        "security": "Security",
         "integrations": "Інтеграція",
         "businessPackAdoption": "Business Pack Прийняти",
         "decisionProcesses": "Процеси прийняття рішень",
@@ -1403,7 +1403,7 @@
         "compliance": "Цілі відповідності"
       },
       "statuses": {
-        "draft": "浜у",
+        "draft": "Draft",
         "active": "Активний",
         "atRisk": "На Ризі",
         "onTrack": "На треку",
@@ -1413,7 +1413,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "progressTypes": {
@@ -1452,7 +1452,7 @@
       "notFound": "Відповідальність не знайдено.",
       "filters": {
         "search": "Пошук обов'язків...",
-        "area": "浜у 灞 绀",
+        "area": "Area",
         "status": "Статус",
         "owner": "Власник",
         "hasBackup": "Чи є резервне копіювання власнику",
@@ -1470,9 +1470,9 @@
       },
       "form": {
         "createTitle": "Створюємо відповідальність",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
-        "area": "浜у 灞 绀",
+        "area": "Area",
         "primaryOwner": "Первинний власник",
         "backupOwner": "Задній власник",
         "reviewFrequency": "Частота огляду",
@@ -1513,7 +1513,7 @@
         "integrations": "Інтеграція",
         "businessPacks": "Бізнес-пакети",
         "billing": "Бизнес",
-        "security": "浜у 灞 绀",
+        "security": "Security",
         "operations": "Операції"
       },
       "statuses": {
@@ -1531,7 +1531,7 @@
       "workload": {
         "balanced": "Збалансований",
         "moderate": "Помірний",
-        "high": "浜у"
+        "high": "High"
       },
       "recommendations": {
         "assignOwner": "Призначте власника в цю область.",
@@ -1581,7 +1581,7 @@
       },
       "form": {
         "createTitle": "Створюйте ігрові книги",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Категорія",
         "owner": "Власник",
@@ -1631,7 +1631,7 @@
         "custom": "Спеціальний Playbooks"
       },
       "statuses": {
-        "draft": "浜у",
+        "draft": "Draft",
         "active": "Активний",
         "underReview": "Під огляд",
         "archived": "Архіви"
@@ -1691,12 +1691,12 @@
       },
       "form": {
         "createTitle": "Створити обліковий запис ризику",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Категорія",
         "owner": "Власник",
         "likelihood": "Смоктати",
-        "impact": "浜у 灞 绀",
+        "impact": "Impact",
         "mitigationStrategy": "Метеоризм",
         "contingencyPlan": "Контингентний план",
         "reviewFrequency": "Частота огляду",
@@ -1708,7 +1708,7 @@
         "owner": "Власник",
         "level": "Загальний рівень",
         "likelihood": "Смоктати",
-        "impact": "浜у 灞 绀",
+        "impact": "Impact",
         "nextReview": "Наступний огляд",
         "view": "Переглянути"
       },
@@ -1758,7 +1758,7 @@
         "veryLow": "Дуже Низький",
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "veryHigh": "Дуже високий"
       },
       "impacts": {
@@ -1771,7 +1771,7 @@
       "overallLevels": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "frequencies": {
@@ -1832,7 +1832,7 @@
       },
       "form": {
         "createTitle": "Створення політиків",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Категорія",
         "owner": "Власник",
@@ -1881,7 +1881,7 @@
         "custom": "Користувальницькі поліції"
       },
       "statuses": {
-        "draft": "浜у",
+        "draft": "Draft",
         "active": "Активний",
         "underReview": "Під огляд",
         "retired": "Ретишвили"
@@ -1931,7 +1931,7 @@
         "status": "Статус",
         "owner": "Власник",
         "criticality": "Критикальність",
-        "country": "浜у 灞 绀",
+        "country": "Country",
         "renewalBefore": "Заново вводять",
         "all": "Усе"
       },
@@ -1951,7 +1951,7 @@
         "secondaryContact": "Ім'я користувача",
         "email": "Ел. пошта",
         "phone": "Номер телефону",
-        "country": "浜у 灞 绀",
+        "country": "Country",
         "criticality": "Критикальність рівня",
         "serviceDescription": "Опис послуги",
         "contractStart": "Старт контракту дата виходу",
@@ -1964,7 +1964,7 @@
       "card": {
         "owner": "Власник",
         "contact": "Первинний контакт",
-        "country": "浜у 灞 绀",
+        "country": "Country",
         "contractEnd": "Контрактне обслуговування",
         "criticality": "Критикальність",
         "view": "Переглянути"
@@ -2007,7 +2007,7 @@
       "criticality": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "missionCritical": "Місія критика"
       },
       "recommendations": {
@@ -2042,7 +2042,7 @@
         "type": "Ассет тип",
         "status": "Статус",
         "owner": "Власник",
-        "vendor": "浜у 灞 绀",
+        "vendor": "Vendor",
         "criticality": "Критикальність",
         "renewalBefore": "Заново вводять",
         "all": "Усе"
@@ -2060,7 +2060,7 @@
         "assetName": "Ассет Ім'я",
         "type": "Ассет тип",
         "description": "Опис",
-        "vendor": "浜у 灞 绀",
+        "vendor": "Vendor",
         "purchaseDate": "дата придбання",
         "renewalDate": "Реноваційний дата",
         "renewalReminder": "Нагадка нагадати про те, що",
@@ -2073,7 +2073,7 @@
       "card": {
         "owner": "Власник",
         "backupOwner": "Задній власник",
-        "vendor": "浜у 灞 绀",
+        "vendor": "Vendor",
         "renewalDate": "Реноваційний дата",
         "criticality": "Критикальність",
         "view": "Переглянути"
@@ -2118,7 +2118,7 @@
       "criticality": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "missionCritical": "Місія критика"
       },
       "recommendations": {
@@ -2170,7 +2170,7 @@
       },
       "form": {
         "createTitle": "Створюємо зустріч",
-        "title": "浜у",
+        "title": "Title",
         "type": "Типи зустрічей",
         "description": "Опис",
         "objectives": "Мета",
@@ -2227,7 +2227,7 @@
         "cancelled": "Скасування"
       },
       "actionStatuses": {
-        "open": "浜у 灞 绀",
+        "open": "Open",
         "inProgress": "У Прогрес",
         "waiting": "Офіціантка",
         "completed": "Завершений",
@@ -2236,7 +2236,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "浜у"
+        "high": "High"
       },
       "recommendations": {
         "assignActionOwners": "Призначте власників для нерозчинених елементів дії.",
@@ -2285,7 +2285,7 @@
       },
       "form": {
         "createTitle": "Створіть безперервність плану",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Категорія",
         "criticality": "Критикальність рівня",
@@ -2339,7 +2339,7 @@
         "customContinuityArea": "Користувальницьке безперервне обслуговування"
       },
       "statuses": {
-        "draft": "浜у",
+        "draft": "Draft",
         "active": "Активний",
         "underReview": "Під огляд",
         "testing": "Тестування",
@@ -2348,7 +2348,7 @@
       "criticality": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "missionCritical": "Місія критика"
       },
       "frequencies": {
@@ -2420,7 +2420,7 @@
       },
       "form": {
         "createTitle": "Запис навчання",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Категорія",
         "impact": "Рівень впливу",
@@ -2431,7 +2431,7 @@
       "card": {
         "submittedBy": "Надісланенна пошта",
         "owner": "Власник",
-        "impact": "浜у 灞 绀",
+        "impact": "Impact",
         "dateIdentified": "Дата ідентифікований",
         "dateImplemented": "Дата реалізованого",
         "view": "Переглянути"
@@ -2538,7 +2538,7 @@
       },
       "form": {
         "createTitle": "Створюйте продуктивність рецензії",
-        "title": "浜у",
+        "title": "Title",
         "team": "Команда",
         "category": "Категорія",
         "currentUtilization": "Поточне використання (%)",
@@ -2594,7 +2594,7 @@
         "veryLow": "Дуже Низький",
         "balanced": "Збалансований",
         "elevated": "Підвищений",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "trends": {
@@ -2650,7 +2650,7 @@
       },
       "form": {
         "createTitle": "Рекорд успіху",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Категорія",
         "valueLevel": "Рівень значення",
@@ -2765,7 +2765,7 @@
       },
       "form": {
         "createTitle": "Створення стратегічних ініціатив",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Стратегічна категорія",
         "importance": "Стратегічне значення",
@@ -2893,7 +2893,7 @@
       },
       "matrix": {
         "title": "Пріоритетизація матриць",
-        "impact": "浜у 灞 绀",
+        "impact": "Impact",
         "effort": "Еффорт",
         "quickWins": "Швидкий Winss",
         "majorProjects": "Основні проекти",
@@ -2902,7 +2902,7 @@
       },
       "form": {
         "createTitle": "Створення пріоритетизації сайту",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "category": "Категорія",
         "dueDate": "Дата виходу",
@@ -2914,7 +2914,7 @@
         "owner": "Власник",
         "sponsor": "Виконавчий спонсор",
         "alignment": "Стратегічний вирівнювання",
-        "impact": "浜у 灞 绀",
+        "impact": "Impact",
         "urgency": "Урциалный изводитель",
         "composite": "Композитний балон",
         "quadrant": "Матриця квадроцикла",
@@ -2924,7 +2924,7 @@
         "overview": "Огляд Ініціативи",
         "scoringBreakdown": "Вибропогружатель",
         "strategicAlignment": "Стратегічний вирівнювання",
-        "impact": "浜у 灞 绀",
+        "impact": "Impact",
         "urgency": "Урциалный изводитель",
         "effort": "Effort коштовність",
         "capacity": "Вимоги до потужності",
@@ -3020,7 +3020,7 @@
       },
       "form": {
         "createTitle": "Створіть прихильність",
-        "title": "浜у",
+        "title": "Title",
         "description": "Опис",
         "type": "Товарний знак",
         "recipient": "Приват24",
@@ -3089,7 +3089,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "recommendations": {
@@ -3331,7 +3331,7 @@
         "sortTitle": "Заголовок",
         "sortDuration": "Тривалість",
         "sortDifficulty": "Рівень",
-        "sortSection": "浜у 灞 绀",
+        "sortSection": "Розділ",
         "sortProgress": "Прогрес",
         "inProgress": "В процесі"
       },
@@ -3353,7 +3353,7 @@
         "productTraining": "Навчання продукту",
         "teamTraining": "Team Training",
         "certifications": "Сертифікати",
-        "knowledgeCenter": "Knowledge Center",
+        "knowledgeCenter": "Ресурси центру знань",
         "teamReporting": "Team reporting",
         "continueLearning": "Продовжити навчання",
         "recommended": "Рекомендовано для Вас",
@@ -3408,7 +3408,7 @@
       "contentTypes": {
         "course": "Про нас",
         "faq": "FAQ",
-        "article": "浜у 灞 绀",
+        "article": "Article",
         "video": "Відео",
         "guide": "Посібник"
       },
@@ -3697,7 +3697,7 @@
       },
       "healthStates": {
         "healthy": "Здорово",
-        "good": "浜у 灞 绀",
+        "good": "Добре",
         "moderate": "Помірно",
         "poor": "Поріг",
         "criticalHealth": "Критично",
@@ -3766,7 +3766,7 @@
         "progress": "Прогрес",
         "targetDate": "Цільова дата",
         "target": "Мета",
-        "current": "浜у 灞 绀"
+        "current": "Поточний"
       }
     },
     "customerHealth": {
@@ -3983,7 +3983,7 @@
       },
       "healthStates": {
         "healthy": "Здорово",
-        "good": "浜у 灞 绀",
+        "good": "Добре",
         "moderate": "Помірно",
         "poor": "Поріг",
         "criticalHealth": "Критично",
@@ -4003,7 +4003,7 @@
         "high": "Високий"
       },
       "driverEffects": {
-        "positive": "浜у 灞 绀",
+        "positive": "Позитивний",
         "neutral": "Нейтрюл",
         "moderateNegative": "Поміряйте негативний результат",
         "strongNegative": "Сильний негативний",
@@ -4071,7 +4071,7 @@
         "operationsActivity": "{count} операційний запис (s)"
       },
       "signalStatuses": {
-        "positive": "浜у 灞 绀",
+        "positive": "Позитивний",
         "neutral": "Сливники",
         "warning": "Потребує перевірки",
         "unavailable": "Недоступний"
@@ -4142,7 +4142,7 @@
         "delayed": "Оцінки доступні, але оновлення затримуються."
       },
       "sourceFreshness": {
-        "current": "浜у 灞 绀",
+        "current": "Поточний",
         "delayed": "Делейс",
         "stale": "Застаріло",
         "unavailable": "Недоступний",
@@ -4388,7 +4388,7 @@
       }
     },
     "navGroups": {
-      "intelligence": "浜у 灞 绀",
+      "intelligence": "Інтелект",
       "home": "Головна",
       "organization": "Організація",
       "businessPacks": "Бізнес-пакети",
@@ -4599,7 +4599,7 @@
         "risk": "РџРμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμРNo",
         "strategic": "Стратегічний звіт",
         "success": "Поцілунки",
-        "capacity": "浜у 灞 绀",
+        "capacity": "Capacity",
         "resilience": "Стійкість до"
       },
       "recommendations": {
@@ -4751,7 +4751,7 @@
         "savedRecommendations": "Збережено оголошення",
         "recentlyViewed": "Нещодавно переглянути оголошення",
         "operationalCategories": "Операційні категорії Covered",
-        "comparePacks": "浜у 灞 绀",
+        "comparePacks": "Compare",
         "compare": "Порівняти"
       },
       "card": {
@@ -5350,7 +5350,7 @@
       },
       "statuses": {
         "recommended": "Рекомендовані",
-        "draft": "浜у",
+        "draft": "Draft",
         "active": "Активний",
         "paused": "Паудаль",
         "requiresReview": "Потрібні огляди",
@@ -5479,7 +5479,7 @@
         "quarterly": "Кварталі",
         "semiAnnually": "Напіввнутрішня",
         "annually": "Щорічно",
-        "custom": "浜у 灞 绀"
+        "custom": "Custom"
       },
       "recommendations": {
         "assignPrimaryOwner": "Призначте первинний власник",
@@ -5596,12 +5596,12 @@
         "quarterly": "Кварталі",
         "semiAnnually": "Напіввнутрішня",
         "annually": "Щорічно",
-        "custom": "浜у 灞 绀"
+        "custom": "Custom"
       },
       "priorityLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "recommendations": {
@@ -5853,7 +5853,7 @@
       "priorityLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "recommendations": {
@@ -5971,7 +5971,7 @@
       "impactLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "reviewStatuses": {
@@ -6049,7 +6049,7 @@
       },
       "card": {
         "category": "Категорія",
-        "scenarioType": "浜у 灞 绀",
+        "scenarioType": "Type",
         "planningStatus": "Статус",
         "timeHorizon": "Часті запитання",
         "lastSimulated": "Останнє моделювання",
@@ -6076,8 +6076,8 @@
       "categories": {
         "strategic": "Стратегічний звіт",
         "operational": "Операційне виробництво",
-        "capacity": "浜у 灞 绀",
-        "market": "浜у 灞 绀",
+        "capacity": "Capacity",
+        "market": "Market",
         "governance": "Урядування",
         "risk": "РџРμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμРNo"
       },
@@ -6085,10 +6085,10 @@
         "bestCase": "Кращий випадок",
         "expected": "Вибачте,",
         "challenging": "Шаленг электронная пошта",
-        "custom": "浜у 灞 绀"
+        "custom": "Custom"
       },
       "planningStatuses": {
-        "draft": "浜у",
+        "draft": "Draft",
         "active": "Активний",
         "simulated": "Симулятор",
         "reviewed": "Огляд",
@@ -6211,7 +6211,7 @@
       "strategicPriorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "strategic": "Стратегічний звіт"
       },
       "timeHorizons": {
@@ -6354,31 +6354,31 @@
       "strategicPriorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "strategic": "Стратегічний звіт"
       },
       "estimatedImpacts": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "transformational": "Трансформація"
       },
       "estimatedComplexities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "veryHigh": "Дуже високий"
       },
       "orgReadiness": {
         "notReady": "Не прочитайте",
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у"
+        "high": "High"
       },
       "reviewPriorities": {
         "low": "Низькі",
         "normal": "Звичайний стан",
-        "high": "浜у",
+        "high": "High",
         "immediate": "Іммедіатета"
       },
       "timeHorizons": {
@@ -6511,7 +6511,7 @@
       "confidenceLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у"
+        "high": "High"
       },
       "trendDirections": {
         "improving": "Покращення",
@@ -6634,7 +6634,7 @@
         "leadership": "Лідерство",
         "governance": "Урядування",
         "operations": "Операції",
-        "security": "浜у 灞 绀",
+        "security": "Security",
         "compliance": "Комплаєнс",
         "workforce": "Персонал",
         "technology": "Технології",
@@ -6659,7 +6659,7 @@
       "priorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "reviewStatuses": {
@@ -6677,7 +6677,7 @@
       "impactLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "recommendations": {
@@ -6757,7 +6757,7 @@
         "from": "З",
         "to": "до",
         "type": "Тип залежностей",
-        "strength": "浜у 灞 绀",
+        "strength": "Strength",
         "riskLevel": "Рівень ризику",
         "owner": "Власник",
         "recommendedReview": "Рекомендований огляд"
@@ -6816,20 +6816,20 @@
       "dependencyStrengths": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "riskLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "collaborationTypes": {
         "strong": "Сильний",
         "emerging": "ВЕЛИКИЙ ЕКСПЕРТ",
         "weak": "Микита",
-        "gap": "浜у 灞 绀"
+        "gap": "Gap"
       },
       "healthStatuses": {
         "healthy": "Здоровий та здоровий",
@@ -6848,13 +6848,13 @@
       "frictionSeverities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "priorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "critical": "Критика"
       },
       "reviewStatuses": {
@@ -6969,7 +6969,7 @@
       },
       "priorityLevels": {
         "critical": "Критика",
-        "high": "浜у",
+        "high": "High",
         "medium": "Середній",
         "low": "Низькі"
       },
@@ -7122,7 +7122,7 @@
         "enterpriseTransformation": "Трансформація підприємства"
       },
       "statuses": {
-        "draft": "浜у",
+        "draft": "Draft",
         "active": "Активний",
         "underReview": "Під оглядом",
         "onTrack": "На трасі",
@@ -7135,12 +7135,12 @@
         "threeYears": "3 роки",
         "fiveYears": "5 років",
         "tenYears": "10 років",
-        "custom": "浜у 灞 绀"
+        "custom": "Custom"
       },
       "priorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "浜у",
+        "high": "High",
         "strategic": "Стратегічний звіт"
       },
       "milestoneStatuses": {
@@ -7279,7 +7279,7 @@
         "connectedTitle": "Підключені інтеграції",
         "noConnections": "Ні інтеграцій, підключених до нас.",
         "providersTitle": "Доступні платформи",
-        "connectCta": "浜у 灞 绀",
+        "connectCta": "Connect",
         "manageCta": "Керамічність",
         "lastTestSuccess": "Останній тест підключення пройшов успішно",
         "lastTestFailed": "Останній тест підключення не вдався",
@@ -8831,7 +8831,7 @@
         "gb": "Велика Британія",
         "de": "Німеччина",
         "us": "Сполучені Штати",
-        "other": "浜у 灞 绀"
+        "other": "Other"
       },
       "addressUnavailable": "Не зареєстровано ще раз",
       "addressBlockedReason": "Особисту адресу ще не можна зберегти тут. За потреби надішліть запит на зміну через службу підтримки клієнтів.",

@@ -934,7 +934,7 @@
       "status": {
         "connected": "з'єднання",
         "implemented_disconnected": "впроваджено, але відключення",
-        "partial": "浜у 灞 绀",
+        "partial": "partial",
         "specification_only": "специфікація тільки",
         "placeholder": "місцевласник"
       },
@@ -1312,7 +1312,7 @@
       },
       "completeness": {
         "complete": "вся в соку",
-        "partial": "浜у 灞 绀",
+        "partial": "partial",
         "empty": "й"
       },
       "warnings": {
@@ -1388,7 +1388,7 @@
       "status": {
         "connected": "з'єднання",
         "implemented_disconnected": "впроваджено, але відключення",
-        "partial": "浜у 灞 绀",
+        "partial": "partial",
         "specification_only": "специфікація тільки",
         "placeholder": "місцевласник"
       },
@@ -1451,7 +1451,7 @@
       "status": {
         "connected": "з'єднання",
         "implemented_disconnected": "впроваджено, але відключення",
-        "partial": "浜у 灞 绀",
+        "partial": "partial",
         "specification_only": "специфікація тільки",
         "placeholder": "місцевласник"
       },
@@ -2158,7 +2158,7 @@
       },
       "supplier": {
         "supplier": "Постачальник",
-        "vendor": "浜у 灞 绀",
+        "vendor": "Vendor",
         "manufacturer": "Виробник",
         "distributor": "Дистриб'ютор",
         "subcontractor": "Субпідрядник",

@@ -1103,13 +1103,13 @@
     "unansweredGapBody": "В даний час компанія Core зберігає дані, коли Веб-сайт Buddy виготовляла відповідь. Невідкладені запити, зупинки безпеки та технічні несправності не в цьому огляді зворотнього зв'язку.",
     "securityRejectNote": "Відхилення від політики безпеки не змішуються в проміжки знань тут — вони не присутні в цьому датасеті.",
     "detailTitle": "Детальна інформація",
-    "detailClose": "浜у",
+    "detailClose": "Close",
     "openDetail": "Редагувати",
     "filtersHeading": "Фільтри",
     "filterVote": "Рейтинг",
     "filterComment": "Коментарі",
     "filterQuery": "Шукаємо питання або відповіді",
-    "filterLocale": "浜у 灞 绀",
+    "filterLocale": "Language",
     "filterPage": "Сторінка",
     "filterAll": "Усе",
     "filterWithComment": "З коментацією",
@@ -1140,7 +1140,7 @@
       "answer": "Відповісти",
       "comment": "Коментарі",
       "page": "Новини",
-      "locale": "浜у 灞 绀",
+      "locale": "Language",
       "when": "Коли",
       "actions": "Дії"
     },
@@ -1518,9 +1518,9 @@
       "billingAddress": "Библиотека",
       "addressLine1": "Лінія адрес 1",
       "addressLine2": "Адреса рядка 2",
-      "city": "浜у 灞 绀",
+      "city": "City",
       "postalCode": "Поштовий індекс",
-      "country": "浜у 灞 绀",
+      "country": "Country",
       "invoiceEmail": "Invoice Електронна пошта",
       "apContactName": "Облікові записи, що оплачуються,",
       "apContactEmail": "Облікові записи, що сплачуються електронною поштою",
@@ -1548,7 +1548,7 @@
       "custom": "Спеціальні умови підприємства"
     },
     "statuses": {
-      "draft": "浜у",
+      "draft": "Draft",
       "sent": "Сент-КСНУМКС",
       "viewed": "Переглянути файл",
       "approved": "Затвердження",
@@ -1911,7 +1911,7 @@
       "title": "Companion Naming Електронна пошта",
       "subtitle": "Клієнт-факційні етикетки воліють Aipify над генетичними термінологічними показниками AI.",
       "avoidLabel": "Уникнути",
-      "useLabel": "浜у 灞 绀",
+      "useLabel": "Використати",
       "labelReplacements": "Заміна етикетки",
       "supportExamples": "Приклади панелі керування",
       "philosophy": "Філософія Companion",
@@ -2208,7 +2208,7 @@
     "workloadLevels": {
       "high": "Висока навантаження",
       "moderate": "Помірно",
-      "low": "浜у 灞 绀"
+      "low": "Легке"
     }
   },
   "universalCalendar": {
@@ -2240,7 +2240,7 @@
       "yahoo": "Yahoo календаря",
       "fastmail": "Швидке повідомлення",
       "nextcloud": "HYIP и SSL",
-      "exchange": "浜у 灞 绀",
+      "exchange": "Exchange",
       "caldav": "КалдаВ"
     },
     "purposes": {
@@ -2873,7 +2873,7 @@
       "operations": "Операції",
       "human_resources": "Ресурси людини",
       "marketing": "Маркетинг",
-      "intelligence": "浜у 灞 绀",
+      "intelligence": "Інтелект",
       "productivity": "Продуктивність",
       "governance": "Управління"
     }
@@ -2923,7 +2923,7 @@
     "contactSales": "Контакт продажі для підприємства",
     "capacityUnit": "ліцензійна потужність",
     "featureComparison": "порівняння характеристик",
-    "feature": "浜у",
+    "feature": "Функція",
     "entry": "Вхід",
     "growth": "Зростання",
     "professional": "Професіонал",
@@ -4361,7 +4361,7 @@
     "tabDashboard": "Панель",
     "tabCustomers": "Клієнти",
     "tabOpportunities": "Можливості",
-    "tabIntelligence": "浜у 灞 绀",
+    "tabIntelligence": "Інтелект",
     "tabCommissions": "Огляд Комісії",
     "tabOperations": "Операції / Бізнес",
     "tabTraining": "Центр навчання",
@@ -4612,7 +4612,7 @@
     "legacyTimelineNote": "Автентичні перші кроки від вашої партнерської поїздки — відбиття необов'язково, ніколи не під тиском.",
     "legacyTimelineAchieved": "Досягнуто",
     "legacyTimelinePending": "Не всі",
-    "legacyTimelineDate": "浜у 灞 绀",
+    "legacyTimelineDate": "Дата",
     "legacyImpactInsights": "Інсайти впливу",
     "legacyImpactMetadataOnly": "Агрегувати кількість метаданих тільки — відсвяткувати послугу, не метрики фурнітури.",
     "legacyMentorshipLegacy": "Менторство ноги",
@@ -5877,7 +5877,7 @@
     "criterionPending": "В процесі",
     "phase204": {
       "mission": "Discovery Companion підтримує відкриття знань з дозволів — стюардеси зберігають авторитет видавців.",
-      "philosophy": "EnglishDeutschPусский简体中文中國傳統EspañolالعربيةFrançaisελληνικάDanskАнглійскаябългарскиCatalàČeskýEestiSuomiGaeilgeहिन्दीHrvatskiMagyarIndonesiaIcelandicItalianoעברי日本の한국의LietuvosLatvijasмакі",
+      "philosophy": "People First. Metadata-only search. Growth Partner terminology — never Affiliate.",
       "growthPartnerNotAffiliate": "Growth Partner термінологія — ніколи не афілійований."
     }
   },
@@ -5930,7 +5930,7 @@
     "eraOpenerNote": "Cross-link only — не дублікувати Action Center RPCss.",
     "centerLabel": "Зустрічайте Dashboard на Dashboard",
     "engineLabel": "Двигун відбиття — відбиття підказок",
-    "frameworkLabel": "浜у 涓 蹇",
+    "frameworkLabel": "Рамка подальших дій",
     "reviewsLabel": "Брифінги лідера",
     "companionLabel": "Підбір заявок — підтримує, не несе згоди",
     "subEngineLabel": "Дію Продукт Extractor Екстракт",
@@ -5945,7 +5945,7 @@
     "criterionPending": "В процесі",
     "phase206": {
       "mission": "Підтримуюча зустріч з дотриманням вимог - люди зберігають захоплення та обмін повноваженнями.",
-      "philosophy": "EnglishDeutschPусский简体中文中國傳統EspañolالعربيةFrançaisελληνικάDanskАнглійскаябългарскиCatalàČeskýEestiSuomiGaeilgeहिन्दीHrvatskiMagyarIndonesiaIcelandicItalianoעברי日本の한국의LietuvosLatvijasмакі",
+      "philosophy": "People First. Metadata/summaries only. Growth Partner terminology — never Affiliate.",
       "growthPartnerNotAffiliate": "Growth Partner термінологія — ніколи не афілійований."
     }
   },
@@ -6519,7 +6519,7 @@
     "humanOversightRequired": "Обов'язковий контроль людини - рішення для стейдерів людини; Компаніон Постачальник підтримує тільки",
     "eraOpenerSummary": "Підприємства Era — Фази 226–230",
     "eraOpenerNote": "Cross-link only — не дублікати центру ризику, довірчий центр або Виконавчий кокпіт RPCs.",
-    "centerLabel": "浜у 涓 蹇",
+    "centerLabel": "Можливості центру постачальників",
     "engineLabel": "Реєстратор — Управління підказками",
     "frameworkLabel": "Центр життєвого циклу контракту",
     "reviewsLabel": "Виконавчий директор брифінгу",

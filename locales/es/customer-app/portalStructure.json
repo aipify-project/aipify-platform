@@ -3244,7 +3244,7 @@
         "productTraining": "Capacitación de productos",
         "teamTraining": "Team Training",
         "certifications": "Certificaciones",
-        "knowledgeCenter": "Knowledge Center",
+        "knowledgeCenter": "Recursos del centro de conocimiento",
         "teamReporting": "Team reporting",
         "continueLearning": "Seguir leyendo",
         "recommended": "Recomendado para usted",
@@ -4351,7 +4351,7 @@
         "title": "Preparación de reunión",
         "relatedCommitments": "Compromisos relacionados",
         "relatedDecisions": "Decisiones conexas",
-        "relatedFollowUps": "Relevant follow-ups人",
+        "relatedFollowUps": "Relevant follow-ups",
         "previousSummary": "Anterior resumen de reunión",
         "preparationTopics": "Temas de preparación propuestos"
       },

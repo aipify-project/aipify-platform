@@ -268,7 +268,7 @@
     "alreadyInstalled": "Вже встановлена.",
     "approvalRequired": "Затвердження обов’язків — підтвердження рецензії на управління та спробувати повторно затвердженням.",
     "precheckFailed": "Встановіть прапорець не вдалося.",
-    "reviews": "浜у 灞 绀",
+    "reviews": "Відгуки",
     "blueprintTitle": "Навички та розширення Marketplace Blueprint (Phase 112)",
     "blueprintObjectives": "Маркетплейс",
     "skillCategories": "Skill категорії",
@@ -382,7 +382,7 @@
       "operations": "Операції",
       "human_resources": "Ресурси людини",
       "marketing": "Маркетинг",
-      "intelligence": "浜у 灞 绀",
+      "intelligence": "Інтелект",
       "productivity": "Продуктивність",
       "governance": "Управління"
     }
@@ -421,7 +421,7 @@
     "governance": "Управління",
     "catalogTitle": "Каталог продукції",
     "viewListing": "Переглянути список списку",
-    "views": "浜у 灞 绀",
+    "views": "перегляди",
     "forbiddenTitle": "Заборонений",
     "openMarketplace": "Відкрити Business Pack Marketplace"
   },
@@ -451,7 +451,7 @@
     "permissions": "Заявка на дозвіл на роботу",
     "versions": "Історія версій",
     "permissionsChanged": "Дозвіл змінено",
-    "reviews": "浜у 灞 绀",
+    "reviews": "Відгуки",
     "telemetry": "Телеметрія",
     "governanceNote": "Встановити запити, які діють за допомогою System Engine. Програми високого ризику вимагають узгодження врядування."
   },
