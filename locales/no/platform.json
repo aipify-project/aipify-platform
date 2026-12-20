@@ -6318,7 +6318,12 @@
       "statusFailed": "Feilet",
       "startBlockedJob": "Oversettelsesjobben ble ikke funnet. Lag planen på nytt.",
       "startDraftsSaved": "{count} oversettelsesutkast er lagret til gjennomgang.",
-      "startMockNote": "Staging brukte merkede testutkast. Dette er ikke leverandøroversettelser."
+      "startMockNote": "Staging brukte merkede testutkast. Dette er ikke leverandøroversettelser.",
+      "costEstimate": "Estimert modellkostnad: {amount}. Betalt kjøring forblir blokkert til en avgrenset eiergodkjenning er aktivert.",
+      "startBlockedWorker": "Oversettelsen kan ikke starte før varige jobbskrivere er tilgjengelige.",
+      "selectionRequired": "Velg én eller flere FAQ- eller artikkeloppføringer før oversettelse.",
+      "providerUnsupported": "Dette språket er listet fra Globalt språkcenter. Oversettelsesleverandøren er ikke klar ennå.",
+      "resumeJob": "Fortsett jobb"
     }
   },
   "knowledgeEvolutionCenter": {

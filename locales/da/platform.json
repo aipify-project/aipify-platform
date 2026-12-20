@@ -6048,7 +6048,12 @@
       "statusFailed": "Mislykkedes",
       "startBlockedJob": "Oversættelsesjobbet blev ikke fundet. Opret planen igen.",
       "startDraftsSaved": "{count} oversættelseskladder er gemt til gennemgang.",
-      "startMockNote": "Staging brugte markerede testkladder. Dette er ikke leverandøroversættelser."
+      "startMockNote": "Staging brugte markerede testkladder. Dette er ikke leverandøroversættelser.",
+      "costEstimate": "Anslået modelomkostning: {amount}. Betalt kørsel forbliver blokeret, indtil en afgrænset ejergodkendelse er aktiveret.",
+      "startBlockedWorker": "Oversættelsen kan ikke starte, før varige jobskrivere er tilgængelige.",
+      "selectionRequired": "Vælg en eller flere FAQ- eller artikelposter før oversættelse.",
+      "providerUnsupported": "Dette sprog er listet fra Globalt sprogcenter. Oversættelsesudbyderen er ikke klar endnu.",
+      "resumeJob": "Genoptag job"
     }
   },
   "knowledgeEvolutionCenter": {

@@ -244,6 +244,10 @@ export function buildEvolutionFilterQuery(filters: EvolutionFilters): string {
   return qs ? `?${qs}` : "";
 }
 
+export function parseKnowledgeArticles(raw: unknown): KnowledgeArticle[] {
+  return parseArray(raw, parseArticle);
+}
+
 export function parseKnowledgeEvolutionCenter(raw: unknown): KnowledgeEvolutionCenter | null {
   const row = asRecord(raw);
   if (!row || !row.overview) return null;

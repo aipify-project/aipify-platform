@@ -4351,7 +4351,12 @@
       "statusFailed": "Nieudane",
       "startBlockedJob": "Nie znaleziono zadania tłumaczenia. Utwórz plan ponownie.",
       "startDraftsSaved": "Zapisano {count} szkiców tłumaczenia do przeglądu.",
-      "startMockNote": "Staging użył oznaczonych szkiców testowych. To nie są tłumaczenia dostawcy."
+      "startMockNote": "Staging użył oznaczonych szkiców testowych. To nie są tłumaczenia dostawcy.",
+      "costEstimate": "Szacowany koszt modelu: {amount}. Płatne wykonanie pozostaje zablokowane do czasu włączenia ograniczonej zgody właściciela.",
+      "startBlockedWorker": "Tłumaczenie nie może się rozpocząć, dopóki trwałe zapisy zadań nie będą dostępne.",
+      "selectionRequired": "Wybierz co najmniej jeden wpis FAQ lub artykułu przed tłumaczeniem.",
+      "providerUnsupported": "Ten język pochodzi z Globalnego centrum językowego. Dostawca tłumaczeń nie jest jeszcze gotowy.",
+      "resumeJob": "Wznów zadanie"
     }
   },
   "knowledgeEvolutionCenter": {

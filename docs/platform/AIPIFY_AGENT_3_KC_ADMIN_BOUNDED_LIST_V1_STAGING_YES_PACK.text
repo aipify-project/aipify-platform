@@ -1,0 +1,43 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_KC_ADMIN_BOUNDED_LIST_V1_STAGING_YES_PACK
+STATUS: APPROVAL_READY · NOT APPLIED
+
+Environment: Staging only
+Core: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw is excluded.
+
+TOKEN
+YES_KC_ADMIN_BOUNDED_LIST_V1_STAGING
+
+ARTIFACTS
+1. docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql
+   SHA256 63227f09281168da0b390d26b5392d1c694ff9fd05eca069df92cdd23cc2d03b
+2. docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.verify.sql
+   SHA256 60073441be7baa1289b2b03faada1d6aa6f3dca6bb75ebb5bd0a6f5111db02aa
+3. docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.rollback.sql
+   SHA256 05576ed20089986bcd992a082284b6e6acfd536fb2288d7fafa858f01b8290ef
+
+SCOPE
+Add bounded FAQ/article admin list RPC and compact action acknowledgement.
+No model calls. No knowledge publish. No owner FAQ/article mutation. No seed data.
+No RLS widening. No Production apply.
+Existing get_knowledge_evolution_center and record_knowledge_evolution_action remain.
+
+PREFLIGHT 20.12.2026
+- Staging locale/external_id/category_key/product_refs columns present
+- _kel278_require_platform_admin and _kel278_build_article_row present
+- list_platform_knowledge_admin_articles absent
+- record_platform_knowledge_admin_action absent
+- Staging articles 24 · approved 0 · published 7 · draft 14
+
+APPLY ORDER
+1. Apply candidate SQL
+2. Run verify SQL; list_articles, compact_action, kind_helper, locale_helper, existing_action, existing_center all true
+3. Staging authenticated Knowledge Center FAQ/Articles list must page without returning the full catalog payload
+
+ROLLBACK
+Apply rollback SQL. Existing catalog reader/writer and articles remain.
+
+NOT IN THIS PACK
+Worker start/unit RPCs. Paid provider execution. Production SQL. Production flags.
+Live publication as QA. Fixture writes.

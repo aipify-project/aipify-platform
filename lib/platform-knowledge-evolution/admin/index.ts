@@ -1,4 +1,5 @@
 export * from "./admin-labels";
+export * from "./admin-list";
 export * from "./bulk-actions";
 export * from "./article-locale";
 export * from "./category-registry";

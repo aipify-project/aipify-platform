@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
+import { recordKnowledgeAdminAction } from "@/lib/platform-knowledge-evolution/admin/record-action";
 import { DEFAULT_PUBLISH_VISIBILITY_PURPOSES } from "@/lib/platform-knowledge-evolution/publish-readiness";
 import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
@@ -77,6 +78,15 @@ export async function POST(request: NextRequest) {
           }
         : raw,
     );
+    if (raw.compact === true) {
+      const recorded = await recordKnowledgeAdminAction(supabase, payload);
+      if (recorded.error) {
+        const mapped = knowledgeEvolutionRpcClientError(recorded.error, "action");
+        return NextResponse.json({ error: mapped.code }, { status: mapped.status });
+      }
+      return NextResponse.json({ ok: true, articleId: recorded.articleId });
+    }
+
     const { data, error } = await supabase.rpc("record_knowledge_evolution_action", {
       p_payload: payload,
     });

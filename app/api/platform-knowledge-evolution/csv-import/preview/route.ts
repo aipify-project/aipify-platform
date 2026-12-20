@@ -5,7 +5,7 @@ import {
 } from "@/lib/platform-knowledge-evolution/csv-import";
 import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
 import { parseKnowledgeIdentityFromSlug } from "@/lib/platform-knowledge-evolution/admin/knowledge-identity";
-import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
+import { loadKnowledgeAdminCatalog } from "@/lib/platform-knowledge-evolution/admin/load-admin-catalog";
 import { createClient } from "@/lib/supabase/server";
 
 function parseKind(value: FormDataEntryValue | null): PlatformKnowledgeCsvKind | null {
@@ -42,25 +42,20 @@ export async function POST(request: NextRequest) {
       externalId?: string | null;
       locale?: string | null;
     }[] = [];
-    const { data, error } = await supabase.rpc("get_knowledge_evolution_center", {
-      p_filters: {},
-    });
-    if (!error) {
-      const parsed = parseKnowledgeEvolutionCenter(data);
-      if (parsed) {
-        existingArticles = parsed.articles.map((article) => {
-          const identity = parseKnowledgeIdentityFromSlug(article.slug);
-          return {
-            slug: article.slug,
-            workflowStatus: article.workflow_status,
-            externalId: article.external_id || identity?.externalId || null,
-            locale: article.locale || identity?.locale || null,
-          };
-        });
-      }
+    const loaded = await loadKnowledgeAdminCatalog(supabase);
+    if (loaded.articles) {
+      existingArticles = loaded.articles.map((article) => {
+        const identity = parseKnowledgeIdentityFromSlug(article.slug);
+        return {
+          slug: article.slug,
+          workflowStatus: article.workflow_status,
+          externalId: article.external_id || identity?.externalId || null,
+          locale: article.locale || identity?.locale || null,
+        };
+      });
     } else {
       // Preview still works without existing map; surface stable code only.
-      void knowledgeEvolutionRpcClientError(error, "load");
+      void knowledgeEvolutionRpcClientError(loaded.error, "load");
     }
 
     const defaultCategoryKey =

@@ -35,7 +35,9 @@ export function knowledgeEvolutionRpcClientError(
     message.includes("does not exist") ||
     message.includes("get_knowledge_evolution") ||
     message.includes("record_knowledge_evolution") ||
-    message.includes("list_knowledge_evolution");
+    message.includes("list_knowledge_evolution") ||
+    message.includes("list_platform_knowledge_admin_articles") ||
+    message.includes("record_platform_knowledge_admin_action");
 
   if (rpcMissing) {
     return { code: "rpc_unavailable", status: 503 };

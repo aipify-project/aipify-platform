@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import {
   buildKnowledgeCsvExport,
   type PlatformKnowledgeCsvKind,
 } from "@/lib/platform-knowledge-evolution/csv-import";
+import { loadKnowledgeAdminArticlesForKind } from "@/lib/platform-knowledge-evolution/admin/load-admin-catalog";
 import { createClient } from "@/lib/supabase/server";
 
 function parseKind(value: string | null): PlatformKnowledgeCsvKind | null {
@@ -38,18 +38,12 @@ export async function GET(request: NextRequest) {
       : [];
     const scope = selectedIds.length > 0 ? "selected" : "all_matching";
 
-    const { data, error } = await supabase.rpc("get_knowledge_evolution_center", {
-      p_filters: {},
-    });
-    if (error) {
+    const loaded = await loadKnowledgeAdminArticlesForKind({ supabase, kind });
+    if (!loaded.articles) {
       return NextResponse.json({ error: "export_load_failed" }, { status: 500 });
     }
-    const parsed = parseKnowledgeEvolutionCenter(data);
-    if (!parsed) {
-      return NextResponse.json({ error: "invalid_response" }, { status: 500 });
-    }
 
-    const exported = buildKnowledgeCsvExport(parsed.articles, {
+    const exported = buildKnowledgeCsvExport(loaded.articles, {
       kind,
       locale,
       categoryKey,

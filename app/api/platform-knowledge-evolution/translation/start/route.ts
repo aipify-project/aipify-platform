@@ -58,7 +58,18 @@ export async function POST(request: NextRequest) {
     }
 
     if (job.persistence === "core_rpc") {
-      await startCoreTranslationJob(supabase, job.jobId);
+      const started = await startCoreTranslationJob(supabase, job.jobId);
+      if (!started) {
+        return NextResponse.json(
+          {
+            error: "worker_unavailable",
+            jobId: job.jobId,
+            persistence: job.persistence,
+            note: "Durable translation start is not available until the Staging worker RPCs are applied.",
+          },
+          { status: 503 },
+        );
+      }
     }
 
     const excludeKeys = Array.isArray(body.exclude_unit_keys)

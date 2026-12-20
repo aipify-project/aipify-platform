@@ -24,19 +24,25 @@ export function listKnowledgeAdminLocaleDefinitions() {
 export function buildKnowledgeLocaleFilterOptions(
   articles: readonly KnowledgeArticle[],
 ): KnowledgeLocaleFilterOption[] {
-  const defs = listKnowledgeActiveLocales();
   const counts = new Map<string, number>();
   for (const article of articles) {
     const locale = resolveArticleVariantLocale(article);
     if (!locale) continue;
     counts.set(locale, (counts.get(locale) ?? 0) + 1);
   }
+  return localeOptionsFromCounts(Object.fromEntries(counts));
+}
+
+export function localeOptionsFromCounts(
+  counts: Record<string, number>,
+): KnowledgeLocaleFilterOption[] {
+  const defs = listKnowledgeActiveLocales();
   return defs.map((def) => ({
     locale: def.id,
     nativeNameUpper: def.nativeNameUpper,
     flagEmoji: def.flagEmoji ?? "",
     flagSrc: def.flagSrc ?? "",
-    count: counts.get(def.id) ?? 0,
+    count: counts[def.id] ?? 0,
     translationReadiness: def.translationReadiness,
   }));
 }
