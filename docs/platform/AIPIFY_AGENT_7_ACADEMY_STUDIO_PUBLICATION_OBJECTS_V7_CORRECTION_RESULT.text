@@ -225,7 +225,7 @@ Unchanged ROLLBACK
 Corrected AUTHZ PLAN
   f3f52e40b5e23034fbac67a1e980e321991eb084eb992212415ede81b97c63f9
 Updated YES PACK
-  fee2f881b93d59e3f362b2def9c2f41c744e9ed89687b21b85fa51b94ef0399a
+  60313677d6d5bb77887a59c01c58e565290fbe47729dc4fb8a7e08fdddf9ac24
 
 Superseded:
   AUTHZ PLAN a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
@@ -238,7 +238,40 @@ CSP pack hashes remain:
   AUTHZ 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
   YES PACK 0f3f550bb556e91fa3d790ec20861a78d29862ce990d9f572cce1c7a9f6fbf98
 
-Pinned GitHub links are added after the correction commit is pushed.
+Correction commit for AUTHZ PLAN:
+  7e43db524bf84db8e33870856170add8b686250b
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+
+YES PACK and this RESULT are pinned on the follow-up documentation commit
+after the AUTHZ PLAN hash was confirmed from remote bytes.
+
+The committed AUTHZ PLAN bytes were re-executed on Staging after push
+and again after this continuation:
+authz_pass=19, authz_fail=0, authz_blocked=0, residue 0.
+Named rows from that committed probe logic:
+  active_membership_grants_org_access PASS
+  approved_seller_can_access_seller_course PASS
+  blocked_aipify_keeps_merchant_seller_membership PASS
+  blocked_learner_cannot_continue PASS
+  company_admin_cannot_cross_tenant PASS
+  company_admin_cannot_update_other_tenant_course PASS
+  company_admin_own_tenant_write PASS
+  eligible_learner_can_enroll PASS
+  inactive_membership_denied PASS
+  ineligible_notification_hidden PASS
+  jwt_subject_switches PASS
+  learner_cannot_notify PASS
+  notify_deduplicates PASS
+  ordinary_member_cannot_access_seller_course PASS
+  pending_aipify_keeps_merchant_seller_membership PASS
+  pending_seller_cannot_open_partner_center PASS
+  pending_seller_cannot_start_or_complete PASS
+  pending_seller_cannot_train PASS
+  publisher_can_notify PASS
+VERIFY after the suite remained true. Production remained unapplied.
 
 ================================================================================
 6. COORDINATION
