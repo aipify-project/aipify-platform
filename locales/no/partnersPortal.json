@@ -1244,8 +1244,8 @@
       "benefitsLabel": "Viktigste fordeler"
     },
     "bank": {
-      "title": "Bankopplysninger for utbetaling",
-      "intro": "Utbetaling av opptjent provisjon håndteres av selskapet du selger produkter for, i henhold til selskapets gjeldende provisjons- og utbetalingsvilkår. Sørg for at bankopplysningene dine er korrekte og oppdaterte.",
+      "title": "Bankopplysninger for utbetaling av provisjon",
+      "intro": "Registrer kontoen du ønsker å motta opptjent provisjon på. Utbetaling av opptjent provisjon håndteres av selskapet du selger produkter for, i henhold til selskapets gjeldende provisjons- og utbetalingsvilkår.",
       "accountHolder": "Kontoinnehaver",
       "country": "Land (ISO)",
       "currency": "Valuta",

@@ -1121,8 +1121,8 @@
       "benefitsLabel": "Kluczowe korzyści"
     },
     "bank": {
-      "title": "Dane bankowe do wypłat",
-      "intro": "Wypłatę naliczonej prowizji obsługuje firma, dla której sprzedajesz produkty, zgodnie z jej aktualnymi warunkami prowizji i wypłat. Upewnij się, że dane bankowe są poprawne i aktualne.",
+      "title": "Dane bankowe do wypłaty prowizji",
+      "intro": "Zarejestruj konto, na które chcesz otrzymywać zarobioną prowizję. Wypłatę naliczonej prowizji obsługuje firma, dla której sprzedajesz produkty, zgodnie z jej aktualnymi warunkami prowizji i wypłat.",
       "accountHolder": "Właściciel konta",
       "country": "Kraj (ISO)",
       "currency": "Waluta",

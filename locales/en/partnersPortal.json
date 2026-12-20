@@ -1244,8 +1244,8 @@
       "benefitsLabel": "Key benefits"
     },
     "bank": {
-      "title": "Payout bank details",
-      "intro": "Payout of earned commission is handled by the company you sell products for, according to that company's current commission and payout terms. Keep your bank details accurate and up to date.",
+      "title": "Bank details for commission payout",
+      "intro": "Register the account you want to receive earned commission on. Payout of earned commission is handled by the company you sell products for, according to that company's current commission and payout terms.",
       "accountHolder": "Account holder",
       "country": "Country (ISO)",
       "currency": "Currency",

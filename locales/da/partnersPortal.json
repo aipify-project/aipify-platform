@@ -1244,8 +1244,8 @@
       "benefitsLabel": "Vigtigste fordele"
     },
     "bank": {
-      "title": "Bankoplysninger til udbetaling",
-      "intro": "Udbetaling af optjent provision håndteres af selskabet, du sælger produkter for, i henhold til selskabets gældende provisions- og udbetalingsvilkår. Sørg for, at dine bankoplysninger er korrekte og opdaterede.",
+      "title": "Bankoplysninger til udbetaling af provision",
+      "intro": "Registrer den konto, du vil modtage optjent provision på. Udbetaling af optjent provision håndteres af selskabet, du sælger produkter for, i henhold til selskabets gældende provisions- og udbetalingsvilkår.",
       "accountHolder": "Kontoindehaver",
       "country": "Land (ISO)",
       "currency": "Valuta",

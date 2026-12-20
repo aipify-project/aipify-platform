@@ -1095,8 +1095,8 @@
       "benefitsLabel": "Beneficios clave"
     },
     "bank": {
-      "title": "Datos bancarios para pagos",
-      "intro": "El pago de la comisión ganada lo gestiona la empresa para la que vendes productos, según sus condiciones vigentes de comisión y pago. Mantén tus datos bancarios correctos y actualizados.",
+      "title": "Datos bancarios para el pago de comisiones",
+      "intro": "Registre la cuenta en la que desea recibir la comisión ganada. El pago de la comisión ganada lo gestiona la empresa para la que vendes productos, según sus condiciones vigentes de comisión y pago.",
       "accountHolder": "Titular de la cuenta",
       "country": "País (ISO)",
       "currency": "Moneda",

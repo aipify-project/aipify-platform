@@ -22,8 +22,20 @@ assert.match(salesLayout, /CspSalesPartnerAppShell/);
 assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
 
 const appLayout = read("app/app/layout.tsx");
-assert.match(appLayout, /cancelledSellerStatusVisible \|\| academyLearnerAllowed/);
+assert.match(appLayout, /publicSellerExistingApplicationAccess/);
+assert.match(appLayout, /existingSellerApplicationVisible/);
 assert.doesNotMatch(appLayout, /bg-\[#F7F6F3\]/);
+
+const invoiceDetails = read("app/app/settings/billing/invoice-details/page.tsx");
+assert.match(invoiceDetails, /SELLER_PAYOUT_ROUTE/);
+assert.match(invoiceDetails, /loadPublicSellerCanonicalProfile/);
+
+const welcome = read("components/app/sales-partner-commercial/SellerApplicationStatusPanel.tsx");
+assert.match(welcome, /sellerApplicantFirstName/);
+assert.match(welcome, /applicationReference/);
+assert.match(welcome, /SellerWelcomeKompisButton/);
+assert.match(welcome, /submittedRegistration/);
+assert.doesNotMatch(welcome, /#F7F6F3/);
 
 const partnersLayout = read("app/partners/layout.tsx");
 assert.match(partnersLayout, /next=\/app\/sales-partner/);
@@ -50,9 +62,14 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   };
   assert.ok(portal.portalStructure.sellerApplication.productsCta);
   assert.ok(portal.portalStructure.sellerApplication.nextProducts);
+  assert.ok(portal.portalStructure.sellerApplication.greeting);
+  assert.ok(portal.portalStructure.sellerApplication.nextCertWaitingApproval);
+  assert.ok(portal.portalStructure.sellerApplication.submittedRegistration);
+  assert.ok(portal.portalStructure.sellerApplication.askKompis);
+  assert.ok(portal.portalStructure.accountProfile.payoutTitle);
   assert.match(
     portal.portalStructure.accountProfile.payoutBody,
-    /commission|provisjon|provision|prowizj|комісі|comision/i,
+    /commission|provisjon|provision|prowizj|комісі|comisi[oó]n/i,
   );
 }
 

@@ -41,7 +41,10 @@ import {
   resolveAppLayoutBranch,
 } from "@/lib/tenant/resolve-app-layout-branch";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
-import { publicSellerCancelledRegistryStatusAccess } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  publicSellerCancelledRegistryStatusAccess,
+  publicSellerExistingApplicationAccess,
+} from "@/lib/platform/public-seller-canonical-csp";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import { bindRegistrationAttribution } from "@/lib/registration/bind-registration-attribution";
 import {
@@ -178,12 +181,14 @@ export default async function AppLayout({
   let sellerPanelAllowed = false;
   let academyLearnerAllowed = false;
   let cancelledSellerStatusVisible = false;
+  let existingSellerApplicationVisible = false;
   if (sessionUser) {
     const sellerAccess = await resolveCommercialPanelAccess({
       prefer: "auto",
       includeMembershipSummary: false,
     });
     sellerPanelAllowed = sellerAccess.kind === "allowed";
+    existingSellerApplicationVisible = await publicSellerExistingApplicationAccess(sessionUser.id);
     if (!sellerPanelAllowed) {
       cancelledSellerStatusVisible = await publicSellerCancelledRegistryStatusAccess(sessionUser.id);
       academyLearnerAllowed = (
@@ -192,7 +197,8 @@ export default async function AppLayout({
     }
   }
 
-  const sellerStatusSurface = sellerPanelAllowed || cancelledSellerStatusVisible;
+  const sellerStatusSurface =
+    sellerPanelAllowed || cancelledSellerStatusVisible || existingSellerApplicationVisible;
 
   if (
     (layoutBranch === "personal" || layoutBranch === "bootstrap") &&
@@ -410,7 +416,13 @@ export default async function AppLayout({
       mobileNavIds = closed.mobileNavIds;
       activeProduct = closed.activeProduct;
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
-      if (sellerNeedsAppShell && (sellerPanelAllowed || cancelledSellerStatusVisible || academyLearnerAllowed)) {
+      if (
+        sellerNeedsAppShell &&
+        (sellerPanelAllowed ||
+          cancelledSellerStatusVisible ||
+          existingSellerApplicationVisible ||
+          academyLearnerAllowed)
+      ) {
         const sellerPresented = presentAppNavFromCapabilities(closedBundle, t, {
           salesPartnerAuthorized: true,
           growthPartnersAuthorized: true,

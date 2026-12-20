@@ -1244,8 +1244,8 @@
       "benefitsLabel": "Viktigaste fördelarna"
     },
     "bank": {
-      "title": "Bankuppgifter för utbetalning",
-      "intro": "Utbetalning av intjänad provision hanteras av företaget du säljer produkter för, enligt företagets gällande provisions- och utbetalningsvillkor. Se till att dina bankuppgifter är korrekta och uppdaterade.",
+      "title": "Bankuppgifter för utbetalning av provision",
+      "intro": "Registrera kontot du vill ta emot intjänad provision på. Utbetalning av intjänad provision hanteras av företaget du säljer produkter för, enligt företagets gällande provisions- och utbetalningsvillkor.",
       "accountHolder": "Kontoinnehavare",
       "country": "Land (ISO)",
       "currency": "Valuta",

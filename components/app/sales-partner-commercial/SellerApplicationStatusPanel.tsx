@@ -6,17 +6,30 @@ import {
   SELLER_PAYOUT_ROUTE,
   SELLER_PANEL_ROUTE,
 } from "@/lib/growth-partner-signup/canonical-seller-destination";
+import { sellerApplicantFirstName } from "@/lib/growth-partner-signup/submit-auth";
 import {
   formatLedgerPercent,
   ledgerNumericText,
 } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
+import { SellerWelcomeKompisButton } from "./SellerWelcomeKompisButton";
 
 export type SellerApplicationStatusLabels = {
   title: string;
   intro: string;
+  greeting: string;
+  greetingFallback: string;
   statusLabel: string;
+  referenceLabel: string;
   companyLabel: string;
   companyUnavailable: string;
+  submittedName: string;
+  submittedCompany: string;
+  submittedRegistration: string;
+  submittedAddress: string;
+  submittedPhone: string;
+  submittedCountry: string;
+  submittedWebsite: string;
+  submittedNote: string;
   payoutTitle: string;
   payoutBody: string;
   payoutCta: string;
@@ -24,15 +37,20 @@ export type SellerApplicationStatusLabels = {
   academyBody: string;
   academyProgress: string;
   academyCta: string;
+  salesTitle: string;
+  salesClosed: string;
   nextTitle: string;
   nextPending: string;
   nextNeedsInformation: string;
   nextApproved: string;
   nextCertified: string;
+  nextCertWaitingApproval: string;
+  nextRejected: string;
   cancelledTitle: string;
   cancelledBody: string;
   productsCta: string;
   nextProducts: string;
+  askKompis: string;
 };
 
 function statusKind(status: string | null): "completed" | "waiting" | "needs_attention" | "restricted" {
@@ -43,11 +61,38 @@ function statusKind(status: string | null): "completed" | "waiting" | "needs_att
   return "waiting";
 }
 
+function certificationPassed(status: string | null): boolean {
+  const value = (status ?? "").toLowerCase();
+  return value === "passed" || value === "certified" || value === "verified";
+}
+
+function programApproved(status: string | null): boolean {
+  const value = (status ?? "").toLowerCase();
+  return value === "approved" || value === "active" || value === "certified";
+}
+
+function DetailRow({ label, value, unavailable }: { label: string; value: string | null; unavailable: string }) {
+  return (
+    <div>
+      <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-muted)]">{label}</p>
+      <p className="mt-1 text-sm text-[color:var(--aipify-text-primary)]">{value?.trim() || unavailable}</p>
+    </div>
+  );
+}
+
 export function SellerApplicationStatusPanel({
   labels,
   statusLabel,
   partnerStatus,
+  certificationStatus,
+  fullName,
   companyName,
+  applicationReference,
+  registrationNumber,
+  address,
+  phone,
+  country,
+  website,
   trainingProgressPct,
   registryCancelled,
   salesRightsOpen,
@@ -56,12 +101,25 @@ export function SellerApplicationStatusPanel({
   labels: SellerApplicationStatusLabels;
   statusLabel: string;
   partnerStatus: string | null;
+  certificationStatus?: string | null;
+  fullName?: string | null;
   companyName: string | null;
+  applicationReference?: string | null;
+  registrationNumber?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  country?: string | null;
+  website?: string | null;
   trainingProgressPct: number | null;
   registryCancelled: boolean;
   salesRightsOpen: boolean;
   locale: string;
 }) {
+  const firstName = sellerApplicantFirstName(fullName ?? "");
+  const greeting = firstName
+    ? labels.greeting.replace("{firstName}", firstName)
+    : labels.greetingFallback;
+
   if (registryCancelled) {
     return (
       <section className={AppLayoutClasses.card} role="status">
@@ -83,14 +141,21 @@ export function SellerApplicationStatusPanel({
     formatLedgerPercent(trainingProgressPct, locale),
     labels.companyUnavailable,
   );
+  const certPassed = certificationPassed(certificationStatus ?? null);
+  const approved = programApproved(partnerStatus);
+  const blockedStatus = (partnerStatus ?? "").toLowerCase();
   const next =
-    partnerStatus === "needs_information"
-      ? labels.nextNeedsInformation
+    blockedStatus === "rejected" || blockedStatus === "suspended" || blockedStatus === "cancelled"
+      ? labels.nextRejected
+      : partnerStatus === "needs_information"
+        ? labels.nextNeedsInformation
         : salesRightsOpen
-        ? labels.nextProducts
-        : partnerStatus === "approved" || partnerStatus === "active" || partnerStatus === "certified"
-          ? labels.nextApproved
-          : labels.nextPending;
+          ? labels.nextProducts
+          : certPassed && !approved
+            ? labels.nextCertWaitingApproval
+            : approved
+              ? labels.nextApproved
+              : labels.nextPending;
 
   return (
     <div className="space-y-5">
@@ -99,19 +164,38 @@ export function SellerApplicationStatusPanel({
           {labels.statusLabel}
         </p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
-          {labels.title}
+          {greeting}
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <AipifyStatusBadge kind={statusKind(partnerStatus)} label={statusLabel} />
+          {applicationReference ? (
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.referenceLabel.replace("{reference}", applicationReference)}
+            </p>
+          ) : null}
+        </div>
+        <div className="mt-4">
+          <SellerWelcomeKompisButton label={labels.askKompis} />
         </div>
       </section>
 
       <section className={AppLayoutClasses.card}>
         <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.companyLabel}</h2>
-        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
-          {companyName?.trim() || labels.companyUnavailable}
-        </p>
+        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.submittedNote}</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <DetailRow label={labels.submittedName} value={fullName ?? null} unavailable={labels.companyUnavailable} />
+          <DetailRow label={labels.submittedCompany} value={companyName} unavailable={labels.companyUnavailable} />
+          <DetailRow
+            label={labels.submittedRegistration}
+            value={registrationNumber ?? null}
+            unavailable={labels.companyUnavailable}
+          />
+          <DetailRow label={labels.submittedAddress} value={address ?? null} unavailable={labels.companyUnavailable} />
+          <DetailRow label={labels.submittedPhone} value={phone ?? null} unavailable={labels.companyUnavailable} />
+          <DetailRow label={labels.submittedCountry} value={country ?? null} unavailable={labels.companyUnavailable} />
+          <DetailRow label={labels.submittedWebsite} value={website ?? null} unavailable={labels.companyUnavailable} />
+        </div>
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -139,6 +223,13 @@ export function SellerApplicationStatusPanel({
           </Link>
         </section>
       </div>
+
+      <section className={AppLayoutClasses.card}>
+        <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.salesTitle}</h2>
+        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+          {salesRightsOpen ? labels.nextProducts : labels.salesClosed}
+        </p>
+      </section>
 
       <section className={AppLayoutClasses.card}>
         <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.nextTitle}</h2>

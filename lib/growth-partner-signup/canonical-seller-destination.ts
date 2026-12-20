@@ -103,6 +103,12 @@ export function canonicalizeSellerJourneyPath(raw: string | null | undefined): s
   if (path === "/app/invoices" || path.startsWith("/app/invoices/")) {
     return SELLER_PAYOUT_ROUTE;
   }
+  if (
+    path === "/app/settings/billing/invoice-details" ||
+    path.startsWith("/app/settings/billing/invoice-details/")
+  ) {
+    return SELLER_PAYOUT_ROUTE;
+  }
 
   if (GROWTH_PARTNER_PATH_MAP[path]) {
     return withPreservedQuery(GROWTH_PARTNER_PATH_MAP[path], search, hash);

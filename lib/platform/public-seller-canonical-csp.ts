@@ -9,6 +9,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
 import {
+  derivedPublicSellerApplicationRef,
   publicSellerProgramApproved,
   publicSellerRegistryBlocksApproval,
 } from "@/lib/platform/public-seller-application-review";
@@ -24,6 +25,11 @@ export type PublicSellerCanonicalProfile = {
   fullName: string | null;
   country: string | null;
   companyName: string | null;
+  applicationReference: string | null;
+  registrationNumber: string | null;
+  address: string | null;
+  phone: string | null;
+  website: string | null;
   partnerStatus: string | null;
   certificationStatus: string | null;
   primaryLinkSlug: string | null;
@@ -46,7 +52,7 @@ export async function loadPublicSellerCanonicalProfile(
     const { data, error } = await admin
       .from("growth_partner_app_profiles")
       .select(
-        "id, auth_user_id, organization_id, full_name, country, company_name, partner_status, certification_status, primary_link_slug, training_progress_pct",
+        "id, auth_user_id, organization_id, full_name, country, company_name, business_registration_number, address, phone_country_code, phone_number, partner_status, certification_status, primary_link_slug, training_progress_pct",
       )
       .eq("auth_user_id", userId)
       .maybeSingle();
@@ -55,16 +61,30 @@ export async function loadPublicSellerCanonicalProfile(
     const organizationId = asText(data.organization_id);
     let customerStatus: string | null = null;
     let customerMarkedRemoved = false;
+    let website: string | null = null;
     if (organizationId) {
-      const customer = await admin
-        .from("customers")
-        .select("status, company_name")
-        .eq("id", organizationId)
-        .maybeSingle();
+      const [customer, registration] = await Promise.all([
+        admin
+          .from("customers")
+          .select("status, company_name")
+          .eq("id", organizationId)
+          .maybeSingle(),
+        admin
+          .from("organization_registration_profiles")
+          .select("website")
+          .eq("customer_id", organizationId)
+          .maybeSingle(),
+      ]);
       customerStatus = asText(customer.data?.status);
       const companyName = asText(customer.data?.company_name);
       customerMarkedRemoved = Boolean(companyName?.startsWith("[removed]"));
+      website = asText(registration.data?.website);
     }
+
+    const phone = [asText(data.phone_country_code), asText(data.phone_number)]
+      .filter(Boolean)
+      .join(" ")
+      .trim() || null;
 
     return {
       profileId: String(data.id),
@@ -73,6 +93,11 @@ export async function loadPublicSellerCanonicalProfile(
       fullName: asText(data.full_name),
       country: asText(data.country),
       companyName: asText(data.company_name),
+      applicationReference: derivedPublicSellerApplicationRef(String(data.id)),
+      registrationNumber: asText(data.business_registration_number),
+      address: asText(data.address),
+      phone,
+      website,
       partnerStatus: asText(data.partner_status),
       certificationStatus: asText(data.certification_status),
       primaryLinkSlug: asText(data.primary_link_slug),
@@ -103,6 +128,13 @@ export async function publicSellerCancelledRegistryStatusAccess(
 ): Promise<boolean> {
   const profile = await loadPublicSellerCanonicalProfile(authUserId);
   return Boolean(profile && publicSellerRegistryCancelled(profile));
+}
+
+/** Any saved public application resumes the seller APP journey. Sales stay separate. */
+export async function publicSellerExistingApplicationAccess(
+  authUserId: string,
+): Promise<boolean> {
+  return Boolean(await loadPublicSellerCanonicalProfile(authUserId));
 }
 
 export async function publicSellerApprovedPortalAccess(authUserId: string): Promise<boolean> {
