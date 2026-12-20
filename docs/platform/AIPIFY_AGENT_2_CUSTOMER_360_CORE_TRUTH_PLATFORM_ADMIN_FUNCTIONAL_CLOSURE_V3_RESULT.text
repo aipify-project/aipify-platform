@@ -2,7 +2,7 @@
 Date: 2026-12-20
 Agent: 2
 Branch: agent2/customer-360-core-truth-v3
-Commit: 8fb04222af3ea23eb4f3055a6a79fe060700d2c0
+Commit: 4fbc8e5754b7e693630b92abcec2933fc8f917f9
 Comparison customer: AIP-000001 (read-only). No customer-specific patch.
 
 OVERALL_COMPLETE=NO
