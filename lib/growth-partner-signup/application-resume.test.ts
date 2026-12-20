@@ -61,6 +61,18 @@ test("draft serializer never includes password fields", () => {
   assert.doesNotMatch(raw, /secret/);
 });
 
+test("resume draft keeps optional sales background and gender", () => {
+  const draft = sanitizeSellerApplyDraft({
+    step: 2,
+    email: "a@example.com",
+    sales_background: "Sold software in the Nordics.",
+    gender: "prefer_not_to_say",
+  });
+  assert.ok(draft);
+  assert.equal(draft.sales_background, "Sold software in the Nordics.");
+  assert.equal(draft.gender, "prefer_not_to_say");
+});
+
 test("sanitizeSellerApplyDraft drops secrets and unknown keys", () => {
   const draft = sanitizeSellerApplyDraft({
     step: 2,
