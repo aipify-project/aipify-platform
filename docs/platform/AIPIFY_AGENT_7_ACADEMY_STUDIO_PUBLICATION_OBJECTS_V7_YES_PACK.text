@@ -15,6 +15,9 @@ Do not reuse:
   YES_STAGING_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
   YES_PRODUCTION_ACADEMY_PLATFORM_APP_SELLER_COMPLETE_V2
 
+Previous V7 hashes from cb5648b72 / 77dc17645 are superseded by this
+authorization correction. Do not apply those earlier V7 files.
+
 ================================================================================
 APPROVAL TOKENS (owner must quote exactly)
 ================================================================================
@@ -28,6 +31,7 @@ Production (only after Staging VERIFY and Staging authorization tests):
 
 Do not apply Production with a Staging token.
 Do not apply the rejected V6 pack to Production.
+Do not apply the superseded V7 files from cb5648b72.
 
 ================================================================================
 PURPOSE
@@ -35,8 +39,12 @@ PURPOSE
 1) Correct publication notification authorization. Only an authorized
    publisher of the stored course may notify. Issuer, title, href, and
    recipient scope come from the course record, not client arguments.
+   Recipients are tenants that contain at least one currently eligible
+   learner for that stored course.
 2) Enforce audience, role, and program eligibility in learner catalog and
-   enrollment. Recheck current access on progress and completion writes.
+   enrollment. Seller audiences require seller-program eligibility, not
+   mere company membership. Recheck current access on progress and
+   completion writes.
 3) Keep company administrators inside their own tenant. Platform category
    writes require platform admin.
 4) Replace the hardcoded Studio language enablement list with Global
@@ -58,31 +66,32 @@ SQL ARTIFACTS
 ================================================================================
 FORWARD
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  SHA256: f394fd50d1f0e90ca3ca7bcf422f91c154cfee2fde5465566d125051521c73e3
+  SHA256: 47045bc4b784bee4f0813d1b0e7d424fa580befc34f3be0bda1d242765587d09
 
 VERIFY
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  SHA256: 81ad28303510287a16757bb5bd0520f037f5fa3027d44fc94f64188cb100d5af
+  SHA256: c80df45b9a34a442e7640a740631cbc527a85b63cf6c0aee3839a5a497b25a89
 
 ROLLBACK
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  SHA256: da4a2520ec37f94c3421627cface90ff3165637acefdda76136f66214bb3e6b8
+  SHA256: 8c4eb6f162cdb40de87cfc39fd6915aa33ee498c46b525049e90e8712fc6586a
 
 STAGING AUTHZ PLAN
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  SHA256: dae58f575dd767b79f58735e77ecf5a891f15c713b638d6a11cf9adfdcab2d01
+  SHA256: aaad652ab939ea359ec047f08fc713caeee484c6af22b9b509fb6c6fcfa67c09
 
-SHA256 values above were recalculated from the candidate files after
-readonly Production and Staging preflight. Recalculate again from the
-committed remote files before quoting YES.
+SHA256 values above were recalculated from the corrected candidate files.
+Recalculate again from the committed remote files before quoting YES.
 
-Committed on branch agent7/academy-studio-publication-v7-correction at
-cb5648b7228c8fc053101f9ef595e7289d1a7081:
-  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  https://github.com/aipify-project/aipify-platform/blob/cb5648b7228c8fc053101f9ef595e7289d1a7081/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_YES_PACK.text
+Committed SQL and ordinary correction:
+  5580fded608f53519a961bd60819a6ee6cf01645
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+
+The YES pack file itself is committed with this document set. Recalculate
+the pack SHA256 from the commit that contains the final pack text.
 
 DEPENDS ON
   Phase 284 Academy Studio
@@ -90,6 +99,7 @@ DEPENDS ON
     _ast284_caller_company_organization_id, platform/super admin gates)
   presence_notifications
   Existing seller catalog unpublish RPC when a studio course has csp_course_key
+  Combined Academy training identity and seller membership tables
   Global Language Center SoT; durable platform_language_definitions when present
 
 SCOPE
@@ -106,11 +116,13 @@ STAGING PLAN AFTER YES
 2) Readonly preflight: Production questions=65, Staging questions=80.
 3) Apply FORWARD only to Staging with explicit --project auedugihkduoaikfusqe.
 4) Run VERIFY. Object existence alone is not PASS.
-5) Run the Staging authz plan with existing authorized Staging identities:
+5) Run the executable Staging authz plan with existing authorized Staging
+   identities discovered at execution time:
    - ordinary learner cannot publish notifications
    - company administrator cannot operate across tenants
    - suspended or unauthorized learner cannot continue protected operations
    - eligible learner and authorized publisher positive paths
+   Positive writes roll back. Result rows contain PASS/FAIL only.
 6) Confirm course content, certificates, exam gates, and canonical questions
    are preserved.
 7) Confirm Production remains unapplied.
