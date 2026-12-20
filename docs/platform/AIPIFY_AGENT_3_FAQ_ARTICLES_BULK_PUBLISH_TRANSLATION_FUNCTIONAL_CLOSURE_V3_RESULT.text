@@ -22,6 +22,8 @@ CAUSAL DEFECTS
 3. Translation plan persisted a Core job. Start looked only in process memory, so a real job_id returned job_not_found.
 4. Paid FAQ/article start remains blocked. The earlier document proof YES is not reused.
 5. Durable job/unit tables and create/list RPCs are live. Start/status/unit writer RPCs are missing until Staging YES.
+6. Translation draft save called create_article without server-supplied locales. Live Staging and Production Core reject that write.
+7. Bulk execute stopped after 100 records, and translation start always took the first 20 units, so later selected records never ran.
 
 PRODUCTION READ-ONLY FACTS
   knowledge_evolution_articles 6224 · locale/external_id 6223 · approved FAQ 203 · approved articles 1
@@ -52,4 +54,5 @@ REMAINING
   Authenticated FAQ/article bulk publish and translation are unverified.
   Staging has no approved FAQ/article fixture for bulk publish.
   Paid Production translation is not authorized.
+  Follow-up ordinary repair for locales, chunk continuation, and admin checks is on PR #1264.
   OVERALL_COMPLETE remains false.
