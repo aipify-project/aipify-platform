@@ -24,6 +24,9 @@ const salesLinksRoute = read("app/api/app/sales-partner/sales-links/route.ts");
 const marketingHub = read("components/app/sales-partner-commercial/SalesPartnerMarketingHubPanel.tsx");
 const bannerLibrary = read("components/shared-marketing/SharedMarketingBannerLibraryPanel.tsx");
 const platformMaterialsStorage = read("app/api/platform/sellers/materials/storage/route.ts");
+const platformMaterialsCenter = read(
+  "components/platform/marketing-materials/PlatformMarketingMaterialsCenter.tsx",
+);
 
 assert.match(studio, /searchCourses/);
 assert.match(studio, /unpublish_course/);
@@ -93,5 +96,8 @@ assert.match(bannerLibrary, /\/api\/platform\/sellers\/materials/);
 assert.match(bannerLibrary, /mapBannerRows/);
 assert.match(platformMaterialsStorage, /export async function GET/);
 assert.match(platformMaterialsStorage, /createSignedUrl/);
+assert.match(platformMaterialsCenter, /previewOrDownload/);
+assert.match(platformMaterialsCenter, /\/api\/platform\/sellers\/materials\/storage\?material_id=/);
+assert.match(platformMaterialsCenter, /categoriesPhase === "error"/);
 
 console.log("v6-functional-closure.contract.test.ts: ok");
