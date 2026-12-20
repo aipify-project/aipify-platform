@@ -179,7 +179,7 @@
       "organizationOverview": "Organisationsöversikt",
       "teamActivity": "Team aktivitet sammanfatta",
       "subscriptionStatus": "Prenumerationsstatus",
-      "businessPackStatus": "Business Pack status",
+      "businessPackStatus": "Status för Business Pack",
       "tasksAttention": "Uppgifter som kräver uppmärksamhet",
       "recommendedActions": "Rekommenderade åtgärder",
       "notifications": "Aviseringar",
@@ -187,7 +187,7 @@
       "importantUpdates": "Viktiga uppdateringar",
       "completedActions": "Slutförda åtgärder",
       "newNotifications": "Nya anmälningar",
-      "businessPackHighlights": "Business Pack highlights",
+      "businessPackHighlights": "Höjdpunkter för Business Pack",
       "noBusinessPacks": "Inga Business Packs installerade än.",
       "openModule": "Visa fullständig sammanfattning",
       "portalModules": "APP-moduler",
@@ -1627,7 +1627,7 @@
         "high": "High"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
+        "title": "Vanliga frågor om ledningsinsikt",
         "whatIs": "Vad är Executive Insights?",
         "whatIsAnswer": "Executive Insights ger ledare en kortfattad översikt över organisatorisk hälsa, prioriteringar, risker, möjligheter och rekommenderade nästa steg som genereras från aktivitet över Aipify-ekosystemet.",
         "autoDecisions": "Gör Executive Insights automatiskt beslut?",
@@ -1840,7 +1840,7 @@
       }
     },
     "activityHistory": {
-      "title": "Action Timeline & Activity History",
+      "title": "Åtgärdstidslinje och aktivitetshistorik",
       "subtitle": "En kronologisk syn på viktig organisatorisk aktivitet över din Aipify arbetsyta.",
       "loading": "Aipify förbereder din aktivitetshistoria...",
       "principle": "Aktivitetshistoria bevarar organisatorisk ansvarsskyldighet. Viktiga revisionsregister är fortfarande tillgängliga för öppenhet och efterlevnad.",
@@ -2616,11 +2616,11 @@
       "emptyBody": "Förmågeinsikter kommer att förbättras när din organisation växer och använder mer Aipify-funktioner.",
       "principle": "Självförbättring över tiden – er organisation jämförde bara med sina egna framsteg.",
       "sections": {
-        "dashboard": "Maturity Dashboard",
+        "dashboard": "Mognadsöversikt",
         "categories": "Kapabilitetskategorierna",
         "detail": "Förmåga Detail",
         "recommendations": "Rekommenderade fokusområden",
-        "progress": "Progress Tracking",
+        "progress": "Framstegsuppföljning",
         "selfAssessment": "Valfritt självbedömande"
       },
       "dashboard": {
@@ -2659,7 +2659,7 @@
         "customerSuccess": "Kundframgång",
         "security": "Security",
         "integrations": "Integrations",
-        "businessPackAdoption": "Business Pack Adoption",
+        "businessPackAdoption": "Användning av Business Pack",
         "decisionProcesses": "Beslutsprocesser",
         "organizationalMemory": "Organisationsminne"
       },
@@ -2702,7 +2702,7 @@
       "capabilities": {
         "approvals": "Godkännandecenter",
         "followUps": "Följ Ups Center",
-        "teamManagement": "Team Management",
+        "teamManagement": "Teamhantering",
         "knowledgeCenter": "Kunskapscenter",
         "successCenter": "Framgångscenter",
         "accountSecurity": "Kontrollera säkerhet",
@@ -2753,7 +2753,7 @@
         "resources": "Kunskapscenterresurser"
       },
       "faq": {
-        "title": "Capability Center FAQ",
+        "title": "Vanliga frågor om kapabilitetscenter",
         "whatIs": "Vad är Capability Center?",
         "whatIsAnswer": "Capability Center hjälper organisationer att förstå sin operativa mognad och identifiera möjligheter till kontinuerlig förbättring.",
         "howDetermined": "Hur är mognadsnivåer fastställda?",
@@ -2833,7 +2833,7 @@
         "revenue": "Intäkter Goals",
         "security": "Säkerhetsmål",
         "growth": "Tillväxt Goals",
-        "innovation": "Innovation Goals",
+        "innovation": "Innovationsmål",
         "compliance": "Överensstämmelse Goals"
       },
       "statuses": {
@@ -2931,12 +2931,12 @@
       "owner": {
         "title": "Ägarprofil",
         "owned": "Ägda ansvarsområden",
-        "backup": "Backup responsibilities",
+        "backup": "Reservansvar",
         "followUps": "Tilldelad uppföljning",
         "goals": "Tilldelade mål",
         "approvals": "Väntande godkännanden",
         "support": "Öppna supportärenden",
-        "workload": "Workload indicator"
+        "workload": "Indikator för arbetsbelastning"
       },
       "areas": {
         "goals": "Goals",
@@ -3057,10 +3057,10 @@
         "employeeOnboarding": "Medarbetaronboarding",
         "incidentResponse": "Incidenthantering",
         "securityProcedures": "Säkerhetsprocedurer",
-        "billingOperations": "Billing Operations",
+        "billingOperations": "Faktureringsdrift",
         "approvalProcesses": "Godkännandeprocesser",
-        "businessPackOperations": "Business Pack Operations",
-        "integrationManagement": "Integration Management",
+        "businessPackOperations": "Drift av Business Pack",
+        "integrationManagement": "Integrationshantering",
         "executiveProcesses": "Verkställande processer",
         "custom": "Anpassade Playbooks"
       },
@@ -3085,7 +3085,7 @@
         "activateDraft": "Aktivera utkast till spelböcker när procedurer är redo för laganvändning."
       },
       "faq": {
-        "title": "Playbooks FAQ",
+        "title": "Vanliga frågor om spelböcker",
         "whatIs": "Vad är en Playbook?",
         "whatIsAnswer": "En lekbok är en dokumenterad process som hjälper organisationer att utföra återkommande aktiviteter konsekvent och effektivt.",
         "versions": "Varför är versionshistorier viktiga?",
@@ -3163,9 +3163,9 @@
         "actionTaken": "Åtgärder tagna",
         "effectivenessReview": "Effektivitetsgranskning",
         "residualLikelihood": "Residual Likelihood",
-        "residualImpact": "Residual impact",
+        "residualImpact": "Kvarvarande påverkan",
         "escalationRequired": "Escalation krävs",
-        "submitMitigation": "Record mitigation"
+        "submitMitigation": "Registrera åtgärd"
       },
       "categories": {
         "operational": "Operationell Risk",
@@ -3176,7 +3176,7 @@
         "vendor": "Leverantör Risk",
         "strategic": "Strategisk Risk",
         "technology": "Teknologi Risk",
-        "reputational": "Reputational Risk",
+        "reputational": "Anseenderisk",
         "workforce": "Workforce Risk för"
       },
       "statuses": {
@@ -3287,7 +3287,7 @@
         "view": "View"
       },
       "detail": {
-        "overview": "Policy overview",
+        "overview": "Policyöversikt",
         "versionHistory": "Versionshistorik",
         "contributors": "Contributors",
         "acknowledgements": "Bekräftelsestatus",
@@ -3308,7 +3308,7 @@
         "employeePolicies": "Anställd politik",
         "acceptableUse": "Acceptabel användning",
         "incidentResponse": "Incidenthantering",
-        "vendorManagement": "Vendor Management",
+        "vendorManagement": "Leverantörshantering",
         "financialControls": "Finansiella kontroller",
         "businessContinuity": "Affärskontinuitet",
         "operationalProcedures": "Operativa förfaranden Õ",
@@ -3424,7 +3424,7 @@
         "strategicPartner": "Strategisk partner",
         "technologyVendor": "Teknik Vendor",
         "consultant": "Consultant",
-        "outsourcingProvider": "Outsourcing Provider",
+        "outsourcingProvider": "Outsourcingpartner",
         "financialInstitution": "Finansinstitutionen",
         "legalAdvisor": "Juridisk rådgivare",
         "insuranceProvider": "Försäkring Provider",
@@ -3442,7 +3442,7 @@
         "low": "Low",
         "moderate": "Moderate",
         "high": "High",
-        "missionCritical": "Mission Critical"
+        "missionCritical": "Verksamhetskritisk"
       },
       "recommendations": {
         "reviewMissionCritical": "Granska missionskritiska relationer regelbundet.",
@@ -3531,11 +3531,11 @@
         "recordRenewal": "Rekordförnyelsebeslut"
       },
       "types": {
-        "softwareLicense": "Software License",
+        "softwareLicense": "Programvarulicens",
         "hardware": "Hardware",
         "subscription": "Subscription",
-        "domainName": "Domain Name",
-        "apiKeyReference": "API Key Reference",
+        "domainName": "Domännamn",
+        "apiKeyReference": "API-nyckelreferens",
         "sharedAccount": "Delad konto |",
         "trainingResource": "Utbildning Resource |",
         "internalResource": "Interna resurser",
@@ -3553,7 +3553,7 @@
         "low": "Low",
         "moderate": "Moderate",
         "high": "High",
-        "missionCritical": "Mission Critical"
+        "missionCritical": "Verksamhetskritisk"
       },
       "recommendations": {
         "assignOwner": "Tilldela ägare till obemannade tillgångar.",
@@ -3643,14 +3643,14 @@
         "decisionRationale": "Beslut rationale"
       },
       "types": {
-        "executiveMeeting": "Executive Meeting",
-        "teamMeeting": "Team Meeting",
+        "executiveMeeting": "Ledningsmöte",
+        "teamMeeting": "Teammöte",
         "projectMeeting": "Projektmötet:",
         "customerMeeting": "Kundmötet:",
         "vendorMeeting": "Leverantören Möter",
         "retrospective": "Retrospective",
         "planningSession": "Planera Sessions",
-        "incidentReview": "Incident Review",
+        "incidentReview": "Incidentgranskning",
         "complianceReview": "Överensstämmelse Review",
         "customMeeting": "Anpassad Möte"
       },
@@ -3690,7 +3690,7 @@
       }
     },
     "continuity": {
-      "title": "Continuity Center",
+      "title": "Kontinuitetscenter",
       "subtitle": "Dokumentberedskapsplaner, tilldela ägande och stärka organisatorisk motståndskraft under oväntade störningar.",
       "loading": "Aipify granskar organisationsberedskap...",
       "principle": "Förberedelse minskar osäkerheten - människor är fortfarande ansvariga för operativa beslut under kritiska situationer.",
@@ -3764,11 +3764,11 @@
         "businessContinuity": "Affärskontinuitet",
         "incidentResponse": "Incidenthantering",
         "technologyRecovery": "Teknikåtervinning",
-        "workforceContinuity": "Workforce Continuity",
+        "workforceContinuity": "Kontinuitet i arbetsstyrkan",
         "vendorContinuity": "Leverantören Continuity",
         "communicationsContinuity": "Kommunikation Continuity",
         "executiveContinuity": "Verkställande kontinuitet",
-        "operationalRecovery": "Operational Recovery",
+        "operationalRecovery": "Driftåterställning",
         "facilityPreparedness": "Facility förbereddhet",
         "customContinuityArea": "Anpassad kontinuitet är"
       },
@@ -3783,7 +3783,7 @@
         "low": "Low",
         "moderate": "Moderate",
         "high": "High",
-        "missionCritical": "Mission Critical"
+        "missionCritical": "Verksamhetskritisk"
       },
       "frequencies": {
         "monthly": "Monthly",
@@ -3896,7 +3896,7 @@
         "incidentLearning": "Förresten Learning",
         "leadershipLearning": "Ledarskap Lära sig",
         "processImprovement": "Processförbättring",
-        "teamCollaboration": "Team Collaboration",
+        "teamCollaboration": "Teamsamarbete",
         "technologyLearning": "Teknologi Lärande",
         "vendorLearning": "Leverantören Learning",
         "customLearning": "Anpassad lärande"
@@ -3962,7 +3962,7 @@
         "recommendedReviews": "Rekommenderade recensioner"
       },
       "insights": {
-        "title": "Workload insights",
+        "title": "Insikter om arbetsbelastning",
         "persistentOverload": "Persistenta överbelastningsmönster",
         "suddenIncrease": "Plötsligt arbetsbelastning ökar 🙂",
         "aboveLimits": "Lag som arbetar konsekvent över gränserna",
@@ -3995,7 +3995,7 @@
       "detail": {
         "overview": "Kapacitet översikt",
         "trendAnalysis": "Trendanalys",
-        "teamBreakdown": "Team breakdown",
+        "teamBreakdown": "Teamfördelning",
         "relatedActivities": "Uppdatera kapacitet",
         "relatedFollowUps": "Relaterad uppföljning",
         "followUpRecommendations": "Uppföljningsrekommendationer",
@@ -4007,15 +4007,15 @@
       },
       "categories": {
         "individualCapacity": "Individuell Kapacitet",
-        "teamCapacity": "Team Capacity",
+        "teamCapacity": "Teamkapacitet",
         "departmentCapacity": "Avdelning Capacity",
-        "operationalCapacity": "Operational Capacity",
+        "operationalCapacity": "Driftkapacitet",
         "leadershipCapacity": "Ledarskap Capacity",
         "supportCapacity": "Stöd Capacity",
-        "projectCapacity": "Project Capacity",
+        "projectCapacity": "Projektkapacitet",
         "seasonalCapacity": "Säsongs Capacity",
         "growthCapacity": "Tillväxtkapacitet",
-        "customCategory": "Custom Category"
+        "customCategory": "Anpassad kategori"
       },
       "statuses": {
         "healthy": "Healthy",
@@ -4126,15 +4126,15 @@
       },
       "categories": {
         "financialValue": "Finansiellt värde",
-        "operationalValue": "Operational Value",
+        "operationalValue": "Driftvärde",
         "customerValue": "Kundvärde",
         "employeeValue": "Anställd Value",
         "strategicValue": "Strategiska Value",
         "productivityValue": "Produktivitet Value",
         "qualityImprovement": "Kvalitetsförbättring",
-        "riskReduction": "Risk Reduction",
-        "innovationValue": "Innovation Value",
-        "customValueCategory": "Custom Value Category"
+        "riskReduction": "Riskminskning",
+        "innovationValue": "Innovationsvärde",
+        "customValueCategory": "Anpassad värdekategori"
       },
       "statuses": {
         "planned": "Planned",
@@ -4149,7 +4149,7 @@
         "emergingValue": "Framväxande Value",
         "moderateValue": "Måttligt värde",
         "significantValue": "Betydande Value",
-        "transformationalValue": "Transformational Value"
+        "transformationalValue": "Transformationsvärde"
       },
       "recommendations": {
         "reviewMeasurements": "Granska initiativ utan resultatmätningar.",
@@ -4329,8 +4329,8 @@
         "title": "Prioritering matrix",
         "impact": "Impact",
         "effort": "Effort",
-        "quickWins": "Quick Wins",
-        "majorProjects": "Major Projects",
+        "quickWins": "Snabba vinster",
+        "majorProjects": "Stora projekt",
         "fillIns": "Fill-Ins",
         "reconsider": "Reconsider"
       },
@@ -4351,12 +4351,12 @@
         "impact": "Impact",
         "urgency": "Urgency",
         "composite": "Komposite score |",
-        "quadrant": "Matrix quadrant",
+        "quadrant": "Matriskvadrant",
         "dueDate": "Förfallodatum"
       },
       "detail": {
         "overview": "Initiativ översikt",
-        "scoringBreakdown": "Scoring breakdown",
+        "scoringBreakdown": "Poängfördelning",
         "strategicAlignment": "Strategisk inriktning",
         "impact": "Impact",
         "urgency": "Urgency",
@@ -4374,7 +4374,7 @@
         "save": "Spara uppdateringar",
         "saved": "Prioriteringsobjektet uppdaterat.",
         "score": "Uppdatera poäng",
-        "scored": "Scores recorded.",
+        "scored": "Poäng har registrerats.",
         "recommendations": "Aipify Rekommendationer",
         "priorityStatus": "Prioritetsstatus",
         "notes": "Notes"
@@ -4384,25 +4384,25 @@
         "operationalImprovement": "Operationell förbättring",
         "customerInitiative": "Kundinitiativ",
         "technologyInitiative": "Teknikinitiativ",
-        "riskMitigation": "Risk Mitigation",
+        "riskMitigation": "Riskreducering",
         "complianceRequirement": "Överensstämmelse krävs",
         "revenueOpportunity": "Intäkter Opportunity",
-        "workforceInitiative": "Workforce Initiative",
-        "innovationOpportunity": "Innovation Opportunity",
-        "customCategory": "Custom Category"
+        "workforceInitiative": "Initiativ för arbetsstyrkan",
+        "innovationOpportunity": "Innovationsmöjlighet",
+        "customCategory": "Anpassad kategori"
       },
       "priorityStatuses": {
         "underEvaluation": "Under utvärderingen",
         "recommended": "Recommended",
         "highPriority": "Högprioritering",
-        "mediumPriority": "Medium Priority",
+        "mediumPriority": "Medelprioritet",
         "lowPriority": "Låg Prioritering",
         "deferred": "Deferred",
         "completed": "Slutförd"
       },
       "quadrants": {
-        "quickWins": "Quick Wins",
-        "majorProjects": "Major Projects",
+        "quickWins": "Snabba vinster",
+        "majorProjects": "Stora projekt",
         "fillIns": "Fill-Ins",
         "reconsider": "Reconsider"
       },
@@ -4502,14 +4502,14 @@
       "types": {
         "customerCommitment": "Kundbidraget",
         "employeeCommitment": "Anställd åtagande",
-        "executiveCommitment": "Executive Commitment",
-        "teamCommitment": "Team Commitment",
+        "executiveCommitment": "Ledningsåtagande",
+        "teamCommitment": "Teamåtagande",
         "vendorCommitment": "Leverantören Commitment",
-        "regulatoryCommitment": "Regulatory Commitment",
+        "regulatoryCommitment": "Regulatoriskt åtagande",
         "strategicCommitment": "Strategisk begåvning",
-        "operationalCommitment": "Operational Commitment",
-        "partnershipCommitment": "Partnership Commitment",
-        "customCommitment": "Custom Commitment"
+        "operationalCommitment": "Driftåtagande",
+        "partnershipCommitment": "Partnerskapsåtagande",
+        "customCommitment": "Anpassat åtagande"
       },
       "statuses": {
         "proposed": "Proposed",
@@ -4567,7 +4567,7 @@
         "cultureScore": "Övergripande kultur score",
         "trustScore": "Övergripande förtroende Score",
         "participationRate": "Deltagande Rate",
-        "trendDirection": "Trend Direction",
+        "trendDirection": "Trendriktning",
         "improvementMomentum": "Förbättring Momentum",
         "areasAttention": "Områden som kräver uppmärksamhet",
         "suppressed": "Otillräckliga svar för anonymitet"
@@ -4633,7 +4633,7 @@
         "schedulePulseSurvey": "Schema uppföljning pulsundersökningar."
       },
       "faq": {
-        "title": "Trust & Culture FAQ",
+        "title": "Vanliga frågor om förtroende och kultur",
         "whatIs": "Vad är Trust & Culture Center?",
         "whatIsAnswer": "Trust & Culture Center hjälper organisationer att förstå kulturell hälsa genom anonyma samlade insikter och kontinuerliga förbättringsmöjligheter.",
         "anonymous": "Är kulturresponser anonyma?",
@@ -4705,12 +4705,12 @@
       },
       "types": {
         "dailyBriefing": "Daglig briefing",
-        "weeklyBriefing": "Weekly Briefing",
+        "weeklyBriefing": "Veckobriefing",
         "monthlyBriefing": "Månadsbriefing",
         "executiveBriefing": "Ledningsbriefing",
         "operationalBriefing": "Operativ briefing",
         "strategicBriefing": "Strategisk Kortfattande",
-        "riskBriefing": "Risk Briefing",
+        "riskBriefing": "Riskbriefing",
         "customBriefing": "Anpassad Briefing"
       },
       "priorities": {
@@ -4733,7 +4733,7 @@
         "operationalBottlenecks": "Öka uppmärksamheten på operationella flaskhalsar."
       },
       "faq": {
-        "title": "Intelligence Briefings FAQ",
+        "title": "Vanliga frågor om insiktsbriefingar",
         "whatIs": "Vad är Intelligence Briefing Center?",
         "whatIsAnswer": "Intelligence Briefing Center ger kortfattade sammanfattningar som lyfter fram organisatoriska prioriteringar, risker, möjligheter och rekommenderade fokusområden.",
         "howCreated": "Hur skapas verkställande briefings?",
@@ -5427,7 +5427,7 @@
         "awaitingFirstSync": "Väntar på första sync",
         "calculating": "Calculating",
         "insufficientData": "Otillräcklig datagrund",
-        "stale": "Stale data",
+        "stale": "Inaktuella data",
         "sourceUnavailable": "Källa otillgänglig",
         "calculationFailed": "Beräkning misslyckades",
         "delayed": "Fördröjd uppdatering"
@@ -5450,7 +5450,7 @@
         "awaitingFirstSync": "Väntar på första sync"
       },
       "pilot": {
-        "title": "Pilot sync status",
+        "title": "Status för pilotsynkronisering",
         "readOnlyMode": "Läs-only pilot",
         "readOnlyDescription": "Denna arbetsyta är i lättläst pilotläge. Poäng och rekommendationer är informativa tills synkroniseringen slutförs.",
         "lastSuccessfulSync": "Sista framgångsrika sync",
@@ -5479,7 +5479,7 @@
       "accessDenied": "Du har inte tillåtelse att få tillgång till Momentum.",
       "filters": {
         "search": "Sök momentum insikter...",
-        "momentumStatus": "Momentum status",
+        "momentumStatus": "Fartstatus",
         "team": "Team",
         "owner": "Initiativtagare äger",
         "trend": "Trendriktning",
@@ -5490,13 +5490,13 @@
       "dashboard": {
         "momentumScore": "Organisatoriska Momentum Score",
         "executionTrend": "Avrättning Trend",
-        "highMomentum": "High-Momentum Initiatives",
+        "highMomentum": "Initiativ med hög fart",
         "slowing": "Långsamma initiativ",
-        "stalled": "Stalled Initiatives",
+        "stalled": "Avstannade initiativ",
         "teamsAttention": "Lag som kräver uppmärksamhet",
         "positiveSignals": "Positiva Momentum Signals",
         "openRecommendations": "Öppna rekommendationer",
-        "momentumStatus": "Momentum Status"
+        "momentumStatus": "Fartstatus"
       },
       "signals": {
         "title": "Avrättning Signals",
@@ -5510,23 +5510,23 @@
         "successInitiativeProgress": "Framgångsinitiativet framåt"
       },
       "initiatives": {
-        "title": "Momentum Records",
+        "title": "Fartregistreringar",
         "owner": "Initiativtagare äger",
         "progress": "Progress",
-        "status": "Momentum status",
+        "status": "Fartstatus",
         "trend": "Trend",
         "blockers": "Blockers",
         "nextMilestone": "Nästa milstolpe",
         "activity": "Nyligen aktivitet:"
       },
       "bottlenecks": {
-        "title": "Bottleneck Insights"
+        "title": "Insikter om flaskhalsar"
       },
       "timeline": {
-        "title": "Momentum Timeline"
+        "title": "Farttidslinje"
       },
       "team": {
-        "title": "Team execution momentum"
+        "title": "Fart i teamgenomförande"
       },
       "statuses": {
         "accelerating": "Accelerating",
@@ -5563,7 +5563,7 @@
         "conflictingPriorities": "Konflikt prioriteringar."
       },
       "faq": {
-        "title": "Momentum FAQ",
+        "title": "Vanliga frågor om fart",
         "whatIs": "Vad är Momentum Engine?",
         "whatIsAnswer": "Momentum Engine hjälper organisationer att förstå om genomförandet accelererar, stabiliserar eller saktar ner viktiga initiativ.",
         "howCalculated": "Hur beräknas momentum?",
@@ -5600,23 +5600,23 @@
         "recoveryReadiness": "Organisationsåterhämtning beredskap",
         "positiveIndicators": "Positiva motståndskraft indikatorer",
         "openRecommendations": "Öppna rekommendationer",
-        "resilienceStatus": "Resilience Status"
+        "resilienceStatus": "Status för motståndskraft"
       },
       "signals": {
-        "title": "Resilience Signals",
+        "title": "Signaler om motståndskraft",
         "continuityPlanning": "Kontinuitetsplanering",
         "riskMitigation": "Riskreducerande framsteg →",
         "backupOwnership": "Backup ägande omdöme",
         "operationalDependencies": "Operativa beroenden",
         "learningImplementation": "Lära sig implementera",
         "capacityBalance": "Kapacitetsbalans",
-        "policyCompliance": "Policy compliance",
+        "policyCompliance": "Policyefterlevnad",
         "incidentPreparedness": "Förresten förbereddhet",
         "vendorDiversification": "Leverantör diversifiering",
         "leadershipReadiness": "Ledarskapet bereder sig"
       },
       "areas": {
-        "title": "Resilience Records",
+        "title": "Registreringar av motståndskraft",
         "owner": "Ansvarsfulla ägaren",
         "assessment": "Aktuell bedömning",
         "status": "Resiliensstatus",
@@ -5630,7 +5630,7 @@
         "title": "Sårbarhet Insights"
       },
       "timeline": {
-        "title": "Resilience Timeline"
+        "title": "Tidslinje för motståndskraft"
       },
       "statuses": {
         "highlyResilient": "Högt motståndskraftig",
@@ -5653,14 +5653,14 @@
       "categories": {
         "operationalResilience": "Operativ resiliens",
         "technologyResilience": "Teknologi Resilience",
-        "workforceResilience": "Workforce Resilience",
+        "workforceResilience": "Motståndskraft i arbetsstyrkan",
         "vendorResilience": "Leverantören Resilience",
         "leadershipResilience": "Ledarskapet Resilience",
         "financialResilience": "Finansiell resiliens",
         "complianceResilience": "Överensstämmelse Resilience",
         "securityResilience": "Säkerhet Resilience",
         "strategicResilience": "Strategisk motståndskraft",
-        "customCategory": "Custom Category"
+        "customCategory": "Anpassad kategori"
       },
       "recommendations": {
         "reviewSinglePointsOfFailure": "Granska enskilda punkter av misslyckande.",
@@ -5679,7 +5679,7 @@
         "vendorConcentrationRisk": "Leverantörskoncentrationsrisk."
       },
       "faq": {
-        "title": "Resilience FAQ",
+        "title": "Vanliga frågor om motståndskraft",
         "whatIs": "Vad är Resilience Engine?",
         "whatIsAnswer": "Resilience Engine hjälper organisationer att förstå hur effektivt de kan anpassa sig, återhämta sig och fortsätta arbeta under störningar.",
         "predictDisruptions": "Kan Aipify förutsäga framtida störningar?",
@@ -5695,7 +5695,7 @@
       "principle": "Aipify stöder ledare genom information och rekommendationer - chefer är fortfarande ansvariga för alla beslut.",
       "emptyTitle": "Inga verkställande insikter finns ännu.",
       "emptyBody": "Aipify Executive Kompis hjälper ledare att fokusera på det som är mest viktigt.",
-      "emptyCta": "Generate Executive Briefing",
+      "emptyCta": "Skapa ledningsbriefing",
       "accessDenied": "Verkställande följeslagare kräver ledarskapstillstånd.",
       "filters": {
         "search": "Sök verkställande insikter...",
@@ -5727,7 +5727,7 @@
         "momentumNeedsAttention": "Organisationsmoment kan kräva verkställande uppmärksamhet."
       },
       "priorities": {
-        "title": "Executive Priorities",
+        "title": "Ledningsprioriteringar",
         "criticalCommitment": "Kritiskt åtagande",
         "delayedInitiative": "Försenat initiativ",
         "highPriorityDecision": "Högprioriterat beslut",
@@ -5744,21 +5744,21 @@
         "preparationTopics": "Föreslagen förberedelse för ämnesområden"
       },
       "health": {
-        "title": "Executive Health Snapshot",
+        "title": "Ögonblicksbild av ledningshälsa",
         "strategy": "Strategistatus",
-        "momentum": "Momentum status",
+        "momentum": "Fartstatus",
         "resilience": "Resiliensstatus",
         "capacity": "Kapacitetsindikatorer",
         "risk": "Riskindikatorer",
         "success": "Framgångsindikatorer"
       },
       "memory": {
-        "title": "Executive Memory",
+        "title": "Ledningsminne",
         "decision": "Decision",
         "commitment": "Commitment"
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledningstidslinje"
       },
       "priorityLevels": {
         "informational": "Informational",
@@ -5791,7 +5791,7 @@
       "principle": "Aipify ger insikter och medvetenhet – organisatoriska ledare förblir ansvariga för beslut och verkställighet.",
       "emptyTitle": "Inga kommandocenter insikter är tillgängliga ännu.",
       "emptyBody": "Aipify för samman din organisation i en enhetlig verkställande erfarenhet.",
-      "emptyCta": "Generate Executive Briefing",
+      "emptyCta": "Skapa ledningsbriefing",
       "accessDenied": "Command Center kräver ledningsbehörighet.",
       "errorTitle": "Command Center är inte tillgängligt",
       "retry": "Försök igen",
@@ -5816,13 +5816,13 @@
         "todaysPriorities": "Dagens Prioriteringar",
         "strategicOverview": "Strategisk översikt",
         "momentumOverview": "Momentum översikt",
-        "resilienceOverview": "Resilience Overview",
+        "resilienceOverview": "Översikt över motståndskraft",
         "capacityOverview": "Kapacitet översikt",
         "riskOverview": "Risköversikt",
         "successOverview": "Framgångsöversikt",
         "customerHealthOverview": "Kundhälsoöversikt",
         "recommendations": "Recommendations",
-        "executiveTimeline": "Executive Timeline"
+        "executiveTimeline": "Ledningstidslinje"
       },
       "briefing": {
         "goodMorning": "God morgon.",
@@ -5847,7 +5847,7 @@
         "teamsAccelerating": "Lagen accelererar",
         "initiativesSlowing": "Initiativ som saktar ner",
         "bottlenecks": "Bottlenecks identifierade",
-        "resilienceScore": "Resilience Score",
+        "resilienceScore": "Poäng för motståndskraft",
         "vulnerabilities": "Sårbarheter som kräver uppmärksamhet",
         "continuityReadiness": "Kontinuitetsberedskap indikatorer",
         "teamsApproachingLimits": "Lag som närmar sig gränser",
@@ -5856,7 +5856,7 @@
         "highPriorityRisks": "Högprioriterade risker",
         "recentlyMitigated": "Nyligen mildrad risker",
         "highPerforming": "Högpresterande initiativ",
-        "adoptionScore": "Adoption status",
+        "adoptionScore": "Användningsstatus",
         "learningScore": "Lära sig framsteg",
         "supportEngagement": "Stöd förlovning"
       },
@@ -5890,7 +5890,7 @@
         "monitorResilienceImprovements": "Övervaka resiliensförbättringar."
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledningstidslinje"
       },
       "faq": {
         "title": "Kommandocenter FAQ",
@@ -5914,7 +5914,7 @@
       "filters": {
         "search": "Sök framgångsinsikter för Business Pack...",
         "pack": "Business Pack",
-        "adoptionStatus": "Adoption status",
+        "adoptionStatus": "Användningsstatus",
         "priority": "Priority",
         "successStatus": "Framgångsstatus",
         "periodFrom": "Period från",
@@ -5928,7 +5928,7 @@
         "recommendedNextActions": "Rekommenderas nästa åtgärder",
         "successMilestones": "Framgång Milestones Achieved",
         "learningOpportunities": "Lära Möjligheter",
-        "adoptionInsights": "Adoption Insights",
+        "adoptionInsights": "Insikter om användning",
         "successTimeline": "Framgångstidpunkten",
         "onboardingChecklist": "Ombordstigning Checklista"
       },
@@ -5994,7 +5994,7 @@
         "recommendedConfigurations": "Rekommenderade konfigurationer"
       },
       "faq": {
-        "title": "Business Pack Success Center FAQ",
+        "title": "Vanliga frågor om framgångscenter för Business Pack",
         "whatIs": "Vad är Business Pack Success Center?",
         "whatIsAnswer": "Business Pack Success Center hjälper organisationer att maximera värdet av sina installerade Business Packs genom ombordstigningsvägledning, antagandeinsikter och bästa praxis rekommendationer.",
         "improveAutomatically": "Kan Aipify förbättra antagandet av Business Pack automatiskt?",
@@ -6084,7 +6084,7 @@
       "impactLevels": {
         "incrementalImprovement": "Inkrementell förbättring",
         "meaningfulImprovement": "meningsfull förbättring",
-        "highBusinessImpact": "High Business Impact",
+        "highBusinessImpact": "Hög affärspåverkan",
         "strategicTransformation": "Strategisk omvandling"
       },
       "reasons": {
@@ -6112,7 +6112,7 @@
         "expandExecutiveIntelligence": "Expandera Executive Intelligence-funktioner."
       },
       "faq": {
-        "title": "Business Pack Recommendation Engine FAQ",
+        "title": "Vanliga frågor om rekommendationer för Business Pack",
         "whatIs": "Vad är Business Pack Recommendation Engine?",
         "whatIsAnswer": "Rekommendationsmotorn hjälper organisationer att upptäcka Business Packs som kan ge värde baserat på deras nuvarande kapacitet och behov.",
         "autoInstall": "Installerar Aipify automatiskt Business Packs?",
@@ -6122,7 +6122,7 @@
       }
     },
     "businessPackLifecycle": {
-      "title": "Business Pack Lifecycle Center",
+      "title": "Livscykelcenter för Business Pack",
       "subtitle": "Govern Business Packs från utvärdering och implementering genom optimering och pensionering.",
       "loading": "Aipify granskar ditt Business Pack-ekosystem...",
       "principle": "Organisationer förblir i full kontroll över Business Pack aktivering och pensionering - Aipify rekommendationer är rådgivande.",
@@ -6132,10 +6132,10 @@
       "accessDenied": "Business Pack livscykelinformation är inte tillgänglig för din roll.",
       "filters": {
         "search": "Sök Business Packs...",
-        "lifecycleStage": "Lifecycle stage",
+        "lifecycleStage": "Livscykelstadium",
         "reviewOwner": "Granska ägaren",
         "department": "Department",
-        "adoptionStatus": "Adoption status",
+        "adoptionStatus": "Användningsstatus",
         "reviewStatus": "Granskningsstatus",
         "periodFrom": "Aktivitet sedan",
         "all": "All",
@@ -6232,7 +6232,7 @@
         "celebrateMatureImplementations": "Fira mogna implementeringar"
       },
       "faq": {
-        "title": "Business Pack Lifecycle Center FAQ",
+        "title": "Vanliga frågor om livscykelcenter för Business Pack",
         "whatIs": "Vad är Lifecycle Center?",
         "whatIsAnswer": "Lifecycle Center hjälper organisationer att styra Business Packs från utvärdering och implementering genom optimering och pensionering.",
         "autoRetire": "Kan Aipify pensionera Business Packs automatiskt?",
@@ -6242,7 +6242,7 @@
       }
     },
     "businessPackValue": {
-      "title": "Business Pack Value Center",
+      "title": "Värdecenter för Business Pack",
       "subtitle": "Förstå den uppskattade affärseffekten och värdet som genereras av dina Business Pack-investeringar.",
       "loading": "Aipify beräknar dina Business Pack-värdeinsikter...",
       "principle": "Alla ROI beräkningar är uppskattningar och vägledning - organisationer är fortfarande ansvariga för att tolka resultat.",
@@ -6256,8 +6256,8 @@
         "valueCategory": "Värdekategori Õ",
         "department": "Department",
         "periodFrom": "Aktivitet sedan",
-        "roiIndicator": "ROI indicator",
-        "adoptionStatus": "Adoption status",
+        "roiIndicator": "Avkastningsindikator",
+        "adoptionStatus": "Användningsstatus",
         "all": "All",
         "lowAdoption": "Låg adoption",
         "healthyAdoption": "Hälsosam adoption",
@@ -6282,7 +6282,7 @@
         "adoptionScore": "Adoptionspoäng",
         "utilizationRate": "Utnyttjandegraden »",
         "valueTrend": "Värdetrender",
-        "roiIndicator": "ROI indicator",
+        "roiIndicator": "Avkastningsindikator",
         "improvementOpportunities": "Förbättringsmöjligheter",
         "executiveSummary": "Ledningssammanfattning",
         "viewDetails": "Visa detaljer",
@@ -6335,7 +6335,7 @@
         "strategicAchievement": "Strategisk prestation"
       },
       "faq": {
-        "title": "Business Pack Value Center FAQ",
+        "title": "Vanliga frågor om värdecenter för Business Pack",
         "whatIs": "Vad är Value Center?",
         "whatIsAnswer": "Value Center hjälper organisationer att förstå den uppskattade effekten och värdet som genereras av deras Business Pack-investeringar.",
         "exactRoi": "Är ROI-beräkningar exakta?",
@@ -6345,7 +6345,7 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Business Pack Command Center",
+      "title": "Kommandocenter för Business Pack",
       "subtitle": "En enhetlig operativ översikt över hela ditt Business Packs ekosystem.",
       "loading": "Aipify förbereder ditt Business Pack Command Center",
       "principle": "Organisationer är fortfarande ansvariga för alla operativa beslut - Aipifys rekommendationer är rådgivande.",
@@ -6370,7 +6370,7 @@
       "dashboard": {
         "totalInstalled": "Totalt installerat Business Packs",
         "activePacks": "Aktiva Business Packs",
-        "adoptionOverview": "Adoption overview",
+        "adoptionOverview": "Översikt över användning",
         "valueOverview": "Värdeöversikt",
         "packsRequiringAttention": "Business Packs kräver uppmärksamhet",
         "optimizationOpportunities": "Optimering möjligheter",
@@ -6451,7 +6451,7 @@
         "valueMilestone": "Värde milstolpe uppnådde"
       },
       "faq": {
-        "title": "Business Pack Command Center FAQ",
+        "title": "Vanliga frågor om kommandocenter för Business Pack",
         "whatIs": "Vad är Business Pack Command Center?",
         "whatIsAnswer": "Business Pack Command Center ger en enhetlig översikt över Business Pack-prestanda, adoption, värdeförverkligande och optimeringsmöjligheter.",
         "replacePages": "Ersätter Command Center enskilda Business Pack-sidor?",
@@ -6461,7 +6461,7 @@
       }
     },
     "businessPackEcosystemIntelligence": {
-      "title": "Business Pack Ecosystem Intelligence",
+      "title": "Ekosysteminsikt för Business Pack",
       "subtitle": "Förstå hur dina Business Packs interagerar, kompletterar varandra och bidrar till organisatoriska resultat.",
       "loading": "Aipify analyserar ditt Business Pack-ekosystem...",
       "principle": "Organisationer är fortfarande ansvariga för alla genomförandebeslut - Aipifys rekommendationer är rådgivande.",
@@ -6491,7 +6491,7 @@
         "ecosystemStatus": "Ekosystemstatus",
         "coverageAnalysis": "Täckning analys",
         "timeline": "Ekosystem tidslinje",
-        "installedPacks": "Business Pack ecosystem"
+        "installedPacks": "Ekosystem för Business Pack"
       },
       "card": {
         "adoptionScore": "Adoptionspoäng",
@@ -6564,7 +6564,7 @@
         "valueMilestone": "Värde milstolpe uppnådde"
       },
       "faq": {
-        "title": "Business Pack Ecosystem Intelligence FAQ",
+        "title": "Vanliga frågor om ekosysteminsikt för Business Pack",
         "whatIs": "Vad är Ecosystem Intelligence?",
         "whatIsAnswer": "Ekosystem Intelligence hjälper organisationer att förstå hur Business Packs interagerar och där möjligheter finns för att stärka den totala effektiviteten.",
         "autoOptimize": "Kan Aipify automatiskt optimera ekosystemet?",
@@ -6574,7 +6574,7 @@
       }
     },
     "businessPackAutomation": {
-      "title": "Business Pack Automation Center",
+      "title": "Automationscenter för Business Pack",
       "subtitle": "Upptäck, styra och optimera Business Pack-automationer med mänskligt godkännande och transparent tillsyn.",
       "loading": "Aipify granskar dina Business Pack-automationer...",
       "principle": "Organisationer är fortfarande ansvariga för att möjliggöra automationer – Aipifys rekommendationer är rådgivande och uttryckligt godkännande krävs alltid.",
@@ -6639,7 +6639,7 @@
         "operational": "Operativa automationer",
         "support": "Stöd automationer",
         "governance": "Styrning automationer",
-        "executive": "Executive automations",
+        "executive": "Ledningsautomationer",
         "notification": "Anmälan automations",
         "businessPack": "Business Pack automationer",
         "customerSuccess": "Kundsucces automations",
@@ -6686,7 +6686,7 @@
       }
     },
     "businessPackGovernance": {
-      "title": "Business Pack Governance Center",
+      "title": "Styrningscenter för Business Pack",
       "subtitle": "Etablera tydlig äganderätt, ansvarsskyldighet och styrning tillsyn för varje Business Pack.",
       "loading": "Aipify granskar din Business Pack-styrningsstruktur...",
       "principle": "Organisationer är fortfarande ansvariga för styrningsbeslut – Aipifys rekommendationer är rådgivande och ägande tilldelas aldrig automatiskt.",
@@ -6705,14 +6705,14 @@
         "all": "All"
       },
       "dashboard": {
-        "totalPacks": "Total Business Packs",
+        "totalPacks": "Totalt antal Business Packs",
         "packsWithOwners": "Business Packs med egna",
         "packsMissingOwners": "Business Packs som saknar ägarna",
         "governanceHealthScore": "Styrningshälsa",
         "upcomingReviews": "Kommande recensioner",
         "ownershipChanges": "Ägarskapet förändras",
         "executiveSummary": "Ledningssammanfattning",
-        "governanceInsights": "Governance insights",
+        "governanceInsights": "Styrningsinsikter",
         "recommendedActions": "Styrelserekommendationer",
         "timeline": "Governance Timeline",
         "healthOverview": "Styrningshälsa översikt"
@@ -6784,7 +6784,7 @@
         "governanceMilestone": "Governance milstolpe uppnådde"
       },
       "faq": {
-        "title": "Governance Center FAQ",
+        "title": "Vanliga frågor om styrningscenter",
         "whatIs": "Vad är Governance Center?",
         "whatIsAnswer": "Governance Center hjälper organisationer att skapa tydlig äganderätt och ansvarsskyldighet för Business Packs.",
         "whyOwners": "Varför behöver Business Packs ägarna?",
@@ -6794,13 +6794,13 @@
       }
     },
     "businessPackCompliance": {
-      "title": "Business Pack Compliance Center",
+      "title": "Efterlevnadscenter för Business Pack",
       "subtitle": "Övervaka Business Pack policyjustering, styrningsrecensioner och efterlevnadsställning över din organisation.",
       "loading": "Aipify granskar din Business Pack-efterlevnadspostur...",
       "principle": "Aipify ger synlighet och styrningsstöd - organisationer är fortfarande ansvariga för efterlevnadsbeslut. Detta är inte juridisk rådgivning.",
       "emptyTitle": "Inga överensstämmelseinsikter finns ännu. <<",
       "emptyBody": "Aipify hjälper organisationer att stärka Business Pack-styrningen genom synlighet och strukturerade granskningar.",
-      "emptyCta": "Start Compliance Review",
+      "emptyCta": "Starta efterlevnadsgranskning",
       "accessDenied": "Compliance Center är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök Business Packs...",
@@ -6865,7 +6865,7 @@
         "accessManagement": "Åtkomsthantering",
         "operationalProcedures": "Operativa förfaranden Õ",
         "customerPolicies": "Kundpolicies",
-        "vendorManagement": "Vendor Management",
+        "vendorManagement": "Leverantörshantering",
         "internalGovernance": "Intern styrning",
         "businessContinuity": "Affärskontinuitet",
         "custom": "Anpassad politik"
@@ -6894,7 +6894,7 @@
       "insights": {
         "approachingDeadlines": "Business Packs närmar sig granskningsfrister",
         "missingAcknowledgements": "Saknar politiken erkännanden",
-        "governanceGaps": "Governance gaps",
+        "governanceGaps": "Styrningsluckor",
         "strongPractices": "Starka efterlevnadspraxis",
         "improvementOpportunities": "Förbättringsmöjligheter"
       },
@@ -6917,7 +6917,7 @@
       }
     },
     "businessPackExecutivePortfolio": {
-      "title": "Business Pack Executive Portfolio",
+      "title": "Ledningsportfölj för Business Pack",
       "subtitle": "Strategisk översikt över Business Pack-prestanda, värdeförverkligande och styrningsmognad över din organisation.",
       "loading": "Aipify förbereder dina verkställande portföljinsikter...",
       "principle": "Aipify ger synlighet och rekommendationer - chefer är fortfarande ansvariga för alla investerings- och portföljbeslut.",
@@ -6927,7 +6927,7 @@
       "accessDenied": "Exekutiv Portfolio Center-tillträde kräver ägaretillstånd eller ett uttryckligt bidrag.",
       "filters": {
         "search": "Sök Business Packs...",
-        "portfolioStatus": "Portfolio status",
+        "portfolioStatus": "Portföljstatus",
         "packKey": "Business Pack",
         "maturityLevel": "Maturitetsnivå |",
         "executiveSponsor": "Verkställande sponsor",
@@ -6952,7 +6952,7 @@
       },
       "overview": {
         "installedPacks": "Installerade Business Packs",
-        "adoptionOverview": "Adoption overview",
+        "adoptionOverview": "Översikt över användning",
         "governanceOverview": "Styrningsöversikt",
         "complianceOverview": "Överensstämmelse översikt",
         "valueOverview": "Värdeöversikt",
@@ -6960,12 +6960,12 @@
         "ecosystemOverview": "Ecosystem-översikt"
       },
       "card": {
-        "portfolioStatus": "Portfolio status",
+        "portfolioStatus": "Portföljstatus",
         "adoptionScore": "Adoptionspoäng",
         "valueScore": "Värdepoäng",
         "governanceScore": "Styrelsepoäng",
         "complianceStatus": "Överensstämmelsestatus",
-        "lifecycleStage": "Lifecycle stage",
+        "lifecycleStage": "Livscykelstadium",
         "executiveSponsor": "Verkställande sponsor",
         "recommendedAction": "Rekommenderad åtgärd",
         "viewDetails": "Visa detaljer",
@@ -7002,7 +7002,7 @@
       },
       "reviewTypes": {
         "quarterlyExecutive": "Kvartalsvis verkställande recension",
-        "semiAnnual": "Semi-annual review",
+        "semiAnnual": "Halvårsgranskning",
         "annualPortfolio": "Årlig portföljgranskning",
         "adHoc": "Ad-hoc recension"
       },
@@ -7043,7 +7043,7 @@
         "executiveAction": "Verkställande verk slutförde"
       },
       "faq": {
-        "title": "Executive Portfolio Center FAQ",
+        "title": "Vanliga frågor om ledningsportfölj",
         "whatIs": "Vad är Executive Portfolio Center?",
         "whatIsAnswer": "Executive Portfolio Center ger ledare en strategisk översikt över Business Pack prestanda, värde och styrning över hela organisationen.",
         "investmentDecisions": "Gör Aipify investeringsbeslut?",
@@ -7076,14 +7076,14 @@
         "operationalMaturity": "Operationell Maturity",
         "governanceMaturity": "Styrningsmognad",
         "learningMaturity": "Lärande Maturity",
-        "executiveIntelligence": "Executive Intelligence Maturity",
-        "businessPackMaturity": "Business Pack Maturity",
+        "executiveIntelligence": "Mognad för ledningsinsikt",
+        "businessPackMaturity": "Mognad för Business Pack",
         "recommendedFocus": "Rekommenderade fokusområden",
         "executiveSummary": "Verkställande Summary",
-        "benchmarkInsights": "Benchmark Insights",
+        "benchmarkInsights": "Jämförelseinsikter",
         "recommendedActions": "Aipify rekommendationer",
-        "timeline": "Maturity Timeline",
-        "maturityDimensions": "Maturity Dimensions",
+        "timeline": "Mognadstidslinje",
+        "maturityDimensions": "Mognadsdimensioner",
         "viewDimension": "Visa dimension detaljer"
       },
       "detail": {
@@ -7120,13 +7120,13 @@
       "dimensions": {
         "leadershipDecisionMaking": "Ledarskap & beslut Making",
         "operationalExcellence": "Operativ Excellence",
-        "governanceCompliance": "Governance & Compliance",
+        "governanceCompliance": "Styrning och efterlevnad",
         "learningDevelopment": "Lärande & utveckling",
         "customerSuccess": "Kundframgång",
-        "businessPackAdoption": "Business Pack Adoption",
+        "businessPackAdoption": "Användning av Business Pack",
         "strategicExecution": "Strategiskt genomförande",
         "riskResilience": "Risk och motståndskraft",
-        "automationReadiness": "Automation Readiness",
+        "automationReadiness": "Automationsberedskap",
         "organizationalIntelligence": "Organisationsintelligens"
       },
       "priorityLevels": {
@@ -7231,9 +7231,9 @@
         "strategic": "Strategiska förutsägelser",
         "customerSuccess": "Kundsuccess förutsägelser",
         "learning": "Lärande förutsägelser |",
-        "governance": "Governance Predictions",
+        "governance": "Styrningsprognoser",
         "risk": "Riskprognoser →",
-        "businessPack": "Business Pack Predictions"
+        "businessPack": "Prognoser för Business Pack"
       },
       "confidenceLevels": {
         "exploratory": "Exploratory",
@@ -7316,7 +7316,7 @@
         "planningSummary": "Scenario Planering Summary",
         "executiveSummary": "Verkställande Summary",
         "strategicPriorities": "Strategiska Scenario Priorities",
-        "riskScenarios": "Risk & Resilience Scenarios",
+        "riskScenarios": "Risk- och motståndskraftsscenarier",
         "scenarios": "Scenarios",
         "comparisons": "Scenario jämförelse",
         "recommendations": "Aipify rekommendationer",
@@ -7425,20 +7425,20 @@
         "all": "All"
       },
       "dashboard": {
-        "executiveOutlookScore": "Executive Outlook Score",
+        "executiveOutlookScore": "Poäng för ledningsutsikter",
         "executiveSummary": "Verkställande Summary",
         "emergingOpportunities": "Framväxande möjligheter",
         "emergingRisks": "Framväxande Risker",
         "strategicTopicsRequiringAttention": "Strategiska ämnen som kräver uppmärksamhet",
         "longTermFocusAreas": "Långsiktiga fokusområdena",
-        "areasGainingMomentum": "Areas Gaining Momentum",
+        "areasGainingMomentum": "Områden som får fart",
         "areasLosingMomentum": "Områden som förlorar Momentum",
         "recommendedConversations": "Rekommenderade samtal",
         "executiveQuestions": "Verkställande frågor:",
-        "foresightInsights": "Foresight Insights",
-        "observations": "Foresight Observations",
+        "foresightInsights": "Framsynsinsikter",
+        "observations": "Framsynsobservationer",
         "recommendations": "Rekommenderad Executive Actions",
-        "timeline": "Foresight Timeline",
+        "timeline": "Framsynstidslinje",
         "longTermPlanning": "Långsiktig planering View",
         "viewObservation": "Visa observationsdetaljer"
       },
@@ -7469,11 +7469,11 @@
       },
       "categories": {
         "organizationalGrowth": "Organisatorisk Growth",
-        "workforceDevelopment": "Workforce Development",
+        "workforceDevelopment": "Utveckling av arbetsstyrkan",
         "customerEvolution": "Kundevolution",
         "technologyTrends": "Teknik Trends",
         "marketDynamics": "Marknadsdynamiska",
-        "governanceEvolution": "Governance Evolution",
+        "governanceEvolution": "Utveckling av styrning",
         "competitiveAwareness": "Konkurrenskraftig medvetenhet",
         "operationalResilience": "Operativ resiliens",
         "strategicInnovation": "Strategisk innovation",
@@ -7532,7 +7532,7 @@
         "lessonCaptured": "Lektion fångad"
       },
       "faq": {
-        "title": "Executive Foresight FAQ",
+        "title": "Vanliga frågor om ledningsframsyn",
         "whatIs": "Vad är Executive Foresight?",
         "whatIsAnswer": "Executive Foresight hjälper ledare att tänka proaktivt om möjligheter, risker och framtida organisatoriska behov.",
         "predictFuture": "Kan Aipify förutsäga framtiden?",
@@ -7571,8 +7571,8 @@
         "realized": "Realized",
         "opportunities": "Opportunities",
         "recommendations": "Rekommenderade åtgärder",
-        "timeline": "Opportunity Timeline",
-        "reviewQuestions": "Opportunity Review Questions",
+        "timeline": "Möjlighetstidslinje",
+        "reviewQuestions": "Frågor för möjlighetsgranskning",
         "viewOpportunity": "Visa möjligheter detaljer",
         "addOpportunity": "Identifiera nya möjligheter",
         "updateStatus": "Uppdatera status"
@@ -7729,7 +7729,7 @@
         "executiveSummary": "Verkställande Summary",
         "growthForecast": "Tillväxten förutsäger",
         "capacityForecast": "Kapacitet förecast",
-        "workforceForecast": "Workforce Forecast",
+        "workforceForecast": "Prognos för arbetsstyrkan",
         "customerForecast": "Kundprognoser",
         "revenueForecast": "Intäktsprognos",
         "supportForecast": "Stöd förecast",
@@ -7776,11 +7776,11 @@
         "governanceNote": "Rekommendationer är rådgivande - ledarskap definierar strategiska mål."
       },
       "categories": {
-        "workforceGrowth": "Workforce Growth",
+        "workforceGrowth": "Tillväxt i arbetsstyrkan",
         "customerGrowth": "Kunden växer",
         "revenueDevelopment": "Intäkter utveckling:",
         "supportDemand": "Stöd Demand",
-        "operationalCapacity": "Operational Capacity",
+        "operationalCapacity": "Driftkapacitet",
         "knowledgeGrowth": "Kunskap Growth",
         "departmentExpansion": "Institutionen Expansion",
         "resourceRequirements": "Resurskrav",
@@ -8016,7 +8016,7 @@
         "all": "All"
       },
       "dashboard": {
-        "healthScore": "Cross-Functional Health Score",
+        "healthScore": "Tvärfunktionell hälsopoäng",
         "collaborationScore": "Institutionens samarbete Score",
         "dependencyScore": "Beroende Score",
         "processAlignmentScore": "Processinriktning Score",
@@ -8073,11 +8073,11 @@
       },
       "categories": {
         "leadershipCollaboration": "Ledarskapssamarbete",
-        "operationsAlignment": "Operations Alignment",
+        "operationsAlignment": "Driftinriktning",
         "customerJourneyAlignment": "Kundresa i linje med",
         "salesSupportAlignment": "Försäljning & Support Alignment",
         "productCustomerAlignment": "Produkt & Kundjustering",
-        "workforceCollaboration": "Workforce Collaboration",
+        "workforceCollaboration": "Samarbete i arbetsstyrkan",
         "knowledgeSharing": "Kunskapsdelning",
         "processCoordination": "Processkoordinering →",
         "communicationEfficiency": "Kommunikation Effektivitet",
@@ -8177,14 +8177,14 @@
       }
     },
     "intelligenceCommandCenter": {
-      "title": "Intelligence Command Center",
+      "title": "Insiktskommandocenter",
       "subtitle": "Enad verkställande intelligens - konsoliderad strategisk hälsa, beredskap, möjligheter och framtidsutsikter.",
       "loading": "Aipify förbereder din verkställande intelligens briefing...",
       "principle": "En plats för ledarskapssynlighet - hög signal, lågt ljud. Aipify råder; ledarskap beslutar.",
       "advisoryNote": "Intelligence Command Center samlar insikter från alla intelligensmoduler - slutliga beslut kvarstår med ledarskap.",
       "emptyTitle": "Inga intelligensinsikter finns ännu.",
       "emptyBody": "Intelligence Command Center blir mer värdefullt eftersom organisatoriska intelligensmoduler används.",
-      "emptyCta": "Open Intelligence Modules",
+      "emptyCta": "Öppna insiktsmoduler",
       "accessDenied": "Intelligence Command Center tillgång kräver ägare tillstånd eller explicit bidrag.",
       "filters": {
         "search": "Sökprioriteringar, handlingar, observationer...",
@@ -8197,8 +8197,8 @@
         "all": "All"
       },
       "dashboard": {
-        "intelligenceScore": "Enterprise Intelligence Score",
-        "executiveHealthScore": "Executive Health Score",
+        "intelligenceScore": "Verksamhetsinsiktspoäng",
+        "executiveHealthScore": "Ledningshälsopoäng",
         "readinessScore": "Organisatoriska beredskaper",
         "opportunityScore": "Strategisk Opportunity",
         "forecastScore": "Prognos för förtroende",
@@ -8207,15 +8207,15 @@
         "executiveSummary": "Verkställande Summary",
         "keyObservations": "Nyckelobservationer",
         "executiveSnapshot": "Verkställande Snapshot",
-        "topPriorities": "Top Intelligence Priorities",
+        "topPriorities": "Viktigaste insiktsprioriteringar",
         "opportunitiesRisks": "Möjligheter & Risker",
         "futureOutlook": "Framtida Outlook",
-        "crossFunctionalHealth": "Cross-Functional Health",
-        "executiveActions": "Executive Actions",
+        "crossFunctionalHealth": "Tvärfunktionell hälsa",
+        "executiveActions": "Ledningsåtgärder",
         "intelligenceSources": "Intelligens källor",
         "briefingMode": "Ledningsbriefing",
         "priorities": "Priorities",
-        "timeline": "Intelligence Timeline",
+        "timeline": "Insiktstidslinje",
         "viewModule": "Öppen modul",
         "refreshIntelligence": "Refresh Intelligence",
         "markReviewed": "Mark granskade"
@@ -8280,7 +8280,7 @@
         "success": "Intelligens uppdaterad från alla moduler."
       },
       "faq": {
-        "title": "Intelligence Command Center FAQ",
+        "title": "Vanliga frågor om insiktskommandocenter",
         "whatIs": "Vad är Intelligence Command Center?",
         "whatIsAnswer": "Intelligence Command Center ger en konsoliderad verkställande översikt över alla intelligensinsikter över hela organisationen.",
         "replacesModules": "Ersätter den andra intelligensmoduler?",
@@ -8319,7 +8319,7 @@
         "upcomingReviews": "Kommande strategiska recensioner",
         "allPlans": "Framtida statsplaner",
         "recommendations": "Rekommenderade åtgärder",
-        "milestones": "Milestone Tracking",
+        "milestones": "Milstolpeuppföljning",
         "timeline": "Framtida staten Timeline",
         "briefing": "Ledningsbriefing",
         "alignmentView": "Strategisk inriktning Visa",
@@ -8329,7 +8329,7 @@
         "createPlan": "Skapa framtidsstatliga planer"
       },
       "blueprint": {
-        "visionStatement": "Vision Statement",
+        "visionStatement": "Visionsformulering",
         "desiredOutcomes": "Önskar Outcomes",
         "strategicPriorities": "Strategiska prioriteringar",
         "executiveSponsors": "Verkställande Sponsors",
@@ -8391,14 +8391,14 @@
       "categories": {
         "organizationalGrowth": "Organisatorisk Growth",
         "leadershipEvolution": "Ledarskap Evolution",
-        "workforceDevelopment": "Workforce Development",
+        "workforceDevelopment": "Utveckling av arbetsstyrkan",
         "customerExperience": "Kundupplevelse",
         "marketExpansion": "Marknadsexpansion",
         "operationalExcellence": "Operativ Excellence",
         "technologyAdvancement": "Teknik Avancemang",
         "governanceMaturity": "Styrningsmognad",
-        "businessInnovation": "Business Innovation",
-        "enterpriseTransformation": "Enterprise Transformation"
+        "businessInnovation": "Affärsinnovation",
+        "enterpriseTransformation": "Verksamhetstransformation"
       },
       "statuses": {
         "draft": "Draft",
@@ -8456,9 +8456,9 @@
       "successIndicators": {
         "customerSatisfaction": "Kundtillfredsställelse",
         "revenueGoals": "Intäkter Goals",
-        "workforceDevelopment": "Workforce Development",
+        "workforceDevelopment": "Utveckling av arbetsstyrkan",
         "operationalEfficiency": "Operativ effektivitet",
-        "expansionTargets": "Expansion Targets",
+        "expansionTargets": "Expansionsmål",
         "strategicObjectives": "Strategiska målsättningar"
       },
       "faq": {
@@ -8505,7 +8505,7 @@
         "governance": "Governance",
         "commerceIntelligence": "Handelsintelligens",
         "supportOperations": "Stöd Operations",
-        "executiveIntelligence": "Executive Intelligence",
+        "executiveIntelligence": "Ledningsinsikt",
         "essentials": "Aipify Essentials",
         "growth": "Aipify Growth"
       },
@@ -8601,15 +8601,15 @@
       },
       "types": {
         "companyAnnouncement": "Företaget tillkännager",
-        "operationalUpdate": "Operational Update",
-        "policyUpdate": "Policy Update",
+        "operationalUpdate": "Driftuppdatering",
+        "policyUpdate": "Policyuppdatering",
         "securityNotice": "Säkerhetsmeddelande |",
-        "executiveMessage": "Executive Message",
-        "teamUpdate": "Team Update",
+        "executiveMessage": "Ledningsmeddelande",
+        "teamUpdate": "Teamuppdatering",
         "maintenanceNotification": "Underhåll Inte →",
-        "celebrationRecognition": "Celebration & Recognition",
+        "celebrationRecognition": "Firande och erkännande",
         "emergencyCommunication": "Nödsituationskommunikation",
-        "customCommunication": "Custom Communication"
+        "customCommunication": "Anpassad kommunikation"
       },
       "statuses": {
         "draft": "Draft",

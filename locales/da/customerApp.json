@@ -6214,7 +6214,7 @@
     "avgMargin": "Gns. profitmargin",
     "storesNeedingAttention": "Butikker der kræver opmærksomhed",
     "opportunities": "Cross-store muligheder",
-    "governanceGaps": "Governance gaps",
+    "governanceGaps": "Styringshuller",
     "notifications": "Portfolio notifikationer",
     "storePerformance": "Butiksperformance",
     "crossStoreInsights": "Cross-store insights",
@@ -8033,7 +8033,7 @@
         "customerExperience": "Customer Experience",
         "operationalEfficiency": "Operational Efficiency",
         "compliance": "Compliance",
-        "riskReduction": "Risk Reduction",
+        "riskReduction": "Risikoreduktion",
         "productDevelopment": "Product Development",
         "employeeExperience": "Employee Experience",
         "marketExpansion": "Market Expansion",
@@ -14067,7 +14067,7 @@
     "subtitle": "Global Command & Enterprise Operations Era (201–210). Governance Companion supports decision governance, registry insights, and review reminders. Supports humans — does NOT make organizational decisions or bypass approval chains. Growth Partner — never Affiliate.",
     "loading": "Forbereder Decision Center & Governance overview…",
     "engineTitle": "Aipify Decision Center & Governance Engine (Phase 207)",
-    "scoreLabel": "Governance score",
+    "scoreLabel": "Styringsscore",
     "modeLabel": "Mode",
     "readinessLabel": "Governance maturity level",
     "executiveReviews": "Executive decision reviews",
@@ -17206,7 +17206,7 @@
       "customer": "Customer automations",
       "operations": "Operations automations",
       "financial": "Financial automations",
-      "executive": "Executive automations",
+      "executive": "Ledelsesautomatiseringer",
       "self_healing": "Self-healing automations"
     },
     "healthBands": {
@@ -17464,7 +17464,7 @@
       "compliance": "Governance compliance"
     },
     "indicators": {
-      "governance": "Governance score",
+      "governance": "Styringsscore",
       "permissionHygiene": "Permission hygiene",
       "approvalResponsiveness": "Approval responsiveness",
       "transparency": "Transparency completeness",
@@ -24410,7 +24410,7 @@
       "organizationalForecasting": "Organizational Forecasting",
       "enterpriseReadiness": "Virksomhedsberedskab",
       "crossFunctionalIntelligence": "Cross-Functional Intelligence",
-      "intelligenceCommandCenter": "Intelligence Command Center",
+      "intelligenceCommandCenter": "Indsigtskommandocenter",
       "futureStatePlanning": "Future-State Planning"
     },
     "dashboard": {
@@ -24422,7 +24422,7 @@
       "organizationOverview": "Organization overview",
       "teamActivity": "Team activity summary",
       "subscriptionStatus": "Subscription status",
-      "businessPackStatus": "Business Pack status",
+      "businessPackStatus": "Status for Business Pack",
       "tasksAttention": "Tasks requiring attention",
       "recommendedActions": "Recommended actions",
       "notifications": "Notifications",
@@ -24430,7 +24430,7 @@
       "importantUpdates": "Important updates",
       "completedActions": "Completed actions",
       "newNotifications": "New notifications",
-      "businessPackHighlights": "Business Pack highlights",
+      "businessPackHighlights": "Højdepunkter for Business Pack",
       "noBusinessPacks": "No Business Packs installed yet.",
       "openModule": "View full summary",
       "portalModules": "APP modules",
@@ -24600,7 +24600,7 @@
         "permissionPreview": "Review permissions before approving",
         "approveScopes": "I approve these permission scopes and understand what Aipify can access",
         "approveScopesRequired": "Scope approval is required before saving",
-        "apiKeyLabel": "API key",
+        "apiKeyLabel": "API-nøgle",
         "apiKeyPlaceholder": "Paste your read-only API key",
         "apiKeyMaskedNote": "Saved key (masked)",
         "accessSummaryTitle": "Access summary",
@@ -24740,7 +24740,7 @@
         "high": "High"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
+        "title": "Ofte stillede spørgsmål om ledelsesindsigt",
         "whatIs": "What is Executive Insights?",
         "whatIsAnswer": "Executive Insights provides leaders with a concise overview of organizational health, priorities, risks, opportunities, and recommended next steps generated from activity across the Aipify ecosystem.",
         "autoDecisions": "Does Executive Insights make decisions automatically?",
@@ -24953,7 +24953,7 @@
       }
     },
     "activityHistory": {
-      "title": "Action Timeline & Activity History",
+      "title": "Handlingstidslinje og aktivitetshistorik",
       "subtitle": "A chronological view of important organizational activity across your Aipify workspace.",
       "loading": "Aipify is preparing your activity history…",
       "principle": "Activity History preserves organizational accountability. Important audit records remain available for transparency and compliance.",
@@ -24961,7 +24961,7 @@
       "emptyBody": "Aipify will show important organizational activity here as your workspace becomes active.",
       "filters": {
         "title": "Search & filters",
-        "eventType": "Event type",
+        "eventType": "Hændelsestype",
         "module": "Module",
         "user": "User",
         "severity": "Severity",
@@ -25193,7 +25193,7 @@
         "recommendations": "Recommendations",
         "timeline": "Success Timeline",
         "growth": "Growth Opportunities",
-        "adoption": "Adoption Insights",
+        "adoption": "Indsigt i anvendelse",
         "factors": "Health Factors"
       },
       "overview": {
@@ -25271,7 +25271,7 @@
         "checklist": "Onboarding Checklist",
         "recommendations": "Aipify Recommendations",
         "milestones": "Milestone Celebrations",
-        "adoption": "Adoption Insights",
+        "adoption": "Indsigt i anvendelse",
         "completed": "Completed Milestones"
       },
       "overview": {
@@ -25359,11 +25359,11 @@
       "emptyBody": "Capability insights will improve as your organization grows and uses more Aipify features.",
       "principle": "Self-improvement over time — your organization compared only to its own progress.",
       "sections": {
-        "dashboard": "Maturity Dashboard",
+        "dashboard": "Modenhedsoversigt",
         "categories": "Capability Categories",
-        "detail": "Capability Detail",
+        "detail": "Kapabilitetsdetaljer",
         "recommendations": "Recommended Focus Areas",
-        "progress": "Progress Tracking",
+        "progress": "Fremdriftssporing",
         "selfAssessment": "Optional Self-Assessment"
       },
       "dashboard": {
@@ -25402,7 +25402,7 @@
         "customerSuccess": "Customer Success",
         "security": "Security",
         "integrations": "Integrations",
-        "businessPackAdoption": "Business Pack Adoption",
+        "businessPackAdoption": "Anvendelse af Business Pack",
         "decisionProcesses": "Decision Processes",
         "organizationalMemory": "Organizational Memory"
       },
@@ -25445,7 +25445,7 @@
       "capabilities": {
         "approvals": "Approval Center",
         "followUps": "Follow-Ups Center",
-        "teamManagement": "Team Management",
+        "teamManagement": "Teamstyring",
         "knowledgeCenter": "Knowledge Center",
         "successCenter": "Success Center",
         "accountSecurity": "Account Security",
@@ -25496,7 +25496,7 @@
         "resources": "Knowledge Center resources"
       },
       "faq": {
-        "title": "Capability Center FAQ",
+        "title": "Ofte stillede spørgsmål om kapabilitetscenter",
         "whatIs": "What is the Capability Center?",
         "whatIsAnswer": "The Capability Center helps organizations understand their operational maturity and identify opportunities for continuous improvement.",
         "howDetermined": "How are maturity levels determined?",
@@ -25576,8 +25576,8 @@
         "revenue": "Revenue Goals",
         "security": "Security Goals",
         "growth": "Growth Goals",
-        "innovation": "Innovation Goals",
-        "compliance": "Compliance Goals"
+        "innovation": "Innovationsmål",
+        "compliance": "Efterlevelsesmål"
       },
       "statuses": {
         "draft": "Draft",
@@ -25674,12 +25674,12 @@
       "owner": {
         "title": "Owner profile",
         "owned": "Owned responsibilities",
-        "backup": "Backup responsibilities",
+        "backup": "Reserveansvar",
         "followUps": "Assigned follow-ups",
         "goals": "Assigned goals",
         "approvals": "Pending approvals",
         "support": "Open support requests",
-        "workload": "Workload indicator"
+        "workload": "Indikator for arbejdsbelastning"
       },
       "areas": {
         "goals": "Goals",
@@ -25800,10 +25800,10 @@
         "employeeOnboarding": "Employee Onboarding",
         "incidentResponse": "Incident Response",
         "securityProcedures": "Security Procedures",
-        "billingOperations": "Billing Operations",
+        "billingOperations": "Faktureringsdrift",
         "approvalProcesses": "Approval Processes",
-        "businessPackOperations": "Business Pack Operations",
-        "integrationManagement": "Integration Management",
+        "businessPackOperations": "Drift af Business Pack",
+        "integrationManagement": "Integrationsstyring",
         "executiveProcesses": "Executive Processes",
         "custom": "Custom Playbooks"
       },
@@ -25828,7 +25828,7 @@
         "activateDraft": "Activate draft playbooks when procedures are ready for team use."
       },
       "faq": {
-        "title": "Playbooks FAQ",
+        "title": "Ofte stillede spørgsmål om drejebøger",
         "whatIs": "What is a Playbook?",
         "whatIsAnswer": "A playbook is a documented process that helps organizations perform recurring activities consistently and efficiently.",
         "versions": "Why are version histories important?",
@@ -25906,9 +25906,9 @@
         "actionTaken": "Action taken",
         "effectivenessReview": "Effectiveness review",
         "residualLikelihood": "Residual likelihood",
-        "residualImpact": "Residual impact",
+        "residualImpact": "Resterende påvirkning",
         "escalationRequired": "Escalation required",
-        "submitMitigation": "Record mitigation"
+        "submitMitigation": "Registrer tiltag"
       },
       "categories": {
         "operational": "Operational Risk",
@@ -25919,8 +25919,8 @@
         "vendor": "Vendor Risk",
         "strategic": "Strategic Risk",
         "technology": "Technology Risk",
-        "reputational": "Reputational Risk",
-        "workforce": "Workforce Risk"
+        "reputational": "Omdømmerisiko",
+        "workforce": "Risiko i arbejdsstyrken"
       },
       "statuses": {
         "identified": "Identified",
@@ -26030,7 +26030,7 @@
         "view": "View"
       },
       "detail": {
-        "overview": "Policy overview",
+        "overview": "Politikoversigt",
         "versionHistory": "Version history",
         "contributors": "Contributors",
         "acknowledgements": "Acknowledgement status",
@@ -26051,11 +26051,11 @@
         "employeePolicies": "Employee Policies",
         "acceptableUse": "Acceptable Use",
         "incidentResponse": "Incident Response",
-        "vendorManagement": "Vendor Management",
+        "vendorManagement": "Leverandørstyring",
         "financialControls": "Financial Controls",
         "businessContinuity": "Business Continuity",
         "operationalProcedures": "Operational Procedures",
-        "custom": "Custom Policies"
+        "custom": "Brugerdefinerede politikker"
       },
       "statuses": {
         "draft": "Draft",
@@ -26167,7 +26167,7 @@
         "strategicPartner": "Strategic Partner",
         "technologyVendor": "Technology Vendor",
         "consultant": "Consultant",
-        "outsourcingProvider": "Outsourcing Provider",
+        "outsourcingProvider": "Outsourcingpartner",
         "financialInstitution": "Financial Institution",
         "legalAdvisor": "Legal Advisor",
         "insuranceProvider": "Insurance Provider",
@@ -26185,7 +26185,7 @@
         "low": "Low",
         "moderate": "Moderate",
         "high": "High",
-        "missionCritical": "Mission Critical"
+        "missionCritical": "Virksomhedskritisk"
       },
       "recommendations": {
         "reviewMissionCritical": "Review mission-critical relationships regularly.",
@@ -26274,11 +26274,11 @@
         "recordRenewal": "Record renewal decision"
       },
       "types": {
-        "softwareLicense": "Software License",
+        "softwareLicense": "Softwarelicens",
         "hardware": "Hardware",
         "subscription": "Subscription",
-        "domainName": "Domain Name",
-        "apiKeyReference": "API Key Reference",
+        "domainName": "Domænenavn",
+        "apiKeyReference": "API-nøglereference",
         "sharedAccount": "Shared Account",
         "trainingResource": "Training Resource",
         "internalResource": "Internal Resource",
@@ -26296,7 +26296,7 @@
         "low": "Low",
         "moderate": "Moderate",
         "high": "High",
-        "missionCritical": "Mission Critical"
+        "missionCritical": "Virksomhedskritisk"
       },
       "recommendations": {
         "assignOwner": "Assign owners to unmanaged assets.",
@@ -26386,14 +26386,14 @@
         "decisionRationale": "Decision rationale"
       },
       "types": {
-        "executiveMeeting": "Executive Meeting",
-        "teamMeeting": "Team Meeting",
+        "executiveMeeting": "Ledelsesmøde",
+        "teamMeeting": "Teammøde",
         "projectMeeting": "Project Meeting",
         "customerMeeting": "Customer Meeting",
         "vendorMeeting": "Vendor Meeting",
         "retrospective": "Retrospective",
         "planningSession": "Planning Session",
-        "incidentReview": "Incident Review",
+        "incidentReview": "Gennemgang af hændelser",
         "complianceReview": "Compliance Review",
         "customMeeting": "Custom Meeting"
       },
@@ -26433,7 +26433,7 @@
       }
     },
     "continuity": {
-      "title": "Continuity Center",
+      "title": "Kontinuitetscenter",
       "subtitle": "Document preparedness plans, assign ownership and strengthen organizational resilience during unexpected disruptions.",
       "loading": "Aipify is reviewing organizational preparedness…",
       "principle": "Preparedness reduces uncertainty — humans remain accountable for operational decisions during critical situations.",
@@ -26507,13 +26507,13 @@
         "businessContinuity": "Business Continuity",
         "incidentResponse": "Incident Response",
         "technologyRecovery": "Technology Recovery",
-        "workforceContinuity": "Workforce Continuity",
+        "workforceContinuity": "Kontinuitet i arbejdsstyrken",
         "vendorContinuity": "Vendor Continuity",
         "communicationsContinuity": "Communications Continuity",
-        "executiveContinuity": "Executive Continuity",
-        "operationalRecovery": "Operational Recovery",
+        "executiveContinuity": "Ledelseskontinuitet",
+        "operationalRecovery": "Driftsgendannelse",
         "facilityPreparedness": "Facility Preparedness",
-        "customContinuityArea": "Custom Continuity Area"
+        "customContinuityArea": "Brugerdefineret kontinuitetsområde"
       },
       "statuses": {
         "draft": "Draft",
@@ -26526,7 +26526,7 @@
         "low": "Low",
         "moderate": "Moderate",
         "high": "High",
-        "missionCritical": "Mission Critical"
+        "missionCritical": "Virksomhedskritisk"
       },
       "frequencies": {
         "monthly": "Monthly",
@@ -26636,13 +26636,13 @@
         "operationalImprovement": "Operational Improvement",
         "customerExperience": "Customer Experience",
         "securityImprovement": "Security Improvement",
-        "incidentLearning": "Incident Learning",
+        "incidentLearning": "Læring fra hændelser",
         "leadershipLearning": "Leadership Learning",
         "processImprovement": "Process Improvement",
-        "teamCollaboration": "Team Collaboration",
+        "teamCollaboration": "Teamsamarbejde",
         "technologyLearning": "Technology Learning",
         "vendorLearning": "Vendor Learning",
-        "customLearning": "Custom Learning"
+        "customLearning": "Brugerdefineret læring"
       },
       "statuses": {
         "identified": "Identified",
@@ -26705,7 +26705,7 @@
         "recommendedReviews": "Recommended reviews"
       },
       "insights": {
-        "title": "Workload insights",
+        "title": "Indsigt i arbejdsbelastning",
         "persistentOverload": "Persistent overload patterns",
         "suddenIncrease": "Sudden workload increases",
         "aboveLimits": "Teams operating consistently above limits",
@@ -26738,7 +26738,7 @@
       "detail": {
         "overview": "Capacity overview",
         "trendAnalysis": "Trend analysis",
-        "teamBreakdown": "Team breakdown",
+        "teamBreakdown": "Teamfordeling",
         "relatedActivities": "Update capacity",
         "relatedFollowUps": "Related follow-ups",
         "followUpRecommendations": "Follow-up recommendations",
@@ -26750,15 +26750,15 @@
       },
       "categories": {
         "individualCapacity": "Individual Capacity",
-        "teamCapacity": "Team Capacity",
+        "teamCapacity": "Teamkapacitet",
         "departmentCapacity": "Department Capacity",
-        "operationalCapacity": "Operational Capacity",
+        "operationalCapacity": "Driftskapacitet",
         "leadershipCapacity": "Leadership Capacity",
         "supportCapacity": "Support Capacity",
-        "projectCapacity": "Project Capacity",
+        "projectCapacity": "Projektkapacitet",
         "seasonalCapacity": "Seasonal Capacity",
         "growthCapacity": "Growth Capacity",
-        "customCategory": "Custom Category"
+        "customCategory": "Brugerdefineret kategori"
       },
       "statuses": {
         "healthy": "Healthy",
@@ -26803,7 +26803,7 @@
       "principle": "Organizations thrive when they understand what creates value and why.",
       "emptyTitle": "No success initiatives have been recorded yet.",
       "emptyBody": "Organizations thrive when they understand what creates value and why.",
-      "emptyCta": "Record Success Initiative",
+      "emptyCta": "Registrer succesinitiativ",
       "back": "Success & Value",
       "notFound": "Success initiative not found.",
       "filters": {
@@ -26861,7 +26861,7 @@
         "lessonsLearned": "Lessons learned",
         "relatedDecisions": "Related decisions",
         "relatedFollowUps": "Related follow-ups",
-        "reviewTimeline": "Review timeline",
+        "reviewTimeline": "Gennemgå tidslinje",
         "audit": "Audit history",
         "save": "Save updates",
         "saved": "Success initiative updated.",
@@ -26869,15 +26869,15 @@
       },
       "categories": {
         "financialValue": "Financial Value",
-        "operationalValue": "Operational Value",
+        "operationalValue": "Driftsværdi",
         "customerValue": "Customer Value",
         "employeeValue": "Employee Value",
         "strategicValue": "Strategic Value",
         "productivityValue": "Productivity Value",
         "qualityImprovement": "Quality Improvement",
-        "riskReduction": "Risk Reduction",
-        "innovationValue": "Innovation Value",
-        "customValueCategory": "Custom Value Category"
+        "riskReduction": "Risikoreduktion",
+        "innovationValue": "Innovationsværdi",
+        "customValueCategory": "Brugerdefineret værdikategori"
       },
       "statuses": {
         "planned": "Planned",
@@ -26892,7 +26892,7 @@
         "emergingValue": "Emerging Value",
         "moderateValue": "Moderate Value",
         "significantValue": "Significant Value",
-        "transformationalValue": "Transformational Value"
+        "transformationalValue": "Transformationsværdi"
       },
       "recommendations": {
         "reviewMeasurements": "Review initiatives without outcome measurements.",
@@ -27072,8 +27072,8 @@
         "title": "Prioritization matrix",
         "impact": "Impact",
         "effort": "Effort",
-        "quickWins": "Quick Wins",
-        "majorProjects": "Major Projects",
+        "quickWins": "Hurtige gevinster",
+        "majorProjects": "Store projekter",
         "fillIns": "Fill-Ins",
         "reconsider": "Reconsider"
       },
@@ -27093,13 +27093,13 @@
         "alignment": "Strategic alignment",
         "impact": "Impact",
         "urgency": "Urgency",
-        "composite": "Composite score",
-        "quadrant": "Matrix quadrant",
+        "composite": "Sammensat score",
+        "quadrant": "Matrikekvadrant",
         "dueDate": "Due date"
       },
       "detail": {
         "overview": "Initiative overview",
-        "scoringBreakdown": "Scoring breakdown",
+        "scoringBreakdown": "Pointfordeling",
         "strategicAlignment": "Strategic alignment",
         "impact": "Impact",
         "urgency": "Urgency",
@@ -27117,7 +27117,7 @@
         "save": "Save updates",
         "saved": "Prioritization item updated.",
         "score": "Update scores",
-        "scored": "Scores recorded.",
+        "scored": "Point er registreret.",
         "recommendations": "Aipify recommendations",
         "priorityStatus": "Priority status",
         "notes": "Notes"
@@ -27127,25 +27127,25 @@
         "operationalImprovement": "Operational Improvement",
         "customerInitiative": "Customer Initiative",
         "technologyInitiative": "Technology Initiative",
-        "riskMitigation": "Risk Mitigation",
+        "riskMitigation": "Risikoreduktion",
         "complianceRequirement": "Compliance Requirement",
         "revenueOpportunity": "Revenue Opportunity",
-        "workforceInitiative": "Workforce Initiative",
-        "innovationOpportunity": "Innovation Opportunity",
-        "customCategory": "Custom Category"
+        "workforceInitiative": "Initiativ for arbejdsstyrken",
+        "innovationOpportunity": "Innovationsmulighed",
+        "customCategory": "Brugerdefineret kategori"
       },
       "priorityStatuses": {
         "underEvaluation": "Under Evaluation",
         "recommended": "Recommended",
         "highPriority": "High Priority",
-        "mediumPriority": "Medium Priority",
+        "mediumPriority": "Mellem prioritet",
         "lowPriority": "Low Priority",
         "deferred": "Deferred",
         "completed": "Completed"
       },
       "quadrants": {
-        "quickWins": "Quick Wins",
-        "majorProjects": "Major Projects",
+        "quickWins": "Hurtige gevinster",
+        "majorProjects": "Store projekter",
         "fillIns": "Fill-Ins",
         "reconsider": "Reconsider"
       },
@@ -27245,14 +27245,14 @@
       "types": {
         "customerCommitment": "Customer Commitment",
         "employeeCommitment": "Employee Commitment",
-        "executiveCommitment": "Executive Commitment",
-        "teamCommitment": "Team Commitment",
+        "executiveCommitment": "Ledelsesforpligtelse",
+        "teamCommitment": "Teamforpligtelse",
         "vendorCommitment": "Vendor Commitment",
-        "regulatoryCommitment": "Regulatory Commitment",
+        "regulatoryCommitment": "Regulatorisk forpligtelse",
         "strategicCommitment": "Strategic Commitment",
-        "operationalCommitment": "Operational Commitment",
-        "partnershipCommitment": "Partnership Commitment",
-        "customCommitment": "Custom Commitment"
+        "operationalCommitment": "Driftsforpligtelse",
+        "partnershipCommitment": "Partnerskabsforpligtelse",
+        "customCommitment": "Brugerdefineret forpligtelse"
       },
       "statuses": {
         "proposed": "Proposed",
@@ -27310,7 +27310,7 @@
         "cultureScore": "Overall Culture Score",
         "trustScore": "Overall Trust Score",
         "participationRate": "Participation Rate",
-        "trendDirection": "Trend Direction",
+        "trendDirection": "Trendretning",
         "improvementMomentum": "Improvement Momentum",
         "areasAttention": "Areas Requiring Attention",
         "suppressed": "Insufficient responses for anonymity"
@@ -27341,7 +27341,7 @@
         "strengths": "Strengths identified",
         "improvementOpportunities": "Improvement opportunities",
         "recommendedActions": "Recommended actions",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "recommendations": "Aipify recommendations"
       },
       "dimensions": {
@@ -27376,7 +27376,7 @@
         "schedulePulseSurvey": "Schedule follow-up pulse surveys."
       },
       "faq": {
-        "title": "Trust & Culture FAQ",
+        "title": "Ofte stillede spørgsmål om tillid og kultur",
         "whatIs": "What is the Trust & Culture Center?",
         "whatIsAnswer": "The Trust & Culture Center helps organizations understand cultural health through anonymous aggregate insights and continuous improvement opportunities.",
         "anonymous": "Are culture responses anonymous?",
@@ -27398,7 +27398,7 @@
       "accessDenied": "You do not have permission to view intelligence briefings.",
       "filters": {
         "search": "Search briefings…",
-        "type": "Briefing type",
+        "type": "Briefingtype",
         "priority": "Priority level",
         "periodFrom": "Period from",
         "periodTo": "Period to",
@@ -27416,7 +27416,7 @@
       },
       "generate": {
         "title": "Generate Briefing",
-        "type": "Briefing type",
+        "type": "Briefingtype",
         "audience": "Audience",
         "periodFrom": "Reporting period start",
         "periodTo": "Reporting period end",
@@ -27425,7 +27425,7 @@
         "cancel": "Cancel"
       },
       "card": {
-        "type": "Briefing type",
+        "type": "Briefingtype",
         "priority": "Priority",
         "orgStatus": "Organizational status",
         "generatedAt": "Generated",
@@ -27448,12 +27448,12 @@
       },
       "types": {
         "dailyBriefing": "Daily Briefing",
-        "weeklyBriefing": "Weekly Briefing",
+        "weeklyBriefing": "Ugentlig briefing",
         "monthlyBriefing": "Monthly Briefing",
         "executiveBriefing": "Executive Briefing",
         "operationalBriefing": "Operational Briefing",
         "strategicBriefing": "Strategic Briefing",
-        "riskBriefing": "Risk Briefing",
+        "riskBriefing": "Risikobriefing",
         "customBriefing": "Custom Briefing"
       },
       "priorities": {
@@ -27476,7 +27476,7 @@
         "operationalBottlenecks": "Increase attention on operational bottlenecks."
       },
       "faq": {
-        "title": "Intelligence Briefings FAQ",
+        "title": "Ofte stillede spørgsmål om indsigtbriefinger",
         "whatIs": "What is the Intelligence Briefing Center?",
         "whatIsAnswer": "The Intelligence Briefing Center provides concise executive summaries highlighting organizational priorities, risks, opportunities and recommended focus areas.",
         "howCreated": "How are executive briefings created?",
@@ -27633,7 +27633,7 @@
         "transformational": "Transformational"
       },
       "insights": {
-        "title": "Adoption Insights",
+        "title": "Indsigt i anvendelse",
         "frequentlyUsed": "Features frequently used",
         "rarelyUsed": "Features rarely used",
         "highEngagement": "Teams with high engagement",
@@ -27785,7 +27785,7 @@
       "accessDenied": "You do not have permission to access Momentum.",
       "filters": {
         "search": "Search momentum insights…",
-        "momentumStatus": "Momentum status",
+        "momentumStatus": "Fremdriftsstatus",
         "team": "Team",
         "owner": "Initiative owner",
         "trend": "Trend direction",
@@ -27796,13 +27796,13 @@
       "dashboard": {
         "momentumScore": "Organizational Momentum Score",
         "executionTrend": "Execution Trend",
-        "highMomentum": "High-Momentum Initiatives",
+        "highMomentum": "Initiativer med høj fremdrift",
         "slowing": "Slowing Initiatives",
-        "stalled": "Stalled Initiatives",
+        "stalled": "Standsede initiativer",
         "teamsAttention": "Teams Requiring Attention",
         "positiveSignals": "Positive Momentum Signals",
         "openRecommendations": "Open Recommendations",
-        "momentumStatus": "Momentum Status"
+        "momentumStatus": "Fremdriftsstatus"
       },
       "signals": {
         "title": "Execution Signals",
@@ -27816,23 +27816,23 @@
         "successInitiativeProgress": "Success initiative progress"
       },
       "initiatives": {
-        "title": "Momentum Records",
+        "title": "Fremdriftsregistreringer",
         "owner": "Initiative owner",
         "progress": "Progress",
-        "status": "Momentum status",
+        "status": "Fremdriftsstatus",
         "trend": "Trend",
         "blockers": "Blockers",
         "nextMilestone": "Next milestone",
         "activity": "Recent activity"
       },
       "bottlenecks": {
-        "title": "Bottleneck Insights"
+        "title": "Indsigt i flaskehalse"
       },
       "timeline": {
-        "title": "Momentum Timeline"
+        "title": "Fremdriftstidslinje"
       },
       "team": {
-        "title": "Team execution momentum"
+        "title": "Fremdrift i teamgennemførelse"
       },
       "statuses": {
         "accelerating": "Accelerating",
@@ -27869,7 +27869,7 @@
         "conflictingPriorities": "Conflicting priorities."
       },
       "faq": {
-        "title": "Momentum FAQ",
+        "title": "Ofte stillede spørgsmål om fremdrift",
         "whatIs": "What is the Momentum Engine?",
         "whatIsAnswer": "The Momentum Engine helps organizations understand whether execution is accelerating, stable or slowing down across important initiatives.",
         "howCalculated": "How is momentum calculated?",
@@ -27899,30 +27899,30 @@
       },
       "dashboard": {
         "resilienceScore": "Organizational Resilience Score",
-        "adaptability": "Adaptability Score",
+        "adaptability": "Tilpasningsscore",
         "continuityPreparedness": "Continuity Preparedness Score",
         "operationalStability": "Operational Stability Score",
         "dependencyRisk": "Dependency Risk Score",
         "recoveryReadiness": "Organizational Recovery Readiness",
         "positiveIndicators": "Positive Resilience Indicators",
         "openRecommendations": "Open Recommendations",
-        "resilienceStatus": "Resilience Status"
+        "resilienceStatus": "Status for modstandsdygtighed"
       },
       "signals": {
-        "title": "Resilience Signals",
+        "title": "Signaler om modstandsdygtighed",
         "continuityPlanning": "Continuity planning",
         "riskMitigation": "Risk mitigation progress",
         "backupOwnership": "Backup ownership coverage",
         "operationalDependencies": "Operational dependencies",
         "learningImplementation": "Learning implementation",
         "capacityBalance": "Capacity balance",
-        "policyCompliance": "Policy compliance",
+        "policyCompliance": "Politikkefterlevelse",
         "incidentPreparedness": "Incident preparedness",
         "vendorDiversification": "Vendor diversification",
         "leadershipReadiness": "Leadership readiness"
       },
       "areas": {
-        "title": "Resilience Records",
+        "title": "Registreringer af modstandsdygtighed",
         "owner": "Responsible owner",
         "assessment": "Current assessment",
         "status": "Resilience status",
@@ -27933,10 +27933,10 @@
         "lastReviewed": "Last reviewed"
       },
       "vulnerabilities": {
-        "title": "Vulnerability Insights"
+        "title": "Indsigt i sårbarheder"
       },
       "timeline": {
-        "title": "Resilience Timeline"
+        "title": "Tidslinje for modstandsdygtighed"
       },
       "statuses": {
         "highlyResilient": "Highly Resilient",
@@ -27959,14 +27959,14 @@
       "categories": {
         "operationalResilience": "Operational Resilience",
         "technologyResilience": "Technology Resilience",
-        "workforceResilience": "Workforce Resilience",
+        "workforceResilience": "Modstandsdygtighed i arbejdsstyrken",
         "vendorResilience": "Vendor Resilience",
         "leadershipResilience": "Leadership Resilience",
         "financialResilience": "Financial Resilience",
         "complianceResilience": "Compliance Resilience",
         "securityResilience": "Security Resilience",
         "strategicResilience": "Strategic Resilience",
-        "customCategory": "Custom Category"
+        "customCategory": "Brugerdefineret kategori"
       },
       "recommendations": {
         "reviewSinglePointsOfFailure": "Review single points of failure.",
@@ -27985,7 +27985,7 @@
         "vendorConcentrationRisk": "Vendor concentration risk."
       },
       "faq": {
-        "title": "Resilience FAQ",
+        "title": "Ofte stillede spørgsmål om modstandsdygtighed",
         "whatIs": "What is the Resilience Engine?",
         "whatIsAnswer": "The Resilience Engine helps organizations understand how effectively they can adapt, recover and continue operating during disruption.",
         "predictDisruptions": "Can Aipify predict future disruptions?",
@@ -28001,7 +28001,7 @@
       "principle": "Aipify supports leaders through information and recommendations — executives remain responsible for all decisions.",
       "emptyTitle": "No executive insights are available yet.",
       "emptyBody": "Aipify Executive Companion helps leaders focus on what matters most.",
-      "emptyCta": "Generate Executive Briefing",
+      "emptyCta": "Opret ledelsesbriefing",
       "accessDenied": "Executive Companion requires leadership authorization.",
       "filters": {
         "search": "Search executive insights…",
@@ -28033,7 +28033,7 @@
         "momentumNeedsAttention": "Organizational momentum may require executive attention."
       },
       "priorities": {
-        "title": "Executive Priorities",
+        "title": "Ledelsesprioriteter",
         "criticalCommitment": "Critical commitment",
         "delayedInitiative": "Delayed initiative",
         "highPriorityDecision": "High-priority decision",
@@ -28045,26 +28045,26 @@
         "title": "Meeting Preparation",
         "relatedCommitments": "Related commitments",
         "relatedDecisions": "Related decisions",
-        "relatedFollowUps": "Relevant follow-ups",
+        "relatedFollowUps": "Relevante opfølgninger",
         "previousSummary": "Previous meeting summary",
         "preparationTopics": "Suggested preparation topics"
       },
       "health": {
-        "title": "Executive Health Snapshot",
+        "title": "Øjebliksbillede af ledelsessundhed",
         "strategy": "Strategy status",
-        "momentum": "Momentum status",
+        "momentum": "Fremdriftsstatus",
         "resilience": "Resilience status",
         "capacity": "Capacity indicators",
         "risk": "Risk indicators",
         "success": "Success indicators"
       },
       "memory": {
-        "title": "Executive Memory",
+        "title": "Ledelseshukommelse",
         "decision": "Decision",
         "commitment": "Commitment"
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledelsestidslinje"
       },
       "priorityLevels": {
         "informational": "Informational",
@@ -28097,7 +28097,7 @@
       "principle": "Aipify provides insights and awareness — organizational leaders remain responsible for decisions and execution.",
       "emptyTitle": "No command center insights are available yet.",
       "emptyBody": "Aipify brings your organization together in one unified executive experience.",
-      "emptyCta": "Generate Executive Briefing",
+      "emptyCta": "Opret ledelsesbriefing",
       "accessDenied": "Command Center requires leadership authorization.",
       "filters": {
         "search": "Search command center insights…",
@@ -28114,13 +28114,13 @@
         "todaysPriorities": "Today's Priorities",
         "strategicOverview": "Strategic Overview",
         "momentumOverview": "Momentum Overview",
-        "resilienceOverview": "Resilience Overview",
+        "resilienceOverview": "Oversigt over modstandsdygtighed",
         "capacityOverview": "Capacity Overview",
         "riskOverview": "Risk Overview",
         "successOverview": "Success Overview",
         "customerHealthOverview": "Customer Health Overview",
         "recommendations": "Recommendations",
-        "executiveTimeline": "Executive Timeline"
+        "executiveTimeline": "Ledelsestidslinje"
       },
       "briefing": {
         "goodMorning": "Good morning.",
@@ -28145,7 +28145,7 @@
         "teamsAccelerating": "Teams accelerating",
         "initiativesSlowing": "Initiatives slowing down",
         "bottlenecks": "Bottlenecks identified",
-        "resilienceScore": "Resilience Score",
+        "resilienceScore": "Score for modstandsdygtighed",
         "vulnerabilities": "Vulnerabilities requiring attention",
         "continuityReadiness": "Continuity readiness indicators",
         "teamsApproachingLimits": "Teams approaching limits",
@@ -28154,7 +28154,7 @@
         "highPriorityRisks": "High-priority risks",
         "recentlyMitigated": "Recently mitigated risks",
         "highPerforming": "High-performing initiatives",
-        "adoptionScore": "Adoption status",
+        "adoptionScore": "Anvendelsesstatus",
         "learningScore": "Learning progress",
         "supportEngagement": "Support engagement"
       },
@@ -28188,7 +28188,7 @@
         "monitorResilienceImprovements": "Monitor resilience improvements."
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledelsestidslinje"
       },
       "faq": {
         "title": "Command Center FAQ",
@@ -28201,7 +28201,7 @@
       }
     },
     "businessPackSuccess": {
-      "title": "Business Pack Success Center",
+      "title": "Succescenter for Business Pack",
       "subtitle": "Maximize the value of your installed Business Packs through adoption insights, onboarding guidance, and best-practice recommendations.",
       "loading": "Aipify is reviewing your Business Pack success journey…",
       "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
@@ -28212,7 +28212,7 @@
       "filters": {
         "search": "Search Business Pack success insights…",
         "pack": "Business Pack",
-        "adoptionStatus": "Adoption status",
+        "adoptionStatus": "Anvendelsesstatus",
         "priority": "Priority",
         "successStatus": "Success status",
         "periodFrom": "Period from",
@@ -28226,7 +28226,7 @@
         "recommendedNextActions": "Recommended Next Actions",
         "successMilestones": "Success Milestones Achieved",
         "learningOpportunities": "Learning Opportunities",
-        "adoptionInsights": "Adoption Insights",
+        "adoptionInsights": "Indsigt i anvendelse",
         "successTimeline": "Success Timeline",
         "onboardingChecklist": "Onboarding Checklist"
       },
@@ -28292,7 +28292,7 @@
         "recommendedConfigurations": "Recommended configurations"
       },
       "faq": {
-        "title": "Business Pack Success Center FAQ",
+        "title": "Ofte stillede spørgsmål om succescenter for Business Pack",
         "whatIs": "What is the Business Pack Success Center?",
         "whatIsAnswer": "The Business Pack Success Center helps organizations maximize the value of their installed Business Packs through onboarding guidance, adoption insights and best-practice recommendations.",
         "improveAutomatically": "Can Aipify improve Business Pack adoption automatically?",
@@ -28377,7 +28377,7 @@
       "impactLevels": {
         "incrementalImprovement": "Incremental Improvement",
         "meaningfulImprovement": "Meaningful Improvement",
-        "highBusinessImpact": "High Business Impact",
+        "highBusinessImpact": "Høj forretningspåvirkning",
         "strategicTransformation": "Strategic Transformation"
       },
       "reasons": {
@@ -28405,7 +28405,7 @@
         "expandExecutiveIntelligence": "Expand Executive Intelligence capabilities."
       },
       "faq": {
-        "title": "Business Pack Recommendation Engine FAQ",
+        "title": "Ofte stillede spørgsmål om anbefalinger for Business Pack",
         "whatIs": "What is the Business Pack Recommendation Engine?",
         "whatIsAnswer": "The Recommendation Engine helps organizations discover Business Packs that may provide value based on their current capabilities and needs.",
         "autoInstall": "Does Aipify automatically install Business Packs?",
@@ -28415,7 +28415,7 @@
       }
     },
     "businessPackLifecycle": {
-      "title": "Business Pack Lifecycle Center",
+      "title": "Livscykluscenter for Business Pack",
       "subtitle": "Govern Business Packs from evaluation and implementation through optimization and retirement.",
       "loading": "Aipify is reviewing your Business Pack ecosystem…",
       "principle": "Organizations remain in full control of Business Pack activation and retirement — Aipify recommendations are advisory.",
@@ -28425,10 +28425,10 @@
       "accessDenied": "Business Pack lifecycle information is not available for your role.",
       "filters": {
         "search": "Search Business Packs…",
-        "lifecycleStage": "Lifecycle stage",
+        "lifecycleStage": "Livscyklusstadie",
         "reviewOwner": "Review owner",
         "department": "Department",
-        "adoptionStatus": "Adoption status",
+        "adoptionStatus": "Anvendelsesstatus",
         "reviewStatus": "Review status",
         "periodFrom": "Activity since",
         "all": "All",
@@ -28438,15 +28438,15 @@
       },
       "dashboard": {
         "totalInstalled": "Total installed Business Packs",
-        "lifecycleDistribution": "Lifecycle distribution",
+        "lifecycleDistribution": "Livscyklusfordeling",
         "packsRequiringReview": "Business Packs requiring review",
         "recentlyActivated": "Recently activated",
         "recentlyRetired": "Recently retired",
         "recommendedActions": "Recommended lifecycle actions",
         "upcomingReviews": "Upcoming reviews",
         "installedPacks": "Installed Business Packs",
-        "lifecycleTimeline": "Lifecycle timeline",
-        "reviewCenter": "Review Center",
+        "lifecycleTimeline": "Livscyklustidslinje",
+        "reviewCenter": "Gennemgangscenter",
         "governance": "Business Pack governance"
       },
       "card": {
@@ -28462,12 +28462,12 @@
         "viewDetails": "View details"
       },
       "review": {
-        "title": "Lifecycle review",
+        "title": "Livscyklusgennemgang",
         "quarterly": "Quarterly review",
         "annual": "Annual review",
         "onDemand": "On-demand review",
         "submitReview": "Complete review",
-        "notes": "Review notes",
+        "notes": "Gennemgangsnoter",
         "owner": "Review owner",
         "activelyUsed": "Is the Business Pack actively used?",
         "objectivesAchieved": "Are objectives being achieved?",
@@ -28479,7 +28479,7 @@
       "governance": {
         "assignedOwner": "Assigned owner",
         "responsibleDepartment": "Responsible department",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "lifecycleNotes": "Lifecycle notes",
         "decisionHistory": "Decision history",
         "updateLifecycle": "Update lifecycle stage",
@@ -28525,7 +28525,7 @@
         "celebrateMatureImplementations": "Celebrate mature implementations"
       },
       "faq": {
-        "title": "Business Pack Lifecycle Center FAQ",
+        "title": "Ofte stillede spørgsmål om livscykluscenter for Business Pack",
         "whatIs": "What is the Lifecycle Center?",
         "whatIsAnswer": "The Lifecycle Center helps organizations govern Business Packs from evaluation and implementation through optimization and retirement.",
         "autoRetire": "Can Aipify retire Business Packs automatically?",
@@ -28535,13 +28535,13 @@
       }
     },
     "businessPackValue": {
-      "title": "Business Pack Value Center",
+      "title": "Værdicenter for Business Pack",
       "subtitle": "Understand the estimated business impact and value generated by your Business Pack investments.",
       "loading": "Aipify is calculating your Business Pack value insights…",
       "principle": "All ROI calculations are estimates and guidance — organizations remain responsible for interpreting results.",
       "emptyTitle": "No value insights are available yet.",
       "emptyBody": "Aipify helps organizations understand the impact generated by their Business Pack investments.",
-      "emptyCta": "Review Business Packs",
+      "emptyCta": "Gennemgå Business Packs",
       "accessDenied": "Business Pack value insights are not available for your role.",
       "filters": {
         "search": "Search Business Packs…",
@@ -28549,8 +28549,8 @@
         "valueCategory": "Value category",
         "department": "Department",
         "periodFrom": "Activity since",
-        "roiIndicator": "ROI indicator",
-        "adoptionStatus": "Adoption status",
+        "roiIndicator": "Afkastindikator",
+        "adoptionStatus": "Anvendelsesstatus",
         "all": "All",
         "lowAdoption": "Low adoption",
         "healthyAdoption": "Healthy adoption",
@@ -28574,8 +28574,8 @@
         "timeSaved": "Time saved",
         "adoptionScore": "Adoption score",
         "utilizationRate": "Utilization rate",
-        "valueTrend": "Value trend",
-        "roiIndicator": "ROI indicator",
+        "valueTrend": "Værditrend",
+        "roiIndicator": "Afkastindikator",
         "improvementOpportunities": "Improvement opportunities",
         "executiveSummary": "Executive summary",
         "viewDetails": "View details",
@@ -28602,7 +28602,7 @@
       },
       "roiIndicators": {
         "emergingValue": "Emerging value",
-        "positiveRoi": "Positive ROI",
+        "positiveRoi": "Positivt afkast",
         "strongRoi": "Strong ROI",
         "strategicRoiLeader": "Strategic ROI leader"
       },
@@ -28628,7 +28628,7 @@
         "strategicAchievement": "Strategic achievement"
       },
       "faq": {
-        "title": "Business Pack Value Center FAQ",
+        "title": "Ofte stillede spørgsmål om værdicenter for Business Pack",
         "whatIs": "What is the Value Center?",
         "whatIsAnswer": "The Value Center helps organizations understand the estimated impact and value generated by their Business Pack investments.",
         "exactRoi": "Are ROI calculations exact?",
@@ -28638,7 +28638,7 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Business Pack Command Center",
+      "title": "Kommandocenter for Business Pack",
       "subtitle": "A unified operational overview of your entire Business Pack ecosystem.",
       "loading": "Aipify is preparing your Business Pack Command Center…",
       "principle": "Organizations remain responsible for all operational decisions — Aipify recommendations are advisory.",
@@ -28663,13 +28663,13 @@
       "dashboard": {
         "totalInstalled": "Total installed Business Packs",
         "activePacks": "Active Business Packs",
-        "adoptionOverview": "Adoption overview",
+        "adoptionOverview": "Oversigt over anvendelse",
         "valueOverview": "Value overview",
         "packsRequiringAttention": "Business Packs requiring attention",
         "optimizationOpportunities": "Optimization opportunities",
         "executiveSummary": "Executive summary",
         "recommendedActions": "Recommended actions",
-        "ecosystemStatus": "Ecosystem status",
+        "ecosystemStatus": "Økosystemstatus",
         "healthOverview": "Business Pack health overview",
         "commandInsights": "Command Center insights",
         "timeline": "Business Pack timeline"
@@ -28744,7 +28744,7 @@
         "valueMilestone": "Value milestone achieved"
       },
       "faq": {
-        "title": "Business Pack Command Center FAQ",
+        "title": "Ofte stillede spørgsmål om kommandocenter for Business Pack",
         "whatIs": "What is the Business Pack Command Center?",
         "whatIsAnswer": "The Business Pack Command Center provides a unified overview of Business Pack performance, adoption, value realization and optimization opportunities.",
         "replacePages": "Does the Command Center replace individual Business Pack pages?",
@@ -28754,7 +28754,7 @@
       }
     },
     "businessPackEcosystemIntelligence": {
-      "title": "Business Pack Ecosystem Intelligence",
+      "title": "Økosystemindsigt for Business Pack",
       "subtitle": "Understand how your Business Packs interact, complement each other and contribute to organizational outcomes.",
       "loading": "Aipify is analyzing your Business Pack ecosystem…",
       "principle": "Organizations remain responsible for all implementation decisions — Aipify recommendations are advisory.",
@@ -28766,7 +28766,7 @@
         "search": "Search Business Packs…",
         "packKey": "Business Pack",
         "coverageCategory": "Coverage category",
-        "ecosystemStatus": "Ecosystem status",
+        "ecosystemStatus": "Økosystemstatus",
         "relationshipStrength": "Relationship strength",
         "priorityLevel": "Priority level",
         "periodFrom": "Activity since",
@@ -28781,10 +28781,10 @@
         "risks": "Ecosystem risks",
         "executiveSummary": "Executive summary",
         "recommendedActions": "Recommended actions",
-        "ecosystemStatus": "Ecosystem status",
+        "ecosystemStatus": "Økosystemstatus",
         "coverageAnalysis": "Coverage analysis",
         "timeline": "Ecosystem timeline",
-        "installedPacks": "Business Pack ecosystem"
+        "installedPacks": "Økosystem for Business Pack"
       },
       "card": {
         "adoptionScore": "Adoption score",
@@ -28857,7 +28857,7 @@
         "valueMilestone": "Value milestone achieved"
       },
       "faq": {
-        "title": "Business Pack Ecosystem Intelligence FAQ",
+        "title": "Ofte stillede spørgsmål om økosystemindsigt for Business Pack",
         "whatIs": "What is Ecosystem Intelligence?",
         "whatIsAnswer": "Ecosystem Intelligence helps organizations understand how Business Packs interact and where opportunities exist to strengthen overall effectiveness.",
         "autoOptimize": "Can Aipify automatically optimize the ecosystem?",
@@ -28867,7 +28867,7 @@
       }
     },
     "businessPackAutomation": {
-      "title": "Business Pack Automation Center",
+      "title": "Automatiseringscenter for Business Pack",
       "subtitle": "Discover, govern and optimize Business Pack automations with human approval and transparent oversight.",
       "loading": "Aipify is reviewing your Business Pack automations…",
       "principle": "Organizations remain responsible for enabling automations — Aipify recommendations are advisory and explicit approval is always required.",
@@ -28932,7 +28932,7 @@
         "operational": "Operational automations",
         "support": "Support automations",
         "governance": "Governance automations",
-        "executive": "Executive automations",
+        "executive": "Ledelsesautomatiseringer",
         "notification": "Notification automations",
         "businessPack": "Business Pack automations",
         "customerSuccess": "Customer success automations",
@@ -28979,7 +28979,7 @@
       }
     },
     "businessPackGovernance": {
-      "title": "Business Pack Governance Center",
+      "title": "Styringscenter for Business Pack",
       "subtitle": "Establish clear ownership, accountability and governance oversight for every Business Pack.",
       "loading": "Aipify is reviewing your Business Pack governance structure…",
       "principle": "Organizations remain responsible for governance decisions — Aipify recommendations are advisory and ownership is never assigned automatically.",
@@ -28998,14 +28998,14 @@
         "all": "All"
       },
       "dashboard": {
-        "totalPacks": "Total Business Packs",
+        "totalPacks": "Samlet antal Business Packs",
         "packsWithOwners": "Business Packs with owners",
         "packsMissingOwners": "Business Packs missing owners",
         "governanceHealthScore": "Governance health score",
         "upcomingReviews": "Upcoming reviews",
         "ownershipChanges": "Ownership changes",
         "executiveSummary": "Executive summary",
-        "governanceInsights": "Governance insights",
+        "governanceInsights": "Styringsindsigt",
         "recommendedActions": "Governance recommendations",
         "timeline": "Governance timeline",
         "healthOverview": "Governance health overview"
@@ -29077,7 +29077,7 @@
         "governanceMilestone": "Governance milestone achieved"
       },
       "faq": {
-        "title": "Governance Center FAQ",
+        "title": "Ofte stillede spørgsmål om styringscenter",
         "whatIs": "What is the Governance Center?",
         "whatIsAnswer": "The Governance Center helps organizations establish clear ownership and accountability for Business Packs.",
         "whyOwners": "Why do Business Packs need owners?",
@@ -29087,13 +29087,13 @@
       }
     },
     "businessPackCompliance": {
-      "title": "Business Pack Compliance Center",
+      "title": "Efterlevelsescenter for Business Pack",
       "subtitle": "Monitor Business Pack policy alignment, governance reviews and compliance posture across your organization.",
       "loading": "Aipify is reviewing your Business Pack compliance posture…",
       "principle": "Aipify provides visibility and governance support — organizations remain responsible for compliance decisions. This is not legal advice.",
       "emptyTitle": "No compliance insights are available yet.",
       "emptyBody": "Aipify helps organizations strengthen Business Pack governance through visibility and structured reviews.",
-      "emptyCta": "Start Compliance Review",
+      "emptyCta": "Start efterlevelsesgennemgang",
       "accessDenied": "Compliance Center is not available for your role.",
       "filters": {
         "search": "Search Business Packs…",
@@ -29158,10 +29158,10 @@
         "accessManagement": "Access Management",
         "operationalProcedures": "Operational Procedures",
         "customerPolicies": "Customer Policies",
-        "vendorManagement": "Vendor Management",
+        "vendorManagement": "Leverandørstyring",
         "internalGovernance": "Internal Governance",
         "businessContinuity": "Business Continuity",
-        "custom": "Custom Policies"
+        "custom": "Brugerdefinerede politikker"
       },
       "reviewFrequencies": {
         "monthly": "Monthly",
@@ -29187,7 +29187,7 @@
       "insights": {
         "approachingDeadlines": "Business Packs approaching review deadlines",
         "missingAcknowledgements": "Missing policy acknowledgements",
-        "governanceGaps": "Governance gaps",
+        "governanceGaps": "Styringshuller",
         "strongPractices": "Strong compliance practices",
         "improvementOpportunities": "Improvement opportunities"
       },
@@ -29210,7 +29210,7 @@
       }
     },
     "businessPackExecutivePortfolio": {
-      "title": "Business Pack Executive Portfolio",
+      "title": "Ledelsesportefølje for Business Pack",
       "subtitle": "Strategic overview of Business Pack performance, value realization and governance maturity across your organization.",
       "loading": "Aipify is preparing your executive portfolio insights…",
       "principle": "Aipify provides visibility and recommendations — executives remain responsible for all investment and portfolio decisions.",
@@ -29220,7 +29220,7 @@
       "accessDenied": "Executive Portfolio Center access requires owner authorization or an explicit grant.",
       "filters": {
         "search": "Search Business Packs…",
-        "portfolioStatus": "Portfolio status",
+        "portfolioStatus": "Porteføljestatus",
         "packKey": "Business Pack",
         "maturityLevel": "Maturity level",
         "executiveSponsor": "Executive sponsor",
@@ -29245,7 +29245,7 @@
       },
       "overview": {
         "installedPacks": "Installed Business Packs",
-        "adoptionOverview": "Adoption overview",
+        "adoptionOverview": "Oversigt over anvendelse",
         "governanceOverview": "Governance overview",
         "complianceOverview": "Compliance overview",
         "valueOverview": "Value overview",
@@ -29253,12 +29253,12 @@
         "ecosystemOverview": "Ecosystem overview"
       },
       "card": {
-        "portfolioStatus": "Portfolio status",
+        "portfolioStatus": "Porteføljestatus",
         "adoptionScore": "Adoption score",
         "valueScore": "Value score",
-        "governanceScore": "Governance score",
+        "governanceScore": "Styringsscore",
         "complianceStatus": "Compliance status",
-        "lifecycleStage": "Lifecycle stage",
+        "lifecycleStage": "Livscyklusstadie",
         "executiveSponsor": "Executive sponsor",
         "recommendedAction": "Recommended action",
         "viewDetails": "View details",
@@ -29295,7 +29295,7 @@
       },
       "reviewTypes": {
         "quarterlyExecutive": "Quarterly executive review",
-        "semiAnnual": "Semi-annual review",
+        "semiAnnual": "Halvårlig gennemgang",
         "annualPortfolio": "Annual portfolio review",
         "adHoc": "Ad-hoc review"
       },
@@ -29336,7 +29336,7 @@
         "executiveAction": "Executive action completed"
       },
       "faq": {
-        "title": "Executive Portfolio Center FAQ",
+        "title": "Ofte stillede spørgsmål om ledelsesportefølje",
         "whatIs": "What is the Executive Portfolio Center?",
         "whatIsAnswer": "The Executive Portfolio Center provides leaders with a strategic overview of Business Pack performance, value and governance across the organization.",
         "investmentDecisions": "Does Aipify make investment decisions?",
@@ -29369,14 +29369,14 @@
         "operationalMaturity": "Operational Maturity",
         "governanceMaturity": "Governance Maturity",
         "learningMaturity": "Learning Maturity",
-        "executiveIntelligence": "Executive Intelligence Maturity",
-        "businessPackMaturity": "Business Pack Maturity",
+        "executiveIntelligence": "Modenhed for ledelsesindsigt",
+        "businessPackMaturity": "Modenhed for Business Pack",
         "recommendedFocus": "Recommended Focus Areas",
         "executiveSummary": "Executive Summary",
-        "benchmarkInsights": "Benchmark Insights",
+        "benchmarkInsights": "Sammenligningsindsigt",
         "recommendedActions": "Aipify Recommendations",
-        "timeline": "Maturity Timeline",
-        "maturityDimensions": "Maturity Dimensions",
+        "timeline": "Modenhedstidslinje",
+        "maturityDimensions": "Modenhedsdimensioner",
         "viewDimension": "View dimension details"
       },
       "detail": {
@@ -29413,13 +29413,13 @@
       "dimensions": {
         "leadershipDecisionMaking": "Leadership & Decision Making",
         "operationalExcellence": "Operational Excellence",
-        "governanceCompliance": "Governance & Compliance",
+        "governanceCompliance": "Styring og efterlevelse",
         "learningDevelopment": "Learning & Development",
         "customerSuccess": "Customer Success",
-        "businessPackAdoption": "Business Pack Adoption",
+        "businessPackAdoption": "Anvendelse af Business Pack",
         "strategicExecution": "Strategic Execution",
         "riskResilience": "Risk & Resilience",
-        "automationReadiness": "Automation Readiness",
+        "automationReadiness": "Automatiseringsparathed",
         "organizationalIntelligence": "Organizational Intelligence"
       },
       "priorityLevels": {
@@ -29524,9 +29524,9 @@
         "strategic": "Strategic Predictions",
         "customerSuccess": "Customer Success Predictions",
         "learning": "Learning Predictions",
-        "governance": "Governance Predictions",
+        "governance": "Styringsprognoser",
         "risk": "Risk Predictions",
-        "businessPack": "Business Pack Predictions"
+        "businessPack": "Prognoser for Business Pack"
       },
       "confidenceLevels": {
         "exploratory": "Exploratory",
@@ -29598,7 +29598,7 @@
       "filters": {
         "search": "Search scenarios, assumptions, outcomes...",
         "category": "Scenario category",
-        "scenarioType": "Scenario type",
+        "scenarioType": "Scenariotype",
         "planningStatus": "Planning status",
         "timeHorizon": "Time horizon",
         "organizationalArea": "Organizational area",
@@ -29609,7 +29609,7 @@
         "planningSummary": "Scenario Planning Summary",
         "executiveSummary": "Executive Summary",
         "strategicPriorities": "Strategic Scenario Priorities",
-        "riskScenarios": "Risk & Resilience Scenarios",
+        "riskScenarios": "Risiko- og modstandsdygtighedsscenarier",
         "scenarios": "Scenarios",
         "comparisons": "Scenario Comparisons",
         "recommendations": "Aipify Recommendations",
@@ -29675,7 +29675,7 @@
       "recommendations": {
         "rehearseChallengingScenarios": "Rehearse challenging scenarios with leadership",
         "reviewCapacityScenarios": "Review capacity scenarios before peak demand",
-        "scheduleExecutiveScenarioReview": "Schedule executive scenario review session",
+        "scheduleExecutiveScenarioReview": "Planlæg ledelsesgennemgang af scenario",
         "compareBestExpectedChallenging": "Compare best, expected, and challenging futures",
         "crossLinkSimulationLab": "Use Simulation Lab for deeper isolated modeling"
       },
@@ -29687,7 +29687,7 @@
         "scenarioReviewed": "Scenario reviewed by leadership"
       },
       "faq": {
-        "title": "Scenario Planning FAQ",
+        "title": "Ofte stillede spørgsmål om scenarioplanlægning",
         "whatIs": "What is Scenario Planning?",
         "whatIsAnswer": "Scenario Planning helps executives explore how different futures may unfold — supporting preparedness without claiming certainty.",
         "executesActions": "Do simulations execute actions?",
@@ -29718,20 +29718,20 @@
         "all": "All"
       },
       "dashboard": {
-        "executiveOutlookScore": "Executive Outlook Score",
+        "executiveOutlookScore": "Score for ledelsesudsigter",
         "executiveSummary": "Executive Summary",
         "emergingOpportunities": "Emerging Opportunities",
         "emergingRisks": "Emerging Risks",
         "strategicTopicsRequiringAttention": "Strategic Topics Requiring Attention",
         "longTermFocusAreas": "Long-Term Focus Areas",
-        "areasGainingMomentum": "Areas Gaining Momentum",
+        "areasGainingMomentum": "Områder der får fremdrift",
         "areasLosingMomentum": "Areas Losing Momentum",
         "recommendedConversations": "Recommended Conversations",
         "executiveQuestions": "Executive Questions",
-        "foresightInsights": "Foresight Insights",
-        "observations": "Foresight Observations",
+        "foresightInsights": "Fremsynsindsigt",
+        "observations": "Fremsynsobservationer",
         "recommendations": "Recommended Executive Actions",
-        "timeline": "Foresight Timeline",
+        "timeline": "Fremsynstidslinje",
         "longTermPlanning": "Long-Term Planning View",
         "viewObservation": "View observation details"
       },
@@ -29750,7 +29750,7 @@
         "notes": "Executive notes",
         "reviewNotes": "Review notes (optional)",
         "noteText": "Executive note",
-        "submitReview": "Record foresight review",
+        "submitReview": "Registrer fremsynsgennemgang",
         "addNote": "Add executive note",
         "reviewSuccess": "Foresight review recorded successfully.",
         "noteSuccess": "Executive note recorded.",
@@ -29762,11 +29762,11 @@
       },
       "categories": {
         "organizationalGrowth": "Organizational Growth",
-        "workforceDevelopment": "Workforce Development",
+        "workforceDevelopment": "Udvikling af arbejdsstyrken",
         "customerEvolution": "Customer Evolution",
         "technologyTrends": "Technology Trends",
         "marketDynamics": "Market Dynamics",
-        "governanceEvolution": "Governance Evolution",
+        "governanceEvolution": "Udvikling af styring",
         "competitiveAwareness": "Competitive Awareness",
         "operationalResilience": "Operational Resilience",
         "strategicInnovation": "Strategic Innovation",
@@ -29825,7 +29825,7 @@
         "lessonCaptured": "Lesson captured"
       },
       "faq": {
-        "title": "Executive Foresight FAQ",
+        "title": "Ofte stillede spørgsmål om ledelsesfremsyn",
         "whatIs": "What is Executive Foresight?",
         "whatIsAnswer": "Executive Foresight helps leaders think proactively about opportunities, risks and future organizational needs.",
         "predictFuture": "Can Aipify predict the future?",
@@ -29864,8 +29864,8 @@
         "realized": "Realized",
         "opportunities": "Opportunities",
         "recommendations": "Recommended Actions",
-        "timeline": "Opportunity Timeline",
-        "reviewQuestions": "Opportunity Review Questions",
+        "timeline": "Mulighedstidslinje",
+        "reviewQuestions": "Spørgsmål til mulighedsgennemgang",
         "viewOpportunity": "View opportunity details",
         "addOpportunity": "Identify new opportunity",
         "updateStatus": "Update status"
@@ -29885,13 +29885,13 @@
       },
       "detail": {
         "back": "Back to Strategic Opportunities",
-        "scorecard": "Opportunity Scorecard",
+        "scorecard": "Mulighedsscorekort",
         "nextSteps": "Suggested next steps",
         "relatedDepartments": "Related departments",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "reviewNotes": "Review notes (optional)",
         "newStatus": "Update status",
-        "submitReview": "Record review",
+        "submitReview": "Registrer gennemgang",
         "reviewSuccess": "Opportunity review recorded successfully.",
         "advisoryNote": "Opportunity insights support decision-making — humans decide what to pursue."
       },
@@ -30022,7 +30022,7 @@
         "executiveSummary": "Executive Summary",
         "growthForecast": "Growth Forecast",
         "capacityForecast": "Capacity Forecast",
-        "workforceForecast": "Workforce Forecast",
+        "workforceForecast": "Prognose for arbejdsstyrken",
         "customerForecast": "Customer Forecast",
         "revenueForecast": "Revenue Forecast",
         "supportForecast": "Support Forecast",
@@ -30058,7 +30058,7 @@
       "detail": {
         "back": "Back to Organizational Forecasting",
         "models": "Forecast models",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "reviewNotes": "Review notes (optional)",
         "submitReview": "Record forecast review",
         "reviewSuccess": "Forecast review recorded successfully.",
@@ -30069,13 +30069,13 @@
         "governanceNote": "Recommendations remain advisory — leadership defines strategic objectives."
       },
       "categories": {
-        "workforceGrowth": "Workforce Growth",
+        "workforceGrowth": "Vækst i arbejdsstyrken",
         "customerGrowth": "Customer Growth",
         "revenueDevelopment": "Revenue Development",
         "supportDemand": "Support Demand",
-        "operationalCapacity": "Operational Capacity",
+        "operationalCapacity": "Driftskapacitet",
         "knowledgeGrowth": "Knowledge Growth",
-        "departmentExpansion": "Department Expansion",
+        "departmentExpansion": "Afdelingsudvidelse",
         "resourceRequirements": "Resource Requirements",
         "trainingRequirements": "Training Requirements",
         "organizationalComplexity": "Organizational Complexity"
@@ -30309,8 +30309,8 @@
         "all": "All"
       },
       "dashboard": {
-        "healthScore": "Cross-Functional Health Score",
-        "collaborationScore": "Department Collaboration Score",
+        "healthScore": "Tværfaglig sundhedsscore",
+        "collaborationScore": "Score for afdelingssamarbejde",
         "dependencyScore": "Dependency Score",
         "processAlignmentScore": "Process Alignment Score",
         "executiveSummary": "Executive Summary",
@@ -30357,7 +30357,7 @@
       },
       "detail": {
         "reviewNotes": "Review notes (optional)",
-        "submitReview": "Record review",
+        "submitReview": "Registrer gennemgang",
         "reviewSuccess": "Review recorded successfully.",
         "advisoryNote": "Cross-functional insights are advisory — leadership decides how to act."
       },
@@ -30366,11 +30366,11 @@
       },
       "categories": {
         "leadershipCollaboration": "Leadership Collaboration",
-        "operationsAlignment": "Operations Alignment",
+        "operationsAlignment": "Driftsjustering",
         "customerJourneyAlignment": "Customer Journey Alignment",
         "salesSupportAlignment": "Sales & Support Alignment",
         "productCustomerAlignment": "Product & Customer Alignment",
-        "workforceCollaboration": "Workforce Collaboration",
+        "workforceCollaboration": "Samarbejde i arbejdsstyrken",
         "knowledgeSharing": "Knowledge Sharing",
         "processCoordination": "Process Coordination",
         "communicationEfficiency": "Communication Efficiency",
@@ -30470,14 +30470,14 @@
       }
     },
     "intelligenceCommandCenter": {
-      "title": "Intelligence Command Center",
+      "title": "Indsigtskommandocenter",
       "subtitle": "Unified executive intelligence — consolidated strategic health, readiness, opportunities and future outlook.",
       "loading": "Aipify is preparing your executive intelligence briefing...",
       "principle": "One place for leadership visibility — high signal, low noise. Aipify advises; leadership decides.",
       "advisoryNote": "The Intelligence Command Center aggregates insights from all intelligence modules — final decisions remain with leadership.",
       "emptyTitle": "No intelligence insights are available yet.",
       "emptyBody": "The Intelligence Command Center becomes more valuable as organizational intelligence modules are used.",
-      "emptyCta": "Open Intelligence Modules",
+      "emptyCta": "Åbn indsigtmoduler",
       "accessDenied": "Intelligence Command Center access requires owner authorization or explicit grant.",
       "filters": {
         "search": "Search priorities, actions, observations...",
@@ -30490,8 +30490,8 @@
         "all": "All"
       },
       "dashboard": {
-        "intelligenceScore": "Enterprise Intelligence Score",
-        "executiveHealthScore": "Executive Health Score",
+        "intelligenceScore": "Virksomhedsindsigtsscore",
+        "executiveHealthScore": "Ledelsessundhedsscore",
         "readinessScore": "Organizational Readiness",
         "opportunityScore": "Strategic Opportunity",
         "forecastScore": "Forecast Confidence",
@@ -30499,16 +30499,16 @@
         "futurePreparednessScore": "Future Preparedness",
         "executiveSummary": "Executive Summary",
         "keyObservations": "Key Observations",
-        "executiveSnapshot": "Executive Snapshot",
-        "topPriorities": "Top Intelligence Priorities",
+        "executiveSnapshot": "Ledelsesøjebliksbillede",
+        "topPriorities": "Vigtigste indsigtsprioriteter",
         "opportunitiesRisks": "Opportunities & Risks",
         "futureOutlook": "Future Outlook",
-        "crossFunctionalHealth": "Cross-Functional Health",
-        "executiveActions": "Executive Actions",
+        "crossFunctionalHealth": "Tværfaglig sundhed",
+        "executiveActions": "Ledelseshandlinger",
         "intelligenceSources": "Intelligence Sources",
         "briefingMode": "Executive Briefing",
         "priorities": "Priorities",
-        "timeline": "Intelligence Timeline",
+        "timeline": "Indsigtstidslinje",
         "viewModule": "Open module",
         "refreshIntelligence": "Refresh intelligence",
         "markReviewed": "Mark reviewed"
@@ -30573,7 +30573,7 @@
         "success": "Intelligence refreshed from all modules."
       },
       "faq": {
-        "title": "Intelligence Command Center FAQ",
+        "title": "Ofte stillede spørgsmål om indsigtskommandocenter",
         "whatIs": "What is the Intelligence Command Center?",
         "whatIsAnswer": "The Intelligence Command Center provides a consolidated executive overview of all intelligence insights across the organization.",
         "replacesModules": "Does it replace other intelligence modules?",
@@ -30612,7 +30612,7 @@
         "upcomingReviews": "Upcoming Strategic Reviews",
         "allPlans": "Future-State Plans",
         "recommendations": "Recommended Actions",
-        "milestones": "Milestone Tracking",
+        "milestones": "Milepælsopfølgning",
         "timeline": "Future-State Timeline",
         "briefing": "Executive Briefing",
         "alignmentView": "Strategic Alignment View",
@@ -30622,10 +30622,10 @@
         "createPlan": "Create Future-State Plan"
       },
       "blueprint": {
-        "visionStatement": "Vision Statement",
+        "visionStatement": "Visionserklæring",
         "desiredOutcomes": "Desired Outcomes",
         "strategicPriorities": "Strategic Priorities",
-        "executiveSponsors": "Executive Sponsors",
+        "executiveSponsors": "Ledelsessponsorer",
         "departmentsInvolved": "Departments Involved",
         "estimatedTimeline": "Estimated Timeline",
         "keyDependencies": "Key Dependencies",
@@ -30669,7 +30669,7 @@
         "blueprint": "Future-State Blueprint",
         "alignment": "Strategic Alignment",
         "milestones": "Milestones",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "advisoryNote": "Leadership remains responsible for strategy and future direction."
       },
       "create": {
@@ -30684,14 +30684,14 @@
       "categories": {
         "organizationalGrowth": "Organizational Growth",
         "leadershipEvolution": "Leadership Evolution",
-        "workforceDevelopment": "Workforce Development",
+        "workforceDevelopment": "Udvikling af arbejdsstyrken",
         "customerExperience": "Customer Experience",
         "marketExpansion": "Market Expansion",
         "operationalExcellence": "Operational Excellence",
         "technologyAdvancement": "Technology Advancement",
         "governanceMaturity": "Governance Maturity",
-        "businessInnovation": "Business Innovation",
-        "enterpriseTransformation": "Enterprise Transformation"
+        "businessInnovation": "Forretningsinnovation",
+        "enterpriseTransformation": "Virksomhedstransformation"
       },
       "statuses": {
         "draft": "Draft",
@@ -30749,9 +30749,9 @@
       "successIndicators": {
         "customerSatisfaction": "Customer Satisfaction",
         "revenueGoals": "Revenue Goals",
-        "workforceDevelopment": "Workforce Development",
+        "workforceDevelopment": "Udvikling af arbejdsstyrken",
         "operationalEfficiency": "Operational Efficiency",
-        "expansionTargets": "Expansion Targets",
+        "expansionTargets": "Udvidelsesmål",
         "strategicObjectives": "Strategic Objectives"
       },
       "faq": {
@@ -31015,7 +31015,7 @@
       "urgency": "Urgency",
       "impact": "Impact",
       "confidence": "Confidence",
-      "reviewTimeline": "Review timeline",
+      "reviewTimeline": "Gennemgå tidslinje",
       "stakeholder": "Stakeholder",
       "empty": "No signals require immediate leadership attention."
     },
@@ -31142,7 +31142,7 @@
       "decisionTransparency": "Decision transparency",
       "approvalDiscipline": "Approval discipline",
       "riskOversight": "Risk oversight",
-      "policyCompliance": "Policy compliance",
+      "policyCompliance": "Politikkefterlevelse",
       "executiveAccountability": "Executive accountability",
       "auditReadiness": "Audit readiness",
       "boardEffectiveness": "Board effectiveness",
@@ -31603,7 +31603,7 @@
       "operations": "Operations",
       "support": "Support",
       "customerSuccess": "Customer Success",
-      "teamManagement": "Team Management",
+      "teamManagement": "Teamstyring",
       "training": "Training",
       "security": "Security",
       "compliance": "Compliance",
@@ -32002,7 +32002,7 @@
       "customerSuccess": "Customer Success",
       "growth": "Growth",
       "operations": "Operations",
-      "teamManagement": "Team Management",
+      "teamManagement": "Teamstyring",
       "strategicPlanning": "Strategic Planning",
       "support": "Support"
     },
@@ -32103,7 +32103,7 @@
       "notifications": "Notifications",
       "businessPacks": "Business Packs",
       "organizationalGoals": "Organizational Goals",
-      "executivePriorities": "Executive Priorities"
+      "executivePriorities": "Ledelsesprioriteter"
     },
     "recommendedActions": {
       "completeImmediately": "Complete immediately",
@@ -32391,7 +32391,7 @@
     "goldenRule": "Observation → Explanation → Impact → Recommendation → Effort → Value",
     "emptyTitle": "Your Executive Companion is ready.",
     "emptyBody": "As organizational activity grows, Aipify will provide increasingly valuable executive guidance.",
-    "emptyCta": "Generate Executive Briefing",
+    "emptyCta": "Opret ledelsesbriefing",
     "accessDenied": "Executive Companion access requires owner, executive or authorized leadership role.",
     "filters": {
       "search": "Search executive companion...",
@@ -32410,13 +32410,13 @@
       "actionCenter": "Executive Action Center",
       "focusEngine": "Executive Focus",
       "relationships": "Relationship Executive View",
-      "intelligence": "Executive Intelligence",
+      "intelligence": "Ledelsesindsigt",
       "decisionSupport": "Executive Decision Support",
-      "timeline": "Executive Timeline",
+      "timeline": "Ledelsestidslinje",
       "usageExamples": "Executive Companion Examples"
     },
     "dashboard": {
-      "executiveHealthScore": "Executive Health Score",
+      "executiveHealthScore": "Ledelsessundhedsscore",
       "organizationalHealthScore": "Organizational Health Score",
       "executiveReadinessScore": "Executive Readiness Score",
       "todaysPriorities": "Today's Priorities",
@@ -32436,7 +32436,7 @@
       "priority": "Priority"
     },
     "actions": {
-      "generateBriefing": "Generate Executive Briefing",
+      "generateBriefing": "Opret ledelsesbriefing",
       "viewDetails": "View Details"
     },
     "workspaces": {

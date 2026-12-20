@@ -1623,7 +1623,7 @@
         "high": "High"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
+        "title": "Vanlige spørsmål om lederinnsikt",
         "whatIs": "Hva er Executive Insights?",
         "whatIsAnswer": "Executive Insights gir ledere en kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalte neste trinn som genereres fra aktivitet over hele Aipify-økosystemet.",
         "autoDecisions": "Tar Executive Insights beslutninger automatisk?",
@@ -1836,7 +1836,7 @@
       }
     },
     "activityHistory": {
-      "title": "Action Timeline & Activity History",
+      "title": "Handlingstidslinje og aktivitetshistorikk",
       "subtitle": "Aipify Et kronologisk syn på viktig organisasjonsaktivitet på tvers av arbeidsområdet ditt.",
       "loading": "Aipify forbereder aktivitetshistorien din...",
       "principle": "Aktivitetshistorien bevarer organisasjonsansvar. Viktige revisjonsoppføringer er fortsatt tilgjengelige for åpenhet og overholdelse.",
@@ -1844,7 +1844,7 @@
       "emptyBody": "Aipify vil vise viktig organisasjonsaktivitet her etter hvert som arbeidsområdet ditt blir aktivt.",
       "filters": {
         "title": "Søk og filtre",
-        "eventType": "Event type",
+        "eventType": "Hendelsestype",
         "module": "Module",
         "user": "User",
         "severity": "Severity",
@@ -2612,9 +2612,9 @@
       "emptyBody": "Innsiktene i evnen vil forbedres etter hvert som organisasjonen din vokser og bruker flere funksjoner i Aipify.",
       "principle": "Selvforbedring over tid - organisasjonen din sammenlignet med sin egen fremgang.",
       "sections": {
-        "dashboard": "Maturity Dashboard",
+        "dashboard": "Modenhetsoversikt",
         "categories": "Kapabilitetskategorier",
-        "detail": "Capability Detail",
+        "detail": "Kapabilitetsdetaljer",
         "recommendations": "Anbefalte fokusområder",
         "progress": "Framdriftssporing",
         "selfAssessment": "Valgfri selvvurdering"
@@ -2830,7 +2830,7 @@
         "security": "Sikkerhetsmål",
         "growth": "Vekstmål",
         "innovation": "Innovasjonsmål",
-        "compliance": "Compliance Goals"
+        "compliance": "Etterlevelsesmål"
       },
       "statuses": {
         "draft": "Draft",
@@ -3173,7 +3173,7 @@
         "strategic": "Strategisk risiko",
         "technology": "Teknologisk risiko",
         "reputational": "Reputationell risiko",
-        "workforce": "Workforce Risk"
+        "workforce": "Risiko i arbeidsstyrken"
       },
       "statuses": {
         "identified": "Identified",
@@ -3308,7 +3308,7 @@
         "financialControls": "Finansielle kontroller",
         "businessContinuity": "Forretningskontinuitet",
         "operationalProcedures": "Operasjonsprosedyrer",
-        "custom": "Custom Policies"
+        "custom": "Egendefinerte retningslinjer"
       },
       "statuses": {
         "draft": "Draft",
@@ -3646,7 +3646,7 @@
         "vendorMeeting": "Leverandørmøtet",
         "retrospective": "Retrospective",
         "planningSession": "Planleggingsøkt",
-        "incidentReview": "Incident Review",
+        "incidentReview": "Gjennomgang av hendelser",
         "complianceReview": "Gjennomgang av overholdelse",
         "customMeeting": "Tilpasset møte"
       },
@@ -3760,13 +3760,13 @@
         "businessContinuity": "Forretningskontinuitet",
         "incidentResponse": "Hendelseshåndtering",
         "technologyRecovery": "Teknologigjenvinning",
-        "workforceContinuity": "Workforce Continuity",
+        "workforceContinuity": "Kontinuitet i arbeidsstyrken",
         "vendorContinuity": "Leverandørens kontinuitet",
         "communicationsContinuity": "Kommunikasjon Kontinuitet",
-        "executiveContinuity": "Executive Continuity",
+        "executiveContinuity": "Lederkontinuitet",
         "operationalRecovery": "Operasjonell gjenoppretting",
         "facilityPreparedness": "Forberedt",
-        "customContinuityArea": "Custom Continuity Area"
+        "customContinuityArea": "Egendefinert kontinuitetsområde"
       },
       "statuses": {
         "draft": "Draft",
@@ -3889,13 +3889,13 @@
         "operationalImprovement": "Operasjonell forbedring",
         "customerExperience": "Kundeopplevelse",
         "securityImprovement": "Sikkerhetsforbedring",
-        "incidentLearning": "Incident Learning",
+        "incidentLearning": "Læring fra hendelser",
         "leadershipLearning": "Lederskapslæring",
         "processImprovement": "Forbedring av prosessen",
         "teamCollaboration": "Teamsamarbeid",
         "technologyLearning": "Teknologilæring",
         "vendorLearning": "Leverandørlæring",
-        "customLearning": "Custom Learning"
+        "customLearning": "Egendefinert læring"
       },
       "statuses": {
         "identified": "Identified",
@@ -4114,7 +4114,7 @@
         "lessonsLearned": "Lærdommer",
         "relatedDecisions": "Relaterte beslutninger",
         "relatedFollowUps": "Relaterte oppfølginger",
-        "reviewTimeline": "Review timeline",
+        "reviewTimeline": "Gjennomgå tidslinje",
         "audit": "Revisjonshistorikk",
         "save": "Lagre oppdateringer",
         "saved": "Suksessinitiativ oppdatert.",
@@ -4346,7 +4346,7 @@
         "alignment": "Strategisk justering",
         "impact": "Impact",
         "urgency": "Urgency",
-        "composite": "Composite score",
+        "composite": "Sammensatt score",
         "quadrant": "Matrix-kvadrant",
         "dueDate": "Forfallsdato"
       },
@@ -4651,7 +4651,7 @@
       "accessDenied": "Du har ikke tillatelse til å se etterretningsbriefinger.",
       "filters": {
         "search": "Søk etter...",
-        "type": "Briefing type",
+        "type": "Briefingtype",
         "priority": "Prioritetsnivå",
         "periodFrom": "Periode fra",
         "periodTo": "Periode til",
@@ -4669,7 +4669,7 @@
       },
       "generate": {
         "title": "Opprette briefing",
-        "type": "Briefing type",
+        "type": "Briefingtype",
         "audience": "Audience",
         "periodFrom": "Rapporteringsperioden starter",
         "periodTo": "Rapporteringsfristen er slutt",
@@ -4678,7 +4678,7 @@
         "cancel": "Avbryt"
       },
       "card": {
-        "type": "Briefing type",
+        "type": "Briefingtype",
         "priority": "Priority",
         "orgStatus": "Organisasjonsstatus",
         "generatedAt": "Generated",
@@ -5475,7 +5475,7 @@
       "accessDenied": "Du har ikke tilgang til Momentum.",
       "filters": {
         "search": "Søke momentiv innsikt...",
-        "momentumStatus": "Momentum status",
+        "momentumStatus": "Fremdriftsstatus",
         "team": "Team",
         "owner": "Initiativeier",
         "trend": "Trendretning",
@@ -5492,7 +5492,7 @@
         "teamsAttention": "Lagene spør om oppmerksomhet",
         "positiveSignals": "Positive øyeblikkssignaler",
         "openRecommendations": "Åpen anbefaling",
-        "momentumStatus": "Momentum Status"
+        "momentumStatus": "Fremdriftsstatus"
       },
       "signals": {
         "title": "Utførelsessignaler",
@@ -5506,10 +5506,10 @@
         "successInitiativeProgress": "Fremskritt i suksessinitiativet"
       },
       "initiatives": {
-        "title": "Momentum Records",
+        "title": "Fremdriftsregistreringer",
         "owner": "Initiativeier",
         "progress": "Progress",
-        "status": "Momentum status",
+        "status": "Fremdriftsstatus",
         "trend": "Trend",
         "blockers": "Blockers",
         "nextMilestone": "Neste milepæl",
@@ -5519,7 +5519,7 @@
         "title": "Flaskehals Insights"
       },
       "timeline": {
-        "title": "Momentum Timeline"
+        "title": "Fremdriftstidslinje"
       },
       "team": {
         "title": "Teamets utførelsesmoment"
@@ -5612,7 +5612,7 @@
         "leadershipReadiness": "Lederskapsberedskab"
       },
       "areas": {
-        "title": "Resilience Records",
+        "title": "Registreringer av motstandskraft",
         "owner": "Ansvarlig eier",
         "assessment": "Nåværende vurdering",
         "status": "Resiliensstatus",
@@ -5623,10 +5623,10 @@
         "lastReviewed": "Sist gjennomgått"
       },
       "vulnerabilities": {
-        "title": "Vulnerability Insights"
+        "title": "Innsikt i sårbarheter"
       },
       "timeline": {
-        "title": "Resilience Timeline"
+        "title": "Tidslinje for motstandskraft"
       },
       "statuses": {
         "highlyResilient": "Høyt motstandsdyktig",
@@ -5649,7 +5649,7 @@
       "categories": {
         "operationalResilience": "Operasjonell resiliens",
         "technologyResilience": "Teknologisk resiliens",
-        "workforceResilience": "Workforce Resilience",
+        "workforceResilience": "Motstandskraft i arbeidsstyrken",
         "vendorResilience": "leverandørens resiliens",
         "leadershipResilience": "Lederskapsresiliens",
         "financialResilience": "Økonomisk resiliens",
@@ -5723,7 +5723,7 @@
         "momentumNeedsAttention": "Organisasjonens momentum kan kreve utøvende oppmerksomhet."
       },
       "priorities": {
-        "title": "Executive Priorities",
+        "title": "Lederprioriteringer",
         "criticalCommitment": "Kritisk engasjement",
         "delayedInitiative": "Forsenet initiativ",
         "highPriorityDecision": "Høyprioritetsbeslutning",
@@ -5740,21 +5740,21 @@
         "preparationTopics": "Foreslåtte forberedelsesemner"
       },
       "health": {
-        "title": "Executive Health Snapshot",
+        "title": "Øyeblikksbilde av lederhelse",
         "strategy": "Strategistatus",
-        "momentum": "Momentum status",
+        "momentum": "Fremdriftsstatus",
         "resilience": "Resiliensstatus",
         "capacity": "Kapasitetsindikatorer",
         "risk": "Risikoindikatorer",
         "success": "Suksessindikatorer"
       },
       "memory": {
-        "title": "Executive Memory",
+        "title": "Lederminne",
         "decision": "Decision",
         "commitment": "Commitment"
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledertidslinje"
       },
       "priorityLevels": {
         "informational": "Informational",
@@ -5818,7 +5818,7 @@
         "successOverview": "Suksessoversikt",
         "customerHealthOverview": "Kundehelseoversikt",
         "recommendations": "Recommendations",
-        "executiveTimeline": "Executive Timeline"
+        "executiveTimeline": "Ledertidslinje"
       },
       "briefing": {
         "goodMorning": "God morgen.",
@@ -5886,7 +5886,7 @@
         "monitorResilienceImprovements": "Overvåke motstandsforbedringer."
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledertidslinje"
       },
       "faq": {
         "title": "Ofte stilte spørsmål",
@@ -5924,7 +5924,7 @@
         "recommendedNextActions": "Anbefalte Next Handlinger",
         "successMilestones": "Suksess Milestones oppnådd",
         "learningOpportunities": "Læringsmuligheter",
-        "adoptionInsights": "Adoption Insights",
+        "adoptionInsights": "Innsikt i bruk",
         "successTimeline": "Suksess timeline",
         "onboardingChecklist": "Ombordskontrollliste"
       },
@@ -6118,7 +6118,7 @@
       }
     },
     "businessPackLifecycle": {
-      "title": "Business Pack Lifecycle Center",
+      "title": "Livssyklussenter for Business Pack",
       "subtitle": "Styr Business Packs fra evaluering og implementering gjennom optimalisering og pensjonering.",
       "loading": "Aipify gjennomgår ditt Business Pack-økosystem...",
       "principle": "Organisasjoner er fortsatt i full kontroll over Business Pack-aktivering og pensjonering - Aipify-anbefalinger er rådgivning.",
@@ -6244,7 +6244,7 @@
       "principle": "Alle ROI-beregninger er estimater og veiledning - organisasjoner forblir ansvarlig for å tolke resultater.",
       "emptyTitle": "Ingen verdiinnsikter er tilgjengelige ennå.",
       "emptyBody": "Aipify hjelper organisasjoner til å forstå effekten som oppstår av deres Business Pack-investeringer.",
-      "emptyCta": "Review Business Packs",
+      "emptyCta": "Gjennomgå Business Packs",
       "accessDenied": "Forretningspakkeverdiinnsikter er ikke tilgjengelige for din rolle.",
       "filters": {
         "search": "Søk i Business Packs...",
@@ -6305,7 +6305,7 @@
       },
       "roiIndicators": {
         "emergingValue": "Utviklingsverdi",
-        "positiveRoi": "Positive ROI",
+        "positiveRoi": "Positiv avkastning",
         "strongRoi": "Sterkt ROI",
         "strategicRoiLeader": "Strategisk ROI-leder"
       },
@@ -6372,7 +6372,7 @@
         "optimizationOpportunities": "Optimeringsmuligheter",
         "executiveSummary": "Ledelsessammendrag",
         "recommendedActions": "Anbefalte handlinger",
-        "ecosystemStatus": "Ecosystem status",
+        "ecosystemStatus": "Økosystemstatus",
         "healthOverview": "Bedriftspakkes helseoversikt",
         "commandInsights": "Innsikt i kommandosenteret",
         "timeline": "Tidslinje for Business Packs"
@@ -6457,7 +6457,7 @@
       }
     },
     "businessPackEcosystemIntelligence": {
-      "title": "Business Pack Ecosystem Intelligence",
+      "title": "Økosysteminnsikt for Business Pack",
       "subtitle": "Forstå hvordan forretningspakkene dine samhandler, supplerer hverandre og bidrar til organisatoriske utfall.",
       "loading": "Aipify analyserer ditt Business Pack-økosystem...",
       "principle": "Organisasjoner er fortsatt ansvarlige for alle gjennomføringsbeslutninger — Aipify-anbefalinger er rådgivning.",
@@ -6469,7 +6469,7 @@
         "search": "Søk i Business Packs...",
         "packKey": "Business Pack",
         "coverageCategory": "Kategori med dekning",
-        "ecosystemStatus": "Ecosystem status",
+        "ecosystemStatus": "Økosystemstatus",
         "relationshipStrength": "Relasjonsstyrke",
         "priorityLevel": "Prioritetsnivå",
         "periodFrom": "Aktivitet siden",
@@ -6484,7 +6484,7 @@
         "risks": "Økosystemrisiko",
         "executiveSummary": "Ledelsessammendrag",
         "recommendedActions": "Anbefalte handlinger",
-        "ecosystemStatus": "Ecosystem status",
+        "ecosystemStatus": "Økosystemstatus",
         "coverageAnalysis": "Dekningsanalyse",
         "timeline": "Ecosystem tidslinje",
         "installedPacks": "Business Pack økosystem"
@@ -6790,7 +6790,7 @@
       }
     },
     "businessPackCompliance": {
-      "title": "Business Pack Compliance Center",
+      "title": "Etterlevelsessenter for Business Pack",
       "subtitle": "Overvåk Business Pack-politikkjustering, styringsanmeldelser og samsvarsstilling i hele organisasjonen.",
       "loading": "Aipify gjennomgår din forretningspakke samsvarsstilling...",
       "principle": "Aipify gir synlighet og styringsstøtte - organisasjoner forblir ansvarlig for samsvarsbeslutninger. Dette er ikke juridisk råd.",
@@ -6864,7 +6864,7 @@
         "vendorManagement": "Leverandøradministrasjon",
         "internalGovernance": "intern styring",
         "businessContinuity": "Forretningskontinuitet",
-        "custom": "Custom Policies"
+        "custom": "Egendefinerte retningslinjer"
       },
       "reviewFrequencies": {
         "monthly": "Monthly",
@@ -6959,7 +6959,7 @@
         "portfolioStatus": "Porteføljestatus",
         "adoptionScore": "Adopsjonsscore",
         "valueScore": "Verdiskår",
-        "governanceScore": "Governance score",
+        "governanceScore": "Styringsscore",
         "complianceStatus": "Overensstemmelsesstatus",
         "lifecycleStage": "Livssyklus",
         "executiveSponsor": "Ledelsessponsor",
@@ -7039,7 +7039,7 @@
         "executiveAction": "Eksekutiv handling fullført"
       },
       "faq": {
-        "title": "Executive Portfolio Center FAQ",
+        "title": "Vanlige spørsmål om lederportefølje",
         "whatIs": "Hva er Executive Portfolio Center?",
         "whatIsAnswer": "Executive Portfolio Center gir ledere en strategisk oversikt over bedriftspakkeytelse, verdi og styring i hele organisasjonen.",
         "investmentDecisions": "Tar Aipify investeringsbeslutninger?",
@@ -7072,13 +7072,13 @@
         "operationalMaturity": "Operasjonell modenhet",
         "governanceMaturity": "Styringsmodenhet",
         "learningMaturity": "Lære modenhet",
-        "executiveIntelligence": "Executive Intelligence Maturity",
+        "executiveIntelligence": "Modenhet for lederinnsikt",
         "businessPackMaturity": "Forretningspakke Maturity",
         "recommendedFocus": "Anbefalte fokusområder",
         "executiveSummary": "Executive-sammendrag",
-        "benchmarkInsights": "Benchmark Insights",
+        "benchmarkInsights": "Sammenligningsinnsikt",
         "recommendedActions": "Aipify Anbefalinger",
-        "timeline": "Maturity Timeline",
+        "timeline": "Modenhetstidslinje",
         "maturityDimensions": "Maturitetsdimensjoner",
         "viewDimension": "Vis dimensjonsdetaljer"
       },
@@ -7301,7 +7301,7 @@
       "filters": {
         "search": "Søkescenarier, antakelser, utfall...",
         "category": "Scenario kategori",
-        "scenarioType": "Scenario type",
+        "scenarioType": "Scenariotype",
         "planningStatus": "Planleggingsstatus",
         "timeHorizon": "Tidshorisont",
         "organizationalArea": "Organisasjonsområde",
@@ -7390,7 +7390,7 @@
         "scenarioReviewed": "Scenario gjennomgått av ledelsen"
       },
       "faq": {
-        "title": "Scenario Planning FAQ",
+        "title": "Vanlige spørsmål om scenarioplanlegging",
         "whatIs": "Hva er Scenario Planning?",
         "whatIsAnswer": "Scenario Planlegging hjelper ledere å utforske hvordan forskjellige futures kan utfolde seg — støtte beredskap uten å hevde sikkerhet.",
         "executesActions": "Utfører simuleringer handlinger?",
@@ -7421,7 +7421,7 @@
         "all": "All"
       },
       "dashboard": {
-        "executiveOutlookScore": "Executive Outlook Score",
+        "executiveOutlookScore": "Score for lederutsikter",
         "executiveSummary": "Executive-sammendrag",
         "emergingOpportunities": "Evolverende muligheter",
         "emergingRisks": "Risiko",
@@ -7431,10 +7431,10 @@
         "areasLosingMomentum": "Områder som mister Momentum",
         "recommendedConversations": "Anbefalte samtaler",
         "executiveQuestions": "Executive-spørsmål",
-        "foresightInsights": "Foresight Insights",
+        "foresightInsights": "Fremsynsinnsikt",
         "observations": "Forsynsobservasjoner",
         "recommendations": "Anbefalte Executive-tiltak",
-        "timeline": "Foresight Timeline",
+        "timeline": "Fremsynstidslinje",
         "longTermPlanning": "Langtidsplanlegging",
         "viewObservation": "Vis observasjonsdetaljer"
       },
@@ -7594,7 +7594,7 @@
         "reviewHistory": "Review historikk",
         "reviewNotes": "Anmeldelsesnotater (valgfritt)",
         "newStatus": "Oppdateringsstatus",
-        "submitReview": "Record review",
+        "submitReview": "Registrer gjennomgang",
         "reviewSuccess": "Mulighetsgjennomgang som er registrert med hell.",
         "advisoryNote": "Mulighetsinnsikter støtter beslutningstaking - mennesker bestemmer hva de skal forfølge."
       },
@@ -7778,7 +7778,7 @@
         "supportDemand": "Støtte etterspørsel",
         "operationalCapacity": "Operasjonskapasitet",
         "knowledgeGrowth": "Kunnskapsvekst",
-        "departmentExpansion": "Department Expansion",
+        "departmentExpansion": "Avdelingsutvidelse",
         "resourceRequirements": "Resurskrav",
         "trainingRequirements": "Opplæringskrav",
         "organizationalComplexity": "Organisasjonskompleks"
@@ -8060,7 +8060,7 @@
       },
       "detail": {
         "reviewNotes": "Anmeldelsesnotater (valgfritt)",
-        "submitReview": "Record review",
+        "submitReview": "Registrer gjennomgang",
         "reviewSuccess": "Gjennomgang registrert med hell.",
         "advisoryNote": "Tverrfunksjonell innsikt er rådgivning - lederskap bestemmer hvordan å handle."
       },
@@ -8173,14 +8173,14 @@
       }
     },
     "intelligenceCommandCenter": {
-      "title": "Intelligence Command Center",
+      "title": "Innsiktskommandosenter",
       "subtitle": "Samledet etterretningstjeneste — konsolidert strategisk helse, beredskap, muligheter og fremtidige utsikter.",
       "loading": "Aipify forbereder din executive intelligens...",
       "principle": "Et sted for ledelsessynlighet - høyt signal, lav støy. Aipify anbefaler; lederskap bestemmer.",
       "advisoryNote": "Intelligence Command Center samler innsikt fra alle etterretningsmoduler - endelige beslutninger forblir med lederskap.",
       "emptyTitle": "Ingen etterretningsinnsikter er tilgjengelige ennå.",
       "emptyBody": "Intelligence Command Center blir mer verdifullt ettersom organisasjonens etterretningsmoduler brukes.",
-      "emptyCta": "Open Intelligence Modules",
+      "emptyCta": "Åpne innsiktsmoduler",
       "accessDenied": "Tilgang til etterretningskommandosenter krever eiergodkjenning eller eksplisitt støtte.",
       "filters": {
         "search": "Søkeprioriteter, handlinger, observasjoner...",
@@ -8193,8 +8193,8 @@
         "all": "All"
       },
       "dashboard": {
-        "intelligenceScore": "Enterprise Intelligence Score",
-        "executiveHealthScore": "Executive Health Score",
+        "intelligenceScore": "Virksomhetsinnsiktsscore",
+        "executiveHealthScore": "Lederhelsescore",
         "readinessScore": "Organisasjonsreise",
         "opportunityScore": "Strategisk mulighet",
         "forecastScore": "Prognosetillit",
@@ -8202,7 +8202,7 @@
         "futurePreparednessScore": "Fremtidens beredskap",
         "executiveSummary": "Executive-sammendrag",
         "keyObservations": "Nøkkelobservasjoner",
-        "executiveSnapshot": "Executive Snapshot",
+        "executiveSnapshot": "Lederøyeblikksbilde",
         "topPriorities": "Topp Intelligence Priorities",
         "opportunitiesRisks": "Muligheter og risikoer",
         "futureOutlook": "Fremtidig Outlook",
@@ -8211,7 +8211,7 @@
         "intelligenceSources": "Etterretningskilder",
         "briefingMode": "Ledelsesbriefing",
         "priorities": "Priorities",
-        "timeline": "Intelligence Timeline",
+        "timeline": "Innsiktstidslinje",
         "viewModule": "Åpne modul",
         "refreshIntelligence": "Oppfrisk intelligens",
         "markReviewed": "Merk som gjennomgått"
@@ -8315,7 +8315,7 @@
         "upcomingReviews": "Kommende strategiske anmeldelser",
         "allPlans": "Fremtidige planer",
         "recommendations": "Anbefalte handlinger",
-        "milestones": "Milestone Tracking",
+        "milestones": "Milepæloppfølging",
         "timeline": "Fremtidig tidslinje",
         "briefing": "Ledelsesbriefing",
         "alignmentView": "Strategisk justeringsvisning",
@@ -8328,7 +8328,7 @@
         "visionStatement": "Vision-erklæring",
         "desiredOutcomes": "Ønsket resultat",
         "strategicPriorities": "Strategiske prioriteringer",
-        "executiveSponsors": "Executive Sponsors",
+        "executiveSponsors": "Ledersponsorer",
         "departmentsInvolved": "Departementer involvert",
         "estimatedTimeline": "Beregnet tidslinje",
         "keyDependencies": "Nøkkelavhengigheter",
@@ -8501,7 +8501,7 @@
         "governance": "Governance",
         "commerceIntelligence": "Handelsintelligens",
         "supportOperations": "Støtteoperasjoner",
-        "executiveIntelligence": "Executive Intelligence",
+        "executiveIntelligence": "Lederinnsikt",
         "essentials": "Aipify Essentials",
         "growth": "Aipify vekst"
       },
@@ -8598,7 +8598,7 @@
       "types": {
         "companyAnnouncement": "Selskapets kunngjøring",
         "operationalUpdate": "Operasjonsoppdatering",
-        "policyUpdate": "Policy Update",
+        "policyUpdate": "Oppdatering av retningslinjer",
         "securityNotice": "Sikkerhetserklæring",
         "executiveMessage": "Eksekutiv melding",
         "teamUpdate": "Lagoppdatering",

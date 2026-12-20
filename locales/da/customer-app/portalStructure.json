@@ -1627,7 +1627,7 @@
         "high": "High"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
+        "title": "Ofte stillede spørgsmål om ledelsesindsigt",
         "whatIs": "Hvad er Executive Insights?",
         "whatIsAnswer": "Executive Insights giver ledere et kortfattet overblik over organisationsmæssig sundhed, prioriteter, risici, muligheder og anbefalede næste trin, der genereres fra aktivitet på tværs af Aipify økosystemet.",
         "autoDecisions": "Træffer Executive Insights beslutninger automatisk?",
@@ -2620,7 +2620,7 @@
         "categories": "Kapacitetskategorier",
         "detail": "Kapacitetsdetaljer",
         "recommendations": "Anbefalede fokusområder",
-        "progress": "Progress Tracking",
+        "progress": "Fremdriftssporing",
         "selfAssessment": "Valgfri self- vurdering"
       },
       "dashboard": {
@@ -2702,7 +2702,7 @@
       "capabilities": {
         "approvals": "Godkendelsescenter",
         "followUps": "Follow- Ups Center",
-        "teamManagement": "Team Management",
+        "teamManagement": "Teamstyring",
         "knowledgeCenter": "Videnscenter",
         "successCenter": "Succescenter",
         "accountSecurity": "Kontosikkerhed",
@@ -3644,7 +3644,7 @@
       },
       "types": {
         "executiveMeeting": "Forretningsmøde",
-        "teamMeeting": "Team Meeting",
+        "teamMeeting": "Teammøde",
         "projectMeeting": "Projektmøde",
         "customerMeeting": "Kundemøde",
         "vendorMeeting": "Møder mellem entreprenører",
@@ -4060,7 +4060,7 @@
       "principle": "Organisationer trives, når de forstår, hvad der skaber værdi og hvorfor.",
       "emptyTitle": "Der er ikke registreret nogen succesinitiativer.",
       "emptyBody": "Organisationer trives, når de forstår, hvad der skaber værdi og hvorfor.",
-      "emptyCta": "Record Success Initiative",
+      "emptyCta": "Registrer succesinitiativ",
       "back": "Succes og værdi",
       "notFound": "Succesinitiativ ikke slået igennem.",
       "filters": {
@@ -4598,7 +4598,7 @@
         "strengths": "EU @-@ farvande og internationale farvande i Vb",
         "improvementOpportunities": "Forbedringsmuligheder",
         "recommendedActions": "Anbefalede foranstaltninger",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "recommendations": "Aipify Anbefalinger"
       },
       "dimensions": {
@@ -5510,7 +5510,7 @@
         "successInitiativeProgress": "Fremskridt i forbindelse med succesinitiativet"
       },
       "initiatives": {
-        "title": "Momentum Records",
+        "title": "Fremdriftsregistreringer",
         "owner": "Initiativejer",
         "progress": "Progress",
         "status": "Momentum @-@ status",
@@ -5523,10 +5523,10 @@
         "title": "Flaskehalse"
       },
       "timeline": {
-        "title": "Momentum Timeline"
+        "title": "Fremdriftstidslinje"
       },
       "team": {
-        "title": "Team execution momentum"
+        "title": "Fremdrift i teamgennemførelse"
       },
       "statuses": {
         "accelerating": "Accelerating",
@@ -5563,7 +5563,7 @@
         "conflictingPriorities": "Konfliktprioriteter."
       },
       "faq": {
-        "title": "Momentum FAQ",
+        "title": "Ofte stillede spørgsmål om fremdrift",
         "whatIs": "Hvad er Momentum Engineering?",
         "whatIsAnswer": "Momentum Engine hjælper organisationer med at forstå, om udførelsen accelererer, stabiliserer eller sinker på tværs af vigtige initiativer.",
         "howCalculated": "Hvordan beregnes momentum?",
@@ -5593,7 +5593,7 @@
       },
       "dashboard": {
         "resilienceScore": "Organisatorisk resistensscore",
-        "adaptability": "Adaptability Score",
+        "adaptability": "Tilpasningsscore",
         "continuityPreparedness": "Kontinuitetsindeks",
         "operationalStability": "Operationel stabilitetsscore",
         "dependencyRisk": "Afhængighed Risiko Score",
@@ -5744,7 +5744,7 @@
         "preparationTopics": "Foreslåede forberedelsesemner"
       },
       "health": {
-        "title": "Executive Health Snapshot",
+        "title": "Øjebliksbillede af ledelsessundhed",
         "strategy": "Strategistatus",
         "momentum": "Momentum @-@ status",
         "resilience": "Restkoncentrationsstatus",
@@ -5758,7 +5758,7 @@
         "commitment": "Commitment"
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledelsestidslinje"
       },
       "priorityLevels": {
         "informational": "Informational",
@@ -5822,7 +5822,7 @@
         "successOverview": "Succesoverblik",
         "customerHealthOverview": "Kundesundheds oversigt",
         "recommendations": "Recommendations",
-        "executiveTimeline": "Executive Timeline"
+        "executiveTimeline": "Ledelsestidslinje"
       },
       "briefing": {
         "goodMorning": "God morgen.",
@@ -5890,7 +5890,7 @@
         "monitorResilienceImprovements": "Overvågning af modstandsdygtigheden."
       },
       "timeline": {
-        "title": "Executive Timeline"
+        "title": "Ledelsestidslinje"
       },
       "faq": {
         "title": "Kommandocenter FAQ",
@@ -5903,7 +5903,7 @@
       }
     },
     "businessPackSuccess": {
-      "title": "Business Pack Success Center",
+      "title": "Succescenter for Business Pack",
       "subtitle": "Maksimere værdien af dine installerede Business Packs gennem adoptionsindsigter, onboarding guidance og best @-@ practice anbefalinger.",
       "loading": "Aipify er at gennemgå din Business Pack succes rejser",
       "principle": "Aipify giver anbefalinger og indsigter organisationer forbliver ansvarlige for gennemførelsen.",
@@ -5928,7 +5928,7 @@
         "recommendedNextActions": "Anbefalede næste handlinger",
         "successMilestones": "Succesmilepæle opnået",
         "learningOpportunities": "Læringsmuligheder",
-        "adoptionInsights": "Adoption Insights",
+        "adoptionInsights": "Indsigt i anvendelse",
         "successTimeline": "Succes- tidslinje",
         "onboardingChecklist": "Checkliste for indstigning"
       },
@@ -5994,7 +5994,7 @@
         "recommendedConfigurations": "Anbefalede konfigurationer"
       },
       "faq": {
-        "title": "Business Pack Success Center FAQ",
+        "title": "Ofte stillede spørgsmål om succescenter for Business Pack",
         "whatIs": "Hvad er Business Pack Succes Centerer?",
         "whatIsAnswer": "Business Pack Success Center hjælper organisationer med at maksimere værdien af deres installerede Business Packs gennem onboarding guidance. adoption indsigt og best @-@ praksis anbefalinger.",
         "improveAutomatically": "Kan Aipify forbedre Business Pack adoption automatisk?",
@@ -6112,7 +6112,7 @@
         "expandExecutiveIntelligence": "Udvid den udøvende efterretningskapacitet."
       },
       "faq": {
-        "title": "Business Pack Recommendation Engine FAQ",
+        "title": "Ofte stillede spørgsmål om anbefalinger for Business Pack",
         "whatIs": "Hvad er Business Pack Recommendation Engineering?",
         "whatIsAnswer": "Anbefalingen Engine hjælper organisationer opdage Business Packs, der kan give værdi baseret på deres nuværende kapaciteter og behov.",
         "autoInstall": "Er Aipify automatisk installere Business Packs?",
@@ -6122,7 +6122,7 @@
       }
     },
     "businessPackLifecycle": {
-      "title": "Business Pack Lifecycle Center",
+      "title": "Livscykluscenter for Business Pack",
       "subtitle": "Regering Business Packs fra evaluering og implementering gennem optimering og pensionering.",
       "loading": "Aipify er at gennemgå din Business Pack ecosystem",
       "principle": "Aipify Organisationer forbliver i fuld kontrol af Business Pack aktivering og pensionering Recommendations er tilrådelige.",
@@ -6132,7 +6132,7 @@
       "accessDenied": "Business Pack livscyklusinformation er ikke tilgængelig for din role.",
       "filters": {
         "search": "Søg efter pakker",
-        "lifecycleStage": "Lifecycle stage",
+        "lifecycleStage": "Livscyklusstadie",
         "reviewOwner": "Gennemgå ejer",
         "department": "Department",
         "adoptionStatus": "Adgangsstatus",
@@ -6145,15 +6145,15 @@
       },
       "dashboard": {
         "totalInstalled": "Samlet installeret Business Packs",
-        "lifecycleDistribution": "Lifecycle distribution",
+        "lifecycleDistribution": "Livscyklusfordeling",
         "packsRequiringReview": "Business Packs, der kræver revision",
         "recentlyActivated": "For nylig aktiveret",
         "recentlyRetired": "For nylig pensioneret",
         "recommendedActions": "Anbefalede livscyklushandlinger",
         "upcomingReviews": "Kommende anmeldelser",
         "installedPacks": "Installeret Business Packs",
-        "lifecycleTimeline": "Lifecycle timeline",
-        "reviewCenter": "Review Center",
+        "lifecycleTimeline": "Livscyklustidslinje",
+        "reviewCenter": "Gennemgangscenter",
         "governance": "Styring af Business Packs"
       },
       "card": {
@@ -6169,12 +6169,12 @@
         "viewDetails": "Se detaljer"
       },
       "review": {
-        "title": "Lifecycle review",
+        "title": "Livscyklusgennemgang",
         "quarterly": "Kvartalsvis gennemgang",
         "annual": "Årlig revision",
         "onDemand": "Gennemgang af efterspørgslen",
         "submitReview": "Fuldfør gennemgang",
-        "notes": "Review notes",
+        "notes": "Gennemgangsnoter",
         "owner": "Gennemgå ejer",
         "activelyUsed": "Anvendes Business Pack aktivt?",
         "objectivesAchieved": "Opnås der mål?",
@@ -6186,7 +6186,7 @@
       "governance": {
         "assignedOwner": "Ansvarlig",
         "responsibleDepartment": "Ansvarlig afdeling",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "lifecycleNotes": "Livscyklusnoter",
         "decisionHistory": "Beslutningshistorik",
         "updateLifecycle": "Opdatér livscyklusscenarie",
@@ -6232,7 +6232,7 @@
         "celebrateMatureImplementations": "Fejre modne implementeringer"
       },
       "faq": {
-        "title": "Business Pack Lifecycle Center",
+        "title": "Livscykluscenter for Business Pack",
         "whatIs": "Hvad er livscykluscentret?",
         "whatIsAnswer": "Lifecycle Center hjælper organisationer styre Business Packs fra evaluering og implementering gennem optimering og pensionering.",
         "autoRetire": "Kan Aipify pensionere Business Packs automatisk?",
@@ -6242,7 +6242,7 @@
       }
     },
     "businessPackValue": {
-      "title": "Business Pack Value Center",
+      "title": "Værdicenter for Business Pack",
       "subtitle": "Forstå den anslåede virkning og værdi af dine Business Pack investeringer.",
       "loading": "Aipify beregner din Business Pack @-@ værdi",
       "principle": "Alle ROI beregninger er skøn og vejledning organisationer forbliver ansvarlig for tolkning resultater.",
@@ -6281,7 +6281,7 @@
         "timeSaved": "Tid gemt",
         "adoptionScore": "Adoptionsscore",
         "utilizationRate": "Udnyttelsesgrad",
-        "valueTrend": "Value trend",
+        "valueTrend": "Værditrend",
         "roiIndicator": "ROI @-@ indikator",
         "improvementOpportunities": "Forbedringsmuligheder",
         "executiveSummary": "Ledelsesresumé",
@@ -6309,7 +6309,7 @@
       },
       "roiIndicators": {
         "emergingValue": "Fornyet værdi",
-        "positiveRoi": "Positive ROI",
+        "positiveRoi": "Positivt afkast",
         "strongRoi": "Stærk ROI",
         "strategicRoiLeader": "Strategisk leder af ROI"
       },
@@ -6335,7 +6335,7 @@
         "strategicAchievement": "Strategiske resultater"
       },
       "faq": {
-        "title": "Business Pack Value Center FAQ",
+        "title": "Ofte stillede spørgsmål om værdicenter for Business Pack",
         "whatIs": "Hvad er værdicentret?",
         "whatIsAnswer": "The Value Center hjælper organisationer med at forstå den anslåede effekt og værdi genereret af deres Business Pack investeringer.",
         "exactRoi": "Er ROI @-@ beregninger nøjagtige?",
@@ -6345,7 +6345,7 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Business Pack Command Center",
+      "title": "Kommandocenter for Business Pack",
       "subtitle": "Et samlet operationelt overblik over hele Business Pack @-@ økosystemet.",
       "loading": "Aipify er ved at forberede din Business Pack Command CenterName",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for alle operationelle beslutninger.",
@@ -6451,7 +6451,7 @@
         "valueMilestone": "Værdi milepæl opnået"
       },
       "faq": {
-        "title": "Business Pack Command Center FAQ",
+        "title": "Ofte stillede spørgsmål om kommandocenter for Business Pack",
         "whatIs": "Hvad er Business Pack Command Centerer?",
         "whatIsAnswer": "Business Pack Command Center giver et samlet overblik over Business Pack performance, adoption, værdirealisering og optimeringsmuligheder.",
         "replacePages": "Erstatter Command Center individuelle Business Pack @-@ sider?",
@@ -6461,7 +6461,7 @@
       }
     },
     "businessPackEcosystemIntelligence": {
-      "title": "Business Pack Ecosystem Intelligence",
+      "title": "Økosystemindsigt for Business Pack",
       "subtitle": "Forstå, hvordan din Business Packs interact, supplere hinanden og bidrage til organisatoriske outcomes.",
       "loading": "Aipify er at analysere din Business Pack ecosystem",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for alle gennemførelsesbeslutninger.",
@@ -6564,7 +6564,7 @@
         "valueMilestone": "Værdi milepæl opnået"
       },
       "faq": {
-        "title": "Business Pack Ecosystem Intelligence FAQ",
+        "title": "Ofte stillede spørgsmål om økosystemindsigt for Business Pack",
         "whatIs": "Hvad er Ecosystem Intelligence?",
         "whatIsAnswer": "Ecosystem Intelligence hjælper organisationer med at forstå, hvordan Business Packs interagerer, og hvor der er muligheder for at styrke den samlede effektivitet.",
         "autoOptimize": "Kan Aipify automatisk optimere økosystemet?",
@@ -6574,7 +6574,7 @@
       }
     },
     "businessPackAutomation": {
-      "title": "Business Pack Automation Center",
+      "title": "Automatiseringscenter for Business Pack",
       "subtitle": "Discover, styre og optimere Business Pack automationer med menneskelig godkendelse og gennemsigtig overblik.",
       "loading": "Aipify er at gennemgå din Business Pack automatiseringsName",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for at muliggøre automatiseringer og anbefalinger er rådgivende og udtrykkelig godkendelse er altid påkrævet.",
@@ -6686,7 +6686,7 @@
       }
     },
     "businessPackGovernance": {
-      "title": "Business Pack Governance Center",
+      "title": "Styringscenter for Business Pack",
       "subtitle": "Etablere et klart ejerskabs-, ansvars- og ledelsestilsyn for hver enkelt forretningspakke.",
       "loading": "Aipify gennemgår din Business Pack government structureName",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for ledelsesbeslutninger, og anbefalingerne er rådgivende, og ejerskab tildeles aldrig automatisk.",
@@ -6794,7 +6794,7 @@
       }
     },
     "businessPackCompliance": {
-      "title": "Business Pack Compliance Center",
+      "title": "Efterlevelsescenter for Business Pack",
       "subtitle": "Overvågning Business Pack politik tilpasning, styring anmeldelser og overholdelse holdning på tværs af din organisation.",
       "loading": "Aipify gennemgår din Business Pack compliance posituree",
       "principle": "Aipify giver synlighed og governance support organisationer forbliver ansvarlig for compliance beslutninger. Dette er ikke juridisk råd.",
@@ -6965,7 +6965,7 @@
         "valueScore": "Værdiscore",
         "governanceScore": "Ledelsesscore",
         "complianceStatus": "Overholdelsesstatus",
-        "lifecycleStage": "Lifecycle stage",
+        "lifecycleStage": "Livscyklusstadie",
         "executiveSponsor": "Ledelsessponsor",
         "recommendedAction": "Anbefalede foranstaltninger",
         "viewDetails": "Se detaljer",
@@ -7043,7 +7043,7 @@
         "executiveAction": "Gennemførelse"
       },
       "faq": {
-        "title": "Executive Portfolio Center FAQ",
+        "title": "Ofte stillede spørgsmål om ledelsesportefølje",
         "whatIs": "Hvad er Executive Portefølje Centerer?",
         "whatIsAnswer": "Executive Portefølje Center giver ledere et strategisk overblik over Business Pack performance, værdi og styring på tværs af organisationen.",
         "investmentDecisions": "Træffer Aipify investeringsbeslutninger?",
@@ -7080,7 +7080,7 @@
         "businessPackMaturity": "Forretningsenhed",
         "recommendedFocus": "Anbefalede fokusområder",
         "executiveSummary": "Resumé",
-        "benchmarkInsights": "Benchmark Insights",
+        "benchmarkInsights": "Sammenligningsindsigt",
         "recommendedActions": "Aipify Orientér",
         "timeline": "Løbetid",
         "maturityDimensions": "Løbetid",
@@ -7382,7 +7382,7 @@
       "recommendations": {
         "rehearseChallengingScenarios": "Rearse udfordrende scenarier med lederskab",
         "reviewCapacityScenarios": "Gennemgå kapacitetsscenarier før spidsbelastningsefterspørgsel",
-        "scheduleExecutiveScenarioReview": "Schedule executive scenario review session",
+        "scheduleExecutiveScenarioReview": "Planlæg ledelsesgennemgang af scenario",
         "compareBestExpectedChallenging": "Sammenlign bedste, forventede og udfordrende fremtid",
         "crossLinkSimulationLab": "Brug Simulation Lab til dybere isoleret modellering"
       },
@@ -7394,7 +7394,7 @@
         "scenarioReviewed": "Scenario gennemgået af ledelsen"
       },
       "faq": {
-        "title": "Scenario Planning FAQ",
+        "title": "Ofte stillede spørgsmål om scenarioplanlægning",
         "whatIs": "Hvad er Scenario Planning?",
         "whatIsAnswer": "Scenario Planning hjælper ledere med at udforske, hvordan forskellige futures kan udfolde sig og støtte beredskab uden at hævde, at de er sikre.",
         "executesActions": "Udfører simulationer handlinger?",
@@ -7425,7 +7425,7 @@
         "all": "All"
       },
       "dashboard": {
-        "executiveOutlookScore": "Executive Outlook Score",
+        "executiveOutlookScore": "Score for ledelsesudsigter",
         "executiveSummary": "Resumé",
         "emergingOpportunities": "Nye muligheder",
         "emergingRisks": "Nye risici",
@@ -7457,7 +7457,7 @@
         "notes": "Eksekutivnotater",
         "reviewNotes": "Anmeldelse af ansøgninger",
         "noteText": "Eksekutivnote",
-        "submitReview": "Record foresight review",
+        "submitReview": "Registrer fremsynsgennemgang",
         "addNote": "Tilføj eksekutivnotat",
         "reviewSuccess": "Gennemgang af prognoserne blev registreret med succes.",
         "noteSuccess": "Executive note connected.",
@@ -7592,13 +7592,13 @@
       },
       "detail": {
         "back": "Tilbage til strategiske muligheder",
-        "scorecard": "Opportunity Scorecard",
+        "scorecard": "Mulighedsscorekort",
         "nextSteps": "Foreslåede næste trin",
         "relatedDepartments": "Relaterede afdelinger",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "reviewNotes": "Anmeldelse af ansøgninger",
         "newStatus": "Opdatér status",
-        "submitReview": "Record review",
+        "submitReview": "Registrer gennemgang",
         "reviewSuccess": "Mulighed for revision blev registreret med succes.",
         "advisoryNote": "Mulighed for indsigt støtte beslutninger at gøre mennesker beslutte, hvad de skal forfølge."
       },
@@ -7765,7 +7765,7 @@
       "detail": {
         "back": "Tilbage til organisationsplan",
         "models": "Prognoser",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "reviewNotes": "Anmeldelse af ansøgninger",
         "submitReview": "Record prognose gennemgang",
         "reviewSuccess": "Prognose viste sig at være vellykket.",
@@ -8017,7 +8017,7 @@
       },
       "dashboard": {
         "healthScore": "Cross- Functional Health Score",
-        "collaborationScore": "Department Collaboration Score",
+        "collaborationScore": "Score for afdelingssamarbejde",
         "dependencyScore": "Afhængighedsscore",
         "processAlignmentScore": "Proces - justeringscore",
         "executiveSummary": "Resumé",
@@ -8064,7 +8064,7 @@
       },
       "detail": {
         "reviewNotes": "Anmeldelse af ansøgninger",
-        "submitReview": "Record review",
+        "submitReview": "Registrer gennemgang",
         "reviewSuccess": "Gennemgangen blev registreret med succes.",
         "advisoryNote": "Cross @-@ funktionelle indsigt er rådgivende ledelse beslutter, hvordan man act."
       },
@@ -8177,7 +8177,7 @@
       }
     },
     "intelligenceCommandCenter": {
-      "title": "Intelligence Command Center",
+      "title": "Indsigtskommandocenter",
       "subtitle": "Unified executive Intelligence Consolidated strategisk sundhed, læseres, muligheder og fremtidige outlooking.",
       "loading": "Aipify er ved at forberede din efterretningsbriefing...",
       "principle": "Et sted for ledersynlighed, høj signal, lav nois. Aipify rådgivere; lederdecider.",
@@ -8197,8 +8197,8 @@
         "all": "All"
       },
       "dashboard": {
-        "intelligenceScore": "Enterprise Intelligence Score",
-        "executiveHealthScore": "Executive Health Score",
+        "intelligenceScore": "Virksomhedsindsigtsscore",
+        "executiveHealthScore": "Ledelsessundhedsscore",
         "readinessScore": "Organisatorisk reaktion",
         "opportunityScore": "Strategiske muligheder",
         "forecastScore": "Prognose",
@@ -8206,7 +8206,7 @@
         "futurePreparednessScore": "Fremtidige forberedelser",
         "executiveSummary": "Resumé",
         "keyObservations": "Nøgleobservationer",
-        "executiveSnapshot": "Executive Snapshot",
+        "executiveSnapshot": "Ledelsesøjebliksbillede",
         "topPriorities": "Top Intelligens prioriteter",
         "opportunitiesRisks": "Muligheder og risici",
         "futureOutlook": "Fremtidige perspektiver",
@@ -8215,7 +8215,7 @@
         "intelligenceSources": "Efterretningskilder",
         "briefingMode": "Ledelsesbriefing",
         "priorities": "Priorities",
-        "timeline": "Intelligence Timeline",
+        "timeline": "Indsigtstidslinje",
         "viewModule": "Åbn modul",
         "refreshIntelligence": "Genopfrisk intelligens",
         "markReviewed": "Markér gennemgået"
@@ -8319,7 +8319,7 @@
         "upcomingReviews": "Kommende strategiske anmeldelser",
         "allPlans": "Fremtidens statsplaner",
         "recommendations": "Anbefalede foranstaltninger",
-        "milestones": "Milestone Tracking",
+        "milestones": "Milepælsopfølgning",
         "timeline": "Fremtids- State Timeline",
         "briefing": "Ledelsesbriefing",
         "alignmentView": "Strategisk indstillingsvisning",
@@ -8332,7 +8332,7 @@
         "visionStatement": "Visionserklæring",
         "desiredOutcomes": "Ønskede resultater",
         "strategicPriorities": "Strategiske prioriteter",
-        "executiveSponsors": "Executive Sponsors",
+        "executiveSponsors": "Ledelsessponsorer",
         "departmentsInvolved": "De involverede afdelinger",
         "estimatedTimeline": "Anslået tidslinje",
         "keyDependencies": "Nøgleafhængigheder",
@@ -8376,7 +8376,7 @@
         "blueprint": "Fremmed- statsblåtekst",
         "alignment": "Strategisk tilpasning",
         "milestones": "Milestones",
-        "reviewHistory": "Review history",
+        "reviewHistory": "Gennemgangshistorik",
         "advisoryNote": "Lederskab er fortsat ansvarlig for strategi og fremtidige retningslinjer."
       },
       "create": {
@@ -8602,10 +8602,10 @@
       "types": {
         "companyAnnouncement": "Selskabsmeddelelse",
         "operationalUpdate": "Operationel opdatering",
-        "policyUpdate": "Policy Update",
+        "policyUpdate": "Politikopdatering",
         "securityNotice": "Sikkerhedsmeddelelse",
         "executiveMessage": "Eksekutivmeddelelse",
-        "teamUpdate": "Team Update",
+        "teamUpdate": "Teamopdatering",
         "maintenanceNotification": "Vedligeholdelsesmeddelelse",
         "celebrationRecognition": "Anerkendelse af berømthed",
         "emergencyCommunication": "Nødkommunikation",
