@@ -167,8 +167,14 @@ The committed AUTHZ PLAN bytes were re-executed on Staging after push:
 authz_pass=6, authz_fail=0, residue 0.
 VERIFY after the suite remained true. Production remained unapplied.
 
-YES PACK and this RESULT are pinned on the follow-up documentation commit
-after the AUTHZ PLAN hash was confirmed from remote bytes.
+Documentation commit for YES PACK:
+  0ac293ee95f384e4be297537e98552031c0db2ba
+  https://github.com/aipify-project/aipify-platform/blob/0ac293ee95f384e4be297537e98552031c0db2ba/docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_APPROVAL_GATE_V1_YES_PACK.text
+  YES PACK SHA256 from those remote bytes:
+  49259f83e90fcff01ab5ca612e1639c55eb7adc6663210dd77efec8200df68da
+
+This RESULT is pinned on the follow-up pin commit after the YES PACK
+hash was confirmed from remote bytes.
 
 ================================================================================
 6. COORDINATION
