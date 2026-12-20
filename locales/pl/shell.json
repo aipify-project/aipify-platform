@@ -317,7 +317,7 @@
     "academyCta": "Otwórz Academy",
     "dismiss": "Odrzuć rekomendację",
     "countryTitle": "Marzysz o własnej firmie?",
-    "countryBody": "Możesz korzystać z Aipify, nawet jeśli nie masz jeszcze zarejestrowanej firmy. Buddy pomoże znaleźć informacje, jak zacząć w Twoim kraju.",
+    "countryBody": "Nie musisz mieć zarejestrowanej firmy, aby utworzyć konto i poznać możliwości Aipify.\n\nAby zostać sprzedawcą Aipify lub jednej z firm korzystających z naszego systemu sprzedaży, musisz jednak działać przez zarejestrowaną działalność.\n\nNie założyłeś jeszcze firmy? Buddy pomoże Ci znaleźć informacje, jak zacząć w Twoim kraju.",
     "countryFallback": "Oficjalne wskazówki dotyczące startu nie są jeszcze dostępne dla tego kraju. Buddy może pomóc znaleźć wiarygodne informacje publiczne.",
     "sourceChecked": "Źródło sprawdzone {date}",
     "missingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu.",

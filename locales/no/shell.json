@@ -317,7 +317,7 @@
     "academyCta": "Åpne Academy",
     "dismiss": "Avvis anbefaling",
     "countryTitle": "Drømmer du om å starte din egen bedrift?",
-    "countryBody": "Du kan bruke Aipify selv om du ikke har registrert en bedrift ennå. Kompis hjelper deg med å finne informasjon om hvordan du kommer i gang i landet ditt.",
+    "countryBody": "Du trenger ikke å ha registrert en bedrift for å opprette en konto og utforske mulighetene i Aipify.\n\nFor å bli selger for Aipify eller for en av bedriftene som bruker vårt selgersystem, må du imidlertid drive gjennom en registrert virksomhet.\n\nHar du ikke startet bedriften din ennå? Kompis hjelper deg med å finne informasjon om hvordan du kommer i gang i landet ditt.",
     "countryFallback": "Offisiell oppstartsveiledning er ikke tilgjengelig for dette landet ennå. Kompis kan hjelpe deg med å finne pålitelig offentlig informasjon.",
     "sourceChecked": "Kilde kontrollert {date}",
     "missingCountry": "Velg landet ditt i profilen for å se offisielle oppstartskilder.",

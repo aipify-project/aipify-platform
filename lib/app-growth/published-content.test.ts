@@ -154,6 +154,14 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
     readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
   ) as { portalStructure: { accountProfile: Record<string, string> } };
   assert.ok(portal.portalStructure.accountProfile.countryStartTitle, `${locale} countryStartTitle`);
+  assert.ok(portal.portalStructure.accountProfile.countryStartBody?.trim(), `${locale} countryStartBody`);
+  if (locale !== "en") {
+    assert.equal(
+      shell.appGrowth?.countryBody,
+      portal.portalStructure.accountProfile.countryStartBody,
+      `${locale} countryBody matches approved profile guidance`,
+    );
+  }
   const platform = JSON.parse(readFileSync(join(process.cwd(), `locales/${locale}/platform.json`), "utf8")) as {
     globalAnnouncements: { form: Record<string, string> };
   };
@@ -163,6 +171,20 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
 assert.notEqual(
   JSON.parse(readFileSync(join(process.cwd(), "locales/no/shell.json"), "utf8")).appGrowth.sellerTitle,
   JSON.parse(readFileSync(join(process.cwd(), "locales/en/shell.json"), "utf8")).appGrowth.sellerTitle,
+);
+assert.match(
+  JSON.parse(readFileSync(join(process.cwd(), "locales/no/customer-app/portalStructure.json"), "utf8"))
+    .portalStructure.accountProfile.countryStartBody,
+  /registrert virksomhet/,
+);
+assert.match(
+  JSON.parse(readFileSync(join(process.cwd(), "locales/en/customer-app/portalStructure.json"), "utf8"))
+    .portalStructure.accountProfile.countryStartBody,
+  /registered business/,
+);
+assert.match(
+  readFileSync(join(process.cwd(), "app/app/layout.tsx"), "utf8"),
+  /customerApp\.portalStructure\.accountProfile\.countryStartBody/,
 );
 
 const api = readFileSync(join(process.cwd(), "app/api/app/growth-recommendations/route.ts"), "utf8");
