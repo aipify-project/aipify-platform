@@ -5,6 +5,7 @@
  * Never invent licenses. Never trust client claims.
  */
 
+import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   authUserHasSellerPanelAccess,

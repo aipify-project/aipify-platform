@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
-import { buildSalesPartnerOnboardingModel } from "@/lib/sales-partner-commercial-product";
+import { buildSalesPartnerOnboardingModel } from "@/lib/sales-partner-commercial-product/onboarding";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 

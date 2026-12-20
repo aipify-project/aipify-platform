@@ -306,6 +306,9 @@ TEST EVIDENCE LOCAL
 ================================================================================
 PASS typecheck
 PASS module-manifest, module-cards, route-matrix, growth-partners-seller-nav
+Preview compile previously failed because client Sales Partner panels imported the
+commercial barrel, which re-exported server-only nav access. Barrel no longer
+exports license-nav-access; client panels use leaf imports.
 PASS seller-authorized-companies-load, workspace-dashboard-completion
 PASS app-menu-capability, seller-projection, seller-application-panel-model
 PASS public-seller-application-review, pending-seller-route-access

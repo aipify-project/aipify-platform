@@ -27,10 +27,8 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { SalesPartnerConfirmDialog } from "@/components/app/sales-partner-commercial/SalesPartnerConfirmDialog";
-import {
-  listMerchantProgramEmailTemplates,
-  salesPartnerEmailSendGates,
-} from "@/lib/sales-partner-commercial-product";
+import { salesPartnerEmailSendGates } from "@/lib/sales-partner-commercial-product/email-engine";
+import { listMerchantProgramEmailTemplates } from "@/lib/sales-partner-commercial-product/email-templates";
 import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commercial-product/white-label";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import {

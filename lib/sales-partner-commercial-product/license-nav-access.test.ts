@@ -15,6 +15,7 @@ const productAccess = readFileSync(
   "utf8",
 );
 
+assert.match(src, /server-only/);
 assert.match(src, /tenant_commercial/);
 assert.match(src, /mayOperate/);
 assert.match(src, /resolveSalesPartnerCommercialProductAccess/);
