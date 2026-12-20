@@ -5185,6 +5185,25 @@
       "general": "Aprendizaje general",
       "certification": "Curso de certificación"
     },
-    "audienceBoth": "Clientes de APP y vendedores"
+    "searchCourses": "Buscar cursos",
+    "filterAllStatuses": "Todos los estados",
+    "editCourse": "Editar curso",
+    "saveCourse": "Guardar curso",
+    "previewCourse": "Vista previa del curso",
+    "saved": "Curso guardado.",
+    "saveFailed": "No se pudo guardar el curso. Inténtalo de nuevo.",
+    "unpublishCourse": "Retirar",
+    "unpublishUnavailable": "La retirada no está disponible hasta que se activen los controles de publicación de Academy.",
+    "openCertificates": "Abrir certificados",
+    "openMaterials": "Abrir biblioteca de materiales",
+    "coursesEmptySearch": "Ningún curso coincide con esta búsqueda.",
+    "descriptionLabel": "Descripción",
+    "audienceBoth": "Clientes de APP y vendedores",
+    "editCategory": "Editar categoría",
+    "archiveCategory": "Archivar categoría",
+    "categorySaved": "Categoría guardada.",
+    "categoryArchived": "Categoría archivada.",
+    "archiveCourse": "Archivar curso",
+    "courseArchived": "Curso archivado."
   }
 }

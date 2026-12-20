@@ -12,7 +12,7 @@ assert.match(
 );
 assert.match(
   read("app/app/sales-partner/materials/page.tsx"),
-  /renderSalesPartnerMarketingHost|SalesPartnerMaterialsLibraryPanel/,
+  /SellerMarketingMaterialsCenter|SalesPartnerMaterialsLibraryPanel/,
 );
 assert.match(
   read("components/platform/marketing-materials/PlatformMarketingMaterialsCenter.tsx"),

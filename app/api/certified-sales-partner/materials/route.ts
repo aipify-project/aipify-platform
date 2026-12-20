@@ -5,6 +5,7 @@ import {
   failClosedJson,
 } from "@/lib/certified-sales-partner";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
+import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
 import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -47,15 +48,15 @@ export async function GET(request: Request) {
     const overview = await callCspRpc(gate.access.supabase, "csp_get_partner_overview");
     if (overview.ready) {
       const view = parseCspPortalView(overview.data);
-      const active = view.links.find((l) => l.active && l.code);
-      if (active?.code) {
-        // Prefer catalog product path when a product filter is active; otherwise first active code path.
-        const path = buildCspPublicLinkPath({
-          code: active.code,
-          productKey: productKey && productKey.trim() ? productKey.trim() : "kompis_web",
-          channel: active.channel || "referral_link",
-        });
-        personalSalesLink = path;
+      if (isCspPublicSellingStatus(view.overview.partnerStatus)) {
+        const active = view.links.find((l) => l.active && l.code);
+        if (active?.code) {
+          personalSalesLink = buildCspPublicLinkPath({
+            code: active.code,
+            productKey: productKey && productKey.trim() ? productKey.trim() : "kompis_web",
+            channel: active.channel || "referral_link",
+          });
+        }
       }
     }
 

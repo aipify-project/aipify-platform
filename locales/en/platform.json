@@ -11725,6 +11725,25 @@
       "general": "General learning",
       "certification": "Certification course"
     },
-    "audienceBoth": "APP customers and sellers"
+    "searchCourses": "Search courses",
+    "filterAllStatuses": "All statuses",
+    "editCourse": "Edit course",
+    "saveCourse": "Save course",
+    "previewCourse": "Preview course",
+    "saved": "Course saved.",
+    "saveFailed": "The course could not be saved. Try again.",
+    "unpublishCourse": "Unpublish",
+    "unpublishUnavailable": "Unpublish is not available until Academy publication controls are enabled.",
+    "openCertificates": "Open certificates",
+    "openMaterials": "Open materials library",
+    "coursesEmptySearch": "No courses match this search.",
+    "descriptionLabel": "Description",
+    "audienceBoth": "APP customers and sellers",
+    "editCategory": "Edit category",
+    "archiveCategory": "Archive category",
+    "categorySaved": "Category saved.",
+    "categoryArchived": "Category archived.",
+    "archiveCourse": "Archive course",
+    "courseArchived": "Course archived."
   }
 }

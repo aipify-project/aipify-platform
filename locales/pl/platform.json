@@ -11722,6 +11722,25 @@
       "general": "Szkolenie ogólne",
       "certification": "Kurs certyfikacyjny"
     },
-    "audienceBoth": "Klienci APP i sprzedawcy"
+    "searchCourses": "Szukaj kursów",
+    "filterAllStatuses": "Wszystkie statusy",
+    "editCourse": "Edytuj kurs",
+    "saveCourse": "Zapisz kurs",
+    "previewCourse": "Podgląd kursu",
+    "saved": "Kurs został zapisany.",
+    "saveFailed": "Nie udało się zapisać kursu. Spróbuj ponownie.",
+    "unpublishCourse": "Wycofaj",
+    "unpublishUnavailable": "Wycofanie nie jest dostępne, dopóki kontrola publikacji Academy nie zostanie włączona.",
+    "openCertificates": "Otwórz certyfikaty",
+    "openMaterials": "Otwórz bibliotekę materiałów",
+    "coursesEmptySearch": "Żaden kurs nie pasuje do wyszukiwania.",
+    "descriptionLabel": "Opis",
+    "audienceBoth": "Klienci APP i sprzedawcy",
+    "editCategory": "Edytuj kategorię",
+    "archiveCategory": "Archiwizuj kategorię",
+    "categorySaved": "Kategoria została zapisana.",
+    "categoryArchived": "Kategoria została zarchiwizowana.",
+    "archiveCourse": "Archiwizuj kurs",
+    "courseArchived": "Kurs został zarchiwizowany."
   }
 }

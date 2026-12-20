@@ -7,11 +7,12 @@ const root = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8");
 
 test("learner enroll checks HTTP outcome and opens the course", () => {
-  const src = read("components/app/academy/AcademyDashboardPanel.tsx");
-  assert.match(src, /\/api\/aipify\/academy\/courses\/\$\{course\.id\}\/enroll/);
-  assert.match(src, /!res\.ok \|\| body\?\.error \|\| !body\?\.status/);
-  assert.match(src, /openCourse\(course\.id\)/);
-  assert.match(src, /filterLearnerCourses/);
+  const dashboard = read("components/app/academy/AcademyDashboardPanel.tsx");
+  const player = read("components/app/academy/AcademyCoursePlayerPanel.tsx");
+  assert.match(dashboard, /openCourse\(course\.id\)/);
+  assert.match(dashboard, /filterLearnerCourses/);
+  assert.match(player, /\/api\/aipify\/academy\/courses\/\$\{found\.id\}\/enroll/);
+  assert.match(player, /!enrollRes\.ok \|\| body\?\.error \|\| !body\?\.status/);
 });
 
 test("general learning publish skips product bind and seller sync unless seller audience", () => {

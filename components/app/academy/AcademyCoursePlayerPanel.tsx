@@ -3,7 +3,7 @@
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LearnerCatalog, LearnerCourse } from "@/lib/aipify/academy";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 
@@ -12,6 +12,10 @@ type Props = {
   labels: Record<string, string>;
 };
 
+function lessonStorageKey(courseId: string): string {
+  return `aipify.academy.lesson.${courseId}`;
+}
+
 export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
   const router = useRouter();
   const [course, setCourse] = useState<LearnerCourse | null>(null);
@@ -19,6 +23,8 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [acting, setActing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [lessonIndex, setLessonIndex] = useState(0);
+  const [navOpen, setNavOpen] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -46,11 +52,54 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
     }
     setCourse(found);
     setLoading(false);
-  }, [courseId, labels.courseUnavailable, labels.loadError]);
+    if (!found.progress) {
+      const enrollRes = await fetch(`/api/aipify/academy/courses/${found.id}/enroll`, { method: "POST" });
+      const body = (await enrollRes.json().catch(() => null)) as { status?: string; error?: string } | null;
+      if (!enrollRes.ok || body?.error || !body?.status) {
+        setError(labels.enrollFailed);
+        return;
+      }
+      const refreshed = await fetch("/api/aipify/academy/learner-catalog", {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (refreshed.ok) {
+        const nextCatalog = (await refreshed.json()) as LearnerCatalog;
+        setCourse(nextCatalog.courses.find((item) => item.id === courseId) ?? found);
+      }
+    }
+  }, [courseId, labels.courseUnavailable, labels.enrollFailed, labels.loadError]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  const lessons = useMemo(() => {
+    const modules = [...(course?.modules ?? [])].sort((a, b) => a.module_order - b.module_order);
+    if (modules.length > 0) return modules;
+    if (!course) return [];
+    return [
+      {
+        id: `${course.id}-overview`,
+        title: course.title,
+        module_order: 1,
+      },
+    ];
+  }, [course]);
+
+  useEffect(() => {
+    if (!course) return;
+    const stored = window.sessionStorage.getItem(lessonStorageKey(course.id));
+    const parsed = stored ? Number(stored) : 0;
+    if (Number.isFinite(parsed) && parsed >= 0) {
+      setLessonIndex(Math.min(parsed, Math.max(lessons.length - 1, 0)));
+    }
+  }, [course, lessons.length]);
+
+  const persistLesson = (index: number) => {
+    setLessonIndex(index);
+    window.sessionStorage.setItem(lessonStorageKey(courseId), String(index));
+  };
 
   const startOrContinue = async () => {
     if (!course) return;
@@ -67,6 +116,7 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
         setMessage(labels.enrollSuccess);
         await load();
       }
+      persistLesson(course.progress ? lessonIndex : 0);
     } finally {
       setActing(false);
     }
@@ -109,81 +159,124 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
   }
 
   const completed = course.progress?.status === "completed";
+  const currentLesson = lessons[lessonIndex] ?? lessons[0];
+  const lastLesson = lessonIndex >= lessons.length - 1;
+  const progressPct =
+    course.progress?.progress_pct ??
+    (lessons.length > 0 ? Math.round(((lessonIndex + (completed ? 1 : 0)) / lessons.length) * 100) : 0);
 
   return (
-    <div className="space-y-6">
-      <Link href="/app/academy?tab=catalog" className="text-sm font-medium text-[#7C3AED]">
-        {labels.backToCatalog}
-      </Link>
-      <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/app/academy?tab=catalog" className="text-sm font-medium text-[#7C3AED]">
+          {labels.backToCatalog}
+        </Link>
         <p className="text-xs text-gray-500">
           {course.issuer_name ?? labels.issuerAipify}
           {course.category_title ? ` · ${course.category_title}` : ""}
+          {` · ${progressPct}%`}
         </p>
-        <h1 className="mt-2 text-2xl font-semibold text-gray-900">{course.title}</h1>
-        <p className="mt-3 text-sm text-gray-700">{course.description}</p>
-        <p className="mt-3 text-xs text-gray-500">
-          {course.duration_minutes} {labels.minutes}
-          {course.progress ? ` · ${course.progress.progress_pct}%` : ""}
-        </p>
-        {course.description.trim().length === 0 && !(course.modules && course.modules.length > 0) ? (
-          <p className="mt-4 text-sm text-amber-800">{labels.contentUnavailable}</p>
-        ) : (
-          <div className="mt-6 rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-800">
-            {course.description}
-          </div>
-        )}
-        {course.modules && course.modules.length > 0 ? (
-          <ol className="mt-4 space-y-2">
-            {course.modules
-              .slice()
-              .sort((a, b) => a.module_order - b.module_order)
-              .map((module) => (
-                <li key={module.id} className="rounded-lg border border-gray-100 px-3 py-2 text-sm text-gray-800">
-                  {module.module_order}. {module.title}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,28%)_minmax(0,1fr)]">
+        <aside className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <button
+            type="button"
+            className="mb-3 text-sm font-medium text-gray-900 lg:hidden"
+            onClick={() => setNavOpen((open) => !open)}
+          >
+            {navOpen ? labels.closeLessonNav : labels.lessonNav}
+          </button>
+          <nav className={`${navOpen ? "block" : "hidden"} lg:block`} aria-label={labels.lessonNav}>
+            <ol className="space-y-1">
+              {lessons.map((lesson, index) => (
+                <li key={lesson.id}>
+                  <button
+                    type="button"
+                    onClick={() => persistLesson(index)}
+                    className={`w-full rounded-lg px-3 py-2 text-left text-sm ${
+                      index === lessonIndex
+                        ? "border-2 border-[#16A34A] bg-white font-medium"
+                        : "border border-transparent text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    {lesson.module_order}. {lesson.title}
+                  </button>
                 </li>
               ))}
-          </ol>
-        ) : null}
-        {message ? <p className="mt-4 text-sm text-emerald-800">{message}</p> : null}
-        <div className="mt-6 flex flex-wrap gap-2">
-          {!course.progress ? (
+            </ol>
+          </nav>
+        </aside>
+        <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <h1 className="text-2xl font-semibold text-gray-900">{course.title}</h1>
+          <h2 className="mt-4 text-lg font-medium text-gray-900">{currentLesson?.title}</h2>
+          {course.description.trim().length === 0 && lessons.length === 0 ? (
+            <p className="mt-4 text-sm text-amber-800">{labels.contentUnavailable}</p>
+          ) : (
+            <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm leading-6 text-gray-800">
+              {course.description}
+            </div>
+          )}
+          {message ? <p className="mt-4 text-sm text-emerald-800">{message}</p> : null}
+          {error ? <p className="mt-4 text-sm text-red-700">{error}</p> : null}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {!course.progress ? (
+              <button
+                type="button"
+                disabled={acting}
+                onClick={() => void startOrContinue()}
+                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              >
+                {labels.startCourse}
+              </button>
+            ) : !completed ? (
+              <p className="self-center text-sm text-gray-700">{labels.continueCourse ?? labels.startCourse}</p>
+            ) : null}
+            {course.progress && lessonIndex > 0 ? (
+              <button
+                type="button"
+                onClick={() => persistLesson(lessonIndex - 1)}
+                className="rounded-lg border border-gray-200 px-4 py-2 text-sm"
+              >
+                {labels.previousLesson}
+              </button>
+            ) : null}
+            {course.progress && !lastLesson ? (
+              <button
+                type="button"
+                onClick={() => persistLesson(lessonIndex + 1)}
+                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white"
+              >
+                {labels.completeAndContinue}
+              </button>
+            ) : null}
+            {course.progress && lastLesson && !completed && course.certification_required !== true ? (
+              <button
+                type="button"
+                disabled={acting}
+                onClick={() => void completeCourse()}
+                className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              >
+                {labels.completeCourse}
+              </button>
+            ) : null}
+            {completed ? <p className="text-sm font-medium text-emerald-800">{labels.statusCompleted}</p> : null}
             <button
               type="button"
-              disabled={acting}
-              onClick={() => void startOrContinue()}
-              className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              onClick={() => dispatchOpenKompis(labels.kompisPrompt)}
+              className="rounded-lg border border-gray-200 px-4 py-2 text-sm"
             >
-              {labels.startCourse}
+              {labels.askKompis}
             </button>
-          ) : null}
-          {course.progress && !completed && course.certification_required !== true ? (
             <button
               type="button"
-              disabled={acting}
-              onClick={() => void completeCourse()}
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              onClick={() => router.push("/app/academy?tab=mine")}
+              className="rounded-lg border border-gray-200 px-4 py-2 text-sm"
             >
-              {labels.completeCourse}
+              {labels.tabMine}
             </button>
-          ) : null}
-          {completed ? <p className="text-sm font-medium text-emerald-800">{labels.statusCompleted}</p> : null}
-          <button
-            type="button"
-            onClick={() => dispatchOpenKompis(labels.kompisPrompt)}
-            className="rounded-lg border border-gray-200 px-4 py-2 text-sm"
-          >
-            {labels.askKompis}
-          </button>
-          <button
-            type="button"
-            onClick={() => router.push("/app/academy?tab=mine")}
-            className="rounded-lg border border-gray-200 px-4 py-2 text-sm"
-          >
-            {labels.tabMine}
-          </button>
-        </div>
-      </article>
+          </div>
+        </article>
+      </div>
     </div>
   );
 }
