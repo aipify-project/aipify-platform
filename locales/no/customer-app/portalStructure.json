@@ -9261,6 +9261,9 @@
       "homeAttentionTitle": "Søknaden din er under behandling",
       "homeStatus": "Søknaden er under behandling",
       "navPending": "Søknadsstatus",
+      "surfaceSwitchTitle": "Velg arbeidsflate",
+      "surfaceSwitchSeller": "Selgerpanel",
+      "surfaceSwitchCommercial": "Sales Partner-administrasjon",
       "profileBody": "Se over og fullfør personlige opplysninger, firma og selgerforhold mens søknaden behandles.",
       "profileCta": "Åpne profil",
       "profileTitle": "Fullfør profilen"

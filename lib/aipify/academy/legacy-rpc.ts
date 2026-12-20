@@ -1,3 +1,7 @@
+export function isNoTenantAcademyError(message: string | null | undefined): boolean {
+  return (message ?? "").toLowerCase().includes("no tenant context");
+}
+
 export function isMissingAcademyRpcError(message: string | null | undefined): boolean {
   const m = (message ?? "").toLowerCase();
   if (!m) return false;

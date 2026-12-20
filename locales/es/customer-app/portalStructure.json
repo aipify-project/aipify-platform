@@ -7897,6 +7897,9 @@
       "homeAttentionTitle": "Su solicitud está en revisión",
       "homeStatus": "Solicitud en revisión",
       "navPending": "Estado de la solicitud",
+      "surfaceSwitchTitle": "Elija el espacio de trabajo",
+      "surfaceSwitchSeller": "Panel de vendedor",
+      "surfaceSwitchCommercial": "Administración de Sales Partner",
       "profileBody": "Revise y complete los datos personales, de empresa y de la relación de vendedor mientras se revisa la solicitud.",
       "profileCta": "Abrir perfil",
       "profileTitle": "Complete su perfil"

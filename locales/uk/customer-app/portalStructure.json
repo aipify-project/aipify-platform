@@ -8199,6 +8199,9 @@
       "homeAttentionTitle": "Вашу заявку розглядають",
       "homeStatus": "Заявку розглядають",
       "navPending": "Статус заявки",
+      "surfaceSwitchTitle": "Виберіть робочу область",
+      "surfaceSwitchSeller": "Панель продавця",
+      "surfaceSwitchCommercial": "Адміністрування Sales Partner",
       "profileBody": "Перегляньте й заповніть особисті дані, компанію та відносини продавця, поки заявку розглядають.",
       "profileCta": "Відкрити профіль",
       "profileTitle": "Заповніть профіль"

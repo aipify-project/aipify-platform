@@ -9265,6 +9265,9 @@
       "homeAttentionTitle": "Din ansökan granskas",
       "homeStatus": "Ansökan granskas",
       "navPending": "Ansökningsstatus",
+      "surfaceSwitchTitle": "Välj arbetsyta",
+      "surfaceSwitchSeller": "Säljpanel",
+      "surfaceSwitchCommercial": "Sales Partner-administration",
       "profileBody": "Granska och slutför personuppgifter, företag och säljarrelation medan ansökan behandlas.",
       "profileCta": "Öppna profil",
       "profileTitle": "Slutför profilen"

@@ -31,7 +31,8 @@ assert.match(overview, /sellerApplicationVisibleStatusKey/);
 const pendingTemplate = read("app/app/sales-partner/template.tsx");
 assert.match(pendingTemplate, /pendingSellerOperationalRouteLocked/);
 assert.match(pendingTemplate, /SellerApplicationStatusPanel/);
-assert.match(pendingTemplate, /shouldUseTenantCommercialOwnerSurface/);
+assert.match(pendingTemplate, /shouldPreserveMerchantSalesPartnerSurface/);
+assert.match(pendingTemplate, /resolveSalesPartnerAccessPrefer/);
 
 const linksPage = read("app/app/sales-partner/links/page.tsx");
 assert.match(linksPage, /PartnersLinks/);
@@ -51,6 +52,14 @@ assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
 assert.match(salesLayout, /tryLoadPublicSellerCanonicalProfile/);
 assert.match(salesLayout, /publicSellerAwaitingProgramDecision/);
 assert.match(salesLayout, /sellerApplicationVisibleStatusKey/);
+assert.match(salesLayout, /shouldPreserveMerchantSalesPartnerSurface/);
+assert.match(salesLayout, /SalesPartnerSurfaceSwitch/);
+assert.doesNotMatch(salesLayout, /authorizedSources.includes\("tenant_commercial"\)/);
+assert.match(read("lib/sales-partner-commercial-product/load-commercial-page.ts"), /resolveSalesPartnerAccessPrefer/);
+assert.doesNotMatch(
+  read("lib/sales-partner-commercial-product/load-commercial-page.ts"),
+  /prefer: "sales_partner_commercial"/,
+);
 assert.match(salesLayout, /access.kind === "unavailable"/);
 assert.match(overview, /temporarily_unavailable/);
 
@@ -160,6 +169,9 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(portal.portalStructure.sellerApplication.submittedRegistration);
   assert.ok(portal.portalStructure.sellerApplication.askKompis);
   assert.ok(portal.portalStructure.sellerApplication.academyBodyPending);
+  assert.ok(portal.portalStructure.sellerApplication.surfaceSwitchTitle);
+  assert.ok(portal.portalStructure.sellerApplication.surfaceSwitchSeller);
+  assert.ok(portal.portalStructure.sellerApplication.surfaceSwitchCommercial);
   assert.ok(portal.portalStructure.accountProfile.payoutTitle);
   const partners = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
     certifiedSalesPartner: { bank: Record<string, string> };

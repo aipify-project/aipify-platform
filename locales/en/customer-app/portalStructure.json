@@ -9184,6 +9184,9 @@
       "homeAttentionTitle": "Your application is under review",
       "homeStatus": "Application under review",
       "navPending": "Application status",
+      "surfaceSwitchTitle": "Choose workspace",
+      "surfaceSwitchSeller": "Seller panel",
+      "surfaceSwitchCommercial": "Sales Partner administration",
       "profileBody": "Review and complete personal, company, and seller relationship details while the application is under review.",
       "profileCta": "Open profile",
       "profileTitle": "Complete your profile"

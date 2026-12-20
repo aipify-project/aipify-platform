@@ -1,4 +1,8 @@
 import type { CommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import {
+  isMerchantAdminSalesPartnerPath,
+  requestedCommercialSalesPartnerSurface,
+} from "@/lib/sales-partner-commercial-product/sales-partner-surface";
 
 type AllowedCommercialAccess = Extract<CommercialPanelAccess, { kind: "allowed" }>;
 type TenantCommercialAccess = AllowedCommercialAccess & { source: "tenant_commercial" };
@@ -29,6 +33,30 @@ export function isMerchantSellerAccess(
   access: CommercialPanelAccess,
 ): access is AllowedCommercialAccess & { source: "tenant_seller" } {
   return access.kind === "allowed" && access.source === "tenant_seller";
+}
+
+/**
+ * Keep paid merchant-admin Sales Partner when the actor is commercial-only,
+ * a company seller, on a merchant-admin path, or has explicitly chosen that surface.
+ * Dual-role seller identity on shared destinations stays on the seller journey.
+ */
+export function shouldPreserveMerchantSalesPartnerSurface(
+  access: CommercialPanelAccess,
+  input: {
+    pathname?: string | null;
+    search?: string | null;
+    cookie?: string | null;
+  } = {},
+): boolean {
+  if (isMerchantSellerAccess(access) || shouldUseTenantCommercialOwnerSurface(access)) {
+    return true;
+  }
+  if (access.kind !== "allowed") return false;
+  if (!access.authorizedSources.includes("tenant_commercial")) return false;
+  return (
+    isMerchantAdminSalesPartnerPath(input.pathname) ||
+    requestedCommercialSalesPartnerSurface(input)
+  );
 }
 
 /** Canonical company-seller landing. Never send this actor to Aipify seller hosts. */
