@@ -56,7 +56,7 @@ Legitimate measurement differences:
 - Platform Partners by status is the CSP relationship cohort.
 - Public applications under review are a separate queue.
 - Public certification_required 1 and CSP under_review 1 are the same applicant after owner visit.
-  Dedup must keep applications-to-review at 1.
+  Mirrored pending public+CSP by auth = 1. Dedup must keep applications-to-review at 1.
 - Mine produkter / Aktive moduler count owned entitlements, not panel access.
 - Product store catalog count is purchasable catalog, not owned products.
 - APP and Platform timestamps must be shown in the viewer timezone.
