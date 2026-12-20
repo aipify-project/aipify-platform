@@ -35,6 +35,8 @@ test("platform sellers overview loads public seller applications", () => {
   const certificates = readFileSync(join(ROOT, "app/api/certified-sales-partner/academy/certificates/route.ts"), "utf8");
   assert.match(certificates, /preparePublicSellerSalesJourney/);
   assert.match(certificates, /certifiedSellerSignaturePartnerActive/);
+  assert.match(certificates, /publicSellerCertificationComplete/);
+  assert.match(certificates, /learnerCertificationPassed/);
   const access = readFileSync(join(ROOT, "app/api/partners-portal/access/route.ts"), "utf8");
   assert.match(access, /preparePublicSellerSalesJourney/);
   const detailLoader = readFileSync(join(ROOT, "lib/platform/public-seller-application-detail.ts"), "utf8");

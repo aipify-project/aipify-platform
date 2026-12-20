@@ -772,6 +772,8 @@ reapply. No Production test accounts. No additional protected SQL.
 Ordinary corrections in this pass:
   certification completed before approval is recognized after approval
   from learner or partner-bound passed certificates, without opening sales
+  seller certificate list overlays that recognition so later approval can
+  evaluate sales rights without a second certificate
   seller-session bind catch-up now also runs on partners-portal access
   and APP sales-partner entry, not only Academy catalog/certificates
   product-specific sale state still requires a partner-bound passed
