@@ -24408,7 +24408,7 @@
       "executiveForesight": "Executive Foresight",
       "strategicOpportunities": "Strategic Opportunities",
       "organizationalForecasting": "Organizational Forecasting",
-      "enterpriseReadiness": "Enterprise Readiness",
+      "enterpriseReadiness": "Virksomhedsberedskab",
       "crossFunctionalIntelligence": "Cross-Functional Intelligence",
       "intelligenceCommandCenter": "Intelligence Command Center",
       "futureStatePlanning": "Future-State Planning"
@@ -30133,159 +30133,159 @@
       }
     },
     "enterpriseReadiness": {
-      "title": "Enterprise Readiness",
-      "subtitle": "Evaluate, monitor and improve your readiness for growth, scaling, compliance and enterprise-level operations.",
-      "loading": "Aipify is evaluating organizational readiness...",
-      "principle": "Readiness scores are guidance tools — final decisions and preparation strategies remain with leadership.",
-      "advisoryNote": "Readiness assessments are advisory and do not constitute formal certification.",
-      "emptyTitle": "No readiness assessments have been completed yet.",
-      "emptyBody": "Aipify helps organizations prepare for sustainable growth and enterprise-level operations.",
-      "emptyCta": "Start Readiness Assessment",
-      "accessDenied": "Enterprise Readiness access requires owner authorization or explicit grant.",
+      "title": "Virksomhedsberedskab",
+      "subtitle": "Vurder, følg op og forbedr beredskabet for vækst, skalering, overholdelse og drift på virksomhedsniveau.",
+      "loading": "Aipify vurderer organisationens beredskab…",
+      "principle": "Beredskabsscorer er vejledningsværktøjer — endelige beslutninger og forberedelsesstrategier forbliver hos ledelsen.",
+      "advisoryNote": "Beredskabsvurderinger er vejledende og udgør ikke formel certificering.",
+      "emptyTitle": "Ingen beredskabsvurderinger er fuldført endnu.",
+      "emptyBody": "Aipify hjælper organisationer med at forberede sig på bæredygtig vækst og drift på virksomhedsniveau.",
+      "emptyCta": "Start beredskabsvurdering",
+      "accessDenied": "Adgang til virksomhedsberedskab kræver ejergodkendelse eller udtrykkelig tildeling.",
       "filters": {
-        "search": "Search assessments, categories...",
-        "category": "Category",
-        "readinessLevel": "Readiness level",
-        "priority": "Priority",
-        "department": "Department",
-        "owner": "Executive owner",
-        "reviewStatus": "Review status",
-        "all": "All"
+        "search": "Søg i vurderinger og kategorier…",
+        "category": "Kategori",
+        "readinessLevel": "Beredskabsniveau",
+        "priority": "Prioritet",
+        "department": "Afdeling",
+        "owner": "Ledelsesejer",
+        "reviewStatus": "Gennemgangsstatus",
+        "all": "Alle"
       },
       "dashboard": {
-        "readinessScore": "Enterprise Readiness Score",
-        "overallLevel": "Overall Readiness Level",
-        "executiveSummary": "Executive Summary",
-        "operationalReadiness": "Operational Readiness",
-        "leadershipReadiness": "Leadership Readiness",
-        "workforceReadiness": "Workforce Readiness",
-        "technologyReadiness": "Technology Readiness",
-        "securityReadiness": "Security Readiness",
-        "complianceReadiness": "Compliance Readiness",
-        "growthReadiness": "Growth Readiness",
-        "identifiedGaps": "Identified Gaps",
-        "allAssessments": "All Readiness Assessments",
-        "recommendations": "Recommended Actions",
-        "timeline": "Readiness Timeline",
-        "reviewQuestions": "Readiness Review Questions",
-        "viewAssessment": "View assessment details",
-        "startAssessment": "Start readiness assessment"
+        "readinessScore": "Virksomhedsberedskabsscore",
+        "overallLevel": "Samlet beredskabsniveau",
+        "executiveSummary": "Ledelsesresumé",
+        "operationalReadiness": "Operationelt beredskab",
+        "leadershipReadiness": "Ledelsesberedskab",
+        "workforceReadiness": "Arbejdsstyrkeberedskab",
+        "technologyReadiness": "Teknologiberedskab",
+        "securityReadiness": "Sikkerhedsberedskab",
+        "complianceReadiness": "Overholdelsesberedskab",
+        "growthReadiness": "Vækstberedskab",
+        "identifiedGaps": "Identificerede mangler",
+        "allAssessments": "Alle beredskabsvurderinger",
+        "recommendations": "Anbefalede handlinger",
+        "timeline": "Beredskabstidslinje",
+        "reviewQuestions": "Spørgsmål til beredskabsgennemgang",
+        "viewAssessment": "Se vurderingsdetaljer",
+        "startAssessment": "Start beredskabsvurdering"
       },
       "scorecard": {
-        "currentScore": "Current score",
-        "targetScore": "Target score",
-        "trend": "Trend",
-        "priority": "Priority",
-        "owner": "Executive owner",
-        "reviewDate": "Review date",
-        "department": "Department",
-        "recommendedAction": "Recommended action"
+        "currentScore": "Nuværende score",
+        "targetScore": "Målscore",
+        "trend": "Udvikling",
+        "priority": "Prioritet",
+        "owner": "Ledelsesejer",
+        "reviewDate": "Gennemgangsdato",
+        "department": "Afdeling",
+        "recommendedAction": "Anbefalet handling"
       },
       "gap": {
-        "impactLevel": "Impact level",
-        "recommendedAction": "Recommended action",
-        "suggestedOwner": "Suggested owner",
-        "reviewTimeline": "Review timeline",
+        "impactLevel": "Konsekvensniveau",
+        "recommendedAction": "Anbefalet handling",
+        "suggestedOwner": "Foreslået ejer",
+        "reviewTimeline": "Tidslinje for gennemgang",
         "status": "Status"
       },
       "detail": {
-        "back": "Back to Enterprise Readiness",
-        "scorecard": "Readiness Scorecard",
-        "reviewHistory": "Review history",
-        "reviewNotes": "Review notes (optional)",
-        "newScore": "Updated score (0–100, optional)",
-        "submitReview": "Record assessment review",
-        "reviewSuccess": "Readiness review recorded successfully.",
-        "advisoryNote": "Readiness scores are guidance tools, not formal certifications."
+        "back": "Tilbage til virksomhedsberedskab",
+        "scorecard": "Beredskabsscorekort",
+        "reviewHistory": "Gennemgangshistorik",
+        "reviewNotes": "Gennemgangsnoter (valgfrit)",
+        "newScore": "Opdateret score (0–100, valgfrit)",
+        "submitReview": "Registrer vurderingsgennemgang",
+        "reviewSuccess": "Beredskabsgennemgangen er registreret.",
+        "advisoryNote": "Beredskabsscorer er vejledningsværktøjer, ikke formelle certificeringer."
       },
       "startAssessment": {
-        "success": "Readiness assessment initiated — scores are guidance tools, not certifications.",
-        "governanceNote": "Recommendations remain advisory — leadership defines improvement priorities."
+        "success": "Beredskabsvurderingen er startet — scorerne er vejledningsværktøjer, ikke certificeringer.",
+        "governanceNote": "Anbefalinger forbliver vejledende — ledelsen fastsætter forbedringsprioriteter."
       },
       "categories": {
-        "leadership": "Leadership",
-        "governance": "Governance",
-        "operations": "Operations",
-        "security": "Security",
-        "compliance": "Compliance",
-        "workforce": "Workforce",
-        "technology": "Technology",
-        "customerSuccess": "Customer Success",
-        "knowledgeManagement": "Knowledge Management",
-        "businessContinuity": "Business Continuity",
-        "vendorManagement": "Vendor Management",
-        "riskManagement": "Risk Management"
+        "leadership": "Ledelse",
+        "governance": "Styring",
+        "operations": "Drift",
+        "security": "Sikkerhed",
+        "compliance": "Overholdelse",
+        "workforce": "Arbejdsstyrke",
+        "technology": "Teknologi",
+        "customerSuccess": "Kundesucces",
+        "knowledgeManagement": "Vidensstyring",
+        "businessContinuity": "Forretningskontinuitet",
+        "vendorManagement": "Leverandørstyring",
+        "riskManagement": "Risikostyring"
       },
       "readinessLevels": {
-        "emerging": "Emerging",
-        "developing": "Developing",
-        "established": "Established",
-        "advanced": "Advanced",
-        "enterpriseReady": "Enterprise Ready"
+        "emerging": "Indledende",
+        "developing": "Under udvikling",
+        "established": "Etableret",
+        "advanced": "Avanceret",
+        "enterpriseReady": "Virksomhedsklar"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining"
+        "improving": "I bedring",
+        "stable": "Stabil",
+        "declining": "Nedgang"
       },
       "priorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "reviewStatuses": {
-        "pending": "Pending",
-        "inReview": "In review",
-        "reviewed": "Reviewed",
-        "needsFollowUp": "Needs follow-up"
+        "pending": "Afventer",
+        "inReview": "Til gennemgang",
+        "reviewed": "Gennemgået",
+        "needsFollowUp": "Kræver opfølgning"
       },
       "gapStatuses": {
-        "identified": "Identified",
-        "inProgress": "In progress",
-        "resolved": "Resolved",
-        "accepted": "Accepted"
+        "identified": "Identificeret",
+        "inProgress": "I gang",
+        "resolved": "Løst",
+        "accepted": "Accepteret"
       },
       "impactLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "recommendations": {
-        "reviewSecurityControls": "Review security controls before scaling",
-        "strengthenGovernanceProcesses": "Strengthen governance processes",
-        "improveDocumentation": "Improve operational documentation",
-        "expandLeadershipPlanning": "Expand leadership planning",
-        "increaseWorkforceReadiness": "Increase workforce readiness",
-        "improveOperationalConsistency": "Improve operational consistency"
+        "reviewSecurityControls": "Gennemgå sikkerhedskontroller før skalering",
+        "strengthenGovernanceProcesses": "Styrk styringsprocesser",
+        "improveDocumentation": "Forbedr operationel dokumentation",
+        "expandLeadershipPlanning": "Udvid ledelsesplanlægningen",
+        "increaseWorkforceReadiness": "Øg arbejdsstyrkens beredskab",
+        "improveOperationalConsistency": "Forbedr operationel konsistens"
       },
       "timelineEvents": {
-        "readinessInitialized": "Readiness workspace initialized",
-        "assessmentStarted": "Readiness assessment started",
-        "reviewCompleted": "Readiness review completed",
-        "gapIdentified": "Gap identified",
-        "improvementPlanCreated": "Improvement plan created",
-        "readinessMilestone": "Readiness milestone reached",
-        "actionCompleted": "Action completed"
+        "readinessInitialized": "Beredskabsarbejdsområdet er startet",
+        "assessmentStarted": "Beredskabsvurdering startet",
+        "reviewCompleted": "Beredskabsgennemgang fuldført",
+        "gapIdentified": "Mangel identificeret",
+        "improvementPlanCreated": "Forbedringsplan oprettet",
+        "readinessMilestone": "Beredskabsmilepæl nået",
+        "actionCompleted": "Handling fuldført"
       },
       "reviewQuestions": {
-        "systemsScalable": "Are current systems scalable?",
-        "leadershipSupport": "Can leadership support growth?",
-        "processesDocumented": "Are operational processes documented?",
-        "complianceUnderstood": "Are compliance obligations understood?",
-        "workforceSufficient": "Is workforce capacity sufficient?",
-        "risksManaged": "Are risks actively managed?",
-        "knowledgeRetained": "Is knowledge retained effectively?"
+        "systemsScalable": "Er de nuværende systemer skalerbare?",
+        "leadershipSupport": "Kan ledelsen understøtte vækst?",
+        "processesDocumented": "Er operationelle processer dokumenteret?",
+        "complianceUnderstood": "Er overholdelsesforpligtelserne forstået?",
+        "workforceSufficient": "Er arbejdsstyrkekapaciteten tilstrækkelig?",
+        "risksManaged": "Håndteres risici aktivt?",
+        "knowledgeRetained": "Bevares viden effektivt?"
       },
       "faq": {
-        "title": "Enterprise Readiness FAQ",
-        "whatIs": "What is Enterprise Readiness?",
-        "whatIsAnswer": "Enterprise Readiness helps organizations understand how prepared they are for growth, complexity and long-term operational success.",
-        "certifies": "Does Enterprise Readiness certify my company?",
-        "certifiesAnswer": "No. It provides structured assessments and recommendations but does not serve as a formal certification.",
-        "whoShouldUse": "Who should use this module?",
-        "whoShouldUseAnswer": "Owners, executives and authorized leaders responsible for organizational development and growth planning."
+        "title": "Ofte stillede spørgsmål om virksomhedsberedskab",
+        "whatIs": "Hvad er virksomhedsberedskab?",
+        "whatIsAnswer": "Virksomhedsberedskab hjælper organisationer med at forstå, hvor forberedte de er på vækst, kompleksitet og langsigtet driftssucces.",
+        "certifies": "Certificerer virksomhedsberedskab min virksomhed?",
+        "certifiesAnswer": "Nej. Den giver strukturerede vurderinger og anbefalinger, men fungerer ikke som formel certificering.",
+        "whoShouldUse": "Hvem bør bruge dette modul?",
+        "whoShouldUseAnswer": "Ejere, ledere og autoriserede ledere med ansvar for organisationsudvikling og vækstplanlægning."
       }
     },
     "crossFunctionalIntelligence": {
@@ -30558,7 +30558,7 @@
         "executiveForesight": "Executive Foresight",
         "strategicOpportunities": "Strategic Opportunities",
         "organizationalForecasting": "Organizational Forecasting",
-        "enterpriseReadiness": "Enterprise Readiness",
+        "enterpriseReadiness": "Virksomhedsberedskab",
         "crossFunctionalIntelligence": "Cross-Functional Intelligence",
         "command_center": "Command Center"
       },

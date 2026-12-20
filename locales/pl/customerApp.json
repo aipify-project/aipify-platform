@@ -1407,7 +1407,7 @@
       "executiveForesight": "Executive Foresight",
       "strategicOpportunities": "Strategic Opportunities",
       "organizationalForecasting": "Organizational Forecasting",
-      "enterpriseReadiness": "Enterprise Readiness",
+      "enterpriseReadiness": "Gotowość przedsiębiorstwa",
       "crossFunctionalIntelligence": "Cross-Functional Intelligence",
       "intelligenceCommandCenter": "Intelligence Command Center",
       "futureStatePlanning": "Future-State Planning"
@@ -6798,159 +6798,159 @@
       }
     },
     "enterpriseReadiness": {
-      "title": "Enterprise Readiness",
-      "subtitle": "Evaluate, monitor and improve your readiness for growth, scaling, compliance and enterprise-level operations.",
-      "loading": "Aipify is evaluating organizational readiness...",
-      "principle": "Readiness scores are guidance tools — final decisions and preparation strategies remain with leadership.",
-      "advisoryNote": "Readiness assessments are advisory and do not constitute formal certification.",
-      "emptyTitle": "No readiness assessments have been completed yet.",
-      "emptyBody": "Aipify helps organizations prepare for sustainable growth and enterprise-level operations.",
-      "emptyCta": "Start Readiness Assessment",
-      "accessDenied": "Enterprise Readiness access requires owner authorization or explicit grant.",
+      "title": "Gotowość przedsiębiorstwa",
+      "subtitle": "Oceń, monitoruj i poprawiaj gotowość do rozwoju, skalowania, zgodności i działania na poziomie przedsiębiorstwa.",
+      "loading": "Aipify ocenia gotowość organizacji…",
+      "principle": "Wyniki gotowości są narzędziami wskazówek — ostateczne decyzje i strategie przygotowania pozostają po stronie kierownictwa.",
+      "advisoryNote": "Oceny gotowości mają charakter doradczy i nie stanowią formalnej certyfikacji.",
+      "emptyTitle": "Nie ukończono jeszcze żadnej oceny gotowości.",
+      "emptyBody": "Aipify pomaga organizacjom przygotować się do zrównoważonego rozwoju i działania na poziomie przedsiębiorstwa.",
+      "emptyCta": "Rozpocznij ocenę gotowości",
+      "accessDenied": "Dostęp do gotowości przedsiębiorstwa wymaga autoryzacji właściciela lub wyraźnego uprawnienia.",
       "filters": {
-        "search": "Search assessments, categories...",
-        "category": "Category",
-        "readinessLevel": "Readiness level",
-        "priority": "Priority",
-        "department": "Department",
-        "owner": "Executive owner",
-        "reviewStatus": "Review status",
-        "all": "All"
+        "search": "Szukaj ocen i kategorii…",
+        "category": "Kategoria",
+        "readinessLevel": "Poziom gotowości",
+        "priority": "Priorytet",
+        "department": "Dział",
+        "owner": "Właściciel po stronie kierownictwa",
+        "reviewStatus": "Status przeglądu",
+        "all": "Wszystkie"
       },
       "dashboard": {
-        "readinessScore": "Enterprise Readiness Score",
-        "overallLevel": "Overall Readiness Level",
-        "executiveSummary": "Executive Summary",
-        "operationalReadiness": "Operational Readiness",
-        "leadershipReadiness": "Leadership Readiness",
-        "workforceReadiness": "Workforce Readiness",
-        "technologyReadiness": "Technology Readiness",
-        "securityReadiness": "Security Readiness",
-        "complianceReadiness": "Compliance Readiness",
-        "growthReadiness": "Growth Readiness",
-        "identifiedGaps": "Identified Gaps",
-        "allAssessments": "All Readiness Assessments",
-        "recommendations": "Recommended Actions",
-        "timeline": "Readiness Timeline",
-        "reviewQuestions": "Readiness Review Questions",
-        "viewAssessment": "View assessment details",
-        "startAssessment": "Start readiness assessment"
+        "readinessScore": "Wynik gotowości przedsiębiorstwa",
+        "overallLevel": "Ogólny poziom gotowości",
+        "executiveSummary": "Podsumowanie dla kierownictwa",
+        "operationalReadiness": "Gotowość operacyjna",
+        "leadershipReadiness": "Gotowość przywództwa",
+        "workforceReadiness": "Gotowość kadr",
+        "technologyReadiness": "Gotowość technologiczna",
+        "securityReadiness": "Gotowość bezpieczeństwa",
+        "complianceReadiness": "Gotowość zgodności",
+        "growthReadiness": "Gotowość do rozwoju",
+        "identifiedGaps": "Zidentyfikowane luki",
+        "allAssessments": "Wszystkie oceny gotowości",
+        "recommendations": "Zalecane działania",
+        "timeline": "Oś czasu gotowości",
+        "reviewQuestions": "Pytania przeglądu gotowości",
+        "viewAssessment": "Zobacz szczegóły oceny",
+        "startAssessment": "Rozpocznij ocenę gotowości"
       },
       "scorecard": {
-        "currentScore": "Current score",
-        "targetScore": "Target score",
-        "trend": "Trend",
-        "priority": "Priority",
-        "owner": "Executive owner",
-        "reviewDate": "Review date",
-        "department": "Department",
-        "recommendedAction": "Recommended action"
+        "currentScore": "Aktualny wynik",
+        "targetScore": "Wynik docelowy",
+        "trend": "Tendencja",
+        "priority": "Priorytet",
+        "owner": "Właściciel po stronie kierownictwa",
+        "reviewDate": "Data przeglądu",
+        "department": "Dział",
+        "recommendedAction": "Zalecane działanie"
       },
       "gap": {
-        "impactLevel": "Impact level",
-        "recommendedAction": "Recommended action",
-        "suggestedOwner": "Suggested owner",
-        "reviewTimeline": "Review timeline",
-        "status": "Status"
+        "impactLevel": "Poziom wpływu",
+        "recommendedAction": "Zalecane działanie",
+        "suggestedOwner": "Sugerowany właściciel",
+        "reviewTimeline": "Termin przeglądu",
+        "status": "Stan"
       },
       "detail": {
-        "back": "Back to Enterprise Readiness",
-        "scorecard": "Readiness Scorecard",
-        "reviewHistory": "Review history",
-        "reviewNotes": "Review notes (optional)",
-        "newScore": "Updated score (0–100, optional)",
-        "submitReview": "Record assessment review",
-        "reviewSuccess": "Readiness review recorded successfully.",
-        "advisoryNote": "Readiness scores are guidance tools, not formal certifications."
+        "back": "Powrót do gotowości przedsiębiorstwa",
+        "scorecard": "Karta wyników gotowości",
+        "reviewHistory": "Historia przeglądów",
+        "reviewNotes": "Notatki z przeglądu (opcjonalnie)",
+        "newScore": "Zaktualizowany wynik (0–100, opcjonalnie)",
+        "submitReview": "Zapisz przegląd oceny",
+        "reviewSuccess": "Przegląd gotowości został zapisany.",
+        "advisoryNote": "Wyniki gotowości są narzędziami wskazówek, a nie formalnymi certyfikacjami."
       },
       "startAssessment": {
-        "success": "Readiness assessment initiated — scores are guidance tools, not certifications.",
-        "governanceNote": "Recommendations remain advisory — leadership defines improvement priorities."
+        "success": "Ocena gotowości została rozpoczęta — wyniki są narzędziami wskazówek, a nie certyfikacjami.",
+        "governanceNote": "Zalecenia pozostają doradcze — kierownictwo określa priorytety poprawy."
       },
       "categories": {
-        "leadership": "Leadership",
-        "governance": "Governance",
-        "operations": "Operations",
-        "security": "Security",
-        "compliance": "Compliance",
-        "workforce": "Workforce",
-        "technology": "Technology",
-        "customerSuccess": "Customer Success",
-        "knowledgeManagement": "Knowledge Management",
-        "businessContinuity": "Business Continuity",
-        "vendorManagement": "Vendor Management",
-        "riskManagement": "Risk Management"
+        "leadership": "Przywództwo",
+        "governance": "Ład",
+        "operations": "Operacje",
+        "security": "Bezpieczeństwo",
+        "compliance": "Zgodność",
+        "workforce": "Kadry",
+        "technology": "Technologia",
+        "customerSuccess": "Sukces klienta",
+        "knowledgeManagement": "Zarządzanie wiedzą",
+        "businessContinuity": "Ciągłość działania",
+        "vendorManagement": "Zarządzanie dostawcami",
+        "riskManagement": "Zarządzanie ryzykiem"
       },
       "readinessLevels": {
-        "emerging": "Emerging",
-        "developing": "Developing",
-        "established": "Established",
-        "advanced": "Advanced",
-        "enterpriseReady": "Enterprise Ready"
+        "emerging": "Początkowy",
+        "developing": "W rozwoju",
+        "established": "Ugruntowany",
+        "advanced": "Zaawansowany",
+        "enterpriseReady": "Gotowy na poziom przedsiębiorstwa"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining"
+        "improving": "Poprawa",
+        "stable": "Stabilny",
+        "declining": "Spadek"
       },
       "priorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Niski",
+        "moderate": "Umiarkowany",
+        "high": "Wysoki",
+        "critical": "Krytyczny"
       },
       "reviewStatuses": {
-        "pending": "Pending",
-        "inReview": "In review",
-        "reviewed": "Reviewed",
-        "needsFollowUp": "Needs follow-up"
+        "pending": "Oczekuje",
+        "inReview": "W trakcie przeglądu",
+        "reviewed": "Przejrzane",
+        "needsFollowUp": "Wymaga dalszych działań"
       },
       "gapStatuses": {
-        "identified": "Identified",
-        "inProgress": "In progress",
-        "resolved": "Resolved",
-        "accepted": "Accepted"
+        "identified": "Zidentyfikowana",
+        "inProgress": "W toku",
+        "resolved": "Rozwiązana",
+        "accepted": "Zaakceptowana"
       },
       "impactLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Niski",
+        "moderate": "Umiarkowany",
+        "high": "Wysoki",
+        "critical": "Krytyczny"
       },
       "recommendations": {
-        "reviewSecurityControls": "Review security controls before scaling",
-        "strengthenGovernanceProcesses": "Strengthen governance processes",
-        "improveDocumentation": "Improve operational documentation",
-        "expandLeadershipPlanning": "Expand leadership planning",
-        "increaseWorkforceReadiness": "Increase workforce readiness",
-        "improveOperationalConsistency": "Improve operational consistency"
+        "reviewSecurityControls": "Przejrzyj kontrole bezpieczeństwa przed skalowaniem",
+        "strengthenGovernanceProcesses": "Wzmocnij procesy ładu",
+        "improveDocumentation": "Popraw dokumentację operacyjną",
+        "expandLeadershipPlanning": "Rozszerz planowanie przywództwa",
+        "increaseWorkforceReadiness": "Zwiększ gotowość kadr",
+        "improveOperationalConsistency": "Popraw spójność operacyjną"
       },
       "timelineEvents": {
-        "readinessInitialized": "Readiness workspace initialized",
-        "assessmentStarted": "Readiness assessment started",
-        "reviewCompleted": "Readiness review completed",
-        "gapIdentified": "Gap identified",
-        "improvementPlanCreated": "Improvement plan created",
-        "readinessMilestone": "Readiness milestone reached",
-        "actionCompleted": "Action completed"
+        "readinessInitialized": "Obszar gotowości został uruchomiony",
+        "assessmentStarted": "Ocena gotowości rozpoczęta",
+        "reviewCompleted": "Przegląd gotowości zakończony",
+        "gapIdentified": "Luka zidentyfikowana",
+        "improvementPlanCreated": "Plan poprawy utworzony",
+        "readinessMilestone": "Kamień milowy gotowości osiągnięty",
+        "actionCompleted": "Działanie zakończone"
       },
       "reviewQuestions": {
-        "systemsScalable": "Are current systems scalable?",
-        "leadershipSupport": "Can leadership support growth?",
-        "processesDocumented": "Are operational processes documented?",
-        "complianceUnderstood": "Are compliance obligations understood?",
-        "workforceSufficient": "Is workforce capacity sufficient?",
-        "risksManaged": "Are risks actively managed?",
-        "knowledgeRetained": "Is knowledge retained effectively?"
+        "systemsScalable": "Czy obecne systemy są skalowalne?",
+        "leadershipSupport": "Czy kierownictwo może wspierać rozwój?",
+        "processesDocumented": "Czy procesy operacyjne są udokumentowane?",
+        "complianceUnderstood": "Czy obowiązki zgodności są zrozumiane?",
+        "workforceSufficient": "Czy zdolność kadr jest wystarczająca?",
+        "risksManaged": "Czy ryzyka są aktywnie zarządzane?",
+        "knowledgeRetained": "Czy wiedza jest skutecznie zachowywana?"
       },
       "faq": {
-        "title": "Enterprise Readiness FAQ",
-        "whatIs": "What is Enterprise Readiness?",
-        "whatIsAnswer": "Enterprise Readiness helps organizations understand how prepared they are for growth, complexity and long-term operational success.",
-        "certifies": "Does Enterprise Readiness certify my company?",
-        "certifiesAnswer": "No. It provides structured assessments and recommendations but does not serve as a formal certification.",
-        "whoShouldUse": "Who should use this module?",
-        "whoShouldUseAnswer": "Owners, executives and authorized leaders responsible for organizational development and growth planning."
+        "title": "Najczęstsze pytania o gotowość przedsiębiorstwa",
+        "whatIs": "Czym jest gotowość przedsiębiorstwa?",
+        "whatIsAnswer": "Gotowość przedsiębiorstwa pomaga organizacjom zrozumieć, jak bardzo są przygotowane na rozwój, złożoność i długoterminowy sukces operacyjny.",
+        "certifies": "Czy gotowość przedsiębiorstwa certyfikuje moją firmę?",
+        "certifiesAnswer": "Nie. Zapewnia ustrukturyzowane oceny i zalecenia, ale nie stanowi formalnej certyfikacji.",
+        "whoShouldUse": "Kto powinien korzystać z tego modułu?",
+        "whoShouldUseAnswer": "Właściciele, kadra kierownicza i upoważnieni liderzy odpowiedzialni za rozwój organizacji i planowanie wzrostu."
       }
     },
     "crossFunctionalIntelligence": {
@@ -7223,7 +7223,7 @@
         "executiveForesight": "Executive Foresight",
         "strategicOpportunities": "Strategic Opportunities",
         "organizationalForecasting": "Organizational Forecasting",
-        "enterpriseReadiness": "Enterprise Readiness",
+        "enterpriseReadiness": "Gotowość przedsiębiorstwa",
         "crossFunctionalIntelligence": "Cross-Functional Intelligence",
         "command_center": "Command Center"
       },
