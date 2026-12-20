@@ -21,61 +21,77 @@ SELLER_INVITE_V2_STAGING_FUNCTIONAL_PASS=true
 V4_1_SOURCE_VALIDATED=true
 V4_1_STAGING_APPLIED=true
 PRODUCTION_PACK_READY=true
+PRODUCTION_SQL_APPLIED=true
+SELLER_INVITE_V2_PRODUCTION_VERIFY=true
+EMPLOYEE_V3_PRODUCTION_VERIFY=true
+GROWTH_V3_PRODUCTION_VERIFY=true
+FREE_V4_1_PRODUCTION_VERIFY=true
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 CI success, HTTP 200, and deployment Ready are not functional completion.
 
 CURRENT RELEASE
-Free V4 candidate commit: a9c309e22d3bc8d4700d8b69e5208f76b77045bb
+Approved consolidated pack commit: fa6ae2c24f1abc667b9321d6987963cfc7b0f2e8
 Free V4.1 candidate commit: 5ce626fab24637388b40894676d1bbf2fb279c8b
-Protected Production SQL applied: none
-No live email, payment, or Production SQL.
-Documentation commit: ecd565562d864dd2f31d99b7843b5030f98f6b2f
+Ordinary Production SHA at apply: 1127ef1cae405082c9cf92c407dbc431f850fc05
+No live email, payment, or Production test-account writes.
 
-FROZEN PASSED CANDIDATES
-Seller Invite V2, Employee V3, and Growth V3 remain Staging functional PASS and were not reapplied.
+PRODUCTION APPLY 20.12.2026
+Owner YES executed for the four unchanged candidates, in order:
+1. YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2_PRODUCTION
+2. YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V3_PRODUCTION
+3. YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V3_PRODUCTION
+4. YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4_1_PRODUCTION
 
-STAGING FREE V4 APPLY
-Owner YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4 applied the approved V4 files to Staging only.
-Official verify passed.
-A newly created Staging customer received Free plan, active state, and quota 150.
-Replay then failed with 42P01 because Staging has no public.invoices table.
-The V4 commercial helper references optional tables in planned SQL even when to_regclass is false.
-Free V4 therefore fails Staging functional PASS.
-Production remains unapplied.
+Checksums matched the approved pack before apply.
+Production dependencies were present, including customers, companies, users, organizations, tenant_modules, subscriptions, invoices, billing links, plan events, seller invitations, employee invitation tables, and _irp_user_account_ok.
+Latest completed physical backup remains 2026-12-19T05:26:11Z. PITR disabled. WAL-G enabled. Physical backup cannot be triggered on demand. Restore-point endpoint was unavailable.
+Fresh completed logical backup was taken immediately before apply: schema, data, and role dumps completed 2026-12-20T01:04:44Z.
 
-STAGING FREE V4.1 APPLY
-Owner YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4_1 applied the approved V4.1 files to Staging only.
-Official verify passed, including optional_tables_dynamic.
-Functional Staging checks passed:
-- New direct customer received Free, active, quota 150, no domain, no organization number, and no invented company fields beyond the provided display name.
-- Replay preserved the same license. No extra Free license.
-- Existing quota 12/138 was preserved after plan change and replay.
-- Paid Standard was preserved.
-- Trialing subscription preserved the uninitialized NULL plan.
-- Lifetime NULL-plan commercial entitlement was preserved.
-- NULL-plan row with existing quota was preserved.
-- NULL-plan row with delivery metadata was preserved.
-- Disabled/unlicensed module was preserved.
-- Eligible uninitialized module initialized in place to Free/active/quota 150, with one license, then replay preserved later quota 40/7.
-- Suspended license stayed suspended.
-- Archived customer was blocked.
-- Suspended account_status returned account_not_authorized.
-- Seller-only intent was skipped.
-- Unauthenticated ensure was denied.
-- Seller Invite V2, Employee V3, and Growth V3 functions remained present.
-Staging fixtures were cleaned. Production remained unapplied.
+PRE-APPLY RECOVERY BASELINE
+Staging recovery files were not used. They restore Staging V1/V2/V3 bodies that were not the live Production baseline.
+Captured live Production function hashes:
+- accept_sales_partner_seller_invitation: 443005a2774885c8a8b6f9c74006f7b85ee2552bb04a23cfbf238508a260f6c5
+- handle_new_auth_user: 8d3c26c956c853476d5d0bf50712e752906e34dd34754c888aecfdc5dc240a10
+- resolve_tenant_company: cea7bc1397ccc13d9de112b2e0d2ede58852a73a2b11a9048717e73e6e0dcae6
+- resolve_license_service_status: 07db5fc1922d6276f9f184854c865982d13916cf38d724a57d1fe8b5697cadad
+- get_platform_portal_licenses_overview: 02c95db3d5b3a70b44d30b044df3d26294a0c892075fe96a56f312735814bf52
+Employee accept, growth list, Free ensure/status, and Free helpers were absent before apply.
+Production-native recovery SHA256: d219df16b799c78175a05fbcac0882a17aa944ccf7708b5a078f7d22af803f32
+Recovery restores the captured Production bodies and drops only objects that were absent before apply.
+
+APPLY AND VERIFY
+Each candidate applied and its official verify passed before the next candidate.
+Seller Invite V2: email bind present, invitee email checked, inactive membership protected.
+Employee V3: accept function present, email bind, account authorization, suspended membership protection, RLS, indexes, and service-role grants verified. Existing invitation rows remained 2.
+Growth V3: list function present, authenticated execute, anon execute denied, audience and lifecycle filters present.
+Free V4.1: ensure/status present, optional commercial tables queried dynamically, NULL plan alone is not eligibility, eligible uninitialized initialization present, existing quota preserved, archived denied, paused and active allowed.
+
+PRESERVATION
+Apply created no customer, subscription, license, quota, invitation, or membership rows.
+Before and after counts remained:
+customers 11, active customers 6, subscriptions 2, lifetime subscriptions 2, tenant_modules 146, website_kompis 2, website_kompis free 0, NULL-plan website_kompis 2, quota rows 0, seller memberships 1, seller invitations 0, employee invitations 2, users 13, organization_users 9, invoices 1, billing links 1.
+The two Production NULL-plan rows remain NULL after apply. One still has a subscription and remains protected. One still has no subscription. Runtime initialization happens only on a verified signed-in ensure, not on apply.
+
+POST-APPLY READ-ONLY
+handle_new_auth_user now skips invented company creation when company name and slug are empty.
+resolve_tenant_company still contains the historical My Company fallback; direct free signup no longer calls it when those fields are empty.
+ensure_direct_free_aipify_customer is executable by authenticated and denied to anon.
+Ordinary Production SHA 1127ef1c already calls ensure on auth callback and APP layout.
+Public /register, /start, and app.aipify.ai returned HTTP 200. That is not authenticated journey PASS.
 
 JOURNEY MATRIX
-Production journeys remain unverified. OVERALL_COMPLETE remains false.
-FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence.
+Production SQL for the four candidates is applied and verified.
+Authenticated Production journeys remain unverified. No Production test account was created.
+OVERALL_COMPLETE remains false.
+FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until a real Production free-account journey proves the ACTIVE Kompis Web Free license.
+
+LIVE OWNER TEST
+1. Open https://aipify.ai/register and create an ordinary free account with company fields empty. Expected: sign-in continues, no invented company requirement, and APP shows a real customer relationship with Kompis Web Free active and 150 lifetime answers. Missing website is guidance, not an error.
+2. Reload the same account. Expected: the same Free license remains. No extra Free license.
+3. Open Platform customer overview and license register for that customer. Expected: the real free relationship is visible.
+4. Confirm an existing paid or Lifetime customer still shows the protected entitlement after login.
 
 PROTECTED
-YES pack:
-docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
-Consolidated Production activation pack is requested for Seller Invite V2, Employee V3, Growth V3, and Free V4.1.
-No Production SQL, real mail, or payments are authorized by Staging PASS.
-
-REMAINING OWNER YES
-- Production YES for the four successful candidates
-- Authenticated Production journeys after Production apply
+No additional Production SQL is requested for these four unchanged candidates.
+GP public-link certification gate, Agent 1 decide/link-gate, public checkout activation, merchant writes, and employee invite mail remain unapplied.
