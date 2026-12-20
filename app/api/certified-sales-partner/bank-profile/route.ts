@@ -7,6 +7,7 @@ import {
   validateBankProfile,
 } from "@/lib/certified-sales-partner";
 import { encryptBankPayload } from "@/lib/certified-sales-partner/bank-crypto";
+import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -23,6 +24,7 @@ export async function GET() {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+    await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
     const result = await callCspRpc(supabase, "csp_get_partner_bank_profile");
     if (!result.ready) {
       const closed = failClosedJson(result);
@@ -45,6 +47,8 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+    await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
 
     let body: Record<string, unknown>;
     try {

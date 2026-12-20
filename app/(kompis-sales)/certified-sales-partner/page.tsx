@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CertifiedSalesPartnerRegistrationForm } from "@/components/marketing/CertifiedSalesPartnerRegistrationForm";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/KompisWebSalesChrome";
 import PublicSafeBackLink from "@/components/marketing/PublicSafeBackLink";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
-import { buildCspRegistrationFormLabels } from "@/lib/partners-portal/csp-workspace-labels";
-import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
+import { createClient } from "@/lib/supabase/server";
+import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
+import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
+import { resolveSellerOnboardingContinueHref } from "@/lib/growth-partner-signup/submit-auth";
+import { CANONICAL_SELLER_APPLY_HREF } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 
 const CSP_CANONICAL = "https://aipify.ai/certified-sales-partner";
 
@@ -26,8 +31,22 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CertifiedSalesPartnerRecruitmentPage() {
   const { labels: salesLabels, appName, locale } = await loadKompisWebSalesRouteContext();
+  const supabase = await createClient();
+  const sellerUser = await resolveGrowthPartnerSignupUser(supabase);
+  if (sellerUser) {
+    const existingSeller = await loadPublicSellerCanonicalProfile(sellerUser.id);
+    if (existingSeller) {
+      const host = (await headers()).get("host");
+      redirect(resolveSellerOnboardingContinueHref(SELLER_PANEL_ROUTE, host, locale));
+    }
+  }
+
   const dict = await getDictionary(locale, ["marketing", "common"]);
   const t = createTranslator(dict);
+  const lang = String(locale ?? "").trim();
+  const applyHref = lang
+    ? `/growth-partners?lang=${encodeURIComponent(lang)}#apply`
+    : CANONICAL_SELLER_APPLY_HREF;
 
   const steps = [
     t("marketing.certifiedSalesPartner.howItWorks.steps.apply"),
@@ -70,7 +89,7 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
           {t("marketing.certifiedSalesPartner.hero.programNote")}
         </p>
         <div className="kompis-web-sales-cta-row" style={{ marginTop: 28 }}>
-          <a href="#apply" className="kompis-web-sales-primary">
+          <a href={applyHref} className="kompis-web-sales-primary">
             {t("marketing.certifiedSalesPartner.hero.cta")}
           </a>
           <a href="#how-it-works" className="kompis-web-sales-cta-quiet">
@@ -162,11 +181,9 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
             </p>
           </div>
           <div className="kompis-web-sales-panel" style={{ padding: 24 }}>
-            <CertifiedSalesPartnerRegistrationForm
-              locale={String(locale)}
-              labels={buildCspRegistrationFormLabels(t)}
-              verificationLabels={buildHumanVerificationLabels(t)}
-            />
+            <a href={applyHref} className="kompis-web-sales-primary">
+              {t("marketing.certifiedSalesPartner.hero.cta")}
+            </a>
           </div>
         </div>
       </section>

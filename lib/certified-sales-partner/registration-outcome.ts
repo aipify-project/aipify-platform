@@ -11,7 +11,7 @@
  */
 
 /** Where the partner lands after signing in — the apply section of the public page. */
-export const CSP_APPLY_NEXT_PATH = "/certified-sales-partner#apply";
+export const CSP_APPLY_NEXT_PATH = "/growth-partners#apply";
 
 /** Existing partner sign-in entry (`/login` → partner portal card), returning to the apply section. */
 export function buildCspLoginUrl(
