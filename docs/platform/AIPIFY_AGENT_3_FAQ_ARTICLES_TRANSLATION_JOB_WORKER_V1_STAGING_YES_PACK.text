@@ -1,0 +1,40 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_FAQ_ARTICLES_TRANSLATION_JOB_WORKER_V1_STAGING_YES_PACK
+STATUS: APPROVAL_READY · NOT APPLIED
+
+Environment: Staging only
+Core: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw is excluded.
+
+TOKEN
+YES_KC_FAQ_ARTICLE_TRANSLATION_JOB_WORKER_V1_STAGING
+
+ARTIFACTS
+1. docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.sql
+   SHA256 99e7fa543bf4e22bd7511222f28cafb96bb0c447451ca48b28bcf427c2218fac
+2. docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.verify.sql
+   SHA256 69b66a702c573de810794d9469f4e93a07f9964eeb76414f862beaa6e4ed650e
+3. docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.rollback.sql
+   SHA256 e9ddea8ce1803bc8a967752ffbac688cd9d7e620cb29d13d2769bd4aa8ce85b2
+
+SCOPE
+Add durable get/start/unit-status RPCs on the already applied translation job tables.
+No model calls. No knowledge publish. No owner FAQ/article mutation. No seed data.
+No RLS widening. No Production apply.
+
+PREFLIGHT
+- Staging tables platform_knowledge_translation_jobs and units exist
+- create/list RPCs exist
+- verify currently returns get_job/start_job/record_unit = false
+
+APPLY ORDER
+1. Apply candidate SQL
+2. Run verify SQL; all five flags true
+3. Staging authenticated translation start must persist job/unit status after reload
+
+ROLLBACK
+Apply rollback SQL. Existing job/unit tables and knowledge articles remain.
+
+NOT IN THIS PACK
+Paid provider execution. Production SQL. Production flags. Live publication as QA.
+The earlier document proof YES is not reused.

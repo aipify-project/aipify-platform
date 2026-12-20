@@ -1,0 +1,58 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_FAQ_ARTICLES_BULK_PUBLISH_TRANSLATION_FUNCTIONAL_CLOSURE_V3_RESULT
+PRIORITY P0 — EXISTING KNOWLEDGE CENTER
+
+FAQ_BULK_PUBLISH_PASS=false
+ARTICLE_BULK_PUBLISH_PASS=false
+FAQ_SINGLE_AND_BULK_TRANSLATION_PASS=false
+ARTICLE_SINGLE_AND_BULK_TRANSLATION_PASS=false
+TRANSLATION_DRAFT_REVIEW_PUBLISH_PASS=false
+CSV_ROUNDTRIP_PASS=false
+GLC_DYNAMIC_TARGETS_PASS=false
+PUBLISHED_KNOWLEDGE_RUNTIME_PASS=false
+CROSS_AUDIENCE_TENANT_DENY_PASS=false
+AUTHENTICATED_PRODUCTION_E2E=PENDING
+OWNER_QA=PENDING
+CODE_LIVE=true
+OVERALL_COMPLETE=false
+
+CAUSAL DEFECTS
+1. FAQ and Articles bulk buttons were hardcoded disabled, with no bulk API.
+2. The panel evaluated the Production actor gate in the browser. Production env AIPIFY_KC_BULK_AUTHENTICATED_ACTOR_E2E is exact PASS, but the client could not read it.
+3. Translation plan persisted a Core job. Start looked only in process memory, so a real job_id returned job_not_found.
+4. Paid FAQ/article start remains blocked. The earlier document proof YES is not reused.
+5. Durable job/unit tables and create/list RPCs are live. Start/status/unit writer RPCs are missing until Staging YES.
+6. Translation draft save called create_article without server-supplied locales. Live Staging and Production Core reject that write.
+7. Bulk execute stopped after 100 records, and translation start always took the first 20 units, so later selected records never ran.
+
+PRODUCTION READ-ONLY FACTS
+  knowledge_evolution_articles 6224 · locale/external_id 6223 · approved FAQ 203 · approved articles 1
+  published 667 · draft 5297
+  translation jobs table live · 6 job rows
+  Staging articles 24 · approved FAQ 0 · approved articles 0
+  Unauthenticated KC 307 login · bulk/translation APIs 401
+
+ORDINARY LIVE
+  PR #1260 merge d97dcd1976cfe149045a56b83f2c80ce966804a5
+  Current main b4a612b3b233d3a7b44617612e0f6271c21e8b43 includes that merge
+  aipify-platform Production dpl_2fTCscfpTTQjvKMNJdjwP6nndqz3 alias app.aipify.ai
+  aipify-platform-iz5z Production dpl_Evnc4wVXcwyfiqFu4fMcDU72JVou alias aipify.ai
+  /api/platform-knowledge-evolution/bulk unauthenticated 401
+
+REUSED CONTRACT CHECKS
+  CSV export metadata/multiline PASS
+  Kompis retrieval isolation unit tests PASS
+  These are not authenticated operator E2E.
+
+PROTECTED / NOT APPLIED
+  Staging YES pack: docs/platform/AIPIFY_AGENT_3_FAQ_ARTICLES_TRANSLATION_JOB_WORKER_V1_STAGING_YES_PACK.text
+  SQL SHA256 99e7fa543bf4e22bd7511222f28cafb96bb0c447451ca48b28bcf427c2218fac
+  verify SHA256 69b66a702c573de810794d9469f4e93a07f9964eeb76414f862beaa6e4ed650e
+  rollback SHA256 e9ddea8ce1803bc8a967752ffbac688cd9d7e620cb29d13d2769bd4aa8ce85b2
+
+REMAINING
+  Authenticated FAQ/article bulk publish and translation are unverified.
+  Staging has no approved FAQ/article fixture for bulk publish.
+  Paid Production translation is not authorized.
+  Follow-up ordinary repair for locales, chunk continuation, and admin checks is on PR #1264.
+  OVERALL_COMPLETE remains false.

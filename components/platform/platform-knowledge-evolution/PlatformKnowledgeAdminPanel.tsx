@@ -349,43 +349,62 @@ export function PlatformKnowledgeAdminPanel({
       setBusy(true);
       setActionError(null);
       try {
-        const res = await fetch("/api/platform-knowledge-evolution/bulk", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            intent: "execute",
-            confirm: "bulk_knowledge_action",
-            kind,
-            action,
-            selection_mode: retryIds?.length ? "selected" : "selected",
-            selected_ids: retryIds?.length ? retryIds : selectedIds,
-            page,
-            filters,
-          }),
-        });
-        const json = (await res.json().catch(() => ({}))) as {
-          error?: string;
-          counts?: {
-            succeeded: number;
-            failed: number;
-            skipped: number;
-            remaining: number;
+        let ids = retryIds?.length ? retryIds : selectedIds;
+        let succeeded = 0;
+        let failed = 0;
+        let skipped = 0;
+        let remaining = 0;
+        const failedIds: string[] = [];
+        for (let attempt = 0; attempt < 60; attempt += 1) {
+          const res = await fetch("/api/platform-knowledge-evolution/bulk", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              intent: "execute",
+              confirm: "bulk_knowledge_action",
+              kind,
+              action,
+              selection_mode: "selected",
+              selected_ids: ids,
+              page,
+              filters,
+            }),
+          });
+          const json = (await res.json().catch(() => ({}))) as {
+            error?: string;
+            counts?: {
+              succeeded: number;
+              failed: number;
+              skipped: number;
+              remaining: number;
+            };
+            remainingIds?: string[];
+            results?: Array<{ id: string; status: string }>;
           };
-          results?: Array<{ id: string; status: string }>;
-        };
-        if (!res.ok || !json.counts) {
-          setActionError(labels.bulkActionFailed);
-          return;
+          if (!res.ok || !json.counts) {
+            setActionError(labels.bulkActionFailed);
+            return;
+          }
+          succeeded += json.counts.succeeded;
+          failed += json.counts.failed;
+          skipped += json.counts.skipped;
+          remaining = json.counts.remaining;
+          failedIds.push(
+            ...(json.results ?? [])
+              .filter((row) => row.status === "failed")
+              .map((row) => row.id),
+          );
+          const nextIds = json.remainingIds ?? [];
+          if (nextIds.length === 0) break;
+          ids = nextIds;
         }
         setBulkResult({
           action,
-          succeeded: json.counts.succeeded,
-          failed: json.counts.failed,
-          skipped: json.counts.skipped,
-          remaining: json.counts.remaining,
-          failedIds: (json.results ?? [])
-            .filter((row) => row.status === "failed")
-            .map((row) => row.id),
+          succeeded,
+          failed,
+          skipped,
+          remaining,
+          failedIds,
         });
         setBulkPreview(null);
         await load();

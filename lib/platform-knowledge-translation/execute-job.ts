@@ -1,9 +1,14 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
-import { resolveArticleVariantLocale } from "@/lib/platform-knowledge-evolution/admin/article-locale";
+import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import type { KnowledgeArticle } from "@/lib/platform-knowledge-evolution/types";
-import { resolveKnowledgeTranslationIdentityKey, resolveSourceRevision } from "./identity";
+import {
+  knowledgeTranslationUnitKey,
+  listPendingKnowledgeTranslationUnits,
+  translationTargetExists,
+} from "./execute-batch";
+import { resolveSourceRevision } from "./identity";
 import { mockTranslateKnowledgeUnit } from "./mock-provider";
 import { translateKnowledgeUnitWithProvider } from "./provider";
 import type {
@@ -13,6 +18,7 @@ import type {
 import { validateTranslatedKnowledgeFields } from "./quality";
 
 export const KNOWLEDGE_TRANSLATION_MAX_UNITS_PER_START = 20;
+export const KNOWLEDGE_TRANSLATION_START_BUDGET_MS = 45_000;
 
 export type KnowledgeTranslationUnitResult = {
   identityKey: string;
@@ -36,17 +42,10 @@ export function isKnowledgeTranslationMockAllowed(): boolean {
   return url.includes("auedugihkduoaikfusqe");
 }
 
-export async function executeKnowledgeTranslationJob(input: {
-  supabase: SupabaseClient;
-  job: KnowledgeTranslationJobSnapshot;
-  mode: "mock" | "provider";
-}): Promise<{
-  results: KnowledgeTranslationUnitResult[];
-  completed: number;
-  failed: number;
-  skipped: number;
-}> {
-  const { data, error } = await input.supabase.rpc("get_knowledge_evolution_center", {
+async function loadCenterArticles(
+  supabase: SupabaseClient,
+): Promise<KnowledgeArticle[]> {
+  const { data, error } = await supabase.rpc("get_knowledge_evolution_center", {
     p_filters: {},
   });
   if (error) {
@@ -54,22 +53,59 @@ export async function executeKnowledgeTranslationJob(input: {
   }
   const parsed = parseKnowledgeEvolutionCenter(data);
   if (!parsed) throw new Error("invalid_response");
+  return parsed.articles;
+}
 
-  const units = input.job.plan.units.filter(
-    (unit) => unit.action === "translate" || unit.action === "refresh_outdated" || unit.action === "retry_failed",
+export async function executeKnowledgeTranslationJob(input: {
+  supabase: SupabaseClient;
+  job: KnowledgeTranslationJobSnapshot;
+  mode: "mock" | "provider";
+  excludeKeys?: readonly string[];
+}): Promise<{
+  results: KnowledgeTranslationUnitResult[];
+  completed: number;
+  failed: number;
+  skipped: number;
+  remaining: number;
+}> {
+  const startedAt = Date.now();
+  const excludeKeys = new Set(
+    (input.excludeKeys ?? []).map((value) => value.trim().toLowerCase()).filter(Boolean),
   );
-  const batch = units.slice(0, KNOWLEDGE_TRANSLATION_MAX_UNITS_PER_START);
   const results: KnowledgeTranslationUnitResult[] = [];
+  let articles = await loadCenterArticles(input.supabase);
 
-  for (const unit of batch) {
-    results.push(await executeUnit(input.supabase, parsed.articles, unit, input.mode));
+  while (Date.now() - startedAt < KNOWLEDGE_TRANSLATION_START_BUDGET_MS) {
+    const pending = listPendingKnowledgeTranslationUnits({
+      units: input.job.plan.units,
+      articles,
+      excludeKeys,
+    });
+    if (pending.length === 0) break;
+
+    const batch = pending.slice(0, KNOWLEDGE_TRANSLATION_MAX_UNITS_PER_START);
+    for (const unit of batch) {
+      const result = await executeUnit(input.supabase, articles, unit, input.mode);
+      results.push(result);
+      if (result.status === "failed" || result.status === "conflict") {
+        excludeKeys.add(knowledgeTranslationUnitKey(unit));
+      }
+    }
+    articles = await loadCenterArticles(input.supabase);
   }
+
+  const remaining = listPendingKnowledgeTranslationUnits({
+    units: input.job.plan.units,
+    articles,
+    excludeKeys,
+  }).length;
 
   return {
     results,
     completed: results.filter((row) => row.status === "saved_draft").length,
     failed: results.filter((row) => row.status === "failed").length,
     skipped: results.filter((row) => row.status === "skipped" || row.status === "conflict").length,
+    remaining,
   };
 }
 
@@ -99,20 +135,14 @@ async function executeUnit(
     };
   }
 
-  const existing = articles.find((article) => {
-    const locale = resolveArticleVariantLocale(article);
-    return (
-      locale === unit.targetLocale &&
-      resolveKnowledgeTranslationIdentityKey(article) === unit.identityKey
-    );
-  });
-  if (existing && unit.action === "translate") {
+  if (unit.action === "translate" && translationTargetExists(articles, unit)) {
+    const existing = articles.find((article) => translationTargetExists([article], unit));
     return {
       identityKey: unit.identityKey,
       targetLocale: unit.targetLocale,
       status: "skipped",
       error: "target_already_exists",
-      draftArticleId: existing.id,
+      draftArticleId: existing?.id,
       mock: mode === "mock",
     };
   }
@@ -159,14 +189,16 @@ async function executeUnit(
     };
   }
 
-  const { error } = await supabase.rpc("record_knowledge_evolution_action", {
+  const slug = translationSlug(unit.kind, unit.identityKey, unit.targetLocale);
+  const { data, error } = await supabase.rpc("record_knowledge_evolution_action", {
     p_payload: {
       action: "create_article",
       title,
       summary: body,
       source: source.source,
-      slug: translationSlug(unit.kind, unit.identityKey, unit.targetLocale),
+      slug,
       locale: unit.targetLocale,
+      locales: [...listAuthoritativeEnabledLocalesForFaq()],
       external_id: translationExternalId(unit.identityKey, unit.targetLocale),
       category_key: source.category_key ?? null,
       subcategory_key: source.subcategory_key ?? null,
@@ -190,10 +222,14 @@ async function executeUnit(
     };
   }
 
+  const parsed = parseKnowledgeEvolutionCenter(data);
+  const draft = parsed?.articles.find((article) => article.slug === slug);
+
   return {
     identityKey: unit.identityKey,
     targetLocale: unit.targetLocale,
     status: "saved_draft",
+    draftArticleId: draft?.id,
     mock: mode === "mock",
   };
 }

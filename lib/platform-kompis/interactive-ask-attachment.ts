@@ -123,13 +123,25 @@ export async function attachInteractiveKompisAsk(input: {
   }
 
   if (input.scope.workspace === "app" && looksLikeCalendarAsk(input.message, input.pathname)) {
-    components.push(
-      await loadAuthorizedCalendarComponent({
-        supabase: input.supabase,
-        t: input.t,
-        locale: input.scope.locale,
-      }),
-    );
+    if (!input.scope.organizationId) {
+      const title = input.t("platform.platformKompis.assistant.calendarTitle");
+      components.push({
+        type: "calendar",
+        title,
+        state: "unavailable",
+        timezone: resolveKompisTrustedTimeZone(input.scope.locale),
+        events: [],
+        href: sanitizeKompisComponentHref(MEETINGS_HREF),
+      });
+    } else {
+      components.push(
+        await loadAuthorizedCalendarComponent({
+          supabase: input.supabase,
+          t: input.t,
+          locale: input.scope.locale,
+        }),
+      );
+    }
   }
 
   const gallery = buildAuthorizedGalleryComponent({
