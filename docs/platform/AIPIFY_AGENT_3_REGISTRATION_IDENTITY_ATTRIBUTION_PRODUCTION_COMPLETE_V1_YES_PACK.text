@@ -1,26 +1,38 @@
 AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK
 Owner: Agent 3
-This pack is a status record. It is not an owner YES.
+This pack is a request only. It is not an owner YES.
 
-Protected SQL is not applied to Production.
-V3 Staging YES from 20.12.2026 has been used for Free V3, Employee V3, and Growth V3.
-Seller Invite V2 was not reapplied.
+Protected SQL is not applied to Production. Staging first, then a separate Production YES.
+This instruction authorizes neither Production SQL nor new protected SQL apply.
 
-Staging functional result:
-- Seller Invite V2: PASS, preserved
-- Employee invitation setup accept V3: PASS
-- Published APP growth recommendations V3: PASS
-- Direct free Aipify customer V3: FAIL on existing uninitialized website_kompis rows
-
-A consolidated Production YES pack is not issued.
-Free V3 did not provision a real Free license when an existing uninitialized module row was already present.
-Production YES remains blocked until a corrected Free candidate passes Staging, including uninitialized module rows, while preserving quotas, paid entitlements, and administrative restrictions.
-
-Candidate commit used for the applied V3 files: a2abcb3ad2e2844175dd99c7e036267299887d77
-YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V3 SHA256: 21a6d9815afa82d661b0d5b658a6c075703db9bce060fbdd938f357f57dc19bc
+Frozen Staging PASS candidates. Not rewritten and not re-requested:
+YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2 SHA256: 001f7d3dd3437c091280c7653b310ada42fe13fb8312b3ee5e2bf1a4c6de694a
 YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V3 SHA256: 516e8a846e5890b98c1ebe9d9be0f4b4afea7c9c9827430da7aae685d1d464aa
 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V3 SHA256: 221d4eb2f9cbd3d65cce2cb85c26a03ada83fb415cca262ec44622b568b3b3af
-YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2 SHA256: 001f7d3dd3437c091280c7653b310ada42fe13fb8312b3ee5e2bf1a4c6de694a
+
+Free V4 Staging YES requested for the remaining Free license writer only.
+Candidate commit: a9c309e22d3bc8d4700d8b69e5208f76b77045bb
+
+1. Direct free Aipify customer and Kompis Web Free license V4
+YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4
+Forward: supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.sql
+SHA256: 270052cab6260b8dad7e4e1baaf4755df7cf853fc34b5ef9c9809bc86976fe9e
+Link: https://github.com/aipify-project/aipify-platform/blob/a9c309e22d3bc8d4700d8b69e5208f76b77045bb/supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.sql
+Verify: supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.verify.sql
+SHA256: 8a63f44d04eb3ec2e76632b5df314bb3e8e74795463fc889d4f680d0d7584309
+Link: https://github.com/aipify-project/aipify-platform/blob/a9c309e22d3bc8d4700d8b69e5208f76b77045bb/supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.verify.sql
+Recovery: supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.recovery.sql
+SHA256: 6bd97637a1de023ab265e3ab7e21bd89074b3fddbc65e94ca24bedac0c1757b9
+Link: https://github.com/aipify-project/aipify-platform/blob/a9c309e22d3bc8d4700d8b69e5208f76b77045bb/supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.recovery.sql
+Effect: new customers without a website_kompis row receive the first Free license and quota 150. Eligible uninitialized rows receive the same first Free plan in place. Eligibility uses canonical commercial and entitlement history. A NULL plan alone is not eligibility. Existing quota is never reset. Paid, trial, Lifetime, disabled, suspended, revoked, and other protected entitlements stay unchanged. V3 lifecycle protections remain. Recovery restores the V3 writer currently applied on Staging.
+Superseded V3 forward SHA256: 21a6d9815afa82d661b0d5b658a6c075703db9bce060fbdd938f357f57dc19bc
+
+Production NULL-plan classification used for this candidate:
+- First row: protected Lifetime commercial entitlement. Not Free eligible.
+- Second row: no paid, trial, or Lifetime history. Eligible for first Free initialization after Staging YES and later Production YES.
+
+A consolidated Production activation pack is not issued.
+It is prepared only after Free V4 Staging functional PASS, covering Seller Invite V2, Employee V3, Growth V3, and Free V4.
 
 Still outstanding from earlier Agent 1 / Agent 2 packs, not re-requested as new Agent 3 tokens:
 - public checkout activation store
