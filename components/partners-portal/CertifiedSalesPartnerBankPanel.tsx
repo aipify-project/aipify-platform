@@ -75,6 +75,7 @@ export function CertifiedSalesPartnerBankPanel({
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [fieldError, setFieldError] = useState<{ field: string; text: string } | null>(null);
+  const [partnerMissing, setPartnerMissing] = useState(false);
 
   const draft: BankDraft = { accountHolder, country, currency, iban, swiftBic };
   const dirty = bankDraftIsDirty(saved, draft);
@@ -104,12 +105,16 @@ export function CertifiedSalesPartnerBankPanel({
       const body = await res.json().catch(() => null);
       if (res.status === 503 || (body && body.backend_ready === false)) {
         setProfile(null);
+        setPartnerMissing(false);
         setPhase("unavailable");
         return;
       }
       if (!res.ok) {
+        const errorCode = body && typeof body.error === "string" ? body.error : "";
+        const missingPartner = res.status === 404 || errorCode === "partner_not_found";
         setProfile(null);
-        setPhase("error");
+        setPartnerMissing(missingPartner);
+        setPhase(missingPartner ? "unavailable" : "error");
         return;
       }
       const view = parseProfile(body);
@@ -125,9 +130,11 @@ export function CertifiedSalesPartnerBankPanel({
       setCurrency(nextSaved.currency);
       setIban("");
       setSwiftBic("");
+      setPartnerMissing(false);
       setPhase("ready");
     } catch {
       setProfile(null);
+      setPartnerMissing(false);
       setPhase("error");
     }
   }, []);
@@ -180,11 +187,18 @@ export function CertifiedSalesPartnerBankPanel({
       const body = await res.json().catch(() => null);
       if (res.status === 503 || (body && body.backend_ready === false)) {
         setNotice({ tone: "error", text: bankSaveStatusMessage("unavailable", labels) });
+        setPartnerMissing(false);
         setPhase("unavailable");
         return;
       }
       if (!res.ok) {
         const code = body && typeof body.error === "string" ? body.error : "";
+        if (res.status === 404 || code === "partner_not_found") {
+          setNotice({ tone: "error", text: labels.partnerMissing });
+          setPartnerMissing(true);
+          setPhase("unavailable");
+          return;
+        }
         setNotice({ tone: "error", text: labels.fieldErrors[code] ?? bankSaveStatusMessage("error", labels) });
         return;
       }
@@ -216,15 +230,21 @@ export function CertifiedSalesPartnerBankPanel({
       {phase === "unavailable" || phase === "error" ? (
         <div className="space-y-3" role="status">
           <p className="text-sm text-[#64748B]">
-            {phase === "unavailable" ? labels.unavailable : labels.loadError}
+            {phase === "unavailable"
+              ? partnerMissing
+                ? labels.partnerMissing
+                : labels.unavailable
+              : labels.loadError}
           </p>
-          <button
-            type="button"
-            onClick={() => void load()}
-            className="inline-flex min-h-11 items-center rounded-xl border border-[#E8E4F2] px-4 text-sm font-semibold text-[#1E293B]"
-          >
-            {labels.retry}
-          </button>
+          {partnerMissing ? null : (
+            <button
+              type="button"
+              onClick={() => void load()}
+              className="inline-flex min-h-11 items-center rounded-xl border border-[#E8E4F2] px-4 text-sm font-semibold text-[#1E293B]"
+            >
+              {labels.retry}
+            </button>
+          )}
         </div>
       ) : null}
 

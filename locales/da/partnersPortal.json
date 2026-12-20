@@ -1256,6 +1256,7 @@
       "saved": "Bankoplysninger gemt. Kun en maskeret reference vises bagefter.",
       "error": "Bankoplysninger kunne ikke gemmes. Tjek felterne og prøv igen.",
       "unavailable": "Sikker banklagring er ikke tilgængelig i dette miljø endnu. Intet blev gemt.",
+      "partnerMissing": "Bankoplysninger til udbetaling kan ikke gemmes, før denne sælgerkonto er klar. Intet blev gemt.",
       "maskedLabel": "Gemt (maskeret)",
       "noneSaved": "Ingen bankoplysninger til udbetaling er gemt endnu.",
       "retry": "Prøv igen",

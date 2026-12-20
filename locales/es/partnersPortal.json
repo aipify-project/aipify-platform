@@ -1107,6 +1107,7 @@
       "saved": "Datos bancarios guardados. Después solo se muestra una referencia enmascarada.",
       "error": "No se pudieron guardar los datos bancarios. Revise los campos e inténtelo de nuevo.",
       "unavailable": "El almacenamiento bancario seguro aún no está disponible en este entorno. No se guardó nada.",
+      "partnerMissing": "Los datos bancarios de pago no se pueden guardar hasta que esta cuenta de vendedor esté lista. No se guardó nada.",
       "maskedLabel": "Guardado (enmascarado)",
       "noneSaved": "Aún no hay datos bancarios de pago guardados.",
       "retry": "Reintentar",
