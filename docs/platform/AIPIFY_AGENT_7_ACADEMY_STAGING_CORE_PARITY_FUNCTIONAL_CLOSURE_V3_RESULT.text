@@ -39,6 +39,14 @@ Owner quoted:
   YES_STAGING_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1
   YES_PRODUCTION_ACADEMY_COMBINED_PARITY_DUAL_GATE_V1
 
+Owner later accepted Production activation and instructed:
+  do not reapply SQL or create additional Production test accounts
+  coordinate Academy and product-specific sales rights with Agent 1
+  preserve existing certifications and canonical questions
+  wait for Agent 2 cleanup and Agent 3 registration activation
+  before consolidated owner E2E
+  no additional protected SQL is authorized
+
 Staging V3 SQL was applied with the approved checksums. VERIFY passed.
 Staging functional E2E passed seed-stop, category, general course,
 publish, APP learner catalog, enroll/complete, notification retry, and
@@ -712,4 +720,44 @@ Gate status this pass:
 Do not restore or delete the named live test registration.
 Agent 7 does not delete by email or ID.
 
+OVERALL_COMPLETE=false.
+
+================================================================================
+12. PRODUCTION ACTIVATION ACCEPTED — AGENT 1 COORDINATION, WAIT
+================================================================================
+Owner accepted Production activation.
+No SQL reapplied. No additional Production test accounts. No additional
+protected SQL.
+
+Coordination note:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_AGENT1_PRODUCT_SALES_RIGHTS_COORDINATION.text
+
+Readonly Production Core qbcqoixhrvhnuwphefvw after acceptance:
+  combined VERIFY still true
+  canonical tracks 3 · canonical questions 65
+  passed product certification rows 1, preserved on a suspended CSP relation
+  growth profiles 1 · pending public application 1
+  pending applicant auth last8 91f33dae has no CSP partner
+  partner_status certification_required · certification_status pending
+  linked registry row cancelled and marked removed
+  CSP partners 3 suspended · 0 selling
+  open exam sessions 0
+  Academy sync does not change partner_status
+  Agent 1 decide writes partner_status and does not write certification_status
+  Agent 1 public-link resolve still requires live certification, selling
+  CSP status, and a passed product certificate
+  sales remain closed
+
+Ordinary dual-gate unit tests PASS.
+Academy learner identity contract tests PASS.
+
+Program dual gate is not product-specific sale.
+Product links stay closed until approval, live certification, live
+registry, selling CSP status, and a partner-bound passed product
+certificate are all present. Academy bind does not create a CSP partner.
+
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+OWNER_E2E=BLOCKED
+  waiting for Agent 2 cleanup and Agent 3 registration activation
+  before consolidated owner E2E
 OVERALL_COMPLETE=false.
