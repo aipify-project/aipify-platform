@@ -1719,7 +1719,7 @@
     "title": "Centrum obecności",
     "subtitle": "Profesjonalne zapewnienie, że Aipify monitoruje zatwierdzone systemy i przygotowuje zalecenia.",
     "loading": "Aipify przygotowuje Twoją przestrzeń roboczą…",
-    "empty": "Obecność pojawi się jako Aipify wspiera organizację.",
+    "empty": "Aktywność obecności pojawi się, gdy Aipify będzie wspierać organizację.",
     "statusTitle": "Status obecności",
     "statusActive": "Aktywność monitorująca.",
     "statusDescription": "Aipify obserwuje zatwierdzone systemy i przygotowuje zalecenia.",
@@ -1730,7 +1730,7 @@
       "healthScore": "Ocena stanu zdrowia",
       "recommendations": "Zalecenia aktywne",
       "pendingActions": "Działania w toku",
-      "companionStatus": "Status partnera"
+      "companionStatus": "Status Buddy"
     },
     "sections": {
       "briefing": "Briefing wykonawczy",
@@ -1738,9 +1738,9 @@
       "feed": "Aktualizacje"
     },
     "noEvents": "Jeszcze nie było żadnych wydarzeń.",
-    "executiveCenter": "Open Executive Centrum",
-    "desktopCompanion": "Name",
-    "commandCenter": "Open Executive Centrum",
+    "executiveCenter": "Otwórz centrum zarządcze",
+    "desktopCompanion": "Buddy na pulpicie",
+    "commandCenter": "Otwórz centrum zarządcze",
     "categories": {
       "support": "Wsparcie",
       "automation": "Automatyzacja",

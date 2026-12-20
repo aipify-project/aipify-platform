@@ -1845,24 +1845,24 @@
     },
     "successCenter": {
       "title": "Success Center",
-      "subtitle": "Understand adoption, engagement, risk indicators, and opportunities to get more value from Aipify.",
-      "loading": "Aipify is analyzing your organization's success indicators…",
+      "subtitle": "Відстежуйте впровадження, залученість і стан організації — з чіткими наступними кроками, щоб отримати більше цінності від Aipify.",
+      "loading": "Aipify переглядає показники успіху вашої організації…",
       "emptyTitle": "Success insights are building",
-      "emptyBody": "Aipify will begin generating success insights as your organization becomes active.",
+      "emptyBody": "Aipify почне формувати висновки про успіх, коли організація стане активною. Почніть з онбордингу, щоб закласти основу.",
       "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
       "sections": {
-        "overview": "Health Overview",
+        "overview": "Огляд",
         "recommendations": "Recommendations",
-        "timeline": "Success Timeline",
+        "timeline": "Хронологія",
         "growth": "Growth Opportunities",
-        "adoption": "Adoption Insights",
-        "factors": "Health Factors"
+        "adoption": "Впровадження",
+        "factors": "Чинники успіху"
       },
       "overview": {
-        "healthScore": "Customer Health Score",
-        "adoptionScore": "Adoption Score",
-        "engagementScore": "Team Engagement Score",
-        "utilizationScore": "Feature Utilization Score",
+        "healthScore": "Оцінка стану організації",
+        "adoptionScore": "Оцінка впровадження",
+        "engagementScore": "Оцінка залученості",
+        "utilizationScore": "Оцінка використання",
         "healthStatus": "Health status",
         "riskLevel": "Risk level",
         "advisory": "Scores and indicators are advisory. Use them alongside human judgment when planning next steps."
@@ -1877,7 +1877,7 @@
         "low": "Low",
         "moderate": "Moderate",
         "elevated": "Elevated",
-        "high": "High"
+        "high": "Високий"
       },
       "recommendations": {
         "inviteTeam": "Invite additional team members to improve collaboration and adoption.",
@@ -1897,27 +1897,27 @@
       },
       "adoption": {
         "activeUsers": "Active users (14 days)",
-        "packsUsed": "Business Packs in use",
+        "packsUsed": "Business Packs у використанні",
         "integrationsUsed": "Integrations connected",
-        "unusedCapabilities": "Unused capability slots"
+        "unusedCapabilities": "Невикористані можливості"
       },
       "factors": {
-        "activeUsers": "Active users",
-        "teamSize": "Team size",
-        "businessPacks": "Business Packs installed",
+        "activeUsers": "Активні користувачі",
+        "teamSize": "Розмір команди",
+        "businessPacks": "Встановлені Business Packs",
         "integrations": "Integrations connected",
         "openSupport": "Open support requests",
         "pendingApprovals": "Pending approvals",
         "openFollowUps": "Open follow-ups"
       },
       "faq": {
-        "title": "Success Center FAQ",
-        "whatIs": "What is the Success Center?",
-        "whatIsAnswer": "The Success Center helps organizations understand adoption, engagement and opportunities to get more value from Aipify.",
-        "healthScore": "How is the Health Score calculated?",
-        "healthScoreAnswer": "The Health Score is based on organizational activity, engagement, adoption patterns and operational indicators available within Aipify.",
-        "predictRisk": "Can Aipify predict organizational risk?",
-        "predictRiskAnswer": "Aipify provides recommendations and risk indicators based on available information, but final decisions should always involve human judgment."
+        "title": "Поширені запитання Центру успіху",
+        "whatIs": "Що таке Центр успіху?",
+        "whatIsAnswer": "Центр успіху допомагає організаціям зрозуміти впровадження, залученість і можливості отримати більше цінності від Aipify.",
+        "healthScore": "Як розраховується оцінка стану?",
+        "healthScoreAnswer": "Оцінка стану базується на організаційній активності, залученості, моделях впровадження та операційних показниках, доступних в Aipify.",
+        "predictRisk": "Чи може Aipify передбачити організаційний ризик?",
+        "predictRiskAnswer": "Aipify надає рекомендації та показники ризику на основі доступної інформації, але остаточні рішення завжди мають враховувати людське судження."
       }
     },
     "gettingStarted": {
@@ -4243,17 +4243,17 @@
       }
     },
     "customerSuccess": {
-      "title": "Customer Success",
-      "subtitle": "Continuously improve adoption, platform utilization and return on investment from Aipify.",
-      "loading": "Aipify is reviewing your organization's success journey…",
+      "title": "Робочий простір успіху клієнтів",
+      "subtitle": "Плануйте ініціативи впровадження, відстежуйте вимірювані результати та зміцнюйте довгострокову цінність Aipify в усій організації.",
+      "loading": "Aipify переглядає робочий простір успіху клієнтів вашої організації…",
       "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
       "emptyTitle": "Your customer success journey has not started yet.",
       "emptyBody": "Aipify helps organizations continuously improve and maximize business value.",
-      "emptyCta": "Begin Success Journey",
+      "emptyCta": "Почати шлях успіху",
       "accessDenied": "You do not have permission to access Customer Success.",
       "filters": {
         "search": "Search success insights…",
-        "category": "Adoption category",
+        "category": "Категорія",
         "priority": "Priority",
         "successStatus": "Success status",
         "periodFrom": "Period from",
@@ -4261,19 +4261,19 @@
         "all": "All"
       },
       "dashboard": {
-        "adoptionScore": "Adoption Score",
+        "adoptionScore": "Оцінка впровадження",
         "utilizationScore": "Utilization Score",
         "recommendedActions": "Recommended Actions",
         "recentlyImproved": "Recently Improved Areas",
         "areasAttention": "Areas Requiring Attention",
-        "milestonesAchieved": "Success Milestones Achieved",
-        "upcomingOpportunities": "Upcoming Success Opportunities",
+        "milestonesAchieved": "Досягнуті етапи успіху",
+        "upcomingOpportunities": "Майбутні можливості успіху",
         "personalProgress": "Personal progress"
       },
       "scores": {
         "learningCompletion": "Learning Completion",
-        "featureAdoption": "Feature Adoption",
-        "userEngagement": "User Engagement",
+        "featureAdoption": "Впровадження функцій",
+        "userEngagement": "Залученість користувачів",
         "operationalMaturity": "Operational Maturity",
         "securityCompletion": "Security Completion",
         "integrationUsage": "Integration Usage"
@@ -4295,21 +4295,21 @@
         "transformational": "Transformational"
       },
       "insights": {
-        "title": "Adoption Insights",
+        "title": "Висновки щодо впровадження",
         "frequentlyUsed": "Features frequently used",
         "rarelyUsed": "Features rarely used",
-        "highEngagement": "Teams with high engagement",
+        "highEngagement": "Команди з високою залученістю",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
         "securityRecommendations": "Security recommendations"
       },
       "timeline": {
-        "title": "Success Timeline"
+        "title": "Хронологія успіху"
       },
       "team": {
-        "title": "Team adoption reporting",
+        "title": "Звіт про впровадження команди",
         "teamCount": "Team members",
-        "twoFaAdoption": "2FA adoption",
+        "twoFaAdoption": "Впровадження 2FA",
         "learningCompletions": "Learning completions"
       },
       "recommendations": {
@@ -4327,27 +4327,27 @@
         "highImpact": "High Impact"
       },
       "faq": {
-        "title": "Customer Success FAQ",
-        "whatIs": "What is the Customer Success Center?",
-        "whatIsAnswer": "The Customer Success Center helps organizations improve adoption, strengthen maturity and maximize the value they receive from Aipify.",
-        "autoImprove": "Can Aipify improve adoption automatically?",
-        "autoImproveAnswer": "No. Aipify provides recommendations and insights, while organizations remain responsible for implementation.",
-        "whyAdoption": "Why is adoption important?",
-        "whyAdoptionAnswer": "Organizations that successfully adopt technology typically realize greater operational efficiency, stronger engagement and higher long-term value."
+        "title": "Поширені запитання щодо успіху клієнтів",
+        "whatIs": "Що таке центр успіху клієнтів?",
+        "whatIsAnswer": "Центр успіху клієнтів допомагає організаціям покращувати впровадження, зміцнювати зрілість і максимізувати цінність від Aipify.",
+        "autoImprove": "Чи може Aipify автоматично покращити впровадження?",
+        "autoImproveAnswer": "Ні. Aipify надає рекомендації та висновки, а організації залишаються відповідальними за впровадження.",
+        "whyAdoption": "Чому впровадження важливе?",
+        "whyAdoptionAnswer": "Організації, які успішно впроваджують технології, зазвичай досягають вищої операційної ефективності, сильнішої залученості та більшої довгострокової цінності."
       }
     },
     "customerHealth": {
       "title": "Customer Health",
-      "subtitle": "Understand your relationship with Aipify, monitor engagement signals, and strengthen long-term success.",
-      "loading": "Aipify is reviewing your customer health indicators…",
+      "subtitle": "Стежте за станом, впровадженням і залученістю організації — з чіткими порадами, що покращити далі.",
+      "loading": "Aipify переглядає показники стану вашої організації…",
       "principle": "Health indicators are guidance tools — not judgments. Recommendations remain advisory.",
-      "emptyTitle": "No customer health insights are available yet.",
-      "emptyBody": "Aipify helps organizations strengthen engagement and maximize long-term success.",
-      "emptyCta": "Review Customer Health",
+      "emptyTitle": "Висновки про стан організації формуються",
+      "emptyBody": "Aipify покаже висновки про стан організації, коли робочий простір стане активним. Почніть із розділу Початок роботи, щоб закласти основу.",
+      "emptyCta": "Переглянути стан клієнтів",
       "accessDenied": "You do not have permission to access Customer Health.",
       "filters": {
         "search": "Search health insights…",
-        "category": "Health category",
+        "category": "Категорія стану",
         "priority": "Priority",
         "trend": "Trend direction",
         "periodFrom": "Period from",
@@ -4355,48 +4355,48 @@
         "all": "All"
       },
       "dashboard": {
-        "overallHealth": "Overall Health Score",
-        "engagement": "Engagement Score",
+        "overallHealth": "Загальна оцінка стану",
+        "engagement": "Оцінка залученості",
         "supportSatisfaction": "Support Satisfaction Score",
-        "adoption": "Adoption Score",
+        "adoption": "Оцінка впровадження",
         "learningCompletion": "Learning Completion Score",
         "relationshipTrend": "Relationship Trend",
         "openRecommendations": "Open Recommendations",
-        "healthStatus": "Health Status"
+        "healthStatus": "Статус стану"
       },
       "indicators": {
-        "title": "Health Indicators",
-        "platformEngagement": "Platform engagement",
+        "title": "Показники стану",
+        "platformEngagement": "Залученість на платформі",
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
-        "adoptionProgress": "Adoption progress",
+        "adoptionProgress": "Прогрес впровадження",
         "securityCompletion": "Security completion",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },
       "engagement": {
-        "title": "Engagement Insights",
+        "title": "Висновки щодо залученості",
         "activeTeams": "Active teams",
         "departmentsSupport": "Departments requiring support",
         "underutilized": "Underutilized capabilities",
-        "positiveMomentum": "Positive momentum indicators",
+        "positiveMomentum": "Показники позитивної динаміки",
         "decliningActivity": "Areas with declining activity"
       },
       "support": {
-        "title": "Support Insights",
+        "title": "Висновки щодо підтримки",
         "openRequests": "Open support requests",
         "resolvedRequests": "Resolved requests",
         "resolutionTrend": "Average resolution trend",
         "satisfaction": "Satisfaction feedback",
         "selfService": "Self-service utilization",
-        "knowledgeEngagement": "Knowledge Center engagement"
+        "knowledgeEngagement": "Використання центру знань"
       },
       "timeline": {
         "title": "Relationship Timeline"
       },
       "team": {
-        "title": "Departmental health insights",
-        "engagement": "Engagement score",
+        "title": "Висновки про стан підрозділів",
+        "engagement": "Оцінка залученості",
         "learning": "Learning participation"
       },
       "statuses": {
@@ -4424,16 +4424,16 @@
         "exploreBusinessPacks": "Explore recommended Business Packs.",
         "encourageAssignedLearning": "Encourage completion of assigned learning.",
         "activateSecurityProtections": "Activate additional security protections.",
-        "conductQuarterlyReview": "Conduct quarterly success reviews."
+        "conductQuarterlyReview": "Проводьте щоквартальні огляди успіху."
       },
       "faq": {
-        "title": "Customer Health FAQ",
-        "whatIs": "What is Customer Health?",
-        "whatIsAnswer": "Customer Health provides organizations with visibility into adoption, engagement and support indicators that may influence long-term success.",
-        "goodCustomer": "Does Aipify decide whether we are a good customer?",
-        "goodCustomerAnswer": "No. Health indicators are designed to provide guidance and identify opportunities for improvement.",
-        "improveOutcomes": "Can Customer Health improve outcomes?",
-        "improveOutcomesAnswer": "Customer Health can highlight trends and recommendations that help organizations strengthen adoption and engagement over time."
+        "title": "Поширені запитання щодо стану клієнтів",
+        "whatIs": "Що таке стан клієнтів?",
+        "whatIsAnswer": "Стан клієнтів дає організаціям видимість показників впровадження, залученості та підтримки, які можуть впливати на довгостроковий успіх.",
+        "goodCustomer": "Чи вирішує Aipify, чи ми хороший клієнт?",
+        "goodCustomerAnswer": "Ні. Показники стану призначені для орієнтиру та виявлення можливостей покращення.",
+        "improveOutcomes": "Чи може стан клієнтів покращити результати?",
+        "improveOutcomesAnswer": "Стан клієнтів може підсвітити тенденції та рекомендації, які допомагають організаціям зміцнювати впровадження і залученість з часом."
       }
     },
     "momentum": {

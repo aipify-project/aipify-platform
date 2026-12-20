@@ -105,40 +105,40 @@
     "transformationChangeCenterLink": "Transformations- och förändringscenter"
   },
   "presence": {
-    "title": "Presence center",
-    "subtitle": "What Aipify has been doing while you focus on your business.",
-    "loading": "Förbereder presence activity overview…",
-    "empty": "Presence activity will appear as Aipify works in the background.",
+    "title": "Närvarocenter",
+    "subtitle": "Professionell bekräftelse på att Aipify övervakar godkända system och förbereder rekommendationer.",
+    "loading": "Aipify förbereder din arbetsyta…",
+    "empty": "Närvaroaktivitet visas när Aipify stöder organisationen.",
     "sections": {
-      "briefing": "Morning briefing",
+      "briefing": "Ledningsbriefing",
       "timeline": "Aktivitetstidslinje",
       "feed": "Verkställande uppdateringar"
     },
-    "noEvents": "Inga närvarohändelser än. ~",
-    "commandCenter": "Open Command Center",
+    "noEvents": "Inga närvarohändelser ännu.",
+    "commandCenter": "Öppna ledningscenter",
     "categories": {
       "support": "Kundservice",
-      "automation": "Automation",
-      "approval": "Approval",
-      "health": "Health",
-      "update": "Update",
-      "presence": "Presence",
-      "skill": "Skill"
+      "automation": "Automatisering",
+      "approval": "Godkännande",
+      "health": "Hälsa",
+      "update": "Uppdatering",
+      "presence": "Närvaro",
+      "skill": "Färdighet"
     },
-    "statusTitle": "Närvaro Status",
-    "statusActive": "Övervaka aktivt.",
+    "statusTitle": "Närvarostatus",
+    "statusActive": "Övervakar aktivt.",
     "statusDescription": "Aipify observerar godkända system och förbereder rekommendationer.",
-    "lastUpdated": "Senast uppdaterad |",
+    "lastUpdated": "Senast uppdaterad",
     "lastUpdatedValue": "2 minuter sedan",
-    "companionActive": "Active",
+    "companionActive": "Aktiv",
     "metrics": {
-      "healthScore": "System Health Score",
+      "healthScore": "Systemhälsopoäng",
       "recommendations": "Aktiva rekommendationer",
       "pendingActions": "Väntande åtgärder",
-      "companionStatus": "Kompanjon Status"
+      "companionStatus": "Kompis-status"
     },
-    "executiveCenter": "Öppna Executive Center",
-    "desktopCompanion": "Desktop Kompis"
+    "executiveCenter": "Öppna ledningscenter",
+    "desktopCompanion": "Skrivbords-Kompis"
   },
   "recommendations": {
     "title": "Recommendations",

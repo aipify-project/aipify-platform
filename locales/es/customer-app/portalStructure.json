@@ -692,26 +692,26 @@
     },
     "successCenter": {
       "title": "Centro de éxito",
-      "subtitle": "Understand adoption, engagement, risk indicators, and opportunities to get more value from Aipify.",
-      "loading": "Aipify is analyzing your organization's success indicators…",
+      "subtitle": "Sigue la adopción, el compromiso y la salud de la organización, con próximos pasos claros para obtener más valor de Aipify.",
+      "loading": "Aipify está revisando los indicadores de éxito de su organización…",
       "emptyTitle": "Las ideas de éxito están construyendo",
-      "emptyBody": "Aipify will begin generating success insights as your organization becomes active.",
+      "emptyBody": "Aipify comenzará a generar información de éxito cuando su organización esté activa. Empiece por la incorporación para establecer su base.",
       "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
       "sections": {
-        "overview": "Health Overview",
+        "overview": "Resumen",
         "recommendations": "Recomendaciones",
-        "timeline": "Success Timeline",
+        "timeline": "Cronología",
         "growth": "Oportunidades de crecimiento",
-        "adoption": "Adoption Insights",
-        "factors": "Health Factors",
+        "adoption": "Adopción",
+        "factors": "Factores de éxito",
         "understandingScore": "Comprender tu puntuación",
         "completedRecommendations": "Recomendaciones completas"
       },
       "overview": {
-        "healthScore": "Customer Health Score",
-        "adoptionScore": "Adoption Score",
-        "engagementScore": "Team Engagement Score",
-        "utilizationScore": "Feature Utilization Score",
+        "healthScore": "Puntuación de salud de la organización",
+        "adoptionScore": "Puntuación de adopción",
+        "engagementScore": "Puntuación de compromiso",
+        "utilizationScore": "Puntuación de utilización",
         "healthStatus": "Estado de salud",
         "riskLevel": "Nivel de riesgo",
         "advisory": "Los puntajes e indicadores son consultivos. Úsalos junto al juicio humano al planificar los próximos pasos.",
@@ -805,17 +805,17 @@
       },
       "adoption": {
         "activeUsers": "Usuarios activos (14 días)",
-        "packsUsed": "Business Packs in use",
+        "packsUsed": "Business Packs en uso",
         "integrationsUsed": "Integraciones conectadas",
-        "unusedCapabilities": "Unused capability slots",
+        "unusedCapabilities": "Capacidades no utilizadas",
         "teamSize": "Tamaño del equipo",
-        "businessPacks": "Instalado Business Packs",
+        "businessPacks": "Business Packs instalados",
         "activeCapabilities": "Capacidades activas"
       },
       "factors": {
-        "activeUsers": "Active users",
-        "teamSize": "Team size",
-        "businessPacks": "Business Packs installed",
+        "activeUsers": "Usuarios activos",
+        "teamSize": "Tamaño del equipo",
+        "businessPacks": "Business Packs instalados",
         "integrations": {
           "label": "Integraciones conectadas",
           "impact": "Sistemas vinculados a su espacio de trabajo Aipify."
@@ -849,17 +849,17 @@
         }
       },
       "faq": {
-        "title": "Success Center FAQ",
-        "whatIs": "What is the Success Center?",
-        "whatIsAnswer": "The Success Center helps organizations understand adoption, engagement and opportunities to get more value from Aipify.",
-        "healthScore": "How is the Health Score calculated?",
-        "healthScoreAnswer": "The Health Score is based on organizational activity, engagement, adoption patterns and operational indicators available within Aipify.",
-        "predictRisk": "Can Aipify predict organizational risk?",
-        "predictRiskAnswer": "Aipify provides recommendations and risk indicators based on available information, but final decisions should always involve human judgment."
+        "title": "Preguntas frecuentes del Centro de éxito",
+        "whatIs": "¿Qué es el Centro de éxito?",
+        "whatIsAnswer": "El Centro de éxito ayuda a las organizaciones a comprender la adopción, el compromiso y las oportunidades para obtener más valor de Aipify.",
+        "healthScore": "¿Cómo se calcula la puntuación de salud?",
+        "healthScoreAnswer": "La puntuación de salud se basa en la actividad organizativa, el compromiso, los patrones de adopción y los indicadores operativos disponibles en Aipify.",
+        "predictRisk": "¿Puede Aipify predecir el riesgo organizativo?",
+        "predictRiskAnswer": "Aipify ofrece recomendaciones e indicadores de riesgo basados en la información disponible, pero las decisiones finales siempre deben incluir el criterio humano."
       },
       "eyebrow": "ÉXITO DE LOS CLIENTES",
       "breadcrumbSupport": "Soporte",
-      "breadcrumbSuccessCenter": "Success Centro",
+      "breadcrumbSuccessCenter": "Centro de éxito",
       "backToSupport": "Volver a atención al cliente",
       "purposeSummary": {
         "healthy": "Su organización muestra una fuerte adopción y compromiso. Aipify recomienda mantener el impulso y explorar Business Packs adicional donde añaden valor.",
@@ -3370,17 +3370,17 @@
       }
     },
     "customerSuccess": {
-      "title": "Customer Success",
-      "subtitle": "Continuously improve adoption, platform utilization and return on investment from Aipify.",
-      "loading": "Aipify is reviewing your organization's success journey…",
+      "title": "Espacio de éxito del cliente",
+      "subtitle": "Planifique iniciativas de adopción, siga resultados medibles y refuerce el valor a largo plazo de Aipify en toda su organización.",
+      "loading": "Aipify está revisando el espacio de éxito del cliente de su organización…",
       "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
-      "emptyTitle": "Your customer success journey has not started yet.",
-      "emptyBody": "Aipify helps organizations continuously improve and maximize business value.",
-      "emptyCta": "Begin Success Journey",
+      "emptyTitle": "Aún no hay datos de éxito del cliente",
+      "emptyBody": "Aipify mostrará aquí señales verificadas de éxito del cliente cuando los datos estén disponibles.",
+      "emptyCta": "Comenzar el recorrido de éxito",
       "accessDenied": "Usted no tiene permiso para acceder al éxito del cliente.",
       "filters": {
         "search": "Search success insights…",
-        "category": "Adoption category",
+        "category": "Categoría",
         "priority": "Prioridad",
         "successStatus": "Estado de éxito",
         "periodFrom": "Period from",
@@ -3396,19 +3396,19 @@
         "sortUpdated": "Actualizado recientemente"
       },
       "dashboard": {
-        "adoptionScore": "Adoption Score",
+        "adoptionScore": "Puntuación de adopción",
         "utilizationScore": "Utilization Score",
         "recommendedActions": "Recommended Actions",
         "recentlyImproved": "Recently Improved Areas",
         "areasAttention": "Areas Requiring Attention",
-        "milestonesAchieved": "Success Milestones Achieved",
-        "upcomingOpportunities": "Upcoming Success Opportunities",
+        "milestonesAchieved": "Hitos de éxito alcanzados",
+        "upcomingOpportunities": "Próximas oportunidades de éxito",
         "personalProgress": "Personal progress"
       },
       "scores": {
         "learningCompletion": "Learning Completion",
-        "featureAdoption": "Feature Adoption",
-        "userEngagement": "User Engagement",
+        "featureAdoption": "Adopción de funciones",
+        "userEngagement": "Compromiso de usuarios",
         "operationalMaturity": "Operational Maturity",
         "securityCompletion": "Security Completion",
         "integrationUsage": "Integration Usage",
@@ -3434,21 +3434,21 @@
         "transformational": "Transformational"
       },
       "insights": {
-        "title": "Adoption Insights",
+        "title": "Información de adopción",
         "frequentlyUsed": "Features frequently used",
         "rarelyUsed": "Features rarely used",
-        "highEngagement": "Teams with high engagement",
+        "highEngagement": "Equipos con alto compromiso",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
         "securityRecommendations": "Security recommendations"
       },
       "timeline": {
-        "title": "Success Timeline"
+        "title": "Cronología de éxito"
       },
       "team": {
-        "title": "Team adoption reporting",
+        "title": "Informe de adopción del equipo",
         "teamCount": "Team members",
-        "twoFaAdoption": "2FA adoption",
+        "twoFaAdoption": "Adopción de 2FA",
         "learningCompletions": "Learning completions"
       },
       "recommendations": {
@@ -3495,13 +3495,13 @@
         "highImpact": "High Impact"
       },
       "faq": {
-        "title": "Customer Success FAQ",
-        "whatIs": "What is the Customer Success Center?",
-        "whatIsAnswer": "The Customer Success Center helps organizations improve adoption, strengthen maturity and maximize the value they receive from Aipify.",
-        "autoImprove": "Can Aipify improve adoption automatically?",
-        "autoImproveAnswer": "No. Aipify provides recommendations and insights, while organizations remain responsible for implementation.",
-        "whyAdoption": "Why is adoption important?",
-        "whyAdoptionAnswer": "Organizations that successfully adopt technology typically realize greater operational efficiency, stronger engagement and higher long-term value."
+        "title": "Preguntas frecuentes de éxito del cliente",
+        "whatIs": "¿Qué es el centro de éxito del cliente?",
+        "whatIsAnswer": "El centro de éxito del cliente ayuda a las organizaciones a mejorar la adopción, reforzar la madurez y maximizar el valor que reciben de Aipify.",
+        "autoImprove": "¿Puede Aipify mejorar la adopción automáticamente?",
+        "autoImproveAnswer": "No. Aipify ofrece recomendaciones e información, y las organizaciones siguen siendo responsables de la implementación.",
+        "whyAdoption": "¿Por qué es importante la adopción?",
+        "whyAdoptionAnswer": "Las organizaciones que adoptan la tecnología con éxito suelen lograr mayor eficiencia operativa, un compromiso más sólido y un valor a largo plazo más alto."
       },
       "eyebrow": "ÉXITO DE LOS CLIENTES",
       "breadcrumbSupport": "Soporte",
@@ -3534,7 +3534,7 @@
         "healthScore": "Calidad de salud del éxito del cliente",
         "adoptionScore": "Clasificación de la adopción",
         "utilizationScore": "Feature Utilization Score",
-        "engagementScore": "Team Engagement Score",
+        "engagementScore": "Puntuación de compromiso",
         "healthStatus": "Estado de salud",
         "advisory": "Los puntajes e indicadores son consultivos. Úsalos junto al juicio humano al planificar los próximos pasos.",
         "lastUpdated": "Última actualización"
@@ -3662,16 +3662,16 @@
     },
     "customerHealth": {
       "title": "Salud del cliente",
-      "subtitle": "Understand your relationship with Aipify, monitor engagement signals, and strengthen long-term success.",
-      "loading": "Aipify is reviewing your customer health indicators…",
+      "subtitle": "Supervise la salud, la adopción y el compromiso de la organización, con una guía clara sobre qué mejorar a continuación.",
+      "loading": "Aipify está revisando los indicadores de salud de su organización…",
       "principle": "Health indicators are guidance tools — not judgments. Recommendations remain advisory.",
-      "emptyTitle": "No customer health insights are available yet.",
-      "emptyBody": "Aipify helps organizations strengthen engagement and maximize long-term success.",
-      "emptyCta": "Review Customer Health",
+      "emptyTitle": "La información de salud de la organización se está generando",
+      "emptyBody": "Aipify mostrará información de salud de la organización a medida que el espacio de trabajo se active. Empiece por Primeros pasos para establecer su base.",
+      "emptyCta": "Revisar la salud del cliente",
       "accessDenied": "Usted no tiene permiso para acceder a la salud del cliente.",
       "filters": {
         "search": "Search health insights…",
-        "category": "Health category",
+        "category": "Categoría de salud",
         "priority": "Prioridad",
         "trend": "Trend direction",
         "periodFrom": "Period from",
@@ -3703,48 +3703,48 @@
         }
       },
       "dashboard": {
-        "overallHealth": "Overall Health Score",
-        "engagement": "Engagement Score",
+        "overallHealth": "Puntuación general de salud",
+        "engagement": "Puntuación de compromiso",
         "supportSatisfaction": "Support Satisfaction Score",
-        "adoption": "Adoption Score",
+        "adoption": "Puntuación de adopción",
         "learningCompletion": "Learning Completion Score",
         "relationshipTrend": "Relationship Trend",
         "openRecommendations": "Open Recommendations",
-        "healthStatus": "Health Status"
+        "healthStatus": "Estado de salud"
       },
       "indicators": {
-        "title": "Health Indicators",
-        "platformEngagement": "Platform engagement",
+        "title": "Indicadores de salud",
+        "platformEngagement": "Compromiso con la plataforma",
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
-        "adoptionProgress": "Adoption progress",
+        "adoptionProgress": "Progreso de adopción",
         "securityCompletion": "Security completion",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },
       "engagement": {
-        "title": "Engagement Insights",
+        "title": "Información de compromiso",
         "activeTeams": "Active teams",
         "departmentsSupport": "Departments requiring support",
         "underutilized": "Underutilized capabilities",
-        "positiveMomentum": "Positive momentum indicators",
+        "positiveMomentum": "Indicadores de impulso positivo",
         "decliningActivity": "Areas with declining activity"
       },
       "support": {
-        "title": "Support Insights",
+        "title": "Información de soporte",
         "openRequests": "Open support requests",
         "resolvedRequests": "Resolved requests",
         "resolutionTrend": "Average resolution trend",
         "satisfaction": "Satisfaction feedback",
         "selfService": "Self-service utilization",
-        "knowledgeEngagement": "Knowledge Center engagement"
+        "knowledgeEngagement": "Uso del centro de conocimiento"
       },
       "timeline": {
         "title": "Relationship Timeline"
       },
       "team": {
-        "title": "Departmental health insights",
-        "engagement": "Engagement score",
+        "title": "Información de salud por departamento",
+        "engagement": "Puntuación de compromiso",
         "learning": "Learning participation"
       },
       "statuses": {
@@ -3772,7 +3772,7 @@
         "exploreBusinessPacks": "Explore recommended Business Packs.",
         "encourageAssignedLearning": "Encourage completion of assigned learning.",
         "activateSecurityProtections": "Activate additional security protections.",
-        "conductQuarterlyReview": "Conduct quarterly success reviews.",
+        "conductQuarterlyReview": "Realice revisiones trimestrales de éxito.",
         "inviteTeam": {
           "title": "Invitar a los miembros del equipo",
           "reason": "Una mayor participación mejora la adopción y la cobertura operacional.",
@@ -3820,13 +3820,13 @@
         }
       },
       "faq": {
-        "title": "Customer Health FAQ",
-        "whatIs": "What is Customer Health?",
-        "whatIsAnswer": "Customer Health provides organizations with visibility into adoption, engagement and support indicators that may influence long-term success.",
-        "goodCustomer": "Does Aipify decide whether we are a good customer?",
-        "goodCustomerAnswer": "No. Health indicators are designed to provide guidance and identify opportunities for improvement.",
-        "improveOutcomes": "Can Customer Health improve outcomes?",
-        "improveOutcomesAnswer": "Customer Health can highlight trends and recommendations that help organizations strengthen adoption and engagement over time."
+        "title": "Preguntas frecuentes de salud del cliente",
+        "whatIs": "¿Qué es la salud del cliente?",
+        "whatIsAnswer": "La salud del cliente ofrece a las organizaciones visibilidad sobre indicadores de adopción, compromiso y soporte que pueden influir en el éxito a largo plazo.",
+        "goodCustomer": "¿Decide Aipify si somos un buen cliente?",
+        "goodCustomerAnswer": "No. Los indicadores de salud están diseñados para orientar e identificar oportunidades de mejora.",
+        "improveOutcomes": "¿Puede la salud del cliente mejorar los resultados?",
+        "improveOutcomesAnswer": "La salud del cliente puede destacar tendencias y recomendaciones que ayudan a las organizaciones a reforzar la adopción y el compromiso con el tiempo."
       },
       "eyebrow": "ORGANIZACIÓN HEALTH",
       "breadcrumbSupport": "Soporte",
