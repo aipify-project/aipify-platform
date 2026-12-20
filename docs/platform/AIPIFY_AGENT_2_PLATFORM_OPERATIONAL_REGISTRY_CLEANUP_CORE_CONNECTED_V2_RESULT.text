@@ -67,7 +67,7 @@ Agent 3 free-customer writer remains unapplied on both Cores.
 14 TENANT_SECURITY_AUDIT_PASS — PARTIAL. Staging support deny and suspended APP deny verified. Production lifecycle writer is applied; paying customer APP remains ready; free auth remains personal. Authenticated tenant journey not owner-verified.
 
 OPEN
-1. Owner YES for Production cleanup V4 that batches foreign-key and child-row cleanup and then deletes the unused customers and leftover identity.
+1. Owner YES for Production cleanup V4 that deletes unused child rows in replica-role batches and then deletes the unused customers and leftover identity.
 2. Agent 3 free-customer writer/license and published APP content YES.
 3. Authenticated Production E2E and owner E2E.
 4. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces.

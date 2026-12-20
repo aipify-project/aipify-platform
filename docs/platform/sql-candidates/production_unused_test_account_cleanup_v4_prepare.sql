@@ -2,8 +2,8 @@
 -- Same eight unused customer targets and leftover identity as V3.
 -- V4 is required because unused customer delete cascades across 2487 customer
 -- foreign keys while max_locks_per_transaction is 64.
--- This step records the approved targets, snapshots customer/organization FKs,
--- and deletes only unused fixture trust audit rows.
+-- This step records approved targets and the tenant/company columns to clean.
+-- Child-row deletes run later in small replica-role batches.
 -- Not applied. Requires owner YES.
 
 do $prepare$
@@ -13,7 +13,8 @@ declare
   v_n int := 0;
 begin
   if to_regclass('public.aipify_unused_cleanup_v4_targets') is not null
-     or to_regclass('public.aipify_unused_cleanup_v4_fks') is not null then
+     or to_regclass('public.aipify_unused_cleanup_v4_companies') is not null
+     or to_regclass('public.aipify_unused_cleanup_v4_jobs') is not null then
     raise exception 'GUARD FAIL: cleanup V4 state tables already exist';
   end if;
 
@@ -45,16 +46,15 @@ begin
     raise exception 'GUARD FAIL: expected 8 customer targets, found %', v_n;
   end if;
 
-  if exists (select 1 from _cleanup_targets where customer_id in (v_keep, v_staging)) then
-    raise exception 'GUARD FAIL: preserved customer in cleanup set';
-  end if;
-
   if exists (
     select 1 from public.customers c
     where c.customer_number in ('AIP-000001','AIP-000002','AIP-000003')
-      and c.id in (select customer_id from _cleanup_targets)
+      and (
+        c.id in (select customer_id from _cleanup_targets)
+        or c.company_id in (select company_id from _cleanup_targets where company_id is not null)
+      )
   ) then
-    raise exception 'GUARD FAIL: preserved customer id in cleanup set';
+    raise exception 'GUARD FAIL: preserved customer or company in cleanup set';
   end if;
 
   if exists (
@@ -81,61 +81,111 @@ begin
     slug text
   );
 
-  create table public.aipify_unused_cleanup_v4_fks (
+  create table public.aipify_unused_cleanup_v4_companies (
+    company_id uuid primary key
+  );
+
+  create table public.aipify_unused_cleanup_v4_jobs (
     id bigserial primary key,
-    parent_table text not null,
     schema_name text not null,
     table_name text not null,
-    constraint_name text not null,
     column_name text not null,
-    constraint_def text not null,
-    dropped boolean not null default false,
-    child_cleaned boolean not null default false,
-    restored boolean not null default false,
-    unique (schema_name, table_name, constraint_name)
+    id_set text not null,
+    cleaned boolean not null default false,
+    unique (schema_name, table_name, column_name, id_set)
   );
 
   revoke all on table public.aipify_unused_cleanup_v4_targets from public, anon, authenticated;
-  revoke all on table public.aipify_unused_cleanup_v4_fks from public, anon, authenticated;
+  revoke all on table public.aipify_unused_cleanup_v4_companies from public, anon, authenticated;
+  revoke all on table public.aipify_unused_cleanup_v4_jobs from public, anon, authenticated;
 
   insert into public.aipify_unused_cleanup_v4_targets (customer_id, company_id, customer_number, slug)
   select customer_id, company_id, customer_number, slug from _cleanup_targets;
 
-  insert into public.aipify_unused_cleanup_v4_fks (
-    parent_table, schema_name, table_name, constraint_name, column_name, constraint_def
-  )
-  select
-    parent.relname,
-    nsp.nspname,
+  insert into public.aipify_unused_cleanup_v4_companies (company_id)
+  select distinct company_id
+  from _cleanup_targets
+  where company_id is not null
+  union
+  select '77bdb851-a213-4b4a-9426-9fdfbe8c1321'::uuid
+  where exists (
+    select 1 from public.companies
+    where id = '77bdb851-a213-4b4a-9426-9fdfbe8c1321'
+      and slug = 'my-company-14'
+      and coalesce(is_platform, false) = false
+  );
+
+  if exists (
+    select 1
+    from public.aipify_unused_cleanup_v4_companies x
+    join public.customers c on c.company_id = x.company_id
+    where c.customer_number in ('AIP-000001','AIP-000002','AIP-000003')
+  ) then
+    raise exception 'GUARD FAIL: preserved company in cleanup company set';
+  end if;
+
+  insert into public.aipify_unused_cleanup_v4_jobs (schema_name, table_name, column_name, id_set)
+  select 'public', c.table_name, c.column_name, 'customer'
+  from information_schema.columns c
+  join information_schema.tables t
+    on t.table_schema = c.table_schema
+   and t.table_name = c.table_name
+  where c.table_schema = 'public'
+    and t.table_type = 'BASE TABLE'
+    and c.column_name in ('tenant_id', 'customer_id', 'organization_id')
+    and c.table_name not in (
+      'customers',
+      'organizations',
+      'aipify_unused_cleanup_v4_targets',
+      'aipify_unused_cleanup_v4_companies',
+      'aipify_unused_cleanup_v4_jobs'
+    );
+
+  insert into public.aipify_unused_cleanup_v4_jobs (schema_name, table_name, column_name, id_set)
+  select 'public', c.table_name, c.column_name, 'company'
+  from information_schema.columns c
+  join information_schema.tables t
+    on t.table_schema = c.table_schema
+   and t.table_name = c.table_name
+  where c.table_schema = 'public'
+    and t.table_type = 'BASE TABLE'
+    and c.column_name = 'company_id'
+    and c.table_name not in (
+      'companies',
+      'customers',
+      'aipify_unused_cleanup_v4_targets',
+      'aipify_unused_cleanup_v4_companies',
+      'aipify_unused_cleanup_v4_jobs'
+    );
+
+  insert into public.aipify_unused_cleanup_v4_jobs (schema_name, table_name, column_name, id_set)
+  select distinct
+    n.nspname,
     child.relname,
-    con.conname,
     att.attname,
-    pg_get_constraintdef(con.oid)
+    case when parent.relname = 'companies' then 'company' else 'customer' end
   from pg_constraint con
   join pg_class child on child.oid = con.conrelid
-  join pg_namespace nsp on nsp.oid = child.relnamespace
+  join pg_namespace n on n.oid = child.relnamespace
   join pg_class parent on parent.oid = con.confrelid
   join pg_attribute att on att.attrelid = child.oid and att.attnum = con.conkey[1]
   where con.contype = 'f'
-    and nsp.nspname = 'public'
-    and parent.relname in ('customers', 'organizations')
+    and n.nspname = 'public'
+    and parent.relname in ('customers', 'organizations', 'companies')
     and array_length(con.conkey, 1) = 1
     and child.relname not in (
+      'customers',
+      'organizations',
+      'companies',
       'aipify_unused_cleanup_v4_targets',
-      'aipify_unused_cleanup_v4_fks'
-    );
-
-  begin
-    alter table public.trust_audit_events disable trigger trust_audit_events_immutable;
-    delete from public.trust_audit_events e
-    using public.aipify_unused_cleanup_v4_targets t
-    where e.tenant_id = t.customer_id
-      and t.customer_number not in ('AIP-000001','AIP-000002','AIP-000003');
-    alter table public.trust_audit_events enable trigger trust_audit_events_immutable;
-  exception
-    when others then
-      alter table public.trust_audit_events enable trigger trust_audit_events_immutable;
-      raise;
-  end;
+      'aipify_unused_cleanup_v4_companies',
+      'aipify_unused_cleanup_v4_jobs'
+    )
+  on conflict (schema_name, table_name, column_name, id_set) do nothing;
 end;
 $prepare$;
+
+select
+  (select count(*) from public.aipify_unused_cleanup_v4_targets) as target_count,
+  (select count(*) from public.aipify_unused_cleanup_v4_companies) as company_count,
+  (select count(*) from public.aipify_unused_cleanup_v4_jobs) as job_count;
