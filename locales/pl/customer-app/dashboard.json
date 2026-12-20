@@ -1693,14 +1693,14 @@
     }
   },
   "home": {
-    "loading": "Aktualizacja przeglądu operacyjnego",
-    "empty": "Kompletna konfiguracja konta, aby otworzyć aplikację Klienta.",
-    "healthTitle": "Zdrowie przedsiębiorstw",
+    "loading": "Aktualizowanie przeglądu operacyjnego…",
+    "empty": "Dokończ konfigurację konta, aby otworzyć aplikację klienta.",
+    "healthTitle": "Kondycja firmy",
     "healthBands": {
-      "excellent": "Doskonale.",
-      "healthy": "Dobre",
+      "excellent": "Doskonała",
+      "healthy": "Dobra",
       "needs_attention": "Wymaga uwagi",
-      "action_recommended": "Zalecane działania"
+      "action_recommended": "Zalecane działanie"
     },
     "sections": {
       "activity": "Ostatnia aktywność",
@@ -1708,12 +1708,12 @@
       "approvals": "Oczekujące zatwierdzenia",
       "quickActions": "Szybkie działania"
     },
-    "noActivity": "Aktywność pojawi się jako Aipify monitoruje swój biznes.",
-    "noRecommendations": "Brak zaleceń do przeglądu.",
+    "noActivity": "Aktywność pojawi się, gdy Aipify będzie monitorować Twoją firmę.",
+    "noRecommendations": "Brak rekomendacji gotowych do przeglądu.",
     "approvalsPending": "oczekujące zatwierdzenia",
-    "viewAll": "Wyświetl wszystkie",
-    "onboardingNote": "Ukończ wejście na pokład, aby odblokować pełne doświadczenie aplikacji Klienta.",
-    "overviewLate": "Wszystko wygląda na stabilne. Nie wymaga działań krytycznych."
+    "viewAll": "Zobacz wszystkie",
+    "onboardingNote": "Dokończ wdrożenie, aby odblokować pełną aplikację klienta.",
+    "overviewLate": "Wszystko wygląda stabilnie. Nie jest wymagane żadne działanie krytyczne."
   },
   "presence": {
     "title": "Centrum obecności",

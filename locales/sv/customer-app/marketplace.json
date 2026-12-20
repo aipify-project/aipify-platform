@@ -319,19 +319,19 @@
     "criterionPending": "Pågår"
   },
   "moduleMarketplaceFoundationEngine": {
-    "title": "Module Marketplace (sv)",
-    "subtitle": "Modular SaaS catalog, tenant activation, dependencies, and configuration. (sv)",
+    "title": "Modulmarknad",
+    "subtitle": "Modulär SaaS-katalog, hyresgästaktivering, beroenden och konfiguration.",
     "loading": "Förbereder marketplace overview…",
-    "engineTitle": "Module Marketplace Foundation Engine (sv)",
-    "modulesSettings": "Module Settings (sv)",
-    "subscription": "Subscription (sv)",
-    "catalog_count": "Catalog Modules (sv)",
-    "active_modules": "Active Modules (sv)",
-    "beta_modules": "Beta Modules (sv)",
-    "future_modules": "Future Modules (sv)",
-    "catalog": "Module Catalog (sv)",
-    "noItems": "No modules in catalog. (sv)",
-    "principles": "Principles (sv)"
+    "engineTitle": "Modul Marketplace Foundation Engine",
+    "modulesSettings": "Modulinställningar",
+    "subscription": "Prenumeration",
+    "catalog_count": "Katalog Modules",
+    "active_modules": "Aktiva moduler",
+    "beta_modules": "Betamoduler",
+    "future_modules": "Framtida Modules",
+    "catalog": "Modul Catalog",
+    "noItems": "Inga moduler i katalog.",
+    "principles": "Principer"
   },
   "marketplacePartnerEcosystemFoundationEngine": {
     "title": "Partnerekosystem",
@@ -447,7 +447,7 @@
       "installed": "Installerade Skills",
       "available": "Tillgängliga färdigheter",
       "pilot": "Pilot Skills",
-      "pendingReviews": "Väntande granskningar (sv)"
+      "pendingReviews": "Väntande granskningar"
     },
     "status": {
       "operational": "Operational",
@@ -588,7 +588,7 @@
     "planRequired": "Planuppgradering krävs",
     "review": "Granska",
     "privacy": "Färdigheter verkar inom styrningskontroller, behörigheter och hyresgästisolerad revisionsloggning.",
-    "open": "Bläddra färdigheter ❤️",
+    "open": "Bläddra färdigheter",
     "notFound": "Färdighet hittade inte.",
     "back": "Tillbaka till Skill Store",
     "risk": "risk",

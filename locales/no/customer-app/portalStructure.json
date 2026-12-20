@@ -1691,7 +1691,7 @@
       },
       "statuses": {
         "open": "Åpne",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "waiting": "Waiting",
         "completed": "Fullført",
         "cancelled": "Cancelled",
@@ -3652,13 +3652,13 @@
       },
       "statuses": {
         "scheduled": "Scheduled",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "completed": "Fullført",
         "cancelled": "Cancelled"
       },
       "actionStatuses": {
         "open": "Åpne",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "waiting": "Waiting",
         "completed": "Fullført",
         "cancelled": "Cancelled"
@@ -3840,7 +3840,7 @@
         "recentlyArchived": "Nylig arkivert poster"
       },
       "patterns": {
-        "title": "Mønstergjenkjenning (no)",
+        "title": "Mønstergjenkjenning",
         "repeatedBottlenecks": "Gjentatt flaskehalser",
         "commonSupportIssues": "Vanlige støtteproblemer",
         "delayedActivities": "Ofte forsinkede aktiviteter",
@@ -3901,7 +3901,7 @@
         "identified": "Identified",
         "underReview": "Under gjennomgang",
         "approved": "Approved",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "implemented": "Implemented",
         "archived": "Archived"
       },
@@ -4134,7 +4134,7 @@
       },
       "statuses": {
         "planned": "Planned",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "measuring": "Measuring",
         "successful": "Successful",
         "partiallySuccessful": "Delvis vellykket",
@@ -4263,7 +4263,7 @@
       },
       "milestoneStatuses": {
         "pending": "Pending",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "completed": "Fullført",
         "missed": "Missed",
         "cancelled": "Cancelled"
@@ -4510,7 +4510,7 @@
       "statuses": {
         "proposed": "Proposed",
         "accepted": "Accepted",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "atRisk": "I risiko",
         "fulfilled": "Fulfilled",
         "cancelled": "Cancelled",
@@ -7563,7 +7563,7 @@
         "highPotential": "Høypotential",
         "requiresExploration": "Kræver utforskning",
         "underReview": "Under gjennomgang",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "realized": "Realized",
         "opportunities": "Opportunities",
         "recommendations": "Anbefalte handlinger",
@@ -7622,7 +7622,7 @@
         "underReview": "Under gjennomgang",
         "approved": "Approved",
         "planning": "Planning",
-        "inProgress": "Pågår (no)",
+        "inProgress": "Pågår",
         "completed": "Fullført",
         "archived": "Archived"
       },
@@ -8212,7 +8212,7 @@
         "briefingMode": "Ledelsesbriefing",
         "priorities": "Priorities",
         "timeline": "Intelligence Timeline",
-        "viewModule": "Åpne modul (no)",
+        "viewModule": "Åpne modul",
         "refreshIntelligence": "Oppfrisk intelligens",
         "markReviewed": "Merk som gjennomgått"
       },

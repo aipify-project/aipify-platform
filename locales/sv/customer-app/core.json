@@ -363,7 +363,7 @@
       "selfLove": "Self Love-koppling",
       "trust": "Förtroende och transparens",
       "configuration": "Konfiguration",
-      "sinceLastTime": "Sedan förra gången (sv)",
+      "sinceLastTime": "Sedan förra gången",
       "integrationLinks": "Integrationslänkar",
       "visionPhrases": "Vision",
       "engagement": "Engagemangssammanfattning",
@@ -376,7 +376,7 @@
     "settingsTitle": "Desktop Kompis inställningar",
     "settingsSubtitle": "Kontrollera vad Aipify varnar dig om, tysta timmar och kategorifilter.",
     "memory": "Memory",
-    "modesTitle": "Anmälningslägen ❤️",
+    "modesTitle": "Anmälningslägen",
     "modesSubtitle": "Välj hur aktivt Aipify ytor information.",
     "reminders": {
       "create": "Skapa påminnelse",
@@ -3535,7 +3535,7 @@
     "engineTitle": "Human Creativity & Imagination Amplification Engine (fas 174)",
     "humanCreativityImaginationScore": "Engagemangspoäng",
     "distinctionNote": "Stöd endast – inte ersättning av mänsklig kreativitet eller ansvar.",
-    "discoveryMode": "Fantasiläge ❤️",
+    "discoveryMode": "Fantasiläge",
     "meaningReadinessLevel": "Kreativ säkerhetsnivå",
     "executiveReviews": "Verkställande recensioner",
     "activeReflections": "Aktiva reflektioner",
@@ -5910,7 +5910,7 @@
     "companionLabel": "Kollektiv Intelligence Kompis - syntetiserar intelligens, ledarskap bestämmer riktning",
     "subEngineLabel": "Intelligens clustering",
     "reflections": "Kollektiv intelligens ställningar",
-    "executiveReviewEntries": "Intelligens tidslinje inträde ❤️",
+    "executiveReviewEntries": "Intelligens tidslinje inträde",
     "scaffoldNotes": "Ledarskapsstyrd intelligens scaffolds",
     "crossLinks": "Relaterade ytor — endast korslänk, duplicera inte",
     "blueprintObjectives": "Blueprint-mål (fas 270)",
@@ -6316,16 +6316,16 @@
     "privacyNote": "Privacy",
     "opportunityDiscoveryLink": "Möjlighetsupptäckt",
     "domains": {
-      "revenue": "Intäkter möjligheter ❤️",
-      "customer": "Kundmöjligheter ❤️",
-      "operational": "Operationella möjligheter ❤️",
+      "revenue": "Intäkter möjligheter",
+      "customer": "Kundmöjligheter",
+      "operational": "Operationella möjligheter",
       "workforce": "Workforce möjligheter |",
       "market": "Marknadsmöjligheter",
       "innovation": "Innovationsmöjligheter"
     },
     "scoreLevels": {
-      "exceptional": "Undantagsfulla möjligheter ❤️",
-      "strong": "Stark möjlighet ❤️",
+      "exceptional": "Undantagsfulla möjligheter",
+      "strong": "Stark möjlighet",
       "monitor": "Monitor",
       "low_priority": "Låg prioritet"
     },
@@ -6546,7 +6546,7 @@
       "orgHealth": "Organisationshälsa",
       "financialTrend": "Finansiell trend sammanfatta",
       "riskLandscape": "Risk landskap objekt",
-      "opportunities": "Stora möjligheter ❤️",
+      "opportunities": "Stora möjligheter",
       "attentionItems": "Styrelse uppmärksamhet poster"
     },
     "investor": {
@@ -6589,7 +6589,7 @@
       "opportunities": "Marknadsmöjligheter",
       "growth": "Tillväxtpotential",
       "strengths": "Operativa styrkor |",
-      "risks": "Materialrisker ❤️",
+      "risks": "Materialrisker",
       "focus": "Rekommenderade fokusområden",
       "confidence": "Confidence",
       "disclaimer": "Inte finansiell rådgivning eller reviderad rapportering."
@@ -6624,7 +6624,7 @@
       "risks": "Risks",
       "opportunities": "Opportunities",
       "priorities": "Rekommenderade prioriteringar",
-      "suitableFor": "Lämplig för ❤️"
+      "suitableFor": "Lämplig för"
     },
     "learning": {
       "title": "Lära sig motorn"
@@ -6725,7 +6725,7 @@
       "supportRequests": "Stödförfrågningar",
       "feedbackTrend": "Feedback trenden",
       "departmentNotes": "Indikatorer för avdelningar aggregeras – inte individuell övervakning.",
-      "departmentDifferences": "Institutionens antagandeskillnader ❤️"
+      "departmentDifferences": "Institutionens antagandeskillnader"
     },
     "resistance": {
       "title": "Motståndsövervakning",
