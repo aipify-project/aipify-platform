@@ -3,180 +3,307 @@ AIPIFY — AGENT 7 — ACADEMY STUDIO PUBLICATION OBJECTS V7 AUTHORIZATION CORRE
 Assignment: CONTINUE EXISTING ASSIGNMENT — seller lifecycle V6 + V7 authorization
 Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
 
-ACADEMY_PLATFORM_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
-ACADEMY_COMPANY_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
-ACADEMY_APP_EMPLOYEE_SELLER_DISTRIBUTION_PASS=BLOCKED
-ACADEMY_LEARNER_PROGRESS_AND_RETURN_PASS=PARTIAL
-ACADEMY_EXAM_LOCK_AND_CERTIFICATION_GATES_PRESERVED=PASS
-COMPANY_A4_CERTIFICATE_PASS=PARTIAL
-COMPANY_QR_SIGNATURE_PASS=PARTIAL
-MARKETING_PLATFORM_MATERIALS_PUBLISH_PASS=BLOCKED
-MARKETING_MERCHANT_MATERIALS_PUBLISH_PASS=PARTIAL
-MARKETING_MULTIFILE_BANNER_PACK_PASS=PARTIAL
-MARKETING_FILES_LINKS_EMAIL_TEMPLATES_CATEGORIES_SETTINGS_PASS=PARTIAL
-MARKETING_SELLER_PREVIEW_DOWNLOAD_COPY_FAVORITES_PASS=PARTIAL
-MARKETING_PERSONAL_LINK_AND_CHANNEL_PASS=PARTIAL
-MARKETING_PUBLIC_EMBED_STATUS=CLOSED
-INTERNAL_PUBLICATION_NOTIFICATION_PASS=PARTIAL
-GLC_TRANSLATION_INTEGRATION_PASS=PARTIAL
-TENANT_AND_PROGRAM_ISOLATION_PASS=PARTIAL
+V7_STAGING_FORWARD_APPLIED=true
+V7_STAGING_VERIFY=PASS
+V7_STAGING_AUTHZ=PASS
+authz_pass=19
+authz_fail=0
+authz_blocked=0
+STAGING_FIXTURE_ROLLBACK=PASS
+STAGING_PRESERVATION=PASS
+CSP_STAGING_APPLIED=false
+PRODUCTION_V7_APPLIED=false
+PRODUCTION_CSP_APPLIED=false
+ACADEMY_PENDING_GATE_PASS=OPEN
+OWNER_PRE_APPROVAL_READY=false
+REQUIRED_PROTECTED_SQL_APPLIED_IF_NEEDED=false
+OVERALL_COMPLETE=false
 AUTHENTICATED_PRODUCTION_E2E=BLOCKED
 VISUAL_QA=VISUAL_QA_BLOCKED
-CODE_LIVE=PENDING_MERGE
-OVERALL_COMPLETE=false
-SQL_REQUIRED=true
-REQUIRED_PROTECTED_SQL_APPLIED_IF_NEEDED=false
 
 ================================================================================
-1. WHY THE PREVIOUS V7 PACKS WERE NOT ACCEPTED
+1. STAGING V7 BASELINE
 ================================================================================
-The unapplied V7 pack at hashes 47045bc4 / c80df45b / 8c4eb6f1 / aaad652a
-and the later first-correction hashes 46fd8767 / fa7bff95 / c87c8f69 /
-baf567a9 still left remaining authorization holes:
-
-  pending seller training in live CSP helper and Studio center/action
-  users.company_id membership fallback on caller organization
-  company Studio writes scoped to a single first organization
-  start_course / complete_assessment without learner-access recheck
-  complete_assessment certifying from a client-supplied score
-  partner Studio center listing published seller courses for any
-    authenticated user
-  tenant-wide academy publication notifications, including inbox
-  Staging plan that did not prove JWT subject switching, pending-seller
-    denial, inactive membership, notify deduplication, Studio action
-    denial, or cross-tenant Studio update
-
-Do not apply those superseded packs.
-Do not apply rejected V6.
-
-================================================================================
-2. CORRECTION
-================================================================================
-V7 FORWARD now:
-  requires approved/active/certified/in_academy for seller training
-  requires active organization_users membership
-  removes the caller-organization company-field fallback
-  matches platform company-seller audiences against any authorized
-    seller membership, not the first organization
-  authorizes company Studio writes against the stored issuer organization
-  rechecks learner access on Studio start and completion
-  refuses any Studio complete_assessment certification from a client-supplied score
-  scopes partner and app Studio center listings to current eligibility
-  writes notification recipient_scope=eligible_learners
-  skips a second notify row for the same published course
-  filters list_presence_notifications and list_presence_notification_inbox
-    so academy publication rows are visible only to callers who can
-    currently access the course
-
-Ordinary code now:
-  keeps pending applicants on application status
-  opens seller Academy training only after approval
-  treats in_academy as an approved Academy phase
-  preserves membership-only company Academy access
-  keeps previously earned certificate reads available
-  hides Academy CTA until approval
-  resolves company Studio organization from active admin membership only
-  filters academy publication notifications in APP inbox, desktop,
-    Kompis, and companion consumers
-  maps /partners/academy to the APP seller Academy route
-  keeps pending applicants off operational materials, favorites,
-    downloads, marketing send, sales presentation, and personal sales links
-  keeps merchant-seller Academy and materials independent of pending or
-    blocked Aipify seller status
-  keeps ordinary APP members on tenant Academy
-  keeps Sales Partner module owners on owner learning/materials surfaces
-  keeps Aipify seller Academy closed to membership-only merchant sellers
-
-A separate CSP Academy approval-gate candidate replaces
-_csp_academy_status_training. Combined Academy SQL is not reapplied.
-
-Company A4/QR certificate ordinary paths remain present. Production
-marketing writers, storage, and public embed remain separately gated.
-Marketing V8 records the remaining flag/embed YES items and does not
-reapply existing marketing readers.
-
-================================================================================
-3. PROTECTED GATES
-================================================================================
-V7 pack is candidate only. Not applied.
-CSP Academy approval-gate pack is candidate only. Not applied.
-
-V7 FORWARD SHA256 93c7ebfd067a0d9cd4b4d3f1a1656a8b8cfcf5dfda8dde8c2c065fab54e12e9e
-V7 VERIFY SHA256 f7f64011bbdc9b49e3f9a06bd856266b106a085415541991caa2124152926390
-V7 ROLLBACK SHA256 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
-V7 STAGING AUTHZ PLAN SHA256 a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
-
-CSP GATE FORWARD SHA256 5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f18b01b1c2
-CSP GATE VERIFY SHA256 5126b07826d4c1bfc5c5174c20c412578d2a8eb33a5d36fb76cc1b6a45322b79
-CSP GATE ROLLBACK SHA256 14a2c131699ed624f85ac8068a990e78dec58587fe2b7ea5633509057377cc08
-CSP GATE STAGING AUTHZ PLAN SHA256 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
-V7 YES PACK SHA256 10b895d4dddd6477935f16ac9ef41588b4ebeada67c184f6b6c0051d5aab2652
-CSP GATE YES PACK SHA256 0f3f550bb556e91fa3d790ec20861a78d29862ce990d9f572cce1c7a9f6fbf98
-MARKETING V8 PACK SHA256 d0d8b616c90f2c65665b856fee5005ab426d5f60e41b42a0fec8b5e76201daaa
-MARKETING PUBLIC EMBED V7 PACK SHA256 e9e95c8bf9c534375f8d613c8c99debc549b45b78053b421ac1dfcc88df45e13
-SQL artifacts commit 94c8cf74d8d0f53429c9641cdef0db5b98953729
-
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
-
-Staging tokens:
+Owner token already used:
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+
+Staging auedugihkduoaikfusqe holds the applied V7 FORWARD.
+FORWARD was not reapplied.
+VERIFY after the corrected authz suite: all object/body checks true.
+Preservation: canonical questions 80, CSP courses 6, Studio 5/4,
+certificates 0, exam/dashboard present.
+
+Production qbcqoixhrvhnuwphefvw remains unapplied:
+  learner_catalog=false
+  v7_access=false
+  canonical questions=65
+
+CSP approval-gate pack remains unapplied in both environments.
+Live _csp_academy_status_training still treats applied and
+certification_required as trainable. That CSP boundary is not resolved.
+
+The owner pending seller application was not approved, rejected, reset,
+or otherwise changed.
+
+================================================================================
+2. WHY THE FIRST STAGING AUTHZ RUN FAILED
+================================================================================
+The previously committed AUTHZ PLAN
+  a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
+returned 11 PASS / 4 FAIL.
+
+Failed probes:
+  inactive_membership_denied
+  pending_seller_cannot_train
+  pending_seller_cannot_start_or_complete
+  pending_seller_cannot_open_partner_center
+
+Cause:
+  organization_users.status CHECK allows invited, active, suspended, removed.
+  The plan wrote illegal status inactive.
+  csp_partner_profiles.status CHECK allows registered, under_review,
+  needs_information, approved, rejected, suspended, terminated, applied,
+  in_academy, certified, active.
+  The plan wrote illegal CSP status certification_required.
+  CHECK violations aborted the fixture mutation, so those probes never
+  entered the intended pending or non-active state.
+
+  The original learner picker also selected a CSP identity with no
+  public.users row. record_academy_studio_action then raised User not found
+  before the pending access check. That exception is not pending denial.
+
+Supplementary legal-status probes were useful but did not replace a
+committed full-suite PASS.
+
+================================================================================
+3. CORRECTED AUTHZ PLAN
+================================================================================
+The same candidate path was updated. No competing SQL version was created.
+FORWARD, VERIFY, and ROLLBACK were not changed.
+
+Correction:
+  pending probes use legal persisted CSP statuses
+    applied, registered, under_review, needs_information
+  certification_required remains an application/growth label only
+  inactive probes use legal invited, suspended, and removed
+  pending and Studio-action probes require a mapped public.users identity
+  start/complete require course_unavailable, not User not found
+  partner center requires has_access=false
+  approved mapped seller positive control is required
+  ordinary organization membership is not seller-course eligibility
+  pending Aipify status does not disable merchant-seller membership
+  Staging's only published seller-audience course uses a V7 hidden title;
+    seller-access probes temporarily rename that title inside a rolled-back
+    fixture and restore it before the suite ends
+
+No constraint, RLS, grant, or V7 authorization body was weakened.
+No Staging user was created.
+No real account was permanently altered.
+
+================================================================================
+4. CORRECTED STAGING AUTHZ EVIDENCE
+================================================================================
+Executed against Staging auedugihkduoaikfusqe after VERIFY.
+Identities were discovered at execution time and are not recorded here.
+
+PASS active_membership_grants_org_access
+  fixture: active organization membership
+  expected: membership grants org-member access
+  actual: PASS
+
+PASS approved_seller_can_access_seller_course
+  fixture: mapped CSP identity temporarily set to approved
+  expected: seller-course access and catalog inclusion
+  actual: PASS
+
+PASS blocked_aipify_keeps_merchant_seller_membership
+  fixture: merchant seller temporarily set to CSP suspended
+  expected: merchant membership remains
+  actual: PASS
+
+PASS blocked_learner_cannot_continue
+  fixture: existing blocked CSP identity
+  expected: seller course denied and writes rejected
+  actual: PASS
+
+PASS company_admin_cannot_cross_tenant
+  fixture: company admin outside issuer organization
+  expected: unpublish rejected and course unchanged
+  actual: PASS
+
+PASS company_admin_cannot_update_other_tenant_course
+  fixture: company admin outside issuer organization
+  expected: Studio update rejected
+  actual: PASS
+
+PASS company_admin_own_tenant_write
+  fixture: issuer company admin
+  expected: own-course write authorized
+  actual: PASS
+
+PASS eligible_learner_can_enroll
+  fixture: eligible mapped learner
+  expected: catalog and enroll succeed
+  actual: PASS
+
+PASS inactive_membership_denied
+  fixture: active membership temporarily set to invited, suspended, removed
+  expected: each legal non-active status is not org membership
+  actual: PASS
+
+PASS ineligible_notification_hidden
+  fixture: blocked learner
+  expected: academy publication notifications hidden
+  actual: PASS
+
+PASS jwt_subject_switches
+  fixture: mapped learner
+  expected: auth.uid matches requested subject
+  actual: PASS
+
+PASS learner_cannot_notify
+  fixture: mapped learner
+  expected: notify rejected and notifications unchanged
+  actual: PASS
+
+PASS notify_deduplicates
+  fixture: platform publisher
+  expected: second notify inserts no duplicate rows
+  actual: PASS
+
+PASS ordinary_member_cannot_access_seller_course
+  fixture: active org member who is neither Aipify seller nor merchant seller
+  expected: seller course denied
+  actual: PASS
+
+PASS pending_aipify_keeps_merchant_seller_membership
+  fixture: merchant seller temporarily set to CSP applied
+  expected: merchant membership remains and Aipify seller training is closed
+  actual: PASS
+
+PASS pending_seller_cannot_open_partner_center
+  fixture: mapped non-merchant identity temporarily set to applied
+  expected: partner center has_access=false
+  actual: PASS
+
+PASS pending_seller_cannot_start_or_complete
+  fixture: mapped identity temporarily set to applied
+  expected: enroll/start/progress/complete denied with no mutation
+  actual: PASS
+
+PASS pending_seller_cannot_train
+  fixture: mapped identity temporarily set to applied, registered,
+    under_review, and needs_information
+  expected: each legal pending status denies seller-course access
+  actual: PASS
+
+PASS publisher_can_notify
+  fixture: platform publisher
+  expected: notify accepted and client args ignored
+  actual: PASS
+
+authz_pass=19
+authz_fail=0
+authz_blocked=0
+
+Rollback/residue after the suite:
+  pending CSP residue 0
+  invited/suspended/removed membership residue 0
+  probe title residue 0
+  CSP status counts unchanged: active 8, suspended 1, terminated 17
+  questions 80, CSP courses 6, Studio 5/4, certificates 0
+
+================================================================================
+5. HASHES
+================================================================================
+Unchanged applied FORWARD
+  93c7ebfd067a0d9cd4b4d3f1a1656a8b8cfcf5dfda8dde8c2c065fab54e12e9e
+Unchanged VERIFY
+  f7f64011bbdc9b49e3f9a06bd856266b106a085415541991caa2124152926390
+Unchanged ROLLBACK
+  7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
+Corrected AUTHZ PLAN
+  f3f52e40b5e23034fbac67a1e980e321991eb084eb992212415ede81b97c63f9
+Updated YES PACK
+  60313677d6d5bb77887a59c01c58e565290fbe47729dc4fb8a7e08fdddf9ac24
+
+Superseded:
+  AUTHZ PLAN a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
+  YES PACK 10b895d4dddd6477935f16ac9ef41588b4ebeada67c184f6b6c0051d5aab2652
+
+CSP pack hashes remain:
+  FORWARD 5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f18b01b1c2
+  VERIFY 5126b07826d4c1bfc5c5174c20c412578d2a8eb33a5d36fb76cc1b6a45322b79
+  ROLLBACK 14a2c131699ed624f85ac8068a990e78dec58587fe2b7ea5633509057377cc08
+  AUTHZ 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
+  YES PACK 0f3f550bb556e91fa3d790ec20861a78d29862ce990d9f572cce1c7a9f6fbf98
+
+Correction commit for AUTHZ PLAN:
+  7e43db524bf84db8e33870856170add8b686250b
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+
+Documentation commit for YES PACK:
+  febc7711e812de1a17bb26345d4ce9072bd36fe9
+  https://github.com/aipify-project/aipify-platform/blob/febc7711e812de1a17bb26345d4ce9072bd36fe9/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_YES_PACK.text
+  YES PACK SHA256 from those remote bytes:
+  60313677d6d5bb77887a59c01c58e565290fbe47729dc4fb8a7e08fdddf9ac24
+
+This RESULT is pinned on the follow-up pin commit after the YES PACK
+hash was confirmed from remote bytes.
+
+The committed AUTHZ PLAN bytes were re-executed on Staging after push
+and again after this continuation:
+authz_pass=19, authz_fail=0, authz_blocked=0, residue 0.
+Named rows from that committed probe logic:
+  active_membership_grants_org_access PASS
+  approved_seller_can_access_seller_course PASS
+  blocked_aipify_keeps_merchant_seller_membership PASS
+  blocked_learner_cannot_continue PASS
+  company_admin_cannot_cross_tenant PASS
+  company_admin_cannot_update_other_tenant_course PASS
+  company_admin_own_tenant_write PASS
+  eligible_learner_can_enroll PASS
+  inactive_membership_denied PASS
+  ineligible_notification_hidden PASS
+  jwt_subject_switches PASS
+  learner_cannot_notify PASS
+  notify_deduplicates PASS
+  ordinary_member_cannot_access_seller_course PASS
+  pending_aipify_keeps_merchant_seller_membership PASS
+  pending_seller_cannot_open_partner_center PASS
+  pending_seller_cannot_start_or_complete PASS
+  pending_seller_cannot_train PASS
+  publisher_can_notify PASS
+VERIFY after the suite remained true. Production remained unapplied.
+
+================================================================================
+6. COORDINATION
+================================================================================
+Agent 1 owns the combined seller lifecycle RESULT.
+Agent 2 owns the Core value/scope matrix.
+SE-06 V7 Staging evidence:
+  V7 Studio seller training requires approved/active/certified/in_academy
+  legal pending CSP statuses cannot train, enroll, start, complete, or open
+    the partner Studio center
+  pending or blocked Aipify status does not disable merchant-seller membership
+  ordinary organization membership does not grant seller-course access
+  live CSP helper still trains pending statuses until the separate CSP pack
+Agent 3 owns shared application fields, decision email, and Knowledge Center.
+Agent 7 did not rewrite those files and did not approve the owner application.
+
+================================================================================
+7. NEXT ACTION
+================================================================================
+After the corrected AUTHZ PLAN and this RESULT are committed and the remote
+hashes match, the next protected request is:
+
   YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
-Production tokens, only after Staging VERIFY and authz tests:
-  YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
-  YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1
 
-Marketing remaining YES:
-  YES PRODUCTION WRITERS/STORAGE FLAGS
-  YES MARKETING MATERIALS PUBLIC EMBED V7
-
-Do not apply V6.
-Do not apply superseded V7 hashes 47045bc4 / c80df45b / 8c4eb6f1 / aaad652a.
-Do not apply superseded first-correction hashes 46fd8767 / fa7bff95 / c87c8f69 / baf567a9.
-Do not apply superseded correction hashes 47f95706 / d595f69d / 7c443493 / 50636add.
-Do not apply superseded hashes 5193eaa2 / 80b69eb3 / 7c443493 / 50636add.
-Do not reapply combined/V3/V2 Academy SQL or marketing ledgers.
-Do not create Production test accounts.
-Do not restore cancelled applicants.
-Do not auto-approve the current pending seller application.
-
-================================================================================
-4. COORDINATION
-================================================================================
-Agent 1 owns commercial approval, product/commission/entitlement, shell,
-and the combined seller lifecycle RESULT.
-Agent 2 owns leftover identity cleanup, application status writers, and
-AIPIFY_AGENT_2_PLATFORM_APP_CORE_VALUE_SCOPE_MAPPING_AND_RECONCILIATION_V1.
-Shared contract: docs/platform/AIPIFY_CORE_VALUE_SCOPE_MATRIX_V1.text
-Agent 2 PR #1289 merged that mapping onto origin/main 510ae3159.
-Agent 7 coordinated Academy and materials authorization with that mapping:
-  Aipify sellers — CSP / growth_partner_app_profiles; seller Academy after approval
-  merchant sellers — active tenant_commercial seller membership; company Academy and merchant materials
-  Sales Partner module owners — paid tenant_commercial entitlement; owner surfaces
-  ordinary APP members — tenant organization membership; not seller-program eligibility
-A blocked or pending Aipify relation must not disable the other scopes.
-Ordinary learner-access now requires approved/active/certified/in_academy.
-Live Core _csp_academy_status_training still includes pending until the CSP gate pack is applied.
-Agent 3 owns FAQ/Articles and shared publication transport.
-Agent 7 does not write the combined RESULT and does not rewrite
-registration SQL. Agent 7 did not edit Agent 2 mapping files.
-
-================================================================================
-5. NEXT ACTION
-================================================================================
-Ordinary Academy approval-gate corrections must merge and deploy LIVE
-when CI is green.
-
-Owner next action for protected SQL, in this order:
-  1. Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
-  2. After Staging V7 VERIFY and authz tests, quote YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
-  3. After both Staging packs pass, quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
-  4. After Production V7 VERIFY, quote YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1
+Do not apply CSP SQL until that exact token is quoted.
+Do not request Production YES until both Staging packs pass.
+Do not approve the owner application.
 
 OVERALL_COMPLETE=false

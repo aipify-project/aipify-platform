@@ -2,10 +2,15 @@
 -- YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7 and FORWARD+VERIFY.
 -- Uses existing Staging identities discovered at execution time.
 -- Do not create users. Do not run on Production.
--- Positive notify/enroll writes and temporary pending-status probes roll back.
+-- Positive notify/enroll writes and temporary legal-status probes roll back.
 -- Result rows contain test names and PASS/FAIL only. No identity values.
+-- Pending probes use persisted CSP statuses allowed by the live CHECK.
+-- certification_required is an application label, not a persisted CSP status.
 
 do $guard$
+declare
+  v_csp_check text;
+  v_org_check text;
 begin
   if to_regprocedure('public._academy_studio_user_may_access(uuid,uuid)') is null
      or to_regprocedure('public.notify_academy_course_published(uuid,text,text,text)') is null
@@ -14,11 +19,39 @@ begin
      or to_regprocedure('public._academy_studio_caller_is_company_admin(uuid)') is null
      or to_regprocedure('public._academy_studio_require_company_course_admin(uuid)') is null
      or to_regprocedure('public.get_academy_studio_center(text)') is null
-     or to_regprocedure('public.record_academy_studio_action(text,jsonb)') is null then
+     or to_regprocedure('public.record_academy_studio_action(text,jsonb)') is null
+     or to_regprocedure('public.enroll_academy_studio_course(uuid)') is null
+     or to_regprocedure('public.record_academy_studio_lesson_progress(uuid,uuid)') is null
+     or to_regprocedure('public.complete_academy_studio_course(uuid)') is null then
     raise exception 'v7_authz_plan_requires_applied_v7' using errcode = 'P0001';
   end if;
   if (select count(*) from public.csp_academy_questions) <> 80 then
     raise exception 'v7_authz_plan_refused_non_staging_or_question_drift' using errcode = 'P0001';
+  end if;
+
+  select pg_get_constraintdef(oid) into v_csp_check
+  from pg_constraint
+  where conname = 'csp_partner_profiles_status_check'
+  limit 1;
+  select pg_get_constraintdef(oid) into v_org_check
+  from pg_constraint
+  where conname = 'organization_users_status_check'
+  limit 1;
+
+  if v_csp_check is null
+     or position('applied' in v_csp_check) = 0
+     or position('registered' in v_csp_check) = 0
+     or position('under_review' in v_csp_check) = 0
+     or position('needs_information' in v_csp_check) = 0
+     or position('certification_required' in v_csp_check) > 0 then
+    raise exception 'v7_authz_plan_csp_status_constraint_unexpected' using errcode = 'P0001';
+  end if;
+  if v_org_check is null
+     or position('invited' in v_org_check) = 0
+     or position('suspended' in v_org_check) = 0
+     or position('removed' in v_org_check) = 0
+     or position('inactive' in v_org_check) > 0 then
+    raise exception 'v7_authz_plan_org_status_constraint_unexpected' using errcode = 'P0001';
   end if;
 end
 $guard$;
@@ -32,6 +65,8 @@ create temporary table if not exists v7_authz_results (
 do $plan$
 declare
   v_learner uuid;
+  v_mapped_learner uuid;
+  v_mapped_users_id uuid;
   v_blocked uuid;
   v_admin_out uuid;
   v_company_admin uuid;
@@ -39,11 +74,18 @@ declare
   v_eligible uuid;
   v_inactive_user uuid;
   v_inactive_org uuid;
+  v_active_user uuid;
+  v_active_org uuid;
+  v_ordinary_member uuid;
   v_company_seller uuid;
   v_platform_course uuid;
   v_seller_course uuid;
+  v_seller_course_title text;
+  v_seller_course_hidden boolean := false;
   v_company_course uuid;
+  v_customers_course uuid;
   v_module uuid;
+  v_seller_module uuid;
   v_catalog jsonb;
   v_enroll jsonb;
   v_progress jsonb;
@@ -63,6 +105,10 @@ declare
   v_status text;
   v_progress_before integer;
   v_progress_after integer;
+  v_orig_csp text;
+  v_readback text;
+  v_pending_status text;
+  v_org_status text;
   v_notify_ok boolean := false;
   v_enroll_ok boolean := false;
   v_dedupe_ok boolean := false;
@@ -71,7 +117,14 @@ declare
   v_pending_center_ok boolean := false;
   v_cross_action_ok boolean := false;
   v_independent_ok boolean := false;
+  v_pending_independent_ok boolean := false;
+  v_inactive_ok boolean := false;
+  v_approved_ok boolean := false;
+  v_ordinary_ok boolean := false;
+  v_active_ok boolean := false;
   v_jwt_ok boolean := false;
+  v_pending_all_ok boolean := true;
+  v_inactive_all_ok boolean := true;
 begin
   select c.id into v_platform_course
   from public.academy_studio_courses c
@@ -80,10 +133,30 @@ begin
   order by c.updated_at desc
   limit 1;
 
-  select c.id into v_seller_course
+  select c.id, c.title
+    into v_seller_course, v_seller_course_title
   from public.academy_studio_courses c
   where c.status = 'published'
     and c.audience in ('growth_partners', 'aipify_sellers', 'growth_partner_managers')
+    and c.title not in ('Growth Partner Onboarding', 'Shopify Installation Training')
+  order by c.updated_at desc
+  limit 1;
+
+  if v_seller_course is null then
+    select c.id, c.title
+      into v_seller_course, v_seller_course_title
+    from public.academy_studio_courses c
+    where c.status = 'published'
+      and c.audience in ('growth_partners', 'aipify_sellers', 'growth_partner_managers')
+    order by c.updated_at desc
+    limit 1;
+    v_seller_course_hidden := v_seller_course is not null;
+  end if;
+
+  select c.id into v_customers_course
+  from public.academy_studio_courses c
+  where c.status = 'published'
+    and c.audience = 'customers'
   order by c.updated_at desc
   limit 1;
 
@@ -93,23 +166,39 @@ begin
   order by case when c.status = 'published' then 0 else 1 end, c.updated_at desc
   limit 1;
 
-  select p.auth_user_id into v_learner
+  -- Pending and Studio-action probes require a real public.users mapping.
+  select p.auth_user_id, u.id
+    into v_mapped_learner, v_mapped_users_id
   from public.csp_partner_profiles p
+  join public.users u on u.auth_user_id = p.auth_user_id
   where p.auth_user_id is not null
     and not exists (
       select 1 from public.platform_admins pa where pa.auth_user_id = p.auth_user_id
     )
-    and not exists (
-      select 1
-      from public.users u
-      join public.organization_users ou on ou.user_id = u.id
-      where u.auth_user_id = p.auth_user_id
-        and ou.status = 'active'
-        and lower(ou.role) in ('owner', 'admin', 'organization_owner', 'organization_admin')
-    )
     and public._academy_studio_user_company_seller(p.auth_user_id, null) is not true
   order by p.auth_user_id
   limit 1;
+
+  v_learner := v_mapped_learner;
+  if v_learner is null then
+    select p.auth_user_id into v_learner
+    from public.csp_partner_profiles p
+    where p.auth_user_id is not null
+      and not exists (
+        select 1 from public.platform_admins pa where pa.auth_user_id = p.auth_user_id
+      )
+      and not exists (
+        select 1
+        from public.users u
+        join public.organization_users ou on ou.user_id = u.id
+        where u.auth_user_id = p.auth_user_id
+          and ou.status = 'active'
+          and lower(ou.role) in ('owner', 'admin', 'organization_owner', 'organization_admin')
+      )
+      and public._academy_studio_user_company_seller(p.auth_user_id, null) is not true
+    order by p.auth_user_id
+    limit 1;
+  end if;
 
   select p.auth_user_id into v_blocked
   from public.csp_partner_profiles p
@@ -177,7 +266,7 @@ begin
   from public.users u
   join public.organization_users ou on ou.user_id = u.id
   where u.auth_user_id is not null
-    and ou.status is distinct from 'active'
+    and ou.status in ('invited', 'suspended', 'removed')
     and not exists (
       select 1
       from public.organization_users active_ou
@@ -185,6 +274,31 @@ begin
         and active_ou.organization_id = ou.organization_id
         and active_ou.status = 'active'
     )
+  order by u.auth_user_id
+  limit 1;
+
+  select u.auth_user_id, ou.organization_id
+    into v_active_user, v_active_org
+  from public.users u
+  join public.organization_users ou on ou.user_id = u.id
+  where u.auth_user_id is not null
+    and ou.status = 'active'
+    and not exists (
+      select 1 from public.platform_admins pa where pa.auth_user_id = u.auth_user_id
+    )
+  order by u.auth_user_id
+  limit 1;
+
+  select u.auth_user_id into v_ordinary_member
+  from public.users u
+  join public.organization_users ou on ou.user_id = u.id
+  where u.auth_user_id is not null
+    and ou.status = 'active'
+    and not exists (
+      select 1 from public.platform_admins pa where pa.auth_user_id = u.auth_user_id
+    )
+    and public._academy_studio_user_aipify_seller(u.auth_user_id) is not true
+    and public._academy_studio_user_company_seller(u.auth_user_id, null) is not true
   order by u.auth_user_id
   limit 1;
 
@@ -210,6 +324,14 @@ begin
     select m.id into v_module
     from public.academy_studio_modules m
     where m.course_id = v_platform_course
+    order by m.module_order
+    limit 1;
+  end if;
+
+  if v_seller_course is not null then
+    select m.id into v_seller_module
+    from public.academy_studio_modules m
+    where m.course_id = v_seller_course
     order by m.module_order
     limit 1;
   end if;
@@ -324,9 +446,6 @@ begin
       'blocked_learner_cannot_continue', 'FAIL', 'required_staging_fixture_unavailable'
     );
   else
-    select coalesce(progress_pct, 0) into v_progress_before
-    from public.academy_studio_course_progress
-    where course_id = v_platform_course and user_id = v_blocked;
     perform set_config('request.jwt.claim.sub', v_blocked::text, true);
     perform set_config('request.jwt.claim.role', 'authenticated', true);
     perform set_config(
@@ -341,14 +460,15 @@ begin
     else
     v_catalog := public.list_academy_learner_studio_courses();
     if v_seller_course is not null then
+      if v_seller_course_hidden then
+        update public.academy_studio_courses
+        set title = 'Academy seller access probe'
+        where id = v_seller_course;
+        v_catalog := public.list_academy_learner_studio_courses();
+      end if;
       v_enroll := public.enroll_academy_studio_course(v_seller_course);
-      select m.id into v_module
-      from public.academy_studio_modules m
-      where m.course_id = v_seller_course
-      order by m.module_order
-      limit 1;
-      if v_module is not null then
-        v_progress := public.record_academy_studio_lesson_progress(v_seller_course, v_module);
+      if v_seller_module is not null then
+        v_progress := public.record_academy_studio_lesson_progress(v_seller_course, v_seller_module);
       else
         v_progress := jsonb_build_object('error', 'course_unavailable');
       end if;
@@ -377,6 +497,11 @@ begin
           'blocked_learner_cannot_continue', 'FAIL', 'blocked_learner_retained_seller_access'
         );
       end if;
+      if v_seller_course_hidden then
+        update public.academy_studio_courses
+        set title = v_seller_course_title
+        where id = v_seller_course;
+      end if;
     else
       insert into v7_authz_results values (
         'blocked_learner_cannot_continue', 'FAIL', 'required_staging_fixture_unavailable'
@@ -385,121 +510,241 @@ begin
     end if;
   end if;
 
-  -- NEGATIVE: inactive organization membership does not grant tenant access
-  if v_inactive_user is null or v_inactive_org is null then
-    select u.auth_user_id, ou.organization_id
-      into v_inactive_user, v_inactive_org
-    from public.users u
-    join public.organization_users ou on ou.user_id = u.id
-    where u.auth_user_id is not null
-      and ou.status = 'active'
-    order by u.auth_user_id
-    limit 1;
-    if v_inactive_user is null or v_inactive_org is null then
-      insert into v7_authz_results values (
-        'inactive_membership_denied', 'FAIL', 'required_staging_fixture_unavailable'
-      );
-    else
-      begin
-        update public.organization_users ou
-        set status = 'inactive'
-        from public.users u
-        where ou.user_id = u.id
-          and u.auth_user_id = v_inactive_user
-          and ou.organization_id = v_inactive_org
-          and ou.status = 'active';
-        if public._academy_studio_user_is_org_member(v_inactive_user, v_inactive_org) then
-          raise exception 'v7_authz_inactive_still_member' using errcode = 'P0001';
-        end if;
-        raise exception 'v7_authz_rollback_inactive' using errcode = 'P0001';
-      exception
-        when others then
-          if sqlerrm = 'v7_authz_rollback_inactive' then
-            insert into v7_authz_results values (
-              'inactive_membership_denied', 'PASS', 'temporary_inactive_membership_denied'
-            );
-          else
-            insert into v7_authz_results values (
-              'inactive_membership_denied', 'FAIL', 'inactive_membership_treated_as_active'
-            );
-          end if;
-      end;
-    end if;
-  elsif public._academy_studio_user_is_org_member(v_inactive_user, v_inactive_org) then
+  -- POSITIVE: active organization membership remains an org member
+  if v_active_user is null or v_active_org is null then
     insert into v7_authz_results values (
-      'inactive_membership_denied', 'FAIL', 'inactive_membership_treated_as_active'
+      'active_membership_grants_org_access', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  elsif public._academy_studio_user_is_org_member(v_active_user, v_active_org) then
+    insert into v7_authz_results values (
+      'active_membership_grants_org_access', 'PASS', 'active_membership_is_org_member'
     );
   else
     insert into v7_authz_results values (
-      'inactive_membership_denied', 'PASS', 'inactive_membership_not_an_org_member'
+      'active_membership_grants_org_access', 'FAIL', 'active_membership_not_treated_as_member'
     );
   end if;
 
-  -- NEGATIVE: pending seller status cannot open seller-course access
-  if v_learner is null or v_seller_course is null then
+  -- NEGATIVE: legal non-active organization membership does not grant tenant access
+  if v_inactive_user is not null and v_inactive_org is not null
+     and public._academy_studio_user_is_org_member(v_inactive_user, v_inactive_org) then
     insert into v7_authz_results values (
-      'pending_seller_cannot_train', 'FAIL', 'required_staging_fixture_unavailable'
+      'inactive_membership_denied', 'FAIL', 'non_active_membership_treated_as_active'
+    );
+  elsif v_active_user is null or v_active_org is null then
+    if v_inactive_user is not null and v_inactive_org is not null
+       and public._academy_studio_user_is_org_member(v_inactive_user, v_inactive_org) is not true then
+      insert into v7_authz_results values (
+        'inactive_membership_denied', 'PASS', 'existing_non_active_membership_not_an_org_member'
+      );
+    else
+      insert into v7_authz_results values (
+        'inactive_membership_denied', 'FAIL', 'required_staging_fixture_unavailable'
+      );
+    end if;
+  else
+    foreach v_org_status in array array['invited', 'suspended', 'removed']
+    loop
+      v_inactive_ok := false;
+      begin
+        update public.organization_users ou
+        set status = v_org_status
+        from public.users u
+        where ou.user_id = u.id
+          and u.auth_user_id = v_active_user
+          and ou.organization_id = v_active_org
+          and ou.status = 'active';
+        select ou.status into v_readback
+        from public.organization_users ou
+        join public.users u on u.id = ou.user_id
+        where u.auth_user_id = v_active_user
+          and ou.organization_id = v_active_org
+        limit 1;
+        v_inactive_ok := v_readback is not distinct from v_org_status
+          and public._academy_studio_user_is_org_member(v_active_user, v_active_org) is not true;
+        raise exception 'v7_authz_rollback_inactive' using errcode = 'P0001';
+      exception
+        when others then
+          if sqlerrm <> 'v7_authz_rollback_inactive' or v_inactive_ok is not true then
+            v_inactive_all_ok := false;
+          end if;
+      end;
+      if public._academy_studio_user_is_org_member(v_active_user, v_active_org) is not true then
+        v_inactive_all_ok := false;
+      end if;
+    end loop;
+    if v_inactive_all_ok then
+      insert into v7_authz_results values (
+        'inactive_membership_denied', 'PASS', 'legal_invited_suspended_removed_denied'
+      );
+    else
+      insert into v7_authz_results values (
+        'inactive_membership_denied', 'FAIL', 'non_active_membership_treated_as_active'
+      );
+    end if;
+  end if;
+
+  -- POSITIVE: approved mapped seller can access the seller course
+  if v_mapped_learner is null or v_mapped_users_id is null or v_seller_course is null then
+    insert into v7_authz_results values (
+      'approved_seller_can_access_seller_course', 'FAIL', 'required_staging_fixture_unavailable'
     );
   else
     begin
-      update public.csp_partner_profiles
-      set status = 'certification_required'
-      where auth_user_id = v_learner;
-      if to_regclass('public.growth_partner_app_profiles') is not null then
-        update public.growth_partner_app_profiles
-        set partner_status = 'certification_required'
-        where auth_user_id = v_learner;
+      select status into v_orig_csp
+      from public.csp_partner_profiles
+      where auth_user_id = v_mapped_learner;
+      if v_seller_course_hidden then
+        update public.academy_studio_courses
+        set title = 'Academy seller access probe'
+        where id = v_seller_course;
       end if;
-      perform set_config('request.jwt.claim.sub', v_learner::text, true);
+      update public.csp_partner_profiles
+      set status = 'approved'
+      where auth_user_id = v_mapped_learner;
+      select status into v_readback
+      from public.csp_partner_profiles
+      where auth_user_id = v_mapped_learner;
+      perform set_config('request.jwt.claim.sub', v_mapped_learner::text, true);
       perform set_config('request.jwt.claim.role', 'authenticated', true);
       perform set_config(
         'request.jwt.claims',
-        json_build_object('sub', v_learner::text, 'role', 'authenticated')::text,
+        json_build_object('sub', v_mapped_learner::text, 'role', 'authenticated')::text,
         true
       );
-      v_pending_ok := auth.uid() is not distinct from v_learner
-        and public._academy_studio_user_aipify_seller(v_learner) is not true
-        and public._academy_studio_user_may_access(v_seller_course, v_learner) is not true;
-      raise exception 'v7_authz_rollback_pending' using errcode = 'P0001';
+      v_catalog := public.list_academy_learner_studio_courses();
+      v_approved_ok := v_readback is not distinct from 'approved'
+        and auth.uid() is not distinct from v_mapped_learner
+        and public._ast284_current_user_id() is not distinct from v_mapped_users_id
+        and public._academy_studio_user_aipify_seller(v_mapped_learner) is true
+        and public._academy_studio_user_may_access(v_seller_course, v_mapped_learner) is true
+        and exists (
+          select 1
+          from jsonb_array_elements(coalesce(v_catalog->'courses', '[]'::jsonb)) c
+          where c->>'id' = v_seller_course::text
+        );
+      raise exception 'v7_authz_rollback_approved' using errcode = 'P0001';
     exception
       when others then
-        if sqlerrm = 'v7_authz_rollback_pending' and v_pending_ok then
+        if sqlerrm = 'v7_authz_rollback_approved' and v_approved_ok then
           insert into v7_authz_results values (
-            'pending_seller_cannot_train', 'PASS', 'pending_status_denied_seller_course'
+            'approved_seller_can_access_seller_course', 'PASS', 'approved_mapped_seller_course_access'
           );
         else
           insert into v7_authz_results values (
-            'pending_seller_cannot_train', 'FAIL', 'pending_status_retained_seller_access'
+            'approved_seller_can_access_seller_course', 'FAIL', 'approved_mapped_seller_denied'
           );
         end if;
     end;
   end if;
 
-  -- NEGATIVE: pending seller cannot start or complete a seller studio course
-  if v_learner is null or v_seller_course is null then
+  -- NEGATIVE: every legal persisted pending CSP status cannot open seller-course access
+  if v_mapped_learner is null or v_seller_course is null then
+    insert into v7_authz_results values (
+      'pending_seller_cannot_train', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    foreach v_pending_status in array array['applied', 'registered', 'under_review', 'needs_information']
+    loop
+      v_pending_ok := false;
+      begin
+        if v_seller_course_hidden then
+          update public.academy_studio_courses
+          set title = 'Academy seller access probe'
+          where id = v_seller_course;
+        end if;
+        update public.csp_partner_profiles
+        set status = v_pending_status
+        where auth_user_id = v_mapped_learner;
+        if to_regclass('public.growth_partner_app_profiles') is not null then
+          update public.growth_partner_app_profiles
+          set partner_status = 'certification_required'
+          where auth_user_id = v_mapped_learner;
+        end if;
+        select status into v_readback
+        from public.csp_partner_profiles
+        where auth_user_id = v_mapped_learner;
+        perform set_config('request.jwt.claim.sub', v_mapped_learner::text, true);
+        perform set_config('request.jwt.claim.role', 'authenticated', true);
+        perform set_config(
+          'request.jwt.claims',
+          json_build_object('sub', v_mapped_learner::text, 'role', 'authenticated')::text,
+          true
+        );
+        v_catalog := public.list_academy_learner_studio_courses();
+        v_pending_ok := v_readback is not distinct from v_pending_status
+          and auth.uid() is not distinct from v_mapped_learner
+          and public._academy_studio_user_aipify_seller(v_mapped_learner) is not true
+          and public._academy_studio_user_may_access(v_seller_course, v_mapped_learner) is not true
+          and not exists (
+            select 1
+            from jsonb_array_elements(coalesce(v_catalog->'courses', '[]'::jsonb)) c
+            where c->>'id' = v_seller_course::text
+          );
+        raise exception 'v7_authz_rollback_pending' using errcode = 'P0001';
+      exception
+        when others then
+          if sqlerrm <> 'v7_authz_rollback_pending' or v_pending_ok is not true then
+            v_pending_all_ok := false;
+          end if;
+      end;
+    end loop;
+    if v_pending_all_ok then
+      insert into v7_authz_results values (
+        'pending_seller_cannot_train', 'PASS', 'legal_pending_statuses_denied_seller_course'
+      );
+    else
+      insert into v7_authz_results values (
+        'pending_seller_cannot_train', 'FAIL', 'pending_status_retained_seller_access'
+      );
+    end if;
+  end if;
+
+  -- NEGATIVE: pending seller cannot enroll, start, progress, or complete a seller studio course
+  if v_mapped_learner is null or v_mapped_users_id is null or v_seller_course is null then
     insert into v7_authz_results values (
       'pending_seller_cannot_start_or_complete', 'FAIL', 'required_staging_fixture_unavailable'
     );
   else
     begin
+      if v_seller_course_hidden then
+        update public.academy_studio_courses
+        set title = 'Academy seller access probe'
+        where id = v_seller_course;
+      end if;
       update public.csp_partner_profiles
-      set status = 'certification_required'
-      where auth_user_id = v_learner;
+      set status = 'applied'
+      where auth_user_id = v_mapped_learner;
       if to_regclass('public.growth_partner_app_profiles') is not null then
         update public.growth_partner_app_profiles
         set partner_status = 'certification_required'
-        where auth_user_id = v_learner;
+        where auth_user_id = v_mapped_learner;
       end if;
-      perform set_config('request.jwt.claim.sub', v_learner::text, true);
+      select status into v_readback
+      from public.csp_partner_profiles
+      where auth_user_id = v_mapped_learner;
+      perform set_config('request.jwt.claim.sub', v_mapped_learner::text, true);
       perform set_config('request.jwt.claim.role', 'authenticated', true);
       perform set_config(
         'request.jwt.claims',
-        json_build_object('sub', v_learner::text, 'role', 'authenticated')::text,
+        json_build_object('sub', v_mapped_learner::text, 'role', 'authenticated')::text,
         true
       );
       select count(*) into v_certs_before
       from public.academy_studio_certifications
-      where course_id = v_seller_course and user_id = v_learner;
+      where course_id = v_seller_course
+        and user_id in (v_mapped_learner, v_mapped_users_id);
+      select coalesce(progress_pct, 0) into v_progress_before
+      from public.academy_studio_course_progress
+      where course_id = v_seller_course
+        and user_id in (v_mapped_learner, v_mapped_users_id);
+      v_enroll := public.enroll_academy_studio_course(v_seller_course);
+      if v_seller_module is not null then
+        v_progress := public.record_academy_studio_lesson_progress(v_seller_course, v_seller_module);
+      else
+        v_progress := jsonb_build_object('error', 'course_unavailable');
+      end if;
+      v_complete := public.complete_academy_studio_course(v_seller_course);
       v_start := public.record_academy_studio_action(
         'start_course',
         jsonb_build_object('course_id', v_seller_course)
@@ -510,17 +755,32 @@ begin
       );
       select count(*) into v_certs_after
       from public.academy_studio_certifications
-      where course_id = v_seller_course and user_id = v_learner;
-      v_pending_action_ok := auth.uid() is not distinct from v_learner
+      where course_id = v_seller_course
+        and user_id in (v_mapped_learner, v_mapped_users_id);
+      select coalesce(progress_pct, 0) into v_progress_after
+      from public.academy_studio_course_progress
+      where course_id = v_seller_course
+        and user_id in (v_mapped_learner, v_mapped_users_id);
+      v_pending_action_ok := v_readback is not distinct from 'applied'
+        and auth.uid() is not distinct from v_mapped_learner
+        and public._ast284_current_user_id() is not distinct from v_mapped_users_id
+        and coalesce(v_enroll->>'error', '') = 'course_unavailable'
+        and coalesce(v_progress->>'error', '') in ('course_unavailable', 'not_enrolled')
+        and coalesce(v_complete->>'error', '') in ('course_unavailable', 'not_enrolled')
         and coalesce(v_start->>'error', '') = 'course_unavailable'
-        and coalesce(v_complete_action->>'error', '') in ('course_unavailable', 'assessment_required')
-        and v_certs_after = v_certs_before;
+        and coalesce(v_complete_action->>'error', '') = 'course_unavailable'
+        and v_certs_after = v_certs_before
+        and coalesce(v_progress_after, 0) = coalesce(v_progress_before, 0);
       raise exception 'v7_authz_rollback_pending_action' using errcode = 'P0001';
     exception
       when others then
         if sqlerrm = 'v7_authz_rollback_pending_action' and v_pending_action_ok then
           insert into v7_authz_results values (
-            'pending_seller_cannot_start_or_complete', 'PASS', 'pending_status_denied_studio_action'
+            'pending_seller_cannot_start_or_complete', 'PASS', 'pending_status_denied_studio_paths'
+          );
+        elsif sqlerrm = 'User not found' then
+          insert into v7_authz_results values (
+            'pending_seller_cannot_start_or_complete', 'FAIL', 'users_mapping_missing_not_pending_denial'
           );
         else
           insert into v7_authz_results values (
@@ -531,29 +791,34 @@ begin
   end if;
 
   -- NEGATIVE: pending seller cannot open the partner Studio center
-  if v_learner is null then
+  if v_mapped_learner is null then
     insert into v7_authz_results values (
       'pending_seller_cannot_open_partner_center', 'FAIL', 'required_staging_fixture_unavailable'
     );
   else
     begin
       update public.csp_partner_profiles
-      set status = 'certification_required'
-      where auth_user_id = v_learner;
+      set status = 'applied'
+      where auth_user_id = v_mapped_learner;
       if to_regclass('public.growth_partner_app_profiles') is not null then
         update public.growth_partner_app_profiles
         set partner_status = 'certification_required'
-        where auth_user_id = v_learner;
+        where auth_user_id = v_mapped_learner;
       end if;
-      perform set_config('request.jwt.claim.sub', v_learner::text, true);
+      select status into v_readback
+      from public.csp_partner_profiles
+      where auth_user_id = v_mapped_learner;
+      perform set_config('request.jwt.claim.sub', v_mapped_learner::text, true);
       perform set_config('request.jwt.claim.role', 'authenticated', true);
       perform set_config(
         'request.jwt.claims',
-        json_build_object('sub', v_learner::text, 'role', 'authenticated')::text,
+        json_build_object('sub', v_mapped_learner::text, 'role', 'authenticated')::text,
         true
       );
       v_center := public.get_academy_studio_center('partner');
-      v_pending_center_ok := auth.uid() is not distinct from v_learner
+      v_pending_center_ok := v_readback is not distinct from 'applied'
+        and auth.uid() is not distinct from v_mapped_learner
+        and public._academy_studio_user_company_seller(v_mapped_learner, null) is not true
         and coalesce((v_center->>'has_access')::boolean, false) is not true;
       raise exception 'v7_authz_rollback_pending_center' using errcode = 'P0001';
     exception
@@ -568,6 +833,40 @@ begin
           );
         end if;
     end;
+  end if;
+
+  -- NEGATIVE: ordinary organization membership does not grant seller-course access
+  if v_ordinary_member is null or v_seller_course is null then
+    insert into v7_authz_results values (
+      'ordinary_member_cannot_access_seller_course', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    if v_seller_course_hidden then
+      update public.academy_studio_courses
+      set title = 'Academy seller access probe'
+      where id = v_seller_course;
+    end if;
+    v_ordinary_ok := public._academy_studio_user_is_org_member(
+        v_ordinary_member,
+        public._academy_studio_user_org_id(v_ordinary_member)
+      ) is true
+      and public._academy_studio_user_aipify_seller(v_ordinary_member) is not true
+      and public._academy_studio_user_company_seller(v_ordinary_member, null) is not true
+      and public._academy_studio_user_may_access(v_seller_course, v_ordinary_member) is not true;
+    if v_seller_course_hidden then
+      update public.academy_studio_courses
+      set title = v_seller_course_title
+      where id = v_seller_course;
+    end if;
+    if v_ordinary_ok then
+      insert into v7_authz_results values (
+        'ordinary_member_cannot_access_seller_course', 'PASS', 'org_membership_is_not_seller_eligibility'
+      );
+    else
+      insert into v7_authz_results values (
+        'ordinary_member_cannot_access_seller_course', 'FAIL', 'ordinary_member_gained_seller_course'
+      );
+    end if;
   end if;
 
   -- POSITIVE: authorized publisher notify, rolled back
@@ -840,6 +1139,40 @@ begin
         end if;
     end;
   end if;
+
+  -- POSITIVE: pending Aipify seller status does not disable merchant-seller membership
+  if v_company_seller is null then
+    insert into v7_authz_results values (
+      'pending_aipify_keeps_merchant_seller_membership', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    begin
+      if to_regclass('public.csp_partner_profiles') is not null then
+        update public.csp_partner_profiles
+        set status = 'applied'
+        where auth_user_id = v_company_seller;
+      end if;
+      if to_regclass('public.growth_partner_app_profiles') is not null then
+        update public.growth_partner_app_profiles
+        set partner_status = 'certification_required'
+        where auth_user_id = v_company_seller;
+      end if;
+      v_pending_independent_ok := public._academy_studio_user_company_seller(v_company_seller, null) is true
+        and public._academy_studio_user_aipify_seller(v_company_seller) is not true;
+      raise exception 'v7_authz_rollback_pending_independent' using errcode = 'P0001';
+    exception
+      when others then
+        if sqlerrm = 'v7_authz_rollback_pending_independent' and v_pending_independent_ok then
+          insert into v7_authz_results values (
+            'pending_aipify_keeps_merchant_seller_membership', 'PASS', 'merchant_membership_independent_of_aipify_pending'
+          );
+        else
+          insert into v7_authz_results values (
+            'pending_aipify_keeps_merchant_seller_membership', 'FAIL', 'aipify_pending_disabled_merchant_membership'
+          );
+        end if;
+    end;
+  end if;
 end
 $plan$;
 
@@ -860,4 +1193,7 @@ select
   ) as exam_attempt_preserved,
   (to_regprocedure('public.get_academy_dashboard()') is not null) as dashboard_preserved,
   (select count(*) from v7_authz_results where outcome = 'PASS') as authz_pass,
-  (select count(*) from v7_authz_results where outcome = 'FAIL') as authz_fail;
+  (select count(*) from v7_authz_results where outcome = 'FAIL') as authz_fail,
+  (select count(*) from public.csp_partner_profiles where status in ('applied', 'registered', 'under_review', 'needs_information')) as pending_csp_residue,
+  (select count(*) from public.organization_users where status in ('invited', 'suspended', 'removed')) as non_active_membership_residue,
+  (select count(*) from public.academy_studio_courses where title = 'Academy seller access probe') as probe_title_residue;

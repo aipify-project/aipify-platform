@@ -1,10 +1,12 @@
 AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
 Agent 7 Academy Studio Publication Objects V7
-20 December 2026 | CANDIDATE ONLY — NOT APPLIED
+20 December 2026 | STAGING FORWARD APPLIED — PRODUCTION NOT APPLIED
 
 This assignment is not a SQL YES. Ordinary Academy and Marketing code is
-shipped separately. Apply Staging first, then Production, only after the
-owner quotes the exact token for this V7 pack.
+shipped separately. Staging V7 FORWARD was applied after the owner quoted
+YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7. Do not reapply that
+unchanged FORWARD. Production remains unapplied until a later exact
+Production YES.
 
 Do not apply the rejected V6 pack.
 Do not reuse:
@@ -40,6 +42,8 @@ Previous V7 hashes are superseded. Do not apply:
   AUTHZ PLAN 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
   YES PACK 91582a96c5b387d88900876be43da20f846334a6bda78f5031a904863294c6be
   earlier correction V7 files from c3e0e8a73 / fcbd20293
+  AUTHZ PLAN a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
+  YES PACK 10b895d4dddd6477935f16ac9ef41588b4ebeada67c184f6b6c0051d5aab2652
 
 ================================================================================
 APPROVAL TOKENS (owner must quote exactly)
@@ -120,17 +124,30 @@ ROLLBACK
 
 STAGING AUTHZ PLAN
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  SHA256: a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
+  SHA256: f3f52e40b5e23034fbac67a1e980e321991eb084eb992212415ede81b97c63f9
+
+FORWARD, VERIFY, and ROLLBACK hashes are unchanged from the Staging-applied
+V7 pack. The previous AUTHZ PLAN a61f0bb4 and YES PACK 10b895d4 are
+superseded by this correction. The already-applied FORWARD hash remains
+93c7ebfd067a0d9cd4b4d3f1a1656a8b8cfcf5dfda8dde8c2c065fab54e12e9e.
 
 SHA256 values above were recalculated from the corrected candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
-Committed SQL:
+Applied V7 FORWARD / unchanged VERIFY / ROLLBACK:
   94c8cf74d8d0f53429c9641cdef0db5b98953729
   https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
   https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
   https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+
+Corrected AUTHZ PLAN:
+  7e43db524bf84db8e33870856170add8b686250b
+  https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+
+YES PACK and CORRECTION RESULT hashes and pinned links are recorded in
+docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_CORRECTION_RESULT.text
+after the documentation commit is pushed. Recalculate SHA256 from the
+committed remote files before quoting any later Production YES.
 
 DEPENDS ON
   Phase 284 Academy Studio
@@ -155,31 +172,38 @@ STAGING PLAN AFTER YES
 ================================================================================
 1) Recalculate committed hashes.
 2) Readonly preflight: Production questions=65, Staging questions=80.
-3) Apply FORWARD only to Staging with explicit --project auedugihkduoaikfusqe.
+3) Staging V7 FORWARD is already applied. Do not reapply unchanged FORWARD.
 4) Run VERIFY. Object existence alone is not PASS.
-5) Run the executable Staging authz plan with existing authorized Staging
-   identities discovered at execution time:
+5) Run the corrected executable Staging authz plan with existing authorized
+   Staging identities discovered at execution time:
    - JWT subject actually switches
    - ordinary learner cannot publish notifications
    - company administrator cannot operate across tenants
    - company administrator cannot update another tenant course
    - suspended or unauthorized learner cannot continue protected operations
-   - inactive organization membership is not treated as active
-   - pending seller status cannot open seller-course access
-   - pending seller cannot start or complete a seller Studio course
+   - legal invited/suspended/removed membership is not treated as active
+   - every legal persisted pending CSP status cannot open seller-course access
+   - pending seller cannot enroll, start, progress, or complete a seller course
    - pending seller cannot open the partner Studio center
+   - approved mapped seller can access the seller course
+   - ordinary organization membership is not seller-course eligibility
    - notify is idempotent for the same published course
    - ineligible callers do not receive academy publication notifications
-   - blocked Aipify seller status does not disable merchant-seller membership
+   - blocked or pending Aipify seller status does not disable merchant-seller
+     membership
    - eligible learner and authorized publisher positive paths
-   Positive writes and temporary pending-status probes roll back.
+   Pending probes use persisted CSP statuses applied, registered,
+   under_review, and needs_information. certification_required is an
+   application/growth label, not a persisted CSP status. Studio action
+   probes require a public.users mapping. User not found is not pending
+   denial. Positive writes and temporary legal-status probes roll back.
    Result rows contain PASS/FAIL only.
 6) Confirm course content, certificates, exam gates, and canonical questions
    are preserved.
 7) Confirm Production remains unapplied.
-8) After this Staging VERIFY and authz plan pass, apply the CSP Academy
-   approval-gate pack on Staging, then request Production YES only after
-   both Staging packs have passed.
+8) After this Staging VERIFY and corrected authz plan pass, request
+   YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1. Do not apply CSP SQL until
+   that exact token is quoted.
 9) Production order remains V7 first, then CSP Academy approval gate.
 
 Object-existence VERIFY is insufficient.
