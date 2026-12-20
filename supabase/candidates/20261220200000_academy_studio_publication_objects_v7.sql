@@ -19,7 +19,11 @@ begin
      or to_regprocedure('public._ast284_require_studio_write()') is null
      or to_regprocedure('public._ast284_require_platform_admin()') is null
      or to_regprocedure('public._ast284_require_super_admin()') is null
-     or to_regprocedure('public._ast284_caller_company_organization_id()') is null then
+     or to_regprocedure('public._ast284_caller_company_organization_id()') is null
+     or to_regprocedure('public.list_presence_notifications(integer,boolean)') is null
+     or to_regprocedure('public._presence_notification_is_test(jsonb)') is null
+     or to_regprocedure('public._presence_notification_dedupe_key(text,jsonb)') is null
+     or to_regprocedure('public._presence_tenant_for_auth()') is null then
     raise exception 'academy_v7_publication_missing_parents' using errcode = 'P0001';
   end if;
 end
@@ -226,8 +230,7 @@ language sql
 immutable
 as $$
   select lower(btrim(coalesce(p_status, ''))) in (
-    'approved', 'active', 'certified', 'in_academy',
-    'applied', 'pending', 'certification_required'
+    'approved', 'active', 'certified', 'in_academy'
   );
 $$;
 
@@ -296,15 +299,6 @@ begin
     and ou.organization_id = p_organization_id
     and ou.status = 'active'
   limit 1;
-  if v_role is not null then
-    return v_role;
-  end if;
-  select lower(coalesce(u.role, '')) into v_role
-  from public.users u
-  join public.customers cu on cu.company_id = u.company_id
-  where u.auth_user_id = p_user
-    and cu.id = p_organization_id
-  limit 1;
   return nullif(v_role, '');
 end;
 $$;
@@ -330,22 +324,13 @@ begin
   if p_user is null or p_organization_id is null then
     return false;
   end if;
-  if exists (
+  return exists (
     select 1
     from public.users u
     join public.organization_users ou on ou.user_id = u.id
     where u.auth_user_id = p_user
       and ou.status = 'active'
       and ou.organization_id = p_organization_id
-  ) then
-    return true;
-  end if;
-  return exists (
-    select 1
-    from public.users u
-    join public.customers cu on cu.company_id = u.company_id
-    where u.auth_user_id = p_user
-      and cu.id = p_organization_id
   );
 end;
 $$;
@@ -522,15 +507,53 @@ begin
     and ou.status = 'active'
   order by ou.organization_id
   limit 1;
-  if v_org is not null then
-    return v_org;
-  end if;
-  select cu.id into v_org
-  from public.users u
-  join public.customers cu on cu.company_id = u.company_id
-  where u.auth_user_id = p_user
-  limit 1;
   return v_org;
+end;
+$$;
+
+create or replace function public._academy_studio_user_matches_any_org(
+  p_audience text,
+  p_user uuid
+)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if p_user is null then
+    return false;
+  end if;
+  if coalesce(p_audience, '') = 'company_sellers' then
+    return public._academy_studio_user_company_seller(p_user, null);
+  end if;
+  if coalesce(p_audience, '') in ('growth_partners', 'aipify_sellers') then
+    return public._academy_studio_user_aipify_seller(p_user);
+  end if;
+  if coalesce(p_audience, '') = 'growth_partner_managers' then
+    return public._academy_studio_user_aipify_seller(p_user)
+      and exists (
+        select 1
+        from public.users u
+        join public.organization_users ou on ou.user_id = u.id
+        where u.auth_user_id = p_user
+          and ou.status = 'active'
+          and lower(ou.role) in ('owner', 'admin', 'organization_owner', 'organization_admin')
+      );
+  end if;
+  return exists (
+    select 1
+    from public.users u
+    join public.organization_users ou on ou.user_id = u.id
+    where u.auth_user_id = p_user
+      and ou.status = 'active'
+      and public._academy_studio_audience_matches_user(
+        p_audience,
+        ou.organization_id,
+        p_user
+      )
+  );
 end;
 $$;
 
@@ -589,13 +612,10 @@ begin
   end if;
 
   if v_course.audience in ('growth_partners', 'growth_partner_managers', 'aipify_sellers', 'company_sellers') then
-    return public._academy_studio_audience_matches_user(v_course.audience, v_org, p_user);
+    return public._academy_studio_user_matches_any_org(v_course.audience, p_user);
   end if;
 
-  if v_org is null then
-    return false;
-  end if;
-  return public._academy_studio_audience_matches_user(v_course.audience, v_org, p_user);
+  return public._academy_studio_user_matches_any_org(v_course.audience, p_user);
 end;
 $$;
 
@@ -607,6 +627,34 @@ security definer
 set search_path = public
 as $$
   select public._academy_studio_user_may_access(p_course_id, auth.uid());
+$$;
+
+create or replace function public._academy_studio_notification_visible(
+  p_event_type text,
+  p_metadata jsonb
+)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_course uuid;
+begin
+  if coalesce(p_event_type, '') <> 'academy_course_published' then
+    return true;
+  end if;
+  begin
+    v_course := nullif(p_metadata->>'course_id', '')::uuid;
+  exception when others then
+    return false;
+  end;
+  if v_course is null then
+    return false;
+  end if;
+  return public._academy_studio_learner_may_access(v_course);
+end;
 $$;
 
 create or replace function public._academy_studio_user_belongs_to_tenant(p_user uuid, p_tenant_id uuid)
@@ -1122,7 +1170,14 @@ begin
     '["in_app"]'::jsonb,
     jsonb_build_array(jsonb_build_object('label', 'Open course', 'href', v_href)),
     v_href,
-    jsonb_build_object('course_id', v_course.id, 'issuer_kind', v_issuer, 'audience', v_course.audience, 'idempotency_key', v_key),
+    jsonb_build_object(
+      'course_id', v_course.id,
+      'issuer_kind', v_issuer,
+      'audience', v_course.audience,
+      'idempotency_key', v_key,
+      'recipient_scope', 'eligible_learners',
+      'issuer_organization_id', v_course.csp_issuer_organization_id
+    ),
     now()
   from public.customers cu
   left join public.companies co on co.id = cu.company_id
@@ -1139,7 +1194,11 @@ begin
       from public.presence_notifications n
       where n.tenant_id = cu.id
         and n.event_type = 'academy_course_published'
-        and n.metadata->>'idempotency_key' = v_key
+        and n.archived_at is null
+        and (
+          n.metadata->>'idempotency_key' = v_key
+          or n.metadata->>'course_id' = v_course.id::text
+        )
     );
 
   get diagnostics v_count = row_count;
@@ -1730,6 +1789,8 @@ revoke all on function public._academy_studio_user_org_id(uuid) from public, ano
 revoke all on function public._academy_studio_user_may_access(uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_learner_may_access(uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_user_belongs_to_tenant(uuid, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_matches_any_org(text, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_notification_visible(text, jsonb) from public, anon, authenticated;
 revoke all on function public.list_academy_studio_categories(text) from public, anon;
 revoke all on function public.upsert_academy_studio_category(text, text, text) from public, anon;
 revoke all on function public.update_academy_studio_category(text, uuid, text, text, integer) from public, anon;
@@ -1768,6 +1829,84 @@ grant execute on function public.reorder_academy_studio_modules(uuid, uuid[]) to
 grant execute on function public.record_academy_studio_lesson_progress(uuid, uuid) to authenticated;
 grant execute on function public.list_academy_studio_participants(text) to authenticated;
 grant execute on function public.list_academy_studio_certificates(text) to authenticated;
+grant execute on function public.list_presence_notifications(integer, boolean) to authenticated;
+
+create or replace function public.list_presence_notifications(
+  p_limit integer default 20,
+  p_unread_only boolean default false
+)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_tenant_id uuid;
+begin
+  v_tenant_id := public._presence_tenant_for_auth();
+  if v_tenant_id is null then
+    return jsonb_build_object('notifications', '[]'::jsonb, 'unread_count', 0);
+  end if;
+
+  return jsonb_build_object(
+    'notifications', coalesce(
+      (
+        select jsonb_agg(
+          jsonb_build_object(
+            'id', d.id,
+            'event_type', d.event_type,
+            'level', d.level,
+            'title', d.title,
+            'body', d.body,
+            'status', d.status,
+            'channels', d.channels,
+            'actions', d.actions,
+            'action_href', d.action_href,
+            'metadata', d.metadata,
+            'created_at', d.created_at,
+            'read_at', d.read_at,
+            'archived_at', d.archived_at
+          )
+          order by d.created_at desc
+        )
+        from (
+          select distinct on (
+            coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text)
+          ) n.*
+          from public.presence_notifications n
+          where n.tenant_id = v_tenant_id
+            and n.archived_at is null
+            and not public._presence_notification_is_test(n.metadata)
+            and public._academy_studio_notification_visible(n.event_type, n.metadata)
+            and (
+              not p_unread_only
+              or (
+                n.status in ('pending', 'delivered')
+                and n.read_at is null
+              )
+            )
+          order by
+            coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text),
+            n.created_at desc
+        ) d
+        limit greatest(p_limit, 1)
+      ),
+      '[]'::jsonb
+    ),
+    'unread_count', (
+      select count(*)::integer
+      from public.presence_notifications n
+      where n.tenant_id = v_tenant_id
+        and n.archived_at is null
+        and not public._presence_notification_is_test(n.metadata)
+        and public._academy_studio_notification_visible(n.event_type, n.metadata)
+        and n.status in ('pending', 'delivered')
+        and n.read_at is null
+    )
+  );
+end;
+$$;
 
 do $verify$
 begin
@@ -1783,8 +1922,23 @@ begin
      or to_regprocedure('public.list_academy_studio_participants(text)') is null
      or to_regprocedure('public.list_academy_studio_certificates(text)') is null
      or to_regprocedure('public._academy_studio_learner_may_access(uuid)') is null
-     or to_regprocedure('public._academy_studio_user_may_access(uuid,uuid)') is null then
+     or to_regprocedure('public._academy_studio_user_may_access(uuid,uuid)') is null
+     or to_regprocedure('public._academy_studio_user_matches_any_org(text,uuid)') is null
+     or to_regprocedure('public._academy_studio_notification_visible(text,jsonb)') is null then
     raise exception 'academy_v7_publication_objects_missing' using errcode = 'P0001';
+  end if;
+  if position('applied' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) > 0
+     or position('certification_required' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) > 0 then
+    raise exception 'academy_v7_seller_training_allows_pending' using errcode = 'P0001';
+  end if;
+  if position('u.company_id' in pg_get_functiondef('public._academy_studio_user_is_org_member(uuid,uuid)'::regprocedure)) > 0
+     or position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_role(uuid,uuid)'::regprocedure)) > 0
+     or position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_id(uuid)'::regprocedure)) > 0 then
+    raise exception 'academy_v7_membership_fallback_present' using errcode = 'P0001';
+  end if;
+  if position('recipient_scope' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
+     or position('_academy_studio_notification_visible' in pg_get_functiondef('public.list_presence_notifications(integer,boolean)'::regprocedure)) = 0 then
+    raise exception 'academy_v7_notification_scope_incomplete' using errcode = 'P0001';
   end if;
   if position('_ast284_require_studio_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
      or position('_academy_studio_require_course_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0

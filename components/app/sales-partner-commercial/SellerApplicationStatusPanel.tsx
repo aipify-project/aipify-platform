@@ -71,7 +71,7 @@ function certificationPassed(status: string | null): boolean {
 
 function programApproved(status: string | null): boolean {
   const value = (status ?? "").toLowerCase();
-  return value === "approved" || value === "active" || value === "certified";
+  return value === "approved" || value === "active" || value === "certified" || value === "in_academy";
 }
 
 function DetailRow({ label, value, unavailable }: { label: string; value: string | null; unavailable: string }) {

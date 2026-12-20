@@ -2,13 +2,14 @@
 -- YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7 and FORWARD+VERIFY.
 -- Uses existing Staging identities discovered at execution time.
 -- Do not create users. Do not run on Production.
--- Positive notify writes are rolled back inside a subtransaction.
+-- Positive notify/enroll writes and temporary pending-status probes roll back.
 -- Result rows contain test names and PASS/FAIL only. No identity values.
 
 do $guard$
 begin
   if to_regprocedure('public._academy_studio_user_may_access(uuid,uuid)') is null
-     or to_regprocedure('public.notify_academy_course_published(uuid,text,text,text)') is null then
+     or to_regprocedure('public.notify_academy_course_published(uuid,text,text,text)') is null
+     or to_regprocedure('public._academy_studio_notification_visible(text,jsonb)') is null then
     raise exception 'v7_authz_plan_requires_applied_v7' using errcode = 'P0001';
   end if;
   if (select count(*) from public.csp_academy_questions) <> 80 then
@@ -31,7 +32,10 @@ declare
   v_company_admin uuid;
   v_publisher uuid;
   v_eligible uuid;
+  v_inactive_user uuid;
+  v_inactive_org uuid;
   v_platform_course uuid;
+  v_seller_course uuid;
   v_company_course uuid;
   v_module uuid;
   v_catalog jsonb;
@@ -39,6 +43,8 @@ declare
   v_progress jsonb;
   v_complete jsonb;
   v_notify jsonb;
+  v_notify_again jsonb;
+  v_list jsonb;
   v_before integer;
   v_after integer;
   v_status text;
@@ -46,11 +52,21 @@ declare
   v_progress_after integer;
   v_notify_ok boolean := false;
   v_enroll_ok boolean := false;
+  v_dedupe_ok boolean := false;
+  v_pending_ok boolean := false;
+  v_jwt_ok boolean := false;
 begin
   select c.id into v_platform_course
   from public.academy_studio_courses c
   where c.status = 'published'
     and coalesce(c.csp_issuer_kind, 'platform') = 'platform'
+  order by c.updated_at desc
+  limit 1;
+
+  select c.id into v_seller_course
+  from public.academy_studio_courses c
+  where c.status = 'published'
+    and c.audience in ('growth_partners', 'aipify_sellers', 'company_sellers', 'growth_partner_managers')
   order by c.updated_at desc
   limit 1;
 
@@ -73,12 +89,6 @@ begin
       where u.auth_user_id = p.auth_user_id
         and ou.status = 'active'
         and lower(ou.role) in ('owner', 'admin', 'organization_owner', 'organization_admin')
-    )
-    and not exists (
-      select 1
-      from public.users u
-      where u.auth_user_id = p.auth_user_id
-        and lower(coalesce(u.role, '')) in ('owner', 'admin', 'organization_owner', 'organization_admin')
     )
   order by p.auth_user_id
   limit 1;
@@ -119,6 +129,22 @@ begin
   order by pa.auth_user_id
   limit 1;
 
+  select u.auth_user_id, ou.organization_id
+    into v_inactive_user, v_inactive_org
+  from public.users u
+  join public.organization_users ou on ou.user_id = u.id
+  where u.auth_user_id is not null
+    and ou.status is distinct from 'active'
+    and not exists (
+      select 1
+      from public.organization_users active_ou
+      where active_ou.user_id = u.id
+        and active_ou.organization_id = ou.organization_id
+        and active_ou.status = 'active'
+    )
+  order by u.auth_user_id
+  limit 1;
+
   select u.auth_user_id, c.id
     into v_eligible, v_platform_course
   from public.users u
@@ -145,8 +171,33 @@ begin
     limit 1;
   end if;
 
+  -- JWT subject must actually switch. Silent postgres identity is not a test.
+  if v_learner is null then
+    insert into v7_authz_results values (
+      'jwt_subject_switches', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    perform set_config('request.jwt.claim.sub', v_learner::text, true);
+    perform set_config('request.jwt.claim.role', 'authenticated', true);
+    perform set_config(
+      'request.jwt.claims',
+      json_build_object('sub', v_learner::text, 'role', 'authenticated')::text,
+      true
+    );
+    v_jwt_ok := auth.uid() is not distinct from v_learner;
+    if v_jwt_ok then
+      insert into v7_authz_results values (
+        'jwt_subject_switches', 'PASS', 'auth_uid_matches_requested_subject'
+      );
+    else
+      insert into v7_authz_results values (
+        'jwt_subject_switches', 'FAIL', 'auth_uid_did_not_switch'
+      );
+    end if;
+  end if;
+
   -- NEGATIVE: ordinary learner cannot publish notifications
-  if v_learner is null or v_platform_course is null then
+  if v_learner is null or v_platform_course is null or not v_jwt_ok then
     insert into v7_authz_results values (
       'learner_cannot_notify', 'FAIL', 'required_staging_fixture_unavailable'
     );
@@ -260,6 +311,53 @@ begin
     end if;
   end if;
 
+  -- NEGATIVE: inactive organization membership does not grant tenant access
+  if v_inactive_user is null or v_inactive_org is null then
+    insert into v7_authz_results values (
+      'inactive_membership_denied', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  elsif public._academy_studio_user_is_org_member(v_inactive_user, v_inactive_org) then
+    insert into v7_authz_results values (
+      'inactive_membership_denied', 'FAIL', 'inactive_membership_treated_as_active'
+    );
+  else
+    insert into v7_authz_results values (
+      'inactive_membership_denied', 'PASS', 'inactive_membership_not_an_org_member'
+    );
+  end if;
+
+  -- NEGATIVE: pending seller status cannot open seller-course access
+  if v_learner is null or v_seller_course is null then
+    insert into v7_authz_results values (
+      'pending_seller_cannot_train', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    begin
+      update public.csp_partner_profiles
+      set status = 'certification_required'
+      where auth_user_id = v_learner;
+      if to_regclass('public.growth_partner_app_profiles') is not null then
+        update public.growth_partner_app_profiles
+        set partner_status = 'certification_required'
+        where auth_user_id = v_learner;
+      end if;
+      v_pending_ok := public._academy_studio_user_aipify_seller(v_learner) is not true
+        and public._academy_studio_user_may_access(v_seller_course, v_learner) is not true;
+      raise exception 'v7_authz_rollback_pending' using errcode = 'P0001';
+    exception
+      when others then
+        if sqlerrm = 'v7_authz_rollback_pending' and v_pending_ok then
+          insert into v7_authz_results values (
+            'pending_seller_cannot_train', 'PASS', 'pending_status_denied_seller_course'
+          );
+        else
+          insert into v7_authz_results values (
+            'pending_seller_cannot_train', 'FAIL', 'pending_status_retained_seller_access'
+          );
+        end if;
+    end;
+  end if;
+
   -- POSITIVE: authorized publisher notify, rolled back
   if v_publisher is null or v_platform_course is null then
     insert into v7_authz_results values (
@@ -291,6 +389,82 @@ begin
           );
         end if;
     end;
+  end if;
+
+  -- NEGATIVE/POSITIVE: notify is idempotent for the same published course
+  if v_publisher is null or v_platform_course is null then
+    insert into v7_authz_results values (
+      'notify_deduplicates', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    begin
+      perform set_config('request.jwt.claim.sub', v_publisher::text, true);
+      perform set_config('request.jwt.claim.role', 'authenticated', true);
+      perform set_config(
+        'request.jwt.claims',
+        json_build_object('sub', v_publisher::text, 'role', 'authenticated')::text,
+        true
+      );
+      select count(*) into v_before from public.presence_notifications
+      where event_type = 'academy_course_published'
+        and archived_at is null
+        and metadata->>'course_id' = v_platform_course::text;
+      v_notify := public.notify_academy_course_published(
+        v_platform_course, 'ignored', 'platform', '/ignored'
+      );
+      v_notify_again := public.notify_academy_course_published(
+        v_platform_course, 'ignored', 'platform', '/ignored'
+      );
+      select count(*) into v_after from public.presence_notifications
+      where event_type = 'academy_course_published'
+        and archived_at is null
+        and metadata->>'course_id' = v_platform_course::text;
+      v_dedupe_ok := coalesce((v_notify->>'ok')::boolean, false)
+        and coalesce((v_notify_again->>'ok')::boolean, false)
+        and coalesce((v_notify_again->>'recipient_count')::integer, -1) = 0
+        and v_after >= v_before;
+      raise exception 'v7_authz_rollback_dedupe' using errcode = 'P0001';
+    exception
+      when others then
+        if sqlerrm = 'v7_authz_rollback_dedupe' and v_dedupe_ok then
+          insert into v7_authz_results values (
+            'notify_deduplicates', 'PASS', 'second_notify_inserted_no_duplicate_rows'
+          );
+        else
+          insert into v7_authz_results values (
+            'notify_deduplicates', 'FAIL', 'duplicate_notify_rows_or_second_write'
+          );
+        end if;
+    end;
+  end if;
+
+  -- NEGATIVE: ineligible caller does not receive academy publication notifications
+  if v_blocked is null then
+    insert into v7_authz_results values (
+      'ineligible_notification_hidden', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    perform set_config('request.jwt.claim.sub', v_blocked::text, true);
+    perform set_config('request.jwt.claim.role', 'authenticated', true);
+    perform set_config(
+      'request.jwt.claims',
+      json_build_object('sub', v_blocked::text, 'role', 'authenticated')::text,
+      true
+    );
+    v_list := public.list_presence_notifications(50, false);
+    if exists (
+      select 1
+      from jsonb_array_elements(coalesce(v_list->'notifications', '[]'::jsonb)) n
+      where n->>'event_type' = 'academy_course_published'
+    ) then
+      insert into v7_authz_results values (
+        'ineligible_notification_hidden', 'FAIL', 'ineligible_caller_saw_academy_notification'
+      );
+    else
+      insert into v7_authz_results values (
+        'ineligible_notification_hidden', 'PASS', 'academy_notifications_hidden_from_ineligible_caller'
+      );
+    end if;
   end if;
 
   -- POSITIVE: eligible learner catalog/enroll while access remains true, rolled back

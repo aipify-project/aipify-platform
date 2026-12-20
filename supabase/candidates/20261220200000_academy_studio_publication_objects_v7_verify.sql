@@ -60,5 +60,25 @@ select
   (select count(*) from public.csp_academy_questions) as csp_questions,
   (select count(*) from public.academy_studio_courses) as studio_courses,
   (select count(*) from public.academy_studio_modules) as studio_modules,
+  (
+    position('applied' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) = 0
+    and position('certification_required' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) = 0
+    and position('approved' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) > 0
+  ) as seller_training_requires_approval,
+  (
+    position('u.company_id' in pg_get_functiondef('public._academy_studio_user_is_org_member(uuid,uuid)'::regprocedure)) = 0
+    and position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_role(uuid,uuid)'::regprocedure)) = 0
+    and position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_id(uuid)'::regprocedure)) = 0
+    and position('ou.status = ''active''' in pg_get_functiondef('public._academy_studio_user_is_org_member(uuid,uuid)'::regprocedure)) > 0
+  ) as membership_requires_active_organization_users,
+  (
+    position('_academy_studio_user_matches_any_org' in pg_get_functiondef('public._academy_studio_user_may_access(uuid,uuid)'::regprocedure)) > 0
+    and position('_academy_studio_user_company_seller(p_user, null)' in pg_get_functiondef('public._academy_studio_user_matches_any_org(text,uuid)'::regprocedure)) > 0
+  ) as platform_company_sellers_use_any_authorized_membership,
+  (
+    position('recipient_scope' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
+    and position('eligible_learners' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
+    and position('_academy_studio_notification_visible' in pg_get_functiondef('public.list_presence_notifications(integer,boolean)'::regprocedure)) > 0
+  ) as notification_recipient_scope_and_listing,
   has_function_privilege('anon', 'public.notify_academy_course_published(uuid,text,text,text)', 'execute') as notify_anon_execute,
   has_function_privilege('authenticated', 'public.notify_academy_course_published(uuid,text,text,text)', 'execute') as notify_authenticated_execute;

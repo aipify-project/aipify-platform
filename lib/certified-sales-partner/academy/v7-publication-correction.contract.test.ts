@@ -36,12 +36,31 @@ assert.match(verify, /notify_derives_issuer_and_requires_publisher/);
 assert.match(verify, /audience_requires_program_or_role/);
 assert.match(verify, /learner_access_rechecked/);
 assert.match(verify, /reorder_atomic/);
+assert.match(sql, /recipient_scope/);
+assert.match(sql, /eligible_learners/);
+assert.match(sql, /_academy_studio_notification_visible/);
+assert.match(sql, /_academy_studio_user_matches_any_org/);
+assert.doesNotMatch(sql, /'applied', 'pending', 'certification_required'/);
+assert.match(sql, /ou.status = 'active'/);
+assert.doesNotMatch(
+  sql,
+  /join public.customers cu on cu.company_id = u.company_id/,
+);
+assert.match(verify, /seller_training_requires_approval/);
+assert.match(verify, /membership_requires_active_organization_users/);
+assert.match(verify, /notification_recipient_scope_and_listing/);
 assert.match(authz, /learner_cannot_notify/);
 assert.match(authz, /company_admin_cannot_cross_tenant/);
 assert.match(authz, /blocked_learner_cannot_continue/);
 assert.match(authz, /publisher_can_notify/);
 assert.match(authz, /eligible_learner_can_enroll/);
+assert.match(authz, /jwt_subject_switches/);
+assert.match(authz, /pending_seller_cannot_train/);
+assert.match(authz, /inactive_membership_denied/);
+assert.match(authz, /notify_deduplicates/);
+assert.match(authz, /ineligible_notification_hidden/);
 assert.match(authz, /v7_authz_plan_refused_non_staging_or_question_drift/);
+assert.match(authz, /auth.uid\(\) is not distinct from v_learner/);
 assert.doesNotMatch(authz, /Replace the three jwt subjects/);
 assert.match(studio, /\/api\/academy-studio\/languages/);
 assert.doesNotMatch(studio, /LANGUAGES\.map/);

@@ -1,6 +1,7 @@
 /**
  * Academy learner access is separate from seller-portal and sales rights.
- * Pending applicants and membership-only sellers may train. Sales stay closed
+ * New seller applicants train only after program approval. Membership-only
+ * company sellers keep lawful company Academy access. Sales stay closed
  * until approval, certification, and the remaining commercial gates.
  */
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -20,11 +21,6 @@ export const CSP_ACADEMY_TRAINING_STATUSES = [
   "active",
   "certified",
   "in_academy",
-  "applied",
-  "pending",
-  "certification_required",
-  "under_review",
-  "needs_information",
 ] as const;
 
 export function isCspAcademyBlockedStatus(status: string | null | undefined): boolean {

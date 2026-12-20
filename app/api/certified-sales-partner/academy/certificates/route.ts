@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
+import { requireCspAcademyCertificateAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { listCallerAcademyCertificates } from "@/lib/certified-sales-partner/academy/caller-certificate";
 import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-partner/certified-seller-badge-gate";
 import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
@@ -22,7 +22,7 @@ import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
  */
 export async function GET(request: Request) {
   try {
-    const gate = await requireCspAcademyApiAccess();
+    const gate = await requireCspAcademyCertificateAccess();
     if (!gate.ok) return gate.response;
     const supabase = gate.access.supabase;
     const {

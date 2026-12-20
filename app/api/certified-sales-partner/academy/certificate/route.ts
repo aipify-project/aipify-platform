@@ -5,7 +5,7 @@ import {
 } from "@/lib/certified-sales-partner";
 import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { buildCertificatePdfText } from "@/lib/certified-sales-partner/academy/certificate-pdf";
-import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
+import { requireCspAcademyCertificateAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import {
   isAcademyCertificateProductKey,
@@ -38,7 +38,7 @@ function pdfResponse(bytes: Uint8Array, certificateId: string, company: boolean)
  */
 export async function GET(request: Request) {
   try {
-    const gate = await requireCspAcademyApiAccess();
+    const gate = await requireCspAcademyCertificateAccess();
     if (!gate.ok) return gate.response;
     const supabase = gate.access.supabase;
     const {
