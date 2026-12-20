@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { CertifiedSalesPartnerTrainingClient } from "@/components/partners-portal/CertifiedSalesPartnerTrainingClient";
-import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
+import { SellerAppDeniedNotice } from "@/components/app/sales-partner-commercial/SellerAppDeniedNotice";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { isAcademyProductTab } from "@/lib/certified-sales-partner/academy";
@@ -77,7 +77,7 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
     if (!learner.allowed) {
       const commercialDenied = access.entitlementState === "UNLICENSED";
       return (
-        <AipifySystemNotice
+        <SellerAppDeniedNotice
           status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
         />
       );

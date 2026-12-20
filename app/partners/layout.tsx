@@ -7,7 +7,7 @@ import {
 import { CspPortalSessionProvider } from "@/components/partners-portal/CspPortalSessionProvider";
 import { PartnersPortalTopbarActions } from "@/components/partners-portal/PartnersPortalTopbarActions";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
-import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
+import { SellerAppDeniedNotice } from "@/components/app/sales-partner-commercial/SellerAppDeniedNotice";
 import { isPartnersPathExemptFromAppRedirect } from "@/lib/app-portal/growth-partners-seller-nav";
 import {
   buildPartnersPortalLabels,
@@ -61,7 +61,7 @@ export default async function PartnersPortalLayout({
     if (user && (await publicSellerCancelledRegistryStatusAccess(user.id))) {
       redirect("/app/sales-partner");
     }
-    return <AipifySystemNotice status="csp_partner_required" />;
+    return <SellerAppDeniedNotice status="csp_partner_required" />;
   }
 
   // Soft-redirect authenticated CSP entry to native APP hosts (compatibility, not retirement).

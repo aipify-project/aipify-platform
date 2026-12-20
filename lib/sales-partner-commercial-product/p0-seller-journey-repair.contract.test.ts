@@ -46,6 +46,14 @@ assert.match(appLayout, /UnifiedNotificationFeedProvider/);
 const salesLayoutDenied = read("app/app/sales-partner/layout.tsx");
 assert.match(salesLayoutDenied, /!publicSellerBlockedStatus\(profile\)/);
 assert.match(salesLayoutDenied, /SellerApplicationStatusPanel/);
+assert.match(salesLayoutDenied, /SellerAppDeniedNotice/);
+assert.doesNotMatch(salesLayoutDenied, /AipifySystemNotice/);
+const sellerDeniedNotice = read("components/app/sales-partner-commercial/SellerAppDeniedNotice.tsx");
+assert.match(sellerDeniedNotice, /bg-white/);
+assert.match(sellerDeniedNotice, /fullPage=\{false\}/);
+assert.doesNotMatch(sellerDeniedNotice, /bg-aipify-canvas/);
+assert.match(read("app/app/sales-partner/academy/page.tsx"), /SellerAppDeniedNotice/);
+assert.match(read("app/app/sales-partner/certificates/page.tsx"), /SellerAppDeniedNotice/);
 
 const profilePage = read("app/app/profile/page.tsx");
 assert.match(profilePage, /preparePublicSellerSalesJourney/);
@@ -65,6 +73,8 @@ assert.doesNotMatch(welcome, /#F7F6F3/);
 const partnersLayout = read("app/partners/layout.tsx");
 assert.match(partnersLayout, /next=\/app\/sales-partner/);
 assert.doesNotMatch(partnersLayout, /next=\/partners"/);
+assert.match(partnersLayout, /SellerAppDeniedNotice/);
+assert.doesNotMatch(partnersLayout, /AipifySystemNotice/);
 
 const bank = read("components/partners-portal/CertifiedSalesPartnerBankPanel.tsx");
 assert.doesNotMatch(bank, /#F7F6F3/);

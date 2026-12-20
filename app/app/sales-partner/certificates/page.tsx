@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { CertifiedSalesPartnerCertificationsPanel } from "@/components/partners-portal/CertifiedSalesPartnerPortalPanels";
-import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
+import { SellerAppDeniedNotice } from "@/components/app/sales-partner-commercial/SellerAppDeniedNotice";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { buildCspCertificationsLabels } from "@/lib/partners-portal/csp-workspace-labels";
@@ -37,7 +37,7 @@ export default async function SalesPartnerCertificatesPage() {
     if (!learner.allowed) {
       const commercialDenied = access.entitlementState === "UNLICENSED";
       return (
-        <AipifySystemNotice
+        <SellerAppDeniedNotice
           status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
         />
       );
