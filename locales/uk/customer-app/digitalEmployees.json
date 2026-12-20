@@ -25,7 +25,7 @@
     "roleSupport": "Спеціаліст підтримки",
     "roleOperations": "Спеціаліст операцій",
     "roleCompliance": "Спеціаліст відповідності",
-    "roleExecutive": "Executive Assistant",
+    "roleExecutive": "Виконавчий асистент",
     "roleCustom": "Кастомна роль",
     "addEmployee": "Створити працівника",
     "creating": "Створення…",
@@ -35,7 +35,7 @@
     "openPerformance": "Продуктивність",
     "openTraining": "Навчання",
     "openLifecycle": "Життєвий цикл",
-    "openGovernance": "Governance",
+    "openGovernance": "Урядування",
     "openAnalytics": "Аналітика",
     "openOrchestration": "Оркестрація агентів"
   }

@@ -1,39 +1,39 @@
 {
   "appName": "Aipify",
-  "save": "Save",
-  "cancel": "Cancel",
-  "loading": "Updating operational overview…",
-  "getStarted": "Get Started",
-  "bookDemo": "Book a Demo",
-  "login": "Login",
+  "save": "Zapisz",
+  "cancel": "Anuluj",
+  "loading": "Aktualizowanie przeglądu operacyjnego…",
+  "getStarted": "Rozpocznij",
+  "bookDemo": "Zarezerwuj demo",
+  "login": "Zaloguj się",
   "loadingLanguage": {
     "executive": {
-      "briefing": "Preparing executive briefing…",
-      "overview": "Updating operational overview…",
-      "insights": "Synchronizing organizational insights…",
-      "intelligence": "Refreshing executive intelligence…",
-      "priorities": "Preparing today's priorities…"
+      "briefing": "Przygotowywanie briefingu zarządczego…",
+      "overview": "Aktualizowanie przeglądu operacyjnego…",
+      "insights": "Synchronizowanie informacji o organizacji…",
+      "intelligence": "Aktualizowanie inteligencji zarządczej…",
+      "priorities": "Przygotowywanie dzisiejszych priorytetów…"
     },
     "operations": {
-      "operationalData": "Gathering operational data…",
-      "pendingActivities": "Reviewing pending activities…",
-      "workflows": "Synchronizing approved workflows…",
-      "activityStatus": "Updating business activity status…"
+      "operationalData": "Zbieranie danych operacyjnych…",
+      "pendingActivities": "Przeglądanie oczekujących działań…",
+      "workflows": "Synchronizowanie zatwierdzonych przepływów pracy…",
+      "activityStatus": "Aktualizowanie statusu aktywności biznesowej…"
     },
     "security": {
-      "securityPosture": "Verifying security posture…",
-      "compliance": "Reviewing compliance indicators…",
-      "governance": "Updating governance insights…"
+      "securityPosture": "Weryfikowanie stanu bezpieczeństwa…",
+      "compliance": "Przeglądanie wskaźników zgodności…",
+      "governance": "Aktualizowanie informacji o nadzorze…"
     },
     "companion": {
-      "workspace": "Aipify is preparing your workspace…",
-      "priorities": "Reviewing your organization's priorities…",
-      "recommendations": "Preparing recommendations…"
+      "workspace": "Aipify przygotowuje Twoją przestrzeń roboczą…",
+      "priorities": "Przeglądanie priorytetów organizacji…",
+      "recommendations": "Przygotowywanie rekomendacji…"
     },
     "commerce": {
-      "commerceIntelligence": "Updating commerce intelligence…",
-      "performance": "Reviewing performance indicators…",
-      "marketInsights": "Synchronizing market insights…"
+      "commerceIntelligence": "Aktualizowanie inteligencji handlowej…",
+      "performance": "Przeglądanie wskaźników wydajności…",
+      "marketInsights": "Synchronizowanie informacji rynkowych…"
     }
   },
   "loadingState": {
@@ -62,6 +62,185 @@
         "message": "Ten obszar jest przeznaczony dla organizacji z aktywną komercyjną licencją Sales Partner. Otwórz sklep Sales Partner, aby zobaczyć plany, lub wróć do przestrzeni roboczej, jeśli licencja jest nadal aktywowana.",
         "primaryLabel": "Zobacz plany Sales Partner",
         "secondaryLabel": "Wróć do pulpitu"
+      },
+      "forbidden": {
+        "title": "Odmowa dostępu",
+        "message": "Nie masz uprawnień do wyświetlenia tego obszaru.",
+        "primaryLabel": "Przejdź do logowania",
+        "secondaryLabel": "Wróć do Aipify"
+      },
+      "not_found": {
+        "title": "Nie znaleziono strony",
+        "message": "Strona, której szukasz, mogła zostać przeniesiona, zmieniona lub już nie istnieje.",
+        "primaryLabel": "Przejdź do strony głównej Aipify",
+        "secondaryLabel": "Odwiedź Centrum wiedzy"
+      },
+      "unauthorized_panel": {
+        "title": "Wymagany dostęp administratora",
+        "message": "Do tego obszaru potrzebne są uprawnienia administratora. Skontaktuj się z administratorem organizacji, jeśli uważasz, że to błąd.",
+        "primaryLabel": "Wróć do pulpitu",
+        "secondaryLabel": "Wróć do pulpitu"
+      },
+      "growth_partner_required": {
+        "title": "Wymagane konto Growth Partner",
+        "message": "Do tego obszaru potrzebne jest zatwierdzone konto Growth Partner. Zostań certyfikowanym Aipify Growth Partner i uzyskaj dostęp do narzędzi partnerskich, prowizji, szkoleń, zarządzania leadami i zasobów biznesowych.",
+        "primaryLabel": "Zarejestruj konto Growth Partner",
+        "secondaryLabel": "Wróć do pulpitu"
+      },
+      "business_pack_required": {
+        "title": "Wymagany Business Pack",
+        "message": "Ten obszar wymaga aktywnego Business Pack dla Twojej organizacji. Włącz pakiet w zarządzaniu modułami, aby kontynuować.",
+        "primaryLabel": "Zobacz Business Packs",
+        "secondaryLabel": "Wróć do pulpitu"
+      },
+      "professional_plan_required": {
+        "title": "Wymagany plan Professional",
+        "message": "Ten obszar wymaga planu Professional lub wyższego. Ulepsz subskrypcję, aby odblokować tę funkcję.",
+        "primaryLabel": "Ulepsz plan",
+        "secondaryLabel": "Wróć do pulpitu"
+      },
+      "enterprise_access_required": {
+        "title": "Wymagany dostęp Enterprise",
+        "message": "Ten obszar jest dostępny w planach Enterprise. Ulepsz do Enterprise, aby korzystać z zaawansowanych funkcji organizacyjnych.",
+        "primaryLabel": "Ulepsz do Enterprise",
+        "secondaryLabel": "Wróć do pulpitu"
+      },
+      "administrator_access_required": {
+        "title": "Wymagany dostęp administratora",
+        "message": "Do tego obszaru potrzebne są uprawnienia administratora. Skontaktuj się z administratorem organizacji, jeśli uważasz, że to błąd.",
+        "primaryLabel": "Wróć do pulpitu",
+        "secondaryLabel": "Wróć do pulpitu"
+      },
+      "executive_access_required": {
+        "title": "Wymagany dostęp zarządczy",
+        "message": "Ten obszar jest zarezerwowany dla ról zarządczych w Twojej organizacji. Skontaktuj się z administratorem, jeśli potrzebujesz dostępu.",
+        "primaryLabel": "Wróć do pulpitu",
+        "secondaryLabel": "Wróć do pulpitu"
+      },
+      "platform_required": {
+        "title": "Wymagany dostęp do Platform",
+        "message": "Ten obszar jest dostępny tylko dla uprawnionych użytkowników Aipify Platform.",
+        "primaryLabel": "Przejdź do logowania",
+        "secondaryLabel": "Wróć do Aipify"
+      },
+      "super_admin_required": {
+        "title": "Wymagany dostęp Super Admin",
+        "message": "Ten obszar jest ograniczony do uprawnionych administratorów systemu Aipify Group AS.",
+        "primaryLabel": "Przejdź do logowania",
+        "secondaryLabel": "Wróć do Aipify"
+      },
+      "app_required": {
+        "title": "Wymagany dostęp do APP",
+        "message": "Ten obszar należy do organizacji klienta Aipify. Zaloguj się uprawnionym kontem.",
+        "primaryLabel": "Przejdź do logowania",
+        "secondaryLabel": "Wróć do Aipify"
+      },
+      "subscription_required": {
+        "title": "Wymagana subskrypcja",
+        "message": "Ta organizacja wymaga aktywnej subskrypcji, aby korzystać z funkcji operacyjnych.",
+        "primaryLabel": "Odnów subskrypcję",
+        "secondaryLabel": "Rozliczenia"
+      },
+      "suspended_account": {
+        "title": "Wymagana subskrypcja",
+        "message": "Ta organizacja jest obecnie wstrzymana, ponieważ subskrypcja wymaga uwagi. Rozliczenia, faktury i pomoc pozostają dostępne.",
+        "primaryLabel": "Odnów subskrypcję",
+        "secondaryLabel": "Kontakt z pomocą"
+      },
+      "cancelled_account": {
+        "title": "Konto anulowane",
+        "message": "Subskrypcja tej organizacji została anulowana. Skontaktuj się z pomocą, jeśli chcesz przywrócić dostęp.",
+        "primaryLabel": "Kontakt z pomocą",
+        "secondaryLabel": "Wróć do Aipify"
+      }
+    },
+    "backToAipify": "Wróć do Aipify",
+    "goToLogin": "Przejdź do logowania",
+    "goToHome": "Przejdź do strony głównej Aipify",
+    "knowledgeCenter": "Odwiedź Centrum wiedzy",
+    "contactSupport": "Kontakt z pomocą",
+    "becomeGrowthPartner": "Zostań Growth Partner",
+    "registerGrowthPartnerAccount": "Zarejestruj konto Growth Partner",
+    "returnToDashboard": "Wróć do pulpitu",
+    "viewBusinessPacks": "Zobacz Business Packs",
+    "upgradePlan": "Ulepsz plan",
+    "upgradeToEnterprise": "Ulepsz do Enterprise",
+    "renewSubscription": "Odnów subskrypcję",
+    "billing": "Rozliczenia",
+    "invoices": "Faktury",
+    "verificationRequired": "Wymagana weryfikacja"
+  },
+  "humanVerification": {
+    "title": "Szybka weryfikacja",
+    "description": "Wykonaj tę krótką kontrolę, aby kontynuować.",
+    "prompt": "Przygotowywanie kontroli bezpieczeństwa…",
+    "selectMatching": "Wybierz pasujący symbol",
+    "verified": "Weryfikacja zakończona",
+    "failed": "Weryfikacja nie powiodła się. Spróbuj ponownie.",
+    "required": "Weryfikacja jest wymagana przed wysłaniem.",
+    "refresh": "Nowe wyzwanie",
+    "shapes": {
+      "diamond": "Wybierz romb",
+      "circle": "Wybierz koło",
+      "triangle": "Wybierz trójkąt",
+      "square": "Wybierz kwadrat",
+      "star": "Wybierz gwiazdę"
+    }
+  },
+  "status": {
+    "completed": "Ukończono",
+    "notAllowed": "Niedozwolone",
+    "needsAttention": "Wymaga uwagi",
+    "information": "Informacja",
+    "restricted": "Ograniczony dostęp",
+    "verified": "Zweryfikowano",
+    "waiting": "Oczekiwanie",
+    "semantic": {
+      "lifecycle": {
+        "active": "Aktywna",
+        "inactive": "Nieaktywny",
+        "enabled": "Włączone",
+        "disabled": "Wyłączone",
+        "paused": "Wstrzymana",
+        "archived": "Zarchiwizowana"
+      },
+      "severity": {
+        "critical": "Krytyczne",
+        "high": "Wysokie ryzyko",
+        "medium": "Średnie ryzyko",
+        "low": "Niskie ryzyko",
+        "info": "Informacja"
+      },
+      "workflow": {
+        "open": "Otwórz",
+        "pending": "Oczekuje",
+        "inProgress": "W toku",
+        "awaitingApproval": "Oczekuje na zatwierdzenie",
+        "completed": "Ukończono",
+        "cancelled": "Anulowana",
+        "blocked": "Zablokowane",
+        "overdue": "Zaległe"
+      },
+      "health": {
+        "healthy": "Dobre",
+        "good": "Dobre",
+        "moderate": "Umiarkowane",
+        "poor": "Słabe",
+        "criticalHealth": "Stan krytyczny",
+        "unknown": "Nieznany"
+      },
+      "access": {
+        "verified": "Zweryfikowano",
+        "restricted": "Ograniczony dostęp",
+        "notAllowed": "Niedozwolone"
+      },
+      "a11y": {
+        "lifecycle": "Status cyklu życia: {{status}}",
+        "severity": "Poziom ryzyka: {{status}}",
+        "workflow": "Stan przepływu pracy: {{status}}",
+        "health": "Status kondycji: {{status}}",
+        "organizationalHealth": "Kondycja organizacji: {{status}}",
+        "access": "Status dostępu: {{status}}"
       }
     }
   }

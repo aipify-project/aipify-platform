@@ -1,9 +1,9 @@
 {
   "settings": {
-    "title": "Settings",
+    "title": "Indstillinger",
     "subtitle": "Notification, presence, and workspace preferences.",
     "sections": {
-      "notifications": "Notification levels",
+      "notifications": "Meddelelsesniveauer",
       "presence": "Presence & desktop",
       "quietHours": "Stilleperioder",
       "executiveBriefing": "Presence & executive feed",
@@ -17,7 +17,7 @@
         "links": {
           "1": {
             "href": "/app/compliance",
-            "label": "Security & compliance"
+            "label": "Overholdelse af sikkerhedskravene"
           },
           "2": {
             "href": "/app/approvals",
@@ -25,7 +25,7 @@
           },
           "3": {
             "href": "/app/settings/two-factor",
-            "label": "Sign-in verification"
+            "label": "Loginbekræftelse"
           },
           "4": {
             "href": "/app/settings/absence",
@@ -36,42 +36,42 @@
             "label": "Rentabilitetspolitikker"
           }
         },
-        "title": "Governance & Security",
-        "description": "Compliance, approvals, audit, and sign-in verification."
+        "title": "Styringssikkerhed",
+        "description": "Komplikationer, godkendelser, revision og bekræftelse."
       },
       "companionPresence": {
-        "title": "Companion Presence",
-        "description": "Executive feed, desktop connection, and notification preferences.",
+        "title": "Følgesven-tilstedeværelse",
+        "description": "Eksekutiv-, desktop- og notifikationspræferencer.",
         "links": {
           "1": {
             "href": "/app/presence",
-            "label": "Presence Center"
+            "label": "Tilstedeværelse"
           },
           "2": {
             "href": "/app/command-center",
-            "label": "Executive Center"
+            "label": "Ledelsescenter"
           },
           "3": {
             "href": "/app/command-center/connect",
-            "label": "Desktop Companion"
+            "label": "Desktop Kompis"
           }
         }
       },
       "knowledgeLearning": {
-        "title": "Knowledge & Learning",
-        "description": "Knowledge Center, learning discovery, and Business DNA.",
+        "title": "Viden om læring",
+        "description": "Viden Centerer, læring diskotek, og Business DNA",
         "links": {
           "1": {
             "href": "/app/settings/knowledge",
-            "label": "Knowledge Center"
+            "label": "Videnscenter"
           },
           "2": {
             "href": "/app/learning",
-            "label": "Learning discovery"
+            "label": "Indlæring"
           },
           "3": {
             "href": "/app/settings/business-dna",
-            "label": "Business DNA"
+            "label": "Forretning DNA"
           },
           "4": {
             "href": "/app/website-kompis/faq",
@@ -80,20 +80,20 @@
         }
       },
       "automationActions": {
-        "title": "Automation & Actions",
-        "description": "Action permissions, adaptive automation, and trust controls.",
+        "title": "Automatiseringshandlinger",
+        "description": "Aktionstilpasninger, adaptive automatiserog tillidskontroller. ger.",
         "links": {
           "1": {
             "href": "/app/settings/action-access",
-            "label": "Action permissions"
+            "label": "Aktionstilladelser"
           },
           "2": {
             "href": "/app/settings/automation",
-            "label": "Adaptive automation"
+            "label": "Tilpasset automatisering"
           },
           "3": {
             "href": "/app/settings/governance",
-            "label": "Trust controls"
+            "label": "Kontrol af tillid"
           },
           "4": {
             "href": "/app/settings/organization-access",
@@ -102,8 +102,8 @@
         }
       },
       "billingGrowth": {
-        "title": "Billing & Growth",
-        "description": "Subscription, packages, and expansion planning.",
+        "title": "Afregning af vækst",
+        "description": "Subscription-, pakage- og ekspansionsplanlægning",
         "links": {
           "1": {
             "href": "/app/settings/billing",
@@ -120,20 +120,20 @@
         }
       },
       "organizationIntelligence": {
-        "title": "Organization Intelligence",
-        "description": "Predictive intelligence, operational insights, and quality guardian.",
+        "title": "Organisation Intelligence",
+        "description": "Forudsigelig intelligens, operationelle insights og kvalitet værger.",
         "links": {
           "1": {
             "href": "/app/settings/intelligence",
-            "label": "Predictive intelligence"
+            "label": "Forebyggende intelligens"
           },
           "2": {
             "href": "/app/organizational-intelligence",
-            "label": "Operational insights"
+            "label": "Operationel indsigt"
           },
           "3": {
             "href": "/app/settings/quality",
-            "label": "Quality guardian"
+            "label": "Kvalitetsværge"
           }
         }
       }
@@ -223,15 +223,15 @@
       "categoryLabel": "Kategori"
     },
     "links": {
-      "developer": "Developer settings",
-      "updates": "Update policies",
-      "desktopConnect": "Connect desktop app",
+      "developer": "Udviklerindstillinger",
+      "updates": "Opdateringspolitikker",
+      "desktopConnect": "Forbind desktop- app",
       "learning": "Læring og privatliv",
-      "businessDna": "Business DNA",
+      "businessDna": "Forretning DNA",
       "supportOperations": "Supportoperationer",
       "employeeKnowledge": "Medarbejderviden",
       "workingStyle": "Arbejdsstil",
-      "personalization": "Personalization & workstyle",
+      "personalization": "Personliggør arbejdsstil",
       "billing": "Fakturering og pakker",
       "modules": "Modulstyring",
       "intelligence": "Organisatorisk intelligens",
@@ -248,7 +248,7 @@
       "actionAccess": "Handlingsadgang",
       "organizationAccess": "Godkendelse af organisationstilgang",
       "packagesAccess": "Pakker og adgang",
-      "aipifyInstall": "Aipify Install",
+      "aipifyInstall": "Aipify Installer",
       "firstDayExperience": "Første dag-oplevelse",
       "trustAdoption": "Tillid og adoption",
       "lifeEvents": "Livsbegivenheder",
@@ -256,7 +256,7 @@
       "presenceContinuity": "Tilstedeværelse og kontinuitet",
       "companionActionMemory": "Handlingshukommelse",
       "companionOrchestration": "Orkestrering",
-      "quality": "Quality Guardian"
+      "quality": "Kvalitetsvogter"
     },
     "intelligence": {
       "title": "Organisatorisk intelligens",
@@ -518,7 +518,7 @@
       "roles": {
         "owner": "Ejer",
         "admin": "Administrator",
-        "support": "Support",
+        "support": "Kundeservice",
         "staff": "Medarbejder",
         "read_only": "Kun læsning",
         "member": "Medlem"
@@ -742,7 +742,7 @@
     "dataResidency": "Datalokalisering",
     "connectors": "Forbindelser",
     "audit": "Revisionseksport",
-    "framework": "Deployment framework",
+    "framework": "Implementeringsramme",
     "upgradeRequired": "Hybrid og on-premise kræver Enterprise-plan.",
     "mode": "Udrulningstilstand",
     "residency": "Datalokalisering",
@@ -811,12 +811,12 @@
     }
   },
   "enterpriseDeploymentFramework": {
-    "title": "Enterprise Deployment Framework",
+    "title": "Ramme for virksomhedsimplementering",
     "subtitle": "Struktureret metode til at implementere Aipify i komplekse miljøer — sikkerhed, governance og operationel excellence.",
     "loading": "Indlæser enterprise deployment framework…",
-    "frameworkScore": "Framework Score",
+    "frameworkScore": "Rammescore",
     "generateBriefing": "Generer executive briefing",
-    "deploymentReadiness": "Deployment readiness",
+    "deploymentReadiness": "Implementeringsberedskab",
     "userAdoption": "Brugeradoption",
     "governanceActive": "Aktive governance-politikker",
     "securityControls": "Sikkerhedskontroller aktiveret",
@@ -829,7 +829,7 @@
     "deploymentStages": "Deployment-faser",
     "readinessAssessment": "Enterprise readiness-vurdering",
     "deploymentModels": "Understøttede deployment-modeller",
-    "iamCapabilities": "Identity & access management",
+    "iamCapabilities": "Håndtering af identitetsoplysninger",
     "enterpriseRoles": "Enterprise-roller",
     "governancePolicies": "Governance-krav",
     "activatePolicy": "Aktivér politik",
@@ -837,17 +837,17 @@
     "enabled": "Aktiveret",
     "disabled": "Deaktiveret",
     "integrationFramework": "Integrationsframework",
-    "changeManagement": "Change management",
+    "changeManagement": "Ændr håndtering",
     "successMetrics": "Succesmetrikker",
-    "businessContinuity": "Business continuity",
+    "businessContinuity": "Kontinuitet",
     "supportModel": "Enterprise supportmodel",
     "currentTier": "Nuværende niveau"
   },
   "billingCommercial": {
-    "title": "Billing & Commercial Model",
+    "title": "Afregning af handelsmodel",
     "subtitle": "Fleksibel prissætning for enhver vækstfase — pakker, add-ons, forbrug, fornyelser og partner billing.",
     "loading": "Indlæser commercial model dashboard…",
-    "commercialHealth": "Commercial Health",
+    "commercialHealth": "Handelsmæssig sundhed",
     "generateBriefing": "Generer commercial briefing",
     "mrrLabel": "MRR",
     "mrr": "Månedlig tilbagevendende omsætning",
@@ -861,15 +861,15 @@
     "perMonth": "md",
     "addonModules": "Add-on moduler",
     "activateAddon": "Aktivér add-on",
-    "enterpriseServices": "Enterprise services",
+    "enterpriseServices": "Erhvervstjenester",
     "usageTracking": "Forbrugssporing",
     "invoices": "Fakturaer",
     "renewalManagement": "Fornyelsesstyring",
     "completeRenewal": "Markér fuldført",
-    "partnerBilling": "Partner billing",
-    "trialFramework": "Trial framework",
-    "pricingGovernance": "Pricing governance",
-    "blueprintTitle": "Revenue Intelligence Blueprint",
+    "partnerBilling": "Partner fakturering",
+    "trialFramework": "Forsøgsramme",
+    "pricingGovernance": "Styring af priser",
+    "blueprintTitle": "Indtægts- Blueprint @ info: whatsthis",
     "blueprintPhase39": "ABOS Fase 39",
     "revenueSummary": "Omsætningsoversigt",
     "revenueObjectives": "Omsætningsmål",
@@ -890,7 +890,7 @@
     "trustConnection": "Tillidsforbindelse",
     "selfLoveConnection": "Self Love-forbindelse",
     "dogfooding": "Dogfooding",
-    "aipifyGroup": "Aipify Group",
+    "aipifyGroup": "Aipify @-@ gruppen",
     "unonight": "Unonight",
     "successCriteria": "Succeskriterier",
     "criterionMet": "Opfyldt",
@@ -957,7 +957,7 @@
     "principles": "Governance-principper",
     "categoryAiAutonomy": "Companion-autonomi",
     "categoryApproval": "Godkendelse",
-    "categorySupport": "Support",
+    "categorySupport": "Kundeservice",
     "categoryAccess": "Adgang",
     "categoryKnowledge": "Videnspublicering",
     "categoryIntegration": "Integration",
@@ -984,7 +984,7 @@
       "phase123": {
         "title": "Enterprise Intelligence Fase 123 — Board & Governance Companion",
         "objectives": "Bestyrelsescompanion-mål",
-        "intelligenceCenter": "Board Intelligence Center",
+        "intelligenceCenter": "Bestyrelsens efterretningscenter",
         "dashboardDisplays": "Bestyrelsesdashboard-visninger",
         "briefingEngine": "Bestyrelsesbriefing-motor",
         "governanceMemory": "Governance-hukommelsesmotor",
@@ -1052,7 +1052,7 @@
     "loading": "Indlæser identitets-dashboard…",
     "engineTitle": "Identitets-, rolle- og tilladelsesmotor",
     "aipifyCore": "Aipify Core",
-    "multiTenant": "Multi-Tenant",
+    "multiTenant": "Multi- tenant",
     "organizationWorkspace": "Organisation og arbejdsområder",
     "team": "Team",
     "approvals": "Godkendelser",
@@ -1161,13 +1161,13 @@
       "requiredByPolicy": "Din organisation kræver loginbekræftelse. Den kan ikke deaktiveres.",
       "configError": "Loginbekræftelse er midlertidigt utilgængelig. Kontakt support, hvis dette fortsætter."
     },
-    "googleAuthenticatorHint": "In Google Authenticator: tap + → Scan QR code → select the Aipify entry to see your 6-digit code.",
-    "resetEnrollment": "Generate new QR code",
-    "invalidCodeHelp": "Delete any old Aipify entry in Google Authenticator, tap Generate new QR code, scan again, then enter the latest code before it expires.",
-    "disablePasswordHint": "Enter your current password to disable sign-in verification."
+    "googleAuthenticatorHint": "I Google Authenticator: skal du trykke på + → Scan QR @-@ kode → vælge Aipify @-@ indgangen for at se din 6 @-@ cifrede kode.",
+    "resetEnrollment": "Generér ny QR kode",
+    "invalidCodeHelp": "Slet enhver gammel Aipify @-@ indgang i Google Authenticator, tryk på Generer nye QR @-@ kode, scan igen, og skriv derefter den nyeste kode, før den bliver ændret.",
+    "disablePasswordHint": "Indtast dit nuværende kodeord for at deaktivere signet- in verific."
   },
   "personalityEngine": {
-    "title": "Personality & Warmth",
+    "title": "Personlighed",
     "subtitle": "En betroet kollega med varm personlighed — kompetent først, menneskelig derefter.",
     "philosophy": "Folk husker, hvordan software får dem til at føle.",
     "safetyNote": "Aipify håner aldrig brugere eller trivialiserer alvorlige begivenheder.",
@@ -1217,7 +1217,7 @@
     }
   },
   "workstyleEngine": {
-    "title": "Personalization & Workstyle",
+    "title": "Personliggørelse",
     "subtitle": "Tilpas kommunikation, notifikationer og læring til din arbejdsstil.",
     "philosophy": "Aipify tilpasser sig mennesker. Mennesker tilpasser sig aldrig Aipify.",
     "safetyNote": "Personalization bruges aldrig til medarbejdervurdering eller skjult profilering.",
@@ -1274,7 +1274,7 @@
         "aiUsage": "Aipify-forbrug"
       },
       "viewPackages": "Pakker og adgang",
-      "viewPaymentProviders": "Payment providers",
+      "viewPaymentProviders": "Betalingstjenesteudbydere",
       "viewInvoiceDetails": "Fakturadetaljer",
       "modulesCount": "{count} licenserede moduler",
       "emptyHistory": "Ingen abonnementshistorik er tilgængelig endnu.",
@@ -1473,8 +1473,8 @@
       "guidanceNote": "Anbefalede priser er salgsvejledning. Dit live-abonnement følger din aftalte plan.",
       "usdRange": "USD-vejledning",
       "plans": {
-        "starter": "Aipify Starter",
-        "growth": "Aipify Growth",
+        "starter": "Aipify Aipific- starterName",
+        "growth": "Aipify Aipific- vækst",
         "business": "Aipify Business",
         "enterprise": "Aipify Enterprise"
       },
@@ -1698,27 +1698,27 @@
   },
   "packageAccess": {
     "title": "Pakker og adgang",
-    "subtitle": "Choose the right package, upgrade when higher-value features are needed, and receive access instantly after payment.",
+    "subtitle": "Vælg den rigtige pakke, opgradere, når højere værdi funktioner er nødvendige, og få adgang straks efter betaling.",
     "loading": "Forbereder Package & Access Center overview…",
-    "back": "Settings",
+    "back": "Indstillinger",
     "billingLink": "Faktureringscenter →",
-    "currentPackage": "Current package",
+    "currentPackage": "Nuværende pakke",
     "subscriptionStatus": "Status",
     "renewal": "Renewal",
     "seats": "Seats",
-    "recommendationTitle": "Aipify recommendation",
-    "packagesTitle": "Package comparison",
-    "lockedTitle": "Locked features",
-    "noLocked": "All features in your package tier are unlocked.",
-    "auditTitle": "Package & billing events",
-    "noAudit": "No package events recorded yet.",
-    "upgrade": "Upgrade now",
+    "recommendationTitle": "Aipify Anbefaling",
+    "packagesTitle": "Pakningssammenligning",
+    "lockedTitle": "Låste funktioner",
+    "noLocked": "Alle funktioner i din pakke niveau er ulåst.",
+    "auditTitle": "Pakkeudgifter",
+    "noAudit": "Ingen pakkebegivenheder registreret ye.",
+    "upgrade": "Opgrader nu",
     "upgrading": "Activating…",
-    "upgradeComplete": "Upgrade complete. Business features are now active.",
-    "goldNugget": "Gold nugget",
-    "whoFor": "Who this is for",
-    "instantAccess": "Paid = access now — no logout, no waiting.",
-    "privacyNote": "Package metadata only — operational records stay with your organization.",
+    "upgradeComplete": "Opgradering komplet. Business funktioner er nu aktivt.",
+    "goldNugget": "Guldklumper",
+    "whoFor": "Hvem det er for",
+    "instantAccess": "Betalt = adgang nu ikke logout, ingen ventetid.",
+    "privacyNote": "Pakke metadata kun operationelle optegnelser bo hos din organisation.",
     "tiers": {
       "starter": "Starter",
       "professional": "Professional",
@@ -1729,40 +1729,40 @@
   },
   "approvalProfiles": {
     "title": "Godkendelsesprofiler",
-    "subtitle": "Define reusable approval profiles that simplify recurring decisions while preserving governance and human oversight.",
+    "subtitle": "Definer genanvendelige godkendelsesprofiler, der forenkler tilbagevendende beslutninger, samtidig med at man bevarer styring og menneskelig overblik.",
     "loading": "Forbereder Approval Profiles Center overview…",
-    "corePrinciple": "Core principle",
-    "philosophyTitle": "Approval philosophy",
+    "corePrinciple": "Hovedprincip",
+    "philosophyTitle": "Godkendelsesfilosofi",
     "visionTitle": "Vision",
-    "activeTitle": "Active profiles",
-    "reviewsTitle": "Pending reviews",
-    "recommendationsTitle": "Profile recommendations",
-    "activityTitle": "Approval activity",
-    "savingsTitle": "Time saved through profiles",
-    "governanceTitle": "Governance indicators",
-    "accept": "Create profile",
+    "activeTitle": "Aktive profiler",
+    "reviewsTitle": "Afventer anmeldelser",
+    "recommendationsTitle": "Profilanbefalinger",
+    "activityTitle": "Godkendelsesaktivitet",
+    "savingsTitle": "Tid gemt gennem profiler",
+    "governanceTitle": "Ledelsesindikatorer",
+    "accept": "Opret profil",
     "dismiss": "Dismiss",
-    "disable": "Disable profile",
-    "delete": "Delete profile",
-    "completeReview": "Mark review complete",
-    "privacyNote": "Manual override always available — meaningful control preserved.",
-    "approvalsLink": "Approval Center →",
+    "disable": "Deaktivér profil",
+    "delete": "Slet profil",
+    "completeReview": "Markér review fuldført",
+    "privacyNote": "Manuel overriden altid tilgængelig meningsfuld kontrol konserves.",
+    "approvalsLink": "Godkendelsescenter →",
     "actionMemoryLink": "Action Memory →",
-    "governanceLink": "Governance Center →",
+    "governanceLink": "Styringscenter →",
     "profileTypes": {
-      "personal": "Personal profile",
-      "business": "Business profile",
-      "executive": "Executive profile",
-      "department": "Department profile"
+      "personal": "Personlig profil",
+      "business": "Virksomhedsprofil",
+      "executive": "Eksamensprofil",
+      "department": "Afdelingens profil"
     },
     "approvalModes": {
-      "always_ask": "Always ask",
-      "simplified": "Simplified approval",
-      "rule_based": "Rule-based approval"
+      "always_ask": "Spørg altid",
+      "simplified": "Forenklet godkendelse",
+      "rule_based": "Rule- baseret godkendelse"
     },
     "reviewStates": {
       "current": "Current",
-      "needs_review": "Needs review",
+      "needs_review": "Kræver gennemgang",
       "suspended": "Suspended",
       "expired": "Expired"
     },
@@ -1770,89 +1770,89 @@
   },
   "financialGuardrails": {
     "title": "Finansielle sikkerhedsgrænser",
-    "subtitle": "Enforce budgets, spending limits, and approval thresholds so Aipify participates responsibly in purchasing and financial coordination.",
+    "subtitle": "Styrke budget-, udgifts- og godkendelsestærskler, så Aipify deltager ansvarligt i indkøb og finansiel koordinering.",
     "loading": "Forbereder Financial Guardrails Center overview…",
-    "corePrinciple": "Core principle",
-    "philosophyTitle": "Financial philosophy",
+    "corePrinciple": "Hovedprincip",
+    "philosophyTitle": "Finansiel filosofi",
     "visionTitle": "Vision",
-    "activeTitle": "Spending profiles",
-    "recommendationsTitle": "Spending recommendations",
-    "alertsTitle": "Budget alerts",
-    "expendituresTitle": "Recent expenditures",
-    "trendsTitle": "Spending activity trends",
-    "utilizationTitle": "Budget utilization",
-    "highValueTitle": "High-value transactions",
-    "exceptionsTitle": "Policy exceptions",
-    "effectivenessTitle": "Guardrail effectiveness",
-    "accept": "Apply recommendation",
+    "activeTitle": "Udgiftsprofiler",
+    "recommendationsTitle": "Udgifter til anbefalinger",
+    "alertsTitle": "Budgetadvarsler",
+    "expendituresTitle": "Nylige udgifter",
+    "trendsTitle": "Udviklingen i forbruget",
+    "utilizationTitle": "Udnyttelse af budgettet",
+    "highValueTitle": "Transaktioner med høj værdi",
+    "exceptionsTitle": "Undtagelser fra politikken",
+    "effectivenessTitle": "Guardrail @-@ virkning",
+    "accept": "Anvend anbefaling",
     "dismiss": "Dismiss",
-    "suspend": "Suspend profile",
-    "delete": "Delete profile",
-    "privacyNote": "Spending metadata only — no payment instruments or raw transaction records stored.",
-    "approvalsLink": "Approval Center →",
-    "approvalProfilesLink": "Approval Profiles →",
-    "governanceLink": "Governance Center →",
+    "suspend": "Suspend- profil",
+    "delete": "Slet profil",
+    "privacyNote": "Brug kun metadata uden betalingsinstrumenter eller råtransaktionsjournaler.",
+    "approvalsLink": "Godkendelsescenter →",
+    "approvalProfilesLink": "Godkendelse Profiler →",
+    "governanceLink": "Styringscenter →",
     "spendingCategories": {
-      "personal": "Personal spending",
-      "business": "Business spending",
-      "enterprise": "Enterprise spending"
+      "personal": "Personlige udgifter",
+      "business": "Erhvervsudgifter",
+      "enterprise": "Virksomhedsudgifter"
     },
     "limitTypes": {
-      "per_transaction": "Per transaction",
-      "monthly": "Monthly limit",
-      "team": "Team limit"
+      "per_transaction": "pr. transaktion",
+      "monthly": "Månedlig grænse",
+      "team": "Gruppegrænse"
     },
     "approvalThresholds": {
-      "level_1": "Level 1 — No approval required",
-      "level_2": "Level 2 — User confirmation",
-      "level_3": "Level 3 — Manager approval",
-      "level_4": "Level 4 — Executive approval"
+      "level_1": "Niveau 1 skal ikke godkendes.",
+      "level_2": "Niveau 2 - Brugerbekræftelse",
+      "level_3": "Niveau 3 @-@ ledelsesgodkendelse",
+      "level_4": "Niveau 4 @-@ godkendelse"
     },
     "settingsLink": "Finansielle sikkerhedsgrænser"
   },
   "permissionAccessGovernance": {
     "title": "Tilladelsescenter",
-    "subtitle": "Review what Aipify can access and do — grant, revoke, and govern permissions with full transparency.",
+    "subtitle": "Gennemgå, hvad Aipify kan få adgang til og gøre grant, revokeog styre tilladelser med fuld gennemsigtighed.",
     "loading": "Forbereder Permission Center overview…",
-    "corePrinciple": "Core principle",
+    "corePrinciple": "Hovedprincip",
     "visionTitle": "Vision",
-    "governanceLink": "Governance Center →",
-    "identityAccessLink": "Identity & Access →",
-    "approvalCenterLink": "Approval Center →",
-    "dashboardTitle": "Permission dashboard",
-    "activeTitle": "Active permissions",
-    "pendingRequestsTitle": "Permission requests",
-    "highImpactTitle": "High-impact permissions",
-    "revokedTitle": "Revoked permissions",
-    "companionTitle": "Companion access overview",
-    "historyTitle": "Access history",
-    "recommendationsTitle": "Aipify recommendations",
-    "executiveTitle": "Executive reporting",
-    "emptyActive": "No active permissions to display.",
-    "emptyPending": "No pending permission requests.",
-    "emptyRecommendations": "No open recommendations.",
+    "governanceLink": "Styringscenter →",
+    "identityAccessLink": "Identitetsoplysninger →",
+    "approvalCenterLink": "Godkendelsescenter →",
+    "dashboardTitle": "Tilladelse dashboard",
+    "activeTitle": "Aktive tilladelser",
+    "pendingRequestsTitle": "Anmodninger om tilladelse",
+    "highImpactTitle": "Højeffektrettigheder",
+    "revokedTitle": "Tilbagekaldte tilladelser",
+    "companionTitle": "Oversigt over adgang",
+    "historyTitle": "Adgangshistorik",
+    "recommendationsTitle": "Aipify Anbefalinger",
+    "executiveTitle": "Eksekutivberetning",
+    "emptyActive": "Ingen aktive tilladelser til at displaye.",
+    "emptyPending": "Ingen anmodninger om tilladelse.",
+    "emptyRecommendations": "Ingen åbne anbefalinger.",
     "resource": "Resource",
     "permission": "Permission",
     "purpose": "Purpose",
-    "riskLevel": "Risk level",
-    "grantedBy": "Granted by",
-    "grantedOn": "Granted on",
+    "riskLevel": "Risikoniveau",
+    "grantedBy": "Tildelt af",
+    "grantedOn": "Tildelt",
     "expires": "Expires",
-    "whatCanDo": "What Aipify can do",
-    "whatCannotDo": "What Aipify cannot do",
-    "revokeInstructions": "How to revoke",
-    "whyNeeded": "Why this is needed",
+    "whatCanDo": "Hvad Aipify kan gøre",
+    "whatCannotDo": "Hvad Aipify ikke kan gøre",
+    "revokeInstructions": "Hvordan man tilbagekalder",
+    "whyNeeded": "Hvorfor er det nødvendigt?",
     "revoke": "Revoke",
     "downgrade": "Downgrade",
-    "approve": "Grant access",
+    "approve": "Tildeling",
     "deny": "Deny",
     "dismiss": "Dismiss",
     "categories": {
-      "data_access": "Data access",
-      "action_access": "Action access",
-      "business_access": "Business access",
-      "community_access": "Community access",
-      "companion_access": "Companion access"
+      "data_access": "Dataadgang",
+      "action_access": "Handlingsadgang",
+      "business_access": "Adgang til erhvervet",
+      "community_access": "Adgang til Fællesskabet",
+      "companion_access": "Kompanionsadgang"
     },
     "riskLevels": {
       "low": "Low",
@@ -1861,16 +1861,16 @@
       "high": "High"
     },
     "permissionLevels": {
-      "1": "Read only",
+      "1": "Kun læsning",
       "2": "Recommend",
-      "3": "Approve & execute",
-      "4": "Fully automated"
+      "3": "Godkend udførelse",
+      "4": "Fuldautomatiske"
     },
     "expirationTypes": {
       "permanent": "Permanent",
       "temporary": "Temporary",
-      "project": "Project-based",
-      "time_limited": "Time-limited"
+      "project": "Projektionsbaseret",
+      "time_limited": "Tidsbegrænsning"
     },
     "eventTypes": {
       "granted": "Granted",
@@ -1878,65 +1878,65 @@
       "downgraded": "Downgraded",
       "expired": "Expired",
       "reviewed": "Reviewed",
-      "failed_attempt": "Failed attempt"
+      "failed_attempt": "Forsøget mislykkedes"
     },
     "metrics": {
       "active": "Active",
-      "recentGranted": "Recently granted",
-      "highImpact": "High impact",
+      "recentGranted": "For nylig meddelt",
+      "highImpact": "Høj påvirkning (da)",
       "revoked": "Revoked",
-      "pendingRequests": "Pending requests",
-      "companion": "Companion access",
-      "compliance": "Governance compliance",
-      "avgReview": "Avg. review time"
+      "pendingRequests": "Afventer anmodninger",
+      "companion": "Kompanionsadgang",
+      "compliance": "Styringsoverholdelse",
+      "avgReview": "Avg. gennemgangstid"
     },
     "privacyNote": "Privacy",
     "settingsLink": "Tilladelser og adgang"
   },
   "trustTransparency": {
     "title": "Tillidscenter",
-    "subtitle": "Complete visibility into how Aipify operates, what it recommends, and how trust is maintained.",
+    "subtitle": "Fuldstændig synlighed i, hvordan Aipify fungerer, hvad den anbefaler, og hvordan tillid bevares.",
     "loading": "Forbereder Trust Center overview…",
-    "corePrinciple": "Core principle",
+    "corePrinciple": "Hovedprincip",
     "visionTitle": "Vision",
-    "governanceLink": "Governance Center →",
-    "governanceTrustLink": "Governance trust scores →",
-    "approvalCenterLink": "Approval Center →",
-    "permissionsAccessLink": "Permissions & Access →",
+    "governanceLink": "Styringscenter →",
+    "governanceTrustLink": "Styringskonfiguration score →",
+    "approvalCenterLink": "Godkendelsescenter →",
+    "permissionsAccessLink": "Tilladelser til adgang →",
     "dashboardTitle": "Trust dashboard",
-    "trustIndicatorsTitle": "Trust indicators",
+    "trustIndicatorsTitle": "EU @-@ erhvervsgrenens økonomiske situation",
     "sections": {
-      "activity": "Aipify activity overview",
-      "decision": "Decision explanations",
-      "permission": "Permissions used",
-      "approval": "Approval history",
-      "selfHealing": "Self-healing activity",
-      "recommendation": "Recommendations generated",
-      "audit": "Audit & governance logs"
+      "activity": "Aipify Orientér aktivitet",
+      "decision": "Afgørelsens forklaringer",
+      "permission": "Anvendte tilladelser",
+      "approval": "Godkendelseshistorik",
+      "selfHealing": "Selvhelbredende aktivitet",
+      "recommendation": "Anbefalinger genereres",
+      "audit": "Revisor- og forvaltningslogbøger"
     },
-    "emptySection": "Nothing to show in this section yet.",
-    "emptyRecommendations": "No open recommendations.",
+    "emptySection": "Intet at vise i denne sektion ye.",
+    "emptyRecommendations": "Ingen åbne anbefalinger.",
     "action": "Action",
     "why": "Why",
-    "permissionsUsed": "Permissions used",
-    "riskLevel": "Risk level",
-    "userControl": "Your control",
-    "infoConsidered": "Information considered",
+    "permissionsUsed": "Anvendte tilladelser",
+    "riskLevel": "Risikoniveau",
+    "userControl": "Din kontrol",
+    "infoConsidered": "Berørte oplysninger",
     "alternatives": "Alternatives",
-    "ifNothingDone": "If nothing is done",
+    "ifNothingDone": "Hvis der ikke gøres noget",
     "companion": "Companion",
-    "approvalRequired": "Approval required",
+    "approvalRequired": "Godkendelse påkrævet",
     "outcome": "Outcome",
-    "whatFailed": "What failed",
-    "aipifyAttempt": "What Aipify attempted",
-    "recoverySucceeded": "Recovery succeeded",
-    "recoveryFailed": "Recovery needs review",
-    "downtimePrevented": "Estimated downtime prevented",
-    "manualReview": "Administrator review recommended",
-    "governanceRecommendationsTitle": "Aipify recommendations",
+    "whatFailed": "Hvad mislykkedes",
+    "aipifyAttempt": "Hvad Aipify forsøgt",
+    "recoverySucceeded": "Genopretning lykkedes",
+    "recoveryFailed": "Genopretningsbehov",
+    "downtimePrevented": "Anslået nedetid",
+    "manualReview": "Administrator gennemgang anbefales",
+    "governanceRecommendationsTitle": "Aipify Anbefalinger",
     "dismiss": "Dismiss",
-    "requestReview": "Request human review",
-    "disableCategory": "Disable category",
+    "requestReview": "Anmoder om en undersøgelse af mennesker",
+    "disableCategory": "Deaktivér kategori",
     "riskLevels": {
       "low": "Low",
       "moderate": "Moderate",
@@ -1944,28 +1944,28 @@
       "high": "High"
     },
     "eventTypes": {
-      "recommendation_issued": "Recommendation issued",
-      "approval_completed": "Approval completed",
-      "action_executed": "Action executed",
-      "self_healing": "Self-healing",
-      "permission_request": "Permission request",
-      "governance_override": "Governance override",
-      "view_center": "Center viewed"
+      "recommendation_issued": "Anbefaling",
+      "approval_completed": "Godkendelse gennemført",
+      "action_executed": "Udført handling",
+      "self_healing": "Self @-@ healing",
+      "permission_request": "Anmodning om tilladelse",
+      "governance_override": "Styrings- overskrift",
+      "view_center": "Centralt set"
     },
     "metrics": {
-      "actionsMonth": "Actions this month",
-      "recommendations": "Recommendations generated",
-      "approved": "Actions approved",
-      "rejected": "Actions rejected",
-      "selfHealing": "Self-healing interventions",
-      "compliance": "Governance compliance"
+      "actionsMonth": "Aktioner i denne måned",
+      "recommendations": "Anbefalinger genereres",
+      "approved": "Aktioner godkendt",
+      "rejected": "Afviste handlinger",
+      "selfHealing": "Selvhelbredende indgreb",
+      "compliance": "Styringsoverholdelse"
     },
     "indicators": {
-      "governance": "Governance score",
-      "permissionHygiene": "Permission hygiene",
-      "approvalResponsiveness": "Approval responsiveness",
-      "transparency": "Transparency completeness",
-      "selfHealing": "Self-healing effectiveness"
+      "governance": "Ledelsesscore",
+      "permissionHygiene": "Tilladelseshygiejne",
+      "approvalResponsiveness": "Godkendelsesreaktion",
+      "transparency": "Gennemsigtighed",
+      "selfHealing": "Selvhelbredende virkning"
     },
     "privacyNote": "Privacy",
     "settingsLink": "Tillid og gennemsigtighed"
@@ -1975,40 +1975,40 @@
     "subtitle": "Configure how your organization accepts payments — Aipify owns the billing experience; you choose the provider.",
     "loading": "Preparing payment provider overview…",
     "principle": "Aipify owns the billing experience. Customers choose the payment provider.",
-    "paidAccessNow": "Paid = access now — features unlock immediately after payment confirmation.",
+    "paidAccessNow": "Betalt = adgang nu Measures låse op umiddelbart efter betaling bekræftelse.",
     "configure": "Configure",
-    "testConnection": "Test connection",
+    "testConnection": "Prøvningsforbindelse",
     "testing": "Testing…",
-    "save": "Save credentials",
+    "save": "Gem legitimation",
     "saving": "Saving…",
-    "copyUrl": "Copy URL",
+    "copyUrl": "Kopiér URL",
     "copied": "Copied",
     "back": "Back",
-    "auditTitle": "Billing & provider audit",
-    "noAudit": "No provider events recorded yet.",
-    "regionalStrategy": "Recommended providers by region",
+    "auditTitle": "Revision af fakturering af leverandører",
+    "noAudit": "Ingen udbyderbegivenheder er registreret.",
+    "regionalStrategy": "Anbefalede udbydere efter område",
     "fields": {
       "status": "Status",
       "mode": "Mode",
-      "regions": "Supported regions",
-      "capabilities": "Supported capabilities",
-      "lastHealthCheck": "Last health check",
-      "setupStatus": "Setup status",
-      "webhookUrl": "Webhook URL",
-      "webhookStatus": "Webhook status",
-      "lastWebhook": "Last event received",
-      "enabled": "Enabled for this workspace",
+      "regions": "Støttede regioner",
+      "capabilities": "Understøttede kapaciteter",
+      "lastHealthCheck": "Seneste sundhedstjek",
+      "setupStatus": "Opsætningsstatus",
+      "webhookUrl": "Webhook- URL",
+      "webhookStatus": "Webhook @-@ status",
+      "lastWebhook": "Sidste begivenhed modtaget",
+      "enabled": "Aktiveret til dette arbejdsområde",
       "environment": "Environment",
-      "apiStatus": "API status",
-      "settlementStatus": "Settlement status",
-      "currencies": "Supported currencies",
-      "countries": "Supported countries"
+      "apiStatus": "API @-@ status",
+      "settlementStatus": "Afviklingsstatus",
+      "currencies": "Understøttede valutaer",
+      "countries": "Støttede lande"
     },
     "statuses": {
       "operational": "Operational",
-      "pendingSetup": "Setup Required",
-      "setupRequired": "Setup Required",
-      "requiresAttention": "Requires attention",
+      "pendingSetup": "Opsætning nødvendig",
+      "setupRequired": "Opsætning nødvendig",
+      "requiresAttention": "Kræver opmærksomhed",
       "disabled": "Disabled",
       "disconnected": "Disconnected",
       "failed": "Failed"
@@ -2022,77 +2022,77 @@
       "production": "Production"
     },
     "webhookStatuses": {
-      "receivingEvents": "Receiving events",
-      "notConfigured": "Not configured",
-      "failedVerification": "Failed verification"
+      "receivingEvents": "Modtagerbegivenheder",
+      "notConfigured": "Ikke konfigureret",
+      "failedVerification": "Manglende kontrol"
     },
     "capabilities": {
       "subscriptions": "Subscriptions",
-      "oneTime": "One-time payments",
+      "oneTime": "Betalinger på betalingstidspunktet",
       "refunds": "Refunds",
       "invoices": "Invoices",
       "webhooks": "Webhooks",
       "upgrades": "Upgrades",
       "downgrades": "Downgrades",
-      "enterpriseContracts": "Enterprise contracts"
+      "enterpriseContracts": "Virksomhedsaftaler"
     },
     "setupStatus": {
-      "complete": "Setup complete",
-      "inProgress": "Setup in progress"
+      "complete": "Opsætning færdig",
+      "inProgress": "Opsætning i gang"
     },
     "testResult": {
-      "success": "Connection verified.",
-      "failure": "Connection failed."
+      "success": "Forbindelse verificeret.",
+      "failure": "Forbindelsen mislykkedes."
     },
     "upgrade": {
-      "title": "Confirm upgrade",
-      "currentPlan": "Current plan",
-      "newPlan": "New plan",
-      "currentPrice": "Current price",
-      "newPrice": "New price",
+      "title": "Bekræft opgradering",
+      "currentPlan": "Nuværende plan",
+      "newPlan": "Ny plan",
+      "currentPrice": "Nuværende pris",
+      "newPrice": "Ny pris",
       "difference": "Difference",
-      "paymentProvider": "Payment provider",
+      "paymentProvider": "Betalingstjenesteudbyder",
       "access": "Access",
-      "confirm": "Confirm upgrade",
-      "confirming": "Processing payment…",
-      "perMonth": "/ month"
+      "confirm": "Bekræft opgradering",
+      "confirming": "Forarbejdningsbetalinger",
+      "perMonth": "/ måned"
     },
     "providers": {
       "klarna": "Klarna",
       "vipps": "Vipps MobilePay",
       "stripe": "Stripe",
-      "dnb": "DNB Invoice"
+      "dnb": "DNB @-@ faktura"
     },
-    "viewLogs": "View logs",
+    "viewLogs": "Vis logfiler",
     "documentation": "Documentation",
-    "visualStandards": "Respect the brand. Elevate the presentation — official logos on premium Aipify cards.",
-    "clearLogFilter": "Show all logs",
+    "visualStandards": "Respekt for branden og løft præsentationen af officielle logoer på premium Aipify kort.",
+    "clearLogFilter": "Vis alle logfiler",
     "providerProfiles": {
-      "globalPayments": "Global Payments",
-      "nordicPayments": "Nordic Payments",
-      "scandinavianPayments": "Scandinavian Payments",
-      "enterpriseBilling": "Enterprise Billing",
-      "stripePositioning": "International reach and enterprise flexibility.",
-      "klarnaPositioning": "Trusted European payment experiences.",
-      "vippsPositioning": "Simple and trusted local payments.",
+      "globalPayments": "Globale betalinger",
+      "nordicPayments": "Nordiske betalinger",
+      "scandinavianPayments": "Skandinaviske betalinger",
+      "enterpriseBilling": "Virksomhedens fakturering",
+      "stripePositioning": "EU &apos; s politik på dette område er blevet styrket.",
+      "klarnaPositioning": "Trusted European payment experiences. kgm",
+      "vippsPositioning": "Enkle og betroede lokale betalinger.",
       "dnbPositioning": "Large organizations and invoice-based payment operations."
     },
     "enterpriseBilling": {
-      "title": "Enterprise Procurement",
-      "description": "Built for organizations requiring purchase orders, invoicing, procurement approvals, and customized payment arrangements.",
-      "methods": "DNB Invoice · Purchase Orders · Bank Transfer · 30/60/90-Day Terms · Framework Agreements",
-      "manageLink": "Invoice details & enterprise procurement",
-      "providerInfrastructure": "Enterprise payment infrastructure"
+      "title": "Virksomhedsindkøb",
+      "description": "Designet til organisationer, der har brug for indkøbsordrer, fakturering, indkøbsgodkendelser og tilpassede betalingsaftaler.",
+      "methods": "DNB Fakturaer · Indkøbsordrer · Bankoverførsel · 30--60- Dagbetingelser · Rammeaftaler",
+      "manageLink": "Fakturadetaljer og virksomhedsindkøb",
+      "providerInfrastructure": "Virksomhedens betalingsinfrastruktur"
     },
     "apiStatuses": {
       "connected": "Connected",
       "disconnected": "Disconnected",
-      "pending": "Awaiting Configuration"
+      "pending": "Afventer indstilling"
     },
     "settlementStatuses": {
       "completed": "Settled",
-      "pending": "Pending settlement",
-      "failed": "Settlement failed"
+      "pending": "Afvikling",
+      "failed": "Afvikling mislykkedes"
     }
   },
   "billingExperience": {
@@ -2117,7 +2117,7 @@
       "manageLink": "Fakturadetaljer og virksomhedsindkøb",
       "supportedMethodsLabel": "Understøttede indkøbsmetoder",
       "methods": {
-        "dnb_invoice": "DNB Invoice",
+        "dnb_invoice": "DNB @-@ faktura",
         "purchase_orders": "Indkøbsordrer (PO)",
         "bank_transfer": "Bankoverførsel",
         "terms_30": "30 dages betalingsfrist",
@@ -2145,74 +2145,74 @@
     }
   },
   "moduleRegistry": {
-    "title": "Module Access Control",
-    "subtitle": "Decide which employees can see, use, and manage each module. One APP — no separate module portals.",
-    "principle": "APP owns the license. Employees inherit access. Business Pack modules appear when licensed.",
-    "privacyNote": "You control employee module access within your organization only.",
+    "title": "Modul Access Control",
+    "subtitle": "Beslut hvilke medarbejdere der kan se, bruge og administrere hver model.",
+    "principle": "APP ejer licensen. Medarbejdere arver access.Business Pack moduler vises, når licenserne.",
+    "privacyNote": "Du styrer kun medarbejdernes adgang inden for din organisation.",
     "refresh": "Refresh",
-    "accessDenied": "Module access control requires owner or administrator role.",
-    "appSuspended": "APP license is not active — employee module access is suspended until billing is restored.",
-    "singleAppRule": "All employees log into the same APP. New packages add functions — never separate logins.",
+    "accessDenied": "Modul adgangskontrol kræver ejer eller administrator role.",
+    "appSuspended": "APP licens er ikke aktiv medarbejder modul adgang er suspenderet indtil fakturering er genoprettet.",
+    "singleAppRule": "Alle medarbejdere logger ind på samme APP. Nye pakker tilføjer funktioner, der aldrig adskiller loginer.",
     "modules": "Module",
-    "roleAccess": "Role access",
+    "roleAccess": "Rolleadgang",
     "canView": "View",
     "canUse": "Use",
     "canManage": "Manage",
-    "save": "Save",
-    "saved": "Access updated",
-    "coreModules": "Core modules",
-    "packModules": "Business Pack modules",
+    "save": "Gem",
+    "saved": "Adgang opdateret",
+    "coreModules": "Kernemoduler",
+    "packModules": "Business Pack @-@ moduler",
     "navigationLocation": "Navigation",
     "businessPack": "Business Pack",
     "licensed": "Licensed",
     "hidden": "Hidden",
-    "back": "Back to Settings"
+    "back": "Tilbage til indstillinger"
   },
   "employeeManagement": {
     "title": "Employees",
     "subtitle": "Manage your team, roles, departments, invitations, and module access.",
-    "principle": "APP hires people. APP controls access. Employees use what APP provides.",
-    "privacyNote": "Assign modules per employee — installed packs are not visible to all employees by default.",
+    "principle": "APP ansætter folk. APP kontrollerer adgang.",
+    "privacyNote": "Tildel moduler per medarbejder installerede pakker er ikke synlige for alle medarbejdere ved default.",
     "overview": "Overview",
     "employees": "Employees",
     "roles": "Roles",
     "departments": "Departments",
     "invitations": "Invitations",
-    "accessControl": "Access Control",
+    "accessControl": "Adgangskontrol",
     "activity": "Activity",
     "offboarding": "Offboarding",
     "myWorkspace": "My Workspace",
-    "inviteEmployee": "Invite Employee",
-    "searchPlaceholder": "Search by name, email, or employee number…",
-    "totalSeats": "Licensed seats",
-    "usedSeats": "Used seats",
-    "availableSeats": "Available seats",
-    "pendingInvitations": "Pending invitations",
-    "activeEmployees": "Active employees",
+    "inviteEmployee": "Inviter medarbejder",
+    "searchPlaceholder": "Søgning efter navn, e @-@ mail eller medarbejdernummer",
+    "totalSeats": "Licenserede sæder",
+    "usedSeats": "Brugte sæder",
+    "availableSeats": "Disponible sæder",
+    "pendingInvitations": "Afventer invitationer",
+    "activeEmployees": "Aktive arbejdstagere",
     "name": "Name",
     "email": "Email",
     "role": "Role",
     "department": "Department",
     "status": "Status",
-    "jobTitle": "Job title",
+    "jobTitle": "Job titel",
     "manager": "Manager",
     "suspend": "Suspend",
     "reactivate": "Reactivate",
     "offboard": "Offboard",
     "sendInvite": "Send invitation",
-    "cancel": "Cancel",
-    "noEmployees": "No employees yet",
-    "noInvitations": "No pending invitations",
-    "accessDenied": "Employee management requires owner or administrator role.",
-    "appSuspended": "APP license suspended — all employees lose access until restored.",
-    "manageModuleAccess": "Manage module access",
-    "purchaseSeats": "Purchase more seats",
-    "assignedModules": "My assigned modules",
-    "myTasks": "My tasks",
-    "myCalendar": "My calendar",
-    "myNotifications": "My notifications",
+    "cancel": "Annuller",
+    "noEmployees": "Ingen ansatte endnu",
+    "noInvitations": "Ingen verserende indbydelser",
+    "accessDenied": "Personalestyring kræver ejer eller administrator role.",
+    "appSuspended": "APP licens suspenderet af alle ansatte mister adgang indtil genoprettelse.",
+    "manageModuleAccess": "Håndtér moduladgang",
+    "purchaseSeats": "Køb flere pladser",
+    "assignedModules": "Mine tildelte moduler",
+    "myTasks": "Mine opgaver",
+    "myCalendar": "Min kalender",
+    "myNotifications": "Mine meddelelser",
     "offboardWarning": "Disable login, transfer tasks, retain audit history.",
-    "confirmOffboard": "Confirm offboard",
+    "confirmOffboard": "Bekræft afstigning",
     "back": "Back"
   },
   "rolePermissionMatrix": {
@@ -2255,11 +2255,11 @@
     "activationGate": {
       "title": "Aktivering i gang",
       "message": "Aipify klargør funktionen og kontrollerer, at alle nødvendige tjenester er tilgængelige. Du får adgang automatisk, når valideringen er fuldført.",
-      "support": "Support"
+      "support": "Kundeservice"
     },
     "renewSubscription": "Forny abonnement",
     "billing": "Fakturering",
-    "support": "Support",
+    "support": "Kundeservice",
     "pinModule": "Fastgør",
     "hideModule": "Skjul",
     "showModule": "Vis",
@@ -2274,12 +2274,12 @@
     "layoutFlat": "Kompakt menu",
     "layoutGrouped": "Grupperet menu",
     "categories": {
-      "dashboard": "Dashboard",
+      "dashboard": "Oversigt",
       "operations": "Drift",
       "knowledge": "Viden",
       "customers": "Kunder",
       "finance": "Økonomi",
-      "support": "Support",
+      "support": "Kundeservice",
       "commerce": "Handel",
       "warehouse": "Lager",
       "properties": "Ejendom",
@@ -2764,8 +2764,8 @@
     "inviteEmployee": "Inviter medarbejder",
     "employeeName": "Fulde navn",
     "employeeEmail": "Arbejds-e-mail",
-    "startOnboarding": "Start onboarding",
-    "startOffboarding": "Start offboarding",
+    "startOnboarding": "Start ved opstart",
+    "startOffboarding": "Start med at boarde",
     "completeStep": "Markér som fuldført",
     "recordTraining": "Registrer træning",
     "noEmployees": "Ingen medarbejdere endnu",
@@ -3119,7 +3119,7 @@
     "activateStandard": "Aktiver standard",
     "createComplianceItem": "Tilføj compliance-punkt",
     "createAudit": "Opret audit",
-    "startAudit": "Start audit",
+    "startAudit": "Start revision",
     "closeAudit": "Luk audit",
     "reportIncident": "Rapporter hændelse",
     "resolveIncident": "Løs hændelse",
@@ -3148,7 +3148,7 @@
     "incidentsTitle": "Hændelsesadministration",
     "improvementsTitle": "Løbende forbedring",
     "knowledgeIntegration": "Videnscenter",
-    "peopleIntegration": "People Engine",
+    "peopleIntegration": "Folkemotor",
     "save": "Gem"
   },
   "riskOperations": {
@@ -3453,7 +3453,7 @@
     "myApprovals": "Mine godkendelser",
     "auditLog": "Seneste kommandocenteraktivitet",
     "mobileReady": "Tilgængelig på mobil",
-    "desktopConnect": "Desktop Companion",
+    "desktopConnect": "Desktop Kompis",
     "save": "Gem"
   },
   "knowledgeGraphOperations": {
@@ -3694,7 +3694,7 @@
     "principle": "Brugere skal aldrig undre sig over, hvor Aipify er. Companion er en kollega, ikke en chatbot.",
     "accessDenied": "Companion-center kræver passende tilladelser.",
     "overview": "Oversigt",
-    "desktopCompanion": "Desktop Companion",
+    "desktopCompanion": "Desktop Kompis",
     "mobileCompanion": "Mobil Companion",
     "presence": "Tilstedeværelse",
     "notifications": "Notifikationer",
@@ -3713,7 +3713,7 @@
     "companionMemory": "Companion-hukommelse",
     "meetingAwareness": "Mødebevidsthed",
     "roleExperience": "Rollebaseret oplevelse",
-    "companionStore": "Companion Store",
+    "companionStore": "Kompis Store",
     "businessPackIntegration": "Business Pack-integration",
     "searchIntegration": "Universal Search-integration",
     "companionIntelligence": "Companion-intelligens",
@@ -3726,11 +3726,11 @@
     "noItems": "Ingen enheder registreret",
     "emptyHint": "Forbind desktop- eller mobil-Companion for at komme i gang.",
     "auditLog": "Seneste companion-aktivitet",
-    "desktopTitle": "Desktop Companion",
+    "desktopTitle": "Desktop Kompis",
     "desktopSubtitle": "Windows, macOS og Linux — chat, søgning, godkendelser og hurtige handlinger uden browserfaner.",
     "mobileTitle": "Mobil Companion",
     "mobileSubtitle": "Mobile Access først — dashboard, opgaver, godkendelser, briefings og notifikationer overalt.",
-    "presenceRing": "Presence Ring",
+    "presenceRing": "Tilstedeværelse Ring",
     "notificationAwareness": "Notifikationsbevidsthed"
   },
   "evolutionOperations": {
@@ -3774,7 +3774,7 @@
     "adoptionSubtitle": "Spor installerede, brugte, ubrugte og forladte funktioner og Business Packs.",
     "maturityTitle": "Modenhedsmotor",
     "maturitySubtitle": "Mål hvor effektivt organisationen bruger Aipify — fra Getting Started til Aipify Advanced.",
-    "legacyLink": "Legacy evolution"
+    "legacyLink": "Legatudvikling"
   },
   "inventoryOperations": {
     "title": "Lagercenter",
@@ -3788,7 +3788,7 @@
     "noRecords": "Ingen poster endnu",
     "noRecordsHint": "Aipify viser lagerposter, når organisationen konfigurerer produkter, lokationer og beholdning.",
     "companionRecommendations": "Companion-anbefalinger",
-    "companionInventoryAdvisor": "Companion Inventory Advisor",
+    "companionInventoryAdvisor": "Kompis Inventory Advisor",
     "sinceLastLogin": "Siden sidste login",
     "integrations": "Integrationer",
     "sections": {
@@ -4245,7 +4245,7 @@
     "connectionType": "Forbindelsestype"
   },
   "organizationOperations": {
-    "title": "Organization Center",
+    "title": "Organisationscenter",
     "subtitle": "Administrer komplekse forretningsstrukturer — domæner, brands, divisioner, afdelinger, datterselskaber og driftsenheder.",
     "principle": "De fleste virksomheder er ikke én ting. Aipify forstår organisationsstruktur.",
     "accessDenied": "Organization Center kræver administratorrettigheder.",
@@ -4261,7 +4261,7 @@
     "health": "Organisationssundhed",
     "executive": "Ledelse",
     "reports": "Rapporter",
-    "companionInsights": "Companion Organization Advisor",
+    "companionInsights": "Kompis Organization Advisor",
     "searchPlaceholder": "Søg afdelinger, brands, arbejdsområder, enheder…",
     "search": "Søg",
     "createEntity": "Tilføj enhed",
@@ -4310,7 +4310,7 @@
     "workspaceTypes": {
       "head_office": "Hovedkontor",
       "retail": "Detail",
-      "support": "Support",
+      "support": "Kundeservice",
       "commerce": "Handel",
       "warehouse": "Lager",
       "property_management": "Ejendomsadministration",
@@ -4320,7 +4320,7 @@
     }
   },
   "trustCenterOperations": {
-    "title": "Trust Center",
+    "title": "Tillidscenter",
     "subtitle": "Fuld synlighed i sikkerhed, adgang, identitet, verificering, revisionshistorik og tillidsrelaterede aktiviteter.",
     "loading": "Forbereder Trust Center",
     "back": "Tilbage",
@@ -4357,8 +4357,8 @@
       "terminateSession": "Afslut session",
       "enable2fa": "Aktiver 2FA",
       "completeVerification": "Markér som verificeret",
-      "openDevices": "Device Trust Center",
-      "open2fa": "2FA Center",
+      "openDevices": "Enhedskonfiguration",
+      "open2fa": "2FA center",
       "openAudit": "Revisionshistorik",
       "openActionEngine": "Trust & Action-forklarbarhed"
     },
@@ -4381,11 +4381,11 @@
       "failed": "Mislykkedes"
     },
     "devicesPage": {
-      "title": "Device Trust Center",
+      "title": "Enhedskonfiguration",
       "subtitle": "Gennemgå betroede, ukendte, mistænkelige og blokerede enheder."
     },
     "twoFactorPage": {
-      "title": "2FA Center",
+      "title": "2FA center",
       "subtitle": "Authenticator-apps, backup-koder, gendannelse og adoption på tværs af identiteter."
     },
     "auditPage": {
@@ -4394,7 +4394,7 @@
     }
   },
   "knowledgeNetworkOperations": {
-    "title": "Knowledge Network Center",
+    "title": "Viden Netværk",
     "subtitle": "Gør viden, erfaring, beslutninger, procedurer og lærdomme til genanvendelig organisationsintelligens.",
     "loading": "Forbereder Knowledge Network",
     "back": "Tilbage",
@@ -4432,7 +4432,7 @@
       "markReviewed": "Markér gennemgået",
       "openLessons": "Lærdomme",
       "openExperience": "Erfaringsbibliotek",
-      "openKnowledgeGraph": "Knowledge Graph"
+      "openKnowledgeGraph": "Videngraf"
     },
     "wisdomStatuses": {
       "strong_learning_culture": "Stærk læringskultur",
@@ -4486,7 +4486,7 @@
       "detectOpportunity": "Opdag mulighed",
       "flagThreat": "Flag trussel",
       "refreshMarketHealth": "Opdater markedshelbred",
-      "openMarkets": "Market Observatory",
+      "openMarkets": "Markedsobservatorium",
       "openSimulation": "Digital Twin-simulering",
       "openLegacyCenter": "Ældre markedscenter"
     },
@@ -4502,12 +4502,12 @@
       "critical": "Kritisk"
     },
     "marketsPage": {
-      "title": "Market Observatory",
+      "title": "Markedsobservatorium",
       "subtitle": "Spor regionale markeder, vækstrate, konkurrenceniveau og markedshelbred."
     }
   },
   "revenueOperations": {
-    "title": "Revenue Operations Center",
+    "title": "Indtægtscentret",
     "subtitle": "Samlet vækstsystem der forbinder salg, marketing, kundesucces, abonnementer, fornyelser, Growth Partners og Business Packs.",
     "loading": "Forbereder Revenue Operations",
     "back": "Tilbage",
@@ -4547,8 +4547,8 @@
       "planRenewal": "Planlæg fornyelse",
       "identifyExpansion": "Identificer ekspansion",
       "detectRisk": "Opdag omsætningsrisiko",
-      "openPipeline": "Pipeline Engine",
-      "openRevenueGrowth": "Revenue Growth Center"
+      "openPipeline": "Pipeline @-@ motor",
+      "openRevenueGrowth": "Indtægtsvækstcenter"
     },
     "healthStatuses": {
       "strong_growth": "Stærk vækst",
@@ -4562,12 +4562,12 @@
       "critical": "Kritisk"
     },
     "pipelinePage": {
-      "title": "Pipeline Engine",
+      "title": "Pipeline @-@ motor",
       "subtitle": "Spor leads, muligheder, tilbud, forslag, forhandlinger, sejre og tab."
     }
   },
   "aiWorkforceOperations": {
-    "title": "AI Workforce Center",
+    "title": "AI arbejdsstyrkecenter",
     "subtitle": "Udrul, administrer, superviser og styr digitale medarbejdere, der augmenterer organisationen under eksplicit ansvarlighed.",
     "loading": "Forbereder AI Workforce",
     "back": "Tilbage",
@@ -4603,9 +4603,9 @@
       "completeTraining": "Fuldfør træning",
       "updatePerformance": "Opdater performance",
       "disableEmployee": "Deaktiver medarbejder",
-      "openEmployees": "Digital Employee Registry",
-      "openTraining": "Training Engine",
-      "openLegacyWorkforce": "Companion Workforce Engine"
+      "openEmployees": "Digitalt medarbejderregister",
+      "openTraining": "Træningsmotor",
+      "openLegacyWorkforce": "Kompis @-@ arbejdskraftmotor"
     },
     "employeeStatuses": {
       "active": "Aktiv",
@@ -4626,16 +4626,16 @@
       "critical": "Kritisk"
     },
     "employeesPage": {
-      "title": "Digital Employee Registry",
+      "title": "Digitalt medarbejderregister",
       "subtitle": "Medarbejder-ID, rolle, afdeling, færdigheder, tilladelser, leder, status og aktivitetshistorik."
     },
     "trainingPage": {
-      "title": "Training Engine",
+      "title": "Træningsmotor",
       "subtitle": "Træn digitale medarbejdere fra Knowledge Center, politikker, playbooks og godkendte datakilder."
     }
   },
   "companionSkillsOperations": {
-    "title": "Companion Skills Center",
+    "title": "Kompanion Skills Center",
     "subtitle": "Installer, styr og træn specialiserede Companion-evner gennem godkendte skills, specialister og vidensmoduler.",
     "loading": "Forbereder Companion Skills",
     "back": "Tilbage",
@@ -4662,7 +4662,7 @@
       "specialists": "Specialister",
       "knowledgeSources": "Videnskilder",
       "trainingInProgress": "Træning i gang",
-      "capabilityBundles": "Capability bundles",
+      "capabilityBundles": "Kapacitetsbundter",
       "skillsNeedingAttention": "Skills der kræver opmærksomhed"
     },
     "actions": {
@@ -4671,8 +4671,8 @@
       "completeTraining": "Fuldfør træning",
       "createSpecialist": "Opret specialist",
       "installBundle": "Installer bundle",
-      "openMarketplace": "Skill Marketplace",
-      "openTraining": "Training Engine",
+      "openMarketplace": "Behændighedssted",
+      "openTraining": "Træningsmotor",
       "openLegacyMarketplace": "Legacy Marketplace"
     },
     "skillStatuses": {
@@ -4688,16 +4688,16 @@
       "review_required": "Gennemgang kræves"
     },
     "marketplacePage": {
-      "title": "Skill Marketplace",
+      "title": "Behændighedssted",
       "subtitle": "Installer nye evner — gennemgå tilladelser, afhængigheder, godkend, installer, træn og aktiver."
     },
     "trainingPage": {
-      "title": "Skill Training Engine",
+      "title": "Uddannelseskanal",
       "subtitle": "Træn specialistskills med godkendt organisationsindhold fra Knowledge Center, politikker og playbooks."
     }
   },
   "companionMemoryEvolution": {
-    "title": "Companion Memory Center",
+    "title": "Kompis Memory Center",
     "subtitle": "Langsigtet organisationskontekst, brugerforståelse og operationel bevidsthed — styret, transparent og privatlivsbeskyttet.",
     "loading": "Forbereder Companion Memory",
     "back": "Tilbage",
@@ -4753,7 +4753,7 @@
     }
   },
   "companionOrchestrationOperations": {
-    "title": "Companion Orchestration Center",
+    "title": "Kompis Orchestration Center",
     "subtitle": "Koordiner Companion-specialister bag én unified Aipify Companion-oplevelse — routing, delegering, samarbejde og styring.",
     "loading": "Forbereder Companion Orchestration",
     "back": "Tilbage",
@@ -4783,8 +4783,8 @@
       "refreshPerformance": "Opdater ydeevne",
       "delegateTask": "Deleger opgave",
       "createCollaboration": "Opret samarbejde",
-      "openSkills": "Companion Skills",
-      "openMemory": "Companion Memory",
+      "openSkills": "Kompanion færdigheder",
+      "openMemory": "Kompanion- hukommelse",
       "openApprovals": "Godkendelsescenter"
     },
     "sections": {
@@ -4809,7 +4809,7 @@
     }
   },
   "companionGovernanceOperations": {
-    "title": "Companion Governance Center",
+    "title": "Kompis Governance Center",
     "subtitle": "Tillid, sikkerhed, tilsyn og organisatorisk kontrol for Aipify Companion — gennemsigtighed, politikker, godkendelser og revision.",
     "loading": "Forbereder Companion Governance",
     "back": "Tilbage",
@@ -4841,8 +4841,8 @@
       "approveAction": "Godkend",
       "denyAction": "Afvis",
       "openApprovals": "Godkendelsescenter",
-      "openOrchestration": "Companion Orchestration",
-      "openMemory": "Companion Memory",
+      "openOrchestration": "Kompanion Orchestration",
+      "openMemory": "Kompanion- hukommelse",
       "openAudit": "Revisionscenter"
     },
     "sections": {
@@ -4870,7 +4870,7 @@
     }
   },
   "companionEcosystemOperations": {
-    "title": "Companion Ecosystem Center",
+    "title": "Kompis Ecosystem Center",
     "subtitle": "Betroede tjenester, verificerede leverandører og tjenestemarked — Companion koordinerer ekspertise; organisationer beslutter.",
     "loading": "Forbereder Companion Ecosystem",
     "back": "Tilbage",
@@ -4902,11 +4902,11 @@
       "approveRequest": "Godkend",
       "denyRequest": "Afvis",
       "openServices": "Tjenestemarked",
-      "openGovernance": "Companion Governance",
+      "openGovernance": "Kompis Governance",
       "openProviderRegistry": "Leverandørregister"
     },
     "sections": {
-      "serviceAdvisor": "Companion Service Advisor",
+      "serviceAdvisor": "Kompanion Service Advisor",
       "serviceWorkflow": "Tjenesteanmodningsflow",
       "businessPackIntegration": "Business Pack-integration",
       "growthPartnerIntegration": "Growth Partner-integration",
@@ -4927,9 +4927,9 @@
     }
   },
   "companionRealWorldOperations": {
-    "title": "Service Coordination Center",
+    "title": "Koordinationscenter for tjenester",
     "subtitle": "Koordinering af tjenester i den virkelige verden — transport, gæstfrihed, ejendom, professionelle tjenester og mere. Companion koordinerer; mennesker godkender.",
-    "bookingsTitle": "Booking Engine",
+    "bookingsTitle": "Reservationskanal",
     "loading": "Forbereder Service Coordination",
     "back": "Tilbage",
     "principle": "Companion skal hjælpe organisationer med resultater i den virkelige verden — menneskelig godkendelse, styring og revision forbliver obligatorisk.",
@@ -4961,16 +4961,16 @@
       "denyService": "Afvis",
       "confirmBooking": "Bekræft booking",
       "cancelBooking": "Annuller booking",
-      "openBookings": "Booking Engine",
-      "openEcosystem": "Companion Ecosystem",
-      "openGovernance": "Companion Governance"
+      "openBookings": "Reservationskanal",
+      "openEcosystem": "Kompis Ecosystem",
+      "openGovernance": "Kompis Governance"
     },
     "sections": {
       "actionWorkflow": "Companion-handlingsflow",
       "costGovernance": "Omkostningsstyring",
       "approvalMatrix": "Godkendelsesmatrix",
       "locationAwareness": "Lokationsbevidsthed",
-      "serviceCoordinator": "Companion Service Coordinator",
+      "serviceCoordinator": "Kompanionstjenestekoordinator",
       "businessPackIntegration": "Business Pack-integration",
       "serviceHistory": "Tjenestehistorik",
       "audit": "Revisionslog"
@@ -4990,9 +4990,9 @@
     }
   },
   "companionMarketplaceOperations": {
-    "title": "Companion Marketplace Center",
+    "title": "Kompis Marketplace Center",
     "subtitle": "Opdag, installer og administrer Companion Extensions — Aipify leverer platformen, økosystemet leverer innovation.",
-    "extensionsTitle": "Extension Marketplace",
+    "extensionsTitle": "Udvidelse af markedsplads",
     "loading": "Forbereder Companion Marketplace",
     "back": "Tilbage",
     "principle": "Companion skal være uendeligt udvidelig — betroede udvidelser med fuld styring.",
@@ -5023,13 +5023,13 @@
       "updateExtension": "Opdater",
       "approveGovernance": "Godkend",
       "openExtensions": "Gennemse udvidelser",
-      "openDevelopers": "Developer Portal",
-      "openGovernance": "Companion Governance"
+      "openDevelopers": "Udviklerportal",
+      "openGovernance": "Kompis Governance"
     },
     "sections": {
       "installationWorkflow": "Installationsflow",
       "permissionFramework": "Tilladelsesramme",
-      "extensionAdvisor": "Companion Extension Advisor",
+      "extensionAdvisor": "Kompis Extension Advisor",
       "businessPackIntegration": "Business Pack-integration",
       "growthPartnerPublishing": "Growth Partner-publicering",
       "audit": "Revisionslog"
@@ -5088,7 +5088,7 @@
     "sections": {
       "connectionWorkflow": "Forbindelsesflow",
       "dataSharingFramework": "Ramme for datadeling",
-      "networkAdvisor": "Companion Network Advisor",
+      "networkAdvisor": "Kompis Network Advisor",
       "documentExchange": "Dokumentudveksling",
       "growthPartnerNetwork": "Growth Partner-netværk",
       "marketplaceIntegration": "Markedspladsintegration",
@@ -5109,7 +5109,7 @@
     }
   },
   "federationOperations": {
-    "title": "Federation Center",
+    "title": "Føderationscenter",
     "subtitle": "Koordiner intelligens, samarbejde og godkendte operationer på tværs af organisationer — med streng separation, privatliv, styring og ejerskab.",
     "workspacesTitle": "Fødererede arbejdsområder",
     "loading": "Forbereder Federation Center",
@@ -5144,12 +5144,12 @@
       "startResearch": "Start forskning",
       "openWorkspaces": "Fødererede arbejdsområder",
       "openNetwork": "Enterprise Network",
-      "openTrustCenter": "Trust Center"
+      "openTrustCenter": "Tillidscenter"
     },
     "sections": {
       "trustFramework": "Tillidsramme",
       "sharedIntelligence": "Delt intelligensmotor",
-      "federationAdvisor": "Companion Federation Advisor",
+      "federationAdvisor": "Kompis Federation Advisor",
       "benchmarking": "Benchmarking-motor",
       "industryObservatory": "Brancheobservatorium",
       "riskNetwork": "Fødereret risikonetværk",
@@ -5173,7 +5173,7 @@
     }
   },
   "futureReadinessOperations": {
-    "title": "Future Readiness Center",
+    "title": "Fremtidens center for udholdenhed",
     "subtitle": "Forbered løbende på vækst, forstyrrelser, forandring og langsigtet succes — Companion hjælper organisationer med at tænke fremad.",
     "planningTitle": "Strategisk planlægning",
     "roadmapsTitle": "Strategiske køreplaner",
@@ -5214,7 +5214,7 @@
     },
     "sections": {
       "strategicHorizons": "Strategisk horisontramme",
-      "strategicAdvisor": "Companion Strategic Advisor",
+      "strategicAdvisor": "Kompis Strategisk rådgiver",
       "benchmarking": "Future readiness-score",
       "threatObservatory": "Trusselobservatorium",
       "innovationManagement": "Innovationsstyring",
@@ -5238,7 +5238,7 @@
     }
   },
   "resilienceOperations": {
-    "title": "Resilience Center",
+    "title": "Modstandscenter",
     "subtitle": "Forbered, reager og genopret efter forstyrrelser — Aipify hjælper organisationer med at forblive operationelle under pres.",
     "incidentsTitle": "Hændelseshåndtering",
     "emergencyTitle": "Nødrespons-arbejdsområde",
@@ -5275,10 +5275,10 @@
       "runPreparednessTest": "Kør beredskabstest",
       "openIncidents": "Hændelser",
       "openEmergency": "Nødrespons",
-      "openKnowledgeGraph": "Knowledge Graph"
+      "openKnowledgeGraph": "Videngraf"
     },
     "sections": {
-      "crisisAdvisor": "Companion Crisis Advisor",
+      "crisisAdvisor": "Kompanion kriserådgiver",
       "dependencyObservatory": "Afhængighedsobservatorium",
       "preparednessEngine": "Beredskabsmotor",
       "scenarioTesting": "Scenarietest",
@@ -5339,14 +5339,14 @@
       "addWatchlist": "Tilføj watchlist",
       "openWatchlists": "Watchlister",
       "openApprovals": "Godkendelser",
-      "openCompanionTeams": "Companion Teams"
+      "openCompanionTeams": "Kompis Team"
     },
     "sections": {
       "observationFeed": "Companion observationsfeed",
       "operationalHealth": "Operationel sundhedsovervågning",
       "decisionPacks": "Forberedte beslutningspakker",
       "businessPackIntegration": "Business Pack-integration",
-      "companionAdvisor": "Companion Proactive Advisor",
+      "companionAdvisor": "Kompis Proactive Advisor",
       "audit": "Revisionslog"
     },
     "observationStatus": {
@@ -5361,9 +5361,9 @@
     }
   },
   "autopilotOperations": {
-    "title": "Autopilot Center",
+    "title": "Autopilot- center",
     "subtitle": "Definer godkendte operationelle grænser, hvor Aipify proaktivt kan assistere, forberede og koordinere tilbagevendende arbejde — mennesker definerer grænser.",
-    "workflowsTitle": "Companion Workflow Library",
+    "workflowsTitle": "Kompis Workflow Library",
     "loading": "Forbereder Autopilot Center",
     "back": "Tilbage",
     "principle": "Companion må aldrig blive ukontrolleret automatisering — betroet assisteret automatisering med menneskelige grænser.",
@@ -5399,7 +5399,7 @@
       "denyQueueItem": "Afvis",
       "openWorkflows": "Workflow-bibliotek",
       "openApprovals": "Godkendelser",
-      "openProactive": "Proactive Operations"
+      "openProactive": "Proaktive operationer"
     },
     "sections": {
       "watchtower": "Autopilot Watchtower",
@@ -5407,7 +5407,7 @@
       "confidenceEngine": "Konfidensmotor",
       "smartScheduling": "Smart planlægning",
       "businessPackIntegration": "Business Pack-integration",
-      "companionAdvisor": "Companion Autopilot Advisor",
+      "companionAdvisor": "Kompis Autopilot Advisor",
       "audit": "Revisionslog"
     },
     "profiles": {
@@ -5432,7 +5432,7 @@
   "executiveCopilotOperations": {
     "title": "Executive Command Center",
     "subtitle": "Styr organisationen gennem Aipify med naturligt sprog, guidede workflows og styret udførelse — ét ledelsesarbejdsområde.",
-    "decisionsTitle": "Decision Support Center",
+    "decisionsTitle": "Beslutningsstøttecenter",
     "boardReportsTitle": "Bestyrelsesrapportgenerator",
     "loading": "Forbereder Executive Command Center",
     "back": "Tilbage",
@@ -5440,7 +5440,7 @@
     "emptyState": "Executive Command Center-data er utilgængelig.",
     "tabs": {
       "overview": "Oversigt",
-      "briefings": "Executive Briefings",
+      "briefings": "Ledelsesbriefinger",
       "decisions": "Beslutninger",
       "approvals": "Godkendelser",
       "recommendations": "Anbefalinger",
@@ -5470,15 +5470,15 @@
       "runScenario": "Kør scenario",
       "openDecisions": "Beslutninger",
       "openBoardReports": "Bestyrelsesrapporter",
-      "openFutureReadiness": "Future Readiness"
+      "openFutureReadiness": "Fremtidsparathed"
     },
     "sections": {
       "naturalLanguageCommands": "Naturlige sprogkommandoer",
-      "executiveMonitoring": "Executive monitoring",
-      "scenarioLab": "Executive scenario lab",
+      "executiveMonitoring": "Overvågning af gennemførelsen",
+      "scenarioLab": "Ledelsesscenarie lab",
       "decisionPackages": "Beslutningspakker",
       "businessPackIntegration": "Business Pack-integration",
-      "companionAdvisor": "Companion Executive Advisor",
+      "companionAdvisor": "Kompis Executive Advisor",
       "audit": "Revisionslog"
     },
     "confidenceLevels": {
@@ -5497,7 +5497,7 @@
     "title": "Digitalt hovedkvarter",
     "subtitle": "Det levende operative hovedkvarter, hvor ledere, medarbejdere og Aipify samarbejder i realtid — ikke et dashboard, men et kommandomiljø.",
     "operationsTitle": "Operationsrum",
-    "executiveTitle": "Executive Operations Room",
+    "executiveTitle": "Operationelt rum",
     "warRoomTitle": "Executive War Room",
     "loading": "Forbereder digitalt hovedkvarter",
     "back": "Tilbage",
@@ -5506,7 +5506,7 @@
     "tabs": {
       "overview": "Oversigt",
       "operations_room": "Operationsrum",
-      "executive_room": "Executive Room",
+      "executive_room": "Eksekutivværelse",
       "departments": "Afdelinger",
       "live_activity": "Live aktivitet",
       "approvals": "Godkendelser",
@@ -5544,8 +5544,8 @@
       "acknowledgeAlert": "Bekræft advarsel",
       "generateBriefing": "Generer briefing",
       "openOperations": "Operationsrum",
-      "openExecutive": "Executive Room",
-      "openWarRoom": "War Room",
+      "openExecutive": "Eksekutivværelse",
+      "openWarRoom": "Krigsrum",
       "openExecutiveCopilot": "Executive Copilot"
     },
     "sections": {
@@ -5554,8 +5554,8 @@
       "organizationalPulse": "Organisationspuls",
       "meetingCommandCenter": "Mødekommandocenter",
       "crossDepartmentCoordination": "Tværafdelingskoordinering",
-      "operationsDirector": "Companion Operations Director",
-      "headquartersAssistant": "Companion Headquarters Assistant",
+      "operationsDirector": "Kompanion Operations Director",
+      "headquartersAssistant": "Kompanions hovedsæders assistent",
       "audit": "Revisionslog"
     },
     "pulseStatus": {
@@ -5573,15 +5573,15 @@
   },
   "expertiseOperations": {
     "title": "Ekspertisecenter",
-    "subtitle": "Know-Who Engine — identify expertise, knowledge ownership, mentorship, and organizational risk before knowledge walks out the door.",
-    "loading": "Preparing Expertise Center",
+    "subtitle": "Hvem er det? Hvem er det?",
+    "loading": "Forberedelse af ekspertcenter",
     "back": "Back",
-    "principle": "Knowledge tells organizations what exists. Expertise tells organizations who can help.",
-    "emptyState": "Expertise Center data is unavailable.",
+    "principle": "Viden fortæller organisationer, hvad der findes. Ekspertise fortæller organisationer, der kan hjælpe.",
+    "emptyState": "Ekspertise Center data er utilgængelige.",
     "tabs": {
       "overview": "Overview",
-      "expert_directory": "Expert Directory",
-      "knowledge_owners": "Knowledge Owners",
+      "expert_directory": "Ekspertliste",
+      "knowledge_owners": "Viden Ejer",
       "departments": "Departments",
       "skills": "Skills",
       "projects": "Projects",
@@ -5589,30 +5589,30 @@
       "reports": "Reports"
     },
     "overview": {
-      "expertCount": "Experts in directory",
-      "knowledgeAssets": "Knowledge assets",
-      "ownedAssets": "Owned assets",
-      "unownedAssets": "Unowned assets",
-      "criticalRisks": "Critical knowledge risks",
-      "successionRisks": "Succession risks",
-      "activeMentorships": "Active mentorships",
-      "departmentCoverage": "Department coverage",
-      "companionRecommendations": "Companion recommendations"
+      "expertCount": "Eksperter i bibliotek",
+      "knowledgeAssets": "Vidensaktiver",
+      "ownedAssets": "Ejes aktiver",
+      "unownedAssets": "Aktiver i alt",
+      "criticalRisks": "Kritisk viden",
+      "successionRisks": "Risici i forbindelse med overtagelsen",
+      "activeMentorships": "Aktive mentorskibe",
+      "departmentCoverage": "Afdelingsdækning",
+      "companionRecommendations": "Kompanionsanbefalinger"
     },
     "sections": {
-      "criticalKnowledgeMap": "Critical knowledge map",
-      "successionRisks": "Succession risk engine",
-      "recommendations": "Expertise recommendations",
-      "executiveDashboard": "Executive dashboard",
-      "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion expertise advisor",
-      "audit": "Audit log"
+      "criticalKnowledgeMap": "Kritisk videnkort",
+      "successionRisks": "Risikovægt",
+      "recommendations": "Ekspertiseanbefalinger",
+      "executiveDashboard": "Ledelsesdashboard",
+      "businessPacks": "Integration af Business Packs",
+      "companionAdvisor": "Ekspertrådgiver for gruppen",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshExpertise": "Refresh expertise",
-      "assignKnowledgeOwner": "Assign knowledge owner",
-      "generateExpertiseReport": "Generate expertise report",
-      "requestAssistance": "Request assistance"
+      "refreshExpertise": "Genopfrisk ekspertise",
+      "assignKnowledgeOwner": "Tildel vidensejer",
+      "generateExpertiseReport": "Generér ekspertrapport",
+      "requestAssistance": "Anmodning om bistand"
     },
     "riskLevel": {
       "low": "Low",
@@ -5623,8 +5623,8 @@
     "ownershipStatus": {
       "owned": "Owned",
       "unowned": "Unowned",
-      "review_due": "Review due",
-      "at_risk": "At risk"
+      "review_due": "Forfaldne revisioner",
+      "at_risk": "I risiko"
     },
     "availability": {
       "available": "Available",
@@ -5635,11 +5635,11 @@
   },
   "decisionMemoryOperations": {
     "title": "Beslutningscenter",
-    "subtitle": "Decision Intelligence Engine — preserve organizational reasoning, outcomes, and lessons so future teams understand why decisions were made.",
-    "loading": "Preparing Decision Center",
+    "subtitle": "Decision Intelligence Engine bevarer organisatoriske grunde, outcomes, og lektioner, så fremtidige hold forstå, hvorfor beslutninger blev gjort.",
+    "loading": "Forberedelse af beslutningscenter",
     "back": "Back",
-    "principle": "Organizations should not only remember decisions — they should remember why they made them.",
-    "emptyState": "Decision Center data is unavailable.",
+    "principle": "Organisationer bør ikke kun huske beslutninger, de bør huske, hvorfor de gjorde dem.",
+    "emptyState": "Data fra Decision Center er utilgængelige.",
     "tabs": {
       "overview": "Overview",
       "decisions": "Decisions",
@@ -5650,47 +5650,47 @@
       "reports": "Reports"
     },
     "overview": {
-      "healthScore": "Decision health score",
-      "healthStatus": "Health status",
-      "totalDecisions": "Total decisions",
-      "pendingDecisions": "Pending decisions",
-      "pendingApprovals": "Pending approvals",
-      "reviewsDue": "Reviews due",
-      "patternsActive": "Active patterns",
-      "successfulOutcomes": "Successful outcomes"
+      "healthScore": "Beslutningstagning",
+      "healthStatus": "Helbredstilstand",
+      "totalDecisions": "Beslutninger i alt",
+      "pendingDecisions": "Afsluttende beslutninger",
+      "pendingApprovals": "Approvals",
+      "reviewsDue": "Anmeldelser",
+      "patternsActive": "Aktive mønstre",
+      "successfulOutcomes": "Succesfulde resultater"
     },
     "sections": {
-      "executiveBriefings": "Executive decision briefings",
-      "patterns": "Decision pattern engine",
-      "knowledgeBase": "Decision knowledge base",
-      "businessPacks": "Business Pack integration",
-      "decisionHealth": "Decision health score",
-      "companionAdvisor": "Companion decision advisor",
-      "audit": "Audit log"
+      "executiveBriefings": "briefing af den udøvende afgørelse",
+      "patterns": "Afgørelsesmønster",
+      "knowledgeBase": "Beslutningskendskab",
+      "businessPacks": "Integration af Business Packs",
+      "decisionHealth": "Beslutningstagning",
+      "companionAdvisor": "Kompanions beslutningsrådgiver",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshDecisions": "Refresh decisions",
-      "generateBriefing": "Generate briefing",
-      "approveDecision": "Approve decision",
-      "completeReview": "Complete review"
+      "refreshDecisions": "Genoptagelse af beslutninger",
+      "generateBriefing": "Generér briefing",
+      "approveDecision": "Godkendt beslutning",
+      "completeReview": "Fuldfør gennemgang"
     },
     "healthStatus": {
       "excellent": "Excellent",
       "healthy": "Healthy",
-      "needs_review": "Needs review",
-      "decision_risk": "Decision risk"
+      "needs_review": "Kræver gennemgang",
+      "decision_risk": "Beslutningsrisiko"
     },
     "successLevel": {
       "successful": "Successful",
-      "partially_successful": "Partially successful",
-      "needs_review": "Needs review",
+      "partially_successful": "Delvis vellykket",
+      "needs_review": "Kræver gennemgang",
       "unsuccessful": "Unsuccessful",
       "pending": "Pending"
     },
     "reviewStatus": {
       "scheduled": "Scheduled",
       "due": "Due",
-      "completed": "Completed",
+      "completed": "Fuldført",
       "overdue": "Overdue",
       "skipped": "Skipped"
     }
@@ -5698,13 +5698,13 @@
   "organizationalLearningOperations": {
     "title": "Læringscenter",
     "subtitle": "Organisatorisk læring og kontinuerlig forbedring — husk erfaringer, dokumenter succes og forbedre systematisk.",
-    "loading": "Preparing Learning Center",
+    "loading": "Forberedelse af læringscenter",
     "back": "Back",
     "principle": "Erfaring alene skaber ikke forbedring. Læring skaber forbedring.",
-    "emptyState": "Learning Center data is unavailable.",
+    "emptyState": "Data fra læringscentret er utilgængelige.",
     "tabs": {
       "overview": "Overview",
-      "lessons": "Lessons Learned",
+      "lessons": "Lærdomme",
       "reviews": "Reviews",
       "projects": "Projects",
       "improvements": "Improvements",
@@ -5713,40 +5713,40 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalLessons": "Total lessons",
-      "activeImprovements": "Active improvements",
-      "successStories": "Success stories",
-      "reviewsCompleted": "Reviews completed",
-      "patternsDetected": "Patterns detected",
-      "opportunities": "Improvement opportunities",
-      "libraryItems": "Library items",
+      "totalLessons": "Samlede erfaringer",
+      "activeImprovements": "Aktive forbedringer",
+      "successStories": "Succeshistorier",
+      "reviewsCompleted": "Anmeldelser afsluttet",
+      "patternsDetected": "Mønstre detekteret",
+      "opportunities": "Forbedringsmuligheder",
+      "libraryItems": "Bibliotekets elementer",
       "avgLearningScore": "Avg learning score"
     },
     "sections": {
-      "executiveDashboard": "Executive learning dashboard",
+      "executiveDashboard": "Ledelsesinstrumentbræt",
       "departmentScores": "Department learning scores",
-      "learningLibrary": "Organizational learning library",
-      "repeatedMistakes": "Repeated mistake detection",
-      "improvementOpportunities": "Improvement opportunity engine",
-      "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion learning advisor",
-      "audit": "Audit log"
+      "learningLibrary": "Bibliotek for organisationsmæssig læring",
+      "repeatedMistakes": "Gentagne fejl detektering",
+      "improvementOpportunities": "Forbedrede muligheder",
+      "businessPacks": "Integration af Business Packs",
+      "companionAdvisor": "Kompanion learning advisory",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshLearning": "Refresh learning",
-      "generateLearningReport": "Generate learning report",
-      "submitImprovement": "Submit improvement",
-      "completeReview": "Complete review"
+      "refreshLearning": "Genopfrisk læring",
+      "generateLearningReport": "Generér indlæringsrapport",
+      "submitImprovement": "Indsend forbedring",
+      "completeReview": "Fuldfør gennemgang"
     },
     "learningStatus": {
       "excellent": "Excellent",
       "improving": "Improving",
       "stagnating": "Stagnating",
-      "improvement_needed": "Improvement needed"
+      "improvement_needed": "Det er nødvendigt med forbedringer"
     },
     "pipelineStage": {
       "suggestion": "Suggestion",
-      "review": "Review",
+      "review": "Gennemgå",
       "approval": "Approval",
       "implementation": "Implementation",
       "outcome": "Outcome",
@@ -5756,10 +5756,10 @@
   "maturityEvolutionOperations": {
     "title": "Modenhedscenter",
     "subtitle": "Organisatorisk kapabilitetsmodenhed og evolution — forstå hvor I er, hvor I vil være, og hvad der kræves for at komme dertil.",
-    "loading": "Preparing Maturity Center",
+    "loading": "Klargøring af modningscenter",
     "back": "Back",
     "principle": "Performance viser hvor en organisation er i dag. Modenhed viser hvor den kan være i morgen.",
-    "emptyState": "Maturity Center data is unavailable.",
+    "emptyState": "Data om løbetider er utilgængelige.",
     "tabs": {
       "overview": "Overview",
       "capabilities": "Capabilities",
@@ -5770,36 +5770,36 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalCapabilities": "Total capabilities",
-      "activeAssessments": "Active assessments",
-      "openGaps": "Open gaps",
-      "activeRoadmaps": "Active roadmaps",
+      "totalCapabilities": "EU @-@ farvande og internationale farvande i Vb, VI, VII, VIII, IX, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, Z, X, X, X, X, Z, Z, Z, Z, Z, Z, Z, Z, N, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z, Z,",
+      "activeAssessments": "Aktive vurderinger",
+      "openGaps": "Åbne huller",
+      "activeRoadmaps": "Aktive køreplaner",
       "benchmarks": "Benchmarks",
-      "evolutionItems": "Evolution items",
-      "avgMaturityLevel": "Avg maturity level",
-      "evolutionScore": "Evolution score"
+      "evolutionItems": "Evolutionsposter",
+      "avgMaturityLevel": "Avg @-@ modenhed",
+      "evolutionScore": "Evolutionsscore"
     },
     "sections": {
-      "executiveDashboard": "Executive maturity dashboard",
-      "readinessEngine": "Organizational readiness engine",
-      "evolutionTracking": "Evolution tracking",
-      "capabilityGaps": "Capability gap detection",
-      "evolutionScore": "Organizational evolution score",
-      "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion maturity advisor",
-      "audit": "Audit log"
+      "executiveDashboard": "Executive modenhed dashboard",
+      "readinessEngine": "Motor til organisatorisk klargøring",
+      "evolutionTracking": "Evolutionssporing",
+      "capabilityGaps": "Opdagelse af kapacitetsgab",
+      "evolutionScore": "Organisatorisk udviklingsscore",
+      "businessPacks": "Integration af Business Packs",
+      "companionAdvisor": "Kompanionskonsulent",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshMaturity": "Refresh maturity",
-      "generateMaturityBriefing": "Generate maturity briefing",
-      "generateRoadmap": "Generate roadmap",
-      "generateEvolutionReport": "Generate evolution report"
+      "refreshMaturity": "Genopfrisk løbetid",
+      "generateMaturityBriefing": "Generering af modenhed",
+      "generateRoadmap": "Generér køreplan",
+      "generateEvolutionReport": "Generér udviklingsrapport"
     },
     "evolutionStatus": {
-      "high_maturity": "High maturity",
+      "high_maturity": "Høj løbetid",
       "improving": "Improving",
-      "needs_attention": "Needs attention",
-      "capability_risk": "Capability risk"
+      "needs_attention": "Kræver opmærksomhed",
+      "capability_risk": "Kapacitetsrisiko"
     },
     "maturityLevel": {
       "ad_hoc": "Ad Hoc",
@@ -5818,45 +5818,45 @@
   "memoryGraphOperations": {
     "title": "Hukommelsesgrafcenter",
     "subtitle": "Organisatorisk hukommelsesgraf og kontekstmotor — forstå hvordan mennesker, projekter, kunder og viden hænger sammen.",
-    "loading": "Preparing Memory Graph Center",
+    "loading": "Klargøring af hukommelsesgrafcenter",
     "back": "Back",
     "principle": "Information uden kontekst skaber forvirring. Kontekst skaber forståelse.",
-    "emptyState": "Memory Graph Center data is unavailable.",
+    "emptyState": "Memory Graph Center data er utilgængelige.",
     "tabs": {
       "overview": "Overview",
       "relationships": "Relationships",
       "entities": "Entities",
       "connections": "Connections",
-      "knowledge": "Knowledge",
+      "knowledge": "Viden",
       "decisions": "Decisions",
       "projects": "Projects",
       "reports": "Reports"
     },
     "overview": {
-      "totalEntities": "Total entities",
-      "totalRelationships": "Total relationships",
-      "totalConnections": "Total connections",
-      "knowledgeAssets": "Knowledge assets",
-      "customerNetworks": "Customer networks",
-      "projectNetworks": "Project networks",
-      "decisionLinks": "Decision links",
-      "activeDependencies": "Active dependencies"
+      "totalEntities": "Enheder i alt",
+      "totalRelationships": "EU @-@ farvande og internationale farvande i Vb",
+      "totalConnections": "Samlede forbindelser",
+      "knowledgeAssets": "Vidensaktiver",
+      "customerNetworks": "Kundenetværk",
+      "projectNetworks": "Projektnetværk",
+      "decisionLinks": "Afgørelsens led",
+      "activeDependencies": "Aktive afhængigheder"
     },
     "sections": {
-      "executiveDashboard": "Executive context dashboard",
-      "customerIntelligence": "Customer relationship intelligence",
-      "dependencyMapping": "Dependency mapping",
-      "knowledgeMap": "Organizational knowledge map",
-      "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion context advisor",
-      "audit": "Audit log"
+      "executiveDashboard": "Executive @-@ kontekst @-@ dashboard",
+      "customerIntelligence": "Kunderelationsintelligens",
+      "dependencyMapping": "Afhængighed kortlægning",
+      "knowledgeMap": "Organisatorisk videnkort",
+      "businessPacks": "Integration af Business Packs",
+      "companionAdvisor": "Companion kontekstrådgiver",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshGraph": "Refresh graph",
-      "generateContextBriefing": "Generate context briefing",
-      "addRelationship": "Add relationship",
-      "identifyDependency": "Identify dependency",
-      "connectDecision": "Connect decision"
+      "refreshGraph": "Genopfrisk graf",
+      "generateContextBriefing": "Generér kontekst briefing",
+      "addRelationship": "Tilføj forhold",
+      "identifyDependency": "Identificer afhængighed",
+      "connectDecision": "Forbind beslutning"
     },
     "relationshipStrength": {
       "weak": "Weak",
@@ -5874,11 +5874,11 @@
   "digitalTwinSimulationOperations": {
     "title": "Digital Twin-center",
     "subtitle": "Organisatorisk digital tvilling og forretningssimulering — udforsk resultater før handlinger sker.",
-    "loading": "Preparing Digital Twin Center",
+    "loading": "Forberedelse af digitalt tvillingecenter",
     "back": "Back",
     "principle": "Fremtiden kan ikke forudses perfekt. Men den kan udforskes.",
-    "emptyState": "Digital Twin Center data is unavailable.",
-    "whatIfTitle": "What-If Workspace",
+    "emptyState": "Digital Twin Center data er utilgængelige.",
+    "whatIfTitle": "Hvad - hvis arbejdsplads",
     "whatIfSubtitle": "Test idéer før de bliver dyre fejl — Companion genererer projektioner.",
     "tabs": {
       "overview": "Overview",
@@ -5890,30 +5890,30 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalModels": "Total models",
-      "activeScenarios": "Active scenarios",
+      "totalModels": "Modeller i alt",
+      "activeScenarios": "Aktive scenarier",
       "forecasts": "Forecasts",
-      "impactAnalyses": "Impact analyses",
+      "impactAnalyses": "Konsekvensanalyser",
       "experiments": "Experiments",
-      "capacityModels": "Capacity models",
-      "decisionPreviews": "Decision previews",
-      "avgConfidence": "Avg confidence"
+      "capacityModels": "Kapacitetsmodeller",
+      "decisionPreviews": "Forhåndsbemærkninger til beslutningen",
+      "avgConfidence": "Avg- tillid"
     },
     "sections": {
       "executiveDashboard": "Executive simulation dashboard",
-      "capacityModeling": "Capacity modeling",
-      "resourceAllocation": "Resource allocation engine",
-      "decisionPreviews": "Decision impact preview",
-      "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion simulation advisor",
-      "audit": "Audit log"
+      "capacityModeling": "Kapacitetsmodellering",
+      "resourceAllocation": "Ressourcefordelingsmotor",
+      "decisionPreviews": "Forhåndsvisning af beslutningseffekt",
+      "businessPacks": "Integration af Business Packs",
+      "companionAdvisor": "Kompanionssimulator",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshTwin": "Refresh twin",
-      "generateSimulationBriefing": "Generate simulation briefing",
-      "executeSimulation": "Execute simulation",
-      "runWhatIf": "Run what-if",
-      "generateDecisionPreview": "Generate decision preview"
+      "refreshTwin": "Genopfrisk tvilling",
+      "generateSimulationBriefing": "Generér simulationsbriefing",
+      "executeSimulation": "Udfør simulation",
+      "runWhatIf": "Kør hvad - hvis",
+      "generateDecisionPreview": "Generer beslutningsforhåndsvisning"
     },
     "impactDirection": {
       "positive": "Positive",
@@ -5929,12 +5929,12 @@
     }
   },
   "executionOutcomeOperations": {
-    "title": "Execution Center",
-    "subtitle": "Organizational Execution Network & Outcome Engine — transform decisions into measurable outcomes.",
-    "loading": "Preparing Execution Center",
+    "title": "Udførelsescenter",
+    "subtitle": "Organiseringsnetværk Outcome Engine forvandle beslutninger til målbare outcomes.",
+    "loading": "Klargøring af udførelsescenter",
     "back": "Back",
-    "principle": "Ideas create possibilities. Execution creates results.",
-    "emptyState": "Execution Center data is unavailable.",
+    "principle": "Idéer skaber muligheder. udførelse skaber resultater.",
+    "emptyState": "Data om udførelsescentret er utilgængelige.",
     "tabs": {
       "overview": "Overview",
       "initiatives": "Initiatives",
@@ -5946,40 +5946,40 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalInitiatives": "Total initiatives",
-      "activeActions": "Active actions",
-      "blockedActions": "Blocked actions",
-      "overdueActions": "Overdue actions",
-      "openBlockers": "Open blockers",
-      "atRiskInitiatives": "At-risk initiatives",
-      "completionRate": "Completion rate",
-      "executionVelocity": "Execution velocity"
+      "totalInitiatives": "Initiativer i alt",
+      "activeActions": "Aktive aktioner",
+      "blockedActions": "Blokerede handlinger",
+      "overdueActions": "Overkurs ved emission",
+      "openBlockers": "Åbne blokkere",
+      "atRiskInitiatives": "Risikoinitiativer",
+      "completionRate": "Fuldførelsesgrad",
+      "executionVelocity": "Udførselshastighed"
     },
     "sections": {
       "executiveDashboard": "Executive execution dashboard",
-      "executionScorecard": "Execution scorecard",
-      "blockerDetection": "Blocker detection",
-      "meetingToExecution": "Meeting to execution",
-      "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion execution advisor",
-      "audit": "Audit log"
+      "executionScorecard": "Korrigeringsresultattavle",
+      "blockerDetection": "Blokering",
+      "meetingToExecution": "Møde til udførelse",
+      "businessPacks": "Integration af Business Packs",
+      "companionAdvisor": "Rådgiver for udførelse af Kompis",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshExecution": "Refresh execution",
-      "generateExecutionBriefing": "Generate execution briefing",
-      "completeAction": "Complete action",
-      "assignAction": "Assign action"
+      "refreshExecution": "Genopfrisk udførelse",
+      "generateExecutionBriefing": "Generér udførelsesbriefing",
+      "completeAction": "Afslut",
+      "assignAction": "Tildel handling"
     },
     "healthStatus": {
       "healthy": "Healthy",
       "delayed": "Delayed",
-      "at_risk": "At risk"
+      "at_risk": "I risiko"
     },
     "actionStatus": {
       "pending": "Pending",
-      "in_progress": "In progress",
-      "blocked": "Blocked",
-      "completed": "Completed",
+      "in_progress": "I gang",
+      "blocked": "Blokeret",
+      "completed": "Fuldført",
       "overdue": "Overdue",
       "archived": "Archived"
     },
@@ -5992,11 +5992,11 @@
   },
   "workflowProcessOperations": {
     "title": "Workflow Center",
-    "subtitle": "Organizational Workflow Orchestration & Process Intelligence — understand, visualize, improve and orchestrate workflows.",
-    "loading": "Preparing Workflow Center",
+    "subtitle": "Organisatorisk arbejdsgang Orchestration Process Intelligence Forståelse, visualize, forbedre og orkestrere arbejdsgange.",
+    "loading": "Forberedelse af workflow center",
     "back": "Back",
-    "principle": "Organizations do not run on software. Organizations run on processes.",
-    "emptyState": "Workflow Center data is unavailable.",
+    "principle": "Organisationer kører ikke på software. Organisationer kører på processer.",
+    "emptyState": "Data fra arbejdscentret er utilgængelige.",
     "tabs": {
       "overview": "Overview",
       "workflows": "Workflows",
@@ -6008,60 +6008,60 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalWorkflows": "Total workflows",
-      "activeWorkflows": "Active workflows",
-      "healthyWorkflows": "Healthy workflows",
-      "bottleneckWorkflows": "Bottleneck workflows",
-      "openBottlenecks": "Open bottlenecks",
-      "pendingApprovals": "Pending approvals",
-      "delayedApprovals": "Delayed approvals",
-      "automationCoverage": "Automation coverage",
-      "avgCompletionDays": "Avg completion (days)",
-      "failureRate": "Failure rate"
+      "totalWorkflows": "Arbejdsgange i alt",
+      "activeWorkflows": "Aktive arbejdsgange",
+      "healthyWorkflows": "Sunde arbejdsgange",
+      "bottleneckWorkflows": "Arbejdsgange med rullekrave",
+      "openBottlenecks": "Åbne flaskehalse",
+      "pendingApprovals": "Approvals",
+      "delayedApprovals": "Forsinkede godkendelser",
+      "automationCoverage": "Automatiseringsdækning",
+      "avgCompletionDays": "Avg completion days )",
+      "failureRate": "Fejlprocent"
     },
     "sections": {
-      "visualDesigner": "Visual workflow designer",
-      "processMapping": "Process mapping",
-      "bottleneckDetection": "Bottleneck detection",
-      "executiveDashboard": "Executive workflow dashboard",
-      "workflowAnalytics": "Workflow performance analytics",
-      "businessPacks": "Business Pack integration",
-      "crossDepartment": "Cross-department workflows",
-      "companionAdvisor": "Companion workflow advisor",
-      "audit": "Audit log"
+      "visualDesigner": "Visuel workflow designer",
+      "processMapping": "Proceskortlægning",
+      "bottleneckDetection": "Fokus på rullekrave",
+      "executiveDashboard": "Driftssikringspanel",
+      "workflowAnalytics": "Analyser af arbejdsgange",
+      "businessPacks": "Integration af Business Packs",
+      "crossDepartment": "Arbejdsgange mellem afdelingerne",
+      "companionAdvisor": "Workflow rådgiver",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshWorkflows": "Refresh workflows",
-      "generateWorkflowReport": "Generate workflow report",
-      "grantApproval": "Grant approval",
-      "denyApproval": "Deny approval"
+      "refreshWorkflows": "Genopfrisk arbejdsgange",
+      "generateWorkflowReport": "Generér workflow @-@ rapport",
+      "grantApproval": "Tilskudsgodkendelse",
+      "denyApproval": "Nægtelse af godkendelse"
     },
     "healthStatus": {
       "healthy": "Healthy",
-      "needs_review": "Needs review",
-      "bottleneck": "Bottleneck detected"
+      "needs_review": "Kræver gennemgang",
+      "bottleneck": "Flaskehals detekteret"
     },
     "workflowStatus": {
       "draft": "Draft",
       "active": "Active",
       "paused": "Paused",
-      "needs_review": "Needs review",
+      "needs_review": "Kræver gennemgang",
       "archived": "Archived"
     },
     "automationLevel": {
       "manual": "Manual",
       "assisted": "Assisted",
-      "semi_automated": "Semi-automated",
+      "semi_automated": "Semi- automatiseret",
       "automated": "Automated"
     }
   },
   "resourceCapacityOperations": {
-    "title": "Resource Center",
-    "subtitle": "Organizational Resource Management & Capacity Intelligence — understand capacity before problems occur.",
-    "loading": "Preparing Resource Center",
+    "title": "Ressourcecenter",
+    "subtitle": "Organisatorisk ressourcestyring Kapacitet Intelligence forstå kapacitet, før problemer opstår.",
+    "loading": "Forberedelse af ressourcecenter",
     "back": "Back",
-    "principle": "Most operational problems are not caused by lack of work. They are caused by lack of visibility into capacity.",
-    "emptyState": "Resource Center data is unavailable.",
+    "principle": "De fleste driftsproblemer skyldes ikke mangel på arbejde, men manglende synlighed i kapaciteten.",
+    "emptyState": "Ressourcecenterdata er utilgængelige.",
     "tabs": {
       "overview": "Overview",
       "capacity": "Capacity",
@@ -6073,34 +6073,34 @@
       "reports": "Reports"
     },
     "overview": {
-      "totalResources": "Total resources",
-      "overloadedResources": "Overloaded resources",
-      "underutilizedResources": "Underutilized resources",
-      "openOverloads": "Open overloads",
-      "avgUtilization": "Avg utilization",
-      "availableCapacity": "Available capacity",
-      "forecastShortages": "Forecast shortages",
-      "activeAllocations": "Active allocations",
-      "highRiskProjects": "High-risk projects"
+      "totalResources": "Samlede ressourcer",
+      "overloadedResources": "Overbelastede ressourcer",
+      "underutilizedResources": "Ikke udnyttede midler",
+      "openOverloads": "Åbne overbelastninger",
+      "avgUtilization": "Udnyttelse af Avg",
+      "availableCapacity": "Disponibel kapacitet",
+      "forecastShortages": "Prognose @-@ mangel",
+      "activeAllocations": "Aktive tildelinger",
+      "highRiskProjects": "Højrisikoprojekter"
     },
     "sections": {
-      "overloadDetection": "Overload detection",
-      "underutilizationDetection": "Underutilization detection",
-      "skillMatching": "Skill-based resource matching",
-      "projectCapacity": "Project capacity management",
-      "executiveDashboard": "Executive resource dashboard",
-      "businessPacks": "Business Pack integration",
-      "companionAdvisor": "Companion resource advisor",
-      "audit": "Audit log"
+      "overloadDetection": "Påvisning af overbelastning",
+      "underutilizationDetection": "Påvisning af underudnyttelse",
+      "skillMatching": "Skill- baseret ressourcematching",
+      "projectCapacity": "Projektkapacitetsstyring",
+      "executiveDashboard": "Executive Resource instrumentbræt",
+      "businessPacks": "Integration af Business Packs",
+      "companionAdvisor": "Kompanions ressourcerådgiver",
+      "audit": "Revisionslog"
     },
     "actions": {
-      "refreshResources": "Refresh resources",
-      "generateCapacityReport": "Generate capacity report",
-      "generateCapacityForecast": "Generate capacity forecast"
+      "refreshResources": "Genopfrisk ressourcer",
+      "generateCapacityReport": "Generér kapacitetsrapport",
+      "generateCapacityForecast": "Generér kapacitetsprognose"
     },
     "healthStatus": {
       "healthy": "Healthy",
-      "at_risk": "At risk",
+      "at_risk": "I risiko",
       "overloaded": "Overloaded",
       "underutilized": "Underutilized"
     },
@@ -6343,35 +6343,35 @@
   },
   "checkoutVat": {
     "title": "Checkout",
-    "subtitle": "Confirm billing details and VAT before payment.",
-    "loading": "Preparing checkout",
+    "subtitle": "Bekræft fakturering og moms før betaling.",
+    "loading": "Klargøring af kontrol",
     "back": "Back",
-    "legalReviewBanner": "This checkout tax engine must be reviewed with accounting and legal before public launch.",
-    "customerType": "Customer type",
-    "privatePerson": "Private person",
+    "legalReviewBanner": "Denne udtjekningsskattemotor skal revideres med regnskab og juridisk før offentlig opsendelse.",
+    "customerType": "Kundetype",
+    "privatePerson": "Private",
     "business": "Business",
-    "companyName": "Company name",
-    "organizationNumber": "Organization number / VAT number",
+    "companyName": "Firmanavn",
+    "organizationNumber": "Organisationsnummer / momsnummer",
     "country": "Country",
-    "billingAddress": "Billing address",
-    "billingEmail": "Billing email",
+    "billingAddress": "Fakturaadresse",
+    "billingEmail": "Afbildning af e- mail",
     "reference": "Reference",
-    "purchaseOrder": "Purchase order number",
+    "purchaseOrder": "Købsordrenummer",
     "subtotal": "Subtotal",
     "vat": "VAT",
     "total": "Total",
-    "reverseChargeNote": "Reverse charge. VAT to be accounted for by the customer.",
-    "confirmPurchase": "Confirm purchase",
-    "continueToPayment": "Continue to payment",
+    "reverseChargeNote": "Omvendt gebyr. moms, der skal bogføres af kunden.",
+    "confirmPurchase": "Bekræft køb",
+    "continueToPayment": "Fortsætte med at betale",
     "validating": "Validating…",
-    "validationValid": "Business number verified.",
-    "invalidBusinessNumber": "Invalid business number. You will be charged standard VAT unless a valid number is provided.",
-    "invalidEuVatNumber": "Invalid VAT number. Standard VAT will be added unless a valid VAT number is provided.",
-    "validationUnavailable": "Validation service is temporarily unavailable. Standard VAT will be applied.",
-    "productType": "Product",
-    "paymentProvider": "Payment provider",
-    "requiredField": "Required field",
-    "businessNumberRequired": "Business number is required for business customers."
+    "validationValid": "Forretningsnummer verificeret.",
+    "invalidBusinessNumber": "Ugyldigt forretningsnummer. Du vil blive opkrævet standardmoms, medmindre et gyldigt nummer er angivet.",
+    "invalidEuVatNumber": "Ugyldigt momsnummer. Fast moms vil blive tilføjet, medmindre der er angivet et gyldigt momsnummer.",
+    "validationUnavailable": "Valideringstjenesten er midlertidigt utilgængelig.",
+    "productType": "Produkt",
+    "paymentProvider": "Betalingstjenesteudbyder",
+    "requiredField": "Krævet felt",
+    "businessNumberRequired": "Forretningsnummer er påkrævet for business customer."
   },
   "organizationAccessApproval": {
     "title": "Godkendelse af organisationstilgang",

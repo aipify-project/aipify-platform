@@ -41,6 +41,26 @@ test("deleting an English source key as well as both translations fails", () => 
   assert.match(compare(previous, fixture(["one"], ["one"])).join("\n"), /Removed dictionary key.*two/);
 });
 
+test("an obsolete locale leaf may become the English nested object", () => {
+  const nested = (en: Record<string, unknown>, no: Record<string, unknown>): Catalogs =>
+    new Map([
+      [`en/${file}`, new Map(Object.entries(en).flatMap(([key, value]) =>
+        value && typeof value === "object" && !Array.isArray(value)
+          ? Object.entries(value as Record<string, string>).map(([child, text]) => [`${key}.${child}`, text])
+          : [[key, value]]))],
+      [`no/${file}`, new Map(Object.entries(no).flatMap(([key, value]) =>
+        value && typeof value === "object" && !Array.isArray(value)
+          ? Object.entries(value as Record<string, string>).map(([child, text]) => [`${key}.${child}`, text])
+          : [[key, value]]))],
+    ]);
+  const previous = nested({ inviteTeam: { title: "Invite team" } }, { inviteTeam: "Invite additional team members." });
+  const current = nested({ inviteTeam: { title: "Invite team" } }, { inviteTeam: { title: "Inviter teamet" } });
+  assert.deepEqual(compare(previous, current), []);
+  const incomplete = nested({ inviteTeam: { title: "Invite team" } }, { inviteTeam: { title: "Inviter teamet" } });
+  incomplete.get(`no/${file}`)!.delete("inviteTeam.title");
+  assert.match(compare(previous, incomplete).join("\n"), /New missing key|Removed dictionary key/);
+});
+
 test("missing locale or split fails", () => {
   const previous = fixture(["one"], ["one"]);
   const current = new Map(previous);

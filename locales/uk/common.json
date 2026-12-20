@@ -1,39 +1,39 @@
 {
   "appName": "Aipify",
-  "save": "Save",
-  "cancel": "Cancel",
-  "loading": "Updating operational overview…",
-  "getStarted": "Get Started",
-  "bookDemo": "Book a Demo",
-  "login": "Login",
+  "save": "Зберегти",
+  "cancel": "Скасувати",
+  "loading": "Оновлення операційного огляду…",
+  "getStarted": "Почати",
+  "bookDemo": "Замовити демо",
+  "login": "Увійти",
   "loadingLanguage": {
     "executive": {
-      "briefing": "Preparing executive briefing…",
-      "overview": "Updating operational overview…",
-      "insights": "Synchronizing organizational insights…",
-      "intelligence": "Refreshing executive intelligence…",
-      "priorities": "Preparing today's priorities…"
+      "briefing": "Підготовка виконавчого брифінгу…",
+      "overview": "Оновлення операційного огляду…",
+      "insights": "Синхронізація відомостей про організацію…",
+      "intelligence": "Оновлення виконавчої аналітики…",
+      "priorities": "Підготовка сьогоднішніх пріоритетів…"
     },
     "operations": {
-      "operationalData": "Gathering operational data…",
-      "pendingActivities": "Reviewing pending activities…",
-      "workflows": "Synchronizing approved workflows…",
-      "activityStatus": "Updating business activity status…"
+      "operationalData": "Збір операційних даних…",
+      "pendingActivities": "Перегляд очікуваних дій…",
+      "workflows": "Синхронізація затверджених робочих процесів…",
+      "activityStatus": "Оновлення статусу ділової активності…"
     },
     "security": {
-      "securityPosture": "Verifying security posture…",
-      "compliance": "Reviewing compliance indicators…",
-      "governance": "Updating governance insights…"
+      "securityPosture": "Перевірка стану безпеки…",
+      "compliance": "Перегляд показників відповідності…",
+      "governance": "Оновлення відомостей про управління…"
     },
     "companion": {
-      "workspace": "Aipify is preparing your workspace…",
-      "priorities": "Reviewing your organization's priorities…",
-      "recommendations": "Preparing recommendations…"
+      "workspace": "Aipify готує ваш робочий простір…",
+      "priorities": "Перегляд пріоритетів організації…",
+      "recommendations": "Підготовка рекомендацій…"
     },
     "commerce": {
-      "commerceIntelligence": "Updating commerce intelligence…",
-      "performance": "Reviewing performance indicators…",
-      "marketInsights": "Synchronizing market insights…"
+      "commerceIntelligence": "Оновлення комерційної аналітики…",
+      "performance": "Перегляд показників ефективності…",
+      "marketInsights": "Синхронізація ринкових відомостей…"
     }
   },
   "loadingState": {
@@ -62,6 +62,185 @@
         "message": "Ця область для організацій з активною комерційною ліцензією Sales Partner. Відкрийте магазин Sales Partner, щоб переглянути плани, або поверніться до робочого простору, якщо ліцензія ще активується.",
         "primaryLabel": "Переглянути плани Sales Partner",
         "secondaryLabel": "Повернутися до панелі"
+      },
+      "forbidden": {
+        "title": "Доступ заборонено",
+        "message": "У вас немає дозволу переглядати цю область.",
+        "primaryLabel": "Перейти до входу",
+        "secondaryLabel": "Назад до Aipify"
+      },
+      "not_found": {
+        "title": "Сторінку не знайдено",
+        "message": "Сторінка, яку ви шукаєте, могла бути переміщена, змінена або більше не існує.",
+        "primaryLabel": "Перейти на головну Aipify",
+        "secondaryLabel": "Відвідати Центр знань"
+      },
+      "unauthorized_panel": {
+        "title": "Потрібен доступ адміністратора",
+        "message": "Для доступу до цієї області потрібні права адміністратора. Зверніться до адміністратора організації, якщо вважаєте, що це помилка.",
+        "primaryLabel": "Повернутися до огляду",
+        "secondaryLabel": "Повернутися до огляду"
+      },
+      "growth_partner_required": {
+        "title": "Потрібен обліковий запис Growth Partner",
+        "message": "Для доступу до цієї області потрібен затверджений обліковий запис Growth Partner. Станьте сертифікованим Aipify Growth Partner і отримайте доступ до партнерських інструментів, комісій, навчання, керування лідами та бізнес-ресурсів.",
+        "primaryLabel": "Зареєструвати обліковий запис Growth Partner",
+        "secondaryLabel": "Повернутися до огляду"
+      },
+      "business_pack_required": {
+        "title": "Потрібен Business Pack",
+        "message": "Ця область потребує активного Business Pack для вашої організації. Увімкніть пакет у керуванні модулями, щоб продовжити.",
+        "primaryLabel": "Переглянути Business Packs",
+        "secondaryLabel": "Повернутися до огляду"
+      },
+      "professional_plan_required": {
+        "title": "Потрібен план Professional",
+        "message": "Ця область потребує плану Professional або вищого. Оновіть підписку, щоб розблокувати цю можливість.",
+        "primaryLabel": "Оновити план",
+        "secondaryLabel": "Повернутися до огляду"
+      },
+      "enterprise_access_required": {
+        "title": "Потрібен доступ Enterprise",
+        "message": "Ця область доступна на планах Enterprise. Оновіть до Enterprise, щоб отримати розширені організаційні можливості.",
+        "primaryLabel": "Оновити до Enterprise",
+        "secondaryLabel": "Повернутися до огляду"
+      },
+      "administrator_access_required": {
+        "title": "Потрібен доступ адміністратора",
+        "message": "Для доступу до цієї області потрібні права адміністратора. Зверніться до адміністратора організації, якщо вважаєте, що це помилка.",
+        "primaryLabel": "Повернутися до огляду",
+        "secondaryLabel": "Повернутися до огляду"
+      },
+      "executive_access_required": {
+        "title": "Потрібен виконавчий доступ",
+        "message": "Ця область призначена для виконавчих ролей у вашій організації. Зверніться до адміністратора, якщо вам потрібен доступ.",
+        "primaryLabel": "Повернутися до огляду",
+        "secondaryLabel": "Повернутися до огляду"
+      },
+      "platform_required": {
+        "title": "Потрібен доступ до Platform",
+        "message": "Ця область доступна лише авторизованим користувачам Aipify Platform.",
+        "primaryLabel": "Перейти до входу",
+        "secondaryLabel": "Назад до Aipify"
+      },
+      "super_admin_required": {
+        "title": "Потрібен доступ Super Admin",
+        "message": "Ця область обмежена авторизованими системними адміністраторами Aipify Group AS.",
+        "primaryLabel": "Перейти до входу",
+        "secondaryLabel": "Назад до Aipify"
+      },
+      "app_required": {
+        "title": "Потрібен доступ до APP",
+        "message": "Ця область належить організації-клієнту Aipify. Увійдіть з авторизованим обліковим записом.",
+        "primaryLabel": "Перейти до входу",
+        "secondaryLabel": "Назад до Aipify"
+      },
+      "subscription_required": {
+        "title": "Потрібна підписка",
+        "message": "Ця організація потребує активної підписки для доступу до операційних функцій.",
+        "primaryLabel": "Поновити підписку",
+        "secondaryLabel": "Розрахунки"
+      },
+      "suspended_account": {
+        "title": "Потрібна підписка",
+        "message": "Цю організацію призупинено, оскільки підписка потребує уваги. Розрахунки, рахунки та підтримка залишаються доступними.",
+        "primaryLabel": "Поновити підписку",
+        "secondaryLabel": "Звʼязатися з підтримкою"
+      },
+      "cancelled_account": {
+        "title": "Обліковий запис скасовано",
+        "message": "Підписку цієї організації скасовано. Зверніться до підтримки, якщо потрібно відновити доступ.",
+        "primaryLabel": "Звʼязатися з підтримкою",
+        "secondaryLabel": "Назад до Aipify"
+      }
+    },
+    "backToAipify": "Назад до Aipify",
+    "goToLogin": "Перейти до входу",
+    "goToHome": "Перейти на головну Aipify",
+    "knowledgeCenter": "Відвідати Центр знань",
+    "contactSupport": "Звʼязатися з підтримкою",
+    "becomeGrowthPartner": "Стати Growth Partner",
+    "registerGrowthPartnerAccount": "Зареєструвати обліковий запис Growth Partner",
+    "returnToDashboard": "Повернутися до огляду",
+    "viewBusinessPacks": "Переглянути Business Packs",
+    "upgradePlan": "Оновити план",
+    "upgradeToEnterprise": "Оновити до Enterprise",
+    "renewSubscription": "Поновити підписку",
+    "billing": "Розрахунки",
+    "invoices": "Рахунки",
+    "verificationRequired": "Потрібна перевірка"
+  },
+  "humanVerification": {
+    "title": "Швидка перевірка",
+    "description": "Виконайте цю коротку перевірку, щоб продовжити.",
+    "prompt": "Підготовка перевірки безпеки…",
+    "selectMatching": "Виберіть відповідний символ",
+    "verified": "Перевірку завершено",
+    "failed": "Перевірка не вдалася. Спробуйте ще раз.",
+    "required": "Перед надсиланням потрібна перевірка.",
+    "refresh": "Нове завдання",
+    "shapes": {
+      "diamond": "Вибрати ромб",
+      "circle": "Вибрати коло",
+      "triangle": "Вибрати трикутник",
+      "square": "Вибрати квадрат",
+      "star": "Вибрати зірку"
+    }
+  },
+  "status": {
+    "completed": "Завершено",
+    "notAllowed": "Не дозволено",
+    "needsAttention": "Потребує уваги",
+    "information": "Інформація",
+    "restricted": "Обмежений доступ",
+    "verified": "Перевірено",
+    "waiting": "Очікування",
+    "semantic": {
+      "lifecycle": {
+        "active": "Активна",
+        "inactive": "Неактивний",
+        "enabled": "Увімкнено",
+        "disabled": "Вимкнено",
+        "paused": "Призупинено",
+        "archived": "Архівоване"
+      },
+      "severity": {
+        "critical": "Критично",
+        "high": "Високий ризик",
+        "medium": "Середній ризик",
+        "low": "Низький ризик",
+        "info": "Інформація"
+      },
+      "workflow": {
+        "open": "Відкрити",
+        "pending": "Очікує",
+        "inProgress": "В процесі",
+        "awaitingApproval": "Очікує на схвалення",
+        "completed": "Завершено",
+        "cancelled": "Скасована",
+        "blocked": "Заблоковано",
+        "overdue": "Прострочені"
+      },
+      "health": {
+        "healthy": "Здорово",
+        "good": "Добре",
+        "moderate": "Помірно",
+        "poor": "Погано",
+        "criticalHealth": "Критичний стан",
+        "unknown": "Невідомо"
+      },
+      "access": {
+        "verified": "Перевірено",
+        "restricted": "Обмежений доступ",
+        "notAllowed": "Не дозволено"
+      },
+      "a11y": {
+        "lifecycle": "Статус життєвого циклу: {{status}}",
+        "severity": "Рівень ризику: {{status}}",
+        "workflow": "Стан робочого процесу: {{status}}",
+        "health": "Статус стану: {{status}}",
+        "organizationalHealth": "Стан організації: {{status}}",
+        "access": "Статус доступу: {{status}}"
       }
     }
   }
