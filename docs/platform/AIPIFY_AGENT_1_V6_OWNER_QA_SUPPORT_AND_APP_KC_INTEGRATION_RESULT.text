@@ -1,0 +1,40 @@
+AIPIFY GROUP AS | AGENT 1 | 20.12.2026
+AIPIFY_AGENT_1_V6_OWNER_QA_SUPPORT_AND_APP_KC_INTEGRATION_RESULT
+Parent: AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
+
+OVERALL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+No Production SQL, no Production mail, no owner approval, no account cleanup.
+
+INTEGRATION REVIEW OF PR 1299
+Agent 3 ordinary support/knowledge code is the canonical consumer path.
+Agent 1 did not open a competing FAQ source.
+
+Blocking review findings repaired in this integration:
+- APP knowledge reader must not include marketing-public public_aipify articles.
+  Production published public_aipify rows include public web FAQ and commercial,
+  industry, lifecycle, and customer-operations help. Owner QA requires APP-audience
+  FAQ, not marketing-public FAQ.
+- /app/support/knowledge/[id] no longer prefers marketing public articles.
+- Support access candidate now keeps live suspended/cancelled/archived customer deny.
+- Support load error now offers retry and in-place Kompis help.
+
+PRODUCTION READ-ONLY FACTS
+- Pending seller application remains under review. Do not approve.
+- Support RPCs still call _apsr271_access_context -> _apsf260_require_app_access.
+- Pending seller has no subscription; license status is paused.
+- Eligible published APP FAQ: 3 classified app_customer faq_display articles
+  (EN 2 + SV 1). Norwegian APP FAQ is not published. Do not seed.
+- Unclassified published public_aipify leak count for the repaired filter: 0,
+  because marketing-public rows are excluded entirely.
+
+PROTECTED
+Staging SQL remains unapplied. YES tokens stay closed until owner YES.
+Support two-way LIVE and APP knowledge LIVE content remain blocked on those tokens.
+FAQ closure cannot be claimed while Norwegian published APP FAQ is empty.
+
+REMAINING
+Ordinary knowledge page still fail-closes until the reader SQL is applied.
+Support list/create remains fail-closed until the support-access SQL is applied.
+Authenticated Production owner test remains with the owner.
+V6 OVERALL_COMPLETE remains false.

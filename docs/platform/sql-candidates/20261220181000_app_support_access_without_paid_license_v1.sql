@@ -42,6 +42,9 @@ begin
   join public.companies co on co.id = c.company_id
   where c.id = v_org
     and co.is_platform = false
+    and lower(coalesce(c.status, 'active')) not in (
+      'suspended', 'cancelled', 'canceled', 'archived', 'purged', 'deleted', 'removed'
+    )
   limit 1;
 
   return v_company;
@@ -59,7 +62,9 @@ declare
   v_user public.users;
   v_res jsonb;
   v_company_id uuid;
+  v_customer_id uuid;
   v_organization_role text;
+  v_customer_status text;
   v_seller_company uuid;
   v_user_company uuid;
 begin
@@ -85,6 +90,7 @@ begin
 
   if v_res->>'resolution_state' = 'ready_candidate' then
     v_company_id := nullif(v_res->>'company_id', '')::uuid;
+    v_customer_id := nullif(v_res->>'customer_id', '')::uuid;
     v_organization_role := coalesce(
       nullif(v_res->>'organization_role', ''),
       public._apsf260_map_org_role(v_user.role)
@@ -102,11 +108,29 @@ begin
       v_company_id := v_user_company;
     end if;
 
-    v_organization_role := 'organization_member';
+    if v_company_id is not null then
+      select c.id
+      into v_customer_id
+      from public.customers c
+      where c.company_id = v_company_id
+      limit 1;
+    end if;
+
+    v_organization_role := public._apsf260_map_org_role(v_user.role);
   end if;
 
-  if v_company_id is null then
+  if v_company_id is null or v_customer_id is null then
     raise exception 'support_customer_link_missing';
+  end if;
+
+  select lower(coalesce(c.status, 'active'))
+    into v_customer_status
+  from public.customers c
+  where c.id = v_customer_id;
+
+  if v_customer_status is null
+     or v_customer_status in ('suspended', 'cancelled', 'canceled', 'archived', 'purged', 'deleted', 'removed') then
+    raise exception 'support_permission_denied';
   end if;
 
   return jsonb_build_object(
@@ -128,4 +152,4 @@ revoke all on function public._apsr271_access_context() from public, anon;
 grant execute on function public._apsr271_access_context() to authenticated;
 
 comment on function public._apsr271_access_context() is
-  'APP support access: authenticated customer or seller relation without a paid license gate. Own tickets unless org manager.';
+  'APP support access: authenticated customer or seller relation without a paid license gate. Own tickets unless org manager. Suspended customers remain denied.';

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SUPPORT_ASSISTANT_CONTEXT_STORAGE_KEY } from "@/lib/app-portal/support-assistant";
 import {
@@ -306,6 +307,9 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
           }
           primaryAction={{ label: labels.retry, onClick: () => void load() }}
         />
+        <div className="flex justify-center">
+          <HomeKompisHelpButton label={labels.askKompis} />
+        </div>
       </div>
     );
   }

@@ -1,4 +1,4 @@
-AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY GROUP AS | AGENT 3 + AGENT 1 INTEGRATION | 20.12.2026
 AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK
 STATUS: APPROVAL_READY · NOT APPLIED
 
@@ -16,55 +16,47 @@ YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING
 
 SUPPORT ACCESS ARTIFACTS
 1. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.sql
-   SHA256 46d5cdedbeb6b6d4ee26c2a13ad643004bbe4d6d97051d538169fc9a0533ef47
+   SHA256 9d7d043823395f104ba006e6e6545944187269e10e4224460cc7373593d551e3
 2. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.verify.sql
-   SHA256 3731e6e5fdfb4f9a4ab270e82f6c37df8f9581c345577fd1c48cc804ada2c780
+   SHA256 cebf163a3e400835bf9282c6b84f1c43c1dc33ea74a3552a37aff1902e68ba7e
 3. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.rollback.sql
    SHA256 3c63a5a56f3a28e8bc53e46d593730c1d00f7e70aa1f09a209e57b1454f14e62
 4. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.authz.sql
-   SHA256 62c3eb34f4607247c9a1ae3ff7e883ef93edb41464902580e093d14751c7160b
+   SHA256 1c9e74a2afec6d79372c2df879dbb31bec0efc7cc14ee4128cd3f69debb570ff
 
 APP KNOWLEDGE READER ARTIFACTS
 1. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.sql
-   SHA256 3bd15d7b30a5f9dbc54242df7b8443512a2036b2172d77725fa06404a6c9d3ae
+   SHA256 30d770609fe57f755c084ec81bfabcdf1b8aa484a54e67dbbd7f26e5d4b18ca5
 2. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.verify.sql
-   SHA256 ee860bc192aa98dbbda64022ae4fb267b26061721017da4324347a041337e4d3
+   SHA256 db0dca5dc33dda0ba798d049cfc0d8b1028c31a92a7b509d92e3120f799a47c2
 3. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.rollback.sql
-   SHA256 144266da3524a66a8c4c4c483452fcd9678676148013107d5c2797db2bc4ffd3
+   SHA256 d0bfe82ab8476c3102ab1fbe9ae7819626553d13cbe1fcc5129b77d9a16268d1
 4. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.authz.sql
-   SHA256 6855ecdf91c636bb67828d637eb743625062f67b8aeddb7bc7ace568d8fa894b
+   SHA256 6a2cd802d7b8a0e416773b91ede05d379062617f8c90311709b7515725c26dd7
 
 COMMIT
-SQL artifacts: 30334df27b40fdbb739d34bff862d502deacaa41
-https://github.com/aipify-project/aipify-platform/commit/30334df27b40fdbb739d34bff862d502deacaa41
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.verify.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.authz.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.verify.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.authz.sql
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_RESULT.text
-https://github.com/aipify-project/aipify-platform/blob/30334df27b40fdbb739d34bff862d502deacaa41/docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK.text
+SQL artifacts: PENDING_PUSH
+Direct GitHub commit and blob links will be pinned after the integration commit is pushed.
+Do not treat this pack as YES-ready until those links match the pushed hashes.
 
 SCOPE
 Support: replace _apsr271_access_context so customer-service list/create/get/reply
 no longer require a paid APP license. Keep own-ticket visibility unless org manager.
 Reuse ready customer tenant, or existing seller-profile organization/customer, or
-existing users.company_id. Do not create organizations or licenses. Do not widen
-_apsf260_require_app_access.
+existing users.company_id. Deny suspended/cancelled/archived customers.
+Do not create organizations or licenses. Do not widen _apsf260_require_app_access.
 
-APP Knowledge: add bounded published reader for app_customer and already-public
-general help. Exclude platform_admin and platform_support. No seed, no paid
-translation, no RLS widening, no worker/list/paid pack apply.
+APP Knowledge: add bounded published reader for classified APP-audience FAQ only
+(app_customer + faq_display). Exclude marketing-public public_aipify articles,
+platform_admin, platform_support, internal_only, and program-scoped articles.
+No seed, no paid translation, no RLS widening, no worker/list/paid pack apply.
 
 PREFLIGHT 20.12.2026
 - Production and Staging support context still call _apsf260_require_app_access
 - Paid APP access still requires active/grace license; missing subscription is paused
 - Support tickets require company_id
-- Production published articles 668; app_customer 3; public_aipify 662; platform_admin 3
-- Production published locales no 638 / en 8 / others 4–5
+- Production published articles 668; eligible APP FAQ 3; public_aipify 662; platform_admin 3
+- Production published APP-audience FAQ is EN 2 + SV 1; Norwegian APP FAQ is not yet published
 - Staging published articles 7
 - list_app_portal_published_knowledge absent on both environments
 - Seller profile organization maps to an existing customer; no fake org required
@@ -73,11 +65,11 @@ PREFLIGHT 20.12.2026
 
 APPLY ORDER
 1. Apply support access SQL on Staging after the exact token
-2. Run support verify SQL; all six flags true
+2. Run support verify SQL; all flags true, including suspended-customer deny
 3. Staging authenticated test: unpaid/pending account can list own cases; other tenant cases remain hidden
 4. Apply APP knowledge reader SQL on Staging after the exact token
-5. Run knowledge verify SQL; all flags true
-6. Staging authenticated APP knowledge page shows published locale-correct help
+5. Run knowledge verify SQL; all flags true, including APP-audience-only
+6. Staging authenticated APP knowledge page shows published locale-correct APP FAQ
 
 ROLLBACK
 Apply the matching rollback SQL. Existing tickets, articles, and paid APP access remain.

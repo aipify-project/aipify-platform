@@ -128,6 +128,7 @@ export type SupportRequestsLabels = {
   loadErrorSelection: string;
   loadErrorContract: string;
   retry: string;
+  askKompis: string;
   emptyTitle: string;
   emptyBody: string;
   emptyAction: string;

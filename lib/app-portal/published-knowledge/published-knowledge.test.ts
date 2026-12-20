@@ -40,6 +40,23 @@ const decision = readFileSync(
 );
 assert.match(decision, /_app_resolve_customer_tenant_for_auth/);
 assert.doesNotMatch(decision, /_apsf260_require_app_access\(\)/);
+assert.match(decision, /suspended/);
+
+const knowledgeSql = readFileSync(
+  join(process.cwd(), "docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.sql"),
+  "utf8",
+);
+assert.match(knowledgeSql, /app_customer/);
+assert.match(knowledgeSql, /faq_display/);
+assert.match(knowledgeSql, /classified/);
+assert.doesNotMatch(knowledgeSql, /public_aipify/);
+
+const articlePage = readFileSync(
+  join(process.cwd(), "app/app/support/knowledge/[id]/page.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(articlePage, /getPublicKnowledgeArticle|marketingArticle/);
+assert.match(articlePage, /renderAppPortalKnowledgePage/);
 
 for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   const dict = JSON.parse(

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
     const body = (await request.json()) as CreateBody;
     if (!body.title?.trim()) {
-      return NextResponse.json({ error: "title required" }, { status: 400 });
+      return NextResponse.json({ error: "title_required", error_code: "title_required" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("create_app_portal_support_request", {

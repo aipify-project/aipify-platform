@@ -2,9 +2,9 @@
 -- Task: AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
 -- Target: Staging auedugihkduoaikfusqe first (separate YES); Production only after Staging PASS
 -- Purpose: Bounded APP Knowledge Center reader over published Platform Knowledge Center
---          articles for app_customer and already-public general help.
--- Does NOT: seed FAQ, publish owner content, expose platform_admin articles, call paid
---           translation, or widen RLS on knowledge_evolution_articles.
+--          articles classified for the APP customer audience.
+-- Does NOT: seed FAQ, publish owner content, expose marketing-public or platform_admin
+--           articles, call paid translation, or widen RLS on knowledge_evolution_articles.
 -- Gate: exact owner YES token + SHA256. Do not apply from agent without YES PACK.
 
 create or replace function public._app_kc_audience_allowed(p_audiences text[])
@@ -12,8 +12,25 @@ returns boolean
 language sql
 immutable
 as $$
-  select coalesce(p_audiences, '{}'::text[]) && array['app_customer', 'public_aipify']::text[]
+  select coalesce(p_audiences, '{}'::text[]) @> array['app_customer']::text[]
     and not (coalesce(p_audiences, '{}'::text[]) && array['platform_admin', 'platform_support']::text[]);
+$$;
+
+create or replace function public._app_kc_article_eligible(
+  p_audiences text[],
+  p_classification text,
+  p_visibility text[],
+  p_program_scope text
+)
+returns boolean
+language sql
+immutable
+as $$
+  select public._app_kc_audience_allowed(p_audiences)
+    and coalesce(p_classification, '') = 'classified'
+    and coalesce(p_visibility, '{}'::text[]) @> array['faq_display']::text[]
+    and not (coalesce(p_visibility, '{}'::text[]) @> array['internal_only']::text[])
+    and nullif(trim(coalesce(p_program_scope, '')), '') is null;
 $$;
 
 create or replace function public._app_kc_require_authenticated_account()
@@ -64,7 +81,12 @@ begin
     select a.*
     from public.knowledge_evolution_articles a
     where a.workflow_status = 'published'
-      and public._app_kc_audience_allowed(a.audiences)
+      and public._app_kc_article_eligible(
+        a.audiences,
+        a.audience_classification_status,
+        a.visibility_purposes,
+        a.program_scope
+      )
   ),
   chosen as (
     select distinct on (coalesce(nullif(p.external_id, ''), p.id::text))
@@ -167,13 +189,23 @@ begin
     from public.knowledge_evolution_articles
     where id = v_ref::uuid
       and workflow_status = 'published'
-      and public._app_kc_audience_allowed(audiences);
+      and public._app_kc_article_eligible(
+        audiences,
+        audience_classification_status,
+        visibility_purposes,
+        program_scope
+      );
   else
     select * into v_src
     from public.knowledge_evolution_articles
     where slug = v_ref
       and workflow_status = 'published'
-      and public._app_kc_audience_allowed(audiences)
+      and public._app_kc_article_eligible(
+        audiences,
+        audience_classification_status,
+        visibility_purposes,
+        program_scope
+      )
     order by
       (lower(coalesce(locale, '')) = v_locale) desc,
       (lower(coalesce(locale, '')) = 'no') desc,
@@ -188,7 +220,12 @@ begin
   select * into v_art
   from public.knowledge_evolution_articles a
   where a.workflow_status = 'published'
-    and public._app_kc_audience_allowed(a.audiences)
+    and public._app_kc_article_eligible(
+      a.audiences,
+      a.audience_classification_status,
+      a.visibility_purposes,
+      a.program_scope
+    )
     and coalesce(nullif(a.external_id, ''), a.id::text)
       = coalesce(nullif(v_src.external_id, ''), v_src.id::text)
   order by
@@ -220,6 +257,7 @@ end;
 $$;
 
 revoke all on function public._app_kc_audience_allowed(text[]) from public, anon, authenticated;
+revoke all on function public._app_kc_article_eligible(text[], text, text[], text) from public, anon, authenticated;
 revoke all on function public._app_kc_require_authenticated_account() from public, anon, authenticated;
 revoke all on function public.list_app_portal_published_knowledge(text, text, text, integer, integer) from public, anon;
 revoke all on function public.get_app_portal_published_knowledge_article(text, text) from public, anon;

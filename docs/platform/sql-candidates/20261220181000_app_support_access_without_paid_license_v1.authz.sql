@@ -3,6 +3,8 @@
 select jsonb_build_object(
   'support_access_skips_license_gate',
     position('_apsf260_require_app_access' in pg_get_functiondef('public._apsr271_access_context()'::regprocedure)) = 0,
+  'support_access_denies_suspended_customer',
+    position('suspended' in pg_get_functiondef('public._apsr271_access_context()'::regprocedure)) > 0,
   'paid_app_access_still_requires_license',
     position('resolve_license_service_status' in pg_get_functiondef('public._apsf260_require_app_access()'::regprocedure)) > 0,
   'own_ticket_guard_preserved',

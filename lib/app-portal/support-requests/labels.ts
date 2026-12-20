@@ -14,6 +14,7 @@ export function buildSupportRequestsLabels(t: Translator): SupportRequestsLabels
     loadErrorSelection: t(`${p}.loadErrorSelection`),
     loadErrorContract: t(`${p}.loadErrorContract`),
     retry: t(`${p}.retry`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     emptyTitle: t(`${p}.emptyTitle`),
     emptyBody: t(`${p}.emptyBody`),
     emptyAction: t(`${p}.emptyAction`),
