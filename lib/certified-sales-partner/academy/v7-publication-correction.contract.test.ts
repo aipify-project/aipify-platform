@@ -88,6 +88,17 @@ assert.doesNotMatch(
 assert.match(authz, /v_after = v_mid/);
 assert.match(authz, /v7_authz_plan_refused_non_staging_or_question_drift/);
 assert.match(authz, /auth.uid\(\) is not distinct from v_learner/);
+assert.match(authz, /applied/);
+assert.match(authz, /registered/);
+assert.match(authz, /under_review/);
+assert.match(authz, /needs_information/);
+assert.match(authz, /invited/);
+assert.match(authz, /suspended/);
+assert.match(authz, /removed/);
+assert.match(authz, /v_mapped_learner/);
+assert.match(authz, /_ast284_current_user_id/);
+assert.doesNotMatch(authz, /set status = 'certification_required'/);
+assert.doesNotMatch(authz, /set status = 'inactive'/);
 assert.doesNotMatch(authz, /Replace the three jwt subjects/);
 assert.match(studio, /\/api\/academy-studio\/languages/);
 assert.doesNotMatch(studio, /LANGUAGES\.map/);
