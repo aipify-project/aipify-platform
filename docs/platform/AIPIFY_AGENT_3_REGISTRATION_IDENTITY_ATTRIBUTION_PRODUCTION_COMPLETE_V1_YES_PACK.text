@@ -6,6 +6,10 @@ Protected SQL is not applied to Production.
 Staging functional PASS is recorded for Seller Invite V2, Employee V3, Growth V3, and Free V4.1.
 This pack requests Production activation only. It authorizes neither Production SQL nor new protected SQL apply until the exact Production YES is given.
 
+Documentation commit: ecd565562d864dd2f31d99b7843b5030f98f6b2f
+RESULT: https://github.com/aipify-project/aipify-platform/blob/ecd565562d864dd2f31d99b7843b5030f98f6b2f/docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_RESULT.text
+YES pack: https://github.com/aipify-project/aipify-platform/blob/ecd565562d864dd2f31d99b7843b5030f98f6b2f/docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
+
 Free V4 remains Staging-failed and is not requested for Production.
 
 Apply order after exact Production YES:

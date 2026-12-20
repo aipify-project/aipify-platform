@@ -30,6 +30,7 @@ Free V4 candidate commit: a9c309e22d3bc8d4700d8b69e5208f76b77045bb
 Free V4.1 candidate commit: 5ce626fab24637388b40894676d1bbf2fb279c8b
 Protected Production SQL applied: none
 No live email, payment, or Production SQL.
+Documentation commit: ecd565562d864dd2f31d99b7843b5030f98f6b2f
 
 FROZEN PASSED CANDIDATES
 Seller Invite V2, Employee V3, and Growth V3 remain Staging functional PASS and were not reapplied.
