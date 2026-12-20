@@ -9,78 +9,56 @@ COUNTRY_GUIDANCE_CONNECTED_PASS=false
 PRODUCTION_DEPLOYED=true
 AUTHENTICATED_PRODUCTION_E2E=PENDING
 VISUAL_QA=PARTIAL
-STAGING_SQL_APPLIED=V2
+STAGING_SQL_APPLIED=V3
 STAGING_FUNCTIONAL_PASS=false
 V3_SOURCE_VALIDATED=true
-V3_STAGING_APPLIED=false
+V3_STAGING_APPLIED=true
+FREE_V3_STAGING_FUNCTIONAL_PASS=false
+EMPLOYEE_V3_STAGING_FUNCTIONAL_PASS=true
+GROWTH_V3_STAGING_FUNCTIONAL_PASS=true
+SELLER_INVITE_V2_STAGING_FUNCTIONAL_PASS=true
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 CI success, HTTP 200, and deployment Ready are not functional completion.
 
 CURRENT RELEASE
-origin/main at V3 source start: c628f92b1738884fccc00ad2dc0623493f805799
 Approved V2 candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
+V3 candidate commit: a2abcb3ad2e2844175dd99c7e036267299887d77
 Protected Production SQL applied: none
 No live email, payment, or Production SQL.
-V3 candidate commit: a2abcb3ad2e2844175dd99c7e036267299887d77
-No V3 SQL applied. This continuation had no Staging YES for V3.
 
-STAGING V2 RESULT PRESERVED
-Owner Staging YES 20.12.2026 applied the four V2 candidates.
-Seller Invite V2 functional PASS is preserved. That candidate is not rewritten.
-Free V2, Employee V2, and Growth V2 remain applied on Staging and remain functionally failed against owner requirements.
-Production remains unapplied.
+STAGING V3 APPLY
+Owner Staging YES 20.12.2026 applied Free V3, Employee V3, and Growth V3 in that order from commit a2abcb3ad.
+Seller Invite V2 was not reapplied. Staging confirm still PASS for email bind, accept, and replay.
+Verify files passed for all three V3 candidates.
+Production read-only probe after apply: ensure, growth list, employee accept, and lifecycle helper remain absent.
 
-V3 SOURCE CORRECTIONS
-Shared lifecycle coordination with Agent 2:
-- Customer-relation deny reuses the Agent 2 APP deny list from public._apsf260_require_app_access: suspended, cancelled, canceled, archived, purged, deleted, removed.
-- paused remains billing pause and is not an administrative deny.
-- Account authorization reuses public._irp_user_account_ok, which requires users.account_status = active.
-
+STAGING V3 FUNCTIONAL RESULT
 1. Free license V3
-Prepared, not applied.
-Existing website_kompis rows are returned unchanged. Login no longer rewrites licensed, enabled, status, plan, plan_state, or quota.
-Free is inserted only when an operating customer has no website_kompis row and no commercial subscription.
-Paid, trial, and Lifetime subscriptions are preserved and do not receive an invented Free license.
-Disabled, revoked-like, suspended, archived, cancelled, and deleted relations are not restored.
+Newly created Staging customers without a website_kompis row receive a real active Free license: plan free, plan_state active, quota 150, licensed and enabled, no subscription, no domain, no organization number, and no invented My Company name.
+Replay keeps the same customer and license. Quota 12/138 is preserved. Paid, trial, and Lifetime entitlements are preserved. Disabled, suspended, and cancelled module rows are not re-enabled. Archived, cancelled, deleted, removed, and suspended customers return customer_not_active. Seller-only intent is skipped. Unauthorized account_status is blocked.
+Existing uninitialized website_kompis rows are not provisioned. First login returns preserved_existing and leaves plan, plan_state, and quota empty. This includes a Production-like row that is already enabled and licensed with a null plan. Production currently has two active-customer website_kompis rows with a null plan; one of those also has a commercial subscription that must stay preserved.
+Free V3 therefore fails the owner requirement for actual Free provisioning of existing uninitialized module rows. FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false.
 
 2. Employee invitations V3
-Prepared, not applied.
-Accept reuses _irp_user_account_ok and blocks unauthorized account statuses.
-Staging parity restores Production helper tables required by employee foreign keys, Production indexes, service_role DML grants, and RLS.
-No parallel employee tables.
+Staging schema now matches Production for helper tables, indexes, foreign keys, RLS, empty policies, and postgres/service_role DML grants. anon and authenticated have no table grants.
+Accept reuses _irp_user_account_ok. Suspended, locked, and deleted account_status return account_not_authorized and leave the invitation pending. Wrong email, expiry, missing home-company provision, home-company preserve, and suspended membership protection PASS.
 
 3. Growth recommendations V3
-Prepared, not applied.
-Customer eligibility reuses the Agent 2 deny helper and account authorization.
-Archived and ineligible customers do not receive customer-only cards.
-V2 customer, trial, seller, language, country, and publication targeting remain.
-
-Ordinary code:
-APP growth audience no longer treats every non-seller as a customer.
-Denied customer status from the Free status reader is excluded from customer-only cards.
-
-SOURCE VALIDATION
-- lib/registration/direct-free-customer.contract.test.ts passed
-- lib/app-growth/published-content.test.ts passed
-- Read-only Staging/Production probe: _irp_user_account_ok, _apsf260_require_app_access, and lifecycle writer present on both. Production helper tables present. Staging helper tables absent, which V3 creates only when absent.
-- Unrelated CI and deployment tests were not repeated.
+Unauthenticated callers are denied. Customer, trial, and seller targeting PASS. Language mismatch hides English cards. Unpublished and expired cards stay hidden. Archived customers and unauthorized accounts receive no customer-only cards. Identities with no customer or seller relationship receive no cards.
 
 JOURNEY MATRIX
-Unchanged from the V2 Staging functional RESULT until V3 Staging YES, apply, and retest.
-OVERALL_COMPLETE remains false.
+Production journeys remain unverified. OVERALL_COMPLETE remains false.
 FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false.
 
 PROTECTED
 YES pack:
 docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
-V3 Staging YES is requested for Free, Employee, and Growth only.
-Seller Invite V2 is not re-requested.
+V3 Staging YES has been used. No consolidated Production YES pack is issued because Free V3 did not reach functional PASS.
+Seller Invite V2 Staging PASS is preserved.
 No Production YES.
 
 REMAINING OWNER YES
-- YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V3 Staging first
-- YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V3 Staging first
-- YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V3 Staging first
-- Production YES only after Staging V3 functional PASS
+- Corrected Free candidate after Staging uninitialized-module failure
+- Production YES only after Staging functional PASS for all four candidates
 - Seller Invite V2 Production YES only after the remaining packs also pass Staging
