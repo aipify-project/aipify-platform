@@ -91,8 +91,9 @@ const materials = readFileSync(
   join(process.cwd(), "app/api/app/sales-partner/materials/route.ts"),
   "utf8",
 );
-assert.match(materials, /tenant_materials_unconfigured/);
+assert.match(materials, /tenant_materials_unconfigured|tenant_materials_core/);
 assert.match(materials, /tenant_commercial/);
+assert.match(materials, /list_sales_partner_merchant_materials/);
 
 const invite = readFileSync(
   join(process.cwd(), "app/api/app/sales-partner/sellers/invite/route.ts"),

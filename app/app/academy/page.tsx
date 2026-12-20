@@ -90,6 +90,7 @@ export default async function AcademyPage() {
             overviewTitle: t(`${p}.overviewTitle`),
             overviewBody: t(`${p}.overviewBody`),
             continueLearning: t(`${p}.continueLearning`),
+            continueCourse: t(`${p}.continueCourse`),
             getStarted: t(`${p}.getStarted`),
             askKompis: t(`${p}.askKompis`),
             kompisPrompt: t(`${p}.kompisPrompt`),

@@ -11736,6 +11736,25 @@
       "general": "Allmänt lärande",
       "certification": "Certifieringskurs"
     },
-    "audienceBoth": "APP-kunder och säljare"
+    "searchCourses": "Sök kurser",
+    "filterAllStatuses": "Alla statusar",
+    "editCourse": "Redigera kurs",
+    "saveCourse": "Spara kurs",
+    "previewCourse": "Förhandsgranska kurs",
+    "saved": "Kursen är sparad.",
+    "saveFailed": "Kursen kunde inte sparas. Försök igen.",
+    "unpublishCourse": "Dra tillbaka",
+    "unpublishUnavailable": "Tillbakadragning är inte tillgänglig förrän publiceringskontrollerna i Academy är aktiverade.",
+    "openCertificates": "Öppna certifikat",
+    "openMaterials": "Öppna materialbiblioteket",
+    "coursesEmptySearch": "Inga kurser matchar sökningen.",
+    "descriptionLabel": "Beskrivning",
+    "audienceBoth": "APP-kunder och säljare",
+    "editCategory": "Redigera kategori",
+    "archiveCategory": "Arkivera kategori",
+    "categorySaved": "Kategorin är sparad.",
+    "categoryArchived": "Kategorin är arkiverad.",
+    "archiveCourse": "Arkivera kurs",
+    "courseArchived": "Kursen är arkiverad."
   }
 }

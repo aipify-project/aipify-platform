@@ -11736,6 +11736,25 @@
       "general": "Загальне навчання",
       "certification": "Курс сертифікації"
     },
-    "audienceBoth": "Клієнти APP і продавці"
+    "searchCourses": "Пошук курсів",
+    "filterAllStatuses": "Усі статуси",
+    "editCourse": "Редагувати курс",
+    "saveCourse": "Зберегти курс",
+    "previewCourse": "Переглянути курс",
+    "saved": "Курс збережено.",
+    "saveFailed": "Не вдалося зберегти курс. Спробуйте ще раз.",
+    "unpublishCourse": "Зняти з публікації",
+    "unpublishUnavailable": "Зняття з публікації недоступне, доки не ввімкнено керування публікацією Academy.",
+    "openCertificates": "Відкрити сертифікати",
+    "openMaterials": "Відкрити бібліотеку матеріалів",
+    "coursesEmptySearch": "Жоден курс не відповідає пошуку.",
+    "descriptionLabel": "Опис",
+    "audienceBoth": "Клієнти APP і продавці",
+    "editCategory": "Редагувати категорію",
+    "archiveCategory": "Архівувати категорію",
+    "categorySaved": "Категорію збережено.",
+    "categoryArchived": "Категорію архівовано.",
+    "archiveCourse": "Архівувати курс",
+    "courseArchived": "Курс архівовано."
   }
 }

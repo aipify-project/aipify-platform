@@ -1,0 +1,760 @@
+-- CANDIDATE ONLY — not applied without owner YES naming this V6 pack.
+-- Purpose: install missing Academy Studio publication objects on Production
+-- (and remain idempotent on Staging): categories, learner catalog, enroll,
+-- complete, internal publication notify, unpublish/archive, category edit.
+-- Does NOT rewrite get_academy_dashboard, exam sessions, dual-gate, or
+-- canonical questions. Does NOT seed courses. Does NOT reapply V2/V3/combined.
+
+do $preflight$
+begin
+  if to_regclass('public.academy_studio_courses') is null
+     or to_regclass('public.academy_studio_modules') is null
+     or to_regclass('public.presence_notifications') is null
+     or to_regclass('public.customers') is null
+     or to_regclass('public.users') is null
+     or to_regclass('public.organization_users') is null
+     or to_regprocedure('public._ast284_require_studio_write()') is null
+     or to_regprocedure('public._ast284_require_platform_admin()') is null
+     or to_regprocedure('public._ast284_require_super_admin()') is null
+     or to_regprocedure('public._ast284_caller_company_organization_id()') is null then
+    raise exception 'academy_v6_publication_missing_parents' using errcode = 'P0001';
+  end if;
+end
+$preflight$;
+
+create table if not exists public.academy_studio_categories (
+  id uuid primary key default gen_random_uuid(),
+  scope text not null check (scope in ('platform', 'company')),
+  organization_id uuid,
+  title text not null,
+  description text not null default '',
+  sort_order integer not null default 0,
+  status text not null default 'active' check (status in ('active', 'archived')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create unique index if not exists academy_studio_categories_scope_title_uidx
+  on public.academy_studio_categories (
+    scope,
+    coalesce(organization_id, '00000000-0000-0000-0000-000000000000'::uuid),
+    lower(btrim(title))
+  )
+  where status = 'active';
+
+alter table public.academy_studio_courses
+  add column if not exists category_id uuid references public.academy_studio_categories (id);
+
+alter table public.academy_studio_courses
+  drop constraint if exists academy_studio_courses_audience_check;
+alter table public.academy_studio_courses
+  add constraint academy_studio_courses_audience_check
+  check (
+    audience in (
+      'growth_partners', 'customers', 'enterprise_administrators',
+      'internal_employees', 'support_teams', 'growth_partner_managers', 'both'
+    )
+  );
+
+create table if not exists public.academy_studio_course_progress (
+  id uuid primary key default gen_random_uuid(),
+  course_id uuid not null references public.academy_studio_courses (id) on delete cascade,
+  user_id uuid not null,
+  status text not null default 'in_progress' check (status in ('enrolled', 'in_progress', 'completed')),
+  progress_pct integer not null default 0,
+  started_at timestamptz,
+  completed_at timestamptz,
+  updated_at timestamptz not null default now(),
+  unique (course_id, user_id)
+);
+
+alter table public.academy_studio_categories enable row level security;
+alter table public.academy_studio_course_progress enable row level security;
+revoke all on public.academy_studio_categories from public, anon, authenticated;
+revoke all on public.academy_studio_course_progress from public, anon, authenticated;
+
+create or replace function public._academy_v2_caller_organization_id()
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+begin
+  begin
+    v_org := public._app_active_organization_id_for_auth();
+  exception when others then
+    v_org := null;
+  end;
+  if v_org is not null then
+    return v_org;
+  end if;
+  begin
+    v_org := public._presence_tenant_for_auth();
+  exception when others then
+    v_org := null;
+  end;
+  return v_org;
+end;
+$$;
+
+create or replace function public.list_academy_studio_categories(p_surface text default 'platform')
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+  v_rows jsonb;
+begin
+  if auth.uid() is null then
+    return jsonb_build_object('categories', '[]'::jsonb);
+  end if;
+
+  if p_surface in ('platform', 'super') then
+    if p_surface = 'super' then
+      perform public._ast284_require_super_admin();
+    else
+      perform public._ast284_require_platform_admin();
+    end if;
+    select coalesce(jsonb_agg(jsonb_build_object(
+      'id', c.id, 'title', c.title, 'description', c.description, 'sort_order', c.sort_order
+    ) order by c.sort_order, c.title), '[]'::jsonb)
+    into v_rows
+    from public.academy_studio_categories c
+    where c.scope = 'platform' and c.status = 'active';
+  else
+    v_org := public._ast284_caller_company_organization_id();
+    if v_org is null then
+      return jsonb_build_object('categories', '[]'::jsonb);
+    end if;
+    select coalesce(jsonb_agg(jsonb_build_object(
+      'id', c.id, 'title', c.title, 'description', c.description, 'sort_order', c.sort_order
+    ) order by c.sort_order, c.title), '[]'::jsonb)
+    into v_rows
+    from public.academy_studio_categories c
+    where c.scope = 'company'
+      and c.organization_id = v_org
+      and c.status = 'active';
+  end if;
+
+  return jsonb_build_object('categories', coalesce(v_rows, '[]'::jsonb));
+end;
+$$;
+
+create or replace function public.upsert_academy_studio_category(
+  p_surface text,
+  p_title text,
+  p_description text default ''
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+  v_id uuid;
+  v_title text := btrim(coalesce(p_title, ''));
+begin
+  if auth.uid() is null then
+    raise exception 'Unauthorized';
+  end if;
+  if v_title = '' then
+    return jsonb_build_object('ok', false, 'error', 'title_required');
+  end if;
+
+  perform public._ast284_require_studio_write();
+
+  if p_surface in ('platform', 'super') then
+    select id into v_id
+    from public.academy_studio_categories
+    where scope = 'platform'
+      and organization_id is null
+      and lower(btrim(title)) = lower(v_title)
+      and status = 'active'
+    limit 1;
+    if v_id is null then
+      insert into public.academy_studio_categories (scope, organization_id, title, description)
+      values ('platform', null, v_title, coalesce(p_description, ''))
+      returning id into v_id;
+    else
+      update public.academy_studio_categories
+      set description = coalesce(p_description, description), updated_at = now()
+      where id = v_id;
+    end if;
+  else
+    v_org := public._ast284_caller_company_organization_id();
+    if v_org is null then
+      raise exception 'Not authorized';
+    end if;
+    select id into v_id
+    from public.academy_studio_categories
+    where scope = 'company'
+      and organization_id = v_org
+      and lower(btrim(title)) = lower(v_title)
+      and status = 'active'
+    limit 1;
+    if v_id is null then
+      insert into public.academy_studio_categories (scope, organization_id, title, description)
+      values ('company', v_org, v_title, coalesce(p_description, ''))
+      returning id into v_id;
+    else
+      update public.academy_studio_categories
+      set description = coalesce(p_description, description), updated_at = now()
+      where id = v_id;
+    end if;
+  end if;
+
+  return jsonb_build_object('ok', true, 'id', v_id, 'title', v_title);
+end;
+$$;
+
+create or replace function public.update_academy_studio_category(
+  p_surface text,
+  p_category_id uuid,
+  p_title text,
+  p_description text default '',
+  p_sort_order integer default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+  v_category public.academy_studio_categories;
+  v_title text := btrim(coalesce(p_title, ''));
+begin
+  if auth.uid() is null then
+    raise exception 'Unauthorized';
+  end if;
+  if v_title = '' then
+    return jsonb_build_object('ok', false, 'error', 'title_required');
+  end if;
+  perform public._ast284_require_studio_write();
+  select * into v_category from public.academy_studio_categories where id = p_category_id and status = 'active';
+  if v_category.id is null then
+    return jsonb_build_object('ok', false, 'error', 'category_unavailable');
+  end if;
+
+  if p_surface in ('platform', 'super') then
+    if v_category.scope <> 'platform' then
+      return jsonb_build_object('ok', false, 'error', 'category_scope_mismatch');
+    end if;
+  else
+    v_org := public._ast284_caller_company_organization_id();
+    if v_org is null
+       or v_category.scope <> 'company'
+       or v_category.organization_id is distinct from v_org then
+      raise exception 'Not authorized';
+    end if;
+  end if;
+
+  update public.academy_studio_categories
+  set title = v_title,
+      description = coalesce(p_description, ''),
+      sort_order = coalesce(p_sort_order, sort_order),
+      updated_at = now()
+  where id = p_category_id;
+
+  return jsonb_build_object('ok', true, 'id', p_category_id, 'title', v_title);
+end;
+$$;
+
+create or replace function public.archive_academy_studio_category(
+  p_surface text,
+  p_category_id uuid
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+  v_category public.academy_studio_categories;
+begin
+  if auth.uid() is null then
+    raise exception 'Unauthorized';
+  end if;
+  perform public._ast284_require_studio_write();
+  select * into v_category from public.academy_studio_categories where id = p_category_id;
+  if v_category.id is null then
+    return jsonb_build_object('ok', false, 'error', 'category_unavailable');
+  end if;
+  if p_surface in ('platform', 'super') then
+    if v_category.scope <> 'platform' then
+      return jsonb_build_object('ok', false, 'error', 'category_scope_mismatch');
+    end if;
+  else
+    v_org := public._ast284_caller_company_organization_id();
+    if v_org is null
+       or v_category.scope <> 'company'
+       or v_category.organization_id is distinct from v_org then
+      raise exception 'Not authorized';
+    end if;
+  end if;
+  if exists (
+    select 1 from public.academy_studio_courses c
+    where c.category_id = p_category_id and c.status = 'published'
+  ) then
+    return jsonb_build_object('ok', false, 'error', 'category_in_use');
+  end if;
+  update public.academy_studio_categories
+  set status = 'archived', updated_at = now()
+  where id = p_category_id;
+  return jsonb_build_object('ok', true, 'id', p_category_id, 'status', 'archived');
+end;
+$$;
+
+create or replace function public.assign_academy_studio_course_category(
+  p_course_id uuid,
+  p_category_id uuid
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_course public.academy_studio_courses;
+  v_category public.academy_studio_categories;
+  v_org uuid;
+  v_is_platform boolean := false;
+begin
+  if auth.uid() is null then
+    raise exception 'Unauthorized';
+  end if;
+  perform public._ast284_require_studio_write();
+  select * into v_course from public.academy_studio_courses where id = p_course_id;
+  select * into v_category from public.academy_studio_categories where id = p_category_id and status = 'active';
+  if v_course.id is null or v_category.id is null then
+    return jsonb_build_object('ok', false, 'error', 'category_unavailable');
+  end if;
+  begin
+    if public.is_platform_admin() then
+      v_is_platform := true;
+    end if;
+  exception when others then
+    v_is_platform := false;
+  end;
+  if v_is_platform then
+    if v_category.scope <> 'platform' then
+      return jsonb_build_object('ok', false, 'error', 'category_scope_mismatch');
+    end if;
+  else
+    v_org := public._ast284_caller_company_organization_id();
+    if v_org is null
+       or v_course.csp_issuer_kind is distinct from 'company'
+       or v_course.csp_issuer_organization_id is distinct from v_org
+       or v_category.scope <> 'company'
+       or v_category.organization_id is distinct from v_org then
+      raise exception 'Not authorized';
+    end if;
+  end if;
+  update public.academy_studio_courses
+  set category_id = p_category_id, updated_at = now()
+  where id = p_course_id;
+  return jsonb_build_object('ok', true, 'course_id', p_course_id, 'category_id', p_category_id);
+end;
+$$;
+
+create or replace function public.list_academy_learner_studio_courses()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_user uuid := auth.uid();
+  v_org uuid;
+  v_rows jsonb;
+begin
+  if v_user is null then
+    return jsonb_build_object('courses', '[]'::jsonb);
+  end if;
+  v_org := public._academy_v2_caller_organization_id();
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', c.id,
+    'course_key', c.id::text,
+    'title', c.title,
+    'description', c.description,
+    'estimated_duration_minutes', c.estimated_duration_minutes,
+    'audience', c.audience,
+    'certification_required', c.certification_required,
+    'category_id', c.category_id,
+    'category_title', cat.title,
+    'issuer_kind', coalesce(c.csp_issuer_kind, 'platform'),
+    'issuer_name', case
+      when c.csp_issuer_kind = 'company' then coalesce(
+        org.name,
+        (
+          select co.name
+          from public.customers cu
+          join public.companies co on co.id = cu.company_id
+          where cu.id = c.csp_issuer_organization_id
+          limit 1
+        )
+      )
+      else 'Aipify'
+    end,
+    'progress', case when p.id is null then null else jsonb_build_object(
+      'id', p.id, 'status', p.status, 'progress_pct', p.progress_pct, 'completed_at', p.completed_at
+    ) end,
+    'modules', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'id', m.id, 'title', m.title, 'module_order', m.module_order
+      ) order by m.module_order)
+      from public.academy_studio_modules m
+      where m.course_id = c.id
+    ), '[]'::jsonb)
+  ) order by c.updated_at desc), '[]'::jsonb)
+  into v_rows
+  from public.academy_studio_courses c
+  left join public.academy_studio_categories cat on cat.id = c.category_id
+  left join public.organizations org on org.id = c.csp_issuer_organization_id
+  left join public.academy_studio_course_progress p
+    on p.course_id = c.id and p.user_id = v_user
+  where c.status = 'published'
+    and c.title not in ('Growth Partner Onboarding', 'Shopify Installation Training')
+    and (
+      (
+        coalesce(c.csp_issuer_kind, 'platform') = 'platform'
+        and c.audience in (
+          'customers', 'enterprise_administrators', 'internal_employees', 'support_teams', 'both'
+        )
+      )
+      or (
+        c.csp_issuer_kind = 'company'
+        and c.audience in ('customers', 'internal_employees', 'both', 'growth_partners')
+        and (
+          (v_org is not null and c.csp_issuer_organization_id = v_org)
+          or exists (
+            select 1
+            from public.users u
+            join public.organization_users ou on ou.user_id = u.id
+            where u.auth_user_id = v_user
+              and ou.status = 'active'
+              and ou.organization_id = c.csp_issuer_organization_id
+          )
+          or exists (
+            select 1
+            from public.users u
+            join public.customers cu on cu.company_id = u.company_id
+            where u.auth_user_id = v_user
+              and cu.id = c.csp_issuer_organization_id
+          )
+        )
+      )
+    );
+
+  return jsonb_build_object('courses', coalesce(v_rows, '[]'::jsonb));
+end;
+$$;
+
+create or replace function public.enroll_academy_studio_course(p_course_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user uuid := auth.uid();
+  v_org uuid;
+  v_course public.academy_studio_courses;
+begin
+  if v_user is null then
+    raise exception 'Unauthorized';
+  end if;
+  select * into v_course from public.academy_studio_courses where id = p_course_id;
+  if v_course.id is null or v_course.status <> 'published' then
+    return jsonb_build_object('error', 'course_unavailable');
+  end if;
+  v_org := public._academy_v2_caller_organization_id();
+  if coalesce(v_course.csp_issuer_kind, 'platform') = 'platform'
+     and v_course.audience not in (
+       'customers', 'enterprise_administrators', 'internal_employees', 'support_teams', 'both'
+     ) then
+    return jsonb_build_object('error', 'course_unavailable');
+  end if;
+  if coalesce(v_course.csp_issuer_kind, 'platform') = 'company' then
+    if not (
+      (v_org is not null and v_course.csp_issuer_organization_id = v_org)
+      or exists (
+        select 1
+        from public.users u
+        join public.organization_users ou on ou.user_id = u.id
+        where u.auth_user_id = v_user
+          and ou.status = 'active'
+          and ou.organization_id = v_course.csp_issuer_organization_id
+      )
+      or exists (
+        select 1
+        from public.users u
+        join public.customers cu on cu.company_id = u.company_id
+        where u.auth_user_id = v_user
+          and cu.id = v_course.csp_issuer_organization_id
+      )
+    ) then
+      return jsonb_build_object('error', 'course_unavailable');
+    end if;
+  end if;
+
+  insert into public.academy_studio_course_progress (course_id, user_id, status, progress_pct, started_at)
+  values (p_course_id, v_user, 'in_progress', 5, now())
+  on conflict (course_id, user_id) do update
+    set status = case
+      when public.academy_studio_course_progress.status = 'completed' then 'completed'
+      else 'in_progress'
+    end,
+    started_at = coalesce(public.academy_studio_course_progress.started_at, now());
+
+  return jsonb_build_object('status', 'in_progress', 'course_id', p_course_id);
+end;
+$$;
+
+create or replace function public.complete_academy_studio_course(p_course_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user uuid := auth.uid();
+  v_course public.academy_studio_courses;
+begin
+  if v_user is null then
+    raise exception 'Unauthorized';
+  end if;
+  select * into v_course from public.academy_studio_courses where id = p_course_id;
+  if v_course.id is null then
+    return jsonb_build_object('error', 'course_unavailable');
+  end if;
+  if v_course.status <> 'published' then
+    return jsonb_build_object('error', 'course_unavailable');
+  end if;
+  if v_course.certification_required then
+    return jsonb_build_object('error', 'assessment_required');
+  end if;
+
+  update public.academy_studio_course_progress
+  set status = 'completed', progress_pct = 100, completed_at = now()
+  where course_id = p_course_id and user_id = v_user;
+
+  if not found then
+    return jsonb_build_object('error', 'not_enrolled');
+  end if;
+
+  return jsonb_build_object('status', 'completed', 'course_id', p_course_id);
+end;
+$$;
+
+create or replace function public.notify_academy_course_published(
+  p_course_id uuid,
+  p_course_title text,
+  p_issuer_kind text,
+  p_action_href text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_course public.academy_studio_courses;
+  v_count integer := 0;
+  v_key text;
+  v_title text;
+  v_body text;
+begin
+  if auth.uid() is null then
+    raise exception 'Unauthorized';
+  end if;
+  select * into v_course from public.academy_studio_courses where id = p_course_id;
+  if v_course.id is null or v_course.status <> 'published' then
+    return jsonb_build_object('ok', false, 'error', 'not_published');
+  end if;
+
+  v_key := 'academy_course_published:' || coalesce(p_issuer_kind, 'platform') || ':' || p_course_id::text;
+  v_title := case
+    when coalesce(p_issuer_kind, 'platform') = 'company' then 'New course from your company'
+    else 'New course in Aipify Academy'
+  end;
+  v_body := case
+    when coalesce(p_issuer_kind, 'platform') = 'company' then
+      'Your company published ' || coalesce(nullif(btrim(p_course_title), ''), v_course.title) ||
+      '. You will find it in Academy.'
+    else
+      'We added a new course: ' || coalesce(nullif(btrim(p_course_title), ''), v_course.title) ||
+      '. Learn something new when it suits you.'
+  end;
+
+  insert into public.presence_notifications (
+    tenant_id, surface, event_type, level, title, body,
+    status, channels, actions, action_href, metadata, delivered_at
+  )
+  select
+    cu.id,
+    'customer',
+    'academy_course_published',
+    'informational',
+    v_title,
+    v_body,
+    'delivered',
+    '["in_app"]'::jsonb,
+    jsonb_build_array(jsonb_build_object('label', 'Open course', 'href', p_action_href)),
+    p_action_href,
+    jsonb_build_object('course_id', p_course_id, 'issuer_kind', coalesce(p_issuer_kind, 'platform'), 'idempotency_key', v_key),
+    now()
+  from public.customers cu
+  left join public.companies co on co.id = cu.company_id
+  where coalesce(co.is_platform, false) = false
+    and (
+      (
+        coalesce(p_issuer_kind, 'platform') = 'platform'
+        and v_course.audience in (
+          'customers', 'enterprise_administrators', 'internal_employees', 'support_teams', 'both'
+        )
+      )
+      or (
+        coalesce(p_issuer_kind, 'platform') = 'company'
+        and (
+          cu.id = v_course.csp_issuer_organization_id
+          or cu.company_id = (
+            select c2.company_id from public.customers c2 where c2.id = v_course.csp_issuer_organization_id
+          )
+          or exists (
+            select 1 from public.organizations o
+            where o.id = v_course.csp_issuer_organization_id
+              and o.id = cu.id
+          )
+        )
+      )
+    )
+    and not exists (
+      select 1
+      from public.presence_notifications n
+      where n.tenant_id = cu.id
+        and n.event_type = 'academy_course_published'
+        and n.metadata->>'idempotency_key' = v_key
+    );
+
+  get diagnostics v_count = row_count;
+  return jsonb_build_object('ok', true, 'recipient_count', v_count);
+end;
+$$;
+
+create or replace function public.unpublish_academy_studio_course(p_course_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_course public.academy_studio_courses;
+  v_org uuid;
+  v_is_platform boolean := false;
+begin
+  if auth.uid() is null then
+    raise exception 'Unauthorized';
+  end if;
+  perform public._ast284_require_studio_write();
+  select * into v_course from public.academy_studio_courses where id = p_course_id;
+  if v_course.id is null then
+    return jsonb_build_object('ok', false, 'error', 'course_unavailable');
+  end if;
+  begin
+    if public.is_platform_admin() then
+      v_is_platform := true;
+    end if;
+  exception when others then
+    v_is_platform := false;
+  end;
+  if not v_is_platform then
+    v_org := public._ast284_caller_company_organization_id();
+    if v_org is null
+       or v_course.csp_issuer_kind is distinct from 'company'
+       or v_course.csp_issuer_organization_id is distinct from v_org then
+      raise exception 'Not authorized';
+    end if;
+  end if;
+
+  update public.academy_studio_courses
+  set status = 'draft', updated_at = now()
+  where id = p_course_id;
+
+  if v_course.csp_course_key is not null
+     and to_regprocedure('public.csp_unpublish_seller_catalog_course(text)') is not null then
+    perform public.csp_unpublish_seller_catalog_course(v_course.csp_course_key);
+  end if;
+
+  return jsonb_build_object('ok', true, 'course_id', p_course_id, 'status', 'draft');
+end;
+$$;
+
+create or replace function public.archive_academy_studio_course(p_course_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_unpublished jsonb;
+begin
+  v_unpublished := public.unpublish_academy_studio_course(p_course_id);
+  if coalesce((v_unpublished->>'ok')::boolean, false) is not true then
+    return v_unpublished;
+  end if;
+  update public.academy_studio_courses
+  set status = 'archived', updated_at = now()
+  where id = p_course_id;
+  return jsonb_build_object('ok', true, 'course_id', p_course_id, 'status', 'archived');
+end;
+$$;
+
+revoke all on function public._academy_v2_caller_organization_id() from public, anon;
+revoke all on function public.list_academy_studio_categories(text) from public, anon;
+revoke all on function public.upsert_academy_studio_category(text, text, text) from public, anon;
+revoke all on function public.update_academy_studio_category(text, uuid, text, text, integer) from public, anon;
+revoke all on function public.archive_academy_studio_category(text, uuid) from public, anon;
+revoke all on function public.assign_academy_studio_course_category(uuid, uuid) from public, anon;
+revoke all on function public.list_academy_learner_studio_courses() from public, anon;
+revoke all on function public.enroll_academy_studio_course(uuid) from public, anon;
+revoke all on function public.complete_academy_studio_course(uuid) from public, anon;
+revoke all on function public.notify_academy_course_published(uuid, text, text, text) from public, anon;
+revoke all on function public.unpublish_academy_studio_course(uuid) from public, anon;
+revoke all on function public.archive_academy_studio_course(uuid) from public, anon;
+
+grant execute on function public.list_academy_studio_categories(text) to authenticated;
+grant execute on function public.upsert_academy_studio_category(text, text, text) to authenticated;
+grant execute on function public.update_academy_studio_category(text, uuid, text, text, integer) to authenticated;
+grant execute on function public.archive_academy_studio_category(text, uuid) to authenticated;
+grant execute on function public.assign_academy_studio_course_category(uuid, uuid) to authenticated;
+grant execute on function public.list_academy_learner_studio_courses() to authenticated;
+grant execute on function public.enroll_academy_studio_course(uuid) to authenticated;
+grant execute on function public.complete_academy_studio_course(uuid) to authenticated;
+grant execute on function public.notify_academy_course_published(uuid, text, text, text) to authenticated;
+grant execute on function public.unpublish_academy_studio_course(uuid) to authenticated;
+grant execute on function public.archive_academy_studio_course(uuid) to authenticated;
+
+do $verify$
+begin
+  if to_regclass('public.academy_studio_categories') is null
+     or to_regclass('public.academy_studio_course_progress') is null
+     or to_regprocedure('public.list_academy_learner_studio_courses()') is null
+     or to_regprocedure('public.enroll_academy_studio_course(uuid)') is null
+     or to_regprocedure('public.complete_academy_studio_course(uuid)') is null
+     or to_regprocedure('public.notify_academy_course_published(uuid,text,text,text)') is null
+     or to_regprocedure('public.unpublish_academy_studio_course(uuid)') is null then
+    raise exception 'academy_v6_publication_objects_missing' using errcode = 'P0001';
+  end if;
+end
+$verify$;

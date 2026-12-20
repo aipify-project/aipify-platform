@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseAcademyStudioCenter } from "@/lib/academy-studio";
+import { isMissingAcademyRpcError } from "@/lib/aipify/academy/legacy-rpc";
 import { resolveCallerCompanyOrganizationId } from "@/lib/certified-sales-partner/academy/studio-company-org";
 import {
   syncStudioCourseToSellerCatalog,
@@ -57,6 +58,28 @@ export async function POST(request: Request) {
     }
     if (body.action === "publish_course" && generalLearning && certificationRequired) {
       return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+    }
+    if (body.action === "unpublish_course" || body.action === "archive_course") {
+      const studioCourseId = asString(payload.course_id);
+      if (!studioCourseId) return NextResponse.json({ error: "course_id required" }, { status: 400 });
+      const rpcName =
+        body.action === "archive_course"
+          ? "archive_academy_studio_course"
+          : "unpublish_academy_studio_course";
+      const unpublished = await supabase.rpc(rpcName, {
+        p_course_id: studioCourseId,
+      });
+      if (unpublished.error) {
+        if (isMissingAcademyRpcError(unpublished.error.message)) {
+          return NextResponse.json({ error: "unpublish_unavailable" }, { status: 503 });
+        }
+        return NextResponse.json({ error: unpublished.error.message }, { status: 400 });
+      }
+      const refreshUnpublish = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
+      return NextResponse.json({
+        action: unpublished.data,
+        center: refreshUnpublish.error ? undefined : parseAcademyStudioCenter(refreshUnpublish.data),
+      });
     }
     const { data, error } = await supabase.rpc("record_academy_studio_action", {
       p_action: body.action,
@@ -155,13 +178,31 @@ export async function POST(request: Request) {
         const actionRow = (data ?? {}) as { ok?: boolean; title?: string };
         const sellerSyncFailed = Boolean(sellerCatalog && sellerCatalog.ok === false);
         if (actionRow.ok !== false && !sellerSyncFailed) {
+          const sellerHref =
+            issuerKind === "platform" &&
+            (requestedAudience === "aipify_sellers" ||
+              requestedAudience === "growth_partners" ||
+              certificationRequired);
           publishNotice = await notifyAcademyCoursePublished(supabase, {
             courseId: studioCourseId,
             courseTitle: asString(payload.title) ?? actionRow.title ?? studioCourseId,
             issuerKind,
-            actionHref: `/app/academy/courses/${studioCourseId}`,
+            actionHref: sellerHref
+              ? "/app/sales-partner/academy"
+              : `/app/academy/courses/${studioCourseId}`,
             locale: asString(payload.locale) ?? "en",
           });
+        }
+        if (sellerSyncFailed) {
+          const refreshFailed = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
+          return NextResponse.json(
+            {
+              error: sellerCatalog && sellerCatalog.ok === false ? sellerCatalog.error : "sync_failed",
+              seller_catalog: sellerCatalog,
+              center: refreshFailed.error ? undefined : parseAcademyStudioCenter(refreshFailed.data),
+            },
+            { status: 409 },
+          );
         }
       }
     }

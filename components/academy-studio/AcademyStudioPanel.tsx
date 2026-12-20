@@ -87,9 +87,17 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [createAudience, setCreateAudience] = useState<"employees" | "sellers" | "both">("employees");
   const [categories, setCategories] = useState<Array<{ id: string; title: string; description: string }>>([]);
   const [categoryTitle, setCategoryTitle] = useState("");
+  const [categoryDescription, setCategoryDescription] = useState("");
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
   const [categoryNotice, setCategoryNotice] = useState<string | null>(null);
   const [createCategoryId, setCreateCategoryId] = useState("");
   const [categoryByCourse, setCategoryByCourse] = useState<Record<string, string>>({});
+  const [courseQuery, setCourseQuery] = useState("");
+  const [courseStatusFilter, setCourseStatusFilter] = useState("all");
+  const [editingCourseId, setEditingCourseId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editDescription, setEditDescription] = useState("");
+  const [previewCourseId, setPreviewCourseId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -172,15 +180,33 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             setCatalogNotice(
               labels.issuerReadiness?.productFamilyCourseExists ?? labels.sellerCatalog.syncFailed,
             );
+          } else if (data.error === "unpublish_unavailable") {
+            setCatalogNotice(labels.unpublishUnavailable ?? labels.sellerCatalog.syncFailed);
+          } else if (action === "archive_course" || action === "unpublish_course") {
+            setCatalogNotice(labels.unpublishUnavailable ?? labels.sellerCatalog.syncFailed);
+          } else if (data.seller_catalog && data.seller_catalog.ok === false) {
+            setCatalogNotice(
+              data.seller_catalog.rpc_unavailable
+                ? labels.sellerCatalog.syncPending
+                : labels.sellerCatalog.syncFailed,
+            );
           } else {
             setCatalogNotice(labels.sellerCatalog.syncFailed);
           }
+          if (data.center) setCenter(data.center);
           return;
         }
         if (data.center) setCenter(data.center);
         else await load();
         if (action === "export_fiverr_package" && data.action?.export) {
           setExportPreview(JSON.stringify(data.action.export, null, 2));
+        }
+        if (action === "update_course") {
+          setCatalogNotice(labels.saved ?? labels.youDecide);
+          setEditingCourseId(null);
+        }
+        if (action === "archive_course") {
+          setCatalogNotice(labels.courseArchived ?? labels.saved ?? labels.youDecide);
         }
         if (action === "publish_course" && data.seller_catalog) {
           if (data.seller_catalog.ok) {
@@ -232,9 +258,17 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const isPlatformPublisher = surface === "super" || surface === "platform";
   const isCompanyPublisher = surface === "app";
   const canPublish = isPlatformPublisher || isCompanyPublisher;
-  const visibleCourses = (center.courses ?? []).filter(
-    (course) => !isAcademyStudioSeedTitle(course.title),
-  );
+  const visibleCourses = (center.courses ?? []).filter((course) => {
+    if (isAcademyStudioSeedTitle(course.title)) return false;
+    if (courseStatusFilter !== "all" && course.status !== courseStatusFilter) return false;
+    const needle = courseQuery.trim().toLowerCase();
+    if (!needle) return true;
+    return (
+      course.title.toLowerCase().includes(needle) ||
+      course.description.toLowerCase().includes(needle)
+    );
+  });
+  const previewCourse = (center.courses ?? []).find((course) => course.id === previewCourseId) ?? null;
   const tabs: Array<{ id: StudioTab; label: string }> = [
     { id: "overview", label: labels.sections.overview },
     { id: "categories", label: labels.sections.categories ?? labels.sections.courses },
@@ -380,14 +414,21 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                   const res = await fetch("/api/academy-studio/categories", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ surface, title: categoryTitle.trim() }),
+                    body: JSON.stringify({
+                      surface,
+                      title: categoryTitle.trim(),
+                      description: categoryDescription.trim(),
+                      ...(editingCategoryId ? { category_id: editingCategoryId } : {}),
+                    }),
                   });
                   if (!res.ok) {
                     setCategoryNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
                     return;
                   }
                   setCategoryTitle("");
-                  setCategoryNotice(null);
+                  setCategoryDescription("");
+                  setEditingCategoryId(null);
+                  setCategoryNotice(labels.categorySaved ?? labels.saved ?? null);
                   await load();
                 })();
               }}
@@ -398,12 +439,20 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                 placeholder={labels.table.title}
                 className="min-w-[200px] flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
               />
+              <input
+                value={categoryDescription}
+                onChange={(event) => setCategoryDescription(event.target.value)}
+                placeholder={labels.descriptionLabel ?? labels.table.title}
+                className="min-w-[200px] flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
               <button
                 type="submit"
                 disabled={!categoryTitle.trim()}
                 className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
               >
-                {labels.quickActions.createCategory ?? labels.quickActions.createCourse}
+                {editingCategoryId
+                  ? (labels.saveCourse ?? labels.quickActions.createCategory ?? labels.quickActions.createCourse)
+                  : (labels.quickActions.createCategory ?? labels.quickActions.createCourse)}
               </button>
             </form>
           ) : null}
@@ -412,9 +461,54 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           ) : (
             <ul className="mt-4 space-y-2">
               {categories.map((category) => (
-                <li key={category.id} className="rounded-lg border border-gray-100 px-3 py-2 text-sm">
-                  <p className="font-medium text-gray-900">{category.title}</p>
-                  {category.description ? <p className="text-xs text-gray-600">{category.description}</p> : null}
+                <li
+                  key={category.id}
+                  className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-gray-100 px-3 py-2 text-sm"
+                >
+                  <div>
+                    <p className="font-medium text-gray-900">{category.title}</p>
+                    {category.description ? <p className="text-xs text-gray-600">{category.description}</p> : null}
+                  </div>
+                  {canPublish ? (
+                    <div className="flex gap-3">
+                      <button
+                        type="button"
+                        className="text-xs font-medium text-indigo-700"
+                        onClick={() => {
+                          setEditingCategoryId(category.id);
+                          setCategoryTitle(category.title);
+                          setCategoryDescription(category.description);
+                        }}
+                      >
+                        {labels.editCategory ?? labels.editCourse}
+                      </button>
+                      <button
+                        type="button"
+                        className="text-xs font-medium text-amber-800"
+                        onClick={() => {
+                          void (async () => {
+                            const res = await fetch("/api/academy-studio/categories", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                surface,
+                                action: "archive",
+                                category_id: category.id,
+                              }),
+                            });
+                            if (!res.ok) {
+                              setCategoryNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
+                              return;
+                            }
+                            setCategoryNotice(labels.categoryArchived ?? labels.saved ?? null);
+                            await load();
+                          })();
+                        }}
+                      >
+                        {labels.archiveCategory ?? labels.unpublishCourse}
+                      </button>
+                    </div>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -547,7 +641,28 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
       {tab === "courses" ? (
       <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold text-gray-900">{labels.sections.courses}</h2>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <input
+            value={courseQuery}
+            onChange={(event) => setCourseQuery(event.target.value)}
+            placeholder={labels.searchCourses ?? labels.table.title}
+            className="min-w-[200px] flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
+          />
+          <select
+            value={courseStatusFilter}
+            onChange={(event) => setCourseStatusFilter(event.target.value)}
+            className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+          >
+            <option value="all">{labels.filterAllStatuses ?? labels.table.status}</option>
+            <option value="draft">{labels.courseStatuses.draft}</option>
+            <option value="published">{labels.courseStatuses.published}</option>
+            <option value="archived">{labels.courseStatuses.archived}</option>
+          </select>
+        </div>
         {visibleCourses.length === 0 ? (
+          courseQuery.trim() || courseStatusFilter !== "all" ? (
+            <p className="mt-4 text-sm text-gray-600">{labels.coursesEmptySearch ?? labels.emptyState}</p>
+          ) : (
           <PlatformEmptyState
             title={labels.emptyStateTitle ?? labels.emptyState}
             message={labels.emptyStateDescription ?? labels.emptyState}
@@ -561,6 +676,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             }}
             className="mt-4"
           />
+          )
         ) : (
           <ul className="mt-4 space-y-4">
             {visibleCourses.map((course) => (
@@ -585,10 +701,55 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                   setCategoryByCourse((current) => ({ ...current, [course.id]: categoryId }))
                 }
                 locale={locale}
+                editing={editingCourseId === course.id}
+                editTitle={editTitle}
+                editDescription={editDescription}
+                onStartEdit={() => {
+                  setEditingCourseId(course.id);
+                  setEditTitle(course.title);
+                  setEditDescription(course.description);
+                }}
+                onEditTitle={setEditTitle}
+                onEditDescription={setEditDescription}
+                onPreview={() => setPreviewCourseId(course.id)}
               />
             ))}
           </ul>
         )}
+        {previewCourse ? (
+          <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                  {labels.previewCourse ?? labels.sections.courses}
+                </p>
+                <h3 className="mt-1 text-lg font-semibold text-gray-900">{previewCourse.title}</h3>
+                <p className="mt-2 text-sm text-gray-700">{previewCourse.description}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewCourseId(null)}
+                className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs"
+              >
+                {labels.back}
+              </button>
+            </div>
+            {previewCourse.modules.length > 0 ? (
+              <ol className="mt-4 space-y-2">
+                {previewCourse.modules
+                  .slice()
+                  .sort((a, b) => a.module_order - b.module_order)
+                  .map((module) => (
+                    <li key={module.id} className="rounded-lg border border-gray-100 bg-white px-3 py-2 text-sm">
+                      {module.module_order}. {module.title}
+                    </li>
+                  ))}
+              </ol>
+            ) : (
+              <p className="mt-4 text-sm text-amber-800">{labels.materialsHelp ?? labels.youDecide}</p>
+            )}
+          </div>
+        ) : null}
       </section>
       ) : null}
 
@@ -596,6 +757,12 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.certificates ?? labels.sections.assessments}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.certificatesHelp ?? labels.principle}</p>
+          <Link
+            href={surface === "platform" ? "/platform/sellers/academy" : "/app/academy?tab=certificates"}
+            className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]"
+          >
+            {labels.openCertificates ?? labels.sections.certificates}
+          </Link>
         </section>
       ) : null}
 
@@ -603,7 +770,16 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.materials ?? labels.sections.modules}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.materialsHelp ?? labels.youDecide}</p>
-          <Link href={surface === "platform" ? "/platform/knowledge" : "/app/knowledge-center"} className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]">
+          <Link
+            href={surface === "platform" ? "/platform/sellers/materials" : "/app/sales-partner/materials"}
+            className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]"
+          >
+            {labels.openMaterials ?? labels.sections.materials}
+          </Link>
+          <Link
+            href={surface === "platform" ? "/platform/knowledge" : "/app/knowledge-center"}
+            className="mt-3 ml-4 inline-flex text-sm font-medium text-[#7C3AED]"
+          >
             {labels.viewDocumentation ?? labels.back}
           </Link>
         </section>
@@ -613,6 +789,15 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.settings ?? labels.sections.workflow}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.settingsHelp ?? labels.principle}</p>
+          {isCompanyPublisher ? (
+            <Link href="/app/profile?tab=company" className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]">
+              {labels.issuerReadiness?.openCompanyProfile ?? labels.back}
+            </Link>
+          ) : (
+            <Link href="/platform/sellers/academy" className="mt-3 inline-flex text-sm font-medium text-[#7C3AED]">
+              {labels.openCertificates ?? labels.sections.certificates}
+            </Link>
+          )}
         </section>
       ) : null}
 
@@ -672,6 +857,13 @@ function CourseRow({
   selectedCategoryId,
   onSelectCategory,
   locale,
+  editing,
+  editTitle,
+  editDescription,
+  onStartEdit,
+  onEditTitle,
+  onEditDescription,
+  onPreview,
 }: {
   course: AcademyCourse;
   labels: AcademyStudioLabels;
@@ -688,6 +880,13 @@ function CourseRow({
   selectedCategoryId: string;
   onSelectCategory: (categoryId: string) => void;
   locale: string;
+  editing: boolean;
+  editTitle: string;
+  editDescription: string;
+  onStartEdit: () => void;
+  onEditTitle: (value: string) => void;
+  onEditDescription: (value: string) => void;
+  onPreview: () => void;
 }) {
   const publishPayload = isCompanyPublisher
     ? {
@@ -731,7 +930,23 @@ function CourseRow({
             <Pill label={labels.courseStatuses[course.status]} className={STATUS_BADGES[course.status]} />
             <Pill label={labels.difficulties[course.difficulty]} className={DIFFICULTY_BADGES[course.difficulty]} />
           </div>
-          {course.description ? <p className="mt-2 text-gray-600">{course.description}</p> : null}
+          {editing ? (
+            <div className="mt-3 space-y-2">
+              <input
+                value={editTitle}
+                onChange={(event) => onEditTitle(event.target.value)}
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
+              <textarea
+                value={editDescription}
+                onChange={(event) => onEditDescription(event.target.value)}
+                placeholder={labels.descriptionLabel ?? labels.table.title}
+                className="min-h-[80px] w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
+            </div>
+          ) : course.description ? (
+            <p className="mt-2 text-gray-600">{course.description}</p>
+          ) : null}
           {course.objective ? <p className="mt-1 text-xs text-indigo-800">{course.objective}</p> : null}
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-gray-500">
             <span>{labels.table.audience}: {labels.audiences[course.audience]}</span>
@@ -763,6 +978,38 @@ function CourseRow({
           ) : null}
           {canPublish ? (
             <>
+              <button
+                type="button"
+                onClick={onPreview}
+                className="text-xs font-medium text-indigo-700 hover:text-indigo-900"
+              >
+                {labels.previewCourse ?? labels.quickActions.startCourse}
+              </button>
+              {editing ? (
+                <button
+                  type="button"
+                  disabled={busyId === course.id || !editTitle.trim()}
+                  onClick={() =>
+                    void onAction("update_course", {
+                      course_id: course.id,
+                      title: editTitle.trim(),
+                      description: editDescription,
+                    })
+                  }
+                  className="text-xs font-medium text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
+                >
+                  {labels.saveCourse ?? labels.quickActions.createCourse}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={busyId === course.id}
+                  onClick={onStartEdit}
+                  className="text-xs font-medium text-indigo-700 hover:text-indigo-900"
+                >
+                  {labels.editCourse ?? labels.quickActions.createCourse}
+                </button>
+              )}
               <button
                 type="button"
                 disabled={busyId === course.id}
@@ -825,7 +1072,7 @@ function CourseRow({
                   )}
                 </label>
               ) : null}
-              {course.status !== "published" ? (
+              {course.status !== "published" && course.status !== "archived" ? (
                 <button
                   type="button"
                   disabled={
@@ -837,6 +1084,35 @@ function CourseRow({
                   className="text-xs font-medium text-green-700 hover:text-green-900 disabled:opacity-50"
                 >
                   {labels.quickActions.publishCourse}
+                </button>
+              ) : null}
+              {course.status === "published" ? (
+                <button
+                  type="button"
+                  disabled={busyId === course.id}
+                  onClick={() =>
+                    void onAction("unpublish_course", {
+                      course_id: course.id,
+                      published: false,
+                    })
+                  }
+                  className="text-xs font-medium text-amber-800 hover:text-amber-950 disabled:opacity-50"
+                >
+                  {labels.unpublishCourse ?? labels.quickActions.publishCourse}
+                </button>
+              ) : null}
+              {course.status !== "archived" ? (
+                <button
+                  type="button"
+                  disabled={busyId === course.id}
+                  onClick={() =>
+                    void onAction("archive_course", {
+                      course_id: course.id,
+                    })
+                  }
+                  className="text-xs font-medium text-gray-700 hover:text-gray-900 disabled:opacity-50"
+                >
+                  {labels.archiveCourse ?? labels.archiveCategory ?? labels.unpublishCourse}
                 </button>
               ) : null}
               {isSuper ? (

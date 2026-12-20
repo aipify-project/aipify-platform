@@ -7,6 +7,7 @@ import {
   isCspLinkCode,
 } from "@/lib/certified-sales-partner";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
+import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
 import { createClient } from "@/lib/supabase/server";
 import { MERCHANT_MATERIALS_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/merchant-materials-gate";
 import { loadPublishedMerchantMaterialsForSeller } from "@/lib/sales-partner-commercial-product/seller-merchant-materials-load";
@@ -82,7 +83,12 @@ export async function GET(request: Request) {
     }
 
     if (access.source === "tenant_commercial") {
-      if (!MERCHANT_MATERIALS_WRITES_ACTIVATED) {
+      const supabase = await createClient();
+      const { data, error } = await supabase.rpc("list_sales_partner_merchant_materials", {
+        p_program_key: "tenant_commercial",
+        p_include_drafts: true,
+      });
+      if (error) {
         return NextResponse.json(
           {
             found: true,
@@ -91,23 +97,11 @@ export async function GET(request: Request) {
             personal_sales_link: null,
             access_source: access.source,
             program_id: access.programId,
-            writes_activated: false,
+            writes_activated: MERCHANT_MATERIALS_WRITES_ACTIVATED,
             notice: "tenant_materials_unconfigured",
             empty_reason: "no_tenant_materials_yet",
           },
           { headers: NO_STORE },
-        );
-      }
-
-      const supabase = await createClient();
-      const { data, error } = await supabase.rpc("list_sales_partner_merchant_materials", {
-        p_program_key: "tenant_commercial",
-        p_include_drafts: true,
-      });
-      if (error) {
-        return NextResponse.json(
-          { error: error.message, found: false, writes_activated: true },
-          { status: 500, headers: NO_STORE },
         );
       }
       const payload = (data ?? {}) as { ok?: boolean; materials?: unknown[]; program_id?: string };
@@ -119,7 +113,7 @@ export async function GET(request: Request) {
           personal_sales_link: null,
           access_source: access.source,
           program_id: payload.program_id ?? access.programId,
-          writes_activated: true,
+          writes_activated: MERCHANT_MATERIALS_WRITES_ACTIVATED,
           notice: "tenant_materials_core",
         },
         { headers: NO_STORE },
@@ -156,13 +150,15 @@ export async function GET(request: Request) {
     const overview = await callCspRpc(supabase, "csp_get_partner_overview");
     if (overview.ready) {
       const view = parseCspPortalView(overview.data);
-      const active = view.links.find((l) => l.active && isCspLinkCode(l.code));
-      if (active?.code) {
-        personalSalesLink = buildCspPublicLinkPath({
-          code: active.code,
-          productKey: productKey && productKey.trim() ? productKey.trim() : "kompis_web",
-          channel: active.channel || "referral_link",
-        });
+      if (isCspPublicSellingStatus(view.overview.partnerStatus)) {
+        const active = view.links.find((l) => l.active && isCspLinkCode(l.code));
+        if (active?.code) {
+          personalSalesLink = buildCspPublicLinkPath({
+            code: active.code,
+            productKey: productKey && productKey.trim() ? productKey.trim() : "kompis_web",
+            channel: active.channel || "referral_link",
+          });
+        }
       }
     }
 
