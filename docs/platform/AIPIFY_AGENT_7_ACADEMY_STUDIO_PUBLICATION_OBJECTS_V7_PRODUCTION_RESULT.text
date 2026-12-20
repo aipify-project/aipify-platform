@@ -118,8 +118,14 @@ Corrected Staging AUTHZ PLAN:
   7e43db524bf84db8e33870856170add8b686250b
   https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
 
-YES PACK and this RESULT are pinned on the follow-up documentation commit
-after the YES PACK hash was confirmed from remote bytes.
+Documentation commit for YES PACK:
+  26c5eca197c59cce1febec5538b0cd0340c4dc0c
+  https://github.com/aipify-project/aipify-platform/blob/26c5eca197c59cce1febec5538b0cd0340c4dc0c/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_YES_PACK.text
+  YES PACK SHA256 from those remote bytes:
+  39ca49db11c243751716d93cb673f2a68a0a4c39ac1519a2776875aa06f20032
+
+This RESULT is pinned on the follow-up pin commit after the YES PACK
+hash was confirmed from remote bytes.
 
 ================================================================================
 4. COORDINATION
