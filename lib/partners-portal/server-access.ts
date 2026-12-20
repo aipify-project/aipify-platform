@@ -5,12 +5,16 @@ import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import {
   fetchCspPartnerStatusForAuthUser,
+  isCspPartnerPanelStatusAllowed,
   isCspPartnerPortalStatusAllowed,
   isGrowthPortalAccessGranted,
   userHasCspPartnerAccess,
 } from "@/lib/certified-sales-partner/partner-access";
 import { resolvePartnersAvatarPointer } from "@/lib/partners-portal/avatar";
-import { publicSellerApprovedPortalAccess } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  publicSellerApplicantPanelAccess,
+  publicSellerApprovedPortalAccess,
+} from "@/lib/platform/public-seller-canonical-csp";
 
 export type PartnersPortalServerAccess =
   | { kind: "unauthorized" }
@@ -91,7 +95,15 @@ export const resolvePartnersPortalServerAccess = cache(async (): Promise<Partner
       return { kind: "allowed", source: "csp", userId: user.id, supabase, avatarUrl };
     }
 
-    // Known non-portal status (suspended / rejected / under_review / …) — deny without overview RPC.
+    // Pending applicants may open status, Academy, and payout setup. Sales stay closed.
+    if (isCspPartnerPanelStatusAllowed(cspStatus)) {
+      return { kind: "allowed", source: "csp", userId: user.id, supabase, avatarUrl };
+    }
+    if (await publicSellerApplicantPanelAccess(user.id)) {
+      return { kind: "allowed", source: "growth", userId: user.id, supabase, avatarUrl };
+    }
+
+    // Known closed status (suspended / rejected / terminated) — deny without overview RPC.
     if (cspStatus !== null) {
       return { kind: "denied" };
     }

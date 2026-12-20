@@ -42,7 +42,7 @@ function sellerCopy(
       title: labels.sellerCertifiedTitle,
       body: labels.sellerCertifiedBody,
       cta: labels.sellerCertifiedCta,
-      href: "/app/growth-partner",
+      href: "/app/sales-partner",
       showAcademy: true,
     };
   }
@@ -51,7 +51,7 @@ function sellerCopy(
       title: labels.sellerPendingTitle,
       body: labels.sellerPendingBody,
       cta: labels.sellerPendingCta,
-      href: "/app/growth-partner",
+      href: "/app/sales-partner",
       showAcademy: true,
     };
   }
@@ -60,7 +60,7 @@ function sellerCopy(
       title: labels.sellerBlockedTitle,
       body: labels.sellerBlockedBody,
       cta: labels.sellerBlockedCta,
-      href: "/app/growth-partner",
+      href: "/app/sales-partner",
       showAcademy: false,
     };
   }

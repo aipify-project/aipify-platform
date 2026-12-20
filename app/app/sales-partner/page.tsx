@@ -13,6 +13,19 @@ import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kom
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { SellerApplicationStatusPanel } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
+import {
+  loadPublicSellerCanonicalProfile,
+  publicSellerRegistryCancelled,
+  publicSellerRegistryEligible,
+} from "@/lib/platform/public-seller-canonical-csp";
+import {
+  publicSellerApplicationNeedsReview,
+  publicSellerProgramApproved,
+  publicSellerSalesRightsGranted,
+} from "@/lib/platform/public-seller-application-review";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -21,14 +34,111 @@ type PageProps = {
 export default async function SalesPartnerOverviewPage({ searchParams }: PageProps) {
   const ctx = await loadCommercialSalesPartnerPage();
   if (ctx.mode === "unauthorized") {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (!user) {
+      redirect("/login?next=/app/sales-partner");
+    }
+    const profile = await loadPublicSellerCanonicalProfile(user.id);
+    if (profile && publicSellerRegistryCancelled(profile)) {
+      const locale = await getLocale();
+      const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+      const t = createTranslator(dict);
+      const ns = "customerApp.portalStructure.sellerApplication";
+      return (
+        <SellerApplicationStatusPanel
+          labels={{
+            title: t(`${ns}.title`),
+            intro: t(`${ns}.intro`),
+            statusLabel: t(`${ns}.statusLabel`),
+            companyLabel: t(`${ns}.companyLabel`),
+            companyUnavailable: t(`${ns}.companyUnavailable`),
+            payoutTitle: t(`${ns}.payoutTitle`),
+            payoutBody: t(`${ns}.payoutBody`),
+            payoutCta: t(`${ns}.payoutCta`),
+            academyTitle: t(`${ns}.academyTitle`),
+            academyBody: t(`${ns}.academyBody`),
+            academyProgress: t(`${ns}.academyProgress`),
+            academyCta: t(`${ns}.academyCta`),
+            nextTitle: t(`${ns}.nextTitle`),
+            nextPending: t(`${ns}.nextPending`),
+            nextNeedsInformation: t(`${ns}.nextNeedsInformation`),
+            nextApproved: t(`${ns}.nextApproved`),
+            nextCertified: t(`${ns}.nextCertified`),
+            cancelledTitle: t(`${ns}.cancelledTitle`),
+            cancelledBody: t(`${ns}.cancelledBody`),
+          }}
+          statusLabel={t(`${ns}.statuses.cancelled`)}
+          partnerStatus="cancelled"
+          companyName={profile.companyName}
+          trainingProgressPct={profile.trainingProgressPct}
+          registryCancelled
+          salesRightsOpen={false}
+          locale={locale}
+        />
+      );
+    }
     redirect("/login?next=/app/sales-partner");
   }
   if (ctx.mode === "tenant_seller") {
     redirect("/app/sales-partner/products");
   }
   if (ctx.mode === "csp") {
-    const PartnersHome = (await import("@/app/partners/page")).default;
     const locale = await getLocale();
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    const profile = user ? await loadPublicSellerCanonicalProfile(user.id) : null;
+    const registryCancelled = Boolean(
+      profile?.organizationId && !publicSellerRegistryEligible(profile),
+    );
+    if (
+      profile &&
+      (registryCancelled ||
+        publicSellerApplicationNeedsReview(profile.partnerStatus) ||
+        !publicSellerProgramApproved(profile.partnerStatus))
+    ) {
+      const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+      const t = createTranslator(dict);
+      const ns = "customerApp.portalStructure.sellerApplication";
+      const statusKey = `${ns}.statuses.${(profile.partnerStatus ?? "pending").toLowerCase()}`;
+      const statusLabel = t(statusKey);
+      return (
+        <SellerApplicationStatusPanel
+          labels={{
+            title: t(`${ns}.title`),
+            intro: t(`${ns}.intro`),
+            statusLabel: t(`${ns}.statusLabel`),
+            companyLabel: t(`${ns}.companyLabel`),
+            companyUnavailable: t(`${ns}.companyUnavailable`),
+            payoutTitle: t(`${ns}.payoutTitle`),
+            payoutBody: t(`${ns}.payoutBody`),
+            payoutCta: t(`${ns}.payoutCta`),
+            academyTitle: t(`${ns}.academyTitle`),
+            academyBody: t(`${ns}.academyBody`),
+            academyProgress: t(`${ns}.academyProgress`),
+            academyCta: t(`${ns}.academyCta`),
+            nextTitle: t(`${ns}.nextTitle`),
+            nextPending: t(`${ns}.nextPending`),
+            nextNeedsInformation: t(`${ns}.nextNeedsInformation`),
+            nextApproved: t(`${ns}.nextApproved`),
+            nextCertified: t(`${ns}.nextCertified`),
+            cancelledTitle: t(`${ns}.cancelledTitle`),
+            cancelledBody: t(`${ns}.cancelledBody`),
+          }}
+          statusLabel={statusLabel.startsWith("customerApp.") ? t(`${ns}.statuses.pending`) : statusLabel}
+          partnerStatus={profile.partnerStatus}
+          companyName={profile.companyName}
+          trainingProgressPct={profile.trainingProgressPct}
+          registryCancelled={registryCancelled}
+          salesRightsOpen={publicSellerSalesRightsGranted(
+            profile.partnerStatus,
+            profile.certificationStatus,
+          )}
+          locale={locale}
+        />
+      );
+    }
+    const PartnersHome = (await import("@/app/partners/page")).default;
     const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
     const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
     const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });

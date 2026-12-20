@@ -88,6 +88,7 @@ export function buildAccountProfileView(input: {
   personalAddressCity?: string | null;
   personalAddressCountry?: string | null;
   sellerPayoutAvailable?: boolean;
+  sellerApplicant?: boolean;
 }): AccountProfileView {
   const context = input.context;
   const ready = context?.state === "ready";
@@ -168,6 +169,10 @@ export function buildAccountProfileView(input: {
     personalAddressCity: input.personalAddressCity ?? null,
     personalAddressCountry: input.personalAddressCountry ?? null,
     sellerPayoutAvailable: input.sellerPayoutAvailable === true,
+    customerBillingLinksVisible: !(
+      (input.sellerPayoutAvailable === true || input.sellerApplicant === true) &&
+      mapAccountProfileLicense(ready ? context?.license_status ?? null : null) !== "active"
+    ),
     role: mapAccountProfileRole(input.user?.role ?? context?.user_role ?? null),
     roleSource: input.user?.role ? "users.role" : "unavailable",
     avatarUrl: input.avatarUrl?.trim() || null,

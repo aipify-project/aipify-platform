@@ -39,6 +39,15 @@ function installServiceRoleShim(): void {
                 }),
               };
             }
+            if (table === "growth_partner_app_profiles" || table === "customers") {
+              return {
+                select: () => ({
+                  eq: () => ({
+                    maybeSingle: async () => ({ data: null, error: null }),
+                  }),
+                }),
+              };
+            }
             if (table === "company_users") {
               return {
                 select: () => ({
@@ -152,6 +161,25 @@ async function main() {
     }
   });
 
+  await test("pending applicants may enter the seller panel without sales rights", async () => {
+    const { isCspPartnerPanelStatusAllowed } = await import("./partner-access");
+    for (const allowed of [
+      "approved",
+      "active",
+      "certified",
+      "in_academy",
+      "under_review",
+      "pending",
+      "certification_required",
+      "needs_information",
+    ]) {
+      assert.equal(isCspPartnerPanelStatusAllowed(allowed), true, allowed);
+    }
+    for (const denied of ["rejected", "suspended", "terminated", ""]) {
+      assert.equal(isCspPartnerPanelStatusAllowed(denied), false, denied);
+    }
+  });
+
   await test("growth access requires authoritative has_access + role", () => {
     assert.equal(isGrowthPortalAccessGranted({ has_access: true, role: "growth_partner" }), true);
     assert.equal(isGrowthPortalAccessGranted({ has_access: true, role: "super_admin" }), true);
@@ -204,7 +232,7 @@ async function main() {
     activeAppUsers.add(userId);
     assert.equal(await authUserHasActiveCustomerMembership(userId), true);
     const destination = await getPostLoginPath(mockSupabase({ userId }), null, "app.aipify.ai");
-    assert.match(destination, /\/app\//);
+    assert.match(destination, /\/app(\/|$|\?)/);
     assert.doesNotMatch(destination, /\/partners/);
   });
 
@@ -215,12 +243,12 @@ async function main() {
     assert.match(destination, /\/partners/);
   });
 
-  await test("approved partner without APP membership lands on /partners", async () => {
+  await test("approved partner without APP membership lands on the seller panel", async () => {
     const userId = "partner-only";
     partnerStatusByUser[userId] = "approved";
     activeAppUsers.delete(userId);
     const destination = await getPostLoginPath(mockSupabase({ userId }), null, "app.aipify.ai");
-    assert.match(destination, /\/partners/);
+    assert.match(destination, /\/app\/sales-partner/);
   });
 
   await test("server layout and access API enforce status-gated partner access", () => {

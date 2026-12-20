@@ -3,6 +3,11 @@
  * Cookie session is the source of truth; Auth network lookups are bounded.
  */
 
+import {
+  canonicalizeSellerJourneyPath,
+  withSellerJourneyLocale,
+} from "./canonical-seller-destination";
+
 export const GP_SELLER_ONBOARDING_MIN_MS = 15_000;
 export const GP_SELLER_SIGNUP_FETCH_TIMEOUT_MS = 45_000;
 export const GP_SELLER_AUTH_STEP_TIMEOUT_MS = 12_000;
@@ -53,8 +58,12 @@ export async function withTimeout<T>(
 export function resolveSellerOnboardingContinueHref(
   path: string | null | undefined,
   hostname?: string | null,
+  locale?: string | null,
 ): string {
-  const safe = path && path.startsWith("/") ? path : "/app/growth-partner";
+  const safe = withSellerJourneyLocale(
+    canonicalizeSellerJourneyPath(path && path.startsWith("/") ? path : null),
+    locale,
+  );
   const host = (hostname ?? "").split(":")[0]?.toLowerCase() ?? "";
   if (host === "aipify.ai" || host === "www.aipify.ai") {
     return `https://app.aipify.ai${safe}`;

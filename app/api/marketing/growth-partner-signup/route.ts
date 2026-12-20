@@ -26,6 +26,7 @@ import {
 } from "@/lib/public-forms/bot-protection";
 import { createClient } from "@/lib/supabase/server";
 import { ensureCanonicalCspPartnerForPublicSeller } from "@/lib/platform/public-seller-canonical-csp";
+import { canonicalizeSellerJourneyPath } from "@/lib/growth-partner-signup/canonical-seller-destination";
 
 const GENERIC_SIGNUP_ERROR = "Something went wrong. Please try again.";
 
@@ -261,8 +262,16 @@ export async function POST(request: Request) {
       }
     }
 
+    const payloadOut: Record<string, unknown> =
+      data && typeof data === "object" ? { ...(data as Record<string, unknown>) } : { data };
+    if (ok) {
+      payloadOut.redirect_path = canonicalizeSellerJourneyPath(
+        typeof payloadOut.redirect_path === "string" ? payloadOut.redirect_path : null,
+      );
+    }
+
     return NextResponse.json({
-      ...(data && typeof data === "object" ? (data as Record<string, unknown>) : { data }),
+      ...payloadOut,
       application_reference: applicationReference,
       email_delivery: emailDelivery,
       seller_admin_href: sellerAdminHref,

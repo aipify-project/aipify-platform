@@ -14,6 +14,9 @@ import {
   buildPartnersPortalNavLabels,
 } from "@/lib/partners-portal/labels";
 import { resolvePartnersPortalServerAccess } from "@/lib/partners-portal/server-access";
+import { publicSellerCancelledRegistryStatusAccess } from "@/lib/platform/public-seller-canonical-csp";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { buildAnalyticsConsentLabels } from "@/lib/product-analytics/consent";
 import { buildPartnersPortalTopbarLabels } from "@/lib/partners-portal/shell-labels";
 import { coerceToAppLocale } from "@/lib/i18n/app-locales";
@@ -53,6 +56,11 @@ export default async function PartnersPortalLayout({
     redirect("/app/sales-partner");
   }
   if (access.kind === "denied") {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (user && (await publicSellerCancelledRegistryStatusAccess(user.id))) {
+      redirect("/app/sales-partner");
+    }
     return <AipifySystemNotice status="csp_partner_required" />;
   }
 

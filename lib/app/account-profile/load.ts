@@ -6,6 +6,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { resolveCustomerAvatarPointer } from "./avatar";
 import { loadAccountCompanyProfile } from "./load-company-profile";
 import {
@@ -71,11 +72,16 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
   const personalAddressEditable = !personalAddress.confirmedAt;
 
   let sellerPayoutAvailable = false;
+  let sellerApplicant = false;
   try {
-    const access = await resolveCommercialPanelAccess({
-      prefer: "sales_partner_commercial",
-      includeMembershipSummary: false,
-    });
+    const [access, sellerProfile] = await Promise.all([
+      resolveCommercialPanelAccess({
+        prefer: "auto",
+        includeMembershipSummary: false,
+      }),
+      loadPublicSellerCanonicalProfile(user.id),
+    ]);
+    sellerApplicant = Boolean(sellerProfile);
     sellerPayoutAvailable =
       access.kind === "allowed" &&
       (access.source === "csp" ||
@@ -84,6 +90,7 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
         access.source === "tenant_seller");
   } catch {
     sellerPayoutAvailable = false;
+    sellerApplicant = false;
   }
 
   return buildAccountProfileView({
@@ -103,5 +110,6 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     personalAddressCity: personalAddress.city || null,
     personalAddressCountry: personalAddress.country || null,
     sellerPayoutAvailable,
+    sellerApplicant,
   });
 }

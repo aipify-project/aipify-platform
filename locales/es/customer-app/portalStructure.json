@@ -7735,7 +7735,7 @@
       "addressCountry": "País (ISO)",
       "requestAddressCorrection": "Solicitar corrección de dirección",
       "payoutTitle": "Datos de pago",
-      "payoutBody": "Datos bancarios seguros para liquidaciones manuales de vendedor. El número completo nunca se muestra después de guardar.",
+      "payoutBody": "Estos son los datos bancarios para el pago de comisiones. No son datos de facturas de clientes. Puede añadirlos ahora; los derechos de venta y cobro permanecen cerrados hasta la aprobación y la certificación.",
       "payoutUnavailable": "Los datos de pago están disponibles para vendedores autorizados.",
       "countryStartTitle": "¿Sueñas con crear tu propia empresa?",
       "countryStartBody": "Puedes usar Aipify aunque aún no hayas registrado una empresa. Buddy te ayuda a encontrar información sobre cómo empezar en tu país.",
@@ -7814,6 +7814,42 @@
       "loadErrorTitle": "No se pudo cargar el panel",
       "loadErrorDescription": "Ocurrió algo inesperado al preparar el resumen de trabajo. Inténtelo de nuevo.",
       "retryLabel": "Intentar de nuevo"
+    },
+    "sellerApplication": {
+      "title": "Bienvenido a su espacio de vendedor",
+      "intro": "La solicitud está guardada. Aquí puede revisar el estado, los datos de empresa enviados, la configuración de cobro y el progreso en Academy.",
+      "statusLabel": "Estado de la solicitud",
+      "companyLabel": "Datos de empresa enviados",
+      "companyUnavailable": "No disponible",
+      "payoutTitle": "Datos de cobro de comisiones",
+      "payoutBody": "Añada los datos bancarios para el pago de comisiones. Esto no es la configuración de facturas de clientes y no abre derechos de venta.",
+      "payoutCta": "Abrir datos de cobro",
+      "academyTitle": "Academy",
+      "academyBody": "Los solicitantes pendientes pueden completar la formación autorizada de Academy antes de la aprobación.",
+      "academyProgress": "Progreso en Academy: {progress}",
+      "academyCta": "Abrir Academy",
+      "nextTitle": "Siguiente paso",
+      "nextPending": "La solicitud está en revisión. Complete la formación de Academy y añada los datos de cobro mientras espera.",
+      "nextNeedsInformation": "Se necesita más información. Abra soporte y actualice los datos solicitados.",
+      "nextApproved": "La solicitud está aprobada. Complete la certificación antes de que puedan abrirse las ventas de productos.",
+      "nextCertified": "La certificación está completa. Los derechos de venta de cada producto siguen las condiciones comerciales restantes.",
+      "cancelledTitle": "El registro de vendedor está cancelado",
+      "cancelledBody": "Este registro de vendedor permanece cancelado. Esta página no lo restaura, no lo aprueba y no lo abre.",
+      "statuses": {
+        "pending": "Pendiente de revisión",
+        "certification_required": "Certificación requerida",
+        "under_review": "En revisión",
+        "needs_information": "Necesita información",
+        "registered": "Registrado",
+        "applied": "Solicitud recibida",
+        "approved": "Aprobado",
+        "active": "Activo",
+        "certified": "Certificado",
+        "in_academy": "En Academy",
+        "rejected": "Rechazado",
+        "suspended": "Suspendido",
+        "cancelled": "Cancelado"
+      }
     }
   }
 }

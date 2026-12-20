@@ -5,6 +5,7 @@
  */
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { publicSellerRegistryBlocksApproval } from "@/lib/platform/public-seller-application-review";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const CSP_ACADEMY_BLOCKED_STATUSES = [
@@ -54,24 +55,43 @@ export async function resolveAcademyLearnerAccess(input: {
 
   let cspStatus: string | null = null;
   let publicStatus: string | null = null;
+  let registryCancelled = false;
   try {
     const admin = createServiceRoleClient();
     const [{ data: partner }, { data: profile }] = await Promise.all([
       admin.from("csp_partner_profiles").select("status").eq("auth_user_id", userId).maybeSingle(),
       admin
         .from("growth_partner_app_profiles")
-        .select("partner_status")
+        .select("partner_status, organization_id")
         .eq("auth_user_id", userId)
         .maybeSingle(),
     ]);
     cspStatus = typeof partner?.status === "string" ? partner.status : null;
     publicStatus = typeof profile?.partner_status === "string" ? profile.partner_status : null;
+    const organizationId =
+      typeof profile?.organization_id === "string" ? profile.organization_id : null;
+    if (organizationId) {
+      const customer = await admin
+        .from("customers")
+        .select("status, company_name")
+        .eq("id", organizationId)
+        .maybeSingle();
+      const customerStatus = typeof customer.data?.status === "string" ? customer.data.status : null;
+      const companyName =
+        typeof customer.data?.company_name === "string" ? customer.data.company_name : null;
+      registryCancelled = publicSellerRegistryBlocksApproval(
+        customerStatus,
+        Boolean(companyName?.startsWith("[removed]")),
+      );
+    }
   } catch {
     return { allowed: false, blocked: false, trainingStatus: null, membershipOnly: false };
   }
 
   const aipifyBlocked =
-    isCspAcademyBlockedStatus(cspStatus) || isCspAcademyBlockedStatus(publicStatus);
+    registryCancelled ||
+    isCspAcademyBlockedStatus(cspStatus) ||
+    isCspAcademyBlockedStatus(publicStatus);
   const trainingStatus = !aipifyBlocked && isCspAcademyTrainingStatus(cspStatus)
     ? cspStatus
     : !aipifyBlocked && isCspAcademyTrainingStatus(publicStatus)

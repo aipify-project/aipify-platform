@@ -9099,7 +9099,7 @@
       "addressCountry": "Land (ISO)",
       "requestAddressCorrection": "Be om adressekorreksjon",
       "payoutTitle": "Utbetalingsdetaljer",
-      "payoutBody": "Sikre bankopplysninger for manuelle selgerutbetalinger. Fullt kontonummer vises aldri etter lagring.",
+      "payoutBody": "Dette er bankopplysninger for provisjonsutbetalinger. De er ikke fakturaopplysninger for kunder. Du kan legge dem inn nå; salgs- og utbetalingsrettigheter forblir stengt til godkjenning og sertifisering.",
       "payoutUnavailable": "Utbetalingsdetaljer er tilgjengelige for autoriserte selgere.",
       "countryStartTitle": "Drømmer du om å starte din egen bedrift?",
       "countryStartBody": "Du kan bruke Aipify selv om du ikke har registrert en bedrift ennå. Kompis hjelper deg med å finne informasjon om hvordan du kommer i gang i landet ditt.",
@@ -9178,6 +9178,42 @@
       "loadErrorTitle": "Dashboard kunne ikke lastes",
       "loadErrorDescription": "Noe uventet skjedde mens Aipify forberedte arbeidsoversikten. Prøv igjen.",
       "retryLabel": "Prøv igjen"
+    },
+    "sellerApplication": {
+      "title": "Velkommen til selgerarbeidsområdet",
+      "intro": "Søknaden er lagret. Her ser du status, innsendte firmaopplysninger, utbetalingsoppsett og fremdrift i Academy.",
+      "statusLabel": "Søknadsstatus",
+      "companyLabel": "Innsendte firmaopplysninger",
+      "companyUnavailable": "Ikke tilgjengelig",
+      "payoutTitle": "Utbetalingsopplysninger for provisjon",
+      "payoutBody": "Legg inn bankopplysningene som brukes til provisjonsutbetalinger. Dette er ikke kundefakturering, og det åpner ikke salgsrettigheter.",
+      "payoutCta": "Åpne utbetalingsdetaljer",
+      "academyTitle": "Academy",
+      "academyBody": "Søkere som venter på behandling kan fullføre autorisert Academy-opplæring før godkjenning.",
+      "academyProgress": "Fremdrift i Academy: {progress}",
+      "academyCta": "Åpne Academy",
+      "nextTitle": "Neste steg",
+      "nextPending": "Søknaden er til vurdering. Fullfør Academy-opplæringen og legg inn utbetalingsopplysninger mens du venter.",
+      "nextNeedsInformation": "Det trengs mer informasjon. Åpne kundestøtte og oppdater de etterspurte opplysningene.",
+      "nextApproved": "Søknaden er godkjent. Fullfør sertifisering før produktsalg kan åpnes.",
+      "nextCertified": "Sertifiseringen er fullført. Produktspesifikke salgsrettigheter følger fortsatt de gjenværende kommersielle vilkårene.",
+      "cancelledTitle": "Selgerregisteret er kansellert",
+      "cancelledBody": "Dette selgerregisteret forblir kansellert. Det blir ikke gjenopprettet, godkjent eller åpnet fra denne siden.",
+      "statuses": {
+        "pending": "Venter på vurdering",
+        "certification_required": "Sertifisering kreves",
+        "under_review": "Til vurdering",
+        "needs_information": "Trenger informasjon",
+        "registered": "Registrert",
+        "applied": "Søknad mottatt",
+        "approved": "Godkjent",
+        "active": "Aktiv",
+        "certified": "Sertifisert",
+        "in_academy": "I Academy",
+        "rejected": "Avvist",
+        "suspended": "Suspendert",
+        "cancelled": "Kansellert"
+      }
     }
   }
 }

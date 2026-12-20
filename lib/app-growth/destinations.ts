@@ -8,6 +8,7 @@ const INTERNAL_PATHS = new Set([
   "/app/store",
   "/app/profile",
   "/app/growth-partner",
+  "/app/sales-partner",
   "/app/sales-partner/academy",
   "/register",
   "/start",

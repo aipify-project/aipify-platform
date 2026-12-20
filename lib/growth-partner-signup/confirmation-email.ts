@@ -21,8 +21,8 @@ import {
 import { buildSellerApplicationAdminHref } from "./platform-notification";
 
 export const GP_SELLER_LOGIN_URL = "https://app.aipify.ai/login";
-export const GP_SELLER_PANEL_URL = "https://app.aipify.ai/app/growth-partner";
-export const GP_ACADEMY_URL = "https://app.aipify.ai/app/growth-partner/academy";
+export const GP_SELLER_PANEL_URL = "https://app.aipify.ai/app/sales-partner";
+export const GP_ACADEMY_URL = "https://app.aipify.ai/app/sales-partner/academy";
 export const GP_SUPPORT_URL = "https://aipify.ai/contact";
 export const GP_PROGRAM_URL = "https://aipify.ai/growth-partners";
 export const GP_PLATFORM_SELLERS_URL = "https://app.aipify.ai/platform/sellers";
