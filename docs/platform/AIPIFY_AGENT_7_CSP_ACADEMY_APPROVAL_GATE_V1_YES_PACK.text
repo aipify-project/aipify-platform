@@ -1,10 +1,11 @@
 AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
 Agent 7 CSP Academy Approval Gate V1
-20 December 2026 | CANDIDATE ONLY — NOT APPLIED
+20 December 2026 | STAGING FORWARD APPLIED — PRODUCTION NOT APPLIED
 
 This assignment is not a SQL YES. Ordinary Academy gates ship separately.
-Apply Staging first, then Production, only after the owner quotes the
-exact token for this pack.
+Staging FORWARD was applied after the owner quoted
+YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1. Do not reapply that unchanged
+FORWARD. Production remains unapplied until a later exact Production YES.
 
 Do not reapply:
   YES_PRODUCTION_ACADEMY_COMBINED_PARITY_DUAL_GATE_V1
@@ -14,9 +15,11 @@ Do not reapply:
 
 Previous CSP approval-gate Staging plan hash is superseded. Do not apply:
   STAGING AUTHZ PLAN 380ee62605c83ce7f119fada6fbaed020bb396f20adae9af6d7a9364c0a49532
+  STAGING AUTHZ PLAN 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
   YES PACK 9c76d21dd1faaee05bfe42da23176fee142b2f2853628da82371bd934493318a
   YES PACK 4e7c647d3d8f2deb8d8347e1be1bf29f963d08a55fd054f108b8d87afe0bf6a3
   YES PACK 37c9047600a03b28c12a14d6087840b59bb375b5668edd18698576494f9df641
+  YES PACK 0f3f550bb556e91fa3d790ec20861a78d29862ce990d9f572cce1c7a9f6fbf98
 
 This pack only replaces public._csp_academy_status_training(text).
 It does not rewrite exams, questions, certificates, dual-gate, or
@@ -73,17 +76,23 @@ ROLLBACK
 
 STAGING AUTHZ PLAN
   Path: supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
-  SHA256: 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
+  SHA256: d8cd1ae17610a5a342899cdedd02cc88933b81e24f656ba4d0efde6d61e5176c
+
+FORWARD, VERIFY, and ROLLBACK hashes are unchanged from the Staging-applied
+CSP pack. The previous AUTHZ PLAN 6d96b2e8 is superseded because it wrote
+illegal persisted status certification_required. certification_required
+remains an application label, not a Staging CSP CHECK value.
 
 SHA256 values above were recalculated from the candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
-Committed SQL:
-  94c8cf74d8d0f53429c9641cdef0db5b98953729
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+Applied CSP FORWARD / unchanged VERIFY / ROLLBACK:
+  1cfc47ae2ac2402a61ef5b460dee8bf6ee000e8f
+  https://github.com/aipify-project/aipify-platform/blob/1cfc47ae2ac2402a61ef5b460dee8bf6ee000e8f/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1cfc47ae2ac2402a61ef5b460dee8bf6ee000e8f/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/1cfc47ae2ac2402a61ef5b460dee8bf6ee000e8f/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+
+Corrected AUTHZ PLAN commit is recorded in the RESULT after push.
 
 SCOPE
   Staging auedugihkduoaikfusqe first
@@ -105,7 +114,11 @@ STAGING PLAN AFTER YES
    - approved statuses remain trainable
    - JWT subject switches and a pending caller is denied Aipify platform
      seller catalog; lawful company_training catalog may remain
-   Temporary status probes roll back. Result rows contain PASS/FAIL only.
+   - approved mapped seller can open the platform seller catalog
+   Pending probes use persisted CSP statuses applied, registered,
+   under_review, and needs_information. certification_required is an
+   application label, not a persisted CSP status. Temporary status probes
+   roll back. Result rows contain PASS/FAIL only.
 7) Confirm questions, courses, and exam attempt RPC are preserved.
 8) Confirm Production remains unapplied.
 9) Only then request YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
