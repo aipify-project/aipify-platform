@@ -5,6 +5,8 @@ import { loadCompanionTenantContextLite } from "@/lib/companion-runtime/tenant-c
 import { withAsyncTimeout } from "@/lib/core/async-with-timeout";
 import { coerceToCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
+import { attachInteractiveKompisAsk } from "./interactive-ask-attachment";
+import type { KompisStructuredComponent } from "./structured-components";
 import type { Translator } from "@/lib/i18n/translate";
 import type { UserRole } from "@/lib/tenant/types";
 import {
@@ -161,6 +163,8 @@ export type PlatformKompisAskResult = {
   videoRecommendations?: KompisKnowledgeVideoRecommendation[];
   /** Agent 1 Product Store cards — authorized hrefs only. */
   productCards?: KompisCatalogProductCard[];
+  /** Typed interactive components — text remains the fallback. */
+  components?: KompisStructuredComponent[];
 };
 
 function resolveAskActions(input: {
@@ -1013,13 +1017,26 @@ export async function askPlatformKompis(
       (card, index, all) => all.findIndex((other) => other.id === card.id) === index,
     );
 
-    return {
-      ok: true,
+    const interactive = await attachInteractiveKompisAsk({
+      message,
+      pathname: input.pathname,
+      scope: input.scope,
+      supabase: input.supabase,
+      t: input.t,
       answer: answer || unknown,
+      unknown,
       sources: meaningfulSources(
         withoutDuplicateSourceHrefs([...liveSource, ...faqSources, ...coreSources], actions),
         sourceFallback,
       ),
+      productCards: mergedProductCards,
+      videoRecommendations,
+    });
+
+    return {
+      ok: true,
+      answer: interactive.answer,
+      sources: interactive.sources,
       actions,
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
@@ -1027,10 +1044,12 @@ export async function askPlatformKompis(
       usedTool:
         Boolean(answerBody.liveIntegrationToolUsed) ||
         Boolean(catalogEvidence) ||
-        Boolean(liveEvidencePack),
+        Boolean(liveEvidencePack) ||
+        interactive.usedCompanyKnowledge,
       faqEvidenceCount: faqEvidence.length,
       videoRecommendations,
       productCards: mergedProductCards.length > 0 ? mergedProductCards : undefined,
+      components: interactive.components.length > 0 ? interactive.components : undefined,
     };
   } catch {
     if (faqEvidence.length > 0) {
@@ -1039,30 +1058,43 @@ export async function askPlatformKompis(
         faqEvidence,
         input.t("platform.platformKompis.assistant.unknown"),
       );
-      return {
-        ok: true,
+      const faqVideos = attachKompisKnowledgeVideosToAsk({
+        scope: input.scope,
+        videos: input.knowledgeVideos ?? [],
+        allowedProductRefs: input.allowedProductRefs,
+        allowedPanelRefs: input.allowedPanelRefs,
+      });
+      const interactive = await attachInteractiveKompisAsk({
+        message,
+        pathname: input.pathname,
+        scope: input.scope,
+        supabase: input.supabase,
+        t: input.t,
         answer: sanitizeKompisAnswerText(
           platformAdminSurface
             ? adaptPlatformAdminAnswerTerminology(faqAnswer, answerLocale)
             : faqAnswer,
         ),
+        unknown: input.t("platform.platformKompis.assistant.unknown"),
         sources: faqEvidence.map((item) => ({
           id: item.id,
           label: sanitizeKompisSourceLabel(item.title, sourceFallback),
           kind: "faq",
         })),
+        videoRecommendations: faqVideos,
+      });
+      return {
+        ok: true,
+        answer: interactive.answer,
+        sources: interactive.sources,
         actions: resolveAskActions({ message, scope: input.scope, t: input.t }),
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
         confidence: "high",
-        usedTool: false,
+        usedTool: interactive.usedCompanyKnowledge,
         faqEvidenceCount: faqEvidence.length,
-        videoRecommendations: attachKompisKnowledgeVideosToAsk({
-          scope: input.scope,
-          videos: input.knowledgeVideos ?? [],
-          allowedProductRefs: input.allowedProductRefs,
-          allowedPanelRefs: input.allowedPanelRefs,
-        }),
+        videoRecommendations: faqVideos,
+        components: interactive.components.length > 0 ? interactive.components : undefined,
       };
     }
     return {

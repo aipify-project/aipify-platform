@@ -809,7 +809,17 @@
       "noRecent": "Aún no hay artículos recientes.",
       "roleLabel": "Rol",
       "retry": "Intentar de nuevo",
-      "loadError": "No se pudo cargar el conocimiento de empleados. Inténtelo de nuevo."
+      "loadError": "No se pudo cargar el conocimiento de empleados. Inténtelo de nuevo.",
+      "importCsv": "Importar archivos FAQ",
+      "importCsvHint": "Seleccione uno o más archivos CSV con columnas de pregunta y respuesta. Las filas importadas quedan pendientes de aprobación.",
+      "importCsvPreview": "Vista previa",
+      "importCsvSave": "Guardar filas válidas para aprobación",
+      "importCsvEmpty": "No se encontraron filas FAQ en los archivos seleccionados.",
+      "importCsvInvalid": "No se pudo leer el archivo como CSV de pregunta y respuesta.",
+      "importCsvSaved": "Las filas válidas se guardaron y se enviaron para aprobación.",
+      "importCsvIssueQuestion": "Falta la pregunta",
+      "importCsvIssueAnswer": "Falta la respuesta",
+      "importCsvIssueCategory": "La categoría no se reconoce"
     }
   },
   "websiteKompisPlans": {

@@ -2558,7 +2558,17 @@
       "noRecent": "Ingen seneste artikler endnu.",
       "roleLabel": "Rolle",
       "retry": "Prøv igen",
-      "loadError": "Kunne ikke indlæse medarbejderviden. Prøv igen."
+      "loadError": "Kunne ikke indlæse medarbejderviden. Prøv igen.",
+      "importCsv": "Importér FAQ-filer",
+      "importCsvHint": "Vælg en eller flere CSV-filer med kolonner til spørgsmål og svar. Importerede rækker afventer godkendelse.",
+      "importCsvPreview": "Forhåndsvisning",
+      "importCsvSave": "Gem gyldige rækker til godkendelse",
+      "importCsvEmpty": "Ingen FAQ-rækker blev fundet i de valgte filer.",
+      "importCsvInvalid": "Filen kunne ikke læses som en spørgsmål-og-svar-CSV.",
+      "importCsvSaved": "Gyldige rækker blev gemt og sendt til godkendelse.",
+      "importCsvIssueQuestion": "Spørgsmålet mangler",
+      "importCsvIssueAnswer": "Svaret mangler",
+      "importCsvIssueCategory": "Kategorien genkendes ikke"
     }
   },
   "innovationImpactEngine": {

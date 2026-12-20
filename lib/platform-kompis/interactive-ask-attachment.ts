@@ -1,0 +1,258 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { parseMeetingList } from "@/lib/app-portal/meetings";
+import { parseEmployeeAnswer } from "@/lib/employee-knowledge-engine";
+import type { Translator } from "@/lib/i18n/translate";
+import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
+import type { KompisKnowledgeVideoRecommendation } from "@/lib/platform-kompis-knowledge-video/recommendation";
+import type { PlatformKompisScope } from "./scope";
+import {
+  sanitizeKompisComponentHref,
+  sanitizeKompisThumbnailUrl,
+  type KompisStructuredComponent,
+} from "./structured-components";
+
+type InteractiveAskSource = {
+  id: string;
+  label: string;
+  kind: string;
+  href?: string;
+};
+
+const CALENDAR_INTENT =
+  /(calendar|kalender|møte|møter|meeting|meetings|agenda|schedule|planlagt|upcoming)/i;
+const GALLERY_INTENT =
+  /(image|images|picture|pictures|photo|photos|gallery|bilde|bilder|bildene|galleri|foto)/i;
+const TABLE_INTENT = /(compare|comparison|sammenlign|sammenligning|table|tabell)/i;
+const MEETINGS_HREF = "/app/kompis-bedrift/meetings";
+const KNOWLEDGE_HREF = "/app/kompis-bedrift/knowledge";
+
+export type InteractiveAskAttachment = {
+  answer: string;
+  sources: InteractiveAskSource[];
+  components: KompisStructuredComponent[];
+  usedCompanyKnowledge: boolean;
+};
+
+export function looksLikeCalendarAsk(message: string, pathname: string): boolean {
+  return CALENDAR_INTENT.test(message) || pathname.includes("/meetings");
+}
+
+export function looksLikeGalleryAsk(message: string): boolean {
+  return GALLERY_INTENT.test(message);
+}
+
+export async function attachInteractiveKompisAsk(input: {
+  message: string;
+  pathname: string;
+  scope: PlatformKompisScope;
+  supabase?: SupabaseClient;
+  t: Translator;
+  answer: string;
+  unknown: string;
+  sources: InteractiveAskSource[];
+  productCards?: KompisCatalogProductCard[];
+  videoRecommendations?: KompisKnowledgeVideoRecommendation[];
+}): Promise<InteractiveAskAttachment> {
+  let answer = input.answer;
+  const sources = [...input.sources];
+  const components: KompisStructuredComponent[] = [];
+  let usedCompanyKnowledge = false;
+
+  if (
+    input.scope.workspace === "app" &&
+    input.scope.allowBedriftInternalKnowledge &&
+    input.supabase
+  ) {
+    const company = await loadAuthorizedCompanyKnowledge(input.supabase, input.message);
+    if (company) {
+      usedCompanyKnowledge = true;
+      const coreUnknown =
+        !answer.trim() ||
+        answer.trim() === input.unknown ||
+        answer.trim() === input.t("platform.platformKompis.assistant.insufficientEvidence");
+      if (coreUnknown) {
+        answer = company.answer;
+      } else if (!answer.includes(company.answer)) {
+        answer = `${answer}\n\n${company.answer}`;
+      }
+      sources.push({
+        id: company.sourceId,
+        label: company.sourceLabel,
+        kind: "employee_knowledge",
+        href: KNOWLEDGE_HREF,
+      });
+    }
+  }
+
+  if (input.scope.workspace === "app" && looksLikeCalendarAsk(input.message, input.pathname)) {
+    components.push(
+      await loadAuthorizedCalendarComponent({
+        supabase: input.supabase,
+        t: input.t,
+      }),
+    );
+  }
+
+  const gallery = buildAuthorizedGalleryComponent({
+    t: input.t,
+    message: input.message,
+    videos: input.videoRecommendations ?? [],
+  });
+  if (gallery) components.push(gallery);
+
+  if (TABLE_INTENT.test(input.message) && (input.productCards?.length ?? 0) > 0) {
+    components.push({
+      type: "data_table",
+      title: input.t("platform.platformKompis.assistant.tableTitle"),
+      state: "ready",
+      columns: [
+        input.t("platform.platformKompis.assistant.tableProduct"),
+        input.t("platform.platformKompis.assistant.tableStatus"),
+        input.t("platform.platformKompis.assistant.tablePrice"),
+      ],
+      rows: (input.productCards ?? []).map((card) => [
+        card.title,
+        localizeProductState(card.state, card.lifetime, input.t),
+        card.priceLabel ?? input.t("platform.platformKompis.assistant.productStateUnknown"),
+      ]),
+    });
+  }
+
+  return { answer, sources, components, usedCompanyKnowledge };
+}
+
+async function loadAuthorizedCompanyKnowledge(
+  supabase: SupabaseClient,
+  question: string,
+): Promise<{ answer: string; sourceId: string; sourceLabel: string } | null> {
+  try {
+    const { data, error } = await supabase.rpc("answer_employee_question", {
+      p_question: question,
+    });
+    if (error) return null;
+    const parsed = parseEmployeeAnswer(data);
+    if (!parsed.has_customer || parsed.enabled === false) return null;
+    const answer = (parsed.answer ?? "").trim();
+    if (!answer) return null;
+    const score = parsed.confidence_score ?? 0;
+    if (score < 50) return null;
+    if (/no approved knowledge found/i.test(parsed.title ?? "")) return null;
+    return {
+      answer,
+      sourceId: parsed.source_reference?.trim() || "employee-knowledge",
+      sourceLabel:
+        (parsed.title ?? "").trim() ||
+        "approved company knowledge",
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function loadAuthorizedCalendarComponent(input: {
+  supabase?: SupabaseClient;
+  t: Translator;
+}): Promise<KompisStructuredComponent> {
+  const title = input.t("platform.platformKompis.assistant.calendarTitle");
+  const href = sanitizeKompisComponentHref(MEETINGS_HREF);
+  if (!input.supabase) {
+    return { type: "calendar", title, state: "unavailable", timezone: "UTC", events: [], href };
+  }
+  try {
+    const { data, error } = await input.supabase.rpc("list_app_portal_meetings", {
+      p_meeting_type: null,
+      p_organizer_id: null,
+      p_status: null,
+      p_date_from: null,
+      p_date_to: null,
+      p_participant_id: null,
+      p_outstanding_actions: null,
+      p_search: null,
+    });
+    if (error) {
+      const forbidden = /permission|forbidden|not authorized|42501/i.test(error.message);
+      return {
+        type: "calendar",
+        title,
+        state: forbidden ? "forbidden" : "unavailable",
+        timezone: "UTC",
+        events: [],
+        href,
+      };
+    }
+    const parsed = parseMeetingList(data);
+    if (!parsed.found) {
+      return { type: "calendar", title, state: "unavailable", timezone: "UTC", events: [], href };
+    }
+    const events = parsed.items
+      .filter((item) => item.status !== "cancelled")
+      .slice(0, 12)
+      .map((item) => ({
+        id: item.id,
+        title: item.title,
+        startsAt: item.meeting_at,
+        durationMinutes: item.duration_minutes,
+        status: item.status,
+        href,
+      }));
+    return {
+      type: "calendar",
+      title,
+      state: events.length > 0 ? "ready" : "empty",
+      timezone: "UTC",
+      events,
+      href,
+    };
+  } catch {
+    return { type: "calendar", title, state: "unavailable", timezone: "UTC", events: [], href };
+  }
+}
+
+function localizeProductState(
+  state: string,
+  lifetime: boolean,
+  t: Translator,
+): string {
+  if (lifetime && state === "active") {
+    return t("platform.platformKompis.assistant.productStateLifetime");
+  }
+  if (state === "active") return t("platform.platformKompis.assistant.productStateActive");
+  if (state === "coming_later") return t("platform.platformKompis.assistant.productStateComingSoon");
+  if (state === "not_licensed") return t("platform.platformKompis.assistant.productStateAvailable");
+  return t("platform.platformKompis.assistant.productStateUnknown");
+}
+
+function buildAuthorizedGalleryComponent(input: {
+  t: Translator;
+  message: string;
+  videos: KompisKnowledgeVideoRecommendation[];
+}): KompisStructuredComponent | null {
+  const items = input.videos
+    .map((video) => {
+      const thumbnailUrl = sanitizeKompisThumbnailUrl(video.thumbnailUrl);
+      if (!thumbnailUrl) return null;
+      return {
+        id: video.videoId,
+        alt: video.title,
+        thumbnailUrl,
+        href: null as string | null,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+
+  if (items.length > 0) {
+    return {
+      type: "image_gallery",
+      title: input.t("platform.platformKompis.assistant.galleryTitle"),
+      state: "ready",
+      items,
+    };
+  }
+  if (!looksLikeGalleryAsk(input.message)) return null;
+  return {
+    type: "image_gallery",
+    title: input.t("platform.platformKompis.assistant.galleryTitle"),
+    state: "unavailable",
+    items: [],
+  };
+}

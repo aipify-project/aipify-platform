@@ -8,6 +8,7 @@ import {
   canPersistEmployeeKnowledgeDraft,
   parseEmployeeAnswer,
   parseEmployeeKnowledgeCenter,
+  parseEmployeeKnowledgeCsvFiles,
   parseEmployeeKnowledgeItemRow,
   recentKnowledgeItems,
   sortKnowledgeItemsNewestFirst,
@@ -15,6 +16,7 @@ import {
   toneForItemStatus,
   type EmployeeAnswer,
   type EmployeeKnowledgeCenter,
+  type EmployeeKnowledgeCsvParseResult,
   type EmployeeKnowledgeItemRow,
   type EmployeeKnowledgeLabels,
   type EkeSettings,
@@ -117,6 +119,9 @@ export function EmployeeKnowledgeAdminPanel({
   const [formError, setFormError] = useState<string | null>(null);
   const [formSuccess, setFormSuccess] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [csvResults, setCsvResults] = useState<EmployeeKnowledgeCsvParseResult[]>([]);
+  const [csvError, setCsvError] = useState<string | null>(null);
+  const [csvSaved, setCsvSaved] = useState(false);
 
   const refresh = useCallback(async () => {
     setLoadError(false);
@@ -219,6 +224,72 @@ export function EmployeeKnowledgeAdminPanel({
     await refresh();
     if (sendForApproval) setSection("pending");
     else setSection("articles");
+  }
+
+  async function readCsvFiles(fileList: FileList | null) {
+    setCsvSaved(false);
+    setCsvError(null);
+    if (!fileList || fileList.length === 0) {
+      setCsvResults([]);
+      return;
+    }
+    const files = await Promise.all(
+      [...fileList].map(async (file) => ({
+        name: file.name,
+        text: await file.text(),
+      })),
+    );
+    setCsvResults(parseEmployeeKnowledgeCsvFiles(files));
+  }
+
+  function csvIssueLabel(issue: string): string {
+    if (issue === "missing_question") return wSafeIssue("question");
+    if (issue === "missing_answer") return wSafeIssue("answer");
+    if (issue === "unknown_category") return wSafeIssue("category");
+    return labels.workspace.importCsvInvalid;
+  }
+
+  function wSafeIssue(kind: "question" | "answer" | "category"): string {
+    if (kind === "question") return labels.workspace.importCsvIssueQuestion;
+    if (kind === "answer") return labels.workspace.importCsvIssueAnswer;
+    return labels.workspace.importCsvIssueCategory;
+  }
+
+  async function saveCsvRows() {
+    const validRows = csvResults.flatMap((result) =>
+      result.error ? [] : result.rows.filter((row) => row.issues.length === 0),
+    );
+    if (validRows.length === 0) {
+      setCsvError(labels.workspace.importCsvEmpty);
+      return;
+    }
+    setSaving(true);
+    setCsvError(null);
+    for (const row of validRows) {
+      const res = await fetch("/api/employee-knowledge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "create_item",
+          category: row.category,
+          title: row.question,
+          content: row.answer,
+          source_type: "csv_import",
+          approved: false,
+        }),
+      });
+      if (!res.ok) {
+        setSaving(false);
+        setCsvError(labels.workspace.createError);
+        await refresh();
+        return;
+      }
+    }
+    setSaving(false);
+    setCsvSaved(true);
+    setCsvResults([]);
+    setSection("pending");
+    await refresh();
   }
 
   async function approveItem(id: string) {
@@ -410,6 +481,65 @@ export function EmployeeKnowledgeAdminPanel({
               </button>
             </div>
             <StatusChip tone="warning" label={w.statusDraft} />
+          </div>
+
+          <div className="space-y-3 rounded-2xl border border-[var(--app-border,#E5E7F0)] bg-white p-4">
+            <h3 className="text-lg font-semibold text-[var(--app-text,#202336)]">{w.importCsv}</h3>
+            <p className="text-sm text-[var(--app-text-muted,#5C6275)]">{w.importCsvHint}</p>
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              multiple
+              onChange={(event) => void readCsvFiles(event.target.files)}
+              className="block w-full text-sm text-[var(--app-text,#202336)]"
+            />
+            {csvResults.length > 0 ? (
+              <div className="space-y-3">
+                <p className="text-sm font-medium text-[var(--app-text,#202336)]">{w.importCsvPreview}</p>
+                {csvResults.map((result) => (
+                  <div key={result.fileName} className="rounded-xl border border-[var(--app-border,#E5E7F0)] p-3">
+                    <p className="text-sm font-semibold text-[var(--app-text,#202336)]">{result.fileName}</p>
+                    {result.error ? (
+                      <p className="mt-2 text-sm text-rose-800">
+                        {result.error === "empty_file" ? w.importCsvEmpty : w.importCsvInvalid}
+                      </p>
+                    ) : (
+                      <ul className="mt-2 space-y-2">
+                        {result.rows.map((row) => (
+                          <li key={`${result.fileName}-${row.rowNumber}`} className="text-sm text-[var(--app-text,#202336)]">
+                            <p className="font-medium">{row.question || w.questionLabel}</p>
+                            <p className="text-[var(--app-text-muted,#5C6275)]">{row.answer || w.answerLabel}</p>
+                            {row.issues.length > 0 ? (
+                              <p className="text-rose-800">{row.issues.map(csvIssueLabel).join(" · ")}</p>
+                            ) : (
+                              <StatusChip tone="warning" label={w.statusPending} />
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => void saveCsvRows()}
+                  className="rounded-xl bg-[var(--app-primary,#7357E8)] px-5 py-3 text-base font-semibold text-white shadow-sm hover:opacity-95 disabled:opacity-60"
+                >
+                  {w.importCsvSave}
+                </button>
+              </div>
+            ) : null}
+            {csvError ? (
+              <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
+                {csvError}
+              </p>
+            ) : null}
+            {csvSaved ? (
+              <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                {w.importCsvSaved}
+              </p>
+            ) : null}
           </div>
 
           <div className="border-t border-[var(--app-border,#E5E7F0)] pt-5">

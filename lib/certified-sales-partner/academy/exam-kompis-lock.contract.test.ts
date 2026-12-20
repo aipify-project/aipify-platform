@@ -34,6 +34,18 @@ test("companion enqueue rejects during exam lock", () => {
   assert.match(src, /status:\s*examGate\.status/);
 });
 
+test("platform Kompis ask rejects during exam lock", () => {
+  const src = read("app/api/platform-kompis/ask/route.ts");
+  assert.match(src, /assertCompanionAllowedDuringExam/);
+  assert.match(src, /status:\s*examGate\.status/);
+});
+
+test("platform Kompis shell closes while exam lock is active", () => {
+  const src = read("components/platform/platform-kompis/PlatformKompisAssistantShell.tsx");
+  assert.match(src, /useExamKompisLocked/);
+  assert.match(src, /examLockActive/);
+});
+
 test("companion shell syncs exam lock", () => {
   const shell = read("components/app/companion-experience/CompanionShell.tsx");
   assert.match(shell, /CompanionExamKompisLockSync/);

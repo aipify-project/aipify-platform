@@ -2558,7 +2558,17 @@
       "noRecent": "Inga senaste artiklar ännu.",
       "roleLabel": "Roll",
       "retry": "Försök igen",
-      "loadError": "Kunde inte ladda medarbetarkunskap. Försök igen."
+      "loadError": "Kunde inte ladda medarbetarkunskap. Försök igen.",
+      "importCsv": "Importera FAQ-filer",
+      "importCsvHint": "Välj en eller flera CSV-filer med kolumner för fråga och svar. Importerade rader väntar på godkännande.",
+      "importCsvPreview": "Förhandsgranska",
+      "importCsvSave": "Spara giltiga rader för godkännande",
+      "importCsvEmpty": "Inga FAQ-rader hittades i de valda filerna.",
+      "importCsvInvalid": "Filen kunde inte läsas som en fråga-och-svar-CSV.",
+      "importCsvSaved": "Giltiga rader sparades och skickades för godkännande.",
+      "importCsvIssueQuestion": "Frågan saknas",
+      "importCsvIssueAnswer": "Svaret saknas",
+      "importCsvIssueCategory": "Kategorin känns inte igen"
     }
   },
   "innovationImpactEngine": {

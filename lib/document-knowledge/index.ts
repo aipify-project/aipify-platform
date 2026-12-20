@@ -81,3 +81,4 @@ export {
   documentStatusLabel,
 } from "./labels";
 export type { DocumentManagementLabels, KnowledgeManagementLabels } from "./labels";
+export * from "./multi-file-upload";

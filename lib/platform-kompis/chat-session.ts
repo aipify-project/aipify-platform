@@ -5,6 +5,10 @@
  */
 import { isSafeKompisInternalHref } from "@/lib/kompis-navigation/unsafe";
 import type { PlatformKompisWorkspace } from "./scope";
+import {
+  parseKompisStructuredComponents,
+  type KompisStructuredComponent,
+} from "./structured-components";
 
 export const PLATFORM_KOMPIS_CHAT_SESSION_VERSION = 1 as const;
 
@@ -49,6 +53,7 @@ export type PlatformKompisChatMessage = {
   actions?: PlatformKompisChatNavigationAction[];
   productCards?: PlatformKompisChatProductCard[];
   videoRecommendations?: PlatformKompisChatVideoRecommendation[];
+  components?: KompisStructuredComponent[];
 };
 
 export type PlatformKompisChatSession = {
@@ -177,6 +182,7 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
       }
       if (parsedCards.length > 0) productCards = parsedCards;
     }
+    const components = parseKompisStructuredComponents(row.components);
     out.push({
       id: row.id,
       role: row.role,
@@ -185,6 +191,7 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
       actions,
       productCards,
       videoRecommendations,
+      components: components.length > 0 ? components : undefined,
     });
   }
   return out;

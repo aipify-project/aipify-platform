@@ -1727,7 +1727,17 @@
       "noRecent": "Brak ostatnich artykułów.",
       "roleLabel": "Rola",
       "retry": "Spróbuj ponownie",
-      "loadError": "Nie udało się wczytać wiedzy pracowników. Spróbuj ponownie."
+      "loadError": "Nie udało się wczytać wiedzy pracowników. Spróbuj ponownie.",
+      "importCsv": "Importuj pliki FAQ",
+      "importCsvHint": "Wybierz jeden lub więcej plików CSV z kolumnami pytania i odpowiedzi. Zaimportowane wiersze czekają na zatwierdzenie.",
+      "importCsvPreview": "Podgląd",
+      "importCsvSave": "Zapisz poprawne wiersze do zatwierdzenia",
+      "importCsvEmpty": "W wybranych plikach nie znaleziono wierszy FAQ.",
+      "importCsvInvalid": "Nie udało się odczytać pliku jako CSV z pytaniem i odpowiedzią.",
+      "importCsvSaved": "Poprawne wiersze zostały zapisane i wysłane do zatwierdzenia.",
+      "importCsvIssueQuestion": "Brakuje pytania",
+      "importCsvIssueAnswer": "Brakuje odpowiedzi",
+      "importCsvIssueCategory": "Kategoria nie jest rozpoznawana"
     }
   },
   "websiteKompisPlans": {
