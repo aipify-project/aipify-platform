@@ -52,6 +52,7 @@ type Props = {
   trackingReady: boolean;
   generalReferralToken: string | null;
   referralChannel?: string | null;
+  referralPathStyle?: "csp" | "growth" | "merchant";
   /** Prefer SellerSalesProductInput; legacy draft shape still accepted. */
   products: Array<
     SellerSalesProductInput | { id: string; draft: ProductCommissionRegisterDraft }
@@ -94,13 +95,22 @@ function navButtonClass(selected: boolean): string {
 }
 
 /** Canonical company general referral — never hardcode a product landing as “general”. */
-function buildGeneralReferralPath(token: string, channel: string | null): string {
+function buildGeneralReferralPath(
+  token: string,
+  channel: string | null,
+  pathStyle?: "csp" | "growth" | "merchant",
+): string {
   const code = token.trim();
   if (!code) return "";
   if (isCoreCspLinkCode(code)) {
     const params = new URLSearchParams();
     params.set("channel", (channel ?? "referral_link").trim() || "referral_link");
     return `/r/${code}?${params.toString()}`;
+  }
+  if (pathStyle === "growth") {
+    const params = new URLSearchParams();
+    params.set("channel", (channel ?? "referral_link").trim() || "referral_link");
+    return `/p/${encodeURIComponent(code)}?${params.toString()}`;
   }
   return `/r/${encodeURIComponent(code)}`;
 }
@@ -111,6 +121,7 @@ export function SalesPartnerSellerSalesProductsPanel({
   trackingReady,
   generalReferralToken,
   referralChannel,
+  referralPathStyle,
   products,
   promoteAllowedByProductKey,
   certificationStatusByProductKey = {},
@@ -137,6 +148,7 @@ export function SalesPartnerSellerSalesProductsPanel({
         trackingReady,
         generalReferralToken,
         referralChannel,
+        referralPathStyle,
         products,
         promoteAllowedByProductKey,
         certificationStatusByProductKey,
@@ -154,6 +166,7 @@ export function SalesPartnerSellerSalesProductsPanel({
       trackingReady,
       generalReferralToken,
       referralChannel,
+      referralPathStyle,
       products,
       promoteAllowedByProductKey,
       certificationStatusByProductKey,
@@ -533,7 +546,11 @@ export function SalesPartnerSellerSalesProductsPanel({
 
   const generalReferralPath =
     referralForScope.token != null
-      ? buildGeneralReferralPath(referralForScope.token, referralForScope.channel)
+      ? buildGeneralReferralPath(
+          referralForScope.token,
+          referralForScope.channel,
+          referralPathStyle,
+        )
       : "";
 
   return (

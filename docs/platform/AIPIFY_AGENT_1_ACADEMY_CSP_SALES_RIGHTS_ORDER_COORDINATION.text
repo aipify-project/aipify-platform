@@ -1,0 +1,79 @@
+AIPIFY — AGENT 1 → AGENT 7 COORDINATION
+Academy certification and canonical CSP seller relationship
+20 December 2026
+
+V4.1 Production activation is accepted. This pass does not reapply SQL.
+No new protected SQL is authorized.
+
+================================================================================
+OWNERSHIP
+================================================================================
+Agent 1 owns public seller approval, ordinary sales-rights consumers, and
+the canonical CSP relationship after a public application exists.
+
+Agent 7 owns Academy exam integrity, learner certificates, dual-gate
+certification_status sync, and binding learner-only certificates to an
+existing CSP partner_id.
+
+Academy must not create a CSP partner and must not open sales.
+Agent 1 does not create a second identity registry.
+
+================================================================================
+ORDER-INDEPENDENT CONTRACT
+================================================================================
+Approval and Aipify product certification may complete in either order.
+
+Sales stay closed when only one gate is present.
+
+Product sale opens only when ALL are true:
+  1. growth partner_status is approved / certified / active
+  2. growth certification_status is passed / certified / verified
+  3. linked customer registry is not cancelled, archived, suspended,
+     deleted, or marked removed
+  4. canonical csp_partner_profiles row exists for the same auth.users.id
+  5. that CSP status is certified or active
+  6. that product has a passed certificate bound to the CSP partner_id
+
+Agent 7 sync writes certification_status=passed after a passed Aipify exam
+without changing partner_status. Agent 1 consumers then re-evaluate the
+same dual-gate plus product certificate, regardless of which gate finished
+last.
+
+================================================================================
+CANONICAL CSP RELATIONSHIP
+================================================================================
+Public signup still does not insert CSP inside Core. After a successful
+ordinary signup, Agent 1 uses the existing seller-session writer
+csp_register_partner_application. That creates under_review only.
+
+After Platform approval, Agent 1 promotes that same partner to active
+through csp_set_partner_status. Approval still does not grant
+certification. Certification still does not approve the application.
+
+If the CSP row appears after approval, opening the approved application
+catch-up promotes it. Learner certificates then bind through Agent 7
+csp_sync_academy_learner_certification.
+
+Cancelled, archived, suspended, deleted, or removed registry rows never
+receive a CSP create or selling promotion.
+
+================================================================================
+CURRENT PRODUCTION READONLY FACTS
+================================================================================
+Production Core: qbcqoixhrvhnuwphefvw
+V4.1 writer and link gate remain live. Not reapplied.
+Agent 7 combined pack remains live. Not reapplied.
+get_growth_portal_access is absent; approved public sellers now enter
+through the growth profile gate.
+Owner application remains certification_required / pending.
+Linked registry remains cancelled and marked removed.
+Owner has no CSP partner. Sales link remains closed.
+Existing owner application was not approved or restored.
+
+================================================================================
+AGENT 7 REMAINING
+================================================================================
+Keep dual-gate sync and learner bind live.
+Do not create CSP from Academy.
+Do not restore or delete the named live test registration.
+Authenticated Production exam E2E remains a later owner journey.

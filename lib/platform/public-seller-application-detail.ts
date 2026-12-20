@@ -2,6 +2,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import {
   derivedPublicSellerApplicationRef,
   isPublicSellerProfileId,
+  publicSellerProductSalesRightsGranted,
 } from "@/lib/platform/public-seller-application-review";
 
 export { isPublicSellerProfileId };
@@ -31,6 +32,9 @@ export type PublicSellerApplicationDetail = {
   lastDecisionStatus: string | null;
   lastDecisionReason: string | null;
   lastDecisionAt: string | null;
+  cspPartnerStatus: string | null;
+  productCertificationPassed: boolean;
+  salesRightsOpen: boolean;
   applicantProvided: true;
 };
 
@@ -97,6 +101,30 @@ export async function fetchPublicSellerApplicationDetail(
         ? (data.profile_metadata as Record<string, unknown>)
         : {};
 
+    let cspPartnerStatus: string | null = null;
+    let productCertificationPassed = false;
+    if (authUserId) {
+      const partner = await admin
+        .from("csp_partner_profiles")
+        .select("id, status")
+        .eq("auth_user_id", authUserId)
+        .maybeSingle();
+      cspPartnerStatus = str(partner.data?.status);
+      const partnerId = str(partner.data?.id);
+      if (partnerId) {
+        const certs = await admin
+          .from("csp_product_certifications")
+          .select("status")
+          .eq("partner_id", partnerId)
+          .eq("status", "passed")
+          .limit(1);
+        productCertificationPassed = Array.isArray(certs.data) && certs.data.length > 0;
+      }
+    }
+
+    const partnerStatus = str(data.partner_status);
+    const certificationStatus = str(data.certification_status);
+
     return {
       kind: "found",
       detail: {
@@ -116,14 +144,22 @@ export async function fetchPublicSellerApplicationDetail(
         businessRegistrationNumber: str(data.business_registration_number),
         address: str(data.address),
         signupSource: str(data.signup_source),
-        partnerStatus: str(data.partner_status),
-        certificationStatus: str(data.certification_status),
+        partnerStatus,
+        certificationStatus,
         trainingProgressPct: num(data.training_progress_pct),
         createdAt: str(data.created_at),
         updatedAt: str(data.updated_at),
         lastDecisionStatus: str(metadata.last_decision_status),
         lastDecisionReason: str(metadata.last_decision_reason),
         lastDecisionAt: str(metadata.last_decision_at),
+        cspPartnerStatus,
+        productCertificationPassed,
+        salesRightsOpen: publicSellerProductSalesRightsGranted({
+          partnerStatus,
+          certificationStatus,
+          cspStatus: cspPartnerStatus,
+          productCertificationStatus: productCertificationPassed ? "passed" : null,
+        }),
         applicantProvided: true,
       },
     };

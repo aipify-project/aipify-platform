@@ -22,9 +22,16 @@ test("platform sellers overview loads public seller applications", () => {
   assert.match(api, /list_platform_public_seller_applications/);
   assert.match(detail, /\/api\/platform\/sellers\/public-applications\/decide/);
   assert.match(detailApi, /fetchPublicSellerApplicationDetail/);
+  assert.match(detailApi, /promoteCanonicalCspAfterPublicApproval/);
+  assert.match(detail, /salesRightsOpen/);
   assert.match(detailPage, /PublicSellerApplicationDetailPanel/);
   assert.match(decide, /decide_platform_public_seller_application/);
+  assert.match(decide, /promoteCanonicalCspAfterPublicApproval/);
   assert.doesNotMatch(decide, /deliverGpSellerConfirmationEmail/);
+  const signup = readFileSync(join(ROOT, "app/api/marketing/growth-partner-signup/route.ts"), "utf8");
+  assert.match(signup, /ensureCanonicalCspPartnerForPublicSeller/);
+  const academy = readFileSync(join(ROOT, "app/api/certified-sales-partner/academy/courses/route.ts"), "utf8");
+  assert.match(academy, /preparePublicSellerSalesJourney/);
 });
 
 test("public seller application labels exist in every active platform locale", () => {

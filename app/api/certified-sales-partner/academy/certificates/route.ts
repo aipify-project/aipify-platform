@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { listCallerAcademyCertificates } from "@/lib/certified-sales-partner/academy/caller-certificate";
 import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
-import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { publicSellerProductSalesRightsGranted } from "@/lib/platform/public-seller-application-review";
+import {
+  loadPublicSellerProductSaleState,
+  preparePublicSellerSalesJourney,
+} from "@/lib/platform/public-seller-canonical-csp";
 import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
 import { academyProductDisplayName, companyCertificateTitle, isAcademyProductId } from "@/lib/certified-sales-partner/academy/product-labels";
 import { CSP_CERTIFICATE_VERIFY_PATH_PREFIX } from "@/lib/certified-sales-partner/academy/certificate";
@@ -28,11 +32,7 @@ export async function GET(request: Request) {
     const locale =
       localeParam && (LOCALES as readonly string[]).includes(localeParam) ? localeParam : DEFAULT_LOCALE;
 
-    try {
-      await supabase.rpc("csp_sync_academy_learner_certification");
-    } catch {
-      // Sync RPC is absent until the dual-gate pack is applied.
-    }
+    await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
 
     const listed = await listCallerAcademyCertificates({
       supabase,
@@ -42,24 +42,17 @@ export async function GET(request: Request) {
       return NextResponse.json({ certificates: [] });
     }
 
-    let certificationStatus: string | null = null;
-    try {
-      const admin = createServiceRoleClient();
-      const { data: profile } = await admin
-        .from("growth_partner_app_profiles")
-        .select("partner_status, certification_status")
-        .eq("auth_user_id", user.id)
-        .maybeSingle();
-      if (typeof profile?.certification_status === "string") {
-        certificationStatus = profile.certification_status;
-      }
-    } catch {
-      certificationStatus = null;
-    }
-    const salesRightsGranted = growthPartnerSalesRightsGranted(
-      listed.partner.status,
-      certificationStatus,
-    );
+    const sale = await loadPublicSellerProductSaleState(user.id);
+    const partnerStatus = sale.profile?.partnerStatus ?? listed.partner.status;
+    const certificationStatus = sale.profile?.certificationStatus ?? null;
+    const salesRightsGranted = sale.profile
+      ? publicSellerProductSalesRightsGranted({
+          partnerStatus,
+          certificationStatus,
+          cspStatus: sale.cspStatus,
+          productCertificationStatus: sale.productCertificationPassed ? "passed" : null,
+        })
+      : growthPartnerSalesRightsGranted(listed.partner.status, certificationStatus);
 
     const certificates = [];
     for (const row of listed.certificates) {
@@ -100,9 +93,9 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         partnerId: listed.partner.partnerId,
-        partnerStatus: listed.partner.status,
+        partnerStatus,
         certificationStatus,
-        partnerActive: ["approved", "active", "certified"].includes(listed.partner.status),
+        partnerActive: ["approved", "active", "certified"].includes(partnerStatus),
         salesRightsGranted,
         displayName: listed.partner.displayName,
         certificates,
