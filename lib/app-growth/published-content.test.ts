@@ -90,6 +90,10 @@ assert.deepEqual(
   resolvePublishedGrowthAudiences({ isCustomer: false, isTrial: false, isSeller: true }),
   ["sellers_and_app_customers", "growth_partners"],
 );
+assert.deepEqual(
+  resolvePublishedGrowthAudiences({ isCustomer: false, isTrial: false, isSeller: false }),
+  [],
+);
 
 assert.equal(resolveCountryGuidance("no").covered, true);
 assert.equal(resolveCountryGuidance("").covered, false);
@@ -158,6 +162,8 @@ const api = readFileSync(join(process.cwd(), "app/api/app/growth-recommendations
 assert.match(api, /getAuthenticatedUserFromSession/);
 assert.match(api, /list_published_app_growth_recommendations/);
 assert.match(api, /resolvePublishedGrowthAudiences/);
+assert.match(api, /customer_denied/);
+assert.doesNotMatch(api, /seller\?\.found !== true/);
 const bind = readFileSync(join(process.cwd(), "app/api/app/bind-registration-source/route.ts"), "utf8");
 assert.match(bind, /bindRegistrationAttribution/);
 assert.doesNotMatch(bind, /searchParams|body\.organization/);

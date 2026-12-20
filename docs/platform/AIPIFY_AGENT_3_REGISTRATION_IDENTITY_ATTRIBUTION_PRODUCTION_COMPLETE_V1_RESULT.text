@@ -9,142 +9,56 @@ COUNTRY_GUIDANCE_CONNECTED_PASS=false
 PRODUCTION_DEPLOYED=true
 AUTHENTICATED_PRODUCTION_E2E=PENDING
 VISUAL_QA=PARTIAL
-STAGING_SQL_APPLIED=PARTIAL
+STAGING_SQL_APPLIED=V3
 STAGING_FUNCTIONAL_PASS=false
+V3_SOURCE_VALIDATED=true
+V3_STAGING_APPLIED=true
+FREE_V3_STAGING_FUNCTIONAL_PASS=false
+EMPLOYEE_V3_STAGING_FUNCTIONAL_PASS=true
+GROWTH_V3_STAGING_FUNCTIONAL_PASS=true
+SELLER_INVITE_V2_STAGING_FUNCTIONAL_PASS=true
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 CI success, HTTP 200, and deployment Ready are not functional completion.
 
 CURRENT RELEASE
-origin/main at Staging start: f5c93ace2bdb63ba027f92130d4d990f87ac279e
-Corrected candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
-Agent 3 ordinary merge: PR #1220 52c0e85784ffbd4e67580908e18903f1ba24391b
-Earlier ordinary merge: PR #1207 9674980da09d00e086fbcb06891dc7c437a65fa2
-Live app alias: https://app.aipify.ai -> dpl_DJZ2h12ES19ah2D4WBbRYWcZUTtm
-Live marketing alias: https://aipify.ai -> dpl_7KJaPC4N6JmZAv6sFJDLUcuPp89F
-GitHub Production deployments for merge 52c0e8578 are recorded for both Vercel projects.
-Public smoke: /register and /start 200. Norwegian /register still states that a free account works without company, website, organization number, or card.
-Unauth GET /api/app/growth-recommendations 401. Unauth POST /api/auth/ensure-free-customer 401.
-These HTTP results are not functional completion of the registration journeys.
+Approved V2 candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
+V3 candidate commit: a2abcb3ad2e2844175dd99c7e036267299887d77
 Protected Production SQL applied: none
-Production read-only after Staging: ensure_direct_free_aipify_customer absent, list_published_app_growth_recommendations absent, accept_organization_employee_invitation absent, seller invite email bind absent, website_kompis Free active rows = 0.
-
-STAGING YES EXECUTED
-Owner Staging YES 19.12.2026: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1, YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1, YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V1, YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1.
-Checksums matched the current YES pack before apply.
-GP public-link certification gate and Agent 1 V4 decide/link-gate SQL were not applied.
 No live email, payment, or Production SQL.
 
-1. Direct Free customer V1
-Applied to Staging auedugihkduoaikfusqe.
-Objects present: ensure_direct_free_aipify_customer, get_direct_free_kompis_web_status, website_kompis_plan, website_kompis_plan_state, tenant_modules mode/settings/enabled_at, customers_email_lower_uidx.
-handle_new_auth_user remains absent on Staging, so the trigger replace was skipped as designed.
-Official V1 verify file is Staging-unsafe: it casts handle_new_auth_user even when absent, and it reads prosecdef without FROM pg_proc. Compensating read-only checks confirmed the writer objects.
-Functional Staging evidence with generated @customer.example identities, no mail:
-- Unauthenticated ensure raised 42501.
-- Unconfirmed email returned email_unconfirmed.
-- Seller product_intent growth_partner skipped and created no customer.
-- Direct person without company, website, or org number created one private customer, one Free active website_kompis license, quota 150, company name equal to the person name, no domain, no subscription, license service status active.
-- Replay reused the same customer_id and license_id.
-- Optional company metadata created a company customer named from that metadata, org number null, no My Company, no domain.
-- Standard paid plan and lifetime subscription were preserved.
-- Seller identity could not read the Free customer's license status.
-Failed owner requirements on the applied V1 writer:
-- Replay reset answer_quota from 12 back to 150.
-- Replay changed website_kompis_plan_state from suspended back to active.
-- Replay of a deleted customer returned ok and kept an active Free license.
-Corrected checksum-bound V2 candidate is prepared and not applied.
+STAGING V3 APPLY
+Owner Staging YES 20.12.2026 applied Free V3, Employee V3, and Growth V3 in that order from commit a2abcb3ad.
+Seller Invite V2 was not reapplied. Staging confirm still PASS for email bind, accept, and replay.
+Verify files passed for all three V3 candidates.
+Production read-only probe after apply: ensure, growth list, employee accept, and lifecycle helper remain absent.
 
-2. Seller invite accept email bind V1
-Applied to Staging. Verify: email_bind_present true, invitee_email_checked true.
-Functional Staging evidence:
-- Wrong verified account: email_mismatch, not persisted.
-- Unverified email: email_mismatch, not persisted.
-- Expired invitation: invitation_expired, invitation marked expired.
-- Revoked invitation: invitation_revoked.
-- Matching confirmed invitee accepted without a pre-existing public.users home company row. Membership became active. Replay returned duplicate accepted.
-Failed owner requirement:
-- An existing inactive membership was reactivated to active on accept. Membership status values are active, inactive, invited, removed, waitlist. Suspended is not a seller-membership status.
-Corrected checksum-bound V2 candidate is prepared and not applied.
+STAGING V3 FUNCTIONAL RESULT
+1. Free license V3
+Newly created Staging customers without a website_kompis row receive a real active Free license: plan free, plan_state active, quota 150, licensed and enabled, no subscription, no domain, no organization number, and no invented My Company name.
+Replay keeps the same customer and license. Quota 12/138 is preserved. Paid, trial, and Lifetime entitlements are preserved. Disabled, suspended, and cancelled module rows are not re-enabled. Archived, cancelled, deleted, removed, and suspended customers return customer_not_active. Seller-only intent is skipped. Unauthorized account_status is blocked.
+Existing uninitialized website_kompis rows are not provisioned. First login returns preserved_existing and leaves plan, plan_state, and quota empty. This includes a Production-like row that is already enabled and licensed with a null plan. Production currently has two active-customer website_kompis rows with a null plan; one of those also has a commercial subscription that must stay preserved.
+Free V3 therefore fails the owner requirement for actual Free provisioning of existing uninitialized module rows. FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false.
 
-3. Employee invitation setup accept V1
-Staging apply failed: relation public.organization_employee_invitations does not exist.
-Production has organization_employee_invitations and organization_employee_profiles. Staging has neither.
-The V1 function also returns user_not_provisioned when public.users has no row, and users.company_id remains NOT NULL. That blocks setup without a pre-existing home company.
-Corrected checksum-bound V2 candidate creates the missing Staging tables only when absent, provisions a users row on the inviting organization's real company, preserves an existing home company_id, and refuses suspended or removed membership. Not applied. Needs a new Staging YES.
+2. Employee invitations V3
+Staging schema now matches Production for helper tables, indexes, foreign keys, RLS, empty policies, and postgres/service_role DML grants. anon and authenticated have no table grants.
+Accept reuses _irp_user_account_ok. Suspended, locked, and deleted account_status return account_not_authorized and leave the invitation pending. Wrong email, expiry, missing home-company provision, home-company preserve, and suspended membership protection PASS.
 
-4. Published APP growth recommendations V1
-Applied to Staging. Verify: anon execute false, authenticated execute true.
-Functional Staging evidence with generated announcement fixtures, later deleted:
-- Unauthenticated list raised 42501.
-- Unpublished, expired, no-placement, and wrong-locale cards were excluded.
-Failed owner requirement:
-- A signed-in non-seller received the growth_partners card.
-- A seller-only identity received the same card set as the customer, including all_customers.
-Ordinary APP parser now filters published cards by recipient audience. That ordinary correction does not replace the Core reader. Corrected checksum-bound V2 candidate is prepared and not applied.
-
-P0 FREE LICENSE
-Production root cause is unchanged: /register and /start create Auth users only. Production handle_new_auth_user still calls resolve_tenant_company and invents My Company when company fields are empty. No Production customers row and no website_kompis Free license are created by registration.
-Staging V1 proved the writer can create one identity, one customer relationship, and one Free license, including without website, company, or org number, and without a fictional company name.
-FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence after a separate Production YES and a corrected writer that does not reset quota, reactivate suspended licenses, or restore deleted customers.
+3. Growth recommendations V3
+Unauthenticated callers are denied. Customer, trial, and seller targeting PASS. Language mismatch hides English cards. Unpublished and expired cards stay hidden. Archived customers and unauthorized accounts receive no customer-only cards. Identities with no customer or seller relationship receive no cards.
 
 JOURNEY MATRIX
-1. Aipify.ai free account — PARTIAL
-   Ordinary resume remains live. Staging V1 writer works for create/replay/paid preserve, but fails quota, suspension, and deleted-customer protection. Production writer is not applied.
-
-2. Direct purchase — PARTIAL
-   Paid checkout remains closed. No purchase was created.
-
-3. Aipify seller personal product link — PARTIAL
-   GP certification gate SQL was not applied.
-
-4. Aipify seller registration — PARTIAL
-   Live Core still requires company_name and registered_business_confirmed. Public Aipify seller decide RPC remains absent. Agent 1 owns that writer.
-
-5. APP customer recruitment page — PARTIAL
-   No published merchant landing. No fake landing published.
-
-6. APP customer invitation link — PARTIAL
-   Staging V1 binds confirmed email, expiry, and replay. Inactive membership reactivation failed. Production bind is not applied.
-
-7. APP customer sales page — PARTIAL
-   Merchant sales-link writes remain gated.
-
-8. APP customer seller product link — PARTIAL
-   No authorized live merchant seller link for a positive attribution journey.
-
-9. Existing account joining another company or seller program — PARTIAL
-   Seller invite can complete without a pre-existing home company on Staging. Employee accept could not be applied on Staging because the invitation table is absent. Employee invite mail remains disconnected.
-
-COORDINATION
-Agent 1 remains owner of commercial Core, checkout, attribution, merchant program, catalog/plan/license, and the public seller decide writer. Agent 3 did not apply competing seller decision or link-gate SQL.
-Agent 2 remains owner of Auth, identity, workspace, membership, and customer registry. Free auth without company membership still depends on the Free writer.
-Agent 7 remains owner of seller panel, Academy, certificates, and welcome/profile surfaces. Seller onboarding, welcome page, profile information, and notification delivery still need those owners after invitation accept. TEAM_INVITE_DELIVERY_CONNECTED remains false. No live notification was sent.
+Production journeys remain unverified. OVERALL_COMPLETE remains false.
+FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false.
 
 PROTECTED
-Corrected Production YES pack:
+YES pack:
 docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
-V1 hashes applied on Staging are superseded for Production by the V2 candidates. Do not apply V1 to Production.
-No Production writes, real mail, or payments.
-
-VERIFICATION THIS CONTINUATION
-- Staging V1 apply/verify for Free, seller invite email bind, and published growth read.
-- Staging employee apply failed on missing table; independent steps continued.
-- Isolated Staging functional SQL used generated @customer.example identities and cleaned those rows afterward.
-- Targeted published-content and Free contract tests passed. Typecheck passed.
-- Production read-only reconfirmed the four writers remain unapplied.
-
-OWNER LIVE TEST PLAN
-1. After a new Staging YES for the V2 packs, retest Free quota/suspension/deleted protection, inactive seller membership, employee setup without a home company, and recipient audience.
-2. After a separate Production YES and LIVE deploy: register at https://aipify.ai/register and https://aipify.ai/start with and without a website, confirm mail, open https://app.aipify.ai/app, confirm one Free license, Platform customer and license register, logout/login/reload, no duplicate customer. Do not create extra Production test accounts unless separately authorized.
-3. Do not use Unonight or deleted accounts.
+V3 Staging YES has been used. No consolidated Production YES pack is issued because Free V3 did not reach functional PASS.
+Seller Invite V2 Staging PASS is preserved.
+No Production YES.
 
 REMAINING OWNER YES
-- YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V2 Staging first
-- YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2 Staging first
-- YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V2 Staging first
-- YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V2 Staging first
-- Production YES for each pack only after Staging V2 functional PASS
-- earlier GP link certification gate / operations helpers, not re-requested
-- Agent 1 remaining commercial items and YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4
-- employee invite mail
+- Corrected Free candidate after Staging uninitialized-module failure
+- Production YES only after Staging functional PASS for all four candidates
+- Seller Invite V2 Production YES only after the remaining packs also pass Staging

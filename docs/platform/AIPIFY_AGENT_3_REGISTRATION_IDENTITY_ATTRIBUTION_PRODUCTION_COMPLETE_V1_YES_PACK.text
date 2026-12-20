@@ -1,92 +1,34 @@
 AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK
 Owner: Agent 3
-This pack is a request only. It is not an owner YES.
+This pack is a status record. It is not an owner YES.
 
-Protected SQL is not applied to Production. Staging first, then a separate Production YES.
+Protected SQL is not applied to Production.
+V3 Staging YES from 20.12.2026 has been used for Free V3, Employee V3, and Growth V3.
+Seller Invite V2 was not reapplied.
 
-Staging YES already used for the V1 artifacts:
-YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V1
-YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V1
-YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V1
-YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1
+Staging functional result:
+- Seller Invite V2: PASS, preserved
+- Employee invitation setup accept V3: PASS
+- Published APP growth recommendations V3: PASS
+- Direct free Aipify customer V3: FAIL on existing uninitialized website_kompis rows
 
-Those V1 hashes must not be applied to Production. Staging functional checks failed owner requirements, and the employee V1 candidate could not apply because Staging lacks organization_employee_invitations.
+A consolidated Production YES pack is not issued.
+Free V3 did not provision a real Free license when an existing uninitialized module row was already present.
+Production YES remains blocked until a corrected Free candidate passes Staging, including uninitialized module rows, while preserving quotas, paid entitlements, and administrative restrictions.
 
-Corrected candidates below need a new Staging YES before apply. Production remains a later separate YES.
-Candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
-
-1. Direct free Aipify customer and Kompis Web Free license V2
-YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V2
-Forward: supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.sql
-SHA256: 1d6b9a9a4b80541a4a7f9d48ce35e2c6fe4adad780af7c6bb4f2a4be6644fb33
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.sql
-Verify: supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.verify.sql
-SHA256: 48afcf48df5275e09b033e1fd07d1aeef28cbca9c5cbfb2c1e0bcacddb5c4d1a
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.verify.sql
-Recovery: supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.recovery.sql
-SHA256: 524cc067aff9ca4312e96659aa980e02b6bf24e2dd6e1efbae97b12c86e4d09e
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219150000_direct_free_kompis_web_customer_v2.recovery.sql
-Effect: same one-identity / one-customer / one-Free-license writer as V1, with replay that does not reset an existing answer quota, does not reactivate a suspended or cancelled license, and does not restore a cancelled, deleted, removed, or suspended customer. Verify is Staging-safe and does not cast a missing handle_new_auth_user. Recovery restores the V1 ensure body currently applied on Staging.
-Superseded V1 forward SHA256: f315109ad291a5882343d9b82dc9ff010fb1611bd385fb20b0cdc081c5a1cef2
-
-2. Seller invite accept email bind V2
-YES token requested: YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2
-Forward: supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.sql
-SHA256: 001f7d3dd3437c091280c7653b310ada42fe13fb8312b3ee5e2bf1a4c6de694a
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.sql
-Verify: supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.verify.sql
-SHA256: 4312e0daec8a4bbd2a31ecd509e40924382c6334420b152586a01ce731fda52a
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.verify.sql
-Recovery: supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.recovery.sql
-SHA256: f7d679fa08840d51e229e2c9c0b0e0ce12cbbc2de77f52e8924a39157eec1887
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.recovery.sql
-Effect: keeps confirmed invitee email bind, expiry, revoke, and replay. An inactive or removed membership is not reactivated. Recovery restores the V1 email-bind function currently applied on Staging.
-Superseded V1 forward SHA256: ea6fcfbde0beb73e54d9b1c812b8227fe191188c10c615d249f8fc6e6bf6241d
-
-3. Employee invitation setup accept V2
-YES token requested: YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V2
-Forward: supabase/migrations/candidates/20261219153000_employee_invitation_setup_accept_v2.sql
-SHA256: f273145bae2abd4b4a86316aa8fd9c8b8e9722422c01ae639fdedf9969cafd77
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219153000_employee_invitation_setup_accept_v2.sql
-Verify: supabase/migrations/candidates/20261219153000_employee_invitation_setup_accept_v2.verify.sql
-SHA256: 0b59ebaaf6bd7072d44da7daf40cc719da445cd9159244fefff7bf7ed13a076c
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219153000_employee_invitation_setup_accept_v2.verify.sql
-Recovery: supabase/migrations/candidates/20261219153000_employee_invitation_setup_accept_v2.recovery.sql
-SHA256: d84910c3de9dbf96d15c9c1557ecc88883a32a8cf2b9426f07abb0aabd503a78
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219153000_employee_invitation_setup_accept_v2.recovery.sql
-Effect: creates organization_employee_profiles and organization_employee_invitations only when absent, matching the Production column contract without requiring Staging tables that do not exist. Accept binds confirmed invitee email, rejects expiry, provisions a users row on the inviting organization's real company when the invitee has no home company, preserves an existing home company_id, and does not reactivate suspended or removed membership. No invitation rows and no email. Recovery drops the accept function only and retains any tables created because they were absent.
-Superseded V1 forward SHA256: 6b29511a293f8a198d5e9288f3b3a2fce3c40b07f476f71b0c283cbfb05a182a
-
-4. Published APP growth recommendations read V2
-YES token requested: YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V2
-Forward: supabase/migrations/candidates/20261219152000_list_published_app_growth_recommendations_v2.sql
-SHA256: 72556ca3e8bf299683193bf342724f492047bfc49419ae0679b66f43d776df05
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219152000_list_published_app_growth_recommendations_v2.sql
-Verify: supabase/migrations/candidates/20261219152000_list_published_app_growth_recommendations_v2.verify.sql
-SHA256: 7a574affa55b353ed60b69835117d0c3d8f302d542489cb3de8b5b6ee64c3187
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219152000_list_published_app_growth_recommendations_v2.verify.sql
-Recovery: supabase/migrations/candidates/20261219152000_list_published_app_growth_recommendations_v2.recovery.sql
-SHA256: 86662dba45ab743cdad43846b01905d32ac73d78e938e3dff2b2ccd34641267a
-Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219152000_list_published_app_growth_recommendations_v2.recovery.sql
-Effect: authenticated readers receive only published announcements intended for their recipient audience. all_customers requires a real customer relationship. growth_partners requires a seller identity. trial_customers requires a trialing subscription. Unpublished, expired, and unplaced cards stay excluded. Recovery restores the V1 reader currently applied on Staging.
-Superseded V1 forward SHA256: 32d4a0198f155e11d4ff1ab9530775991d5633948409c2912732cb60be35974d
-
-5. Public seller operations center runtime and GP public link certification gate
-This artifact remains unapproved. It is not re-issued as a new token.
-Forward: supabase/migrations/candidates/20261219070000_public_seller_operations_center_runtime_and_link_gate_v1.sql
-SHA256: 83afa8537c8ac8f15038e826341ad91f70250183f5b625812d4022984aa4737f
-Verify: supabase/migrations/candidates/20261219070000_public_seller_operations_center_runtime_and_link_gate_v1.verify.sql
-SHA256: 2c7a80e0002552ef2c855404f21bb72957a1d31a75ef40925a9b3419b255df63
-Recovery: supabase/migrations/candidates/20261219070000_public_seller_operations_center_runtime_and_link_gate_v1.recovery.sql
-SHA256: 2ba7aeee75966d0594f7a8296bf69de4bae7c1f52d9c8c3d7467e0589f4e7081
+Candidate commit used for the applied V3 files: a2abcb3ad2e2844175dd99c7e036267299887d77
+YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V3 SHA256: 21a6d9815afa82d661b0d5b658a6c075703db9bce060fbdd938f357f57dc19bc
+YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V3 SHA256: 516e8a846e5890b98c1ebe9d9be0f4b4afea7c9c9827430da7aae685d1d464aa
+YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V3 SHA256: 221d4eb2f9cbd3d65cce2cb85c26a03ada83fb415cca262ec44622b568b3b3af
+YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2 SHA256: 001f7d3dd3437c091280c7653b310ada42fe13fb8312b3ee5e2bf1a4c6de694a
 
 Still outstanding from earlier Agent 1 / Agent 2 packs, not re-requested as new Agent 3 tokens:
-- public checkout activation store: docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1.sql SHA256 0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32
+- public checkout activation store
 - paid checkout / Stripe live
-- public Aipify seller application decide writer: Agent 1 V4 pack YES_PUBLIC_SELLER_APPLICATION_DECIDE_AND_LINK_GATE_V4. Agent 3 does not apply competing seller decision or link-gate SQL.
-- merchant seller application decide flag SELLER_APPLICATION_WRITES_ACTIVATED
-- employee invite email delivery: TEAM_INVITE_DELIVERY_CONNECTED=false
+- Agent 1 V4 seller decide / link-gate
+- merchant seller application decide flag
+- employee invite email delivery
 - merchant recruitment publish / sales-link writes
+- GP public link certification gate
 
 No Production writes, real mail, or payments are authorized by this pack.
-Candidate files are bound to commit 6d502e6b61bad3544abe5d0b00583d100ba95555.
