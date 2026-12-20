@@ -2451,8 +2451,8 @@
         "methodologyLink": "Se scoremetodikk"
       },
       "healthStatuses": {
-        "excellent": "Excellent",
-        "healthy": "Healthy",
+        "excellent": "Utmerket",
+        "healthy": "Sunn",
         "attentionNeeded": "Oppmerksomhet nødvendig",
         "atRisk": "I risiko"
       }
@@ -5310,7 +5310,7 @@
         "search": "Søk i risikoer, signaler og historikk…",
         "category": "Kategori",
         "priority": "Prioritet",
-        "trend": "Trend",
+        "trend": "Utvikling",
         "date": "Dato fra",
         "sortBy": "Sorter etter",
         "all": "Alle",
@@ -5338,7 +5338,7 @@
         }
       },
       "history": {
-        "score": "Score",
+        "score": "Poeng",
         "eventType": "Hendelse",
         "empty": "Ingen verifiserte helseberegninger registrert ennå."
       },
@@ -5363,7 +5363,7 @@
       },
       "understanding": {
         "q1": "Hva er kundehelse?",
-        "a1": "Kundehelse oppsummerer adopsjon, engasjement, utnyttelse og operative signaler for organisasjonen — med samme scoremetodikk som Success Center.",
+        "a1": "Kundehelse oppsummerer adopsjon, engasjement, utnyttelse og operative signaler for organisasjonen — med samme scoremetodikk som Suksessenter.",
         "q2": "Hvordan beregnes helsescoren?",
         "a2": "Aipify kombinerer adopsjon, engasjement og utnyttelse, og justerer for åpne supportsaker, godkjenninger og oppfølginger. Terskler: 85–100 sunn, 70–84 moderat, 50–69 svak, under 50 kritisk.",
         "q3": "Dømmer Aipify organisasjonen vår?",
@@ -5461,7 +5461,7 @@
         "high": "Høy",
         "medium": "Middels",
         "low": "Lav",
-        "info": "Info"
+        "info": "Informasjon"
       }
     },
     "momentum": {

@@ -3427,7 +3427,7 @@
       "maturity": {
         "title": "Maturity Model",
         "stage": "Stage",
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Cómo empezar",
         "operational": "Operational",
         "optimized": "Optimized",
         "strategic": "Strategic",
@@ -3673,7 +3673,7 @@
         "search": "Search health insights…",
         "category": "Categoría de salud",
         "priority": "Prioridad",
-        "trend": "Trend direction",
+        "trend": "Dirección de la tendencia",
         "periodFrom": "Period from",
         "department": "Department",
         "all": "Todos",
@@ -3996,7 +3996,7 @@
       "historyStatuses": {
         "healthy": "Saludable",
         "moderate": "Moderado",
-        "poor": "Pobres",
+        "poor": "Deficiente",
         "criticalHealth": "Crítica",
         "neutral": "Informativo",
         "unavailable": "No disponible",
@@ -4004,7 +4004,7 @@
       },
       "understanding": {
         "q1": "¿Qué es la salud del cliente?",
-        "a1": "La salud del cliente resume la adopción, el compromiso, la utilización y las señales operacionales para su organización, utilizando la misma metodología de puntuación que Success Center.",
+        "a1": "La salud del cliente resume la adopción, el compromiso, la utilización y las señales operacionales para su organización, utilizando la misma metodología de puntuación que el Centro de éxito.",
         "q2": "¿Cómo se calcula la puntuación de salud?",
         "a2": "Aipify combina puntajes de adopción, compromiso y utilización, luego aplica ajustes operativos para soporte abierto, aprobaciones y seguimientos. Umbrales: 85–100 saludables, 70–84 moderados, 50–69 pobres, por debajo de 50 críticos.",
         "q3": "¿ Aipify juzga nuestra organización?",
@@ -4033,8 +4033,8 @@
         "delayed": "Las puntuaciones están disponibles pero el refresco se retrasa."
       },
       "sourceFreshness": {
-        "current": "Actualidad",
-        "delayed": "Desplazados",
+        "current": "Actual",
+        "delayed": "Retrasado",
         "stale": "Obsoleto",
         "unavailable": "No disponible",
         "awaitingFirstSync": "Awaiting first sync recuerdos"

@@ -25532,8 +25532,8 @@
         "advisory": "Scores and indicators are advisory. Use them alongside human judgment when planning next steps."
       },
       "healthStatuses": {
-        "excellent": "Excellent",
-        "healthy": "Healthy",
+        "excellent": "Utmerket",
+        "healthy": "Sunn",
         "attentionNeeded": "Attention Needed",
         "atRisk": "At Risk"
       },
@@ -28013,7 +28013,7 @@
         "search": "Search health insights…",
         "category": "Health category",
         "priority": "Priority",
-        "trend": "Trend direction",
+        "trend": "Utvikling",
         "periodFrom": "Period from",
         "department": "Department",
         "all": "All"
