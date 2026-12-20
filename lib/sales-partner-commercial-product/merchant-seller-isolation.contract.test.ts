@@ -108,7 +108,11 @@ assert.match(
   /tenant_seller/,
 );
 assert.match(
-  read("app/app/sales-partner/academy/page.tsx"),
+  read("app/app/academy/page.tsx"),
+  /SELLER_ACADEMY_HUB_ROUTE/,
+);
+assert.match(
+  read("lib/app-portal/merchant-seller-nav.ts"),
   /\/app\/academy/,
 );
 assert.match(

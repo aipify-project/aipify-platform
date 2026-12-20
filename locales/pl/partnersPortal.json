@@ -1239,7 +1239,7 @@
       "emptyCertificatesBody": "Zdane oficjalne egzaminy certyfikacyjne dają weryfikowalny certyfikat.",
       "nextCertificationCta": "Przeglądaj dostępne kursy",
       "shareCopied": "Skopiowano link weryfikacyjny",
-      "welcomeTitle": "Witamy w Aipify Sales Academy. Kompis pomaga poznać produkty.",
+      "welcomeTitle": "Witamy w Aipify Sales Academy.",
       "pendingApplication": "Twoje zgłoszenie jest rozpatrywane. Możesz już rozpocząć szkolenie.",
       "approvedNeedCert": "Zatwierdzono — ukończ certyfikację, aby otworzyć linki sprzedażowe.",
       "passedPendingApproval": "Zdane — oczekuje na zatwierdzenie",
@@ -1249,7 +1249,11 @@
       "catalogUnavailable": "Nie udało się wczytać katalogu kursów. Spróbuj ponownie.",
       "catalogRetry": "Spróbuj ponownie",
       "catalogEmptyAuthorized": "Brak jeszcze dostępnych autoryzowanych kursów.",
-      "contentUnavailableBody": "Kurs jest opublikowany, ale treść szkolenia nie jest jeszcze dostępna."
+      "contentUnavailableBody": "Kurs jest opublikowany, ale treść szkolenia nie jest jeszcze dostępna.",
+      "continueWhereLeft": "Kontynuuj od miejsca, w którym skończyłeś",
+      "askKompis": "Poproś Buddy o pomoc",
+      "kompisPrompt": "Pomóż mi kontynuować Aipify Sales Academy i ten kurs produktu.",
+      "returnToSeller": "Wróć do panelu sprzedawcy"
     },
     "emailTemplates": {
       "title": "Szablony e-mail",
