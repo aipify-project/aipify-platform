@@ -99,7 +99,7 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
       : null;
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}>
       <CertifiedSalesPartnerTrainingClient
         locale={locale}
         lessonsLabels={buildCspLessonsLabels(t)}

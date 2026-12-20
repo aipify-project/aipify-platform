@@ -1,7 +1,29 @@
 import { redirect } from "next/navigation";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
+import { SELLER_PAYOUT_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
+import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 
-/** Legacy invoice-details path — Account Center invoices is canonical. */
-export default function LegacyInvoiceDetailsRedirect() {
+export const dynamic = "force-dynamic";
+
+/**
+ * Legacy invoice-details path.
+ * Dual-role customers with an active workspace keep Account Center invoices.
+ * Seller applicants without a paid workspace resume commission payout setup.
+ */
+export default async function LegacyInvoiceDetailsRedirect() {
+  const supabase = await createClient();
+  const user = await getAuthenticatedUserFromSession(supabase);
+  if (user) {
+    const [profile, org] = await Promise.all([
+      loadPublicSellerCanonicalProfile(user.id),
+      getRequestAppOrganizationContext(),
+    ]);
+    if (profile && org.context.state !== "ready") {
+      redirect(SELLER_PAYOUT_ROUTE);
+    }
+  }
   redirect(FOUNDATION_NAV_BINDINGS.accountInvoices);
 }

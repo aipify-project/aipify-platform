@@ -599,7 +599,7 @@ export function CertifiedSalesPartnerTrainingClient({
                         key={course.courseKey}
                         className="flex flex-col overflow-hidden rounded-2xl border border-[#E3E5EF] bg-white shadow-sm"
                       >
-                        <div className="border-b border-[#E3E5EF] bg-white px-5 py-6">
+                        <div className="border-b border-[#E3E5EF] bg-[color:var(--aipify-canvas)] px-5 py-6">
                           <p className="text-center text-xs font-semibold uppercase tracking-wide text-[#667085]">
                             {course.issuer.legalName}
                           </p>
