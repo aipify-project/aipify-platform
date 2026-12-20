@@ -42,6 +42,11 @@ export async function POST(request: NextRequest) {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+    const { data: isAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
+    if (adminError || isAdmin !== true) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const body = (await request.json()) as Record<string, unknown>;
     const scope = parseScope(body.scope);
     const mode = parseMode(body.mode) ?? "missing_only";

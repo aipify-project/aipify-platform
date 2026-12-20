@@ -61,10 +61,14 @@ export async function POST(request: NextRequest) {
       await startCoreTranslationJob(supabase, job.jobId);
     }
 
+    const excludeKeys = Array.isArray(body.exclude_unit_keys)
+      ? body.exclude_unit_keys.filter((value): value is string => typeof value === "string")
+      : [];
     const executed = await executeKnowledgeTranslationJob({
       supabase,
       job,
       mode: mockAllowed && !paidArmed ? "mock" : "provider",
+      excludeKeys,
     });
 
     if (job.persistence === "core_rpc") {
@@ -109,6 +113,7 @@ export async function POST(request: NextRequest) {
         completed: executed.completed,
         failed: executed.failed,
         skipped: executed.skipped,
+        remaining: executed.remaining,
       },
       results: executed.results,
     });
