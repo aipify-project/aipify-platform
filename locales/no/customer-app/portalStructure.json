@@ -6,7 +6,7 @@
       "businessPacks": "Business Packs",
       "operations": "Drift",
       "billing": "Fakturering",
-      "support": "Support",
+      "support": "Kundeservice",
       "account": "Konto",
       "appPlatform": "Plattform",
       "intelligence": "Intelligence",
@@ -357,16 +357,16 @@
         "subtitle": "Inviter kolleger og administrer organisasjonens team."
       },
       "notifications": {
-        "title": "Notifications",
-        "subtitle": "Operational alerts and updates for your organization."
+        "title": "Varsler",
+        "subtitle": "Driftsvarsler og oppdateringer for organisasjonen."
       },
       "rolesPermissions": {
-        "title": "Roles & Permissions",
-        "subtitle": "Organization roles and access controls for your team."
+        "title": "Roller og tilganger",
+        "subtitle": "Organisasjonsroller og tilgangsstyring for teamet."
       },
       "activityOverview": {
-        "title": "Activity Overview",
-        "subtitle": "Summary of recent team and operational activity."
+        "title": "Aktivitetsoversikt",
+        "subtitle": "Sammendrag av nylig team- og driftsaktivitet."
       },
       "installedBusinessPacks": {
         "title": "Installerte Business Packs",
@@ -377,20 +377,20 @@
         "subtitle": "Utforsk Business Packs tilgjengelig for abonnementet ditt."
       },
       "businessPackSettings": {
-        "title": "Business Pack Settings",
-        "subtitle": "Configure installed Business Pack modules."
+        "title": "Innstillinger for Business Packs",
+        "subtitle": "Konfigurer installerte Business Pack-moduler."
       },
       "tasks": {
-        "title": "Tasks",
-        "subtitle": "Operational tasks requiring your attention."
+        "title": "Oppgaver",
+        "subtitle": "Driftsoppgaver som krever oppmerksomhet."
       },
       "workflows": {
-        "title": "Workflows",
-        "subtitle": "Structured workflows for your organization operations."
+        "title": "Arbeidsflyter",
+        "subtitle": "Strukturerte arbeidsflyter for organisasjonens drift."
       },
       "insights": {
-        "title": "Insights",
-        "subtitle": "Operational insights and recommendations for your organization."
+        "title": "Innsikt",
+        "subtitle": "Driftsinnsikt og anbefalinger for organisasjonen."
       },
       "subscription": {
         "title": "Abonnement",
@@ -409,16 +409,16 @@
         "subtitle": "Sammenlign planer og oppgrader abonnementet."
       },
       "contactSupport": {
-        "title": "Contact Support",
-        "subtitle": "Reach Aipify support for help with your workspace."
+        "title": "Kontakt kundeservice",
+        "subtitle": "Kontakt Aipify kundeservice for hjelp med arbeidsområdet."
       },
       "supportHistory": {
-        "title": "Support History",
+        "title": "Kundeservicehistorikk",
         "subtitle": "Previous support requests and resolutions."
       },
       "profile": {
-        "title": "Profile",
-        "subtitle": "Your personal profile within the organization workspace."
+        "title": "Profil",
+        "subtitle": "Din personlige profil i organisasjonens arbeidsområde."
       },
       "preferences": {
         "title": "Innstillinger",
@@ -438,8 +438,8 @@
         "subtitle": "Se varsler, Companion-svar og elementer som krever oppmerksomhet."
       },
       "apiAccess": {
-        "title": "API Access",
-        "subtitle": "Organization API access principles — read-only by default, explicit scope approval, encrypted storage."
+        "title": "API-tilgang",
+        "subtitle": "Prinsipper for organisasjonens API-tilgang — som standard bare lesing, uttrykkelig godkjenning av omfang og kryptert lagring."
       }
     },
     "faq": {

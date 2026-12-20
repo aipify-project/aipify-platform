@@ -6,7 +6,7 @@
       "businessPacks": "Business Packs",
       "operations": "Drift",
       "billing": "Fakturering",
-      "support": "Support",
+      "support": "Kundeservice",
       "account": "Konto",
       "appPlatform": "Platform",
       "intelligence": "Intelligence",
@@ -357,68 +357,68 @@
         "subtitle": "Inviter kolleger og administrer organisationens team."
       },
       "notifications": {
-        "title": "Notifications",
-        "subtitle": "Operational alerts and updates for your organization."
+        "title": "Notifikationer",
+        "subtitle": "Driftsvarsler og opdateringer for organisationen."
       },
       "rolesPermissions": {
-        "title": "Roles & Permissions",
-        "subtitle": "Organization roles and access controls for your team."
+        "title": "Roller og tilladelser",
+        "subtitle": "Organisationsroller og adgangsstyring for teamet."
       },
       "activityOverview": {
-        "title": "Activity Overview",
-        "subtitle": "Summary of recent team and operational activity."
+        "title": "Aktivitetsoversigt",
+        "subtitle": "Oversigt over seneste team- og driftsaktivitet."
       },
       "installedBusinessPacks": {
-        "title": "Installed Business Packs",
-        "subtitle": "Business Packs licensed and active for your organization."
+        "title": "Installerede Business Packs",
+        "subtitle": "Business Packs, der er licenseret og aktive for organisationen."
       },
       "availableBusinessPacks": {
-        "title": "Available Business Packs",
-        "subtitle": "Browse Business Packs available for your subscription."
+        "title": "Tilgængelige Business Packs",
+        "subtitle": "Gennemse Business Packs, der er tilgængelige for abonnementet."
       },
       "businessPackSettings": {
-        "title": "Business Pack Settings",
-        "subtitle": "Configure installed Business Pack modules."
+        "title": "Indstillinger for Business Packs",
+        "subtitle": "Konfigurer installerede Business Pack-moduler."
       },
       "tasks": {
-        "title": "Tasks",
-        "subtitle": "Operational tasks requiring your attention."
+        "title": "Opgaver",
+        "subtitle": "Driftsopgaver, der kræver din opmærksomhed."
       },
       "workflows": {
-        "title": "Workflows",
-        "subtitle": "Structured workflows for your organization operations."
+        "title": "Arbejdsgange",
+        "subtitle": "Strukturerede arbejdsgange for organisationens drift."
       },
       "insights": {
-        "title": "Insights",
-        "subtitle": "Operational insights and recommendations for your organization."
+        "title": "Indsigt",
+        "subtitle": "Driftsindsigt og anbefalinger for organisationen."
       },
       "subscription": {
-        "title": "Subscription",
-        "subtitle": "Your current plan, renewal status, and licensed modules."
+        "title": "Abonnement",
+        "subtitle": "Nuværende plan, fornyelsesstatus og licenserede moduler."
       },
       "paymentHistory": {
-        "title": "Payment History",
-        "subtitle": "Past payments and billing activity for your organization."
+        "title": "Betalingshistorik",
+        "subtitle": "Tidligere betalinger og faktureringsaktivitet for organisationen."
       },
       "invoices": {
-        "title": "Invoices",
-        "subtitle": "Download and review invoices for your subscription."
+        "title": "Fakturaer",
+        "subtitle": "Download og gennemgå fakturaer for abonnementet."
       },
       "upgradeOptions": {
-        "title": "Upgrade Options",
-        "subtitle": "Compare plans and upgrade your subscription."
+        "title": "Opgraderingsmuligheder",
+        "subtitle": "Sammenlign planer og opgrader abonnementet."
       },
       "contactSupport": {
-        "title": "Contact Support",
-        "subtitle": "Reach Aipify support for help with your workspace."
+        "title": "Kontakt kundeservice",
+        "subtitle": "Kontakt Aipify kundeservice for hjælp til arbejdsområdet."
       },
       "supportHistory": {
-        "title": "Support History",
+        "title": "Kundeservicehistorik",
         "subtitle": "Previous support requests and resolutions."
       },
       "profile": {
-        "title": "Profile",
-        "subtitle": "Your personal profile within the organization workspace."
+        "title": "Profil",
+        "subtitle": "Din personlige profil i organisationens arbejdsområde."
       },
       "preferences": {
         "title": "Indstillinger",
@@ -438,8 +438,8 @@
         "manageInboxLink": "Åbn notifikationsindbakken"
       },
       "apiAccess": {
-        "title": "API Access",
-        "subtitle": "Organization API access principles — read-only by default, explicit scope approval, encrypted storage."
+        "title": "API-adgang",
+        "subtitle": "Principper for organisationens API-adgang — som standard kun læsning, udtrykkelig godkendelse af omfang og krypteret lagring."
       },
       "notificationInbox": {
         "title": "Notifikationer",
