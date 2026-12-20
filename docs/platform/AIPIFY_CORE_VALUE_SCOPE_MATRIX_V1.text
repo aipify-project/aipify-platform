@@ -10,14 +10,14 @@ No PII, bank details, or secrets.
 ================================================================================
 PINNED EVIDENCE
 ================================================================================
-origin/main at latest pin: 4447a9131328c944da1d32f37ed76caac2e19f50
-  Merge PR 1294 Agent 3 seller/KC closure continue. Prior owner-QA base: 120ee972a PR 1293.
-  Agent 2 owner-QA candidate is local until ordinary merge. Production aliases not yet this candidate.
+origin/main at latest pin: 7b1c59a340b27d5284c299d60c61876f44b2d5b2
+  Merge PR 1295 Agent 2 owner-QA pending seller APP store/home/profile/billing.
+  Prior owner-QA base: 4447a9131 PR 1294 Agent 3 seller/KC closure continue.
 Prior mapping pin 510ae3159 remains historical.
-Historical mapping Production aliases, not rechecked in this owner-QA pin:
-  APP dpl_33eum6wziYVucLRNKgm6fZUWZGZV / SHA 2cb681c9
-  Marketing dpl_AGt1tSMKokQuRvqXnF2ExSN4jdfB / same pair.
-Current Production alias SHAs are recorded after this candidate is LIVE.
+Production aliases LIVE on this owner-QA merge SHA:
+  APP app.aipify.ai dpl_EH9TMjgTxawjNMq1RL3WFHqjDdZ4 / SHA 7b1c59a34 Ready
+  Marketing aipify.ai / www.aipify.ai dpl_B4BDGsjBozwYw7LiiXMwsMr9eg7Z / SHA 7b1c59a34 Ready
+Anonymous /app/software returns 307 to login. Authenticated store redirect is not proven by that smoke.
 Core project: qbcqoixhrvhnuwphefvw read-only.
 Latest 2026 schema_migrations:
   20261942100000 20261942000000 20261941100000 20261941000000
@@ -97,7 +97,7 @@ Scope: auth.uid.
 Source: Supabase Auth + users.
 Read failure is unavailable, not "no account".
 S15. Code candidate throws on profile read failure.
-PASS local / BLOCKED Production until this SHA is LIVE.
+PASS code LIVE on 7b1c59a34. Authenticated Production profile retest pending.
 
 ID-02 | Identity | APP profile | Person name / phone
 Personal profile. Phone may come from auth, seller snapshot, or customer contact.
@@ -111,7 +111,7 @@ Application reference derived from growth_partner_app_profiles.id.
 Not a paid customer number.
 Source: derivedPublicSellerApplicationRef.
 Searchable with AIP number on Platform applications.
-PASS code. Production search UI pending this SHA LIVE.
+PASS code LIVE on 7b1c59a34. Production search UI pending authenticated owner/Platform visit.
 
 ID-04 | Identity | APP profile / Platform Customer 360 | AIP customer number
 Registry reference for the customer row.
@@ -134,7 +134,7 @@ Read failure throws public_seller_profile_read_failed.
 tryLoadPublicSellerCanonicalProfile returns ok=false instead of "no application".
 Must not become a second apply form.
 lib/platform/public-seller-canonical-csp.ts
-PASS on main 510ae3159. Production LIVE of this SHA pending at pin.
+PASS on main 510ae3159 and owner-QA 7b1c59a34. Authenticated Production profile retest pending.
 
 ID-07 | Identity | Application vs certification vs relationship
 Public signup stores partner_status=certification_required before approval.
@@ -148,7 +148,7 @@ Count of owned/setup SaaS modules. Excludes growth_partners personal panel.
 Source: resolveSoftwareModuleAccess + tenant commercial license + tenant_modules.
 Applicant expected 0 owned modules. Production tenant_modules for applicant org = 0.
 Owner observation "1 active module Selgerpanel" matches the previous mapping bug.
-PASS local candidate. Production LIVE of candidate pending.
+PASS code LIVE on 7b1c59a34. Authenticated owner dashboard retest pending.
 
 PR-02 | Products | Mine produkter / product store
 Mine produkter = verified owned entitlement.
@@ -157,7 +157,7 @@ sales_partner owned only when salesPartnerCommercial === licensed.
 Source: loadSubscriptionProductReads, product-hero inMyProducts,
   get_sales_partner_program_license_snapshot, tenant_modules.sales_partner_commercial.
 Applicant expected Mine produkter 0. Catalog may still show purchasable products.
-PASS local. Production store E2E pending owner session.
+PASS code LIVE on 7b1c59a34. Production store E2E pending owner session.
 
 PR-03 | Products | Module manifest bindings
 sales_partner binds sales_partner + sales_partner_commercial.
@@ -268,7 +268,7 @@ PASS local. Owner visual compare pending.
 SU-02 | Support / home | Unknown vs ready
 Read failure or unready org must not show "all good" / Klar as fact.
 Pending seller home uses application status.
-S15. PASS local candidate.
+S15. PASS code LIVE on 7b1c59a34. Authenticated owner home retest pending.
 
 SU-03 | Notifications / mail
 Decision mail owned by Agent 3. No mail send in this mapping job.
@@ -308,7 +308,7 @@ G Profile read failure treated as no application
   BEFORE FAIL. AFTER PASS local: loader throws; nav keeps commercial independent.
 
 H Platform review count added public + CSP
-  BEFORE FAIL risk. AFTER PASS: Agent 1 PR 1286 dedup LIVE. Production mirrored 0.
+  BEFORE FAIL risk. AFTER PASS: Agent 1 PR 1286 dedup LIVE. Production mirrored pending public+CSP by auth = 1 after owner visit.
 
 I Academy pending audience
   APP ordinary gate landed Agent 7 PR 1288 on 2cb681c9.
@@ -344,7 +344,7 @@ OWNER QA P0 — AGENT 2 HOME / STORE / PROFILE / BILLING
 ================================================================================
 E02/Q02 product store
   BEFORE FAIL: Home "Utforsk produkter" opened /app/software competing catalog.
-  AFTER local: /app/software and /app/software/[productKey] redirect to /app/explore
+  AFTER LIVE 7b1c59a34: /app/software and /app/software/[productKey] redirect to /app/explore
     with allowlisted product/category/interval/view/tab/variant/returnTo/lang.
     /app/store listing redirects to /app/explore. Pack routes stay.
   Canonical store remains /app/explore. No price/Stripe/product config change.
@@ -352,34 +352,36 @@ E02/Q02 product store
 E09/Q03 Home and Dashboard
   BEFORE FAIL: "Din organisasjon", duplicate seller card, Academy CTA, two product CTAs,
     unknown product/setup shown as data unavailable or false ready.
-  AFTER local: pending context Selgersøknad; one pending card; Academy hidden while pending;
+  AFTER LIVE 7b1c59a34: pending context Selgersøknad; one pending card; Academy hidden while pending;
     quick actions Produktbutikk | Min profil | Få hjelp av Kompis | Kundeservice.
     Unowned Web/Bedrift offer canonical product pages. Unknown stays unavailable.
     Missing license status no longer falls back to Klar.
 
 E05/E06/E11/Q04 profile
   BEFORE FAIL: Selger / Ikke aktuelt, Core in company copy, ISO country, 0000 Pending shown.
-  AFTER local: pending Selgersøker / Under behandling; Firmaopplysninger copy without Core;
+  AFTER LIVE 7b1c59a34: pending Selgersøker / Under behandling; Firmaopplysninger copy without Core;
     placeholder postal/city/street hidden, not rewritten; country localized; ISO stored.
 
 E08/Q07 lifetime and subscription truth
   BEFORE FAIL: CommerceInvoicesPanel used nextBilling ?? noRenewal, and noRenewal is Lifetime.
     Missing renewal is not a Lifetime agreement. Applicant has 0 subscriptions and 0 tenant modules.
-  AFTER local: renewalPresentation shows Lifetime only for explicit lifetime status/plan.
+  AFTER LIVE 7b1c59a34: renewalPresentation shows Lifetime only for explicit lifetime status/plan.
     Missing renewal is renewalUnknown. Successful empty read shows no active subscriptions
     and Ingen fakturaer. tenant_unresolved / stripe_read_failed stay retry, not fake zero.
     Invoice API no longer swallows Stripe read failures as empty invoices.
 
 E07/Q08 license permission
   BEFORE FAIL: license tab visible and raw "Permission denied: license_center.view".
-  AFTER local: server has_organization_permission(license_center.view). Denied hides tab.
+  AFTER LIVE 7b1c59a34: server has_organization_permission(license_center.view). Denied hides tab.
     Direct tab shows localized denial and product-store path. Genuine entitled roles keep access.
     Rights were not widened.
 
 Sidebar pending seller-only: KONTOTYPE Selgersøker, STATUS Under behandling.
 Dual-role with paid plan still shows the real package.
 
-Authenticated Production/Staging E2E: NOT_RUN in this candidate. No Production writes.
+Authenticated Production/Staging E2E: NOT_RUN after LIVE. No Production writes.
+  Production read-only after LIVE: applicant remains certification_required / CSP under_review.
+  tenant_modules=0 subscriptions=0. Postal/city placeholders remain stored.
 
 ================================================================================
 FLAGS
@@ -389,13 +391,13 @@ CORE_VALUE_INVENTORY_COMPLETE=PARTIAL
 AUTH_AND_PROGRAM_SCOPE_PASS=PARTIAL
   Shared flags split locally. Shared route and dual resolvers remain Agent 1.
 IDENTITY_REGISTRY_PROFILE_RECONCILIATION_PASS=PARTIAL
-  Local candidate. Production owner profile journey not retested on this SHA.
+  Code LIVE on 7b1c59a34. Production owner profile journey not retested after this SHA.
 CUSTOMER360_SHARED_PRODUCT_TRUTH_PASS=PARTIAL
   Read path uses sales_partner_commercial. Protected writers YES pending.
 SELLER_VS_MERCHANT_ROUTE_ACCESS_PASS=PARTIAL
   Pending intercept LIVE on 13653ba0a. Canonical route split still Agent 1.
 OWNED_PRODUCT_VS_PANEL_ACCESS_PASS=PARTIAL
-  Local candidate. Production dashboard retest pending LIVE.
+  Code LIVE on 7b1c59a34. Production dashboard retest pending authenticated owner visit.
 OTHER_MODULE_ENTITLEMENT_PARITY_PASS=PASS
   website_kompis / kompis_bedrift remain independent tenant entitlements.
 APPLICATION_STATUS_AND_DEDUP_PASS=PASS
@@ -418,12 +420,14 @@ CROSS_TENANT_NEGATIVE_TESTS_PASS=PARTIAL
   Merchant company resolver unit-tested. Authenticated S07/S08/S17 not run.
 HISTORICAL_DATA_AND_ENTITLEMENTS_PRESERVED=PASS
   No cleanup, no deletes, applicant and comparison customer untouched.
-CODE_LIVE_APP_AND_MARKETING=NO
-  Owner-QA candidate not merged. Current origin/main 4447a9131. Production LIVE of this candidate pending CI/merge.
+CODE_LIVE_APP_AND_MARKETING=YES
+  Owner-QA Agent 2 code LIVE on 7b1c59a34. APP dpl_EH9TMjgTxawjNMq1RL3WFHqjDdZ4 and Marketing dpl_B4BDGsjBozwYw7LiiXMwsMr9eg7Z Ready.
+  Authenticated owner APP journey remains NOT_RUN. Agent 3 support/KC and Agent 7 Academy remain open.
 PRODUCTION_READONLY_VERIFIED=PASS
   Applicant remains certification_required / CSP under_review. No approval performed.
 AUTHENTICATED_E2E_PASS=NOT_RUN
   No authorized signed-in APP session in this run. Anonymous 200/307 is not E2E.
 OWNER_PRE_APPROVAL_READY=false
-  Agent 3 support/KC and Agent 7 Academy gates remain outside this Agent 2 candidate.
+  Agent 2 store/home/profile/billing code is LIVE. Authenticated Q01-Q18 and Agent 3/7 gates remain.
+  Owner approval and owner live E2E remain false/NOT_RUN until owner acts.
 OVERALL_COMPLETE=NO
